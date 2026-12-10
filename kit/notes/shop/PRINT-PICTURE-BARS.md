@@ -378,3 +378,23 @@ holds a sphere (297.5 mm) and a box; it is drawn because three drawn shapes stan
 leaves out such a shape. No plain or instanced shape of the 83 shown on the snap's frame holds no sphere, so the
 row LV2b and its mend stand for a case that is in no shape of the room tonight; the page file on the merge
 04993a41 reads the lens at 22 draws and 94,292 triangles as before. See LENS-PRINT-B5606.md.
+
+## P15. THE SNAP'S OWN PRINT IS NOT IN ITS PICTURE (written 9:56 PM MT, Dec 9, 2026, before its row is committed; no mend yet)
+
+The fault, MEASURED on the unpushed scratch merge 6172cdd8 (the shop's halves 04993a41 with the first table's
+1a697d61, which makes the print on the snap's tick off the side the slot is in, at the camera's height):
+`node /tmp/fg/lv/lensparts5.mjs rough` says that with the one shape "every print" hidden, 54,220 px of the
+picture's 262,144 differ; on 04993a41 the same read gave 0 px (the print stood outside the lens's view). The
+page file was 16 of 16 on 6172cdd8: no row caught it. Mean Lum of the picture 130.32 against 109.04 on rough.
+
+The bar: the row's own draw of the snap's frame through its own lens (P1's), made once more with the table's
+prints hidden, is the row's own draw, 0 px differing. At the first snap the one print in the room is that snap's
+own. With P1 (the target is the row's own draw, 0 px) this says it of the print's target. 0 is no new number.
+On both tiers, in the parts "whole" and "page".
+
+Not the mend: leaving the print out of the lens's draw by its name (B5574 (5): nothing is left out by a list).
+The mend the shop's paper names: the print is in the room on T + printOutTicks, after the lens has drawn. That
+line is in src/scenes/table/bought.ts, the first table's, and waits on the lead's ruling of his words file.
+
+Seen red (the row uncommitted on 6172cdd8, /tmp/fg/lv/pp.p15red.txt, 239.6 s): 2 failed, 16 passed of 18;
+"px of the print's picture that are the snap's own print: expected 54220 to be +0" on rough and on film.

@@ -1,0 +1,100 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+MEASURED [rough, 21.6 s] the still of tick 602: 83 shapes shown on the eye's layers; the scene: background a colour, environment false, fog false, shadows on, their maps made anew each draw true
+MEASURED [rough] by kind: plain 57, skinned 9 on 5 skeletons of 29, 29, 51, 50, 51 bones (210 in all), instanced 17 with 164 drawn instances in all; shape weights in all 214; shapes with a see-through material 8; with a shader of their own or one changed at compile 48
+STATED [rough] the bytes, as sums: a place is 16 numbers of 4 bytes, 64 B. Plain 57 x 64 = 3648 B; skinned 9 x 64 = 576 B and 210 bones x 64 = 13440 B; instances 164 x 64 = 10496 B; shape weights 214 x 4 = 856 B; in all 29016 B
+SHAPE left_hand < left_hand_rig < hands.built.left | skinned | 29 bones | MeshPhysicalMaterial own shader | casts
+SHAPE left_watch_dial < left_hand_rig < hands.built.left | skinned | 29 bones | MeshStandardMaterial
+SHAPE right_hand < right_hand_rig < hands.built.right | skinned | 29 bones | MeshPhysicalMaterial own shader | casts
+SHAPE tablechairs < Scene < table | plain | MeshPhysicalMaterial
+SHAPE tablefelt < Scene < table | plain | MeshPhysicalMaterial
+SHAPE tablerail < Scene < table | plain | MeshPhysicalMaterial
+SHAPE tablerailtape < Scene < table | plain | MeshPhysicalMaterial
+SHAPE tableside-crate < Scene < table | plain | MeshPhysicalMaterial
+SHAPE tableside-table < Scene < table | plain | MeshPhysicalMaterial
+SHAPE tabletable < Scene < table | plain | MeshPhysicalMaterial
+SHAPE tablethe-line < Scene < table | plain | MeshPhysicalMaterial
+SHAPE every card < table < the game | instanced 52 drawn | MeshPhysicalMaterial own shader
+SHAPE every stack < table < the game | instanced 60 drawn | MeshPhysicalMaterial
+SHAPE every roll < table < the game | instanced 4 drawn | MeshPhysicalMaterial
+SHAPE every glass < table < the game | instanced 4 drawn | MeshPhysicalMaterial see-through own shader
+SHAPE every whiskey_bottle < table < the game | instanced 1 drawn | MeshPhysicalMaterial see-through own shader
+SHAPE every lighter < table < the game | instanced 1 drawn | MeshPhysicalMaterial
+SHAPE every die < table < the game | instanced 2 drawn | MeshPhysicalMaterial
+SHAPE every keys < table < the game | instanced 1 drawn | MeshPhysicalMaterial
+SHAPE every cigar_box < table < the game | instanced 1 drawn | MeshPhysicalMaterial
+SHAPE every cigar_cutter < table < the game | instanced 1 drawn | MeshPhysicalMaterial
+SHAPE every matchbook < table < the game | instanced 1 drawn | MeshPhysicalMaterial
+SHAPE every peanut_bowl < table < the game | instanced 1 drawn | MeshPhysicalMaterial
+SHAPE every bottle_opener < table < the game | instanced 1 drawn | MeshPhysicalMaterial
+SHAPE every cap < table < the game | instanced 3 drawn | MeshPhysicalMaterial
+SHAPE every print < table < the game | instanced 1 drawn | MeshStandardMaterial | casts
+SHAPE every liquid < table < the game | instanced 5 drawn | MeshPhysicalMaterial see-through own shader
+SHAPE tablethingashtray_1 < ashtray < table | plain | MeshPhysicalMaterial see-through own shader
+SHAPE tablethingashtray_2 < ashtray < table | plain | MeshPhysicalMaterial
+SHAPE tablethingbeer-case_1 < beer_case < table | plain | MeshPhysicalMaterial
+SHAPE tablethingbeer-case_2 < beer_case < table | plain | MeshPhysicalMaterial
+SHAPE ranking_card < table < the game | plain | MeshStandardMaterial
+SHAPE ranking_card face < ranking_card < table | plain | MeshStandardMaterial
+SHAPE table.caster < the game < Scene | plain | MeshBasicMaterial | casts
+SHAPE head < Scene < sal_head_mount | plain | 70 shape weights | MeshStandardMaterial own shader
+SHAPE cigar < head < Scene | plain | MeshStandardMaterial | casts
+SHAPE cigar_3 < cigar < head | plain | MeshStandardMaterial | casts
+SHAPE eyeball_L < head < Scene | plain | MeshStandardMaterial own shader
+SHAPE eyeball_R < head < Scene | plain | MeshStandardMaterial own shader
+SHAPE sal_jacket < sal_skeleton < Scene | skinned | 51 bones | MeshPhysicalMaterial own shader | casts
+SHAPE sal_body < sal_skeleton < Scene | skinned | 51 bones | 1 shape weights | MeshStandardMaterial own shader
+SHAPE vince_body < Armature < Scene | skinned | 50 bones | MeshStandardMaterial own shader | casts
+SHAPE vince_jacket < Armature < Scene | skinned | 50 bones | MeshPhysicalMaterial own shader
+SHAPE head < vince_head < Group | plain | 68 shape weights | MeshStandardMaterial own shader
+SHAPE eyeball_L < head < vince_head | plain | MeshPhysicalMaterial own shader
+SHAPE eyeball_R < head < vince_head | plain | MeshPhysicalMaterial own shader
+SHAPE toothpick < head < vince_head | plain | MeshStandardMaterial
+SHAPE donnie_body < donnie_skeleton < Scene | skinned | 51 bones | MeshPhysicalMaterial own shader | casts
+SHAPE donnie_sleeves < donnie_skeleton < Scene | skinned | 51 bones | MeshPhysicalMaterial own shader
+SHAPE eyeball_L < donnie_head < Scene | plain | MeshPhysicalMaterial own shader
+SHAPE eyeball_R < donnie_head < Scene | plain | MeshPhysicalMaterial own shader
+SHAPE head < donnie_head < Scene | plain | 57 shape weights | MeshStandardMaterial own shader
+SHAPE teeth_upper < donnie_head < Scene | plain | 2 shape weights | MeshStandardMaterial own shader
+SHAPE teeth_lower < donnie_head < Scene | plain | 16 shape weights | MeshStandardMaterial own shader
+SHAPE room.walls < room.walls < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.floor < room.floor < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.door < room.door < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.kegs < room.kegs < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.crates < room.crates < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.shelf < room.shelf < the game | plain | MeshPhysicalMaterial see-through own shader
+SHAPE room.lamp < room.lamp.swinging < room.lamp | plain | MeshPhysicalMaterial own shader
+SHAPE room.lamp.inside < room.lamp.swinging < room.lamp | plain | MeshBasicMaterial own shader
+SHAPE room.lamp.bulb < room.lamp.swinging < room.lamp | plain | MeshBasicMaterial
+SHAPE room.lamp-chain < room.lamp-chain < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.fan < room.fan < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.fan.rotor < room.fan < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.beads.strands < room.beads < the game | instanced 25 drawn | MeshPhysicalMaterial own shader
+SHAPE room.beads.rail < room.beads < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.neon-sign < room.neon-sign < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.neon-sign.tube < room.neon-sign < the game | plain | MeshBasicMaterial own shader
+SHAPE room.dartboard < room.dartboard < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.radio < room.radio < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.phone < room.phone < the game | plain | MeshPhysicalMaterial own shader
+SHAPE room.calendar < room.calendar < the game | plain | MeshPhysicalMaterial own shader
+SHAPE world.smoke.sheets < world.smoke < room.smoke-in-the-room | plain | MeshBasicMaterial see-through own shader
+SHAPE world.smoke.threads < world.smoke < room.smoke-in-the-room | plain | MeshBasicMaterial see-through own shader
+SHAPE shop.house-card.lit < shop.scene < the game | plain | MeshStandardMaterial own shader
+SHAPE shop.print.field.0 < shop.print.pictures < shop.scene | plain | MeshStandardMaterial own shader
+SHAPE shop.slot.paper < shop.scene < the game | plain | MeshStandardMaterial | casts
+SHAPE shop.things.shadow < shop.scene < the game | plain | MeshBasicMaterial | casts
+SHAPE shop.things.still < shop.scene < the game | plain | MeshStandardMaterial own shader
+SHAPE ui.words.rough.unlit < ui.words < the game | plain | MeshBasicMaterial see-through
+SHAPE ui.words.rough.lit < ui.words < the game | plain | MeshStandardMaterial
+LIGHT world.light.man-top-sal < world.lights < Scene | SpotLight | level 6.200 | no shadow
+LIGHT world.light.man-fill-sal < world.lights < Scene | SpotLight | level 1.880 | no shadow
+LIGHT world.light.man-top-vince < world.lights < Scene | SpotLight | level 6.200 | no shadow
+LIGHT world.light.man-fill-vince < world.lights < Scene | SpotLight | level 1.880 | no shadow
+LIGHT world.light.man-top-donnie < world.lights < Scene | SpotLight | level 6.200 | no shadow
+LIGHT world.light.man-fill-donnie < world.lights < Scene | SpotLight | level 1.880 | no shadow
+LIGHT world.light.lamp < world.lights < Scene | SpotLight | level 4.107 | casts, map 1024 x 1024, made anew each draw true
+LIGHT world.light.neon < world.lights < Scene | PointLight | level 11.940 | no shadow
+LIGHT world.light.fill < world.lights < Scene | HemisphereLight | level 1.500 | no shadow
+LIGHT world.light.lamp-bounce < world.lights < Scene | HemisphereLight | level 1.176 | no shadow
+DONE

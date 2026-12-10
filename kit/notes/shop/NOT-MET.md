@@ -495,3 +495,25 @@ Rulings since the last block, by their numbers: B5561 (7:16 PM), B5565 (7:22 PM)
 - NOT MET, carried: the picture's branch not named; the paper's half and the lens's hand pushed and not offered;
   the field 58.5 mm on 88; sheet 06's smoke; no flame or spark; the pale specks; H7; the snap by an unturned
   wrist (the hands'); H5 (b); src/core/required-keys.json lacks the three shop keys (the engine's).
+
+## ADDED 9:57 PM MT, Dec 9, 2026 (clock read)
+
+- THE SNAP'S FRAME on the unpushed merge 6172cdd8 (04993a41 with the first table's 1a697d61), MEASURED by the page
+  file (16 of 16, 235.1 s): eye 88 and 179,484, lens 23 and 94,304, together 111 and 273,788. NOT MET. On 04993a41
+  (16 of 16, 238.6 s): lens 22 and 94,292, together 110 and 273,776.
+- THE PRINT IN ITS OWN PICTURE (P15 in PRINT-PICTURE-BARS.md): 54,220 px of 262,144 on 6172cdd8, rough and film.
+  Row red, no mend; the mend's line is the first table's (the print in the room on T + printOutTicks).
+- THE ROADS TO THE BARS, each a sum or a read, no build: lower-detail shapes (`node kit/notes/shop/scratch/held/levels.mjs`):
+  110 and 251,770, or 102 and 218,208 with the outside shapes left out; the road is closed by the lead's B5643 (1).
+  The spread over frames with the world kept at the snap's tick: LENS-SPREAD-WORDS.md, words only, waits on the
+  lead's ruling.
+- THE SHOP'S WHOLE GROUP on 04993a41 (`npx vitest run tests/shop.`, 1,918.3 s): 87 files, 86 passed, 1 failed;
+  1,060 tests, 1,051 passed, 1 failed, 8 expected to fail. The one: flareglow (c), 0.614 against 0.35; the light's
+  and the line's by the lead's B5643 (4).
+- THE TWO SEED 2 TABLE ROWS (tests/table.loosesteps, tests/table.fansteps: "the table's steps over 60 mm: expected
+  2 to be 0"), red on 03a3a855 in the whole tree (206.8 s, 292.5 s). MEASURED by the scratch read
+  zz.cardsteps.scratch.test.ts: card.10 60.14 mm and card.39 60.52 mm at tick 31056, the same byte for byte on
+  03a3a855, 2e27b546 and the joiner's f5032321. The line's, not the halves'. The joiner STATES the first red link
+  as merge 19c93e12 of the men's a093d006, code commit ab14c7dc (B5178: no revert without the lead's word).
+- L2 with the hands' second hold (scratch zz.handshold2.scratch.test.ts on 03a3a855): 0 of 3,645 places inside a
+  finger on show and at the press; nearest the middle finger, 38.4 mm outside. On a tree with the hands' solve: UNKNOWN.
