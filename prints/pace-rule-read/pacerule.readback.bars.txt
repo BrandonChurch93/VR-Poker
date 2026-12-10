@@ -1,0 +1,75 @@
+THE READ BACK AT d: THE BARS, BEFORE THE BUILD (the lead's B5537 (3) to (5)), Dec 9, 2026, written 6:08 PM MT
+The holds' builder. Written and committed before a line of the build. ONE scratch build, on a branch of its own
+(scratch/men_glass_holds_builder-paceback) over the TEST commit 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950, whose rows of
+tests/men.pacestep stand at the bar 0 and are not edited. Named to no one. The scratch build 5e9d57b0 and the table by
+clip and step are closed (B5537 (1), (2)); nothing of them is in this build but what the rule below says again.
+
+THE RULE BUILT. The shoulders' drawn turn goes toward the band's turn by no more than the pace of that drawn step,
+counted from where the pace drew it on the step before. That turn is found on each drawing by reading the band's turn
+on the action's drawn steps behind it, no more than d of them, never before the action's first drawn step and never
+before the look's own change, and walking forward from the furthest one read, each step no longer than its pace:
+X = the band's turn d steps back (or the turn before the action, where the action has fewer steps behind);
+X = X + clamp(the band's turn on step m - X, the pace of m), m up to the step drawn. d = 4 for Vince, 8 for Donnie (the
+lead's B5537 (3), as the sums carry). One rule in src/scenes/men/sip.ts for both men; src/scenes/men/headsum.ts the
+same in the same commit (B4700 (4)); in src/scenes/vince/built/man.ts and src/scenes/donnie/built/man.ts the callers'
+hand-over alone (the lead's yes on scratch, B5537 (5)); one line goes to the men's scenes' builder with the files and
+the lines, and nothing of it is named before his yes.
+
+THE READ BACK ASKS THE TURN ALONE (B5537 (4)). The faces' owner's yes is in hand (his mail of 6:04 PM MT, on
+agent/tripo-heads-in-game c6afede2): (a) turnAt gives the head's and the shoulders' turn of faceAt bit for bit on every
+tick for both men at any look (his read of src/faces/face.ts and tests/faces.turn-at; STATED by him, not measured by
+me); (b) src/scenes/men may call it for these reads in this one scratch build. So each read back asks turnAt, not
+faceAt. The count of whole asks is printed beside the count of turn asks, by tests/men.headcost's own counting (it
+counts the two apart). Read on the build, by me: on the 185 starts of tests/men.pacestep the drawn turn against the sum
+of prints/pace-rule-read/pacerule.kind1.print.txt (the depth sum was made with whole asks' turns; if turnAt's turn
+stood off faceAt's the rows would not read the sum's 0).
+
+THE BARS, as written in prints/pace-rule-read/pacerule.kind1.bars.txt (73b11caf), with what B5537 adds:
+K1. tests/men.pacestep reads 0 steps over the pace on every row of both men (0 of 122, 549, 550; 151, 606, 609, 606).
+    A row over 0 stays red by name with its number; no pin is fitted.
+K2. No row higher than on 5e9d57b0 (9, 63, 62; 17, 68, 65, 68) and no kind of it higher (both free 9, 62, 61 and
+    9, 36, 33, 36; free then held 0, 1, 1 and 8, 32, 32, 32).
+K3. The 15 added cases of the faces' owner's print at 0 (5e9d57b0: 1 of 15).
+K4. The lag: on no read step of the 185 starts the drawn turn further than 1.00 degree from the base's (the sum: 0.85
+    for Vince at 4 back, 0.57 for Donnie at 8).
+K5. The wrists: on no drawn tick of the nights of seeds 1987 and 2, both tiers, a wrist further than 8.0 mm from where
+    the base has it.
+K6. The nights' traces against the base: the count of lines that differ, by kind. Counts, no bar.
+K7. READ ON THE BUILD ITSELF, NOT BY RECKONING (B5537 (3)): tests/men.headcost run on the build, both seeds. The bar: no
+    man's asks a sum, on a night's average, over twice the row's pin (Vince 9.30 on seed 2 and 9.92 on seed 1987,
+    Donnie 11.60 and 11.64). Counted against it: the whole asks and the turn asks TOGETHER (a turn ask is cheaper than a
+    whole one; counted as one so that the bar is not read wider by the change of the ask). Both counts printed apart.
+    THE TWO COUNT ROWS of tests/men.headcost ("the read is made, and its counts are the ones the row below says"), not
+    edited, no pin moved, named beforehand with both numbers each:
+      seed 2:    the pin "Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most"; the reckoning for whole
+                 asks at d: Vince 6.80 a sum, 18 at the most; Donnie 10.78 a sum, 32 at the most;
+      seed 1987: the pin "Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most"; the reckoning:
+                 Vince 7.25 a sum, 28 at the most; Donnie 10.82 a sum, 32 at the most.
+    The rows count whole asks alone. With every read back asked of turnAt they are to read their pins (green) and the
+    turn asks a sum to stand near the reckoning less the pin (Vince 2.15 and 2.29, Donnie 4.98 and 5.00, or under:
+    where the face's row and the body's differ a whole read asks twice and a turn read once). If a read back still
+    makes a whole ask the rows go red: then they stay red by name with both numbers, and nothing is edited.
+    And no test dies of its time; no timeout is lengthened; a row that dies of its time stops the build and is mailed.
+K8. tsc 0; tests/men.headturn 2 of 2 with its pins untouched; tests/faces.eye-disc-drawn 10 passed, 4 expected fail;
+    tests/scene.men.holds 15 of 15; tests/men.joinread 3 of 3; tests/men.startcost as on the base (its bar: the pace
+    writes every bone no more than once more than a drawing with no pace; the read backs pose other steps inside the
+    pace's one read); the three whole-night files each alone. The men's group whole is NOT run (B5537).
+K9. No other test line edited, no pin moved, nothing named to anyone before the lead's word.
+
+WHAT THE RECKONING LEFT OUT, READ ON THE BUILD AND PRINTED (B5537 (3)), by a scratch copy of tests/men.headcost that
+lists every sum (laid on the commit clean by the run's script and taken away after; a count on the commit plus one
+probe file, said so wherever quoted):
+  - what one read back asks on the build (turn asks and whole asks in a sum, by the count of steps read back), against
+    the reckoning's "each read back asks what 5e9d57b0's one read asked";
+  - the sums at the action's drawn step 17 or later (the reckoning: 62 and 79 of Vince's, 119 and 112 of Donnie's on
+    seeds 2 and 1987): how many there are on the build and what they ask. The build does NOT leave those reads out
+    (the sum of kind 1 did not; leaving them out is another rule and is not built).
+THE MEN'S STEP IN MS A TICK, PRINTED, NO BAR (B5537 (3)): on the base (16fbd8cb) and on the build, seeds 2 and 1987, the
+same probe's night of 40,000 ticks stepped a tick at a time: the wall time of all the steps over the ticks (ms a tick,
+the whole game's step with the men's in it), and the heads' sums' own time (us a sum, as the rows print). One run each
+on this machine with nothing beside it; a clock, moves with the machine; no bar. The drawer's side (the two man.ts):
+the ms a drawing that tests/men.startcost prints, base and build, no bar.
+
+NOT COVERED, by name: whether d steps back are enough on every night (the sum is 185 starts of one test); part B's
+line and sip.2's 5 steps (UNKNOWN by name; no read of them before the build, B5537 (6)); the look changed inside the
+action (a read back stops at the look's change and the walk starts from the furthest step read).
