@@ -1,0 +1,67 @@
+RED ROWS BY NAME ON THE UNREAD LINE'S TOP 3d532969e4cbbdee711ac2e2ff9962a75e84be64 (Z131, agent/whole-game-upper-unread-2 since 7:38 AM MT, Dec 10, 2026), each with its owner.
+Written by the joiner, clock read 10:37:24 AM MT, Dec 10, 2026, AHEAD of any word: this hash is NOT the tip. The tip is bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 and moves only on the lead's word. By B5839 (5) this print is sent to no owner by the joiner.
+THE COUNT: 35 against 36. 26 unit rows red by value and 9 browser rows. The 36 of the tip (red_rows.bfa3d3fa.print.txt) less one: Vince's film head's rest row of tests/faces.head.vince.test.ts. Off the list: none in any read below. The browser whole on this hash is NOT ENDED at this writing: 53 of 83 files (STATED by the third reader, 10:27 AM); the 30 files not ended are UNKNOWN here.
+THE LINKS ABOVE THE TIP: Z130 b072d53828ee3c46ccc9ae7de3523b5aed346bcf (Vince's head's 85a2bb58: his film head at two paths and shape_pins.points.json); ea76e03e5e66dcc887ca2289add74dfab0f0b201 (the join's made files: portrait-vince.png, portraits.json, src/scenes/vince/built/head.json); Z131 3d532969 (the holds' 40bf6843: holds.measured.json and lips.measured.json, 1 line each). 8 files differ from the tip; no test file.
+THE READS ON THIS HASH:
+ - MEASURED by me: tsc exit 0; build exit 0; the three (1 file each) 5 of 5, 12 of 12, 6 of 6; tests/scene.men.holds 15 of 15, tests/men.sipaim 8 of 8, tests/men.lipsplace 6 of 6; tests/scene.vince.actions 4 of 4 and tests/scene.vince.body 10 of 10 (B5652 (4)); the nights' list in 5 commands, 30 files, 215 rows, 215 passed, 0 failed, 0 skipped (the placer's file alone among them, 2 of 2). NOT read by me on it: the unit files in parts. tests/faces.head.vince.test.ts was read by me on ea76e03e (1 file, 47 rows, 10 failed), whose head files are the same.
+ - STATED by the back reader (END 10:36:53 AM): `npx vitest run --project unit` in ONE run, 728 files, 6,329 rows, 6,214 passed, 27 failed, 56 expected failures, 32 skipped, 0 fell on time, 5,588 s; the 27 are the 26 below and tests/tools.media's clip row (not readable there for disk). Row by row against his whole on bfa3d3fa: 1 row differs, failed to passed, Vince's film head's rest row.
+ - STATED by the third reader (line of 10:27:34 AM; begun 7:39:44 AM; NOT ENDED): the browser group, 53 of 83 files ended, 234 rows, 9 failed, the 9 browser rows below, none off the list.
+Owner = the builder a ruling of the lead or the notes name as the row's mender; where none is named, the builder whose branch brought the row. Values of unit rows are from my read on bfa3d3fa unless a value is given here, and the back reader states the same rows red on this hash; values of browser rows are the third reader's on this hash (STATED).
+
+SAL'S HEAD (/root/head_try2_depth_six), 9 rows
+ 1. tests/scene.sal.lip-rim.test.ts, film: 3.19 mm against 3.
+ 2. tests/scene.sal.rough-lid-dots-and-crease.test.ts, B2474 (3)(a): rough R outer upper lid dark dot px 1 against 0.
+ 3. the same file, B2474 (3)(b): rough R rim p10 lum 129.6586 against at most 98.
+ 4. tests/head.sal-b4038-laugh-lower-row.test.ts, rough level: 0.207 against at least 0.25.
+ 5. the same file, rough seat: 0.226 against at least 0.25.
+ 6. tests/scene.sal.lid-rim.browser.test.ts line 259: blink_half eyeL(vR) rough 189.5 > film 174.2 + 15 (diff +15.3).
+ 7. tests/scene.sal.lower-lip-step.browser.test.ts line 313: film steepest 8-col fall 12 against 7.9.
+ 8. tests/scene.sal.b2701-iris-lower-arc.browser.test.ts line 193, film: notch 2 px on both eyes against 1 px.
+ 9. the same file, rough: eyeR notch 2 px against 1 px.
+
+THE FIRST MOUTH (/root/mouth_inside_builder), 3 rows
+10. tests/pipeline.mouth.bytes.test.ts, sal rough: the landed file's sha256 is not what his fit builds (B5191 (4): the refit comes as ONE commit).
+11. the same file, sal film: the same.
+12. tests/faces.sal-laugh-eye-arch.test.ts line 333, film: eyeL sag/w 0.05012 against 0.05.
+
+THE SECOND MOUTH (/root/mouth_builder_second), 1 row
+13. tests/scene.donnie.mouth-inside.test.ts, film: lower row 12 px against 19, 0.6316 against 0.58. (B5586 (1): stays red by name.)
+
+VINCE'S HEAD (/root/vince_head_second), 10 rows
+14 to 23. tests/faces.head.vince.test.ts: 10 rows, 5 on the film head and 5 on the rough head (on each: the toothpick beside F2's in its four cells; in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip, -0.00194 film and -0.00246 rough against -0.0003; at every tenth of the laugh's rise the middle line; the inner end hidden; in his closed faces the toothpick comes out between the lips). The 11th of the tip's list, the film head's row "at rest none of the mouth's light parts shows between the lips", is green since 85a2bb58.
+
+THE MEN (/root/generated_men_builder), 2 rows
+24. tests/men.pacestep.test.ts, Vince, cutting sip.1: '79 of 549' against '64 of 549'.
+25. the same file, Vince, cutting sip.2: '78 of 550' against '63 of 550'. (B5467 (4): both stay red by name.)
+
+THE TABLE (first /root/table_builder_twenty, second /root/table_builder_twentyone; B5629 (1): the shop's builder traces them), 2 rows
+26. tests/table.loosesteps.test.ts, rough, the whole night of seed 2: steps over 60 mm 2 against 0.
+27. tests/table.fansteps.test.ts, rough, the whole night of seed 2: steps over 60 mm 2 against 0. (B5178: no revert of ab14c7dc without the lead's word.)
+
+THE LIGHT (/root/world_light_m193), 3 rows
+28. tests/world.donnie.eyewhite.test.ts line 212, rough: 13.3 deg L_white lum 158.7 under L_lid lum 170.1.
+29. the same file line 227, film: 13.3 deg shaded-side drop -1.1 against 10.
+30. tests/shop.flareglow.browser.test.ts line 284, row (c): 0.604 against 0.35.
+
+THE PAGE (/root/page_dist_builder), 1 row
+31. tests/page.b3635-reload.test.ts line 379, film: 61.046 s against 5 s on a software-drawing machine (65.722 s on bfa3d3fa).
+
+SAL'S SCENE (/root/sal_scene_second, B5755), 4 rows: row 1 of tests/scene.sal.idle-sipcut.test.ts in its four parts
+32. his right wrist: the first cut the row names, hand_R 78.8 mm.
+33. his left wrist: the first cut the row names, hand_L 102.9 mm.
+34. his right hold: hold R 76.8 mm.
+35. his left hold: hold L 104.5 mm.
+
+NOT IN THE 35, BY NAME:
+ - N1 tests/page.b3635-reload.test.ts, rough: passed in the third reader's whole on this hash at 4.63 s against 5 s (STATED); never called MET.
+ - T1 tests/table.steady-alloc and T2 tests/page.b4797-uploads film, red by turns (B5419 (4)): T2 read green on this hash in the third reader's whole (STATED); T1 green in the back reader's unit whole (STATED: not among his 27). They stay on the list.
+ - tests/ui.placer-budget.test.ts, seed 1987 (B5761, recorded, not on the list): alone in nights on this hash 2 of 2 (MEASURED, 9:43 AM). To be read alone once more right before any lay on the line for main.
+ - tests/tools.media.test.ts, the clip row: NOT READABLE on my machine nor the back reader's (disk; work.freeDiskGb asks 5 GB). Last read by the third reader on 8fe04290, 32 of 32 (STATED).
+ - tests/scene.men.holds.test.ts, Vince's lips.measured row: red on ea76e03e (off the list, B5848 (3)), green on this hash by the holds' 40bf6843 (MEASURED by me, STATED by the back reader).
+UNKNOWN on this hash, skipped by the files' own conditions on the back reader's machine (32 rows, STATED by him): tests/blender.sal 14, tests/look.clay 2, tests/look.lip 4, tests/look.winding 4, tests/look.rides 1, tests/pipeline-faces 2, tests/scene.vince.actions 2, tests/scene.vince.body 2, tests/scene.vince.loading 1. Of these the four rows of tests/scene.vince.actions and tests/scene.vince.body are read on my machine, green (B5652 (4): they stand on my read alone). The others I did not read on this hash.
+
+FOUND FAULTS, carried by the lead, not test rows, not counted, not closed, not called MET; F1 to F3 put on the named list by B5838 (3), F4 named a found fault by B5839 (4). Read on 1713e7ab and bfa3d3fa; NOT read again on this hash:
+ F1. The table's draws on rough: 25 of 20.
+ F2. Sal's head group on rough: 5 of 4 draws.
+ F3. Donnie's head group on rough: 5 of 4 draws.
+ F4. Vince's rest mouth (Z119) moves px outside the mouth's box in the film still at 3x: 35,487 px outside the "tenth" box, 2,151 outside the widest (both readings of the box stand, B5848 (1)).
