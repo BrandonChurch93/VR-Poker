@@ -384,3 +384,33 @@ State at 12:29 PM MT, Dec 9:
   reach 0.060. 3. lower lip's top rim over the body (B2338 (8)),
   at rest on the page: 1.297; must reach 1.29 or less.
   Next: row 1 by files, no build before its bars are committed.
+
+## State at 7:42 PM MT, Dec 9 (B5557 (3): row 1's ONE trial, u1)
+
+- Row 1: the upper lip's height beside the middle in the laugh
+  (B2312 (6), film). Bars U1 to U6 in NOT_MET.md (eb55bb76a,
+  before any build).
+- u1: /dev/shm/t/u1.film.glb c19df4c3, 9,909,776 B, made from
+  the standing raw film ecafd11e by lip_lift.py --tier film
+  --shape mouthSmileLeft --mm -0.3 --y-full -83.8 --y-none -80.5
+  (out /dev/shm/t/u1a.film.glb 1b3fadc8), then the same with
+  --shape mouthSmileRight on u1a. Reports
+  trial_u1_lip_lift_report_film_step_1/2_*.json. Rough: the
+  standing 0ede6f9a. Scratch; named to the lead alone.
+- MEASURED: U1 0.949, 0.931, 0.913, 1.173 (4d6127d2f); U2 by the
+  tool's reports and a scratch read (two buffer views differ,
+  the two shapes' values; 15,756 points; 7 draws; no image);
+  U5 2,098 px differ on gl, 2,077 on ss at the peak from the
+  seat (trial_u1_px_differing_*.json, 622791dd1); stills in
+  /dev/shm/g/u1/st. U3 and U4 unread: the parts run.
+- The parts: trial_film_alone_chain_in_a_private_copy.sh u1
+  c19df4c3 WHICH, queue jobs 0984 (fit) to 0998 (7l), in the
+  order fit 1 2 3a 3b 3c 8 4 9 5 5r 6 6n 7f 7l. Outputs
+  /dev/shm/g/u1s (log.txt, u1.rows.afterW.json,
+  u1.prog.afterW.txt, u1.byname.afterW.txt). The copy
+  /dev/shm/x/fold.u1, scratch /dev/shm/x/rr.u1, rr3.u1.
+- Cleared at 7:41 PM for room: n1's chain scratch
+  (/dev/shm/x/rr.n1, rr3.n1) and /dev/shm/e1. Kept: n1's copy
+  fold.n1, its head files, and the two still records proofs
+  name (/dev/shm/g/keep). /dev/shm 914 MB free after.
+- Job 0982 (n1's lids) was stopped; n1 is closed (B5557 (1)).
