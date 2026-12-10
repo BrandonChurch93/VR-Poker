@@ -865,3 +865,8 @@ State at 12:29 PM MT, Dec 9:
   26.3 and 288 against 276 at 13.3. Nothing built; film ears NOT MET by name. Next: the rough ears with the same committed
   tool (the earlier scratch test stands as no record): words with bars first, then a count in memory; no build. Next queue
   number 1054.
+- 4:29 AM MT, Dec 10: the rough ears (words and bars 875ce0bc1; tool 22e6beb43; job 1054): rule R reads red (5 turned over
+  and 4 newly against normals at rest; greatest move 3.063 mm against 1.50; seat ours nearer over 3 mm at his left ear 337
+  against 123 at 26.3). Nothing built. All six items of B5784 (5) are now counted; none built; the ONE build unspent.
+  Next: a read by files alone, no mend, of an UNKNOWN of the area-0 read: whether the triangles of area 0 at rest come to
+  the front from the seat at the blink and at the laugh's peak. Next queue number 1055.

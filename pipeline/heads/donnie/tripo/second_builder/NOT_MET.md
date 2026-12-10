@@ -2720,3 +2720,39 @@ THE BARS:
 5. The same from the seat mirrored, at both angles: not more than standing.
 If a bar reads red: I write which and by how much and build nothing. If every bar reads met: I mail the count; a build is
 the lead's to rule.
+
+## 4:29 AM MT, Dec 10: the rough ears, rule R COUNTED in memory: red on four bars; NO build
+
+Job 1054 ran the pushed tool (22e6beb43) from commit 875ce0bc1 (0 files differing by its record). Proof:
+`ear_move_arithmetic_on_a_tier_standing_rough.json` (rough 0ede6f9a). A count in memory, not a file: no head file was
+written, none changed. Its lines before the move gave the standing numbers of the laid-close ears reader (339 and 320 over
+3 mm; greatest 3.83 and 3.73 mm).
+
+MEASURED by the tool's print (his left ear, his right ear; 2 rounds at each; 31 and 44 points moved, mean move 1.325 mm,
+266 triangles with a moved corner, 34 states read):
+
+| bar | the count | reads |
+|---|---|---|
+| 1 his seen points over 3 mm | 0, 0 (standing 339, 320) | met |
+| 1 over 2 mm; greatest | 812, 577 (standing 1,799, 2,163); 2.89, 2.47 mm | met |
+| 2 turned over | 5 at rest; 152 over the 34 states | RED by 5 at rest |
+| 2 newly against their points' normals | 4 at rest; 142 over the 34 states | RED by 4 at rest |
+| 2 of area 0; places split | 0; 0 | met |
+| 3 points moved outside the boxes | 0 | met |
+| 3 greatest move | 3.063 mm against 1.50 mm (59 moves over 1 mm) | RED by 1.563 mm |
+| 4 seat 26.3, ours nearer over 3 mm | 337, 4 (standing 123, 4) | RED at his left by 214 px |
+| 4 seat 13.3, ours nearer over 3 mm | 1,425, 45 (standing 529, 41) | RED by 896 and 4 px |
+| 4 seat, his nearer over 3 mm | 460, 0 (standing 863, 15) at 26.3; 1,843, 0 (standing 3,491, 60) at 13.3 | met |
+| 5 seat mirrored 26.3, ours nearer over 3 mm | 20, 312 (standing 13, 142) | RED by 7 and 170 px |
+| 5 seat mirrored 13.3, ours nearer over 3 mm | 100, 1,239 (standing 66, 553) | RED by 34 and 686 px |
+| 5 seat mirrored, his nearer over 3 mm | 19, 649 (standing 19, 907) at 26.3; 71, 2,606 (standing 75, 3,658) at 13.3 | met |
+
+The differences are by my own subtraction of the tool's numbers.
+
+Bars 2, 3, 4 and 5 read red: nothing is built on rule R on the rough. The rough ears stay NOT MET by name (339 and 320 of
+his seen points over 3 mm, greatest 3.83 mm), not mended. No bar is moved.
+
+WHERE MY LIST STANDS (B5784 (5)), each by a count in memory with its proof pushed, none built: rough brows red (rules H,
+K, L, M, S); film brows red (b4 built once on scratch, red; rules K, L, M, S red); rough ears red (R); rough hairline red
+(Q); film ears red (R); film hairline 0 of his seen points over 3 mm (nothing to move). The ONE build of B5784 (3) stays
+unspent.
