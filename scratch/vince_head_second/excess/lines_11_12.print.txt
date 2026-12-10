@@ -1,0 +1,55 @@
+LINES 11 AND 12 ON THE PLACED PAIR 85a2bb58: THE ONE LIT DRAW OF THE LEAD'S B5912 (2). A PRINT; no bar made, moved or reworded.
+Vince's second head builder. Clock read at this writing: 9:12:30 AM Mountain, Dec 10, 2026.
+Tool: scratch excess/lit_rest_film.sh, pushed at d893ed26 BEFORE its run (run 9:10:29 AM to 9:12:01 AM). ONE draw, film only,
+written to /dev/shm/vh_lit, the browser's scratch to /dev/shm/vh_w; root free read 2416M before and 2416M after.
+The bars are those of the two tools as pushed on agent/head-vince-lipline-bars 246ee094 (lips_line_rest.py, upper_lip_red_row.py
+with lips_rest_outline.py); U1's no more than 4 and U3's no more than 2 are the lead's allowances with no measured basis beyond
+the copy's 0 (B5358). The rough still is the lit still I hold of the placed rough b8de1b3f (no draw).
+
+A THING I SAID WRONG, SAID FIRST. Reports 185, 187 and 188 said I hold no lit still of film 4bcaaff2 at rest. That was WRONG.
+The still this draw gave has sha256 9a35bcdb143496be1b3b042a725f8c909cb3e74d7a89fcbfa14b5d2ec164fb14 (1,246,547 B), and that is,
+byte for byte, the seat rest cell of the page draw I held since 4:32 AM (lower4/drawB/vince_film_seat_rest.png, same sha256 read
+by sha256sum in the same run). The draw was therefore not needed: lines 11 and 12 could have been read from the held still with
+no draw. What the draw adds is the proof that the page's seat rest cell and the tools' lit still are one picture on film (the
+same was read on rough before the draw: a6873d5f... both).
+
+THE TOOL'S OWN OUTPUT, WHOLE
+BEFORE 9:10:29 AM: mem avail 7200 MB; root free 2416M; shm free 3979M; head 4bcaaff2541e780a61e9c549424e8c0e0a355568; game a47f466e2f4d11cdef65c575f29c4b79b0c02634; drawer 0062428fce5052cc0a308b20e8c2af97173381bd
+draw exit 0 in 91 s
+/dev/shm/vh_lit/vince_film_cam_rest.png
+1246547 vince_film_cam_rest.png
+AFTER 9:12:00 AM: mem avail 7181 MB; root free 2416M; shm free 3978M; game tree status: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+== the still: 9a35bcdb143496be1b3b042a725f8c909cb3e74d7a89fcbfa14b5d2ec164fb14 1246547 B | the seat rest cell I hold of the same film (drawB): 9a35bcdb143496be1b3b042a725f8c909cb3e74d7a89fcbfa14b5d2ec164fb14 | the rough lit still: a6873d5f7f2c1a4056108926f2161d38517b54ce84990538332750459a0f60e6
+== LINE 12: lips_line_rest.py
+lips_line_rest film row y 366 | R1 share 0.583 against no less than 0.51 MET | free of the stick 0.472 (no bar) | R2 56 at x 642 against no more than 20 NOT MET
+lips_line_rest rough row y 365 | R1 share 0.484 against no less than 0.51 NOT MET | free of the stick 0.486 (no bar) | R2 13 at x 641 against no more than 20 MET
+NOT MET: film R2; rough R1
+exit 1
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 366 | U1 columns with none 12 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 7 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 18 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 9 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+NOT MET: film U1; film U3; rough U1; rough U2; rough U3
+exit 1
+DONE 9:12:01 AM
+
+EACH LINE AGAINST ITS BAR (MEASURED, the rows above)
+  LINE 11, the upper lip's red at rest (upper_lip_red_row.py)
+    film  U1 columns with no upper lip of the 28: 12 against no more than 4      NOT MET (film U1)
+    film  U2 middle px high over the 28: 2.0 against 2.0 to 4.0                    MET
+    film  U3 7 of the 11 middle with none, middle 0.0, against no more than 2 and no less than 1.0   NOT MET (film U3)
+    film  U4 lower lip middle 1.0, greatest 9, against 1.0 and no more than 9      MET
+    rough U1 18 against no more than 4                                             NOT MET (rough U1)
+    rough U2 0.0 against 2.0 to 4.0                                                NOT MET (rough U2)
+    rough U3 9 with none, middle 0.0                                               NOT MET (rough U3)
+    rough U4 middle 1.0, greatest 9                                                MET
+  LINE 12, the lips' line at rest (lips_line_rest.py)
+    film  R1 share 0.583 against no less than 0.51                                 MET
+    film  R2 56 levels at x 642 against no more than 20                            NOT MET (film R2)
+    rough R1 share 0.484 against no less than 0.51                                 NOT MET (rough R1)
+    rough R2 13 levels at x 641 against no more than 20                            MET
+  NOT MET by name: film U1, film U3, rough U1, rough U2, rough U3 (line 11); film R2, rough R1 (line 12). UNKNOWN: none.
+
+AGAINST THE FILM BEFORE THE LOWER FOUR (ce2108cb, its lit still c02ea7ec..., read before): every number above on film is the
+same number as then (U1 12, U2 2.0, U3 7 and 0.0, U4 1.0 and 9, R1 0.583, R2 56 at x 642). By a read of the two stills px by px:
+4 px differ in the whole 1280 x 720 picture, the greatest by 10 levels, all at x 638..640, y 366..367. Rough: the same still as
+then, so the same numbers. So the lower four's placing did not move line 11 or line 12 by any number here.
