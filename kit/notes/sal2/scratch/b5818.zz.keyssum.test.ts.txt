@@ -1,0 +1,121 @@
+// SCRATCH B5818 (2): THE SUM for the form "the hand closes on the keys" (FORM.b5810.md, d127220c). No file of the tree is changed:
+// the curl is laid on the six bones in this probe, after man.drawAt, and (f), (g) are read by the rows' own sums before and after it.
+import * as THREE from "three";
+import { afterEach, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtPaths, joinFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { kindOf } from "../src/scenes/table/kinds";
+import { readTheList } from "../src/sound/testing/listread";
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const mm = (x: number) => (x * 1000).toFixed(1);
+const deg = (x: number) => ((x * 180) / Math.PI).toFixed(2);
+const SEEDS = (process.env.KM_SEEDS ?? "7,3").split(",").map(Number);
+const TIERS = (process.env.KM_TIERS ?? "rough,film").split(",") as ("film" | "rough")[];
+const SIX = (process.env.KM_SIX ?? "little_1_R,little_2_R,little_3_R,ring_1_R,ring_2_R,ring_3_R").split(",");
+const smooth = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+/** The form's one weight by the part's age: up 0 to 4, 1 till 66, down to 0 at 72. */
+const weightAt = (age: number): number => (age < 0 || age >= 72 ? 0 : age < 4 ? smooth(age / 4) : age <= 66 ? 1 : smooth((72 - age) / 6));
+const SKIN_ROOM_M = 0.0001;
+for (const seed of SEEDS) for (const tier of TIERS) it(`${tier} seed ${seed}`, async () => {
+  await readTheList();
+  // The largest curl each of the six joints has on any step of any clip of his own, read from the body's file.
+  const glb = await parseGlb(builtPaths(tier).body);
+  const most = new Map<string, { rest: THREE.Quaternion; axis: THREE.Vector3; ang: number; clip: string; key: number; keys: number; clipsN: number }>();
+  for (const name of SIX) {
+    const node = glb.scene.getObjectByName(name)!;
+    const rest = node.quaternion.clone();
+    const ri = rest.clone().invert();
+    let best = { ang: -1, axis: new THREE.Vector3(1, 0, 0), clip: "", key: -1 }, keys = 0, clipsN = 0;
+    const q = new THREE.Quaternion();
+    for (const a of glb.animations) for (const t of a.tracks) {
+      if (t.name !== `${name}.quaternion`) continue;
+      clipsN++;
+      for (let i = 0; i + 3 < t.values.length; i += 4) {
+        keys++;
+        q.set(t.values[i]!, t.values[i + 1]!, t.values[i + 2]!, t.values[i + 3]!).normalize();
+        const r = ri.clone().multiply(q);
+        if (r.w < 0) r.set(-r.x, -r.y, -r.z, -r.w);
+        const ang = 2 * Math.acos(Math.min(1, r.w));
+        if (ang > best.ang) { const s = Math.hypot(r.x, r.y, r.z); best = { ang, axis: s > 1e-9 ? new THREE.Vector3(r.x / s, r.y / s, r.z / s) : new THREE.Vector3(1, 0, 0), clip: a.name, key: i / 4 }; }
+      }
+    }
+    most.set(name, { rest, axis: best.axis, ang: best.ang, clip: best.clip, key: best.key, keys, clipsN });
+  }
+  console.log(`KS ${tier} seed ${seed} CLIPS: ${[...most].map(([n, m]) => `${n} most ${deg(m.ang)} deg off its rest (${m.clip} key ${m.key}; ${m.clipsN} clips, ${m.keys} keys) about its own (${m.axis.toArray().map((x) => x.toFixed(3)).join(", ")})`).join("; ")}`);
+  const twistOf = (name: string, qNow: THREE.Quaternion): number => {
+    const m = most.get(name)!;
+    const r = m.rest.clone().invert().multiply(qNow);
+    return 2 * Math.atan2(r.x * m.axis.x + r.y * m.axis.y + r.z * m.axis.z, r.w);
+  };
+  const wrap = (a: number) => (a > Math.PI ? a - 2 * Math.PI : a <= -Math.PI ? a + 2 * Math.PI : a);
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  off.push(registerSalHandSteps(man, config));
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  while (!(world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost")) night.engine.step(1);
+  const lost = world.tick;
+  const bones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
+  expect(bones.length).toBe(16);
+  const six = SIX.map((n) => man.root.getObjectByName(n)!);
+  const handR = man.root.getObjectByName("hand_R")!;
+  const names = new Set(bones.map((b) => b.name));
+  const skins: { mesh: THREE.SkinnedMesh; idx: number[]; top: string[] }[] = [];
+  man.root.traverse((o) => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh) return; const si = m.geometry.getAttribute("skinIndex"), sw = m.geometry.getAttribute("skinWeight"); if (!si || !sw) return; const idx: number[] = [], top: string[] = [];
+    for (let i = 0; i < si.count; i++) { let w = 0, bw = 0, bn = ""; for (let k = 0; k < 4; k++) { const b = m.skeleton.bones[si.getComponent(i, k)]; const x = sw.getComponent(i, k); if (b && names.has(b.name)) w += x; if (b && x > bw) { bw = x; bn = b.name; } } if (w > 0.5) { idx.push(i); top.push(bn); } }
+    if (idx.length) skins.push({ mesh: m, idx, top }); });
+  const v = new THREE.Vector3(), loc = new THREE.Vector3(), dq = new THREE.Quaternion();
+  type Read = { boneUnder: number; boneAges: number[]; least: number; leastAt: string; skinIn: number; skinAges: number[]; deep: number; deepAt: string; byBone: Map<string, number>; early: string[] };
+  const mk = (): Read => ({ boneUnder: 0, boneAges: [], least: Infinity, leastAt: "", skinIn: 0, skinAges: [], deep: 0, deepAt: "", byBone: new Map(), early: [] });
+  const base = mk(), form = mk();
+  const read = (R: Read, age: number, boxes: { id: string; size: readonly number[]; p: THREE.Vector3; qi: THREE.Quaternion }[]) => {
+    let under = 0;
+    for (const b of bones) { b.getWorldPosition(v); let top = -Infinity; for (const box of boxes) { loc.copy(v).sub(box.p).applyQuaternion(box.qi); if (Math.abs(loc.x) <= box.size[0]! / 2 && Math.abs(loc.z) <= box.size[2]! / 2) top = Math.max(top, box.p.y + box.size[1]! / 2); } if (top === -Infinity) continue; const h = v.y - top; if (h < R.least) { R.least = h; R.leastAt = `${b.name} at age ${age}`; } if (h < 0) { under++; R.byBone.set(`bone ${b.name}`, (R.byBone.get(`bone ${b.name}`) ?? 0) + 1); } }
+    if (under) { R.boneUnder += under; R.boneAges.push(age); }
+    let inside = 0;
+    for (const s of skins) for (let j = 0; j < s.idx.length; j++) { s.mesh.getVertexPosition(s.idx[j]!, v).applyMatrix4(s.mesh.matrixWorld); for (const box of boxes) { loc.copy(v).sub(box.p).applyQuaternion(box.qi); const d = Math.min(box.size[0]! / 2 - Math.abs(loc.x), box.size[1]! / 2 - Math.abs(loc.y), box.size[2]! / 2 - Math.abs(loc.z)); if (d > SKIN_ROOM_M) { inside++; R.byBone.set(`skin ${s.top[j]}`, (R.byBone.get(`skin ${s.top[j]}`) ?? 0) + 1); if (age < 40 && R.early.length < 12) R.early.push(`age ${age}: point ${s.idx[j]} of ${s.mesh.name}, heaviest on ${s.top[j]}, ${mm(d)} mm inside ${box.id}`); if (d > R.deep) { R.deep = d; R.deepAt = `${box.id} at age ${age}`; } break; } } }
+    if (inside) { R.skinIn += inside; R.skinAges.push(age); }
+  };
+  let since = -1, ticks = 0, stepMost = 0, stepAt = "", overMost = -Infinity, overAt = "", palm = "";
+  const was = new Map<string, THREE.Vector3>();
+  const hi = new THREE.Matrix4(), p0 = new THREE.Vector3(), p1 = new THREE.Vector3();
+  for (let i = 0; i < 400; i++) {
+    const sal = world.men.Sal!; if (since < 0 && sal.action === "take the keys") since = sal.actionSince;
+    const age = since < 0 ? -1 : world.tick - since;
+    man.drawAt(world, world.tick); man.root.updateMatrixWorld(true);
+    if (since >= 0 && age <= 84) {
+      ticks++;
+      const boxes = (world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.owner === "Sal" && t.where === "table").map((t) => ({ id: t.id, size: kindOf(t.kind).size, p: new THREE.Vector3(t.p[0], t.p[1], t.p[2]), qi: new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert() }));
+      read(base, age, boxes);
+      const w = weightAt(age);
+      if (age === 44) { six[2]!.getWorldPosition(p0); six[5]!.getWorldPosition(p1); palm = `at age 44 before the curl little_3_R y ${mm(p0.y)}, ring_3_R y ${mm(p1.y)}`; }
+      if (w > 0) for (const b of six) {
+        const m = most.get(b.name)!;
+        const now = twistOf(b.name, b.quaternion);
+        const want = now + wrap(m.ang - now) * w;
+        b.quaternion.multiply(dq.setFromAxisAngle(m.axis, want - now));
+        const after = twistOf(b.name, b.quaternion);
+        if (wrap(after - m.ang) > overMost) { overMost = wrap(after - m.ang); overAt = `${b.name} age ${age}`; }
+      }
+      handR.updateMatrixWorld(true);
+      if (age === 44) { const a0 = p0.y, a1 = p1.y; six[2]!.getWorldPosition(p0); six[5]!.getWorldPosition(p1); handR.getWorldPosition(v); palm += `; after it ${mm(p0.y)} (${mm(p0.y - a0)}), ${mm(p1.y)} (${mm(p1.y - a1)}); hand_R y ${mm(v.y)}`; }
+      read(form, age, boxes);
+      // M4's sum: each of the six bones' step in a tick, as the hand sees it.
+      hi.copy(handR.matrixWorld).invert();
+      for (const b of six) { b.getWorldPosition(v).applyMatrix4(hi); const o = was.get(b.name); if (o && age >= 1) { const s = o.distanceTo(v); if (s > stepMost) { stepMost = s; stepAt = `${b.name} age ${age}`; } } was.set(b.name, v.clone()); }
+    }
+    if (since >= 0 && age >= 84) break;
+    night.engine.step(1);
+  }
+  const span = (a: number[]) => (a.length ? `ages ${a[0]} to ${a[a.length - 1]} (${a.length} ticks)` : "no age");
+  const by = (R: Read) => [...R.byBone].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(", ") || "none";
+  for (const [tag, R] of [["AS IT STANDS", base], ["WITH THE CURL (a sum)", form]] as const)
+    console.log(`KS ${tier} seed ${seed} ${tag}: keys_lost ${lost}, action from ${since}, ${ticks} ticks; (f) bone-ticks under ${R.boneUnder}, ${span(R.boneAges)}, least ${R.least === Infinity ? "none over his money" : `${mm(R.least)} mm (${R.leastAt})`}; (g) point-ticks inside ${R.skinIn}, ${span(R.skinAges)}, deepest ${mm(R.deep)} mm (${R.deepAt || "none"}); BY BONE: ${by(R)}; BEFORE AGE 40: ${R.early.join(" | ") || "none"}`);
+  console.log(`KS ${tier} seed ${seed} SUMS: the six bones' largest step in a tick as the hand sees it ${mm(stepMost)} mm (${stepAt}); the most a joint stands past its largest curl ${deg(overMost)} deg (${overAt}); ${palm}`);
+}, 600_000);

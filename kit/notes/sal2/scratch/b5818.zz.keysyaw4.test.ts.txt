@@ -1,0 +1,90 @@
+// SCRATCH B5818 (2): A FOURTH SUM (for each turn and each tick, the least flat shift of the hold away from the nearest piece, in steps of 4 mm up to 80, at which (f) and (g) read 0 on that tick) beside the form's; built on the third: A THIRD SUM beside the form's (the second, with the hold also shifted flat away from the nearest piece, 0 to 28 mm: the room bar (c)'s 30 mm leaves at 8 mm of height; and each tick's own free turns) "the hand closes on the keys" (FORM.b5810.md, d127220c). No file of the tree is changed:
+// the hand's 16 bones and its drawn points, as drawn, are turned as one stiff piece about the upright through the hold, by every heading 5 deg apart, and (f), (g) are counted for each (ages 30 to 84). The arm is not asked whether it can reach the heading.
+import * as THREE from "three";
+import { afterEach, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtPaths, joinFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { kindOf } from "../src/scenes/table/kinds";
+import { readTheList } from "../src/sound/testing/listread";
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const mm = (x: number) => (x * 1000).toFixed(1);
+const deg = (x: number) => ((x * 180) / Math.PI).toFixed(2);
+const SEEDS = (process.env.KM_SEEDS ?? "7,3").split(",").map(Number);
+const TIERS = (process.env.KM_TIERS ?? "rough,film").split(",") as ("film" | "rough")[];
+const SIX = (process.env.KM_SIX ?? "little_1_R,little_2_R,little_3_R,ring_1_R,ring_2_R,ring_3_R").split(",");
+const smooth = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+/** The form's one weight by the part's age: up 0 to 4, 1 till 66, down to 0 at 72. */
+const weightAt = (age: number): number => (age < 0 || age >= 72 ? 0 : age < 4 ? smooth(age / 4) : age <= 66 ? 1 : smooth((72 - age) / 6));
+const SKIN_ROOM_M = 0.0001;
+
+for (const seed of SEEDS) for (const tier of TIERS) it(`${tier} seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  off.push(registerSalHandSteps(man, config));
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  while (!(world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost")) night.engine.step(1);
+  const bones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
+  const names = new Set(bones.map((b) => b.name));
+  const handR = man.root.getObjectByName("hand_R")!, cup = man.root.getObjectByName("middle_1_R")!;
+  const skins: { mesh: THREE.SkinnedMesh; idx: number[] }[] = [];
+  man.root.traverse((o) => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh) return; const si = m.geometry.getAttribute("skinIndex"), sw = m.geometry.getAttribute("skinWeight"); if (!si || !sw) return; const idx: number[] = [];
+    for (let i = 0; i < si.count; i++) { let w = 0; for (let k = 0; k < 4; k++) { const b = m.skeleton.bones[si.getComponent(i, k)]; if (b && names.has(b.name)) w += sw.getComponent(i, k); } if (w > 0.5) idx.push(i); }
+    if (idx.length) skins.push({ mesh: m, idx }); });
+  const TURNS: number[] = []; for (let d = -180; d < 180; d += 5) TURNS.push(d);
+  const SHIFTS: number[] = []; for (let x = 0; x <= 80; x += 4) SHIFTS.push(x);
+  const need = TURNS.map(() => new Map<number, number>());
+  const YAWS: { d: number; s: number }[] = []; for (const sh of SHIFTS) for (const d of TURNS) YAWS.push({ d, s: sh });
+  const bad = YAWS.map(() => [] as number[]);
+  const nearBy: string[] = []; let nearLeast = Infinity, nearLeastAge = -1; const freeAt: string[] = [];
+  const under = YAWS.map(() => 0), inside = YAWS.map(() => 0), least = YAWS.map(() => Infinity), deep = YAWS.map(() => 0);
+  const v = new THREE.Vector3(), loc = new THREE.Vector3(), h = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
+  let since = -1, heads58 = NaN, place = "", piles = "";
+  for (let i = 0; i < 400; i++) {
+    const sal = world.men.Sal!; if (since < 0 && sal.action === "take the keys") since = sal.actionSince;
+    const age = since < 0 ? -1 : world.tick - since;
+    if (since >= 0 && age >= 30 && age <= 84) {
+      man.drawAt(world, world.tick); man.root.updateMatrixWorld(true);
+      man.body.holds.R.getWorldPosition(h);
+      const boxes = (world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.owner === "Sal" && t.where === "table").map((t) => ({ size: kindOf(t.kind).size, p: new THREE.Vector3(t.p[0], t.p[1], t.p[2]), qi: new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert() }));
+      if (age === 58) { handR.getWorldPosition(a); cup.getWorldPosition(b); heads58 = (Math.atan2(b.x - a.x, b.z - a.z) * 180) / Math.PI; place = `the hold at (${mm(h.x)}, ${mm(h.z)})`;
+        let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, top = -Infinity; for (const bx of boxes) { x0 = Math.min(x0, bx.p.x); x1 = Math.max(x1, bx.p.x); z0 = Math.min(z0, bx.p.z); z1 = Math.max(z1, bx.p.z); top = Math.max(top, bx.p.y + bx.size[1]! / 2); } piles = `${boxes.length} pieces, their middles from x ${mm(x0)} to ${mm(x1)}, z ${mm(z0)} to ${mm(z1)}, the highest top ${mm(top - h.y)} mm over the hold`; }
+      const bp = bones.map((o) => o.getWorldPosition(new THREE.Vector3()));
+      const sp: THREE.Vector3[] = []; for (const s of skins) for (const ix of s.idx) sp.push(s.mesh.getVertexPosition(ix, new THREE.Vector3()).applyMatrix4(s.mesh.matrixWorld));
+      // The hold's flat distance to the nearest piece's box seen from above, and the way from that box's nearest point to the hold.
+      let near = Infinity, nx = 0, nz = 0;
+      for (const bx of boxes) { loc.copy(h).sub(bx.p).applyQuaternion(bx.qi); const ex = Math.max(0, Math.abs(loc.x) - bx.size[0]! / 2), ez = Math.max(0, Math.abs(loc.z) - bx.size[2]! / 2); const d = Math.hypot(ex, ez); if (d < near) { near = d; a.set(d > 1e-6 ? Math.sign(loc.x) * ex : loc.x, 0, d > 1e-6 ? Math.sign(loc.z) * ez : loc.z).applyQuaternion(b.set(0, 0, 0) && new THREE.Quaternion().copy(bx.qi).invert()); const l = Math.hypot(a.x, a.z) || 1; nx = a.x / l; nz = a.z / l; } }
+      if (near < nearLeast) { nearLeast = near; nearLeastAge = age; }
+      if (age % 4 === 2 || age === 58) nearBy.push(`${age}: ${mm(near)}`);
+      for (let t = 0; t < TURNS.length; t++) {
+        const f = (TURNS[t]! * Math.PI) / 180, c = Math.cos(f), sn = Math.sin(f);
+        let got = -1;
+        for (const sh of SHIFTS) {
+          const ox = (nx * sh) / 1000, oz = (nz * sh) / 1000;
+          const turn = (p: THREE.Vector3) => { const dx = p.x - h.x, dz = p.z - h.z; return v.set(h.x + ox + dx * c + dz * sn, p.y, h.z + oz - dx * sn + dz * c); };
+          let hit = false;
+          for (const p of bp) { turn(p); for (const bx of boxes) { loc.copy(v).sub(bx.p).applyQuaternion(bx.qi); if (Math.abs(loc.x) <= bx.size[0]! / 2 && Math.abs(loc.z) <= bx.size[2]! / 2 && v.y < bx.p.y + bx.size[1]! / 2) { hit = true; break; } } if (hit) break; }
+          if (!hit) for (const p of sp) { turn(p); for (const bx of boxes) { loc.copy(v).sub(bx.p).applyQuaternion(bx.qi); if (Math.min(bx.size[0]! / 2 - Math.abs(loc.x), bx.size[1]! / 2 - Math.abs(loc.y), bx.size[2]! / 2 - Math.abs(loc.z)) > SKIN_ROOM_M) { hit = true; break; } } if (hit) break; }
+          if (!hit) { got = sh; break; }
+        }
+        need[t]!.set(age, got);
+      }
+
+    }
+    if (since >= 0 && age >= 84) break;
+    night.engine.step(1);
+  }
+  const hd = (d: number) => { let x = heads58 + d; while (x > 180) x -= 360; while (x <= -180) x += 360; return x.toFixed(0); };
+  const rows = TURNS.map((d, t) => { let late = 0, lateAt = -1, lateN = 0, bow = 0, bowAt = -1, bowN = 0, none = 0; for (const [age, n] of need[t]!) { const x = n < 0 ? 999 : n; if (n < 0) none++; if (age >= 55) { if (x > 0) lateN++; if (x > late) { late = x; lateAt = age; } } else { if (x > 0) bowN++; if (x > bow) { bow = x; bowAt = age; } } } return { d, late, lateAt, lateN, bow, bowAt, bowN, none }; });
+  const freeLate = rows.filter((r) => r.late === 0);
+  console.log(`K4 ${tier} seed ${seed}: at age 58 ${place}, heads ${heads58.toFixed(1)}; ${piles}; the hold's least flat distance to a piece's box ${mm(nearLeast)} mm at age ${nearLeastAge}. ` +
+    `TURNS FREE WITH NO SHIFT ON EVERY TICK FROM AGE 55 TO 84: ${freeLate.length ? freeLate.map((r) => `${r.d} (heads ${hd(r.d)}): on ages 30 to 54 it needs a shift on ${r.bowN} ticks, the most ${r.bow === 999 ? "over 80" : r.bow} mm at age ${r.bowAt}`).join("; ") : "NONE"}. ` +
+    `EVERY TURN, turn: ticks of ages 55 to 84 that need a shift, the most mm (999: over 80) at age / the same for ages 30 to 54: ${rows.map((r) => `${r.d}: ${r.lateN}, ${r.late} at ${r.lateAt} / ${r.bowN}, ${r.bow} at ${r.bowAt}`).join("; ")}`);
+}, 600_000);
