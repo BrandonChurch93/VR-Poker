@@ -1,0 +1,14 @@
+/dev/shm/mi/b5888/tip.rough.glb: 3,397,200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54, git blob f7e0655d; json chunk 39,344 B (text 39,343 B before its padding); bin chunk 3,357,828 B at byte 39372; glb length field 3,397,200
+meshes 5, primitives in all 5; the head shape 'head.001': primitives 1
+points 6,525; the piece's rows 5942..6524; shapes 70; sal_laughUpperLip is shape 68; its keys ['POSITION']
+   POSITION: accessor 93: {"componentType": 5126, "count": 6525, "type": "VEC3", "min": [0.0, 0.0, 0.0], "max": [0.0, 0.0029909482691437006, 0.0004984913975931704], "sparse": {"count": 496, "indices": {"bufferView": 174, "componentType": 5123}, "values": {"bufferView": 175}}}
+      sparse: 496 rows named (0..6486); of them piece rows 25; 6479 named: False, 6481 named: False; index view {"buffer": 0, "byteOffset": 3350884, "byteLength": 992}; value view {"buffer": 0, "byteOffset": 3351876, "byteLength": 5952}
+rows with a place step in the shape: 496 (head 471, piece 25); greatest 3.032 mm
+piece row 6479: rest x -0.751, y -74.072, z 53.581 mm; its step [0.0, 0.0, 0.0] mm; the three nearest head rows at rest: row 3378 at 0.0000 mm, step [0.0, 2.8775, 0.0] (2.877 mm apart at weight 1); row 2558 at 0.9688 mm, step [0.0, 2.8335, 0.4723] (2.171 mm apart at weight 1); row 2562 at 1.2042 mm, step [0.0, 2.8333, 0.4722] (2.196 mm apart at weight 1)
+   float32 the same at rest as head row 3378: True
+   apart from head row 3378 at weight 1, shapes over 0.001 mm: [('mouthRollUpper', 11.383), ('sal_laughUpperLip', 2.877)]
+piece row 6481: rest x 1.874, y -73.926, z 53.187 mm; its step [0.0, 0.0, 0.0] mm; the three nearest head rows at rest: row 3401 at 0.0000 mm, step [0.0, 2.8762, 0.0] (2.876 mm apart at weight 1); row 2882 at 1.0696 mm, step [0.0, 2.8227, 0.4705] (1.891 mm apart at weight 1); row 3069 at 1.2014 mm, step [0.0, 2.8135, 0.4689] (1.901 mm apart at weight 1)
+   float32 the same at rest as head row 3401: True
+   apart from head row 3401 at weight 1, shapes over 0.001 mm: [('mouthRollUpper', 11.306), ('sal_laughUpperLip', 2.876)]
+all piece rows standing on a head row at rest (under 0.001 mm): 61; of them apart at weight 1 of the shape by over 0.001 mm: 2 (piece rows [6479, 6481])
+read_sal.py: a read alone; nothing built or changed
