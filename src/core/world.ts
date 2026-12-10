@@ -250,6 +250,12 @@ export interface Before {
   since: number;
   line: string | null;
   lineSince: number;
+  /**
+   * B5516 (3), on scratch: THE JOINER'S LINE TO LAY. The ticks the action was given at its start (`actionUntil`
+   * less `actionSince` as it stood when the next one began): a drawer reads the action back at the pace it was
+   * drawn at. Left out of a slice made by hand or an old take: read as before.
+   */
+  span?: number;
 }
 
 export interface ManState {
