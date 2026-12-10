@@ -69,3 +69,26 @@ Scripted hands alone. Copies of the approved pictures under /tmp alone; no pictu
   and 3 px round it; the hands' tests and the group as they stand, no new failure; each file under its cap by a sum
   made before the build.
 - (TH6) One sheet beside the copy of H3's open palm before anything is carried, if the lead asks for one.
+
+## Added 03:48 MT: which way the thumb's width shows (MEASURED in the standing right film file)
+
+The thumb's section along its own line (from the file's numbers: first joint at (-0.026, -0.012, -0.014), line
+(-0.60, -0.18, -0.78), bones 30, 24 and 25.5 mm), in slices of 3 mm; "across" is the way the flat view shows,
+"through" is from the pad to the nail's side:
+
+| place from the first joint | across, mm | through, mm |
+|---|---|---|
+| third joint, 54 mm | 21.2 | 21.2 |
+| 60 mm | 20.8 | 20.8 |
+| 66 mm | 20.3 | 20.1 |
+| 72 mm | 19.5 | 19.2 |
+| the last bone's end, 79.5 mm (the skin ends at 85.4 mm) | 18.1 | 17.6 |
+
+- Our thumb's last bone is round to within 0.5 mm: it shows the same width from any side. So the 11 to 15 in 100
+  is not the view of ours. What stays UNKNOWN is the copy's own view of its thumb and its lens.
+- Under the third joint the two ways part (42 mm: 31.1 across, 24.0 through; 30 mm: 34.6 and 29.6): that is the
+  wedge into the mound and the web, where the flat view of ours and the copy's 0.25 and 0.30 places are not the
+  same thing; no bar is written there.
+- For (TH3): a thumb made wider across alone on its last bone, by 2.0 to 2.6 mm (to 22.2 to 22.9 mm), leaves the
+  pad's face where it is, by the section; whether any hold's card or chip lies against the thumb's side and not its
+  pad is not read and stays UNKNOWN until the holds' own tests are run on a build.
