@@ -1,0 +1,102 @@
+HEAD f2b398c5916ff5d9764697de7266f2c4c2a666c9
+TSC START 8:31:50 PM
+TSC EXIT 0 END 8:31:56 PM
+FILE tests/table.dealjoin START 8:31:56 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.dealjoin.test.ts > the deal, joined: the game's names, Sal's hands, the table's cards > night.first, seed 2: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal
+The deal, MEASURED (night.first, seed 2, ticks at 60 a second): deal_started 4066, deal_done 4067, the deal waits in the world from tick null to null, Sal's deal 4068 to 4356, first card leaves 4098, last card lands 4368, looks Sal 4368 to 4448, Vince 4356 to 4436, Donnie 4332 to 4420, fifth cards land Donnie 4330, You 4351, Vince 4355, Sal 4368, round opened 4456, first turn Donnie 4456; farthest a card was from his hand on its first tick away 0.0324 m.
+
+stdout | tests/table.dealjoin.test.ts > the deal, joined: the game's names, Sal's hands, the table's cards > review.hand: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal
+The deal, MEASURED (review.hand, seed 27, ticks at 60 a second): deal_started 9280, deal_done 9281, the deal waits in the world from tick 9283 to 9284, Sal's deal 9284 to 9572, first card leaves 9314, last card lands 9584, looks Sal 9584 to 9664, Vince 9572 to 9652, Donnie 9548 to 9648, fifth cards land Donnie 9546, You 9567, Vince 9571, Sal 9584, round opened 9670, first turn Donnie 9670; farthest a card was from his hand on its first tick away 0.0339 m.
+
+stdout | tests/table.dealjoin.test.ts > the deal, joined: the game's names, Sal's hands, the table's cards > no man's look at his cards ends after the round opens, in every hand of the three kept nights (B161)
+The looks, MEASURED (night.first, seed 1987): 23 deals; the thinnest time from a man's look's end to the round's opening after a deal is 5 ticks (Sal at tick 42481).
+The looks, MEASURED (night.first, seed 2): 12 deals; the thinnest time from a man's look's end to the round's opening after a deal is 5 ticks (Sal at tick 9853).
+The looks, MEASURED (night.first, seed 3): 18 deals; the thinnest time from a man's look's end to the round's opening after a deal is 5 ticks (Sal at tick 4485).
+
+ ✓ |unit| tests/table.dealjoin.test.ts (5 tests) 76897ms
+     ✓ night.first, seed 2: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal  1518ms
+     ✓ review.hand: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal  10270ms
+     ✓ no man's look at his cards ends after the round opens, in every hand of the three kept nights (B161)  63506ms
+     ✓ the same night twice gives the same deal, tick for tick  1123ms
+     ✓ with no puppet at the dealer's seat (a stand-in man with no body) the cards are dealt on the tick the table is told, from the deck, as before  477ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  03:31:57
+   Duration  79.96s (transform 2.21s, setup 0ms, import 2.85s, tests 76.90s, environment 0ms)
+
+FILE tests/table.dealjoin EXIT 0 END 8:33:17 PM
+FILE tests/shop.economy-stress START 8:33:17 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress
+list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the live session, night 1 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 1 night played
+MEASURED the longest total stand, night 1 of the three, seed 1987 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 288 ticks (4.80 s), beer (order_1), pressed on tick 4028, its serve begun on tick 4316; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the live session, night 2 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 2 nights played
+MEASURED the longest total stand, night 2 of the three, seed 1988 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 0 ticks (0.00 s), lighter (order_1), pressed on tick 954, its serve begun on tick 954; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the live session, night 3 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 3 nights played
+MEASURED the longest total stand, night 3 of the three, seed 1989 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 288 ticks (4.80 s), tonic (order_1), pressed on tick 884, its serve begun on tick 1172; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the first of the two runs, night 1 of 3: 7 or more hands
+MEASURED the longest total stand, night 1 of the three, seed 3101 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 288 ticks (4.80 s), beer (order_1), pressed on tick 4136, its serve begun on tick 4424; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the first of the two runs, night 2 of 3: 7 or more hands
+MEASURED the longest total stand, night 2 of the three, seed 3102 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 287 ticks (4.78 s), clippers (order_5), pressed on tick 34605, its serve begun on tick 34892; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > plays the first of two independent 3-night, 21+ hand runs of the same event stream
+MEASURED the longest total stand, night 3 of the three, seed 3103 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 287 ticks (4.78 s), firecrackers (order_5), pressed on tick 36669, its serve begun on tick 36956; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the second of the two runs, night 1 of 3: the same night as the first run's, deeply equal
+MEASURED the longest total stand, night 1 of the three, seed 3101 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 288 ticks (4.80 s), beer (order_1), pressed on tick 4136, its serve begun on tick 4424; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > the second of the two runs, night 2 of 3: the same night as the first run's, deeply equal
+MEASURED the longest total stand, night 2 of the three, seed 3102 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 287 ticks (4.78 s), clippers (order_5), pressed on tick 34605, its serve begun on tick 34892; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+stdout | tests/shop.economy-stress.test.ts > Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress > achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream
+MEASURED the longest total stand, night 3 of the three, seed 3103 (tests/shop.economy-stress.test.ts): of 5 orders, from the press to the serve 287 ticks (4.78 s), firecrackers (order_5), pressed on tick 36669, its serve begun on tick 36956; of an order that left with no serve none; 0 still in the queue at the last tick read.
+
+ ✓ |unit| tests/shop.economy-stress.test.ts (12 tests) 105396ms
+     ✓ the live session, night 1 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 1 night played  14938ms
+     ✓ the live session, night 2 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 2 nights played  12837ms
+     ✓ the live session, night 3 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 3 nights played  12314ms
+     ✓ preserves exact bankroll conservation, GPU hygiene, and nightOver input blocking across 3 nights & 24 hands in a persistent shopSystem  474ms
+     ✓ the first of the two runs, night 1 of 3: 7 or more hands  11744ms
+     ✓ the first of the two runs, night 2 of 3: 7 or more hands  10917ms
+     ✓ plays the first of two independent 3-night, 21+ hand runs of the same event stream  11124ms
+     ✓ the second of the two runs, night 1 of 3: the same night as the first run's, deeply equal  12480ms
+     ✓ the second of the two runs, night 2 of 3: the same night as the first run's, deeply equal  9066ms
+     ✓ achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream  9182ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  03:33:18
+   Duration  108.72s (transform 2.35s, setup 0ms, import 2.97s, tests 105.40s, environment 0ms)
+
+FILE tests/shop.economy-stress EXIT 0 END 8:35:07 PM
+FILE tests/hands.playthrough START 8:35:07 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/hands.playthrough.test.ts (6 tests) 72049ms
+     ✓ drives createEngine/makeSystems through 3 consecutive hands via mouseHands with all poker actions, house card, watch tap, fast chip toss, zero stuck grabs, and zero felt/rail clipping  22090ms
+     ✓ registers 100% of desktop Space and KeyK knocks regardless of pointer aim (across table, corners, rails) with zero clipping  971ms
+     ✓ drives createEngine/makeSystems through 2 consecutive hands via WebXR trackedHand (25-joint arrays), including house_card tap, wrist watch tap, zero stuck grabs, and zero clipping  11882ms
+     ✓ stakes the car keys by mouse hands, with either hand: with Sal's offer standing, the keys taken up and laid past the line are stake_keys, once, and the game takes them  2634ms
+     ✓ handles clean nightOver via watch.leave hold (KeyL) and resets cleanly on a new night  390ms
+     ✓ produces bit-exact identical poses, game events, moves, presses, and final table state across two independent 3-hand mouseHands playthroughs  34054ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  03:35:11
+   Duration  75.97s (transform 2.63s, setup 0ms, import 3.23s, tests 72.05s, environment 0ms)
+
+FILE tests/hands.playthrough EXIT 0 END 8:36:27 PM
+ALL END 8:36:27 PM

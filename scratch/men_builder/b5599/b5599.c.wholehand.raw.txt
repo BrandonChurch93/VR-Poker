@@ -1,0 +1,51 @@
+HEAD f2b398c5916ff5d9764697de7266f2c4c2a666c9
+BEFORE IT, 8:38:45 PM MT:
+               total        used        free      shared  buff/cache   available
+Mem:            7957         729         652           0        6868        7227
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   21G  3.7G  86% /
+/dev/root        25G   21G  3.7G  86% /
+START 8:38:45 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/table.wholehand.browser.test.ts > the rough frame over the whole hand (B1045 (4)): every 10th frame of hand.whole, 100 draws or fewer and 200000 triangles or fewer > part 1 of 7
+MEASURED rough, hand.whole (3421 frames), frames 0 to 180 by 10 (19 drawn), the empty frame 1 draws and 2 triangles taken off: most draws 80 at frame 0, most triangles 179470 at frame 0; over 100 draws at no frame; over 200000 triangles at no frame
+
+stdout | tests/table.wholehand.browser.test.ts > the rough frame over the whole hand (B1045 (4)): every 10th frame of hand.whole, 100 draws or fewer and 200000 triangles or fewer > part 2 of 7
+MEASURED rough, hand.whole (3421 frames), frames 190 to 720 by 10 (54 drawn), the empty frame 1 draws and 2 triangles taken off: most draws 84 at frame 260, most triangles 179496 at frame 260; over 100 draws at no frame; over 200000 triangles at no frame
+
+stdout | tests/table.wholehand.browser.test.ts > the rough frame over the whole hand (B1045 (4)): every 10th frame of hand.whole, 100 draws or fewer and 200000 triangles or fewer > part 3 of 7
+MEASURED rough, hand.whole (3421 frames), frames 730 to 1260 by 10 (54 drawn), the empty frame 1 draws and 2 triangles taken off: most draws 84 at frame 910, most triangles 179704 at frame 760; over 100 draws at no frame; over 200000 triangles at no frame
+
+stdout | tests/table.wholehand.browser.test.ts > the rough frame over the whole hand (B1045 (4)): every 10th frame of hand.whole, 100 draws or fewer and 200000 triangles or fewer > part 4 of 7
+MEASURED rough, hand.whole (3421 frames), frames 1270 to 1800 by 10 (54 drawn), the empty frame 1 draws and 2 triangles taken off: most draws 81 at frame 1470, most triangles 179480 at frame 1650; over 100 draws at no frame; over 200000 triangles at no frame
+
+stdout | tests/table.wholehand.browser.test.ts > the rough frame over the whole hand (B1045 (4)): every 10th frame of hand.whole, 100 draws or fewer and 200000 triangles or fewer > part 5 of 7
+MEASURED rough, hand.whole (3421 frames), frames 1810 to 2340 by 10 (54 drawn), the empty frame 1 draws and 2 triangles taken off: most draws 82 at frame 1870, most triangles 179694 at frame 2200; over 100 draws at no frame; over 200000 triangles at no frame
+
+stdout | tests/table.wholehand.browser.test.ts > the rough frame over the whole hand (B1045 (4)): every 10th frame of hand.whole, 100 draws or fewer and 200000 triangles or fewer > part 6 of 7
+MEASURED rough, hand.whole (3421 frames), frames 2350 to 2880 by 10 (54 drawn), the empty frame 1 draws and 2 triangles taken off: most draws 82 at frame 2860, most triangles 179704 at frame 2860; over 100 draws at no frame; over 200000 triangles at no frame
+
+stdout | tests/table.wholehand.browser.test.ts > the rough frame over the whole hand (B1045 (4)): every 10th frame of hand.whole, 100 draws or fewer and 200000 triangles or fewer > part 7 of 7
+MEASURED rough, hand.whole (3421 frames), frames 2890 to 3420 by 10 (54 drawn), the empty frame 1 draws and 2 triangles taken off: most draws 82 at frame 2920, most triangles 179704 at frame 3210; over 100 draws at no frame; over 200000 triangles at no frame
+
+ ✓ |browser| tests/table.wholehand.browser.test.ts (7 tests) 221662ms
+     ✓ part 1 of 7  88934ms
+     ✓ part 2 of 7  22518ms
+     ✓ part 3 of 7  22517ms
+     ✓ part 4 of 7  21821ms
+     ✓ part 5 of 7  21597ms
+     ✓ part 6 of 7  22407ms
+     ✓ part 7 of 7  21687ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  03:38:46
+   Duration  222.64s (transform 232ms, setup 0ms, import 694ms, tests 221.66s, environment 0ms)
+
+END 0 8:42:29 PM
+Mem:            7957         712        1751           0        5786        7245
+/dev/root        25G   21G  3.7G  86% /
