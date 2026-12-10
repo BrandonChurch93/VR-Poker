@@ -1,0 +1,16 @@
+film: the line's own points 252; x -46.8 to 44.3 mm, width 91.1 mm; the point between the eyes (-2.5, -2.0, 2.8) mm; eyeballs 100.7 mm apart
+  end at -x: mean of 33 points within 4 mm: y -107.9, z 29.6 mm; middle: 16 points: y -107.8, z 60.7; end at +x: 52 points: y -107.6, z 27.3
+  the line lies 95.8 mm under the camera's aim at its middle; its ends lie 31.1 and 33.5 mm behind its middle
+  STRAIGHT ON (no perspective, along the head's forward axis): ends above the middle by -0.0010 (-x) and +0.0022 (+x) of the width
+  CAMERA at 0.44 m on that axis, aimed 1 cm under the point between the eyes: ends above the middle by +0.0898 (-x) and +0.0995 (+x) of the drawn width
+  CAMERA at 1.00 m on that axis, aimed 1 cm under the point between the eyes: ends above the middle by +0.0357 (-x) and +0.0418 (+x) of the drawn width
+  CAMERA at 2.00 m on that axis, aimed 1 cm under the point between the eyes: ends above the middle by +0.0168 (-x) and +0.0214 (+x) of the drawn width
+  CAMERA at 4.00 m on that axis, aimed 1 cm under the point between the eyes: ends above the middle by +0.0077 (-x) and +0.0117 (+x) of the drawn width
+rough: the line's own points 39; x -42.7 to 41.0 mm, width 83.7 mm; the point between the eyes (-2.5, -2.0, 2.8) mm; eyeballs 100.7 mm apart
+  end at -x: mean of 5 points within 4 mm: y -108.1, z 30.7 mm; middle: 2 points: y -106.2, z 60.9; end at +x: 4 points: y -108.8, z 30.5
+  the line lies 94.1 mm under the camera's aim at its middle; its ends lie 30.2 and 30.4 mm behind its middle
+  STRAIGHT ON (no perspective, along the head's forward axis): ends above the middle by -0.0225 (-x) and -0.0312 (+x) of the width
+  CAMERA at 0.44 m on that axis, aimed 1 cm under the point between the eyes: ends above the middle by +0.0681 (-x) and +0.0597 (+x) of the drawn width
+  CAMERA at 1.00 m on that axis, aimed 1 cm under the point between the eyes: ends above the middle by +0.0139 (-x) and +0.0052 (+x) of the drawn width
+  CAMERA at 2.00 m on that axis, aimed 1 cm under the point between the eyes: ends above the middle by -0.0051 (-x) and -0.0140 (+x) of the drawn width
+  CAMERA at 4.00 m on that axis, aimed 1 cm under the point between the eyes: ends above the middle by -0.0142 (-x) and -0.0231 (+x) of the drawn width
