@@ -161,3 +161,67 @@ The night of mail 266 (flare burning, 6 prints lying, no gags), snap 8, MEASURED
 - No lay was run for any way. Every "fits" is a sum.
 - No px, no still, no film number for any way.
 - No headset number.
+
+## 5. Way 0 read: the heaviest night with the camera held (5:13 to 5:29 AM MT, scratch 46008707, rough)
+
+Everything here is MEASURED by scratch scripts in /tmp unless it is called STATED, a sum, or UNKNOWN. Nothing
+was built. The aim of the lens is a pose I made up, not a player's pose, and it is the only pose read.
+
+### How the hold was scripted
+
+- A script row that names a hold is taken only when the wrist's palm or grip point is within the grab reach of
+  the thing (STATED from src/hands/system.ts, lines 422 to 466). With the wrist at rest the hold was not taken;
+  of 40 wrist places tried near the camera, 19 took it.
+- The rows used: tick 420, right wrist at [0.21, 0.787, 0.22], no turn, holds "bought.1"; tick 480, right wrist
+  at [0.15, 1.05, 0.55], turned a quarter about y.
+- At ticks 602, 1002, 1202, 1402, 1602, 1802, 2002 and 2202: world.hands.right.holds "bought.1", the left
+  holds nothing, the camera's where "hand", heldBy right, at [0.082, 1.000, 0.547], the thing's +z (0, 0, -1).
+
+### Frames, sums and rooms, snap by snap (every frame drawn, 16 after each snap)
+
+| snap | frames | lens draws | lens triangles | room, first frame | room in draws, frame by frame |
+|---|---|---|---|---|---|
+| 1 | 5 | 35 | 89,868 | 10 / 19,206 | 10, 9, 10, 10, 11 |
+| 2 | 6 | 36 | 91,120 | 10 / 18,012 | 10, 9, 10, 10, 10, 10 |
+| 3 | 6 | 36 | 91,324 | 9 / 17,602 | 9, 8, 9, 9, 9, 9 |
+| 4 | 7 | 36 | 91,336 | 8 / 17,576 | 8, 7, 8, 7, 7, 7, 7 |
+| 5 | 6 | 36 | 91,564 | 7 / 17,118 | 7, 6, 7, 7, 7, 7 |
+| 6 | 7 | 36 | 91,576 | 6 / 17,092 | 6, 5, 6, 6, 6, 6, 6 |
+| 7 | 10 | 38 | 91,614 | 4 / 17,054 | 4, 3, 4, 4, 4, 4, 4, 4, 4, 4 |
+| 8 | 12 | 40 | 91,458 | 2 / 17,032 | 2, 1, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4 |
+
+- The same night with the camera on the table read 5, 6, 6, 6, 6, 6, 7, 7 frames (section 1).
+- Two frames were told as over: tick 2020 (snap 7's tenth frame), a part of 5 draws in a room of 4, 101 draws
+  by sum; tick 2224 (snap 8's twelfth frame), a part of 6 shapes and 7 draws in a room of 4, 103 by sum.
+- No frame was over in triangles; the eye's frame read at most 99 draws and 183,004 triangles.
+
+### The lens's list at snap 8, held: 39 shapes, 40 draws, 91,458 triangles
+
+- The holding right hand is not in the list. The left hand is (10,120) and its watch dial (18).
+- In this aim and not in the table read of section 1: cards 2,288; rolls 1,120; glasses 3,168; the line 2,304;
+  door 340; beads 6,250 and 32; neon sign 240 and 704; dartboard 528; Sal's cigar 520 and 224; his eyeballs
+  428 each; words 10.
+- Donnie's head and Vince's head are not in the list; why is UNKNOWN.
+
+### The eye's own frame is 2 draws heavier with the camera held
+
+- shop.scene by the page's count: tick 602, 6 draws on the table and 8 held (1,398 triangles both); tick 2202,
+  13 and 15 (4,002 both). The whole scene without the lens: 88 and 90; 96 and 98.
+- The shop's shapes drawn at tick 2202, read by a hook on each shape: on the table 12 (the house card; the six
+  print fields, one draw each of 2 triangles; the slot's paper; the things' shadow shape 1,884; the still
+  things 1,884; the flare's pieces; the flare's glare). Held 13: the same, with the shadow shape and the still
+  things at 1,648 each and the camera's own moving shape (236) added.
+- The page's count is 1 more than the hooks on the table and 2 more held. Which draws those are is UNKNOWN: a
+  pass that calls no hook draws them.
+
+### What this does to the ways (sums only)
+
+- What binds on the held night is the room in draws, not triangles. Snap 8 has 40 draws to lay and its first
+  five frames have room for 2, 1, 2, 2 and 4, 11 in all. Five frames need a mean room of 8, an eye's frame of
+  92 draws or fewer; it read 96 to 99.
+- Way 1, now the left hand only: 38 draws, 81,320 triangles. Way 2: one draw fewer. Neither comes near 11.
+- Way 3 (the six fields as one shape) takes 5 draws from the eye's frame: the first five rooms of snap 8
+  become 7, 6, 7, 7 and 9, 36 in all, against 40 to lay; 37 with ways 1 and 2 as well. By sum that is 6
+  frames, not 5.
+- So by sum no way of this note, alone or together, brings snap 8 of the held night to 5 frames. Bar 4 is
+  NOT MET on this read as on the others, and the count bar is NOT MET on the two frames named above.
