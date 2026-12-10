@@ -268,6 +268,10 @@ const NIGHT_TESTS = [
   "tests/scene.sal.sync-fan.test.ts",
   "tests/shop.takeoff-night.test.ts",
   "tests/shop.takeoff-table.test.ts",
+  // tests/shop.printpicture.film-nights opens a page and draws 21 film stills (the film tier's dear rows of the
+  // print's picture, out of tests/shop.printpicture.browser.test.ts); listed here by the shop's builder on the
+  // lead's B5491 (1).
+  "tests/shop.printpicture.film-nights.test.ts",
   "tests/table.bought.spread.test.ts",
   "tests/table.firstcall.test.ts",
   "tests/table.refusedkeys.test.ts",
