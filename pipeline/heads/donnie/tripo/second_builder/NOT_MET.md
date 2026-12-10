@@ -2756,3 +2756,38 @@ WHERE MY LIST STANDS (B5784 (5)), each by a count in memory with its proof pushe
 K, L, M, S); film brows red (b4 built once on scratch, red; rules K, L, M, S red); rough ears red (R); rough hairline red
 (Q); film ears red (R); film hairline 0 of his seen points over 3 mm (nothing to move). The ONE build of B5784 (3) stays
 unspent.
+
+## 4:41 AM MT, Dec 10: the triangles of area 0 at rest, read from the seat with shapes driven (by files alone; no mend)
+
+An UNKNOWN of the area-0 read (B5784 (4), B5792 (2)) was whether they are seen at a blink. Read by
+`triangles_of_area_0_at_rest_from_the_seat_in_states.py` (pushed first, 365c2dbcf; job 1057 from that commit, 0 files
+differing by its records). Proofs: `triangles_of_area_0_at_rest_from_the_seat_in_states_standing_film.json` and
+`..._standing_rough.json`. Places laid in memory; no picture drawn; no head file written or changed.
+
+MEASURED by the tool's print and its JSON (his left eye, his right eye; the seat at 26.3 and at 13.3):
+
+| state | film ecafd11e: of the 1,259, open to 0.01 mm2 or more; summed mm2 | film: px at the front | film: least way behind the front, mm | rough 0ede6f9a: of the 673, open; summed mm2 | rough: px at the front | rough: least behind, mm |
+|---|---|---|---|---|---|---|
+| rest | 0; 0.0 | 0, 0; 0, 0 | 1.32, 1.73; 1.24, 1.74 | 0; 0.0 | 0, 0; 0, 0 | 0.59, 1.02; 0.56, 0.24 |
+| eyeBlinkLeft at 1 | 245; 276.02 | 0, 0; 0, 0 | 3.64, 1.73; 3.61, 1.74 | 135; 318.04 | 0, 0; 0, 0 | 1.35, 1.02; 1.30, 0.24 |
+| eyeBlinkRight at 1 | 250; 285.91 | 0, 0; 0, 0 | 1.32, 5.16; 1.24, 5.29 | 113; 220.70 | 0, 0; 0, 0 | 0.59, 4.82; 0.56, 4.67 |
+| both blinks at 1 | 495; 561.94 | 0, 0; 0, 0 | 3.64, 5.16; 3.61, 5.29 | 248; 538.74 | 0, 0; 0, 0 | 1.35, 4.82; 1.30, 4.67 |
+| both blinks at 0.5 | 467; 273.27 | 0, 0; 0, 0 | 1.65, 1.78; 0.79, 1.50 | 239; 263.62 | 0, 0; 2, 0 | 0.62, 1.36; 0.00, 0.01 |
+| both cheek squints at 1 | 675; 434.35 | 0, 0; 0, 0 | 3.62, 4.38; 1.92, 1.96 | 334; 337.96 | 0, 0; 0, 0 | 2.16, 3.43; 1.86, 0.97 |
+| browInnerUp at 1 | 106; 7.45 | 0, 0; 0, 0 | 1.38, 1.73; 1.24, 1.73 | 136; 15.43 | 0, 0; 0, 0 | 0.54, 0.94; 0.63, 0.21 |
+| the laugh's peak | 666; 333.77 | 0, 0; 0, 0 | 2.58, 2.95; 1.90, 1.23 | 340; 262.39 | 0, 0; 0, 0 | 1.07, 2.74; 0.17, 0.62 |
+
+- Film: in all eight states, at both angles, at both eyes: 0 px at the front and 0 px within 0.25 mm behind the front.
+- Rough: 0 px at the front in every state read but one: both blinks at 0.5, at 13.3, his left eye: 2 px (0 at 26.3). Px
+  within 0.25 mm behind the front on the rough, at 13.3: 1 at rest and at eyeBlinkLeft (his right eye), 3 at both blinks
+  at 0.5 (his right), 2 at browInnerUp (his right), 1 at the laugh's peak (his left); at 26.3: 0 in every state.
+- The greatest single triangle among them: film 53.287 mm2 (eyeBlinkLeft at 1); rough 46.473 mm2.
+
+STATED, of the measure: the way behind the front is read here per px (the nearest of these triangles' places in a px
+against the nearest place of everything else in that px); the earlier reader read it per triangle. The two give the same
+least on the film at rest (1.32 and 1.24 mm) and not on the rough at rest (earlier 1.20 and 0.48 mm; here 0.59 and
+0.24 mm). Both read 0 at the front at rest.
+
+UNKNOWN: other shapes (the eye looks, eyeSquint, eyeWide) and other blink weights than 0.5 and 1; whether a drawn picture
+of the rough at a half blink shows those 2 px (this is a count of places, not a draw; the rough set is drawn at tier
+"rough" alone); what the triangles were laid for. A found thing, not mended. No bar. No head file changed.

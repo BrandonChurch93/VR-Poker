@@ -870,3 +870,6 @@ State at 12:29 PM MT, Dec 9:
   against 123 at 26.3). Nothing built. All six items of B5784 (5) are now counted; none built; the ONE build unspent.
   Next: a read by files alone, no mend, of an UNKNOWN of the area-0 read: whether the triangles of area 0 at rest come to
   the front from the seat at the blink and at the laugh's peak. Next queue number 1055.
+- 4:41 AM MT, Dec 10: the area-0 triangles from the seat with shapes driven (tool 365c2dbcf; job 1057): film 0 px at the
+  front in eight states at 26.3 and 13.3; rough 0 but 2 px at 13.3 at his left eye with both blinks at 0.5. Not mended.
+  Next queue number 1058.
