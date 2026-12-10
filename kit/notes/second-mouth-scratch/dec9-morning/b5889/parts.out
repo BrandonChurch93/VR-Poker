@@ -1,0 +1,15 @@
+rough: standing file 3,489,212 B, one-draw file 3,495,452 B (plus 6,240)
+   teeth_upper (standing): 12,034 B in its buffer views, 154 points, 230 triangles, 2 shapes, attributes COLOR_0 NORMAL POSITION TEXCOORD_0 _FLOW _FLOWG
+   teeth_lower (standing): 39,572 B in its buffer views, 154 points, 230 triangles, 16 shapes, attributes COLOR_0 NORMAL POSITION TEXCOORD_0 _FLOW _FLOWG
+   teeth (one draw): 57,766 B in its buffer views, 308 points, 460 triangles, 18 shapes, attributes COLOR_0 NORMAL POSITION TEXCOORD_0 _FLOW _FLOWG _PART
+   the one draw less the two: 6,160 B, 0 points, 0 triangles
+   draws (nodes with a mesh): standing 5, one-draw 4; accessors 105 and 99; buffer views 167 and 177
+film: standing file 7,731,296 B, one-draw file 7,768,944 B (plus 37,648)
+   teeth_upper (standing): 51,988 B in its buffer views, 804 points, 1452 triangles, 2 shapes, attributes COLOR_0 NORMAL POSITION TEXCOORD_0
+   teeth_lower (standing): 224,184 B in its buffer views, 804 points, 1452 triangles, 19 shapes, attributes COLOR_0 NORMAL POSITION TEXCOORD_0
+   teeth (one draw): 313,156 B in its buffer views, 1608 points, 2904 triangles, 21 shapes, attributes COLOR_0 NORMAL POSITION TEXCOORD_0 _PART
+   the one draw less the two: 36,984 B, 0 points, 0 triangles
+   draws (nodes with a mesh): standing 6, one-draw 5; accessors 117 and 113; buffer views 190 and 205
+Note to B5905 (3), STATED from my reading of tests/pipeline.mouth.bytes.test.ts lines 47 to 78 on bfa3d3fa: its 4 rows hold no limit of bytes. Each row builds a man's head again and holds
+the built file's sha256 to the record (pipeline/mouth/built/bytes.json, out) and, for Donnie, to the landed file. No row of mine and no line of config holds a limit on one draw's bytes.
+The one limit of bytes a test holds on a head file: tests/scene.men.heads.test.ts line 72, 10,000,000 B a file.

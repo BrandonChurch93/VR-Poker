@@ -1,0 +1,15 @@
+B5905 (2), the read after the proof: the changed tool (8261cbba) on the standing pair and on the one-draw pair. The row's ratio (tests/scene.donnie.mouth-tone.test.ts line 42) is the teeth's drawnPictureLum over the chin skin's drawnPictureLum, held at no less than 0.96; the bar is not moved.
+  rough upperTeethFront standing pair: points 38, paintLum 0.7574, drawnLum 0.7574, drawnPictureLum 225.6, gradeShare 0.0, insideTheBox 0.651, chin drawnPictureLum 232.5, ratio 0.9703, drawn by teeth_upper
+  rough upperTeethFront one-draw pair: points 38, paintLum 0.7574, drawnLum 0.7574, drawnPictureLum 225.6, gradeShare 0.0, insideTheBox 0.651, chin drawnPictureLum 232.5, ratio 0.9703, drawn by teeth, its points marked _PART 1
+    every printed number the same on both pairs: True
+  rough lowerTeethFront standing pair: points 59, paintLum 0.8471, drawnLum 0.8471, drawnPictureLum 237.0, gradeShare 0.0, insideTheBox 0.856, chin drawnPictureLum 232.5, ratio 1.0194, drawn by teeth_lower
+  rough lowerTeethFront one-draw pair: points 59, paintLum 0.8471, drawnLum 0.8471, drawnPictureLum 237.0, gradeShare 0.0, insideTheBox 0.856, chin drawnPictureLum 232.5, ratio 1.0194, drawn by teeth, its points marked _PART 2
+    every printed number the same on both pairs: True
+  rough chin skin, tongue, gums, hollow the same on both pairs: True
+  film upperTeethFront standing pair: points 169, paintLum 0.8084, drawnLum 0.8084, drawnPictureLum 232.2, gradeShare 0.0, insideTheBox 0.696, chin drawnPictureLum 232.5, ratio 0.9987, drawn by teeth_upper
+  film upperTeethFront one-draw pair: points 169, paintLum 0.8084, drawnLum 0.8084, drawnPictureLum 232.2, gradeShare 0.0, insideTheBox 0.696, chin drawnPictureLum 232.5, ratio 0.9987, drawn by teeth, its points marked _PART 1
+    every printed number the same on both pairs: True
+  film lowerTeethFront standing pair: points 256, paintLum 0.9072, drawnLum 0.9072, drawnPictureLum 244.3, gradeShare 0.0, insideTheBox 0.706, chin drawnPictureLum 232.5, ratio 1.0508, drawn by teeth_lower
+  film lowerTeethFront one-draw pair: points 256, paintLum 0.9072, drawnLum 0.9072, drawnPictureLum 244.3, gradeShare 0.0, insideTheBox 0.706, chin drawnPictureLum 232.5, ratio 1.0508, drawn by teeth, its points marked _PART 2
+    every printed number the same on both pairs: True
+  film chin skin, tongue, gums, hollow the same on both pairs: True
