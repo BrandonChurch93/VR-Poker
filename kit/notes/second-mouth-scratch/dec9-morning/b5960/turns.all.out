@@ -1,0 +1,24 @@
+turns.out, the second mouth's builder, Dec 10, read at 1:01 PM MT. Line 4 by files at rest: where round the mouth the seven slivers stand. No draw, no build. Disk 3,265 MB before it.
+MEASURED: python3 -B t2_turns.py /tmp/t2d/gl /tmp/l9/tool base.rough.695d329a=<glb> tip.rough.6d6ee6fb=<glb> (the tool dir is bcbbbe7c's pipeline/mouth as it lies; loop_turns imported, no line changed).
+MEASURED beside (python3, the base's rough, rows 6750 to 6784): copies 14 to 17 stand apart at most 1.57 mm, the farthest 0.85 mm from their middle; copies 30 to 34 at most 2.53 mm, the farthest 1.49 mm from their middle.
+
+base.rough.695d329a: loop copies 35, rows 6750 to 6784, one run of rows: True; step to the next copy 0.57 to 13.29 mm (median 5.80), the loop's length 188.2 mm; turns rising with the rows: False
+   steps under 1.6 mm (between copy k and k+1): 14-15 0.89 mm at turns 0.984, 0.979; 15-16 0.57 mm at turns 0.979, 0.976; 16-17 0.57 mm at turns 0.976, 0.973; 30-31 1.13 mm at turns 0.512, 0.506; 31-32 1.13 mm at turns 0.506, 0.500; 32-33 1.51 mm at turns 0.500, 0.492; 33-34 1.12 mm at turns 0.492, 0.486
+   sliver 11799: on copies [6, 7], turns [0.175, 0.156]; x [13.1, 15.8], y [-83.2, -81.2], z [28.8, 28.3] head-file mm
+   sliver 11811: on copies [33, 34], turns [0.492, 0.486]; x [-35.6, -35.3], y [-90.0, -89.0], z [15.2, 15.4] head-file mm
+   sliver 11812: on copies [32, 33], turns [0.5, 0.492]; x [-36.3, -35.6], y [-90.3, -90.0], z [13.9, 15.2] head-file mm
+   sliver 11817: on copies [28, 29], turns [0.548, 0.53]; x [-29.0, -31.8], y [-91.8, -91.7], z [19.3, 17.1] head-file mm
+   sliver 11835: on copies [16, 17], turns [0.976, 0.973]; x [35.4, 35.0], y [-90.0, -90.3], z [15.5, 15.2] head-file mm
+   sliver 11836: on copies [15, 16], turns [0.979, 0.976]; x [35.7, 35.4], y [-89.8, -90.0], z [15.8, 15.5] head-file mm
+   sliver 11837: on copies [14, 15], turns [0.984, 0.979]; x [36.2, 35.7], y [-89.4, -89.8], z [15.2, 15.8] head-file mm
+   all 35 turns in the rows' order: 0.459 0.417 0.395 0.347 0.297 0.225 0.175 0.156 0.123 0.080 0.042 0.028 0.014 0.000 0.984 0.979 0.976 0.973 0.942 0.896 0.866 0.828 0.796 0.771 0.727 0.683 0.644 0.589 0.548 0.530 0.512 0.506 0.500 0.492 0.486
+tip.rough.6d6ee6fb: loop copies 35, rows 6750 to 6784, one run of rows: True; step to the next copy 0.57 to 13.29 mm (median 5.80), the loop's length 188.2 mm; turns rising with the rows: False
+   steps under 1.6 mm (between copy k and k+1): 14-15 0.89 mm at turns 0.984, 0.979; 15-16 0.57 mm at turns 0.979, 0.976; 16-17 0.57 mm at turns 0.976, 0.973; 30-31 1.13 mm at turns 0.512, 0.506; 31-32 1.13 mm at turns 0.506, 0.500; 32-33 1.51 mm at turns 0.500, 0.492; 33-34 1.12 mm at turns 0.492, 0.486
+   sliver 11799: on copies [6, 7], turns [0.175, 0.156]; x [13.1, 15.8], y [-83.2, -81.2], z [28.8, 28.3] head-file mm
+   sliver 11811: on copies [33, 34], turns [0.492, 0.486]; x [-35.6, -35.3], y [-90.0, -89.0], z [15.2, 15.4] head-file mm
+   sliver 11812: on copies [32, 33], turns [0.5, 0.492]; x [-36.3, -35.6], y [-90.3, -90.0], z [13.9, 15.2] head-file mm
+   sliver 11817: on copies [28, 29], turns [0.548, 0.53]; x [-29.0, -31.8], y [-91.8, -91.7], z [19.3, 17.1] head-file mm
+   sliver 11835: on copies [16, 17], turns [0.976, 0.973]; x [35.4, 35.0], y [-90.0, -90.3], z [15.5, 15.2] head-file mm
+   sliver 11836: on copies [15, 16], turns [0.979, 0.976]; x [35.7, 35.4], y [-89.8, -90.0], z [15.8, 15.5] head-file mm
+   sliver 11837: on copies [14, 15], turns [0.984, 0.979]; x [36.2, 35.7], y [-89.4, -89.8], z [15.2, 15.8] head-file mm
+   all 35 turns in the rows' order: 0.459 0.417 0.395 0.347 0.297 0.225 0.175 0.156 0.123 0.080 0.042 0.028 0.014 0.000 0.984 0.979 0.976 0.973 0.942 0.896 0.866 0.828 0.796 0.771 0.727 0.683 0.644 0.589 0.548 0.530 0.512 0.506 0.500 0.492 0.486
