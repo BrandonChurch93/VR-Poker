@@ -1,0 +1,88 @@
+CARD.39 ABOUT TICK 31,056 ON THE MERGE 19c93e12 AND ON ITS FIRST PARENT 6a1c325a (the lead's B5691 (2)). Men's glass and holds builder, 11:22 PM MT, Dec 9, 2026.
+A read alone. Each number is a COUNT on the commit plus one probe file, not a proof, and nothing is mended or named by it. The probe (probes/zz.card39.test.ts.txt)
+is tests/table.loosesteps.test.ts of 19c93e12, seed 2, with card.39's drawn place written on every tick and the night stopped at tick 31,400; the same file laid on
+both commits, each clean, tsc 0, 99 s each (the file's own row fails where the night is stopped short; that row is not read here). Headset: UNKNOWN by name.
+19c93e1203d5b21fd9ea2b83de9c4e0044b2939c | 6a1c325aac7383367eca2a1f6578bf258951621d
+
+MEASURED
+ 1 The first tick at which card.39's drawn place differs between the two courses: tick 24051 (parent -27.0 745.2 -367.0 | merge -27.0 745.9 -367.0, mm). Ticks 1 to 31,399 on which it
+   differs: 1770. (The two courses themselves first part at tick 21,488, by the course files of the trace: tablerows.course.parent.txt and .merge.txt.)
+ 2 Sal's "deal the draw" that deals card.39 begins at tick 30,968 on the parent and at tick 31,056 on the merge, 88 ticks later. He comes into it from
+   "puff his cigar.2" (begun 30,908) on the parent and from "idle.0" (begun 30,708) on the merge; on the merge the puff comes after the deal, at tick 31,140.
+ 3 On the deal's FIRST tick the card is still in his hand (where: man) on both courses and steps 47.9 mm on the parent, 60.5 mm on the merge. On that tick his left
+   hold steps 12.2 mm on the parent and 26.5 mm on the merge, his right 6.5 and 10.6. The card is 80.9 / 80.8 mm from his left hold on the tick before and 91.2 / 88.4
+   on the deal's first tick, so on both courses the card goes further than the hold does on that tick.
+ 4 From the deal's second tick the card is the table's and then in the air; its steps there are 52.5 at most on the parent and 48.7 on the merge, and it lands on the
+   same place on both (-74.0 740.2 -255.0) on the deal's twelfth tick.
+ 5 So the step over 60 mm on the merge is the step the card takes in his hand on the tick his body goes from the pose it stood in to the deal's first; the same tick
+   on the parent is 47.9 mm, from another pose.
+UNKNOWN, by name: why the card goes further than his hold on that tick (the hand's turn was not written by the probe); whether any other start of "deal the draw"
+from idle.0 on either course is over 60 mm (the rows' own count says 2 steps over on the merge, of Sal's cards in this action; the second was not read here).
+
+first parent 6a1c325a: card.39 each tick about Sal's "deal the draw" begun at tick 30968 (mm, the room; step = from the tick before; L, R = Sal's two holds; from L / from R = the card's place from each hold)
+ tick  (deal+) | Sal's action          | card.39 x      y      z | step mm | where | Sal's hold L x y z       | step L | Sal's hold R x y z       | step R | from L | from R
+ 30962 ( -6)   | puff his cigar.2@30908 |   281.5  899.0  -536.1 |    0.0  | man   |   307.6  824.2  -552.7 |    0.0 |  -188.0  877.7  -441.5 |    0.0 |   80.9 |  479.4
+ 30963 ( -5)   | puff his cigar.2@30908 |   281.5  899.0  -536.1 |    0.0  | man   |   307.6  824.2  -552.7 |    0.0 |  -188.0  877.7  -441.5 |    0.0 |   80.9 |  479.4
+ 30964 ( -4)   | puff his cigar.2@30908 |   281.5  898.6  -536.1 |    0.4  | man   |   307.6  823.8  -552.7 |    0.4 |  -188.0  877.3  -441.5 |    0.4 |   80.9 |  479.4
+ 30965 ( -3)   | puff his cigar.2@30908 |   281.5  898.6  -536.1 |    0.0  | man   |   307.6  823.8  -552.7 |    0.0 |  -188.0  877.3  -441.5 |    0.0 |   80.9 |  479.4
+ 30966 ( -2)   | puff his cigar.2@30908 |   281.5  898.6  -536.1 |    0.0  | man   |   307.6  823.8  -552.7 |    0.0 |  -188.0  877.3  -441.5 |    0.0 |   80.9 |  479.4
+ 30967 ( -1)   | puff his cigar.2@30908 |   281.5  898.6  -536.1 |    0.0  | man   |   307.6  823.8  -552.7 |    0.0 |  -188.0  877.3  -441.5 |    0.0 |   80.9 |  479.4
+ 30968 ( +0)   | deal the draw.0@30968 |   242.5  890.4  -509.5 |   47.9  | man   |   297.3  829.3  -549.2 |   12.2 |  -182.5  875.7  -438.4 |    6.5 |   91.2 |  431.2
+ 30969 ( +1)   | deal the draw.0@30968 |   232.9  885.8  -501.8 |   13.1  | table |   297.3  829.3  -549.2 |    0.0 |  -182.5  875.7  -438.4 |    0.0 |   97.9 |  420.3
+ 30970 ( +2)   | deal the draw.0@30968 |   194.5  867.6  -470.9 |   52.5  | air   |   297.3  829.3  -549.2 |    0.0 |  -182.5  875.7  -438.4 |    0.0 |  134.8 |  378.5
+ 30971 ( +3)   | deal the draw.0@30968 |   156.2  849.4  -440.1 |   52.5  | air   |   297.3  829.3  -549.2 |    0.0 |  -182.5  875.7  -438.4 |    0.0 |  179.5 |  339.7
+ 30972 ( +4)   | deal the draw.0@30968 |   136.9  859.2  -433.2 |   22.7  | air   |   268.4  843.9  -538.9 |   34.0 |  -166.5  868.9  -428.0 |   20.3 |  169.4 |  303.6
+ 30973 ( +5)   | deal the draw.0@30968 |   101.7  839.4  -403.5 |   50.1  | air   |   268.4  843.9  -538.9 |    0.0 |  -166.5  868.9  -428.0 |    0.0 |  214.8 |  270.9
+ 30974 ( +6)   | deal the draw.0@30968 |    66.6  819.5  -373.8 |   50.1  | air   |   268.4  843.9  -538.9 |    0.0 |  -166.5  868.9  -428.0 |    0.0 |  261.9 |  244.4
+ 30975 ( +7)   | deal the draw.0@30968 |    31.4  799.7  -344.1 |   50.1  | air   |   268.4  843.9  -538.9 |    0.0 |  -166.5  868.9  -428.0 |    0.0 |  310.0 |  225.8
+ 30976 ( +8)   | deal the draw.0@30968 |    10.4  800.3  -332.3 |   24.2  | air   |   205.2  846.0  -503.4 |   72.5 |  -169.2  880.2  -439.6 |   16.4 |  263.3 |  223.9
+ 30977 ( +9)   | deal the draw.0@30968 |   -17.7  780.3  -306.5 |   43.1  | air   |   205.2  846.0  -503.4 |    0.0 |  -169.2  880.2  -439.6 |    0.0 |  304.6 |  225.1
+ 30978 (+10)   | deal the draw.0@30968 |   -45.9  760.2  -280.8 |   43.1  | air   |   205.2  846.0  -503.4 |    0.0 |  -169.2  880.2  -439.6 |    0.0 |  346.4 |  234.1
+ 30979 (+11)   | deal the draw.0@30968 |   -74.0  740.2  -255.0 |   43.1  | table |   205.2  846.0  -503.4 |    0.0 |  -169.2  880.2  -439.6 |    0.0 |  388.4 |  250.5
+ 30980 (+12)   | deal the draw.0@30968 |   -74.0  740.2  -255.0 |    0.0  | table |   157.2  829.7  -491.4 |   52.1 |  -174.1  898.0  -432.4 |   19.8 |  342.6 |  257.7
+ 30981 (+13)   | deal the draw.0@30968 |   -74.0  741.3  -255.0 |    1.2  | table |   157.2  829.7  -491.4 |    0.0 |  -174.1  898.0  -432.4 |    0.0 |  342.3 |  257.0
+
+merge 19c93e12: card.39 each tick about Sal's "deal the draw" begun at tick 31056 (mm, the room; step = from the tick before; L, R = Sal's two holds; from L / from R = the card's place from each hold)
+ tick  (deal+) | Sal's action          | card.39 x      y      z | step mm | where | Sal's hold L x y z       | step L | Sal's hold R x y z       | step R | from L | from R
+ 31050 ( -6)   | idle.0@30708          |   274.1  906.8  -528.2 |    0.0  | man   |   300.1  832.1  -544.8 |    0.0 |  -194.5  883.9  -453.1 |    0.0 |   80.8 |  475.1
+ 31051 ( -5)   | idle.0@30708          |   274.1  906.8  -528.2 |    0.0  | man   |   300.1  832.1  -544.8 |    0.0 |  -194.5  883.9  -453.1 |    0.0 |   80.8 |  475.1
+ 31052 ( -4)   | idle.0@30708          |   264.8  907.6  -518.7 |   13.3  | man   |   290.8  832.8  -535.4 |   13.2 |  -206.5  884.6  -459.4 |   13.6 |   80.9 |  475.6
+ 31053 ( -3)   | idle.0@30708          |   264.8  907.6  -518.7 |    0.0  | man   |   290.8  832.8  -535.4 |    0.0 |  -206.5  884.6  -459.4 |    0.0 |   80.9 |  475.6
+ 31054 ( -2)   | idle.0@30708          |   264.8  907.6  -518.7 |    0.0  | man   |   290.8  832.8  -535.4 |    0.0 |  -206.5  884.6  -459.4 |    0.0 |   80.9 |  475.6
+ 31055 ( -1)   | idle.0@30708          |   264.8  907.6  -518.7 |    0.0  | man   |   290.8  832.8  -535.4 |    0.0 |  -206.5  884.6  -459.4 |    0.0 |   80.9 |  475.6
+ 31056 ( +0)   | deal the draw.0@31056 |   216.4  897.7  -483.7 |   60.5  | man   |   268.9  837.2  -521.1 |   26.5 |  -216.2  883.6  -463.5 |   10.6 |   88.4 |  433.3
+ 31057 ( +1)   | deal the draw.0@31056 |   207.6  892.9  -476.8 |   12.2  | table |   268.9  837.2  -521.1 |    0.0 |  -216.2  883.6  -463.5 |    0.0 |   93.9 |  424.1
+ 31058 ( +2)   | deal the draw.0@31056 |   172.4  873.8  -449.1 |   48.7  | air   |   268.9  837.2  -521.1 |    0.0 |  -216.2  883.6  -463.5 |    0.0 |  125.8 |  389.0
+ 31059 ( +3)   | deal the draw.0@31056 |   137.2  854.7  -421.4 |   48.7  | air   |   268.9  837.2  -521.1 |    0.0 |  -216.2  883.6  -463.5 |    0.0 |  166.1 |  357.1
+ 31060 ( +4)   | deal the draw.0@31056 |   117.2  861.3  -414.6 |   22.1  | air   |   238.9  847.1  -511.1 |   33.1 |  -204.0  878.4  -450.6 |   18.5 |  156.0 |  323.7
+ 31061 ( +5)   | deal the draw.0@31056 |    85.3  841.1  -388.0 |   46.2  | air   |   238.9  847.1  -511.1 |    0.0 |  -204.0  878.4  -450.6 |    0.0 |  196.9 |  298.3
+ 31062 ( +6)   | deal the draw.0@31056 |    53.5  820.9  -361.4 |   46.2  | air   |   238.9  847.1  -511.1 |    0.0 |  -204.0  878.4  -450.6 |    0.0 |  239.7 |  278.5
+ 31063 ( +7)   | deal the draw.0@31056 |    21.6  800.7  -334.8 |   46.2  | air   |   238.9  847.1  -511.1 |    0.0 |  -204.0  878.4  -450.6 |    0.0 |  283.6 |  265.2
+ 31064 ( +8)   | deal the draw.0@31056 |    -3.3  804.0  -327.7 |   26.1  | air   |   164.1  856.8  -489.8 |   78.4 |  -208.3  890.8  -464.1 |   18.8 |  238.9 |  261.1
+ 31065 ( +9)   | deal the draw.0@31056 |   -26.9  782.7  -303.5 |   39.9  | air   |   164.1  856.8  -489.8 |    0.0 |  -208.3  890.8  -464.1 |    0.0 |  276.9 |  265.3
+ 31066 (+10)   | deal the draw.0@31056 |   -50.4  761.4  -279.2 |   39.9  | air   |   164.1  856.8  -489.8 |    0.0 |  -208.3  890.8  -464.1 |    0.0 |  315.4 |  275.4
+ 31067 (+11)   | deal the draw.0@31056 |   -74.0  740.2  -255.0 |   39.9  | table |   164.1  856.8  -489.8 |    0.0 |  -208.3  890.8  -464.1 |    0.0 |  354.1 |  290.6
+ 31068 (+12)   | deal the draw.0@31056 |   -74.0  740.2  -255.0 |    0.0  | table |   111.8  840.2  -483.0 |   55.3 |  -217.7  909.7  -461.4 |   21.3 |  310.7 |  303.3
+ 31069 (+13)   | deal the draw.0@31056 |   -74.0  741.3  -255.0 |    1.2  | table |   111.8  840.2  -483.0 |    0.0 |  -217.7  909.7  -461.4 |    0.0 |  310.3 |  302.7
+
+SIDE BY SIDE by ticks since the deal's first tick: card.39's step, parent | merge; the card's place apart between the two courses on the same deal tick (mm)
+  deal -6: step   0.0 |   0.0   place apart   13.3   where man | man
+  deal -5: step   0.0 |   0.0   place apart   13.3   where man | man
+  deal -4: step   0.4 |  13.3   place apart   25.7   where man | man
+  deal -3: step   0.0 |   0.0   place apart   25.7   where man | man
+  deal -2: step   0.0 |   0.0   place apart   25.7   where man | man
+  deal -1: step   0.0 |   0.0   place apart   25.7   where man | man
+  deal +0: step  47.9 |  60.5   place apart   37.4   where man | man
+  deal +1: step  13.1 |  12.2   place apart   36.3   where table | table
+  deal +2: step  52.5 |  48.7   place apart   31.7   where air | air
+  deal +3: step  52.5 |  48.7   place apart   27.2   where air | air
+  deal +4: step  22.7 |  22.1   place apart   27.2   where air | air
+  deal +5: step  50.1 |  46.2   place apart   22.6   where air | air
+  deal +6: step  50.1 |  46.2   place apart   18.1   where air | air
+  deal +7: step  50.1 |  46.2   place apart   13.5   where air | air
+  deal +8: step  24.2 |  26.1   place apart   14.9   where air | air
+  deal +9: step  43.1 |  39.9   place apart   10.0   where air | air
+  deal+10: step  43.1 |  39.9   place apart    4.9   where air | air
+  deal+11: step  43.1 |  39.9   place apart    0.0   where table | table
+  deal+12: step   0.0 |   0.0   place apart    0.0   where table | table
+  deal+13: step   1.2 |   1.2   place apart    0.0   where table | table
