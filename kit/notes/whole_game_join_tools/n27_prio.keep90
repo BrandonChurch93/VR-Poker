@@ -1,0 +1,33 @@
+stamp "PR90 begins: (1) Z118 7d0951e965d9ead9f20d96959f4b81f9dc780ac6 of the stopped stack: tests/faces. unit, to read the two rows its owner names; (2) the faces' Vince rest mouth 66f0d018 laid again over Z115 as fd65c337e2540c236067758b9b71bb2d751e04e8: tsc, the three, unit, made files, nights, then browser files one at a time (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+rm -f /tmp/three_bis.done; echo fd65c337e2540c236067758b9b71bb2d751e04e8 > /tmp/T3.sha; ( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 7d0951e965d9ead9f20d96959f4b81f9dc780ac6 l_t71_z118_faces_u unit tests/faces.
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_own_u unit tests/faces.vince-between-lines-rest.test.ts tests/faces.shapes-left-out.test.ts
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_faces_u unit tests/faces.
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+cp /tmp/three_bis.log /tmp/three_bis.in90.log; stamp "three on fd65c337e2540c236067758b9b71bb2d751e04e8: $(grep -E 'Test Files|Tests |Duration' /tmp/three_bis.log | tr -s ' ' | tr '\n' ';' | cut -c1-600)"
+echo fd65c337e2540c236067758b9b71bb2d751e04e8 > /tmp/RH.sha; sh /tmp/made_h.sh; cp /tmp/made_h.patch /tmp/made_h.vr.patch; cp /tmp/made_h.status2 /tmp/made_h.vr.status2; cp /tmp/made_h.log /tmp/made_h.vr.log; stamp "made_h on fd65c337e2540c236067758b9b71bb2d751e04e8: $(cat /tmp/made_h.done) status lines $(wc -l < /tmp/made_h.status2)"
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_men_u unit tests/men. tests/scene.vince. tests/scene.donnie. tests/scene.men.
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_nights nights tests/faces. tests/men.
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_b1 browser tests/faces.vince-pick-lip-crossing.browser.test.ts
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_b2 browser tests/faces.vince-pick-teeth-slit.browser.test.ts
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_b3 browser tests/faces.vince-laugh-brow.test.ts
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_b4 browser tests/faces.eye-disc-drawn.test.ts
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_b5 browser tests/world.vince.eyewhite.test.ts
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_b6 browser tests/world.vince.mouth-inside.browser.test.ts
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_b7 browser tests/world.vince.face-lift.browser.test.ts
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_b8 browser tests/world.vince.left-balance.browser.test.ts
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_b9 browser tests/world.vince.cheek-redness.browser.test.ts
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_b10 browser tests/world.vince.crease-seam.browser.test.ts
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t71_vr_b11 browser tests/world.vince.mouthbox.test.ts
+stamp "PR90 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
