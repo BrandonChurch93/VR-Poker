@@ -1977,3 +1977,58 @@ All MEASURED. Alone, in section 11: 21,155 to 23,146.
 project runs at one time comes from vite.config.ts and the runner's own default (the unit project sets no count
 of its own there, STATED from the file), which is not the shop's file; it is named here and asked of no one. Seed 166's row stays carried: its length beside two other files is laid to the count of files at one
 time by this read; the one red read of 31,285 stays cause UNKNOWN.
+
+## 36. The six draws of the sliding dice by part, a read; and the house's list for slow files (4:07 PM MT)
+
+**What this is.** A read with a scratch tool outside the tree (/tmp/fg/lv/heavy38.mjs: heavy36.mjs with one dump
+more at the first still, of `vrPokerShop.flare()`, `sliding()`, `models()`, the state's shop and
+`vrPoker.measure.draws()`), on 9a228d22's src checked out detached, rough tier, night.later, seed 1987, 4:00 to
+4:06 PM MT, five runs (d1 to d5), one at a time. No row written, no file changed, no limit touched, nothing
+named. The free disk read 6,105 MB before d1 and 6,105 MB after d5; the tool printed it before d2 to d5 as
+well, but I sent those prints to /dev/null and did not read them: my miss.
+
+Every night here has the camera bought on tick 30, the buys 20 ticks apart from tick 40, six snaps with no still,
+the seventh on tick 1480, the firecracker at Vince on 1440, the flare's strike pressed on 1450, the string on
+1456, the pin on 1464, the rocket's launch on 1472, the squeeze on 1474. They differ in the list of buys only.
+`measure.draws()` draws each part alone, plain, no samples and no lens; its whole scene is one less than the
+page's count (the grade's quad).
+
+| run | buys | the serve at tick 1482 | page's count | whole scene: shapes, draws, triangles | sal.built | shop.scene |
+|---|---|---|---|---|---|---|
+| d2 | flare, firecrackers, extinguisher, beer, dice | none; the dice at rest | 91 | 85, 90, 183,668 | 7, 8, 19,026 | 6, 7, 4,648 |
+| d1 | those and peanuts, ball, quarters, boombox, darts, bottle_rocket | the dice sliding since 1465, in the air | 97 | 87, 96, 184,412 | 7, 10, 19,770 | 8, 11, 4,648 |
+| d3 | flare, firecrackers, extinguisher, beer, glass, dice, peanuts, ball, quarters, boombox, darts, bottle_rocket | the glass, sliding since 1465; the table has made no thing for it yet | 91 | 84, 90, 183,702 | 7, 9, 19,546 | 5, 6, 4,162 |
+| d4 | flare, firecrackers, extinguisher, beer, darts, dice, peanuts, quarters, bottle_rocket | the darts, the same | 91 | 84, 90, 183,702 | 7, 9, 19,546 | 5, 6, 4,162 |
+
+All MEASURED. No other part's row differs among the four. The shop has a model for both dice (bought.6 and
+bought.6.2) in d1 and in d2.
+
+**The six, d1 against d2.**
+- Four are in the shop's part: two shapes more, four draws more, no triangle more. STATED from
+  src/shop/draw3d.ts (restsNow, syncShadowShape, syncStillShape): a bought thing at rest stands in the one still
+  shape and in the one shadow shape; a thing that is not at rest is drawn as its own shape and casts by its own
+  shape. The two dice in the air are then two shapes, each drawn once for the eye and once in the lamp's shadow
+  pass, and their triangles pass from the joined shapes to their own, so the sum of triangles stays. The count
+  fits; it is not read draw by draw (the page gives no handle on the scene). These four are the shop's own.
+- Two are in Sal's part (sal.built): the same 7 shapes, 2 draws and 744 triangles more than with no serve. With
+  a serve in its slide and no thing made yet (d3, d4): 1 draw and 520 triangles more. Which of his shapes they
+  are: UNKNOWN, not read. src/scenes/sal/built is Sal's scene's, not the shop's; named, asked of no one.
+
+**Section 34's line on the other things, made stricter.** Section 34 said that with a glass, darts or a boombox
+sliding in place of the dice the page reads 90 or 91 and the flare is not burning. Read here for the glass and
+the darts (d3, d4, d5): at tick 1482 the flare is not in the room at all (its row in the table's things says
+`where: "away"`, the state's `shop.flare` is null, the shop has no model for bought.2), and the served thing is
+not made yet (the glass's row is away with a path that begins on tick 1532). So those nights differ from the
+dice's night in three things at that tick, not one: no thing of the serve in the air, no flare, and the shop's
+part one shape, one draw and 486 triangles under d2's. The boombox's night was not read by part.
+Why the flare is away on the glass's and the darts' nights and in the room on the dice's, with the same presses
+to tick 100: UNKNOWN, not read. The table's bought.ts sends a thing away when the shop names its order in
+`gone`; which rule of the shop named it is not read. It is the shop's own to read.
+
+**The house's list for slow files (to section 35).** STATED from vite.config.ts on fcab55c7, read after section
+35's runs: the config holds a list, NIGHT_TESTS, of files run one at a time in a project of their own, and its
+comments lay entries to rulings of the lead's on files that fell on their own limit beside heavy files (B2161
+(2), B2218 (4)). tests/shop.takeoff-night.test.ts and tests/shop.takeoff-table.test.ts are on it;
+tests/shop.nightover-press.test.ts is not. The list stands apart only when the command names none of its files:
+a command that names `tests/shop.` names two of them, and then every file runs in the unit project beside the
+rest. vite.config.ts is not the shop's file. Named; nothing is asked of anyone; no time limit is touched.
