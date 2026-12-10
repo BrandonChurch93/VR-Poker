@@ -20,17 +20,17 @@ POSED places (the laugh's peak) NOT the same. So the two files differ in the sha
 | lmB_r13 | VT95r | 13.3 | 1280 x 720 | 0 | none; no px of the field under luminance 12 |
 (In my Report 313 I named two black px on the teeth at 35 degrees; the field holds a third, (610, 393), outside the box px7.py read.)
 The three px of the first still, followed to each still by the angle: (641, 391) is THERE at 40 degrees (640, 387) and NOT THERE at 30, 70, 13.3 and at
-2560 x 1440; (637, 392) is NOT THERE in any other; (682, 359) [28, 2, 3] is THERE in the second 35-degree draw and the carried file's, NOT THERE in the rest.
+2560 x 1440; (637, 392) is NOT THERE at any other angle or size; (682, 359) [28, 2, 3] is THERE in the second 35-degree draw and the carried file's, NOT THERE in the rest.
 
 ## MEASURED: what lies under them (the lay, 8 x 8 cells a px)
 - Every px of [0, 0, 0] holds two parts or more. None is a px all of one part.
-- On the teeth (11 px over the stills): lower teeth 24..42 cells of 64 with the tongue behind, 22..40 cells. The triangles: lower teeth 9794, 9796, 9803, 9804,
+- On the teeth (8 px over the three angles 30, 35 and 40; the two other 35-degree stills hold the first's three again): lower teeth 24..42 cells of 64 with the tongue behind, 22..40 cells. The triangles: lower teeth 9794, 9796, 9803, 9804,
   9805 (rows 5917, 5918, 5922..5926); 9885, 9886, 9888, 9895, 9896, 9897 (rows 5979..5988); 9909, 9918, 9919, 9920 (rows 5994..6003); tongue 10093, 10097,
   10116, 10117. SEEN in the picture: each stands in a notch between two teeth on the upper edge of the lower row; three notches hold them, by turns.
 - At the corners: skin behind the lips 8627, 9067, 3979 (and 1527, 1528, 1542, 1543 at 70 degrees) with lining 10226 at the one corner; 9074, 9077 with
   lining 10214 at the other ((682, 359), dark, not black).
 
-## MEASURED: the file's own numbers at those 31 triangles (VT95r; the same rows' colours in the carried rough)
+## MEASURED: the file's own numbers at those 30 triangles (VT95r; the same rows' colours in the carried rough)
 - NORMAL and TANGENT of every row: length 1.0000, at right angles (normal times tangent 0.0000), fourth number 1. Over the whole head: 0 rows out of 0.9..1.1
   or not a number; 0 rows with normal and tangent on one line.
 - Areas in the posed head 0.49..585 sq mm: no triangle of no area.
