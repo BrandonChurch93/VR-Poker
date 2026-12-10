@@ -92,6 +92,10 @@ The other three, MEASURED after that (same md, jobs 1119 to 1132; one draw each;
   together; with either as mine it reads 1.0 and 1.0.
 None of the four lies in the head's files. Not mended by me; no bar moved; they stay NOT MET by name on the tip.
 
+Added 1:33 PM, Dec 10 (job 1141, MEASURED): the joined line's tip now reads 3d532969 (three first-parent commits past bfa3d3fa;
+8 files differ, all Vince's head and what names it). The cards look on gl reads there as on bfa3d3fa, cell for cell
+(rough 127; 10, 1.0, 3.0, 5; film 119; 9, 1.5, 3.5, 4). The other rows are not read on 3d532969.
+
 ## What stands by the lead's word
 
 The ONE scratch build (B5784 (3)) is unspent. No normal is changed. No film byte changes. Nothing is named or laid.

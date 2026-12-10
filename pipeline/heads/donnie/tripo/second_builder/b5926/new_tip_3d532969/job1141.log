@@ -1,0 +1,14 @@
+start 1:27:40 PM free 2792 MB; drawer gl; tiers rough film; page 3ee7ed37, 0 files differing; trials: new_tip=src,config!- old_tip=src,config!src@bfa3d3fa,config@bfa3d3fa
+new_tip: in the page as at 3d532969e4cbbdee711ac2e2ff9962a75e84be64: src config; kept as mine: ; 149 files differing; of the kept, differing from my page: 149 1:27:41 PM
+new_tip/cards.rough.gl exit 0 1:28:09 PM
+new_tip rough: pagerows exit 0, lamp reader exit 0 1:28:18 PM
+new_tip/cards.film.gl exit 0 1:29:51 PM
+new_tip film: pagerows exit 0, lamp reader exit 0 1:30:00 PM
+new_tip: put back; 0 files differing 1:30:00 PM
+old_tip: in the page as at 3d532969e4cbbdee711ac2e2ff9962a75e84be64: src config; kept as mine: src@bfa3d3fa config@bfa3d3fa; 149 files differing; of the kept, differing from my page: 149 1:30:01 PM
+old_tip/cards.rough.gl exit 0 1:30:29 PM
+old_tip rough: pagerows exit 0, lamp reader exit 0 1:30:38 PM
+old_tip/cards.film.gl exit 0 1:32:15 PM
+old_tip film: pagerows exit 0, lamp reader exit 0 1:32:24 PM
+old_tip: put back; 0 files differing 1:32:24 PM
+trees: j2 0 main-tracked 0 files differing; free 2792 MB; done 1:32:24 PM

@@ -461,3 +461,28 @@ picture's left.
     STATED from the commits' words: that look is m134 Slot 1, a sheet's choice of the faces'; not mine.
 43. Point 38's 1, 1 (c1c16b694's lines alone on my own page) against 2, 1 here (place 306): the one px on the first
     eye that comes only with other files of the line between place 448 and place 307 is not placed. UNKNOWN.
+
+## Added 1:33 PM MT, Dec 10, after job 1141 (MEASURED): the joined line's tip has moved to 3d532969; the cards look reads the same there
+
+44. By git ls-remote at 1:25 PM MT the joined line (agent/whole-game-upper) reads **3d532969e4cbbdee711ac2e2ff9962a75e84be64**
+    (Dec 10 14:32 +0000, "Z131: the holds' builder's 40bf6843 joined ..."), three first-parent commits past bfa3d3fa
+    (b072d5382 "Z130: merge Vince's head 85a2bb58", ea76e03e5 "Z130 made files, made again by command", 3d532969e); five
+    commits in all. By git diff bfa3d3fa 3d532969e: 8 files differ, 10 lines in and 10 out: Vince's film head (two
+    places), pipeline/heads/vince/tripo/shape_pins.points.json, public/assets/ui/portrait-vince.png and portraits.json,
+    src/scenes/men/holds.measured.json and lips.measured.json (one line each, Vince's head's sha), and
+    src/scenes/vince/built/head.json. Donnie's two head files read db9ba1f1 (film) and 6d6ee6fb (rough) at both commits.
+    No file under src/faces, src/world or config differs.
+45. Job 1141 (gl, the standing pair, one draw each, my scratch page with src and config as at the named commit, drawn the
+    same way one after the other; both pages loaded; the tree was put back to 0 files differing):
+
+    | page | rough: far eye ball px; columns, lower, upper, crossed | film: the same | film lamp px |
+    |---|---|---|---|
+    | src and config as at 3d532969 | 127; 10, 1.0, 3.0, 5 | 119; 9, 1.5, 3.5, 4 | 57 |
+    | src and config as at bfa3d3fa | 127; 10, 1.0, 3.0, 5 | 119; 9, 1.5, 3.5, 4 | 57 |
+
+    The near eye reads 231; 26, 1.0, 4.0, 6 (rough) and 218; 26, 1.0, 4.0, 9 (film) on both; rough ball px away from the
+    opening 2 on both. Reports: `b5926/new_tip_3d532969/`.
+    So on the gl drawer the cards look's cells on 3d532969 are those of bfa3d3fa, cell for cell: NOT MET by name there,
+    in the page's files (points 1 to 43), not in the head's. Not mended; no bar moved.
+    NOT read on 3d532969: the swiftshader drawer, the held look and the blink, the suite's rows. UNKNOWN there by
+    measurement; STATED from point 44: no file they read of Donnie's differs.
