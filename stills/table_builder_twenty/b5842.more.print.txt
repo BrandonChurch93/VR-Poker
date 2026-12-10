@@ -1,0 +1,45 @@
+D8 (c) at film on the tip 61985a33, seed 3, the first and fifth cards' landing ticks (hand.draw.61985a33.film.s3land.log):
+D8 from hand.draw.61985a33.film.s3land.log: the player's dealt cards and their ways (let go to landing): card.50 4324 to 4364; card.42 4344 to 4384; card.3 4360 to 4400; card.10 4376 to 4415; card.31 4396 to 4436
+D8 left hand, card.50: ticks read 1 of 41 (not read: 4324 to 4363); (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4364: points with a face above 7 of 9, the nearest 6.75 mm above, the card at 740.15 mm
+D8 left hand, card.42: ticks read 0 of 41 (not read: 4344 to 4384); (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4384: points with a face above not read of 9
+D8 left hand, card.3: ticks read 0 of 41 (not read: 4360 to 4400); (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4400: points with a face above not read of 9
+D8 left hand, card.10: ticks read 0 of 40 (not read: 4376 to 4415); (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4415: points with a face above not read of 9
+D8 left hand, card.31: ticks read 1 of 41 (not read: 4396 to 4435); (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4436: points with a face above 0 of 9
+D8 left hand SUM: (a) card-ticks with a point between faces 0; (b) cards of 5 that land with a face above a point 1
+D8 right hand, card.50: ticks read 1 of 41 (not read: 4324 to 4363); (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4364: points with a face above 0 of 9
+D8 right hand, card.42: ticks read 0 of 41 (not read: 4344 to 4384); (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4384: points with a face above not read of 9
+D8 right hand, card.3: ticks read 0 of 41 (not read: 4360 to 4400); (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4400: points with a face above not read of 9
+D8 right hand, card.10: ticks read 0 of 40 (not read: 4376 to 4415); (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4415: points with a face above not read of 9
+D8 right hand, card.31: ticks read 1 of 41 (not read: 4396 to 4435); (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4436: points with a face above 7 of 9, the nearest 7.77 mm above, the card at 740.15 mm
+D8 right hand SUM: (a) card-ticks with a point between faces 0; (b) cards of 5 that land with a face above a point 1
+D8 (c) film 1280x720 card.50, landing tick 4364: the card's outline 2808 px; px of it that show the card 1625; that do not 1183; inside the left hand's and sleeve's outline 1191 px, of them not showing the card (px of the card the left hand covers) 1170, showing it 21; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) film card.42: no stills of tick 4384
+D8 (c) film card.3: no stills of tick 4400
+D8 (c) film card.10: no stills of tick 4415
+D8 (c) film 1280x720 card.31, landing tick 4436: the card's outline 2808 px; px of it that show the card 1642; that do not 1166; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 1187 px, of them not showing the card (px of the card the right hand covers) 1117, showing it 70
+
+The first card's way against the player's roll (seed 2, card.15; tick, state | x, height, z on 0674f2d5 | x, height, z on 61985a33; mm):
+4400 goes |    -70.3   758.18    167.6	|    -70.3   797.32    167.6
+4401 goes |    -77.5   756.50    190.9	|    -77.5   796.94    190.9
+4402 goes |    -84.4   754.91    213.0	|    -84.4   796.58    213.0
+4403 goes |    -90.9   753.39    234.0	|    -90.9   796.23    234.0
+4404 goes |    -97.1   751.96    253.9	|    -97.1   795.91    253.9
+4405 goes |   -102.9   750.61    272.7	|   -102.9   795.60    272.7
+4406 goes |   -108.3   749.35    290.3	|   -108.3   795.31    290.3
+4407 goes |   -113.5   748.16    306.7	|   -113.5   795.04    306.7
+4408 goes |   -118.2   747.06    322.0	|   -118.2   794.79    322.0
+4409 goes |   -122.6   746.04    336.2	|   -122.6   794.56    336.2
+4410 goes |   -126.7   745.10    349.3	|   -126.7   794.35    349.3
+4411 goes |   -130.4   744.24    361.2	|   -130.4   794.15    361.2
+4412 goes |   -133.7   743.46    372.0	|   -133.7   783.89    372.0
+4413 goes |   -136.7   742.77    381.7	|   -136.7   774.71    381.7
+4414 goes |   -139.4   742.15    390.2	|   -139.4   766.61    390.2
+4415 goes |   -141.7   741.62    397.6	|   -141.7   759.59    397.6
+4416 goes |   -143.6   741.17    403.8	|   -143.6   753.65    403.8
+4417 goes |   -145.2   740.80    408.9	|   -145.2   748.79    408.9
+4418 goes |   -146.4   740.52    412.9	|   -146.4   745.01    412.9
+4419 goes |   -147.3   740.31    415.7	|   -147.3   742.31    415.7
+4420 goes |   -147.8   740.19    417.4	|   -147.8   740.69    417.4
+the player's roll: src/scenes/table/layout.ts line 212, at (-172, 292) mm; src/scenes/table/kinds.ts line 43, 66 by 54 by 54 mm, its top at 794 mm; the first card's place (-148, 418) mm.
+
+Scene/tablechairs and Scene/tabletable in public/models/table/table.rough.glb: the chairs' 1,248 corners are all 681.8 mm or more from the middle, the table's 2,206 corners all 593.0 mm or less.
