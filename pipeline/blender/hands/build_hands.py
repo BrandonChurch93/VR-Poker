@@ -577,6 +577,19 @@ def generate_textures(level):
     nail_lin = nail_mid[None, None, :] * (1.0 - tip_mask[..., None]) + nail_tip[None, None, :] * tip_mask[..., None]
     ao_mix = np.clip(0.62 * cut_mask + 0.34 * side_ao, 0.0, 0.75)[..., None]
     nail_lin = nail_lin * (1.0 - ao_mix) + nail_cut[None, None, :] * ao_mix
+    # The pressed line round the nail (the approved H4 and H5 have a dark line round the nail's root and its two
+    # sides, a tenth to a seventh of the nail's width wide, and the tip open): the cuticle's hue at NAIL_LINE_LIGHT of
+    # the plate's light, NAIL_LINE_WIDTH of the plate's width along each side and the root, fading out toward the tip.
+    NAIL_LINE_LIGHT, NAIL_LINE_WIDTH, NAIL_LINE_SOFT, NAIL_LINE_FADE = 0.13, 0.12, 0.03, (0.60, 0.80)
+    lum = np.array([0.2126, 0.7152, 0.0722])
+    line_col = nail_cut * (NAIL_LINE_LIGHT * float(nail_mid @ lum) / float(nail_cut @ lum))
+    def _step(a, b, x):
+        t = np.clip((x - a) / (b - a), 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
+    side_line = 1.0 - _step(NAIL_LINE_WIDTH - NAIL_LINE_SOFT, NAIL_LINE_WIDTH, np.minimum(u_n, 1.0 - u_n))
+    root_line = 1.0 - _step(NAIL_LINE_WIDTH - NAIL_LINE_SOFT, NAIL_LINE_WIDTH, v_n)
+    line_mask = np.maximum(side_line * (1.0 - _step(NAIL_LINE_FADE[0], NAIL_LINE_FADE[1], v_n)), root_line)[..., None]
+    nail_lin = nail_lin * (1.0 - line_mask) + line_col[None, None, :] * line_mask
     paths["nail_color"] = os.path.join(TEX_DIR, "nail_color.png")
     save_png(np.clip(linear_to_srgb(nail_lin) * 255.0, 0, 255).astype(np.uint8), paths["nail_color"])
 
