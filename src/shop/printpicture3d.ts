@@ -333,7 +333,8 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       const roomCalls = limited ? bars.drawCalls - Math.max(keep.calls, before.calls) : Infinity;
       const roomTriangles = limited ? bars.triangles - Math.max(keep.triangles, before.triangles) : Infinity;
       const over = choose(roomCalls, roomTriangles);
-      if (part.size > 0) {
+      // A lens that sees no shape at all still makes its one draw on the snap's frame: the target is the room's empty ground.
+      if (part.size > 0 || first) {
         const whole = first && part.size === left.length;
         if (!whole) {
           // Every shape that is not of this part is given no layer for this draw (a hidden parent would hide its children).
