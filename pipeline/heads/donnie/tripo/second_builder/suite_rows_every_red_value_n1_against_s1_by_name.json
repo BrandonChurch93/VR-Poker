@@ -1,0 +1,83 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/suite_rows_every_red_value_two_folders_by_name.py",
+ "says": "the closed trial's copy (n1) against the base line s1, every red value by name and by source line; this takes the place of what suite_rows_two_files_by_name.py said of the two (it masked px counts against a bar of 0); no bar of its own",
+ "checkout": {
+  "commit": "cd08014bef23ac7ff0e11de3f5ff2bfb33f7646a",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "n1": "suite_rows_every_red_value_n1_in_the_copy_as_it_lies.json",
+  "sha256": "773bb0164135c457cb315c31095d2c83787e77501c3844d20eb4af66034926b5",
+  "film": "e04784551acd94fabd5dc4a3d4241173c620529e9b4fbfbcb661884d0dc87cef",
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "rows": 362,
+  "failed": 195
+ },
+ "b": {
+  "s1": "suite_rows_every_red_value_standing_pair_over_fs1_in_a_copy.json",
+  "sha256": "ddac1d4ead95854f5ea47aacdd4fbac6d67e7cddb37e8a8dc46de7b0760cdd1e",
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "rows": 362,
+  "failed": 192
+ },
+ "namesInAAlone": 0,
+ "namesInBAlone": 0,
+ "aIsNamed": "n1",
+ "bIsNamed": "s1",
+ "countsByKindOfLine": {
+  "value": {
+   "rowsWithALineInAAlone": 0,
+   "rowsWithALineInBAlone": 0,
+   "rowsWithALineInBothWhoseWordsDiffer": 2
+  },
+  "files count": {
+   "rowsWithALineInAAlone": 4,
+   "rowsWithALineInBAlone": 0,
+   "rowsWithALineInBothWhoseWordsDiffer": 28
+  },
+  "which file": {
+   "rowsWithALineInAAlone": 3,
+   "rowsWithALineInBAlone": 0,
+   "rowsWithALineInBothWhoseWordsDiffer": 4
+  }
+ },
+ "rowsWithAValueLineThatDiffers": 2,
+ "rows": [
+  {
+   "name": "Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5)) film: in the lips' band at the laugh's peak the shaded normals stand a mean of 5 degrees or less off the moved surface's and no more than 5 in 100 of the moved skin points are off by over 20 degrees, read on this head file",
+   "n1State": "failed",
+   "s1State": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 1491,
+     "source": "expect(r.meanOffDeg).toBeLessThanOrEqual(5);",
+     "n1": "AssertionError: expected 27.7 to be less than or equal to 5",
+     "s1": "AssertionError: expected 27.62 to be less than or equal to 5"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+   "n1State": "failed",
+   "s1State": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 2013,
+     "source": "expect(got.gl).toBe(0);",
+     "n1": "AssertionError: expected 17 to be +0 // Object.is equality",
+     "s1": "AssertionError: expected 24 to be +0 // Object.is equality"
+    },
+    {
+     "kind": "value",
+     "testFileLine": 2014,
+     "source": "expect(got.ss).toBe(0);",
+     "n1": "AssertionError: expected 17 to be +0 // Object.is equality",
+     "s1": "AssertionError: expected 24 to be +0 // Object.is equality"
+    }
+   ]
+  }
+ ]
+}

@@ -632,3 +632,20 @@ State at 12:29 PM MT, Dec 9:
 - Lead mailed 12:11 AM. Sheet m502 is out since 12:06 AM; the lead
   rules whether it stands. The same mask stood in the prints of n1
   (closed) since the reader was made.
+
+## 12:17 AM MT, Dec 10: B5709 taken; n1 and the near rows read again
+
+- B5709 (lead, 12:15 AM): (1) u1 does not place; nothing of it is
+  laid, named or carried. (2) Sheet m502 stands as a look at the
+  upper lip alone; do not recall it; the lead tallies it. (3) Every
+  count that leaves me comes from the every-red-value readers; a
+  list of earlier mails whose counts came through the old reader
+  goes to the lead. (4) Rows 2 and 3 stand as read; say which of
+  rest shape, paint, normals, light each would need.
+- MEASURED: n1 (closed) against s1 by every red value: 2 rows hold
+  a value that differs: normals 27.7 against 27.62; B2686 (3) film
+  peak 17 against 24. No value red on n1 alone.
+- MEASURED (cd08014be): on s1, 192 red rows: 22 by record alone,
+  170 with a value line. Within a tenth of their bars by their
+  greatest distance: 6 rows (row 2; four rough lids rows; row 1).
+  Row 3 is not among them.
