@@ -1,0 +1,45 @@
+cuts read: 4620 4620 4620
+LARGEST STEP, each part (mm since the step before; the bar is over 60 and over its own by 60)
+  3216b9ca film hand_R: largest step 55.83 mm at cut+5 of "raise" variant 0, the idle 1 steps, sip variant 1 cut on its step 1
+  3216b9ca film hand_L: largest step 57.72 mm at cut+7 of "fold" variant 1, the idle 1 steps, sip variant 0 cut on its step 1
+  3216b9ca film hold R: largest step 63.66 mm at cut+4 of "lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 1
+  3216b9ca film hold L: largest step 61.82 mm at cut+1 of "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+  ff16c96a film hand_R: largest step 55.83 mm at cut+5 of "raise" variant 0, the idle 1 steps, sip variant 1 cut on its step 1
+  ff16c96a film hand_L: largest step 57.72 mm at cut+7 of "fold" variant 1, the idle 1 steps, sip variant 0 cut on its step 1
+  ff16c96a film hold R: largest step 63.66 mm at cut+4 of "lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 1
+  ff16c96a film hold L: largest step 61.82 mm at cut+1 of "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+  3216b9ca rough hand_R: largest step 55.83 mm at cut+5 of "raise" variant 0, the idle 1 steps, sip variant 1 cut on its step 1
+  3216b9ca rough hand_L: largest step 64.92 mm at cut+1 of "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+  3216b9ca rough hold R: largest step 63.66 mm at cut+4 of "lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 1
+  3216b9ca rough hold L: largest step 78.48 mm at cut+1 of "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+  ff16c96a rough hand_R: largest step 55.83 mm at cut+5 of "raise" variant 0, the idle 1 steps, sip variant 1 cut on its step 1
+  ff16c96a rough hand_L: largest step 57.71 mm at cut+7 of "fold" variant 1, the idle 1 steps, sip variant 0 cut on its step 1
+  ff16c96a rough hold R: largest step 63.66 mm at cut+4 of "lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 1
+  ff16c96a rough hold L: largest step 59.26 mm at cut+3 of "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 2
+PROBE NULL: ff16c96a rough by this probe against the 1:52 AM read: 0 of 4620 cuts with a place apart by more than 0.001 mm (most 0.0000 mm)
+FILM, ff16c96a against 3216b9ca: 3 of 4620 cuts with a place apart by more than 0.001 mm (3 part-steps; most 5.84 mm on an axis)
+ROUGH, ff16c96a against 3216b9ca: 8 of 4620 cuts apart (11 part-steps; most 27.00 mm on an axis)
+ff16c96a, FILM against ROUGH: 1185 of 4620 cuts apart (22684 part-steps; most 38.65 mm on an axis)
+  hand_R: 0 cuts apart, most 0.00 mm on an axis
+  hand_L: 1176 cuts apart, most 34.50 mm on an axis
+  hold R: 9 cuts apart, most 2.42 mm on an axis
+  hold L: 1176 cuts apart, most 38.65 mm on an axis
+  3216b9ca film: cuts with any part's step over 50 mm (not taking its own away): 623
+  3216b9ca film: cuts with any part's step over 55 mm (not taking its own away): 37
+  ff16c96a film: cuts with any part's step over 50 mm (not taking its own away): 623
+  ff16c96a film: cuts with any part's step over 55 mm (not taking its own away): 37
+  3216b9ca rough: cuts with any part's step over 50 mm (not taking its own away): 625
+  3216b9ca rough: cuts with any part's step over 55 mm (not taking its own away): 38
+  ff16c96a rough: cuts with any part's step over 50 mm (not taking its own away): 624
+  ff16c96a rough: cuts with any part's step over 55 mm (not taking its own away): 36
+THE STRIP'S CUT, left wrist mm: step | film 3216b9ca | film ff16c96a | rough 3216b9ca | rough ff16c96a; hold L the same four
+  cut+0 | 4.54 | 4.54 | 6.58 | 6.58 | 4.83 | 4.83 | 7.88 | 7.88
+  cut+1 | 53.92 | 53.92 | 64.92 | 39.26 | 61.82 | 61.82 | 78.48 | 45.34
+  cut+2 | 13.83 | 13.83 | 15.45 | 18.70 | 14.24 | 14.24 | 22.78 | 19.21
+  cut+3 | 30.12 | 30.12 | 40.02 | 40.02 | 41.35 | 41.35 | 50.45 | 50.45
+  cut+4 | 23.62 | 23.62 | 25.48 | 25.48 | 23.95 | 23.95 | 26.52 | 26.52
+  cut+5 | 21.92 | 21.92 | 25.10 | 25.10 | 21.03 | 21.03 | 23.59 | 23.59
+  cut+6 | 21.00 | 21.00 | 23.47 | 23.47 | 20.68 | 20.68 | 22.36 | 22.36
+  cut+7 | 17.04 | 17.04 | 18.64 | 18.64 | 17.48 | 17.48 | 18.29 | 18.29
+  cut+8 | 11.97 | 11.97 | 12.32 | 12.32 | 13.28 | 13.28 | 12.86 | 12.86
+  cut+9 | 4.22 | 4.22 | 4.25 | 4.25 | 4.85 | 4.85 | 4.63 | 4.63

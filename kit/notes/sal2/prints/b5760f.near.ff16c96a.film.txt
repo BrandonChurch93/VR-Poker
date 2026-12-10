@@ -1,0 +1,82 @@
+film: 81 part-steps more than 50 mm over the plain cut's own (the bar: over 60 and more than 60 over its own)
+"shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3: hold L 61.82 mm (own 2.56, over its own by 59.26) in the idle's step 1
+"fold" variant 1, the idle 1 steps, sip variant 0 cut on its step 1: hand_L 57.72 mm (own 0.48, over its own by 57.24) in the idle's step 7
+"fold" variant 2, the idle 1 steps, sip variant 0 cut on its step 1: hand_L 57.72 mm (own 0.48, over its own by 57.24) in the idle's step 7
+"fold" variant 1, the idle 1 steps, sip variant 2 cut on its step 1: hand_L 57.72 mm (own 0.48, over its own by 57.24) in the idle's step 7
+"fold" variant 2, the idle 1 steps, sip variant 2 cut on its step 1: hand_L 57.72 mm (own 0.48, over its own by 57.24) in the idle's step 7
+"lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 1: hold R 63.66 mm (own 6.97, over its own by 56.68) in the idle's step 4
+"shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4: hold L 57.42 mm (own 0.81, over its own by 56.61) in the idle's step 1
+"shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 3: hold L 56.18 mm (own 0.77, over its own by 55.41) in the idle's step 4
+"fold" variant 1, the idle 1 steps, sip variant 0 cut on its step 1: hold L 55.86 mm (own 0.48, over its own by 55.38) in the idle's step 7
+"fold" variant 2, the idle 1 steps, sip variant 0 cut on its step 1: hold L 55.86 mm (own 0.48, over its own by 55.38) in the idle's step 7
+"fold" variant 1, the idle 1 steps, sip variant 2 cut on its step 1: hold L 55.86 mm (own 0.48, over its own by 55.38) in the idle's step 7
+"fold" variant 2, the idle 1 steps, sip variant 2 cut on its step 1: hold L 55.86 mm (own 0.48, over its own by 55.38) in the idle's step 7
+"lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 2: hold R 59.05 mm (own 4.11, over its own by 54.95) in the idle's step 4
+"lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 1: hold R 63.17 mm (own 8.58, over its own by 54.59) in the idle's step 5
+"fold" variant 1, the idle 2 steps, sip variant 0 cut on its step 1: hand_L 54.82 mm (own 0.48, over its own by 54.33) in the idle's step 7
+"fold" variant 2, the idle 2 steps, sip variant 0 cut on its step 1: hand_L 54.82 mm (own 0.48, over its own by 54.33) in the idle's step 7
+"fold" variant 1, the idle 2 steps, sip variant 2 cut on its step 1: hand_L 54.82 mm (own 0.48, over its own by 54.33) in the idle's step 7
+"fold" variant 2, the idle 2 steps, sip variant 2 cut on its step 1: hand_L 54.82 mm (own 0.48, over its own by 54.33) in the idle's step 7
+"shuffle" variant 1, the idle 3 steps, sip variant 1 cut on its step 1: hold L 54.51 mm (own 0.26, over its own by 54.25) in the idle's step 4
+"shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 1: hold L 54.52 mm (own 0.41, over its own by 54.11) in the idle's step 6
+"shuffle" variant 1, the idle 1 steps, sip variant 0 cut on its step 1: hold L 54.40 mm (own 0.48, over its own by 53.92) in the idle's step 7
+"shuffle" variant 1, the idle 1 steps, sip variant 2 cut on its step 1: hold L 54.40 mm (own 0.48, over its own by 53.92) in the idle's step 7
+"lean back" variant 2, the idle 1 steps, sip variant 0 cut on its step 1: hold R 53.74 mm (own 0.26, over its own by 53.48) in the idle's step 4
+"lean back" variant 2, the idle 1 steps, sip variant 2 cut on its step 1: hold R 53.74 mm (own 0.26, over its own by 53.48) in the idle's step 4
+"lean back" variant 2, the idle 1 steps, sip variant 0 cut on its step 1: hold R 53.31 mm (own 0.17, over its own by 53.14) in the idle's step 3
+"lean back" variant 2, the idle 1 steps, sip variant 2 cut on its step 1: hold R 53.31 mm (own 0.17, over its own by 53.14) in the idle's step 3
+"lean back" variant 2, the idle 1 steps, sip variant 0 cut on its step 1: hold R 53.41 mm (own 0.34, over its own by 53.08) in the idle's step 5
+"lean back" variant 2, the idle 1 steps, sip variant 2 cut on its step 1: hold R 53.41 mm (own 0.34, over its own by 53.08) in the idle's step 5
+"fold" variant 1, the idle 1 steps, sip variant 1 cut on its step 1: hand_L 53.47 mm (own 0.41, over its own by 53.06) in the idle's step 6
+"fold" variant 2, the idle 1 steps, sip variant 1 cut on its step 1: hand_L 53.47 mm (own 0.41, over its own by 53.06) in the idle's step 6
+"shuffle" variant 1, the idle 3 steps, sip variant 1 cut on its step 1: hold L 53.22 mm (own 0.41, over its own by 52.81) in the idle's step 6
+"fold" variant 1, the idle 2 steps, sip variant 0 cut on its step 1: hold L 53.17 mm (own 0.48, over its own by 52.69) in the idle's step 7
+"fold" variant 2, the idle 2 steps, sip variant 0 cut on its step 1: hold L 53.17 mm (own 0.48, over its own by 52.69) in the idle's step 7
+"fold" variant 1, the idle 2 steps, sip variant 2 cut on its step 1: hold L 53.17 mm (own 0.48, over its own by 52.69) in the idle's step 7
+"fold" variant 2, the idle 2 steps, sip variant 2 cut on its step 1: hold L 53.17 mm (own 0.48, over its own by 52.69) in the idle's step 7
+"shuffle" variant 1, the idle 3 steps, sip variant 1 cut on its step 1: hand_L 53.05 mm (own 0.41, over its own by 52.64) in the idle's step 6
+"shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 1: hand_L 52.97 mm (own 0.41, over its own by 52.55) in the idle's step 6
+"lean back" variant 2, the idle 2 steps, sip variant 1 cut on its step 1: hold R 59.31 mm (own 6.97, over its own by 52.33) in the idle's step 4
+"shuffle" variant 1, the idle 3 steps, sip variant 1 cut on its step 1: hold L 52.40 mm (own 0.34, over its own by 52.06) in the idle's step 5
+"shuffle" variant 1, the idle 5 steps, sip variant 0 cut on its step 3: hold L 54.82 mm (own 2.78, over its own by 52.04) in the idle's step 1
+"fold" variant 1, the idle 1 steps, sip variant 1 cut on its step 1: hand_L 52.29 mm (own 0.48, over its own by 51.80) in the idle's step 7
+"fold" variant 2, the idle 1 steps, sip variant 1 cut on its step 1: hand_L 52.29 mm (own 0.48, over its own by 51.80) in the idle's step 7
+"shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3: hand_L 53.92 mm (own 2.21, over its own by 51.71) in the idle's step 1
+"fold" variant 1, the idle 1 steps, sip variant 1 cut on its step 1: hold L 52.05 mm (own 0.41, over its own by 51.64) in the idle's step 6
+"fold" variant 2, the idle 1 steps, sip variant 1 cut on its step 1: hold L 52.05 mm (own 0.41, over its own by 51.64) in the idle's step 6
+"shuffle" variant 1, the idle 2 steps, sip variant 0 cut on its step 1: hold L 52.10 mm (own 0.48, over its own by 51.61) in the idle's step 7
+"shuffle" variant 1, the idle 2 steps, sip variant 2 cut on its step 1: hold L 52.10 mm (own 0.48, over its own by 51.61) in the idle's step 7
+"shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 3: hand_L 52.36 mm (own 0.80, over its own by 51.56) in the idle's step 4
+"shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 2: hold L 52.23 mm (own 0.68, over its own by 51.54) in the idle's step 6
+"gather the cards" variant 0, the idle 1 steps, sip variant 0 cut on its step 1: hand_L 52.00 mm (own 0.48, over its own by 51.51) in the idle's step 7
+"pull in the pot" variant 0, the idle 1 steps, sip variant 0 cut on its step 1: hand_L 52.00 mm (own 0.48, over its own by 51.51) in the idle's step 7
+"gather the cards" variant 0, the idle 1 steps, sip variant 2 cut on its step 1: hand_L 52.00 mm (own 0.48, over its own by 51.51) in the idle's step 7
+"pull in the pot" variant 0, the idle 1 steps, sip variant 2 cut on its step 1: hand_L 52.00 mm (own 0.48, over its own by 51.51) in the idle's step 7
+"shuffle" variant 1, the idle 1 steps, sip variant 0 cut on its step 1: hand_L 51.94 mm (own 0.48, over its own by 51.45) in the idle's step 7
+"shuffle" variant 1, the idle 1 steps, sip variant 2 cut on its step 1: hand_L 51.94 mm (own 0.48, over its own by 51.45) in the idle's step 7
+"shuffle" variant 1, the idle 5 steps, sip variant 1 cut on its step 2: hold L 51.60 mm (own 0.47, over its own by 51.13) in the idle's step 3
+"shuffle" variant 1, the idle 2 steps, sip variant 1 cut on its step 1: hold L 51.49 mm (own 0.41, over its own by 51.08) in the idle's step 6
+"deal" variant 0, the idle 1 steps, sip variant 0 cut on its step 1: hand_L 51.48 mm (own 0.48, over its own by 51.00) in the idle's step 7
+"deal" variant 1, the idle 1 steps, sip variant 0 cut on its step 1: hand_L 51.48 mm (own 0.48, over its own by 51.00) in the idle's step 7
+"deal" variant 2, the idle 1 steps, sip variant 0 cut on its step 1: hand_L 51.48 mm (own 0.48, over its own by 51.00) in the idle's step 7
+"deal" variant 0, the idle 1 steps, sip variant 2 cut on its step 1: hand_L 51.48 mm (own 0.48, over its own by 51.00) in the idle's step 7
+"deal" variant 1, the idle 1 steps, sip variant 2 cut on its step 1: hand_L 51.48 mm (own 0.48, over its own by 51.00) in the idle's step 7
+"deal" variant 2, the idle 1 steps, sip variant 2 cut on its step 1: hand_L 51.48 mm (own 0.48, over its own by 51.00) in the idle's step 7
+"push the pot" variant 0, the idle 1 steps, sip variant 0 cut on its step 1: hand_L 51.47 mm (own 0.48, over its own by 50.99) in the idle's step 7
+"push the pot" variant 0, the idle 1 steps, sip variant 2 cut on its step 1: hand_L 51.47 mm (own 0.48, over its own by 50.99) in the idle's step 7
+"shuffle" variant 1, the idle 3 steps, sip variant 1 cut on its step 1: hand_L 51.30 mm (own 0.34, over its own by 50.97) in the idle's step 5
+"lean back" variant 2, the idle 2 steps, sip variant 1 cut on its step 2: hold R 54.97 mm (own 4.11, over its own by 50.86) in the idle's step 4
+"fold" variant 1, the idle 2 steps, sip variant 1 cut on its step 1: hand_L 51.25 mm (own 0.41, over its own by 50.83) in the idle's step 6
+"fold" variant 2, the idle 2 steps, sip variant 1 cut on its step 1: hand_L 51.25 mm (own 0.41, over its own by 50.83) in the idle's step 6
+"shuffle" variant 0, the idle 1 steps, sip variant 0 cut on its step 1: hand_L 51.20 mm (own 0.48, over its own by 50.72) in the idle's step 7
+"shuffle" variant 2, the idle 1 steps, sip variant 0 cut on its step 1: hand_L 51.20 mm (own 0.48, over its own by 50.72) in the idle's step 7
+"shuffle" variant 0, the idle 1 steps, sip variant 2 cut on its step 1: hand_L 51.20 mm (own 0.48, over its own by 50.72) in the idle's step 7
+"shuffle" variant 2, the idle 1 steps, sip variant 2 cut on its step 1: hand_L 51.20 mm (own 0.48, over its own by 50.72) in the idle's step 7
+"fold" variant 1, the idle 1 steps, sip variant 1 cut on its step 2: hand_L 50.84 mm (own 0.45, over its own by 50.38) in the idle's step 6
+"fold" variant 2, the idle 1 steps, sip variant 1 cut on its step 2: hand_L 50.84 mm (own 0.45, over its own by 50.38) in the idle's step 6
+"shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 2: hold L 54.13 mm (own 3.77, over its own by 50.36) in the idle's step 3
+"shuffle" variant 1, the idle 5 steps, sip variant 0 cut on its step 2: hold L 54.12 mm (own 3.82, over its own by 50.30) in the idle's step 3
+"shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 2: hand_L 50.65 mm (own 0.45, over its own by 50.20) in the idle's step 6
+"fold" variant 1, the idle 1 steps, sip variant 1 cut on its step 1: hold L 50.65 mm (own 0.48, over its own by 50.16) in the idle's step 7
+"fold" variant 2, the idle 1 steps, sip variant 1 cut on its step 1: hold L 50.65 mm (own 0.48, over its own by 50.16) in the idle's step 7
+"lean back" variant 2, the idle 2 steps, sip variant 1 cut on its step 1: hold R 58.66 mm (own 8.58, over its own by 50.08) in the idle's step 5
