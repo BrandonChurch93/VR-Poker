@@ -1,0 +1,32 @@
+bp() { ps -eo pcpu,comm --sort=-pcpu | sed 1d | head -3 | tr -s ' ' | tr '\n' ';'; }
+bes() { echo "free $(df -m / | tail -1 | awk '{print $4}') MB; load $(cut -d' ' -f1-3 /proc/loadavg); vitest+tsc+chrome alive $(pgrep -fc 'vitest|tsc --noEmit|chrome'); busiest by cpu: $(bp)"; }
+pv() { sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_$1.log | grep -E 'seed:|leastWorstMs|worstsMs' | tr -s ' ' | tr '\n' ' ' | cut -c1-420; }
+stamp "PR124 begins: B5983 (3): tests/ui.placer-budget (nights, 1 file) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: three readings each begun right after a tsc as the first was, then three with nothing run for 60 s before; one run at a time ($(bes))"
+sleep 30
+stamp "A1 before the tsc: $(bes)"
+npx tsc --noEmit > /tmp/n20_B_tsc_b5983_A1.log 2>&1; stamp "A1 tsc exit $?"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t90_placer_A1 nights tests/ui.placer-budget
+stamp "A1 values: $(pv l_t90_placer_A1) | after: $(bes)"
+sleep 30
+stamp "A2 before the tsc: $(bes)"
+npx tsc --noEmit > /tmp/n20_B_tsc_b5983_A2.log 2>&1; stamp "A2 tsc exit $?"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t90_placer_A2 nights tests/ui.placer-budget
+stamp "A2 values: $(pv l_t90_placer_A2) | after: $(bes)"
+sleep 30
+stamp "A3 before the tsc: $(bes)"
+npx tsc --noEmit > /tmp/n20_B_tsc_b5983_A3.log 2>&1; stamp "A3 tsc exit $?"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t90_placer_A3 nights tests/ui.placer-budget
+stamp "A3 values: $(pv l_t90_placer_A3) | after: $(bes)"
+sleep 60
+stamp "B1 before, nothing run for 60 s: $(bes)"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t90_placer_B1 nights tests/ui.placer-budget
+stamp "B1 values: $(pv l_t90_placer_B1) | after: $(bes)"
+sleep 60
+stamp "B2 before, nothing run for 60 s: $(bes)"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t90_placer_B2 nights tests/ui.placer-budget
+stamp "B2 values: $(pv l_t90_placer_B2) | after: $(bes)"
+sleep 60
+stamp "B3 before, nothing run for 60 s: $(bes)"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t90_placer_B3 nights tests/ui.placer-budget
+stamp "B3 values: $(pv l_t90_placer_B3) | after: $(bes)"
+stamp "PR124 ends"
