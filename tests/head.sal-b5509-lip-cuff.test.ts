@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -21,14 +22,24 @@ interface GlbData {
   bin: Buffer;
 }
 
-function loadGlb(filePath: string): GlbData {
-  const raw = fs.readFileSync(filePath);
+function parseGlb(raw: Buffer): GlbData {
   const jsonLen = raw.readUInt32LE(12);
   const json = JSON.parse(raw.subarray(20, 20 + jsonLen).toString("utf8"));
   const binOff = 20 + jsonLen;
   const binLen = raw.readUInt32LE(binOff);
   const bin = raw.subarray(binOff + 8, binOff + 8 + binLen);
   return { json, bin };
+}
+
+function loadGlb(filePath: string): GlbData {
+  return parseGlb(fs.readFileSync(filePath));
+}
+
+function loadGitBlob(blobSha: string): GlbData {
+  const raw = execFileSync("git", ["cat-file", "blob", blobSha], {
+    maxBuffer: 20 * 1024 * 1024,
+  });
+  return parseGlb(raw);
 }
 
 function readVec3(glb: GlbData, accIdx: number): Float32Array {
@@ -59,13 +70,15 @@ const PROTECTED_ROUGH = [3778, 3779, 3799, 3806, 3760, 3891, 3734];
 const SPECS = {
   film: {
     rel: "public/assets/men/sal-head.film.glb",
-    baseAbs: "/dev/shm/brandon_sal/b5299_rest_eye/base/public/assets/men/sal-head.film.glb",
+    // ae31794f1:public/assets/men/sal-head.film.glb
+    baseBlob: "eacc94c4bab062a1da954899cd19a18cf9c9ef3b",
     maxBytes: 9_500_000,
     minFollowMm: 0.75,
   },
   rough: {
     rel: "public/assets/men/sal-head.rough.glb",
-    baseAbs: "/dev/shm/brandon_sal/b5299_rest_eye/base/public/assets/men/sal-head.rough.glb",
+    // ae31794f1:public/assets/men/sal-head.rough.glb
+    baseBlob: "d2ad543d820bd95df89b38075a42bc788c0f46f8",
     maxBytes: 3_397_200,
     minFollowMm: 0.80,
   },
@@ -79,7 +92,7 @@ describe("B5509 (3) Sal lip cuff at +3.0 deg cigar lift", () => {
       expect(fs.statSync(curPath).size).toBeLessThanOrEqual(sp.maxBytes);
 
       const cur = loadGlb(curPath);
-      const base = loadGlb(sp.baseAbs);
+      const base = loadGitBlob(sp.baseBlob);
       const curHead = cur.json.meshes.find((m: any) => m.name.toLowerCase().includes("head"));
       const baseHead = base.json.meshes.find((m: any) => m.name.toLowerCase().includes("head"));
       const curPos = readVec3(cur, curHead.primitives[0].attributes.POSITION);
