@@ -537,6 +537,93 @@ export const tableShapeCasts = (shape: string, userData: { castShadow?: unknown 
   return castsOnTier(shape, tier);
 };
 
+/**
+ * THE SHAPES OF THE TABLE'S FILE THAT ARE DRAWN AS ONE (the lead's B5867 (5), Dec 10, 2026): the name of the shape
+ * that holds them, and the shapes it takes in. The four chairs and the table's body wear one material
+ * (`table.table.mat`) on both tiers and stand apart (the chairs' corners 681.8 mm and more from the middle, the
+ * body's 593.0 mm and less), so the two are one draw, not two. Names as the loader hands them on (no dots).
+ */
+export const JOINED_SHAPES: Readonly<Record<string, readonly string[]>> = { tabletable: ["tablechairs"] };
+
+/**
+ * Takes the shapes named `others` into the shape named `into`, under one parent: the same corners with the same
+ * numbers (place, normal, tangent, UV, whatever the shapes carry), the same triangles in the same order, `into`'s
+ * first; one shape, one draw. The others are taken out of the scene and their corners let go. The file is not read
+ * or changed here. Returns how many shapes were taken in.
+ *
+ * A shape is left as it is, and so drawn alone as before, when it is not there (a packed rough file names its
+ * shapes otherwise), when it does not wear the very material `into` wears, hangs elsewhere or is turned or moved
+ * against it, casts or takes shadow otherwise, or does not carry the same lists of numbers.
+ */
+export const joinShapes = (scene: THREE.Object3D, into: string, others: readonly string[]): number => {
+  let host: THREE.Mesh | null = null;
+  const found: THREE.Mesh[] = [];
+  scene.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    if (o.name === into && !host) host = o;
+    else if (others.includes(o.name)) found.push(o);
+  });
+  const h = host as THREE.Mesh | null;
+  if (!h || Array.isArray(h.material) || !h.geometry.index || h.geometry.groups.length > 0) return 0;
+  h.updateMatrix();
+  const names = Object.keys(h.geometry.attributes).sort();
+  const sameLists = (g: THREE.BufferGeometry): boolean => {
+    if (!g.index || g.groups.length > 0 || Object.keys(g.morphAttributes).length > 0) return false;
+    const mine = Object.keys(g.attributes).sort();
+    if (mine.length !== names.length) return false;
+    for (let i = 0; i < names.length; i++) {
+      const a = h.geometry.getAttribute(names[i]!);
+      const b = g.getAttribute(names[i]!);
+      if (mine[i] !== names[i] || !b || b.itemSize !== a.itemSize || b.normalized !== a.normalized || b.array.constructor !== a.array.constructor) return false;
+      if ((a as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute || (b as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute) return false;
+    }
+    return true;
+  };
+  if (Object.keys(h.geometry.morphAttributes).length > 0 || !sameLists(h.geometry)) return 0;
+  const taken = found.filter((m) => {
+    m.updateMatrix();
+    return m.parent === h.parent && m.material === h.material && m.castShadow === h.castShadow && m.receiveShadow === h.receiveShadow
+      && m.visible === h.visible && m.matrix.equals(h.matrix) && sameLists(m.geometry);
+  });
+  if (taken.length === 0) return 0;
+  const parts = [h, ...taken];
+  let corners = 0;
+  let indices = 0;
+  for (const m of parts) {
+    corners += m.geometry.getAttribute("position").count;
+    indices += m.geometry.index!.count;
+  }
+  const joined = new THREE.BufferGeometry();
+  joined.name = h.geometry.name;
+  for (const name of names) {
+    const first = h.geometry.getAttribute(name) as THREE.BufferAttribute;
+    const Arr = first.array.constructor as new (n: number) => THREE.TypedArray;
+    const all = new Arr(corners * first.itemSize);
+    let at = 0;
+    for (const m of parts) {
+      const a = m.geometry.getAttribute(name) as THREE.BufferAttribute;
+      all.set((a.array as THREE.TypedArray).subarray(0, a.count * a.itemSize) as never, at);
+      at += a.count * a.itemSize;
+    }
+    joined.setAttribute(name, new THREE.BufferAttribute(all, first.itemSize, first.normalized));
+  }
+  const index = corners > 65535 ? new Uint32Array(indices) : new Uint16Array(indices);
+  let at = 0;
+  let base = 0;
+  for (const m of parts) {
+    const ix = m.geometry.index!;
+    for (let i = 0; i < ix.count; i++) index[at++] = ix.getX(i) + base;
+    base += m.geometry.getAttribute("position").count;
+  }
+  joined.setIndex(new THREE.BufferAttribute(index, 1));
+  ensureBounds(joined);
+  for (const m of parts) m.geometry.dispose();
+  for (const m of taken) m.removeFromParent();
+  h.geometry = joined;
+  h.userData.joined = taken.map((m) => m.name);
+  return taken.length;
+};
+
 /** The depth material of a thin shadow: three.js's own, less the points the pattern leaves out. */
 export const thinShadowMaterial = (cover: number): THREE.MeshDepthMaterial => {
   const m = new THREE.MeshDepthMaterial();
@@ -1037,6 +1124,8 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
         }
       }
     });
+    // After the traverse above, so that each shape has its shadow words and its material set as before the join.
+    for (const [into, others] of Object.entries(JOINED_SHAPES)) joinShapes(tableGltf.scene, into, others);
     const norm = (s: string) => s.replace(/\./g, "");
     const byName = new Map<string, THREE.Object3D>();
     for (const child of propsGltf.scene.children) byName.set(norm(child.name), child);
