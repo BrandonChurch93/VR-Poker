@@ -5867,3 +5867,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - PR97's second step (tests/men. unit, 73 files by name, on bfa3d3fa) running since 3:08:35 AM; 6 file lines printed in its log at 3:26 AM (MEASURED by grep on /tmp/n20_B_l_t75_top_men_u.log). The chain is alive (pid 26565). Nothing laid.
 - Third reader (STATED), 3:15 AM: 11 of 83 files of the browser whole on bfa3d3fa, 9 failed rows, all named; off the list none; tests/shop.leveledge.browser 16 of 16, tests/page.opaquesort 5 of 5, tests/page.firstframe 9 of 9.
 - Clock reads: 3:13:27, 3:17:57, 3:22:26, 3:26:37 AM.
+
+### 3:44 AM MT, Dec 10: tests/men. unit on bfa3d3fa; the back reader's ENDs Z128 and Z129
+- MEASURED on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (PR97, second step), `--project unit` with the 73 files of `list_men_u.txt` named one by one: 73 files, 589 rows, 562 passed, 2 failed, 25 expected, 0 skipped, 2,047.51 s. The 2: tests/men.pacestep, Vince, cutting sip.1 '79 of 549' against '64 of 549' and sip.2 '78 of 550' against '63 of 550' (rows 25, 26 of the list; B5467 (4)). Off the list: none.
+- Back reader (STATED): END Z128 3:28 AM on c8063a7a (tests/table. 85 files, 1,047 rows, 1,044 passed, 2 failed, 1 expected, 685 s; tests/shop. 75 files, 958 rows, 950 passed, 0 failed, 8 expected, 418 s; men's set 94 files, 718 rows, 679 passed, 3 failed, 31 expected, 5 skipped, 2,918 s; the 5 failed on the list; 4 Vince rows not readable on his machine, B5652 (4)); END Z129 3:35 AM on bfa3d3fa (1 file differs from Z128; tests/faces. 63 files, 283 rows, 261 passed, 11 failed all tests/faces.head.vince, 11 expected; tests/faces.vince-pick-lip-crossing.browser 2 of 2, 154.10 s). He began the unit whole on bfa3d3fa in one run (end near 5:05 AM).
+- Mail (1742) to the lead at 3:43 AM with the correction of (1741) item 5.
+- Running: `--project nights tests/scene. tests/men.` (13 files).
+- Clock reads: 3:31:23, 3:35:56, 3:40:28, 3:42:47, 3:42:52, 3:42:56 AM.
