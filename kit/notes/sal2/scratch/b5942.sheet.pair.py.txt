@@ -1,0 +1,16 @@
+# SCRATCH B5942 (5): the one pair of stills, with its commits written on it: 675acb13 beside 45814ad0, rough above, film below.
+# Not a proof. Each cell: px x 320..960, y 330..810 of the 1280 x 960 still from the seat, as drawn, not scaled (draw 1 of each kind and tier).
+import os, hashlib
+from PIL import Image, ImageDraw, ImageFont
+DR='/tmp/k/b5942/d'; font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',13)
+BOX=(320,330,960,810); CW,CH=BOX[2]-BOX[0],BOX[3]-BOX[1]; PAD=10; LAB=22; TOP=52
+S=Image.new('RGB',(PAD+2*(CW+PAD),TOP+2*(LAB+CH+PAD)),(24,24,24)); d=ImageDraw.Draw(S)
+d.text((PAD,8),'B5942 (5) SCRATCH STILLS, not a proof. From the seat, 1280 by 960, night.first seed 7, tick 72545: age 29 of "take the keys" (the touch).',fill=(230,230,230),font=font)
+d.text((PAD,28),'Left: 675acb13 (the open hand). Right: 45814ad0. Rough above, film below. Each cell px x 320..960, y 330..810 of the still, as drawn, not scaled.',fill=(200,200,200),font=font)
+for ri,t in enumerate(('rough','film')):
+    for ci,(k,h) in enumerate((('build','675acb13'),('base','45814ad0'))):
+        x=PAD+ci*(CW+PAD); y=TOP+ri*(LAB+CH+PAD)
+        d.text((x,y+4),f'{t}, {h}',fill=(230,230,230),font=font)
+        im=Image.open(f'{DR}/{k}_{t}_1/{t}.age29.png').convert('RGB'); assert im.size==(1280,960)
+        S.paste(im.crop(BOX),(x,y+LAB))
+out='/tmp/k/b5942/sheet/b5942.open-hand.pair.png'; S.save(out,optimize=True); print(S.size,os.path.getsize(out),hashlib.sha256(open(out,'rb').read()).hexdigest())
