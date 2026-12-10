@@ -1,0 +1,12 @@
+DISK before a1: 1837 MB 4:26:16 PM
+a1 END 4:28:06 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 1 passed (2); git status 0 lines; man.ts blob 8e1f0f5dd60f against bc9d55e3's 8e1f0f5dd60f; disk 1838 MB
+DISK before tsc: 1838 MB 4:28:21 PM
+a2 tsc EXIT 0 4:28:29 PM on bc9d55e3 with  M tests/men.joinread.test.ts;, 0 bytes
+DISK before men.joinread: 1838 MB 4:28:29 PM
+a2 men.joinread END 4:35:55 PM:  Tests 4 passed (4)
+DISK before tsc: 1838 MB 4:36:34 PM
+b tsc EXIT 0 4:36:41 PM on 0aaad58a with  M tests/men.pacebefore.test.ts;, 0 bytes
+DISK before men.pacebefore: 1838 MB 4:36:42 PM
+b men.pacebefore END 4:41:21 PM:  Tests 21 passed (21)
+DISK before the one read: 1838 MB 4:42:07 PM
