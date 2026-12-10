@@ -38,6 +38,6 @@ A ROAD, in words:
   more from another part by the lay, and say so in the bar. (P3) is not worded again.
 - Against the 13 px: paint of the five lip loop copies is already forecast in fore100.out and does not carry: all 13 rows at the least
   colour leave 66 pale px for 78 and the same greatest 17 px, and make 10 dark px; at the middle colour 5 dark px; at the edge colour no gain.
-  So no paint road is run. The other road is the shape of that one face (a fit of the corner's loop), which is not mine to open without
-  the lead's word (B5547 (3)); forecast UNKNOWN.
+  So no paint road is run. The other road is the shape of that one face (a fit of the corner's loop), for which I can make no forecast by
+  files; with the forecast UNKNOWN I write no bars file for it and run nothing under (4). The lead's to order or leave.
 So this read gives no build under B5675 (4).
