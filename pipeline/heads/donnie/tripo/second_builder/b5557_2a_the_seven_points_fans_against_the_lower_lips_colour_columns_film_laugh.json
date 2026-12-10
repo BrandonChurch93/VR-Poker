@@ -1,0 +1,193 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/points_fans_px_on_a_still_against_read_columns.py",
+ "says": "B5557 (2) (a): the seven points' fans on the film laugh still's frame (the record is of n1's still, the same page, camera and face; the head laid is the standing film) against the three columns the lower lip's colour row reads on the standing film",
+ "checkout": {
+  "commit": "64c2ecb8263a51317d58e31a8e4745b8b413f78a",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "record": {
+  "file": "/dev/shm/x/rr.n1/s/film.laugh.png.record.json",
+  "sha256": "dee512e0e122dcaed6211b736574d9ad571a5392fe02a0ce6b429ba7c40300cc",
+  "pngSha256": "951454e1874f52b3a67269cef033712c5e81ec315e22d843a91cc0575aefcf2c",
+  "face": "laughPeakA62f",
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "px": [
+   1600,
+   900
+  ]
+ },
+ "shapesLaidOnTheHead": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36
+ },
+ "columnsFrom": {
+  "file": "/dev/shm/x/fold.s1/lower_lip_on_the_page.json",
+  "sha256": "bd58ff483a4734cba705b99232188a6a82527d4d60ea36c7d2d16a498b730670",
+  "tier": "film",
+  "state": "laugh",
+  "picture": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77e867",
+  "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "points": [
+  {
+   "point": 3068,
+   "px": [
+    866.1,
+    528.8
+   ],
+   "trianglesThatHoldIt": 4,
+   "fansBoxPx": [
+    860.1,
+    527.7,
+    871.9,
+    531.3
+   ]
+  },
+  {
+   "point": 2996,
+   "px": [
+    871.0,
+    529.5
+   ],
+   "trianglesThatHoldIt": 2,
+   "fansBoxPx": [
+    866.1,
+    528.5,
+    874.6,
+    530.5
+   ]
+  },
+  {
+   "point": 2918,
+   "px": [
+    874.6,
+    530.5
+   ],
+   "trianglesThatHoldIt": 6,
+   "fansBoxPx": [
+    871.0,
+    528.5,
+    877.4,
+    530.5
+   ]
+  },
+  {
+   "point": 2995,
+   "px": [
+    866.4,
+    527.7
+   ],
+   "trianglesThatHoldIt": 5,
+   "fansBoxPx": [
+    861.0,
+    525.0,
+    871.9,
+    530.3
+   ]
+  },
+  {
+   "point": 2852,
+   "px": [
+    871.9,
+    528.5
+   ],
+   "trianglesThatHoldIt": 7,
+   "fansBoxPx": [
+    866.1,
+    525.0,
+    875.7,
+    530.5
+   ]
+  },
+  {
+   "point": 3149,
+   "px": [
+    861.0,
+    530.3
+   ],
+   "trianglesThatHoldIt": 6,
+   "fansBoxPx": [
+    855.6,
+    527.7,
+    866.4,
+    531.3
+   ]
+  },
+  {
+   "point": 3215,
+   "px": [
+    860.1,
+    531.3
+   ],
+   "trianglesThatHoldIt": 3,
+   "fansBoxPx": [
+    854.2,
+    528.6,
+    866.1,
+    531.6
+   ]
+  }
+ ],
+ "columns": [
+  {
+   "column": "middle",
+   "x": 778,
+   "rowsReadFromTo": [
+    594,
+    655
+   ],
+   "redderThanTheSkinBy": 0.132,
+   "fansItCrosses": [],
+   "leastPxAsideOfAnyFansBox": 76.2
+  },
+  {
+   "column": "besideAtPlusX",
+   "x": 823,
+   "rowsReadFromTo": [
+    588,
+    650
+   ],
+   "redderThanTheSkinBy": 0.102,
+   "fansItCrosses": [],
+   "leastPxAsideOfAnyFansBox": 31.2
+  },
+  {
+   "column": "besideAtMinusX",
+   "x": 743,
+   "rowsReadFromTo": [
+    567,
+    625
+   ],
+   "redderThanTheSkinBy": 0.017,
+   "fansItCrosses": [],
+   "leastPxAsideOfAnyFansBox": 111.2
+  }
+ ],
+ "columnsThatCrossAFan": 0
+}
