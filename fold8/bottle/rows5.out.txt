@@ -1,0 +1,11 @@
+Each cell: the fingers' least distance to the bottle's surface mm / ticks with a finger vertex inside its solid / the fingers' least distance to a card's box mm / finger vertices inside a card's box, summed over the ticks / finger vertices over or under a card's outline, summed
+A. THE SUM'S WAY AGAINST THE THIRD TRIAL AS DRAWN, the strip's rows 5, 7, 8, 9 (ticks 27,695-98, 27,699-702, 27,703-06, 27,707-10)
+   the third trial as drawn (3c971c1d, the probe of 2:00 AM): 58.53/0/103.02/0/59  54.79/0/127.72/0/0  42.06/0/198.14/0/0  27.28/0/215.50/0/0
+   the base with the third trial's go laid by sum           : 58.53/0/103.02/0/59  54.79/0/127.72/0/0  42.06/0/198.14/0/0  27.28/0/215.50/0/0
+   the base as drawn (1713e7ab, the probe of 2:00 AM)      : 71.38/0/113.94/0/0  61.67/0/159.82/0/0  42.53/0/210.85/0/0  27.28/0/215.50/0/0
+B. BY WHOLE STEP, T1 = 27,696 to T1+28 (the last cell holds ticks 27,724 to 27,726 only)
+   the base, nothing laid                         : 71.38/0/113.94/0/0  61.67/0/172.07/0/0  42.53/0/210.85/0/0  27.28/0/215.50/0/0  42.15/0/200.27/0/0  60.71/0/154.07/0/0  77.01/0/138.80/0/0  83.00/0/133.40/0/0
+   the third trial's shares 1, 2/3, 1/3            : 58.53/0/103.02/0/59  54.79/0/149.42/0/0  42.06/0/198.14/0/0  27.28/0/215.50/0/0  42.15/0/200.27/0/0  60.71/0/154.07/0/0  77.01/0/138.80/0/0  83.00/0/133.40/0/0
+   the same form, back over 6                     : 58.53/0/103.02/0/59  53.48/0/143.92/0/0  39.41/0/185.51/0/0  35.91/0/195.73/0/0  52.83/0/187.12/0/0  66.82/0/147.50/0/0  77.01/0/138.80/0/0  83.00/0/133.40/0/0
+   form A: hold 3, back over 4                    : 58.53/0/103.02/0/59  52.93/0/138.19/0/0  39.51/0/172.99/0/0  42.50/0/185.87/0/0  58.20/0/180.56/0/0  69.91/0/144.22/0/0  77.01/0/138.80/0/0  83.00/0/133.40/0/0
+   form B: keyed to the clip (1, 1, 1, 2/3, 1/3)  : 58.53/0/103.02/0/59  52.93/0/138.19/0/0  39.51/0/172.99/0/0  40.24/0/189.15/0/0  52.83/0/187.12/0/0  60.71/0/154.07/0/0  77.01/0/138.80/0/0  83.00/0/133.40/0/0

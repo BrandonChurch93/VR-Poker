@@ -1,0 +1,37 @@
+import re,collections,gzip,sys
+def read(f):
+    T=None; sec=None; B=collections.defaultdict(dict); C=collections.defaultdict(lambda: collections.defaultdict(dict))
+    for l in gzip.open(f,"rt"):
+        m=re.match(r'TICK (\d+) (.*)',l)
+        if m: T=int(m.group(1)); continue
+        if T is None: continue
+        if l.startswith('  BOTTLE'): sec=('B',); continue
+        m=re.match(r'  CARD (\S+) part (\S+)',l)
+        if m: sec=('C',m.group(1)); continue
+        m=re.match(r'    (\w+): least ([\d.]+) mm to the surface.*inside the solid (\d+)',l)
+        if m and sec and sec[0]=='B': B[T][m.group(1)]=(float(m.group(2)),int(m.group(3))); continue
+        m=re.match(r"    (\w+): least ([\d.]+) mm to the card.s box; least ([\d.]+) mm to a corner of it; vertices inside the box (\d+); vertices over or under its outline \(square to its face\) (\d+)",l)
+        if m and sec and sec[0]=='C': C[T][sec[1]][m.group(1)]=(float(m.group(2)),float(m.group(3)),int(m.group(4)),int(m.group(5)))
+    return B,C
+out=[]
+def line(name,f,ticksets):
+    B,C=read(f); r=[]
+    for ts in ticksets:
+        ts=[t for t in ts if t in B]
+        if not ts: r.append("none"); continue
+        bl=min(B[t][fg][0] for t in ts for fg in B[t]); ins=sum(1 for t in ts if any(B[t][fg][1]>0 for fg in B[t]))
+        cs=[C[t][c][fg] for t in ts for c in C[t] for fg in C[t][c]]
+        cl=min(x[0] for x in cs) if cs else float('nan'); cin=sum(x[2] for x in cs); cov=sum(x[3] for x in cs)
+        r.append(f"{bl:.2f}/{ins}/{cl:.2f}/{cin}/{cov}")
+    out.append(f"{name}: "+"  ".join(r))
+old=[range(27695,27699),range(27699,27703),range(27703,27707),range(27707,27711)]
+new=[range(27696+4*k,27700+4*k) for k in range(8)]
+out.append("Each cell: the fingers' least distance to the bottle's surface mm / ticks with a finger vertex inside its solid / the fingers' least distance to a card's box mm / finger vertices inside a card's box, summed over the ticks / finger vertices over or under a card's outline, summed")
+out.append("A. THE SUM'S WAY AGAINST THE THIRD TRIAL AS DRAWN, the strip's rows 5, 7, 8, 9 (ticks 27,695-98, 27,699-702, 27,703-06, 27,707-10)")
+line("   the third trial as drawn (3c971c1d, the probe of 2:00 AM)","/tmp/gen/wr/bottle/out3.h19k.txt.gz",old)
+line("   the base with the third trial's go laid by sum           ","out.t3.txt.gz",old)
+line("   the base as drawn (1713e7ab, the probe of 2:00 AM)      ","/tmp/gen/wr/bottle/out3.h19z.txt.gz",old)
+out.append("B. BY WHOLE STEP, T1 = 27,696 to T1+28 (the last cell holds ticks 27,724 to 27,726 only)")
+for k,n in (("base","the base, nothing laid                         "),("t3","the third trial's shares 1, 2/3, 1/3            "),("C6","the same form, back over 6                     "),("A","form A: hold 3, back over 4                    "),("B","form B: keyed to the clip (1, 1, 1, 2/3, 1/3)  ")):
+    line("   "+n,f"out.{k}.txt.gz",new)
+open(sys.argv[1],"w").write("\n".join(out)+"\n")
