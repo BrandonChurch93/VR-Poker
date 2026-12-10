@@ -2266,3 +2266,36 @@ Bars, written before any build, none to be moved:
 STATED: by the arithmetic bars 1 to 4 can be met. Bar 6's second line is UNKNOWN before a build: on the film the same rule
 (b4) read red there by 1 px at 26.3. The rule leaves 790 and 448 cells: the rough's brows would stay NOT MET by name.
 UNKNOWN: from which seats and at how many px the film draws the rough.
+
+### The ears laid close: a second number of mine taken back; where b4's red px lie (3:31 AM MT, Dec 10; reads, no build)
+
+MEASURED (job 1036 from the clean commit b234d602a, 0 files differing in each record; proofs
+`his_points_to_a_heads_triangles_laid_close_ears_standing_film_and_rough.json`,
+`trial_b4_where_from_the_seat_a_head_stands_before_brandons_file.json` and `..._13.json`): his points of each ear, seen from
+its side, to each head file's triangles laid as places 0.2 mm apart:
+
+| head, ear | his seen points | median, 95th, greatest mm | over 1 mm | over 2 mm | over 3 mm |
+|---|---|---|---|---|---|
+| film, his left | 35,983 | 0.11, 0.53, 3.41 | 557 | 120 | 12 in 1 place |
+| film, his right | 35,654 | 0.11, 0.59, 3.32 | 676 | 66 | 8 in 2 places |
+| rough, his left | 35,983 | 0.48, 2.00, 3.83 | 8,931 | 1,799 | 339 in 5 places |
+| rough, his right | 35,654 | 0.46, 2.13, 3.73 | 8,402 | 2,163 | 320 in 6 places |
+
+TAKEN BACK: my 2:15 AM read gave the ears 144 of his points over 3 mm on the film (greatest 4.97 mm) and 6,138 on the rough
+(greatest 6.83 mm). Those were that reader's upper readings. Laid close: film 20 by my sum (greatest 3.41), rough 659 by my
+sum (greatest 3.83). The rough's largest places: 218 points at 120.9, 12.9, -169.2 (his left); 122 at -114.8, 6.0, -108.3.
+STATED: so by his points over 3 mm, laid close, my list reads: rough brows 3,913; film brows 709 (NOT MET by name); rough ears
+659; rough hairline 29; film ears 20; film hairline 0. The rough's brows stay the next item (b5 above, NOT built).
+The older reader `brandons_file_against_a_head_by_part.py` is not changed; its numbers for long triangles are upper readings,
+as its own words say. The seat's px reads do not come from that reader and stand.
+
+Where b4 stands before his file by over 3 mm from the seat (the standing film: 0 px in both brows at 26.3 and at 13.3):
+- 26.3: 1 px, picture 726, 354; head -40.7, 25.4, 19.7; 3.07 mm (under his right brow).
+- 13.3: his right brow 3 px, each alone, picture 648 to 654, 257 to 258; head -42.3 to -40.2, 25.3 to 25.7, 19.1 to 19.7; to
+  3.24 mm (the same place). His left brow 5 px in one place, picture 872 to 876, 224; head 28.2, 33.9, 20.1; to 3.55 mm (at the
+  top edge of the brows' box, y 34).
+The other parts' px of that kind are the same before and after (26.3: lids 3, nose 2, hairline 13, ears 110).
+STATED: from the front the same file reads 0 cells of ours before his over 3 mm; the seat looks along another axis, so the
+rule's hold from the front does not hold these px. b4's place under his right brow is where b3 turned triangle 700 (points
+7746, 7747, 7748 at -42.7, 25.8, 21.4). A third brow trial would need the rule's hold read along the seat's axis as well; it
+is not worded further and not built without the lead's word. b4 is not mended.

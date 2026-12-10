@@ -1,0 +1,867 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/where_from_the_seat_a_head_stands_before_brandons_file.py",
+ "says": "B5770 (3): where the standing film and b4 stand before his file by over 3 mm from the seat at 26.3",
+ "checkout": {
+  "commit": "b234d602a3526e133b670f4f715ffbeea628130d",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "trianglesLaid": 3088604,
+  "placesLaid": 50208577
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "uprightAngleDeg": 26.3,
+  "px": [
+   1600,
+   900
+  ],
+  "focalLengthPx": 1926.14,
+  "mmAPxAtTheMouthsMiddle": 0.5915
+ },
+ "headsWorldFromTheRecord": {
+  "record": "o2S.film.open.png.record.json",
+  "recordSha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1",
+  "hangsOnWorld": [
+   0.5100568,
+   0,
+   0.8601407,
+   0,
+   0.0035973,
+   0.9999914,
+   -0.0021331,
+   0,
+   -0.8601333,
+   0.0041822,
+   0.5100523,
+   0,
+   0.7890692,
+   1.2916441,
+   0.0421288,
+   1
+  ]
+ },
+ "rule": "depth along the camera's axis in mm; the places are px where the head file's depth is less than his by over overMm; a px takes the part of his nearest place in it",
+ "heads": [
+  {
+   "name": "standing",
+   "file": {
+    "path": "/dev/shm/t/w7.film.glb",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+   },
+   "overMm": 3.0,
+   "parts": {
+    "browHisLeft": {
+     "pxOver": 0,
+     "places": 0,
+     "largest": []
+    },
+    "browHisRight": {
+     "pxOver": 0,
+     "places": 0,
+     "largest": []
+    },
+    "lids": {
+     "pxOver": 3,
+     "places": 2,
+     "largest": [
+      {
+       "px": 2,
+       "boxInThePicture": [
+        857,
+        388,
+        858,
+        388
+       ],
+       "middleInTheHeadsFrameMm": [
+        36.4,
+        4.6,
+        2.3
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         36.0,
+         4.3,
+         2.2
+        ],
+        [
+         36.8,
+         4.9,
+         2.3
+        ]
+       ],
+       "greatestMm": 3.23,
+       "meanMm": 3.22
+      },
+      {
+       "px": 1,
+       "boxInThePicture": [
+        857,
+        390,
+        857,
+        390
+       ],
+       "middleInTheHeadsFrameMm": [
+        36.1,
+        3.1,
+        1.8
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         36.1,
+         3.1,
+         1.8
+        ],
+        [
+         36.1,
+         3.1,
+         1.8
+        ]
+       ],
+       "greatestMm": 3.15,
+       "meanMm": 3.15
+      }
+     ]
+    },
+    "nose": {
+     "pxOver": 2,
+     "places": 2,
+     "largest": [
+      {
+       "px": 1,
+       "boxInThePicture": [
+        755,
+        448,
+        755,
+        448
+       ],
+       "middleInTheHeadsFrameMm": [
+        -21.1,
+        -31.2,
+        23.0
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         -21.1,
+         -31.2,
+         23.0
+        ],
+        [
+         -21.1,
+         -31.2,
+         23.0
+        ]
+       ],
+       "greatestMm": 5.87,
+       "meanMm": 5.87
+      },
+      {
+       "px": 1,
+       "boxInThePicture": [
+        808,
+        483,
+        808,
+        483
+       ],
+       "middleInTheHeadsFrameMm": [
+        14.7,
+        -51.9,
+        32.9
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         14.7,
+         -51.9,
+         32.9
+        ],
+        [
+         14.7,
+         -51.9,
+         32.9
+        ]
+       ],
+       "greatestMm": 5.67,
+       "meanMm": 5.67
+      }
+     ]
+    },
+    "lips": {
+     "pxOver": 0,
+     "places": 0,
+     "largest": []
+    },
+    "chin": {
+     "pxOver": 0,
+     "places": 0,
+     "largest": []
+    },
+    "hairline": {
+     "pxOver": 13,
+     "places": 11,
+     "largest": [
+      {
+       "px": 2,
+       "boxInThePicture": [
+        702,
+        243,
+        703,
+        244
+       ],
+       "middleInTheHeadsFrameMm": [
+        -75.0,
+        99.2,
+        -34.6
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         -75.4,
+         98.9,
+         -34.9
+        ],
+        [
+         -74.6,
+         99.5,
+         -34.2
+        ]
+       ],
+       "greatestMm": 17.96,
+       "meanMm": 17.78
+      },
+      {
+       "px": 2,
+       "boxInThePicture": [
+        788,
+        270,
+        789,
+        271
+       ],
+       "middleInTheHeadsFrameMm": [
+        -4.1,
+        74.9,
+        11.2
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         -4.3,
+         74.7,
+         11.0
+        ],
+        [
+         -3.8,
+         75.2,
+         11.5
+        ]
+       ],
+       "greatestMm": 3.89,
+       "meanMm": 3.65
+      },
+      {
+       "px": 1,
+       "boxInThePicture": [
+        693,
+        227,
+        693,
+        227
+       ],
+       "middleInTheHeadsFrameMm": [
+        -81.6,
+        109.5,
+        -34.8
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         -81.6,
+         109.5,
+         -34.8
+        ],
+        [
+         -81.6,
+         109.5,
+         -34.8
+        ]
+       ],
+       "greatestMm": 3.23,
+       "meanMm": 3.23
+      },
+      {
+       "px": 1,
+       "boxInThePicture": [
+        686,
+        225,
+        686,
+        225
+       ],
+       "middleInTheHeadsFrameMm": [
+        -89.9,
+        112.2,
+        -44.8
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         -89.9,
+         112.2,
+         -44.8
+        ],
+        [
+         -89.9,
+         112.2,
+         -44.8
+        ]
+       ],
+       "greatestMm": 3.79,
+       "meanMm": 3.79
+      }
+     ]
+    },
+    "ears": {
+     "pxOver": 110,
+     "places": 12,
+     "largest": [
+      {
+       "px": 60,
+       "boxInThePicture": [
+        1029,
+        377,
+        1040,
+        385
+       ],
+       "middleInTheHeadsFrameMm": [
+        117.8,
+        14.2,
+        -139.9
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         115.8,
+         11.2,
+         -153.6
+        ],
+        [
+         119.6,
+         16.9,
+         -132.1
+        ]
+       ],
+       "greatestMm": 9.31,
+       "meanMm": 5.69
+      },
+      {
+       "px": 20,
+       "boxInThePicture": [
+        1001,
+        449,
+        1006,
+        458
+       ],
+       "middleInTheHeadsFrameMm": [
+        104.9,
+        -33.4,
+        -98.1
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         104.5,
+         -36.4,
+         -105.6
+        ],
+        [
+         105.6,
+         -31.1,
+         -93.0
+        ]
+       ],
+       "greatestMm": 11.74,
+       "meanMm": 6.33
+      },
+      {
+       "px": 12,
+       "boxInThePicture": [
+        999,
+        509,
+        1005,
+        511
+       ],
+       "middleInTheHeadsFrameMm": [
+        97.2,
+        -70.5,
+        -137.0
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         95.7,
+         -71.5,
+         -137.7
+        ],
+        [
+         99.0,
+         -70.0,
+         -136.5
+        ]
+       ],
+       "greatestMm": 19.56,
+       "meanMm": 16.27
+      },
+      {
+       "px": 8,
+       "boxInThePicture": [
+        1015,
+        414,
+        1017,
+        418
+       ],
+       "middleInTheHeadsFrameMm": [
+        109.4,
+        -9.4,
+        -120.2
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         109.0,
+         -10.7,
+         -121.1
+        ],
+        [
+         109.9,
+         -8.2,
+         -119.1
+        ]
+       ],
+       "greatestMm": 4.93,
+       "meanMm": 4.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "b4",
+   "file": {
+    "path": "/dev/shm/t/b4.film.glb",
+    "sha256": "d8bce9b833dfb12ad1ccc7d5354cb4e9af75991f1a62b694c6e982c6eed042ac"
+   },
+   "overMm": 3.0,
+   "parts": {
+    "browHisLeft": {
+     "pxOver": 0,
+     "places": 0,
+     "largest": []
+    },
+    "browHisRight": {
+     "pxOver": 1,
+     "places": 1,
+     "largest": [
+      {
+       "px": 1,
+       "boxInThePicture": [
+        726,
+        354,
+        726,
+        354
+       ],
+       "middleInTheHeadsFrameMm": [
+        -40.7,
+        25.4,
+        19.7
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         -40.7,
+         25.4,
+         19.7
+        ],
+        [
+         -40.7,
+         25.4,
+         19.7
+        ]
+       ],
+       "greatestMm": 3.07,
+       "meanMm": 3.07
+      }
+     ]
+    },
+    "lids": {
+     "pxOver": 3,
+     "places": 2,
+     "largest": [
+      {
+       "px": 2,
+       "boxInThePicture": [
+        857,
+        388,
+        858,
+        388
+       ],
+       "middleInTheHeadsFrameMm": [
+        36.4,
+        4.6,
+        2.3
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         36.0,
+         4.3,
+         2.2
+        ],
+        [
+         36.8,
+         4.9,
+         2.3
+        ]
+       ],
+       "greatestMm": 3.23,
+       "meanMm": 3.22
+      },
+      {
+       "px": 1,
+       "boxInThePicture": [
+        857,
+        390,
+        857,
+        390
+       ],
+       "middleInTheHeadsFrameMm": [
+        36.1,
+        3.1,
+        1.8
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         36.1,
+         3.1,
+         1.8
+        ],
+        [
+         36.1,
+         3.1,
+         1.8
+        ]
+       ],
+       "greatestMm": 3.15,
+       "meanMm": 3.15
+      }
+     ]
+    },
+    "nose": {
+     "pxOver": 2,
+     "places": 2,
+     "largest": [
+      {
+       "px": 1,
+       "boxInThePicture": [
+        755,
+        448,
+        755,
+        448
+       ],
+       "middleInTheHeadsFrameMm": [
+        -21.1,
+        -31.2,
+        23.0
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         -21.1,
+         -31.2,
+         23.0
+        ],
+        [
+         -21.1,
+         -31.2,
+         23.0
+        ]
+       ],
+       "greatestMm": 5.87,
+       "meanMm": 5.87
+      },
+      {
+       "px": 1,
+       "boxInThePicture": [
+        808,
+        483,
+        808,
+        483
+       ],
+       "middleInTheHeadsFrameMm": [
+        14.7,
+        -51.9,
+        32.9
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         14.7,
+         -51.9,
+         32.9
+        ],
+        [
+         14.7,
+         -51.9,
+         32.9
+        ]
+       ],
+       "greatestMm": 5.67,
+       "meanMm": 5.67
+      }
+     ]
+    },
+    "lips": {
+     "pxOver": 0,
+     "places": 0,
+     "largest": []
+    },
+    "chin": {
+     "pxOver": 0,
+     "places": 0,
+     "largest": []
+    },
+    "hairline": {
+     "pxOver": 13,
+     "places": 11,
+     "largest": [
+      {
+       "px": 2,
+       "boxInThePicture": [
+        702,
+        243,
+        703,
+        244
+       ],
+       "middleInTheHeadsFrameMm": [
+        -75.0,
+        99.2,
+        -34.6
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         -75.4,
+         98.9,
+         -34.9
+        ],
+        [
+         -74.6,
+         99.5,
+         -34.2
+        ]
+       ],
+       "greatestMm": 17.96,
+       "meanMm": 17.78
+      },
+      {
+       "px": 2,
+       "boxInThePicture": [
+        788,
+        270,
+        789,
+        271
+       ],
+       "middleInTheHeadsFrameMm": [
+        -4.1,
+        74.9,
+        11.2
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         -4.3,
+         74.7,
+         11.0
+        ],
+        [
+         -3.8,
+         75.2,
+         11.5
+        ]
+       ],
+       "greatestMm": 3.89,
+       "meanMm": 3.65
+      },
+      {
+       "px": 1,
+       "boxInThePicture": [
+        693,
+        227,
+        693,
+        227
+       ],
+       "middleInTheHeadsFrameMm": [
+        -81.6,
+        109.5,
+        -34.8
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         -81.6,
+         109.5,
+         -34.8
+        ],
+        [
+         -81.6,
+         109.5,
+         -34.8
+        ]
+       ],
+       "greatestMm": 3.23,
+       "meanMm": 3.23
+      },
+      {
+       "px": 1,
+       "boxInThePicture": [
+        686,
+        225,
+        686,
+        225
+       ],
+       "middleInTheHeadsFrameMm": [
+        -89.9,
+        112.2,
+        -44.8
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         -89.9,
+         112.2,
+         -44.8
+        ],
+        [
+         -89.9,
+         112.2,
+         -44.8
+        ]
+       ],
+       "greatestMm": 3.79,
+       "meanMm": 3.79
+      }
+     ]
+    },
+    "ears": {
+     "pxOver": 110,
+     "places": 12,
+     "largest": [
+      {
+       "px": 60,
+       "boxInThePicture": [
+        1029,
+        377,
+        1040,
+        385
+       ],
+       "middleInTheHeadsFrameMm": [
+        117.8,
+        14.2,
+        -139.9
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         115.8,
+         11.2,
+         -153.6
+        ],
+        [
+         119.6,
+         16.9,
+         -132.1
+        ]
+       ],
+       "greatestMm": 9.31,
+       "meanMm": 5.69
+      },
+      {
+       "px": 20,
+       "boxInThePicture": [
+        1001,
+        449,
+        1006,
+        458
+       ],
+       "middleInTheHeadsFrameMm": [
+        104.9,
+        -33.4,
+        -98.1
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         104.5,
+         -36.4,
+         -105.6
+        ],
+        [
+         105.6,
+         -31.1,
+         -93.0
+        ]
+       ],
+       "greatestMm": 11.74,
+       "meanMm": 6.33
+      },
+      {
+       "px": 12,
+       "boxInThePicture": [
+        999,
+        509,
+        1005,
+        511
+       ],
+       "middleInTheHeadsFrameMm": [
+        97.2,
+        -70.5,
+        -137.0
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         95.7,
+         -71.5,
+         -137.7
+        ],
+        [
+         99.0,
+         -70.0,
+         -136.5
+        ]
+       ],
+       "greatestMm": 19.56,
+       "meanMm": 16.27
+      },
+      {
+       "px": 8,
+       "boxInThePicture": [
+        1015,
+        414,
+        1017,
+        418
+       ],
+       "middleInTheHeadsFrameMm": [
+        109.4,
+        -9.4,
+        -120.2
+       ],
+       "boxInTheHeadsFrameMm": [
+        [
+         109.0,
+         -10.7,
+         -121.1
+        ],
+        [
+         109.9,
+         -8.2,
+         -119.1
+        ]
+       ],
+       "greatestMm": 4.93,
+       "meanMm": 4.0
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

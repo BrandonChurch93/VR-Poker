@@ -1,0 +1,284 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/his_points_to_a_heads_triangles_laid_close_ears.py",
+ "says": "B5770 (3): his seen points of each ear to the triangles of the standing raw film ecafd11e and the standing rough 0ede6f9a, laid close",
+ "checkout": {
+  "commit": "b234d602a3526e133b670f4f715ffbeea628130d",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "heads": [
+  {
+   "name": "film",
+   "path": "/dev/shm/t/w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "parts": {
+    "earHisLeft": {
+     "hisSeenPoints": 35983,
+     "medianMm": 0.11,
+     "p95Mm": 0.53,
+     "greatestMm": 3.41,
+     "over1mm": 557,
+     "over2mm": 120,
+     "over3mm": 12,
+     "draws": {
+      "hair": {
+       "pointsInTheBox": 237,
+       "trianglesInTheBox": 440,
+       "medianFirstSideMm": 6.66
+      },
+      "head": {
+       "pointsInTheBox": 919,
+       "trianglesInTheBox": 1762,
+       "medianFirstSideMm": 4.21
+      }
+     },
+     "placesOver3mm": {
+      "places": 1,
+      "of10PointsOrMore": 1,
+      "pointsInThose": 12,
+      "largest": [
+       {
+        "points": 12,
+        "atMm": [
+         98.2,
+         -34.0,
+         -120.0
+        ],
+        "spanMm": [
+         1.0,
+         3.4,
+         2.3
+        ],
+        "greatestMm": 3.41
+       }
+      ]
+     }
+    },
+    "earHisRight": {
+     "hisSeenPoints": 35654,
+     "medianMm": 0.11,
+     "p95Mm": 0.59,
+     "greatestMm": 3.32,
+     "over1mm": 676,
+     "over2mm": 66,
+     "over3mm": 8,
+     "draws": {
+      "hair": {
+       "pointsInTheBox": 266,
+       "trianglesInTheBox": 496,
+       "medianFirstSideMm": 5.77
+      },
+      "head": {
+       "pointsInTheBox": 917,
+       "trianglesInTheBox": 1766,
+       "medianFirstSideMm": 4.05
+      }
+     },
+     "placesOver3mm": {
+      "places": 2,
+      "of10PointsOrMore": 0,
+      "pointsInThose": 0,
+      "largest": [
+       {
+        "points": 7,
+        "atMm": [
+         -97.9,
+         -34.4,
+         -119.9
+        ],
+        "spanMm": [
+         0.8,
+         2.0,
+         1.7
+        ],
+        "greatestMm": 3.32
+       },
+       {
+        "points": 1,
+        "atMm": [
+         -98.8,
+         -31.1,
+         -122.4
+        ],
+        "spanMm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "greatestMm": 3.04
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "rough",
+   "path": "/dev/shm/t/w7.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "parts": {
+    "earHisLeft": {
+     "hisSeenPoints": 35983,
+     "medianMm": 0.48,
+     "p95Mm": 2.0,
+     "greatestMm": 3.83,
+     "over1mm": 8931,
+     "over2mm": 1799,
+     "over3mm": 339,
+     "draws": {
+      "head": {
+       "pointsInTheBox": 431,
+       "trianglesInTheBox": 792,
+       "medianFirstSideMm": 5.77
+      }
+     },
+     "placesOver3mm": {
+      "places": 5,
+      "of10PointsOrMore": 3,
+      "pointsInThose": 327,
+      "largest": [
+       {
+        "points": 218,
+        "atMm": [
+         120.9,
+         12.9,
+         -169.2
+        ],
+        "spanMm": [
+         3.4,
+         11.1,
+         6.5
+        ],
+        "greatestMm": 3.83
+       },
+       {
+        "points": 92,
+        "atMm": [
+         113.8,
+         4.1,
+         -101.2
+        ],
+        "spanMm": [
+         1.0,
+         2.3,
+         11.4
+        ],
+        "greatestMm": 3.61
+       },
+       {
+        "points": 17,
+        "atMm": [
+         98.2,
+         -34.1,
+         -120.1
+        ],
+        "spanMm": [
+         1.0,
+         3.4,
+         2.4
+        ],
+        "greatestMm": 3.54
+       },
+       {
+        "points": 7,
+        "atMm": [
+         112.1,
+         -26.8,
+         -171.8
+        ],
+        "spanMm": [
+         0.3,
+         2.0,
+         0.3
+        ],
+        "greatestMm": 3.11
+       }
+      ]
+     }
+    },
+    "earHisRight": {
+     "hisSeenPoints": 35654,
+     "medianMm": 0.46,
+     "p95Mm": 2.13,
+     "greatestMm": 3.73,
+     "over1mm": 8402,
+     "over2mm": 2163,
+     "over3mm": 320,
+     "draws": {
+      "head": {
+       "pointsInTheBox": 443,
+       "trianglesInTheBox": 806,
+       "medianFirstSideMm": 5.99
+      }
+     },
+     "placesOver3mm": {
+      "places": 6,
+      "of10PointsOrMore": 4,
+      "pointsInThose": 313,
+      "largest": [
+       {
+        "points": 122,
+        "atMm": [
+         -114.8,
+         6.0,
+         -108.3
+        ],
+        "spanMm": [
+         1.4,
+         5.1,
+         7.5
+        ],
+        "greatestMm": 3.58
+       },
+       {
+        "points": 119,
+        "atMm": [
+         -111.5,
+         -10.8,
+         -101.8
+        ],
+        "spanMm": [
+         1.3,
+         9.0,
+         6.3
+        ],
+        "greatestMm": 3.39
+       },
+       {
+        "points": 43,
+        "atMm": [
+         -122.4,
+         -6.7,
+         -161.7
+        ],
+        "spanMm": [
+         2.4,
+         7.1,
+         1.5
+        ],
+        "greatestMm": 3.28
+       },
+       {
+        "points": 29,
+        "atMm": [
+         -98.0,
+         -34.8,
+         -120.0
+        ],
+        "spanMm": [
+         1.1,
+         3.6,
+         2.6
+        ],
+        "greatestMm": 3.73
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}
