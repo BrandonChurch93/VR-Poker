@@ -1,0 +1,176 @@
+THE HANDS ON THE RECKONED FULL WALK; THE STILLS; WHAT SETS "BEFORE" AT THE LOOK'S CHANGE; THE COST'S CAUSE
+(the lead's B5576 (3), (4) and B5596 (3), (4); Dec 9, 2026, written 8:28 PM MT, clock read). Builder: /root/men_glass_holds_builder.
+Every number below except the stills is A COUNT ON THE COMMIT PLUS ONE PROBE FILE (a scratch test laid on the clean commit, never
+committed), NOT A PROOF. Base = 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950, build = da87694ef7d5b457f66983f2e004dc8608cf6fb0 (not named).
+
+1. THE HANDS (B5576 (3)). On the base, rough, the nights of seeds 1987 and 2, the men by steps: at the whole steps where my note's
+   reckoned full walk stands over the 8.0 mm line (98 and 43 for Donnie, 54 and 12 for Vince: 207 steps, the same counts again) the
+   man was drawn as the base draws him and drawn again with the shoulders' turn of the drawing's last call of lookPaced set to the
+   walk's number, the head taking what is left. The walk was drawn as asked on 207 of 207; the base drawn again was the same on 207.
+   The thing a hand touches is taken from the men's builder's pipeline/blender/{donnie,vince}/actions.json for the clip and step drawn
+   (the pose's grip and place; Vince's beats read by me as steps moving to a pose, then steps held: my reading, STATED).
+   seed 1987 Donnie L | held:cards                         |  98 steps | room most 25.393 (flat 25.393, up 0.000) | off most  0.002, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 50, rail -> rail 31, past the rail's edge -> rail 14, rail -> past the rail's edge 3
+         clips: idle-at-the-table.1 68, idle-at-the-table.1 between two keys 13, idle-at-the-table.3 between two keys 11, idle-at-the-table.3 6
+   seed 1987 Donnie R | table                              |  84 steps | room most 20.206 (flat 20.206, up 0.000) | off most  0.000, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 54, past the rail's edge -> rail 16, rail -> past the rail's edge 13, rail -> rail 1
+         clips: idle-at-the-table.1 68, idle-at-the-table.1 between two keys 13, idle-at-the-table.3 3
+   seed 1987 Vince  L | held:cards                         |  45 steps | room most 11.251 (flat 11.251, up 0.000) | off most  0.001, over 8.0 mm on 0
+         the wrist's joint over: rail -> rail 36, past the rail's edge -> past the rail's edge 5, rail -> past the rail's edge 4
+         clips: idle-at-the-table.1 41, lean-back.1 3, lean-back.1 moving to it 1
+   seed 1987 Vince  R | table                              |  46 steps | room most 10.567 (flat 10.567, up 0.000) | off most  0.000, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 45, felt -> felt 1
+         clips: idle-at-the-table.1 41, lean-back.1 3, pull-in-the-pot.1 moving to it 1, lean-back.1 moving to it 1
+   seed 1987 Vince  L | table                              |   5 steps | room most 10.593 (flat 10.593, up 0.000) | off most  0.000, over 8.0 mm on 0
+         the wrist's joint over: felt -> felt 5
+         clips: show-his-cards.1 4, pull-in-the-pot.1 moving to it 1
+   seed 1987 Donnie R | between: nothing:lifted / table    |  11 steps | room most 20.608 (flat 20.608, up 0.000) | off most    n/a, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 11
+         clips: idle-at-the-table.3 between two keys 11
+   seed 1987 Donnie R | nothing:lifted                     |   3 steps | room most 19.929 (flat 19.929, up 0.000) | off most    n/a, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 3
+         clips: idle-at-the-table.3 3
+   seed 1987 Vince  L | unsaid                             |   2 steps | room most  7.257 (flat  7.257, up 0.000) | off most    n/a, over 8.0 mm on 0
+         the wrist's joint over: rail -> past the rail's edge 2
+         clips: push-a-bet.3 moving to it 1, push-a-bet.1 moving to it 1
+   seed 1987 Vince  R | between: room:@betline / room:@money |   2 steps | room most  0.000 (flat  0.000, up 0.000) | off most    n/a, over 8.0 mm on 0
+         the wrist's joint over: felt -> felt 2
+         clips: push-a-bet.3 moving to it 1, push-a-bet.1 moving to it 1
+   seed 1987 Vince  L | between: held:cards / table        |   2 steps | room most 10.593 (flat 10.593, up 0.000) | off most    n/a, over 8.0 mm on 0
+         the wrist's joint over: felt -> felt 2
+         clips: show-his-cards.1 moving to it 2
+   seed 1987 Vince  R | between: table / unsaid            |   2 steps | room most  5.380 (flat  5.380, up 0.000) | off most    n/a, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 2
+         clips: show-his-cards.1 moving to it 2
+   seed 1987 Vince  R | unsaid                             |   4 steps | room most  5.329 (flat  5.329, up 0.000) | off most    n/a, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 4
+         clips: show-his-cards.1 4
+   seed 2    Donnie L | held:cards                         |  43 steps | room most 19.672 (flat 19.672, up 0.000) | off most  0.001, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 28, rail -> rail 10, rail -> past the rail's edge 3, past the rail's edge -> rail 2
+         clips: idle-at-the-table.1 24, laugh.3 between two keys 7, idle-at-the-table.3 between two keys 5, idle-at-the-table.1 between two keys 4
+   seed 2    Donnie R | table                              |  29 steps | room most 13.220 (flat 13.220, up 0.000) | off most  0.000, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 21, past the rail's edge -> rail 8
+         clips: idle-at-the-table.1 24, idle-at-the-table.1 between two keys 4, idle-at-the-table.3 1
+   seed 2    Donnie R | between: body / table              |   1 steps | room most  4.756 (flat  4.756, up 0.000) | off most    n/a, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 1
+         clips: idle-at-the-table.2 between two keys 1
+   seed 2    Vince  L | held:cards                         |  11 steps | room most 10.353 (flat 10.353, up 0.000) | off most  0.001, over 8.0 mm on 0
+         the wrist's joint over: rail -> rail 10, rail -> past the rail's edge 1
+         clips: idle-at-the-table.1 11
+   seed 2    Vince  R | table                              |  12 steps | room most  9.722 (flat  9.722, up 0.000) | off most  0.000, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 11, felt -> felt 1
+         clips: idle-at-the-table.1 11, pull-in-the-pot.1 moving to it 1
+   seed 2    Vince  L | table                              |   1 steps | room most  9.887 (flat  9.887, up 0.000) | off most  0.000, over 8.0 mm on 0
+         the wrist's joint over: felt -> felt 1
+         clips: pull-in-the-pot.1 moving to it 1
+   seed 2    Donnie R | between: nothing:lifted / table    |  12 steps | room most 16.692 (flat 16.692, up 0.000) | off most    n/a, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 11, past the rail's edge -> rail 1
+         clips: laugh.3 between two keys 7, idle-at-the-table.3 between two keys 5
+   seed 2    Donnie R | nothing:lifted                     |   1 steps | room most 15.929 (flat 15.929, up 0.000) | off most    n/a, over 8.0 mm on 0
+         the wrist's joint over: past the rail's edge -> past the rail's edge 1
+         clips: laugh.3 1
+ THE WORST BY THE WRIST IN THE ROOM (each hand a line):
+   seed 1987 Donnie tick 62244 play with his chain.0 (idle-at-the-table.3@3; poses home+idle3_drum_up) hand L: turn walk - base -4.0970 deg
+         room 25.393 mm | thing: held:cards, off 0.000 mm | wrist to hold 69.642 / 69.642 mm
+         wrist over the table under it 86.946 / 86.946 mm | wrist from the table's middle 614.7 / 593.4 mm (base / walk)
+   seed 1987 Donnie tick 62248 play with his chain.0 (idle-at-the-table.3@4; poses idle3_drum_up) hand L: turn walk - base -3.9757 deg
+         room 24.635 mm | thing: held:cards, off 0.000 mm | wrist to hold 69.642 / 69.642 mm
+         wrist over the table under it 87.245 / 87.245 mm | wrist from the table's middle 615.4 / 594.7 mm (base / walk)
+   seed 1987 Donnie tick 84568 idle.0 (idle-at-the-table.1@0; poses home) hand L: turn walk - base -3.8917 deg
+         room 24.167 mm | thing: held:cards, off 0.000 mm | wrist to hold 69.642 / 69.642 mm
+         wrist over the table under it 87.245 / 87.245 mm | wrist from the table's middle 614.8 / 594.6 mm (base / walk)
+   seed 1987 Donnie tick 80468 eat a peanut.0 (idle-at-the-table.1@6; poses home+home) hand L: turn walk - base -3.7474 deg
+         room 23.272 mm | thing: held:cards, off 0.000 mm | wrist to hold 69.642 / 69.642 mm
+         wrist over the table under it 85.355 / 85.355 mm | wrist from the table's middle 614.0 / 594.6 mm (base / walk)
+   seed 1987 Donnie tick 62252 play with his chain.0 (idle-at-the-table.3@5; poses idle3_drum_up+idle3_drum_down) hand L: turn walk - base -3.7298 deg
+         room 23.111 mm | thing: held:cards, off 0.000 mm | wrist to hold 69.642 / 69.642 mm
+         wrist over the table under it 87.498 / 87.498 mm | wrist from the table's middle 615.4 / 595.9 mm (base / walk)
+   seed 1987 Donnie tick 84572 idle.0 (idle-at-the-table.1@0; poses home) hand L: turn walk - base -3.6417 deg
+         room 22.615 mm | thing: held:cards, off 0.000 mm | wrist to hold 69.642 / 69.642 mm
+         wrist over the table under it 87.498 / 87.498 mm | wrist from the table's middle 614.8 / 595.9 mm (base / walk)
+   seed 1987 Donnie tick 62256 play with his chain.0 (idle-at-the-table.3@6; poses idle3_drum_up+idle3_drum_down) hand L: turn walk - base -3.5073 deg
+         room 21.733 mm | thing: held:cards, off 0.000 mm | wrist to hold 69.643 / 69.643 mm
+         wrist over the table under it 87.702 / 87.702 mm | wrist from the table's middle 615.6 / 597.2 mm (base / walk)
+   seed 1987 Donnie tick 80472 eat a peanut.0 (idle-at-the-table.1@7; poses home+home) hand L: turn walk - base -3.4974 deg
+         room 21.720 mm | thing: held:cards, off 0.000 mm | wrist to hold 69.642 / 69.642 mm
+         wrist over the table under it 85.803 / 85.803 mm | wrist from the table's middle 614.0 / 595.9 mm (base / walk)
+   WHAT IT SAYS, by the thing:
+   a. A HELD THING (the cards in the left hold; no step of the 207 has the glass in the hand): the mm from the wrist to its hold is
+      the same on walk and base to 0.002 mm on every step (197 hand-steps, plus Vince's show-his-cards steps, where the fan is not
+      down). The cards go with the hand. The hand with its cards stands up to 25.393 mm (Donnie) and 11.251 mm (Vince) from where
+      the base has it in the room.
+   b. THE TABLE (the right hand at rest, flat or slapping): the wrist's height is the same to 0.000 mm on every step: the turn is
+      about the upright. The hand slides on the table's top by up to 20.206 mm (Donnie) and 10.593 mm (Vince) against the base.
+      Donnie's wrists' joints stand about at the rail's outer edge, 600 mm from the table's middle (his left at tick 62244: 614.7 mm
+      on the base, 593.4 on the walk), so "rail" and "past the rail's edge" in the list say where the joint is, not the hand.
+   c. HIS OWN BODY: one step lies between the chain's pose and the table; the wrist in the chest's frame is the same to 0.000 mm on
+      every one of the 414 hand-steps but Vince's two below (the arms hang on the bone that takes the turn).
+   d. A THING AT A PLACE OF THE ROOM, his money (Vince's two ante steps, seed 1987 ticks 68364 and 86140, the right hand between
+      "@money" and "@betline"): the wrist stands 0.000 mm from where the base has it; the reach holds it (it moves 9.210 and 6.727 mm
+      in the chest's frame instead).
+   e. NOT WITHIN 8.0 mm, BY NAME, if the pot's chips stand at places of the room (how the table draws them I did not read: UNKNOWN):
+      Vince, pull in the pot, clip pull-in-the-pot.1 step 11, on both nights (seed 1987 tick 20004, seed 2 tick 33676), both hands
+      flat on the felt: the left wrist 9.887 mm and the right 8.397 mm from where the base has them (turn -0.3982 base, -1.4089 walk).
+   f. NOT A HAND OFF ITS THING BUT SAID: Vince, show his cards (seed 1987 ticks 85416 to 85436, clip steps 4 to 9), the left hand flat
+      on the felt with the fan still in its hold: hand and cards together 9.848 to 10.593 mm from where the base lays them.
+   So by this read every hand that holds a thing or lies on the table or on his money keeps to it; the one place that may not is e.
+   THE WORST THREE BY THE WRIST (list above) are Donnie's left hand with his cards at seed 1987 ticks 62244, 62248 and 84568; at 62244
+   and 62248 the reckoned walk stands behind a turn the base and the build both take in one step at the look's change (section 3).
+
+2. THE STILLS (B5596 (3)): from the seat, rough, seed 1987, the made-up player playing, 1280 by 720, each on its clean commit, base on
+   the left and build on the right, joined with no line between and nothing written on them (PNG, RGB, no loss):
+     prints/pace-rule-read/stills/seat.rough.seed1987.tick29688.base-16fbd8cb.build-da87694e.png   Vince, idle, the turn 0.0083 / 2.0396 degrees
+     prints/pace-rule-read/stills/seat.rough.seed1987.tick71944.base-16fbd8cb.build-da87694e.png   Donnie, play with his chain, 0.6378 / 2.4548
+   MEASURED on the pictures: at 29688, 109,032 of 921,600 pixels differ at all and 14,480 by more than 24 of 255 in a channel, all
+   inside the box x 0 to 430, y 63 to 718 (Vince); at 71944, 103,206 and 16,403, inside x 882 to 1280, y 101 to 649 (Donnie).
+   Nothing else in the frame differs. I say nothing of how either looks.
+   NO STILL, the look UNKNOWN by name: Donnie seed 1987 tick 62244 and Donnie seed 2 tick 48088 (no commit draws the reckoned walk there).
+
+3. WHAT SETS "BEFORE" TO ANOTHER NUMBER ON THE TICK THE LOOK CHANGES (B5596 (4)), read in the code of 16fbd8cb (the build's lines beside):
+   - src/scenes/men/reach.ts line 142: lookTickBefore(s) = Math.max(s.lookSince ?? 0, s.actionSince - 1). While the look began before
+     the action it is the tick before the action's first. From the tick a look begins with or inside the action it is the look's own
+     first tick.
+   - src/scenes/donnie/built/man.ts lines 433 to 436 (da87694e: 436 to 439) and src/scenes/vince/built/man.ts lines 483 to 486
+     (da87694e: 486 to 489): "const lookTick = lookTickBefore(st)" ... "const before = faceOf(heldTick, ...).shoulders.yaw". The band's
+     middle is the faces' reading of the shoulders on that tick.
+   - On a look's first tick that reading is the look's from-point (world.men.<man>.lookFromShoulders, src/core/world.ts line 376,
+     written by the engine in src/scenes/sal/puppet/system.ts lines 363 and 572; "where his shoulders aimed when the look began",
+     reach.ts lines 132 to 137, STATED by the comment, not traced by me into src/faces).
+   So it is THE BAND'S START, moved by the code to THE LOOK'S OWN from-point; it is not the chain. That from-point is the look's own
+   aim, which knows nothing of the pace: where the drawn turn had been held back by the pace, the band is laid anew about a turn
+   that was never drawn. The three steps, from the probe's files of the base (degrees):
+     P2 Donnie 62244: before it the look's own 3.1199, drawn 0.7500 (held by the band about 0.0000); on it "before" 4.1598, drawn 4.8470.
+     P3 Donnie 48072: before it the look's own 3.3327, drawn 4.4775 (held by the band about 4.7275); on it "before" 1.5662, drawn 1.4416.
+     P1 Vince 29660: before it the look's own 1.1842, drawn 1.1842 (not held: the band was 3.5 wide); on it "before" 2.0083, drawn 2.0071.
+   P1 is of the same lines (the band starts on the look's first tick, 29660, not on the step before, 29656), but nothing had been
+   held back: the look's own turn itself went 0.8229 degree in that one step. So in all three it is the band's start, set to the
+   look's from-point; in P1 that point differs from the drawn turn only by the look's own move of that step.
+   No mend is named.
+
+4. THE COST'S CAUSE (B5576 (4); the men's builder's reckoning of my sipcuts rows: Vince 9.17 -> 13.42, Donnie 11.59 -> 17.96 ms a start).
+     Vince: base 6000 whole-step drawings, 0.506 ms a drawing | build 6000 whole-step drawings, 0.634 ms a drawing
+     Donnie: base 6000 whole-step drawings, 0.541 ms a drawing | build 6000 whole-step drawings, 0.865 ms a drawing
+     by the step of the action and sip or not: drawings, ms a drawing base -> build, ms in all base -> build
+       Donnie steps 1-34  not sip | 2849 / 2849 drawings | 0.737 -> 1.372 ms a drawing |  2099 ->  3908 ms in all (+1809)
+       Donnie steps 1-34  sip     |  170 /  170 drawings | 0.753 -> 1.406 ms a drawing |   128 ->   239 ms in all (+111)
+       Donnie steps 35 on not sip | 2973 / 2973 drawings | 0.343 -> 0.349 ms a drawing |  1020 ->  1039 ms in all (+19)
+       Donnie steps 35 on sip     |    8 /    8 drawings | 0.375 -> 0.375 ms a drawing |     3 ->     3 ms in all (+0)
+       Vince  steps 1-34  not sip | 1632 / 1632 drawings | 0.831 -> 1.298 ms a drawing |  1357 ->  2118 ms in all (+761)
+       Vince  steps 1-34  sip     |  102 /  102 drawings | 0.676 -> 1.088 ms a drawing |    69 ->   111 ms in all (+42)
+       Vince  steps 35 on not sip | 4215 / 4215 drawings | 0.377 -> 0.370 ms a drawing |  1591 ->  1558 ms in all (-33)
+       Vince  steps 35 on sip     |   51 /   51 drawings | 0.373 -> 0.373 ms a drawing |    19 ->    19 ms in all (+0)
+     by the calls of lookPaced in the drawing: drawings and ms a drawing
+       base  Vince : 0 calls: 4299 at 0.377; 2 calls: 731 at 0.750; 4 calls: 748 at 0.849; 6 calls: 222 at 1.041
+       base  Donnie: 0 calls: 3029 at 0.343; 2 calls: 1108 at 0.588; 4 calls: 1152 at 0.751; 6 calls: 705 at 0.970; 8 calls: 6 at 1.500
+       build Vince : 0 calls: 4299 at 0.370; 2 calls: 38 at 2.395; 4 calls: 85 at 1.141; 6 calls: 97 at 1.113; 8 calls: 92 at 1.261;
+                   10 calls: 639 at 1.178; 12 calls: 579 at 1.339; 14 calls: 171 at 1.620
+       build Donnie: 0 calls: 3029 at 0.350; 2 calls: 59 at 0.881; 4 calls: 139 at 0.921; 6 calls: 182 at 1.044; 8 calls: 177 at 1.119;
+                   10 calls: 173 at 1.179; 12 calls: 163 at 1.270; 14 calls: 161 at 1.385; 16 calls: 153 at 1.431; 18 calls: 762 at 1.450;
+                   20 calls: 618 at 1.494; 22 calls: 384 at 1.771
+   MEASURED: the rise lies wholly in the drawings on an action's steps 1 to 34, where the pace is laid (Donnie 0.737 -> 1.372 ms a
+   drawing, Vince 0.831 -> 1.298); from step 35 on a drawing costs the same (0.343 -> 0.349, 0.377 -> 0.370). On those steps the
+   build's drawing calls lookPaced up to 14 times (Vince) and 22 times (Donnie) where the base's calls it up to 6 and 8, and the ms
+   rise with the calls: each step read back is posed and its face read again inside the one drawing. tests/men.sipcuts draws only
+   the 24 drawn steps after each cut, all of them inside the 34. That is the cause as far as it is measured; what one read-back
+   costs by its parts (the posing, the faces' reader, the bones' writing) was not taken apart.
+NOT COVERED: the film tier; the men drawn smooth; seeds other than 1987 and 2; the pot's chips' places (1e); steps under the 8.0 mm line.
