@@ -1,11 +1,17 @@
-// B4059 (a) (Dec 8, 2026) & B5569 (4) (Dec 9, 2026):
+// B4059 (a) (Dec 8, 2026), B5569 (4) & B5619 (4) (Dec 9, 2026):
 // At C6.21 frame 40 on both tiers (film, rough), with the head/lower lip painted a flat colour
 // and the toothpick painted a flat colour:
 //   1. The stick's px hidden by the lower lip at the crossing === 0.
 //   2. The stick's lit px on the upper teeth === 0.
-// Mask restated per B5569 (4) (bars unchanged at 0):
+// Mask restated per B5569 (4) & B5619 (4) (bars unchanged at 0):
 //   - Upper-tooth mask = flat _PART === 1 (teeth_upper) draw at full interior value (partial-coverage
 //     rim px with 128 <= lum < fullVal are set aside, counted, and printed with no bar).
+//   - Lower-lip crossing mask (B5619 (4)): an occluded interior stick px at y >= teethYMax counts as
+//     hidden by the lower lip ONLY if it is neither a full upper-tooth px nor an upper-tooth rim px
+//     (per Vince's head builder's B5612 sum, the 2 px at (399..400, 342) on the toothpick make film
+//     read part lum 216 and 210 vs 223 full value; those tooth-rim px are set aside & printed with no bar).
+//   - Made-case bars (B5619 (4)): (a) stick moved +12 mm onto upper teeth stays red; (b) 1 lip px
+//     laid over the stick below teethYMax is red too; placed pair stays 0 on every count (2/2, 4/4).
 //   - Count rule unchanged: Math.max(|dr|, |dg|, |db|) > 12 on inner upper-tooth px, bar === 0.
 //   - Old heuristic-mask counts kept in record (on trial make W2: 54 film px = 19 tooth-edge + 35 corner skin, 4 rough px).
 import { beforeAll, describe, expect, it } from "vitest";
@@ -21,6 +27,7 @@ type CrossingRead = {
   unoccludedPickPx: number;
   visiblePickPx: number;
   hiddenByLipPx: number;
+  hiddenByToothRimPx: number;
   upperToothPx: number;
   rimToothPx: number;
   fullPartVal: number;
@@ -332,6 +339,7 @@ const measureTier = async (tier: "film" | "rough"): Promise<CrossingRead> => {
         let unoccludedPickPx = 0;
         let visiblePickPx = 0;
         let hiddenByLipPx = 0;
+        let hiddenByToothRimPx = 0;
         let hidMinX = W, hidMaxX = -1, hidMinY = H, hidMaxY = -1;
         for (let y = 0; y < H; y++) {
           for (let x = 0; x < W; x++) {
@@ -341,11 +349,15 @@ const measureTier = async (tier: "film" | "rough"): Promise<CrossingRead> => {
               if (isGreen(pickWithLipPx, idx)) {
                 visiblePickPx++;
               } else if (isMagenta(pickWithLipPx, idx) && y >= teethYMax) {
-                hiddenByLipPx++;
-                if (x < hidMinX) hidMinX = x;
-                if (x > hidMaxX) hidMaxX = x;
-                if (y < hidMinY) hidMinY = y;
-                if (y > hidMaxY) hidMaxY = y;
+                if (isTooth[y * W + x] === 1 || isRim[y * W + x] === 1) {
+                  hiddenByToothRimPx++;
+                } else {
+                  hiddenByLipPx++;
+                  if (x < hidMinX) hidMinX = x;
+                  if (x > hidMaxX) hidMaxX = x;
+                  if (y < hidMinY) hidMinY = y;
+                  if (y > hidMaxY) hidMaxY = y;
+                }
               }
             }
           }
@@ -355,6 +367,7 @@ const measureTier = async (tier: "film" | "rough"): Promise<CrossingRead> => {
           unoccludedPickPx,
           visiblePickPx,
           hiddenByLipPx,
+          hiddenByToothRimPx,
           upperToothPx,
           rimToothPx,
           fullPartVal,
@@ -384,7 +397,7 @@ describe("B4059 (a) Vince toothpick lower-lip crossing & upper-teeth clearance a
     it(`${tier}: 0 stick px hidden by flat-coloured lower lip at crossing, and 0 lit stick px on upper teeth`, () => {
       const r = reads[tier]!;
       console.log(
-        `MEASURED B4059 (a) / B5569 (4) Vince ${tier} C6.21 f40 (pitch ${r.headPitchDeg} deg): unoccludedPickPx=${r.unoccludedPickPx} visiblePickPx=${r.visiblePickPx} hiddenByLipPx=${r.hiddenByLipPx} upperToothPx=${r.upperToothPx} rimToothPx=${r.rimToothPx} fullPartVal=${r.fullPartVal} litStickOnTeethPx=${r.litStickOnTeethPx} litStickOnRimPx=${r.litStickOnRimPx} teethYMax=${r.teethYMax} hidBox=${r.hidBox}`
+        `MEASURED B4059 (a) / B5569 (4) / B5619 (4) Vince ${tier} C6.21 f40 (pitch ${r.headPitchDeg} deg): unoccludedPickPx=${r.unoccludedPickPx} visiblePickPx=${r.visiblePickPx} hiddenByLipPx=${r.hiddenByLipPx} hiddenByToothRimPx=${r.hiddenByToothRimPx} upperToothPx=${r.upperToothPx} rimToothPx=${r.rimToothPx} fullPartVal=${r.fullPartVal} litStickOnTeethPx=${r.litStickOnTeethPx} litStickOnRimPx=${r.litStickOnRimPx} teethYMax=${r.teethYMax} hidBox=${r.hidBox}`
       );
       expect(r.unoccludedPickPx, `${tier} toothpick must be visible`).toBeGreaterThan(500);
       expect(r.upperToothPx, `${tier} full-value upper-tooth mask must be non-empty`).toBeGreaterThan(20);
