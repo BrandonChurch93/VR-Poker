@@ -1,0 +1,21 @@
+THE FULL WALK'S READS, third part: the three whole-night files, and the bars' tally. Written 9:43 PM MT, Wed Dec 9 2026 (TZ=America/Boise date).
+Build: scratch/men_glass_holds_builder-fullwalk = 68c9eb2579cad25a0bdb457c40decaada7a10ea2, clean commit, named to no one, carried nowhere.
+Run on the build's own commit, each file alone, one run at a time (not on a scratch merge with the joined line's tip: the build is not
+offered to be named, so B4700 (6)'s merge is not made).
+
+tests/table.dealjoin         5 passed (5),   85 s | free 2,149 MB before, 2,095 during (the run's tree out), 2,149 after | load before 0.81 0.97 1.07
+tests/shop.economy-stress   12 passed (12),  92 s | free 2,149 MB before, 2,095 during, 2,149 after | load before 0.95 1.07 1.10, after 1.43 1.24 1.17
+tests/hands.playthrough      6 passed (6),   85 s | free 2,149 MB before, 2,095 during, 2149 after | load before 1.37 1.24 1.16, after 1.12 1.21 1.16
+tsc exit 0 before each (4 to 5 s).
+
+THE BARS' TALLY (fullwalk.bars.txt), each a read of mine; counts with a probe file are counts, not proofs, as said in each print:
+W1  on the 185 starts MET (0 on every row); on the nights NOT MET by name: three rows red (ticks 29660, 62244, 48072), as on the base and the read-back.
+W2  MET.   W3  MET.   W4  MET on the 185 starts (most 0.8453 and 0.5733 degree).
+W5  MET on the steps read (over 8.0 mm on 0), rough tier; the hero tier NOT READ: UNKNOWN. The slide along the top, no bar: 10.593 and 9.110 mm.
+W5-POT NOT MET by name: Vince's right 7.001 and 7.503 mm farther, Donnie's left 6.394 and 4.147 mm, Vince's left 0.934 and 0.938, Donnie's right 0.023 on seed 1987.
+W6  a count, no bar: lines that differ from the base's 9,660 / 17,281 / 5,261 / 9,431.
+W7  the cost, no bar: 0.506 -> 0.844 ms a drawing (Vince), 0.541 -> 1.104 (Donnie).
+W8  as its bar says for tsc, the five small files and the three whole-night files; the men's group whole NOT RUN (B5510 (2), B5613 (1)).
+W9  no test line edited, no pin moved, no timeout lengthened, nothing named.
+W10 MET: no row died of its time (tests/men.sipcuts 387 s, tests/men.headcost 22 s).
+W11 NOT MET: 58 whole steps over the widening at a look's start against the base's 45.
