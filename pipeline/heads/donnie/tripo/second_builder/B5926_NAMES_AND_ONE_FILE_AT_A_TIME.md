@@ -556,3 +556,15 @@ picture's left.
     same and every other field but the checkout is the same. Reports: b5926/new_tip_3d532969/laugh_gl/. A read; no head file
     changed, no page file mended, nothing committed to the tip, no bar moved. NOT read on 3d532969: the speech's rows; the
     film held look and blink on gl; the corner's black and the ear's rows.
+
+52. (2:35 PM MT, Dec 10; job 1147; MEASURED) On gl, on the scratch tree of the tip at 3d532969, the standing pair: the corner's
+    black (rough), the pale rim and the wedge and dash (rough at rest, his file beside), the held look's lids (both tiers),
+    the cards look and the blink (both tiers; lid_page_rows), drawn anew by the parts script of jobs 1096 and 1097 and set
+    leaf by leaf beside their committed reports of bfa3d3fa (b5910/) by reports_beside_their_committed_ones_leaf_by_leaf.py:
+    11 reports of 11; the only leaves and letters that differ are the words of the draw (the page's commit and its parents:
+    corner.rough.json 3, corner.txt in its checkout words alone, pale_rim.gl.json 4 pagesCommit and 1, wedge.gl.json 2
+    pagesCommit and 1, the four held reports 1 each, pagerows.gl.json 6); every other leaf is the same (55, 139 by my
+    subtraction, 114 by my subtraction, 136, 140, 149, 147, 659 leaves) and the two pagerows txt read line for line the
+    same. Reports: b5926/new_tip_3d532969/parts_gl/. A read; no head file changed, no page file mended, nothing committed
+    to the tip, no bar moved. With points 44 to 51 the rows of b5910 on gl are read whole on 3d532969 but the NAMED film
+    file's far eye row (fe.rule.named), not drawn here.

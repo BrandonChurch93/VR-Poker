@@ -1,0 +1,209 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/reports_beside_their_committed_ones_leaf_by_leaf.py",
+ "old": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/b5910",
+ "new": "/dev/shm/g/b10",
+ "rows": [
+  {
+   "report": "corner.rough.json",
+   "leaves": 55,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 3,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout/commit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "checkout/parents/0",
+     "old": "c8063a7a5fe19f862666ad942f0b52f6fddb541a",
+     "new": "ea76e03e5e66dcc887ca2289add74dfab0f0b201"
+    },
+    {
+     "path": "checkout/parents/1",
+     "old": "a9bedd2b715db1334b20bc09f810c0a89e84951c",
+     "new": "40bf684358c50e547e4bf19fd5359747498001ff"
+    }
+   ]
+  },
+  {
+   "report": "corner.txt",
+   "lines": [
+    1,
+    1
+   ],
+   "linesThatDiffer": 1,
+   "first": [
+    {
+     "line": 1,
+     "old": "{\"tool\": \"pipeline/heads/donnie/tripo/corner_black.py\", \"pose\": \"you+widestSpeech\", \"still\": {\"file\": \"w7.rough.you+widestSpeech.png\", \"sha256\": \"18742b871b9cb05ffa151e8d8bb55e65391acbb664622b39fc330ba994a19cbb\"}, \"draw\": \"head\", \"rows\": [2918, 2919, 2920], \"padPx\": 3, \"darkUnder\": 30.0, \"cornerBoxPx\": [667, 458, 690, 499], \"boxPx\": 943, \"blackPx\": 415, \"ofThemOnTheRows\": 40, \"ofThemElsewhere\": {\"mouth\": 373, \"head\": 2}, \"theRowsPx\": {\"2918\": {\"px\": 11, \"blackPx\": 10, \"mm2\": 23.99, \"facesTheCamera\": true}, \"2919\": {\"px\": 1, \"blackPx\": 0, \"mm2\": 3.71, \"facesTheCamera\": true}, \"2920\": {\"px\": 38, \"blackPx\": 30, \"mm2\": 110.22, \"facesTheCamera\": true}}, \"mouthBagPxInTheBox\": 379, \"camera\": {\"placeM\": [0, 1.25, 0.898], \"aimM\": [0.827, 1.26, 0], \"fovDeg\": 26.3}, \"px\": [1280, 720], \"head\": {\"file\": \"/dev/shm/t/w7.rough.glb\", \"sha256\": \"0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd\", \"bytes\": 3550244, \"timesAsked\": 1}, \"body\": {\"file\": \"/tmp/w/j3/public/assets/men/donnie-body.rough.glb\", \"sha256\": \"7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c\", \"is\": \"the men's own file as the page asks for it\"}, \"checkout\": {\"commit\": \"bfa3d3fa81434d2aed95b7bc658c187efdcc04c9\", \"parents\": [\"c8063a7a5fe19f862666ad942f0b52f6fddb541a\", \"a9bedd2b715db1334b20bc09f810c0a89e84951c\"], \"filesThatDifferFromTheCommit\": 0}, \"bagBeforeTheSkin\": {\"bagRows\": [8721, 9163], \"skinRows\": [0, 7519], \"px\": 0, \"blackPx\": 0, \"beforeTheSkinMm\": null, \"byBagRow\": {}, \"skinRowsBehind\": []}}",
+     "new": "{\"tool\": \"pipeline/heads/donnie/tripo/corner_black.py\", \"pose\": \"you+widestSpeech\", \"still\": {\"file\": \"w7.rough.you+widestSpeech.png\", \"sha256\": \"18742b871b9cb05ffa151e8d8bb55e65391acbb664622b39fc330ba994a19cbb\"}, \"draw\": \"head\", \"rows\": [2918, 2919, 2920], \"padPx\": 3, \"darkUnder\": 30.0, \"cornerBoxPx\": [667, 458, 690, 499], \"boxPx\": 943, \"blackPx\": 415, \"ofThemOnTheRows\": 40, \"ofThemElsewhere\": {\"mouth\": 373, \"head\": 2}, \"theRowsPx\": {\"2918\": {\"px\": 11, \"blackPx\": 10, \"mm2\": 23.99, \"facesTheCamera\": true}, \"2919\": {\"px\": 1, \"blackPx\": 0, \"mm2\": 3.71, \"facesTheCamera\": true}, \"2920\": {\"px\": 38, \"blackPx\": 30, \"mm2\": 110.22, \"facesTheCamera\": true}}, \"mouthBagPxInTheBox\": 379, \"camera\": {\"placeM\": [0, 1.25, 0.898], \"aimM\": [0.827, 1.26, 0], \"fovDeg\": 26.3}, \"px\": [1280, 720], \"head\": {\"file\": \"/dev/shm/t/w7.rough.glb\", \"sha256\": \"0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd\", \"bytes\": 3550244, \"timesAsked\": 1}, \"body\": {\"file\": \"/tmp/w/j3/public/assets/men/donnie-body.rough.glb\", \"sha256\": \"7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c\", \"is\": \"the men's own file as the page asks for it\"}, \"checkout\": {\"commit\": \"3d532969e4cbbdee711ac2e2ff9962a75e84be64\", \"parents\": [\"ea76e03e5e66dcc887ca2289add74dfab0f0b201\", \"40bf684358c50e547e4bf19fd5359747498001ff\"], \"filesThatDifferFromTheCommit\": 0}, \"bagBeforeTheSkin\": {\"bagRows\": [8721, 9163], \"skinRows\": [0, 7519], \"px\": 0, \"blackPx\": 0, \"beforeTheSkinMm\": null, \"byBagRow\": {}, \"skinRowsBehind\": []}}"
+    }
+   ]
+  },
+  {
+   "report": "pale_rim.gl.json",
+   "leaves": 143,
+   "leavesThatDiffer": 4,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [
+    {
+     "path": "drawers/gl/file/grey/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "drawers/gl/file/lit/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "drawers/gl/his/grey/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "drawers/gl/his/lit/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout/commit",
+     "old": "26ad0785e4d086cc0533f8b6ac974e5fe1e1a65e",
+     "new": "72d509ca9d0ab51051e05ce9f9702491ba1fb742"
+    }
+   ]
+  },
+  {
+   "report": "wedge.gl.json",
+   "leaves": 116,
+   "leavesThatDiffer": 2,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [
+    {
+     "path": "drawers/gl/head/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "drawers/gl/his/pagesCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout/commit",
+     "old": "26ad0785e4d086cc0533f8b6ac974e5fe1e1a65e",
+     "new": "72d509ca9d0ab51051e05ce9f9702491ba1fb742"
+    }
+   ]
+  },
+  {
+   "report": "held.rough.26.gl.lid_edge.json",
+   "leaves": 136,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "held.rough.26.gl.lid_edge_lamp_left_out.json",
+   "leaves": 140,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "held.film.26.gl.lid_edge.json",
+   "leaves": 149,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "held.film.26.gl.lid_edge_lamp_left_out.json",
+   "leaves": 147,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "pagerows.gl.json",
+   "leaves": 659,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 6,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "tiers/film/blink/checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "tiers/film/cards/checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "tiers/film/held/checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    },
+    {
+     "path": "tiers/rough/blink/checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "pagerows.rough.gl.txt",
+   "lines": [
+    1,
+    1
+   ],
+   "linesThatDiffer": 0,
+   "first": []
+  },
+  {
+   "report": "pagerows.film.gl.txt",
+   "lines": [
+    1,
+    1
+   ],
+   "linesThatDiffer": 0,
+   "first": []
+  }
+ ]
+}

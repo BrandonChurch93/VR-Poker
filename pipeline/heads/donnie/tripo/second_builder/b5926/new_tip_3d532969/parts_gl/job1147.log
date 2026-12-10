@@ -1,0 +1,21 @@
+job 1147 start 2:27:24 PM free 2789 MB; j3 3d532969e, 0 files differing
+parts done 2:34:40 PM; j3 0 files differing; main-tracked 0 files differing
+   corner.rough.json leaves 55 ; that differ 0 ; words of the draw that differ 3
+   corner.txt lines 1 1 ; that differ 1
+      line 1 : {"tool": "pipeline/heads/donnie/tripo/corner_black.py", "pose": "you+w -> {"tool": "pipeline/heads/donnie/tripo/corner_black.py", "pose": "you+w
+   pale_rim.gl.json leaves 143 ; that differ 4 ; words of the draw that differ 1
+       drawers/gl/file/grey/pagesCommit : bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 -> 3d532969e4cbbdee711ac2e2ff9962a75e84be64
+       drawers/gl/file/lit/pagesCommit : bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 -> 3d532969e4cbbdee711ac2e2ff9962a75e84be64
+       drawers/gl/his/grey/pagesCommit : bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 -> 3d532969e4cbbdee711ac2e2ff9962a75e84be64
+       drawers/gl/his/lit/pagesCommit : bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 -> 3d532969e4cbbdee711ac2e2ff9962a75e84be64
+   wedge.gl.json leaves 116 ; that differ 2 ; words of the draw that differ 1
+       drawers/gl/head/pagesCommit : bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 -> 3d532969e4cbbdee711ac2e2ff9962a75e84be64
+       drawers/gl/his/pagesCommit : bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 -> 3d532969e4cbbdee711ac2e2ff9962a75e84be64
+   held.rough.26.gl.lid_edge.json leaves 136 ; that differ 0 ; words of the draw that differ 1
+   held.rough.26.gl.lid_edge_lamp_left_out.json leaves 140 ; that differ 0 ; words of the draw that differ 1
+   held.film.26.gl.lid_edge.json leaves 149 ; that differ 0 ; words of the draw that differ 1
+   held.film.26.gl.lid_edge_lamp_left_out.json leaves 147 ; that differ 0 ; words of the draw that differ 1
+   pagerows.gl.json leaves 659 ; that differ 0 ; words of the draw that differ 6
+   pagerows.rough.gl.txt lines 1 1 ; that differ 0
+   pagerows.film.gl.txt lines 1 1 ; that differ 0
+done 2:34:40 PM
