@@ -1,0 +1,44 @@
+THE OTHER 11 FIRST TICKS OF THE KEEP'S EQUAL ROWS: WHAT OF THE WORLD ALONE BRINGS THE FRESH NUMBER
+Written 9:09 AM MT, Dec 10, by the men's glass holds' builder, on B5908 (3).
+
+WHAT THIS IS. A count each on the build fa4ce337721544f8a532bbea38eb49cc4b8ff6fe plus one probe file
+(probes/zz.keepmoved11.test.ts.txt), not a proof. One process, six nights in the rows' order 3, 2, 1987, 1, 4, 5,
+each to its later first tick; tsc exit 0; 1 passed of 1; 358 s; free 2,099 MB before and after, 2,045 in the run;
+load before 0.95 0.44 0.41. All 11 first ticks came again (the probe's own count of cases is 11). MEASURED.
+
+HOW EACH IS READ. On the first tick the drawing is taken with the keep and without. Each step of the walk whose
+kept and fresh askings differ is laid out (the first 8 of a tick); in it the first asking that differs is asked
+again as kept, then with one thing of the fresh asking put in alone (the seat, the body's numbers, the line's
+files, the world), then with one field of the world alone, then one field of the talk alone, then each man's slice.
+
+READ, ALL 11 (MEASURED): in every step laid out, 68 of 68, the first asking that differs is the first; its seat is
+the same to the bit, the body's numbers the same, the line's files the same; asked again as kept it gives the kept
+numbers; of the things put in alone ONLY THE WORLD brings the fresh head's yaw; of the world's fields that differ
+(tick, game, men, room, talk, sound, ui) ONLY THE TALK brings it; of the talk ONLY talk.speaking brings it; no man's
+slice brings it. No other thing by name on any of the 11. On all 11 the drawn shoulders' yaw and the drawn head's
+yaw are the same to the bit, kept and fresh; what differs is among the numbers handed to the pace.
+
+EACH TICK (seed, man, first tick: steps differing / laid out; speaking when kept -> speaking on the tick drawn;
+ticks from the line's end to the tick drawn; most the step's turn differs; most and least the head's yaw of the
+first asking differs, in degrees as printed)
+  seed 3 Donnie 11828: 5 / 5; Sal A7.06 11764-11827 -> Donnie A10.20 11827-11991; 1; turn 0.082955; head's yaw 3.624303 and 0.083609
+  seed 2 Vince 8536: 9 / 8; Sal A10.01 8412-8533 -> Donnie B3.01 8533-8626; 3; turn 0.053969; head's yaw 3.350647 and 0.000000
+  seed 2 Donnie 23588: 19 / 8; Sal A1.10 23446-23586 -> no one; 2; turn 0.000000; head's yaw 3.905701 and 0.172088
+  seed 1987 Donnie 23244: 3 / 3; Vince A5.09 23191-23243 -> no one; 1; turn 0.009171; head's yaw 1.446569 and 0.006173
+  seed 1987 Vince 62560: 10 / 8; Sal A13.08a 62440-62556 -> no one; 4; turn 0.032516; head's yaw 2.037778 and 0.000000
+  seed 1 Donnie 16388: 9 / 8; Sal A7.10 16310-16387 -> Vince A10.38 16387-16480; 1; turn 0.098185; head's yaw 3.697619 and 0.003836
+  seed 1 Vince 21708: 5 / 5; Sal A6.16 21553-21707 -> no one; 1; turn 0.091216; head's yaw 5.446557 and 1.929528
+  seed 4 Vince 16488: 4 / 4; Sal A5.01 16396-16485 -> no one; 3; turn 0.126986; head's yaw 2.935103 and 0.000001
+  seed 4 Donnie 24020: 12 / 8; Sal E4.04 23855-24019 -> no one; 1; turn 0.000000; head's yaw 3.922890 and 0.004606
+  seed 5 Donnie 20312: 3 / 3; Vince A5.09 20256-20308 -> no one; 4; turn 0.008715; head's yaw 1.513105 and 0.006173
+  seed 5 Vince 63316: 8 / 8; Sal A7.10 63235-63312 -> no one; 4; turn 0.156013; head's yaw 3.576244 and 0.058323
+
+SUMS (MEASURED): 87 steps differ over the 11 ticks, 68 laid out and read as above, 19 NOT READ by name (the steps
+past the eighth of a tick). On every one of the 11 the line that was speaking when the steps were kept ended 1 to 4
+ticks before the tick drawn: the first tick of each night's difference is the first drawn tick after a line's end
+(with the first one of 3087ba8f, tick 15,700 after Sal's line's end 15,698, that is 12 of 12). Where 0.000000 is
+printed (11 steps laid out) the two head's yaws differ in their last printed digit only; MEASURED.
+
+NOT READ: the 19 steps not laid out; any tick after a night's first; whether a difference handed to the pace
+ever reaches a DRAWN number on these 11 (on each the drawn shoulders' and head's yaw are the same to the bit).
+No cause is named past this: what is MEASURED is which field, put in alone, brings the fresh number.
