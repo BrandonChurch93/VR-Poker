@@ -1,0 +1,22 @@
+NULL ROW: cuts outside 76 mm 4509 of 4620; apart by more than 0.001 mm on 0; the most apart 0.0000 mm
+the other 111 cuts: apart by more than 0.001 mm on 8
+   ('"shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 3', 5.98, (2, 'hold L'))
+   ('"shuffle" variant 1, the idle 2 steps, sip variant 0 cut on its step 4', 6.84, (3, 'hold L'))
+   ('"shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 4', 3.5, (2, 'hold L'))
+   ('"shuffle" variant 1, the idle 3 steps, sip variant 1 cut on its step 4', 9.76, (2, 'hold L'))
+   ('"shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4', 28.68, (1, 'hold L'))
+   ('"shuffle" variant 1, the idle 4 steps, sip variant 2 cut on its step 3', 5.98, (2, 'hold L'))
+   ('"shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3', 33.18, (1, 'hold L'))
+   ('"shuffle" variant 1, the idle 2 steps, sip variant 2 cut on its step 4', 6.58, (3, 'hold L'))
+
+THE 8 CUTS THE HOLD CHANGES: the largest step of each part over the drawn steps, 3216b9ca -> ff16c96a (mm)
+   "shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 3 | hand_R 43.2 -> 43.2, hand_L 37.2 -> 37.2, hold R 46.0 -> 46.0, hold L 38.6 -> 38.6
+   "shuffle" variant 1, the idle 2 steps, sip variant 0 cut on its step 4 | hand_R 41.1 -> 41.1, hand_L 41.3 -> 41.3, hold R 43.7 -> 43.7, hold L 41.6 -> 41.6
+   "shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 4 | hand_R 40.8 -> 40.8, hand_L 38.4 -> 38.4, hold R 43.6 -> 43.6, hold L 44.4 -> 44.4
+   "shuffle" variant 1, the idle 3 steps, sip variant 1 cut on its step 4 | hand_R 44.0 -> 44.0, hand_L 36.1 -> 36.1, hold R 45.9 -> 45.9, hold L 40.7 -> 43.0
+   "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4 | hand_R 40.5 -> 40.5, hand_L 59.3 -> 37.5, hold R 42.5 -> 42.5, hold L 73.9 -> 46.5
+   "shuffle" variant 1, the idle 4 steps, sip variant 2 cut on its step 3 | hand_R 43.3 -> 43.3, hand_L 40.2 -> 40.2, hold R 46.1 -> 46.1, hold L 39.7 -> 39.7
+   "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3 | hand_R 37.4 -> 37.4, hand_L 64.9 -> 40.0, hold R 40.0 -> 40.0, hold L 78.5 -> 50.5
+   "shuffle" variant 1, the idle 2 steps, sip variant 2 cut on its step 4 | hand_R 41.2 -> 41.2, hand_L 41.0 -> 41.0, hold R 43.8 -> 43.8, hold L 41.7 -> 41.1
+largest step of any part on the build over these 8 cuts: 50.5 mm (bar 60)
+largest step of any part over all 4,620 cuts on the build (steps not over the bar): 63.7 mm ('"lean back" variant 2, the idle 1 steps, sip variant 1 cut on its step 1', 4, 'hold R')

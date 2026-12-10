@@ -1,0 +1,8 @@
+START build3 ff16c96a485b0334fda4c5d30cebbd7f64983f07 man.ts e38ba7745710 1:53:57 AM
+idle-sipcut EXIT 0 77 s 6 rows 6 passed 0 failed 0 skipped 0 todo
+idle-start EXIT 0 198 s 7 rows 7 passed 0 failed 0 skipped 0 todo
+walkhome-cutters EXIT 0 176 s 34 rows 34 passed 0 failed 0 skipped 0 todo
+plainchange EXIT 0 4 s 4 rows 4 passed 0 failed 0 skipped 0 todo
+handsteps EXIT 0 74 s 10 rows 10 passed 0 failed 0 skipped 0 todo
+DONE 0 2:02:46 AM
+MEASURED an idle cutting a sip begun out of an idle under 9 steps old: 0 of 4620 cuts with a step over 60 mm that is more than 60 mm over the plain cut's own (0 steps, 0 of them on the tick of the cut; hand_R in 0, hand_L in 0, hold R in 0, hold L in 0); the largest: none
