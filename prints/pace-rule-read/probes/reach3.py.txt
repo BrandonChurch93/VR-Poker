@@ -1,0 +1,66 @@
+# B5691 (3): the pot's reach by sums, no build. Data: /tmp/scratch/p23/base.arm.<seed>.jsonl (the probe's drawn joints on 16fbd8cb, rough, seeds 1987 and 2).
+import json, math, collections
+POT = (0.0, 740.0, 0.0); DISC = 124.6
+SEAT = {'Vince': (-859.1, 0.0, -1.8), 'Donnie': (855.5, 0.0, -1.8)}
+HOLD = {'Vince': 73.5, 'Donnie': 69.6}; ARM = 500.0
+PH = {'Vince': 800.0, 'Donnie': 780.0}
+POSE = {'Vince': {'pull-in-the-pot.1': (9, 10)}, 'Donnie': None}  # Donnie: every clip, steps 8 and 9
+rows = collections.defaultdict(list)
+for seed in (1987, 2):
+    for l in open('/tmp/scratch/p23/base.arm.%d.jsonl' % seed):
+        r = json.loads(l); rows[r['who']].append(r)
+def mid(r): return [(a + b) / 2 for a, b in zip(r['L']['shoulder'], r['R']['shoulder'])]
+def d(a, b): return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))
+for who in ('Vince', 'Donnie'):
+    R = rows[who]; sx = SEAT[who][0]; sgn = 1 if sx < 0 else -1   # toward the table along x
+    # the trunk's pivot: on the seat's place, at the height where the shoulders' middle keeps its distance best over every drawn step
+    best = None
+    for hy in range(300, 800, 2):
+        ds = [math.hypot(mid(r)[0] - sx, mid(r)[1] - hy) for r in R]
+        sp = max(ds) - min(ds)
+        if best is None or sp < best[0]: best = (sp, hy, sum(ds) / len(ds))
+    sp, hy, rad = best
+    leans = [math.degrees(math.atan2(sgn * (mid(r)[0] - sx), mid(r)[1] - hy)) for r in R]
+    def is_pose(r):
+        clip, step = r['now'].rsplit('@', 1); step = int(step); clip = clip.split('action.')[-1]
+        return (step in (9, 10) and clip == 'pull-in-the-pot.1') if who == 'Vince' else step in (8, 9)
+    P = [r for r in R if is_pose(r)]
+    print(f"{who}: {len(R)} drawn steps of pull in the pot, {len(P)} with the pose held. The trunk's pivot taken on the seat's place at the height where the shoulders' middle keeps its distance best: {hy} mm (distance {rad:.1f} mm, kept within {sp:.1f} mm over the steps); the lean so read over all steps {min(leans):.1f} to {max(leans):.1f} degrees from upright toward the table")
+    out = collections.defaultdict(list)
+    for r in P:
+        m = mid(r); sh = r['R']['upper']; hold = r['R']['hold']; chest = r['chest']   # sh: the arm's joint (upper arm's start), as in potplace.py
+        lean0 = math.atan2(sgn * (m[0] - sx), m[1] - hy)
+        T = (POT[0], PH[who], POT[2])          # the point over the pot's place at the pose's height (as in pot.place.print.txt)
+        reach = ARM + HOLD[who]
+        # (b) the arm stretched from the drawn shoulder toward T
+        left = d(sh, T) - reach
+        leftw = d(sh, T) - ARM
+        flat_now = math.hypot(hold[0], hold[2])
+        out['b_left'].append(left); out['b_leftw'].append(leftw); out['flat_now'].append(flat_now)
+        # (a) turn the trunk about the pivot (axis along z through (sx, hy)) until the right shoulder is `reach` from T
+        def turned(p, a):
+            dx, dy = p[0] - sx, p[1] - hy; c, s = math.cos(a), math.sin(a)
+            return (sx + dx * c + sgn * dy * s, hy - sgn * dx * s + dy * c, p[2])
+        lo, hi = 0.0, math.radians(89)
+        best = min(((d(turned(sh, math.radians(q / 2)), T) - reach, q / 2) for q in range(0, 179)))
+        out['a_best'].append(best[0]); out['a_bestat'].append(best[1] + math.degrees(lean0))
+        if d(turned(sh, hi), T) > reach and best[0] > 0: out['a_none'].append(1); continue
+        hi = math.radians(best[1])
+        for _ in range(60):
+            mm = (lo + hi) / 2
+            if d(turned(sh, mm), T) > reach: lo = mm
+            else: hi = mm
+        a = hi; m2 = turned(m, a); c2 = turned(chest, a)
+        out['a_more'].append(math.degrees(a)); out['a_lean'].append(math.degrees(lean0 + a)); out['lean0'].append(math.degrees(lean0))
+        out['a_fwd'].append(sgn * (m2[0] - sx)); out['a_y'].append(m2[1]); out['a_dfwd'].append(sgn * (m2[0] - m[0])); out['a_dy'].append(m2[1] - m[1])
+        out['a_chestfwd'].append(sgn * (c2[0] - sx)); out['a_chesty'].append(c2[1]); out['chestfwd0'].append(sgn * (chest[0] - sx)); out['chesty0'].append(chest[1])
+        out['mfwd0'].append(sgn * (m[0] - sx)); out['my0'].append(m[1])
+        # (c) the pot's place moved toward him along the line from it to the drawn hold, until the hold stands over it / over the disc's edge
+        out['c_all'].append(flat_now); out['c_edge'].append(flat_now - DISC)
+    rg = lambda k: f"{min(out[k]):.1f} to {max(out[k]):.1f}"
+    print(f"  as drawn on the pose's steps: the lean {rg('lean0')} degrees; the shoulders' middle {rg('mfwd0')} mm toward the table from the seat's place, {rg('my0')} mm high; the chest {rg('chestfwd0')} mm toward the table, {rg('chesty0')} mm high; the right hold {rg('flat_now')} mm flat from the pot's place")
+    print(f"  (a) steps of the pose on which no lean about that pivot lays the hold there: {len(out['a_none'])} of {len(P)}; the nearest the straight arm's hold comes to the point over the pot's place at any lean: {rg('a_best')} mm (under 0: it passes it), at {rg('a_bestat')} degrees from upright")
+    if not out['a_more']: continue_ = True
+    print(f"  (a) THE LEAN that lays the right hold over the pot's place, the arm straight (500.0 + {HOLD[who]} mm): {rg('a_more')} degrees more than the pose's, {rg('a_lean')} degrees from upright in all; it puts the shoulders' middle {rg('a_fwd')} mm toward the table from the seat's place and {rg('a_y')} mm high ({rg('a_dfwd')} mm further toward the table and {rg('a_dy')} mm in height from where the pose has it); the chest {rg('a_chestfwd')} mm toward the table, {rg('a_chesty')} mm high")
+    print(f"  (b) THE ARM'S REACH with the trunk where the pose has it: the hold stops {rg('b_left')} mm from the point over the pot's place (the wrist {rg('b_leftw')} mm); less the pale disc's radius {DISC}: {min(out['b_left'])-DISC:.1f} to {max(out['b_left'])-DISC:.1f} mm outside its edge")
+    print(f"  (c) THE POT'S PLACE moved toward him until the drawn hold stands over it: {rg('c_all')} mm; until the hold stands over the pale disc's edge: {rg('c_edge')} mm")

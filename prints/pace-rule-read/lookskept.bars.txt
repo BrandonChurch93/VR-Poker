@@ -69,3 +69,33 @@ E. WHOSE LINES (STATED): src/core/world.ts and src/scenes/sal/puppet/system.ts a
 F. UNKNOWN, by name: the film tier; any seed but 1987 and 2; the 1,276 paced steps the python does not give again; whether a real field gives what the sums give (the
    sums take each old step as it was drawn, a field hands the faces the old look and asks again); how much each take's text grows; the cost; what the men's builder's
    lists read on a tree that carries it.
+
+G. BEFORE THE TRIAL (the lead's B5691 (1); added 11:29 PM MT, Dec 9, 2026, before any line of the trial is written and before its run; nothing above is reworded).
+ G1 NO FORECAST: C4 (the 185 starts) and C5 (the 1.00 degree against the base) are read with no forecast: the sums read the nights only. Whatever the trial draws
+    there is said as drawn, beside no number of mine.
+ G2 THE LIST IS KEPT BY TICKS (B1's leaning, taken as the trial's): a look that was on is kept for as long as the look after it began less than 86 puppet steps
+    ago (twice the 43 steps beforesLong keeps); the look just replaced is always kept. The field: looksLong on the man's slice, newest first, each entry the look's
+    since, whom it is at, its point and its three from-points of the faces' read (the head's, the eyes', the shoulders').
+ G3 THE ROW OF EACH BAR. A new row is first pushed and seen red on 68c9eb25 (scratch, named to no one); a standing row is named.
+    B1, C2, C3: NEW ROWS, tests/men.lookskept.test.ts, five rows (seed 1987 in three parts by ticks, seed 2 in two), each carrying the three bars on its part.
+        C2 as the row reads it: every look's start over the widening is one of the base's 45, pinned in the row by man, seed and tick; counted as the prints'
+        reader counts (over by more than 0.001 degree). C3 as the row reads it: the 11 are there and each moved 1.50 or under, within 0.000001 degree.
+        B1 as the row reads it: on every paced step whose look began on or after the action's first tick, the slice holds a look that was on at the tick before
+        the action's first; the count of steps that find none is 0. That tick is the earliest any read of the trial asks, so a step held there is held on the walk.
+    C1: STANDING, the three rows of tests/men.pacestep under "the nights' own plays" (P1, P2, P3), red on 68c9eb25.
+    C4: STANDING, tests/men.pacestep, the 185 starts' rows (the read is made; the pinned step; THE BAR), as they stand on 68c9eb25.
+    C5: NO ROW. It sets one commit's drawing against another's, so one tree cannot see it red; it is read as it was on the full walk, by the arrays of the
+        scratch probe laid beside tests/men.pacestep and the reader probes/w4.py: a count on the commit plus one probe file, not a proof.
+    C6 (K5, 8.0 mm), C7, C9: NOT READ by the trial's run; said so in the mail, not as MET.
+    C8: read on the trial's commit itself (headsum.ts in the same commit as the two man.ts).
+    C10: tsc on the trial's commit; the whole-night files and the men's group are not run on a trial that is never offered.
+    A1 to A8: the terms of the OFFERED build. The trial reads of them only what its one run reads: A5 by the count of entries and of those not finite printed
+        by the row file's own pass; A2 and A3 by the trial's diff. A4, A6, A7, A8 are NOT READ by the trial and are said so.
+ G4 WHAT THE TRIAL LAYS, in words (the lines themselves in the trial's commit): (i) the field's type in src/core/world.ts; (ii) one exported writer in
+    src/scenes/sal/puppet/system.ts, called where a look is written and where the night's first look is laid, and one line among the mends; (iii) in the two
+    man.ts and in src/scenes/men/headsum.ts: a step read back whose tick is before the look's change is read under the look that was on then, where the walk
+    stops today; and the turn "before" of an action whose look began on or after its first tick is read on the tick before the action's first under the look
+    that was on then, with the action before paced as it was under that look. Where the list holds no such look, the read is today's. The reach's own read of
+    the way's start and the join after a walked way keep today's ticks: the trial does not touch them.
+ G5 ONE RUN of the two nights: the five rows' own pass, which draws both nights whole once; with LOOKSKEPT_DIR set the same pass writes the drawn whole steps for
+    the prints' readers. Then tests/men.pacestep and the arrays for C5. No pin and no timeout moved; no bar reworded after the read.

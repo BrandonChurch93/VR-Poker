@@ -1,0 +1,38 @@
+THE POT'S REACH, THREE WAYS, BY SUMS (the lead's B5691 (3)). Men's glass and holds builder, 11:26 PM MT, Dec 9, 2026. Headset: UNKNOWN by name.
+A print by sums; no build, nothing named, no bar moved (W5-POT stays as written and NOT MET by number). The sums stand on the drawn joints of the probe file
+tests/zz.walkhands.test.ts laid on 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950 (rough, seeds 1987 and 2; /tmp/scratch/p23/base.arm.<seed>.jsonl): counts on the
+commit plus one probe file, not proofs. The reader as run: probes/reach3.py.txt beside this. Every number below is a SUM on those counts, not a drawing.
+STATED (config/showcase.json of that commit, lines 623, 624): the table 1.2 m across (its edge 600 mm from the middle), its top 740 mm high. The seats: Vince
+[-859.1, 0, -1.8], Donnie [855.5, 0, -1.8] mm, each 259 / 256 mm outside that edge. The pot's place [0, 740, 0], its pale disc 124.6 mm in radius (pot.place.print.txt).
+HOW THE LEAN IS SUMMED, and its check: the trunk is turned as one piece (chest, shoulders and the arm's joint with it) about a line through the seat's place, across
+him, at the height where the shoulders' middle keeps its distance best over every drawn step of the action. MEASURED: Vince 622 mm (the distance 375.2 mm, kept
+within 6.5 mm over 104 steps), Donnie 676 mm (363.7 mm, kept within 11.1 mm over 302 steps). The arm is laid straight (500.0 mm and the hold 73.5 / 69.6 mm past the
+wrist), aimed at the point over the pot's place at the pose's height (800 / 780 mm). "The pose's steps": as in pot.place.print.txt (Vince 8 steps, Donnie 26).
+
+AS DRAWN on the pose's steps: the trunk leans 8.6 to 9.4 (Vince) and 8.5 to 9.5 (Donnie) degrees from upright toward the table; the right hold stands 321.3 to
+348.3 (Vince) and 357.8 to 378.1 (Donnie) mm flat from the pot's place.
+
+(a) THE TRUNK'S LEAN that lays the right hold over the pot's place.
+    Vince: 54.2 to 58.2 degrees more than the pose's, 63.6 to 67.6 degrees from upright in all. It puts the shoulders' middle (the neck's foot) 337.1 to 346.0 mm
+    toward the table from the seat's place and 764.6 to 789.3 mm high: 275.8 to 286.2 mm further in and 204.1 to 226.3 mm lower than the pose has it; that is 78 to 87
+    mm past the table's edge and 25 to 49 mm above its top. The chest: 216.1 to 222.8 mm in, 714.0 to 730.4 mm high: 36 to 43 mm short of the edge, 10 to 26 mm UNDER the top's height.
+    Donnie: 52.8 to 62.4 degrees more, 62.2 to 71.1 from upright in all. The shoulders' middle 320.5 to 339.2 mm in and 792.1 to 845.2 mm high: 261.7 to 285.1 mm
+    further in, 188.4 to 238.2 mm lower; 65 to 84 mm past the edge, 52 to 105 mm above the top. The chest 221.7 to 234.7 mm in, 759.0 to 796.8 mm high: 21 to 34 mm
+    short of the edge, 19 to 57 mm above the top's height.
+    His head rides on the neck's foot: this read has no drawn place of the head, so the head's own place is UNKNOWN; it is carried further in than the neck's foot,
+    and the neck's foot itself stands 25 to 105 mm above the table's top.
+(b) THE CHIPS LET GO AT THE ARM'S REACH, the trunk where the pose has it (my reading of the words: the hand goes as far as the straight arm goes and the pieces
+    cross the rest alone). The hold stops 288.3 to 305.2 mm (Vince) and 246.2 to 270.6 mm (Donnie) from the point over the pot's place (the wrist 361.8 to 378.7 and
+    315.8 to 340.2): 163.7 to 180.6 and 121.6 to 146.0 mm outside the pale disc's edge. These are the numbers of pot.place.print.txt, line 4, over every step of the pose.
+(c) THE POT'S PLACE MOVED toward him until the drawn hold stands over it: 321.3 to 348.3 mm (Vince), 357.8 to 378.1 mm (Donnie); until the hold stands over the
+    pale disc's edge: 196.7 to 223.7 and 233.2 to 253.5 mm. The two men sit across the table from each other (x -859.1 and +855.5), so a place moved toward one is
+    that much further from the other: one place cannot serve both, and Sal and the player were not read.
+
+RANKED BY WHAT THE PLAYER SEES (my reading of these sums, not a measure; nothing was drawn):
+ 1 (b) changes least of what he sees and leaves one thing to see: for some 250 to 300 mm the pieces move with no hand on them, as they do today (pot.place.print.txt,
+   line 3: on the pose's steps the pieces are already on their way to him). The men keep their seats and the pot its middle.
+ 2 (c) is seen all night, not only on a pull: the pot would lie a third of a metre off the middle of the felt, toward one man and away from the other, and every bet
+   pushed to it would go to that place.
+ 3 (a) is seen most: either man bent 62 to 71 degrees with his shoulders 25 to 105 mm above the table's top and past its edge; Vince's chest by the sum stands under
+   the top's height 36 to 43 mm from the edge. Whether the rail stands in the chest's way was not read (the rail's own size is UNKNOWN to this read).
+UNKNOWN, by name: the head's place under (a); the rail; Sal and the player; the film tier; a lean and a reach taken together in part (not asked, not summed).
