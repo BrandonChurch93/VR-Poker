@@ -2100,3 +2100,50 @@ cannot carry the film's triangles there; and where b3 did carry them, the triang
 14 and 6 cells (0 before). b3 as worded is ended red; nothing is mended. A next trial there would need points added or moved in
 x and y; that is a new trial with bars of its own, and is not worded here without the lead's word.
 Room under the bars, MEASURED before: 956 points (29,044 of 30,000), 90,224 B (9,909,776 of 10,000,000) by my sum.
+
+### b4: words and bars for a second brow trial, before any build (3:06 AM MT, Dec 10; B5770 (3))
+
+MEASURED (job 1031; `brow_move_arithmetic_on_the_points.py`, d1912ec2d; proof
+`brow_move_arithmetic_on_the_points_standing_film.json`, 0 files differing; arithmetic in memory on the standing raw film
+ecafd11e, no head file written). Triangles turned over, in the order rest, browDownLeft, browDownRight, browInnerUp,
+browOuterUpLeft, browOuterUpRight at 1, the laugh's peak; then cells of 0.5 mm in each brow's box, his left and his right:
+
+| rule | points moved (outside the boxes) | turned over | his before ours over 3 mm | ours before his over 3 mm |
+|---|---|---|---|---|
+| standing | 0 | none | 533, 190 | 0, 0 |
+| A, b3 as built | 57 (0) | 2, 5, 2, 4, 2, 5, 5 | 133, 61 | 14, 6 |
+| E, b3's moves halved | 57 (0) | 0, 4, 0, 2, 0, 0, 0 | 233, 77 | 0, 0 |
+| F, spread to every neighbour, a turned triangle's moves set to their mean | 194 (19) | 0 in all seven | 92, 19 | 17, 4 |
+| G, spread in the boxes alone, a turned triangle's moves set to their least | 150 (0) | 0 in all seven | 357, 51 | 9, 0 |
+| H, G at three quarters | 152 (0) | 0 in all seven | 357, 70 | 0, 0 |
+| J, G at one half | 161 (0) | 0 in all seven | 380, 80 | 0, 0 |
+
+STATED: a smaller move alone (E) still turns triangles at two brow shapes. The move spread over the neighbours, with each
+triangle that would turn held to the least move of its three corners, turns none in any of the seven states (G, H, J). Of
+those, H and J put our surface before his by over 3 mm in 0 cells, as the standing film; H leaves fewer cells of his before
+ours. No rule of a move along z with no point added reaches b3's bar of 0 cells over 3 mm (the film has 0 seen points under
+the outer end of each brow), so the row of the brows stays NOT MET by name whatever b4 reads.
+
+**b4 as worded: rule H, on film alone.** The film's brow points go forward along z by three quarters of their gap to his
+front; each neighbour inside a brow's box by the lesser of the mean move of the moved points it shares a triangle with and
+three quarters of its own gap; then, while a triangle is turned over or newly stands against its points' normals in any of
+the seven states, the moves of its three corners are set to the least of the three; points that share a place take the least
+move among them. Nothing else of the file is changed. Rough untouched. Named to no one.
+
+Bars, written before the build, none to be moved:
+
+1. Triangles turned over: 0 at rest, 0 at each of the five brow shapes at 1, 0 at the laugh's peak. With it: triangles of
+   area 0: 0; places split: 0; triangles against the mean of their points' normals not more than before in each state.
+2. Cells where our surface stands before his by over 3 mm: 0 and 0 (standing 0 and 0).
+3. Cells where his surface stands before ours by over 3 mm: his left not more than 357 (standing 533), his right not more
+   than 70 (standing 190). (b3's bar of 0 is not carried: the arithmetic says it cannot be met.)
+4. Points moved outside the brows' boxes 0; greatest move not over 3.25 mm; no point of another draw moved; 29,044 points,
+   7 draws, 9,909,776 B; normals, UV, paint, indices and shapes byte for byte as the standing film.
+5. The parts other than the brows read by part, both ways, as the standing film.
+6. From the seat (26.3 and 13.3): px where his file stands nearer by over 3 mm fewer than standing in each brow; px where
+   ours stands nearer by over 3 mm not more than standing. Px over 8 at rest, gl and ss, before and after, said inside and
+   outside the brows' box; outside the box with no light casting a shadow: 0 (B3311: what no reader sees is not a step).
+7. No cell goes to the clerk if any bar above is red. The long suite is not run on scratch without the lead's word.
+
+STATED: by the arithmetic bars 1 to 4 can be met (rule H's row above); bars 5 and 6 are UNKNOWN before a build. So ONE
+scratch build follows, `/dev/shm/t/b4.film.glb`, by a new tool file committed before it runs.
