@@ -922,3 +922,8 @@ State at 12:29 PM MT, Dec 9:
   weight each look-out shape takes in play on two nights (seeds 1987 and 2), by look_out_weights_in_play.probe.ts (tsx, in /tmp/w/j2),
   then px with and without the triangles from the seat's own eye at the game's size (config: seatFovDegrees 70, preview 1280 by 720).
   Two: one page of the rows NOT MET by name, three largest misses first. Mail due 6:10 AM. Next queue number 1076.
+- 5:52 AM MT, Dec 10: the line above was written at a clock read of 5:49 AM, not 5:54 (my fault; said here, not rewritten). The probe
+  ran (job 1076, /tmp/w/j2 at 3ee7ed375, 0 files differing): both look-out shapes reach the cap 0.9 on both nights (seeds 1987, 2).
+  Next: job 1077, scratch stills at those two looks from the seat's eye at fov 70, 1280 by 720, with a new still tool
+  (ring_still_with_the_looks_from_point_and_age.mjs: ring_still.mjs with --from and --into). Scratch copy rough.less673.glb 5bba4ce9
+  (every triangle of area 0 at rest drawing nothing), /dev/shm/sh/a0, not in git. Next queue number 1078.
