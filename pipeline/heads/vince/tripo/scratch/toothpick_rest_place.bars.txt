@@ -25,3 +25,14 @@ T9  the gate (gate5.sh, alone): tsc exit 0; no test red with the make that is gr
 T10 nothing is placed in public/assets/men/ or in tripo/built/, nothing named, before the gate's rows, a blind sheet with a null row and the lead's word.
 
 NOT A BAR HERE, said so: any look. The move lifts the stick 5.96 mm in y at every face against where the faces' pose laid it; a look is read by readers alone.
+
+ADDED 5:48:12 PM MT by the lead's B5526 (1) (arrived 5:45 PM). Said as it is: the tool (3131f09d) and its print (26764dff, +0 B, nothing written) were
+committed at 5:37 PM, before B5526 arrived; no make exists yet and no number of the rows below has been read in the page's rest.
+T11 the rest cells of rows (i) and (v) are read on the make in TWO states, each named, the bar the test's own on each:
+    (a) THE PRESETS' REST: presets.json's faces.rest (vince_toothpickBite 0.5, mouthPress, mouthFrown), as the test itself reads it;
+    (b) THE PAGE'S REST: every shape at 0 (the first mouth's read of the page's own scene at tick 1,260), read by a copy of the test whose rest face is
+        every shape at 0 and nothing else changed.
+    On each: (i) rest cell: thick within 0.015 of F2's 0.064, outside within 0.06 of F2's 0.415, slope within 5 degrees of F2's 32.0; (v) rest: the upper
+    and the lower lip's showing skin within the stick's radius of its middle line, and past the lips 0 mm or more clear of all skin.
+    Forecast: (a) MET (T1, T5 above); (b) UNKNOWN, not summed. The placed pair is read in (b) beside the make, by the same copy.
+The look: the 5.96 mm lift is read blind before any placing, on a sheet with a null row and a pair with its sides changed (B5526 (1)).
