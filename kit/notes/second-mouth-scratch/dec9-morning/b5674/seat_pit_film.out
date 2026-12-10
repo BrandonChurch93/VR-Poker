@@ -1,0 +1,28 @@
+scale 0.3337
+base right: close box px under Lum 40: 40 (least 7.5); 40 px close are 4.45 px of area at 70 degrees; mapped box x 835.4 to 838.7, y 480.0 to 482.0; whole px x 835 to 838, y 480 to 482: under Lum 40: 7 of 12, least 21.1
+[[ 24  39  49  57  63  77]
+ [ 24  24  23  31  62  86]
+ [ 24  24  21  36  79  99]
+ [ 25  25  46  85  99 109]
+ [ 25  67 146 140 107 112]]
+base left: close box px under Lum 40: 27 (least 15.6); 27 px close are 3.01 px of area at 70 degrees; mapped box x 786.3 to 789.7, y 481.7 to 483.7; whole px x 786 to 789, y 481 to 483: under Lum 40: 6 of 12, least 18.6
+[[ 98  79  54  26  26  41]
+ [119  98  19  25  26  34]
+ [143 152 118  25  27  27]
+ [153 163 166 134  27  27]
+ [161 167 171 168  96  27]]
+cf1 right: close box px under Lum 40: 1 (least 33.5); 1 px close are 0.11 px of area at 70 degrees; mapped box x 835.4 to 838.7, y 480.0 to 482.0; whole px x 835 to 838, y 480 to 482: under Lum 40: 0 of 12, least 49.8
+[[ 56  54  58  57  63  77]
+ [ 57  57  56  50  62  86]
+ [ 57  57  56  60  79  99]
+ [ 57  57  67  85  99 109]
+ [ 57  87 146 140 107 112]]
+cf1 left: close box px under Lum 40: 0 (least 58.8); 0 px close are 0.00 px of area at 70 degrees; mapped box x 786.3 to 789.7, y 481.7 to 483.7; whole px x 786 to 789, y 481 to 483: under Lum 40: 0 of 12, least 58.6
+[[ 98  82  70  59  60  65]
+ [119 102  59  59  60  62]
+ [143 152 124  60  60  58]
+ [153 163 166 139  61  58]
+ [161 167 171 168 110  59]]
+map check: the close still shrunk lies on the 70 still with a mean Lum difference 1.34 at shift 0, 0
+base right at 70 degrees: the box's dark px hang together with 262 px under Lum 40 on x 787 to 837, y 479 to 491
+base left at 70 degrees: the box's dark px hang together with 262 px under Lum 40 on x 787 to 837, y 479 to 491

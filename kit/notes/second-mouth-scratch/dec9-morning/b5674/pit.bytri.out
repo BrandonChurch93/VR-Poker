@@ -1,0 +1,19 @@
+== film 1b847a62, hold close
+pictureRight: corner point 2342 at px 912.1,540.5; box 906,540 to 916,546; px by kind {'hollow': 39, 'skin': 21}; piece triangles {21965: 25, 22330: 6, 22332: 4, 22058: 2, 22331: 1, 22329: 1}
+    triangle 21965: 25 px, Lum 20.3 to 24.3, under 40: 25, under 20: 0
+    triangle 22332: 4 px, Lum 9.1 to 15.9, under 40: 4, under 20: 4
+    triangle 22331: 1 px, Lum 7.5 to 7.5, under 40: 1, under 20: 1
+    triangle 22330: 6 px, Lum 9.1 to 28.8, under 40: 6, under 20: 5
+    triangle 22329: 1 px, Lum 42.3 to 42.3, under 40: 0, under 20: 0
+    triangle 22058: 2 px, Lum 21.3 to 24.3, under 40: 2, under 20: 0
+pictureLeft: corner point 1705 at px 762.1,545.9; box 759,545 to 769,551; px by kind {'skin': 30, 'hollow': 30}; piece triangles {22013: 14, 22270: 8, 22010: 5, 22011: 3}
+    triangle 22270: 8 px, Lum 15.6 to 88.7, under 40: 7, under 20: 1
+    triangle 22010: 5 px, Lum 26.4 to 26.6, under 40: 5, under 20: 0
+    triangle 22011: 3 px, Lum 26.4 to 26.6, under 40: 3, under 20: 0
+    triangle 22013: 14 px, Lum 25.6 to 102.6, under 40: 12, under 20: 0
+== rough 695d329a, hold close
+pictureRight: corner point 2850 at px 909.9,531.1; box 904,530 to 914,536; px by kind {'skin': 60}; piece triangles {}
+pictureLeft: corner point 2808 at px 759.0,547.0; box 756,546 to 766,552; px by kind {'skin': 38, 'hollow': 22}; piece triangles {11761: 19, 11816: 2, 11764: 1}
+    triangle 11761: 19 px, Lum 31.5 to 57.5, under 40: 18, under 20: 0
+    triangle 11816: 2 px, Lum 140.9 to 160.7, under 40: 0, under 20: 0
+    triangle 11764: 1 px, Lum 31.8 to 31.8, under 40: 1, under 20: 0

@@ -1,0 +1,46 @@
+Mail 223, second mouth. B5674 (2): the hold pits by print. Reads alone, no build, no draw. Clock 10:43:43 PM MT, memory 7,172 MB free, disk 3,112 MB free (MEASURED: TZ=America/Boise date; free -m; df -m /tmp).
+
+A. WHERE THE PITS LIE, on the carried fit bcbbbe7cec31 (MEASURED now: python3 -B /tmp/s110/hold_pit_lum2.py <still's record> <head> --still=<still> --map --tris, my reckoning by geometry on the still; stills I hold, no new draw)
+Film 1b847a62, hold, close (still /tmp/s104/base.hold.png, 010e8716):
+- right box x 906 to 915, y 540 to 545: hollow 39 px, skin 21. All in the head's draw, part hollow. Wall triangle 21965: 25 px, Lum 20.3 to 24.3. Loop band 22330, 22332, 22331: 11 px, Lum 7.5 to 28.8; 22329: 1 px at 42.3. Wall 22058: 2 px, Lum 21.3 to 24.3. Under Lum 40: 38.
+- left box x 759 to 768, y 545 to 550: hollow 30 px, skin 30. Wall 22013, 22010, 22011: 22 px, 20 of them Lum 25.6 to 26.6 (2 over 40 on the skin's edge). Loop band 22270: 8 px, 7 of them Lum 15.6 to 25 (1 over 40). Under Lum 40: 27.
+- The same triangles as read on c2ba657f (Dec 9, 2:27 AM). So "UNKNOWN on 1b847a62" of mail 198 is now MEASURED.
+- px darker than the wall's own level (under Lum 20): 10 right, 1 left. They are the loop band (the copies of the lip loop carry the skin's normals).
+Rough 695d329a, hold, close (still /tmp/s107/st/base_rough_hold_seat26.3.png):
+- right box x 904 to 913, y 530 to 535: skin 60 px. No px of the piece.
+- left box x 756 to 765, y 546 to 551: hollow 22 px, skin 38. Wall triangle 11761: 19 px, 18 of them Lum 31.5 to 32 (one at 57.5). Wall 11764: 1 px, Lum 31.8. Band 11816: 2 px, Lum 141 and 161. Under Lum 40: 19 by this read; the page's row counts 18 (its parts' picture gives hollow 18). Triangle 11761 is about 18 by 21 mm (points 6727, 6728, 6742).
+- right box: 8 skin px under Lum 40 (least 1.1); skin, not counted by the row.
+- No px there is darker than the wall's own level.
+From the seat, 70 degrees (MEASURED: python3 -B /tmp/s110/seat_pit_film.py; /tmp/s108/seat_pit.py; boxes mapped by tan 13.15 / tan 35, map check shift 0, 0):
+- film: right 7 of 12 px under Lum 40 (38 close px are 4.2 px of area), left 6 of 12 (3.0 px of area). Both are part of ONE dark piece of 262 px under Lum 40 on x 787 to 837, y 479 to 491: the inside itself.
+- rough: 2 px, part of a dark piece of 306 px (mail 209).
+The inside's own level (MEASURED, the page's prints): film wall Lum 24 to 27 at the hold; rough wall 31 to 32; rough inside's median at the peak 56, 21, 17 = Lum 28; the copy's 56, 18, 17 = Lum 26 (STATED by the page's print).
+
+B. WHAT WAS TRIED, by kind and file (all MEASURED on the page at their time; none carried)
+Film:
+- band with walls, fs1h and fs1hb (film 5aea7f83): wedge, two readers. Reports 147 to 152.
+- graded band h3: wedge px 47 | 46. Colour 1.7, h4: 27 | 38 px by the clause.
+- band to the skin's colour, fs1hc (film 4566eefb, on d4ab7eb66): pits 0 | 0; pale patch by both readers (w2, rq3; sheet s85). Closed.
+- cf1, colour and turned normals (film 81774a6e, on bcbbbe7cec31; tool diff tools branch 1156c386, b5485/): pits 0 | 0; about 410 and 430 px lighter at the hold, pit px Lum 55 and 60. Sheet s104 (aa886491): readers' answers in (STATED by the clerk); your tally is not with me.
+- cfc, colour alone (01c51af6): 11 | 1. cfn, normals alone (da25b58b): 30 | 27, least Lum 24.3 | 26.4.
+- edgeBack.film: closed to trials (B5458). B4972: to Brandon at the review.
+Rough:
+- cr1 (f566ec1c): built, not drawn. cr2 (e92ec9e1, bars 9bec514d): pit 0 | 0, least Lum 50.4; the inside's median 56, 21, 17 -> 73, 26, 21; ended. cr3 (5de571fa, bars a8bd5822): pit 0 | 0, least 48.7; median 64, 23, 19; bar missed. Colour road closed (B5609).
+- rr1, rr2, wt1, kc1: tooth edge trials; pit 0 | 18 on each (not aimed at it).
+- added wall points: words only, "NO build now" (B5609).
+
+C. MY READ, STATED from the numbers above, it opens nothing
+- The bar's 40 stands above the inside's own level (24 to 32). The pit px are the inside reaching the corner box, plus 10 | 1 darker band px on film.
+- So the row passes only if the box's inside is lit 1.3 to 1.7 times over the inside beside it (every colour kind: patch or median), or if no inside lies in the box (the lips' shape, not mine; a cover band read as a wedge).
+- I know no kind that meets the row and leaves the inside beside it as it is.
+
+D. ROADS, cheapest first
+1. No build: the row stays NOT MET by name and goes to Brandon (B4972) with section A's seat numbers. Cost 0.
+2. Film, no build, no page draw: cfn as it lies (da25b58b). Forecast, MEASURED at 5:32 PM: row stays red 30 | 27; px under Lum 20 in the boxes 10 | 1 -> 0 | 0. It takes away what is darker than the inside, not the row. Cost: one stills draw (about 2 min) and one sheet. Readers: UNKNOWN. Whether B5368 (3) (normals) stands against it: your word; I do not open it.
+3. Rough: wall points added at the left corner behind a knob for Donnie alone (absent = 695d329a), then cr3's colour on a triangle of the pit's size. Cost: about 30 tool lines, one build, one draw of about 100 s; head points grow. Forecast: pit 0 | 0 (cr3 drew 48.7 with that colour); median UNKNOWN; a paler spot of about 20 px close, 2 px from the seat: readers UNKNOWN. Stands under "NO build now".
+4. Film the same as 3, after a rough one is read (B5594 (3)).
+My cheapest that aims at the bar is 3; its forecast for the readers is UNKNOWN. I build nothing of these.
+
+NOT MET, worst first: as mail 222, unchanged. kc1 not carried; the canines' road and the shape road on the upper row's edge closed by name.
+Files: tools branch, b5674/: pit.film.1b84.out, pit.rough.695d.out, pit.bytri.out, hold_pit_lum2.py, seat_pit_film.py, seat_pit_film.out, mail223.txt (hash in the line under this mail).
+Next, while you read: the 7 loop edges (6.45 mm), a read alone: where they lie and what was tried. Mail by 11:13 PM.

@@ -1,0 +1,65 @@
+== rough hold, seat fov 26.3
+pictureRight: corner point 2850 at px 909.9,531.1; box 904,530 to 914,536; px by kind {'skin': 60}; piece triangles {}
+    ssssssssss
+    ssssssssss
+    ssssssssss
+    ssssssssss
+    ssssssssss
+    ssssssssss
+    drawn Lum of the still / reckoned linear Lum x1000 of the vertex colours, px of the piece (skin: --)
+    s 98    s102    s102    s 88    s 47    s  9    s  3    s  3    s  1    s  1   
+    s 86    s 91    s 94    s 97    s 98    s 93    s 77    s 39    s 10    s  4   
+    s 74    s 79    s 85    s 90    s 93    s 93    s 94    s 93    s 85    s 48   
+    s 63    s 67    s 75    s 81    s 85    s 87    s 87    s 90    s 92    s 88   
+    s 53    s 58    s 64    s 69    s 72    s 74    s 76    s 78    s 80    s 81   
+    s 48    s 49    s 53    s 60    s 63    s 66    s 68    s 69    s 71    s 73   
+pictureLeft: corner point 2808 at px 759.0,547.0; box 756,546 to 766,552; px by kind {'skin': 38, 'hollow': 22}; piece triangles {11761: 19, 11816: 2, 11764: 1}
+    ssssss5555
+    ssssss5555
+    ssssss5555
+    sssssss555
+    ssss5ss555
+    sssss5ss55
+    triangle 11761 points [6727, 6728, 6742] rest mm [[-41.6, -72.1, -11.3], [-44.4, -90.3, -11.3], [-27.5, -90.3, -23.7]]
+    triangle 11816 points [6780, 6779, 6714] rest mm [[-34.6, -91.3, 14.9], [-31.8, -91.7, 17.1], [-35.8, -90.3, 11.9]]
+    triangle 11764 points [6728, 6743, 6742] rest mm [[-44.4, -90.3, -11.3], [-25.0, -101.4, -22.8], [-27.5, -90.3, -23.7]]
+    drawn Lum of the still / reckoned linear Lum x1000 of the vertex colours, px of the piece (skin: --)
+    s124    s128    s158    s148    s 85    s 62     32/ 15  32/ 15  32/ 15  31/ 14
+    s129    s133    s178    s169    s130    s 91     32/ 15  32/ 15  32/ 15  31/ 14
+    s134    s137    s169    s179    s170    s115     58/ 15  32/ 15  32/ 15  32/ 14
+    s139    s142    s159    s187    s164    s161    s 70     32/ 15  32/ 14  32/ 14
+    s142    s146    s150    s187    161/ 82 s146    s169     32/ 15  32/ 14  31/ 14
+    s147    s150    s155    s175    s186    141/ 82 s147    s120     32/ 14  32/ 14
+== rough hold, seat fov 70
+pictureRight: corner point 2850 at px 836.7,477.1; box 831,476 to 841,482; px by kind {'skin': 48, 'hollow': 12}; piece triangles {11750: 11, 11839: 1}
+    ssssssssss
+    ssssssssss
+    ssssssssss
+    555sssssss
+    55555sssss
+    5555ssssss
+    triangle 11750 points [6721, 6736, 6735] rest mm [[44.4, -90.3, -11.3], [25.0, -80.9, -22.8], [27.5, -90.3, -23.7]]
+    triangle 11839 points [6763, 6707, 6720] rest mm [[37.9, -88.3, 12.8], [37.4, -88.3, 10.8], [36.3, -102.2, 1.3]]
+    drawn Lum of the still / reckoned linear Lum x1000 of the vertex colours, px of the piece (skin: --)
+    s104    s 95    s 94    s 73    s 20    s  9    s  7    s 11    s  3    s  4   
+    s 54    s 58    s 63    s 68    s 82    s 78    s 57    s 13    s  7    s  5   
+    s 35    s 44    s 45    s 52    s 54    s 62    s 65    s 69    s 57    s 10   
+     20/ 12  32/ 13  32/ 13 s 37    s 40    s 44    s 52    s 62    s 74    s 58   
+     20/ 12  29/ 13  29/ 13  30/ 14 104/ 37 s 50    s 51    s 71    s 89    s 71   
+     24/ 12  29/ 13  29/ 13  30/ 14 s 40    s 58    s 55    s 81    s 97    s 80   
+pictureLeft: corner point 2808 at px 786.3,482.4; box 783,481 to 793,487; px by kind {'skin': 31, 'hollow': 29}; piece triangles {11761: 20, 11764: 9}
+    ssss555555
+    ssss555555
+    sssss55555
+    sssss55555
+    ssssss5555
+    sssssss555
+    triangle 11761 points [6727, 6728, 6742] rest mm [[-41.6, -72.1, -11.3], [-44.4, -90.3, -11.3], [-27.5, -90.3, -23.7]]
+    triangle 11764 points [6728, 6743, 6742] rest mm [[-44.4, -90.3, -11.3], [-25.0, -101.4, -22.8], [-27.5, -90.3, -23.7]]
+    drawn Lum of the still / reckoned linear Lum x1000 of the vertex colours, px of the piece (skin: --)
+    s 44    s125    s112    s108     32/ 15  31/ 15  31/ 14  30/ 14  43/ 13 110/ 13
+    s 82    s127    s128    s180     75/ 15  31/ 14  31/ 14  30/ 14  30/ 13  30/ 13
+    s102    s142    s142    s159    s 95     31/ 14  31/ 14  30/ 13  30/ 13  30/ 12
+    s129    s151    s152    s178    s165    136/ 14  31/ 14  31/ 13  30/ 13  30/ 12
+    s147    s156    s159    s172    s172    s171     90/ 14  31/ 13  30/ 13  30/ 12
+    s155    s160    s166    s178    s170    s176    s173    136/ 13  30/ 13  30/ 12
