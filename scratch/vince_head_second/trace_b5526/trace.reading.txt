@@ -1,0 +1,19 @@
+THE TRACE of B5526 (2) as changed by B5540 (2): which step makes R rise beside the darkened rows. Written by /root/vince_head_second before any of its
+draws. Nothing is mended; nothing of src/world/lights.ts is changed; the copies are for one draw each in /tmp, never a make, never placed.
+
+THE DRAWS (film, the laugh close: C6.21 tick 60, 13.3 degrees, 1280 x 720, hand.before-draw; one at a time):
+  draw 5  my second make of the line dark (film blob 8f4a8fd1), a /tmp copy whose head mesh's extras carry mouthInside (mark.py: the JSON alone, the binary
+          part the same), as the page draws.
+  draw 6  the placed film (blob ce2108cb), the same copy, as the page draws.
+  draw 7  draw 6's copy, the page's query mengrade=0 (src/world/lights.ts's own switch MEN_GRADE_OFF).
+  draw 8  draw 5's copy, mengrade=0 (named to the lead in Report 85: a rise is read between two stills).
+THE COUNT (count.py): the first mouth's rule (R over 180 and R over G over 1.9), his close cell (still px = cell px + (235, 195), 720 x 450) and his places
+(ldmeasure2.py at 2f33e012): all the cell; the left corner (cell x under 320, off the line); the right corner; the line under the lower teeth; elsewhere.
+"Before" is the placed film's still, "after" the second make's, in each state.
+THE READING, the lead's words (B5540 (2)), written here before any number: "If R rises in 5 and 6 and not with the grade off, the step is found: the grade's
+plain mask on a head marked mouthInside."  In numbers, fixed now:
+  R RISES in a state when, among the cell's px that move by more than one level between the placed film's still and the second make's, R is higher on the
+  second make on at least one px of the left corner AND the left corner holds at least one px that is new by the rule.
+  FOUND      = R RISES in the pair 6 -> 5 (grade on, marked) and does NOT RISE in the pair 7 -> 8 (grade off, marked).
+  NOT FOUND  = anything else; then draws 1 to 4 stand as first ordered.
+Beside it, already MEASURED on stills in hand (unmarked, grade on): the placed film against the second make: 0 px by the rule on both, R rises on 0 of 2,609.
