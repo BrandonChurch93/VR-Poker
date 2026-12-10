@@ -1,0 +1,75 @@
+rough_fold_point.bars.txt -- Vince's head, ROUGH tier alone: THE ADDED POINT (the lead's B5681 (2), B5641 (4) opened as ONE make on scratch).
+Written by /root/vince_head_second, clock read 10:43:44 PM MT, Dec 9, 2026, BEFORE any tool, make, test or draw of this form exists.
+A words-only commit. No bar below is reworded after a number is read against it (rule (d), B5365 (1)). If the lead strikes a bar after
+the make, the make is void (his B5681 (2)). Nothing is placed, nothing is named, no sheet is laid without the lead's word.
+
+WHAT IS IN SIGHT AS THESE BARS ARE WRITTEN (said so that no bar is thought blind of it)
+  The sum by the files of Report 125 (added_point_cost.print.txt, scratch/vince_head_second-tools 862640b5): the rough file's new length,
+  the 47 shapes that move 1776, the colour picture's Lum by picture_place.py with the word "line". Way (a)'s make and its ONE draw
+  (rough_fold_normal_3.*.print.txt on agent/head-vince-rough-fold-normal f9f1962e). The first make (the swap alone). No file of this
+  form has been made, in memory or on disk; no test has been run with one; nothing of it has been drawn.
+
+THE MAKE, ONE, on the placed rough (blob b8de1b3f, 3,539,896 B, 7,439 points in the head's draw); the film is not opened for writing.
+  (1) ONE point more in the head's draw, laid after the last: its number is 7439; the 7,439 before it keep their numbers and every byte
+      of their rows. It is a copy of point 1776 in POSITION, COLOR_0, _PART and TEXCOORD_1, and in every shape: where a shape holds a
+      row for 1776 it holds one for 7439 with the same 12 bytes; where it holds none for 1776 it holds none for 7439.
+  (2) Its TEXCOORD_0 is the picture place on the line from 1689's to 1767's at 1776's share along the side 1689 - 1767 at rest (0.5337,
+      the share way (a)'s normal was mixed at), written as two 4-byte floats: (0.71610, 0.09030) by the forecast.
+  (3) Its NORMAL is the 12 bytes way (a) wrote at row 1776 (1689's and 1767's stored normals mixed at that share, length 1).
+  (4) Its TANGENT is 1689's and 1767's stored tangents (first three numbers) mixed at that share, the share of the normal of (3) taken
+      out, made of length 1, fourth number +1, written as four 4-byte floats. (This is "a tangent of that place made square to it" of
+      Report 125; it is NOT way (a)'s tangent, which was 1776's own stored one squared. Said here so it can be struck before the make.)
+  (5) Triangles 4022 and 4023 become [7439, 1767, 1870] and [7439, 1870, 1689]: way (a)'s two with 7439 in 1776's stead.
+  (6) Rows 1776 of NORMAL and of TANGENT are the PLACED bytes. Triangles 1565, 1570 and 4025 are not touched and name 1776.
+  (7) The file's parts are laid again in their order, each at a multiple of 4, and the words at its head are written the way they are
+      written today with the new counts, places and lengths, and nothing else of them changed.
+
+THE BARS (each is MET or NOT MET by its number; the margins are named here, before the make)
+  A1  THE FILE'S LENGTH AND ITS POINT: the made rough is 3,540,620 B, no byte more or less (the placed 3,539,896 B and 724). The head's
+      draw holds 7,440 points and 12,646 triangles and 68 shapes. The film file is byte for byte the placed (sha256 read).
+  A2  NOTHING ELSE CHANGED: read back from the made file, every row of points 0 to 7438 of all seven attributes and of all 68 shapes is
+      the placed's, byte for byte; the triangles' list differs from the placed's in triangles 4022 and 4023 alone; every other part of
+      the file (the other draws, the pictures, every part the head's draw does not name) holds the placed's bytes; the words at the
+      head differ from the placed's in counts, places and lengths alone.
+  A3  THE POINT AS WRITTEN: row 7439 holds what (1) to (4) say: POSITION, COLOR_0, _PART, TEXCOORD_1 the bytes of row 1776; in each of
+      the 68 shapes the move of 1776, byte for byte (47 moves and 21 none, by the forecast); TEXCOORD_0 within 0.00001 of (0.71610,
+      0.09030) in each number; NORMAL the 12 bytes of way (a)'s row 1776; TANGENT of length 1 within 0.000001, its dot with the
+      NORMAL under 0.001 in size (the test's own number), fourth number +1, and within 0.01 degrees of the rule of (4) summed a second
+      time in 8-byte floats.
+  A4  THE PINS' ROW with no pin written anew: in tests/faces.head.vince.test.ts the row "every shape but the ones the mend names moves
+      every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))" is green on rough with shape_pins.json and
+      shape_pins.points.json untouched (git status prints neither). This is the read of code of Report 125 put to the run.
+  A5  ROW A AS WAY (a) READS IT, rough, by the test's own code at the laugh's still: 0 sides over 90 degrees and the greatest 44.9
+      degrees at one decimal (B5646 (4)), the unrounded number printed beside it. The row stands as it.fails and prints red: that red
+      is this bar MET, by name (B5646 (3)); its mark is not changed in this make. The band's count of points is printed, no bar
+      (forecast 27 where 26 stood).
+  A6  ROW B, rough, summed as the test sums it (points of one place taken as one): stored normals over 20 degrees off the laugh's own
+      surface at 2 points, no more; point 1776 no higher than 37.1 at one decimal; the greatest no greater than 55.6; the new point
+      7439 reads 10.0 within 0.1. The test's own printed line is read beside the sum ("over 20 at 2, greatest 55.6").
+  A7  THE COLOUR PICTURE'S PX, by picture_place.py reading the MADE file's own rows for the two made triangles, with the four points'
+      px of the first make's print as in the forecast: px where the colour picture's Lum at the made's place is under the placed's by
+      more than 3.0: rest 0, laugh 0, spoken 11, each within 2 px (so no more than 2, 2 and 13; way (a) 32, 173, 74). Px where it is
+      over by more than 3.0: rest 8, laugh 0, spoken 0, each within 2 px. The mean Lum made less placed in triangles 4022 / 4023
+      within 0.10 of: rest +0.93 / +0.96; laugh -0.55 / -0.44; spoken -1.21 / -1.12.
+  A8  EVERY ROW GREEN BEFORE STAYS GREEN: tests/faces.head.vince.test.ts whole with the made rough laid in the game tree a47f466e: no
+      row green on the placed pair turns red but row A on rough as A5 says (way (a): 12 failed | 31 passed | 4 expected fail); the row
+      "a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1" is green. npx tsc
+      --noEmit exit 0. The whole gate and the joiner's three are NOT run in this make: they wait for the lead's word to place
+      (B5681 (2)), said here by name.
+  A9  THE ONE DRAW, rough, the six stills of way (a)'s draw (close and seat1 at rest, at the laugh, at the spoken), against the placed's
+      six in hand:
+      (a) from the seat (B5066), no px differs from the placed's by more than 8 levels outside way (a)'s boxes (W7's, as printed there);
+      (b) at the close view, px darker than the placed's by more than 3.0 Lum, the fold's own set apart (W6's count): under way (a)'s
+          at each still, that is under 101 at rest, under 183 at the laugh, under 55 at the spoken;
+      (c) at the close view at rest, of those px the ones beside the four triangles: no more than 6 (way (a) 27; the forecast is 0 but
+          for px on the shared sides, and 6 is the margin named for those).
+      Beside them, COUNTS with no bar (B5641 (3): neither alone decides): W5's paler px at the three stills; the mean Lum made less
+      placed in each made triangle; the fold's own px; the count and the greatest inside the boxes from the seat.
+  A10 WHAT IS NOT CLAIMED: lines 1 to 18 of the head's NOT MET list (named by B5681 (1)) stay as they are, but line 9 on this make as A5
+      reads it; row B is NOT bettered by this form (2 points, where way (a) has 1); the four shapes of line 15 are not touched.
+  A11 NOTHING IS PLACED OR NAMED; no sheet is laid without the lead's word; way (a)'s make and this one are both kept on scratch until
+      his tally (B5681 (3)). No byte is added to film: 9,989,532 B, spare 10,468 B.
+
+THE ORDER: these bars (this commit, words alone) -> the tool, a commit -> the make and its print (A1 to A7), a commit -> the head's
+test and tsc (A8), in the print or a print of their own -> scratch emptied, free memory and disk written -> the ONE draw, named with
+its purpose before it is made (B5424 (2)) -> its print (A9), a commit -> mail to the lead. One thing at a time; nothing beside a draw.
