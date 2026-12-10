@@ -1,0 +1,25 @@
+B5720 (3): the five files of BARS.b5708, each alone (unit project), on the base, the first build and the ONE second build
+
+START base 47016648d340fbd4333409e8fef1294207bc02a2 man.ts 9d3e7fd3f1e2 12:18:21 AM
+idle-sipcut EXIT 1 64 s 6 rows 2 passed 4 failed 0 skipped 0 todo
+idle-start EXIT 0 193 s 7 rows 7 passed 0 failed 0 skipped 0 todo
+walkhome-cutters EXIT 0 174 s 34 rows 34 passed 0 failed 0 skipped 0 todo
+plainchange EXIT 0 4 s 4 rows 4 passed 0 failed 0 skipped 0 todo
+handsteps EXIT 0 77 s 10 rows 10 passed 0 failed 0 skipped 0 todo
+DONE 0 12:26:53 AM
+
+START build e5bc003e83bb014ade68a795ac827529c45a32a4 man.ts 45ca8ff4c57f 12:36:50 AM
+idle-sipcut EXIT 1 74 s 6 rows 4 passed 2 failed 0 skipped 0 todo
+idle-start EXIT 1 196 s 7 rows 6 passed 1 failed 0 skipped 0 todo
+walkhome-cutters EXIT 0 172 s 34 rows 34 passed 0 failed 0 skipped 0 todo
+plainchange EXIT 0 4 s 4 rows 4 passed 0 failed 0 skipped 0 todo
+handsteps EXIT 0 75 s 10 rows 10 passed 0 failed 0 skipped 0 todo
+DONE 0 12:45:31 AM
+
+START build2 3216b9caff04cf223a4c9e265459910c71291333 man.ts 4985e1167e48 1:14:28 AM
+idle-sipcut EXIT 1 76 s 6 rows 4 passed 2 failed 0 skipped 0 todo
+idle-start EXIT 0 198 s 7 rows 7 passed 0 failed 0 skipped 0 todo
+walkhome-cutters EXIT 0 178 s 34 rows 34 passed 0 failed 0 skipped 0 todo
+plainchange EXIT 0 4 s 4 rows 4 passed 0 failed 0 skipped 0 todo
+handsteps EXIT 0 77 s 10 rows 10 passed 0 failed 0 skipped 0 todo
+DONE 0 1:23:22 AM

@@ -1,0 +1,159 @@
+CUT "shuffle" variant 1, the idle 5 steps, sip variant 1 cut on its step 2
+  idle 4: hand_L at 255.2,860.8,-379.0 step - mm (move -); hold L step - mm
+      w0 0.5, bell 1, bellLeft 1, restGiven 0.5, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 75.285, shedRmm 3.759, underLmm 0, underRmm 0, bellMoveLmm 75.285, bellMoveRmm 3.759, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 0
+      BETWEEN after the breath's rise, riseMm 1.303, look 1
+      towardGrip 0, justCut false, sipMixed false, wideTurn false
+      rightClear false, rightClearMoveRmm 0
+  sip 0: hand_L at 258.0,860.0,-381.0 step 3.5 mm (move 2.7,-0.8,-2.0); hold L step 16.2 mm
+      w0 0.022, bell 0.087, bellLeft 0.087, restGiven 1, restAtHalf 1, stackShare 1, topOverFeltMm 79, shedLmm 0, shedRmm 45.938, underLmm 0, underRmm 3.676, bellMoveLmm 0, bellMoveRmm 7.644, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 0
+      BETWEEN after the breath's rise, riseMm 2.061, look 1
+      towardGrip 0.022, justCut false, sipMixed true, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  sip 1: hand_L at 274.7,870.5,-375.7 step 20.5 mm (move 16.8,10.5,5.3); hold L step 17.8 mm
+      w0 0.09, bell 0.328, bellLeft 0.328, restGiven 0.756, restAtHalf 0.756, stackShare 1, topOverFeltMm 79, shedLmm 0, shedRmm 48.74, underLmm 0, underRmm 3.42, bellMoveLmm 0, bellMoveRmm 19.394, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 0
+      BETWEEN after the breath's rise, riseMm 2.794, look 1
+      towardGrip 0.09, justCut false, sipMixed true, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+0: hand_L at 275.9,871.9,-376.8 step 2.2 mm (move 1.1,1.5,-1.1); hold L step 3.6 mm
+      w0 0.022, bell 0.087, bellLeft 0.079, restGiven 0.022, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 59.172, shedRmm 48.855, underLmm 0, underRmm 18.964, bellMoveLmm 4.678, bellMoveRmm 23.198, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 0
+      BETWEEN after the breath's rise, riseMm 3.492, look 1
+      towardGrip 0.088, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+1: hand_L at 272.4,874.7,-390.0 step 14.0 mm (move -3.5,2.8,-13.2); hold L step 18.8 mm
+      BACK 1, wBack 0.022, riseBackMm 3.492, lookBack 1
+      w0 0.09, bell 0.328, bellLeft 0.301, restGiven 0.09, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 59.172, shedRmm 48.855, underLmm 0, underRmm 17.645, bellMoveLmm 17.826, bellMoveRmm 33.673, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 52.598
+      BETWEEN after the breath's rise, riseMm 4.147, look 1
+      towardGrip 0.082, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+2: hand_L at 271.9,864.7,-416.8 step 28.6 mm (move -0.5,-10.0,-26.8); hold L step 37.6 mm
+      BACK 1, wBack 0.09, riseBackMm 4.147, lookBack 1
+      BACK 2, wBack 0.022, riseBackMm 3.492, lookBack 1
+      w0 0.2, bell 0.64, bellLeft 0.594, restGiven 0.2, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 59.172, shedRmm 48.855, underLmm 0, underRmm 15.513, bellMoveLmm 35.155, bellMoveRmm 46.788, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 49.972
+      BETWEEN after the breath's rise, riseMm 4.75, look 1
+      towardGrip 0.072, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+3: hand_L at 268.0,854.0,-456.8 step 41.6 mm (move -3.8,-10.7,-40.0); hold L step 49.3 mm
+      BACK 1, wBack 0.2, riseBackMm 4.75, lookBack 1
+      BACK 2, wBack 0.09, riseBackMm 4.147, lookBack 1
+      BACK 3, wBack 0.022, riseBackMm 3.492, lookBack 1
+      w0 0.342, bell 0.9, bellLeft 0.846, restGiven 0.342, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 59.172, shedRmm 48.855, underLmm 0, underRmm 12.768, bellMoveLmm 50.075, bellMoveRmm 56.716, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 31.981
+      BETWEEN after the breath's rise, riseMm 5.293, look 1
+      towardGrip 0.059, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+4: hand_L at 280.3,849.8,-481.3 step 27.7 mm (move 12.3,-4.2,-24.5); hold L step 29.8 mm
+      BACK 1, wBack 0.342, riseBackMm 5.293, lookBack 1
+      BACK 2, wBack 0.2, riseBackMm 4.75, lookBack 1
+      BACK 3, wBack 0.09, riseBackMm 4.147, lookBack 1
+      w0 0.5, bell 1, bellLeft 0.955, restGiven 0.5, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 59.172, shedRmm 48.855, underLmm 0, underRmm 9.697, bellMoveLmm 56.504, bellMoveRmm 58.547, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 19.988
+      BETWEEN after the breath's rise, riseMm 5.771, look 1
+      towardGrip 0.045, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+5: hand_L at 296.3,838.7,-503.7 step 29.6 mm (move 15.9,-11.1,-22.4); hold L step 28.1 mm
+      BACK 1, wBack 0.5, riseBackMm 5.771, lookBack 1
+      BACK 2, wBack 0.342, riseBackMm 5.293, lookBack 1
+      BACK 3, wBack 0.2, riseBackMm 4.75, lookBack 1
+      w0 0.658, bell 0.9, bellLeft 0.872, restGiven 0.658, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 59.172, shedRmm 48.855, underLmm 0, underRmm 6.626, bellMoveLmm 51.596, bellMoveRmm 50.576, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 8.014
+      BETWEEN after the breath's rise, riseMm 6.176, look 1
+      towardGrip 0.031, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+6: hand_L at 312.4,826.2,-522.4 step 27.7 mm (move 16.1,-12.5,-18.7); hold L step 26.5 mm
+      BACK 1, wBack 0.658, riseBackMm 6.176, lookBack 1
+      BACK 2, wBack 0.5, riseBackMm 5.771, lookBack 1
+      BACK 3, wBack 0.342, riseBackMm 5.293, lookBack 1
+      w0 0.8, bell 0.64, bellLeft 0.629, restGiven 0.8, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 59.172, shedRmm 48.855, underLmm 0, underRmm 3.881, bellMoveLmm 37.204, bellMoveRmm 35.161, liftMoveLmm 0, liftMoveRmm 15.853, moneyCarryMm 0, glassCarryMm 1.225
+      BETWEEN after the breath's rise, riseMm 6.505, look 1
+      towardGrip 0.018, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+7: hand_L at 326.7,816.8,-535.2 step 21.4 mm (move 14.3,-9.4,-12.9); hold L step 21.0 mm
+      BACK 1, wBack 0.8, riseBackMm 6.505, lookBack 1
+      BACK 2, wBack 0.658, riseBackMm 6.176, lookBack 1
+      BACK 3, wBack 0.5, riseBackMm 5.771, lookBack 1
+      w0 0.91, bell 0.328, bellLeft 0.326, restGiven 0.91, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 59.172, shedRmm 48.855, underLmm 0, underRmm 1.749, bellMoveLmm 19.261, bellMoveRmm 17.781, liftMoveLmm 0, liftMoveRmm 39.288, moneyCarryMm 0, glassCarryMm 0
+      BETWEEN after the breath's rise, riseMm 6.753, look 1
+      towardGrip 0.008, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+8: hand_L at 336.0,809.6,-542.8 step 13.9 mm (move 9.3,-7.2,-7.5); hold L step 14.5 mm
+      BACK 1, wBack 0.91, riseBackMm 6.753, lookBack 1
+      BACK 2, wBack 0.8, riseBackMm 6.505, lookBack 1
+      BACK 3, wBack 0.658, riseBackMm 6.176, lookBack 1
+      w0 0.978, bell 0.087, bellLeft 0.087, restGiven 0.978, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 59.172, shedRmm 48.855, underLmm 0, underRmm 0.43, bellMoveLmm 5.12, bellMoveRmm 4.666, liftMoveLmm 0, liftMoveRmm 57.562, moneyCarryMm 0, glassCarryMm 0
+      BETWEEN after the breath's rise, riseMm 6.916, look 1
+      towardGrip 0.002, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+CUT "shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 1
+  idle 0: hand_L at 167.6,853.1,-373.6 step - mm (move -); hold L step - mm
+      w0 0.022, bell 0.087, bellLeft 0.087, restGiven 0.022, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 75.285, shedRmm 3.759, underLmm 0, underRmm 0, bellMoveLmm 6.528, bellMoveRmm 0.326, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 0
+      BETWEEN after the breath's rise, riseMm -1.797, look 1
+      towardGrip 0, justCut false, sipMixed false, wideTurn false
+      rightClear false, rightClearMoveRmm 0
+  sip 0: hand_L at 170.3,863.4,-370.4 step 11.1 mm (move 2.8,10.3,3.2); hold L step 11.3 mm
+      w0 0.022, bell 0.087, bellLeft 0.087, restGiven 1, restAtHalf 1, stackShare 1, topOverFeltMm 79, shedLmm 0, shedRmm 6.534, underLmm 0, underRmm 0.319, bellMoveLmm 0, bellMoveRmm 0.885, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 0
+      BETWEEN after the breath's rise, riseMm -1.031, look 1
+      towardGrip 0.022, justCut false, sipMixed true, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+0: hand_L at 173.3,863.7,-367.3 step 4.3 mm (move 3.0,0.3,3.0); hold L step 3.2 mm
+      w0 0.022, bell 0.087, bellLeft 0.085, restGiven 0.022, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 78.345, shedRmm 8.886, underLmm 0, underRmm 0.866, bellMoveLmm 6.646, bellMoveRmm 1.636, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 0
+      BETWEEN after the breath's rise, riseMm -0.253, look 1
+      towardGrip 0.022, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+1: hand_L at 183.4,867.5,-360.0 step 13.0 mm (move 10.0,3.8,7.4); hold L step 10.9 mm
+      BACK 1, wBack 0.022, riseBackMm -0.253, lookBack 1
+      w0 0.09, bell 0.328, bellLeft 0.322, restGiven 0.09, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 78.345, shedRmm 8.886, underLmm 0, underRmm 0.805, bellMoveLmm 25.192, bellMoveRmm 3.722, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 10.843
+      BETWEEN after the breath's rise, riseMm 0.528, look 1
+      towardGrip 0.02, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+2: hand_L at 198.0,870.4,-350.5 step 17.6 mm (move 14.6,2.9,9.5); hold L step 11.9 mm
+      BACK 1, wBack 0.09, riseBackMm 0.528, lookBack 1
+      BACK 2, wBack 0.022, riseBackMm -0.253, lookBack 1
+      w0 0.2, bell 0.64, bellLeft 0.629, restGiven 0.2, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 78.345, shedRmm 8.886, underLmm 0, underRmm 0.708, bellMoveLmm 49.274, bellMoveRmm 6.398, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 8.238
+      BETWEEN after the breath's rise, riseMm 1.303, look 1
+      towardGrip 0.018, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+3: hand_L at 223.7,875.6,-357.7 step 27.2 mm (move 25.7,5.2,-7.2); hold L step 33.3 mm
+      BACK 1, wBack 0.2, riseBackMm 1.303, lookBack 1
+      BACK 2, wBack 0.09, riseBackMm 0.528, lookBack 1
+      BACK 3, wBack 0.022, riseBackMm -0.253, lookBack 1
+      w0 0.342, bell 0.9, bellLeft 0.887, restGiven 0.342, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 78.345, shedRmm 8.886, underLmm 0, underRmm 0.583, bellMoveLmm 69.456, bellMoveRmm 8.578, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 5.149
+      BETWEEN after the breath's rise, riseMm 2.061, look 1
+      towardGrip 0.015, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+4: hand_L at 261.3,865.2,-380.6 step 45.3 mm (move 37.6,-10.4,-22.9); hold L step 48.8 mm
+      BACK 1, wBack 0.342, riseBackMm 2.061, lookBack 1
+      BACK 2, wBack 0.2, riseBackMm 1.303, lookBack 1
+      BACK 3, wBack 0.09, riseBackMm 0.528, lookBack 1
+      w0 0.5, bell 1, bellLeft 0.989, restGiven 0.5, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 78.345, shedRmm 8.886, underLmm 0, underRmm 0.443, bellMoveLmm 77.476, bellMoveRmm 9.329, liftMoveLmm 0, liftMoveRmm 0, moneyCarryMm 0, glassCarryMm 2.059
+      BETWEEN after the breath's rise, riseMm 2.794, look 1
+      towardGrip 0.011, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+5: hand_L at 291.3,854.7,-418.9 step 49.7 mm (move 29.9,-10.5,-38.3); hold L step 54.2 mm
+      BACK 1, wBack 0.5, riseBackMm 2.794, lookBack 1
+      BACK 2, wBack 0.342, riseBackMm 2.061, lookBack 1
+      BACK 3, wBack 0.2, riseBackMm 1.303, lookBack 1
+      w0 0.658, bell 0.9, bellLeft 0.893, restGiven 0.658, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 78.345, shedRmm 8.886, underLmm 0, underRmm 0.302, bellMoveLmm 69.951, bellMoveRmm 8.297, liftMoveLmm 0, liftMoveRmm 25.253, moneyCarryMm 0, glassCarryMm 0
+      BETWEEN after the breath's rise, riseMm 3.492, look 1
+      towardGrip 0.008, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+6: hand_L at 315.3,838.1,-464.4 step 54.0 mm (move 24.0,-16.6,-45.5); hold L step 50.2 mm
+      BACK 1, wBack 0.658, riseBackMm 3.492, lookBack 1
+      BACK 2, wBack 0.5, riseBackMm 2.794, lookBack 1
+      BACK 3, wBack 0.342, riseBackMm 2.061, lookBack 1
+      w0 0.8, bell 0.64, bellLeft 0.637, restGiven 0.8, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 78.345, shedRmm 8.886, underLmm 0, underRmm 0.177, bellMoveLmm 49.941, bellMoveRmm 5.867, liftMoveLmm 0, liftMoveRmm 44.799, moneyCarryMm 0, glassCarryMm 1.84
+      BETWEEN after the breath's rise, riseMm 4.147, look 1
+      towardGrip 0.004, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+7: hand_L at 330.0,821.7,-506.7 step 47.7 mm (move 14.7,-16.4,-42.3); hold L step 47.1 mm
+      BACK 1, wBack 0.8, riseBackMm 4.147, lookBack 1
+      BACK 2, wBack 0.658, riseBackMm 3.492, lookBack 1
+      BACK 3, wBack 0.5, riseBackMm 2.794, lookBack 1
+      w0 0.91, bell 0.328, bellLeft 0.328, restGiven 0.91, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 78.345, shedRmm 8.886, underLmm 0, underRmm 0.08, bellMoveLmm 25.659, bellMoveRmm 2.916, liftMoveLmm 0, liftMoveRmm 57.037, moneyCarryMm 0, glassCarryMm 1.15
+      BETWEEN after the breath's rise, riseMm 4.75, look 1
+      towardGrip 0.002, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
+  cut+8: hand_L at 337.1,809.8,-535.4 step 31.9 mm (move 7.1,-11.9,-28.7); hold L step 31.6 mm
+      BACK 1, wBack 0.91, riseBackMm 4.75, lookBack 1
+      BACK 2, wBack 0.8, riseBackMm 4.147, lookBack 1
+      BACK 3, wBack 0.658, riseBackMm 3.492, lookBack 1
+      w0 0.978, bell 0.087, bellLeft 0.087, restGiven 0.978, restAtHalf 0.5, stackShare 1, topOverFeltMm 79, shedLmm 78.345, shedRmm 8.886, underLmm 0, underRmm 0.02, bellMoveLmm 6.79, bellMoveRmm 0.771, liftMoveLmm 0, liftMoveRmm 62.732, moneyCarryMm 0, glassCarryMm 0.46
+      BETWEEN after the breath's rise, riseMm 5.293, look 1
+      towardGrip 0, justCut false, sipMixed false, wideTurn true
+      rightClear false, rightClearMoveRmm 0
