@@ -5546,3 +5546,14 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - STATED by the back reader (7:22 PM), MEASURED on his machine: Z113 b581e6db7d37679ff6d6a1959c96f95dabb93501: tsc exit 0; `npm run build` exit 0; `tests/faces.` whole 61 files, 280 rows, 258 passed, 11 failed, 11 expected, 101 s; `tests/scene.sal.` whole 79 files, 413 rows, 407 passed, 3 failed, 3 expected, 1,567 s; `tests/head.sal tests/world.hand.skin.seat tests/world.sal tests/ui.portraits.built tests/page.b3198-portraits` 22 files, 60 rows, 57 passed, 2 failed, 1 expected, 76 s. The 16 red rows are all on the named list (Vince's head 11; lip-rim film 3.19; rough-lid (a), (b); b4038 0.207, 0.226). Nothing red off the list. Not read by him on Z113: any browser file, the unit whole.
 - MEASURED, mine: IN87 placed 7:21 PM (`/tmp/n27_insert.keep87`, 19 `step` lines): the 19 nights files of Z113 not read on it before (`git show b581e6db:vite.config.ts`, NIGHT_TESTS: 30 files; 11 read in IN85), each alone in `--project nights`, one after another, so a naming's gate can cut in at any seam. First two: tests/hands.mouse-press 1 file 5 of 5, 41.69 s; tests/hands.stroke-calls 1 file 1 of 1, 59.04 s.
 - No lay made; no line moved. agent/whole-game-upper = 4e2fcf66 (Z100); agent/whole-game-upper-unread-2 = b581e6db (Z113).
+
+### 7:43 PM MT, Dec 9 (clock read 7:43:27 PM): heartbeat
+- MEASURED, IN87 on Z113 b581e6db, `--project nights`, each file alone, 6 of 19 files ended, all exit 0:
+  - l_t67_n1 tests/hands.mouse-press.test.ts: exit 0; files 1 passed (1); rows 5 passed (5); 41.69s
+  - l_t67_n2 tests/hands.stroke-calls.test.ts: exit 0; files 1 passed (1); rows 1 passed (1); 59.04s
+  - l_t67_n3 tests/join.oneglass.film.2.test.ts: exit 0; files 1 passed (1); rows 1 passed (1); 214.75s
+  - l_t67_n4 tests/join.oneglass.film.5.test.ts: exit 0; files 1 passed (1); rows 1 passed (1); 300.19s
+  - l_t67_n5 tests/join.oneglass.film.9.test.ts: exit 0; files 1 passed (1); rows 1 passed (1); 458.80s
+  - l_t67_n6 tests/join.oneglass.rough.2.test.ts: exit 0; files 1 passed (1); rows 1 passed (1); 205.95s
+- STATED by the third reader (7:31 PM): browser whole on 8fe04290, 44 of 82 files ended, 195 rows, 10 failed rows, all on the list; end expected about 8:08 PM.
+- MEASURED by ls-remote: agent/whole-game-upper = 4e2fcf66 (Z100); agent/whole-game-upper-unread-2 = b581e6db (Z113). Nothing named to me since 6:02 PM.
