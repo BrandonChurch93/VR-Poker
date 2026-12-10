@@ -32,7 +32,7 @@ where 43155 on VT102f stands at 93.6 to 113.5 and is drawn from none. That half 
 from none; 43156a reads 1 point (0.14 mm, at row 24484) and is drawn from 6 of 12 eyes; 43156b 0 and from none.
 The same thing closed the second form: a move that takes row 24253's side inward turns 43155 to the eye over the part of it that stands
 outside the skin. My words named the risk (a half turned to an eye by the dent) and named too small a place for it (beside row 24484 alone).
-With the rule off (both sides) the form reads 11,882 to 23,876 px at the laugh and 737 to 1,709 at the widest speech, the band of
+With the rule off (both sides) the form reads 11,882 to 24,343 px at the laugh and 737 to 1,709 at the widest speech, the band of
 RESULT_face.md; the halves hold 0 to 2 of those cells (other triangles of the band lie nearer the eye there).
 
 ## Does a fourth form exist?
