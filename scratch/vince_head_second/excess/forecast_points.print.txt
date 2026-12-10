@@ -1,0 +1,35 @@
+forecast_points.print.txt -- Vince's head: the points of the opening's rims for line 10 from his left corner to 0.10 of the width, and line 8's band with its stored normals turned IN THE SUM (in no file), on the placed film and rough. A read by files alone: no make, no draw, no bar, no file written. Written 6:39:21 AM MT, Dec 10, 2026, by /root/vince_head_second. Run in the head's tree at agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7; tool excess/forecast_points.py (blob 1ee414f152147dc8d7cccdbcb351ee536b5c80ea), pushed before its first run, run once a tier, exit 0 (film 2 s, rough 1 s); it carries excess/line8_by_shape.py and excess/line10_rims.py by running them. The count 'over 20 at the still' after the least turn is taken at over 20.0001 (the turn lands each point at 20 to the float; the row's own test is over 20).
+
+film (public/assets/men/vince-head.film.glb)
+   THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (81, 16.7, 60, 25, 66.4), this tool (81, 16.7, 60, 25, 66.4): EQUAL
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (121.8, 0.105, 0.143), this tool (121.8, 0.105, 0.143): EQUAL
+  (1) LINE 10, the columns from his left corner to 0.10 of the width (60 columns of 0.2 mm); the head's extras hold 1 lists of points: skinBehindTheLips 946
+     THE LOWER RIM, corner to 0.10: 15 triangles, 24 points; named behind the lips 0; in line 8's band 0; among the make's four 0; in the lists: none
+        y carried at the laugh: jawOpen -19.7 to -9.6 mm (median -15.0), mouthLowerDownLeft -2.6 to -0.8 mm; x in the laugh 44.6 to 59.4 mm; points: [6155, 6182, 6183, 6184, 6185, 6186, 6210, 6211, 6212, 6213, 6238, 6261, 6281, 6282, 6297, 6309, 6310, 6396, 6397, 6398, 6432, 6495, 6496, 26536]
+     THE UPPER RIM, corner to 0.10: 10 triangles, 15 points; named behind the lips 0; in line 8's band 0; among the make's four 0; in the lists: none
+        y carried at the laugh: jawOpen -8.4 to -4.6 mm (median -6.8), mouthLowerDownLeft -0.7 to -0.2 mm; x in the laugh 44.6 to 59.3 mm; points: [6071, 6072, 6078, 6079, 6082, 6087, 6088, 6089, 6090, 6093, 6095, 6103, 6104, 6127, 6128]
+     cells beside the opening that show no skin triangle: 0; points on both rims: 0
+     the lower rim between the two columns alone (0.04 to 0.076): 3 triangles, 6 points; named behind the lips 0; in line 8's band 0; among the make's four 0; in the lists: none
+        y carried at the laugh: jawOpen -18.6 to -16.0 mm (median -17.3), mouthLowerDownLeft -2.3 to -1.8 mm; x in the laugh 48.1 to 54.4 mm; points: [6261, 6281, 6282, 6397, 6398, 26536]
+     the upper rim between the two columns alone: 2 triangles, 6 points; named behind the lips 0; in line 8's band 0; among the make's four 0; in the lists: none
+        y carried at the laugh: jawOpen -6.8 to -5.2 mm (median -5.9), mouthLowerDownLeft -0.5 to -0.3 mm; x in the laugh 48.3 to 55.1 mm; points: [6071, 6072, 6078, 6082, 6089, 6095]
+  (2) LINE 8. The head's NORMAL row as stored: componentType 5126, type VEC3, count 28273, normalized False; its view: byteStride None, extensions []; the file's extensionsUsed ['KHR_materials_clearcoat']
+     half-way at every one of the 81 points: normals turned 81 (at 64 places); at the still over 20: 1 (greatest 33.2), over 10: 25; from the REST's own surface over 10: 25, over 20: 1, greatest 33.2 (median of the turned 8.3)
+     the least turn: each point over 20 turned to 20, the others as stored: normals turned 25 (at 16 places); at the still over 20: 0 (greatest 20.0), over 10: 60; from the REST's own surface over 10: 1, over 20: 1, greatest 46.4 (median of the turned 1.7)
+
+rough (public/assets/men/vince-head.rough.glb)
+   THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (26, 9.9, 12, 2, 55.6), this tool (26, 9.9, 12, 2, 55.6): EQUAL
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (119.8, 0.112, 0.152), this tool (119.8, 0.112, 0.152): EQUAL
+  (1) LINE 10, the columns from his left corner to 0.10 of the width (59 columns of 0.2 mm); the head's extras hold 1 lists of points: skinBehindTheLips 144
+     THE LOWER RIM, corner to 0.10: 5 triangles, 11 points; named behind the lips 0; in line 8's band 0; among the make's four 0; in the lists: none
+        y carried at the laugh: jawOpen -18.8 to -7.6 mm (median -12.5), mouthLowerDownLeft -2.4 to -0.6 mm; x in the laugh 45.9 to 59.2 mm; points: [1805, 1810, 1814, 1818, 1826, 1835, 1836, 1840, 1841, 6864, 6865]
+     THE UPPER RIM, corner to 0.10: 3 triangles, 5 points; named behind the lips 0; in line 8's band 0; among the make's four 0; in the lists: none
+        y carried at the laugh: jawOpen -8.3 to -3.8 mm (median -5.2), mouthLowerDownLeft -0.6 to -0.1 mm; x in the laugh 40.7 to 59.2 mm; points: [837, 839, 1807, 1808, 1812]
+     cells beside the opening that show no skin triangle: 0; points on both rims: 0
+     the lower rim between the two columns alone (0.04 to 0.076): 2 triangles, 5 points; named behind the lips 0; in line 8's band 0; among the make's four 0; in the lists: none
+        y carried at the laugh: jawOpen -18.8 to -12.5 mm (median -16.6), mouthLowerDownLeft -2.4 to -1.3 mm; x in the laugh 45.9 to 56.9 mm; points: [1810, 1826, 1835, 1840, 1841]
+     the upper rim between the two columns alone: 3 triangles, 5 points; named behind the lips 0; in line 8's band 0; among the make's four 0; in the lists: none
+        y carried at the laugh: jawOpen -8.3 to -3.8 mm (median -5.2), mouthLowerDownLeft -0.6 to -0.1 mm; x in the laugh 40.7 to 59.2 mm; points: [837, 839, 1807, 1808, 1812]
+  (2) LINE 8. The head's NORMAL row as stored: componentType 5126, type VEC3, count 7439, normalized False; its view: byteStride None, extensions []; the file's extensionsUsed ['KHR_materials_clearcoat']
+     half-way at every one of the 26 points: normals turned 26 (at 26 places); at the still over 20: 2 (greatest 27.8), over 10: 2; from the REST's own surface over 10: 2, over 20: 2, greatest 27.8 (median of the turned 4.9)
+     the least turn: each point over 20 turned to 20, the others as stored: normals turned 2 (at 2 places); at the still over 20: 0 (greatest 20.0), over 10: 12; from the REST's own surface over 10: 2, over 20: 2, greatest 35.6 (median of the turned 33.0)
