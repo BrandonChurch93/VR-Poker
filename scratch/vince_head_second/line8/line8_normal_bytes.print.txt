@@ -1,0 +1,42 @@
+line8_normal_bytes.print.txt -- Vince's head, line 8 (row B, stored normals at the laugh's still): A SUM BY FILES ALONE (lead's B5783 (5)).
+Written by /root/vince_head_second, clock read 3:55:53 AM MT, Dec 10, 2026. No make, no draw, no file written. Every number MEASURED (run and
+read) unless said. The placed pair is read: film blob ce2108cb, rough blob b8de1b3f.
+SAID BY ME: the sum was first run as lines at the prompt and then as this file's tool BEFORE the tool was pushed; it is pushed as run.
+
+THE CAP: config/showcase.json budgets.site.largestFileMb 10 (its note: the same number as repo.hostedFileMaxMb), read, not written;
+1 MB = 1,000,000 B as the lead's limit for film has it. A byte cap of the rough head's own: none found in tests, src or config: UNKNOWN.
+
+WHAT THE FILES SAY BESIDE THE BYTES (code read, no run):
+ a. three's GLTFLoader (the game's tree, super-three 0.185.0, lines 2371 to 2375): as soon as ONE shape has a NORMAL row, a shape
+    without one is given the REST normal as its move. So every one of the 68 shapes must name a NORMAL accessor; shapes with no turn
+    can all name ONE shared accessor of one point holding (0, 0, 0).
+ b. tests/faces.head.vince.test.ts, row B (lines 1255 to 1265): it reads the head's rest NORMAL (primitives[0].attributes.NORMAL) and
+    no shape's row. As it is worded and written, a NORMAL row in the shapes is NOT READ by row B: row B's number would stay as it is
+    (film 25, rough 2) whatever the shapes carry. The row is not mine to reword.
+ c. src/faces/glb.ts (lines 95 to 99) reads a shape's POSITION alone; a NORMAL row is not read there either.
+ d. What a NORMAL row costs the page in memory or time: UNKNOWN (not measured; no draw).
+
+THE SUM (line8_normal_bytes.py, as run):
+  the test's still (dark_line.onf4a01da7.json): shapes with a weight: 22
+  film: 9989532 B as placed; cap 10000000 B; spare 10468 B; 68 shapes, 28273 points
+    the points over 50 degrees: 1 [5982]; their triangles hold 10 points; shapes that move a point of those triangles: 47 of 68; of them in the still: 13
+      rows of  1 point(s) in  1 shape(s) (ONE shape alone), the other 67 on the one shared row of nothing: +  1348 B (JSON + 1316, BIN +   32) ->   9990880 B; spare after     9120 B: under the cap
+      rows of  1 point(s) in 13 shape(s) (the still's shapes that move them), the other 55 on the one shared row of nothing: +  4528 B (JSON + 4304, BIN +  224) ->   9994060 B; spare after     5940 B: under the cap
+      rows of  1 point(s) in 47 shape(s) (every shape that moves them), the other 21 on the one shared row of nothing: + 13568 B (JSON +12800, BIN +  768) ->  10003100 B; spare after    -3100 B: OVER the cap by 3100 B
+      rows of  1 point(s) in 68 shape(s) (all 68 shapes), the other  0 on the one shared row of nothing: + 18888 B (JSON +17800, BIN + 1088) ->  10008420 B; spare after    -8420 B: OVER the cap by 8420 B
+    the points over 20 degrees: 25 ; their triangles hold 106 points; shapes that move a point of those triangles: 49 of 68; of them in the still: 15
+      rows of 25 point(s) in  1 shape(s) (ONE shape alone), the other 67 on the one shared row of nothing: +  1684 B (JSON + 1316, BIN +  368) ->   9991216 B; spare after     8784 B: under the cap
+      rows of 25 point(s) in 15 shape(s) (the still's shapes that move them), the other 53 on the one shared row of nothing: + 10144 B (JSON + 4848, BIN + 5296) ->   9999676 B; spare after      324 B: under the cap
+      rows of 25 point(s) in 49 shape(s) (every shape that moves them), the other 19 on the one shared row of nothing: + 30712 B (JSON +13448, BIN +17264) ->  10020244 B; spare after   -20244 B: OVER the cap by 20244 B
+      rows of 25 point(s) in 68 shape(s) (all 68 shapes), the other  0 on the one shared row of nothing: + 41940 B (JSON +18004, BIN +23936) ->  10031472 B; spare after   -31472 B: OVER the cap by 31472 B
+  rough: 3539896 B as placed; cap 10000000 B; spare 6460104 B; 68 shapes, 7439 points
+    the points over 50 degrees: 2 [1698, 1776]; their triangles hold 14 points; shapes that move a point of those triangles: 47 of 68; of them in the still: 13
+      rows of  2 point(s) in  1 shape(s) (ONE shape alone), the other 67 on the one shared row of nothing: +  1356 B (JSON + 1312, BIN +   44) ->   3541252 B; spare after  6458748 B: under the cap
+      rows of  2 point(s) in 13 shape(s) (the still's shapes that move them), the other 55 on the one shared row of nothing: +  4672 B (JSON + 4292, BIN +  380) ->   3544568 B; spare after  6455432 B: under the cap
+      rows of  2 point(s) in 47 shape(s) (every shape that moves them), the other 21 on the one shared row of nothing: + 14088 B (JSON +12756, BIN + 1332) ->   3553984 B; spare after  6446016 B: under the cap
+      rows of  2 point(s) in 68 shape(s) (all 68 shapes), the other  0 on the one shared row of nothing: + 19640 B (JSON +17736, BIN + 1904) ->   3559536 B; spare after  6440464 B: under the cap
+    the points over 20 degrees: 2 [1698, 1776]; their triangles hold 14 points; shapes that move a point of those triangles: 47 of 68; of them in the still: 13
+      rows of  2 point(s) in  1 shape(s) (ONE shape alone), the other 67 on the one shared row of nothing: +  1356 B (JSON + 1312, BIN +   44) ->   3541252 B; spare after  6458748 B: under the cap
+      rows of  2 point(s) in 13 shape(s) (the still's shapes that move them), the other 55 on the one shared row of nothing: +  4672 B (JSON + 4292, BIN +  380) ->   3544568 B; spare after  6455432 B: under the cap
+      rows of  2 point(s) in 47 shape(s) (every shape that moves them), the other 21 on the one shared row of nothing: + 14088 B (JSON +12756, BIN + 1332) ->   3553984 B; spare after  6446016 B: under the cap
+      rows of  2 point(s) in 68 shape(s) (all 68 shapes), the other  0 on the one shared row of nothing: + 19640 B (JSON +17736, BIN + 1904) ->   3559536 B; spare after  6440464 B: under the cap
