@@ -1,0 +1,8 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+/tmp/stills_b5839/42fc04de/seat_rest_film.png  210.5 s
+/tmp/stills_b5839/42fc04de/sal_3x_rest_film.png  153.3 s
+mount used [0.09122586388807022,1.27572347064937,-0.6377991644735344]; mount read after the still [0.09122586388807022,1.27572347064937,-0.6377991644735344]
+boxes: head [867,236,1758,1376]
+posed: 1 shapes with face shapes, 8 parts

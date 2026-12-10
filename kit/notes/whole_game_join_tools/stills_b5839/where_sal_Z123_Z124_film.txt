@@ -1,0 +1,4 @@
+B5839 (3) scratch, film 2720x1530, 16 samples, by `cmp` (bytes) against the stills of 1871251e (Z121):
+Z123 42fc04de28e9242044752a8e31c06bcc0a72ccfc: seat_rest_film.png the same bytes; sal_3x_rest_film.png the same bytes. px that differ: 0 and 0.
+Z124 0ba05737b437261a5a538001508db10100b2c64e: seat_rest_film.png the same bytes; sal_3x_rest_film.png the same bytes. px that differ: 0 and 0.
+Posed values of Sal's head on film at that frame, 42fc04de against 0ba05737 (`sal_3x_rest_film.posed.json`): 70 face shapes, 0 differ; 8 parts' places and turns, 0 differ.
