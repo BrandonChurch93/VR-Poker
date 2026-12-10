@@ -1,0 +1,8 @@
+AssertionError: dark px of the mouth's piece in the boxes at the picture's right and left corners (hollow 11; hollow 1): expected [ 11, 1 ] to deeply equal [ +0, +0 ]
+AssertionError: dark px over the tooth tops in 15 of 132 columns, the tallest run 3 px: expected 29 to be less than or equal to 0
+AssertionError: the dark at the corners stands 0.076 (left) and 0.096 (right) of the mouth's width, the row 0.828 of it: expected { Object (left, right, ...) } to deeply equal { left: true, right: true, row: true }
+AssertionError: the end bands stand 0.756 (left) and 0.805 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+AssertionError: the end tenths stand 0.673 (left) and 0.668 (right) of the middle tenth's height: expected { left: false, right: true } to deeply equal { left: true, right: true }
+AssertionError: the lip's top band stands at 162.5 and its box at 153.2: 1.06 against the copy's 1.18: expected 0.11999999999999988 to be less than or equal to 0.050000001
+AssertionError: the outermost 8 in 100 stand 0.712 (left) and 0.805 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+AssertionError: the upper teeth stand at 170.1 and the lip's top band at 162.5: 1.047 against the copy's 0.986: expected 0.06099999999999994 to be less than or equal to 0.050000001

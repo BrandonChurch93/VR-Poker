@@ -1,0 +1,9 @@
+MAIL 200, second mouth's builder, B5485 (4), apart draw 1 of 2: cfc, colour alone. Clock 5:24 PM MT. Nothing named.
+cfc (film 01c51af6; normalShare 0, linear 0.142,0.071,0.083, rings 1 to 4) on bcbbbe7ce, film page rows. MEASURED: ENVV="DONNIE_MOUTHPAGE_FILM=/tmp/s104/cfc.film.glb" bash /tmp/don/cap.sh bcbbbe7cec31e2bd19432646fd0917d77837c39b /tmp/s104/page_cfc.film.log tests/world.donnie.mouthpage -t "film"; 8 failed | 8 passed | 15 skipped, 588 s, ended 5:23:00 PM. Row 1's time 379.5 s of 480 s.
+BAR 1 NOT MET: pits 11 px right (mean Lum 20.8, least 9.5), 1 px left (Lum 28.3). Base 38 and 27; cf1 0 and 0. My forecast for colour alone was 12 and 5.
+BAR 2 MET: red rows 1, 5, 7, 8, 9, 12, 13, 15; none new.
+BAR 3 MET: row 13 as the base, line for line.
+The peak's side moves are the colour's: rows 1, 7, 8 read on cfc as on cf1, line for line (29 px, tallest run 3; 1.047; 1.06).
+cfn (turned normals alone, film da25b58b) began 5:23:04 PM; its rows by mail at about 5:34 PM.
+Tools branch scratch/mouth_builder_second-tools at 1156c3861fbc7bb37afe0c7b1e2763ec134483de: b5485/ (cornerFill.tool.diff, b4.sh, cfstill.sh, the three fits, page_cf1.film.log, cf1.assert).
+Free memory 7,172 MB, disk 3,219 MB (5:23 PM).
