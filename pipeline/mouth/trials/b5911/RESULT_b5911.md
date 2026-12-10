@@ -50,7 +50,7 @@ Its bars, named, with what the sums say and what they do not:
   by sum (2 more) if the move also stands there.** How a build would bind the move to the widest speech alone: UNKNOWN, not summed.
 - (G6) each moved row 1.9 to 2.1 mm inside after its move: **the three far rows would lie 4.77 to 8.18 mm inside, outside the span.** I move
   no bar: as worded, Form W reads red on (G6) for those three rows, and (G6) is already NOT MET on the form of 42 (6 rows and 4 rows).
-- (G2) both sides THROUGH 0 px in 24 reads: stays NOT MET whatever W does: at the widest speech the form of 42 leaves 43124 and 43125
+- (G2) both sides THROUGH 0 px in 24 reads: stays NOT MET whatever W does: at the widest speech the form of 42 leaves 43125 and 43124
   through (841 and 691 cells from E0, band42.out) and at the laugh 595 of the band's 1,665 points stay outside (Report 354). W takes away
   only the three triangles' share (from E0 at the widest speech 376 + 273 + 148 of 2,329 cells, band42.out). Not laid.
 - (G1) one side THROUGH 0 px in 24 reads, and (B3) PAST BACK no more than VT102f: **at risk and not forecast.** A deeper row turns the 15
