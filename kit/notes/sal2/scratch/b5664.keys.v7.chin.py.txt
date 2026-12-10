@@ -1,0 +1,30 @@
+# SCRATCH B5664 (2): under the chin, by part: as it stands and with collarYield held at 1.
+import json, numpy as np
+from PIL import Image
+SRC={('film','asis'):'/tmp/k/keys/v6/d',('rough','asis'):'/tmp/k/keys/v7/asis',('film','held'):'/tmp/k/keys/v7/held',('rough','held'):'/tmp/k/keys/v7/held'}
+def load(tier,var,age):
+    d=SRC[(tier,var)]; b=f'{d}/{tier}.age{age:02d}'
+    ids=np.asarray(Image.open(b+'.ids.png').convert('RGB')).astype(int); j=json.load(open(b+'.json')); pic=np.asarray(Image.open(b+'.png').convert('RGB')).astype(int)
+    idx=ids[...,0]+ids[...,1]*256-1; idx[ids[...,2]>128]=-1
+    return idx,j['meshes'],pic
+for tier in ('film','rough'):
+    for age in (29,58,68):
+        got={}
+        for var in ('asis','held'):
+            idx,meshes,pic=load(tier,var,age)
+            name={m['j']:m['name'] for m in meshes}; path={m['j']:m['path'] for m in meshes}
+            head=[j for j in name if 'sal_head_mount' in path[j] and name[j]=='head']
+            hm=np.isin(idx,head); ys,xs=np.nonzero(hm); own=int(ys.max()); chin=own if var=='asis' else got['asis'][2]
+            z=idx[chin-25:chin+46,580:701]
+            cnt={}
+            for j in np.unique(z):
+                n='none' if j<0 else name.get(int(j),str(j)); cnt[n]=cnt.get(n,0)+int((z==j).sum())
+            got[var]=(idx,pic,chin,cnt,name)
+            top=sorted(cnt.items(),key=lambda kv:-kv[1])[:7]
+            print(f"{tier} age {age} {var}: own chin row {own}, zone by row {chin}; zone x 580..700, y {chin-25}..{chin+45} ({z.size} px): sal_shirt {cnt.get('sal_shirt',0)}, sal_tie {cnt.get('sal_tie',0)}; by part {top}")
+        a,h=got['asis'],got['held']
+        dp=(np.abs(a[1]-h[1]).max(-1)>0); di=(a[0]!=h[0])
+        c=a[2]; zs=(slice(c-25,c+46),slice(580,701))
+        ys,xs=np.nonzero(di)
+        box=f"x {xs.min()}..{xs.max()}, y {ys.min()}..{ys.max()}" if len(ys) else "none"
+        print(f"   {tier} age {age}, held against as it stands: picture px differing {int(dp.sum())} (in the zone {int(dp[zs].sum())}); by-part px differing {int(di.sum())} (in the zone {int(di[zs].sum())}), their box {box}")

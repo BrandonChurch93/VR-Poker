@@ -1,0 +1,8 @@
+SCRATCH B5664 (1): the turn's knobs, as tried on 8970c069 (never committed; taken out of the tree at 10:44 PM MT).
+keys.ts, keysHandOver: two more arguments after guard: turnRad = 0, swingRad = 0. Before the two rounds:
+  if (turnRad !== 0) { const c = Math.cos(turnRad), sn = Math.sin(turnRad), hx = headX, hz = headZ; headX = hx * c + hz * sn; headZ = -hx * sn + hz * c; }
+  if (swingRad !== 0) { upper.getWorldPosition(_hS); hand.getWorldPosition(_hB); _hU.subVectors(_hB, _hS);
+    if (_hU.lengthSq() > 1e-12) { _hQ.setFromAxisAngle(_hU.normalize(), swingRad); turnInRoom(upper, _hQ); } }
+keys.ts: keysTurnAt(age) = { turn: KT deg * r, swing: KS deg * r }, r = 0 till age KA0, smooth up to 1 at KA1, 1 till KA2, smooth down to 0 at KA3 (env KT, KS, KA0..KA3).
+man.ts: keysAge = safeTick - keysMove.since where isKeysPlan is set; the call of keysHandOver given keysTurnAt(keysAge).turn and .swing.
+The read: zz.keysturn.test.ts (copied into tests/, run with --project unit, removed).

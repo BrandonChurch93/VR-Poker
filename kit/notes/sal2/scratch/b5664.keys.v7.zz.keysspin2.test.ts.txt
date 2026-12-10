@@ -1,0 +1,60 @@
+// SCRATCH B5664 (1): at the let go (age 58), the drawn hand as it stands, turned whole about the upright line through the hold by every degree: the points inside a piece of his money, the bones under its top.
+import * as THREE from "three";
+import { afterEach, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { kindOf } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
+import { readTheList } from "../src/sound/testing/listread";
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const mm = (x: number) => (x * 1000).toFixed(1);
+for (const seed of [7]) for (const tier of ["film"] as const) it(`${tier} seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  off.push(registerSalHandSteps(man, config));
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  while (!(world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost")) night.engine.step(1);
+  const bones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
+  const names = new Set(bones.map((b) => b.name));
+  const skins: { mesh: THREE.SkinnedMesh; idx: number[] }[] = [];
+  man.root.traverse((o) => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh) return; const si = m.geometry.getAttribute("skinIndex"), sw = m.geometry.getAttribute("skinWeight"); if (!si || !sw) return; const idx: number[] = [];
+    for (let i = 0; i < si.count; i++) { let w = 0; for (let k = 0; k < 4; k++) { const b = m.skeleton.bones[si.getComponent(i, k)]; if (b && names.has(b.name)) w += sw.getComponent(i, k); } if (w > 0.5) idx.push(i); }
+    if (idx.length) skins.push({ mesh: m, idx }); });
+  let since = -1;
+  for (let i = 0; i < 400; i++) {
+    const sal = world.men.Sal!; if (since < 0 && sal.action === "take the keys") since = sal.actionSince;
+    if (since >= 0 && world.tick - since === 58) break;
+    night.engine.step(1);
+  }
+  man.drawAt(world, world.tick); man.root.updateMatrixWorld(true);
+  const H = new THREE.Vector3(), W = new THREE.Vector3(), C = new THREE.Vector3(), v = new THREE.Vector3(), loc = new THREE.Vector3();
+  man.body.holds.R.getWorldPosition(H); man.root.getObjectByName("hand_R")!.getWorldPosition(W); man.root.getObjectByName("middle_1_R")!.getWorldPosition(C);
+  const head = Math.atan2(C.x - W.x, C.z - W.z);
+  const boxes = (world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.owner === "Sal" && t.where === "table").map((t) => ({ size: kindOf(t.kind).size, p: new THREE.Vector3(t.p[0], t.p[1], t.p[2]), qi: new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert() }));
+  const who: string[] = []; const pts: THREE.Vector3[] = []; for (const s of skins) for (const ix of s.idx) { const si = s.mesh.geometry.getAttribute("skinIndex"), sw = s.mesh.geometry.getAttribute("skinWeight"); let bw = 0, bn = ""; for (let k = 0; k < 4; k++) if (sw.getComponent(ix, k) > bw) { bw = sw.getComponent(ix, k); bn = s.mesh.skeleton.bones[si.getComponent(ix, k)].name; } who.push(`${s.mesh.name}:${bn}`); pts.push(s.mesh.getVertexPosition(ix, new THREE.Vector3()).applyMatrix4(s.mesh.matrixWorld).sub(H)); }
+  const bps = bones.map((b) => b.getWorldPosition(new THREE.Vector3()).sub(H));
+  // the hand's reach about the hold, in its own frame (along its length, toward the little finger)
+  const ax = new THREE.Vector3(Math.sin(head), 0, Math.cos(head)), lf = new THREE.Vector3(-Math.cos(head), 0, Math.sin(head));
+  let a0 = 9, a1 = -9, l0 = 9, l1 = -9, y0 = 9, y1 = -9; for (const p of pts) { const a = p.dot(ax), l = p.dot(lf); a0 = Math.min(a0, a); a1 = Math.max(a1, a); l0 = Math.min(l0, l); l1 = Math.max(l1, l); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+  // the nearest face of a piece to the hold, seen from above
+  let near = 9; for (const b of boxes) { loc.copy(H).sub(b.p).applyQuaternion(b.qi); const dx = Math.max(0, Math.abs(loc.x) - b.size[0] / 2), dz = Math.max(0, Math.abs(loc.z) - b.size[2] / 2); near = Math.min(near, Math.hypot(dx, dz)); }
+  const tally: Record<string, Record<string, number>> = {};
+  const count = (turn: number, tag = "") => { const c = Math.cos(turn), s = Math.sin(turn); let skin = 0, under = 0; let pi = -1;
+    for (const p of pts) { pi++; v.set(H.x + p.x * c + p.z * s, H.y + p.y, H.z - p.x * s + p.z * c); for (const b of boxes) { loc.copy(v).sub(b.p).applyQuaternion(b.qi); if (Math.min(b.size[0] / 2 - Math.abs(loc.x), b.size[1] / 2 - Math.abs(loc.y), b.size[2] / 2 - Math.abs(loc.z)) > 0.0001) { skin++; if (tag) { (tally[tag] ??= {})[who[pi]] = ((tally[tag] ??= {})[who[pi]] ?? 0) + 1; } break; } } }
+    for (const p of bps) { v.set(H.x + p.x * c + p.z * s, H.y + p.y, H.z - p.x * s + p.z * c); let top = -9; for (const b of boxes) { loc.copy(v).sub(b.p).applyQuaternion(b.qi); if (Math.abs(loc.x) <= b.size[0] / 2 && Math.abs(loc.z) <= b.size[2] / 2) top = Math.max(top, b.p.y + b.size[1] / 2); } if (top > -9 && v.y < top) under++; }
+    return { skin, under }; };
+  let best = { turn: 0, skin: 1e9, under: 0 }; const zero: number[] = []; const line: string[] = [];
+  for (let d = -180; d < 180; d++) { const r = count((d * Math.PI) / 180); if (r.skin < best.skin) best = { turn: d, ...r }; if (r.skin === 0 && r.under === 0) zero.push(d); if (d % 15 === 0) line.push(`${d}: ${r.skin}/${r.under}`); }
+  console.log(`KSPIN ${tier} seed ${seed}, age 58: hold ${mm(H.x)},${mm(H.y - TABLE.feltY)},${mm(H.z)}; the nearest face of a piece to the hold seen from above ${mm(near)} mm; the hand heads ${((head * 180) / Math.PI).toFixed(1)} deg; its ${pts.length} points about the hold: along its length ${mm(a0)} to ${mm(a1)}, toward the little finger ${mm(l0)} to ${mm(l1)}, up ${mm(y0)} to ${mm(y1)}; as it stands ${JSON.stringify(count(0))}; turned whole about the hold (deg toward +x: points inside/bones under) ${line.join(", ")}; the least points inside ${best.skin} at ${best.turn} deg (bones under ${best.under}); turns with none inside and none under: ${zero.length ? `${zero[0]} to ${zero[zero.length - 1]} (${zero.length})` : "none"}`);
+  for (const d of [0, 30, 45, 60, 75]) count((d * Math.PI) / 180, String(d));
+  console.log("KWHO " + JSON.stringify(tally));
+  expect(1).toBe(1);
+}, 600_000);

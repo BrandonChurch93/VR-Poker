@@ -1,0 +1,77 @@
+// SCRATCH B5664 (1): the turn's experiment: per age, the hand against his money, the arm's headings, the wrist, the hold's miss.
+import * as THREE from "three";
+import { afterEach, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { keysHoldAt } from "../src/scenes/sal/built/keys";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { kindOf } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
+import { readTheList } from "../src/sound/testing/listread";
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const mm = (x: number) => (x * 1000).toFixed(1);
+const SEEDS = (process.env.KM_SEEDS ?? "7").split(",").map(Number);
+const TIERS = (process.env.KM_TIERS ?? "rough").split(",") as ("film" | "rough")[];
+const deg = (r: number) => ((r * 180) / Math.PI).toFixed(1);
+for (const seed of SEEDS) for (const tier of TIERS) it(`${tier} seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  off.push(registerSalHandSteps(man, config));
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  while (!(world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost")) night.engine.step(1);
+  const bones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
+  const names = new Set(bones.map((b) => b.name));
+  const skins: { mesh: THREE.SkinnedMesh; idx: number[] }[] = [];
+  man.root.traverse((o) => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh) return; const si = m.geometry.getAttribute("skinIndex"), sw = m.geometry.getAttribute("skinWeight"); if (!si || !sw) return; const idx: number[] = [];
+    for (let i = 0; i < si.count; i++) { let w = 0; for (let k = 0; k < 4; k++) { const b = m.skeleton.bones[si.getComponent(i, k)]; if (b && names.has(b.name)) w += sw.getComponent(i, k); } if (w > 0.5) idx.push(i); }
+    if (idx.length) skins.push({ mesh: m, idx }); });
+  const g = (n: string) => man.root.getObjectByName(n)!;
+  const up = g("upper_arm_R"), fo = g("forearm_R"), ha = g("hand_R"), cup = g("middle_1_R");
+  const v = new THREE.Vector3(), loc = new THREE.Vector3(), S = new THREE.Vector3(), E = new THREE.Vector3(), W = new THREE.Vector3(), C = new THREE.Vector3(), H = new THREE.Vector3(), prevH = new THREE.Vector3();
+  const e = new THREE.Euler(0, 0, 0, "YXZ");
+  let boneUnder = 0, skinIn = 0, since = -1, stepMost = 0, missMost = 0, flexM = 0, radM = 0, ulnM = 0, elbowTop = -9, lowBone = 9, palmTilt = 0;
+  let from: [number, number, number] | null = null; let elbowIn = 0, elbowInLow = 9, elbowStep = 0, wristStep = 0; const pE = new THREE.Vector3(), pW = new THREE.Vector3(); const skinAges: number[] = [];
+  const rows: string[] = []; const det: string[] = [];
+  for (let i = 0; i < 400; i++) {
+    const sal = world.men.Sal!; if (since < 0 && sal.action === "take the keys") since = sal.actionSince;
+    const age = since < 0 ? -1 : world.tick - since;
+    man.drawAt(world, world.tick); man.root.updateMatrixWorld(true);
+    if (since >= 0 && age <= 84) {
+      const keys = (world.things.list as Thing[]).find((t) => t && t.kind === "keys")!;
+      const d = keys.data as Record<string, unknown>;
+      const boxes = (world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.owner === "Sal" && t.where === "table").map((t) => ({ t, size: kindOf(t.kind).size, p: new THREE.Vector3(t.p[0], t.p[1], t.p[2]), qi: new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert() }));
+      let n = 0, lo = 9;
+      for (const f of bones) { f.getWorldPosition(v); lowBone = Math.min(lowBone, v.y - TABLE.feltY); let top = -9; for (const b of boxes) { loc.copy(v).sub(b.p).applyQuaternion(b.qi); if (Math.abs(loc.x) <= b.size[0] / 2 && Math.abs(loc.z) <= b.size[2] / 2) top = Math.max(top, b.p.y + b.size[1] / 2); } if (top > -9) { lo = Math.min(lo, v.y - top); if (v.y < top) n++; } }
+      let s0 = 0;
+      for (const s of skins) for (const ix of s.idx) { s.mesh.getVertexPosition(ix, v).applyMatrix4(s.mesh.matrixWorld); for (const b of boxes) { loc.copy(v).sub(b.p).applyQuaternion(b.qi); const dd = Math.min(b.size[0] / 2 - Math.abs(loc.x), b.size[1] / 2 - Math.abs(loc.y), b.size[2] / 2 - Math.abs(loc.z)); if (dd > 0.0001) { s0++; if (process.env.KDET && (age === 5 || age === 52 || age === 58 || age === 62)) { const si = s.mesh.geometry.getAttribute("skinIndex"), sw = s.mesh.geometry.getAttribute("skinWeight"); let bw = 0, bn = ""; for (let k = 0; k < 4; k++) if (sw.getComponent(ix, k) > bw) { bw = sw.getComponent(ix, k); bn = s.mesh.skeleton.bones[si.getComponent(ix, k)].name; } det.push(`age ${age}: point ${ix} (${bn}) at ${mm(v.x)},${mm(v.y - TABLE.feltY)},${mm(v.z)} in ${b.t.id} (${b.t.kind}) centre ${mm(b.p.x)},${mm(b.p.y - TABLE.feltY)},${mm(b.p.z)} depth ${mm(dd)}`); } break; } } }
+      boneUnder += n; skinIn += s0;
+      up.getWorldPosition(S); fo.getWorldPosition(E); ha.getWorldPosition(W); cup.getWorldPosition(C); man.body.holds.R.getWorldPosition(H);
+      e.setFromQuaternion(ha.quaternion, "YXZ");
+      const flex = Math.abs(e.x), rad = Math.max(0, -e.z), uln = Math.max(0, e.z);
+      flexM = Math.max(flexM, flex); radM = Math.max(radM, rad); ulnM = Math.max(ulnM, uln);
+      const step = age > 0 ? H.distanceTo(prevH) : 0; stepMost = Math.max(stepMost, step); prevH.copy(H);
+      let miss = NaN;
+      if (d.mvSeat === "Sal" && typeof d.mvSince === "number" && age >= 29 && age <= 58) {
+        if (!from) from = [Number(d.mvFx), Number(d.mvFy), Number(d.mvFz)];
+        const to: [number, number, number] = d.path === true ? [Number(d.toX), from[1], Number(d.toZ)] : [keys.p[0], keys.p[1], keys.p[2]];
+        const t = keysHoldAt(from, to, from, age);
+        miss = Math.hypot(H.x - t[0], H.y - t[1], H.z - t[2]); missMost = Math.max(missMost, miss);
+      }
+      const elbowUp = E.y - TABLE.feltY; if (Math.hypot(E.x, E.z) < TABLE.radius && elbowUp < 0) { elbowIn++; elbowInLow = Math.min(elbowInLow, elbowUp); } if (age > 0) { elbowStep = Math.max(elbowStep, E.distanceTo(pE)); wristStep = Math.max(wristStep, W.distanceTo(pW)); } pE.copy(E); pW.copy(W); if (s0) skinAges.push(age); if (age >= 29 && age <= 66) elbowTop = Math.max(elbowTop, elbowUp);
+      const elbow = Math.acos(Math.max(-1, Math.min(1, S.clone().sub(E).normalize().dot(W.clone().sub(E).normalize()))));
+      const tilt = Math.asin(Math.max(-1, Math.min(1, (C.y - W.y) / C.distanceTo(W)))); if (age >= 29 && age <= 58) palmTilt = Math.max(palmTilt, Math.abs(tilt));
+      if (age % 4 === 0 || age === 29 || age === 58 || n || s0) rows.push(`${age}: under ${n} (least ${lo > 8 ? "-" : mm(lo)}) skin ${s0}; fore heads ${deg(Math.atan2(W.x - E.x, W.z - E.z))} hand heads ${deg(Math.atan2(C.x - W.x, C.z - W.z))} tilt ${deg(tilt)}; wrist flex ${deg(flex)} rad ${deg(rad)} uln ${deg(uln)}; elbow ${deg(elbow)} deg, ${mm(elbowUp)} over felt at ${mm(E.x)},${mm(E.z)}; hold ${mm(H.x)},${mm(H.y - TABLE.feltY)},${mm(H.z)} step ${mm(step)} miss ${Number.isNaN(miss) ? "-" : mm(miss)}`);
+    }
+    if (since >= 0 && age >= 84) break;
+    night.engine.step(1);
+  }
+  console.log(`KT ${tier} seed ${seed} KT=${process.env.KT} KS=${process.env.KS} ramp ${process.env.KA0},${process.env.KA1},${process.env.KA2},${process.env.KA3}\n` + (process.env.KROWS ? rows.join("\n") + "\n" : "") + det.join("\n") + "\n" + `KTSUM ${tier} seed ${seed} KT=${process.env.KT} KS=${process.env.KS}: bones under ${boneUnder}; skin in ${skinIn}; hold step most ${mm(stepMost)}; hold miss most (29..58) ${mm(missMost)}; wrist most flex ${deg(flexM)} rad ${deg(radM)} uln ${deg(ulnM)}; elbow highest (29..66) ${mm(elbowTop)} over felt; lowest hand bone ${mm(lowBone)} over felt; hand tilt most (29..58) ${deg(palmTilt)}; elbow bone under the felt inside the table's edge ${elbowIn} ticks (lowest ${elbowIn ? mm(elbowInLow) : "-"}); elbow's largest step ${mm(elbowStep)}; wrist's largest step ${mm(wristStep)}; skin ages ${skinAges.join(",")}`);
+  expect(1).toBe(1);
+}, 600_000);

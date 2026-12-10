@@ -1,0 +1,89 @@
+// SCRATCH B5664 (2): parts.mjs with env HOLD=1: the morph collarYield held at 1 on every mesh that has it (a getter on its influence), before any step.
+// SCRATCH B5544 (4): the keys' take from the seat in drawn steps. night.first, env SEED (7), the made-up player; the page is stepped
+// (no draw) till keys_lost is shown, then stepped to each of the ages in env AGES (ticks counted from the action's first tick = keys_lost + 1) are kept.
+// No file of the tree is written.   node take.mjs <out dir> <tier>
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { launch } from "/home/user/workspace/vr/tools/lib/browser.mjs";
+const ROOT = "/home/user/workspace/vr";
+const out = process.argv[2];
+const tier = process.argv[3] ?? "film";
+const SEED = +(process.env.SEED ?? 7), WANT = +(process.env.LOST ?? 72515);
+const AGES = (process.env.AGES ?? "10,20,29,44,58,68").split(",").map(Number);
+const W = 1280, H = 960, port = 4197;
+const vite = spawn("./node_modules/.bin/vite", ["--port", String(port), "--strictPort", "--host", "127.0.0.1"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+const stop = () => { try { process.kill(-vite.pid); } catch { /* gone */ } };
+process.on("exit", stop);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const base = `http://127.0.0.1:${port}/`;
+let up = false;
+for (let i = 0; i < 240 && !up; i++) { try { up = (await fetch(base)).ok; } catch { /* not yet */ } if (!up) await wait(250); }
+if (!up) { console.error("vite did not come up"); process.exit(1); }
+fs.mkdirSync(out, { recursive: true });
+const { browser, page, consoleLines } = await launch({ width: W, height: H });
+let patched = 0;
+await page.route("**/src/capture/api.ts*", async (route) => {
+  const got = await route.fetch(); let text = await got.text();
+  const a = "gameScene = now.scene;";
+  if (text.includes(a)) { text = text.replace(a, a + " window.__gs = now.scene; window.__THREE = THREE; window.__rr = renderer;"); patched++; }
+  await route.fulfill({ response: got, body: text });
+});
+const t0 = Date.now();
+await page.goto(`${base}?mode=capture&tier=${tier}&w=${W}&h=${H}&seed=${SEED}&preset=night.first&captions=0`);
+await page.waitForFunction(() => window.vrPoker, null, { timeout: 300000 });
+await page.evaluate(async () => { await window.vrPoker.ready; });
+console.log(`${tier} ready ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+const held = await page.evaluate((HOLDIT) => { window.__held = () => []; if (!HOLDIT) return []; const s = window.__gs; const out = []; s.scene.traverse((o) => { if (o.isMesh && o.morphTargetDictionary && o.morphTargetDictionary.collarYield !== undefined && o.morphTargetInfluences) { const i = o.morphTargetDictionary.collarYield; Object.defineProperty(o.morphTargetInfluences, i, { get: () => 1, set: () => {}, configurable: true, enumerable: true }); out.push(o.name + ":" + i + "=" + o.morphTargetInfluences[i]); } }); window.__held = () => { const r = []; s.scene.traverse((o) => { if (o.isMesh && o.morphTargetDictionary && o.morphTargetDictionary.collarYield !== undefined) r.push(o.name + " " + o.morphTargetInfluences[o.morphTargetDictionary.collarYield]); }); return r; }; return out; }, process.env.HOLD === "1");
+console.log("HELD " + JSON.stringify(held));
+const found = await page.evaluate(() => {
+  const v = window.vrPoker; const auto = v.setAutoplay(true);
+  const shown = (k) => v.state().game.happenings.some((h) => h.kind === k);
+  let lost = -1; const t = performance.now();
+  for (let i = 0; i < 400000 && !v.state().game.over; i++) { v.step(1); if (shown("keys_lost")) { lost = v.state().tick; break; } }
+  const k = v.state().things.list.find((x) => x && x.kind === "keys");
+  return { auto, lost, ms: performance.now() - t, keys: k ? [...k.p] : null, over: v.state().game.over, tick: v.state().tick };
+});
+console.log(`autoplay ${found.auto}; keys_lost shown at tick ${found.lost} (the row's read: ${WANT}); stepped in ${(found.ms / 1000).toFixed(1)} s; the keys at ${found.keys ? found.keys.map((x) => (x * 1000).toFixed(1)) : "none"}; over ${found.over}`);
+if (found.lost !== WANT) { console.log("NOT THE NIGHT THE ROW READ: stopped"); await browser.close(); stop(); process.exit(2); }
+// MEASURED in Node (zz.keyssparse.test.ts, rough, seed 7): his 27 bones (right arm, hand, spine, neck, head) at the kept ages stand
+// 0.000 mm from where they stand when every tick is drawn, when only the kept ticks are drawn. So only the kept ages are drawn here.
+let at = -1; // the page stands at tick lost + 1 + at
+for (const age of [...AGES].sort((x, y) => x - y)) {
+  const t1 = Date.now();
+  const got = await page.evaluate((n) => {
+    const v = window.vrPoker; if (n > 0) v.step(n); const url = v.still("eyes"); const w = v.state();
+    const k = w.things.list.find((x) => x && x.kind === "keys");
+    // SCRATCH B5621 (3): one flat-colour picture by part at this tick (every mesh its own colour, no light, no fog), and the eye.
+    const T = window.__THREE, renderer = window.__rr, s = window.__gs, W = renderer.domElement.width, H = renderer.domElement.height;
+    const all = []; s.scene.traverse((o) => { if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.material) all.push(o); });
+    const pathOf = (o) => { const p = []; for (let q = o; q; q = q.parent) p.push(q.name || q.type); return p.reverse().join("/"); };
+    const kept = all.map((o) => o.material), vis = all.map((o) => o.visible), bg = s.scene.background, fog = s.scene.fog;
+    const shown = all.map((o) => { let x = true; for (let q = o; q; q = q.parent) if (!q.visible) x = false; return x; });
+    all.forEach((o, j) => { if (!o.isMesh) o.visible = false; else o.material = new T.MeshBasicMaterial({ color: new T.Color(((j + 1) & 255) / 255, (((j + 1) >> 8) & 255) / 255, 0), fog: false, toneMapped: false, side: Array.isArray(kept[j]) ? T.FrontSide : kept[j].side }); });
+    s.scene.background = new T.Color(0, 0, 1); s.scene.fog = null;
+    const rt = new T.WebGLRenderTarget(W, H, { depthBuffer: true, colorSpace: T.NoColorSpace }); const was = renderer.getRenderTarget(); const tm = renderer.toneMapping; const ocs = renderer.outputColorSpace; renderer.toneMapping = T.NoToneMapping; renderer.outputColorSpace = T.LinearSRGBColorSpace;
+    s.scene.updateMatrixWorld(true); s.camera.updateMatrixWorld(true);
+    renderer.setRenderTarget(rt); renderer.clear(); renderer.render(s.scene, s.camera);
+    const buf = new Uint8Array(W * H * 4); renderer.readRenderTargetPixels(rt, 0, 0, W, H, buf); renderer.setRenderTarget(was); renderer.toneMapping = tm; renderer.outputColorSpace = ocs; rt.dispose();
+    all.forEach((o, j) => { o.material.dispose(); o.material = kept[j]; o.visible = vis[j]; }); s.scene.background = bg; s.scene.fog = fog;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const cx = cv.getContext("2d"); const im = cx.createImageData(W, H);
+    for (let y = 0; y < H; y++) im.data.set(buf.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4);
+    for (let i = 3; i < im.data.length; i += 4) im.data[i] = 255;
+    cx.putImageData(im, 0, 0);
+    const cam = { fov: s.camera.fov, aspect: s.camera.aspect, near: s.camera.near, far: s.camera.far, at: s.camera.getWorldPosition(new T.Vector3()).toArray(), q: s.camera.getWorldQuaternion(new T.Quaternion()).toArray(), W, H };
+    return { heldNow: window.__held(), tick: w.tick, keys: k ? [...k.p] : null, url, ids: cv.toDataURL("image/png"), cam, meshes: all.map((o, j) => ({ j, name: o.name, path: pathOf(o), mesh: !!o.isMesh, shown: shown[j], mat: Array.isArray(kept[j]) ? "many" : kept[j].name || kept[j].type })) };
+  }, age - at);
+  fs.writeFileSync(path.join(out, `${tier}.age${String(age).padStart(2, "0")}.ids.png`), Buffer.from(got.ids.split(",")[1], "base64"));
+  fs.writeFileSync(path.join(out, `${tier}.age${String(age).padStart(2, "0")}.json`), JSON.stringify({ cam: got.cam, meshes: got.meshes, tick: got.tick }));
+  console.log(`YIELD age ${age}: ${JSON.stringify(got.heldNow)}`);
+  console.log(`CAM age ${age}: ${JSON.stringify(got.cam)}`);
+  at = age;
+  fs.writeFileSync(path.join(out, `${tier}.age${String(age).padStart(2, "0")}.png`), Buffer.from(got.url.split(",")[1], "base64"));
+  console.log(`kept age ${age}: tick ${got.tick} (wanted ${found.lost + 1 + age}), the world's keys at ${got.keys.map((x) => (x * 1000).toFixed(1))}; the still took ${((Date.now() - t1) / 1000).toFixed(1)} s; ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  if (got.tick !== found.lost + 1 + age) { console.log("NOT THE TICK WANTED: stopped"); await browser.close(); stop(); process.exit(3); }
+}
+for (const l of consoleLines.filter((l) => /error/i.test(l)).slice(0, 6)) console.log("page: " + l.slice(0, 300));
+await browser.close();
+stop();
+process.exit(0);

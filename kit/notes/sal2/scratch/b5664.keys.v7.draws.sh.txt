@@ -1,0 +1,8 @@
+#!/bin/bash
+cd /home/user/workspace/vr
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men AGES=29,58,68 SEED=7 LOST=72515
+mkdir -p /tmp/k/keys/v7/asis /tmp/k/keys/v7/held
+node /tmp/k/keys/v7/hold.mjs /tmp/k/keys/v7/asis rough > /tmp/k/keys/v7/asis.rough.log 2>&1; echo "asis rough $?"; sleep 10
+HOLD=1 node /tmp/k/keys/v7/hold.mjs /tmp/k/keys/v7/held film > /tmp/k/keys/v7/held.film.log 2>&1; echo "held film $?"; sleep 10
+HOLD=1 node /tmp/k/keys/v7/hold.mjs /tmp/k/keys/v7/held rough > /tmp/k/keys/v7/held.rough.log 2>&1; echo "held rough $?"
+echo DONE

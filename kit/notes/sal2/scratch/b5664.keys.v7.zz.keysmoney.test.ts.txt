@@ -1,0 +1,65 @@
+// SCRATCH B5664 (1): the right hand against his money through the keys' part: bones under the pile's top, drawn skin inside a piece's box.
+import * as THREE from "three";
+import { afterEach, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { kindOf } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
+import { readTheList } from "../src/sound/testing/listread";
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const mm = (x: number) => (x * 1000).toFixed(1);
+const SEEDS = (process.env.KM_SEEDS ?? "7,3").split(",").map(Number);
+const TIERS = (process.env.KM_TIERS ?? "film,rough").split(",") as ("film" | "rough")[];
+for (const seed of SEEDS) for (const tier of TIERS) it(`${tier} seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  off.push(registerSalHandSteps(man, config));
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  while (!(world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost")) night.engine.step(1);
+  const lost = world.tick;
+  const bones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
+  const names = new Set(bones.map((b) => b.name));
+  const skins: { mesh: THREE.SkinnedMesh; idx: number[] }[] = [];
+  man.root.traverse((o) => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh) return; const si = m.geometry.getAttribute("skinIndex"), sw = m.geometry.getAttribute("skinWeight"); if (!si || !sw) return; const idx: number[] = [];
+    for (let i = 0; i < si.count; i++) { let w = 0; for (let k = 0; k < 4; k++) { const b = m.skeleton.bones[si.getComponent(i, k)]; if (b && names.has(b.name)) w += sw.getComponent(i, k); } if (w > 0.5) idx.push(i); }
+    if (idx.length) skins.push({ mesh: m, idx }); });
+  console.log(`KM ${tier} seed ${seed}: keys_lost ${lost}; hand bones ${bones.length}; hand skin: ${skins.map((s) => `${s.mesh.name} ${s.idx.length} points`).join(", ")}`);
+  const v = new THREE.Vector3(), loc = new THREE.Vector3(), q = new THREE.Quaternion(), tp = new THREE.Vector3();
+  const per: string[] = []; let boneUnder = 0, skinIn = 0, skinIn1 = 0, deepest = 0, deepAt = "", leastBone = 9, leastAt = "";
+  let since = -1;
+  for (let i = 0; i < 400; i++) {
+    const sal = world.men.Sal!; if (since < 0 && sal.action === "take the keys") since = sal.actionSince;
+    const age = since < 0 ? -1 : world.tick - since;
+    man.drawAt(world, world.tick); man.root.updateMatrixWorld(true);
+    if (since >= 0 && age <= 84) {
+      const money = (world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.owner === "Sal" && t.where === "table");
+      const boxes = money.map((t) => ({ t, size: kindOf(t.kind).size, p: new THREE.Vector3(t.p[0], t.p[1], t.p[2]), qi: new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert() }));
+      let n = 0, lo = 9, lob = "";
+      for (const f of bones) { f.getWorldPosition(v); let top = -9; for (const b of boxes) { loc.copy(v).sub(b.p).applyQuaternion(b.qi); if (Math.abs(loc.x) <= b.size[0] / 2 && Math.abs(loc.z) <= b.size[2] / 2) top = Math.max(top, b.p.y + b.size[1] / 2); } if (top > -9) { const h = v.y - top; if (h < lo) { lo = h; lob = f.name; } if (h < 0) n++; } }
+      boneUnder += n; if (lo < leastBone) { leastBone = lo; leastAt = `${lob} age ${age}`; }
+      let s0 = 0, s1 = 0, dp = 0;
+      for (const s of skins) for (const ix of s.idx) { s.mesh.getVertexPosition(ix, v).applyMatrix4(s.mesh.matrixWorld); for (const b of boxes) { loc.copy(v).sub(b.p).applyQuaternion(b.qi); const d = Math.min(b.size[0] / 2 - Math.abs(loc.x), b.size[1] / 2 - Math.abs(loc.y), b.size[2] / 2 - Math.abs(loc.z)); if (d > 0) { s0++; if (d > 0.001) s1++; if (d > dp) dp = d; break; } } }
+      skinIn += s0; skinIn1 += s1; if (dp > deepest) { deepest = dp; deepAt = `age ${age}`; }
+      if (n || s0) per.push(`${age}: bones ${n} (least ${mm(lo)}), skin ${s0}/${s1} deepest ${mm(dp)}`);
+      if (age === 58 || age === 29 || age === 44) {
+        man.body.holds.R.getWorldPosition(v); man.root.getObjectByName("upper_arm_R")!.getWorldPosition(tp);
+        const keys = (world.things.list as Thing[]).find((t) => t && t.kind === "keys")!;
+        console.log(`KM ${tier} seed ${seed} age ${age}: hold ${mm(v.x)},${mm(v.y - TABLE.feltY)},${mm(v.z)}; shoulder ${mm(tp.x)},${mm(tp.z)}; keys ${mm(keys.p[0])},${mm(keys.p[2])} to ${mm(Number(keys.data.toX))},${mm(Number(keys.data.toZ))}; bones x,z,over felt: ${bones.map((b) => { b.getWorldPosition(loc); return `${b.name.replace("_R", "")} ${mm(loc.x)},${mm(loc.z)},${mm(loc.y - TABLE.feltY)}`; }).join("; ")}`);
+        if (age === 58) { const piles: Record<string, { n: number; top: number; x: number; z: number; yaw: number }> = {}; for (const b of boxes) { const k = `${Math.round(b.p.x * 20)},${Math.round(b.p.z * 20)}`; const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion(b.t.q[0], b.t.q[1], b.t.q[2], b.t.q[3]), "YXZ"); const pl = (piles[k] ??= { n: 0, top: 0, x: 0, z: 0, yaw: 0 }); pl.n++; pl.top = Math.max(pl.top, b.p.y + b.size[1] / 2 - TABLE.feltY); pl.x += b.p.x; pl.z += b.p.z; pl.yaw = e.y * 180 / Math.PI; }
+          console.log(`KM ${tier} seed ${seed} piles: ${Object.values(piles).map((p) => `${p.n} pieces about ${mm(p.x / p.n)},${mm(p.z / p.n)} yaw ${p.yaw.toFixed(1)} top ${mm(p.top)} over the felt`).join(" | ")}`); }
+      }
+    }
+    if (since >= 0 && age >= 84) break;
+    night.engine.step(1);
+  }
+  console.log(`KM ${tier} seed ${seed} SUM: bone-ticks under the pile's top ${boneUnder} (least ${mm(leastBone)} mm, ${leastAt}); skin point-ticks inside a piece ${skinIn}, deeper than 1 mm ${skinIn1}, deepest ${mm(deepest)} mm (${deepAt}); ages: ${per.join(" | ")}`);
+  expect(1).toBe(1);
+}, 600_000);

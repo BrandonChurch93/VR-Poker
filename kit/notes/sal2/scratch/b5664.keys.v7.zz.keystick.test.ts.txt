@@ -1,0 +1,48 @@
+// SCRATCH B5664 (3): the keys' part tick by tick: the elbow's angle, and the move in a tick of the wrist (hand_R), the elbow (forearm_R) and the hold, in the room.
+import * as THREE from "three";
+import { afterEach, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { TABLE } from "../src/scenes/table/layout";
+import { readTheList } from "../src/sound/testing/listread";
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const mm = (x: number) => (x * 1000).toFixed(1);
+const SEEDS = (process.env.KM_SEEDS ?? "7").split(",").map(Number);
+const TIERS = (process.env.KM_TIERS ?? "film,rough").split(",") as ("film" | "rough")[];
+for (const seed of SEEDS) for (const tier of TIERS) it(`${tier} seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  off.push(registerSalHandSteps(man, config));
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  while (!(world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost")) night.engine.step(1);
+  const g = (n: string) => man.root.getObjectByName(n)!;
+  const up = g("upper_arm_R"), fo = g("forearm_R"), ha = g("hand_R");
+  const S = new THREE.Vector3(), E = new THREE.Vector3(), W = new THREE.Vector3(), H = new THREE.Vector3(), pS = new THREE.Vector3(), pE = new THREE.Vector3(), pW = new THREE.Vector3(), pH = new THREE.Vector3();
+  let since = -1; const rows: string[] = []; const most = { w: 0, wa: -1, e: 0, ea: -1, h: 0, hha: -1, s: 0, sa: -1 }; const in24 = { w: 0, wa: -1, e: 0, ea: -1 };
+  for (let i = 0; i < 400; i++) {
+    const sal = world.men.Sal!; if (since < 0 && sal.action === "take the keys") since = sal.actionSince;
+    const age = since < 0 ? -1 : world.tick - since;
+    man.drawAt(world, world.tick); man.root.updateMatrixWorld(true);
+    up.getWorldPosition(S); fo.getWorldPosition(E); ha.getWorldPosition(W); man.body.holds.R.getWorldPosition(H);
+    if (since >= 0 && age >= 0 && age <= 84) {
+      const elbow = (Math.acos(Math.max(-1, Math.min(1, S.clone().sub(E).normalize().dot(W.clone().sub(E).normalize())))) * 180) / Math.PI;
+      const dw = W.distanceTo(pW), de = E.distanceTo(pE), dh = H.distanceTo(pH), ds = S.distanceTo(pS);
+      if (age > 0) { if (dw > most.w) { most.w = dw; most.wa = age; } if (de > most.e) { most.e = de; most.ea = age; } if (dh > most.h) { most.h = dh; most.hha = age; } if (ds > most.s) { most.s = ds; most.sa = age; } }
+      if (age > 20 && age <= 44) { if (dw > in24.w) { in24.w = dw; in24.wa = age; } if (de > in24.e) { in24.e = de; in24.ea = age; } }
+      if ((age >= 20 && age <= 44) || process.env.KALL) rows.push(`age ${age}: elbow ${elbow.toFixed(1)} deg; wrist moved ${mm(dw)} mm; elbow joint moved ${mm(de)} mm (it stands ${mm(E.y - TABLE.feltY)} over the felt at ${mm(E.x)},${mm(E.z)}); hold moved ${mm(dh)} mm; shoulder joint moved ${mm(ds)} mm`);
+    }
+    pS.copy(S); pE.copy(E); pW.copy(W); pH.copy(H);
+    if (since >= 0 && age >= 84) break;
+    night.engine.step(1);
+  }
+  console.log(`KTICK ${tier} seed ${seed}\n${rows.join("\n")}\nKTICKSUM ${tier} seed ${seed}: ages 21 to 44: the wrist's largest move in a tick ${mm(in24.w)} mm (age ${in24.wa}), the elbow joint's ${mm(in24.e)} mm (age ${in24.ea}); the whole part, ages 1 to 84: the wrist's ${mm(most.w)} mm (age ${most.wa}), the elbow joint's ${mm(most.e)} mm (age ${most.ea}), the hold's ${mm(most.h)} mm (age ${most.hha}), the shoulder joint's ${mm(most.s)} mm (age ${most.sa})`);
+  expect(1).toBe(1);
+}, 600_000);
