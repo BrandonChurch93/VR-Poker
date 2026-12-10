@@ -1,0 +1,65 @@
+WHAT THE PAGE LAID AT EACH STILL OF THE TOOTHPICK'S SHEET (read back from the page's scene by proofb29s.mjs; draws 33 to 36, Dec 9, 2026, 6:38:44 to 6:49:05 PM MT).
+One page run a file, six stills each, 1280 x 720, preset hand.before-draw, seed 1987. The key of the sheet is not in this file.
+
+vince_film_close_rest.png: tick 1260, line None, action idle; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344}
+  the stick's node, mm: placed [13.77, -104.71, 47.9]; the make [9.74, -98.75, 44.02]; moved [-4.03, 5.96, -3.88]
+  the make's still against the placed pair's: 3684 px differ, greatest 194, box x 652 to 784, y 463 to 552
+
+vince_film_close_laugh.png: tick 1260, line C6.21, action laugh; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0572, "eyeLookDownLeft": 0.0958, "eyeLookInLeft": 0.1389, "eyeSquintLeft": 0.57, "eyeBlinkRight": 0.0572, "eyeLookDownRight": 0.0958, "eyeLookInRight": 0.0302, "eyeSquintRight": 0.57, "jawOpen": 0.36, "mouthSmileLeft": 1, "mouthSmileRight": 1, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14, "browInnerUp": 0.9, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11}
+  the stick's node, mm: placed [25.46, -114.92, 31.73]; the make [21.43, -108.95, 27.85]; moved [-4.03, 5.97, -3.88]
+  the make's still against the placed pair's: 4056 px differ, greatest 202, box x 604 to 755, y 489 to 588
+
+vince_film_close_speak_t14.png: tick 1214, line C6.07, action idle; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0462, "eyeLookDownLeft": 0.0652, "eyeLookInLeft": 0.1318, "eyeSquintLeft": 0.3765, "eyeBlinkRight": 0.0462, "eyeLookDownRight": 0.0652, "eyeLookInRight": 0.0391, "eyeSquintRight": 0.3882, "jawOpen": 0.3843, "mouthLeft": 0.0196, "browDownRight": 0.0588, "browOuterUpLeft": 0.0588, "vince_toothpickBite": 1}
+  the stick's node, mm: placed [15.7, -118.78, 36.58]; the make [11.67, -112.82, 32.7]; moved [-4.03, 5.96, -3.88]
+  the make's still against the placed pair's: 4309 px differ, greatest 199, box x 630 to 786, y 479 to 587
+
+vince_film_seat_rest.png: tick 1260, line None, action idle; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344}
+  the stick's node, mm: placed [13.77, -104.71, 47.9]; the make [9.74, -98.75, 44.02]; moved [-4.03, 5.96, -3.88]
+  the make's still against the placed pair's: 119 px differ, greatest 164, box x 651 to 673, y 364 to 379
+
+vince_film_seat_laugh.png: tick 1260, line C6.21, action laugh; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0572, "eyeLookDownLeft": 0.0958, "eyeLookInLeft": 0.1389, "eyeSquintLeft": 0.57, "eyeBlinkRight": 0.0572, "eyeLookDownRight": 0.0958, "eyeLookInRight": 0.0302, "eyeSquintRight": 0.57, "jawOpen": 0.36, "mouthSmileLeft": 1, "mouthSmileRight": 1, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14, "browInnerUp": 0.9, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11}
+  the stick's node, mm: placed [25.46, -114.92, 31.73]; the make [21.43, -108.95, 27.85]; moved [-4.03, 5.97, -3.88]
+  the make's still against the placed pair's: 131 px differ, greatest 164, box x 644 to 668, y 369 to 385
+
+vince_film_seat_speak_t14.png: tick 1214, line C6.07, action idle; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0462, "eyeLookDownLeft": 0.0652, "eyeLookInLeft": 0.1318, "eyeSquintLeft": 0.3765, "eyeBlinkRight": 0.0462, "eyeLookDownRight": 0.0652, "eyeLookInRight": 0.0391, "eyeSquintRight": 0.3882, "jawOpen": 0.3843, "mouthLeft": 0.0196, "browDownRight": 0.0588, "browOuterUpLeft": 0.0588, "vince_toothpickBite": 1}
+  the stick's node, mm: placed [15.7, -118.78, 36.58]; the make [11.67, -112.82, 32.7]; moved [-4.03, 5.96, -3.88]
+  the make's still against the placed pair's: 139 px differ, greatest 161, box x 648 to 674, y 367 to 385
+
+vince_rough_close_rest.png: tick 1260, line None, action idle; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344}
+  the stick's node, mm: placed [13.39, -105.26, 49.32]; the make [9.36, -99.29, 45.45]; moved [-4.03, 5.97, -3.87]
+  the make's still against the placed pair's: 3661 px differ, greatest 220, box x 650 to 783, y 463 to 554
+
+vince_rough_close_laugh.png: tick 1260, line C6.21, action laugh; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0572, "eyeLookDownLeft": 0.0958, "eyeLookInLeft": 0.1389, "eyeSquintLeft": 0.57, "eyeBlinkRight": 0.0572, "eyeLookDownRight": 0.0958, "eyeLookInRight": 0.0302, "eyeSquintRight": 0.57, "jawOpen": 0.36, "mouthSmileLeft": 1, "mouthSmileRight": 1, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14, "browInnerUp": 0.9, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11}
+  the stick's node, mm: placed [24.01, -116.88, 32.47]; the make [19.98, -110.92, 28.59]; moved [-4.03, 5.96, -3.88]
+  the make's still against the placed pair's: 4111 px differ, greatest 218, box x 593 to 751, y 490 to 594
+
+vince_rough_close_speak_t14.png: tick 1214, line C6.07, action idle; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0462, "eyeLookDownLeft": 0.0652, "eyeLookInLeft": 0.1318, "eyeSquintLeft": 0.3765, "eyeBlinkRight": 0.0462, "eyeLookDownRight": 0.0652, "eyeLookInRight": 0.0391, "eyeSquintRight": 0.3882, "jawOpen": 0.3843, "mouthLeft": 0.0196, "browDownRight": 0.0588, "browOuterUpLeft": 0.0588, "vince_toothpickBite": 1}
+  the stick's node, mm: placed [14.94, -120.26, 37.16]; the make [10.91, -114.3, 33.29]; moved [-4.03, 5.96, -3.87]
+  the make's still against the placed pair's: 4129 px differ, greatest 216, box x 629 to 784, y 483 to 591
+
+vince_rough_seat_rest.png: tick 1260, line None, action idle; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344}
+  the stick's node, mm: placed [13.39, -105.26, 49.32]; the make [9.36, -99.29, 45.45]; moved [-4.03, 5.97, -3.87]
+  the make's still against the placed pair's: 119 px differ, greatest 150, box x 650 to 673, y 364 to 379
+
+vince_rough_seat_laugh.png: tick 1260, line C6.21, action laugh; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0572, "eyeLookDownLeft": 0.0958, "eyeLookInLeft": 0.1389, "eyeSquintLeft": 0.57, "eyeBlinkRight": 0.0572, "eyeLookDownRight": 0.0958, "eyeLookInRight": 0.0302, "eyeSquintRight": 0.57, "jawOpen": 0.36, "mouthSmileLeft": 1, "mouthSmileRight": 1, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14, "browInnerUp": 0.9, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11}
+  the stick's node, mm: placed [24.01, -116.88, 32.47]; the make [19.98, -110.92, 28.59]; moved [-4.03, 5.96, -3.88]
+  the make's still against the placed pair's: 133 px differ, greatest 185, box x 642 to 668, y 369 to 386
+
+vince_rough_seat_speak_t14.png: tick 1214, line C6.07, action idle; the head's shapes the same on both files: True
+  shapes not 0: {"eyeBlinkLeft": 0.0462, "eyeLookDownLeft": 0.0652, "eyeLookInLeft": 0.1318, "eyeSquintLeft": 0.3765, "eyeBlinkRight": 0.0462, "eyeLookDownRight": 0.0652, "eyeLookInRight": 0.0391, "eyeSquintRight": 0.3882, "jawOpen": 0.3843, "mouthLeft": 0.0196, "browDownRight": 0.0588, "browOuterUpLeft": 0.0588, "vince_toothpickBite": 1}
+  the stick's node, mm: placed [14.94, -120.26, 37.16]; the make [10.91, -114.3, 33.29]; moved [-4.03, 5.96, -3.87]
+  the make's still against the placed pair's: 136 px differ, greatest 182, box x 647 to 673, y 368 to 385
+
+THE CHECK OF ONE RUN FOR SIX STILLS: the placed film's rest close, laugh close, rest seat, laugh seat and the placed rough's laugh close and rest seat differ in 0 px from the stills in hand that were drawn one a run.
+Asked tick 14, read-back tick 14 at all eight spoken stills.
