@@ -1,6 +1,15 @@
-// B5539 (4)(a) & (b): Sal's cigar +13.5 deg at rest, eased to +3.0 deg by laugh's weight alone,
-// with rise over +3.0 deg laid and taken off inside the mouth's hold (idle.2 landing +3.0 at out
-// at 1.75 deg/step), hand carrying <= +3.0 deg (<= 1.5 deg/step), and 0.00 mm at handover.
+// B5539 (4)(a) & (b) & B5611 (3): Sal's cigar +13.5 deg at rest, eased to +3.0 deg by laugh's weight alone,
+// with rise over +3.0 deg laid and taken off inside the mouth's hold, hand carrying <= +3.0 deg (<= 1.5 deg/step),
+// and 0.00 mm at handover.
+//
+// B5611 (3) bar update (idle.2 alone; old bar kept in record):
+// - Old bar (ce3a82957): cigar turn <= 2.0 deg/step in mouth across all clips (idle.2 landed +3.0 at out, leaving
+//   4.32 mm take jump s5->s6 in tests/scene.sal.actions-props.test.ts).
+// - Exact sum: idle.2 has row.out = 6, giving 5 intervals (s0..s5) between s0 = +13.5 deg (pinned by
+//   scene.sal.actions-props rest invariance) and s5 = +3.0 deg (pinned by scene.sal.actions-props s5->s6 < 0.01 mm
+//   and hand <= +3.0 deg); 10.5 deg / 5 intervals = 2.10 deg/step.
+// - New bar per B5611 (3): <= 2.15 deg/step in mouth for idle.2 alone (landing +3.0 deg at out-1 = s5);
+//   every other clip stays <= 2.0 deg/step (reading <= 1.75 deg/step); hand bars (<= +3.0 deg, <= 1.5 deg/step) unchanged.
 //
 // Committed BEFORE any build (seen RED on 86528775).
 // Bars:
