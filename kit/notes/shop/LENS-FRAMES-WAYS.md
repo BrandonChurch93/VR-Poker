@@ -287,3 +287,24 @@ snap.
   this aim (8 in 5). Each is the last share, the shapes that are seen through or carry an order of their own,
   kept together.
 - Waiting does not mend any of them by these rows: no frame of those snaps had a room as large as the share.
+
+## 7. The programs made on the first snap's frame, named (5:41 to 5:43 AM MT, scratch 46008707, rough)
+
+MEASURED by /tmp/fg/lv/heavy23.mjs (exit 0 in 29 s, twice the same): the renderer's own list of programs read
+after every draw of the scene, the eye's and the lens's apart, on the frames from the first snap's frame
+(tick 602) to tick 616; three frames before the snap drawn first.
+
+- Programs 67 before the snap's frame and 71 after it; 71 on every frame after. All 4 were made in the eye's
+  draw of the snap's frame (its shadow pass is part of that draw). The lens's draws made none, on that frame
+  or on the four after it.
+- The four, by the renderer's own key and by which shape's material holds them:
+  1. a depth program with no name, held by no material of any shape in the scene: whose it is UNKNOWN;
+  2. a depth program named shop.slot.paper.depth, held by the slot's paper (the shop's);
+  3. a standard program with no name, held by the table's shape "every print" (the first table's);
+  4. a standard program named shop.print.field.0, with a picture on it, held by the first field (the shop's).
+- The earlier count was 5 on the second draw of the snap's frame in the test's night. Here it is 4 and the
+  page draws the frame once; which the fifth was is UNKNOWN.
+- STATED from node_modules/three/src/renderers/WebGLRenderer.js, lines 1437 to 1455: three.js's compile walks
+  every shape's material, seen or not. Whether the live page's compile ahead (src/capture/api.ts, line 332)
+  makes any of these four before the snap is UNKNOWN: this read was on the capture page.
+- Nothing is built on this. No ms is said from this machine.
