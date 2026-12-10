@@ -1,0 +1,9 @@
+rough ready 6.0 s; patched api.ts 1
+cigar node "cigar" with 2 meshes: cigar:506, cigar_3:129; ember mesh "cigar_3"; tickHz 60
+t0.seat tick 2400 | ring mm 147.20,1129.41,-505.02 (33 pts) px 712.3,393.1 | tip mm 155.60,1144.89,-551.72 px 714.1,384.5 | thread start px 714.1,384.5 | ember box px 705.7,383.7,715.9,401.8 | fov 70.00
+t0.lens tick 2400 | ring mm 147.20,1129.41,-505.02 (33 pts) px 640.0,480.0 | tip mm 155.60,1144.89,-551.72 px 646.6,446.5 | thread start px 646.6,446.5 | ember box px 614.4,443.5,653.8,514.1 | fov 19.86
+t1.seat tick 2425 | ring mm 147.20,1125.97,-505.02 (33 pts) px 712.3,394.8 | tip mm 155.60,1141.46,-551.72 px 714.1,386.2 | thread start px 714.1,386.2 | ember box px 705.7,385.4,715.8,403.5 | fov 70.00
+t1.lens tick 2425 | ring mm 147.20,1125.97,-505.02 (33 pts) px 640.0,480.0 | tip mm 155.60,1141.46,-551.72 px 646.6,446.3 | thread start px 646.6,446.3 | ember box px 614.4,443.5,653.8,514.1 | fov 19.86
+t2.seat tick 2449 | ring mm 147.20,1125.44,-505.02 (33 pts) px 712.3,395.0 | tip mm 155.60,1140.93,-551.72 px 714.1,386.4 | thread start px 714.1,386.4 | ember box px 705.7,385.7,715.8,403.7 | fov 70.00
+t2.lens tick 2449 | ring mm 147.20,1125.44,-505.02 (33 pts) px 640.0,480.0 | tip mm 155.60,1140.93,-551.72 px 646.6,446.3 | thread start px 646.6,446.3 | ember box px 614.4,443.5,653.8,514.1 | fov 19.86
+12 stills; 58.7 s

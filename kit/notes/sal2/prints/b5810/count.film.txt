@@ -1,0 +1,111 @@
+== film t0.seat tick 2400: ring px (712.3, 393.1); thread start px (714.1, 384.5); start from ring +1.8 across, -8.6 down, 8.7 px; ember points box x 705.7..715.9, y 383.7..401.8
+   whole still: px with any difference 27097; in the window x 672..752, y 324..413: largest difference 60 levels; px at 1+ 327, 2+ 286, 4+ 257, 8+ 225, 16+ 172
+   thread at 2+ levels: lowest row y 381 (x 715..717); from the ring: +3.7 across, -12.1 down; rows y 325..381
+   thread at 4+ levels: lowest row y 381 (x 716..716); from the ring: +3.7 across, -12.1 down; rows y 326..381
+   thread at 8+ levels: lowest row y 380 (x 716..717); from the ring: +4.2 across, -13.1 down; rows y 326..380
+   ember's glow as drawn (red 200+, green 110+, red over blue by 80+, inside the ember points' box and 3 px round it): 63 px, x 708..714, y 387..398, middle (711.2, 392.5); glow's middle from the ring's projected middle -1.1, -0.6
+   nearest px of the thread (2+ levels) to a px of the glow: 6.3 px apart: thread px (715, 381), glow px (713, 387); rows between the glow's top row and the thread's lowest row: 5; thread px on the glow: 0
+   nearest px of the thread (8+ levels) to a px of the glow: 7.6 px apart: thread px (716, 380), glow px (713, 387); rows between the glow's top row and the thread's lowest row: 6; thread px on the glow: 0
+   row y: largest difference, x of it | around the start and the ring
+     y 370:  56 at x 724; px at 2+: 4
+     y 371:  59 at x 723; px at 2+: 5
+     y 372:  57 at x 722; px at 2+: 5
+     y 373:  48 at x 721; px at 2+: 4
+     y 374:  50 at x 721; px at 2+: 4
+     y 375:  46 at x 720; px at 2+: 5
+     y 376:  31 at x 720; px at 2+: 4
+     y 377:  24 at x 719; px at 2+: 4
+     y 378:  21 at x 718; px at 2+: 3
+     y 379:  15 at x 717; px at 2+: 4
+     y 380:  10 at x 717; px at 2+: 3
+     y 381:   6 at x 716; px at 2+: 3
+     y 382:   1 at x 714; px at 2+: 0
+     y 383:   0 at x 672; px at 2+: 0
+     y 384:   0 at x 672; px at 2+: 0
+     y 385:   0 at x 672; px at 2+: 0
+     y 386:   0 at x 672; px at 2+: 0
+     y 387:   0 at x 672; px at 2+: 0
+     y 388:   0 at x 672; px at 2+: 0
+     y 389:   0 at x 672; px at 2+: 0
+     y 390:   0 at x 672; px at 2+: 0
+     y 391:   0 at x 672; px at 2+: 0
+     y 392:   0 at x 672; px at 2+: 0
+     y 393:   0 at x 672; px at 2+: 0
+     y 394:   0 at x 672; px at 2+: 0
+     y 395:   0 at x 672; px at 2+: 0
+     y 396:   0 at x 672; px at 2+: 0
+     y 397:   0 at x 672; px at 2+: 0
+t1.lens no no-thread still
+== film t1.seat tick 2425: ring px (712.3, 394.8); thread start px (714.1, 386.2); start from ring +1.8 across, -8.6 down, 8.8 px; ember points box x 705.7..715.8, y 385.4..403.5
+   whole still: px with any difference 26454; in the window x 672..752, y 326..414: largest difference 61 levels; px at 1+ 323, 2+ 284, 4+ 253, 8+ 222, 16+ 173
+   thread at 2+ levels: lowest row y 383 (x 716..716); from the ring: +3.7 across, -11.8 down; rows y 328..383
+   thread at 4+ levels: lowest row y 382 (x 716..717); from the ring: +4.2 across, -12.8 down; rows y 328..382
+   thread at 8+ levels: lowest row y 382 (x 716..716); from the ring: +3.7 across, -12.8 down; rows y 329..382
+   ember's glow as drawn (red 200+, green 110+, red over blue by 80+, inside the ember points' box and 3 px round it): 63 px, x 708..714, y 389..400, middle (711.1, 394.3); glow's middle from the ring's projected middle -1.1, -0.4
+   nearest px of the thread (2+ levels) to a px of the glow: 6.7 px apart: thread px (716, 383), glow px (713, 389); rows between the glow's top row and the thread's lowest row: 5; thread px on the glow: 0
+   nearest px of the thread (8+ levels) to a px of the glow: 7.6 px apart: thread px (716, 382), glow px (713, 389); rows between the glow's top row and the thread's lowest row: 6; thread px on the glow: 0
+   row y: largest difference, x of it | around the start and the ring
+     y 372:  61 at x 723; px at 2+: 5
+     y 373:  57 at x 722; px at 2+: 5
+     y 374:  52 at x 722; px at 2+: 4
+     y 375:  55 at x 721; px at 2+: 5
+     y 376:  48 at x 720; px at 2+: 4
+     y 377:  40 at x 720; px at 2+: 4
+     y 378:  30 at x 719; px at 2+: 4
+     y 379:  24 at x 718; px at 2+: 4
+     y 380:  16 at x 717; px at 2+: 4
+     y 381:  14 at x 717; px at 2+: 3
+     y 382:   8 at x 716; px at 2+: 3
+     y 383:   2 at x 716; px at 2+: 1
+     y 384:   1 at x 715; px at 2+: 0
+     y 385:   0 at x 672; px at 2+: 0
+     y 386:   0 at x 672; px at 2+: 0
+     y 387:   0 at x 672; px at 2+: 0
+     y 388:   0 at x 672; px at 2+: 0
+     y 389:   0 at x 672; px at 2+: 0
+     y 390:   0 at x 672; px at 2+: 0
+     y 391:   0 at x 672; px at 2+: 0
+     y 392:   0 at x 672; px at 2+: 0
+     y 393:   0 at x 672; px at 2+: 0
+     y 394:   0 at x 672; px at 2+: 0
+     y 395:   0 at x 672; px at 2+: 0
+     y 396:   0 at x 672; px at 2+: 0
+     y 397:   0 at x 672; px at 2+: 0
+     y 398:   0 at x 672; px at 2+: 0
+== film t2.seat tick 2449: ring px (712.3, 395.0); thread start px (714.1, 386.4); start from ring +1.8 across, -8.6 down, 8.8 px; ember points box x 705.7..715.8, y 385.7..403.7
+   whole still: px with any difference 26168; in the window x 672..752, y 326..415: largest difference 61 levels; px at 1+ 332, 2+ 294, 4+ 263, 8+ 227, 16+ 181
+   thread at 2+ levels: lowest row y 383 (x 716..716); from the ring: +3.7 across, -12.0 down; rows y 327..383
+   thread at 4+ levels: lowest row y 383 (x 716..716); from the ring: +3.7 across, -12.0 down; rows y 327..383
+   thread at 8+ levels: lowest row y 382 (x 716..716); from the ring: +3.7 across, -13.0 down; rows y 328..382
+   ember's glow as drawn (red 200+, green 110+, red over blue by 80+, inside the ember points' box and 3 px round it): 64 px, x 708..714, y 389..400, middle (711.2, 394.5); glow's middle from the ring's projected middle -1.1, -0.6
+   nearest px of the thread (2+ levels) to a px of the glow: 6.7 px apart: thread px (716, 383), glow px (713, 389); rows between the glow's top row and the thread's lowest row: 5; thread px on the glow: 0
+   nearest px of the thread (8+ levels) to a px of the glow: 7.6 px apart: thread px (716, 382), glow px (713, 389); rows between the glow's top row and the thread's lowest row: 6; thread px on the glow: 0
+   row y: largest difference, x of it | around the start and the ring
+     y 372:  61 at x 723; px at 2+: 5
+     y 373:  59 at x 722; px at 2+: 5
+     y 374:  51 at x 722; px at 2+: 4
+     y 375:  56 at x 721; px at 2+: 5
+     y 376:  49 at x 720; px at 2+: 4
+     y 377:  42 at x 720; px at 2+: 4
+     y 378:  32 at x 719; px at 2+: 4
+     y 379:  24 at x 718; px at 2+: 4
+     y 380:  18 at x 718; px at 2+: 4
+     y 381:  16 at x 717; px at 2+: 3
+     y 382:   9 at x 716; px at 2+: 2
+     y 383:   4 at x 716; px at 2+: 1
+     y 384:   1 at x 715; px at 2+: 0
+     y 385:   0 at x 672; px at 2+: 0
+     y 386:   0 at x 672; px at 2+: 0
+     y 387:   0 at x 672; px at 2+: 0
+     y 388:   0 at x 672; px at 2+: 0
+     y 389:   0 at x 672; px at 2+: 0
+     y 390:   0 at x 672; px at 2+: 0
+     y 391:   0 at x 672; px at 2+: 0
+     y 392:   0 at x 672; px at 2+: 0
+     y 393:   0 at x 672; px at 2+: 0
+     y 394:   0 at x 672; px at 2+: 0
+     y 395:   0 at x 672; px at 2+: 0
+     y 396:   0 at x 672; px at 2+: 0
+     y 397:   0 at x 672; px at 2+: 0
+     y 398:   0 at x 672; px at 2+: 0
+     y 399:   0 at x 672; px at 2+: 0
