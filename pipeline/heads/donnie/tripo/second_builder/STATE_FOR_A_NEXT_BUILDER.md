@@ -967,3 +967,7 @@ State at 12:29 PM MT, Dec 9:
   tool holds the state in j3, my page reads stay in j2 and say so. Cause of the head's other turn: UNKNOWN.
 - 6:26 AM MT, Dec 10: B5849 arrived 6:21 AM: (3) N's table on all seven bars in memory, no build; (4) then the rough ears the same.
   New reader rule_n_other_bars_in_memory.py and job 1083, committed before they run; numbers not read yet.
+- 6:31 AM MT, Dec 10: job 1083 read (205 s): rule N's table on all seven bars is in the brows file's last part. RED on bar 3 by 12 and
+  7; bar 5 met (0 values differ outside the brows, both ways); bar 4's bytes met by sums; px where a moved triangle is drawn: 7,986
+  at 26.3 (367 outside b4's px box), 31,520 at 13.3 (1,462 outside); px over 8 and bar 7 UNKNOWN without a file. Nothing built.
+  Next: B5849 (4), the rough ears: words, bars, forecast for one rule from the records (875ce0bc1; job 1054), no build.

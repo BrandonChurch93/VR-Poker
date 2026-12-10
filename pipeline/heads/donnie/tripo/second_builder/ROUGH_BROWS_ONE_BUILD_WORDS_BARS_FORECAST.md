@@ -100,3 +100,48 @@ What this says and does not: bar 3's 790 and 448 are rule H's own count, and H i
 Every rule counted that clears the seat's line does it by making some of H's moves smaller, and each such rule counted loses
 cells on bar 3: M 94 and 7, N 12 and 7. Whether any rule can hold both is UNKNOWN; none counted does. By B5792 (1) nothing is
 built on a rule whose count is red, and I move no bar. I build nothing without the lead's word.
+
+## Rule N's table on all seven bars, 6:31 AM MT, Dec 10 (B5849 (3); in memory; NO build; no bar moved)
+Readers: `brow_move_arithmetic_one_corner_from_the_seat.py` (job 1081) and `rule_n_other_bars_in_memory.py` (job 1083, committed at
+a6b50ca58 before it ran; record: 0 files differing). The second runs the first inside itself, takes rule N's 51 moves from memory,
+lays them as a file would hold them (float32) and hands them to the two sent by-part readers, run from their own source. Its
+standing side reads the records of the standing rough (his points to our triangles: every value the same; our points to his: 0 of
+the rest's values differ). Proof: `rule_n_other_bars_in_memory_standing_rough.json`. All MEASURED as counts; a count is not a file.
+
+| bar | rule N's count | the bar | reads |
+|---|---|---|---|
+| 1 turned over, rest, five brow shapes at 1, laugh's peak | 0, 0, 0, 0, 0, 0, 0 | 0 | met |
+| 1 of area under 1e-9 mm2 among the 137 triangles with a moved corner | 0 (before 0) | 0 | met |
+| 1 places whose points take unlike moves | 0 | 0 | met |
+| 1 against their points' normals, seven states | 2, 2, 0, 2, 2, 4, 3 | not more than before: 2, 2, 0, 2, 2, 4, 3 | met |
+| 2 cells, the rough before his front over 3 mm | 0, 0 | 0, 0 | met |
+| 3 cells, his front before the rough's over 3 mm | 802, 455 | not more than 790, 448 | RED by 12 and 7 |
+| 4 points moved outside the boxes | 0 of 51 | 0 | met |
+| 4 greatest move | 2.986 mm | not over 3.00 mm | met |
+| 4 triangles, points, draws | 11,891, 6,677, 4 (the rule adds none) | 11,891, 6,677, 4 | met by rule |
+| 4 bytes the same count | 51 z values differ, 0 x or y; of the list's least and greatest 0 would change | the same count | met by sums |
+| 4 normals, UV, paint, indices, shapes | not touched by the rule | byte for byte | met by rule (STATED) |
+| 5 his seen points to our triangles, the other parts | 0 of 154 values differ outside the brows | as the standing rough | met |
+| 5 our points to his nearest point, the other parts | 0 of 123 values differ outside the brows | as the standing rough | met |
+| 6 seat 26.3, px his nearer over 3 mm | 604, 462 | fewer than 986, 603 | met |
+| 6 seat, px the rough nearer over 3 mm | 0, 0 at 26.3; 0, 0 at 13.3 | 0, 0; 0, 0 | met |
+| 6 px over 8 outside the box, gl and ss | not countable in memory | 0 | UNKNOWN |
+| 7 the rows on both drawers | not countable in memory | none red that is not red on the standing head | UNKNOWN |
+"Red by 12 and 7" is by my own subtraction. In bar 5 the values that differ are the brows' own (12 and 9) and the brows' rank in
+each reader's list of parts (2 and 2). By the by-part reader the brows themselves read 3,938 of his points over 3 mm standing and
+2,329 with N; that reader reads over on long triangles (the laid-close reader's standing number is 3,913).
+
+Bar 6's px over 8, what sums can say: a px can take another colour only where a triangle with a moved corner is drawn. Such px,
+before or after the move: 7,986 at 26.3 and 31,520 at 13.3. b5's words name no px box. With b4's px boxes (680,330 to 925,385;
+562,210 to 1046,320): 7,619 inside and 367 outside at 26.3; 30,058 inside and 1,462 outside at 13.3 (above the box: the rough's
+triangles are long and reach past it). Those px' own box: 688,316 to 918,380 and 577,181 to 1038,310. How many of them would be
+over 8 is UNKNOWN without a drawing of a file. So by sums that line cannot be forecast as met with b4's box, and I name no other.
+Bar 7 reads a drawing of a file in the page: UNKNOWN without a file.
+
+In one line, what bar 3's 790 and 448 stand for: they are the cells rule H itself leaves by the count from the front (the bar was
+written as H's own forecast, before H was counted from the seat). Why H is red on bar 6: H measures its moves along the head's
+front (z), and the seat's eye stands 16.8 degrees off that front (MEASURED from the seat's record); along the seat's sight H's
+rough stands nearer than his file by over 3 mm in 8 px at 26.3 and in 4 and 25 px at 13.3 (MEASURED). The cause is STATED.
+
+Read as a whole: N is RED on bar 3 by 12 and 7; met by count, sums or rule on bars 1, 2, 4, 5 and the seat's lines of 6; UNKNOWN
+on bar 6's px over 8 and on bar 7. I build nothing; the ONE build is the lead's to rule.
