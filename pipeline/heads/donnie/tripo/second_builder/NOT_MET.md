@@ -3576,3 +3576,15 @@ By the words pushed before the count and by B5863 (1): bar 1 reads red, so no fu
 nothing is built. The rough ears stay as they stand on 0ede6f9a, NOT MET by name (339 and 320 of his seen points over
 3 mm, greatest 3.83 mm). No bar is moved; the ONE build stays unspent. What the count says (by the print): held from the
 seats, the move that is left takes 88 and 261 of his seen points under 3 mm (by my subtraction) and leaves 251 and 59 over.
+
+## 3:57 PM MT, Dec 10: the brows and holds from the seats: nothing new to count; the hairline's forecast set on one page
+
+Read, not counted: for the brows, holds from the seat ARE the rules already counted. Rough brows: K, L, M (the moves of the
+corners that bring a seat px multiplied by 0.75, 0.9, 0.97, round by round) and N (one corner); each holds the seat line at
+0 px and reads red on bar 3 (884 and 455, or 802 and 455, against 790 and 448), whose numbers are rule H's own count
+(ROUGH_BROWS_ONE_BUILD_WORDS_BARS_FORECAST.md). Film brows: K, L, M red on b4's bar by 2, 1, 1 cells. So a forecast of the
+kind counted today for the hairline and the ears is not a new rule for the brows; I count none and word none. Brows stay
+NOT MET by name (B5792 (1)).
+The hairline's forecast QH3 is set out in the form of the brows' and the ears' pages:
+ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md (what the build would be, the bars, the count, what it risks). Nothing is
+built; the ONE build stays unspent; no bar is moved.

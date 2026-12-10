@@ -1,0 +1,81 @@
+# The rough hairline: what ONE build would be, its bars, what it risks, its forecast by counts
+
+Written 3:57 PM MT, Dec 10, by the second builder, in the form of the brows' and the ears' pages. NOTHING IS BUILT. The ONE build
+is unspent and is spent only on the lead's word (B5863 (1), B5878 (3), B5893 (4)). No bar is moved. Every number below is
+copied from a proof of record already on this branch (NOT_MET.md, the sections of 4:12 AM, 1:09 PM, 2:59 PM, 3:10 PM and
+3:40 PM; reports `qh3/hairline_qh3.json` and `qh3/hairline_qh3_float32.json`); none is counted anew here. A count is not
+a file.
+
+## The row
+The rough's hairline stands NOT MET by name. MEASURED on the standing rough 0ede6f9a
+(`his_points_to_a_heads_triangles_laid_close_standing_film_and_rough.json`): of Brandon's file's 92,432 seen points in the
+hairline box (|x| <= 100, 70 <= y <= 130, z >= -60 mm) 29 stand over 3 mm from the rough's triangles laid close, in 7
+places; the greatest 3.44 mm; over 2 mm 1,231. The film reads 0 over 3 mm there: the film is not in this.
+
+## What the one build would be: rule QH3
+The rough alone, the head draw's points inside the hairline box alone: 36 points at 33 places of the file's 6,677.
+- Rule Q (4:12 AM): rounds until no seen point of his stands over 3.00 mm; each of his seen points over 2.5 mm pulls the
+  corners of the triangle that holds its nearest place, by the weights; a corner moves by half of the weighted mean of its
+  pulls; points that share a place move alike.
+- The holds of QH (1:09 PM): a move is shortened to 1.50 mm; a triangle that turns over or comes newly against its points'
+  normals, at rest, at the laugh's peak or at any shape at 1, has its corners' moves multiplied by 0.75 until none stands.
+- The holds from the seats of QH3 (2:59 PM): while a seat cell (ours nearer over 3 mm or his nearer over 3 mm, at 26.3 and
+  13.3, the seat and the seat mirrored) stands over its standing count, the moves of the places that bring those px are
+  multiplied by 0.75 and the holds of QH run again; at most 16 passes (6 were run in the count).
+Toward Brandon's file (B970), not toward the film (B5258). No point added, no triangle added; normals, UV, paint, indices
+and shapes byte for byte (B4600, B4605); no film byte changes (B5784). By the count: mean move 0.769 mm, greatest 1.489 mm.
+
+## Its bars: the five of 4:12 AM, none moved, and the forecast by the count (MEASURED as counts in memory, jobs 1151, 1153)
+| bar | the bar | QH3 in float64 | QH3 on places as a float32 file holds them | reads |
+|---|---|---|---|---|
+| 1 his seen points over 3 mm | 0 (standing 29) | 0 | 0 | met |
+| 1 over 2 mm | not more than 1,231 | 786 | 786 | met |
+| 1 the greatest | not over 3.00 mm | 2.70 mm | 2.70 mm | met |
+| 2 turned over; newly against normals; of area 0 (13 states) | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 | met |
+| 2 places split | 0 | 0 | 0 | met |
+| 3 points moved outside the box | 0 | 0 of 36 | 0 of 36 | met |
+| 3 the greatest move | not over 1.50 mm | 1.489 mm | 1.489 mm | met |
+| 4 seat 26.3: ours nearer; his nearer over 3 mm | not more than 554; 1,187 | 529; 1,095 | 529; 1,095 | met |
+| 4 seat 13.3: ours nearer; his nearer over 3 mm | not more than 2,209; 3,366 | 2,129; 3,192 | 2,129; 3,192 | met |
+| 5 mirrored 26.3: ours nearer; his nearer over 3 mm | not more than 482; 1,281 | 482; 1,199 | 482; 1,199 | met; the first AS standing |
+| 5 mirrored 13.3: ours nearer; his nearer over 3 mm | not more than 1,921; 3,488 | 1,894; 3,365 | 1,894; 3,365 | met |
+
+Not in the five bars and not counted (they need a written file): the rough's own bars (14,000 triangles, 4 draws, 8,000
+points: the rule adds and takes away none, so by arithmetic the counts stay 11,891 triangles, 6,677 points, 4 draws); every
+other part's values by part; px over 8 in a drawing; my unit rows; the page's rows on both drawers. All UNKNOWN.
+
+## The other rules counted for the hairline, against the same bars (all MEASURED as counts; none built)
+| rule | reads |
+|---|---|
+| Q (4:19 AM) | red on four bars: 5 newly against normals at rest; greatest move 1.556 mm; seat 13.3 his nearer 3,589 against 3,366; mirrored by 49, 30, 83 px |
+| QH (1:12 PM, job 1138) | bars 1 to 4 met; bar 5 red: mirrored, ours nearer, 530 against 482 and 1,976 against 1,921 |
+| QH2 (1:20 PM, job 1139) | red on bar 1 (5 points over 3 mm, greatest 3.08 mm) and bar 5 (mirrored 26.3, his nearer, 1,294 against 1,281) |
+| QH3 (3:10 PM, job 1151; 3:40 PM, job 1153) | all five bars met by count; one cell as standing |
+
+## What it risks
+- One cell is met with nothing to spare: the mirrored seat at 26.3, ours nearer over 3 mm, 482 against 482. The count
+  reads the same on float32 places, but the page's own fit and a drawer can differ from the count by a px; a written file
+  could read that cell red by 1.
+- A count is not a file: the gates on a written rough are UNKNOWN (my unit rows; the page's rows on both drawers). A row
+  that reads red on the written file and not on the standing rough stops the trial (B4920).
+- B3311: a greatest move of 1.489 mm is about 2.5 px at 26.3 from the seat (STATED at 4:12 AM); 36 points move, mean
+  0.769 mm. Whether a reader sees it at 1x is UNKNOWN; a difference no reader sees at 1x is not a step.
+- Normals are not changed (B4600, B4605): the moved triangles keep their points' normals; how the light reads on them is
+  UNKNOWN without a drawing.
+- The rule is led by the two seats it is read at and their mirrors; another seat is UNKNOWN.
+- The joined line's rough (6d6ee6fb) is this rough through the mouth's build: a new rough of mine must go through that
+  build again before any page of the line reads it; not mine to run (B4077: the second mouth's builder is told at once
+  when a head file of the repo changes; a scratch file changes none).
+- It spends the ONE build on the smallest miss of my list (29 points) while the brows (3,913 points) and the rough ears
+  (659 by my sum) stay NOT MET by name with every rule counted red.
+
+## What a build would be, step by step, if the lead gives the word (nothing of this is done)
+1. A tool that writes the rule's places into a scratch copy of the rough in /dev/shm (no file of the repo changed), pushed
+   before it runs; the written file read back against the five bars by the same counts.
+2. The file's own bars and every other part's values by part against the standing rough.
+3. My unit rows and the page's rows on both drawers, the standing rough drawn the same way beside it.
+4. A sheet by lot for the blind readers through the clerk (B4714), the key to the lead alone; nothing named or laid.
+
+## What I ask
+Nothing. By the count rule QH3 meets its five bars, one of them with nothing to spare. I build nothing without the lead's
+word; the rough hairline stays NOT MET by name on 0ede6f9a.
