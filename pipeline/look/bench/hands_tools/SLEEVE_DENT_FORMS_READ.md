@@ -47,7 +47,8 @@ film left, film right.
 | sides eased over the rough tier's ring | not reached; at 12 mm 2, 2, 3, 3 | | 21 (57.5), 20 (48.5), 70 (48.1), 45 (49.0) at 12 mm | 2.01 at 12 mm | 1.32 |
 | sides eased over film's ring | 6.00 | 4, 4, 4, 4 | 74 (67.0), 52 (58.0), 136 (56.0), 79 (58.0) | 2.63 | 0.48 |
 
-At every depth where the ribs read 0 on all four files the fold row reads 0, 0, 0, 0, in every form.
+The last column was scanned upward by steps of 0.12 mm to the first red. At that greatest depth the fold row reads
+0, 0, 0, 0 in every form.
 
 ## Which came nearest
 
