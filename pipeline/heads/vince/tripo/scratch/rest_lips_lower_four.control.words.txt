@@ -1,0 +1,14 @@
+rest_lips_lower_four.control.words.txt -- the ONE control of the lead's B5819 (3). No build. Written by /root/vince_head_second,
+clock read 4:54:45 AM MT, Dec 10, 2026, BEFORE the control's draw and before its reading tool exists.
+THE DRAW (one, named before it is made): draw A2, the PLACED film (blob ce2108cb) drawn once more by rest_lips_skin_drawG.sh as
+committed (903b418e), the same settings as draw A and draw B. Purpose: to count the px that differ between two draws of ONE file.
+THE COUNT: rest_lips_skin_px.py as committed (903b418e), draw A against draw A2: in each of the eight stills the px that differ at all,
+inside and outside the slit's place (the same boxes as R7), and those over 10.0 Lum. NO BAR is set by me. The lead's own reading
+(B5819 (3)): if 0 differ, the px inside the slit's place of Report 157 are the make's own; if some differ, that count is the floor
+to set them against.
+THEN, BY FILES (a tool pushed before its run; a fit, as said before): for each px of Report 157 inside the slit's place that
+differs by over 10.0 Lum and was named to a triangle with no moved point: whether in the MADE film a triangle of a moved point
+(5888, 5887, 5886, 27816) lies IN FRONT of it (nearer to the eye at the px, read both with and without the triangles that face
+away from the eye) or BESIDE it (is the nearest at some place inside the px's own square, or inside the eight px round it), and the
+least distance in px from the px's middle to a place where a moved point's triangle is the nearest. The same is read in the placed
+film beside it. No bar. Nothing is built, nothing placed.
