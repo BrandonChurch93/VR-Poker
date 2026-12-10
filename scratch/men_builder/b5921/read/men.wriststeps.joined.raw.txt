@@ -1,0 +1,32 @@
+TREE 77035a24 with what git status shows:  rough b58801683672, film b026b3946d8e, men.wriststeps abc419799a37
+START 9:55:10 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.wriststeps.test.ts > the wrists' steps of every clip, the clip alone (B1051 (3), B1414 (1)) > Vince, rough: no clip gives a hand more wrist steps over 60 mm than the base caf5727a had
+MEASURED Vince rough (the clip alone, 33 clips): wrist steps over 60 mm, base -> this file: left 0 -> 0, right 18 -> 18; clips with more than the base 0; the longest step of a clip with none over: left 57.6 mm (fold.1 step 11), right 56.4 mm (his-tell.1 step 1)
+
+stdout | tests/men.wriststeps.test.ts > the wrists' steps of every clip, the clip alone (B1051 (3), B1414 (1)) > Vince, film: no clip gives a hand more wrist steps over 60 mm than the base caf5727a had
+MEASURED Vince film (the clip alone, 33 clips): wrist steps over 60 mm, base -> this file: left 0 -> 0, right 18 -> 18; clips with more than the base 0; the longest step of a clip with none over: left 57.6 mm (fold.1 step 11), right 56.4 mm (his-tell.1 step 1)
+
+stdout | tests/men.wriststeps.test.ts > the wrists' steps of every clip, the clip alone (B1051 (3), B1414 (1)) > Donnie, rough: no clip gives a hand more wrist steps over 60 mm than the base caf5727a had
+MEASURED Donnie rough (the clip alone, 47 clips): wrist steps over 60 mm, base -> this file: left 17 -> 2, right 10 -> 10; clips with more than the base 0; the longest step of a clip with none over: left 58.5 mm (fold.3 step 11), right 56.4 mm (top-up-his-money.1 step 11)
+
+stdout | tests/men.wriststeps.test.ts > the wrists' steps of every clip, the clip alone (B1051 (3), B1414 (1)) > Donnie, film: no clip gives a hand more wrist steps over 60 mm than the base caf5727a had
+MEASURED Donnie film (the clip alone, 47 clips): wrist steps over 60 mm, base -> this file: left 17 -> 2, right 10 -> 10; clips with more than the base 0; the longest step of a clip with none over: left 58.5 mm (fold.3 step 11), right 56.4 mm (top-up-his-money.1 step 11)
+
+stdout | tests/men.wriststeps.test.ts > a cut at each step of Vince's sip.1 on its way to the glass, the going-over alone (B1444 (4), B1456 (4)) > Vince, rough: fewer pairs with a right wrist step over 60 mm than the base caf5727a had (the bar of 0 pairs is printed and is not held by this row; it read 0 of 338 on c999a1d6, Dec 10, 2026)
+MEASURED Vince rough (sip.1 cut after its steps 0 to 12 by 26 cutters, 338 pairs): pairs with a right wrist step over 60 mm, base -> this file: 57 -> 0; by the cut's step, base 1 0 0 0 1 6 6 18 12 2 3 4 4 | this file 0 0 0 0 0 0 0 0 0 0 0 0 0; steps with more than the base: none; the longest 56.4 mm (after step 0 by look-at-the-player.1: 2 steps in, look-at-the-player.1 step 2, mix 0.60, the clip's own step 52.6 mm); the bar of 0 pairs: MET
+
+stdout | tests/men.wriststeps.test.ts > a cut at each step of Vince's sip.1 on its way to the glass, the going-over alone (B1444 (4), B1456 (4)) > Vince, film: fewer pairs with a right wrist step over 60 mm than the base caf5727a had (the bar of 0 pairs is printed and is not held by this row; it read 0 of 338 on c999a1d6, Dec 10, 2026)
+MEASURED Vince film (sip.1 cut after its steps 0 to 12 by 26 cutters, 338 pairs): pairs with a right wrist step over 60 mm, base -> this file: 57 -> 0; by the cut's step, base 1 0 0 0 1 6 6 18 12 2 3 4 4 | this file 0 0 0 0 0 0 0 0 0 0 0 0 0; steps with more than the base: none; the longest 56.4 mm (after step 0 by look-at-the-player.1: 2 steps in, look-at-the-player.1 step 2, mix 0.60, the clip's own step 52.6 mm); the bar of 0 pairs: MET
+
+ ✓ |unit| tests/men.wriststeps.test.ts (6 tests) 971ms
+     ✓ Vince, rough: fewer pairs with a right wrist step over 60 mm than the base caf5727a had (the bar of 0 pairs is printed and is not held by this row; it read 0 of 338 on c999a1d6, Dec 10, 2026)  369ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  16:55:11
+   Duration  2.42s (transform 1.00s, setup 0ms, import 1.27s, tests 971ms, environment 0ms)
+
+EXIT 0 END 9:55:14 AM

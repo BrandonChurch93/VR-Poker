@@ -1,0 +1,24 @@
+TREE 77035a24 with what git status shows:  rough b58801683672, film b026b3946d8e, men.reachjoins 334d0208f182
+START 10:00:33 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.reachjoins.test.ts
+LISTREAD THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/men.reachjoins.test.ts > the right wrist through a reach, joined in steps and joined smooth on the same night (B5189) > Donnie, seed 1987, ticks 51880 to 51960: his right wrist stands at the same place on the two joins, and a reach is on
+MEASURED Donnie seed 1987, ticks 51880 to 51960: 81 ticks, a reach on (a share told) on 53; his right wrist (hand_R) apart between the joins by more than 0.0010 mm on 0 ticks, most 0.0000 mm at tick -1; his right hold apart on 0 ticks
+
+stdout | tests/men.reachjoins.test.ts > the right wrist through a reach, joined in steps and joined smooth on the same night (B5189) > Vince, seed 3, ticks 52300 to 52380: his right wrist stands at the same place on the two joins, and a reach is on
+MEASURED Vince seed 3, ticks 52300 to 52380: 81 ticks, a reach on (a share told) on 53; his right wrist (hand_R) apart between the joins by more than 0.0010 mm on 0 ticks, most 0.0000 mm at tick -1; his right hold apart on 0 ticks
+
+ ✓ |unit| tests/men.reachjoins.test.ts (2 tests) 24101ms
+     ✓ Donnie, seed 1987, ticks 51880 to 51960: his right wrist stands at the same place on the two joins, and a reach is on  12528ms
+     ✓ Vince, seed 3, ticks 52300 to 52380: his right wrist stands at the same place on the two joins, and a reach is on  11505ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:00:34
+   Duration  27.42s (transform 2.40s, setup 0ms, import 3.09s, tests 24.10s, environment 0ms)
+
+EXIT 0 END 10:01:02 AM

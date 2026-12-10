@@ -1,0 +1,121 @@
+TREE 77035a24 with what git status shows:  rough b58801683672, film b026b3946d8e, men.emptyhold c2afbfff0654
+START 10:36:45 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > NOT MET (B3218 (4) (b)): Vince, rough, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)
+MEASURED Vince rough, the shoulders' yaw at rest 0.0, every sip and every kind: 3696 cuts, 26928 drawn steps on the sip's own steps with the hand empty; the hold's point over 60 mm on 1496, the longest 60.7 mm (sip.1 cut after step 12 by call the ante.0, drawn step 11 after the cut, on sip.1 step 1, the whole sip's own step there 60.6 mm); over the bar (over 60 mm and over the whole sip's own step plus 1.0 mm) on 0 drawn steps in 0 cuts. 25.5 s
+
+stdout | tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > Vince, rough, yaw -20: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)
+MEASURED Vince rough, the shoulders' yaw at rest -20.0, every sip and every kind: 3696 cuts, 26928 drawn steps on the sip's own steps with the hand empty; the hold's point over 60 mm on 16456, the longest 69.3 mm (sip.1 cut after step 12 by call the ante.0, drawn step 11 after the cut, on sip.1 step 1, the whole sip's own step there 69.3 mm); over the bar (over 60 mm and over the whole sip's own step plus 1.0 mm) on 0 drawn steps in 0 cuts. 25.2 s
+
+stdout | tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > Donnie, rough, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)
+MEASURED Donnie rough, the shoulders' yaw at rest 0.0, every sip and every kind: 4620 cuts, 24992 drawn steps on the sip's own steps with the hand empty; the hold's point over 60 mm on 3960, the longest 71.6 mm (sip.1 cut after step 6 by call the ante.0, drawn step 4 after the cut, on sip.1 step 2, the whole sip's own step there 71.5 mm); over the bar (over 60 mm and over the whole sip's own step plus 1.0 mm) on 0 drawn steps in 0 cuts. 32.6 s
+
+stdout | tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > Donnie, rough, yaw 20: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)
+MEASURED Donnie rough, the shoulders' yaw at rest 20.0, every sip and every kind: 4620 cuts, 24992 drawn steps on the sip's own steps with the hand empty; the hold's point over 60 mm on 12672, the longest 88.6 mm (sip.1 cut after step 6 by call the ante.0, drawn step 4 after the cut, on sip.1 step 2, the whole sip's own step there 88.5 mm); over the bar (over 60 mm and over the whole sip's own step plus 1.0 mm) on 0 drawn steps in 0 cuts. 31.7 s
+
+stdout | tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > NOT MET (B3218 (4) (b)): Vince, film, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)
+MEASURED Vince film, the shoulders' yaw at rest 0.0, every sip and every kind: 3696 cuts, 26928 drawn steps on the sip's own steps with the hand empty; the hold's point over 60 mm on 1496, the longest 60.7 mm (sip.1 cut after step 12 by call the ante.0, drawn step 11 after the cut, on sip.1 step 1, the whole sip's own step there 60.6 mm); over the bar (over 60 mm and over the whole sip's own step plus 1.0 mm) on 0 drawn steps in 0 cuts. 26.3 s
+
+stdout | tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > Vince, film, yaw -20: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)
+MEASURED Vince film, the shoulders' yaw at rest -20.0, every sip and every kind: 3696 cuts, 26928 drawn steps on the sip's own steps with the hand empty; the hold's point over 60 mm on 16456, the longest 69.3 mm (sip.1 cut after step 12 by call the ante.0, drawn step 11 after the cut, on sip.1 step 1, the whole sip's own step there 69.3 mm); over the bar (over 60 mm and over the whole sip's own step plus 1.0 mm) on 0 drawn steps in 0 cuts. 26.4 s
+
+stdout | tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > Donnie, film, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)
+MEASURED Donnie film, the shoulders' yaw at rest 0.0, every sip and every kind: 4620 cuts, 24992 drawn steps on the sip's own steps with the hand empty; the hold's point over 60 mm on 3960, the longest 71.6 mm (sip.1 cut after step 6 by call the ante.0, drawn step 4 after the cut, on sip.1 step 2, the whole sip's own step there 71.5 mm); over the bar (over 60 mm and over the whole sip's own step plus 1.0 mm) on 0 drawn steps in 0 cuts. 33.0 s
+
+stdout | tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > Donnie, film, yaw 20: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)
+MEASURED Donnie film, the shoulders' yaw at rest 20.0, every sip and every kind: 4620 cuts, 24992 drawn steps on the sip's own steps with the hand empty; the hold's point over 60 mm on 12672, the longest 88.6 mm (sip.1 cut after step 6 by call the ante.0, drawn step 4 after the cut, on sip.1 step 2, the whole sip's own step there 88.5 mm); over the bar (over 60 mm and over the whole sip's own step plus 1.0 mm) on 0 drawn steps in 0 cuts. 33.9 s
+
+stdout | tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > the reader is seen failing on a seeded fault: Donnie, rough, yaw 0, his first sip, cutters of kind game, every second drawn step left out
+MEASURED, seeded (every second drawn step left out) Donnie rough, the shoulders' yaw at rest 0.0, sip.1, kind game: 875 cuts, 2300 drawn steps on the sip's own steps with the hand empty; the hold's point over 60 mm on 1700, the longest 121.6 mm (sip.1 cut after step 5 by call the ante.0, drawn step 4 after the cut, on sip.1 step 1, the whole sip's own step there 0.0 mm); over the bar (over 60 mm and over the whole sip's own step plus 1.0 mm) on 1700 drawn steps in 800 cuts, the longest 121.6 mm (sip.1 cut after step 5 by call the ante.0, drawn step 4 after the cut, on sip.1 step 1, the whole sip's own step there 0.0 mm). 3.4 s
+
+ ❯ |unit| tests/men.emptyhold.test.ts (73 tests | 2 failed) 239576ms
+     ✓ Vince, rough: the two looks stand within 0.5 degrees of a shoulders' yaw at rest of 0 and of -20, and the hold's node is on the body  723ms
+     ✓ Vince, rough, yaw 0, sip.1, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  7330ms
+     ✓ Vince, rough, yaw 0, sip.1, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  3142ms
+     ✓ Vince, rough, yaw 0, sip.1, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2500ms
+     ✓ Vince, rough, yaw 0, sip.2, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  7137ms
+     ✓ Vince, rough, yaw 0, sip.2, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  3039ms
+     ✓ Vince, rough, yaw 0, sip.2, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2350ms
+     × NOT MET (B3218 (4) (b)): Vince, rough, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm) 5ms
+     ✓ Vince, rough, yaw -20, sip.1, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  7315ms
+     ✓ Vince, rough, yaw -20, sip.1, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  3076ms
+     ✓ Vince, rough, yaw -20, sip.1, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2303ms
+     ✓ Vince, rough, yaw -20, sip.2, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  6952ms
+     ✓ Vince, rough, yaw -20, sip.2, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  3039ms
+     ✓ Vince, rough, yaw -20, sip.2, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2520ms
+     ✓ Vince, rough, yaw -20: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm) 1ms
+     ✓ Donnie, rough: the two looks stand within 0.5 degrees of a shoulders' yaw at rest of 0 and of 20, and the hold's node is on the body 254ms
+     ✓ Donnie, rough, yaw 0, sip.1, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  6385ms
+     ✓ Donnie, rough, yaw 0, sip.1, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  2701ms
+     ✓ Donnie, rough, yaw 0, sip.1, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  1950ms
+     ✓ Donnie, rough, yaw 0, sip.2, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  5558ms
+     ✓ Donnie, rough, yaw 0, sip.2, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  2457ms
+     ✓ Donnie, rough, yaw 0, sip.2, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  1818ms
+     ✓ Donnie, rough, yaw 0, sip.3, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  6631ms
+     ✓ Donnie, rough, yaw 0, sip.3, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  2918ms
+     ✓ Donnie, rough, yaw 0, sip.3, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2160ms
+     ✓ Donnie, rough, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm) 1ms
+     ✓ Donnie, rough, yaw 20, sip.1, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  6096ms
+     ✓ Donnie, rough, yaw 20, sip.1, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  2650ms
+     ✓ Donnie, rough, yaw 20, sip.1, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  1931ms
+     ✓ Donnie, rough, yaw 20, sip.2, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  5435ms
+     ✓ Donnie, rough, yaw 20, sip.2, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  2418ms
+     ✓ Donnie, rough, yaw 20, sip.2, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  1777ms
+     ✓ Donnie, rough, yaw 20, sip.3, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  6489ms
+     ✓ Donnie, rough, yaw 20, sip.3, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  2808ms
+     ✓ Donnie, rough, yaw 20, sip.3, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2100ms
+     ✓ Donnie, rough, yaw 20: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm) 1ms
+     ✓ Vince, film: the two looks stand within 0.5 degrees of a shoulders' yaw at rest of 0 and of -20, and the hold's node is on the body 268ms
+     ✓ Vince, film, yaw 0, sip.1, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  7287ms
+     ✓ Vince, film, yaw 0, sip.1, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  3171ms
+     ✓ Vince, film, yaw 0, sip.1, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2556ms
+     ✓ Vince, film, yaw 0, sip.2, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  7527ms
+     ✓ Vince, film, yaw 0, sip.2, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  3297ms
+     ✓ Vince, film, yaw 0, sip.2, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2495ms
+     × NOT MET (B3218 (4) (b)): Vince, film, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm) 3ms
+     ✓ Vince, film, yaw -20, sip.1, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  7745ms
+     ✓ Vince, film, yaw -20, sip.1, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  3236ms
+     ✓ Vince, film, yaw -20, sip.1, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2542ms
+     ✓ Vince, film, yaw -20, sip.2, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  7304ms
+     ✓ Vince, film, yaw -20, sip.2, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  3162ms
+     ✓ Vince, film, yaw -20, sip.2, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2433ms
+     ✓ Vince, film, yaw -20: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm) 1ms
+     ✓ Donnie, film: the two looks stand within 0.5 degrees of a shoulders' yaw at rest of 0 and of 20, and the hold's node is on the body 275ms
+     ✓ Donnie, film, yaw 0, sip.1, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  6229ms
+     ✓ Donnie, film, yaw 0, sip.1, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  2753ms
+     ✓ Donnie, film, yaw 0, sip.1, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  1997ms
+     ✓ Donnie, film, yaw 0, sip.2, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  5634ms
+     ✓ Donnie, film, yaw 0, sip.2, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  2447ms
+     ✓ Donnie, film, yaw 0, sip.2, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  1856ms
+     ✓ Donnie, film, yaw 0, sip.3, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  6858ms
+     ✓ Donnie, film, yaw 0, sip.3, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  2995ms
+     ✓ Donnie, film, yaw 0, sip.3, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2187ms
+     ✓ Donnie, film, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm) 2ms
+     ✓ Donnie, film, yaw 20, sip.1, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  6404ms
+     ✓ Donnie, film, yaw 20, sip.1, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  2754ms
+     ✓ Donnie, film, yaw 20, sip.1, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2309ms
+     ✓ Donnie, film, yaw 20, sip.2, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  5823ms
+     ✓ Donnie, film, yaw 20, sip.2, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  2616ms
+     ✓ Donnie, film, yaw 20, sip.2, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  1784ms
+     ✓ Donnie, film, yaw 20, sip.3, cutters of kind game: its cuts are read (a part of the row below, B2996 (b))  6869ms
+     ✓ Donnie, film, yaw 20, sip.3, cutters of kind react: its cuts are read (a part of the row below, B2996 (b))  3019ms
+     ✓ Donnie, film, yaw 20, sip.3, cutters of kind business: its cuts are read (a part of the row below, B2996 (b))  2302ms
+     ✓ Donnie, film, yaw 20: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm) 1ms
+     ✓ the reader is seen failing on a seeded fault: Donnie, rough, yaw 0, his first sip, cutters of kind game, every second drawn step left out  3438ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > NOT MET (B3218 (4) (b)): Vince, rough, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)
+ FAIL  |unit| tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > NOT MET (B3218 (4) (b)): Vince, film, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)
+Error: Expect test to fail
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 71 passed (73)
+   Start at  17:36:46
+   Duration  242.63s (transform 2.28s, setup 0ms, import 2.87s, tests 239.58s, environment 0ms)
+
+EXIT 1 END 10:40:49 AM

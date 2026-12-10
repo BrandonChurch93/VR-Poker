@@ -1,0 +1,17 @@
+TREE 77035a24 with what git status shows:  rough b58801683672, film b026b3946d8e, men.seconds 8e218440f3c8
+START 9:57:02 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.seconds.test.ts > the ticks of an action a man picks on his own, against the scene's seconds.json (B191) > in a night each of Sal's lasts the ticks of the performance drawn for its variant; Vince's and Donnie's last the steps of the performance their own file draws
+MEASURED night seed 2, 20,000 ticks: actions picked on his own: Sal 20, Vince 10, Donnie 24; 0 with other ticks than the table's (Sal) or his own file's (Vince, Donnie); 20 of Sal's last other ticks than the stand-in's would; of Vince's and Donnie's 27 last other ticks than the stand-in's would and 0 have no performance drawn and last the stand-in's. Sal's first five: square the deck #0 176 ticks (the stand-in's 72); puff his cigar #0 176 ticks (the stand-in's 120); square the deck #0 176 ticks (the stand-in's 72); puff his cigar #1 216 ticks (the stand-in's 120); puff his cigar #2 184 ticks (the stand-in's 120)
+
+ ✓ |unit| tests/men.seconds.test.ts (2 tests) 5326ms
+     ✓ in a night each of Sal's lasts the ticks of the performance drawn for its variant; Vince's and Donnie's last the steps of the performance their own file draws  5322ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:57:03
+   Duration  8.01s (transform 1.93s, setup 0ms, import 2.46s, tests 5.33s, environment 0ms)
+
+EXIT 0 END 9:57:11 AM

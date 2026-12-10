@@ -1,0 +1,84 @@
+== holds.measured.json: leaves 457; the made file differs from the joined side in 44 leaves, from the lean side in 14; leaves not in the made file: 0
+  /files/vince-body.rough.glb: joined 7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66 | lean b58801683672517e0048d764337dc015bbf553e32d3b22a9bc1ff3cc9b50b10a | made b58801683672517e0048d764337dc015bbf553e32d3b22a9bc1ff3cc9b50b10a
+  /files/vince-body.film.glb: joined 291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861 | lean b026b3946d8e27f3be815572b6d6c6781c44fdd8387597c37a65309cc24da38b | made b026b3946d8e27f3be815572b6d6c6781c44fdd8387597c37a65309cc24da38b
+  /fans/Vince/rough/heldSteps: joined 736 | lean 717 | made 717
+  /fans/Vince/film/heldSteps: joined 736 | lean 717 | made 717
+  /Vince/rough/vince.action.sip.1/grab: joined 12 | lean 9 | made 9
+  /Vince/rough/vince.action.sip.1/back: joined 39 | lean 34 | made 34
+  /Vince/rough/vince.action.sip.1/steps: joined 51 | lean 43 | made 43
+  /Vince/rough/vince.action.sip.1/handDeepestWhere/step: joined 19 | lean 15 | made 15
+  /Vince/rough/vince.action.sip.1/heldStepsInBar: joined 26 | lean 24 | made 24
+  /Vince/rough/vince.action.sip.1/heldStepsInBarByPoints: joined 26 | lean 24 | made 24
+  /Vince/rough/vince.action.sip.1/heldSteps: joined 26 | lean 24 | made 24
+  /Vince/rough/vince.action.sip.1/rimToLipsLeastMm: joined 1 | lean 0.1 | made 1
+  /Vince/rough/vince.action.sip.1/rimToLipsStep: joined 23 | lean 19 | made 19
+  /Vince/rough/vince.action.sip.1/rimThroughLipsMostMm: joined -4.6 | lean -4.3 | made -4.6
+  /Vince/rough/vince.action.sip.1/rimThroughLipsStep: joined 23 | lean 24 | made 19
+  /Vince/rough/vince.action.sip.1/rimToLipsSignedMm: joined 1 | lean 0.1 | made 1
+  /Vince/rough/vince.action.sip.1/tiltMostStep: joined 23 | lean 19 | made 19
+  /Vince/rough/vince.action.sip.2/grab: joined 12 | lean 9 | made 9
+  /Vince/rough/vince.action.sip.2/back: joined 39 | lean 34 | made 34
+  /Vince/rough/vince.action.sip.2/steps: joined 54 | lean 43 | made 43
+  /Vince/rough/vince.action.sip.2/handDeepestWhere/step: joined 19 | lean 15 | made 15
+  /Vince/rough/vince.action.sip.2/heldStepsInBar: joined 26 | lean 24 | made 24
+  /Vince/rough/vince.action.sip.2/heldStepsInBarByPoints: joined 26 | lean 24 | made 24
+  /Vince/rough/vince.action.sip.2/heldSteps: joined 26 | lean 24 | made 24
+  /Vince/rough/vince.action.sip.2/rimToLipsLeastMm: joined 1 | lean 0.1 | made 1
+  /Vince/rough/vince.action.sip.2/rimToLipsStep: joined 23 | lean 19 | made 19
+  /Vince/rough/vince.action.sip.2/rimThroughLipsMostMm: joined -4.6 | lean -4.3 | made -4.6
+  /Vince/rough/vince.action.sip.2/rimThroughLipsStep: joined 23 | lean 24 | made 19
+  /Vince/rough/vince.action.sip.2/rimToLipsSignedMm: joined 1 | lean 0.1 | made 1
+  /Vince/rough/vince.action.sip.2/tiltMostStep: joined 23 | lean 19 | made 19
+  /Vince/film/vince.action.sip.1/grab: joined 12 | lean 9 | made 9
+  /Vince/film/vince.action.sip.1/back: joined 39 | lean 34 | made 34
+  /Vince/film/vince.action.sip.1/steps: joined 51 | lean 43 | made 43
+  /Vince/film/vince.action.sip.1/handDeepestWhere/step: joined 21 | lean 19 | made 19
+  /Vince/film/vince.action.sip.1/heldStepsInBar: joined 26 | lean 24 | made 24
+  /Vince/film/vince.action.sip.1/heldStepsInBarByPoints: joined 26 | lean 24 | made 24
+  /Vince/film/vince.action.sip.1/heldSteps: joined 26 | lean 24 | made 24
+  /Vince/film/vince.action.sip.1/rimToLipsLeastMm: joined 0.5 | lean 0.2 | made 0.5
+  /Vince/film/vince.action.sip.1/rimToLipsStep: joined 23 | lean 19 | made 19
+  /Vince/film/vince.action.sip.1/rimThroughLipsMostMm: joined -5.6 | lean -6.1 | made -5.6
+  /Vince/film/vince.action.sip.1/rimThroughLipsStep: joined 23 | lean 19 | made 19
+  /Vince/film/vince.action.sip.1/rimToLipsSignedMm: joined 0.5 | lean 0.2 | made 0.5
+  /Vince/film/vince.action.sip.1/tiltMostStep: joined 23 | lean 19 | made 19
+  /Vince/film/vince.action.sip.2/grab: joined 12 | lean 9 | made 9
+  /Vince/film/vince.action.sip.2/back: joined 39 | lean 34 | made 34
+  /Vince/film/vince.action.sip.2/steps: joined 54 | lean 43 | made 43
+  /Vince/film/vince.action.sip.2/handDeepestWhere/step: joined 21 | lean 19 | made 19
+  /Vince/film/vince.action.sip.2/heldStepsInBar: joined 26 | lean 24 | made 24
+  /Vince/film/vince.action.sip.2/heldStepsInBarByPoints: joined 26 | lean 24 | made 24
+  /Vince/film/vince.action.sip.2/heldSteps: joined 26 | lean 24 | made 24
+  /Vince/film/vince.action.sip.2/rimToLipsLeastMm: joined 0.5 | lean 0.2 | made 0.5
+  /Vince/film/vince.action.sip.2/rimToLipsStep: joined 23 | lean 19 | made 19
+  /Vince/film/vince.action.sip.2/rimThroughLipsMostMm: joined -5.6 | lean -6.1 | made -5.6
+  /Vince/film/vince.action.sip.2/rimThroughLipsStep: joined 23 | lean 19 | made 19
+  /Vince/film/vince.action.sip.2/rimToLipsSignedMm: joined 0.5 | lean 0.2 | made 0.5
+  /Vince/film/vince.action.sip.2/tiltMostStep: joined 23 | lean 19 | made 19
+== lips.measured.json: leaves 131; the made file differs from the joined side in 4 leaves, from the lean side in 22; leaves not in the made file: 0
+  /Vince/rough/lipsInHeadMm: joined [-0.7, -109.8, 175.1] | lean [-1, -110.6, 174.6] | made [-0.7, -109.8, 175.1]
+  /Vince/rough/lipsAtHomeM: joined [-0.0006, -0.1884, 1.1516] | lean [-0.0009, -0.1877, 1.1511] | made [-0.0006, -0.1884, 1.1516]
+  /Vince/rough/lipsFromEyesM: joined [-0.0007, -0.0174, -0.1244] | lean [-0.001, -0.0167, -0.1249] | made [-0.0007, -0.0174, -0.1244]
+  /Vince/rough/sips/vince.action.sip.1/step: joined 23 | lean 19 | made 19
+  /Vince/rough/sips/vince.action.sip.1/rimLowestToLipsMm: joined 1 | lean 0.4 | made 1
+  /Vince/rough/sips/vince.action.sip.1/rimNearestToLipsMm: joined 1 | lean 0.3 | made 1
+  /Vince/rough/sips/vince.action.sip.1/lipsM: joined [-0.0121, -0.2105, 1.2278] | lean [-0.0123, -0.21, 1.227] | made [-0.0121, -0.2105, 1.2278]
+  /Vince/rough/sips/vince.action.sip.1/moveM: joined [-0.0002, -0.0004, 0.0009] | lean [-0.0004, 0.0001, 0.0001] | made [-0.0002, -0.0004, 0.0009]
+  /Vince/rough/sips/vince.action.sip.2/step: joined 23 | lean 19 | made 19
+  /Vince/rough/sips/vince.action.sip.2/rimLowestToLipsMm: joined 1 | lean 0.4 | made 1
+  /Vince/rough/sips/vince.action.sip.2/rimNearestToLipsMm: joined 1 | lean 0.3 | made 1
+  /Vince/rough/sips/vince.action.sip.2/lipsM: joined [-0.0121, -0.2105, 1.2278] | lean [-0.0123, -0.21, 1.227] | made [-0.0121, -0.2105, 1.2278]
+  /Vince/rough/sips/vince.action.sip.2/moveM: joined [-0.0002, -0.0004, 0.0009] | lean [-0.0004, 0.0001, 0.0001] | made [-0.0002, -0.0004, 0.0009]
+  /Vince/film/lipsInHeadMm: joined [-1, -109.1, 175.6] | lean [-1.2, -109.8, 175.9] | made [-1, -109.1, 175.6]
+  /Vince/film/lipsAtHomeM: joined [-0.0008, -0.1892, 1.152] | lean [-0.0011, -0.1892, 1.1513] | made [-0.0008, -0.1892, 1.152]
+  /Vince/film/lipsFromEyesM: joined [-0.0009, -0.0182, -0.124] | lean [-0.0012, -0.0182, -0.1247] | made [-0.0009, -0.0182, -0.124]
+  /Vince/film/sips/vince.action.sip.1/step: joined 23 | lean 19 | made 19
+  /Vince/film/sips/vince.action.sip.1/rimLowestToLipsMm: joined 0.7 | lean 0.3 | made 0.7
+  /Vince/film/sips/vince.action.sip.1/rimNearestToLipsMm: joined 0.6 | lean 0.3 | made 0.6
+  /Vince/film/sips/vince.action.sip.1/lipsM: joined [-0.0124, -0.211, 1.2285] | lean [-0.0126, -0.2113, 1.2278] | made [-0.0124, -0.211, 1.2285]
+  /Vince/film/sips/vince.action.sip.1/moveM: joined [0.0005, 0.0003, 0.0005] | lean [0.0003, 0, -0.0002] | made [0.0005, 0.0003, 0.0005]
+  /Vince/film/sips/vince.action.sip.2/step: joined 23 | lean 19 | made 19
+  /Vince/film/sips/vince.action.sip.2/rimLowestToLipsMm: joined 0.7 | lean 0.3 | made 0.7
+  /Vince/film/sips/vince.action.sip.2/rimNearestToLipsMm: joined 0.6 | lean 0.3 | made 0.6
+  /Vince/film/sips/vince.action.sip.2/lipsM: joined [-0.0124, -0.211, 1.2285] | lean [-0.0126, -0.2113, 1.2278] | made [-0.0124, -0.211, 1.2285]
+  /Vince/film/sips/vince.action.sip.2/moveM: joined [0.0005, 0.0003, 0.0005] | lean [0.0003, 0, -0.0002] | made [0.0005, 0.0003, 0.0005]

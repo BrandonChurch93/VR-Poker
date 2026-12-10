@@ -1,0 +1,18 @@
+TREE 77035a24 with what git status shows:  rough b58801683672, film b026b3946d8e, men.walk 24424658e6af
+START 10:02:18 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.walk.test.ts > the walk down his list of starts (rough, night.first seed 3 to tick 53,360, every 4th tick; the lead's B3686) > the read is made at the most the game lets a list be: Donnie's list stands at 16 on some of its draws
+WALK Vince: 13340 draws, the list 6 at most (0 draws at 16); the most walks in a draw by the list's length: 6 (1), 13 (2), 16 (3), 17 (4), 26 (5), 27 (6); in the sum of his head: 3 (1), 9 (2), 12 (3), 17 (4), 22 (5), 27 (6); mean ms a draw: 0.515 (1), 0.383 (2), 0.451 (3), 0.387 (4), 0.644 (5), 0.465 (6)
+WALK Donnie: 13340 draws, the list 16 at most (310 draws at 16); the most walks in a draw by the list's length: 6 (1), 7 (2), 21 (3), 21 (4), 26 (5), 45 (6), 38 (7), 46 (8), 42 (9), 47 (10), 85 (11), 57 (12), 62 (13), 67 (14), 31 (15), 81 (16); in the sum of his head: 3 (1), 7 (2), 12 (3), 17 (4), 22 (5), 29 (6), 38 (7), 46 (8), 42 (9), 47 (10), 52 (11), 57 (12), 62 (13), 67 (14), 31 (15), 77 (16); mean ms a draw: 0.437 (1), 0.442 (2), 0.587 (3), 0.518 (4), 0.643 (5), 0.542 (6), 0.730 (7), 0.539 (8), 0.526 (9), 0.586 (10), 0.830 (11), 0.798 (12), 0.742 (13), 0.372 (14), 0.459 (15), 0.435 (16)
+
+ ✓ |unit| tests/men.walk.test.ts (5 tests) 48786ms
+     ✓ the read is made at the most the game lets a list be: Donnie's list stands at 16 on some of its draws  48782ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  17:02:19
+   Duration  52.15s (transform 2.51s, setup 0ms, import 3.17s, tests 48.79s, environment 0ms)
+
+EXIT 0 END 10:03:11 AM

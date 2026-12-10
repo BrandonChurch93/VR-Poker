@@ -1,0 +1,25 @@
+TREE 77035a24 with what git status shows:  rough b58801683672, film b026b3946d8e, men.reachlook e1dc95081c01
+START 9:58:55 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.reachlook.test.ts > the reach's way in begins where the hand was, with the look's yaw of the step before (B1586 (1)) > each man's first ante on seed 2, come into from a look 50 degrees to either side (on his side away from the seat the faces' cap of 55 degrees from the seat bounds the look, and the bars are read at the look it lets through): the way's start stands, the first tick holds where no stamp lies on it and is a step of the way where the table's stamp lies (B3228), every wrist step at most the larger of 60 mm and the even step + 2 mm
+Vince vince.action.push-a-bet.3 since tick 3540, look from his left 50 degrees (away from the seat, bounded by the faces' cap of 55 degrees from the seat): shoulders' yaw the tick before 1.79 degrees, on the first tick 1.80; wrist steps 4, the way 187.6 mm, even step 46.9 mm, longest 47.0 mm, first 46.8 mm; paced drawings 16, the way's start from the wrist of the tick before: at most 0.00 mm, on the last 0.00 mm; the wrist's step on the action's first tick 46.92 mm (the table's stamp on that tick: yes, a step of the way)
+Vince vince.action.push-a-bet.3 since tick 3540, look from his right 50 degrees (the seat's side): shoulders' yaw the tick before -6.22 degrees, on the first tick -6.21; wrist steps 4, the way 223.1 mm, even step 55.8 mm, longest 55.9 mm, first 55.7 mm; paced drawings 16, the way's start from the wrist of the tick before: at most 0.00 mm, on the last 0.00 mm; the wrist's step on the action's first tick 55.82 mm (the table's stamp on that tick: yes, a step of the way)
+Donnie donnie.action.push-a-bet.3 since tick 3512, look from his left 50 degrees (the seat's side): shoulders' yaw the tick before 7.02 degrees, on the first tick 7.02; wrist steps 7, the way 180.5 mm, even step 25.8 mm, longest 25.9 mm, first 25.6 mm; paced drawings 28, the way's start from the wrist of the tick before: at most 0.00 mm, on the last 0.00 mm; the wrist's step on the action's first tick 25.81 mm (the table's stamp on that tick: yes, a step of the way)
+Donnie donnie.action.push-a-bet.3 since tick 3512, look from his right 50 degrees (away from the seat, bounded by the faces' cap of 55 degrees from the seat): shoulders' yaw the tick before -1.14 degrees, on the first tick -1.14; wrist steps 7, the way 214.0 mm, even step 30.6 mm, longest 30.7 mm, first 30.4 mm; paced drawings 28, the way's start from the wrist of the tick before: at most 0.00 mm, on the last 0.00 mm; the wrist's step on the action's first tick 30.59 mm (the table's stamp on that tick: yes, a step of the way)
+
+stdout | tests/men.reachlook.test.ts > the reach's way in begins where the hand was, with the look's yaw of the step before (B1586 (1)) > each man's first 10 pushes on seed 2, the table's stamp taken off his stacks on the action's first tick in the test's own copy of the world (no night holds such a tick since the table's ec77ab23): the hand is held on that tick, the wrist's step at most 2 mm (B3228 (1))
+Vince, seed 2: 10 pushes read with the stamp taken off on their first tick (since ticks 3540, 8880, 10828, 11888, 13504, 14276, 16060, 23120, 29068, 30584; first ticks of a push action with no stamp on his stacks in the night itself before the last of them: 0); the wrist's step on that tick 0.06 mm at the most ("ante" since tick 8880), the breath's rise taken off; the reach drawn on it in 10 of them
+Donnie, seed 2: 10 pushes read with the stamp taken off on their first tick (since ticks 3512, 8848, 11184, 13104, 13796, 16028, 17316, 18156, 20704, 23088; first ticks of a push action with no stamp on his stacks in the night itself before the last of them: 0); the wrist's step on that tick 0.23 mm at the most ("ante" since tick 8848), the breath's rise taken off; the reach drawn on it in 10 of them
+
+ ✓ |unit| tests/men.reachlook.test.ts (2 tests) 12493ms
+     ✓ each man's first ante on seed 2, come into from a look 50 degrees to either side (on his side away from the seat the faces' cap of 55 degrees from the seat bounds the look, and the bars are read at the look it lets through): the way's start stands, the first tick holds where no stamp lies on it and is a step of the way where the table's stamp lies (B3228), every wrist step at most the larger of 60 mm and the even step + 2 mm  1873ms
+     ✓ each man's first 10 pushes on seed 2, the table's stamp taken off his stacks on the action's first tick in the test's own copy of the world (no night holds such a tick since the table's ec77ab23): the hand is held on that tick, the wrist's step at most 2 mm (B3228 (1))  10618ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:58:56
+   Duration  15.71s (transform 2.38s, setup 0ms, import 3.04s, tests 12.49s, environment 0ms)
+
+EXIT 0 END 9:59:12 AM
