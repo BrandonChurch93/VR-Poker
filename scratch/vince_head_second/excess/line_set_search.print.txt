@@ -27,8 +27,8 @@ IN SHORT
            0.712, bare 0.857; U1 23, 20, 19, 14, 19, 18, 9; U2 0.0 (1.0 at P00, 2.0 at bare); U3 red at all.
     The search by steps found a fifth from the 133 dark with ONE point out (1761): U4 P10, P00, B00, bare 1.0 (greatest 6, 6, 6, 5); one point's
     width of margin.
- 5. BY THE RULE AS FIRST WRITTEN (A and B both): NO set passes. B reads U4's middle 3.5 to 5.0 wherever LOWER points go out, as it read 4.0 for no
-    paint at all where the draw reads 1.0. THE PICTURES PART; by my own rule that is not a pass and nothing is made without the lead's word.
+ 5. BY THE RULE AS FIRST WRITTEN (A and B both): NO set passes. For S92 B reads U4's middle 3.5 to 5.0 at the six steps and 1.5 at the bare rest, as it read
+    4.0 at C for no paint at all where the draw reads 1.0. THE PICTURES PART; by my own rule that is not a pass and nothing is made without the lead's word.
  6. (a) for every set printed: 0 px outside the mouth box at the laugh's peak in both views by the raster's count.
  7. The tree's own readers on the written pictures of the three sets printed in full (63 pictures) read the same numbers as this tool's lines: YES.
 
