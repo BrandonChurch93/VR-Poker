@@ -1,0 +1,63 @@
+row_b_read.print.txt -- Vince's head: A READ BY FILES of line 8 of the standing list (row B of the lead's B4193 (2): "every stored normal
+of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface", an expected failure on BOTH
+tiers, tests/faces.head.vince.test.ts row 1284). Written 3:23:38 AM MT, Dec 10, 2026, by /root/vince_head_second.
+Tool: row_b_read.sh as committed on scratch/vince_head_second-tools at 6402203e, run ONCE after its commit (vitest exit 0: 2 expected fail |
+45 skipped), nothing beside. No make, no draw, no bar made, moved or reworded. The pair read: the placed pair in the gate's tree
+a47f466e, film blob ce2108cb, rough blob b8de1b3f (the tool's own two lines). Free at the print: memory 7175 MB; root 2596 MB; /dev/shm 3979 MB.
+Angles in degrees, each rounded to one decimal by the tool.
+
+FILM, the band: 81 points, y -122.9 to -108.6 mm at rest.
+  (a) the row's own angle, stored normal against the laugh's own surface: median 16.7, over 20 at 25, greatest 66.4
+  (b) stored normal against the REST's own surface:                      median 0.0, over 10 at 0, over 20 at 0, greatest 1.1
+  (c) the rest's own surface against the laugh's own surface:           median 16.5, over 10 at 60, over 20 at 25, greatest 66.4
+  the 25 points over 20 in (a): (c) over 20 at 25 of them; (b) over 20 at 0 of them; (c) over 40 at 1 of them.
+  each of them, point: (a) (b) (c) at rest (x, y, z) mm:
+     5982: 66.4  0.0 66.4 at (-14.8, -108.6, 59.9)
+     6440: 29.0  0.0 29.0 at (3.5, -117.8, 62.5)
+     5945: 28.6  0.0 28.6 at (-0.7, -120.1, 61.2)
+     5935: 28.1  0.0 28.1 at (-5.2, -117.8, 62.5)
+     6664: 25.2  0.0 25.2 at (-22.5, -113.9, 53.3)
+    27259: 25.2  0.0 25.2 at (-22.5, -113.9, 53.3)
+    27261: 25.2  0.0 25.2 at (-22.5, -113.9, 53.3)
+    27970: 25.2  0.0 25.2 at (-22.5, -113.9, 53.3)
+     5514: 23.4  0.0 23.4 at (-0.8, -118.1, 62.6)
+     6474: 22.7  0.0 22.7 at (23.3, -118.5, 56.5)
+     5957: 22.4  0.0 22.4 at (-20.1, -122.4, 53.8)
+     6509: 22.3  0.0 22.3 at (12.0, -120.5, 59.4)
+     6475: 21.7  0.0 21.7 at (23.1, -121.9, 53.9)
+     6006: 21.6  0.0 21.6 at (-13.4, -117.1, 61.2)
+     5868: 21.3  0.0 21.3 at (-9.4, -117.7, 62.0)
+     6652: 21.2  0.0 21.2 at (-26.8, -114.4, 51.6)
+    27255: 21.2  0.0 21.2 at (-26.8, -114.4, 51.6)
+    27257: 21.2  0.0 21.2 at (-26.8, -114.4, 51.6)
+    27960: 21.2  0.0 21.2 at (-26.8, -114.4, 51.6)
+     6700: 21.0  0.0 21.0 at (20.1, -113.6, 53.0)
+    27277: 21.0  0.0 21.0 at (20.1, -113.6, 53.0)
+    27279: 21.0  0.0 21.0 at (20.1, -113.6, 53.0)
+    27999: 21.0  0.0 21.0 at (20.1, -113.6, 53.0)
+     6460: 20.3  0.0 20.3 at (19.4, -119.4, 57.7)
+     6373: 20.2  0.0 20.2 at (7.6, -117.7, 61.9)
+ROUGH, the band: 26 points, y -117.6 to -107.4 mm at rest.
+  (a) the row's own angle, stored normal against the laugh's own surface: median 9.9, over 20 at 2, greatest 55.6
+  (b) stored normal against the REST's own surface:                      median 0.0, over 10 at 0, over 20 at 0, greatest 0.0
+  (c) the rest's own surface against the laugh's own surface:           median 9.9, over 10 at 12, over 20 at 2, greatest 55.6
+  the 2 points over 20 in (a): (c) over 20 at 2 of them; (b) over 20 at 0 of them; (c) over 40 at 2 of them.
+  each of them, point: (a) (b) (c) at rest (x, y, z) mm:
+     1698: 55.6  0.0 55.6 at (-1.3, -109.3, 62.2)
+     1776: 50.4  0.0 50.4 at (-5.1, -109.5, 62.2)
+
+THE FILES' SHAPES (the tool's last two lines): film: the head's draw holds 68 shapes, 0 of them with a NORMAL row; rough: 68 shapes, 0
+with a NORMAL row, 0 with a TANGENT row. So in both tiers a point's stored normal is ONE for every face he makes.
+
+WHAT THE READ SAYS, in plain words (MEASURED above; nothing here is a look)
+  1. On both tiers the stored normals of the band ARE the rest's own surface (film greatest 1.1 degrees off it, rough 0.0).
+  2. The row's angle (a) is, point for point, the turn of the surface itself between rest and the laugh (c): the two columns are equal
+     at every point listed. Row B reads the laugh's own move of the skin, not a fault in what is stored.
+  3. One stored normal a point cannot be within 20 degrees of BOTH surfaces where (c) is over 40: film 1 point (5982, 66.4, on the
+     lip's line's edge of the band), rough 2 points (1698 at 55.6 and 1776 at 50.4: the lip fold's points). At those three no stored
+     normal meets row B without standing more than 20 degrees off the rest's own surface.
+  4. Where (c) is between 20 and 40 (film 24 points, rough 0) a stored normal half way between the two surfaces would read no more
+     than 20 against each: that is a SUM NOT MADE and a change of the shading at rest; no bar holds it; said, not built.
+  5. The other way, a NORMAL row in the shapes: glTF asks it of all 68 shapes of the draw if of one. Its cost in bytes on film
+     (spare 10,468 B) is NOT summed: UNKNOWN.
+Line 8 stands as worded on the standing list: NOT MET, both tiers. Nothing placed, nothing named.
