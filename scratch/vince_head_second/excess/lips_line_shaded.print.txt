@@ -1,0 +1,19 @@
+lips_line_shaded.print.txt -- cells about the line that show shaded places, on the bare rest and the six ladder steps, both tiers; no draw, no page. Notes and tool pushed before the run. Written 12:42:45 PM MT, Dec 10. No line of this print is cut. No word on how a state reads to the eye.
+BEFORE 12:42:01 PM: mem avail 7117 MB; root free 1939M; shm free 3896M
+stderr of the run: 0 B
+
+state | tier | press | bite | row y | R1 against 0.51 | ln middle | WINDOW of 3,520 cells: shaded, own paint behind the lips, skin before the lips, columns of 11 with a shaded cell | LINE PX of 704 cells: shaded, skin before the lips
+BARE | film  | 0 | 0 | 366 | 0.583 MET | 43.0 | 360, 838, 2322, 11 | 278, 209
+BARE | rough | 0 | 0 | 365 | 0.484 NOT MET | 61.0 | 84, 933, 2503, 6 | 25, 311
+C    | film  | 0.3 | 0.5 | 365 | 0.434 NOT MET | 74.8 | 0, 399, 3121, 0 | 0, 704
+C    | rough | 0.3 | 0.5 | 365 | 0.467 NOT MET | 69.9 | 0, 290, 3230, 0 | 0, 653
+P20  | film  | 0.2 | 0.5 | 365 | 0.443 NOT MET | 73.1 | 5, 518, 2997, 1 | 0, 701
+P20  | rough | 0.2 | 0.5 | 365 | 0.458 NOT MET | 68.9 | 0, 387, 3133, 0 | 0, 632
+P10  | film  | 0.1 | 0.5 | 365 | 0.445 NOT MET | 72.6 | 43, 582, 2895, 7 | 19, 631
+P10  | rough | 0.1 | 0.5 | 365 | 0.445 NOT MET | 67.9 | 0, 495, 3025, 0 | 0, 616
+P00  | film  | 0 | 0.5 | 365 | 0.447 NOT MET | 71.9 | 90, 646, 2784, 7 | 47, 552
+P00  | rough | 0 | 0.5 | 365 | 0.462 NOT MET | 67.1 | 12, 614, 2894, 2 | 0, 537
+B25  | film  | 0.3 | 0.25 | 365 | 0.443 NOT MET | 73.8 | 8, 560, 2952, 1 | 0, 699
+B25  | rough | 0.3 | 0.25 | 365 | 0.450 NOT MET | 68.9 | 0, 420, 3100, 0 | 0, 633
+B00  | film  | 0.3 | 0 | 365 | 0.446 NOT MET | 72.8 | 31, 664, 2825, 5 | 0, 692
+B00  | rough | 0.3 | 0 | 365 | 0.468 NOT MET | 67.9 | 0, 548, 2972, 0 | 0, 622
