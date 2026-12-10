@@ -1,0 +1,30 @@
+Mail 219, mouth_builder_second, clock read 9:37:16 PM MT Dec 9. Memory free 7153 MB, disk free 3147 MB. B5640 (3): the facts before anything is built. Nothing is built, nothing drawn.
+
+1. Points and triangles (MEASURED: read of make_piece.py lines 119 to 190 at bcbbbe7ce's copy, and of the built file 695d329a)
+- A rough upper incisor today: 3 rings of 5 points (15 points), 2 bands of 10 triangles and a cap of 3 over the biting edge (23 triangles). Its biting edge's front is 3 points: two corners and one middle.
+- The wider tip: on the biting edge's ring alone, the one middle point becomes two. Each incisor: +1 point, +2 triangles (1 in the band above, 1 in the cap). Four incisors: +4 points, +8 triangles.
+- Piece rough 517 to 521 points, 802 to 810 triangles. In the head file the node teeth_upper goes 154 to 158 points, 230 to 238 triangles. The head's own draw stays 6,785 points, 11,840 triangles: the teeth are nodes of their own.
+- The piece is one for all three men (make_piece.py takes no man). So the knob cannot sit there. It sits in fit_mouth.py, read from the man's fit under rough alone; the 4 points are laid at the end of the piece's rows, so no point of today changes its number.
+
+2. Where the two lowered points stand: at 0.30 and 0.70 of the tooth's width. Today: corners at 0.015 and 0.985, the middle at 0.50. Depth as the middles-down trial: 0.875 mm in the head file (0.5 in the piece's number). One thing changed against that trial: the tip 2 points wide in place of 1.
+- Reckoned, not drawn (centrals 19 px wide each in the picture, laterals 16 to 18 px): the lowered run about 7.6 px on a central, 6.4 to 7.2 px on a lateral.
+
+3. Bytes (reckoned from the file's own rows, not built)
+- Donnie's rough head file, 3,489,212 B today: about +330 B. Per point 56 B (place 12, normal 12, sheet place 8, colour 8, flow 4 and 12): 224 B; 8 triangles of 6 B: 48 B; 4 rows of 14 B in the two smile shapes (each new point moves in its own side's shape): 56 B; a few B of padding.
+- The film file: not touched. The knob is read under rough alone. Before the draw I make film once with the changed tool; it must write 1b847a62. If it does not, I stop and mail the bytes.
+- Text: fit_mouth.py (the knob), the trial's copy of Donnie's fit (one knob). If it were ever carried: the records donnie.rough.json, donnie.rough.nodes.json and bytes.json's rough sha256 made again. Not now.
+
+4. Rows and pins that hold a count (MEASURED: git grep on bcbbbe7cec31 over tests, src, pipeline/mouth, pipeline/heads/donnie; browser test files not run)
+- No row and no pin of Donnie's holds the piece's or the head's point count as a number. Found:
+- tests/scene.donnie.mouth-rows: "his upper row holds points" over 100. 158 passes it.
+- pipeline/mouth/built/bytes.json holds the rough file's sha256 (695d329a), held by tests/pipeline.mouth.bytes and tests/pipeline.mouth.shapenormals. A sha256, not a count: it goes red on any changed head until its record is made again, as with every carried fit.
+- pipeline/mouth/built/piece.json says 517 and 802; no test reads it, and with the knob in fit_mouth.py the piece file does not change.
+- The pin with a point count (shape_pins.json, shape_pins.points.json) is Vince's, read by tests/faces.head.vince on Vince's file alone.
+- So I do not stop on a pin.
+
+5. One fact on the bars before I write them. Row 10 as written asks 0 points of 4 columns or fewer. On the base it is red by ONE point: the canine's tip at x 234 to 237, 4 columns wide. The wider tip does not touch the canine (its corner rise is not opened, B5618 (3)). So with the bar "row 10 inside its own bar as written" this trial ends on its bars before it is drawn, unless that canine point is left out by your word (as bar 4 of the middles-down trial: points not over the base's 1, steps 0).
+- I move no bar. Say which: (a) row 10 as written, and then I draw nothing and the road closes by name; or (b) row 10's bar for this trial as "no point added to the base's one, no step of 3 px".
+- Meanwhile: I write the knob in the scratch tool and build nothing. The bars commit waits on (a) or (b).
+
+NOT MET, worst first: as in mail 217, no row changed.
+Next mail on your word or by 10:08 PM MT. Nothing attached. File: /tmp/r69/mail219.txt.
