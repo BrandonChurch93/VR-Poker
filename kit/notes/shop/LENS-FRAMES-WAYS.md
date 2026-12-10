@@ -1837,3 +1837,93 @@ rows; whether rule 4 is met on 9a228d22 is the lead's to read.
 **Limits.** One read of each file, alone; no file read beside others; the browser files in the workspace's headless
 browser, not a headset; no picture. No line of src changed; no bar, pin or limit moved; the merge is on no pushed
 branch; nothing named to the joiner.
+
+## 34. Line 4's search, a read: a night that reaches a part told over its room inside one row's limit, and what it is not (3:33 PM MT)
+
+**What this is.** A read with scratch tools outside the tree (/tmp/fg/lv/heavy29.mjs to heavy37.mjs, run.sh), on
+9a228d22's src checked out detached, rough tier, night.later, seed 1987, 2:54 to 3:33 PM MT, one run at a time,
+the free disk printed before each (6,105 to 6,125 MB). 34 runs. No row was written, no line of src changed, no
+limit touched, nothing committed on a build branch, nothing named to anyone. My default after Mail 327, with no
+ruling of the lead's on it.
+
+**Words that bind the numbers.** The tool's "page's count" is the page's own count of the frame it drew last
+(`vrPoker.stats()`): the eye's draw and the grade's quad (section 9's table; the header of
+tests/shop.overframe.browser.test.ts). "Together" is the page's count and the lens's part on that frame, which is
+the count of the lead's B5850 (1). The room and "told over" are the drawer's own telling
+(`vrPokerShop.printPictures().parts`), not counted by a hook of mine.
+
+**MEASURED: the night found (runs s26, s27, s29; the same numbers each time).**
+
+- The script: camera bought on tick 30; buy presses every 20 ticks from tick 40: flare, firecrackers, extinguisher,
+  beer, dice, peanuts, ball, quarters, boombox, darts, bottle_rocket; snaps on 400, 580, 760, 940, 1120, 1300 with
+  no still taken at them, the seventh on 1480, the camera lying on the table; one firecracker thrown at Vince on
+  1440; flare struck on 1450 and on 1478; string lit 1456; pin pulled 1464; rocket's launch pressed 1472; squeeze
+  on 1474. At tick 1482 the world tells: bought camera, flare, firecrackers, extinguisher, beer; the dice sliding
+  since 1465; the card open; the flare burning since 1478 (the press of 1450 did not light it).
+- Stills from tick 1482, every 2 ticks:
+
+| tick | page's count | the lens's part | room | together | told over |
+|---|---|---|---|---|---|
+| 1482 | 98 / 184,422 | 3 / 15,420 | 3 | 101 | no |
+| 1484 | 97 / 184,422 | 2 / 15,573 | 2 | 99 | no |
+| 1486 | 97 / 184,422 | 3 / 15,094 | 3 | 100 | no |
+| 1488 | 97 / 184,424 | 3 / 15,548 | 3 | 100 | no |
+| 1490 | 97 / 184,428 | 3 / 15,122 | 3 | 100 | no |
+| 1492 | 97 / 184,430 | 3 / 8,576 | 3 | 100 | no |
+| 1494 | 97 / 184,430 | 3 / 6,085 | 3 | 100 | no |
+| 1496 | 97 / 184,432 | 2 / 1,840 | 3 | 99 | no |
+| 1498 | 97 / 184,434 | 4 / 3,350 | 3 | 101 | yes |
+| 1500 | 98 / 184,436 | none | | 98 | |
+
+- Time in the page to tick 1498: 25,190 ms (s26), 23,189 ms (s27), 24,457 ms (s29): makeTake 1,485 to 1,614 ms,
+  loadTake 249 to 316 ms, the first still 12,508 to 13,698 ms, each later still 708 to 2,524 ms.
+
+**What it is, and what it is not.** Tick 1498 is 101 against 100 by B5850 (1)'s count, the quad in it, its part
+told over its room: tick 2020's kind of section 9 (100 without the quad, 101 with it). It is not tick 2224's kind
+(102 without the quad). A frame over 100 with the quad left out was not found. Tick 1482 also reads 101, not told
+over: STATED from the standing file's words, its one draw more is the first print's field drawn once when the row
+is first met (the standing third row's kind); I did not read it here.
+
+Section 11 held the row back "until a night reaches tick 2224, or another frame over the bar, inside that limit".
+The standing first row of tests/shop.overframe.browser.test.ts already holds one frame over the bar by that count
+(tick 1458, the camera held, 101). Tick 1498 is a second: the camera on the table, no made-up pose, and of the
+kind the held night's tick 1522 read in section 12 (a part of 5 told over a room of 3, 101, 100 without the quad),
+which that night reached only on its 33rd frame. Section 12 named the unwritten row as "102 draws with no quad
+counted"; that is not reached here.
+
+**MEASURED: what moved the page's count on these nights.**
+
+- Six kept prints cost no still: a night with six earlier snaps is made in 1.4 to 2.5 s. Section 11's "about 130 s
+  in the page" was with a still at every snap.
+- A snap nearer than 180 ticks to the last draws no part (s2); src/shop/items.ts refuses it,
+  shop.cameraRechargeSeconds is 3.
+- The five-press order (flare, firecrackers, extinguisher, beer, dice) reads 88 with no last snap and 90 with it
+  (s15, s19). The eleven-press order reads 94 with no last snap from tick 1482 to 1536 and 96 with it (s25, s10,
+  s20, s24). By the page's draws-by-part print at tick 1484 the eleven-press night has 2 draws more under sal.built
+  (744 triangles) and 4 more under shop.scene (no triangle more) than the five-press night (s19, s20).
+- With glass, darts or a boombox sliding since 1465 in place of the dice, the page reads 90 or 91 and the flare is
+  not burning at 1482 (s31, s32). With the ball sixth and the dice seventh: 91 or 92.
+- The flare struck on 1478 adds 1 draw to the page on the eleven-press night (s26 against s10). On the night of
+  the standing file's list of buys (flare, firecrackers, extinguisher, bottle_rocket, darts, whiskey_bottle,
+  lighter, glass, here pressed 20 ticks apart) the same press changes nothing: 97, room 3, a last part of 2
+  draws, 99 (s9, s28).
+- The eleven-press night with no last snap, ticks 1302 to 1480 with the snaps 180 ticks earlier: 87 to 93 (s30).
+  From tick 1546 the count falls to 87 (s25).
+- The camera held (the first held aim, a made-up pose) on the five-press night: 92, room 8, parts in 6 frames, 100
+  at most (s16). My own glass held in the left hand before the lens: nothing changes (s7). A lighter's flick, beer
+  poured, the extinguisher's blast, a die thrown, a second firecracker: no draw more (s24, s25). A glass's break
+  pressed on 1476: not read apart from the glass's slide (s31).
+
+**Faults of mine in the mails of this read.** Mail 328 said the snap adds 8 draws: I had compared two nights (s10's
+eleven presses against s15's five); it adds 2 (Mail 329). Mail 328 said nights one bought thing apart read 90 and
+96: they were six presses apart. Mails 328 and 330 said "without the quad" and "no quad counted" of the page's
+count: it holds the quad (Mail 331). Mail 330 took tick 1482's draw as the quad: wrong for the same cause.
+
+**UNKNOWN.** What the six draws of the sliding dice are by name, and whose; why the flare is not lit on the nights
+where another thing slides; whether any night reaches a frame over 100 with the quad left out inside 30,000 ms;
+whether a row on this night ends inside its limit (the tool's time is 23 to 25 s; a row's own overhead is not
+read); the same frame on film.
+
+**Not taken.** No row is written on this night: B5850 (4) names tick 2224, which is over with the quad left out,
+and this night does not reach that. A reach split over several rows is a looser reading and is not mine to take.
+Both are the lead's to rule.
