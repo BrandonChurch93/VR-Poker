@@ -6,7 +6,7 @@
 // table can carry it and throw it.
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, lensAcross, wrapAxis, type Grip } from "./grips";
+import { cameraWrapFor, closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, lensAcross, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -262,6 +262,8 @@ const palmFacesThing = (side: HandSide, clay: Pose, s: ThingShape): boolean => {
 /** The thumb starts to get ready when the thing is this far from its place in the grip, and is ready at the second distance, metres. */
 const PRESHAPE_FROM = 0.14;
 const PRESHAPE_FULL = 0.04;
+/** How far the wrap's place in the hand is from the camera's middle where the thumb is all the way round its back, and where not at all, metres; and how far the camera's turn in the hand may be from the wrap's for it, radians. */
+const CAM_THUMB = { fullM: 0.012, fromM: 0.035, withinRad: (20 * Math.PI) / 180 };
 
 /** The hands system over a table. `port` is how it reads the things (src/hands/port.ts). */
 export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsSystem => {
@@ -497,7 +499,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           }
         }
         if (hit) {
-          const grip = gripOf(side, hit);
+          // (a camera a script's right hand takes is taken by the wrap: grips.ts, CAMERA_WRAP)
+          const camHit = input.byScript === true ? cameraWrapFor(side, hit) : null;
+          const grip = camHit ?? gripOf(side, hit);
           st.holds = hit.id;
           st.grip = grip.name;
           st.gripBlend = 0;
@@ -515,7 +519,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           m.thingInHand = copyPose(m.thingFrom);
           // a whole-hand core grip takes a thing whose own axis lies across the palm, or near enough to turn there
           m.wrapped = isWrapped(hit) && wrapAxis(side, m.thingFrom.q).angle <= WRAP_WITHIN;
-          if (!m.wrapped) m.around = 0;
+          if (!m.wrapped && !camHit) m.around = 0;
         }
       }
     }
@@ -532,6 +536,25 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         if (off >= PRESHAPE_FROM || wrapAxis(side, qMul(qConj(nextReal.q), qSafe(s.q))).angle > WRAP_WITHIN) continue;
         ready = Math.max(ready, 1 - smooth(clamp01((off - PRESHAPE_FULL) / (PRESHAPE_FROM - PRESHAPE_FULL))));
       }
+      // ROUND A CAMERA'S BACK (the wrap: grips.ts, CAMERA_WRAP). An empty right hand that stands to a camera as the
+      // wrap has it, the camera's turn in the hand within CAM_THUMB.withinRad of the wrap's, lays its open thumb
+      // round by how far the wrap's place in the hand is from the camera's middle: all the way within
+      // CAM_THUMB.fullM, not at all from CAM_THUMB.fromM. So the thumb is behind the camera's back before the palm
+      // is on its end, and comes back as the hand leaves it. Why not in the hold's own ticks: MEASURED by
+      // tests/hands.camera-wrap.test.ts' read at other curls, the film hand's open thumb half way round with the
+      // hand in its seat stands 5.2 mm inside the camera's back corner (6.3 mm half closed); on the way down to
+      // the seat and on the rise off it, at twelve places, no point of the skin is inside. As the thumb's getting
+      // ready above, this is by where the hand is, whatever its source; the HOLD of every source but a script's
+      // is as it was (the wrap is given to a hold a script names, below).
+      for (const s of port.near(world, toRoom(nextReal, palmPointLocal(side)), CAM_THUMB.fromM + 0.2, side)) {
+        const camWrap = cameraWrapFor(side, s);
+        if (!camWrap || !finiteBounded3(s.p)) continue;
+        const inHand = qMul(qConj(nextReal.q), qSafe(s.q));
+        const d = Math.abs(inHand[0] * camWrap.thingInHand.q[0] + inHand[1] * camWrap.thingInHand.q[1] + inHand[2] * camWrap.thingInHand.q[2] + inHand[3] * camWrap.thingInHand.q[3]);
+        if (2 * Math.acos(Math.min(1, d)) > CAM_THUMB.withinRad) continue;
+        const off = dist(toRoom(nextReal, camWrap.thingInHand.p), s.p);
+        ready = Math.max(ready, 1 - smooth(clamp01((off - CAM_THUMB.fullM) / (CAM_THUMB.fromM - CAM_THUMB.fullM))));
+      }
       m.around = tidy(ready);
     }
 
@@ -545,7 +568,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     let strokeTo: { curl: FiveFingers; thingInHand: Pose } | null = null;
     if (st.holds !== null && heldShape && m.thingInHand) {
       const wrap = m.wrapped === true && isWrapped(heldShape);
-      const grip = gripOf(side, heldShape, wrap || !isWrapped(heldShape));
+      // A CAMERA IN A SCRIPT'S RIGHT HAND IS HELD BY THE WRAP (the lead's B5463 (3), B5496; grips.ts, CAMERA_WRAP): its
+      // place, its turn, its curls and the thumb round its back are the wrap's own. Every other hold is as it was.
+      const cam = input.byScript === true ? cameraWrapFor(side, heldShape) : null;
+      const grip = cam ?? gripOf(side, heldShape, wrap || !isWrapped(heldShape));
       const stageT = clamp01((tick + 1 - m.stageSince) / blendTicks);
       // A flat thing on the felt: stage 1, the fingertips slide it up off the felt; stage 2, they close on it.
       st.gripBlend = tidy(m.stage === 0 ? 1 : m.twoStage ? (m.stage === 1 ? 0.5 * stageT : 0.5 + 0.5 * stageT) : stageT);
@@ -563,16 +589,24 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const as = heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further;
       // a camera whose hold a script names turns about its own up until its lens lies across the hand (grips.ts, lensAcross)
-      const lensTurn = heldShape.kind === "camera" && input.byScript === true;
-      const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : lensTurn ? qSlerp(from.q, lensAcross(from.q).q, k) : from.q;
+      // (the left hand's; the right hand's camera turns into the wrap, in which the script's take has it already)
+      const lensTurn = heldShape.kind === "camera" && input.byScript === true && !cam;
+      const turn = cam ? qSlerp(from.q, cam.thingInHand.q, k) : heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : lensTurn ? qSlerp(from.q, lensAcross(from.q).q, k) : from.q;
       // (by the stroke in reverse the thing is in its place in the stroke's ticks; the fingers close on it as on any other)
       const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : k;
       m.thingInHand = { p: tidy3(lerp3(from.p, as.thingInHand.p, kThing)), q: tidyQ(turn) };
       // the thumb goes on round the thing from wherever it had got ready
-      m.around = wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;
+      // (the thumb is round a camera's back already when the hand has come down on to it, above; where it is not, it
+      // goes round OPEN in the first half of the blend and closes in the second: MEASURED by
+      // tests/hands.camera-wrap.test.ts' read at other curls, the film hand's thumb half closed and half way round
+      // stands 6.3 mm inside the camera's back corner, open 5.2 mm at the most)
+      const roundAlready = cam !== null && (m.around ?? 0) >= 1;
+      m.around = cam ? tidy(Math.max(m.around ?? 0, smooth(clamp01(2 * st.gripBlend)))) : wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
-      const limit = st.gripBlend < 1 ? (wrap ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : as.curl;
+      // (the wrap's curls are reckoned against the camera's own shape, not its box: they are their own limit)
+      const limit = cam ? as.curl : st.gripBlend < 1 ? (wrap ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : as.curl;
       st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, as.curl[i]), as.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
+      if (cam && !roundAlready && st.gripBlend < 1) st.curl[0] = tidy(Math.min(st.curl[0], as.curl[0] * smooth(clamp01(2 * st.gripBlend - 1))));
       if (m.byStroke === true && m.curlFrom && tick + 1 - m.grabbedAt <= STROKE_BACK.ticks) {
         const there = wrap ? closeLimitsHeld(side, as.thingInHand, heldShape, m.around) : closeLimits(side, as.thingInHand.p, heldShape);
         strokeTo = { curl: as.curl.map((c, i) => Math.min(c, Math.max(there[i], 0))) as FiveFingers, thingInHand: as.thingInHand };

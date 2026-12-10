@@ -7,9 +7,9 @@ import type { ShowcaseConfig } from "../../core/config";
 import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
-import { gripFor, lensAcross } from "../grips";
+import { cameraWrapFor, gripFor, lensAcross } from "../grips";
 import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
-import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
+import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, lowestBelowWrist, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { BOUND, REACH, leanFor, rideShare } from "../reach";
 import { HAND, handPoints, jointsOf, qFacing } from "../skeleton";
@@ -130,6 +130,8 @@ interface State {
    * night starts on another tick for the turn.
    */
   turned?: Partial<Record<HandSide, { at: Vec3; was: Vec3 }>>;
+  /** The turn in which a camera stood when the wrap took it (the take, below): the put stands it again so ((C9), B5496 (4)). */
+  stood?: Partial<Record<HandSide, Quat>>;
 }
 export interface ScriptedHands extends InputSource {
   /** Adds lines to the end of the script. */
@@ -180,6 +182,16 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
   const pause = (hand: HandSide, seconds: number, more: Partial<Phase> = {}): Phase => ({ hand, ticks: ticks(seconds), ...more });
   const eyesFirst = (hand: HandSide, gaze: Vec3): Phase => pause(hand, stream.range(0.1, 0.2), { gaze });
   const heldShape = (world: Readonly<World>, hand: HandSide): ThingShape | null => (s[hand].holds ? port.shape(world, s[hand].holds!) : null);
+  /**
+   * THE GRIP A SCRIPT'S HAND HAS OF A THING: the camera's wrap in the right hand (the lead's B5463 (3), B5496;
+   * ../grips.ts, CAMERA_WRAP), and every other thing's own grip. `closedBy`: the fingers closed on it; the wrap's
+   * are its own curls, reckoned against the camera's own shape.
+   */
+  const gripBy = (hand: HandSide, shape: ThingShape) => cameraWrapFor(hand, shape) ?? gripFor(hand, shape);
+  const closedBy = (hand: HandSide, shape: ThingShape): { pinch: number; curl: FiveFingers } => {
+    const wrap = cameraWrapFor(hand, shape);
+    return wrap ? { pinch: wrap.pinch, curl: wrap.curl } : closedFor(gripFor(hand, shape));
+  };
 
   /** Turns one line into phases. Reads the world for where things are at this moment. */
   const expand = (step: ScriptStep, world: Readonly<World>): Phase[] => {
@@ -189,6 +201,25 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       case "take": {
         const shape = port.shape(world, step.thing);
         if (!shape) return skip(step);
+        // THE WAY IN TO A CAMERA'S WRAP (the lead's B5496 (1), (2): "slide to its right end, fingers forward, close,
+        // lift, aim"). The wrist is seated where the wrap has the camera as it stands, so that nothing turns in the
+        // hand ((W1)): the open hand, its fingers forward, comes to a place straight over that seat, WRAP_IN.overM
+        // clear of the camera's top, comes straight down on to the camera's right end, closes, and lifts it
+        // straight up. NOT a slide from beside the end: the table pushes what an empty hand moves toward, low over
+        // the felt (src/scenes/table/queries.ts, pushWith). MEASURED, seed 1987, with the hand slid on from 50 mm
+        // off the end: the camera pushed 28.1 mm along the slide before the hand had it, and not taken. Straight
+        // down there is no push, as in a take from over. The phases and the stream's draws are those of a take
+        // from over. The turn it stood in is kept for the put.
+        const wrap = shape.where === "table" ? cameraWrapFor(step.hand, shape) : null;
+        if (wrap) {
+          const q = tidyQ(qMul(shape.q, qConj(wrap.thingInHand.q)));
+          const seat: HandPose = { p: tidy3(wristFor(q, wrap.thingInHand.p, shape.p)), q, pinch: 0, curl: CURLS.open };
+          s.stood = { ...s.stood, [step.hand]: tidyQ(shape.q) };
+          const high = Math.max(0, shape.p[1] + shape.halfHeight + WRAP_IN.overM + lowestBelowWrist(step.hand, q, 0, CURLS.open) - seat.p[1]);
+          const phases = take(step.hand, shape, seat, [0, high, 0]);
+          if (phases[1]) phases[1] = overWhatStands(world, step.hand, phases[1], shape.id);
+          return phases;
+        }
         const pose = graspPose(step.hand, c, shape);
         const phases = take(step.hand, shape, pose, fromOver(step.hand, shape), takenOff(world, step.hand, shape, pose));
         // (phases[1] is the reach to the grip: see overWhatStands)
@@ -250,7 +281,11 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const base = step.on ? port.shape(world, step.on) : null;
         const over = base && base.where === "table" ? [base.p[0], base.p[2]] : step.at;
         const at: Vec3 = [over[0]!, feltY + shape.halfHeight + (up ? 0.03 : 0.002), over[1]!];
-        const pose = carryPose(step.hand, c, shape, at, up ? "up" : "down");
+        // (a camera the wrap holds is stood again in the turn it stood in: the wrist follows from the wrap)
+        const wrap = cameraWrapFor(step.hand, shape);
+        const stoodQ = wrap ? s.stood?.[step.hand] : undefined;
+        const wq = wrap && stoodQ ? tidyQ(qMul(stoodQ, qConj(wrap.thingInHand.q))) : null;
+        const pose: HandPose = wrap && wq ? { p: tidy3(wristFor(wq, wrap.thingInHand.p, at)), q: wq, ...closedBy(step.hand, shape) } : carryPose(step.hand, c, shape, at, up ? "up" : "down");
         const sent = strokeTo(world, step.hand, shape, at, up ? "up" : "down", pose);
         if (sent && "near" in sent) return [eyesFirst(step.hand, at), reach(step.hand, s[step.hand].p, sent.near), pause(step.hand, stream.range(0.04, 0.1)), ...letGo(step.hand, sent.near)];
         if (sent)
@@ -290,8 +325,8 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const flight = speed * Math.sqrt((2 * height) / 9.81);
         const letAt = add(start, scale(dir, Math.max(swing, far - flight)));
         const q = reachTurn(step.hand, c, to, "down", 0);
-        const grip = gripFor(step.hand, shape);
-        const wind: HandPose = { p: wristFor(q, grip.thingInHand.p, [letAt[0] - dir[0] * swing, feltY + height + 0.03, letAt[2] - dir[2] * swing]), q, ...closedFor(grip) };
+        const grip = gripBy(step.hand, shape);
+        const wind: HandPose = { p: wristFor(q, grip.thingInHand.p, [letAt[0] - dir[0] * swing, feltY + height + 0.03, letAt[2] - dir[2] * swing]), q, ...closedBy(step.hand, shape) };
         const out: HandPose = { ...wind, p: wristFor(q, grip.thingInHand.p, [letAt[0], feltY + height, letAt[2]]) };
         const follow: HandPose = { ...out, p: add(out.p, scale(dir, 0.1)), pinch: 0, curl: CURLS.open };
         const swingTicks = Math.max(4, Math.round(((2 * swing) / speed) * hz));
@@ -328,23 +363,23 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       case "show": {
         const shape = heldShape(world, step.hand);
         if (!shape) return skip(step);
-        const pose = showPose(step.hand, c, gripFor(step.hand, shape));
+        const pose: HandPose = { ...showPose(step.hand, c, gripBy(step.hand, shape)), ...(cameraWrapFor(step.hand, shape) ? closedBy(step.hand, shape) : {}) };
         return [eyesFirst(step.hand, [0, feltY + 0.4, -0.85]), reach(step.hand, s[step.hand].p, pose, { ticks: ticks(stream.range(0.45, 0.6)), lift: 0.015 }), pause(step.hand, step.seconds)];
       }
       case "work": {
         const shape = heldShape(world, step.hand);
         if (!shape) return skip(step);
-        const grip = gripFor(step.hand, shape);
+        const grip = gripBy(step.hand, shape);
         if (grip.name !== "fist") return skip(step);
+        const fist = closedBy(step.hand, shape);
         const out: Phase[] = [];
         let at: Pose = { p: s[step.hand].p, q: s[step.hand].q };
         if (step.lens) {
           const found = lensPose(world, step.hand, shape, step.lens, step.keep);
           if (!found) return skip(step);
           at = found.wrist;
-          out.push(eyesFirst(step.hand, found.head), reach(step.hand, s[step.hand].p, { ...at, ...closedFor(grip) }, { ticks: ticks(stream.range(0.45, 0.6)), lift: 0.015 }), pause(step.hand, LENS.stillSeconds));
+          out.push(eyesFirst(step.hand, found.head), reach(step.hand, s[step.hand].p, { ...at, ...fist }, { ticks: ticks(stream.range(0.45, 0.6)), lift: 0.015 }), pause(step.hand, LENS.stillSeconds));
         }
-        const fist = closedFor(grip);
         out.push(
           { hand: step.hand, to: { ...at, pinch: LENS.closed, curl: fist.curl }, ticks: ticks(LENS.closeSeconds), ease: "both" },
           pause(step.hand, step.seconds),
@@ -393,6 +428,8 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
    * a flat thing: those are pinched.
    */
   const TAKE_OVER_CLEAR_M = 0.04;
+  /** The way in to the camera's wrap: how far clear of the camera's top the open hand's lowest point comes over it before it comes down, metres. */
+  const WRAP_IN = { overM: 0.03 };
   const fromOver = (hand: HandSide, shape: ThingShape): Vec3 | undefined =>
     !shape.flat && shape.kind !== "roll" && shape.kind !== "keys" && gripFor(hand, shape).name === "fist" ? [0, 2 * shape.halfHeight + TAKE_OVER_CLEAR_M, 0] : undefined;
   /**
@@ -404,7 +441,8 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     const layout = port.layout(world);
     const head = (world.men?.[man]?.headDrawn?.p ?? layout.menEyes[man]) as Vec3;
     const now = world.hands[hand].wrist;
-    const inHandQ = lensAcross(qMul(qConj(now.q as Quat), shape.q)).q;
+    // (the wrap has the lens along the fingers and turns nothing in the hand; the other hand turns it across, as it did)
+    const inHandQ = cameraWrapFor(hand, shape) ? qMul(qConj(now.q as Quat), shape.q) : lensAcross(qMul(qConj(now.q as Quat), shape.q)).q;
     const inHandP = rot(qConj(now.q as Quat), sub(shape.p, now.p as Vec3));
     const roundOf = (t: ThingShape) => (t.flatHalf ? Math.hypot(t.flatHalf[0], t.flatHalf[1]) : t.flat ? Math.hypot(t.radius, t.halfLength ?? t.radius) : t.radius);
     const rounds: { x: number; z: number; r: number }[] = port
@@ -462,8 +500,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
   const take = (hand: HandSide, shape: ThingShape, asked: HandPose, from?: Vec3, turned?: HandPose): Phase[] => {
     const pose = turned ?? asked;
     const over: HandPose | null = from ? { ...pose, p: add(pose.p, from) } : null;
-    const grip = gripFor(hand, shape);
-    const closed = closedFor(grip);
+    const closed = closedBy(hand, shape);
     const settle = stream.range(0.004, 0.008);
     const up: Vec3 = [0, 1, 0];
     const out: Phase[] = [
@@ -628,7 +665,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       if (bestClear >= KEEP_OFF_M + 0.001) return pose;
       best = pose;
     }
-    const inHand = gripFor(hand, shape).thingInHand.p;
+    const inHand = gripBy(hand, shape).thingInHand.p;
     const S = shoulderOf(hand, c);
     const bend = (to: HandPose): number => (Math.acos(Math.max(-1, Math.min(1, dot(rot(to.q, [0, 0, 1]), norm(sub(elbowFor(hand, { p: to.p, q: to.q }).elbow, to.p)))))) * 180) / Math.PI;
     // the wrist raised about the thing's place (KEEP_OFF_TIPS_DEG), then turned about it: the least tip first, and
@@ -730,7 +767,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
   const letGo = (hand: HandSide, pose: HandPose, held?: ThingShape): Phase[] => {
     const whole = ticks(stream.range(0.16, 0.24));
     const up = Math.max(1, Math.min(whole - 1, Math.round(whole * LET_GO_UP_SHARE)));
-    const grip = held && held.kind !== "fan" ? gripFor(hand, held) : null;
+    const grip = held && held.kind !== "fan" ? gripBy(hand, held) : null;
     return [
       { hand, ticks: ticks(0.1), to: { ...pose, pinch: 0, curl: CURLS.open }, holds: null, ease: "both", ...(grip ? { fingers: { pinch: grip.pinch, curl: grip.curl } } : {}) },
       { hand, ticks: up, to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, [0, LET_GO_RISE[1], 0]) }, ease: "both", lift: 0.006 },

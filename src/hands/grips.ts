@@ -565,3 +565,40 @@ const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Gri
     thumbSeat: add(tip, scale(norm(sub(centre, tip)), Math.max(0, Math.min(HAND.tipRadius, dist(centre, tip) - r)))),
   };
 };
+
+/**
+ * THE CAMERA'S WRAP (the lead's B5463 (3), B5483, B5496; bars (W1) to (W3), (G1) to (G6) and (C18) to (C21) of
+ * pipeline/look/bench/hands_tools/camera_script/BARS.md): "the right end in the palm, the thumb behind the back face,
+ * the index on top, the three others before the housing, clear of the lens barrel and the flash window". The RIGHT
+ * hand's, and a scripted hold's alone (B5312 (3), (C15), (G8)): the left hand, a mouse's, a controller's and a
+ * tracked hand's hold of a camera are the generic grip's as they were. `p`, `q`: the camera's middle and turn in the
+ * hand's frame (its lens, its own +z, along the fingers); `curl`: the five curls, thumb first; `around`: the thumb
+ * round the camera's back. The numbers are reckoned, not drawn: a search over the place, the turn and the curls
+ * against the camera's own triangles and the drawn skin of both tiers; tests/hands.camera-wrap.test.ts measures them
+ * again. MEASURED there on both tiers: the four holding tips' middles 12.3 to 14.6 mm off the camera, the index 17.2
+ * and 7.7 mm at the press; no skin more than 1.2 mm inside it; the knuckles 27.5 to 30 mm outside the right end. The
+ * palm's skin stands 8.5 mm (film) and 9.8 mm (rough) off the end, not on it: with the palm at 3 mm the fingers'
+ * bones go 17.6 to 18.8 mm into the housing's edge. NOT MET by name.
+ */
+const norm4 = (q: [number, number, number, number]): Quat => {
+  const n = Math.hypot(q[0], q[1], q[2], q[3]);
+  return [q[0] / n, q[1] / n, q[2] / n, q[3] / n];
+};
+export const CAMERA_WRAP: { p: Vec3; q: Quat; curl: FiveFingers; around: number } = {
+  p: [0.0309, -0.0681, -0.1226],
+  q: norm4([-0.652, 0.6747, 0.1648, 0.3041]),
+  curl: [0.391, 0.366, 0.223, 0.158, 0.108],
+  around: 1,
+};
+const WRAP_GRIP: Grip = {
+  name: "fist",
+  twoStage: false,
+  thingInHand: { p: CAMERA_WRAP.p, q: CAMERA_WRAP.q },
+  curl: CAMERA_WRAP.curl,
+  pinch: 0,
+  reach: "side",
+  thumbSeat: thumbChain("right", CAMERA_WRAP.curl[0], CAMERA_WRAP.around)[3],
+  around: CAMERA_WRAP.around,
+};
+/** The wrap as a grip, for a hold a script names: the right hand's of a camera; null for every other hand and thing. */
+export const cameraWrapFor = (side: HandSide, shape: { kind: string }): Grip | null => (side === "right" && shape.kind === "camera" ? WRAP_GRIP : null);
