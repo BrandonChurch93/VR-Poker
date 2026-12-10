@@ -179,24 +179,117 @@ async function renderOne(label, distDir, tier) {
           results.smile_seat = await captureAndMeasure(10, seatEye, seatTgt, 24.0, false);
         }
 
-        // 4. SPOKEN FRAME (D2.10 on night.later seed 1987, spoken word frame 110)
-        const takeSpoken = await v.makeTake({ preset: "night.later", seed: 1987, captions: false, line: "D2.10" });
-        await v.loadTake(takeSpoken.text);
-        const bestFrame = 110;
-        await v.frame(bestFrame);
-        {
-          const { mid } = getHeadRig();
-          const closeTgt = [mid[0] + 0.015, mid[1] - 0.035, mid[2]];
-          const seatTgt = [mid[0] + 0.01, mid[1] - 0.025, mid[2]];
-          results.spoken_close = await captureAndMeasure(bestFrame, seatEye, closeTgt, 13.3, true);
-          results.spoken_seat = await captureAndMeasure(bestFrame, seatEye, seatTgt, 24.0, false);
-          results.spoken_meta = { line: "D2.10", frame: bestFrame };
-        }
-
         return results;
       },
       { seatEye: SEAT_EYE, w: W, h: H, cols: COLS },
     );
+
+    // 4. SPOKEN FRAME (D2.10 on night.later seed 1987 via fresh page.goto)
+    await page.goto(
+      `${served.address}?mode=capture&preset=night.later&line=D2.10&seed=1987&tier=${tier}&width=${W}&height=${H}`,
+      { waitUntil: "domcontentloaded" },
+    );
+    await page.waitForFunction(() => Boolean(window.vrPoker?.ready), null, { timeout: 90000 });
+    const spokenOut = await page.evaluate(
+      async ({ seatEye, w, h, cols }) => {
+        const v = window.vrPoker;
+        await v.ready;
+        v.setFormat(w, h);
+        v.setCaptions(false);
+        const takeSpoken = await v.makeTake({ preset: "night.later", seed: 1987, captions: false, line: "D2.10" });
+        await v.loadTake(takeSpoken.text);
+
+        let root = window.vrPokerWorld?.lights?.group;
+        while (root && root.parent) root = root.parent;
+
+        const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+        const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+        const dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+        const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]); return [a[0]/l, a[1]/l, a[2]/l]; };
+
+        const captureAndMeasure = async (frameIdx, eye, tgt, fov, measureGap) => {
+          v.setCamera(eye, tgt, fov);
+          await v.frame(frameIdx);
+          root.updateMatrixWorld(true);
+          const raw = await v.png();
+          const dataUrl = typeof raw === "string" ? raw : raw.dataUrl;
+          const mount = root.getObjectByName("sal_head_mount");
+          const cigar = mount.getObjectByName("cigar");
+          const fwd = norm(sub(tgt, eye));
+          const right = norm(cross(fwd, [0, 1, 0]));
+          const up = cross(right, fwd);
+          const f = 1 / Math.tan((fov * Math.PI) / 360);
+          const aspect = w / h;
+          const project = (p) => {
+            const d = sub(p, eye);
+            const cx = dot(d, right), cy = dot(d, up), cz = dot(d, fwd);
+            return [(0.5 + ((cx * f) / aspect / cz) * 0.5) * w, (0.5 - ((cy * f) / cz) * 0.5) * h];
+          };
+          const projPts = [];
+          let minX = Infinity, maxX = -Infinity;
+          let pIn = [0, 0], pOut = [0, 0];
+          cigar.traverse((o) => {
+            if (!o.isMesh || !o.geometry?.attributes?.position) return;
+            const m = o.matrixWorld.elements;
+            const pos = o.geometry.attributes.position;
+            for (let i = 0; i < pos.count; i++) {
+              const lx = pos.getX(i), ly = pos.getY(i), lz = pos.getZ(i);
+              const wx = m[0]*lx + m[4]*ly + m[8]*lz + m[12];
+              const wy = m[1]*lx + m[5]*ly + m[9]*lz + m[13];
+              const wz = m[2]*lx + m[6]*ly + m[10]*lz + m[14];
+              const [sx, sy] = project([wx, wy, wz]);
+              projPts.push([sx, sy]);
+              if (sx < minX) { minX = sx; pIn = [sx, sy]; }
+              if (sx > maxX) { maxX = sx; pOut = [sx, sy]; }
+            }
+          });
+          const angleDeg = (Math.atan2(-(pOut[1] - pIn[1]), pOut[0] - pIn[0]) * 180) / Math.PI;
+          let gap = null;
+          if (measureGap) {
+            const img = new Image();
+            img.src = dataUrl;
+            await new Promise((res, rej) => { img.onload = () => res(); img.onerror = rej; });
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0);
+            const data = ctx.getImageData(0, 0, w, h).data;
+            const lum = (x, y) => { const i = (y * w + x) * 4; return 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]; };
+            const gaps = [];
+            for (const x of cols) {
+              let cBot = -1;
+              for (const [sx, sy] of projPts) { if (Math.abs(sx - x) <= 3.0 && sy > cBot) cBot = sy; }
+              if (cBot < 0) { gaps.push(0); continue; }
+              const yStart = Math.round(cBot) + 1;
+              let lipTop = yStart;
+              for (let y = yStart; y < Math.min(h - 1, yStart + 40); y++) { if (lum(x, y) >= 55) { lipTop = y; break; } }
+              gaps.push(Math.max(0, lipTop - yStart));
+            }
+            const mean = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+            gap = { gaps, mean: Number(mean.toFixed(2)), max: Math.max(...gaps) };
+          }
+          return { dataUrl, angleDeg: Number(angleDeg.toFixed(2)), gap };
+        };
+
+        const bestFrame = 110;
+        await v.frame(bestFrame);
+        const mount = root.getObjectByName("sal_head_mount");
+        root.updateMatrixWorld(true);
+        const ballL = mount.getObjectByName("eyeball_L");
+        const ballR = mount.getObjectByName("eyeball_R");
+        const eL = ballL.matrixWorld.elements, eR = ballR.matrixWorld.elements;
+        const mid = [(eL[12] + eR[12]) * 0.5, (eL[13] + eR[13]) * 0.5, (eL[14] + eR[14]) * 0.5];
+        const closeTgt = [mid[0] + 0.015, mid[1] - 0.035, mid[2]];
+        const seatTgt = [mid[0] + 0.01, mid[1] - 0.025, mid[2]];
+        return {
+          spoken_close: await captureAndMeasure(bestFrame, seatEye, closeTgt, 13.3, true),
+          spoken_seat: await captureAndMeasure(bestFrame, seatEye, seatTgt, 24.0, false),
+          spoken_meta: { line: "D2.10", frame: bestFrame },
+        };
+      },
+      { seatEye: SEAT_EYE, w: W, h: H, cols: COLS },
+    );
+    Object.assign(out, spokenOut);
 
     for (const key of [
       "rest_close",
