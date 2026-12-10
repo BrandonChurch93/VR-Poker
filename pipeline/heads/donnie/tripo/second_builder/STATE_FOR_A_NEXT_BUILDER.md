@@ -603,3 +603,16 @@ State at 12:29 PM MT, Dec 9:
 - When the readers answer: answers by key to the lead; nothing is
   placed without his word.
 - Next: row 2 of the list (0.0577 against 0.060), read alone on s1.
+
+## 12:07 AM MT, Dec 10: rows 2 and 3 read by files; sheet is m502
+
+- The clerk took the u1 sheet as m502 (12:06 AM): out to two readers;
+  one has read none of my sheets, the other came by lot. I told him
+  what the left picture is (a copy of F3; scaled by Lanczos in rows
+  3, 6, 8, 9 two times and in row 5 three times). Answers come by
+  the reader name; then answers by key to the lead.
+- Rows 2 and 3: read by files, in NOT_MET.md. Row 2: one px row
+  short (y 538, lum 104.6 against 108.4). Row 3: the print gave the
+  first red value alone; 4 of its 6 values are over the bars. No
+  lever of mine is open on either (rest shape B970, paint, normals,
+  light). No build before the lead word.

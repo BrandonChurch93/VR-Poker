@@ -1158,6 +1158,47 @@ Bars, all to be met before a sheet:
   px for px with its sides changed (B5193); the key to the lead alone.
 What it cannot say: whether the lip looks any other way.
 
+## B5557 (3), rows 2 and 3 read by files (12:07 AM MT, Dec 10); no bar written, no build
+
+ROW 2: the upper lip lit at the mouth's middle on the page (B2266 (5)),
+film, at rest: 0.0577 against 0.060 (the first builder's own bar).
+MEASURED (reader 27c41f6e7; its json row_2_upper_lip_lit_at_the_middle_
+at_rest_film_row_by_row_on_the_standing_still.json; standing film
+ecafd11e on the standing gate's rest still, page 3ee7ed375, column
+x 781): the upper lip is 18 px rows (y 527 to 544); a row is lit at
+lum 108.4 or more (0.6 of the skin's 180.6 under the lower lip); 11
+rows are lit (y 527 to 537), the bar asks 12 of the 190.6 px width: ONE
+row short. The row nearest: y 538, lum 104.6, lacks 3.7. Down the 18
+rows the head's own paint goes from lum 151.6 to 137.0; the still goes
+from 207.6 to 45.5; the triangles lean from +10.7 to -57.7 degrees. So
+the rows are not dark by paint; they darken where the lip turns down.
+The four things that could move it, and where each stands:
+- the shape at rest: Brandon's (B970); no trial tool of mine moves a
+  rest point;
+- the paint: no repaint of Brandon's paint;
+- the normals: the road is closed (B5546, B5548, B5572 (3));
+- the lamps and the grade: the light's, not mine. (A count alone: the
+  row at y 538 would count as lit with the skin under the lower lip at
+  lum 174.3 or less.)
+So no lever of mine is open for row 2. It stays NOT MET by name; no bar
+of a trial is written; no build before the lead's word.
+
+ROW 3: the lower lip's top rim over the body (B2338 (8)), film, at rest
+on the page. THE ROW'S PRINT GIVES ITS FIRST RED VALUE ALONE (1.297
+against 1.29); what I mailed as "near its bar" was that one value.
+MEASURED by the folder's own json (lower_lip_on_the_page.json,
+b97d4314d; the same bytes in the copy s1), the three columns:
+  middle x 781: rim 1.297 of the body, rim lum 185.5
+  +x     x 808: rim 1.445 of the body, rim lum 206.1
+  -x     x 755: rim 1.234 of the body, rim lum 213.3
+against the bars 1.29 and lum 198: 4 of the 6 values are over. In the
+head's own paint the rim is 0.907, 0.913 and 0.906 of the body (not
+painted bright); the rim's rows lean up 36.0, 36.7 and 45.9 degrees,
+the body's -5.1, -0.4 and 4.2. The same four things as for row 2
+stand, in the same places. Row 3 is NOT near its bars; it stays NOT
+MET by name; no bar of a trial is written; no build before the lead's
+word.
+
 ## The rest gap at the lip loop's two corner points (the second mouth's find, 10:52 PM MT, Dec 9); on the list by name at 11:06 PM
 
 STATED by the second mouth (his mail; his rest3_read.py and .out on
