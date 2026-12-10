@@ -42,3 +42,11 @@ named to no one. No bar was moved or written after a read. Every line below is M
 Not read, and owed before any naming: `npx tsc --noEmit`, the faces' tests (bar 7's 47 rows), W1's lines, any face that lays mouthSmileLeft
 other than the four the sum read. Two readers have not seen the made file. The carried rough file ad91a0d7 stays as it is, with bar 4 at the laugh
 NOT MET by name (16 px) on it.
+
+## Added after the first push of this file: the 4 new px by files (four.py, four.out; no draw). MEASURED
+
+At three of the 4 px (x 754, y 380; x 754, y 381; x 753, y 384) the eye's line through the px meets the moved triangle 10301 between 2.80 and 5.01 mm
+BEHIND the nearest showing skin on the made file; at the fourth (x 754, y 382) the five lines tried miss the triangle. On the carried file the
+triangle is not under any of the 4 px. At x 752, y 386, where the made file's triangle lies 6.51 to 8.80 mm behind the skin, no px of the two stills
+differs. So the 4 px are skin with the lining a few mm behind it, not the lining in front; why skin is drawn darker there is UNKNOWN (no draw was
+made to find it).
