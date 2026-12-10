@@ -1,0 +1,106 @@
+not_met_list.print.txt -- Vince's head: THE LIST OF WHAT IS NOT MET, WRITTEN ANEW (the lead's B5670). Written 10:38:38 PM MT, Dec 9, 2026,
+by /root/vince_head_second. A READ BY FILES: every line is read today from a committed print or a test row; no line is written from
+memory, no make, no draw, no bar made, moved or reworded. Until the lead names it, it replaces nothing. Whether its lines cover the
+old Report 104's groups A, B, C item for item is UNKNOWN (no copy of that mail on my side).
+The pair read: the placed pair, agent/head-vince b79ccfcb (film blob ce2108cb, rough blob b8de1b3f). Game tree of the gate: a47f466e.
+The order ("worst first") is mine, by this rule, and is the lead's to change:
+  I   rows red in the gate with the placed pair (plain failures), both tiers before one, more cells red before fewer;
+  II  rows of the head's test that stand as expected failures (it.fails): each is a bar NOT MET by name;
+  III bars of committed prints NOT MET on the placed pair that no test row holds;
+  IV  what readers STATE, with no bar in force;
+  V   (not rows of the placed head) the trials that stand unplaced, by their own last print.
+Each line: [commit of the print; the row or print]. "row NNN" is the line of tests/faces.head.vince.test.ts at b79ccfcb.
+The red rows by name: rough_fold_normal_3.gate.print.txt at f9f1962e (the placed pair's 14). Their numbers: the head's test alone on the
+placed pair, fold_swap/faces_head.placed.txt on scratch/vince_head_second-tools at fd964a78 (11 failed | 31 passed | 5 expected fail).
+
+I. RED IN THE GATE WITH THE PLACED PAIR
+ 1. The toothpick's inner end is not hidden from the seat as the laugh rises (lead's B3855 (2)), BOTH tiers. Of 13 places open to the
+    seat's eye, bar 0 at every tenth: film 3, 6, 9, 13, 13, 13 at 0.5 to 1.0; rough 5, 9, 13, 13, 13, 13, 13, 13 at 0.3 to 1.0.
+    [fd964a78 fold_swap/faces_head.placed.txt; row 665]
+ 2. In his closed faces the toothpick does not pass free of the skin past the lips, BOTH tiers: "free" false in 4 of 4 faces
+    (rest, scowl, sideEye, smile); "upper" and "lower" true in all. [fd964a78; row 719]
+ 3. The toothpick beside F2's in its four cells, BOTH tiers: its length outside the lips ("outside") out of the bar in 2 of 4 cells on
+    film (laugh, rest) and 3 of 4 on rough (laugh, rest, sideEye); thick, slope, eye, face true. [fd964a78; row 540]
+ 4. In the laugh with jawOpen at 0.50 the toothpick stands in the lower jaw's skin, BOTH tiers: film -1.94 mm, rough -2.46 mm against
+    no more than 0.3 mm in it. [fd964a78; row 585]
+ 5. The toothpick's middle line passes through an upper tooth that shows (lead's B1718 (2), B1737 (1)), BOTH tiers: film 2 places at
+    0.2 and at 0.3 of the rise; rough 2 places at 0.2; bar 0. [fd964a78; row 596]
+ 6. At rest light parts of the mouth show between the lips (lead's B4554 (2)), FILM alone: 38 cells with no weight at all from the
+    proofs' eye, bar 0; the other three cells of the row 0. Rough: the row green. [fd964a78; row 996]
+ 7. tests/scene.men.holds.test.ts, "Vince: lips.measured.json is what is read from his head and body files now", film: the file on
+    disk names the head 2eae7bc5..., the placed film reads e46e8164... (the record is of an older head; the file is in the joiner's
+    tree, not in mine). [f9f1962e rough_fold_normal_3.gate.print.txt names the row; the two sha256 are read from the placed pair's gate log
+    in my hands, /tmp/vh/rr/gate5.pins_placed.test.log, which is in NO commit]
+
+II. EXPECTED FAILURES OF THE HEAD'S TEST (5 on the placed pair)
+ 8. Row B (lead's B4193 (2)): stored normals of the skin within 10 mm under the lower lip's line over 20 degrees off the laugh's own
+    surface, BOTH tiers: film at 25 of 81 points, greatest 66.4, median 16.7; rough at 2 of 26, greatest 55.6, median 9.9. Bar: none
+    over 20. [fd964a78; row 1284]
+ 9. Row A (lead's B4193 (2)), ROUGH alone: 1 side over 90 degrees at the laugh, 167.0 between triangles 4022 and 4023 (film: 0 over
+    90, greatest 48.0, the row green). [fd964a78; row 1274] Way (a)'s make reads 0 over 90, greatest 44.9, and is not placed (see V).
+10. The laugh's opening from the front near his left corner against F2's (lead's B1804 (2)), BOTH tiers, bar within 0.02: film 0.105
+    at 0.04 of the width (F2 0.065) and 0.143 at 0.076 (F2 0.112); rough 0.112 and 0.152. [fd964a78; row 865]
+
+III. BARS OF COMMITTED PRINTS, NO TEST ROW
+11. upper_lip_red_row.py at rest: film U1 12 columns with none against no more than 4, U3 7 with none and middle 0.0 against no more
+    than 2 and no less than 1.0; rough U1 18, U2 middle 0.0 against 2.0 to 4.0, U3 9 and 0.0. [246ee094 upper_lip_red_row.print1.txt on
+    agent/head-vince-lipline-bars]
+12. lips_line_rest.py at rest: film R2 56 at x 642 against no more than 20; rough R1 share 0.484 against no less than 0.51.
+    [e14f4a0a lips_line_rest.placed.txt on agent/head-vince-lipline-bars]
+13. The hold's own bar (pick_hold.json: the stick within 1.0 mm of the upper row at every pose): the placed pair 247 readings (the
+    print's count; the make 194); poses with the stick within 1.0 mm of the upper row: film 4, rough 1 (the make: 50 of 78, and 8). [3a108493 toothpick_rest_place.state.txt on
+    agent/head-vince-toothpick-rest-place, rows T7 and "The hold's own bar"]
+14. The toothpick at the page's rest (every shape 0), the placed pair beside the make's T11 (b): outside 0.498 | 0.537 against F2's
+    0.415 and a bar of 0.06; row (v) upper 3.48 | 5.00 mm against the radius 3.00, past the lips -0.86 | -0.54 mm (film | rough).
+    [3a108493 toothpick_rest_place.state.txt, row T11]
+15. Four shapes fold the rough band past 90 degrees each alone at 1 (a sum WITH THE SWAP, the print's words "not claimed and
+    still over 90 alone at 1 with the swap"; no bar in force; on the placed rough not printed, UNKNOWN):
+    mouthClose 131.0, viseme_PP 107.5, vince_toothpickBite 94.3, viseme_FF 91.1. [5c53cfef rough_fold_swap.make.print.txt, F9]
+16. Bar P2 of pair_before_shade.bars.txt, FILM: lip_shade.py as it stands does not give the placed film file back (one point, film's
+    5830). Rough: equal. [ca3e4c94 lip_shade_row_by_face.print4.txt on agent/head-vince-shade-row-by-face]
+17. lid_fold_drawn.json, row (b): an expected failure (lead's B2710 (1)(b)), "said NOT MET by name" in the file, the light's
+    builder's by the file's own words. [4a8d41e8 pipeline/heads/vince/tripo/lid_fold_drawn.json on agent/head-vince] Not read further by me.
+
+IV. WHAT READERS STATE, NO BAR IN FORCE
+18. The mouth's corners at rest: "above the lip line's middle by 0.053 to 0.089 of the mouth's width; the copy is level. NOT MET by
+    the readers" (STATED by the faces' owner through the lead's B5571 (10); not read by me). The bars are a draft, not in force
+    [28262b9e mouth_corners.bars.draft.txt]; my tool's read is not the readers' read (C0 does not hold: +0.0118 and +0.0053 film, +0.0009
+    and +0.0016 rough); no trial. [12255247 corners_read.print.txt, both on scratch/vince_head_second-tools]
+
+V. TRIALS THAT STAND UNPLACED (each line is the subject of its branch's last commit, copied by git, not written by me now)
+    agent/head-vince-rough-fold-normal f9f1962e: print alone: rough fold normal way (a), the gate and the three each alone (W8); 
+        nothing placed
+    agent/head-vince-rough-fold-swap b69e1e04: trial print: rough fold swap, the gate: F6 MET (tsc 0; gate5 15 red = the 14 of the 
+        placed pair by name and row A; the three of B446 pass each alone); nothing placed
+    agent/head-vince-toothpick-rest-place 3a108493: toothpick rest place trial: where it stands in one table (bars T1 to T11 on the 
+        make, what was read since on the rows NOT MET, what each would take); words and measured numbers only, no key; nothing placed
+    agent/head-vince-toothpick-ride 9c2bba84: Vince's head, trial "toothpick ride": its gate's rows against its bars (K2 and K5 NOT MET 
+        on film)
+    agent/head-vince-line-dark a733c39b: film 9,989,532 B (spare 10,468 B): line dark trial, second make read on its two draws: D1, D3 
+        MET by the numbers; D4 NOT MET (film U4); the right corner read on the first mouth's two stills; D5 not read; nothing placed
+    agent/head-vince-upper-lip-red a4c7a5ea: film 9,989,532 B (spare 10,468 B): trial read at rest: means (a) NOT MET by name (film U1 
+        6, film U3 4, film U4 1.5, film R1 0.564 under 0.583, rough R2 15 over 13); the two records; nothing placed
+    agent/head-vince-upper-lip-red-two 2f8d002a: film 9,989,532 B (spare 10,468 B): the second form of the upper lip red, the print of 
+        its tests (U9), +0 B to film
+    agent/head-vince-upper-lip-red-three 22200cdd: upper lip red, third form: the sum at depths under 57 as printed (B5558 (7)); a sum, 
+        no make, nothing placed
+    agent/head-vince-shade-row-by-face ca3e4c94: Vince head trial: print 4: R4 read on the turned head with the made pair (lead's B5343 
+        (1)): 0 px changed outside the boxes and 0 of the line's own points changed, both tiers; bar P2 NOT MET on film written beside it; 
+        nothing placed
+    agent/head-vince-lipline-bars 246ee094: print: upper_lip_red_row.py on the placed pair, on the measuring pair of B5358 (5) and on a 
+        made case; no draw, no means, nothing placed
+    agent/head-vince-line-dark-bars cf33d839: film 9,989,532 B (spare 10,468 B): bars as words, NOT OPENED: the lips line at rest by 
+        colour behind the lips, +0 B to film if ever made
+    agent/head-vince-fill-bars 45ed0c24: lips_fill_paint.bars.txt: a DRAFT of bars for the lead to read (B5237 (3)); not in force; no 
+        tool, no trial, no build
+    agent/head-vince-rough-fold-bars b81c4a9d: bars: rough fold swap in force by B5571 (12), the draft's heading struck, no word of a 
+        bar changed; no sum, no make, no draw, nothing placed
+    Way (a) (agent/head-vince-rough-fold-normal): W1 to W4, W7, W8 MET by its prints (b4e7ca9d and after); W5 and W6 are counts; the blind
+        sheet m496 is with two readers; nothing is placed before the lead's tally.
+    agent/head-vince-pins-placed and agent/head-vince-rest-lips-close hold no commit that agent/head-vince b79ccfcb does not hold (0 ahead).
+
+WHAT THIS LIST DOES NOT HOLD, said by name
+  - The gate's other expected failures (19 in all on the gate; 5 are the head's own, lines 8 to 10): not read by name here. UNKNOWN.
+  - The two rows of Sal's among the gate's 14 red (faces.downward-head-cap, faces.sal-laugh-eye-arch): not this head's.
+  - Items 13 and 20 to 23 of Report 104: no name is written from memory; none of the five is drawn (B5630 (4)).
+  - A look: no line above says how anything looks.
