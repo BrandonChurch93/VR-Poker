@@ -833,3 +833,9 @@ State at 12:29 PM MT, Dec 9:
 - 3:36 AM MT, Dec 10: job 1038, `brow_move_arithmetic_from_the_seat.py`: rule K (H with 17 points' moves made smaller) counts 0 px
   where ours stands nearer than his by over 3 mm at both seats, 0 turned. A count in memory; b6 (rule K) in words, NOT built;
   it waits on the lead's word, as b5 does. Next queue number 1039.
+- 3:48 AM MT, Dec 10: B5784 (3:37 AM): the lead's word for ONE scratch build of b5 (rough alone), the 13.3 seat line added to its
+  bars (0589d379b). NOT built: job 1043 (`brow_move_arithmetic_from_the_seat_in_small_parts.py`) counts rule H red on the seat
+  line (8 px at 26.3; 4, 25 at 13.3) and the smaller rules K, L, M red on bar 3 (884 to 891 cells against 790). On film K, L, M
+  read 358 or 359 cells against b4's bar of 357: b6 cannot meet b4's bars either (a miss of mine at 3:37 AM, said). The build
+  is not spent; it waits on the lead. Cleared from scratch: /dev/shm/rr3/w and /dev/shm/rr3/chn (old stills, 738 MB by my
+  sum). Next: B5784 (4), the triangles of area 0 by files. Next queue number 1044.

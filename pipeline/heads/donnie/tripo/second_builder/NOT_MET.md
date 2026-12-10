@@ -2339,3 +2339,46 @@ or moved:
   written (0 and 0).
 - If the seat line reads red: the build ends unnamed, I mail where its px lie, and no second build is spent on it (B5784 (3)).
 Before the build, a count in memory by `brow_move_arithmetic_from_the_seat.py` on the standing rough (no file written).
+
+## 3:48 AM MT, Dec 10: b5 NOT built: by the count no rule of mine meets its bars; a miss of mine on b6 said (B5784 (3))
+
+Tool `brow_move_arithmetic_from_the_seat_in_small_parts.py` (committed 21055fa76 before its proofs; the first tool was killed
+for want of memory on the rough in job 1039 with no number read, and is not changed). Job 1043, proofs
+`brow_move_arithmetic_from_the_seat_in_small_parts_standing_rough.json` and `..._standing_film.json` (from 21055fa76, 0 files
+differing). In memory alone; no head file written. Rules: H (b5's and b4's rule); K, L, M = H with the moves made smaller
+where the seat shows ours nearer by over 3 mm (multiplier 0.75, 0.9, 0.97 a round). Left, right = his left, his right.
+
+MEASURED, the standing rough 0ede6f9a (the tool's print):
+| rule | turned, seven states | seat 26.3, rough nearer over 3 mm | seat 13.3, rough nearer over 3 mm | front cells, his before rough over 3 mm | seat 26.3, his nearer over 3 mm |
+|---|---|---|---|---|---|
+| standing | 0 | 0, 0 | 0, 0 | 1,277, 696 | 986, 603 |
+| H | 0 | 0, 8 | 4, 25 | 790, 448 | 592, 456 |
+| K | 0 | 0, 0 | 0, 0 | 884, 456 | 668, 463 |
+| L | 0 | 0, 0 | 0, 0 | 891, 455 | 675, 461 |
+| M | 0 | 0, 0 | 0, 0 | 884, 455 | 669, 462 |
+- b5's bar 6 (seat line, 0 and 0 at 26.3 and at 13.3): H reads red by the count (8 px at 26.3; 4 and 25 px at 13.3).
+- b5's bar 3 (not more than 790 and 448 cells): K, L and M read red by the count (884 to 891 against 790; 455, 456 against 448).
+- The tool's standing line gives again the seat reader's numbers of the standing rough (986, 603; 3,892, 2,302 at 13.3).
+
+MEASURED, the standing raw film ecafd11e (the same job):
+| rule | turned | seat 26.3, ours nearer over 3 mm | seat 13.3, ours nearer over 3 mm | front cells, his before ours over 3 mm |
+|---|---|---|---|---|
+| H (= b4) | 0 | 0, 1 | 5, 3 | 357, 70 |
+| K | 0 | 0, 0 | 0, 0 | 359, 70 |
+| L | 0 | 0, 0 | 0, 0 | 358, 70 |
+| M | 0 | 0, 0 | 0, 0 | 358, 70 |
+- b4's bar 3 was "his left not more than 357": K, L and M read red on it by the count (359, 358, 358).
+
+A MISS OF MINE: at 3:37 AM I wrote b6 (rule K on film) "in words" with b4's seven bars unchanged and did not say that K's
+359 cells stand over bar 3's 357. By the count b6 cannot meet b4's bars. b6 is not built and is not asked for.
+
+STATED:
+- b5 is NOT built. The lead's word (B5784 (3)) was for ONE build by the rule and bars pushed; by the count that rule reads red
+  on the seat line, and a smaller move reads red on bar 3. The one build is not spent on a file the count says is red (B5770
+  (3): "if it says they cannot, write that, build nothing"). No bar is moved. The rough's brows and the film's brows stay
+  NOT MET by name.
+- Why, by the numbers above: a move that brings the brow's front toward his from the front brings some px before his from
+  the seat, which looks from his right side; the two bars pull against each other on the same points. On the rough a brow
+  triangle's side is 8.8 mm, so one point's move carries many cells.
+- A count is not a file: float32 and the page's fit can differ by a px. UNKNOWN: whether another kind of move (along the
+  seat's line of sight, or new points in the brows) could meet both bars; not counted, not built.
