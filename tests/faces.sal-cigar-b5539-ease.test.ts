@@ -205,7 +205,8 @@ describe("B5539 (4): Sal cigar +13.5 deg at rest eased to +3.0 deg on laugh and 
               if (prevMouthDeg !== null) {
                 const stepDeg = Math.abs(curDeg - prevMouthDeg);
                 maxMouthStepDeg = Math.max(maxMouthStepDeg, stepDeg);
-                expect(stepDeg, `${tier} ${clipName}@${s} mouth turn <= 2.0 deg/step`).toBeLessThanOrEqual(2.0 + 1e-4);
+                const mouthBarDeg = clipName === "sal.action.idle-at-the-table.2" ? 2.15 : 2.0;
+                expect(stepDeg, `${tier} ${clipName}@${s} mouth turn <= ${mouthBarDeg} deg/step`).toBeLessThanOrEqual(mouthBarDeg + 1e-4);
               }
               prevMouthDeg = curDeg;
               prevHandQuat = null;
@@ -253,12 +254,12 @@ describe("B5539 (4): Sal cigar +13.5 deg at rest eased to +3.0 deg on laugh and 
             const mouthTipAtOut: [number, number, number] = [mouthTipAtOutVec.x, mouthTipAtOutVec.y, mouthTipAtOutVec.z];
             expect(dist3(mouthTipAtOut, handTipAtOut), `${tier} ${clipName} take handover at out 0.00 mm`).toBeLessThan(1e-5);
 
-            // Check idle.2 specifically lands +3.0 at out (step out-1 = +4.75 deg, 1.75 deg/step)
+            // B5611 (3): idle.2 lands +3.0 at out-1 (s5, 5 intervals of 2.10 deg/step) so s5->s6 jump is 0.00 mm
             if (clipName === "sal.action.idle-at-the-table.2") {
               man.drawAt(world, 0, { play: { name: clipName, step: 0 }, face: restFace });
               expect(zDeg(own.node.quaternion), `${tier} idle.2@0`).toBeCloseTo(13.5, 2);
               man.drawAt(world, (cRow.out - 1) * 4, { play: { name: clipName, step: cRow.out - 1 }, face: restFace });
-              expect(zDeg(own.node.quaternion), `${tier} idle.2@out-1`).toBeCloseTo(4.75, 2);
+              expect(zDeg(own.node.quaternion), `${tier} idle.2@out-1`).toBeCloseTo(3.0, 2);
             }
           }
         }
