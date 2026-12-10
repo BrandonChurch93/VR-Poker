@@ -1,0 +1,4 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+/tmp/stills_b5983/0743e0b4/seat_rest_rough.png  12.6 s
