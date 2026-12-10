@@ -406,3 +406,72 @@ snap's frame (tick 602) twice, then ticks 604 and 606. The renderer's list read 
 - So on this tree the snap's frame makes 4 programs more than a night with no snap, on its first draw. A
   fifth is not found here, on either read. How the earlier count of 5 was made, and on which tree, I cannot
   read from here: UNKNOWN.
+
+## 11. The lead's B5850: the count as ruled, the row not written, the most frames, a forecast, one slow row (written 6:25 AM MT)
+
+All reads here are on the unpushed scratch 46008707, rough, one run at a time, unless a line says otherwise.
+
+**The count, as the lead ruled it (B5850, 1 and 2).** The bar counts every draw the renderer makes in a frame:
+the scene's, the lens's part, and the grade's quad wherever the game's own path makes one. By that count, from
+the reads of section 9 (the first held aim, a made-up pose):
+
+| tick | scene | lens's part | together | with the quad (flat page) |
+|---|---|---|---|---|
+| 2020 | 95 | 5 | 100 | 101 |
+| 2202 | 98 | 2 | 100 | 101 |
+| 2224 | 95 | 7 | 102 | 103 |
+
+The first three number columns are MEASURED (section 9); the last is a sum, 1 added for the quad, which was
+named by files and not read apart by a hook. Whether the headset's path draws no quad is STATED from files; no
+headset number is read here. Bar 4 (no more than 5 frames a snap) is NOT MET by name and is not moved.
+
+**The row for the over frame is NOT WRITTEN, by name.** No row runs past 30,000 ms. The held heavy night that
+reaches tick 2224 takes about 130 s in the page. The row stays unwritten until a night reaches tick 2224, or
+another frame over the bar, inside that limit. No such night is found yet. The time limit is not touched.
+
+**The most frames one snap took where no pose was made up (B5850, 5).** 13 frames: the fourth snap (tick 1400,
+its parts on ticks 1402 to 1426), seed 1987, the night `night.later`, the camera lying on the table, buys every
+180 ticks from tick 40 in the order flare, firecrackers, extinguisher, bottle_rocket, darts, whiskey_bottle,
+lighter, glass; the room was 2 draws on 12 of those frames and 1 on one. MEASURED from the log
+/tmp/fg/lv/heavy6.log (written 2:23 AM MT by its file time); the log names no commit, so the tree it was read
+on is UNKNOWN from here. The other snaps of that night took 5, 6, 6, 6, 7, 6, 7. These nights are the test
+page's scripted nights, not a player's play. The later table reads on 46008707 reached 7 at the most.
+
+**A forecast, a sum and no read (B5850, 6): the lens's part drawing 2 fewer on the frame.**
+
+| frame | read or sum now | 2 fewer | with the quad (flat page) |
+|---|---|---|---|
+| tick 2224, first held aim | 102 MEASURED | 100 | 101 |
+| tick 2020, first held aim | 100 MEASURED | 98 | 99 |
+| tick 2216, second held aim | 103 by sum | 101 | 102 |
+| the night of mail 266 | 102 by sum | 100 | 101 |
+
+At tick 2202 the part is 2 draws in all, so 2 fewer leaves no part on that frame. To stand at 100 with the quad,
+tick 2224 needs 3 fewer and tick 2216 needs 4 fewer. How the spread would lay its parts with a lighter lens is
+not read: the parts are laid by the room, so the frames could differ from this sum. UNKNOWN until built.
+
+**One slow row beside other files (B5850, 4).** tests/shop.nightover-press.test.ts, its three long rows in ms
+(seed 166's night; seed 1's night; the game's refusal, which plays seed 166's night again):
+
+| how it ran | seed 166 | seed 1 | refusal |
+|---|---|---|---|
+| alone, run 1 | 21,155 | 19,737 | 19,580 |
+| alone, run 2 | 22,273 | 20,295 | 20,094 |
+| alone, run 3 | 21,554 | 20,079 | 19,393 |
+| 4 files named, two beside it from the start | 26,432 | 22,418 | 21,388 |
+| the same again | 26,855 | 22,964 | 21,066 |
+| 8 files named, two beside it, begun 97 s in | 24,580 | 22,544 | 22,200 |
+| the shop's group, run 2 | 31,285 (red) | 24,013 | 25,667 |
+| the shop's group, run 3 | 25,996 | 23,562 | 21,375 |
+
+MEASURED. The 4 files: that file with tests/shop.takeoff-night, shop.takeoff-table and shop.economy-stress
+(`npx vitest run --project unit <files> --reporter=json`, exit 0 in 125 s and 127 s, 46 passed of 46). The 8:
+those and tests/shop.by-hands, shop.card-layout, shop.print, shop.cap (exit 0 in 213 s, 229 passed of 229).
+No more than three files ran at one time in any of these (by the files' start and end times); the machine has
+4 cores (`nproc`).
+
+What is read: every one of the 5 reads of seed 166's row beside other files is longer than every one of its
+reads alone (a fourth read alone, made earlier, was 23,146), by 1.4 to 10.1 s. The row is the first of
+its file and is the longest of the three in all 8 runs, though the refusal plays the same night. Alone it
+stands 6.9 to 8.8 s under the limit. What in the machine makes it longer beside other files is not read:
+UNKNOWN. It is laid neither to the join nor to the load by me. No time limit is touched.
