@@ -603,7 +603,7 @@ const buildCamera = (): THREE.Group => {
   addMesh(g, withVertexColor(new THREE.BoxGeometry(0.004, 0.018, 0.003), 0xd89f2c), stripeMat, [0, 0.013, 0.029]);
   addMesh(g, withVertexColor(new THREE.BoxGeometry(0.004, 0.018, 0.003), 0x2a8676), stripeMat, [0.004, 0.013, 0.029]);
   // Protruding instant photo
-  addMesh(g, new THREE.BoxGeometry(0.046, 0.002, 0.036), printPaper, [0, 0.006, 0.040]);
+  addMesh(g, new THREE.BoxGeometry(0.05714, 0.002, 0.036), printPaper, [0, 0.006, 0.040]);
   addMesh(g, new THREE.BoxGeometry(0.038, 0.0024, 0.026), printPhoto, [0, 0.0065, 0.039]);
   return mergeByMaterial(g);
 };
