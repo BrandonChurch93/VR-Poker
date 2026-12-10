@@ -1,0 +1,7 @@
+job 1143 start 1:42:54 PM free 2791 MB; main 6aea02fe7; j3 3d532969e, 0 files differing
+unit files on the tip j3 at 3d532969 exit 1 7 s 1:43:01 PM
+j3 after: differ 0 1:43:01 PM
+  at 3d532969 {'rows': 378, 'passed': 174, 'failed': 204, 'skipped': 0}
+  at bfa3d3fa {'rows': 378, 'passed': 174, 'failed': 204, 'skipped': 0}
+  rows whose word differs 0
+done 1:43:01 PM

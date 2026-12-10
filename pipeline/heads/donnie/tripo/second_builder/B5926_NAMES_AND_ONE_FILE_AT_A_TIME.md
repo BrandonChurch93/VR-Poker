@@ -502,3 +502,12 @@ picture's left.
     (2, 1) read as on bfa3d3fa, cell for cell: NOT MET by name there, in the page's files (the table of points 1 to 43),
     not in the head's. Not mended; no bar moved.
     NOT read on 3d532969: the film on swiftshader; the suite's rows. UNKNOWN there by measurement.
+
+## Added 1:43 PM MT, Dec 10, after job 1143 (MEASURED): my two unit files on the moved tip 3d532969
+
+47. My scratch tree of the tip (/tmp/w/j3) now stands at 3d532969, 0 files differing. Job 1143 ran head.test.mjs and
+    shapes.test.mjs there once, as part 1 of job 1091 ran them on bfa3d3fa (laid as files git does not track, taken away
+    again; 0 files differing after). At 3d532969: 378 rows, 174 passed, 204 failed, 0 skipped. At bfa3d3fa (job 1091): 378,
+    174, 204, 0. Rows whose word differs between the two runs: 0. Report: `b5926/new_tip_3d532969/unit/`.
+    So the unit rows of B5910 (3) (shapes.test's 22 rows red on the tip alone; head.test's row on the tip's own film) stand
+    on 3d532969 as written there. No test was changed, skipped or given more time. Not mended.
