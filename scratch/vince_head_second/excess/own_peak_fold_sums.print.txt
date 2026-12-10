@@ -1,0 +1,197 @@
+own_peak_fold_sums.print.txt -- B5881 (5)(d), written 7:50:29 AM MT, Dec 10, 2026, by /root/vince_head_second. The tool own_peak_fold_sums.py (pushed before its first run) run once on each tier in the head's tree at 85a2bb58 (the placed pair), film in 161 s, rough in 47 s, both exit 0, nothing on stderr. SUMS BY FILES ALONE: no make, no draw, no file of the tree written, no bar of its own; nothing here is a reading of a look. The page's own peak is C6.21 at tick 60 as read back from the page (film: the draw of the placed pair; rough: the draw of the placed rough).
+
+================ FILM
+film (public/assets/men/vince-head.film.glb)
+  line 10's bands from the front: 0.045 to 0.085 at 0.04 and 0.092 to 0.132 at 0.076; the seat's caps on this tier: 0.155 and 0.205. The toothpick's bar: no more than 0.50 clear, no more than 0.30 in.
+BASE
+  the row's face (LAUGH_AT_JAW_050: jawOpen 0.5, mouthSmileLeft 1, mouthSmileRight 1, mouthLowerDownLeft 0.5, mouthLowerDownRight 0.5, mouthUpperUpLeft 0.16, mouthUpperUpRight 0.16, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11, eyeSquintLeft 0.57, eyeSquintRight 0.57)
+     fold   0 of 151 over, highest  0.47 mm | line 10 front 0.105 0.143 OUT OF BAND | seat 0.155 0.205 AT OR UNDER | toothpick -1.91 mm at 11.5 mm
+  the page's own peak (C6.21: jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11)
+     fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm at 11.0 mm
+
+WHICH SHAPE OF THE PEAK CARRIES IT: the page's own peak with one shape (both sides) taken away
+  without jawOpen         (0.36 -> 0): fold  41 of 132 over, highest  1.41 mm | line 10 front 0.022 0.028 OUT OF BAND | seat 0.040 0.042 AT OR UNDER | toothpick -2.85 mm at 12.0 mm
+  without mouthSmile      (1.00 -> 0): fold  38 of 181 over, highest  1.16 mm | line 10 front 0.091 0.109 OUT OF BAND | seat 0.143 0.174 AT OR UNDER | toothpick -2.71 mm at 10.5 mm
+  without mouthStretch    (0.45 -> 0): fold  36 of 151 over, highest  1.35 mm | line 10 front 0.075 0.099 IN BAND     | seat 0.114 0.147 AT OR UNDER | toothpick -2.46 mm at 10.5 mm
+  without mouthLowerDown  (0.20 -> 0): fold  62 of 136 over, highest  2.05 mm | line 10 front 0.066 0.087 OUT OF BAND | seat 0.103 0.128 AT OR UNDER | toothpick -2.92 mm at 10.0 mm
+  without mouthUpperUp    (0.14 -> 0): fold  28 of 134 over, highest  1.32 mm | line 10 front 0.065 0.086 OUT OF BAND | seat 0.103 0.128 AT OR UNDER | toothpick -2.62 mm at 11.0 mm
+  without cheekSquint     (0.50 -> 0): fold  25 of 136 over, highest  1.26 mm | line 10 front 0.072 0.093 IN BAND     | seat 0.111 0.141 AT OR UNDER | toothpick -2.62 mm at 10.5 mm
+  without noseSneer       (0.11 -> 0): fold  28 of 134 over, highest  1.32 mm | line 10 front 0.069 0.087 OUT OF BAND | seat 0.104 0.131 AT OR UNDER | toothpick -2.61 mm at 10.5 mm
+
+(ii) IN THE LAUGH'S MIX: one weight of the page's own peak moved, the head as placed. The first value with 0 over is marked <==
+  mouthLowerDown 0.20 (peak 0.20): fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm at 11.0 mm
+  mouthLowerDown 0.22 (peak 0.20): fold  24 of 134 over, highest  1.25 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.115 0.141 AT OR UNDER | toothpick -2.49 mm at 11.0 mm
+  mouthLowerDown 0.24 (peak 0.20): fold  22 of 134 over, highest  1.19 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.115 0.143 AT OR UNDER | toothpick -2.48 mm at 11.0 mm
+  mouthLowerDown 0.26 (peak 0.20): fold  20 of 134 over, highest  1.13 mm | line 10 front 0.074 0.097 IN BAND     | seat 0.117 0.143 AT OR UNDER | toothpick -2.47 mm at 11.0 mm
+  mouthLowerDown 0.28 (peak 0.20): fold  15 of 134 over, highest  1.07 mm | line 10 front 0.073 0.098 IN BAND     | seat 0.115 0.144 AT OR UNDER | toothpick -2.47 mm at 11.0 mm
+  mouthLowerDown 0.30 (peak 0.20): fold  11 of 134 over, highest  1.01 mm | line 10 front 0.075 0.098 IN BAND     | seat 0.115 0.144 AT OR UNDER | toothpick -2.47 mm at 11.0 mm
+  mouthLowerDown 0.32 (peak 0.20): fold  10 of 134 over, highest  0.95 mm | line 10 front 0.075 0.098 IN BAND     | seat 0.117 0.146 AT OR UNDER | toothpick -2.46 mm at 11.0 mm
+  mouthLowerDown 0.34 (peak 0.20): fold   8 of 134 over, highest  0.89 mm | line 10 front 0.075 0.098 IN BAND     | seat 0.117 0.147 AT OR UNDER | toothpick -2.46 mm at 11.0 mm
+  mouthLowerDown 0.36 (peak 0.20): fold   6 of 134 over, highest  0.83 mm | line 10 front 0.074 0.101 IN BAND     | seat 0.118 0.147 AT OR UNDER | toothpick -2.45 mm at 11.0 mm
+  mouthLowerDown 0.38 (peak 0.20): fold   5 of 134 over, highest  0.77 mm | line 10 front 0.074 0.101 IN BAND     | seat 0.123 0.151 AT OR UNDER | toothpick -2.44 mm at 11.0 mm
+  mouthLowerDown 0.40 (peak 0.20): fold   5 of 134 over, highest  0.71 mm | line 10 front 0.076 0.101 IN BAND     | seat 0.123 0.152 AT OR UNDER | toothpick -2.43 mm at 11.0 mm
+  mouthLowerDown 0.42 (peak 0.20): fold   5 of 134 over, highest  0.65 mm | line 10 front 0.076 0.103 IN BAND     | seat 0.125 0.154 AT OR UNDER | toothpick -2.41 mm at 11.0 mm
+  mouthLowerDown 0.44 (peak 0.20): fold   3 of 134 over, highest  0.59 mm | line 10 front 0.076 0.103 IN BAND     | seat 0.125 0.154 AT OR UNDER | toothpick -2.40 mm at 11.0 mm
+  mouthLowerDown 0.46 (peak 0.20): fold   3 of 134 over, highest  0.53 mm | line 10 front 0.076 0.104 IN BAND     | seat 0.127 0.157 AT OR UNDER | toothpick -2.38 mm at 11.0 mm
+  mouthLowerDown 0.48 (peak 0.20): fold   0 of 134 over, highest  0.49 mm | line 10 front 0.076 0.104 IN BAND     | seat 0.127 0.159 AT OR UNDER | toothpick -2.36 mm at 11.0 mm  <==
+  mouthLowerDown 0.50 (peak 0.20): fold   0 of 133 over, highest  0.45 mm | line 10 front 0.077 0.106 IN BAND     | seat 0.128 0.160 AT OR UNDER | toothpick -2.35 mm at 11.0 mm
+  mouthLowerDown 0.52 (peak 0.20): fold   0 of 133 over, highest  0.41 mm | line 10 front 0.077 0.107 IN BAND     | seat 0.128 0.160 AT OR UNDER | toothpick -2.33 mm at 11.0 mm
+  mouthLowerDown 0.54 (peak 0.20): fold   0 of 132 over, highest  0.38 mm | line 10 front 0.077 0.107 IN BAND     | seat 0.128 0.158 AT OR UNDER | toothpick -2.31 mm at 11.0 mm
+  mouthLowerDown 0.56 (peak 0.20): fold   0 of 132 over, highest  0.36 mm | line 10 front 0.079 0.107 IN BAND     | seat 0.128 0.160 AT OR UNDER | toothpick -2.28 mm at 11.0 mm
+  mouthLowerDown 0.58 (peak 0.20): fold   0 of 132 over, highest  0.34 mm | line 10 front 0.079 0.109 IN BAND     | seat 0.130 0.162 AT OR UNDER | toothpick -2.27 mm at 11.5 mm
+  mouthLowerDown 0.60 (peak 0.20): fold   0 of 132 over, highest  0.32 mm | line 10 front 0.079 0.109 IN BAND     | seat 0.130 0.163 AT OR UNDER | toothpick -2.26 mm at 11.5 mm
+  mouthStretch   0.45 (peak 0.45): fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm at 11.0 mm
+  mouthStretch   0.40 (peak 0.45): fold  28 of 137 over, highest  1.31 mm | line 10 front 0.072 0.094 IN BAND     | seat 0.115 0.141 AT OR UNDER | toothpick -2.49 mm at 11.0 mm
+  mouthStretch   0.35 (peak 0.45): fold  28 of 141 over, highest  1.32 mm | line 10 front 0.072 0.095 IN BAND     | seat 0.114 0.140 AT OR UNDER | toothpick -2.49 mm at 11.0 mm
+  mouthStretch   0.30 (peak 0.45): fold  28 of 141 over, highest  1.32 mm | line 10 front 0.073 0.097 IN BAND     | seat 0.118 0.145 AT OR UNDER | toothpick -2.48 mm at 11.0 mm
+  mouthStretch   0.25 (peak 0.45): fold  28 of 143 over, highest  1.33 mm | line 10 front 0.073 0.095 IN BAND     | seat 0.119 0.144 AT OR UNDER | toothpick -2.48 mm at 11.0 mm
+  mouthStretch   0.20 (peak 0.45): fold  31 of 146 over, highest  1.33 mm | line 10 front 0.074 0.096 IN BAND     | seat 0.115 0.145 AT OR UNDER | toothpick -2.47 mm at 10.5 mm
+  mouthStretch   0.15 (peak 0.45): fold  31 of 146 over, highest  1.34 mm | line 10 front 0.074 0.097 IN BAND     | seat 0.111 0.145 AT OR UNDER | toothpick -2.47 mm at 10.5 mm
+  mouthStretch   0.10 (peak 0.45): fold  33 of 151 over, highest  1.34 mm | line 10 front 0.075 0.097 IN BAND     | seat 0.112 0.144 AT OR UNDER | toothpick -2.47 mm at 10.5 mm
+  mouthStretch   0.05 (peak 0.45): fold  35 of 151 over, highest  1.34 mm | line 10 front 0.069 0.096 IN BAND     | seat 0.113 0.146 AT OR UNDER | toothpick -2.47 mm at 10.5 mm
+  mouthStretch   0.00 (peak 0.45): fold  36 of 151 over, highest  1.35 mm | line 10 front 0.075 0.099 IN BAND     | seat 0.114 0.147 AT OR UNDER | toothpick -2.46 mm at 10.5 mm
+  mouthStretch  : no value of this grid gives 0 over
+  jawOpen        0.36 (peak 0.36): fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm at 11.0 mm
+  jawOpen        0.38 (peak 0.36): fold  27 of 134 over, highest  1.31 mm | line 10 front 0.076 0.098 IN BAND     | seat 0.117 0.146 AT OR UNDER | toothpick -2.47 mm at 11.0 mm
+  jawOpen        0.40 (peak 0.36): fold  27 of 134 over, highest  1.30 mm | line 10 front 0.080 0.103 IN BAND     | seat 0.120 0.151 AT OR UNDER | toothpick -2.44 mm at 11.0 mm
+  jawOpen        0.42 (peak 0.36): fold  27 of 134 over, highest  1.30 mm | line 10 front 0.082 0.106 IN BAND     | seat 0.125 0.158 AT OR UNDER | toothpick -2.41 mm at 11.0 mm
+  jawOpen        0.44 (peak 0.36): fold  27 of 134 over, highest  1.29 mm | line 10 front 0.083 0.111 IN BAND     | seat 0.127 0.161 AT OR UNDER | toothpick -2.38 mm at 10.5 mm
+  jawOpen        0.46 (peak 0.36): fold  25 of 134 over, highest  1.28 mm | line 10 front 0.087 0.116 OUT OF BAND | seat 0.129 0.166 AT OR UNDER | toothpick -2.35 mm at 10.5 mm
+  jawOpen        0.48 (peak 0.36): fold  25 of 136 over, highest  1.28 mm | line 10 front 0.090 0.117 OUT OF BAND | seat 0.134 0.169 AT OR UNDER | toothpick -2.32 mm at 10.5 mm
+  jawOpen        0.50 (peak 0.36): fold  25 of 136 over, highest  1.27 mm | line 10 front 0.091 0.122 OUT OF BAND | seat 0.135 0.176 AT OR UNDER | toothpick -2.28 mm at 10.5 mm
+  jawOpen       : no value of this grid gives 0 over
+  mouthSmile     1.00 (peak 1.00): fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm at 11.0 mm
+  mouthSmile     0.90 (peak 1.00): fold  26 of 141 over, highest  1.28 mm | line 10 front 0.076 0.097 IN BAND     | seat 0.115 0.141 AT OR UNDER | toothpick -2.52 mm at 10.5 mm
+  mouthSmile     0.80 (peak 1.00): fold  31 of 146 over, highest  1.26 mm | line 10 front 0.086 0.103 OUT OF BAND | seat 0.110 0.137 AT OR UNDER | toothpick -2.56 mm at 10.5 mm
+  mouthSmile     0.70 (peak 1.00): fold  30 of 150 over, highest  1.23 mm | line 10 front 0.089 0.106 OUT OF BAND | seat 0.116 0.142 AT OR UNDER | toothpick -2.59 mm at 10.5 mm
+  mouthSmile     0.60 (peak 1.00): fold  30 of 151 over, highest  1.20 mm | line 10 front 0.092 0.110 OUT OF BAND | seat 0.121 0.149 AT OR UNDER | toothpick -2.62 mm at 10.5 mm
+  mouthSmile     0.50 (peak 1.00): fold  32 of 156 over, highest  1.17 mm | line 10 front 0.092 0.115 OUT OF BAND | seat 0.126 0.155 AT OR UNDER | toothpick -2.65 mm at 10.5 mm
+  mouthSmile    : no value of this grid gives 0 over
+  mouthUpperUp   0.14 (peak 0.14): fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm at 11.0 mm
+  mouthUpperUp   0.00 (peak 0.14): fold  28 of 134 over, highest  1.32 mm | line 10 front 0.065 0.086 OUT OF BAND | seat 0.103 0.128 AT OR UNDER | toothpick -2.62 mm at 11.0 mm
+  mouthUpperUp   0.30 (peak 0.14): fold  27 of 134 over, highest  1.30 mm | line 10 front 0.080 0.104 IN BAND     | seat 0.123 0.152 AT OR UNDER | toothpick -2.43 mm at 10.5 mm
+  mouthUpperUp  : no value of this grid gives 0 over
+
+(i) IN THE HEAD'S OWN SHAPES: the mix as it is
+  at the page's own peak 27 points stand over 0.5 mm (this tool's own count, to lay beside the row's); to stand 0.45 mm over the rim they are lowered 0.07 mm at the least, 0.29 mm in the mean, 0.86 mm at the most; 10 on his left (x > 0), 17 on his right
+  what each shape of the peak does there, weight x the shape's own move up (+) or down (-), mm: the mean over those 27 fold points | over the 15 rim points at the same distances from the middle | fold less rim
+    jawOpen              0.36: -18.04 | -17.78 |  -0.26
+    mouthSmileLeft       1.00:  +2.47 |  +2.56 |  -0.08
+    mouthSmileRight      1.00:  +2.19 |  +2.30 |  -0.11
+    mouthStretchLeft     0.45:  -0.09 |  -0.08 |  -0.01
+    mouthStretchRight    0.45:  -0.10 |  -0.08 |  -0.02
+    mouthLowerDownLeft   0.20:  -1.30 |  -1.08 |  -0.22
+    mouthLowerDownRight  0.20:  -1.37 |  -1.00 |  -0.37
+    mouthUpperUpLeft     0.14:  +0.07 |  +0.08 |  -0.00
+    mouthUpperUpRight    0.14:  +0.07 |  +0.07 |  -0.00
+    cheekSquintLeft      0.50:  -0.04 |  -0.07 |  +0.03
+    cheekSquintRight     0.50:  -0.06 |  -0.07 |  +0.01
+    noseSneerLeft        0.11:  +0.10 |  +0.11 |  -0.01
+    noseSneerRight       0.11:  +0.09 |  +0.10 |  -0.00
+  THE PAGE'S OWN PEAK with those 27 points lowered: fold   0 of 134 over, highest  0.50 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm at 11.0 mm
+  the same lowering written into one shape's own move (lowering / the shape's weight at the peak), and where else that shape is read:
+    mouthStretch    weight 0.45: the points' own move down grows by 0.64 mm in the mean, 1.91 mm at the most; not in the row's face (jawOpen 0.50): the rows at 405, 585, 865 and 873 read as now
+    mouthSmile      weight 1.00: the points' own move down grows by 0.29 mm in the mean, 0.86 mm at the most; in the row's face at 1: the rows at jawOpen 0.50 are read again below
+    jawOpen         weight 0.36: the points' own move down grows by 0.80 mm in the mean, 2.39 mm at the most; in every open mouth; at the row's face 0.50/0.36 of the lowering
+    mouthLowerDown  weight 0.20: the points' own move down grows by 1.44 mm in the mean, 4.31 mm at the most; in the row's face at 0.5: 2.5 times the lowering there
+  THE ROW'S FACE (jawOpen 0.50) if the lowering is carried in mouthSmile (x 1.00 there): fold   0 of 151 over, highest  0.16 mm | line 10 front 0.105 0.143 OUT OF BAND | seat 0.155 0.205 AT OR UNDER | toothpick -1.91 mm at 11.5 mm
+  THE ROW'S FACE (jawOpen 0.50) if the lowering is carried in jawOpen (x 1.39 there): fold   0 of 151 over, highest  0.16 mm | line 10 front 0.105 0.143 OUT OF BAND | seat 0.155 0.205 AT OR UNDER | toothpick -1.91 mm at 11.5 mm
+  THE ROW'S FACE (jawOpen 0.50) if the lowering is carried in mouthLowerDown (x 2.50 there): fold   0 of 151 over, highest  0.16 mm | line 10 front 0.105 0.143 OUT OF BAND | seat 0.155 0.205 AT OR UNDER | toothpick -1.91 mm at 11.5 mm
+
+================ ROUGH
+rough (public/assets/men/vince-head.rough.glb)
+  line 10's bands from the front: 0.045 to 0.085 at 0.04 and 0.092 to 0.132 at 0.076; the seat's caps on this tier: 0.158 and 0.210. The toothpick's bar: no more than 0.50 clear, no more than 0.30 in.
+BASE
+  the row's face (LAUGH_AT_JAW_050: jawOpen 0.5, mouthSmileLeft 1, mouthSmileRight 1, mouthLowerDownLeft 0.5, mouthLowerDownRight 0.5, mouthUpperUpLeft 0.16, mouthUpperUpRight 0.16, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11, eyeSquintLeft 0.57, eyeSquintRight 0.57)
+     fold   0 of  30 over, highest  0.45 mm | line 10 front 0.112 0.152 OUT OF BAND | seat 0.158 0.208 AT OR UNDER | toothpick -2.35 mm at 10.0 mm
+  the page's own peak (C6.21: jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11)
+     fold   3 of  27 over, highest  1.93 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.78 mm at  8.5 mm
+
+WHICH SHAPE OF THE PEAK CARRIES IT: the page's own peak with one shape (both sides) taken away
+  without jawOpen         (0.36 -> 0): fold   9 of  27 over, highest  1.76 mm | line 10 front 0.033 0.039 OUT OF BAND | seat 0.047 0.053 AT OR UNDER | toothpick -2.76 mm at  9.0 mm
+  without mouthSmile      (1.00 -> 0): fold   8 of  36 over, highest  1.28 mm | line 10 front 0.096 0.168 OUT OF BAND | seat 0.172 0.222 OVER CAP    | toothpick -2.88 mm at 10.5 mm
+  without mouthStretch    (0.45 -> 0): fold   5 of  30 over, highest  2.19 mm | line 10 front 0.083 0.109 IN BAND     | seat 0.128 0.160 AT OR UNDER | toothpick -2.90 mm at  8.5 mm
+  without mouthLowerDown  (0.20 -> 0): fold  15 of  27 over, highest  3.16 mm | line 10 front 0.078 0.100 IN BAND     | seat 0.099 0.126 AT OR UNDER | toothpick -2.69 mm at  9.0 mm
+  without mouthUpperUp    (0.14 -> 0): fold   3 of  27 over, highest  1.95 mm | line 10 front 0.075 0.098 IN BAND     | seat 0.102 0.127 AT OR UNDER | toothpick -2.79 mm at  8.0 mm
+  without cheekSquint     (0.50 -> 0): fold   3 of  27 over, highest  1.92 mm | line 10 front 0.082 0.107 IN BAND     | seat 0.110 0.138 AT OR UNDER | toothpick -2.82 mm at  8.0 mm
+  without noseSneer       (0.11 -> 0): fold   3 of  27 over, highest  1.95 mm | line 10 front 0.078 0.100 IN BAND     | seat 0.104 0.128 AT OR UNDER | toothpick -2.76 mm at  8.0 mm
+
+(ii) IN THE LAUGH'S MIX: one weight of the page's own peak moved, the head as placed. The first value with 0 over is marked <==
+  mouthLowerDown 0.20 (peak 0.20): fold   3 of  27 over, highest  1.93 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.78 mm at  8.5 mm
+  mouthLowerDown 0.22 (peak 0.20): fold   3 of  27 over, highest  1.81 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.110 0.138 AT OR UNDER | toothpick -2.79 mm at  8.5 mm
+  mouthLowerDown 0.24 (peak 0.20): fold   3 of  27 over, highest  1.69 mm | line 10 front 0.083 0.106 IN BAND     | seat 0.112 0.141 AT OR UNDER | toothpick -2.82 mm at  8.5 mm
+  mouthLowerDown 0.26 (peak 0.20): fold   3 of  27 over, highest  1.57 mm | line 10 front 0.083 0.107 IN BAND     | seat 0.112 0.143 AT OR UNDER | toothpick -2.87 mm at  8.5 mm
+  mouthLowerDown 0.28 (peak 0.20): fold   2 of  27 over, highest  1.44 mm | line 10 front 0.083 0.109 IN BAND     | seat 0.113 0.143 AT OR UNDER | toothpick -2.90 mm at  8.5 mm
+  mouthLowerDown 0.30 (peak 0.20): fold   2 of  27 over, highest  1.32 mm | line 10 front 0.083 0.109 IN BAND     | seat 0.113 0.144 AT OR UNDER | toothpick -2.89 mm at  8.5 mm
+  mouthLowerDown 0.32 (peak 0.20): fold   2 of  27 over, highest  1.20 mm | line 10 front 0.084 0.110 IN BAND     | seat 0.113 0.144 AT OR UNDER | toothpick -2.84 mm at  8.5 mm
+  mouthLowerDown 0.34 (peak 0.20): fold   2 of  27 over, highest  1.07 mm | line 10 front 0.084 0.110 IN BAND     | seat 0.115 0.146 AT OR UNDER | toothpick -2.79 mm at  8.5 mm
+  mouthLowerDown 0.36 (peak 0.20): fold   2 of  27 over, highest  0.95 mm | line 10 front 0.084 0.110 IN BAND     | seat 0.115 0.146 AT OR UNDER | toothpick -2.72 mm at  8.5 mm
+  mouthLowerDown 0.38 (peak 0.20): fold   2 of  27 over, highest  0.83 mm | line 10 front 0.084 0.112 IN BAND     | seat 0.117 0.147 AT OR UNDER | toothpick -2.66 mm at  8.5 mm
+  mouthLowerDown 0.40 (peak 0.20): fold   2 of  27 over, highest  0.71 mm | line 10 front 0.086 0.112 OUT OF BAND | seat 0.117 0.147 AT OR UNDER | toothpick -2.62 mm at  9.0 mm
+  mouthLowerDown 0.42 (peak 0.20): fold   2 of  27 over, highest  0.58 mm | line 10 front 0.086 0.112 OUT OF BAND | seat 0.118 0.151 AT OR UNDER | toothpick -2.60 mm at 10.0 mm
+  mouthLowerDown 0.44 (peak 0.20): fold   0 of  27 over, highest  0.46 mm | line 10 front 0.086 0.113 OUT OF BAND | seat 0.120 0.152 AT OR UNDER | toothpick -2.59 mm at 10.0 mm  <==
+  mouthLowerDown 0.46 (peak 0.20): fold   0 of  27 over, highest  0.34 mm | line 10 front 0.090 0.117 OUT OF BAND | seat 0.120 0.152 AT OR UNDER | toothpick -2.58 mm at 10.0 mm
+  mouthLowerDown 0.48 (peak 0.20): fold   0 of  27 over, highest  0.21 mm | line 10 front 0.090 0.117 OUT OF BAND | seat 0.122 0.154 AT OR UNDER | toothpick -2.57 mm at 10.0 mm
+  mouthLowerDown 0.50 (peak 0.20): fold   0 of  27 over, highest  0.09 mm | line 10 front 0.091 0.118 OUT OF BAND | seat 0.122 0.154 AT OR UNDER | toothpick -2.55 mm at 10.0 mm
+  mouthLowerDown 0.52 (peak 0.20): fold   0 of  27 over, highest -0.03 mm | line 10 front 0.092 0.118 OUT OF BAND | seat 0.122 0.156 AT OR UNDER | toothpick -2.54 mm at 10.0 mm
+  mouthLowerDown 0.54 (peak 0.20): fold   0 of  27 over, highest -0.07 mm | line 10 front 0.087 0.116 OUT OF BAND | seat 0.123 0.156 AT OR UNDER | toothpick -2.53 mm at 10.0 mm
+  mouthLowerDown 0.56 (peak 0.20): fold   0 of  27 over, highest -0.10 mm | line 10 front 0.089 0.116 OUT OF BAND | seat 0.123 0.157 AT OR UNDER | toothpick -2.51 mm at 10.0 mm
+  mouthLowerDown 0.58 (peak 0.20): fold   0 of  27 over, highest -0.13 mm | line 10 front 0.089 0.118 OUT OF BAND | seat 0.125 0.159 AT OR UNDER | toothpick -2.50 mm at 10.0 mm
+  mouthLowerDown 0.60 (peak 0.20): fold   0 of  27 over, highest -0.16 mm | line 10 front 0.089 0.119 OUT OF BAND | seat 0.125 0.160 AT OR UNDER | toothpick -2.48 mm at 10.0 mm
+  mouthStretch   0.45 (peak 0.45): fold   3 of  27 over, highest  1.93 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.78 mm at  8.5 mm
+  mouthStretch   0.40 (peak 0.45): fold   3 of  27 over, highest  1.96 mm | line 10 front 0.079 0.106 IN BAND     | seat 0.111 0.141 AT OR UNDER | toothpick -2.80 mm at  8.0 mm
+  mouthStretch   0.35 (peak 0.45): fold   3 of  27 over, highest  1.99 mm | line 10 front 0.079 0.106 IN BAND     | seat 0.109 0.141 AT OR UNDER | toothpick -2.83 mm at  8.0 mm
+  mouthStretch   0.30 (peak 0.45): fold   3 of  27 over, highest  2.01 mm | line 10 front 0.080 0.106 IN BAND     | seat 0.109 0.142 AT OR UNDER | toothpick -2.86 mm at  8.0 mm
+  mouthStretch   0.25 (peak 0.45): fold   3 of  29 over, highest  2.04 mm | line 10 front 0.082 0.108 IN BAND     | seat 0.113 0.145 AT OR UNDER | toothpick -2.87 mm at  8.0 mm
+  mouthStretch   0.20 (peak 0.45): fold   5 of  29 over, highest  2.07 mm | line 10 front 0.085 0.108 OUT OF BAND | seat 0.116 0.147 AT OR UNDER | toothpick -2.86 mm at  8.5 mm
+  mouthStretch   0.15 (peak 0.45): fold   5 of  29 over, highest  2.10 mm | line 10 front 0.082 0.108 IN BAND     | seat 0.124 0.154 AT OR UNDER | toothpick -2.88 mm at  8.5 mm
+  mouthStretch   0.10 (peak 0.45): fold   5 of  29 over, highest  2.13 mm | line 10 front 0.081 0.109 IN BAND     | seat 0.124 0.155 AT OR UNDER | toothpick -2.90 mm at  8.5 mm
+  mouthStretch   0.05 (peak 0.45): fold   5 of  30 over, highest  2.16 mm | line 10 front 0.082 0.108 IN BAND     | seat 0.127 0.159 AT OR UNDER | toothpick -2.90 mm at  8.5 mm
+  mouthStretch   0.00 (peak 0.45): fold   5 of  30 over, highest  2.19 mm | line 10 front 0.083 0.109 IN BAND     | seat 0.128 0.160 AT OR UNDER | toothpick -2.90 mm at  8.5 mm
+  mouthStretch  : no value of this grid gives 0 over
+  jawOpen        0.36 (peak 0.36): fold   3 of  27 over, highest  1.93 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.78 mm at  8.5 mm
+  jawOpen        0.38 (peak 0.36): fold   3 of  27 over, highest  1.94 mm | line 10 front 0.086 0.111 OUT OF BAND | seat 0.110 0.141 AT OR UNDER | toothpick -2.80 mm at  8.0 mm
+  jawOpen        0.40 (peak 0.36): fold   3 of  27 over, highest  1.95 mm | line 10 front 0.088 0.115 OUT OF BAND | seat 0.115 0.148 AT OR UNDER | toothpick -2.83 mm at  8.0 mm
+  jawOpen        0.42 (peak 0.36): fold   3 of  27 over, highest  1.96 mm | line 10 front 0.089 0.117 OUT OF BAND | seat 0.117 0.151 AT OR UNDER | toothpick -2.85 mm at  8.0 mm
+  jawOpen        0.44 (peak 0.36): fold   3 of  27 over, highest  1.97 mm | line 10 front 0.091 0.120 OUT OF BAND | seat 0.123 0.157 AT OR UNDER | toothpick -2.86 mm at  8.0 mm
+  jawOpen        0.46 (peak 0.36): fold   3 of  27 over, highest  1.98 mm | line 10 front 0.091 0.123 OUT OF BAND | seat 0.124 0.161 AT OR UNDER | toothpick -2.86 mm at  8.0 mm
+  jawOpen        0.48 (peak 0.36): fold   3 of  27 over, highest  1.99 mm | line 10 front 0.096 0.129 OUT OF BAND | seat 0.127 0.168 AT OR UNDER | toothpick -2.84 mm at  8.0 mm
+  jawOpen        0.50 (peak 0.36): fold   3 of  27 over, highest  2.00 mm | line 10 front 0.097 0.133 OUT OF BAND | seat 0.132 0.173 AT OR UNDER | toothpick -2.82 mm at  8.0 mm
+  jawOpen       : no value of this grid gives 0 over
+  mouthSmile     1.00 (peak 1.00): fold   3 of  27 over, highest  1.93 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.78 mm at  8.5 mm
+  mouthSmile     0.90 (peak 1.00): fold   3 of  27 over, highest  1.91 mm | line 10 front 0.082 0.110 IN BAND     | seat 0.115 0.146 AT OR UNDER | toothpick -2.80 mm at  8.0 mm
+  mouthSmile     0.80 (peak 1.00): fold   3 of  29 over, highest  1.88 mm | line 10 front 0.085 0.115 OUT OF BAND | seat 0.118 0.150 AT OR UNDER | toothpick -2.84 mm at  8.0 mm
+  mouthSmile     0.70 (peak 1.00): fold   5 of  29 over, highest  1.84 mm | line 10 front 0.089 0.121 OUT OF BAND | seat 0.124 0.156 AT OR UNDER | toothpick -2.87 mm at  8.0 mm
+  mouthSmile     0.60 (peak 1.00): fold   5 of  31 over, highest  1.80 mm | line 10 front 0.092 0.126 OUT OF BAND | seat 0.133 0.166 AT OR UNDER | toothpick -2.89 mm at  8.0 mm
+  mouthSmile     0.50 (peak 1.00): fold   6 of  33 over, highest  1.75 mm | line 10 front 0.091 0.131 OUT OF BAND | seat 0.141 0.172 AT OR UNDER | toothpick -2.89 mm at  8.0 mm
+  mouthSmile    : no value of this grid gives 0 over
+  mouthUpperUp   0.14 (peak 0.14): fold   3 of  27 over, highest  1.93 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.78 mm at  8.5 mm
+  mouthUpperUp   0.00 (peak 0.14): fold   3 of  27 over, highest  1.95 mm | line 10 front 0.075 0.098 IN BAND     | seat 0.102 0.127 AT OR UNDER | toothpick -2.79 mm at  8.0 mm
+  mouthUpperUp   0.30 (peak 0.14): fold   3 of  27 over, highest  1.91 mm | line 10 front 0.085 0.114 OUT OF BAND | seat 0.116 0.150 AT OR UNDER | toothpick -2.92 mm at  8.5 mm
+  mouthUpperUp  : no value of this grid gives 0 over
+
+(i) IN THE HEAD'S OWN SHAPES: the mix as it is
+  at the page's own peak 3 points stand over 0.5 mm (this tool's own count, to lay beside the row's); to stand 0.45 mm over the rim they are lowered 0.54 mm at the least, 1.17 mm in the mean, 1.48 mm at the most; 3 on his left (x > 0), 0 on his right
+  what each shape of the peak does there, weight x the shape's own move up (+) or down (-), mm: the mean over those 3 fold points | over the 2 rim points at the same distances from the middle | fold less rim
+    jawOpen              0.36: -16.51 | -16.87 |  +0.36
+    mouthSmileLeft       1.00:  +3.75 |  +2.33 |  +1.42
+    mouthSmileRight      1.00:  +1.52 |  +2.21 |  -0.69
+    mouthStretchLeft     0.45:  -0.22 |  -0.11 |  -0.11
+    mouthStretchRight    0.45:  -0.01 |  -0.13 |  +0.13
+    mouthLowerDownLeft   0.20:  -2.41 |  -1.07 |  -1.34
+    mouthLowerDownRight  0.20:  -0.89 |  -1.03 |  +0.14
+    mouthUpperUpLeft     0.14:  +0.10 |  +0.08 |  +0.03
+    mouthUpperUpRight    0.14:  +0.04 |  +0.07 |  -0.03
+    cheekSquintLeft      0.50:  -0.03 |  -0.07 |  +0.04
+    cheekSquintRight     0.50:  +0.02 |  -0.07 |  +0.09
+    noseSneerLeft        0.11:  +0.15 |  +0.11 |  +0.04
+    noseSneerRight       0.11:  +0.06 |  +0.10 |  -0.04
+  THE PAGE'S OWN PEAK with those 3 points lowered: fold   0 of  27 over, highest  0.45 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.83 mm at  8.5 mm
+  the same lowering written into one shape's own move (lowering / the shape's weight at the peak), and where else that shape is read:
+    mouthStretch    weight 0.45: the points' own move down grows by 2.60 mm in the mean, 3.30 mm at the most; not in the row's face (jawOpen 0.50): the rows at 405, 585, 865 and 873 read as now
+    mouthSmile      weight 1.00: the points' own move down grows by 1.17 mm in the mean, 1.48 mm at the most; in the row's face at 1: the rows at jawOpen 0.50 are read again below
+    jawOpen         weight 0.36: the points' own move down grows by 3.25 mm in the mean, 4.12 mm at the most; in every open mouth; at the row's face 0.50/0.36 of the lowering
+    mouthLowerDown  weight 0.20: the points' own move down grows by 5.84 mm in the mean, 7.42 mm at the most; in the row's face at 0.5: 2.5 times the lowering there
+  THE ROW'S FACE (jawOpen 0.50) if the lowering is carried in mouthSmile (x 1.00 there): fold   0 of  30 over, highest -0.21 mm | line 10 front 0.112 0.152 OUT OF BAND | seat 0.158 0.208 AT OR UNDER | toothpick -2.35 mm at 10.0 mm
+  THE ROW'S FACE (jawOpen 0.50) if the lowering is carried in jawOpen (x 1.39 there): fold   0 of  30 over, highest -0.21 mm | line 10 front 0.112 0.152 OUT OF BAND | seat 0.158 0.208 AT OR UNDER | toothpick -2.35 mm at 10.0 mm
+  THE ROW'S FACE (jawOpen 0.50) if the lowering is carried in mouthLowerDown (x 2.50 there): fold   0 of  30 over, highest -0.21 mm | line 10 front 0.112 0.152 OUT OF BAND | seat 0.158 0.208 AT OR UNDER | toothpick -2.35 mm at 10.0 mm
