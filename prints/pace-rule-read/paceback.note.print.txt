@@ -1,0 +1,60 @@
+A NOTE AFTER THE READ BACK'S READ: WHAT A RULE WOULD HAVE TO CARRY TO MEET K5 (Dec 9, 2026, written 7:38 PM MT, clock read)
+Builder: /root/men_glass_holds_builder. A NOTE, NOT BARS. No build, no mend, no test run: RECKONINGS of mine over the scratch
+probe's files already drawn on the base 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950 (rough, seeds 1987 and 2, the men drawn by
+steps; every drawing on a whole step with the last call of lookPaced in it) and over the traces of the base and of the build
+da87694ef7d5b457f66983f2e004dc8608cf6fb0. A reckoning is not the picture. Left out of every count: sips (the last call is
+not the turn drawn there), actions whose pace does not begin on their first tick, and the steps after a drawing whose last
+call is not the turn drawn. The build's own read: prints/pace-rule-read/paceback.build.print.txt (11305d09).
+
+1. HOW FAR A WRIST GOES FOR A DEGREE OF THE SHOULDERS' TURN (MEASURED on the traces, base against build, ticks with the turn
+   over 0.2 degree apart; the greater of the two wrists, mm a degree): Vince least 5.382, middle 5.540, most 10.056 (564 and
+   256 ticks); Donnie least 5.614, middle 6.211, most 8.781 (1,760 and 852 ticks). The least turn apart with a wrist over
+   8.0 mm: Vince 1.0107 degrees, Donnie 1.3201. So 8.0 mm is 0.7955 degree for Vince and 0.9111 for Donnie at the most mm a
+   degree, 1.4440 and 1.2880 at the middle.
+
+2. THE RULE WITH EVERY STEP KEPT (no depth d at all; each whole step no further than the band's widening on it; the walk from
+   the turn before the action), how far it stands from the turn the base draws:
+   FULLWALK rough.1987.Donnie.steps | actions not sips with the pace from their first tick 717, whole steps reckoned
+     17567 | the walk from the base's turn: over 0.9111 (8.0 mm at the most mm a degree) on 98; over 1.00 on 96; over 1.2880
+     (8.0 mm at the middle mm a degree) on 68 | the most 4.0970 degrees (tick 62244 play with his chain.0) | actions with a
+     step over the first: 29
+   FULLWALK rough.1987.Vince.steps | actions not sips with the pace from their first tick 391, whole steps reckoned 10016
+     | the walk from the base's turn: over 0.7955 (8.0 mm at the most mm a degree) on 54; over 1.00 on 42; over 1.4440 (8.0 mm
+     at the middle mm a degree) on 1 | the most 2.0313 degrees (tick 29688 idle.0) | actions with a step over the first: 21
+   FULLWALK rough.2.Donnie.steps | actions not sips with the pace from their first tick 384, whole steps reckoned 9444 |
+     the walk from the base's turn: over 0.9111 (8.0 mm at the most mm a degree) on 43; over 1.00 on 42; over 1.2880 (8.0 mm
+     at the middle mm a degree) on 33 | the most 3.1271 degrees (tick 48088 laugh.2) | actions with a step over the first: 14
+   FULLWALK rough.2.Vince.steps | actions not sips with the pace from their first tick 222, whole steps reckoned 5482 |
+     the walk from the base's turn: over 0.7955 (8.0 mm at the most mm a degree) on 12; over 1.00 on 7; over 1.4440 (8.0 mm at
+     the middle mm a degree) on 3 | the most 1.8691 degrees (tick 52436 idle.0) | actions with a step over the first: 5
+   At place 1 of the build's print the reckoning gives 2.0313 degrees where the build itself reads 2.0312: the one check of
+   the reckoning against a measured number.
+   SO NO DEPTH MEETS K5: with every step kept the walk still stands over 1.00 degree from the base's turn on 96, 42, 42 and
+   7 whole steps of these two nights, and further than the build does (Donnie to 4.0970 degrees; the build's most for him
+   was 1.8171, because at d = 8 the walk forgets and starts again nearer the look).
+
+3. THE SAME WALK KEPT WITHIN 8.0 MM OF THE BASE (the turn never left further from the base's than 0.7955 degree for Vince,
+   0.9111 for Donnie), how many whole steps then go over their pace, beside the base's own count by the same reckoning:
+   CAPWALK rough.1987.Donnie.steps | whole steps reckoned 17567 | over their pace: the base 427, the full walk 1, the
+     walk kept within 0.9111 degrees of the base 34 (the most over 3.1860)
+   CAPWALK rough.1987.Vince.steps | whole steps reckoned 10016 | over their pace: the base 150, the full walk 0, the walk
+     kept within 0.7955 degrees of the base 31 (the most over 0.9723)
+   CAPWALK rough.2.Donnie.steps | whole steps reckoned 9444 | over their pace: the base 222, the full walk 0, the walk
+     kept within 0.9111 degrees of the base 19 (the most over 1.9973)
+   CAPWALK rough.2.Vince.steps | whole steps reckoned 5482 | over their pace: the base 74, the full walk 0, the walk kept
+     within 0.7955 degrees of the base 7 (the most over 0.7846)
+   SO BY THIS RECKONING K1 AND K5 DO NOT MEET ON THE NIGHTS UNDER ANY RULE THAT LEAVES THE LOOK'S OWN TURN AS IT IS AND DOES
+   NOT READ AHEAD: either the turn stands more than 8.0 mm of wrist from the base's (2), or 34, 31, 19 and 7 whole steps
+   stay over their pace (3; the base has 427, 150, 222 and 74). Whether the same holds on the 185 starts of
+   tests/men.pacestep: UNKNOWN, not reckoned (the build met K1 and K4's 1.00 degree there; K5 is not read on the starts).
+
+4. WHAT A RULE WOULD THEN HAVE TO CARRY, for the lead's choice; none is begun (B5568 (5)):
+   (a) K1 as it stands and K5 widened or read on other ground: the lead's to say, not mine; no bar is reworded by me.
+   (b) K5 as it stands and K1's rows counting only the steps that leave a hold on the band's edge (the look's own steps
+       inside the band left as the base draws them). STATED from the bars' file c332a410, not read again: the closed
+       build 5e9d57b0 read 9, 63, 62 and 17, 68, 65, 68 on those rows, of them with both steps free 9, 62, 61 and 9, 36,
+       33, 36: the rows count the steps inside the band too.
+   (c) Both as they stand: then the look's own turn would have to go no faster than the band widens (0.25 degree a step on
+       an action's first 8 steps). That is the look's pace, which is not mine (B3886 (3), B4293), and the faces' owner's.
+   (d) A rule that reads ahead (the walk leaving early for a turn it knows is coming): not reckoned; whether the look's
+       turn of a later tick can be known on an earlier one is UNKNOWN.
