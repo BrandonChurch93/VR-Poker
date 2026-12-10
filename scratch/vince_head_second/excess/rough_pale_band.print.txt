@@ -1,0 +1,79 @@
+rough_pale_band.print.txt -- the print of rough_pale_band.py (scratch 1afca7b1, pushed before its run; run once, alone, under ulimit -v 3000000; 22 s, exit 0; ended 10:47:53 AM MT; stderr empty: 0 B). A reading: no make, no draw, no bar moved; no word made.
+== rough | region close x 575..624 y 459..478 (1000 px) | triangles of the file whose box touches the region: 242 of 13462
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 24 of 1000 | the winners' depth, median 1.0634 of the file's unit | Pw read, eye read
+   PALE   89 px | winners {'B': 89} | the still's mean (209,154,136) q 11.0 | the winner's unlit mean (197,113,104) q 20.3
+          stacks: B>T>O>G 39, B>X>B>T 17, B>X>B>X 10, B>X>T>O 10, B>X>B>L 9, B>L>T>O 4
+          px with teeth, gums or tongue in the stack: 89 | from the winner to it, least 5.62, median 9.81, greatest 36.94; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,229,202) q 1.6
+          the winner's normal turned to the eye: up part mean 0.50 (least -0.87, greatest 0.94) | part toward the eye mean 0.72
+   BRIGHT 72 px | winners {'S': 5, 'B': 67} | the still's mean (196,132,113) q 14.5 | the winner's unlit mean (190,104,95) q 22.1
+          stacks: B>X>T>O 46, B>T>O>G 10, B>X>B>L 5, S>L>T>O 4, B>X>B>T 3, B>X>O>G 3
+          px with teeth, gums or tongue in the stack: 72 | from the winner to it, least 5.93, median 10.09, greatest 34.69; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,229,202) q 1.6
+          the winner's normal turned to the eye: up part mean 0.28 (least -0.89, greatest 0.94) | part toward the eye mean 0.87
+   DARK   73 px | winners {'B': 73} | the still's mean (54,31,25) q 20.9 | the winner's unlit mean (143,84,78) q 19.3
+          stacks: B>L>T>O 29, B>T>O>G 24, B>X>T>O 16, B>L>O>G 4
+          px with teeth, gums or tongue in the stack: 73 | from the winner to it, least 5.78, median 6.76, greatest 39.25; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,229,202) q 1.6
+          the winner's normal turned to the eye: up part mean -0.80 (least -0.89, greatest -0.75) | part toward the eye mean 0.54
+   REST   766 px | winners {'S': 262, 'B': 504} | the still's mean (101,64,53) q 17.0 | the winner's unlit mean (202,123,114) q 18.0
+          stacks: B>L>T>O 264, S>L>T>O 248, B>T>O>G 209, B>X>T>O 29, S>L>T>G 9, S>X>T>O 5
+          px with teeth, gums or tongue in the stack: 766 | from the winner to it, least 5.76, median 11.86, greatest 44.42; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,229,202) q 1.6
+          the winner's normal turned to the eye: up part mean -0.77 (least -0.89, greatest -0.22) | part toward the eye mean 0.58
+   from the winner to the first tooth, gum or tongue behind it (0..9, + 10 or more, . none), close x 575..624 (across) y 459..478 (down):
+     y 459  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 460  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 461  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 462  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 463  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 464  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 465  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 466  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 467  ++++++++++++++++++++++9+++++++++++++++++++++++++++
+     y 468  +++++++++++++++99999999+9999++++++++++++++++++++++
+     y 469  ++++++++999999999999998+789999++++++++++++++++++++
+     y 470  99999999999999888887776+7677899999++++++++++++++++
+     y 471  99999998888888877776666+7666778899999+++++++++++++
+     y 472  88888888888777777666666+75666677788899999+++++++++
+     y 473  8888887777777766666559+++9956666777888899999999999
+     y 474  7777777777666666559999++++999956667777888888999999
+     y 475  7777766666665599999999++++999999966667777788888888
+     y 476  6666666655599999999999++++999999999566667777778888
+     y 477  +99999999999999999++++++++++++99999999566667777777
+     y 478  +++++++++++++++++++++++++++++++++++999999999++++++
+== film | region close x 575..624 y 465..484 (1000 px) | triangles of the file whose box touches the region: 594 of 52072
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 58 of 1000 | the winners' depth, median 1.0632 of the file's unit | Pw read, eye read
+   PALE   84 px | winners {'B': 49, 'S': 35} | the still's mean (184,131,114) q 12.4 | the winner's unlit mean (210,125,116) q 18.8
+          stacks: B>T>O>G 28, S>L>T>O 17, B>L>T>O 16, S>X>T>O 14, S>B>T>O 4, B>X>B>X 2
+          px with teeth, gums or tongue in the stack: 84 | from the winner to it, least 7.77, median 9.41, greatest 38.94; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,230,202) q 1.5
+          the winner's normal turned to the eye: up part mean 0.39 (least -0.48, greatest 0.94) | part toward the eye mean 0.87
+   BRIGHT 318 px | winners {'B': 218, 'S': 100} | the still's mean (171,114,98) q 14.9 | the winner's unlit mean (203,117,108) q 20.1
+          stacks: S>L>T>O 74, B>L>T>O 72, B>T>O>G 51, B>X>T>O 47, S>X>T>O 11, B>T>G>L 10
+          px with teeth, gums or tongue in the stack: 318 | from the winner to it, least 4.55, median 11.56, greatest 38.87; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,230,202) q 1.5
+          the winner's normal turned to the eye: up part mean 0.36 (least -0.80, greatest 1.00) | part toward the eye mean 0.87
+   DARK   149 px | winners {'B': 149} | the still's mean (45,25,20) q 22.2 | the winner's unlit mean (110,64,60) q 19.7
+          stacks: B>T>G>L 102, B>T>O>G 31, B>X>T>G 13, B>X>G>L 3
+          px with teeth, gums or tongue in the stack: 149 | from the winner to it, least 4.35, median 6.47, greatest 40.29; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,230,202) q 1.5
+          the winner's normal turned to the eye: up part mean -0.81 (least -0.96, greatest -0.60) | part toward the eye mean 0.50
+   REST   449 px | winners {'S': 173, 'B': 276} | the still's mean (107,64,54) q 19.1 | the winner's unlit mean (195,116,107) q 18.9
+          stacks: B>T>G>L 141, S>L>T>G 103, B>X>T>O 48, B>X>T>G 42, S>X>T>G 24, S>X>T>O 23
+          px with teeth, gums or tongue in the stack: 449 | from the winner to it, least 4.57, median 9.48, greatest 42.11; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,230,202) q 1.5
+          the winner's normal turned to the eye: up part mean -0.59 (least -0.95, greatest 0.96) | part toward the eye mean 0.56
+   from the winner to the first tooth, gum or tongue behind it (0..9, + 10 or more, . none), close x 575..624 (across) y 465..484 (down):
+     y 465  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 466  99++++++++++++++++++++++++++++++++++++++++++++++++
+     y 467  899999++++++++++++++++++++++++++++++++++++++++++++
+     y 468  88889999999999++999999++9999999+++++++++++++++++++
+     y 469  7788888888888999999999+999999999999++9999999999999
+     y 470  7777778888888888888888+555888888899999988889999999
+     y 471  677777777777776666555++685556668888888888888888888
+     y 472  666666666666555544448+++88885566667777788888888888
+     y 473  666666665555444788888+++88888888556677777777888888
+     y 474  555555554444888888888+++88888888888766677777777777
+     y 475  444444447777888888888+++98888888888885566666777777
+     y 476  444447777777888888888++++9888888888888885566666666
+     y 477  888888888888888888889++++9988888888888888855555555
+     y 478  888888888888888888889++++9999999999999988888898889
+     y 479  888999999988888889+++++++9999999999999999999999999
+     y 480  99999999999+++++++++++++++++++99999999999999999999
+     y 481  999+++++++++++++++++++++++++++++++++++++++++++++++
+     y 482  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 483  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 484  ++++++++++++++++++++++++++++++++++++++++++++++++++
