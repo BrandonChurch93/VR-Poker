@@ -14,9 +14,10 @@
 // wrapped for this file alone and passes through: the wrap writes down the tick of every ask for his face.
 //   1. On every tick the ticks his body's draw (joined smooth) asks his face for and the ticks his sum
 //      (`headDrawnAt`, smooth) asks for are the same ticks. A night on which the wrap saw no ask on some tick, by
-//      his body or by his sum, fails by saying so; and on seed 3 a night with no tick on which his body makes the
-//      join's read fails by saying so (the read is told by its ask of `lookTickBefore`, wrapped here too: the
-//      tick before a step that lies after his action's first tick).
+//      his body or by his sum, fails by saying so; and nights with no tick on which his body makes the
+//      join's read fail by saying so (the read is told by its ask of `lookTickBefore`, wrapped here too: the
+//      tick before a step that lies after his action's first tick). Till B5978 (3)(a) that was held on seed 3
+//      alone, in its row; it is now the fourth row's, over the three nights together (the last paragraph).
 //   2. The shoulders' yaw of the face `drawAt` returns is the same joined in steps and joined smooth (to 1e-9
 //      rad) on every tick.
 // What the rows cannot read: `pace.before`, which `drawAt` does not return and which is not told out of the draw
@@ -39,6 +40,15 @@
 // UNKNOWN: that older hook counted the read on 224 ticks of seed 3 "on the join in steps"; this file's wrap
 // counts 92 on the smooth join and prints the count joined in steps beside it with no bar. The film tier. Any
 // night but the three. Counts of three nights, not a proof.
+//
+// THE NIGHTS MOVED AND THE JOIN'S READ WENT TO ANOTHER SEED (a trial by the lead's B5978 (3)(a), Dec 10, 2026; red
+// by name until the lead rules on its print). MEASURED on bc9d55e3: the night of seed 3 is 101,814 ticks and his
+// body makes the join's read on 0 of them; on 92 ticks of seed 2 (71,492 ticks); on 0 of seed 1987 (122,309). The
+// line of row 1 above that held seed 3 alone to "a join's read on some tick" failed on the moved night though the
+// fault's bars read 0. THE ROWS NOW: the three seed rows keep the fault's bars alone, no bar or title of them
+// changed; one row more asks that over the three nights together his body makes the join's read on at least one
+// tick, and fails by name when it is made on none (the rows then read no join and show nothing). The nights are
+// read once each and the fourth row reads their counts.
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -138,17 +148,36 @@ const read = async (seed: number): Promise<{ ticks: number; unseen: number; diff
   return { ticks, unseen, differ, joined, joinedDiffer, yaw };
 };
 
+/** Each night is read once; the fourth row reads the three counts. */
+const nights = new Map<number, ReturnType<typeof read>>();
+const readOnce = (seed: number): ReturnType<typeof read> => {
+  let got = nights.get(seed);
+  if (!got) { got = read(seed); nights.set(seed, got); }
+  return got;
+};
+const SEEDS = [3, 2, 1987] as const;
+
 describe("Vince's body reads the turn before a joined step as his sum reads it (B4834)", () => {
   beforeAll(async () => { await readTheList(); });
-  for (const seed of [3, 2, 1987]) {
+  for (const seed of SEEDS) {
     it(`seed ${seed}, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw`, async () => {
-      const got = await read(seed);
+      const got = await readOnce(seed);
       expect(got.ticks, "ticks drawn").toBeGreaterThan(50_000);
       expect(got.unseen, "ticks on which the wrap saw no ask of his face, by his body or by his sum: the row read nothing").toBe(0);
-      if (seed === 3) expect(got.joined, "ticks on which his body makes the join's read: 0, the row read no join and shows nothing").toBeGreaterThan(0);
       expect(got.joinedDiffer, "ticks of the join's read on which his body and his sum ask his face for different ticks").toBe(0);
       expect(got.differ, "ticks on which his body and his sum ask his face for different ticks").toBe(0);
       expect(got.yaw, "ticks on which the shoulders' yaw differs between the joins").toBe(0);
     }, 900_000);
   }
+  it(`seeds ${SEEDS.join(", ")} together: his body makes the join's read on at least one tick of the three nights (with none the rows above read no join and show nothing)`, async () => {
+    const joined: string[] = [];
+    let sum = 0;
+    for (const seed of SEEDS) {
+      const got = await readOnce(seed);
+      joined.push(`seed ${seed}: ${got.joined}`);
+      sum += got.joined;
+    }
+    console.log(`JOINREAD the three nights together: the join's read is made by his body on ${sum} ticks (${joined.join("; ")})`);
+    expect(sum, `ticks on which his body makes the join's read over the three nights (${joined.join("; ")}): 0, the rows read no join and show nothing`).toBeGreaterThan(0);
+  }, 2_700_000);
 });
