@@ -952,3 +952,7 @@ State at 12:29 PM MT, Dec 9:
   brow_move_arithmetic_one_corner_from_the_seat.py (a copy; the sent reader is not changed) counts in memory rule N (as M, but only the
   one corner that weighs most at a red place is made smaller, not all three) and bar 1's three counts the forecast held UNKNOWN.
   Job 1081. The reader is committed before it runs; its numbers are not read yet.
+- 6:18 AM MT, Dec 10: job 1081 read (90 s): rule N (one corner) on the standing rough by sums: cells his before the rough over 3 mm 802
+  and 455 against bar 790 and 448: RED by 12 and 7 (my subtraction; M: 94 and 7); the seat's line 0 px at 26.3 and 13.3; bar 1's
+  three other counts met for M and N (area 0: 0; places split: 0; against normals not more). Written into the brows file's last
+  part. Nothing built; no bar moved; the ONE build unspent.

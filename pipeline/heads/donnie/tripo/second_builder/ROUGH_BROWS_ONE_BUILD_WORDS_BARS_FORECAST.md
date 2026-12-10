@@ -69,3 +69,34 @@ By sums no rule counted meets all seven bars. Rule M is red on bar 3 alone among
 
 ## What I ask
 Nothing. By the count the one build of rule M would be red on bar 3 by 94 and 7. I build nothing without the lead's word.
+
+## Counted after, 6:18 AM MT, Dec 10: rule N, one corner in place of three (job 1081; NO build; no bar moved)
+Of my own choosing while no word stood on the above. A new reader, `brow_move_arithmetic_one_corner_from_the_seat.py` (a copy;
+the sent reader is not changed; committed at e7e9b8dd9 before it ran; its record says 0 files differing), on the standing rough
+0ede6f9a with the same file of Brandon's and the same two seat records. It prints the sent reader's own numbers for standing, H
+and M (1,277, 696; 790, 448; 884, 455), so it reads as a copy. Proof: `brow_move_arithmetic_one_corner_from_the_seat_standing_rough.json`.
+
+Rule N in words: rule H, and then, while a seat px of a brow shows the rough nearer than his file by over 3 mm at 26.3 or at 13.3:
+for each place of a moved triangle that makes our front in such a px, the ONE corner that weighs most at that place has its move
+multiplied by 0.97 (M multiplies all three). Places and turned triangles held as in H. It ended in 20 rounds with no such px left;
+9 points stand lower than in H (M: 13). N9 is N with nine tenths (6 rounds).
+
+All MEASURED as counts in memory; a count is not a file.
+| bar | M | N | N9 | N reads |
+|---|---|---|---|---|
+| 1 turned over, seven states | 0 each | 0 each | 0 each | met |
+| 1 of area under 1e-9 mm2 among the 137 triangles with a moved corner, before, after | 0, 0 | 0, 0 | 0, 0 | met |
+| 1 places whose points take unlike moves | 0 | 0 | 0 | met |
+| 1 against their points' normals, before > after, seven states | 2>2 2>2 0>0 2>2 2>2 4>4 3>3 | the same | the same | met (not more) |
+| 2 rough before his over 3 mm | 0, 0 | 0, 0 | 0, 0 | met |
+| 3 his before the rough over 3 mm (bar 790, 448) | 884, 455 | 802, 455 | 802, 457 | RED by 12 and 7 |
+| 4 outside the boxes; greatest move (bar 3.00 mm) | 0; 2.986 | 0; 2.986 | 0; 2.986 | met |
+| 6 seat 26.3, his nearer over 3 mm (bar under 986, 603) | 669, 462 | 604, 462 | 605, 463 | met |
+| 6 seat, the rough nearer over 3 mm, 26.3; 13.3 | 0, 0; 0, 0 | 0, 0; 0, 0 | 0, 0; 0, 0 | met |
+| seat 26.3, the rough nearer over 1 mm (no bar; standing 161, 151) | 436, 301 | 448, 285 | 448, 281 | said |
+"Red by 12 and 7" is by my own subtraction. Bars 5, 7 and bar 6's px over 8 stay UNKNOWN (they need a file and a still).
+
+What this says and does not: bar 3's 790 and 448 are rule H's own count, and H is red on bar 6 (8 px at 26.3; 4 and 25 px at 13.3).
+Every rule counted that clears the seat's line does it by making some of H's moves smaller, and each such rule counted loses
+cells on bar 3: M 94 and 7, N 12 and 7. Whether any rule can hold both is UNKNOWN; none counted does. By B5792 (1) nothing is
+built on a rule whose count is red, and I move no bar. I build nothing without the lead's word.
