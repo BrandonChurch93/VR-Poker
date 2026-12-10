@@ -1,0 +1,13 @@
+seat_counts.note2.print.txt -- note (ii) of seat_counts.print.txt (scratch 7575f46f) read further. Written 9:22:04 AM MT, Dec 10, 2026, by
+/root/vince_head_second. A read of two held stills by a few lines, no draw, no make, no bar; no look is claimed.
+Note (ii) said: at rest rough's eyes read 12 and 8 px of WHITE where film's read 41 and 43, by one level of mine (q under 7.0), cause
+UNKNOWN. READ NOW, the same 12 px of each eye's white in both stills (q = 100 (R - G) / (R + G + B)):
+vince_film_seat_rest.png his right eye, x 607..612 y 317..318 mean RGB [193.8 162.7 156.2] q least 4.7 middle 6.3 greatest 7.0 px with q under 7.0: 10 of 12
+vince_film_seat_rest.png his left eye, x 668..673 y 317..318 mean RGB [182.2 150.2 142.9] q least 6.0 middle 6.5 greatest 16.9 px with q under 7.0: 9 of 12
+vince_rough_seat_rest.png his right eye, x 607..612 y 317..318 mean RGB [200.9 163.5 159.6] q least 5.7 middle 7.4 greatest 8.1 px with q under 7.0: 4 of 12
+vince_rough_seat_rest.png his left eye, x 668..673 y 317..318 mean RGB [179.4 142.8 139.8] q least 7.1 middle 7.6 greatest 30.0 px with q under 7.0: 0 of 12
+SO: the white is there on rough as on film; its redness reads 7.4 and 7.6 on rough against 6.3 and 6.5 on film, about 1.1 apart, and
+my level of 7.0 lies between the two. The px counts of note (ii) (12 and 8 against 41 and 43) are my level's doing and are NOT a count
+of white that is missing. What is MEASURED is the 1.1 of redness (R less G: 37.4 and 36.6 on rough against 31.1 and 32.0 on film).
+For the same cause the rough numbers under lines 19 and 20 in that print (openings 10 and 11 px wide, shares 0.769 and 0.857) are
+not to be read as the eye's; the film numbers there stand as counted. Why rough's white reads 1.1 redder is UNKNOWN; no row reads it.
