@@ -673,3 +673,67 @@ the frame's first drawing; no mend); the share with the camera held (13 and 16 b
 by the row's count); why the first print's field is not drawn on a frame drawn again; the 1 at tick 1456
 between the row and the scratch read; how often a snap falls in an order's flight; no player's night; no
 headset number.
+
+## 15. The shop's draws frame by frame through one snap, and why the print's field is drawn once (written 7:21 AM MT)
+
+Words and reads. No build, no mend, no bar moved. Scratch 46008707, rough, 320 by 180, the workspace's headless
+browser, NOT a headset. Section 12's night, the camera on the table (no made-up pose; a made-up order of buys).
+Log: heavy36a.log (scratch tool heavy36.mjs, exit 0 in 69 s): every frame drawn once from tick 1440 to 1560,
+then ticks 1600, 1660, 1694 to 1700, 1760, 1800; a hook on each of the shop's shapes in the eye's pass and in
+the lamp's shadow pass; the lens's own draw left out of the hooks.
+
+**How the hooks are read.** The things' shadow shape fires its hook in the eye's pass and by its file draws
+nothing there, so the shop's draws are the hooks less 1 on every frame the shadow shape is up. That is held
+twice by MEASURE: at tick 1458 the hooks are 14 and the page's measure 13 (section 13); at tick 1456 the hooks
+are 11 and the row's count 10 (section 14). A shape first made inside a still has no hook on that still: the
+hooks of ticks 1442 and 1444 are a frame late (the page's count rises at 1444, the darts' hooks come at 1446).
+
+| ticks | frames | the page's count | the lens's part | the shop's hooks | the shop's draws (hooks less 1) | what changed |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1440 | 1 | 84 | none | 2 | 2 (no shadow shape up) | the house's card, the flare's pieces |
+| 1446 to 1456 | 6 | 90 to 91 | none | 11 | 10 | three darts on their path, 3 in each pass; the still shape and the shadow shape |
+| 1458 | 1 | 97 | 3, room 4 | 14 | 13 | the snap's first frame: the print's field 1, the paper 1 in each pass |
+| 1460 to 1470 | 6 | 96 | 3, 4, 3, 4, 4, 4 | 13 | 12 | the field not drawn while the lens's parts are laid |
+| 1472 to 1500 | 15 | 97 | none | 14 | 13 | the picture whole: the field drawn again |
+| 1502 to 1514 | 7 | 96 | none | 13 | 12 | the flare's pieces not drawn |
+| 1516 to 1522 | 4 | 94 to 93 | none | 11 | 10 | the paper gone (the table has the print) |
+| 1524 to 1560, 1600 to 1800 | 19 and 8 read | 86 to 90 | none | 5 | 4 | the darts at rest, in the one still shape |
+
+**Together, the lens's part with the page's count** (a sum of two reads of the same frame): tick 1458 100; ticks
+1460 to 1470: 99, 100, 99, 100, 100, 100. None over 100 on this night; 7 frames a snap, so bar 4 NOT MET here
+too (5).
+
+**The shop's share on this night** (10, config, not moved): over on ticks 1458 to 1514, 29 frames one after
+another, at 13 or 12; at the share from 1446 to 1456 and from 1516 to 1522; 4 after. The red row of section 14
+holds the first of the 29.
+
+**Why the print's field is drawn once on the snap's frame and not on that frame drawn again** (STATED from
+src/shop/printpicture3d.ts, the header and the lines that lay the field; it fits the three drawings MEASURED in
+section 14): on the frame the snap's row is first met, before the lens's first part, the field is drawn once
+and writes no colour and no depth, so that its program is made on the snap's frame (bar P8). The first part is
+made at the end of that eye's draw; drawn again, the frame finds the first part begun and the field is not
+shown. Through the frames of the parts it is not shown; from the frame after the last part it is shown with
+the picture and stays for as long as the print is kept. So the earlier UNKNOWN of section 14 is read: the
+field's one draw on the snap's frame is the program's making, by design.
+
+**What follows for the two counts** (STATED): a count taken on a frame drawn again (the row's, and the standing
+tests/shop.flaredraws.browser.test.ts's way) reads the snap's first frame 1 draw under its first drawing. The
+standing file's own take holds no snap (STATED from its header: the flare struck, no camera), so its numbers
+are not touched by this. The row of section 14 reads 12 where the first drawing is 13.
+
+**How long each of the snap's draws stays** (MEASURED above, against config: shop.printOutTicks 60):
+
+- the paper in the slot: 2 draws (one in each pass) from the snap's first frame to the tick the table makes
+  the print, 1458 to 1514, 29 frames;
+- the print's field: 1 draw on the snap's first frame; none on the parts' frames (6 here); then 1 draw on
+  every frame for as long as the print is kept and pictured;
+- so each kept, pictured print is 1 draw of the shop's for good. By SUM, six kept prints with their pictures
+  are 6 draws; with the house's card, the still shape and the shadow shape that is 9 at rest, 10 with a flare
+  burning, and a seventh snap's paper makes 12 with no order in flight. Section 1's 13 for the shop's scene on
+  snap 8 of the heavy night is of that kind: MEASURED there by the page's measure, not laid out by shape here:
+  UNKNOWN by name.
+
+NOT MET or UNKNOWN from this section, by name: the shop's share over on 29 frames of this night (no mend); the
+share on the heavy night's snap 8 (13 by section 1's read, not laid out by shape); bar 4 at 7 frames on this
+night; why the flare's pieces are not drawn from tick 1502; the 1 at tick 1456 between the row and the scratch
+read; how often a snap falls in an order's flight; no player's night; no headset number.
