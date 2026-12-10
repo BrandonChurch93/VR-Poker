@@ -1,0 +1,72 @@
+THE FAR SLEEVE'S JUMP ON THE HOLD'S STRIP (B4864 (3)): one print, by bones and weights. No file of the game is changed.
+Tree: a local merge of the join's top b8802e5d with the hold's trial 8276f630 (never pushed). Night 1987, Vince's film man, his laugh from tick 19696; ticks +4 (the sheet's tile 1) to +20 (tile 5). THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+Read without a camera: every vert and bone where it stands in the room on each tick; then laid through a camera in a script.
+THE CAMERA IS A FIT, not the sheet's own (its log is gone): the seat's eye of the older strips, fov 46, aim -0.839, 0.916, -0.096, found by laying his hands' 2528 verts on the skin-coloured px of sheet m384's cell 3L, tile 1: 93.6 % of them fall on such px (the next fov either side 88 and 92 %). Places below are tile px by that fit; I take them as within a few px, UNKNOWN how few.
+
+1. BONES, tile px at +4, and each later tile's move from +4 (dy px, +y down; mm in the room):
+ chest        at (200.7, 301.8), 1.293 m from the eye | +8: +1.09 px, 2.29 mm | +12: +2.17 px, 4.55 mm | +16: +1.52 px, 3.19 mm | +20: +1.05 px, 2.19 mm |
+ shoulder_L   at (212.7, 233.9), 1.296 m from the eye | +8: +1.11 px, 2.29 mm | +12: +2.21 px, 4.55 mm | +16: +1.55 px, 3.19 mm | +20: +1.07 px, 2.19 mm |
+ upper_arm_L  at (276.3, 225.0), 1.419 m from the eye | +8: +1.02 px, 2.29 mm | +12: +2.03 px, 4.55 mm | +16: +1.42 px, 3.19 mm | +20: +0.98 px, 2.19 mm |
+ forearm_L    at (350.6, 312.1), 1.457 m from the eye | +8: +0.81 px, 1.90 mm | +12: +1.62 px, 3.78 mm | +16: +1.16 px, 2.70 mm | +20: +0.84 px, 1.93 mm |
+ hand_L       at (358.1, 318.6), 1.215 m from the eye | +8: +0.15 px, 0.29 mm | +12: +0.28 px, 0.55 mm | +16: +0.40 px, 0.79 mm | +20: +0.51 px, 0.99 mm |
+ shoulder_R   at (181.2, 238.4), 1.247 m from the eye | +8: +1.16 px, 2.29 mm | +12: +2.30 px, 4.55 mm | +16: +1.61 px, 3.19 mm | +20: +1.11 px, 2.19 mm |
+ upper_arm_R  at (97.4, 250.1), 1.147 m from the eye | +8: +1.28 px, 2.29 mm | +12: +2.54 px, 4.55 mm | +16: +1.78 px, 3.19 mm | +20: +1.23 px, 2.19 mm |
+ forearm_R    at (56.8, 393.4), 1.071 m from the eye | +8: +1.26 px, 1.98 mm | +12: +2.50 px, 3.94 mm | +16: +1.77 px, 2.80 mm | +20: +1.24 px, 1.99 mm |
+ hand_R       at (208.5, 384.1), 1.028 m from the eye | +8: +0.17 px, 0.29 mm | +12: +0.32 px, 0.55 mm | +16: +0.46 px, 0.79 mm | +20: +0.59 px, 0.99 mm |
+ The far forearm (forearm_L's joint, the elbow, to hand_L's, the wrist) is 242 mm long in the room and 9.9 px long in the tile: it points at the eye. The near one is 242 mm and 152.1 px.
+
+2. THE JACKET'S VERTS OF EACH FOREARM by their place along the bone (0 at the elbow, 1 at the wrist), +4 to +12 (tile 1 to tile 3, the chest's lowest):
+ FAR sleeve (forearm_L; 593 verts with the bone at 0.3 or more):
+   -0.2 to +0.0: verts   44; the bone's weight 0.39 to 0.70; dy mean +1.63 px (+1.41 to +1.82); tile x 323 to 379, y 291 to 338; from the eye 1.46 to 1.51 m
+   +0.0 to +0.2: verts  112; the bone's weight 0.39 to 0.88; dy mean +1.53 px (+1.24 to +1.79); tile x 322 to 383, y 288 to 340; from the eye 1.41 to 1.46 m
+   +0.2 to +0.4: verts   87; the bone's weight 0.88 to 1.00; dy mean +1.29 px (+1.02 to +1.54); tile x 324 to 383, y 285 to 344; from the eye 1.37 to 1.41 m
+   +0.4 to +0.6: verts  108; the bone's weight 1.00 to 1.00; dy mean +1.05 px (+0.76 to +1.30); tile x 325 to 383, y 286 to 344; from the eye 1.32 to 1.36 m
+   +0.6 to +0.8: verts  108; the bone's weight 1.00 to 1.00; dy mean +0.77 px (+0.47 to +1.03); tile x 326 to 385, y 287 to 345; from the eye 1.27 to 1.32 m
+   +0.8 to +1.0: verts  134; the bone's weight 1.00 to 1.00; dy mean +0.47 px (+0.24 to +0.73); tile x 328 to 386, y 290 to 346; from the eye 1.23 to 1.27 m
+ NEAR sleeve (forearm_R; 593 verts with the bone at 0.3 or more):
+   -0.2 to +0.0: verts   44; the bone's weight 0.39 to 0.70; dy mean +2.52 px (+2.30 to +2.66); tile x 24 to 68, y 377 to 428; from the eye 1.00 to 1.14 m
+   +0.0 to +0.2: verts  113; the bone's weight 0.39 to 0.88; dy mean +2.32 px (+1.99 to +2.60); tile x 45 to 94, y 364 to 431; from the eye 1.00 to 1.14 m
+   +0.2 to +0.4: verts   86; the bone's weight 0.88 to 1.00; dy mean +1.88 px (+1.58 to +2.19); tile x 82 to 118, y 351 to 433; from the eye 0.99 to 1.12 m
+   +0.4 to +0.6: verts  108; the bone's weight 1.00 to 1.00; dy mean +1.46 px (+1.12 to +1.75); tile x 110 to 148, y 351 to 430; from the eye 0.98 to 1.11 m
+   +0.6 to +0.8: verts  108; the bone's weight 1.00 to 1.00; dy mean +1.01 px (+0.65 to +1.33); tile x 143 to 177, y 352 to 424; from the eye 0.98 to 1.10 m
+   +0.8 to +1.0: verts  134; the bone's weight 1.00 to 1.00; dy mean +0.58 px (+0.31 to +0.89); tile x 176 to 199, y 352 to 421; from the eye 0.98 to 1.09 m
+
+3. THE READER'S LINE (x2 on m384: a jump of 1.1 to 1.6 px across the far sleeve at y 264 to 280, x 296 to 360). The jacket's verts by their bones in three bands of the tile, x 296 to 360 (hidden ones too: nothing here knows what covers what):
+ above the line, y 232 to 263: 102 verts
+   upper_arm_L                  verts   40; dy mean +1.73 px (+1.59 to +1.96); from the eye 1.36 to 1.50 m
+   upper_arm_L + chest          verts   38; dy mean +1.83 px (+1.69 to +1.99); from the eye 1.35 to 1.49 m
+   chest                        verts   21; dy mean +2.17 px (+2.09 to +2.23); from the eye 1.29 to 1.37 m
+   upper_arm_L + forearm_L      verts    3; dy mean +1.65 px (+1.61 to +1.68); from the eye 1.44 to 1.47 m
+ the line, y 264 to 280: 73 verts
+   upper_arm_L + forearm_L      verts   28; dy mean +1.65 px (+1.55 to +1.87); from the eye 1.38 to 1.51 m
+   upper_arm_L                  verts   27; dy mean +1.78 px (+1.59 to +1.99); from the eye 1.36 to 1.50 m
+   chest + spine_2              verts    9; dy mean +2.07 px (+1.99 to +2.15); from the eye 1.29 to 1.30 m
+   chest                        verts    8; dy mean +2.18 px (+2.12 to +2.19); from the eye 1.29 to 1.34 m
+   upper_arm_L + chest          verts    1; dy mean +1.77 px (+1.77 to +1.77); from the eye 1.35 to 1.35 m
+ below the line, y 281 to 344: 451 verts
+   forearm_L                    verts  207; dy mean +0.89 px (+0.41 to +1.36); from the eye 1.23 to 1.38 m
+   upper_arm_L + forearm_L      verts  129; dy mean +1.75 px (+1.52 to +1.92); from the eye 1.37 to 1.52 m
+   forearm_L + upper_arm_L      verts   97; dy mean +1.53 px (+1.23 to +1.75); from the eye 1.38 to 1.48 m
+   upper_arm_L                  verts   18; dy mean +1.84 px (+1.68 to +1.97); from the eye 1.37 to 1.49 m
+
+4. THE CREEP (x2: hands 3L +0.7 px by tile 5), in the room, mm from where each stood at +4 (x, y, z; +y is up):
+ chest      +0: +0.00, +0.31, +0.00 | +8: +0.00, -2.29, +0.00 | +12: +0.00, -4.55, +0.00 | +16: +0.00, -3.19, +0.00 | +20: +0.00, -2.19, +0.00 | +24: +0.00, -1.57, +0.00 | +28: +0.00, -1.31, +0.00 | +32: +0.00, -1.41, +0.00
+ forearm_L  +0: -0.04, +0.31, -0.02 | +8: +0.67, -1.78, -0.02 | +12: +1.34, -3.54, -0.03 | +16: +0.80, -2.58, -0.03 | +20: +0.39, -1.89, -0.02 | +24: +0.12, -1.46, -0.01 | +28: -0.01, -1.31, -0.01 | +32: -0.01, -1.41, -0.01
+ hand_L     +0: -0.01, +0.31, -0.04 | +8: -0.00, -0.29, -0.00 | +12: -0.00, -0.55, -0.01 | +16: -0.00, -0.79, -0.01 | +20: -0.00, -0.99, -0.01 | +24: -0.00, -1.17, -0.01 | +28: -0.00, -1.31, -0.01 | +32: -0.00, -1.41, -0.01
+ forearm_R  +0: +0.05, +0.31, -0.00 | +8: +0.43, -1.90, +0.34 | +12: +0.88, -3.78, +0.67 | +16: +0.52, -2.72, +0.41 | +20: +0.27, -1.96, +0.20 | +24: +0.10, -1.49, +0.07 | +28: +0.01, -1.31, -0.00 | +32: +0.01, -1.41, -0.00
+ hand_R     +0: +0.03, +0.31, -0.03 | +8: +0.00, -0.29, -0.00 | +12: +0.00, -0.55, -0.00 | +16: +0.01, -0.79, -0.01 | +20: +0.01, -0.99, -0.01 | +24: +0.01, -1.17, -0.01 | +28: +0.01, -1.31, -0.01 | +32: +0.01, -1.41, -0.01
+
+5. WHAT THE NUMBERS SAY (MEASURED where a number stands; the rest STATED):
+ - No step in the weights: along both forearms the bone's weight runs 0.39 to 1.00 over the first 0.4 of the bone and is 1.00 from
+   there to the cuff, the far sleeve as the near one. On the NEAR sleeve the fall from elbow to cuff (2.5 to 0.6 px) lies along
+   152 px of the tile; x2 read 2.2, 1.7, 1.4, 1.0, 0.6 px there in 30 px boxes and no jump.
+ - The FAR forearm points at the eye: 242 mm of it lie on 9.9 px. Its cuff end is the nearest to the eye (1.23 to 1.27 m) and
+   moves +0.24 to +0.73 px with the held wrist; the verts that lie above it in the tile are the upper arm's (upper_arm_L, and
+   upper_arm_L with chest or forearm_L), 1.36 to 1.51 m from the eye, and move +1.55 to +1.99 px with the chest. Between the two:
+   1.2 px by the means (1.73 less 0.47), where x2 read 1.1 to 1.6. The sleeve's own fall between them is behind the cuff end.
+ - So the jump is the held wrist under a chest that goes down 4.55 mm, seen along the forearm; no vert rides a bone that is not its
+   own. UNKNOWN: which px of the tile each vert is seen on (nothing here knows what covers what); the fit's own error.
+ - The creep is the clip's own: chest and both hands stand at -1.31 and -1.41 mm together on +28 and +32, and the hands went there
+   evenly (-0.29, -0.55, -0.79, -0.99, -1.17 mm) while the chest went to -4.55 mm and came back. The act's share of the wrists'
+   travel on these ticks is the rest: 0.00 to 0.01 mm sideways.
+Written Wed Dec  9 22:19:08 MST 2026 (Mountain Time).
