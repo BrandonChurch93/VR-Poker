@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""The make "rough fold normal" (bars: rough_fold_normal_2.bars.txt, which replaces rough_fold_normal.bars.txt; the lead's B5620 (3), B5646).
-   python3 -B rough_fold_normal.py <placed pair folder> <spec json: shapes> <first make's rough file> <first form's rough file>               the sums, writes nothing
-   python3 -B rough_fold_normal.py <placed pair folder> <spec json: shapes> <first make's rough file> <first form's rough file> <out folder>  the ONE make, then W2 and W3 on it
+"""The make "rough fold normal" (bars: rough_fold_normal_3.bars.txt, which replaces rough_fold_normal_2.bars.txt; the lead's B5620 (3), B5646, B5647).
+   python3 -B rough_fold_normal.py <placed pair folder> <spec json: shapes> <first make's rough> <first file's make's rough> <second file's make's rough>               the sums, writes nothing
+   python3 -B rough_fold_normal.py <placed pair folder> <spec json: shapes> <first make's rough> <first file's make's rough> <second file's make's rough> <out folder>  the ONE make, then W2 and W3 on it
 The change, in the rough head file alone: (1) the first make's swap: triangles 4022 [1689, 1776, 1767] and 4023 [1689, 1767, 1870]
 become [1776, 1767, 1870] and [1776, 1870, 1689]; (2) row 1776 of NORMAL becomes 1689's and 1767's stored normals, each of length 1,
 mixed at 1776's share along the side 1689 - 1767 at rest and made of length 1, written as three 4-byte floats; (3) row 1776 of TANGENT
-becomes the tangent fit_head.py's own rule (its lines 2339 to 2352) gives there over the made rough's triangles with the normal of (2):
-over the point's triangles the way the picture's first axis runs, weighted by area, the normal's share taken out, length 1; its fourth
-number stays +1. Nothing else; film is copied as it is. The band, the sides, the angles and row B's count are read as
-rough_fold_swap.py reads them (the first builder's fold_pair.py's way: at_still.parts, lip_teeth_row.load). W1 here is the sum; the
-row itself is read by the test on the make."""
+becomes WAY (a): its own first three numbers with the share of the normal of (2) taken out, made of length 1, written as three 4-byte
+floats; its fourth number stays +1. WAY (b), fit_head.py's own rule (its lines 2339 to 2352) summed over the made rough's triangles at
+1776, is summed and printed beside it and NOT written (the lead's B5647). Nothing else; film is copied as it is. The band, the sides,
+the angles and row B's count are read as rough_fold_swap.py reads them (the first builder's fold_pair.py's way: at_still.parts,
+lip_teeth_row.load). W1 here is the sum; the row itself is read by the test on the make."""
 import hashlib, json, os, shutil, struct, sys, numpy as np
 sys.dont_write_bytecode = True; HERE = '/home/user/workspace/VR-Poker/pipeline/heads/vince/tripo'; sys.path.insert(0, HERE)
 import at_still as A, lip_teeth_row as LT
@@ -44,7 +44,7 @@ def rowB(P, T, tri, inb, grp, N):
     b = np.nonzero(inb)[0]; off = np.degrees(np.arccos(np.clip((unit(N[b]) * unit(own[grp[b]])).sum(1), -1, 1)))
     return int((off > 20).sum()), float(off.max()), float(np.median(off)), len(b)
 def area(X, t): return float(np.linalg.norm(np.cross(X[t[1]] - X[t[0]], X[t[2]] - X[t[0]])) / 2 * 1e6)
-pair, specf, first, form1 = sys.argv[1:5]; out = sys.argv[5] if len(sys.argv) > 5 else None; W = json.load(open(specf))["shapes"]; K, EA, EB = 1776, 1689, 1767
+pair, specf, first, form1, form2 = sys.argv[1:6]; out = sys.argv[6] if len(sys.argv) > 6 else None; W = json.load(open(specf))["shapes"]; K, EA, EB = 1776, 1689, 1767
 def deg(a, b): return float(np.degrees(np.arccos(np.clip(float((unit(np.asarray(a, float)) * unit(np.asarray(b, float))).sum()), -1, 1))))
 def where(src, key):
     raw = open(src, "rb").read(); jl = struct.unpack_from("<I", raw, 12)[0]; G = json.loads(raw[20:20 + jl]); b0 = 20 + jl + 8
@@ -62,11 +62,11 @@ def rule(tr, k, nk):
     ta = tr[(tr == k).any(1)]; Pd = P.astype(float); e1 = Pd[ta[:, 1]] - Pd[ta[:, 0]]; e2 = Pd[ta[:, 2]] - Pd[ta[:, 0]]; d1 = UV[ta[:, 1]] - UV[ta[:, 0]]; d2 = UV[ta[:, 2]] - UV[ta[:, 0]]
     dt = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]; tu = ((e1 * d2[:, 1:] - e2 * d1[:, 1:]) * np.sign(dt)[:, None]).sum(0); nk = unit(np.asarray(nk, float)); return unit(tu - nk * float(np.dot(tu, nk))), len(ta)
 chk = {k: deg(rule(tri, k, N[k])[0], np.frombuffer(raw0, "<f4", 3, atT + 16 * k)) for k in (EA, EB, K, 1870)}
-t_rule, nfan = rule(tri2, K, n32.astype(float)); t_gs = unit(tan[:3].astype(float) - n32.astype(float) * float(np.dot(tan[:3], n32))); t32 = np.array(t_rule, "<f4")
+t_rule, nfan = rule(tri2, K, n32.astype(float)); t_gs = unit(tan[:3].astype(float) - n32.astype(float) * float(np.dot(tan[:3], n32))); t32 = np.array(t_gs, "<f4"); tb32 = np.array(t_rule, "<f4")
 print("THE TANGENT: is the rule read rightly? on the placed rough the rule's tangent stands off the stored one at 1689, 1767, 1776, 1870 by %s degrees" % ", ".join("%.4f" % chk[k] for k in (EA, EB, K, 1870)))
-print("   the rule over the made rough's %d triangles at 1776 with the new normal: (%.6f, %.6f, %.6f); as 4-byte floats (%.8f, %.8f, %.8f, 1), bytes %s; %.2f degrees from the stored one (%.4f, %.4f, %.4f, %.0f)" % (nfan, *t_rule, *t32, t32.tobytes().hex() + np.array([1], "<f4").tobytes().hex(), deg(t32, tan[:3]), *tan))
-print("   the other vector, printed beside it with no bar (the stored tangent with the new normal's share taken out, length 1): (%.6f, %.6f, %.6f); %.2f degrees from the stored one; %.2f from the rule's. The two differ: THE RULE'S is written (B5646 (1))." % (*t_gs, deg(t_gs, tan[:3]), deg(t_gs, t_rule)))
-print("W3 by the sum, the tangent: its length %.8f (bar: 1 within 0.000001); its dot with the new normal as 4-byte floats %.8f (bar: under 0.001 in size); from the one it replaces %.2f degrees (bar: 9.9 within 0.1); its fourth number +1 kept" % (float(np.linalg.norm(t32.astype(float))), float(np.dot(t32.astype(float), n32.astype(float))), deg(t32, tan[:3])))
+print("   WAY (a), WRITTEN (B5647): the stored tangent (%.4f, %.4f, %.4f, %.0f) with the new normal's share taken out, length 1: (%.6f, %.6f, %.6f); as 4-byte floats (%.8f, %.8f, %.8f, 1), bytes %s; %.2f degrees from the stored one" % (*tan, *t_gs, *t32, t32.tobytes().hex() + np.array([1], "<f4").tobytes().hex(), deg(t32, tan[:3])))
+print("   WAY (b), printed beside it with no bar, NOT written: the rule over the made rough's %d triangles at 1776 with the new normal: (%.6f, %.6f, %.6f); as 4-byte floats (%.8f, %.8f, %.8f, 1); %.2f degrees from the stored one; %.2f from way (a)" % (nfan, *t_rule, *tb32, deg(tb32, tan[:3]), deg(t_gs, t_rule)))
+print("W3 by the sum, the tangent: its length %.8f (bar: 1 within 0.000001); its dot with the new normal as 4-byte floats %.8f (bar: under 0.001 in size); from the one it replaces %.2f degrees (bar: 6.5 within 0.1); its fourth number +1 kept" % (float(np.linalg.norm(t32.astype(float))), float(np.dot(t32.astype(float), n32.astype(float))), deg(t32, tan[:3])))
 print("W3 by the sum: its length %.8f (bar: 1 within 0.000001); off the normal named %.5f degrees (bar: within 0.01); from 1776's stored normal (%.4f, %.4f, %.4f), bytes %s: %.2f degrees (bar: 45.8 within 0.1); its dot with 1776's tangent (%.3f, %.3f, %.3f, %.0f): %.4f (the stored normal's: %.4f), no bar" % (float(np.linalg.norm(n32.astype(float))), deg(n32, n64), *N[K], np.array(N[K], "<f4").tobytes().hex(), deg(n32, N[K]), *tan, float(np.dot(n32.astype(float), tan[:3])), float(np.dot(N[K], tan[:3]))))
 N2 = N.copy(); N2[K] = n32.astype(float)
 def laugh(tr, tag):
@@ -92,7 +92,7 @@ def against(tag, other, allowed):
     old = open(other, "rb").read(); new = open(dst, "rb").read(); diff = [i for i in range(len(old)) if old[i] != new[i]] if len(old) == len(new) else None
     outside = None if diff is None else [i for i in diff if not any(a <= i < a + n for a, n in allowed)]
     print("W2, against %s (sha256 %s): %d -> %d bytes; bytes that differ %s (at %s); outside the bytes the bar names (%s): %s" % (tag, sha(other), len(old), len(new), None if diff is None else len(diff), diff, ", ".join("%d to %d" % (a, a + n - 1) for a, n in allowed), None if outside is None else len(outside)))
-against("the placed rough", src, [(atI + 6 * TA, 12), (atN + 12 * K, 12), (atT + 16 * K, 16)]); against("the first make's rough", first, [(atN + 12 * K, 12), (atT + 16 * K, 16)]); against("the first form's rough", form1, [(atT + 16 * K, 16)]); print("   sha256 of the made rough %s" % sha(dst))
+against("the placed rough", src, [(atI + 6 * TA, 12), (atN + 12 * K, 12), (atT + 16 * K, 16)]); against("the first make's rough", first, [(atN + 12 * K, 12), (atT + 16 * K, 16)]); against("the first file's make's rough", form1, [(atT + 16 * K, 16)]); against("the second file's make's rough (way (b))", form2, [(atT + 16 * K, 16)]); print("   sha256 of the made rough %s" % sha(dst))
 print("W2: film %d bytes, sha256 before %s, in the out folder %s: %s" % (os.path.getsize("%s/vince-head.film.glb" % out), sha("%s/vince-head.film.glb" % pair), sha("%s/vince-head.film.glb" % out), "the same" if sha("%s/vince-head.film.glb" % pair) == sha("%s/vince-head.film.glb" % out) else "NOT the same"))
 g2 = LT.load(dst); M = normals(dst); ch = np.nonzero((M != N).any(1))[0]
 print("the made file read back: triangles 4022 %s and 4023 %s; places that differ %d; shapes whose rows differ %d; triangles that differ %d; rows of NORMAL that differ %s; row 1776 (%.8f, %.8f, %.8f)" % (g2["tri"][TA].tolist(), g2["tri"][TB].tolist(), int((g2["P"] != P).any(1).sum()), sum(1 for k in T if (g2["T"][k] != T[k]).any()), int((g2["tri"] != tri).any(1).sum()), ch.tolist(), *M[K]))
