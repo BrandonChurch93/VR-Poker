@@ -308,3 +308,59 @@ after every draw of the scene, the eye's and the lens's apart, on the frames fro
   every shape's material, seen or not. Whether the live page's compile ahead (src/capture/api.ts, line 332)
   makes any of these four before the snap is UNKNOWN: this read was on the capture page.
 - Nothing is built on this. No ms is said from this machine.
+
+## 8. Snap 8 on the two held aims: what the sums reach, and how a frame's sum is made (5:52 to 5:58 AM MT)
+
+Words and sums only. No lay was run for any sum here, and a sum that fits is not a lay that fits: a lay keeps
+whole shapes, and keeps the last share together.
+
+### How the count on a frame is made
+
+- MEASURED on every frame read: the page's count of a frame is 1 more than the scene's own draws by the page's
+  measure (held, tick 2202: 99 and 98; tick 2204: 98 and 97; tick 2208: 96 and 95; on the table, tick 2202: 97
+  and 96). The lens's part is in neither.
+- STATED from src/shop/printpicture3d.ts, lines 9 to 10, 470 to 471 and 611 to 614: the room is the bar less
+  the larger of the scene's count when the eye's draw ends on this frame and what the frame before drew in
+  all, the lens's part not counted. The rows fit: tick 2202 room 2 with the page's count at 99; tick 2204
+  room 1 with the frame before at 99; tick 2208 room 2 with the frame before at 98.
+- So on a frame whose count rose from the frame before, a part that fills its room brings the page's count
+  plus the part to 101: tick 2202 held (99 and 2) and tick 2202 on the table (97 and 4). This is a sum; the
+  frame's count with the part in it was not read as one number.
+- STATED from src/capture/api.ts, lines 409 to 415: the headset's path resets the count and draws the scene
+  alone. Where the still's path gets its one draw more, and what that draw is, was not read: UNKNOWN.
+- "By sum" for a frame told as over, in this note and in my mails, is the page's count plus the part (96 and
+  7 make 103). One of those draws is the page's one draw more.
+
+### The fields drawn while snap 8 is laid (held, first aim)
+
+- Tick 2202: six fields. Ticks 2204 to 2212: five; the field of the print being laid is not drawn.
+  shop.scene by the page's count: 15, then 14.
+
+### The sums, first aim (lens 40 draws / 91,458; five frames' room 11 / 85,456)
+
+- Way 3 gives the eye's frame 5 draws back on the first frame and 4 on the next four: rooms 7, 5, 6, 6, 8,
+  32 in all. Ways 1 and 2 bring the lens to 37 draws and 81,320 triangles. 37 against 32: six frames or more.
+- One more draw a frame out of the eye's frame would make it 37 against 37 with nothing to spare: the slot's
+  paper casting no shadow while it shows, or the held camera casting none. Four changes together, on one
+  made-up aim, for a sum that meets with nothing to spare.
+
+### The sums, second aim (lens 40 draws / 100,198; five frames' room 21 / 86,684)
+
+- Draws: way 3 brings the room to about 42 and ways 1 and 2 the lens to 37. That fits by sum.
+- Triangles: way 1 brings the lens to 90,060 against 86,684. No way of the shop's own brings it under; a
+  second large shape would have to leave the lens (Sal's head 11,709 and Vince's head 12,646 are in it on
+  this aim), and that is way 4, not the shop's.
+
+### What each would cost from the seat (STATED, none of it seen)
+
+- Way 1: the player's other hand is not in the picture when it is before the lens.
+- Way 2: the liquid in a carried glass drawn in one pass in the picture.
+- Way 3: six fields as one shape with six pictures: a change to the fields' material; it would need a px row
+  against the fields as they are.
+- The slot's paper or the held camera casting no shadow: a shadow missing on the table for about a second
+  after each snap, or under the camera while it is held.
+
+### Where that leaves bar 4
+
+- On the first aim the sums reach 5 frames only by four changes together and with nothing to spare. On the
+  second aim they do not reach it in triangles. Bar 4 stays NOT MET; it is not moved here.
