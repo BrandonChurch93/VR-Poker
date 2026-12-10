@@ -1,0 +1,30 @@
+the file read: sha256 20dd89b6b85da7e3990392445940320868886a87f20d7dc11e2a7e753ac7c512
+the base tree: HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501; status: [?? pipeline/mouth/proofb29.mjs ]
+the switch is laid:  1 file changed, 11 insertions(+); proofb29.mjs: 1 line added
+6:31:25 AM before the draw C_std: root 811 MB, /dev/shm 2654 MB, load 0.01, memory 5434 MB
+guard ok load 0.01 mem 5437 13:31:25
+C_std: 83 s; bandOut: null /dev/shm/mi/b5852/C_std/vince_film_cam_laugh.png 
+C_std: 1246243 B, sha256 ff7226ed5ebb9871; bandOut: null
+6:32:48 AM before the draw C_out: root 811 MB, /dev/shm 2653 MB, load 2.76, memory 5461 MB
+guard ok load 2.76 mem 5460 13:32:48
+C_out: 78 s; bandOut: {"triangles":37,"index":129513,"placesChanged":74,"casts":true,"shadowCalls":16,"afterCalls":16} /dev/shm/mi/b5852/C_out/vince_film_cam_laugh.png 
+C_out: 1246243 B, sha256 ff7226ed5ebb9871; bandOut: {"triangles":37,"index":129513,"placesChanged":74,"casts":true,"shadowCalls":16,"afterCalls":16}
+6:34:06 AM before the draw E_std: root 811 MB, /dev/shm 2652 MB, load 3.02, memory 5456 MB
+guard ok load 3.02 mem 5455 13:34:06
+E_std: 75 s; bandOut: null /dev/shm/mi/b5852/E_std/vince_film_cam_laugh.png 
+E_std: 1249148 B, sha256 f4dd49c7a57a39cd; bandOut: null
+6:35:21 AM before the draw E_out: root 811 MB, /dev/shm 2651 MB, load 3.33, memory 5453 MB
+guard ok load 3.33 mem 5452 13:35:21
+E_out: 73 s; bandOut: {"triangles":37,"index":129513,"placesChanged":74,"casts":true,"shadowCalls":16,"afterCalls":16} /dev/shm/mi/b5852/E_out/vince_film_cam_laugh.png 
+E_out: 1249148 B, sha256 f4dd49c7a57a39cd; bandOut: {"triangles":37,"index":129513,"placesChanged":74,"casts":true,"shadowCalls":16,"afterCalls":16}
+6:36:34 AM before the compare: root 811 MB, /dev/shm 2649 MB, load 3.42, memory 5429 MB
+C_std: 1280 x 720; bandOut: null
+C_out: 1280 x 720; bandOut: {"triangles": 37, "index": 129513, "placesChanged": 74, "casts": true, "shadowCalls": 16, "afterCalls": 16}
+E_std: 1280 x 720; bandOut: null
+E_out: 1280 x 720; bandOut: {"triangles": 37, "index": 129513, "placesChanged": 74, "casts": true, "shadowCalls": 16, "afterCalls": 16}
+(S0) E0 as it stands against the earlier still v102B_f70: 0 px differ, greatest step 0 of 255: MET
+(S1) the switch's own count: off null, null: True; on: C True, E0 True: MET
+(S2) eye C: band out of the shadow pictures against as it stands: 0 px differ, greatest step 0 of 255: MET
+(S3) eye E0: band out of the shadow pictures against as it stands: 0 px differ, greatest step 0 of 255: MET
+(S4) the scratch clone is back at d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; status: [?? pipeline/mouth/proofb29.mjs ]; proofb29.mjs against its copy: same; 'bandOut' left in load.ts: 0; in proofb29.mjs: 0
+6:36:36 AM the end (done): root 811 MB, /dev/shm 2650 MB
