@@ -10,19 +10,9 @@
     "buildTeamDone": false,
     "check": "not reached"
   },
-  "lastTickAt": "2026-12-10T03:35:58.695Z",
-  "lastStatusAt": "2026-12-10T02:29:48.577Z",
+  "lastTickAt": "2026-12-10T04:50:28.697Z",
+  "lastStatusAt": "2026-12-10T03:36:16.901Z",
   "log": [
-    {
-      "at": "2026-12-02T05:56:37.162Z",
-      "mt": "Dec 1, 2026, 10:56 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-02T06:22:34.734Z",
-      "mt": "Dec 1, 2026, 11:22 PM MT",
-      "what": "status delivered"
-    },
     {
       "at": "2026-12-02T06:37:22.721Z",
       "mt": "Dec 1, 2026, 11:37 PM MT",
@@ -2012,6 +2002,16 @@
       "at": "2026-12-10T03:35:58.695Z",
       "mt": "Dec 9, 2026, 8:35 PM MT",
       "what": "tick after 66 minutes with no tick: counted as a restart, no time added"
+    },
+    {
+      "at": "2026-12-10T03:36:16.901Z",
+      "mt": "Dec 9, 2026, 8:36 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-10T04:50:28.697Z",
+      "mt": "Dec 9, 2026, 9:50 PM MT",
+      "what": "tick after 74 minutes with no tick: counted as a restart, no time added"
     }
   ],
   "build": {
@@ -2023,9 +2023,9 @@
     "phaseHours": {
       "0": 3.82089861111111,
       "2": 3.082846388888889,
-      "3": 157.84060194444447,
-      "4": 157.84060194444447,
-      "5": 157.84060194444447
+      "3": 157.8456591666667,
+      "4": 157.8456591666667,
+      "5": 157.8456591666667
     },
     "taskStartedAt": "2026-12-02T04:09:59.535Z",
     "tasks": 1
