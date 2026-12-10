@@ -19,8 +19,9 @@ and the lay alone: no draw, no build, no file changed. Nothing carried, placed, 
   The points outside lie 0.0 to 22.5 mm from row 24484, 10.4 mm or more from row 24483, 18.2 mm or more from row 24253.
 - **The 138 THROUGH cells of L20, set back on the triangle** (0.000 mm off its plane): all 138 stand OUTSIDE the showing skin, by 0.00 to 1.28 mm;
   7.4 to 22.3 mm from row 24484, 10.4 to 20.8 mm from row 24483, 18.4 to 33.3 mm from row 24253.
-- Seen in the picture of the lay (b5796_tri.png, left): the red line stands out on the tan of the showing skin, about 10 still px to the right of
-  the brown band of the skin behind the lips; it is on the cheek beside the mouth's corner, not on the lips' line.
+- Seen in the picture of the lay (b5796_tri.png, left): the red line stands out on the tan of the showing skin, 18.9 to 34.2 still px from the
+  nearest cell of the brown band of the skin behind the lips (counted from tri102.npz after the picture; my first writing of this line said
+  "about 10" by eye and was wrong); it is on the cheek beside the mouth's corner, not on the lips' line.
 - In words: one long flat lining triangle from the lining's rim back to a row under the cheek; where the cheek's skin bends at the laugh the flat
   triangle stands up to 1.31 mm outside it over about a fifth of its area. STATED, not MEASURED: that the skin's bend is the cause.
 - **A slip in my words.** I named "the mouth's corner" as the row farthest to the side among the rows held both by showing skin and by skin
