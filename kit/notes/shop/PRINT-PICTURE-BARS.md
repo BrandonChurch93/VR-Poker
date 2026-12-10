@@ -328,3 +328,29 @@ No bar here is a new number: each is 0, the lens's own six planes, or a count re
 Rows first, seen failing: LV2 and LV3 in a unit file with a renderer that stands in (shapes laid inside, outside
 by the sphere, inside by the sphere and outside by the box, behind another, under another); LV1, LV4 and LV5 are
 the picture's own page rows, run whole on both tiers on a scratch merge of both halves.
+
+### LV6. THE WALK IS NOT CARRIED; A SKINNED SHAPE IS NOT READ (B5589 (4), written 8:26 PM MT, Dec 9, before any line)
+
+The lead's B5589 (4): "print the snap's frame's own ms before and after on this machine; if the walk costs more
+than the leaving out saves, say so plainly and it is not carried."
+
+MEASURED on this machine (software drawing; a headset's time is UNKNOWN), `node /tmp/fg/lv/lensms.mjs <label> rough`
+(kept as kit/notes/shop/scratch/held/lensms.mjs), the night of the picture's own rows, eight snaps, the seven
+after the first, from the scene's onBeforeRender of the eye's draw to gl.finish() after the lens's draw:
+- before (scratch 0317e6fc): the frame median 11.6 ms (8.9 to 120.7); the lens's draw 44 draws and 117,102
+  triangles, median 3.3 ms (2.8 to 5.8);
+- after (scratch f2cc67e4 = 0317e6fc with 5e8293de): the frame median 33.5 ms (25.5 to 147.2); the lens's draw
+  15 draws and 61,985 triangles with its reading, median 28.2 ms (20.2 to 29.8), of which the reading 20.9 ms
+  (18.6 to 27.4).
+SAID PLAINLY: on this machine the walk of the skinned shapes' corners costs more than the leaving out saves. The
+build 5e8293de is NOT CARRIED. It stays on its scratch branch, named to no one.
+
+The second build, on the same scratch branch, rows first and seen failing:
+- LV6a. A SKINNED SHAPE IS NOT READ AND IS NEVER LEFT OUT, whatever its sphere at rest says and wherever it is
+  drawn: no walk of its corners is made and nothing of it is touched (its own sphere is the same object with the
+  same numbers after the draw).
+- LV6b. The rest stands as LV1 to LV4: a plain shape by its geometry's sphere and its box's eight corners, an
+  instanced shape by each drawn instance; px for px by P1 and P12 on both tiers; put back; the snap's frame alone.
+- LV6c. READ AND SAID, NO BAR: the lens's draws and triangles and the frame's ms on this machine, before and
+  after, by the same tool. If the reading still costs more than the leaving out saves here, that is said and the
+  second build is not carried either. The snap's frame stays NOT MET by name unless the row reads it met.
