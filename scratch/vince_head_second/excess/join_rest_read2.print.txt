@@ -1,0 +1,462 @@
+join_rest_read2.print.txt -- the prints of join_rest_page.sh (P1 rough, P2 film: the page's own pose on the join's rest) and of join_rest_read2.sh (pushed before its run; BEFORE 11:23:21 AM, AFTER 11:25:38 AM MT; every part exit 0). Readings; no bar made, moved or reworded. Clock read before this line: 11:26:20 AM MT.
+SAID OF THE TOOLS: eye_white_why.py's F1 line prints the game tree's name and blob for lights.ts (its own git call, which rerun_on.py does not map); the text it read is the export's (blob 100e9233..., as rerun_on's own line 'names given the join's file' says, and as the triple [0.355, 0.305, 0.34] and line 589's VINCE_EYE_SCLERA_FILL_ROUGH_R show). It does not read the second rough triple; 'the triples' own' ratio in its print is of the first rough triple alone.
+lips_gap_mm.py and rough_pale_band.py carry the bare rest's regions in their text (close region rows 459..495 film, 453..489 rough); they were not changed.
+########## P1.out
+BEFORE 11:21:00 AM: mem avail 7111 MB; root free 1895M; shm free 3896M
+page read rough: head given b8de1b3f95d5de4ba7b3567688b892013957f8fc | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 21 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 7439, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.001817; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 11:21:21 AM: mem avail 7089 MB; root free 1895M; shm free 3896M | clone status []
+########## P2.out
+BEFORE 11:21:29 AM: mem avail 7102 MB; root free 1895M; shm free 3896M
+page read film: head given ce2108cbbc380eef25c1ad16bf692e433231bf95 | reader e50985f034a4accab4860a3424f041310db499ef
+exit 0 in 72 s
+fatal: not a git repository (or any of the parent directories): .git
+   the join's read: points 28273, state {"tick": 1260, "seed": 1987, "lineId": null, "action": "idle", "actionSince": 0, "mouth": [-0.6678, 1.2521, 0.0044], "head": [-0.8573, 1.3425, 0.0052]}
+   shapes not 0: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "vince_toothpickBite": 0.5}
+   against the bare rest's read: the head's place in the room, greatest difference of the 16 numbers 0.000000; the stick's 0.002140; the eyeballs' 0.000000, 0.000000; state the same: True
+AFTER 11:22:42 AM: mem avail 7102 MB; root free 1895M; shm free 3896M | clone status []
+########## join_rest_read2.out
+BEFORE 11:23:21 AM: mem avail 7087 MB; root free 1895M; shm free 3896M
+THE COLUMNS PLACED film: the line's row y 365, luma x 637..647: [72, 72, 72, 75, 80, 86, 87, 84, 79, 75, 73] | the line's luma (11 middle) 74.8, the lips beside 137.4
+THE COLUMNS PLACED rough: the line's row y 365, luma x 637..647: [65, 70, 73, 78, 88, 77, 69, 71, 70, 68, 68] | the line's luma (11 middle) 69.9, the lips beside 133.5
+THE COLUMNS TIP film: the line's row y 365, luma x 637..647: [72, 72, 72, 75, 80, 86, 87, 84, 79, 75, 73] | the line's luma (11 middle) 74.8, the lips beside 137.4
+THE COLUMNS TIP rough: the line's row y 365, luma x 637..647: [65, 70, 73, 78, 88, 77, 69, 71, 70, 68, 68] | the line's luma (11 middle) 69.9, the lips beside 133.5
+===== seat_counts.py on D4 (film 4bcaaff2), D3 (film ce2108cb), D1 (rough)
+== D4_film_placed/vince_film_seat_rest.png | sha256 ad6abb69943d5bd2
+ MOUTH: px of luma 180 and more: 30 in 1 groups: 30 px x 656..672 y 366..376
+   OPENING: 0 px
+   SPECKS: 32 px: (659,346)+31 (660,346)+31 (623,347)+32 (688,349)+30 (654,365)+46 (625,366)+45 (626,366)+55 (627,366)+55 (628,366)+55 (629,366)+54 (630,366)+52 (631,366)+46 (632,366)+36 (652,366)+33 (623,367)+31 (624,367)+37 (625,367)+36 (630,367)+34 (631,367)+33 (632,367)+34 (633,367)+33 (648,367)+30 (649,367)+32 (651,367)+31
+ his right eye: the opening 73 px (DISC 32, WHITE 41; DISC's share 0.438) x 606..624 y 313..320; greatest height in a column 6 px at x 612; 19 px wide; other groups 7 px
+   DISC's middle x 616.9 against the opening's middle x 615.0: 1.9 px off; its height in its own tallest column 6 px
+   y 313 ...............DDDD................
+   y 314 ............DDDDDDW................
+   y 315 ..........WDDDDDDDW..WW............
+   y 316 ........WWW.DDDDDDD.WWW............
+   y 317 .......WWWWW.DDDDD.WWW.............
+   y 318 ....WWWWWWWWW.DDD..................
+   y 319 .....WWWWWWWWW.....................
+   y 320 ..........WWWW.....................
+ his left eye: the opening 79 px (DISC 37, WHITE 42; DISC's share 0.468) x 658..675 y 313..319; greatest height in a column 6 px at x 663; 18 px wide; other groups 0 px
+   DISC's middle x 665.1 against the opening's middle x 666.5: -1.4 px off; its height in its own tallest column 5 px
+   y 313 .............DDDDDDD.D...............
+   y 314 .............DDDDDD.WD...............
+   y 315 ...........WW.DDDDDDDD.WWW...........
+   y 316 ..........WWWWDDDDDDDD.WWWW..........
+   y 317 ...........WWW.DDDDDD.WWWWWW.........
+   y 318 .............WWW.....WWWWWWW.........
+   y 319 ................WWWWWWWWW............
+ his right brow: 247 px of luma under 45 in 36 columns; the middle value of their lowest y 299.5
+ his left brow: 322 px of luma under 45 in 41 columns; the middle value of their lowest y 296.0
+== D3_film_tip/vince_film_seat_rest.png | sha256 cdc1a2fc4b8cf4e2
+ MOUTH: px of luma 180 and more: 30 in 1 groups: 30 px x 656..672 y 366..376
+   OPENING: 0 px
+   SPECKS: 32 px: (659,346)+31 (660,346)+31 (623,347)+32 (688,349)+30 (654,365)+46 (625,366)+45 (626,366)+55 (627,366)+55 (628,366)+55 (629,366)+54 (630,366)+52 (631,366)+46 (632,366)+36 (652,366)+33 (623,367)+31 (624,367)+37 (625,367)+36 (630,367)+34 (631,367)+33 (632,367)+34 (633,367)+33 (648,367)+30 (649,367)+32 (651,367)+31
+ his right eye: the opening 73 px (DISC 32, WHITE 41; DISC's share 0.438) x 606..624 y 313..320; greatest height in a column 6 px at x 612; 19 px wide; other groups 7 px
+   DISC's middle x 616.9 against the opening's middle x 615.0: 1.9 px off; its height in its own tallest column 6 px
+   y 313 ...............DDDD................
+   y 314 ............DDDDDDW................
+   y 315 ..........WDDDDDDDW..WW............
+   y 316 ........WWW.DDDDDDD.WWW............
+   y 317 .......WWWWW.DDDDD.WWW.............
+   y 318 ....WWWWWWWWW.DDD..................
+   y 319 .....WWWWWWWWW.....................
+   y 320 ..........WWWW.....................
+ his left eye: the opening 79 px (DISC 37, WHITE 42; DISC's share 0.468) x 658..675 y 313..319; greatest height in a column 6 px at x 663; 18 px wide; other groups 0 px
+   DISC's middle x 665.1 against the opening's middle x 666.5: -1.4 px off; its height in its own tallest column 5 px
+   y 313 .............DDDDDDD.D...............
+   y 314 .............DDDDDD.WD...............
+   y 315 ...........WW.DDDDDDDD.WWW...........
+   y 316 ..........WWWWDDDDDDDD.WWWW..........
+   y 317 ...........WWW.DDDDDD.WWWWWW.........
+   y 318 .............WWW.....WWWWWWW.........
+   y 319 ................WWWWWWWWW............
+ his right brow: 247 px of luma under 45 in 36 columns; the middle value of their lowest y 299.5
+ his left brow: 322 px of luma under 45 in 41 columns; the middle value of their lowest y 296.0
+== D1_rough/vince_rough_seat_rest.png | sha256 eccc71cf5d305415
+ MOUTH: px of luma 180 and more: 61 in 3 groups: 32 px x 653..673 y 365..378; 15 px x 665..672 y 393..395; 14 px x 609..615 y 393..395
+   the two largest stand 15.8 px apart at their nearest
+   OPENING: 7 px in 1 groups; the largest 7 px x 600..606 y 379..379, its greatest height in a column 1 px
+   SPECKS: 34 px: (660,346)+31 (624,347)+40 (634,350)+34 (616,357)+32 (615,358)+37 (625,366)+38 (626,366)+48 (627,366)+44 (628,366)+42 (629,366)+48 (630,366)+56 (631,366)+56 (632,366)+49 (633,366)+49 (634,366)+43 (635,366)+35 (642,366)+31 (643,366)+46 (651,366)+34 (659,366)+35 (660,366)+33 (661,366)+32 (662,366)+34 (621,367)+40
+ his right eye: the opening 51 px (DISC 40, WHITE 11; DISC's share 0.784) x 611..620 y 313..319; greatest height in a column 6 px at x 615; 10 px wide; other groups 31 px
+   DISC's middle x 616.6 against the opening's middle x 615.5: 1.1 px off; its height in its own tallest column 6 px
+   y 313 .............DDDDDD................
+   y 314 ...........DDDDDDD.................
+   y 315 ...........DDDDDDDW................
+   y 316 .........WWDDDDDDDD................
+   y 317 .........WW.DDDDDDD................
+   y 318 .........WWW.DDDDD.................
+   y 319 ..........WWW......................
+ his left eye: the opening 58 px (DISC 48, WHITE 10; DISC's share 0.828) x 659..669 y 312..319; greatest height in a column 7 px at x 665; 11 px wide; other groups 15 px
+   DISC's middle x 665.0 against the opening's middle x 664.0: 1.0 px off; its height in its own tallest column 7 px
+   y 312 ..............DDDDD..................
+   y 313 .............DDDDDDDDD...............
+   y 314 .............DDDDDDDWD...............
+   y 315 ...........WWDDDDDDDDD...............
+   y 316 ...........WW.DDDDDDDD...............
+   y 317 ............WW.DDDDDD................
+   y 318 ..............W..DDD.................
+   y 319 ...................WW................
+ his right brow: 283 px of luma under 45 in 36 columns; the middle value of their lowest y 303.0
+ his left brow: 351 px of luma under 45 in 42 columns; the middle value of their lowest y 302.0
+exit 0
+===== PLACED: lips_gap_mm.py
+rerun_on: /tmp/vh/band/lips_gap_mm.py | film head public/assets/men/vince-head.film.glb | film stills /tmp/vh/joinrest/D4_film_placed/vince_film_seat_rest.png, /tmp/vh/joinrest/D4_film_placed/vince_film_close_rest.png
+== film | close region x 557..641 y 459..495 | triangles whose box touches it: 1245 of 52072 | samples a column: 296
+   mm a close px (the files, at the top row between x 562 and x 582): 0.3432 | the eye to that point: 1060.7 mm | a seat px: 2.063 mm
+   seat x | close columns (with a dark run) | the run: length px, mm | top row, bottom row | the turn at | turn less the row after the run | the turn's height over the lowest, mm | depth step mm | faces up on the line's row
+   x 636 | 6 (0) |  nan px,  nan mm | - | 473.08 | - | 0.30 | -0.70 | 197 of 288 = 0.68
+   x 637 | 6 (0) |  nan px,  nan mm | - | 473.58 | - | 0.15 | -0.78 | 173 of 288 = 0.60
+   x 638 | 6 (0) |  nan px,  nan mm | - | 473.81 | - | 0.09 | -0.74 | 162 of 288 = 0.56
+   x 639 | 6 (0) |  nan px,  nan mm | - | 471.65 | - | 0.86 | -0.18 | 168 of 288 = 0.58
+   x 640 | 6 (0) |  nan px,  nan mm | - | 471.52 | - | 0.91 | +0.08 | 167 of 288 = 0.58
+   x 641 | 7 (0) |  nan px,  nan mm | - | 473.28 | - | 0.29 | +0.11 | 219 of 336 = 0.65
+   x 642 | 6 (0) |  nan px,  nan mm | - | 472.98 | - | 0.39 | +0.09 | 202 of 288 = 0.70
+   x 643 | 6 (0) |  nan px,  nan mm | - | 473.27 | - | 0.28 | +0.06 | 188 of 288 = 0.65
+   x 644 | 6 (0) |  nan px,  nan mm | - | 474.06 | - | 0.00 | +0.01 | 150 of 288 = 0.52
+   x 645 | 6 (0) |  nan px,  nan mm | - | 473.94 | - | 0.02 | -0.07 | 156 of 288 = 0.54
+   x 646 | 6 (0) |  nan px,  nan mm | - | 467.65 | - | 2.27 | -0.22 | 144 of 288 = 0.50
+   x 647 | 6 (0) |  nan px,  nan mm | - | 473.71 | - | 0.08 | -0.33 | 167 of 288 = 0.58
+   x 648 | 6 (0) |  nan px,  nan mm | - | 473.21 | - | 0.23 | +0.02 | 191 of 288 = 0.66
+   x 649 | 6 (0) |  nan px,  nan mm | - | 472.90 | - | 0.32 | -0.02 | 206 of 288 = 0.72
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+== rough | close region x 557..641 y 453..489 | triangles whose box touches it: 467 of 13462 | samples a column: 296
+   mm a close px (the files, at the top row between x 562 and x 582): 0.3432 | the eye to that point: 1060.4 mm | a seat px: 2.063 mm
+   seat x | close columns (with a dark run) | the run: length px, mm | top row, bottom row | the turn at | turn less the row after the run | the turn's height over the lowest, mm | depth step mm | faces up on the line's row
+   x 636 | 6 (0) |  nan px,  nan mm | - | 472.50 | - | 0.78 | -0.05 | 0 of 288 = 0.00
+   x 637 | 6 (0) |  nan px,  nan mm | - | 472.88 | - | 0.67 | -0.06 | 0 of 288 = 0.00
+   x 638 | 6 (0) |  nan px,  nan mm | - | 473.42 | - | 0.51 | -0.96 | 0 of 288 = 0.00
+   x 639 | 6 (0) |  nan px,  nan mm | - | 473.81 | - | 0.36 | -0.90 | 0 of 288 = 0.00
+   x 640 | 6 (0) |  nan px,  nan mm | - | 473.38 | - | 0.49 | -0.01 | 0 of 288 = 0.00
+   x 641 | 7 (0) |  nan px,  nan mm | - | 472.03 | - | 0.98 | +0.02 | 0 of 336 = 0.00
+   x 642 | 6 (0) |  nan px,  nan mm | - | 471.00 | - | 1.35 | +0.03 | 10 of 288 = 0.03
+   x 643 | 6 (0) |  nan px,  nan mm | - | 471.94 | - | 1.02 | +0.03 | 1 of 288 = 0.00
+   x 644 | 6 (0) |  nan px,  nan mm | - | 473.69 | - | 0.40 | +0.04 | 0 of 288 = 0.00
+   x 645 | 6 (0) |  nan px,  nan mm | - | 474.85 | - | 0.00 | -0.23 | 0 of 288 = 0.00
+   x 646 | 6 (0) |  nan px,  nan mm | - | 474.48 | - | 0.12 | +0.00 | 0 of 288 = 0.00
+   x 647 | 6 (0) |  nan px,  nan mm | - | 474.06 | - | 0.25 | +0.01 | 0 of 288 = 0.00
+   x 648 | 6 (0) |  nan px,  nan mm | - | 473.62 | - | 0.38 | +0.02 | 0 of 288 = 0.00
+   x 649 | 6 (0) |  nan px,  nan mm | - | 473.02 | - | 0.57 | -0.01 | 0 of 288 = 0.00
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+rerun_on: names given the join's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_on: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_on: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 22 s
+===== PLACED: rough_pale_band.py
+rerun_on: /tmp/vh/band/rough_pale_band.py | film head public/assets/men/vince-head.film.glb | film stills /tmp/vh/joinrest/D4_film_placed/vince_film_seat_rest.png, /tmp/vh/joinrest/D4_film_placed/vince_film_close_rest.png
+== rough | region close x 575..624 y 459..478 (1000 px) | triangles of the file whose box touches the region: 254 of 13462
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 22 of 1000 | the winners' depth, median 1.0627 of the file's unit | Pw read, eye read
+   PALE   172 px | winners {'S': 123, 'B': 49} | the still's mean (193,141,123) q 11.4 | the winner's unlit mean (212,128,118) q 18.3
+          stacks: S>L>T>O 48, S>B>L>B 34, B>X>B>T 14, B>T>O>G 13, S>B>T>O 13, S>B>X>B 9
+          px with teeth, gums or tongue in the stack: 172 | from the winner to it, least 8.55, median 11.39, greatest 38.78; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,229,202) q 1.6
+          the winner's normal turned to the eye: up part mean 0.19 (least -0.85, greatest 0.99) | part toward the eye mean 0.85
+   BRIGHT 267 px | winners {'S': 130, 'B': 137} | the still's mean (178,121,104) q 14.1 | the winner's unlit mean (204,119,110) q 19.6
+          stacks: S>L>T>O 77, B>X>B>L 47, B>X>B>T 30, B>X>B>X 24, S>X>B>T 21, B>T>O>G 19
+          px with teeth, gums or tongue in the stack: 267 | from the winner to it, least 8.64, median 11.04, greatest 40.04; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,229,202) q 1.6
+          the winner's normal turned to the eye: up part mean 0.10 (least -0.91, greatest 0.98) | part toward the eye mean 0.84
+   DARK   0 px
+   REST   561 px | winners {'S': 329, 'B': 232} | the still's mean (108,70,59) q 16.0 | the winner's unlit mean (207,127,118) q 17.7
+          stacks: S>L>T>O 295, B>L>T>O 133, B>T>O>G 60, S>X>T>O 17, B>X>T>O 15, B>X>L>T 14
+          px with teeth, gums or tongue in the stack: 561 | from the winner to it, least 8.93, median 12.75, greatest 45.46; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,229,202) q 1.6
+          the winner's normal turned to the eye: up part mean -0.73 (least -0.92, greatest -0.27) | part toward the eye mean 0.61
+   from the winner to the first tooth, gum or tongue behind it (0..9, + 10 or more, . none), close x 575..624 (across) y 459..478 (down):
+     y 459  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 460  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 461  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 462  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 463  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 464  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 465  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 466  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 467  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 468  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 469  ++++++++++++++++++++999++9++++++++++++++++++++++++
+     y 470  +++++++++++++9999999999++999++++++++++++++++++++++
+     y 471  ++++9999999999999999999++999999+++++++++++++++++++
+     y 472  99999999998888899999999++99999999+++++++++++++++++
+     y 473  9988888888889999999999+++999999999999+++++++++++++
+     y 474  ++++++9999999999999999+++999999999999999++++++++++
+     y 475  +++++++++++99999999999++++99999999++++++++++++++++
+     y 476  ++++++++++++++++999999++++99++++++++++++++++++++++
+     y 477  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 478  ++++++++++++++++++++++++++++++++++++++++++++++++++
+== film | region close x 575..624 y 465..484 (1000 px) | triangles of the file whose box touches the region: 626 of 52072
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 63 of 1000 | the winners' depth, median 1.0624 of the file's unit | Pw read, eye read
+   PALE   259 px | winners {'B': 22, 'S': 237} | the still's mean (184,131,114) q 12.4 | the winner's unlit mean (217,130,120) q 18.6
+          stacks: S>L>T>O 158, S>B>X>B 24, S>B>L>B 23, S>L>G>O 9, B>L>B>T 8, B>T>G>L 7
+          px with teeth, gums or tongue in the stack: 259 | from the winner to it, least 6.94, median 12.24, greatest 14.22; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,230,202) q 1.5
+          the winner's normal turned to the eye: up part mean 0.38 (least -0.81, greatest 0.98) | part toward the eye mean 0.89
+   BRIGHT 289 px | winners {'S': 161, 'B': 128} | the still's mean (171,115,99) q 14.5 | the winner's unlit mean (208,121,112) q 19.7
+          stacks: S>L>T>O 86, B>L>T>O 43, B>L>B>T 33, S>L>T>G 23, S>B>L>B 20, B>T>G>L 18
+          px with teeth, gums or tongue in the stack: 289 | from the winner to it, least 6.87, median 9.46, greatest 32.37; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,230,202) q 1.5
+          the winner's normal turned to the eye: up part mean 0.38 (least -0.97, greatest 0.93) | part toward the eye mean 0.83
+   DARK   0 px
+   REST   452 px | winners {'S': 304, 'B': 148} | the still's mean (109,69,57) q 17.0 | the winner's unlit mean (206,125,116) q 18.1
+          stacks: S>L>T>G 162, B>T>G>L 65, S>B>T>G 51, S>X>T>G 29, S>B>X>L 22, S>B>X>T 22
+          px with teeth, gums or tongue in the stack: 452 | from the winner to it, least 6.81, median 11.64, greatest 44.08; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,230,202) q 1.5
+          the winner's normal turned to the eye: up part mean -0.69 (least -0.97, greatest 0.50) | part toward the eye mean 0.54
+   from the winner to the first tooth, gum or tongue behind it (0..9, + 10 or more, . none), close x 575..624 (across) y 465..484 (down):
+     y 465  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 466  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 467  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 468  9+++++++++++++++++++++++++++++++++++++++++++++++++
+     y 469  89999+++++++++++++++++++++++++++++++++++++++++++++
+     y 470  888889999+++++++++++++++9999++++++++++++++++++++++
+     y 471  77788888888999+999999+++999999999+++++++++++999999
+     y 472  777777777888888888888+++88888888889999998888888888
+     y 473  666777777777777777778+++88888778888888877778888888
+     y 474  777777777777777778888+++88888888777777777888888889
+     y 475  888888888888877888888+++88888888888888888899999999
+     y 476  888888888888888888888++++8888888889999999999999999
+     y 477  888999999999999999988++++8888999999999999999999999
+     y 478  999999999999999999999++++89999999999++++++++++++9+
+     y 479  999999999999999999+++++++9999999++++++++++++++++++
+     y 480  99999++9++++++++++++++++++++++++++++++++++++++++++
+     y 481  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 482  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 483  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 484  ++++++++++++++++++++++++++++++++++++++++++++++++++
+rerun_on: names given the join's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_on: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_on: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 21 s
+===== PLACED: eye_white_why.py
+rerun_on: /tmp/vh/eyew/eye_white_why.py | film head public/assets/men/vince-head.film.glb | film stills /tmp/vh/joinrest/D4_film_placed/vince_film_seat_rest.png, /tmp/vh/joinrest/D4_film_placed/vince_film_close_rest.png
+F1 the page's file /tmp/vh/game/src/world/lights.ts | git blob f4ad45012514b5089d3cd818536fe4f0fd9da054 | the game tree at a47f466e2f4d11cdef65c575f29c4b79b0c02634
+   VINCE_EYE_SCLERA_FILL = [0.28, 0.29, 0.3] (line 267)
+   VINCE_EYE_SCLERA_FILL_ROUGH = [0.355, 0.305, 0.34] (line 269)
+   rough's triple less film's: [0.0750 0.0150 0.0400] | rough's over film's: [1.2679 1.0517 1.1333]
+   line 456: `    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3( ${scleraFill[0].toFixed(4)}, ${scleraFill[1].toFixed(4)}, ${scleraFill[2].toFixed(4)} ) * uEyeLamp * wSclera * wSpecHold;`,
+   line 587: ? tier === "rough"
+   line 589: ? VINCE_EYE_SCLERA_FILL_ROUGH_R
+   line 590: : VINCE_EYE_SCLERA_FILL_ROUGH
+   line 591: : VINCE_EYE_SCLERA_FILL
+   line 622: ? VINCE_EYE_LID_SHADE
+   line 628: ? VINCE_EYE_SCLERA_CAP
+   line 694: const isVinceRoughViewerR = underVince && tier === "rough" && obj.name.startsWith("eyeball_L");
+   line 1053: const lampShadowPx = frame.tier === "rough" ? 1024 : g.lamp.shadowMapPx;
+   line 1355: const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+   line 1498: ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    floa
+   line 1535: if (frame.tier === "rough" && now.neon > 0) {
+   line 1608: const isRoughTier = frame.tier === "rough";
+F2 film | his_eyes 768 x 384 px, 24525 B | eyeball_L 417 points, 736 triangles; eyeball_R 417 points, 736 triangles | eye material clay_eye: {"extensions": {"KHR_materials_clearcoat": {"clearcoatFactor": 1, "clearcoatRoughnessFactor": 0.0949999988079071}}, "pbrMetallicRoughness": {"baseColorTexture": {"index": 3}, "metallicFactor": 0, "roughnessFactor": 0.05000000074505806}}
+   D1 film, the seat's rest still /tmp/vh/lower4/drawB/vince_film_seat_rest.png, note 2's 12 px:
+      his right eye's white x 607..612 y 317..318: cells 768: ball WHITE 768, ball other 0, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [250.0 231.0 230.0] q 2.7, all ball [250.0 231.0 230.0] q 2.7, all cells [250.0 231.0 230.0] q 2.7 | LIT mean RGB [193.8 162.7 156.2], q middle 6.3, R - G 31.2, linear [0.5394 0.3657 0.3346]
+      his left eye's white x 668..673 y 317..318: cells 768: ball WHITE 647, ball other 121, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [243.0 222.0 222.0] q 3.1, all ball [226.0 206.0 206.0] q 3.1, all cells [226.0 206.0 206.0] q 3.1 | LIT mean RGB [182.2 150.2 142.9], q middle 6.5, R - G 32.0, linear [0.5037 0.3308 0.2988]
+   D3 film, controls in the same still:
+      skin under his right eye x 607..612 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [233.0 145.0 131.0] q 17.3 | LIT mean RGB [183.6 135.0 114.9], q middle 11.0, R - G 48.6, linear [0.4771 0.2427 0.1715]
+      skin under his left eye x 668..673 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [243.0 157.0 142.0] q 15.9 | LIT mean RGB [209.2 168.0 149.0], q middle 7.8, R - G 41.2, linear [0.6393 0.3916 0.3006]
+      the stick's lit body: 30 px x 656..672 y 366..376 | LIT mean RGB [235.2 194.1 164.7], q middle 6.8, R - G 41.2, linear [0.8341 0.5420 0.3777]
+   film seat, PURE WHITE px by the raster (still /tmp/vh/lower4/drawB/vince_film_seat_rest.png):
+      his right eye: the ball's points in px x 605..632 y 304..331; ball cells 98.8 px in area; PURE WHITE px 29 (x 607..624 y 315..319) | UNLIT [248.0 231.0 231.0] q 2.4 | LIT mean RGB [185.1 154.8 148.8], q middle 6.3, R - G 30.3, linear [0.4912 0.3313 0.3042] | register: 1.00 of them lit luma 100 or more
+      his left eye: the ball's points in px x 651..678 y 304..330; ball cells 100.4 px in area; PURE WHITE px 29 (x 657..676 y 314..318) | UNLIT [246.0 228.0 227.0] q 2.6 | LIT mean RGB [179.7 149.0 142.2], q middle 6.4, R - G 30.7, linear [0.4642 0.3084 0.2795] | register: 0.97 of them lit luma 100 or more
+   film close, PURE WHITE px by the raster (still /tmp/vh/lower4/drawB/vince_film_close_rest.png):
+      his right eye: the ball's points in px x 374..530 y 102..257; ball cells 3562.9 px in area; PURE WHITE px 1838 (x 377..498 y 158..197) | UNLIT [247.0 230.0 231.0] q 2.4 | LIT mean RGB [180.6 150.9 145.1], q middle 6.3, R - G 29.6, linear [0.4721 0.3196 0.2942] | register: 0.97 of them lit luma 100 or more
+      his left eye: the ball's points in px x 653..806 y 100..255; ball cells 3589.0 px in area; PURE WHITE px 1655 (x 678..804 y 154..192) | UNLIT [246.0 229.0 229.0] q 2.4 | LIT mean RGB [176.3 146.4 139.7], q middle 6.3, R - G 29.9, linear [0.4515 0.3020 0.2740] | register: 0.93 of them lit luma 100 or more
+F2 rough | his_eyes 512 x 256 px, 13465 B | eyeball_L 241 points, 408 triangles; eyeball_R 241 points, 408 triangles | eye material clay_eye: {"extensions": {"KHR_materials_clearcoat": {"clearcoatFactor": 1, "clearcoatRoughnessFactor": 0.0949999988079071}}, "pbrMetallicRoughness": {"baseColorTexture": {"index": 3}, "metallicFactor": 0, "roughnessFactor": 0.05000000074505806}}
+   D1 rough, the seat's rest still /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png, note 2's 12 px:
+      his right eye's white x 607..612 y 317..318: cells 768: ball WHITE 768, ball other 0, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [250.0 231.0 230.0] q 2.7, all ball [250.0 231.0 230.0] q 2.7, all cells [250.0 231.0 230.0] q 2.7 | LIT mean RGB [203.6 165.5 162.7], q middle 7.3, R - G 38.1, linear [0.6019 0.3798 0.3657]
+      his left eye's white x 668..673 y 317..318: cells 768: ball WHITE 645, ball other 123, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [244.0 222.0 222.0] q 3.2, all ball [226.0 206.0 206.0] q 3.1, all cells [226.0 206.0 206.0] q 3.1 | LIT mean RGB [176.8 143.2 139.1], q middle 7.1, R - G 33.6, linear [0.4841 0.3066 0.2884]
+   D3 rough, controls in the same still:
+      skin under his right eye x 607..612 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [232.0 144.0 130.0] q 17.4 | LIT mean RGB [204.1 156.5 136.9], q middle 9.4, R - G 47.6, linear [0.6047 0.3353 0.2502]
+      skin under his left eye x 668..673 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [243.0 157.0 142.0] q 15.9 | LIT mean RGB [210.0 168.3 149.4], q middle 7.9, R - G 41.7, linear [0.6445 0.3933 0.3024]
+      the stick's lit body: 32 px x 653..673 y 365..378 | LIT mean RGB [236.6 195.6 166.1], q middle 6.8, R - G 41.0, linear [0.8451 0.5515 0.3850]
+   rough seat, PURE WHITE px by the raster (still /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png):
+      his right eye: the ball's points in px x 605..632 y 304..331; ball cells 101.5 px in area; PURE WHITE px 33 (x 606..624 y 315..320) | UNLIT [248.0 230.0 230.0] q 2.5 | LIT mean RGB [194.5 157.0 154.5], q middle 7.4, R - G 37.5, linear [0.5467 0.3409 0.3297] | register: 1.00 of them lit luma 100 or more
+      his left eye: the ball's points in px x 651..678 y 304..330; ball cells 98.1 px in area; PURE WHITE px 28 (x 657..676 y 314..318) | UNLIT [246.0 228.0 228.0] q 2.6 | LIT mean RGB [184.9 150.8 145.6], q middle 6.9, R - G 34.1, linear [0.4923 0.3152 0.2930] | register: 1.00 of them lit luma 100 or more
+   rough close, PURE WHITE px by the raster (still /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png):
+      his right eye: the ball's points in px x 374..530 y 102..257; ball cells 3652.9 px in area; PURE WHITE px 1906 (x 376..497 y 159..200) | UNLIT [246.0 230.0 231.0] q 2.3 | LIT mean RGB [191.2 154.3 151.9], q middle 7.4, R - G 36.8, linear [0.5323 0.3335 0.3229] | register: 0.99 of them lit luma 100 or more
+      his left eye: the ball's points in px x 653..806 y 100..255; ball cells 3514.7 px in area; PURE WHITE px 1600 (x 680..803 y 155..193) | UNLIT [246.0 229.0 229.0] q 2.4 | LIT mean RGB [182.3 149.2 143.7], q middle 6.8, R - G 33.1, linear [0.4825 0.3122 0.2889] | register: 0.96 of them lit luma 100 or more
+THE SAME PX ON BOTH TIERS (pure white on both), rough over film by channel in linear light; the triples' own: R 1.268, G 1.052, B 1.133
+   seat, his right eye: 29 px | UNLIT film [248.0 231.0 231.0] q 2.4, rough [248.0 231.0 231.0] q 2.4 | LIT film [185.1 154.8 148.8] q 6.3 R-G 30.3, rough [195.7 158.1 155.7] q 7.4 R-G 37.6 | linear rough over film: R 1.128, G 1.045, B 1.102 | linear rough less film [0.0630 0.0151 0.0309]
+   seat, his left eye: 28 px | UNLIT film [246.0 228.0 228.0] q 2.6, rough [246.0 228.0 228.0] q 2.6 | LIT film [180.5 149.9 143.1] q 6.4 R-G 30.6, rough [184.9 150.8 145.6] q 6.9 R-G 34.1 | linear rough over film: R 1.051, G 1.010, B 1.035 | linear rough less film [0.0238 0.0032 0.0100] | of them lit luma 100 or more on both: 27 px: film q 6.4, rough q 6.9, rough over film R 1.049, G 1.009, B 1.034
+   close, his right eye: 1786 px | UNLIT film [247.0 230.0 231.0] q 2.4, rough [247.0 230.0 231.0] q 2.4 | LIT film [181.7 152.0 146.3] q 6.2 R-G 29.7, rough [191.8 155.0 152.6] q 7.4 R-G 36.8 | linear rough over film: R 1.122, G 1.039, B 1.092 | linear rough less film [0.0581 0.0128 0.0274] | of them lit luma 100 or more on both: 1748 px: film q 6.2, rough q 7.4, rough over film R 1.120, G 1.038, B 1.091
+   close, his left eye: 1571 px | UNLIT film [246.0 229.0 229.0] q 2.4, rough [246.0 229.0 229.0] q 2.4 | LIT film [177.8 147.9 141.2] q 6.3 R-G 29.9, rough [182.5 149.4 143.9] q 6.8 R-G 33.1 | linear rough over film: R 1.054, G 1.018, B 1.037 | linear rough less film [0.0249 0.0055 0.0104] | of them lit luma 100 or more on both: 1469 px: film q 6.3, rough q 6.8, rough over film R 1.050, G 1.014, B 1.034
+   seat, note 2's 12 px, his right eye: linear rough over film: R 1.116, G 1.038, B 1.093
+   seat, note 2's 12 px, his left eye: linear rough over film: R 0.961, G 0.927, B 0.965
+rerun_on: names given the join's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/lower4/drawB/vince_film_seat_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x6
+rerun_on: names of MAP never opened: []
+rerun_on: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x6
+exit 0 in 25 s
+===== TIP: lips_gap_mm.py
+rerun_on: /tmp/vh/band/lips_gap_mm.py | film head /tmp/vh/tip/public/assets/men/vince-head.film.glb | film stills /tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png, /tmp/vh/joinrest/D3_film_tip/vince_film_close_rest.png
+== film | close region x 557..641 y 459..495 | triangles whose box touches it: 1245 of 52072 | samples a column: 296
+   mm a close px (the files, at the top row between x 562 and x 582): 0.3432 | the eye to that point: 1060.7 mm | a seat px: 2.063 mm
+   seat x | close columns (with a dark run) | the run: length px, mm | top row, bottom row | the turn at | turn less the row after the run | the turn's height over the lowest, mm | depth step mm | faces up on the line's row
+   x 636 | 6 (0) |  nan px,  nan mm | - | 473.08 | - | 0.30 | -0.70 | 197 of 288 = 0.68
+   x 637 | 6 (0) |  nan px,  nan mm | - | 473.58 | - | 0.15 | -0.78 | 173 of 288 = 0.60
+   x 638 | 6 (0) |  nan px,  nan mm | - | 473.81 | - | 0.09 | -0.74 | 162 of 288 = 0.56
+   x 639 | 6 (0) |  nan px,  nan mm | - | 471.79 | - | 0.82 | -0.62 | 159 of 288 = 0.55
+   x 640 | 6 (0) |  nan px,  nan mm | - | 471.54 | - | 0.90 | +0.06 | 165 of 288 = 0.57
+   x 641 | 7 (0) |  nan px,  nan mm | - | 473.28 | - | 0.29 | +0.11 | 219 of 336 = 0.65
+   x 642 | 6 (0) |  nan px,  nan mm | - | 472.98 | - | 0.39 | +0.09 | 202 of 288 = 0.70
+   x 643 | 6 (0) |  nan px,  nan mm | - | 473.27 | - | 0.28 | +0.06 | 188 of 288 = 0.65
+   x 644 | 6 (0) |  nan px,  nan mm | - | 474.06 | - | 0.00 | +0.01 | 150 of 288 = 0.52
+   x 645 | 6 (0) |  nan px,  nan mm | - | 473.94 | - | 0.02 | -0.07 | 156 of 288 = 0.54
+   x 646 | 6 (0) |  nan px,  nan mm | - | 467.65 | - | 2.27 | -0.22 | 144 of 288 = 0.50
+   x 647 | 6 (0) |  nan px,  nan mm | - | 473.71 | - | 0.08 | -0.33 | 167 of 288 = 0.58
+   x 648 | 6 (0) |  nan px,  nan mm | - | 473.21 | - | 0.23 | +0.02 | 191 of 288 = 0.66
+   x 649 | 6 (0) |  nan px,  nan mm | - | 472.90 | - | 0.32 | -0.02 | 206 of 288 = 0.72
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+== rough | close region x 557..641 y 453..489 | triangles whose box touches it: 467 of 13462 | samples a column: 296
+   mm a close px (the files, at the top row between x 562 and x 582): 0.3432 | the eye to that point: 1060.4 mm | a seat px: 2.063 mm
+   seat x | close columns (with a dark run) | the run: length px, mm | top row, bottom row | the turn at | turn less the row after the run | the turn's height over the lowest, mm | depth step mm | faces up on the line's row
+   x 636 | 6 (0) |  nan px,  nan mm | - | 472.50 | - | 0.78 | -0.05 | 0 of 288 = 0.00
+   x 637 | 6 (0) |  nan px,  nan mm | - | 472.88 | - | 0.67 | -0.06 | 0 of 288 = 0.00
+   x 638 | 6 (0) |  nan px,  nan mm | - | 473.42 | - | 0.51 | -0.96 | 0 of 288 = 0.00
+   x 639 | 6 (0) |  nan px,  nan mm | - | 473.81 | - | 0.36 | -0.90 | 0 of 288 = 0.00
+   x 640 | 6 (0) |  nan px,  nan mm | - | 473.38 | - | 0.49 | -0.01 | 0 of 288 = 0.00
+   x 641 | 7 (0) |  nan px,  nan mm | - | 472.03 | - | 0.98 | +0.02 | 0 of 336 = 0.00
+   x 642 | 6 (0) |  nan px,  nan mm | - | 471.00 | - | 1.35 | +0.03 | 10 of 288 = 0.03
+   x 643 | 6 (0) |  nan px,  nan mm | - | 471.94 | - | 1.02 | +0.03 | 1 of 288 = 0.00
+   x 644 | 6 (0) |  nan px,  nan mm | - | 473.69 | - | 0.40 | +0.04 | 0 of 288 = 0.00
+   x 645 | 6 (0) |  nan px,  nan mm | - | 474.85 | - | 0.00 | -0.23 | 0 of 288 = 0.00
+   x 646 | 6 (0) |  nan px,  nan mm | - | 474.48 | - | 0.12 | +0.00 | 0 of 288 = 0.00
+   x 647 | 6 (0) |  nan px,  nan mm | - | 474.06 | - | 0.25 | +0.01 | 0 of 288 = 0.00
+   x 648 | 6 (0) |  nan px,  nan mm | - | 473.62 | - | 0.38 | +0.02 | 0 of 288 = 0.00
+   x 649 | 6 (0) |  nan px,  nan mm | - | 473.02 | - | 0.57 | -0.01 | 0 of 288 = 0.00
+   close columns with both a dark run and a turn: 0 of 85; of them the turn within 1.0 px of the row after the run's end: 0
+rerun_on: names given the join's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_on: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_on: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 22 s
+===== TIP: rough_pale_band.py
+rerun_on: /tmp/vh/band/rough_pale_band.py | film head /tmp/vh/tip/public/assets/men/vince-head.film.glb | film stills /tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png, /tmp/vh/joinrest/D3_film_tip/vince_film_close_rest.png
+== rough | region close x 575..624 y 459..478 (1000 px) | triangles of the file whose box touches the region: 254 of 13462
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 22 of 1000 | the winners' depth, median 1.0627 of the file's unit | Pw read, eye read
+   PALE   172 px | winners {'S': 123, 'B': 49} | the still's mean (193,141,123) q 11.4 | the winner's unlit mean (212,128,118) q 18.3
+          stacks: S>L>T>O 48, S>B>L>B 34, B>X>B>T 14, B>T>O>G 13, S>B>T>O 13, S>B>X>B 9
+          px with teeth, gums or tongue in the stack: 172 | from the winner to it, least 8.55, median 11.39, greatest 38.78; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,229,202) q 1.6
+          the winner's normal turned to the eye: up part mean 0.19 (least -0.85, greatest 0.99) | part toward the eye mean 0.85
+   BRIGHT 267 px | winners {'S': 130, 'B': 137} | the still's mean (178,121,104) q 14.1 | the winner's unlit mean (204,119,110) q 19.6
+          stacks: S>L>T>O 77, B>X>B>L 47, B>X>B>T 30, B>X>B>X 24, S>X>B>T 21, B>T>O>G 19
+          px with teeth, gums or tongue in the stack: 267 | from the winner to it, least 8.64, median 11.04, greatest 40.04; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,229,202) q 1.6
+          the winner's normal turned to the eye: up part mean 0.10 (least -0.91, greatest 0.98) | part toward the eye mean 0.84
+   DARK   0 px
+   REST   561 px | winners {'S': 329, 'B': 232} | the still's mean (108,70,59) q 16.0 | the winner's unlit mean (207,127,118) q 17.7
+          stacks: S>L>T>O 295, B>L>T>O 133, B>T>O>G 60, S>X>T>O 17, B>X>T>O 15, B>X>L>T 14
+          px with teeth, gums or tongue in the stack: 561 | from the winner to it, least 8.93, median 12.75, greatest 45.46; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,229,202) q 1.6
+          the winner's normal turned to the eye: up part mean -0.73 (least -0.92, greatest -0.27) | part toward the eye mean 0.61
+   from the winner to the first tooth, gum or tongue behind it (0..9, + 10 or more, . none), close x 575..624 (across) y 459..478 (down):
+     y 459  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 460  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 461  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 462  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 463  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 464  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 465  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 466  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 467  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 468  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 469  ++++++++++++++++++++999++9++++++++++++++++++++++++
+     y 470  +++++++++++++9999999999++999++++++++++++++++++++++
+     y 471  ++++9999999999999999999++999999+++++++++++++++++++
+     y 472  99999999998888899999999++99999999+++++++++++++++++
+     y 473  9988888888889999999999+++999999999999+++++++++++++
+     y 474  ++++++9999999999999999+++999999999999999++++++++++
+     y 475  +++++++++++99999999999++++99999999++++++++++++++++
+     y 476  ++++++++++++++++999999++++99++++++++++++++++++++++
+     y 477  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 478  ++++++++++++++++++++++++++++++++++++++++++++++++++
+== film | region close x 575..624 y 465..484 (1000 px) | triangles of the file whose box touches the region: 626 of 52072
+   check: px where this tool's nearest is not the raster's winner in the px's middle cell: 64 of 1000 | the winners' depth, median 1.0624 of the file's unit | Pw read, eye read
+   PALE   255 px | winners {'B': 18, 'S': 237} | the still's mean (184,131,114) q 12.4 | the winner's unlit mean (217,131,121) q 18.3
+          stacks: S>L>T>O 158, S>B>X>B 24, S>B>L>B 23, S>L>G>O 9, B>L>B>T 8, B>T>O>G 6
+          px with teeth, gums or tongue in the stack: 255 | from the winner to it, least 7.29, median 12.27, greatest 14.22; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,230,202) q 1.5
+          the winner's normal turned to the eye: up part mean 0.39 (least 0.10, greatest 0.97) | part toward the eye mean 0.90
+   BRIGHT 288 px | winners {'S': 161, 'B': 127} | the still's mean (172,115,99) q 14.8 | the winner's unlit mean (208,121,112) q 19.7
+          stacks: S>L>T>O 86, B>L>T>O 43, B>L>B>T 33, S>L>T>G 23, S>B>L>B 20, B>X>B>T 18
+          px with teeth, gums or tongue in the stack: 288 | from the winner to it, least 7.25, median 9.46, greatest 32.37; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,230,202) q 1.5
+          the winner's normal turned to the eye: up part mean 0.39 (least -0.97, greatest 0.93) | part toward the eye mean 0.83
+   DARK   0 px
+   REST   457 px | winners {'S': 304, 'B': 153} | the still's mean (109,69,58) q 16.9 | the winner's unlit mean (206,125,116) q 18.1
+          stacks: S>L>T>G 162, B>T>G>L 70, S>B>T>G 51, S>X>T>G 29, S>B>X>L 22, S>B>X>T 22
+          px with teeth, gums or tongue in the stack: 457 | from the winner to it, least 6.81, median 11.58, greatest 44.08; under 1.0: 0 px, under 2.0: 0 px | the first tooth's unlit mean (240,230,202) q 1.5
+          the winner's normal turned to the eye: up part mean -0.69 (least -0.97, greatest 0.50) | part toward the eye mean 0.54
+   from the winner to the first tooth, gum or tongue behind it (0..9, + 10 or more, . none), close x 575..624 (across) y 465..484 (down):
+     y 465  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 466  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 467  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 468  9+++++++++++++++++++++++++++++++++++++++++++++++++
+     y 469  89999+++++++++++++++++++++++++++++++++++++++++++++
+     y 470  888889999+++++++++++++++9999++++++++++++++++++++++
+     y 471  77788888888999+999999+++999999999+++++++++++999999
+     y 472  777777777888888888888+++88888888889999998888888888
+     y 473  666777777777777777778+++88888778888888877778888888
+     y 474  777777777777777778888+++88888888777777777888888889
+     y 475  888888888888877888888+++88888888888888888899999999
+     y 476  888888888888888888888++++8888888889999999999999999
+     y 477  888999999999999999988++++8888999999999999999999999
+     y 478  999999999999999999999++++89999999999++++++++++++9+
+     y 479  999999999999999999+++++++9999999++++++++++++++++++
+     y 480  99999++9++++++++++++++++++++++++++++++++++++++++++
+     y 481  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 482  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 483  ++++++++++++++++++++++++++++++++++++++++++++++++++
+     y 484  ++++++++++++++++++++++++++++++++++++++++++++++++++
+rerun_on: names given the join's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x4
+rerun_on: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png']
+rerun_on: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0 in 22 s
+===== TIP: eye_white_why.py
+rerun_on: /tmp/vh/eyew/eye_white_why.py | film head /tmp/vh/tip/public/assets/men/vince-head.film.glb | film stills /tmp/vh/joinrest/D3_film_tip/vince_film_seat_rest.png, /tmp/vh/joinrest/D3_film_tip/vince_film_close_rest.png
+F1 the page's file /tmp/vh/game/src/world/lights.ts | git blob f4ad45012514b5089d3cd818536fe4f0fd9da054 | the game tree at a47f466e2f4d11cdef65c575f29c4b79b0c02634
+   VINCE_EYE_SCLERA_FILL = [0.28, 0.29, 0.3] (line 267)
+   VINCE_EYE_SCLERA_FILL_ROUGH = [0.355, 0.305, 0.34] (line 269)
+   rough's triple less film's: [0.0750 0.0150 0.0400] | rough's over film's: [1.2679 1.0517 1.1333]
+   line 456: `    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3( ${scleraFill[0].toFixed(4)}, ${scleraFill[1].toFixed(4)}, ${scleraFill[2].toFixed(4)} ) * uEyeLamp * wSclera * wSpecHold;`,
+   line 587: ? tier === "rough"
+   line 589: ? VINCE_EYE_SCLERA_FILL_ROUGH_R
+   line 590: : VINCE_EYE_SCLERA_FILL_ROUGH
+   line 591: : VINCE_EYE_SCLERA_FILL
+   line 622: ? VINCE_EYE_LID_SHADE
+   line 628: ? VINCE_EYE_SCLERA_CAP
+   line 694: const isVinceRoughViewerR = underVince && tier === "rough" && obj.name.startsWith("eyeball_L");
+   line 1053: const lampShadowPx = frame.tier === "rough" ? 1024 : g.lamp.shadowMapPx;
+   line 1355: const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+   line 1498: ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    floa
+   line 1535: if (frame.tier === "rough" && now.neon > 0) {
+   line 1608: const isRoughTier = frame.tier === "rough";
+F2 film | his_eyes 768 x 384 px, 24525 B | eyeball_L 417 points, 736 triangles; eyeball_R 417 points, 736 triangles | eye material clay_eye: {"extensions": {"KHR_materials_clearcoat": {"clearcoatFactor": 1, "clearcoatRoughnessFactor": 0.0949999988079071}}, "pbrMetallicRoughness": {"baseColorTexture": {"index": 3}, "metallicFactor": 0, "roughnessFactor": 0.05000000074505806}}
+   D1 film, the seat's rest still /tmp/vh/lower4/drawB/vince_film_seat_rest.png, note 2's 12 px:
+      his right eye's white x 607..612 y 317..318: cells 768: ball WHITE 768, ball other 0, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [250.0 231.0 230.0] q 2.7, all ball [250.0 231.0 230.0] q 2.7, all cells [250.0 231.0 230.0] q 2.7 | LIT mean RGB [193.8 162.7 156.2], q middle 6.3, R - G 31.2, linear [0.5394 0.3657 0.3346]
+      his left eye's white x 668..673 y 317..318: cells 768: ball WHITE 647, ball other 121, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [243.0 222.0 222.0] q 3.1, all ball [226.0 206.0 206.0] q 3.1, all cells [226.0 206.0 206.0] q 3.1 | LIT mean RGB [182.2 150.2 142.9], q middle 6.5, R - G 32.0, linear [0.5037 0.3308 0.2988]
+   D3 film, controls in the same still:
+      skin under his right eye x 607..612 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [233.0 145.0 131.0] q 17.3 | LIT mean RGB [183.6 135.0 114.9], q middle 11.0, R - G 48.6, linear [0.4771 0.2427 0.1715]
+      skin under his left eye x 668..673 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [243.0 157.0 142.0] q 15.9 | LIT mean RGB [209.2 168.0 149.0], q middle 7.8, R - G 41.2, linear [0.6393 0.3916 0.3006]
+      the stick's lit body: 30 px x 656..672 y 366..376 | LIT mean RGB [235.2 194.1 164.7], q middle 6.8, R - G 41.2, linear [0.8341 0.5420 0.3777]
+   film seat, PURE WHITE px by the raster (still /tmp/vh/lower4/drawB/vince_film_seat_rest.png):
+      his right eye: the ball's points in px x 605..632 y 304..331; ball cells 98.8 px in area; PURE WHITE px 29 (x 607..624 y 315..319) | UNLIT [248.0 231.0 231.0] q 2.4 | LIT mean RGB [185.1 154.8 148.8], q middle 6.3, R - G 30.3, linear [0.4912 0.3313 0.3042] | register: 1.00 of them lit luma 100 or more
+      his left eye: the ball's points in px x 651..678 y 304..330; ball cells 100.4 px in area; PURE WHITE px 29 (x 657..676 y 314..318) | UNLIT [246.0 228.0 227.0] q 2.6 | LIT mean RGB [179.7 149.0 142.2], q middle 6.4, R - G 30.7, linear [0.4642 0.3084 0.2795] | register: 0.97 of them lit luma 100 or more
+   film close, PURE WHITE px by the raster (still /tmp/vh/lower4/drawB/vince_film_close_rest.png):
+      his right eye: the ball's points in px x 374..530 y 102..257; ball cells 3562.9 px in area; PURE WHITE px 1838 (x 377..498 y 158..197) | UNLIT [247.0 230.0 231.0] q 2.4 | LIT mean RGB [180.6 150.9 145.1], q middle 6.3, R - G 29.6, linear [0.4721 0.3196 0.2942] | register: 0.97 of them lit luma 100 or more
+      his left eye: the ball's points in px x 653..806 y 100..255; ball cells 3589.0 px in area; PURE WHITE px 1655 (x 678..804 y 154..192) | UNLIT [246.0 229.0 229.0] q 2.4 | LIT mean RGB [176.3 146.4 139.7], q middle 6.3, R - G 29.9, linear [0.4515 0.3020 0.2740] | register: 0.93 of them lit luma 100 or more
+F2 rough | his_eyes 512 x 256 px, 13465 B | eyeball_L 241 points, 408 triangles; eyeball_R 241 points, 408 triangles | eye material clay_eye: {"extensions": {"KHR_materials_clearcoat": {"clearcoatFactor": 1, "clearcoatRoughnessFactor": 0.0949999988079071}}, "pbrMetallicRoughness": {"baseColorTexture": {"index": 3}, "metallicFactor": 0, "roughnessFactor": 0.05000000074505806}}
+   D1 rough, the seat's rest still /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png, note 2's 12 px:
+      his right eye's white x 607..612 y 317..318: cells 768: ball WHITE 768, ball other 0, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [250.0 231.0 230.0] q 2.7, all ball [250.0 231.0 230.0] q 2.7, all cells [250.0 231.0 230.0] q 2.7 | LIT mean RGB [203.6 165.5 162.7], q middle 7.3, R - G 38.1, linear [0.6019 0.3798 0.3657]
+      his left eye's white x 668..673 y 317..318: cells 768: ball WHITE 645, ball other 123, skin 0, other head 0, nothing 0 | UNLIT ball WHITE [244.0 222.0 222.0] q 3.2, all ball [226.0 206.0 206.0] q 3.1, all cells [226.0 206.0 206.0] q 3.1 | LIT mean RGB [176.8 143.2 139.1], q middle 7.1, R - G 33.6, linear [0.4841 0.3066 0.2884]
+   D3 rough, controls in the same still:
+      skin under his right eye x 607..612 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [232.0 144.0 130.0] q 17.4 | LIT mean RGB [204.1 156.5 136.9], q middle 9.4, R - G 47.6, linear [0.6047 0.3353 0.2502]
+      skin under his left eye x 668..673 y 330..331: cells 768: ball WHITE 0, ball other 0, skin 768, other head 0, nothing 0 | UNLIT ball WHITE [0.0 0.0 0.0] q 0.0, all ball [0.0 0.0 0.0] q 0.0, all cells [243.0 157.0 142.0] q 15.9 | LIT mean RGB [210.0 168.3 149.4], q middle 7.9, R - G 41.7, linear [0.6445 0.3933 0.3024]
+      the stick's lit body: 32 px x 653..673 y 365..378 | LIT mean RGB [236.6 195.6 166.1], q middle 6.8, R - G 41.0, linear [0.8451 0.5515 0.3850]
+   rough seat, PURE WHITE px by the raster (still /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png):
+      his right eye: the ball's points in px x 605..632 y 304..331; ball cells 101.5 px in area; PURE WHITE px 33 (x 606..624 y 315..320) | UNLIT [248.0 230.0 230.0] q 2.5 | LIT mean RGB [194.5 157.0 154.5], q middle 7.4, R - G 37.5, linear [0.5467 0.3409 0.3297] | register: 1.00 of them lit luma 100 or more
+      his left eye: the ball's points in px x 651..678 y 304..330; ball cells 98.1 px in area; PURE WHITE px 28 (x 657..676 y 314..318) | UNLIT [246.0 228.0 228.0] q 2.6 | LIT mean RGB [184.9 150.8 145.6], q middle 6.9, R - G 34.1, linear [0.4923 0.3152 0.2930] | register: 1.00 of them lit luma 100 or more
+   rough close, PURE WHITE px by the raster (still /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png):
+      his right eye: the ball's points in px x 374..530 y 102..257; ball cells 3652.9 px in area; PURE WHITE px 1906 (x 376..497 y 159..200) | UNLIT [246.0 230.0 231.0] q 2.3 | LIT mean RGB [191.2 154.3 151.9], q middle 7.4, R - G 36.8, linear [0.5323 0.3335 0.3229] | register: 0.99 of them lit luma 100 or more
+      his left eye: the ball's points in px x 653..806 y 100..255; ball cells 3514.7 px in area; PURE WHITE px 1600 (x 680..803 y 155..193) | UNLIT [246.0 229.0 229.0] q 2.4 | LIT mean RGB [182.3 149.2 143.7], q middle 6.8, R - G 33.1, linear [0.4825 0.3122 0.2889] | register: 0.96 of them lit luma 100 or more
+THE SAME PX ON BOTH TIERS (pure white on both), rough over film by channel in linear light; the triples' own: R 1.268, G 1.052, B 1.133
+   seat, his right eye: 29 px | UNLIT film [248.0 231.0 231.0] q 2.4, rough [248.0 231.0 231.0] q 2.4 | LIT film [185.1 154.8 148.8] q 6.3 R-G 30.3, rough [195.7 158.1 155.7] q 7.4 R-G 37.6 | linear rough over film: R 1.128, G 1.045, B 1.102 | linear rough less film [0.0630 0.0151 0.0309]
+   seat, his left eye: 28 px | UNLIT film [246.0 228.0 228.0] q 2.6, rough [246.0 228.0 228.0] q 2.6 | LIT film [180.5 149.9 143.1] q 6.4 R-G 30.6, rough [184.9 150.8 145.6] q 6.9 R-G 34.1 | linear rough over film: R 1.051, G 1.010, B 1.035 | linear rough less film [0.0238 0.0032 0.0100] | of them lit luma 100 or more on both: 27 px: film q 6.4, rough q 6.9, rough over film R 1.049, G 1.009, B 1.034
+   close, his right eye: 1786 px | UNLIT film [247.0 230.0 231.0] q 2.4, rough [247.0 230.0 231.0] q 2.4 | LIT film [181.7 152.0 146.3] q 6.2 R-G 29.7, rough [191.8 155.0 152.6] q 7.4 R-G 36.8 | linear rough over film: R 1.122, G 1.039, B 1.092 | linear rough less film [0.0581 0.0128 0.0274] | of them lit luma 100 or more on both: 1748 px: film q 6.2, rough q 7.4, rough over film R 1.120, G 1.038, B 1.091
+   close, his left eye: 1571 px | UNLIT film [246.0 229.0 229.0] q 2.4, rough [246.0 229.0 229.0] q 2.4 | LIT film [177.8 147.9 141.2] q 6.3 R-G 29.9, rough [182.5 149.4 143.9] q 6.8 R-G 33.1 | linear rough over film: R 1.054, G 1.018, B 1.037 | linear rough less film [0.0249 0.0055 0.0104] | of them lit luma 100 or more on both: 1469 px: film q 6.3, rough q 6.8, rough over film R 1.050, G 1.014, B 1.034
+   seat, note 2's 12 px, his right eye: linear rough over film: R 1.116, G 1.038, B 1.093
+   seat, note 2's 12 px, his left eye: linear rough over film: R 0.961, G 0.927, B 0.965
+rerun_on: names given the join's file: /tmp/vh/game/src/world/lights.ts x1; /tmp/vh/lower4/drawB/vince_film_close_rest.png x1; /tmp/vh/lower4/drawB/vince_film_seat_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png x1; /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png x1; /tmp/vh/pw/restb.film.json x2; /tmp/vh/pw/restb.rough.json x2; public/assets/men/vince-head.film.glb x6
+rerun_on: names of MAP never opened: []
+rerun_on: other files opened: pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x6
+exit 0 in 24 s
+AFTER 11:25:38 AM: mem avail 7100 MB; root free 1895M; shm free 3896M
