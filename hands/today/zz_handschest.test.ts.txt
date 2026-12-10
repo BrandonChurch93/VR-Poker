@@ -1,0 +1,93 @@
+// SCRATCH PROBE, never committed (the lead's B4749 (3)): how far each hand goes with the chest, per man, under
+// Vince's breath act on D2.r04 and under the laugh, at the tick the chest has gone furthest.
+import * as THREE from "three";
+import { writeFileSync } from "node:fs";
+import { afterAll, describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { isBreathRow } from "../src/scenes/men/breathact";
+import { fanDownAt, holdsGlassAt } from "../src/scenes/men/holds";
+import { MEN, seatThree, type Man, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
+import { TABLE } from "../src/scenes/table/layout";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEED = Number(process.env.SEED ?? 1987);
+const OUT = process.env.OUT ?? `/tmp/gen/wr/hands/hands.s${SEED}.txt`;
+const MOST = Number(process.env.MOST ?? 3);
+type Drawer = { root: THREE.Object3D; clips?: ReadonlyMap<string, { steps: number }>; drawAt(w: World, tick: number, o?: object): { now?: { name: string; step: number; as: string }; drawn?: { name: string; step: number; as: string }; laughOver?: number; breathAct?: number } };
+type P = { chest: THREE.Vector3; L: THREE.Vector3; R: THREE.Vector3 };
+type Rec = { man: Man; id: string; since: number; end: number; kind: "breath act" | "laugh"; base: P; baseWhat: string; best: number; line: string; n: number };
+let seated: SeatedMen | null = null;
+afterAll(() => seated?.leave());
+const mm = (x: number): string => (x * 1000).toFixed(2);
+
+describe("probe: the hands against the chest", () => {
+  it(`seed ${SEED}`, async () => {
+    await readTheList();
+    seated = await seatThree("rough", true);
+    const s3 = seated;
+    const chestOf = {} as Record<Man, THREE.Object3D>;
+    for (const m of MEN) chestOf[m] = s3.men[m].root.getObjectByName("chest")!;
+    const at = (o: THREE.Object3D): THREE.Vector3 => o.getWorldPosition(new THREE.Vector3());
+    const read = (m: Man): P => ({ chest: at(chestOf[m]), L: at(s3.bones[m].L), R: at(s3.bones[m].R) });
+    const night = startNight({ preset: "night.first" as never, seed: SEED, mode: "capture", autoplay: true });
+    const out: string[] = [`seed ${SEED}, rough; the felt's top y ${TABLE.feltY} m; travel: breath act = from the same tick drawn without the act; laugh = from where the bone stood on the first tick his action is the laugh, read while it is`];
+    const open: Rec[] = [];
+    const count: Record<string, number> = {};
+    const was: Record<string, number> = {};
+    const w0 = night.engine.world as World;
+    while (!w0.game.over && w0.tick < 400_000) {
+      night.engine.step(1);
+      const w = night.engine.world as World, tick = w.tick;
+      for (const m of MEN) {
+        const s = w.men[m];
+        const breath = m === "Vince" && isBreathRow(s.lineId);
+        const laugh = !breath && s.action === "laugh" && !(m === "Vince" && isBreathRow(s.lastLineId));
+        if (!breath && !laugh) continue;
+        const from = breath ? s.lineSince : s.actionSince;
+        if (was[`${m}${breath}`] === from) continue;
+        was[`${m}${breath}`] = from;
+        const id = breath ? s.lineId! : `(his row ${s.lineId ?? s.lastLineId ?? "none"})`;
+        const kind = breath ? "breath act" : "laugh";
+        const key = `${m}|${kind}`;
+        if ((count[key] ?? 0) >= MOST) continue;
+        count[key] = (count[key] ?? 0) + 1;
+        const man = s3.men[m] as unknown as Drawer;
+        man.drawAt(w, tick);
+        const b = read(m);
+        open.push({ man: m, id, since: from, end: breath ? from + 48 : s.actionUntil, kind, base: b, baseWhat: `first read on tick ${tick}, his action ${s.action} from ${s.actionSince} to ${s.actionUntil}; then the wrists stand L ${mm(b.L.y - TABLE.feltY)} and R ${mm(b.R.y - TABLE.feltY)} mm over the felt`, best: -1, line: "", n: 0 });
+      }
+      for (let i = open.length - 1; i >= 0; i--) {
+        const e = open[i]!;
+        if (tick > e.end || (e.kind === "laugh" && (w.men[e.man].action !== "laugh" || w.men[e.man].actionSince !== e.since))) {
+          out.push(`${e.man} ${e.kind} ${e.id} from ${e.since} (${e.end - e.since} ticks; ${e.baseWhat}; ${e.n} ticks read): ${e.line || "the chest never moved"}`);
+          open.splice(i, 1);
+          continue;
+        }
+        const man = s3.men[e.man] as unknown as Drawer;
+        let base = e.base;
+        if (e.kind === "breath act") { man.drawAt(w, tick, { breathAct: false }); base = read(e.man); }
+        const shown = man.drawAt(w, tick);
+        const p = read(e.man);
+        e.n++;
+        const c = p.chest.distanceTo(base.chest);
+        if (c > e.best + 1e-9) {
+          e.best = c;
+          const now = shown.drawn ?? shown.now;
+          const s = w.men[e.man];
+          const low = (side: "L" | "R"): string => {
+            let y = Infinity, name = "";
+            s3.bones[e.man][side].traverse((o) => { const v = at(o).y; if (v < y) { y = v; name = o.name; } });
+            return `${name} ${mm(y - TABLE.feltY)} mm over the felt`;
+          };
+          const hand = (side: "L" | "R"): string => `hand ${side} ${mm(p[side].distanceTo(base[side]))} mm (down ${mm(base[side].y - p[side].y)}) = ${(p[side].distanceTo(base[side]) / c).toFixed(2)} of the chest's, its wrist ${mm(p[side].y - TABLE.feltY)} mm over the felt, its lowest bone ${low(side)}`;
+          const held = e.man === "Sal" || !now ? "" : `; fan down ${man.clips ? fanDownAt(e.man as "Vince", now, man.clips) : "?"}, glass in the right hand ${holdsGlassAt(e.man as "Vince", now, s3.steps[now.name])}`;
+          e.line = `greatest on +${tick - e.since}: chest ${mm(c)} mm (down ${mm(base.chest.y - p.chest.y)}); ${hand("L")}; ${hand("R")}; drawn ${now ? `${now.name} step ${now.step} ${now.as}` : "?"}; his action ${s.action}${shown.laughOver ? `, a laugh laid over ${shown.laughOver.toFixed(2)}` : ""}${shown.breathAct ? `, breath act ${shown.breathAct.toFixed(2)}` : ""}${held}`;
+        }
+      }
+    }
+    for (const e of open) out.push(`${e.man} ${e.kind} ${e.id} from ${e.since} (open at the night's end): ${e.line}`);
+    writeFileSync(OUT, out.join("\n") + "\n");
+    console.log(out.join("\n"));
+  }, 240_000);
+});
