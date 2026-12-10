@@ -49,6 +49,8 @@ const boneOf = (man: Man, name: string): THREE.Object3D => {
   return found;
 };
 const mm = (v: THREE.Vector3): number[] => [v.x, v.y, v.z].map((x) => Math.round(x * 1e6) / 1e3);
+// PROBE_TIER=film lays the men's film bodies and heads in place of the rough ones (the steps asked stay the rough trace's).
+const TIER: "rough" | "film" = process.env.PROBE_TIER === "film" ? "film" : "rough";
 const stage = async (seed: number) => {
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
   const held = new Map<string, unknown>();
@@ -57,9 +59,9 @@ const stage = async (seed: number) => {
   const piles: Record<string, unknown> = {};
   const make = async (who: Who): Promise<Man> => {
     const f = who.toLowerCase();
-    const b = await parseGlb(repoPath("public", "assets", "men", `${f}-body.rough.glb`));
-    const h = await parseGlb(repoPath("public", "assets", "men", `${f}-head.rough.glb`));
-    const o = { config, body: b.scene, animations: b.animations, tier: "rough", head: headOf(who, "rough", h.scene), lines, stepped: true } as never;
+    const b = await parseGlb(repoPath("public", "assets", "men", `${f}-body.${TIER}.glb`));
+    const h = await parseGlb(repoPath("public", "assets", "men", `${f}-head.${TIER}.glb`));
+    const o = { config, body: b.scene, animations: b.animations, tier: TIER, head: headOf(who, TIER, h.scene), lines, stepped: true } as never;
     const m = who === "Donnie" ? joinDonnie(o) : joinVince(o);
     if (who === "Donnie") seatDonnie(m as never, config); else seatVince(m as never, config);
     const r = who === "Donnie" ? reachDonnie(m as never, config) : reachVince(m as never, config);

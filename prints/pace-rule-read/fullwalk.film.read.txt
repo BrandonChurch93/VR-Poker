@@ -1,0 +1,31 @@
+W5 AND W5-POT AT THE FILM TIER (the tier W5's bar left UNKNOWN). Written 9:47 PM MT, Wed Dec 9 2026 (TZ=America/Boise date).
+Base 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950 beside the full walk 68c9eb2579cad25a0bdb457c40decaada7a10ea2 (scratch, named to no one). Each a count on a
+clean commit plus one probe file (mode own of probes/zz.walkhands.test.ts.txt as of this commit, PROBE_TIER=film: the men's bodies and heads
+asked by name as <man>-body.film.glb and <man>-head.film.glb, tier "film"), not a proof. tsc 0, 2 passed (2), 56 s and 57 s.
+WHAT THIS IS NOT: the steps read are the ROUGH trace's (every whole step where the rough full walk's turn is further from the base's than the
+8.0 mm line, and every step of pull in the pot); no trace of the nights was made at the film tier, so W6 and W11 are NOT READ at the film tier.
+
+READ:
+- 366 + 212 steps on each commit, 0 lost. On both commits the turn drawn at the film tier is the rough tier's on every row (0 rows off the steps file's).
+- Film against rough on the base: a wrist differs on 1 of 578 rows (Vince, ante.0, push-a-bet.1 step 7, tick 86140, seed 1987: 0.547 mm, the hold the
+  same 0.547 mm); the chest on none. That one row is the only sign in the numbers that another body was drawn; no cause named.
+- W5 at the film tier: over 8.0 mm on 0 steps in each of the 24 lines; the lines equal the rough tier's print line for line (fullwalk.read.txt).
+  The slide along the top, no bar: Vince 10.593 mm, Donnie 9.110 mm.
+- W5-POT at the film tier: NOT MET by name, the rough tier's numbers: Vince's right 7.001 and 7.503 mm farther from the nearest thing, Donnie's left
+  6.394 and 4.147 mm, Vince's left 0.934 and 0.938 mm, Donnie's right 0.023 mm on seed 1987 and none on seed 2.
+
+THE POT'S LINES (ownmerge.py fwfilm basefilm):
+  seed 1987: rows base 366, fwfilm 366 | lost 0 / 0 | read on both 366 | another action on the step 0, another clip step 0 | the probe's turn off the steps file's on 0 | rows for the hands' reader 144
+    W5-POT seed 1987 Donnie: whole steps of pull in the pot 207, with no pot thing of his 0, the things drawn elsewhere on the build 0, the turn differs on 6 (most 0.8287 degree)
+      hand L: farther from the nearest thing than on the base on 4 steps, the most 6.394 mm (32924, 'pull-in-the-pot.1@11', 163.336, 169.731, 0.8287) | farther from any thing at most 6.876 mm | the base's nearest 147.341 mm, the build's there 147.341 mm (51644, 'pull-in-the-pot.1@15', 24)
+      hand R: farther from the nearest thing than on the base on 2 steps, the most 0.023 mm (51600, 'pull-in-the-pot.1@4', 125.195, 125.218, 0.0052) | farther from any thing at most 1.539 mm | the base's nearest 18.860 mm, the build's there 18.860 mm (51616, 'pull-in-the-pot.1@8', 24)
+    W5-POT seed 1987 Vince: whole steps of pull in the pot 26, with no pot thing of his 0, the things drawn elsewhere on the build 0, the turn differs on 5 (most 1.0107 degree)
+      hand L: farther from the nearest thing than on the base on 3 steps, the most 0.934 mm (19984, 'pull-in-the-pot.1@6', 274.099, 275.033, 0.123) | farther from any thing at most 1.113 mm | the base's nearest 250.810 mm, the build's there 250.810 mm (20056, 'pull-in-the-pot.1@24', 33)
+      hand R: farther from the nearest thing than on the base on 2 steps, the most 7.001 mm (20004, 'pull-in-the-pot.1@11', 78.052, 85.053, 1.0107) | farther from any thing at most 8.199 mm | the base's nearest 78.052 mm, the build's there 85.053 mm (20004, 'pull-in-the-pot.1@11', 33)
+  seed 2: rows base 212, fwfilm 212 | lost 0 / 0 | read on both 212 | another action on the step 0, another clip step 0 | the probe's turn off the steps file's on 0 | rows for the hands' reader 48
+    W5-POT seed 2 Donnie: whole steps of pull in the pot 95, with no pot thing of his 0, the things drawn elsewhere on the build 0, the turn differs on 4 (most 0.5569 degree)
+      hand L: farther from the nearest thing than on the base on 4 steps, the most 4.147 mm (22684, 'pull-in-the-pot.3@7', 188.932, 193.079, 0.5569) | farther from any thing at most 4.435 mm | the base's nearest 147.909 mm, the build's there 147.909 mm (62168, 'pull-in-the-pot.3@18', 12)
+      hand R: farther from the nearest thing than on the base on 0 steps, the most 0.000 mm None | farther from any thing at most 1.805 mm | the base's nearest 45.561 mm, the build's there 45.561 mm (62128, 'pull-in-the-pot.3@8', 12)
+    W5-POT seed 2 Vince: whole steps of pull in the pot 78, with no pot thing of his 0, the things drawn elsewhere on the build 0, the turn differs on 5 (most 1.0107 degree)
+      hand L: farther from the nearest thing than on the base on 3 steps, the most 0.938 mm (33656, 'pull-in-the-pot.1@6', 273.427, 274.366, 0.123) | farther from any thing at most 1.097 mm | the base's nearest 245.358 mm, the build's there 245.358 mm (52544, 'pull-in-the-pot.1@24', 11)
+      hand R: farther from the nearest thing than on the base on 2 steps, the most 7.503 mm (33676, 'pull-in-the-pot.1@11', 73.805, 81.308, 1.0107) | farther from any thing at most 8.112 mm | the base's nearest 56.109 mm, the build's there 56.109 mm (39488, 'pull-in-the-pot.1@10', 17)
