@@ -95,3 +95,92 @@ describe("the frame's whole count on a heavy held snap, rough tier (the lead's B
     expect(whole.calls, "draws of the snap's frame, the page's count and the lens's part together").toBeLessThanOrEqual(budget.drawCalls);
   });
 });
+
+// THE SHOP'S SHARE ON THE SAME NIGHT, THE CAMERA LEFT ON THE TABLE (no made-up pose; the order of buys is made up).
+//
+// The bar is config budgets.rough.shares.shop.draws, read from the file, no new number. The count is the one
+// tests/shop.flaredraws.browser.test.ts makes (the lead's B4000 (2a)): the renderer's count of the frame, less its
+// count of the same frame drawn with every shape under a group whose name starts "shop." not seen; both passes are
+// in it. The page's own measure read the shop's scene at 10 on tick 1456 and 13 on tick 1458 (MEASURED Dec 10,
+// scratch, /tmp/fg/lv/heavy33b.log), and 2 more for the camera lying on the table, which that measure lays to the
+// table and this count lays to the shop by its name.
+//
+// NO MEND IS MADE HERE. The row is written to be seen failing.
+interface ShopCount { renderer: number; withoutShop: number; shop: number; shapes: { name: string; casts: boolean }[] }
+const shopCount = (page: Page, tick: number): Promise<ShopCount> =>
+  page.evaluate(
+    async ({ frame }: { frame: number }) => {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
+      const w = window as any;
+      const v = w.vrPoker;
+      let scene = w.vrPokerWorld.lights.group;
+      while (scene.parent) scene = scene.parent;
+      const game = scene.getObjectByName("the game");
+      const all: { o: any; mask: number; shop: boolean; name: string }[] = [];
+      const walk = (o: any, path: string[], seen: boolean): void => {
+        const here = seen && o.visible;
+        const p = [...path, String(o.name ?? "")];
+        if (here && (o.isMesh || o.isPoints || o.isLine || o.isSprite)) all.push({ o, mask: o.layers.mask, shop: p.some((x) => x.startsWith("shop.")), name: p.filter((x) => x.length > 0).slice(-2).join("/") });
+        for (const c of o.children) walk(c, p, here);
+      };
+      for (const c of game.children) walk(c, [], game.visible);
+      const draws = async (keep: (x: { shop: boolean }) => boolean): Promise<number> => {
+        for (const x of all) x.o.layers.mask = keep(x) ? x.mask : 0;
+        await v.still("eyes", frame);
+        return Number(v.stats().calls);
+      };
+      const renderer = await draws(() => true);
+      const withoutShop = await draws((x) => !x.shop);
+      await draws(() => true);
+      return { renderer, withoutShop, shop: renderer - withoutShop, shapes: all.filter((x) => x.shop).map((x) => ({ name: x.name, casts: x.o.castShadow === true })) };
+      /* eslint-enable @typescript-eslint/no-explicit-any */
+    },
+    { frame: frameOf(tick) },
+  );
+
+describe("the shop's share of the frame's draws on the same night, the camera on the table, rough tier (config budgets.rough.shares.shop.draws)", () => {
+  const share = config.budgets.rough.shares.shop.draws;
+  const onTheTable: Script = script.filter((row) => !("right" in row));
+  let page: Page | null = null;
+  let close: (() => Promise<void>) | null = null;
+  afterAll(async () => {
+    if (close) await close();
+  });
+  const told = (tick: number, c: ShopCount): string =>
+    `MEASURED rough, tick ${tick}, the camera on the table: the renderer counts ${c.renderer} draws, ${c.withoutShop} without the shop's shapes; the shop ${c.shop} against its share of ${share}. ` +
+    `The shop's shapes seen, ${c.shapes.length} (a star: it casts a shadow): ${c.shapes.map((x) => x.name + (x.casts ? "*" : "")).join("; ")}.`;
+
+  it("not on nothing: the page opens on the rough tier and takes the night's script with no held hand in it", async () => {
+    expect(onTheTable.length, "the two rows of the held hand are left out").toBe(script.length - 2);
+    const opened = await openPage({ ...SIZE, tier: "rough", seed: config.seed, query: { preset: PRESET } });
+    close = opened.close;
+    page = opened.page as Page;
+    await load(page, onTheTable, T + 20);
+    expect(page).not.toBeNull();
+  });
+
+  it(`the frame before the snap's (tick ${T}): the shop draws no more than its share of ${share}`, async () => {
+    expect(page, "the page of the row before").not.toBeNull();
+    const s = await shot(page!, { frame: frameOf(T) }, null);
+    expect(s.tick, "the still is of its own tick").toBe(T);
+    expect(s.holder, "no hand holds the camera's thing").toBeNull();
+    expect(s.flare, "the flare burns").not.toBeNull();
+    const c = await shopCount(page!, T);
+    console.log(told(T, c));
+    expect(c.shapes.length, "shapes of the shop are seen").toBeGreaterThan(0);
+    expect(c.shop, `tick ${T}: the shop's draws`).toBeLessThanOrEqual(share);
+  });
+
+  it(`the snap's first frame (tick ${T + PER}): the shop draws no more than its share of ${share}`, async () => {
+    expect(page, "the page of the row before").not.toBeNull();
+    const s = await shot(page!, { frame: frameOf(T + PER) }, null);
+    expect(s.tick, "the still is of its own tick").toBe(T + PER);
+    expect(s.rows.map((r) => r.tick), "the snap's frame holds the snap's one row").toEqual([T]);
+    expect(s.holder, "no hand holds the camera's thing").toBeNull();
+    expect(s.flare, "the flare burns").not.toBeNull();
+    const c = await shopCount(page!, T + PER);
+    console.log(told(T + PER, c));
+    expect(c.shapes.length, "shapes of the shop are seen").toBeGreaterThan(0);
+    expect(c.shop, `tick ${T + PER}: the shop's draws`).toBeLessThanOrEqual(share);
+  });
+});
