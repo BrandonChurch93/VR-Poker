@@ -6178,3 +6178,5 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - PR118 (`n27_prio.keep118`) put to the chain at 11:47 AM: `--project browser tests/engine.headset.test.ts` (1 file) alone on 3d532969; disk 1,250 MB before; 0 chrome or vitest processes before.
 - A slip to own: this notes commit comes 20 minutes after the last (11:27 AM), at the edge of the 20.
 - Clock reads: 11:47:39, 11:47:58 AM.
+- PR118 ended (MEASURED): `npx vitest run --project browser tests/engine.headset.test.ts` (1 file) alone on 3d532969, 11:47:58 to 11:54:47 AM: exit 0, 8 of 8 passed, 0 failed, 0 skipped, 407.02 s; status 0 lines; disk 1,249 MB after. The two rows read red by the third reader at 11:46 AM passed here (137,096 ms and 122,897 ms). Three readings of the file on this hash: two green (the third reader's first whole, STATED; mine alone, MEASURED), one red in two rows (his second whole, STATED). Red by turns; cause UNKNOWN.
+- (1767) to the lead after a clock read of 11:54:52 AM. The tip stays 3d532969; nothing moved or laid; no owner mailed. Next mail (1768); next chain prio PR119.
