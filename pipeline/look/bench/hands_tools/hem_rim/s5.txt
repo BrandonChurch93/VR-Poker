@@ -1,0 +1,8 @@
+v_std rough: patches 0.018 (0.035 at most); ribs 0.34 (0.6 at most); shade 0.53 (0.5 to 0.74); darkest at v 0.1963 (0.196 to 0.204); face 1.28 of the cuff (0.85 at least)
+v_m97 rough: patches 0.018 (0.035 at most); ribs 0.16 (0.6 at most); shade 0.46 (0.5 to 0.74); darkest at v 0.1963 (0.196 to 0.204); face 1.27 of the cuff (0.85 at least)
+v_w60 rough: patches 0.018 (0.035 at most); ribs 0.33 (0.6 at most); shade 0.53 (0.5 to 0.74); darkest at v 0.1963 (0.196 to 0.204); face 1.28 of the cuff (0.85 at least)
+u_08_30_18_18 rough: patches 0.018 (0.035 at most); ribs 0.34 (0.6 at most); shade 0.53 (0.5 to 0.74); darkest at v 0.1963 (0.196 to 0.204); face 1.28 of the cuff (0.85 at least)
+u_08_28_18_18 rough: patches 0.018 (0.035 at most); ribs 0.34 (0.6 at most); shade 0.53 (0.5 to 0.74); darkest at v 0.1963 (0.196 to 0.204); face 1.28 of the cuff (0.85 at least)
+u_08_30_18_18 film: patches 0.015 (0.035 at most); ribs 0.35 (0.6 at most); shade 0.55 (0.5 to 0.74); darkest at v 0.1968 (0.196 to 0.204); face 1.40 of the cuff (0.85 at least)
+u_12_28_18_18 film: patches 0.015 (0.035 at most); ribs 0.35 (0.6 at most); shade 0.55 (0.5 to 0.74); darkest at v 0.1968 (0.196 to 0.204); face 1.40 of the cuff (0.85 at least)
+u_10_28_18_18 film: patches 0.015 (0.035 at most); ribs 0.35 (0.6 at most); shade 0.55 (0.5 to 0.74); darkest at v 0.1968 (0.196 to 0.204); face 1.40 of the cuff (0.85 at least)

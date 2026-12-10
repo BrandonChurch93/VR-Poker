@@ -1,0 +1,13 @@
+--- /tmp/wp/b1/lean_build.py	2026-12-10 16:19:07.305806628 +0000
++++ /tmp/wp/b1/lean_build_f.py	2026-12-10 16:34:55.985806628 +0000
+@@ -793,8 +793,8 @@
+     h_denim = np.clip(0.52 * weave_h - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
+     paths["denim_normal"] = os.path.join(TEX_DIR, "denim_normal.png")
+     _ck = float(os.environ.get("HANDS_CREASE_K", "0"))   # reads only
+-    if _ck and level == "rough":
+-        height_to_normal_png(h_denim * 3.4 - _ck * 4.0 * crease_field(uu, vv), strength=1.0, out_path=paths["denim_normal"])
++    if _ck:
++        height_to_normal_png(h_denim * 3.4 - _ck * 4.0 * float(os.environ.get("HANDS_CREASE_FILM", "1")) * crease_field(uu, vv), strength=1.0, out_path=paths["denim_normal"])
+     else:
+         height_to_normal_png(h_denim, strength=3.4, out_path=paths["denim_normal"])
+ 

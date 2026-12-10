@@ -1,0 +1,37 @@
+--- pipeline/blender/hands/build_hands.py	2026-12-10 15:52:29.169806628 +0000
++++ /tmp/wp/hemr/hem_build.py	2026-12-10 17:20:58.629806628 +0000
+@@ -166,12 +166,12 @@
+ # The hem's edge over the sleeve in the cloth's colour sheet (ruling B2522, 4: "along the seam a rope of even beads
+ # with a dark gap line under it that the copy does not have"). tests/hands.cuff-hem-edge.test.ts holds what they give.
+ HEM_RIM_EVEN = 0.20      # the pale rim on the hem's edge: the same along the whole seam
+-HEM_SHADE_V = 0.1968     # the darkest line of the shade under the hem, the sheet's v: at the foot of the hem's step, on
++HEM_SHADE_V = float(os.environ.get("HANDS_HEM_SHADE_V", "0.1968"))     # the darkest line of the shade under the hem, the sheet's v: at the foot of the hem's step, on
+                          # the sleeve's first strip under it (v 0.196 to 0.204), not on the step's face (v 0.192 to 0.196)
+-HEM_SHADE_W_UP = 0.0012  # how fast it dies toward the face (a half width, v)
+-HEM_SHADE_W = 0.0045     # and down the sleeve: a cast shade, darkest in the corner, gone 3 mm down
+-HEM_SHADE_MIX = 0.90     # how far the cloth goes over to the shade's one colour at the middle
+-HEM_SHADE_OF = 0.60      # that colour, as a share of the warp's
++HEM_SHADE_W_UP = float(os.environ.get("HANDS_HEM_SHADE_W_UP", "0.0012"))  # how fast it dies toward the face (a half width, v)
++HEM_SHADE_W = float(os.environ.get("HANDS_HEM_SHADE_W", "0.0045"))     # and down the sleeve: a cast shade, darkest in the corner, gone 3 mm down
++HEM_SHADE_MIX = float(os.environ.get("HANDS_HEM_SHADE_MIX", "0.90"))     # how far the cloth goes over to the shade's one colour at the middle
++HEM_SHADE_OF = float(os.environ.get("HANDS_HEM_SHADE_OF", "0.60"))      # that colour, as a share of the warp's
+ # How far the left cuff's lip arches back at the middle of the back of the wrist, metres (11 mm with the watch at
+ # y_b = -0.002; 10.5 mm more with the watch 10.5 mm further up the arm).
+ WATCH_LIP_BACK_M = 0.0215
+@@ -673,10 +673,15 @@
+     fray_patch = np.clip((fray_n - 0.35) / 0.65, 0.0, 1.0)
+     fray_mask = (
+         np.exp(-((vv - 0.008) / 0.0036) ** 2) * (0.20 + 0.80 * fray_patch)
+-        + np.exp(-((vv - 0.189) / 0.0036) ** 2) * HEM_RIM_EVEN
++        + np.exp(-((vv - float(os.environ.get("HANDS_HEM_RIM_V", "0.189"))) / float(os.environ.get("HANDS_HEM_RIM_W", "0.0036"))) ** 2) * float(os.environ.get("HANDS_HEM_RIM", HEM_RIM_EVEN))
+     )
+     fray_mask = np.clip(fray_mask * 0.44, 0.0, 0.48)[..., None]
+     denim_lin = denim_lin * (1.0 - fray_mask) + fray_col[None, None, :] * fray_mask
++    _hl = os.environ.get("HANDS_HEM_LIP", "")   # reads only: "v:mix,v:mix,..." a pale lip, straight lines between the knots, nothing outside them
++    if _hl:
++        _kv = [float(p.split(":")[0]) for p in _hl.split(",")]; _km = [float(p.split(":")[1]) for p in _hl.split(",")]
++        hem_lip = np.interp(vv, _kv, _km, left=0.0, right=0.0)[..., None]
++        denim_lin = denim_lin * (1.0 - hem_lip) + fray_col[None, None, :] * hem_lip
+ 
+     # The shade under the hem (v = HEM_SHADE_V) and the placket's overlapping edge (u = 0.465). The hem's was the
+     # colour times 0.42 over 0.0040 of v: the pale ribs ran on through it at 0.8 of their size on the cuff, and from

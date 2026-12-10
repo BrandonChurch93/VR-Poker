@@ -108,3 +108,20 @@ measured again for this page.
   share in 0 of 6, and its normal picture is 708,947 B against 700,000.
 - No build is made. A build of this kind is a trial and waits on the lead's word; the reads go on with film and
   other frames.
+
+
+## Added 10:42 MT (no row above is taken away)
+
+- The hem's rows, the rim (H1n) and the last 3 px (H3n): read on pages fed from /tmp, both tiers
+  (HEM_RIM_PAGE_READ.md in hem_rim/). No bar is called MET on it and no row is moved. Both stay NOT MET by name on
+  ad2d9f1e: rim 1.215 to 1.233 rough, 1.135 to 1.177 film against 1.279 to 1.403; last 3 px 0.753 to 0.790 rough,
+  0.767 to 0.781 film against 0.936 to 1.168.
+- What the read says: with the old rim out and a lip of four steps by v, one form of those read on both tiers
+  (0.08, 0.30, 0.18, 0.18) reads every row inside on the right cuff's four lines, at the bar's end on rough
+  (last 3 px 1.168). Red beside it: the left cuff, which no bar reads, loses its dark line under the hem
+  (0.751 to 0.891 rough, 0.869 to 0.970 film), and the shade that brings it back takes the right cuff out of
+  its own bar.
+- No build is made. The hem's lip trial had its last draw (B5251 (3)); a build of this form is a new trial and
+  waits on the lead's word.
+- The band on the film page and the creases' bytes in the film's normal picture are in the same file: the creases
+  are over the film's byte bar at every depth read (1,104,463 B at a quarter depth against 1,100,000).

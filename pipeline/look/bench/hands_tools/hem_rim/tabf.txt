@@ -1,0 +1,5 @@
+after_all_back | right: 11.9, 10.2, 0.28, 0.26; band 5.8 | left: 53.3, 8.6, 0.53, 0.28; band 2.4 | missed: F1 right, F2 right, F4 right, B1 right, F2 left, F3 left, F4 left, B1 left
+as_it_stands | right: 11.9, 10.2, 0.28, 0.26; band 5.8 | left: 53.3, 8.6, 0.53, 0.28; band 2.4 | missed: F1 right, F2 right, F4 right, B1 right, F2 left, F3 left, F4 left, B1 left
+c14_12_6 | right: 12.5, 9.7, 0.34, 0.27; band 2.5 | left: 65.9, 8.0, 0.66, 0.32; band 1.3 | missed: F1 right, F2 right, F4 right, B1 right, F1 left, F3 left, F4 left
+c8_20_0 | right: 88.6, 8.9, 0.69, 0.26; band 1.1 | left: 84.8, 8.7, 0.76, 0.31; band 2.5 | missed: F1 right, F2 right, F3 right, F4 right, F1 left, F2 left, F3 left, F4 left, B1 left
+null | right: 11.9, 10.2, 0.28, 0.26; band 5.8 | left: 53.3, 8.6, 0.53, 0.28; band 2.4 | missed: F1 right, F2 right, F4 right, B1 right, F2 left, F3 left, F4 left, B1 left
