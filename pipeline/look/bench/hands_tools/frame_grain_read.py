@@ -1,4 +1,6 @@
 # Is the copies' grain on the skin the skin's own, or the whole picture's? By tiles of the same size over the whole copy:
+import sys as _s
+DIV = float(_s.argv[1]) if len(_s.argv) > 1 else 60.0
 # the grain (as before: the light over its own middle in a square a 60th of the hand's width, less 1; the spread by the middle
 # absolute deviation) on tiles all skin (no line, away from the edge) against tiles with no skin at all, at the same light.
 # Also in coded values (the picture's own 0 to 255), where an even grain laid after the tone curve would read alike at every light.
@@ -12,7 +14,7 @@ def mad(v): return 1.2533 * np.mean(np.abs(v - np.median(v)))
 def copy(name, pic, w, hands):
     a = np.asarray(Image.open(AP + pic).convert("RGB")).astype(float); L = lin(a); Y = 0.2126 * L[..., 0] + 0.7152 * L[..., 1] + 0.0722 * L[..., 2]; C = 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]; ai = a.astype(int)
     skin = (ai[..., 0] > ai[..., 2] + 25) & (ai[..., 0] > ai[..., 1] + 10) & (ai[..., 1] > ai[..., 2]); skin_o = ndimage.binary_opening(skin, iterations=2)
-    s60 = max(3, int(round(w / 60)) | 1); s25 = max(5, int(round(w / 25)) | 1); res = Y / np.maximum(ndimage.median_filter(Y, size=s60), 1e-4) - 1; resc = C - ndimage.median_filter(C, size=s60)
+    s60 = max(3, int(round(w / DIV)) | 1); s25 = max(5, int(round(w / 25)) | 1); res = Y / np.maximum(ndimage.median_filter(Y, size=s60), 1e-4) - 1; resc = C - ndimage.median_filter(C, size=s60)
     ref = ndimage.median_filter(Y, size=s25); dark = Y < 0.93 * ref; t = max(12, int(round(w / 14)))
     near_skin = ndimage.binary_dilation(skin, iterations=3); sk = []; ns = []
     for ty in range(0, Y.shape[0] - t + 1, t):

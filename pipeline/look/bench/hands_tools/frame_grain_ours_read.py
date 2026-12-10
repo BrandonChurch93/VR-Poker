@@ -1,4 +1,6 @@
 # ours, by the same tiles, on stills made earlier of what stands (no new draw): the grain in coded values on the backs at rest and the fan's hand
+import sys as _s
+DIV = float(_s.argv[1]) if len(_s.argv) > 1 else 60.0
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -8,7 +10,7 @@ def ours(name, path, shade, w, boxes):
     a = np.asarray(Image.open(path).convert("RGB")).astype(float); L = lin(a); Y = 0.2126 * L[..., 0] + 0.7152 * L[..., 1] + 0.0722 * L[..., 2]; C = 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
     b = np.asarray(Image.open("/tmp/wp/nail/before_film_" + shade + ".png").convert("RGB")).astype(float); Lb = lin(b); Yb = 0.2126 * Lb[..., 0] + 0.7152 * Lb[..., 1] + 0.0722 * Lb[..., 2]
     s = np.asarray(Image.open("/tmp/wp/grain/s_probe/shade_film_" + shade + ".png").convert("RGB")).astype(float); Ls = lin(s); Ys = 0.2126 * Ls[..., 0] + 0.7152 * Ls[..., 1] + 0.0722 * Ls[..., 2]
-    clay = ndimage.binary_opening(Ys < 0.985 * Yb, iterations=2); s60 = max(3, int(round(w / 60)) | 1); s25 = max(5, int(round(w / 25)) | 1); t = max(12, int(round(w / 14)))
+    clay = ndimage.binary_opening(Ys < 0.985 * Yb, iterations=2); s60 = max(3, int(round(w / DIV)) | 1); s25 = max(5, int(round(w / 25)) | 1); t = max(12, int(round(w / 14)))
     res = Y / np.maximum(ndimage.median_filter(Y, size=s60), 1e-4) - 1; resc = C - ndimage.median_filter(C, size=s60); dark = Y < 0.93 * ndimage.median_filter(Y, size=s25); rows = []
     for bx in boxes:
         for ty in range(bx[1], bx[3] - t + 1, t):

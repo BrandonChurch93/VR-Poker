@@ -74,6 +74,36 @@ Not mine and only noted: kit/04-LOOK.md section 7 asks "fine, even grain after t
 and H4's bare ground (0.13, 0.46) shows the copies' skin grain is not that. Whether the page lays such a grain today
 is UNKNOWN to me beyond a search of src for the word, which named no pass of the frame.
 
+## 4. The same read at three sizes (04:20 MT)
+
+The square the light is read against, as a part of the hand's width: a 60th, a 25th, a 20th (tools
+`frame_grain_read.py` and `frame_grain_ours_read.py` with the number as their first word; a larger square also takes
+in the slow fall of the light over the hand's shape, on the copies and on ours alike). The brightest bin, in coded
+values of 255, the spread by the mean deviation:
+
+| | a 60th | a 25th | a 20th | a 20th over a 60th |
+| --- | --- | --- | --- | --- |
+| copy of H3, 38 tiles | 1.25 | 1.62 | 1.78 | 1.42 |
+| copy of H4, 72 tiles | 1.24 | 1.45 | 1.57 | 1.27 |
+| copy of H5, 21 tiles | 1.03 | 1.25 | 1.34 | 1.30 |
+| what stands, film, at rest, 60 tiles | 0.14 | 0.44 | 0.63 | 4.5 |
+| what stands, film, the fan's hand, 35 tiles | 0.08 | 0.49 | 0.68 | 8.5 |
+| what stands, rough, at rest, 59 tiles | 0.13 | 0.37 | 0.54 | 4.2 |
+| what stands, rough, the fan's hand, 45 tiles | 0.10 | 0.27 | 0.32 | 3.2 |
+
+The bare ground of H3 and H4 reads 0.13 and 0.47 at all three sizes.
+
+- The copies hold 0.70 to 0.79 of their 20th's reading already at a 60th: their grain is fine. What stands holds
+  0.12 to 0.31 of its own there: what it has is coarse (the slow fall of the light, and whatever of the standing
+  normal picture shows at that size).
+- What stands over the copies: at a 60th 0.06 to 0.14; at a 25th 0.17 to 0.39; at a 20th 0.18 to 0.51. The
+  difference is largest at the finest size. On the hand, a 60th of its width is near 1.5 mm if the width is the
+  palm's 88 to 90 mm of build_hands.py's notes (STATED there; not measured here).
+- This agrees with my earlier coarseness row (the grain against a 20th over the grain against a 60th: 1.92 to 2.05
+  on the probe against the copies' 1.14 to 1.54) and names where the difference lies: what is missing is a grain
+  near 1.5 mm on the hand, at about 1.0 to 1.25 of 255 on the bright skin. No bar is written from this and nothing
+  is built.
+
 ## Standing
 
 No build, no new draw, no picture, no test run; the tree clean before and after. No recorded number measured again.
