@@ -1,0 +1,14 @@
+HEAD 6d1bc386e633809bf6e5c1c9186e5046cce9aba5 changes: 0 START 1:23:23 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+ ✓ |unit| tests/table.join.test.ts (2 tests) 3457ms
+     ✓ [film] the loaded table holds no shape of the chairs' own: the body's shape holds both, triangle for triangle, in one draw  2869ms
+     ✓ [rough] the loaded table holds no shape of the chairs' own: the body's shape holds both, triangle for triangle, in one draw  587ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:23:23
+   Duration  5.34s (transform 1.33s, setup 0ms, import 1.72s, tests 3.46s, environment 0ms)
+
+EXIT 0 END 1:23:29 PM status 0

@@ -1,0 +1,43 @@
+HEAD c1773a4d81106cfd6993bf833f9a1bcf00b3c577 changes: 0 START 1:23:16 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+ ❯ |unit| tests/table.join.test.ts (2 tests | 2 failed) 3375ms
+     × [film] the loaded table holds no shape of the chairs' own: the body's shape holds both, triangle for triangle, in one draw 2795ms
+     × [rough] the loaded table holds no shape of the chairs' own: the body's shape holds both, triangle for triangle, in one draw 578ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.join.test.ts > the chairs and the table's body, one shape > [film] the loaded table holds no shape of the chairs' own: the body's shape holds both, triangle for triangle, in one draw
+ FAIL  |unit| tests/table.join.test.ts > the chairs and the table's body, one shape > [rough] the loaded table holds no shape of the chairs' own: the body's shape holds both, triangle for triangle, in one draw
+AssertionError: expected [ 'tablechairs', 'tablefelt', …(6) ] to deeply equal [ 'tablefelt', 'tablerail', …(5) ]
+
+- Expected
++ Received
+
+@@ -1,6 +1,7 @@
+  [
++   "tablechairs",
+    "tablefelt",
+    "tablerail",
+    "tablerailtape",
+    "tableside-crate",
+    "tableside-table",
+
+ ❯ tests/table.join.test.ts:93:47
+     91|       root.traverse((o) => void (o instanceof THREE.Mesh && fileShapes…
+     92|       // One shape fewer than the file holds, and it is the chairs' th…
+     93|       expect(drawn.map((m) => m.name).sort()).toEqual(shapesInFile.fil…
+       |                                               ^
+     94|       expect(meshesNamed(root, "tablechairs")).toHaveLength(0);
+     95|       const body = meshesNamed(root, "tabletable");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  20:23:17
+   Duration  5.26s (transform 1.34s, setup 0ms, import 1.71s, tests 3.37s, environment 0ms)
+
+EXIT 1 END 1:23:22 PM status 0

@@ -1,0 +1,25 @@
+B5949 (5): the chairs' join laid anew over the joined tip. Dec 10, 2026. Headset: UNKNOWN.
+
+Branch agent/blender-table-trial-chairstip, over 3d532969e4cbbdee711ac2e2ff9962a75e84be64:
+  c1773a4d81106cfd6993bf833f9a1bcf00b3c577  the red row, tests/table.join.test.ts (+113)
+  6d1bc386e633809bf6e5c1c9186e5046cce9aba5  the build, src/scenes/table/draw.ts (+89)
+The two diffs are those of 36813744 and 554b73f1, applied over the tip; no line of them changed.
+
+MEASURED, each from its clean commit, changes 0:
+  tsc on 6d1bc386: exit 0.
+  tests/table.join.test.ts on c1773a4d: 2 of 2 red (the loaded table holds a shape of the chairs' own).
+  tests/table.join.test.ts on 6d1bc386: 2 of 2 pass.
+  The table's group on 6d1bc386, 1:23:35 to 1:34:55 PM MT, nothing beside it:
+    86 files, 1,049 rows: 1,046 pass, 1 expected fail, 2 red.
+    Red: tests/table.fansteps (2 steps over 60 mm) and tests/table.loosesteps (2 steps, Sal "deal the draw").
+    These two are the tip's own by name (STATED by the joiner for 3d532969; MEASURED the same two on
+    a5830b37, another build over the same tip).
+
+The 18 red rows of 554b73f1 on its old base 9b6eac12 (MEASURED then, b5880w/group.554b73f1.log), by file:
+  tests/table.serve.places 9, tests/table.throwman 4, tests/table.mousepress 1, tests/table.pilesthrough 1,
+  tests/table.rocketflare 1, tests/table.serve.pairs 1, tests/table.serve.promises 1.
+  On the lay over the tip: 0 of the 18 red. None of them is the tip's own; they were the old base's.
+  The tip's own two were not red on the old base.
+
+Not read on the lay: the draw counts (MEASURED on 554b73f1 on the old base: 78 to 77 rough, 289 to 287
+film); the stills; browser files; the group on 3d532969 by me; the headset.
