@@ -77,6 +77,8 @@ The other three, MEASURED after that (same md, jobs 1119 to 1132; one draw each;
 - the rough blink on ss (ball px showing 2, 1; my page 1, 0) comes in with src/faces/live.ts as at c1c16b694
   (B3271 (2)(a), Donnie headShare 0.80 and eyeComfortYaw 10; tip lines 430, 431, 618) in the tip's page. Its lines
   laid alone on my page read 1, 1: the first eye's second px shows only with the tip's other files too (UNKNOWN which).
+  On the tip's own line (halved, 9 places) the blink goes from 1, 0 to 2, 1 at 8bee29fbf, the join of the faces'
+  b0fb0ddf4: config/showcase.json, headShare 0.6 to 0.8 and yaw 22 to 10 (m134 Slot 1 by the commit's words).
   STATED: the faces'.
 - the rough held look on ss (upper edge 2.0 at column 711) shows only with the tip's light and the tip's live.ts
   together; with either as mine it reads 1.0 and 1.0.
