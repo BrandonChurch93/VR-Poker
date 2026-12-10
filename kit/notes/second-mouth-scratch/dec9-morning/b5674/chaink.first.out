@@ -1,0 +1,4 @@
+kc1 fit failed
+    tongue_by_shape = json.load(open(os.path.join(os.path.dirname(a.piece) if a.piece else os.path.join(HERE, "built"), "piece.json")))["tongueByShape"]
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/s110/builtk/piece.json'

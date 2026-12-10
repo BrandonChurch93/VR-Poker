@@ -1,0 +1,37 @@
+Mail 222, second mouth. Clock 10:38:53 PM MT, memory 7,172 MB free, disk 3,113 MB free (MEASURED: TZ=America/Boise date; free -m; df -m /tmp).
+
+kc1, the canines' corner rise, ENDED ON ITS BARS: bar 3 MISSED. Not carried, nothing named, no sheet. By B5674 (1) the canines' road closes by name and row 10 stays NOT MET by name.
+
+Order kept (MEASURED):
+- bars in words pushed first: tools branch 4c8dbd20, b5674/kc1.bars.txt, 10:34:38 PM.
+- build after: rough 483cd73a, 3,489,212 B, 10:35:43 PM. My miss before it: the first build call failed at the fit (FileNotFoundError, piece.json not beside the piece copy); I stopped the chain before the film and before any draw, copied the file and ran again. First output kept: b5674/chaink.first.out.
+- ONE draw: start 10:36:34 PM, 84.14 s, on tree bcbbbe7cec31, head /tmp/s108/kc1.rough.glb. No second weight.
+
+What was changed, one thing (MEASURED: glbread on base and kc1): the 8 corner points 40, 42, 43, 44, 117, 119, 120, 121 of the two upper canines lowered 0.7875 mm in the head file (0.45 in the piece's number); the rise 1.575 mm goes to 0.7875 mm (0.9 to 0.45). No other point moved. No tool change, no added point.
+
+Bars (MEASURED: rg -I '\[mouthpage\] rough' /tmp/s110/page_kc1.rough.log; rows by rg -n '^\s*[✓×]'):
+1. Row 10 as written: MET. 0 steps of 3 px or more, 0 low points of 4 columns or fewer (base 1, x 234 to 237).
+2. Rows 3, 6, 12, 13, 15: MET, all five pass.
+3. Row 9 no fewer than the base's 3 low points: MISSED. 1 low point (x 180 to 217, y 109) against 3. Row 4's level run 38 px against the base's 38: that half holds.
+4. Mouth-inside: MET. 1 failed | 15 passed, row A 16 columns against 16 (/tmp/s108/mi.Kc1.log).
+5. Film made again: MET. 1b847a62, 7,732,964 B, the base's bytes; no film draw.
+6. Head's points: MET. Head 6,785, upper 154, lower 154; 3,489,212 B.
+Page as a whole: 9 failed | 6 passed | 16 skipped (base 10 | 5 | 16). Red: 1, 2, 4, 5, 7, 8, 9, 11, 14.
+
+Why bar 3 missed (MEASURED from the edge by column, same log): each canine's tip run joined its lateral's run. Left: y 105 on x 156 to 172, 17 columns, then y 106, 108, 109 with no rise between. Right: y 105 on x 225 to 238, 14 columns. The base's two side low points (x 157 to 161 and x 234 to 237, y 105) were the canines' tips; with the corners lowered they are no longer lower than their neighbours. So row 10 and row 9 pull against each other on this piece: STATED as my read, it opens nothing.
+
+Run tree /tmp/wtJ rests at 4afd7ee6e, stray 0 (MEASURED: git rev-parse HEAD; git status --short | wc -l).
+
+NOT MET, worst first:
+- film hold pits 38 | 27.
+- rough hold pit 18 close, 2 from the seat.
+- the fit bcbbbe7cec31 carried, not named.
+- mouth-inside film 0.63 against 0.58 on b581e6db.
+- 7 loop edges 6.45 mm.
+- rough row A 16 columns.
+- film rows red 1, 5, 7 (UNKNOWN on 1b847a62), 8, 9, 12, 13, 15.
+- rough rows red 1, 2, 4 (38 px against 14), 5, 7, 8, 9 (3 against 6 to 8), 10, 11, 14.
+- holds' lips row; lump, saw-teeth, right end slits, 3 hollow px at rest.
+Closed by name now: the canines' road; the shape road on the upper row's edge (B5674).
+
+Next: B5674 (2), the hold pits mail by print, reads only, no build. Files of this mail: tools branch, b5674/ (hash in the next mail's first line).
