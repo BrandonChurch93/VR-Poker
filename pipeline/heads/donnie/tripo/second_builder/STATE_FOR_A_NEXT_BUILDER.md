@@ -649,3 +649,11 @@ State at 12:29 PM MT, Dec 9:
   170 with a value line. Within a tenth of their bars by their
   greatest distance: 6 rows (row 2; four rough lids rows; row 1).
   Row 3 is not among them.
+
+- 12:20 AM MT, Dec 10: B5709's two mails sent 12:17 AM ((3) the
+  list of mails through the old reader; (4) rows 2 and 3 by
+  owner). The standing folder read by every red value (jobs
+  1005, 1006; the second names the folder by its whole path so
+  that the names match): proofs in this commit. Nothing built.
+  Waiting on m502's two answers from the clerk; next queue
+  number 1007.

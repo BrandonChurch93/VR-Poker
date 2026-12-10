@@ -1,0 +1,153 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/suite_rows_every_red_value_two_folders_by_name.py",
+ "says": "the copy s1 (the standing pair read over the second mouth's tree fs1) against the standing folder of the repo itself, every red value by name and by source line; no bar of its own",
+ "checkout": {
+  "commit": "2a1c7d78d9ddfa1a798525e9cc81731aa3c61888",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "s1": "suite_rows_every_red_value_standing_pair_over_fs1_in_a_copy.json",
+  "sha256": "ddac1d4ead95854f5ea47aacdd4fbac6d67e7cddb37e8a8dc46de7b0760cdd1e",
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "rows": 362,
+  "failed": 192
+ },
+ "b": {
+  "folder": "suite_rows_every_red_value_standing_folder.json",
+  "sha256": "14ce2e0f48e87a4485c83661b00a1e6d91f8246c93dc432f862d3a8ed4003706",
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "rows": 362,
+  "failed": 172
+ },
+ "namesInAAlone": 0,
+ "namesInBAlone": 0,
+ "aIsNamed": "s1",
+ "bIsNamed": "folder",
+ "countsByKindOfLine": {
+  "value": {
+   "rowsWithALineInAAlone": 2,
+   "rowsWithALineInBAlone": 0,
+   "rowsWithALineInBothWhoseWordsDiffer": 6
+  },
+  "files count": {
+   "rowsWithALineInAAlone": 28,
+   "rowsWithALineInBAlone": 0,
+   "rowsWithALineInBothWhoseWordsDiffer": 0
+  },
+  "which file": {
+   "rowsWithALineInAAlone": 6,
+   "rowsWithALineInBAlone": 0,
+   "rowsWithALineInBothWhoseWordsDiffer": 0
+  }
+ },
+ "rowsWithAValueLineThatDiffers": 7,
+ "rows": [
+  {
+   "name": "Donnie's lower lip's left corner at the hold on film, the mouth's piece behind the lip's skin (B3843 (1), B3857 (1)) film, the hold, 26.3 handed to setCamera, gl: 0 places where neighbour px of one triangle of the mouth's piece stand light and dark",
+   "s1State": "failed",
+   "folderState": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 2783,
+     "source": "expect(r.box).toEqual([bx0 - 3, by0 - 6, bx0 + 32, by0 + 14]);",
+     "s1": "AssertionError: expected [ 722, 532, 757, 552 ] to deeply equal [ 724, 535, 759, 555 ]",
+     "folder": null
+    },
+    {
+     "kind": "value",
+     "testFileLine": 2795,
+     "source": "expect(changes).toBe(0);",
+     "s1": "AssertionError: expected 1 to be +0 // Object.is equality",
+     "folder": "AssertionError: expected 4 to be +0 // Object.is equality"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's lower lip's left corner at the hold on film, the mouth's piece behind the lip's skin (B3843 (1), B3857 (1)) film, the hold, 26.3 handed to setCamera, gl: 0 px of the skin's front with the mouth's piece within 0.5 mm behind it",
+   "s1State": "failed",
+   "folderState": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 2783,
+     "source": "expect(r.box).toEqual([bx0 - 3, by0 - 6, bx0 + 32, by0 + 14]);",
+     "s1": "AssertionError: expected [ 722, 532, 757, 552 ] to deeply equal [ 724, 535, 759, 555 ]",
+     "folder": null
+    }
+   ]
+  },
+  {
+   "name": "Donnie's upper lip's point under the mustache stands at the mouth's middle at the laugh (B4088) film, his laugh's peak, 26.3 handed to setCamera, drawer gl: the point of bare lip stands within 0.05 W of where the copy's stands against the midpoint between the mouth's corners, read on this head file's fitted file",
+   "s1State": "failed",
+   "folderState": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 2839,
+     "source": "expect(Math.abs(r.offOverW - c.offOverW)).toBeLessThanOrEqual(0.05);",
+     "s1": "AssertionError: expected 0.128 to be less than or equal to 0.05",
+     "folder": "AssertionError: expected 0.125 to be less than or equal to 0.05"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's upper lip's point under the mustache stands at the mouth's middle at the laugh (B4088) film, his laugh's peak, 26.3 handed to setCamera, drawer ss: the point of bare lip stands within 0.05 W of where the copy's stands against the midpoint between the mouth's corners, read on this head file's fitted file",
+   "s1State": "failed",
+   "folderState": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 2839,
+     "source": "expect(Math.abs(r.offOverW - c.offOverW)).toBeLessThanOrEqual(0.05);",
+     "s1": "AssertionError: expected 0.128 to be less than or equal to 0.05",
+     "folder": "AssertionError: expected 0.125 to be less than or equal to 0.05"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) film, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at picture left: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+   "s1State": "failed",
+   "folderState": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 2972,
+     "source": "expect(r.darkPxOfTheMouthsPiece).toBe(0);",
+     "s1": "AssertionError: expected 27 to be +0 // Object.is equality",
+     "folder": "AssertionError: expected 34 to be +0 // Object.is equality"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) film, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at picture left: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+   "s1State": "failed",
+   "folderState": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 2972,
+     "source": "expect(r.darkPxOfTheMouthsPiece).toBe(0);",
+     "s1": "AssertionError: expected 28 to be +0 // Object.is equality",
+     "folder": "AssertionError: expected 35 to be +0 // Object.is equality"
+    }
+   ]
+  },
+  {
+   "name": "Donnie's mouth corners at the page's closed smile show no dark px of the mouth's piece (B4383 (1), B4220 (5)'s bar) film, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), 26.3 handed to setCamera, drawer gl, the corner at picture right: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+   "s1State": "failed",
+   "folderState": "failed",
+   "valueLinesThatDiffer": [
+    {
+     "kind": "value",
+     "testFileLine": 3226,
+     "source": "expect(r.darkPxOfTheMouthsPiece).toBe(0);",
+     "s1": "AssertionError: expected 7 to be +0 // Object.is equality",
+     "folder": "AssertionError: expected 6 to be +0 // Object.is equality"
+    }
+   ]
+  }
+ ]
+}

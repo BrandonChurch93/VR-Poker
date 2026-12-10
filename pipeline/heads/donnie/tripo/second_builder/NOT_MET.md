@@ -1276,3 +1276,28 @@ no neighbour step turns its sign the points move 1.09 mm at most
 px edge then holds 3 px steps and 0 turns against 4 px and 2 to
 4 turns, with up to 2 px of doubt. Mine by name; no bar written;
 no build before the lead's word.
+
+## The standing folder by every red value (12:20 AM MT, Dec 10)
+
+Read on the folder of the repo itself at 2a1c7d78d (0 files
+differing), by the readers of 6370906ca and 23592a7d7. MEASURED:
+
+- 362 rows, 172 red, 190 pass; 323 red lines; 2 rows red by
+  record alone, 170 with a value line (a bar of 0: 99; a line not
+  a number against a bar: 1; all numbers against bars not 0: 70).
+- Against the copy s1 (the same pair over the second mouth's tree
+  fs1): 0 names in one alone; 7 rows hold a value line that
+  differs; 28 rows hold a files-count line in s1 alone and 6 a
+  which-file line in s1 alone (the copy's own records).
+- Within a tenth of their bars by greatest distance, 6 rows, the
+  same six as on s1: row 2 (0.0577 against 0.06); four rough lids
+  rows at the laugh's peak; row 1 (0.874, 0.857, 0.831 against
+  0.9).
+- The four rough lids rows (B2892 (2), B2902 (1)), by the page's
+  file: the eye at the picture's left shows on rough 214, 216,
+  888, 881 ball px against film's 184, 183, 769, 768 (1.163,
+  1.180, 1.155, 1.147; the bar is 0.9 to 1.1; 26.3 gl, 26.3 ss,
+  13.3 gl, 13.3 ss). The other eye reads 1.016, 1.045, 1.060,
+  1.065, inside the bar. By B5258 film is the odd one and rough
+  is not moved toward film; the ONE trial is spent (e1). No
+  build.
