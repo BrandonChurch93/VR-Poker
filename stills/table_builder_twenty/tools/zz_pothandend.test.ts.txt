@@ -1,0 +1,58 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5560 (3)(b), Dec 9, 2026): the largest step
+// between two ticks of a piece of the pot whose hold the table ends at the pot's push (the row came_back on
+// "pot"), from the tick of the ending to its rest, on the nights of ZZ_SEEDS (default 2 and 1987), the world
+// alone. The hand takes the piece of the pot nearest the seat on the first tick the pot holds 6 pieces at rest
+// with no keys in it and stands with it 150 mm over where it lay, at (0, 250) mm, as tests/table.pothand does.
+import { it } from "vitest";
+import type { Thing, Vec3 } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+import { potOf } from "../src/scenes/table/money";
+import { carry, hold } from "../src/scenes/table/queries";
+
+const far = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const mm = (p: readonly number[]) => `(${p.map((x) => (x * 1000).toFixed(1)).join(", ")})`;
+
+it("pothandend", { timeout: 900_000 }, () => {
+  for (const seed of (process.env.ZZ_SEEDS ?? "2,1987").split(",").map(Number)) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    const things = world.things;
+    let piece: Thing | null = null, at = -1, ended = -1, rest = -1, pushed = -1, largest = 0, largestTick = -1, over = 0;
+    let grip = { p: [0, 0.9, 0.25] as Vec3, q: [0, 0, 0, 1] as [number, number, number, number] };
+    let was: Vec3 = [0, 0, 0], from: Vec3 = [0, 0, 0];
+    const steps: string[] = [];
+    let rows: string[] = [];
+    for (let i = 0; i < 200000 && !world.game.over && rest < 0; i++) {
+      n.engine.step(1);
+      const tick = world.tick;
+      if (!piece) {
+        const pot = potOf(things);
+        if (pot.length < 6 || pot.some((t) => t.where !== "table" || t.data.path === true || !t.asleep)) continue;
+        if ((things.list as Thing[]).some((t) => t && t.kind === "keys" && t.data?.spot === "pot")) continue;
+        piece = pot.slice().sort((a, b) => b.p[2] - a.p[2] || (a.id < b.id ? -1 : 1))[0]!;
+        // ZZ_GX, ZZ_GZ, ZZ_GUP: where the hand stands with it, metres (x, z from the table's middle; up from where it lay).
+        grip = { p: [Number(process.env.ZZ_GX ?? 0), piece.p[1] + Number(process.env.ZZ_GUP ?? 0.15), Number(process.env.ZZ_GZ ?? 0.25)], q: [0, 0, 0, 1] };
+        hold(things, piece.id, "right", grip);
+        at = tick;
+        continue;
+      }
+      for (const h of world.game.happenings as { kind: string }[]) if (h.kind === "pot_pushed" && pushed < 0) pushed = tick;
+      if (ended < 0) {
+        if (piece.heldBy === null) {
+          ended = tick;
+          rows = things.happened.filter((h) => h.id === piece!.id).map((h) => `${h.what} on ${h.on}`);
+          from = [piece.p[0], piece.p[1], piece.p[2]];
+        } else carry(things, piece.id, "right", grip);
+        was = [piece.p[0], piece.p[1], piece.p[2]];
+        continue;
+      }
+      const step = far(piece.p, was);
+      if (step > 0.000001 && steps.length < 12) steps.push(`${tick}: ${(step * 1000).toFixed(2)}`);
+      if (step > largest) { largest = step; largestTick = tick; }
+      if (step > 0.050001) over++;
+      was = [piece.p[0], piece.p[1], piece.p[2]];
+      if (piece.where === "table" && piece.asleep && piece.data.path !== true) rest = tick;
+    }
+    console.log(`POTHANDEND seed ${seed}: ${piece?.id} (${piece?.kind}) taken on ${at}; pot_pushed shown ${pushed}; the hold ended on ${ended}, rows ${JSON.stringify(rows)}, at ${mm(from)}; at rest on ${rest} at ${mm(piece?.p ?? [])}, ${(far(piece?.p ?? from, from) * 1000).toFixed(1)} mm from where the hold ended, spot ${String(piece?.data.spot)}, owner ${String(piece?.owner)}; the largest step ${(largest * 1000).toFixed(2)} mm on tick ${largestTick}; steps over 50 mm: ${over}; the first steps (tick: mm): ${steps.join("; ")}`);
+  }
+});

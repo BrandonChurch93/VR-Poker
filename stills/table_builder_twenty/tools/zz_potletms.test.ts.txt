@@ -1,0 +1,99 @@
+// A reading tool of table_builder_twenty's, no bar of its own (the lead's B5560 (3)(a), Dec 9, 2026): the cost
+// in ms of the table's call on the tick the player's hand lets go a piece of the pot (release), on ZZ_N fresh
+// nights of seed 2 one after another in one process, each printed. The hand takes the piece of the pot nearest
+// the seat on the first tick the pot holds 6 pieces at rest and lets it go 40 ticks later, standing still.
+// ZZ_WARM unset: nothing more than the night's own set-up (which makes the table's warm calls, warm.ts, once
+//   in the process).
+// ZZ_WARM=again: before the first night, the table's warm calls made once more (warmCallsAgain, one pass).
+// ZZ_WARM=own: before the first night, ONE let go of a piece of the pot on a table of its own (set up, three
+//   stacks pushed to the pot by each of two men, played until they lie; the piece taken, carried one tick, let
+//   go): the cost of that take and let go is printed apart from the cost of making the table of its own.
+import { performance } from "node:perf_hooks";
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3 } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+import { system } from "../src/scenes/table";
+import { potOf, pushToPot } from "../src/scenes/table/money";
+import { carry, hold, release } from "../src/scenes/table/queries";
+import { warmCallsAgain } from "../src/scenes/table/warm";
+
+it("potletms", { timeout: 900_000 }, () => {
+  const N = Number(process.env.ZZ_N ?? 5);
+  const warm = process.env.ZZ_WARM ?? "";
+  const clock = clockNumbers();
+  if (warm === "again") {
+    const world = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    const s0 = performance.now();
+    system.init(world, ctx);
+    const s1 = performance.now();
+    const pass = warmCallsAgain(world.things, clock);
+    const s2 = performance.now();
+    const calls = pass();
+    const s3 = performance.now();
+    console.log(`POTLETMS warm again: a table set up ${(s1 - s0).toFixed(2)} ms; its table in a hand made ${(s2 - s1).toFixed(2)} ms; one pass of the warm calls (${calls} calls) ${(s3 - s2).toFixed(2)} ms`);
+  }
+  if (warm === "own") {
+    const world = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    const s0 = performance.now();
+    system.init(world, ctx);
+    const things = world.things;
+    let tick = 0;
+    const step = () => { world.tick = tick; world.game.happenings = []; system.step(world, stillInputs(tick, config), tick, ctx); tick++; };
+    step();
+    step();
+    for (const seat of ["Vince", "Donnie"] as const) pushToPot(things, seat, 3, tick, clock, { seat, kind: "call" });
+    for (let i = 0; i < 2000; i++) {
+      step();
+      const pot = potOf(things);
+      if (pot.length >= 6 && pot.every((t) => t.where === "table" && t.data.path !== true && t.asleep)) break;
+    }
+    const s1 = performance.now();
+    const piece = potOf(things).slice().sort((a, b) => b.p[2] - a.p[2] || (a.id < b.id ? -1 : 1))[0]!;
+    const grip = { p: [0, piece.p[1] + 0.15, 0.25] as Vec3, q: [0, 0, 0, 1] as [number, number, number, number] };
+    const a = performance.now();
+    hold(things, piece.id, "right", grip);
+    carry(things, piece.id, "right", grip);
+    const b = performance.now();
+    release(things, piece.id, [0, 0, 0]);
+    const c = performance.now();
+    console.log(`POTLETMS warm own: the table of its own set up and played to a heap of ${potOf(things).length} in ${tick} ticks ${(s1 - s0).toFixed(2)} ms; the take and one carry ${(b - a).toFixed(4)} ms; the let go ${(c - b).toFixed(4)} ms`);
+  }
+  const lets: number[] = [], takes: number[] = [], sets: number[] = [];
+  for (let r = 0; r < N; r++) {
+    const s0 = performance.now();
+    const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    sets.push(performance.now() - s0);
+    const world = n.engine.world;
+    const things = world.things;
+    let piece: Thing | null = null, at = -1, done = false;
+    let grip = { p: [0, 0.9, 0.25] as Vec3, q: [0, 0, 0, 1] as [number, number, number, number] };
+    for (let i = 0; i < 100000 && !world.game.over && !done; i++) {
+      n.engine.step(1);
+      if (!piece) {
+        const pot = potOf(things);
+        if (pot.length < 6 || pot.some((t) => t.where !== "table" || t.data.path === true || !t.asleep)) continue;
+        piece = pot.slice().sort((a, b) => b.p[2] - a.p[2] || (a.id < b.id ? -1 : 1))[0]!;
+        grip = { p: [0, piece.p[1] + 0.15, 0.25], q: [0, 0, 0, 1] };
+        const a = performance.now();
+        hold(things, piece.id, "right", grip);
+        takes.push(performance.now() - a);
+        at = world.tick;
+        continue;
+      }
+      if (world.tick === at + 40) {
+        const a = performance.now();
+        release(things, piece.id, [0, 0, 0]);
+        lets.push(performance.now() - a);
+        done = true;
+        continue;
+      }
+      carry(things, piece.id, "right", grip);
+    }
+  }
+  console.log(`POTLETMS warm "${warm}": the let go, night by night, ms: ${lets.map((x) => x.toFixed(4)).join("; ")}; over 2.0 ms: ${lets.filter((x) => x > 2).length} of ${lets.length}`);
+  console.log(`POTLETMS warm "${warm}": the take, night by night, ms: ${takes.map((x) => x.toFixed(4)).join("; ")}; the night's start (startNight), ms: ${sets.map((x) => x.toFixed(1)).join("; ")}`);
+});

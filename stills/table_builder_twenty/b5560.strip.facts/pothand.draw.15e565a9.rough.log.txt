@@ -1,0 +1,24 @@
+HEAD 15e565a9140bccfab68502ddbda9cfa6609daf5b changes: 0
+COMMAND VRPOKER_AGENT=table_builder_twenty node /tmp/probe/still-file.many.mjs --takes /home/user/strip/pothand.1.taken.15e565a9.take.json,/home/user/strip/pothand.2.held.15e565a9.take.json,/home/user/strip/pothand.3.before.15e565a9.take.json,/home/user/strip/pothand.4.ended.15e565a9.take.json,/home/user/strip/pothand.5.after.15e565a9.take.json,/home/user/strip/pothand.6.rest.15e565a9.take.json,/home/user/strip/pothand.7.whole.15e565a9.take.json --tier rough --format seatStill --outdir /home/user/strip --tag 15e565a9 --id stack.You.12
+TOOL /tmp/probe/still-file.many.mjs sha256 eea746383448614fbe3671fb552d7d1f5d38543edefd4f37baaaed3bbbec6b8e
+START 7:33:59 PM load 2.06 1.74 1.79 2/95 18950 free 7504 MB available
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+page opened in 4.8 s, tier rough, 2720x1530, samples 4, renderer ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+DRAWN pothand.1.taken.15e565a9.rough.png: take pothand.1.taken.15e565a9.take.json (sha256 acc7169ff468ff91, start tick 11057), 6675276 bytes, sha256 bd817888e0791e3745b595fc5c1f371d97ffdaacd10dddd5c4468202805a0919, drawn in 20.52 s; renders 1, rows 60; the row stack.You.12: place (0.0, 899.0, 250.0) mm, turn 0.0 degrees
+DRAWN pothand.2.held.15e565a9.rough.png: take pothand.2.held.15e565a9.take.json (sha256 038fde6fd3ca4c1c, start tick 11077), 6674007 bytes, sha256 b4dde1fa7c8fd310cc8cf1df85e8d57297234bc40962c945195150de3cf6d068, drawn in 12.91 s; renders 2, rows 60; the row stack.You.12: place (0.0, 899.0, 250.0) mm, turn 0.0 degrees
+DRAWN pothand.3.before.15e565a9.rough.png: take pothand.3.before.15e565a9.take.json (sha256 7633d3042af465af, start tick 15661), 6647323 bytes, sha256 de6bed1b13406302983694d7951a6b78c6416773ac5e971832f90ad164022da1, drawn in 11.94 s; renders 3, rows 60; the row stack.You.12: place (0.0, 899.0, 250.0) mm, turn 0.0 degrees
+DRAWN pothand.4.ended.15e565a9.rough.png: take pothand.4.ended.15e565a9.take.json (sha256 e12e328002e2e921, start tick 15662), 6646621 bytes, sha256 832bd321d806d21d7c78a2f394f100bd29fcfd16057e1a6fadb81f8d98a04b8c, drawn in 11.88 s; renders 4, rows 60; the row stack.You.12: place (0.0, 899.0, 250.0) mm, turn 0.0 degrees
+DRAWN pothand.5.after.15e565a9.rough.png: take pothand.5.after.15e565a9.take.json (sha256 eb4ca5ce19c62b80, start tick 15663), 6645408 bytes, sha256 79c9442640cb97831c4bd7eaf189e3181e6c1f2c694b81877f2bd68a661fabf5, drawn in 11.68 s; renders 5, rows 60; the row stack.You.12: place (0.0, 899.0, 250.0) mm, turn 0.0 degrees
+DRAWN pothand.6.rest.15e565a9.rough.png: take pothand.6.rest.15e565a9.take.json (sha256 efed76472e195a2c, start tick 15693), 6585503 bytes, sha256 259083e8db5e6484d4e9e738a6f2d8adc2a19034d03c228a02f7e7f45128dd64, drawn in 11.81 s; renders 6, rows 60; the row stack.You.12: place (-273.2, 761.0, 344.3) mm, turn -164.8 degrees
+DRAWN pothand.7.whole.15e565a9.rough.png: take pothand.7.whole.15e565a9.take.json (sha256 c0cfeb1a70121ba4, start tick 15791), 6594499 bytes, sha256 c95b97157d7c44d329da18b9bf1c9ebcb9a3a7c07050cfd703d4b4b34f210e21, drawn in 12.00 s; renders 7, rows 60; the row stack.You.12: place (-273.2, 761.0, 344.3) mm, turn -164.8 degrees
+DRAWN pothand.1.taken.15e565a9.rough.again.png: take pothand.1.taken.15e565a9.take.json (sha256 acc7169ff468ff91, start tick 11057), 6675189 bytes, sha256 23ab0e375e6c5623300e8efca8b4352d3c94edeff30af670b9a03a8ef0cc28ab, drawn in 11.82 s; renders 8, rows 60; the row stack.You.12: place (0.0, 899.0, 250.0) mm, turn 0.0 degrees
+
+real	1m51.902s
+user	0m5.642s
+sys	0m2.587s
+END 7:35:51 PM load 3.78 2.49 2.06 1/100 20096
+after: status 0
+Headset: UNKNOWN
+DONE

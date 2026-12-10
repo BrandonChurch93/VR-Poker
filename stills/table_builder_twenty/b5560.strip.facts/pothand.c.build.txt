@@ -1,0 +1,21 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > night.first, seed 2, the world alone: taken, it is told once as grabbed on the pot; let go 40 ticks later, standing still, it goes back to the heap place it was taken from, no step over 50 mm, never at rest outside the ring; the seats' dollars are the game's at the hand's end
+POTHAND let go: taken on tick 10460 from (10.7, 29.3) mm, let go on 10500, at rest on 10512 at (10.7, 29.3) mm, 0.00 mm from its place; the largest step 40.88 mm; spot pot, owner null
+
+stdout | tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > night.first, seed 2, the world alone: kept until the pot is pushed, the table ends the hold on one tick and tells it in one row, and the piece's way begins on the tick after; no piece of the pot is on a way while a hand holds it; the seats' dollars are the game's at the hand's end
+POTHAND kept: taken on tick 10460, pot_pushed shown on tick 14749, the hold ended on tick 14750 (on a way on that tick false, on the tick after true), rows told of it on that tick: ["came_back on pot"]; at the hand's end owner You, spot pile
+
+stdout | tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > the table's own step, no night: a hand that still names the piece on every tick after the table ended its hold at the pot's push takes nothing: in no hand on any tick after, no row grabbed told of it, never where the hand is, and at rest on the winner's pile as his
+POTHAND named still: taken right, told ["grabbed on pot"]; pot_pushed on tick 80: held by null after that tick, rows ["came_back on pot"]; the hand names stack.Donnie.14 to the end; in a hand after [], grabbed after [], at the hand after []; at rest on tick 114 at (-228.0, -263.5) mm, 571.0 mm from the hand, spot pile, owner Sal
+
+ ✓ |unit| tests/table.pothand.test.ts (3 tests) 6794ms
+     ✓ night.first, seed 2, the world alone: taken, it is told once as grabbed on the pot; let go 40 ticks later, standing still, it goes back to the heap place it was taken from, no step over 50 mm, never at rest outside the ring; the seats' dollars are the game's at the hand's end  3767ms
+     ✓ night.first, seed 2, the world alone: kept until the pot is pushed, the table ends the hold on one tick and tells it in one row, and the piece's way begins on the tick after; no piece of the pot is on a way while a hand holds it; the seats' dollars are the game's at the hand's end  3009ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  02:21:59
+   Duration  9.11s (transform 1.66s, setup 0ms, import 2.13s, tests 6.79s, environment 0ms)
+

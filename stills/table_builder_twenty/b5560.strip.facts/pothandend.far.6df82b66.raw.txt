@@ -1,0 +1,15 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_pothandend.test.ts > pothandend
+POTHANDEND seed 2: stack.You.12 (stack) taken on 10460; pot_pushed shown 14749; the hold ended on 14750, rows ["came_back on pot"], at (300.0, 949.0, 800.0); at rest on 14790 at (-273.2, 767.0, 344.3), 754.6 mm from where the hold ended, spot pile, owner You; the largest step 40.62 mm on tick 14773; steps over 50 mm: 0; the first steps (tick: mm): 14752: 31.78; 14753: 31.25; 14754: 30.82; 14755: 30.49; 14756: 30.26; 14757: 30.13; 14758: 30.11; 14759: 30.19; 14760: 30.38; 14761: 30.67; 14762: 31.06; 14763: 31.55
+POTHANDEND seed 1987: stack.You.14 (stack) taken on 5035; pot_pushed shown 8140; the hold ended on 8141, rows ["came_back on pot"], at (300.0, 949.0, 800.0); at rest on 8198 at (-273.8, 791.0, -325.3), 1273.0 mm from where the hold ended, spot pile, owner Sal; the largest step 37.40 mm on tick 8181; steps over 50 mm: 0; the first steps (tick: mm): 8143: 33.10; 8144: 32.77; 8145: 32.45; 8146: 32.16; 8147: 31.90; 8148: 31.65; 8149: 31.43; 8150: 31.24; 8151: 31.07; 8152: 30.92; 8153: 30.81; 8154: 30.71
+
+ ✓ |unit| tests/zz_pothandend.test.ts (1 test) 5606ms
+   ✓ pothandend  5604ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  02:20:48
+   Duration  7.91s (transform 1.67s, setup 0ms, import 2.13s, tests 5.61s, environment 0ms)
+

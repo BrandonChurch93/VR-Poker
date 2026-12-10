@@ -1,0 +1,16 @@
+B5560 (3)(a): the let go of a piece of the pot, the table's call (release) on the tick, ms, night by night, five fresh nights of seed 2 one after another in ONE process; each line below is a fresh process. MEASURED on 15e565a9140bccfab68502ddbda9cfa6609daf5b (build 6df82b66 + the third row), Node, nothing beside a read. Headset: UNKNOWN. Tool: zz_potletms.test.ts.txt. The bar: the let-go tick's 2.0 ms each.
+
+NOTHING MORE THAN THE NIGHT'S OWN SET-UP (three processes):
+  3.1848; 0.4046; 0.1910; 0.2538; 0.3139   over 2.0 ms: 1 of 5   (the take: 0.2305; 0.0739; 0.0593; 0.0560; 0.0617; startNight 378.8; 5.1; 6.8; 3.2; 3.3)
+  1.4999; 0.2276; 0.2299; 0.2211; 0.3318   over 2.0 ms: 0 of 5   (the take: 0.1412; 0.0601; 0.0755; 0.0757; 0.0767; startNight 376.3; 3.8; 3.5; 3.5; 3.5)
+  1.5391; 0.2914; 0.1817; 0.1708; 0.2684   over 2.0 ms: 0 of 5   (the take: 0.1337; 0.0677; 0.0515; 0.0492; 0.0485; startNight 337.3; 4.0; 3.4; 3.1; 3.2)
+
+THE TABLE'S OWN WARM CALLS MADE ONCE MORE FIRST (warmCallsAgain, one pass: 48 calls, 42.95 ms; its table in a hand made in 13.44 ms):
+  1.5107; 0.2271; 0.1873; 0.2142; 0.3292   over 2.0 ms: 0 of 5   (the take: 0.1257; 0.0682; 0.1591; 0.0930; 0.0578)
+
+ONE LET GO OF A PIECE OF THE POT ON A TABLE OF ITS OWN FIRST (not in the code; made by the tool; two processes):
+  the warm take and one carry 0.1032 ms, the warm let go 1.3986 ms; then: 0.2793; 0.1909; 0.1818; 0.2508; 0.1772   over 2.0 ms: 0 of 5
+  the warm take and one carry 0.0975 ms, the warm let go 1.3381 ms; then: 0.2431; 0.1975; 0.1961; 0.2148; 0.2193   over 2.0 ms: 0 of 5
+  (the tool's table of its own, set up and played 39 ticks to a heap of 6: 249.27 and 241.85 ms, of which a table's set-up alone is 226.93 ms by the row above; warm.ts has a table in a hand already.)
+
+READ: the first let go of a process is the dear one (1.50 to 3.18 ms; over the bar in 1 of 3 processes, as the 2.7029 ms of P6 was); the second to fifth are 0.17 to 0.40 ms. The table's warm calls as they are do not reach it (1.51). One let go of a pot's piece made at the set-up costs 1.34 to 1.40 ms outside any tick and takes the first to 0.24 to 0.28 ms. Not built.

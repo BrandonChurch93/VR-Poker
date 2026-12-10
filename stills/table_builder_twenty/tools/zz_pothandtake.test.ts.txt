@@ -1,0 +1,117 @@
+// A reading tool of table_builder_twenty's, never committed to a code branch (the lead's B5560 (3)(d), the strip
+// of a piece of the pot in the player's hand). Made after zz_turntake: the night of tests/table.pothand
+// (night.first, seed 2, mode capture, the player played by the game, the sound's list read first as the page
+// reads it) is stepped tick by tick; on the first tick the pot holds 6 pieces at rest with no keys in it the
+// piece nearest the seat is taken by the table's own hold (a direct call, as the test makes it) and carried on
+// every tick, standing still 150 mm over where it lay at (0, 250) mm, until the table ends the hold at the pot's
+// push. The state is written down as a take of one state for the page to draw on seven ticks: taken, held (20
+// ticks on), the tick before the table ends the hold, the tick it ends it, the tick after, the piece at rest,
+// and the first tick after that with no money on a way. The head is set at the seat's eye turned to the felt's
+// middle. ZZ_HAND=1: the right wrist of the take is set where the hold's grip is and the hand is said to hold
+// the piece, while the piece is held (the hands' unit does not step this hold: the made-up player's script has
+// its own hands); printed on each take: what the night's own two hands hold on that tick.
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { describe, it } from "vitest";
+import { clockNumbers } from "../src/core/config";
+import type { Thing, Vec3 } from "../src/core/world";
+import { TAKE_SLICES, startNight } from "../src/capture/worldtake";
+import { HAND } from "../src/scenes/table";
+import { eyesOf as playerEyes, TABLE } from "../src/scenes/table/layout";
+import { potOf } from "../src/scenes/table/money";
+import { carry, hold } from "../src/scenes/table/queries";
+import { readTheList } from "../src/sound/testing/listread";
+
+describe("zz pothand take", () => {
+  it("writes the takes", async () => {
+    const read = await readTheList();
+    console.log(`ZZP LINES TIMED: ${read.said}`);
+    const DIR = process.env.ZZ_OUTDIR!;
+    const TAG = process.env.ZZ_TAG!;
+    const HANDSET = process.env.ZZ_HAND === "1";
+    const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    const w = n.engine.world as unknown as Record<string, unknown> & { things: { list: Thing[]; happened: { what: string; id: string; on?: string }[] }; hands: { head: unknown; left: { holds: string | null }; right: { holds: string | null; wrist: { p: Vec3 } } }; ui: { captionsOn: boolean }; tick: number; game: { over: boolean; happenings: { kind: string }[] } };
+    const mid = [0, TABLE.feltY, 0];
+    const eye = [...playerEyes("You")] as number[];
+    const norm = (v: number[]) => { const l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); return v.map((x) => x / l); };
+    const cross = (p: number[], q: number[]) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+    const z = norm([eye[0] - mid[0], eye[1] - mid[1], eye[2] - mid[2]]);
+    const x = norm(cross([0, 1, 0], z));
+    const y = cross(z, x);
+    const m = [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]];
+    const tr = m[0] + m[4] + m[8];
+    let q: number[];
+    if (tr > 0) { const s = 0.5 / Math.sqrt(tr + 1); q = [(m[7] - m[5]) * s, (m[2] - m[6]) * s, (m[3] - m[1]) * s, 0.25 / s]; }
+    else if (m[0] > m[4] && m[0] > m[8]) { const s = 2 * Math.sqrt(1 + m[0] - m[4] - m[8]); q = [0.25 * s, (m[1] + m[3]) / s, (m[2] + m[6]) / s, (m[7] - m[5]) / s]; }
+    else if (m[4] > m[8]) { const s = 2 * Math.sqrt(1 + m[4] - m[0] - m[8]); q = [(m[1] + m[3]) / s, 0.25 * s, (m[5] + m[7]) / s, (m[2] - m[6]) / s]; }
+    else { const s = 2 * Math.sqrt(1 + m[8] - m[0] - m[4]); q = [(m[2] + m[6]) / s, (m[5] + m[7]) / s, 0.25 * s, (m[3] - m[1]) / s]; }
+    const mm = (p: readonly number[]) => p.map((v) => (v * 1000).toFixed(1)).join(", ");
+    const things = w.things as unknown as Parameters<typeof hold>[0];
+    let piece: Thing | null = null, at = -1, ended = -1, rest = -1, whole = -1, pushed = -1;
+    let grip = { p: [0, 0.9, 0.25] as Vec3, q: [0, 0, 0, 1] as [number, number, number, number] };
+    let before: string | null = null;
+    const write = (name: string, text?: string) => {
+      const t = piece!;
+      const made = text ?? takeText(name);
+      const out = `${DIR}/pothand.${name}.${TAG}.take.json`;
+      writeFileSync(out, made);
+      const tick = JSON.parse(made).startTick;
+      console.log(`ZZP TAKE ${name}: tick ${tick}, ${out}, ${made.length} bytes, sha256 ${createHash("sha256").update(made).digest("hex")}`);
+      return t;
+    };
+    const takeText = (name: string): string => {
+      const t = piece!;
+      const slices = Object.fromEntries(TAKE_SLICES.map((s) => [s, [[0, JSON.parse(JSON.stringify(w[s]))]]])) as Record<string, [number, Record<string, unknown>][]>;
+      const hands = slices.hands![0]![1] as Record<string, unknown>;
+      const o = HAND.gripOffset;
+      const set = HANDSET;
+      const holds = t.heldBy === "right" ? t.id : null;
+      slices.hands![0]![1] = { ...hands, head: { ...(hands.head as object), p: eye, q }, ...(set ? { right: { ...(hands.right as object), wrist: { p: [grip.p[0] - o[0], grip.p[1] - o[1], grip.p[2] - o[2]], q: [0, 0, 0, 1] }, holds } } : {}) };
+      if (process.env.ZZ_CAPTIONS === "off") slices.ui![0]![1] = { ...(slices.ui![0]![1] as object), captionsOn: false };
+      const told = w.things.happened.filter((h) => h.id === t.id).map((h) => `${h.what} on ${String(h.on)}`);
+      console.log(`ZZP STATE ${name}: tick ${w.tick}: ${t.id} at (${mm(t.p)}) mm, where ${t.where}, held by ${String(t.heldBy)}, on a way ${t.data.path === true}, spot ${String(t.data.spot)}, owner ${String(t.owner)}; rows told of it this tick ${JSON.stringify(told)}; the pot's pieces ${potOf(things).length}, money on a way ${w.things.list.filter((g) => g && (g.kind === "stack" || g.kind === "roll") && g.data?.path === true).length}; the night's own hands hold: left ${String(w.hands.left.holds)}, right ${String(w.hands.right.holds)} (right wrist at (${mm(w.hands.right.wrist.p)}) mm)${set ? `; the take's right wrist set at the hold's grip, said to hold ${String(holds)}` : ""}`);
+      const take = {
+        format: "vr-poker-world-take", version: 1, preset: "night.first", seed: 2, mode: "capture", startTick: w.tick, ticks: 0, clock: clockNumbers(), autoplay: false, cards: null, line: null,
+        captions: process.env.ZZ_CAPTIONS === "off" ? false : w.ui.captionsOn, script: [],
+        slices,
+        sound: [], soundCount: [[0, 0]], disturbances: [], standIns: [`made by hand: night.first, seed 2, mode capture, the player played by the game, the list read, stepped to tick ${w.tick} by the probe zz_pothandtake with a piece of the pot held by the table's own hold from tick ${at}${set ? `; the right wrist set at the hold's grip on every take, said to hold ${String(holds)}` : ""}${process.env.ZZ_CAPTIONS === "off" ? "; captions off" : ""}; the head set at the seat's eye turned to the felt's middle`],
+      };
+      return JSON.stringify(take) + "\n";
+    };
+    for (let i = 0; i < 200000 && !w.game.over && whole < 0; i++) {
+      n.engine.step(1);
+      const tick = w.tick;
+      if (!piece) {
+        const pot = potOf(things);
+        if (pot.length < 6 || pot.some((t) => t.where !== "table" || t.data.path === true || !t.asleep)) continue;
+        if (w.things.list.some((t) => t && t.kind === "keys" && t.data?.spot === "pot")) continue;
+        piece = pot.slice().sort((a, b) => b.p[2] - a.p[2] || (a.id < b.id ? -1 : 1))[0]!;
+        console.log(`ZZP the piece ${piece.id} lay at (${mm(piece.p)}) mm on tick ${tick}`);
+        grip = { p: [0, piece.p[1] + 0.15, 0.25], q: [0, 0, 0, 1] };
+        hold(things, piece.id, "right", grip);
+        at = tick;
+        write("1.taken");
+        continue;
+      }
+      for (const h of w.game.happenings) if (h.kind === "pot_pushed" && pushed < 0) pushed = tick;
+      if (ended < 0) {
+        if (piece.heldBy === null) {
+          ended = tick;
+          // The tick before: the take made then, kept until now.
+          write("3.before", before!);
+          write("4.ended");
+          continue;
+        }
+        carry(things, piece.id, "right", grip);
+        if (tick === at + 20) write("2.held");
+        // Only once pot_pushed is shown is the next tick the ending: the take of this tick is kept for it.
+        before = pushed >= 0 ? takeText("3.before") : null;
+        continue;
+      }
+      if (tick === ended + 1) write("5.after");
+      if (rest < 0 && piece.where === "table" && piece.asleep && piece.data.path !== true) { rest = tick; write("6.rest"); continue; }
+      if (rest >= 0 && !w.things.list.some((g) => g && (g.kind === "stack" || g.kind === "roll") && g.data?.path === true)) { whole = tick; write("7.whole"); }
+    }
+    console.log(`ZZP taken ${at}, pot_pushed shown ${pushed}, the hold ended ${ended}, at rest ${rest}, no money on a way ${whole}; head p (${eye.join(", ")}), q (${q.map((v) => v.toFixed(6)).join(", ")})`);
+  }, 300000);
+});

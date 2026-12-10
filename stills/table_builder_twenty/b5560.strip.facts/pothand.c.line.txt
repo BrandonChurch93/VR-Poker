@@ -1,0 +1,176 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > night.first, seed 2, the world alone: taken, it is told once as grabbed on the pot; let go 40 ticks later, standing still, it goes back to the heap place it was taken from, no step over 50 mm, never at rest outside the ring; the seats' dollars are the game's at the hand's end
+POTHAND let go: taken on tick 10460 from (10.7, 29.3) mm, let go on 10500, at rest on 10544 at (0.0, 383.0) mm, 353.89 mm from its place; the largest step 25.08 mm; spot pot, owner null
+
+stdout | tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > night.first, seed 2, the world alone: kept until the pot is pushed, the table ends the hold on one tick and tells it in one row, and the piece's way begins on the tick after; no piece of the pot is on a way while a hand holds it; the seats' dollars are the game's at the hand's end
+POTHAND kept: taken on tick 10460, pot_pushed shown on tick 14749, the hold ended on tick 14750 (on a way on that tick true, on the tick after true), rows told of it on that tick: []; at the hand's end owner You, spot pile
+
+stdout | tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > the table's own step, no night: a hand that still names the piece on every tick after the table ended its hold at the pot's push takes nothing: in no hand on any tick after, no row grabbed told of it, never where the hand is, and at rest on the winner's pile as his
+POTHAND named still: taken right, told []; pot_pushed on tick 80: held by null after that tick, rows []; the hand names stack.Donnie.14 to the end; in a hand after [], grabbed after [], at the hand after []; at rest on tick 113 at (-228.0, -263.5) mm, 572.1 mm from the hand, spot pile, owner Sal
+
+ ❯ |unit| tests/table.pothand.test.ts (3 tests | 3 failed) 6757ms
+     × night.first, seed 2, the world alone: taken, it is told once as grabbed on the pot; let go 40 ticks later, standing still, it goes back to the heap place it was taken from, no step over 50 mm, never at rest outside the ring; the seats' dollars are the game's at the hand's end 3908ms
+     × night.first, seed 2, the world alone: kept until the pot is pushed, the table ends the hold on one tick and tells it in one row, and the piece's way begins on the tick after; no piece of the pot is on a way while a hand holds it; the seats' dollars are the game's at the hand's end 2832ms
+     × the table's own step, no night: a hand that still names the piece on every tick after the table ended its hold at the pot's push takes nothing: in no hand on any tick after, no row grabbed told of it, never where the hand is, and at rest on the winner's pile as his 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > night.first, seed 2, the world alone: taken, it is told once as grabbed on the pot; let go 40 ticks later, standing still, it goes back to the heap place it was taken from, no step over 50 mm, never at rest outside the ring; the seats' dollars are the game's at the hand's end
+AssertionError: P1: one row on the tick it is taken: expected [] to deeply equal [ 'grabbed on pot' ]
+
+- Expected
++ Received
+
+- [
+-   "grabbed on pot",
+- ]
++ []
+
+ ❯ tests/table.pothand.test.ts:73:62
+     71|     const { n, world, things, piece, lay, grip, took, told, at } = tak…
+     72|     expect(took, "P2: he can take it").toBe(true);
+     73|     expect.soft(told, "P1: one row on the tick it is taken").toEqual([…
+       |                                                              ^
+     74|     const toldLater: string[] = [];
+     75|     const steps: string[] = [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |unit| tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > night.first, seed 2, the world alone: taken, it is told once as grabbed on the pot; let go 40 ticks later, standing still, it goes back to the heap place it was taken from, no step over 50 mm, never at rest outside the ring; the seats' dollars are the game's at the hand's end
+AssertionError: P2: at rest at the heap place it was taken from: expected 0.35388588575010854 to be less than 0.0005
+ ❯ tests/table.pothand.test.ts:102:92
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |unit| tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > night.first, seed 2, the world alone: taken, it is told once as grabbed on the pot; let go 40 ticks later, standing still, it goes back to the heap place it was taken from, no step over 50 mm, never at rest outside the ring; the seats' dollars are the game's at the hand's end
+AssertionError: P2: never at rest outside the ring as the pot's: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tick 10544: at rest as the pot's at (0.0, 383.0) mm",
++   "tick 10545: at rest as the pot's at (0.0, 383.0) mm",
++   "tick 10546: at rest as the pot's at (0.0, 383.0) mm",
++   "tick 10547: at rest as the pot's at (0.0, 383.0) mm",
++   "tick 10548: at rest as the pot's at (0.0, 383.0) mm",
++ ]
+
+ ❯ tests/table.pothand.test.ts:111:77
+    109|     expect.soft(toldLater, "P1: no row on any other tick").toEqual([]);
+    110|     expect.soft(steps, "P2: no step over the table's first step of a t…
+    111|     expect.soft(outside, "P2: never at rest outside the ring as the po…
+       |                                                                             ^
+    112|     expect(end, "the hand ended").not.toBe(null);
+    113|     expect(dollars(things), "P5: the table's dollars of every seat are…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |unit| tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > night.first, seed 2, the world alone: kept until the pot is pushed, the table ends the hold on one tick and tells it in one row, and the piece's way begins on the tick after; no piece of the pot is on a way while a hand holds it; the seats' dollars are the game's at the hand's end
+AssertionError: P1: one row on the tick it is taken: expected [] to deeply equal [ 'grabbed on pot' ]
+
+- Expected
++ Received
+
+- [
+-   "grabbed on pot",
+- ]
++ []
+
+ ❯ tests/table.pothand.test.ts:119:62
+    117|     const { n, world, things, piece, grip, took, told, at } = taken();
+    118|     expect(took, "P2: he can take it").toBe(true);
+    119|     expect.soft(told, "P1: one row on the tick it is taken").toEqual([…
+       |                                                              ^
+    120|     const heldOnWay: string[] = [];
+    121|     let pushed = -1, ended = -1, endRows: string[] = [], onWayAtEnd = …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |unit| tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > night.first, seed 2, the world alone: kept until the pot is pushed, the table ends the hold on one tick and tells it in one row, and the piece's way begins on the tick after; no piece of the pot is on a way while a hand holds it; the seats' dollars are the game's at the hand's end
+AssertionError: P3: the end of the hold is told in one row: expected [] to deeply equal [ 'came_back on pot' ]
+
+- Expected
++ Received
+
+- [
+-   "came_back on pot",
+- ]
++ []
+
+ ❯ tests/table.pothand.test.ts:142:72
+    140|     expect(ended, "P3: the hold was ended by the table").toBeGreaterTh…
+    141|     expect.soft(heldOnWay, "P3: no piece of the pot on a way while a h…
+    142|     expect.soft(endRows, "P3: the end of the hold is told in one row")…
+       |                                                                        ^
+    143|     expect.soft(onWayAtEnd, "P3: not on a way on the tick the hold end…
+    144|     expect.soft(onWayAfter, "P3: its way begins on the tick after").to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |unit| tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > night.first, seed 2, the world alone: kept until the pot is pushed, the table ends the hold on one tick and tells it in one row, and the piece's way begins on the tick after; no piece of the pot is on a way while a hand holds it; the seats' dollars are the game's at the hand's end
+AssertionError: P3: not on a way on the tick the hold ends: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/table.pothand.test.ts:143:75
+    141|     expect.soft(heldOnWay, "P3: no piece of the pot on a way while a h…
+    142|     expect.soft(endRows, "P3: the end of the hold is told in one row")…
+    143|     expect.soft(onWayAtEnd, "P3: not on a way on the tick the hold end…
+       |                                                                           ^
+    144|     expect.soft(onWayAfter, "P3: its way begins on the tick after").to…
+    145|     expect(piece.data.spot, "the piece went with the pot to the winner…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |unit| tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > the table's own step, no night: a hand that still names the piece on every tick after the table ended its hold at the pot's push takes nothing: in no hand on any tick after, no row grabbed told of it, never where the hand is, and at rest on the winner's pile as his
+AssertionError: P1: one row on the tick it is taken: expected [] to deeply equal [ 'grabbed on pot' ]
+
+- Expected
++ Received
+
+- [
+-   "grabbed on pot",
+- ]
++ []
+
+ ❯ tests/table.pothand.test.ts:203:68
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |unit| tests/table.pothand.test.ts > a piece of the pot in the player's hand goes back where it was (B5542, 4) > the table's own step, no night: a hand that still names the piece on every tick after the table ended its hold at the pot's push takes nothing: in no hand on any tick after, no row grabbed told of it, never where the hand is, and at rest on the winner's pile as his
+AssertionError: P3: the end of the hold is told in one row: expected [] to deeply equal [ 'came_back on pot' ]
+
+- Expected
++ Received
+
+- [
+-   "came_back on pot",
+- ]
++ []
+
+ ❯ tests/table.pothand.test.ts:206:72
+    204|     expect(world.hands.right.holds, "the hand names the piece to the e…
+    205|     expect.soft(heldAtPush, "P3: the table ended the hold on the tick …
+    206|     expect.soft(endRows, "P3: the end of the hold is told in one row")…
+       |                                                                        ^
+    207|     expect.soft(inHand, "(c) in no hand on any tick after the ending")…
+    208|     expect.soft(grabbed, "(c) no row grabbed told of it after the endi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  02:22:15
+   Duration  9.05s (transform 1.66s, setup 0ms, import 2.12s, tests 6.76s, environment 0ms)
+
