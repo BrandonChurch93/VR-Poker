@@ -1,0 +1,24 @@
+start 10:34:11 AM free 2813 MB; page 3ee7ed37, 0 files differing; trials: no_faces=config/look.json,config/showcase.json,src/scenes,src/world,src/core no_scenes=config/look.json,config/showcase.json,src/faces,src/world,src/core no_core=config/look.json,config/showcase.json,src/faces,src/scenes,src/world
+no_faces: in the page as on the tip: config/look.json config/showcase.json src/scenes src/world src/core; 94 files differing 10:34:12 AM
+no_faces/cards.rough.gl exit 0 10:34:42 AM
+no_faces pagerows rough exit 1 10:34:47 AM
+no_faces lamp reader rough exit 1 10:34:48 AM
+no_faces: put back; 0 files differing 10:34:48 AM
+no_scenes: in the page as on the tip: config/look.json config/showcase.json src/faces src/world src/core; 25 files differing 10:34:48 AM
+no_scenes/cards.rough.gl exit 1 10:35:22 AM
+no_scenes pagerows rough exit 1 10:35:28 AM
+no_scenes lamp reader rough exit 1 10:35:28 AM
+no_scenes: put back; 0 files differing 10:35:28 AM
+no_core: in the page as on the tip: config/look.json config/showcase.json src/faces src/scenes src/world; 94 files differing 10:35:29 AM
+no_core/cards.rough.gl exit 1 10:36:02 AM
+no_core pagerows rough exit 1 10:36:08 AM
+no_core lamp reader rough exit 1 10:36:08 AM
+no_core: put back; 0 files differing 10:36:08 AM
+trees: j2 0 main-tracked 0 files differing; free 2813 MB; done 10:36:08 AM
+start 10:36:08 AM free 2813 MB; page 3ee7ed37, 0 files differing; trials: four_folders_f=config/look.json,config/showcase.json,src/faces,src/scenes,src/world,src/core
+four_folders_f: in the page as on the tip: config/look.json config/showcase.json src/faces src/scenes src/world src/core; 104 files differing 10:36:09 AM
+four_folders_f/cards.film.gl exit 0 10:37:50 AM
+four_folders_f pagerows film exit 1 10:37:56 AM
+four_folders_f lamp reader film exit 1 10:37:56 AM
+four_folders_f: put back; 0 files differing 10:37:56 AM
+trees: j2 0 main-tracked 0 files differing; free 2813 MB; done 10:37:56 AM

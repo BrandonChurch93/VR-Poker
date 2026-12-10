@@ -1,0 +1,4 @@
+#!/bin/bash
+# job 1107 queue file (second builder; B5926 (2)): rough alone. Job 1106 found: scenes, world and core together (faces left out) give the tip's edge cells with ball px 128 and 229 (tip 127 and 231); leaving out scenes or core stops the page loading. Here, on top of the tip's lights.ts and look.json: Donnie's and the men's scenes folders with core; all scenes with core; then world, core and the two scenes folders. A page that does not load is said so.
+L=src/world/lights.ts,config/look.json; R=/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/job_1104_page_folders_difference_in_my_page.sh
+TIERS=rough TRIALS="ll_two_scenes_core=$L,src/scenes/donnie,src/scenes/men,src/core ll_all_scenes_core=$L,src/scenes,src/core world_core_two_scenes=config/look.json,src/world,src/core,src/scenes/donnie,src/scenes/men" JOBLOG=job1107 bash $R
