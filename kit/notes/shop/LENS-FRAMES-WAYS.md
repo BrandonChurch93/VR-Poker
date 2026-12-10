@@ -2150,12 +2150,11 @@ The newest date written in the file itself is Dec 5. It is a dated read and says
 - Item 1 says no bought thing is in the room on that branch and the table's reader of `world.shop` is elsewhere.
   At 9a228d22 src/scenes/table/bought.ts is there ("the table makes, carries over and takes away every thing the
   shop sells", B357) and reads `world.shop.serve`.
-- Item 3 says "one line outside the shop reads the shop's state for a man". At 9a228d22 16 files outside
-  src/shop and src/core hold a read of the shop's state (MEASURED: `git grep -n -E
-  "world\.shop\b|\.shop\.(serve|marks|hair|flare|temper|vinceDodging|bought|orders|gone|full)" 9a228d22 -- src
-  ':!src/shop' ':!src/core' | cut -d: -f2 | sort -u | wc -l` printed 16), among them src/scenes/sal/built/
-  serve.ts, takeoff.ts, headdrawn.ts and man.ts, src/scenes/room, src/faces/live.ts and src/sound/system.ts.
-  What each of them draws of it: not read here.
+- Item 3 says "one line outside the shop reads the shop's state for a man". At 9a228d22 more do: Sal's built
+  scene reads the serve and the take-off, his puppet the serve and the temper. The files by name are in section
+  42. (My first wording here gave a count of 16 files from a loose grep, which also took `config.shop.` names
+  and comments, and named src/faces/live.ts among the readers; that was wrong and is taken back. My miss, found
+  before the push.)
 - Item 4 says the serve's acts are not drawn. src/scenes/sal/built/serve.ts words itself as Sal's arm and lean
   "driven directly from `world.shop.serve`" through the three phases (B368).
 
@@ -2196,3 +2195,54 @@ no src changes. My default: the differences stand here, and the file is made cur
 commit of its own on a build branch when the lead says which. Sections 5 to 9 of that file are not read yet;
 its table of the eighteen things ("no dart flies or sticks", "no ball moves", "no flash, no print") is the next
 read.
+
+## 42. What the shop says of a thing and who reads it, at 9a228d22; and the card's section 5 against it (4:43 PM MT)
+
+**What this is.** A read from the files of 9a228d22 with two greps, no run, no page, no picture, 4:39 to 4:43 PM
+MT. The tight one, for each name: `git grep -l -E "(world|w|state|s)\??\.shop\??\.<name>\b" 9a228d22 -- src
+':!src/core'`. The wide one, for the names the tight one found nowhere: `git grep -l -i -E "<name>" 9a228d22 --
+src ':!src/core' ':!src/shop/*.md'`. What a grep cannot tell: a hit may be a comment (src/scenes/sal/built/
+man.ts line 1882 is one), and a read through another name than these would be missed. So "none" below is "none
+found", MEASURED by the grep and STATED as a reading.
+
+| what the shop says in `world.shop` | read outside src/shop by |
+|---|---|
+| `serve` | src/scenes/sal/built/headdrawn.ts, serve.ts, man.ts; src/scenes/sal/puppet/system.ts; src/scenes/table/bought.ts |
+| `takeOff` | src/scenes/sal/built/headdrawn.ts, takeoff.ts, man.ts; src/scenes/sal/index.ts; src/scenes/table/index.ts, takeoff.ts |
+| `temper` | src/scenes/sal/puppet/system.ts |
+| `flare` | src/scenes/room/shapes.ts |
+| `boomboxPlaying` | src/scenes/room/room.ts; src/sound/system.ts |
+| `gone`, `made` | src/scenes/table/bought.ts |
+| `hair` (`salBald`) | the talk's files (src/talk/adapter.ts, conditions.ts, facts.ts, system.ts and two more); no scene |
+| `marks` (frost, soot, wet for each man) | none found |
+| `flashTick`, `bangTick` | none found; inside src/shop only engine.ts, items.ts and comeback.ts hold them, no drawer |
+| `blast` | none found outside; inside, src/shop/flare.ts |
+| `lighterLit` | none found outside; inside, src/shop/hears.ts |
+| `vinceDodging` | none found outside |
+| `prints` | drawn by the shop itself (draw3d.ts, printpicture3d.ts, slotpaper3d.ts) |
+
+**The card's section 5 against it.** src/shop/AGAINST-KIT13.md's table of the eighteen things has a column "Not
+there". By the table above:
+- No longer so: the camera's "no print" (the print's paper and its picture are drawn by the shop); the flare's
+  "no red light, no smoke" (src/shop/flare3d.ts words itself as the glare, the sparks and the smoke, and the
+  room reads the flare).
+- Still so by this read: no reader was found for the frost, the soot or the wet on a man; for cut or grown hair
+  on a man's head in any scene; for the camera's flash; for the firecrackers' bang; for Vince's dodge. The
+  card's sentences they stand under: "frosts what it hits", "leaves soot on what it reaches", "A wet shine
+  where it lands", "A strip of hair is gone where they pass", "Cut hair grows back", "Flash", "The string goes
+  off where it lies". Whether a white blast is drawn from `blast` by src/shop/flare.ts: not read here.
+- Not read here: whether a dart sticks, a ball bounces, a coin lies, a rocket runs, cards and money jump. Those
+  are things in `world.things`, the table's to move since B357.
+- The joiner's parts/PARTS.json at 3d532969 has 38 rows of the shop, every one in the state "stand-in"
+  (MEASURED by reading the file with python: 1,838 rows, 38 whose id begins `shop.`, 38 of 38 "stand-in"). The
+  file is the joiner's; nothing is asked of it here.
+
+**Whose each would be.** The frost, soot, wet and hair on a man: the men's scenes', from what the shop says.
+The flash's light on the room: the light's. A bang's burst and a blast's cloud: the shop's to draw, and each
+is at least one draw more on its frame, in a share whose row reads 12 against 10 at the snap's first frame
+(NOT MET; tests/shop.overframe.browser.test.ts on 9a228d22's src, as section 33 has it on the merge). So none of
+them can be built by me with no bar moved.
+That is a reading, STATED; no draw was counted for a thing that is not built.
+
+**Not taken.** Nothing built, no row written, no file of src changed, nothing named. My default: this stands
+as a read for the lead.
