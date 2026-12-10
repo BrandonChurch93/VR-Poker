@@ -374,3 +374,37 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   agent/shop-kept-stash-walls, agent/shop-level-edge-trial.
 - Scratch tools and prints: kit/notes/shop/scratch/ (they ran from /tmp/fg and /tmp/edge and write nothing into the
   repo). No sheet's key and no copy of references/approved is here or on any branch.
+
+## Dec 9, afternoon (written 5:31 PM MT): the far wall named, the picture built, the slot and its paper
+
+- THE FAR WALL: TEST 1d8e54bf, TEST 2006d1e7, TEST 02a0dcbc, MEND cdef09248cbaf34aa15fd5368b4480ed5f81d50e on
+  agent/shop-flare-wall, named to the joiner 4:23 PM; on his line as Z106 f2f7deed and Z107 f37f95b1 (his mail,
+  5:26 PM). GATE 5 (3:51:21 to 4:22:43 PM, scratch merge 8df6dca5f6 with his 8fe04290): tsc 0; the shop group 81
+  files, 1,011 tests, 1,002 passed, 8 expected failures, 1 failed (flareglow FILM (c) 0.604 against 0.35, the
+  light's), 27 m 13 s; dealjoin 5 of 5 1 m 22 s; economy-stress 12 of 12 1 m 32 s; playthrough 6 of 6 1 m 14 s.
+  The wall file's rows rough/film: H1 5.95/5.95; H5 (a) 5,819/5,899; H5 (b) +34.17/+34.43; H8 33,040/32,988.
+  MY ERRORS by name: "89 files" (81); "1,008 of 1,009" (the 8 expected failures counted as passed); flareglow (c)
+  called rough (film). The joiner reads 2 failed of 10 on the wall's TEST commit where I stated 4: not looked into.
+- THE LIGHT'S FLARE: his 0.77 trial closed by the lead (B5491 (5)); his parted build 85d06404 (lightStrength 0.56,
+  bakedStrength 1.9) holds his rows by his mail; H5 (b) narrow on it (film +33.58 against +33.55). Nothing of it is
+  laid on a branch of mine. The sheet flare_light_06 (sheets/shop_wire_builder 5a630658, sha256 643e48fa...) went
+  to the clerk 5:24 PM: the seat at cdef0924 and at 85d06404, both tiers, one null group; the key to the lead alone.
+- THE PRINT'S PICTURE, agent/shop-print-picture (named to no one): TEST 52c0dcb1, MEND 34c15c33 (the drawer,
+  src/shop/printpicture3d.ts; the scene's onAfterRender taken only while a lens's draw waits), TEST 4be5084f (the
+  file in two: the browser file 16 of 16 in 3 m 54.8 s; tests/shop.printpicture.film-nights.test.ts 6 of 6 in
+  7 m 56.1 s, nights project; the eye's count leaves the lens's draw out), TEST 2e19ddcf and MEND c9d9b0db (the
+  slot's paper 88.01 mm wide, it was 70.85), MEND afbf2b66 (the field's box and sphere made at the build:
+  tests/shop.vr-and-culling.test.ts was red on the picture's build and I had not run it: my miss).
+- NOT MET: THE SNAP'S FRAME ON THE ROUGH TIER: the eye's 86 draws and 179,484 triangles and the lens's 43 and
+  105,498 are 129 and 284,982 against budgets.rough 100 and 200,000. The lens's draw by parts (scratch read
+  kit/notes/shop/scratch/lensparts.mjs, 86.2 s, tick 602 of night.later seed 1987): 22 shapes lie outside the
+  lens's view by their sphere (24 draws, 44,002 triangles); 33 shapes change 0 px of the 262,144 when hidden (35
+  draws, 82,128 triangles); ONE draw with those 33 hidden is 8 draws and 23,370 triangles and differs in 0 px. The
+  frame without them: 94 and 202,854 (draws under by 6, triangles over by 2,854). One frame of one take. Headset
+  ms UNKNOWN. No build.
+- NOT MET, named by that read, no row: the table's print thing stands in the lens's view on the snap's frame
+  (63,482 px of 262,144 differ without it) and so does the right hand (28,725 px).
+- THE SLOT AND ITS PAPER: the words are in kit/notes/shop/SLOT-PAPER.md.
+- NOT MET, carried: no row for flame or spark at the burning end; the pale dots by the burning end; H7 as
+  written; the snap by an unturned wrist (the hands'); the stick seen through the player's glass (the first
+  table's forecast owed).

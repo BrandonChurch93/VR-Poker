@@ -1,0 +1,47 @@
+MEASURED [rough, 86.2 s] night.later seed 1987, the still of tick 602, rows print_1@600; the eye's draws of the scene in the still 1; the drawer's own lens's draw: 43 draws and 105498 triangles on ticks 602; notes: none
+MEASURED [rough] this tool's lens's draw, whole: 43 draws and 105498 triangles; drawn again 0 px of 262144 differ; 81 shapes shown and on the lens's layers, 6 print's fields hidden; 41 of them are drawn in it
+PART [rough]  1 draws   11709 triangles |      0 px differ without it | sphere outside | frustumCulled false | head < Scene < sal_head_mount < head
+PART [rough]  1 draws   10120 triangles |      0 px differ without it | sphere in | frustumCulled false | left_hand < left_hand_rig < hands.built.left < the game
+PART [rough]  1 draws    9644 triangles |  28725 px differ without it | sphere in | frustumCulled false | right_hand < right_hand_rig < hands.built.right < the game
+PART [rough]  1 draws    6964 triangles |      0 px differ without it | sphere in | frustumCulled false | donnie_body < donnie_skeleton < Scene < donnie.built
+PART [rough]  1 draws    6714 triangles | 121606 px differ without it | sphere in | frustumCulled true | room.walls < room.walls < the game
+PART [rough]  1 draws    6250 triangles |      0 px differ without it | sphere outside | frustumCulled false | instanced x25 | room.beads.strands < room.beads < the game
+PART [rough]  1 draws    4956 triangles |      0 px differ without it | sphere outside | frustumCulled false | vince_body < Armature < Scene < vince.built
+PART [rough]  1 draws    4368 triangles |      0 px differ without it | sphere in | frustumCulled true | room.crates < room.crates < the game
+PART [rough]  1 draws    3864 triangles |      0 px differ without it | sphere in | frustumCulled true | room.kegs < room.kegs < the game
+PART [rough]  1 draws    3508 triangles |      0 px differ without it | sphere outside | frustumCulled false | vince_jacket < Armature < Scene < vince.built
+PART [rough]  1 draws    3360 triangles |      0 px differ without it | sphere in | frustumCulled false | instanced x60 | every stack < table < the game
+PART [rough]  1 draws    3168 triangles |  61900 px differ without it | sphere in | frustumCulled false | instanced x4 | see-through | every glass < table < the game
+PART [rough]  1 draws    2688 triangles |      0 px differ without it | sphere outside | frustumCulled false | instanced x1 | every peanut_bowl < table < the game
+PART [rough]  1 draws    2646 triangles |      0 px differ without it | sphere outside | frustumCulled false | sal_body < sal_skeleton < Scene < sal.built
+PART [rough]  1 draws    2570 triangles |      0 px differ without it | sphere in | frustumCulled true | room.floor < room.floor < the game
+PART [rough]  1 draws    2520 triangles |      0 px differ without it | sphere outside | frustumCulled false | instanced x3 | every cap < table < the game
+PART [rough]  1 draws    2440 triangles |      0 px differ without it | sphere in | frustumCulled true | tabletable < Scene < table < the game
+PART [rough]  1 draws    2288 triangles |      0 px differ without it | sphere outside | frustumCulled false | instanced x52 | every card < table < the game
+PART [rough]  1 draws    1800 triangles |  12551 px differ without it | sphere in | frustumCulled false | instanced x5 | see-through | every liquid < table < the game
+PART [rough]  1 draws    1536 triangles |      0 px differ without it | sphere in | frustumCulled true | tablerail < Scene < table < the game
+PART [rough]  1 draws    1536 triangles |      0 px differ without it | sphere in | frustumCulled false | instanced x1 | see-through | every whiskey_bottle < table < the game
+PART [rough]  1 draws    1444 triangles |      0 px differ without it | sphere outside | frustumCulled false | donnie_sleeves < donnie_skeleton < Scene < donnie.built
+PART [rough]  1 draws    1415 triangles |      0 px differ without it | sphere outside | frustumCulled false | sal_jacket < sal_skeleton < Scene < sal.built
+PART [rough]  1 draws    1216 triangles |  20091 px differ without it | sphere in | frustumCulled true | tablefelt < Scene < table < the game
+PART [rough]  1 draws    1120 triangles |      0 px differ without it | sphere in | frustumCulled false | instanced x4 | every roll < table < the game
+PART [rough]  1 draws     996 triangles |      0 px differ without it | sphere outside | frustumCulled false | instanced x1 | every cigar_cutter < table < the game
+PART [rough]  1 draws     668 triangles |      0 px differ without it | sphere outside | frustumCulled false | instanced x1 | every keys < table < the game
+PART [rough]  2 draws     640 triangles |      0 px differ without it | sphere outside | frustumCulled false | see-through | world.smoke.sheets < world.smoke < room.smoke-in-the-room < the game
+PART [rough]  1 draws     624 triangles |  12773 px differ without it | sphere in | frustumCulled true | tablechairs < Scene < table < the game
+PART [rough]  1 draws     552 triangles |      0 px differ without it | sphere outside | frustumCulled false | instanced x1 | every cigar_box < table < the game
+PART [rough]  1 draws     418 triangles |      0 px differ without it | sphere outside | frustumCulled false | ui.words.rough.lit < ui.words < the game
+PART [rough]  1 draws     396 triangles |      0 px differ without it | sphere outside | frustumCulled false | instanced x1 | every lighter < table < the game
+PART [rough]  2 draws     384 triangles |      0 px differ without it | sphere outside | frustumCulled false | see-through | world.smoke.threads < world.smoke < room.smoke-in-the-room < the game
+PART [rough]  1 draws     292 triangles |      0 px differ without it | sphere outside | frustumCulled false | instanced x1 | every bottle_opener < table < the game
+PART [rough]  1 draws     248 triangles |      0 px differ without it | sphere in | frustumCulled true | shop.things.still < shop.scene < the game
+PART [rough]  1 draws     192 triangles |   2414 px differ without it | sphere in | frustumCulled true | tableside-table < Scene < table < the game
+PART [rough]  1 draws     120 triangles |      0 px differ without it | sphere outside | frustumCulled false | instanced x2 | every die < table < the game
+PART [rough]  1 draws      84 triangles |      0 px differ without it | sphere outside | frustumCulled false | instanced x1 | every matchbook < table < the game
+PART [rough]  1 draws      18 triangles |      0 px differ without it | sphere outside | frustumCulled false | left_watch_dial < left_hand_rig < hands.built.left < the game
+PART [rough]  1 draws      12 triangles |  63482 px differ without it | sphere in | frustumCulled false | instanced x1 | every print < table < the game
+PART [rough]  1 draws      10 triangles |      0 px differ without it | sphere outside | frustumCulled false | see-through | ui.words.rough.unlit < ui.words < the game
+MEASURED [rough] the parts' sum: 43 draws and 105498 triangles (the whole 43 and 105498); outside the lens's view by their sphere: 22 shapes, 24 draws and 44002 triangles; 0 px differ without them (each alone): 33 shapes, 35 draws and 82128 triangles
+MEASURED [rough] ONE draw with those 33 hidden together: 8 draws and 23370 triangles; 0 px of 262144 differ from the whole draw
+STATED [rough] by sums: the eye's draw of the snap's frame is read by the picture's test as 86 draws and 179,484 triangles on rough; with the lens's draw as it is 129 and 284982; with those shapes left out of the lens's draw 94 and 202854; budgets.rough 100 and 200000
+DONE
