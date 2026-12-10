@@ -1,0 +1,36 @@
+lips_line_places.print.txt -- which places of the head file stand on the line's px, BARE and C, both tiers; no draw, no page. Notes and tool pushed before the run. Written 12:39:27 PM MT, Dec 10. No line of this print is cut. No word on how a state reads to the eye.
+BEFORE 12:38:55 PM: mem avail 7105 MB; root free 1939M; shm free 3896M
+stderr of the run: 0 B
+
+== BARE film | the line's row y 366 | cells that show the head 704 of 704 | distinct places 48 | distinct triangles 58 | the head's 'line's own' places within 12 mm of the middle: 68, their middle rest height -108.05 mm
+   class 0 shaded                                           | cells 278 | distinct places  16 | COLOR_0 mean of three bytes, least, middle, greatest: 7.0, 7.0, 7.0 | dy mm, least, middle, greatest: -0.7, 0.3, 2.2
+   class 1 the line's own (not at the lower middle)         | cells 187 | distinct places  13 | COLOR_0 mean of three bytes, least, middle, greatest: 84.3, 84.3, 255.0 | dy mm, least, middle, greatest: 1.3, 1.6, 2.6
+   class 2 kept at the lower middle (not the line's own)    | cells   9 | distinct places   2 | COLOR_0 mean of three bytes, least, middle, greatest: 84.3, 84.3, 84.3 | dy mm, least, middle, greatest: -0.1, -0.1, -0.1
+   class 3 both the line's own and at the lower middle      | cells  21 | distinct places   7 | COLOR_0 mean of three bytes, least, middle, greatest: 84.3, 255.0, 255.0 | dy mm, least, middle, greatest: -0.7, -0.1, 0.9
+   class 4 skin behind, none of these                       | cells   0
+   class 5 skin before the lips                             | cells 209 | distinct places  10 | COLOR_0 mean of three bytes, least, middle, greatest: 255.0, 255.0, 255.0 | dy mm, least, middle, greatest: 0.6, 3.1, 4.4
+   cells whose place stands over the line (dy >= 0): 600 | under (dy < 0): 104
+== BARE rough | the line's row y 365 | cells that show the head 704 of 704 | distinct places 18 | distinct triangles 19 | the head's 'line's own' places within 12 mm of the middle: 22, their middle rest height -108.79 mm
+   class 0 shaded                                           | cells  25 | distinct places   3 | COLOR_0 mean of three bytes, least, middle, greatest: 7.0, 7.0, 7.0 | dy mm, least, middle, greatest: -0.1, 1.7, 3.8
+   class 1 the line's own (not at the lower middle)         | cells 363 | distinct places   8 | COLOR_0 mean of three bytes, least, middle, greatest: 84.3, 255.0, 255.0 | dy mm, least, middle, greatest: -1.0, -0.0, 3.2
+   class 2 kept at the lower middle (not the line's own)    | cells   3 | distinct places   1 | COLOR_0 mean of three bytes, least, middle, greatest: 84.3, 84.3, 84.3 | dy mm, least, middle, greatest: 0.5, 0.5, 0.5
+   class 3 both the line's own and at the lower middle      | cells   2 | distinct places   1 | COLOR_0 mean of three bytes, least, middle, greatest: 255.0, 255.0, 255.0 | dy mm, least, middle, greatest: 0.2, 0.2, 0.2
+   class 4 skin behind, none of these                       | cells   0
+   class 5 skin before the lips                             | cells 311 | distinct places   5 | COLOR_0 mean of three bytes, least, middle, greatest: 255.0, 255.0, 255.0 | dy mm, least, middle, greatest: 3.4, 5.4, 6.7
+   cells whose place stands over the line (dy >= 0): 544 | under (dy < 0): 160
+== C film | the line's row y 365 | cells that show the head 704 of 704 | distinct places 22 | distinct triangles 43 | the head's 'line's own' places within 12 mm of the middle: 68, their middle rest height -108.05 mm
+   class 0 shaded                                           | cells   0
+   class 1 the line's own (not at the lower middle)         | cells   0
+   class 2 kept at the lower middle (not the line's own)    | cells   0
+   class 3 both the line's own and at the lower middle      | cells   0
+   class 4 skin behind, none of these                       | cells   0
+   class 5 skin before the lips                             | cells 704 | distinct places  22 | COLOR_0 mean of three bytes, least, middle, greatest: 255.0, 255.0, 255.0 | dy mm, least, middle, greatest: 3.1, 4.4, 6.8
+   cells whose place stands over the line (dy >= 0): 704 | under (dy < 0): 0
+== C rough | the line's row y 365 | cells that show the head 704 of 704 | distinct places 10 | distinct triangles 18 | the head's 'line's own' places within 12 mm of the middle: 22, their middle rest height -108.79 mm
+   class 0 shaded                                           | cells   0
+   class 1 the line's own (not at the lower middle)         | cells  50 | distinct places   2 | COLOR_0 mean of three bytes, least, middle, greatest: 255.0, 255.0, 255.0 | dy mm, least, middle, greatest: 1.9, 2.5, 3.2
+   class 2 kept at the lower middle (not the line's own)    | cells   0
+   class 3 both the line's own and at the lower middle      | cells   1 | distinct places   1 | COLOR_0 mean of three bytes, least, middle, greatest: 255.0, 255.0, 255.0 | dy mm, least, middle, greatest: 2.0, 2.0, 2.0
+   class 4 skin behind, none of these                       | cells   0
+   class 5 skin before the lips                             | cells 653 | distinct places   7 | COLOR_0 mean of three bytes, least, middle, greatest: 255.0, 255.0, 255.0 | dy mm, least, middle, greatest: 3.4, 5.4, 6.7
+   cells whose place stands over the line (dy >= 0): 704 | under (dy < 0): 0
