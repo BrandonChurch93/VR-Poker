@@ -1,0 +1,7 @@
+start | status 0 disk 1735 11:22:01 AM
+on 675acb13 | status 0 disk 1735 11:22:01 AM
+build.a EXIT 0 disk 1735 11:23:57 AM | status 0 disk 1735 11:23:58 AM
+build.b EXIT 0 disk 1735 11:25:52 AM | status 0 disk 1735 11:25:53 AM
+on 45814ad0 | status 0 disk 1735 11:25:54 AM
+base.a EXIT 0 disk 1735 11:27:48 AM | status 0 disk 1735 11:27:48 AM
+DONE ff16c96a | status 0 disk 1735 11:27:49 AM
