@@ -9,8 +9,10 @@ For each of the 8: at the laugh's peak, (P3) with the stick's run left out (pale
 all-lining px whose luminance is 1.5 times or more UNDER the middle of the all-lining px in the 41 x 41 px around it and 6 levels or more under it (rule
 (P3) turned over; counted on VT99f as drawn and on the forecast), so that a paint that trades a pale patch for a dark one is seen. And the same at the
 widest speech."""
+# MENDED after the first run (10:44 PM MT), which stopped before any print: the head of facts100.py, run here, gave the name src to another file. ONE thing
+# changed: facts100.py's text is kept under the name FSRC.
 import sys, os, numpy as np
-D = os.path.dirname(os.path.abspath(__file__)); src = open(f"{D}/facts100.py").read(); keep = sys.argv; exec(src[:src.index('b = open(NEW, "rb")')]); exec(src[src.index("def forecast("):src.index('print("3. the forecast')].replace("C2[rows] = np.clip(a.C[rows], lo, hi)", "C2[rows] = NEWC(a, rows)")); sys.argv = keep
+D = os.path.dirname(os.path.abspath(__file__)); FSRC = open(f"{D}/facts100.py").read(); keep = sys.argv; exec(FSRC[:FSRC.index('b = open(NEW, "rb")')]); exec(FSRC[FSRC.index("def forecast("):FSRC.index('print("3. the forecast')].replace("C2[rows] = np.clip(a.C[rows], lo, hi)", "C2[rows] = NEWC(a, rows)")); sys.argv = keep
 OWN = [24232, 24233, 24255, 24256, 24280, 24281, 24282, 24304]; ALL = OWN + [24473, 24474, 24475, 24479, 24480]
 def near(a, rows):
     out = []
