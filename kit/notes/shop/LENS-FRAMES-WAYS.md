@@ -2293,3 +2293,23 @@ share that is NOT MET (section 42). No row is written for any of it: a row for a
 be a red row with no mend allowed to me, and whether such rows are wanted is the lead's.
 
 **Not taken.** Nothing built, no row, no src change, nothing named.
+
+## 44. The card's sections 8 and 9 against the files of 9a228d22, and the end of this read (4:52 PM MT)
+
+Read as sections 41 to 43 were, 4:51 to 4:52 PM MT; no run.
+
+- Section 8, what the men say. script/shop_events.json at 9a228d22 holds 125 events (MEASURED by reading the
+  file with python), the number src/shop/AGAINST-KIT13.md gives. kit/addenda/001-shop-lines.md is in the tree.
+  How many of the lines have a voice file now: not read; no paid call is mine.
+- Section 9, the judged views. kit/07-QUALITY-BAR.md line 110 names five for the shop: `shop.card`, `shop.big`,
+  `shop.things`, `shop.hair`, `shop.clip`. By `git grep -l -F '"<name>"' 9a228d22 -- src config`, `shop.things`
+  is found in src/scenes/phase0/scene.ts and the other four names in no file (MEASURED by the grep; a view made
+  under another spelling would be missed), and src/capture/views.ts holds no name beginning `shop.`
+  (`git grep -n -E "shop\." 9a228d22 -- src/capture/views.ts` printed nothing). src/shop/AGAINST-KIT13.md's item 10 said the same of four of them on
+  Dec 4. Whether a score of the unit exists: UNKNOWN, not looked for. Two of the five, `shop.hair` and
+  `shop.clip`, show what section 42 found no drawer for (Sal's grown hair; the spray through the flame and the
+  men's answer).
+
+**The read ends here.** Sections 3 to 9 of kit/13-SHOP.md are read against the files once. What it found is in
+sections 40 to 44; what it did not read is said in each. Nothing was built, no row was written, no src changed,
+nothing named.
