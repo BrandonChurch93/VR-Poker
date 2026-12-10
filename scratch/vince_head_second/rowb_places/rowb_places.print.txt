@@ -1,0 +1,35 @@
+rough's fold: points [1689, 1767, 1776, 1870] at rest (mm): 1689 (-1.32, -110.33, 62.64); 1767 (-8.48, -109.59, 61.87); 1776 (-5.09, -109.46, 62.22); 1870 (-0.50, -114.11, 62.44); their middle (-3.85, -110.88, 62.29)
+rough: the band 26 points; row B over 20 degrees at 2, greatest 55.6
+   of those 2: within 2 mm of one of the fold's four points 2, within 5 mm 2, within 10 mm 2; the nearest 0.00 mm, the farthest 1.15 mm; on the fold's side of the face (x under 0, the picture's left) 2, on the other 0, within 1 mm of the middle line 0
+   by mm under the lower line: 0-2: 1, 2-4: 1, 4-6: 0, 6-8: 0, 8-10: 0
+     point  1698 at (  -1.31,  -109.27,  62.20) mm, 2.5 mm under the line: 55.6 degrees; 1.15 mm from the nearest of the four
+     point  1776 at (  -5.09,  -109.46,  62.22) mm, 0.7 mm under the line: 50.4 degrees; 0.00 mm from the nearest of the four (one of the four)
+   the four themselves, degrees off the laugh's own surface: 1689 4.4; 1767 6.2; 1776 50.4; 1870 6.9
+film: the band 81 points; row B over 20 degrees at 25, greatest 66.4
+   of those 25: within 2 mm of one of the fold's four points 0, within 5 mm 1, within 10 mm 8; the nearest 3.96 mm, the farthest 26.31 mm; on the fold's side of the face (x under 0, the picture's left) 13, on the other 10, within 1 mm of the middle line 2
+   by mm under the lower line: 0-2: 13, 2-4: 0, 4-6: 0, 6-8: 3, 8-10: 9
+     point  5982 at ( -14.77,  -108.64,  59.91) mm, 0.5 mm under the line: 66.4 degrees; 6.66 mm from the nearest of the four
+     point  6440 at (   3.50,  -117.83,  62.51) mm, 8.6 mm under the line: 29.0 degrees; 5.46 mm from the nearest of the four
+     point  5945 at (  -0.73,  -120.14,  61.19) mm, 9.8 mm under the line: 28.6 degrees; 6.16 mm from the nearest of the four
+     point  5935 at (  -5.20,  -117.83,  62.48) mm, 8.6 mm under the line: 28.1 degrees; 5.99 mm from the nearest of the four
+     point  6664 at ( -22.53,  -113.95,  53.31) mm, 1.8 mm under the line: 25.2 degrees; 17.02 mm from the nearest of the four
+     point 27259 at ( -22.53,  -113.95,  53.31) mm, 1.8 mm under the line: 25.2 degrees; 17.02 mm from the nearest of the four
+     point 27261 at ( -22.53,  -113.95,  53.31) mm, 1.8 mm under the line: 25.2 degrees; 17.02 mm from the nearest of the four
+     point 27970 at ( -22.53,  -113.95,  53.31) mm, 1.8 mm under the line: 25.2 degrees; 17.02 mm from the nearest of the four
+     point  5514 at (  -0.83,  -118.06,  62.56) mm, 7.7 mm under the line: 23.4 degrees; 3.96 mm from the nearest of the four
+     point  6474 at (  23.30,  -118.50,  56.52) mm, 6.3 mm under the line: 22.7 degrees; 24.91 mm from the nearest of the four
+     point  5957 at ( -20.08,  -122.43,  53.81) mm, 9.4 mm under the line: 22.4 degrees; 19.09 mm from the nearest of the four
+     point  6509 at (  11.96,  -120.48,  59.37) mm, 9.6 mm under the line: 22.3 degrees; 14.33 mm from the nearest of the four
+     point  6475 at (  23.14,  -121.92,  53.93) mm, 9.7 mm under the line: 21.7 degrees; 26.31 mm from the nearest of the four
+     point  6006 at ( -13.41,  -117.14,  61.21) mm, 8.3 mm under the line: 21.6 degrees; 9.05 mm from the nearest of the four
+     point  5868 at (  -9.43,  -117.66,  61.97) mm, 8.8 mm under the line: 21.3 degrees; 8.13 mm from the nearest of the four
+     point  6652 at ( -26.80,  -114.38,  51.59) mm, 1.9 mm under the line: 21.2 degrees; 21.55 mm from the nearest of the four
+     point 27255 at ( -26.80,  -114.38,  51.59) mm, 1.9 mm under the line: 21.2 degrees; 21.55 mm from the nearest of the four
+     point 27257 at ( -26.80,  -114.38,  51.59) mm, 1.9 mm under the line: 21.2 degrees; 21.55 mm from the nearest of the four
+     point 27960 at ( -26.80,  -114.38,  51.59) mm, 1.9 mm under the line: 21.2 degrees; 21.55 mm from the nearest of the four
+     point  6700 at (  20.14,  -113.62,  52.99) mm, 1.8 mm under the line: 21.0 degrees; 22.71 mm from the nearest of the four
+     point 27277 at (  20.14,  -113.62,  52.99) mm, 1.8 mm under the line: 21.0 degrees; 22.71 mm from the nearest of the four
+     point 27279 at (  20.14,  -113.62,  52.99) mm, 1.8 mm under the line: 21.0 degrees; 22.71 mm from the nearest of the four
+     point 27999 at (  20.14,  -113.62,  52.99) mm, 1.8 mm under the line: 21.0 degrees; 22.71 mm from the nearest of the four
+     point  6460 at (  19.43,  -119.42,  57.69) mm, 7.6 mm under the line: 20.3 degrees; 21.17 mm from the nearest of the four
+     point  6373 at (   7.65,  -117.70,  61.95) mm, 8.6 mm under the line: 20.2 degrees; 8.92 mm from the nearest of the four
