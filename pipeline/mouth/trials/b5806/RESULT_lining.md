@@ -39,8 +39,12 @@ file (tab_lin.py, tab_lin.out; no new measure) and a diagram (pic_lin.py). No bu
   from 0.20 m to the left 31 px, 138 cells, ALL on triangle 43156 (RESULT_tri.md (L0), RESULT_seat.md). So 83 of the 84 triangles read
   "outside" here and are through the showing skin from none of those three eyes. Why they read outside is STATED, not measured: the nearest
   showing skin to them may be a lip's edge beside the open mouth or a skin that faces away; the print does not name the skin triangle.
-- Whether any of the 83 is seen through the skin from an eye other than those three (the right, below, above, behind): **UNKNOWN**. No lay
-  from such an eye was made.
+- SET RIGHT at 4:36 AM MT (my slip: I first wrote here "UNKNOWN; no lay from such an eye was made", which was wrong; I had not read my own
+  record): lays from other eyes WERE made on this file, b5778/RESULT_eyes.md, MEASURED by the lay: THROUGH **0 px** on VT102f at the laugh
+  from R20 (0.20 m right), U15 (0.15 m above) and IN30 (0.30 m in), and at the widest speech from R20, L20, U15, D15 and IN30; 31 px from
+  L20 at the laugh (the same 31 on its base VT101f). So at the laugh from five eyes (E0, the seat eye, R20, U15, IN30) none of the 84 is
+  through the skin, and from L20 only 43156. **UNKNOWN** stays: the laugh from 0.15 m below (D15: that read was cut by the box and is no
+  read), and any eye behind or beyond those leanings.
 - **No form is given by this read.** I name none and build none. A bar on all lining triangles is not written; by this read a count by files
   alone would be red on triangles that no lay sees through the skin, so it is not the measure for such a bar. That is the lead's to word.
 
