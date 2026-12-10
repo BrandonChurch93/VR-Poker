@@ -33,6 +33,9 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    Counted since (6:38 AM MT, job 1084; ROUGH_EARS_ONE_BUILD_WORDS_BARS_FORECAST.md): rule RH (R, each move held to 1.50 mm, a
    turning triangle held) gives 0 turned over and a greatest move of 1.5 mm, but 53 of his points stay over 3 mm at his left
    (greatest 3.13 mm) and the seat at 26.3 reads ours nearer over 3 mm in 216 px against 123 at his left. Not built.
+   Forecast RH3 (RH, then holds from the seats by passes), counted 3:55 PM Dec 10 (job 1154; 12 passes): bars 2, 3, 4 and 5
+   read met by count (every seat cell as or under standing); RED on bar 1: 251 and 59 of his points stay over 3 mm
+   (greatest 3.77 and 3.30 mm). No further rule of this kind worded (B5863 (1)). Not built.
 
 ## The others, by name
 
@@ -44,12 +47,22 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    Forecast QH2 (the 16 of QH's 33 places that bring those px taken out), counted 1:20 PM (job 1139): those two cells
    met (476; 1,882); RED on bar 1 (5 of his points over 3 mm; greatest 3.08 mm) and on bar 5 (mirrored 26.3, his nearer
    over 3 mm, 1,294 against 1,281). No further rule worded on this count. Nothing built.
+   Forecast QH3 (QH, then holds from the seats by passes: the moves of the places that bring a seat cell over standing
+   multiplied by 0.75, the holds again), counted 3:10 PM (job 1151; 6 passes): ALL FIVE BARS READ MET BY COUNT: over 3 mm 0,
+   over 2 mm 786, greatest 2.70 mm; turned over, newly against normals, of area 0, places split 0; outside the box 0,
+   greatest move 1.489 mm; seat 529 (554), 1,095 (1,187), 2,129 (2,209), 3,192 (3,366); mirrored 482 (482), 1,199 (1,281),
+   1,894 (1,921), 3,365 (3,488). One cell stands AS standing. Counted again 3:40 PM (job 1153) with the 36 moved points'
+   places rounded as a float32 file holds them: every number the same. A count, not a file: the gates on a written file and
+   a reader at 1x are UNKNOWN. Mailed to the lead; NOTHING BUILT without his word; the ONE build stays unspent.
 5. FILM EARS. 12 and 8 of his points over 3 mm, greatest 3.41 mm. Rule R by the count: 1 turned over, 2 newly against normals,
    greatest move 1.502 against 1.00 mm, seat red at his left by 1 and 12 px (4:25 AM). A build: rule R on 24 points. Risk: film
    bytes change; a turned triangle.
    Rule RHF (R with the holds, each move held to 1.00 mm), counted 1:25 PM Dec 10 (job 1140): bars 1, 2, 3 met (over 3 mm
    0 and 0; greatest move 1.0 mm; turned over 0); RED on bar 4 (seat 13.3, his left, his nearer over 3 mm, 283 against 276)
    and bar 5 (mirrored 13.3, his right, 430 against 429). Nothing built; no film byte changed.
+   Forecast RHF3 (RHF, then holds from the seats by passes), counted 3:26 PM (job 1152; 16 passes): the same two cells
+   read red, not moved by the passes (283 against 276; 430 against 429): 7 px lie where no moved corner stands in front.
+   No further rule of this kind worded. Nothing built; no film byte changed.
 6. THE FOUR ROUGH LIDS ROWS (B2892 (2), B2902 (1)). The eye at the picture's left shows on rough 1.163, 1.180, 1.155, 1.147 of
    film's ball px; the bar is 0.9 to 1.1. B5258: film moves toward the copy, rough is not moved toward film; the ONE trial is
    spent (e1). A build: the film's lower lid toward the copy. Risk: film bytes; the rows' other eye (1.016 to 1.065, inside).
