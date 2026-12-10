@@ -389,6 +389,7 @@ export const injectEyePointShader = (
     readonly lowerHi?: number;
   } | null = null,
   scleraCap = 0,
+  salEyeLift = false,
 ): string => {
   if (!fragmentShader.includes(EYE_PARS_ANCHOR) || !fragmentShader.includes(EYE_END_ANCHOR)) {
     throw new Error("three.js physical fragment shader anchors missing for B532 eyesPoint");
@@ -501,7 +502,15 @@ export const injectEyePointShader = (
     "  if ( wEyeLum > 0.0 ) {",
     "    vec3 wBulbView = ( viewMatrix * vec4( uEyeBulbPos, 1.0 ) ).xyz;",
     "    vec3 wLightDir = normalize( wBulbView - geometryPosition );",
-    `    vec3 wForward = normalize( normalMatrix * vec3( ${bx.toFixed(6)}, ${by.toFixed(6)}, 1.0 ) );`,
+    ...(salEyeLift
+      ? [
+          "    vec3 wSalFwdV = normalize( normalMatrix * vec3( 0.0, 0.0, 1.0 ) );",
+          "    vec3 wSalUpV = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );",
+          "    float wSalDown = clamp( ( -dot( wSalFwdV, wSalUpV ) - 0.025 ) / 0.048, 0.0, 1.0 );",
+          `    vec3 wForward = normalize( normalMatrix * vec3( ${(bx + 0.03).toFixed(6)}, ${(by + 0.08).toFixed(6)}, 1.0 ) );`,
+          "    wForward = normalize( wForward + normalMatrix * vec3( 0.0, 0.36 * wSalDown, 0.0 ) );",
+        ]
+      : [`    vec3 wForward = normalize( normalMatrix * vec3( ${bx.toFixed(6)}, ${by.toFixed(6)}, 1.0 ) );`]),
     "    vec3 wHalf = normalize( wLightDir + geometryViewDir );",
     "    float wLean = dot( wHalf, wForward );",
     "    if ( wLean > 0.0 ) {",
@@ -642,7 +651,7 @@ export const tagBuiltEyes = (
     const scleraKey = scleraFill
       ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${targetKey(scleraTarget)}${lidShadeKey}${capKey}`
       : "";
-    const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
+    const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}${underSal ? ".sl1" : ""}`;
     mat.onBeforeCompile = (shader, renderer) => {
       if (prevCompile) prevCompile.call(mat, shader, renderer);
       shader.uniforms.uEyeBulbPos = uniforms.uEyeBulbPos;
@@ -659,6 +668,7 @@ export const tagBuiltEyes = (
         donnieShade,
         lidShade,
         scleraCap,
+        underSal,
       );
     };
     mat.customProgramCacheKey = () => `${prevKey ? prevKey.call(mat) : ""}${keySuffix}`;
