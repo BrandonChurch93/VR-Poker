@@ -3405,3 +3405,37 @@ reads met: I mail the count and word the rule for the lead; a build is the lead'
 STATED beforehand: QH read red on bar 5 by 48 and 55 px; QH2 read red on bar 1 by 5 points and 0.08 mm and on bar 5 by 13 px.
 Whether QH3 meets all five is UNKNOWN before the count. A check of the tool on itself: its standing cells and its cells
 before the first pass must read as job 1139's for rule QH (mirrored: 530 against 482; 1,976 against 1,921).
+
+## 3:10 PM MT, Dec 10: the rough hairline: the forecast QH3 COUNTED (job 1151, 576 s): all five bars read met BY COUNT; NO build
+
+Report: second_builder/qh3/hairline_qh3.json and .log (tool at a449aca3b, 0 tracked files differing; rough 0ede6f9a; his file
+0e612e02, not in git). A count in memory in float64, not a measurement of a head file; a file written in float32 can differ.
+
+The tool's check on itself: its standing cells and its cells before the first pass read as job 1139's for rule QH (mirrored:
+530 against 482; 1,976 against 1,921).
+
+THE PASSES, MEASURED by the tool's print: 6 passes run; the places whose moves were multiplied by 0.75 were 16, 11, 9, 6, 4
+and 4 of the 33 moved places; the mirrored 26.3 cell of ours nearer over 3 mm read 530, 511, 500, 492, 484, 483 before the
+passes 1 to 6 and 482 after the sixth; the mirrored 13.3 cell read 1,976 and 1,935 before passes 1 and 2 and stood under
+standing from pass 3 on. No point's move fell under a tenth of rule QH's (0 of 36); mean move 0.769 mm (QH's 1.056 mm).
+
+| bar | the forecast QH3 | reads |
+|---|---|---|
+| 1 his seen points over 3 mm | 0 (standing 29) | met |
+| 1 greatest | 2.70 mm against 3.00 mm (standing 3.44 mm) | met |
+| 1 over 2 mm | 786 (standing 1,231) | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 (154 triangles, 13 states read) | met |
+| 3 points moved outside the box; greatest move | 0 (36 points at 33 places moved); 1.489 mm against 1.50 mm | met |
+| 4 seat 26.3: ours nearer over 3 mm; his nearer over 3 mm | 529 (standing 554); 1,095 (standing 1,187) | met |
+| 4 seat 13.3: ours nearer over 3 mm; his nearer over 3 mm | 2,129 (standing 2,209); 3,192 (standing 3,366) | met |
+| 5 seat mirrored 26.3: ours nearer over 3 mm | 482 (standing 482) | met, by 0 px: AS standing, not under it |
+| 5 seat mirrored 26.3: his nearer over 3 mm | 1,199 (standing 1,281) | met |
+| 5 seat mirrored 13.3: ours nearer; his nearer over 3 mm | 1,894 (standing 1,921); 3,365 (standing 3,488) | met |
+
+What this is and is not. It is the first rule of my list whose forecast by counts reads met on all five bars written
+first. One cell is met with nothing to spare (482 against 482; the bar's word is "not more than standing"). It is a count,
+not a file: UNKNOWN whether a file written in float32 reads the same on that cell; UNKNOWN what the gates (unit rows, the
+page's rows on both drawers) read on such a file; UNKNOWN whether a reader sees any of it at 1x (B3311).
+By the words pushed before the count and by B5863 (1), B5878 (3), B5893 (4): the count is mailed to the lead; rule QH3 is
+worded above; NOTHING is built without the lead's word; the ONE build stays unspent; no bar is moved. The rough hairline
+stays NOT MET by name on 0ede6f9a (29 of his seen points over 3 mm, greatest 3.44 mm).

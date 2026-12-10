@@ -1,0 +1,22 @@
+start 2:59:52 PM rough 0ede6f9a his 0e612e02
+rule QH his seen points: before {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.45, 'greatestMm': 3.44, 'over1mm': 15223, 'over2mm': 1231, 'over3mm': 29} after {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.41, 'greatestMm': 2.68, 'over1mm': 15220, 'over2mm': 605, 'over3mm': 0} ; rounds 2 ; held {'pointsShortenedTo1p5': 1, 'passes': 22, 'movesSetTo0': 0}
+standing seat o2S.film.open.png.record.json at 26.3 ours nearer over 3 mm 554 ; his nearer over 3 mm 1187
+standing seat o2S.film.open.13.png.record.json at 13.3 ours nearer over 3 mm 2209 ; his nearer over 3 mm 3366
+standing seat o2S.film.open.png.record.json at 26.3 MIRRORED ours nearer over 3 mm 482 ; his nearer over 3 mm 1281
+standing seat o2S.film.open.13.png.record.json at 13.3 MIRRORED ours nearer over 3 mm 1921 ; his nearer over 3 mm 3488
+pass 1 cells over standing [('26.3 MIRRORED', 'ours', 530, 482), ('13.3 MIRRORED', 'ours', 1976, 1921)] ; places moved 33 ; with gain over 0 (moves x 0.75) 16 ; px with no moved corner in front 0
+pass 2 cells over standing [('26.3 MIRRORED', 'ours', 511, 482), ('13.3 MIRRORED', 'ours', 1935, 1921)] ; places moved 33 ; with gain over 0 (moves x 0.75) 11 ; px with no moved corner in front 0
+pass 3 cells over standing [('26.3 MIRRORED', 'ours', 500, 482)] ; places moved 33 ; with gain over 0 (moves x 0.75) 9 ; px with no moved corner in front 0
+pass 4 cells over standing [('26.3 MIRRORED', 'ours', 492, 482)] ; places moved 33 ; with gain over 0 (moves x 0.75) 6 ; px with no moved corner in front 0
+pass 5 cells over standing [('26.3 MIRRORED', 'ours', 484, 482)] ; places moved 33 ; with gain over 0 (moves x 0.75) 4 ; px with no moved corner in front 0
+pass 6 cells over standing [('26.3 MIRRORED', 'ours', 483, 482)] ; places moved 33 ; with gain over 0 (moves x 0.75) 4 ; px with no moved corner in front 0
+forecast QH3 seat o2S.film.open.png.record.json at 26.3 ours nearer over 3 mm 529 (standing 554 ); his nearer over 3 mm 1095 (standing 1187 )
+forecast QH3 seat o2S.film.open.13.png.record.json at 13.3 ours nearer over 3 mm 2129 (standing 2209 ); his nearer over 3 mm 3192 (standing 3366 )
+forecast QH3 seat o2S.film.open.png.record.json at 26.3 MIRRORED ours nearer over 3 mm 482 (standing 482 ); his nearer over 3 mm 1199 (standing 1281 )
+forecast QH3 seat o2S.film.open.13.png.record.json at 13.3 MIRRORED ours nearer over 3 mm 1894 (standing 1921 ); his nearer over 3 mm 3365 (standing 3488 )
+passes run 6 ; cells over standing at the end []
+held in QH {'pointsShortenedTo1p5': 1, 'passes': 22, 'movesSetTo0': 0} ; held in all {'pointsShortenedTo1p5': 1, 'passes': 22, 'movesSetTo0': 0}
+forecast QH3 bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.44, 'greatestMm': 2.7, 'over1mm': 15208, 'over2mm': 786, 'over3mm': 0} (standing {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.45, 'greatestMm': 3.44, 'over1mm': 15223, 'over2mm': 1231, 'over3mm': 29} )
+forecast QH3 bars 2 and 3 {'pointsMoved': 36, 'placesMoved': 33, 'outsideTheBox': 0, 'greatestMoveMm': 1.489, 'movesOver1p5Mm': 0, 'trianglesWithAMovedCorner': 154, 'statesRead': 13, 'placesSplit': 0, 'turnedOver': 0, 'newlyAgainstTheirPointsNormals': 0, 'ofArea0': 0, 'ofArea0Standing': 0}
+moves {'pointsMovedByRuleQH': 36, 'pointsMoved': 36, 'meanMoveMm': 0.769, 'meanMoveByRuleQHMm': 1.056, 'pointsWhoseMoveIsUnderATenthOfRuleQHs': 0}
+exit 0 3:09:28 PM
