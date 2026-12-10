@@ -90,6 +90,17 @@ const timesDrawn = (pass: Pass, at: number[]): number => {
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) for (const c of pass.cells.get(cellOf(x + i * CELL, y + j * CELL, z + k * CELL)) ?? []) if (sameTriangle(at, c.at)) n += c.sides;
   return n;
 };
+/** A pass from its triangles: each laid in the cell its middle stands in. */
+const passOf = (triangles: PassTriangle[], draws: number): Pass => {
+  const cells = new Map<string, PassTriangle[]>();
+  for (const t of triangles) {
+    const key = cellOf(...middleOf(t.at));
+    const list = cells.get(key);
+    if (list) list.push(t);
+    else cells.set(key, [t]);
+  }
+  return { triangles, draws, cells };
+};
 const readShadowPass = (stage: Stage, lamp: THREE.Light): Pass => {
   const triangles: PassTriangle[] = [];
   let draws = 0;
@@ -137,14 +148,7 @@ const readShadowPass = (stage: Stage, lamp: THREE.Light): Pass => {
   const pass = new WebGLShadowMap(recorder as unknown as THREE.WebGLRenderer, { update: (o: THREE.Mesh) => o.geometry } as unknown as ConstructorParameters<typeof WebGLShadowMap>[1], { maxTextureSize: 4096 } as unknown as ConstructorParameters<typeof WebGLShadowMap>[2]);
   pass.enabled = true;
   pass.render([lamp], stage.scene as THREE.Scene, new THREE.PerspectiveCamera());
-  const cells = new Map<string, PassTriangle[]>();
-  for (const t of triangles) {
-    const key = cellOf(...middleOf(t.at));
-    const list = cells.get(key);
-    if (list) list.push(t);
-    else cells.set(key, [t]);
-  }
-  return { triangles, draws, cells };
+  return passOf(triangles, draws);
 };
 /** The row's own lamp: over the felt, a little off straight down, its box wide enough for a thing carried 3 m. */
 const rowLamp = (): THREE.Light => {
@@ -503,6 +507,21 @@ describe("one shadow-only shape for the resting bought things (B719, 2; B803)", 
       own.drawer.dispose();
     });
   }
+
+  // The reader's own row. Seen on the base: the disc on top of the whiskey bottle stands at y = 1.02 m, on the edge
+  // of one of the reader's cells, and the reader counted each of its 16 triangles twice in one pass and once in the
+  // other. A pass of one triangle draws that triangle once, wherever its middle stands.
+  it("the reader of the shadow pass counts one triangle once, its middle on the edge of a cell or not (x, y and z from -2 m to 2 m by the mm, and y = 1.02 m by name)", () => {
+    const count = (axis: number, q: number): number => {
+      const at = [0.0104, 0.0104, 0.0104, 0.0137, 0.0111, 0.0137, 0.0111, 0.0137, 0.0111];
+      for (let c = 0; c < 3; c++) at[c * 3 + axis] = q;
+      return timesDrawn(passOf([{ at, sides: 1, from: new THREE.Object3D() }], 1), at);
+    };
+    expect(count(1, 1.02), "y = 1.02 m").toBe(1);
+    const miscounted: string[] = [];
+    for (let k = -2000; k <= 2000; k++) for (let axis = 0; axis < 3; axis++) if (count(axis, k / 1000) !== 1) miscounted.push(`${"xyz"[axis]} = ${k / 1000} m: ${count(axis, k / 1000)}`);
+    expect(miscounted.slice(0, 6), `${miscounted.length} of 12003 triangles are not counted once`).toEqual([]);
+  });
 
   it("things put away leave the shape; with none left it is not drawn", () => {
     const { stage, drawer, world } = built("shape");
