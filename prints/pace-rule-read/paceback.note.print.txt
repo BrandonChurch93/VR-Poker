@@ -76,3 +76,15 @@ call is not the turn drawn. The build's own read: prints/pace-rule-read/paceback
    "laugh" (Donnie, tick 48088). Whether the test's starts were meant to stand for those: UNKNOWN, the lead's to say.
    Not the same count on both sides: the nights' reckoning takes every whole step of an action from its first tick, the
    starts' only the drawn steps of the action's own clip.
+
+CORRECTION OF ITEM 5, written 8:28 PM MT, Dec 9, 2026 (clock read), by the lead's B5596 (1):
+The "full walk" of item 5 is a reckoning that keeps every step to the band's widening and does not take the step at a look's change.
+Its 4.0970 degrees at Donnie's tick 62244 (seed 1987) and 3.1271 at Donnie's tick 48088 (seed 2) are that reckoned walk standing
+behind a turn which the base 16fbd8cb AND the build da87694e both draw in one whole step on the tick the look changes
+(MEASURED by the rows of tests/men.pacestep on 5382089a and b3b2c01b: 0.7500 -> 4.8470 and 0.5000 -> 4.8470 on tick 62244; 4.4775 ->
+1.4416 on tick 48072 on both; prints/pace-rule-read/pacestep.nights.print.txt). The build da87694e does not draw the reckoned walk
+there: on tick 62244 it draws the base's 4.8470 where the reckoning says 0.7500, on tick 48088 it draws 0.4416 where the reckoning
+says 3.2275 (the probe's files, a count, not a proof). Only at Vince's tick 29688 and Donnie's tick 71944 (seed 1987) does the
+build draw what the reckoning says (2.0396 and 2.4548 degrees). The counts of item 5 (98, 43, 54, 12 whole steps over the 8.0 mm
+line) are counts of that reckoning and of no commit. What sets the band's start anew at the look's change is read in
+prints/pace-rule-read/hands.walk.print.txt, section 3.
