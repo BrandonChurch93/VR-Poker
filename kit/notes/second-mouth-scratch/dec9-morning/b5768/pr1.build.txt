@@ -1,0 +1,11 @@
+pr1: the ONE build of the rough hold pit, by the lead's B5800 (b) of 4:14 AM MT, Dec 10. Written 4:20 AM MT, before the build.
+Bars: R1 to R8 of pr1.words.txt as pushed at 3dc899c89e87b1da2ff3eac5f0b4ed5593f951ed. None is moved after the build. A bar that reads red closes the item by name. No second build.
+Beside the bars, by B5800 (b): the far dots rough rows and the gate, each beside the base's counts.
+
+What is built, said before it:
+- Rough alone, over base.rough.raw.glb (e26cdfd6; the chain without the step writes 695d329a). Film is not built: 1b847a62.
+- Cuts: 8 by 8, then 8 by 8 (cutR8.raw.glb 6bb8cb8b, then --n 8 --small 3 --amax 1.5). Reckoned: 259 points added, 22 px over 0.15 of the lift, 19 in the box, 3 outside.
+  Why not ps1's 4 then 4: on rough its reckoning says 42 px outside the box, over R2's 30 before any draw.
+- Colour: ps1's as it is, 9824, 5096, 6675, 65535, and the hollow's normal, on the points of the triangles that cover the 19 pit px alone (way (a) of pr1.words.txt).
+- Against ps1 two things differ and are named: the tier (rough) and the cuts (8 for 4).
+UNKNOWN before the draw: what Lum that colour draws on rough.
