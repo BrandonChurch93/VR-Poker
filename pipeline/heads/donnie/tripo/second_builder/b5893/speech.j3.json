@@ -1,0 +1,32 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/widest_speech_frame_of_donnies_lines.py",
+ "root": "/tmp/w/j3",
+ "donnieFilesByKind": {
+  "line": 170,
+  "cue": 3,
+  "sound": 16
+ },
+ "lineFilesRead": 170,
+ "file": "public/faces/D2.78.json",
+ "id": "D2.78",
+ "frame": 21,
+ "frames": 118,
+ "hz": 60,
+ "wordAtTheFrame": [],
+ "jawOpenByte": 173,
+ "jawOpenOfTheFile": 0.6784,
+ "jawScale": 0.62,
+ "shapes": {
+  "eyeSquintLeft": 0.1686,
+  "eyeSquintRight": 0.1686,
+  "jawOpen": 0.4206,
+  "mouthSmileLeft": 0.6784,
+  "mouthSmileRight": 0.6784,
+  "browInnerUp": 0.4235,
+  "browOuterUpLeft": 0.5098,
+  "browOuterUpRight": 0.5098,
+  "cheekSquintLeft": 0.8196,
+  "cheekSquintRight": 0.8196
+ },
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}

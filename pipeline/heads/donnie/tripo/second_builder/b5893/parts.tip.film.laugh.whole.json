@@ -1,0 +1,695 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/flat_parts_px_in_a_box_by_bit_planes.py",
+ "still": "/dev/shm/rr3/t6/tip.film.laugh.whole.png",
+ "stillSha256": "ae472c3d31dd58b3088edf04e72dbcfe39c03ee28eb706f68f43a1825823a9e2",
+ "planes": 7,
+ "checkout": {
+  "commit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+  "parents": [
+   "c8063a7a5fe19f862666ad942f0b52f6fddb541a",
+   "a9bedd2b715db1334b20bc09f810c0a89e84951c"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "head": {
+  "file": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+  "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+  "is": "the checkout's own"
+ },
+ "state": "tick 1260, nobody speaking, Donnie laugh since 1084 until 1560, no line, temper 0, no tells, look on [0,1.25,0.898] from [0,1.25,0.898] (the three from-points) since 1080; still of view eyes",
+ "face": "laughpeak",
+ "box": [
+  0,
+  0,
+  1599,
+  899
+ ],
+ "pxInTheBox": 1440000,
+ "pxOfNoDraw": 0,
+ "pxAtAnEdgeNotSure": 16733,
+ "darkUnder": 40.0,
+ "darkPxInTheBox": 126800,
+ "darkPxAtAnEdgeNotSure": 2228,
+ "darkPxOfNoDraw": 0,
+ "partsInTheScene": 123,
+ "wholeStillPlanes": {
+  "lightestBlackUnder96": 60.0,
+  "darkestWhiteOver160": 167.0,
+  "pxBetween": 33073
+ },
+ "rows": [
+  {
+   "px": 564231,
+   "darkPx": 10247,
+   "litMeanRgb": [
+    140.5,
+    101.3,
+    77.6
+   ],
+   "boxOfItsPx": [
+    0,
+    0,
+    1599,
+    899
+   ],
+   "part": {
+    "number": 88,
+    "name": "room.walls",
+    "kind": "Mesh",
+    "under": "room.walls < the game < Scene",
+    "material": "room.stand-in.baked",
+    "points": 31156
+   }
+  },
+  {
+   "px": 376540,
+   "darkPx": 28882,
+   "litMeanRgb": [
+    130.6,
+    76.4,
+    49.0
+   ],
+   "boxOfItsPx": [
+    541,
+    45,
+    1599,
+    899
+   ],
+   "part": {
+    "number": 92,
+    "name": "room.crates",
+    "kind": "Mesh",
+    "under": "room.crates < the game < Scene",
+    "material": "room.stand-in.baked",
+    "points": 265104
+   }
+  },
+  {
+   "px": 124906,
+   "darkPx": 8816,
+   "litMeanRgb": [
+    193.7,
+    125.6,
+    97.6
+   ],
+   "boxOfItsPx": [
+    663,
+    239,
+    1033,
+    753
+   ],
+   "part": {
+    "number": 85,
+    "name": "head",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_face",
+    "points": 12499
+   }
+  },
+  {
+   "px": 76232,
+   "darkPx": 930,
+   "litMeanRgb": [
+    116.3,
+    69.3,
+    63.5
+   ],
+   "boxOfItsPx": [
+    94,
+    0,
+    180,
+    899
+   ],
+   "part": {
+    "number": 90,
+    "name": "room.door",
+    "kind": "Mesh",
+    "under": "room.door < the game < Scene",
+    "material": "room.stand-in.baked",
+    "points": 2848
+   }
+  },
+  {
+   "px": 52643,
+   "darkPx": 34046,
+   "litMeanRgb": [
+    44.2,
+    26.1,
+    25.3
+   ],
+   "boxOfItsPx": [
+    656,
+    123,
+    1034,
+    634
+   ],
+   "part": {
+    "number": 84,
+    "name": "hair",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_hair",
+    "points": 10542
+   }
+  },
+  {
+   "px": 51469,
+   "darkPx": 9662,
+   "litMeanRgb": [
+    104.4,
+    76.7,
+    57.8
+   ],
+   "boxOfItsPx": [
+    258,
+    177,
+    458,
+    695
+   ],
+   "part": {
+    "number": 107,
+    "name": "room.phone",
+    "kind": "Mesh",
+    "under": "room.phone < the game < Scene",
+    "material": "room.stand-in.baked",
+    "points": 15399
+   }
+  },
+  {
+   "px": 44440,
+   "darkPx": 96,
+   "litMeanRgb": [
+    245.9,
+    214.6,
+    189.6
+   ],
+   "boxOfItsPx": [
+    407,
+    625,
+    1171,
+    899
+   ],
+   "part": {
+    "number": 79,
+    "name": "donnie_sleeves",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "material": "donnie.built.satin",
+    "points": 2548
+   }
+  },
+  {
+   "px": 39582,
+   "darkPx": 18598,
+   "litMeanRgb": [
+    92.1,
+    74.7,
+    62.5
+   ],
+   "boxOfItsPx": [
+    535,
+    626,
+    1010,
+    899
+   ],
+   "part": {
+    "number": 71,
+    "name": "donnie_jacket_body",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "material": "donnie_cloth_satin_black",
+    "points": 4972
+   }
+  },
+  {
+   "px": 24933,
+   "darkPx": 0,
+   "litMeanRgb": [
+    248.4,
+    221.3,
+    209.0
+   ],
+   "boxOfItsPx": [
+    600,
+    678,
+    817,
+    899
+   ],
+   "part": {
+    "number": 80,
+    "name": "donnie_tee",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "material": "donnie_cloth_tee",
+    "points": 698
+   }
+  },
+  {
+   "px": 23302,
+   "darkPx": 0,
+   "litMeanRgb": [
+    122.4,
+    53.2,
+    74.9
+   ],
+   "boxOfItsPx": [
+    10,
+    0,
+    88,
+    899
+   ],
+   "part": {
+    "number": 101,
+    "name": "room.beads.strands",
+    "kind": "Mesh",
+    "under": "room.beads < the game < Scene",
+    "material": "room.stand-in.plain",
+    "points": 2202
+   }
+  },
+  {
+   "px": 12159,
+   "darkPx": 5936,
+   "litMeanRgb": [
+    77.9,
+    62.3,
+    51.5
+   ],
+   "boxOfItsPx": [
+    407,
+    670,
+    1197,
+    899
+   ],
+   "part": {
+    "number": 78,
+    "name": "donnie_sleeve_stripes",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "material": "donnie_cloth_satin_black",
+    "points": 1916
+   }
+  },
+  {
+   "px": 9879,
+   "darkPx": 4231,
+   "litMeanRgb": [
+    56.7,
+    44.0,
+    33.9
+   ],
+   "boxOfItsPx": [
+    672,
+    581,
+    1004,
+    712
+   ],
+   "part": {
+    "number": 72,
+    "name": "donnie_jacket_rib",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "material": "donnie_cloth_rib_black",
+    "points": 3238
+   }
+  },
+  {
+   "px": 6090,
+   "darkPx": 259,
+   "litMeanRgb": [
+    156.8,
+    58.6,
+    84.9
+   ],
+   "boxOfItsPx": [
+    9,
+    0,
+    90,
+    899
+   ],
+   "part": "no part has the number 125"
+  },
+  {
+   "px": 4628,
+   "darkPx": 1418,
+   "litMeanRgb": [
+    130.1,
+    90.4,
+    34.9
+   ],
+   "boxOfItsPx": [
+    607,
+    748,
+    805,
+    899
+   ],
+   "part": {
+    "number": 70,
+    "name": "donnie_chain",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "material": "donnie_metal_chain",
+    "points": 680
+   }
+  },
+  {
+   "px": 2627,
+   "darkPx": 0,
+   "litMeanRgb": [
+    207.7,
+    176.3,
+    149.6
+   ],
+   "boxOfItsPx": [
+    607,
+    528,
+    895,
+    899
+   ],
+   "part": {
+    "number": 86,
+    "name": "teeth_upper",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_teeth",
+    "points": 804
+   }
+  },
+  {
+   "px": 2571,
+   "darkPx": 530,
+   "litMeanRgb": [
+    115.8,
+    82.3,
+    47.2
+   ],
+   "boxOfItsPx": [
+    584,
+    707,
+    836,
+    899
+   ],
+   "part": {
+    "number": 81,
+    "name": "donnie_zipper",
+    "kind": "SkinnedMesh",
+    "under": "donnie_skeleton < Scene < donnie.built < the game < Scene",
+    "material": "donnie_metal_zipper",
+    "points": 2880
+   }
+  },
+  {
+   "px": 2494,
+   "darkPx": 363,
+   "litMeanRgb": [
+    85.5,
+    59.9,
+    41.6
+   ],
+   "boxOfItsPx": [
+    256,
+    175,
+    460,
+    696
+   ],
+   "part": {
+    "number": 123,
+    "name": "ui.watch.dial",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "material": "",
+    "points": 38
+   }
+  },
+  {
+   "px": 1382,
+   "darkPx": 0,
+   "litMeanRgb": [
+    255.0,
+    238.9,
+    239.7
+   ],
+   "boxOfItsPx": [
+    0,
+    79,
+    53,
+    234
+   ],
+   "part": {
+    "number": 104,
+    "name": "room.neon-sign.tube",
+    "kind": "Mesh",
+    "under": "room.neon-sign < the game < Scene",
+    "material": "room.stand-in.glow",
+    "points": 1335
+   }
+  },
+  {
+   "px": 1334,
+   "darkPx": 94,
+   "litMeanRgb": [
+    183.4,
+    149.5,
+    125.0
+   ],
+   "boxOfItsPx": [
+    583,
+    392,
+    1002,
+    899
+   ],
+   "part": {
+    "number": 87,
+    "name": "teeth_lower",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_teeth",
+    "points": 804
+   }
+  },
+  {
+   "px": 366,
+   "darkPx": 262,
+   "litMeanRgb": [
+    64.9,
+    41.4,
+    34.9
+   ],
+   "boxOfItsPx": [
+    884,
+    393,
+    928,
+    404
+   ],
+   "part": {
+    "number": 82,
+    "name": "eyeball_L",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_eye",
+    "points": 434
+   }
+  },
+  {
+   "px": 335,
+   "darkPx": 2,
+   "litMeanRgb": [
+    137.5,
+    109.5,
+    88.3
+   ],
+   "boxOfItsPx": [
+    406,
+    669,
+    1198,
+    899
+   ],
+   "part": {
+    "number": 94,
+    "name": "room.lamp",
+    "kind": "Mesh",
+    "under": "room.lamp.swinging < room.lamp < the game < Scene",
+    "material": "room.stand-in.plain",
+    "points": 27057
+   }
+  },
+  {
+   "px": 321,
+   "darkPx": 176,
+   "litMeanRgb": [
+    72.8,
+    46.9,
+    39.7
+   ],
+   "boxOfItsPx": [
+    731,
+    394,
+    774,
+    405
+   ],
+   "part": {
+    "number": 83,
+    "name": "eyeball_R",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_eye",
+    "points": 434
+   }
+  },
+  {
+   "px": 168,
+   "darkPx": 0,
+   "litMeanRgb": [
+    162.1,
+    109.7,
+    82.6
+   ],
+   "boxOfItsPx": [
+    663,
+    390,
+    1033,
+    708
+   ],
+   "part": {
+    "number": 93,
+    "name": "room.shelf",
+    "kind": "Mesh",
+    "under": "room.shelf < the game < Scene",
+    "material": "room.stand-in.baked",
+    "points": 12045
+   }
+  },
+  {
+   "px": 167,
+   "darkPx": 0,
+   "litMeanRgb": [
+    62.6,
+    49.0,
+    40.7
+   ],
+   "boxOfItsPx": [
+    296,
+    239,
+    370,
+    410
+   ],
+   "part": {
+    "number": 108,
+    "name": "room.phone.cradle",
+    "kind": "Mesh",
+    "under": "room.phone < the game < Scene",
+    "material": "room.stand-in.baked",
+    "points": 304
+   }
+  },
+  {
+   "px": 167,
+   "darkPx": 0,
+   "litMeanRgb": [
+    255.0,
+    218.7,
+    230.4
+   ],
+   "boxOfItsPx": [
+    0,
+    78,
+    54,
+    236
+   ],
+   "part": {
+    "number": 120,
+    "name": "ui.watch.guard",
+    "kind": "Mesh",
+    "under": "ui.watch < the game < Scene",
+    "material": "",
+    "points": 24
+   }
+  },
+  {
+   "px": 143,
+   "darkPx": 0,
+   "litMeanRgb": [
+    251.3,
+    225.9,
+    228.4
+   ],
+   "boxOfItsPx": [
+    11,
+    81,
+    43,
+    234
+   ],
+   "part": {
+    "number": 109,
+    "name": "room.calendar",
+    "kind": "Mesh",
+    "under": "room.calendar < the game < Scene",
+    "material": "room.stand-in.baked",
+    "points": 380
+   }
+  },
+  {
+   "px": 101,
+   "darkPx": 19,
+   "litMeanRgb": [
+    70.5,
+    52.5,
+    41.1
+   ],
+   "boxOfItsPx": [
+    294,
+    237,
+    372,
+    411
+   ],
+   "part": {
+    "number": 111,
+    "name": "world.smoke.threads",
+    "kind": "Mesh",
+    "under": "world.smoke < room.smoke-in-the-room < the game < Scene",
+    "material": "world.smoke.threads",
+    "points": 98
+   }
+  },
+  {
+   "px": 56,
+   "darkPx": 4,
+   "litMeanRgb": [
+    175.0,
+    149.1,
+    127.5
+   ],
+   "boxOfItsPx": [
+    685,
+    634,
+    1171,
+    864
+   ],
+   "part": {
+    "number": 95,
+    "name": "room.lamp.inside",
+    "kind": "Mesh",
+    "under": "room.lamp.swinging < room.lamp < the game < Scene",
+    "material": "room.lamp.inside",
+    "points": 1898
+   }
+  },
+  {
+   "px": 1,
+   "darkPx": 1,
+   "litMeanRgb": [
+    47.0,
+    33.0,
+    25.0
+   ],
+   "boxOfItsPx": [
+    363,
+    410,
+    363,
+    410
+   ],
+   "part": "no part has the number 124"
+  }
+ ]
+}

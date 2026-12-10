@@ -1,0 +1,1318 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/parts_px_table_from_bit_plane_jsons.py",
+ "rows": {
+  "tip.rough.rest": {
+   "json": "/dev/shm/g/b8/box.collar.tip.rough.rest.json",
+   "still": "/dev/shm/rr3/t6/tip.rough.rest.whole.png",
+   "stillSha256": "784a17bedd05cbfe0162209603e3bfe11e9951ddf3eb14cc0b15ae01b0fdc29e",
+   "head": {
+    "file": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "is": "the checkout's own"
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "donnie_body": {
+     "px": 11606,
+     "darkPx": 7594,
+     "boxOfItsPx": [
+      860,
+      580,
+      1005,
+      700
+     ]
+    },
+    "head": {
+     "px": 6396,
+     "darkPx": 22,
+     "boxOfItsPx": [
+      860,
+      575,
+      1005,
+      666
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 76,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      948,
+      696,
+      975,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_jacket_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_sleeve_stripes": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "hair": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "teeth_lower": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "own.rough.rest": {
+   "json": "/dev/shm/g/b8/box.collar.own.rough.rest.json",
+   "still": "/dev/shm/rr3/t6/own.rough.rest.whole.png",
+   "stillSha256": "353e9a907418fbc985c3e6573c0fe3cb319dd865f0f8e5ef7f91f4ba004acef3",
+   "head": {
+    "file": "/dev/shm/t/w7.rough.glb",
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "timesAsked": 1
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "donnie_body": {
+     "px": 11599,
+     "darkPx": 7594,
+     "boxOfItsPx": [
+      860,
+      581,
+      1005,
+      700
+     ]
+    },
+    "head": {
+     "px": 6435,
+     "darkPx": 258,
+     "boxOfItsPx": [
+      860,
+      575,
+      1005,
+      666
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 76,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      948,
+      696,
+      975,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_jacket_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_sleeve_stripes": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "hair": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "teeth_lower": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "tip.film.rest": {
+   "json": "/dev/shm/g/b8/box.collar.tip.film.rest.json",
+   "still": "/dev/shm/rr3/t6/tip.film.rest.whole.png",
+   "stillSha256": "7382934c16e2562102ece9ac7031f7e19d8bcd442f35d2e427e59dd025f523ae",
+   "head": {
+    "file": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+    "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+    "is": "the checkout's own"
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "donnie_jacket_rib": {
+     "px": 8204,
+     "darkPx": 3533,
+     "boxOfItsPx": [
+      860,
+      580,
+      1005,
+      700
+     ]
+    },
+    "head": {
+     "px": 6419,
+     "darkPx": 14,
+     "boxOfItsPx": [
+      860,
+      575,
+      982,
+      667
+     ]
+    },
+    "donnie_jacket_body": {
+     "px": 3222,
+     "darkPx": 1274,
+     "boxOfItsPx": [
+      929,
+      627,
+      1005,
+      700
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 170,
+     "darkPx": 44,
+     "boxOfItsPx": [
+      930,
+      626,
+      1004,
+      700
+     ]
+    },
+    "donnie_sleeve_stripes": {
+     "px": 30,
+     "darkPx": 3,
+     "boxOfItsPx": [
+      976,
+      699,
+      1001,
+      700
+     ]
+    },
+    "donnie_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "hair": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "teeth_lower": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "own.film.rest": {
+   "json": "/dev/shm/g/b8/box.collar.own.film.rest.json",
+   "still": "/dev/shm/rr3/t6/own.film.rest.whole.png",
+   "stillSha256": "521140741547a779033385ada5d07806a59a5aa6f199e1ac30f1f528ed878e19",
+   "head": {
+    "file": "/dev/shm/t/w7.film.glb",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "timesAsked": 1
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "donnie_jacket_rib": {
+     "px": 8203,
+     "darkPx": 3533,
+     "boxOfItsPx": [
+      860,
+      580,
+      1005,
+      700
+     ]
+    },
+    "head": {
+     "px": 6420,
+     "darkPx": 224,
+     "boxOfItsPx": [
+      860,
+      575,
+      983,
+      667
+     ]
+    },
+    "donnie_jacket_body": {
+     "px": 3222,
+     "darkPx": 1274,
+     "boxOfItsPx": [
+      929,
+      627,
+      1005,
+      700
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 170,
+     "darkPx": 44,
+     "boxOfItsPx": [
+      930,
+      626,
+      1004,
+      700
+     ]
+    },
+    "hair": {
+     "px": 40,
+     "darkPx": 40,
+     "boxOfItsPx": [
+      994,
+      575,
+      1005,
+      578
+     ]
+    },
+    "donnie_sleeve_stripes": {
+     "px": 30,
+     "darkPx": 3,
+     "boxOfItsPx": [
+      976,
+      699,
+      1001,
+      700
+     ]
+    },
+    "donnie_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "teeth_lower": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "tip.rough.you": {
+   "json": "/dev/shm/g/b8/box.collar.tip.rough.you.json",
+   "still": "/dev/shm/rr3/t6/tip.rough.you.whole.png",
+   "stillSha256": "1270e93b5ac67411791d34136d117059b8183b6f09ed27586d452485c7043e1d",
+   "head": {
+    "file": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "is": "the checkout's own"
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "donnie_body": {
+     "px": 9963,
+     "darkPx": 6624,
+     "boxOfItsPx": [
+      864,
+      581,
+      1005,
+      700
+     ]
+    },
+    "head": {
+     "px": 8052,
+     "darkPx": 432,
+     "boxOfItsPx": [
+      860,
+      575,
+      1005,
+      700
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 114,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      958,
+      695,
+      989,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_jacket_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_sleeve_stripes": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "hair": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "teeth_lower": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "own.rough.you": {
+   "json": "/dev/shm/g/b8/box.collar.own.rough.you.json",
+   "still": "/dev/shm/rr3/t6/own.rough.you.whole.png",
+   "stillSha256": "01f72b903190870a2c5e22bce197ee3968a41e8e6aed4860b33cdf10358d8337",
+   "head": {
+    "file": "/dev/shm/t/w7.rough.glb",
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "timesAsked": 1
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "donnie_body": {
+     "px": 10167,
+     "darkPx": 6625,
+     "boxOfItsPx": [
+      865,
+      581,
+      1005,
+      700
+     ]
+    },
+    "head": {
+     "px": 7720,
+     "darkPx": 912,
+     "boxOfItsPx": [
+      860,
+      575,
+      1005,
+      700
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 117,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      959,
+      695,
+      989,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_jacket_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_sleeve_stripes": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "hair": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "teeth_lower": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "tip.film.you": {
+   "json": "/dev/shm/g/b8/box.collar.tip.film.you.json",
+   "still": "/dev/shm/rr3/t6/tip.film.you.whole.png",
+   "stillSha256": "6def666832d64ccbcd1ec4f3002e7a28230c0c54fd3880a31a6ab6543fe8575f",
+   "head": {
+    "file": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+    "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+    "is": "the checkout's own"
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "head": {
+     "px": 7732,
+     "darkPx": 161,
+     "boxOfItsPx": [
+      860,
+      575,
+      983,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 7401,
+     "darkPx": 2775,
+     "boxOfItsPx": [
+      864,
+      581,
+      1004,
+      700
+     ]
+    },
+    "donnie_jacket_body": {
+     "px": 2459,
+     "darkPx": 762,
+     "boxOfItsPx": [
+      942,
+      626,
+      1005,
+      700
+     ]
+    },
+    "hair": {
+     "px": 237,
+     "darkPx": 225,
+     "boxOfItsPx": [
+      983,
+      575,
+      1005,
+      633
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 207,
+     "darkPx": 43,
+     "boxOfItsPx": [
+      942,
+      625,
+      1005,
+      700
+     ]
+    },
+    "donnie_sleeve_stripes": {
+     "px": 58,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      984,
+      697,
+      1005,
+      700
+     ]
+    },
+    "teeth_lower": {
+     "px": 3,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      1002,
+      626,
+      1002,
+      628
+     ]
+    },
+    "donnie_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "own.film.you": {
+   "json": "/dev/shm/g/b8/box.collar.own.film.you.json",
+   "still": "/dev/shm/rr3/t6/own.film.you.whole.png",
+   "stillSha256": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf863f0f",
+   "head": {
+    "file": "/dev/shm/t/w7.film.glb",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "timesAsked": 1
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "donnie_jacket_rib": {
+     "px": 7609,
+     "darkPx": 2168,
+     "boxOfItsPx": [
+      865,
+      581,
+      1004,
+      700
+     ]
+    },
+    "head": {
+     "px": 7525,
+     "darkPx": 520,
+     "boxOfItsPx": [
+      860,
+      575,
+      982,
+      700
+     ]
+    },
+    "donnie_jacket_body": {
+     "px": 2417,
+     "darkPx": 575,
+     "boxOfItsPx": [
+      942,
+      626,
+      1005,
+      700
+     ]
+    },
+    "hair": {
+     "px": 269,
+     "darkPx": 246,
+     "boxOfItsPx": [
+      983,
+      575,
+      1005,
+      637
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 200,
+     "darkPx": 36,
+     "boxOfItsPx": [
+      947,
+      625,
+      1000,
+      700
+     ]
+    },
+    "donnie_sleeve_stripes": {
+     "px": 62,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      984,
+      697,
+      1005,
+      700
+     ]
+    },
+    "teeth_lower": {
+     "px": 6,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      1002,
+      627,
+      1003,
+      637
+     ]
+    },
+    "donnie_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "tip.rough.laugh": {
+   "json": "/dev/shm/g/b8/box.collar.tip.rough.laugh.json",
+   "still": "/dev/shm/rr3/t6/tip.rough.laugh.whole.png",
+   "stillSha256": "907573cbbf6da2acf8fa5936862414f16275777e83d54701ebb0f27cef61e3a7",
+   "head": {
+    "file": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "is": "the checkout's own"
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "donnie_body": {
+     "px": 9951,
+     "darkPx": 6571,
+     "boxOfItsPx": [
+      864,
+      581,
+      1005,
+      700
+     ]
+    },
+    "head": {
+     "px": 8063,
+     "darkPx": 327,
+     "boxOfItsPx": [
+      860,
+      575,
+      1005,
+      700
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 115,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      958,
+      695,
+      989,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_jacket_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_sleeve_stripes": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "hair": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "teeth_lower": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "own.rough.laugh": {
+   "json": "/dev/shm/g/b8/box.collar.own.rough.laugh.json",
+   "still": "/dev/shm/rr3/t6/own.rough.laugh.whole.png",
+   "stillSha256": "256d9f85f261619ff88e69d2bb6c9561043ed65082eb0e92257743af34ead864",
+   "head": {
+    "file": "/dev/shm/t/w7.rough.glb",
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "timesAsked": 1
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "donnie_body": {
+     "px": 10027,
+     "darkPx": 6598,
+     "boxOfItsPx": [
+      865,
+      581,
+      1005,
+      700
+     ]
+    },
+    "head": {
+     "px": 7866,
+     "darkPx": 286,
+     "boxOfItsPx": [
+      860,
+      575,
+      1005,
+      700
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 116,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      959,
+      695,
+      989,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_jacket_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_sleeve_stripes": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "hair": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "teeth_lower": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "tip.film.laugh": {
+   "json": "/dev/shm/g/b8/box.collar.tip.film.laugh.json",
+   "still": "/dev/shm/rr3/t6/tip.film.laugh.whole.png",
+   "stillSha256": "ae472c3d31dd58b3088edf04e72dbcfe39c03ee28eb706f68f43a1825823a9e2",
+   "head": {
+    "file": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+    "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+    "is": "the checkout's own"
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "head": {
+     "px": 7644,
+     "darkPx": 69,
+     "boxOfItsPx": [
+      860,
+      575,
+      990,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 7498,
+     "darkPx": 2735,
+     "boxOfItsPx": [
+      864,
+      581,
+      1004,
+      700
+     ]
+    },
+    "donnie_jacket_body": {
+     "px": 2452,
+     "darkPx": 761,
+     "boxOfItsPx": [
+      942,
+      626,
+      1005,
+      700
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 209,
+     "darkPx": 45,
+     "boxOfItsPx": [
+      945,
+      625,
+      1001,
+      700
+     ]
+    },
+    "hair": {
+     "px": 198,
+     "darkPx": 198,
+     "boxOfItsPx": [
+      990,
+      575,
+      1005,
+      631
+     ]
+    },
+    "donnie_sleeve_stripes": {
+     "px": 58,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      984,
+      697,
+      1005,
+      700
+     ]
+    },
+    "teeth_lower": {
+     "px": 24,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      860,
+      586,
+      1002,
+      628
+     ]
+    },
+    "donnie_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "own.film.laugh": {
+   "json": "/dev/shm/g/b8/box.collar.own.film.laugh.json",
+   "still": "/dev/shm/rr3/t6/own.film.laugh.whole.png",
+   "stillSha256": "8088de863cb001be7c37d29f795b4b6502ff472898810f437d63409287a64bd1",
+   "head": {
+    "file": "/dev/shm/t/w7.film.glb",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "timesAsked": 1
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "head": {
+     "px": 7663,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      860,
+      575,
+      986,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 7498,
+     "darkPx": 2218,
+     "boxOfItsPx": [
+      865,
+      581,
+      1003,
+      700
+     ]
+    },
+    "donnie_jacket_body": {
+     "px": 2407,
+     "darkPx": 574,
+     "boxOfItsPx": [
+      942,
+      626,
+      1005,
+      700
+     ]
+    },
+    "hair": {
+     "px": 251,
+     "darkPx": 230,
+     "boxOfItsPx": [
+      985,
+      575,
+      1005,
+      636
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 200,
+     "darkPx": 36,
+     "boxOfItsPx": [
+      943,
+      625,
+      1000,
+      700
+     ]
+    },
+    "donnie_sleeve_stripes": {
+     "px": 63,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      984,
+      697,
+      1005,
+      700
+     ]
+    },
+    "teeth_lower": {
+     "px": 4,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      1002,
+      627,
+      1003,
+      635
+     ]
+    },
+    "donnie_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "tip.rough.speech": {
+   "json": "/dev/shm/g/b8/box.collar.tip.rough.speech.json",
+   "still": "/dev/shm/rr3/t6/tip.rough.speech.whole.png",
+   "stillSha256": "fcd2bc07e9ad7bc7304fd72136c36e63616f0144799872d5e32d5c6a3c8850b3",
+   "head": {
+    "file": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "is": "the checkout's own"
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "donnie_body": {
+     "px": 9696,
+     "darkPx": 6408,
+     "boxOfItsPx": [
+      865,
+      581,
+      1005,
+      700
+     ]
+    },
+    "head": {
+     "px": 8325,
+     "darkPx": 266,
+     "boxOfItsPx": [
+      860,
+      575,
+      1005,
+      700
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 114,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      958,
+      695,
+      989,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_jacket_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_sleeve_stripes": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "hair": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "teeth_lower": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "own.rough.speech": {
+   "json": "/dev/shm/g/b8/box.collar.own.rough.speech.json",
+   "still": "/dev/shm/rr3/t6/own.rough.speech.whole.png",
+   "stillSha256": "fcc45935d47f4886f4f39418f15a29081fbdd37d6330caf3f3fd0de8dc24eb55",
+   "head": {
+    "file": "/dev/shm/t/w7.rough.glb",
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "timesAsked": 1
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "donnie_body": {
+     "px": 10046,
+     "darkPx": 6620,
+     "boxOfItsPx": [
+      865,
+      581,
+      1005,
+      700
+     ]
+    },
+    "head": {
+     "px": 7843,
+     "darkPx": 294,
+     "boxOfItsPx": [
+      860,
+      575,
+      1005,
+      700
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 117,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      959,
+      695,
+      989,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_jacket_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "donnie_sleeve_stripes": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "hair": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "teeth_lower": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "tip.film.speech": {
+   "json": "/dev/shm/g/b8/box.collar.tip.film.speech.json",
+   "still": "/dev/shm/rr3/t6/tip.film.speech.whole.png",
+   "stillSha256": "8f95894e57d657b5959a2d0492bdd9a0e82b5a24603fd08cacd1244105f56971",
+   "head": {
+    "file": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+    "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+    "is": "the checkout's own"
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "head": {
+     "px": 7922,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      860,
+      575,
+      988,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 7236,
+     "darkPx": 2817,
+     "boxOfItsPx": [
+      865,
+      581,
+      1004,
+      700
+     ]
+    },
+    "donnie_jacket_body": {
+     "px": 2459,
+     "darkPx": 767,
+     "boxOfItsPx": [
+      942,
+      626,
+      1005,
+      700
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 207,
+     "darkPx": 43,
+     "boxOfItsPx": [
+      942,
+      625,
+      1005,
+      700
+     ]
+    },
+    "hair": {
+     "px": 207,
+     "darkPx": 195,
+     "boxOfItsPx": [
+      989,
+      575,
+      1005,
+      633
+     ]
+    },
+    "donnie_sleeve_stripes": {
+     "px": 58,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      984,
+      697,
+      1005,
+      700
+     ]
+    },
+    "teeth_lower": {
+     "px": 3,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      1002,
+      626,
+      1002,
+      628
+     ]
+    },
+    "donnie_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "own.film.speech": {
+   "json": "/dev/shm/g/b8/box.collar.own.film.speech.json",
+   "still": "/dev/shm/rr3/t6/own.film.speech.whole.png",
+   "stillSha256": "c2d42f271b047f94bdc50a8f0dc5d188bc4c9b1e7f7c6ce88307bcea3963fdc9",
+   "head": {
+    "file": "/dev/shm/t/w7.film.glb",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "timesAsked": 1
+   },
+   "box": [
+    860,
+    575,
+    1005,
+    700
+   ],
+   "parts": {
+    "head": {
+     "px": 7631,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      860,
+      575,
+      986,
+      700
+     ]
+    },
+    "donnie_jacket_rib": {
+     "px": 7523,
+     "darkPx": 2419,
+     "boxOfItsPx": [
+      865,
+      581,
+      1004,
+      700
+     ]
+    },
+    "donnie_jacket_body": {
+     "px": 2417,
+     "darkPx": 583,
+     "boxOfItsPx": [
+      942,
+      626,
+      1005,
+      700
+     ]
+    },
+    "hair": {
+     "px": 252,
+     "darkPx": 229,
+     "boxOfItsPx": [
+      985,
+      575,
+      1005,
+      637
+     ]
+    },
+    "donnie_sleeves": {
+     "px": 200,
+     "darkPx": 36,
+     "boxOfItsPx": [
+      947,
+      625,
+      1000,
+      700
+     ]
+    },
+    "donnie_sleeve_stripes": {
+     "px": 62,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      984,
+      697,
+      1005,
+      700
+     ]
+    },
+    "teeth_lower": {
+     "px": 6,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      1002,
+      627,
+      1003,
+      637
+     ]
+    },
+    "donnie_body": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  }
+ }
+}

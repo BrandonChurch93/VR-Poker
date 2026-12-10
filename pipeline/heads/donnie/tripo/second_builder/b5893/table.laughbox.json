@@ -1,0 +1,212 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/parts_px_table_from_bit_plane_jsons.py",
+ "rows": {
+  "tip.rough.laugh": {
+   "json": "/dev/shm/g/b8/box.laughbox.tip.rough.laugh.json",
+   "still": "/dev/shm/rr3/t6/tip.rough.laugh.whole.png",
+   "stillSha256": "907573cbbf6da2acf8fa5936862414f16275777e83d54701ebb0f27cef61e3a7",
+   "head": {
+    "file": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "is": "the checkout's own"
+   },
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "parts": {
+    "head": {
+     "px": 16076,
+     "darkPx": 3958,
+     "boxOfItsPx": [
+      700,
+      515,
+      885,
+      615
+     ]
+    },
+    "teeth_upper": {
+     "px": 2019,
+     "darkPx": 6,
+     "boxOfItsPx": [
+      767,
+      532,
+      885,
+      551
+     ]
+    },
+    "teeth_lower": {
+     "px": 389,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      788,
+      585,
+      858,
+      596
+     ]
+    },
+    "mouth": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "own.rough.laugh": {
+   "json": "/dev/shm/g/b8/box.laughbox.own.rough.laugh.json",
+   "still": "/dev/shm/rr3/t6/own.rough.laugh.whole.png",
+   "stillSha256": "256d9f85f261619ff88e69d2bb6c9561043ed65082eb0e92257743af34ead864",
+   "head": {
+    "file": "/dev/shm/t/w7.rough.glb",
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "timesAsked": 1
+   },
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "parts": {
+    "head": {
+     "px": 13746,
+     "darkPx": 2696,
+     "boxOfItsPx": [
+      700,
+      515,
+      885,
+      615
+     ]
+    },
+    "mouth": {
+     "px": 4776,
+     "darkPx": 2295,
+     "boxOfItsPx": [
+      742,
+      525,
+      855,
+      592
+     ]
+    },
+    "teeth_upper": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    },
+    "teeth_lower": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "tip.film.laugh": {
+   "json": "/dev/shm/g/b8/box.laughbox.tip.film.laugh.json",
+   "still": "/dev/shm/rr3/t6/tip.film.laugh.whole.png",
+   "stillSha256": "ae472c3d31dd58b3088edf04e72dbcfe39c03ee28eb706f68f43a1825823a9e2",
+   "head": {
+    "file": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+    "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+    "is": "the checkout's own"
+   },
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "parts": {
+    "head": {
+     "px": 15447,
+     "darkPx": 3978,
+     "boxOfItsPx": [
+      700,
+      515,
+      885,
+      615
+     ]
+    },
+    "teeth_upper": {
+     "px": 2321,
+     "darkPx": 0,
+     "boxOfItsPx": [
+      765,
+      528,
+      885,
+      553
+     ]
+    },
+    "teeth_lower": {
+     "px": 838,
+     "darkPx": 1,
+     "boxOfItsPx": [
+      764,
+      527,
+      885,
+      600
+     ]
+    },
+    "mouth": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  },
+  "own.film.laugh": {
+   "json": "/dev/shm/g/b8/box.laughbox.own.film.laugh.json",
+   "still": "/dev/shm/rr3/t6/own.film.laugh.whole.png",
+   "stillSha256": "8088de863cb001be7c37d29f795b4b6502ff472898810f437d63409287a64bd1",
+   "head": {
+    "file": "/dev/shm/t/w7.film.glb",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "timesAsked": 1
+   },
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "parts": {
+    "head": {
+     "px": 14273,
+     "darkPx": 2804,
+     "boxOfItsPx": [
+      700,
+      515,
+      885,
+      615
+     ]
+    },
+    "teeth_upper": {
+     "px": 1468,
+     "darkPx": 12,
+     "boxOfItsPx": [
+      741,
+      532,
+      853,
+      550
+     ]
+    },
+    "teeth_lower": {
+     "px": 690,
+     "darkPx": 42,
+     "boxOfItsPx": [
+      755,
+      550,
+      840,
+      595
+     ]
+    },
+    "mouth": {
+     "px": 0,
+     "darkPx": 0,
+     "boxOfItsPx": null
+    }
+   }
+  }
+ }
+}
