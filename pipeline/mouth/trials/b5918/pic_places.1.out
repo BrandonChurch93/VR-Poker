@@ -1,0 +1,5 @@
+pic_places.py: /dev/shm/mi/b5918_places_chart_by_sum.png: 1800x574, 42,422 B, sha256 bc370cc852da749c626266667cffd9e95b6c8c9994711e210d44ceb595e263eb
+   by sum from places.npz: the band's 47 rows on VT102f: rim rows 25 (nearest rim row's lip: lower 21, upper 4); rows that are not rim rows 22
+   the band's lower-lip rim rows: across -0.795..+0.764 of the rim's half width, up -0.135..+0.046; its upper-lip rim rows (across, up): [[-0.397, 0.09], [-0.332, 0.087], [0.651, 0.119], [0.713, 0.117]]; its rows that are not rim rows: across -1.210..+1.207, up -0.801..+0.759, forward -0.733..+0.148
+   VT102f's rim rows: lower lip 25, across -0.878..+0.892; upper lip 49, across -1.000..+1.000; upper-lip rim rows with |across| under 0.10: 2, of them rows of the band: 0
+pic_places.py: a chart by sum; nothing posed, nothing of the room drawn

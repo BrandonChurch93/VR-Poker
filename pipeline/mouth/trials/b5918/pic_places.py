@@ -13,8 +13,8 @@ def dot(k, p, c, col, r=3, ring=False, sq=False):
     if sq: d.rectangle(box, outline=col, width=2)
     elif ring: d.ellipse(box, outline=col, width=2)
     else: d.ellipse(box, fill=col)
-def cross(k, p, c, label):
-    x, y = xy(k, p, c); d.line((x - 7, y - 7, x + 7, y + 7), fill=INK, width=2); d.line((x - 7, y + 7, x + 7, y - 7), fill=INK, width=2); d.text((x + 9, y - 16), label, fill=INK, font=f)
+def cross(k, p, c, label, dx=9, dy=-16):  # second run: each label given its own offset (on the first run the two labels of the rough fell on one another)
+    x, y = xy(k, p, c); d.line((x - 7, y - 7, x + 7, y + 7), fill=INK, width=2); d.line((x - 7, y + 7, x + 7, y - 7), fill=INK, width=2); d.text((x + dx, y + dy), label, fill=INK, font=f)
 d.text((8, 4), "CHART BY SUM of rest places read from files (sal_band2.py). Front on: across and up, mm about each rim's middle; 5 px a mm; drawn at size, no filter.", fill=INK, font=fb)
 d.text((8, 24), "Nothing is posed; not a draw of the room; not how anything reads from the seat. Rows that lie behind one another fall on one another here.", fill=INK, font=fb)
 vb = Z["v_band"]; vr = Z["v_rim"]; onrim = np.array([(np.linalg.norm(vr - p, axis=1) < 1e-6).any() for p in vb]); lipof = np.array([str(Z["v_riml"][np.argmin(np.linalg.norm(vr - p, axis=1))]) for p in vb])
@@ -27,9 +27,9 @@ for k, (key, title) in enumerate((("v", "VT102f (Vince, carried): rim rows and t
     if key == "v":
         for p, r in zip(vb, onrim): dot(k, p, c, BAND, 6, ring=bool(r), sq=not r)
     if key == "r":
-        for p, lab in zip(Z["r_two"], ("6479", "6481")): cross(k, p, c, lab)
+        for p, lab, dx in zip(Z["r_two"], ("6479", "6481"), (-44, 12)): cross(k, p, c, lab, dx, -26)
     if key == "f":
-        for p, lab in zip(Z["f_two"], ("26178", "26208")): cross(k, p, c, lab)
+        for p, lab, dx, dy in zip(Z["f_two"], ("26178", "26208"), (12, -20), (8, 12)): cross(k, p, c, lab, dx, dy)
 y = TOP + PH + 8; x = 8
 for col, kind, text in ((UP, "dot", "rim row over a head row that mouthRollUpper steps more (upper lip)"), (LO, "dot", "rim row over a head row that mouthRollLower steps more (lower lip)"), (BAND, "ring", "row of the found fault's band that is a rim row (VT102f)"), (BAND, "sq", "row of the band that is not a rim row (VT102f)")):
     if kind == "dot": d.ellipse((x, y + 2, x + 8, y + 10), fill=col)
