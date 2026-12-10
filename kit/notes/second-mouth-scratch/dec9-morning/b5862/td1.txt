@@ -36,6 +36,7 @@ STOPS. Memory under 1,500 MB or disk under 3,000 MB: no run. Wall cap 1,200 s fo
 then stop. A red bar closes the trial by name; no second build.
 
 THE ORDER, as it went (clock read 6:47:23 AM MT at this push): the scratch tool was written and the two files were made
-with the knob off and on BEFORE this push (6:45 to 6:48 AM); the lead's order was words first. Seen before this push:
+with the knob off and on BEFORE this push; the lead's order was words first. (The copy at d9e3f5b3 gave a span of minutes here that was
+not read from the clock. Read from the clock: the two fits ended at 6:46:58 AM; that copy was pushed at 6:47:28 AM.) Seen before this push:
 the knob off gives the standing pair by sha256 (695d329a, 1b847a62); the files' bytes (bar (c), no bar). Not drawn and
 not read before this push: every still, bar (a), bar (b).
