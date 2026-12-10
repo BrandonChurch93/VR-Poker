@@ -1,0 +1,9 @@
+cuff | thread steps in the band, of 25 | luma of thread steps over the tool's cuff, least to most | cloth steps in the band, median | the tool's cuff over the cloth alone | rim over the tool's cuff | rim over the cloth alone
+ours rough 833 right, line 1 | 5 of 25 | 1.05 to 1.16 | 0.990 | 1.010 | 1.215 | 1.227
+ours rough 833 right, line 2 | 8 of 25 | 0.99 to 1.13 | 0.990 | 1.010 | 1.233 | 1.246
+ours rough 833 right, line 3 | 9 of 25 | 1.01 to 1.14 | 0.960 | 1.041 | 1.224 | 1.274
+ours rough 833 right, line 4 | 8 of 25 | 1.01 to 1.18 | 0.970 | 1.031 | 1.215 | 1.252
+ours film 833 right, line 1 | 10 of 25 | 1.01 to 1.25 | 0.950 | 1.052 | 1.135 | 1.194
+ours film 833 right, line 2 | 8 of 25 | 1.05 to 1.25 | 0.970 | 1.031 | 1.177 | 1.213
+ours film 833 right, line 3 | 8 of 25 | 1.04 to 1.24 | 0.970 | 1.031 | 1.162 | 1.198
+ours film 833 right, line 4 | 9 of 25 | 1.07 to 1.25 | 0.955 | 1.047 | 1.152 | 1.206

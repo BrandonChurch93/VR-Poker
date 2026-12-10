@@ -1,0 +1,23 @@
+H3 third cuff (cards) | 0.051 W in, luma 0.96, red less blue +60 over cloth -30, out of the band; 0.118 W in, luma 1.09, red less blue +61 over cloth -30, in the band
+H3 second cuff (ring) | 0.051 W in, luma 1.06, red less blue +59 over cloth -30, out of the band; 0.116 W in, luma 1.10, red less blue +62 over cloth -30, in the band
+H4 third cuff (lighter) | 0.050 W in, luma 0.97, red less blue +51 over cloth -26, out of the band; 0.122 W in, luma 1.05, red less blue +53 over cloth -26, in the band
+H5 right cuff | 0.069 W in, luma 0.94, red less blue +30 over cloth -10, in the band; 0.145 W in, luma 1.20, red less blue +30 over cloth -10, in the band
+H3 first cuff | 0.050 W in, luma 0.95, red less blue +61 over cloth -29, out of the band; 0.118 W in, luma 1.14, red less blue +65 over cloth -29, in the band
+H3 fourth cuff | 0.050 W in, luma 0.91, red less blue +57 over cloth -29, out of the band; 0.119 W in, luma 1.10, red less blue +61 over cloth -29, in the band
+H3 fifth cuff | 0.050 W in, luma 0.92, red less blue +54 over cloth -29, out of the band; 0.054 W in, luma 0.98, red less blue +53 over cloth -29, out of the band; 0.118 W in, luma 1.14, red less blue +60 over cloth -29, in the band
+H4 second cuff | 0.053 W in, luma 0.98, red less blue +46 over cloth -28, out of the band; 0.121 W in, luma 1.07, red less blue +51 over cloth -28, in the band
+H4 fourth cuff | 0.051 W in, luma 1.02, red less blue +46 over cloth -29, out of the band; 0.119 W in, luma 1.05, red less blue +52 over cloth -29, in the band
+H4 fifth cuff | 0.050 W in, luma 1.06, red less blue +52 over cloth -29, out of the band; 0.122 W in, luma 1.04, red less blue +52 over cloth -29, in the band
+H5 left cuff | 0.060 W in, luma 0.77, red less blue +23 over cloth -18, in the band; 0.138 W in, luma 1.07, red less blue +31 over cloth -18, in the band
+ours rough 400 left | 0.091 W in, luma 1.07, red less blue +10 over cloth -5, in the band; 0.113 W in, luma 1.10, red less blue +19 over cloth -5, in the band; 0.160 W in, luma 0.99, red less blue +7 over cloth -5, in the band; 0.191 W in, luma 1.06, red less blue +15 over cloth -5, out of the band
+ours rough 400 right | 0.091 W in, luma 1.11, red less blue +14 over cloth -18, in the band; 0.104 W in, luma 1.05, red less blue +10 over cloth -18, in the band; 0.158 W in, luma 1.07, red less blue +13 over cloth -18, in the band; 0.178 W in, luma 1.03, red less blue +10 over cloth -18, in the band
+ours film 400 left | 0.111 W in, luma 1.14, red less blue +20 over cloth -7, in the band; 0.169 W in, luma 1.01, red less blue +4 over cloth -7, in the band; 0.189 W in, luma 1.11, red less blue +19 over cloth -7, out of the band
+ours film 400 right | 0.093 W in, luma 1.19, red less blue +18 over cloth -19, in the band; 0.104 W in, luma 1.07, red less blue +11 over cloth -19, in the band; 0.158 W in, luma 1.11, red less blue +16 over cloth -19, in the band; 0.176 W in, luma 1.07, red less blue +11 over cloth -19, in the band
+ours rough 833 right, line 1 | 0.096 W in, luma 1.16, red less blue +14 over cloth -19, in the band; 0.153 W in, luma 1.01, red less blue +2 over cloth -19, in the band; 0.169 W in, luma 1.07, red less blue +9 over cloth -19, in the band
+ours rough 833 right, line 2 | 0.098 W in, luma 1.16, red less blue +13 over cloth -21, in the band; 0.169 W in, luma 1.11, red less blue +7 over cloth -21, in the band
+ours rough 833 right, line 3 | 0.096 W in, luma 1.14, red less blue +12 over cloth -20, in the band; 0.164 W in, luma 1.10, red less blue +8 over cloth -20, in the band
+ours rough 833 right, line 4 | 0.096 W in, luma 1.19, red less blue +14 over cloth -20, in the band; 0.167 W in, luma 1.11, red less blue +10 over cloth -20, in the band
+ours film 833 right, line 1 | 0.091 W in, luma 1.25, red less blue +18 over cloth -18, in the band; 0.162 W in, luma 1.15, red less blue +15 over cloth -18, in the band
+ours film 833 right, line 2 | 0.093 W in, luma 1.29, red less blue +18 over cloth -21, in the band; 0.160 W in, luma 1.17, red less blue +13 over cloth -21, in the band
+ours film 833 right, line 3 | 0.091 W in, luma 1.26, red less blue +18 over cloth -21, in the band; 0.156 W in, luma 1.13, red less blue +12 over cloth -21, in the band
+ours film 833 right, line 4 | 0.091 W in, luma 1.25, red less blue +18 over cloth -19, in the band; 0.156 W in, luma 1.14, red less blue +13 over cloth -19, in the band

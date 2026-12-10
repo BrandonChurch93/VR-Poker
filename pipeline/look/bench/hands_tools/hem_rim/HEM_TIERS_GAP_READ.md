@@ -126,3 +126,48 @@ Line by line (MEASURED):
   0.9 brighter. Its holder: NOT FOUND, as in red line 1.
 - The rim over the cloth between the rows is printed beside the bar's number only to part the gap. It is not a bar,
   it is not read on the copies, and no row moves by it.
+
+
+## Added 15:08 MT: the stitch rows' weight in the bar's band for the cuff, the copies' eleven beside ours
+
+A read. No bar is called MET on it, no row is moved by it, no bar's own number is measured again: the tables are made
+from the prints of thr_place.py on the /tmp copies (12:46, t_thr_place.txt) and of the same tool (hem_rows.py --rows)
+on both pages as they stand at frame 833, drawn again for this (hw.sh; ow_rough.log, ow_film.log: exit 0, 0 changed,
+nulls 0 px). Tools: rows_weight.py, rows_peaks.py, rw_sum.py, copies_wide.py; tables t_rows_833.txt,
+t_rows_weight.txt (copies and frame 400), t_rows_weight_833.txt, t_rows_peaks.txt, t_rw_sum.txt, t_copies_wide.txt.
+
+How it is read: across the hem in steps of 0.005 W, a step is thread where red less blue lies past halfway from the
+cloth's to the row's peak. The bar's tool takes the cuff as the median 0.06 to 0.18 W in: 25 steps. "The cloth alone"
+is the median of those steps with the thread's left out. The prints hold luma to 0.01 of the cuff, so "cuff over
+cloth" is good to about 0.005 to 0.010.
+
+### Red first (all MEASURED)
+
+- Where the rows lie against the tool's band. On H3's five and H4's four cuffs the first row lies 0.050 to 0.054 W in,
+  OUT of the band; only the second row (0.116 to 0.122) lies in it. On H5's two cuffs both lie in it (0.060, 0.069;
+  0.138, 0.145). On ours at 833 both rows lie in it on every line and both tiers (0.091 to 0.098; 0.153 to 0.169).
+- How the rows read in luma. The copies' rows at their peak of hue read 0.77 to 1.06 (first) and 1.04 to 1.20
+  (second) of the tool's cuff, and their thread steps in the band 0.74 to 1.19: darker as often as brighter. Ours
+  read 1.14 to 1.19 and 1.01 to 1.11 on rough, 1.25 to 1.29 and 1.13 to 1.17 on film, and no thread step in the band
+  reads under 0.99.
+- What that does to the tool's cuff. On the copies the thread takes 3 to 7 of the 25 steps and the tool's cuff is
+  0.971 to 1.005 of the cloth alone: the rows leave it or lower it. On ours the thread takes 5 to 9 steps on rough
+  and 8 to 10 on film, and the tool's cuff is 1.010 to 1.041 of the cloth alone on rough and 1.031 to 1.052 on film:
+  the rows raise it, so they lower the rim's number, which is the rim over that cuff.
+- The rim over the cloth alone (NOT a bar; printed only to part the cause): the copies' eleven 1.230 to 1.403, the
+  four the bar was written from 1.354, 1.403, 1.300, 1.267; ours rough 1.227, 1.246, 1.274, 1.252; ours film 1.194,
+  1.213, 1.198, 1.206. So with the rows' weight taken out the same way on all, rough lies 0.003 under the copies'
+  least on one line and inside their span on three; film lies 0.017 to 0.036 under it on all four.
+- The tiers' gap by this read: by the bar 0.080, 0.056, 0.062, 0.063; over the cloth alone 0.033, 0.033, 0.076,
+  0.046. The rows hold 0.047, 0.023, -0.014, 0.017 of it. (The section above read 0.041, 0.007, -0.002, 0.016 with
+  the rows found by luma alone; the two reads part by up to 0.016 on a line.) The rest has no holder found.
+- The pale rim's own place, by luma in bands of 0.01 W (copies_wide.py): the copies' rim is at its most 0.01 to
+  0.03 W in (1.22 to 1.37 of the cuff by band) and their last band at the edge reads 0.83 to 1.21; ours is at its
+  most 0.04 to 0.05 W in (1.21 to 1.23 rough, 1.12 to 1.17 film) and its last band reads 0.69 to 0.72 on both tiers.
+  This is the row (H3n) already named; it is said here beside the rows only because both lie in W from one edge.
+
+### What is not said
+
+- That the rows should move or the thread dim: no bar is written for the rows' place in W or for the thread's luma
+  in the cuff's band; the thread's colour reads inside the bars written for it (12:46). The lead rules.
+- What a tracked hand does: UNKNOWN.

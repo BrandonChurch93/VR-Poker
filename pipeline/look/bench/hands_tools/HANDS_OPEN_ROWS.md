@@ -210,3 +210,12 @@ measured again for this page.
   rows read 6.3 to 8.6 and 3.3 to 5.8 brighter at their most than the rough tier's and lie inside the band the bar's
   tool takes the cuff from; with the rows left out the gap is 0.039 to 0.064 against 0.056 to 0.080. The rest (the
   cloth between the rows 0.9 to 1.8 brighter on film) has no holder found. A read; no bar is written, no row moves.
+
+
+## Added 15:08 MT (no row above is taken away)
+
+- The stitch rows' weight in the bar's band for the cuff (HEM_TIERS_GAP_READ.md, the second added section): on the
+  copies the rows leave or lower the tool's cuff (0.971 to 1.005 of the cloth alone; H3's and H4's first row lies out
+  of the band); on ours both rows lie in the band and raise it (1.010 to 1.041 rough, 1.031 to 1.052 film at 833),
+  which lowers the rim's number. The rim over the cloth alone: copies 1.230 to 1.403; ours rough 1.227 to 1.274, film
+  1.194 to 1.213. A read; no bar is written for it, no row moves.

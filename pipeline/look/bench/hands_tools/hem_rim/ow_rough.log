@@ -1,0 +1,8 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+drawn: as_it_stands 22:00:27
+   {"left_hand":{"pic":"1280x768","turned":0},"right_hand":{"pic":"1280x768","turned":0}}
+drawn: after_all_back 22:00:40
+exit 0 changed 0
+2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: 

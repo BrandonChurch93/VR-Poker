@@ -1,0 +1,7 @@
+copies 11: thread steps 3 to 7 of 25; tool cuff over cloth alone 0.971 to 1.005; rim 1.267 to 1.403; rim over cloth alone 1.230 to 1.403
+the four starred: cuff over cloth 0.990 to 1.000; rim over cloth alone 1.354, 1.403, 1.300, 1.267
+ours rough 833: thread steps 5, 8, 9, 8; cuff over cloth 1.010, 1.010, 1.041, 1.031; rim 1.215, 1.233, 1.224, 1.215; rim over cloth alone 1.227, 1.246, 1.274, 1.252
+ours film 833: thread steps 10, 8, 8, 9; cuff over cloth 1.052, 1.031, 1.031, 1.047; rim 1.135, 1.177, 1.162, 1.152; rim over cloth alone 1.194, 1.213, 1.198, 1.206
+gap by bar: 0.080, 0.056, 0.062, 0.063; gap over cloth alone: 0.033, 0.033, 0.076, 0.046; rows hold: 0.047, 0.023, -0.014, 0.017
+rough rim over cloth alone under the copies least 1.230 by: 0.003, -0.016, -0.044, -0.022; under the four least 1.267 by: 0.040, 0.021, -0.007, 0.015
+film rim over cloth alone under the copies least 1.230 by: 0.036, 0.017, 0.032, 0.024; under the four least 1.267 by: 0.073, 0.054, 0.069, 0.061

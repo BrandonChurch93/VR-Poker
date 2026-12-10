@@ -1,0 +1,16 @@
+cuff | thread steps in the band, of 25 | luma of thread steps over the tool's cuff, least to most | cloth steps in the band, median | the tool's cuff over the cloth alone | rim over the tool's cuff | rim over the cloth alone
+H3 third cuff (cards) | 4 of 25 | 0.74 to 1.08 | 1.000 | 1.000 | 1.354 | 1.354
+H3 second cuff (ring) | 4 of 25 | 0.82 to 1.09 | 1.000 | 1.000 | 1.403 | 1.403
+H4 third cuff (lighter) | 5 of 25 | 0.85 to 1.00 | 1.005 | 0.995 | 1.307 | 1.300
+H5 right cuff | 7 of 25 | 0.87 to 1.19 | 1.010 | 0.990 | 1.279 | 1.267
+H3 first cuff | 3 of 25 | 0.90 to 1.11 | 0.995 | 1.005 | 1.340 | 1.347
+H3 fourth cuff | 3 of 25 | 0.89 to 1.08 | 1.000 | 1.000 | 1.365 | 1.365
+H3 fifth cuff | 4 of 25 | 0.80 to 1.10 | 1.010 | 0.990 | 1.328 | 1.315
+H4 second cuff | 6 of 25 | 0.84 to 1.05 | 1.010 | 0.990 | 1.393 | 1.379
+H4 fourth cuff | 5 of 25 | 0.88 to 1.05 | 1.015 | 0.985 | 1.390 | 1.369
+H4 fifth cuff | 5 of 25 | 0.86 to 1.01 | 1.010 | 0.990 | 1.365 | 1.352
+H5 left cuff | 7 of 25 | 0.77 to 1.04 | 1.030 | 0.971 | 1.267 | 1.230
+ours rough 400 left | 3 of 25 | 1.04 to 1.10 | 0.990 | 1.010 | 1.211 | 1.223
+ours rough 400 right | 12 of 25 | 0.97 to 1.09 | 0.960 | 1.042 | 1.232 | 1.283
+ours film 400 left | 3 of 25 | 1.07 to 1.13 | 1.000 | 1.000 | 1.137 | 1.137
+ours film 400 right | 12 of 25 | 0.99 to 1.15 | 0.941 | 1.063 | 1.154 | 1.227
