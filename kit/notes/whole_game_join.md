@@ -6112,3 +6112,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - PR114's first part (tests/faces. tests/hands. tests/join., nights, 9 files) runs since 9:04:31 AM (MEASURED from its log at 9:23:20 AM): tests/join.oneglass.film.9.test.ts 1 passed, 477 s; tests/join.oneglass.rough.9.test.ts 1 passed, 446 s; 7 files to go in this part. At about 8 minutes a oneglass file my reckoning of "about 10:00 AM" in (1761) was short: the five parts end nearer 11:00 AM (a reckoning). Disk 1,251 MB.
 - Nothing named to me since B5885. The unread line's top 3d532969 and the tip bfa3d3fa are unmoved (the third reader's ls-remote of 9:03 AM, STATED).
 - Clock reads: 9:09:40, 9:14:11, 9:18:44, 9:18:49, 9:23:20, 9:23:24 AM.
+
+### 9:42 AM MT, Dec 10: heartbeat; the nights' first part on 3d532969 green
+- PR114, part 1 (MEASURED, ended 9:39:44 AM): `npx vitest run --project nights tests/faces. tests/hands. tests/join.` on 3d532969e4cbbdee711ac2e2ff9962a75e84be64: 9 files, 16 rows, 16 passed, exit 0, 2,112.26 s (tests/join.oneglass film.9 477 s, rough.9 446 s, film.5 316 s, rough.5 305 s, film.2 238 s; tests/hands.stroke-calls 61 s; tests/hands.mouse-press 40 s; tests/faces.eased-step 0.6 s). Part 2 (tests/shop. tests/table. tests/world.) runs since 9:39:44 AM. Disk 1,247 MB.
+- The third reader (STATED, 9:31 AM): browser whole on 3d532969, 24 of 83 files, 118 rows, 9 failed, the same nine, none off the list. The back reader (STATED, 9:32 AM): the unit whole on 3d532969 in one run since 9:03:29 AM; red so far 11 files, 27 rows, all on the list (tests/faces.head.vince 10, not 11; tests/tools.media not readable there); none off the list; end near 10:36 AM.
+- Clock reads: 9:28:10, 9:32:41, 9:37:14, 9:41:59, 9:42:04 AM.
