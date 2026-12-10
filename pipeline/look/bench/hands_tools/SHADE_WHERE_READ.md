@@ -62,7 +62,9 @@ rough file (`<side>_hand_shadow_mesh`); it is not the clay and is left out of th
 3. A depth of grain "carried by what the hand already holds", if drawn from the standing occlusion picture's own dark
    places, would put the larger grain at the cuff, the webs and between the fingers: places that are dim already,
    which is where the copies' grain is larger too (-0.65 to -0.91 against the light). It would put none of it on the
-   bright middle of the back, where the copies still hold 0.012 to 0.014 and ours 0.0070. So the map alone does not
+   bright middle of the back, where the copies still hold 0.012 to 0.014 and what stands holds 0.0000 by the same tiles (a
+   CORRECTION: this line first read "ours 0.0070"; 0.0070 was the probe's at depth 0.20, not what stands; see
+   COPIES_GRAIN_WHOSE_READ.md). So the map alone does not
    answer the brightest tiles; the floor does, and whether a floor is "even" in the kit's sense is the lead's to say.
 
 ## Standing
