@@ -1,0 +1,23 @@
+Mail 214, mouth_builder_second, clock read 9:05:19 PM MT Dec 9. Memory free 7140 MB, disk free 3147 MB (before the draw at 9:02:46 PM: 7,169 and 3,147). B5616 read.
+
+rr2: ends on its bars. Bar 4 MISSED by 1 point. Not carried, nothing named, no sheet, no second trial started.
+
+MEASURED (bash /tmp/s108/rr.sh rr2 /tmp/s108/built2/piece.rough.npz; bash /tmp/s108/chain2.sh; tree bcbbbe7cec31; one draw, 9:02:46 to 9:04:26 PM)
+- Bars first: tools branch 8cc41eb4c0340f4eaf880b0e1ba1030e915b8a08, b5602/rr2.bars.txt, pushed 9:02:12 PM, before the build (9:02:31 PM). Rows 4 and 9 red first on bcbbbe7cec31 at 8:26 PM.
+- The piece copy differs from the base piece (f0c6d5d6) in 4 values alone: y of points 88, 11, 103, 26, each 0.5 mm lower. rr2 rough d0a5d112, 3,489,212 B; the same script with no piece writes 695d329a.
+- Page: 9 failed | 6 passed | 16 skipped (base 10 | 5 | 16). Row 4 passes; no other row changes side.
+- Bar 1 MET: level run 9 px (x 204 to 212, y 110), from 38. Forecast 12 (9 to 14).
+- Bar 2 MET: rows 3, 6, 12, 13, 15 pass. Row 3's light 0.803 | 0.714 (base 0.801 | 0.712; bars 0.84 | 0.72).
+- Bar 3 MET: end bands' height 0.82 | 0.918 to 0.795 | 0.890; outer 8 in 100 0.737 | 0.881 to 0.715 | 0.855; taper 0.821 | 0.771 to 0.790 | 0.742 (its right side now inside the bar; the row stays red on the left). The middle's height 19.4 to 20.0 px.
+- Bar 4 MISSED: row 10 holds 2 points of 4 columns or fewer against "not over 1": the old one (x 234 to 237 at y 105) and a new one, 1 column wide and 1 px deep, x 189 at y 111, in the middle of the central at the picture's left (its edge stands 110 110 110 110 110 110 111 110 110 110 110 110 110 110). Steps of 3 px or more 0.
+- Bar 5 MET: mouth-inside 1 failed | 15 passed; row A 16 columns (338+3 351+3 363+4 371+4 378+2).
+- Bar 6 MET: film 1b847a62.
+- Row 9 stays red: 5 low points against 6 to 8 (forecast 6 (5 to 7)): x 157 to 161; x 171 to 177 at y 107 (the lateral at the picture's left); x 189; x 204 to 212; x 234 to 237. The lateral at the picture's right stands as a stair (107 for 7 columns, then 106, 105): no low point.
+- Others: slits 10 to 9 columns; row's light 186.9 both; outline 2,266 to 2,313 px; pit 0 | 18 both. From the seat's eye (no bar): level run 38 to 11, low points 3 to 4.
+- Cause of the new point by my read, not drawn apart: the two centrals' edges stand 0.07 mm apart in the piece (0.078 and 0.154 mm), so one central's lowered middle crosses a px line in 1 column and the other's does not. Whether 0.4 or 0.6 mm would leave no such point: UNKNOWN.
+- The choice is yours.
+
+NOT MET, worst first: film hold pits 38 | 27; rough hold pit 18 close, 2 from the seat; the fit carried, not named; mouth-inside film 0.63 against 0.58 on b581e6db; 7 loop edges 6.45 mm; rough row A 16 columns; film rows red 1, 5, 7 (UNKNOWN on 1b847a62 by B5616 (4)), 8, 9, 12, 13, 15; rough rows red 1, 2, 4, 5, 7, 8, 9, 10, 11, 14; holds' lips row; lump, saw-teeth, right end slits, 3 hollow px at rest.
+
+Next (B5616 (3)): row 2's trial in words with bars and a forecast, no build. Mail by 9:35 PM MT.
+Files: tools branch 159241e2cb8008faaab14c64c2832454dcddfe96 (9:05:00 PM), b5602/: rr2.chain.sh, page_rr2.rough.log, rr2.assert, rr2.prints, mi.Rr2.log. Nothing attached.

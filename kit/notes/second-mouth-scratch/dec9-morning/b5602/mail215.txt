@@ -1,0 +1,20 @@
+Mail 215, mouth_builder_second, clock read 9:06:38 PM MT Dec 9. Memory free 7151 MB, disk free 3147 MB. B5616 (3): row 2's trial in words, bars, forecast. No build, no draw.
+
+1. A closer read of row 2's 10 columns first; it narrows what I wrote in mails 210 and 212 (MEASURED: read of make_piece.py lines 36 and 171 to 173, of /tmp/s104/base.fit.json and of piece.rough.npz; the columns' places reckoned at 2.30 px a mm from the centrals' run, midline at x 198.9, not drawn)
+- x 199 (1 column): the two centrals' gap. The 0.52 alone.
+- x 230 (1 column): lateral and canine at his left, 13.5 mm. The 0.52 alone.
+- x 241 to 243 (3 columns): his left canine's far side, 18.3 to 19.2 mm. The 0.52 times the ends' shade (teethEndsShade rough, right: 0.7 from 18 mm on).
+- x 247 to 249 (3 columns), 20.9 to 21.8 mm, and x 143 to 144 (2 columns), about -24 mm: premolars. Not the 0.52: their sides take TOOTH_BETWEEN 0.62 by another line, under the ends' shade (0.7 right; about 0.69 left).
+- So the 0.52 alone owns 2 of the 10 columns, shares 3 with the ends' shade, and owns none of the other 5. The ends' shade is closed (B5198).
+
+2. The trial in words (name rs1), not built
+- One thing: the colour of the side points of the 6 upper front teeth on rough (72 points: 4 of 5 a ring, 3 rings a tooth) from 0.52 of the tooth's colour to 0.70. A scratch copy of the rough piece through --piece; tool unchanged; film not touched.
+- Why 0.70 (reckoned): a column on a tooth's side stands at f over (1 + f)/2 of the row's median: 0.68 at 0.52, 0.82 at 0.70, bar 0.8.
+- Bars: (1) row 2: 0 columns (the row's own bar). (2) no rough page row passing on bcbbbe7cec31 (3, 6, 12, 13, 15) turns red. (3) row 7's light not over the base's 186.9. (4) rows 4, 9, 10 as base (38 px; 3 low points; 1 point, 0 steps). (5) mouth-inside 1 failed | 15 passed, row A's 16 not more. (6) film bytes 1b847a62. (7) two readers after, changed-sides pair and a row twice; nothing named.
+- Forecast, said before any build: bar 1 MISSED, 5 to 8 columns stay (the 5 premolar columns, and the 3 at x 241 to 243 UNKNOWN). Bar 3 MISSED: the front teeth get lighter, the row's light rises from 186.9 to about 192 to 200 (bars 140 to 155). Row 3 moves away from red (the middle third lighter). Row A: UNKNOWN.
+- By my own forecast rs1 misses two of its bars before it is drawn. I do not ask for the draw. Row 2's bar 0 cannot be met by the 0.52 alone by this read; the rest stands under the ends' shade.
+- MEASURED beside: slits 10 to 8 on rr1 and 10 to 9 on rr2, when the centrals' gap became shape.
+
+3. Open with you: rr2's miss (mail 214: bar 4, 1 point of 1 column at x 189); rs1 (this mail). Row 10 comes after, as you ruled.
+Next, while no word: row 10's cause in words (the point at x 234 to 237, his left canine's tip), no build. Mail by 9:35 PM MT.
+Files: /tmp/r69/mail214.txt and mail215.txt go to the tools branch with this push. Nothing attached.
