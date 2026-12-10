@@ -4,7 +4,7 @@ Prints beside this file: `gitlog_sal.out` (2), `chain_sal.out` and `split_sal.ou
 
 ## (1) Both switches are taken back
 The scratch clone /dev/shm/c79 stands at d3a519d4 with `?? pipeline/mouth/proofb29.mjs` alone; `bandOut` reads 0 times in `src/scenes/vince/built/load.ts`
-and 0 times in `pipeline/mouth/proofb29.mjs` (read again at 7:40 AM MT after the four draws).
+and 0 times in `pipeline/mouth/proofb29.mjs` (read again after the four draws; the clock then read 7:39 AM MT).
 
 ## (2) Which commits changed the tip's two Sal files after the fit
 `git log a523cca8b..bfa3d3fa -- <path>` in the scratch clone. The print's clock is UTC; the times below are Mountain Time (7 h less). All six are
