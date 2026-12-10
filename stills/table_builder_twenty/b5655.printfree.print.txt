@@ -1,0 +1,52 @@
+FREE tick 662: the print where the paper stood at (305.8, 140.0), underside 9.0 mm over the felt; the camera at (210.0, 140.0); felt's radius 517.0; LANDING.clearM 10.0
+FREE 0 mm further out along the slot's way, middle at (305.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 10 mm further out along the slot's way, middle at (315.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 20 mm further out along the slot's way, middle at (325.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 30 mm further out along the slot's way, middle at (335.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 40 mm further out along the slot's way, middle at (345.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 50 mm further out along the slot's way, middle at (355.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 60 mm further out along the slot's way, middle at (365.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 70 mm further out along the slot's way, middle at (375.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 80 mm further out along the slot's way, middle at (385.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 90 mm further out along the slot's way, middle at (395.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 100 mm further out along the slot's way, middle at (405.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 110 mm further out along the slot's way, middle at (415.8, 140.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 120 mm further out along the slot's way, middle at (425.8, 140.0): it lies 0.0 mm from stack.Donnie.1, under 10 mm
+FREE 130 mm further out along the slot's way, middle at (435.8, 140.0): a corner of it lies off the felt
+FREE 140 mm further out along the slot's way, middle at (445.8, 140.0): a corner of it lies off the felt
+FREE 150 mm further out along the slot's way, middle at (455.8, 140.0): a corner of it lies off the felt
+FREE 160 mm further out along the slot's way, middle at (465.8, 140.0): a corner of it lies off the felt
+FREE 8 mm out and -150 mm to the side, middle at (313.8, -10.0): it lies 0.0 mm from stack.Donnie.0, under 10 mm
+FREE 8 mm out and -100 mm to the side, middle at (313.8, 40.0): it lies 0.0 mm from stack.Donnie.0, under 10 mm
+FREE 8 mm out and -50 mm to the side, middle at (313.8, 90.0): it lies 0.0 mm from stack.Donnie.0, under 10 mm
+FREE 8 mm out and 50 mm to the side, middle at (313.8, 190.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 8 mm out and 100 mm to the side, middle at (313.8, 240.0): it lies 0.0 mm from whiskey_bottle, under 10 mm
+FREE 8 mm out and 150 mm to the side, middle at (313.8, 290.0): it lies 0.0 mm from glass.You, under 10 mm
+FREE a thing within 250 mm: glass.You (glass) at (238.0, 328.0), top 85.0 mm over the felt, its outline 106.6 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: whiskey_bottle (whiskey_bottle) at (328.0, 199.0), top 280.0 mm over the felt, its outline 0.0 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: lighter (lighter) at (408.0, 264.0), top 69.4 mm over the felt, its outline 81.9 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: dice.0 (die) at (88.0, 158.0), top 16.0 mm over the felt, its outline 163.0 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: dice.1 (die) at (131.0, 145.0), top 16.0 mm over the felt, its outline 119.1 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.0 (stack) at (340.4, 9.4), top 6.0 mm over the felt, its outline 19.2 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.1 (stack) at (388.8, 72.9), top 6.0 mm over the felt, its outline 0.0 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.2 (stack) at (346.5, 10.0), top 12.0 mm over the felt, its outline 18.5 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.3 (stack) at (384.7, 66.0), top 12.0 mm over the felt, its outline 0.0 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.4 (stack) at (343.2, 4.8), top 18.0 mm over the felt, its outline 23.5 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.5 (stack) at (384.9, 72.9), top 18.0 mm over the felt, its outline 0.0 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.6 (stack) at (343.1, 7.2), top 24.0 mm over the felt, its outline 21.7 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.7 (stack) at (387.2, 69.2), top 24.0 mm over the felt, its outline 0.0 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.8 (stack) at (342.8, 6.1), top 30.0 mm over the felt, its outline 22.3 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.9 (stack) at (389.0, 69.3), top 30.0 mm over the felt, its outline 0.0 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.10 (stack) at (342.1, 8.9), top 36.0 mm over the felt, its outline 20.0 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.11 (stack) at (387.7, 72.1), top 36.0 mm over the felt, its outline 0.0 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.12 (stack) at (339.4, 3.5), top 42.0 mm over the felt, its outline 24.4 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.13 (stack) at (387.9, 72.2), top 42.0 mm over the felt, its outline 0.0 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: stack.Donnie.14 (stack) at (339.4, 7.2), top 48.0 mm over the felt, its outline 20.9 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: roll.Donnie.0 (roll) at (462.0, -12.0), top 54.0 mm over the felt, its outline 110.1 mm from the print's 8 mm out of where the paper stood
+FREE a thing within 250 mm: bought.1 (camera) at (210.0, 140.0), top 95.0 mm over the felt, its outline 3.3 mm from the print's 8 mm out of where the paper stood
+FREE blockers by name: glass#You x1; whiskey_bottle x1; keys x1; ashtray x1; lighter x1; dice# x2; glass#Sal x1; glass#Vince x1; glass#Donnie x1; house_card x1; ranking_card x1; card# x1; stack#Donnie# x2; roll#Donnie# x1; stack#You# x2; roll#You# x1; stack#Vince# x2; roll#Vince# x1; stack#Sal# x2; roll#Sal# x1; bought# x1; the pot's disc x1; Donnie's card place # x5; You's card place # x5; Vince's card place # x5; S
+FREE a blocker within 60 mm of the print 8 mm out: whiskey_bottle, gap 0.0 mm
+FREE a blocker within 60 mm of the print 8 mm out: stack.Donnie.0, gap 18.4 mm
+FREE a blocker within 60 mm of the print 8 mm out: stack.Donnie.1, gap 0.0 mm
+FREE a blocker within 60 mm of the print 8 mm out: bought.1, gap 3.3 mm
+FREE the search's place: (140.0, -150.0)
