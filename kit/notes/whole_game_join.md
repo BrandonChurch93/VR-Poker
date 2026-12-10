@@ -5807,3 +5807,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - PR94 placed and taken 02:10:33 (copy n27_prio.keep94): on bfa3d3fa `--project unit tests/hands.`, then `--project unit tests/world. tests/ui. tests/room.`. Unit files at bfa3d3fa by vite.config.ts's lists: 839 test files, 726 unit, 30 nights, 83 browser.
 - Third reader (STATED), 1:59 AM: 55 of 83 files ended on ec9a27e2; 9 failed rows, all named.
 - Clock reads: 1:56:23, 2:00:53, 2:05:24, 2:05:40, 2:10:01, 2:10:36 AM.
+
+### 2:20 AM MT, Dec 10 — the hands' unit group on bfa3d3fa; the third reader's END on ec9a27e2; the back reader's ENDs Z124, Z125
+
+- MEASURED on bfa3d3fa (PR94): `--project unit tests/hands.`: 78 files (76 unit and 2 nights files run under the unit project), 462 rows, 461 passed, 0 failed, 1 expected, 0 skipped, 546.83 s. Nothing red.
+- Third reader (STATED), END 2:17 AM: browser group whole on ec9a27e2ba1d8164518e97f553549f33794ae3fd, 11:11:57 PM to 2:17:33 AM, 83 files, 347 rows, 323 passed, 9 failed, 15 expected, 0 skipped, 11,135.03 s; the nine on the list by name, the same nine as on b581e6db; off the list none; the reload film 65.72 s, the reload rough passed at 4.79 s (never called MET); tests/page.b4797-uploads 2 of 2. This is the read the lead's B5692 (1) names as the one that will speak for the browser whole of the tip 1713e7ab (Z115 differs from Z114 in 2 browser test files only). He begins the browser whole on bfa3d3fa next.
+- Back reader (STATED): END Z124 2:18 AM (three commands on 0ba05737; 0 rows skipped on his machine; the four idle-sipcut parts red with my numbers; the old five; nothing off the list; his count of my Sal set "fits to the row"); END Z125 2:18 AM (tests/world.hand.skin.seat 3 of 3; no red row). He reads Z126, Z127, Z128 (the men's set and the table there), Z129 next.
+- Mail (1737) to the lead at 2:10 AM.
+- Clock reads: 2:15:24, 2:19:44, 2:20 AM.
