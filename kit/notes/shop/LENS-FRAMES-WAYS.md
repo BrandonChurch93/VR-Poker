@@ -1457,3 +1457,47 @@ tick 1458. The first-drawing row stays NOT MET at 13 against 10 on 1e8988f6.
 **Limits.** Bar 4's print is on 46008707, not on 1e8988f6 and not on the build. The list by owner is from an older
 print, not made again here. No headset number. No bar, pin or limit moved; no row removed, reworded, skipped or
 marked; the trial stays closed NOT MET by name.
+
+## 27. A correction to section 26, and its two lines made MEASURED (12:07 PM MT)
+
+**The correction.** Section 26 says, STATED from an older print (heavy12c, tick 1002), that the lens's list is "the
+table 31,462, Vince 23,542, Donnie 22,538, Sal 19,026, the two hands 14,792 and 14,300, the table's caster 12,586
+triangles, the shop's own scene 3,412". That line of the older print is the eye's whole scene by owner (88 draws,
+182,312 triangles), not the lens's list. The fault is mine: I read the wrong print. The list itself is below.
+
+**The lens's list by owner, MEASURED** on 46008707, rough, the same heavy night and settings as section 26, a
+throwaway print of the list in `src/shop/printpicture3d.ts` after its sort (taken back by `git checkout`, nothing
+committed), `node heavy16.mjs rough` (scratch tool), exit 0 in 87 s, free disk 6,150 MB before:
+
+| owner | snap 1 (tick 602) | snap 7 (tick 2002) | snap 8 (tick 2202) |
+| --- | --- | --- | --- |
+| Donnie (`donnie.built`) | 3 draws, 20,248 | 3, 20,248 | 3, 20,248 |
+| the hands (`hands.built.left`, `hands.built.right`) | 3, 19,782 | 3, 19,782 | 3, 19,782 |
+| the room (`room.walls`, `room.floor`, `room.kegs`, `room.crates`) | 4, 17,516 | 4, 17,516 | 4, 17,516 |
+| Sal (`sal.built`) | 3, 15,770 | 3, 15,770 | 3, 15,770 |
+| the table (`table`) | 8, 12,524 | 8, 12,584 | 10, 12,376 |
+| Vince (`vince.built`) | 2, 8,464 | 2, 8,464 | 2, 8,464 |
+| the shop (`shop.scene`) | 0 | 3, 1,922 | 3, 1,974 |
+| sum | 23, 94,304 | 26, 96,286 | 28, 96,130 |
+
+The largest shapes at snap 8: Donnie's head 11,840, Sal's head 11,709, the left hand 10,120, the right hand 9,644,
+Donnie's body 6,964, the walls 6,714 triangles. The shop's own in the list at snap 8: `shop.things.still` 1,884,
+`shop.flare.pieces` 88, `shop.flare.glare` 2: 3 draws of 28, 1,974 triangles of 96,130. So of the list that
+makes the sixth and seventh frames the shop draws about 2 in 100 triangles; the rest is the men's, the hands', the
+table's and the room's as the lens sees them. The sums are the same as section 26's table.
+
+**The first-drawing frame on the build as it stands, MEASURED** on 7284e227 (checked out detached, the tree put
+back after), the same hook print as section 26, `node heavy47.mjs rough`, exit 0 in 24 s, free disk 6,150 MB
+before. Tick 1458: the page's frame 92 draws; the lens's part 4, room 9; the shop's hooks 10: the eye's pass 8
+(`shop.house-card.lit`, `shop.print.field.all`, `shop.slot.paper`, `shop.things.shadow`,
+`shop.things.shadow.moving`, `shop.things.still`, `shop.things.still.moving`, `shop.flare.pieces`), the lamp's
+shadow pass 2 (`shop.things.shadow`, `shop.things.shadow.moving`). STATED from the source (`makeShadowShape`,
+the range set past the last corner in the eye's frame): the two shadow shapes are hooked in the eye's pass and
+make no draw there, so the 10 hooks are 8 draws, which is the 8 against 10 the row read on the build (section 21's
+table, B5896 (3a)). This takes the place of section 26's "10, by sum only": the three darts go from 6 draws (three
+own shapes, each for the eye and the lamp) to 2 (`shop.things.still.moving` for the eye,
+`shop.things.shadow.moving` for the lamp), the slot paper from 2 to 1 in the eye's pass with no hook of its own
+in the lamp's, the fields stay 1.
+
+No row, bar, pin or limit is changed by this section. The trial stays closed NOT MET by name; 7284e227 stays on
+scratch, named to no one.
