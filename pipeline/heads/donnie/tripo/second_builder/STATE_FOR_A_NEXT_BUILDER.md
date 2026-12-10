@@ -251,3 +251,38 @@ State at 12:29 PM MT, Dec 9:
   still runs: 21 steps exit 0, none other, by the copy's log.
   Then 0980 chain 6, 0981 chain 7 far eye, 0981b the base line
   (standing pair over fs1, chains 8 and 9), 0982 chain 7 lids.
+- 6:29 PM, Dec 9. B5546 (the lead, 6:12 PM): my bar L2 holds a
+  normal that does not follow the surface; a find; L2 is not
+  reworded after the read. Asked, no build: (1) do the laugh's
+  and the blink's shapes carry normals, and the bytes if they
+  did; (2) by sum the light at the 7 points at the laugh's hold,
+  today and turned; (3) the red rows at the lips it could bear
+  on. Then he rules one trial or closes it.
+  Answered 6:23, 6:24 and 6:28 PM:
+  (1) MEASURED: no shape carries a NORMAL (film 0 of 67, rough 0
+  of 57, n1 the same). By my sum (e99e2e6e8,
+  shape_normal_rows_and_bytes_by_my_sum.py; a row = a skin point
+  one shape turns by over 5 deg, 14 B a row): film 9,909,776 B,
+  room 90,224 B; the laugh's 10 shapes 13,088 rows 183,232 B; the
+  blink's 11,942 B; all 67 shapes 1,181,488 B; the 7 points
+  alone 31 rows 434 B (n1 32, 448 B). Rough 3,550,244 B: laugh
+  71,876 B, blink 3,948 B, all 390,488 B. GLTFLoader.js line
+  2373: once one shape of a draw carries a NORMAL every shape of
+  it must (else the rest normal is added as a delta).
+  (2) By sum (5dab6f912 tool, b6daf71fa proof
+  b5546_2_lit_sum_...json): only the two sky-and-ground lights
+  fall on the seven, today and turned; the sums are 0.042 to
+  0.171 today, 0.154 to 0.259 turned on standing, 0.193 to 0.299
+  turned on n1, against 5.068 on a skin facing Donnie's top spot.
+  Not a px's Lum: no paint, shadow or tone curve in the sum.
+  (3) STATED: the normals' row at the laugh's peak; "lower lip is
+  redder than the skin under it (B2338 (8)), film, laugh's peak";
+  "lower lip's left corner at the hold (B3843 (1), B3857 (1))";
+  the lump's place.
+- n1's chains: 5 exit 0 at 6:21 PM (rows 216 red: 178 read, 38
+  unread); 6 exit 0 at 6:22 PM, its nose step not run for want of
+  the rough's eye stills (rows 198 red: 189 read, 9 unread);
+  7 far eye runs since 6:22 PM. Queue after it: 0981b base line,
+  0981c the rough's eye stills and the nose step
+  (trial_n1_eyes_stills_rough_and_the_nose_in_a_private_copy.sh),
+  0982 chain 7 lids.
