@@ -27,3 +27,14 @@ my lists, is not a question a sheet can answer: it is the base's own picture the
 VT95r stays unplaced, unnamed, not carried (B5577 (2), B5601 (2)). Sheet 14's rough rows (the laugh, where mouthSmileLeft is used) are the only place the
 two kinds differ before readers. No bar moved; (T2s), (P6) on film, the rough's lower row and (P3s) stay NOT MET by name.
 The two stills k3_c13 and k3_c70 stay in /dev/shm/mi/lit (2.2 MB together) until the lead's word.
+
+## A line of an older file that reads against this, looked at
+b5675/RESULT_rough7.md, part (B), says of the tongue's px at the widest speech from the seat: "5 ... it was 7 on the carried rough ad91a0d7".
+The 5 was read on lmB_r70 (VT95r, the base tree). The 7 is quoted from b5288/tongue/RESULT_PROBE_t.md ("the rough tier's 7 px"), an older read.
+MEASURED now: on the base tree the two files give one still byte for byte, so no count on it can be 5 for one and 7 for the other. STATED: the 7 came
+from an older draw (another tree or another set of px); which, UNKNOWN, not looked up. My slip: RESULT_rough7.md set the two numbers side by side as
+if they were one measure on two files. They are not; "5 against 7" is no difference between VT95r and the carried rough.
+
+## The picture (for the lead, the kinds named on it; no reader's sheet)
+stills/mouth1/b5700_3_cells.png by pic_cells3.py (one mend: labels on two lines; no px of a cell changed): the two cells that were not laid,
+VT95r at the left, the carried rough at the right; close at the still's own px, not scaled; from the seat each px 3 times, nearest.
