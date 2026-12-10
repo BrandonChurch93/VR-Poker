@@ -40,3 +40,14 @@ Ruled by `/root` in B5963 (1:20 PM MT, Dec 10). Written and pushed before any mo
   - **film**: returns to the `ae31794f1` base value (**`<= 1.0 mm`** at rest and turned to Vince/Donnie, `< 10.0 mm`).
   - **rough**: residual tier delta is `1.55 * (0.0178 - 0.0170) = +0.00124 m` (`+1.24 mm` in `+Z`), so `base + 1.24 mm` (**`<= ~2.2 mm`**, `< 10.0 mm`).
 
+## B5971 (6) — Draft Bars for a Second Scratch Build (DRAFT ONLY until `/root` rules; no build)
+1. **Laugh-flap row (`tests/scene.sal.laugh-flap.browser.test.ts`, `SAL_LAUGH` pose, `sal_cigarClench = 0`)**: `flapPx = 0` on both tiers (`rough` and `film`).
+2. **Laugh frame (`F1.03 f124`, `sal_cigarClench = 1.0`)**: `flapPx = 0` on both tiers (`rough` and `film`).
+3. **Crest row (`tests/head.sal-b4149-lower-lip-crest-fall.test.ts`)**: expected red written by number before any build, and no worse than `657d3674f` on either tier (`film: fall <= 13.15 mm, dip <= 13.42 mm`; `rough: fall <= 7.23 mm, dip <= 10.17 mm`; note approved copy `R4 F1` top-right reads `0.26 D ± 0.06 D = 7.13 ± 1.64 mm` film / `7.12 ± 1.64 mm` rough).
+4. **All bars met by `657d3674f` met again without easing**:
+   - Bar 1 (side `nearBehind in [0.67, 0.97] D`; front shut `in [0.73, 0.83]`, open `in [0.68, 0.78]`; cigar length & width untouched).
+   - Bar 2 (upper & lower lip over/under shaft at rest `>= 5.0 mm` thick x `>= 10.0 mm` along shaft, both tiers).
+   - Bar 3 (`0` seen skin triangles piercing exterior shaft at rest on both eyes & tiers; smile/laugh/viseme_aa/jawOpen `<= ae31794f1` base counts).
+   - Bar 4 (byte-for-byte `hpos0`, `0` new points/tris, file size limits `<= 9,500,000 B` film / `<= 3,397,200 B` rough, 7 protected rough verts & `_PART 1..5` untouched, `0` non-cigar rest diff pixels outside mouth box, neighbour step `<= ae31794f1`).
+5. **No further green row turns red**: every row green on `ae31794f1` (other than the explicitly named expected reds `B4149` and `B3051 mouth-drawn` awaiting `headsteps.json`) remains green.
+
