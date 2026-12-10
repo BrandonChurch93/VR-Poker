@@ -1,0 +1,27 @@
+built: HEAD bfa3d3fa on [agent/mouth-inside-sal-b5888]; status [ M public/assets/men/sal-head.rough.glb ?? pipeline/mouth/proofb29.mjs ]; the rough file 3397200 B, sha256 c48ec5cc4ddb240b
+8:00:35 AM before tsc (built): root 805 MB, /dev/shm 2643 MB, load 1.44, memory 5393 MB
+built: tsc exit 0, 5 s, 0 lines
+8:00:40 AM before the test head.sal-b4038-laugh-lower-row (built): root 805 MB, /dev/shm 2643 MB, load 1.44, memory 5435 MB
+built: head.sal-b4038-laugh-lower-row: exit 1, 1 s
+8:00:41 AM before the test pipeline.mouth.bytes (built): root 805 MB, /dev/shm 2643 MB, load 1.48, memory 5430 MB
+built: pipeline.mouth.bytes: exit 1, 159 s
+8:03:20 AM before the test head.sal-rough-upper-lip-flap (built): root 805 MB, /dev/shm 2643 MB, load 1.20, memory 5431 MB
+built: head.sal-rough-upper-lip-flap: exit 0, 2 s
+8:03:22 AM before the test scene.sal.mouth-drawn (built): root 805 MB, /dev/shm 2643 MB, load 1.18, memory 5420 MB
+built: scene.sal.mouth-drawn: exit 0, 23 s
+   head.sal-b4038-laugh-lower-row: rows 7; passed 4; failed 3; other 0
+      failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough: the record speaks of the pair that stands (sha256 of sal-head.rough.glb)
+      failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, level: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth'
+      failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, seat: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth's
+   pipeline.mouth.bytes: rows 4; passed 2; failed 2; other 0
+      failed: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+      failed: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+   head.sal-rough-upper-lip-flap: rows 4; passed 4; failed 0; other 0
+   scene.sal.mouth-drawn: rows 4; passed 4; failed 0; other 0
+side by side, head.sal-b4038-laugh-lower-row: rows on the tip 7 (red 2), on the build 7 (red 3); rows whose state differs 1; red on the build and not on the tip 1
+      passed -> failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough: the record speaks of the pair that stands (sha256 of sal-head.rough.glb)
+side by side, pipeline.mouth.bytes: rows on the tip 4 (red 2), on the build 4 (red 2); rows whose state differs 0; red on the build and not on the tip 0
+side by side, head.sal-rough-upper-lip-flap: rows on the tip 4 (red 0), on the build 4 (red 0); rows whose state differs 0; red on the build and not on the tip 0
+side by side, scene.sal.mouth-drawn: rows on the tip 4 (red 0), on the build 4 (red 0); rows whose state differs 0; red on the build and not on the tip 0
+rows red on the build that are not red on the tip, the four files together: 1
+8:03:45 AM the end of stage built: root 805 MB, /dev/shm 2643 MB

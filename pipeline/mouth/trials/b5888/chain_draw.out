@@ -1,0 +1,22 @@
+the tip's still b5872_sal_tip_f13.png read back: sha256 0b0cfdad17165de1e68ecbab20f193c4d502d51c8c8c33e8abcd9e54fc3207ee
+the tip's still b5872_sal_tip_f70.png read back: sha256 1d87003b22a419920c2b88774a6b68eb1488df005e50b50720146f920c695a32
+8:03:53 AM before the draw car_f13 (the build in place; the folder's name is the compare tool's): root 805 MB, /dev/shm 2641 MB, load 1.47, memory 5413 MB
+guard ok load 1.47 mem 5413 15:03:53
+car_f13: 22 s; 1141951 B, sha256 3b370911e5674dd06ff662c22aa95a9028cfecaac35c1e44a570c81de7425386
+8:04:15 AM before the draw car_f70 (the build in place; the folder's name is the compare tool's): root 805 MB, /dev/shm 2640 MB, load 2.50, memory 5414 MB
+guard ok load 2.50 mem 5413 15:04:15
+car_f70: 25 s; 1509652 B, sha256 1d87003b22a419920c2b88774a6b68eb1488df005e50b50720146f920c695a32
+8:04:40 AM before the compare: root 805 MB, /dev/shm 2638 MB, load 2.64, memory 5411 MB
+below, 'the carried' reads: the build (the compare tool of B5872 is used as it is)
+f13: the tip's against the carried, 1280 x 720: px that differ 3 of 921600; the mouth's box x 535..745, y 290..465 (37136 px)
+   inside the box: 3 px differ, greatest step 10 of 255; their own box x 657..659, y 315..318; by step 1..3: 2, 4..15: 1, 16..63: 0, 64 and over: 0
+   outside the box: 0 px differ
+f70: the tip's against the carried, 1280 x 720: px that differ 0 of 921600; the mouth's box x 622..658, y 348..378 (1147 px)
+   inside the box: 0 px differ
+   outside the box: 0 px differ
+f13 outside the box: 0 px in 0 groups
+f13 inside the box: 3 px in 1 groups
+   group 1: 3 px, x 657..659, y 315..318, greatest step 10
+f70 outside the box: 0 px in 0 groups
+f70 inside the box: 0 px in 0 groups
+8:04:41 AM the end of stage car_f70: root 805 MB, /dev/shm 2638 MB

@@ -1,0 +1,10 @@
+8:00:27 AM before the build: root 805 MB, /dev/shm 2647 MB, load 0.94, memory 5414 MB
+/dev/shm/mi/b5888/built.rough.glb: 3,397,200 B, sha256 c48ec5cc4ddb240b20790b66fac19671faf26e1d699a74303db290bf23cd0efe, git blob ac9cdbe38871016422b09e9d466a8e0170f2dad3; json text edits 8 (chars changed 14); bin bytes that differ from the tip's at the same place 31,442
+rows added to the list: [6479, 6481] with the steps of head rows [3378, 3401]: [[0.0, 2.8775, 0.0], [0.0, 2.8762, 0.0]] mm
+the tip's: 3,397,200 B, sha256 b59581fc60e6c303; the build: 3,397,200 B, sha256 c48ec5cc4ddb240b20790b66fac19671faf26e1d699a74303db290bf23cd0efe
+(R1) MET: at weight 1 of sal_laughUpperLip: row 6479 stands 0.000 mm from head row 3378 (the tip 2.877); row 6481 stands 0.000 mm from head row 3401 (the tip 2.876); exactly 0: True
+(R2) MET: accessors 95 in the tip's, 95 in the build; read through, bit for bit: accessors that differ [93] (rows {93: [6479, 6481]}); at rest (accessors [0, 5, 10, 20, 14]) rows that differ 0; shapes' lists in the file 70, of them differing 1; sal_laughUpperLip is accessor 93
+(R3) MET: the build is 3,397,200 B against at most 3,397,200 B (+0 B against the tip's)
+(R4) MET: counts the tip's {'meshes': 5, 'materials': 4, 'nodes': 6, 'textures': 7, 'images': 7, 'skins': 0, 'animations': 0, 'accessors': 95, 'bufferViews': 176, 'primitives': 5}; the build's the same: True; images 7, bytes the same: True; json fields that differ (8): ['.accessors[93].sparse.count: 496 -> 498', '.bufferViews[171].byteLength: 5952 -> 5924', '.bufferViews[172].byteOffset: 3320560 -> 3320532', '.bufferViews[173].byteOffset: 3324892 -> 3324864', '.bufferViews[174].byteLength: 992 -> 996', '.bufferViews[174].byteOffset: 3350884 -> 3350856', '.bufferViews[175].byteLength: 5952 -> 5976', '.bufferViews[175].byteOffset: 3351876 -> 3351852']
+check_sal.py: red none of (R1)..(R4); a read alone
+8:00:28 AM the end of stage build: root 805 MB, /dev/shm 2643 MB

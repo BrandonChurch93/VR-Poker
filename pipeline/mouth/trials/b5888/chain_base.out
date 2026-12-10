@@ -1,0 +1,20 @@
+base: HEAD bfa3d3fa on []; status [?? pipeline/mouth/proofb29.mjs ]; the rough file 3397200 B, sha256 b59581fc60e6c303
+7:57:02 AM before tsc (base): root 805 MB, /dev/shm 2647 MB, load 0.19, memory 5413 MB
+base: tsc exit 0, 6 s, 0 lines
+7:57:08 AM before the test head.sal-b4038-laugh-lower-row (base): root 805 MB, /dev/shm 2647 MB, load 0.50, memory 5435 MB
+base: head.sal-b4038-laugh-lower-row: exit 1, 2 s
+7:57:10 AM before the test pipeline.mouth.bytes (base): root 805 MB, /dev/shm 2647 MB, load 0.50, memory 5439 MB
+base: pipeline.mouth.bytes: exit 1, 159 s
+7:59:49 AM before the test head.sal-rough-upper-lip-flap (base): root 805 MB, /dev/shm 2647 MB, load 1.21, memory 5409 MB
+base: head.sal-rough-upper-lip-flap: exit 0, 2 s
+7:59:51 AM before the test scene.sal.mouth-drawn (base): root 805 MB, /dev/shm 2647 MB, load 1.20, memory 5423 MB
+base: scene.sal.mouth-drawn: exit 0, 24 s
+   head.sal-b4038-laugh-lower-row: rows 7; passed 5; failed 2; other 0
+      failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, level: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth'
+      failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, seat: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth's
+   pipeline.mouth.bytes: rows 4; passed 2; failed 2; other 0
+      failed: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+      failed: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+   head.sal-rough-upper-lip-flap: rows 4; passed 4; failed 0; other 0
+   scene.sal.mouth-drawn: rows 4; passed 4; failed 0; other 0
+8:00:15 AM the end of stage base: root 805 MB, /dev/shm 2647 MB
