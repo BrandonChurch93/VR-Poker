@@ -1401,6 +1401,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let mixTopElapsed = -1;
     glassCarry.set(0, 0, 0);
     let mixTopSteps = TRANSITION_BLEND_STEPS;
+    // B5516 (2): a start eased only because the look went further down the list (B5498 (1)) lays its share by
+    // the walks' ramp (`homeShare01`), whose greatest step is 0.133 of the gap where the mix's own is 0.158:
+    // "lean back" variant 2, the idle 1 step, a sip cut on its step 1 drew his right hold 63.7 and 63.2 mm in
+    // the idle's steps 4 and 5 by the mix's own ramp. Every other start keeps the mix's own ramp.
+    let lowEased = false;
+    let mixTopLow = false;
     let blendBase: Now | null = null;
     let blendBaseAction: string | null = null;
     let cigarGlide: { hand: "L" | "R"; mat: THREE.Matrix4; weight: number } | null = null;
@@ -1459,17 +1465,20 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
                 const belowPose = beforeNowAt(below, history[lo]!.since - k);
                 if (!posesMatch(belowPose, { name: lowPose.name, step: 0, as: lowPose.as })) {
                   eased = true;
+                  lowEased = lo > hi;
                   break;
                 }
                 lowPose = belowPose;
               }
               if (!eased) break;
             }
-            const weight = smoothstep01((elapsed + 1) / (blendSteps + 1));
+            const weight = (lowEased ? homeShare01 : smoothstep01)((elapsed + 1) / (blendSteps + 1));
             if (hi === 0) {
+              mixTopLow = lowEased;
               mixTopElapsed = elapsed;
               mixTopSteps = blendSteps;
             }
+            lowEased = false;
             carryWeight *= 1 - weight;
             blendChain.push({ pose: curNow, weight });
             blendBase = prev;
@@ -1769,7 +1778,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const leftArm = reachArms[0]!;
       if (mixTopElapsed >= 1 && leftArm.hand && cutReachShare() > 0) {
         for (let back = 1; back <= GLASS_CARRY.length && back <= mixTopElapsed; back++) {
-          const wBack = smoothstep01((mixTopElapsed - back + 1) / (mixTopSteps + 1));
+          const wBack = (mixTopLow ? homeShare01 : smoothstep01)((mixTopElapsed - back + 1) / (mixTopSteps + 1));
           const top = blendChain[0]!;
           const topPose = top.pose;
           if (topPose.as === "PLAYS") top.pose = { name: topPose.name, step: Math.max(0, topPose.step - back), as: topPose.as };
