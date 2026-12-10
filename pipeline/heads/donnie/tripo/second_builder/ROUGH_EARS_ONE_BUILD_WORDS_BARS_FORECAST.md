@@ -57,3 +57,34 @@ its least move and keeps every move to 1.50 mm could still bring bar 1 to 0 and 
 
 ## What I ask
 Nothing. By the count the one build of rule R would be red on bars 2, 3, 4 and 5. I build nothing without the lead's word.
+
+## Counted after, 6:38 AM MT, Dec 10: rule RH, R held (job 1084; NO build; no bar moved)
+Of my own choosing after the above was sent: the UNKNOWN of "what sums say". A new reader, `ear_move_arithmetic_held_on_a_tier.py`
+(a copy; the sent reader is not changed; committed at 33be57049 before it ran; record: 0 files differing), on the standing rough
+0ede6f9a, the same file of Brandon's, the same two seat records. Proof: `ear_move_arithmetic_held_on_a_tier_standing_rough.json`.
+Its "before" lines print the sent reader's standing numbers (339, 320; 3.83 mm; seat 123, 4).
+
+Rule RH in words: rule R, and at the end of every round (a) a point's move over 1.50 mm is shortened to 1.50 mm, (b) while a
+triangle with a moved corner is turned over or newly against its points' normals at rest, at the laugh's peak or at any shape
+at 1, its corners' moves are multiplied by three quarters. The rounds end too when a round does not lower the count over 3 mm.
+RH holds nothing from the seat. It ran 4 rounds at his left ear and 2 at his right; 24 moves were shortened; 36 passes of (b).
+
+All MEASURED as counts in memory against the bars of 875ce0bc1, none moved:
+| bar | rule RH's count | the bar | reads |
+|---|---|---|---|
+| 1 his seen points over 3 mm, left, right | 53, 0 | 0, 0 (standing 339, 320) | RED by 53 at his left |
+| 1 over 2 mm | 564, 587 | not more than 1,799, 2,163 | met |
+| 1 the greatest at each ear | 3.13, 2.59 mm | not over 3.00 mm | RED at his left by 0.13 mm |
+| 2 turned over; newly against normals; of area 0; all 34 states | 0; 0; 0 | 0 | met |
+| 2 places split | 0 | 0 | met |
+| 3 points moved outside the boxes | 0 of 75 | 0 | met |
+| 3 the greatest move | 1.5 mm | not over 1.50 mm | met |
+| 4 seat 26.3, ours nearer over 3 mm, left; right | 216; 4 | not more than 123; 4 | RED at his left by 93 |
+| 4 seat 13.3, ours nearer over 3 mm | 920; 45 | not more than 529; 41 | RED by 391 and 4 |
+| 4 seat, his nearer over 3 mm, 26.3; 13.3 | 502, 0; 2,010, 0 | not more than 863, 15; 3,491, 60 | met |
+| 5 mirrored 26.3, ours nearer over 3 mm, left; right | 17; 314 | not more than 13; 142 | RED by 4 and 172 |
+| 5 mirrored 13.3, ours nearer over 3 mm | 84; 1,235 | not more than 66; 553 | RED by 18 and 682 |
+| 5 mirrored, his nearer over 3 mm, 26.3; 13.3 | 19, 646; 72, 2,590 | not more than 19, 907; 75, 3,658 | met |
+Every "RED by" is by my own subtraction. Read as a whole: held so, the rule meets bars 2 and 3 and loses bar 1 at his left ear
+(53 points stay over 3 mm); bars 4 and 5 stay red: pulled toward his nearest places, the rough's ear comes nearer the seat than
+his file in more px than it stands now, under either rule. No rule counted for the rough ears meets its five bars. I build nothing.
