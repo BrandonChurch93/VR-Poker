@@ -1,0 +1,21 @@
+KEYS' PART, HIS RIGHT ELBOW (h) film, seed 3: keys_lost 101161, "take the keys" 101164 to 101236, 85 ticks read; the joint's largest step in a tick 98.1 mm (age 2); over 60 mm on 2 ticks (ages 2, 83)
+KEYS' PART, HIS RIGHT ELBOW (i) film, seed 3: keys_lost 101161, "take the keys" 101164 to 101236, 85 ticks read; under the felt inside the table's edge (600 mm) on no tick
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 3: keys_lost 101161, "take the keys" 101164 to 101236, 85 ticks read; the joint's largest step in a tick 98.1 mm (age 2); over 60 mm on 2 ticks (ages 2, 83)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 3: keys_lost 101161, "take the keys" 101164 to 101236, 85 ticks read; under the felt inside the table's edge (600 mm) on no tick
+KEYS' PART, HIS RIGHT ELBOW (h) film, seed 7: keys_lost 72515, "take the keys" 72516 to 72588, 85 ticks read; the joint's largest step in a tick 106.4 mm (age 2); over 60 mm on 4 ticks (ages 2, 3, 9, 83)
+KEYS' PART, HIS RIGHT ELBOW (i) film, seed 7: keys_lost 72515, "take the keys" 72516 to 72588, 85 ticks read; under the felt inside the table's edge (600 mm) on 1 ticks (ages 7), the lowest 3.9 mm under at age 7
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 7: keys_lost 72515, "take the keys" 72516 to 72588, 85 ticks read; the joint's largest step in a tick 106.4 mm (age 2); over 60 mm on 4 ticks (ages 2, 3, 9, 83)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 7: keys_lost 72515, "take the keys" 72516 to 72588, 85 ticks read; under the felt inside the table's edge (600 mm) on 1 ticks (ages 7), the lowest 3.9 mm under at age 7
+     × film: night.first, seed 3: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part 24593ms
+     ✓ film: night.first, seed 3: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 1ms
+     × rough: night.first, seed 3: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part 22331ms
+     ✓ rough: night.first, seed 3: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 1ms
+     × film: night.first, seed 7: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part 15868ms
+     × film: night.first, seed 7: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 4ms
+     × rough: night.first, seed 7: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part 14865ms
+     × rough: night.first, seed 7: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: (h) the joint's largest step in a tick: expected 0.09810469886631284 to be less than or equal to 0.060001
+AssertionError: (h) the joint's largest step in a tick: expected 0.10639355708190076 to be less than or equal to 0.060001
+AssertionError: (i) ticks the joint is under the felt inside the table's edge: expected 1 to be +0 // Object.is equality
+      Tests  6 failed | 2 passed | 8 skipped (16)

@@ -1,0 +1,44 @@
+== BUILD table.fansteps
+     × rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way 202497ms
+     ✓ the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none  11008ms
+     ✓ a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none  54534ms
+     ✓ the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt  22563ms
+     ✓ the show's turn in closed form: from face down to face up about the card's long side in equal steps, the lower edge on the felt 3ms
+     ✓ the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: the table's steps over 60 mm: expected 2 to be less than or equal to 0
+      Tests  1 failed | 5 passed (6)
+== LAY 8c675a58 table.fansteps
+     × rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way 197914ms
+     ✓ the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none  11166ms
+     ✓ a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none  54038ms
+     ✓ the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt  22217ms
+     ✓ the show's turn in closed form: from face down to face up about the card's long side in equal steps, the lower edge on the felt 3ms
+     ✓ the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: the table's steps over 60 mm: expected 2 to be less than or equal to 0
+      Tests  1 failed | 5 passed (6)
+== BUILD table.loosesteps
+     × rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 201301ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: the table's steps over 60 mm: 2 card, Sal doing "deal the draw": expected 2 to be less than or equal to 0
+      Tests  1 failed (1)
+== LAY 8c675a58 table.loosesteps
+     × rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 203087ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: the table's steps over 60 mm: 2 card, Sal doing "deal the draw": expected 2 to be less than or equal to 0
+      Tests  1 failed (1)
+== BUILD table.keysend
+     × WON, night.first, seed 5, the world alone: (K2) the keys are on a way by the tick after keys_won and at rest no more than 42 ticks after that; (K1) at their home, owner You, the same row as on the tick before keys_staked, to the night's end; (K7) no step over 60 mm and the last not the largest 22346ms
+     ✓ WON with the keys in the player's hand, night.first, seed 5: (K9) taken up from the middle 100 ticks after the stake and held, on keys_won they are sent nowhere and are his  10766ms
+     ✓ LOST, night.first, seed 3, a giver for the dealer made from the puppet's own marks and right hand: (K4) the keys are off the middle no later than the grab mark's tick of his "take the keys" and at rest no later than its last tick; (K3) on the dealer's side of his line, at his money, in no hand, the dealer's, to the night's end; (B5466) as drawn they stand till the touch, ride the hold on 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: (K2) at rest no more than 42 ticks after that: expected 53613 to be less than or equal to 53609
+      Tests  1 failed | 2 passed (3)
+== LAY 8c675a58 table.keysend
+     × WON, night.first, seed 5, the world alone: (K2) the keys are on a way by the tick after keys_won and at rest no more than 42 ticks after that; (K1) at their home, owner You, the same row as on the tick before keys_staked, to the night's end; (K7) no step over 60 mm and the last not the largest 24046ms
+     ✓ WON with the keys in the player's hand, night.first, seed 5: (K9) taken up from the middle 100 ticks after the stake and held, on keys_won they are sent nowhere and are his  10762ms
+     ✓ LOST, night.first, seed 3, a giver for the dealer made from the puppet's own marks and right hand: (K4) the keys are off the middle no later than the grab mark's tick of his "take the keys" and at rest no later than its last tick; (K3) on the dealer's side of his line, at his money, in no hand, the dealer's, to the night's end; (B5466) as drawn they stand till the touch, ride the hold on 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: (K2) at rest no more than 42 ticks after that: expected 53613 to be less than or equal to 53609
+      Tests  1 failed | 2 passed (3)

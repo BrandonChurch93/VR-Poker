@@ -11,3 +11,10 @@ away after | status 0 disk 1765 7:46:33 AM
 keys-part c,f,g before | status 0 disk 1765 7:46:33 AM
 keys-part c,f,g exit 1 | status 0 disk 1765 7:49:11 AM
 table files before | status 0 disk 1765 7:49:11 AM
+table files after | status 0 disk 1763 8:30:57 AM
+RED on the build: 3 files | status 0 disk 1763 8:30:57 AM
+on the lay for the red files | status 0 disk 1763 8:30:58 AM
+back on the build | status 0 disk 1763 8:40:15 AM
+keys-part h,i before | status 0 disk 1763 8:40:16 AM
+keys-part h,i exit 1 | status 0 disk 1763 8:41:37 AM
+DONE ff16c96a | status 0 disk 1763 8:41:38 AM
