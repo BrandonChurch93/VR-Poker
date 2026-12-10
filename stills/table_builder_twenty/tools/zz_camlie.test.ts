@@ -23,8 +23,11 @@ it("camera lie", () => {
     cam.q = qUnit(q); cam.where = "air"; cam.asleep = false; cam.v = [0, 0, 0]; cam.w = [spin, 0, spin / 2];
     let rest = -1;
     for (let i = 0; i < 600 && rest < 0; i++) { step(1); if (cam.where === "table" && cam.asleep) rest = tick; }
+    const first = `first asleep on the table on tick ${rest} at (${(cam.p[0] * 1000).toFixed(1)}, ${(cam.p[2] * 1000).toFixed(1)}), middle ${((cam.p[1] - TABLE.feltY) * 1000).toFixed(2)} mm over the felt, on a way ${String(cam.data.path === true)}`;
+    step(300);
+    const under = world.things.list.filter((t) => t && t !== cam && t.where === "table" && Math.hypot(t.p[0] - cam.p[0], t.p[2] - cam.p[2]) < 0.06).map((t) => t.id);
     const up = qTurn(qUnit(cam.q), [0, 1, 0]);
     const off = (Math.acos(Math.max(-1, Math.min(1, up[1]))) * 180) / Math.PI;
-    console.log(`LIE let go ${name}, spin ${spin} rad/s: at rest on tick ${rest}, where ${cam.where}; its own up ${off.toFixed(2)} degrees off the world's up; its middle ${((cam.p[1] - TABLE.feltY) * 1000).toFixed(2)} mm over the felt (half its height ${(kindOf("camera").size[1] * 500).toFixed(2)}); at (${(cam.p[0] * 1000).toFixed(1)}, ${(cam.p[2] * 1000).toFixed(1)})`);
+    console.log(`LIE let go ${name}, spin ${spin} rad/s: ${first}; 300 ticks later: where ${cam.where}, asleep ${String(cam.asleep)}, things within 60 mm of its middle [${under.join(", ")}]; its own up ${off.toFixed(2)} degrees off the world's up; its middle ${((cam.p[1] - TABLE.feltY) * 1000).toFixed(2)} mm over the felt (half its height ${(kindOf("camera").size[1] * 500).toFixed(2)}); at (${(cam.p[0] * 1000).toFixed(1)}, ${(cam.p[2] * 1000).toFixed(1)})`);
   }
 }, 120000);
