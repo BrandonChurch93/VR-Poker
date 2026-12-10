@@ -36,3 +36,18 @@ What the reads say (a scaling from these numbers, not a measure):
 - The rows are not met on this build. No row asks an even layer to be met.
 
 The map is fitted on two frames. It stays on scratch, NOT MET by name. No second build without the lead's word.
+
+## Added 05:25 MT: the skin turned from the light (no row was written for it; the miss is in my rows)
+
+Same stills, same tiles' rule, the tiles whose light is 0.4 to 0.6 of the top (5 tiles at rest, 7 at the fan). The copies' side is the one read on file: H4, 10 tiles (H3 has 0 such tiles, H5 has 2: too few).
+
+| size | H4 (10 tiles) | stands, rest / fan | build, rest / fan |
+|---|---|---|---|
+| a 60th | 1.53 | 0.21 / 0.17 | 4.16 / 2.04 |
+| a 25th | 1.82 | 0.81 / 0.72 | 5.69 / 2.86 |
+| a 20th | 1.99 | 1.03 / 0.85 | 6.23 / 2.93 |
+
+Under 0.4 of the top (2 tiles at rest, 10 at the fan; no copy's read): a 60th 4.01 / 2.73.
+At the fan these tiles lie on the fingers' ends, the thumb's end and the palm's heel; 20 tiles outside the two bins read 0.79 to 3.93 at a 60th (they read 0.00 to 0.34 on what stands).
+The layout is not the cause: by stretch.py the clay's long way is 0.28 to 0.34 mm a texel in every stretch of the hand, 99 in 100 under 0.48 mm, none over 0.6 mm.
+What it says: the copies' grain stays near one size in coded values as the skin dims (about 1.1, 1.6, 1.5 from bright to dark); a grain in the normal layer grows as the skin turns from the light (1.29, 1.72, 4.16 at rest). A smaller lean does not mend that: it drops all three together.
