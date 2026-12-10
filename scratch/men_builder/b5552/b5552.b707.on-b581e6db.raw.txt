@@ -1,0 +1,71 @@
+TREE wt7 (sparse) HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501, beside Sal's group on the merge in the main checkout
+START 7:06:00 PM
+
+ RUN  v4.1.12 /home/user/workspace/wt7
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.2219 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=86 boundary=6 cut=16) cum(hold=86 boundary=6 cut=16)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.1742 maxHoldMm=0.000 maxHoldDeg=0.000 maxMouthMm=0.000 part(hold=0 boundary=0 cut=0) cum(hold=86 boundary=6 cut=16)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 45000..67500 (endTick=67500, over=false): maxHeadRad=0.1820 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=75 boundary=5 cut=16) cum(hold=161 boundary=11 cut=32)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 67500..90000 (endTick=90000, over=false): maxHeadRad=0.1797 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=31 boundary=4 cut=13) cum(hold=192 boundary=15 cut=45)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 90000..end (endTick=122312, over=true): maxHeadRad=0.1679 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=41 boundary=4 cut=5) cum(hold=233 boundary=19 cut=50)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.1800 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=30 boundary=3 cut=10) cum(hold=30 boundary=3 cut=10)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.1679 maxHoldMm=0.000 maxHoldDeg=0.000 maxMouthMm=0.000 part(hold=0 boundary=0 cut=0) cum(hold=30 boundary=3 cut=10)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 45000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 45000..end (endTick=71492, over=true): maxHeadRad=0.1800 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=80 boundary=6 cut=24) cum(hold=110 boundary=9 cut=34)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.1585 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=25 boundary=2 cut=12) cum(hold=25 boundary=2 cut=12)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.1800 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=36 boundary=6 cut=3) cum(hold=61 boundary=8 cut=15)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 45000..67500 (endTick=67500, over=false): maxHeadRad=0.1331 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=25 boundary=2 cut=12) cum(hold=86 boundary=10 cut=27)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 67500..90000 (endTick=90000, over=false): maxHeadRad=0.1831 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=78 boundary=6 cut=10) cum(hold=164 boundary=16 cut=37)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 90000..end (endTick=101816, over=true): maxHeadRad=0.0722 maxHoldMm=0.000 maxHoldDeg=0.000 maxMouthMm=0.000 part(hold=0 boundary=0 cut=0) cum(hold=164 boundary=16 cut=37)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > no start the most (16) lets go moves a built man: three nights, each man drawn with the game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough)
+MEASURED befores, the three nights, every man drawn twice on every puppet step (rough; 221715 draws of two, the lists differing on 266); the most 16: seed 1987 Sal: longest 4, with no most 4, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 1987 Vince: longest 9, with no most 9, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 1987 Donnie: longest 13, with no most 13, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 2 Sal: longest 3, with no most 3, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 2 Vince: longest 11, with no most 11, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 2 Donnie: longest 13, with no most 13, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 3 Sal: longest 3, with no most 3, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 3 Vince: longest 9, with no most 9, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 3 Donnie: longest 16, with no most 19 (that length first at tick 52460), the two lists differ on 266 puppet steps, the farthest apart 0.000 mm
+
+ ✓ |unit| tests/scene.sal.b707-sip-look.test.ts (16 tests) 515261ms
+     ✓ eases look out over grab-6..grab, holds nil on grab..back, eases in over back..back+6, and keeps eyes on target  476ms
+     ✓ seed 1987 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  12561ms
+     ✓ seed 1987 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8095ms
+     ✓ seed 1987 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8741ms
+     ✓ seed 1987 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8121ms
+     ✓ seed 1987 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  11372ms
+     ✓ seed 2 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  6925ms
+     ✓ seed 2 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  6692ms
+     ✓ seed 2 ticks 45000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8675ms
+     ✓ seed 3 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  6805ms
+     ✓ seed 3 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5913ms
+     ✓ seed 3 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8044ms
+     ✓ seed 3 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  7675ms
+     ✓ seed 3 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  3898ms
+     ✓ no start the most (16) lets go moves a built man: three nights, each man drawn with the game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough)  408899ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  02:06:02
+   Duration  519.98s (transform 3.35s, setup 0ms, import 4.26s, tests 515.26s, environment 0ms)
+
+EXIT 0
+END 7:14:43 PM
