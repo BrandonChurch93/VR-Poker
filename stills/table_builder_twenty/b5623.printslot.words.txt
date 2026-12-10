@@ -88,6 +88,17 @@ L. The print named late (the shop's case, the shop's own rows).
    H that number of his rows goes to the config's 60, on the merge that carries the slot's build, not before.
    Changes: N3's own row on his side.
 
+M. The print made on T is in its own picture (the shop's case, his mail of 9:49 PM MT, Dec 9; added after the
+   file's first commit cf915fbd).
+   STATED BY THE SHOP (his numbers, his scratch tool on rough, his local merge 6172cdd8 of 1a697d61 with his
+   halves; not read by me): with the print made on tick T off the slot's side at the camera's height, the sheet
+   stands in the lens's view when the lens draws on T: 54,220 px of the print's picture of 262,144 differ against
+   the print hidden; before the mend 1a697d61 it was 0 px (the print 125.5 mm from the camera's middle, outside
+   the view); the picture's mean Lum goes 109.04 to 130.32. With the print in the room on H (T + 60) the lens
+   has drawn before it is there. He writes a red row for it in his own page file on scratch.
+   Changes: N3 (60 ticks early) is what makes it; a print made on H is not in its own picture. N1 and N2 do not
+   change it.
+
 WHAT STANDS AGAINST WHAT, BY NUMBER (no bar moved; the lead rules)
   tests/table.made's print row asks: the print's middle within 5 mm of the camera's middle height; the print
   5 mm clear of the camera's front face; the print read 1 tick after its naming. Cases A to D ask: 38.27 mm
