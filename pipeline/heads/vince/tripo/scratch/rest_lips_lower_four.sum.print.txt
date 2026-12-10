@@ -1,0 +1,33 @@
+rest_lips_lower_four.sum.print.txt -- Vince's head, FILM: THE SUM of rest_lips_lower_four.bars.txt (line 6, the lower four, B5805).
+Written 4:25:37 AM MT, Dec 10, 2026, by /root/vince_head_second. Tools as committed and pushed BEFORE the run: the bars at 817006ff, the
+driver rest_lips_lower_four_sum.sh at 1ee1a1ab, calling rest_teeth_sum.sh (3e7f813b, blob e40d573f, unchanged). ONE run of the driver,
+4:24:49 to 4:25:11 AM: four runs of the row's copy one after another, nothing beside; no make, no draw; the film file not opened for
+writing; the game tree put back after each (read after the run: git status shows only the two untracked page tools that stood
+before; film blob ce2108cb, rough blob b8de1b3f). Every number MEASURED (run and read).
+Free at the print: memory 7184 MB; root 2551M; /dev/shm 3979M.
+
+Cells of a tooth, the gums or the tongue on FILM, in the row's four cells (his resting face from the front | his resting face from the
+proofs' eye | no weight at all from the front | no weight at all from the proofs' eye); the rough reads 0 0 0 0 in all four runs:
+  0.05 mm: 0 | 0 | 0 | 9
+  0.10 mm: 0 | 0 | 0 | 0
+  0.15 mm: 0 | 0 | 0 | 0
+  0.20 mm: 0 | 0 | 0 | 0
+  (5888, 5887, 5886 and 27816 up along the proofs' eye's up; the placed: 0 | 0 | 0 | 38.)
+Others standing at the placed place of a moved point (within 0.001 mm): 5888: [27816]; 27816: [5888]; 5887 none; 5886 none.
+5888 and 27816 are moved alike, so R10 (as the lead's B5805 (3) words it: these four points and no others) holds for every run.
+
+BY THE BARS' OWN WORDS
+  The least that reads 0 in all four cells is 0.10 mm; one step more as spare is 0.15 mm, inside 0.20 mm, and reads 0.
+  THE MAKE, by the bars: 5888, 5887, 5886 and 27816 each moved 0.15 mm up along the proofs' eye's up, that is by
+  (-0.00165, +0.14985, +0.00510) mm; 5798, 5810, 5943 not moved. Four POSITION rows, 48 B of the file, no byte added.
+Nothing made yet, nothing placed, nothing named. Line 6 stands NOT MET until a make reads its bars.
+THE DRIVER'S OWN PRINT, as run:
+F 0.05: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 9;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 1 ?? pipeline/mo]
+F 0.10: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 0;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 0 ?? pipeline/mo]
+F 0.15: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 0;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 0 ?? pipeline/mo]
+F 0.20: film: his resting face, front: light 0; his resting face, proofs: light 0; no weight at all, front: light 0; no weight at all, proofs: light 0;  rough: light 0; light 0; light 0; light 0;  [ce2108cbbc380eef25c1ad16bf692e433231bf95 b8de1b3f95d5de4ba7b3567688b892013957f8fc vitest exit 0 ?? pipeline/mo]
+the film's head draw: 28273 points; POSITION: 4-byte floats, a row every 12 B, the first at byte 80928 of the file; the accessor's smallest [-0.1369914561510086, -0.195180281996727, -0.24311472475528717], greatest [0.13694725930690765, 0.18546615540981293, 0.09474112093448639]
+  point 5888 at rest (-7.914, -108.250, 59.819) mm: others at its place: [27816]
+  point 5887 at rest (-7.951, -108.253, 60.432) mm: others at its place: none
+  point 5886 at rest (-7.961, -108.345, 60.711) mm: others at its place: none
+  point 27816 at rest (-7.914, -108.250, 59.819) mm: others at its place: [5888]
