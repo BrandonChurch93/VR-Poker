@@ -1,0 +1,68 @@
+rough fold point (the added point of the rough fold; the lead's B5681 (2)): the ONE make and its reads by the files, A1 to A7. MEASURED Dec 9, 2026 MT by /root/vince_head_second; header written 10:47:42 PM MT. Nothing placed, nothing named, no sheet; the made rough lies in /tmp only. Film is not touched: 9,989,532 B, spare 10,468 B, as placed. Not yet run when this was written: the head's test and tsc (A8), the ONE draw (A9). The whole gate and the joiner's three are NOT run in this make (they wait for the lead's word to place).
+Bars: rough_fold_point.bars.txt at e4f8138d. Tool: rough_fold_point.py at aff00253. picture_place.py (A7) at 30d3c127 on scratch/vince_head_second-tools. The placed rough blob b8de1b3f95d5de4ba7b3567688b892013957f8fc; way (a)'s rough blob 990d34b54e9d126dccf61398621379dd069e7c22; THE MADE ROUGH blob 6410a0f179d121341d0d91da88d71e960d0220d5; the out folder's film blob ce2108cbbc380eef25c1ad16bf692e433231bf95.
+
+THE SUMS BEFORE THE MAKE (10:46:18 PM read after): python3 -B pipeline/heads/vince/tripo/scratch/rough_fold_point.py public/assets/men pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json <way (a)'s rough>, exit 0, no file written; the make's run printed the same lines before its own (diff read: the same):
+placed rough public/assets/men/vince-head.rough.glb: 3539896 bytes, sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f
+THE FILE TAKEN APART AND LAID AGAIN UNCHANGED: 157 parts, the words at its head 39064 B; it comes back byte for byte: YES
+THE POINT, number 7439: 1776's share along the side 1689 - 1767 at rest 0.533685 (the bars' 0.5337)
+   TEXCOORD_0: 1689's (0.70959806, 0.09188247), 1767's (0.72178763, 0.08891701), mixed (0.71610346, 0.09029985); as 4-byte floats (0.71610343, 0.09029984), bytes 8e52373f20efb83d; 1776's own (0.71741498, 0.09176946); the bars' forecast (0.71610, 0.09030): off by (+0.000003, -0.000000)
+   NORMAL: way (a)'s 12 bytes at row 1776, 54e080bdb90ddd3d79fe7d3f = (-0.06292787, 0.10793633, 0.99216419); the mix summed here gives the same bytes: YES; 1776's placed row (0.0625, 0.7812, 0.6211) stays
+   TANGENT: 1689's stored (-0.9874, 0.1563, -0.0249, 1), 1767's (-0.9645, 0.2314, -0.1272, 1); mixed (-0.975183, 0.196374, -0.079477); the normal's share taken out, length 1: (-0.976980, 0.196382, -0.083329); as 4-byte floats (-0.97698027, 0.19638188, -0.08332898, 1), bytes 611b7abf5518493e62a8aabd0000803f; from 1776's stored tangent 7.23 degrees, from way (a)'s written one 3.13
+   by the sum: the tangent's length 1.00000000 (bar: 1 within 0.000001); its dot with the normal as 4-byte floats 0.00000000 (bar: under 0.001 in size); fourth number +1
+row A by the sum, the placed rough: the band 26 points, 32 sides; over 90 degrees 0 at rest, 1 at the laugh; over 60: 0, 1; over 20: 11, 12; the greatest at the laugh 167.0 (unrounded 166.9871) between triangles 4022 and 4023
+row B by the sum, the placed rough: 26 points; stored normals over 20 degrees off the laugh's own surface at 2; greatest 55.6 (unrounded 55.6371); median 9.8; the four greatest: 1698 55.6; 1776 50.4; 1756 16.5; 1853 15.8; 1776 reads 50.4 (unrounded 50.3630); 7438 reads not in the band; the place of 7438 is taken as point 7438's
+row A by the sum, way (a)'s rough: the band 26 points, 32 sides; over 90 degrees 0 at rest, 0 at the laugh; over 60: 0, 0; over 20: 11, 11; the greatest at the laugh 44.9 (unrounded 44.9035) between triangles 1609 and 4110
+row B by the sum, way (a)'s rough: 26 points; stored normals over 20 degrees off the laugh's own surface at 1; greatest 55.6 (unrounded 55.6371); median 9.8; the four greatest: 1698 55.6; 1756 16.5; 1853 15.8; 1784 14.2; 1776 reads 10.0 (unrounded 10.0419); 7438 reads not in the band; the place of 7438 is taken as point 7438's
+
+THE MAKE (10:46:56 PM to 10:46:57 PM): the same command with <out folder> as the fourth word, exit 0; git status --short of the clone after it: nothing printed.
+THE MAKE: /tmp/vh/foldpoint/pair/vince-head.rough.glb written: 3540620 bytes, sha256 5be9062ec966ebfd021b21348a56a02294da54bd86fa52c98f0c654dc49d7e67; shapes that hold a row for 1776 and now one for 7439: 47; shapes that hold none for either: 20 of the kind that holds rows only for points moved and 1 that hold no row at all (viseme_sil)
+A1: the made rough 3540620 B (bar: 3,540,620 B, no byte more or less; the placed 3539896 B and 724); the head's draw 7440 points (bar 7,440), 12646 triangles (bar 12,646), 68 shapes (bar 68); the words at its head 39064 B (placed 39064 B)
+A1: film 9989532 bytes, sha256 placed e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9, in the out folder e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9: the same
+A2: attributes whose rows 0 to 7438 are not the placed's bytes: 0 [] (of 7: POSITION 12 B, NORMAL 12 B, TEXCOORD_0 8 B, COLOR_0 4 B, _PART 4 B, TANGENT 16 B, TEXCOORD_1 8 B)
+A2: shapes whose moves of points 0 to 7438 are not the placed's bytes: 0 [] (of 68). A3: shapes in which 7439's move is not 1776's bytes: 0 []; shapes that hold a row for 1776: 47, none: 21
+A2: triangles that differ from the placed's: [4022, 4023]; 4022 [7439, 1767, 1870], 4023 [7439, 1870, 1689]; triangles that name 1776 now: 1565 [1770, 1776, 1777], 1570 [1689, 1777, 1776], 4025 [1770, 1767, 1776]
+A2: parts the head's draw does not name: 15 of 157; of them not the placed's bytes: 0. Parts the head's draw names: 142; of them changed in length: 101 (the 7 attributes and 2 for each shape that moves 1776), changed in bytes and not in length: 1 (the triangles' list)
+A2: the words at the head differ from the placed's at 369 places, by the kind of word: buffers.byteLength 1, byteLength 101, byteOffset 145, count 122; places of any other kind: 0
+A3: row 7439 read back: the bytes of row 1776 in POSITION, COLOR_0, _PART, TEXCOORD_1 (bar: POSITION, COLOR_0, _PART, TEXCOORD_1); TEXCOORD_0 (0.71610343, 0.09029984), off the bars' (0.71610, 0.09030) by (+0.0000035, -0.0000002) (bar: within 0.00001 each); NORMAL bytes 54e080bdb90ddd3d79fe7d3f, way (a)'s: the same; TANGENT (-0.97698027, 0.19638188, -0.08332898, +1.0): length 1.00000000 (bar: 1 within 0.000001), dot with the NORMAL 0.00000000 (bar: under 0.001 in size), off the rule summed again in 8-byte floats 0.00000 degrees (bar: within 0.01)
+A3: rows 1776 of NORMAL and TANGENT read back: NORMAL the placed's bytes, TANGENT the placed's bytes
+   over all 7440 rows of the made head's draw: the greatest dot of a tangent with its normal in size 0.00000007, the greatest length off 1 0.00000005, fourth numbers not +1: 0
+row A by the sum, THE MAKE (A5, A6): the band 27 points, 32 sides; over 90 degrees 0 at rest, 0 at the laugh; over 60: 0, 0; over 20: 11, 11; the greatest at the laugh 44.9 (unrounded 44.9035) between triangles 1609 and 4110
+row B by the sum, THE MAKE (A5, A6): 27 points; stored normals over 20 degrees off the laugh's own surface at 2; greatest 55.6 (unrounded 55.6371); median 9.9; the four greatest: 1698 55.6; 1776 37.1; 1756 16.5; 1853 15.8; 1776 reads 37.1 (unrounded 37.1197); 7439 reads 10.0 (unrounded 10.0419); the place of 7439 is taken as point 1776's
+   the bars: A5 0 over 90 at the laugh and the greatest 44.9 at one decimal; A6 over 20 at 2 points, no more; 1776 no higher than 37.1; the greatest no greater than 55.6; 7439 reads 10.0 within 0.1
+
+A7 (picture_place.py <placed rough> <rough_fold_swap.px.print.txt, the first make's four points' px> <THE MADE ROUGH>, exit 0). The tool's lines name the made triangles' corner by the placed number 1776; on the made file that corner is point 7439, as its first line says. Its rows from the second on are the forecast's rows (the run with the word line, print 862640b5's source) row for row (diff read: the same).
+THE MADE FILE /tmp/vh/foldpoint/pair/vince-head.rough.glb (3540620 B): its triangles 4022 [7439, 1767, 1870] and 4023 [7439, 1870, 1689]; their corner 7439 reads the pictures at (0.71610343, 0.09029984) where 1776 reads them at (0.71741498, 0.09176946); the other three corners' picture places are the placed's
+his_colour 1024 x 1024; his_normal 1024 x 1024
+close_rest   1776 stands 1.38 px from the place 0.5337 along the side 1689 - 1767 on this still (+0.15, -1.37)
+   made [1776, 1767, 1870]: 62 px (in a placed triangle, the fold's own set apart; 56 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.2 texels, greatest 1.0
+      the colour picture's Lum at the made's place less at the placed's: mean +0.93, least +0.0, greatest +4.4 (the picture's mean Lum there: made 142.2, placed 141.3); px where it is under -3.0: 0, over +3.0: 3
+      the normal picture's vector at the made's place against at the placed's: mean 1.87 degrees apart, greatest 18.66; its lean off the surface's own normal: made mean 17.62 degrees, placed mean 16.14
+   made [1776, 1870, 1689]: 62 px (in a placed triangle, the fold's own set apart; 56 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.2 texels, greatest 1.3
+      the colour picture's Lum at the made's place less at the placed's: mean +0.96, least -0.0, greatest +6.7 (the picture's mean Lum there: made 144.6, placed 143.7); px where it is under -3.0: 0, over +3.0: 5
+      the normal picture's vector at the made's place against at the placed's: mean 1.59 degrees apart, greatest 19.88; its lean off the surface's own normal: made mean 15.01 degrees, placed mean 14.06
+close_laugh   1776 stands 2.12 px from the place 0.5337 along the side 1689 - 1767 on this still (-0.64, +2.02)
+   made [1776, 1767, 1870]: 139 px (in a placed triangle, the fold's own set apart; 139 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.1 texels, greatest 0.3
+      the colour picture's Lum at the made's place less at the placed's: mean -0.55, least -1.5, greatest +0.0 (the picture's mean Lum there: made 142.3, placed 142.8); px where it is under -3.0: 0, over +3.0: 0
+      the normal picture's vector at the made's place against at the placed's: mean 0.86 degrees apart, greatest 2.87; its lean off the surface's own normal: made mean 17.22 degrees, placed mean 17.96
+   made [1776, 1870, 1689]: 220 px (in a placed triangle, the fold's own set apart; 220 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.1 texels, greatest 0.3
+      the colour picture's Lum at the made's place less at the placed's: mean -0.44, least -1.6, greatest +0.0 (the picture's mean Lum there: made 144.3, placed 144.7); px where it is under -3.0: 0, over +3.0: 0
+      the normal picture's vector at the made's place against at the placed's: mean 0.64 degrees apart, greatest 4.26; its lean off the surface's own normal: made mean 15.06 degrees, placed mean 15.54
+close_speak_t14   1776 stands 3.14 px from the place 0.5337 along the side 1689 - 1767 on this still (-0.19, +3.13)
+   made [1776, 1767, 1870]: 43 px (in a placed triangle, the fold's own set apart; 43 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.2 texels, greatest 0.7
+      the colour picture's Lum at the made's place less at the placed's: mean -1.21, least -3.5, greatest +0.0 (the picture's mean Lum there: made 142.7, placed 143.9); px where it is under -3.0: 3, over +3.0: 0
+      the normal picture's vector at the made's place against at the placed's: mean 1.77 degrees apart, greatest 6.78; its lean off the surface's own normal: made mean 17.15 degrees, placed mean 18.63
+   made [1776, 1870, 1689]: 94 px (in a placed triangle, the fold's own set apart; 94 of them in the placed 4023); the two places stand apart in the colour picture by a mean of 0.3 texels, greatest 0.7
+      the colour picture's Lum at the made's place less at the placed's: mean -1.12, least -3.7, greatest +0.0 (the picture's mean Lum there: made 144.3, placed 145.5); px where it is under -3.0: 8, over +3.0: 0
+      the normal picture's vector at the made's place against at the placed's: mean 1.27 degrees apart, greatest 6.89; its lean off the surface's own normal: made mean 15.10 degrees, placed mean 15.95
+
+A7 summed over the two made triangles from the rows above: px under -3.0 Lum: rest 0 + 0 = 0 (bar 0 within 2), laugh 0 + 0 = 0 (bar 0 within 2), spoken 3 + 8 = 11 (bar 11 within 2); px over +3.0: rest 3 + 5 = 8 (bar 8 within 2), laugh 0, spoken 0 (bars 0 within 2); means rest +0.93 / +0.96, laugh -0.55 / -0.44, spoken -1.21 / -1.12 (bars: within 0.10 of the same six).
+
+THE BARS BY NAME (each written in e4f8138d before the tool existed):
+A1 MET: 3,540,620 B; 7,440 points, 12,646 triangles, 68 shapes; film the placed's bytes.
+A2 MET: rows 0 to 7438 of the 7 attributes and of the 68 shapes the placed's bytes; triangles differ at 4022 and 4023 alone; the 15 parts the head's draw does not name the placed's bytes; the words at the head differ in counts, places and lengths alone (369 places, 0 of any other kind).
+A3 MET: row 7439 as the bars say (numbers above); rows 1776 of NORMAL and TANGENT the placed's bytes.
+A4: NOT READ in this print; it is a row of the head's test (A8).
+A5 by the sum MET: 0 over 90 at the laugh, greatest 44.9 at one decimal (unrounded 44.9035); the band 27 points (forecast 27). The test's own row is read in A8.
+A6 by the sum MET: over 20 at 2 points (1698 55.6; 1776 37.1); 1776 reads 37.1 at one decimal (unrounded 37.1197); the greatest 55.6 (unrounded 55.6371); 7439 reads 10.0 (unrounded 10.0419). The test's own printed line is read in A8.
+A7 MET: 0 / 0 / 11 under, 8 / 0 / 0 over, the six means as forecast.
+A8, A9: not run yet. A10, A11: nothing claimed for a look; nothing placed; no byte added to film.
