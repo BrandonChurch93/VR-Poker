@@ -1,0 +1,11 @@
+reach_d.py: VT102f 20dd89b6b85da7e3; root 799 MB, shared memory 2639 MB
+reach_d.py: the check: triangle 43156 at the laugh, 861 points: 157 outside, the farthest 1.31 mm (band42.out: 157, 1.31): MET
+reach_d.py: the check: 43059, 43060, 43061 at the widest speech, points outside of 45: [2, 2, 2] (reach47.out: 2, 2, 2): MET
+   43059 at the widest speech, 861 points: outside 29, the farthest 0.75 mm; the outside points' share of the far rows 24213..24215: least 0.80, middle 0.85, greatest 0.88 (the rest is the rim rows' share)
+   43060 at the widest speech, 861 points: outside 30, the farthest 0.76 mm; the outside points' share of the far rows 24213..24215: least 0.80, middle 0.82, greatest 0.88 (the rest is the rim rows' share)
+   43061 at the widest speech, 861 points: outside 24, the farthest 0.81 mm; the outside points' share of the far rows 24213..24215: least 0.80, middle 0.88, greatest 0.90 (the rest is the rim rows' share)
+   d 1.00 mm: points outside on the three triangles (861 each): 25
+reach_d.py: the least d (steps of 0.25 mm, to 12 mm) at which 43059, 43060, 43061 hold 0 of 861 points outside at the widest speech: 1.75 mm
+   the widest speech, the three far rows 1.75 mm deeper: they lie -6.48, -3.02, -3.23 -> -8.18, -4.77, -4.98 mm by the measure; the 33 triangles that hold one of the five rows or are neighbours (15 hold, by part {np.str_('lining'): np.int64(33)}): points outside of 45 each 6 on 3 -> 0 on 0; triangles that read more: 0 []; the far rows' distance to the tongue 81.0, 89.7, 89.1 -> 81.0, 89.6, 88.0 mm
+   the laugh's peak, the three far rows 1.75 mm deeper: they lie -3.13, -1.75, -5.27 -> -4.52, -3.23, -7.02 mm by the measure; the 33 triangles that hold one of the five rows or are neighbours (15 hold, by part {np.str_('lining'): np.int64(33)}): points outside of 45 each 6 on 2 -> 8 on 3; triangles that read more: 2 [(43058, 'lining', 5, 6), (43059, 'lining', 0, 1)]; the far rows' distance to the tongue 59.5, 63.1, 60.2 -> 57.8, 61.6, 58.8 mm
+reach_d.py: a sum alone: rows posed and measured, no cell drawn, nothing built, placed or changed
