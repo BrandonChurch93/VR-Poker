@@ -1,0 +1,58 @@
+# A SUM, not a drawing (B5716 (4)): the trial's steps with the walk reading at most N steps before the look's change (the turn before kept as on the trial).
+import gzip, math, sys
+DEG=180/math.pi
+def nf(a,to,most): return a+(most if to>a else -most) if abs(to-a)>most else to
+def clamp(own,bef,band): return bef+max(-band,min(band,own-bef)) if abs(own-bef)>band else own
+def paceof(band): return (0.25 if band*DEG<=2.0+1e-6 else 1.5)/DEG
+ELEVEN={('Donnie',1987):[31000,43168,77732,86496],('Vince',2):[29304],('Donnie',2):[5564,34296,40064,49156,53076,68320],('Vince',1987):[]}
+FILES={}
+for seed in (1987,2):
+    for who in ('Vince','Donnie'):
+        FILES[(who,seed)]=[l.rstrip('\n').split('|') for l in gzip.open(f'/tmp/scratch/p21/trial/rough.{seed}.{who}.steps.gz','rt') if l.strip()]
+def run(N, rowsout=None):
+    T=dict(changed=0,starts=0,startsOver=0,over=0,sip=0,first=0,other=0,most=0.0,elevenOver=0,eleven=0,reads={'Vince':0,'Donnie':0},readsT={'Vince':0,'Donnie':0},bad=0,mostoff=0.0)
+    for (who,seed),R in FILES.items():
+        prevB=None; prevLook=None
+        for i,b in enumerate(R):
+            tick=int(b[0]); since=int(b[2]); look=int(b[3]); yaw=float(b[5]); yawB=yaw
+            if b[7]:
+                own,bef,band,to=[float(x) for x in b[7].split()]
+                turns=[float(x) for x in b[9].split()] if len(b)>9 and b[9] else []
+                if b[8]:
+                    frm,pace=[float(x) for x in b[8].split()]; L=len(turns); bands=[]; ok=True
+                    for k in range(L,0,-1):
+                        a=R[i-k] if i-k>=0 else None
+                        if a is None or int(a[0])!=tick-4*k or not a[7]: ok=False; break
+                        bands.append(float(a[7].split()[2]))
+                    if ok:
+                        m=sum(1 for k in range(1,L+1) if tick-4*k>=look)      # steps read on or after the look's change
+                        keep=min(L,m+N)                                         # and at most N before it
+                        if seed==2 and tick<24000: T['readsT'][who]+=L-m; T['reads'][who]+=keep-m
+                        if keep==L: toB=to
+                        elif keep==0: toB=clamp(own,bef,band)
+                        else:
+                            tb=turns[L-keep:]; bb=bands[L-keep:]; at=tb[0]
+                            for t,bd in zip(tb,bb): at=nf(at,t,paceof(bd))
+                            toB=nf(at,clamp(own,bef,band),pace)
+                        if abs(toB-to)>5e-10: T['changed']+=1; T['mostoff']=max(T['mostoff'],abs(toB-to)*DEG)
+                        yawB=yaw+(toB-to)
+                wide=0.25 if band*DEG<=2.0+1e-6 else 1.5
+                if prevB is not None:
+                    dB=abs(yawB-prevB)*DEG; start = look==tick and prevLook!=look
+                    if start: T['starts']+=1
+                    if start and tick in ELEVEN[(who,seed)]:
+                        T['eleven']+=1
+                        if dB>1.5+1e-6: T['elevenOver']+=1
+                    if dB>wide+1e-3:
+                        T['over']+=1; T['most']=max(T['most'],dB)
+                        if start: T['startsOver']+=1
+                        elif b[1].startswith('sip.'): T['sip']+=1
+                        elif tick==since: T['first']+=1
+                        else: T['other']+=1
+                        if rowsout is not None: rowsout.append('%s seed %d tick %d %s: by the sum %.4f over %.2f%s' % (who,seed,tick,b[1],dB,wide,' (a look\'s start)' if start else ''))
+            prevB=yawB; prevLook=look
+    return T
+print('N = the most steps the walk reads before the look\'s change (34 is the trial; 0 is the full walk\'s walk with the turn before kept)')
+for N in (34,24,16,12,8,6,4,3,2,1,0):
+    T=run(N)
+    print('N %2d | steps drawn elsewhere than the trial %4d (the furthest %.4f deg) | look\'s starts over the widening %2d of %d | the 11 named: %d there, %d over 1.50 | every paced step over its widening %3d (look\'s start %d, in a sip %d, first step %d, other %d), the most %.4f | reads before the look\'s change, seed 2 to tick 24,000: Vince %5d, Donnie %5d' % (N,T['changed'],T['mostoff'],T['startsOver'],T['starts'],T['eleven'],T['elevenOver'],T['over'],T['startsOver'],T['sip'],T['first'],T['other'],T['most'],T['reads']['Vince'],T['reads']['Donnie']))

@@ -1,0 +1,28 @@
+THE FIRST 12 STEPS OF A STANDING KIND: BARS PROPOSED, AS WORDS ALONE (the lead's B5716 (5)). Men's glass and holds builder, 12:44 AM MT, Dec 10, 2026.
+Headset: UNKNOWN by name. No mend named, none begun. The lines the kind lies in are in the two man.ts (the men's builder's), not mine.
+
+THE KIND, COUNTED (probes/firstkind.py.txt, from the steps files of seeds 2 and 1987, both men; no run; a count, not a proof):
+                                                                        the trial 9e098956   the full walk 68c9eb25
+  an action's first steps under the pace                                1,768                1,768     (931 on a look's start, each)
+  the turn before IS the turn drawn on the step before (within 1e-6 deg) 1,728                1,641
+  it is not                                                             40                   127
+    by more than 0.25 degrees                                           9                    34
+    the most                                                            1.2500 deg           2.0971 deg
+  the step moved over its widening                                      12                   37        (on a look's start 0 and 26)
+ On an action's first step there is no walk back: the pace stands on the turn before alone. On the 12 the turn before is not the turn drawn on
+ the step before (0.1012 to 1.2500 degrees off; lookskept.trial.first12.txt, the 12 ticks named there). So the kind is older than the trial
+ (37 on the full walk) and the trial took out the 26 of it that sat on a look's start.
+
+BARS PROPOSED (the lead rules; rows first, seen red, pushed, then a word before any mend):
+ F1 On every action's first step under the pace, the turn before is the turn that was drawn on the step before: the count that differ by more
+    than 1e-6 degrees is 0 of 1,768 on the two nights (today 40 on the trial, 127 on the full walk). This is the bar the kind is named by;
+    it serves the ruling that a turn begins from what was drawn (B4690 (1), as my notes hold it; its words not before me).
+ F2 No paced first step moves over its widening: 0 on the two nights, and a row each for the 12 ticks, each seen red on the trial first
+    (Vince seed 1987: 40328, 56644, 61664, 86536, 94772; Donnie seed 1987: 90564; Vince seed 2: 8188, 46964, 54736; Donnie seed 2: 8668,
+    11320, 21504). A row that cannot be seen red is not kept and I say so.
+ F3 Nothing else rises: look's starts over the widening 0 of 1,941; the 69 steps inside a sip not one more; C1 to C5 and P1 to P3 as read on
+    the trial; the lines of the two nights that differ from the trial's are printed and each one lies on or after a first step of F1's 40.
+ F4 The cost: ms a drawing in one run beside the trial, the load printed, not over the trial's; a bar by number only when a form is in words.
+ F5 Outside these bars and said so: the first step after a WAY (L17, NOT MET: joinedPaceOf, walkOutPaceOf and the way's start still read the
+    slice as it is) stays UNKNOWN; seeds 1 and 3 and the film tier UNKNOWN.
+ Open, with my default: whether F1 holds for the 931 first steps that are also a look's start as for the rest. Default: yes, one bar for all.

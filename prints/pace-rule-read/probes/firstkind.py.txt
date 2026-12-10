@@ -1,0 +1,21 @@
+# A COUNT from the steps files (no run): an action's first step under the pace, the trial and the full walk.
+import gzip, math
+DEG=180/math.pi
+for name in ('trial','fw'):
+    n=st=same=dif=dif25=over=overst=0; most=0.0
+    for seed in (1987,2):
+        for who in ('Vince','Donnie'):
+            R=[l.rstrip('\n').split('|') for l in gzip.open(f'/tmp/scratch/p21/{name}/rough.{seed}.{who}.steps.gz','rt') if l.strip()]
+            for i,b in enumerate(R):
+                if i==0 or not b[7] or int(b[0])!=int(b[2]) or int(R[i-1][0])!=int(b[0])-4: continue
+                own,bef,band,to=[float(x) for x in b[7].split()]; n+=1
+                s=int(b[3])==int(b[0]); st+=s
+                d=abs(bef-float(R[i-1][5]))*DEG
+                if d<=1e-6: same+=1
+                else:
+                    dif+=1; most=max(most,d)
+                    if d>0.25: dif25+=1
+                wide=0.25 if band*DEG<=2.0+1e-6 else 1.5
+                if abs(float(b[5])-float(R[i-1][5]))*DEG>wide+1e-3:
+                    over+=1; overst+=s
+    print('%s: paced first steps %d (on a look\'s start %d) | the turn before is the turn drawn on the step before within 1e-6 deg on %d, not on %d (by more than 0.25 deg on %d, the most %.4f) | moved over the widening %d (on a look\'s start %d)' % (name,n,st,same,dif,dif25,most,over,overst))

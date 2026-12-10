@@ -1,0 +1,59 @@
+ONE CHEAPER FORM OF THE TRIAL, AS WORDS ALONE (the lead's B5716 (4)). Men's glass and holds builder, 12:44 AM MT, Dec 10, 2026. Headset: UNKNOWN by name.
+No build, no run. Every number below marked SUM is a sum made from the trial's own steps files (seeds 2 and 1987, both men, 96,902 lines; the
+trial is 9e098956bdee5bcdac8c26c4fdcfb128607a9099, a trial, not offered, not named), by probes/formn.py.txt: a sum, not a drawing and not a proof.
+The sum makes the trial's own turn again from each line first: 42,637 of 42,637 the same (SUM), so its arithmetic is the trial's.
+
+THE FORM: THE SHORT WALK. The trial stays as it is but for one thing: the walk back reads every step on or after the look's change as today, and
+AT MOST 8 STEPS BEFORE the look's change (the trial reads as far as the walk goes, 32 steps at the longest on these nights, SUM). The kept looks,
+the kept turn before, the puppet's keeping and sip.ts stay as on the trial. The lines it lies in are the walk's in the two man.ts (Vince 629 to
+645, Donnie 579 to 594 on the trial): the men's builder's, not mine. Nothing is kept between two drawings.
+
+WHY THIS ONE AND NOT ALL OF THEM OUT. The form that takes out EVERY read before the look's change (the walk stopped at the look's change, the
+turn before kept) is the cheapest and by the sum it does not hold the bar the trial was made for (SUM, row N 0 below): 26 of 1,941 look's starts
+over the widening (the trial 0), all 11 named starts of C3 over 1.50 degrees, the most 2.9541 degrees. It is not proposed.
+SUM, N = the most steps read before the look's change:
+  N    steps drawn elsewhere   furthest      look's starts over    the 11 named    every paced step over      reads before the look's change,
+       than the trial          (degrees)     the widening / 1,941  over 1.50       its widening               seed 2 to tick 24,000: Vince, Donnie
+  32+  0                       0             0                     0               81 (69 sip, 12 first)      5,301   10,508   (the trial)
+  10   77                      5.7e-08       0                     0               81                         3,474    6,806
+   8   91                      5.7e-08       0                     0               81                         2,916    5,799   (PROPOSED)
+   6   105                     5.7e-08       0                     0               81                         2,282    4,652
+   5   121                     0.0676        1                     1               82                         1,950    4,003
+   4   129                     0.4579        3                     2               84                         1,581    3,303
+   2   161                     0.7500        11                    4               92                           801    1,739
+   0   198                     1.4541        26                    11              106 (26, 69, 11 first)         0        0
+ 5.7e-08 degrees is one unit of the ninth decimal the steps files print (1e-09 rad): the sum's own rounding, not a turn. So by the sum 6 and
+ over draw as the trial on these two nights; 5 does not. 8 is two steps past that edge. Seeds 1 and 3, the film tier, any other night: UNKNOWN.
+ The sum's 5,301 and 10,508 are half of the walk's calls under a kept look MEASURED in lookskept.trial.costsplit.txt (10,602 and 21,016: two
+ calls a step read), to the unit.
+
+FORECAST, ms a drawing (a fit across two runs, rough; one timing each behind it; nothing here was timed for this form):
+                                    Vince     Donnie    over the full walk
+  the full walk (MEASURED before)   0.844     1.104
+  the trial (MEASURED before)       1.005     1.389     +19 %   +26 %
+  THE SHORT WALK, 8 (FORECAST)      0.941     1.276     +11.5 % +15.5 %
+  (at 6, FORECAST)                  0.924     1.248     +9.5 %  +13.0 %
+  (all out, N 0, FORECAST; fails)   0.863     1.136     +2.3 %  +2.9 %
+ How made: the walk's reads under a kept look cost 932 ms of 6,609 (Vince) and 1,642 of 9,009 (Donnie) in the split run (MEASURED there, the
+ copies inside them); the form leaves 2,916 of 5,301 and 5,799 of 10,508 of them (SUM), so 419 and 736 ms come off, 6.3 % and 8.2 % of a night's
+ drawing time, laid on the trial's 1.005 and 1.389. So the form takes out 45 % of the added reads, not all, and a little under half of the rise.
+ What takes out the rest and still draws as the trial, I do not have without keeping something between two drawings (a store of the walk's
+ reads), which the words in sip.ts and the men's builder's L11 forbid; it is not proposed and not built.
+
+THE BARS IT WOULD BE READ BY (proposed; the lead rules):
+ S1 The two nights' steps against the trial's own (seeds 2 and 1987, both men, 96,902 lines): lines that differ 0. Any that differ are printed
+    with the furthest; the bar is not read wider.
+ S2 The same on seeds 1 and 3 against the trial's steps of those nights (to be drawn once on the trial first): lines that differ 0. This is the
+    bar for the number 8 itself, which stands on two nights alone.
+ S3 The rows as on the trial: look's starts over the widening 0 of 1,941; the 11 of C3 none over 1.50; P1 to P3 as on the trial; every paced
+    step over its widening 81 and not one more (69 inside a sip, 12 first steps); tests/men.lookskept and the 24 of 24 of tests/men.pacestep
+    as read on a tree that holds the full walk, never as the line's rows.
+ S4 A6 again: the field looksLong taken off every tick, 0 of 96,902 lines differ from a9355b3107abac13adad5fc16895dbd60992ad91.
+ S5 The reads counted, seed 2 to tick 24,000, by the split probe: the walk's calls under a kept look at or under 5,832 (Vince) and 11,598
+    (Donnie), against 10,602 and 21,016 on the trial.
+ S6 The cost, ms a drawing, in ONE run that times the full walk, the trial and the form beside each other, the load printed: the form over the
+    full walk at or under 1.13 (Vince) and 1.17 (Donnie). The forecast is 1.115 and 1.155; the fit is rough, so this bar may well read NOT MET
+    and then it is said so by number.
+ S7 tsc 0; no pin and no timeout moved; the approved check; the whole-night files and the men's group only on the lead's word.
+STILL DIFFERS, worst first: +11.5 % and +15.5 % forecast is still a rise; the 8 stands on two nights; the 12 first steps (first12.bars.words.txt)
+are untouched by this form; L5 and L17 stay NOT MET.
