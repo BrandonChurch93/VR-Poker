@@ -464,6 +464,44 @@ describe("one shadow-only shape for the resting bought things (B719, 2; B803)", 
       drawer.dispose();
       own.drawer.dispose();
     });
+
+    // Every one of the 21 things is read (expect.soft) and each failure names the thing's id and its kind. A thing
+    // the lamp's box leaves out casts no triangle by its own shapes; it is named with how far its place stands from
+    // the lamp's line, in m, and the row can tell nothing of it. Under the row's own lamp, whose box holds every
+    // thing, the whole pass is read as well: it draws as many triangles, a two-sided one counted twice, as the pass
+    // of the room where every thing casts by its own shapes, so nothing is drawn beside the things' triangles.
+    it(`every bought thing at rest is drawn by the lamp's shadow pass, every triangle that casts, once${under}`, () => {
+      const { stage, drawer, world } = built("shape");
+      const own = builtOwnShapes();
+      const lamp = lampOf();
+      expect(lamp.castShadow).toBe(true);
+      expect(shapeOf(own.stage)).toBeUndefined();
+      const shape = shapeOf(stage) as THREE.Mesh;
+      expect(shape.userData.things).toBe(21);
+      const resting = world.things.list.filter((t) => model(drawer, t.id) !== undefined);
+      expect(resting).toHaveLength(21);
+      const pass = readShadowPass(stage, lamp);
+      const ownPass = readShadowPass(own.stage, lamp);
+      const line = new THREE.Vector3().setFromMatrixPosition(lamp.matrixWorld);
+      const leftOut: string[] = [];
+      let read = 0;
+      for (const t of resting) {
+        const r = thrownOnce(pass, ownPass, own.drawer, t);
+        if (r.casts > 0) read++;
+        else leftOut.push(`${t.id} (${t.kind}) ${Math.hypot(t.p[0] - line.x, t.p[2] - line.z).toFixed(3)} m from the lamp's line`);
+        expect.soft(`at rest: ${r.reads}`).toBe(`at rest: ${r.holds}`);
+      }
+      const sidesOf = (p: Pass): number => p.triangles.reduce((n, x) => n + x.sides, 0);
+      console.log(`shadow pass${under}, at rest: ${read} things read of 21; the pass ${pass.draws} draws, ${sidesOf(pass)} triangles by sides; by their own shapes ${ownPass.draws} draws, ${sidesOf(ownPass)} triangles by sides; left out of the lamp's box: ${leftOut.join("; ") || "none"}`);
+      expect(read, "things the lamp's box holds").toBeGreaterThan(0);
+      if (carry === 3) {
+        expect.soft(leftOut, "the row's own lamp leaves no thing out").toHaveLength(0);
+        expect.soft(sidesOf(pass), "the whole pass, triangles by sides").toBe(sidesOf(ownPass));
+      }
+      (lamp as THREE.DirectionalLight | THREE.SpotLight).shadow.dispose();
+      drawer.dispose();
+      own.drawer.dispose();
+    });
   }
 
   it("things put away leave the shape; with none left it is not drawn", () => {
