@@ -1,0 +1,10 @@
+START 3216b9ca rough HEAD 3216b9caf status 0 3:08:28 AM
+EXIT 0 3216b9ca rough 3:09:39 AM
+START 3216b9ca film HEAD 3216b9caf status 0 3:09:49 AM
+EXIT 0 3216b9ca film 3:24:11 AM
+START ff16c96a rough HEAD ff16c96a4 status 0 3:24:21 AM
+EXIT 0 ff16c96a rough 3:25:33 AM
+START ff16c96a film HEAD ff16c96a4 status 0 3:25:43 AM
+EXIT 0 ff16c96a film 3:39:57 AM
+BACK ff16c96a485b0334fda4c5d30cebbd7f64983f07 status 0 3:40:08 AM
+ALLDONE

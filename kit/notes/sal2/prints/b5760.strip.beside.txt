@@ -1,0 +1,49 @@
+B5760 (b): "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3. mm moved since the step before: the row's own read (unit probe, the row's world) | the page (the night's world, his state laid as the row lays it)
+3216b9ca rough:
+  cut+0 | left wrist row 6.58 page 6.63 | right wrist row 3.19 page 3.23
+  cut+1 | left wrist row 64.92 page 65.86 | right wrist row 8.45 page 8.52
+  cut+2 | left wrist row 15.45 page 15.84 | right wrist row 13.24 page 13.28
+  cut+3 | left wrist row 40.02 page 41.78 | right wrist row 19.69 page 19.64
+  cut+4 | left wrist row 25.48 page 25.19 | right wrist row 28.82 page 28.65
+  cut+5 | left wrist row 25.10 page 25.23 | right wrist row 37.43 page 37.17
+  cut+6 | left wrist row 23.47 page 23.58 | right wrist row 32.05 page 31.79
+  cut+7 | left wrist row 18.64 page 18.41 | right wrist row 17.76 page 17.70
+  cut+8 | left wrist row 12.32 page 12.03 | right wrist row 10.18 page 10.19
+  cut+9 | left wrist row 4.25 page 3.93 | right wrist row 3.39 page 3.38
+  the page against the row, the most apart on a step: 1.76 mm
+3216b9ca film:
+  cut+0 | left wrist row 6.58 page 4.72 | right wrist row 3.19 page 3.23
+  cut+1 | left wrist row 64.92 page 55.30 | right wrist row 8.45 page 8.52
+  cut+2 | left wrist row 15.45 page 13.79 | right wrist row 13.24 page 13.28
+  cut+3 | left wrist row 40.02 page 31.26 | right wrist row 19.69 page 19.64
+  cut+4 | left wrist row 25.48 page 23.19 | right wrist row 28.82 page 28.65
+  cut+5 | left wrist row 25.10 page 21.94 | right wrist row 37.43 page 37.17
+  cut+6 | left wrist row 23.47 page 20.79 | right wrist row 32.05 page 31.79
+  cut+7 | left wrist row 18.64 page 17.26 | right wrist row 17.76 page 17.70
+  cut+8 | left wrist row 12.32 page 11.63 | right wrist row 10.18 page 10.19
+  cut+9 | left wrist row 4.25 page 3.86 | right wrist row 3.39 page 3.38
+  the page against the row, the most apart on a step: 9.62 mm
+ff16c96a rough:
+  cut+0 | left wrist row 6.58 page 6.63 | right wrist row 3.19 page 3.23
+  cut+1 | left wrist row 39.26 page 42.52 | right wrist row 8.45 page 8.52
+  cut+2 | left wrist row 18.70 page 16.48 | right wrist row 13.24 page 13.28
+  cut+3 | left wrist row 40.02 page 41.78 | right wrist row 19.69 page 19.64
+  cut+4 | left wrist row 25.48 page 25.19 | right wrist row 28.82 page 28.65
+  cut+5 | left wrist row 25.10 page 25.23 | right wrist row 37.43 page 37.17
+  cut+6 | left wrist row 23.47 page 23.58 | right wrist row 32.05 page 31.79
+  cut+7 | left wrist row 18.64 page 18.41 | right wrist row 17.76 page 17.70
+  cut+8 | left wrist row 12.32 page 12.03 | right wrist row 10.18 page 10.19
+  cut+9 | left wrist row 4.25 page 3.93 | right wrist row 3.39 page 3.38
+  the page against the row, the most apart on a step: 3.26 mm
+ff16c96a film:
+  cut+0 | left wrist row 6.58 page 4.72 | right wrist row 3.19 page 3.23
+  cut+1 | left wrist row 39.26 page 55.30 | right wrist row 8.45 page 8.52
+  cut+2 | left wrist row 18.70 page 13.79 | right wrist row 13.24 page 13.28
+  cut+3 | left wrist row 40.02 page 31.26 | right wrist row 19.69 page 19.64
+  cut+4 | left wrist row 25.48 page 23.19 | right wrist row 28.82 page 28.65
+  cut+5 | left wrist row 25.10 page 21.94 | right wrist row 37.43 page 37.17
+  cut+6 | left wrist row 23.47 page 20.79 | right wrist row 32.05 page 31.79
+  cut+7 | left wrist row 18.64 page 17.26 | right wrist row 17.76 page 17.70
+  cut+8 | left wrist row 12.32 page 11.63 | right wrist row 10.18 page 10.19
+  cut+9 | left wrist row 4.25 page 3.86 | right wrist row 3.39 page 3.38
+  the page against the row, the most apart on a step: 16.04 mm

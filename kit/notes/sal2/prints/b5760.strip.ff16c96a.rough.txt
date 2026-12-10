@@ -1,0 +1,14 @@
+rough ready 6.5 s; patched api.ts 1
+the night's world before his state is laid: tick 0; Sal action "idle" variant 0 since 0; k 4 ticks a puppet step
+step -1 tick 2256 | hand_L - mm, hand_R - mm | px hand_L 794,526 hand_R 581,485 head 639,321
+step 0 tick 2260 | hand_L 6.63 mm, hand_R 3.23 mm | px hand_L 791,525 hand_R 580,484 head 639,321
+step 1 tick 2264 | hand_L 42.52 mm, hand_R 8.52 mm | px hand_L 779,529 hand_R 576,482 head 639,321
+step 2 tick 2268 | hand_L 16.48 mm, hand_R 13.28 mm | px hand_L 780,530 hand_R 570,481 head 639,320
+step 3 tick 2272 | hand_L 41.78 mm, hand_R 19.64 mm | px hand_L 773,533 hand_R 562,482 head 639,320
+step 4 tick 2276 | hand_L 25.19 mm, hand_R 28.65 mm | px hand_L 776,534 hand_R 552,487 head 639,319
+step 5 tick 2280 | hand_L 25.23 mm, hand_R 37.17 mm | px hand_L 781,535 hand_R 542,496 head 639,319
+step 6 tick 2284 | hand_L 23.58 mm, hand_R 31.79 mm | px hand_L 786,538 hand_R 533,501 head 639,318
+step 7 tick 2288 | hand_L 18.41 mm, hand_R 17.70 mm | px hand_L 791,540 hand_R 527,501 head 639,318
+step 8 tick 2292 | hand_L 12.03 mm, hand_R 10.19 mm | px hand_L 795,542 hand_R 522,501 head 639,317
+step 9 tick 2296 | hand_L 3.93 mm, hand_R 3.38 mm | px hand_L 796,543 hand_R 521,500 head 639,317
+11 stills; 69.3 s

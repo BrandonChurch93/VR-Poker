@@ -1,0 +1,23 @@
+B5760 (b): the 44 stills, before (3216b9ca) against after (ff16c96a), the same step and tier, byte for byte (cmp) and sha256
+rough cut-1 before 54e3fa6f568f1276 after 54e3fa6f568f1276 same
+rough cut+0 before 7ecb69376df29f05 after 7ecb69376df29f05 same
+rough cut+1 before b4ec05ac93e97c18 after f45aac4f14cd4113 DIFFER
+rough cut+2 before a1af68ba4a913d18 after a1af68ba4a913d18 same
+rough cut+3 before 36c69517daf52a10 after 36c69517daf52a10 same
+rough cut+4 before 2c4affeef9d60a1d after 2c4affeef9d60a1d same
+rough cut+5 before 202e8ec7244d08e5 after 202e8ec7244d08e5 same
+rough cut+6 before 9e66156cb2370950 after 9e66156cb2370950 same
+rough cut+7 before 80d15f38a554eaa9 after 80d15f38a554eaa9 same
+rough cut+8 before 3a1233488d869a85 after 3a1233488d869a85 same
+rough cut+9 before 18b4c4ff9be93e5e after 18b4c4ff9be93e5e same
+film cut-1 before b26a29911ba6be34 after b26a29911ba6be34 same
+film cut+0 before c0eb87d49dee58a7 after c0eb87d49dee58a7 same
+film cut+1 before e9492a1d2374acff after e9492a1d2374acff same
+film cut+2 before 7175b80028887b65 after 7175b80028887b65 same
+film cut+3 before 6553292d2537cee3 after 6553292d2537cee3 same
+film cut+4 before b1d711be4b081225 after b1d711be4b081225 same
+film cut+5 before f4934ea7b246d6a7 after f4934ea7b246d6a7 same
+film cut+6 before 82f33b6157f6acbe after 82f33b6157f6acbe same
+film cut+7 before 54f5c20d5012787a after 54f5c20d5012787a same
+film cut+8 before 7da61eeae3500adc after 7da61eeae3500adc same
+film cut+9 before 2799ac7cd6083b11 after 2799ac7cd6083b11 same
