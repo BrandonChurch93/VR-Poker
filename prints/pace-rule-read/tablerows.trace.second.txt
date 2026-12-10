@@ -1,0 +1,18 @@
+SECOND PRINT BESIDE tablerows.trace.txt (the lead's B5705 (3): a pushed print is not rewritten; the first stays). Men's glass and holds builder, 12:20 AM MT, Dec 10, 2026.
+WHAT THIS CORRECTS: the heading of section 4 (line 34) and the last sentence of section 1 (line 12) of prints/pace-rule-read/tablerows.trace.txt as pushed at 8571bc8d3d53a8ccb061d89d4690a08fa3d67bf3; every number of that print stands as it is.
+
+LINE 34, THE HEADING AS I NOW HOLD IT RIGHT:
+4. SO: THE LINE THAT CHANGES THE NIGHT is line 711 of src/scenes/sal/puppet/system.ts on 19c93e12, "lm.lastLaughRow = saidRow;", where the row is one the merge newly
+   counts. With it the night of seed 2 takes another course from tick 21488 on, and on that course Sal's "deal the draw" begins on tick 31056, where both rows read
+   2 steps over 60 mm; without it the course is the parent's and both rows read 0. The line draws no card: the step itself is the fan's on the deal's first tick.
+
+LINE 12, AS I NOW HOLD IT RIGHT:
+   The datum of the lead's B5680 (2 steps, Sal's deal the draw, 60.5 mm at tick 31,056, card.39, on fabce558) is the same reading as the merge's here. Whose datum it
+   is: UNKNOWN; the men's builder does not stand behind it. My own reading on 19c93e12 does not hang on it.
+
+READ SINCE THE FIRST PRINT, MEASURED (each a count on the commit plus one laid file, not a proof):
+ - tests/men.laughcount on variant D (all of the merge but line 711 for a newly counted row): tsc 0; 1 failed, 24 passed (25), 91 s; the red row is "seed 6, Donnie:
+   ... no picked laugh has the sound of the laugh he said last" (lookskept.trial.c9.txt at 9e1fda87386dc695c68d094384280f05b3a9e551). So line 711 cannot simply go.
+ - the step on tick 31056 on the merge: Sal's left hold steps 26.5 mm and turns 4.13 degrees, and each of his five fan cards moves 34.0 to 35.9 mm in the hold's own
+   frame; in the room 59.0, 59.4, 59.8, 60.2, 60.5 mm, card.10 and card.39 over 60 (card39.hold.print.txt at ef7c933e2aa1e5d1e871d7be0114b322a3fa6c0c).
+   Which line moves the fan in the hold: NOT READ; the files are not mine.

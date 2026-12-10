@@ -1,0 +1,44 @@
+THE MEN'S BUILDER'S READ OF THE TRIAL, L1 TO L20 (his mail of 12:15 AM MT, Dec 10, on the lead's B5706), ANSWERED BY LINE. Men's glass and holds builder, 12:20 AM MT, Dec 10, 2026.
+The trial: 9e098956bdee5bcdac8c26c4fdcfb128607a9099 on scratch/men_glass_holds_builder-lookskept; a trial, not offered, not named. Line numbers are the trial's own.
+MET = what his line says is so by my own read, and where is said. NOT MET = what his line objects to is not held by the trial. UNKNOWN = I cannot read it.
+c999a1d6401ee5ef13dd1ec9f42d5b4d0ad87b55 and b581e6db7d37679ff6d6a1959c96f95dabb93501 are not objects in my clone and nothing is fetched: what stands on them is
+STATED by him. No run was made for this print.
+
+L1.  UNKNOWN to me that fc23c308 is not in b581e6db; STATED by him. MEASURED by git on my side: fc23c30843ef760924d986ce9301de1c05a9bcfe is under the trial; the
+     trial's parent is a9355b3107abac13adad5fc16895dbd60992ad91; that parent differs from 68c9eb2579cad25a0bdb457c40decaada7a10ea2 by tests/men.lookskept.test.ts
+     alone (196 lines added). By the lead's B5705 (1) no line of the trial goes onto the merge line as it is.
+L2.  MET. tests/men.pacestep.test.ts is one blob, da6dccaa, 455 lines, on 5382089a, 68c9eb25, a9355b31 and 9e098956 (git rev-parse on each). The 301 lines and 21
+     rows on c999a1d6: UNKNOWN to me, STATED by him. My 24 of 24 is a read on a tree that holds the full walk and says nothing of the merge line's rows.
+L3.  MET. src/core/CONTRACT.md on the trial: rows for `befores` (line 185) and `beforesLong` (line 186), none for `looksLong`. The row is the lead's to rule.
+L4.  MET. Line 9 imports the type LookKept.
+L5.  NOT MET. The comment over line 204 (lines 199 to 203) says what the number is and not why twice. MEASURED with it: lookAsOf gave none 0 times of 30,116 asks
+     on the two nights (bar B1), and 0 of 12,399 (Vince) and 23,765 (Donnie) in the first 24,000 ticks of seed 2. Whether once would do: NOT READ.
+L6.  MET. v3OrNull (line 205) gives back a new array of three numbers, or null.
+L7.  MET as he reads it. keepLooks stands on lines 213 to 237; "next" lays an empty list where lookSince, lookPoint or lookFromPoint is not whole (lines 227 to
+     230); "mend" (lines 218 to 223) reads since, point and fromPoint, and not fromEyes, fromShoulders or at. Whether "mend" is to read those three: not ruled.
+L8.  MET. The calls: line 400 "next", line 615 "first", line 646 "mend". The words "s.lookPoint = point;" stand on the puppet's line 405.
+L9.  MET. A kept look holds since, at, point, fromPoint, fromEyes, fromShoulders; not lookFromStand, lookVariant, lookUntil. MEASURED (git grep on the trial):
+     0 files of src/faces, src/scenes/men, src/scenes/vince/built and src/scenes/donnie/built name those three.
+L10. MET; no objection made.
+L11. MET; no objection made. `lookThen` is a local of drawAt (Vince line 325, drawAt from line 265; Donnie line 294, drawAt lines 260 to 732).
+L12. MET; no objection made. What src/faces keeps by the world object: his MEASURED, not read by me.
+L13. MET; no objection made.
+L14. MET; no objection made. Where lookAsOf gives null the read goes on the slice as it is (Vince lines 500 to 501, Donnie 450 to 451).
+L15. MET; no objection made. Its cost is counted: see L19.
+L16. MET as to the text: Vince 644 and Donnie 593 set `lookThen = null`; Vince 507 and Donnie 457 give back what they found.
+     Whether the loop ever runs inside another read: NO by reading, STATED, NOT PROVEN by a run. `lookThen` is a local of one drawAt call; the loop stands in
+     drawAt's own body (Donnie lines 541 to 605), inside no function literal; paceBeforeOf has given back in its `finally` before the loop begins. So `lookThen`
+     is null when Vince 640 / Donnie 589 is reached, and null is what it found. No row holds this. The lines are his; I write nothing in them.
+L17. NOT MET. The trial leaves these reads as they are: joinedPaceOf (Vince 583 to 585), walkOutPaceOf (Vince 549 to 552), the way's start (Vince 689, 702) read
+     lookTickBefore of the slice as it is now. Whether K1 holds after a way: UNKNOWN, no row; my three nights' plays (idle.0, play with his chain.0, laugh.2)
+     are not after a way, STATED by their titles.
+L18. MET. src/scenes/men/latestep.ts is not in the trial's diff; its lines 111 to 113 cut befores and beforesLong and leave the kept looks whole. What that
+     draws: UNKNOWN, no row.
+L19. COUNTED since his mail (prints/pace-rule-read/lookskept.trial.costsplit.txt at 2a5f51580748eea971450297079aba4aaadbe7a7; one probe, seed 2, not a proof).
+     All of the trial's added calls of lookPaced over the full walk are the walk's reads before the look's change (L15's lines): 10,602 (Vince), 21,016 (Donnie).
+     The world's copy (src/scenes/men/sip.ts 526 to 531, L12's call) costs 18.0 and 17.1 microseconds a copy in the night, 14,982 and 28,780 copies, 4.1 % and
+     5.5 % of the drawings' time. Where the rest of a kept read's cost is spent: NOT COUNTED.
+L20. Seeds 2 and 1987: MET, the same ends as my own nights on the trial with the list read (71,492 and 122,309, MEASURED by tests/men.lookskept). Seeds 1 and 3
+     (101,286 and 101,814): UNKNOWN to me, not run by me, STATED by him. The same read on a9355b31: his, awaited.
+
+BY LINE: MET 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 (the text), 18, 20 (seeds 2 and 1987). NOT MET 5, 17. UNKNOWN 1, 20 (seeds 1 and 3). COUNTED 19.

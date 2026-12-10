@@ -1,0 +1,17 @@
+THE TEN NOT MET LINES OF objections.answers.txt, EACH WITH THE FILE IT LIES IN (the lead's B5705 (2)). Men's glass and holds builder, 12:20 AM MT, Dec 10, 2026.
+The numbers are those of prints/pace-rule-read/objections.answers.txt (at 60edad72077c48e49a24da7514e9098685c24236). Line numbers of code are the trial's
+(9e098956bdee5bcdac8c26c4fdcfb128607a9099). Who answers is the lead's rule of B5705 (2), by the file; where the rule names no owner for a file it is said. No mend.
+
+ 2.  A2 (i), the words "s.lookPoint = point;" stay on the puppet's line: src/scenes/sal/puppet/system.ts (line 405). Sal's second.
+ 3.  A2 (ii), the lines that lengthen lookUntil and start no look call no writer: src/scenes/sal/puppet/system.ts (lines 382, 957, 963; the call at 400). Sal's second.
+ 4.  A2 (iii), looks written by hand outside the puppet: src/scenes/sal/built/bench.page.ts (114 to 116, 171 to 173) and src/faces/viewer.ts (123 to 125). No owner named by the rule; by folder, Sal's second and the faces' owner.
+ 5.  "the commit before" has no name in A3, A6, A7: prints/pace-rule-read/lookskept.bars.txt (lines 15, 22, 24), my print; no code file. Named since by the men's builder: a9355b3107abac13adad5fc16895dbd60992ad91. Mine.
+ 6.  A7, the four nights to be read with the list read first: the same print (lines 24 to 25), mine; the nights are the men's builder's runs (seeds 1, 2, 3, 1987), his L20.
+ 7.  C10, "no test line edited" does not say against which file: tests/men.pacestep.test.ts (455 lines, blob da6dccaa on my line; 301 lines on the merge line, STATED). Mine.
+ 8.  C2, the base's 45 counted on 16fbd8cb and not on the laid tree: tests/men.lookskept.test.ts (the pin at line 48, said at line 13). Mine.
+ 12. E, the cut that leaves the kept looks whole: src/scenes/men/latestep.ts (lines 111 to 113). Read by src/scenes/men/headsum.ts; no owner named by the rule; mine if it goes with headsum.ts.
+ 13. The datum given as the men's builder's on fabce558: prints/pace-rule-read/tablerows.trace.txt (line 12), my print; corrected in tablerows.trace.second.txt. Mine.
+ 15. The heading of section 4: prints/pace-rule-read/tablerows.trace.txt (line 34), my print; corrected in tablerows.trace.second.txt. Mine.
+
+BY OWNER: Sal's second 2, 3 (and 4 in part, by folder). The faces' owner 4 in part, by folder. Mine 5, 6 (the print's words), 7, 8, 13, 15, and 12 if latestep.ts is mine.
+The men's builder: none of the ten lies in his two man.ts; 6's nights are his runs.
