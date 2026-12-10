@@ -1,0 +1,97 @@
+// THE FRAME'S WHOLE COUNT ON A HEAVY SNAP, ROUGH TIER (the lead's B5850 (1), (2) and (4), Dec 10, 2026).
+//
+// THE BAR, AS THE LEAD RULED IT (B5850 (1)): "the bar counts every draw the renderer makes in a frame, the scene's
+// and the lens's part together, and the grade's quad with them wherever the game's own path makes one." The bar is
+// config budgets.rough (no new number). The flat page's own path draws the grade's quad to the canvas (STATED from
+// src/capture/api.ts and src/core/sampler.ts). The page's own count of a frame is the eye's draw and that quad:
+// MEASURED Dec 10 on the scratch merge 46008707, one draw and 2 triangles more than the scene's two hooks count
+// between them. The lens's part is not in the page's count: the drawer hands the renderer's count back after it.
+// The still's count here (tests/shop.printpicture.rows.ts, `shot`) is the renderer's own after the still, so it is
+// the page's count: the row holds that the two agree, and adds the lens's part as its own hooks count it.
+//
+// THE NIGHT. A row could not reach the frame first read over the bar (tick 2224 of an 8-snap night: about 130 s
+// in the page against the 30,000 ms limit, which is not touched). This night reaches a frame over the bar on its
+// one snap's first frame, with 2 stills: the test's own preset and seed; the camera bought on tick 30; the flare,
+// the firecrackers, the extinguisher, the bottle rocket, the darts, the whiskey bottle, the lighter and a glass
+// bought 180 ticks apart from tick 40; the flare struck on tick 620; the right hand given the camera on tick 420
+// and raised on tick 480; the snap pressed on tick 1456. THE POSE IS MADE UP: a scripted wrist, no player's pose.
+// With the camera lying on the table the same snap's frames read 100 by this count and none over (MEASURED Dec 10,
+// scratch, /tmp/fg/lv/heavy29d.log); held, the first frame read 101 (heavy29e.log).
+//
+// NOT ON NOTHING: each still is of the tick asked for; the snap's frame holds the snap's one row, the camera's
+// thing in the right hand, the flare burning, and a part of the lens's draw counted by this file's own hooks.
+//
+// NO MEND IS MADE HERE (the lead's B5732 (2)). The row is written to be seen failing.
+import { afterAll, describe, expect, it } from "vitest";
+// @ts-expect-error plain JavaScript helpers shared with the tools
+import { openPage } from "../tools/lib/page.mjs";
+import { config } from "../src/core/config";
+import { PER, PRESET, SIZE, SNAP, frameOf, load, shot } from "./shop.printpicture.rows";
+import type { Page, Script, Shot } from "./shop.printpicture.rows";
+
+const T = 1456;
+const GAP = 180;
+const BOUGHT = ["flare", "firecrackers", "extinguisher", "bottle_rocket", "darts", "whiskey_bottle", "lighter", "glass"] as const;
+const STRIKE = `shop.use:${JSON.stringify({ item: "flare", kind: "strike" })}`;
+const script: Script = [
+  { tick: 30, presses: ["shop.buy:camera"] },
+  ...BOUGHT.map((id, i) => ({ tick: 40 + GAP * i, presses: [`shop.buy:${id}`] })),
+  { tick: 420, right: { wrist: { p: [0.21, 0.787, 0.22], q: [0, 0, 0, 1] }, holds: "bought.1" } },
+  { tick: 480, right: { wrist: { p: [0.15, 1.05, 0.55], q: [0, 0.7071068, 0, 0.7071068] } } },
+  { tick: 620, presses: [STRIKE] },
+  { tick: T, presses: [SNAP] },
+].sort((a, b) => a.tick - b.tick);
+
+/** The page's own count of the frame it drew last: the eye's draw and whatever else its own path draws to the canvas. */
+const pageCount = (page: Page): Promise<{ calls: number; triangles: number }> =>
+  page.evaluate(async () => {
+    /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+    const st = (window as any).vrPoker.stats();
+    return { calls: Number(st.calls), triangles: Number(st.triangles) };
+  }, null);
+
+describe("the frame's whole count on a heavy held snap, rough tier (the lead's B5850: the scene's draws, the lens's part and the grade's quad together)", () => {
+  const budget = config.budgets.rough;
+  let page: Page | null = null;
+  let close: (() => Promise<void>) | null = null;
+  afterAll(async () => {
+    if (close) await close();
+  });
+
+  it("not on nothing: the page opens on the rough tier and takes the night's script", async () => {
+    const opened = await openPage({ ...SIZE, tier: "rough", seed: config.seed, query: { preset: PRESET } });
+    close = opened.close;
+    page = opened.page as Page;
+    await load(page, script, T + 20);
+    expect(page).not.toBeNull();
+  });
+
+  it(`the snap's first frame (tick ${T + PER}), the camera held: the page's own count of the frame and the lens's part on it are together no more than budgets.rough (${budget.drawCalls} draws, ${budget.triangles} triangles)`, async () => {
+    expect(page, "the page of the row before").not.toBeNull();
+    const shots: { s: Shot; page: { calls: number; triangles: number } }[] = [];
+    for (const tick of [T, T + PER]) {
+      const s = await shot(page!, { frame: frameOf(tick) }, null);
+      shots.push({ s, page: await pageCount(page!) });
+    }
+    const [before, snap] = shots;
+    // Not on nothing.
+    expect([before.s.tick, snap.s.tick], "each still is of its own tick").toEqual([T, T + PER]);
+    expect(before.s.lens.renders, "no part of a lens's draw on the frame before the snap's").toBe(0);
+    expect(snap.s.rows.map((r) => r.tick), "the snap's frame holds the snap's one row").toEqual([T]);
+    expect(snap.s.holder, "the right hand holds the camera's thing").toBe("right");
+    expect(snap.s.flare, "the flare burns on the snap's frame").not.toBeNull();
+    expect(snap.s.flare!.since <= snap.s.tick && snap.s.tick < snap.s.flare!.until, `the flare burns from ${snap.s.flare!.since} until ${snap.s.flare!.until}`).toBe(true);
+    expect(snap.s.renders, "the eye's draws of the scene in the still").toBe(1);
+    expect(snap.s.lens.renders, "a part of the lens's draw fell on the snap's frame").toBe(1);
+    // The count: the page's own (the eye's draw and the grade's quad) and the lens's part, as the still's hooks count it.
+    expect({ calls: snap.s.calls, triangles: snap.s.triangles }, "the still's count of the snap's frame is the page's own count of it").toEqual(snap.page);
+    const whole = { calls: snap.page.calls + snap.s.lens.calls, triangles: snap.page.triangles + snap.s.lens.triangles };
+    console.log(
+      `MEASURED rough, tick ${snap.s.tick}, the camera held (a made-up pose): the page's own count ${snap.page.calls} draws and ${snap.page.triangles} triangles (the still's count ${snap.s.calls} and ${snap.s.triangles}); ` +
+        `the lens's part ${snap.s.lens.calls} draws and ${snap.s.lens.triangles} triangles; together ${whole.calls} draws and ${whole.triangles} triangles against ${budget.drawCalls} and ${budget.triangles}. ` +
+        `The frame before (tick ${before.s.tick}): the page's own count ${before.page.calls} draws, no part.`,
+    );
+    expect.soft(whole.triangles, "triangles of the snap's frame, the page's count and the lens's part together").toBeLessThanOrEqual(budget.triangles);
+    expect(whole.calls, "draws of the snap's frame, the page's count and the lens's part together").toBeLessThanOrEqual(budget.drawCalls);
+  });
+});

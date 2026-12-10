@@ -159,6 +159,8 @@ const BROWSER_TESTS = [
   "tests/shop.leveledge.browser.test.ts",
   // tests/shop.printpicture.browser opens pages (the lead's B5253 (4), B5338 (b)); listed here by the shop by rule 7.
   "tests/shop.printpicture.browser.test.ts",
+  // tests/shop.overframe.browser opens a page (the lead's B5850 (1), (2), (4)); listed here by the shop by rule 7.
+  "tests/shop.overframe.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
   // tests/scene.sal.collar-fold-dark.browser opens a page (the lead's B4611); listed here by Sal's second builder by rule 7.
