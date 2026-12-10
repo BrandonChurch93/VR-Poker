@@ -26,7 +26,12 @@
 // in hand: a draw inside the eye's own would leave the lens's rows in it). What the renderer held is put back: its
 // target, its headset flag, its shadow flag and its counts; the lens's draws and triangles are kept apart
 // (`lensCost`, `parts`). A film still draws the room 16 times: the lens's draw follows the first.
-// The field is one flat shape of two triangles on the print's face (`shop.print.field.N`): the paper's own
+// THE FIELDS ARE ONE SHAPE AND ONE DRAW (the lead's B5896 (2), a trial): `shop.print.field.all`, a list of up to
+// `printsKept` squares, each of two triangles on its print's face, with one material that reads the six targets
+// and takes from each square's corners which target it reads and the share it is laid with. A square is in the
+// list only while its picture is whole; the corners are placed here, in the drawer's own space, from the thing's
+// place and turn. While the lens draws into a target the material does not read that target.
+// Each square is what the field was: the paper's own
 // material numbers (src/shop/props3d.ts, the plain piece: roughness 0.7, metalness 0), its colour the plain
 // colour times (1 - m) plus the picture times m, m by the row's two ticks (developShare). It is laid on the
 // table's thing of the print (thingOfPrint); the table draws the plain print under it (the lead's B5282).
@@ -117,29 +122,139 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
   fieldShape.computeBoundingBox();
   fieldShape.computeBoundingSphere();
   made.shapes++;
-  const fields: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshStandardMaterial>[] = [];
-  const shares: { value: number }[] = [];
-  for (let i = 0; i < cap; i++) {
-    const share = { value: 0 };
-    const material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, metalness: 0 });
-    material.name = `shop.print.field.${i}`;
-    material.onBeforeCompile = (shader) => {
-      shader.uniforms.uPrintShare = share;
-      shader.uniforms.uPrintPaper = { value: paper };
-      shader.fragmentShader = shader.fragmentShader
-        .replace("#include <common>", "#include <common>\nuniform float uPrintShare;\nuniform vec3 uPrintPaper;")
-        .replace("#include <map_fragment>", "#include <map_fragment>\n\tdiffuseColor.rgb = mix( uPrintPaper, diffuseColor.rgb, uPrintShare );");
-    };
-    made.materials++;
-    const field = new THREE.Mesh(fieldShape, material);
-    field.name = `shop.print.field.${i}`;
-    field.visible = false;
-    field.castShadow = false;
-    field.receiveShadow = true;
-    group.add(field);
-    fields.push(field);
-    shares.push(share);
+  // The one shape of the fields. `fieldShape` is one square as it was made for a field alone; its corners, turned
+  // and put where each print lies, are written into the one list. The list's index never changes: the range drawn
+  // is the squares laid.
+  const FIELD_NAME = "shop.print.field.all";
+  const squareAt = fieldShape.attributes.position.array as ArrayLike<number>;
+  const squareUp = fieldShape.attributes.normal.array as ArrayLike<number>;
+  const squareUv = fieldShape.attributes.uv.array as ArrayLike<number>;
+  const squareIndex = fieldShape.index!.array as ArrayLike<number>;
+  const CORNERS = squareAt.length / 3;
+  const fieldsShape = new THREE.BufferGeometry();
+  const fieldAt = new THREE.BufferAttribute(new Float32Array(Math.max(1, cap) * CORNERS * 3), 3);
+  const fieldUp = new THREE.BufferAttribute(new Float32Array(Math.max(1, cap) * CORNERS * 3), 3);
+  const fieldUv = new THREE.BufferAttribute(new Float32Array(Math.max(1, cap) * CORNERS * 2), 2);
+  const fieldShare = new THREE.BufferAttribute(new Float32Array(Math.max(1, cap) * CORNERS), 1);
+  const fieldSlot = new THREE.BufferAttribute(new Float32Array(Math.max(1, cap) * CORNERS), 1);
+  fieldAt.setUsage(THREE.DynamicDrawUsage);
+  fieldUp.setUsage(THREE.DynamicDrawUsage);
+  fieldShare.setUsage(THREE.DynamicDrawUsage);
+  fieldSlot.setUsage(THREE.DynamicDrawUsage);
+  const fieldIndex = new Uint16Array(Math.max(1, cap) * squareIndex.length);
+  for (let k = 0; k < Math.max(1, cap); k++) {
+    for (let i = 0; i < squareIndex.length; i++) fieldIndex[k * squareIndex.length + i] = k * CORNERS + squareIndex[i];
+    for (let i = 0; i < squareUv.length; i++) (fieldUv.array as Float32Array)[k * squareUv.length + i] = squareUv[i];
+    // Before a square is laid every corner lies where one square lies at the drawer's own middle: the box is never empty.
+    for (let i = 0; i < squareAt.length; i++) {
+      (fieldAt.array as Float32Array)[k * squareAt.length + i] = squareAt[i];
+      (fieldUp.array as Float32Array)[k * squareUp.length + i] = squareUp[i];
+    }
   }
+  fieldsShape.setAttribute("position", fieldAt);
+  fieldsShape.setAttribute("normal", fieldUp);
+  fieldsShape.setAttribute("aPrintUv", fieldUv);
+  fieldsShape.setAttribute("aPrintShare", fieldShare);
+  fieldsShape.setAttribute("aPrintSlot", fieldSlot);
+  fieldsShape.setIndex(new THREE.BufferAttribute(fieldIndex, 1));
+  fieldsShape.setDrawRange(0, 0);
+  // Its box and sphere are made here, once, and set anew with the corners: they hold every corner of the list.
+  const fieldsBox = new THREE.Box3().setFromBufferAttribute(fieldAt);
+  fieldsShape.boundingBox = fieldsBox;
+  fieldsShape.boundingSphere = fieldsBox.getBoundingSphere(new THREE.Sphere());
+  made.shapes++;
+  /** The picture each slot's squares read: the slot's target once it is made; null while the lens draws into it. */
+  const pictures: { value: THREE.Texture | null }[] = [];
+  for (let i = 0; i < cap; i++) pictures.push({ value: null });
+  const fieldMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, metalness: 0 });
+  fieldMaterial.name = FIELD_NAME;
+  fieldMaterial.onBeforeCompile = (shader) => {
+    let samplers = "";
+    let pick = "\tvec4 printPicture = vec4( 1.0 );\n";
+    for (let i = 0; i < cap; i++) {
+      shader.uniforms[`uPrintPicture${i}`] = pictures[i];
+      samplers += `uniform sampler2D uPrintPicture${i};\n`;
+      // Every picture is read at every px and one is taken: a read inside a branch has no smaller copies to choose from.
+      pick += `\tvec4 printPicture${i} = texture2D( uPrintPicture${i}, vPrintUv );\n\tif ( vPrintSlot > ${(i - 0.5).toFixed(1)} ) printPicture = printPicture${i};\n`;
+    }
+    shader.uniforms.uPrintPaper = { value: paper };
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute vec2 aPrintUv;\nattribute float aPrintShare;\nattribute float aPrintSlot;\nvarying vec2 vPrintUv;\nvarying float vPrintShare;\nvarying float vPrintSlot;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\n\tvPrintUv = aPrintUv;\n\tvPrintShare = aPrintShare;\n\tvPrintSlot = aPrintSlot;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", `#include <common>\n${samplers}uniform vec3 uPrintPaper;\nvarying vec2 vPrintUv;\nvarying float vPrintShare;\nvarying float vPrintSlot;`)
+      .replace("#include <map_fragment>", `#include <map_fragment>\n${pick}\tdiffuseColor *= printPicture;\n\tdiffuseColor.rgb = mix( uPrintPaper, diffuseColor.rgb, vPrintShare );`);
+  };
+  made.materials++;
+  const fieldMesh = new THREE.Mesh(fieldsShape, fieldMaterial);
+  fieldMesh.name = FIELD_NAME;
+  fieldMesh.visible = false;
+  fieldMesh.castShadow = false;
+  fieldMesh.receiveShadow = true;
+  group.add(fieldMesh);
+  /** Whether the one shape holds only the square of the row whose lens's draw is asked for, drawn to make its program. */
+  let making = false;
+  let squares = 0;
+  let squaresDirty = false;
+  const squareMatrix = new THREE.Matrix4();
+  const squarePlace = new THREE.Vector3();
+  const squareTurn = new THREE.Quaternion();
+  const squareOne = new THREE.Vector3(1, 1, 1);
+  const squareCorner = new THREE.Vector3();
+  const put = (list: Float32Array, at: number, value: number): void => {
+    const v = Math.fround(value);
+    if (list[at] === v) return;
+    list[at] = v;
+    squaresDirty = true;
+  };
+  /** Writes the next square: where the thing lies, the slot whose target it reads and the share it is laid with. */
+  const putSquare = (thing: Readonly<Thing>, slot: number, share: number): void => {
+    if (squares >= cap) return;
+    const k = squares++;
+    squarePlace.set(thing.p[0], thing.p[1], thing.p[2]);
+    squareTurn.set(thing.q[0], thing.q[1], thing.q[2], thing.q[3]);
+    squareMatrix.compose(squarePlace, squareTurn, squareOne);
+    const at = fieldAt.array as Float32Array;
+    const up = fieldUp.array as Float32Array;
+    for (let c = 0; c < CORNERS; c++) {
+      squareCorner.set(squareAt[c * 3], squareAt[c * 3 + 1], squareAt[c * 3 + 2]).applyMatrix4(squareMatrix);
+      const i = (k * CORNERS + c) * 3;
+      put(at, i, squareCorner.x);
+      put(at, i + 1, squareCorner.y);
+      put(at, i + 2, squareCorner.z);
+      squareCorner.set(squareUp[c * 3], squareUp[c * 3 + 1], squareUp[c * 3 + 2]).applyQuaternion(squareTurn);
+      put(up, i, squareCorner.x);
+      put(up, i + 1, squareCorner.y);
+      put(up, i + 2, squareCorner.z);
+      put(fieldShare.array as Float32Array, k * CORNERS + c, share);
+      put(fieldSlot.array as Float32Array, k * CORNERS + c, slot);
+    }
+  };
+  /** Sets what the one shape draws from the squares written this frame. */
+  const endSquares = (): void => {
+    const n = squares * squareIndex.length;
+    // The corners past the squares laid lie on the first corner laid: the box holds the squares laid and no more.
+    if (squares > 0) {
+      const at = fieldAt.array as Float32Array;
+      for (let i = squares * CORNERS; i < Math.max(1, cap) * CORNERS; i++) for (let a = 0; a < 3; a++) put(at, i * 3 + a, at[a]);
+    }
+    if (fieldsShape.drawRange.count !== n) {
+      fieldsShape.setDrawRange(0, n);
+      squaresDirty = true;
+    }
+    if (squaresDirty) {
+      squaresDirty = false;
+      fieldAt.needsUpdate = true;
+      fieldUp.needsUpdate = true;
+      fieldShare.needsUpdate = true;
+      fieldSlot.needsUpdate = true;
+      fieldsBox.setFromBufferAttribute(fieldAt);
+      fieldsBox.getBoundingSphere(fieldsShape.boundingSphere!);
+    }
+    fieldMaterial.colorWrite = !making;
+    fieldMaterial.depthWrite = !making;
+    fieldMesh.visible = squares > 0;
+  };
   const lensCamera = new THREE.PerspectiveCamera(PRINT_PICTURE.lensDegrees, 1, PRINT_PICTURE.nearM, 100);
 
   // What the drawer knows of each kept row: made when the row is first met, let go when the row is no longer kept.
@@ -198,6 +313,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       target = new THREE.WebGLRenderTarget(N, N, { depthTexture: depth, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.SRGBColorSpace });
       target.texture.name = `shop.print.picture.${slot}`;
       targets[slot] = target;
+      pictures[slot].value = target.texture;
       made.targets++;
     }
     return target;
@@ -431,8 +547,10 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
     const from = performance.now();
     const count = r.info.render;
     const keep = { target: r.getRenderTarget(), face: r.getActiveCubeFace(), level: r.getActiveMipmapLevel(), xr: r.xr.enabled, shadows: r.shadowMap.autoUpdate, reset: r.info.autoReset, calls: count.calls, triangles: count.triangles, points: count.points, lines: count.lines, clear: r.autoClear, back: scene.background, walk: scene.matrixWorldAutoUpdate, hook: scene.onBeforeRender };
-    const field = fields[job.slot];
-    const shown = field.visible;
+    // The one shape of the fields does not read the target the lens draws into; and where it holds only this row's
+    // square (drawn for its program) it is left out of the first part, as that row's field was.
+    const shown = fieldMesh.visible;
+    const read = pictures[job.slot].value;
     const hand = first && pendingHand ? (scene.getObjectByName(HAND_ROOT[pendingHand]) ?? null) : null;
     const handShown = hand ? hand.visible : false;
     let told: PrintPicturesLast["parts"][number] | null = null;
@@ -440,8 +558,9 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       r.xr.enabled = false;
       r.shadowMap.autoUpdate = false;
       r.info.autoReset = false;
+      pictures[job.slot].value = null;
       if (first) {
-        field.visible = false;
+        if (making) fieldMesh.visible = false;
         if (hand) hand.visible = false;
         const far = (eye as THREE.PerspectiveCamera).far;
         if (Number.isFinite(far) && far > PRINT_PICTURE.nearM) lensCamera.far = far;
@@ -538,8 +657,9 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       r.autoClear = keep.clear;
       scene.background = keep.back;
       part.clear();
+      pictures[job.slot].value = read;
       if (first) {
-        field.visible = shown;
+        fieldMesh.visible = shown;
         showAgain(outOfView);
         if (hand) hand.visible = handShown;
       }
@@ -628,7 +748,10 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         if (pending === e) pending = null;
         known.splice(k, 1);
       }
-      for (let i = 0; i < fields.length; i++) fields[i].visible = false;
+      squares = 0;
+      making = false;
+      let makingThing: Readonly<Thing> | null = null;
+      let makingSlot = -1;
       lastCount = 0;
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
@@ -658,23 +781,17 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         const share = developShare(world.tick, row);
         let laid = 0;
         if ((e.pictured || pending === e) && e.slot >= 0 && thing) {
-          const field = fields[e.slot];
-          const target = targets[e.slot]!;
-          field.position.set(thing.p[0], thing.p[1], thing.p[2]);
-          field.quaternion.set(thing.q[0], thing.q[1], thing.q[2], thing.q[3]);
-          if (field.material.map !== target.texture) {
-            field.material.map = target.texture;
-            field.material.needsUpdate = true;
-          }
-          // Until the frame after the target is whole the paper is the plain paper: no field is laid over it. On the
-          // frame the row is met, before the lens's first part, the field is drawn once and writes no colour and no
-          // depth: three.js makes its program and sends its lists on the snap's frame, not on the frame it is first seen.
+          // Until the frame after the target is whole the paper is the plain paper: no square is laid over it. On the
+          // frame the row is met, before the lens's first part, with no square whole, the one shape is drawn once with
+          // that row's square alone and writes no colour and no depth: three.js makes its program and sends its lists
+          // on the snap's frame, not on the frame it is first seen.
           const whole = e.pictured && world.tick > e.wholeTick;
           laid = whole ? share : 0;
-          shares[e.slot].value = laid;
-          field.material.colorWrite = whole;
-          field.material.depthWrite = whole;
-          field.visible = whole || (pending === e && !begun);
+          if (whole) putSquare(thing, e.slot, laid);
+          else if (pending === e && !begun) {
+            makingThing = thing;
+            makingSlot = e.slot;
+          }
         }
         let rec = lastPrints[lastCount];
         if (!rec) {
@@ -688,6 +805,11 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         rec.drawn = laid;
         lastCount++;
       }
+      if (squares === 0 && makingThing !== null) {
+        making = true;
+        putSquare(makingThing, makingSlot, 0);
+      }
+      endSquares();
       // A part waits for this frame: the first of a draw asked for on this tick (the same frame drawn again before it
       // is made keeps the one hook), or the next of a draw in parts on a tick that holds none yet.
       armed = pending !== null && scene !== null && (!begun || world.tick !== partTick);
@@ -738,7 +860,8 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       targets.length = 0;
       depth?.dispose();
       depth = null;
-      for (const field of fields) field.material.dispose();
+      fieldMaterial.dispose();
+      fieldsShape.dispose();
       fieldShape.dispose();
       group.removeFromParent();
     },

@@ -2419,6 +2419,9 @@ export const buildShopScene = (
         const casters = castersOf(model);
         model.userData.casters = casters && casters.index.length > 0 ? casters : null;
         model.userData.inShadowShape = false;
+        // A trial (the lead's B5896 (2)): a thing that has casters never casts by its own shapes. At rest its
+        // casters are in the one shadow shape; moving, in the one moving shadow shape below.
+        if (model.userData.casters) for (const m of (model.userData.casters as Casters).meshes) m.castShadow = false;
       }
     }
     return model;
@@ -2457,7 +2460,7 @@ export const buildShopScene = (
       if (rests === holder.userData.inShadowShape) continue;
       holder.userData.inShadowShape = rests;
       const casters = holder.userData.casters as Casters | null;
-      if (casters) for (const m of casters.meshes) m.castShadow = !rests;
+      if (casters) for (const m of casters.meshes) m.castShadow = false;
       dirty = true;
     }
     if (dirty) {
@@ -2477,6 +2480,93 @@ export const buildShopScene = (
       shadowShape.set(parts);
     }
     if (shadowShape) shadowShape.mesh.visible = activePropsGroup.visible && shadowShape.count().triangles > 0;
+  };
+
+  const MOVING_SHADOW_NAME = "shop.things.shadow.moving";
+  /** Whether the darts that do not rest are one draw in the eye's pass (the lead's B5904 (2)); false: each by itself. */
+  const MOVING_DARTS_ONE_DRAW = true;
+  // The one moving shadow shape (a trial, the lead's B5896 (2)): the casters of every thing drawn that is not in
+  // the one shadow shape above, and the paper in the slot while it is out, as ONE shape that only the lamp's shadow
+  // pass draws. It is laid anew on each frame one of them stands other than it stood on the frame before.
+  let movingShadow: ShadowShape | null = null;
+  let movingWas: number[] = [];
+  let paperCasters: Casters | null = null;
+  let paperMesh: THREE.Mesh | null = null;
+  const syncMovingShadow = (): void => {
+    if (oneShadow === "off") return;
+    group.updateWorldMatrix(true, false);
+    scratchInv.copy(group.matrixWorld).invert();
+    const parts: { casters: Casters; matrix: THREE.Matrix4 }[] = [];
+    const now: number[] = [];
+    const take = (casters: Casters, o: THREE.Object3D, id: number): void => {
+      o.updateWorldMatrix(true, false);
+      const matrix = new THREE.Matrix4().multiplyMatrices(scratchInv, o.matrixWorld);
+      parts.push({ casters, matrix });
+      now.push(id);
+      for (let i = 0; i < 16; i++) now.push(matrix.elements[i]);
+    };
+    if (activePropsGroup.visible) {
+      for (const holder of thingModels.values()) {
+        const casters = holder.userData.casters as Casters | null | undefined;
+        if (!casters || holder.userData.inShadowShape === true || !holder.visible) continue;
+        take(casters, holder, holder.id);
+      }
+    }
+    if (paperCasters && paperMesh && paperMesh.visible) take(paperCasters, paperMesh, paperMesh.id);
+    let same = now.length === movingWas.length;
+    for (let i = 0; same && i < now.length; i++) same = now[i] === movingWas[i];
+    if (same) return;
+    movingWas = now;
+    if (!movingShadow) {
+      if (parts.length === 0) return;
+      movingShadow = makeShadowShape(oneShadow as Exclude<OneShadowShape, "off">);
+      movingShadow.mesh.name = MOVING_SHADOW_NAME;
+      group.add(movingShadow.mesh);
+    }
+    movingShadow.set(parts);
+  };
+
+  // The darts that do not rest, as ONE draw in the eye's pass (a trial, the lead's B5904 (2)): a second shape made
+  // as the one still shape is made. That shape hands each of its things' own matrices to every draw, so a dart in
+  // it is drawn where it stands on that frame, in a hand, in flight or in the board, each at its own place. It is
+  // made anew only when which darts are in it changes, not when they move; so it is never left out by the camera's
+  // view (its own corners' places are those of the frame it was made on). Only on the rough tier with the one
+  // shadow shape and the one still shape on: a dart's shadow is then drawn by one of the two shadow shapes.
+  const MOVING_STILL_NAME = "shop.things.still.moving";
+  let movingStill: StillShape | null = null;
+  let movingStillWas: number[] = [];
+  const syncMovingStill = (list: readonly Thing[]): void => {
+    if (!MOVING_DARTS_ONE_DRAW || oneStill === "off" || oneShadow === "off") return;
+    const parts: { part: THREE.Mesh; matrix: THREE.Matrix4 }[] = [];
+    const now: number[] = [];
+    group.updateWorldMatrix(true, false);
+    scratchInv.copy(group.matrixWorld).invert();
+    for (const t of list) {
+      const holder = thingModels.get(t.id);
+      if (!holder || holder.userData.kind !== "dart") continue;
+      const part = holder.userData.stillPart as THREE.Mesh | null;
+      if (!part) continue;
+      const shadowKept = holder.userData.casters != null || holder.userData.stillCasts === false;
+      const inIt = holder.userData.inStillShape !== true && shadowKept && holder.visible;
+      part.visible = holder.userData.inStillShape !== true && !inIt;
+      if (!inIt) continue;
+      part.updateWorldMatrix(true, false);
+      parts.push({ part, matrix: new THREE.Matrix4().multiplyMatrices(scratchInv, part.matrixWorld) });
+      now.push(part.id);
+    }
+    let same = now.length === movingStillWas.length;
+    for (let i = 0; same && i < now.length; i++) same = now[i] === movingStillWas[i];
+    if (!same) {
+      movingStillWas = now;
+      if (!movingStill && parts.length > 0) {
+        movingStill = makeStillShape(roughTable, false, sheetOfStill());
+        movingStill.mesh.name = MOVING_STILL_NAME;
+        movingStill.mesh.frustumCulled = false;
+        group.add(movingStill.mesh);
+      }
+      if (movingStill) movingStill.set(parts);
+    }
+    if (movingStill) movingStill.mesh.visible = activePropsGroup.visible && movingStill.count().triangles > 0;
   };
 
   // The one still shape: what puts a resting plain thing in it and takes it out.
@@ -2568,6 +2658,7 @@ export const buildShopScene = (
     }
     if (oneShadow !== "off") syncShadowShape(list, leftShadowShape);
     if (oneStill !== "off") syncStillShape(list, leftStillShape);
+    syncMovingStill(list);
   };
 
   // The struck flare's light, glare, sparks and smoke (world.shop.flare).
@@ -2576,6 +2667,19 @@ export const buildShopScene = (
   const printPictures = buildPrintPictures(group, cfg);
   // The paper coming out of the camera's slot while a print is on its way (world.shop.prints; src/shop/slotpaper.ts).
   const slotPaper = buildSlotPaper(group, stage.tier === "rough" ? ROUGH_THINGS_CAST_SHADOW : true, cfg);
+  if (oneShadow !== "off" && slotPaper.mesh.castShadow) {
+    // The paper's casters, read with its own depth material set by (castersOf takes no shape that has one): in
+    // the one moving shadow shape the paper is drawn with that shape's material and not with its own.
+    const depth = slotPaper.mesh.customDepthMaterial;
+    slotPaper.mesh.customDepthMaterial = undefined;
+    const casters = castersOf(slotPaper.mesh);
+    slotPaper.mesh.customDepthMaterial = depth;
+    if (casters && casters.index.length > 0) {
+      paperCasters = casters;
+      paperMesh = slotPaper.mesh;
+      slotPaper.mesh.castShadow = false;
+    }
+  }
 
   return {
     group,
@@ -2627,6 +2731,7 @@ export const buildShopScene = (
       flareFx.draw(showBenchProps ? ({ ...world, shop: { ...world.shop, flare: null } } as World) : world, _frame);
       printPictures.draw(world, _frame);
       slotPaper.draw(world);
+      syncMovingShadow();
 
       const hc = benchOverride?.cardPose
         ? null
@@ -2766,6 +2871,10 @@ export const buildShopScene = (
       thingModels.clear();
       if (shadowShape) shadowShape.dispose();
       shadowShape = null;
+      if (movingShadow) movingShadow.dispose();
+      movingShadow = null;
+      if (movingStill) movingStill.dispose();
+      movingStill = null;
       if (stillShape) stillShape.dispose();
       stillShape = null;
       if (stillSheet) stillSheet.dispose();
