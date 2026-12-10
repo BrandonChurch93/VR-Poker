@@ -1,0 +1,12 @@
+RUN 1 6:07:24 PM load 5.58 beside it: 3 job(s) of body-wholestep in wt5
+DRAW COST film: sal.draw 1.047 ms a tick (1047.2 ms over 1000 ticks of night.first seed 9; the bar 2 ms a tick)
+DRAW COST rough: sal.draw 0.845 ms a tick (844.7 ms over 1000 ticks of night.first seed 9; the bar 1.6 ms a tick)
+     ✓ film: sal.draw stays <= 2 ms/tick across 1000 ticks of night.first seed 9  2610ms
+     ✓ rough: sal.draw stays <= 1.6 ms/tick across 1000 ticks of night.first seed 9  1612ms
+      Tests  2 passed | 3 skipped (5)
+RUN 2 6:07:33 PM load 5.29 beside it: 3 job(s) of body-wholestep in wt5
+DRAW COST film: sal.draw 1.018 ms a tick (1018.4 ms over 1000 ticks of night.first seed 9; the bar 2 ms a tick)
+DRAW COST rough: sal.draw 0.797 ms a tick (796.8 ms over 1000 ticks of night.first seed 9; the bar 1.6 ms a tick)
+     ✓ film: sal.draw stays <= 2 ms/tick across 1000 ticks of night.first seed 9  2531ms
+     ✓ rough: sal.draw stays <= 1.6 ms/tick across 1000 ticks of night.first seed 9  1555ms
+      Tests  2 passed | 3 skipped (5)

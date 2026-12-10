@@ -1,0 +1,8 @@
+TREE /home/user/workspace/wt5 HEAD f8d86ae2cec4d47e5a9b2a980e13c98bff53d654 changed: M  src/scenes/sal/puppet/system.ts;
+START 5:50:03 PM
+MENTURN seed 1987 rough: to tick 81840, 65 rows, 0 log rows
+ ✓ |unit| tests/zz_menturn.old.test.ts (1 test) 58199ms
+     ✓ rough, seed 1987  58197ms
+   Duration  66.69s (transform 6.99s, setup 0ms, import 8.07s, tests 58.20s, environment 0ms)
+EXIT 0
+END 5:51:13 PM

@@ -1,0 +1,24 @@
+{
+ "head": "f8d86ae2cec4d47e5a9b2a980e13c98bff53d654",
+ "seed": 2,
+ "list": "the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.)",
+ "lastTick": 3000,
+ "ticks": 3000,
+ "men": {
+  "texts": 3000,
+  "chars": 12344879,
+  "sha256": "058b6923cad60a95395146841af2460c603479087bd40acfb4d456ca01626af1",
+  "spanKeys": 18517,
+  "bareChars": 12157585,
+  "bareSha256": "0e9c28c840491a5e58721768455cb3fde8c1ef8a467fb391082c0f519701d236"
+ },
+ "world": {
+  "every": 4,
+  "texts": 750,
+  "chars": 42023446,
+  "sha256": "0946fb28b1e62cdd9903d644197eeaf4997b7a24709bbf9dbd1ab8fa2f834386",
+  "spanKeys": 4636,
+  "bareChars": 41976555,
+  "bareSha256": "c1524286b3e5e4212c81b19c06e2ad667bbfc5bf9a803fbb43d86262816ac8c5"
+ }
+}

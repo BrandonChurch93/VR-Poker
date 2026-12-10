@@ -1,0 +1,11 @@
+
+ RUN  v4.1.12 /home/user/workspace/wt5
+
+ ✓ |unit| tests/zz_sipwhy2.test.ts (1 test) 1918ms
+     ✓ reads  1044ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:00:09
+   Duration  4.41s (transform 1.79s, setup 0ms, import 2.18s, tests 1.92s, environment 0ms)
+
