@@ -20,8 +20,10 @@ for tier in film rough; do
   # a fit that names "teethNodes" has its two rows of teeth laid out of the head's draw as draws of their own,
   # teeth_upper and teeth_lower (pipeline/mouth/teeth_nodes.py, B2348 (5))
   if python3 -c "import json,sys; sys.exit(0 if json.load(open('$here/fit/$man.json')).get('teethNodes') else 1)"; then
+    # SCRATCH td2 (B5889): a fit that also names "teethOne" has the two rows laid as ONE draw of that name (teeth_nodes.py --one)
+    one="$(python3 -c "import json; print(json.load(open('$here/fit/$man.json')).get('teethOne') or '')")"
     python3 "$here/teeth_nodes.py" "$root/public/assets/men/$man-head.$tier.glb" "$tmp/$man-head.$tier.nodes.glb" \
-      --material "$(python3 -c "import json; print(json.load(open('$here/fit/$man.json'))['teethNodes'])")" --report "$here/built/$man.$tier.nodes.json" >/dev/null
+      --material "$(python3 -c "import json; print(json.load(open('$here/fit/$man.json'))['teethNodes'])")" --report "$here/built/$man.$tier.nodes.json" ${one:+--one "$one"} >/dev/null
     cp "$tmp/$man-head.$tier.nodes.glb" "$root/public/assets/men/$man-head.$tier.glb"
   fi
   echo "$man $tier: $(sha256sum "$root/public/assets/men/$man-head.$tier.glb" | cut -c1-64) $(stat -c %s "$root/public/assets/men/$man-head.$tier.glb") B"
