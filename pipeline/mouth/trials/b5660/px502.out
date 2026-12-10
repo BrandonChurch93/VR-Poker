@@ -1,0 +1,36 @@
+px502.py (WORDS_t3.md (a)): the lay, the widest speech, close 13.3 degrees
+==== THE TRIAL's file VT99f: /dev/shm/mi/vt99/VT99f/vince-head.film.glb
+px x 650, y 501: cells by part {'lining': 16}: the lining
+      43036 lining 16 cells, rows [24436, 24437, 24449], depth 1161.45..1161.47 mm
+px x 651, y 501: cells by part {'lining': 16}: the lining
+      43036 lining 4 cells, rows [24436, 24437, 24449], depth 1161.44..1161.45 mm
+      43037 lining 12 cells, rows [24437, 24438, 24449], depth 1161.44..1161.46 mm
+px x 650, y 502: cells by part {'tongue': 16}: the tongue's edge (a tongue triangle with a side on the outline)
+      42504 tongue 16 cells, rows [24162, 24163, 24150], depth 1161.37..1161.38 mm, sides on the tongue's outline as seen: 1 of 3; px of its three points: (653.7, 501.9), (614.0, 503.2), (653.5, 514.1)
+px x 651, y 502: cells by part {'tongue': 16}: the tongue's edge (a tongue triangle with a side on the outline)
+      42504 tongue 16 cells, rows [24162, 24163, 24150], depth 1161.36..1161.37 mm, sides on the tongue's outline as seen: 1 of 3; px of its three points: (653.7, 501.9), (614.0, 503.2), (653.5, 514.1)
+px x 650, y 503: cells by part {'tongue': 16}: the tongue's edge (a tongue triangle with a side on the outline)
+      42504 tongue 16 cells, rows [24162, 24163, 24150], depth 1161.37..1161.38 mm, sides on the tongue's outline as seen: 1 of 3; px of its three points: (653.7, 501.9), (614.0, 503.2), (653.5, 514.1)
+px x 651, y 503: cells by part {'tongue': 16}: the tongue's edge (a tongue triangle with a side on the outline)
+      42504 tongue 16 cells, rows [24162, 24163, 24150], depth 1161.37..1161.38 mm, sides on the tongue's outline as seen: 1 of 3; px of its three points: (653.7, 501.9), (614.0, 503.2), (653.5, 514.1)
+beside: the first line of px (from the top, in px with quarters) where a cell is tongue, in the columns x 648..653: 502.00, 502.00, 502.00, 502.00, 502.00, 502.00
+==== beside: TODAY's file VT96f: /dev/shm/mi/vt96/made/vince-head.film.glb
+px x 650, y 501: cells by part {'lining': 16}: the lining
+      43036 lining 16 cells, rows [24436, 24437, 24449], depth 1161.35..1161.37 mm
+px x 651, y 501: cells by part {'lining': 16}: the lining
+      43036 lining 4 cells, rows [24436, 24437, 24449], depth 1161.34..1161.35 mm
+      43037 lining 12 cells, rows [24437, 24438, 24449], depth 1161.34..1161.36 mm
+px x 650, y 502: cells by part {'lining': 16}: the lining
+      43036 lining 16 cells, rows [24436, 24437, 24449], depth 1161.36..1161.38 mm
+px x 651, y 502: cells by part {'tongue': 4, 'lining': 12}: a mix: {'tongue': 4, 'lining': 12}; its tongue triangle is on the tongue's outline
+      42504 tongue 4 cells, rows [24162, 24163, 24150], depth 1161.36..1161.36 mm, sides on the tongue's outline as seen: 1 of 3; px of its three points: (653.7, 501.9), (614.0, 503.2), (653.5, 514.1)
+      43036 lining 4 cells, rows [24436, 24437, 24449], depth 1161.35..1161.36 mm
+      43037 lining 8 cells, rows [24437, 24438, 24449], depth 1161.35..1161.37 mm
+px x 650, y 503: cells by part {'tongue': 3, 'lining': 13}: a mix: {'tongue': 3, 'lining': 13}; its tongue triangle is on the tongue's outline
+      42504 tongue 3 cells, rows [24162, 24163, 24150], depth 1161.38..1161.38 mm, sides on the tongue's outline as seen: 1 of 3; px of its three points: (653.7, 501.9), (614.0, 503.2), (653.5, 514.1)
+      43036 lining 13 cells, rows [24436, 24437, 24449], depth 1161.37..1161.38 mm
+px x 651, y 503: cells by part {'tongue': 7, 'lining': 9}: a mix: {'tongue': 7, 'lining': 9}; its tongue triangle is on the tongue's outline
+      42504 tongue 7 cells, rows [24162, 24163, 24150], depth 1161.37..1161.37 mm, sides on the tongue's outline as seen: 1 of 3; px of its three points: (653.7, 501.9), (614.0, 503.2), (653.5, 514.1)
+      43036 lining 7 cells, rows [24436, 24437, 24449], depth 1161.36..1161.37 mm
+      43037 lining 2 cells, rows [24437, 24438, 24449], depth 1161.36..1161.37 mm
+beside: the first line of px (from the top, in px with quarters) where a cell is tongue, in the columns x 648..653: 502.00, 502.00, 505.50, 503.25, 502.00, 502.00
