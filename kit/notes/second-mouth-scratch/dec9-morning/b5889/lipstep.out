@@ -1,0 +1,5 @@
+older in.film.glb, newer donnie-head.film.glb: points in the box 18, paired at rest 18
+   mouthLowerDownLeft: the step in y, the older file 0.00 mm in the mean (0.00 to 0.00); the newer file -1.44 mm in the mean (-5.30 to 0.00)
+   mouthLowerDownRight: the step in y, the older file 0.00 mm in the mean (0.00 to 0.00); the newer file -1.41 mm in the mean (-5.38 to 0.00)
+   jawOpen: the step in y, the older file -6.02 mm in the mean (-6.54 to -5.77); the newer file -6.02 mm in the mean (-6.54 to -5.77)
+   mouthSmileLeft: the step in y, the older file 3.34 mm in the mean (2.45 to 4.83); the newer file 3.34 mm in the mean (2.45 to 4.83)
