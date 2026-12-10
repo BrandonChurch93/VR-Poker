@@ -167,6 +167,7 @@ the let-go). No render, no paid call.
 ## Whose hold the rule reads (the lead's B5649 (2)), 21:45 MT
 
 The rule stays for any source that names, as built; it is not narrowed to scripted hands. A mouse that keeps its
-button down after the table ends a hold does not take the thing again until the button has been let up once (the
-source names null) or it names another thing. A controller and a tracked hand name nothing today, so the rule does
+button down after the table ends a hold does not take the thing again (MEASURED, row (T2): 0 of 60 ticks); as for
+a script, the name is given its hold again only after the source has named null or another thing once (rows (T6),
+(T7), driven by a script; no row drives a mouse through that second half). A controller and a tracked hand name nothing today, so the rule does
 not read them. What a tracked hand does stays UNKNOWN (B5363).
