@@ -32,6 +32,8 @@ export const OWN_POSE: Readonly<
       readonly pivotLocalM?: readonly [number, number, number];
       /** B5915 (2): jaw-only extra mouth-hold jawOpen downward ride (metres at jawOpen=1, scaled by clip weight). */
       readonly extraJawYM?: number;
+      /** B5937 (3): jaw-only extra mouth-hold jawOpen sideways (+X, head-local left) ride (metres at jawOpen=1, scaled by clip weight). */
+      readonly extraJawXM?: number;
       readonly taperInner?: {
         readonly axis: readonly [number, number, number];
         readonly tipScale: number;
@@ -50,6 +52,7 @@ export const OWN_POSE: Readonly<
     mouthExtraTurnZRad: (10.5 * Math.PI) / 180,
     pivotLocalM: [-0.012004, -0.001939, 0.006899],
     extraJawYM: -0.0050,
+    extraJawXM: 0.0455,
   },
   Vince: {
     offsetM: [-0.007636, -0.000299, -0.004902],

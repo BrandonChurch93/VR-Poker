@@ -55,6 +55,7 @@ export interface Head {
     mouthExtraTurnZRad?: number;
     pivotLocalM?: readonly [number, number, number];
     extraJawYM?: number;
+    extraJawXM?: number;
     mouthExtraClipWeight?: number;
     /** null: in the mouth, riding the lip. "L" or "R": in that hand (`moveOwnThing` in body.ts); `applyFace` then leaves it alone. */
     heldBy: "L" | "R" | null;
@@ -178,6 +179,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
                 mouthExtraTurnZRad: OWN_POSE[man]!.mouthExtraTurnZRad,
                 pivotLocalM: OWN_POSE[man]!.pivotLocalM,
                 ...(OWN_POSE[man]!.extraJawYM ? { extraJawYM: OWN_POSE[man]!.extraJawYM } : {}),
+                ...(OWN_POSE[man]!.extraJawXM ? { extraJawXM: OWN_POSE[man]!.extraJawXM } : {}),
                 mouthExtraClipWeight: 1,
               }
             : {}),
@@ -222,8 +224,9 @@ export const applyFace = (head: Head, face: Face): void => {
       const dx = px - (px * c - py * s);
       const dy = py - (px * s + py * c);
       const jw = face.shapes.jawOpen ?? 0;
+      const jx = (head.own.extraJawXM ?? 0) * jw * cw;
       const jy = (head.own.extraJawYM ?? 0) * jw * cw;
-      basePos = [head.own.handRest[0] + dx, head.own.handRest[1] + dy + jy, head.own.handRest[2]];
+      basePos = [head.own.handRest[0] + dx + jx, head.own.handRest[1] + dy + jy, head.own.handRest[2]];
       ownZQuat.setFromAxisAngle(Z_AXIS, theta);
       head.own.node.quaternion.copy(head.own.handRestTurn).multiply(ownZQuat);
       if (!head.own.rideM) head.own.node.position.set(basePos[0], basePos[1], basePos[2]);
