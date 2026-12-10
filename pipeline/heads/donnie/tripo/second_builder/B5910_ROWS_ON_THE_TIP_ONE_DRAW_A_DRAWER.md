@@ -161,3 +161,27 @@ not write its drawer; STATED from my notes: swiftshader.
 
 No row's box has moved off its part at the tip's turn. No read names
 a cause in the head file itself: the one build stays unspent.
+
+## My own tree on gl, one draw, beside the tip's gl (MEASURED, job 1099)
+
+My tree's page 3ee7ed37, the same pair, the rows' own tools, gl.
+Reports in b5910/own_gl/. Far eye first, near eye second, as (ball
+px; two px inside the ends: columns, lower, upper, crossed).
+
+| row | tip gl | own gl |
+|---|---|---|
+| held, rough | (450; 35, 1.0, 0.5, 0), (479; 37, 1.0, 0.5, 0) | (396; 30, 1.0, 0.5, 0), (488; 38, 0.5, 1.0, 0) |
+| held, film | (444; 35, 1.0, 0.5, 0), (469; 37, 0.5, 0.5, 0) | (419; 31, 1.0, 1.0, 0), (509; 39, 0.5, 0.5, 0) |
+| cards, rough | (127; 10, 1.0, 3.0, 5), (231; 26, 1.0, 4.0, 6) | (144; 10, 1.0, 0.5, 0), (270; 25, 1.0, 0.5, 0) |
+| cards, film | (119; 9, 1.5, 3.5, 4), (218; 26, 1.0, 4.0, 9) | (138; 9, 1.0, 0.5, 0), (261; 26, 1.0, 0.5, 0) |
+| cards, ball seen away from the opening | rough 2, film 0 | rough 0, film 0 |
+| blink, ball px showing | rough 0, 0; film 0, 0 | rough 0, 0; film 0, 0 |
+| cards, lamp's highlight px the lamp reader leaves out | rough 0, film 57 | rough 0, film 0 |
+
+Read like for like on gl: the cards look's cells are NOT MET on the
+tip and MET on my tree, both tiers; the rough cards look shows 2
+ball px away from the opening on the tip and 0 on my tree (the row
+above that said "rough as own" stood beside my one-drawer record).
+The lamp reader finds a highlight on the tip's film draw (57 px)
+and none on my tree's film draw. The eye's box at the cards look is
+the same on both pages within 1 px.

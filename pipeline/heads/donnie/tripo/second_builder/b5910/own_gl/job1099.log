@@ -1,0 +1,18 @@
+start 9:58:25 AM free 2815 MB; page 3ee7ed37, 0 files differing
+0ede6f9a  /dev/shm/t/w7.rough.glb
+ecafd11e  /dev/shm/t/w7.film.glb
+7d6c4562  /dev/shm/rr3/t9/wb.rough.glb
+eb524caf  /dev/shm/rr3/t9/wb.film.glb
+n.held.rough.26.gl exit 0 9:58:41 AM
+wb.held.rough.26.gl exit 0 9:58:53 AM
+cards.rough.gl exit 0 9:59:20 AM
+blink.rough.gl exit 0 9:59:46 AM
+pagerows rough gl exit 0 9:59:56 AM
+cards rough lamp left out exit 0 10:00:00 AM
+n.held.film.26.gl exit 0 10:00:33 AM
+wb.held.film.26.gl exit 0 10:01:00 AM
+cards.film.gl exit 0 10:02:41 AM
+blink.film.gl exit 0 10:04:27 AM
+pagerows film gl exit 0 10:04:36 AM
+cards film lamp left out exit 0 10:04:40 AM
+trees: j2 0 main-tracked 0 files differing; free 2815 MB; done 10:04:40 AM
