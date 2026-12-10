@@ -988,3 +988,4 @@ State at 12:29 PM MT, Dec 9:
   every place); with --flat use ring_still_root_named_flat_by_bit_planes.mjs and flat_parts_px_in_a_box_by_bit_planes.py. The
   older tool and flat_parts_px_in_a_box.py name nothing on the tip. Results: B5863_STILL_TOOL_ON_THE_TIP_AND_THE_COLLAR.md.
   Stills in /dev/shm/rr3/t2 and t3. Next queue number 1088.
+- 7:40 AM Dec 10: B5878 read: rows through the close place, the turn's commits, collar parts; file B5878_ROWS_...md; job 1089 done; next queue number 1090; no build, no head file changed.

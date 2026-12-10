@@ -1,0 +1,87 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/flat_parts_px_in_a_box_by_bit_planes.py",
+ "still": "/dev/shm/rr3/t5/own.rough.png",
+ "stillSha256": "e97a096216b1278537a6f80a4ecc7e4fe8401e56ca668606154ab025183b5b8c",
+ "planes": 7,
+ "checkout": {
+  "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "head": {
+  "file": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "timesAsked": 1
+ },
+ "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look on [0,1.32,0.85] from [0,1.32,0.85] (the three from-points) since 1080; still of view eyes",
+ "face": "rest, the look held on the place given",
+ "box": [
+  215,
+  225,
+  284,
+  284
+ ],
+ "pxInTheBox": 4200,
+ "pxOfNoDraw": 0,
+ "pxAtAnEdgeNotSure": 15,
+ "darkUnder": 40.0,
+ "darkPxInTheBox": 307,
+ "darkPxAtAnEdgeNotSure": 0,
+ "darkPxOfNoDraw": 0,
+ "partsInTheScene": 76,
+ "wholeStillPlanes": {
+  "lightestBlackUnder96": 0.0,
+  "darkestWhiteOver160": 196.7,
+  "pxBetween": 2690
+ },
+ "rows": [
+  {
+   "px": 3812,
+   "darkPx": 190,
+   "litMeanRgb": [
+    205.5,
+    140.0,
+    111.7
+   ],
+   "boxOfItsPx": [
+    215,
+    225,
+    284,
+    284
+   ],
+   "part": {
+    "number": 51,
+    "name": "head",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_face",
+    "points": 6677
+   }
+  },
+  {
+   "px": 373,
+   "darkPx": 117,
+   "litMeanRgb": [
+    128.2,
+    97.3,
+    88.2
+   ],
+   "boxOfItsPx": [
+    229,
+    253,
+    260,
+    267
+   ],
+   "part": {
+    "number": 50,
+    "name": "eyeball_R",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_eye",
+    "points": 110
+   }
+  }
+ ]
+}

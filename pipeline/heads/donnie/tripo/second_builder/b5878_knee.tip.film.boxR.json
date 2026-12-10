@@ -1,0 +1,111 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/flat_parts_px_in_a_box_by_bit_planes.py",
+ "still": "/dev/shm/rr3/t5/tip.film.png",
+ "stillSha256": "1d5da7affaf5ad82fa858be340ccca3f0384a6072de7e23580e0998b6f246169",
+ "planes": 7,
+ "checkout": {
+  "commit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+  "parents": [
+   "c8063a7a5fe19f862666ad942f0b52f6fddb541a",
+   "a9bedd2b715db1334b20bc09f810c0a89e84951c"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "head": {
+  "file": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+  "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+  "is": "the checkout's own"
+ },
+ "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look on [0,1.32,0.85] from [0,1.32,0.85] (the three from-points) since 1080; still of view eyes",
+ "face": "rest, the look held on the place given",
+ "box": [
+  315,
+  225,
+  384,
+  284
+ ],
+ "pxInTheBox": 4200,
+ "pxOfNoDraw": 0,
+ "pxAtAnEdgeNotSure": 23,
+ "darkUnder": 40.0,
+ "darkPxInTheBox": 415,
+ "darkPxAtAnEdgeNotSure": 0,
+ "darkPxOfNoDraw": 0,
+ "partsInTheScene": 123,
+ "wholeStillPlanes": {
+  "lightestBlackUnder96": 60.0,
+  "darkestWhiteOver160": 167.0,
+  "pxBetween": 2963
+ },
+ "rows": [
+  {
+   "px": 3785,
+   "darkPx": 220,
+   "litMeanRgb": [
+    194.2,
+    126.7,
+    98.4
+   ],
+   "boxOfItsPx": [
+    315,
+    225,
+    384,
+    284
+   ],
+   "part": {
+    "number": 85,
+    "name": "head",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_face",
+    "points": 12499
+   }
+  },
+  {
+   "px": 360,
+   "darkPx": 195,
+   "litMeanRgb": [
+    86.9,
+    54.3,
+    44.9
+   ],
+   "boxOfItsPx": [
+    355,
+    254,
+    384,
+    269
+   ],
+   "part": {
+    "number": 82,
+    "name": "eyeball_L",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_eye",
+    "points": 434
+   }
+  },
+  {
+   "px": 32,
+   "darkPx": 0,
+   "litMeanRgb": [
+    169.8,
+    108.5,
+    87.7
+   ],
+   "boxOfItsPx": [
+    354,
+    253,
+    384,
+    269
+   ],
+   "part": {
+    "number": 87,
+    "name": "teeth_lower",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_teeth",
+    "points": 804
+   }
+  }
+ ]
+}

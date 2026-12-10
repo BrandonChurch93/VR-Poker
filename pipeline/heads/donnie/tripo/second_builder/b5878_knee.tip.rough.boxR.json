@@ -1,0 +1,88 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/flat_parts_px_in_a_box_by_bit_planes.py",
+ "still": "/dev/shm/rr3/t5/tip.rough.png",
+ "stillSha256": "4c3fc15d59ffcf93c31a0b46d12ff662da208b91a26ca64cdb17aedb93d4a5b9",
+ "planes": 7,
+ "checkout": {
+  "commit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+  "parents": [
+   "c8063a7a5fe19f862666ad942f0b52f6fddb541a",
+   "a9bedd2b715db1334b20bc09f810c0a89e84951c"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "head": {
+  "file": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "is": "the checkout's own"
+ },
+ "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look on [0,1.32,0.85] from [0,1.32,0.85] (the three from-points) since 1080; still of view eyes",
+ "face": "rest, the look held on the place given",
+ "box": [
+  315,
+  225,
+  384,
+  284
+ ],
+ "pxInTheBox": 4200,
+ "pxOfNoDraw": 0,
+ "pxAtAnEdgeNotSure": 14,
+ "darkUnder": 40.0,
+ "darkPxInTheBox": 391,
+ "darkPxAtAnEdgeNotSure": 0,
+ "darkPxOfNoDraw": 0,
+ "partsInTheScene": 77,
+ "wholeStillPlanes": {
+  "lightestBlackUnder96": 0.0,
+  "darkestWhiteOver160": 196.7,
+  "pxBetween": 2679
+ },
+ "rows": [
+  {
+   "px": 3826,
+   "darkPx": 211,
+   "litMeanRgb": [
+    193.6,
+    126.5,
+    98.7
+   ],
+   "boxOfItsPx": [
+    315,
+    225,
+    384,
+    284
+   ],
+   "part": {
+    "number": 51,
+    "name": "head",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_face",
+    "points": 6785
+   }
+  },
+  {
+   "px": 360,
+   "darkPx": 180,
+   "litMeanRgb": [
+    95.7,
+    66.8,
+    60.7
+   ],
+   "boxOfItsPx": [
+    355,
+    254,
+    384,
+    269
+   ],
+   "part": {
+    "number": 49,
+    "name": "eyeball_L",
+    "kind": "Mesh",
+    "under": "donnie_head < Scene < donnie_head_mount < head < neck < chest < spine_2 < spine_1",
+    "material": "donnie_clay_eye",
+    "points": 110
+   }
+  }
+ ]
+}
