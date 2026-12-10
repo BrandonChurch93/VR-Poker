@@ -1,0 +1,27 @@
+band.out, the second mouth's builder, Dec 10, read at 12:59 PM MT. Line 4 by files at rest: whose cut the seven slivers are. No draw, no build. Disk 3,265 MB before it.
+MEASURED: python3 -B t2_band.py /tmp/t2d/gl /tmp/t2d/piece.rough.npz base.rough.695d329a=<glb> tip.rough.6d6ee6fb=<glb>
+The piece file: sha256 f0c6d5d6, the same bytes as /tmp/l9/tool/built/piece.rough.npz, which make_piece.py of bcbbbe7c wrote as it lies in the run of B5957 (4) (sha256sum of both).
+The fit pipeline/mouth/fit/donnie.json of bcbbbe7c names no zigsShut and no crackUnderMm (python3 json read: both null); the rough report's closedCracks tips: none. Sal's fit names zigsShut for rough at turns 0.36 to 0.38 and 0.33 to 0.345.
+
+the piece before any fit (/tmp/t2d/piece.rough.npz): points 517, triangles 802; part 5: points 43, triangles 70; its first ring 14 points; span of v [71.0, 46.26, 78.2]
+   its part-5 triangles as the model wrote them, in the piece's own size (x 1 to mm): slivers 0 of 70; the least height over the longest edge 0.112; longest edge 13.2 to 46.2 mm
+base.rough.695d329a: part 5: points 78, of them on a skin point (under 0.001 mm; the loop's copies) 35, the others 43; triangles 119: with 0 copies 70, 1 copy 14, 2 copies 35, 3 copies 0
+   slivers 7: in the band (1 or 2 copies) 7, in the hollow's own (0 copies) 0, all copies 0
+      triangle 11799: copies 2; longest edge 28.03 mm, height 1.464 mm; its short edge 3.340 mm lies between two copies (two loop points side by side); depth z of its copies [28.3, 28.8], of its other points [13.0] head-file mm
+      triangle 11811: copies 2; longest edge 18.89 mm, height 0.974 mm; its short edge 1.124 mm lies between two copies (two loop points side by side); depth z of its copies [15.4, 15.2], of its other points [1.8] head-file mm
+      triangle 11812: copies 2; longest edge 18.89 mm, height 1.313 mm; its short edge 1.511 mm lies between two copies (two loop points side by side); depth z of its copies [15.2, 13.9], of its other points [1.8] head-file mm
+      triangle 11817: copies 2; longest edge 10.15 mm, height 0.662 mm; its short edge 3.532 mm lies between two copies (two loop points side by side); depth z of its copies [17.1, 19.3], of its other points [11.9] head-file mm
+      triangle 11835: copies 2; longest edge 18.75 mm, height 0.409 mm; its short edge 0.566 mm lies between two copies (two loop points side by side); depth z of its copies [15.2, 15.5], of its other points [1.3] head-file mm
+      triangle 11836: copies 2; longest edge 19.14 mm, height 0.400 mm; its short edge 0.566 mm lies between two copies (two loop points side by side); depth z of its copies [15.5, 15.8], of its other points [1.3] head-file mm
+      triangle 11837: copies 2; longest edge 19.14 mm, height 0.868 mm; its short edge 0.887 mm lies between two copies (two loop points side by side); depth z of its copies [15.8, 15.2], of its other points [1.3] head-file mm
+   the band whole: 49 triangles, longest edge 2.6 to 30.3 mm (median 21.5); the hollow's own: 70 triangles, slivers 0
+tip.rough.6d6ee6fb: part 5: points 78, of them on a skin point (under 0.001 mm; the loop's copies) 35, the others 43; triangles 119: with 0 copies 70, 1 copy 14, 2 copies 35, 3 copies 0
+   slivers 7: in the band (1 or 2 copies) 7, in the hollow's own (0 copies) 0, all copies 0
+      triangle 11799: copies 2; longest edge 28.03 mm, height 1.464 mm; its short edge 3.340 mm lies between two copies (two loop points side by side); depth z of its copies [28.3, 28.8], of its other points [13.0] head-file mm
+      triangle 11811: copies 2; longest edge 18.89 mm, height 0.974 mm; its short edge 1.124 mm lies between two copies (two loop points side by side); depth z of its copies [15.4, 15.2], of its other points [1.8] head-file mm
+      triangle 11812: copies 2; longest edge 18.89 mm, height 1.313 mm; its short edge 1.511 mm lies between two copies (two loop points side by side); depth z of its copies [15.2, 13.9], of its other points [1.8] head-file mm
+      triangle 11817: copies 2; longest edge 10.15 mm, height 0.662 mm; its short edge 3.532 mm lies between two copies (two loop points side by side); depth z of its copies [17.1, 19.3], of its other points [11.9] head-file mm
+      triangle 11835: copies 2; longest edge 18.75 mm, height 0.409 mm; its short edge 0.566 mm lies between two copies (two loop points side by side); depth z of its copies [15.2, 15.5], of its other points [1.3] head-file mm
+      triangle 11836: copies 2; longest edge 19.14 mm, height 0.400 mm; its short edge 0.566 mm lies between two copies (two loop points side by side); depth z of its copies [15.5, 15.8], of its other points [1.3] head-file mm
+      triangle 11837: copies 2; longest edge 19.14 mm, height 0.868 mm; its short edge 0.887 mm lies between two copies (two loop points side by side); depth z of its copies [15.8, 15.2], of its other points [1.3] head-file mm
+   the band whole: 49 triangles, longest edge 2.6 to 30.3 mm (median 22.1); the hollow's own: 70 triangles, slivers 0
