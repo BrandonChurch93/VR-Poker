@@ -6247,3 +6247,4 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - (1773) to the lead at 3:00 PM (the reload file's three reads alone); one low mail to the page's builder with the B4478 (2) values (B4978 (2)). (1774) to the lead at 3:02 PM (the placer).
 - A slip: the clock read of 3:01:30 PM stood in a block with other commands; it is written nowhere else.
 - Clock read: 3:02:36 PM.
+- The print of the unread top: `kit/notes/whole_game_join_tools/red_rows.0743e0b4.print.txt` (written after a clock read of 3:03:25 PM): 33 against 36 by value, the red-by-turns class beside the count with each reading of each file by hash (B5973 (2)), the placer seed 2 by name off the list. The 24 unit rows stand there by reckoning, NOT READ on the hash yet.

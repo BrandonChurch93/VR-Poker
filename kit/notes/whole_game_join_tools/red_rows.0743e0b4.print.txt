@@ -1,0 +1,70 @@
+RED ROWS BY NAME ON THE UNREAD TOP 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (Z132, agent/whole-game-upper-unread-2 since 2:24 PM MT, Dec 10, 2026), each with its owner.
+Written by the joiner after a clock read of 3:03:25 PM MT, Dec 10, 2026. This hash is NOT the tip: the tip agent/whole-game-upper stays 3d532969e4cbbdee711ac2e2ff9962a75e84be64. Nothing here goes to main (B5973 (1)).
+THE COUNT: 33 against 36 by value (B5973 (1)). 24 unit rows and 9 browser rows: the 35 of 3d532969 (red_rows.3d532969.print.txt) less two, tests/table.loosesteps and tests/table.fansteps (rough, the whole night of seed 2), which read green on this hash.
+THE LINK ABOVE THE TIP: Z132 = a merge of its own of b263872d0a4915f5b54684204e799cccf50903e7 (the first table builder's; one file, src/scenes/table/cards.ts +9 -2) on 3d532969. No made file moved; no head file laid.
+WHICH OF THE 33 ARE READ ON THIS HASH:
+ - The 9 browser rows (rows 6, 7, 8, 9, 12, 26, 27, 28, 29 below): STATED by the third reader (2:34 and 2:45 PM, his first whole of the browser group on this hash, still running: 8 of 83 files ended at 2:58 PM): all nine red with the values of 3d532969 (the film reload 63.806 s here).
+ - The 24 unit rows: NOT READ on this hash yet by anyone; they stand here by reckoning from 3d532969 (the link changes one file of the table). The back reader's unit whole on this hash is running (STATED by him: begun about 2:38 PM, end near 4:11 PM).
+ - The two table rows that left the list: MEASURED green by me (tests/table.loosesteps, unit, 1 file, 1 of 1, 212.87 s, largest step 58.6 mm; tests/table.fansteps, unit, 1 file, 6 of 6, 291.27 s) and STATED green by the back reader (`tests/table.` unit + nights, 85 files, 1,047 rows, 1,046 passed, 0 failed, 1 expected failure).
+OTHER READS ON THIS HASH, MEASURED by me: tsc exit 0; the three alone (1 file each) 5 of 5, 12 of 12, 6 of 6; record check 15 named, 0 differ; approved 15 OK.
+Values of the rows below are those of 3d532969 unless a value is given for this hash above.
+
+SAL'S HEAD (/root/head_try2_depth_six), 9 rows
+ 1. tests/scene.sal.lip-rim.test.ts, film: 3.19 mm against 3.
+ 2. tests/scene.sal.rough-lid-dots-and-crease.test.ts, B2474 (3)(a): rough R outer upper lid dark dot px 1 against 0.
+ 3. the same file, B2474 (3)(b): rough R rim p10 lum 129.6586 against at most 98.
+ 4. tests/head.sal-b4038-laugh-lower-row.test.ts, rough level: 0.207 against at least 0.25.
+ 5. the same file, rough seat: 0.226 against at least 0.25.
+ 6. tests/scene.sal.lid-rim.browser.test.ts line 259: blink_half eyeL(vR) rough 189.5 > film 174.2 + 15 (diff +15.3).
+ 7. tests/scene.sal.lower-lip-step.browser.test.ts line 313: film steepest 8-col fall 12 against 7.9.
+ 8. tests/scene.sal.b2701-iris-lower-arc.browser.test.ts line 193, film: notch 2 px on both eyes against 1 px.
+ 9. the same file, rough: eyeR notch 2 px against 1 px.
+
+THE FIRST MOUTH (/root/mouth_inside_builder), 3 rows
+10. tests/pipeline.mouth.bytes.test.ts, sal rough: the landed file's sha256 is not what his fit builds (B5191 (4): the refit comes as ONE commit).
+11. the same file, sal film: the same.
+12. tests/faces.sal-laugh-eye-arch.test.ts line 333, film: eyeL sag/w 0.05012 against 0.05.
+
+THE SECOND MOUTH (/root/mouth_builder_second), 1 row
+13. tests/scene.donnie.mouth-inside.test.ts, film: lower row 12 px against 19, 0.6316 against 0.58. (B5586 (1): stays red by name.)
+
+VINCE'S HEAD (/root/vince_head_second), 10 rows
+14 to 23. tests/faces.head.vince.test.ts: 10 rows, 5 on the film head and 5 on the rough head (on each: the toothpick beside F2's in its four cells; in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip, -0.00194 film and -0.00246 rough against -0.0003; at every tenth of the laugh's rise the middle line; the inner end hidden; in his closed faces the toothpick comes out between the lips). The 11th of the tip's list, the film head's row "at rest none of the mouth's light parts shows between the lips", is green since 85a2bb58.
+
+THE MEN (/root/generated_men_builder), 2 rows
+24. tests/men.pacestep.test.ts, Vince, cutting sip.1: '79 of 549' against '64 of 549'.
+25. the same file, Vince, cutting sip.2: '78 of 550' against '63 of 550'. (B5467 (4): both stay red by name.)
+
+THE LIGHT (/root/world_light_m193), 3 rows
+26. tests/world.donnie.eyewhite.test.ts line 212, rough: 13.3 deg L_white lum 158.7 under L_lid lum 170.1.
+27. the same file line 227, film: 13.3 deg shaded-side drop -1.1 against 10.
+28. tests/shop.flareglow.browser.test.ts line 284, row (c): 0.604 against 0.35.
+
+THE PAGE (/root/page_dist_builder), 1 row
+29. tests/page.b3635-reload.test.ts line 379, film: 61.046 s against 5 s on a software-drawing machine (65.722 s on bfa3d3fa).
+
+SAL'S SCENE (/root/sal_scene_second, B5755), 4 rows: row 1 of tests/scene.sal.idle-sipcut.test.ts in its four parts
+30. his right wrist: the first cut the row names, hand_R 78.8 mm.
+31. his left wrist: the first cut the row names, hand_L 102.9 mm.
+32. his right hold: hold R 76.8 mm.
+33. his left hold: hold L 104.5 mm.
+
+RED BY TURNS, CAUSE UNKNOWN (B5973 (2)): a class of its own, not inside the 33, not with the passed rows, none called MET. They hold no lay to the unread line; they hold any lay to main and the third review stop. Each reading of each file, by hash:
+ A. tests/engine.headset.test.ts, two rows: "starts a session from Sit down ... ends cleanly" and "M45 in the emulator: a lost context ...".
+    on 3d532969: third reader's first whole GREEN (8:38, 8:40 AM, STATED); his second whole RED, both fell (11:46 AM, STATED: "Execution context was destroyed, most likely because of a navigation", line 300; then "Cannot read properties of undefined (reading 'headset')", line 372); mine alone GREEN (11:47:58 to 11:54:47 AM, 1 file, 8 of 8, 407.02 s, MEASURED); his three alone GREEN (8 of 8 each: 395.92, 393.74, 399.00 s, STATED).
+    on 0743e0b4: NO READING YET (the third reader's whole had not reached the file at 2:58 PM).
+ B. tests/page.b3635-reload.test.ts, three rows: the B4478 (2) row (beforeunload and pagehide within 0.25 s), the B4561 (2) row (no shader program first built in the first six frames), the rough reload within 5 s.
+    on 3d532969, the third reader's (STATED): first whole GREEN on the three (rough 4.63 s); second whole GREEN (rough 4.78 s); third whole RED, all three fell with a lost browser at 2:17:40 PM ("Target crashed" under the B4478 (2) row at line 432, then "browser has been closed").
+    on 3d532969, mine (MEASURED, 1 file each, no browser lost in any):
+      2:19:12 to 2:29:19 PM, NOT alone throughout (my push, mails and a check ran beside rows 3 and 4): B4478 (2) RED BY VALUE (film 0.344, 0.647 s; rough 0.318, 0.511 s; bar 0.25); B4561 (2) green; rough RED BY VALUE 5.13 s.
+      2:31:45 to 2:40:24 PM, alone: B4478 (2) RED BY VALUE (film 0.189, 0.477 s; rough 0.260, 0.414 s); B4561 (2) green; rough RED BY VALUE 5.516 s.
+      2:40:48 to 2:50:20 PM, alone: B4478 (2) green (largest 0.113 s); B4561 (2) green; rough RED BY VALUE 5.108 s.
+      2:50:47 to 2:59:10 PM, alone: B4478 (2) green (largest 0.080 s); B4561 (2) green; rough green, 4.78 s.
+    on 0743e0b4: third reader's first whole, ended 2:34:25 PM: GREEN on the three (B4478 (2) 98.8 s; B4561 (2) 227.7 s; rough 4.74 s), no browser lost (STATED). No reading of mine on this hash.
+    So on 3d532969 two of the three rows have also read red BY VALUE on my machine, not only by a lost browser. Why: UNKNOWN.
+
+NOT IN THE 33, BY NAME:
+ - tests/ui.placer-budget.test.ts, seed 2: RED on this hash in one reading of mine (MEASURED, `--project nights`, 1 file, ended 3:01:53 PM: 2 rows, 1 failed; least of 3 worsts 2.613 ms against 2.0; worsts 2.613, 32.473, 3.657). OFF THE LIST. The read began one second after a tsc on the same machine. On 3d532969 alone at 11:06 AM: green, least 1.652 ms. To be read alone again; not ruled on.
+ - the same file, seed 1987 (B5761): green in that reading, least 1.172 ms (worsts 1.698, 1.172, 2.053); on 3d532969 at 11:06 AM least 0.913 ms.
+ - N1, T1, T2, tests/tools.media's clip row, the 27 skipped rows (UNKNOWN by name, seven files; skipped27.wants.3d532969.print.txt) and the four found faults F1 to F4: as in red_rows.3d532969.print.txt; none read again on this hash by me (the link changes no file they read except that F1 counts the table's draws: NOT READ on this hash).
+NOT READ on this hash by me at the time of writing: the nights (in parts, running), every browser file, the unit whole.
