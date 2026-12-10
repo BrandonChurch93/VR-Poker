@@ -1,0 +1,26 @@
+MAIL 199, second mouth's builder, B5485 (4), cf1's draw. Clock 5:14 PM MT. Nothing named. Your mail of 5:00 PM is read: the two apart draws follow, cfc now running.
+
+cf1 (film 81774a6e) on bcbbbe7ce, film page rows. MEASURED: ENVV="DONNIE_MOUTHPAGE_FILM=/tmp/s104/cf1.film.glb" bash /tmp/don/cap.sh bcbbbe7cec31e2bd19432646fd0917d77837c39b /tmp/s104/page_cf1.film.log tests/world.donnie.mouthpage -t "film"; 7 failed | 9 passed | 15 skipped, 596 s, ended 5:08:56 PM; the log names the trial head in each row. Row 1's time 382.6 s of 480 s.
+BAR 1 MET: pit row passed. Right box: hollow 38 px, dark px of the piece 0 (base 38), the box's least Lum 34 (1 skin px under 40). Left box: hollow 27 px, dark px 0 (base 27), least 58.6.
+BAR 2 MET: red rows 1, 5, 7, 8, 9, 12, 13; none new (base 1, 5, 7, 8, 9, 12, 13, 15).
+BAR 3 MET: row 13 reads 0.076 / 0.096, row 0.828, as the base, line for line. Rows 5, 9, 12 line for line as the base.
+BAR 4 MET: wedge rule 0 px left, 0 px right; in the pit boxes 0 and 0. MEASURED: bash /tmp/s104/cfstill.sh (hold stills base 010e8716, cf1 cf5b2fe3); python3 -B /tmp/s104/wedge_count.py cf1.hold.png 3 base.hold.png [--pit].
+BAR 5 NOT MET: no reader yet.
+
+SIDE MOVES at the laugh's peak (not forecast; cause not read: UNKNOWN):
+- row 1 dark px over the tooth tops 33 -> 29, tallest run 5 -> 3 px, 15 columns both.
+- row 7: 1.058 -> 1.047 (teeth 170 -> 170.1, band 160.7 -> 162.5); still red.
+- row 8: 1.064 -> 1.06 (band 162.5, box 151 -> 153.2); still red.
+
+THE HOLD STILL, cf1 against base (MEASURED, my own count on the two stills):
+- px changed 1,070, x 759 to 913, y 536 to 576; by more than 8 of 255: 411 at the picture's left (x 759 to 788, y 538 to 572), 434 at the right (x 885 to 913, y 536 to 569). The pits were 27 and 38 px: the fill reaches about 29 px inward and 34 px down at each corner.
+- those px: mean Lum 30.3 -> 52.5 left, 27.4 -> 50.2 right; none darker; over Lum 100 after: 12 left, 4 right.
+- the pit px after: right 94,46,38 Lum 55.5 (33.5 to 56.6), left 100,50,42 Lum 60.1 (58.8 to 61.1). Forecast was 90,41,30 Lum 51 (46 to 57), G/R 0.44; drawn G/R 0.49 and 0.50.
+- fill over the box's other px: right 0.945, left 0.415 (not rq3's measure; mine).
+STATED from my own look: none; I have not opened the stills as pictures.
+
+GUARDS MEASURED: changed tool, no knob: 1b847a62 (5:10:27 PM); cf1 again 81774a6e, same bytes (cmp).
+APART (your mail): cfc = colour alone (normalShare 0): film 01c51af6, 40 loop copies and 72 hollow points coloured, 0 turned. cfn = turned normals alone (no linear): film da25b58b, 40 of 81 copies turned, no colour moved. cfc's draw began 5:13:02 PM, cfn's after it; rows by mail as each ends (about 5:24 and 5:35 PM).
+
+NOT MET, worst first: hold pits on the carried fit 38 / 27 / 18 px (cf1 is a trial; rough not built); the fit carried, not named; 7 loop edges open (a number); rough 16 columns; film rows 1, 5, 7, 8, 9, 12, 13 and rough rows as mail 198; holds' lips row red by sha256; by name: lump, saw-toothed lip edge, 3 hollow px at rest.
+Free memory 7,178 MB, disk 3,220 MB (5:13 PM).

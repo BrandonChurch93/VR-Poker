@@ -1,0 +1,28 @@
+1298a1299,1315
+>     # SCRATCH cornerFill {tier: {"turns": w, "fade": f, "linear": [r, g, b], "normalShare": s}} (B5485 (4), a trial's knob in a scratch copy of the tool; off
+>     # unless a fit names it for the tier, and a fit without it is left byte for byte as it was). Within `turns` of a corner (falling to nothing over
+>     # `fade` more) the lip loop's copies and every point of the hollow (part 5) on `rings` (1 to 4 unless named) take the one colour `linear` (as hollowFloor's is written:
+>     # linear, before the texel), and the copies' normals are turned by `normalShare` toward oneLight's direction, as the hollow's are. Positions are not touched.
+>     cf = (fit.get("cornerFill") or {}).get(a.tier)
+>     if cf:
+>         cf_w = float(cf["turns"]); cf_f = float(cf.get("fade", 0.0))
+>         def cf_weight(u):
+>             u = np.asarray(u, float) % 1.0; d = np.minimum(np.minimum(u, 1.0 - u), np.abs(u - 0.5))
+>             return np.clip(1.0 - (d - cf_w) / cf_f, 0.0, 1.0) if cf_f > 0 else (d <= cf_w + 1e-9).astype(float)
+>         cf_wl = cf_weight(turn)
+>         cf_ol = fit.get("oneLight") or {}; cf_ol = cf_ol.get(a.tier, cf_ol) if isinstance(cf_ol.get(a.tier), dict) else cf_ol
+>         cf_to = np.array(cf_ol.get("toward", [0.0, 0.5, 1.0]), float); cf_to /= np.linalg.norm(cf_to)
+>         s_ = float(cf.get("normalShare", 0.0)) * cf_wl
+>         v = (1 - s_)[:, None] * loopN + s_[:, None] * cf_to
+>         loopN = v / np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
+>         report["cornerFill"] = {"turns": cf_w, "fade": cf_f, "normalShare": float(cf.get("normalShare", 0.0)), "loopCopiesTurned": int((s_ > 0).sum()), "ofLoopCopies": int(L)}
+1525a1543,1551
+>     if cf and cf.get("linear"):
+>         cf_t = np.array([float(x) for x in cf["linear"]]) * gain / texel
+>         cf_in = (pp == 5) & np.isin(ring, cf.get("rings", [1, 2, 3, 4]))
+>         cf_before = pc[:n_new][cf_in & (cf_weight(pturn) >= 1.0)].mean(0) if (cf_in & (cf_weight(pturn) >= 1.0)).any() else cf_t
+>         pc[n_new:n_new + L] += (cf_t - pc[n_new:n_new + L]) * cf_wl[:, None]
+>         cf_wr = np.where(cf_in, cf_weight(pturn), 0.0)
+>         pc[:n_new] += (cf_t - pc[:n_new]) * cf_wr[:, None]
+>         report["cornerFill"].update({"linear": [float(x) for x in cf["linear"]], "rings": [int(x) for x in cf.get("rings", [1, 2, 3, 4])], "loopCopiesFilled": int((cf_wl > 0).sum()), "hollowPointsFilled": int((cf_wr > 0).sum()), "hollowPointsAtFull": int((cf_wr >= 1).sum()),
+>                                      "hollowsMeanLinearBefore": [round(float(x), 4) for x in (cf_before * texel / gain)]})

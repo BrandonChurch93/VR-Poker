@@ -1,0 +1,31 @@
+MAIL 198, second mouth's builder, B5485 (4): hold pits. Clock 4:59 PM MT. Bars and forecast BEFORE the draw. Nothing named.
+
+CAUSE (read before; MEASURED Dec 9 2:27 AM on c2ba657f: bash /tmp/hold/pits.sh, pits2.sh, python3 -B /tmp/hold/pits_read.py; print /dev/shm/mouth2/pits_print.txt). On 1b847a62 the page reads the same 38 and 27 px; its triangles are not read again: UNKNOWN.
+- film right 38 px: triangle 21965 25 px (hollow's wall, Lum 24) + 22330/22332/22331 11 px (first band at the lip loop, Lum 7.5 to 15.7; the copies carry the skin's normals, y -0.76, -0.85) + 22058 2 px.
+- film left 27 px: 22013/22010/22011 20 px (wall, Lum 26.5) + 22270 7 px (band, 22.8).
+- wall colour linear 0.065,0.020,0.031: lit in full it draws Lum 44.
+- lights, mean Lum right | left: man-top-donnie 12.8 | 15.4; lamp-bounce 6.4 | 6.2; fill 1.2 | 1.1; man-fill-donnie 0.5 | 1.6; all 21.0 | 25.6.
+- rough left 18 px: triangle 11761 (wall), drawn 31.6; man-top 27.0. No rough built in this trial.
+Kinds closed before (reports 147 to 152): band with walls fs1h, fs1hb; graded band h3; colour 1.7 h4; colour to skin fs1hc.
+
+THE ONE TRIAL: cf1. Scratch knob cornerFill.film, absent = today's bytes.
+- MEASURED: bash /tmp/s104/b4.sh base with the changed tool, no knob: film 1b847a62, 7,732,964 B, 4:57:29 PM (same before the change, 4:55:20 PM).
+- cf1: turns 0.0625, fade 0.03, linear 0.142,0.071,0.083, normalShare 1.0, rings 1 to 4. MEASURED: film 81774a6e, 7,732,964 B, 4:58:19 PM; report: 40 of 81 loop copies turned and coloured, 72 hollow points coloured (56 at full), mean before 0.0623,0.018,0.025. No position moved (STATED by the tool's code; not measured apart).
+- The knob holds TWO moves under one name: (i) one colour on band and wall near the corners, (ii) the loop copies' normals turned to the light. If you want them apart, say so.
+- Tool diff 28 lines: /tmp/s104/cornerFill.tool.diff (goes to the tools branch with the logs).
+
+BARS IN WORDS (none moved, none new on the page):
+1. pit row (page row 15): 0 px of the piece under Lum 40 in each corner box at the hold (today 38 and 27).
+2. no film page row that passes on bcbbbe7ce turns red (red there: 1, 5, 7, 8, 9, 12, 13, 15).
+3. row 13 (dark under Lum 70 at the corners, 0.076 / 0.096 on the base) not worse.
+4. wedge rule (px Lum 40 to 70, R >= 100, G <= 55, G/R < 0.40) 0 px in the pit boxes; read only if a hold still is drawn, else UNKNOWN.
+5. two readers after, on a sheet by lot; nothing carried without them.
+
+FORECAST (a RECKONING, exponent 0.7 of drawn value against linear colour from fs1hb's band; its error UNKNOWN):
+- wall drawn Lum about 51 (46 to 57): pits 0 | 0.
+- G/R about 0.44: wedge px 0.
+- fill over lip about 0.5 against the copy's 0.347 left / 0.436 right (STATED by reader rq3): at the left the bar of 40 asks more than the copy's ratio gives (0.347 x 85 = 30). A pale patch as fs1hc's is the risk; rows 12, 13 tell.
+
+NEXT: draw the film page rows on bcbbbe7ce with DONNIE_MOUTHPAGE_FILM=/tmp/s104/cf1.film.glb under the 1,200 s cap; mail the rows as it ends (about 5:12 PM).
+NOT MET, worst first: hold pits 38 / 27 / 18 px; the fit carried, not named; 7 loop edges open at the picture-left corner (a number); rough 16 columns; film rows 1, 5, 8, 9, 12, 13, 15 and rough rows 1, 2, 4, 5, 7, 8, 9, 10, 11, 14; holds' lips row red by sha256; by name: lump, saw-toothed lip edge, 3 hollow px at rest.
+Free memory 7,180 MB, disk 3,260 MB (4:58:28 PM).
