@@ -1,0 +1,31 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+   set {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false}}
+drawn: as_it_stands 22:15:46
+   after the draw {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false}}
+   set {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":0,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":0,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false}}
+drawn: ao 22:18:42
+   after the draw {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":0,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":0,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false}}
+   set {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0,0],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0,0],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false}}
+drawn: bend 22:21:39
+   after the draw {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0,0],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0,0],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false}}
+   set {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":false,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":false,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false}}
+drawn: roughmap 22:24:36
+   after the draw {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":false,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":false,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false}}
+   set {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":false,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":false,"metal":0,"env":1,"envMap":false}}
+drawn: metal 22:27:31
+   after the draw {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":false,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":false,"metal":0,"env":1,"envMap":false}}
+   set {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":0,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":0,"envMap":false}}
+drawn: env 22:30:28
+   after the draw {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":0,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":0,"envMap":false}}
+   set {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false}}
+drawn: after_all_back 22:33:23
+   after the draw {"env":"no scene environment","left_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false},"right_denim_cuff":{"mat":"hand_denim","ao":1,"bend":[0.95,-0.95],"roughmap":true,"rough":1,"metalmap":true,"metal":0,"env":1,"envMap":false}}
+exit 0 changed 0
+after_all_back: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+ao: 2720x1530 px: differ at all 2136; by a step over 8 of 255: 200; their box: x 1249 to 1591, y 749 to 1097; the 
+bend: 2720x1530 px: differ at all 217668; by a step over 8 of 255: 26245; their box: x 828 to 1875, y 756 to 1529; t
+env: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+metal: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+roughmap: 2720x1530 px: differ at all 38256; by a step over 8 of 255: 0; their box: none; the greatest step 2

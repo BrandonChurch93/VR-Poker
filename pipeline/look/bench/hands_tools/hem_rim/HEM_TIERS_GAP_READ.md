@@ -171,3 +171,86 @@ cloth" is good to about 0.005 to 0.010.
 - That the rows should move or the thread dim: no bar is written for the rows' place in W or for the thread's luma
   in the cuff's band; the thread's colour reads inside the bars written for it (12:46). The lead rules.
 - What a tracked hand does: UNKNOWN.
+
+
+## Added 15:52 MT: the cuff's material, the rest of its parts one at a time; then one plain material on both tiers
+
+A read (B5780 (2): changes on the page alone). No bar is called MET on it, no row is moved by it, nothing is built.
+Frame 833, right cuff, four lines, both pages; every run: exit 0, tree 0 changed, as it stands against all put back
+0 px. The material's state is printed before and after each draw (ob_rough.log, ob_film.log, oc_rough.log,
+oc_film.log) and held through every draw.
+
+### Red first
+
+- My 2:47 PM split ("the body holds 67 to 93 in 100 of the gap") was counted on raw luma. With one plain material
+  on both tiers the film's cuff reads 1.030 times the rough's on every line, body and rim alike: that much is shape,
+  lights and shadows, not cloth. With that factor taken out the split turns over: the rim holds 64 to 98 in 100 of
+  the gap and the body 2 to 36 (gap_split.py; a sum on measured luma, not a draw).
+- A slip: I wrote this run's script under the name hb.sh, over my own script of read (b). The old one stands on
+  scratch unchanged and is put back in /tmp; the new one is pushed as hb6.sh, and its tables as t6_ and t6l_ (the
+  names tb_rough.txt and tb_film.txt on scratch are read (b)'s and are not written over).
+- A second slip, mended before the push: fixprof.py and fixprof2.py read the hem with no slide along the line; the
+  hem is not straight to the px, so they blur the rim (1.13 where the bar's tool reads 1.22). Their tables are pushed
+  and named as not to be used near the edge. The table below is by hem_bars_fit.py: the bar's own tool with the edge
+  found on the frame as it stands and kept for the other stills of that tier (check: as it stands by that road gives
+  the bar's own numbers to the last digit).
+
+### One part off at a time (parts6.mjs, hb6.sh; t_tb_sum.txt): MEASURED
+
+| part off, on both pages | px that differ, rough; film | rim rough | rim film | the gap | against the standing gap |
+|---|---|---|---|---|---|
+| as it stands | | 1.215, 1.233, 1.224, 1.215 | 1.135, 1.177, 1.162, 1.152 | 0.080, 0.056, 0.062, 0.063 | |
+| the shade picture (aoMapIntensity 0) | 13,144; 2,136 | 1.215, 1.233, 1.219, 1.215 | the same | 0.080, 0.056, 0.057, 0.063 | 0 to -0.005 |
+| the bend (normalScale 0) | 222,529; 217,668 | 1.209, 1.235, 1.227, 1.207 | 1.119, 1.171, 1.159, 1.125 | 0.090, 0.064, 0.068, 0.082 | +0.006 to +0.019 |
+| the roughness picture off, roughness 1 flat | 49,350; 38,256 | 1.215, 1.233, 1.225, 1.218 | 1.118, 1.178, 1.162, 1.151 | 0.097, 0.055, 0.063, 0.067 | -0.001 to +0.017 |
+| metalness 0, its picture off | 983; 0 | the same | the same | the same | 0 |
+| envMapIntensity 0 | 0; 0 | the same | the same | the same | 0 |
+
+- None of them holds the gap; the bend and the roughness picture widen it when taken off.
+- Metalness on film: 0 px, for it stands at 0 already. On rough its 983 px lie off the four lines.
+- envMapIntensity: 0 px on both, and that is not a switch that failed to take: the page prints no scene environment
+  and no environment picture on the material, so there is nothing for it to act on.
+
+### The colour picture off; then one plain material on both tiers (parts7.mjs, hc.sh, fit_tab.py; t_fit_tab.txt): MEASURED
+
+"Plain": the cuff's meshes given one material, the same on both tiers: the material's own kind, colour #808080,
+roughness 1, metalness 0, no picture of any kind, no sheen (rough: the whole hand's mesh, 9,429 corners on the right,
+for the cuff is part of it; film: the cuff's own mesh, 3,932 corners).
+
+| | rim over cuff, rough | rim over cuff, film | the gap | cuff's own luma, rough; film | rim's own luma, rough; film | last 3 px over cuff, rough; film |
+|---|---|---|---|---|---|---|
+| as it stands | 1.215, 1.233, 1.224, 1.215 | 1.135, 1.177, 1.162, 1.152 | 0.080, 0.056, 0.062, 0.063 | 48.0 to 48.9; 49.5 to 51.6 | 58.8 to 59.6; 58.3 to 58.8 | 0.753 to 0.790; 0.767 to 0.781 |
+| the colour picture off, all else as it stands | 1.013, 1.007, 1.013, 1.010 | 1.018, 1.015, 1.017, 1.017 | -0.005, -0.008, -0.004, -0.007 | 191.8 to 192.4; 191.1 to 191.4 | 193.7 to 194.7; 194.3 to 194.6 | 0.937 to 0.939; 0.938 to 0.940 |
+| one plain material | 0.972 on all four | 0.975, 0.973, 0.973, 0.974 | -0.003, -0.001, -0.001, -0.002 | 71.0 to 71.1; 73.1 to 73.2 | 69.0 to 69.1; 71.1 to 71.4 | 0.832 to 0.834; 0.811 to 0.813 |
+
+- With one plain material the gap in the rim's ratio is gone (0.001 to 0.003 the other way). Shape, lights and
+  shadows do not hold it.
+- With the colour picture alone taken off and every other part of each tier's material left on (sheen, shine, bend,
+  roughness, shade picture), the gap is gone as well (0.004 to 0.008 the other way). STATED caution: that still
+  stands at 191 to 197 of 255, where the pale lip is gone with the picture and the page's curve is flat; it agrees
+  with the plain read, it does not stand alone.
+- So by these two and by every single part read before (sheen, shine, the top lights, the lamp's shadow picture,
+  the pictures' size, anisotropy, the smaller copies, and the five above): the gap is held by the colour picture as
+  each page draws it. By file the two pictures' lip over body agree to 0.03 by medians and 0.004 by means (above), so
+  it is in the drawing of the picture, not in what is painted. Which step of the drawing is NOT FOUND: the film
+  page draws a 1024 x 1024 picture of the cuff alone, the rough page the cuff's part of the whole hand's sheet (the
+  page holds that sheet at 1280 x 768; the part read by file above was 512 x 512); the lip is 9 rows of the film's
+  picture and 4 of the rough's at half its rise.
+- With one plain material the film's cuff is 2.1 brighter than the rough's on every line (73.1 to 73.2 over 71.0 to
+  71.1: 1.030) and the rim 2.1 to 2.3 (1.030 to 1.033); the sleeve's side reads 68.1 on both. What makes that 3 in
+  100 (the cuff's own shape on film, or its lights and shadows) is UNKNOWN; it moves body and rim alike and so
+  holds none of the ratio's gap.
+- With that factor taken out of the frame as it stands (gap_split.py; a sum): the film's body reads 0.1 to 1.3 over
+  the rough's times the factor (0.2 to 2.5 in 100) and the film's rim 2.1 to 2.8 under it (3.4 to 4.5 in 100). Of
+  the gap 0.079, 0.056, 0.062, 0.064 the rim holds 0.054, 0.055, 0.052, 0.041 and the body 0.025, 0.001, 0.010,
+  0.023.
+- New, and not a bar: with one plain material the last 3 px over the cuff read 0.021 darker on film than on rough
+  (0.811 to 0.813 against 0.832 to 0.834): the foot's shade by shape and shadow alone differs by tier. As it stands
+  the two tiers lie within 0.017 of each other either way.
+
+### What it says for the hem trial (STATED by me; the lead rules)
+
+- The film page draws the same painted lip 3.4 to 4.5 in 100 dimmer against its cloth than the rough page does. A
+  lip painted alike on both tiers will stand apart by 0.04 to 0.06 in the rim's number at this frame, whatever the
+  lean; that is what the lean read found (0.012 to 0.057 at three frames).
+- I name no road by it and build nothing. A tracked hand: UNKNOWN.

@@ -219,3 +219,14 @@ measured again for this page.
   of the band); on ours both rows lie in the band and raise it (1.010 to 1.041 rough, 1.031 to 1.052 film at 833),
   which lowers the rim's number. The rim over the cloth alone: copies 1.230 to 1.403; ours rough 1.227 to 1.274, film
   1.194 to 1.213. A read; no bar is written for it, no row moves.
+
+
+## Added 15:52 MT (no row above is taken away)
+
+- The tiers' gap in the rim, its holder (HEM_TIERS_GAP_READ.md, the third added section): with one plain material on
+  both tiers the gap is gone (0.001 to 0.003 the other way), and with the colour picture alone off it is gone
+  (0.004 to 0.008 the other way); the shade picture, bend, roughness picture, metalness and room's light do not hold
+  it. It is held by the colour picture as each page draws it; which step of the drawing is NOT FOUND. The film's cuff
+  reads 1.030 of the rough's by shape and lights alone (cause UNKNOWN), body and rim alike. With that taken out the
+  film's rim reads 3.4 to 4.5 in 100 under the rough's and holds 64 to 98 in 100 of the gap (my 2:47 PM split, the
+  body 67 to 93, was on raw luma and is taken back). A read; no bar is written, no row moves.

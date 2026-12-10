@@ -1,0 +1,31 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+   set {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false}}
+drawn: as_it_stands 22:10:42
+   after the draw {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false}}
+   set {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":0,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":0,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false}}
+drawn: ao 22:10:54
+   after the draw {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":0,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":0,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false}}
+   set {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[0,0],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[0,0],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false}}
+drawn: bend 22:11:06
+   after the draw {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[0,0],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[0,0],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false}}
+   set {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":false,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":false,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false}}
+drawn: roughmap 22:11:18
+   after the draw {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":false,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":false,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false}}
+   set {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":false,"metal":0,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":false,"metal":0,"env":1,"envMap":false}}
+drawn: metal 22:11:30
+   after the draw {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":false,"metal":0,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":false,"metal":0,"env":1,"envMap":false}}
+   set {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":0,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":0,"envMap":false}}
+drawn: env 22:11:42
+   after the draw {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":0,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":0,"envMap":false}}
+   set {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false}}
+drawn: after_all_back 22:11:54
+   after the draw {"env":"no scene environment","left_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false},"right_hand":{"mat":"hand_rough","ao":1,"bend":[1,-1],"roughmap":true,"rough":1,"metalmap":true,"metal":1,"env":1,"envMap":false}}
+exit 0 changed 0
+after_all_back: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+ao: 2720x1530 px: differ at all 13144; by a step over 8 of 255: 1910; their box: x 1247 to 1596, y 714 to 1097; th
+bend: 2720x1530 px: differ at all 222529; by a step over 8 of 255: 39314; their box: x 796 to 1899, y 760 to 1529; t
+env: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+metal: 2720x1530 px: differ at all 983; by a step over 8 of 255: 847; their box: x 1247 to 1589, y 741 to 1091; the g
+roughmap: 2720x1530 px: differ at all 49350; by a step over 8 of 255: 159; their box: x 1249 to 1586, y 741 to 1084; the

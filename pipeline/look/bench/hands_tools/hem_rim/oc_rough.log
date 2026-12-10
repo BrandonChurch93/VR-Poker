@@ -1,0 +1,19 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+   set {"left_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":true,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9636},"right_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":true,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9429}}
+drawn: as_it_stands 22:35:24
+   after the draw {"left_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":true,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9636},"right_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":true,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9429}}
+   set {"left_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":false,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9636},"right_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":false,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9429}}
+drawn: nomap 22:35:37
+   after the draw {"left_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":false,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9636},"right_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":false,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9429}}
+   set {"left_hand":{"mat":"plain7","type":"MeshPhysicalMaterial","map":false,"color":"#808080","rough":1,"metal":0,"sheen":0,"normalMap":false,"aoMap":false,"castShadow":true,"receiveShadow":true,"verts":9636},"right_hand":{"mat":"plain7","type":"MeshPhysicalMaterial","map":false,"color":"#808080","rough":1,"metal":0,"sheen":0,"normalMap":false,"aoMap":false,"castShadow":true,"receiveShadow":true,"verts":9429}}
+drawn: plain 22:35:48
+   after the draw {"left_hand":{"mat":"plain7","type":"MeshPhysicalMaterial","map":false,"color":"#808080","rough":1,"metal":0,"sheen":0,"normalMap":false,"aoMap":false,"castShadow":true,"receiveShadow":true,"verts":9636},"right_hand":{"mat":"plain7","type":"MeshPhysicalMaterial","map":false,"color":"#808080","rough":1,"metal":0,"sheen":0,"normalMap":false,"aoMap":false,"castShadow":true,"receiveShadow":true,"verts":9429}}
+   set {"left_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":true,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9636},"right_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":true,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9429}}
+drawn: after_all_back 22:36:00
+   after the draw {"left_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":true,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9636},"right_hand":{"mat":"hand_rough","type":"MeshPhysicalMaterial","map":true,"color":"#ffffff","rough":1,"metal":1,"sheen":0,"normalMap":true,"aoMap":true,"castShadow":true,"receiveShadow":true,"verts":9429}}
+exit 0 changed 0
+nomap: 2720x1530 px: differ at all 264569; by a step over 8 of 255: 264191; their box: x 704 to 1918, y 704 to 1529; 
+plain: 2720x1530 px: differ at all 285858; by a step over 8 of 255: 283525; their box: x 675 to 1918, y 704 to 1529; 
+after_all_back: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
