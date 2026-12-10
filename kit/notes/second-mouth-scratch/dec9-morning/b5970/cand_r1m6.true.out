@@ -1,0 +1,150 @@
+(1) draw head: COLOR_0 0 rows; NORMAL 0 rows; POSITION 2 rows [12201, 12202]; TEXCOORD_0 0 rows; _PART 0 rows; index the same; shapes: 0 of 67 differ
+(1) draw teeth_upper: COLOR_0 0 rows; NORMAL 0 rows; POSITION 0 rows; TEXCOORD_0 0 rows; index the same; shapes: 0 of 2 differ
+(1) draw teeth_lower: COLOR_0 0 rows; NORMAL 0 rows; POSITION 0 rows; TEXCOORD_0 0 rows; index the same; shapes: 0 of 19 differ
+(1) moved rows: [12201, 12202]; from [[-35.98, -91.23, 15.26], [-35.84, -92.12, 13.2]] to [[-41.01, -91.34, 18.53], [-40.99, -92.36, 16.27]] mm, [6.0, 6.0] mm
+(3) at rest: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) at rest: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeBlinkLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeBlinkLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeLookDownLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeLookDownLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeLookInLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeLookInLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeLookOutLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeLookOutLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeLookUpLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeLookUpLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeSquintLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeSquintLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeWideLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeWideLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeBlinkRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeBlinkRight: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeLookDownRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeLookDownRight: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeLookInRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeLookInRight: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeLookOutRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeLookOutRight: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeLookUpRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeLookUpRight: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeSquintRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeSquintRight: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) eyeWideRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) eyeWideRight: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) jawForward: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22268]; in the trial and not in the base: [22271, 22272, 22273]
+(4) jawForward: base near 0 px (outside the skin 0); trial near 21 px (outside 21); triangles base {}; trial {"22271": 1, "22272": 17, "22273": 3}
+(3) jawLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22271]; in the trial and not in the base: [22272]
+(4) jawLeft: base near 0 px (outside the skin 0); trial near 4 px (outside 4); triangles base {}; trial {"22272": 4}
+(3) jawRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22268, 22270]; in the trial and not in the base: [21823, 22271, 22272]
+(4) jawRight: base near 0 px (outside the skin 0); trial near 64 px (outside 62); triangles base {}; trial {"21820": 37, "21823": 5, "22271": 7, "22272": 15}
+(3) jawOpen: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269]
+(2) mouthClose: edges one triangle alone holds, in all | within 15 mm of the moved row | edges over two triangles hold: base (214, 16, 48), trial (214, 14, 48)
+(3) mouthClose: triangles on the moved row that face the far eye in the base and not in the trial: [22266, 22267]; in the trial and not in the base: [21820, 22265, 22271, 22272]
+(4) mouthClose: base near 209 px (outside the skin 209); trial near 588 px (outside 367); triangles base {"22267": 8, "22268": 118, "22273": 35, "22309": 48}; trial {"22268": 180, "22271": 189, "22272": 54, "22273": 117, "22309": 48}
+(3) mouthFunnel: triangles on the moved row that face the far eye in the base and not in the trial: [21822, 22265, 22266, 22267, 22274]; in the trial and not in the base: [21820, 21821, 21823, 22271, 22273]
+(4) mouthFunnel: base near 0 px (outside the skin 0); trial near 22 px (outside 22); triangles base {}; trial {"21820": 2, "22272": 18, "22273": 2}
+(3) mouthPucker: triangles on the moved row that face the far eye in the base and not in the trial: [21822, 22265, 22266, 22267, 22274]; in the trial and not in the base: [22272]
+(4) mouthPucker: base near 0 px (outside the skin 0); trial near 5 px (outside 5); triangles base {}; trial {"22268": 5}
+(3) mouthLeft: triangles on the moved row that face the far eye in the base and not in the trial: [21822, 22265, 22266, 22267]; in the trial and not in the base: [22273]
+(4) mouthLeft: base near 9 px (outside the skin 9); trial near 27 px (outside 27); triangles base {"22272": 8, "22274": 1}; trial {"22272": 25, "22273": 2}
+(3) mouthRight: triangles on the moved row that face the far eye in the base and not in the trial: [22266, 22270]; in the trial and not in the base: [21818, 21823, 22265, 22271]
+(4) mouthRight: base near 25 px (outside the skin 23); trial near 114 px (outside 108); triangles base {"21820": 8, "22205": 4, "22268": 12, "22318": 1}; trial {"21820": 69, "21823": 11, "22205": 4, "22268": 5, "22271": 24, "22318": 1}
+(3) mouthSmileLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22268, 22270]; in the trial and not in the base: [22267, 22269, 22272]
+(4) mouthSmileLeft: base near 0 px (outside the skin 0); trial near 20 px (outside 20); triangles base {}; trial {"21820": 14, "22269": 1, "22272": 5}
+(2) mouthSmileRight: edges one triangle alone holds, in all | within 15 mm of the moved row | edges over two triangles hold: base (214, 19, 58), trial (214, 14, 58)
+(3) mouthSmileRight: triangles on the moved row that face the far eye in the base and not in the trial: [21818, 22268, 22270]; in the trial and not in the base: [21821, 22265, 22266, 22267, 22269]
+(4) mouthSmileRight: base near 0 px (outside the skin 0); trial near 33 px (outside 33); triangles base {}; trial {"21821": 12, "22265": 18, "22266": 3}
+(3) mouthFrownLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) mouthFrownLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(2) mouthFrownRight: edges one triangle alone holds, in all | within 15 mm of the moved row | edges over two triangles hold: base (218, 17, 44), trial (218, 14, 44)
+(3) mouthFrownRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22268, 22271, 22273]; in the trial and not in the base: [21818]
+(4) mouthFrownRight: base near 0 px (outside the skin 0); trial near 13 px (outside 13); triangles base {}; trial {"21820": 13}
+(3) mouthDimpleLeft: triangles on the moved row that face the far eye in the base and not in the trial: [21822, 22265, 22266, 22268, 22270, 22271, 22274]; in the trial and not in the base: [22267, 22269]
+(3) mouthDimpleRight: triangles on the moved row that face the far eye in the base and not in the trial: [21818, 22265]; in the trial and not in the base: [22267, 22269, 22270, 22271]
+(4) mouthDimpleRight: base near 44 px (outside the skin 44); trial near 82 px (outside 82); triangles base {"21820": 44}; trial {"21820": 48, "22267": 7, "22269": 2, "22270": 19, "22271": 6}
+(3) mouthStretchLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) mouthStretchLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) mouthStretchRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22268, 22271, 22272, 22273]; in the trial and not in the base: [22266, 22269, 22270]
+(4) mouthStretchRight: base near 37 px (outside the skin 37); trial near 108 px (outside 108); triangles base {"21820": 22, "22268": 15}; trial {"21820": 18, "22266": 12, "22267": 45, "22269": 4, "22270": 29}
+(3) mouthRollLower: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22270]; in the trial and not in the base: [22266, 22269, 22272]
+(4) mouthRollLower: base near 0 px (outside the skin 0); trial near 9 px (outside 8); triangles base {}; trial {"22266": 1, "22267": 3, "22272": 5}
+(3) mouthRollUpper: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22268, 22270]; in the trial and not in the base: [22269, 22272]
+(4) mouthRollUpper: base near 0 px (outside the skin 0); trial near 7 px (outside 7); triangles base {}; trial {"22272": 7}
+(3) mouthShrugLower: triangles on the moved row that face the far eye in the base and not in the trial: [22266, 22267]; in the trial and not in the base: [21823, 22271, 22272]
+(4) mouthShrugLower: base near 0 px (outside the skin 0); trial near 32 px (outside 32); triangles base {}; trial {"21820": 3, "21823": 1, "22271": 14, "22272": 8, "22273": 6}
+(3) mouthShrugUpper: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22268, 22270]; in the trial and not in the base: [22269, 22272]
+(4) mouthShrugUpper: base near 0 px (outside the skin 0); trial near 7 px (outside 7); triangles base {}; trial {"22269": 1, "22272": 6}
+(3) mouthPressLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) mouthPressLeft: base near 1 px (outside the skin 0); trial near 7 px (outside 6); triangles base {"22328": 1}; trial {"22272": 6, "22328": 1}
+(3) mouthPressRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22267, 22270]; in the trial and not in the base: [21820, 22271, 22272, 22273]
+(4) mouthPressRight: base near 0 px (outside the skin 0); trial near 29 px (outside 24); triangles base {}; trial {"21820": 4, "22271": 12, "22272": 13}
+(3) mouthLowerDownLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) mouthLowerDownLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) mouthLowerDownRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265]; in the trial and not in the base: []
+(4) mouthLowerDownRight: base near 0 px (outside the skin 0); trial near 8 px (outside 8); triangles base {}; trial {"22267": 6, "22269": 1, "22272": 1}
+(3) mouthUpperUpLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) mouthUpperUpLeft: base near 6 px (outside the skin 3); trial near 12 px (outside 9); triangles base {"22328": 5, "22329": 1}; trial {"22272": 6, "22328": 5, "22329": 1}
+(3) mouthUpperUpRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22271, 22272]
+(4) mouthUpperUpRight: base near 0 px (outside the skin 0); trial near 16 px (outside 14); triangles base {}; trial {"22268": 3, "22271": 8, "22272": 5}
+(3) browDownLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) browDownLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) browDownRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) browDownRight: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) browInnerUp: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) browInnerUp: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) browOuterUpLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) browOuterUpLeft: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) browOuterUpRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) browOuterUpRight: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) cheekPuff: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22267, 22274]; in the trial and not in the base: [22272]
+(4) cheekPuff: base near 0 px (outside the skin 0); trial near 25 px (outside 25); triangles base {}; trial {"22268": 25}
+(3) cheekSquintLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) cheekSquintLeft: base near 1 px (outside the skin 0); trial near 7 px (outside 6); triangles base {"22328": 1}; trial {"22272": 6, "22328": 1}
+(3) cheekSquintRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22268, 22270]; in the trial and not in the base: [22269, 22272]
+(4) cheekSquintRight: base near 0 px (outside the skin 0); trial near 7 px (outside 6); triangles base {}; trial {"22269": 5, "22272": 2}
+(3) noseSneerLeft: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) noseSneerLeft: base near 41 px (outside the skin 15); trial near 47 px (outside 21); triangles base {"22328": 7, "22329": 16, "22330": 18}; trial {"22272": 6, "22328": 7, "22329": 16, "22330": 18}
+(2) noseSneerRight: edges one triangle alone holds, in all | within 15 mm of the moved row | edges over two triangles hold: base (218, 19, 44), trial (218, 14, 44)
+(3) noseSneerRight: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22267, 22270]; in the trial and not in the base: [21823, 22271]
+(4) noseSneerRight: base near 32 px (outside the skin 32); trial near 81 px (outside 77); triangles base {"22254": 4, "22268": 28}; trial {"21823": 4, "22254": 4, "22268": 38, "22271": 35}
+(3) tongueOut: triangles on the moved row that face the far eye in the base and not in the trial: [21820, 22265, 22272, 22273]; in the trial and not in the base: [22266, 22269, 22270]
+(4) tongueOut: base near 7 px (outside the skin 5); trial near 42 px (outside 40); triangles base {"21820": 1, "21866": 4, "22205": 2}; trial {"21866": 4, "22205": 2, "22266": 11, "22267": 21, "22270": 4}
+(3) viseme_sil: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22270]; in the trial and not in the base: [22269, 22272]
+(4) viseme_sil: base near 0 px (outside the skin 0); trial near 6 px (outside 6); triangles base {}; trial {"22272": 6}
+(3) viseme_PP: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22267, 22270]; in the trial and not in the base: [21820, 22271, 22272, 22273]
+(4) viseme_PP: base near 3 px (outside the skin 2); trial near 36 px (outside 29); triangles base {"22328": 2, "22329": 1}; trial {"21820": 4, "22268": 1, "22271": 13, "22272": 14, "22273": 1, "22328": 2, "22329": 1}
+(3) viseme_FF: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22268, 22270]; in the trial and not in the base: [21820, 22271, 22272]
+(4) viseme_FF: base near 0 px (outside the skin 0); trial near 11 px (outside 11); triangles base {}; trial {"21820": 3, "22271": 1, "22272": 7}
+(3) viseme_TH: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22268, 22272, 22273]; in the trial and not in the base: [22266, 22267]
+(4) viseme_TH: base near 58 px (outside the skin 45); trial near 81 px (outside 67); triangles base {"22204": 14, "22205": 16, "22206": 4, "22265": 10, "22332": 14}; trial {"21820": 15, "22204": 14, "22205": 16, "22206": 4, "22267": 4, "22270": 14, "22332": 14}
+(3) viseme_DD: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266]; in the trial and not in the base: []
+(4) viseme_DD: base near 5 px (outside the skin 2); trial near 16 px (outside 13); triangles base {"22204": 1, "22205": 1, "22331": 2, "22332": 1}; trial {"22204": 1, "22205": 1, "22267": 11, "22331": 2, "22332": 1}
+(3) viseme_kk: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22268, 22271, 22272, 22273]; in the trial and not in the base: [22266, 22267, 22269]
+(4) viseme_kk: base near 22 px (outside the skin 19); trial near 57 px (outside 54); triangles base {"22204": 7, "22205": 6, "22265": 3, "22332": 6}; trial {"21820": 17, "22204": 7, "22205": 6, "22266": 2, "22267": 3, "22270": 16, "22332": 6}
+(3) viseme_CH: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22267, 22268, 22271]; in the trial and not in the base: [21820, 21821, 22272]
+(4) viseme_CH: base near 0 px (outside the skin 0); trial near 21 px (outside 21); triangles base {}; trial {"21821": 1, "22272": 20}
+(3) viseme_SS: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22268, 22270, 22272, 22273, 22274]; in the trial and not in the base: [22269]
+(4) viseme_SS: base near 7 px (outside the skin 5); trial near 3 px (outside 3); triangles base {"22268": 5, "22272": 2}; trial {"22269": 3}
+(3) viseme_nn: triangles on the moved row that face the far eye in the base and not in the trial: [22265]; in the trial and not in the base: [22266]
+(4) viseme_nn: base near 3 px (outside the skin 2); trial near 11 px (outside 10); triangles base {"22205": 1, "22331": 1, "22332": 1}; trial {"22205": 1, "22266": 1, "22267": 7, "22331": 1, "22332": 1}
+(3) viseme_RR: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22271]; in the trial and not in the base: [21821, 22272]
+(4) viseme_RR: base near 0 px (outside the skin 0); trial near 15 px (outside 15); triangles base {}; trial {"22272": 15}
+(3) viseme_aa: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22270]; in the trial and not in the base: []
+(4) viseme_aa: base near 0 px (outside the skin 0); trial near 4 px (outside 4); triangles base {}; trial {"22267": 4}
+(3) viseme_E: triangles on the moved row that face the far eye in the base and not in the trial: [22271, 22272, 22273, 22274]; in the trial and not in the base: []
+(4) viseme_E: base near 89 px (outside the skin 42); trial near 87 px (outside 67); triangles base {"22261": 1, "22262": 2, "22263": 11, "22264": 7, "22265": 4, "22268": 14, "22272": 17, "22273": 27, "22274": 6}; trial {"21820": 32, "22261": 1, "22262": 2, "22263": 11, "22264": 6, "22265": 8, "22268": 18, "22270": 9}
+(3) viseme_I: triangles on the moved row that face the far eye in the base and not in the trial: [22271, 22272, 22273, 22274]; in the trial and not in the base: [22267]
+(4) viseme_I: base near 59 px (outside the skin 26); trial near 36 px (outside 34); triangles base {"22262": 2, "22263": 1, "22264": 1, "22265": 2, "22268": 23, "22270": 2, "22272": 15, "22273": 11, "22274": 2}; trial {"21820": 11, "22262": 2, "22263": 1, "22264": 1, "22265": 3, "22268": 15, "22270": 3}
+(3) viseme_O: triangles on the moved row that face the far eye in the base and not in the trial: [22265]; in the trial and not in the base: [21821, 22266]
+(4) viseme_O: base near 9 px (outside the skin 8); trial near 32 px (outside 31); triangles base {"22327": 1, "22332": 8}; trial {"21821": 15, "22266": 3, "22267": 2, "22272": 3, "22327": 1, "22332": 8}
+(3) viseme_U: triangles on the moved row that face the far eye in the base and not in the trial: [21822, 22265, 22266, 22267, 22274]; in the trial and not in the base: [21820, 21821, 22273]
+(4) viseme_U: base near 0 px (outside the skin 0); trial near 8 px (outside 8); triangles base {}; trial {"22268": 2, "22272": 4, "22273": 2}
+(3) tick 71's pose: triangles on the moved row that face the far eye in the base and not in the trial: [22271, 22272, 22273, 22274]; in the trial and not in the base: [22266, 22267]
+(4) tick 71's pose: base near 46 px (outside the skin 26); trial near 46 px (outside 44); triangles base {"22263": 2, "22264": 1, "22265": 1, "22268": 14, "22270": 4, "22271": 5, "22272": 9, "22273": 10}; trial {"22263": 2, "22264": 1, "22265": 10, "22266": 2, "22268": 13, "22270": 18}
+(3) tick 100's pose: triangles on the moved row that face the far eye in the base and not in the trial: [22265, 22266, 22267, 22272, 22273, 22274]; in the trial and not in the base: []
+(4) tick 100's pose: base near 46 px (outside the skin 35); trial near 6 px (outside 6); triangles base {"22265": 3, "22266": 3, "22268": 21, "22270": 10, "22272": 7, "22273": 2}; trial {"22268": 2, "22270": 4}
+(2) in all 70 poses: poses where the open edges differ between the files: 4; sum of edges one triangle alone holds base 15134, trial 15134; of them within 15 mm of the moved row base 995, trial 980; the loop's 81 copies off their skin points at most 23.9016 mm base, 23.9016 mm trial
+(3) in all 70 poses: poses where a triangle on the moved row ([21818, 21820, 21821, 21822, 21823, 22265, 22266, 22267, 22268, 22269, 22270, 22271, 22272, 22273, 22274]) turns to or from the far eye: 70
+(4) in all 70 poses: the same in 2; more px in the trial in 66; sums near 759 (outside 589) base, 2051 (outside 1723) trial
+exit 0
