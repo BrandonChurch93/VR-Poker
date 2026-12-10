@@ -325,3 +325,11 @@ State at 12:29 PM MT, Dec 9:
 - Lesson: a proof written while another new proof lies
   uncommitted says 1 file differing: commit each proof before the
   next is written.
+- 7:05 PM, Dec 9. Job 0981c ended 7:04 PM exit 0 (470 s): chain
+  5 rough in n1's copy exit 0, no step with another exit in the
+  whole log; chain 6's nose step on both tiers exit 0. Rows
+  (suite_rows_n1_in_the_copy_after_the_nose_step.json): 362
+  rows, 195 red (189 read, 6 unread). The 6 unread: the film
+  json's row, the lids' two (chain 7 lids, job 0982, started
+  7:04 PM), and the three rough rows unread on the standing
+  folder and on s1 too (point 1457; nc1's two).
