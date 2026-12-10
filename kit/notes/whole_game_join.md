@@ -5687,3 +5687,14 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED on fd65c337, each command 1 step of the chain: `--project nights tests/faces. tests/men.` 5 files, 17 of 17, 635.48 s; browser, each file alone: faces.vince-pick-lip-crossing 2 of 2, 140.34 s; faces.vince-pick-teeth-slit 4 of 4, 144.79 s; faces.vince-laugh-brow 1 of 1, 19.17 s; faces.eye-disc-drawn 10 passed and 4 expected of 14, 141.02 s. Seven browser files to go.
 - Third reader, 10:55 PM (STATED): 59 of 83 files ended on b581e6db, 9 failed rows, all on the list; end about 11:07 PM.
 - Disk free 1,528 MB.
+
+### 11:17 PM MT, Dec 9 — Z119 fd65c337 and Z120 5cbfe834 on the unread line; third reader's END on b581e6db; mails (1729), (1730)
+
+- MEASURED on fd65c337 (the rest of PR90), browser, each file alone, exit 0: world.vince.eyewhite 7 of 7 (116.61 s), world.vince.mouth-inside 2 of 2 (90.36 s), world.vince.face-lift 2 of 2 (114.36 s), world.vince.left-balance 2 of 2 (115.01 s), world.vince.cheek-redness 2 of 2 (113.84 s), world.vince.crease-seam 2 of 2 (133.68 s), world.vince.mouthbox 2 of 2 (110.56 s). With the four before: 11 files, all exit 0.
+- MEASURED on 5cbfe8340b71b30a25866e28c427f198f3d63a50 (PR91): tsc 0; three 80.74 / 85.77 / 70.58 s, exit 0 each (3 files); `--project unit tests/men.sipaim.test.ts tests/scene.men.holds.test.ts` 2 files, 23 of 23, 9.14 s. The two rows of tests/scene.men.holds red on fd65c337 are green here.
+- **Pushed 11:17 PM to agent/whole-game-upper-unread-2: Z119 fd65c337e2540c236067758b9b71bb2d751e04e8 and Z120 5cbfe8340b71b30a25866e28c427f198f3d63a50** (ls-remote after: 5cbfe834…; fast-forward from ec9a27e2; 5 commits in ec9a27e2..5cbfe834; record check 15 named, 0 differ). By B5652 (2).
+- Names from here: Z119 fd65c337, Z120 5cbfe834, Z121 1871251e (local). The stopped stack keeps its old names Z116 46c050fd, Z117 8c75ac3f, Z118 7d0951e9.
+- Named to the back reader (HIGH) and the third reader (low). (1730) to the lead.
+- Third reader's END on b581e6db (11:09 PM, STATED by him as MEASURED): browser whole, 83 files (76 passed, 7 with failed rows), 347 rows, 323 passed, 9 failed, 15 expected, 0 skipped, 10,948.31 s; the nine all on the list; laugh-flap green 1 of 1; flarewall 10 of 10; reload rough passed 4.81 s. His one read of tests/tools.media.test.ts on 8fe04290 (11:10 PM): 1 file, 32 of 32, 38.29 s; the line-814 row passed, 22,084 ms. His browser whole on Z115 ec9a27e2 began 11:11:57 PM; reload film red 65.723 s (on the list).
+- On 1871251e (PR92a, running): tsc 0; `--project unit tests/faces.sal-cigar-b5539-ease.test.ts tests/faces.sal-cigar-mouth-hold.test.ts tests/faces.config.test.ts` 3 files, 11 of 11, 10.31 s.
+- An IN87 file read between the two prio files: nights tests/shop.takeoff-night on Z113 b581e6db, 12 of 12, 48.89 s; before it men.headturn 2 of 2 (208.34 s), men.lookstand 3 of 3 (92.76 s), men.rowswhole 3 of 3 (155.12 s).
