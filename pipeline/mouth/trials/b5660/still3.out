@@ -1,0 +1,37 @@
+still3.py: today = film VT96f made (/dev/shm/mi/vt96/made/vince-head.film.glb); the trial = VT99f (/dev/shm/mi/vt99/VT99f/vince-head.film.glb); stills lmB_* (today) and v99B_* (the trial); no bar is worded here
+== film, the widest speech, close 13.3 degrees: 239 px differ by over 2 of 255, in x 649..757, y 428..508; the greatest step 36 of 255
+   today: (P3) all-lining px 19490 (middle luminance 30.5), not judged 0; pale px 193 in 14 groups; the greatest group 164 px at x 737..752, y 429..452; the greatest px over its surround 3.33 times: the greatest group 164 px; (P7) px tongue by half or more 9530; px in runs of 1 to 3 lining px between two tongue px 8 in 1 groups; [8 px, x 650..651, y 502..506, luminance 43..51]
+   the trial: (P3) all-lining px 19489 (middle luminance 30.5), not judged 0; pale px 26 in 12 groups; the greatest group 7 px at x 634..640, y 414..414; the greatest px over its surround 3.33 times: the greatest group 7 px; (P7) px tongue by half or more 9535; px in runs of 1 to 3 lining px between two tongue px 0 in 0 groups
+== film, the widest speech, from the seat 70 degrees: 11 px differ by over 2 of 255, in x 641..659, y 371..384; the greatest step 18 of 255; inside the mouth's box x 595..695, y 345..410: 11 px; outside it: 0 px
+      px (657, 371): today [76, 21, 14], the trial [71, 15, 9]
+      px (656, 372): today [82, 25, 16], the trial [74, 16, 10]
+      px (657, 372): today [98, 37, 25], the trial [82, 19, 13]
+      px (656, 373): today [87, 29, 19], the trial [78, 18, 12]
+      px (657, 373): today [99, 38, 26], the trial [83, 20, 13]
+      px (658, 373): today [102, 53, 42], the trial [97, 48, 38]
+      px (657, 374): today [85, 28, 18], the trial [78, 18, 11]
+      px (658, 374): today [97, 47, 35], the trial [88, 36, 28]
+      px (658, 375): today [84, 30, 22], the trial [80, 26, 18]
+      px (659, 375): today [105, 62, 49], the trial [101, 57, 46]
+      px (641, 384): today [85, 47, 37], the trial [81, 49, 39]
+== film, the laugh's peak, close 13.3 degrees: 532 px differ by over 2 of 255, in x 711..751, y 357..390; the greatest step 25 of 255
+   today: (P3) all-lining px 6556 (middle luminance 27.2), not judged 0; pale px 494 in 32 groups; the greatest group 262 px at x 668..695, y 425..443; the greatest px over its surround 6.77 times: the greatest group 262 px; (P7) px tongue by half or more 2674; px in runs of 1 to 3 lining px between two tongue px 5 in 4 groups; [1 px, x 586..586, y 432..432, luminance 39..39]; [1 px, x 574..574, y 433..433, luminance 39..39]; [2 px, x 562..563, y 434..434, luminance 39..40]; [1 px, x 551..551, y 435..435, luminance 39..39]
+   the trial: (P3) all-lining px 6556 (middle luminance 27.2), not judged 0; pale px 452 in 35 groups; the greatest group 261 px at x 668..695, y 425..443; the greatest px over its surround 6.77 times: the greatest group 261 px; (P7) px tongue by half or more 2674; px in runs of 1 to 3 lining px between two tongue px 5 in 4 groups; [1 px, x 586..586, y 432..432, luminance 39..39]; [1 px, x 574..574, y 433..433, luminance 39..39]; [2 px, x 562..563, y 434..434, luminance 39..40]; [1 px, x 551..551, y 435..435, luminance 39..39]
+== film, the laugh's peak, from the seat 70 degrees: 16 px differ by over 2 of 255, in x 652..657, y 360..364; the greatest step 23 of 255; inside the mouth's box x 585..680, y 340..400: 16 px; outside it: 0 px
+      px (655, 360): today [153, 108, 89], the trial [151, 105, 87]
+      px (656, 360): today [99, 47, 35], the trial [88, 34, 25]
+      px (657, 360): today [97, 42, 30], the trial [89, 33, 24]
+      px (654, 361): today [115, 63, 48], the trial [105, 51, 39]
+      px (655, 361): today [94, 39, 27], the trial [78, 18, 12]
+      px (656, 361): today [94, 39, 26], the trial [81, 21, 14]
+      px (657, 361): today [94, 35, 24], the trial [89, 29, 20]
+      px (652, 362): today [108, 60, 46], the trial [102, 52, 40]
+      px (653, 362): today [94, 40, 27], the trial [78, 18, 12]
+      px (654, 362): today [94, 41, 28], the trial [78, 18, 12]
+      px (655, 362): today [94, 42, 28], the trial [79, 19, 13]
+      px (656, 362): today [94, 39, 27], the trial [85, 27, 18]
+      px (654, 363): today [74, 20, 12], the trial [70, 12, 7]
+      px (655, 363): today [94, 43, 29], the trial [82, 24, 16]
+      px (656, 363): today [104, 48, 35], the trial [100, 42, 30]
+      px (655, 364): today [83, 27, 18], the trial [77, 17, 11]
+the picture /dev/shm/mi/vt99/b5660_t3_stills.png: 1476 x 1932 px, 740716 B; close cells 720 x 450 px of the still at the still's own px, not scaled, no filter; seat cells 240 x 150 px of the still, each px drawn 3 times its size, nearest, no smoothing
