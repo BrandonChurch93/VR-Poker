@@ -1,0 +1,6 @@
+stamp "PR99 begins: Stage 3's build half once on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (B5802 (2)): tsc, build, then the sizes and the first load by hostcheck on that build (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t76_s3_co none
+S3A=$(date +%s); npx tsc --noEmit > /tmp/s3_tsc.log 2>&1; stamp "S3 tsc exit $? ($(( $(date +%s) - S3A )) s; head $(git rev-parse HEAD); status lines $(git status --short | wc -l))"
+S3B=$(date +%s); npm run build > /tmp/s3_build.log 2>&1; stamp "S3 build exit $? ($(( $(date +%s) - S3B )) s; free $(df -m / | tail -1 | awk '{print $4}') MB; files $(find dist -type f | wc -l); bytes $(find dist -type f -printf '%s\n' | awk '{s+=$1} END {print s}'); status lines $(git status --short | wc -l))"
+S3C=$(date +%s); node tools/hostcheck.mjs --skip-build --strict > /tmp/s3_host.log 2>&1; stamp "S3 hostcheck --skip-build --strict exit $? ($(( $(date +%s) - S3C )) s; free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+stamp "PR99 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"

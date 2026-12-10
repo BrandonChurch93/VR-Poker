@@ -1,0 +1,4 @@
+stamp "PR100 begins: B5802 (3) scratch stills, the scan of the three laugh lines on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (rough, 320x180) (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t76_st_co none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5802/stills.mjs --mode scan --out /tmp/stills_b5802/bfa3d3fa > /tmp/stills_b5802/scan_bfa.log 2>&1; stamp "stills scan on bfa3d3fa exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+stamp "PR100 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
