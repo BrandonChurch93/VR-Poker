@@ -556,8 +556,16 @@ def generate_textures(level):
     paths["clay_rough"] = os.path.join(TEX_DIR, "clay_rough.png")
     save_png((clay_rough * 255.0).astype(np.uint8), paths["clay_rough"])
 
+    # The skin's grain (a trial, Dec 10, 2026). MEASURED: the stipple above leaves the normal picture a fine lean of
+    # 0.0086, one step of its 8 bits, and the material takes 0.20 of it; on the page the skin's grain read 0.000
+    # where the copies of H3 and H4 read 0.014 to 0.027. A second stipple, 160 cells across the picture (1.2 mm on
+    # the skin), goes into the height the normal picture alone is made from, unclipped, its share set so the
+    # picture's fine lean is 0.25 at either tier, and 0.65 to 1.31 of that by place (the clay's own broad field:
+    # kit/03, never a noise pattern laid evenly over everything). The colour and the roughness are not touched.
+    skin_grain = tileable_noise_2d(res, 160, SEED + 66)
+    h_normal = h_clay + 4.5 * (res / 1024.0) * (0.55 + 0.9 * broad_n) * (skin_grain - 0.5)
     paths["clay_normal"] = os.path.join(TEX_DIR, "clay_normal.png")
-    height_to_normal_png(h_clay, strength=0.95, out_path=paths["clay_normal"])
+    height_to_normal_png(h_normal, strength=0.95, out_path=paths["clay_normal"])
 
     # 1b. Sculpted Clay Fingernail texture (warm clay-toned nail slightly lighter than skin with
     #     clear warm cuticle groove so thumbnails & finger nails read cleanly on O-hand, cards, rest, seat)
