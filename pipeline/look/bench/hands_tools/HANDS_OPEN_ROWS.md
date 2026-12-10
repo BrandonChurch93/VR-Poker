@@ -161,3 +161,5 @@ measured again for this page.
   another, by 0.001 to 0.103. No bar is moved; the lead rules.
 - Reads on rough with the hem's normals turned and lighter lips at frames 400, 833 and 1500 (the same file): no
   form read is inside all four bars at the three frames. A read; no row moves by it.
+- The hem trial's bars in words (HEM_TRIAL_BARS.md in hem_rim/, written 12:36 MT): (HT1) to (HT5), for the lead's
+  ruling; (H1n) to (H5n) unmoved. Nothing is built before the ruling.
