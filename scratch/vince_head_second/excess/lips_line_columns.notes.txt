@@ -1,0 +1,10 @@
+lips_line_columns.notes.txt -- said in Report 227: by files, no draw, no page, no build. Written before the tool is run.
+States: the bare rest alone (held still and pose), both tiers (film beside rough, so the two read by one rule); the 11 columns x 637..647.
+For each tier and column, by lips_line_rest.py's own lines and shade_sum.py's raster of the head file and the pose (8 x 8 cells a px):
+  y1, ln, lp, share   the column's line px (darkest of the 5 rows about the row), its luma, the mean luma 2 px above and below, 1 - ln/lp
+  WINDOW (5 px = 320 cells): cells by class of the place shown: 0 shaded, 1 line's own, 2 kept at the lower middle, 3 both, 4 skin behind none,
+            5 skin before the lips, and cells with no place of the head
+  LINE PX (64 cells): the same seven counts
+One line a tier and column:  tier | x | y1 | ln | lp | share | window: c0, c1, c2, c3, c4, c5, none | line px: c0, c1, c2, c3, c4, c5, none
+Then one line a tier: the middle share over the columns that show a shaded cell in the window, and over the columns that show none.
+No bar is made, moved or reworded. No line is cut. Nothing is built on it. No word on how a state reads to the eye.
