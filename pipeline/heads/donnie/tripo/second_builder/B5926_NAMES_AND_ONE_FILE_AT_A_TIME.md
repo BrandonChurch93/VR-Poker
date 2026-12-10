@@ -262,3 +262,19 @@ draw each. Held cells with the lamp left out.
     cells; with `head.ts` kept as mine nothing moves. So the tip's blink red comes with the tip's face.ts or live.ts or
     the two together. One at a time: job 1125.
 23. `lids.ts` and `rest.ts` kept as mine: the page does not load, so that part is not read.
+
+## Added after job 1124 (MEASURED): the film's lower edge by folders, gl
+
+The tip's `src` and `config` in my scratch page, my two light files kept, and one folder more kept as mine.
+
+| kept as mine besides the light | files differing | page |
+|---|---|---|
+| src/scenes (79 files) | 68 | does not load (the still tool exits 1) |
+| src/world, src/core (12 files more) | 135 | does not load (the still tool exits 1) |
+
+24. Neither page loads, so the film's lower edge (1.5 with my light kept; bar under 1.3; my page 1.0) is not placed by
+    these two. Smaller parts, one at a time: job 1126 (src/scenes/donnie; src/scenes/men; materials.ts and baked.ts;
+    src/core; src/capture and main.ts).
+25. The commits of 2e3f4fe7..bfa3d3fa on `src/faces/face.ts` and `src/faces/live.ts` (35 by git log) are listed in
+    `b5926/kept_faces_parts/commits_on_face_ts_and_live_ts_2e3f4fe7_to_bfa3d3fa.txt`. Which of them brings the blink's
+    red: UNKNOWN.

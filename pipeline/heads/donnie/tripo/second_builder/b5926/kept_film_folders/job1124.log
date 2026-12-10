@@ -1,0 +1,12 @@
+start 11:48:25 AM free 2809 MB; drawer gl; tiers film; page 3ee7ed37, 0 files differing; trials: k_scenes=src,config!src/world/lights.ts,config/look.json,src/scenes
+k_scenes: in the page as on the tip: src config; kept as mine: src/world/lights.ts config/look.json src/scenes; 68 files differing; of the kept: 0 11:48:26 AM
+k_scenes/cards.film.gl exit 1 11:49:00 AM
+k_scenes film: no stills 11:49:00 AM
+k_scenes: put back; 0 files differing 11:49:00 AM
+trees: j2 0 main-tracked 2 files differing; free 2806 MB; done 11:49:00 AM
+start 11:49:00 AM free 2806 MB; drawer gl; tiers film; page 3ee7ed37, 0 files differing; trials: k_world_core=src,config!src/world/lights.ts,config/look.json,src/world,src/core
+k_world_core: in the page as on the tip: src config; kept as mine: src/world/lights.ts config/look.json src/world src/core; 135 files differing; of the kept: 0 11:49:01 AM
+k_world_core/cards.film.gl exit 1 11:49:34 AM
+k_world_core film: no stills 11:49:34 AM
+k_world_core: put back; 0 files differing 11:49:35 AM
+trees: j2 0 main-tracked 0 files differing; free 2806 MB; done 11:49:35 AM
