@@ -1,0 +1,57 @@
+import json,sys,collections
+tag=sys.argv[1]
+R=json.load(open(f'wg.{tag}.json'))
+print(f'cuts {len(R)}; steps drawn {sum(len(r["steps"]) for r in R)}')
+sites=collections.Counter(); ends=collections.Counter()
+for r in R:
+    for st in r['steps']:
+        for e in st['wg']:
+            sites[e['site']]+=1; ends[(e['site'],e['end'])]+=1
+print('calls with a wrist clamped, by site:',dict(sites))
+print('ends by site:',{f'{a}:{b}':n for (a,b),n in sorted(ends.items())})
+def side(e):
+    if e is None: return None
+    return {'+':'+','best+':'+','-':'-','best-':'-','put back':'0','far':None}[e['end']]
+def pick(st,site):
+    es=[e for e in st['wg'] if e['site']==site]
+    return es[-1] if es else None
+for site in ('last1','last2','final'):
+    inside=0; differ=0; differBest=0; overIn=0; overDiff=0; alphaDiff=0
+    margins=[]; rows=[]
+    for r in R:
+        steps=r['steps']  # step -1 .. 9
+        w=[]
+        for st in steps:
+            if site=='final':
+                es=[e for e in st['wg'] if e['site'] in('last1','last2')]
+                e=es[-1] if es else None
+            else: e=pick(st,site)
+            w.append(e if (e and e['end']!='far') else None)
+        after=[i for i,st in enumerate(steps) if st['step']>=0 and w[i] is not None]
+        if not after: continue
+        inside+=1
+        over=any(st['over'] for st in steps)
+        if over: overIn+=1
+        d=False; db=False; da=False
+        for i in range(1,len(steps)):
+            if steps[i]['step']<0: continue
+            a,b=w[i-1],w[i]
+            if a is None or b is None: continue
+            if side(a)!=side(b):
+                d=True
+                if b['end'].startswith('best') or b['end']=='put back':
+                    db=True
+                    margins.append((abs(b['pos']-b['neg']),r['label'],steps[i]['step'],a['end'],a.get('alpha'),b['end'],b['alpha'],b['pos'],b['neg'],steps[i]['mm'].get('hand_L'),steps[i]['mm'].get('hold L'),steps[i]['over']))
+                else:
+                    rows.append((r['label'],steps[i]['step'],a['end'],a.get('alpha'),b['end'],b.get('alpha'),steps[i]['mm'].get('hand_L'),steps[i]['mm'].get('hold L')))
+            elif a.get('alpha')!=b.get('alpha'): da=True
+        if d: differ+=1
+        if db: differBest+=1
+        if da and not d: alphaDiff+=1
+        if d and over: overDiff+=1
+    print(f'\nSITE {site}: cuts with a step after the cut where a wrist is clamped and the hands stand inside 76 mm: {inside} of {len(R)}; of those the side differs between two steps next to one another on {differ} (on {differBest} where the later step reached the clearance on no try); same side but another share on {alphaDiff} more; cuts over the bar among the inside {overIn}, among the differing {overDiff}')
+    margins.sort()
+    print(' side changes on a step where no try reached 76 mm:',len(margins),'steps; the two bests apart (mm): '+', '.join('%.2f'%m[0] for m in margins))
+    for m in margins: print('   %.2f mm | %s | cut+%d | before %s@%s -> %s@%s | + best %.2f, - best %.2f | hand_L %.1f hold L %.1f %s'%(m[0],m[1],m[2],m[3],m[4],m[5],m[6],m[7],m[8],m[9] or 0,m[10] or 0,'OVER' if m[11] else ''))
+    print(' side changes where the later step reached 76 mm on a try:',len(rows))
+    for m in rows[:40]: print('   %s | cut+%d | %s@%s -> %s@%s | hand_L %.1f hold L %.1f'%m)

@@ -1,0 +1,14 @@
+# label.py: scratch site labels on every wristGuard.apply() of man.ts (B5748 (1)); taken out again by git checkout
+p='src/scenes/sal/built/man.ts'; L=open(p).read().split('\n')
+G='(globalThis as unknown as { __wgSite?: string }).__wgSite'
+n=0; last=0
+for i,l in enumerate(L):
+    if l.strip()=='wristGuard.apply();':
+        nx=L[i+1].strip()
+        if nx.startswith('sipRig.clearStandingGlass(safeWorld, shareBack'): site='`back${back}`'
+        elif nx.startswith('sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)'): last+=1; site='"last%d"'%last
+        else: site='"L%d"'%(i+1)
+        ind=l[:len(l)-len(l.lstrip())]
+        L[i]=f'{ind}{G} = {site}; wristGuard.apply(); {G} = ""; // SCRATCH B5748'
+        n+=1
+open(p,'w').write('\n'.join(L)); print('sites',n,'last',last)

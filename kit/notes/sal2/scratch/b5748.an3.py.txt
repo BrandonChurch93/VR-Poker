@@ -1,0 +1,30 @@
+# an3.py <tag>: the starts probe's count (wgs.<tag>.json): starts with a step where a wrist is clamped and the hands
+# stand inside 76 mm at the last block's call; of those where the side differs between two steps next to one another.
+import json,sys
+tag=sys.argv[1]; R=json.load(open(f'wgs.{tag}.json'))
+def side(e): return None if e is None else {'+':'+','best+':'+','-':'-','best-':'-','put back':'0','far':None}[e['end']]
+def pick(st,site):
+    es=[e for e in st['wg'] if e['site']==site]; return es[-1] if es else None
+ins=0; dif=0; difbest=0; gaps=[]; ov=[r for r in R if any(s['over'] for s in r['steps'])]
+for r in R:
+    S=r['steps']; i_in=False; d=False
+    for i in range(1,len(S)):
+        if S[i]['step']<0: continue
+        b=pick(S[i],'last1'); a=pick(S[i-1],'last1')
+        if b and b['end']!='far':
+            i_in=True
+            sa,sb=side(a),side(b)
+            if sa in('+','-') and sb!=sa:
+                d=True
+                if b['end'] in('best+','best-','put back'): gaps.append((abs(b['pos']-b['neg']),r['label'],S[i]['step'],a['end'],b['end'],S[i]['mm']))
+    ins+=i_in; dif+=d
+print(f'starts {len(R)}; with a step of the new action where a wrist is clamped and the hands stand inside 76 mm at the call between the glass guard\'s runs: {ins}; of those the side differs between two steps next to one another on {dif}; over the bar {len(ov)}')
+gaps.sort()
+print(' side changes on a step where no try reached 76 mm:',len(gaps),'; the two bests apart (mm):',', '.join('%.2f'%g[0] for g in gaps))
+for g in gaps[:12]: print('   %.2f mm | %s | step %d | %s -> %s | %s'%g)
+for r in ov:
+    print(r['label'])
+    for s in r['steps']:
+        print('  step',s['step'],'calls',s['calls'],s['mm'],'OVER' if s['over'] else '')
+        for e in s['wg']:
+            if e['site'] in('last1','last2','back1'): print('     ',e['site'],e['end'],'share',e.get('alpha'),'d0 %.1f'%e['d0'] if e.get('d0') is not None else '','+ best',None if e.get('pos') is None else round(e['pos'],2),'@',e.get('posAlpha'),'- best',None if e.get('neg') is None else round(e['neg'],2),'@',e.get('negAlpha'),'clamped R',e.get('cR'),'L',e.get('cL'))

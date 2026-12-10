@@ -1,0 +1,361 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 4985e1167..3a6ae44be 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -14,7 +14,6 @@ import type { ShopServe, Thing } from "../../../core/world";
+ import { speakingOnStep } from "./steptalk";
+ import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
+ import { faceAt } from "../../../faces/face";
+-import { breathAt } from "../../../faces/live";
+ import { applyFace, type Head } from "../../../faces/head";
+ import { rideOf } from "../../../faces/names";
+ import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
+@@ -498,7 +497,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     hand: options.body.getObjectByName(`hand_${side}`) ?? null,
+     at: new THREE.Vector3(),
+     shed: new THREE.Vector3(),
+-    /** What the guards move this wrist at the half of each mix under the newest pose's, by that mix's share (B5708 (2)); his right wrist's alone is filled (B5720 (3)). Kept by no draw. */
++    /** What the guards move this wrist at the half of each mix under the newest pose's, by that mix's share (B5708 (2)). Kept by no draw. */
+     under: new THREE.Vector3(),
+   }));
+   /** The bones the clear of his right arm out of his money may turn (B1344 (3); the wrist guard after it may turn the left arm's), and their turns kept within one draw (B2905 (A)). Kept by no draw. */
+@@ -664,7 +663,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+ 
+   const poseBase = (name: string, step: number): void => {
+     poseRaw(name, step);
+-    wristGuard.apply();
++    (globalThis as unknown as { __wgSite?: string }).__wgSite = "L666"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+   };
+   const headFit = makeHeadFit(root, body, head, clips, poseBase, c);
+   for (let i = 0; i < bones.length; i++) {
+@@ -757,7 +756,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     restUpperArmR.quaternion.multiply(_q0);
+     _q0.copy(REST_ID_Q).slerp(REST_FORE_DELTA_R, w);
+     restForearmR.quaternion.multiply(_q0);
+-    wristGuard.apply();
++    (globalThis as unknown as { __wgSite?: string }).__wgSite = "L759"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+   };
+ 
+   // B1813 (3): Pre-sample `sal.action.sip.1` right-arm (`upper_arm_R`, `forearm_R`, `hand_R`) across
+@@ -778,7 +777,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     for (let i = 0; i <= n; i++) {
+       const s = startStep + i;
+       poseRaw("sal.action.sip.1", s);
+-      wristGuard.apply();
++      (globalThis as unknown as { __wgSite?: string }).__wgSite = "L780"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+       headFit.apply("sal.action.sip.1", s);
+       restRightHandOnRail("sal.action.sip.1", s);
+       root.updateMatrixWorld(true);
+@@ -842,7 +841,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         restUpperArmR.quaternion.copy(q.u);
+         restForearmR.quaternion.copy(q.f);
+         restHandR.quaternion.copy(q.h);
+-        wristGuard.apply();
++        (globalThis as unknown as { __wgSite?: string }).__wgSite = "L844"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+         return;
+       }
+       if (step >= 47 && step <= 61 && sip1ReturnR.length === 17) {
+@@ -850,7 +849,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         restUpperArmR.quaternion.copy(q.u);
+         restForearmR.quaternion.copy(q.f);
+         restHandR.quaternion.copy(q.h);
+-        wristGuard.apply();
++        (globalThis as unknown as { __wgSite?: string }).__wgSite = "L852"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+         return;
+       }
+       return;
+@@ -860,14 +859,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         // Soften sip.2 step 33->34 L-hand hold speed from 60.3 mm to <= 58.5 mm (B798 <= 60 mm/tick).
+         restUpperArmL.quaternion.slerp(sip2RawUpperL33, 0.03);
+         restForearmL.quaternion.slerp(sip2RawForeL33, 0.03);
+-        wristGuard.apply();
++        (globalThis as unknown as { __wgSite?: string }).__wgSite = "L862"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+         return;
+       }
+       if (step === 53) {
+         // Soften sip.2 step 52->53 L-hand hold speed from 60.9 mm to <= 59.5 mm (B798 <= 60 mm/tick).
+         restUpperArmL.quaternion.slerp(sip2RawUpperL52, 0.03);
+         restForearmL.quaternion.slerp(sip2RawForeL52, 0.03);
+-        wristGuard.apply();
++        (globalThis as unknown as { __wgSite?: string }).__wgSite = "L869"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+         return;
+       }
+     }
+@@ -875,7 +874,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     if (step === 1) {
+       // Soften sip.3 step 0->1 R-hand hold speed from 60.4 mm to <= 59 mm (B798 <= 60 mm/tick).
+       restUpperArmR.quaternion.slerp(idleRawUpperR, 0.04);
+-      wristGuard.apply();
++      (globalThis as unknown as { __wgSite?: string }).__wgSite = "L877"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+       return;
+     }
+     let w = 0;
+@@ -887,19 +886,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     if (w <= 0) return;
+     _q0.copy(REST_ID_Q).slerp(SIP3_CLEAR_R, w);
+     restUpperArmR.quaternion.multiply(_q0);
+-    wristGuard.apply();
++    (globalThis as unknown as { __wgSite?: string }).__wgSite = "L889"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+   };
+ 
+   let applySipGrip: ((name: string, step: number) => void) | null = null;
+   const pose = (name: string, step: number): void => {
+     if (disposed) return;
+     poseRaw(name, step);
+-    wristGuard.apply();
++    (globalThis as unknown as { __wgSite?: string }).__wgSite = "L896"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+     headFit.apply(name, step);
+     restRightHandOnRail(name, step);
+     clearSip3HandCross(name, step);
+     applySipGrip?.(name, step);
+-    wristGuard.apply();
++    (globalThis as unknown as { __wgSite?: string }).__wgSite = "L901"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+     liftBlendClearance(undefined, 0, restRightWeightAt(name, step));
+   };
+   const sipRig = makeSipRig(root, body, head, clips, pose);
+@@ -1558,49 +1557,22 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+      * not in full. Counted as if in full, the share went from 0.200 to 0.978 on the tick of the cut and the push
+      * changed its side in one step (his left hold 86.8, 85.6 and 81.4 mm after "shuffle" variant 1; 19 of the
+      * 4,620 cuts of tests/scene.sal.idle-sipcut row 1 on 47016648). There the share is the sip's pose's own share
+-     * of the mix: its weight, by what the poses laid over it leave.
++     * of the mix: its weight, by what the poses laid over it leave. `from`: the pose of the chain that is taken
++     * as the newest (the mixes under the newest are read the same way; see `under`).
+      */
+-    /** 0 to 1: how much of the live look (and of his breath's rise) is laid on at a pose; see where `look` is mixed, below. */
+-    const lookOf = (p: Now): number => {
+-      if (p.as !== "PLAYS") return 1;
+-      const steps = clips.get(p.name)?.steps;
+-      const cRow = steps === cigar[p.name]?.steps ? cigar[p.name] : undefined;
+-      const gRow = steps === SIP_GLASS_WINDOWS[p.name]?.steps ? SIP_GLASS_WINDOWS[p.name] : undefined;
+-      return Math.min(lookWeight(p.step, cRow), sipLookWeight(p.step, gRow));
+-    };
+-    /**
+-     * B5720 (3), Dec 10, 2026: how far his breath had his chest risen `back` of his body's steps before the last one,
+-     * before the look's share, metres. The standing glass's guard runs after his breath is laid on his chest (it
+-     * carries both arms), and the reads of the mix one, two and three steps back (the glass's carry, below) were
+-     * made without it: his hand stood 4.1 mm lower in the read of a step than it had stood on that step, and the
+-     * guard, a search in stages, moved it 109.7 mm in the read where it had moved it 0 mm on the step (0.64 of that
+-     * carried into the next: hand_L 61.1 and his left hold 65.2 mm after "shuffle" variant 1, an idle of 5 steps
+-     * and sip variant 1 cut on its step 2; tests/scene.sal.idle-sipcut row 1). The breath is the face's own call
+-     * (`breathAt`) at that step's tick with the row he says now; a face handed to the draw gives its own. His
+-     * shoulders' yaw is not laid in those reads: it is read from his seat, after the pose.
+-     */
+-    const breathRiseBack = (back: number): number => {
+-      let b: { chest: number; depth: number };
+-      if (o.face) b = o.face.breath;
+-      else {
+-        const gone = sinceBodyStep(safeTick, s.actionSince, k);
+-        b = breathAt(safeWorld, "Sal", Math.max(0, faceTick - gone - back * k), c, options.lines?.get(s.lineId) ?? options.lines?.get(s.lastLineId) ?? null);
+-      }
+-      const v = b.chest * b.depth;
+-      return BREATH_M * Math.max(-2, Math.min(2, Number.isFinite(v) ? v : 0));
+-    };
+     const reachedByShare = (bi: number): boolean => bi >= 1 && o.sipGuardByShare !== false && blendUnder[bi] === "idle";
+-    const cutReachShare = (newest: number | null = null): number => {
+-      if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return 0;
+-      if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return 0;
++    const cutReachShare = (newest: number | null = null, from = 0): number => {
++      if (cutSipEase || carryingCutSip || !blendBase || blendChain.length <= from) return 0;
++      const top = blendChain[from]!.pose;
++      if (top.as === "PLAYS" && SIP_GLASS_WINDOWS[top.name]) return 0;
+       const reaching = (p: Now): boolean => {
+         const row = p.as === "PLAYS" ? SIP_GLASS_WINDOWS[p.name] : undefined;
+         return !!row && p.step < row.grab;
+       };
+       let share = 1;
+-      for (let bi = 0; bi < blendChain.length; bi++) {
++      for (let bi = from; bi < blendChain.length; bi++) {
+         if (reaching(blendChain[bi]!.pose)) return reachedByShare(bi) ? share * blendChain[bi]!.weight : share;
+-        share *= 1 - (bi === 0 && newest !== null ? newest : blendChain[bi]!.weight);
++        share *= 1 - (bi === from && newest !== null ? newest : blendChain[bi]!.weight);
+       }
+       return reaching(blendBase) ? share : 0;
+     };
+@@ -1669,7 +1641,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         if (cutSipEase || SIP_GLASS_WINDOWS[p.name]) return;
+         root.updateMatrixWorld(true);
+         if (sipRig.clearStandingGlass(safeWorld, false)) {
+-          wristGuard.apply();
++          (globalThis as unknown as { __wgSite?: string }).__wgSite = "L1644"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+           sipRig.clearStandingGlass(safeWorld, false);
+           liftBlendClearance("L");
+         }
+@@ -1692,7 +1664,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         restRightHandOnRail(p.name, p.step);
+         clearSip3HandCross(p.name, p.step);
+         sipRig.applySipGrip(p.name, p.step);
+-        wristGuard.apply();
++        (globalThis as unknown as { __wgSite?: string }).__wgSite = "L1667"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+         root.updateMatrixWorld(true);
+         sipRig.apply(safeWorld, p);
+         outOfGlass(p);
+@@ -1805,7 +1777,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+             o.scale.lerpVectors(fromScale[i]!, o.scale, w);
+           }
+         }
+-        wristGuard.apply();
++        (globalThis as unknown as { __wgSite?: string }).__wgSite = "L1780"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+         if (straight) {
+           root.updateMatrixWorld(true);
+           for (const arm of reachArms) reachWrist(arm, arm.at);
+@@ -1870,14 +1842,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           liftBlendClearance(undefined, lvTop, lvIdle ? 0.5 : lvRest, lvStack);
+           outOfGlass(lp);
+           root.updateMatrixWorld(true);
+-          // B5720 (3): his right wrist alone. Laid on his left wrist as well it moved his hand by the standing glass
+-          // on starts that have no sip in them (hand_L 67.0 mm in step 6 of "offer the keys hand" and of "wave it
+-          // back" after "shuffle" variant 1 and an idle of 1 step; tests/scene.sal.idle-start row 1: 0 starts over
+-          // with part (L) alone, 2 with this reading alone on both wrists).
+-          const rightUnder = reachArms[1]!;
+-          if (rightUnder.hand) {
+-            rightUnder.shed.subVectors(rightUnder.hand.getWorldPosition(_v), rightUnder.shed);
+-            rightUnder.under.addScaledVector(rightUnder.shed, share);
++          const shareLeft = share * (1 - cutReachShare(null, lv));
++          for (const arm of reachArms) {
++            if (!arm.hand) continue;
++            arm.shed.subVectors(arm.hand.getWorldPosition(_v), arm.shed);
++            arm.under.addScaledVector(arm.shed, arm === reachArms[0] ? shareLeft : share);
+           }
+         }
+       }
+@@ -1908,15 +1877,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           const topPose = top.pose;
+           if (topPose.as === "PLAYS") top.pose = { name: topPose.name, step: Math.max(0, topPose.step - back), as: topPose.as };
+           mixPoses(wBack);
+-          // B5720 (3): his chest as his breath had it on that step, by the look of the mix as it is read here.
+-          let lookBack = blendBase ? lookOf(blendBase) : 1;
+-          for (let bi = blendChain.length - 1; bi >= 0; bi--) lookBack += (lookOf(blendChain[bi]!.pose) - lookBack) * (bi === 0 ? wBack : blendChain[bi]!.weight);
+-          riseOnTop(chest, breathRiseBack(back) * lookBack);
+           top.pose = topPose;
+           const shareBack = cutReachShare(wBack);
+           root.updateMatrixWorld(true);
+-          if (leftArm.shed.lengthSq() >= 1e-8) {
+-            reachWrist(leftArm, leftArm.hand.getWorldPosition(leftArm.at).addScaledVector(leftArm.shed, 4 * wBack * (1 - wBack) * (1 - shareBack)));
++          const underBack = leftArm.under.lengthSq() >= 1e-8;
++          if (leftArm.shed.lengthSq() >= 1e-8 || underBack) {
++            leftArm.hand.getWorldPosition(leftArm.at).addScaledVector(leftArm.shed, 4 * wBack * (1 - wBack) * (1 - shareBack));
++            // What the mixes under the newest laid on that step (B5708 (2)): what the newest left of them then.
++            if (underBack) leftArm.at.addScaledVector(leftArm.under, (1 - wBack) / (1 - blendChain[0]!.weight));
++            reachWrist(leftArm, leftArm.at);
+           }
+           liftBlendClearance("L");
+           root.updateMatrixWorld(true);
+@@ -1924,7 +1893,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           const justBack = cutReachJust(back);
+           const wideBack = cutReachWide();
+           if (sipRig.clearStandingGlass(safeWorld, shareBack, justBack, wideBack)) {
+-            wristGuard.apply();
++            (globalThis as unknown as { __wgSite?: string }).__wgSite = `back${back}`; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+             sipRig.clearStandingGlass(safeWorld, shareBack, justBack, wideBack);
+             liftBlendClearance("L");
+             root.updateMatrixWorld(true);
+@@ -1992,7 +1961,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       const bellLeft = bell * (1 - cutReachShare());
+       root.updateMatrixWorld(true);
+       for (const arm of reachArms) {
+-        const underOn = arm !== reachArms[0] && arm.under.lengthSq() >= 1e-8;
++        const underOn = arm.under.lengthSq() >= 1e-8;
+         if (!arm.hand || (arm.shed.lengthSq() < 1e-8 && !underOn)) continue;
+         arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, arm === reachArms[0] ? bellLeft : bell);
+         if (underOn) arm.at.add(arm.under);
+@@ -2319,7 +2288,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     // The look held still round the cigar's take (LOOK_STILL) and through a sip (B707: eased out over
+     // grab-6..grab, nil on grab..back, eased back in over back..back+6), eased across blendChain on cuts
+     // so head, neck and shoulders never snap and the glass hold stays within 5 mm / 1 deg of the clip.
+-    // (`lookOf` stands above the mix since B5720 (3): the reads of the mix steps back ask it.)
++    const lookOf = (p: Now): number => {
++      if (p.as !== "PLAYS") return 1;
++      const steps = clips.get(p.name)?.steps;
++      const cRow = steps === cigar[p.name]?.steps ? cigar[p.name] : undefined;
++      const gRow = steps === SIP_GLASS_WINDOWS[p.name]?.steps ? SIP_GLASS_WINDOWS[p.name] : undefined;
++      return Math.min(lookWeight(p.step, cRow), sipLookWeight(p.step, gRow));
++    };
+     // B798 / B1129: ease shoulders.yaw across the full pre-grab (0..grab) and post-back (back..steps-1)
+     // spans of a sip so shoulder turn-back never stacks onto sip.3's R-hand cigar reach (> 60 mm/tick).
+     const shoulderLookOf = (p: Now): number => {
+@@ -2528,7 +2503,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         leftHand!.getWorldPosition(glassFrom);
+       }
+       if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
+-        wristGuard.apply();
++        (globalThis as unknown as { __wgSite?: string }).__wgSite = "last1"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+         sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
+         liftBlendClearance("L");
+       }
+@@ -2538,7 +2513,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           reachWrist(reachArms[0]!, _v.copy(glassFrom).add(glassCarry));
+           liftBlendClearance("L");
+           if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
+-            wristGuard.apply();
++            (globalThis as unknown as { __wgSite?: string }).__wgSite = "last2"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+             sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
+             liftBlendClearance("L");
+           }
+@@ -2570,7 +2545,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+               .sort((x, y) => y.share - x.share);
+       if (way.length === 0 || clearBones.length === 0) {
+         if (sipRig.clearRightStandingProps(safeWorld)) {
+-          wristGuard.apply();
++          (globalThis as unknown as { __wgSite?: string }).__wgSite = "L2548"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+           sipRig.clearRightStandingProps(safeWorld);
+           liftBlendClearance("R");
+         }
+@@ -2596,7 +2571,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           into[0] = 1;
+           into[1] = Math.max(0, _clearDid.pl);
+           into[2] = _clearDid.lift;
+-          wristGuard.apply();
++          (globalThis as unknown as { __wgSite?: string }).__wgSite = "L2574"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+           if (!sipRig.clearRightStandingProps(safeWorld, onWay, _clearDid, watch)) return;
+           into[3] = 1;
+           into[4] = Math.max(0, _clearDid.pl);
+@@ -2656,7 +2631,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           if (!(have1 > 0)) return false;
+           const have2 = Math.min(1, Math.max(0, at(3)));
+           sipRig.poseRightClear(Math.min(1, Math.max(0, at(1))), Math.max(0, at(2)), have1);
+-          wristGuard.apply();
++          (globalThis as unknown as { __wgSite?: string }).__wgSite = "L2634"; wristGuard.apply(); (globalThis as unknown as { __wgSite?: string }).__wgSite = ""; // SCRATCH B5748
+           if (have2 > 0) sipRig.poseRightClear(Math.min(1, Math.max(0, at(4))), Math.max(0, at(5)), have2);
+           sipRig.clearRightStandingProps(safeWorld, wholeOnWay, _clearSeen);
+           return _clearSeen.pen > CLEAR_GUARD_M;
+diff --git a/src/scenes/sal/built/wrist.ts b/src/scenes/sal/built/wrist.ts
+index 10dd8b1ae..c5ce27d31 100644
+--- a/src/scenes/sal/built/wrist.ts
++++ b/src/scenes/sal/built/wrist.ts
+@@ -172,13 +172,14 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
+   };
+ 
+   const apply = (): void => {
++    const __s = (globalThis as unknown as { __wgSite?: string }).__wgSite ?? ""; // SCRATCH B5748
+     const clampedR = clampWrist(handR, true, qExR);
+     const clampedL = clampWrist(handL, false, qExL);
+-    if (!clampedR && !clampedL) return;
++    if (!clampedR && !clampedL) { { const g = globalThis as unknown as { __wg?: unknown[]; __wgSite?: string }; if (g.__wg) g.__wg.push({ site: __s, end: "none" }); } return; } // SCRATCH B5748
+ 
+     root.updateMatrixWorld(true);
+     const d0 = minHandDistSq();
+-    if (d0 >= clearSq) return;
++    if (d0 >= clearSq) { { const g = globalThis as unknown as { __wg?: unknown[]; __wgSite?: string }; if (g.__wg) g.__wg.push({ site: __s, end: "far", cR: clampedR, cL: clampedL, d0: Math.sqrt(d0) * 1000 }); } return; } // SCRATCH B5748
+ 
+     qBaseForeR.copy(forearmR.quaternion);
+     qBaseForeL.copy(forearmL.quaternion);
+@@ -197,7 +198,7 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
+         bestPosDistSq = d;
+         bestPosAlpha = alpha;
+       }
+-      if (d >= clearSq) return;
++      if (d >= clearSq) { { const g = globalThis as unknown as { __wg?: unknown[]; __wgSite?: string }; if (g.__wg) g.__wg.push({ site: __s, end: "+", alpha, cR: clampedR, cL: clampedL, d0: Math.sqrt(d0) * 1000 }); } return; } // SCRATCH B5748
+     }
+     let bestNegDistSq = d0;
+     let bestNegAlpha = 0;
+@@ -208,8 +209,9 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
+         bestNegDistSq = d;
+         bestNegAlpha = alpha;
+       }
+-      if (d >= clearSq) return;
++      if (d >= clearSq) { { const g = globalThis as unknown as { __wg?: unknown[]; __wgSite?: string }; if (g.__wg) g.__wg.push({ site: __s, end: "-", alpha, cR: clampedR, cL: clampedL, d0: Math.sqrt(d0) * 1000, pos: Math.sqrt(bestPosDistSq) * 1000 }); } return; } // SCRATCH B5748
+     }
++    { const g = globalThis as unknown as { __wg?: unknown[]; __wgSite?: string }; if (g.__wg) g.__wg.push({ site: __s, end: bestPosDistSq >= bestNegDistSq && bestPosAlpha > 0 ? "best+" : bestNegAlpha > 0 ? "best-" : "put back", alpha: bestPosDistSq >= bestNegDistSq && bestPosAlpha > 0 ? bestPosAlpha : bestNegAlpha, cR: clampedR, cL: clampedL, d0: Math.sqrt(d0) * 1000, pos: Math.sqrt(bestPosDistSq) * 1000, neg: Math.sqrt(bestNegDistSq) * 1000, posAlpha: bestPosAlpha, negAlpha: bestNegAlpha }); } // SCRATCH B5748
+     if (bestPosDistSq >= bestNegDistSq && bestPosAlpha > 0) {
+       applyForearmTransfer(clampedR, clampedL, bestPosAlpha, false);
+     } else if (bestNegAlpha > 0) {

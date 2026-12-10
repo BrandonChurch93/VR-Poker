@@ -1,0 +1,106 @@
+// B5748 (1), scratch probe: tests/scene.sal.idle-start row 1's starts (the four actions that are not a sip), every drawn
+// step, with the wrist guard's calls the scratch read lines hand out. Lists read out of the row's own file.
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, type Before, type Ctx } from "../src/core/world";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { system as tableSystem } from "../src/scenes/table";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const MOST_MM = 60;
+const START_STEPS = 9;
+const IDLE_STEPS = [1, 2, 3, 4, 5, 6, 7, 8];
+const src = readFileSync("tests/scene.sal.idle-start.test.ts", "utf8");
+const ENDED = [...src.matchAll(/\{ action: "([^"]+)", variant: (\d+), steps: (\d+), times: \d+ \}/g)].map((m) => ({ action: m[1]!, variant: Number(m[2]), steps: Number(m[3]) }));
+const STARTS = [...src.slice(src.indexOf("const STARTS"), src.indexOf("];", src.indexOf("const STARTS"))).matchAll(/\{ action: "([^"]+)", variant: (\d+) \}/g)].map((m) => ({ action: m[1]!, variant: Number(m[2]) })).filter((b) => b.action !== "sip");
+const TAG = process.env.OVER_TAG ?? "x";
+
+describe.skipIf(!builtOnDisk("rough"))("probe: the starts", () => {
+  it("prints", async () => {
+    const man = await joinFromDisk("rough");
+    const plainMan = await joinFromDisk("rough");
+    seatSal(man, config);
+    seatSal(plainMan, config);
+    const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const world = emptyWorld(config, 2);
+    const plainWorld = emptyWorld(config, 2);
+    tableSystem.init(world, ctx);
+    tableSystem.init(plainWorld, ctx);
+    const hands = { R: man.root.getObjectByName("hand_R")!, L: man.root.getObjectByName("hand_L")! };
+    const plainHands = { R: plainMan.root.getObjectByName("hand_R")!, L: plainMan.root.getObjectByName("hand_L")! };
+    const cur = { R: new THREE.Vector3(), L: new THREE.Vector3() };
+    const prev = { R: new THREE.Vector3(), L: new THREE.Vector3() };
+    const since = 2000;
+    const recs: { label: string; steps: Record<string, unknown>[] }[] = [];
+    let all = 0;
+    const overL = new Set<string>();
+    const overR = new Set<string>();
+    for (const begun of STARTS) {
+      const own: Record<"R" | "L", number[]> = { R: [], L: [] };
+      {
+        const startAt = since + 4000;
+        const longIdle: Before = { action: "idle", variant: 0, since, line: null, lineSince: -1 };
+        for (let tick = startAt - k; tick <= startAt + START_STEPS * k; tick += k) {
+          plainWorld.tick = tick;
+          const ps = plainWorld.men.Sal as unknown as Record<string, unknown>;
+          if (tick < startAt) Object.assign(ps, { action: "idle", variant: 0, actionSince: since, actionUntil: startAt, cut: false, cutOf: null, before: null, befores: [], homing: null });
+          else Object.assign(ps, { action: begun.action, variant: begun.variant, actionSince: startAt, actionUntil: startAt + 4000, cut: false, cutOf: null, before: longIdle, befores: [longIdle], homing: null });
+          plainMan.drawAt(plainWorld, tick);
+          for (const h of ["R", "L"] as const) {
+            plainHands[h].getWorldPosition(cur[h]);
+            if (tick >= startAt) own[h].push(cur[h].distanceTo(prev[h]) * 1000);
+            prev[h].copy(cur[h]);
+          }
+        }
+      }
+      for (const ended of ENDED) {
+        for (const idleSteps of IDLE_STEPS) {
+          all++;
+          const idleAt = since + ended.steps * k;
+          const startAt = idleAt + idleSteps * k;
+          const endedB: Before = { action: ended.action, variant: ended.variant, since, line: null, lineSince: -1 };
+          const idleB: Before = { action: "idle", variant: 0, since: idleAt, line: null, lineSince: -1 };
+          const label = `"${ended.action}" variant ${ended.variant}, the idle ${idleSteps} steps, "${begun.action}" variant ${begun.variant}`;
+          const rec: { label: string; steps: Record<string, unknown>[] } = { label, steps: [] };
+          recs.push(rec);
+          let hasPrev = false;
+          for (let tick = startAt - k; tick <= startAt + START_STEPS * k; tick += k) {
+            world.tick = tick;
+            const s = world.men.Sal as unknown as Record<string, unknown>;
+            if (tick < startAt) Object.assign(s, { action: "idle", variant: 0, actionSince: idleAt, actionUntil: startAt, cut: false, cutOf: null, before: endedB, befores: [endedB], homing: null });
+            else Object.assign(s, { action: begun.action, variant: begun.variant, actionSince: startAt, actionUntil: startAt + 4000, cut: false, cutOf: null, before: idleB, befores: [idleB, endedB], homing: null });
+            (globalThis as unknown as { __wg?: unknown[] }).__wg = [];
+            man.drawAt(world, tick);
+            const wg = (globalThis as unknown as { __wg: Record<string, unknown>[] }).__wg;
+            (globalThis as unknown as { __wg?: unknown[] }).__wg = undefined;
+            const stepRec = { step: (tick - startAt) / k, wg: wg.filter((e) => e.end !== "none"), calls: wg.length, mm: {} as Record<string, number>, over: [] as string[] };
+            rec.steps.push(stepRec);
+            for (const h of ["R", "L"] as const) {
+              hands[h].getWorldPosition(cur[h]);
+              if (hasPrev) {
+                const mm = cur[h].distanceTo(prev[h]) * 1000;
+                const step = (tick - startAt) / k;
+                const ownMm = own[h][step] ?? 0;
+                stepRec.mm[`hand_${h}`] = Number(mm.toFixed(2));
+                if (mm > MOST_MM && mm > ownMm + MOST_MM) { stepRec.over.push(`hand_${h}`); (h === "L" ? overL : overR).add(label); }
+              }
+              prev[h].copy(cur[h]);
+            }
+            hasPrev = true;
+          }
+        }
+      }
+    }
+    const count = `COUNT starts ${all}; over the bar: hand_R in ${overR.size}, hand_L in ${overL.size}: ${[...overL, ...overR].join("; ")}`;
+    writeFileSync(`/tmp/k/b5748/wgs.${TAG}.json`, JSON.stringify(recs));
+    writeFileSync(`/tmp/k/b5748/wgs.${TAG}.count.txt`, count + "\n");
+    console.log("WGS " + count);
+    expect(all).toBeGreaterThan(0);
+    man.dispose();
+    plainMan.dispose();
+  }, 900_000);
+});

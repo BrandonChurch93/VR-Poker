@@ -1,0 +1,38 @@
+import json,sys,collections
+tag=sys.argv[1]
+R=json.load(open(f'wg.{tag}.json'))
+def side(e):
+    return {'+':'+','best+':'+','-':'-','best-':'-','put back':'0','far':None,None:None}[e['end'] if e else None]
+def pick(st,site):
+    es=[e for e in st['wg'] if e['site']==site]
+    return es[-1] if es else None
+# 1. best-of steps with a step before inside 76: the other side's best minus the before side's best
+gain=[]; nb=0; noprev=collections.Counter()
+agree=collections.Counter(); 
+for r in R:
+    S=r['steps']
+    for i in range(1,len(S)):
+        if S[i]['step']<0: continue
+        b=pick(S[i],'last1'); a=pick(S[i-1],'last1')
+        if b and b['end']!='far':
+            b1=pick(S[i],'back1')
+            agree[(side(a) if a else 'no call', side(b1) if b1 else 'no read')]+=1
+        if not b or b['end'] not in('best+','best-','put back'): continue
+        nb+=1
+        sa=side(a)
+        if sa not in('+','-'):
+            noprev[(a['end'] if a else 'no call', b['end'])]+=1; continue
+        keep=b['pos'] if sa=='+' else b['neg']; other=b['neg'] if sa=='+' else b['pos']
+        gain.append((other-keep, side(b)!=sa, r['label'], S[i]['step']))
+print('steps after the cut where the call between the glass guard\'s runs reached 76 mm on no try:',nb)
+print(' of those with no side on the step before (before -> now):',dict(noprev))
+print(' with a side on the step before:',len(gain))
+gain.sort()
+import bisect
+for lo,hi in((-1e9,-5),(-5,-2.42),(-2.42,0),(0,0.0001),(0.0001,1),(1,2.42001),(2.42001,3),(3,5),(5,10),(10,1e9)):
+    g=[x for x in gain if lo<x[0]<=hi] if lo!=0 else [x for x in gain if lo<=x[0]<=hi]
+    print('  the other side\'s best minus the before side\'s best in (%s, %s] mm: %d steps, of them the side changed on %d'%(lo,hi,len(g),sum(1 for x in g if x[1])))
+print(' largest gains of the other side where the side did NOT change (should be none above 0):',[round(x[0],2) for x in gain if not x[1] and x[0]>0][:10])
+print(' gains above 2.42 mm:',[(round(x[0],2),x[1],x[2],x[3]) for x in gain if x[0]>2.42])
+print('side on the step before (real, last1) against the side in the read one step back (back1), on steps where the last call measured inside 76 mm:')
+for k,v in sorted(agree.items(),key=lambda kv:-kv[1]): print('  real before %s, read back %s: %d steps'%(k[0],k[1],v))
