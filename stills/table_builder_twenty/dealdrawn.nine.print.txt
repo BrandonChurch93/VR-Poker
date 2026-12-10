@@ -1,0 +1,86 @@
+THE DRAWN DEALT CARD'S NINE POINTS AGAINST THE ASHTRAY AND THE PLAYER'S ROLL, BY FILES ALONE (no run, no draw, no build)
+table_builder_twenty, Dec 10, 2026, 2:31 AM MT. card.50, night.first, seed 3, the men built, tree 49025ee7.
+In: see.draws.rough.49025ee7.log.txt (stills 15fb658c; the matrix the page drew the card with, every second tick) and the take see.roll.tick4350.a (the two things' places).
+The outlines are the table's own for D1's row (landing.ts footprintOf: a round of size[0]/2; the roll 33 mm, the ashtray 69 mm).
+
+PART 1, the ticks the page drew (tools/dealdrawn_nine.py):
+THING ashtray: p (-152.0, 755.0, 182.0) mm, round 69.0 mm, underside 740.0, top 770.0 mm
+THING roll.You.0: p (-172.0, 767.0, 292.0) mm, round 33.0 mm, underside 740.0, top 794.0 mm
+NINE tick 4296: drawn at (64.3, 819.0, -562.5) mm; in no thing of the two
+NINE tick 4298: drawn at (59.2, 822.5, -561.6) mm; in no thing of the two
+NINE tick 4300: drawn at (54.1, 825.9, -560.6) mm; in no thing of the two
+NINE tick 4302: drawn at (54.1, 825.9, -560.6) mm; in no thing of the two
+NINE tick 4304: drawn at (54.1, 825.9, -560.6) mm; in no thing of the two
+NINE tick 4306: drawn at (54.1, 825.9, -560.6) mm; in no thing of the two
+NINE tick 4308: drawn at (54.1, 825.9, -560.6) mm; in no thing of the two
+NINE tick 4310: drawn at (54.1, 825.9, -560.6) mm; in no thing of the two
+NINE tick 4312: drawn at (54.1, 825.9, -560.6) mm; in no thing of the two
+NINE tick 4314: drawn at (55.1, 822.4, -552.6) mm; in no thing of the two
+NINE tick 4316: drawn at (56.2, 819.0, -544.6) mm; in no thing of the two
+NINE tick 4318: drawn at (55.9, 818.9, -545.2) mm; in no thing of the two
+NINE tick 4320: drawn at (55.7, 818.9, -545.9) mm; in no thing of the two
+NINE tick 4322: drawn at (55.7, 818.9, -545.9) mm; in no thing of the two
+NINE tick 4324: drawn at (55.7, 818.9, -545.9) mm; in no thing of the two
+NINE tick 4326: drawn at (35.8, 811.2, -451.9) mm; in no thing of the two
+NINE tick 4328: drawn at (17.0, 803.9, -362.7) mm; in no thing of the two
+NINE tick 4330: drawn at (-0.8, 797.0, -278.4) mm; in no thing of the two
+NINE tick 4332: drawn at (-17.6, 790.5, -198.9) mm; in no thing of the two
+NINE tick 4334: drawn at (-33.4, 784.4, -124.2) mm; in no thing of the two
+NINE tick 4336: drawn at (-48.2, 778.7, -54.3) mm; in no thing of the two
+NINE tick 4338: drawn at (-61.9, 773.4, 10.8) mm; in no thing of the two
+NINE tick 4340: drawn at (-74.7, 768.5, 71.0) mm; in no thing of the two
+NINE tick 4342: drawn at (-86.4, 764.0, 126.4) mm; ashtray: 2 of 9 points, deepest 6.0 mm under its top, farthest inside its round 33.4 mm
+NINE tick 4344: drawn at (-97.1, 759.8, 177.0) mm; ashtray: 6 of 9 points, deepest 10.2 mm under its top, farthest inside its round 57.5 mm
+NINE tick 4346: drawn at (-106.8, 756.1, 222.8) mm; ashtray: 5 of 9 points, deepest 13.9 mm under its top, farthest inside its round 56.7 mm
+NINE tick 4348: drawn at (-115.4, 752.7, 263.8) mm; ashtray: 2 of 9 points, deepest 17.3 mm under its top, farthest inside its round 34.0 mm; roll.You.0: 1 of 9 points, deepest 41.3 mm under its top, farthest inside its round 7.7 mm
+NINE tick 4350: drawn at (-123.0, 749.8, 299.9) mm; ashtray: 1 of 9 points, deepest 20.2 mm under its top, farthest inside its round 1.8 mm; roll.You.0: 2 of 9 points, deepest 44.2 mm under its top, farthest inside its round 27.8 mm
+NINE tick 4352: drawn at (-129.7, 747.2, 331.3) mm; roll.You.0: 2 of 9 points, deepest 46.8 mm under its top, farthest inside its round 14.4 mm
+NINE tick 4354: drawn at (-135.3, 745.1, 357.8) mm; roll.You.0: 1 of 9 points, deepest 48.9 mm under its top, farthest inside its round 1.4 mm
+NINE tick 4356: drawn at (-139.9, 743.3, 379.4) mm; in no thing of the two
+NINE tick 4358: drawn at (-143.4, 741.9, 396.3) mm; in no thing of the two
+NINE tick 4360: drawn at (-146.0, 740.9, 408.4) mm; in no thing of the two
+NINE tick 4362: drawn at (-147.5, 740.3, 415.6) mm; in no thing of the two
+NINE tick 4364: drawn at (-148.0, 740.1, 418.0) mm; in no thing of the two
+NINE tick 4366: drawn at (-148.0, 740.1, 418.0) mm; in no thing of the two
+NINE tick 4368: drawn at (-148.0, 740.1, 418.0) mm; in no thing of the two
+NINE tick 4370: drawn at (-148.0, 740.1, 418.0) mm; in no thing of the two
+NINE tick 4372: drawn at (-148.0, 740.1, 418.0) mm; in no thing of the two
+NINE tick 4374: drawn at (-148.0, 740.1, 418.0) mm; in no thing of the two
+NINE tick 4376: drawn at (-148.0, 740.1, 418.0) mm; in no thing of the two
+NINE tick 4378: drawn at (-148.0, 740.1, 418.0) mm; in no thing of the two
+NINE tick 4380: drawn at (-148.0, 740.1, 418.0) mm; in no thing of the two
+
+PART 2, every tick, reckoned from the reader's own form fitted to the drawn ticks (tools/dealdrawn_fit.py). Not drawn: a reckoning.
+FIT leaves 4324, ticks 40, from (55.7, 818.9, -545.9) to (-148.0, 740.1, 418.0) mm, whole turn -360.0 deg; against the 19 even ticks drawn: largest miss 0.001 mm, 0.000 deg
+FIT tick 4341: (-80.7, 766.2, 99.3) mm; ashtray 1 of 9, 3.8 under its top, 10.7 inside
+FIT tick 4342: (-86.4, 764.0, 126.4) mm; ashtray 2 of 9, 6.0 under its top, 33.4 inside
+FIT tick 4343: (-91.9, 761.9, 152.3) mm; ashtray 5 of 9, 8.1 under its top, 45.9 inside
+FIT tick 4344: (-97.1, 759.8, 177.0) mm; ashtray 6 of 9, 10.2 under its top, 57.5 inside
+FIT tick 4345: (-102.0, 757.9, 200.5) mm; ashtray 6 of 9, 12.1 under its top, 55.8 inside
+FIT tick 4346: (-106.8, 756.1, 222.8) mm; ashtray 5 of 9, 13.9 under its top, 56.7 inside
+FIT tick 4347: (-111.2, 754.4, 243.9) mm; ashtray 3 of 9, 15.6 under its top, 49.1 inside
+FIT tick 4348: (-115.4, 752.7, 263.8) mm; ashtray 2 of 9, 17.3 under its top, 34.0 inside; roll.You.0 1 of 9, 41.3 under its top, 7.7 inside
+FIT tick 4349: (-119.4, 751.2, 282.5) mm; ashtray 1 of 9, 18.8 under its top, 17.9 inside; roll.You.0 1 of 9, 42.8 under its top, 19.6 inside
+FIT tick 4350: (-123.0, 749.8, 299.9) mm; ashtray 1 of 9, 20.2 under its top, 1.8 inside; roll.You.0 2 of 9, 44.2 under its top, 27.8 inside
+FIT tick 4351: (-126.5, 748.5, 316.2) mm; roll.You.0 2 of 9, 45.5 under its top, 21.9 inside
+FIT tick 4352: (-129.7, 747.2, 331.3) mm; roll.You.0 2 of 9, 46.8 under its top, 14.4 inside
+FIT tick 4353: (-132.6, 746.1, 345.1) mm; roll.You.0 2 of 9, 47.9 under its top, 9.6 inside
+FIT tick 4354: (-135.3, 745.1, 357.8) mm; roll.You.0 1 of 9, 48.9 under its top, 1.4 inside
+FITSUM ashtray: every tick 4325 to 4364: ticks with a point inside 10 (4341 to 4350); deepest 20.2 mm under its top (tick 4350); farthest inside its round 57.5 mm (tick 4344)
+FITSUM roll.You.0: every tick 4325 to 4364: ticks with a point inside 7 (4348 to 4354); deepest 48.9 mm under its top (tick 4354); farthest inside its round 27.8 mm (tick 4350)
+LEAST the hand lets go at height 818.9 mm, 78.7 mm over the landing height, 24.9 mm over the roll's top
+LEAST tick 4341: least height 769.5 mm, drawn today 766.2 mm, short by 3.3 mm
+LEAST tick 4342: least height 769.5 mm, drawn today 764.0 mm, short by 5.5 mm
+LEAST tick 4343: least height 769.5 mm, drawn today 761.9 mm, short by 7.6 mm
+LEAST tick 4344: least height 769.5 mm, drawn today 759.8 mm, short by 9.7 mm
+LEAST tick 4345: least height 769.5 mm, drawn today 757.9 mm, short by 11.6 mm
+LEAST tick 4346: least height 769.5 mm, drawn today 756.1 mm, short by 13.4 mm
+LEAST tick 4347: least height 769.5 mm, drawn today 754.4 mm, short by 15.1 mm
+LEAST tick 4348: least height 793.5 mm, drawn today 752.7 mm, short by 40.8 mm
+LEAST tick 4349: least height 793.5 mm, drawn today 751.2 mm, short by 42.3 mm
+LEAST tick 4350: least height 793.5 mm, drawn today 749.8 mm, short by 43.7 mm
+LEAST tick 4351: least height 793.5 mm, drawn today 748.5 mm, short by 45.0 mm
+LEAST tick 4352: least height 793.5 mm, drawn today 747.2 mm, short by 46.3 mm
+LEAST tick 4353: least height 793.5 mm, drawn today 746.1 mm, short by 47.4 mm
+LEAST tick 4354: least height 793.5 mm, drawn today 745.1 mm, short by 48.4 mm
+LEAST after tick 4354: 10 ticks to the landing, 61.6 mm along the table and 53.4 mm down; today's step 4354 to 4355: 11.7 mm; today's first step 48.8 mm
