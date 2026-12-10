@@ -52,3 +52,14 @@ the camera at the half turn and the hold unchanged. Listed: the places where the
 under 0.560 m, the wrist's bend at or under 60 degrees and every clearance of 10 mm holds, by each of the three
 reads. NOT in this read: whether the camera itself has room to stand at such a place (its own box against the
 things, the rail and the betting ring), which is the table's; and whether the sleeve clears the rail.
+
+## Added 7:12 PM, before any of it is run: the same search once more with the sleeve in the place's terms
+
+MEASURED since the lines above were pushed, on the 89.3 mm box's 62 places, five printed holds read again: with the
+sleeve (reads 2 and 3) hold A holds at 0 of 62 places (the line: 20), B at 2 and 1 (the line: 2), and three more
+holds of cost 0.00, 1.78 and 0.53 at 0 of 62 (the line: 11, 7, 1). So the ordered solve by the line is likely to
+print holds that an arm cannot take. BESIDE the ordered solve, printed apart and labelled, never in its place: the
+same search, the same seeds, starts, terms and 8.0, with read 3 (the sleeve at the table's size, the stricter) in
+the place's terms where the ordered solve has read 1. It is run first on the 89.3 mm box's 62 places while the
+93.95 mm box's places are awaited, then on the 93.95 mm box's. The ordered solve's answer is given by read 1 as
+ordered; this one is given beside it as "with the sleeve".
