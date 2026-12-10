@@ -96,3 +96,18 @@ it by 0.6 to 1.5 mm at most, toward H3 and away from H5. I measure no difference
 - So if a thumb's build is ever ruled, its bar (TH1) should also say: across alone, and the thickness that
   tests/hands.size.test.ts reads today (19.20, 19.79, 17.86, 19.44 mm: left rough, left film, right rough, right
   film) the same to 0.05 mm on each file. My view stays that no build is asked while H3 and H5 disagree.
+
+## Added 04:25 MT: the two UNKNOWNs of the part above, read
+
+- How deep the pad lies today, by the measure that tests/hands.fan-hold.test.ts binds (`measure` of
+  pipeline/look/bench/hands_tools/hold_fit.ts, the player's step 0.33, one to five cards; the tool is
+  `pad_depth_read.mts` beside this page, run with tsx on the standing files, nothing changed), MEASURED: left rough
+  0.20 to 0.21 mm, left film 0.29 to 0.30 mm, right rough 0.22 mm, right film 0.27 to 0.28 mm in the top card's face.
+  The bar is 0 to 0.5 mm. So the room toward the card is 0.28 to 0.30 mm on rough and 0.20 to 0.23 mm on film: a pad
+  that comes 0.24 mm nearer the card breaks the row on film. Half of a thickening of 0.5 mm is 0.25 mm.
+- Which row of radii is which, read in the source (build_hands.py lines 1362 to 1364 and 1447, not run):
+  `right_dir` is across the digit (the cross of its axis and the nail's direction `th_up`), `up_dir` runs from pad
+  to nail, and a point is laid at `right_dir * rx + up_dir * z_off`. So `THUMB_RX` is the breadth across and
+  `THUMB_RZ` the thickness from nail to pad, the one that bears on the card. STATED from the source.
+- So the line for (TH1) stands as written above, and is now by numbers: across alone (`THUMB_RX`), `THUMB_RZ` as
+  it is, the pad's depth in the top card's face inside 0 to 0.5 mm on all four files by the standing test, untouched.
