@@ -1,0 +1,27 @@
+join_rest.bars.txt -- the bars of the lead's B5938 (2), written before any tool of it exists and before any of its numbers is read.
+Clock read 11:09:59 AM MT, Dec 10, 2026. Vince's head's builder (/root/vince_head_second).
+WHAT: ONE export of the joined tip bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 by GitHub's tarball into /tmp/vh/tip (no fetch into the clone or the game
+tree), then draws of Vince at rest on it, at my own tick (1,260, idle, preset hand.before-draw) and views (seat 0,1.25,0.898,-0.859,1.23,0,70 and
+close 0,1.25,0.898,-0.827,1.26,0,13.3; 1280 x 720), by the drawer I hold (proofb29f.mjs as on scratch, fold_swap/). Nothing placed; no bar, pin or
+row moved or reworded; every tool on scratch before its run; every read under ulimit -v 3000000; ONE draw at a time.
+LEFT OUT OF THE EXPORT, said before it is taken: pipeline/look/bench (4,372 MB), audio (661 MB) and references (323 MB) are not written to disk
+(the tree's blobs are 5,761 MB in all and root has 2,384 MB free; what is written is 405 MB in 9,161 files, by GitHub's listing of the tip).
+audio/FORMAT.json is copied from my game tree (the same blob on the tip, 32db6a0b...), and the pictures config/showcase.json names are COPIES in
+the export's references/approved (the same blobs on the tip and my game tree, 16 of 16), deleted with the export.
+THE BARS OF THIS RUN (each MET or NOT MET; none of them is a bar of the head):
+ X1 the export is the tip: of the files written, 0 differ by git blob from GitHub's listing of the tip and 0 are missing. NOT MET: no draw; mail.
+ X2 the lock file package-lock.json is the same blob on the tip and my game tree (then node_modules is a link to my game tree's). NOT MET: stop,
+    no install; mail.
+ X3 npx tsc --noEmit in the export: exit 0. NOT MET: no draw; mail.
+ X4 THE CONTROL: two draws of the rough rest still back to back on the export (the tip's own rough head), the same line twice: 0 px differ
+    between them, in the seat still and in the close still (any channel, any amount). NOT MET: the px that differ are counted and said, the
+    readings go on and carry it by name.
+THE DRAWS, each named with its purpose: D1 and D2 = the control (rough as the tip stands; D1 is also the rough still the rows are read on);
+ D3 = film as the tip stands (ce2108cb); D4 = film with the placed 4bcaaff2 given to the page in place of the tip's (--head; no file of the
+ export changed). One page read a tier of what the page lays on the head and where the head stands (page_cards.mjs as on scratch, no still), which
+ the raster reads need, is named here as P1 (rough), P2 (film): a read of the page's scene, after the draws, alone.
+THE ROWS READ ON THEM keep their own bars as written, by their own tools, unchanged: line 12 (lips_line_rest.py: R1 no less than 0.51, R2 no more
+ than 20), line 11 (upper_lip_red_row.py: U1, U2, U3 as its bars file has them), the eye white's E3 (eye_white_e3.py: 0 px). Read with NO bar, as
+ before: the columns, the dark run, the gap in mm, the pale band, the stick's count from the seat. The toothpick's rest rows stay parked (B5851
+ (3), B5916 (3)): the tip's own tests of the stick at rest are run as they stand and their words given, no bar of mine.
+A red reader is said red first. What a row read on the bare rest is not struck; the two stand side by side.
