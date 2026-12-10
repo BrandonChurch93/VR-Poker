@@ -1071,3 +1071,135 @@ hook in the eye's pass for such a shape though nothing is drawn there. The bars 
 as ruled; a copy of the tool, heavy43, prints beside them the count with both faults taken out, on the build
 and, for the night of B5896 (5), on the base. (2) src/shop/roughthing.ts is not changed by the build as now
 planned: the second shape is made by the same maker and named in src/shop/draw3d.ts.
+
+## 21. The one scratch build of B5896 (2) and B5904 (2): what it reads against its bars (begun 9:06 AM MT)
+
+The build is ONE commit over 1e8988f6 on scratch/shop_wire_builder-overframe: 7284e22714d45bc392d2df744de5f19ec4910bf0,
+pushed with no force, named to no one, laid nowhere. It holds the form of section 20 (six fields as one draw, the
+shop's moving shadows as one shape) and, by the lead's B5904 (2), the darts that do not rest as one draw in the
+eye's pass. Files: src/shop/printpicture3d.ts and src/shop/draw3d.ts. Every number below is MEASURED on the rough
+tier in a headless browser on this machine, not on a headset, unless it says otherwise.
+
+**The trial is closed NOT MET on bar B5896 (3e), by name**: tests/shop.oneshadow.test.ts alone, exit 1, 2 failed
+and 11 passed of 13. The two rows, "a thing in a hand, awake, on a path or in the air casts by itself and is not
+in the shape" and "a thing that is somewhere else than at the last draw casts by itself for that draw, and is in
+the shape again, at its new place, once it stays", read the flag on a moving thing's own shapes; under the form
+those shapes do not cast and the moving shadow shape does. This is the forecast of section 20. The rows are not
+touched.
+
+| bar | forecast (section 20) | the build reads |
+| --- | --- | --- |
+| B5896 (3a) the row file, 6 passed of 6 | 6 passed: 10; 9; held 97 by sum | exit 0 in 51 s, 6 passed of 6: first drawing 8 against 10; drawn again 7; tick 1456 6; the held frame 98 against 100 (the page 94, the lens's part 4) |
+| B5896 (3b) the night of 8:00 AM, ticks 2202 to 2258 | the shop 8 and 6 at rest; together 100 or under | the shop 8 at ticks 2202, 2204 and 2234 to 2258, 9 at ticks 2206 to 2232, 6 at rest; together at most 98 (ticks 2210 and 2212); the snap in 6 frames |
+| B5896 (3c) the picture, three ticks | 0 px over 8 | rough: 0 px differ of 230,400 at ticks 2196, 2210 and 2262, greatest step 0. Film: see below |
+| B5896 (3d) tsc and the units | the same as the base | tsc exit 0; units exit 0 in 194 s, 75 passed, 3 expected fail of 78 |
+| B5896 (3e) the shop's files each alone | NOT MET on the rows of tests/shop.oneshadow.test.ts | NOT MET: the two rows above. The other files: see below |
+| B5896 (5) the darts over the felt | 10, 11, 8, 6 before the darts were ruled in; 8, 9, 8, 6 by sum with them | the shop 8 at ticks 2196 to 2200, 9 at ticks 2202 to 2232, 8 at ticks 2234 to 2258, 6 at rest; together 97, 98, 97, 98, 100, 96, 100 on the snap's seven frames and 94 or under after |
+
+**Where a number is other than my forecast.**
+
+- The held frame, in the first tree (the form without the darts): 101, where I forecast 97. The page fell from 100
+  to 96 and the lens's part rose from 1 draw to 5. With the darts in the same row reads 98. What I mailed at 8:38 AM
+  as the cause ("whatever the page saves, the part takes it") was wrong: it was how that lay fell.
+- The night of 8:00 AM, ticks 2206 to 2232: 9, where I forecast 8. The darts' one draw is made in the eye's pass on
+  frames where the base left the darts out of the eye's view: the shape is never left out by the view (its own
+  corners' places are those of the frame it was made on, and each dart is placed by its own matrices at the draw).
+
+**Faults of mine in this stretch, told.**
+
+- Section 20 gives the base's picture difference as "by itself 0". It was not read.
+- I copied a file into the tree and ran tsc while a units run was open; that run is not counted and the units were
+  run again whole before the push.
+- Mail 300 said 10 of 88 files were read; 12 were (11 with no red, and tests/shop.oneshadow.test.ts).
+
+**The tool.** heavy43 is heavy41 with one line more: the hooks' count less the eye's hooks of a shape that has
+nothing to draw there, plus the shadow pass's draws of the shop's shapes that have a hook of their own. On the
+build the two counts agree at every tick read (the two faults of section 20 cancel).
+
+**B5896 (3e) and B5904 (3d): the shop's files each alone (read to their end, 9:48 AM MT).** MEASURED with a scratch
+tool (each.sh: `npx vitest run --project unit <file>`, `--project browser` for a browser file, one file after
+another): on the build, the 88 files of `ls tests/shop.*.test.ts`: 85 exit 0, 3 exit 1. No row fell on time. The
+three, each read alone on 1e8988f6 as well:
+
+| file | on 1e8988f6 | on the build | |
+| --- | --- | --- | --- |
+| tests/shop.oneshadow.test.ts | exit 0, 13 passed of 13 | exit 1, 2 failed, 11 passed | red on the build only: the NOT MET of (3e) |
+| tests/shop.printpicture.browser.test.ts | exit 1 in 471 s, 2 failed, 30 passed, 4 skipped | exit 1 in 481 s, the same count | the same rows (P15 on rough and on film), the same number, 54220 px; the same four skipped |
+| tests/shop.flareglow.browser.test.ts | exit 1 in 134 s, 1 failed, 3 passed | exit 1 in 136 s, the same count | the same row (c), the same number, 2883 of 4696 cloth px, 0.614 |
+
+So the build's red that is not the base's is the two rows of tests/shop.oneshadow.test.ts and no other.
+Bytes: by `rg -i bytes tests/shop.*.test.ts` the one shop row that holds bytes is in tests/shop.type.test.ts (each
+type file's size), 6 passed. The alloc files (syncworld-alloc, finger-alloc, hit-alloc, touchtip-alloc) hold counts
+of things made and pass, 4, 4, 4 and 3.
+
+Prints of tests/shop.printpicture.browser.test.ts that differ, build against base (rough): after the snap's second
+draw geometries 82, then 81 at tick 720, and programs 70 (base 81 and 71); P16.7 "made" materials 1 and shapes 2
+(base materials 6 and shapes 1); the held night's page 77, 76, 76 on ticks 624 to 628 (base 78, 77, 77).
+
+**B5896 (5) on the base, by the corrected hooks.** MEASURED (heavy43, exit 0 in 138 s): the corrected count equals
+the hooks' count at every tick: 17 at ticks 2196 to 2200, 19 at 2202, 18 at 2204 to 2232, 12 at 2234 to 2244, 13 at
+2246 to 2258, 11 at rest. The numbers of heavy41 stand.
+
+**B5904 (3b): each dart alone.** MEASURED: the six printed lines of tests/shop.dartsapart.browser.test.ts (each
+dart's flights and middle line, the cloth px between two darts, the outline, on film and on rough) are the same
+bytes on the build and on 1e8988f6; 6 passed on both. No row of the shop draws one dart apart from its two (the
+rows that take a dart into a hand run with no drawer; no dart flies or sticks in this shop, src/shop/AGAINST-KIT13.md),
+so it was read by a scratch tool and is a reading, not a row: the take shop.darts, the right hand given the dart
+bought.1.2 on tick 1100 and raised from tick 1160, stills from the seat at 640x360 on rough at ticks 1080, 1120,
+1150, 1170, 1190, 1220 and 1260. On the base and on the build the world says the same on each tick (three on the
+table at 1080; from 1120 bought.1.2 in the right hand, two on the table), and the build's still against the base's:
+0 px differ of 230,400 on each of the 7 ticks. On the build the scene holds shop.things.still.moving from tick
+1120 with the one dart, the two lying darts in the at-rest shape. So the one draw holds a part of the three.
+
+**B5904 (3a): the picture with the darts as one draw against three, rough.** The throwaway is the build with
+`MOVING_DARTS_ONE_DRAW = false` in src/shop/draw3d.ts, not committed and put back (the tree read 0 lines after).
+MEASURED, 640x360, the build's still against the throwaway's, px that differ:
+
+| frames | px that differ |
+| --- | --- |
+| the darts-over-felt night, ticks 2202 to 2232 (16 frames; the page 94 with one draw, 96 with three) | 0 of 230,400 on 16 of 16 |
+| the row's own night (tests/shop.overframe.browser.test.ts), ticks 1456 and 1458, the camera on the table and held (the three darts "air", awake) | 0 of 230,400 on 4 of 4 |
+| the take shop.darts, 7 ticks, one dart in the hand from 1120 | 0 of 230,400 on 7 of 7 |
+
+Bar B5904 (3a) on rough: 0 px on 27 of 27 frames. Not on nothing, MEASURED by the same tools with the darts' holders
+hidden before each still (a reading): the build's still changes on 306, 298, 279, 273, 269, 153, 102, 101, 136,
+137, 138, 146, 163, 165 and 168 px on ticks 2204 to 2232 of the darts-over-felt night (x 260..284, y 223..271); on
+141 px at tick 1458 of the row's night; with one dart in the hand on 18 px at ticks 1120 and 1150, 58 at 1170, 1190
+and 1220, and 372 at 1260. These counts take the darts' shadows with them. Ticks 2202 and 1456 are UNKNOWN by this
+tool: the darts' holders are first made inside that still, so nothing could be hidden before it. A dart at rest is
+drawn by the at-rest shape; hiding its holder changes 0 px (tick 1080).
+
+**B5904 (3c): the shadow's pass.** At tick 2204 of the darts-over-felt night the build makes 2 draws in the shadow's
+pass (things.shadow, things.shadow.moving); the base 4 by hooks (three darts, the paper) and its one shadow shape,
+5, the last STATED (heavy41 did not hook it). The moving shadows as one shape are the ruled form of B5896 (2); the
+darts' ruling added no draw to that pass and took none from it.
+
+**B5896 (3c) on film.** MEASURED (heavy42 on film, exit 0 in 579 s; the base's stills made the same way in 578 s):
+the 8:00 AM night from the seat at 640x360, the build against 1e8988f6, at ticks 2196, 2210 and 2262: 0 px differ of
+230,400 on each, greatest step 0 of 255. With rough's 0 at the same three ticks the bar reads met on both tiers.
+The page's count on film at those ticks: build 5247, 5377, 5345; base 5327, 5457, 5425.
+
+**B5904 (3a) on film.** MEASURED (640x360 from the seat, the build against the throwaway with three draws): 0 px
+differ of 230,400 on 16 of 16 frames, ticks 2202 to 2232 of the darts-over-felt night (the page 5265 on each, both
+ways; 874 s and 885 s), and on 7 of 7 ticks of the take shop.darts with one dart in the hand (245 s and 247 s). On
+film the scene holds no shape named shop.things.still, shop.things.still.moving, shop.things.shadow or
+shop.things.shadow.moving at any of those 7 ticks, with one draw or with three: each dart is drawn by itself on
+film both ways. The row's own night (ticks 1456 and 1458) is a rough row and was not read on film.
+
+**The darts-over-felt night, page and part together** (heavy43's lines, the page's count plus the lens's part on
+the same tick). The build: 93 at ticks 2196 to 2200; 97, 98, 97, 98, 100, 96, 100 on ticks 2202 to 2214; 94 from
+2216; 92 from 2252; 89 at rest after. The base: 102 at ticks 2196 to 2200; 105 at 2202; 104 at ticks 2204 to 2232;
+99 and 100 on ticks 2234 to 2242; 104 at 2244; 99, then 97 from 2252; 94 at rest after. Mail 307 gave the base as
+"104 and 103"; those were the page's counts without the part. My fault, corrected here and by mail.
+
+**Where the bars stand (11:05 AM MT).** B5896 (3a), (3b), (3c) on both tiers and (3d) read met; (3e) NOT MET by the
+two rows of tests/shop.oneshadow.test.ts and by nothing else; B5904 (3a) read met on both tiers; (3b) read as far
+as this shop has it (no dart flies or sticks); (3c) and (3d) told above. The trial is closed NOT MET by name. The
+commit stays on its scratch branch, not taken back, named to no one, laid nowhere. The row for the first drawing
+stays NOT MET by name at 13 against 10 on 1e8988f6.
+
+**Limits, STATED, none measured on a headset.** The moving shadow shape is made anew on each frame a member moves.
+The field's one material holds six samplers. The moving darts' shape is never left out by the view (one draw more in
+the eye's pass when the darts are out of view). If which darts move changes between the parts of one snap's lens
+draw, the later parts may read the shape as it then is. Whether the px counted with the darts hidden are the darts
+or their shadows is UNKNOWN. Every tool named here is a scratch tool under /tmp and is not in the tree.
