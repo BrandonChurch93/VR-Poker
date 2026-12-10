@@ -1,0 +1,12 @@
+head.001: indices the same: True; material the same but for names of pictures: True; node the same: True
+   attribute COLOR_0: rows that differ 0
+   attribute NORMAL: rows that differ 0
+   attribute POSITION: rows that differ 0
+   attribute TEXCOORD_0: rows that differ 0
+   attribute _PART: rows that differ 0
+shapes: tip 70, carried 70; the same names in the same order: True
+   shape jawOpen POSITION: rows that differ 37, rows 0..3194, greatest 13.3740 mm
+   shape sal_laughUpperLip POSITION: rows that differ 19, rows 0..3401, greatest 2.9909 mm
+   shape sal_laughLowerRow POSITION: rows that differ 206, rows 6148..6353, greatest 0.6257 mm
+rows of head.001 that differ in any attribute or any shape: 249 of 6525; the nearest of them to the middle of the 16 points' box ([37.8, 5.8, 33.5] mm) stands 74.8 mm away at rest (row 1075, at [17.4, -64.1, 50.8]); rows that differ within 30 mm: 0
+eye_points.py: a read alone; nothing built, drawn or changed
