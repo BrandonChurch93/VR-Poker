@@ -83,6 +83,39 @@ it("camroom2", { timeout: 600_000 }, () => {
     rows.push(`  x ${xs}: ${n} of his places; the camera's by the list's rules ${zs.length}${zs.length ? ` (z ${zs[0]} to ${zs[zs.length - 1]}${zs.length !== (zs[zs.length - 1] - zs[0]) / 5 + 1 ? ", with gaps" : ""})` : ""}; not met: A ${why.A}, B ${why.B}, C ${why.C}, D ${why.D}, E ${why.E}`);
   }
   console.log(`CAMROOM2 his places on the 19 columns he printed (x every 25 mm, z every 5 mm): ${his}; the camera's by the list's rules ${yes}; of those 3 mm or more clear of the player's card places ${clearOfCards}, of the shop's open card ${clearOfOpen}, of both ${yesAll}\n  a rule not met, counted at every place it fails: A ${fails.A}, B ${fails.B}, C ${fails.C}, D ${fails.D}, E ${fails.E}\n${rows.join("\n")}`);
+  // STANDING ROOM ALONE, Sal's reach left out: his places where the box is REST_CLEAR_M (3 mm) or more clear of
+  // every thing that stands (not flat) on the table as set and wholly on the felt; and of those, the ones clear
+  // of the player's card places, of the house card where it lies, of the shop's open card, of the resting hands.
+  {
+    const lying = list.find((t) => t.id === "house_card");
+    const lyingPoly = lying ? footprintOf(lying) : null;
+    let n = 0, stand = 0, sCards = 0, sLying = 0, sOpen = 0, sHands = 0, sAll = 0, sAllButHands = 0;
+    const out: string[] = [];
+    for (const [xs, ranges] of Object.entries(HIS)) {
+      const x = Number(xs) / 1000;
+      const zs: number[] = [], zAll: number[] = [], zNoHands: number[] = [];
+      for (const [z0, z1] of ranges) for (let z = z0; z <= z1; z += 5) {
+        n++;
+        const rest = shapeAt(kind, x, z / 1000, a);
+        let near = Infinity;
+        for (const t of list) { if (t.where !== "table" || isFlat(t)) continue; near = Math.min(near, gapBetween(rest, footprintOf(t))); }
+        const felt = TABLE.feltRadius - Math.max(...rest.map((p) => Math.hypot(p[0], p[1])));
+        if (!(near >= 0.003 && felt >= 0)) continue;
+        stand++; zs.push(z);
+        const c = Math.min(...cards.map((q) => gapBetween(rest, q))) >= 0.003;
+        const l = !lyingPoly || gapBetween(rest, lyingPoly) >= 0.003;
+        const o = gapBetween(rest, open) >= 0.003;
+        const h = hands.every((q) => gapBetween(rest, q) >= LANDING.clearLeastM - 1e-9);
+        if (c) sCards++; if (l) sLying++; if (o) sOpen++; if (h) sHands++;
+        if (c && l && o) { sAllButHands++; zNoHands.push(z); }
+        if (c && l && o && h) { sAll++; zAll.push(z); }
+      }
+      const span = (v: number[]) => (v.length ? `${v.length} (z ${v[0]} to ${v[v.length - 1]}${v.length !== (v[v.length - 1] - v[0]) / 5 + 1 ? ", with gaps" : ""})` : "0");
+      out.push(`  x ${xs}: clear of standing things and on the felt ${span(zs)}; and of the cards' places, the lying card and the open card ${span(zNoHands)}; and of the resting hands ${span(zAll)}`);
+    }
+    console.log(`CAMROOM2 standing room alone at his ${n} places: 3 mm clear of every standing thing as set and wholly on the felt ${stand}; of those clear of the player's card places ${sCards}, of the house card where it lies ${sLying}, of the shop's open card ${sOpen}, of the resting hands' boxes ${sHands}; of the three cards ${sAllButHands}; of all four ${sAll}\n${out.join("\n")}`);
+    if (lyingPoly) console.log(`CAMROOM2 the house card where it lies: ${lyingPoly.map((p) => `(${mm(p[0])}, ${mm(p[1])})`).join(" ")}; the player's card places x ${mm(Math.min(...cards.flat().map((p) => p[0])))} to ${mm(Math.max(...cards.flat().map((p) => p[0])))}, z ${mm(Math.min(...cards.flat().map((p) => p[1])))} to ${mm(Math.max(...cards.flat().map((p) => p[1])))}`);
+  }
   // Every place of the grid at the half turn, x 0 to 450, z 150 to 600 mm, 5 mm: where the list's rules hold at all.
   const byX: string[] = [];
   let all = 0, far: { at: Flat; z: number } | null = null;
@@ -93,8 +126,8 @@ it("camroom2", { timeout: 600_000 }, () => {
   }
   console.log(`CAMROOM2 every place x 0 to 450, z 50 to 600 mm, 5 mm, at the half turn: the camera's by the list's rules ${all}; the one nearest the seat: ${far ? say(far.at) : "none"}\n${byX.join("\n")}`);
   // What stops the camera on the way from the 61 toward his places: the column x 225 and x 205, z 100 to 300.
-  for (const x of [0.205, 0.225, 0.24]) {
+  for (const x of [0.205]) {
     console.log(`CAMROOM2 the column x ${mm(x)}, z 150 to 300 by 10 mm:`);
-    for (let z = 150; z <= 300; z += 10) console.log(`  ${say([x, z / 1000])}`);
+    for (let z = 150; z <= 290; z += 20) console.log(`  ${say([x, z / 1000])}`);
   }
 });

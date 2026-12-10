@@ -1,0 +1,103 @@
+
+ RUN  v4.1.12 /home/user/wt2
+
+stdout | tests/zz_camroom2.test.ts > camroom2
+CAMROOM2 the camera's box 120.0 by 95.0 by 94.0 mm; LANDING.clearLeastM 2.0; palmM 0.6577, fingertipM 0.7369; felt's radius 517.0
+CAMROOM2 the table as set, things on it with x >= -100 and z >= 150 mm: glass.You glass (238.0, 328.0) top 85.0; whiskey_bottle whiskey_bottle (328.0, 199.0) top 280.0; lighter lighter (408.0, 264.0) top 69.4; dice.0 die (88.0, 158.0) top 16.0; cigar_box cigar_box (717.0, 697.0) top 50.0; cigar_cutter cigar_cutter (557.0, 866.0) top 6.0; matchbook matchbook (667.0, 945.0) top 5.0 flat; peanut_bowl peanut_bowl (816.0, 896.0) top 50.0; house_card house_card (5.0, 286.0) top 1.0 flat; ranking_card ranking_card (0.0, 161.0) top 0.8 flat
+CAMROOM2 the resting hands' boxes: (70.0, 300.0) (210.0, 300.0) (210.0, 620.0) (70.0, 620.0) | (-70.0, 300.0) (-210.0, 300.0) (-210.0, 620.0) (-70.0, 620.0)
+CAMROOM2 his nearest places to the 61:
+  (225.0, 285.0): by the list's rules NO [A corners inside the reach line true; B palm 0.7871 m false; C fingertips 0.8469 m false; D room 0.0 mm false; E resting hands false (0.0 mm)]; the box to the nearest thing 0.0 mm (glass.You); its far corner inside the felt's edge by 79.5 mm; to the player's card places 41.5 mm; to the shop's open card 83.3 mm
+  (200.0, 290.0): by the list's rules NO [A corners inside the reach line true; B palm 0.7937 m false; C fingertips 0.8549 m false; D room 0.0 mm false; E resting hands false (0.0 mm)]; the box to the nearest thing 0.0 mm (glass.You); its far corner inside the felt's edge by 91.4 mm; to the player's card places 36.5 mm; to the shop's open card 58.3 mm
+  (175.0, 305.0): by the list's rules NO [A corners inside the reach line true; B palm 0.8108 m false; C fingertips 0.8733 m false; D room 0.0 mm false; E resting hands false (0.0 mm)]; the box to the nearest thing 0.0 mm (glass.You); its far corner inside the felt's edge by 93.8 mm; to the player's card places 21.5 mm; to the shop's open card 33.3 mm
+  (150.0, 320.0): by the list's rules NO [A corners inside the reach line true; B palm 0.8286 m false; C fingertips 0.8921 m false; D room 0.0 mm false; E resting hands false (0.0 mm)]; the box to the nearest thing 0.0 mm (glass.You); its far corner inside the felt's edge by 94.2 mm; to the player's card places 6.5 mm; to the shop's open card 8.3 mm
+  (250.0, 290.0): by the list's rules NO [A corners inside the reach line true; B palm 0.7910 m false; C fingertips 0.8492 m false; D room 0.0 mm false; E resting hands false (0.0 mm)]; the box to the nearest thing 0.0 mm (glass.You); its far corner inside the felt's edge by 59.1 mm; to the player's card places 37.9 mm; to the shop's open card 108.3 mm
+  (275.0, 295.0): by the list's rules NO [A corners inside the reach line true; B palm 0.7957 m false; C fingertips 0.8523 m false; D room 0.0 mm false; E resting hands true (5.0 mm)]; the box to the nearest thing 0.0 mm (glass.You); its far corner inside the felt's edge by 38.3 mm; to the player's card places 47.3 mm; to the shop's open card 133.3 mm
+  (300.0, 300.0): by the list's rules NO [A corners inside the reach line true; B palm 0.8009 m false; C fingertips 0.8560 m false; D room 0.0 mm false; E resting hands true (30.0 mm)]; the box to the nearest thing 0.0 mm (glass.You); its far corner inside the felt's edge by 17.0 mm; to the player's card places 65.8 mm; to the shop's open card 158.3 mm
+CAMROOM2 his places on the 19 columns he printed (x every 25 mm, z every 5 mm): 630; the camera's by the list's rules 0; of those 3 mm or more clear of the player's card places 0, of the shop's open card 0, of both 0
+  a rule not met, counted at every place it fails: A 0, B 630, C 630, D 630, E 386
+  x 0: 4 of his places; the camera's by the list's rules 0; not met: A 0, B 4, C 4, D 4, E 4
+  x 25: 13 of his places; the camera's by the list's rules 0; not met: A 0, B 13, C 13, D 13, E 13
+  x 50: 24 of his places; the camera's by the list's rules 0; not met: A 0, B 24, C 24, D 24, E 24
+  x 75: 42 of his places; the camera's by the list's rules 0; not met: A 0, B 42, C 42, D 42, E 42
+  x 100: 43 of his places; the camera's by the list's rules 0; not met: A 0, B 43, C 43, D 43, E 43
+  x 125: 43 of his places; the camera's by the list's rules 0; not met: A 0, B 43, C 43, D 43, E 43
+  x 150: 49 of his places; the camera's by the list's rules 0; not met: A 0, B 49, C 49, D 49, E 49
+  x 175: 56 of his places; the camera's by the list's rules 0; not met: A 0, B 56, C 56, D 56, E 56
+  x 200: 46 of his places; the camera's by the list's rules 0; not met: A 0, B 46, C 46, D 46, E 46
+  x 225: 23 of his places; the camera's by the list's rules 0; not met: A 0, B 23, C 23, D 23, E 23
+  x 250: 24 of his places; the camera's by the list's rules 0; not met: A 0, B 24, C 24, D 24, E 24
+  x 275: 25 of his places; the camera's by the list's rules 0; not met: A 0, B 25, C 25, D 25, E 19
+  x 300: 27 of his places; the camera's by the list's rules 0; not met: A 0, B 27, C 27, D 27, E 0
+  x 325: 29 of his places; the camera's by the list's rules 0; not met: A 0, B 29, C 29, D 29, E 0
+  x 350: 32 of his places; the camera's by the list's rules 0; not met: A 0, B 32, C 32, D 32, E 0
+  x 375: 34 of his places; the camera's by the list's rules 0; not met: A 0, B 34, C 34, D 34, E 0
+  x 400: 37 of his places; the camera's by the list's rules 0; not met: A 0, B 37, C 37, D 37, E 0
+  x 425: 38 of his places; the camera's by the list's rules 0; not met: A 0, B 38, C 38, D 38, E 0
+  x 450: 41 of his places; the camera's by the list's rules 0; not met: A 0, B 41, C 41, D 41, E 0
+CAMROOM2 standing room alone at his 630 places: 3 mm clear of every standing thing as set and wholly on the felt 65; of those clear of the player's card places 0, of the house card where it lies 60, of the shop's open card 65, of the resting hands' boxes 4; of the three cards 0; of all four 0
+  x 0: clear of standing things and on the felt 4 (z 415 to 430); and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 25: clear of standing things and on the felt 12 (z 405 to 460); and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 50: clear of standing things and on the felt 12 (z 400 to 455); and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 75: clear of standing things and on the felt 12 (z 395 to 450); and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 100: clear of standing things and on the felt 11 (z 390 to 440); and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 125: clear of standing things and on the felt 10 (z 390 to 435); and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 150: clear of standing things and on the felt 4 (z 410 to 425); and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 175: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 200: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 225: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 250: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 275: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 300: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 325: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 350: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 375: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 400: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 425: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+  x 450: clear of standing things and on the felt 0; and of the cards' places, the lying card and the open card 0; and of the resting hands 0
+CAMROOM2 the house card where it lies: (-90.0, 223.5) (100.0, 223.5) (100.0, 348.5) (-90.0, 348.5); the player's card places x -179.8 to 179.8, z 373.5 to 462.5
+CAMROOM2 every place x 0 to 450, z 50 to 600 mm, 5 mm, at the half turn: the camera's by the list's rules 61; the one nearest the seat: (205.0, 150.0): by the list's rules YES [A corners inside the reach line true; B palm 0.6557 m true; C fingertips 0.7192 m true; D room 2.8 mm true; E resting hands true (103.0 mm)]; the box to the nearest thing 3.7 mm (dice.1); its far corner inside the felt's edge by 186.8 mm; to the player's card places 176.5 mm; to the shop's open card 63.3 mm
+  x 0: 0
+  x 25: 0
+  x 50: 0
+  x 75: 0
+  x 100: 0
+  x 125: 0
+  x 150: 0
+  x 175: 0
+  x 200: 0
+  x 205: 11 (z 100 to 150)
+  x 210: 11 (z 100 to 150)
+  x 215: 11 (z 100 to 150)
+  x 220: 10 (z 100 to 145)
+  x 225: 6 (z 100 to 125)
+  x 230: 5 (z 100 to 120)
+  x 235: 4 (z 100 to 115)
+  x 240: 3 (z 100 to 110)
+  x 245: 0
+  x 250: 0
+  x 275: 0
+  x 300: 0
+  x 325: 0
+  x 350: 0
+  x 375: 0
+  x 400: 0
+  x 425: 0
+  x 450: 0
+CAMROOM2 the column x 205.0, z 150 to 300 by 10 mm:
+  (205.0, 150.0): by the list's rules YES [A corners inside the reach line true; B palm 0.6557 m true; C fingertips 0.7192 m true; D room 2.8 mm true; E resting hands true (103.0 mm)]; the box to the nearest thing 3.7 mm (dice.1); its far corner inside the felt's edge by 186.8 mm; to the player's card places 176.5 mm; to the shop's open card 63.3 mm
+  (205.0, 170.0): by the list's rules NO [A corners inside the reach line true; B palm 0.6753 m false; C fingertips 0.7384 m false; D room 2.4 mm true; E resting hands true (83.0 mm)]; the box to the nearest thing 3.7 mm (dice.1); its far corner inside the felt's edge by 174.5 mm; to the player's card places 156.5 mm; to the shop's open card 63.3 mm
+  (205.0, 190.0): by the list's rules NO [A corners inside the reach line true; B palm 0.6949 m false; C fingertips 0.7576 m false; D room 2.4 mm true; E resting hands true (63.0 mm)]; the box to the nearest thing 3.7 mm (dice.1); its far corner inside the felt's edge by 161.5 mm; to the player's card places 136.5 mm; to the shop's open card 63.3 mm
+  (205.0, 210.0): by the list's rules NO [A corners inside the reach line true; B palm 0.7145 m false; C fingertips 0.7769 m false; D room 2.4 mm true; E resting hands true (43.0 mm)]; the box to the nearest thing 13.7 mm (dice.1); its far corner inside the felt's edge by 147.9 mm; to the player's card places 116.5 mm; to the shop's open card 63.3 mm
+  (205.0, 230.0): by the list's rules NO [A corners inside the reach line true; B palm 0.7342 m false; C fingertips 0.7962 m false; D room 2.4 mm true; E resting hands true (23.0 mm)]; the box to the nearest thing 11.3 mm (glass.You); its far corner inside the felt's edge by 133.7 mm; to the player's card places 96.5 mm; to the shop's open card 63.3 mm
+  (205.0, 250.0): by the list's rules NO [A corners inside the reach line true; B palm 0.7539 m false; C fingertips 0.8155 m false; D room 0.0 mm false; E resting hands true (3.0 mm)]; the box to the nearest thing 0.0 mm (glass.You); its far corner inside the felt's edge by 119.0 mm; to the player's card places 76.5 mm; to the shop's open card 63.3 mm
+  (205.0, 270.0): by the list's rules NO [A corners inside the reach line true; B palm 0.7736 m false; C fingertips 0.8349 m false; D room 0.0 mm false; E resting hands false (0.0 mm)]; the box to the nearest thing 0.0 mm (glass.You); its far corner inside the felt's edge by 103.8 mm; to the player's card places 56.5 mm; to the shop's open card 63.3 mm
+  (205.0, 290.0): by the list's rules NO [A corners inside the reach line true; B palm 0.7933 m false; C fingertips 0.8542 m false; D room 0.0 mm false; E resting hands false (0.0 mm)]; the box to the nearest thing 0.0 mm (glass.You); its far corner inside the felt's edge by 88.3 mm; to the player's card places 36.5 mm; to the shop's open card 63.3 mm
+
+ ✓ |unit| tests/zz_camroom2.test.ts (1 test) 3620ms
+   ✓ camroom2  3619ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  03:58:37
+   Duration  4.39s (transform 502ms, setup 0ms, import 621ms, tests 3.62s, environment 0ms)
+

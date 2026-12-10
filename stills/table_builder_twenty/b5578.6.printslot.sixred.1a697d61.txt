@@ -1,0 +1,104 @@
+
+ RUN  v4.1.12 /home/user/wt2
+
+stdout | tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 0 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+MEASURED, a camera turned 0 degrees at (200.00, 100.00) mm: the print is in the room 0 tick(s) after its naming; from the slot's middle, seen from above, its middle is 63.17 mm out along the slot's way and 0.00 mm to the side; 36.29 mm over the slot's middle
+
+stdout | tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 90 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+MEASURED, a camera turned 90 degrees at (200.00, 100.00) mm: the print is in the room 0 tick(s) after its naming; from the slot's middle, seen from above, its middle is 63.17 mm out along the slot's way and -0.00 mm to the side; 36.29 mm over the slot's middle
+
+stdout | tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 180 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+MEASURED, a camera turned 180 degrees at (200.00, 100.00) mm: the print is in the room 0 tick(s) after its naming; from the slot's middle, seen from above, its middle is 63.17 mm out along the slot's way and 0.00 mm to the side; 36.29 mm over the slot's middle
+
+stdout | tests/table.printslot.test.ts > the print leaves the camera by its slot > a camera turned 270 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle
+MEASURED, a camera turned 270 degrees at (200.00, 100.00) mm: the print is in the room 0 tick(s) after its naming; from the slot's middle, seen from above, its middle is 63.16 mm out along the slot's way and -0.00 mm to the side; 36.29 mm over the slot's middle
+
+stdout | tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera turned 0 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z
+MEASURED, a camera turned 0 degrees: the print is in the room first 0 tick(s) after T (config.shop.printOutTicks 60); the middle of its near short edge 37.56 mm from the slot's middle; 0.00 degrees off level; its long side 0.00 degrees off the camera's +z
+
+stdout | tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera turned 90 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z
+MEASURED, a camera turned 90 degrees: the print is in the room first 0 tick(s) after T (config.shop.printOutTicks 60); the middle of its near short edge 37.56 mm from the slot's middle; 0.00 degrees off level; its long side 0.00 degrees off the camera's +z
+
+stdout | tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera turned 180 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z
+MEASURED, a camera turned 180 degrees: the print is in the room first 0 tick(s) after T (config.shop.printOutTicks 60); the middle of its near short edge 37.56 mm from the slot's middle; 0.00 degrees off level; its long side 0.00 degrees off the camera's +z
+
+stdout | tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera turned 270 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z
+MEASURED, a camera turned 270 degrees: the print is in the room first 0 tick(s) after T (config.shop.printOutTicks 60); the middle of its near short edge 37.56 mm from the slot's middle; 0.00 degrees off level; its long side 0.00 degrees off the camera's +z
+
+stdout | tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera that is away on tick H: no print on H nor on any tick it is away; the print is in the room on the first tick the camera is no longer away, at the slot's place as the camera stands then
+MEASURED, a camera away from 10 ticks before H for 100 ticks: the print in the room before it went true; on 100 of the 100 ticks it was away; on the first tick it is back true, the middle of its near short edge 106.32 mm from the slot's middle as the camera stands then
+
+stdout | tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera that does not come back: no print, on any of 600 ticks after H
+MEASURED, a camera away from 10 ticks before H and not back: the print in the room before it went true; on 610 of 610 ticks after
+
+ ❯ |unit| tests/table.printslot.test.ts (11 tests | 6 failed) 359ms
+     ✓ config.shop.cameraSlotM is three numbers of metres with a flat way, and config.shop.printOutTicks is a whole number of ticks, at least 1 2ms
+     ✓ a camera turned 0 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle 243ms
+     ✓ a camera turned 90 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle 16ms
+     ✓ a camera turned 180 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle 8ms
+     ✓ a camera turned 270 degrees: on the first tick the print is in the room, seen from above its middle lies off the camera on the side the slot is in, no more than 1.0 mm to the side of the slot's middle 6ms
+     × a camera turned 0 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z 12ms
+     × a camera turned 90 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z 6ms
+     × a camera turned 180 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z 6ms
+     × a camera turned 270 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z 6ms
+     × a camera that is away on tick H: no print on H nor on any tick it is away; the print is in the room on the first tick the camera is no longer away, at the slot's place as the camera stands then 20ms
+     × a camera that does not come back: no print, on any of 600 ticks after H 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera turned 0 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z
+ FAIL  |unit| tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera turned 90 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z
+ FAIL  |unit| tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera turned 180 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z
+ FAIL  |unit| tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera turned 270 degrees: the print is in the room first on tick T + config.shop.printOutTicks, on no tick before; there the middle of its short edge nearest the camera is no more than 1.0 mm from the slot's middle, and the print is level and along the camera's +z
+AssertionError: expected +0 to be 60 // Object.is equality
+
+- Expected
++ Received
+
+- 60
++ 0
+
+ ❯ tests/table.printslot.test.ts:117:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |unit| tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera that is away on tick H: no print on H nor on any tick it is away; the print is in the room on the first tick the camera is no longer away, at the slot's place as the camera stands then
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/table.printslot.test.ts:143:23
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |unit| tests/table.printslot.test.ts > the print is made on tick H where the paper stood > a camera that does not come back: no print, on any of 600 ticks after H
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/table.printslot.test.ts:161:23
+    159|     for (let i = 0; i < 610; i++) { n.step(1); if (inRoom(thingById(n.…
+    160|     console.log(`MEASURED, a camera away from 10 ticks before H and no…
+    161|     expect(seenEarly).toBe(false);
+       |                       ^
+    162|     expect(seen).toBe(0);
+    163|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 5 passed (11)
+   Start at  03:56:56
+   Duration  1.27s (transform 590ms, setup 0ms, import 728ms, tests 359ms, environment 0ms)
+
