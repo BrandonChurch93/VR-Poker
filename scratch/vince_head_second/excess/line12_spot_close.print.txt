@@ -1,0 +1,151 @@
+line12_spot_close.print.txt -- the print of line12_spot_close.py (scratch 7ef95cd3, pushed before its run; run under ulimit -v 3000000; 21 s, exit 0; ended 10:43:59 AM MT). The first form (c2c2f954) was killed by the kernel for memory at 10:42 AM MT and printed nothing. A reading: no make, no draw, no bar moved; no word made.
+== film | points in the fit: 15179 (the fit's matrix 30358 x 9)
+== film | the map fitted on 15179 points; greatest error 0.000 close px | a seat px is 6.01 close px wide
+   seat y 365 (1 over)
+     x 639 | seat still (100,63,53) | close px x 575..580 y 465..470, 36 px, mean (100,64,53) | PALE 0 | OVER the files 0 | cells {'B': 1683, 'S': 621}
+     x 640 | seat still (98,63,52) | close px x 581..586 y 465..470, 36 px, mean (98,63,52) | PALE 0 | OVER the files 0 | cells {'B': 1157, 'S': 1147}
+     x 641 | seat still (99,63,52) | close px x 587..593 y 465..470, 42 px, mean (97,62,51) | PALE 0 | OVER the files 0 | cells {'S': 1789, 'B': 899}
+     x 642 | seat still (94,60,50) | close px x 594..599 y 465..470, 36 px, mean (94,59,49) | PALE 0 | OVER the files 0 | cells {'B': 1384, 'S': 920}
+     x 643 | seat still (98,62,52) | close px x 600..605 y 465..470, 36 px, mean (95,60,50) | PALE 0 | OVER the files 0 | cells {'B': 1425, 'S': 879}
+     x 644 | seat still (99,63,52) | close px x 606..611 y 465..470, 36 px, mean (98,62,51) | PALE 0 | OVER the files 0 | cells {'S': 1549, 'B': 755}
+     x 645 | seat still (98,62,52) | close px x 612..617 y 465..470, 36 px, mean (98,62,52) | PALE 0 | OVER the files 0 | cells {'S': 1337, 'B': 967}
+     x 646 | seat still (97,62,51) | close px x 618..623 y 465..470, 36 px, mean (96,61,51) | PALE 0 | OVER the files 0 | cells {'B': 1537, 'S': 767}
+   seat y 366 (the line's row)
+     x 639 | seat still (61,36,29) | close px x 575..580 y 471..476, 36 px, mean (70,44,36) | PALE 1 | OVER the files 4 | cells {'B': 2304}
+     x 640 | seat still (90,50,42) | close px x 581..586 y 471..476, 36 px, mean (97,59,50) | PALE 1 | OVER the files 3 | cells {'B': 2304}
+     x 641 | seat still (125,73,61) | close px x 587..593 y 471..476, 42 px, mean (113,64,55) | PALE 0 | OVER the files 7 | cells {'B': 2482, 'S': 205, 'T': 1}
+     x 642 | seat still (145,88,75) | close px x 594..599 y 471..476, 36 px, mean (138,85,72) | PALE 2 | OVER the files 8 | cells {'B': 1542, 'S': 760, 'T': 2}
+     x 643 | seat still (128,73,62) | close px x 600..605 y 471..476, 36 px, mean (133,78,66) | PALE 0 | OVER the files 6 | cells {'B': 1624, 'S': 680}
+     x 644 | seat still (116,66,55) | close px x 606..611 y 471..476, 36 px, mean (115,64,54) | PALE 0 | OVER the files 1 | cells {'B': 2169, 'S': 135}
+     x 645 | seat still (55,32,26) | close px x 612..617 y 471..476, 36 px, mean (78,45,38) | PALE 0 | OVER the files 0 | cells {'B': 2304}
+     x 646 | seat still (40,22,17) | close px x 618..623 y 471..476, 36 px, mean (45,25,20) | PALE 0 | OVER the files 0 | cells {'B': 2304}
+   seat y 367 (1 under)
+     x 639 | seat still (176,119,102) | close px x 575..580 y 477..482, 36 px, mean (171,115,99) | PALE 6 | OVER the files 4 | cells {'B': 1840, 'S': 464}
+     x 640 | seat still (176,120,104) | close px x 581..586 y 477..482, 36 px, mean (172,116,100) | PALE 12 | OVER the files 3 | cells {'B': 1739, 'S': 565}
+     x 641 | seat still (164,107,91) | close px x 587..593 y 477..482, 42 px, mean (163,106,91) | PALE 3 | OVER the files 0 | cells {'B': 2227, 'S': 461}
+     x 642 | seat still (161,103,87) | close px x 594..599 y 477..482, 36 px, mean (158,98,83) | PALE 0 | OVER the files 0 | cells {'B': 2301, 'S': 3}
+     x 643 | seat still (161,102,86) | close px x 600..605 y 477..482, 36 px, mean (163,103,88) | PALE 0 | OVER the files 0 | cells {'B': 2301, 'S': 3}
+     x 644 | seat still (173,117,101) | close px x 606..611 y 477..482, 36 px, mean (173,115,99) | PALE 5 | OVER the files 0 | cells {'B': 1959, 'S': 345}
+     x 645 | seat still (183,127,109) | close px x 612..617 y 477..482, 36 px, mean (181,125,108) | PALE 12 | OVER the files 6 | cells {'B': 1776, 'S': 528}
+     x 646 | seat still (170,116,99) | close px x 618..623 y 477..482, 36 px, mean (167,116,100) | PALE 9 | OVER the files 2 | cells {'B': 1877, 'S': 427}
+   the raster's kind, close x 575..624 (across) y 465..484 (down):
+     y 465  SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+     y 466  BSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+     y 467  BBBBBBBSSSSSSSSSSSSSSSBBBBBBBSSSSSSSSSSSSSSSBBBBBB
+     y 468  BBBBBBBBBBBSSSSSSSBBBBBBBBBBBBBBSSSSSSSSBBBBBBBBBB
+     y 469  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBSBBBBBBBBBBBBBB
+     y 470  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 471  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 472  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 473  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 474  BBBBBBBBBBBBBBBBSSSSSSSSSSSBBBBBBBBBBBBBBBBBBBBBBB
+     y 475  BBBBBBBBBBBBBBBBBBBSSSSSSSSSSSSSBBBBBBBBBBBBBBBBBB
+     y 476  BBBBBBBBBBBBBBBBBBBBBBBSSSSBBBBBBBBBBBBBBBBBBBBBBB
+     y 477  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 478  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 479  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 480  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 481  BBBBBBBBBBBSSSBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 482  SSSSSSSSSSSSSSSSSSBBBBBBBBBBBBBBSSSSSSSSSSSSSSSSSS
+     y 483  SSSSSSSSSSSSSSSSSSSSSBBBBBBBSSSSSSSSSSSSSSSSSSSSSS
+     y 484  SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+   the close still's luma (* = PALE), the same px:
+     y 465   71   71   71   71   71   71   71   71   71   72   72   72   72   72   73   73   72   72   73   73   73   73   72   72   72   72   72   72   72   73   73   73   73   74   73   74   74   73   73   73   73   73   73   73   72   72   72   71   71   71 
+     y 466   71   71   71   71   71   70   70   70   70   70   71   71   71   71   71   71   71   71   71   71   71   71   71   70   70   70   70   70   70   71   71   71   71   71   71   72   72   71   71   71   71   71   71   71   71   70   70   70   70   70 
+     y 467   71   71   71   71   71   70   70   70   70   70   70   70   70   70   70   70   70   70   70   70   70   70   69   69   69   69   69   69   69   69   69   69   70   70   70   70   70   70   70   70   70   70   69   69   69   69   69   69   69   69 
+     y 468   71   71   71   71   71   71   70   70   70   70   69   69   69   69   69   69   69   69   69   69   69   68   68   68   68   68   68   68   68   68   68   68   68   68   69   69   69   69   68   68   68   68   69   69   69   69   69   69   69   68 
+     y 469   71   71   70   70   70   70   70   70   70   69   69   69   69   68   68   68   68   68   68   68   68   68   67   67   67   67   67   67   67   67   67   67   67   67   67   67   67   67   67   67   68   68   68   67   65   66   68   69   68   68 
+     y 470   71   70   70   69   69   69   69   69   68   68   68   68   67   67   65   61   60   60   60   54   51   46   40   35   31   31   43   54   59   63   66   66   66   66   65   66   66   66   66   67   66   65   62   58   56   57   61   64   66   68 
+     y 471   63   62   60   59   58   58   59   59   59   60   61   60   57   51   40   30   27   22    8    8    3   39   40   79   99   73   24    8   22   27   32   40   55   63   64   65   65   65   65   63   59   56   53   49   45   47   51   54   58   62 
+     y 472   42   39   37   35   34   35   37   40   43   43   42   35   21    6    3    3   45   43   54   97  103  116  121  143* 144* 121  117  112   84   42   16    7   18   36   49   58   64   61   57   54   50   46   42   38   34   35   40   44   48   52 
+     y 473   21   17   13   10   12   18   24   28   27   21    7    3   29   31   83   97  122  127  140  138  134  126  121  118  116  117  122  127  127  118  103   90   79   43   28   33   45   52   51   46   41   35   30   25   21   23   28   31   35   39 
+     y 474    6    4    4    4    7   12   15    8    3   18   23   44   52   89   93   96   96   96   93   87   86   85   85   86   86   87   86   87   93  100  101   98  102   94   76   67   34   27   36   41   37   30   23   16    9    9   11   15   19   22 
+     y 475    4    4    4    4    5   26   24   43   60   66   79   78   75   72   71   71   71   71   70   69   69   71   73   74   75   77   77   78   79   79   79   81   84   88   92  100   80   68   31   20   26   27   20   11    5    4    4    4    6    7 
+     y 476   43   43   60  102  120  138* 143* 133  128  120  113  104  101   91   80   73   74   75   75   76   77   79   81   82   84   85   87   87   88   87   87   89   92   94   97  104  107  111   91   85   54   26   14    9    4    4    4    4    4    4 
+     y 477  128* 143* 149* 156* 154* 155* 151* 148* 146* 142* 137* 132* 128* 121   90   81   82   83   85   85   86   87   89   90   91   92   94   95   95   95   96   98  100  101  109  122  129  133  130  132  131  113   94   55   26   45   43   36   36   35 
+     y 478  130  129  130  130  130  133  137* 140* 141* 142* 140* 139* 135* 129* 108   93   92   92   93   93   95   97   98   99   99  100  102  103  104  106  106  107  107  109  117  133* 139* 141* 143* 144* 146* 146* 145* 129  122  122  121  118  117  123 
+     y 479  117  117  116  116  115  115  118  121  123  125  128  129  129  132  130  123  118  107  102  101  102  104  106  107  107  108  109  110  111  112  113  115  118  124  131  138* 139* 139* 140* 140* 140* 140* 139* 139* 139* 140* 140* 140* 140* 140*
+     y 480  118  118  117  116  115  117  116  115  114  116  117  118  119  121  126  128  130  127  124  119  111  109  110  112  112  112  113  114  117  120  124  129  135* 134  134  131  131  130  131  133  134  134  135  136  137  138  138  139  140  140 
+     y 481  120  120  119  118  117  117  117  115  113  115  118  119  121  121  121  122  124  127  131  130  128  125  119  115  115  116  118  123  128  133  134  134  131  131  130  130  132  132  133  134  135  135  136  137  137  137  138  140  140  140 
+     y 482  122  122  122  122  122  122  120  117  117  120  123  123  124  124  122  121  122  123  125  127  130  133  131  129  128  127  132  134  133  132  132  132  132  132  132  134  137  136  136  137  137  138  138  139  140  140* 140  139* 139* 140*
+     y 483  128  129  129  129  128  125  124  124  126  127  127  128  130  130  127  125  125  125  126  128  129  130  132  134  135  135  133  132  132  132  133  135  136  136  136  138  138  139  139* 140* 140* 140* 140* 140* 141* 141* 141* 140* 139* 140*
+     y 484  136* 137* 137  135  132  130  130  132  133  133  134  134  135  135  132  129  128  128  129  131  131  131  132  132  133  132  131  132  132  133  136  138  139* 138  139* 140* 140* 140* 141* 142* 143* 143* 142* 142* 143* 143* 143* 142* 140* 140*
+== rough | points in the fit: 4028 (the fit's matrix 8056 x 9)
+== rough | the map fitted on 4028 points; greatest error 0.000 close px | a seat px is 6.01 close px wide
+   seat y 364 (1 over)
+     x 639 | seat still (108,71,59) | close px x 575..580 y 459..464, 36 px, mean (103,67,56) | PALE 0 | OVER the files 0 | cells {'S': 2006, 'B': 298}
+     x 640 | seat still (116,77,64) | close px x 581..586 y 459..464, 36 px, mean (108,70,58) | PALE 0 | OVER the files 0 | cells {'S': 1388, 'B': 916}
+     x 641 | seat still (125,85,71) | close px x 587..593 y 459..464, 42 px, mean (116,77,64) | PALE 0 | OVER the files 0 | cells {'B': 1849, 'S': 839}
+     x 642 | seat still (178,137,105) | close px x 594..599 y 459..464, 36 px, mean (114,76,63) | PALE 0 | OVER the files 0 | cells {'B': 1648, 'S': 656}
+     x 643 | seat still (112,75,62) | close px x 600..605 y 459..464, 36 px, mean (112,75,62) | PALE 0 | OVER the files 0 | cells {'S': 1941, 'B': 363}
+     x 644 | seat still (114,76,63) | close px x 606..611 y 459..464, 36 px, mean (111,74,61) | PALE 0 | OVER the files 0 | cells {'S': 2304}
+     x 645 | seat still (107,70,59) | close px x 612..617 y 459..464, 36 px, mean (107,70,59) | PALE 0 | OVER the files 0 | cells {'S': 2304}
+     x 646 | seat still (104,67,56) | close px x 618..623 y 459..464, 36 px, mean (105,68,57) | PALE 0 | OVER the files 0 | cells {'S': 2304}
+   seat y 365 (the line's row)
+     x 639 | seat still (98,62,52) | close px x 575..580 y 465..470, 36 px, mean (101,64,53) | PALE 0 | OVER the files 0 | cells {'B': 2304}
+     x 640 | seat still (103,66,55) | close px x 581..586 y 465..470, 36 px, mean (102,65,54) | PALE 0 | OVER the files 0 | cells {'B': 2304}
+     x 641 | seat still (106,69,57) | close px x 587..593 y 465..470, 42 px, mean (101,64,54) | PALE 0 | OVER the files 0 | cells {'B': 2688}
+     x 642 | seat still (88,56,46) | close px x 594..599 y 465..470, 36 px, mean (90,56,47) | PALE 0 | OVER the files 0 | cells {'B': 2304}
+     x 643 | seat still (82,49,41) | close px x 600..605 y 465..470, 36 px, mean (93,57,48) | PALE 0 | OVER the files 0 | cells {'B': 2296, 'S': 8}
+     x 644 | seat still (90,54,45) | close px x 606..611 y 465..470, 36 px, mean (94,58,49) | PALE 0 | OVER the files 0 | cells {'B': 1696, 'S': 608}
+     x 645 | seat still (91,55,45) | close px x 612..617 y 465..470, 36 px, mean (94,59,48) | PALE 0 | OVER the files 0 | cells {'S': 1269, 'B': 1035}
+     x 646 | seat still (93,56,46) | close px x 618..623 y 465..470, 36 px, mean (97,59,49) | PALE 0 | OVER the files 0 | cells {'B': 1362, 'S': 942}
+   seat y 366 (1 under)
+     x 639 | seat still (93,57,47) | close px x 575..580 y 471..476, 36 px, mean (92,55,46) | PALE 0 | OVER the files 0 | cells {'B': 2304}
+     x 640 | seat still (94,59,49) | close px x 581..586 y 471..476, 36 px, mean (98,62,52) | PALE 2 | OVER the files 2 | cells {'B': 2304}
+     x 641 | seat still (179,130,112) | close px x 587..593 y 471..476, 42 px, mean (136,96,84) | PALE 10 | OVER the files 14 | cells {'B': 2688}
+     x 642 | seat still (169,110,92) | close px x 594..599 y 471..476, 36 px, mean (172,121,105) | PALE 13 | OVER the files 23 | cells {'B': 2304}
+     x 643 | seat still (211,165,138) | close px x 600..605 y 471..476, 36 px, mean (165,118,102) | PALE 18 | OVER the files 20 | cells {'B': 2304}
+     x 644 | seat still (142,88,73) | close px x 606..611 y 471..476, 36 px, mean (121,83,72) | PALE 7 | OVER the files 7 | cells {'B': 2304}
+     x 645 | seat still (94,56,46) | close px x 612..617 y 471..476, 36 px, mean (84,48,39) | PALE 0 | OVER the files 0 | cells {'B': 2304}
+     x 646 | seat still (91,52,43) | close px x 618..623 y 471..476, 36 px, mean (88,49,40) | PALE 0 | OVER the files 0 | cells {'B': 2304}
+   the raster's kind, close x 575..624 (across) y 459..478 (down):
+     y 459  SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+     y 460  SSSSSSSSSSSSSSSSSBBBBBSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+     y 461  SSSSSSSSSSSSSBBBBBBBBBBSSSSSSSSSSSSSSSSSSSSSSSSSSS
+     y 462  SSSSSSSSSBBBBBBBBBBBBBBBBSSSSSSSSSSSSSSSSSSSSSSSSS
+     y 463  SSSSSSBBBBBBBBBBBBBBBBBBBBBSSSSSSSSSSSSSSSSSSSSSSS
+     y 464  SSBBBBBBBBBBBBBBBBBBBBBBBBBBBSSSSSSSSSSSSSSSSSSSSS
+     y 465  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBSSSSSSSSSSSSSSSSSSS
+     y 466  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBSSSSSSSSSSSSSSSS
+     y 467  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBSSSSSSSSSSBBBB
+     y 468  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBSBBBBBBBBBB
+     y 469  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 470  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 471  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 472  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 473  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 474  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 475  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 476  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 477  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+     y 478  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+   the close still's luma (* = PALE), the same px:
+     y 459   76   76   77   78   78   78   79   80   80   81   82   83   84   86   89   92   94   97   99  100  103  103  103  101  100   99   99   98   98   98   99   97   96   93   91   90   90   89   88   88   86   85   84   83   82   82   81   81   80   80 
+     y 460   74   75   75   76   76   77   77   77   78   79   80   81   82   82   84   85   87   90   93   96   92   87   85   87   89   92   93   94   94   96   92   91   89   87   86   85   84   83   83   82   81   80   80   79   79   79   78   77   77   77 
+     y 461   73   73   74   74   75   75   76   75   76   77   78   79   81   82   83   84   85   87   89   89   85   82   77   75   75   75   76   77   79   80   81   82   83   83   82   81   80   79   78   77   77   77   76   76   76   76   75   75   74   74 
+     y 462   72   72   73   73   73   74   75   75   75   76   77   78   80   81   82   83   83   85   86   82   79   76   75   73   72   72   72   72   72   73   74   75   76   78   77   76   76   75   74   74   74   74   74   74   74   74   73   72   72   71 
+     y 463   72   72   72   72   72   73   74   74   74   75   76   77   79   81   81   80   81   83   79   77   75   74   73   72   71   71   72   71   71   71   71   72   72   73   74   73   73   72   71   72   72   72   71   71   71   72   71   70   70   70 
+     y 464   71   72   72   72   72   73   74   75   75   75   75   76   77   78   78   78   79   77   75   75   73   72   72   71   71   71   71   71   70   70   71   70   70   70   71   71   71   70   70   71   71   70   70   70   70   70   69   69   69   69 
+     y 465   71   73   73   72   73   73   74   74   75   75   74   75   76   76   76   76   75   74   73   72   72   71   71   71   71   70   70   69   70   70   70   70   69   69   69   70   70   70   70   70   70   70   69   69   69   69   69   69   69   69 
+     y 466   72   73   73   73   73   74   74   74   74   74   73   74   74   75   75   74   73   72   71   71   70   70   70   70   69   69   68   69   70   69   69   70   68   68   70   69   70   70   70   69   69   69   69   69   69   69   69   70   70   69 
+     y 467   71   72   72   73   74   74   74   74   74   73   73   73   73   73   73   72   71   70   70   70   69   69   69   69   68   67   68   69   68   68   70   68   66   69   68   66   68   69   69   68   67   67   66   66   66   66   67   67   67   67 
+     y 468   70   71   71   71   72   72   73   73   73   73   72   71   71   72   70   70   69   69   69   69   68   68   68   67   66   67   68   68   65   67   66   62   64   65   63   63   64   64   64   63   63   62   63   64   64   65   66   66   66   67 
+     y 469   69   70   70   70   70   70   71   72   72   73   69   69   70   69   69   68   68   68   68   68   67   67   56   41   23   41   67   65   63   65   63   60   62   62   60   60   61   62   61   61   61   61   62   63   64   65   65   65   66   66 
+     y 470   67   69   69   68   69   69   68   69   70   69   67   68   68   68   68   68   68   67   53   51   38   21   15    9    3    9   16   34   54   63   62   58   60   61   58   58   59   60   60   59   60   60   61   62   63   64   64   64   64   63 
+     y 471   65   67   68   67   68   68   67   68   68   66   66   67   67   67   61   59   51   41   35   31   26   20   15    8    3   10   16   22   28   41   56   57   57   59   56   55   56   57   58   58   58   59   59   61   61   61   61   61   61   60 
+     y 472   62   64   66   66   66   67   66   67   67   65   68   66   64   58   55   51   45   41   35   31   25   20   15    8   74   89   17   22   28   33   38   43   50   56   55   53   54   55   56   56   56   58   58   59   60   59   58   58   58   57 
+     y 473   60   61   64   65   65   66   66   66   66   67   63   58   55   51   46   43   39   34   30   25  137* 137* 172* 162* 168* 171* 155*  88   29   34   40   44   47   52   56   54   52   52   54   54   54   55   56   57   58   58   57   56   54   52 
+     y 474   56   58   60   63   64   65   65   67   66   61   55   49   45   41   36   32   28  138* 137* 171* 171* 159  158  163* 169* 172* 171* 170* 172* 160*  97   35   41   47   54   58   64   60   51   51   52   53   55   56   57   57   56   55   54   49 
+     y 475   53   55   57   61   63   64   67   64   58   52   46   40   35   99  138* 164* 181* 166* 152  156  157  156  158  163* 167* 167* 166* 166* 165* 165* 166* 176* 165* 100   41   46   52   57   61   55   50   51   52   54   55   56   55   54   53   50 
+     y 476   49   52   54   58   61   66   62   56   50   44  140* 138* 181* 179* 178* 162* 143  146  150  153  153  152  155  159* 161* 161* 161* 160* 160* 159  160* 161* 162* 169* 158* 139* 101   45   54   61   58   49   50   52   54   54   54   53   52   51 
+     y 477  161* 169* 176* 176* 182* 181* 181* 180* 180* 179* 178* 176* 160* 158* 140  139  139  142  146  148  147  147  150  154  153  153  153  153  153  154  156  157* 158* 159* 161* 163* 173* 164* 103   50   57   61   54   50   52   53   53   52   52  102 
+     y 478  146  147  149  150  152  154  156  159* 158* 157* 161* 142  137  135  133  134  135  138  141  141  141  141  144  147  145  146  146  146  148  149  151  152  153  155  155  155  156* 157* 167* 177* 178* 180* 163* 159* 159* 159* 154* 171* 171* 170*
+--- beside it, sums of a few lines over the luma grids above (10:44:45 AM MT): dark = a close px of luma under 50
+film rows y 465..484 | dark px (luma under 50) per close column: 5 5 4 4 4 4 4 4 3 3 3 3 2 2 2 2 2 2 1 1 1 2 2 1 1 1 2 1 1 2 2 2 1 2 2 1 2 1 2 3 3 5 5 6 7 7 6 6 6 5
+   by seat column x 639..646: mean dark px a close column: 4.3 3.3 1.9 1.3 1.5 1.7 3.2 6.3
+   the seat line's row y 366 = close y 471..476: dark px of each seat column's px: 26/36 20/36 13/42 4/36 7/36 10/36 19/36 33/36 | PALE: 1 1 0 2 0 0 0 0 | luma 100 or more: 3 6 4 11 11 4 1 0
+rough rows y 459..478 | dark px (luma under 50) per close column: 1 0 0 0 0 0 0 0 0 1 1 2 2 1 2 2 3 3 3 3 3 3 3 4 3 3 3 3 3 3 2 3 2 1 1 1 0 1 0 0 0 1 0 0 0 0 0 0 0 1
+   by seat column x 639..646: mean dark px a close column: 0.2 0.7 2.3 3.2 2.8 1.3 0.3 0.0
+   the seat line's row y 365 = close y 465..470: dark px of each seat column's px: 0/36 0/36 0/42 7/36 4/36 0/36 0/36 0/36 | PALE: 0 0 0 0 0 0 0 0 | luma 100 or more: 0 0 0 0 0 0 0 0
+   seat y 366 = close y 471..476: dark px of each seat column's px: 1/36 4/36 16/42 12/36 13/36 8/36 2/36 0/36 | PALE: 0 2 10 13 18 7 0 0 | luma 100 or more: 0 2 14 23 19 9 0 0
