@@ -5874,3 +5874,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Mail (1742) to the lead at 3:43 AM with the correction of (1741) item 5.
 - Running: `--project nights tests/scene. tests/men.` (13 files).
 - Clock reads: 3:31:23, 3:35:56, 3:40:28, 3:42:47, 3:42:52, 3:42:56 AM.
+
+### 4:02 AM MT, Dec 10: heartbeat
+- PR97's third step (`--project nights tests/scene. tests/men.`, 13 files one at a time, on bfa3d3fa) running since 3:42:44 AM; 4 files ended by the log at 4:01 AM, each passed: tests/scene.sal.b707-sip-look 16 rows 421.5 s, tests/scene.sal.draw-cost 5 rows 263.8 s, tests/men.headturn 2 rows 203.3 s, tests/men.cuts 5 rows 169.7 s (MEASURED). The chain is alive (pid 26565). Nothing laid.
+- Third reader (STATED), 3:42 AM: 16 of 83 files, 9 failed rows, all named; off the list none; tests/page.b4797-uploads 2 of 2 (the film row red by turns read green), tests/shop.flarewall.browser 10 of 10, tests/engine.headset 8 of 8, tests/join.shaderconsole 5 of 5, tests/page.b4045-reloadparts 4 of 4.
+- Clock reads: 3:47:42, 3:52:12, 3:56:41, 4:01:11 AM.
