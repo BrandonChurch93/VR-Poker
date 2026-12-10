@@ -48,3 +48,15 @@ W10. No test dies of its time. FORECAST: a risk on tests/men.sipcuts and tests/m
 THE ORDER OF THE READS, one run at a time, the free disk printed before each: tsc and tests/men.pacestep; the cost's probe; the
 nights' steps and the hands (W5, W5-POT, W6); the small files of W8; tests/men.headcost; tests/men.sipcuts; the three whole-night
 files. A probe file laid on the clean commit makes its read a count, not a proof, and it is said so wherever quoted.
+
+ADDED 8:54 PM MT, Dec 9, 2026 (clock read), by the lead's B5613 (2). SAID AS IT IS: this bar is written AFTER the build 68c9eb25 was
+made and after its tsc, tests/men.pacestep and the cost's probe were read, and BEFORE the build's steps of the nights exist (the
+run that makes them is still on; no line of them has been read).
+W11. THE LOOK'S STARTS. On the two nights (seeds 1987 and 2, rough, whole steps) the count of whole steps on which a look begins
+    with the pace on and the drawn turn moves from the step before by more than the band widened on that step (0.25 while the band
+    is 2.0 or under, else 1.5, by 0.001; the reader of prints/pace-rule-read/bandstart.bars.txt, item 6) MAY NOT BE GREATER on the
+    walk than on the base: 45 of 1,941 on 16fbd8cb. Printed beside the base's each time, man by man, with the most of each.
+    WHICH TREE IS WHICH: 16fbd8cb is the base (the TEST commit on the joined line's fc23c308); da87694e is my read-back build on
+    scratch, named to no one and carried nowhere, which reads 58 by the same count.
+    FORECAST: NOT MET. The walk stops at a look's change as the read-back does, and before the change it holds the turn further
+    back than the read-back; I expect 58 or more. If so it is said by name with its numbers and stays on my list.
