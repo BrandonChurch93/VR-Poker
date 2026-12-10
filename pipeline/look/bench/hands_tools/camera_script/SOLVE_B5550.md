@@ -276,3 +276,19 @@ read above (the five curls by one share), the same way forward and back.
   face, 8.1 mm over it) and 55.5 mm with the thumb round.
 Not read: the same line with the camera at the half turn on the table among the standing things (the sum's places
 read that for the arm and the sleeve, not for the drawn skin), and any way in other than straight down.
+
+## What the reach's lean gives for the three holds, a read only, 21:21 MT
+
+MEASURED by hands_unit_twentyfive with the source's own functions (src/hands/reach.ts: leanFor, stretchFor,
+shoulderPull) in a probe never committed; no night played, no build, no switch. The flag stays off (B5573 (5)).
+- As the file has it: the flag off, the ride off, comfort 0.50 m, stretch 0.54 m, the lean at the most 0.35 m, the
+  head's share each tick 0.12.
+- Flag off: no lean, no pull; the wrist stands as far from the shoulder as the sum says (0.666 to 0.740 m over the
+  three holds).
+- Flag on, by those functions: the made-up player's head and shoulders would lean toward the wrist by 149.4 to 200.1
+  mm on the first-ranked hold's places (reach 0.689 to 0.740 m), 133.5 to 184.1 mm on the second's (0.673 to 0.724),
+  126.6 to 178.2 mm on the third's (0.666 to 0.718); each under the 350 mm it may lean at the most. The wrist would
+  then stand 0.5394 to 0.5399 m from the leaned shoulder (under the 0.54 of (C13) and the 0.56 of the sum). The head
+  would come within 1 mm of that lean in 38 to 42 ticks.
+- NOT read, UNKNOWN: a night with the flag on (the eyes move with the head, so every picture from the seat and the
+  world's state change); the sleeve and the elbow against the table's things from the leaned shoulder; (C13)'s bend.
