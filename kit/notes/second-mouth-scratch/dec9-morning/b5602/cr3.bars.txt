@@ -1,0 +1,28 @@
+cr3: the bars, written before the draw (B5602 (6)). Second mouth's builder, Dec 9, clock read 8:34:08 PM MT.
+
+cr2 is ended before the readers (B5602 (5)): the inside's median colour as lit moved 56, 21, 17 -> 73, 26, 21 on 4,173 px. Not carried.
+
+The thing NOT MET: the hold pit on rough, Donnie; page row "rough, the hold: no px under Lum 40 of the mouth's piece stands in the
+box at either corner of his mouth", bar 0 | 0; on the fit bcbbbe7cec31 (rough 695d329a) 0 | 18 px, Lum 31.5 to 31.8 (red, 8:26 PM).
+
+The trial, ONE, changing one thing against cr2: the reach. The lift on ring 2's corner point and its ring 3 point alone (2 points,
+turn 0.5, the picture's left), fade 0. The colour as in cr2 (point colour 0.112, 0.019, 0.021). Ring 1, the loop's copies, normals,
+positions, the picture's right corner and film are not touched. Scratch knob cornerFill.rough {"turns": 0.001, "fade": 0,
+"at": [0.5], "copies": false, "rings": [2, 3], "normalShare": 0}.
+
+Bars (B5602 (6)):
+ 1. the pit row 0 | 0.
+ 2. the inside's median colour as lit (the page's print at the laugh's peak, close) no farther from the copy's 56, 18, 17 than the
+    base's 56, 21, 17 is, channel by channel: red 56, green 15 to 21, blue 17.
+ 3. no rough page row that passes on bcbbbe7cec31 turns red.
+ 4. film bytes stay 1b847a62.
+ 5. the opening's width as the page finds it 162 px.
+If all five are met: the stills, the px counts, then the sheet with a changed-sides pair and a row with one cell twice. If one is
+missed: the miss printed, nothing more on it; the choice is the lead's.
+
+Forecast, before the draw:
+ - the box's least Lum 47 (41 to 48). From cr2's stills at the hold, close: the 18 px read 50.4 (top row) to 51.8 (bottom row);
+   the third point of the triangle (ring 2, turn 0.4286) goes back from 0.093 to 0.049, so the top row falls most.
+ - bar 2: it leaves no room in red and blue. cr3 reaches 2 of cr2's 6 points; cr2 changed 1,753 px of the close peak still.
+   I forecast that fewer px change (a third to a half) and that the median may still move by 1 or more in red: a miss is likely. UNKNOWN until drawn.
+Nothing is named. NOT TO LAY.
