@@ -5,18 +5,34 @@ commit that strikes this heading. No number of mine has been read against any li
 WHAT IS ASKED (lead's B5571 (10), STATED by the faces' owner through the lead, not read by me): at rest the mouth's corners stand
 above the lip line's middle by 0.053 to 0.089 of the mouth's width; the copy is level. NOT MET by the readers.
 
-HOW IT IS READ (fixed here, before the tool):
-  the view: seat1 at 1280 x 720 (B5066) and the front, each tier, in two rest states (the presets' rest face; the page's rest with
-  every shape 0), and the copy's rest face on a copy in /tmp that is deleted after.
-  the lip line: the dark line between the shut lips; its two ends are the corners; its middle is its point in the column midway
-  between the two ends. A corner's height = (the middle's row less the corner's row) over the px between the two corners; above is +.
-  the tool reads the copy and the placed pair first and prints both (tool and print two commits) before any trial exists.
+HOW IT IS READ (second writing, clock read 8:27:36 PM MT, still before any tool, print, trial, make or draw of this item, and before any number
+of mine is read; it takes in the lead's B5592 (C) and what the faces' owner STATED at 8:26 PM: his numbers are the two readers' own marks on the
+cells of sheet m482 (640 x 640 cells, close and seat, both tiers, the page's rest and the presets' rest) and on F2's rest portrait; no tool made them):
+  the pictures: (1) the copy: F2's rest portrait, on a copy in /dev/shm that is deleted after and is pushed nowhere; (2) the placed pair, the page's
+  rest (every mouth shape 0), film and rough, seat1 at 1280 x 720 (B5066: it decides) and the close 13.3 degree camera (read beside it, no bar): the
+  stills I hold from the toothpick sheet's page runs of 6:38 and 6:48 PM. No new draw for the read. The presets' rest face is laid by no page I can
+  draw: it is not read, and is said so.
+  the recipe (corners_read.py <picture> <box x0 x1 y0 y1>; the box round the shut mouth is given by hand and printed before the number):
+    luma is Rec. 709 of the 8 bit values; W is the box's width; near = max(1, round(0.03 W)); beside = max(2, round(0.06 W));
+    in each column the line's px is the px of least luma in the box; the lips beside it are the mean of the px `beside` rows over and under it;
+    the column's depth is 1 - line / lips beside; the line's row there is the middle of weight of (lips beside - luma), where over 0, within
+    `near` rows of the line's px;
+    the line is the longest run of columns with depth 0.15 or more that holds the box's middle column; its two ends are the corners;
+    a corner's row is the mean of the line's rows in its 3 outermost columns; the middle's row is the mean over the 3 columns midway between the ends;
+    a corner's height = (the middle's row less the corner's row) over the columns between the two ends; above is +.
+    The end on the stick's side is where the line meets the stick or the corner, whichever the run reaches; it is named "the stick's side" and read by
+    the same rule on the copy and on the stills.
+  the allowance (lead's B5592 (C)): the tool is run on the copy's rest face twice, from two cuts of my own making (cut 1 at the copy's own px; cut 2
+  with the box moved 7 px right and 5 px up and the picture brought to the px size at which its mouth is as wide as on the seat's still); the
+  allowance is the spread between the two reads (the greater of the two corners' spreads) or 0.015, whichever is the greater, and is written into the
+  bars as that when they come into force.
+  tool and print are two commits; the copy and the placed pair are read and printed before any trial exists.
 
 BARS
-C0  the read holds: the same still read twice gives the same number, and the placed pair's two corners read by the tool fall inside
-    or within 0.015 of the faces' owner's 0.053 to 0.089. If not, the read is not his read: I stop and mail the lead; no trial.
-C1  each corner, each tier, both rest states, from seat1: within 0.015 of the mouth's width of the copy's own height by the same tool.
-    The 0.015 is my allowance with no measured basis and is said so wherever this bar is quoted.
+C0  the read holds: the same still read twice gives the same number, and the placed pair's two corners read by the tool on seat1 fall inside
+    the readers' 0.053 to 0.089 or outside it by no more than the allowance. If not, the read is not their read: I stop and mail the lead; no trial.
+C1  each corner, each tier, the page's rest, from seat1: within the allowance of the copy's own height by the same tool (cut 1's read).
+    The allowance is the lead's B5592 (C): the spread of the two reads of the copy or 0.015, whichever is the greater.
 C2  the mouth's width over the eyes' distance stands no farther from the copy's 1.788 than the placed pair's (1.93 to 2.20, STATED).
 C3  no row that is green on the placed pair is red on the make: tsc exit 0, tests/faces.head.vince whole, gate5 alone, the joiner's three
     each alone; the toothpick's rows and the holds' two lines read again on the make.
