@@ -14,7 +14,11 @@
 // nothing under it is the straight line, to the last bit.
 //
 // No step of the way is longer than `STEPS.stepMostM`: if going over the things under a way would make one,
-// the tallest of them is not gone over, and so on until no step is.
+// the tallest of them is not gone over, and so on until no step is. A pile is left out whole (the lead's
+// B5824 (2)): a thing that lies on another under the way (its middle, seen from above, inside the other's
+// outline and its underside at the other's top or higher) is of that other's pile, and so on down; when the
+// tallest thing is not gone over, no thing of its pile is. A card is never drawn inside a pile's upper things
+// with the lower ones gone over. The reach is the caller's: onmove.ts reads this height on the deal alone.
 //
 // A closed form of the world and the tick: nothing is kept between two drawings.
 import type { Thing, Vec3 } from "../../core/world";
@@ -23,6 +27,9 @@ import { hyp2, hyp3 } from "./hyp";
 import { kindOf } from "./kinds";
 import { footprintOf } from "./landing";
 import { halfOf } from "./things";
+
+/** A thing lies on another when its underside is no further under that other's top than this, metres. */
+const PILE_GAP_M = 0.001;
 
 /** Where a way has the card on one of its ticks: the reader's place and the turn about the upright axis. */
 export interface WayAt {
@@ -83,7 +90,7 @@ export const heightOverWay = (list: readonly Thing[], stands: (t: Thing) => bool
   // The things near the way: no further from its line along the table than their own size and the card's.
   const ux = (last[0] - first[0]) / along;
   const uz = (last[2] - first[2]) / along;
-  const near: { t: Thing; top: number; round: number; poly: readonly (readonly [number, number])[] | null; on: number[] }[] = [];
+  const near: { t: Thing; top: number; under: number; round: number; poly: readonly (readonly [number, number])[] | null; on: number[]; pile: number }[] = [];
   for (const t of list) {
     if (!t || t.kind === "card") continue;
     const k = kindOf(t.kind);
@@ -95,7 +102,7 @@ export const heightOverWay = (list: readonly Thing[], stands: (t: Thing) => bool
     const off = dx * uz - dz * ux;
     if (off > round + reach || -off > round + reach) continue;
     if (!stands(t)) continue;
-    near.push({ t, top: t.p[1] + halfOf(t), round, poly: null, on: [] });
+    near.push({ t, top: t.p[1] + halfOf(t), under: t.p[1] - halfOf(t), round, poly: null, on: [], pile: near.length });
   }
   if (near.length === 0) return own;
   // The way, tick by tick: how far along the table, the reader's height, and the things a point is over.
@@ -130,7 +137,19 @@ export const heightOverWay = (list: readonly Thing[], stands: (t: Thing) => bool
     }
   }
   if (!any) return own;
-  const over = near.filter((m) => m.on.length > 0).sort((a, b) => a.top - b.top);
+  let over = near.filter((m) => m.on.length > 0).sort((a, b) => a.top - b.top);
+  // The piles: a thing that lies on another is of that other's pile, and so on down.
+  for (let again = true; again; ) {
+    again = false;
+    for (const a of over) {
+      for (const b of over) {
+        if (a.pile === b.pile || !(a.under >= b.top - PILE_GAP_M) || !inside(b.poly!, a.t.p[0], a.t.p[2])) continue;
+        const from = a.pile;
+        for (const m of over) if (m.pile === from) m.pile = b.pile;
+        again = true;
+      }
+    }
+  }
   const y: number[] = new Array<number>(ticks + 1);
   while (over.length > 0) {
     for (let k = 0; k <= ticks; k++) y[k] = line[k]!;
@@ -139,8 +158,9 @@ export const heightOverWay = (list: readonly Thing[], stands: (t: Thing) => bool
     let most = 0;
     for (let k = 1; k <= ticks; k++) most = Math.max(most, hyp2(s[k]! - s[k - 1]!, h[k]! - h[k - 1]!));
     if (most <= STEPS.stepMostM) return Math.max(own, h[n]!);
-    // A step would be too long: the tallest thing is not gone over.
-    over.pop();
+    // A step would be too long: the tallest thing is not gone over, and no thing of its pile.
+    const out = over[over.length - 1]!.pile;
+    over = over.filter((m) => m.pile !== out);
   }
   return own;
 };
