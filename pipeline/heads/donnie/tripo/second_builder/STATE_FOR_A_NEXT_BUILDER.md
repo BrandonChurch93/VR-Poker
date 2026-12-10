@@ -757,3 +757,14 @@ State at 12:29 PM MT, Dec 9:
   section) with ONE trial as words, k1 (rough, his right ear, 18
   points), NOT built: no build before the lead's word on its bars.
   Next queue number 1019.
+
+- 2:09 AM MT, Dec 10: the read the other way round (his surface to
+  our triangles): new tool brandons_file_against_a_head_by_part.py,
+  tested on scratch (its point-to-triangle distance checked against
+  20,000 sampled triangles: never over the sampled value); no proof
+  JSON yet: queue job 1019 runs it from this commit with maps to
+  /dev/shm/g/part/map2. Scratch run's reading, NOT yet a proof: the
+  brows are where his surface stands farthest off film's triangles;
+  the rough ear box's red stands in the hair before the ear, so k1
+  as worded (rough, his right ear) is to be taken back in the next
+  mail. No build. Next queue number 1020.
