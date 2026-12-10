@@ -568,3 +568,8 @@ State at 12:29 PM MT, Dec 9:
 
 - Job 0998 runs; last line of chain 7 log: lid.film.cards.1 exit 0 06:27:41; lines exit 0 in the
   log: 12; steps not exit 0: 0. Nothing else changed.
+
+## 11:51 PM MT, Dec 9: the lids still run
+
+- Job 0998 runs; last line of chain 7 log: lid.film.cards.2 exit 0 06:44:28; steps not exit 0:
+  0. Lead mailed 11:34 PM. Nothing else changed.
