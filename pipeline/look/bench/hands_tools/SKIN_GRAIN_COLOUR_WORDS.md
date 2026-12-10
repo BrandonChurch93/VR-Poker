@@ -5,6 +5,11 @@ a later item ... it comes second, and it would need one sheet beside the copy of
 anything is carried." No picture was made for this and no probe was run. Nothing here is in force. Scripted hands
 alone.
 
+A CORRECTION, 04:00 MT, mine: the line below that the copies read 0.014 to 0.027 "at all six places read" was six discs in
+bright places. By tiles (SKIN_GRAIN_NOT_EVEN_WORDS.md) the copies' grain is 1.2 to 2.2 times as large in the dimmer
+tiles as in the brightest: a grain that stands alike in bright and dim is NOT what the copies do, and (GC3) as
+written is struck by my own word. By B5791 (2) an even stipple is built in neither picture.
+
 ## What stands (MEASURED in the standing film files at ad2d9f1e)
 
 - `clay_color`: 1024 by 1024, three channels, 43,061 bytes packed in each file, laid 1.4 times across the skin's
