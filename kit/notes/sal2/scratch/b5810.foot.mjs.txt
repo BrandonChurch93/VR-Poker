@@ -1,0 +1,103 @@
+// foot.mjs: SCRATCH B5810 (1): from the seat at rest, the cigar's end and the smoke's foot, at three ticks of the smoke, on the
+// tree as it stands. Stills by the page's own still("eyes") at W x H; for the count alone a second still of each tick with the
+// thread's mesh not drawn (a switch in the browser alone; no file on disk is changed); and a still through a lens 4 times
+// as long from the same eye, aimed at the ember's ring. Sal's state is laid at rest (idle variant 0 begun on the tick itself).
+//   node foot.mjs <out dir> <tier>     env LENS=all|mid|none  HIDE_LENS=1
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { launch } from "/home/user/workspace/vr/tools/lib/browser.mjs";
+const ROOT = "/home/user/workspace/vr";
+const out = process.argv[2];
+const tier = process.argv[3] ?? "film";
+const LENS = process.env.LENS ?? "all", HIDE_LENS = process.env.HIDE_LENS === "1";
+const port = 4199;
+const vite = spawn("./node_modules/.bin/vite", ["--port", String(port), "--strictPort", "--host", "127.0.0.1"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+const stop = () => { try { process.kill(-vite.pid); } catch { /* gone */ } };
+process.on("exit", stop);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const base = `http://127.0.0.1:${port}/`;
+let up = false;
+for (let i = 0; i < 240 && !up; i++) { try { up = (await fetch(base)).ok; } catch { /* not yet */ } if (!up) await wait(250); }
+if (!up) { console.error("vite did not come up"); process.exit(1); }
+const W = 1280, H = 960;
+fs.mkdirSync(out, { recursive: true });
+const save = (name, url) => fs.writeFileSync(path.join(out, name), Buffer.from(url.split(",")[1], "base64"));
+const { browser, page } = await launch({ width: W, height: H });
+let patched = 0;
+await page.route("**/src/capture/api.ts*", async (route) => {
+  const got = await route.fetch();
+  let text = await got.text();
+  const a = "gameScene = now.scene;";
+  if (text.includes(a)) { text = text.replace(a, a + " window.__gs = now.scene; window.__THREE = THREE; window.__nightOf = () => night;"); patched++; }
+  await route.fulfill({ response: got, body: text });
+});
+const t0 = Date.now();
+await page.goto(`${base}?mode=capture&tier=${tier}&w=${W}&h=${H}&seed=1987&preset=night.later&captions=0`);
+await page.waitForFunction(() => window.vrPoker, null, { timeout: 300000 });
+await page.evaluate(async () => { await window.vrPoker.ready; });
+console.log(`${tier} ready ${((Date.now() - t0) / 1000).toFixed(1)} s; patched api.ts ${patched}`);
+const got = await page.evaluate(async ({ W, H, LENS, HIDE_LENS }) => {
+  const v = window.vrPoker, T = window.__THREE;
+  const cfg = await import("/src/core/config.ts");
+  const hz = cfg.clockNumbers(cfg.config).tickHz;
+  const lines = [], shots = [], rows = [];
+  let night = window.__nightOf();
+  if (!night || !window.__gs) { v.still("eyes"); night = window.__nightOf(); lines.push("a first still was drawn to wake the night"); }
+  const s = window.__gs, w = night.engine.world;
+  const threads = s.scene.getObjectByName("world.smoke.threads");
+  if (!threads) return { lines: ["no mesh named world.smoke.threads"], shots, rows };
+  // the cigar: every mesh under the parent of the mesh of ember
+  let emberMesh = null;
+  s.scene.traverse((o) => { if (o.isMesh && !emberMesh) { const ms = Array.isArray(o.material) ? o.material : [o.material]; if (ms.some((m) => (m.name || "").startsWith("clay_ember"))) emberMesh = o; } });
+  if (!emberMesh) return { lines: ["no mesh of ember in the scene"], shots, rows };
+  let cigar = emberMesh.parent; 
+  const meshes = []; cigar.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  lines.push(`cigar node "${cigar.name}" with ${meshes.length} meshes: ${meshes.map((m) => m.name + ":" + m.geometry.attributes.position.count).join(", ")}; ember mesh "${emberMesh.name}"; tickHz ${hz}`);
+  const p = new T.Vector3();
+  const ringNow = () => {
+    s.scene.updateMatrixWorld(true);
+    const all = [], emb = [];
+    for (const m of meshes) { const at = m.geometry.attributes.position; for (let i = 0; i < at.count; i++) { const q = new T.Vector3().fromBufferAttribute(at, i).applyMatrix4(m.matrixWorld); all.push(q); if (m === emberMesh) emb.push(q); } }
+    const c = new T.Vector3(); all.forEach((q) => c.add(q)); c.divideScalar(all.length);
+    const e = new T.Vector3(); emb.forEach((q) => e.add(q)); e.divideScalar(emb.length);
+    const d = e.clone().sub(c).normalize();
+    const along = emb.map((q) => q.clone().sub(c).dot(d)); const far = Math.max(...along);
+    const ring = new T.Vector3(); let n = 0; emb.forEach((q, i) => { if (along[i] > far - 0.0005) { ring.add(q); n++; } }); ring.divideScalar(n);
+    return { ring, n, emb, all };
+  };
+  const px = (q) => { p.copy(q).project(s.camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+  const boxOf = (pts) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of pts) { const a = px(q); x0 = Math.min(x0, a[0]); y0 = Math.min(y0, a[1]); x1 = Math.max(x1, a[0]); y1 = Math.max(y1, a[1]); } return [x0, y0, x1, y1]; };
+  const built = await import("/src/scenes/sal/built/index.ts");
+  const ticks = [2400, 2400 + Math.round(0.41 * hz), 2400 + Math.round(0.82 * hz)];
+  const eye = [0, cfg.config.seat.eyeHeightM, cfg.config.seat.tableDiameterM / 2 + 0.3];
+  const lensFov = 2 * Math.atan(Math.tan((cfg.config.formats.seatFovDegrees * Math.PI) / 360) / 4) * 180 / Math.PI;
+  const read = (name, tick) => {
+    const r = ringNow(); const tip = built.builtCigarTip(); const st = threads.geometry.attributes.aStart;
+    const start = [st.getX(0), st.getY(0), st.getZ(0)];
+    rows.push({ name, tick, ring: r.ring.toArray(), ringPoints: r.n, tip, start, ringPx: px(r.ring), tipPx: tip ? px(new T.Vector3(...tip)) : null, startPx: px(new T.Vector3(...start)), emberBoxPx: boxOf(r.emb), cigarBoxPx: boxOf(r.all), camFov: s.camera.fov, camAt: s.camera.position.toArray() });
+  };
+  ticks.forEach((tick, i) => {
+    w.tick = tick;
+    const rest = { action: "idle", variant: 0, since: tick - 4000, line: null, lineSince: -1 };
+    Object.assign(w.men.Sal, { action: "idle", variant: 0, actionSince: tick, actionUntil: tick + 4000, cut: false, cutOf: null, before: rest, befores: [rest], homing: null });
+    threads.visible = true; shots.push([`t${i}.seat.png`, v.still("eyes")]); read(`t${i}.seat`, tick);
+    threads.visible = false; shots.push([`t${i}.seat.nothread.png`, v.still("eyes")]); threads.visible = true;
+    if (LENS === "all" || (LENS === "mid" && i === 1)) {
+      const aim = ringNow().ring.toArray();
+      v.setCamera(eye, aim, lensFov);
+      shots.push([`t${i}.lens.png`, v.still("eyes")]); read(`t${i}.lens`, tick);
+      if (HIDE_LENS) { threads.visible = false; shots.push([`t${i}.lens.nothread.png`, v.still("eyes")]); threads.visible = true; }
+      v.setCamera(null);
+    }
+  });
+  return { lines, shots, rows, ticks, hz, lensFov, eye };
+}, { W, H, LENS, HIDE_LENS });
+for (const l of got.lines) console.log(l);
+for (const [n, u] of got.shots) save(n, u);
+fs.writeFileSync(path.join(out, "rows.json"), JSON.stringify({ tier, W, H, ticks: got.ticks, hz: got.hz, lensFov: got.lensFov, eye: got.eye, rows: got.rows }));
+for (const r of got.rows ?? []) console.log(`${r.name} tick ${r.tick} | ring mm ${r.ring.map((x) => (x * 1000).toFixed(2))} (${r.ringPoints} pts) px ${r.ringPx.map((x) => x.toFixed(1))} | tip mm ${r.tip?.map((x) => (x * 1000).toFixed(2))} px ${r.tipPx?.map((x) => x.toFixed(1))} | thread start px ${r.startPx.map((x) => x.toFixed(1))} | ember box px ${r.emberBoxPx.map((x) => x.toFixed(1))} | fov ${r.camFov.toFixed(2)}`);
+console.log(`${got.shots.length} stills; ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+await browser.close();
+stop();
+process.exit(0);
