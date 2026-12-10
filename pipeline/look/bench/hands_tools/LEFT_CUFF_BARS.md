@@ -119,3 +119,20 @@ Film, 2720 by 1530, the take 3,200 ticks long, frames 0, 833 and 1500 (the film 
 
 (LC4) on film: 1.004, MET. The film page draws its cloth's whole index (22,338, no range set) in 16 draws a hand a
 frame; the rough page draws the main range alone in 1 draw.
+
+## The bar as it reads now (ruling B5697 (1); words pushed at 23:32 MT, before the fresh read)
+
+The kit's line 52 settles the side: picture T says where things are, H5 is for the hands alone. So the bar reads on
+the hand that holds the fan up to look, which by the script is the right, with H5 turned left for right. The first
+wording above and its reads stay printed. No limit moves.
+
+- (LC1) Where it is read: the page at 2720 wide from the seat's eyes, seed 1987, both tiers, at a frame where a hand
+  holds the fan up to look; the cuff read is that hand's.
+- (LC2) At that frame that cuff's band, ring to ring, is 145 px or more.
+- (LC3) At that frame the ribs on that cuff stand 3.6 px or more apart on half or more of the band's px that face
+  the eye.
+- (LC4) With both hands at rest the left cuff's band is 0.98 to 1.02 of the right's.
+- (LC5) Nothing else moves, as first written.
+
+The frames of the ONE fresh read, fixed here before it: the look at frame 1500, the rest at frame 400, a take of 3,200
+ticks, both tiers.
