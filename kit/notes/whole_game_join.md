@@ -5854,3 +5854,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Night files on bfa3d3fa so far, each drawn into a unit command by its word (side by side, not one at a time): tests/faces.eased-step (the faces' group, 63 files), tests/hands.mouse-press and tests/hands.stroke-calls (the hands' group), 3 of tests/table. and 2 of tests/shop., tests/world.hand.skin.seat, tests/world.sal.bodymask.whole and tests/ui.placer-budget (the world/ui/room group), 6 of tests/join.oneglass (the rest). All passed side by side but tests/ui.placer-budget seed 1987 (passed alone). The 13 of tests/scene.sal. and tests/men. are read in nights by PR97. (In (1741) item 5 I wrote that the faces' and the hands' night files were not yet read there: wrong; they were read side by side under unit. To correct in the next mail.)
 - Mail (1741) to the lead at 2:54 AM.
 - Clock reads: 2:53:39, 2:53:54, 2:54:43, 2:54:49 AM.
+
+### 3:09 AM MT, Dec 10: tests/scene. unit on bfa3d3fa
+- MEASURED on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (PR97, first step), `--project unit` with the 90 files of `list_scene_u.txt` named one by one (no night file, no browser file): 90 files, 479 rows, 461 passed, 8 failed, 9 expected, 1 skipped, 829.61 s.
+- The 8 failed, all on the list of 36 by name with the old numbers: tests/scene.sal.lip-rim film 3.19 mm against 3 (row 1); tests/scene.sal.rough-lid-dots-and-crease (a) 1 against 0 and (b) 129.6586 against 98 (rows 2, 3); tests/scene.donnie.mouth-inside film 0.6316 against 0.58 (row 13); tests/scene.sal.idle-sipcut row 1 in its four parts, hand_R 78.8 mm, hand_L 102.9 mm, hold R 76.8 mm, hold L 104.5 mm as the first each names (rows 33 to 36; the first part took 63,705 ms of its limit of 600,000). Off the list: none.
+- NOT READ, 1 row skipped by the file's own condition: tests/scene.vince.loading, "when BUILT_FILES_ON_MAIN is false, nothing is fetched and stand-in draws cleanly". UNKNOWN; not counted as passed.
+- Back reader (STATED), 3:08 AM: the men's set on Z128 running since 2:39:51 AM.
+- Running: tests/men. unit by name (73 files), then nights tests/scene. tests/men.
+- Clock reads: 2:59:47, 3:04:17, 3:08:38 AM.
