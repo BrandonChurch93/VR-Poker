@@ -1,0 +1,4 @@
+start holdstd2 tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7133 disk 3208 9:30:26 AM
+  scene.men.holds: passed 14, failed 1, skipped 0, of 15; file errors 0; exit 1; 11 s
+      RED each man's glass.json and the measures stand on his body files as they are Donnie: lips.measured.json is what is read from his head and body files now :: AssertionError: Donnie rough: expected { …(6) } to deeply equal { …(6) }
+end stray 0 memory 7139 disk 3208 9:30:37 AM
