@@ -92,6 +92,9 @@ interface Shot {
   target: string | null;
   own: string | null;
   ownSaid: string;
+  /** The row's own draw made once more with the table's prints hidden (P15), and how many shapes that hid. */
+  ownBare: string | null;
+  ownBareHid: number;
 }
 type Page = { evaluate: <A, R>(fn: (a: A) => Promise<R>, a: A) => Promise<R> };
 type Script = { tick: number; presses: string[] }[];
@@ -146,6 +149,8 @@ const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | n
       let renders = 0;
       let reset: boolean | null = null;
       let own: string | null = null;
+      let ownBare: string | null = null;
+      let ownBareHid = 0;
       let ownSaid = ask.own ? "the row's own draw was not reached" : "not asked";
       const wasBefore = scene.onBeforeRender;
       const wasAfter = scene.onAfterRender;
@@ -197,6 +202,22 @@ const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | n
             r.readRenderTargetPixels(target, 0, 0, side, side, px);
             own = b64(px);
             ownSaid = `drawn after the eye's draw ${renders} of this still`;
+            // P15: the same draw once more with the table's prints hidden. At the first snap the one print in the room is that snap's own.
+            const sheets: any[] = [];
+            a[1].traverse((o: any) => {
+              if (o.isMesh && o.visible && o.name === "every print") sheets.push(o);
+            });
+            try {
+              for (const o of sheets) o.visible = false;
+              r.clear();
+              r.render(a[1], cam);
+              const bare = new Uint8Array(side * side * 4);
+              r.readRenderTargetPixels(target, 0, 0, side, side, bare);
+              ownBare = b64(bare);
+              ownBareHid = sheets.length;
+            } finally {
+              for (const o of sheets) o.visible = true;
+            }
           } finally {
             for (const [i, f] of fields.entries()) f.visible = shown[i];
             r.xr.enabled = keep.xr;
@@ -257,7 +278,7 @@ const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[] } | n
         rgb[i * 3 + 2] = d[i * 4 + 2];
       }
       const memory = renderer ? { textures: Number(renderer.info.memory.textures), geometries: Number(renderer.info.memory.geometries), programs: Number(renderer.info.programs?.length ?? 0) } : null;
-      return { frame: ask.frame, tick: Number(world?.tick), w: c.width, h: c.height, b64: b64(rgb), renders, calls, triangles, memory, pictures: tool, rows, printThings, camera, lampOn: lamp ? Boolean(lamp.on) : null, fieldsOut: ask.out ? fields.length : 0, target, own, ownSaid };
+      return { frame: ask.frame, tick: Number(world?.tick), w: c.width, h: c.height, b64: b64(rgb), renders, calls, triangles, memory, pictures: tool, rows, printThings, camera, lampOn: lamp ? Boolean(lamp.on) : null, fieldsOut: ask.out ? fields.length : 0, target, own, ownSaid, ownBare, ownBareHid };
       /* eslint-enable @typescript-eslint/no-explicit-any */
     },
     { ask, lens, deg: PRINT_PICTURE.lensDegrees, near: PRINT_PICTURE.nearM, side: PRINT_PICTURE.px },
@@ -453,6 +474,15 @@ export const printPictureRows = (tier: Tier, part: Part): void => void describe(
     expect(mine.px, "the target's px").toBe(PRINT_PICTURE.px * PRINT_PICTURE.px);
     expect(mine.colours, "colours in the row's own draw").toBeGreaterThan(1);
     expect(px, "px differing between the print's target and the row's own draw").toBe(0);
+  });
+
+  has("whole", "page")("P15: the snap's own print is not in its picture: the row's own draw of the snap's frame with the table's prints hidden is the row's own draw, 0 px differing", () => {
+    const second = at(2);
+    const px = differingBytes(second.own, second.ownBare, 4);
+    console.log(`MEASURED ${tier}: the row's own draw of the snap's frame (tick ${second.tick}) against the same draw with the table's prints hidden (${second.ownBareHid} shape hidden, ${second.printThings.length} print in the room): ${px} px of ${PRINT_PICTURE.px * PRINT_PICTURE.px} differ`);
+    expect(second.own, `the row's own draw: ${second.ownSaid}`).not.toBeNull();
+    expect(second.ownBare, "the row's own draw with the table's prints hidden").not.toBeNull();
+    expect(px, "px of the print's picture that are the snap's own print").toBe(0);
   });
 
   has("whole", "page")("P13: the snap's frame drawn twice is the same px, 0 differing: the lens's draw is made at the first and not at the second", () => {
