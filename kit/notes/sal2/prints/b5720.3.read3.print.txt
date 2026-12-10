@@ -1,0 +1,173 @@
+B5720 (3), read after the second build 3216b9ca (scratch lines and toggles in man.ts, taken out again; nothing of it a build)
+The two cuts over on the build, his left wrist and left hold, mm a drawn step. Probe: b5720.zz.cut2.test.ts.txt; lines: b5720.man.read3.diff.txt
+ON = the build as committed; NO3 = part 3 off (no breath's rise in the reads back); L = part 2 off (the loop of the mixes under the newest not run);
+RZERO = that loop run in full, his right wrist's reading set to 0 before it is laid.
+
+== ON
+CUT "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+  cut+0: hand_L step 6.6 mm (move -2.7,0.1,-6.0); hold L step 7.9 mm
+  cut+1: hand_L step 64.9 mm (move -24.4,-25.8,-54.4); hold L step 78.5 mm
+  cut+2: hand_L step 15.5 mm (move 14.4,2.9,4.7); hold L step 22.8 mm
+  cut+3: hand_L step 40.0 mm (move -6.6,-12.5,-37.5); hold L step 50.5 mm
+CUT "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4
+  cut+0: hand_L step 2.3 mm (move 0.7,2.0,-1.0); hold L step 3.6 mm
+  cut+1: hand_L step 59.3 mm (move -21.6,-21.0,-51.0); hold L step 73.9 mm
+  cut+2: hand_L step 11.8 mm (move 10.9,4.0,2.3); hold L step 21.3 mm
+  cut+3: hand_L step 37.5 mm (move -5.4,-7.4,-36.4); hold L step 46.5 mm
+== NO3
+CUT "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+  cut+0: hand_L step 6.6 mm (move -2.7,0.1,-6.0); hold L step 7.9 mm
+  cut+1: hand_L step 64.9 mm (move -24.4,-25.8,-54.4); hold L step 78.5 mm
+  cut+2: hand_L step 17.1 mm (move 15.8,1.0,6.4); hold L step 26.6 mm
+  cut+3: hand_L step 42.3 mm (move -9.0,-8.7,-40.4); hold L step 55.4 mm
+CUT "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4
+  cut+0: hand_L step 2.3 mm (move 0.7,2.0,-1.0); hold L step 3.6 mm
+  cut+1: hand_L step 59.3 mm (move -21.6,-21.0,-51.0); hold L step 73.9 mm
+  cut+2: hand_L step 11.5 mm (move 11.0,2.9,1.9); hold L step 22.2 mm
+  cut+3: hand_L step 38.1 mm (move -6.2,-5.2,-37.2); hold L step 48.2 mm
+== L
+CUT "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+  cut+0: hand_L step 6.6 mm (move -2.7,0.1,-6.0); hold L step 7.9 mm
+  cut+1: hand_L step 26.8 mm (move -9.2,-10.1,-23.0); hold L step 29.5 mm
+  cut+2: hand_L step 29.5 mm (move -0.8,-12.8,-26.6); hold L step 32.7 mm
+  cut+3: hand_L step 40.0 mm (move -6.6,-12.5,-37.5); hold L step 50.5 mm
+CUT "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4
+  cut+0: hand_L step 2.3 mm (move 0.7,2.0,-1.0); hold L step 3.6 mm
+  cut+1: hand_L step 19.3 mm (move -6.1,-1.5,-18.2); hold L step 23.1 mm
+  cut+2: hand_L step 34.5 mm (move -4.6,-15.4,-30.5); hold L step 38.1 mm
+  cut+3: hand_L step 37.5 mm (move -5.4,-7.4,-36.4); hold L step 46.5 mm
+== RZERO
+CUT "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+  cut+0: hand_L step 6.6 mm (move -2.7,0.1,-6.0); hold L step 7.9 mm
+  cut+1: hand_L step 26.8 mm (move -9.2,-10.1,-23.0); hold L step 29.5 mm
+  cut+2: hand_L step 29.5 mm (move -0.8,-12.8,-26.6); hold L step 32.7 mm
+  cut+3: hand_L step 40.0 mm (move -6.6,-12.5,-37.5); hold L step 50.5 mm
+CUT "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4
+  cut+0: hand_L step 2.3 mm (move 0.7,2.0,-1.0); hold L step 3.6 mm
+  cut+1: hand_L step 19.3 mm (move -6.1,-1.5,-18.2); hold L step 23.1 mm
+  cut+2: hand_L step 34.5 mm (move -4.6,-15.4,-30.5); hold L step 38.1 mm
+  cut+3: hand_L step 37.5 mm (move -5.4,-7.4,-36.4); hold L step 46.5 mm
+
+The last guard's block on the step cut+1, his left hand and forearm (place in mm, world turn) after each statement
+== ON
+CUT "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+      ARMS before the last guard foreL 424.676,817.364,-616.255 q -0.55620,0.66083,0.47732,-0.16159, handL 279.465,798.765,-413.603 q -0.40783,0.76749,0.47837,0.12567 handR -129.055,957.295,-470.664 q 0.64803,0.40923,-0.09456,0.63533
+      STAGE after the guard's first run, handL 272.783,859.557,-425.257 q -0.40783,0.76749,0.47837,0.12567, foreL 466.553,938.874,-561.867 q 0.76018,-0.56518,-0.28418,0.14813
+      STAGE after wristGuard.apply, handL 269.036,852.606,-435.198 q -0.46991,0.73113,0.46634,0.16480, foreL 466.553,938.874,-561.867 q 0.77522,-0.55612,-0.26751,0.13489
+      STAGE after the guard's second run, handL 266.988,857.785,-437.566 q -0.46991,0.73113,0.46634,0.16480, foreL 465.544,880.530,-587.761 q -0.65830,0.66363,0.33486,-0.11874
+      STAGE after liftBlendClearance(L), handL 266.988,857.785,-437.566 q -0.46991,0.73113,0.46634,0.16480, foreL 465.544,880.530,-587.761 q -0.65830,0.66363,0.33486,-0.11874
+      FINAL 1, towardGrip 0.182, justCut false, wideTurn true, beforeGuardL 279.5,798.8,-413.6, guardMoved true, guardMove -12.5,59.0,-24.0, carry 4.3,55.1,5.4, carryLaid false, guardAgain false, carryMove 0.0,0.0,0.0, endL 267.0,857.8,-437.6
+CUT "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4
+      ARMS before the last guard foreL 422.734,824.631,-608.037 q -0.54491,0.66697,0.48241,-0.15969, handL 279.533,809.807,-403.651 q -0.41644,0.76913,0.47441,0.09982 handR -121.111,968.767,-462.272 q 0.64753,0.37731,-0.14813,0.64529
+      STAGE after the guard's first run, handL 278.541,867.858,-412.678 q -0.41644,0.76913,0.47441,0.09982, foreL 464.779,950.928,-557.298 q 0.75568,-0.55643,-0.30835,0.15570
+      STAGE after wristGuard.apply, handL 273.890,858.466,-424.964 q -0.48497,0.72786,0.46330,0.14275, foreL 464.779,950.928,-557.298 q 0.77573,-0.54383,-0.28838,0.13902
+      STAGE after the guard's second run, handL 272.635,863.448,-426.765 q -0.48497,0.72786,0.46330,0.14275, foreL 467.252,894.675,-580.548 q 0.66460,-0.64995,-0.34750,0.12295
+      STAGE after liftBlendClearance(L), handL 272.635,863.448,-426.765 q -0.48497,0.72786,0.46330,0.14275, foreL 467.252,894.675,-580.548 q 0.66460,-0.64995,-0.34750,0.12295
+      FINAL 1, towardGrip 0.311, justCut false, wideTurn true, beforeGuardL 279.5,809.8,-403.7, guardMoved true, guardMove -6.9,53.6,-23.1, carry 5.8,48.0,2.8, carryLaid false, guardAgain false, carryMove 0.0,0.0,0.0, endL 272.6,863.4,-426.8
+== RZERO
+CUT "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+      ARMS before the last guard foreL 424.676,817.364,-616.255 q -0.55620,0.66083,0.47732,-0.16159, handL 279.465,798.765,-413.603 q -0.40783,0.76749,0.47837,0.12567 handR -131.715,937.934,-475.092 q 0.66482,0.40472,-0.09459,0.62070
+      STAGE after the guard's first run, handL 272.783,859.557,-425.257 q -0.40783,0.76749,0.47837,0.12567, foreL 466.553,938.874,-561.867 q 0.76018,-0.56518,-0.28418,0.14813
+      STAGE after wristGuard.apply, handL 282.212,873.414,-406.196 q -0.40783,0.76749,0.47837,0.12567, foreL 466.553,938.874,-561.867 q 0.72836,-0.58199,-0.31687,0.17426
+      STAGE after the guard's second run, handL 282.212,873.414,-406.196 q -0.40783,0.76749,0.47837,0.12567, foreL 466.553,938.874,-561.867 q 0.72836,-0.58199,-0.31687,0.17426
+      STAGE after liftBlendClearance(L), handL 282.212,873.414,-406.196 q -0.40783,0.76749,0.47837,0.12567, foreL 466.553,938.874,-561.867 q 0.72836,-0.58199,-0.31687,0.17426
+      FINAL 1, towardGrip 0.182, justCut false, wideTurn true, beforeGuardL 279.5,798.8,-413.6, guardMoved true, guardMove 2.7,74.6,7.4, carry 4.3,55.1,5.4, carryLaid false, guardAgain false, carryMove 0.0,0.0,0.0, endL 282.2,873.4,-406.2
+CUT "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4
+      ARMS before the last guard foreL 422.734,824.631,-608.037 q -0.54491,0.66697,0.48241,-0.15969, handL 279.533,809.807,-403.651 q -0.41644,0.76913,0.47441,0.09982 handR -124.474,941.701,-468.174 q 0.66981,0.37314,-0.14999,0.62419
+      STAGE after the guard's first run, handL 278.541,867.858,-412.678 q -0.41644,0.76913,0.47441,0.09982, foreL 464.779,950.928,-557.298 q 0.75568,-0.55643,-0.30835,0.15570
+      STAGE after wristGuard.apply, handL 288.137,882.891,-393.993 q -0.41644,0.76913,0.47441,0.09982, foreL 464.779,950.928,-557.298 q 0.72167,-0.57516,-0.33952,0.18199
+      STAGE after the guard's second run, handL 288.137,882.891,-393.993 q -0.41644,0.76913,0.47441,0.09982, foreL 464.779,950.928,-557.298 q 0.72167,-0.57516,-0.33952,0.18199
+      STAGE after liftBlendClearance(L), handL 288.137,882.891,-393.993 q -0.41644,0.76913,0.47441,0.09982, foreL 464.779,950.928,-557.298 q 0.72167,-0.57516,-0.33952,0.18199
+      FINAL 1, towardGrip 0.311, justCut false, wideTurn true, beforeGuardL 279.5,809.8,-403.7, guardMoved true, guardMove 8.6,73.1,9.7, carry 5.8,48.0,2.8, carryLaid false, guardAgain false, carryMove 0.0,0.0,0.0, endL 288.1,882.9,-394.0
+
+Inside wristGuard.apply (src/scenes/sal/built/wrist.ts) on the step cut+1, between the standing glass's guard's two runs: the wrists clamped, the least distance of the two hands' points (d0, mm) against the clearance (76 mm), every try (+ = the excess laid on the forearm, - = the other way), and the end
+== ON
+CUT "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+      STAGE after the guard's first run, handL 272.783,859.557,-425.257 q -0.40783,0.76749,0.47837,0.12567
+      WRIST clamp, clampedR false, clampedL true
+      WRIST d0, d0mm 72.257, clearMm 76
+      WRIST try +, alpha 0.125, dMm 72.385
+      WRIST try +, alpha 0.25, dMm 72.957
+      WRIST try +, alpha 0.375, dMm 73.962
+      WRIST try +, alpha 0.5, dMm 74.694
+      WRIST try +, alpha 0.625, dMm 73.52
+      WRIST try +, alpha 0.75, dMm 72.772
+      WRIST try +, alpha 0.875, dMm 72.466
+      WRIST try +, alpha 1, dMm 72.606
+      WRIST try -, alpha 0.125, dMm 72.574
+      WRIST try -, alpha 0.25, dMm 73.332
+      WRIST try -, alpha 0.375, dMm 74.516
+      WRIST try -, alpha 0.5, dMm 75.496
+      WRIST try -, alpha 0.625, dMm 74.535
+      WRIST try -, alpha 0.75, dMm 73.996
+      WRIST try -, alpha 0.875, dMm 73.889
+      WRIST try -, alpha 1, dMm 74.215
+      WRIST end, bestPosMm 74.694, bestPosAlpha 0.5, bestNegMm 75.496, bestNegAlpha 0.5
+      STAGE after wristGuard.apply, handL 269.036,852.606,-435.198 q -0.46991,0.73113,0.46634,0.16480
+CUT "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4
+      STAGE after the guard's first run, handL 278.541,867.858,-412.678 q -0.41644,0.76913,0.47441,0.09982
+      WRIST clamp, clampedR false, clampedL true
+      WRIST d0, d0mm 64.228, clearMm 76
+      WRIST try +, alpha 0.125, dMm 65.109
+      WRIST try +, alpha 0.25, dMm 66.471
+      WRIST try +, alpha 0.375, dMm 65.882
+      WRIST try +, alpha 0.5, dMm 64.826
+      WRIST try +, alpha 0.625, dMm 64.265
+      WRIST try +, alpha 0.75, dMm 64.212
+      WRIST try +, alpha 0.875, dMm 64.669
+      WRIST try +, alpha 1, dMm 65.624
+      WRIST try -, alpha 0.125, dMm 63.85
+      WRIST try -, alpha 0.25, dMm 63.982
+      WRIST try -, alpha 0.375, dMm 64.621
+      WRIST try -, alpha 0.5, dMm 65.754
+      WRIST try -, alpha 0.625, dMm 67.353
+      WRIST try -, alpha 0.75, dMm 66.528
+      WRIST try -, alpha 0.875, dMm 65.753
+      WRIST try -, alpha 1, dMm 65.467
+      WRIST end, bestPosMm 66.471, bestPosAlpha 0.25, bestNegMm 67.353, bestNegAlpha 0.625
+      STAGE after wristGuard.apply, handL 273.890,858.466,-424.964 q -0.48497,0.72786,0.46330,0.14275
+== RZERO
+CUT "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3
+      STAGE after the guard's first run, handL 272.783,859.557,-425.257 q -0.40783,0.76749,0.47837,0.12567
+      WRIST clamp, clampedR false, clampedL true
+      WRIST d0, d0mm 70.485, clearMm 76
+      WRIST try +, alpha 0.125, dMm 71.397
+      WRIST try +, alpha 0.25, dMm 70.261
+      WRIST try +, alpha 0.375, dMm 69.572
+      WRIST try +, alpha 0.5, dMm 69.345
+      WRIST try +, alpha 0.625, dMm 69.584
+      WRIST try +, alpha 0.75, dMm 70.283
+      WRIST try +, alpha 0.875, dMm 71.431
+      WRIST try +, alpha 1, dMm 73.004
+      WRIST try -, alpha 0.125, dMm 69.202
+      WRIST try -, alpha 0.25, dMm 68.377
+      WRIST try -, alpha 0.375, dMm 68.027
+      WRIST try -, alpha 0.5, dMm 68.159
+      WRIST try -, alpha 0.625, dMm 68.769
+      WRIST try -, alpha 0.75, dMm 69.847
+      WRIST try -, alpha 0.875, dMm 70.752
+      WRIST try -, alpha 1, dMm 69.517
+      WRIST end, bestPosMm 73.004, bestPosAlpha 1, bestNegMm 70.752, bestNegAlpha 0.875
+      STAGE after wristGuard.apply, handL 282.212,873.414,-406.196 q -0.40783,0.76749,0.47837,0.12567
+CUT "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4
+      STAGE after the guard's first run, handL 278.541,867.858,-412.678 q -0.41644,0.76913,0.47441,0.09982
+      WRIST clamp, clampedR false, clampedL true
+      WRIST d0, d0mm 60.169, clearMm 76
+      WRIST try +, alpha 0.125, dMm 60.115
+      WRIST try +, alpha 0.25, dMm 60.618
+      WRIST try +, alpha 0.375, dMm 61.662
+      WRIST try +, alpha 0.5, dMm 63.221
+      WRIST try +, alpha 0.625, dMm 65.258
+      WRIST try +, alpha 0.75, dMm 67.729
+      WRIST try +, alpha 0.875, dMm 70.588
+      WRIST try +, alpha 1, dMm 73.789
+      WRIST try -, alpha 0.125, dMm 60.776
+      WRIST try -, alpha 0.25, dMm 61.921
+      WRIST try -, alpha 0.375, dMm 61.196
+      WRIST try -, alpha 0.5, dMm 59.684
+      WRIST try -, alpha 0.625, dMm 58.704
+      WRIST try -, alpha 0.75, dMm 58.283
+      WRIST try -, alpha 0.875, dMm 58.433
+      WRIST try -, alpha 1, dMm 59.149
+      WRIST end, bestPosMm 73.789, bestPosAlpha 1, bestNegMm 61.921, bestNegAlpha 0.25
+      STAGE after wristGuard.apply, handL 288.137,882.891,-393.993 q -0.41644,0.76913,0.47441,0.09982
