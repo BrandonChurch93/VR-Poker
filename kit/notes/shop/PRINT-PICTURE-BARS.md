@@ -354,3 +354,21 @@ The second build, on the same scratch branch, rows first and seen failing:
 - LV6c. READ AND SAID, NO BAR: the lens's draws and triangles and the frame's ms on this machine, before and
   after, by the same tool. If the reading still costs more than the leaving out saves here, that is said and the
   second build is not carried either. The snap's frame stays NOT MET by name unless the row reads it met.
+
+### LV2b. A PLAIN SHAPE THAT HOLDS NO SPHERE IS READ BY THE SPHERE OF ITS OWN CORNERS (written 8:47 PM MT, Dec 9)
+
+SAID PLAINLY: this bar is written here after the row was seen red (TEST e9ff9d34) and after the mend's commit
+(45e562cc); the row came before the mend, the bar's words on this branch did not.
+
+The fault, found by the print the lead asked in B5606 (4): on the snap's frame the second build ab063004 drew Sal's
+head (plain, 11,709 triangles), which lies wholly outside the lens's view by its sphere. Its geometry holds no
+sphere, the build read such a geometry by its box alone, and the eight corners of that box cut a plane.
+
+The bar: a plain or instanced shape whose geometry holds no sphere (or no box) is read by the sphere (and the box)
+of its own corners, made as three.js makes them (the middle of the corners' box, the farthest corner's distance),
+and nothing is left on the geometry: after the draw it holds no sphere and no box, as before. A geometry with
+morphs on its places is not read this way. No new number. A skinned shape stays unread (LV6a).
+
+The row (tests/shop.lensview.test.ts LV2b): a ball that holds no sphere, 10.0 mm behind the lens by its sphere,
+its box's farthest corner 129.3 mm before it (the near plane at 50.0 mm), is left out of the lens's draw; its
+geometry holds no sphere and no box after. Red on ab063004: "the ball ... DRAWN" (/tmp/fg/lv/lv2b.red.log).
