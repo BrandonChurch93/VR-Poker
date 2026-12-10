@@ -1,0 +1,10 @@
+{
+  "name": "VT103r",
+  "what": "B5758: one rough trial on scratch, one change (b5758/BARS_r6.md): the rest place (POSITION) of 10 gums rows moved outward along each row's own stored normal (made unit length), one amount for each side, fixed by gate (U0) (b5758/RESULT_gate_r6.md): patch 1's five rows 1.0 mm, patch 2's five rows 2.0 mm. Named to me alone; not placed, not carried, not offered.",
+  "base": "the-carried-rough /dev/shm/mi/vt95/ctl/vince-head.rough.glb",
+  "baseSha256": "ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e",
+  "rows": [6092, 6096, 6097, 6100, 6101, 6052, 6053, 6056, 6057, 6061],
+  "amountsMm": [1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0],
+  "bars": "BARS_r6.md",
+  "out": "/dev/shm/mi/vt103/VT103r/vince-head.rough.glb"
+}
