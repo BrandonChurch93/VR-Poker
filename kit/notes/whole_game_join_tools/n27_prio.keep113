@@ -1,0 +1,4 @@
+stamp "PR113 begins: Z131 3d532969: tests/scene.vince.actions and tests/scene.vince.body, each alone (B5652 (4): their four rows stand on my read alone) (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t81_z131_vactions unit tests/scene.vince.actions.test.ts
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t81_z131_vbody unit tests/scene.vince.body.test.ts
+stamp "PR113 ends (free $(df -m / | tail -1 | awk '{print $4}') MB; status: $(git status --short | tr '\n' ';' | cut -c1-120))"
