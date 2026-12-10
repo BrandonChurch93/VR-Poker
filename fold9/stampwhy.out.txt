@@ -1,0 +1,23 @@
+seed 2 stamp 25816 (stamp%4 0): +1:fold.0@+0|mv fold.0 since +0 known +0 cut none|{'none': 5}
+seed 1987 stamp 10516 (stamp%4 0): +1:fold.2@+0|mv fold.2 since +0 known +0 cut none|{'none': 5}
+seed 1987 stamp 32292 (stamp%4 0): +1:fold.0@+0|mv fold.0 since +0 known +0 cut none|{'none': 5}
+seed 1987 stamp 69988 (stamp%4 0): +1:fold.2@+0|mv fold.2 since +0 known +0 cut none|{'none': 5}
+seed 1987 stamp 96612 (stamp%4 0): +1:fold.1@+0|mv fold.1 since +0 known +0 cut none|{'none': 5}
+seed 1987 stamp 106508 (stamp%4 0): +1:fold.2@+0|mv fold.2 since +0 known +0 cut none|{'none': 5}
+seed 1987 stamp 121000 (stamp%4 0): +1:fold.2@+0|mv fold.2 since +0 known +0 cut none|{'none': 5}
+seed 2 stamp 17913 (stamp%4 1): +1:idle.0@-793|mv none.none since none known none cut none|{'stands': 5}  +3:fold.2@+3|mv none.none since none known none cut none|{'stands': 5}  +4:fold.2@+3|mv fold.2 since +3 known +3 cut none|{'goes': 5}
+seed 2 stamp 60113 (stamp%4 1): +1:idle.0@-665|mv none.none since none known none cut none|{'stands': 5}  +3:fold.0@+3|mv none.none since none known none cut none|{'stands': 5}  +4:fold.0@+3|mv fold.0 since +3 known +3 cut none|{'goes': 5}
+seed 2 stamp 67985 (stamp%4 1): +1:idle.0@-401|mv none.none since none known none cut none|{'stands': 5}  +3:fold.2@+3|mv none.none since none known none cut none|{'stands': 5}  +4:fold.2@+3|mv fold.2 since +3 known +3 cut none|{'goes': 5}
+seed 1987 stamp 42541 (stamp%4 1): +1:idle.0@-233|mv none.none since none known none cut none|{'stands': 5}  +3:fold.1@+3|mv none.none since none known none cut none|{'stands': 5}  +4:fold.1@+3|mv fold.1 since +3 known +3 cut none|{'goes': 5}
+seed 1987 stamp 55697 (stamp%4 1): +1:idle.0@-645|mv none.none since none known none cut none|{'stands': 5}  +3:fold.1@+3|mv none.none since none known none cut none|{'stands': 5}  +4:fold.1@+3|mv fold.1 since +3 known +3 cut none|{'goes': 5}
+seed 2 stamp 45734 (stamp%4 2): +1:idle.0@-590|mv none.none since none known none cut none|{'stands': 5}  +2:fold.1@+2|mv none.none since none known none cut none|{'stands': 5}  +3:fold.1@+2|mv fold.1 since +2 known +2 cut none|{'goes': 5}
+seed 3 stamp 68014 (stamp%4 2): +1:idle.0@-530|mv none.none since none known none cut none|{'stands': 5}  +2:fold.0@+2|mv none.none since none known none cut none|{'stands': 5}  +3:fold.0@+2|mv fold.0 since +2 known +2 cut none|{'goes': 5}
+seed 1987 stamp 7502 (stamp%4 2): +1:idle.0@-1122|mv none.none since none known none cut none|{'stands': 5}  +2:fold.1@+2|mv none.none since none known none cut none|{'stands': 5}  +3:fold.1@+2|mv fold.1 since +2 known +2 cut none|{'goes': 5}
+seed 1987 stamp 110550 (stamp%4 2): +1:idle.0@-242|mv none.none since none known none cut none|{'stands': 5}  +2:fold.0@+2|mv none.none since none known none cut none|{'stands': 5}  +3:fold.0@+2|mv fold.0 since +2 known +2 cut none|{'goes': 5}
+seed 2 stamp 54323 (stamp%4 3): +1:fold.2@+1|mv none.none since none known none cut none|{'stands': 5}  +2:fold.2@+1|mv fold.2 since +1 known +1 cut none|{'goes': 5}
+seed 3 stamp 21379 (stamp%4 3): +1:fold.0@+1|mv none.none since none known none cut none|{'stands': 5}  +2:fold.0@+1|mv fold.0 since +1 known +1 cut none|{'goes': 5}
+seed 3 stamp 38087 (stamp%4 3): +1:fold.2@+1|mv none.none since none known none cut none|{'stands': 5}  +2:fold.2@+1|mv fold.2 since +1 known +1 cut none|{'goes': 5}
+seed 3 stamp 94211 (stamp%4 3): +1:fold.2@+1|mv none.none since none known none cut none|{'stands': 5}  +2:fold.2@+1|mv fold.2 since +1 known +1 cut none|{'goes': 5}
+seed 1987 stamp 49075 (stamp%4 3): +1:fold.0@+1|mv none.none since none known none cut none|{'stands': 5}  +2:fold.0@+1|mv fold.0 since +1 known +1 cut none|{'goes': 5}
+seed 1987 stamp 79031 (stamp%4 3): +1:fold.0@+1|mv none.none since none known none cut none|{'stands': 5}  +2:fold.0@+1|mv fold.0 since +1 known +1 cut none|{'goes': 5}
+seed 1987 stamp 116735 (stamp%4 3): +1:fold.1@+1|mv none.none since none known none cut none|{'stands': 5}  +2:fold.1@+1|mv fold.1 since +1 known +1 cut none|{'goes': 5}

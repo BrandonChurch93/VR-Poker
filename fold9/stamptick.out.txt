@@ -1,0 +1,21 @@
+STICKS 2 25816 ticks with cards 3 of 4
+STICKS 1987 10516 ticks with cards 3 of 4
+STICKS 1987 32292 ticks with cards 3 of 4
+STICKS 1987 69988 ticks with cards 3 of 4
+STICKS 1987 96612 ticks with cards 3 of 4
+STICKS 1987 106508 ticks with cards 3 of 4
+STICKS 1987 121000 ticks with cards 3 of 4
+seed 1987 stamp 10516: stamp+1: cards 5 {'thing': 5} y 981.6..987.6, cut 0  inside 0; stamp+2: cards 5 {'thing': 5} y 969.3..986.8, cut 0  inside 0; stamp+3: cards 5 {'thing': 5} y 954.7..988.6, cut 0  inside 0
+seed 1987 stamp 32292: stamp+1: cards 5 {'thing': 5} y 981.6..987.6, cut 0  inside 0; stamp+2: cards 5 {'thing': 5} y 969.3..986.8, cut 0  inside 0; stamp+3: cards 5 {'thing': 5} y 954.7..988.6, cut 0  inside 0
+seed 1987 stamp 69988: stamp+1: cards 5 {'thing': 5} y 981.6..987.6, cut 0  inside 0; stamp+2: cards 5 {'thing': 5} y 969.3..986.2, cut 0  inside 0; stamp+3: cards 5 {'thing': 5} y 954.7..987.5, cut 0  inside 0
+seed 1987 stamp 96612: stamp+1: cards 5 {'thing': 5} y 981.6..987.6, cut 0  inside 0; stamp+2: cards 5 {'thing': 5} y 969.3..986.2, cut 0  inside 0; stamp+3: cards 5 {'thing': 5} y 954.7..987.5, cut 0  inside 0
+seed 1987 stamp 106508: stamp+1: cards 5 {'thing': 5} y 981.6..987.6, cut 0  inside 0; stamp+2: cards 5 {'thing': 5} y 969.3..986.2, cut 0  inside 0; stamp+3: cards 5 {'thing': 5} y 954.7..987.5, cut 0  inside 0
+seed 1987 stamp 121000: stamp+1: cards 5 {'thing': 5} y 981.6..987.6, cut 0  inside 0; stamp+2: cards 5 {'thing': 5} y 969.3..986.8, cut 0  inside 0; stamp+3: cards 5 {'thing': 5} y 954.7..988.6, cut 0  inside 0
+seed 2 stamp 25816: stamp+1: cards 5 {'thing': 5} y 981.6..987.6, cut 0  inside 0; stamp+2: cards 5 {'thing': 5} y 969.3..986.2, cut 0  inside 0; stamp+3: cards 5 {'thing': 5} y 954.7..987.5, cut 0  inside 0
+  ROW (the 4 ticks from the stamp) least 7.15 mm (card.41, tick 25819); inside 0; over or under an outline, above in the room 0, below 1170; triangles of his left hand a card's face cuts, the most on a tick 0
+  ROW (the 4 ticks from the stamp) least 6.85 mm (card.39, tick 10519); inside 0; over or under an outline, above in the room 0, below 1157; triangles of his left hand a card's face cuts, the most on a tick 0
+  ROW (the 4 ticks from the stamp) least 1.41 mm (card.16, tick 32295); inside 0; over or under an outline, above in the room 0, below 1157; triangles of his left hand a card's face cuts, the most on a tick 0
+  ROW (the 4 ticks from the stamp) least 2.45 mm (card.6, tick 69991); inside 0; over or under an outline, above in the room 0, below 1170; triangles of his left hand a card's face cuts, the most on a tick 0
+  ROW (the 4 ticks from the stamp) least 6.15 mm (card.39, tick 96615); inside 0; over or under an outline, above in the room 0, below 1250; triangles of his left hand a card's face cuts, the most on a tick 0
+  ROW (the 4 ticks from the stamp) least 3.17 mm (card.20, tick 106511); inside 0; over or under an outline, above in the room 0, below 1170; triangles of his left hand a card's face cuts, the most on a tick 0
+  ROW (the 4 ticks from the stamp) least 1.59 mm (card.12, tick 121003); inside 0; over or under an outline, above in the room 0, below 1157; triangles of his left hand a card's face cuts, the most on a tick 0

@@ -1,0 +1,24 @@
+stamp%4 0: folds 7, cards 35; action since = stamp+[0]; mvKnown-stamp [0]
+   first tick a card steps over 30 mm, less 4 ticks for each card before it in the fold (-1: none in the 12 ticks), counted from the stamp: [(-1, 14), (2, 21)]  counted from his action's start: [(-99, 14), (2, 21)]
+   action's step 0: outside the 12 ticks read
+   action's step 1 (action since +4): a card's way from its place on stamp+1, mm: 57.3 to 117.8 (35 cards)
+   action's step 2 (action since +8): a card's way from its place on stamp+1, mm: 133.9 to 276.8 (35 cards)
+   action's step 3: outside the 12 ticks read
+stamp%4 3: folds 7, cards 35; action since = stamp+[1]; mvKnown-stamp [1]
+   first tick a card steps over 30 mm, less 4 ticks for each card before it in the fold (-1: none in the 12 ticks), counted from the stamp: [(-14, 7), (-10, 7), (-6, 7), (-2, 7), (2, 7)]  counted from his action's start: [(-15, 7), (-11, 7), (-7, 7), (-3, 7), (1, 7)]
+   action's step 0 (action since +0): a card's way from its place on stamp+1, mm: 0.0 to 0.0 (35 cards)
+   action's step 1 (action since +4): a card's way from its place on stamp+1, mm: 169.6 to 173.2 (35 cards)
+   action's step 2 (action since +8): a card's way from its place on stamp+1, mm: 322.4 to 330.8 (35 cards)
+   action's step 3: outside the 12 ticks read
+stamp%4 2: folds 4, cards 20; action since = stamp+[2]; mvKnown-stamp [2]
+   first tick a card steps over 30 mm, less 4 ticks for each card before it in the fold (-1: none in the 12 ticks), counted from the stamp: [(-13, 4), (-9, 4), (-5, 4), (-1, 4), (3, 4)]  counted from his action's start: [(-15, 4), (-11, 4), (-7, 4), (-3, 4), (1, 4)]
+   action's step 0 (action since +0): a card's way from its place on stamp+1, mm: 19.1 to 19.8 (20 cards)
+   action's step 1 (action since +4): a card's way from its place on stamp+1, mm: 186.7 to 190.5 (20 cards)
+   action's step 2 (action since +8): a card's way from its place on stamp+1, mm: 339.5 to 348.1 (20 cards)
+   action's step 3: outside the 12 ticks read
+stamp%4 1: folds 5, cards 25; action since = stamp+[3]; mvKnown-stamp [3]
+   first tick a card steps over 30 mm, less 4 ticks for each card before it in the fold (-1: none in the 12 ticks), counted from the stamp: [(-12, 5), (-8, 5), (-4, 5), (0, 5), (4, 5)]  counted from his action's start: [(-15, 5), (-11, 5), (-7, 5), (-3, 5), (1, 5)]
+   action's step 0 (action since +0): a card's way from its place on stamp+1, mm: 38.3 to 39.7 (25 cards)
+   action's step 1 (action since +4): a card's way from its place on stamp+1, mm: 204.1 to 208.4 (25 cards)
+   action's step 2 (action since +8): a card's way from its place on stamp+1, mm: 357.6 to 365.5 (25 cards)
+   action's step 3: outside the 12 ticks read

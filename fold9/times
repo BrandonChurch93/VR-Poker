@@ -80,3 +80,18 @@ free MB 3029 before allcard
 allcard Vince TIP (h19z, bfa3d3fa) exit 1 223 s (two lanes, ended 06:45:03)
 men.foldcardvince TIP (h19z, bfa3d3fa) exit 1 237 s |       Tests  1 failed | 2 passed (3) (two lanes, ended 06:45:16)
 free MB 3029 before stamptick
+stamptick Vince TIP (h19z, bfa3d3fa) exit 1 118 s (two lanes, ended 06:48:31)
+free MB 3028 before stamptick
+stamptick Vince TIP (h19z, bfa3d3fa) exit 0 118 s (two lanes, ended 06:50:48)
+free MB 3028 before nearback Vince seed 1987
+free MB 3028 before nearback Vince seed 2
+nearback Vince TIP (h19z, bfa3d3fa) seed 2 exit 0 71 s (two lanes, ended 06:53:06)
+nearback Vince TIP (h19z, bfa3d3fa) seed 1987 exit 0 128 s (two lanes, ended 06:54:03)
+free MB 3028 before nearhold Vince seed 2
+free MB 3028 before nearhold Vince seed 1987
+nearhold Vince TIP (h19z, bfa3d3fa) seed 2 exit 0 67 s (two lanes, ended 06:55:40)
+nearhold Vince TIP (h19z, bfa3d3fa) seed 1987 exit 0 123 s (two lanes, ended 06:56:36)
+free MB 3028 before stampwhy seeds 3,2
+free MB 3028 before stampwhy seeds 1987
+stampwhy Vince TIP (h19z, bfa3d3fa) seeds 1987 exit 1 103 s (two lanes, ended 07:00:30)
+stampwhy Vince TIP (h19z, bfa3d3fa) seeds 3,2 exit 0 136 s (two lanes, ended 07:01:03)

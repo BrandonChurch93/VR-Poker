@@ -1,0 +1,14 @@
+Vince's folds stamped on a whole step: 7: 1987/10516, 1987/32292, 1987/69988, 1987/96612, 1987/106508, 1987/121000, 2/25816
+base steps mm onto T1, T1+4, T1+8: 10516: 39.3 39.0 38.6; 32292: 39.2 38.8 38.4; 69988: 39.4 39.0 38.6; 96612: 23.0 23.0 23.0; 106508: 39.1 38.7 38.3; 121000: 39.2 38.8 38.4; 25816: 39.3 39.0 38.6
+B5 (back along the go 5 mm at T1): step onto T1 21.4..36.5 mm, onto T1+4 25.4..42.2 mm (over 55.0: 0); from the seat onto T1 27.1 px, onto T1+4 31.3 px
+B10 (back along the go 10 mm at T1): step onto T1 20.9..34.1 mm, onto T1+4 28.6..45.8 mm (over 55.0: 0); from the seat onto T1 24.4 px, onto T1+4 34.4 px
+B15 (back along the go 15 mm at T1): step onto T1 21.5..32.3 mm, onto T1+4 32.2..49.6 mm (over 55.0: 0); from the seat onto T1 21.9 px, onto T1+4 37.6 px
+B20 (back along the go 20 mm at T1): step onto T1 23.3..31.2 mm, onto T1+4 36.1..53.6 mm (over 55.0: 0); from the seat onto T1 19.7 px, onto T1+4 40.9 px
+B30 (back along the go 30 mm at T1): step onto T1 29.2..31.4 mm, onto T1+4 44.6..62.0 mm (over 55.0: 6); from the seat onto T1 21.8 px, onto T1+4 47.6 px
+B40 (back along the go 40 mm at T1): step onto T1 33.2..36.9 mm, onto T1+4 53.7..70.9 mm (over 55.0: 6); from the seat onto T1 29.1 px, onto T1+4 54.4 px
+L3 (higher 3 mm at T1): step onto T1 25.2..40.7 mm, onto T1+4 20.9..37.8 mm (over 55.0: 0); from the seat onto T1 31.0 px, onto T1+4 27.3 px
+L5 (higher 5 mm at T1): step onto T1 26.8..41.7 mm, onto T1+4 19.6..37.0 mm (over 55.0: 0); from the seat onto T1 31.7 px, onto T1+4 26.7 px
+L8 (higher 8 mm at T1): step onto T1 29.3..43.3 mm, onto T1+4 18.0..36.1 mm (over 55.0: 0); from the seat onto T1 32.9 px, onto T1+4 25.9 px
+L10 (higher 10 mm at T1): step onto T1 31.0..44.5 mm, onto T1+4 17.1..35.6 mm (over 55.0: 0); from the seat onto T1 33.7 px, onto T1+4 25.4 px
+L15 (higher 15 mm at T1): step onto T1 35.4..47.6 mm, onto T1+4 15.7..34.9 mm (over 55.0: 0); from the seat onto T1 35.9 px, onto T1+4 24.6 px
+L20 (higher 20 mm at T1): step onto T1 39.9..51.0 mm, onto T1+4 16.0..34.9 mm (over 55.0: 0); from the seat onto T1 38.3 px, onto T1+4 24.2 px
