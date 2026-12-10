@@ -1,0 +1,86 @@
+rough_s92_one_out.print.txt: the print of rough_s92_one_out.py, S92 with one of the 12 feeding points out alone and with 1756 lighter, rows by line_set_search2.py's model on rough; no make, no draw, nothing placed, named or laid; it rules nothing and has no bar. No line of the tool's output is cut.
+run: started 4:02:36 PM MT, done-file reads: exit 0 4:02:49 PM MT, Dec 10; under ulimit -v 3000000; stderr 0 B; lines of output 82
+IN SHORT: the tool's own closing lines stand whole at the end of its output below (from '===== IN SHORT'); nothing is picked or cut here.
+===== THE TOOL'S OUTPUT, WHOLE
+rough_s92_one_out.py: line_set_search2.py's model run as it stands (44 lines of its print held back); the placed rough file public/assets/men/vince-head.rough.glb, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B
+the poses in order: C P20 P10 P00 B25 B00 bare | rows green with the placed pair: C: R2; P20: R2; P10: R2 U4; P00: R2 U4; B25: R2; B00: R2 U4; bare: R2 U4
+===== S92 itself (DARK 92, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 41)
+   by I: spare -1 2 2 2 3 4 6 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 3.8 1.4 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 2 3 9 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.841 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -5 -11 -5 -1 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 1.5/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 1686 OUT (LOWER, the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare -1 2 2 3 4 4 6 (against S92 itself: +0 +0 +0 +1 +1 +0 +0) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 3.1 1.6 1.4 1.4 14.9 5.0 1.0 | R1 C 0.949, bare 0.958 | green gone red: none
+   by A: spare 0 1 2 3 2 3 9 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 10.9 5.5 4.2 | R1 C 0.823, bare 0.845 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -5 -11 -5 -2 (against S92 itself: +0 +0 +0 +0 +0 +0 -1) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 2.0/8 | R2 2.4 1.6 1.4 1.4 3.2 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 1756 OUT (UPPER, not the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare 0 2 2 2 3 4 6 (against S92 itself: +1 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 3.8 1.4 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 1 3 9 (against S92 itself: +0 +0 +0 +0 -1 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.841 | green gone red: P00 U4
+   by B: spare -12 -7 -6 -3 -12 -5 -2 (against S92 itself: +0 +0 +1 +2 -1 +0 -1) | U4 4.0/7 3.5/7 4.5/7 4.5/7 5.0/7 4.0/7 2.0/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 1764 OUT (UPPER, the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare 0 2 2 2 3 4 6 (against S92 itself: +1 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 3.8 1.4 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 2 3 9 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.841 | green gone red: P00 U4
+   by B: spare -11 -7 -7 -5 -10 -4 -1 (against S92 itself: +1 +0 +0 +0 +1 +1 +0) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 1.5/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 1770 OUT (UPPER, the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare -1 2 2 3 3 4 5 (against S92 itself: +0 +0 +0 +1 +0 +0 -1) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 3.8 1.4 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 2 3 9 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.841 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -5 -11 -5 -1 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 1.5/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 1777 OUT (LOWER, the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare -1 2 2 3 3 4 6 (against S92 itself: +0 +0 +0 +1 +0 +0 +0) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 5.0 1.4 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 2 3 9 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.842 | green gone red: none
+   by B: spare -12 -7 -7 -5 -11 -5 -1 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 1.5/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 1852 OUT (UPPER, the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare -1 2 2 2 3 4 6 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 3.8 1.4 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 2 3 9 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.841 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -5 -11 -5 -1 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 1.5/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 1866 OUT (LOWER, the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare -1 2 2 2 3 4 6 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 3.8 1.4 1.0 | R1 C 0.949, bare 0.959 | green gone red: none
+   by A: spare 0 1 2 3 2 3 8 (against S92 itself: +0 +0 +0 +0 +0 +0 -1) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.850 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -5 -11 -5 -1 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 1.5/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.950 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 1867 OUT (LOWER, the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare -1 2 2 2 3 4 6 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 3.8 1.4 1.0 | R1 C 0.949, bare 0.959 | green gone red: none
+   by A: spare 0 1 2 3 2 3 9 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.850 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -5 -11 -5 -2 (against S92 itself: +0 +0 +0 +0 +0 +0 -1) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 2.0/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.949 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 1874 OUT (UPPER, the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare -1 2 2 2 3 4 6 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 3.8 1.4 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 2 3 8 (against S92 itself: +0 +0 +0 +0 +0 +0 -1) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.841 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -5 -11 -5 -1 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 1.5/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 7331 OUT (LOWER, the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare -1 2 2 2 3 4 6 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 10.5 4.0 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 2 3 9 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 8.5 5.4 4.2 | R1 C 0.823, bare 0.842 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -5 -11 -5 -2 (against S92 itself: +0 +0 +0 +0 +0 +0 -1) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 2.0/8 | R2 2.4 1.6 1.4 1.4 2.6 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 7347 OUT (LOWER, the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare -1 2 2 3 3 4 6 (against S92 itself: +0 +0 +0 +1 +0 +0 +0) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 5.0 1.4 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 2 3 9 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.841 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -5 -11 -5 0 (against S92 itself: +0 +0 +0 +0 +0 +0 +1) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 1.0/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4
+===== S92 with 7362 OUT (LOWER, the line's own) (DARK 91, LIGHT 0.25 0, LIGHT 0.5 0, OUT of the 133: 42)
+   by I: spare -1 2 2 2 3 4 6 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 3.8 1.4 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 2 3 9 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.842 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -5 -11 -5 -2 (against S92 itself: +0 +0 +0 +0 +0 +0 -1) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 2.0/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.949 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 1756 LIGHT 0.25 (DARK 91, LIGHT 0.25 1, LIGHT 0.5 0, OUT of the 133: 41)
+   by I: spare -1 2 2 2 3 4 6 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.5/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 3.8 1.4 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 2 3 9 (against S92 itself: +0 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.841 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -4 -11 -5 -1 (against S92 itself: +0 +0 +0 +1 +0 +0 +0) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 1.5/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== S92 with 1756 LIGHT 0.5 (DARK 91, LIGHT 0.25 0, LIGHT 0.5 1, OUT of the 133: 41)
+   by I: spare 0 2 2 2 3 4 6 (against S92 itself: +1 +0 +0 +0 +0 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/9 1.0/10 1.0/9 1.0/9 | R2 2.4 1.6 1.4 1.4 3.8 1.4 1.0 | R1 C 0.949, bare 0.957 | green gone red: none
+   by A: spare 0 1 2 3 1 3 9 (against S92 itself: +0 +0 +0 +0 -1 +0 +0) | U4 1.0/10 1.0/10 1.0/9 1.0/10 1.0/10 1.0/9 1.0/9 | R2 6.1 5.9 5.1 5.1 5.1 5.4 4.2 | R1 C 0.823, bare 0.841 | green gone red: P00 U4
+   by B: spare -12 -7 -7 -4 -12 -5 -1 (against S92 itself: +0 +0 +0 +1 -1 +0 +0) | U4 4.0/7 3.5/7 5.0/7 5.0/7 5.0/7 4.0/7 1.5/8 | R2 2.4 1.6 1.4 1.4 1.6 1.4 1.0 | R1 C 0.927, bare 0.947 | green gone red: P10 U4; P00 U4; B00 U4; bare U4
+===== IN SHORT, by picture I alone (the picture by which S92 keeps its rows): the set | spare at P10 and P00 | green gone red
+   S92 itself | P10 2 (+0), P00 2 (+0) | none
+   S92 with 1686 OUT (LOWER, the line's own) | P10 2 (+0), P00 3 (+1) | none
+   S92 with 1756 OUT (UPPER, not the line's own) | P10 2 (+0), P00 2 (+0) | none
+   S92 with 1764 OUT (UPPER, the line's own) | P10 2 (+0), P00 2 (+0) | none
+   S92 with 1770 OUT (UPPER, the line's own) | P10 2 (+0), P00 3 (+1) | none
+   S92 with 1777 OUT (LOWER, the line's own) | P10 2 (+0), P00 3 (+1) | none
+   S92 with 1852 OUT (UPPER, the line's own) | P10 2 (+0), P00 2 (+0) | none
+   S92 with 1866 OUT (LOWER, the line's own) | P10 2 (+0), P00 2 (+0) | none
+   S92 with 1867 OUT (LOWER, the line's own) | P10 2 (+0), P00 2 (+0) | none
+   S92 with 1874 OUT (UPPER, the line's own) | P10 2 (+0), P00 2 (+0) | none
+   S92 with 7331 OUT (LOWER, the line's own) | P10 2 (+0), P00 2 (+0) | none
+   S92 with 7347 OUT (LOWER, the line's own) | P10 2 (+0), P00 3 (+1) | none
+   S92 with 7362 OUT (LOWER, the line's own) | P10 2 (+0), P00 2 (+0) | none
+   S92 with 1756 LIGHT 0.25 | P10 2 (+0), P00 2 (+0) | none
+   S92 with 1756 LIGHT 0.5 | P10 2 (+0), P00 2 (+0) | none
+   sets that by picture I keep every green row and have a larger least spare at P10 and P00 than S92's 2: 0
+   by picture A, sets with no green row gone red: 1 of 15: S92 with 1777 OUT (LOWER, the line's own)
+   by picture B, sets with no green row gone red: 0 of 15: none
+ended after 12 s; peak memory 504 MB
