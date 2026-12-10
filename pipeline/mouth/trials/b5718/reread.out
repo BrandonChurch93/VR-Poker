@@ -1,0 +1,24 @@
+read102.py close: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+-- THE BASE: film VT101f 80d6a64d, the lay of that file, its still v101B_f13
+   (T1) (P3): all-lining px 19489 (middle luminance 30.5), not judged 0; pale px 26 in 12 groups; the greatest group 7 px at x 634..640, y 414..414; the greatest px over its surround 3.33 times: the greatest group 7 px (under 30 asked): MET
+   (T2) the nick's box x 650..651, y 502..506: cells of the lining 0 of 160 (0.0 px in area); (P7): px tongue by half or more 9535; px in runs of 1 to 3 lining px between two tongue px 0 in 0 groups: MET
+   (T2s) the 8 px of today's (P7) run on this still: luminance 44.2..53.1 (mean 47.7) against the all-tongue px within 3 px of the box (55 px) 44.7..59.9: px outside 2
+-- THE TRIAL: film VT102f 20dd89b6, the lay of that file, its still v102B_f13
+   (T1) (P3): all-lining px 19489 (middle luminance 30.5), not judged 0; pale px 26 in 12 groups; the greatest group 7 px at x 634..640, y 414..414; the greatest px over its surround 3.33 times: the greatest group 7 px (under 30 asked): MET
+   (T2) the nick's box x 650..651, y 502..506: cells of the lining 0 of 160 (0.0 px in area); (P7): px tongue by half or more 9488; px in runs of 1 to 3 lining px between two tongue px 0 in 0 groups: MET
+   (T2s) the 8 px of today's (P7) run on this still: luminance 44.2..53.1 (mean 47.7) against the all-tongue px within 3 px of the box (55 px) 44.7..59.9: px outside 2
+   the two: (T1) the greatest pale group: the base 7 px, the trial 7 px (7 or fewer asked); (T2) the base MET, the trial MET; (P7) px the base 0, the trial 0 (0 asked); (T2s) px outside: the base 2, the trial 2 (no more than 2 asked; it stays NOT MET by name at 2); cells whose nearest kind differs between the two lays 902; px of the box that differ between the two stills 304
+read102.py close: (Q5) the widest speech close: (T1) 7 px, (T2) MET, (P7) 0 px, (T2s) 2 px outside, none worse than the base's 7, MET, 0, 2: MET
+---- exit 0 of: close
+read102.py laugh: THE TRIAL: film VT102f 20dd89b6; the base VT101f 80d6a64d
+-- THE BASE: film VT101f 80d6a64d, the lay of that file, its still v101B_f13
+   (P3): pale px 338; the greatest group 261 px, mean [171, 126, 94]: the stick (within 30 of [171, 126, 94]); its run 510 px and the px beside are left out
+   (L1) pale px left 77 in 34 groups; the greatest 17 px at x 697..713, y 417..433 (under 30 asked): MET
+   (L2) dark px 0 (0 asked): MET
+-- THE TRIAL: film VT102f 20dd89b6, the lay of that file, its draw v102B_f13
+   (P3): pale px 338; the greatest group 261 px, mean [171, 126, 94]: the stick (within 30 of [171, 126, 94]); its run 510 px and the px beside are left out
+   (L1) pale px left 77 in 34 groups; the greatest 17 px at x 697..713, y 417..433 (under 30 asked): MET
+   (L2) dark px 0 (0 asked): MET
+   the two: pale px left (the stick's left out): the base 77, the trial 77; on the trial alone 0; cells whose nearest part differs between the two lays 0; px that differ between the two stills 0
+read102.py laugh: (Q5) the laugh's peak close: (L1) the greatest pale group under 30 px: the base MET, the trial MET; (L2) dark px 0: the base MET, the trial MET: MET
+---- exit 0 of: laugh
