@@ -1,0 +1,69 @@
+between_rest_shape.print.txt -- the print of between_rest_shape.py (scratch a4238ffb, pushed before its run; a first start at 11:05:10 AM gave exit 127 in 0 s because /usr/bin/time is not on this machine and nothing ran; run again without it under ulimit -v 3000000: exit 0 in 38 s, ended 11:05:56 AM MT, Dec 10, 2026). Shape only, by the files; no draw, no make, no word. THE STAND-IN'S CHECK DOES NOT HOLD: UNDER on BARE reads 3.6 to 8.6 mm where the still's dark run reads 0.0 to 2.2 mm, so UNDER is not the dark run and is not to be read as it.
+== film | BARE's weights of the five: {"mouthPressLeft": 0, "mouthPressRight": 0, "mouthFrownLeft": 0, "mouthFrownRight": 0, "vince_toothpickBite": 0} | JOIN's shapes: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5}
+   close region x 557..641 y 459..495 | the head's 28273 points, JOIN less BARE: moved over 0.01 mm 9076, the greatest 7.06 mm, mean of the moved 1.16 mm | the 567 points BARE draws in the region: greatest 2.69 mm, mean 0.75 mm, middle 0.84 mm | their mean move in the room's axes (x, y up, z) mm: [-0.23, 0.05, -0.28]
+   BARE: triangles whose box touches the region 1217 of 52072 | mm a close px 0.3435
+   JOIN: triangles whose box touches the region 1245 of 52072 | mm a close px 0.3432
+   THE STAND-IN'S CHECK on BARE: seat x | close columns | the still's dark run, mean mm | UNDER, mean mm (columns with a turn)
+   x 636 | 6 | 0.57 | 5.86 (6)
+   x 637 | 6 | 0.92 | 6.08 (6)
+   x 638 | 6 | 1.49 | 6.22 (6)
+   x 639 | 6 | 1.49 | 6.09 (6)
+   x 640 | 6 | 1.15 | 6.00 (6)
+   x 641 | 7 | 0.64 | 3.74 (7)
+   x 642 | 6 | 0.46 | 4.51 (6)
+   x 643 | 6 | 0.52 | 4.64 (6)
+   x 644 | 6 | 0.57 | 3.64 (6)
+   x 645 | 6 | 1.15 | 5.49 (6)
+   x 646 | 6 | 2.18 | 5.50 (6)
+   x 647 | 6 | 1.49 | 6.46 (6)
+   x 648 | 6 | 1.03 | 6.27 (6)
+   x 649 | 6 | 0.63 | 6.03 (6)
+   BARE | JOIN by seat column: seat x | close columns | with a turn B, J | UNDER mm B, J | UNDER ALL mm B, J | INSIDE mm B, J (kinds B, J) | the turn's close row B, J | the turn's height JOIN less BARE mm | depth step mm B, J
+   x 636 | 6 | 6, 6 | 5.86, 4.81 | 6.59, 7.54 | 4.16, 2.06 (B, B) | 476.12, 473.08 | +1.04 | -2.35, -0.70
+   x 637 | 6 | 6, 6 | 6.08, 4.98 | 6.44, 7.41 | 5.13, 2.75 (B, B) | 476.77, 473.58 | +1.09 | -3.01, -0.78
+   x 638 | 6 | 6, 6 | 6.22, 5.06 | 6.28, 7.19 | 5.45, 2.74 (B, B) | 477.17, 473.81 | +1.14 | -3.56, -0.74
+   x 639 | 6 | 6, 6 | 6.09, 4.12 | 6.27, 6.83 | 5.22, 2.41 (B, B) | 476.79, 471.65 | +1.79 | -2.71, -0.18
+   x 640 | 6 | 6, 6 | 6.00, 3.37 | 7.21, 5.73 | 4.65, 1.87 (B, B) | 476.54, 471.52 | +1.74 | -0.31, 0.08
+   x 641 | 7 | 7, 7 | 3.74, 3.99 | 7.05, 5.43 | 4.30, 1.74 (B, B) | 474.29, 473.28 | +0.34 | -2.51, 0.11
+   x 642 | 6 | 6, 6 | 4.51, 4.52 | 4.81, 5.73 | 4.89, 2.73 (B, B) | 472.19, 472.98 | -0.28 | -5.16, 0.09
+   x 643 | 6 | 6, 6 | 4.64, 4.75 | 4.92, 5.96 | 5.02, 2.70 (B, B) | 472.56, 473.27 | -0.25 | -3.32, 0.06
+   x 644 | 6 | 6, 6 | 3.64, 4.40 | 5.89, 5.93 | 4.37, 1.62 (B, B) | 475.00, 474.06 | +0.31 | -1.54, 0.01
+   x 645 | 6 | 6, 6 | 5.49, 4.00 | 6.44, 5.83 | 4.52, 1.49 (B, B) | 477.81, 473.94 | +1.31 | -0.30, -0.07
+   x 646 | 6 | 6, 6 | 5.50, 2.75 | 6.59, 6.87 | 5.12, 1.97 (B, B) | 478.27, 467.65 | +3.74 | -2.70, -0.22
+   x 647 | 6 | 6, 6 | 6.46, 5.03 | 6.49, 7.48 | 5.35, 2.14 (B, B) | 477.88, 473.71 | +1.42 | -3.41, -0.33
+   x 648 | 6 | 6, 6 | 6.27, 4.86 | 6.60, 7.72 | 5.11, 2.12 (B, B) | 477.31, 473.21 | +1.41 | -2.74, 0.02
+   x 649 | 6 | 6, 6 | 6.03, 4.75 | 6.75, 8.04 | 4.17, 1.41 (B, B) | 476.60, 472.90 | +1.28 | -2.23, -0.02
+== rough | BARE's weights of the five: {"mouthPressLeft": 0, "mouthPressRight": 0, "mouthFrownLeft": 0, "mouthFrownRight": 0, "vince_toothpickBite": 0} | JOIN's shapes: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5}
+   close region x 557..641 y 453..489 | the head's 7439 points, JOIN less BARE: moved over 0.01 mm 2201, the greatest 6.58 mm, mean of the moved 1.16 mm | the 156 points BARE draws in the region: greatest 2.50 mm, mean 0.62 mm, middle 0.00 mm | their mean move in the room's axes (x, y up, z) mm: [-0.19, 0.09, -0.24]
+   BARE: triangles whose box touches the region 466 of 13462 | mm a close px 0.3432
+   JOIN: triangles whose box touches the region 467 of 13462 | mm a close px 0.3432
+   THE STAND-IN'S CHECK on BARE: seat x | close columns | the still's dark run, mean mm | UNDER, mean mm (columns with a turn)
+   x 636 | 6 | 0.74 | 7.62 (6)
+   x 637 | 6 | 0.86 | 7.90 (6)
+   x 638 | 6 | 0.40 | 8.17 (6)
+   x 639 | 6 | 0.06 | 8.24 (6)
+   x 640 | 6 | 0.29 | 8.17 (6)
+   x 641 | 7 | 0.78 | 7.61 (7)
+   x 642 | 6 | 1.09 | 5.12 (6)
+   x 643 | 6 | 0.97 | 6.77 (6)
+   x 644 | 6 | 0.51 | 7.87 (6)
+   x 645 | 6 | 0.17 | 8.53 (6)
+   x 646 | 6 | 0.06 | 8.64 (6)
+   x 647 | 6 | 0.51 | 8.37 (6)
+   x 648 | 6 | 0.00 | 8.07 (6)
+   x 649 | 6 | 0.00 | 7.77 (6)
+   BARE | JOIN by seat column: seat x | close columns | with a turn B, J | UNDER mm B, J | UNDER ALL mm B, J | INSIDE mm B, J (kinds B, J) | the turn's close row B, J | the turn's height JOIN less BARE mm | depth step mm B, J
+   x 636 | 6 | 6, 6 | 7.62, 6.67 | 10.03, 10.19 | 4.96, 2.57 (B, B) | 475.25, 472.50 | +0.94 | -1.68, -0.05
+   x 637 | 6 | 6, 6 | 7.90, 6.80 | 10.45, 9.15 | 4.91, 2.40 (B, B) | 476.08, 472.88 | +1.09 | -2.72, -0.06
+   x 638 | 6 | 6, 6 | 8.17, 6.99 | 9.72, 8.89 | 4.94, 2.30 (B, B) | 476.88, 473.42 | +1.19 | -3.39, -0.96
+   x 639 | 6 | 6, 6 | 8.24, 7.12 | 10.62, 11.48 | 5.63, 2.85 (B, B) | 477.06, 473.81 | +1.13 | -2.97, -0.90
+   x 640 | 6 | 6, 6 | 8.17, 6.97 | 11.10, 11.51 | 6.20, 3.36 (B, B) | 476.85, 473.38 | +1.18 | -3.67, -0.01
+   x 641 | 7 | 7, 7 | 7.61, 6.51 | 10.30, 10.84 | 6.93, 4.06 (B, B) | 475.22, 472.03 | +1.09 | -3.79, 0.02
+   x 642 | 6 | 6, 6 | 5.12, 6.16 | 8.40, 10.28 | 7.49, 4.50 (B, B) | 470.12, 471.00 | -0.33 | -3.25, 0.03
+   x 643 | 6 | 6, 6 | 6.77, 6.48 | 9.35, 7.33 | 6.31, 3.38 (B, B) | 473.88, 471.94 | +0.65 | -3.78, 0.03
+   x 644 | 6 | 6, 6 | 7.87, 7.08 | 10.27, 7.14 | 5.04, 2.20 (B, B) | 476.00, 473.69 | +0.79 | -3.64, 0.04
+   x 645 | 6 | 6, 6 | 8.53, 7.48 | 9.40, 7.48 | 4.18, 1.34 (B, B) | 477.92, 474.85 | +1.06 | -3.58, -0.23
+   x 646 | 6 | 6, 6 | 8.64, 7.35 | 8.64, 7.35 | 4.31, 1.42 (B, B) | 478.23, 474.48 | +1.30 | -3.46, 0.00
+   x 647 | 6 | 6, 6 | 8.37, 7.21 | 8.37, 7.21 | 4.51, 1.56 (B, B) | 477.44, 474.06 | +1.16 | -2.84, 0.01
+   x 648 | 6 | 6, 6 | 8.07, 7.06 | 8.73, 7.91 | 4.70, 1.72 (B, B) | 476.56, 473.62 | +1.02 | -2.15, 0.02
+   x 649 | 6 | 6, 6 | 7.77, 6.85 | 7.97, 7.34 | 4.85, 1.80 (B, B) | 475.69, 473.02 | +0.93 | -1.92, -0.01
