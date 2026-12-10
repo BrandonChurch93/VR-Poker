@@ -24,7 +24,7 @@ import {
 } from "./menu";
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
-import { CAMERA_PAPER_FRONT, buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
+import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
 import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { buildPrintPictures } from "./printpicture3d";
@@ -2368,11 +2368,6 @@ export const buildShopScene = (
     model.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(model);
     if (box.isEmpty()) return null;
-    // The camera (the lead's B5491 (3), B5515 (3)): the model in the room no longer carries the paper that stood
-    // out of its slot, and the table's kind box (134 mm along z) still counts it. Until that box is shortened to
-    // the body, the model's box is taken as it was with the paper, so the model's scale, the slot's middle and
-    // the lens stand where they stood (tests/shop.slotpaper.test.ts, S3).
-    if (t.kind === "camera") box.expandByPoint(new THREE.Vector3(CAMERA_PAPER_FRONT[0], CAMERA_PAPER_FRONT[1], CAMERA_PAPER_FRONT[2]));
     const want = row.size;
     // The lighter (B535, 1): the table's kind stands now (0.0684 x 0.0694 x 0.013 m, src/scenes/table/kinds.ts)
     // and the model comes laid on its back with its lid toward -z. While the kind's box is taller than it is
