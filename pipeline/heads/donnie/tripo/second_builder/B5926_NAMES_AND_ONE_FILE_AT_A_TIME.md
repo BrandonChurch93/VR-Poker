@@ -530,3 +530,22 @@ picture's left.
     alone my page reads 1, 1. So one px on the first eye in the blink comes only with that change AND other files of the
     line between place 448 and place 307 together. Which files: UNKNOWN. It is one px, on the swiftshader drawer alone
     (on gl the blink reads 0, 0 on the tip and on my page, B5910 (2)). I read it no further without a word.
+
+## Added 2:20 PM MT, Dec 10, after job 1145 (MEASURED): the moved tip 3d532969 on swiftshader, film: cards look, held look, blink
+
+50. Job 1145 (swiftshader, film, the standing pair, one draw each, my scratch page with src and config as at the named
+    commit, drawn the same way one after the other; both pages loaded; the tree was put back to 0 files differing; the job
+    took 1,853 s):
+
+    | page | cards: far eye ball px; columns, lower, upper, crossed | lamp px | held look, lamp left out, the two eyes | lamp px left out | blink, ball px showing |
+    |---|---|---|---|---|---|
+    | src and config as at 3d532969 | 119; 9, 1.5, 3.5, 4 | 57 | 444, 1.0, 1.0, 0 and 470, 1.0, 1.0, 0 | 40 | 0, 0 |
+    | src and config as at bfa3d3fa | 119; 9, 1.5, 3.5, 4 | 57 | 444, 1.0, 1.0, 0 and 470, 1.0, 1.0, 0 | 40 | 0, 0 |
+
+    Reports: `b5926/new_tip_3d532969/film_ss/` and its `held_blink/`.
+    So with points 45 to 47 the read of the moved tip is whole for Donnie's eyes: on gl and on swiftshader, rough and film,
+    the cells on 3d532969 are those of bfa3d3fa, cell for cell, and my two unit files read row for row the same. The four
+    reds of the table (cards look; film lower edge; rough ss blink; rough ss held look at column 711) stand NOT MET by name
+    on 3d532969, in the page's files, not in the head's. Not mended; no bar moved.
+    NOT read on 3d532969: the laugh's and the speech's rows; the film's held look and blink on gl. STATED from point 44: no
+    file of Donnie's they read differs between the two commits.

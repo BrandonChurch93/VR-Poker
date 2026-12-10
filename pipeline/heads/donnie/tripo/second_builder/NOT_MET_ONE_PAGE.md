@@ -94,7 +94,9 @@ None of the four lies in the head's files. Not mended by me; no bar moved; they 
 
 Added 1:33 PM, Dec 10 (job 1141, MEASURED): the joined line's tip now reads 3d532969 (three first-parent commits past bfa3d3fa;
 8 files differ, all Vince's head and what names it). The cards look on gl reads there as on bfa3d3fa, cell for cell
-(rough 127; 10, 1.0, 3.0, 5; film 119; 9, 1.5, 3.5, 4). The other rows are not read on 3d532969.
+(rough 127; 10, 1.0, 3.0, 5; film 119; 9, 1.5, 3.5, 4). Jobs 1142, 1143, 1145 (MEASURED): on swiftshader the rough's and
+the film's cards look, held look and blink, and my two unit files (378 rows, 204 failed), read there as on bfa3d3fa, cell
+for cell and row for row. Not read on 3d532969: the laugh's and the speech's rows.
 
 ## What stands by the lead's word
 

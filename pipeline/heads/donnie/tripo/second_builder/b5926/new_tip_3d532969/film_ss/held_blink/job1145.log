@@ -1,0 +1,20 @@
+start 1:55:29 PM free 2790 MB; drawer ss; tier film; page 3ee7ed37, 0 files differing; trials: new_tip_film_ss=src,config!src@3d532969e4cbbdee711ac2e2ff9962a75e84be64,config@3d532969e4cbbdee711ac2e2ff9962a75e84be64
+new_tip_film_ss: in the page as at 3d532969e4cbbdee711ac2e2ff9962a75e84be64: src config; kept as mine: src@3d532969e4cbbdee711ac2e2ff9962a75e84be64 config@3d532969e4cbbdee711ac2e2ff9962a75e84be64; 149 files differing; of the kept, differing from my page: 149 1:55:30 PM
+new_tip_film_ss n.held.film.26.ss exit 0 1:56:45 PM
+new_tip_film_ss wb.held.film.26.ss exit 0 1:58:00 PM
+new_tip_film_ss blink.film.ss exit 0 2:04:13 PM
+new_tip_film_ss held.film.26.ss lid_edge exit 0 2:04:17 PM
+new_tip_film_ss held.film.26.ss lid_edge_lamp_left_out exit 0 2:04:21 PM
+new_tip_film_ss pagerows (blink) exit 0 2:04:26 PM
+new_tip_film_ss: put back; 0 files differing 2:04:27 PM
+trees: j2 0 main-tracked 0 files differing; free 2790 MB; done 2:04:27 PM
+start 2:10:53 PM free 2790 MB; drawer ss; tier film; page 3ee7ed37, 0 files differing; trials: old_tip_film_ss=src,config!src@bfa3d3fa,config@bfa3d3fa
+old_tip_film_ss: in the page as at 3d532969e4cbbdee711ac2e2ff9962a75e84be64: src config; kept as mine: src@bfa3d3fa config@bfa3d3fa; 149 files differing; of the kept, differing from my page: 149 2:10:54 PM
+old_tip_film_ss n.held.film.26.ss exit 0 2:12:13 PM
+old_tip_film_ss wb.held.film.26.ss exit 0 2:13:33 PM
+old_tip_film_ss blink.film.ss exit 0 2:19:49 PM
+old_tip_film_ss held.film.26.ss lid_edge exit 0 2:19:53 PM
+old_tip_film_ss held.film.26.ss lid_edge_lamp_left_out exit 0 2:19:57 PM
+old_tip_film_ss pagerows (blink) exit 0 2:20:02 PM
+old_tip_film_ss: put back; 0 files differing 2:20:02 PM
+trees: j2 0 main-tracked 0 files differing; free 2790 MB; done 2:20:02 PM

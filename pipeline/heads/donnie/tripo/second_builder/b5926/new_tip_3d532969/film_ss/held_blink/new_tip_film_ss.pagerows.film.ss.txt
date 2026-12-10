@@ -1,0 +1,2 @@
+second_builder/readers_for_a_trial_page: a copy of the reader that reads a blink still of a trial page; not a row record; the blink stills files that differ from their commit: [149, 149]
+{"tier": "film", "head": "ecafd11e", "held": null, "cards": [[1.0, 0.0, 4], [2.0, 8.0, 9], {"specks": 0}], "blink": [0, 0]}
