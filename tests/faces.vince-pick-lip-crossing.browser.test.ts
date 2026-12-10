@@ -1,11 +1,17 @@
-// B4059 (a) (Dec 8, 2026) & B5569 (4) (Dec 9, 2026):
+// B4059 (a) (Dec 8, 2026), B5569 (4) & B5619 (4) (Dec 9, 2026):
 // At C6.21 frame 40 on both tiers (film, rough), with the head/lower lip painted a flat colour
 // and the toothpick painted a flat colour:
 //   1. The stick's px hidden by the lower lip at the crossing === 0.
 //   2. The stick's lit px on the upper teeth === 0.
-// Mask restated per B5569 (4) (bars unchanged at 0):
+// Mask restated per B5569 (4) & B5619 (4) (bars unchanged at 0):
 //   - Upper-tooth mask = flat _PART === 1 (teeth_upper) draw at full interior value (partial-coverage
 //     rim px with 128 <= lum < fullVal are set aside, counted, and printed with no bar).
+//   - Lower-lip crossing mask (B5619 (4)): an occluded interior stick px at y >= teethYMax counts as
+//     hidden by the lower lip ONLY if it is neither a full upper-tooth px nor an upper-tooth rim px
+//     (per Vince's head builder's B5612 sum, the 2 px at (399..400, 342) on the toothpick make film
+//     read part lum 216 and 210 vs 223 full value; those tooth-rim px are set aside & printed with no bar).
+//   - Made-case bars (B5619 (4)): (a) stick moved +12 mm onto upper teeth stays red; (b) 1 lip px
+//     laid over the stick below teethYMax is red too; placed pair stays 0 on every count (2/2, 4/4).
 //   - Count rule unchanged: Math.max(|dr|, |dg|, |db|) > 12 on inner upper-tooth px, bar === 0.
 //   - Old heuristic-mask counts kept in record (on trial make W2: 54 film px = 19 tooth-edge + 35 corner skin, 4 rough px).
 import { beforeAll, describe, expect, it } from "vitest";
