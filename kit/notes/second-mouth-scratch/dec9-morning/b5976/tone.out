@@ -1,0 +1,17 @@
+tone.out, the second mouth's builder, Dec 10, read at 3:16 PM MT. Line 7, film row 7 of the page, by files and kept logs. No draw, no build. Disk 3156 MB before it.
+MEASURED: python3 -B t2_tone.py <base's tool dir> <base film 1b847a62> 0.953 0.945 0.935 0.925 0.915 0.905 (tool pushed before its run, 688d9076)
+KEPT LOGS: the base's film page log (page_read.film.log, bcbbbe7c): the upper teeth 170 over 2,379 px, the lip's top band 160.7: 1.058 against the copy's 0.986, bar within 0.05. The base's tone print (tone.bcb.out): chin 232.5, upper teeth 232.2: 0.999, floor 0.96.
+
+teeth_upper: points 804, front points read 169; COLOR_0 kind float64, least 0.0409, most 0.9999
+k 1.000: (1) paint 0.8084, picture lum 232.2, over the chin's 232.5: 0.999 (floor 0.96: over); (2) reckoned row 7: the row as lit 170.0 over the band's 160.7: 1.058, from the copy's 0.986 by 0.072 (bar 0.05: OUTSIDE)
+k 0.953: (1) paint 0.7704, picture lum 227.3, over the chin's 232.5: 0.977 (floor 0.96: over); (2) reckoned row 7: the row as lit 166.3 over the band's 160.7: 1.035, from the copy's 0.986 by 0.049 (bar 0.05: within)
+k 0.945: (1) paint 0.7639, picture lum 226.4, over the chin's 232.5: 0.974 (floor 0.96: over); (2) reckoned row 7: the row as lit 165.7 over the band's 160.7: 1.031, from the copy's 0.986 by 0.045 (bar 0.05: within)
+k 0.935: (1) paint 0.7558, picture lum 225.4, over the chin's 232.5: 0.969 (floor 0.96: over); (2) reckoned row 7: the row as lit 164.9 over the band's 160.7: 1.026, from the copy's 0.986 by 0.040 (bar 0.05: within)
+k 0.925: (1) paint 0.7477, picture lum 224.3, over the chin's 232.5: 0.965 (floor 0.96: over); (2) reckoned row 7: the row as lit 164.1 over the band's 160.7: 1.021, from the copy's 0.986 by 0.035 (bar 0.05: within)
+k 0.915: (1) paint 0.7397, picture lum 223.2, over the chin's 232.5: 0.960 (floor 0.96: over); (2) reckoned row 7: the row as lit 163.3 over the band's 160.7: 1.016, from the copy's 0.986 by 0.030 (bar 0.05: within)
+k 0.905: (1) paint 0.7316, picture lum 222.1, over the chin's 232.5: 0.955 (floor 0.96: UNDER); (2) reckoned row 7: the row as lit 162.5 over the band's 160.7: 1.011, from the copy's 0.986 by 0.025 (bar 0.05: within)
+
+By (1) the tone row's floor holds down to k 0.915 and not at 0.905. By (2), the reckoning, the page's row 7 would hold from k 0.953 down.
+UNKNOWN, and it bears on (2): the page lays a grade of its own between the paint and the still (MEASURED: rg toneMapping in the run tree's src names src/core/headsetgrade.ts, a tone curve "none" or "aces"). The tool does not read it. Whether the row as lit follows the paint in step is known only by a draw.
+UNKNOWN: whether the band's box moves with the teeth's tone (mail 203 read that it moves with the box the page finds).
+The knob stands in fit_mouth.py already (teethLightAfterLift, B3215 (4)(b)); Donnie's fit does not name it. One entry in pipeline/mouth/fit/donnie.json, mine, would name it: no tool line changes.

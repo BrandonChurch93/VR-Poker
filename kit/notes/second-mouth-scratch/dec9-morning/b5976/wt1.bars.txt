@@ -1,0 +1,28 @@
+B5976 (4c): BARS of the film trial wt1, written before its build. Clock 3:16:54 PM MT, Dec 10; disk 3156 MB, memory 7155 MB.
+The second mouth's builder. Line 7 of my NOT MET list, film row 7 of the page: his upper teeth as lit 170 over his lower lip's top band 160.7,
+1.058 against the copy's 0.986, the row's bar within 0.05. The row's bar is not moved; no other bar, pin or limit is moved.
+Base bcbbbe7c as it lies: rough 695d329a, film 1b847a62. The closed rough trial's entry is NOT in this base (B5976 (3): nothing is built for it now).
+ONE thing changed, on film alone: pipeline/mouth/fit/donnie.json gains teethLightAfterLift = {"film": {"1": 0.935}}:
+the upper row's point colours times 0.935 after the lift. The knob stands in fit_mouth.py as it lies (B3215 (4)(b)); no tool line changes.
+Fit a5fb0c95 (base 6f35b0bf); fit_mouth.py 208ef277, the base's.
+FORECAST by files (b5976/tone.out, tool 688d9076): tone row 0.969 against its floor 0.96; row 7 RECKONED 164.9 over 160.7 = 1.026, from the copy's by 0.040.
+UNKNOWN before the draw: the page's own grade between the paint and the still; whether the band's box moves.
+THE BARS:
+ (a) film page row 7 reads green by its own bar: the teeth over the band within 0.05 of 0.986. My own number, named now: the teeth as lit 166.5 or
+     under and 160.0 or over, with the band at 160.7 as on the base.
+ (b) the tone file tests/scene.donnie.mouth-tone: 4 passed of 4; film's upper teeth over the chin 0.96 or over (forecast 0.969); the three other
+     numbers of the print as the base's (film lower 1.051, rough 1.019 and 0.970).
+ (c) every other row of the film page as on the base, one by one (the base's log: 8 failed | 8 passed | 15 skipped; rows red 1, 5, 7, 8, 9, 12, 13, 15):
+     expected with the trial 7 failed | 9 passed | 15 skipped, row 7 alone changing. The numbers of rows 1 and 15 no greater than the base's
+     33 px and 38 | 27 px.
+ (d) the far dots film rows as on the base, one by one (5 failed | 6 passed | 1 expected fail | 8 skipped): near class no more than 0, 71, 78, 0;
+     dots no more than 0; the slit no more than 0, 0, 0, 22; clause (b) no more than 9, 0, 2, 31.
+ (e) no file changed but the film file and the fit's one entry; the rough file from the trial's fit byte for byte 695d329a, its hash printed.
+ (f) 0 px differ outside the mouth's box on each of the five film stills against the base's (boxes 642,443,962,661 at 26.3 degrees; 660,341,980,559
+     at 70), base and trial drawn in one run.
+ (g) unit rows by B5970 (1): the rows that pin the bytes of the film file are counted apart and listed with both hashes; every other row of
+     pipeline.mouth.bytes, scene.donnie.mouth-inside and scene.donnie.mouth-tone as on the base (2 passed | 2 failed, Sal's two; 15 | 1, row A; 4 | 0).
+THE RED I EXPECT: pipeline.mouth.bytes donnie film (the record holds 1b847a62; no pin is rewritten). Film page rows 1, 5, 8, 9, 12, 13, 15 stay red:
+they are not this trial's. The far dots film rows stay 5 red.
+A bar NOT MET closes the trial by name with its numbers. Nothing is named or offered; no sheet; the commit stays on a scratch branch of mine.
+Draws one at a time, each under the wall cap of 1,200 s, disk printed before each: the film page, the far dots film, the unit rows, the film stills.
