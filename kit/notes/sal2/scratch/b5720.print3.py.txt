@@ -1,0 +1,43 @@
+import re,sys
+D='/tmp/k/b5708/'
+def load(f):
+    cuts={};order=[];head=None;cur=None
+    for ln in open(D+f):
+        ln=ln.rstrip('\n')
+        if ln.startswith('COUNT'): head=ln; continue
+        if ln.startswith('CUT'):
+            lab,over=ln.split(' | over: ');cur=lab;order.append(lab);cuts[lab]={'over':over,'rows':{}};continue
+        m=re.match(r'  (idle \d+|sip \d+|cut\+\d+)\s+hand_R (\S+), hand_L (\S+), hold R (\S+), hold L (\S+)\s*(.*)',ln)
+        if m and cur:
+            t=m.group(6)
+            def g(k):
+                r=re.search(r'(?<![A-Za-z])'+k+r' (-?[0-9.]+|true|false)',t); return r.group(1) if r else '-'
+            cuts[cur]['rows'][m.group(1)]=dict(v=[m.group(i) for i in (2,3,4,5)],carry=g('glassCarryMm'),grip=g('towardGrip'),wide=g('wideTurn'),underR=g('underRmm'),underL=g('underLmm'),rise=g('riseMm'))
+    return head,order,cuts
+hb,ob,cb=load('over.base2.txt');h1,o1,c1=load('over.build.txt');h2,o2,c2=load('over.build2.txt')
+out=[]
+out.append('B5720 (3), the ONE second build 3216b9ca beside the base (47016648d) and the first build (e5bc003e): the 21 cuts of tests/scene.sal.idle-sipcut row 1 that are over on the base, every drawn step from the idle\'s last step before the sip to 9 steps after the cut')
+out.append('Steps are mm from the drawn step before; "!" = over the bar of the row as the probe marks it. carry = the standing glass\'s carry (glassCarryMm), grip = towardGrip, w = the wide turn kept, under R = the right wrist\'s under lay, rise = the breath\'s rise of that step (mm).')
+out.append('Read with scratch lines set in man.ts and taken out again (kit/notes/sal2/scratch/b5720.man.read.build2.diff.txt). Probe: b5708.zz.over21.test.ts.txt.')
+out.append('')
+out.append('BASE    '+hb);out.append('BUILD 1 '+h1);out.append('BUILD 2 '+h2);out.append('')
+f=lambda v:''.join('%7s'%x for x in v)
+for lab in o2:
+    out.append(lab)
+    for n,c in (('base   ',cb),('build 1',c1),('build 2',c2)):
+        out.append('  %s over: %s'%(n,c[lab]['over'] if lab in c else '(not in that print)'))
+    out.append('  step    | BASE  hand_R hand_L hold R hold L | BUILD1 hand_R hand_L hold R hold L | BUILD2 hand_R hand_L hold R hold L |  carry  grip    under R   rise')
+    for st,r in c2[lab]['rows'].items():
+        b=cb.get(lab,{}).get('rows',{}).get(st);a=c1.get(lab,{}).get('rows',{}).get(st)
+        out.append('  %-7s |      %s |       %s |       %s | %6s  %5s%s %8s %6s'%(st,f(b['v']) if b else ' '*28,f(a['v']) if a else ' '*28,f(r['v']),r['carry'],r['grip'],' w' if r['wide']=='true' else '  ',r['underR'],r['rise']))
+    out.append('')
+open('/tmp/k/b5720/b5720.3.build2.print.txt','w').write('\n'.join(out)+'\n')
+# summary: largest step per cut (left wrist and hold L) in each
+import statistics
+def big(c,lab,i):
+    vs=[float(r['v'][i].rstrip('!')) for s,r in c[lab]['rows'].items() if r['v'][i]!='-']
+    return max(vs)
+for nm,c in (('base',cb),('build 1',c1),('build 2',c2)):
+    for i,p in ((1,'hand_L'),(3,'hold L'),(0,'hand_R'),(2,'hold R')):
+        b=[big(c,l,i) for l in o2 if l in c]
+        print(nm,p,'largest step over the 21 cuts: median %.1f, max %.1f'%(statistics.median(b),max(b)))
