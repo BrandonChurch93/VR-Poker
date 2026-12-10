@@ -1,0 +1,26 @@
+l25depth.py (b5758/WORDS_l25.md): the carried rough ad91a0d7, the laugh's peak; close 13.3 degrees at 16 cells a px; no bar
+1. px with a cell of the lower teeth 1763 in 2 groups; the row 1738 px; px apart from the row 25 at x 662..670, y 451..455; their cells of the lower teeth 220 (13.8 px in area) of 400; the other cells of those px: skin behind the lips 75, gums 2, lining 103
+   the teeth's triangles there: 9874 (220 cells, rows [5973, 5972, 5970]); px of the 25 with 8 or more of 16 cells of the lower teeth: 12; with all 16: 6
+   row by row of the still (x of the px apart from the row): y 451: x 664..670 (7); y 452: x 663..669 (7); y 453: x 662..667 (6); y 454: x 662..665 (4); y 455: x 662..662 (1)
+2. behind those cells, part by part, along the eye's ray:
+   showing skin: behind none of the 220 cells
+   skin behind the lips: behind none of the 220 cells
+   upper teeth: behind none of the 220 cells
+   gums: behind 27 of the 220 cells; how far behind: least 13.00, middle 13.22, greatest 13.51 mm; within 0.5 mm 0, within 1 mm 0, within 2 mm 0; its triangles there 1: [10059], their rows [6096, 6100, 6101]
+   tongue: behind none of the 220 cells
+   lining: behind 220 of the 220 cells; how far behind: least 21.99, middle 24.13, greatest 28.59 mm; within 0.5 mm 0, within 1 mm 0, within 2 mm 0; its triangles there 1: [10255], their rows [6193, 6206, 6207]
+3. the least distance from the 25 px to the row: 9.00 px; px within 3 px of the 25 and not of them: 85, of them px of the row 0; cells of those px by part: showing skin 12, skin behind the lips 609, gums 64, lining 675
+   px with no cell of the lower teeth that lie within 10.00 px of both the 25 and the row (between them): 178 at x 653..663, y 442..464; their cells by part: showing skin 695, skin behind the lips 398, gums 244, tongue 56, lining 1455
+   the most of those cells are lining: its triangles there 10255 (1455 cells); how far that part lies BEFORE the lower teeth's nearest triangle on those cells: no lower teeth behind any of those cells (front-facing)
+4. the base's still k5_c13 (sha256 ff37016d89e8d15a): the 25 px: mean [134, 94, 79], luminance 53..176, middle 102; the row's px all of lower teeth (1505 px): mean [223, 196, 182], luminance middle 202; the px within 3 px not of the 25 and not of the row (85 px): mean [148, 85, 73], luminance middle 56; the px between (178): mean [139, 76, 64]
+   y 451: 660:[87, 20, 14] 661:[87, 20, 14] 662:[87, 20, 14] 663:[87, 20, 14] 664:[95, 43, 32]* 665:[95, 44, 33]* 666:[96, 44, 34]* 667:[97, 45, 34]* 668:[98, 46, 35]* 669:[98, 47, 36]* 670:[99, 48, 36]* 671:[187, 122, 103] 672:[210, 157, 140]
+   y 452: 660:[88, 20, 14] 661:[88, 20, 14] 662:[88, 20, 14] 663:[110, 79, 64]* 664:[117, 95, 79]* 665:[119, 97, 80]* 666:[122, 99, 82]* 667:[124, 101, 84]* 668:[160, 121, 103]* 669:[192, 142, 123]* 670:[215, 161, 143] 671:[212, 158, 140] 672:[210, 156, 138]
+   y 453: 660:[88, 20, 14] 661:[88, 20, 14] 662:[98, 46, 35]* 663:[121, 98, 82]* 664:[123, 100, 83]* 665:[125, 102, 85]* 666:[192, 142, 123]* 667:[217, 165, 148]* 668:[219, 165, 148] 669:[214, 160, 142] 670:[209, 155, 137] 671:[209, 155, 137] 672:[209, 156, 138]
+   y 454: 660:[120, 39, 27] 661:[121, 39, 28] 662:[117, 86, 71]* 663:[143, 110, 93]* 664:[192, 142, 123]* 665:[220, 166, 148]* 666:[219, 165, 147] 667:[213, 159, 141] 668:[209, 155, 137] 669:[209, 155, 137] 670:[209, 155, 137] 671:[209, 156, 138] 672:[209, 156, 138]
+   y 455: 660:[147, 55, 39] 661:[197, 128, 108] 662:[191, 142, 123]* 663:[219, 165, 147] 664:[218, 164, 146] 665:[214, 160, 142] 666:[211, 157, 139] 667:[209, 154, 136] 668:[208, 154, 136] 669:[208, 155, 137] 670:[208, 155, 137] 671:[208, 155, 138] 672:[208, 156, 138]
+   (* a px of the 25; r a px of the row)
+5. from the seat (70 degrees, 64 cells a px, bar4s.py's own draw in the shares' box):
+   the laugh's peak: the box x 585..680, y 340..400; px with a cell of the lower teeth 70 in 1 groups; the row 70 px; px apart from the row 0; of them by half or more 0
+   the widest speech: the box x 595..695, y 345..410; px with a cell of the lower teeth 125 in 3 groups; the row 112 px; px apart from the row 13: (628, 390) 6 of 64, (629, 390) 28 of 64, (654, 390) 15 of 64, (655, 390) 16 of 64, (656, 390) 4 of 64, (629, 391) 32 of 64, (630, 391) 7 of 64, (653, 391) 8 of 64, (654, 391) 43 of 64, (655, 391) 53 of 64, (656, 391) 2 of 64, (630, 392) 3 of 64, (655, 392) 2 of 64; of them by half or more 3
+l25depth.py: done
+exit 0
