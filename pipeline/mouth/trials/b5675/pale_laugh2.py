@@ -11,7 +11,10 @@ group is the toothpick's inner end drawn over the lining. This tool reads it thr
    whether it touches the run of line 1.
 The picture: the still's px x 600..799, y 380..499, each px 4 times its size (nearest, no smoothing), twice: plain, and with rule (P3)'s pale px
 laid in green (the greatest group) and blue (the others)."""
+# MENDED after the first run (10:40 PM MT): the first run printed lines 1 to 3 and then failed at the picture's save: cause12.py's Lay sets sys.argv and the
+# picture's path was lost. ONE thing changed: the path is kept in OUT before any Lay. The reads are not touched; the tool is run again whole.
 import sys, os, math, numpy as np
+OUT = sys.argv[1]
 from PIL import Image
 from scipy import ndimage as ndi
 D = os.path.dirname(os.path.abspath(__file__)); src = open(f"{D}/pale_laugh.py").read(); keep = sys.argv; exec(src[:src.index("def read(")]); sys.argv = keep
@@ -35,5 +38,5 @@ for k in np.argsort(-sz) + 1:
     print(f"   {int(m.sum())} px at {where(m)}: the still's mean {rgb(a.F[m].mean(0))}; flat luminance {np.median(FL[m] @ WL) / np.median(FL[sur] @ WL):.2f} times its surround; the light's share {np.median(LS[m] @ WL) / np.median(LS[sur] @ WL):.2f} times; touches the run: {'yes' if t else 'no'}")
 print(f"   all pale px: in groups that touch the run {tot[True]}, in groups that do not {tot[False]}")
 c = (600, 380, 800, 500); cut = Image.fromarray(W.astype(np.uint8)).crop(c); ov = W.copy(); full = np.zeros(W.shape[:2], bool); full[box[1]:box[3] + 1, box[0]:box[2] + 1] = mark; ov[full] = [40, 90, 255]; ov[seed] = [0, 255, 0]
-P = Image.new("RGB", (800 * 2 + 36, 480 + 24), (24, 24, 28)); P.paste(cut.resize((800, 480), Image.NEAREST), (12, 12)); P.paste(Image.fromarray(ov.astype(np.uint8)).crop(c).resize((800, 480), Image.NEAREST), (824, 12)); P.save(sys.argv[1])
-print(f"the picture {sys.argv[1]}: {P.size[0]} x {P.size[1]} px, {os.path.getsize(sys.argv[1])} B; the still's px x 600..799, y 380..499, each px drawn 4 times its size (nearest, no smoothing); left plain, right with (P3)'s pale px in green (the greatest group) and blue (the others)")
+P = Image.new("RGB", (800 * 2 + 36, 480 + 24), (24, 24, 28)); P.paste(cut.resize((800, 480), Image.NEAREST), (12, 12)); P.paste(Image.fromarray(ov.astype(np.uint8)).crop(c).resize((800, 480), Image.NEAREST), (824, 12)); P.save(OUT)
+print(f"the picture {OUT}: {P.size[0]} x {P.size[1]} px, {os.path.getsize(OUT)} B; the still's px x 600..799, y 380..499, each px drawn 4 times its size (nearest, no smoothing); left plain, right with (P3)'s pale px in green (the greatest group) and blue (the others)")

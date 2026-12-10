@@ -1,0 +1,27 @@
+pale_laugh2.py
+1. the laugh's peak: the run grown from the group (262 px, mean [171, 126, 94]): 515 px in x 668..814, y 425..511; long axis -149 degrees from the px rows (down the picture is +), length 168 px, width 14 px
+   of the run's px inside the lay's box (515; outside the box 0): showing skin 182, skin behind the lips 8, lining 263, nothing of the head 62
+2. the widest speech: the greatest run of px within 30 of [171, 126, 94]: 104180 px in x 370..970, y 0..719; long axis 61 degrees from the px rows (down the picture is +), length 747 px, width 568 px; inside the lay's box by part: showing skin 31296, skin behind the lips 67, lower teeth 4, gums 35, tongue 5974, nothing of the head 4518; all-lining px of it that rule (P3) marks pale: 0
+3. the laugh's pale groups of 5 px or more:
+   262 px at x 668..695, y 425..443: the still's mean [171, 126, 94]; flat luminance 1.02 times its surround; the light's share 26.56 times; touches the run: yes
+   94 px at x 441..455, y 378..390: the still's mean [93, 40, 27]; flat luminance 2.41 times its surround; the light's share 1.82 times; touches the run: no
+   71 px at x 712..728, y 371..379: the still's mean [93, 40, 27]; flat luminance 2.03 times its surround; the light's share 1.72 times; touches the run: no
+   17 px at x 697..713, y 417..433: the still's mean [94, 30, 22]; flat luminance 1.12 times its surround; the light's share 2.08 times; touches the run: no
+   9 px at x 732..736, y 384..389: the still's mean [92, 40, 27]; flat luminance 1.99 times its surround; the light's share 1.68 times; touches the run: no
+   5 px at x 723..727, y 401..405: the still's mean [92, 25, 18]; flat luminance 1.10 times its surround; the light's share 2.06 times; touches the run: no
+   all pale px: in groups that touch the run 262, in groups that do not 232
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/PIL/Image.py", line 2667, in save
+    format = EXTENSION[ext]
+             ~~~~~~~~~^^^^^
+KeyError: ''
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5675/pale_laugh2.py", line 38, in <module>
+    P = Image.new("RGB", (800 * 2 + 36, 480 + 24), (24, 24, 28)); P.paste(cut.resize((800, 480), Image.NEAREST), (12, 12)); P.paste(Image.fromarray(ov.astype(np.uint8)).crop(c).resize((800, 480), Image.NEAREST), (824, 12)); P.save(sys.argv[1])
+                                                                                                                                                                                                                                ~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/PIL/Image.py", line 2670, in save
+    raise ValueError(msg) from e
+ValueError: unknown file extension: 
