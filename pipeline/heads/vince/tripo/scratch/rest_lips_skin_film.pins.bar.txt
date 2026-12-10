@@ -1,0 +1,26 @@
+rest_lips_skin_film.pins.bar.txt -- Vince's head, FILM: ONE BAR MORE for the build of rest_lips_skin_film.bars.txt, by the lead's B5783 (2):
+the head's two pin records written again by their own tools over the made film and the placed rough, on scratch alone.
+Written by /root/vince_head_second, clock read 3:43:54 AM MT, Dec 10, 2026, BEFORE the pin tools are run on the make. Words alone.
+No bar of rest_lips_skin_film.bars.txt is reworded; R5 is read again as it is worded, and its print says it was read on the re-written
+records. No byte of film changes; no second make. The standing pin records on agent/head-vince stay as they are.
+
+WHAT IS IN SIGHT: the two tools' code (pipeline/heads/vince/tripo/shape_pins.py, shape_pins_points.py) and the standing records' heads
+(shape_pins.json: pairBefore 0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157, film 28,273 points, 68 shapes; shape_pins.points.json: 954,278 B,
+pairOf the same commit, withinM 0.00001, film's blob ce2108cb). NOT in sight: any record written over the make.
+
+HOW THEY ARE WRITTEN: copies of the two tools, of mouth_read.py and of the standing shape_pins.json in a folder of /tmp, run there over
+a folder holding the made film (blob 124d3da2) and the placed rough (blob b8de1b3f), with the standing records' own words for the
+commit (0db74d3a...) and for the shapes the mend names (as the standing shape_pins.json has them), so that no line changes by a name
+alone. Nothing is written in the tree by the tools.
+
+THE BAR
+  P1 (the lead's words): every row of the new records that differs from the standing records belongs to point 5798 or point 5810 on
+      film, and the rough's rows differ in 0 places. Read so: shape_pins.json new against standing, byte for byte: equal.
+      shape_pins.points.json: film "rest" taken apart into its 28,273 rows of 12 B: the rows that differ are 5798 and 5810 and no
+      other; film "moves" in its 28,273 rows of 8 B: 0 differ; rough "points", "blob", "rest", "moves": equal; every other line of
+      the file equal.
+  P2 (FORESEEN from the tool's code and said before the run): the film's line "blob" of shape_pins.points.json holds the git blob of the
+      film file the record is written over; over the make it will read 124d3da2... in the place of ce2108cb.... That line is no
+      point's row. By B5783 (2), "if any other row differs, stop there and mail which rows": this line is mailed to the lead BEFORE
+      the tools run, and R5 is not read again until he has said whether that one line is counted as another row.
+  If any row or line other than those of P1 and the one of P2 differs: stop, no R5, mail which.
