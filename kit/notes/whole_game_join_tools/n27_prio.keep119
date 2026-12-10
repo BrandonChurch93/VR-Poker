@@ -1,0 +1,5 @@
+stamp "PR119 begins: Z132 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (the first table builder's b263872d on a merge of its own, not offered): tsc and the table's two rows (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t85_loosesteps unit tests/table.loosesteps.test.ts
+stamp "before fansteps: free $(df -m / | tail -1 | awk '{print $4}') MB"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t85_fansteps unit tests/table.fansteps.test.ts
+stamp "PR119 ends (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
