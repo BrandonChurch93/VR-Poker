@@ -5758,3 +5758,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - All five pushed at once to agent/whole-game-local-not-offered-3 (now bfa3d3fa). Not on the unread line.
 - PR92d placed and taken 00:43:39 (copy n27_prio.keep92d).
 - Clock reads: 12:24:19, 12:28:48, 12:30:14, 12:33:22, 12:38:00, 12:41:28, 12:41:56, 12:43:43 AM.
+
+### 1:02 AM MT, Dec 10 — heartbeat: PR92d running
+
+- MEASURED on b894c25a: tsc exit 0; tests/world.hand.skin.seat (`--project nights`, 1 file) 3 of 3, 28.53 s. The men's unit set began 00:44:14 and runs (about 41 minutes).
+- MEASURED: the three on c8063a7a5fe19f862666ad942f0b52f6fddb541a (the old stack's top; tree db88bfc6, the tree of b894c25a) ended 00:48:09, status 0; times in the next notes from the chain's stamp.
+- Back reader (STATED): PART 2 of Z123 12:45 AM: tests/scene.sal. whole 79 files, 413 rows, 407 passed, 3 failed, 3 expected; his fourth command 27 files, 91 rows, 2 failed; the five on the list with the numbers of b581e6db; nothing off the list; his count of my Sal set "fits to the row". His men's set runs to about 1:35 AM.
+- Third reader (STATED), 12:36 AM: 16 of 83 files ended on ec9a27e2; 9 failed rows, all named; tests/page.b4797-uploads 2 of 2 this time; tests/shop.flarewall.browser 10 of 10.
+- Mail (1734) to the lead at 12:44 AM: local lays, the one conflict by name.
+- Clock reads: 12:48:50, 12:53:20, 12:57:49, 1:01:39, 1:02 AM.
