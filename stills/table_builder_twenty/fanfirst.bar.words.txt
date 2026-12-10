@@ -1,0 +1,74 @@
+SAL'S FAN, THE FIRST TICK OF A LAY-DOWN: THE MEND'S BARS AS WORDS, BEFORE ANY BUILD (B5714 (3))
+table_builder_twenty, Dec 10, 2026, 12:37 AM MT. No build yet. The lead's to strike or change.
+
+THE CAUSE, as read by files (stills 9c124361, salfan.twelfth.print.txt; Sal's second's print 90b0530a)
+  salFanUp (src/scenes/table/cards.ts 1286-1307) goes 1/12 of the way on every tick, "the tick it changes
+  included". The tick a lay-down starts is the first tick of an action, and on that tick Sal's body steps
+  (index.ts 409-419: his body steps where (tick - actionSince) % 4 is 0). So on that one tick the drawn card
+  takes a twelfth of the way AND his hold's own step. The world's own way (stepFanWays, cards.ts 1175-1260)
+  takes none of the way on a tick his body steps and 4/3 of a twelfth on the three ticks between.
+  Men's merge 19c93e12, seed 2, tick 31,056: hold's step 26.4 mm + a twelfth 35.3 to 36.5 mm = 59.0, 59.4,
+  59.8, 60.1, 60.5 mm (by files; the hold's two places STATED from Sal's second's print).
+
+THE FORM (the lead's default, taken as it is)
+  In salFanUp alone: on a tick his body steps the played share stands; on the others it goes 4/3 of a twelfth
+  (ticksPerStep / (ticksPerStep - 1) twelfths, as stepFanWays), each tick read against the start of the action
+  that tick lay in (the slices salFanUp already walks back through). With ticksPerStep 1 it goes a twelfth a
+  tick as today. No line outside src/scenes/table/cards.ts; draw.ts is not touched unless the red row asks.
+  No row of tests/table.fansteps or tests/table.loosesteps is edited; no bar moves.
+
+WHERE IT IS BUILT AND READ
+  A  the mend's own two commits (the red row, then the mend) on 26d2d379, the last commit of mine that the
+     men's merge 19c93e12 already holds. It carries nothing else of mine: no keys' row, no turn trial, no D1.
+  B  A laid on my line 0f22bc1a by git merge: the 14 files are read there, before (0f22bc1a) and after (B).
+  C  A laid on the men's merge 19c93e12 by git merge: seed 2's course with the deal at 31,056 is read there,
+     before (19c93e12 itself) and after (C). B and C are for reading; they are named to no one.
+
+THE BARS
+F1  From Sal's state and the tick alone (no night): the fan in his hand for 36 ticks or more, then an action
+    that lays it down starting at tick T. salFanUp reads 1 at T, 8/9 at T+1, 7/9 at T+2, 6/9 at T+3, 6/9 at
+    T+4, 5/9 at T+5, and 0 at T+11 and after, each within 1e-9. The same turned round for a take-up (0 at T,
+    1/9 at T+1, ..., 1 at T+11). This is the row that is red once on the old code (11/12 at T).
+F2  C, night.first, seed 2, rough, every thing as drawn: on tick 31,056 the drawn steps of Sal's five cards
+    are each at most 60 mm.
+F3  tests/table.fansteps and tests/table.loosesteps, unedited: green on B (seed 2, as on 0f22bc1a) and green
+    on C (seed 2; both red on 19c93e12, read there by me first so the before is MEASURED and not STATED).
+F4  Two nights the same bytes: tests/table.twonights green on B, its numbers as on 0f22bc1a.
+F5  The landing's tick and its sound: on 0f22bc1a and on B, night.first seed 2 stepped to its end, one line a
+    tick for every card of a man's whose way between row and hand ends on that tick (id, tick) and one line
+    for every event of the night (its name, its tick). The two prints are the same bytes. If not: the move
+    named in ticks, per line.
+F6  The 14 files, each read on 0f22bc1a and on B, passed and failed per file, the same but for the new row:
+    keysend, serve.arcs, twonights, loosesteps, physics, resilience, tier-and-engine, turnshort, fansteps,
+    cards, audio-and-events, touchtick, handsteps, touchlate. (keysend's halves (5a) and (5b) stay red by name
+    on both.)
+F7  On A: npx tsc --noEmit -p . prints 0 lines; references/approved 15 OK and 0 changed; "new WeakMap" in
+    src/scenes/table 4; no import from src/shop in src/scenes/table; no line in src/hands.
+
+READ, NO BAR (numbers only)
+R1  B and C, seed 2, the world stepped: on how many ticks a card of Sal's on a way between row and hand has
+    salFanUp other than the card's own share (fanUpOf), and the greatest difference.
+R2  C, seed 2: the greatest drawn step of a card of Sal's fan on the tick after a lay-down starts.
+
+FORECAST
+  F1  red on the old code at T (11/12 for 1); green after.
+  F2  each of the five at 26 to 28 mm on tick 31,056 (the hold's step alone, 26.4 mm at the hold's own point),
+      down from 59.0 to 60.5 mm.
+  F3  fansteps and loosesteps green on B and on C. The twelfth that left tick T is taken on T+1, where the
+      drawn share now goes from 1 to 8/9 and not from 11/12 to 8/9: the step on T+1 grows from about 12 mm to
+      4/3 of a twelfth, 47.0 to 48.7 mm on that tick's ways (423.3 to 438.3 mm). That stays at most 60 mm
+      while the way from hand to row is at most 540 mm; the world's own way already takes that step on T+2
+      and T+3. R2: at most 49 mm.
+  F4, F5  no byte moves: salFanUp is read by the drawer alone (two files name it, cards.ts and draw.ts) and
+      writes nothing in the world. Landings and sounds on the ticks they are on today.
+  F6  the same counts on every file. F7 as worded.
+  R1  0 ticks on the ways that start after the fan stood 36 ticks; UNKNOWN for a way turned round inside
+      itself or a start older than the 9 puppet steps the state keeps.
+
+WHAT THE MEND DOES NOT READ, said by name
+  Vince's and Donnie's played share is another line (draw.ts 1896-1899: fanWayShare(fanFlipTicks), cards.ts
+  883, (ticks + 1) / 12): it too takes its first twelfth on the tick the fan turns. Whether any night takes
+  one of their cards over 60 mm on that tick is UNKNOWN. It is not in this mend unless the lead says so.
+  Seeds other than 2. The film. The headset: UNKNOWN.
+
+IF A BAR IS NOT MET: numbers only, in the mail; the bars stay as written here; A, B and C stay on scratch.
