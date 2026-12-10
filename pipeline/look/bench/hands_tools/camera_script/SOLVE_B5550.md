@@ -110,3 +110,25 @@ it: how far the camera's place or the shoulder would have to move for 0.56 m.
 61; the rough tier's sleeve past 320 mm from the wrist (it has no points from 320 to 480 mm; from 0 to 320 mm its
 half depth is 33.7, 33.2, 34.4, 37.9, 35.9, 43.8, 42.4, 38.7 mm and its half width 45.0, 48.0, 47.7, 49.9, 55.1,
 53.6, 58.8, 60.8 mm, MEASURED, hand included in the first slices); the palm; a tracked hand.
+
+## Amended 7:41 PM, a fault in the rule above found and mended before the search beside is run again
+
+FOUND, MEASURED: the rule of the 7:23 PM section let a forearm point count as "over" a thing as soon as the
+sleeve's underside was over the thing's top by anything at all. The lead's word (B5559 (1)) is clear of every thing
+by 10 mm. Read with the height printed: hold B's sleeve passes over the player's own glass (top 85 mm over the
+felt) with its underside 5.6 to 5.8 mm over the glass's top at each of its five places; the first hold the search
+beside found with that rule (seed 42, cost 0.00, 9 of 61 by that rule) passes over the same glass with 0.1 to
+0.2 mm: the search had gone to the rule's edge. Neither is clear by 10 mm. The fault is in my rule, not in the
+lead's word.
+
+THE RULE THAT RULES FROM HERE: a forearm point is over a thing only if the sleeve's underside (the point's height
+less the oval's reach downward) is 10 mm or more over the thing's top; otherwise its gap to the side is read as
+before and 10 mm is asked of it. The same 10 mm in height is asked in the third column (the table's size). The
+count by the rule as first written is printed beside, labelled, and rules nothing; with it, for each such place,
+the least height of the underside over a thing passed over.
+
+WHAT RAN BEFORE THIS SECTION WAS PUSHED: the ordered search (the line) on seeds 11, 21, 32, 42, whole; the search
+beside with the faulty rule on the same four seeds, whole; both on seeds 12 and 13, stopped part way by me at
+7:40 PM. The four ordered runs stand (the line is not changed); every start of theirs under 8.0 is read again by
+the rule above. The search beside is run again from its first seed with the rule above in the cost; its faulty
+outputs are kept apart (named lax) and rule nothing.
