@@ -1,0 +1,63 @@
+way2_forecast.print.txt -- B5901 (5)(b), written 8:43:19 AM MT, Dec 10, 2026, by /root/vince_head_second. way2_forecast.py (pushed at d436a835 before its first run) run once on each tier in the head's tree at 85a2bb58 (the placed pair): rough 18 s, film 61 s, both exit 0, nothing on stderr. SUMS BY FILES ALONE: no make, no draw, no file of the tree written, NO BAR; nothing here is a reading of a look. The form and how it is carried are written in the tool's head. The last word of each command line was 58: the opening's width in px in the seat's still of the laugh as STATED by reader z2 on sheet m514 (rows 8 and 9: from about cell x 203 to 261); it is not a measure of mine.
+
+================ FILM
+film (public/assets/men/vince-head.film.glb)
+  carried own_peak_fold_eased.py, its own line for fold 2: fold 2   | 1 | fold   0 of 134 over, highest  0.45 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm |   71 (  0) | 0.86 mm | 0.28 mm
+  THE FORM found again: rounds 1; places that move 71 (not fold 0), points 98; greatest drop 0.86 mm; greatest step 0.28 mm; each of mouthStretchLeft and mouthStretchRight would carry up to 0.96 mm more down
+  (1) FACES THAT HOLD mouthStretch: the row's face LAUGH_AT_JAW_050: Left 0, Right 0
+      the draw's row lineId None, tick 1260 since 0: mouthStretchLeft 0, mouthStretchRight 0, jawOpen 0
+      the draw's row lineId C6.21, tick 1260 since 1200: mouthStretchLeft 0.45, mouthStretchRight 0.45, jawOpen 0.36
+      the draw's row lineId C6.07, tick 1214 since 1200: mouthStretchLeft 0, mouthStretchRight 0, jawOpen 0.3843
+  (2) THE ROW'S FACE (jawOpen 0.50) as placed : fold   0 of 151 over, highest  0.47 mm | line 10 front 0.105 0.143 OUT OF BAND | seat 0.155 0.205 AT OR UNDER | toothpick -1.91 mm
+      THE ROW'S FACE (jawOpen 0.50) with the form: fold   0 of 151 over, highest  0.47 mm | line 10 front 0.105 0.143 OUT OF BAND | seat 0.155 0.205 AT OR UNDER | toothpick -1.91 mm
+      THE PAGE'S OWN PEAK as placed            : fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+      THE PAGE'S OWN PEAK with the form        : fold   0 of 134 over, highest  0.45 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+  (3) ALONG THE LAUGH'S RISE (the page's own peak x t), the row at 405's own code, as placed | with the form:
+      0.1: 83 over, highest 1.93 mm | 83 over, highest 1.89 mm
+      0.2: 76 over, highest 1.86 mm | 73 over, highest 1.77 mm
+      0.3: 73 over, highest 1.77 mm | 70 over, highest 1.64 mm
+      0.4: 68 over, highest 1.67 mm | 63 over, highest 1.50 mm
+      0.5: 62 over, highest 1.56 mm | 59 over, highest 1.35 mm
+      0.6: 56 over, highest 1.47 mm | 43 over, highest 1.18 mm
+      0.7: 43 over, highest 1.43 mm | 32 over, highest 1.01 mm
+      0.8: 38 over, highest 1.39 mm | 28 over, highest 0.83 mm
+      0.9: 30 over, highest 1.35 mm | 12 over, highest 0.65 mm
+      1.0: 27 over, highest 1.31 mm | 0 over, highest 0.45 mm
+  (4) LINE 8: THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (81, 16.7, 60, 25, 66.4), this tool (81, 16.7, 60, 25, 66.4): EQUAL
+      the port's points are the sum's points, one for one: True
+      row B (points, median, over 10, over 20, greatest) as placed (81, 16.7, 60, 25, 66.4) | with the form (81, 16.5, 60, 25, 75.0); band points that move 0 of 81; skin triangles holding a place of the band and a place that moves: 19
+  (5) WHAT SHOWS OF IT, the page's own peak, cells of 0.2 mm:
+      from the front (the opening 132.6 mm wide): as placed, cells of fold triangles holding a point over the rim 863 (34.5 mm2); cells whose kind changes with the form 435 (17.4 mm2); of them cells of the opening 0; the highest point over the rim stands 1.31 mm over
+      from the seat (the opening 124.8 mm wide): as placed, cells of fold triangles holding a point over the rim 879 (35.2 mm2) = 7.6 px of the seat's still at 0.465 px a mm; cells whose kind changes with the form 422 (16.9 mm2) = 3.6 px of the seat's still at 0.465 px a mm; of them cells of the opening 0; the highest point over the rim stands 1.31 mm over = 0.61 px high
+
+================ ROUGH
+rough (public/assets/men/vince-head.rough.glb)
+  carried own_peak_fold_eased.py, its own line for fold 2: fold 2   | 1 | fold   0 of  27 over, highest  0.45 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.63 mm |   16 (  0) | 1.48 mm | 0.66 mm
+  THE FORM found again: rounds 1; places that move 16 (not fold 0), points 21; greatest drop 1.48 mm; greatest step 0.66 mm; each of mouthStretchLeft and mouthStretchRight would carry up to 1.65 mm more down
+  (1) FACES THAT HOLD mouthStretch: the row's face LAUGH_AT_JAW_050: Left 0, Right 0
+      the draw's row lineId None, tick 1260 since 0: mouthStretchLeft 0, mouthStretchRight 0, jawOpen 0
+      the draw's row lineId C6.21, tick 1260 since 1200: mouthStretchLeft 0.45, mouthStretchRight 0.45, jawOpen 0.36
+      the draw's row lineId C6.07, tick 1214 since 1200: mouthStretchLeft 0, mouthStretchRight 0, jawOpen 0.3843
+  (2) THE ROW'S FACE (jawOpen 0.50) as placed : fold   0 of  30 over, highest  0.45 mm | line 10 front 0.112 0.152 OUT OF BAND | seat 0.158 0.208 AT OR UNDER | toothpick -2.35 mm
+      THE ROW'S FACE (jawOpen 0.50) with the form: fold   0 of  30 over, highest  0.45 mm | line 10 front 0.112 0.152 OUT OF BAND | seat 0.158 0.208 AT OR UNDER | toothpick -2.35 mm
+      THE PAGE'S OWN PEAK as placed            : fold   3 of  27 over, highest  1.93 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.78 mm
+      THE PAGE'S OWN PEAK with the form        : fold   0 of  27 over, highest  0.45 mm | line 10 front 0.081 0.106 IN BAND     | seat 0.109 0.138 AT OR UNDER | toothpick -2.63 mm
+  (3) ALONG THE LAUGH'S RISE (the page's own peak x t), the row at 405's own code, as placed | with the form:
+      0.1: 18 over, highest 2.30 mm | 18 over, highest 2.30 mm
+      0.2: 18 over, highest 3.01 mm | 18 over, highest 3.01 mm
+      0.3: 16 over, highest 2.37 mm | 15 over, highest 2.37 mm
+      0.4: 15 over, highest 2.17 mm | 12 over, highest 1.88 mm
+      0.5: 15 over, highest 2.20 mm | 12 over, highest 1.53 mm
+      0.6: 15 over, highest 2.22 mm | 12 over, highest 1.33 mm
+      0.7: 12 over, highest 2.21 mm | 9 over, highest 1.17 mm
+      0.8: 9 over, highest 2.13 mm | 6 over, highest 0.94 mm
+      0.9: 5 over, highest 2.04 mm | 2 over, highest 0.70 mm
+      1.0: 3 over, highest 1.93 mm | 0 over, highest 0.45 mm
+  (4) LINE 8: THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (26, 9.9, 12, 2, 55.6), this tool (26, 9.9, 12, 2, 55.6): EQUAL
+      the port's points are the sum's points, one for one: True
+      row B (points, median, over 10, over 20, greatest) as placed (26, 9.9, 12, 2, 55.6) | with the form (26, 10.1, 13, 4, 52.4); band points that move 0 of 26; skin triangles holding a place of the band and a place that moves: 10
+  (5) WHAT SHOWS OF IT, the page's own peak, cells of 0.2 mm:
+      from the front (the opening 130.6 mm wide): as placed, cells of fold triangles holding a point over the rim 147 (5.9 mm2); cells whose kind changes with the form 643 (25.7 mm2); of them cells of the opening 0; the highest point over the rim stands 1.93 mm over
+      from the seat (the opening 123.4 mm wide): as placed, cells of fold triangles holding a point over the rim 166 (6.6 mm2) = 1.5 px of the seat's still at 0.470 px a mm; cells whose kind changes with the form 483 (19.3 mm2) = 4.3 px of the seat's still at 0.470 px a mm; of them cells of the opening 0; the highest point over the rim stands 1.93 mm over = 0.91 px high
+
+READ OF IT (no bar): on both tiers the form holds the fold at the page's own peak alone (0 over); along the rise it does not (film 12 over at 0.9, rough 2). The rows at jawOpen 0.50 read as placed (the face holds no mouthStretch). LINE 8 BY ITS PORT READS WORSE WITH THE FORM: rough over 20 at 4 against 2; film over 20 at 25 against 25 with the greatest 75.0 against 66.4 (no band point moves; triangles at the band's places hold places that move). NOT READ by any sum of mine: the rows at 540, 596, 665, 719 and the teeth's row.
