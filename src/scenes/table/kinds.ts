@@ -72,8 +72,10 @@ export const KINDS: Record<string, Kind> = {
   quarters: k("shop.item.quarters", "disc", [0.07, 0.0243, 0.0243], 0.227, "roll", 0xc98f5a, { drag: 0.6, bounce: 0.1 }),
   // One quarter out of the roll: 24.26 mm across, 1.75 mm thick, 5.67 g.
   quarter: k("shop.item.quarters", "disc", [0.0243, 0.00175, 0.0243], 0.00567, "pinch", 0xc9ccd2, { flat: true, drag: 0.35, bounce: 0.2, air: 0.05 }),
-  // An instant camera, lens toward +z.
-  camera: k("shop.item.camera", "box", [0.12, 0.095, 0.134], 0.45, "fist", 0x2b2b2e, { bounce: 0.1 }),
+  // An instant camera, lens toward +z. The box is its body, with no paper out of the slot: 93.95 mm long, the
+  // shop's builder's measure of the model (the lead's B5505 (3) and B5549 (1), Dec 9, 2026: 40.05 mm short of the
+  // 134 mm of before, its middle 20.02 mm behind that box's).
+  camera: k("shop.item.camera", "box", [0.12, 0.095, 0.09395], 0.45, "fist", 0x2b2b2e, { bounce: 0.1 }),
   // One print of the camera: 88 by 107 mm, paper.
   print: k("shop.item.camera", "box", [0.088, 0.0005, 0.107], 0.004, "pinch", 0xf1ede2, { flat: true, drag: 0.5, bounce: 0, air: 1.5 }),
   // A boombox standing on its base, speakers toward +z: wider than any free place on the felt.
