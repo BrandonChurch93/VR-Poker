@@ -1,0 +1,27 @@
+line_paint4.make.print.txt -- Vince's head, trial "line paint 4", the FOURTH make (the lead's B5972 (4)). Bars: line_paint_4.bars.txt, pushed before
+the tool; tool: line_paint4.py, pushed before its run. Run from the clone under the cap, 2:22:00 to 2:22:01 PM MT, Dec 10, exit 0, stderr 0 bytes.
+The source folder public/assets/men was read alone; the made pair lies in /tmp/vh/linepaint4/pair/ and nowhere else. Nothing is placed, named or
+laid. Every number is MEASURED by that run. No draw was made before this print. No line is cut.
+
+IN SHORT: rough: the third make's 168 points less the 35 of Report 243 (all 35 among the 168; the sum's same points): 133 painted; 399 bytes differ
+from the placed file in 133 rows of COLOR_0, none elsewhere, 0 B added; (f) points moved 0, triangles added 0, targets differing 0 of 68: MET.
+Against the third make's rough file: 105 bytes differ in 35 rows of COLOR_0, the 35 points' rows and no other, and in them the made file holds the
+placed file's bytes: THE THIRD MAKE'S FILE LESS THE 35, NOTHING ELSE CHANGED: YES. Rough's blob 72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188.
+Film: no rule run; the placed file copied; the copy is the placed file byte for byte; both sha256
+29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843; 9,989,532 B, 0 B added (spare 10,468 B as before); points painted 0.
+lip_shade_row.py's first count as a number, the line's own points whose colour differs from the placed pair's: rough 47 (by the sum's count of the
+line's own among the 133), film 0.
+
+===== the tool's lines as printed
+line_paint4.py: factor 0.08 (tripo.json, blob a3e89ff5259f4e2bdc44128e37c7f305d7a7885d); this tool's blob 41dc31c0a92b69e8e3d7615fcd0ae34268a1dc8d
+===== rough: the placed file public/assets/men/vince-head.rough.glb, 3539896 B, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc; the third make's file /tmp/vh/linepaint3/pair/vince-head.rough.glb, 3539896 B, blob 0a94c9205c9c1ce3a21e0545baa13007ffe38c43 (by its record 0a94c9205c9c1ce3a21e0545baa13007ffe38c43)
+rough: rules 1 to 8 by the third make's record: 168 points; rule 9, the 35 by line_box_look.py's print: 35 points, all of them among the 168: YES; POINTS PAINTED 133; against the sum's (less.json): its taken 35 the same points: YES; its left 133 the same points: YES
+rough: the 133 of rules 1 to 7: 64, of the ring: 69; the 35 taken out by number: 67 68 69 70 1710 1711 1712 1713 1714 1716 1722 1725 1729 1731 1732 1739 1744 1746 1751 1754 1759 1773 1775 6782 6785 6787 6788 6793 6795 6857 6858 6860 6861 6862 7341
+rough: the points painted, their colours in the placed file: least [157, 52, 44], greatest [255, 255, 255]; at 255, 255, 255: 100; at 157, 52, 44: 33; dark already (three colours at 20 or under): 0
+rough (f): the made file /tmp/vh/linepaint4/pair/vince-head.rough.glb, 3539896 B (placed 3539896 B; added 0 B), blob 72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188, sha256 a4eb2391d99273b2a05a1126a1703d745856020c81a0205791cd8d4b5cecbda3
+rough (f): bytes that differ 399; all inside the rows of COLOR_0 of the head's draw: YES; rows that differ 133; of them not a painted point's 0; painted points whose row does not differ 0; fourth numbers that differ 0
+rough (f): points 7439 and 7439, POSITION's bytes the same: YES (points moved 0); triangles 12646 and 12646, the list's bytes the same: YES (triangles added 0); shape targets 68, differing in any byte of any of their rows 0; the words at the file's head the same bytes: YES; accessors that lie in COLOR_0's part of the file: [14] (COLOR_0 is accessor 14)
+rough (f): points moved 0, triangles added 0, targets differing 0, by the byte check: MET
+rough, against the THIRD MAKE's file: the lengths the same: YES; bytes that differ 105; all inside the rows of COLOR_0: YES; rows that differ 35; of them not one of the 35: 0; of the 35, rows that do not differ: 0; in the 35 points' rows the made file holds the placed file's bytes: YES. THE THIRD MAKE'S FILE LESS THE 35, NOTHING ELSE CHANGED: YES
+===== film: no rule is run. The placed file public/assets/men/vince-head.film.glb, 9989532 B, blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843
+film: the copy /tmp/vh/linepaint4/pair/vince-head.film.glb, 9989532 B (added 0 B), blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843; the same byte for byte: YES; points painted 0
