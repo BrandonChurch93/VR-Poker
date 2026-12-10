@@ -1,0 +1,515 @@
+
+ RUN  v4.1.12 /tmp/vh/game
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+faces: Vince's film head, extras.blinkShutAt: {"left":1,"right":1} (generator pipeline/heads/vince/tripo/fit_head.py)
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+faces: Vince's film head, the laugh with jawOpen 0.50: 151 points of the lower lip's fold within 36 mm of the middle, 66 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.47 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+faces: Vince's film head, the toothpick's four cells are read at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the laugh's cell on the faces' own laugh (jawOpen 0.36)
+faces: Vince's film head, laugh: the seat's eye 1.6 degrees off the head's front; the mouth 132.66 mm wide as the seat sees it; the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.377 (F2 0.305), its slope 30.4 degrees (F2 30.2)
+faces: Vince's film head, rest: the seat's eye 1.7 degrees off the head's front; the mouth 96.50 mm wide as the seat sees it; the toothpick's thickness 0.065 of it (F2 0.064), its length outside the lips 0.478 (F2 0.415), its slope 30.2 degrees (F2 32.0)
+faces: Vince's film head, scowl: the seat's eye 1.7 degrees off the head's front; the mouth 99.76 mm wide as the seat sees it; the toothpick's thickness 0.063 of it (F2 0.067), its length outside the lips 0.482 (F2 0.468), its slope 30.0 degrees (F2 34.7)
+faces: Vince's film head, sideEye: the seat's eye 1.7 degrees off the head's front; the mouth 99.88 mm wide as the seat sees it; the toothpick's thickness 0.063 of it (F2 0.061), its length outside the lips 0.472 (F2 0.431), its slope 30.1 degrees (F2 31.0)
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+faces: Vince's film head, the laugh with jawOpen 0.50: the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z) stands -1.94 mm clear of the lower jaw's skin at 11.5 mm along from its inner end
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+faces: Vince's film head, the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0), the stick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), times the toothpick's middle line passes through a row's surface, and how many of those places show from the seat or the front: 0.0: upper 1 at 2.4 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.1: upper 2 at 1.5, 4.5 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.2: upper 2 at 4.9, 6.2 mm from its inner end of which 2 show, lower 0 of which 0 show; 0.3: upper 2 at 7.4, 7.4 mm from its inner end of which 2 show, lower 0 of which 0 show; 0.4: upper 0 of which 0 show, lower 0 of which 0 show; 0.5: upper 0 of which 0 show, lower 0 of which 0 show; 0.6: upper 0 of which 0 show, lower 0 of which 0 show; 0.7: upper 0 of which 0 show, lower 0 of which 0 show; 0.8: upper 0 of which 0 show, lower 0 of which 0 show; 0.9: upper 0 of which 0 show, lower 0 of which 0 show; 1.0: upper 0 of which 0 show, lower 0 of which 0 show
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+faces: Vince's film head, the toothpick (67.00 mm long, its inner end's radius 1.80 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0): places of its inner end open to the seat's eye: 0.0: 0 of 13 (the end at (13.77, -104.70, 47.89) mm); 0.1: 0 of 13 (the end at (14.93, -105.72, 46.27) mm); 0.2: 0 of 13 (the end at (16.10, -106.74, 44.66) mm); 0.3: 0 of 13 (the end at (17.27, -107.76, 43.04) mm); 0.4: 0 of 13 (the end at (18.44, -108.78, 41.42) mm); 0.5: 3 of 13 (the end at (19.61, -109.80, 39.80) mm); 0.6: 6 of 13 (the end at (20.77, -110.82, 38.19) mm); 0.7: 9 of 13 (the end at (21.94, -111.84, 36.57) mm); 0.8: 13 of 13 (the end at (23.11, -112.86, 34.95) mm); 0.9: 13 of 13 (the end at (24.28, -113.88, 33.34) mm); 1.0: 13 of 13 (the end at (25.45, -114.90, 31.72) mm)
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+faces: Vince's film head, rest: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.75 mm of the upper lip's showing skin (at 10.0 mm along) and 0.07 mm of the lower lip's (at 14.0 mm); radius 3.00 mm; past the lips it stays -0.69 mm clear of all skin
+faces: Vince's film head, scowl: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 1.28 mm of the upper lip's showing skin (at 3.5 mm along) and 0.05 mm of the lower lip's (at 12.0 mm); radius 3.00 mm; past the lips it stays -1.30 mm clear of all skin
+faces: Vince's film head, sideEye: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.11 mm of the upper lip's showing skin (at 11.0 mm along) and 0.08 mm of the lower lip's (at 13.0 mm); radius 3.00 mm; past the lips it stays -0.94 mm clear of all skin
+faces: Vince's film head, smile: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.62 mm of the upper lip's showing skin (at 10.5 mm along) and 0.01 mm of the lower lip's (at 13.5 mm); radius 3.00 mm; past the lips it stays -0.81 mm clear of all skin
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+faces: Vince's film head, the laugh's opening from the front, 121.8 mm wide: 0.105 at 0.04 of its width from his left corner (F2 0.065), 0.143 at 0.076 (F2 0.112), 0.179 at 0.15, 0.307 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+faces: Vince's film head, the laugh's opening from the seat, 115.0 mm wide: 0.155 at 0.04 of its width from his left corner (was 0.155), 0.205 at 0.076 (was 0.205), 0.294 at 0.15, 0.336 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+faces: Vince's film head, his resting face, from the front, 2009 by 275 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 38752, nothing 0
+faces: Vince's film head, his resting face, from the proofs' eye, 1902 by 268 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 37225, nothing 0
+faces: Vince's film head, no weight at all, from the front, 1964 by 294 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 103990, nothing 0
+faces: Vince's film head, no weight at all, from the proofs' eye, 1873 by 296 cells of 0.05 mm round the lips' rim: the upper teeth 38, the lower teeth 0, the gums 0, the tongue 0 cells in 33 columns from 11.46 to 13.31 mm across, the tallest 0.10 mm; not asked: the lining 0, the skin behind the lips 94098, nothing 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+faces: Vince's film head against the pair of 0db74d3a: the mend names no shape; shapes that move a point otherwise and are not named: none
+faces: Vince's film head against the rest places of shape_pins.points.json (written from the pair of 0db74d3a): 28273 pinned points; standing over 0.01 mm from their place there: 0; the farthest 0.0000 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+faces: Vince's film head, the skin within 10 mm under the lower lip's line: 81 points, 84 sides two of its triangles share; sides over 20 degrees: 13 at rest, 18 at the laugh; over 60 degrees: 0 at rest, 0 at the laugh; over 90 degrees: 0 at rest, 0 at the laugh; the greatest at the laugh 48.0 degrees, between triangles 17381 and 17384
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+faces: Vince's film head, the skin within 10 mm under the lower lip's line: 81 points; stored normal against the laugh's own surface: median 16.7 degrees, over 10 degrees at 60 points, over 20 at 25, greatest 66.4
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+faces: Vince's film head, lower teeth pushed 6 mm down on purpose: 138 points through, 135 deeper than 0.2 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+faces: Vince's film head, rest: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, laugh: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, scowl: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, sideEye: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, smile: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+faces: Vince's rough head, extras.blinkShutAt: {"left":1,"right":1} (generator pipeline/heads/vince/tripo/fit_head.py)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+faces: Vince's rough head, the laugh with jawOpen 0.50: 30 points of the lower lip's fold within 36 mm of the middle, 14 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.45 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+faces: Vince's rough head, the toothpick's four cells are read at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the laugh's cell on the faces' own laugh (jawOpen 0.36)
+faces: Vince's rough head, laugh: the seat's eye 1.7 degrees off the head's front; the mouth 131.16 mm wide as the seat sees it; the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.386 (F2 0.305), its slope 30.5 degrees (F2 30.2)
+faces: Vince's rough head, rest: the seat's eye 1.8 degrees off the head's front; the mouth 91.98 mm wide as the seat sees it; the toothpick's thickness 0.068 of it (F2 0.064), its length outside the lips 0.515 (F2 0.415), its slope 30.3 degrees (F2 32.0)
+faces: Vince's rough head, scowl: the seat's eye 1.7 degrees off the head's front; the mouth 95.25 mm wide as the seat sees it; the toothpick's thickness 0.066 of it (F2 0.067), its length outside the lips 0.499 (F2 0.468), its slope 30.0 degrees (F2 34.7)
+faces: Vince's rough head, sideEye: the seat's eye 1.8 degrees off the head's front; the mouth 95.29 mm wide as the seat sees it; the toothpick's thickness 0.066 of it (F2 0.061), its length outside the lips 0.503 (F2 0.431), its slope 30.1 degrees (F2 31.0)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+faces: Vince's rough head, the laugh with jawOpen 0.50: the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z) stands -2.46 mm clear of the lower jaw's skin at 10.0 mm along from its inner end
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+faces: Vince's rough head, the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0), the stick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), times the toothpick's middle line passes through a row's surface, and how many of those places show from the seat or the front: 0.0: upper 0 of which 0 show, lower 0 of which 0 show; 0.1: upper 1 at 0.1 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.2: upper 2 at 0.1, 1.0 mm from its inner end of which 2 show, lower 0 of which 0 show; 0.3: upper 0 of which 0 show, lower 0 of which 0 show; 0.4: upper 0 of which 0 show, lower 0 of which 0 show; 0.5: upper 0 of which 0 show, lower 0 of which 0 show; 0.6: upper 0 of which 0 show, lower 0 of which 0 show; 0.7: upper 0 of which 0 show, lower 0 of which 0 show; 0.8: upper 0 of which 0 show, lower 0 of which 0 show; 0.9: upper 0 of which 0 show, lower 0 of which 0 show; 1.0: upper 0 of which 0 show, lower 0 of which 0 show
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+faces: Vince's rough head, the toothpick (67.00 mm long, its inner end's radius 1.80 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0): places of its inner end open to the seat's eye: 0.0: 0 of 13 (the end at (13.38, -105.24, 49.31) mm); 0.1: 0 of 13 (the end at (14.44, -106.41, 47.63) mm); 0.2: 0 of 13 (the end at (15.50, -107.57, 45.94) mm); 0.3: 5 of 13 (the end at (16.57, -108.73, 44.26) mm); 0.4: 9 of 13 (the end at (17.63, -109.89, 42.57) mm); 0.5: 13 of 13 (the end at (18.69, -111.05, 40.89) mm); 0.6: 13 of 13 (the end at (19.75, -112.22, 39.20) mm); 0.7: 13 of 13 (the end at (20.81, -113.38, 37.51) mm); 0.8: 13 of 13 (the end at (21.88, -114.54, 35.83) mm); 0.9: 13 of 13 (the end at (22.94, -115.70, 34.14) mm); 1.0: 13 of 13 (the end at (24.00, -116.86, 32.46) mm)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+faces: Vince's rough head, rest: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 2.34 mm of the upper lip's showing skin (at 9.5 mm along) and 0.11 mm of the lower lip's (at 12.5 mm); radius 3.00 mm; past the lips it stays -0.71 mm clear of all skin
+faces: Vince's rough head, scowl: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.76 mm of the upper lip's showing skin (at 2.5 mm along) and 0.10 mm of the lower lip's (at 12.5 mm); radius 3.00 mm; past the lips it stays -0.76 mm clear of all skin
+faces: Vince's rough head, sideEye: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.11 mm of the upper lip's showing skin (at 9.0 mm along) and 0.08 mm of the lower lip's (at 12.0 mm); radius 3.00 mm; past the lips it stays -0.55 mm clear of all skin
+faces: Vince's rough head, smile: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 2.22 mm of the upper lip's showing skin (at 9.5 mm along) and 0.12 mm of the lower lip's (at 12.0 mm); radius 3.00 mm; past the lips it stays -0.54 mm clear of all skin
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+faces: Vince's rough head, the laugh's opening from the front, 119.8 mm wide: 0.112 at 0.04 of its width from his left corner (F2 0.065), 0.152 at 0.076 (F2 0.112), 0.207 at 0.15, 0.361 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+faces: Vince's rough head, the laugh's opening from the seat, 112.4 mm wide: 0.158 at 0.04 of its width from his left corner (was 0.158), 0.208 at 0.076 (was 0.21), 0.285 at 0.15, 0.327 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+faces: Vince's rough head, his resting face, from the front, 1921 by 215 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 83279, nothing 0
+faces: Vince's rough head, his resting face, from the proofs' eye, 1808 by 237 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 85246, nothing 0
+faces: Vince's rough head, no weight at all, from the front, 1877 by 244 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 165470, nothing 0
+faces: Vince's rough head, no weight at all, from the proofs' eye, 1778 by 267 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 159692, nothing 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+faces: Vince's rough head against the pair of 0db74d3a: the mend names no shape; shapes that move a point otherwise and are not named: none
+faces: Vince's rough head against the rest places of shape_pins.points.json (written from the pair of 0db74d3a): 7439 pinned points; standing over 0.01 mm from their place there: 0; the farthest 0.0000 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 26 points, 32 sides two of its triangles share; sides over 20 degrees: 11 at rest, 11 at the laugh; over 60 degrees: 0 at rest, 0 at the laugh; over 90 degrees: 0 at rest, 0 at the laugh; the greatest at the laugh 44.9 degrees, between triangles 1609 and 4110
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 26 points; stored normal against the laugh's own surface: median 9.9 degrees, over 10 degrees at 12 points, over 20 at 2, greatest 55.6
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+faces: Vince's rough head, lower teeth pushed 6 mm down on purpose: 58 points through, 54 deeper than 0.2 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+faces: Vince's rough head, rest: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, laugh: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, scowl: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, sideEye: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, smile: 1 points through the flesh, 0 deeper than 0.2 mm; deepest 0.10 mm, median 0.10 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast > the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+faces: Vince's film head after loading: 4 draws, 52188 triangles; cast (1): head 50600; say castShadow false (3): eyeball_L 736, eyeball_R 736, toothpick 116
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast > a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+faces: Vince's film head, 1891 copies of skin points (one place, one normal at rest); shapes in which a copy parts from its point by over 0.01 mm at weight 1: {}
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast > no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+faces: Vince's film head, the unwrapping of its draw: 0 of 50600 triangles cover over 0.001 of the picture (the largest 0.0002); 0 triangles that are not hair lie over the hair's cells (0 cells of 1048576, counted once a triangle); 0 points lie at 0, 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+faces: Vince's rough head after loading: 4 draws, 13578 triangles; cast (1): head 12646; say castShadow false (3): eyeball_L 408, eyeball_R 408, toothpick 116
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > the 40 front rows of the rough hairline hold 4 texels a square millimetre or more at the middle, in the one colour picture (lead's B1696 (3))
+faces: Vince's rough head, the hairline's 40 rows: 3.97 / 4.28 / 4.44 texels a mm2 (least / middle / most) in a colour picture of 1024 x 1024; the furthest row lies 0.01 mm from its named place; 7439 points in the head's draw
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+faces: Vince's rough head, 549 copies of skin points (one place, one normal at rest); shapes in which a copy parts from its point by over 0.01 mm at weight 1: {}
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+faces: Vince's rough head, the unwrapping of its draw: 0 of 12646 triangles cover over 0.001 of the picture (the largest 0.0010); 0 triangles that are not hair lie over the hair's cells (0 cells of 1048576, counted once a triangle); 0 points lie at 0, 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1
+faces: Vince's rough head (built by fit_head.py): 7439 points with a tangent; furthest from unit length 4.58e-8, furthest from square to the normal 7.20e-8, of the other hand 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, the eyeballs' stored normals (public/assets/men/vince-head.film.glb) > every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+faces: Vince's film head, eyeball_L: 417 points, least (stored normal . outward from the node's origin) 0.202, 0 not outward; 32 doubled places, all 23.625 to 23.625 degrees from the axis fitted through them; the ball's +z stands 1.161 degrees off that axis, the build writes 1.16 (pipeline/heads/vince/tripo/built/fit_head.json)
+faces: Vince's film head, eyeball_R: 417 points, least (stored normal . outward from the node's origin) 0.166, 0 not outward; 32 doubled places, all 22.125 to 22.125 degrees from the axis fitted through them; the ball's +z stands 1.721 degrees off that axis, the build writes 1.72 (pipeline/heads/vince/tripo/built/fit_head.json)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, the eyeballs' stored normals (public/assets/men/vince-head.rough.glb) > every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+faces: Vince's rough head, eyeball_L: 241 points, least (stored normal . outward from the node's origin) 0.202, 0 not outward; 24 doubled places, all 23.625 to 23.625 degrees from the axis fitted through them; the ball's +z stands 1.029 degrees off that axis, the build writes 1.03 (pipeline/heads/vince/tripo/built/fit_head.json)
+faces: Vince's rough head, eyeball_R: 241 points, least (stored normal . outward from the node's origin) 0.166, 0 not outward; 24 doubled places, all 22.125 to 22.125 degrees from the axis fitted through them; the ball's +z stands 1.779 degrees off that axis, the build writes 1.78 (pipeline/heads/vince/tripo/built/fit_head.json)
+
+stdout | tests/faces.head.vince.test.ts > Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band > seed 2: his greatest jawOpen stays under the weight at which the step is whole
+faces: Vince's jaw, seed 2, stepped: 67300 ticks, 0 of them with his action laugh; greatest jawOpen 0.3137 at tick 19057 (line D5.08, action idle); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+faces: Vince's jaw, seed 2, smooth: 67300 ticks, 0 of them with his action laugh; greatest jawOpen 0.3137 at tick 19059 (line D5.08, action idle); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+
+stdout | tests/faces.head.vince.test.ts > Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band > seed 1987: his greatest jawOpen stays under the weight at which the step is whole
+faces: Vince's jaw, seed 1987, stepped: 114162 ticks, 0 of them with his action laugh; greatest jawOpen 0.3137 at tick 63485 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+faces: Vince's jaw, seed 1987, smooth: 114162 ticks, 0 of them with his action laugh; greatest jawOpen 0.3294 at tick 63485 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+
+stdout | tests/faces.head.vince.test.ts > Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band > seed 3: his greatest jawOpen stays under the weight at which the step is whole
+faces: Vince's jaw, seed 3, stepped: 96654 ticks, 0 of them with his action laugh; greatest jawOpen 0.3137 at tick 26618 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+faces: Vince's jaw, seed 3, smooth: 96654 ticks, 0 of them with his action laugh; greatest jawOpen 0.3294 at tick 26618 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+
+ ❯  unit  tests/faces.head.vince.test.ts (47 tests | 12 failed) 43032ms
+     ✓ names its parts point by point, and carries every shape his faces use 166ms
+     ✓ a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes 112ms
+     ✓ in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle 111ms
+     × the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them 275ms
+     × in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it 148ms
+     × at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1)) 177ms
+     × at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2)) 558ms
+     × in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin 306ms
+     ✓ at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2)) 216ms
+     ✓ at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2)) 203ms
+     × at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2)) 1148ms
+     ✓ every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a)) 232ms
+     ✓ at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A) 146ms
+     ✓ at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial) 294ms
+     ✓ the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted  754ms
+     ✓ no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces  488ms
+     ✓ names its parts point by point, and carries every shape his faces use 45ms
+     ✓ a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes 22ms
+     ✓ in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle 40ms
+     × the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them 65ms
+     × in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it 26ms
+     × at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1)) 48ms
+     × at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2)) 129ms
+     × in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin 75ms
+     ✓ at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2)) 121ms
+     ✓ at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2)) 89ms
+     ✓ at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))  531ms
+     ✓ every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a)) 73ms
+     × at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A) 38ms
+     ✓ at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial) 67ms
+     ✓ the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted 125ms
+     ✓ no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces 154ms
+     ✓ the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes 45ms
+     ✓ a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069) 138ms
+     ✓ no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2)) 192ms
+     ✓ the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes 11ms
+     ✓ the 40 front rows of the rough hairline hold 4 texels a square millimetre or more at the middle, in the one colour picture (lead's B1696 (3)) 16ms
+     ✓ a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069) 38ms
+     ✓ no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2)) 67ms
+     ✓ the rough head's one material reads its roughness from a picture on the second unwrapping, and no metal 2ms
+     ✓ a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1 27ms
+     ✓ the rough file is 4 draws, 1 of them casting, and under 14,000 triangles 8ms
+     ✓ every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim 91ms
+     ✓ every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim 25ms
+     ✓ seed 2: his greatest jawOpen stays under the weight at which the step is whole  9540ms
+     ✓ seed 1987: his greatest jawOpen stays under the weight at which the step is whole  14289ms
+     ✓ seed 3: his greatest jawOpen stays under the weight at which the step is whole  11554ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+
+- Expected
++ Received
+
+@@ -1,17 +1,17 @@
+  {
+    "laugh": {
+      "eye": true,
+      "face": true,
+-     "outside": true,
++     "outside": false,
+      "slope": true,
+      "thick": true,
+    },
+    "rest": {
+      "eye": true,
+      "face": true,
+-     "outside": true,
++     "outside": false,
+      "slope": true,
+      "thick": true,
+    },
+    "scowl": {
+      "eye": true,
+
+ ❯ tests/faces.head.vince.test.ts:579:20
+    577|         rows[name] = { eye: true, face: true, thick: Math.abs(thick - …
+    578|       }
+    579|       expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k…
+       |                    ^
+    580|     });
+    581|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+AssertionError: expected -0.0019411381716997356 to be greater than or equal to -0.0003
+ ❯ tests/faces.head.vince.test.ts:593:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+AssertionError: expected { …(11) } to deeply equal { …(11) }
+
+- Expected
++ Received
+
+@@ -7,15 +7,15 @@
+      "lowerTeeth": 0,
+      "upperTeeth": 0,
+    },
+    "0.2": {
+      "lowerTeeth": 0,
+-     "upperTeeth": 0,
++     "upperTeeth": 2,
+    },
+    "0.3": {
+      "lowerTeeth": 0,
+-     "upperTeeth": 0,
++     "upperTeeth": 2,
+    },
+    "0.4": {
+      "lowerTeeth": 0,
+      "upperTeeth": 0,
+    },
+
+ ❯ tests/faces.head.vince.test.ts:662:23
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+
+- Expected
++ Received
+
+@@ -2,12 +2,12 @@
+    "0.0": 0,
+    "0.1": 0,
+    "0.2": 0,
+    "0.3": 0,
+    "0.4": 0,
+-   "0.5": 0,
+-   "0.6": 0,
+-   "0.7": 0,
+-   "0.8": 0,
+-   "0.9": 0,
+-   "1.0": 0,
++   "0.5": 3,
++   "0.6": 6,
++   "0.7": 9,
++   "0.8": 13,
++   "0.9": 13,
++   "1.0": 13,
+  }
+
+ ❯ tests/faces.head.vince.test.ts:716:20
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+
+- Expected
++ Received
+
+  {
+    "rest": {
+-     "free": true,
++     "free": false,
+      "lower": true,
+      "upper": true,
+    },
+    "scowl": {
+-     "free": true,
++     "free": false,
+      "lower": true,
+      "upper": true,
+    },
+    "sideEye": {
+-     "free": true,
++     "free": false,
+      "lower": true,
+      "upper": true,
+    },
+    "smile": {
+-     "free": true,
++     "free": false,
+      "lower": true,
+      "upper": true,
+    },
+  }
+
+ ❯ tests/faces.head.vince.test.ts:735:20
+    733|         rows[name] = { upper: upper.m <= stick.radius, lower: lower.m …
+    734|       }
+    735|       expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k…
+       |                    ^
+    736|     });
+    737|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "his resting face, the front": 0,
+    "his resting face, the proofs' eye": 0,
+    "no weight at all, the front": 0,
+-   "no weight at all, the proofs' eye": 0,
++   "no weight at all, the proofs' eye": 38,
+  }
+
+ ❯ tests/faces.head.vince.test.ts:1011:21
+    1009|           light[`${said}, ${view === "front" ? "the front" : "the proo…
+    1010|         }
+    1011|       expect(light).toEqual({ "his resting face, the front": 0, "his r…
+       |                     ^
+    1012|     });
+    1013|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+
+- Expected
++ Received
+
+@@ -1,17 +1,17 @@
+  {
+    "laugh": {
+      "eye": true,
+      "face": true,
+-     "outside": true,
++     "outside": false,
+      "slope": true,
+      "thick": true,
+    },
+    "rest": {
+      "eye": true,
+      "face": true,
+-     "outside": true,
++     "outside": false,
+      "slope": true,
+      "thick": true,
+    },
+    "scowl": {
+      "eye": true,
+@@ -21,10 +21,10 @@
+      "thick": true,
+    },
+    "sideEye": {
+      "eye": true,
+      "face": true,
+-     "outside": true,
++     "outside": false,
+      "slope": true,
+      "thick": true,
+    },
+  }
+
+ ❯ tests/faces.head.vince.test.ts:579:20
+    577|         rows[name] = { eye: true, face: true, thick: Math.abs(thick - …
+    578|       }
+    579|       expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k…
+       |                    ^
+    580|     });
+    581|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+AssertionError: expected -0.002463274823649165 to be greater than or equal to -0.0003
+ ❯ tests/faces.head.vince.test.ts:593:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+AssertionError: expected { …(11) } to deeply equal { …(11) }
+
+- Expected
++ Received
+
+@@ -7,11 +7,11 @@
+      "lowerTeeth": 0,
+      "upperTeeth": 0,
+    },
+    "0.2": {
+      "lowerTeeth": 0,
+-     "upperTeeth": 0,
++     "upperTeeth": 2,
+    },
+    "0.3": {
+      "lowerTeeth": 0,
+      "upperTeeth": 0,
+    },
+
+ ❯ tests/faces.head.vince.test.ts:662:23
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+
+- Expected
++ Received
+
+  {
+    "0.0": 0,
+    "0.1": 0,
+    "0.2": 0,
+-   "0.3": 0,
+-   "0.4": 0,
+-   "0.5": 0,
+-   "0.6": 0,
+-   "0.7": 0,
+-   "0.8": 0,
+-   "0.9": 0,
+-   "1.0": 0,
++   "0.3": 5,
++   "0.4": 9,
++   "0.5": 13,
++   "0.6": 13,
++   "0.7": 13,
++   "0.8": 13,
++   "0.9": 13,
++   "1.0": 13,
+  }
+
+ ❯ tests/faces.head.vince.test.ts:716:20
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL   unit  tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+Error: Expect test to fail
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 31 passed | 4 expected fail (47)
+   Start at  03:11:05
+   Duration  44.82s (transform 1.23s, setup 0ms, import 1.60s, tests 43.03s, environment 0ms)
+
