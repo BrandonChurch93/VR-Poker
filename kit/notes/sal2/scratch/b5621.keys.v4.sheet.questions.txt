@@ -1,0 +1,11 @@
+STRIP sal_keys_b5544 (ONE picture). The dealer, Sal, takes the staked keys from the middle of the table and brings them to his money; seen from the player's seat. 4 rows; each row has cell 1 and cell 2; each cell shows 6 steps of the same take in order (step 1 to step 6: left to right, the top line first). The steps are the same moments in every cell (0.17, 0.33, 0.48, 0.73, 0.97, 1.13 s after the take begins). Cells are as drawn, not scaled. Two readers who have read no sheet of the keys before; each alone; from the picture alone.
+
+Answer for every row and for each cell of it (name row, cell, step):
+Q1. THE KEYS. In which steps do you see the keys, and where (middle of the table, on the way, at his money, not seen)?
+Q2. THE HAND AGAINST THE KEYS. In each step where the keys have left the middle: is a hand of his at the keys (on or over them), near them but not at them, or is no hand at them? Name every step where the keys are away from the middle with no hand at them.
+Q3. THE HAND AGAINST THE FELT. In any step does his hand or a finger go into the felt, the cards or his money? In any step does the hand hang over the felt with a gap you can see between the hand and the keys it carries? Say which and what you see.
+Q4. THE WRIST. In any step does the hand stand to the forearm in a way a wrist does not bend (sideways, back, or twisted)? Say the step and what you see. If you cannot tell from the picture, say so.
+Q5. THE ARM'S LENGTH. In any step does the arm look longer or shorter than in the other steps of the same cell, or the shoulder or the elbow stand where an arm does not put it? Say the step and what you see.
+Q6. What differs between cell 1 and cell 2 of the row, in plain words? (Not which you like.)
+Q7. Anything else you see in the hand, the arm, the keys or their shadow.
+Q8. (the standing rule of the sheets, word for word as it stands in my notes; this strip does not show the collar's facing, so the answer may be "not shown"): "the facing's width is measured by the rule of two edges (left 27 px, 0.126 W; right 21 px, 0.098 W; W 214 px on the copy)".

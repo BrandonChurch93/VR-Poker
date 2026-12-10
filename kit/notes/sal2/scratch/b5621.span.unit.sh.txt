@@ -1,0 +1,17 @@
+#!/bin/bash
+# SCRATCH B5575 (2) / B5595 (2): my unit files once on the merge 688796ad and once on the export's commit c43575a4, then the b707 file alone on f2b398c5.
+cd /home/user/workspace/vr; D=/tmp/k/span
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+: > $D/state
+for c in 688796ad7 c43575a49b19d9dfaaabb736e3d3fdecc63d8973; do
+  s=${c:0:8}
+  git checkout -q --detach $c || { echo "CHECKOUT FAILED $c" >> $D/state; exit 1; }
+  echo "START $(git rev-parse HEAD) status $(git status --short | wc -l) $(now)" >> $D/state
+  npx tsc --noEmit; x=$?; echo "TSC $x $(now)" >> $D/state
+  npx vitest run tests/scene.sal. tests/world.sal. --project unit --reporter=default --reporter=json --outputFile.json=$D/unit.$s.json > $D/unit.$s.log 2>&1; x=$?
+  echo "UNIT $s EXIT $x $(now)" >> $D/state
+done
+git checkout -q --detach f2b398c5916ff5d9764697de7266f2c4c2a666c9 && { npx vitest run tests/scene.sal.b707-sip-look.test.ts --project unit --reporter=default --reporter=json --outputFile.json=$D/b707.f2b398c5.json > $D/b707.f2b398c5.log 2>&1; x=$?; echo "B707 on f2b398c5 EXIT $x $(now)" >> $D/state; }
+git checkout -q agent/sal2-keys-trial; echo "BACK $(git rev-parse --short HEAD) status $(git status --short | wc -l) $(now)" >> $D/state
+echo ALLDONE >> $D/state

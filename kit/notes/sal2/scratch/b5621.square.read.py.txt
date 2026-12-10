@@ -1,0 +1,21 @@
+# SCRATCH B5448 (5): mean RGB of the pocket square's px per still of lights.mjs
+import json, sys, glob, os, numpy as np
+from PIL import Image
+D='/tmp/k/square/d'; W,H=1280,960
+mask=np.zeros(W*H,bool); mask[json.load(open(D+'/mask.json'))]=True; mask=mask.reshape(H,W)
+ys,xs=np.nonzero(mask); print('mask px',mask.sum(),'x',xs.min(),xs.max(),'y',ys.min(),ys.max())
+tab={l['i']:l for l in json.load(open(D+'/lights.json'))['tab']}
+def lin(c): c=c/255.0; return np.where(c<=0.04045,c/12.92,((c+0.055)/1.055)**2.4)
+res={}
+for f in sorted(glob.glob(D+'/*.png')):
+    n=os.path.basename(f)[:-4]; a=np.asarray(Image.open(f).convert('RGB')).astype(float)
+    if a.shape[:2]!=(H,W): print(n,'size',a.shape); continue
+    px=a[mask]; m=px.mean(0); l=lin(px).mean(0)
+    res[n]=(m,l)
+    nm=''
+    if n.startswith('only') or n.startswith('without'):
+        i=int(n[-2:]); t=tab[i]; nm=f"{t['type']} {t['name'].replace('world.light.','')} {t['intensity']:.2f} {t['color']}"
+    print(f"{n:10s} RGB {m[0]:6.1f} {m[1]:6.1f} {m[2]:6.1f}  lin*1000 {l[0]*1000:6.1f} {l[1]*1000:6.1f} {l[2]*1000:6.1f}  {nm}")
+if 'all' in res:
+    s=sum(res[k][1] for k in res if k.startswith('only')); 
+    print('sum of onlys lin*1000',(s*1000).round(1),' all',(res['all'][1]*1000).round(1),' none',(res['none'][1]*1000).round(1))

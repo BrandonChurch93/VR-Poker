@@ -1,0 +1,11 @@
+# SCRATCH B5448 (4): null.py: the base drawn twice (n_base_* now, s_base_* of 1:49 to 2:00 PM), close eye, ticks 0 and 58, both tiers: px that differ.
+import numpy as np, hashlib
+from PIL import Image
+for t in ('rough', 'film'):
+    for k in (0, 58):
+        out = []
+        for w in ('still', 'ids'):
+            a = f'/tmp/k/gap/d/n_base_{t}_close_t{k}/{t}.{w}.png'; b = f'/tmp/k/gap/d/s_base_{t}_close_t{k}/{t}.{w}.png'
+            A = np.asarray(Image.open(a).convert('RGB')).astype(int); B = np.asarray(Image.open(b).convert('RGB')).astype(int)
+            out.append(f"{w}: px differ {int((A != B).any(2).sum())} of {A.shape[0] * A.shape[1]}, most {int(np.abs(A - B).max())}, files equal {hashlib.sha256(open(a,'rb').read()).digest() == hashlib.sha256(open(b,'rb').read()).digest()}")
+        print(f'NULL {t} close t{k}:', '; '.join(out))

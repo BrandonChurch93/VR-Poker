@@ -1,0 +1,103 @@
+// SCRATCH B5621 (3): ONE read in Node, no build, no mend. night.first, seed 7, the keys' part as drawn:
+//  (1) per tick the room distance shoulder to elbow and elbow to wrist (does a bone change length), and the same in the
+//      flat picture of the seat's eye where env KEYSARM_CAM names the eye's numbers (from the page, by age);
+//  (2) the right hand's bones against his money (the stacks and the roll as the world holds them) at ages 58 and 68 and over ticks 40 to 84;
+//  (3) how far his chest and his head are turned from rest at the kept ages (beside the collar's question).
+import fs from "node:fs";
+import * as THREE from "three";
+import { afterEach, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { kindOf } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
+import { readTheList } from "../src/sound/testing/listread";
+
+const AGES = [10, 20, 29, 44, 58, 68];
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const mm = (x: number) => (x * 1000).toFixed(1);
+it("the arm's bones, the hand against his money, the lean", async () => {
+  await readTheList();
+  const tier = (process.env.KEYSARM_TIER ?? "film") as "film" | "rough";
+  const cams: Record<string, { fov: number; aspect: number; at: number[]; q: number[]; W: number; H: number }> = process.env.KEYSARM_CAM ? JSON.parse(fs.readFileSync(process.env.KEYSARM_CAM, "utf8")) : {};
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  const un = registerSalHandSteps(man, config); off.push(un);
+  const night = startNight({ preset: "night.first", seed: 7, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  while (!(world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost")) night.engine.step(1);
+  const lost = world.tick;
+  const hand = man.root.getObjectByName("hand_R")!;
+  const chain: THREE.Object3D[] = [hand]; for (let o = hand.parent; o && chain.length < 6; o = o.parent) chain.push(o);
+  console.log(`ARM ${tier}: keys_lost ${lost}; the chain up from hand_R: ${chain.map((o) => o.name || o.type).join(" < ")}; all bones named _R: ${man.bones.filter((o) => /_R$/.test(o.name)).map((o) => o.name).join(", ")}; spine and head bones: ${man.bones.filter((o) => /spine|chest|neck|head|hips|pelvis/i.test(o.name)).map((o) => o.name).join(", ")}`);
+  const fingers = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little|pinky/.test(o.name));
+  const money = (world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.owner === "Sal");
+  const v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), sc = new THREE.Vector3(), q = new THREE.Quaternion();
+  const px = (age: number, p: THREE.Vector3): [number, number] | null => {
+    const c = cams[String(age)]; if (!c) return null;
+    const cam = new THREE.PerspectiveCamera(c.fov, c.aspect, 0.01, 100); cam.position.fromArray(c.at); cam.quaternion.fromArray(c.q); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
+    const n = p.clone().project(cam); return [(n.x + 1) / 2 * c.W, (1 - n.y) / 2 * c.H];
+  };
+  const seg: number[][] = chain.slice(1).map(() => []); const scales: number[][] = chain.map(() => []);
+  const rest: Record<string, THREE.Quaternion> = {};
+  const under: string[] = [];
+  let leastOver = { h: 9, bone: "", age: -1, piece: "" }, inside = 0; const insideAt: string[] = [];
+  for (let age = -1; age <= 90; age++) {
+    man.drawAt(world, world.tick); man.root.updateMatrixWorld(true);
+    chain.forEach((o, i) => { o.getWorldScale(sc); scales[i]!.push(sc.x, sc.y, sc.z); if (i > 0) { chain[i - 1]!.getWorldPosition(a); o.getWorldPosition(b); seg[i - 1]!.push(a.distanceTo(b)); } });
+    if (age === -1) for (const o of man.bones) if (/spine|chest|neck|head/i.test(o.name)) rest[o.name] = o.getWorldQuaternion(new THREE.Quaternion());
+    if (AGES.includes(age) || [-1, 0, 3, 6, 59, 60, 61, 62, 63, 64, 66, 76, 84, 90].includes(age)) {
+    { const ms: string[] = []; man.root.traverse((o) => { const m = o as THREE.Mesh; const d = m.morphTargetDictionary; if (m.isMesh && d && typeof d.collarYield === "number" && m.morphTargetInfluences) ms.push(`${m.name} ${m.morphTargetInfluences[d.collarYield]!.toFixed(3)}`); });
+        const hq = man.root.getObjectByName("head")!.getWorldQuaternion(new THREE.Quaternion()); const f = new THREE.Vector3(0, 0, 1).applyQuaternion(hq); const cq = man.root.getObjectByName("chest")!.getWorldQuaternion(new THREE.Quaternion()); const cf = new THREE.Vector3(0, 0, 1).applyQuaternion(cq);
+        console.log(`COLLAR ${tier} age ${age}: the morph collarYield stands at: ${ms.join(", ") || "no mesh carries it"}; the head's forward line points ${(Math.atan2(-f.y, Math.hypot(f.x, f.z)) * 180 / Math.PI).toFixed(1)} deg down, the chest's ${(Math.atan2(-cf.y, Math.hypot(cf.x, cf.z)) * 180 / Math.PI).toFixed(1)} deg down`); }
+    }
+    if (AGES.includes(age)) {
+      const line: string[] = [];
+      for (let i = 1; i < chain.length; i++) { chain[i - 1]!.getWorldPosition(a); chain[i]!.getWorldPosition(b); const pa = px(age, a), pb = px(age, b); line.push(`${chain[i]!.name} to ${chain[i - 1]!.name} ${mm(a.distanceTo(b))} mm${pa && pb ? `, flat ${Math.hypot(pa[0] - pb[0], pa[1] - pb[1]).toFixed(1)} px (${chain[i]!.name} at ${pb[0].toFixed(0)}, ${pb[1].toFixed(0)}; ${chain[i - 1]!.name} at ${pa[0].toFixed(0)}, ${pa[1].toFixed(0)})` : ""}`); }
+      const turn = Object.keys(rest).map((n) => { man.root.getObjectByName(n)!.getWorldQuaternion(q); return `${n} ${(q.angleTo(rest[n]!) * 180 / Math.PI).toFixed(1)}`; });
+      { chain[0]!.getWorldPosition(a); chain[2]!.getWorldPosition(b); chain[1]!.getWorldPosition(v); const pa = px(age, a), pb = px(age, b); const e1 = a.clone().sub(v), e2 = b.clone().sub(v);
+        console.log(`SPAN ${tier} age ${age}: ${chain[2]!.name} (shoulder joint) to ${chain[0]!.name} (wrist) in the room ${mm(a.distanceTo(b))} mm, elbow's angle ${(e1.angleTo(e2) * 180 / Math.PI).toFixed(1)} deg${pa && pb ? `, flat ${Math.hypot(pa[0] - pb[0], pa[1] - pb[1]).toFixed(1)} px` : ""}`); }
+      console.log(`ARM ${tier} age ${age} (tick ${world.tick}): ${line.join("; ")} | turned from rest (deg): ${turn.join(", ")}`);
+    }
+    if (age >= 40 && age <= 84) {
+      for (const f of fingers) {
+        f.getWorldPosition(v);
+        for (const t of money) {
+          const size = kindOf(t.kind).size; const loc = v.clone().sub(new THREE.Vector3(t.p[0], t.p[1], t.p[2])).applyQuaternion(new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert());
+          if (Math.abs(loc.x) <= size[0] / 2 && Math.abs(loc.z) <= size[2] / 2) {
+            const h = loc.y - size[1] / 2;
+            if (h < leastOver.h) leastOver = { h, bone: f.name, age, piece: t.id };
+            if (h < 0 && loc.y > -size[1] / 2) { inside++; if (insideAt.length < 12) insideAt.push(`age ${age} ${f.name} in ${t.id} ${mm(h)}`); }
+          }
+        }
+      }
+      { let n = 0, lo = 9, lob = ""; const names: string[] = [];
+        for (const f of fingers) { f.getWorldPosition(v); let top = -9;
+          for (const t of money) { const size = kindOf(t.kind).size; const loc = v.clone().sub(new THREE.Vector3(t.p[0], t.p[1], t.p[2])).applyQuaternion(new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert()); if (Math.abs(loc.x) <= size[0] / 2 && Math.abs(loc.z) <= size[2] / 2) top = Math.max(top, t.p[1] + size[1] / 2); }
+          if (top > -9) { const h = v.y - top; if (h < lo) { lo = h; lob = f.name; } if (h < 0) { n++; names.push(f.name); } } }
+        under.push(`${age}: ${lo === 9 ? "none over" : `${mm(lo)} ${lob}`}${n ? ` [${n} under: ${names.join(",")}]` : ""}`); }
+      if (age === 58 || age === 68) {
+        let low = { h: 9, bone: "", piece: "" }; const tips: string[] = [];
+        for (const f of fingers) { f.getWorldPosition(v); const p2 = px(age, v); if (/3_R$|4_R$/.test(f.name) && p2) tips.push(`${f.name} ${p2[0].toFixed(0)},${p2[1].toFixed(0)} y ${mm(v.y - TABLE.feltY)}`);
+          for (const t of money) { const size = kindOf(t.kind).size; const loc = v.clone().sub(new THREE.Vector3(t.p[0], t.p[1], t.p[2])).applyQuaternion(new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert()); if (Math.abs(loc.x) <= size[0] / 2 && Math.abs(loc.z) <= size[2] / 2) { const h = loc.y - size[1] / 2; if (h < low.h) low = { h, bone: f.name, piece: t.id }; } } }
+        for (const t of money) { const size = kindOf(t.kind).size; let lo = { h: 9, bone: "", out: 0 }, near = { d: 9, bone: "", h: 0 };
+          for (const f of fingers) { f.getWorldPosition(v); const loc = v.clone().sub(new THREE.Vector3(t.p[0], t.p[1], t.p[2])).applyQuaternion(new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert()); const h = loc.y - size[1] / 2; const out = Math.hypot(Math.max(0, Math.abs(loc.x) - size[0] / 2), Math.max(0, Math.abs(loc.z) - size[2] / 2)); if (h < lo.h) lo = { h, bone: f.name, out }; if (out < near.d) near = { d: out, bone: f.name, h }; }
+          if (process.env.KEYSARM_PIECES) console.log(`MONEY ${tier} age ${age} piece ${t.id} (${t.kind}): of all ${fingers.length} bones, footprint or not, the lowest against its top plane ${mm(lo.h)} mm (${lo.bone}, ${mm(lo.out)} mm outside its footprint); the nearest to its footprint ${near.bone} (${mm(near.d)} mm outside, ${mm(near.h)} mm over its top plane)`); }
+        console.log(`MONEY ${tier} age ${age}: of ${fingers.length} right-hand bones the least height over a piece of his money it stands over: ${low.h === 9 ? "none stands over his money" : `${mm(low.h)} mm (${low.bone} over ${low.piece})`}; last finger bones in the picture (px) and over the felt (mm): ${tips.join("; ")}`);
+      }
+    }
+    night.engine.step(1);
+  }
+  const span = (x: number[]) => `${mm(Math.min(...x))} to ${mm(Math.max(...x))} mm (range ${(1000 * (Math.max(...x) - Math.min(...x))).toFixed(3)})`;
+  chain.slice(1).forEach((o, i) => console.log(`BONE ${tier} ${o.name} to ${chain[i]!.name}, ages -1 to 90 (92 ticks): ${span(seg[i]!)}`));
+  console.log(`SCALE ${tier}: the world scale of ${chain.map((o) => o.name).join(", ")} over the 92 ticks: ${scales.map((s) => `${Math.min(...s).toFixed(5)}..${Math.max(...s).toFixed(5)}`).join("; ")}`);
+  console.log(`MONEY ${tier}: Sal's pieces: ${money.map((t) => `${t.id} at ${t.p.map((x) => mm(x)).join(",")} (over the felt ${mm(t.p[1] - TABLE.feltY)}), size ${kindOf(t.kind).size.map((x) => mm(x)).join("x")}, where ${t.where}`).join(" | ")}`);
+  console.log(`MONEY ${tier}, ages 40 to 84: the least height of a right-hand bone over a piece it stands over: ${leastOver.h === 9 ? "none over his money" : `${mm(leastOver.h)} mm (${leastOver.bone}, age ${leastOver.age}, ${leastOver.piece})`}; bone places inside a piece's box: ${inside}${insideAt.length ? ": " + insideAt.join("; ") : ""}`);
+  console.log(`UNDER ${tier}, per age 40 to 84: the least height (mm) of a right-hand bone over the top of the money piled at its place, and the bones under that top: ${under.join(" | ")}`);
+  expect(1).toBe(1);
+}, 600_000);
