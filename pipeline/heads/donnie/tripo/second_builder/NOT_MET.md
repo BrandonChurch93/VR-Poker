@@ -2328,3 +2328,14 @@ STATED:
 A third brow trial in words (b6 = rule K), NOT built: the lead's word for ONE build was spent on b4 (B5770 (3)). Its bars would
 be b4's seven as written at 3:05 AM, unchanged, bar 6's seat line among them (ours nearer over 3 mm not more than standing:
 0, 0 at 26.3 and at 13.3). No bar is moved. No build before the lead's word.
+
+## 3:38 AM MT, Dec 10: b5's seat line at 13.3 added to its bars BEFORE any build (B5784 (3))
+
+B5784 (3:37 AM): the lead's word for ONE scratch build of b5, the rough alone, on the words and bars pushed at 0bf586429, its
+tool pushed before its run; no film byte changes. Added to bar 6 by the lead's word, before the build; no bar is taken away
+or moved:
+- 6 (added line). From the seat at 13.3: px where the rough stands nearer than his file by over 3 mm: 0 and 0, as the standing
+  rough reads (MEASURED, job 1024, seat_px_13: 0, 0; his nearer over 3 mm there 3,892 and 2,302). The 26.3 line stands as
+  written (0 and 0).
+- If the seat line reads red: the build ends unnamed, I mail where its px lie, and no second build is spent on it (B5784 (3)).
+Before the build, a count in memory by `brow_move_arithmetic_from_the_seat.py` on the standing rough (no file written).
