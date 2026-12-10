@@ -258,3 +258,21 @@ So of the three: the first fails the closing by its index (5.2 mm) and has its p
 closing by its little finger (8.6 mm) and the palm's 12.6; the third closes clear on both tiers but its palm stands
 19.2 mm off, it holds one place of 61 by the sleeve, and one of its fingers is before the housing's front. The reach
 is NOT MET on all three (0.666 m at the least against 0.56 m).
+
+## The way in and the rise after the let-go, first- and third-ranked holds, 21:15 MT
+
+MEASURED by hands_unit_twentyfive with the same probe, the camera without paper, both tiers, no build. How a script's
+hand takes a camera by the wrap as the source has it (src/hands/sources/scripted.ts, "THE WAY IN TO A CAMERA'S WRAP"):
+the open hand comes to a place straight over its seat, comes straight down, closes, and lifts; the let-go opens the
+fingers at the place and rises straight up. So the way in and the rise are one line read once: the open hand (curls
+0.05, 0.08, 0.1, 0.1, 0.1) from 120 mm over the seat down to it, every 3 mm, the camera standing on its base (straight
+down is the camera's own -y), the thumb not round and round as the hold has it. The closing and the opening are the
+read above (the five curls by one share), the same way forward and back.
+- First-ranked: no skin point inside the camera on the line, either tier, either thumb; at the seat the open hand
+  stands 9.2 mm clear and its lowest skin 69.4 mm over the base's bottom. So on this hold only the closing and the
+  opening are NOT MET (the index's last joint through the top, 5.2 mm).
+- Third-ranked: no skin point inside on the line, either tier, either thumb; at the seat the open hand stands 14.7 mm
+  clear; its lowest skin 103.5 mm over the base's bottom with the thumb not round (the whole open hand over the top
+  face, 8.1 mm over it) and 55.5 mm with the thumb round.
+Not read: the same line with the camera at the half turn on the table among the standing things (the sum's places
+read that for the arm and the sleeve, not for the drawn skin), and any way in other than straight down.
