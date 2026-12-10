@@ -1,0 +1,19 @@
+B5794 (4b): the cigar in the two head FILES as they lie (the file's own scale; the joined man draws the cigar 1.55 times this: see b5794.ember.txt)
+film nodes named cigar: [('cigar', True, 'head', 0)]
+rough nodes named cigar: [('cigar', True, 'head', 1), ('cigar_3', True, 'cigar', 0)]
+   film cigar primitive clay_cigar.001 288 points
+   film cigar primitive clay_band.001 192 points
+   film cigar primitive clay_ember.001 129 points
+   film cigar primitive clay_ash.001 132 points
+film : cigar node scale to the room 1.0000; box in the cigar's own axes, mm in the room: [91.29, 36.57, 78.49]; the long side is axis x
+film : the cigar's own long line stands 38.40 degrees off that axis
+film : the measure's tip to the ember points' mean 31.72 mm; to the middle of the ember points' box 31.37 mm; to the mean of the points within 0.5 (own units) of the far end along the cigar's own line 32.20 mm
+film : tip minus the ember box's middle, in the cigar's own axes, mm: [7.6, 6.24, -29.79] ; in the room at the file's rest: [7.6, 6.24, -29.79]
+film : the ember points: 129 ; their box, mm: [15.2, 23.73, 18.91] ; cigar length along its own line 98.83 mm
+   rough cigar primitive clay_cigar_atlas 506 points
+   rough cigar_3 primitive clay_ember 129 points
+rough : cigar node scale to the room 1.0000; box in the cigar's own axes, mm in the room: [91.29, 36.57, 78.49]; the long side is axis x
+rough : the cigar's own long line stands 38.42 degrees off that axis
+rough : the measure's tip to the ember points' mean 31.72 mm; to the middle of the ember points' box 31.37 mm; to the mean of the points within 0.5 (own units) of the far end along the cigar's own line 32.20 mm
+rough : tip minus the ember box's middle, in the cigar's own axes, mm: [7.6, 6.24, -29.79] ; in the room at the file's rest: [7.6, 6.24, -29.79]
+rough : the ember points: 129 ; their box, mm: [15.2, 23.73, 18.91] ; cigar length along its own line 98.85 mm

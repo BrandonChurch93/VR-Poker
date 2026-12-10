@@ -1,0 +1,20 @@
+  rough mesh cigar materials clay_cigar_atlas points 506 groups 1
+  rough mesh cigar_3 materials clay_ember points 129 groups 1
+rough: the measure's tip in the room [155.81, 1132.31, -544.69] mm; places.json cigarTip [155.80, 1132.30, -544.70]; apart 0.016 mm
+rough: the cigar's root by the measure [14.49, 1125.01, -545.68]; the cigar's own long line stands 38.42 deg off the measure's root-to-tip line; length along its own line 153.22 mm; root-to-tip by the measure 141.51 mm
+rough: the ember points' box middle (129 points) [144.72, 1114.51, -501.04]; from the measure's tip 48.42 mm, tip minus it [11.09, 17.80, -43.65] (x, y up, z)
+rough: the ember points' mean (129 points) [146.15, 1114.16, -500.02]; from the measure's tip 49.17 mm, tip minus it [9.66, 18.15, -44.66] (x, y up, z)
+rough: the cigar's far end ring (all points within 0.5 mm of the far end along its own line), its mean (66 points) [147.43, 1113.86, -499.08]; from the measure's tip 49.91 mm, tip minus it [8.37, 18.45, -45.61] (x, y up, z)
+rough: the ember's outer ring (ember points within 0.5 mm of their far end), its mean (33 points) [147.43, 1113.86, -499.08]; from the measure's tip 49.91 mm, tip minus it [8.37, 18.45, -45.61] (x, y up, z)
+rough: the ember's inner ring (ember points within 0.5 mm of their near end), its mean (14 points) [145.44, 1116.60, -502.04]; from the measure's tip 46.62 mm, tip minus it [10.36, 15.71, -42.65] (x, y up, z)
+  film mesh cigar_1 materials clay_cigar.001 points 288 groups 1
+  film mesh cigar_2 materials clay_band.001 points 192 groups 1
+  film mesh cigar_3 materials clay_ember.001 points 129 groups 1
+  film mesh cigar_4 materials clay_ash.001 points 132 groups 1
+film: the measure's tip in the room [155.81, 1132.31, -544.69] mm; places.json cigarTip [155.80, 1132.30, -544.70]; apart 0.016 mm
+film: the cigar's root by the measure [14.49, 1125.01, -545.68]; the cigar's own long line stands 38.40 deg off the measure's root-to-tip line; length along its own line 153.19 mm; root-to-tip by the measure 141.51 mm
+film: the ember points' box middle (129 points) [144.72, 1114.51, -501.04]; from the measure's tip 48.42 mm, tip minus it [11.09, 17.80, -43.65] (x, y up, z)
+film: the ember points' mean (129 points) [146.15, 1114.16, -500.02]; from the measure's tip 49.17 mm, tip minus it [9.66, 18.15, -44.66] (x, y up, z)
+film: the cigar's far end ring (all points within 0.5 mm of the far end along its own line), its mean (33 points) [147.43, 1113.86, -499.08]; from the measure's tip 49.91 mm, tip minus it [8.37, 18.45, -45.61] (x, y up, z)
+film: the ember's outer ring (ember points within 0.5 mm of their far end), its mean (33 points) [147.43, 1113.86, -499.08]; from the measure's tip 49.91 mm, tip minus it [8.37, 18.45, -45.61] (x, y up, z)
+film: the ember's inner ring (ember points within 0.5 mm of their near end), its mean (14 points) [144.38, 1114.45, -501.28]; from the measure's tip 48.31 mm, tip minus it [11.42, 17.86, -43.40] (x, y up, z)

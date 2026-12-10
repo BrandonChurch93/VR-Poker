@@ -1,0 +1,64 @@
+cuts with the left wrist apart by more than 0.001 mm on some step: 1176 of 4620
+the first step apart (step from the cut; -1 is the sip's last step before the cut): [(-1, 1109), (0, 55), (1, 2), (2, 4), (3, 6)]
+every step apart, count of cuts: [(-1, 1109), (0, 1160), (1, 1159), (2, 1161), (3, 1156), (4, 1154), (5, 1140), (6, 1114), (7, 1090), (8, 1090)]
+at the first step apart, mm on the worst axis: least 0.026, middle 2.090, most 34.503
+by the clip ended before the idle (apart / read):
+   "ante" variant 0 0 / 84
+   "ante" variant 1 0 / 84
+   "ante" variant 2 0 / 84
+   "break a roll" variant 0 0 / 84
+   "call for the cards" variant 0 0 / 84
+   "call the ante" variant 0 0 / 84
+   "call" variant 0 0 / 84
+   "call" variant 1 0 / 84
+   "call" variant 2 0 / 84
+   "deal the draw" variant 0 72 / 84
+   "deal" variant 0 84 / 84
+   "deal" variant 1 84 / 84
+   "deal" variant 2 84 / 84
+   "dealer draws" variant 0 72 / 84
+   "fold" variant 0 0 / 84
+   "fold" variant 1 84 / 84
+   "fold" variant 2 84 / 84
+   "gather the cards" variant 0 84 / 84
+   "knock" variant 1 0 / 84
+   "knock" variant 2 0 / 84
+   "laugh" variant 2 0 / 84
+   "lean back" variant 0 0 / 84
+   "lean back" variant 1 0 / 84
+   "lean back" variant 2 0 / 84
+   "lean in" variant 0 0 / 84
+   "look at his cards" variant 0 0 / 84
+   "look at his cards" variant 1 24 / 84
+   "look at his cards" variant 2 0 / 84
+   "match the keys" variant 0 0 / 84
+   "nudge" variant 0 0 / 84
+   "offer the keys hand" variant 0 0 / 84
+   "puff his cigar" variant 0 0 / 84
+   "puff his cigar" variant 1 0 / 84
+   "puff his cigar" variant 2 0 / 84
+   "pull in the pot" variant 0 84 / 84
+   "pull in the pot" variant 1 0 / 84
+   "pull in the pot" variant 2 84 / 84
+   "push a bet" variant 0 0 / 84
+   "push a bet" variant 1 0 / 84
+   "push a bet" variant 2 0 / 84
+   "push the pot" variant 0 84 / 84
+   "raise" variant 0 0 / 84
+   "raise" variant 1 0 / 84
+   "raise" variant 2 0 / 84
+   "read a hand" variant 0 0 / 84
+   "show his cards" variant 0 0 / 84
+   "show his cards" variant 1 0 / 84
+   "show his cards" variant 2 0 / 84
+   "shuffle" variant 0 84 / 84
+   "shuffle" variant 1 84 / 84
+   "shuffle" variant 2 84 / 84
+   "square the deck" variant 0 0 / 84
+   "take a fold" variant 0 0 / 84
+   "take the keys" variant 0 0 / 84
+   "wave it back" variant 0 0 / 84
+by sip variant: [('0', 392), ('1', 392), ('2', 392)]
+('"deal" variant 0, the idle 1 steps, sip variant 0 cut on its step 1', -1, 1.933, [196.1417, 866.5776, -406.7893], [196.0944, 864.6444, -406.7664], 0, 0, [], [])
+('"deal" variant 0, the idle 2 steps, sip variant 0 cut on its step 1', -1, 2.28, [194.488, 869.9522, -420.1528], [194.4256, 867.6722, -420.1441], 0, 0, [], [])
+('"deal" variant 0, the idle 3 steps, sip variant 0 cut on its step 1', -1, 0.664, [188.3959, 887.1121, -434.7545], [188.2242, 886.8567, -434.0906], 0, 0, [], [])

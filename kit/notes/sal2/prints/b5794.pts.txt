@@ -1,0 +1,2 @@
+film points of the left forearm, cuff and hand: 2574 in [('sal_body', 1060), ('sal_buttons', 162), ('sal_jacket', 1054), ('sal_shirt', 298)] ; their box at rest, m: min [0.3445, 0.2699, -0.0481] max [0.5196, 0.8307, 0.1454]
+rough points of the left forearm, cuff and hand: 724 in [('sal_jacket', 129), ('sal_body', 595)] ; their box at rest, m: min [0.3534, 0.27, -0.0455] max [0.5199, 0.8229, 0.1458]

@@ -1,0 +1,5 @@
+nodes: film 65 rough 57 ; names in one alone: ['sal_buttons', 'sal_pocket_square', 'sal_ring', 'sal_shirt', 'sal_shoes', 'sal_tie', 'sal_trousers', 'sal_waistcoat']
+REST: nodes whose rest differs by more than 1e-6 in a number: 0
+clips: film 143 rough 143 ; names in one alone: []
+CLIPS, the most a key differs film against rough (a turn's number 0-1, a place in m; 9 = the keys are not the same count): clip | left-side bones (worst bone) | right-side bones | other bones | tracks in one file alone | tracks of other count
+clips with no key apart by more than 1e-5: 143 of 143
