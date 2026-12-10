@@ -479,3 +479,26 @@ State at 12:29 PM MT, Dec 9:
   rows whose two cells are one file (null rows); one film row
   shown again in the same order; one film pair shown again with
   its sides changed; a copy of F3 at the left of each row.
+
+## State at 9:41 PM MT, Dec 9 (u1 through chains 8, 4, 9; eyes run)
+
+- Rows after chain 8 (09c2bfa63): 174 red by value, 72 unread.
+  After chains 4 and 9 (ddd30b973): 177 red by value, 38 unread,
+  147 pass. Against s1 by name each time: 0 rows red by value on
+  u1 that pass on s1; 1 passes on u1 that is red on s1 (row 1).
+  Normals' row 27.6 (s1 27.62). Chin's four film rows red by
+  record on u1 (the copy's 19 files); their values are s1's.
+- The sheet's stills (job 0992b, 9:17 to 9:23 PM): fitted u1
+  910ee2de and the fitted standing pair on the second mouth's
+  page c72fe573a into /dev/shm/rr3/ws (u1S.film.laugh, .laugh.ss,
+  .hold, .laugh.13, .hold.13; w7S.film.laugh.13, .hold.13;
+  w7S.rough.laugh.13). Px that differ: da5c93d54.
+- The sheet's rows as given to the tool: /dev/shm/g/u1sheet/
+  sheet_rows.json (10 rows; the 13.3 box is 640,480,940,720, F3's
+  1720,425,1870,545 brought to the cell's size). NOT laid yet: it
+  is laid after the eyes' parts are read (B5572 (2)).
+- Eyes' part 5 runs since 9:23 PM. Of its 16 stills so far, the
+  10 not at the laugh are the same bytes as the standing gate's
+  (/tmp/rr/e); the 6 at the laugh differ in one box at the mouth
+  alone (26.3: 580,410 to 691,427; 13.3: 521,462 to 745,495; a
+  scratch count), none at the eyes.
