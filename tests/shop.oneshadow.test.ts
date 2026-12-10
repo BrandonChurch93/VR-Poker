@@ -11,6 +11,9 @@ import { buildShopScene, type ShopSceneDrawer } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
 import { castersOf, makeShadowShape, oneShadowShapeAsked, ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_SHADOW_SHAPE, SHADOW_SHAPE_NAME, type OneShadowShape } from "../src/shop/roughthing";
 import { WebGLShadowMap } from "three/src/renderers/webgl/WebGLShadowMap.js";
+import { lampPlaces } from "../src/scenes/room/room";
+import { neon } from "../src/scenes/room/layout";
+import { buildLights } from "../src/world/lights";
 import { tableStandIn } from "./shop.things-helper";
 
 const makeStage = (tier: "rough" | "film" = "rough"): Stage => {
@@ -87,7 +90,7 @@ const timesDrawn = (pass: Pass, at: number[]): number => {
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) for (const c of pass.cells.get(cellOf(x + i * CELL, y + j * CELL, z + k * CELL)) ?? []) if (sameTriangle(at, c.at)) n += c.sides;
   return n;
 };
-const readShadowPass = (stage: Stage): Pass => {
+const readShadowPass = (stage: Stage, lamp: THREE.Light): Pass => {
   const triangles: PassTriangle[] = [];
   let draws = 0;
   const v = new THREE.Vector3();
@@ -130,7 +133,21 @@ const readShadowPass = (stage: Stage): Pass => {
       }
     },
   };
-  // The row's own lamp: over the felt, a little off straight down, its box wide enough for a thing carried 3 m.
+  stage.scene.updateMatrixWorld(true);
+  const pass = new WebGLShadowMap(recorder as unknown as THREE.WebGLRenderer, { update: (o: THREE.Mesh) => o.geometry } as unknown as ConstructorParameters<typeof WebGLShadowMap>[1], { maxTextureSize: 4096 } as unknown as ConstructorParameters<typeof WebGLShadowMap>[2]);
+  pass.enabled = true;
+  pass.render([lamp], stage.scene as THREE.Scene, new THREE.PerspectiveCamera());
+  const cells = new Map<string, PassTriangle[]>();
+  for (const t of triangles) {
+    const key = cellOf(...middleOf(t.at));
+    const list = cells.get(key);
+    if (list) list.push(t);
+    else cells.set(key, [t]);
+  }
+  return { triangles, draws, cells };
+};
+/** The row's own lamp: over the felt, a little off straight down, its box wide enough for a thing carried 3 m. */
+const rowLamp = (): THREE.Light => {
   const lamp = new THREE.DirectionalLight(0xffffff, 1);
   lamp.castShadow = true;
   lamp.position.set(0.4, 12, 0.3);
@@ -145,20 +162,26 @@ const readShadowPass = (stage: Stage): Pass => {
   box.updateProjectionMatrix();
   lamp.updateMatrixWorld(true);
   lamp.target.updateMatrixWorld(true);
-  stage.scene.updateMatrixWorld(true);
-  const pass = new WebGLShadowMap(recorder as unknown as THREE.WebGLRenderer, { update: (o: THREE.Mesh) => o.geometry } as unknown as ConstructorParameters<typeof WebGLShadowMap>[1], { maxTextureSize: 4096 } as unknown as ConstructorParameters<typeof WebGLShadowMap>[2]);
-  pass.enabled = true;
-  pass.render([lamp], stage.scene as THREE.Scene, new THREE.PerspectiveCamera());
-  lamp.shadow.dispose();
-  const cells = new Map<string, PassTriangle[]>();
-  for (const t of triangles) {
-    const key = cellOf(...middleOf(t.at));
-    const list = cells.get(key);
-    if (list) list.push(t);
-    else cells.set(key, [t]);
-  }
-  return { triangles, draws, cells };
+  return lamp;
 };
+/**
+ * The room's own lamp and its box, as the page sets them (src/scenes/room/shapes.ts): the lights built by
+ * `buildLights` with the neon's place, then set with the lamp's and the neon's level at 1 and the bulb and the pivot
+ * where `lampPlaces()` has them with the lamp hanging at rest, on the rough tier, at the shutter's first sample. The
+ * lights hang in a group of their own, outside the scene under test.
+ */
+const roomLamp = (): THREE.Light => {
+  const parent = new THREE.Group();
+  const lights = buildLights(parent, [neon.at[0], neon.at[1], neon.at[2]]);
+  const places = lampPlaces();
+  lights.set({ lamp: 1, neon: 1, bulb: places.bulb, pivot: places.pivot }, { ...frame(1), tick: 1, shutter: 0, next: null, tier: "rough" } as unknown as FrameInfo);
+  parent.updateMatrixWorld(true);
+  return lights.lamp;
+};
+const LAMPS: readonly [string, () => THREE.Light][] = [
+  ["", rowLamp],
+  ["; under the room's own lamp and its box as the page sets them", roomLamp],
+];
 /** The same room with the one shadow shape and the one still shape both asked off: every bought thing casts by its own shapes and by nothing else. */
 const builtOwnShapes = (): { stage: Stage; drawer: ShopSceneDrawer; world: World } => {
   const stage = makeStage("rough");
@@ -343,86 +366,98 @@ describe("one shadow-only shape for the resting bought things (B719, 2; B803)", 
     drawer.dispose();
   });
 
-  // The two rows below read the lamp's shadow pass itself (the lead's B5940); the two rows above read each thing's flag.
-  it("a thing in a hand, awake, on a path or in the air is drawn by the lamp's shadow pass, every triangle that casts, once; and is not in the at-rest shape", () => {
-    const { stage, drawer, world } = built("shape");
-    const own = builtOwnShapes();
-    expect(shapeOf(own.stage)).toBeUndefined();
-    const shape = shapeOf(stage) as THREE.Mesh;
-    const all = shape.userData.triangles as number;
-    const bought = world.things.list.filter((t) => t.data.bought);
-    const cases: [string, (t: Thing) => void, (t: Thing) => void][] = [
-      ["held", (t) => { t.heldBy = "right"; t.where = "hand"; }, (t) => { t.heldBy = null; t.where = "table"; }],
-      ["awake", (t) => { t.asleep = false; }, (t) => { t.asleep = true; }],
-      ["on a path", (t) => { t.data.path = "slide"; }, (t) => { delete t.data.path; }],
-      ["in the air", (t) => { t.where = "air"; }, (t) => { t.where = "table"; }],
-    ];
-    let n = 2;
-    cases.forEach(([what, set, back], i) => {
-      const t = bought[i * 3];
-      const o = own.world.things.list.find((x) => x.id === t.id) as Thing;
-      expect(o, what).toBeDefined();
-      const m = model(drawer, t.id);
-      const ownShapes = meshesOf(m).length;
-      set(t);
-      set(o);
-      drawer.draw(world, frame(n), closed, 500);
-      own.drawer.draw(own.world, frame(n++), closed, 500);
-      expect(shape.userData.things, what).toBe(20);
-      expect(shape.userData.triangles, what).toBeLessThan(all);
-      expect(meshesOf(m), what).toHaveLength(ownShapes);
-      const moving = thrownOnce(readShadowPass(stage), readShadowPass(own.stage), own.drawer, t);
-      expect(moving.casts, `${what}: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
-      expect(`${what}: ${moving.reads}`).toBe(`${what}: ${moving.holds}`);
-      back(t);
-      back(o);
-      drawer.draw(world, frame(n), closed, 500);
-      own.drawer.draw(own.world, frame(n++), closed, 500);
-      expect(shape.userData.things, what).toBe(21);
-      expect(shape.userData.triangles, what).toBe(all);
-      const rests = thrownOnce(readShadowPass(stage), readShadowPass(own.stage), own.drawer, t);
-      expect(rests.casts, `${what}, put back: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
-      expect(`${what}, put back: ${rests.reads}`).toBe(`${what}, put back: ${rests.holds}`);
-      console.log(`shadow pass, ${what}: ${moving.reads}; put back: ${rests.reads}`);
+  // The rows below read the lamp's shadow pass itself (the lead's B5940, B5948); the two rows above read each thing's
+  // flag. Each is read twice: under the row's own lamp, and under the room's own lamp and its box.
+  for (const [under, lampOf] of LAMPS) {
+    // Every line of every case is read (expect.soft): a case that fails does not stop the cases after it, and each
+    // failure names its case, the thing's id and its kind.
+    it(`a thing in a hand, awake, on a path or in the air is drawn by the lamp's shadow pass, every triangle that casts, once; and is not in the at-rest shape${under}`, () => {
+      const { stage, drawer, world } = built("shape");
+      const own = builtOwnShapes();
+      const lamp = lampOf();
+      expect(lamp.castShadow).toBe(true);
+      expect(shapeOf(own.stage)).toBeUndefined();
+      const shape = shapeOf(stage) as THREE.Mesh;
+      const all = shape.userData.triangles as number;
+      const bought = world.things.list.filter((t) => t.data.bought);
+      const cases: [string, (t: Thing) => void, (t: Thing) => void][] = [
+        ["held", (t) => { t.heldBy = "right"; t.where = "hand"; }, (t) => { t.heldBy = null; t.where = "table"; }],
+        ["awake", (t) => { t.asleep = false; }, (t) => { t.asleep = true; }],
+        ["on a path", (t) => { t.data.path = "slide"; }, (t) => { delete t.data.path; }],
+        ["in the air", (t) => { t.where = "air"; }, (t) => { t.where = "table"; }],
+      ];
+      let n = 2;
+      cases.forEach(([what, set, back], i) => {
+        const t = bought[i * 3];
+        const o = own.world.things.list.find((x) => x.id === t.id) as Thing;
+        expect(o, what).toBeDefined();
+        const m = model(drawer, t.id);
+        const ownShapes = meshesOf(m).length;
+        set(t);
+        set(o);
+        drawer.draw(world, frame(n), closed, 500);
+        own.drawer.draw(own.world, frame(n++), closed, 500);
+        expect.soft(shape.userData.things, what).toBe(20);
+        expect.soft(shape.userData.triangles, what).toBeLessThan(all);
+        expect.soft(meshesOf(m), what).toHaveLength(ownShapes);
+        const moving = thrownOnce(readShadowPass(stage, lamp), readShadowPass(own.stage, lamp), own.drawer, t);
+        expect.soft(moving.casts, `${what}: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
+        expect.soft(`${what}: ${moving.reads}`).toBe(`${what}: ${moving.holds}`);
+        back(t);
+        back(o);
+        drawer.draw(world, frame(n), closed, 500);
+        own.drawer.draw(own.world, frame(n++), closed, 500);
+        expect.soft(shape.userData.things, what).toBe(21);
+        expect.soft(shape.userData.triangles, what).toBe(all);
+        const rests = thrownOnce(readShadowPass(stage, lamp), readShadowPass(own.stage, lamp), own.drawer, t);
+        expect.soft(rests.casts, `${what}, put back: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
+        expect.soft(`${what}, put back: ${rests.reads}`).toBe(`${what}, put back: ${rests.holds}`);
+        console.log(`shadow pass${under}, ${what}: ${moving.reads}; put back: ${rests.reads}`);
+      });
+      (lamp as THREE.DirectionalLight | THREE.SpotLight).shadow.dispose();
+      drawer.dispose();
+      own.drawer.dispose();
     });
-    drawer.dispose();
-    own.drawer.dispose();
-  });
 
-  it("a thing that is somewhere else than at the last draw is drawn by the lamp's shadow pass once on that draw, at its new place, and once on the next, when it is in the shape again", () => {
-    const { stage, drawer, world } = built("shape");
-    const own = builtOwnShapes();
-    const shape = shapeOf(stage) as THREE.Mesh;
-    const t = world.things.list.find((x) => x.data.bought) as Thing;
-    const o = own.world.things.list.find((x) => x.id === t.id) as Thing;
-    expect(o).toBeDefined();
-    const box = (): THREE.Box3 => new THREE.Box3().setFromBufferAttribute(shape.geometry.attributes.position as THREE.BufferAttribute);
-    const before = box();
-    const stood = thrownOnce(readShadowPass(stage), readShadowPass(own.stage), own.drawer, t);
-    expect(`before: ${stood.reads}`).toBe(`before: ${stood.holds}`);
-    t.p = [t.p[0] + 3, t.p[1], t.p[2]];
-    o.p = [o.p[0] + 3, o.p[1], o.p[2]];
-    drawer.draw(world, frame(2), closed, 500);
-    own.drawer.draw(own.world, frame(2), closed, 500);
-    expect(shape.userData.things).toBe(20);
-    const moved = thrownOnce(readShadowPass(stage), readShadowPass(own.stage), own.drawer, t);
-    expect(moved.casts, `that draw: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
-    expect(`that draw: ${moved.reads}`).toBe(`that draw: ${moved.holds}`);
-    // at its new place: the triangles the pass was matched against stand more than 2 m on from where they stood
-    expect(moved.middleX).toBeGreaterThan(stood.middleX + 2);
-    drawer.draw(world, frame(3), closed, 500);
-    own.drawer.draw(own.world, frame(3), closed, 500);
-    expect(shape.userData.things).toBe(21);
-    const stays = thrownOnce(readShadowPass(stage), readShadowPass(own.stage), own.drawer, t);
-    expect(stays.casts, `the next draw: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
-    expect(`the next draw: ${stays.reads}`).toBe(`the next draw: ${stays.holds}`);
-    expect(stays.middleX).toBeGreaterThan(stood.middleX + 2);
-    expect(box().max.x).toBeGreaterThan(before.max.x + 2);
-    expect(shape.userData.made).toBe(3);
-    console.log(`shadow pass, moved 3 m: before: ${stood.reads}; that draw: ${moved.reads}; the next draw: ${stays.reads}`);
-    drawer.dispose();
-    own.drawer.dispose();
-  });
+    it(`a thing that is somewhere else than at the last draw is drawn by the lamp's shadow pass once on that draw, at its new place, and once on the next, when it is in the shape again${under}`, () => {
+      const { stage, drawer, world } = built("shape");
+      const own = builtOwnShapes();
+      const lamp = lampOf();
+      expect(lamp.castShadow).toBe(true);
+      const shape = shapeOf(stage) as THREE.Mesh;
+      const t = world.things.list.find((x) => x.data.bought) as Thing;
+      const o = own.world.things.list.find((x) => x.id === t.id) as Thing;
+      expect(o).toBeDefined();
+      const box = (): THREE.Box3 => new THREE.Box3().setFromBufferAttribute(shape.geometry.attributes.position as THREE.BufferAttribute);
+      const before = box();
+      const stood = thrownOnce(readShadowPass(stage, lamp), readShadowPass(own.stage, lamp), own.drawer, t);
+      expect(`before: ${stood.reads}`).toBe(`before: ${stood.holds}`);
+      t.p = [t.p[0] + 3, t.p[1], t.p[2]];
+      o.p = [o.p[0] + 3, o.p[1], o.p[2]];
+      drawer.draw(world, frame(2), closed, 500);
+      own.drawer.draw(own.world, frame(2), closed, 500);
+      expect(shape.userData.things).toBe(20);
+      const moved = thrownOnce(readShadowPass(stage, lamp), readShadowPass(own.stage, lamp), own.drawer, t);
+      console.log(`shadow pass${under}, moved 3 m: before: ${stood.reads}; that draw: ${moved.reads}`);
+      expect(moved.casts, `that draw: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
+      expect(`that draw: ${moved.reads}`).toBe(`that draw: ${moved.holds}`);
+      // at its new place: the triangles the pass was matched against stand more than 2 m on from where they stood
+      expect(moved.middleX).toBeGreaterThan(stood.middleX + 2);
+      drawer.draw(world, frame(3), closed, 500);
+      own.drawer.draw(own.world, frame(3), closed, 500);
+      expect(shape.userData.things).toBe(21);
+      const stays = thrownOnce(readShadowPass(stage, lamp), readShadowPass(own.stage, lamp), own.drawer, t);
+      console.log(`shadow pass${under}, moved 3 m: the next draw: ${stays.reads}`);
+      expect(stays.casts, `the next draw: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
+      expect(`the next draw: ${stays.reads}`).toBe(`the next draw: ${stays.holds}`);
+      expect(stays.middleX).toBeGreaterThan(stood.middleX + 2);
+      expect(box().max.x).toBeGreaterThan(before.max.x + 2);
+      expect(shape.userData.made).toBe(3);
+      (lamp as THREE.DirectionalLight | THREE.SpotLight).shadow.dispose();
+      drawer.dispose();
+      own.drawer.dispose();
+    });
+  }
 
   it("things put away leave the shape; with none left it is not drawn", () => {
     const { stage, drawer, world } = built("shape");
