@@ -1,0 +1,13 @@
+-- half the widest speech (viseme_aa 0.5, jawOpen 0.3745), a pose of my making
+rows [] by 0 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 8031.4 px in area
+rows [24259] by 1 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 8031.4 px in area
+rows [24259] by 1.5 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 8031.4 px in area
+-- the laugh's peak as its still lays it
+==== e681627e, the laugh as its still lays it; the shape viseme_aa: its weight in this face 0; the lining's middle at rest (mm) [-1.0, -110.1, -12.1] from 241 rows
+rows [] by 0 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 6963.6 px in area
+rows [24259] by 1.5 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 6963.6 px in area
+-- the made film file 30fd4eeb, the widest speech
+==== 30fd4eeb, the widest speech; the shape viseme_aa: its weight in this face 1.0; the lining's middle at rest (mm) [-1.0, -110.1, -12.1] from 241 rows
+rows [] by 0 mm: THROUGH close 1.7 px in area on 7 px (1 half or more), before the skin by 0.02 to 0.86 mm, triangles 42620 rows [24210, 24259, 24258] 27 cells; PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.06 px in area on 2 px (0 half or more), PAST BACK 0.00; the lining nearest close on 19819.4 px in area
+rows [24259] by 1 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 19817.7 px in area
+rows [24259] by 1.5 mm: THROUGH close 0.0 px in area on 0 px (0 half or more); PAST BACK close 0.0 px on 0 px; at the seat's size THROUGH 0.00 px in area on 0 px (0 half or more), PAST BACK 0.00; the lining nearest close on 19817.7 px in area
