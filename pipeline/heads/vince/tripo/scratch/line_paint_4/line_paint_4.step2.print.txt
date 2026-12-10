@@ -1,0 +1,85 @@
+line_paint_4.step2.print.txt -- Vince's head, trial "line paint 4", the FOURTH make (the lead's B5972): DRAW 2, rough at the bare rest with the laugh's
+peak and C6.07 at tick 14 (under_lip_normals_draw.sh's rough line, as the held stills of the placed pair were drawn), ONE page run, 2:24:20 to
+2:24:54 PM MT, Dec 10, exit 0, 34 s. Film is the placed file and is NOT drawn: film's numbers below are the PLACED pair's, CARRIED BY NAME, read again
+here from its held still /tmp/vh/lower4/drawB/vince_film_seat_rest.png. Every number is MEASURED. Nothing is placed, named or laid. No line is cut.
+No word is said on how a still reads to the eye.
+
+THE LEAD'S CLOSING RULE at this draw (B5972 (6)):
+   px that differ outside the mouth box, six stills against the held stills of the placed pair (/tmp/vh/normals/draw1_rough_placed): rest seat 0,
+   close 0; laugh seat 0, close 0; C6.07 at tick 14 seat 0, close 0.   R1 on rough 0.843, bar at the bare rest no less than 0.484: inside.   R2 on
+   rough 1.0 at x 640, bar no more than 20: inside.   Rows green on 85a2bb58 at the bare rest on rough: R1 (0.484), R2 (12.9), U4 (1.0, 9); with
+   this make 0.843, 1.0, and 1.0, 5: green. None gone red.   NOT CLOSED by this draw.
+   The laugh's margin: at seat the px that differ span x 606..663, y 354..384 and the box begins at x 606; at close x 381..721 and the box begins at
+   x 380. The sum said 0 px of margin at seat before the make; drawn: 0 columns to spare at seat, 1 at close.
+
+THE BARS AT THIS DRAW, rough (placed pair | third make | this make)
+ (b) R1 at the bare rest no less than 0.484:                0.484 | 0.843 | 0.843   MET
+ (e2) R2 at the bare rest no more than 20:                  12.9 | 1.0 | 1.0 at x 640   MET
+ (e1) U1 columns with none of the 28, bar no more than 4:   18 | 5 | 4      MET (red with the placed pair and with the third make)
+      U2 the upper lip's middle px high, bar 2.0 to 4.0:    0.0 | 2.0 | 2.5  MET (red with the placed pair)
+      U3 none of the 11 middle and middle, <= 2, >= 1.0:    9, 0.0 | 0, 2.0 | 0, 2.0   MET (red with the placed pair)
+      U4 the lower lip's middle and greatest, 1.0 and <= 9: 1.0, 9 | 1.0, 5 | 1.0, 5   MET
+ (d) px outside the mouth box: 0 on all six stills: MET (inside: rest seat 600 of 3,525, close 20,079 of 122,516; laugh seat 656, close 20,851;
+     C6.07 at tick 14 seat 609, close 19,504).
+ film, the placed pair's, CARRIED: R1 0.583 MET; R2 56.2 at x 642 NOT MET; U1 12 NOT MET; U2 2.0 MET; U3 7 and 0.0 NOT MET; U4 1.0 and 9 MET.
+ Not drawn, not run yet: the smile, the five steps, the tests.
+
+THE SUM AGAINST THE DRAW, rough at the bare rest (the bars' expectations, picture B | picture A | drawn):
+   R1 0.843 | 0.627 | 0.843.   R2 1.0 | 4.2 | 1.0.   U1 5 | 9 | 4.   U4 middle 1.0 | 1.0 | 1.0; greatest 5 | 8 | 5.   U2 2.5 | 2.0 | 2.5.   U3 none 0 | 4 | 0.
+   The line's luma over the 11 middle columns 2.8, the lips beside 18.3. The line's row, x 637..647: 3 3 4 4 4 4 3 3 3 3 3. Free of the stick, no
+   bar: 0.845 (third make 0.869).
+
+WHAT I GO ON WITH (the bars' ORDER): draw 3a, the smile on rough with the PLACED rough file (no still of it is held), then draw 3b with the made
+file, one after the other; (d) read between them.
+
+===== the draw's lines as printed (step_B_rough.out)
+tier rough; faces rest,laugh,speak; C6.07 at tick 14
+BEFORE 2:24:20 PM: mem avail 7106 MB; root free 1734M; shm free 3896M; head 72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188
+exit 0 in 34 s
+/tmp/vh/linepaint4/B_rough/vince_rough_close_rest.png
+/tmp/vh/linepaint4/B_rough/vince_rough_close_laugh.png
+/tmp/vh/linepaint4/B_rough/vince_rough_close_speak_t14.png
+/tmp/vh/linepaint4/B_rough/vince_rough_seat_rest.png
+/tmp/vh/linepaint4/B_rough/vince_rough_seat_laugh.png
+/tmp/vh/linepaint4/B_rough/vince_rough_seat_speak_t14.png
+237 ticks.jsonl
+972736 vince_rough_close_laugh.png
+983261 vince_rough_close_rest.png
+978004 vince_rough_close_speak_t14.png
+1298303 vince_rough_seat_laugh.png
+1296886 vince_rough_seat_rest.png
+1295761 vince_rough_seat_speak_t14.png
+4454 weights.jsonl
+?? pipeline/mouth/page_weights.mjs
+?? pipeline/mouth/proofb29.mjs
+AFTER 2:24:54 PM: mem avail 7092 MB; root free 1728M
+
+===== the readers' lines as printed (rows_B.txt)
+== (b), (e2): lips_line_rest.py, the bare rest (film's still is the PLACED pair's held still, carried: /tmp/vh/lower4/drawB/vince_film_seat_rest.png)
+lips_line_rest film row y 366 | R1 share 0.583 against no less than 0.51 MET | free of the stick 0.472 (no bar) | R2 56 at x 642 against no more than 20 NOT MET
+lips_line_rest rough row y 365 | R1 share 0.843 against no less than 0.51 MET | free of the stick 0.845 (no bar) | R2 1 at x 640 against no more than 20 MET
+NOT MET: film R2
+exit 1
+== (e1): upper_lip_red_row.py, the bare rest (film's still the placed pair's, carried)
+upper_lip_red_row film row y 366 | U1 columns with none 12 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 7 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 4 against no more than 4 MET | U2 middle 2.5 against 2.0 to 4.0 MET | U3 0 with none and middle 2.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 1.0, greatest 5 against 1.0 and no more than 9 MET
+NOT MET: film U1; film U3
+exit 1
+
+===== lp_px.py's lines as printed (outside_B.txt)
+   (d) rough vince_rough_close_laugh.png: px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0 (bar 0: MET); inside it: 20851 of 122516; the greatest difference 215 levels; the px that differ span x 381..721, y 402..583
+   (d) rough vince_rough_close_rest.png: px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0 (bar 0: MET); inside it: 20079 of 122516; the greatest difference 158 levels; the px that differ span x 481..753, y 409..522
+   (d) rough vince_rough_close_speak_t14.png: px that differ OUTSIDE the mouth box x 380..815, y 375..655: 0 (bar 0: MET); inside it: 19504 of 122516; the greatest difference 213 levels; the px that differ span x 485..751, y 409..563
+   (d) rough vince_rough_seat_laugh.png: px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0 (bar 0: MET); inside it: 656 of 3525; the greatest difference 196 levels; the px that differ span x 606..663, y 354..384
+   lip_crest_lit.json's words on its boxes: {}
+   (d) rough vince_rough_seat_rest.png: px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0 (bar 0: MET); inside it: 600 of 3525; the greatest difference 201 levels; the px that differ span x 624..668, y 355..374
+   (d) rough vince_rough_seat_speak_t14.png: px that differ OUTSIDE the mouth box x 606..680, y 350..396: 0 (bar 0: MET); inside it: 609 of 3525; the greatest difference 201 levels; the px that differ span x 624..668, y 355..381
+lp_px rough: stills with px outside the mouth box, or not read: 0
+
+===== the stills' sha256
+b2230c2ab66bce18ec78dfc9ffdf6063b0f429cd41d1d60e04a0503c8959260c  vince_rough_close_laugh.png
+c9a8b066be566130fd0a64bc71e7cd9ff57c3398170643c07e224e8b84b11653  vince_rough_close_rest.png
+942df1e9c896c509cb9890867fb1dc059fcec063fb32e7741f5744b82fbaae6a  vince_rough_close_speak_t14.png
+79e77d01850cfddb23a907a7dab6f25920124bde0af4142f5b2ae964af59b92d  vince_rough_seat_laugh.png
+978a53d8c401a9a331ab83ab91b11e2bec826a4472c0c8dabe0233bfa5d292ea  vince_rough_seat_rest.png
+2d4e2fca17abeab61f12851a7f0e5a7fe4bb364347622c42eaac8fa214f729ef  vince_rough_seat_speak_t14.png
