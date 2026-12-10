@@ -1,0 +1,863 @@
+{
+ "what": "seat stills of every tick from the let go of the first card to its landing, left to right by tick; the upper row drawn from commitUpper, the lower row from commitLower",
+ "commitUpper": "0674f2d598b6789744e2bddf4007f95273d7736d",
+ "changesUpper": "0",
+ "commitLower": "ca3f3eb8031573da6ea2b49c3de4f992f0950e33",
+ "changesLower": "0",
+ "tier": "rough",
+ "format": "640x360",
+ "night": "night.first",
+ "seed": 3,
+ "card": "card.50",
+ "ticks": [
+  4324,
+  4364
+ ],
+ "cropPx": [
+  202,
+  81,
+  376,
+  310
+ ],
+ "stillPx": [
+  640,
+  360
+ ],
+ "stripPx": [
+  7214,
+  460
+ ],
+ "jpegQuality": 90,
+ "sha256": "c58fedfa108f763208e9b4d952143bcdebb338b97844952f59ee3bf846add305",
+ "upper": [
+  {
+   "tick": 4324,
+   "still": "see.scan.tick4324.a.0674f2d5.rough.png",
+   "sha256": "08404241db710469417b335d61d744ca9836c85df8eaa1a5918f25e7f39a9533",
+   "cardDrawnAtMm": [
+    55.69,
+    818.89,
+    -545.88
+   ]
+  },
+  {
+   "tick": 4325,
+   "still": "see.scan.tick4325.a.0674f2d5.rough.png",
+   "sha256": "99706bd39b263216de397ea7997440927fce758ce390c54be400179f00d0d59d",
+   "cardDrawnAtMm": [
+    45.64,
+    815.0,
+    -498.29
+   ]
+  },
+  {
+   "tick": 4326,
+   "still": "see.scan.tick4326.a.0674f2d5.rough.png",
+   "sha256": "573b212c16d3c3590c6e3e02914ab61c2048062ee45a49427eef0528d67d67d6",
+   "cardDrawnAtMm": [
+    35.83,
+    811.21,
+    -451.9
+   ]
+  },
+  {
+   "tick": 4327,
+   "still": "see.scan.tick4327.a.0674f2d5.rough.png",
+   "sha256": "95a4a7dca2f2151fc3c4133390e43e7446e74f3909b3930f630727a1a87fb2fe",
+   "cardDrawnAtMm": [
+    26.29,
+    807.52,
+    -406.72
+   ]
+  },
+  {
+   "tick": 4328,
+   "still": "see.scan.tick4328.a.0674f2d5.rough.png",
+   "sha256": "32e5670290ad8ba6484598cdc57f8c1b1f26ca842c9ee479813b03ab5744f558",
+   "cardDrawnAtMm": [
+    16.99,
+    803.93,
+    -362.74
+   ]
+  },
+  {
+   "tick": 4329,
+   "still": "see.scan.tick4329.a.0674f2d5.rough.png",
+   "sha256": "a17d1ded8a58dd9d0f5ce19a490ca84ad38a811493d29e093d583871b0c01795",
+   "cardDrawnAtMm": [
+    7.95,
+    800.44,
+    -319.97
+   ]
+  },
+  {
+   "tick": 4330,
+   "still": "see.scan.tick4330.a.0674f2d5.rough.png",
+   "sha256": "a4ab4613ac37d5cc5fd7aba5443d2614f752247af758595a00e376d172e223b1",
+   "cardDrawnAtMm": [
+    -0.83,
+    797.04,
+    -278.41
+   ]
+  },
+  {
+   "tick": 4331,
+   "still": "see.scan.tick4331.a.0674f2d5.rough.png",
+   "sha256": "5ea7ef1d19de93da6e928b49ec67780901c2f1794d4d9ce8750466dd8c452494",
+   "cardDrawnAtMm": [
+    -9.36,
+    793.74,
+    -238.04
+   ]
+  },
+  {
+   "tick": 4332,
+   "still": "see.scan.tick4332.a.0674f2d5.rough.png",
+   "sha256": "be3ed504fa5c49922b41ebcdad2eba1f94b82dde12e11c0118d5a4536af46e51",
+   "cardDrawnAtMm": [
+    -17.64,
+    790.54,
+    -198.89
+   ]
+  },
+  {
+   "tick": 4333,
+   "still": "see.scan.tick4333.a.0674f2d5.rough.png",
+   "sha256": "5f0384e58a3f991e202a01edc9bea6de860d36e8ca6fd14b47fe52fa0a18aa21",
+   "cardDrawnAtMm": [
+    -25.66,
+    787.44,
+    -160.93
+   ]
+  },
+  {
+   "tick": 4334,
+   "still": "see.scan.tick4334.a.0674f2d5.rough.png",
+   "sha256": "84debe2eb515e0771127d7be4f01a7a9298c2e29d50f06e4a957d5211d87e0d9",
+   "cardDrawnAtMm": [
+    -33.42,
+    784.44,
+    -124.18
+   ]
+  },
+  {
+   "tick": 4335,
+   "still": "see.scan.tick4335.a.0674f2d5.rough.png",
+   "sha256": "180c6155f28e811ed90e2f1994e5f54e32272674c2909a4ade2f2ed47b0b03a1",
+   "cardDrawnAtMm": [
+    -40.93,
+    781.54,
+    -88.64
+   ]
+  },
+  {
+   "tick": 4336,
+   "still": "see.scan.tick4336.a.0674f2d5.rough.png",
+   "sha256": "adbbe3e61c85ef047e81ffc5e2246ac8fe36f202ef830b66892a92d683500231",
+   "cardDrawnAtMm": [
+    -48.19,
+    778.73,
+    -54.3
+   ]
+  },
+  {
+   "tick": 4337,
+   "still": "see.scan.tick4337.a.0674f2d5.rough.png",
+   "sha256": "41d37de6cf725f78f7a0f5066933845a8eaa2e501755c0bfff528f5f9718c5f8",
+   "cardDrawnAtMm": [
+    -55.19,
+    776.03,
+    -21.17
+   ]
+  },
+  {
+   "tick": 4338,
+   "still": "see.scan.tick4338.a.0674f2d5.rough.png",
+   "sha256": "a2e5008c83e6c9690be0eab99a415a9e182fb4e0398569c8984572963c87b131",
+   "cardDrawnAtMm": [
+    -61.94,
+    773.42,
+    10.76
+   ]
+  },
+  {
+   "tick": 4339,
+   "still": "see.scan.tick4339.a.0674f2d5.rough.png",
+   "sha256": "6d1157856fe1d0df7057618b70f7f13860041f157d5df0ec79d799d3b1b02de7",
+   "cardDrawnAtMm": [
+    -68.43,
+    770.91,
+    41.48
+   ]
+  },
+  {
+   "tick": 4340,
+   "still": "see.scan.tick4340.a.0674f2d5.rough.png",
+   "sha256": "2a39cf646aacec974c8fe95488f0ec89990e158a8b8f2d50c693465981222368",
+   "cardDrawnAtMm": [
+    -74.67,
+    768.5,
+    71.0
+   ]
+  },
+  {
+   "tick": 4341,
+   "still": "see.scan.tick4341.a.0674f2d5.rough.png",
+   "sha256": "160eb1ed5644efade5d84d767b6fe249348864c6f2d50d9a804f1309fb336478",
+   "cardDrawnAtMm": [
+    -80.65,
+    766.18,
+    99.32
+   ]
+  },
+  {
+   "tick": 4342,
+   "still": "see.scan.tick4342.a.0674f2d5.rough.png",
+   "sha256": "25da773ec578df013641b6690c1a226068f2a9ceab6a896e1a78e1aaaeddd1e6",
+   "cardDrawnAtMm": [
+    -86.38,
+    763.97,
+    126.43
+   ]
+  },
+  {
+   "tick": 4343,
+   "still": "see.scan.tick4343.a.0674f2d5.rough.png",
+   "sha256": "6bf50469d0620515460cb0e76741270a39fc881ad6bbb8950b277200381b72f1",
+   "cardDrawnAtMm": [
+    -91.86,
+    761.85,
+    152.33
+   ]
+  },
+  {
+   "tick": 4344,
+   "still": "see.scan.tick4344.a.0674f2d5.rough.png",
+   "sha256": "5d7db9018a25c1026ecef8e689e5481624b0f3542e9a73e3c0306ff7450fcc24",
+   "cardDrawnAtMm": [
+    -97.08,
+    759.84,
+    177.03
+   ]
+  },
+  {
+   "tick": 4345,
+   "still": "see.scan.tick4345.a.0674f2d5.rough.png",
+   "sha256": "d3c71892f888c674afddb7c50534ce832c979b535950fb7263092fbf9ebc1e1f",
+   "cardDrawnAtMm": [
+    -102.04,
+    757.92,
+    200.52
+   ]
+  },
+  {
+   "tick": 4346,
+   "still": "see.scan.tick4346.a.0674f2d5.rough.png",
+   "sha256": "0530cd12b5e1f3f248833c83f41345dd9aa41fe8479ec66c61f241ebd9fa626f",
+   "cardDrawnAtMm": [
+    -106.75,
+    756.09,
+    222.81
+   ]
+  },
+  {
+   "tick": 4347,
+   "still": "see.scan.tick4347.a.0674f2d5.rough.png",
+   "sha256": "62b944778df4d54d51d10dc5ca6bca269eeedf750eae61c9a1fb75781edfd773",
+   "cardDrawnAtMm": [
+    -111.21,
+    754.37,
+    243.9
+   ]
+  },
+  {
+   "tick": 4348,
+   "still": "see.scan.tick4348.a.0674f2d5.rough.png",
+   "sha256": "91dffb4398203242c76ddd4f79efa53e88c1e823b30613ad9ddc2fe9f347e5bb",
+   "cardDrawnAtMm": [
+    -115.41,
+    752.75,
+    263.78
+   ]
+  },
+  {
+   "tick": 4349,
+   "still": "see.scan.tick4349.a.0674f2d5.rough.png",
+   "sha256": "f96f805c0de782193a617bdd65d86a437b3968407539c1e741bbcf727c6e9d37",
+   "cardDrawnAtMm": [
+    -119.36,
+    751.22,
+    282.45
+   ]
+  },
+  {
+   "tick": 4350,
+   "still": "see.scan.tick4350.a.0674f2d5.rough.png",
+   "sha256": "44d069b9d23da476947dee4cddc158b457af9f1d483e8ff445f60268a28133d0",
+   "cardDrawnAtMm": [
+    -123.05,
+    749.8,
+    299.92
+   ]
+  },
+  {
+   "tick": 4351,
+   "still": "see.scan.tick4351.a.0674f2d5.rough.png",
+   "sha256": "72008cc484aabf048073520a3350dbcd93aad1096335721c3512043f00e638d0",
+   "cardDrawnAtMm": [
+    -126.48,
+    748.47,
+    316.19
+   ]
+  },
+  {
+   "tick": 4352,
+   "still": "see.scan.tick4352.a.0674f2d5.rough.png",
+   "sha256": "d748a4e1e5b129aabeabeb0b9bc9a5c39e3ed79e1737bb5b449adcea424edf94",
+   "cardDrawnAtMm": [
+    -129.67,
+    747.24,
+    331.25
+   ]
+  },
+  {
+   "tick": 4353,
+   "still": "see.scan.tick4353.a.0674f2d5.rough.png",
+   "sha256": "42548af8e98dc0c1c5a4b4784acdd32d7f8b715cd32e8cccfdda15b70810abde",
+   "cardDrawnAtMm": [
+    -132.6,
+    746.11,
+    345.11
+   ]
+  },
+  {
+   "tick": 4354,
+   "still": "see.scan.tick4354.a.0674f2d5.rough.png",
+   "sha256": "b67d9cbe2dee2832367c4a8ea441472363688bea1aac2cfb9201f40ab134cae8",
+   "cardDrawnAtMm": [
+    -135.27,
+    745.07,
+    357.76
+   ]
+  },
+  {
+   "tick": 4355,
+   "still": "see.scan.tick4355.a.0674f2d5.rough.png",
+   "sha256": "a8996e4525295930b6e494c246e947b9e38a0d207b4a524964db13ce48893b4a",
+   "cardDrawnAtMm": [
+    -137.69,
+    744.14,
+    369.2
+   ]
+  },
+  {
+   "tick": 4356,
+   "still": "see.scan.tick4356.a.0674f2d5.rough.png",
+   "sha256": "c26cc9669136a075adf9b78f1010d52a80cb8baed6522926c868adfa3f7b50fa",
+   "cardDrawnAtMm": [
+    -139.85,
+    743.3,
+    379.44
+   ]
+  },
+  {
+   "tick": 4357,
+   "still": "see.scan.tick4357.a.0674f2d5.rough.png",
+   "sha256": "4ec2979bf6d1768b4a9e876b85eed01f09a3dc738760a9e61d69727cc6f55cfe",
+   "cardDrawnAtMm": [
+    -141.76,
+    742.56,
+    388.48
+   ]
+  },
+  {
+   "tick": 4358,
+   "still": "see.scan.tick4358.a.0674f2d5.rough.png",
+   "sha256": "6fb3ea63a0801e0de2ad32a2fe916e1e48c63d4c2a1cf324a451f6c810a5b444",
+   "cardDrawnAtMm": [
+    -143.42,
+    741.92,
+    396.31
+   ]
+  },
+  {
+   "tick": 4359,
+   "still": "see.scan.tick4359.a.0674f2d5.rough.png",
+   "sha256": "a4e9d2655a3daec34c9182078f530e6211a0ff90a6271d973bece940ec25eeb6",
+   "cardDrawnAtMm": [
+    -144.82,
+    741.38,
+    402.94
+   ]
+  },
+  {
+   "tick": 4360,
+   "still": "see.scan.tick4360.a.0674f2d5.rough.png",
+   "sha256": "8f9f305617d783c9f95534c87b4e918498087ea891bee004fe9358fe61d8dfb5",
+   "cardDrawnAtMm": [
+    -145.96,
+    740.94,
+    408.36
+   ]
+  },
+  {
+   "tick": 4361,
+   "still": "see.scan.tick4361.a.0674f2d5.rough.png",
+   "sha256": "ddf007027ecb4b6ac0d90dfb240bc9dd3dbbb6ed2db8b3b7dbedd441ee9b73cd",
+   "cardDrawnAtMm": [
+    -146.85,
+    740.59,
+    412.58
+   ]
+  },
+  {
+   "tick": 4362,
+   "still": "see.scan.tick4362.a.0674f2d5.rough.png",
+   "sha256": "88f37fbdf88dba7a3b1da3be36195110816b6e8b6f35662135567a7d71ca9a6e",
+   "cardDrawnAtMm": [
+    -147.49,
+    740.35,
+    415.59
+   ]
+  },
+  {
+   "tick": 4363,
+   "still": "see.scan.tick4363.a.0674f2d5.rough.png",
+   "sha256": "d96d4ecd0f23ccfdb56dd6c703cd36e29e0425a62ad5c471af9728f7e102d3c1",
+   "cardDrawnAtMm": [
+    -147.87,
+    740.2,
+    417.4
+   ]
+  },
+  {
+   "tick": 4364,
+   "still": "see.scan.tick4364.a.0674f2d5.rough.png",
+   "sha256": "8595fa350023dc3cbf74a7b08adae5e0bb1d6e4959f2e2d33a131740b6b02f55",
+   "cardDrawnAtMm": [
+    -148.0,
+    740.15,
+    418.0
+   ]
+  }
+ ],
+ "lower": [
+  {
+   "tick": 4324,
+   "still": "see.scan.tick4324.a.ca3f3eb8.rough.png",
+   "sha256": "94517c1a4ec79325ef7ba3a838f937e2dc6f3a7e7716a2a528f105a93089f250",
+   "cardDrawnAtMm": [
+    55.69,
+    818.89,
+    -545.88
+   ]
+  },
+  {
+   "tick": 4325,
+   "still": "see.scan.tick4325.a.ca3f3eb8.rough.png",
+   "sha256": "46f08a402d959796244d92eb19870b2157570621828f6d6ab4aaff03010fb918",
+   "cardDrawnAtMm": [
+    45.64,
+    817.59,
+    -498.29
+   ]
+  },
+  {
+   "tick": 4326,
+   "still": "see.scan.tick4326.a.ca3f3eb8.rough.png",
+   "sha256": "646876105b677dd7a848e20634e6947222a84c0a17028aa834474aff48059636",
+   "cardDrawnAtMm": [
+    35.83,
+    816.32,
+    -451.9
+   ]
+  },
+  {
+   "tick": 4327,
+   "still": "see.scan.tick4327.a.ca3f3eb8.rough.png",
+   "sha256": "0447a3ac4721c26820b6953ba641708bf84d5311e91fa8f06d0f28ed53a415d8",
+   "cardDrawnAtMm": [
+    26.29,
+    815.08,
+    -406.72
+   ]
+  },
+  {
+   "tick": 4328,
+   "still": "see.scan.tick4328.a.ca3f3eb8.rough.png",
+   "sha256": "1097dc4039642007e7c418d5c9fa523772b259deb993a96c4b26d1bf7bb9a9ab",
+   "cardDrawnAtMm": [
+    16.99,
+    813.88,
+    -362.74
+   ]
+  },
+  {
+   "tick": 4329,
+   "still": "see.scan.tick4329.a.ca3f3eb8.rough.png",
+   "sha256": "9816c1586159573f0e3eac567d2b9279b548a3dcdf93d050c76dd63c4b38a581",
+   "cardDrawnAtMm": [
+    7.95,
+    812.71,
+    -319.97
+   ]
+  },
+  {
+   "tick": 4330,
+   "still": "see.scan.tick4330.a.ca3f3eb8.rough.png",
+   "sha256": "0326bb8847d79ba1ec092f9e6238beae9d1df86a7cf8016b8325913d66862306",
+   "cardDrawnAtMm": [
+    -0.83,
+    811.57,
+    -278.41
+   ]
+  },
+  {
+   "tick": 4331,
+   "still": "see.scan.tick4331.a.ca3f3eb8.rough.png",
+   "sha256": "ead1b7cc555d6da12171dcffc1902f514b9cabef5e1dc891d5e015c5a55abb82",
+   "cardDrawnAtMm": [
+    -9.36,
+    810.46,
+    -238.04
+   ]
+  },
+  {
+   "tick": 4332,
+   "still": "see.scan.tick4332.a.ca3f3eb8.rough.png",
+   "sha256": "1a43e1038998c97adaaf9007a77509ea025f8681b913f4b09a22b44f9693780f",
+   "cardDrawnAtMm": [
+    -17.64,
+    809.39,
+    -198.89
+   ]
+  },
+  {
+   "tick": 4333,
+   "still": "see.scan.tick4333.a.ca3f3eb8.rough.png",
+   "sha256": "5ae0c72fab57beb667fbc4e77c6536b042db55d85544c5b5386c21aed08da858",
+   "cardDrawnAtMm": [
+    -25.66,
+    808.35,
+    -160.93
+   ]
+  },
+  {
+   "tick": 4334,
+   "still": "see.scan.tick4334.a.ca3f3eb8.rough.png",
+   "sha256": "99f2ade723c1926714afce0c3bf4ec63d3bff24a587e429b51b0c8708b22c5bc",
+   "cardDrawnAtMm": [
+    -33.42,
+    807.35,
+    -124.18
+   ]
+  },
+  {
+   "tick": 4335,
+   "still": "see.scan.tick4335.a.ca3f3eb8.rough.png",
+   "sha256": "4ad96798efc39744704a308a441002bd2dd6c2c319752b758320b10a8ea0783a",
+   "cardDrawnAtMm": [
+    -40.93,
+    806.37,
+    -88.64
+   ]
+  },
+  {
+   "tick": 4336,
+   "still": "see.scan.tick4336.a.ca3f3eb8.rough.png",
+   "sha256": "ccfa2e2fc9747ce7472c82ffd45eda50e7f963b98ad11824c1718728032fac2b",
+   "cardDrawnAtMm": [
+    -48.19,
+    805.43,
+    -54.3
+   ]
+  },
+  {
+   "tick": 4337,
+   "still": "see.scan.tick4337.a.ca3f3eb8.rough.png",
+   "sha256": "e0685b563cf9327205da221d7bf24adfe03d2bcf1249a411a2facea1b5ec4d7e",
+   "cardDrawnAtMm": [
+    -55.19,
+    804.52,
+    -21.17
+   ]
+  },
+  {
+   "tick": 4338,
+   "still": "see.scan.tick4338.a.ca3f3eb8.rough.png",
+   "sha256": "ef37f851611b284c007aae5f776c15a9d185997bb679f35cfa7fed6b6921fb5f",
+   "cardDrawnAtMm": [
+    -61.94,
+    803.65,
+    10.76
+   ]
+  },
+  {
+   "tick": 4339,
+   "still": "see.scan.tick4339.a.ca3f3eb8.rough.png",
+   "sha256": "0871b2fb2c5276d51a76c7e4e7961acafa718a5817ed67094cfb549076502d7c",
+   "cardDrawnAtMm": [
+    -68.43,
+    802.81,
+    41.48
+   ]
+  },
+  {
+   "tick": 4340,
+   "still": "see.scan.tick4340.a.ca3f3eb8.rough.png",
+   "sha256": "432e6c904da99b1a749b706d910418aff5b0dfcaa32967b986054093c33beed7",
+   "cardDrawnAtMm": [
+    -74.67,
+    802.0,
+    71.0
+   ]
+  },
+  {
+   "tick": 4341,
+   "still": "see.scan.tick4341.a.ca3f3eb8.rough.png",
+   "sha256": "69664c61078266e9921e0071f3fc38dbc74df2f9aabd0b2ac853338632161e3c",
+   "cardDrawnAtMm": [
+    -80.65,
+    801.23,
+    99.32
+   ]
+  },
+  {
+   "tick": 4342,
+   "still": "see.scan.tick4342.a.ca3f3eb8.rough.png",
+   "sha256": "ca9cf3372901dc5e68581054c42b5d3cb644ae2ae3adf32bb27abcbe0aceb0d9",
+   "cardDrawnAtMm": [
+    -86.38,
+    800.48,
+    126.43
+   ]
+  },
+  {
+   "tick": 4343,
+   "still": "see.scan.tick4343.a.ca3f3eb8.rough.png",
+   "sha256": "7fe4850ee1ffd25c6118582fd2d6e3b6eba8efe1efec3ec81b682a790593c4c7",
+   "cardDrawnAtMm": [
+    -91.86,
+    799.77,
+    152.33
+   ]
+  },
+  {
+   "tick": 4344,
+   "still": "see.scan.tick4344.a.ca3f3eb8.rough.png",
+   "sha256": "110de1988d11214efa86b30a4f26c2a56f104ecae838efb591461e87e2a524d9",
+   "cardDrawnAtMm": [
+    -97.08,
+    799.1,
+    177.03
+   ]
+  },
+  {
+   "tick": 4345,
+   "still": "see.scan.tick4345.a.ca3f3eb8.rough.png",
+   "sha256": "52f951fbc58283065e5dbac159b4ae328c947c43a2800890794d802609d44023",
+   "cardDrawnAtMm": [
+    -102.04,
+    798.46,
+    200.52
+   ]
+  },
+  {
+   "tick": 4346,
+   "still": "see.scan.tick4346.a.ca3f3eb8.rough.png",
+   "sha256": "7f78113870cf5c1da52e248729956435f6ea49f47c387c63231d0ad77e161288",
+   "cardDrawnAtMm": [
+    -106.75,
+    797.85,
+    222.81
+   ]
+  },
+  {
+   "tick": 4347,
+   "still": "see.scan.tick4347.a.ca3f3eb8.rough.png",
+   "sha256": "a4072bcc8934a6913738751da82929ded52294cad5bf5f0ec5b4329a32a535b6",
+   "cardDrawnAtMm": [
+    -111.21,
+    797.27,
+    243.9
+   ]
+  },
+  {
+   "tick": 4348,
+   "still": "see.scan.tick4348.a.ca3f3eb8.rough.png",
+   "sha256": "42e6e9858980341de314700d107e5883dab82f862a9fc27d7be587aeb179e00e",
+   "cardDrawnAtMm": [
+    -115.41,
+    796.72,
+    263.78
+   ]
+  },
+  {
+   "tick": 4349,
+   "still": "see.scan.tick4349.a.ca3f3eb8.rough.png",
+   "sha256": "47cadf6e182025eddceeb84b541a3f8bf98f3f0189e92ee6a87acb6ae3809289",
+   "cardDrawnAtMm": [
+    -119.36,
+    796.21,
+    282.45
+   ]
+  },
+  {
+   "tick": 4350,
+   "still": "see.scan.tick4350.a.ca3f3eb8.rough.png",
+   "sha256": "468be8a35b12549d7d522ff453172f70bb0448b53ab9468635a24539019c8bf6",
+   "cardDrawnAtMm": [
+    -123.05,
+    795.73,
+    299.92
+   ]
+  },
+  {
+   "tick": 4351,
+   "still": "see.scan.tick4351.a.ca3f3eb8.rough.png",
+   "sha256": "6fe1239d1054a98cda2975adc8d2c99e37cd18d12e354a98f0debed43e19af0d",
+   "cardDrawnAtMm": [
+    -126.48,
+    795.29,
+    316.19
+   ]
+  },
+  {
+   "tick": 4352,
+   "still": "see.scan.tick4352.a.ca3f3eb8.rough.png",
+   "sha256": "e4f8e4784eb0bfa112ba6531f40d6e7a5513545760cd27a2ca693a21e17eeb75",
+   "cardDrawnAtMm": [
+    -129.67,
+    794.88,
+    331.25
+   ]
+  },
+  {
+   "tick": 4353,
+   "still": "see.scan.tick4353.a.ca3f3eb8.rough.png",
+   "sha256": "81eb7d0ff56c3665801fd56a4efbf99141abe64b86e7e47e48006fd1cd154a8f",
+   "cardDrawnAtMm": [
+    -132.6,
+    794.5,
+    345.11
+   ]
+  },
+  {
+   "tick": 4354,
+   "still": "see.scan.tick4354.a.ca3f3eb8.rough.png",
+   "sha256": "d721647bc5d25e3e58bd93287b0f3c02f846f03f6cd259349597e7af952ccb3d",
+   "cardDrawnAtMm": [
+    -135.27,
+    794.15,
+    357.76
+   ]
+  },
+  {
+   "tick": 4355,
+   "still": "see.scan.tick4355.a.ca3f3eb8.rough.png",
+   "sha256": "59efdbe8bd7e0ec81ee694dac582924b7820c24b78ae08a37b133614872656d5",
+   "cardDrawnAtMm": [
+    -137.69,
+    783.89,
+    369.2
+   ]
+  },
+  {
+   "tick": 4356,
+   "still": "see.scan.tick4356.a.ca3f3eb8.rough.png",
+   "sha256": "fa11fd5356eb4142a8d8b5110a7fbf13ecfeeafa5dbf415d7f944a4fea518e8a",
+   "cardDrawnAtMm": [
+    -139.85,
+    774.71,
+    379.44
+   ]
+  },
+  {
+   "tick": 4357,
+   "still": "see.scan.tick4357.a.ca3f3eb8.rough.png",
+   "sha256": "3ab37aae35b67ae2913ee0dcdb910dd785740e12cd8c98799419c278ee9fdebb",
+   "cardDrawnAtMm": [
+    -141.76,
+    766.61,
+    388.48
+   ]
+  },
+  {
+   "tick": 4358,
+   "still": "see.scan.tick4358.a.ca3f3eb8.rough.png",
+   "sha256": "c1726c197de2d473ef31d27690893f8eeb0bcb658b18d782d338eebd2a67e11f",
+   "cardDrawnAtMm": [
+    -143.42,
+    759.59,
+    396.31
+   ]
+  },
+  {
+   "tick": 4359,
+   "still": "see.scan.tick4359.a.ca3f3eb8.rough.png",
+   "sha256": "d5df4342b9747b6a8a16084f470191f104836b0377a82cfe29d6912b43979862",
+   "cardDrawnAtMm": [
+    -144.82,
+    753.65,
+    402.94
+   ]
+  },
+  {
+   "tick": 4360,
+   "still": "see.scan.tick4360.a.ca3f3eb8.rough.png",
+   "sha256": "c08d219006f2baf8f1f1c2b60a6bdc0bbd9a6696dcd8c3c3a0cb3764bc6929cb",
+   "cardDrawnAtMm": [
+    -145.96,
+    748.79,
+    408.36
+   ]
+  },
+  {
+   "tick": 4361,
+   "still": "see.scan.tick4361.a.ca3f3eb8.rough.png",
+   "sha256": "d7a252fb058f922f6e3280126f2bfb7aeceef4cb58fb65d0f6ad7f9add270eae",
+   "cardDrawnAtMm": [
+    -146.85,
+    745.01,
+    412.58
+   ]
+  },
+  {
+   "tick": 4362,
+   "still": "see.scan.tick4362.a.ca3f3eb8.rough.png",
+   "sha256": "9cdd352900cf1f24543c7c133a628e391f58721ea1920655b3a31f016b0a36f2",
+   "cardDrawnAtMm": [
+    -147.49,
+    742.31,
+    415.59
+   ]
+  },
+  {
+   "tick": 4363,
+   "still": "see.scan.tick4363.a.ca3f3eb8.rough.png",
+   "sha256": "4801fa30e62a362db6f88f9822053e60f97b6d6501ae3b6963289d8348827374",
+   "cardDrawnAtMm": [
+    -147.87,
+    740.69,
+    417.4
+   ]
+  },
+  {
+   "tick": 4364,
+   "still": "see.scan.tick4364.a.ca3f3eb8.rough.png",
+   "sha256": "9508f482cd666c760f8273019024997c686bf352ca2e6a8e9ec9b321e7f2e878",
+   "cardDrawnAtMm": [
+    -148.0,
+    740.15,
+    418.0
+   ]
+  }
+ ],
+ "tools": [
+  "zz_dealseetake.test.ts",
+  "still-file.see.mjs",
+  "seedraw.sh",
+  "dealstrip.py"
+ ],
+ "headset": "UNKNOWN"
+}
