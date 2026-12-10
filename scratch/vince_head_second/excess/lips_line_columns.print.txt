@@ -1,0 +1,29 @@
+lips_line_columns.print.txt -- the bare rest's line by column beside the classes of the places shown, both tiers; no draw, no page. Notes and tool pushed before the run. Written 12:44:07 PM MT, Dec 10. No line of this print is cut. No word on how a state reads to the eye.
+BEFORE 12:43:52 PM: mem avail 7114 MB; root free 1939M; shm free 3896M
+stderr of the run: 0 B
+
+tier | x | y1 | ln | lp | share | WINDOW of 320 cells: c0 shaded, c1 line's own, c2 lower middle, c3 both, c4 behind none, c5 before the lips, no place | LINE PX of 64 cells: the same seven
+film  | 637 | 366 | 43.0 | 103.1 | 0.583 | 29, 56, 2, 25, 0, 208, 0 | 29, 31, 0, 4, 0, 0, 0
+film  | 638 | 366 | 33.0 | 102.2 | 0.677 | 42, 45, 8, 29, 0, 196, 0 | 42, 22, 0, 0, 0, 0, 0
+film  | 639 | 366 | 40.8 | 102.5 | 0.602 | 52, 36, 12, 24, 0, 196, 0 | 52, 8, 4, 0, 0, 0, 0
+film  | 640 | 366 | 57.9 | 105.9 | 0.453 | 27, 30, 16, 34, 0, 213, 0 | 27, 16, 5, 12, 0, 4, 0
+film  | 641 | 365 | 69.9 | 126.3 | 0.447 | 22, 11, 7, 58, 0, 222, 0 | 0, 8, 0, 0, 0, 56, 0
+film  | 642 | 365 | 66.5 | 126.4 | 0.474 | 18, 15, 1, 45, 0, 241, 0 | 5, 15, 0, 0, 0, 44, 0
+film  | 643 | 365 | 68.9 | 126.4 | 0.455 | 17, 20, 1, 43, 0, 239, 0 | 3, 20, 0, 0, 0, 41, 0
+film  | 644 | 365 | 69.9 | 131.7 | 0.470 | 15, 17, 7, 52, 0, 229, 0 | 0, 2, 0, 0, 0, 62, 0
+film  | 645 | 366 | 36.5 | 113.5 | 0.679 | 29, 45, 12, 29, 0, 205, 0 | 29, 28, 0, 5, 0, 2, 0
+film  | 646 | 366 | 25.5 | 111.7 | 0.772 | 66, 43, 9, 18, 0, 184, 0 | 56, 8, 0, 0, 0, 0, 0
+film  | 647 | 366 | 39.8 | 109.9 | 0.638 | 43, 58, 8, 22, 0, 189, 0 | 35, 29, 0, 0, 0, 0, 0
+film  | row 366 | R1 = middle share of 11 = 0.583 against 0.51 | columns with a shaded cell in the window: 11, their middle share 0.583 | columns with none: 0, their middle share none
+rough | 637 | 365 | 60.3 | 113.6 | 0.469 | 0, 43, 0, 13, 0, 264, 0 | 0, 3, 0, 0, 0, 61, 0
+rough | 638 | 366 | 54.1 | 107.0 | 0.495 | 0, 39, 0, 18, 0, 263, 0 | 0, 39, 0, 2, 0, 23, 0
+rough | 639 | 366 | 63.9 | 112.2 | 0.430 | 0, 69, 7, 17, 0, 227, 0 | 0, 56, 0, 0, 0, 8, 0
+rough | 640 | 366 | 65.7 | 112.4 | 0.415 | 6, 105, 9, 19, 0, 181, 0 | 6, 55, 3, 0, 0, 0, 0
+rough | 641 | 365 | 76.0 | 130.1 | 0.416 | 9, 90, 4, 51, 0, 166, 0 | 0, 56, 0, 0, 0, 8, 0
+rough | 642 | 365 | 62.1 | 136.9 | 0.547 | 35, 28, 0, 38, 0, 219, 0 | 11, 27, 0, 0, 0, 26, 0
+rough | 643 | 365 | 55.4 | 132.4 | 0.581 | 30, 44, 0, 35, 0, 211, 0 | 8, 39, 0, 0, 0, 17, 0
+rough | 644 | 365 | 61.0 | 134.6 | 0.547 | 3, 57, 2, 48, 0, 210, 0 | 0, 10, 0, 0, 0, 54, 0
+rough | 645 | 365 | 61.9 | 125.1 | 0.505 | 1, 48, 7, 18, 0, 246, 0 | 0, 0, 0, 0, 0, 64, 0
+rough | 646 | 366 | 59.6 | 115.6 | 0.484 | 0, 34, 1, 11, 0, 274, 0 | 0, 22, 0, 0, 0, 42, 0
+rough | 647 | 366 | 59.1 | 113.7 | 0.480 | 0, 62, 0, 16, 0, 242, 0 | 0, 56, 0, 0, 0, 8, 0
+rough | row 365 | R1 = middle share of 11 = 0.484 against 0.51 | columns with a shaded cell in the window: 6, their middle share 0.526 | columns with none: 5, their middle share 0.480
