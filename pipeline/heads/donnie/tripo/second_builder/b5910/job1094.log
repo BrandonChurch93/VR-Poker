@@ -1,0 +1,45 @@
+job 1094 start 9:08:57 AM free 2817 MB
+rough 0ede6f9a film ecafd11e named 657a61c8 his 0e612e02 9:08:58 AM
+mark rough exit 0 9:08:59 AM
+mark film exit 0 9:08:59 AM
+named.gl exit 0 9:09:49 AM
+tip.gl.named 657a61c8 bfa3d3fa dark 82 set inside 0 of them over lum 100 0 []
+tip.gl.standing ecafd11e bfa3d3fa dark 82 set inside 0 of them over lum 100 0 []
+PART named gl done 9:09:50 AM
+n.held.rough.26.gl exit 0 9:10:04 AM
+wb.held.rough.26.gl exit 0 9:10:18 AM
+held.rough.26.gl lid_edge exit 0 9:10:24 AM
+held.rough.26.gl lid_edge_lamp_left_out exit 0 9:10:28 AM
+n.held.film.26.gl exit 0 9:10:54 AM
+wb.held.film.26.gl exit 0 9:11:20 AM
+held.film.26.gl lid_edge exit 0 9:11:24 AM
+held.film.26.gl lid_edge_lamp_left_out exit 0 9:11:28 AM
+n.laugh.rough.26.gl exit 1 9:11:41 AM
+wb.laugh.rough.26.gl exit 5 9:11:57 AM
+laugh.rough.26.gl lid_edge exit 1 9:11:58 AM
+laugh.rough.26.gl lid_edge_lamp_left_out exit 1 9:11:58 AM
+n.laugh.rough.13.gl exit 1 9:12:13 AM
+wb.laugh.rough.13.gl exit 1 9:12:26 AM
+laugh.rough.13.gl lid_edge exit 1 9:12:28 AM
+laugh.rough.13.gl lid_edge_lamp_left_out exit 1 9:12:28 AM
+n.laugh.film.26.gl exit 0 9:13:01 AM
+wb.laugh.film.26.gl exit 0 9:13:34 AM
+laugh.film.26.gl lid_edge exit 0 9:13:39 AM
+laugh.film.26.gl lid_edge_lamp_left_out exit 0 9:13:43 AM
+n.laugh.film.13.gl exit 0 9:14:16 AM
+wb.laugh.film.13.gl exit 0 9:14:47 AM
+laugh.film.13.gl lid_edge exit 0 9:14:51 AM
+laugh.film.13.gl lid_edge_lamp_left_out exit 0 9:14:55 AM
+PART lids gl done 9:14:55 AM
+corner neck_probe exit 1 9:15:20 AM
+corner corner_black exit 1 9:15:20 AM
+PART corner done 9:15:20 AM
+ear.gl.lit exit 1 9:15:37 AM
+ear.gl.grey exit 1 9:15:50 AM
+pale_rim gl exit 1 9:15:51 AM
+wedge gl exit 1 9:15:51 AM
+PART ear gl done 9:15:51 AM
+named.ss exit 0 9:19:05 AM
+tip.ss.named 657a61c8 bfa3d3fa dark 82 set inside 0 of them over lum 100 0 []
+tip.ss.standing ecafd11e bfa3d3fa dark 82 set inside 0 of them over lum 100 0 []
+PART named ss done 9:19:06 AM

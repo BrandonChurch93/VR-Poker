@@ -1,0 +1,87 @@
+# B5910 (2), (3): rows of the head on the tip bfa3d3fa, one draw a drawer
+
+Reads, no build. No head file changed. The one build is unspent.
+Head files: the standing pair (rough 0ede6f9a, film ecafd11e), laid
+over a scratch tree of the tip bfa3d3fa (sparse, 0 files differing
+after each part). "Own" is my tree's page 3ee7ed37 with the same
+pair: the committed record of each row. Reports, logs and three
+crops lie in b5910/. Drawer gl here; swiftshader is added below as
+job 1098 ends.
+
+A find about the rows' tools (MEASURED, job 1094): on the tip's
+ROUGH page neck_probe.mjs and game_three_views.mjs exit 1 (the
+scene's root is not named on that page), and ring_still.mjs with a
+face exits 1 (no donnie_head_mount). The rows' tools are not
+changed. Three copies in this folder (*_root_named_at_every_place)
+lay the root's hook at every place and nothing else; they drew the
+rough rows here (commit 24d1f5abe).
+
+## (2) Each row, gl, tip beside own (MEASURED)
+
+| row | bar | tip | own | on the tip | box at the tip's turn |
+|---|---|---|---|---|---|
+| named file, far eye dark, cards, film | file's dark px no fewer than named's | named 82, file 82, set inside 0 (gl and ss) | 91, 92 | MET | fixed box 496,381-512,396 holds the far eye (seen) |
+| lid edge, held look, film | lower and upper under 1.3 px, crossed 0 | (444, 1.0, 1.0, 0), (469, 1.0, 1.0, 0) | (419, 1.0, 1.0, 0), (510, 1.0, 1.0, 0) | MET | no fixed box: the reader finds the eyes by the marked copy |
+| lid edge, held look, rough | same | (450, 1.0, 1.0, 0), (479, 1.0, 1.0, 0) | (397, 1.0, 1.0, 0), (492, 0.5, 1.0, 0) | MET | same |
+| lid edge, laugh, film 26.3 | lower under 1.3, crossed 0 | (195, 1.0, 2.0, 0), (243, 1.0, 1.0, 0) | (184, 1.0, 2.0, 0), (247, 1.0, 2.0, 0) | MET | same |
+| lid edge, laugh, film 13.3 | same | (853, 1.0, 1.0, 0), (1011, 0.0, 1.0, 0) | (769, 1.0, 2.0, 0), (1006, 1.0, 1.0, 0) | MET | same |
+| lid edge, laugh, rough 26.3 | same | (237, 1.0, 2.0, 0), (234, 0.0, 1.0, 0) | (214, 0.0, 2.0, 0), (251, 2.0, 2.0, 1) | reads inside the bar on this draw; own NOT MET by name | same |
+| lid edge, laugh, rough 13.3 | same | (1010, 0.0, 1.0, 0), (999, 0.0, 1.0, 0) | (888, 1.0, 2.0, 0), (1066, 3.0, 3.0, 9) | reads inside the bar on this draw; own NOT MET by name | same |
+| ball px, rough over film, laugh 26.3 | within 0.9 to 1.1 | 1.215, 0.963 | 1.163, 1.016 | NOT MET by name (both trees) | same |
+| ball px, rough over film, laugh 13.3 | same | 1.184, 0.988 | 1.155, 1.06 | NOT MET by name (both trees) | same |
+| cards look, far eye, two px inside the ends, film | columns 4 or more, both edges under 1.3, crossed 0 | 9 columns, 1.5, 3.5, crossed 4 | 9 columns, 1.0, 0.5, 0 | NOT MET, new on the tip | eye's box 496,380-508,392; own 496,380-508,393: holds |
+| cards look, far eye, two px inside the ends, rough | same | 10 columns, 1.0, 3.0, crossed 5 | 10 columns, 1.0, 0.5, 0 | NOT MET, new on the tip | 495,379-508,392 on both: holds |
+| cards look, ball seen away from the opening | 0 px | film 0; rough specks 2 | film 0; rough 2 | film MET; rough as own | |
+| blink, ball px showing | 0 | 0, 0 on film and rough | film 0, 0; rough 1, 0 | MET | |
+| corner's black, rough (rows 2918-2920) | 0 black px on the rows; bag before skin 0 | 40 on the rows; bag before skin 0 | 39; 0 | NOT MET by name (both trees) | box 667,458-690,499 on both: the tool hands the look's turn itself |
+| ear: pale rim at the hair's foot, rough | file's rim-less-skin 0.90 of his or more | file 6.84, his 26.49; lines 27 of his 36; columns under the foot 0 of his 3 | file 7.49, his 24.22; 27 of 37; 0 of 2 | NOT MET by name (both trees) | box 1190,730,1280,790: the tool sets the head's turn itself |
+| ear: wedge lum, head over his | within 0.9 to 1.1 | 0.7645 | 0.7637 | NOT MET by name (both trees) | box 1204,746-1214,762, same |
+| ear: dash dark px | no more than his | 26, his 0 | 35, his 0 | NOT MET by name (both trees) | box 1229,772,1247,775, same |
+| ear: bar bright px | no more than his | 0, his 8 | 0, his 5 | MET | box 1219,772,1228,774, same |
+
+Eyes are from the picture's left as (ball px, lower, upper, crossed).
+Held look's eye boxes: rough tip 588,312-626,328 and 708,312-748,328;
+own 568,310-601,326 and 680,309-721,325 (the head's turn differs; the
+reader follows it).
+
+## The cards look's red on the tip (the one new red)
+
+- MEASURED: the same head bytes and the same eye box read crossed 0
+  on my tree's page and crossed 4 (film), 5 (rough) on the tip.
+- Seen in the stills (b5910/cards_*_x7.png): on the tip a bright
+  speck lies on each ball (film and rough); on my tree's film draw of
+  the same look none (my tree's rough draw: not looked at).
+- MEASURED, film, with the reader that leaves the lamp's highlight px
+  out (lid_edge_lamp_left_out.py, 57 px left out in boxes
+  573,381-579,388 and 505,382-508,389): far eye 1.5, 1.5, crossed 0;
+  near eye 1.0, 1.0, crossed 0. The crossed px are the speck's. The
+  far eye's edges still read 1.5 against the bar 1.3 on 9 columns.
+- MEASURED, rough: the same reader leaves out 0 px (it finds no
+  highlight by its rule) and the cell stays 1.0, 3.0, crossed 5.
+  The speck is seen in the still. Its part on rough: UNKNOWN by
+  measure.
+- Whose the speck is (the light, the ball's stuff on the page):
+  UNKNOWN. It is not in the head file: the bytes are the same.
+
+## (3) Rows that read NOT MET on the tip and not on my own tree, worst first
+
+1. Unit rows, shapes.test: 22 rows red on the tip alone (job 1091).
+   Cause: neither box nor head. The chin records pin
+   public/faces/A6.79.json as d61e1f9c; the joined line holds
+   abb95309 (the faces' owner's file; untouched).
+2. Cards look, far eye, two px inside the ends, film: 1.5, 3.5,
+   crossed 4 (own 1.0, 0.5, 0). Cause: neither box nor head file.
+   The box holds the eye; the page draws a bright speck on the ball.
+   With the speck's px left out: 1.5, 1.5, crossed 0, still over 1.3.
+3. The same row on rough: 1.0, 3.0, crossed 5 (own 1.0, 0.5, 0).
+   Box holds. Speck seen; not parted by measure: UNKNOWN.
+4. Unit row, head.test: teeth_upper's cast word on the tip's film
+   (job 1091). Cause: the tip's own film file, not the standing one.
+
+No row of (2) reads NOT MET on the tip because its box has moved off
+the part. No read names a cause in the head file itself: the build
+stays unspent. No box, bar, pin or limit is moved; no row reworded.
+
+Rows that read NOT MET on both trees alike (by name, not new): ball
+px rough over film at the laugh; the corner's black; the ear's pale
+rim, wedge and dash; the rough lids at the laugh on my tree.

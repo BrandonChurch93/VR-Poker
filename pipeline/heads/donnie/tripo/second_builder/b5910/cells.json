@@ -1,0 +1,672 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rows_on_the_tip_one_draw_beside_my_trees_records.py",
+ "says": "one draw a drawer on the tip; bars as shapes.test.mjs words them; no bar moved",
+ "cells": [
+  {
+   "row": "lid edge, held look, 26.3",
+   "cell": "film gl",
+   "tip": {
+    "head": "ecafd11e",
+    "checkout": "bfa3d3fa",
+    "eyes": [
+     {
+      "boxPx": [
+       588,
+       312,
+       626,
+       328
+      ],
+      "ballPx": 444,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       708,
+       312,
+       748,
+       327
+      ],
+      "ballPx": 469,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ],
+    "pxThatDifferAwayFromTheEyes": 0
+   },
+   "myTreesRecord": {
+    "drawer": "ss (the record holds the software drawer alone)",
+    "eyes": [
+     {
+      "boxPx": [
+       567,
+       310,
+       601,
+       327
+      ],
+      "ballPx": 419,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       679,
+       309,
+       721,
+       325
+      ],
+      "ballPx": 510,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "onTheTip": "MET",
+   "onMyTree": "MET",
+   "note": ""
+  },
+  {
+   "row": "lid edge, held look, 26.3",
+   "cell": "rough gl",
+   "tip": {
+    "head": "0ede6f9a",
+    "checkout": "bfa3d3fa",
+    "eyes": [
+     {
+      "boxPx": [
+       588,
+       312,
+       626,
+       328
+      ],
+      "ballPx": 450,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       708,
+       312,
+       748,
+       328
+      ],
+      "ballPx": 479,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ],
+    "pxThatDifferAwayFromTheEyes": 0
+   },
+   "myTreesRecord": {
+    "drawer": "ss (the record holds the software drawer alone)",
+    "eyes": [
+     {
+      "boxPx": [
+       568,
+       310,
+       601,
+       326
+      ],
+      "ballPx": 397,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       680,
+       309,
+       721,
+       325
+      ],
+      "ballPx": 492,
+      "lower": 0.5,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "onTheTip": "MET",
+   "onMyTree": "MET",
+   "note": ""
+  },
+  {
+   "row": "lid edge, laugh",
+   "cell": "film 26.3 gl",
+   "tip": {
+    "head": "ecafd11e",
+    "checkout": "bfa3d3fa",
+    "eyes": [
+     {
+      "boxPx": [
+       592,
+       315,
+       621,
+       324
+      ],
+      "ballPx": 195,
+      "lower": 1.0,
+      "upper": 2.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       714,
+       314,
+       744,
+       323
+      ],
+      "ballPx": 243,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "myTreesRecord": {
+    "eyes": [
+     {
+      "boxPx": [
+       568,
+       313,
+       597,
+       322
+      ],
+      "ballPx": 184,
+      "lower": 1.0,
+      "upper": 2.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       683,
+       311,
+       716,
+       321
+      ],
+      "ballPx": 247,
+      "lower": 1.0,
+      "upper": 2.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "onTheTip": "MET",
+   "onMyTree": "MET",
+   "note": ""
+  },
+  {
+   "row": "lid edge, laugh",
+   "cell": "rough 26.3 gl",
+   "tip": {
+    "head": "0ede6f9a",
+    "checkout": "bfa3d3fa",
+    "eyes": [
+     {
+      "boxPx": [
+       591,
+       315,
+       624,
+       324
+      ],
+      "ballPx": 237,
+      "lower": 1.0,
+      "upper": 2.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       714,
+       315,
+       747,
+       323
+      ],
+      "ballPx": 234,
+      "lower": 0.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "myTreesRecord": {
+    "eyes": [
+     {
+      "boxPx": [
+       568,
+       312,
+       600,
+       322
+      ],
+      "ballPx": 214,
+      "lower": 0.0,
+      "upper": 2.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       683,
+       311,
+       718,
+       321
+      ],
+      "ballPx": 251,
+      "lower": 2.0,
+      "upper": 2.0,
+      "crossedPx": 1
+     }
+    ]
+   },
+   "onTheTip": "MET",
+   "onMyTree": "NOT MET",
+   "note": ""
+  },
+  {
+   "row": "ball px, rough over film, laugh",
+   "cell": "26.3 gl",
+   "tip": [
+    1.215,
+    0.963
+   ],
+   "myTreesRecord": [
+    1.163,
+    1.016
+   ],
+   "onTheTip": "NOT MET",
+   "onMyTree": "NOT MET",
+   "note": ""
+  },
+  {
+   "row": "lid edge, laugh",
+   "cell": "film 13.3 gl",
+   "tip": {
+    "head": "ecafd11e",
+    "checkout": "bfa3d3fa",
+    "eyes": [
+     {
+      "boxPx": [
+       540,
+       270,
+       606,
+       289
+      ],
+      "ballPx": 853,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       785,
+       267,
+       854,
+       288
+      ],
+      "ballPx": 1011,
+      "lower": 0.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "myTreesRecord": {
+    "eyes": [
+     {
+      "boxPx": [
+       495,
+       265,
+       559,
+       285
+      ],
+      "ballPx": 769,
+      "lower": 1.0,
+      "upper": 2.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       723,
+       261,
+       798,
+       282
+      ],
+      "ballPx": 1006,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "onTheTip": "MET",
+   "onMyTree": "MET",
+   "note": ""
+  },
+  {
+   "row": "lid edge, laugh",
+   "cell": "rough 13.3 gl",
+   "tip": {
+    "head": "0ede6f9a",
+    "checkout": "bfa3d3fa",
+    "eyes": [
+     {
+      "boxPx": [
+       536,
+       269,
+       613,
+       288
+      ],
+      "ballPx": 1010,
+      "lower": 0.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       784,
+       269,
+       857,
+       288
+      ],
+      "ballPx": 999,
+      "lower": 0.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "myTreesRecord": {
+    "eyes": [
+     {
+      "boxPx": [
+       495,
+       264,
+       562,
+       285
+      ],
+      "ballPx": 888,
+      "lower": 1.0,
+      "upper": 2.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       725,
+       261,
+       804,
+       285
+      ],
+      "ballPx": 1066,
+      "lower": 3.0,
+      "upper": 3.0,
+      "crossedPx": 9
+     }
+    ]
+   },
+   "onTheTip": "MET",
+   "onMyTree": "NOT MET",
+   "note": ""
+  },
+  {
+   "row": "ball px, rough over film, laugh",
+   "cell": "13.3 gl",
+   "tip": [
+    1.184,
+    0.988
+   ],
+   "myTreesRecord": [
+    1.155,
+    1.06
+   ],
+   "onTheTip": "NOT MET",
+   "onMyTree": "NOT MET",
+   "note": ""
+  },
+  {
+   "row": "lid edge, held look, 26.3",
+   "cell": "film ss",
+   "tip": null,
+   "myTreesRecord": {
+    "drawer": "ss (the record holds the software drawer alone)",
+    "eyes": [
+     {
+      "boxPx": [
+       567,
+       310,
+       601,
+       327
+      ],
+      "ballPx": 419,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       679,
+       309,
+       721,
+       325
+      ],
+      "ballPx": 510,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "onTheTip": "UNKNOWN (not read)",
+   "onMyTree": "MET",
+   "note": ""
+  },
+  {
+   "row": "lid edge, held look, 26.3",
+   "cell": "rough ss",
+   "tip": null,
+   "myTreesRecord": {
+    "drawer": "ss (the record holds the software drawer alone)",
+    "eyes": [
+     {
+      "boxPx": [
+       568,
+       310,
+       601,
+       326
+      ],
+      "ballPx": 397,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       680,
+       309,
+       721,
+       325
+      ],
+      "ballPx": 492,
+      "lower": 0.5,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "onTheTip": "UNKNOWN (not read)",
+   "onMyTree": "MET",
+   "note": ""
+  },
+  {
+   "row": "lid edge, laugh",
+   "cell": "film 26.3 ss",
+   "tip": null,
+   "myTreesRecord": {
+    "eyes": [
+     {
+      "boxPx": [
+       568,
+       313,
+       597,
+       322
+      ],
+      "ballPx": 183,
+      "lower": 1.0,
+      "upper": 2.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       683,
+       311,
+       716,
+       321
+      ],
+      "ballPx": 245,
+      "lower": 1.0,
+      "upper": 2.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "onTheTip": "UNKNOWN (not read)",
+   "onMyTree": "MET",
+   "note": ""
+  },
+  {
+   "row": "lid edge, laugh",
+   "cell": "rough 26.3 ss",
+   "tip": null,
+   "myTreesRecord": {
+    "eyes": [
+     {
+      "boxPx": [
+       568,
+       312,
+       600,
+       322
+      ],
+      "ballPx": 216,
+      "lower": 0.0,
+      "upper": 2.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       683,
+       311,
+       718,
+       322
+      ],
+      "ballPx": 256,
+      "lower": 2.0,
+      "upper": 2.0,
+      "crossedPx": 2
+     }
+    ]
+   },
+   "onTheTip": "UNKNOWN (not read)",
+   "onMyTree": "NOT MET",
+   "note": ""
+  },
+  {
+   "row": "ball px, rough over film, laugh",
+   "cell": "26.3 ss",
+   "tip": null,
+   "myTreesRecord": [
+    1.18,
+    1.045
+   ],
+   "onTheTip": "UNKNOWN (not read)",
+   "onMyTree": "NOT MET",
+   "note": ""
+  },
+  {
+   "row": "lid edge, laugh",
+   "cell": "film 13.3 ss",
+   "tip": null,
+   "myTreesRecord": {
+    "eyes": [
+     {
+      "boxPx": [
+       495,
+       265,
+       559,
+       285
+      ],
+      "ballPx": 768,
+      "lower": 1.0,
+      "upper": 2.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       723,
+       261,
+       797,
+       282
+      ],
+      "ballPx": 1002,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     }
+    ]
+   },
+   "onTheTip": "UNKNOWN (not read)",
+   "onMyTree": "MET",
+   "note": ""
+  },
+  {
+   "row": "lid edge, laugh",
+   "cell": "rough 13.3 ss",
+   "tip": null,
+   "myTreesRecord": {
+    "eyes": [
+     {
+      "boxPx": [
+       496,
+       264,
+       562,
+       285
+      ],
+      "ballPx": 881,
+      "lower": 1.0,
+      "upper": 1.0,
+      "crossedPx": 0
+     },
+     {
+      "boxPx": [
+       725,
+       261,
+       804,
+       285
+      ],
+      "ballPx": 1067,
+      "lower": 3.0,
+      "upper": 3.0,
+      "crossedPx": 9
+     }
+    ]
+   },
+   "onTheTip": "UNKNOWN (not read)",
+   "onMyTree": "NOT MET",
+   "note": ""
+  },
+  {
+   "row": "ball px, rough over film, laugh",
+   "cell": "13.3 ss",
+   "tip": null,
+   "myTreesRecord": [
+    1.147,
+    1.065
+   ],
+   "onTheTip": "UNKNOWN (not read)",
+   "onMyTree": "NOT MET",
+   "note": ""
+  }
+ ]
+}

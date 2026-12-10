@@ -1,0 +1,101 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/corner_black.py",
+ "pose": "you+widestSpeech",
+ "still": {
+  "file": "w7.rough.you+widestSpeech.png",
+  "sha256": "18742b871b9cb05ffa151e8d8bb55e65391acbb664622b39fc330ba994a19cbb"
+ },
+ "draw": "head",
+ "rows": [
+  2918,
+  2919,
+  2920
+ ],
+ "padPx": 3,
+ "darkUnder": 30.0,
+ "cornerBoxPx": [
+  667,
+  458,
+  690,
+  499
+ ],
+ "boxPx": 943,
+ "blackPx": 415,
+ "ofThemOnTheRows": 40,
+ "ofThemElsewhere": {
+  "mouth": 373,
+  "head": 2
+ },
+ "theRowsPx": {
+  "2918": {
+   "px": 11,
+   "blackPx": 10,
+   "mm2": 23.99,
+   "facesTheCamera": true
+  },
+  "2919": {
+   "px": 1,
+   "blackPx": 0,
+   "mm2": 3.71,
+   "facesTheCamera": true
+  },
+  "2920": {
+   "px": 38,
+   "blackPx": 30,
+   "mm2": 110.22,
+   "facesTheCamera": true
+  }
+ },
+ "mouthBagPxInTheBox": 379,
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "px": [
+  1280,
+  720
+ ],
+ "head": {
+  "file": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244,
+  "timesAsked": 1
+ },
+ "body": {
+  "file": "/tmp/w/j3/public/assets/men/donnie-body.rough.glb",
+  "sha256": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
+  "is": "the men's own file as the page asks for it"
+ },
+ "checkout": {
+  "commit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+  "parents": [
+   "c8063a7a5fe19f862666ad942f0b52f6fddb541a",
+   "a9bedd2b715db1334b20bc09f810c0a89e84951c"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "bagBeforeTheSkin": {
+  "bagRows": [
+   8721,
+   9163
+  ],
+  "skinRows": [
+   0,
+   7519
+  ],
+  "px": 0,
+  "blackPx": 0,
+  "beforeTheSkinMm": null,
+  "byBagRow": {},
+  "skinRowsBehind": []
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/far_eye_dark_one_draw_by_the_rows_own_rule.py",
+ "says": "one draw a name; the rule of far_eye_dark.py without held; no bar",
+ "box": [
+  496,
+  381,
+  512,
+  396
+ ],
+ "rows": {
+  "tip.ss.named": {
+   "still": "/dev/shm/rr3/t8/named.ss/named.film.rest.png",
+   "stillSha256": "ce4265d630aeec4f02dea704cbb73db94845662816a36ca9bbe4b7f90a1bf46d",
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "pageCommit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "swiftshader",
+   "fovDeg": 26.3,
+   "pageEyeLookKept": true,
+   "darkPx": 82,
+   "setInsideTheDark": [],
+   "overLum100SetInsideTheDark": [],
+   "lumOver100InTheBox": 139
+  },
+  "tip.ss.standing": {
+   "still": "/dev/shm/rr3/t7/tip.ss/standing.film.rest.png",
+   "stillSha256": "0cd1abaa2d2e932441d62c638e600552f4f60117d68bc65c2101d0f6554ef534",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "pageCommit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "swiftshader",
+   "fovDeg": 26.3,
+   "pageEyeLookKept": true,
+   "darkPx": 82,
+   "setInsideTheDark": [],
+   "overLum100SetInsideTheDark": [],
+   "lumOver100InTheBox": 139
+  }
+ }
+}

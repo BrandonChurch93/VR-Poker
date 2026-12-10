@@ -1,0 +1,40 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/far_eye_dark_one_draw_by_the_rows_own_rule.py",
+ "says": "one draw a name; the rule of far_eye_dark.py without held; no bar",
+ "box": [
+  496,
+  381,
+  512,
+  396
+ ],
+ "rows": {
+  "tip.gl.named": {
+   "still": "/dev/shm/rr3/t8/named.gl/named.film.rest.png",
+   "stillSha256": "d35c91bd2a64a89bafae7b5489e278ed58a898bd9dba984568f18c3022382476",
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "pageCommit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "gl",
+   "fovDeg": 26.3,
+   "pageEyeLookKept": true,
+   "darkPx": 82,
+   "setInsideTheDark": [],
+   "overLum100SetInsideTheDark": [],
+   "lumOver100InTheBox": 139
+  },
+  "tip.gl.standing": {
+   "still": "/dev/shm/rr3/t7/tip.gl/standing.film.rest.png",
+   "stillSha256": "0f7abb2d6c7038c76a2675599a00b654f7e6700a16a82b0c348946f0a7275ff3",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "pageCommit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "gl",
+   "fovDeg": 26.3,
+   "pageEyeLookKept": true,
+   "darkPx": 82,
+   "setInsideTheDark": [],
+   "overLum100SetInsideTheDark": [],
+   "lumOver100InTheBox": 139
+  }
+ }
+}

@@ -1,0 +1,26 @@
+parts corner ear.gl laughr.gl cards.gl start 9:19:24 AM free 2816 MB
+corner neck_probe copy exit 0 9:19:54 AM
+corner corner_black exit 0 9:19:55 AM
+PART corner done 9:19:55 AM
+ear.gl.lit exit 0 9:20:43 AM
+ear.gl.grey exit 0 9:21:24 AM
+pale_rim gl exit 0 9:21:25 AM
+wedge gl exit 0 9:21:26 AM
+PART ear.gl done 9:21:26 AM
+n.laugh.rough.26.gl exit 0 9:21:39 AM
+wb.laugh.rough.26.gl exit 0 9:21:51 AM
+laugh.rough.26.gl lid_edge exit 0 9:21:55 AM
+laugh.rough.26.gl lid_edge_lamp_left_out exit 0 9:21:59 AM
+n.laugh.rough.13.gl exit 0 9:22:10 AM
+wb.laugh.rough.13.gl exit 0 9:22:21 AM
+laugh.rough.13.gl lid_edge exit 0 9:22:25 AM
+laugh.rough.13.gl lid_edge_lamp_left_out exit 0 9:22:30 AM
+PART laughr.gl done 9:22:30 AM
+cards.rough.gl exit 0 9:22:52 AM
+blink.rough.gl exit 0 9:23:15 AM
+pagerows rough gl exit 0 9:23:24 AM
+cards.film.gl exit 0 9:24:49 AM
+blink.film.gl exit 0 9:26:14 AM
+pagerows film gl exit 0 9:26:24 AM
+PART cards.gl done 9:26:24 AM
+trees: j3 0 main-tracked 0 files differing; free 2816 MB; parts corner ear.gl laughr.gl cards.gl done 9:26:24 AM

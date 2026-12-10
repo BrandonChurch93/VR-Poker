@@ -1,0 +1,222 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/wedge_and_dash_px.py",
+ "checkout": {
+  "commit": "26ad0785e4d086cc0533f8b6ac974e5fe1e1a65e",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "still": "NAME.rough.x3.rest.rest.png: rest, 26.3 handed to the camera, 1920x1080",
+ "wedgeBox_x0_y0_x1_y1": [
+  1204,
+  746,
+  1214,
+  762
+ ],
+ "dashBox_x0_y0_x1_y1": [
+  1229,
+  772,
+  1247,
+  775
+ ],
+ "darkUnderLum": 60.0,
+ "barBox_x0_y0_x1_y1": [
+  1219,
+  772,
+  1228,
+  774
+ ],
+ "brightOverLum": 165.0,
+ "drawers": {
+  "gl": {
+   "drawer": "gl",
+   "his": {
+    "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "drawer": "gl",
+    "pagesCommit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+    "pagesFilesThatDifferFromTheCommit": 0,
+    "stillSha256": "accd46f2107db24027d37f3eb53390d7289866bd7e849c4e4c245c1b45da8116",
+    "wedge": {
+     "px": 187,
+     "lum_mean": 152.14,
+     "lum_least": 123.41
+    },
+    "dash": {
+     "darkPx": 0,
+     "leastLum": 76.66,
+     "at_x_y": []
+    },
+    "bar": {
+     "px": 30,
+     "brightPx": 8,
+     "mostLum": 209.67,
+     "lum_mean": 126.48,
+     "at_x_y": [
+      [
+       1220,
+       772
+      ],
+      [
+       1221,
+       772
+      ],
+      [
+       1222,
+       772
+      ],
+      [
+       1220,
+       773
+      ],
+      [
+       1221,
+       773
+      ],
+      [
+       1222,
+       773
+      ],
+      [
+       1223,
+       773
+      ],
+      [
+       1226,
+       774
+      ]
+     ]
+    }
+   },
+   "head": {
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "drawer": "gl",
+    "pagesCommit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+    "pagesFilesThatDifferFromTheCommit": 0,
+    "stillSha256": "fca30017b1687186dce635818629224cae0444ea1f1f44a28a711f644b488d8e",
+    "wedge": {
+     "px": 187,
+     "lum_mean": 116.31,
+     "lum_least": 86.15
+    },
+    "dash": {
+     "darkPx": 26,
+     "leastLum": 7.04,
+     "at_x_y": [
+      [
+       1229,
+       772
+      ],
+      [
+       1231,
+       772
+      ],
+      [
+       1232,
+       772
+      ],
+      [
+       1233,
+       772
+      ],
+      [
+       1234,
+       772
+      ],
+      [
+       1235,
+       772
+      ],
+      [
+       1236,
+       772
+      ],
+      [
+       1237,
+       772
+      ],
+      [
+       1238,
+       772
+      ],
+      [
+       1239,
+       772
+      ],
+      [
+       1240,
+       772
+      ],
+      [
+       1241,
+       772
+      ],
+      [
+       1242,
+       772
+      ],
+      [
+       1243,
+       772
+      ],
+      [
+       1244,
+       772
+      ],
+      [
+       1245,
+       772
+      ],
+      [
+       1229,
+       773
+      ],
+      [
+       1234,
+       773
+      ],
+      [
+       1235,
+       773
+      ],
+      [
+       1236,
+       773
+      ],
+      [
+       1237,
+       773
+      ],
+      [
+       1238,
+       773
+      ],
+      [
+       1239,
+       773
+      ],
+      [
+       1240,
+       773
+      ],
+      [
+       1241,
+       773
+      ],
+      [
+       1242,
+       773
+      ]
+     ]
+    },
+    "bar": {
+     "px": 30,
+     "brightPx": 0,
+     "mostLum": 103.35,
+     "lum_mean": 81.56,
+     "at_x_y": []
+    }
+   },
+   "wedgeLum_headOverHis": 0.7645,
+   "dashDarkPx_headLessHis": 26,
+   "barBrightPx_headLessHis": -8
+  }
+ }
+}
