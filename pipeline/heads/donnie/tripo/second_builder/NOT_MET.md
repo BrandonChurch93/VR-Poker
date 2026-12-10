@@ -1868,3 +1868,34 @@ few (the film has 344 seen points in the brows' boxes), bar 1 may
 not be met with no point added; then b3 ends as a red row and is
 said so. Nominal size of the thing: 5.15 mm, 8.78 px face on.
 Not in b3: rough's brows and hair, the ears, the lids, the mustache.
+
+## Why our triangles miss his brows: a read (B5750, 2:18 AM MT, Dec 10)
+
+A read alone; no build. MEASURED by
+head_points_behind_brandons_front_by_part.py at commit 7ac403af9,
+0 files differing (JSON beside it). gap = his frontmost z in the
+point's cell (0.5 mm) minus our seen point's z; over 0 our point
+stands behind his front.
+- His file is 3 shells; the largest holds 1,571,571 of 1,575,595
+  points. His seen points in each brow's box (6,673 his left, 6,541
+  his right) all lie in that one largest shell: his brow is NOT a
+  shell of its own over the skin. That guess of mine is closed.
+- Film, his left brow: 167 seen points; gap median 0.24 mm, 95th
+  3.41, greatest 4.32 mm; 29 points over 1 mm, 13 over 3 mm.
+  Film, his right brow: 158 points; 0.26, 2.13, 3.79 mm; 28 over
+  1 mm, 4 over 3 mm.
+- Rough, his left brow: 33 points; 0.43, 3.19, 3.98 mm; 11 over
+  1 mm, 3 over 3. His right: 38 points; 0.44, 2.68, 2.80; 16, 0.
+- So 57 of film's 325 seen brow points (by my sum) lie on his file
+  (first read: within 0.61 mm of a point of his) and yet over 1 mm
+  BEHIND his frontmost surface at their x and y: his brow overhangs
+  itself there (a fold under the brow's front), and the cut to fewer
+  points left points in the fold. STATED from the three reads
+  together; the fold's own shape is not drawn.
+- Elsewhere, points over 1 mm behind: film nose 13 of 653, lips 10
+  of 522, lids 0, chin 0; rough nose 9, lips 20, lids 7, chin 0.
+- Points over 1 mm IN FRONT of his front: film lids 32 of 1,181,
+  rough lids 9 of 348, rough lips 1; none in the brows. UNKNOWN
+  whether those lids points are rows a landed step moved.
+- For b3 (words above, NOT built): the points it would move are
+  these 57 (29 his left, 28 his right). Its bars stand as written.

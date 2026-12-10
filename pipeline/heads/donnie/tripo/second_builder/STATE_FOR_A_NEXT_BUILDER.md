@@ -775,3 +775,9 @@ State at 12:29 PM MT, Dec 9:
   brows, no point added), NOT built: no build before the lead's
   word on its bars. Sheet m507 is out; key and record unpushed.
   Next queue number 1020.
+
+- 2:18 AM MT, Dec 10: the read of why (job 1020) is in NOT_MET.md (last
+  section): his brow is one shell with the skin; 57 of film's seen
+  brow points stand over 1 mm behind his front. b3 stays words, NOT
+  built. Sheet m507 out; key and record unpushed. Next queue number
+  1021.
