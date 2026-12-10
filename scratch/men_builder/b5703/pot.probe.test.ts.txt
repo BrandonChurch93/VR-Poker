@@ -1,0 +1,79 @@
+// PROBE ONLY (the lead's B5703 FOUR, the pot's reach, way (b)), never committed: Vince's and Donnie's right arm on the
+// clip's own poses (`pose`, rough; no look, no breath, no reach solved): at each push clip's let go, and over every
+// step of the pull's clips. Where the hold stands flat from the pot's place [0, 0], how high, how far the arm is
+// stretched, and where the hold would stop with the arm laid straight from the posed shoulder toward the point over
+// the pot's place at the hold's own height (the glass builder's way (b) sum, on these poses).
+import * as THREE from "three";
+import { it } from "vitest";
+import { config } from "../src/core/config";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import * as donnie from "../src/scenes/donnie/built/played";
+import { PUSH_STEPS } from "../src/scenes/men/pushsteps";
+import { REACH } from "../src/scenes/men/reach";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { LINE, TABLE } from "../src/scenes/table/layout";
+import { joinVince, seatVince } from "../src/scenes/vince/built/man";
+import * as vince from "../src/scenes/vince/built/played";
+import { readTheList } from "../src/sound/testing/listread";
+
+type Played = typeof vince;
+const MEN = [
+  { who: "Vince", low: "vince", played: vince as Played, join: (b: { scene: THREE.Object3D; animations: THREE.AnimationClip[] }, head: unknown, lines: unknown) => { const m = joinVince({ config, body: b.scene, animations: b.animations, tier: "rough", head, lines } as never); seatVince(m, config); return m; } },
+  { who: "Donnie", low: "donnie", played: donnie as unknown as Played, join: (b: { scene: THREE.Object3D; animations: THREE.AnimationClip[] }, head: unknown, lines: unknown) => { const m = joinDonnie({ config, body: b.scene, animations: b.animations, head, lines } as never); seatDonnie(m, config); return m; } },
+] as const;
+interface Built { pose(name: string, step: number): void; root: THREE.Object3D }
+const short = (name: string): string => name.split(".").slice(-2).join(".");
+const mm = (m: number): string => (m * 1000).toFixed(1);
+
+it("the right arm at the let go and on the pull, on the clip's own poses", async () => {
+  await readTheList();
+  console.log(`TABLE: the pot's disc ${mm(LINE.potDiscRadius)} mm, the felt's top ${mm(TABLE.feltY)} mm; REACH.stretchMost ${REACH.stretchMost}, shoveM ${mm(REACH.shoveM)} mm, stepMostM ${mm(REACH.stepMostM)} mm`);
+  for (const who of MEN) {
+    const P = who.played;
+    const held = new Map<string, unknown>();
+    const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+    const b = await parseGlb(repoPath("public", "assets", "men", `${who.low}-body.rough.glb`));
+    const h = await parseGlb(repoPath("public", "assets", "men", `${who.low}-head.rough.glb`));
+    const man = who.join(b as never, headOf(who.who as never, "rough", h.scene), lines) as Built;
+    const need = (n: string): THREE.Object3D => { const o = man.root.getObjectByName(n); if (!o) throw new Error(`no ${n} on ${who.who}`); return o; };
+    const upper = need("upper_arm_R"), fore = need("forearm_R"), hand = need("hand_R");
+    const hold = man.root.getObjectByName(`${who.low}_hold_R`);
+    console.log(`BODY ${who.who}: root at ${man.root.position.toArray().map(mm).join(", ")} mm; the hold ${hold ? `${who.low}_hold_R` : "NOT FOUND (the wrist is read in its place)"}; bones of the right hand below the wrist: ${(() => { let n = 0; hand.traverse(() => n++); return n - 1; })()}`);
+    const read = (name: string, step: number) => {
+      man.pose(name, step);
+      man.root.updateMatrixWorld(true);
+      const S = upper.getWorldPosition(new THREE.Vector3()), E = fore.getWorldPosition(new THREE.Vector3()), Wr = hand.getWorldPosition(new THREE.Vector3()), H = (hold ?? hand).getWorldPosition(new THREE.Vector3());
+      const l1 = S.distanceTo(E), l2 = E.distanceTo(Wr), off = Wr.distanceTo(H);
+      const flat = Math.hypot(H.x, H.z);
+      const stretch = S.distanceTo(Wr) / (l1 + l2);
+      // the arm straight from the posed shoulder toward the point over the pot's place at the hold's height
+      const Pt = new THREE.Vector3(0, H.y, 0);
+      const SP = Pt.clone().sub(S);
+      const R = l1 + l2 + off;
+      const left = Math.max(0, SP.length() - R);
+      const flatStraight = left * (Math.hypot(SP.x, SP.z) / SP.length());
+      // where the hold stands with the arm laid straight (REACH.stretchMost of the arm's own length, the hold past the wrist on the same line)
+      const Hs = S.clone().add(SP.clone().normalize().multiplyScalar(Math.min(SP.length(), (l1 + l2) * REACH.stretchMost + off)));
+      return { l1, l2, off, flat, y: H.y, stretch, flatStraight, wristFlat: Math.hypot(Wr.x, Wr.z), sh: Math.hypot(S.x, S.z), shY: S.y, H, Hs, flatHs: Math.hypot(Hs.x, Hs.z) };
+    };
+    const pushes = Object.keys(PUSH_STEPS).filter((n) => n.startsWith(`${who.low}.`));
+    let lo = Infinity, hi = -Infinity, sLo = Infinity, sHi = -Infinity, yLo = Infinity, yHi = -Infinity;
+    for (const name of pushes) {
+      for (const [touch, letGo] of PUSH_STEPS[name]!) {
+        const t = read(name, touch), g = read(name, letGo), g1 = read(name, Math.max(0, letGo - 1));
+        lo = Math.min(lo, g.flat); hi = Math.max(hi, g.flat); sLo = Math.min(sLo, g.flatStraight); sHi = Math.max(sHi, g.flatStraight); yLo = Math.min(yLo, g.y); yHi = Math.max(yHi, g.y);
+        console.log(`PUSH ${who.who} ${short(name)} touch ${touch} let go ${letGo}: AT THE LET GO the hold ${mm(g.flat)} mm flat from the pot's place (${mm(g.flat - LINE.potDiscRadius)} outside the disc), ${mm(g.y)} mm high; the wrist ${mm(g.wristFlat)}; the arm ${mm(g.l1)} + ${mm(g.l2)} and the hold ${mm(g.off)} past the wrist, stretched to ${(g.stretch * 100).toFixed(1)} % of its length; the shoulder ${mm(g.sh)} flat, ${mm(g.shY)} high; LAID STRAIGHT at that height the hold would stop ${mm(g.flatStraight)} mm from the pot's place (${mm(g.flat - g.flatStraight)} nearer than the pose); the step before the let go ${mm(g1.flat)}; at the touch ${mm(t.flat)} flat, ${mm(t.y)} high; THE WAY from the clip's hold at the touch to the hold laid straight (at ${(REACH.stretchMost * 100).toFixed(1)} %: ${mm(g.flatHs)} flat) ${mm(t.H.distanceTo(g.Hs))} mm in ${letGo - touch} steps: ${mm(t.H.distanceTo(g.Hs) / (letGo - touch))} a step; to the clip's own let go ${mm(t.H.distanceTo(g.H))} mm: ${mm(t.H.distanceTo(g.H) / (letGo - touch))} a step`);
+      }
+    }
+    console.log(`PUSHES ${who.who}: ${pushes.length} clips; at the let go the hold ${mm(lo)} to ${mm(hi)} mm flat from the pot's place, ${mm(yLo)} to ${mm(yHi)} mm high; laid straight ${mm(sLo)} to ${mm(sHi)} mm`);
+    const pulls = [...P.CLIP_NAMES].filter((n) => n.startsWith(`${who.low}.action.pull-in-the-pot`)).sort();
+    for (const name of pulls) {
+      const steps = P.CLIP_STEPS[name]!;
+      let best = { step: -1, flat: Infinity, y: 0, stretch: 0, flatStraight: 0 };
+      let far = { step: -1, stretch: 0, flat: 0 };
+      for (let s = 0; s < steps; s++) { const r = read(name, s); if (r.flat < best.flat) best = { step: s, ...r }; if (r.stretch > far.stretch) far = { step: s, stretch: r.stretch, flat: r.flat }; }
+      console.log(`PULL ${who.who} ${short(name)} (${steps} steps): the hold nearest the pot's place on step ${best.step}: ${mm(best.flat)} mm flat (${mm(best.flat - LINE.potDiscRadius)} outside the disc), ${mm(best.y)} mm high, the arm at ${(best.stretch * 100).toFixed(1)} % of its length; laid straight there ${mm(best.flatStraight)} mm; the arm most stretched on step ${far.step}: ${(far.stretch * 100).toFixed(1)} %, the hold ${mm(far.flat)} flat`);
+    }
+  }
+}, 600_000);

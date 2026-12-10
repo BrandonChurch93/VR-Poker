@@ -1,0 +1,23 @@
+HEAD a9355b3107abac13adad5fc16895dbd60992ad91
+BEFORE: 7227 MB memory available, 3571 MB root free
+START 12:10:21 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b5703nights.test.ts > the four nights by sha256, the list of shipped lines read first
+THE LIST: 327 characters of its read
+NIGHT seed 1: over at tick 101286, 11254459828 characters hashed, entries with a span in the three long lists at the end 0, slices with looksLong left out 0, sha256 9b4c62ea9f71e54c55d7cd2ccb0d100368449ff4eccf3477f6105428d687d05c
+NIGHT seed 2: over at tick 71492, 6695720643 characters hashed, entries with a span in the three long lists at the end 0, slices with looksLong left out 0, sha256 a08fe3a19f8b2aaa5a63c406b6eb5ccc98d95f352592acfa96380b52c088430a
+NIGHT seed 3: over at tick 101814, 10909073224 characters hashed, entries with a span in the three long lists at the end 0, slices with looksLong left out 0, sha256 af2f08462a6dae68de5f173cbff33baf264c81313f350b8b83957b8432fe5bff
+NIGHT seed 1987: over at tick 122309, 15486267438 characters hashed, entries with a span in the three long lists at the end 0, slices with looksLong left out 0, sha256 627fa1dab0121005c6002c7d1699149d066a60a97c566a1621599f265b0fa444
+
+ ✓ |unit| tests/zz_b5703nights.test.ts (1 test) 556365ms
+   ✓ the four nights by sha256, the list of shipped lines read first  556363ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:10:22
+   Duration  559.41s (transform 2.29s, setup 0ms, import 2.85s, tests 556.36s, environment 0ms)
+
+END 0 12:19:41 AM
+AFTER: 7236 MB memory available, 3571 MB root free

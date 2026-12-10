@@ -1,0 +1,13 @@
+#!/bin/bash
+# B5703 THREE: the four nights (list read first) on the trial and on its parent, every man's looksLong left out of the hash.
+cd /home/user/workspace/VR-Poker || exit 1
+H=out/work/men/holds
+for c in 9e098956bdee5bcdac8c26c4fdcfb128607a9099 a9355b31; do
+  git checkout -q --detach $c || { echo "NO CHECKOUT $c" >> $H/b5703.nights.done.txt; exit 1; }
+  cp out/work/men/b5703.nights.nolooks.probe.test.ts tests/zz_b5703nights.test.ts
+  L=$H/b5703.nights.nolooks.${c:0:8}.raw.txt
+  (echo "HEAD $(git rev-parse HEAD)"; echo "BEFORE: $(free -m | sed -n 2p | awk '{print $7}') MB memory available, $(df -m / | tail -1 | awk '{print $4}') MB root free"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/zz_b5703nights.test.ts; echo "END $? $(TZ=America/Boise date '+%-I:%M:%S %p')"; echo "AFTER: $(free -m | sed -n 2p | awk '{print $7}') MB memory available, $(df -m / | tail -1 | awk '{print $4}') MB root free") > $L 2>&1
+  rm -f tests/zz_b5703nights.test.ts
+done
+git checkout -q scratch/men_builder-b5552-merge
+echo "ALL DONE $(TZ=America/Boise date '+%-I:%M:%S %p') on $(git rev-parse HEAD) $(git symbolic-ref --short HEAD)" > $H/b5703.nights.done.txt

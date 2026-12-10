@@ -1,0 +1,13 @@
+#!/bin/bash
+# B5703: after the nights job: tests/men.pacestep alone on a9355b31 (the trial's parent), then the pot's pose probe on the merge line's tip.
+cd /home/user/workspace/VR-Poker || exit 1
+H=out/work/men/holds
+git checkout -q --detach a9355b31 || { echo "NO CHECKOUT" > $H/b5703.pot.done.txt; exit 1; }
+L=$H/b5703.pacestep.a9355b31.raw.txt
+(echo "HEAD $(git rev-parse HEAD)"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/men.pacestep.test.ts; echo "END $? $(TZ=America/Boise date '+%-I:%M:%S %p')") > $L 2>&1
+git checkout -q scratch/men_builder-b5552-merge
+cp out/work/men/b5703.pot.probe.test.ts tests/zz_b5703pot.test.ts
+L=$H/b5703.pot.c999a1d6.raw.txt
+(echo "HEAD $(git rev-parse HEAD)"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/zz_b5703pot.test.ts; echo "END $? $(TZ=America/Boise date '+%-I:%M:%S %p')") > $L 2>&1
+rm -f tests/zz_b5703pot.test.ts
+echo "ALL DONE $(TZ=America/Boise date '+%-I:%M:%S %p') on $(git rev-parse HEAD) $(git symbolic-ref --short HEAD)" > $H/b5703.pot.done.txt
