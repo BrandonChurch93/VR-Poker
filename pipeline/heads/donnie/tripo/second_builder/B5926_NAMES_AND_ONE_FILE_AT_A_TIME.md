@@ -575,3 +575,13 @@ picture's left.
     the page's commit words (pale_rim.ss.json 4 pagesCommit and 1; wedge.ss.json 2 pagesCommit and 1; the four laugh
     reports 1 each); every other leaf is the same. Reports: b5926/new_tip_3d532969/parts_ss/. A read; no head file changed,
     no page file mended, nothing committed to the tip, no bar moved.
+
+54. (2:52 PM MT, Dec 10; job 1149, 641 s; MEASURED) On swiftshader, on the scratch tree of the tip at 3d532969, the standing
+    pair: the film laugh's lids (26.3 and 13.3) and the held look's lids of both tiers, drawn anew and set leaf by leaf
+    beside their committed reports of bfa3d3fa (b5910/): 8 reports of 8; the only leaf that differs in each is the page's
+    commit word; every other leaf is the same. The job's log says 2 tracked files of my own tree differed while it ran:
+    they were this folder's two notes (STATE_FOR_A_NEXT_BUILDER.md and NOT_MET_ONE_PAGE.md), written during the run and
+    read by no part of the job. Reports: b5926/new_tip_3d532969/parts_ss/. A read; no head file changed, no page file
+    mended, nothing committed to the tip, no bar moved.
+    So, with points 44 to 53: on 3d532969 every row of my B5910 read is drawn again on both drawers and reads as on
+    bfa3d3fa, but the NAMED film file's far eye row (fe.rule.named), which is not drawn there.

@@ -1,0 +1,20 @@
+parts laughf.ss held.ss start 2:40:46 PM free 2789 MB
+n.laugh.film.26.ss exit 0 2:42:43 PM
+wb.laugh.film.26.ss exit 0 2:44:40 PM
+laugh.film.26.ss lid_edge exit 0 2:44:44 PM
+laugh.film.26.ss lid_edge_lamp_left_out exit 0 2:44:48 PM
+n.laugh.film.13.ss exit 0 2:46:26 PM
+wb.laugh.film.13.ss exit 0 2:48:05 PM
+laugh.film.13.ss lid_edge exit 0 2:48:08 PM
+laugh.film.13.ss lid_edge_lamp_left_out exit 0 2:48:13 PM
+PART laughf.ss done 2:48:13 PM
+n.held.rough.26.ss exit 0 2:48:30 PM
+wb.held.rough.26.ss exit 0 2:48:48 PM
+held.rough.26.ss lid_edge exit 0 2:48:52 PM
+held.rough.26.ss lid_edge_lamp_left_out exit 0 2:48:56 PM
+n.held.film.26.ss exit 0 2:50:06 PM
+wb.held.film.26.ss exit 0 2:51:18 PM
+held.film.26.ss lid_edge exit 0 2:51:22 PM
+held.film.26.ss lid_edge_lamp_left_out exit 0 2:51:27 PM
+PART held.ss done 2:51:27 PM
+trees: j3 0 main-tracked 2 files differing; free 2789 MB; parts laughf.ss held.ss done 2:51:27 PM

@@ -1,0 +1,119 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/reports_beside_their_committed_ones_leaf_by_leaf.py",
+ "old": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/b5910",
+ "new": "/dev/shm/g/b10",
+ "rows": [
+  {
+   "report": "laugh.film.26.ss.lid_edge.json",
+   "leaves": 141,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "laugh.film.26.ss.lid_edge_lamp_left_out.json",
+   "leaves": 142,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "laugh.film.13.ss.lid_edge.json",
+   "leaves": 140,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "laugh.film.13.ss.lid_edge_lamp_left_out.json",
+   "leaves": 146,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "held.rough.26.ss.lid_edge.json",
+   "leaves": 138,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "held.rough.26.ss.lid_edge_lamp_left_out.json",
+   "leaves": 141,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "held.film.26.ss.lid_edge.json",
+   "leaves": 149,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  },
+  {
+   "report": "held.film.26.ss.lid_edge_lamp_left_out.json",
+   "leaves": 147,
+   "leavesThatDiffer": 0,
+   "wordsOfTheDrawThatDiffer": 1,
+   "first": [],
+   "wordsOfTheDraw": [
+    {
+     "path": "checkout",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ]
+  }
+ ]
+}
