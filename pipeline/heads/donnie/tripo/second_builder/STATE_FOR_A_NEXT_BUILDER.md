@@ -879,3 +879,6 @@ State at 12:29 PM MT, Dec 9:
 - 4:53 AM MT, Dec 10: the 10 rough states held with every triangle laid (tool d0f46b42b; job 1061): the same px as the
   near-box reader (most: eyeLookOutRight at 1, 3 px at 26.3 and 28 px at 13.3, box 613, 347, 618, 358). Not mended. Next:
   by files, what stands next behind those px and how far. Next queue number 1062.
+- 4:57 AM MT, Dec 10: what stands behind the rough's area-0 px (tool 02a61bf07; job 1063): 20 different triangles by the
+  eyes' corners; at eyeLookOutRight at 1 at 13.3, 13 triangles before the right eyeball in 17 px and before the head's
+  skin in 11 px. Not mended; a found thing. Next queue number 1064.

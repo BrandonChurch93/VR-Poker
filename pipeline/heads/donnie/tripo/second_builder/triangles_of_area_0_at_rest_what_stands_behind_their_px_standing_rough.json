@@ -1,0 +1,902 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/triangles_of_area_0_at_rest_what_stands_behind_their_px.py",
+ "says": "the standing rough head of the repo; the 10 states with px at the front; a read by files alone, no mend",
+ "checkout": {
+  "commit": "02a61bf07ed2dd731279b2a291eae18f9c1b78d0",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "headDrawTriangles": 11891,
+ "ofArea0AtRest": 673,
+ "atHisLeftEye": 326,
+ "atHisRightEye": 347,
+ "statesLeftOut": [],
+ "states": {
+  "eyeBlinkLeft at 0.5 and eyeBlinkRight at 0.5": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 2,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 8079,
+       "px": 2,
+       "areaAtTheStateMm2": 0.064,
+       "middleMm": [
+        28.3,
+        -3.1,
+        -4.7
+       ],
+       "normalTowardTheCamera": false,
+       "pointsNormalsTowardTheCamera": true
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "head": 2
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.05,
+      "median": 0.06,
+      "greatest": 0.07
+     }
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   }
+  },
+  "eyeBlinkLeft at 0.5": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 2,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 8079,
+       "px": 2,
+       "areaAtTheStateMm2": 0.064,
+       "middleMm": [
+        28.3,
+        -3.1,
+        -4.7
+       ],
+       "normalTowardTheCamera": false,
+       "pointsNormalsTowardTheCamera": true
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "head": 2
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.05,
+      "median": 0.06,
+      "greatest": 0.07
+     }
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   }
+  },
+  "eyeLookDownLeft at 1": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 1,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 8079,
+       "px": 1,
+       "areaAtTheStateMm2": 0.016,
+       "middleMm": [
+        28.3,
+        -3.2,
+        -4.7
+       ],
+       "normalTowardTheCamera": false,
+       "pointsNormalsTowardTheCamera": true
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "head": 1
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.12,
+      "median": 0.12,
+      "greatest": 0.12
+     }
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   }
+  },
+  "eyeLookInLeft at 1": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 1,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 8079,
+       "px": 1,
+       "areaAtTheStateMm2": 0.0,
+       "middleMm": [
+        28.1,
+        -3.2,
+        -4.9
+       ],
+       "normalTowardTheCamera": false,
+       "pointsNormalsTowardTheCamera": true
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "head": 1
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.0,
+      "median": 0.0,
+      "greatest": 0.0
+     }
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   }
+  },
+  "eyeLookOutLeft at 1": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 1,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 8219,
+       "px": 1,
+       "areaAtTheStateMm2": 0.998,
+       "middleMm": [
+        60.1,
+        -0.9,
+        -8.8
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "head": 1
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.05,
+      "median": 0.05,
+      "greatest": 0.05
+     }
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 9,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 8188,
+       "px": 3,
+       "areaAtTheStateMm2": 0.849,
+       "middleMm": [
+        59.8,
+        -0.9,
+        -8.7
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 8196,
+       "px": 3,
+       "areaAtTheStateMm2": 0.914,
+       "middleMm": [
+        60.2,
+        -0.9,
+        -8.9
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      },
+      {
+       "numberInTheHeadDraw": 8219,
+       "px": 3,
+       "areaAtTheStateMm2": 0.998,
+       "middleMm": [
+        60.1,
+        -0.9,
+        -8.8
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "eyeball_L": 5,
+      "head": 4
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.01,
+      "median": 0.03,
+      "greatest": 0.71
+     }
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   }
+  },
+  "eyeLookOutLeft at 0.5": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 1,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 8188,
+       "px": 1,
+       "areaAtTheStateMm2": 0.425,
+       "middleMm": [
+        59.7,
+        -0.9,
+        -8.6
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "eyeball_L": 1
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.01,
+      "median": 0.01,
+      "greatest": 0.01
+     }
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   }
+  },
+  "eyeLookDownRight at 1": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 1,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 7667,
+       "px": 1,
+       "areaAtTheStateMm2": 0.156,
+       "middleMm": [
+        -60.6,
+        -6.4,
+        -6.3
+       ],
+       "normalTowardTheCamera": false,
+       "pointsNormalsTowardTheCamera": true
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "head": 1
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.02,
+      "median": 0.02,
+      "greatest": 0.02
+     }
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 5,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 7667,
+       "px": 3,
+       "areaAtTheStateMm2": 0.156,
+       "middleMm": [
+        -60.6,
+        -6.4,
+        -6.3
+       ],
+       "normalTowardTheCamera": false,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 8270,
+       "px": 2,
+       "areaAtTheStateMm2": 0.755,
+       "middleMm": [
+        -60.6,
+        -6.0,
+        -6.9
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "head": 5
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.0,
+      "median": 0.02,
+      "greatest": 0.37
+     }
+    }
+   }
+  },
+  "eyeLookDownRight at 0.5": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 1,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 8270,
+       "px": 1,
+       "areaAtTheStateMm2": 0.38,
+       "middleMm": [
+        -60.5,
+        -5.2,
+        -7.0
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "head": 1
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.04,
+      "median": 0.04,
+      "greatest": 0.04
+     }
+    }
+   }
+  },
+  "eyeLookOutRight at 1": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 3,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 8337,
+       "px": 1,
+       "areaAtTheStateMm2": 0.587,
+       "middleMm": [
+        -63.3,
+        -1.3,
+        -9.6
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 8441,
+       "px": 1,
+       "areaAtTheStateMm2": 0.393,
+       "middleMm": [
+        -62.3,
+        -2.8,
+        -9.4
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      },
+      {
+       "numberInTheHeadDraw": 8686,
+       "px": 1,
+       "areaAtTheStateMm2": 0.974,
+       "middleMm": [
+        -61.4,
+        -0.7,
+        -8.6
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "head": 3
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.25,
+      "median": 0.25,
+      "greatest": 0.31
+     }
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 28,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 7820,
+       "px": 1,
+       "areaAtTheStateMm2": 0.513,
+       "middleMm": [
+        -63.6,
+        -1.3,
+        -9.7
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 7840,
+       "px": 4,
+       "areaAtTheStateMm2": 0.79,
+       "middleMm": [
+        -62.6,
+        -0.8,
+        -9.0
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 8313,
+       "px": 2,
+       "areaAtTheStateMm2": 0.749,
+       "middleMm": [
+        -63.1,
+        -2.7,
+        -9.8
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      },
+      {
+       "numberInTheHeadDraw": 8324,
+       "px": 3,
+       "areaAtTheStateMm2": 0.145,
+       "middleMm": [
+        -62.7,
+        -2.8,
+        -9.6
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      },
+      {
+       "numberInTheHeadDraw": 8331,
+       "px": 1,
+       "areaAtTheStateMm2": 0.28,
+       "middleMm": [
+        -61.8,
+        -3.6,
+        -9.2
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      },
+      {
+       "numberInTheHeadDraw": 8335,
+       "px": 1,
+       "areaAtTheStateMm2": 0.924,
+       "middleMm": [
+        -61.5,
+        0.6,
+        -8.1
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 8337,
+       "px": 4,
+       "areaAtTheStateMm2": 0.587,
+       "middleMm": [
+        -63.3,
+        -1.3,
+        -9.6
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 8412,
+       "px": 3,
+       "areaAtTheStateMm2": 0.977,
+       "middleMm": [
+        -61.7,
+        -0.7,
+        -8.8
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 8439,
+       "px": 1,
+       "areaAtTheStateMm2": 0.38,
+       "middleMm": [
+        -61.7,
+        -3.6,
+        -9.0
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      },
+      {
+       "numberInTheHeadDraw": 8441,
+       "px": 5,
+       "areaAtTheStateMm2": 0.393,
+       "middleMm": [
+        -62.3,
+        -2.8,
+        -9.4
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      },
+      {
+       "numberInTheHeadDraw": 8661,
+       "px": 1,
+       "areaAtTheStateMm2": 0.25,
+       "middleMm": [
+        -62.6,
+        -2.8,
+        -9.6
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      },
+      {
+       "numberInTheHeadDraw": 8686,
+       "px": 1,
+       "areaAtTheStateMm2": 0.974,
+       "middleMm": [
+        -61.4,
+        -0.7,
+        -8.6
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 8699,
+       "px": 1,
+       "areaAtTheStateMm2": 0.138,
+       "middleMm": [
+        -61.8,
+        -2.9,
+        -9.2
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "eyeball_R": 17,
+      "head": 11
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.02,
+      "median": 4.31,
+      "greatest": 158.53
+     }
+    }
+   }
+  },
+  "eyeLookOutRight at 0.5": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 1,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 8412,
+       "px": 1,
+       "areaAtTheStateMm2": 0.497,
+       "middleMm": [
+        -61.5,
+        -0.7,
+        -8.6
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "head": 1
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.05,
+      "median": 0.05,
+      "greatest": 0.05
+     }
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "eyeHisLeft": {
+     "pxAtTheFront": 0,
+     "trianglesThatMakeThem": [],
+     "nextBehindPxByDraw": {},
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": null
+    },
+    "eyeHisRight": {
+     "pxAtTheFront": 8,
+     "trianglesThatMakeThem": [
+      {
+       "numberInTheHeadDraw": 7840,
+       "px": 1,
+       "areaAtTheStateMm2": 0.399,
+       "middleMm": [
+        -62.1,
+        -0.9,
+        -8.8
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 8337,
+       "px": 2,
+       "areaAtTheStateMm2": 0.298,
+       "middleMm": [
+        -62.6,
+        -1.4,
+        -9.4
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 8412,
+       "px": 1,
+       "areaAtTheStateMm2": 0.497,
+       "middleMm": [
+        -61.5,
+        -0.7,
+        -8.6
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": true
+      },
+      {
+       "numberInTheHeadDraw": 8441,
+       "px": 2,
+       "areaAtTheStateMm2": 0.201,
+       "middleMm": [
+        -62.0,
+        -2.9,
+        -9.3
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      },
+      {
+       "numberInTheHeadDraw": 8661,
+       "px": 1,
+       "areaAtTheStateMm2": 0.129,
+       "middleMm": [
+        -62.2,
+        -2.8,
+        -9.4
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      },
+      {
+       "numberInTheHeadDraw": 8698,
+       "px": 1,
+       "areaAtTheStateMm2": 0.06,
+       "middleMm": [
+        -61.1,
+        -3.6,
+        -8.6
+       ],
+       "normalTowardTheCamera": true,
+       "pointsNormalsTowardTheCamera": false
+      }
+     ],
+     "nextBehindPxByDraw": {
+      "eyeball_R": 2,
+      "head": 6
+     },
+     "pxWithNothingBehind": 0,
+     "nextBehindMm": {
+      "least": 0.0,
+      "median": 0.08,
+      "greatest": 5.56
+     }
+    }
+   }
+  }
+ }
+}

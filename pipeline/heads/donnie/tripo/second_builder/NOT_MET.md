@@ -2858,3 +2858,41 @@ of play reaches.
 
 UNKNOWN still: what stands next behind those px and how far (the next read); whether a drawn picture of the rough shows
 them; shapes driven together other than the blinks. A found thing, not mended. No bar. No head file changed.
+
+## 4:57 AM MT, Dec 10: what stands behind the px the rough's area-0 triangles make at the front (by files; no mend)
+
+Read by `triangles_of_area_0_at_rest_what_stands_behind_their_px.py` (pushed first, 02a61bf07; job 1063 from that commit, 0
+files differing by its record). Proof: `triangles_of_area_0_at_rest_what_stands_behind_their_px_standing_rough.json` (rough
+0ede6f9a). Every triangle of every draw laid; no picture drawn; no head file written or changed.
+
+MEASURED by the tool's print (px at the front; triangles that make them; of those, normal toward the camera; the draw next
+behind in px; how far behind in mm, least, median, greatest; the middle of the first triangle in the head's frame, mm):
+
+| state | angle, eye | px | triangles | toward | next behind | behind mm | where |
+|---|---|---|---|---|---|---|---|
+| both blinks at 0.5 | 13.3, his left | 2 | 1 | 0 | head 2 | 0.05, 0.06, 0.07 | 28.3, -3.1, -4.7 |
+| eyeBlinkLeft at 0.5 | 13.3, his left | 2 | 1 | 0 | head 2 | 0.05, 0.06, 0.07 | 28.3, -3.1, -4.7 |
+| eyeLookDownLeft at 1 | 13.3, his left | 1 | 1 | 0 | head 1 | 0.12 | 28.3, -3.2, -4.7 |
+| eyeLookInLeft at 1 | 13.3, his left | 1 | 1 | 0 | head 1 | 0.00 | 28.1, -3.2, -4.9 |
+| eyeLookOutLeft at 1 | 26.3, his left | 1 | 1 | 1 | head 1 | 0.05 | 60.1, -0.9, -8.8 |
+| eyeLookOutLeft at 1 | 13.3, his left | 9 | 3 | 3 | eyeball_L 5, head 4 | 0.01, 0.03, 0.71 | 59.8, -0.9, -8.7 |
+| eyeLookOutLeft at 0.5 | 13.3, his left | 1 | 1 | 1 | eyeball_L 1 | 0.01 | 59.7, -0.9, -8.6 |
+| eyeLookDownRight at 1 | 26.3, his right | 1 | 1 | 0 | head 1 | 0.02 | -60.6, -6.4, -6.3 |
+| eyeLookDownRight at 1 | 13.3, his right | 5 | 2 | 1 | head 5 | 0.00, 0.02, 0.37 | -60.6, -6.4, -6.3 |
+| eyeLookDownRight at 0.5 | 13.3, his right | 1 | 1 | 1 | head 1 | 0.04 | -60.5, -5.2, -7.0 |
+| eyeLookOutRight at 1 | 26.3, his right | 3 | 3 | 3 | head 3 | 0.25, 0.25, 0.31 | -63.3, -1.3, -9.6 |
+| eyeLookOutRight at 1 | 13.3, his right | 28 | 13 | 13 | eyeball_R 17, head 11 | 0.02, 4.31, 158.53 | -63.6, -1.3, -9.7 |
+| eyeLookOutRight at 0.5 | 26.3, his right | 1 | 1 | 1 | head 1 | 0.05 | -61.5, -0.7, -8.6 |
+| eyeLookOutRight at 0.5 | 13.3, his right | 8 | 6 | 6 | eyeball_R 2, head 6 | 0.00, 0.08, 5.56 | -62.1, -0.9, -8.8 |
+
+- Over all 10 states and both angles 20 different triangles make these px (by my count over the JSON). No px has nothing
+  behind.
+- The places: one triangle by the inner corner of his left eye (x about 28); the others by the outer corners (his left x
+  about 60; his right x about -61 to -64), y between -6.4 and 0.6, z between -9.8 and -4.7 (the eyeballs' nodes stand at
+  42.79, 1.57, -19.08 and -44.09, 0.09, -19.32).
+- At eyeLookOutRight at 1, at 13.3: 13 triangles, each of 0.138 to 0.977 mm2 at the state, stand before the right eyeball
+  in 17 px and before the head draw's other triangles in 11 px.
+
+UNKNOWN: what paint those triangles carry and what a drawn picture shows in those px (not read; no picture drawn); why
+one px reads 158.53 mm to the next place behind (not read further); whether the eye-look weights reach 1 in play. A found
+thing, not mended. No bar. No head file changed. The film reads 0 px at the front in all 76 states read.
