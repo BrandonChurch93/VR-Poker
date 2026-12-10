@@ -237,6 +237,18 @@ export const beforesAfterStart = <B extends { since: number }>(starts: readonly 
   return list;
 };
 
+/**
+ * The ticks an action was given, as the key a `before` entry carries (`span`): `until` less `since` as they
+ * stood when the next action began, and no key where that is not a finite number over 0 (an action never begun).
+ * The puppet's start below calls it. Exported by the lead's B5570 (1), Dec 9, 2026, so that a test that
+ * writes the list a second time calls this rule and does not write it again (tests/scene.sal.b707-sip-look).
+ * The two expressions are the pace mend's own (B5516 (3)), moved here whole: no number moved.
+ */
+export const spanGiven = (since: number, until: number): { span?: number } => {
+  const given = until - since;
+  return Number.isFinite(given) && given > 0 ? { span: given } : {};
+};
+
 /** The idle's pick after `before`, from the number drawn: moved on by one until its step from `before` is divided by none of 2, 3, 5, 7, 11, 13. */
 export const idlePickAfter = (before: number, drawn: number): number => {
   let pick = drawn;
@@ -461,8 +473,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // B5516 (3), on scratch: SAL'S SCENE'S SECOND BUILDER'S LINE. The ticks this action was given, beside its
       // start: an ended squeezed action (a top up of 24 ticks in a run of two) is read back at the pace it was
       // drawn at, and not at the game's whole window (tests/scene.sal.ended-pace).
-      const given = s.actionUntil - s.actionSince;
-      s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart, ...(Number.isFinite(given) && given > 0 ? { span: given } : {}) };
+      s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart, ...spanGiven(s.actionSince, s.actionUntil) };
       // The starts before this one, newest first (asked by the scene's third owner, Dec 2, 2026, 2:45 PM MT):
       // each start for as long as the start over it began before its own mix was whole (`beforesAfterStart`
       // above). A drawer that eases out of a row finds the rows it was still easing out of in it.
