@@ -447,14 +447,49 @@ export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face =
   };
 };
 
+/** How many of the action's drawn steps behind the one drawn the pace reads back (`lookPaced`, `PaceBack`). */
+export const PACE_BACK_STEPS: Readonly<Record<"Vince" | "Donnie", number>> = { Vince: 4, Donnie: 8 };
+/** What the pace hands on of the action's drawn steps behind the one drawn (`lookPaced`: no drawn step longer than its pace). */
+export interface PaceBack {
+  /** Where the walk starts, radians: the turn before the action where the read reached its first drawn step, else the band's turn on the furthest step read. */
+  readonly from: number;
+  /** The look's turn of the shoulders as the band alone draws it on each step read, the furthest first, radians. */
+  readonly turns: readonly number[];
+  /** The pace of each of those steps (the band's widening on it), radians. */
+  readonly paces: readonly number[];
+  /** The pace of the step drawn, radians. */
+  readonly pace: number;
+}
+/** `to`, or the turn `most` from `from` toward it where it stands further off (`to` itself, to the bit, where it does not). */
+const noFurther = (from: number, to: number, most: number): number => (Math.abs(to - from) > most ? from + (to > from ? most : -most) : to);
 /**
  * The face with the look's turn of the shoulders kept within `band` of `before` (radians; the pace after a change
  * of action: src/scenes/men/drawn.ts, `shouldersBandAt`), and the head's yaw with what the shoulders leave: the
- * sum of the two is the reader's. The same object where the shoulders stand inside the band.
+ * sum of the two is the reader's. The same object where nothing is changed.
+ *
+ * NO DRAWN STEP LONGER THAN ITS PACE (`back`; the lead's B5537 (3), Dec 9, 2026; the read and the sum:
+ * prints/pace-rule-read/pacerule.kind1.print.txt, the bars: pacerule.readback.bars.txt, on
+ * agent/men-glass-holds-prints). The band holds how far the turn STANDS from `before`, not how far it moves in one
+ * drawn step: inside the band the turn is the look's own and goes as fast as the clip's steps carry the seat, and
+ * out of a hold on the band's edge it goes from the old edge to the look's own in one step. MEASURED on fc23c308
+ * (tests/men.pacestep, steps over the pace of the step): Vince 9 from his rest, 79 and 78 after a cut sip; Donnie
+ * 17, 68, 65, 68.
+ * A drawing keeps nothing between two drawings, so the turn drawn on the step before is found again on each: the
+ * band's turn is read on the action's drawn steps behind the one drawn (`PACE_BACK_STEPS` of them at the most,
+ * never before the action's first drawn step nor before the look's own change), and from the furthest one read
+ * the turn walks forward, each step no longer than that step's pace; the step drawn goes from where the walk
+ * stands toward the band's turn by no more than its own pace.
+ * Each read back asks the faces for the turn alone (`turnAt`, the faces' owner's yes of Dec 9, 2026).
  */
-export const lookPaced = (face: Face, before: number, band: number): Face => {
-  // Inside the band the face handed in is handed back, the same object (a caller tells by it that nothing was changed).
-  if (Math.abs(face.shoulders.yaw - before) <= band) return face;
-  const to = before + Math.max(-band, Math.min(band, face.shoulders.yaw - before));
-  return { ...face, head: { ...face.head, yaw: face.head.yaw + face.shoulders.yaw - to }, shoulders: { yaw: to } };
+export const lookPaced = (face: Face, before: number, band: number, back: Readonly<PaceBack> | null = null): Face => {
+  const own = face.shoulders.yaw;
+  let to = Math.abs(own - before) > band ? before + Math.max(-band, Math.min(band, own - before)) : own;
+  if (back) {
+    let at = back.from;
+    for (let i = 0; i < back.turns.length; i++) at = noFurther(at, back.turns[i]!, back.paces[i]!);
+    to = noFurther(at, to, back.pace);
+  }
+  // Where nothing is changed the face handed in is handed back, the same object (a caller tells by it that nothing was changed).
+  if (to === own) return face;
+  return { ...face, head: { ...face.head, yaw: face.head.yaw + own - to }, shoulders: { yaw: to } };
 };
