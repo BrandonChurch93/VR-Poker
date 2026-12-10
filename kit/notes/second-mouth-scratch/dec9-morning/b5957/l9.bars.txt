@@ -1,0 +1,27 @@
+l9.bars.txt, the second mouth's builder, written 12:32 PM MT, Dec 10, before the draw of B5957 (4). Disk 3273 MB, memory 7139 MB free.
+
+THE DRAW (B5957 (4), as worded and no wider): bcbbbe7c's own tool and fit, nothing changed, over the head's older film file 657a61c8 (from commit 9deed3b5), film alone.
+  ONE thing changes against the base (film 1b847a62): the head's file under the fit.
+  Then two reads of it on bcbbbe7c, one at a time, each under the wall cap of 1,200 s: my far-dots file (tests/world.donnie.fardots, film) and my film page (tests/world.donnie.mouthpage, film), beside the base's readings.
+
+THE TOOL'S ROW, MEASURED before this file was written (bash l9_make.sh row0, 12:31:54 to 12:32:40 PM MT): the copy of bcbbbe7c's pipeline/mouth with its own fit over the head's ecafd11e writes 1b847a62, the base's film file byte for byte.
+
+BARS: the two files' own bars as they stand on bcbbbe7c. None is moved, no row is renamed, skipped or loosened, no test is changed.
+
+THE BASE'S READINGS, STATED from my own logs on bcbbbe7c with film 1b847a62:
+  far dots, film (far_read.film.log): 5 failed | 6 passed | 1 expected fail | 8 skipped (20).
+    red: tick 125 dots (the slit, 22 px, cap 8); clause (b) at tick 40 (9 px) and at tick 100 (2 px); the near class at tick 71 (71 px) and at tick 100 (78 px).
+  film page (page_read.film.log): 8 failed | 8 passed | 15 skipped (31).
+    red: rows 1, 5, 7, 8, 9, 12, 13 and the hold row 15 (pits 38 | 27).
+
+THE RED I EXPECT ON THE DRAW, by name, written before it:
+  far dots: tick 125 dots (by files the gap reads the same on both heads, b5952/slitin4.out); the near class at ticks 71 and 100.
+  far dots, red that may come new: the near class at ticks 40 and 125 (the older fitted file b48f5f03, over this same head, read 4 and 1 px there);
+    the EXPECTED FAILURE row by name (B4378 (1), tick 125 clause (b)) reads red if clause (b) takes 0 px at tick 125 on this head.
+  far dots, red that may go: clause (b) at ticks 40 and 100 (b48f5f03 read 0 px there; by files the change stands in the head's two files).
+  film page: rows 1, 5, 7, 8, 9, 12, 13 and 15. Any of them may turn; I name none as turning.
+  Any other row red on the draw is new red: said first in the mail, by name.
+  UNKNOWN until read: every number of the draw.
+
+WHAT IS DONE WITH IT: the made file lies in /tmp/l9 alone. It is laid into my run tree at bcbbbe7c for each read (public/assets/men/donnie-head.film.glb, working tree alone) and put back; stray 0 printed after each.
+No commit over the tip, none over bcbbbe7c. Named to no one. Nothing is carried; the NOT MET list stands. Disk is printed before the draw and before each read; my floors hold (memory 1,500 MB, disk 2,000 MB).

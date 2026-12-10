@@ -1,0 +1,5 @@
+start row0 disk 3280 memory 7134 12:31:54 PM; fit 6f35b0bf; in ecafd11e; from 47ee8bddd2060d87542e61af85031f98cf38040c; tool fit_mouth.py 208ef277
+make_piece exit 0
+fit exit 0
+nodes exit 0
+row0 film 1b847a62 7732964 B; disk 3265 12:32:40 PM
