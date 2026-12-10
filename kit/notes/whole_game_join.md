@@ -5948,3 +5948,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - UNKNOWN: which of the 28 files that differ between the two commits moves which px; not read.
 - PR102 (`n27_prio.keep102`) placed 4:51 AM: the 7 film stills (2720x1530) on 1713e7ab, then on bfa3d3fa.
 - Clock reads: 4:51:39, 4:52:03 AM.
+
+### 5:06 AM MT, Dec 10: heartbeat; (1745) sent; film stills under way
+- (1745) to the lead at 4:53 AM: the rough half's 14 stills, paths, px sizes, the px counts.
+- MEASURED so far in PR102 (film, 2720x1530, on 1713e7ab4d53fb29803702c0f482b4a38b4666b4; draw seconds by the script's own clock): 1713e7ab/seat_rest_film.png 202.0 s;1713e7ab/sal_3x_rest_film.png 148.1 s;1713e7ab/vince_3x_rest_film.png 115.4 s;1713e7ab/donnie_3x_rest_film.png 151.3 s;1713e7ab/sal_3x_laugh_film.png 157.8 s;
+- So a film still here takes 115 to 202 s, not the 445 s of my old measure: STATED end of the 14 film stills near 5:35 AM.
+- Back reader's line 5:02 AM (STATED): unit whole on bfa3d3fa still alive since 3:36:00 AM; red unchanged, 11 files, 28 rows, all on the list; none off the list.
+- Nothing laid. The tip stays 1713e7ab. Clock read: 5:06:09 AM.
