@@ -1955,3 +1955,13 @@ Px the head file covers and his does not: film 42 (0 clear), rough 192 (14 clear
 STATED: on the film the brows hold the largest share of a part's px (25 % and 22 % over 1 mm, by my sum); no other part of the film
 holds over 3.1 % (ears 3.0 %, by my sum). This agrees with the read by points above and with trial b3 as worded. Trial b3 is NOT built.
 UNKNOWN: what a reader sees of it in a lit picture at 1x.
+
+### The same at 13.3 (job 1024; proof `brandons_file_against_a_head_from_the_seat_in_px_standing_13.json`, 0 files differing)
+
+MEASURED: 0.2952 mm a px at the mouth's middle. Film, px where his file stands over 1 mm nearer (over 3 mm), of his part's px:
+brow his left 4,026 of 16,025 (1,261); brow his right 2,627 of 12,162 (718); hairline 2,160 of 66,517 (1,289; the picture at 13.3
+cuts the hairline's box); ears 1,071 of 32,310 (288); lips 656 of 23,771 (335); lids 410 of 30,582 (0); nose 173 of 28,116 (29);
+chin 9 of 38,004 (0). Film, his farther over 1 mm (over 3): lids 2,136 (15), ears 959 (463), hairline 938 (54), lips 342 (0).
+Rough, his nearer over 1 mm (over 3): hairline 19,805 (3,366), ears 8,881 (3,551), brow his left 6,150 (3,892), brow his right
+4,162 (2,302), lips 3,843 (129), nose 2,352 (98), lids 1,451 (47), chin 434 (1).
+STATED: the film's brows hold 25.1 % and 21.6 % of their px (by my sum), as at 26.3 (25.4 % and 21.9 %).

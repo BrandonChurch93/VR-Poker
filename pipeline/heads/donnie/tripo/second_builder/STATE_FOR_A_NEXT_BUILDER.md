@@ -792,3 +792,6 @@ State at 12:29 PM MT, Dec 9:
 - MEASURED: film brows 1,031 of 4,056 px (his left) and 672 of 3,063 (his right) with his file over 1 mm nearer the seat; 322 and
   187 over 3 mm. See NOT_MET.md, last section. Camera's numbers give 0.5915 mm a px at the mouth's middle.
 - b3 waits on the lead's word; nothing built. m507: y2 answered 2:21 AM; the second reader not yet. Tip 010bfedb: all three open.
+- 2:29 AM MT, Dec 10: job 1024, the same read at 13.3 (NOT_MET.md, last part). m507: x1 answered 2:28 AM; both readers find the
+  corner pockets in the same file in all seven differing rows; the line went to the lead 2:28 AM; key and record unpushed until
+  the lead's word. b3 not built. Next queue number 1025.
