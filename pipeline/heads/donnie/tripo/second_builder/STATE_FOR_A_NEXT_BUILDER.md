@@ -573,3 +573,21 @@ State at 12:29 PM MT, Dec 9:
 
 - Job 0998 runs; last line of chain 7 log: lid.film.cards.2 exit 0 06:44:28; steps not exit 0:
   0. Lead mailed 11:34 PM. Nothing else changed.
+
+## 12:01 AM MT, Dec 10: u1, the lids ended; all parts read
+
+- Job 0998 ended 12:01:20 AM, exit 0, 6,032 s; steps not exit 0 in
+  chain 7 log: 0.
+- MEASURED (suite_rows_u1_in_the_copy_after_the_lids.json): 362 rows,
+  192 red (188 by value, 4 with no reading of this file), 170 pass.
+- Against s1 by name: 188 red by value on both; 169 pass on both;
+  3 unread on both (rough rows); 1 passes on u1 and is red by value
+  on s1 (row B2312 (6), 0.874 against 0.90); 1 is red by record on
+  u1 and passes on s1: the film head is the file its json names
+  (u1 c19df4c3 is on scratch; the json names ecafd11e).
+  0 rows red by value on u1 that pass on s1.
+- Words differ on 5 red on both: normals row 27.6 (s1 27.62; bar 5);
+  the chin four film rows red by record on u1 (19 files differ in
+  the copy) where s1 reads 0.623, 0.353, 0.63, 0.362.
+- Next: the sheet to the clerk through GitHub, the key to the lead
+  alone; u1 named to no one but the lead.
