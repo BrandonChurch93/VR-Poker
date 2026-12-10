@@ -1,0 +1,26 @@
+THE FULL WALK'S READS, second part: W2, W3, W4 on the 185 starts; W8's small files; W10. Written 9:38 PM MT, Wed Dec 9 2026 (TZ=America/Boise date).
+Build: scratch/men_glass_holds_builder-fullwalk = 68c9eb2579cad25a0bdb457c40decaada7a10ea2, clean commit, named to no one.
+Bars: prints/pace-rule-read/fullwalk.bars.txt. First part: prints/pace-rule-read/fullwalk.read.txt (56ee515e).
+
+W1 on the 185 starts: tests/men.pacestep 3 failed | 21 passed (24), 45 s (read twice, 8:50 PM and 9:33 PM): 0 of 122, 549, 550
+  (Vince) and 0 of 151, 606, 609, 606 (Donnie). MET on the starts. The three red are the nights' rows (K1 NOT MET by name).
+W2: MET by W1's zeros: every row of the starts reads 0, so no row and no kind of a row is higher than on 5e9d57b0.
+W3: MET by the same zeros: the 15 added cases are steps inside the rows of tests/men.pacestep (STATED by the test file's header),
+  all of which read 0.
+W4, a count on the commit plus one probe file (zz.pacestepA, the arrays of the 185 starts; its own old pins fail in it, 14 failed |
+  7 passed (21), as on the read-back; the arrays are written all the same), not a proof: MET.
+  W4 back Vince: 81 starts, 3888 read steps, the drawn turn further than 1.00 degree from the base's on 0, the most 0.8453 degree at ('sip.2', 'vince.action.push-a-bet.3', 25)
+  W4 back Donnie: 104 starts, 4992 read steps, the drawn turn further than 1.00 degree from the base's on 0, the most 0.5733 degree at ('sip.2', 'donnie.action.fold.3', 9)
+  W4 fw Vince: 81 starts, 3888 read steps, the drawn turn further than 1.00 degree from the base's on 0, the most 0.8453 degree at ('sip.2', 'vince.action.push-a-bet.3', 25)
+  W4 fw Donnie: 104 starts, 4992 read steps, the drawn turn further than 1.00 degree from the base's on 0, the most 0.5733 degree at ('sip.2', 'donnie.action.fold.3', 9)
+  back against fw: starts whose drawn turn differs on some read step 0 of 185, the most (0.0, 'Vince', 'sip.2', 'vince.action.raise.3'); keys that differ in the rows: ['before']
+  Found beside it: the rows' entry "before" (the turn drawn on the step before the first read step) differs from the base's on 18
+  of Vince's starts on the full walk, by 0.1469 degree each; on the read-back on none. No read step differs between the two builds.
+W8's small files, each alone, 9:05 to 9:25 PM MT: tsc exit 0 (0 lines); tests/men.headturn 2 passed (2), 287 s;
+  tests/faces.eye-disc-drawn 10 passed | 4 expected fail (14), 155 s; tests/scene.men.holds 15 passed (15), 12 s;
+  tests/men.joinread 3 passed (3), 682 s (seconds only, no cause named; seven earlier runs on other commits 447 to 521 s; the
+  machine's load was not printed beside it); tests/men.startcost 5 passed (5), 53 s. The three whole-night files: see the next print.
+W10, 9:25 to 9:32 PM MT: no row died of its time. tests/men.headcost 4 passed | 2 expected fail (6), 22 s (the two count rows are
+  marked NOT MET in the file as it stands on the test line, line 142; 26 earlier runs in my logs read the same counts, 20 to 28 s).
+  tests/men.sipcuts 41 passed | 1 expected fail (42), 387 s (the read-back's run 366 s; six earlier runs 272 to 293 s).
+The men's group whole: NOT RUN (B5510 (2), B5613 (1)).

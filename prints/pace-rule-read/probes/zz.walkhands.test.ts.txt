@@ -219,6 +219,47 @@ const own = async (seed: number): Promise<void> => {
   }
 };
 
+// B5645 (2): on the commit's own drawing, every whole step of pull in the pot (the hits file's rows marked pot): the arm's joints in
+// the room and the pot's things as drawn, so a reader can say whether a thing lies within the arm's length from the shoulder's joint.
+const arm = async (seed: number): Promise<void> => {
+  const all = JSON.parse(readFileSync(process.env.PROBE_HITS ?? "/tmp/scratch/p23/fw.hits.json", "utf8")) as Record<string, (Hit & { pot?: boolean })[]>;
+  const s = await stage(seed);
+  const out: string[] = [];
+  try {
+    const men: { who: Who; man: Man; hits: Map<number, Hit & { pot?: boolean }> }[] = [];
+    for (const who of ["Vince", "Donnie"] as const) {
+      const man = await s.make(who);
+      men.push({ who, man, hits: new Map((all[`rough.${seed}.${who}.steps`] ?? []).filter((h) => h.pot === true).map((h) => [h.tick, h])) });
+    }
+    const ticks = [...new Set(men.flatMap((m) => [...m.hits.keys()]))].sort((a, b) => a - b);
+    const v = new THREE.Vector3();
+    for (const t of ticks) {
+      while (s.w.tick < t && !s.w.game.over) s.night.engine.step(Math.min(400, t - s.w.tick));
+      if (s.w.tick !== t) { out.push(JSON.stringify({ seed, tick: t, lost: s.w.tick })); continue; }
+      for (const m of men) {
+        if (!m.hits.has(t)) continue;
+        const st = s.w.men[m.who];
+        const shown = m.man.drawAt(s.w, t);
+        m.man.root.updateMatrixWorld(true);
+        const row: Record<string, unknown> = { seed, who: m.who, tick: t, action: `${st.action}.${st.variant}`, since: st.actionSince, now: `${shown.now.name}@${shown.now.step}`, yaw: shown.face.shoulders.yaw };
+        for (const k of ["L", "R"] as const) {
+          row[k] = { shoulder: mm(boneOf(m.man, `shoulder_${k}`).getWorldPosition(v)), upper: mm(boneOf(m.man, `upper_arm_${k}`).getWorldPosition(v)), fore: mm(boneOf(m.man, `forearm_${k}`).getWorldPosition(v)), hand: mm(boneOf(m.man, `hand_${k}`).getWorldPosition(v)), hold: mm(m.man.body.holds[k].getWorldPosition(v)) };
+        }
+        row.chest = mm(boneOf(m.man, "chest").getWorldPosition(v));
+        row.things = s.w.things.list.filter((x) => isMoney(x) && (moneySpotOf(x) === "pot" || (x.data.mvKind === "pot" && x.data.mvSeat === m.who))).map((x) => {
+          const on = drawnOnMove(s.w, x, s.w.tick);
+          return { id: x.id, kind: x.kind, drawn: mm(v.set(...((on ? on.p : x.p) as [number, number, number]))) };
+        });
+        out.push(JSON.stringify(row));
+      }
+    }
+    writeFileSync(`/tmp/scratch/p23/${LABEL}.arm.${seed}.jsonl`, out.join("\n") + "\n");
+    console.log(`ARM ${LABEL} | rough seed ${seed} | ${out.length} rows, the commit's own drawing`);
+  } finally {
+    for (const off of s.offs) off();
+  }
+};
+
 // B5603 (2): the mm from each of Vince's hands to the pot's things on step 11 of pull-in-the-pot.1, base and walk.
 const POT_TICKS: Record<number, number> = { 1987: 20004, 2: 33676 };
 const pot = async (seed: number): Promise<void> => {
@@ -268,5 +309,6 @@ describe("B5576 (3), (4): the hands on the walk; the drawing's cost", () => {
   if (MODE === "hands") for (const seed of [1987, 2]) it(`hands, rough seed ${seed}`, async () => { await hands(seed); }, 900_000);
   if (MODE === "pot") for (const seed of [1987, 2]) it(`pot, rough seed ${seed}`, async () => { await pot(seed); }, 900_000);
   if (MODE === "own") for (const seed of [1987, 2]) it(`own, rough seed ${seed}`, async () => { await own(seed); }, 900_000);
+  if (MODE === "arm") for (const seed of [1987, 2]) it(`arm, rough seed ${seed}`, async () => { await arm(seed); }, 900_000);
   if (MODE === "cost") it("cost, rough seed 2", async () => { await cost(2); }, 900_000);
 });

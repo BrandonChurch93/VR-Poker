@@ -1,0 +1,57 @@
+THE POT AND VINCE'S RIGHT ARM ON THE BASE (B5645 (2)): the reach's miss or the place's? Written 9:38 PM MT, Wed Dec 9 2026 (TZ=America/Boise date).
+A read, no build. A count on the clean TEST commit 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950 plus one probe file (mode arm of
+probes/zz.walkhands.test.ts.txt as of this commit; tsc 0, 2 passed (2), 56 s), not a proof. Rough tier, seeds 1987 and 2; hero tier NOT READ.
+The commit's own drawing at every whole step of pull in the pot; the joints are the rig's bones upper_arm_R (the arm's joint at the
+shoulder), forearm_R, hand_R (the wrist) and the body's right hold; a thing's place is the place the table draws it at.
+
+RESULT, ONE LINE: at the clip's nearest step (pull-in-the-pot.1 step 11; ticks 20004 and 33676) Vince's right arm is drawn at 496.000
+of its 500.000 mm (4.000 mm of stretch left) and the nearest pot thing lies 51.720 and 44.957 mm BEYOND the arm's length from the
+arm's joint, so from where his shoulder stands on that step the wrist can come no nearer than 51.720 and 44.957 mm to it: the miss
+is the PLACE'S AGAINST THE SHOULDER'S PLACE of that pose, not the arm's going on, which could gain 4.000 mm at the most.
+
+BESIDE IT, said so the line is not read wider than it is:
+- The shoulder's place is the pose's too: over the action's steps the arm's joint stands 854.933 to 926.142 mm (seed 1987) and
+  840.103 to 926.142 mm (seed 2) from the table's middle, flat; on step 11 it stands at 858.500. Whether the body can lean further
+  is not read here: UNKNOWN.
+- The hold lies 73.539 mm past the wrist. On a straight line the hold could come to that thing with 21.819 and 28.582 mm to spare;
+  it is drawn 46.078 and 50.474 mm from it.
+- On seed 2 another turn of the same action comes nearer: tick 39488 (step 10) the wrist 56.109 mm from its nearest thing, that
+  thing 21.694 mm beyond the arm's length; and at tick 52484 (step 9) a pot thing lies 18.696 mm INSIDE the arm's length. On seed
+  1987 no pot thing lies inside the arm's length on any of the 26 steps (the least 27.962 mm beyond).
+- The 8.0 mm of K5 is a rule on how far a hand goes from its thing against the base, not a touch's measure: a thing's place here is
+  the middle of its foot on the felt, and a hand that touches a stack touches its side or top. The stack's own size is not read here.
+
+THE LINES AS READ (arm2.py):
+  seed 1987, Vince, 26 whole steps of pull in the pot: the arm's joint at the shoulder stands 854.933 to 926.142 mm (flat) from the table's middle over the steps; the least by which any pot thing lies beyond the arm's length on any step: 27.962 mm (tick 20004, pull-in-the-pot.1@11)
+    tick 20004 (pull-in-the-pot.1@11, 33 pot things): wrist to its nearest thing 78.052 mm, hold to it 46.078 mm | arm drawn 496.000 of 500.000 mm (99.2 %), 4.000 mm of stretch left | joint to that thing 551.720 mm = 51.720 mm beyond the arm's length: the wrist's least there 51.720 mm | wrist to hold 73.539 mm, so the hold could come to it with 21.819 mm to spare | the joint 858.500 mm (flat) from the table's middle, the thing 361.090 mm, the thing's height 755 against the joint's 993.673
+  seed 2, Vince, 78 whole steps of pull in the pot: the arm's joint at the shoulder stands 840.103 to 926.142 mm (flat) from the table's middle over the steps; the least by which any pot thing lies beyond the arm's length on any step: -18.696 mm (tick 52484, pull-in-the-pot.1@9)
+    tick 33676 (pull-in-the-pot.1@11, 20 pot things): wrist to its nearest thing 73.805 mm, hold to it 50.474 mm | arm drawn 496.000 of 500.000 mm (99.2 %), 4.000 mm of stretch left | joint to that thing 544.957 mm = 44.957 mm beyond the arm's length: the wrist's least there 44.957 mm | wrist to hold 73.539 mm, so the hold could come to it with 28.582 mm to spare | the joint 858.500 mm (flat) from the table's middle, the thing 364.147 mm, the thing's height 767 against the joint's 996.145
+    tick 39488 (pull-in-the-pot.1@10, 17 pot things): wrist to its nearest thing 56.109 mm, hold to it 62.362 mm | arm drawn 496.000 of 500.000 mm (99.2 %), 4.000 mm of stretch left | joint to that thing 521.694 mm = 21.694 mm beyond the arm's length: the wrist's least there 21.694 mm | wrist to hold 73.539 mm, so the hold could come to it with 51.845 mm to spare | the joint 844.916 mm (flat) from the table's middle, the thing 362.117 mm, the thing's height 797 against the joint's 994.569
+
+EVERY HAND, the nearest step by the wrist (arm.py):
+  seed 1987: 233 rows (0 lost)
+    Vince hand R, 26 whole steps of pull in the pot with a pot thing of his: the wrist's nearest 78.052 mm at tick 20004 (pull-in-the-pot.1@11; thing stack.You.11, stack at [-349.328, 755, 91.412]), the hold's nearest there 44.831 mm
+       the arm there: upper 258.001 + fore 242.000 = 500.000 mm joint to wrist at full stretch; drawn 496.000 mm (99.2 % of it); wrist to hold 73.539 mm | the arm's joint at the shoulder [-829.039, 993.673, 222.972], the wrist [-378.946, 798.947, 148.714]
+       from the arm's joint to that thing 551.720 mm: OUTSIDE the arm's length by 51.720 mm (with the hold: by 21.819 mm) | to his nearest thing from the joint 527.963 mm | a thing within the arm's length on 0 of 26 steps, within arm + hold on 20 | lengths seen (upper, fore, wrist to hold): [(258.0, 242.0, 73.5)]
+    Vince hand L, 26 whole steps of pull in the pot with a pot thing of his: the wrist's nearest 250.810 mm at tick 20056 (pull-in-the-pot.1@24; thing stack.You.12, stack at [-398.141, 803, 23.478]), the hold's nearest there 183.617 mm
+       the arm there: upper 258.000 + fore 242.000 = 500.000 mm joint to wrist at full stretch; drawn 324.500 mm (64.9 % of it); wrist to hold 73.540 mm | the arm's joint at the shoulder [-859.341, 998.827, -225.41], the wrist [-578.761, 859.243, -141.2]
+       from the arm's joint to that thing 559.463 mm: OUTSIDE the arm's length by 59.463 mm (with the hold: by 14.077 mm) | to his nearest thing from the joint 557.651 mm | a thing within the arm's length on 0 of 26 steps, within arm + hold on 21 | lengths seen (upper, fore, wrist to hold): [(258.0, 242.0, 73.5)]
+    Donnie hand R, 207 whole steps of pull in the pot with a pot thing of his: the wrist's nearest 18.860 mm at tick 51616 (pull-in-the-pot.1@8; thing stack.Donnie.12, stack at [389.873, 791, 68.478]), the hold's nearest there 48.566 mm
+       the arm there: upper 255.000 + fore 245.000 = 500.000 mm joint to wrist at full stretch; drawn 492.500 mm (98.5 % of it); wrist to hold 69.642 mm | the arm's joint at the shoulder [762.605, 1004.605, -199.922], the wrist [393.762, 795.381, 50.551]
+       from the arm's joint to that thing 506.552 mm: OUTSIDE the arm's length by 6.552 mm (with the hold: by 63.091 mm) | to his nearest thing from the joint 506.552 mm | a thing within the arm's length on 15 of 207 steps, within arm + hold on 162 | lengths seen (upper, fore, wrist to hold): [(255.0, 245.0, 69.6)]
+    Donnie hand L, 207 whole steps of pull in the pot with a pot thing of his: the wrist's nearest 147.341 mm at tick 51644 (pull-in-the-pot.1@15; thing stack.Sal.11, stack at [388.632, 797, 73.539]), the hold's nearest there 120.358 mm
+       the arm there: upper 255.000 + fore 244.999 = 500.000 mm joint to wrist at full stretch; drawn 456.276 mm (91.3 % of it); wrist to hold 69.643 mm | the arm's joint at the shoulder [825.104, 1013.736, 200.459], the wrist [430.938, 784.313, 214.104]
+       from the arm's joint to that thing 503.578 mm: OUTSIDE the arm's length by 3.578 mm (with the hold: by 66.064 mm) | to his nearest thing from the joint 493.784 mm | a thing within the arm's length on 130 of 207 steps, within arm + hold on 179 | lengths seen (upper, fore, wrist to hold): [(255.0, 245.0, 69.6)]
+  seed 2: 173 rows (0 lost)
+    Vince hand R, 78 whole steps of pull in the pot with a pot thing of his: the wrist's nearest 56.109 mm at tick 39488 (pull-in-the-pot.1@10; thing stack.You.11, stack at [-350.271, 797, 91.864]), the hold's nearest there 61.561 mm
+       the arm there: upper 258.000 + fore 242.000 = 500.000 mm joint to wrist at full stretch; drawn 496.000 mm (99.2 % of it); wrist to hold 73.539 mm | the arm's joint at the shoulder [-814.906, 994.569, 223.186], the wrist [-361.418, 809.303, 145.461]
+       from the arm's joint to that thing 521.694 mm: OUTSIDE the arm's length by 21.694 mm (with the hold: by 51.845 mm) | to his nearest thing from the joint 498.677 mm | a thing within the arm's length on 8 of 78 steps, within arm + hold on 65 | lengths seen (upper, fore, wrist to hold): [(258.0, 242.0, 73.5)]
+    Vince hand L, 78 whole steps of pull in the pot with a pot thing of his: the wrist's nearest 245.358 mm at tick 52544 (pull-in-the-pot.1@24; thing stack.Sal.13, stack at [-398.535, 851, 25.004]), the hold's nearest there 173.456 mm
+       the arm there: upper 258.000 + fore 242.000 = 500.000 mm joint to wrist at full stretch; drawn 324.500 mm (64.9 % of it); wrist to hold 73.540 mm | the arm's joint at the shoulder [-859.341, 1000.341, -225.41], the wrist [-578.761, 860.757, -141.2]
+       from the arm's joint to that thing 545.300 mm: OUTSIDE the arm's length by 45.300 mm (with the hold: by 28.240 mm) | to his nearest thing from the joint 545.300 mm | a thing within the arm's length on 7 of 78 steps, within arm + hold on 67 | lengths seen (upper, fore, wrist to hold): [(258.0, 242.0, 73.5)]
+    Donnie hand R, 95 whole steps of pull in the pot with a pot thing of his: the wrist's nearest 45.561 mm at tick 62128 (pull-in-the-pot.3@8; thing stack.Donnie.18, stack at [346.365, 797, 10.908]), the hold's nearest there 50.922 mm
+       the arm there: upper 255.000 + fore 245.000 = 500.000 mm joint to wrist at full stretch; drawn 492.500 mm (98.5 % of it); wrist to hold 69.641 mm | the arm's joint at the shoulder [777.509, 1002.218, -203.479], the wrist [391.049, 792.994, 18.851]
+       from the arm's joint to that thing 523.413 mm: OUTSIDE the arm's length by 23.413 mm (with the hold: by 46.229 mm) | to his nearest thing from the joint 515.462 mm | a thing within the arm's length on 0 of 95 steps, within arm + hold on 77 | lengths seen (upper, fore, wrist to hold): [(255.0, 245.0, 69.6)]
+    Donnie hand L, 95 whole steps of pull in the pot with a pot thing of his: the wrist's nearest 147.909 mm at tick 62168 (pull-in-the-pot.3@18; thing stack.Vince.9, stack at [389.524, 803, 73.638]), the hold's nearest there 123.767 mm
+       the arm there: upper 255.000 + fore 244.999 = 500.000 mm joint to wrist at full stretch; drawn 456.276 mm (91.3 % of it); wrist to hold 69.643 mm | the arm's joint at the shoulder [825.104, 1011.655, 200.459], the wrist [430.938, 782.232, 214.104]
+       from the arm's joint to that thing 499.350 mm: INSIDE the arm's length by 0.650 mm (with the hold: by 70.293 mm) | to his nearest thing from the joint 493.064 mm | a thing within the arm's length on 50 of 95 steps, within arm + hold on 81 | lengths seen (upper, fore, wrist to hold): [(255.0, 245.0, 69.6)]
