@@ -1,0 +1,6 @@
+start td2d tree 8261cbba1593fbf77ee0ea5408458fae6c650dd8 stray 0 memory 7135 disk 3193 10:10:53 AM
+  men.salholdstands: passed 3, failed 0, skipped 0, of 3; file errors 0; exit 0; 330 s
+  men.salglassbetween: passed 3, failed 0, skipped 0, of 3; file errors 0; exit 0; 394 s
+  men.pacejoin: passed 3, failed 0, skipped 0, of 3; file errors 0; exit 0; 66 s
+  men.reachjoins: passed 2, failed 0, skipped 0, of 2; file errors 0; exit 0; 28 s
+end stray 0 memory 7144 disk 3193 10:24:31 AM
