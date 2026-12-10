@@ -1,0 +1,10 @@
+mn1b: THE READS, set right on (vi) (after 0eedd11e). A fault of the reader mn1_bars.py (9b6bd17a) found after the draw:
+at the spoken frame it took the LOWER teeth for the upper row (the largest teeth-coloured piece: 550 px, y 138 to 149; the upper row is the piece of 264 px,
+y 109 to 115). So every word on (vi) in mn1.bars.txt's rows-first lines, mn1_bars.base.out, mn1_cols.base.out, mn1b_bars.out, mn1b_cols.out, mn1b.reads.txt
+and mail 228 ("1 column under 3 px, x 144", "least 6 px") is of the lower teeth and is withdrawn. The laugh's bars are read on the upper row and stand.
+The row of the fault: mn1b_bars.out says the spoken stills differ in 29 px at y 110 to 115 while every column of "the row" reads the same.
+(vi) read on the upper row (mn1_vi.py; mn1_vi.base.out today's alone, mn1b_vi.out today's against mn1b):
+  today: 12 columns of the upper row show under 3 px (x 166 to 170, 174, 175, 216 to 220: the row's ends); x 190 to 194 show 7, 6, 5, 6, 7 px.
+  mn1b:  the same 12 columns under 3 px; x 188 to 197 show 6, 6, 5, 4, 3, 4, 5, 6, 6, 6 (today 7, 7, 7, 6, 5, 6, 7, 7, 7, 7); x 200 6 (today 7).
+  No column that shows 3 px or more today shows under 3 px on mn1b: (vi) HOLDS as worded, by 0 px to spare at x 192 (3 px; its third px is Lum 93 against the colour rule's 90).
+The other reads of mn1b.reads.txt stand: (ii) MISSED, 19 px against 18. NO SHEET.
