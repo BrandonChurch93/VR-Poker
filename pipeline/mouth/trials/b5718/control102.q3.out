@@ -1,0 +1,24 @@
+read102.py q3 wide 13.3 (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+   the base's still /dev/shm/mi/lit/v101B_f13/vince_film_cam_aaWidest.png: sha256 78d25aa0d150fb8e; the trial's /dev/shm/mi/lit/v101B_f13/vince_film_cam_aaWidest.png: sha256 78d25aa0d150fb8e
+   gums triangles that hold one of the 8 rows: 32; their box on this still x 537..766, y 541..585; cells of them nearest by the trial's lay 7542 (471.4 px in area) on 569 px; px within 3 px of such a cell 1341
+   px of the 1280 x 720 still that differ at all 0; by over 2 of 255 in any byte 0; of those within 3 px of such a cell 0; ELSEWHERE 0
+read102.py q3: (Q3) wide, 13.3 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 0: MET
+---- exit 0 of: q3 wide 13.3
+read102.py q3 laugh 13.3 (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+   the base's still /dev/shm/mi/lit/v101B_f13/vince_film_cam_laugh.png: sha256 d2587e878cf87204; the trial's /dev/shm/mi/lit/v101B_f13/vince_film_cam_laugh.png: sha256 d2587e878cf87204
+   gums triangles that hold one of the 8 rows: 32; their box on this still x 474..706, y 452..482; cells of them nearest by the trial's lay 13 (0.8 px in area) on 2 px; px within 3 px of such a cell 56
+   px of the 1280 x 720 still that differ at all 0; by over 2 of 255 in any byte 0; of those within 3 px of such a cell 0; ELSEWHERE 0
+read102.py q3: (Q3) laugh, 13.3 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 0: MET
+---- exit 0 of: q3 laugh 13.3
+read102.py q3 wide 70 (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+   the base's still /dev/shm/mi/lit/v101B_f70/vince_film_cam_aaWidest.png: sha256 b8ba3b02df9ba0e8; the trial's /dev/shm/mi/lit/v101B_f70/vince_film_cam_aaWidest.png: sha256 b8ba3b02df9ba0e8
+   gums triangles that hold one of the 8 rows: 32; their box on this still x 619..665, y 386..401; cells of them nearest by the trial's lay 200 (12.5 px in area) on 27 px; px within 3 px of such a cell 225
+   px of the 1280 x 720 still that differ at all 0; by over 2 of 255 in any byte 0; of those within 3 px of such a cell 0; ELSEWHERE 0
+read102.py q3: (Q3) wide, 70 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 0: MET
+---- exit 0 of: q3 wide 70
+read102.py q3 laugh 70 (CONTROL): THE CONTROL: VT101f against itself 80d6a64d; the base VT101f 80d6a64d
+   the base's still /dev/shm/mi/lit/v101B_f70/vince_film_cam_laugh.png: sha256 f4dd49c7a57a39cd; the trial's /dev/shm/mi/lit/v101B_f70/vince_film_cam_laugh.png: sha256 f4dd49c7a57a39cd
+   gums triangles that hold one of the 8 rows: 32; their box on this still x 609..655, y 372..384; cells of them nearest by the trial's lay 1 (0.1 px in area) on 1 px; px within 3 px of such a cell 49
+   px of the 1280 x 720 still that differ at all 0; by over 2 of 255 in any byte 0; of those within 3 px of such a cell 0; ELSEWHERE 0
+read102.py q3: (Q3) laugh, 70 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 0: MET
+---- exit 0 of: q3 laugh 70
