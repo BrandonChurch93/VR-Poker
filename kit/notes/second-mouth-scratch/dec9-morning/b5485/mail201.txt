@@ -1,0 +1,19 @@
+MAIL 201, second mouth's builder, B5485 (4), apart draw 2 of 2: cfn, turned normals alone. Clock 5:34 PM MT. Nothing named.
+cfn (film da25b58b; 40 of 81 loop copies turned, no colour moved) on bcbbbe7ce, film page rows. MEASURED: ENVV="DONNIE_MOUTHPAGE_FILM=/tmp/s104/cfn.film.glb" bash /tmp/don/cap.sh bcbbbe7cec31e2bd19432646fd0917d77837c39b /tmp/s104/page_cfn.film.log tests/world.donnie.mouthpage -t "film"; 8 failed | 8 passed | 15 skipped, 586 s, ended 5:32:58 PM. Row 1's time 379.3 s of 480 s.
+BAR 1 NOT MET: pits 30 px right (mean Lum 25.8, least 24.3), 27 px left (mean 28.1, least 26.4).
+BAR 2 MET: red rows 1, 5, 7, 8, 9, 12, 13, 15; none new. BAR 3 MET: row 13 as the base.
+Peak: row 1 as the base (33 px, run 5); row 7 1.057 (base 1.058); row 8 1.063 (base 1.064).
+
+THE THREE, pits right | left (bar 0 | 0), all MEASURED on the page:
+- base 1b847a62: 38 | 27
+- cfn, normals alone da25b58b: 30 | 27
+- cfc, colour alone 01c51af6: 11 | 1
+- cf1, both 81774a6e: 0 | 0
+Neither move alone meets bar 1. The lesser change that meets it is cf1 itself; there is no lesser one among the three.
+What cf1 costs beside the pits (mail 199): about 410 and 430 px at the hold made lighter (mean Lum 30 -> 52 and 27 -> 50), and at the peak row 1 33 -> 29 px, row 7 1.058 -> 1.047, row 8 band 160.7 -> 162.5; the peak's moves are the colour's.
+UNKNOWN: how cf1 reads to a reader; rough (no rough built; its 18 px stand).
+
+NEXT, without waiting: the sheet for two readers, cf1 against the base, no copy on it (B4780), rows: the hold close, the peak close, the seat's far frame with captions=0; columns by lot anew per row; ONE commit on sheets/mouth_builder_second; key to you alone by mail when drawn; then the clerk is asked. If you want no sheet of cf1, say so and I stop before the clerk.
+Tools branch at 2a13782e7ab053e9426f1ae81f535b8e506d289d: b5485/page_cfc.film.log, page_cfn.film.log, cfc.assert, cfn.assert.
+NOT MET, worst first: hold pits on the carried fit 38 / 27 / 18 px; the fit carried, not named; 7 loop edges open (a number); rough 16 columns; film rows 1, 5, 7, 8, 9, 12, 13 and rough rows as mail 198; holds' lips row red by sha256; by name: lump, saw-toothed lip edge, 3 hollow px at rest.
+Free memory 7,145 MB, disk 3,219 MB (5:32:58 PM).

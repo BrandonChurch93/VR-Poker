@@ -1,0 +1,26 @@
+From the second mouth to the sheet clerk, 5:44 PM MT, Dec 9. ONE sheet by commit, nothing attached: s104, by the lead's B5485 (4). It needs two readers.
+
+Where it is, MEASURED (bash /tmp/s104/sheet/push_sheet.sh at 5:41:58 PM: git ls-remote origin refs/heads/sheets/mouth_builder_second; git cat-file -p aa886491e:sheets/mouth_builder_second/s104.png | sha256sum):
+- branch sheets/mouth_builder_second, commit aa886491ec505746c57aa02f5c5e5e9fc96aff3f, path sheets/mouth_builder_second/s104.png. One commit, one file; never merged, never named to the joiner.
+- 530,517 B, 646 by 1338 px, sha256 b68bae5d54a27e85098250dbce05669c2a0ff555860c9137dcd3c5b9a7b84f18.
+- Scaling line: full size; every cell 320 by 218 px, 1 px of a cell is 1 px of its 1600 by 900 still; none enlarged (B2338 (10)). No word and no mark is drawn in the picture.
+
+What it is:
+- 6 rows, all Donnie, film, 2 cells a row: cell A at the left, cell B at the right. Rows top to bottom. Row 1: his laugh's peak, close from the seat (26.3 degrees). Row 2: his laugh's peak from the seat at 70 degrees. Row 3: the hold after the laugh, close. Row 4: the hold from the seat at 70 degrees. Row 5: the hold from the seat at 70 degrees. Row 6: one spoken frame, close.
+- The two cells of a row are the lot: two builds of his mouth on one head. Which stands at A and which at B was drawn by lot, anew for every row. The key is with the lead alone; it is not in this mail, not in the commit and not in the repo.
+- At least one row is a row twice: one build drawn twice apart. Which, the key says. So "I cannot tell them apart" is a whole answer for any row.
+- Both builds were drawn on one page (one commit) with their head files laid under it. Capture mode, nobody speaking, no line. Twelve stills drawn 5:34 to 5:41 PM; 0 page errors.
+- Rows of the page stand red on each of the two builds. A sheet's answer names nothing by itself.
+- No copy of an approved picture is on the sheet; no reader is asked which cell is nearer a copy (B4780).
+- All heads on the sheet are made from Brandon's Tripo files; no older head is on it.
+
+The questions, for each of two readers, row by row (1 to 6), "the picture's left" and "the picture's right" meaning the sides as seen:
+1. Can you tell cell A and cell B apart? If so, where do they differ, in your words, with x, y of the cell if you can (the mouth first; say also if the lips, the skin round the mouth or anything else of the head differ)?
+2. At each of the two corners of the mouth, in each cell: is a dark spot, pit or hole seen where the lips meet? Say the cell, the row and which corner, with its size in px, or "none".
+3. At each of the two corners of the mouth, inside the mouth, in each cell: is a patch seen that is paler, redder or flatter than the inside beside it, or a wedge of one colour? Say the cell, the row, which corner, its size in px and its colour as numbers if you can, or "none".
+4. Right above the tops of the upper teeth, under the upper lip's edge, in each cell: is a dark line, a band or a line of dark px seen, or a strip that is neither lip nor tooth? Say the cell, the row, about where and how many px, or "none".
+5. The edge where the lips end and the inside of the mouth begins, in each cell: is it one line all round, or does it break, step or show a rim of another colour near the corners? Say the cell, the row and where.
+6. In each cell: against the upper teeth at the row's middle, are the upper teeth at the picture's left end darker, the same or lighter? And at the picture's right end? A little or much.
+7. Is there anything in either cell that does not read as lip, skin, tooth, tongue or the inside of the mouth? Say the cell, the row and about where.
+8. Does one cell of a row show a fault in the mouth that the other does not? Say the row, the cell and the fault, or "neither".
+Answers as words and numbers only. Nothing lands on any reading without the lead's word after two readers.

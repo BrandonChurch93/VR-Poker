@@ -1,0 +1,26 @@
+start memory 7169 disk 3219 5:34:25 PM
+tree bcbbbe7cec31e2bd19432646fd0917d77837c39b film 1b847a62 differs:  5:34:28 PM
+{"out":"/tmp/s104/sheet/st/twa_film_hold_seat70x.png","errors":0,"served":1}
+twa film hold_seat70x exit 0 5:35:06 PM
+{"out":"/tmp/s104/sheet/st/base_film_laugh_seat26.3.png","errors":0,"served":1}
+base film laugh_seat26.3 exit 0 5:35:38 PM
+{"out":"/tmp/s104/sheet/st/base_film_laugh_seat70.png","errors":0,"served":1}
+base film laugh_seat70 exit 0 5:36:13 PM
+{"out":"/tmp/s104/sheet/st/base_film_hold_seat26.3.png","errors":0,"served":1}
+base film hold_seat26.3 exit 0 5:36:45 PM
+{"out":"/tmp/s104/sheet/st/base_film_hold_seat70.png","errors":0,"served":1}
+base film hold_seat70 exit 0 5:37:20 PM
+{"out":"/tmp/s104/sheet/st/base_film_spoken_seat26.3.png","errors":0,"served":1}
+base film spoken_seat26.3 exit 0 5:37:52 PM
+{"out":"/tmp/s104/sheet/st/cf1_film_laugh_seat26.3.png","errors":0,"served":1}
+cf1 film laugh_seat26.3 exit 0 5:38:24 PM
+{"out":"/tmp/s104/sheet/st/cf1_film_laugh_seat70.png","errors":0,"served":1}
+cf1 film laugh_seat70 exit 0 5:39:00 PM
+{"out":"/tmp/s104/sheet/st/cf1_film_hold_seat26.3.png","errors":0,"served":1}
+cf1 film hold_seat26.3 exit 0 5:39:33 PM
+{"out":"/tmp/s104/sheet/st/cf1_film_hold_seat70.png","errors":0,"served":1}
+cf1 film hold_seat70 exit 0 5:40:08 PM
+{"out":"/tmp/s104/sheet/st/cf1_film_spoken_seat26.3.png","errors":0,"served":1}
+cf1 film spoken_seat26.3 exit 0 5:40:40 PM
+{"out":"/tmp/s104/sheet/st/twb_film_hold_seat70x.png","errors":0,"served":1}
+twb film hold_seat70x exit 0 5:41:15 PM
