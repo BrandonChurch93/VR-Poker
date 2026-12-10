@@ -260,9 +260,13 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   // any draw, and a step's turns the first time a draw lays that step (src/scenes/men/laughover.ts).
   const laughOverBody: LaughOverBody | null = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
 
-  // The left hand that goes with the cards of a fold of his (the second trial, the lead's B5180 (1); src/scenes/men/foldhand.ts).
-  // It poses him on another tick through `drawAt` itself, this hand left out.
-  const foldHand = makeFoldHand({ root, bones }, "Donnie", k, (w, t) => void drawAt(w as unknown as Readonly<FaceWorld>, t, { foldHand: false }));
+  // The left hand that goes with the cards of a fold of his (the third trial, the lead's B5553 (2); src/scenes/men/foldhand.ts).
+  // It reads two steps of his clip on other ticks: the pose alone is laid, nothing of him is drawn and his face is not asked.
+  const foldHand = makeFoldHand({ root, bones }, "Donnie", k, (w, t) => {
+    const st = (w as unknown as Readonly<FaceWorld>).men.Donnie;
+    const at: Now = performanceAt(st, t, k, names);
+    poseDrawn(man.reach ? man.reach.drawnOf(w, st, at, (of) => enteredOf(of ?? st, k, names)) : at);
+  });
 
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;

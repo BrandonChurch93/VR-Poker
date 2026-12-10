@@ -264,9 +264,13 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   root.updateMatrixWorld(true);
 
   const poseDrawn = makePoser(bones, pose);
-  // The left hand that goes with the cards of a fold of his (the second trial, the lead's B5180 (1); src/scenes/men/foldhand.ts).
-  // It poses him on another tick through `drawAt` itself, this hand left out.
-  const foldHand = makeFoldHand({ root, bones }, "Vince", k, (w, t) => void drawAt(w as Readonly<World>, t, { foldHand: false }));
+  // The left hand that goes with the cards of a fold of his (the third trial, the lead's B5553 (2); src/scenes/men/foldhand.ts).
+  // It reads two steps of his clip on other ticks: the pose alone is laid, nothing of him is drawn and his face is not asked.
+  const foldHand = makeFoldHand({ root, bones }, "Vince", k, (w, t) => {
+    const st = (w as Readonly<World>).men.Vince;
+    const at: Now = performanceAt(st, t, k, names);
+    poseDrawn(man.reach ? man.reach.drawnOf(w, st, at, (of) => enteredOf(of ?? st, k, names)) : at);
+  });
 
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;

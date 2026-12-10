@@ -1,5 +1,6 @@
-// THE HAND THAT GOES WITH THE CARDS OF A FOLD (THE SECOND TRIAL, the lead's B5180 (1), Dec 9, 2026; bars and
-// forecast: kit/notes/men_fold_hand_bars2.txt; the row it is for: tests/men.foldcard.test.ts, row (b)).
+// THE HAND THAT GOES WITH THE CARDS OF A FOLD (THE THIRD TRIAL, the lead's B5553 (2), Dec 9, 2026; bars:
+// kit/notes/men_fold_hand_bars3.txt, over the second trial's kit/notes/men_fold_hand_bars2.txt; the row it is for:
+// tests/men.foldcard.test.ts, row (b); its red test: tests/men.joinread.test.ts as it stands).
 //
 // What was read before it (MEASURED Dec 9, 2026, rough tier, the list read): where a man folds, the table draws
 // his cards away from his left hand from the tick after the fold's stamp. Stamped while he idles, his left wrist
@@ -12,9 +13,16 @@
 //     goes (from the wrist toward that card's landing place), by the most, up to `goM`, for which the wrist's
 //     step onto that step is at most `stepMostM`; the hand keeps its turn in the room;
 //   - on the `backSteps` steps after, it comes back by even shares; from then on the pose is the clip's alone.
-// The step onto the go's step is not in a pose: it is made from two poses of his own without the share (`poseAt`:
-// the go's step's tick, and the whole step before it, his slice rewound where that tick lies before his action's
-// start, as the table's `holdLThen` rewinds it), once a fold, kept by its stamp. Where it cannot be made the go is 0.
+// The step onto the go's step is not in a pose: it is made from two poses of his CLIP's own steps (`poseClipAt`: the
+// step his clip has on the go's step's tick, and on the whole step before it, his slice rewound where that tick lies
+// before his action's start, as the table's `holdLThen` rewinds it). Where it cannot be made the go is 0.
+// THE THIRD TRIAL'S ONE CHANGE (the lead's B5553 (2)): the second trial made that step from two whole drawings of
+// him on those ticks, and a whole drawing asks his face: his body then asked his face for two ticks on a fold's
+// first tick and his sum for one (tests/men.joinread, 3 failed of 3 on a merge with the join's top). Here nothing is
+// drawn and his face is not asked: the two steps of his clip are laid on his bones, the wrist is read, and the bones
+// are laid back as they stood (as `cameAt` of src/scenes/men/reach.ts does). The look's turn of his shoulders and his
+// breath are not in those two poses; how far the step made so stands from the step as it is drawn is read on the
+// drawn wrist (bar N1). Nothing is kept from one drawing to the next: the go is made from the world and the tick.
 // On the stamp's own tick and on every tick before it the share is 0, so a drawing of him "as he was when the
 // cards left his hand" (src/scenes/table/draw.ts, `holdLThen`) is the same with it and without, and the table's
 // drawn path of the cards does not move. No stamp, no share.
@@ -105,10 +113,11 @@ export interface FoldHand {
 }
 
 /**
- * His left arm's three bones by name; null where the body has not all three. `k`: ticks a step. `poseAt` poses him
- * as he is drawn on a tick of a world WITHOUT this share (his own drawing, this hand left out).
+ * His left arm's three bones by name; null where the body has not all three. `k`: ticks a step. `poseClipAt` lays
+ * on his bones the step his CLIP has on a tick of a world (the pose alone: no look, no breath, no reach, nothing
+ * asked of his face). The bones are laid back as they stood after it is read.
  */
-export const makeFoldHand = (man: { root: THREE.Object3D; bones: readonly THREE.Object3D[] }, seat: string, k: number, poseAt: (world: ThingsOf, tick: number) => void): FoldHand | null => {
+export const makeFoldHand = (man: { root: THREE.Object3D; bones: readonly THREE.Object3D[] }, seat: string, k: number, poseClipAt: (world: ThingsOf, tick: number) => void): FoldHand | null => {
   const bone = (name: string) => man.bones.find((o) => o.name === name);
   const upper = bone("upper_arm_L");
   const fore = bone("forearm_L");
@@ -118,11 +127,11 @@ export const makeFoldHand = (man: { root: THREE.Object3D; bones: readonly THREE.
   const turn = new THREE.Quaternion();
   const w0 = new THREE.Vector3();
   const w1 = new THREE.Vector3();
-  // The go of the last fold read: by its stamp and landing place; made again where a tick before its making is drawn (another night).
-  let kept: { key: string; madeAt: number; goM: number; madeStepM: number } | null = null;
-  const goOf = (world: ThingsOf, tick: number, fold: { stamp: number; to: readonly [number, number] }): { goM: number; madeStepM: number } => {
-    const key = `${fold.stamp}|${fold.to[0]}|${fold.to[1]}`;
-    if (kept && kept.key === key && tick >= kept.madeAt) return kept;
+  const keepP = man.bones.map(() => new THREE.Vector3());
+  const keepQ = man.bones.map(() => new THREE.Quaternion());
+  const keepS = man.bones.map(() => new THREE.Vector3());
+  // The go of a fold: from the world and the fold alone (nothing kept from an earlier drawing). His bones stand after it as before it.
+  const goOf = (world: ThingsOf, fold: { stamp: number; to: readonly [number, number] }): { goM: number; madeStepM: number } => {
     const t1 = (Math.floor(fold.stamp / k) + 1) * k;
     const t0 = t1 - k;
     let goM = 0;
@@ -130,22 +139,32 @@ export const makeFoldHand = (man: { root: THREE.Object3D; bones: readonly THREE.
     const then1 = worldThen(world, seat, t1);
     const then0 = worldThen(world, seat, t0);
     if (then1 && then0) {
-      poseAt(then1, t1);
+      for (let i = 0; i < man.bones.length; i++) {
+        const o = man.bones[i]!;
+        keepP[i]!.copy(o.position);
+        keepQ[i]!.copy(o.quaternion);
+        keepS[i]!.copy(o.scale);
+      }
+      poseClipAt(then1, t1);
       man.root.updateMatrixWorld(true);
       hand.getWorldPosition(w1);
-      poseAt(then0, t0);
+      poseClipAt(then0, t0);
       man.root.updateMatrixWorld(true);
       hand.getWorldPosition(w0);
+      for (let i = 0; i < man.bones.length; i++) {
+        const o = man.bones[i]!;
+        o.position.copy(keepP[i]!);
+        o.quaternion.copy(keepQ[i]!);
+        o.scale.copy(keepS[i]!);
+      }
+      man.root.updateMatrixWorld(true);
       const dx = fold.to[0] - w1.x;
       const dz = fold.to[1] - w1.z;
       const far = Math.hypot(dx, dz);
       madeStepM = w1.distanceTo(w0);
       if (far > 1e-6) goM = foldHandGo(w0, w1, dx / far, dz / far, Math.min(FOLD_HAND.goM, far), FOLD_HAND.stepMostM);
     }
-    // He is posed again as he is on this tick, this hand left out.
-    poseAt(world, tick);
-    kept = { key, madeAt: tick, goM, madeStepM };
-    return kept;
+    return { goM, madeStepM };
   };
   return {
     apply: (world, tick) => {
@@ -153,7 +172,7 @@ export const makeFoldHand = (man: { root: THREE.Object3D; bones: readonly THREE.
       if (!fold) return null;
       const share = foldHandShare(tick, fold.stamp, k);
       if (!(share > 0)) return null;
-      const { goM, madeStepM } = goOf(world, tick, fold);
+      const { goM, madeStepM } = goOf(world, fold);
       if (!(goM > 0)) return null;
       man.root.updateMatrixWorld(true);
       hand.getWorldPosition(wrist);
