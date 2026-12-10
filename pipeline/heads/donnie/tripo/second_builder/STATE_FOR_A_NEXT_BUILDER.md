@@ -563,3 +563,8 @@ State at 12:29 PM MT, Dec 9:
 - Mails: lead 11:06 PM, second mouth 11:06 PM. Next: rows after the
   lids against s1 by name; then the sheet to the clerk through GitHub,
   the key to the lead alone.
+
+## 11:34 PM MT, Dec 9: the lids still run
+
+- Job 0998 runs; last line of chain 7 log: lid.film.cards.1 exit 0 06:27:41; lines exit 0 in the
+  log: 12; steps not exit 0: 0. Nothing else changed.
