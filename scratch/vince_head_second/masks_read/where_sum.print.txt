@@ -1,0 +1,9 @@
+film: full value 223, full px 5785, rim px 2139, teethYMax 342; interior stick px 2273, seen green 2141, flat head over it 95, neither colour 37
+  flat head over the stick: on full tooth px 81, on rim px 14, on no tooth px 0; rows under 342: 93, rows 342 and on: 2
+    px (399, 342): part lum 216 (231, 212, 212), flat (240, 137, 212), lit without the stick (183, 143, 103), lit with it (185, 147, 106)
+    px (400, 342): part lum 210 (224, 206, 206), flat (227, 166, 205), lit without the stick (179, 138, 99), lit with it (186, 146, 106)
+  neither colour: on full tooth px 0, on rim px 15, on no tooth px 22; rows under 342: 12, rows 342 and on: 25
+    on no tooth px: box x 411..523, y 339..410
+rough: full value 223, full px 6641, rim px 557, teethYMax 342; interior stick px 1986, seen green 1986, flat head over it 0, neither colour 0
+  flat head over the stick: on full tooth px 0, on rim px 0, on no tooth px 0; rows under 342: 0, rows 342 and on: 0
+  neither colour: on full tooth px 0, on rim px 0, on no tooth px 0; rows under 342: 0, rows 342 and on: 0

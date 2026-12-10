@@ -1,0 +1,54 @@
+masks_read prints, game tree a47f466e, the faces' owner's mended tests 18852ea5 (blobs d1904fea lip-crossing, 642e44eb teeth-slit), unedited; each file alone
+== M1a BEFORE 8:51:04 PM: mem avail 7192 MB; root free 2714M; shm free 3979M
+laid: head 71d6282d b176a7e3  tests d1904fea 642e44eb 
+vitest exit 1 in 143 s
+tree back: ce2108cb b8de1b3f 901a2bd4 
+MEASURED B4059 (a) / B5569 (4) Vince film C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2273 visiblePickPx=2141 hiddenByLipPx=2 upperToothPx=5785 rimToothPx=2139 fullPartVal=223 litStickOnTeethPx=0 litStickOnRimPx=27 teethYMax=342 hidBox=(399..400,342..342)
+MEASURED B4059 (a) / B5569 (4) Vince rough C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=1986 visiblePickPx=1986 hiddenByLipPx=0 upperToothPx=6641 rimToothPx=557 fullPartVal=223 litStickOnTeethPx=0 litStickOnRimPx=1 teethYMax=342 hidBox=none
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+AFTER 8:53:28 PM
+== M1b BEFORE 8:53:28 PM: mem avail 7165 MB; root free 2714M; shm free 3979M
+laid: head 71d6282d b176a7e3  tests d1904fea 642e44eb 
+vitest exit 0 in 143 s
+tree back: ce2108cb b8de1b3f 901a2bd4 
+MEASURED B3962(2)/B5569(4) film close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=5785 rimToothPx=2139 fullPartVal=223 slitPx=38 litStickOnTeethPx=0 litStickOnRimPx=29 slitLighterPx=0
+MEASURED B3962(2)/B5569(4) film seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=2629 rimToothPx=424 fullPartVal=223 slitPx=57 litStickOnTeethPx=0 litStickOnRimPx=3 slitLighterPx=0
+MEASURED B3962(2)/B5569(4) rough close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=6641 rimToothPx=557 fullPartVal=223 slitPx=149 litStickOnTeethPx=0 litStickOnRimPx=1 slitLighterPx=0
+MEASURED B3962(2)/B5569(4) rough seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=2688 rimToothPx=353 fullPartVal=223 slitPx=50 litStickOnTeethPx=0 litStickOnRimPx=0 slitLighterPx=0
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+AFTER 8:55:52 PM
+== M1c BEFORE 8:55:52 PM: mem avail 7163 MB; root free 2714M; shm free 3979M
+laid: head 71d6282d b176a7e3  tests d1904fea 642e44eb 
+written 17411
+vitest exit 1 in 144 s
+tree back: ce2108cb b8de1b3f 901a2bd4 
+MEASURED B4059 (a) / B5569 (4) Vince film C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2273 visiblePickPx=2141 hiddenByLipPx=2 upperToothPx=5785 rimToothPx=2139 fullPartVal=223 litStickOnTeethPx=0 litStickOnRimPx=27 teethYMax=342 hidBox=(399..400,342..342)
+MEASURED B4059 (a) / B5569 (4) Vince rough C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=1986 visiblePickPx=1986 hiddenByLipPx=0 upperToothPx=6641 rimToothPx=557 fullPartVal=223 litStickOnTeethPx=0 litStickOnRimPx=1 teethYMax=342 hidBox=none
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+AFTER 8:58:16 PM
+== M2a BEFORE 8:58:16 PM: mem avail 7182 MB; root free 2712M; shm free 3979M
+laid: head ce2108cb b8de1b3f  tests d1904fea 642e44eb 
+vitest exit 0 in 146 s
+tree back: ce2108cb b8de1b3f 901a2bd4 
+MEASURED B4059 (a) / B5569 (4) Vince film C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2299 visiblePickPx=2274 hiddenByLipPx=0 upperToothPx=5785 rimToothPx=2139 fullPartVal=223 litStickOnTeethPx=0 litStickOnRimPx=0 teethYMax=342 hidBox=none
+MEASURED B4059 (a) / B5569 (4) Vince rough C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2034 visiblePickPx=2034 hiddenByLipPx=0 upperToothPx=6641 rimToothPx=557 fullPartVal=223 litStickOnTeethPx=0 litStickOnRimPx=0 teethYMax=342 hidBox=none
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+AFTER 9:00:43 PM
+== M2b BEFORE 9:00:43 PM: mem avail 7183 MB; root free 2711M; shm free 3979M
+laid: head ce2108cb b8de1b3f  tests d1904fea 642e44eb 
+vitest exit 0 in 145 s
+tree back: ce2108cb b8de1b3f 901a2bd4 
+MEASURED B3962(2)/B5569(4) film close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=5785 rimToothPx=2139 fullPartVal=223 slitPx=38 litStickOnTeethPx=0 litStickOnRimPx=0 slitLighterPx=0
+MEASURED B3962(2)/B5569(4) film seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=2629 rimToothPx=424 fullPartVal=223 slitPx=57 litStickOnTeethPx=0 litStickOnRimPx=0 slitLighterPx=0
+MEASURED B3962(2)/B5569(4) rough close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=6641 rimToothPx=557 fullPartVal=223 slitPx=149 litStickOnTeethPx=0 litStickOnRimPx=0 slitLighterPx=0
+MEASURED B3962(2)/B5569(4) rough seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=2688 rimToothPx=353 fullPartVal=223 slitPx=50 litStickOnTeethPx=0 litStickOnRimPx=0 slitLighterPx=0
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+AFTER 9:03:08 PM
+CHAIN DONE
