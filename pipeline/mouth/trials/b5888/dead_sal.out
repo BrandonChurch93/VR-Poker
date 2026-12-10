@@ -1,0 +1,16 @@
+the views' order in the bin is their own order: True
+view 164: bytes 3259068..3261355 (2288 B), {}; read by ['sal_cigarClench POSITION rows (1144)']
+view 165: bytes 3261356..3275083 (13728 B), {}; read by ['sal_cigarClench POSITION values (1144)']
+view 166: bytes 3275084..3275495 (412 B), {}; read by ['sal_laughLowerRow POSITION rows (206)']
+view 167: bytes 3275496..3277967 (2472 B), {}; read by ['sal_laughLowerRow POSITION values (206)']
+view 168: bytes 3277968..3286631 (8664 B), {}; read by NOTHING; the same bytes as view(s) []; as u16: [0, 0, 1, 0, 2, 0]..., count 4332; as f32 x 1000: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+view 169: bytes 3286632..3312623 (25992 B), {}; read by NOTHING; the same bytes as view(s) []; as u16: [10624, 13889, 37432, 47804, 5510, 47800]..., count 12996; as f32 x 1000: [0.003000000026077032, -1.4390000104904175, -1.4040000438690186, 0.0, -1.6360000371932983, -1.3669999837875366]
+view 170: bytes 3312624..3314607 (1984 B), {}; read by NOTHING; the same bytes as view(s) []; as u16: [0, 0, 1, 0, 2, 0]..., count 992; as f32 x 1000: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+view 171: bytes 3314608..3320559 (5952 B), {}; read by NOTHING; the same bytes as view(s) []; as u16: [0, 0, 969, 15172, 44337, 14850]..., count 2976; as f32 x 1000: [0.0, 2.990999937057495, 0.49799999594688416, 0.0, 2.5980000495910645, 0.43299999833106995]
+view 172: bytes 3320560..3324891 (4332 B), {}; read by ['jawOpen POSITION rows (2166)']
+view 173: bytes 3324892..3350883 (25992 B), {}; read by ['jawOpen POSITION values (2166)']
+view 174: bytes 3350884..3351875 (992 B), {}; read by ['sal_laughUpperLip POSITION rows (496)']
+view 175: bytes 3351876..3357827 (5952 B), {}; read by ['sal_laughUpperLip POSITION values (496)']
+bytes read by no view: 109 in 41 runs; longest 27 B; runs after byte 3,300,000: []
+json keys beside the usual: extensionsUsed ['KHR_materials_clearcoat', 'KHR_materials_emissive_strength'], extras keys []; the text 'bufferView' with 168..171 anywhere outside accessors and images: []
+dead_sal.py: a read alone; nothing built or changed
