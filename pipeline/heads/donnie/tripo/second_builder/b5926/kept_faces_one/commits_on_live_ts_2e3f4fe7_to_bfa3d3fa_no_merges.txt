@@ -1,0 +1,20 @@
+9d1505de7 Dec 10 01:35 | faces: B5539 (4)(b) Sal cigar +13.5 deg at rest eased to +3.0 deg on laugh & inside mouth hold
+1c900686b Dec 09 06:10 | faces: B4661 (1) / B4689 (2) land Sal laugh A1 with mouthLowerDownLeft=0.22
+2235cea24 Dec 09 06:02 | faces: B4683 skip LAUGH_MIX_BY_MAN under breath rows when body.laugh is true
+f880f0de0 Dec 09 03:44 | faces: drive holdMix.jawOpen by ls.jaw on wordless sound laughs (B4530 / B613)
+2d2347943 Dec 09 02:26 | Lay Donnie laugh hold weights jawOpen 0.60 / mouthUpperUp 0.22 (B4383 (1) / B4405 (b))
+06828cf43 Dec 09 02:11 | faces: skip laughSoundActive and head shake on breath/exhale cues (B4334 (3) / B4381 (1))
+37b5f6376 Dec 08 21:06 | faces: restore Sal laugh pulse mouthLowerDownLeft/Right to 0.08/0.08 (B4048)
+791aad6e8 Dec 08 19:08 | Faces: tilt Sal laugh pulse mouthLowerDownLeft 0.40 / Right 0.00 (B3894 (2) / B3950, m262 p9)
+dafddb6ae Dec 08 17:30 | Faces: nudge Sal laugh pulse jawOpen 0.24->0.30 and mouthLowerDown 0.04->0.08 (B3829 (2))
+408b49f94 Dec 08 14:21 | faces: land B3653 (1) / B3670 (2) Vince jawOpen 0.28 -> 0.36 on upper-line laugh
+c7770f86d Dec 08 12:33 | Faces: ease You head-yaw share to 0.5 during sips so sip-release stays < 0.24 rad (B3577 (1))
+712e1c03c Dec 08 08:03 | B3309 / B3327: restore Sal lateral eye bounds 30/32 for whole-blink and ease wide-look step under 0.24 rad
+2bad8517b Dec 08 07:02 | Faces: eliminate eye-disc asymmetry on You looks via smooth spatial head-yaw share (B3234 (3), B3278 (1))
+4c5e89b91 Dec 08 06:13 | B3234 (1) / m141: land Vince working laugh V1 with red-first row
+c1c16b694 Dec 08 05:58 | B3271 (2)(a): make headShare 0.80 / eyeComfortYaw 10 per-man (Donnie only)
+85958ff03 Dec 08 05:45 | B3212 (3): land Sal smile Kind A (m126) with upper-teeth band row
+38766a49e Dec 08 04:03 | B3163 (3): land Sal laugh J24 (m125) and its test row
+438d59f57 Dec 08 02:01 | B3059 (1) & (2c): carry sal_laughUpperLip (3db1d2c1) with upper-teeth row and reword Donnie mark
+0a88e01cc Dec 08 00:58 | Relax Vince inward lateral eye bound 18 -> 21 deg so player-aim row passes
+f86a86d2f Dec 07 22:10 | B2869 (1): per-man lateral eye clamp in lookAtTick and pass tick 20 row

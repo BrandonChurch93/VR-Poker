@@ -278,3 +278,19 @@ The tip's `src` and `config` in my scratch page, my two light files kept, and on
 25. The commits of 2e3f4fe7..bfa3d3fa on `src/faces/face.ts` and `src/faces/live.ts` (35 by git log) are listed in
     `b5926/kept_faces_parts/commits_on_face_ts_and_live_ts_2e3f4fe7_to_bfa3d3fa.txt`. Which of them brings the blink's
     red: UNKNOWN.
+
+## Added after job 1125 (MEASURED): face.ts alone, live.ts alone, rough, swiftshader
+
+| kept as mine besides the light | page | blink | held, eye at the picture's left | held, the other eye | lamp px |
+|---|---|---|---|---|---|
+| face.ts | loads | 2, 1 | 415, 1.0, 1.0, 0 | 458, 1.0, 1.0, 0 | 84 |
+| live.ts | loads | 1, 0 | 397, 1.0, 1.0, 0 | 492, 0.5, 1.0, 0 | 110 |
+
+26. With `src/faces/live.ts` alone kept as mine (my light kept too) the blink reads 1, 0 and the held look reads my
+    page's cells px for px; with `face.ts` alone kept nothing moves. So the tip's rough ss blink red (2, 1) and the held
+    look's other ball px (415 and 458 against 397 and 492) come with the tip's `src/faces/live.ts`
+    (161 lines added, 61 taken out against my page, by git diff --stat; 20 commits of 2e3f4fe7..bfa3d3fa without merges,
+    listed in `b5926/kept_faces_one/`). It is the faces' file (STATED from its folder and its commits' words); not mine.
+27. Which of the 20 commits: job 1129 puts live.ts in as it stood at 4867c1f2a and at c1c16b694 ("B3271 (2)(a): make
+    headShare 0.80 / eyeComfortYaw 10 per-man (Donnie only)"). That choice is a guess from the commit's words; the read
+    says whether it holds. UNKNOWN until read.

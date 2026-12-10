@@ -1,0 +1,20 @@
+start 11:50:45 AM free 2806 MB; drawer ss; tier rough; page 3ee7ed37, 0 files differing; trials: f_face=src,config!src/world/lights.ts,config/look.json,src/faces/face.ts
+f_face: in the page as on the tip: src config; kept as mine: src/world/lights.ts config/look.json src/faces/face.ts; 146 files differing; of the kept: 0 11:50:46 AM
+f_face n.held.rough.26.ss exit 0 11:51:07 AM
+f_face wb.held.rough.26.ss exit 0 11:51:27 AM
+f_face blink.rough.ss exit 0 11:52:22 AM
+f_face held.rough.26.ss lid_edge exit 0 11:52:26 AM
+f_face held.rough.26.ss lid_edge_lamp_left_out exit 0 11:52:30 AM
+f_face pagerows (blink) exit 0 11:52:35 AM
+f_face: put back; 0 files differing 11:52:35 AM
+trees: j2 0 main-tracked 0 files differing; free 2806 MB; done 11:52:35 AM
+start 11:53:41 AM free 2806 MB; drawer ss; tier rough; page 3ee7ed37, 0 files differing; trials: f_live=src,config!src/world/lights.ts,config/look.json,src/faces/live.ts
+f_live: in the page as on the tip: src config; kept as mine: src/world/lights.ts config/look.json src/faces/live.ts; 146 files differing; of the kept: 0 11:53:42 AM
+f_live n.held.rough.26.ss exit 0 11:54:02 AM
+f_live wb.held.rough.26.ss exit 0 11:54:21 AM
+f_live blink.rough.ss exit 0 11:55:17 AM
+f_live held.rough.26.ss lid_edge exit 0 11:55:21 AM
+f_live held.rough.26.ss lid_edge_lamp_left_out exit 0 11:55:25 AM
+f_live pagerows (blink) exit 0 11:55:30 AM
+f_live: put back; 0 files differing 11:55:30 AM
+trees: j2 0 main-tracked 0 files differing; free 2806 MB; done 11:55:30 AM

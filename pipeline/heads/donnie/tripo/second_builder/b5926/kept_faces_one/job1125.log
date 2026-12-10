@@ -1,0 +1,12 @@
+start 11:49:35 AM free 2806 MB; drawer ss; tiers rough; page 3ee7ed37, 0 files differing; trials: f_face=src,config!src/world/lights.ts,config/look.json,src/faces/face.ts
+f_face: in the page as on the tip: src config; kept as mine: src/world/lights.ts config/look.json src/faces/face.ts; 146 files differing; of the kept: 0 11:49:36 AM
+f_face/cards.rough.ss exit 0 11:50:35 AM
+f_face rough: pagerows exit 0, lamp reader exit 0 11:50:45 AM
+f_face: put back; 0 files differing 11:50:45 AM
+trees: j2 0 main-tracked 0 files differing; free 2806 MB; done 11:50:45 AM
+start 11:52:35 AM free 2806 MB; drawer ss; tiers rough; page 3ee7ed37, 0 files differing; trials: f_live=src,config!src/world/lights.ts,config/look.json,src/faces/live.ts
+f_live: in the page as on the tip: src config; kept as mine: src/world/lights.ts config/look.json src/faces/live.ts; 146 files differing; of the kept: 0 11:52:36 AM
+f_live/cards.rough.ss exit 0 11:53:32 AM
+f_live rough: pagerows exit 0, lamp reader exit 0 11:53:41 AM
+f_live: put back; 0 files differing 11:53:41 AM
+trees: j2 0 main-tracked 0 files differing; free 2806 MB; done 11:53:41 AM
