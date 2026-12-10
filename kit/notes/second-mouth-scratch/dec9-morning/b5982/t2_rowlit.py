@@ -2,7 +2,9 @@
 """SCRATCH t2_rowlit.py <label=still.png>...: the page's own rule for "the row as lit" (tests/world.donnie.mouthpage.test.ts: px over Lum 100 with
 green over 0.7 of red, 4-joined, grown from the row's middle; a tenth of its columns at each end over the middle tenth), laid on stills I hold
 from the SEAT's eye (1600 x 900, 26.3 degrees, box 642,443,962,661). The page's own eye is the seat's turned 2.8 degrees, so these are not the
-page's px and no bar reads them. The seed here: the largest 4-joined piece of such px in the box (the page seeds at its middle tooth column).
+page's px and no bar reads them. The seed here: the 4-joined piece of such px that holds most px inside x 127 to 259, y 85 to 118 of the box, where the two
+files' stills differ (the page seeds at its middle tooth column). PUT RIGHT after the first run: the largest piece of the whole box was
+not the teeth (7,888 px, the same in both stills), so that print said nothing of the row.
 With two stills: which columns hold fewer px of the row in the second than in the first. Nothing is written."""
 import sys, numpy as np
 from PIL import Image
@@ -18,7 +20,7 @@ for kv in sys.argv[1:]:
             for da, db in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 u, v = a + da, b + db
                 if 0 <= u < ok.shape[0] and 0 <= v < ok.shape[1] and ok[u, v] and not lab_[u, v]: lab_[u, v] = n; st.append((u, v))
-        if c > best[0]: best = (c, n)
+    win = lab_[85:119, 127:260]; ids, cnt = np.unique(win[win > 0], return_counts=True); best = (0, int(ids[np.argmax(cnt)])); best = (int((lab_ == best[1]).sum()), best[1])
     row = lab_ == best[1]; cols = np.nonzero(row.any(axis=0))[0]; rf, rl = cols.min(), cols.max(); tall = row[:, rf:rl + 1].sum(axis=0); tk = max(1, round(len(tall) * 0.1)); ta = (len(tall) - tk) >> 1
     L, R, M = tall[:tk].mean(), tall[-tk:].mean(), tall[ta:ta + tk].mean()
     print('%s: the row as lit %d px on x %d to %d (%d columns), a tenth %d columns: left %.1f px, right %.1f px, middle %.1f px: %.3f and %.3f; end columns %d and %d px; mean Lum of the row %.1f' % (lab, best[0], rf, rl, len(tall), tk, L, R, M, L / M, R / M, tall[0], tall[-1], float((im @ W)[row].mean())))

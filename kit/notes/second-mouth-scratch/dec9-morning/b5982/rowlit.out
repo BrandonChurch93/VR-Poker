@@ -1,0 +1,5 @@
+base.film.laugh.seat26.3: the row as lit 2209 px on x 128 to 257 (130 columns), a tenth 13 columns: left 13.2 px, right 13.4 px, middle 20.5 px: 0.643 and 0.654; end columns 3 and 12 px; mean Lum of the row 175.1
+wt1.film.laugh.seat26.3: the row as lit 2191 px on x 129 to 257 (129 columns), a tenth 13 columns: left 14.0 px, right 12.8 px, middle 20.5 px: 0.684 and 0.624; end columns 12 and 10 px; mean Lum of the row 171.7
+px of the row in the first and not in the second: 18; in the second and not in the first: 0
+   the px gone, by tenth of the row from the picture's left: 4 0 0 0 0 0 1 1 4 8; x 128 to 257, y 91 to 108
+   by height in the row (top third, middle third, bottom third of the row's y 91 to 115): 13 4 1
