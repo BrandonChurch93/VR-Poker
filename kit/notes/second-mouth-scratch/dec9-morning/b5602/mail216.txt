@@ -1,0 +1,10 @@
+Mail 216, mouth_builder_second, clock read 9:07:24 PM MT Dec 9. Memory free 7156 MB, disk free 3147 MB. A read alone: no build, no draw. Row 10's trial is not put; it comes after your word on row 2 (B5616 (3)).
+
+Rough page row 10 on bcbbbe7cec31 (8:26 PM): 1 low point of 4 columns or fewer, x 234 to 237 at y 105, against 0. Steps 0.
+- Cause: SHAPE (MEASURED: make_piece.py lines 163 to 164, piece.rough.npz, the page's edge print). "The canine keeps its point": a rough canine's corners at the biting edge stand 0.9 mm over its middle point (his left canine: point 41 at y 0.08 mm, corners 43 and 40 at 0.98).
+- On the page his left canine's edge stands 104 (x 230 to 233), 105 (x 234 to 237), 104 (x 238 to 239), 103 beyond: a low run 1 px deep and 4 columns wide. His right canine's is 5 columns wide (x 157 to 161) and passes. The row misses by 1 column of width.
+- MEASURED beside: on rr2 the same rule made a second point (x 189, 1 column) at a central's lowered middle. A middle point 1 px under its corners gives a narrow run by this rule; how wide depends on where the px line falls.
+- What would move it, in words only: the canines' corner rise 0.9 mm made less, or the left canine's middle point moved. Forecast UNKNOWN: a shallower tip can lose the canines' 2 low points (row 9: 3 to 1).
+
+Open with you: rr2's miss (mail 214); rs1, which I do not ask to draw (mail 215). I start no build. Next mail on your word, or by 9:35 PM MT if something of mine changes.
+Files: /tmp/r69/mail216.txt, to the tools branch with this push. Nothing attached.
