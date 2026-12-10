@@ -1,0 +1,87 @@
+{
+ "says": "lip_profile.py run by hand on the standing film with the mixes file beside; B5557 (3), row 1, a read by files, no build",
+ "checkout": {
+  "commit": "18bc3ddd84a146349ea4f22cf9d9367ed5959662",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "command": "python3 -B lip_profile.py --head donnie-head.film.glb --json donnie-head.film.json --x 6,-6,15,-15 --mixes second_builder/row_upper_lip_height_mixes_the_peak_less_one_shape.json --report second_builder/row_upper_lip_height_the_peak_less_one_shape_film_standing.json",
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "mixes": {
+  "sha256": "5317fb9b733bf388214a468f65c574132edf0cd2085919a987704749464a2e37"
+ },
+ "report": {
+  "file": "second_builder/row_upper_lip_height_the_peak_less_one_shape_film_standing.json",
+  "sha256": "24cc6cc85b007b83599279c04416b773d41b200f8842452e8dc091423d9a604c"
+ },
+ "upperLipHeightOverRestByMixAndCut": {
+  "peak": {
+   "+6": 0.874,
+   "-6": 0.857,
+   "+15": 0.831,
+   "-15": 1.094
+  },
+  "peakLessJawOpen": {
+   "+6": 0.889,
+   "-6": 0.902,
+   "+15": 0.919,
+   "-15": 1.228
+  },
+  "peakLessSmile": {
+   "+6": 1.031,
+   "-6": 1.098,
+   "+15": 1.11,
+   "-15": 1.202
+  },
+  "peakLessLowerDown": {
+   "+6": 0.692,
+   "-6": 0.684,
+   "+15": 0.544,
+   "-15": 0.714
+  },
+  "peakLessUpperUp": {
+   "+6": 0.908,
+   "-6": 0.897,
+   "+15": 0.863,
+   "-15": 1.155
+  },
+  "peakLessSquint": {
+   "+6": 0.892,
+   "-6": 0.88,
+   "+15": 0.841,
+   "-15": 1.114
+  },
+  "peakLessBrows": {
+   "+6": 0.874,
+   "-6": 0.857,
+   "+15": 0.831,
+   "-15": 1.094
+  },
+  "jawOpen0.60Alone": {
+   "+6": 0.844,
+   "-6": 0.841,
+   "+15": 0.835,
+   "-15": 0.829
+  },
+  "upperUp0.25Alone": {
+   "+6": 1.0,
+   "-6": 1.013,
+   "+15": 0.983,
+   "-15": 1.001
+  },
+  "smile1.0Alone": {
+   "+6": 0.861,
+   "-6": 0.852,
+   "+15": 0.732,
+   "-15": 0.875
+  },
+  "lowerDown1.0Alone": {
+   "+6": 1.223,
+   "-6": 1.301,
+   "+15": 1.335,
+   "-15": 1.396
+  }
+ }
+}
