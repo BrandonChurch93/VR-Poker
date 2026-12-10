@@ -1,0 +1,18 @@
+STAND tick 662: the print's own outline where the paper stood, by its own turn: x 252.3 to 359.3, z 96.0 to 184.0; underside 9.0 mm over the felt; q (0.0000, 0.7071, 0.0000, 0.7071)
+STAND whiskey_bottle (whiskey_bottle) at (328.0, 199.0): outline 0.0 mm from the print's, from 0.0 to 280.0 mm over the felt
+STAND stack.Donnie.0 (stack) at (340.4, 9.4): outline 19.2 mm from the print's, from 0.0 to 6.0 mm over the felt
+STAND stack.Donnie.1 (stack) at (388.8, 72.9): outline 3.3 mm from the print's, from 0.0 to 6.0 mm over the felt
+STAND stack.Donnie.2 (stack) at (346.5, 10.0): outline 18.7 mm from the print's, from 6.0 to 12.0 mm over the felt
+STAND stack.Donnie.3 (stack) at (384.7, 66.0): outline 0.0 mm from the print's, from 6.0 to 12.0 mm over the felt
+STAND stack.Donnie.4 (stack) at (343.2, 4.8): outline 23.7 mm from the print's, from 12.0 to 18.0 mm over the felt
+STAND stack.Donnie.5 (stack) at (384.9, 72.9): outline 0.0 mm from the print's, from 12.0 to 18.0 mm over the felt
+STAND stack.Donnie.6 (stack) at (343.1, 7.2): outline 21.7 mm from the print's, from 18.0 to 24.0 mm over the felt
+STAND stack.Donnie.7 (stack) at (387.2, 69.2): outline 2.3 mm from the print's, from 18.0 to 24.0 mm over the felt
+STAND stack.Donnie.8 (stack) at (342.8, 6.1): outline 22.5 mm from the print's, from 24.0 to 30.0 mm over the felt
+STAND stack.Donnie.9 (stack) at (389.0, 69.3): outline 3.7 mm from the print's, from 24.0 to 30.0 mm over the felt
+STAND stack.Donnie.10 (stack) at (342.1, 8.9): outline 20.0 mm from the print's, from 30.0 to 36.0 mm over the felt
+STAND stack.Donnie.11 (stack) at (387.7, 72.1): outline 2.0 mm from the print's, from 30.0 to 36.0 mm over the felt
+STAND stack.Donnie.12 (stack) at (339.4, 3.5): outline 24.4 mm from the print's, from 36.0 to 42.0 mm over the felt
+STAND stack.Donnie.13 (stack) at (387.9, 72.2): outline 1.4 mm from the print's, from 36.0 to 42.0 mm over the felt
+STAND stack.Donnie.14 (stack) at (339.4, 7.2): outline 21.1 mm from the print's, from 42.0 to 48.0 mm over the felt
+STAND bought.1 (camera) at (210.0, 140.0): outline 0.0 mm from the print's, from 0.0 to 95.0 mm over the felt
