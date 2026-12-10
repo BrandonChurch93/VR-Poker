@@ -21,7 +21,7 @@ for side, cpt, dx0, dx1 in (('pictureRight', ns['b'], -6, 3), ('pictureLeft', ns
     tri, bw = ns['box_read'](x0, y0, x1, y1); hol = (tri >= 0) & (ns['PT'][np.maximum(tri, 0)].max(-1) == 5)
     Y, X = np.mgrid[y0:y1, x0:x1]; reach = np.hypot(X + .5 - c[0], Y + .5 - c[1]) <= 60; inb = (X >= bx[0]) & (X < bx[2]) & (Y >= bx[1]) & (Y < bx[3])
     b = LB[y0:y1, x0:x1]; t = LT[y0:y1, x0:x1]
-    wall = reach & hol & (b < 40); v = b[wall]; level = float(np.median(v)); margin = float(v.max() - v.min()); ceil = level + margin; over = wall & (t > ceil); n2 = int(over.sum()) fl = float(v.min())
+    wall = reach & hol & (b < 40); v = b[wall]; level = float(np.median(v)); margin = float(v.max() - v.min()); ceil = level + margin; over = wall & (t > ceil); n2 = int(over.sum()); fl = float(v.min())
     new = reach & ~inb & (t < fl) & (b >= fl); n1 = int(new.sum())
     print('%s: corner point px %.1f,%.1f; box x %d to %d, y %d to %d' % (side, c[0], c[1], bx[0], bx[2] - 1, bx[1], bx[3] - 1))
     print('   (i) px outside the box newly under the floor %.1f (the least Lum of this side's wall on the base's still): %d%s  %s' % (fl, n1, (' (' + '; '.join('%d,%d %.1f, base %.1f' % (x, y, t[y - y0, x - x0], b[y - y0, x - x0]) for y, x in zip(Y[new], X[new])) + ')') if n1 else '', 'GREEN' if n1 == 0 else 'RED'))

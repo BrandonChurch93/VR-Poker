@@ -1,5 +1,5 @@
 F9, a row of R9's kind for the FILM tier alone (B5853 (4)). Words and bars pushed before the read named at the foot.
-Written 6:35 AM MT, Dec 10, 2026, by the second mouth. No build and no draw follows from this file.
+Written Dec 10, 2026, by the second mouth; first pushed at f01b8cb0 (clock read 6:32:02 AM MT; that copy's line said 6:35 AM, a time not read from the clock, and its tool did not parse: one ';' missing; no read was made with it). This copy: clock read 6:32 AM MT. No build and no draw follows from this file.
 
 WHY A PLACE FOR IT. The film page's red rows on the base (1, 5, 7, 8, 9, 12, 13; log page_ps1.film.log) all stand in
 the peak frame and read his upper teeth; none reads the hold frame. The hold frame holds 2 film rows (no px under
