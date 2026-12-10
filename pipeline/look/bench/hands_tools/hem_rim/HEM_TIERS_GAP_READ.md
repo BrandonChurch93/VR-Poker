@@ -254,3 +254,70 @@ for the cuff is part of it; film: the cuff's own mesh, 3,932 corners).
   lip painted alike on both tiers will stand apart by 0.04 to 0.06 in the rim's number at this frame, whatever the
   lean; that is what the lean read found (0.012 to 0.057 at three frames).
 - I name no road by it and build nothing. A tracked hand: UNKNOWN.
+
+
+## Added 16:23 MT: the gap down three steps (the picture with no lamp; the lamps on the picture; the other answers)
+
+A read (B5780 (2)). No bar is called MET on it, no row is moved by it, nothing is built. Frame 833, right cuff, four
+lines, both pages; every run exit 0, tree 0 changed, as it stands against all put back 0 px; the material's state
+printed before and after each draw and held (ou_rough_first.log, ou_film.log, ov_rough.log, ov_film.log). Read by
+hem_bars_fit.py with the edge kept from each tier's frame as it stands (fit_tab2.py). Tools: parts8.mjs, hu1.sh,
+hu.sh, parts9.mjs, hv.sh, gap_steps.py; tables t_unlit_first.txt, t_unlit.txt, t_matte_rough.txt, t_matte.txt,
+t_gap_steps.txt.
+
+### Red first
+
+- The section above said the gap "is held by the colour picture as each page draws it". That was too strong. Read
+  at the standing level of luma, the picture drawn with no lamp holds about a fourth of the gap by the mean of the
+  four lines, the lamps on the picture about two fifths, and sheen, shine, bend and the shade picture together about
+  a third. No one part holds it. The lines stand far apart (one line of four reads the other way at one step), so
+  the thirds are means and not bars.
+- The "colour picture off" still of the section above stood at 191 to 197 of 255; the page's curve presses ratios
+  together there (below), which is why the other answers' third did not show in it. The caution written beside it
+  holds; the conclusion drawn from it does not.
+
+### The steps (MEASURED)
+
+"Unlit": the cuff's material made to give out its own colour picture and take no light (colour black, the colour
+picture laid as the emissive picture at strength 0.5, sheen 0, shine 0, bend 0, shade picture 0). "Matte": the colour
+picture under the lamps with sheen 0, shine 0, bend 0, shade picture 0. "Plain": one plain material (above).
+
+| step | rim over cuff, rough | rim over cuff, film | the gap by line | mean |
+|---|---|---|---|---|
+| as it stands | 1.215, 1.233, 1.224, 1.215 | 1.135, 1.177, 1.162, 1.152 | 0.080, 0.056, 0.062, 0.063 | 0.065 |
+| shine (specularIntensity) 0 on both | 1.219, 1.239, 1.225, 1.220 | 1.137, 1.177, 1.164, 1.148 | 0.082, 0.062, 0.061, 0.072 | 0.069 |
+| matte | 1.199, 1.227, 1.222, 1.210 | 1.149, 1.193, 1.189, 1.154 | 0.050, 0.034, 0.033, 0.056 | 0.043 |
+| unlit, strength 0.5 | 1.175, 1.151, 1.154, 1.159 | 1.125, 1.168, 1.142, 1.138 | 0.050, -0.017, 0.012, 0.021 | 0.017 |
+| plain | 0.972 on all four | 0.975, 0.973, 0.973, 0.974 | -0.003, -0.001, -0.001, -0.002 | -0.002 |
+
+What each step holds, as the fall of the gap from the step before (gap_steps.py):
+
+| | by line | mean |
+|---|---|---|
+| sheen, shine, bend and the shade picture together | 0.030, 0.022, 0.029, 0.007 | 0.022 |
+| the lamps on the colour picture | 0.000, 0.051, 0.021, 0.035 | 0.027 |
+| the colour picture as drawn with no lamp | 0.053, -0.016, 0.013, 0.023 | 0.018 |
+
+- Shine does not hold it on either page (the gap moves by -0.001 to +0.009 with it off). Of the other answers, sheen
+  off alone gave +0.006 to +0.028 on film (read before) and bend off alone widened the gap; so the third is mostly
+  the film's sheen: STATED from those single reads, not shown by a draw of its own on both pages together.
+- Metalness: with matte and metalness 0 the four lines read the same as matte on both pages.
+- Own luma, film over rough. Matte: the cuff 1.033, 1.025, 1.024, 1.042; the rim 0.990, 0.997, 0.995, 0.993.
+  Unlit: the cuff 1.031, 1.004, 1.019, 1.029; the rim 0.988, 1.019, 1.008, 1.012. Plain: 1.030 and 1.030 to 1.033.
+  So with no lamp at all the film page draws its picture's body 0.4 to 3.1 in 100 brighter than the rough page draws
+  its own; under the lamps the film's lip reads at or under the rough's while its body reads 2.4 to 4.2 over.
+- The steps are not sums that must close: unlit and plain are two reads, not one part taken from the other, and the
+  ratio moves with the level of luma. On the rough page the same unlit picture reads 1.134 to 1.158 at strength 1
+  (cuff 86.6 to 88.1), 1.151 to 1.175 at 0.5 (51.5 to 51.8), 1.171 to 1.193 at 0.25 (27.3 to 27.6) and 1.234 to
+  1.269 at 0.12 (11.8 to 11.9). The standing cuff reads 48.0 to 48.9, nearest the 0.5 still.
+- New, not a bar: with no lamp the last 3 px over the cuff read 0.865 to 0.913 on rough and 0.917 to 0.933 on film;
+  as it stands 0.753 to 0.790 and 0.767 to 0.781. So about a tenth of the cuff's luma at the edge is painted dark in
+  the picture itself and the rest of the dark comes with the lamps (read (b) parted that by parts).
+- NOT FOUND: why the lamps raise the painted lip over its cloth on the rough page (unlit 1.151 to 1.175, matte 1.199
+  to 1.227) and less on the film page (unlit 1.125 to 1.168, matte 1.149 to 1.193), when one plain material reads the
+  same on both. UNKNOWN: what a tracked hand does.
+
+### What it says for the hem trial (STATED by me; the lead rules)
+
+- No one switch on the film page closes the tiers' gap at this frame; the three parts are each near 0.02 in the
+  rim's number. I name no road and build nothing.

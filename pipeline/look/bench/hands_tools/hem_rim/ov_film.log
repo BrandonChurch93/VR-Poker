@@ -1,0 +1,23 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+   set {"left_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0.4399999976158142,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1},"right_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0.4399999976158142,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1}}
+drawn: as_it_stands 23:10:57
+   after the draw {"left_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0.4399999976158142,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1},"right_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0.4399999976158142,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1}}
+   set {"left_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1},"right_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1}}
+drawn: shine 23:13:53
+   after the draw {"left_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1},"right_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1}}
+   set {"left_denim_cuff":{"mat":"hand_denim","sheen":0,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0,"ao":0,"metal":0,"metalPic":true,"rough":1},"right_denim_cuff":{"mat":"hand_denim","sheen":0,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0,"ao":0,"metal":0,"metalPic":true,"rough":1}}
+drawn: matte 23:16:48
+   after the draw {"left_denim_cuff":{"mat":"hand_denim","sheen":0,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0,"ao":0,"metal":0,"metalPic":true,"rough":1},"right_denim_cuff":{"mat":"hand_denim","sheen":0,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0,"ao":0,"metal":0,"metalPic":true,"rough":1}}
+   set {"left_denim_cuff":{"mat":"hand_denim","sheen":0,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0,"ao":0,"metal":0,"metalPic":false,"rough":1},"right_denim_cuff":{"mat":"hand_denim","sheen":0,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0,"ao":0,"metal":0,"metalPic":false,"rough":1}}
+drawn: matte_m 23:19:43
+   after the draw {"left_denim_cuff":{"mat":"hand_denim","sheen":0,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0,"ao":0,"metal":0,"metalPic":false,"rough":1},"right_denim_cuff":{"mat":"hand_denim","sheen":0,"shine":0,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0,"ao":0,"metal":0,"metalPic":false,"rough":1}}
+   set {"left_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0.4399999976158142,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1},"right_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0.4399999976158142,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1}}
+drawn: after_all_back 23:22:37
+   after the draw {"left_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0.4399999976158142,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1},"right_denim_cuff":{"mat":"hand_denim","sheen":1,"shine":0.4399999976158142,"shinePic":false,"shineColourPic":false,"ior":1.350000023841858,"bend":0.949999988079071,"ao":1,"metal":0,"metalPic":true,"rough":1}}
+exit 0 changed 0
+after_all_back: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+shine: 2720x1530 px: differ at all 91713; by a step over 8 of 255: 0; their box: none; the greatest step 5
+matte: 2720x1530 px: differ at all 240161; by a step over 8 of 255: 79232; their box: x 826 to 1886, y 735 to 1529; t
+matte_m: 2720x1530 px: differ at all 240161; by a step over 8 of 255: 79232; their box: x 826 to 1886, y 735 to 1529; t

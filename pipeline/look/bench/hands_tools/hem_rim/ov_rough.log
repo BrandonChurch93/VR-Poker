@@ -1,0 +1,23 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+   set {"left_hand":{"mat":"hand_rough","sheen":0,"shine":1,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1},"right_hand":{"mat":"hand_rough","sheen":0,"shine":1,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1}}
+drawn: as_it_stands 23:06:37
+   after the draw {"left_hand":{"mat":"hand_rough","sheen":0,"shine":1,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1},"right_hand":{"mat":"hand_rough","sheen":0,"shine":1,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1}}
+   set {"left_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1},"right_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1}}
+drawn: shine 23:06:50
+   after the draw {"left_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1},"right_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1}}
+   set {"left_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":0,"ao":0,"metal":1,"metalPic":true,"rough":1},"right_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":0,"ao":0,"metal":1,"metalPic":true,"rough":1}}
+drawn: matte 23:07:01
+   after the draw {"left_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":0,"ao":0,"metal":1,"metalPic":true,"rough":1},"right_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":0,"ao":0,"metal":1,"metalPic":true,"rough":1}}
+   set {"left_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":0,"ao":0,"metal":0,"metalPic":false,"rough":1},"right_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":0,"ao":0,"metal":0,"metalPic":false,"rough":1}}
+drawn: matte_m 23:07:13
+   after the draw {"left_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":0,"ao":0,"metal":0,"metalPic":false,"rough":1},"right_hand":{"mat":"hand_rough","sheen":0,"shine":0,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":0,"ao":0,"metal":0,"metalPic":false,"rough":1}}
+   set {"left_hand":{"mat":"hand_rough","sheen":0,"shine":1,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1},"right_hand":{"mat":"hand_rough","sheen":0,"shine":1,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1}}
+drawn: after_all_back 23:07:25
+   after the draw {"left_hand":{"mat":"hand_rough","sheen":0,"shine":1,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1},"right_hand":{"mat":"hand_rough","sheen":0,"shine":1,"shinePic":true,"shineColourPic":true,"ior":1.5,"bend":1,"ao":1,"metal":1,"metalPic":true,"rough":1}}
+exit 0 changed 0
+after_all_back: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+shine: 2720x1530 px: differ at all 98388; by a step over 8 of 255: 91; their box: x 1249 to 1266, y 741 to 747; the g
+matte: 2720x1530 px: differ at all 240005; by a step over 8 of 255: 42186; their box: x 796 to 1899, y 714 to 1529; t
+matte_m: 2720x1530 px: differ at all 240028; by a step over 8 of 255: 42618; their box: x 796 to 1899, y 714 to 1529; t
