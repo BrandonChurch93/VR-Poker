@@ -77,7 +77,9 @@ interface Pass {
 /** The corner-to-corner bound the row above ("the 21 resting things cast by one shape") holds, in metres. */
 const SAME_CORNER = 1e-6;
 const CELL = 1e-3;
-const cellOf = (x: number, y: number, z: number): string => `${Math.floor(x / CELL)},${Math.floor(y / CELL)},${Math.floor(z / CELL)}`;
+/** The whole number of the cell a place stands in, along one axis. */
+const cellAt = (q: number): number => Math.floor(q / CELL);
+const cellOf = (x: number, y: number, z: number): string => `${cellAt(x)},${cellAt(y)},${cellAt(z)}`;
 const middleOf = (a: number[]): [number, number, number] => [(a[0] + a[3] + a[6]) / 3, (a[1] + a[4] + a[7]) / 3, (a[2] + a[5] + a[8]) / 3];
 const ORDERS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
 /** The same three corners, in any order (which way a triangle winds is not read). */
@@ -86,8 +88,13 @@ const sameTriangle = (a: number[], b: number[]): boolean =>
 /** How many times a pass draws this triangle: every draw of the same three corners, a two-sided draw counted twice. */
 const timesDrawn = (pass: Pass, at: number[]): number => {
   const [x, y, z] = middleOf(at);
+  const cx = cellAt(x);
+  const cy = cellAt(y);
+  const cz = cellAt(z);
   let n = 0;
-  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) for (const c of pass.cells.get(cellOf(x + i * CELL, y + j * CELL, z + k * CELL)) ?? []) if (sameTriangle(at, c.at)) n += c.sides;
+  // The 27 cells round the middle, each once, by whole numbers. Adding a cell's width to the place before rounding
+  // down lands on one cell twice where the middle stands on a cell's edge (y = 1.02 m: cells 1019, 1020, 1020).
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) for (const c of pass.cells.get(`${cx + i},${cy + j},${cz + k}`) ?? []) if (sameTriangle(at, c.at)) n += c.sides;
   return n;
 };
 /** A pass from its triangles: each laid in the cell its middle stands in. */
