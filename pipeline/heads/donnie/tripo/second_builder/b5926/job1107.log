@@ -1,0 +1,17 @@
+start 10:38:57 AM free 2812 MB; page 3ee7ed37, 0 files differing; trials: ll_two_scenes_core=src/world/lights.ts,config/look.json,src/scenes/donnie,src/scenes/men,src/core ll_all_scenes_core=src/world/lights.ts,config/look.json,src/scenes,src/core world_core_two_scenes=config/look.json,src/world,src/core,src/scenes/donnie,src/scenes/men
+ll_two_scenes_core: in the page as on the tip: src/world/lights.ts config/look.json src/scenes/donnie src/scenes/men src/core; 39 files differing 10:38:57 AM
+ll_two_scenes_core/cards.rough.gl exit 1 10:39:32 AM
+ll_two_scenes_core pagerows rough exit 1 10:39:37 AM
+ll_two_scenes_core lamp reader rough exit 1 10:39:38 AM
+ll_two_scenes_core: put back; 0 files differing 10:39:38 AM
+ll_all_scenes_core: in the page as on the tip: src/world/lights.ts config/look.json src/scenes src/core; 91 files differing 10:39:38 AM
+ll_all_scenes_core/cards.rough.gl exit 1 10:39:54 AM
+ll_all_scenes_core pagerows rough exit 1 10:40:00 AM
+ll_all_scenes_core lamp reader rough exit 1 10:40:00 AM
+ll_all_scenes_core: put back; 0 files differing 10:40:01 AM
+world_core_two_scenes: in the page as on the tip: config/look.json src/world src/core src/scenes/donnie src/scenes/men; 41 files differing 10:40:01 AM
+world_core_two_scenes/cards.rough.gl exit 1 10:40:34 AM
+world_core_two_scenes pagerows rough exit 1 10:40:40 AM
+world_core_two_scenes lamp reader rough exit 1 10:40:40 AM
+world_core_two_scenes: put back; 0 files differing 10:40:40 AM
+trees: j2 0 main-tracked 0 files differing; free 2812 MB; done 10:40:41 AM
