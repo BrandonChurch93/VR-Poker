@@ -86,7 +86,7 @@ r) N="$2"; busy
     echo "== the same two readers on the PLACED pair's held rough still ($H/vince_rough_seat_rest.png), for the row beside"
     py /tmp/vh/lipline/lips_line_rest.py $FS $H/vince_rough_seat_rest.png $LP/placed.lips_line_rest.$N.json "placed_$N" 0 | grep " rough "; py /tmp/vh/ulrow/upper_lip_red_row.py $FS $H/vince_rough_seat_rest.png $LP/placed.upper_lip_red_row.$N.json "placed_$N" 0 | grep " rough "
   fi
-  echo "== lp_px.py"; py /tmp/vh/linepaint/lp_px.py rough $A $H; echo "exit $?" ;;
+  echo "== lp_px.py (run from the clone, where lip_crest_lit.json lies)"; cd $CL; py /tmp/vh/linepaint/lp_px.py rough $A $H; echo "exit $?" ;;
 end) busy; rm -f $T/references/approved; rm -rf $AP
   echo "the export's presets.json blob $(git hash-object --no-filters $P), kept $(git hash-object --no-filters $L/presets.orig.json) | copies of approved pictures (and links to them) left outside the game's tree and the clone's own folder, under /tmp, /dev/shm and /home/user/workspace: $(count)"
   echo "    clone: HEAD $(git -C $CL rev-parse HEAD), status [$(git -C $CL status --short | tr '\n' ';')] | game tree: HEAD $(git -C /tmp/vh/game rev-parse HEAD), status [$(git -C /tmp/vh/game status --short | tr '\n' ';')]"
