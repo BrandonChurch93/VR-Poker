@@ -6254,3 +6254,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Running: `--project nights tests/faces. tests/hands. tests/join.` (9 files; 2,112 s on 3d532969, so to about 3:41 PM), then men (4 files), scene (9 files); then the placer alone three times (PR123).
 - Back reader (STATED, 3:06 PM): unit whole on 0743e0b4 running alone since 2:37:54 PM; red so far 9 files, 25 rows, all on the named list (tests/tools.media as not readable there); the table's two not among them; 0 time falls; none off the list; end near 4:11 PM.
 - Clock read: 3:20:16 PM.
+
+### 3:41 PM MT, Dec 10: the nights on 0743e0b4, faces + hands + join: 9 of 9 files, 16 of 16
+- PR122 step 3 (MEASURED): `npx vitest run --project nights tests/faces. tests/hands. tests/join.` (9 files) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, ended 3:40:50 PM: exit 0, 9 files passed, 16 rows, 16 passed, 0 failed, 0 skipped, 2,079.76 s (on 3d532969: 9 files, 16 of 16, 2,112.26 s). Free 1,233 MB after (1,218 MB during the run); status 0 lines.
+- Running: men (4 files), then scene (9 files), then the placer alone three times.
+- Third reader (STATED, 3:27 PM): in his first whole of the browser group on 0743e0b4, tests/engine.headset.test.ts ended 3:27:25 PM GREEN, 8 of 8, 393.6 s; row A passed 136.1 s (3:23:20 PM), row B passed 123.6 s (3:25:23 PM); it ran 12th, the place where it fell in the second whole of 3d532969. Files ended 12 of 83, rows 67, failed 9, the named nine; none off the list; no browser lost.
+- Back reader (STATED, 3:34 PM): unit whole on 0743e0b4 running; red unchanged: 9 files, 25 rows, all named; 0 time falls.
+- The session was taken up again at 3:31 PM after a break of the cell that waited (no work lost; the chain ran on, alive).
+- Clock reads: 3:31:42, 3:41:02 PM.
