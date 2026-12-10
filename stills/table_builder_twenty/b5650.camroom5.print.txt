@@ -1,0 +1,80 @@
+
+ RUN  v4.1.12 /home/user/wt2
+
+stdout | tests/zz_camroom5.test.ts > camroom5
+CAMROOM5 the half turn, least 2.0 mm: places with none but the named things against them 65: R + GL + H 22; R + GL + H + K 43
+  (200.0, 270.0) R + GL + H: palm +116.3 mm, fingertips +98.7 mm; glass 31 mm to (240.7, 358.9); hand's box z0 +19 mm or x0 +Infinity mm; card places as set
+  (200.0, 275.0) R + GL + H: palm +121.2 mm, fingertips +103.5 mm; glass 36 mm to (241.1, 363.9); hand's box z0 +24 mm or x0 +Infinity mm; card places as set
+  (175.0, 275.0) R + GL + H: palm +123.7 mm, fingertips +107.4 mm; glass 35 mm to (262.7, 352.7); hand's box z0 +24 mm or x0 +Infinity mm; card places as set
+  (200.0, 280.0) R + GL + H: palm +126.1 mm, fingertips +108.3 mm; glass 41 mm to (241.6, 368.8); hand's box z0 +29 mm or x0 +Infinity mm; card places as set
+  (175.0, 280.0) R + GL + H: palm +128.6 mm, fingertips +112.2 mm; glass 38 mm to (275.4, 334.6); hand's box z0 +29 mm or x0 +Infinity mm; card places as set
+  (200.0, 285.0) R + GL + H: palm +131.1 mm, fingertips +113.2 mm; glass 46 mm to (242.0, 373.8); hand's box z0 +34 mm or x0 +Infinity mm; card places as set
+  (175.0, 285.0) R + GL + H: palm +133.5 mm, fingertips +117.0 mm; glass 39 mm to (277.0, 328.0); hand's box z0 +34 mm or x0 +Infinity mm; card places as set
+  (200.0, 290.0) R + GL + H: palm +136.0 mm, fingertips +118.0 mm; glass 51 mm to (242.4, 378.8); hand's box z0 +39 mm or x0 +Infinity mm; card places as set
+  (175.0, 290.0) R + GL + H: palm +138.4 mm, fingertips +121.9 mm; glass 39 mm to (277.0, 328.0); hand's box z0 +39 mm or x0 +Infinity mm; card places as set
+  (200.0, 295.0) R + GL + H: palm +140.9 mm, fingertips +122.9 mm; glass 56 mm to (242.9, 383.8); hand's box z0 +44 mm or x0 +Infinity mm; card places as set
+  (175.0, 295.0) R + GL + H: palm +143.3 mm, fingertips +126.7 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +44 mm or x0 +Infinity mm; card places as set
+  (200.0, 300.0) R + GL + H: palm +145.8 mm, fingertips +127.7 mm; glass 61 mm to (243.3, 388.8); hand's box z0 +49 mm or x0 +Infinity mm; card places as set
+  (175.0, 300.0) R + GL + H: palm +148.2 mm, fingertips +131.5 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +49 mm or x0 +Infinity mm; card places as set
+  (200.0, 305.0) R + GL + H: palm +150.8 mm, fingertips +132.6 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +54 mm or x0 +Infinity mm; card places as set
+  (175.0, 305.0) R + GL + H: palm +153.1 mm, fingertips +136.4 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +54 mm or x0 +Infinity mm; card places as set
+  (200.0, 310.0) R + GL + H: palm +155.7 mm, fingertips +137.4 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +59 mm or x0 +Infinity mm; card places as set
+  (175.0, 310.0) R + GL + H: palm +158.1 mm, fingertips +141.2 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +59 mm or x0 +Infinity mm; card places as set
+  (200.0, 315.0) R + GL + H: palm +160.6 mm, fingertips +142.3 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +64 mm or x0 +Infinity mm; card places as set
+  (175.0, 315.0) R + GL + H: palm +163.0 mm, fingertips +146.0 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +64 mm or x0 +Infinity mm; card places as set
+  (200.0, 320.0) R + GL + H: palm +165.6 mm, fingertips +147.2 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +69 mm or x0 +Infinity mm; card places as set
+  (175.0, 320.0) R + GL + H: palm +167.9 mm, fingertips +150.9 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +69 mm or x0 +Infinity mm; card places as set
+  (200.0, 325.0) R + GL + H + K: palm +170.5 mm, fingertips +152.0 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +74 mm or x0 +Infinity mm; card places +1 mm toward the player
+  (175.0, 325.0) R + GL + H + K: palm +172.8 mm, fingertips +155.7 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +74 mm or x0 +Infinity mm; card places +1 mm toward the player
+  (200.0, 330.0) R + GL + H + K: palm +175.4 mm, fingertips +156.9 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +79 mm or x0 +Infinity mm; card places +6 mm toward the player
+  (175.0, 330.0) R + GL + H + K: palm +177.7 mm, fingertips +160.6 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +79 mm or x0 +Infinity mm; card places +6 mm toward the player
+  (225.0, 335.0) R + GL + H + K: palm +178.8 mm, fingertips +158.7 mm; glass 89 mm to (327.0, 328.0); hand's box z0 +84 mm or x0 +Infinity mm; card places +11 mm toward the player
+  (200.0, 335.0) R + GL + H + K: palm +180.4 mm, fingertips +161.7 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +84 mm or x0 +Infinity mm; card places +11 mm toward the player
+  (175.0, 335.0) R + GL + H + K: palm +182.7 mm, fingertips +165.4 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +84 mm or x0 +Infinity mm; card places +11 mm toward the player
+  (225.0, 340.0) R + GL + H + K: palm +183.7 mm, fingertips +163.6 mm; glass 89 mm to (327.0, 328.0); hand's box z0 +89 mm or x0 +Infinity mm; card places +16 mm toward the player
+  (200.0, 340.0) R + GL + H + K: palm +185.3 mm, fingertips +166.6 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +89 mm or x0 +Infinity mm; card places +16 mm toward the player
+  (175.0, 340.0) R + GL + H + K: palm +187.6 mm, fingertips +170.3 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +89 mm or x0 +Infinity mm; card places +16 mm toward the player
+  (225.0, 345.0) R + GL + H + K: palm +188.6 mm, fingertips +168.5 mm; glass 89 mm to (327.0, 328.0); hand's box z0 +94 mm or x0 +Infinity mm; card places +21 mm toward the player
+  (200.0, 345.0) R + GL + H + K: palm +190.2 mm, fingertips +171.5 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +94 mm or x0 +Infinity mm; card places +21 mm toward the player
+  (175.0, 345.0) R + GL + H + K: palm +192.5 mm, fingertips +175.1 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +94 mm or x0 +Infinity mm; card places +21 mm toward the player
+  (225.0, 350.0) R + GL + H + K: palm +193.6 mm, fingertips +173.3 mm; glass 89 mm to (327.0, 328.0); hand's box z0 +99 mm or x0 +Infinity mm; card places +26 mm toward the player
+  (200.0, 350.0) R + GL + H + K: palm +195.2 mm, fingertips +176.3 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +99 mm or x0 +Infinity mm; card places +26 mm toward the player
+  (175.0, 350.0) R + GL + H + K: palm +197.4 mm, fingertips +180.0 mm; glass 41 mm to (279.0, 328.0); hand's box z0 +99 mm or x0 +Infinity mm; card places +26 mm toward the player
+  (225.0, 355.0) R + GL + H + K: palm +198.5 mm, fingertips +178.2 mm; glass 89 mm to (327.0, 328.0); hand's box z0 +104 mm or x0 +Infinity mm; card places +31 mm toward the player
+  (200.0, 355.0) R + GL + H + K: palm +200.1 mm, fingertips +181.2 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +104 mm or x0 +Infinity mm; card places +31 mm toward the player
+  (175.0, 355.0) R + GL + H + K: palm +202.4 mm, fingertips +184.8 mm; glass 41 mm to (279.0, 328.0); hand's box z0 +104 mm or x0 +Infinity mm; card places +31 mm toward the player
+  (250.0, 360.0) R + GL + H: palm +202.6 mm, fingertips +180.8 mm; glass 95 mm to (143.0, 328.0); hand's box z0 +109 mm or x0 +Infinity mm; card places as set
+  (225.0, 360.0) R + GL + H + K: palm +203.5 mm, fingertips +183.1 mm; glass 89 mm to (327.0, 328.0); hand's box z0 +109 mm or x0 +Infinity mm; card places +36 mm toward the player
+  (200.0, 360.0) R + GL + H + K: palm +205.1 mm, fingertips +186.1 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +109 mm or x0 +Infinity mm; card places +36 mm toward the player
+  (175.0, 360.0) R + GL + H + K: palm +207.3 mm, fingertips +189.7 mm; glass 41 mm to (279.0, 328.0); hand's box z0 +109 mm or x0 +Infinity mm; card places +36 mm toward the player
+  (225.0, 365.0) R + GL + H + K: palm +208.4 mm, fingertips +188.0 mm; glass 89 mm to (327.0, 328.0); hand's box z0 +114 mm or x0 +Infinity mm; card places +41 mm toward the player
+  (200.0, 365.0) R + GL + H + K: palm +210.0 mm, fingertips +190.9 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +114 mm or x0 +Infinity mm; card places +41 mm toward the player
+  (175.0, 365.0) R + GL + H + K: palm +212.2 mm, fingertips +194.5 mm; glass 41 mm to (279.0, 328.0); hand's box z0 +114 mm or x0 +Infinity mm; card places +41 mm toward the player
+  (225.0, 370.0) R + GL + H + K: palm +213.4 mm, fingertips +192.9 mm; glass 89 mm to (327.0, 328.0); hand's box z0 +119 mm or x0 +Infinity mm; card places +46 mm toward the player
+  (200.0, 370.0) R + GL + H + K: palm +214.9 mm, fingertips +195.8 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +119 mm or x0 +Infinity mm; card places +46 mm toward the player
+  (175.0, 370.0) R + GL + H + K: palm +217.1 mm, fingertips +199.4 mm; glass 41 mm to (279.0, 328.0); hand's box z0 +119 mm or x0 +Infinity mm; card places +46 mm toward the player
+  (225.0, 375.0) R + GL + H + K: palm +218.3 mm, fingertips +197.8 mm; glass 89 mm to (327.0, 328.0); hand's box z0 +124 mm or x0 +Infinity mm; card places +51 mm toward the player
+  (200.0, 375.0) R + GL + H + K: palm +219.9 mm, fingertips +200.7 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +124 mm or x0 +Infinity mm; card places +51 mm toward the player
+  (175.0, 375.0) R + GL + H + K: palm +222.1 mm, fingertips +204.2 mm; glass 41 mm to (279.0, 328.0); hand's box z0 +124 mm or x0 +Infinity mm; card places +51 mm toward the player
+  (225.0, 380.0) R + GL + H + K: palm +223.3 mm, fingertips +202.7 mm; glass 89 mm to (327.0, 328.0); hand's box z0 +129 mm or x0 +Infinity mm; card places +56 mm toward the player
+  (200.0, 380.0) R + GL + H + K: palm +224.8 mm, fingertips +205.6 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +129 mm or x0 +Infinity mm; card places +56 mm toward the player
+  (175.0, 380.0) R + GL + H + K: palm +227.0 mm, fingertips +209.1 mm; glass 41 mm to (279.0, 328.0); hand's box z0 +129 mm or x0 +Infinity mm; card places +56 mm toward the player
+  (200.0, 385.0) R + GL + H + K: palm +229.8 mm, fingertips +210.4 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +134 mm or x0 +Infinity mm; card places +61 mm toward the player
+  (175.0, 385.0) R + GL + H + K: palm +231.9 mm, fingertips +213.9 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +134 mm or x0 +Infinity mm; card places +61 mm toward the player
+  (200.0, 390.0) R + GL + H + K: palm +234.7 mm, fingertips +215.3 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +139 mm or x0 +Infinity mm; card places +66 mm toward the player
+  (175.0, 390.0) R + GL + H + K: palm +236.9 mm, fingertips +218.8 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +139 mm or x0 +Infinity mm; card places +66 mm toward the player
+  (200.0, 395.0) R + GL + H + K: palm +239.6 mm, fingertips +220.2 mm; glass 64 mm to (302.0, 328.0); hand's box z0 +144 mm or x0 +Infinity mm; card places +71 mm toward the player
+  (175.0, 395.0) R + GL + H + K: palm +241.8 mm, fingertips +223.7 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +144 mm or x0 +Infinity mm; card places +71 mm toward the player
+  (175.0, 400.0) R + GL + H + K: palm +246.7 mm, fingertips +228.5 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +149 mm or x0 +Infinity mm; card places +76 mm toward the player
+  (175.0, 405.0) R + GL + H + K: palm +251.7 mm, fingertips +233.4 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +154 mm or x0 +Infinity mm; card places +81 mm toward the player
+  (175.0, 410.0) R + GL + H + K: palm +256.6 mm, fingertips +238.3 mm; glass 40 mm to (278.0, 328.0); hand's box z0 +159 mm or x0 +Infinity mm; card places +86 mm toward the player
+CAMROOM5 the glass as set is itself clear by the rule used for its moved places
+
+ ✓ |unit| tests/zz_camroom5.test.ts (1 test) 392ms
+   ✓ camroom5  390ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  05:00:49
+   Duration  1.21s (transform 549ms, setup 0ms, import 666ms, tests 392ms, environment 0ms)
+

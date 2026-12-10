@@ -1,0 +1,85 @@
+== ZZ_PALM=0.7741 ZZ_TIPS=0.8357 ZZ_GLASS=240.7,358.9 ZZ_HANDZ0=319
+CAMROOM5 the glass to the right hand's box: as set 0.0 mm, as moved 0.0 mm; the glass's middle from its set place 31.0 mm
+CAMROOM5 with palm 0.7741 m, fingertips 0.8357 m, glass at (240.7, 358.9), hand's box z0 319.0 x0 70.0, card places +0.0 mm, least 2.0 mm, turn 180: his places the camera then has 1 of 1222: (200.0, 270.0)
+      Tests  1 passed (1)
+   Start at  05:00:29
+   Duration  864ms (transform 511ms, setup 0ms, import 652ms, tests 54ms, environment 0ms)
+== ZZ_PALM=0.7741 ZZ_TIPS=0.8357 ZZ_GLASS=240.7,358.9
+CAMROOM5 the glass to the right hand's box: as set 0.0 mm, as moved 0.0 mm; the glass's middle from its set place 31.0 mm
+CAMROOM5 with palm 0.7741 m, fingertips 0.8357 m, glass at (240.7, 358.9), hand's box z0 300.0 x0 70.0, card places +0.0 mm, least 2.0 mm, turn 180: his places the camera then has 0 of 1222: 
+      Tests  1 passed (1)
+   Start at  05:00:31
+   Duration  888ms (transform 524ms, setup 0ms, import 637ms, tests 57ms, environment 0ms)
+== ZZ_PALM=0.7741 ZZ_TIPS=0.8357 ZZ_HANDZ0=319
+CAMROOM5 the glass to the right hand's box: as set 0.0 mm, as moved 0.0 mm; the glass's middle from its set place 0.0 mm
+CAMROOM5 with palm 0.7741 m, fingertips 0.8357 m, glass at (238.0, 328.0), hand's box z0 319.0 x0 70.0, card places +0.0 mm, least 2.0 mm, turn 180: his places the camera then has 0 of 1222: 
+      Tests  1 passed (1)
+   Start at  05:00:33
+   Duration  867ms (transform 538ms, setup 0ms, import 657ms, tests 54ms, environment 0ms)
+== ZZ_PALM=0.6577 ZZ_TIPS=0.7369 ZZ_GLASS=240.7,358.9 ZZ_HANDZ0=319
+CAMROOM5 the glass to the right hand's box: as set 0.0 mm, as moved 0.0 mm; the glass's middle from its set place 31.0 mm
+CAMROOM5 with palm 0.6577 m, fingertips 0.7369 m, glass at (240.7, 358.9), hand's box z0 319.0 x0 70.0, card places +0.0 mm, least 2.0 mm, turn 180: his places the camera then has 0 of 1222: 
+      Tests  1 passed (1)
+   Start at  05:00:34
+   Duration  847ms (transform 504ms, setup 0ms, import 613ms, tests 79ms, environment 0ms)
+== ZZ_PALM=9 ZZ_TIPS=9
+CAMROOM5 the glass to the right hand's box: as set 0.0 mm, as moved 0.0 mm; the glass's middle from its set place 0.0 mm
+CAMROOM5 with palm 9 m, fingertips 9 m, glass at (238.0, 328.0), hand's box z0 300.0 x0 70.0, card places +0.0 mm, least 2.0 mm, turn 180: his places the camera then has 0 of 1222: 
+      Tests  1 passed (1)
+   Start at  05:00:36
+   Duration  882ms (transform 522ms, setup 0ms, import 636ms, tests 68ms, environment 0ms)
+== ZZ_PALM=9 ZZ_TIPS=9 ZZ_GLASS=900,900
+CAMROOM5 the glass to the right hand's box: as set 0.0 mm, as moved 704.9 mm; the glass's middle from its set place 874.9 mm
+CAMROOM5 with palm 9 m, fingertips 9 m, glass at (900.0, 900.0) (NOT clear there), hand's box z0 300.0 x0 70.0, card places +0.0 mm, least 2.0 mm, turn 180: his places the camera then has 0 of 1222: 
+      Tests  1 passed (1)
+   Start at  05:00:38
+   Duration  932ms (transform 558ms, setup 0ms, import 683ms, tests 72ms, environment 0ms)
+== ZZ_PALM=9 ZZ_TIPS=9 ZZ_HANDZ0=620
+CAMROOM5 the glass to the right hand's box: as set 0.0 mm, as moved 253.8 mm; the glass's middle from its set place 0.0 mm
+CAMROOM5 with palm 9 m, fingertips 9 m, glass at (238.0, 328.0), hand's box z0 620.0 x0 70.0, card places +0.0 mm, least 2.0 mm, turn 180: his places the camera then has 0 of 1222: 
+      Tests  1 passed (1)
+   Start at  05:00:39
+   Duration  899ms (transform 515ms, setup 0ms, import 630ms, tests 107ms, environment 0ms)
+== ZZ_PALM=9 ZZ_TIPS=9 ZZ_CARDSDZ=300
+CAMROOM5 the glass to the right hand's box: as set 0.0 mm, as moved 0.0 mm; the glass's middle from its set place 0.0 mm
+CAMROOM5 with palm 9 m, fingertips 9 m, glass at (238.0, 328.0), hand's box z0 300.0 x0 70.0, card places +300.0 mm, least 2.0 mm, turn 180: his places the camera then has 0 of 1222: 
+      Tests  1 passed (1)
+   Start at  05:00:41
+   Duration  906ms (transform 555ms, setup 0ms, import 674ms, tests 76ms, environment 0ms)
+== ZZ_PALM=9 ZZ_TIPS=9 ZZ_LEAST=0.001
+CAMROOM5 the glass to the right hand's box: as set 0.0 mm, as moved 0.0 mm; the glass's middle from its set place 0.0 mm
+CAMROOM5 with palm 9 m, fingertips 9 m, glass at (238.0, 328.0), hand's box z0 300.0 x0 70.0, card places +0.0 mm, least 0.0 mm, turn 180: his places the camera then has 0 of 1222: 
+      Tests  1 passed (1)
+   Start at  05:00:43
+   Duration  903ms (transform 534ms, setup 0ms, import 649ms, tests 91ms, environment 0ms)
+== ZZ_PALM=0.8000 ZZ_TIPS=0.8600 ZZ_GLASS=278,328 ZZ_HANDZ0=345
+CAMROOM5 the glass to the right hand's box: as set 0.0 mm, as moved 31.0 mm; the glass's middle from its set place 40.0 mm
+CAMROOM5 with palm 0.8 m, fingertips 0.86 m, glass at (278.0, 328.0), hand's box z0 345.0 x0 70.0, card places +0.0 mm, least 2.0 mm, turn 180: his places the camera then has 4 of 1222: (175.0, 275.0) (175.0, 280.0) (175.0, 285.0) (175.0, 290.0)
+      Tests  1 passed (1)
+   Start at  05:00:44
+   Duration  899ms (transform 559ms, setup 0ms, import 682ms, tests 56ms, environment 0ms)
+== ZZ_PALM=0.7741 ZZ_TIPS=0.8357 ZZ_GLASS=240.7,358.9 ZZ_HANDX0=209
+CAMROOM5 the glass to the right hand's box: as set 0.0 mm, as moved 0.0 mm; the glass's middle from its set place 31.0 mm
+CAMROOM5 with palm 0.7741 m, fingertips 0.8357 m, glass at (240.7, 358.9), hand's box z0 300.0 x0 209.0, card places +0.0 mm, least 2.0 mm, turn 180: his places the camera then has 0 of 1222: 
+      Tests  1 passed (1)
+   Start at  05:00:46
+   Duration  843ms (transform 506ms, setup 0ms, import 617ms, tests 58ms, environment 0ms)
+== ZZ_SHORT=1
+CAMROOM5 the last stretch made longer, Sal's bars as they are, turn 180: the sets of things then against a place, fewest first (32 sets):
+  GL + H + O:dice.1: 13 places; the least length 179 mm at (200.0, 260.0)
+  GL + H + O:whiskey_bottle: 31 places; the least length 182 mm at (225.0, 265.0)
+  GL + O:stack.Donnie.0 + O:whiskey_bottle: 23 places; the least length 191 mm at (275.0, 275.0)
+  F + GL + O:whiskey_bottle: 20 places; the least length 422 mm at (275.0, 505.0)
+  GL + H + O:dice.1 + O:the pot's disc: 13 places; the least length 182 mm at (175.0, 260.0)
+  GL + H + K + O:whiskey_bottle: 12 places; the least length 242 mm at (225.0, 325.0)
+  F + GL + O:stack.Donnie.0 + O:whiskey_bottle: 131 places; the least length 242 mm at (300.0, 325.0)
+  HC + O:dice.0 + O:the pot's disc + RC: 8 places; the least length 243 mm at (0.0, 285.0)
+  GL + H + K + O:dice.1: 15 places; the least length 244 mm at (200.0, 325.0)
+  F + GL + H + O:whiskey_bottle: 20 places; the least length 282 mm at (250.0, 365.0)
+  F + GL + H + K: 39 places; the least length 328 mm at (225.0, 410.0)
+  GL + O:lighter + O:stack.Donnie.0 + O:stack.Donnie.1 + O:whiskey_bottle: 3 places; the least length 203 mm at (325.0, 285.0)
+  F + O:lighter + O:stack.Donnie.0 + O:stack.Donnie.1 + O:whiskey_bottle: 208 places; the least length 214 mm at (350.0, 295.0)
+  GL + H + K + O:dice.1 + O:the pot's disc: 18 places; the least length 246 mm at (175.0, 325.0)
+      Tests  1 passed (1)
+   Start at  05:00:48
+   Duration  1.08s (transform 530ms, setup 0ms, import 646ms, tests 271ms, environment 0ms)

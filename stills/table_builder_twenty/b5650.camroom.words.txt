@@ -1,0 +1,93 @@
+THE BOUGHT CAMERA BACK TO THE PLAYER: WHAT COULD MOVE (the lead's B5650, Dec 9, 2026). Words and sums; no build.
+table_builder_twenty. Sums on scratch 00d65c8a (the camera's box 120.0 by 95.0 by 94.0 mm), the table AS SET
+(setTable, no night played), the tools zz_camroom4 and zz_camroom5 beside this file, each run alone, under
+2.3 s a run (Headset: UNKNOWN). Prints: b5650.camroom4.print.txt, b5650.camroom4.turns.print.txt,
+b5650.camroom5.print.txt, b5650.camroom5.moves.print.txt.
+
+WHAT IS COUNTED
+  The places: the hands' builder's third-ranked hold, where that hold's reach is 0.56 m or less (STATED by him,
+  his mail of 9:27 PM): 1,222 places on his 19 columns (x every 25 mm, z every 5 mm). His 5,887 places on the
+  whole 5 mm grid are NOT read here: the columns between are UNKNOWN to me.
+  A place is the camera's by the list's own rules (tests/table.serve.places): Sal's palm reaches the box at its
+  come-down (0.6577 m from his shoulder) and his fingertips its middle (0.7369 m); the box at rest and what it
+  sweeps on its last 70 mm are 2.0 mm (LANDING.clearLeastM) or more from every thing and fixed place and from
+  the felt's edge; the box at rest and at its come-down are not under a resting hand. This is roomAt's own sum,
+  taken apart thing by thing.
+
+WHAT STANDS AGAINST THE 1,222, MEASURED (the half turn; counted at every place a thing stands against)
+  Sal's reach 1,222; the felt's edge 844; the resting hands' boxes 789; the player's card places 520; the
+  player's glass 372; the house card where it lies 278; the whiskey bottle 125; the lighter 105; the ranking
+  card 74; dice.0 24; dice.1 13. Beside the list's rules: the shop's card open on the felt 86.
+  Places with ONE thing alone against them: 0. Places with two: 242, and the two are Sal's reach and the felt's
+  edge. The fewest without the felt's edge is three: reach + glass + hands 22 places; reach + glass + bottle 19.
+  At ten turns (180, 0, 90, 270, 135, 225, 150, 210, 165, 195 degrees) Sal's reach stands against all 1,222.
+
+EACH OF THE FIVE ALONE, MEASURED: NONE OPENS A PLACE, HOWEVER FAR IT MOVES
+  1. The serve's reach bar alone: with both bars lifted out of the sum (9 m) the camera has 0 of 1,222.
+  2. The player's glass alone: 0 (reach stands against every place). With reach lifted out AND the glass off
+     the table: 0.
+  3. The player's card places alone: 0. With reach lifted out AND the places 300 mm nearer the player: 0.
+  4. The resting hands' boxes alone: 0. With reach lifted out AND the boxes gone: 0.
+  5. The camera's own standing rule alone (its turn; its 2.0 mm of room): 0 at each of the ten turns; with
+     reach lifted out AND the room asked 0.0 mm: 0.
+
+THE LEAST MOVE THAT OPENS ONE PLACE: THREE OF THE FIVE TOGETHER, MEASURED
+  The place (200, 270) mm, the camera at the half turn. All three, and no one or two of them:
+    the reach bar: palm 0.6577 to 0.7740 m (+116.3 mm); fingertips 0.7369 to 0.8356 m (+98.7 mm);
+    the glass: 31.0 mm, from (238.0, 328.0) to (240.7, 358.9) mm, toward the player;
+    the right hand's box: its far end from z 300 to z 319 mm (+19 mm toward the player). Moving its inner
+    side outward opens nothing at this place.
+  With these three the camera has 1 of 1,222: (200, 270). Checked by taking each one back: without the hand's
+  move 0; without the glass's move 0; without the reach's move 0.
+  A little further: palm 0.80 m (+142.3 mm), fingertips 0.86 m, the glass 40.0 mm to (278, 328), the hand's box
+  to z 345 (+45 mm): 4 places, (175, 275) to (175, 290).
+  The card places are needed only from z 325 on, where the reach needed is +170.5 mm or more: +1 mm at
+  (200, 325). They are not part of the least move.
+  The camera's turn: at 225 degrees two places, at 210 degrees one, have reach + hands + the house card against
+  them and no glass; the house card is not one of the five. Not part of the least move at the half turn.
+
+WHAT EACH MOVE WOULD TOUCH, BY NAME (STATED from the files' own words and names; none of it run moved)
+  The reach bar (src/scenes/table/bought.ts, SAL_REACH): it is not a bar of choice but a measure, "MEASURED by
+    Sal's scene on his seated film skeleton" (src/scenes/sal/built/places.json, places.tool.ts, serve.ts). A
+    larger number says his palm is on a thing 116.3 mm beyond where his palm is. Rows: tests/table.serve.places,
+    tests/scene.sal.places, tests/table.serve.promises, tests/table.takeoff; the list serve-places.json is made
+    anew; the serve's films of Sal's arm.
+  The glass (src/scenes/table/layout.ts, PLACES glass.You, read from the approved picture T, key 2): 31.0 mm is
+    inside config's layoutToleranceM (0.05 m, config/showcase.json) that tests/table.layout holds the places to.
+    MEASURED: the glass as set stands 0.0 mm from the right hand's box, and at its moved place still 0.0 mm (it
+    stands in the box either way). 31 test files name glass.You; the hands' glass holds and the men's reads of
+    the player's glass start from its place; serve-places.json is made anew.
+  The resting hands' boxes (src/scenes/table/landing.ts, LANDING.handBox): read from the hands' rest pose
+    (src/hands/poses.ts, restPose) and "a test holds the two together". Moving the far end 19 mm says the
+    resting hand ends 19 mm nearer the player than the pose draws it, or the pose itself moves, which is the
+    hands' builder's. Files that name it: src/hands/draw.ts, tests/hands.clearance-and-parity, hands.draw,
+    hands.fuzz, hands.twohand, tests/table.landing, table.serve.places, table.serve.promises, ui.view-edges.
+  The card places (PLACES cards.You, read from T, key 1): tests/table.layout, table.cards, table.fanrow,
+    hands.gather, room.views, scene.sal.handsteps; every deal's ways end there.
+  The camera's standing rule (LANDING.clearLeastM, the half turn): the 2.0 mm is the lead's B357; the half
+    turn is the camera's back to the player.
+
+MY ORDER, CHEAPEST FIRST, BY WHAT EACH TOUCHES
+  1. the hands' box, +19 mm: one number, the hands' to agree; opens nothing alone.
+  2. the glass, 31.0 mm: inside the 50 mm the layout row allows; it is a place read from T; opens nothing alone.
+  3. the camera's turn: opens nothing; saves the glass's move only where the house card moves instead.
+  4. the card places: not needed for the least place.
+  5. the reach bar, +116.3 mm and +98.7 mm: the dearest, and every way needs it. It is Sal's arm as measured.
+
+MY DEFAULT
+  Move none of the five. The two reaches do not meet on the felt: Sal's palm ends 116.3 mm short of the nearest
+  of the hand's places, and the hand's reach ends 106 mm short of the nearest of Sal's 61 ((205, 150): 0.666 m
+  against 0.56 m, STATED by the hands' builder). No move of the glass, the cards, the hands' boxes or the
+  camera's turn closes that; only a longer reach does, Sal's or the hand's, and Sal's is a measure.
+  One more way read, NOT one of the five, MEASURED: the last stretch made longer with Sal's bars as they are
+  (config.table.serve.comeDownShortM, 70 mm today). The least length is 179 mm at (200, 260), and there the
+  glass, the hands' box and dice.1 stand against it; no place has fewer than three things against it. It opens
+  nothing.
+  So the default leaves "no place for the bought camera back to the player" NOT MET by name, and the number
+  that would close it with nothing on the table moved is the hand's reach, +106 mm at (205, 150), which is the
+  hands' builder's to answer for and the lead's to rule.
+
+NOT READ HERE, BY NAME
+  his 4,665 places between the columns; a night played (pots, dealt cards, a served thing already on the
+  felt); the shop's open card as a rule; a move of the bottle, the lighter, the dice or the house card; a
+  second hold of the hands'.
