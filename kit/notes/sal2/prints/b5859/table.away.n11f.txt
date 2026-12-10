@@ -1,0 +1,6 @@
+== film night 11: as it stands (97, 7676) guards {'miss': '0.3', 'ride': '0.0', 'hstep': '56.5', 'wr': '0', 'estep': '458.9@12', 'eund': '7', 'fore': '3'}
+  at  -60: 160:0/17 180:0/0 200:0/0  | first 0/0 at 180 mm; guards {'miss': '0.3', 'ride': '0.0', 'hstep': '56.5', 'wr': '0', 'estep': '458.9@12', 'eund': '0', 'fore': '0'}
+  at  -90: 160:0/19 180:0/0 200:0/0  | first 0/0 at 180 mm; guards {'miss': '0.3', 'ride': '0.0', 'hstep': '56.5', 'wr': '0', 'estep': '458.9@12', 'eund': '0', 'fore': '0'}
+== rough night 11: as it stands (97, 3024) guards {'miss': '0.3', 'ride': '0.0', 'hstep': '56.5', 'wr': '0', 'estep': '458.9@12', 'eund': '7', 'fore': '3'}
+  at  -60: 160:0/3 180:0/0 200:0/0  | first 0/0 at 180 mm; guards {'miss': '0.3', 'ride': '0.0', 'hstep': '56.5', 'wr': '0', 'estep': '458.9@12', 'eund': '0', 'fore': '0'}
+  at  -90: 160:0/2 180:0/0 200:0/0  | first 0/0 at 180 mm; guards {'miss': '0.3', 'ride': '0.0', 'hstep': '56.5', 'wr': '0', 'estep': '458.9@12', 'eund': '0', 'fore': '0'}
