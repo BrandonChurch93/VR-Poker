@@ -46,6 +46,17 @@ def as_float(g, i, arr):
     return arr.astype(np.float64)
 
 
+def shape_normal(g, bin_, i):
+    """A shape's NORMAL rows as the numbers the file says: a float is itself; a normalized whole number is c over its
+    type's greatest and, where the type is signed, not less than -1 (the glTF reading of a normalized signed number).
+    A file whose rows are floats is read byte for byte as before this function stood."""
+    a = g["accessors"][i]; arr = acc(g, bin_, i)
+    if a.get("normalized"):
+        v = as_float(g, i, arr)
+        return np.maximum(v, -1.0) if np.iinfo(CT[a["componentType"]]).min < 0 else v
+    return arr.astype(np.float64)
+
+
 def node_of(g, name):
     for i, n in enumerate(g["nodes"]):
         if n.get("name") == name:
@@ -62,7 +73,7 @@ def read_draw(g, bin_, node_name):
          "names": list(mesh.get("extras", {}).get("targetNames", [])),
          "targets": [acc(g, bin_, t["POSITION"]).astype(np.float64) for t in prim.get("targets", [])],
          "targetKeys": sorted({k for t in prim.get("targets", []) for k in t}),
-         "targetNormals": [acc(g, bin_, t["NORMAL"]).astype(np.float64) if "NORMAL" in t else None for t in prim.get("targets", [])],
+         "targetNormals": [shape_normal(g, bin_, t["NORMAL"]) if "NORMAL" in t else None for t in prim.get("targets", [])],
          "mesh": mesh, "prim": prim, "node": node}
     return d
 

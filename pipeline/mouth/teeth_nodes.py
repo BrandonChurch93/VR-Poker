@@ -37,8 +37,14 @@ def main():
     part = np.round(glbio.as_float(g, prim["attributes"]["_PART"], raw["_PART"])[:, 0]).astype(int)
     names = list(mesh.get("extras", {}).get("targetNames", []))
     targets = prim.get("targets", [])
-    assert all(set(t) == {"POSITION"} for t in targets), "a head whose shapes carry more than POSITION is not handled"
+    assert all("POSITION" in t and set(t) <= {"POSITION", "NORMAL"} for t in targets), "a head whose shapes carry more than POSITION and NORMAL is not handled"
     shapes = [glbio.acc(g, b, t["POSITION"]).astype(np.float32) for t in targets]
+    # A shape's NORMAL (a step added to the rest normal; B4644, Donnie's second's find of Dec 8, 2026): where any shape of the
+    # head's draw carries one, the head's draw keeps each shape's rows at the points it keeps (a shape without one gets rows
+    # of 0, so that every shape of the draw carries the same two), and the two teeth draws carry POSITION alone, as before:
+    # fit_mouth.py gives the piece's points a NORMAL row of 0, and this stops where a tooth's point has another. A head
+    # whose shapes carry POSITION alone takes no line of this and is written byte for byte as before.
+    shape_normals = [glbio.shape_normal(g, b, t["NORMAL"]).astype(np.float32) if "NORMAL" in t else None for t in targets] if any("NORMAL" in t for t in targets) else None
     assert len(names) == len(shapes)
     parent = next(n for n in g["nodes"] if hi in n.get("children", []))
     mat = copy.deepcopy(g["materials"][prim["material"]]); mat["name"] = a.material
@@ -73,6 +79,11 @@ def main():
         p = {"attributes": out, "indices": rw.add(F_.reshape(-1, 1), "SCALAR", it, target=34963), "material": attrs_of}
         if shape_ids:
             p["targets"] = [{"POSITION": rw.add_shape(shapes[i][rows_])} for i in shape_ids]
+            if shape_normals is not None and keep_part:
+                for t_, i in zip(p["targets"], shape_ids):
+                    t_["NORMAL"] = rw.add_shape(np.zeros((len(rows_), 3), np.float32) if shape_normals[i] is None else shape_normals[i][rows_])
+            elif shape_normals is not None:
+                assert all(shape_normals[i] is None or not np.abs(shape_normals[i][rows_]).max() > 1e-9 for i in shape_ids), "a tooth's point has a NORMAL row that is not 0"
         return p
 
     head_prim = lay(prim["material"], rows, remap[keptF], list(range(len(shapes))), True)

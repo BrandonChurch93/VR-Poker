@@ -39,6 +39,20 @@
 // seen or hidden by his lips, laid into the same cell at the copy's own view; the middle of the lower row's first and
 // last px across against the upper row's. Its bar is the centres' own 3 px (about 1.3 mm at this cell's 0.44 mm a px);
 // the number is carried over from the centres' row and is the lead's to rule.
+//
+// THE UPPER ROW'S HEIGHT (B2899 (1), lead, Dec 7, 2026, 3:29 PM MT). Both readers of the sheet s56 found the upper row of
+// 2fd851bbc too tall: ka7 0.35 to 0.37 of the opening's height, mo2 0.36 to 0.40, where the copy of F3 reads 0.29 to
+// 0.31 (their numbers, off the pictures). The lead's bar: "the upper row's height over the opening's at the laugh within
+// 0.27 to 0.35 on both tiers, close and from the seat". Read here by parts and with no drawing, in the two views of the
+// sheets' stills: the eye at the seat's 0, 1.25, 0.898, 1600 x 900, at 26.3 degrees (close) and at 70 degrees (the
+// seat's own), aimed at the middle of his upper row. In each column of the picture the upper row's height is the count
+// of px whose nearest part is the upper teeth, and the opening's height is the count of px whose nearest part is any of
+// the mouth's piece (teeth, tongue, gums, hollow). The bar's share is the readers' own measure (ka7: "Height over the
+// opening's (tallest)"; mo2: "tallest 23 ... 23/63 = 0.37"): the row's tallest column over the opening's tallest
+// column. Beside it and binding nothing, the middle half of the upper row's columns (a quarter of its width left off at
+// each end): the median over those columns of the row's height over the opening's. A px of the row that the paint
+// shades dark is still the row's here, and a px of the piece painted in the lip's colour is still the opening's; the
+// readers' numbers are off drawn pictures by colour, so the two readings are not the same reading (said in the report).
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -54,10 +68,12 @@ const SEED = 1987;
 const BASE = 1200;
 const TICK = BASE + 60;
 const EYE = [0, 1.32, 0.9] as const;
+const CELL_EYE = EYE;
 const LOOK = [0, 1.25, 0.898] as const;
 const FOV = 13.3;
 const W = 640;
 const H = 480;
+const CELL_FOV = FOV, CELL_W = W, CELL_H = H;
 const F3_SHARE = 0.77;
 /** world.men.Donnie as the page holds it at a still (the same line as tests/scene.donnie.mouth-neck.test.ts), before the laugh is laid on it. */
 const DONNIE_AT_THE_STILL = {"action":"idle","variant":0,"actionSince":4392,"busyUntil":null,"lookAt":"cards","lineId":null,"lineSince":3520,"temper":0,"tells":[],"args":[],"actionUntil":4408,"from":[0.497,0.865,0,0.5496,0.79,-0.1711,0,0,0,0,0,0],"carried":[],"cut":false,"cutOf":null,"lineAtStart":"D4.05","lineSinceAtStart":3520,"before":{"action":"look at his cards","variant":0,"since":4292,"line":"D4.05","lineSince":3520},"befores":[{"action":"look at his cards","variant":0,"since":4292,"line":"D4.05","lineSince":3520}],"idlePick":81102,"cards":"held","lineUntil":3663,"lookPoint":[0.497,0.865,0],"lookFromPoint":[0.34766400000000003,0.7824,-0.126104],"lookFromEyes":[0.398,0.8,-0.143],"lookFromShoulders":[0.2655925925925926,0.7537037037037037,-0.09855555555555555],"lookFromStand":[0.398,0.8,-0.143],"tellSince":{},"tellUntil":{},"lookSince":4416,"lookUntil":4560,"lookVariant":0,"lastVariant":{"ante":2,"play with his chain":0,"look at his cards":0},"nextBusinessAt":4795,"playerAt":[0,1.2,0.9,-0.18,0.7758,0.42,0.18,0.7758,0.42],"playerMovedAt":null,"inbox":[],"queue":[],"awaits":[],"startledAt":null,"lastLineId":"D4.05","head":[0.8384,1.287,-0.0003],"mouth":[0.7261,1.1263,-0.0002],"handL":[0.497,0.865,0],"handR":[0.5496,0.79,-0.1711]};
@@ -98,7 +114,10 @@ const rowOf = (part: Uint8Array, which: number): Row => {
 
 /** At each px of the cell, the part of his head's file nearest the eye (0 skin and hair, 1 to 5 the mouth's parts), 9 his body, 255 nothing. */
 type Stand = { points: number; first: number; last: number; middle: number };
-const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" = "seat"): Promise<{ part: Uint8Array; mouth: Record<string, number>; headDownDeg: number; turnedFromTheEyeDeg: number; leanDeg: number; stand: Record<1 | 2, Stand> }> => {
+type View = { eye: readonly [number, number, number]; fov: number; w: number; h: number };
+const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" = "seat", view?: View): Promise<{ part: Uint8Array; mouth: Record<string, number>; headDownDeg: number; turnedFromTheEyeDeg: number; leanDeg: number; stand: Record<1 | 2, Stand> }> => {
+  // the cell: this file's own (640 x 480 at 13.3 degrees from 0, 1.32, 0.90) unless a view is given (the height's rows, B2899 (1))
+  const EYE = view?.eye ?? CELL_EYE, FOV = view?.fov ?? CELL_FOV, W = view?.w ?? CELL_W, H = view?.h ?? CELL_H;
   const [body, headFile] = await Promise.all([parseGlb(`public/assets/men/donnie-body.${set}.glb`), parseGlb(`public/assets/men/donnie-head.${set}.glb`)]);
   const head = headOf("Donnie", set, headFile.scene);
   const m = joinDonnie({ config, body: body.scene, animations: body.animations, head });
@@ -283,5 +302,63 @@ describe("Donnie's two rows of teeth at his laugh's peak in the close cell (640 
       expect(stand[2].points, "his lower row holds points").toBeGreaterThan(100);
       expect(Math.abs(off), `his lower row's own middle stands ${off.toFixed(1)} px from his upper row's across his mouth`).toBeLessThanOrEqual(3);
     }, 60_000);
+  }
+});
+
+/** B2899 (1): the upper row's tallest column over the opening's tallest column (the bar's share); beside it, in the middle half of the row's columns, the median of the row's height over the opening's. */
+const heightShare = (part: Uint8Array, w: number, h: number): { share: number; tallestUpper: number; tallestOpening: number; middleShare: number; upper: number; opening: number; columns: number; first: number; last: number } => {
+  const up = new Int32Array(w);
+  const open = new Int32Array(w);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const p = part[y * w + x]!;
+      if (p < 1 || p > 5) continue;
+      open[x]!++;
+      if (p === 1) up[x]!++;
+    }
+  }
+  let first = -1, last = -1, tallestUpper = 0, tallestOpening = 0;
+  for (let x = 0; x < w; x++) {
+    tallestOpening = Math.max(tallestOpening, open[x]!);
+    if (up[x]! < 2) continue;
+    if (first < 0) first = x;
+    last = x;
+    tallestUpper = Math.max(tallestUpper, up[x]!);
+  }
+  const from = Math.ceil(first + (last - first) / 4), to = Math.floor(last - (last - first) / 4);
+  const shares: number[] = [], ups: number[] = [], opens: number[] = [];
+  for (let x = from; x <= to; x++) {
+    if (!open[x]) continue;
+    shares.push(up[x]! / open[x]!);
+    ups.push(up[x]!);
+    opens.push(open[x]!);
+  }
+  const median = (a: number[]): number => {
+    const b = [...a].sort((p, q) => p - q);
+    return b.length ? (b.length % 2 ? b[(b.length - 1) / 2]! : (b[b.length / 2 - 1]! + b[b.length / 2]!) / 2) : NaN;
+  };
+  return { share: tallestUpper / Math.max(1, tallestOpening), tallestUpper, tallestOpening, middleShare: median(shares), upper: median(ups), opening: median(opens), columns: shares.length, first, last };
+};
+
+const SEAT_EYE = [0, 1.25, 0.898] as const;
+const HEIGHT_VIEWS = [
+  { name: "close (1600 x 900 at 26.3 degrees from the seat's eye)", view: { eye: SEAT_EYE, fov: 26.3, w: 1600, h: 900 } },
+  { name: "from the seat (1600 x 900 at 70 degrees)", view: { eye: SEAT_EYE, fov: 70, w: 1600, h: 900 } },
+] as const;
+const HEIGHT_LOW = 0.27;
+const HEIGHT_HIGH = 0.35;
+
+describe("Donnie's upper row at his laugh's peak stands 0.27 to 0.35 of his opening's height (B2899 (1))", () => {
+  for (const set of ["rough", "film"] as const) {
+    for (const { name, view } of HEIGHT_VIEWS) {
+      it(`${set}, ${name}: his upper row's tallest column is ${HEIGHT_LOW} to ${HEIGHT_HIGH} of his opening's tallest`, async () => {
+        const { part } = await cell(set, "seat", view);
+        const r = heightShare(part, view.w, view.h);
+        console.log(`Donnie ${set}, ${name}, laugh's peak: upper row x ${r.first} to ${r.last}, tallest column ${r.tallestUpper} px; the opening's tallest column ${r.tallestOpening} px; the share ${r.share.toFixed(3)} (bar ${HEIGHT_LOW} to ${HEIGHT_HIGH}); beside it, in the row's middle half (${r.columns} columns): the row's height ${r.upper} px, the opening's ${r.opening} px (medians), the median of the columns' shares ${r.middleShare.toFixed(3)}`);
+        expect(r.columns, "the picture holds his upper row").toBeGreaterThanOrEqual(8);
+        expect(r.share, `his upper row stands ${r.share.toFixed(3)} of his opening's height (${r.tallestUpper} px of ${r.tallestOpening} px)`).toBeGreaterThanOrEqual(HEIGHT_LOW);
+        expect(r.share, `his upper row stands ${r.share.toFixed(3)} of his opening's height (${r.tallestUpper} px of ${r.tallestOpening} px)`).toBeLessThanOrEqual(HEIGHT_HIGH);
+      }, 60_000);
+    }
   }
 });
