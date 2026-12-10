@@ -26,8 +26,8 @@
       "sips": {
         "vince.action.sip.1": {
           "step": 19,
-          "rimLowestToLipsMm": 1,
-          "rimNearestToLipsMm": 1,
+          "rimLowestToLipsMm": 0.2,
+          "rimNearestToLipsMm": 0.2,
           "tiltDeg": 53.3,
           "nearestPadMm": 1.3,
           "handDeepestMm": -0.5,
@@ -38,25 +38,25 @@
             1.2278
           ],
           "rimLowestM": [
-            -0.0119,
-            -0.2101,
-            1.2269
+            -0.0123,
+            -0.2105,
+            1.2278
           ],
           "holdM": [
-            -0.0397,
-            -0.2771,
-            1.2846
+            -0.0401,
+            -0.2775,
+            1.2855
           ],
           "moveM": [
-            -0.0002,
-            -0.0004,
-            0.0009
+            0.0002,
+            0,
+            0
           ]
         },
         "vince.action.sip.2": {
           "step": 19,
-          "rimLowestToLipsMm": 1,
-          "rimNearestToLipsMm": 1,
+          "rimLowestToLipsMm": 0.2,
+          "rimNearestToLipsMm": 0.2,
           "tiltDeg": 53.3,
           "nearestPadMm": 1.3,
           "handDeepestMm": -0.5,
@@ -67,19 +67,19 @@
             1.2278
           ],
           "rimLowestM": [
-            -0.0119,
-            -0.2101,
-            1.2269
+            -0.0123,
+            -0.2105,
+            1.2278
           ],
           "holdM": [
-            -0.0397,
-            -0.2771,
-            1.2846
+            -0.0401,
+            -0.2775,
+            1.2855
           ],
           "moveM": [
-            -0.0002,
-            -0.0004,
-            0.0009
+            0.0002,
+            0,
+            0
           ]
         }
       }
@@ -109,8 +109,8 @@
       "sips": {
         "vince.action.sip.1": {
           "step": 19,
-          "rimLowestToLipsMm": 0.7,
-          "rimNearestToLipsMm": 0.6,
+          "rimLowestToLipsMm": 0.2,
+          "rimNearestToLipsMm": 0.2,
           "tiltDeg": 53.3,
           "nearestPadMm": 1.3,
           "handDeepestMm": 1.3,
@@ -121,25 +121,25 @@
             1.2285
           ],
           "rimLowestM": [
-            -0.0129,
-            -0.2113,
-            1.228
+            -0.0126,
+            -0.211,
+            1.2285
           ],
           "holdM": [
-            -0.0407,
-            -0.2783,
-            1.2857
+            -0.0404,
+            -0.278,
+            1.2862
           ],
           "moveM": [
-            0.0005,
-            0.0003,
-            0.0005
+            0.0002,
+            0,
+            0
           ]
         },
         "vince.action.sip.2": {
           "step": 19,
-          "rimLowestToLipsMm": 0.7,
-          "rimNearestToLipsMm": 0.6,
+          "rimLowestToLipsMm": 0.2,
+          "rimNearestToLipsMm": 0.2,
           "tiltDeg": 53.3,
           "nearestPadMm": 1.3,
           "handDeepestMm": 1.3,
@@ -150,19 +150,19 @@
             1.2285
           ],
           "rimLowestM": [
-            -0.0129,
-            -0.2113,
-            1.228
+            -0.0126,
+            -0.211,
+            1.2285
           ],
           "holdM": [
-            -0.0407,
-            -0.2783,
-            1.2857
+            -0.0404,
+            -0.278,
+            1.2862
           ],
           "moveM": [
-            0.0005,
-            0.0003,
-            0.0005
+            0.0002,
+            0,
+            0
           ]
         }
       }
