@@ -3547,3 +3547,32 @@ reads 482 against 482 on the rounded places too. Still UNKNOWN: what the gates r
 page's rows on both drawers; normals are not changed by the rule, so the light on the moved triangles is not counted here);
 whether a reader sees any of it at 1x (B3311). Nothing is built; the ONE build stays unspent; no bar is moved; the rough
 hairline stays NOT MET by name on 0ede6f9a.
+
+## 3:55 PM MT, Dec 10: the rough ears: the forecast RH3 COUNTED (job 1154, 890 s): bars 4 and 5 met by count, bar 1 RED; NO build
+
+Report: second_builder/rh3/ear_rh3.json and .log (tool as at 279166021; the record names the commit the tree stood at when
+the job ended, cce9e06f3, 0 tracked files differing; rough 0ede6f9a read, not written). A count in memory, not a file.
+
+The tool's check on itself: its cells before the first pass read as job 1084's for rule RH (seat 26.3, ours nearer over
+3 mm: 216 and 4; mirrored 26.3: 17 and 314; 4 and 2 rounds; 24 moves shortened; 36 passes of the triangles' hold).
+
+THE PASSES, MEASURED by the tool's print: 12 passes run; after the twelfth no seat cell stands over standing. Mean move
+0.671 mm (RH's 1.179 mm); 18 of the 75 moved points stand under a tenth of RH's move.
+
+| bar | the forecast RH3 (his left, his right) | reads |
+|---|---|---|
+| 1 his seen points over 3 mm | 251, 59 (standing 339, 320) | RED by 251 and 59 |
+| 1 greatest | 3.77, 3.30 mm against 3.00 mm (standing 3.83, 3.73 mm) | RED by 0.77 and 0.30 mm |
+| 1 over 2 mm | 1,317, 1,312 (standing 1,799, 2,163) | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 (266 triangles, 34 states read) | met |
+| 3 points moved outside the boxes; greatest move | 0 (31 and 44 points moved); 1.5 mm, moves over the cap 0 | met |
+| 4 seat 26.3: ours nearer over 3 mm; his nearer over 3 mm | 121, 4 (standing 123, 4); 782, 14 (standing 863, 15) | met |
+| 4 seat 13.3: ours nearer over 3 mm; his nearer over 3 mm | 529, 41 (standing 529, 41); 3,193, 56 (standing 3,491, 60) | met |
+| 5 mirrored 26.3: ours nearer; his nearer over 3 mm | 13, 141 (standing 13, 142); 19, 840 (standing 19, 907) | met |
+| 5 mirrored 13.3: ours nearer; his nearer over 3 mm | 66, 545 (standing 66, 553); 75, 3,409 (standing 75, 3,658) | met |
+
+The differences are by my own subtraction of the tool's numbers.
+By the words pushed before the count and by B5863 (1): bar 1 reads red, so no further rule of this kind is worded and
+nothing is built. The rough ears stay as they stand on 0ede6f9a, NOT MET by name (339 and 320 of his seen points over
+3 mm, greatest 3.83 mm). No bar is moved; the ONE build stays unspent. What the count says (by the print): held from the
+seats, the move that is left takes 88 and 261 of his seen points under 3 mm (by my subtraction) and leaves 251 and 59 over.
