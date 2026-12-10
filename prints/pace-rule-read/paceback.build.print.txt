@@ -1,0 +1,206 @@
+THE READ BACK AT d, THE BUILD'S READ (the lead's B5537 (3), B5556; Dec 9, 2026, Mountain Time)
+Builder: /root/men_glass_holds_builder. Written 7:36 PM MT (clock read).
+
+THE BUILD: scratch/men_glass_holds_builder-paceback = da87694ef7d5b457f66983f2e004dc8608cf6fb0, parent the TEST commit
+16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950. Named to no one. The bars were committed before it:
+prints/pace-rule-read/pacerule.readback.bars.txt, commit c332a410727db0a1d2f5a26e073c757d385baac2 of this branch.
+d: 4 steps back for Vince, 8 for Donnie. Each read back asks the turn alone (turnAt; the faces' owner's yes, 6:04 PM MT).
+The hand-over in the two man.ts: the men's scenes' builder's yes "on scratch only" (6:25 PM MT), not a yes to naming.
+
+EVERY NUMBER BELOW IS MEASURED on the commit clean unless it says STATED or UNKNOWN. Where a scratch probe file was laid
+on the clean commit for the run and taken away after, the line says PROBE: that is a count on the commit plus one probe
+file, not a proof. Every run was alone on the machine, one at a time.
+
+MY READ: by its own bars the build is NOT to be named. K5 is NOT MET (wrists to 11.26 mm, bar 8.0 mm), and
+the nights read against it where the bars said "not covered": the turn lags the base's by up to 2.0312 degrees (the
+cause read at one place: the rule itself, see PLACE 1); steps over the pace remain by my count (cause UNKNOWN); the turn
+read back is not always the band's turn of the drawing made on that step (inside sips this count does not reach the
+picture, see PLACE 2; elsewhere UNKNOWN). Nothing in the build was changed after its commit. The lead's B5568 (1): the
+build is not named.
+
+THE BARS, ONE BY ONE
+
+K1 (tests/men.pacestep reads 0 over on every row): MET on the 185 starts of the test. 21 passed (21), 15 s.
+   Vince 0 of 122, 0 of 549, 0 of 550; Donnie 0 of 151, 0 of 606, 0 of 609, 0 of 606. No pin fitted, no row edited.
+   NOT 0 ON THE NIGHTS by a count of mine: see N2 below.
+K2 (no row and no kind higher than on 5e9d57b0): MET; every row is 0, so no kind of it is over 0.
+K3 (the 15 added cases at 0): MET by count. PROBE: the hook that appends one line for every drawn step over its pace wrote
+   no line on the build (no file was made), and the rows that hold the 15 read 0 of 549 and 0 of 550. The 15 were not
+   listed one by one.
+K4 (on no read step of the 185 starts the drawn turn over 1.00 degree from the base's): MET by its words. PROBE (the
+   arrays of the 185 starts): Vince 3,888 read steps, differs from the base's on 205, over 0.5 degree on 10, the most
+   0.8453 degree (push-a-bet.3 after sip.2 cut after step 32, drawn step 26); Donnie 4,992 read steps, differs on 663,
+   over 0.5 on 4, the most 0.5733 (fold.3 after sip.2 cut after step 29, drawn step 10). The arrays equal the kind-1
+   depth sum of prints/pace-rule-read/pacerule.sums.print.txt within 0.000001 degree on all 185 starts.
+   ON THE NIGHTS the same turn is up to 2.0312 degrees from the base's: see N3. The bar's words are the 185 starts; I do
+   not read it wider or narrower, I print both.
+K5 (on no drawn tick of the nights a wrist over 8.0 mm from the base's place): NOT MET. PROBE (the nights' traces, seeds
+   1987 and 2, rough and film, steps and smooth: 16 traces, 1,550,408 lines):
+     Donnie seed 1987: the greatest move 11.26 mm (tick 71944, idle-at-the-table.3 step 9, hand_L); 204 ticks over 8.0 mm
+     Donnie seed 2:    9.32 mm (tick 26464, idle-at-the-table.1 step 8, hand_L); 88 ticks over
+     Vince seed 1987:  11.25 mm (tick 29688, idle-at-the-table.1 step 0 held, hand_L); 28 ticks over
+     Vince seed 2:     10.35 mm (tick 52436, idle-at-the-table.1 step 0 held, hand_L); 16 ticks over
+   Rough and film, steps and smooth read the same four numbers.
+K6 (the traces against the base, lines that differ by kind; counts, no bar): 26,308 of 1,550,408 lines differ. The clip
+   or step differs on 0. By trace (rough; film reads the same counts):
+     Vince 1987 steps: 900 lines (the shoulders' turn 900, most 2.0312 degrees; the head's turn 900; hand_R 816, hand_L 900)
+     Vince 1987 smooth: 1,285 (shoulders 900; head 1,280, most 2.0313; hand_R 816, hand_L 900)
+     Vince 2 steps: 432 (shoulders 432, most 1.8690; head 432, most 1.8691; hand_R 384, hand_L 432)
+     Vince 2 smooth: 693 (shoulders 432; head 690, most 1.9926; hand_R 384, hand_L 432)
+     Donnie 1987 steps: 2,868 (shoulders 2,852, most 1.8171; head 2,856; hand_R 2,512, hand_L 2,852)
+     Donnie 1987 smooth: 3,796 (shoulders 2,852; head 3,765, most 1.9213; hand_R 2,512, hand_L 2,852)
+     Donnie 2 steps: 1,352 (shoulders 1,352, most 1.5000; head 1,352; hand_R 1,252, hand_L 1,352)
+     Donnie 2 smooth: 1,828 (shoulders 1,352; head 1,821, most 2.3795; hand_R 1,252, hand_L 1,352)
+K7 (read on the build itself; no man's asks a sum over twice the row's pin, whole and turn asks together): MET.
+   tests/men.headcost on the build: 4 passed | 2 expected fail (6), 20 s. The two count rows read their pins, green, not
+   edited: seed 2 "Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most"; seed 1987 "Vince 4.96 a sum,
+   12 at the most; Donnie 5.82 a sum, 20 at the most". Whole asks on the build equal the base's on every sum (4,712,
+   5,884, 4,806, 5,640; 0 sums moved).
+   PROBE (a scratch copy of the test that also counts the turn asks and lists every sum):
+     seed 2:    Vince turn asks 2,186, 2.16 a sum, 8 at the most; whole and turn together 6.80 a sum (bar 9.30), 18 most
+                Donnie turn asks 4,984, 4.92 a sum, 16 at the most; together 10.72 a sum (bar 11.60), 26 most
+     seed 1987: Vince turn asks 2,206, 2.28 a sum, 8 at the most; together 7.24 a sum (bar 9.92), 20 most
+                Donnie turn asks 4,764, 4.92 a sum, 16 at the most; together 10.74 a sum (bar 11.64), 26 most
+   Donnie stands 0.88 and 0.90 a sum under his bar. No test died of its time; no timeout was lengthened.
+K8: tsc exit 0. tests/men.headturn 2 passed (2), 246 s, pins untouched. tests/faces.eye-disc-drawn 10 passed | 4 expected
+   fail (14), 156 s. tests/scene.men.holds 15 passed (15), 10 s. tests/men.joinread 3 passed (3), 521 s.
+   tests/men.startcost 5 passed (5), 51 s (on 16fbd8cb 5 passed (5), 39 s); whole writes of bones a drawing as on the
+   base (Vince 5.47 with the pace, 4.47 with none; Donnie 5.00 and 4.00; over 1 more in 0 drawings).
+   The three whole-night files on the build itself, each alone, free 2,145 -> 2,145 MB before and after each:
+   tests/table.dealjoin 5 passed (5) 82 s; tests/shop.economy-stress 12 passed (12) 92 s; tests/hands.playthrough
+   6 passed (6) 77 s. NOT on a scratch merge with the joined line's tip (none was made; the tip is b8802e5d by the men's
+   builder's word, STATED, not fetched). The men's group whole was NOT run (B5510 (2), B5537).
+K9 (no other test line edited, no pin moved, nothing named): MET. The build's diff is 4 files of src, 151 insertions,
+   30 deletions; no file of tests/ is in it.
+
+WHAT THE RECKONING LEFT OUT, READ ON THE BUILD (PROBE, the same scratch copy of tests/men.headcost)
+- What one read back asks: the turn exactly 2.00 times, on every sum with a read back, and no whole ask (the reckoning
+  took "each read back asks what 5e9d57b0's one read asked").
+- Sums with a read back: Vince 342 of 1,014 (seed 2) and 361 of 969 (seed 1987); Donnie 546 of 1,014 and 556 of 969.
+  By turn asks in the sum: Vince seed 2  2:48 4:42 6:47 8:205; seed 1987  2:59 4:56 6:52 8:194.
+  Donnie seed 2  2:87 4:78 6:71 8:71 10:32 12:20 14:24 16:163; seed 1987  2:90 4:90 6:75 8:75 10:43 12:30 14:32 16:121.
+- Sums with a read back at the action's drawn step 17 or later (the reckoning's 62 and 79, 119 and 112): on the build
+  62 and 79 for Vince asking 448 and 492 turn asks, 119 and 112 for Donnie asking 1,368 and 1,316. They are not left out.
+
+THE MEN'S STEP IN MS A TICK, NO BAR (PROBE; a clock, one run each, moves with the machine)
+  The whole game's step over 40,000 ticks: seed 2 base 0.2335, build 0.2359 ms a tick; seed 1987 base 0.1941, build 0.2017.
+  The heads' sums' own time, us a sum: Vince 366 -> 412 (seed 2), 299 -> 334 (seed 1987); Donnie 417 -> 553, 325 -> 406.
+  The drawer's side, tests/men.startcost's own print, ms a drawing with the pace (with none beside), base then build:
+  Vince sip.1 0.84 (0.30) -> 1.19 (0.30); sip.2 0.79 (0.28) -> 1.21 (0.30);
+  Donnie sip.1 1.04 (0.37) -> 1.54 (0.36); sip.2 1.02 (0.36) -> 1.52 (0.36); sip.3 0.99 (0.35) -> 1.46 (0.35).
+  So 0.35 to 0.50 ms more a drawing with the pace.
+  DEFAULT (b), the men's scenes' builder's UNKNOWN (2): tests/men.sipcuts alone, its own print of the ms a start (a
+  clock, one run each): on 16fbd8cb 41 passed | 1 expected fail (42), 259 s; on the build 41 passed | 1 expected fail
+  (42), 366 s. ms a start, the 15 rows in the file's order, base then build:
+    Vince  (6 rows):  9.6  9.2  9.0  9.2  8.9  9.1   ->  13.9 13.4 13.4 13.4 13.1 13.3
+    Donnie (9 rows): 11.9 11.8 12.1 11.6 11.4 11.1 11.4 11.7 11.3  ->  18.3 18.1 18.0 17.9 17.9 17.7 18.1 18.0 17.6
+  So 4.2 to 4.4 ms more a start for Vince and 5.9 to 6.7 for Donnie. A rise there is the men's scenes' builder's red
+  line by his word (the lead's B2995 (1)(b)); its bar's number is his, not read by me.
+  The pace's other files on the build, each alone: tests/men.pacebefore 21 passed (21), 282 s; tests/men.pacejoin
+  3 passed (3), 79 s; tests/men.pacedmix 11 passed (11), 12 s. Free 2,129 -> 2,129 MB before and after each.
+
+WHAT THE BARS NAMED "NOT COVERED", READ ON THE NIGHTS (PROBE: a scratch file that wraps lookPaced and writes, for every
+drawing made on a whole step of the action, what the last call was handed and what it gave; rough, seeds 1987 and 2, the
+men drawn by steps; run on 16fbd8cb and on the build. The reader is mine and is not checked against a known case beyond
+this: on the base it reads 0 read backs, and on the build 97 to 99.6 in 100 of the steps compared agree to 0.000001 degree.)
+
+N1. THE STEP READ BACK AGAINST THE STEP THAT WAS DRAWN (the men's scenes' builder's UNKNOWN (1) of 6:25 PM MT: the read
+    back poses an earlier step with today's world). The turn read back for a step against the band's turn of the drawing
+    that was made on that step, apart by over 0.000001 degree (over 0.01 in brackets), and the most:
+      Donnie seed 1987: 2,950 (2,578) of 108,644 steps read back; 2.6709 degrees (tick 6084, a sip, the step 1 back:
+                        read back 3.8903, the band's turn of the drawing there 6.5612)
+      Donnie seed 2:    1,486 (1,324) of 59,075; 1.8486 (tick 55292, a sip, the step 1 back)
+      Vince seed 1987:  142 (123) of 35,118; 0.9220 (tick 12336, a sip, the step 1 back)
+      Vince seed 2:     192 (177) of 19,073; 1.6699 (tick 20016, a sip, the step 1 back)
+    By the action (apart of compared): a sip on its own clip Donnie 2,749 of 5,674 and 1,358 of 4,081, Vince 118 of 956
+    and 156 of 468; idle 148 of 57,192, 92 of 30,346, 15 of 21,385, 18 of 11,639; Donnie seed 1987 lean back 30 of 3,744,
+    push a bet 10 of 4,244, knock 7 of 1,528, call 6 of 2,228; Donnie seed 2 drum the rail 15 of 2,056, knock 10 of 1,028,
+    fix his hair 8 of 2,553, show his cards 3; Vince laugh 9 of 102 and 18 of 294.
+    By this count it differs, mostly inside sips. BUT SEE PLACE 2 BELOW: inside a sip the count does not show that a
+    step of the picture was read back wrongly. Why the rest differs: UNKNOWN. Nothing was mended.
+N2. DRAWN STEPS OVER THE PACE ON THE NIGHTS, base then build (the pace reckoned by my reader as the band's widening
+    between two whole-step drawings of one action; not the test's own reckoning):
+      on the action's own clip: Donnie 45 -> 6 of 1,566 (seed 1987), 31 -> 2 of 1,094 (seed 2); Vince 10 -> 3 of 1,184,
+      1 -> 1 of 543. The most over on the build 0.5000 degree (Donnie, tick 20404), 0.3577 (Vince, tick 81884).
+      on other steps: Donnie 403 -> 3 of 15,717, 203 -> 1 of 8,337; Vince 149 -> 20 of 8,476, 72 -> 11 of 4,718.
+    So the 0 of K1 is the 185 starts'; on the nights by this count 9, 3, 23 and 12 steps stay over.
+N3. THE TURN AGAINST THE BASE'S ON THE NIGHTS (the traces of K6, steps): ticks with the shoulders' turn apart and, of
+    them, over 1.00 degree: Vince 900 in 99 stretches, 144 over (seed 1987); 432 in 51, 24 over (seed 2); Donnie 2,852 in
+    279, 300 over; 1,352 in 143, 116 over. Most of them in idle-at-the-table held: 424, 252, 1,488, 760.
+    One place line by line (Vince, seed 1987, ticks 29680 to 29696, idle-at-the-table.1 step 0 held, the turn in degrees):
+      base  2.5396  1.2306  0.0083  0       0
+      build 2.5396  2.2896  2.0396  0.8528  0
+    The build goes 0.25 and 0.25 a step, then 1.1867 and 0.8528. Why: UNKNOWN.
+
+THE TRIES BEFORE THE COMMIT (uncommitted files laid on the TEST commit; NOT proofs; said in the commit's message)
+- The walk made on the first of the two reads too: left 7, 16, 13 rows' steps over and 1 to 4 steps over a row.
+- The read back made on a cut sip's own steps home: moved Donnie's walk steps on 16, 8, 8 starts and two N0 pin rows.
+  So the build makes no read back there, which is narrower than the bars' words.
+- faceAt in place of turnAt: the arrays of the 185 starts byte for byte the same.
+
+UNKNOWN BY NAME
+- Why the turn read back differs from the drawing's last call outside sips, and which call it should be set against
+  inside them (N1, PLACE 2); why steps over the pace remain on the nights (N2). N3's lag is read at one place only
+  (PLACE 1); the other stretches (99, 51, 279, 143) were not read.
+- Whether any d would be enough on the nights.
+- The eyes' place of the second read with the shoulders that far off: not measured apart.
+- Why the nights' traces took 1,493 s to draw on the build (not timed apart on the base in this stretch).
+- Part B's line and sip.2's 5 steps (B5537 (6)): not read.
+- The men's group whole on the build: not run (the lead's word).
+- loosesteps and fansteps: not read (B5154 (1)). Bar 4 of the reach: NOT MET by name (B5273 (1)).
+
+ONE READ FOR A CAUSE, NO MEND (the lead's B5568 (3)). Made from the same probe's files already drawn (no new run): tick by
+tick what the last call of lookPaced in the drawing was handed (own = the look's own turn of the shoulders; before = the
+turn before the action; band), what it gave, and the turn drawn; degrees. PROBE, a count, not a proof.
+
+PLACE 1: Vince, seed 1987, idle after tick 29660, idle-at-the-table.1 step 0 held (the look changed on the same tick).
+  tick   own     before  band   base gives = drawn | build: from, the turns read back (furthest first), pace -> gives = drawn
+  29672  2.4936  2.0083  1.00   2.4936             | 2.0083; 2.0071 2.0083 2.0928; 0.25 -> 2.3428
+  29676  3.1028  2.0083  1.25   3.1028             | 2.0083; 2.0071 2.0083 2.0928 2.4936; 0.25 -> 2.5928
+  29680  2.5396  2.0083  1.50   2.5396             | 2.0083; 2.0083 2.0928 2.4936 3.1028; 0.25 -> 2.5396
+  29684  1.2306  2.0083  1.75   1.2306             | 2.0928; 2.0928 2.4936 3.1028 2.5396; 0.25 -> 2.2896
+  29688  0.0000  2.0083  2.00   0.0083             | 2.4936; 2.4936 3.1028 2.5396 1.2306; 0.25 -> 2.0396
+  29692  0.0000  2.0083  3.50   0.0000             | 3.1028; 3.1028 2.5396 1.2306 0.0083; 1.50 -> 0.8528
+  29696  0.0000  2.0083  5.00   0.0000             | 2.5396; 2.5396 1.2306 0.0083 0.0000; 1.50 -> 0.0000
+  The two lines asked for:
+  (1) THE STEP OF 1.1867 DEGREES is made by the pace of that step itself, which is 1.5 (the band widens 0.25 a step on the
+      action's first 8 steps and 1.5 a step after: 2.00 -> 3.50 here). The walk starts at 3.1028 (`from`: the band's turn
+      on the furthest step read, 4 back), goes three steps of 0.25 to 2.3528 and then 1.5 toward the look's own 0, to
+      0.8528; the turn drawn the step before was 2.0396, so the drawn step is 1.1867, under its pace of 1.5: by the rule
+      it is not a step over. Beside it: the walk's own place for the step before (2.3528) is not the turn that was drawn
+      there (2.0396), 0.3132 apart, because `from` is the band's turn of the furthest step read (3.1028) and not the
+      turn drawn on it (2.5928): with d = 4 the walk forgets what it drew 5 steps back.
+  (2) THE WRIST'S 11.25 MM is the shoulders' turn standing 2.0312 degrees from the base's on tick 29688 (2.0396 against
+      0.0083), carried to the hand: hand_L differs by 5.13 mm in x and 10.02 mm in z and 0.000 mm in y, a turn about an
+      upright axis. The 2.0312 is the rule itself at work: on the action's first 8 steps the pace is 0.25 a step, and the
+      look's own turn there goes 1.3090 and 1.2223 a step INSIDE the band (the base draws the look's own, 2.5396 ->
+      1.2306 -> 0.0083); the walk lets the drawn turn follow by 0.25 a step only. So this lag is not a slip of the
+      build: any rule that holds a drawn step to the band's widening holds the look's own turn back wherever the look
+      turns faster than 0.25 a step in an action's first 8 steps. (The look's own pace is not mine: B3886 (3), B4293.)
+
+PLACE 2: Donnie, seed 1987, sip.2 from tick 6060 (clip donnie.action.sip.3), the worst of N1 (tick 6084, 2.6709).
+  tick  step  the turn drawn, base = build | the last call: own, band -> gives, base | build gives | build: turn read back for the step before
+  6060  0     5.1403                       | 4.6087  0.25 -> 5.1403                  | 5.1403      |
+  6064  1     4.4012                       | 4.9256  0.50 -> 4.9256                  | 4.9256      | 5.1403
+  6068  2     3.6194                       | 5.2688  0.75 -> 5.2688                  | 5.1403      | 4.8903
+  6072  3     2.1951                       | 5.8978  1.00 -> 5.8978                  | 4.8903      | 4.6403
+  6076  4     0.9109                       | 6.2570  1.25 -> 6.2570                  | 4.6403      | 4.3903
+  6080  5     0.0000                       | 6.5612  1.50 -> 6.5612                  | 4.3903      | 4.1403
+  6084  6     0.0000                       | 0.0000  1.75 -> 3.6403                  | 3.6403      | 3.8903
+  (before = 5.3903 on every line.)
+  What this read gives:
+  - THE PICTURE DOES NOT DIFFER HERE: on every whole step from tick 6052 to 6096 the base and the build draw the same
+    turn (5.1403, 4.4012, 3.6194, 2.1951, 0.9109, 0, 0, ...).
+  - In a sip the turn drawn is NOT what the last call of lookPaced gives, on the base too (tick 6064: gives 4.9256, drawn
+    4.4012; tick 6080: gives 6.5612, drawn 0.0000). My reader of N1 compares the turn read back with the band's turn of
+    the drawing's LAST call. Inside a sip that last call is not the turn of the picture, so N1'S COUNTS INSIDE SIPS
+    (2,749, 1,358, 118, 156) DO NOT SHOW THAT A STEP OF THE PICTURE WAS READ BACK WRONGLY. I wrote "it does differ,
+    mostly inside sips" in Report 1357 and to the men's scenes' builder: for sips that was more than the count carries,
+    and is taken back here and by mail. Outside sips (idle 148, 92, 15, 18; push a bet 10; lean back 30; knock 7 and
+    10; call 6; laugh 9 and 18; drum the rail 15; fix his hair 8; show his cards 3) no place was read.
+  - The turns read back in the sip are the band's edge below `before` (5.3903 less 0.25 a step: 5.1403, 4.8903, ...),
+    that is, the read back takes the look's own turn on those steps as lower than the edge, where the drawing's last
+    call on the same steps was handed 4.9256 to 6.5612. Which of the drawing's calls (14 in the drawing of tick 6084)
+    the read back should be set against, and why the two differ: NOT TO BE HAD IN THIS ONE READ (the probe keeps only
+    the last call of a drawing). UNKNOWN, and I stop here as ordered.
+  - No wrist was read at this place (the wrists' worst for Donnie is tick 71944, 11.26 mm, in idle; not read line by line).
