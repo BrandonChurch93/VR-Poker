@@ -1,0 +1,74 @@
+line10_rim_more.print.txt -- Vince's head, line 10: two further sums by files on the form of line10_rim_sum.py (lead's B5870 (4)). No make, no draw, no bar, no file written. Written 7:24:53 AM MT, Dec 10, 2026, by /root/vince_head_second. Head's tree at agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, the placed pair. Tools pushed before their first run, each run once a tier, exit 0: excess/line10_rim_more.py (blob c10909516b97f49c7faf53a36bc4f1d80b626a25) and excess/line10_rim_sum2.py (blob 9b7f677074eacb9b9f3931c80efe194fc3372c5e). The page's shapes are read from the weights.jsonl of the trial's draw 3 (film) and draw 2 (rough); OWN_POSE.Vince is read by words from the game tree's src/faces/names.ts (blob 5463d1aa227f5a75342713e4ac06d4e5bba50c76 at a47f466e2f4d11cdef65c575f29c4b79b0c02634), read only.
+A FAULT OF MY OWN PRINT, said here: in line10_rim_more.py (1) the 'greatest share of a point's own fall taken back' printed as 6000000000.00 and 9000000000.00 is a division by a fall of nothing, not a measure. What it stands for: the form of line10_rim_sum.py lifted 16 film and 6 rough showing-skin points that jawOpen does not move. line10_rim_sum2.py leaves them out (the one word changed) and prints the rows again: the row's numbers are the same at every A. line10_rim_more.py's (2) and (3) were run with the shares BEFORE that correction; with it they are UNKNOWN.
+
+== line10_rim_more.py
+film (public/assets/men/vince-head.film.glb)
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (121.8, 0.105, 0.143), this tool (121.8, 0.105, 0.143): EQUAL
+  (1) THE LIFT AGAINST THE JAW'S OWN FALL, the form's 322 points (mm at jawOpen 1.0): the fall of these points -0.1 to 42.4 mm, median 29.9
+      A 3.0: the lift at 1.0 up to 6.0 mm; the greatest share of a point's own fall taken back 6000000000.00; points with over half taken back 16; points that would rise as the jaw opens (over 1.00) 16
+      A 4.5: the lift at 1.0 up to 9.0 mm; the greatest share of a point's own fall taken back 9000000000.00; points with over half taken back 16; points that would rise as the jaw opens (over 1.00) 16
+  (2) THE ROW'S PICTURE IN OTHER FACES: face | A mm | wide mm | his left corner at 0.04, 0.076 | his right corner | least opening, his left corner to 0.15 of the width (mm, at share)
+      jawOpen alone at 1.0: jawOpen 1; shapes of these the file does not carry: none
+        0.0 | 84.6 | 0.215, 0.291 | 0.173, 0.253 | 3.0 mm at 0.007
+        3.0 | 84.6 | 0.144, 0.225 | 0.102, 0.182 | 3.0 mm at 0.007
+        4.5 | 84.6 | 0.109, 0.191 | 0.083, 0.147 | 3.0 mm at 0.007
+      C6.07 at tick 14 as the page read it back: jawOpen 0.3843, mouthLeft 0.0196, vince_toothpickBite 1; shapes of these the file does not carry: none
+        0.0 | 92.2 | 0.052, 0.072 | 0.067, 0.080 | 1.0 mm at 0.007
+        3.0 | 92.2 | 0.026, 0.048 | 0.041, 0.054 | 0.6 mm at 0.026
+        4.5 | 92.2 | 0.015, 0.035 | 0.028, 0.043 | 0.2 mm at 0.033
+      the laugh at its peak (tick 60) as the page read it back: jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11; shapes of these the file does not carry: none
+        0.0 | 132.6 | 0.074, 0.095 | 0.071, 0.075 | 2.0 mm at 0.006
+        3.0 | 132.6 | 0.057, 0.078 | 0.054, 0.059 | 1.8 mm at 0.009
+        4.5 | 132.6 | 0.048, 0.071 | 0.045, 0.051 | 1.6 mm at 0.009
+  (3) THE TOOTHPICK IN THE ROW'S LAUGH: the pose read from /tmp/vh/game/src/faces/names.ts: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z; the stick 67.00 mm long, radius 3.00 mm; its inner end at (22.8, -122.8, 29.3) mm, its line runs (0.68, -0.41, 0.61)
+      A 0.0: the middle line passes 1.09 mm from the lower jaw's skin (497 triangles near), so the stick stands -1.91 mm clear of it, at 11.5 mm along; the form's points within the radius of the middle line 0 (greatest share 0.00), within twice the radius 0 (greatest share 0.00); the nearest of the form's points 14.9 mm from the line at 12.3 mm along, share 0.01
+      A 3.0: the middle line passes 1.09 mm from the lower jaw's skin (491 triangles near), so the stick stands -1.91 mm clear of it, at 11.5 mm along; the form's points within the radius of the middle line 0 (greatest share 0.00), within twice the radius 0 (greatest share 0.00); the nearest of the form's points 14.9 mm from the line at 12.3 mm along, share 0.01
+      A 4.5: the middle line passes 1.09 mm from the lower jaw's skin (467 triangles near), so the stick stands -1.91 mm clear of it, at 11.5 mm along; the form's points within the radius of the middle line 0 (greatest share 0.00), within twice the radius 0 (greatest share 0.00); the nearest of the form's points 14.9 mm from the line at 12.3 mm along, share 0.01
+
+rough (public/assets/men/vince-head.rough.glb)
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (119.8, 0.112, 0.152), this tool (119.8, 0.112, 0.152): EQUAL
+  (1) THE LIFT AGAINST THE JAW'S OWN FALL, the form's 48 points (mm at jawOpen 1.0): the fall of these points -0.0 to 41.3 mm, median 29.4
+      A 3.0: the lift at 1.0 up to 6.0 mm; the greatest share of a point's own fall taken back 6000000000.00; points with over half taken back 6; points that would rise as the jaw opens (over 1.00) 6
+      A 4.5: the lift at 1.0 up to 9.0 mm; the greatest share of a point's own fall taken back 9000000000.00; points with over half taken back 6; points that would rise as the jaw opens (over 1.00) 6
+  (2) THE ROW'S PICTURE IN OTHER FACES: face | A mm | wide mm | his left corner at 0.04, 0.076 | his right corner | least opening, his left corner to 0.15 of the width (mm, at share)
+      jawOpen alone at 1.0: jawOpen 1; shapes of these the file does not carry: none
+        0.0 | 82.0 | 0.220, 0.368 | 0.271, 0.376 | 0.8 mm at 0.007
+        3.0 | 82.0 | 0.173, 0.310 | 0.207, 0.312 | 0.8 mm at 0.007
+        4.5 | 82.0 | 0.146, 0.280 | 0.176, 0.280 | 0.8 mm at 0.007
+      C6.07 at tick 14 as the page read it back: jawOpen 0.3843, mouthLeft 0.0196, vince_toothpickBite 1; shapes of these the file does not carry: none
+        0.0 | 88.4 | 0.061, 0.113 | 0.113, 0.163 | 0.4 mm at 0.007
+        3.0 | 88.4 | 0.043, 0.093 | 0.088, 0.140 | 0.4 mm at 0.007
+        4.5 | 88.4 | 0.036, 0.081 | 0.075, 0.129 | 0.4 mm at 0.007
+      the laugh at its peak (tick 60) as the page read it back: jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11; shapes of these the file does not carry: none
+        0.0 | 130.6 | 0.081, 0.106 | 0.077, 0.106 | 0.4 mm at 0.005
+        3.0 | 130.6 | 0.067, 0.092 | 0.063, 0.090 | 0.4 mm at 0.005
+        4.5 | 130.6 | 0.060, 0.084 | 0.055, 0.083 | 0.4 mm at 0.005
+  (3) THE TOOTHPICK IN THE ROW'S LAUGH: the pose read from /tmp/vh/game/src/faces/names.ts: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z; the stick 67.00 mm long, radius 3.00 mm; its inner end at (21.7, -125.1, 29.7) mm, its line runs (0.68, -0.41, 0.61)
+      A 0.0: the middle line passes 0.65 mm from the lower jaw's skin (151 triangles near), so the stick stands -2.35 mm clear of it, at 10.0 mm along; the form's points within the radius of the middle line 0 (greatest share 0.00), within twice the radius 0 (greatest share 0.00); the nearest of the form's points 22.2 mm from the line at 11.7 mm along, share 0.00
+      A 3.0: the middle line passes 0.65 mm from the lower jaw's skin (149 triangles near), so the stick stands -2.35 mm clear of it, at 10.0 mm along; the form's points within the radius of the middle line 0 (greatest share 0.00), within twice the radius 0 (greatest share 0.00); the nearest of the form's points 22.2 mm from the line at 11.7 mm along, share 0.00
+      A 4.5: the middle line passes 0.65 mm from the lower jaw's skin (149 triangles near), so the stick stands -2.35 mm clear of it, at 10.0 mm along; the form's points within the radius of the middle line 0 (greatest share 0.00), within twice the radius 0 (greatest share 0.00); the nearest of the form's points 22.2 mm from the line at 11.7 mm along, share 0.00
+
+== line10_rim_sum2.py (the corrected form)
+film (public/assets/men/vince-head.film.glb)
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (121.8, 0.105, 0.143), this tool (121.8, 0.105, 0.143): EQUAL
+  left out (own fall under 1 mm at jawOpen 1.0): 16 points: 7580 (share 0.02, 2.2 mm inside its corner, y -111.6 mm, his right), 7622 (share 0.09, 5.5 mm inside its corner, y -116.6 mm, his right), 7631 (share 0.03, 1.7 mm inside its corner, y -109.3 mm, his right), 7659 (share 0.02, 3.5 mm inside its corner, y -113.4 mm, his right), 7660 (share 0.27, 1.6 mm inside its corner, y -104.7 mm, his right), 7915 (share 0.33, 1.5 mm inside its corner, y -97.6 mm, his right), 7920 (share 0.03, 17.1 mm inside its corner, y -117.3 mm, his right), 7942 (share 1.00, 5.9 mm inside its corner, y -108.7 mm, his right), 7943 (share 1.00, 6.7 mm inside its corner, y -100.7 mm, his right), 7945 (share 0.82, 12.2 mm inside its corner, y -104.4 mm, his right), 7983 (share 0.08, 16.6 mm inside its corner, y -108.4 mm, his left), 8004 (share 0.25, 3.3 mm inside its corner, y -109.4 mm, his left), 8005 (share 1.00, 4.2 mm inside its corner, y -101.5 mm, his left), 8007 (share 1.00, 9.9 mm inside its corner, y -104.8 mm, his left), 8230 (share 0.00, 5.5 mm inside its corner, y -117.9 mm, his right), 26968 (share 0.03, 1.7 mm inside its corner, y -109.3 mm, his right)
+  the corrected form's points: 306 (96 with the whole lift, 161 named behind the lips); the fall of these 17.6 to 42.4 mm at jawOpen 1.0
+  A mm | wide mm | his left corner at 0.04, 0.076 (inside the band?) | his right corner | greatest share of a point's own fall taken back | cells of the placed opening, corner to 0.15, that showing skin covers, by what they show on the placed file
+  2.0 | 121.8 | 0.089, 0.126 (OUTSIDE, inside) | 0.082, 0.095 | 0.16 | the skin behind the lips 517 (20.7 mm2), gums 75 (3.0 mm2), mouth_interior 13 (0.5 mm2)
+  2.5 | 121.8 | 0.085, 0.123 (inside, inside) | 0.079, 0.092 | 0.20 | the skin behind the lips 623 (24.9 mm2), gums 95 (3.8 mm2), mouth_interior 34 (1.4 mm2)
+  3.0 | 121.8 | 0.080, 0.118 (inside, inside) | 0.074, 0.087 | 0.24 | the skin behind the lips 716 (28.6 mm2), gums 115 (4.6 mm2), mouth_interior 70 (2.8 mm2)
+  3.5 | 121.8 | 0.077, 0.115 (inside, inside) | 0.071, 0.084 | 0.28 | the skin behind the lips 804 (32.2 mm2), gums 136 (5.4 mm2), mouth_interior 110 (4.4 mm2)
+  4.0 | 121.8 | 0.072, 0.110 (inside, inside) | 0.066, 0.079 | 0.32 | the skin behind the lips 867 (34.7 mm2), mouth_interior 174 (7.0 mm2), gums 162 (6.5 mm2)
+  4.5 | 121.8 | 0.069, 0.107 (inside, inside) | 0.062, 0.076 | 0.36 | the skin behind the lips 906 (36.2 mm2), mouth_interior 261 (10.4 mm2), gums 184 (7.4 mm2)
+
+rough (public/assets/men/vince-head.rough.glb)
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (119.8, 0.112, 0.152), this tool (119.8, 0.112, 0.152): EQUAL
+  left out (own fall under 1 mm at jawOpen 1.0): 6 points: 2382 (share 0.00, 0.1 mm inside its corner, y -97.7 mm, his right), 2387 (share 0.22, 15.6 mm inside its corner, y -117.4 mm, his right), 2390 (share 0.03, 17.1 mm inside its corner, y -108.4 mm, his right), 2406 (share 1.00, 5.1 mm inside its corner, y -101.2 mm, his right), 2444 (share 0.05, 2.5 mm inside its corner, y -109.9 mm, his left), 2445 (share 0.94, 3.4 mm inside its corner, y -101.9 mm, his left)
+  the corrected form's points: 42 (8 with the whole lift, 15 named behind the lips); the fall of these 13.9 to 41.3 mm at jawOpen 1.0
+  A mm | wide mm | his left corner at 0.04, 0.076 (inside the band?) | his right corner | greatest share of a point's own fall taken back | cells of the placed opening, corner to 0.15, that showing skin covers, by what they show on the placed file
+  2.0 | 119.8 | 0.098, 0.137 (OUTSIDE, OUTSIDE) | 0.092, 0.135 | 0.15 | the skin behind the lips 379 (15.2 mm2), gums 156 (6.2 mm2), mouth_interior 59 (2.4 mm2)
+  2.5 | 119.8 | 0.095, 0.134 (OUTSIDE, OUTSIDE) | 0.088, 0.132 | 0.18 | the skin behind the lips 441 (17.6 mm2), gums 196 (7.8 mm2), mouth_interior 104 (4.2 mm2)
+  3.0 | 119.8 | 0.092, 0.130 (OUTSIDE, inside) | 0.085, 0.129 | 0.22 | the skin behind the lips 489 (19.6 mm2), gums 238 (9.5 mm2), mouth_interior 163 (6.5 mm2)
+  3.5 | 119.8 | 0.088, 0.127 (OUTSIDE, inside) | 0.082, 0.124 | 0.25 | the skin behind the lips 524 (21.0 mm2), gums 278 (11.1 mm2), mouth_interior 233 (9.3 mm2)
+  4.0 | 119.8 | 0.085, 0.124 (inside, inside) | 0.078, 0.120 | 0.29 | the skin behind the lips 556 (22.2 mm2), gums 319 (12.8 mm2), mouth_interior 307 (12.3 mm2)
+  4.5 | 119.8 | 0.082, 0.119 (inside, inside) | 0.075, 0.117 | 0.33 | the skin behind the lips 585 (23.4 mm2), mouth_interior 383 (15.3 mm2), gums 360 (14.4 mm2)
