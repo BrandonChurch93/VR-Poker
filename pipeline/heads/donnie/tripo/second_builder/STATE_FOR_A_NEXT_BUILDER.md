@@ -657,3 +657,9 @@ State at 12:29 PM MT, Dec 9:
   that the names match): proofs in this commit. Nothing built.
   Waiting on m502's two answers from the clerk; next queue
   number 1007.
+
+- 12:34 AM MT, Dec 10: heartbeat. Mail to the lead 12:20 AM (the
+  standing folder, 573fd8d92). Scratch cleared 12:20 AM: h2's
+  stills /dev/shm/x/rr.h2 and rr3.h2 (h2's heads and fits are
+  kept in /dev/shm/t and /dev/shm/f). m502: no answer yet.
+  Nothing built; no queue job runs.
