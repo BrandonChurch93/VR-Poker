@@ -2210,3 +2210,59 @@ view: an edge set off sideways by under 2.6 mm (under 4.4 px at 26.3 by my divis
 My list by the seat's px where his file stands nearer by over 3 mm at 26.3 (MEASURED, the 2:28 AM read): rough hairline 1,187;
 rough brows 986 and 603; rough ears 878; film brows 322 and 187 (NOT MET by name; b3 and b4 red); film hairline 316; film ears 70.
 STATED: the next worst item is the ROUGH's hairline. UNKNOWN from which seats and at how many px the rough is drawn in the film.
+
+### A number of mine taken back, and the next item in words with bars (3:27 AM MT, Dec 10; B5770 (3); NO build)
+
+MEASURED (job 1035 from the clean commit 887737d0b, 0 files differing in each record; proofs
+`his_points_to_a_heads_triangles_laid_close_standing_film_and_rough.json`,
+`his_front_before_a_heads_front_by_cells_standing_rough.json`, `brow_move_arithmetic_on_the_points_standing_rough.json`):
+his seen points to each head file's triangles, every triangle laid as places 0.2 mm apart:
+
+| head, part | his seen points | median, 95th, greatest mm | over 1 mm | over 2 mm | over 3 mm | the head file there |
+|---|---|---|---|---|---|---|
+| film hairline | 92,432 | 0.10, 0.30, 2.57 | 420 | 24 | 0 | hair 1,390 points; head 404 |
+| rough hairline | 92,432 | 0.50, 1.45, 3.44 | 15,223 | 1,231 | 29 in 7 places | head 344 points, 640 triangles, side 12.9 mm |
+| film brows | 13,214 | 0.60, 3.10, 5.15 | 4,972 | 2,245 | 709 in ONE place | head 358 points, 584 triangles, side 4.38 mm |
+| rough brows | 13,214 | 2.00, 4.92, 6.24 | 9,211 | 6,598 | 3,913 in 4 places | head 74 points, 138 triangles, side 8.8 mm |
+
+TAKEN BACK: my 2:15 AM read gave the rough's hairline 317 of his points over 3 mm and 7.21 mm at the greatest. That reader looks
+only at the triangles touching the 6 nearest points (it says so: an upper reading); on the rough's long triangles it read over.
+Laid close the rough's hairline reads 29 points over 3 mm, greatest 3.44 mm. The brows' numbers of that reader hold (film 720
+there, 709 here; rough 3,938 there, 3,913 here). Its ROUGH EARS number (6,138 over 3 mm) is NOT read close: UNKNOWN.
+So the line above that names the rough's hairline as the next worst item is taken back. The seat's 1,187 px there are edges and
+outlines set off by under 3.44 mm, as the film's lock.
+
+THE NEXT ITEM: the rough's brows. The 4 places over 3 mm: 2,716 points at 54.3, 30.1, 16.5 (his left; to 6.24 mm); 930 at
+-46.2, 29.9, 22.6; 163 at -22.9, 31.2, 27.1; 104 at 20.1, 29.3, 27.9. From the front, cells of 0.5 mm in each brow's box of 5,104:
+his front before the rough's by over 3 mm in 1,277 (his left) and 696 (his right), by over 1 mm in 2,058 and 1,733; the rough's
+before his by over 1 mm in 225 and 203, by over 3 mm in 0 and 0. From the seat at 26.3 (the 2:28 AM read): his nearer by over
+3 mm in 986 and 603 px; the rough nearer by over 1 mm in 161 and 151, by over 3 mm in 0 and 0.
+The arithmetic on the rough (in memory, no file written), seven states:
+
+| rule | points moved | turned over | his before ours over 3 mm | ours before his over 1 mm, over 3 mm |
+|---|---|---|---|---|
+| standing | 0 | none | 1,277, 696 | 225, 203; 0, 0 |
+| A, the found points onto his front | 27 | 0, 0, 1, 0, 0, 0, 1 | 653, 174 | 622, 711; 22, 47 |
+| E, A halved | 27 | 0 in all seven | 914, 436 | 470, 447; 0, 0 |
+| H, three quarters, spread in the boxes, a turned triangle held | 51 | 0 in all seven | 790, 448 | 616, 421; 0, 0 |
+
+**Trial b5 as words (NOT built; it waits on the lead's word):** rough alone, rule H as in b4's tool: the rough's seen brow
+points forward along z by three quarters of their gap to his front, their neighbours in the boxes by the lesser of the mean and
+three quarters of their own gap, a triangle that would turn held to its least move. Toward Brandon's file (B970), not toward
+the film (B5258). Nothing else of the file.
+Bars, written before any build, none to be moved:
+1. Triangles turned over 0 at rest, at each of the five brow shapes at 1 and at the laugh's peak; of area 0 among the moved
+   0; places split 0; against their points' normals not more than before in each state.
+2. Cells where the rough stands before his front by over 3 mm: 0 and 0.
+3. Cells where his front stands before the rough's by over 3 mm: not more than 790 and 448 (standing 1,277 and 696).
+4. Points moved outside the boxes 0; greatest move not over 3.00 mm; the rough stays 11,891 triangles, 6,677 points, 4 draws
+   (bars 14,000, 8,000, 4); its bytes the same count; normals, UV, paint, indices, shapes byte for byte.
+5. Every other part's values by part, both ways, as the standing rough.
+6. From the seat at 26.3: px where his file stands nearer by over 3 mm fewer than 986 and 603; px where the rough stands
+   nearer by over 3 mm 0 and 0 as standing. Px over 8 at rest, gl and ss: said inside the box; outside it with no light
+   casting a shadow 0.
+7. The rows on both drawers by every red value: none red that is not red on the standing head (only with the lead's word:
+   the long suite is not run on scratch).
+STATED: by the arithmetic bars 1 to 4 can be met. Bar 6's second line is UNKNOWN before a build: on the film the same rule
+(b4) read red there by 1 px at 26.3. The rule leaves 790 and 448 cells: the rough's brows would stay NOT MET by name.
+UNKNOWN: from which seats and at how many px the film draws the rough.

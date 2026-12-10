@@ -1,0 +1,713 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/his_points_to_a_heads_triangles_laid_close.py",
+ "says": "B5770 (3): his seen points of the hairline and the brows to the triangles of the standing raw film ecafd11e and the standing rough 0ede6f9a, laid close",
+ "checkout": {
+  "commit": "887737d0bfd26503a14ffc4b1ad205e1ed25d34c",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "heads": [
+  {
+   "name": "film",
+   "path": "/dev/shm/t/w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "parts": {
+    "hairline": {
+     "hisSeenPoints": 92432,
+     "medianMm": 0.1,
+     "p95Mm": 0.3,
+     "greatestMm": 2.57,
+     "over1mm": 420,
+     "over2mm": 24,
+     "over3mm": 0,
+     "draws": {
+      "eyeball_L": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      },
+      "eyeball_R": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      },
+      "hair": {
+       "pointsInTheBox": 1390,
+       "trianglesInTheBox": 2701,
+       "medianFirstSideMm": 5.11
+      },
+      "head": {
+       "pointsInTheBox": 404,
+       "trianglesInTheBox": 748,
+       "medianFirstSideMm": 7.73
+      },
+      "gums": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      },
+      "teeth_lower": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      },
+      "teeth_upper": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      }
+     },
+     "placesOver3mm": {
+      "places": 0,
+      "of10PointsOrMore": 0,
+      "pointsInThose": 0,
+      "largest": []
+     },
+     "placesOver2mm": {
+      "places": 13,
+      "of10PointsOrMore": 0,
+      "pointsInThose": 0,
+      "largest": [
+       {
+        "points": 6,
+        "atMm": [
+         6.8,
+         88.9,
+         6.5
+        ],
+        "spanMm": [
+         1.3,
+         0.1,
+         1.7
+        ],
+        "greatestMm": 2.53
+       },
+       {
+        "points": 3,
+        "atMm": [
+         -21.0,
+         80.9,
+         11.6
+        ],
+        "spanMm": [
+         1.0,
+         0.9,
+         0.4
+        ],
+        "greatestMm": 2.57
+       },
+       {
+        "points": 3,
+        "atMm": [
+         -26.7,
+         76.8,
+         12.5
+        ],
+        "spanMm": [
+         0.9,
+         0.5,
+         0.4
+        ],
+        "greatestMm": 2.4
+       },
+       {
+        "points": 3,
+        "atMm": [
+         -24.2,
+         78.5,
+         11.9
+        ],
+        "spanMm": [
+         1.4,
+         1.0,
+         0.7
+        ],
+        "greatestMm": 2.57
+       },
+       {
+        "points": 1,
+        "atMm": [
+         -38.5,
+         71.0,
+         11.1
+        ],
+        "spanMm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "greatestMm": 2.12
+       },
+       {
+        "points": 1,
+        "atMm": [
+         -32.9,
+         73.2,
+         12.5
+        ],
+        "spanMm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "greatestMm": 2.05
+       }
+      ]
+     }
+    },
+    "brows": {
+     "hisSeenPoints": 13214,
+     "medianMm": 0.6,
+     "p95Mm": 3.1,
+     "greatestMm": 5.15,
+     "over1mm": 4972,
+     "over2mm": 2245,
+     "over3mm": 709,
+     "draws": {
+      "eyeball_L": {
+       "pointsInTheBox": 21,
+       "trianglesInTheBox": 43,
+       "medianFirstSideMm": 16.07
+      },
+      "eyeball_R": {
+       "pointsInTheBox": 22,
+       "trianglesInTheBox": 49,
+       "medianFirstSideMm": 16.07
+      },
+      "hair": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      },
+      "head": {
+       "pointsInTheBox": 358,
+       "trianglesInTheBox": 584,
+       "medianFirstSideMm": 4.38
+      },
+      "gums": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      },
+      "teeth_lower": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      },
+      "teeth_upper": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      }
+     },
+     "placesOver3mm": {
+      "places": 1,
+      "of10PointsOrMore": 1,
+      "pointsInThose": 709,
+      "largest": [
+       {
+        "points": 709,
+        "atMm": [
+         60.4,
+         29.6,
+         14.0
+        ],
+        "spanMm": [
+         12.1,
+         8.4,
+         6.9
+        ],
+        "greatestMm": 5.15
+       }
+      ]
+     },
+     "placesOver2mm": {
+      "places": 6,
+      "of10PointsOrMore": 5,
+      "pointsInThose": 2244,
+      "largest": [
+       {
+        "points": 1608,
+        "atMm": [
+         57.1,
+         28.9,
+         15.4
+        ],
+        "spanMm": [
+         30.1,
+         9.8,
+         17.8
+        ],
+        "greatestMm": 5.15
+       },
+       {
+        "points": 261,
+        "atMm": [
+         -66.0,
+         27.6,
+         10.6
+        ],
+        "spanMm": [
+         8.6,
+         4.2,
+         7.8
+        ],
+        "greatestMm": 2.81
+       },
+       {
+        "points": 210,
+        "atMm": [
+         -22.8,
+         31.8,
+         26.6
+        ],
+        "spanMm": [
+         7.3,
+         4.2,
+         2.8
+        ],
+        "greatestMm": 3.0
+       },
+       {
+        "points": 108,
+        "atMm": [
+         -48.7,
+         27.4,
+         22.4
+        ],
+        "spanMm": [
+         6.9,
+         1.9,
+         2.8
+        ],
+        "greatestMm": 2.56
+       },
+       {
+        "points": 57,
+        "atMm": [
+         -22.6,
+         23.1,
+         27.0
+        ],
+        "spanMm": [
+         3.6,
+         2.1,
+         1.5
+        ],
+        "greatestMm": 2.24
+       },
+       {
+        "points": 1,
+        "atMm": [
+         21.9,
+         31.5,
+         27.4
+        ],
+        "spanMm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "greatestMm": 2.0
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "rough",
+   "path": "/dev/shm/t/w7.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "parts": {
+    "hairline": {
+     "hisSeenPoints": 92432,
+     "medianMm": 0.5,
+     "p95Mm": 1.45,
+     "greatestMm": 3.44,
+     "over1mm": 15223,
+     "over2mm": 1231,
+     "over3mm": 29,
+     "draws": {
+      "eyeball_L": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      },
+      "eyeball_R": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      },
+      "head": {
+       "pointsInTheBox": 344,
+       "trianglesInTheBox": 640,
+       "medianFirstSideMm": 12.9
+      },
+      "mouth": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      }
+     },
+     "placesOver3mm": {
+      "places": 7,
+      "of10PointsOrMore": 1,
+      "pointsInThose": 11,
+      "largest": [
+       {
+        "points": 11,
+        "atMm": [
+         78.7,
+         72.3,
+         -27.9
+        ],
+        "spanMm": [
+         2.8,
+         1.8,
+         0.8
+        ],
+        "greatestMm": 3.44
+       },
+       {
+        "points": 6,
+        "atMm": [
+         -11.3,
+         90.8,
+         7.7
+        ],
+        "spanMm": [
+         1.3,
+         1.3,
+         0.7
+        ],
+        "greatestMm": 3.13
+       },
+       {
+        "points": 5,
+        "atMm": [
+         -3.0,
+         120.0,
+         8.0
+        ],
+        "spanMm": [
+         0.3,
+         2.5,
+         0.2
+        ],
+        "greatestMm": 3.08
+       },
+       {
+        "points": 3,
+        "atMm": [
+         -82.1,
+         74.5,
+         -31.9
+        ],
+        "spanMm": [
+         0.3,
+         0.4,
+         0.1
+        ],
+        "greatestMm": 3.12
+       },
+       {
+        "points": 2,
+        "atMm": [
+         6.9,
+         89.6,
+         7.7
+        ],
+        "spanMm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "greatestMm": 3.22
+       },
+       {
+        "points": 1,
+        "atMm": [
+         -15.5,
+         86.3,
+         10.0
+        ],
+        "spanMm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "greatestMm": 3.44
+       }
+      ]
+     },
+     "placesOver2mm": {
+      "places": 23,
+      "of10PointsOrMore": 16,
+      "pointsInThose": 1206,
+      "largest": [
+       {
+        "points": 287,
+        "atMm": [
+         5.8,
+         120.3,
+         8.0
+        ],
+        "spanMm": [
+         5.8,
+         19.5,
+         2.8
+        ],
+        "greatestMm": 2.46
+       },
+       {
+        "points": 171,
+        "atMm": [
+         -2.7,
+         120.1,
+         7.6
+        ],
+        "spanMm": [
+         4.0,
+         16.1,
+         1.7
+        ],
+        "greatestMm": 3.08
+       },
+       {
+        "points": 163,
+        "atMm": [
+         44.2,
+         111.9,
+         -3.7
+        ],
+        "spanMm": [
+         7.8,
+         10.1,
+         1.5
+        ],
+        "greatestMm": 2.92
+       },
+       {
+        "points": 116,
+        "atMm": [
+         78.9,
+         73.8,
+         -26.1
+        ],
+        "spanMm": [
+         5.2,
+         5.2,
+         4.9
+        ],
+        "greatestMm": 3.44
+       },
+       {
+        "points": 79,
+        "atMm": [
+         4.7,
+         90.9,
+         14.3
+        ],
+        "spanMm": [
+         4.3,
+         12.9,
+         7.7
+        ],
+        "greatestMm": 2.27
+       },
+       {
+        "points": 79,
+        "atMm": [
+         -58.9,
+         76.7,
+         -0.0
+        ],
+        "spanMm": [
+         6.7,
+         3.0,
+         4.0
+        ],
+        "greatestMm": 2.32
+       }
+      ]
+     }
+    },
+    "brows": {
+     "hisSeenPoints": 13214,
+     "medianMm": 2.0,
+     "p95Mm": 4.92,
+     "greatestMm": 6.24,
+     "over1mm": 9211,
+     "over2mm": 6598,
+     "over3mm": 3913,
+     "draws": {
+      "eyeball_L": {
+       "pointsInTheBox": 8,
+       "trianglesInTheBox": 14,
+       "medianFirstSideMm": 22.31
+      },
+      "eyeball_R": {
+       "pointsInTheBox": 6,
+       "trianglesInTheBox": 11,
+       "medianFirstSideMm": 21.34
+      },
+      "head": {
+       "pointsInTheBox": 74,
+       "trianglesInTheBox": 138,
+       "medianFirstSideMm": 8.8
+      },
+      "mouth": {
+       "pointsInTheBox": 0,
+       "trianglesInTheBox": 0,
+       "medianFirstSideMm": 0.0
+      }
+     },
+     "placesOver3mm": {
+      "places": 4,
+      "of10PointsOrMore": 4,
+      "pointsInThose": 3913,
+      "largest": [
+       {
+        "points": 2716,
+        "atMm": [
+         54.3,
+         30.1,
+         16.5
+        ],
+        "spanMm": [
+         34.0,
+         8.7,
+         18.9
+        ],
+        "greatestMm": 6.24
+       },
+       {
+        "points": 930,
+        "atMm": [
+         -46.2,
+         29.9,
+         22.6
+        ],
+        "spanMm": [
+         15.7,
+         7.4,
+         6.2
+        ],
+        "greatestMm": 4.17
+       },
+       {
+        "points": 163,
+        "atMm": [
+         -22.9,
+         31.2,
+         27.1
+        ],
+        "spanMm": [
+         5.8,
+         5.8,
+         2.3
+        ],
+        "greatestMm": 3.42
+       },
+       {
+        "points": 104,
+        "atMm": [
+         20.1,
+         29.3,
+         27.9
+        ],
+        "spanMm": [
+         3.9,
+         5.4,
+         1.4
+        ],
+        "greatestMm": 3.44
+       }
+      ]
+     },
+     "placesOver2mm": {
+      "places": 5,
+      "of10PointsOrMore": 5,
+      "pointsInThose": 6598,
+      "largest": [
+       {
+        "points": 3346,
+        "atMm": [
+         53.5,
+         29.8,
+         16.6
+        ],
+        "spanMm": [
+         38.2,
+         9.9,
+         21.4
+        ],
+        "greatestMm": 6.24
+       },
+       {
+        "points": 1821,
+        "atMm": [
+         -45.3,
+         30.0,
+         22.5
+        ],
+        "spanMm": [
+         23.5,
+         9.7,
+         10.0
+        ],
+        "greatestMm": 4.17
+       },
+       {
+        "points": 650,
+        "atMm": [
+         -23.2,
+         28.8,
+         26.9
+        ],
+        "spanMm": [
+         10.2,
+         11.7,
+         3.2
+        ],
+        "greatestMm": 3.42
+       },
+       {
+        "points": 521,
+        "atMm": [
+         20.8,
+         28.8,
+         27.4
+        ],
+        "spanMm": [
+         10.0,
+         9.8,
+         2.7
+        ],
+        "greatestMm": 3.44
+       },
+       {
+        "points": 260,
+        "atMm": [
+         -65.7,
+         27.5,
+         10.8
+        ],
+        "spanMm": [
+         9.1,
+         3.9,
+         8.4
+        ],
+        "greatestMm": 2.95
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

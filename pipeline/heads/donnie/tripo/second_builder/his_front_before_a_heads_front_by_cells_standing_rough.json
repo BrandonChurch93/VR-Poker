@@ -1,0 +1,130 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/his_front_before_a_heads_front_by_cells.py",
+ "says": "B5770 (3): where his front stands before the standing rough's front 0ede6f9a, in the brows' boxes",
+ "checkout": {
+  "commit": "887737d0bfd26503a14ffc4b1ad205e1ed25d34c",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "rule": "gap of a cell = his frontmost z minus the head file's frontmost z (mm); a cell is 0.5 mm by 0.5 mm",
+ "heads": [
+  {
+   "name": "rough",
+   "file": {
+    "path": "/dev/shm/t/w7.rough.glb",
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+   },
+   "parts": {
+    "browHisLeft": {
+     "cellsBothCover": 5104,
+     "gapOver1mm": 2058,
+     "gapOver3mm": 1277,
+     "gapUnderMinus1mm": 225,
+     "gapUnderMinus3mm": 0,
+     "placesOver3mm": 3,
+     "largest": [
+      {
+       "cells": 1177,
+       "areaMm2": 294.25,
+       "boxMm": [
+        32.5,
+        24.5,
+        70.0,
+        34.0
+       ],
+       "meanGapMm": 5.05,
+       "greatestGapMm": 7.56,
+       "headsSeenPointsInTheBox": 6,
+       "meanSpacingOfThemMm": 7.71
+      },
+      {
+       "cells": 96,
+       "areaMm2": 24.0,
+       "boxMm": [
+        17.5,
+        26.5,
+        22.5,
+        32.5
+       ],
+       "meanGapMm": 3.25,
+       "greatestGapMm": 3.55,
+       "headsSeenPointsInTheBox": 0,
+       "meanSpacingOfThemMm": null
+      },
+      {
+       "cells": 4,
+       "areaMm2": 1.0,
+       "boxMm": [
+        67.5,
+        24.0,
+        69.5,
+        24.5
+       ],
+       "meanGapMm": 3.1,
+       "greatestGapMm": 3.21,
+       "headsSeenPointsInTheBox": 0,
+       "meanSpacingOfThemMm": null
+      }
+     ],
+     "headsSeenPointsInTheBrowsBox": 33
+    },
+    "browHisRight": {
+     "cellsBothCover": 5104,
+     "gapOver1mm": 1733,
+     "gapOver3mm": 696,
+     "gapUnderMinus1mm": 203,
+     "gapUnderMinus3mm": 0,
+     "placesOver3mm": 6,
+     "largest": [
+      {
+       "cells": 416,
+       "areaMm2": 104.0,
+       "boxMm": [
+        -55.0,
+        26.0,
+        -37.5,
+        34.0
+       ],
+       "meanGapMm": 3.73,
+       "greatestGapMm": 4.86,
+       "headsSeenPointsInTheBox": 2,
+       "meanSpacingOfThemMm": 8.37
+      },
+      {
+       "cells": 155,
+       "areaMm2": 38.75,
+       "boxMm": [
+        -28.5,
+        26.5,
+        -19.5,
+        34.0
+       ],
+       "meanGapMm": 3.52,
+       "greatestGapMm": 4.33,
+       "headsSeenPointsInTheBox": 0,
+       "meanSpacingOfThemMm": null
+      },
+      {
+       "cells": 106,
+       "areaMm2": 26.5,
+       "boxMm": [
+        -70.0,
+        25.5,
+        -60.5,
+        29.5
+       ],
+       "meanGapMm": 3.44,
+       "greatestGapMm": 4.11,
+       "headsSeenPointsInTheBox": 2,
+       "meanSpacingOfThemMm": 4.36
+      }
+     ],
+     "headsSeenPointsInTheBrowsBox": 38
+    }
+   }
+  }
+ ]
+}
