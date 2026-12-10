@@ -1,0 +1,49 @@
+# an.py: B5760 (b) after: the film man's 4,620 cuts beside the rough man's, on 3216b9ca and ff16c96a
+import json
+P=['hand_R','hand_L','hold R','hold L']
+def load(p): return {r['label']:r['steps'] for r in json.load(open(p))}
+ff=load('pos.ff.film.json'); b2=load('pos.b2.film.json'); fr=load('pos.ff.rough.json'); r3=load('/tmp/k/b5748/pos.build3.json'); rb=load('/tmp/k/b5748/pos.base.json')
+def most(d,name):
+    for p in P:
+        best=(0,'',0)
+        for l,st in d.items():
+            for s in st:
+                v=s['mm'].get(p,0)
+                if v>best[0]: best=(v,l,int(s['step']))
+        print(f'  {name} {p}: largest step {best[0]:.2f} mm at cut{best[2]:+d} of {best[1]}')
+def apart(a,b):
+    n=0; worst=0; steps=0
+    for l in a:
+        d=0
+        for sa,sb in zip(a[l],b[l]):
+            for p in P:
+                x=max(abs(u-v) for u,v in zip(sa['pos'][p],sb['pos'][p]))
+                if x>0.001: d=max(d,x); steps+=1
+        if d>0: n+=1; worst=max(worst,d)
+    return n,steps,worst
+print('cuts read:',len(ff),len(b2),len(fr))
+print('LARGEST STEP, each part (mm since the step before; the bar is over 60 and over its own by 60)')
+most(b2,'3216b9ca film'); most(ff,'ff16c96a film'); most(rb,'3216b9ca rough'); most(r3,'ff16c96a rough')
+n,s,w=apart(fr,r3); print(f'PROBE NULL: ff16c96a rough by this probe against the 1:52 AM read: {n} of {len(fr)} cuts with a place apart by more than 0.001 mm (most {w:.4f} mm)')
+n,s,w=apart(ff,b2); print(f'FILM, ff16c96a against 3216b9ca: {n} of {len(ff)} cuts with a place apart by more than 0.001 mm ({s} part-steps; most {w:.2f} mm on an axis)')
+n,s,w=apart(r3,rb); print(f'ROUGH, ff16c96a against 3216b9ca: {n} of {len(r3)} cuts apart ({s} part-steps; most {w:.2f} mm on an axis)')
+n,s,w=apart(ff,r3); print(f'ff16c96a, FILM against ROUGH: {n} of {len(ff)} cuts apart ({s} part-steps; most {w:.2f} mm on an axis)')
+for p in P:
+    c=0;w=0
+    for l in ff:
+        d=0
+        for sa,sb in zip(ff[l],r3[l]):
+            d=max(d,max(abs(u-v) for u,v in zip(sa['pos'][p],sb['pos'][p])))
+        if d>0.001: c+=1; w=max(w,d)
+    print(f'  {p}: {c} cuts apart, most {w:.2f} mm on an axis')
+for name,d in (('3216b9ca film',b2),('ff16c96a film',ff),('3216b9ca rough',rb),('ff16c96a rough',r3)):
+    for lo in (50,55):
+        c=set()
+        for l,st in d.items():
+            for s in st:
+                if any(s['mm'].get(p,0)>lo for p in P): c.add(l)
+        print(f'  {name}: cuts with any part\'s step over {lo} mm (not taking its own away): {len(c)}')
+L='"shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3'
+print('THE STRIP\'S CUT, left wrist mm: step | film 3216b9ca | film ff16c96a | rough 3216b9ca | rough ff16c96a; hold L the same four')
+for i in range(1,11):
+    print('  cut%+d | %s | %s'%(i-1,' | '.join('%.2f'%d[L][i]['mm']['hand_L'] for d in (b2,ff,rb,r3)),' | '.join('%.2f'%d[L][i]['mm']['hold L'] for d in (b2,ff,rb,r3))))

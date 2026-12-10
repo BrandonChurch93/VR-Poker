@@ -1,0 +1,144 @@
+// near: every part-step more than OVER_NEAR mm over the plain cut's own is listed (the big places file is not written).
+// B5760 (b) after: the same probe, the man joined from the tier named in OVER_TIER (film or rough); no file of the tree changed.
+// B5748 (2) null row: the same cuts, each part's place on every drawn step kept to 0.0001 mm; needs no read lines.
+// B5748 (1), scratch probe (the wrist guard's way on every step of every cut; from the B5708 probe)
+// B5708 (2), scratch probe (Sal's scene second): tests/scene.sal.idle-sipcut row 1's own read, every cut over its bar listed,
+// then each such cut drawn again step by step from the sip's first step, with the guards' numbers the scratch line hands out.
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, type Before, type Ctx } from "../src/core/world";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { system as tableSystem } from "../src/scenes/table";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+
+const MOST_MM = 60;
+const START_STEPS = 9;
+const IDLE_STEPS = [1, 2, 3, 4, 5, 6, 7];
+const SIPS = [0, 1, 2];
+// The row's own list, read out of the row's file so that it is the same list.
+const src = readFileSync("tests/scene.sal.idle-sipcut.test.ts", "utf8");
+const ENDED: { action: string; variant: number; steps: number }[] = [...src.matchAll(/\{ action: "([^"]+)", variant: (\d+), steps: (\d+) \}/g)].map((m) => ({ action: m[1]!, variant: Number(m[2]), steps: Number(m[3]) }));
+type Part = "hand_R" | "hand_L" | "hold R" | "hold L";
+const PARTS: readonly Part[] = ["hand_R", "hand_L", "hold R", "hold L"];
+const KEEP = process.env.OVER_KEEP ?? "";
+const TAG = process.env.OVER_TAG ?? "x";
+const TIER = (process.env.OVER_TIER ?? "rough") as "rough" | "film";
+
+describe.skipIf(!builtOnDisk(TIER))("probe: the cuts over the bar", () => {
+  it("prints", async () => {
+    const man = await joinFromDisk(TIER);
+    const plainMan = await joinFromDisk(TIER);
+    seatSal(man, config);
+    seatSal(plainMan, config);
+    const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const world = emptyWorld(config, 2);
+    const plainWorld = emptyWorld(config, 2);
+    tableSystem.init(world, ctx);
+    tableSystem.init(plainWorld, ctx);
+    const partsOf = (m: typeof man): Record<Part, THREE.Object3D> => ({ hand_R: m.root.getObjectByName("hand_R")!, hand_L: m.root.getObjectByName("hand_L")!, "hold R": m.body.holds.R as unknown as THREE.Object3D, "hold L": m.body.holds.L as unknown as THREE.Object3D });
+    const parts = partsOf(man);
+    const plainParts = partsOf(plainMan);
+    const vec = (): Record<Part, THREE.Vector3> => ({ hand_R: new THREE.Vector3(), hand_L: new THREE.Vector3(), "hold R": new THREE.Vector3(), "hold L": new THREE.Vector3() });
+    const cur = vec();
+    const prev = vec();
+    const since = 2000;
+    const out: string[] = [];
+    interface Cut { ended: { action: string; variant: number; steps: number }; idleSteps: number; sip: number; sipSteps: number; label: string; overs: string[]; own: Record<Part, number[]> }
+    const cuts = new Map<string, Cut>();
+    let all = 0;
+    const recs: { label: string; steps: Record<string, unknown>[] }[] = [];
+    const NEAR_MM = Number(process.env.OVER_NEAR ?? "50");
+    const near: { over: number; say: string }[] = [];
+    let steps = 0;
+    const byPart: Record<Part, Set<string>> = { hand_R: new Set(), hand_L: new Set(), "hold R": new Set(), "hold L": new Set() };
+    let most = { mm: 0, say: "" };
+    const want: string[] | null = KEEP && existsSync(KEEP) ? (JSON.parse(readFileSync(KEEP, "utf8")) as string[]) : null;
+    for (const sip of SIPS) {
+      for (let sipSteps = 1; sipSteps <= 7; sipSteps++) {
+        const own: Record<Part, number[]> = { hand_R: [], hand_L: [], "hold R": [], "hold L": [] };
+        {
+          const sipAt = since + 4000;
+          const cutAt = sipAt + sipSteps * k;
+          const longIdle: Before = { action: "idle", variant: 0, since, line: null, lineSince: -1 };
+          const sipB: Before = { action: "sip", variant: sip, since: sipAt, line: null, lineSince: -1 };
+          for (let tick = cutAt - k; tick <= cutAt + START_STEPS * k; tick += k) {
+            plainWorld.tick = tick;
+            const ps = plainWorld.men.Sal as unknown as Record<string, unknown>;
+            if (tick < cutAt) Object.assign(ps, { action: "sip", variant: sip, actionSince: sipAt, actionUntil: sipAt + 4000, cut: false, cutOf: null, before: longIdle, befores: [longIdle], homing: null });
+            else Object.assign(ps, { action: "idle", variant: 0, actionSince: cutAt, actionUntil: cutAt + 4000, cut: true, cutOf: sipB, before: sipB, befores: [sipB, longIdle], homing: { ...sipB, cutAt } });
+            plainMan.drawAt(plainWorld, tick);
+            for (const p of PARTS) {
+              plainParts[p].getWorldPosition(cur[p]);
+              if (tick >= cutAt) own[p].push(cur[p].distanceTo(prev[p]) * 1000);
+              prev[p].copy(cur[p]);
+            }
+          }
+        }
+        for (const ended of ENDED) {
+          for (const idleSteps of IDLE_STEPS) {
+            if (idleSteps + sipSteps >= 9) continue;
+            all++;
+            const idleAt = since + ended.steps * k;
+            const sipAt = idleAt + idleSteps * k;
+            const cutAt = sipAt + sipSteps * k;
+            const endedB: Before = { action: ended.action, variant: ended.variant, since, line: null, lineSince: -1 };
+            const idleB: Before = { action: "idle", variant: 0, since: idleAt, line: null, lineSince: -1 };
+            const sipB: Before = { action: "sip", variant: sip, since: sipAt, line: null, lineSince: -1 };
+            const label = `"${ended.action}" variant ${ended.variant}, the idle ${idleSteps} steps, sip variant ${sip} cut on its step ${sipSteps}`;
+            let hasPrev = false;
+            const rec: { label: string; steps: Record<string, unknown>[] } = { label, steps: [] };
+            recs.push(rec);
+            for (let tick = cutAt - k; tick <= cutAt + START_STEPS * k; tick += k) {
+              world.tick = tick;
+              const s = world.men.Sal as unknown as Record<string, unknown>;
+              if (tick < cutAt) Object.assign(s, { action: "sip", variant: sip, actionSince: sipAt, actionUntil: sipAt + 4000, cut: false, cutOf: null, before: idleB, befores: [idleB, endedB], homing: null });
+              else Object.assign(s, { action: "idle", variant: 0, actionSince: cutAt, actionUntil: cutAt + 4000, cut: true, cutOf: sipB, before: sipB, befores: [sipB, idleB, endedB], homing: { ...sipB, cutAt } });
+              (globalThis as unknown as { __wg?: unknown[] }).__wg = [];
+              man.drawAt(world, tick);
+              const wg = (globalThis as unknown as { __wg?: Record<string, unknown>[] }).__wg ?? [];
+              (globalThis as unknown as { __wg?: unknown[] }).__wg = undefined;
+              const stepRec: Record<string, unknown> = { step: (tick - cutAt) / k, wg: wg.filter((e) => e.end !== "none"), calls: wg.length, mm: {} as Record<string, number>, over: [] as string[], pos: {} as Record<string, number[]> };
+              rec.steps.push(stepRec);
+              for (const p of PARTS) {
+                parts[p].getWorldPosition(cur[p]);
+                (stepRec.pos as Record<string, number[]>)[p] = [cur[p].x, cur[p].y, cur[p].z].map((v) => Math.round(v * 1e7) / 1e4);
+                if (hasPrev) (stepRec.mm as Record<string, number>)[p] = Number((cur[p].distanceTo(prev[p]) * 1000).toFixed(2));
+                if (hasPrev) {
+                  const mm = cur[p].distanceTo(prev[p]) * 1000;
+                  const step = (tick - cutAt) / k;
+                  const ownMm = own[p][step] ?? 0;
+                  if (mm - ownMm > NEAR_MM) near.push({ over: mm - ownMm, say: `${label}: ${p} ${mm.toFixed(2)} mm (own ${ownMm.toFixed(2)}, over its own by ${(mm - ownMm).toFixed(2)}) in the idle's step ${step}` });
+                  if (mm > MOST_MM && mm > ownMm + MOST_MM) {
+                    steps++;
+                    (stepRec.over as string[]).push(p);
+                    byPart[p].add(label);
+                    const c = cuts.get(label) ?? { ended, idleSteps, sip, sipSteps, label, overs: [], own: { hand_R: own.hand_R.slice(), hand_L: own.hand_L.slice(), "hold R": own["hold R"].slice(), "hold L": own["hold L"].slice() } };
+                    c.overs.push(`${p} ${mm.toFixed(1)} mm (own ${ownMm.toFixed(1)}) in the idle's step ${step}`);
+                    cuts.set(label, c);
+                    if (mm - ownMm > most.mm) most = { mm: mm - ownMm, say: `${label}: ${p} ${mm.toFixed(1)} mm (own ${ownMm.toFixed(1)}) in the idle's step ${step}` };
+                  }
+                }
+                prev[p].copy(cur[p]);
+              }
+              hasPrev = true;
+            }
+            if (want && want.includes(label) && !cuts.has(label)) cuts.set(label, { ended, idleSteps, sip, sipSteps, label, overs: [], own: { hand_R: own.hand_R.slice(), hand_L: own.hand_L.slice(), "hold R": own["hold R"].slice(), "hold L": own["hold L"].slice() } });
+          }
+        }
+      }
+    }
+    const overCuts = [...cuts.values()].filter((c) => c.overs.length > 0);
+    out.push(`COUNT ${overCuts.length} of ${all} cuts over the bar (${steps} steps): ${PARTS.map((p) => `${p} in ${byPart[p].size}`).join(", ")}; the largest over its own: ${most.say || "none"}`);
+    near.sort((x, y) => y.over - x.over);
+    writeFileSync(`/tmp/k/b5760f/near.${TAG}.txt`, `${TIER}: ${near.length} part-steps more than ${NEAR_MM} mm over the plain cut's own (the bar: over 60 and more than 60 over its own)\n` + near.map((n) => n.say).join("\n") + "\n");
+    writeFileSync(`/tmp/k/b5760f/pos.${TAG}.count.txt`, out.join("\n") + "\n");
+    console.log("WG " + out[0]);
+    expect(out.length).toBeGreaterThan(0);
+    man.dispose();
+    plainMan.dispose();
+  }, 900_000);
+});

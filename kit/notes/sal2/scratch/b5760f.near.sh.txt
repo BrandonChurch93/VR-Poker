@@ -1,0 +1,14 @@
+#!/bin/bash
+# near.sh: B5760 (b) after: on the tree as it stands, film then rough: every part-step more than 50 mm over the plain cut's own
+cd /home/user/workspace/vr; D=/tmp/k/b5760f
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+: > $D/near.state
+for t in film rough; do
+  cp $D/zz.near.test.ts tests/zz.near.test.ts
+  echo "START $t $(git rev-parse --short HEAD) $(now)" >> $D/near.state
+  OVER_TIER=$t OVER_TAG=ff.$t npx vitest run tests/zz.near.test.ts --project unit > $D/near.$t.log 2>&1
+  echo "EXIT $? $t $(now)" >> $D/near.state
+  rm -f tests/zz.near.test.ts
+done
+echo "ALLDONE status $(git status --short | wc -l)" >> $D/near.state

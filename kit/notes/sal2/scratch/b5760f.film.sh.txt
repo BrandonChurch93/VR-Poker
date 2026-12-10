@@ -1,0 +1,19 @@
+#!/bin/bash
+# film.sh: B5760 (b) after: the 4,620 cuts read on the film man (and the rough again as the probe's own null) on ff16c96a, then 3216b9ca; one probe at a time
+cd /home/user/workspace/vr; D=/tmp/k/b5760f
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+: > $D/state
+run() { # <tier> <tag>
+  cp $D/zz.posf.test.ts tests/zz.posf.test.ts
+  echo "START $2 $1 $(git rev-parse --short HEAD) $(now)" >> $D/state
+  OVER_TIER=$1 OVER_TAG=$2 npx vitest run tests/zz.posf.test.ts --project unit > $D/$2.log 2>&1
+  echo "EXIT $? $2 $(now)" >> $D/state
+  rm -f tests/zz.posf.test.ts
+}
+run film ff.film
+run rough ff.rough
+git checkout -q --detach 3216b9caff04cf223a4c9e265459910c71291333 || { echo "CHECKOUT FAILED" >> $D/state; exit 1; }
+run film b2.film
+git checkout -q agent/sal2-wrist-trial; echo "BACK $(git rev-parse HEAD) status $(git status --short | wc -l) $(now)" >> $D/state
+echo ALLDONE >> $D/state
