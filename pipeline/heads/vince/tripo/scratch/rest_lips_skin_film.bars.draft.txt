@@ -1,0 +1,37 @@
+rest_lips_skin_film.bars.draft.txt -- Vince's head, FILM tier alone: A DRAFT, NOT IN FORCE, for the lead to read (Report 141's question):
+a SECOND FORM on line 6 of the standing list. Written by /root/vince_head_second, clock read 3:21:58 AM MT, Dec 10, 2026.
+Words alone. No tool, no sum, no make, no test and no draw of this form exists. It opens only by the lead's word; if he opens it,
+its heading is struck and no word of a bar is changed (as rough_fold_swap.bars.txt was opened by B5571 (12)).
+The film file is 9,989,532 B against a limit of 10,000,000 B (spare 10,468 B).
+
+WHAT IS IN SIGHT AS THIS IS WRITTEN: rest_teeth_film.sum.print.txt (this branch, 016589cb): where the 38 cells lie, the triangles and
+points above and below them and their places in the proofs' eye's lines; that the first form (upper teeth) was closed by its own (2).
+NOT in sight: any count with a point of the skin moved; whether a moved point has others standing at its own place; how far the two
+skins lie apart beside the 38 cells.
+
+THE FORM
+  (1) Points of the SKIN BEHIND THE LIPS (the head's extras.skinBehindTheLips) alone are moved, in their POSITION rows at rest alone:
+      no more than 8 points, each by no more than 0.30 mm; every point of the head's draw that stands at a moved point's placed
+      place (within 0.001 mm) is moved alike and is counted among the 8. No shape's row, no NORMAL, no triangle, no picture, no
+      other draw is changed. Which points and how far is set by a SUM BY FILES first (rest_teeth_sum.sh as committed, its moves file):
+      the smallest move, in steps of 0.05 mm, at which the row reads 0 in all four cells, and one step more as spare.
+  (2) If no move inside (1) reads 0 in all four cells, no make is written and the form is closed with the sum's numbers.
+
+THE BARS (S1 to S9 are Q1 to Q9 of rest_teeth_film.bars.txt, with these words in the place of theirs)
+  S1 = Q1: on the made film 0 cells of a tooth, the gums or the tongue in all four cells of row 996.
+  S2 = Q2 with "the POSITION rows of the points named by the sum" being points of the skin behind the lips.
+  S3 = Q3: the made film no more than 9,989,532 B.
+  S4 = Q4: the rough unwritten; src/, config/, OWN_POSE.Vince unchanged.
+  S5 = Q5: the head's test: the placed pair's red rows less this row on film, no other; the same five expected failures.
+      Beside it and no bar: rows B (1284) and A (1274) print their numbers on the make next to the placed pair's.
+  S6 = Q6: the faces' owner's rows that name Vince hold the state they hold on the placed pair.
+  S7 = Q7, the same two draws with the same purposes and the same counts, and besides: lips_line_rest.py and upper_lip_red_row.py
+      (agent/head-vince-lipline-bars) are run on the make's rest stills and printed beside the placed pair's; where the placed pair
+      MEETS one of their bars the make MEETS it too; where the placed pair does not, the number stands beside and decides nothing.
+  S8 = Q8: the whole gate. S9 = Q9: tsc and the joiner's three, each alone with its time.
+  S10 (the lips in the laugh and spoken). At the laugh's peak (C6.21 tick 60) and at the spoken still's weights, by the row's own
+      laying from the proofs' eye: no moved point lies in front of the showing skin of the lip it belongs to (a count of cells in which
+      a triangle of the skin behind the lips that holds a moved point shows where the placed file shows the showing skin: 0).
+
+THE ORDER, if opened: the sum's print -> the make's tool -> the make's print -> S5, S6, S10 -> the draw(s), S7 -> S8, S9.
+Not placed, not named, no sheet, until the lead's word.
