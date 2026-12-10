@@ -882,3 +882,23 @@ State at 12:29 PM MT, Dec 9:
 - 4:57 AM MT, Dec 10: what stands behind the rough's area-0 px (tool 02a61bf07; job 1063): 20 different triangles by the
   eyes' corners; at eyeLookOutRight at 1 at 13.3, 13 triangles before the right eyeball in 17 px and before the head's
   skin in 11 px. Not mended; a found thing. Next queue number 1064.
+
+### WHERE THINGS STAND at 4:58 AM MT, Dec 10 (read this first)
+
+- Head files of the repo (not changed since w7): film `public/assets/men/donnie-head.film.glb` ecafd11e; rough
+  `donnie-head.rough.glb` 0ede6f9a. Branch `agent/head-donnie-second`; never merged into the join by me.
+- The lead's order of what stands farthest (B5784 (5)) is counted through, each in memory with its tool pushed before its
+  run and its proof JSON beside it; NOTHING was built; every one stays NOT MET by name:
+  rough brows (rules H, K, L, M, S: red), film brows (b4 built once on scratch, red; K, L, M, S red), rough ears (rule R:
+  red), rough hairline (rule Q: red), film ears (rule R: red), film hairline (0 of his seen points over 3 mm).
+- The ONE scratch build of B5784 (3) is unspent; B5792 (1): nothing is built on a rule whose count is red; the lead rules.
+- Triangles of area 0 at rest (a found thing, not mended): film 1,259, rough 673, all in the lids' box; Brandon's file
+  holds none. From the seat: film 0 px at the front in 76 states; rough px at the front in 10 of 80 states (most 28 px at
+  13.3 at eyeLookOutRight at 1; 20 different triangles by the eyes' corners).
+- Tools of this stretch (all in this folder): `brow_move_along_the_seats_sight_arithmetic.py`,
+  `hairline_move_arithmetic_on_the_rough.py`, `ear_move_arithmetic_on_a_tier.py`,
+  `triangles_of_area_0_at_rest_from_the_seat_in_states.py`, `..._at_every_shape.py`, `..._at_named_states.py`,
+  `triangles_of_area_0_at_rest_what_stands_behind_their_px.py`. Inputs on scratch: /dev/shm/t/w7.film.glb,
+  /dev/shm/t/w7.rough.glb (copies of the repo's head files), /tmp/tripo/his.inframe.glb (Brandon's file in frame; never in
+  git), the seat records /dev/shm/rr3/st/o2S.film.open.png.record.json (26.3) and o2S.film.open.13.png.record.json (13.3).
+- Heavy jobs go through the queue (/dev/shm/q), one at a time. Next queue number 1064.

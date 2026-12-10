@@ -2896,3 +2896,11 @@ behind in px; how far behind in mm, least, median, greatest; the middle of the f
 UNKNOWN: what paint those triangles carry and what a drawn picture shows in those px (not read; no picture drawn); why
 one px reads 158.53 mm to the next place behind (not read further); whether the eye-look weights reach 1 in play. A found
 thing, not mended. No bar. No head file changed. The film reads 0 px at the front in all 76 states read.
+
+## 4:58 AM MT, Dec 10: by files: what weight 1 of an eye-look shape stands for (read only; not my files)
+
+MEASURED by files at my checkout (2dfcce92c): `src/faces/CONTRACT.md` line 214 says how far an eyeball turns at
+`eyeLook*` = 1: `extras.eyeTurnDegrees` of `head`: in 30, out 32, up 22, down 26 degrees, on both heads;
+`src/faces/live.ts` line 477 divides the eye's turn by these. So eyeLookOutRight at 1 is his right eye turned 32 degrees
+outward, and at 0.5 it is 16 degrees. UNKNOWN: whether a hand of play turns an eye that far (not read); whether the join's
+files say the same. Nothing of src/faces was changed.
