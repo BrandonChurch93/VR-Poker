@@ -1,6 +1,6 @@
 # B5522 (3): the sum on the knob, and the bars of the ONE film fit, written before any fit
 
-Written 5:54 PM MT, Dec 9, before any fit. No fit has been made. Nothing is placed or named by any of this.
+Written and pushed at 5:53 PM MT, Dec 9 (6176bd6b), before any fit; the time and (k5)'s base mended at 5:53 PM MT, still before any fit (the first copy named a time one minute ahead of the clock, and named a report as the base's that I had not checked to be it). No fit has been made. Nothing is placed or named by any of this.
 
 ## The sum (MEASURED, by files, no fit, no draw): knobsum.py / knobsum.out, knobscan.py / knobscan.out
 
@@ -39,7 +39,7 @@ carry_piece.py. Each bar is said MET or NOT MET with its number.
   are no worse.
 - (k4) BAR 3 NO WORSE: the upper teeth's show against the approved sheet's copy, by the same read and the same stills as the carried file's last
   read (the widest speech and the laugh's peak from seat 1): no number farther from the copy's than the carried file's.
-- (k5) THE FIELDS UNDER roomMade NO WORSE: every shape's entry under roomMade of the fit's report against the base's (VT94fR.vince.film.json):
+- (k5) THE FIELDS UNDER roomMade NO WORSE: every shape's entry under roomMade of the fit's report against the base's own (the fit of vince.VT90R.json without the two things, by the same tool on the same head pair, made first in the same run: the test first):
   notCleared, farthestMm, farthestToothMm, gumFarthestMm and points each no greater; every other field of the report that differs is printed.
 - (k6) 0 BYTES OF ROUGH DIFFER: the carried rough file ad91a0d7 is not fitted, not carried, not opened for writing; cmp reads 0 bytes.
 - Printed beside, no bar: the rows of the fitted file that differ from the made file's, by part; the triangles (film's ceiling 6,000 holds as bar 5).
