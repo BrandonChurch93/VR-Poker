@@ -453,6 +453,24 @@ P16.6 THE PAPER (words file (c), ruled). The picture's share is held at 0 until 
 still from the snap's frame to the one before the whole one, the still is the same still with the fields left
 out, 0 px differing; from the whole frame on the share is what the row's two ticks give (P6's sum, unchanged).
 The drawer's tool tells both: the row's share by its ticks, and the share the field is drawn with.
+  P16.6 WORDED CLOSER when the row was written (noted here at 11:14 PM MT, Dec 9, 2026, before a run of it has
+  ended and before a line of the build; my default, named to the lead in the mail of the first red row): the
+  last part is drawn AFTER the eye's draw of its frame, so on that frame the eye has drawn the field over a
+  target that was not yet whole. The share is therefore held at 0 THROUGH the frame of the last part, and from
+  the next frame on it is what the row's two ticks give. It is one frame longer at 0 than the words above
+  ("from the whole frame on"), not shorter; without it P16.5 could not hold on the last part's frame (its first
+  draw and its second would differ). The old words stay above as they were written.
+  THE ROWS AS WRITTEN (tests/shop.printspread.rows.ts, called from tests/shop.printpicture.browser.test.ts):
+  each frame T + 2 to T + 12 drawn three times (first, again, the fields left out); what the lens draws is
+  counted by the page (the renderer's count between the scene's two hooks of every draw into a target named
+  shop.print.picture.*, and each shape's own after-draw hook), not by the drawer; the tool is laid against it.
+  P16.2's "each shape once" is read so: every shape is drawn in the parts as often as in the row's own one-frame
+  draw or not at all, and none that the one-frame draw does not draw; the ones not drawn at all are named in the
+  print (the drawer leaves out what stands outside the lens's view) and P16.3's 0 px speaks for them.
+  P16.3, P16.5 and P16.7 are bars a one-frame draw meets by its nature: they cannot be seen red on a tree with
+  no spread; they are the rows a wrong spread turns red. P16.7 is read on the test's night alone (the lamp's
+  chain and the flare make things of their own on their nights).
+  FILM: the test's night alone, two stills (the snap's frame and the same again with the row's own draw).
 
 P16.7 NOTHING MADE AFTER THE SNAP'S FRAME. P8 and P10 as they stand. What the keeping needs that one snap did not
 make before: a second map for each light that casts, made once (the first snap that light casts on) and on the
