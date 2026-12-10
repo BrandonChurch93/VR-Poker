@@ -1,0 +1,25 @@
+rowA.all.out, the second mouth's builder, Dec 10. Line 6 by files: my row A (tests/scene.donnie.mouth-inside.test.ts as it lies on the base bcbbbe7c, unit project) on the base's rough 695d329a and on the tip's rough 6d6ee6fb laid over it in the run tree's working files alone. No draw, no build, no browser file.
+MEASURED: bash l10_rowA.sh (in this commit).
+start disk 3265 memory 7156 1:04:55 PM; tree 4afd7ee6e stray 0
+base tree bcbbbe7c: rough 695d329a
+base exit 1
+laid 6d6ee6fb:  M public/assets/men/donnie-head.rough.glb 
+tip's rough exit 1
+put back 695d329a
+end tree 4afd7ee6e stray 0; disk 3265 memory 7133 1:05:13 PM
+
+== base: vitest's own lines
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: columns lit under 0.25 of the row's median: 338+3 351+3 363+4 371+4 378+2: expected 16 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+rough, cell 640x480 at 13.3 degrees from the seat, laugh's peak, the slits by his lamps on the points' normals: 129 columns of upper teeth, 121 inside; lit under 0.25 of the row's median: 16 columns (338+3 351+3 363+4 371+4 378+2); under 0.15: 9; under 0.35: 20; under 0.5: 25; under 0.7: 37. No bar: columns whose normals lie over 0.3 further across the picture than their faces: 7
+film, cell 640x480 at 13.3 degrees from the seat, laugh's peak, the slits by his lamps on the points' normals: 137 columns of upper teeth, 129 inside; lit under 0.25 of the row's median: 16 columns (318+1 339+2 353+2 364+4 375+3 381+4); under 0.15: 9; under 0.35: 23; under 0.5: 31; under 0.7: 41. No bar: columns whose normals lie over 0.3 further across the picture than their faces: 6
+
+== tip: vitest's own lines
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: columns lit under 0.25 of the row's median: 337+4 349+6 363+4 371+4 378+2: expected 20 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+rough, cell 640x480 at 13.3 degrees from the seat, laugh's peak, the slits by his lamps on the points' normals: 129 columns of upper teeth, 121 inside; lit under 0.25 of the row's median: 20 columns (337+4 349+6 363+4 371+4 378+2); under 0.15: 16; under 0.35: 24; under 0.5: 30; under 0.7: 37. No bar: columns whose normals lie over 0.3 further across the picture than their faces: 16
+film, cell 640x480 at 13.3 degrees from the seat, laugh's peak, the slits by his lamps on the points' normals: 137 columns of upper teeth, 129 inside; lit under 0.25 of the row's median: 16 columns (318+1 339+2 353+2 364+4 375+3 381+4); under 0.15: 9; under 0.35: 23; under 0.5: 31; under 0.7: 41. No bar: columns whose normals lie over 0.3 further across the picture than their faces: 6
