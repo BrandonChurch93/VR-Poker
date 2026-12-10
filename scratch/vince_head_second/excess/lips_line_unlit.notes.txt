@@ -1,0 +1,17 @@
+lips_line_unlit.notes.txt -- said in Report 223: by files, no draw, no page, to close my own UNKNOWN (on rough, does the line's px read brighter
+than film's because of its PAINT in the head file or because of the LIGHT). Written before the tool is run.
+
+WHAT IS READ. For the states BARE and C (as in lips_line_parts.notes.txt), both tiers, for the line's px of each column x 637..647 (the px
+lips_line_rest.py takes: least luma within 2 rows of the line's row), by shade_sum.py's raster of the head file and the state's own pose
+(8 x 8 cells a px; no stick, body, room or light drawn):
+  ln       the still's Rec. 709 luma at the px (the LIT value, as lips_line_rest.py reads it)
+  unlit    the px's colour WITHOUT light: the mean, in linear light, over its cells that show the head, of the texel times COLOR_0, written as
+           sRGB of 255 (shade_sum.py's own rule), then its Rec. 709 luma
+  unlit3   the same over the px's cells of kind 3 alone (skin behind the lips, its own paint); unlit1 over its cells of kind 1 (showing skin)
+  ln/unlit the lit value over the unlit one (everything the page adds: lights, normals, tone; not split further here)
+COLUMNS, one line a column:  state | tier | x | y1 | ln | cells by kind | unlit | unlit3 | unlit1 | ln / unlit
+SUMMARY, one line a state and tier:  columns whose line px is all 64 cells kind 3: how many; over them unlit least, middle, greatest; ln least,
+middle, greatest; ln / unlit middle  |  the same three over all 11 columns.
+HOW IT IS READ (written before the numbers): on px that are all kind 3, if rough's unlit is higher than film's by about as much as its ln is,
+the difference follows the PAINT (head file); if the unlit values are within a few levels and ln / unlit is higher on rough, it follows what the
+page adds (LIGHT, src/world/lights.ts, or the tier's normals). No bar is made, moved or reworded. No line is cut. Nothing is built.
