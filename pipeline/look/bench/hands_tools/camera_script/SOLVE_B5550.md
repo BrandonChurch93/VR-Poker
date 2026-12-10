@@ -63,3 +63,50 @@ same search, the same seeds, starts, terms and 8.0, with read 3 (the sleeve at t
 the place's terms where the ordered solve has read 1. It is run first on the 89.3 mm box's 62 places while the
 93.95 mm box's places are awaited, then on the 93.95 mm box's. The ordered solve's answer is given by read 1 as
 ordered; this one is given beside it as "with the sleeve".
+
+## Amended 7:25 PM by the lead's B5559, before the second solve runs: the sleeve's read rules
+
+This section goes before the two above wherever they differ. Nothing of the second solve had run when it was pushed
+(the prototype of the 7:12 PM section had: the 89.3 mm box's places, seeds 21, 32, 42, with the table's size).
+
+**The box and its places.** The camera's kind box is 120 x 95 x 93.95 mm (the first table's scratch mend
+90122d0cf68e9a07e6bf1ee20a890e2745588897, STATED by him, the diff read here). The places at the half turn are his
+61, MEASURED by him on a 5 mm grid, taken from his mail of 7:17 PM (his print:
+stills/table_builder_twenty/b5560.places.box9395.print.txt at cdd0b85897444a16ce0f2b76db7e15cbbc6281b1), x: z in mm
+from the table's middle: 205: 100 to 150; 210: 100 to 150; 215: 100 to 150; 220: 100 to 145; 225: 100 to 125;
+230: 100 to 120; 235: 100 to 115; 240: 100 to 110. The sum keeps the drawn model's middle (the model with its
+paper, 133.8 mm along z) 20.02 mm ahead of the box's middle, and the camera's middle 47.5 mm over the felt (the
+table's number is 46.975 mm: 0.5 mm lower; not moved in the sum, said).
+
+**The read that rules: the sleeve as MEASURED.** Sizes from the film model's right sleeve (chain c695e5e9), 40 mm
+slices from the wrist, read at the slices' middles (20, 60, ... 260 mm) and evenly between, held past 260 mm:
+half depth 33.0, 33.4, 35.3, 38.2, 38.2, 44.2, 43.6 mm; half width 45.2, 48.4, 48.3, 50.7, 55.9, 54.3, 61.0 mm.
+The section is an oval rolled as the hand is: its width lies along the hand's own x made square to the forearm,
+its depth square to both. At each of nine points from the wrist to the elbow's end and for each thing:
+- the point is over the thing only if its height less the oval's reach downward is over the thing's top;
+- otherwise its gap is the distance to the thing seen from above, less the thing's push reach without the 45 mm
+  that reach already carries for an arm, less the oval's reach toward the thing;
+- the table's own point rule (the line) binds as well: the gap printed is the lesser of the two.
+A place is held when the least gap is 10 mm or more and the wrist's bend is 60 degrees or less.
+
+**Three columns for every hold printed.** (1) the sleeve as measured, which rules; (2) the line, which rules
+nothing; (3) the table's size (45 mm widening 19 mm in 520, as high as wide, the line's rule binding too). Each
+place where (1) and (3) differ is named with both gaps.
+
+**The solve.** As ordered: the same seeds (11, 12, 13 with 4 starts; 21, 22, 31, 32, 33, 41, 42, 43 with 6), the
+same terms, limits and 8.0, the place's terms by the line, on the 61 places. Beside it and labelled: the same with
+the measured sleeve in the place's terms (in place of the table's size of the 7:12 PM section). EVERY start under
+8.0 of both, not the least alone, is read with the sleeve.
+
+**The ranking (B5559 (3)).** Among starts with a cost under 8.0: first the count of the 61 places held by the
+measured sleeve; then the most room at a held place by the measured sleeve; then the cost. A hold with 0 places by
+the sleeve is out, whatever its cost.
+
+**The reach.** Printed for each start under 8.0: the least reach from the shoulder over the 61 places, and over
+its held places. The reach stays NOT MET by name while it is over 0.56 m, and no hold is built. By a sum beside
+it: how far the camera's place or the shoulder would have to move for 0.56 m.
+
+**Not in this read (UNKNOWN by it).** The sleeve against the rail; the camera's own room at a place other than the
+61; the rough tier's sleeve past 320 mm from the wrist (it has no points from 320 to 480 mm; from 0 to 320 mm its
+half depth is 33.7, 33.2, 34.4, 37.9, 35.9, 43.8, 42.4, 38.7 mm and its half width 45.0, 48.0, 47.7, 49.9, 55.1,
+53.6, 58.8, 60.8 mm, MEASURED, hand included in the first slices); the palm; a tracked hand.
