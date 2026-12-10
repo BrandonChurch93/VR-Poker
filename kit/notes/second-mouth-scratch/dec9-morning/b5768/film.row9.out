@@ -1,0 +1,20 @@
+F9 by files, after the words at 4a0270df. base against itself:
+pictureRight: corner point px 912.1,540.5; box x 906 to 915, y 540 to 545
+   (i) px outside the box newly under the floor 7.5 (the least Lum of the wall of this side on the still of the base): 0  GREEN
+   (ii) the wall on the base: 960 px, Lum least 7.5, median 25.7, most 39.3; level 25.7, margin 31.8, ceiling 57.6; wall px over the ceiling on this still: 0  GREEN
+pictureLeft: corner point px 762.1,545.9; box x 759 to 768, y 545 to 550
+   (i) px outside the box newly under the floor 12.9 (the least Lum of the wall of this side on the still of the base): 0  GREEN
+   (ii) the wall on the base: 989 px, Lum least 12.9, median 27.9, most 39.5; level 27.9, margin 26.5, ceiling 54.4; wall px over the ceiling on this still: 0  GREEN
+F9: GREEN
+exit 0
+ps1 (closed; 71a17972; film 73a473d8) against the base:
+pictureRight: corner point px 912.1,540.5; box x 906 to 915, y 540 to 545
+   (i) px outside the box newly under the floor 7.5 (the least Lum of the wall of this side on the still of the base): 0  GREEN
+   (ii) the wall on the base: 960 px, Lum least 7.5, median 25.7, most 39.3; level 25.7, margin 31.8, ceiling 57.6; wall px over the ceiling on this still: 1 (Lum 57.7 to 57.7; in the box 0, outside 1)  RED
+pictureLeft: corner point px 762.1,545.9; box x 759 to 768, y 545 to 550
+   (i) px outside the box newly under the floor 12.9 (the least Lum of the wall of this side on the still of the base): 0  GREEN
+   (ii) the wall on the base: 989 px, Lum least 12.9, median 27.9, most 39.5; level 27.9, margin 26.5, ceiling 54.4; wall px over the ceiling on this still: 24 (Lum 54.7 to 61.1; in the box 22, outside 2)  RED
+F9: RED
+exit 1
+010e8716  /tmp/s104/sheet/st/base_film_hold_seat26.3.png
+00dcade4  st/ps1_film_hold_seat26.3.png

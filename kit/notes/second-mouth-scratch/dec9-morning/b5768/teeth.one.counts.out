@@ -1,0 +1,19 @@
+== base.film.glb 1b847a62 7732964 B; nodes with a mesh: ['eyeball_L', 'eyeball_R', 'hair', 'head', 'teeth_upper', 'teeth_lower'] ; materials: ['donnie_clay_eye', 'donnie_clay_hair', 'donnie_clay_face', 'donnie_clay_teeth']
+  eyeball_L: primitives 1, points 434, triangles 864, shapes 0, attributes ['COLOR_0', 'NORMAL', 'POSITION'], material donnie_clay_eye, index type 5123, node keys ['translation'], extras keys []
+  eyeball_R: primitives 1, points 434, triangles 864, shapes 0, attributes ['COLOR_0', 'NORMAL', 'POSITION'], material donnie_clay_eye, index type 5123, node keys ['translation'], extras keys []
+  hair: primitives 1, points 10542, triangles 20576, shapes 0, attributes ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0'], material donnie_clay_hair, index type 5123, node keys [], extras keys []
+  head: primitives 1, points 12499, triangles 22333, shapes 67, attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_PART'], material donnie_clay_face, index type 5123, node keys ['children'], extras keys ['mouthInside', 'targetNames']
+  teeth_upper: primitives 1, points 804, triangles 1452, shapes 2, attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0'], material donnie_clay_teeth, index type 5123, node keys [], extras keys ['by', 'castShadow', 'targetNames']
+  teeth_lower: primitives 1, points 804, triangles 1452, shapes 19, attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0'], material donnie_clay_teeth, index type 5123, node keys [], extras keys ['by', 'castShadow', 'targetNames']
+  one draw of both rows: points 1608, triangles 2904; shapes: upper 2, lower 19, in both 0, union 21, upper alone 2 ['mouthSmileLeft', 'mouthSmileRight'], lower alone 19
+  shape rows of 0 the one draw must carry (dense, 12 B a point a shape): upper points x lower-alone shapes + lower points x upper-alone shapes = 202608 B
+  order of the union in the head's own list holds: first 6 ['jawForward', 'jawLeft', 'jawRight', 'jawOpen', 'mouthSmileLeft', 'mouthSmileRight']
+== base.rough.glb 695d329a 3489212 B; nodes with a mesh: ['eyeball_L', 'eyeball_R', 'head', 'teeth_upper', 'teeth_lower'] ; materials: ['donnie_clay_eye', 'donnie_clay_face', 'donnie_clay_teeth']
+  eyeball_L: primitives 1, points 110, triangles 216, shapes 0, attributes ['COLOR_0', 'NORMAL', 'POSITION'], material donnie_clay_eye, index type 5123, node keys ['translation'], extras keys ['castShadow']
+  eyeball_R: primitives 1, points 110, triangles 216, shapes 0, attributes ['COLOR_0', 'NORMAL', 'POSITION'], material donnie_clay_eye, index type 5123, node keys ['translation'], extras keys ['castShadow']
+  head: primitives 1, points 6785, triangles 11840, shapes 57, attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_FLOW', '_FLOWG', '_PART'], material donnie_clay_face, index type 5123, node keys ['children'], extras keys ['castShadow', 'mouthInside', 'targetNames']
+  teeth_upper: primitives 1, points 154, triangles 230, shapes 2, attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_FLOW', '_FLOWG'], material donnie_clay_teeth, index type 5123, node keys [], extras keys ['by', 'castShadow', 'targetNames']
+  teeth_lower: primitives 1, points 154, triangles 230, shapes 16, attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_FLOW', '_FLOWG'], material donnie_clay_teeth, index type 5123, node keys [], extras keys ['by', 'castShadow', 'targetNames']
+  one draw of both rows: points 308, triangles 460; shapes: upper 2, lower 16, in both 0, union 18, upper alone 2 ['mouthSmileLeft', 'mouthSmileRight'], lower alone 16
+  shape rows of 0 the one draw must carry (dense, 12 B a point a shape): upper points x lower-alone shapes + lower points x upper-alone shapes = 33264 B
+  order of the union in the head's own list holds: first 6 ['jawOpen', 'mouthSmileLeft', 'mouthSmileRight', 'mouthLowerDownLeft', 'mouthLowerDownRight', 'viseme_PP']

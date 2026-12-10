@@ -1,0 +1,37 @@
+B5853 (5): can his two teeth draws be one. By files alone, no build. Tree: bcbbbe7c (heads film 1b847a62, rough 695d329a).
+Counts are from teeth.one.counts.out (the two head files' JSON) and from git grep on bcbbbe7c.
+
+WHO MAKES THE TWO DRAWS. Not his export. pipeline/mouth/teeth_nodes.py (118 lines, the second mouth's) takes the upper
+and lower rows out of the one draw `head` after the fitter and lays them as two draws (pipeline/mouth/build.sh line 23).
+
+CAN THEY BE ONE: yes, by files. What the two share: 1 material (donnie_clay_teeth), 1 parent, 0 node moves, 1 primitive
+each, the same attributes (film 4, rough 6), the same index type (5123).
+  rough: 154 + 154 points = 308; 230 + 230 triangles = 460. film: 804 + 804 = 1,608; 1,452 + 1,452 = 2,904.
+  shapes: upper 2 (mouthSmileLeft, mouthSmileRight), lower 16 rough / 19 film, held by both 0, union 18 / 21.
+  One draw carries every shape on every point: point-shape rows rough 2,772 -> 5,544, film 16,884 -> 33,768;
+  the added rows are all 0 (dense: rough 33,264 B, film 202,608 B).
+  Draws of his head in a pass: rough 5 -> 4; film 6 -> 5 (film holds a hair draw). The teeth cast no shadow now
+  (extras.castShadow false), so the lamp passes lose 0.
+  UNKNOWN: ms saved; px changed (no build). STATED from my read of three 0.185, not run: two opaque draws of one
+  material with the depth test on draw the same px as one.
+
+WHAT CHANGES IN HIS EXPORT: 0 files, 0 lines on bcbbbe7c (git grep: 0 lines under pipeline/heads/donnie name either
+draw). His own branch: UNKNOWN, not read (B5768).
+WHAT CHANGES IN MY PIECE: 1 tool (teeth_nodes.py: 2 meshes and 2 nodes -> 1, and the one draw keeps a mark for the row,
+_PART 1 or 2, which the two draws drop now); 2 head files made again (2 new sha256); 15 files under pipeline/mouth name
+the draws in 31 lines (9 tools and scripts, 6 records and notes). src: 0 lines of code name either draw (2 lines in
+src/faces/CONTRACT.md); src/scenes/donnie/built/wear.ts names the material, which stays.
+
+ROWS THAT WOULD READ OTHERWISE (13 test files name the draws in 62 lines on bcbbbe7c):
+  1. 56 rows in 6 files of mine (scene.donnie.mouth-inside 16, -reach 8, -rim 10, -rows 8, -speech 10, -tongue-width 4;
+     counts from the gate of 4:33 AM): each finds the upper teeth by the draw's name or by the head's _PART; with one
+     draw under another name both miss and the row throws. They read again once they read the mark on the one draw.
+  2. Of those, 1 row reads another way and not by name alone: mouth-inside's lower row ends (the draw teeth_lower
+     with its own shapes; bar 1.5 mm) must cut the lower row out of the one draw by the mark.
+  3. The page (world.donnie.mouthpage, 17 it-calls, 13 lines): the outline picture paints the draw teeth_upper flat
+     white and every other draw flat black; one draw cannot be two flat colours, so the outline needs a mark-driven
+     paint. Every row read over that outline stands on it. world.donnie.fardots: 1 line.
+  4. 2 bytes rows (pipeline.mouth.bytes: Donnie film, Donnie rough) read a new sha256; 1 row of
+     pipeline.mouth.shapenormals asks for both names.
+  5. Not mine: faces.donnie-laugh-mouth 3 rows, faces.donnie-chin 1 row, look.winding 1 line.
+  No bar's number changes by this; which rows' NUMBERS change is UNKNOWN without a build.
