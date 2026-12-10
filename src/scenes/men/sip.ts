@@ -493,4 +493,3 @@ export const lookPaced = (face: Face, before: number, band: number, was: Readonl
   if (to === own) return face;
   return { ...face, head: { ...face.head, yaw: face.head.yaw + own - to }, shoulders: { yaw: to } };
 };
-};
