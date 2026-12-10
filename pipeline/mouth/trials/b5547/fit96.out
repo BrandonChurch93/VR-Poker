@@ -1,0 +1,8 @@
+tool blob 0ed946dbd1f8321f93657c066aa29e439105365f
+(c0) MET: the base's piece carried into the base gives 30fd4eebb1491fc18bc04990ed8f9e101d3b8a6027cc5cdbdea63fc09ca3d75e, the base byte for byte
+7:03:55 PM before VT96f (the ONE film fit): root 748 MB, /dev/shm 2899 MB, load 0.01, memory 5714 MB
+film sha256 195951c999a3b84b87e199b3b16e5d4de5164f4474cd841cca72460d2629f286 blob 74b82801 8458108 B
+the fit: 202 s
+{"rows": 24524, "pieceRows": 2369, "pieceRowsChanged": {"POSITION": 0, "NORMAL": 0, "shapes": {"viseme_aa": 1}, "rowsWithAnyChange": 1}, "out": {"sha256": "fa3640d35ffad6bad69c1ea1cb46a6c132ae84a49a195e52fffa5bc3693fc727", "bytes": 8458108}
+made: sha256 fa3640d35ffad6bad69c1ea1cb46a6c132ae84a49a195e52fffa5bc3693fc727, blob 751298a350df82237068abecaaf107db0a190d94, 8458108 B
+7:07:18 PM after: root 748 MB, /dev/shm 2882 MB

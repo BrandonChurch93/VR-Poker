@@ -1,0 +1,66 @@
+the made file: sha256 fa3640d35ffad6bad69c1ea1cb46a6c132ae84a49a195e52fffa5bc3693fc727, blob 751298a350df82237068abecaaf107db0a190d94, 8458108 B
+(k1) MET: the recipes differ in the keys ['trial', 'wallsIn']; film's wallsIn was null, is [{"rings": [2], "turnFrom": 0.04, "turnTo": 0.043, "mm": 1.5, "shape": "viseme_aa"}]
+(k2) MET: the report's wallsIn: [{"rings": [2], "turnFrom": 0.04, "turnTo": 0.043, "mm": 1.5, "points": [24259], "shape": "viseme_aa"}]
+(g1) rows 24524, triangles 43171, the index list the same: True; the mouth's inside 4234 triangles (cap 6,000); POSITION at rest differs on 0 rows; shapes whose POSITION step differs: [('viseme_aa', [24259])]
+     row 24259's step in viseme_aa moved by 1.5000 mm (1.49 to 1.51), direction [-0.924, -0.269, -0.272], 0.02 degrees from the sum's (3 or less)
+(g1) MET
+(g2) MET: COLOR_0 differs on 0 rows; NORMAL at rest on rows []; shapes' normal steps that differ: []; rows outside the 7 allowed: []; the other attributes: TEXCOORD_0 0 rows; _PART 0 rows
+the bytes: base 8458108, made 8458108; bytes that differ: 11
+==== THE WIDEST SPEECH; film, the made file VT96f carried: sha256 fa3640d3, 24524 rows, 43171 triangles
+   triangles: the mouth's inside (no skin row) 4234; the seam (a skin row and a row of a mouth's part) 0, of which bar4r.py named 0 by their first row as a part of the inside and 0 as other; hair, brow and the rest 11542
+   the control, the seat's 70 degrees, box x 595..695, y 345..410: px that differ from the shares in hand by a cell or more: 2 of 6666; greatest difference 3 cells of 64
+   close view (13.3 degrees), still px x 300..980, y 330..719: a part of the mouth's inside nearest on 33694.8 px in area: upper teeth 1076.8; lower teeth 2455.5; gums 833.1; tongue 9511.8; lining 19817.7; the seam nearest on 0.0 px in area
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM nearest, with showing skin behind it within 15 mm (not counted as through: it is the join): 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM seen past a fold's back: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+==== THE LAUGH'S PEAK; film, the made file VT96f carried: sha256 fa3640d3, 24524 rows, 43171 triangles
+   triangles: the mouth's inside (no skin row) 4234; the seam (a skin row and a row of a mouth's part) 0, of which bar4r.py named 0 by their first row as a part of the inside and 0 as other; hair, brow and the rest 11542
+   the control, the seat's 70 degrees, box x 585..680, y 340..400: px that differ from the shares in hand by a cell or more: 0 of 5856; greatest difference 0 cells of 64
+   close view (13.3 degrees), still px x 300..980, y 330..719: a part of the mouth's inside nearest on 17641.8 px in area: upper teeth 6623.3; lower teeth 1406.6; gums 0.8; tongue 2647.4; lining 6963.6; the seam nearest on 0.0 px in area
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM nearest, with showing skin behind it within 15 mm (not counted as through: it is the join): 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM seen past a fold's back: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+7:07:24 PM before the draw vt96c_made wide 13.3: root 748 MB, /dev/shm 2882 MB, load 1.07, memory 5694 MB
+vt96c_made film wide before: root 748 MB, /dev/shm 2882 MB, load 1.07, mem 5691 MB, 7:07:24 PM; head fa3640d35ffa
+guard ok load 1.07 mem 5694 02:07:25
+vt96c_made film wide: 63 s; /dev/shm/mi/lit/vt96c_made/vince_film_cam_aaWidest.png 
+192 bake.film.note;148 log.film.wide.txt;964963 vince_film_cam_aaWidest.png;
+vt96c_made film wide after: root 748 MB, /dev/shm 2881 MB, 7:08:27 PM
+7:08:27 PM before the draw vt96_made wide 70: root 748 MB, /dev/shm 2881 MB, load 2.80, memory 5688 MB
+vt96_made film wide before: root 748 MB, /dev/shm 2881 MB, load 2.80, mem 5688 MB, 7:08:27 PM; head fa3640d35ffa
+guard ok load 2.80 mem 5693 02:08:28
+vt96_made film wide: 78 s; /dev/shm/mi/lit/vt96_made/vince_film_cam_aaWidest.png 
+192 bake.film.note;147 log.film.wide.txt;1246408 vince_film_cam_aaWidest.png;
+vt96_made film wide after: root 748 MB, /dev/shm 2880 MB, 7:09:45 PM
+7:09:45 PM before the draw vt96c_made laugh 13.3: root 748 MB, /dev/shm 2880 MB, load 3.64, memory 5700 MB
+vt96c_made film laugh before: root 748 MB, /dev/shm 2880 MB, load 3.64, mem 5699 MB, 7:09:45 PM; head fa3640d35ffa
+guard ok load 3.64 mem 5699 02:09:45
+vt96c_made film laugh: 65 s; /dev/shm/mi/lit/vt96c_made/vince_film_cam_laugh.png 
+192 bake.film.note;145 log.film.laugh.txt;148 log.film.wide.txt;964963 vince_film_cam_aaWidest.png;1002288 vince_film_cam_laugh.png;
+vt96c_made film laugh after: root 748 MB, /dev/shm 2879 MB, 7:10:50 PM
+7:10:50 PM before the draw vt96_made laugh 70: root 748 MB, /dev/shm 2879 MB, load 3.22, memory 5692 MB
+vt96_made film laugh before: root 748 MB, /dev/shm 2879 MB, load 3.22, mem 5692 MB, 7:10:50 PM; head fa3640d35ffa
+guard ok load 3.12 mem 5692 02:10:50
+vt96_made film laugh: 79 s; /dev/shm/mi/lit/vt96_made/vince_film_cam_laugh.png 
+192 bake.film.note;144 log.film.laugh.txt;147 log.film.wide.txt;1246408 vince_film_cam_aaWidest.png;1249246 vince_film_cam_laugh.png;
+vt96_made film laugh after: root 748 MB, /dev/shm 2878 MB, 7:12:09 PM
+(L1) the widest speech close (13.3 degrees), the mouth's box x 300..980, y 330..719: px that differ by more than 2 of 255: 7 inside, 0 outside: the place MET; the count named beforehand 62 or fewer: MET; they lie in x 797..800, y 389..392; greatest 33 levels; px that differ at all: 11
+(L1) the widest speech from the seat (70 degrees), the mouth's box x 595..695, y 345..410: px that differ by more than 2 of 255: 0 inside, 0 outside: the place MET; the count named beforehand 7 or fewer: MET; px that differ at all: 0
+(L1) the laugh's peak close (13.3 degrees), the mouth's box x 300..980, y 330..719: px that differ by more than 2 of 255: 0 inside, 0 outside: the place MET; the count named beforehand 0 or fewer: MET; px that differ at all: 0
+(L1) the laugh's peak from the seat (70 degrees), the mouth's box x 585..680, y 340..400: px that differ by more than 2 of 255: 0 inside, 0 outside: the place MET; the count named beforehand 0 or fewer: MET; px that differ at all: 0
+(t) the base 30fd4eeb: the tongue by part 9527 px; line 1: 6662 px, R over G middle 1.6364, the number's middle 0.4935
+(t) the made file: the tongue by part 9527 px; line 1: 6662 px, R over G middle 1.6364, the number's middle 0.4935
+(t) MET: the made file's line 1 reads R over G 1.6364 against the base's, named beforehand, 1.6364 (the base read here 1.6364); the row's own floor 1.637 stands as it was: NOT MET on the made file
+picture /dev/shm/mi/vt96/b5547_vt96f.png: the widest speech close, still px x 738..857, y 345..434, 4 times by nearest px (no smoothing): left the base 30fd4eeb, middle the made file, right white where they differ by more than 2 of 255
+7:12:13 PM before the faces' 47 rows: root 748 MB, /dev/shm 2878 MB, load 3.10, memory 5694 MB
+jf96.made: film fa3640d3 rough cf2fda54 test file 6a8fed3c HEAD d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b
+jf96.made exit 1 wall 46 s 7:12:59 PM
+back: film e46e8164; git status --short prints: ?? pipeline/mouth/proofb29.mjs 
+base: rows 47, green 36, red 11, skipped 0
+made: rows 47, green 36, red 11, skipped 0
+(a) MET: rows green on the base (jf94.made.json, 30fd4eeb in the film place, gate94.sh) and not green on the made file: 0; red on the base and green on the made file: 0; rows named in one read alone: 0; rows whose first failure line differs: 0
+7:12:59 PM after: root 748 MB, /dev/shm 2878 MB
