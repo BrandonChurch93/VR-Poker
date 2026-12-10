@@ -1,0 +1,58 @@
+THE TRIAL 9e098956bdee5bcdac8c26c4fdcfb128607a9099: C9, THE 12TH FIRST-STEP CASE, THE LIST (the lead's B5702). Written 2026-12-09 23:57 MT.
+A trial, not offered, not named. Each number below is a count on a commit plus one probe file or a read of the rows' own files, not a proof.
+
+C9. THE COST OF A WHOLE-STEP DRAWING, the night of seed 2, its first 24,000 ticks, each man alone, rough, by steps; one timing on each commit, not at one load.
+  Vince: 16fbd8cb 6000 whole-step drawings, 0.506 ms a drawing | 68c9eb25 6000 whole-step drawings, 0.844 ms a drawing | 9e098956 6000 whole-step drawings, 1.005 ms a drawing
+  Donnie: 16fbd8cb 6000 whole-step drawings, 0.541 ms a drawing | 68c9eb25 6000 whole-step drawings, 1.104 ms a drawing | 9e098956 6000 whole-step drawings, 1.389 ms a drawing
+  the calls of lookPaced in those drawings (the probe counts them by vi.mock):
+  Vince: 16fbd8cb 5786 calls in 6000 drawings, most in one drawing 6, 3036 ms in all | 68c9eb25 42392 calls in 6000 drawings, most in one drawing 70, 5062 ms in all | 9e098956 52994 calls in 6000 drawings, most in one drawing 70, 6035 ms in all
+  Donnie: 16fbd8cb 11102 calls in 6000 drawings, most in one drawing 8, 3250 ms in all | 68c9eb25 69036 calls in 6000 drawings, most in one drawing 70, 6626 ms in all | 9e098956 90052 calls in 6000 drawings, most in one drawing 70, 8333 ms in all
+  by sip or not and the step of the action: drawings, ms a drawing, ms in all, 16fbd8cb -> 68c9eb25 -> 9e098956
+    Donnie not sip  steps 1-34   | 2849 drawings | 0.737 -> 1.796 -> 2.409 ms a drawing | 2099 -> 5118 -> 6862 ms in all
+    Donnie not sip  steps 35 on  | 2973 drawings | 0.343 -> 0.364 -> 0.340 ms a drawing | 1020 -> 1081 -> 1011 ms in all
+    Donnie sip      steps 1-34   | 170 drawings | 0.753 -> 2.488 -> 2.688 ms a drawing | 128 -> 423 -> 457 ms in all
+    Donnie sip      steps 35 on  | 8 drawings | 0.375 -> 0.500 -> 0.375 ms a drawing | 3 -> 4 -> 3 ms in all
+    Vince  not sip  steps 1-34   | 1632 drawings | 0.831 -> 2.006 -> 2.571 ms a drawing | 1357 -> 3273 -> 4196 ms in all
+    Vince  not sip  steps 35 on  | 4215 drawings | 0.377 -> 0.369 -> 0.364 ms a drawing | 1591 -> 1556 -> 1536 ms in all
+    Vince  sip      steps 1-34   | 102 drawings | 0.676 -> 2.108 -> 2.784 ms a drawing | 69 -> 215 -> 284 ms in all
+    Vince  sip      steps 35 on  | 51 drawings | 0.373 -> 0.353 -> 0.373 ms a drawing | 19 -> 18 -> 19 ms in all
+  WHAT THIS SAYS AND DOES NOT. MEASURED: against the full walk the trial makes 25 per cent more calls of lookPaced for Vince (52,994 against 42,392) and 30 per cent
+  more for Donnie (90,052 against 69,036), and a drawing costs 19 and 26 per cent more (1.005 against 0.844 ms; 1.389 against 1.104 ms). All of the rise is in steps 1
+  to 34 of an action; steps 35 on cost what they cost on the base. The five rows of tests/men.lookskept took 573 s on the trial against 456 s on its parent, 26 per cent
+  more (parts 112.6, 120.9, 133.7, 95.0, 106.0 s against 90.9, 95.1, 104.7, 76.2, 84.1 s; load 1.10 against 1.00 at the end).
+  NAMED AS FAR AS COUNTED: the added seconds go with added calls of lookPaced in the first 34 steps of an action. WHICH LINE of the trial makes the added calls (the
+  walk read on before the look's change, or the turn before read a second time under the kept look) is NOT COUNTED yet; the split by kind is the next read.
+
+THE 12TH FIRST-STEP CASE (paced steps over their widening on an action's first step with no look's start: full walk 11, trial 12).
+  The one over on the trial and not on the full walk: Donnie, seed 1987, tick 90564, idle.0's first step, 0.6651 degree against the widening 0.25. The other 80 of the
+  trial's 81 are over on the full walk too, each with the same number. The forecast held this one: the third sum's one step "first step of the action, other than
+  drawn" is this tick with this number (0.6651).
+  The lines of the rows' steps files about it (tick | action | its first tick | the look's first tick | the shoulders' drawn turn in radians | the last call of lookPaced on that step: own, before, band):
+    68c9eb25:
+      90556 | drum the rail.0 | 90496 | 90500 | drawn 0.036633312 | own 0.047979883, before -0.008161659, band 14.0000 degree
+      90560 | drum the rail.0 | 90496 | 90560 | drawn 0.074453152 | own 0.074453152, before 0.074453152, band 15.5000 degree
+      90564 | idle.0 | 90564 | 90560 | drawn 0.074421613 | own 0.074421613, before 0.074453152, band 0.2500 degree
+      90568 | idle.0 | 90564 | 90560 | drawn 0.074510256 | own 0.074510256, before 0.074453152, band 0.5000 degree
+    9e098956:
+      90556 | drum the rail.0 | 90496 | 90500 | drawn 0.036633312 | own 0.047979883, before -0.008161659, band 14.0000 degree
+      90560 | drum the rail.0 | 90496 | 90560 | drawn 0.062813251 | own 0.074453152, before -0.008161659, band 15.5000 degree
+      90564 | idle.0 | 90564 | 90560 | drawn 0.074421613 | own 0.074421613, before 0.074453152, band 0.2500 degree
+      90568 | idle.0 | 90564 | 90560 | drawn 0.074510256 | own 0.074510256, before 0.074453152, band 0.5000 degree
+  READ FROM THOSE LINES, MEASURED: the look changes on tick 90560, inside "drum the rail.0". On the full walk that step is drawn at its own turn (0.074453152, 2.1669 degrees
+  from the step before, one of its 58). On the trial it is paced to 0.062813251 (1.5000 degree from the step before). Four ticks on idle.0 begins; its turn before
+  reads 0.074453152 on both, which on the trial is the own turn of tick 90560 (before the pace) and not the turn drawn there. So its first step stands 0.6651 degree from the drawn
+  step before. "Own" is the turn handed to lookPaced before the pace (STATED, the rows' writer at line 145 of the row file); which line of the code hands the turn before: NOT READ, and
+  no mend is named.
+
+THE LIST OF SHIPPED LINES (the lead's B5702 TWO).
+  The two nights of the trial's read were run WITH the page's list: tests/men.lookskept.test.ts awaits readTheList() (src/sound/testing/listread) before startNight
+  (its line 81 on 9e098956). MEASURED by the nights' ends in the rows: seed 1987 drew 40,000 + 40,000 + 42,309 = 122,309 ticks; seed 2 drew 36,000 + 35,492 = 71,492
+  ticks: the men's builder's ends WITH the list (122,309 and 71,492), not his ends without it (113,921 and 67,059).
+  tests/men.pacestep reads the list too (readTheList at its lines 49, 86, 346 on 9e098956); so do the probes of C5 and C9 (zz.pacestepA lines 47, 84; zz.walkhands
+  lines 35, 310). So the read of B1 and C1 to C5 was made on the page's nights of seeds 1987 and 2 and is not run again for that.
+
+tests/men.laughcount ON VARIANT D (the merge 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c with probes/system.VD.ts.txt laid: all of the hunk but line 711 for a newly
+  counted row; a count on the commit plus one laid file, not a proof): tsc 0; 1 failed, 24 passed (25), 91 s. The red row: "seed 6, Donnie: where his pool holds two
+  rows or more, no picked laugh has the sound of the laugh he said last": "2. tick 38263 F1.31, PICKED: the laugh he said last was 1. tick 19347 D1.r02 (sounds
+  F1.31), in the moment D1.m02". So without line 711 the two table rows are green and this row of tests/men.laughcount is red. NOT RUN: tests/men.laughcount on the
+  merge whole and on its first parent, by me.

@@ -1,0 +1,21 @@
+import collections, re, gzip, math
+def load(lb):
+    tot = {}; g = collections.defaultdict(lambda: [0, 0.0]); c = collections.defaultdict(lambda: [0, 0, 0.0, 0])
+    for l in open(f'/tmp/scratch/p23/{lb}.cost.txt'):
+        f = [x.strip() for x in l.split('|')]
+        if 'seed' in f[1]: tot[f[1].split()[0]] = f[2]; continue
+        if len(f) < 7 or f[1] not in ('Vince', 'Donnie'): continue
+        m = re.match(r'(\d+) drawings', f[-3]); ms = re.match(r'(\d+) ms', f[-1]); k = re.match(r'calls (\d+)', f[3])
+        if not (m and ms and k): continue
+        n = int(m.group(1)); g[(f[1], f[2], f[-4])][0] += n; g[(f[1], f[2], f[-4])][1] += int(ms.group(1))
+        c[f[1]][0] += n; c[f[1]][1] += n * int(k.group(1)); c[f[1]][2] += int(ms.group(1)); c[f[1]][3] = max(c[f[1]][3], int(k.group(1)))
+    return tot, g, c
+NAMES = [('base', '16fbd8cb'), ('fw', '68c9eb25'), ('trial', '9e098956')]
+L = {lb: load(lb) for lb, _ in NAMES}
+print('C9. THE COST OF A WHOLE-STEP DRAWING, the night of seed 2, its first 24,000 ticks, each man alone, rough, by steps; one timing on each commit, not at one load.')
+for who in ('Vince', 'Donnie'): print('  %s: ' % who + ' | '.join('%s %s' % (nm, L[lb][0].get(who)) for lb, nm in NAMES))
+print('  the calls of lookPaced in those drawings (the probe counts them by vi.mock):')
+for who in ('Vince', 'Donnie'): print('  %s: ' % who + ' | '.join('%s %d calls in %d drawings, most in one drawing %d, %d ms in all' % (nm, L[lb][2][who][1], L[lb][2][who][0], L[lb][2][who][3], L[lb][2][who][2]) for lb, nm in NAMES))
+print('  by sip or not and the step of the action: drawings, ms a drawing, ms in all, ' + ' -> '.join(nm for _, nm in NAMES))
+for k in sorted(L['trial'][1]):
+    print('    %-6s %-8s %-12s | %d drawings | ' % (k + (L['trial'][1][k][0],)) + ' -> '.join('%.3f' % (L[lb][1][k][1] / max(1, L[lb][1][k][0])) for lb, _ in NAMES) + ' ms a drawing | ' + ' -> '.join('%d' % L[lb][1][k][1] for lb, _ in NAMES) + ' ms in all')
