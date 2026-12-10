@@ -1,0 +1,19 @@
+THE LONG STEP ON push-a-bet.1 AND call.1 (the lead's B5507 (2)). Written Wed Dec  9 17:31:59 MST 2026 (Mountain Time). No build; a read of
+follow4/e2.out.txt (the drawn steps' lengths with and without the fourth form, night.first seed 2, rough) and of
+src/scenes/vince/built/seconds.json (stepHz 15; vince.action.push-a-bet.1 22 puppet steps, call.1 22).
+MEASURED. Every drawn step of these clips is one puppet step of the clip (15 a second = 4 ticks); the let go is at the
+action's tick +40, puppet step 10. Lengths of the wrist's drawn steps in mm, s1 the first after the let go:
+  Vince push a bet.0 since 10828 (push-a-bet.1), let go tick 10868:
+     without the form  s1 0.910  s2 2.011  s3 7.276  s4 12.617  s5 19.316  s6 47.934  s7 57.793  s8 48.746
+     with the form     s1 5.340  s2 5.280  s3 5.245  s4 5.229   s5 19.316  s6 47.934  s7 57.793  s8 48.746
+  Vince call.0 since 14276 (call.1), let go tick 14316:
+     without           s1 0.999  s2 1.996  s3 7.323  s4 12.727  s5 19.443  s6 47.944  s7 57.789  s8 48.742
+     with              s1 5.263  s2 5.264  s3 5.290  s4 5.337   s5 19.443  s6 47.944  s7 57.789  s8 48.742
+The long step that breaks bar A is s5: ticks +56 to +60 (night ticks 10884 to 10888; 14332 to 14336), the clip's puppet
+steps 14 to 15, 19.316 and 19.443 mm. It is the CLIP'S OWN KEY: its length is the same with and without the form, to the
+third decimal. What the form does is the step before it: s4 is 12.617 (12.727) in the clip and 5.229 (5.337) formed, 5.704
+(5.761) by the eased sum, so the change into s5 is 14.087 (14.106) formed and 13.612 (13.682) eased against the clip's own
+6.699 (6.716).
+The clip's own largest change lies one step on and is not the form's either: s5 to s6, 19.3 to 47.9 mm, 28.618 (28.501),
+puppet steps 15 to 16, the same with and without.
+STATED: puppet step = (tick less the action's since) / 4 rests on the clip beginning at the action's since.

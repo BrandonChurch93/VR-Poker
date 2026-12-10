@@ -1,0 +1,99 @@
+kinds: B dark with red (knit band lit), D dark without red (hair, stripe, shade), C/c cream or pale (sleeve, piping, skin), r mid tone (wall; skin in shade)
+row | runs from x 2340 to 2540 as kind:first-last (runs under 3 px joined to the left one)
+690 | C:2340-2347 r:2348-2354 B:2355-2424 D:2425-2486 B:2487-2489 r:2490-2539
+692 | C:2340-2346 r:2347-2354 B:2355-2423 D:2424-2486 B:2487-2489 r:2490-2539
+694 | C:2340-2346 r:2347-2354 B:2355-2424 D:2425-2490 r:2491-2539
+696 | C:2340-2344 r:2345-2352 B:2353-2423 D:2424-2488 B:2489-2491 r:2492-2539
+698 | C:2340-2343 r:2344-2350 B:2351-2423 D:2424-2467 B:2468-2472 D:2473-2489 B:2490-2492 r:2493-2539
+700 | C:2340-2342 r:2343-2351 B:2352-2423 D:2424-2489 B:2490-2493 r:2494-2539
+702 | c:2340-2340 r:2341-2348 B:2349-2423 D:2424-2494 r:2495-2539
+704 | r:2340-2346 B:2347-2423 D:2424-2451 B:2452-2455 D:2456-2492 B:2493-2495 r:2496-2539
+706 | r:2340-2346 B:2347-2423 D:2424-2493 B:2494-2496 r:2497-2539
+708 | r:2340-2344 B:2345-2422 D:2423-2450 B:2451-2456 D:2457-2489 B:2490-2497 r:2498-2539
+710 | r:2340-2346 B:2347-2423 D:2424-2447 B:2448-2455 D:2456-2489 B:2490-2498 r:2499-2539
+712 | r:2340-2341 B:2342-2421 D:2422-2448 B:2449-2454 D:2455-2492 B:2493-2500 r:2501-2539
+714 | r:2340-2345 B:2346-2418 D:2419-2452 B:2453-2455 D:2456-2494 B:2495-2502 r:2503-2539
+716 | r:2340-2340 B:2341-2415 D:2416-2496 B:2497-2505 r:2506-2539
+718 | r:2340-2340 B:2341-2410 D:2411-2504 B:2505-2508 r:2509-2539
+720 | B:2340-2407 D:2408-2511 r:2512-2539
+722 | B:2340-2402 D:2403-2513 r:2514-2539
+724 | B:2340-2398 D:2399-2514 r:2515-2539
+726 | B:2340-2394 D:2395-2501 B:2502-2513 r:2514-2539
+728 | B:2340-2391 D:2392-2500 r:2501-2539
+730 | B:2340-2387 D:2388-2486 r:2487-2493 D:2494-2499 r:2500-2539
+732 | B:2340-2383 D:2384-2486 r:2487-2539
+734 | B:2340-2381 D:2382-2486 r:2487-2539
+736 | B:2340-2375 D:2376-2486 r:2487-2539
+738 | B:2340-2372 D:2373-2484 r:2485-2539
+740 | B:2340-2369 D:2370-2484 r:2485-2539
+742 | B:2340-2366 D:2367-2485 r:2486-2539
+744 | B:2340-2362 D:2363-2485 r:2486-2539
+746 | B:2340-2360 D:2361-2485 r:2486-2539
+748 | B:2340-2358 D:2359-2485 r:2486-2539
+750 | B:2340-2357 D:2358-2487 r:2488-2539
+752 | B:2340-2354 D:2355-2430 B:2431-2440 D:2441-2489 r:2490-2539
+754 | B:2340-2351 D:2352-2430 C:2431-2443 D:2444-2491 r:2492-2539
+756 | B:2340-2348 D:2349-2422 B:2423-2426 C:2427-2443 B:2444-2447 D:2448-2494 r:2495-2539
+758 | B:2340-2346 D:2347-2422 C:2423-2436 r:2437-2448 B:2449-2455 D:2456-2490 B:2491-2496 r:2497-2539
+760 | B:2340-2345 D:2346-2413 B:2414-2418 C:2419-2427 c:2428-2433 r:2434-2438 c:2439-2449 r:2450-2453 B:2454-2458 D:2459-2499 r:2500-2539
+762 | B:2340-2342 D:2343-2410 B:2411-2414 C:2415-2424 c:2425-2427 r:2428-2434 c:2435-2439 C:2440-2459 D:2460-2501 r:2502-2539
+764 | B:2340-2340 D:2341-2405 B:2406-2409 C:2410-2422 r:2423-2431 c:2432-2435 C:2436-2461 D:2462-2503 r:2504-2539
+766 | D:2340-2405 C:2406-2415 c:2416-2419 r:2420-2428 c:2429-2433 C:2434-2462 D:2463-2505 r:2506-2539
+768 | D:2340-2397 B:2398-2401 C:2402-2413 r:2414-2426 c:2427-2430 C:2431-2463 D:2464-2508 r:2509-2539
+770 | D:2340-2398 C:2399-2411 r:2412-2417 C:2418-2421 c:2422-2429 C:2430-2465 D:2466-2510 r:2511-2539
+outline against the room, row by row: the last dark or pale px before the wall begins for good (from the right, the first px with 8 dark px in the 10 to its left)
+690 dark ends x 2491 pale px right of it 0 | outline x 2491 
+692 dark ends x 2491 pale px right of it 0 | outline x 2491 (step +0)
+694 dark ends x 2492 pale px right of it 0 | outline x 2492 (step +1)
+696 dark ends x 2493 pale px right of it 0 | outline x 2493 (step +1)
+698 dark ends x 2494 pale px right of it 0 | outline x 2494 (step +1)
+700 dark ends x 2495 pale px right of it 0 | outline x 2495 (step +1)
+702 dark ends x 2496 pale px right of it 0 | outline x 2496 (step +1)
+704 dark ends x 2497 pale px right of it 0 | outline x 2497 (step +1)
+706 dark ends x 2498 pale px right of it 0 | outline x 2498 (step +1)
+708 dark ends x 2499 pale px right of it 0 | outline x 2499 (step +1)
+710 dark ends x 2500 pale px right of it 0 | outline x 2500 (step +1)
+712 dark ends x 2502 pale px right of it 0 | outline x 2502 (step +2)
+714 dark ends x 2504 pale px right of it 0 | outline x 2504 (step +2)
+716 dark ends x 2507 pale px right of it 0 | outline x 2507 (step +3)
+718 dark ends x 2510 pale px right of it 0 | outline x 2510 (step +3)
+720 dark ends x 2513 pale px right of it 0 | outline x 2513 (step +3)
+722 dark ends x 2515 pale px right of it 0 | outline x 2515 (step +2)
+724 dark ends x 2516 pale px right of it 0 | outline x 2516 (step +1)
+726 dark ends x 2515 pale px right of it 0 | outline x 2515 (step -1)
+728 dark ends x 2502 pale px right of it 0 | outline x 2502 (step -13)
+730 dark ends x 2501 pale px right of it 0 | outline x 2501 (step -1)
+732 dark ends x 2488 pale px right of it 0 | outline x 2488 (step -13)
+734 dark ends x 2488 pale px right of it 0 | outline x 2488 (step +0)
+736 dark ends x 2488 pale px right of it 0 | outline x 2488 (step +0)
+738 dark ends x 2486 pale px right of it 0 | outline x 2486 (step -2)
+740 dark ends x 2484 pale px right of it 0 | outline x 2484 (step -2)
+742 dark ends x 2485 pale px right of it 0 | outline x 2485 (step +1)
+744 dark ends x 2479 pale px right of it 1 | outline x 2480 (step -5)
+746 dark ends x 2482 pale px right of it 0 | outline x 2482 (step +2)
+748 dark ends x 2485 pale px right of it 0 | outline x 2485 (step +3)
+750 dark ends x 2487 pale px right of it 0 | outline x 2487 (step +2)
+752 dark ends x 2489 pale px right of it 0 | outline x 2489 (step +2)
+754 dark ends x 2491 pale px right of it 1 | outline x 2492 (step +3)
+756 dark ends x 2493 pale px right of it 1 | outline x 2494 (step +2)
+758 dark ends x 2495 pale px right of it 1 | outline x 2496 (step +2)
+760 dark ends x 2497 pale px right of it 2 | outline x 2499 (step +3)
+762 dark ends x 2500 pale px right of it 1 | outline x 2501 (step +2)
+764 dark ends x 2502 pale px right of it 1 | outline x 2503 (step +2)
+766 dark ends x 2504 pale px right of it 2 | outline x 2506 (step +3)
+768 dark ends x 2506 pale px right of it 2 | outline x 2508 (step +2)
+770 dark ends x 2508 pale px right of it 2 | outline x 2510 (step +2)
+772 dark ends x 2510 pale px right of it 2 | outline x 2512 (step +2)
+774 dark ends x 2513 pale px right of it 1 | outline x 2514 (step +2)
+776 dark ends x 2515 pale px right of it 2 | outline x 2517 (step +3)
+778 dark ends x 2518 pale px right of it 1 | outline x 2519 (step +2)
+780 dark ends x 2520 pale px right of it 2 | outline x 2522 (step +3)
+782 dark ends x 2522 pale px right of it 2 | outline x 2524 (step +2)
+784 dark ends x 2525 pale px right of it 1 | outline x 2526 (step +2)
+786 dark ends x 2527 pale px right of it 1 | outline x 2528 (step +2)
+788 dark ends x 2528 pale px right of it 2 | outline x 2530 (step +2)
+790 dark ends x 2530 pale px right of it 2 | outline x 2532 (step +2)
+792 dark ends x 2532 pale px right of it 2 | outline x 2534 (step +2)
+794 dark ends x 2534 pale px right of it 2 | outline x 2536 (step +2)
+796 dark ends x 2536 pale px right of it 2 | outline x 2538 (step +2)
+798 dark ends x 2538 pale px right of it 2 | outline x 2540 (step +2)

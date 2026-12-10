@@ -1,0 +1,22 @@
+THE STRIP'S THREE IN mm AND TICKS (the lead's B5519 (3)). Written Wed Dec  9 17:31:59 MST 2026 (Mountain Time). A read, no build; no file of the
+game changed. Probe zz_wads.test.ts (laid in the scratch h19t = merge cbce4b47, run alone, 9 s, removed after; out.txt,
+tab.py, tab.out.txt): night.first seed 2, rough, every tick 3,556 to 3,608; drawn places by src/scenes/table/onmove.ts
+drawnOnMove. The strip's tiles 1 to 8 are ticks 3,572 to 3,600 by fours. The wad is the same with and without the form
+(both readers), so one tree is read.
+(a) THE WAD'S ONE STEP (MEASURED). stack.Vince.14 RIDES to tick 3,576 on whole steps: 17.7, 24.6, 23.7, 52.4 mm onto ticks
+3,564, 3,568, 3,572, 3,576, its turn about the upright 88.06 deg throughout. From 3,577 it GOES on every tick: 46.9, 43.7,
+40.4, 37.2 mm a tick (168.3 mm onto 3,580, the strip's tile 3), less 3.24 mm each tick, at rest at 3,591; it turns 28.9,
+26.9, 24.9, 22.9 deg a tick (103.6 deg onto 3,580), less 2.0 deg each tick, 224.2 deg in all (88.06 to -136.13). By tiles:
+52.4, 168.3, 116.5, 64.7, 14.6, 0, 0 mm and 0, 103.6, 71.7, 39.9, 9.0, 0, 0 deg. Its first going tick (46.9 mm) is 3.6
+times the riding's last tick's share (52.4 mm in 4 ticks = 13.1). WHOSE: the going, so the table's: its first pace and its
+turn (the long way round, B5233 (4)). The riding's last step (52.4 mm, the hand's) is the men's.
+(b) THE LOW WAD (MEASURED). stack.Donnie.14, Donnie's ante: rides to tick 3,564 (last step 50.7 mm), GOES on every tick
+3,565 to 3,577: 45.4 mm a tick less 3.36 each tick, turn 88.06 to 84.64 deg, 21.8 mm over the felt down to 0; at rest
+from 3,578 at the pot's middle (0, 743, 0). Onto the strip's tile 2: 53.8 mm; onto tile 3: 6.7 mm. No hand is on it
+because Donnie let it go 8 ticks before tile 1. WHOSE: the going, so the table's.
+(c) THE WAD AND THE GLASS (MEASURED). glass.Vince stands at (-390, 782.5, -112) mm, 78 mm across, 85 high (740 to 825).
+The wad riding in Vince's hand (134 by 6 by 63 mm, flat, turn 88.06 deg, 21 to 43 mm over the felt) has its nearest point
+3.2 mm inside the glass's wall on ticks 3,564 to 3,567, 27.4 mm inside on 3,568 to 3,571, 38.0 mm inside on 3,572 to
+3,575 (1.0 mm from the glass's axis) and 37.5 mm inside at 3,576: 13 ticks. On its first going tick, 3,577, it is 17.1 mm
+clear and goes on away. So on tiles 1 and 2 the wad's end is INSIDE the glass. WHOSE: the riding, so the men's (the
+hold's path carries it through; B5349, on the named list, no mend opened).

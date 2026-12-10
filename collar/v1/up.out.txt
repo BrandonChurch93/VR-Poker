@@ -1,0 +1,17 @@
+V1 copy at its own px, box x 2430-2560, y 680-800, a jump of more than 40 levels on consecutive rows at one x; runs of 8 V1 rows or more (run, x, first row, last row, sign):
+   (8, 2486, 728, 735, 1)
+V1 copy halved to 1360 x 765 (Lanczos, in memory), box x 1215-1280, y 340-400; runs of 4 rows or more:
+   (4, 1243, 341, 344, 1)
+   (4, 1242, 365, 368, 1)
+film still, box x 1280-1320, y 295-365; runs of 4 rows or more:
+   (10, 1300, 325, 334, -1)
+   (6, 1303, 306, 311, -1)
+   (5, 1312, 302, 306, 1)
+   (5, 1312, 295, 299, 1)
+   (4, 1318, 317, 320, 1)
+rough still, box x 1280-1320, y 295-365; runs of 4 rows or more:
+   (17, 1299, 325, 341, -1)
+   (12, 1300, 343, 354, -1)
+   (12, 1299, 343, 354, 1)
+   (9, 1301, 306, 314, -1)
+   (7, 1311, 299, 305, 1)

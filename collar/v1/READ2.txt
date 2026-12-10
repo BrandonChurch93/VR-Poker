@@ -1,0 +1,48 @@
+DONNIE'S COLLAR: V1's OWN NUMBERS AND THE THIRD FORM'S SUM (the lead's B5507 (1)). Written Wed Dec  9 17:31:02 MST 2026 (Mountain Time).
+No build. No file of the game changed. V1 was read on a COPY under /tmp (cp of references/approved/VR Poker - R4 V1 -
+2720x1530.png; the copy is not in this commit; nothing under references/approved was written).
+Scale (STATED): V1 is 2720 x 1530, twice the still's 1360 x 765; V1 rows are halved below to set them beside the stills. Whether
+Donnie stands as large in V1 as at the shop's frame: UNKNOWN (not read).
+
+1. V1, THE COLLAR'S BACK ROW BY ROW (MEASURED, v1read.py, v1read.out.txt, up.py, up.out.txt)
+The lit knit band (dark px with red over blue by 16 or more) ends at x 2424 on V1 rows 690-714 and draws back to x 2358 by row
+750. To its right on every row stand dark px without red (hair, the band in the hair's shade, the stripe: not told apart by
+measure) for 65 V1 px or more before the room: 65-119 px on rows 690-726, 103-130 px on rows 728-750. So on no row has the lit
+band the room within 24 V1 px (12 of the still's).
+The figure's outline against the room there: rows 690-710 it goes out 1 px a 2 rows (x 2491 to 2500: the hair); rows 712-724
+out 1 to 3 px a 2 rows to x 2516 (the hair's tail); rows 726-732 back in 28 px to x 2488 (under the tail); rows 732-742 dark
+px against the room at x 2488, 2488, 2488, 2486, 2484, 2485 (12 V1 rows = 6 of the still's; what they are, the collar's far
+end, the stripe's top or the hair's shade: UNKNOWN by measure); at row 744 the piping begins (x 2480) and from there the outline goes out 2 to 3
+px a 2 rows (1 to 1.5 px a row) down the shoulder to row 798 and on.
+Upright runs by the first read's own measure (a jump of more than 40 levels at one x on consecutive rows):
+  V1 at its own px: the longest 8 V1 rows (x 2486, rows 728-735) = 4 of the still's rows. V1 halved in memory: the longest 4
+  rows (x 1242, rows 365-368; and x 1243, rows 341-344).
+  film still: 10 rows (x 1300, rows 325-334: the yoke), 6 rows (x 1303, rows 306-311: the band), then 5, 5, 4.
+  rough still: 17 (x 1299, rows 325-341), 12 and 12 (x 1300 and 1299, rows 343-354), 9 (x 1301, rows 306-314: the band), 7.
+From the hair's last dark px to the shoulder's first sloping row: V1 12 to 14 V1 rows (730 to 744) = 6 to 7 of the still's;
+film 35 rows (318 to 353).
+
+2. K1 AND K2 WITH V1'S OWN NUMBERS (the bars as first said stand beside them; I move none)
+K1 as said: no upright run of 8 rows or more. V1's own: its longest run is 4 of the still's rows.
+K2 as said: rows with the room alone within 12 px of the collar's last px: 0. V1's own: 0 rows for the lit band; 6 rows
+(12 V1 rows) of dark px against the room under the hair's tail, UNKNOWN whose.
+
+3. THE THIRD FORM BY SUM (the band untouched; the yoke under the band's foot flaring outward toward the shoulder). STATED, a
+sum on the stills' px, no build.
+The yoke draws rows 325-353 on film (29 rows) at x 1300; the shoulder's top begins at about x 1305, row 351-353, and falls
+about 0.54 row a px to the right. For no run of 8 rows on the yoke its outline must go out 1 px in every 7 rows or less:
+4 px or more at its foot (x 1304 at row 353, where the shoulder begins today). For no run over 4 rows (V1's own): 1 px in 4
+rows, 7 px or more at the foot. In mm: UNKNOWN without the frame's eye; between 1.4 mm a px (68 mm of rise on 49 rows) and
+4.5 mm a px (the wall's 13.4 mm lean on 3 px), so 6 to 18 mm out at the yoke's foot for 4 px, 10 to 32 mm for 7 px, over
+body.json's yokeRiseM 0.052.
+Against the bars:
+  K1 as said (8): film MET by sum (the yoke's 10-row run goes; the band's 6 stays). rough NOT MET: with the band untouched
+  its run of 9 rows (x 1301, rows 306-314) stays, 9 against 8; the yoke's three runs (17, 12, 12) go only if the rough
+  body's yoke follows.
+  K1 with V1's 4: NOT MET on either tier while the band is untouched (film 6, rough 9).
+  K2 as said (0): NOT MET. A flare brings no hair beside the collar: film stays at 31 rows of 49 with the room alone (rows
+  321 to 353, k2.out.txt), rough 44 of 57. If the flared yoke is counted as shoulder and not as collar, the band's rows
+  alone are left: film at most 4 (321-324), against V1's 6 of dark px UNKNOWN whose.
+  K3: UNKNOWN until built. tests/men.collarband names the yoke only in a comment (line 38); tests/men.collargap not at all.
+So the sum does NOT meet the bars as said (K1 on rough by the band's own run, K2 on both). NO build. No mail to the hair's
+builder.
