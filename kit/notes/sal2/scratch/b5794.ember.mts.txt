@@ -1,0 +1,65 @@
+// ember.mts: B5794 (4b), SCRATCH, outside the tree, no file of the tree changed: on the joined man seated at the home pose with the
+// still face (as `npm run sal:places` poses him), the measure's tip, the ember's points, the cigar's end ring, in the room.
+import * as THREE from "three";
+import { config } from "/home/user/workspace/vr/src/core/config";
+import { emptyWorld } from "/home/user/workspace/vr/src/core/world";
+import { faceAt } from "/home/user/workspace/vr/src/faces/face";
+import { seatSal } from "/home/user/workspace/vr/src/scenes/sal/built/man";
+import { cigarTipNow, cigarTipOf, cigarRootOf } from "/home/user/workspace/vr/src/scenes/sal/built/measure";
+import { joinFromDisk } from "/home/user/workspace/vr/src/scenes/sal/built/testing";
+import places from "/home/user/workspace/vr/src/scenes/sal/built/places.json";
+const mm = (v: THREE.Vector3 | number[]): string => "[" + (Array.isArray(v) ? v : [v.x, v.y, v.z]).map((n) => (n * 1000).toFixed(2)).join(", ") + "]";
+for (const tier of ["rough", "film"] as const) {
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  const world = emptyWorld(config, 1);
+  const still = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
+  still.head = { yaw: 0, pitch: 0, roll: 0 };
+  still.shoulders = { yaw: 0 };
+  still.breath = { ...still.breath, chest: 0 };
+  man.drawAt(world, 0, { face: still });
+  man.root.updateWorldMatrix(true, true);
+  const own = man.head.own!;
+  const local = cigarTipOf(man.head)!;
+  const tip = new THREE.Vector3(...cigarTipNow(man.head, local));
+  const root = new THREE.Vector3(...cigarTipNow(man.head, cigarRootOf(man.head)!));
+  const all: THREE.Vector3[] = [];
+  const ember: THREE.Vector3[] = [];
+  own.node.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const at = mesh.geometry.attributes.position!;
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    const groups = mesh.geometry.groups.length ? mesh.geometry.groups : [{ start: 0, count: Infinity, materialIndex: 0 }];
+    const isEmber = mats.length === 1 && /ember/i.test(mats[0]!.name);
+    for (let i = 0; i < at.count; i++) {
+      const p = new THREE.Vector3().fromBufferAttribute(at, i).applyMatrix4(mesh.matrixWorld);
+      all.push(p);
+      if (isEmber) ember.push(p);
+    }
+    console.log(`  ${tier} mesh ${mesh.name} materials ${mats.map((m) => m.name).join(",")} points ${at.count} groups ${groups.length}`);
+  });
+  const boxOf = (ps: THREE.Vector3[]) => new THREE.Box3().setFromPoints(ps);
+  const mean = (ps: THREE.Vector3[]) => ps.reduce((s, p) => s.add(p), new THREE.Vector3()).multiplyScalar(1 / ps.length);
+  const eb = boxOf(ember); const ebMid = eb.getCenter(new THREE.Vector3()); const eMean = mean(ember);
+  // the cigar's own long line: from the middle of all its points along the direction of greatest spread (power steps)
+  const c = mean(all.map((p) => p.clone()));
+  let d = tip.clone().sub(root).normalize();
+  for (let it = 0; it < 60; it++) { const n = new THREE.Vector3(); for (const p of all) { const q = p.clone().sub(c); n.addScaledVector(q, q.dot(d)); } d = n.normalize(); }
+  if (d.dot(tip.clone().sub(root)) < 0) d.negate();
+  const along = all.map((p) => p.clone().sub(c).dot(d)); const far = Math.max(...along);
+  const ring = all.filter((_p, i) => along[i]! > far - 0.0005); const ringMid = mean(ring.map((p) => p.clone()));
+  // the ember's own outer ring: the ember points farthest along that line
+  const eAlong = ember.map((p) => p.clone().sub(c).dot(d)); const eFar = Math.max(...eAlong); const eNear = Math.min(...eAlong);
+  const eRing = ember.filter((_p, i) => eAlong[i]! > eFar - 0.0005); const eRingMid = mean(eRing.map((p) => p.clone()));
+  const eRingIn = ember.filter((_p, i) => eAlong[i]! < eNear + 0.0005); const eRingInMid = mean(eRingIn.map((p) => p.clone()));
+  console.log(`${tier}: the measure's tip in the room ${mm(tip)} mm; places.json cigarTip ${mm(places.cigarTip as number[])}; apart ${(tip.distanceTo(new THREE.Vector3(...(places.cigarTip as number[]))) * 1000).toFixed(3)} mm`);
+  console.log(`${tier}: the cigar's root by the measure ${mm(root)}; the cigar's own long line stands ${(THREE.MathUtils.radToDeg(Math.acos(Math.min(1, Math.abs(d.dot(tip.clone().sub(root).normalize())))))).toFixed(2)} deg off the measure's root-to-tip line; length along its own line ${((far - Math.min(...along)) * 1000).toFixed(2)} mm; root-to-tip by the measure ${(tip.distanceTo(root) * 1000).toFixed(2)} mm`);
+  const say = (name: string, p: THREE.Vector3, n: number) => console.log(`${tier}: ${name} (${n} points) ${mm(p)}; from the measure's tip ${(p.distanceTo(tip) * 1000).toFixed(2)} mm, tip minus it ${mm(tip.clone().sub(p))} (x, y up, z)`);
+  say("the ember points' box middle", ebMid, ember.length);
+  say("the ember points' mean", eMean, ember.length);
+  say("the cigar's far end ring (all points within 0.5 mm of the far end along its own line), its mean", ringMid, ring.length);
+  say("the ember's outer ring (ember points within 0.5 mm of their far end), its mean", eRingMid, eRing.length);
+  say("the ember's inner ring (ember points within 0.5 mm of their near end), its mean", eRingInMid, eRingIn.length);
+  man.dispose();
+}

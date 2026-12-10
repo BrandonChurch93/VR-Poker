@@ -1,0 +1,31 @@
+# part.py: B5794 (4a): where, in the probe's read of ff16c96a, the film man's left wrist first stands apart from the rough man's
+import json,gzip,collections
+P=['hand_R','hand_L','hold R','hold L']
+def load(p):
+    f=gzip.open(p,'rt') if p.endswith('.gz') else open(p)
+    return json.load(f)
+F=load('pos.ff.film.json.gz'); R=load('/tmp/k/b5748/pos.build3.json')
+first=collections.Counter(); byact=collections.Counter(); bysip=collections.Counter(); tot=collections.Counter(); n=0
+firstmm=[]; allsteps=collections.Counter(); wgF=collections.Counter(); wgR=collections.Counter(); ex=[]
+for a,b in zip(F,R):
+    assert a['label']==b['label']
+    act=a['label'].split(',')[0]; tot[act]+=1
+    f=None
+    for sa,sb in zip(a['steps'],b['steps']):
+        d=max(abs(u-v) for u,v in zip(sa['pos']['hand_L'],sb['pos']['hand_L']))
+        if d>0.001:
+            allsteps[int(sa['step'])]+=1
+            if f is None: f=(int(sa['step']),d,sa,sb)
+    if f:
+        n+=1; first[f[0]]+=1; byact[act]+=1; firstmm.append(f[1])
+        sip=a['label'].split('sip variant ')[1][:1]; bysip[sip]+=1
+        wgF[len(f[2].get('wg',[]))]+=1; wgR[len(f[3].get('wg',[]))]+=1
+        if len(ex)<3: ex.append((a['label'],f[0],round(f[1],3),f[2]['pos']['hand_L'],f[3]['pos']['hand_L'],f[2].get('calls'),f[3].get('calls'),f[2].get('wg'),f[3].get('wg')))
+print('cuts with the left wrist apart by more than 0.001 mm on some step:',n,'of',len(F))
+print('the first step apart (step from the cut; -1 is the sip\'s last step before the cut):',sorted(first.items()))
+print('every step apart, count of cuts:',sorted(allsteps.items()))
+print('at the first step apart, mm on the worst axis: least %.3f, middle %.3f, most %.3f'%(min(firstmm),sorted(firstmm)[len(firstmm)//2],max(firstmm)))
+print('by the clip ended before the idle (apart / read):'); 
+for k in sorted(tot): print('  ',k,byact[k],'/',tot[k])
+print('by sip variant:',sorted(bysip.items()))
+for e in ex: print(e)

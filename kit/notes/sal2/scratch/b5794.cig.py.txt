@@ -1,0 +1,51 @@
+# cig.py: B5794 (4b), by files alone: the cigar in Sal's two head files as they lie in the tree: the box the measure takes, the tip it gives, and the ember's points
+import sys,re; exec(open('glb.py').read().split("F=load(")[0])
+import numpy as np
+def quat(q):
+    x,y,z,w=q; return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
+def local(n):
+    M=np.eye(4)
+    if 'matrix' in n: return np.array(n['matrix']).reshape(4,4).T
+    S=np.diag(n.get('scale',[1,1,1])); M[:3,:3]=quat(n.get('rotation',[0,0,0,1]))@S; M[:3,3]=n.get('translation',[0,0,0]); return M
+for t in ('film','rough'):
+    j,b=load(R+f'sal-head.{t}.glb'); N=j['nodes']; par={}
+    for i,n in enumerate(N):
+        for c in n.get('children',[]): par[c]=i
+    def world(i):
+        M=local(N[i])
+        while i in par: i=par[i]; M=local(N[i])@M
+        return M
+    cig=[i for i,n in enumerate(N) if 'cigar' in n.get('name','').lower()]
+    print(t,'nodes named cigar:',[(N[i].get('name'),'mesh' in N[i],N[par[i]].get('name') if i in par else None,len(N[i].get('children',[]))) for i in cig])
+    globals()['S_'+t]=(j,b,N,par,world,cig)
+for t in ('film','rough'):
+    j,b,N,par,world,cig=globals()['S_'+t]
+    root=[i for i in cig if N[i]['name']=='cigar'][0]; Wr=world(root); back=np.linalg.inv(Wr)
+    allp=[]; emb=[]
+    def take(i):
+        n=N[i]; M=back@world(i)
+        if 'mesh' in n:
+            for p in j['meshes'][n['mesh']]['primitives']:
+                P=acc(j,b,p['attributes']['POSITION']); P=(M[:3,:3]@P.T).T+M[:3,3]
+                mat=j['materials'][p['material']]['name'] if 'material' in p else '?'
+                allp.append(P)
+                if 'ember' in mat.lower(): emb.append(P)
+                print('  ',t,n['name'],'primitive',mat,len(P),'points')
+        for c in n.get('children',[]): take(c)
+    take(root)
+    A=np.vstack(allp); E=np.vstack(emb)
+    lo,hi=A.min(0),A.max(0); size=hi-lo; ax=int(np.argmax(size)); mid=(lo+hi)/2
+    a=mid.copy(); a[ax]=lo[ax]; c=mid.copy(); c[ax]=hi[ax]
+    em=E.mean(0); elo,ehi=E.min(0),E.max(0); ebm=(elo+ehi)/2
+    tip=a if np.linalg.norm(a-em)<np.linalg.norm(c-em) else c; rootend=c if tip is a else a
+    # the cigar's own long line by its points (the first main line of the points)
+    u,s,vt=np.linalg.svd(A-A.mean(0),full_matrices=False); d=vt[0]; d=d if np.dot(d,tip-rootend)>0 else -d
+    ang=math.degrees(math.acos(abs(d[ax])))
+    proj=(A-A.mean(0))@d; far=A[proj>proj.max()-0.0005]; farmid=far.mean(0)
+    sc=np.linalg.norm(Wr[:3,0])  # the node's scale to the room, one number if even
+    mm=lambda v: (np.linalg.norm(v)*sc*1000)
+    print(t,': cigar node scale to the room %.4f; box in the cigar\'s own axes, mm in the room: %s; the long side is axis %s'%(sc,np.round(size*sc*1000,2).tolist(),'xyz'[ax]))
+    print(t,': the cigar\'s own long line stands %.2f degrees off that axis'%ang)
+    print(t,': the measure\'s tip to the ember points\' mean %.2f mm; to the middle of the ember points\' box %.2f mm; to the mean of the points within 0.5 (own units) of the far end along the cigar\'s own line %.2f mm'%(mm(tip-em),mm(tip-ebm),mm(tip-farmid)))
+    off=(tip-ebm)*sc*1000; print(t,': tip minus the ember box\'s middle, in the cigar\'s own axes, mm:',np.round(off,2).tolist(),'; in the room at the file\'s rest:',np.round(Wr[:3,:3]@(tip-ebm)*1000,2).tolist())
+    print(t,': the ember points:',len(E),'; their box, mm:',np.round((ehi-elo)*sc*1000,2).tolist(),'; cigar length along its own line %.2f mm'%((proj.max()-proj.min())*sc*1000))

@@ -1,0 +1,20 @@
+# pts.py: B5794 (4a), by files alone: the points of each body file that sip.ts lines 473-513 hand to the standing glass's guard (weight over 0.01 on forearm_L or a bone of the left hand)
+import sys,re; sys.argv=['x']; exec(open('glb.py').read().split("F=load(")[0])
+import numpy as np
+for t in ('film','rough'):
+    j,b=load(R+f'sal-body.{t}.glb'); names=[n.get('name','?') for n in j['nodes']]
+    tot=0; box=None; per=[]
+    for ni,n in enumerate(j['nodes']):
+        if 'mesh' not in n or 'skin' not in n: continue
+        joints=j['skins'][n['skin']]['joints']
+        left=np.array([bool(re.fullmatch(r'(forearm|hand|(index|middle|ring|little|thumb)_[123])_L',names[x])) for x in joints])
+        c=0
+        for p in j['meshes'][n['mesh']]['primitives']:
+            a=p['attributes']
+            if 'JOINTS_0' not in a: continue
+            J=acc(j,b,a['JOINTS_0']).astype(int); W=acc(j,b,a['WEIGHTS_0']); P=acc(j,b,a['POSITION'])
+            w=(W*left[J]).sum(axis=1); m=w>0.01; c+=int(m.sum())
+            if m.any():
+                lo,hi=P[m].min(axis=0),P[m].max(axis=0); box=(lo,hi) if box is None else (np.minimum(box[0],lo),np.maximum(box[1],hi))
+        if c: per.append((n.get('name'),c)); tot+=c
+    print(t,'points of the left forearm, cuff and hand:',tot,'in',per,'; their box at rest, m: min',np.round(box[0],4).tolist(),'max',np.round(box[1],4).tolist())
