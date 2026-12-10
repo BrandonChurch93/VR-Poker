@@ -1,0 +1,144 @@
+pale2.py (b5700/WORDS_2.md): VT95r 27ea6640, rough, the laugh's peak, seat 1's eye; the base tree b581e6db; no bar
+==== lmB_r70 (in hand): 70 degrees, 1280 x 720; the box x 596..666, y 350..382; the mouth's field 628 px; of [0, 0, 0]: 1; all-lining px 141 (not judged 0); pale by (P3s)'s words 7
+   1. the corner (x 648.0..663.0, y 356.0..371.0): pale px 1
+      (654, 362) [138, 73, 58] luminance 85.7, the middle beside 26.4, 3.25 times; that px in the first still's px: (654.50, 362.50)
+      the middle of the first still's (654, 362) falls at (654.50, 362.50), in px (654, 362): [138, 73, 58], luminance 85.7, lining 64 of 64 cells; PALE: THERE (within 1 px)
+         y 361: [86, 40, 32] showing s 12,skin behi 8,lining 44 | [71, 13, 10] lining | [73, 14, 10] lining
+         y 362: [69, 13, 9] lining | [138, 73, 58] lining | [74, 14, 10] lining
+         y 363: [70, 13, 9] lining | [72, 14, 10] lining | [75, 15, 10] lining
+   lmB_r70 px (654, 362), 64 x 64 cells: triangle 10215 (lining) 4096 cells, rows [6179, 6194, 6193], stored [41, 10, 9], [18, 4, 4], [24, 6, 5]
+      triangle 10215 (lining, front): 1.0000 of the px; +0.00 mm from the nearest front one; rows [6179, 6194, 6193]; stored [41, 10, 9], [18, 4, 4], [24, 6, 5]
+      triangle 4590 (showing skin, back): 0.0541 of the px; +93.10 mm from the nearest front one; rows [2315, 2312, 2311]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4591 (showing skin, back): 0.0432 of the px; +93.19 mm from the nearest front one; rows [2315, 2311, 2334]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 1814 (showing skin, back): 0.0235 of the px; +94.21 mm from the nearest front one; rows [2334, 2316, 2315]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4593 (showing skin, front): 0.0112 of the px; +95.36 mm from the nearest front one; rows [2282, 2312, 2315]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4596 (showing skin, front): 0.0127 of the px; +97.95 mm from the nearest front one; rows [2315, 2316, 2282]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 7244 (other, front): 1.0000 of the px; +101.81 mm from the nearest front one; rows [4393, 4394, 4406]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 1817 (showing skin, back): 0.4249 of the px; +103.13 mm from the nearest front one; rows [2316, 2340, 2282]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4595 (showing skin, back): 0.4103 of the px; +105.54 mm from the nearest front one; rows [2338, 2282, 2340]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 4640 (showing skin, back): 0.0678 of the px; +108.51 mm from the nearest front one; rows [2342, 2338, 2340]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 5697 (other, back): 0.8151 of the px; +118.19 mm from the nearest front one; rows [4368, 4366, 4367]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 5688 (other, back): 0.1382 of the px; +119.38 mm from the nearest front one; rows [4368, 4367, 4318]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+      triangle 7229 (other, back): 0.0467 of the px; +119.65 mm from the nearest front one; rows [4367, 4366, 4317]; stored [255, 255, 255], [255, 255, 255], [255, 255, 255]
+   3. px of the field with a cell (of 64) carried UNDER 0: 22; of those, px of [0, 0, 0]: 1; px of [0, 0, 0] with no such cell: 0
+      pattern A: px of the field with a point carried under 0: 5; of those black 0; black with none 1. Px whose 4 points summed are 0 or under in all three channels: 2; of those black 0; black not so 1; such px not black: (624, 374) [173, 130, 108], (638, 374) [174, 134, 113]
+      pattern B: px of the field with a point carried under 0: 6; of those black 1; black with none 0. Px whose 4 points summed are 0 or under in all three channels: 0; of those black 0; black not so 1
+      px of the field with a cell carried OVER 255: 115; of those pale by (P3s)'s words: 0; pale with no such cell: 7
+      black (603, 361) [0, 0, 0]: showing skin 17, skin behind the lips 31, lining 16; cells off their triangle's middle 40, carried under 0: 5, over 255: 11; least and greatest channel carried -263, 255
+         pattern A: 1527 (skin behind, off) [255, 255, 255]; 1528 (showing ski, off) [255, 255, 255]; 9067 (skin behind, off) [157, 52, 44]; 10226 (lining) [37, 9, 8]; the 4 summed [704, 571, 562]
+         pattern B: 8627 (skin behind, off) [-263, -88, -73]; 10226 (lining) [37, 9, 8]; 3979 (skin behind) [255, 255, 255]; 1527 (skin behind, off) [255, 255, 255]; the 4 summed [284, 431, 445]
+      pale  (654, 362) [138, 73, 58]: lining 64; cells off their triangle's middle 0, carried under 0: 0, over 255: 0; least and greatest channel carried 6, 28
+         pattern A: 10215 (lining) [28, 7, 6]; 10215 (lining) [28, 7, 6]; 10215 (lining) [28, 7, 6]; 10215 (lining) [28, 7, 6]; the 4 summed [112, 27, 25]
+         pattern B: 10215 (lining) [28, 7, 6]; 10215 (lining) [28, 7, 6]; 10215 (lining) [28, 7, 6]; 10215 (lining) [28, 7, 6]; the 4 summed [112, 27, 25]
+   4. (654, 362) [138, 73, 58] less its 8 neighbours' middle [72, 14, 10], in linear light: 0.1884, 0.0622, 0.0393: green over red 0.330, blue over red 0.208
+      the neighbours' own hue in linear light: green over red 0.067, blue over red 0.046; the triangle's stored colours' mean [28, 7, 6]: 0.241, 0.217
+      the showing skin at (652, 360) [202, 160, 142]: green over red 0.595, blue over red 0.458; less the lining: 0.661, 0.510
+      the px (656, 364), skin behind the lips 12 cells and lining [146, 80, 63]: green over red 0.279, blue over red 0.173; less the lining: 0.342, 0.210
+==== k2_r70x2 (new): 70 degrees, 2560 x 1440; the box x 1192..1332, y 700..764; the mouth's field 2337 px; of [0, 0, 0]: 1; all-lining px 680 (not judged 1); pale by (P3s)'s words 18
+   1. the corner (x 1296.0..1326.0, y 712.0..742.0): pale px 0
+      the middle of the first still's (654, 362) falls at (1309.00, 725.00), in px (1309, 725): [72, 14, 10], luminance 26.0, lining 64 of 64 cells; NOT THERE (within 1 px)
+         y 724: [70, 13, 9] lining | [72, 14, 10] lining | [73, 14, 10] lining
+         y 725: [71, 14, 9] lining | [72, 14, 10] lining | [73, 14, 10] lining
+         y 726: [71, 14, 10] lining | [73, 14, 10] lining | [74, 15, 10] lining
+==== k2_r70x15 (new): 70 degrees, 1920 x 1080; the box x 894..999, y 525..573; the mouth's field 1349 px; of [0, 0, 0]: 0; all-lining px 363 (not judged 2); pale by (P3s)'s words 11
+   1. the corner (x 972.0..994.5, y 534.0..556.5): pale px 0
+      the middle of the first still's (654, 362) falls at (981.75, 543.75), in px (981, 543): [71, 13, 9], luminance 25.0, lining 64 of 64 cells; NOT THERE (within 1 px)
+         y 542: [69, 13, 9] lining | [70, 13, 9] lining | [72, 14, 10] lining
+         y 543: [69, 13, 9] lining | [71, 13, 9] lining | [72, 14, 10] lining
+         y 544: [70, 13, 9] lining | [71, 14, 10] lining | [73, 14, 10] lining
+==== k2_r69 (new): 69 degrees, 1280 x 720; the box x 595..667, y 349..383; the mouth's field 644 px; of [0, 0, 0]: 0; all-lining px 142 (not judged 0); pale by (P3s)'s words 5
+   1. the corner (x 648.2..663.4, y 355.9..371.2): pale px 0
+      the middle of the first still's (654, 362) falls at (654.77, 362.55), in px (654, 362): [71, 13, 9], luminance 25.0, lining 64 of 64 cells; NOT THERE (within 1 px)
+         y 361: [110, 60, 48] showing s 22,skin behi 6,lining 36 | [70, 13, 9] skin behi 2,lining 62 | [73, 14, 10] lining
+         y 362: [68, 13, 9] lining | [71, 13, 9] lining | [73, 14, 10] lining
+         y 363: [69, 13, 9] lining | [72, 14, 10] lining | [74, 15, 10] lining
+==== k2_r71 (new): 71 degrees, 1280 x 720; the box x 596..666, y 350..382; the mouth's field 597 px; of [0, 0, 0]: 2; all-lining px 133 (not judged 1); pale by (P3s)'s words 6
+   1. the corner (x 647.9..662.6, y 356.1..370.8): pale px 0
+      the middle of the first still's (654, 362) falls at (654.23, 362.45), in px (654, 362): [72, 14, 10], luminance 26.0, lining 64 of 64 cells; NOT THERE (within 1 px)
+         y 361: [69, 13, 9] showing s 6,skin behi 3,lining 55 | [72, 14, 10] lining | [74, 14, 10] lining
+         y 362: [70, 13, 9] lining | [72, 14, 10] lining | [74, 15, 10] lining
+         y 363: [71, 14, 9] lining | [73, 14, 10] lining | [75, 15, 11] lining
+==== k2_r68 (new): 68 degrees, 1280 x 720; the box x 594..667, y 349..383; the mouth's field 664 px; of [0, 0, 0]: 0; all-lining px 146 (not judged 0); pale by (P3s)'s words 5
+   1. the corner (x 648.3..663.9, y 355.8..371.4): pale px 0
+      the middle of the first still's (654, 362) falls at (655.05, 362.60), in px (655, 362): [72, 14, 10], luminance 26.0, lining 64 of 64 cells; NOT THERE (within 1 px)
+         y 361: [70, 13, 9] showing s 4,skin behi 5,lining 55 | [72, 14, 10] lining | [75, 15, 11] lining
+         y 362: [70, 13, 9] lining | [72, 14, 10] lining | [74, 15, 10] lining
+         y 363: [71, 14, 9] lining | [73, 14, 10] lining | [75, 15, 11] lining
+==== k2_r72 (new): 72 degrees, 1280 x 720; the box x 597..666, y 350..382; the mouth's field 581 px; of [0, 0, 0]: 1; all-lining px 128 (not judged 0); pale by (P3s)'s words 6
+   1. the corner (x 647.7..662.2, y 356.1..370.6): pale px 0
+      the middle of the first still's (654, 362) falls at (653.97, 362.41), in px (653, 362): [70, 13, 9], luminance 24.8, lining 64 of 64 cells; NOT THERE (within 1 px)
+         y 361: [118, 68, 55] showing s 26,skin behi 6,lining 32 | [69, 13, 9] showing s 1,skin behi 3,lining 60 | [72, 14, 10] lining
+         y 362: [68, 12, 9] lining | [70, 13, 9] lining | [73, 14, 10] lining
+         y 363: [69, 13, 9] lining | [71, 14, 10] lining | [74, 15, 10] lining
+==== lmB_r35 ((1)'s): 35 degrees, 1280 x 720; the box x 542..698, y 337..409; the mouth's field 2861 px; of [0, 0, 0]: 3; all-lining px 881 (not judged 0); pale by (P3s)'s words 22
+   1. the corner (x 657.8..691.1, y 351.1..384.4): pale px 0
+      the middle of the first still's (654, 362) falls at (672.20, 365.55), in px (672, 365): [72, 14, 10], luminance 26.0, lining 64 of 64 cells; NOT THERE (within 2 px)
+         y 363: [69, 13, 9] lining | [70, 13, 9] lining | [71, 14, 10] lining | [72, 14, 10] lining | [74, 14, 10] lining
+         y 364: [69, 13, 9] lining | [70, 13, 9] lining | [71, 13, 10] lining | [72, 14, 10] lining | [73, 14, 10] lining
+         y 365: [69, 13, 9] lining | [71, 13, 9] lining | [72, 14, 10] lining | [73, 14, 10] lining | [74, 14, 10] lining
+         y 366: [70, 13, 9] lining | [71, 14, 9] lining | [72, 14, 10] lining | [73, 14, 10] lining | [74, 15, 10] lining
+         y 367: [70, 14, 9] lining | [71, 14, 10] lining | [73, 14, 10] lining | [74, 15, 10] lining | [75, 15, 10] lining
+   3. px of the field with a cell (of 64) carried UNDER 0: 24; of those, px of [0, 0, 0]: 3; px of [0, 0, 0] with no such cell: 0
+      pattern A: px of the field with a point carried under 0: 7; of those black 2; black with none 1. Px whose 4 points summed are 0 or under in all three channels: 1; of those black 0; black not so 3; such px not black: (628, 394) [186, 146, 125]
+      pattern B: px of the field with a point carried under 0: 7; of those black 3; black with none 0. Px whose 4 points summed are 0 or under in all three channels: 0; of those black 0; black not so 3
+      px of the field with a cell carried OVER 255: 233; of those pale by (P3s)'s words: 0; pale with no such cell: 22
+      black (641, 391) [0, 0, 0]: lower teeth 42, tongue 22; cells off their triangle's middle 19, carried under 0: 5, over 255: 0; least and greatest channel carried -132, 185
+         pattern A: 10117 (tongue) [13, 7, 6]; 9805 (lower teeth) [93, 98, 106]; 9805 (lower teeth) [93, 98, 106]; 9794 (lower teeth, off) [163, 170, 185]; the 4 summed [362, 372, 403]
+         pattern B: 9803 (lower teeth, off) [-117, -121, -132]; 9805 (lower teeth) [93, 98, 106]; 10117 (tongue) [13, 7, 6]; 10117 (tongue) [13, 7, 6]; the 4 summed [2, -10, -14]
+      black (637, 392) [0, 0, 0]: lower teeth 42, tongue 22; cells off their triangle's middle 43, carried under 0: 7, over 255: 0; least and greatest channel carried -133, 198
+         pattern A: 10116 (tongue, off) [37, 18, 17]; 9805 (lower teeth) [94, 98, 107]; 9804 (lower teeth, off) [94, 98, 107]; 9803 (lower teeth, off) [-119, -123, -133]; the 4 summed [106, 92, 98]
+         pattern B: 9803 (lower teeth, off) [-119, -123, -133]; 9804 (lower teeth, off) [94, 98, 107]; 10093 (tongue) [35, 17, 16]; 10116 (tongue, off) [37, 18, 17]; the 4 summed [48, 11, 7]
+      black (610, 393) [0, 0, 0]: lower teeth 36, tongue 28; cells off their triangle's middle 20, carried under 0: 6, over 255: 0; least and greatest channel carried -198, 208
+         pattern A: 10097 (tongue) [46, 22, 21]; 10097 (tongue) [46, 22, 21]; 9919 (lower teeth, off) [94, 98, 106]; 9918 (lower teeth, off) [-176, -181, -198]; the 4 summed [9, -38, -49]
+         pattern B: 9918 (lower teeth, off) [-176, -181, -198]; 9920 (lower teeth) [94, 98, 106]; 9920 (lower teeth) [94, 98, 106]; 10097 (tongue) [46, 22, 21]; the 4 summed [57, 37, 36]
+==== k1_r30 ((1)'s): 30 degrees, 1280 x 720; the box x 525..708, y 333..418; the mouth's field 3916 px; of [0, 0, 0]: 3; all-lining px 1241 (not judged 0); pale by (P3s)'s words 26
+   1. the corner (x 660.9..700.1, y 349.5..388.7): pale px 0
+      the middle of the first still's (654, 362) falls at (677.89, 366.53), in px (677, 366): [71, 14, 9], luminance 25.8, lining 64 of 64 cells; NOT THERE (within 2 px)
+         y 364: [68, 12, 9] lining | [69, 13, 9] lining | [70, 13, 9] lining | [71, 13, 10] lining | [72, 14, 10] lining
+         y 365: [69, 13, 9] lining | [70, 13, 9] lining | [71, 13, 9] lining | [71, 14, 10] lining | [72, 14, 10] lining
+         y 366: [69, 13, 9] lining | [70, 13, 9] lining | [71, 14, 9] lining | [72, 14, 10] lining | [73, 14, 10] lining
+         y 367: [70, 13, 9] lining | [70, 13, 9] lining | [71, 14, 10] lining | [72, 14, 10] lining | [73, 14, 10] lining
+         y 368: [70, 13, 9] lining | [71, 14, 9] lining | [72, 14, 10] lining | [73, 14, 10] lining | [73, 15, 10] lining
+   3. px of the field with a cell (of 64) carried UNDER 0: 35; of those, px of [0, 0, 0]: 3; px of [0, 0, 0] with no such cell: 0
+      pattern A: px of the field with a point carried under 0: 8; of those black 3; black with none 0. Px whose 4 points summed are 0 or under in all three channels: 1; of those black 1; black not so 2
+      pattern B: px of the field with a point carried under 0: 10; of those black 3; black with none 0. Px whose 4 points summed are 0 or under in all three channels: 1; of those black 1; black not so 2
+      px of the field with a cell carried OVER 255: 263; of those pale by (P3s)'s words: 0; pale with no such cell: 26
+      black (544, 364) [0, 0, 0]: skin behind the lips 18, lining 46; cells off their triangle's middle 18, carried under 0: 11, over 255: 0; least and greatest channel carried -92, 255
+         pattern A: 10226 (lining) [37, 9, 8]; 10226 (lining) [37, 9, 8]; 8627 (skin behind, off) [-92, -31, -25]; 10226 (lining) [37, 9, 8]; the 4 summed [19, -4, -1]
+         pattern B: 8627 (skin behind, off) [-92, -31, -25]; 10226 (lining) [37, 9, 8]; 10226 (lining) [37, 9, 8]; 10226 (lining) [37, 9, 8]; the 4 summed [19, -4, -1]
+      black (615, 401) [0, 0, 0]: lower teeth 32, tongue 32; cells off their triangle's middle 24, carried under 0: 5, over 255: 0; least and greatest channel carried -196, 244
+         pattern A: 10097 (tongue) [64, 32, 31]; 10097 (tongue) [64, 32, 31]; 9896 (lower teeth, off) [90, 94, 101]; 9895 (lower teeth, off) [-173, -181, -196]; the 4 summed [46, -24, -34]
+         pattern B: 9895 (lower teeth, off) [-173, -181, -196]; 9897 (lower teeth) [90, 94, 101]; 10097 (tongue) [64, 32, 31]; 10097 (tongue) [64, 32, 31]; the 4 summed [46, -24, -34]
+      black (616, 401) [0, 0, 0]: lower teeth 32, tongue 32; cells off their triangle's middle 32, carried under 0: 8, over 255: 0; least and greatest channel carried -255, 97
+         pattern A: 10097 (tongue) [65, 32, 31]; 10097 (tongue) [65, 32, 31]; 9897 (lower teeth, off) [86, 90, 97]; 9895 (lower teeth, off) [-224, -235, -255]; the 4 summed [-8, -81, -96]
+         pattern B: 9895 (lower teeth, off) [-224, -235, -255]; 9897 (lower teeth, off) [86, 90, 97]; 10097 (tongue) [65, 32, 31]; 10097 (tongue) [65, 32, 31]; the 4 summed [-8, -81, -96]
+==== k1_r40 ((1)'s): 40 degrees, 1280 x 720; the box x 555..691, y 340..403; the mouth's field 2169 px; of [0, 0, 0]: 4; all-lining px 637 (not judged 2); pale by (P3s)'s words 17
+   1. the corner (x 655.4..684.2, y 352.3..381.2): pale px 0
+      the middle of the first still's (654, 362) falls at (667.90, 364.81), in px (667, 364): [71, 13, 9], luminance 25.0, lining 64 of 64 cells; NOT THERE (within 1 px)
+         y 363: [69, 13, 9] lining | [70, 13, 9] lining | [71, 13, 10] lining
+         y 364: [69, 13, 9] lining | [71, 13, 9] lining | [72, 14, 10] lining
+         y 365: [70, 13, 9] lining | [71, 14, 10] lining | [72, 14, 10] lining
+   3. px of the field with a cell (of 64) carried UNDER 0: 31; of those, px of [0, 0, 0]: 3; px of [0, 0, 0] with no such cell: 1
+      pattern A: px of the field with a point carried under 0: 10; of those black 2; black with none 2. Px whose 4 points summed are 0 or under in all three channels: 4; of those black 2; black not so 2; such px not black: (570, 364) [87, 20, 14], (632, 389) [185, 145, 124]
+      pattern B: px of the field with a point carried under 0: 8; of those black 3; black with none 1. Px whose 4 points summed are 0 or under in all three channels: 1; of those black 1; black not so 3
+      px of the field with a cell carried OVER 255: 199; of those pale by (P3s)'s words: 0; pale with no such cell: 17
+      black (571, 366) [0, 0, 0]: skin behind the lips 17, lining 47; cells off their triangle's middle 17, carried under 0: 7, over 255: 0; least and greatest channel carried -16, 157
+         pattern A: 10226 (lining) [35, 9, 8]; 10226 (lining) [35, 9, 8]; 9067 (skin behind, off) [157, 52, 44]; 10226 (lining) [35, 9, 8]; the 4 summed [262, 78, 67]
+         pattern B: 9067 (skin behind, off) [157, 52, 44]; 10226 (lining) [35, 9, 8]; 8627 (skin behind, off) [-16, -6, -4]; 10226 (lining) [35, 9, 8]; the 4 summed [212, 64, 55]
+      black (640, 387) [0, 0, 0]: lower teeth 42, tongue 22; cells off their triangle's middle 27, carried under 0: 5, over 255: 0; least and greatest channel carried -120, 210
+         pattern A: 10117 (tongue) [16, 8, 7]; 9805 (lower teeth) [94, 99, 107]; 9805 (lower teeth) [94, 99, 107]; 9794 (lower teeth, off) [185, 193, 210]; the 4 summed [389, 398, 432]
+         pattern B: 9803 (lower teeth, off) [-107, -111, -120]; 9804 (lower teeth, off) [95, 99, 107]; 10116 (tongue, off) [16, 8, 7]; 10117 (tongue) [16, 8, 7]; the 4 summed [19, 5, 1]
+      black (622, 390) [0, 0, 0]: lower teeth 29, tongue 35; cells off their triangle's middle 29, carried under 0: 5, over 255: 0; least and greatest channel carried -313, 231
+         pattern A: 10097 (tongue) [65, 32, 31]; 10097 (tongue) [65, 32, 31]; 9897 (lower teeth, off) [82, 86, 93]; 9895 (lower teeth, off) [-275, -289, -313]; the 4 summed [-64, -139, -159]
+         pattern B: 9886 (lower teeth, off) [200, 210, 228]; 9897 (lower teeth, off) [82, 86, 93]; 10097 (tongue) [65, 32, 31]; 10097 (tongue) [65, 32, 31]; the 4 summed [411, 359, 382]
+      black (623, 390) [0, 0, 0]: lower teeth 24, tongue 40; cells off their triangle's middle 24, carried under 0: 0, over 255: 0; least and greatest channel carried 31, 200
+         pattern A: 10097 (tongue) [65, 32, 31]; 10097 (tongue) [65, 32, 31]; 9897 (lower teeth, off) [77, 80, 87]; 9895 (lower teeth, off) [-346, -363, -393]; the 4 summed [-138, -218, -243]
+         pattern B: 9895 (lower teeth, off) [-346, -363, -393]; 10097 (tongue) [65, 32, 31]; 10097 (tongue) [65, 32, 31]; 10097 (tongue) [65, 32, 31]; the 4 summed [-149, -265, -299]
+==== step 3, the four stills of (1) and (2) together (lmB_r70, lmB_r35, k1_r30, k1_r40): un64 112, black 11, black_un64 10, unA 30, black_unA 7, unB 31, black_unB 10, negA 8, black_negA 3, negB 2, black_negB 2
+==== 5. ADDED: the texture under triangle 10215 (the file VT95r; no still read)
+   the material: {"name": "clay_head", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "roughnessFactor": 1, "metallicRoughnessTexture": {"index": 2, "texCoord": 1}}, "normalTexture": {"index": 1}}
+   lining triangles 116: with area in the first layout (over 1e-12) 0, in the second 0; places of the first layout that the lining's rows use: 1, of the second: 1
+   the colour texture (layout 1, image/jpeg, 1024 x 1024): triangle 10215's three rows lie at (0.99219, 0.99219), (0.99219, 0.99219), (0.99219, 0.99219); area 0.000e+00; the texture there [255, 255, 255], [255, 255, 255], [255, 255, 255]; the 9 x 9 texels round the first: least [254, 254, 254], greatest [255, 255, 255]
+   the normal texture (layout 1, image/png, 1024 x 1024): triangle 10215's three rows lie at (0.99219, 0.99219), (0.99219, 0.99219), (0.99219, 0.99219); area 0.000e+00; the texture there [128, 128, 255], [128, 128, 255], [128, 128, 255]; the 9 x 9 texels round the first: least [128, 128, 255], greatest [128, 128, 255]
+   the roughness texture (layout 2, image/png, 4 x 4): triangle 10215's three rows lie at (0.50000, 0.50000), (0.50000, 0.50000), (0.50000, 0.50000); area 0.000e+00; the texture there [0, 95, 0], [0, 95, 0], [0, 95, 0]; the 9 x 9 texels round the first: least [0, 95, 0], greatest [0, 95, 0]
+pale2.py: done
