@@ -1,0 +1,32 @@
+# B5963 Bars — Sal Cigar Seat (`scratch/sal-head-cigar-seat`, off `ae31794f1`)
+
+Ruled by `/root` in B5963 (1:20 PM MT, Dec 10). Written and pushed before any move, remake, or draw.
+
+## Chosen `+Z` Node Moves (one number per tier, cigar length & width untouched)
+- **film**: `+17.0 mm` along head `+Z` (within ruled `[15.1, 18.4] mm`; places `z_near` at `-0.75 D` behind lips' front plane, inside `[-0.97, -0.67] D`, beside copy `-0.82 D`).
+- **rough**: `+17.8 mm` along head `+Z` (within ruled `[15.9, 19.5] mm`; places `z_near` at `-0.75 D` behind lips' front plane, inside `[-0.97, -0.67] D`, beside copy `-0.82 D`).
+
+## Expected Reds on Base `ae31794f1` (before move & clench remake)
+- Bar 1 (front shut share): film `1.019`, rough `1.048` (bar `[0.73, 0.83]`).
+- Bar 1 (side near-end): film `-1.40 D`, rough `-1.45 D` (bar `[-0.97 D, -0.67 D]`).
+- Bar 2 (lip over/under shaft at rest): film `0 / 0 mm`, rough `0 / 0 mm` (bar `>= 5.0 mm` thick, `>= 10.0 mm` along shaft).
+- Bar 3 (seen skin triangles piercing exterior shaft at game rest `F1.03 f0`): film `194` seat / `191` front, rough `46` seat / `49` front (bar `0`).
+- Pre-existing base reds (not counted against build per Bar 5, named explicitly): `tests/scene.sal.lip-rim.test.ts` film `3.19 mm > 3.0 mm` (`over3mm = 2`); `tests/scene.sal.lower-lip-step.browser.test.ts` (`drop8 = 12..13 px > 7.6..7.9 px`); `tests/head.sal-b4038-laugh-lower-row.test.ts`.
+
+## Ruled Bars
+1. **Bar 1 (Place)**:
+   - Front share of mouth width (both tiers): shut (`F1.03 f0`) in `[0.73, 0.83]` (copy `0.778`); open laugh (`F1.03 f124`) in `[0.68, 0.78]` (copy `0.731`).
+   - Side near-end vs lips' front plane (both tiers): `[-0.97 D, -0.67 D]` behind lips' front plane (copy `-0.82 D`). Far end vs copy `+2.54 D` printed as number, no bar.
+2. **Bar 2 (Lips at game rest `F1.03 f0`, both tiers)**:
+   - Upper lip over shaft: `>= 5.0 mm` thick vertically and `>= 10.0 mm` along shaft (copy `9.5–10.3 mm` over `~19.8 mm`).
+   - Lower lip under shaft: `>= 5.0 mm` thick vertically and `>= 10.0 mm` along shaft (copy `9.5–11.9 mm` over `~17.8 mm`).
+3. **Bar 3 (Clearance as seen, both tiers, from player's eye at seat and straight-on front eye)**:
+   - Game rest (`F1.03 f0`): `0` seen skin triangles piercing exterior of shaft, both eyes, both tiers.
+   - Smile (`D2.10 f9`), laugh (`F1.03 f124`), widest speech (`viseme_aa = 1`), and `jawOpen = 1` (all with `sal_cigarClench = 1`): `<= ae31794f1` base count (aim `0`, bar is base: film seat `109 / 116 / 34 / 117`, front `112 / 121 / 34 / 117`; rough seat `11 / 20 / 29 / 9`, front `10 / 15 / 28 / 10`).
+   - `tests/scene.sal.laugh-flap.browser.test.ts`: `flapPx = 0` on both tiers.
+4. **Bar 4 (Nothing else moves, both tiers)**:
+   - Raw rest (`sal_cigarClench = 0`): head `hpos0` byte-for-byte identical to `ae31794f1`; `0 px` diff with cigar hidden; with cigar shown, `0 px` outside union of old and new cigar silhouettes.
+   - Game rest (`F1.03 f0`): `0 px` diff outside union of mouth/cigar box (`close: x=[240,330], y=[235,330]`; `seat: x=[240,300], y=[200,260]`) and old/new cigar silhouettes.
+   - `0` new points, `0` new tris; `sal-head.film.glb <= 9,500,000 B`, `sal-head.rough.glb <= 3,397,200 B`; 7 protected rough vertices and `_PART 1..5` untouched; every morph target other than `sal_cigarClench` byte-for-byte identical to `ae31794f1`; max neighbour travel step in lower-lip/cigar zone `<= ae31794f1`.
+5. **Bar 5 (No lip regressions)**:
+   - No lip row green on `ae31794f1` turns red; pre-existing base reds stay named.
