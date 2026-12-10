@@ -5,7 +5,7 @@ import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } fr
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
-import { faceAt } from "../../../faces/face";
+import { faceAt, turnAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
 import type { ManState } from "../../../core/world";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
@@ -18,7 +18,7 @@ import { makePoser } from "../../men/mix";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
-import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type PaceBack, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -279,9 +279,9 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // The faces' reading of tick `at` from the bones as they stand now, with `offNow` of the look's turn taken off.
     // The bones are left as they were. Read for this drawing, and by the reach for the step before the action's
     // first (below).
-    type Pace = { before: number; band: number; sip: boolean };
+    type Pace = { before: number; band: number; sip: boolean; back?: PaceBack };
     const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
-      !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
+      !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band, pace.back), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band, pace.back);
     // THE READS OF ONE DRAWING SETTLE ONCE (the lead's B2995 (1), the ms a second start; Dec 7, 2026). The pace of a
     // drawing reads the look on other steps' poses (`paceBeforeOf`, `walkOutPaceOf`, `joinedPaceOf`). Each read
     // posed its step and wrote every bone's place in the room, the look's reader did it twice more, and each read
@@ -302,7 +302,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       poseDrawn(drawn);
       root.updateMatrixWorld(true);
     };
-    const faceOf = (at: number, offNow: number | LookOff, pace: Pace | null = null): Face => {
+    const faceOf = (at: number, offNow: number | LookOff, pace: Pace | null = null, alone = false): Face => {
       let face: Face;
       if (head && head.eyes.left && head.eyes.right) {
         _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
@@ -322,8 +322,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
       const told = faceBodyOf(s, tick, world.seed, DONNIE, c, man.stepped);
       let eyeHalfM: number | undefined;
+      // `alone` (the pace's reads back, `lookPaced`): the turn alone is asked (the faces' `turnAt`: the head's and the
+      // shoulders' turn of `faceAt`); what comes back has no more than the turn, and no more is read of it.
       const faceOf = (w: Readonly<typeof world>): Face =>
-        faceAt({
+        (alone ? (turnAt as (input: Parameters<typeof faceAt>[0]) => Face) : faceAt)({
           man: "Donnie",
           world: w,
           tick: at,
@@ -342,9 +344,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         });
       // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): his face takes a row up on the tick his
       // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
-      const read = (): Face => (rowWorld === world ? faceOf(world) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
+      const read = (): Face => (rowWorld === world ? faceOf(world) : alone ? faceOf(rowWorld) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
       // The first read takes the shoulders' share for the head too; the second, drawn, the head's own (the lead's B3938).
-      face = eased(read(), typeof offNow === "number" ? offNow : offNow.off, pace);
+      // Where a second read follows, the first read is paced by the band alone, as the steps read back are; the walk is laid on the read that is drawn.
+      face = eased(read(), typeof offNow === "number" ? offNow : offNow.off, pace && pace.back && head && head.eyes.left && head.eyes.right ? { before: pace.before, band: pace.band, sip: pace.sip } : pace);
       if (head && head.eyes.left && head.eyes.right) {
         // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
         // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
@@ -543,6 +546,33 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         try {
           const out = walkOutPaceOf(s, entered, now);
           pace = out !== undefined ? out : (joinedPaceOf(s, entered, steps, sip) ?? { before: paceBeforeOf(s, entered, sip), band, sip });
+          // NO DRAWN STEP LONGER THAN ITS PACE (the lead's B5537 (3), Dec 9, 2026; src/scenes/men/sip.ts, `lookPaced`,
+          // says the rule and the measure): the band's turn on the action's drawn steps behind this one, each read on
+          // its own pose at its own whole-step tick with its own band, the turn alone asked, is handed to the pace.
+          // Never before the pace's first step (behind it stands `before` itself), never a walked step below the
+          // grab, and never a step whose tick is before the look's change (the world holds the new look alone).
+          // Not while a cut sip's own steps home are drawn (they are the sip's, and give its taking-off back at their own pace).
+          const paceStep = entered.step > 0 && steps > entered.step ? steps - entered.step : steps;
+          if (out === undefined && pace && !(entered.step > 0 && steps <= entered.step)) {
+            const turns: number[] = [];
+            const paces: number[] = [];
+            let far = paceStep;
+            for (let i = 1; i <= PACE_BACK_STEPS.Donnie && paceStep - i >= 1; i++) {
+              const wasTick = s.actionSince + (steps - 1 - i) * k;
+              if (s.lookSince > wasTick) break;
+              const nowWas: Now = performanceAt(s, wasTick, k, names);
+              if ((nowWas.as === "PLAYS" && sips.has(nowWas.name)) !== sip) break;
+              const drawnWas: Now = man.reach ? man.reach.drawnOf(world as ThingsOf, s, nowWas, (of) => enteredOf(of ?? s, k, names)) : nowWas;
+              poseDrawn(drawnWas);
+              settle();
+              const bandWas = shouldersBandAt(paceStep - i);
+              const offsWas = sip ? 0 : lookOffsAt(sips, nowWas, undefined, undefined, SIP_RELEASE.Donnie);
+              turns.unshift(faceOf(wasTick, offsWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw);
+              paces.unshift(bandWas - shouldersBandAt(paceStep - i - 1));
+              far = paceStep - i;
+            }
+            if (turns.length > 0) pace = { ...pace, back: { from: far === 1 ? pace.before : turns[0]!, turns, paces, pace: Math.max(0, pace.band - shouldersBandAt(paceStep - 1)) } };
+          }
         } finally {
           reading--;
           backToDrawn(false);

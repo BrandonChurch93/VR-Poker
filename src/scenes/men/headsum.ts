@@ -25,7 +25,7 @@
 // It takes nothing from the night's random streams and writes nothing: a function of the world and the tick.
 import { clockNumbers, type ShowcaseConfig } from "../../core/config";
 import type { ManState, Vec3 } from "../../core/world";
-import { faceAt } from "../../faces/face";
+import { faceAt, turnAt } from "../../faces/face";
 import { liveOf, seatHeadYawBounds } from "../../faces/live";
 import type { Accent, Face, FaceWorld, HeadNumbers, Performance, Seat } from "../../faces/types";
 import type { Character } from "../sal/puppet/character";
@@ -36,7 +36,7 @@ import { faceRowWorld, withBodyBreath } from "./facerow";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
-import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type SipRow } from "./sip";
+import { lookEased, lookOffAt, lookOffsAt, lookPaced, PACE_BACK_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type PaceBack, type SipRow } from "./sip";
 
 type Q = [number, number, number, number];
 
@@ -165,7 +165,7 @@ export const lookTickBeforeOf = (s: { readonly actionSince: number; readonly loo
 
 type Turned = { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } };
 type Bound = { lo: number; hi: number; weight: number };
-type Pace = { before: number; band: number; sip: boolean };
+type Pace = { before: number; band: number; sip: boolean; back?: PaceBack };
 /** A pose laid: the place and the turn of `chest`, in the man's own axes, and the spine's own turns it was laid from. */
 type Laid = { C: Vec3; Wc: Q; turns: readonly number[] };
 /** A laugh's turns of the spine's bones (none for a bone the laugh does not turn) and how much of them is laid; under 0: taken off. */
@@ -377,10 +377,12 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       return { ...f, head: { ...f.head, yaw: kept.head }, shoulders: { yaw: kept.shoulders } };
     };
     const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
-      !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
-    const faceOn = (l: Laid, tickAt: number, offNow: number | LookOff, held: Bound | null = null, pace: Pace | null = null): Face => {
+      !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band, pace.back), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band, pace.back);
+    // `alone`: the turn alone is asked (the faces' `turnAt`: the head's and the shoulders' turn of `faceAt`), for a
+    // read of which nothing but the turn is kept (the pace's reads back); what comes back has no more than the turn.
+    const faceOn = (l: Laid, tickAt: number, offNow: number | LookOff, held: Bound | null = null, pace: Pace | null = null, alone = false): Face => {
       const ask = (w: Readonly<FaceWorld>, seat: Seat): Face =>
-        faceAt({
+        (alone ? (turnAt as (input: Parameters<typeof faceAt>[0]) => Face) : faceAt)({
           man,
           world: w,
           tick: tickAt,
@@ -392,14 +394,15 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
           stepped,
           head: table.numbers,
         });
-      const read = (seat: Seat): Face => (rowWorld === world ? ask(world, seat) : withBodyBreath(ask(rowWorld, seat), ask(world, seat)));
+      const read = (seat: Seat): Face => (rowWorld === world ? ask(world, seat) : alone ? ask(rowWorld, seat) : withBodyBreath(ask(rowWorld, seat), ask(world, seat)));
       const first = stand(l, null, 0);
       const firstTurn = qMul(seatTurn, first.Wm);
       // The first read is eased as his drawer's is (the lead's B4078 (1)): where his head and neck have a share of
       // their own (`head`; Donnie, src/scenes/donnie/built/man.ts, `faceOf`, B3938) it takes the shoulders' share for
       // the head too, and the second read, the one summed, the head's own. A man with none: the shares as given.
       const firstOff = typeof offNow === "number" || offNow.head === undefined ? offNow : offNow.off;
-      let face = eased(keptIn(read({ eyes: eyesOf(first), forward: qTurn(firstTurn, [0, 0, 1]), up: qTurn(firstTurn, [0, 1, 0]) }), held), firstOff, pace);
+      // (The first read is paced by the band alone, as the steps read back are; the walk is laid on the read that is drawn.)
+      let face = eased(keptIn(read({ eyes: eyesOf(first), forward: qTurn(firstTurn, [0, 0, 1]), up: qTurn(firstTurn, [0, 1, 0]) }), held), firstOff, pace && pace.back ? { before: pace.before, band: pace.band, sip: pace.sip } : pace);
       // Asked a second time from where his eyes stand once the neck, the head and the shoulders have taken their turns.
       const second = stand(l, face, 0);
       const frame = qMul(qMul(seatTurn, second.Wm), qBack(qOfLook(face.head.pitch, face.head.yaw + face.shoulders.yaw, 0)));
@@ -505,6 +508,28 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       const sip = isSip(now);
       const out = walkOutPaceOf(s, entered, now);
       pace = out !== undefined ? out : (joinedPaceOf(s, entered, steps, sip) ?? { before: paceBeforeOf(s, entered, sip, held), band, sip });
+      // No drawn step longer than its pace (the lead's B5537 (3), Dec 9, 2026; `lookPaced`, sip.ts), as his man.ts hands
+      // it: the band's turn on the action's drawn steps behind this one, each on its own pose at its own whole-step
+      // tick with its own band, the turn alone asked. Not on a step of a cut sip's walk home (the sip's own steps).
+      const paceStep = entered.step > 0 && steps > entered.step ? steps - entered.step : steps;
+      if (out === undefined && pace && !(entered.step > 0 && steps <= entered.step)) {
+        const turns: number[] = [];
+        const paces: number[] = [];
+        let far = paceStep;
+        for (let i = 1; i <= PACE_BACK_STEPS[man] && paceStep - i >= 1; i++) {
+          const wasTick = s.actionSince + (steps - 1 - i) * k;
+          if (s.lookSince > wasTick) break;
+          const nowWas = drawnAt(book, s, wasTick, k, names);
+          if (isSip(nowWas) !== sip) break;
+          const drawnWas = lateDrawn(table.late, world as unknown as LateWorld, s, nowWas, spec.clipOf, (of) => enteredAt(book, of, k, names));
+          const heldWas = sips.has(nowWas.name) && nowWas.step > 0 ? boundOn(nowWas.name) : null;
+          const bandWas = shouldersBandAt(paceStep - i);
+          turns.unshift(faceOn(laidOf(drawnWas), wasTick, sip ? 0 : offsOf(nowWas), heldWas, { before: pace.before, band: bandWas, sip }, true).shoulders.yaw);
+          paces.unshift(bandWas - shouldersBandAt(paceStep - i - 1));
+          far = paceStep - i;
+        }
+        if (turns.length > 0) pace = { ...pace, back: { from: far === 1 ? pace.before : turns[0]!, turns, paces, pace: Math.max(0, pace.band - shouldersBandAt(paceStep - 1)) } };
+      }
     }
     let face = faceOn(laid, tick, offs, held, pace);
     // His body reads his face at its own whole step (the lead's B2864): between two steps of his body the shoulders' yaw (and Donnie's breath) is his face's of his body's last step.
