@@ -3662,3 +3662,36 @@ STATED beforehand: the further passes make moves smaller, so bar 1 (his seen poi
 If a bar reads red: I write which and by how much, build nothing, word no further rule of this kind; QH3 stands as the
 forecast that meets by count, with its one cell without room. If every bar reads met: I mail the count beside QH3's; a
 build is the lead's to rule. Tool `hairline_held_move_held_from_the_seats_by_passes_until_each_cell_has_room.py`; job 1156.
+
+## 4:33 PM MT, Dec 10: forecast QH4 counted (job 1156, 1,174 s): MEASURED as a count in memory; ALL FIVE BARS READ MET; no build
+
+Record: `qh4/hairline_qh4.json` and `.log` (checkout 8eb234fc6, 0 files differing; rough 0ede6f9a; his file 0e612e02).
+The passes of QH3 ran 6 and ended with no cell over standing, as in jobs 1151, 1153, 1155. The further passes ran 8 (the
+most allowed): one cell was tight in each, the mirrored seat at 26.3, ours nearer over 3 mm: 482, 480, 480, 478, 478, 478,
+478, 478 against 482 with 7, 5, 5, 5, 5, 5, 5, 5 px beside the line; places with a gain over 0: 8, 4, 3, 3, 3, 3, 3, 3 of
+33; 4 px beside the line in each pass have no moved corner in front. After the eighth pass that cell reads 477 with 5 px
+beside the line: room 5 (by my subtraction), not less than 5, so by the rule's words no cell is tight at the end.
+
+| bar | the bar | QH4 by the count | QH3 (jobs 1151, 1153) | reads |
+|---|---|---|---|---|
+| 1 his seen points over 3 mm | 0 (standing 29) | 0 | 0 | met |
+| 1 over 2 mm | not more than 1,231 | 817 | 786 | met |
+| 1 the greatest | not over 3.00 mm | 2.81 mm | 2.70 mm | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 | 0; 0; 0; 0 (154 triangles, 13 states) | 0; 0; 0; 0 | met |
+| 3 outside the box; the greatest move | 0; not over 1.50 mm | 0 of 36; 1.489 mm | 0; 1.489 mm | met |
+| 4 seat 26.3: ours nearer; his nearer over 3 mm | 554; 1,187 | 529; 1,095 | 529; 1,095 | met |
+| 4 seat 13.3 | 2,209; 3,366 | 2,132; 3,187 | 2,129; 3,192 | met |
+| 5 mirrored 26.3 | 482; 1,281 | 477; 1,214 | 482; 1,199 | met |
+| 5 mirrored 13.3 | 1,921; 3,488 | 1,886; 3,362 | 1,894; 3,365 | met |
+
+Moves: 36 points at 33 places, mean 0.732 mm (QH3 0.769; QH 1.056); 3 points' moves are under a tenth of QH's.
+The read, QH4 (px outside the 3 mm line by less than 0.01 and 0.05 mm; room by my subtraction):
+26.3 c: room 25; 3, 7. 26.3 h: room 92; 6, 35. 13.3 c: room 77; 7, 28. 13.3 h: room 179; 25, 110.
+Mirrored 26.3 c: room 5; 5, 16 (7 px came, 12 went; the standing rough itself has 6 and 16 there). Mirrored 26.3 h: room
+67; 5, 32. Mirrored 13.3 c: room 35; 11, 37. Mirrored 13.3 h: room 126; 13, 79.
+What this says (MEASURED as counts): QH4 meets all five bars by count; every cell stands UNDER standing; the tightest
+cell has 5 px of room where QH3 has 0; the greatest of his seen points stands 0.11 mm nearer bar 1's line than in QH3
+(2.81 against 2.70, by my subtraction).
+What it does not say: the count is in float64 (QH4 on float32 places is not counted: UNKNOWN); the gates on a written
+file and a reader at 1x are UNKNOWN. A count is not a file.
+Nothing built; no bar named or moved; the ONE build stays unspent; the hairline stays NOT MET by name on 0ede6f9a.

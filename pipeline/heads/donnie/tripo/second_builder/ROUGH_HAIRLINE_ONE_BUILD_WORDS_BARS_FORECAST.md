@@ -52,6 +52,17 @@ other part's values by part; px over 8 in a drawing; my unit rows; the page's ro
 | QH2 (1:20 PM, job 1139) | red on bar 1 (5 points over 3 mm, greatest 3.08 mm) and bar 5 (mirrored 26.3, his nearer, 1,294 against 1,281) |
 | QH3 (3:10 PM, job 1151; 3:40 PM, job 1153) | all five bars met by count; one cell as standing |
 
+## Counted after (jobs 1155 and 1156; NOT_MET.md, the sections of 4:10 PM and after; MEASURED as counts; none built)
+- Job 1155, a read of QH3: the cell without room (mirrored 26.3, ours nearer over 3 mm, 482 against 482) is the same count
+  by 12 px that came and 12 that went; 7 px of the forecast stand within 0.01 mm outside its 3 mm line.
+- Job 1156, rule QH4 (QH3, then further passes, at most 8, on the places in front of a cell whose room is less than its px
+  within 0.01 mm outside the line; that stop is the rule's own, no bar): ALL FIVE BARS READ MET BY COUNT, every cell under
+  standing: bar 1: 0 over 3 mm, 817 over 2 mm, greatest 2.81 mm; bar 2: 0; 0; 0; 0; bar 3: 0 outside, greatest move
+  1.489 mm; bar 4: 529; 1,095; 2,132; 3,187; bar 5: 477; 1,214; 1,886; 3,362. Mean move 0.732 mm. The tightest cell has 5
+  px of room and 5 px within 0.01 mm outside its line. Float64 alone: QH4 on float32 places is UNKNOWN.
+So two forecasts stand met by count: QH3 (bar 1's greatest 2.70 mm; one cell with no room) and QH4 (2.81 mm; 5 px of
+room). Which, if either, is built is the lead's to rule.
+
 ## What it risks
 - One cell is met with nothing to spare: the mirrored seat at 26.3, ours nearer over 3 mm, 482 against 482. The count
   reads the same on float32 places, but the page's own fit and a drawer can differ from the count by a px; a written file
