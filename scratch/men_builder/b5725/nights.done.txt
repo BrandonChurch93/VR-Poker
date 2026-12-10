@@ -1,0 +1,6 @@
+RAN 47016648 1:12:37 AM
+47016648 seed 1, no span: SAME as 688796ad (101287 ticks)
+47016648 seed 2, no span: SAME as 688796ad (71493 ticks)
+47016648 seed 3, no span: SAME as 688796ad (101815 ticks)
+47016648 seed 1987, no span: SAME as 688796ad (122310 ticks)
+ALL DONE 1:12:38 AM on c999a1d6401ee5ef13dd1ec9f42d5b4d0ad87b55 scratch/men_builder-b5552-merge
