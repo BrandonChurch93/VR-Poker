@@ -1,0 +1,100 @@
+THE PRINT FROM THE CAMERA'S SLOT: WHAT HAPPENS, IN WORDS AND BY TICK, BETWEEN ITS COMING OUT AND ITS LYING FREE
+Words only, no build (the lead's B5623 (2), Dec 9, 2026). Written by table_builder_twenty (the pen) with
+shop_wire_builder (his one mail of 9:19 PM MT; his parts are marked STATED BY THE SHOP). Nothing here is a bar
+until the lead rules. No bar of tests/table.made is moved or reworded by this file.
+
+THE THREE NUMBERS (MEASURED by me on 1a697d61, the mend on the shop's 03a3a855, by tests/table.printslot's rows):
+  N1  the print is made 38.27 mm over the slot's middle (tests/table.made's bar keeps its middle within 5 mm of
+      the camera's middle height; the slot's middle is 38.27 mm under it);
+  N2  the print is made 9.67 mm further out than the paper (tests/table.made's bar keeps the print 5 mm clear of
+      the camera's front face; the slot lies 4.67 mm inside that face; so the print's middle is 63.17 mm from the
+      slot's middle against the paper's 53.5 mm);
+  N3  the print is in the room 60 ticks early (0 ticks after the snap against config.shop.printOutTicks, 60).
+
+THE WORDS USED
+  T      the snap's tick (the row of world.shop.prints).
+  H      T + config.shop.printOutTicks (60).
+  the slot's place on a tick: config.shop.cameraSlotM (0, -38.27, 42.31 mm) cast by the camera thing's own p and
+         q of that tick.
+  where the paper stood: the print's middle 53.5 mm from the slot's middle along the camera's own +z, with the
+         camera's whole turn on that tick (STATED BY THE SHOP: the paper is laid by the camera's whole q, not
+         levelled; "level" is true only when the camera is level).
+  the paper: STATED BY THE SHOP: the table's own kind print, 88 mm wide, 0.5 mm thick, 107 mm long, its middle in
+         thickness ON the slot's middle, its near short edge's middle on the slot's middle; drawn on T + 1 to
+         H - 1 (59 ticks, 1.78 mm to 105.22 mm of its length out); NOT drawn on T and NOT drawn on H. So the
+         print must be in the room ON H, not on H + 1.
+  lying free: at rest on the table, in no hand, on no way, 3 mm clear of every other thing (REST_CLEAR_M).
+
+THE CASES
+A. The camera at rest on the table from T to H.
+   T + 1 to H - 1: the shop's paper, no thing of the table's.
+   H: the print is made where the paper stood.
+   H + 1 on: the print goes on the table's way from there down to a free place on the felt before the camera
+   (the table's free place rule), no step over 60 mm, the first no longer than the table's first step of a
+   thing that goes alone, the last not the largest; then it lies free.
+   Changes: N1 to 0, N2 to 0, N3 to 0. (Both yes.)
+B. The camera in the player's hand from T to H, not away.
+   H: the print is made where the paper stood as the camera stands in the hand on H, with its whole turn.
+   Changes: N1 to 0, N2 to 0, N3 to 0, each read against the camera's place of H. (Both yes.)
+   From H + 1, two readings, ASKED OF THE LEAD:
+     B1. it goes on the table's way to a free place on the felt nearest under it (a fall from the hand's
+         height, the way searched under a moving hand);
+     B2. it rides the camera, where the paper stood, until a hand takes it or the camera is set down, and then
+         goes as in A (STATED BY THE SHOP as his reading, no ruling: no fall from the hand's height and no way
+         to search under a moving hand; a new rule of the table's; the shop draws nothing from H in either).
+C. The camera taken up or set down between T and H.
+   As A or B by where the camera is on H. STATED BY THE SHOP: the paper is laid anew from the camera's p and q
+   on every tick; only H's place counts. Changes: as A or B.
+D. The camera away on H.
+   No print on H. The print is made on the first tick the camera is no longer away, where the paper stood as
+   the camera stands then; never, if it does not come back (the lead's words of B5497 to B5517).
+   STATED BY THE SHOP: no paper is drawn while the camera is away and never after H, so such a print appears
+   whole at the slot with no paper seen coming out before it; if the camera comes back before H the paper is
+   drawn again at that tick's share.
+   Changes: N1 to 0, N2 to 0; N3 is then later than H by the ticks away, never earlier.
+E. The player's hand takes the print on its way down.
+   It is his from that tick; the way ends on that tick. Changes: none of the three. (Both yes.)
+F. The place before the camera is not free on H (a thing within 3 mm of where the paper stood, or under it).
+   The print is still made where the paper stood; only its place of rest is searched.
+   STATED BY THE SHOP: the paper is drawn through such a thing from T to H (it is laid from the camera's place
+   and the tick alone and reads no other thing); no row of his holds it; he builds nothing on it.
+   Changes: N1 to 0, N2 to 0, N3 to 0; the print is made in or through that thing on H. ASKED OF THE LEAD:
+   whether a row is wanted for it.
+G. A second snap before H.
+   Never today: STATED BY THE SHOP: shop.cameraRechargeSeconds 3 at 60 ticks a second is 180 ticks against 60.
+   If either number changes, this case opens. Changes: none.
+H. The camera in the air, on the floor, or in a man's hand on H (the shop's case).
+   STATED BY THE SHOP: the paper is drawn for every place but "away". The print is then made on H where the
+   paper stood: in the air, at the floor, or at a man's hand. From H + 1, NOT WRITTEN: which way it goes from
+   there (the table has no way from the floor to the felt). ASKED OF THE LEAD.
+   Changes: N1 to 0, N2 to 0, N3 to 0.
+I. The camera lying on its back, its side or its face on H, so that 53.5 mm along its own +z is inside the
+   felt, the rail or the table (the shop's case).
+   STATED BY THE SHOP: the paper is drawn into that shape from T to H (as F), and where the paper stood is no
+   place a print can be. NOT WRITTEN: where the print is made then. ASKED OF THE LEAD.
+   UNKNOWN to me here: whether a camera can come to lie so in a night (how a camera let fall by the player's
+   hand lies at rest is not read).
+J. A take loaded, or the night read, between T and H (the shop's case).
+   STATED BY THE SHOP: the paper comes from world.tick and world.shop.prints alone. The print must come on H
+   from the world's rows alone too, not from a count kept since the snap. Changes: none; it is a rule for the
+   build (no count of ticks kept by the table outside the world).
+K. The picture on the print (the shop's case, the shop's own).
+   STATED BY THE SHOP: the paper is plain; the picture's field is laid on the print thing at a share that runs
+   from T over shop.printDevelopSeconds 4 (240 ticks); on H the share is 60 of 240, so on H a plain paper
+   becomes a print whose picture is a quarter come. He names it to the lead and builds nothing on it.
+   Changes: none of the three.
+L. The print named late (the shop's case, the shop's own rows).
+   STATED BY THE SHOP: his tests hold the thing's delivery by thingLateTicks 2 today; when the print is made on
+   H that number of his rows goes to the config's 60, on the merge that carries the slot's build, not before.
+   Changes: N3's own row on his side.
+
+WHAT STANDS AGAINST WHAT, BY NUMBER (no bar moved; the lead rules)
+  tests/table.made's print row asks: the print's middle within 5 mm of the camera's middle height; the print
+  5 mm clear of the camera's front face; the print read 1 tick after its naming. Cases A to D ask: 38.27 mm
+  under that height; the near short edge ON the slot, 4.67 mm inside that face; on H, 60 ticks after T.
+  The two cannot both be met by one print. Until the lead's word the print's half of that row stays as written
+  (B5623 (1)); the slot's six rows stay red by name on 00d65c8a; the mend 1a697d61 keeps tests/table.made green.
+
+NOT WRITTEN HERE, BY NAME
+  the way from the hand's height (B1); the way from the air, the floor or a man's hand (H); the made place
+  when the paper's place is inside a thing (F, I); a print whose camera is thrown between T and H.

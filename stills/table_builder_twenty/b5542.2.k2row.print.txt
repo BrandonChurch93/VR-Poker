@@ -1,0 +1,45 @@
+B5542 (2): the new row beside K2, TEST ba2ed3abd8956cde44e92bcc522ac6f84a7f5a03 on 09c7bcdb
+
+== the happenings alone, seeds 4, 6, 7, 8 (before the read)
+KEYSNIGHTS seed 4: no keys_ happening in 133632 ticks
+KEYSNIGHTS seed 6: no keys_ happening in 101273 ticks
+KEYSNIGHTS seed 7: keys_offered shown 69175; keys_staked shown 69709; keys_lost shown 72515
+KEYSNIGHTS seed 8: keys_offered shown 28962; keys_staked shown 29478; keys_won shown 33121
+   Duration  73.76s (transform 1.65s, setup 0ms, import 2.11s, tests 71.44s, environment 0ms)
+
+== RED once on an uncommitted copy with the call of keysWon out
+diff --git a/src/scenes/table/index.ts b/src/scenes/table/index.ts
+index f3b295e51..c6dbef1b6 100644
+--- a/src/scenes/table/index.ts
++++ b/src/scenes/table/index.ts
+@@ -180,7 +180,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
+     }
+     case "keys_won":
+       // The keys are the player's again and go home (keysend.ts; the lead's B5470 (1)(ii)).
+-      keysWon(things, tick, clock);
++      void keysWon;
+       break;
+     case "keys_lost":
+       // The keys are the dealer's; they leave the middle with his "take the keys" (keysend.ts; B5482 (1)).
+KEYSEND WON seed 5, THE NEW ROW (a read made before the words): keys_staked shown 50121; the stake's own way on a way from 50122, at rest 50168: 46 ticks; keys_won shown 53710; the keys on a way from -1, at rest -1: -53712 ticks after the tick after keys_won, against 46
+KEYSEND WON seed 8, THE NEW ROW: keys_staked shown 29478; the stake's own way on a way from 29479, at rest 29525: 46 ticks; keys_won shown 33121; the keys on a way from -1, at rest -1: -33123 ticks after the tick after keys_won, against 46
+     × WON, night.first, seed 5, the world alone: the keys come to rest within the ticks of the stake's own way that night 21536ms
+     × WON, night.first, seed 8, the world alone: the keys come to rest within the ticks of the stake's own way that night 22269ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: the keys came to rest after keys_won: expected -1 to be greater than 53710
+AssertionError: the keys came to rest after keys_won: expected -1 to be greater than 33121
+      Tests  2 failed | 3 skipped (5)
+   Duration  46.07s (transform 1.63s, setup 0ms, import 2.10s, tests 43.81s, environment 0ms)
+
+== on the trial as it is (the whole file)
+KEYSEND WON seed 5, THE NEW ROW (a read made before the words): keys_staked shown 50121; the stake's own way on a way from 50122, at rest 50168: 46 ticks; keys_won shown 53710; the keys on a way from 53711, at rest 53757: 46 ticks after the tick after keys_won, against 46
+KEYSEND WON seed 8, THE NEW ROW: keys_staked shown 29478; the stake's own way on a way from 29479, at rest 29525: 46 ticks; keys_won shown 33121; the keys on a way from 33122, at rest 33168: 46 ticks after the tick after keys_won, against 46
+     × WON, night.first, seed 5, the world alone: (K2) the keys are on a way by the tick after keys_won and at rest no more than 42 ticks after that; (K1) at their home, owner You, the same row as on the tick before keys_staked, to the night's end; (K7) no step over 60 mm and the last not the largest 21528ms
+     ✓ WON, night.first, seed 5, the world alone: the keys come to rest within the ticks of the stake's own way that night  10266ms
+     ✓ WON, night.first, seed 8, the world alone: the keys come to rest within the ticks of the stake's own way that night  5481ms
+     ✓ WON with the keys in the player's hand, night.first, seed 5: (K9) taken up from the middle 100 ticks after the stake and held, on keys_won they are sent nowhere and are his  10097ms
+     ✓ LOST, night.first, seed 3, a giver for the dealer made from the puppet's own marks and right hand: (K4) the keys are off the middle no later than the grab mark's tick of his "take the keys" and at rest no later than its last tick; (K3) on the dealer's side of his line, at his money, in no hand, the dealer's, to the night's end; (B5466) as drawn they stand till the touch, ride the hold on every tick from the touch to the let go, and no riding step is longer than the hold's own; (K7) no s
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: (K2) at rest no more than 42 ticks after that: expected 53757 to be less than or equal to 53753
+      Tests  1 failed | 4 passed (5)
+   Duration  70.84s (transform 1.55s, setup 0ms, import 2.01s, tests 68.66s, environment 0ms)

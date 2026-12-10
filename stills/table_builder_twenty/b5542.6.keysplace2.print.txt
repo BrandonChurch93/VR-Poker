@@ -1,0 +1,34 @@
+B5542 (6): ONE SUM, NO BUILD: the stake's place for the keys 25 mm nearer the dealer (95 mm against 70 mm), on the keys' trial ba2ed3ab as it is, the world alone, seeds 3, 5, 7, 8; tool zz_keysplace2 (tools/zz_keysplace2.test.ts.txt)
+
+KEYSPLACE2 seed 3: keys_staked shown 98720, keys_lost shown 101517
+  keys_staked shown 98720: the keys at (-390.0, 200.0), where table, spot undefined, on a way false to (NaN, NaN)
+  the free place rule on that tick for the place 70.0 mm nearer the dealer, (0.0, -70.0): (0.0, -70.0), 0.0 mm from the place asked
+  the free place rule on that tick for the place 95.0 mm nearer the dealer, (0.0, -95.0): (0.0, -95.0), 0.0 mm from the place asked
+  the disc 70.0 mm nearer the dealer, from the stake to keys_lost: things at rest within 3.0 mm of it: 0
+  the disc 95.0 mm nearer the dealer, from the stake to keys_lost: things at rest within 3.0 mm of it: 1 (1 stack [pot])
+    stack.Vince.24 [stack, pot]: ticks 98932 to 101517 (2586), the least gap 2.0 mm
+KEYSPLACE2 seed 5: keys_staked shown 50121, keys_won shown 53710
+  keys_staked shown 50121: the keys at (-390.0, 200.0), where table, spot undefined, on a way false to (NaN, NaN)
+  the free place rule on that tick for the place 70.0 mm nearer the dealer, (0.0, -70.0): (0.0, -70.0), 0.0 mm from the place asked
+  the free place rule on that tick for the place 95.0 mm nearer the dealer, (0.0, -95.0): (0.0, -95.0), 0.0 mm from the place asked
+  the disc 70.0 mm nearer the dealer, from the stake to keys_won: things at rest within 3.0 mm of it: 0
+  the disc 95.0 mm nearer the dealer, from the stake to keys_won: things at rest within 3.0 mm of it: 1 (1 stack [pot])
+    stack.Vince.20 [stack, pot]: ticks 50336 to 53710 (3375), the least gap 2.0 mm
+KEYSPLACE2 seed 7: keys_staked shown 69709, keys_lost shown 72515
+  keys_staked shown 69709: the keys at (-390.0, 200.0), where table, spot undefined, on a way false to (NaN, NaN)
+  the free place rule on that tick for the place 70.0 mm nearer the dealer, (0.0, -70.0): (0.0, -70.0), 0.0 mm from the place asked
+  the free place rule on that tick for the place 95.0 mm nearer the dealer, (0.0, -95.0): (0.0, -95.0), 0.0 mm from the place asked
+  the disc 70.0 mm nearer the dealer, from the stake to keys_lost: things at rest within 3.0 mm of it: 0
+  the disc 95.0 mm nearer the dealer, from the stake to keys_lost: things at rest within 3.0 mm of it: 1 (1 stack [pot])
+    stack.You.4 [stack, pot]: ticks 70025 to 72515 (2491), the least gap 2.0 mm
+KEYSPLACE2 seed 8: keys_staked shown 29478, keys_won shown 33121
+  keys_staked shown 29478: the keys at (-390.0, 200.0), where table, spot undefined, on a way false to (NaN, NaN)
+  the free place rule on that tick for the place 70.0 mm nearer the dealer, (0.0, -70.0): (0.0, -70.0), 0.0 mm from the place asked
+  the free place rule on that tick for the place 95.0 mm nearer the dealer, (0.0, -95.0): (0.0, -95.0), 0.0 mm from the place asked
+  the disc 70.0 mm nearer the dealer, from the stake to keys_won: things at rest within 3.0 mm of it: 0
+  the disc 95.0 mm nearer the dealer, from the stake to keys_won: things at rest within 3.0 mm of it: 1 (1 stack [pot])
+    stack.Vince.10 [stack, pot]: ticks 29812 to 33121 (3310), the least gap 2.0 mm
+   ✓ keysplace2  54672ms
+      Tests  1 passed (1)
+   Start at  04:23:16
+   Duration  56.87s (transform 1.58s, setup 0ms, import 2.00s, tests 54.67s, environment 0ms)

@@ -1,0 +1,13 @@
+#!/bin/bash
+# /tmp/probe/k8seed.sh <seed>: zz_worldlog and zz_k8ends of that seed's night on the keys' trial and on the line's code before it, one run at a time.
+cd /home/user/wt || exit 9
+S=$1
+for tree in ba2ed3ab 0f22bc1a; do
+  git -c gc.auto=0 checkout -q --detach $tree || exit 8
+  cp /tmp/probe/zz_worldlog.test.ts /tmp/probe/zz_k8ends.test.ts tests/
+  ZZ_SEED=$S ZZ_OUT=/tmp/worldlog.$tree.$S.txt NO_COLOR=1 npx vitest run --project unit tests/zz_worldlog.test.ts > /tmp/worldlog.$tree.$S.raw.txt 2>&1
+  ZZ_SEED=$S ZZ_OUT=/tmp/k8ends.$tree.s$S.txt NO_COLOR=1 npx vitest run --project unit tests/zz_k8ends.test.ts > /tmp/k8ends.$tree.s$S.raw.txt 2>&1
+  rm -f tests/zz_worldlog.test.ts tests/zz_k8ends.test.ts
+done
+git -c gc.auto=0 checkout -q scratch/keysend
+echo "DONE $(git rev-parse HEAD) $(git status --short | wc -l)" > /tmp/k8seed.$S.done

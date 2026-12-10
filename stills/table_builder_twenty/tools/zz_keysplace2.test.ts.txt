@@ -1,0 +1,82 @@
+// A reading tool of table_builder_twenty's, no bar, no build (the lead's B5542 (6): "One sum, no build: whether
+// the stake's place for the keys can stand 25 mm nearer the dealer with your free place rule holding; print what
+// moves"). The world alone, night.first, seeds ZZ_SEEDS, on the tree as it is (the keys staked ZZ_NOW mm nearer
+// the dealer than the pot's middle). For each of the two places (ZZ_NOW and ZZ_NOW + 25 mm): what the table's own
+// free place rule (freePlaceNear, REST_CLEAR_M) answers for the keys on the tick keys_staked is shown; and, from
+// the stake to keys_won or keys_lost, every thing at rest on the table whose own footprint (footprintOf) comes
+// nearer than REST_CLEAR_M, seen from above, to the keys' disc (radius 45 mm) set at that place: its id, spot,
+// first and last tick, and least gap. The keys lie at ZZ_NOW in the night read, so the things named for the
+// farther place are those that lie today where the keys would lie. Nothing is changed in src.
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing } from "../src/core/world";
+import { footprintOf } from "../src/scenes/table/landing";
+import { REST_CLEAR_M, SEATS } from "../src/scenes/table/layout";
+import { freePlaceNear } from "../src/scenes/table/queries";
+import { config } from "../src/core/config";
+import { readTheList } from "../src/sound/testing/listread";
+
+const R = 0.045;
+const gapTo = (at: readonly [number, number], poly: readonly (readonly [number, number])[]): number => {
+  let least = Infinity, inside = true, sign = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i]!, b = poly[(i + 1) % poly.length]!;
+    const ex = b[0] - a[0], ez = b[1] - a[1], px = at[0] - a[0], pz = at[1] - a[1];
+    const cross = ex * pz - ez * px;
+    if (cross !== 0) { if (sign === 0) sign = Math.sign(cross); else if (Math.sign(cross) !== sign) inside = false; }
+    const t = Math.max(0, Math.min(1, (px * ex + pz * ez) / (ex * ex + ez * ez || 1)));
+    least = Math.min(least, Math.hypot(px - ex * t, pz - ez * t));
+  }
+  return (inside ? -least : least) - R;
+};
+const mm = (v: number) => (v * 1000).toFixed(1);
+
+it("keysplace2", { timeout: 900_000 }, async () => {
+  await readTheList();
+  const now = Number(process.env.ZZ_NOW ?? 70) / 1000;
+  const seat = (SEATS as Record<string, { at: readonly [number, number] }>)[String(config.game.dealer)]!.at;
+  const d = Math.hypot(seat[0], seat[1]);
+  const places = [now, now + 0.025].map((m) => ({ m, at: [(seat[0] / d) * m, (seat[1] / d) * m] as [number, number] }));
+  for (const seed of String(process.env.ZZ_SEEDS ?? "3,5,7,8").split(",").map(Number)) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    const out: string[] = [];
+    let staked = -1, ended = -1, endKind = "";
+    const near = places.map(() => new Map<string, { spot: string; kind: string; first: number; last: number; ticks: number; least: number }>());
+    for (let i = 0; i < 400000 && !world.game.over && ended < 0; i++) {
+      n.engine.step(1);
+      for (const h of world.game.happenings as { kind: string }[]) {
+        if (h.kind === "keys_staked") {
+          staked = world.tick;
+          const k = (world.things.list as Thing[]).find((t) => t && t.kind === "keys")!;
+          out.push(`  keys_staked shown ${staked}: the keys at (${mm(k.p[0])}, ${mm(k.p[2])}), where ${k.where}, spot ${String(k.data.spot)}, on a way ${k.data.path === true} to (${mm(Number(k.data.toX))}, ${mm(Number(k.data.toZ))})`);
+          for (const pl of places) {
+            const free = freePlaceNear(world.things, k.id, pl.at, REST_CLEAR_M);
+            out.push(`  the free place rule on that tick for the place ${mm(pl.m)} mm nearer the dealer, (${mm(pl.at[0])}, ${mm(pl.at[1])}): ${free ? `(${mm(free[0])}, ${mm(free[1])}), ${mm(Math.hypot(free[0] - pl.at[0], free[1] - pl.at[1]))} mm from the place asked` : "none"}`);
+          }
+        }
+        if (h.kind === "keys_won" || h.kind === "keys_lost") { ended = world.tick; endKind = h.kind; }
+      }
+      if (staked < 0) continue;
+      for (const t of world.things.list as Thing[]) {
+        if (!t || t.kind === "keys" || t.where !== "table" || t.heldBy !== null || t.data?.path === true) continue;
+        const foot = footprintOf(t);
+        for (let p = 0; p < places.length; p++) {
+          const g = gapTo(places[p]!.at, foot);
+          if (g >= REST_CLEAR_M) continue;
+          const row = near[p]!.get(t.id);
+          if (row) { row.last = world.tick; row.ticks++; if (g < row.least) row.least = g; }
+          else near[p]!.set(t.id, { spot: String(t.data?.spot), kind: t.kind, first: world.tick, last: world.tick, ticks: 1, least: g });
+        }
+      }
+    }
+    for (let p = 0; p < places.length; p++) {
+      const rows = [...near[p]!.entries()].sort((a, b) => a[1].first - b[1].first);
+      const kinds = new Map<string, number>();
+      for (const [, r] of rows) kinds.set(`${r.kind} [${r.spot}]`, (kinds.get(`${r.kind} [${r.spot}]`) ?? 0) + 1);
+      out.push(`  the disc ${mm(places[p]!.m)} mm nearer the dealer, from the stake to ${endKind}: things at rest within ${mm(REST_CLEAR_M)} mm of it: ${rows.length}${rows.length ? ` (${[...kinds.entries()].map(([k, c]) => `${c} ${k}`).join(", ")})` : ""}`);
+      for (const [id, r] of rows) out.push(`    ${id} [${r.kind}, ${r.spot}]: ticks ${r.first} to ${r.last} (${r.ticks}), the least gap ${mm(r.least)} mm`);
+    }
+    console.log(`KEYSPLACE2 seed ${seed}: keys_staked shown ${staked}, ${endKind} shown ${ended}\n${out.join("\n")}`);
+  }
+});
