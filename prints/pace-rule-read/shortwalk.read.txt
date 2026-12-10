@@ -1,0 +1,50 @@
+THE SHORT WALK AT 8 STEPS, A TRIAL OF ITS OWN: BARS S1, S2, S3, S5, S6 AS READ (the lead's B5721 (4), B5730). Men's glass and holds builder, 1:27 AM MT, Dec 10, 2026.
+Headset: UNKNOWN by name. The build: scratch/men_glass_holds_builder-shortwalk 604e6c28a0b4fde98b32fc5de04270e51d6750dc (parent the trial
+9e098956bdee5bcdac8c26c4fdcfb128607a9099, which stays as it is; +20 -3 in sip.ts, headsum.ts and the two man.ts on my scratch alone). Not offered, not named.
+The bars as written before the reads: lookskept.cheaper.words.txt (9c09052d). No bar is reworded here. Every read below is on a clean commit; where a probe
+file was laid it is a count on the commit plus one probe file, not a proof. One timing each. The probes and readers are under probes/ (s1read.py.txt,
+overread.py.txt, zz.seeds13.test.ts.txt, zz.costsplit.test.ts.txt, zz.walkhands.test.ts.txt).
+
+S1 (the two nights' steps against the trial's, lines that differ 0): NOT MET by number. 7,343 of 96,902 lines differ (seeds 2 and 1987, both men).
+   Read: tests/men.lookskept alone on 604e6c28, tsc 0, 5 passed (5), 532 s, free 2,133 MB before, 2,078 in the run, 2,133 after, load 0.43 to 1.13.
+   What differs on the 7,343, MEASURED: the count of calls and the walk's own fields alone. The drawn turn differs on 0 of 96,902 lines at the files' nine
+   decimals; the action, the look, the step, the own turn, the turn before, the band and the turn handed on are the same on every line. The bar was worded
+   on the whole line; the lead keeps it NOT MET and has worded a sister bar (B5730 (2)), to be read on seed 4, not read here.
+S2 (the same on seeds 1 and 3; the bar the number 8 stands or falls on): NOT MET. 8,044 of 101,552 lines differ, and 5 of them in more than the calls and
+   the walk's fields: Vince, seed 1, ticks 88192, 88196, 88200, 88204, 88208 (sip.1 begun 88152; the look changed at 88192, on the sip's step 10).
+   The turn handed on differs by 0.2500 degrees on all 5; the drawn turn on 2: 0.0742 degrees at tick 88192, 0.0371 at tick 88196.
+   On those lines, MEASURED: the trial's walk read 10 steps before the look's change and began from the turn before; the short walk read 8 and began from
+   the eighth step's own turn. Donnie seed 1 and both men seed 3: the drawn turn differs on 0 lines. So the 8 falls.
+   Reads: the probe on 9e098956: tsc 0, 3 failed, 3 passed (6), 651 s, free 2,133 / 2,077 / 2,131 MB, load 0.88 to 1.08. On 604e6c28: tsc 0, 3 failed,
+   3 passed (6), 600 s, free 2,131 / 2,076 / 2,130 MB, load 1.08 to 1.00.
+   THE 3 FAILED ROWS ARE THE TRIAL'S OWN AND THE SAME THREE ON BOTH TREES: on seeds 1 and 3 there are 3 of 2,138 look's starts over the widening (seeds 2
+   and 1987: 0 of 1,941): Donnie seed 1 tick 64592 (idle.0) moved 0.3863 over 0.25; Vince seed 3 tick 28648 (ante.1) 0.7853 over 0.25; Donnie seed 3 tick
+   40360 (pull in the pot.0) 0.3176 over 0.25. On each the tick is the action's first step and the look's start at once, and the turn before is the step
+   before's OWN turn, not its drawn turn (the kind of F1, first12.bars.words.txt). Over on the base or the full walk on those nights: UNKNOWN (no base read
+   on seeds 1 and 3; the probe counts each as new). Every paced step over its widening on seeds 1 and 3: 63, the same list on both trees (54 inside a
+   sip by the action's name, the 3 look's starts, 4 other first steps, 2 other: Vince seed 3 tick 47476 idle.0 0.2801 over 0.25; tick 74480 laugh.1,
+   drawn on a cut sip's steps home, 0.2760 over 0.25). B1: 0 find none on all six parts, both trees.
+S3 (the rows as on the trial), seeds 2 and 1987: look's starts with the pace on 1,941, over the widening 0; the 11 named there, 0 over 1.50; B1 0 find
+   none (the five rows, passed). From the steps files (a count, no run): the 81 paced steps over the widening are the same list as the trial's (69 in a
+   sip, 12 first steps), the most 1.9824 degrees; the lines at P1 to P3's ticks (29660, 62244, 48072) are the same on both trees.
+   tests/men.pacestep itself: NOT RUN on 604e6c28.
+S4 (A6 again): NOT READ.
+S5 (the walk's calls under a kept look at or under 5,832 and 11,598): MET by number, at the number: 5,832 (Vince) and 11,598 (Donnie); on the trial 10,602
+   and 21,016. All calls of lookPaced 48,224 and 80,634 (the trial 52,994 and 90,052). The split probe on 604e6c28: tsc 0, 1 passed (1), 50 s, free
+   2,130 / 2,074 / 2,128 MB, load 1.00 to 1.43.
+S6 (cost in one run beside the full walk and the trial, the short walk over the full walk at or under 1.13 and 1.17): Vince MET, Donnie NOT MET.
+   ms a whole-step drawing, seed 2, the first 24,000 ticks, 6,000 drawings a man, the three trees one after the other (the C9 probe, PROBE_MODE=cost):
+                               Vince    Donnie    load at its start -> end    seconds   free MB before / in the run / after
+   the full walk 68c9eb25      0.886    1.072     0.91 -> 1.69                34        2,128 / 2,074 / 2,128
+   the trial 9e098956          1.032    1.412     1.69 -> 1.60                37        2,128 / 2,074 / 2,128
+   the short walk 604e6c28     0.969    1.277     1.60 -> 1.92                36        2,128 / 2,074 / 2,128
+   the short walk over the full walk   1.094    1.191     (the bar 1.13 and 1.17; the forecast was 1.115 and 1.155)
+   the trial over the full walk        1.165    1.317     (in the earlier run 1.19 and 1.26)
+   the short walk over the trial       0.939    0.904
+   One timing each; the load rose across the three. A first try of S6 with the newer cost probe (zz.costkind) did not read the full walk: that probe
+   does not compile there (tsc exit 1: it names worldUnderLook and lookAsOf, which 68c9eb25 lacks). Its two other legs, said for what they are: the trial
+   1.071 and 1.403, the short walk 0.993 and 1.250 ms a drawing (that probe holds more clocks inside the drawing).
+
+WHAT STANDS: the short walk at 8 does not draw as the trial on seed 1 (S2), so it is not a form that holds the trial's drawing. S1 NOT MET as worded.
+S6 NOT MET for Donnie (1.191 over 1.17). S5 MET. STILL DIFFERS, worst first: S2; the trial's own 3 look's starts over the widening on seeds 1 and 3;
+S6 Donnie; S1 as worded; S4 and pacestep not read; the sister bar (seed 4) not read; seeds beyond 1, 2, 3, 1987 and the film tier UNKNOWN.
