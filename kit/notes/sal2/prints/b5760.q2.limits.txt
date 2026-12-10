@@ -1,0 +1,8 @@
+B5760, question 2: tests/scene.sal.idle-sipcut.test.ts, each row's time (ms) as vitest wrote it; the rows in the file's order (row 1 right wrist, left wrist, right hold, left hold; row 2; row 3)
+  47016648d, the file alone [60347, 1, 1, 1, 1, 0]
+  3216b9ca, the file alone [72426, 9, 0, 1, 1, 0]
+  ff16c96a, the file alone [73961, 1, 0, 0, 1, 0]
+  ff16c96a, in the whole unit group [77694, 0, 0, 0, 1, 0]
+the unit project's own limit: testTimeout 30_000 (vite.config.ts)
+limits of their own in tests/scene.sal.*.test.ts (lines that are a number alone): 120_000 x14, 60_000 x6, 30_000 x4, 180_000 x4, 600_000 x3 (these three), 300_000 x3, 240_000 x3, 480_000 x2
+git log -L on lines 256, 267, 276: 54eca04c3 (the file's first commit) and 37dabfb35 (row 3 added); on origin/scratch/men_builder-b5498 and its merges

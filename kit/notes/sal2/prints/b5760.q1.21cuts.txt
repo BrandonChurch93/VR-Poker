@@ -1,0 +1,23 @@
+The 21 cuts over the bar on 47016648 (the labels kept from my read of it), each part's largest drawn step cut+0 to cut+9 (mm): 3216b9ca -> ff16c96a; OVER where the probe marks a step over the bar
+   "shuffle" variant 1, the idle 6 steps, sip variant 0 cut on its step 1 | hand_R 22.9 -> 22.9, hand_L 28.7 -> 28.7, hold R 24.7 -> 24.7, hold L 27.0 -> 27.0 
+   "shuffle" variant 1, the idle 7 steps, sip variant 0 cut on its step 1 | hand_R 16.4 -> 16.4, hand_L 15.6 -> 15.6, hold R 18.1 -> 18.1, hold L 17.3 -> 17.3 
+   "shuffle" variant 1, the idle 5 steps, sip variant 0 cut on its step 2 | hand_R 37.1 -> 37.1, hand_L 50.5 -> 50.5, hold R 39.8 -> 39.8, hold L 58.6 -> 58.6 
+   "shuffle" variant 1, the idle 6 steps, sip variant 0 cut on its step 2 | hand_R 28.9 -> 28.9, hand_L 26.2 -> 26.2, hold R 31.3 -> 31.3, hold L 28.2 -> 28.2 
+   "pull in the pot" variant 2, the idle 3 steps, sip variant 0 cut on its step 3 | hand_R 24.8 -> 24.8, hand_L 36.4 -> 36.4, hold R 24.5 -> 24.5, hold L 31.0 -> 31.0 
+   "shuffle" variant 1, the idle 5 steps, sip variant 0 cut on its step 3 | hand_R 37.3 -> 37.3, hand_L 41.7 -> 41.7, hold R 39.9 -> 39.9, hold L 52.5 -> 52.5 
+   "shuffle" variant 1, the idle 4 steps, sip variant 0 cut on its step 4 | hand_R 40.8 -> 40.8, hand_L 38.4 -> 38.4, hold R 43.6 -> 43.6, hold L 44.4 -> 44.4 
+   "shuffle" variant 1, the idle 6 steps, sip variant 1 cut on its step 1 | hand_R 27.9 -> 27.9, hand_L 24.0 -> 24.0, hold R 30.2 -> 30.2, hold L 27.7 -> 27.7 
+   "shuffle" variant 1, the idle 7 steps, sip variant 1 cut on its step 1 | hand_R 19.1 -> 19.1, hand_L 20.5 -> 20.5, hold R 20.9 -> 20.9, hold L 22.3 -> 22.3 
+   "shuffle" variant 1, the idle 5 steps, sip variant 1 cut on its step 2 | hand_R 36.5 -> 36.5, hand_L 41.6 -> 41.6, hold R 39.1 -> 39.1, hold L 49.3 -> 49.3 
+   "shuffle" variant 1, the idle 6 steps, sip variant 1 cut on its step 2 | hand_R 28.2 -> 28.2, hand_L 26.7 -> 26.7, hold R 30.5 -> 30.5, hold L 28.3 -> 28.3 
+   "shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 3 | hand_R 47.3 -> 47.3, hand_L 49.0 -> 49.0, hold R 49.1 -> 49.1, hold L 49.0 -> 49.0 
+   "shuffle" variant 1, the idle 5 steps, sip variant 1 cut on its step 3 | hand_R 35.6 -> 35.6, hand_L 40.1 -> 40.1, hold R 38.0 -> 38.0, hold L 46.1 -> 46.1 
+   "shuffle" variant 1, the idle 4 steps, sip variant 1 cut on its step 4 | hand_R 40.5 -> 40.5, hand_L 59.3 -> 37.5, hold R 42.5 -> 42.5, hold L 73.9 -> 46.5 
+   "shuffle" variant 1, the idle 6 steps, sip variant 2 cut on its step 1 | hand_R 22.9 -> 22.9, hand_L 28.7 -> 28.7, hold R 24.7 -> 24.7, hold L 27.0 -> 27.0 
+   "shuffle" variant 1, the idle 7 steps, sip variant 2 cut on its step 1 | hand_R 16.4 -> 16.4, hand_L 15.6 -> 15.6, hold R 18.1 -> 18.1, hold L 17.3 -> 17.3 
+   "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 2 | hand_R 37.1 -> 37.1, hand_L 50.6 -> 50.6, hold R 39.8 -> 39.8, hold L 59.3 -> 59.3 
+   "shuffle" variant 1, the idle 6 steps, sip variant 2 cut on its step 2 | hand_R 29.0 -> 29.0, hand_L 26.3 -> 26.3, hold R 31.3 -> 31.3, hold L 28.2 -> 28.2 
+   "pull in the pot" variant 2, the idle 3 steps, sip variant 2 cut on its step 3 | hand_R 25.0 -> 25.0, hand_L 36.5 -> 36.5, hold R 24.6 -> 24.6, hold L 31.0 -> 31.0 
+   "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3 | hand_R 37.4 -> 37.4, hand_L 64.9 -> 40.0, hold R 40.0 -> 40.0, hold L 78.5 -> 50.5 
+   "shuffle" variant 1, the idle 4 steps, sip variant 2 cut on its step 4 | hand_R 40.4 -> 40.4, hand_L 38.9 -> 38.9, hold R 43.2 -> 43.2, hold L 45.0 -> 45.0 
+of the 21: over the bar on ff16c96a 0 ; not found 0 ; the largest step on ff16c96a by part: {'hand_R': 47.3, 'hand_L': 50.6, 'hold R': 49.1, 'hold L': 59.3}
