@@ -1,0 +1,67 @@
+THE PRINT IS MADE ON H WHERE THE PAPER STOOD: THE BARS, AS WORDS, BEFORE ANY BUILD
+table_builder_twenty, Dec 9, 2026, by the lead's B5655 (1) (10:24 PM MT) on the words file
+b5623.printslot.words.txt (cf915fbd, case M in 316dea52). Words only. No test and no build is in this commit.
+No number of the slot or of the ticks is mine: config.shop.cameraSlotM, config.shop.printOutTicks, the kind
+print's own size. The 1.0 mm, the 60 mm and the 3 mm are the lead's standing numbers (B5517, B4948, B5187 (10)).
+
+THE WORDS USED
+  T   the tick the shop names the print in world.shop.made (the snap's tick).
+  H   T + config.shop.printOutTicks (60 today).
+  the slot's place on a tick: config.shop.cameraSlotM cast by the camera thing's own place and turn of that tick.
+  where the paper stood on a tick: the print with the middle of its near short edge on the slot's place, its
+      long side along the camera's own +z, its flat face along the camera's own up: the camera's WHOLE turn of
+      that tick (STATED by the shop: the paper is laid so). With the camera level this is the lead's "level and
+      along the camera's +z" of B5517, word for word.
+  in the room: the thing is in world.things and its `where` is not "away".
+  the camera lies at rest on the table: its `where` is "table", no hand holds it, it is on no way, and its place
+      and turn are those of the tick before.
+  lying free: at rest on the table, in no hand, on no way, 3 mm or more clear of every other thing.
+
+WITHDRAWN from tests/table.made's print half, by the lead's B5655 (1), and by nothing else: the print's middle
+within 5 mm of the camera's middle height; the print 5 mm (MADE.besideM) or more clear of the camera's outline
+and under 40 mm from it, nearer the player than the camera; the print read 1 tick after its naming.
+Every other word of that row stands: the cracker's half whole; the camera and the string do not move (1e-6 m);
+the print and the cracker at rest 180 ticks on (the print's 180 counted from H); all numbers finite, in the room;
+a print named in `gone` by its row's id is taken away.
+
+THE BARS
+P1  (N3; cases A, C) The print is in the room on H and on no tick before it, the camera not away on H.
+P2  (N1, N2; cases A, B, C, H) On H the print is where the paper stood as the camera stands on H: the middle
+    of its near short edge no more than 1.0 mm from the slot's place; no more than 0.5 degrees off the
+    camera's own flat; its long side no more than 0.5 degrees off the camera's own +z. (The two 0.5 degrees
+    are those of the slot's rows on 00d65c8a, not moved.)
+P3  (case A) The camera lying at rest on the table on H: from H + 1 the print goes on a way of the table's to a
+    free place on the felt, and then lies free. On that way no step is over 60 mm, the first step is no longer
+    than the table's first step of a thing that goes alone (STEPS.goFirstStepM, read from the code, no number of
+    mine), and the last step is not the largest. The camera does not move (1e-6 m). The print is at rest 180
+    ticks after H.
+P4  (cases B as B2, and H) The camera on H in the player's hand, in the air, on the floor or in a man's hand:
+    the print is made on H as P2 says and on every tick after it is where the paper stood as the camera stands
+    on THAT tick (P2's three reads, every tick), until a hand takes the print (P6) or the camera lies at rest
+    on the table; from the tick after that it goes as P3.
+P5  (case D; the lead's B5497 to B5517, the two rows of 00d65c8a, not reworded) A camera away on H: no print on
+    H nor on any tick it is away; the print is in the room on the first tick the camera is no longer away, as
+    P2 says against the camera as it stands then; never, if the camera does not come back (600 ticks read).
+P6  (case E) A hand that takes the print, on its way or while it rides: the print is the hand's from that tick;
+    its way or its riding ends on that tick; the table moves it on no later tick while the hand holds it.
+P7  (case J) The print comes on H from the world's rows alone. A world copied whole on a tick between T and H
+    and stepped on by a table system that never saw T gives the print on H at the same place and turn, to the
+    last bit, as the world that was not copied.
+P8  (case G) No row: a second snap before H cannot happen while shop.cameraRechargeSeconds times the tick
+    rate is more than config.shop.printOutTicks. One row holds that inequality, so the case opens in a red row
+    if either number changes.
+P9  (case M, the shop's row P15) On the shop's merge of this build the print's picture differs by 0 px from the
+    picture with the print hidden (54,220 px today on his 6172cdd8, STATED by him). His row, read on his
+    pushed hash; not a row of mine.
+P10 What stays green: tests/table.made (6 rows), tests/table.printslot (5 rows of the side and the config, 6
+    rows of the slot), tests/table.camerabox (1). The group's failed rows are no others than before, by name.
+    tsc 0; approved 15 OK; `new WeakMap` in src/scenes/table as it is on this tree; src/scenes/table opens no
+    import from src/shop; no time bar of any row is moved and none is set.
+
+NOT BUILT, BY THE LEAD'S WORD
+  F  no row; first a count, over the nights already read, of how often a thing stands within 3 mm of where the
+     paper stood, or under it.
+  I  not built; first the read whether a camera can lie on its back, side or face at all.
+  The cracker off the string: untouched, made on the tick it is named as before.
+
+IF A BAR IS NOT MET: numbers only, in the mail, and the bar stays as written here.
