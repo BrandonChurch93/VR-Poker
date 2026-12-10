@@ -1,0 +1,108 @@
+own_peak_rows.print.txt -- Vince's head: the two scratch rows of B5881 (5)(a), RUN ONCE on the placed pair of 85a2bb58 in the game tree. Written 7:41:56 AM MT, Dec 10, 2026, by /root/vince_head_second. Bars: own_peak_rows.bars.txt at 3efc1169 (before the rows existed). The test file of the trial branch: blob 8994cb38ee9857b7b4f1b8c415fcb1808b373519 (74 lines added, 0 taken away, against 85a2bb58's 6a8fed3cd4e821f85358f39bba0658ef9abe1a68). No mend; nothing placed; named to no one. NOT RUN: tsc, the three tests of B446, the gate, any draw.
+
+READ AGAINST THE BARS:
+  P1 (0 points over 0.5 mm): film 27 of 134 points over, the highest 1.31 mm: RED. rough 3 of 27 over, the highest 1.93 mm: RED.
+  P2 (no more than 0.5 mm clear, no more than 0.3 mm in): film -2.56 mm at 11.0 mm along: RED. rough -2.92 mm at 9.0 mm along: RED. (My read by files of 7:29 AM, a measure not the row's own, said -2.50 at 11.0 and -2.78 at 8.5.)
+  P3: run once; all four rows red, as expected in the bars; none was made red.
+  P4: 53 rows' lines in each log but the 4 new; the lines that differ between the read of 85a2bb58 and this run are the 4 new rows alone (diff below). Totals 14 failed | 32 passed | 5 expected fail (51) against 10 | 32 | 5 (47): MET.
+  P5: the faces' own laugh as the rows print it: jawOpen 0.36, mouthSmile 1, mouthStretch 0.45, mouthLowerDown 0.2, mouthUpperUp 0.14, cheekSquint 0.5, noseSneer 0.11 (and eyeSquint 0.57, browInnerUp 0.9): EQUAL to what the page read back at C6.21 tick 60 in the jaw, mouth, cheek and nose shapes.
+
+== the runner's log (own_peak_rows_headtest.sh at 4996dea6)
+tree a47f466e2f4d11cdef65c575f29c4b79b0c02634; status before: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+laid public/assets/men/vince-head.film.glb 4bcaaff2541e780a61e9c549424e8c0e0a355568 commit's 4bcaaff2541e780a61e9c549424e8c0e0a355568
+laid public/assets/men/vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc commit's b8de1b3f95d5de4ba7b3567688b892013957f8fc
+laid pipeline/heads/vince/tripo/built/vince-head.film.glb 4bcaaff2541e780a61e9c549424e8c0e0a355568 commit's 4bcaaff2541e780a61e9c549424e8c0e0a355568
+laid pipeline/heads/vince/tripo/built/vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc commit's b8de1b3f95d5de4ba7b3567688b892013957f8fc
+laid pipeline/heads/vince/tripo/built/fit_head.json 601fe4f81869eb256181e0783df4e5bb686a7397 commit's 601fe4f81869eb256181e0783df4e5bb686a7397
+laid pipeline/heads/vince/tripo/shape_pins.json 96fd21dcb98b9a02664131b259581e6323e4e3a6 commit's 96fd21dcb98b9a02664131b259581e6323e4e3a6
+laid pipeline/heads/vince/tripo/shape_pins.points.json b06c75c6dc80bf810f0467599fbbabd87171870b commit's b06c75c6dc80bf810f0467599fbbabd87171870b
+laid the trial's tests/faces.head.vince.test.ts 8994cb38ee9857b7b4f1b8c415fcb1808b373519 branch's 8994cb38ee9857b7b4f1b8c415fcb1808b373519 at 4996dea6b2c3d3cacb7bf51126b441e8f00b65b6
+== tests/faces.head.vince.test.ts, start 7:40:38 AM
+tests/faces.head.vince.test.ts exit 1 in 47 s
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 32 passed | 5 expected fail (51)
+   Start at  14:40:40
+   Duration  45.15s (transform 1.18s, setup 0ms, import 1.53s, tests 43.40s, environment 0ms)
+
+status after: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs ; film back ce2108cbbc380eef25c1ad16bf692e433231bf95; end 7:41:26 AM
+DONE
+
+== the four rows' own prints
+faces: Vince's film head, the faces' own laugh at its peak (mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, eyeBlinkLeft 0, eyeBlinkRight 0, eyeSquintLeft 0.5700000000000001, eyeSquintRight 0.5700000000000001, cheekSquintLeft 0.5, cheekSquintRight 0.5, browOuterUpLeft 0, browOuterUpRight 0, browInnerUp 0.9, browDownLeft 0, browDownRight 0, noseSneerLeft 0.11, noseSneerRight 0.11, jawOpen 0.36, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14): 134 points of the lower lip's fold within 36 mm of the middle, 66 rim edges; 27 stand over 0.5 mm over the rim, the highest 1.31 mm
+faces: Vince's film head, the faces' own laugh at its peak (mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, eyeBlinkLeft 0, eyeBlinkRight 0, eyeSquintLeft 0.5700000000000001, eyeSquintRight 0.5700000000000001, cheekSquintLeft 0.5, cheekSquintRight 0.5, browOuterUpLeft 0, browOuterUpRight 0, browInnerUp 0.9, browDownLeft 0, browDownRight 0, noseSneerLeft 0.11, noseSneerRight 0.11, jawOpen 0.36, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14): the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z) stands -2.56 mm clear of the lower jaw's skin at 11.0 mm along from its inner end
+faces: Vince's rough head, the faces' own laugh at its peak (mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, eyeBlinkLeft 0, eyeBlinkRight 0, eyeSquintLeft 0.5700000000000001, eyeSquintRight 0.5700000000000001, cheekSquintLeft 0.5, cheekSquintRight 0.5, browOuterUpLeft 0, browOuterUpRight 0, browInnerUp 0.9, browDownLeft 0, browDownRight 0, noseSneerLeft 0.11, noseSneerRight 0.11, jawOpen 0.36, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14): 27 points of the lower lip's fold within 36 mm of the middle, 14 rim edges; 3 stand over 0.5 mm over the rim, the highest 1.93 mm
+faces: Vince's rough head, the faces' own laugh at its peak (mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, eyeBlinkLeft 0, eyeBlinkRight 0, eyeSquintLeft 0.5700000000000001, eyeSquintRight 0.5700000000000001, cheekSquintLeft 0.5, cheekSquintRight 0.5, browOuterUpLeft 0, browOuterUpRight 0, browInnerUp 0.9, browDownLeft 0, browDownRight 0, noseSneerLeft 0.11, noseSneerRight 0.11, jawOpen 0.36, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14): the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z) stands -2.92 mm clear of the lower jaw's skin at 9.0 mm along from its inner end
+
+== the four rows' marks and what failed
+     × SCRATCH P1: at the faces' own laugh at its peak no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle 138ms
+     × SCRATCH P2: at the faces' own laugh at its peak the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it 177ms
+     × SCRATCH P1: at the faces' own laugh at its peak no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle 29ms
+     × SCRATCH P2: at the faces' own laugh at its peak the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it 28ms
+AssertionError: expected 27 to be +0 // Object.is equality
+AssertionError: expected -0.0025644489935585137 to be greater than or equal to -0.0003
+AssertionError: expected 3 to be +0 // Object.is equality
+AssertionError: expected -0.0029249910227955632 to be greater than or equal to -0.0003
+
+== diff of the rows' lines (the read of 85a2bb58 against this run)
+3a4
+> × SCRATCH P1: at the faces' own laugh at its peak no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+5a7
+> × SCRATCH P2: at the faces' own laugh at its peak the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+19a22
+> × SCRATCH P1: at the faces' own laugh at its peak no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+21a25
+> × SCRATCH P2: at the faces' own laugh at its peak the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+
+== every row of this run
+✓ names its parts point by point, and carries every shape his faces use
+✓ a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+✓ in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+× SCRATCH P1: at the faces' own laugh at its peak no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+× the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+× in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+× SCRATCH P2: at the faces' own laugh at its peak the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+× at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+× at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+× in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+✓ at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+✓ at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+✓ at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+✓ every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+✓ at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+✓ at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+✓ the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+✓ no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+✓ names its parts point by point, and carries every shape his faces use
+✓ a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+✓ in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+× SCRATCH P1: at the faces' own laugh at its peak no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+× the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+× in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+× SCRATCH P2: at the faces' own laugh at its peak the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+× at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+× at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+× in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+✓ at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+✓ at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+✓ at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+✓ every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+✓ at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+✓ at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+✓ the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+✓ no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+✓ the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+✓ a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+✓ no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+✓ the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+✓ the 40 front rows of the rough hairline hold 4 texels a square millimetre or more at the middle, in the one colour picture (lead's B1696 (3))
+✓ a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+✓ no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+✓ the rough head's one material reads its roughness from a picture on the second unwrapping, and no metal
+✓ a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1
+✓ the rough file is 4 draws, 1 of them casting, and under 14,000 triangles
+✓ every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+✓ every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+✓ seed 2: his greatest jawOpen stays under the weight at which the step is whole
+✓ seed 1987: his greatest jawOpen stays under the weight at which the step is whole
+✓ seed 3: his greatest jawOpen stays under the weight at which the step is whole
