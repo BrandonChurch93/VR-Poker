@@ -1,0 +1,22 @@
+line10_seat_faces.print.txt -- Vince's head, line 10's helper from the front and from the seat on the row's face and on the page's own peak, the placed pair. A read by files, no make, no draw, NO BAR. Written 7:27:33 AM MT, Dec 10, 2026, by /root/vince_head_second. Head's tree at agent/head-vince 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7; tool excess/line10_seat_faces.py (blob 7062eb7c451701ff7788c1abe6568c1630311c0a) pushed before its run, run once a tier, exit 0.
+
+== THE ROW'S OWN PRINT on 85a2bb58 (/tmp/vh/rr/after_place.lower4.head.log), to lay beside the tool's first two lines a tier
+faces: Vince's film head, the laugh's opening from the front, 121.8 mm wide: 0.105 at 0.04 of its width from his left corner (F2 0.065), 0.143 at 0.076 (F2 0.112), 0.179 at 0.15, 0.307 at the middle
+faces: Vince's film head, the laugh's opening from the seat, 115.0 mm wide: 0.155 at 0.04 of its width from his left corner (was 0.155), 0.205 at 0.076 (was 0.205), 0.294 at 0.15, 0.336 at the middle
+faces: Vince's rough head, the laugh's opening from the front, 119.8 mm wide: 0.112 at 0.04 of its width from his left corner (F2 0.065), 0.152 at 0.076 (F2 0.112), 0.207 at 0.15, 0.359 at the middle
+faces: Vince's rough head, the laugh's opening from the seat, 112.4 mm wide: 0.158 at 0.04 of its width from his left corner (was 0.158), 0.208 at 0.076 (was 0.21), 0.285 at 0.15, 0.327 at the middle
+
+== the tool
+film (public/assets/men/vince-head.film.glb)
+  ACROSS [0.947, 0.0, 0.322], UP [-0.011, 0.999, 0.034] (the test's own lines)
+  THE ROW'S FACE (LAUGH_AT_JAW_050), from the front: wide 121.8 mm: 0.105 at 0.04, 0.143 at 0.076, 0.179 at 0.15, 0.307 at the middle
+  THE ROW'S FACE (LAUGH_AT_JAW_050), from the seat: wide 115.0 mm: 0.155 at 0.04, 0.205 at 0.076, 0.294 at 0.15, 0.336 at the middle
+  THE PAGE'S OWN PEAK (C6.21, tick 60: jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11), from the front: wide 132.6 mm: 0.074 at 0.04, 0.095 at 0.076, 0.115 at 0.15, 0.201 at the middle
+  THE PAGE'S OWN PEAK (C6.21, tick 60: jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11), from the seat: wide 124.8 mm: 0.114 at 0.04, 0.139 at 0.076, 0.197 at 0.15, 0.220 at the middle
+
+rough (public/assets/men/vince-head.rough.glb)
+  ACROSS [0.947, 0.0, 0.322], UP [-0.011, 0.999, 0.034] (the test's own lines)
+  THE ROW'S FACE (LAUGH_AT_JAW_050), from the front: wide 119.8 mm: 0.112 at 0.04, 0.152 at 0.076, 0.207 at 0.15, 0.359 at the middle
+  THE ROW'S FACE (LAUGH_AT_JAW_050), from the seat: wide 112.4 mm: 0.158 at 0.04, 0.208 at 0.076, 0.285 at 0.15, 0.327 at the middle
+  THE PAGE'S OWN PEAK (C6.21, tick 60: jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11), from the front: wide 130.6 mm: 0.081 at 0.04, 0.106 at 0.076, 0.138 at 0.15, 0.207 at the middle
+  THE PAGE'S OWN PEAK (C6.21, tick 60: jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11), from the seat: wide 123.4 mm: 0.109 at 0.04, 0.138 at 0.076, 0.186 at 0.15, 0.209 at the middle
