@@ -2246,3 +2246,50 @@ That is a reading, STATED; no draw was counted for a thing that is not built.
 
 **Not taken.** Nothing built, no row written, no file of src changed, nothing named. My default: this stands
 as a read for the lead.
+
+## 43. The blast, and the card's sections 6 and 7 against the files of 9a228d22 (4:48 PM MT)
+
+**What this is.** The read of sections 41 and 42 carried on, 4:47 to 4:48 PM MT: files of 9a228d22 through
+`git show` and `git grep`, no run, no page, no picture. STATED from the lines named; a "none found" is MEASURED
+by the grep beside it and no more than that.
+
+**The extinguisher's blast.** The shop says it (`world.shop.blast`) and keeps it 3 s after the handle is let go
+(`BLAST_CLOUD_CLEAR_SECONDS`, src/shop/flare.ts line 14). That name is used in src/shop/engine.ts and
+src/shop/flare.ts and nowhere else (`git grep -l "BLAST_CLOUD_CLEAR_SECONDS" 9a228d22 -- src`), and the shop's
+three drawers hold neither word (`git grep -n -i -E "cloud|blast" 9a228d22 -- src/shop/flare3d.ts
+src/shop/pieces3d.ts src/shop/draw3d.ts | wc -l` printed 0). So no white blast is drawn, by this read. The
+card's sentence: "A white blast that puts out the flare, the lighter, the cigar and any soot fire, and frosts
+what it hits". What it puts out is counted by the engine (the flare went out on the squeeze in the nights of
+section 36, by their state); the blast itself and the frost are seen nowhere.
+
+**Section 6, hands on the men: lines of src/shop/AGAINST-KIT13.md that no longer hold.**
+- Its line 97 and its item 1: "No hand is read on a man in play". src/shop/hears.ts (the lead's B2793 and
+  B2801) reads a thrown thing's hit on a man from `world.things.happened` and the hands' own slice, and
+  src/shop/system.ts lines 647 to 659 take throws, touches and grabs from it on every step.
+  tests/shop.by-hands.test.ts holds the rows; none was run for this read.
+
+**Section 6: lines that still hold, by this read.**
+- "Sal fines ... His hand: not drawn": `fineStacks` is read in src/shop/temper.ts alone.
+- "Vince takes the thing ... The act: not drawn": `vinceDodging` has no reader outside src/shop (section 42).
+  The talk reads that a thing was taken (src/talk/conditions.ts, engine.ts by a grep for "confiscat"); no
+  scene was found that does.
+- The wet for `shop.dryOffSeconds`, the ruffled hair: no reader outside src/shop (greps for "dryOff|wetUntil"
+  and for "ruffle").
+- Donnie's hand at the player's cheek and his peanut back, a man putting back his own glass, cigar or
+  toothpick: not read here; they are the men's scenes' and the table's.
+
+**Section 7, coming back.** `shop.returnSeconds` and `shop.alwaysComeBack` are read by the table
+(src/scenes/table/queries.ts, index.ts) and by src/shop/comeback.ts. The file's line 112 says "The thing in the
+world is moved by its own unit; a man's hand: not drawn"; nothing was found that differs, and whether a man's
+hand hands a thing back was not read (the men's). The test of the card's last sentence there, every thing at
+every man and the hand played out, is tests/shop.gags.test.ts with one gag for each of the 125 events (its line
+31), as the file says.
+
+**What the three sections come to.** By reads alone, the shop counts and says every act of the card's sections
+5 and 6 that I looked for; what is missing is on the side of the drawing: the men's own answers in the body
+(frost, soot, wet, hair, the fine's hand, Vince's take, the dodge), the flash, and two things the shop itself
+would draw (the firecrackers' burst, the extinguisher's blast). Each of the shop's two is a draw more in a
+share that is NOT MET (section 42). No row is written for any of it: a row for a thing that is not built would
+be a red row with no mend allowed to me, and whether such rows are wanted is the lead's.
+
+**Not taken.** Nothing built, no row, no src change, nothing named.
