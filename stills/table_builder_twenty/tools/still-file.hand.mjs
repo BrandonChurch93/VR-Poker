@@ -156,19 +156,20 @@ try {
         }
         cards[id] = row;
       }
-      let seen = null;
+      let seen = null, world = null;
       if (wantTris && state.cam) {
         const P = state.cam.proj, V = state.cam.inv;
         const mul = (M, p) => [M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12] * p[3], M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13] * p[3], M[2] * p[0] + M[6] * p[1] + M[10] * p[2] + M[14] * p[3], M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15] * p[3]];
-        seen = {};
+        seen = {}; world = {};
         for (const side of ["left", "right"]) {
           if (!hands[side]) continue;
           const t = hands[side].tris, flat = [];
           for (let i = 0; i < t.length; i += 3) { const c = mul(P, mul(V, [t[i], t[i + 1], t[i + 2], 1])); flat.push(Math.round((c[0] / c[3]) * 1e5) / 1e5, Math.round((c[1] / c[3]) * 1e5) / 1e5, Math.round(c[3] * 1e5) / 1e5); }
           seen[side] = flat;
+          world[side] = Array.from(t, (v) => Math.round(v * 1e6) / 1e6);
         }
       }
-      return { cards, seen, hands: Object.fromEntries(["left", "right"].map((s) => [s, hands[s] ? { faces: hands[s].tris.length / 9, meshes: hands[s].meshes, lo: hands[s].lo, hi: hands[s].hi } : null])) };
+      return { cards, seen, world, hands: Object.fromEntries(["left", "right"].map((s) => [s, hands[s] ? { faces: hands[s].tris.length / 9, meshes: hands[s].meshes, lo: hands[s].lo, hi: hands[s].hi } : null])) };
     }, { ids, wantTris: trisAt.has(take.startTick) });
     for (const side of ["left", "right"]) {
       const h = hand.hands[side];
@@ -187,7 +188,7 @@ try {
         console.log(`HAND ${basename(out)}: tick ${take.startTick}: ${cid} drawn at (${(c.at[0] * 1000).toFixed(1)}, ${(c.at[1] * 1000).toFixed(2)}, ${(c.at[2] * 1000).toFixed(1)}) mm: ${side}: points with a face above ${above}, with a face above and a face below ${through}, the nearest face above ${Number.isFinite(gap) ? (gap * 1000).toFixed(2) + " mm" : "none"}, the nearest face below a point between faces ${Number.isFinite(gapThrough) ? (gapThrough * 1000).toFixed(2) + " mm" : "none"}; by point up/down ${pts.map((p) => `${p.up}/${p.down}`).join(" ")}`);
       }
     }
-    if (hand.seen) writeFileSync(out + ".hand.json", JSON.stringify({ tick: take.startTick, cam: read.cam, cards: Object.fromEntries(ids.map((k) => [k, (read.all ?? {})[k] ?? null])), seen: hand.seen }) + "\n");
+    if (hand.seen) writeFileSync(out + ".hand.json", JSON.stringify({ tick: take.startTick, cam: read.cam, cards: Object.fromEntries(ids.map((k) => [k, (read.all ?? {})[k] ?? null])), seen: hand.seen, world: hand.world }) + "\n");
     const m = read.drawn[id];
     const yaw = m ? (Math.atan2(m[8], m[10]) * 180) / Math.PI : NaN;
     const head = take.slices.hands[0][1].head;

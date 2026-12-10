@@ -40,3 +40,140 @@ D8 (c) rough 640x360 card.42, landing tick 4384: the card's outline 715 px; px o
 D8 (c) rough 640x360 card.3, landing tick 4400: the card's outline 728 px; px of it that show the card 713; that do not 15; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
 D8 (c) rough 640x360 card.10, landing tick 4415: the card's outline 715 px; px of it that show the card 703; that do not 12; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
 D8 (c) rough 640x360 card.31, landing tick 4436: the card's outline 715 px; px of it that show the card 416; that do not 299; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 328 px, of them not showing the card (px of the card the right hand covers) 298, showing it 30
+
+== scratch build 5ff6e275, seed 3, film 1280x720 on the two landing ticks with a hand over the card ==
+D8 (c) film 1280x720 card.50, landing tick 4364: the card's outline 2808 px; px of it that show the card 1625; that do not 1183; inside the left hand's and sleeve's outline 1191 px, of them not showing the card (px of the card the left hand covers) 1170, showing it 21; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) film card.42: no stills of tick 4384
+D8 (c) film card.3: no stills of tick 4400
+D8 (c) film card.10: no stills of tick 4415
+D8 (c) film 1280x720 card.31, landing tick 4436: the card's outline 2808 px; px of it that show the card 1642; that do not 1166; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 1187 px, of them not showing the card (px of the card the right hand covers) 1117, showing it 70
+
+== scratch build 5ff6e275, seed 2 ==
+D8 from hand.draw.5ff6e275.rough.s2.log: the player's dealt cards and their ways (let go to landing): card.15 4380 to 4421; card.26 4400 to 4440; card.11 4420 to 4459; card.45 4440 to 4479; card.42 4460 to 4500
+D8 left hand, card.15: ticks read 42 of 42; (a) ticks with a point between faces 6 (ticks 4412 to 4417, most points 4); ticks before the landing with a face above a point 9 (ticks 4412 to 4420, most points 7); (b) on the landing tick 4421: points with a face above 7 of 9, the nearest 6.97 mm above, the card at 740.15 mm
+D8 left hand, card.26: ticks read 41 of 41; (a) ticks with a point between faces 2 (ticks 4432 to 4433, most points 1); ticks before the landing with a face above a point 4 (ticks 4432 to 4435, most points 1); (b) on the landing tick 4440: points with a face above 0 of 9
+D8 left hand, card.11: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4459: points with a face above 0 of 9
+D8 left hand, card.45: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4479: points with a face above 0 of 9
+D8 left hand, card.42: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4500: points with a face above 0 of 9
+D8 left hand SUM: (a) card-ticks with a point between faces 8; (b) cards of 5 that land with a face above a point 1
+D8 right hand, card.15: ticks read 42 of 42; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4421: points with a face above 0 of 9
+D8 right hand, card.26: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4440: points with a face above 0 of 9
+D8 right hand, card.11: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4459: points with a face above 0 of 9
+D8 right hand, card.45: ticks read 40 of 40; (a) ticks with a point between faces 1 (ticks 4472 to 4472, most points 1); ticks before the landing with a face above a point 4 (ticks 4471 to 4474, most points 1); (b) on the landing tick 4479: points with a face above 0 of 9
+D8 right hand, card.42: ticks read 41 of 41; (a) ticks with a point between faces 3 (ticks 4488 to 4493, most points 1); ticks before the landing with a face above a point 16 (ticks 4484 to 4499, most points 7); (b) on the landing tick 4500: points with a face above 7 of 9, the nearest 7.90 mm above, the card at 740.15 mm
+D8 right hand SUM: (a) card-ticks with a point between faces 4; (b) cards of 5 that land with a face above a point 1
+D8 (c) rough 640x360 card.15, landing tick 4421: the card's outline 715 px; px of it that show the card 414; that do not 301; inside the left hand's and sleeve's outline 325 px, of them not showing the card (px of the card the left hand covers) 299, showing it 26; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.26, landing tick 4440: the card's outline 715 px; px of it that show the card 705; that do not 10; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.11, landing tick 4459: the card's outline 728 px; px of it that show the card 713; that do not 15; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.45, landing tick 4479: the card's outline 715 px; px of it that show the card 703; that do not 12; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.42, landing tick 4500: the card's outline 715 px; px of it that show the card 416; that do not 299; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 328 px, of them not showing the card (px of the card the right hand covers) 298, showing it 30
+
+== scratch build 5ff6e275, seed 5 ==
+D8 from hand.draw.5ff6e275.rough.s5.log: the player's dealt cards and their ways (let go to landing): card.32 4188 to 4229; card.9 4208 to 4248; card.21 4228 to 4267; card.48 4248 to 4287; card.49 4268 to 4308
+D8 left hand, card.32: ticks read 42 of 42; (a) ticks with a point between faces 7 (ticks 4219 to 4225, most points 5); ticks before the landing with a face above a point 10 (ticks 4219 to 4228, most points 7); (b) on the landing tick 4229: points with a face above 7 of 9, the nearest 6.97 mm above, the card at 740.15 mm
+D8 left hand, card.9: ticks read 41 of 41; (a) ticks with a point between faces 1 (ticks 4236 to 4236, most points 1); ticks before the landing with a face above a point 2 (ticks 4236 to 4237, most points 1); (b) on the landing tick 4248: points with a face above 0 of 9
+D8 left hand, card.21: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4267: points with a face above 0 of 9
+D8 left hand, card.48: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4287: points with a face above 0 of 9
+D8 left hand, card.49: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4308: points with a face above 0 of 9
+D8 left hand SUM: (a) card-ticks with a point between faces 8; (b) cards of 5 that land with a face above a point 1
+D8 right hand, card.32: ticks read 42 of 42; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4229: points with a face above 0 of 9
+D8 right hand, card.9: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4248: points with a face above 0 of 9
+D8 right hand, card.21: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4267: points with a face above 0 of 9
+D8 right hand, card.48: ticks read 40 of 40; (a) ticks with a point between faces 3 (ticks 4274 to 4277, most points 1); ticks before the landing with a face above a point 3 (ticks 4274 to 4277, most points 1); (b) on the landing tick 4287: points with a face above 0 of 9
+D8 right hand, card.49: ticks read 41 of 41; (a) ticks with a point between faces 3 (ticks 4295 to 4299, most points 1); ticks before the landing with a face above a point 16 (ticks 4292 to 4307, most points 7); (b) on the landing tick 4308: points with a face above 7 of 9, the nearest 7.90 mm above, the card at 740.15 mm
+D8 right hand SUM: (a) card-ticks with a point between faces 6; (b) cards of 5 that land with a face above a point 1
+D8 (c) rough 640x360 card.32, landing tick 4229: the card's outline 715 px; px of it that show the card 414; that do not 301; inside the left hand's and sleeve's outline 325 px, of them not showing the card (px of the card the left hand covers) 299, showing it 26; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.9, landing tick 4248: the card's outline 715 px; px of it that show the card 705; that do not 10; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.21, landing tick 4267: the card's outline 728 px; px of it that show the card 713; that do not 15; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.48, landing tick 4287: the card's outline 715 px; px of it that show the card 703; that do not 12; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.49, landing tick 4308: the card's outline 715 px; px of it that show the card 416; that do not 299; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 328 px, of them not showing the card (px of the card the right hand covers) 298, showing it 30
+
+== scratch build 5ff6e275, seed 8 ==
+D8 from hand.draw.5ff6e275.rough.s8.log: the player's dealt cards and their ways (let go to landing): card.15 4644 to 4683; card.34 4656 to 4694; card.0 4668 to 4708; card.17 4680 to 4719; card.25 4692 to 4732
+D8 left hand, card.15: ticks read 40 of 40; (a) ticks with a point between faces 6 (ticks 4674 to 4679, most points 5); ticks before the landing with a face above a point 9 (ticks 4674 to 4682, most points 7); (b) on the landing tick 4683: points with a face above 7 of 9, the nearest 6.97 mm above, the card at 740.15 mm
+D8 left hand, card.34: ticks read 39 of 39; (a) ticks with a point between faces 3 (ticks 4686 to 4688, most points 1); ticks before the landing with a face above a point 4 (ticks 4686 to 4689, most points 1); (b) on the landing tick 4694: points with a face above 0 of 9
+D8 left hand, card.0: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4708: points with a face above 0 of 9
+D8 left hand, card.17: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4719: points with a face above 0 of 9
+D8 left hand, card.25: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4732: points with a face above 0 of 9
+D8 left hand SUM: (a) card-ticks with a point between faces 9; (b) cards of 5 that land with a face above a point 1
+D8 right hand, card.15: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4683: points with a face above 0 of 9
+D8 right hand, card.34: ticks read 39 of 39; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4694: points with a face above 0 of 9
+D8 right hand, card.0: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4708: points with a face above 0 of 9
+D8 right hand, card.17: ticks read 40 of 40; (a) ticks with a point between faces 2 (ticks 4711 to 4712, most points 1); ticks before the landing with a face above a point 4 (ticks 4711 to 4714, most points 1); (b) on the landing tick 4719: points with a face above 0 of 9
+D8 right hand, card.25: ticks read 41 of 41; (a) ticks with a point between faces 3 (ticks 4720 to 4725, most points 1); ticks before the landing with a face above a point 16 (ticks 4716 to 4731, most points 7); (b) on the landing tick 4732: points with a face above 7 of 9, the nearest 7.90 mm above, the card at 740.15 mm
+D8 right hand SUM: (a) card-ticks with a point between faces 5; (b) cards of 5 that land with a face above a point 1
+D8 (c) rough 640x360 card.15, landing tick 4683: the card's outline 715 px; px of it that show the card 414; that do not 301; inside the left hand's and sleeve's outline 325 px, of them not showing the card (px of the card the left hand covers) 299, showing it 26; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.34, landing tick 4694: the card's outline 715 px; px of it that show the card 705; that do not 10; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.0, landing tick 4708: the card's outline 728 px; px of it that show the card 713; that do not 15; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.17, landing tick 4719: the card's outline 715 px; px of it that show the card 703; that do not 12; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.25, landing tick 4732: the card's outline 715 px; px of it that show the card 416; that do not 299; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 328 px, of them not showing the card (px of the card the right hand covers) 298, showing it 30
+
+== The least move that clears all nine points of all five cards (B5824 (3)), scratch build 5ff6e275, rough, the last landing tick of each seed ==
+-- seed 3 --
+MOVE tick 4436: cards card.50 at (-148.0, 418.0), card.42 at (-74.0, 418.0), card.3 at (0.0, 418.0), card.10 at (74.0, 418.0), card.31 at (148.0, 418.0) mm; points under as they lie: left 7 of 45 (raster 7), right 7 of 45 (raster 7)
+MOVE the left hand's faces from above: x -332.7 to -99.2, z 268.0 to 936.2 mm
+MOVE the right hand's faces from above: x 99.1 to 332.7, z 268.1 to 936.2 mm
+MOVE the row as one, any way: 186.0 mm (x -33, z -183); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the row as one, any way, every point still on the felt (517 mm): 186.0 mm (x -33, z -183); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the row as one, toward the middle along z alone: 189.0 mm (x +0, z -189); read again face by face: points under at that move 0, at 1 mm less 0
+MOVE the row as one, toward the player along z alone: 362.0 mm (x +0, z +362); read again face by face: points under at that move 1, at 1 mm less 1
+MOVE the row as one, toward the player along z alone, on the felt: none within 400 mm
+MOVE the row as one, along x alone: none within 400 mm
+MOVE the row's step (now 74.0 mm, a card is 63.5 mm wide), read face by face at every whole mm from 0 to 200: the widest step not over the one now that clears all 45 points: 41 mm (under at 1 mm more: 2); a wider step that clears: none to 200 mm
+MOVE the left hand alone, any way: 40.6 mm (x -40, z +7); read again face by face: points under at that move 0, at 1 mm less 2
+MOVE the left hand alone, along x alone: 65.0 mm (x -65, z +0); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the left hand alone, along z alone: 189.0 mm (x +0, z +189); read again face by face: points under at that move 0, at 1 mm less 0
+MOVE the right hand alone, any way: 40.6 mm (x +40, z +7); read again face by face: points under at that move 0, at 1 mm less 2
+MOVE the right hand alone, along x alone: 65.0 mm (x +65, z +0); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the right hand alone, along z alone: 188.0 mm (x +0, z +188); read again face by face: points under at that move 0, at 1 mm less 1
+-- seed 2 --
+MOVE tick 4500: cards card.15 at (-148.0, 418.0), card.26 at (-74.0, 418.0), card.11 at (0.0, 418.0), card.45 at (74.0, 418.0), card.42 at (148.0, 418.0) mm; points under as they lie: left 7 of 45 (raster 7), right 7 of 45 (raster 7)
+MOVE the left hand's faces from above: x -332.7 to -99.2, z 268.0 to 936.2 mm
+MOVE the right hand's faces from above: x 99.1 to 332.7, z 268.1 to 936.2 mm
+MOVE the row as one, any way: 186.0 mm (x -33, z -183); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the row as one, any way, every point still on the felt (517 mm): 186.0 mm (x -33, z -183); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the row as one, toward the middle along z alone: 189.0 mm (x +0, z -189); read again face by face: points under at that move 0, at 1 mm less 0
+MOVE the row as one, toward the player along z alone: 362.0 mm (x +0, z +362); read again face by face: points under at that move 1, at 1 mm less 1
+MOVE the row as one, toward the player along z alone, on the felt: none within 400 mm
+MOVE the row as one, along x alone: none within 400 mm
+MOVE the row's step (now 74.0 mm, a card is 63.5 mm wide), read face by face at every whole mm from 0 to 200: the widest step not over the one now that clears all 45 points: 41 mm (under at 1 mm more: 2); a wider step that clears: none to 200 mm
+MOVE the left hand alone, any way: 40.6 mm (x -40, z +7); read again face by face: points under at that move 0, at 1 mm less 2
+MOVE the left hand alone, along x alone: 65.0 mm (x -65, z +0); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the left hand alone, along z alone: 189.0 mm (x +0, z +189); read again face by face: points under at that move 0, at 1 mm less 0
+MOVE the right hand alone, any way: 40.6 mm (x +40, z +7); read again face by face: points under at that move 0, at 1 mm less 2
+MOVE the right hand alone, along x alone: 65.0 mm (x +65, z +0); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the right hand alone, along z alone: 188.0 mm (x +0, z +188); read again face by face: points under at that move 0, at 1 mm less 1
+-- seed 5 --
+MOVE tick 4308: cards card.32 at (-148.0, 418.0), card.9 at (-74.0, 418.0), card.21 at (0.0, 418.0), card.48 at (74.0, 418.0), card.49 at (148.0, 418.0) mm; points under as they lie: left 7 of 45 (raster 7), right 7 of 45 (raster 7)
+MOVE the left hand's faces from above: x -332.7 to -99.2, z 268.0 to 936.2 mm
+MOVE the right hand's faces from above: x 99.1 to 332.7, z 268.1 to 936.2 mm
+MOVE the row as one, any way: 186.0 mm (x -33, z -183); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the row as one, any way, every point still on the felt (517 mm): 186.0 mm (x -33, z -183); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the row as one, toward the middle along z alone: 189.0 mm (x +0, z -189); read again face by face: points under at that move 0, at 1 mm less 0
+MOVE the row as one, toward the player along z alone: 362.0 mm (x +0, z +362); read again face by face: points under at that move 1, at 1 mm less 1
+MOVE the row as one, toward the player along z alone, on the felt: none within 400 mm
+MOVE the row as one, along x alone: none within 400 mm
+MOVE the row's step (now 74.0 mm, a card is 63.5 mm wide), read face by face at every whole mm from 0 to 200: the widest step not over the one now that clears all 45 points: 41 mm (under at 1 mm more: 2); a wider step that clears: none to 200 mm
+MOVE the left hand alone, any way: 40.6 mm (x -40, z +7); read again face by face: points under at that move 0, at 1 mm less 2
+MOVE the left hand alone, along x alone: 65.0 mm (x -65, z +0); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the left hand alone, along z alone: 189.0 mm (x +0, z +189); read again face by face: points under at that move 0, at 1 mm less 0
+MOVE the right hand alone, any way: 40.6 mm (x +40, z +7); read again face by face: points under at that move 0, at 1 mm less 2
+MOVE the right hand alone, along x alone: 65.0 mm (x +65, z +0); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the right hand alone, along z alone: 188.0 mm (x +0, z +188); read again face by face: points under at that move 0, at 1 mm less 1
+-- seed 8 --
+MOVE tick 4732: cards card.15 at (-148.0, 418.0), card.34 at (-74.0, 418.0), card.0 at (0.0, 418.0), card.17 at (74.0, 418.0), card.25 at (148.0, 418.0) mm; points under as they lie: left 7 of 45 (raster 7), right 7 of 45 (raster 7)
+MOVE the left hand's faces from above: x -332.7 to -99.2, z 268.0 to 936.2 mm
+MOVE the right hand's faces from above: x 99.1 to 332.7, z 268.1 to 936.2 mm
+MOVE the row as one, any way: 186.0 mm (x -33, z -183); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the row as one, any way, every point still on the felt (517 mm): 186.0 mm (x -33, z -183); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the row as one, toward the middle along z alone: 189.0 mm (x +0, z -189); read again face by face: points under at that move 0, at 1 mm less 0
+MOVE the row as one, toward the player along z alone: 362.0 mm (x +0, z +362); read again face by face: points under at that move 1, at 1 mm less 1
+MOVE the row as one, toward the player along z alone, on the felt: none within 400 mm
+MOVE the row as one, along x alone: none within 400 mm
+MOVE the row's step (now 74.0 mm, a card is 63.5 mm wide), read face by face at every whole mm from 0 to 200: the widest step not over the one now that clears all 45 points: 41 mm (under at 1 mm more: 2); a wider step that clears: none to 200 mm
+MOVE the left hand alone, any way: 40.6 mm (x -40, z +7); read again face by face: points under at that move 0, at 1 mm less 2
+MOVE the left hand alone, along x alone: 65.0 mm (x -65, z +0); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the left hand alone, along z alone: 189.0 mm (x +0, z +189); read again face by face: points under at that move 0, at 1 mm less 0
+MOVE the right hand alone, any way: 40.6 mm (x +40, z +7); read again face by face: points under at that move 0, at 1 mm less 2
+MOVE the right hand alone, along x alone: 65.0 mm (x +65, z +0); read again face by face: points under at that move 0, at 1 mm less 1
+MOVE the right hand alone, along z alone: 188.0 mm (x +0, z +188); read again face by face: points under at that move 0, at 1 mm less 1
