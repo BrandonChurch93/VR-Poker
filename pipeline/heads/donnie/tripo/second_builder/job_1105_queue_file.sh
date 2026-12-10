@@ -1,0 +1,3 @@
+#!/bin/bash
+# job 1105 queue file (second builder; B5926 (2)): rough alone. Job 1104 found the faces folder, the scenes folders and the world and core folders each stop the page loading when put in alone. Here they go in together: the four folders with look.json and showcase.json, then the whole of src and config. A page that does not load is said so.
+TIERS=rough TRIALS="four_folders=config/look.json,config/showcase.json,src/faces,src/scenes,src/world,src/core whole_src_config=config,src" JOBLOG=job1105 bash /home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/job_1104_page_folders_difference_in_my_page.sh
