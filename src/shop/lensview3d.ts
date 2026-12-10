@@ -8,21 +8,22 @@
 // rest by their sphere alone. Here, once, on the snap's frame, each shown shape on the lens's layers is read
 // against the lens's six planes:
 //   a plain shape   its geometry's sphere, then the eight corners of its geometry's box;
-//   a skinned shape its sphere in the pose it is drawn in (three.js's own walk of its corners; what the shape
-//                   held before is put back);
+//   a skinned shape is NOT READ and never left out (the lead's B5589 (4): the walk of its corners in the pose it is
+//                   drawn in, three.js's own, cost more on the builder's machine than the leaving out saved: the
+//                   snap's frame 11.6 ms before and 33.5 ms after, of which the reading 20.9 ms; so it is not
+//                   carried, and its sphere at rest says nothing of where it is drawn);
 //   an instanced    each drawn instance's sphere and box; outside when every one is.
 // A shape is outside only when it lies WHOLLY beyond one plane. Nothing is read by name, and nothing is left out
 // for standing behind another shape. A shape with a drawn thing or a light under it in the tree is not left out
 // (hiding it would hide them); bones and bare groups under it do not count.
-// WHAT IT COSTS: the walk of the skinned shapes' corners is made here, in the one frame of the snap. Its time is
-// kept (`ms`) for the tools to print; what a headset pays for it is UNKNOWN.
+// WHAT IT COSTS: the reading is made here, in the one frame of the snap. Its time is kept (`ms`) for the tools to
+// print; what a headset pays for it is UNKNOWN.
 import * as THREE from "three";
 
 const frustum = new THREE.Frustum();
 const screen = new THREE.Matrix4();
 const place = new THREE.Matrix4();
 const sphere = new THREE.Sphere();
-const keptSphere = new THREE.Sphere();
 const ownBox = new THREE.Box3();
 const corners = [0, 1, 2, 3, 4, 5, 6, 7].map(() => new THREE.Vector3());
 
@@ -60,19 +61,7 @@ const boxOf = (g: THREE.BufferGeometry): THREE.Box3 | null => {
 const outside = (o: THREE.Mesh): boolean => {
   const g = o.geometry;
   if (!g) return false;
-  if ((o as THREE.SkinnedMesh).isSkinnedMesh) {
-    const skinned = o as THREE.SkinnedMesh;
-    if (!skinned.skeleton) return false;
-    const was = skinned.boundingSphere;
-    if (was) keptSphere.copy(was);
-    try {
-      skinned.computeBoundingSphere();
-      return skinned.boundingSphere ? sphereOutside(skinned.boundingSphere, o.matrixWorld) : false;
-    } finally {
-      if (was) was.copy(keptSphere);
-      skinned.boundingSphere = was;
-    }
-  }
+  if ((o as THREE.SkinnedMesh).isSkinnedMesh) return false;
   if ((o as THREE.InstancedMesh).isInstancedMesh) {
     const many = o as THREE.InstancedMesh;
     // None drawn: the draw makes nothing of it, and nothing is touched.
