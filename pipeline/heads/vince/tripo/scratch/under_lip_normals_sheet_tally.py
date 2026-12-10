@@ -21,6 +21,10 @@ for rd in sorted(ans):
         make += side == 'make'; placed += side == 'placed'; level += side == 'level'; none += side == 'none'
         print('   row %2d (%s; middle %s, right %s): same %s, nearer %s -> %s' % (n, rows[n]['kind'], rows[n]['middle'], rows[n]['right'], a.get(n, {}).get('same'), v, side))
 rr = len(ans) * len(pairs); need = math.ceil(0.75 * rr)
+print('BESIDE THE RULE, NO BAR AND NO VERDICT (Report 180: the lot put the make in the middle in %d of %d pairs): each reader\'s words over the pairs' % (sum(rows[n]['middle'] == 'make' for n in pairs), len(pairs)))
+for rd in sorted(ans):
+    a = {int(k): v for k, v in ans[rd].items()}; w = [a.get(n, {}).get('nearer') for n in pairs]
+    print('   reader %s: middle %d, right %d, level %d, no side and no level %d; on the rows where the make is at the right: %s' % (rd, w.count('middle'), w.count('right'), w.count('level'), len(w) - w.count('middle') - w.count('right') - w.count('level'), ', '.join('row %d %s' % (n, a.get(n, {}).get('nearer')) for n in pairs if rows[n]['right'] == 'make')))
 print('reader-rows %d: the make\'s side %d, level %d, the placed pair\'s side %d, no side and no level %d' % (rr, make, level, placed, none))
 t2 = make + level >= need; t3 = placed < make
 print('T1 (both readers meet C1 and C2): %s' % ('MET' if t1 and len(ans) == 2 else 'NOT MET'))
