@@ -1,0 +1,1247 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lip_profile.py",
+ "head": "u1.film.glb",
+ "headSha256": "c19df4c39fde0d8407ca47014294635c13126d4afa8977dd9f21d9f4e35a1ec7",
+ "skinTriangles": 18675,
+ "mixes": {
+  "peak": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "peakLessJawOpen": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "peakLessSmile": {
+   "jawOpen": 0.6,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "peakLessLowerDown": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "peakLessUpperUp": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "peakLessSquint": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "peakLessBrows": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25
+  },
+  "jawOpen0.60Alone": {
+   "jawOpen": 0.6
+  },
+  "upperUp0.25Alone": {
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25
+  },
+  "smile1.0Alone": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0
+  },
+  "lowerDown1.0Alone": {
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0
+  }
+ },
+ "cuts": {
+  "+6": {
+   "piecesOnTheCut": 365,
+   "paintRedLessGreen": {
+    "skinOfTheChin": 70.0,
+    "largestInTheLipsZone": 103.0,
+    "lipAtOrOver": 86.5
+   },
+   "bands": {
+    "lowerLip": {
+     "pieces": 9,
+     "restLengthMm": 13.61,
+     "restYMm": [
+      -90.3,
+      -102.6
+     ],
+     "restLeansUpDegMeanByLength": 1.4,
+     "meanPaint": [
+      216,
+      116,
+      115
+     ],
+     "mixes": {
+      "peak": {
+       "lengthMm": 14.14,
+       "overRest": 1.04,
+       "yMm": [
+        -118.0,
+        -131.3
+       ],
+       "heightMm": 13.25,
+       "heightOverRest": 1.074,
+       "leansUpDegMeanByLength": 3.0
+      },
+      "peakLessJawOpen": {
+       "lengthMm": 12.47,
+       "overRest": 0.917,
+       "yMm": [
+        -95.0,
+        -106.5
+       ],
+       "heightMm": 11.47,
+       "heightOverRest": 0.93,
+       "leansUpDegMeanByLength": 3.0
+      },
+      "peakLessSmile": {
+       "lengthMm": 14.02,
+       "overRest": 1.03,
+       "yMm": [
+        -124.1,
+        -136.7
+       ],
+       "heightMm": 12.6,
+       "heightOverRest": 1.021,
+       "leansUpDegMeanByLength": 4.5
+      },
+      "peakLessLowerDown": {
+       "lengthMm": 15.45,
+       "overRest": 1.135,
+       "yMm": [
+        -107.4,
+        -122.1
+       ],
+       "heightMm": 14.74,
+       "heightOverRest": 1.195,
+       "leansUpDegMeanByLength": 0.7
+      },
+      "peakLessUpperUp": {
+       "lengthMm": 14.05,
+       "overRest": 1.033,
+       "yMm": [
+        -118.2,
+        -131.4
+       ],
+       "heightMm": 13.17,
+       "heightOverRest": 1.067,
+       "leansUpDegMeanByLength": 2.8
+      },
+      "peakLessSquint": {
+       "lengthMm": 14.3,
+       "overRest": 1.051,
+       "yMm": [
+        -117.7,
+        -131.1
+       ],
+       "heightMm": 13.37,
+       "heightOverRest": 1.084,
+       "leansUpDegMeanByLength": 3.4
+      },
+      "peakLessBrows": {
+       "lengthMm": 14.14,
+       "overRest": 1.04,
+       "yMm": [
+        -118.0,
+        -131.3
+       ],
+       "heightMm": 13.25,
+       "heightOverRest": 1.074,
+       "leansUpDegMeanByLength": 3.0
+      },
+      "jawOpen0.60Alone": {
+       "lengthMm": 15.26,
+       "overRest": 1.121,
+       "yMm": [
+        -113.3,
+        -127.4
+       ],
+       "heightMm": 14.12,
+       "heightOverRest": 1.144,
+       "leansUpDegMeanByLength": 1.9
+      },
+      "upperUp0.25Alone": {
+       "lengthMm": 13.7,
+       "overRest": 1.007,
+       "yMm": [
+        -90.1,
+        -102.5
+       ],
+       "heightMm": 12.42,
+       "heightOverRest": 1.007,
+       "leansUpDegMeanByLength": 1.6
+      },
+      "smile1.0Alone": {
+       "lengthMm": 13.81,
+       "overRest": 1.015,
+       "yMm": [
+        -84.2,
+        -97.2
+       ],
+       "heightMm": 12.99,
+       "heightOverRest": 1.053,
+       "leansUpDegMeanByLength": 1.0
+      },
+      "lowerDown1.0Alone": {
+       "lengthMm": 12.46,
+       "overRest": 0.916,
+       "yMm": [
+        -100.9,
+        -111.8
+       ],
+       "heightMm": 10.85,
+       "heightOverRest": 0.879,
+       "leansUpDegMeanByLength": 4.4
+      }
+     }
+    },
+    "upperLip": {
+     "pieces": 9,
+     "restLengthMm": 10.5,
+     "restYMm": [
+      -80.8,
+      -88.6
+     ],
+     "restLeansUpDegMeanByLength": -36.7,
+     "meanPaint": [
+      214,
+      122,
+      121
+     ],
+     "mixes": {
+      "peak": {
+       "lengthMm": 12.78,
+       "overRest": 1.217,
+       "yMm": [
+        -74.5,
+        -81.9
+       ],
+       "heightMm": 7.39,
+       "heightOverRest": 0.949,
+       "leansUpDegMeanByLength": -32.6
+      },
+      "peakLessJawOpen": {
+       "lengthMm": 12.41,
+       "overRest": 1.182,
+       "yMm": [
+        -70.9,
+        -78.4
+       ],
+       "heightMm": 7.5,
+       "heightOverRest": 0.963,
+       "leansUpDegMeanByLength": -30.4
+      },
+      "peakLessSmile": {
+       "lengthMm": 13.48,
+       "overRest": 1.284,
+       "yMm": [
+        -81.0,
+        -89.0
+       ],
+       "heightMm": 8.02,
+       "heightOverRest": 1.031,
+       "leansUpDegMeanByLength": -34.3
+      },
+      "peakLessLowerDown": {
+       "lengthMm": 10.03,
+       "overRest": 0.955,
+       "yMm": [
+        -73.7,
+        -79.7
+       ],
+       "heightMm": 5.96,
+       "heightOverRest": 0.766,
+       "leansUpDegMeanByLength": -37.3
+      },
+      "peakLessUpperUp": {
+       "lengthMm": 12.76,
+       "overRest": 1.215,
+       "yMm": [
+        -78.4,
+        -86.1
+       ],
+       "heightMm": 7.65,
+       "heightOverRest": 0.982,
+       "leansUpDegMeanByLength": -30.9
+      },
+      "peakLessSquint": {
+       "lengthMm": 12.88,
+       "overRest": 1.226,
+       "yMm": [
+        -74.9,
+        -82.4
+       ],
+       "heightMm": 7.52,
+       "heightOverRest": 0.966,
+       "leansUpDegMeanByLength": -32.5
+      },
+      "peakLessBrows": {
+       "lengthMm": 12.78,
+       "overRest": 1.217,
+       "yMm": [
+        -74.5,
+        -81.9
+       ],
+       "heightMm": 7.39,
+       "heightOverRest": 0.949,
+       "leansUpDegMeanByLength": -32.6
+      },
+      "jawOpen0.60Alone": {
+       "lengthMm": 10.4,
+       "overRest": 0.991,
+       "yMm": [
+        -84.4,
+        -91.0
+       ],
+       "heightMm": 6.57,
+       "heightOverRest": 0.844,
+       "leansUpDegMeanByLength": -43.9
+      },
+      "upperUp0.25Alone": {
+       "lengthMm": 10.46,
+       "overRest": 0.996,
+       "yMm": [
+        -76.9,
+        -84.7
+       ],
+       "heightMm": 7.79,
+       "heightOverRest": 1.0,
+       "leansUpDegMeanByLength": -36.3
+      },
+      "smile1.0Alone": {
+       "lengthMm": 9.92,
+       "overRest": 0.945,
+       "yMm": [
+        -74.4,
+        -81.7
+       ],
+       "heightMm": 7.28,
+       "heightOverRest": 0.935,
+       "leansUpDegMeanByLength": -33.1
+      },
+      "lowerDown1.0Alone": {
+       "lengthMm": 13.88,
+       "overRest": 1.322,
+       "yMm": [
+        -81.7,
+        -91.2
+       ],
+       "heightMm": 9.52,
+       "heightOverRest": 1.223,
+       "leansUpDegMeanByLength": -28.4
+      }
+     }
+    }
+   }
+  },
+  "-6": {
+   "piecesOnTheCut": 366,
+   "paintRedLessGreen": {
+    "skinOfTheChin": 70.0,
+    "largestInTheLipsZone": 103.0,
+    "lipAtOrOver": 86.5
+   },
+   "bands": {
+    "lowerLip": {
+     "pieces": 9,
+     "restLengthMm": 13.91,
+     "restYMm": [
+      -90.4,
+      -103.1
+     ],
+     "restLeansUpDegMeanByLength": -0.2,
+     "meanPaint": [
+      214,
+      116,
+      114
+     ],
+     "mixes": {
+      "peak": {
+       "lengthMm": 14.21,
+       "overRest": 1.021,
+       "yMm": [
+        -117.8,
+        -130.9
+       ],
+       "heightMm": 13.07,
+       "heightOverRest": 1.025,
+       "leansUpDegMeanByLength": -0.4
+      },
+      "peakLessJawOpen": {
+       "lengthMm": 12.4,
+       "overRest": 0.891,
+       "yMm": [
+        -95.0,
+        -106.4
+       ],
+       "heightMm": 11.45,
+       "heightOverRest": 0.898,
+       "leansUpDegMeanByLength": -0.1
+      },
+      "peakLessSmile": {
+       "lengthMm": 13.72,
+       "overRest": 0.986,
+       "yMm": [
+        -123.9,
+        -136.2
+       ],
+       "heightMm": 12.26,
+       "heightOverRest": 0.962,
+       "leansUpDegMeanByLength": 2.1
+      },
+      "peakLessLowerDown": {
+       "lengthMm": 16.03,
+       "overRest": 1.152,
+       "yMm": [
+        -107.3,
+        -122.4
+       ],
+       "heightMm": 15.14,
+       "heightOverRest": 1.187,
+       "leansUpDegMeanByLength": -2.5
+      },
+      "peakLessUpperUp": {
+       "lengthMm": 14.11,
+       "overRest": 1.014,
+       "yMm": [
+        -118.0,
+        -131.0
+       ],
+       "heightMm": 12.98,
+       "heightOverRest": 1.018,
+       "leansUpDegMeanByLength": -0.6
+      },
+      "peakLessSquint": {
+       "lengthMm": 14.37,
+       "overRest": 1.033,
+       "yMm": [
+        -117.5,
+        -130.8
+       ],
+       "heightMm": 13.21,
+       "heightOverRest": 1.036,
+       "leansUpDegMeanByLength": -0.1
+      },
+      "peakLessBrows": {
+       "lengthMm": 14.21,
+       "overRest": 1.021,
+       "yMm": [
+        -117.8,
+        -130.9
+       ],
+       "heightMm": 13.07,
+       "heightOverRest": 1.025,
+       "leansUpDegMeanByLength": -0.4
+      },
+      "jawOpen0.60Alone": {
+       "lengthMm": 15.51,
+       "overRest": 1.114,
+       "yMm": [
+        -113.2,
+        -127.6
+       ],
+       "heightMm": 14.37,
+       "heightOverRest": 1.127,
+       "leansUpDegMeanByLength": -0.8
+      },
+      "upperUp0.25Alone": {
+       "lengthMm": 14.02,
+       "overRest": 1.007,
+       "yMm": [
+        -90.2,
+        -103.1
+       ],
+       "heightMm": 12.85,
+       "heightOverRest": 1.008,
+       "leansUpDegMeanByLength": -0.1
+      },
+      "smile1.0Alone": {
+       "lengthMm": 14.37,
+       "overRest": 1.033,
+       "yMm": [
+        -84.3,
+        -97.9
+       ],
+       "heightMm": 13.56,
+       "heightOverRest": 1.064,
+       "leansUpDegMeanByLength": -2.4
+      },
+      "lowerDown1.0Alone": {
+       "lengthMm": 12.17,
+       "overRest": 0.874,
+       "yMm": [
+        -100.9,
+        -111.6
+       ],
+       "heightMm": 10.69,
+       "heightOverRest": 0.838,
+       "leansUpDegMeanByLength": 2.9
+      }
+     }
+    },
+    "upperLip": {
+     "pieces": 10,
+     "restLengthMm": 10.71,
+     "restYMm": [
+      -80.9,
+      -88.6
+     ],
+     "restLeansUpDegMeanByLength": -36.8,
+     "meanPaint": [
+      212,
+      120,
+      118
+     ],
+     "mixes": {
+      "peak": {
+       "lengthMm": 13.19,
+       "overRest": 1.232,
+       "yMm": [
+        -74.7,
+        -81.9
+       ],
+       "heightMm": 7.2,
+       "heightOverRest": 0.931,
+       "leansUpDegMeanByLength": -33.7
+      },
+      "peakLessJawOpen": {
+       "lengthMm": 13.01,
+       "overRest": 1.215,
+       "yMm": [
+        -71.1,
+        -78.6
+       ],
+       "heightMm": 7.54,
+       "heightOverRest": 0.976,
+       "leansUpDegMeanByLength": -31.9
+      },
+      "peakLessSmile": {
+       "lengthMm": 14.07,
+       "overRest": 1.314,
+       "yMm": [
+        -81.1,
+        -89.6
+       ],
+       "heightMm": 8.49,
+       "heightOverRest": 1.098,
+       "leansUpDegMeanByLength": -31.4
+      },
+      "peakLessLowerDown": {
+       "lengthMm": 10.47,
+       "overRest": 0.978,
+       "yMm": [
+        -73.7,
+        -79.6
+       ],
+       "heightMm": 5.86,
+       "heightOverRest": 0.758,
+       "leansUpDegMeanByLength": -39.1
+      },
+      "peakLessUpperUp": {
+       "lengthMm": 13.13,
+       "overRest": 1.226,
+       "yMm": [
+        -78.7,
+        -86.2
+       ],
+       "heightMm": 7.51,
+       "heightOverRest": 0.972,
+       "leansUpDegMeanByLength": -31.7
+      },
+      "peakLessSquint": {
+       "lengthMm": 13.28,
+       "overRest": 1.24,
+       "yMm": [
+        -75.0,
+        -82.4
+       ],
+       "heightMm": 7.38,
+       "heightOverRest": 0.954,
+       "leansUpDegMeanByLength": -33.6
+      },
+      "peakLessBrows": {
+       "lengthMm": 13.19,
+       "overRest": 1.232,
+       "yMm": [
+        -74.7,
+        -81.9
+       ],
+       "heightMm": 7.2,
+       "heightOverRest": 0.931,
+       "leansUpDegMeanByLength": -33.7
+      },
+      "jawOpen0.60Alone": {
+       "lengthMm": 10.84,
+       "overRest": 1.013,
+       "yMm": [
+        -84.4,
+        -90.9
+       ],
+       "heightMm": 6.5,
+       "heightOverRest": 0.841,
+       "leansUpDegMeanByLength": -44.2
+      },
+      "upperUp0.25Alone": {
+       "lengthMm": 10.67,
+       "overRest": 0.996,
+       "yMm": [
+        -76.9,
+        -84.7
+       ],
+       "heightMm": 7.83,
+       "heightOverRest": 1.013,
+       "leansUpDegMeanByLength": -35.5
+      },
+      "smile1.0Alone": {
+       "lengthMm": 10.21,
+       "overRest": 0.954,
+       "yMm": [
+        -74.4,
+        -81.6
+       ],
+       "heightMm": 7.16,
+       "heightOverRest": 0.926,
+       "leansUpDegMeanByLength": -32.8
+      },
+      "lowerDown1.0Alone": {
+       "lengthMm": 14.61,
+       "overRest": 1.365,
+       "yMm": [
+        -81.8,
+        -91.9
+       ],
+       "heightMm": 10.06,
+       "heightOverRest": 1.301,
+       "leansUpDegMeanByLength": -26.4
+      }
+     }
+    }
+   }
+  },
+  "+15": {
+   "piecesOnTheCut": 368,
+   "paintRedLessGreen": {
+    "skinOfTheChin": 70.0,
+    "largestInTheLipsZone": 103.0,
+    "lipAtOrOver": 86.5
+   },
+   "bands": {
+    "lowerLip": {
+     "pieces": 9,
+     "restLengthMm": 12.86,
+     "restYMm": [
+      -89.6,
+      -101.3
+     ],
+     "restLeansUpDegMeanByLength": 8.0,
+     "meanPaint": [
+      215,
+      116,
+      116
+     ],
+     "mixes": {
+      "peak": {
+       "lengthMm": 14.36,
+       "overRest": 1.117,
+       "yMm": [
+        -111.9,
+        -125.7
+       ],
+       "heightMm": 13.8,
+       "heightOverRest": 1.178,
+       "leansUpDegMeanByLength": -8.3
+      },
+      "peakLessJawOpen": {
+       "lengthMm": 12.62,
+       "overRest": 0.982,
+       "yMm": [
+        -90.6,
+        -102.5
+       ],
+       "heightMm": 11.92,
+       "heightOverRest": 1.018,
+       "leansUpDegMeanByLength": -6.4
+      },
+      "peakLessSmile": {
+       "lengthMm": 13.13,
+       "overRest": 1.022,
+       "yMm": [
+        -120.5,
+        -133.1
+       ],
+       "heightMm": 12.59,
+       "heightOverRest": 1.075,
+       "leansUpDegMeanByLength": 0.3
+      },
+      "peakLessLowerDown": {
+       "lengthMm": 15.44,
+       "overRest": 1.201,
+       "yMm": [
+        -102.3,
+        -117.2
+       ],
+       "heightMm": 14.85,
+       "heightOverRest": 1.268,
+       "leansUpDegMeanByLength": -3.4
+      },
+      "peakLessUpperUp": {
+       "lengthMm": 14.25,
+       "overRest": 1.108,
+       "yMm": [
+        -112.1,
+        -125.8
+       ],
+       "heightMm": 13.69,
+       "heightOverRest": 1.169,
+       "leansUpDegMeanByLength": -8.3
+      },
+      "peakLessSquint": {
+       "lengthMm": 14.43,
+       "overRest": 1.123,
+       "yMm": [
+        -111.7,
+        -125.6
+       ],
+       "heightMm": 13.87,
+       "heightOverRest": 1.184,
+       "leansUpDegMeanByLength": -8.2
+      },
+      "peakLessBrows": {
+       "lengthMm": 14.36,
+       "overRest": 1.117,
+       "yMm": [
+        -111.9,
+        -125.7
+       ],
+       "heightMm": 13.8,
+       "heightOverRest": 1.178,
+       "leansUpDegMeanByLength": -8.3
+      },
+      "jawOpen0.60Alone": {
+       "lengthMm": 14.35,
+       "overRest": 1.116,
+       "yMm": [
+        -111.0,
+        -124.5
+       ],
+       "heightMm": 13.59,
+       "heightOverRest": 1.16,
+       "leansUpDegMeanByLength": 4.6
+      },
+      "upperUp0.25Alone": {
+       "lengthMm": 12.96,
+       "overRest": 1.008,
+       "yMm": [
+        -89.4,
+        -101.2
+       ],
+       "heightMm": 11.83,
+       "heightOverRest": 1.01,
+       "leansUpDegMeanByLength": 7.9
+      },
+      "smile1.0Alone": {
+       "lengthMm": 13.76,
+       "overRest": 1.07,
+       "yMm": [
+        -81.0,
+        -94.0
+       ],
+       "heightMm": 12.93,
+       "heightOverRest": 1.104,
+       "leansUpDegMeanByLength": -0.8
+      },
+      "lowerDown1.0Alone": {
+       "lengthMm": 11.51,
+       "overRest": 0.895,
+       "yMm": [
+        -99.2,
+        -109.9
+       ],
+       "heightMm": 10.66,
+       "heightOverRest": 0.91,
+       "leansUpDegMeanByLength": 3.5
+      }
+     }
+    },
+    "upperLip": {
+     "pieces": 9,
+     "restLengthMm": 10.2,
+     "restYMm": [
+      -80.5,
+      -87.9
+     ],
+     "restLeansUpDegMeanByLength": -33.4,
+     "meanPaint": [
+      218,
+      124,
+      123
+     ],
+     "mixes": {
+      "peak": {
+       "lengthMm": 12.2,
+       "overRest": 1.196,
+       "yMm": [
+        -75.1,
+        -81.8
+       ],
+       "heightMm": 6.7,
+       "heightOverRest": 0.913,
+       "leansUpDegMeanByLength": -28.6
+      },
+      "peakLessJawOpen": {
+       "lengthMm": 12.29,
+       "overRest": 1.204,
+       "yMm": [
+        -71.0,
+        -78.3
+       ],
+       "heightMm": 7.34,
+       "heightOverRest": 1.001,
+       "leansUpDegMeanByLength": -23.4
+      },
+      "peakLessSmile": {
+       "lengthMm": 12.89,
+       "overRest": 1.263,
+       "yMm": [
+        -82.7,
+        -90.9
+       ],
+       "heightMm": 8.15,
+       "heightOverRest": 1.11,
+       "leansUpDegMeanByLength": -29.3
+      },
+      "peakLessLowerDown": {
+       "lengthMm": 9.0,
+       "overRest": 0.882,
+       "yMm": [
+        -72.8,
+        -77.3
+       ],
+       "heightMm": 4.59,
+       "heightOverRest": 0.626,
+       "leansUpDegMeanByLength": -30.5
+      },
+      "peakLessUpperUp": {
+       "lengthMm": 12.23,
+       "overRest": 1.199,
+       "yMm": [
+        -78.8,
+        -85.7
+       ],
+       "heightMm": 6.93,
+       "heightOverRest": 0.944,
+       "leansUpDegMeanByLength": -28.8
+      },
+      "peakLessSquint": {
+       "lengthMm": 12.3,
+       "overRest": 1.206,
+       "yMm": [
+        -75.6,
+        -82.4
+       ],
+       "heightMm": 6.76,
+       "heightOverRest": 0.922,
+       "leansUpDegMeanByLength": -29.6
+      },
+      "peakLessBrows": {
+       "lengthMm": 12.2,
+       "overRest": 1.196,
+       "yMm": [
+        -75.1,
+        -81.8
+       ],
+       "heightMm": 6.7,
+       "heightOverRest": 0.913,
+       "leansUpDegMeanByLength": -28.6
+      },
+      "jawOpen0.60Alone": {
+       "lengthMm": 9.94,
+       "overRest": 0.974,
+       "yMm": [
+        -84.7,
+        -90.8
+       ],
+       "heightMm": 6.13,
+       "heightOverRest": 0.835,
+       "leansUpDegMeanByLength": -41.3
+      },
+      "upperUp0.25Alone": {
+       "lengthMm": 10.06,
+       "overRest": 0.986,
+       "yMm": [
+        -76.8,
+        -84.0
+       ],
+       "heightMm": 7.21,
+       "heightOverRest": 0.983,
+       "leansUpDegMeanByLength": -32.7
+      },
+      "smile1.0Alone": {
+       "lengthMm": 9.11,
+       "overRest": 0.893,
+       "yMm": [
+        -72.9,
+        -78.9
+       ],
+       "heightMm": 5.97,
+       "heightOverRest": 0.813,
+       "leansUpDegMeanByLength": -23.9
+      },
+      "lowerDown1.0Alone": {
+       "lengthMm": 13.79,
+       "overRest": 1.351,
+       "yMm": [
+        -82.9,
+        -92.7
+       ],
+       "heightMm": 9.79,
+       "heightOverRest": 1.335,
+       "leansUpDegMeanByLength": -24.3
+      }
+     }
+    }
+   }
+  },
+  "-15": {
+   "piecesOnTheCut": 362,
+   "paintRedLessGreen": {
+    "skinOfTheChin": 68.0,
+    "largestInTheLipsZone": 103.0,
+    "lipAtOrOver": 85.5
+   },
+   "bands": {
+    "lowerLip": {
+     "pieces": 9,
+     "restLengthMm": 11.57,
+     "restYMm": [
+      -89.6,
+      -100.0
+     ],
+     "restLeansUpDegMeanByLength": 14.3,
+     "meanPaint": [
+      213,
+      113,
+      112
+     ],
+     "mixes": {
+      "peak": {
+       "lengthMm": 13.12,
+       "overRest": 1.134,
+       "yMm": [
+        -110.9,
+        -123.3
+       ],
+       "heightMm": 12.49,
+       "heightOverRest": 1.204,
+       "leansUpDegMeanByLength": -4.3
+      },
+      "peakLessJawOpen": {
+       "lengthMm": 11.59,
+       "overRest": 1.002,
+       "yMm": [
+        -89.9,
+        -100.9
+       ],
+       "heightMm": 10.97,
+       "heightOverRest": 1.057,
+       "leansUpDegMeanByLength": 1.1
+      },
+      "peakLessSmile": {
+       "lengthMm": 10.96,
+       "overRest": 0.948,
+       "yMm": [
+        -120.0,
+        -130.5
+       ],
+       "heightMm": 10.52,
+       "heightOverRest": 1.014,
+       "leansUpDegMeanByLength": 0.5
+      },
+      "peakLessLowerDown": {
+       "lengthMm": 14.71,
+       "overRest": 1.271,
+       "yMm": [
+        -101.3,
+        -115.2
+       ],
+       "heightMm": 13.91,
+       "heightOverRest": 1.341,
+       "leansUpDegMeanByLength": 3.2
+      },
+      "peakLessUpperUp": {
+       "lengthMm": 13.0,
+       "overRest": 1.123,
+       "yMm": [
+        -111.1,
+        -123.5
+       ],
+       "heightMm": 12.36,
+       "heightOverRest": 1.191,
+       "leansUpDegMeanByLength": -4.4
+      },
+      "peakLessSquint": {
+       "lengthMm": 13.19,
+       "overRest": 1.14,
+       "yMm": [
+        -110.7,
+        -123.2
+       ],
+       "heightMm": 12.57,
+       "heightOverRest": 1.211,
+       "leansUpDegMeanByLength": -4.2
+      },
+      "peakLessBrows": {
+       "lengthMm": 13.12,
+       "overRest": 1.134,
+       "yMm": [
+        -110.9,
+        -123.3
+       ],
+       "heightMm": 12.49,
+       "heightOverRest": 1.204,
+       "leansUpDegMeanByLength": -4.3
+      },
+      "jawOpen0.60Alone": {
+       "lengthMm": 12.66,
+       "overRest": 1.095,
+       "yMm": [
+        -110.5,
+        -122.4
+       ],
+       "heightMm": 11.89,
+       "heightOverRest": 1.146,
+       "leansUpDegMeanByLength": 8.0
+      },
+      "upperUp0.25Alone": {
+       "lengthMm": 11.69,
+       "overRest": 1.011,
+       "yMm": [
+        -89.3,
+        -99.8
+       ],
+       "heightMm": 10.5,
+       "heightOverRest": 1.012,
+       "leansUpDegMeanByLength": 14.2
+      },
+      "smile1.0Alone": {
+       "lengthMm": 13.33,
+       "overRest": 1.152,
+       "yMm": [
+        -80.4,
+        -92.8
+       ],
+       "heightMm": 12.34,
+       "heightOverRest": 1.19,
+       "leansUpDegMeanByLength": 8.2
+      },
+      "lowerDown1.0Alone": {
+       "lengthMm": 9.58,
+       "overRest": 0.828,
+       "yMm": [
+        -99.1,
+        -108.1
+       ],
+       "heightMm": 8.95,
+       "heightOverRest": 0.863,
+       "leansUpDegMeanByLength": 6.9
+      }
+     }
+    },
+    "upperLip": {
+     "pieces": 9,
+     "restLengthMm": 10.29,
+     "restYMm": [
+      -80.6,
+      -88.2
+     ],
+     "restLeansUpDegMeanByLength": -38.7,
+     "meanPaint": [
+      214,
+      122,
+      121
+     ],
+     "mixes": {
+      "peak": {
+       "lengthMm": 14.52,
+       "overRest": 1.412,
+       "yMm": [
+        -73.0,
+        -81.8
+       ],
+       "heightMm": 8.85,
+       "heightOverRest": 1.173,
+       "leansUpDegMeanByLength": -34.7
+      },
+      "peakLessJawOpen": {
+       "lengthMm": 15.15,
+       "overRest": 1.473,
+       "yMm": [
+        -68.7,
+        -78.6
+       ],
+       "heightMm": 9.85,
+       "heightOverRest": 1.307,
+       "leansUpDegMeanByLength": -26.5
+      },
+      "peakLessSmile": {
+       "lengthMm": 13.97,
+       "overRest": 1.358,
+       "yMm": [
+        -81.5,
+        -90.6
+       ],
+       "heightMm": 9.06,
+       "heightOverRest": 1.202,
+       "leansUpDegMeanByLength": -33.2
+      },
+      "peakLessLowerDown": {
+       "lengthMm": 10.19,
+       "overRest": 0.991,
+       "yMm": [
+        -71.9,
+        -77.9
+       ],
+       "heightMm": 5.98,
+       "heightOverRest": 0.793,
+       "leansUpDegMeanByLength": -27.6
+      },
+      "peakLessUpperUp": {
+       "lengthMm": 14.17,
+       "overRest": 1.378,
+       "yMm": [
+        -76.8,
+        -86.1
+       ],
+       "heightMm": 9.31,
+       "heightOverRest": 1.234,
+       "leansUpDegMeanByLength": -27.9
+      },
+      "peakLessSquint": {
+       "lengthMm": 14.56,
+       "overRest": 1.416,
+       "yMm": [
+        -73.6,
+        -82.6
+       ],
+       "heightMm": 9.0,
+       "heightOverRest": 1.193,
+       "leansUpDegMeanByLength": -33.3
+      },
+      "peakLessBrows": {
+       "lengthMm": 14.52,
+       "overRest": 1.412,
+       "yMm": [
+        -73.0,
+        -81.8
+       ],
+       "heightMm": 8.85,
+       "heightOverRest": 1.173,
+       "leansUpDegMeanByLength": -34.7
+      },
+      "jawOpen0.60Alone": {
+       "lengthMm": 9.47,
+       "overRest": 0.921,
+       "yMm": [
+        -84.9,
+        -91.1
+       ],
+       "heightMm": 6.25,
+       "heightOverRest": 0.829,
+       "leansUpDegMeanByLength": -44.9
+      },
+      "upperUp0.25Alone": {
+       "lengthMm": 10.71,
+       "overRest": 1.042,
+       "yMm": [
+        -76.8,
+        -84.4
+       ],
+       "heightMm": 7.55,
+       "heightOverRest": 1.001,
+       "leansUpDegMeanByLength": -39.5
+      },
+      "smile1.0Alone": {
+       "lengthMm": 10.47,
+       "overRest": 1.018,
+       "yMm": [
+        -72.1,
+        -79.3
+       ],
+       "heightMm": 7.2,
+       "heightOverRest": 0.954,
+       "leansUpDegMeanByLength": -25.9
+      },
+      "lowerDown1.0Alone": {
+       "lengthMm": 14.44,
+       "overRest": 1.404,
+       "yMm": [
+        -81.7,
+        -92.2
+       ],
+       "heightMm": 10.53,
+       "heightOverRest": 1.396,
+       "leansUpDegMeanByLength": -28.8
+      }
+     }
+    }
+   }
+  }
+ }
+}

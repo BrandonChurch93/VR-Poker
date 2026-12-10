@@ -1,0 +1,93 @@
+{
+ "says": "lip_profile.py run by hand on the scratch trial u1 (film) with the mixes file beside; B5557 (3), row 1, bar U1; the head file is on scratch and is named to the lead alone",
+ "checkout": {
+  "commit": "622791dd122a067106f031d54099b939f794d6b5",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "command": "python3 -B lip_profile.py --head /dev/shm/t/u1.film.glb --json donnie-head.film.json --x 6,-6,15,-15 --mixes second_builder/row_upper_lip_height_mixes_the_peak_less_one_shape.json --report second_builder/trial_u1_upper_lip_height_the_peak_less_one_shape_film.json",
+ "head": {
+  "file": "/dev/shm/t/u1.film.glb",
+  "sha256": "c19df4c39fde0d8407ca47014294635c13126d4afa8977dd9f21d9f4e35a1ec7"
+ },
+ "mixes": {
+  "sha256": "5317fb9b733bf388214a468f65c574132edf0cd2085919a987704749464a2e37"
+ },
+ "report": {
+  "file": "second_builder/trial_u1_upper_lip_height_the_peak_less_one_shape_film.json",
+  "sha256": "9d0533e71d2748b4ca06cf40f696d73d776cc0f1257e71c9e8afb64557ec216d"
+ },
+ "upperLipHeightOverRestByMixAndCut": {
+  "peak": {
+   "+6": 0.949,
+   "-6": 0.931,
+   "+15": 0.913,
+   "-15": 1.173
+  },
+  "peakLessJawOpen": {
+   "+6": 0.963,
+   "-6": 0.976,
+   "+15": 1.001,
+   "-15": 1.307
+  },
+  "peakLessSmile": {
+   "+6": 1.031,
+   "-6": 1.098,
+   "+15": 1.11,
+   "-15": 1.202
+  },
+  "peakLessLowerDown": {
+   "+6": 0.766,
+   "-6": 0.758,
+   "+15": 0.626,
+   "-15": 0.793
+  },
+  "peakLessUpperUp": {
+   "+6": 0.982,
+   "-6": 0.972,
+   "+15": 0.944,
+   "-15": 1.234
+  },
+  "peakLessSquint": {
+   "+6": 0.966,
+   "-6": 0.954,
+   "+15": 0.922,
+   "-15": 1.193
+  },
+  "peakLessBrows": {
+   "+6": 0.949,
+   "-6": 0.931,
+   "+15": 0.913,
+   "-15": 1.173
+  },
+  "jawOpen0.60Alone": {
+   "+6": 0.844,
+   "-6": 0.841,
+   "+15": 0.835,
+   "-15": 0.829
+  },
+  "upperUp0.25Alone": {
+   "+6": 1.0,
+   "-6": 1.013,
+   "+15": 0.983,
+   "-15": 1.001
+  },
+  "smile1.0Alone": {
+   "+6": 0.935,
+   "-6": 0.926,
+   "+15": 0.813,
+   "-15": 0.954
+  },
+  "lowerDown1.0Alone": {
+   "+6": 1.223,
+   "-6": 1.301,
+   "+15": 1.335,
+   "-15": 1.396
+  }
+ },
+ "lowerLipHeightOverRestAtThePeakByCut": {
+  "+6": 1.074,
+  "-6": 1.025,
+  "+15": 1.178,
+  "-15": 1.204
+ }
+}
