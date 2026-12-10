@@ -1,0 +1,27 @@
+cause12c.py: the mend of (C); the widest speech, close; the base tree's stills; no fit, no draw, no bar
+the film's patch: 164 px at x 737..752, y 429..452
+film, the patch's triangles one by one (triangle; its cells in the patch; facing the eye; its three rows):
+   42617: 37.8 px in area; facing 0.62; rows [24209, 24210, 24258]
+   42618: 89.9 px in area; facing 0.40; rows [24209, 24258, 24257]
+   42620: 31.2 px in area; facing 0.41; rows [24210, 24259, 24258]
+   42715: 1.5 px in area; facing 0.05; rows [24258, 24259, 24307]
+   43001: 3.3 px in area; facing 0.94; rows [24401, 24402, 24449]
+   43048: 0.3 px in area; facing 0.94; rows [24448, 24401, 24449]
+film, the patch's rows one by one (row; at rest mm; stored colour):
+   24209: [42.9, -104.9, 20.5] [38, 13, 12]
+   24210: [42.5, -103.9, 21.6] [38, 13, 12]
+   24257: [63.4, -110.8, 6.4] [38, 19, 17]
+   24258: [63.1, -98.4, 6.4] [38, 15, 13]
+   24259: [62.0, -91.8, 6.4] [38, 15, 13]
+   24307: [62.9, -91.4, -17.5] [38, 10, 9]
+   24401: [39.5, -110.8, -44.3] [24, 6, 5]
+   24402: [39.2, -106.2, -44.2] [20, 5, 4]
+   24448: [39.2, -116.3, -44.2] [31, 8, 7]
+   24449: [-1.0, -114.5, -34.8] [29, 7, 6]
+film, the surround's all-lining px 1691: triangles 7 (6 of them also under the patch); their rows' stored colour middle [38, 10, 9]; all lining triangles in the file 554
+-- rough, the same px: by the lay: skin behind the lips 15.9 px, lining 148.1 px; luminance middle 25.3 against the surround's all-lining px 26.5 (1719 px); mean colour [71, 18, 12] against [71, 15, 9]
+   the lining's triangles under it 2; facing the eye 0.95 (0.95..0.95), the surround's 0.95; all lining triangles in the file 116; rows one by one:
+   6193: [39.5, -110.8, -42.1] [24, 6, 5]
+   6194: [35.8, -97.0, -40.7] [18, 4, 4]
+   6206: [35.8, -127.2, -40.7] [42, 10, 9]
+   6207: [-1.0, -114.5, -34.8] [29, 7, 6]
