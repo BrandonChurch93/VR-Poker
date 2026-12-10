@@ -1,0 +1,28 @@
+THE TICK A MAN'S FAN TURNS, EACH MAN, SEEDS 2, 3, 5 AND 8 (the lead's B5722 (3)): a read, no build
+table_builder_twenty, Dec 10, 2026, 1:32 AM MT. MEASURED on agent/blender-table-trial-fanfirst-line cfd0688d (my line with the fan's mend),
+night.first, rough, the list read, the three men built, every tick drawn, by a reading copy of
+tests/table.fansteps.test.ts (tools/fanfirst.mkprobe2.py). Seeds 3 and 8 were stepped to tick 100,000 with the
+night not over; seed 2 ended at 71,632 and seed 5 at 97,740. Headset: UNKNOWN.
+"The tick his fan turns" is read from the world: the last tick a card of his has no way on it before a tick
+it has one. Not shown by files: that this is the tick Vince's and Donnie's played share turns.
+
+ZZTURN seed 2 Sal: card-ticks on the tick his fan turns 483, over 60 mm 0, the largest step 14.2 mm at tick 42152 card.43 fan doing "deal the draw" since 0; the next tick's step 48.2 mm; the largest step on the tick after 55.7 mm at tick 26361 card.17
+ZZTURN seed 2 Vince: card-ticks on the tick his fan turns 141, over 60 mm 0, the largest step 9.8 mm at tick 8188 card.17 fan doing "show his cards" since 0; the next tick's step 40.6 mm; the largest step on the tick after 41.4 mm at tick 43370 card.14
+ZZTURN seed 2 Donnie: card-ticks on the tick his fan turns 196, over 60 mm 0, the largest step 0.3 mm at tick 18716 card.0 fan doing "ask for cards" since 0; the next tick's step 49.0 mm; the largest step on the tick after 49.2 mm at tick 14727 card.38
+MEASURED rough, seed 2, the list read , 71632 ticks, 624805 steps of the men's cards in fan and row, 9959 of them drawn on a way: over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 55.7 mm at tick 26361, card.17, Sal doing "idle";
+
+ZZTURN seed 3 Sal: card-ticks on the tick his fan turns 743, over 60 mm 0, the largest step 28.4 mm at tick 43804 card.38 fan doing "deal the draw" since 0; the next tick's step 45.2 mm; the largest step on the tick after 56.2 mm at tick 89889 card.12
+ZZTURN seed 3 Vince: card-ticks on the tick his fan turns 241, over 60 mm 0, the largest step 9.6 mm at tick 74264 card.24 fan doing "show his cards" since 0; the next tick's step 40.7 mm; the largest step on the tick after 41.4 mm at tick 85861 card.7
+ZZTURN seed 3 Donnie: card-ticks on the tick his fan turns 273, over 60 mm 0, the largest step 0.5 mm at tick 43480 card.44 fan doing "ask for cards" since 0; the next tick's step 46.4 mm; the largest step on the tick after 49.2 mm at tick 42589 card.39
+
+ZZTURN seed 5 Sal: card-ticks on the tick his fan turns 734, over 60 mm 0, the largest step 23.0 mm at tick 13824 card.31 fan doing "sip" since 0; the next tick's step 52.0 mm; the largest step on the tick after 56.5 mm at tick 84065 card.4
+ZZTURN seed 5 Vince: card-ticks on the tick his fan turns 227, over 60 mm 0, the largest step 9.6 mm at tick 26068 card.30 fan doing "show his cards" since 0; the next tick's step 40.4 mm; the largest step on the tick after 41.2 mm at tick 67069 card.34
+ZZTURN seed 5 Donnie: card-ticks on the tick his fan turns 300, over 60 mm 0, the largest step 0.5 mm at tick 91564 card.15 fan doing "show his cards" since 0; the next tick's step 49.1 mm; the largest step on the tick after 49.2 mm at tick 61994 card.23
+MEASURED rough, seed 5, the list read , 97740 ticks, 975207 steps of the men's cards in fan and row, 15224 of them drawn on a way: over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 56.6 mm at tick 84073, card.4, Sal doing "idle";
+
+ZZTURN seed 8 Sal: card-ticks on the tick his fan turns 711, over 60 mm 0, the largest step 30.8 mm at tick 61044 card.6 fan doing "sip" since 0; the next tick's step 52.7 mm; the largest step on the tick after 55.3 mm at tick 23171 card.33
+ZZTURN seed 8 Vince: card-ticks on the tick his fan turns 218, over 60 mm 0, the largest step 9.7 mm at tick 44928 card.42 fan doing "show his cards" since 0; the next tick's step 40.7 mm; the largest step on the tick after 41.4 mm at tick 71618 card.28
+ZZTURN seed 8 Donnie: card-ticks on the tick his fan turns 271, over 60 mm 0, the largest step 0.5 mm at tick 55840 card.45 fan doing "show his cards" since 0; the next tick's step 43.9 mm; the largest step on the tick after 53.5 mm at tick 71478 card.35
+
+fansteps' own count over every tick of the night is printed for seeds 2 and 5 only: the copy stops at its
+own check that the night was played to its end on seeds 3 and 8, before that line.
