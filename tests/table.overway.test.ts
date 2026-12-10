@@ -9,7 +9,10 @@
 //       reader has them; no step over 60 mm;
 //   (c) a bottle (280 mm high) under the first tick of the way: going over it would be a step over 60 mm, so
 //       it is not gone over, alone or with the roll, and the roll still is;
-//   (d) a thing that does not stand (the caller says so) is not gone over.
+//   (d) a thing that does not stand (the caller says so) is not gone over;
+//   (e) a pile of twenty stacks, one on another (120 mm high), under the first tick of the way (the lead's
+//       B5824 (2)): going over it would be a step over 60 mm, so the pile is left out whole: the card is not
+//       drawn over its lower stacks and inside its upper ones.
 import { describe, expect, it } from "vitest";
 import type { Thing } from "../src/core/world";
 import { STEPS } from "../src/scenes/table/handsteps";
@@ -95,6 +98,26 @@ describe("the height of a card over what stands under its way (B5764 (2), the fo
     const both = heights([bottle, roll]);
     const rollOnly = heights([roll]);
     for (let k = 0; k <= TICKS; k++) expect(both[k], `tick ${k}, the bottle and the roll`).toBe(rollOnly[k]);
+    expect(largestStep(both)).toBeLessThanOrEqual(STEPS.stepMostM);
+  });
+
+  it("(e) a pile under the first tick of the way is left out whole, never its upper things alone", () => {
+    const high = kindOf("stack").size[1];
+    const pile = Array.from({ length: 20 }, (_, i) => {
+      const t = thing(`stack.a.${i}`, "stack", 0.002 * (i % 3), -0.45 + 0.002 * (i % 2));
+      t.p = [t.p[0], t.p[1] + i * high, t.p[2]];
+      return t;
+    });
+    expect(over(pile[0]!)[0], "the pile is under the way's first tick").toBe(1);
+    expect(TABLE_Y + 20 * high, "the pile's top is over the card's height there").toBeGreaterThan(at(1).p[1] + 0.04);
+    const alone = heights(pile);
+    const inPile = alone.map((y, k) => (over(pile[0]!).includes(k) && y - card[1] / 2 < TABLE_Y + 20 * high && y > at(k).p[1] ? k : -1)).filter((k) => k >= 0);
+    console.log(`MEASURED (e): a pile of 20 stacks, top ${((TABLE_Y + 20 * high) * 1000).toFixed(1)} mm; the card's height on ticks 1 to 4: ${[1, 2, 3, 4].map((k) => (alone[k]! * 1000).toFixed(2)).join(" ")} mm, the reader's ${[1, 2, 3, 4].map((k) => (at(k).p[1] * 1000).toFixed(2)).join(" ")} mm; ticks on which the card is lifted and still under the pile's top: ${inPile.length}`);
+    for (let k = 0; k <= TICKS; k++) expect(alone[k], `tick ${k}, the pile alone`).toBe(at(k).p[1]);
+    const roll = thing("roll.a", "roll", 0, 0.38);
+    const both = heights([...pile, roll]);
+    const rollOnly = heights([roll]);
+    for (let k = 0; k <= TICKS; k++) expect(both[k], `tick ${k}, the pile and the roll`).toBe(rollOnly[k]);
     expect(largestStep(both)).toBeLessThanOrEqual(STEPS.stepMostM);
   });
 
