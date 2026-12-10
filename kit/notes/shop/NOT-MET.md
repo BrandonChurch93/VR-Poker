@@ -517,3 +517,12 @@ Rulings since the last block, by their numbers: B5561 (7:16 PM), B5565 (7:22 PM)
   as merge 19c93e12 of the men's a093d006, code commit ab14c7dc (B5178: no revert without the lead's word).
 - L2 with the hands' second hold (scratch zz.handshold2.scratch.test.ts on 03a3a855): 0 of 3,645 places inside a
   finger on show and at the press; nearest the middle finger, 38.4 mm outside. On a tree with the hands' solve: UNKNOWN.
+
+CORRECTION (10:06 PM MT, clock read): the heading "ADDED 9:57 PM MT" above carries a time that was not read; the
+clock read 9:55:59 PM before it was written and 9:56:42 PM after.
+
+- THE SPREAD, MEASURED by the scratch read spread.mjs on the unpushed merge 194942c1 (see LENS-SPREAD-WORDS.md,
+  MEASURED AFTER): with the world and the lamp's map of the snap's tick kept, 0 px of 262,144 differ from the
+  one-frame draw on the test's night (7 frames) and the held night (4 frames), every frame within budgets.rough;
+  with later maps 27,266 px and 9,792 px; with the lamp's chain pulled on tick 603, 4,216 px by 1 or 2 levels.
+  A read, not a build: the snap's frame stays NOT MET.

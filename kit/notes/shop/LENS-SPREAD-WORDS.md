@@ -132,7 +132,7 @@ that is 10 ticks of 240.
    the headset's frames do not fall on the same ticks from night to night; with the map of a later tick the same
    snap would give different px by the frame rate, and P11 (a fresh page, the same px) could not be asked of it.
    With the map kept the picture does not depend on how many frames the spread took.
-   WHAT I DO NOT KNOW: whether 0 px is reached at all. Parts drawn in another order than one draw's may differ
+   WHAT I DID NOT KNOW WHEN THIS WAS WRITTEN (read since: see MEASURED AFTER at the foot): whether 0 px is reached at all. Parts drawn in another order than one draw's may differ
    where two shapes lie at the same depth (the felt, the line, the tape, the cards and the ranking card are
    drawn flat on the table's top), and in whatever of UNKNOWN 1 and 2 of (a) is not kept. No number is forecast
    (B5294). If you rule that the maps may be of later ticks, I propose no number tonight: it is UNKNOWN until read.
@@ -161,3 +161,43 @@ does that today is UNKNOWN, not read.
 
 No ms. No headset count: in the headset one frame is two eyes, and what the renderer counts for it is UNKNOWN from
 this machine. No look: no picture was made for this file.
+
+## MEASURED AFTER (10:05 PM MT, Dec 9, 2026, clock read): the scratch read of bar 3
+
+`node kit/notes/shop/scratch/held/spread.mjs rough` (run as /tmp/fg/lv/spread.mjs on the unpushed scratch merge
+194942c1; no src line; about 35 s a night). It draws the lens in parts from the page, a part a frame, each part
+filled by that frame's own room under budgets.rough, and lays the whole target against the one-frame draw of the
+snap's tick. It draws every shape the lens's draw would hold with nothing left out (42 or 43 shapes, 117,102 or
+117,332 triangles), so it is the worst case and takes more frames than the tables of (b).
+
+| Night | Frames | Largest frame | A: world kept, map of T kept | B: world kept, later maps | D: nothing kept | Cut alone, all on the snap's frame |
+| --- | --- | --- | --- | --- | --- | --- |
+| the test's night, snap on 600 | 7 (ticks 602 to 614) | 96 draws, 199,998 triangles | 0 px | 27,266 px (25,033 over 16 levels apart; the most 120) | 31,458 px | 0 px |
+| the held night, snap on 622, the right hand holds the camera | 4 (ticks 624 to 630) | 97 draws, 200,000 triangles | 0 px | 9,792 px (5,075 over 16; the most 54) | 34,852 px | 0 px |
+| the test's night with the lamp's chain pulled on tick 603 | 7 (ticks 602 to 614) | 96 draws, 199,998 triangles | 4,216 px, none over 4 levels apart, the most 2 | 31,486 px | 104,102 px | 0 px |
+
+All px counts are of 262,144. Prints: spread.194942c1.test.txt, spread.194942c1.held.txt, spread.194942c1.lampout.txt.
+
+What the three rows say:
+- With the world and the lamp's map of tick T kept, the picture is today's picture, 0 px, on the two nights we
+  hold. So 0 px is reached, and the proposal of bar 3 stands on a measure and not on a forecast.
+- With the maps of later ticks it is not: one whole draw of the kept world a single frame later with that frame's
+  map already differs by 7,613 px (test's night) and 5,096 px (held night).
+- The third row is UNKNOWN 2 of (a) seen: when the lamp's chain is pulled while the parts are being drawn, the
+  tool's kept set is not enough. 4,216 px differ by 1 or 2 levels. STATED cause, not measured: the room's shapes
+  are given the lamp's level as a number of their own shader (src/scenes/room/shapes.ts), and the tool does not
+  keep such numbers. For 0 px in that case those numbers must be kept too, and their files are not the shop's.
+
+What the tool keeps (MEASURED by its print): 446 things' places (bones among them), 9 skinned shapes' bind places,
+6 shapes' weights, 27 instanced shapes with every number an instance holds, 10 lights' levels and colours, 1 shadow
+map with its place, the background. It keeps more instanced shapes than are shown (27 against 17).
+
+Two things the build would have to do that the tool had to do, STATED:
+- three.js clears the target at every draw when the room's background is a colour, even when told not to clear.
+  The later parts are drawn with the background taken off and put back.
+- three.js works the places out anew from the tree at every draw; that is switched off for the lens's part.
+
+Not read by the tool: bar 5 (the eye's picture untouched in the frames that hold a part); any ms; the film tier;
+the packing with the outside shapes left out. The tool's eye count on the test's night is 87 draws and 179,482
+triangles a frame where the page file reads 88 and 179,484 on the snap's frame; the cause of that 1 draw and 2
+triangles is not read, and with them the frame at 199,998 would stand at 200,000.

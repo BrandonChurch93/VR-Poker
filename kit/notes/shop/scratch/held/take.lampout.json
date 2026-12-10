@@ -1,0 +1,1 @@
+{"T":600,"ticks":800,"thing":"nothing; the lamp's chain is pulled on tick 603","rows":[{"tick":30,"presses":["shop.buy:camera"]},{"tick":600,"presses":["shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"]},{"tick":603,"presses":["lamp.chain"]}]}

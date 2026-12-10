@@ -1,0 +1,15 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+MEASURED [rough, 33.8 s] night.later seed 1987, the held night (/dev/shm/gp/held/rows.heldsnap.json; the right hand holds bought.1), the snap on tick 622; budgets 100 draws and 200000 triangles; notes: none
+MEASURED [rough] the one-frame draw: 45 draws and 117332 triangles, 81 shapes shown; drawn again 0 px of 262144 differ; shapes that draw: 43, by sum 45 draws and 117332 triangles; see-through 6; solid with no depth written, no depth test or an offset 0 (none)
+MEASURED [rough] kept on the snap's frame: 444 things' places, 9 skinned shapes, 6 shapes with weights, 27 instanced shapes, 10 lights, 1 shadow maps
+MEASURED [rough] C, every part on the snap's frame: 4 parts (7 shapes 7 draws 32271; 7 shapes 7 draws 32234; 11 shapes 11 draws 32276; 18 shapes 20 draws 20551); 0 px of 262144 differ from the one-frame draw, the most a channel is apart 0
+FRAME [rough] tick 624: the eye 77 draws and 167724 triangles; the part 7 shapes, 7 draws and 32271 triangles; together 84 and 199995; left after 36 | head 11840, head 11709, donnie_body 6964, tablerail 1536, tableside-table 192, left_watch_dial 18, every print 12
+FRAME [rough] tick 626: the eye 77 draws and 167724 triangles; the part 7 shapes, 7 draws and 32234 triangles; together 84 and 199958; left after 29 | left_hand 10120, right_hand 9644, room.walls 6714, vince_body 4956, every keys 668, every die 120, shop.slot.paper 12
+FRAME [rough] tick 628: the eye 77 draws and 167724 triangles; the part 11 shapes, 11 draws and 32276 triangles; together 88 and 200000; left after 18 | room.beads.strands 6250, room.crates 4368, room.kegs 3864, vince_jacket 3508, every stack 3360, every peanut_bowl 2688, sal_body 2646, room.floor 2570, every cap 2520, ui.words.rough.lit 418, every matchbook 84
+FRAME [rough] tick 630: the eye 77 draws and 167724 triangles; the part 18 shapes, 20 draws and 20551 triangles; together 97 and 188275; left after 0 | tabletable 2440, every card 2288, donnie_sleeves 1444, sal_jacket 1415, tablefelt 1216, every roll 1120, every cigar_cutter 996, tablechairs 624, every cigar_box 552, every lighter 396, every bottle_opener 292, teeth_lower 230, every glass 3168*, every whiskey_bottle 1536*, every liquid 1800*, world.smoke.sheets 640*, world.smoke.threads 384*, ui.words.rough.unlit 10*
+MEASURED [rough] whole after 4 frames (ticks 624 to 630); the largest frame 97 draws and 200000 triangles
+MEASURED [rough] px of 262144 that differ from the one-frame draw of the snap's tick: A (kept world, kept maps) 0 px (over 4 levels apart 0, over 16 0, over 64 0; the most 0); B (kept world, later maps) 9792 px (over 4 levels apart 8770, over 16 5075, over 64 0; the most 54); D (nothing kept) 34852 px (over 4 levels apart 9262, over 16 5344, over 64 139; the most 254)
+MEASURED [rough] E, ONE whole draw of the kept world on the frame after the snap's (tick 626): with that frame's map 5096 px (over 4 levels apart 4652, over 16 598, over 64 0; the most 52); with the kept map 0 px (over 4 levels apart 0, over 16 0, over 64 0; the most 0)
+DONE
