@@ -19,8 +19,8 @@ BARS_t.md's, written before the fit; (c1) was added after the fit and before any
 
 The forecast against the read: sum 2 said 1.6596 (base) and 1.6455 (light's); the read is 1.6355 and 1.6306. The forecast was wrong by 0.024 and 0.015.
 Why, MEASURED: (1) the film tongue's colours are stored in 8 bits on 122 rows, green 1 to 43 of 255; x 0.96 moved 61 rows by one or two steps of 255
-(43 to 41 or 42, 35 to 34, 34 to 33, 32 to 31, 26 to 25, 21 to 20, 19 to 18, 16 to 15, 1 to 0 on 5 rows; a row's ratio 0.953 to 0.977 on the rows
-over 13, middle 0.952 over all 61) and left 61 rows (green 1 to 20) as they were; (2) on the still the tongue's mean lit green fell 98.86 to 97.52
+(43 to 41 or 42, 35 to 34, 34 to 33, 32 to 31, 26 to 25, 21 to 20, 19 to 18, 16 to 15, 1 to 0 on 5 rows; a row's ratio 0.9375 to 0.977 on the
+56 rows of green 16 and more, 0 on the 5 rows that went 1 to 0; middle 0.952 over all 61; carry97.out's last line holds every value) and left 61 rows (green 1 to 20) as they were; (2) on the still the tongue's mean lit green fell 98.86 to 97.52
 (x 0.9865) on the base tree and 99.77 to 98.27 (x 0.9850) on the light's: about a third of what sum 2 laid; (3) as the sums forecast for a small
 change, px under R over G 1.55 joined line 1 (2,857 under 1.55 before, 1,568 after, on the base tree) and held the middle down: on the base tree
 the row reads LOWER than before (1.6364 to 1.6355). The whole part's middle of R over G rose 1.5798 to 1.6154 (base) and 1.5982 to 1.6228 (light's).
