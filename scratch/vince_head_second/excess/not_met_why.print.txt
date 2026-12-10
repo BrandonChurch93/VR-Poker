@@ -1,0 +1,14 @@
+not_met_why.print.txt -- the print of not_met_why.py (scratch 0d4cd7f2, pushed before its run; 30 s, exit 0; ended 10:30:58 AM MT). A reading: no make, no draw, no bar moved.
+== film | still /tmp/vh/lower4/drawB/vince_film_seat_rest.png | the line's row y 366
+   R1 share over x 637..647 | LIT 0.583 (line 43.0, beside 111.7) MET | UNLIT on the same px 0.287 (line 105.6, beside 146.1) NOT MET | word: -
+      by column x 637..647: LIT share 0.58 0.68 0.60 0.45 0.45 0.47 0.45 0.47 0.68 0.77 0.64 | UNLIT share 0.27 0.38 0.42 0.31 0.02 0.05 0.04 0.03 0.29 0.46 0.34
+      cells on the line's px by kind {'behind': 571, 'skin': 133} | on the px beside {'skin': 1174, 'behind': 234}
+   R2 on the row | LIT greatest less middle 56 at x 642 NOT MET (row 43 33 41 58 83 99 84 76 36 25 40) | UNLIT 8 at x 637 MET (row 107 90 85 101 91 103 100 105 106 79 97) | word: light
+      cells on the row's 11 px by kind {'behind': 655, 'skin': 49} | on the lit brightest px (x 642) {'behind': 42, 'skin': 22}
+== rough | still /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png | the line's row y 365
+   R1 share over x 637..647 | LIT 0.484 (line 61.0, beside 115.6) NOT MET | UNLIT on the same px 0.085 (line 132.2, beside 144.6) NOT MET | word: UNKNOWN between paint and cover (not light)
+      by column x 637..647: LIT share 0.47 0.49 0.43 0.42 0.42 0.55 0.58 0.55 0.51 0.48 0.48 | UNLIT share -0.01 0.14 0.09 0.09 0.00 0.08 0.09 0.07 0.06 0.14 0.20
+      cells on the line's px by kind {'behind': 656, 'skin': 48} | on the px beside {'skin': 1112, 'behind': 296}
+   R2 on the row | LIT greatest less middle 13 at x 641 MET (row 60 64 69 73 76 62 55 61 62 63 65) | UNLIT 3 at x 640 MET (row 141 140 141 141 140 132 133 136 137 138 138) | word: -
+      cells on the row's 11 px by kind {'behind': 612, 'skin': 92} | on the lit brightest px (x 641) {'behind': 64}
+--- beside it, by grep in the clone at 85a2bb58 (10:31:12 AM): tests/faces.head.vince.test.ts, 1,774 lines: lines naming world/lights, a lamp, the preset, openPage or chromium: 0; lines naming a texture or a png: 5 (which rows, not read).
