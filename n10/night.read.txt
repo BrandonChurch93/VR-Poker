@@ -1,0 +1,71 @@
+N10 OF THE FOLD'S THIRD TRIAL ON THE FOLDS OF THE WHOLE NIGHTS (B5729 (3), reading only). MEASURED Dec 10, 1:24-1:44 AM MT.
+Probe zz_n10n.test.ts (beside this file as .txt; own cap 900 s; no row of the game). night.first, rough, autoplay, capture.
+Pass 1 'played': drawn on every tick. Pass 2 'skipped': new scene, new night, stepped with NO drawing but on the read ticks.
+Read ticks a fold: T1 = the first whole step after the cards' stamp, and T1 + 9 (NOT a whole step). Bones hand_L, hand_R, chest.
+Trial = local merge 3c971c1d (1713e7ab x 47c04209, never pushed), scratch h19k. Base = 1713e7ab, scratch h19z. Each run alone.
+
+night seed 2 exit 0 226 s (alone, ended 01:28:16)
+night seed 1987 exit 0 401 s (alone, ended 01:34:57)
+night seed 3 exit 0 320 s (alone, ended 01:40:17)
+night BASE h19z seed 2 exit 0 220 s (alone, ended 01:44:17)
+
+== TRIAL seed 2 ==
+seed 2: played to tick 71492 (game over true) in 203581 ms; folds found 9 (Vince 6, Donnie 3)
+seed 2: skipped pass to tick 71492 in 15044 ms; drawings 18
+Vince fold stamped 17913: the left wrist's step onto 17916 as played 44.57 mm | tick 17916: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 17925: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 25816: the left wrist's step onto 25820 as played 50.03 mm | tick 25820: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 25829: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Donnie fold stamped 27693: the left wrist's step onto 27696 as played 40.00 mm | tick 27696: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 27705: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Donnie fold stamped 38310: the left wrist's step onto 38312 as played 40.00 mm | tick 38312: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 38321: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Donnie fold stamped 43094: the left wrist's step onto 43096 as played 40.00 mm | tick 43096: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 43105: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 45734: the left wrist's step onto 45736 as played 40.93 mm | tick 45736: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 45745: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 54323: the left wrist's step onto 54324 as played 44.56 mm | tick 54324: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 54333: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 60113: the left wrist's step onto 60116 as played 44.55 mm | tick 60116: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 60125: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 67985: the left wrist's step onto 67988 as played 44.53 mm | tick 67988: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 67997: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+seed 2: ticks read 18 of 18; the largest of all differences 0.000e+0 mm
+
+== TRIAL seed 1987 ==
+seed 1987: played to tick 122309 (game over true) in 364407 ms; folds found 16 (Vince 13, Donnie 3)
+seed 1987: skipped pass to tick 122309 in 28984 ms; drawings 32
+Vince fold stamped 7502: the left wrist's step onto 7504 as played 40.90 mm | tick 7504: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 7513: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 10516: the left wrist's step onto 10520 as played 50.07 mm | tick 10520: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 10529: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Donnie fold stamped 22648: the left wrist's step onto 22652 as played 49.99 mm | tick 22652: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 22661: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 32292: the left wrist's step onto 32296 as played 49.94 mm | tick 32296: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 32305: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 42541: the left wrist's step onto 42544 as played 40.94 mm | tick 42544: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 42553: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 49075: the left wrist's step onto 49076 as played 44.62 mm | tick 49076: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 49085: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 55697: the left wrist's step onto 55700 as played 40.94 mm | tick 55700: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 55709: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 69988: the left wrist's step onto 69992 as played 50.09 mm | tick 69992: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 70001: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Donnie fold stamped 71738: the left wrist's step onto 71740 as played 40.00 mm | tick 71740: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 71749: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Donnie fold stamped 78624: the left wrist's step onto 78628 as played 50.03 mm | tick 78628: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 78637: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 79031: the left wrist's step onto 79032 as played 44.54 mm | tick 79032: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 79041: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 96612: the left wrist's step onto 96616 as played 50.12 mm | tick 96616: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 96625: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 106508: the left wrist's step onto 106512 as played 49.89 mm | tick 106512: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 106521: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 110550: the left wrist's step onto 110552 as played 44.56 mm | tick 110552: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 110561: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 116735: the left wrist's step onto 116736 as played 40.98 mm | tick 116736: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 116745: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 121000: the left wrist's step onto 121004 as played 49.93 mm | tick 121004: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 121013: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+seed 1987: ticks read 32 of 32; the largest of all differences 0.000e+0 mm
+
+== TRIAL seed 3 ==
+seed 3: played to tick 101814 (game over true) in 289741 ms; folds found 5 (Vince 4, Donnie 1)
+seed 3: skipped pass to tick 101814 in 23652 ms; drawings 10
+Vince fold stamped 21379: the left wrist's step onto 21380 as played 44.58 mm | tick 21380: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 21389: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Donnie fold stamped 32584: the left wrist's step onto 32588 as played 50.03 mm | tick 32588: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 32597: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 38087: the left wrist's step onto 38088 as played 44.55 mm | tick 38088: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 38097: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 68014: the left wrist's step onto 68016 as played 44.40 mm | tick 68016: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 68025: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 94211: the left wrist's step onto 94212 as played 44.57 mm | tick 94212: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 94221: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+seed 3: ticks read 10 of 10; the largest of all differences 0.000e+0 mm
+
+== BASE seed 2 ==
+seed 2: played to tick 71492 (game over true) in 196796 ms; folds found 9 (Vince 6, Donnie 3)
+seed 2: skipped pass to tick 71492 in 16218 ms; drawings 18
+Vince fold stamped 17913: the left wrist's step onto 17916 as played 6.62 mm | tick 17916: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 17925: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 25816: the left wrist's step onto 25820 as played 39.30 mm | tick 25820: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 25829: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Donnie fold stamped 27693: the left wrist's step onto 27696 as played 0.09 mm | tick 27696: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 27705: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Donnie fold stamped 38310: the left wrist's step onto 38312 as played 0.52 mm | tick 38312: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 38321: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Donnie fold stamped 43094: the left wrist's step onto 43096 as played 0.49 mm | tick 43096: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 43105: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 45734: the left wrist's step onto 45736 as played 2.09 mm | tick 45736: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 45745: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 54323: the left wrist's step onto 54324 as played 6.54 mm | tick 54324: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 54333: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 60113: the left wrist's step onto 60116 as played 6.48 mm | tick 60116: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 60125: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+Vince fold stamped 67985: the left wrist's step onto 67988 as played 6.37 mm | tick 67988: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm | tick 67997: skipped from played hand_L 0.00e+0, hand_R 0.00e+0, chest 0.00e+0 mm
+seed 2: ticks read 18 of 18; the largest of all differences 0.000e+0 mm
+
+TRIAL, three nights: folds 30; the left wrist's step onto T1 least 40.00, most 50.12 mm
