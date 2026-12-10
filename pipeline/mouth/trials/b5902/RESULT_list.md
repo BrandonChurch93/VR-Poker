@@ -62,3 +62,15 @@ The row stays a found fault of the carried file by name, NOT MET, not mended. Re
 - So the band's form, which moves rows of the record alone, does not reach 43059..43061 at the widest speech, and the band as band42.py
   and my reads above took it (43120..43156) leaves out 43085 at the laugh. Both are parts of the found fault as already counted, not new px.
 (u2), the placed film file B with the rule off: not read (a lay with the rule off is a draw by sum, not named in B5902). UNKNOWN.
+
+## The rows after it, by their files alone, no tool (added 8:53 AM MT)
+- The third form's gate (P0) and (B1), (B4): NOT MET as b5820/RESULT_t105.md has them; its why is MEASURED there (the dent at M turns the
+  half 43155a to all twelve eyes). Its (B7) forecast by pre104.py's count stays UNKNOWN: it needs the third form laid again; not read.
+- VT104f's (B1), (B2), (B4): NOT MET as b5815/RESULT_t104.md has them. Its "why 43155 comes through: UNKNOWN" was MEASURED later, in
+  RESULT_t105.md's why (43155 on VT102f stands at 93.6 to 113.5 degrees to the twelve eyes and is drawn from none; a move of row 24253's
+  side inward turns it to the eye).
+- (LN1) on VT102f: NOT MET, 157 of 861 points outside, 1.31 mm; read again as each check of this stretch (157, 1.31, four times).
+- B5796 (1)'s first row (the 34 px counted apart at the laugh from 0.20 m right, which is (V2) of b5778) and third row (the 31 px line,
+  above): NOT MET as they stand. (V2)'s own open read is a lay from R20; b5778 (V3)'s is a lay with another box. Both are draws by sum,
+  not named in B5902; not made.
+No file of these rows holds an UNKNOWN that a print already pushed answers, beyond the two read above ((G2)'s why and the fault's (u1)).
