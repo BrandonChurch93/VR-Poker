@@ -1,0 +1,331 @@
+rough_k4_neighbours.print.txt: the print of rough_k4_neighbours.py, K4's 266 neighbours by pictures A, B and I on line_set_search2.py's model; rough; no make, no draw, nothing placed, named or laid; it rules nothing and moves no bar. No line of the tool's output is cut.
+run: started 4:19:29 PM MT, done-file reads: exit 0 4:19:59 PM MT, Dec 10; under ulimit -v 3000000; stderr 0 B; lines of output 327
+IN SHORT: the tool's own closing lines stand whole at the end of its output below (from '===== IN SHORT'); nothing is picked or cut here.
+===== THE TOOL'S OUTPUT, WHOLE
+rough_k4_neighbours.py: line_set_search2.py's model run as it stands (44 lines of its print held back); the placed rough file public/assets/men/vince-head.rough.glb, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B
+the poses in order: C P20 P10 P00 B25 B00 bare | 266 sets beside K4 itself | each line: the set | by A: spare; green gone red | by B: the same | by I: the same | least A, least B, least I
+   K4 itself | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   0 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   0 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   154 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   154 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   732 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 9 10 7 10 11; none | by I: spare 8 10 11 10 13 11 10; none | least A 0, least B 9, least I 10
+   732 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 9 10 7 10 11; none | by I: spare 8 10 11 10 13 11 10; none | least A 0, least B 9, least I 10
+   837 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   837 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   838 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   838 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   839 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   839 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   840 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   840 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   841 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   841 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   845 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   845 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   846 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 3 7 8 10 7 10 11; none | by I: spare 9 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   846 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 3 7 8 10 7 10 11; none | by I: spare 9 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   850 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 9 10 13 11 10; none | least A 0, least B 8, least I 9
+   850 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 9 10 13 11 10; none | least A 0, least B 8, least I 9
+   981 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   981 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1459 (UPPER) from DARK to OUT | by A: spare -2 1 1 3 6 8 7; none | by B: spare 3 7 8 10 7 10 11; none | by I: spare 8 9 10 11 12 11 11; none | least A 1, least B 8, least I 10
+   1459 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 1 1 3 6 8 7; none | by B: spare 3 7 8 10 7 10 11; none | by I: spare 9 10 9 10 13 11 11; none | least A 1, least B 8, least I 9
+   1686 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 4 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1686 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 3 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1688 (LOWER) from DARK to OUT | by A: spare -3 0 -2 1 0 4 6; P10 U4 | by B: spare -3 3 4 5 2 7 10; none | by I: spare 2 4 4 3 6 7 4; none | least A -2, least B 4, least I 3
+   1688 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 -2 1 0 4 6; P10 U4 | by B: spare -4 3 6 5 3 9 10; none | by I: spare 4 4 4 3 7 7 7; none | least A -2, least B 5, least I 3
+   1689 (LOWER) from OUT to DARK | by A: spare -3 0 -1 1 2 4 4; P10 U4 | by B: spare -2 3 5 6 3 9 11; none | by I: spare 5 6 6 7 8 9 9; none | least A -1, least B 5, least I 6
+   1689 (LOWER) from OUT to LIGHT 0.5 | by A: spare -3 0 0 1 4 5 7; none | by B: spare 1 6 8 10 5 10 11; none | by I: spare 8 10 10 10 12 11 9; none | least A 0, least B 8, least I 9
+   1691 (UPPER) from DARK to OUT | by A: spare -2 1 -1 1 2 4 6; C R2; P20 R2; P10 R2; P10 U4; P00 R2; B25 R2; B00 R2; bare R2 | by B: spare 1 5 6 7 5 9 10; none | by I: spare 11 9 11 9 13 12 10; none | least A -1, least B 6, least I 9
+   1691 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 1 -1 2 5 5 7; C R2; P20 R2; P10 R2; P10 U4; P00 R2; B25 R2; B00 R2 | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 9 10 8 12 11 8; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | least A -1, least B 8, least I 8
+   1692 (UPPER) from DARK to OUT | by A: spare -2 0 1 1 4 8 7; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | by B: spare 2 7 8 10 7 10 11; C R2; P20 R2; P10 R2; B25 R2; B00 R2 | by I: spare -14 -14 10 9 10 11 10; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | least A 1, least B 8, least I 9
+   1692 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 1 5 7 7; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 9 9 13 11 10; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | least A 0, least B 8, least I 9
+   1694 (UPPER, the line's own) from DARK to OUT | by A: spare -1 1 0 2 5 7 7; P10 R2; P00 R2; B00 R2; bare R2 | by B: spare 2 7 8 10 7 10 10; none | by I: spare 7 10 10 10 13 11 11; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | least A 0, least B 8, least I 10
+   1694 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 6; none | by B: spare 2 7 8 10 7 10 10; none | by I: spare 8 10 10 8 13 11 10; P00 R2; bare R2 | least A 0, least B 8, least I 8
+   1698 (LOWER) from DARK to OUT | by A: spare -2 0 1 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 1, least B 8, least I 10
+   1698 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 1 3 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 1, least B 8, least I 10
+   1703 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1703 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1720 (LOWER, the line's own) from DARK to OUT | by A: spare -1 1 0 1 3 7 5; none | by B: spare 2 5 8 10 4 8 11; none | by I: spare 8 10 10 10 11 11 9; none | least A 0, least B 8, least I 9
+   1720 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -1 1 0 1 4 7 7; none | by B: spare 2 6 8 10 5 10 11; none | by I: spare 8 10 10 10 12 11 10; none | least A 0, least B 8, least I 10
+   1727 (UPPER) from DARK to OUT | by A: spare -4 -4 -3 -1 1 4 5; P10 U4; P00 U4 | by B: spare 0 5 7 9 3 8 9; none | by I: spare 5 8 7 8 10 8 8; none | least A -3, least B 7, least I 7
+   1727 (UPPER) from DARK to LIGHT 0.5 | by A: spare -3 -3 -2 0 2 5 5; P10 U4 | by B: spare 0 5 7 9 4 9 11; none | by I: spare 5 8 8 7 8 8 8; none | least A -2, least B 7, least I 7
+   1736 (UPPER) from DARK to OUT | by A: spare -3 -1 0 1 5 5 6; B00 R2 | by B: spare 1 6 7 9 5 8 10; none | by I: spare 9 10 9 9 13 10 9; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | least A 0, least B 7, least I 9
+   1736 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 1 5 5 7; none | by B: spare 3 6 7 9 6 8 11; none | by I: spare 7 7 8 9 10 9 8; none | least A 0, least B 7, least I 8
+   1740 (UPPER, the line's own) from DARK to OUT | by A: spare -1 3 1 2 7 8 8; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | by B: spare 3 8 10 9 8 12 9; P00 R2; bare R2 | by I: spare 11 11 12 11 13 12 11; none | least A 1, least B 9, least I 11
+   1740 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 3 0 1 7 8 7; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | by B: spare 3 8 10 9 8 12 10; none | by I: spare 9 10 10 9 12 12 9; C R2; P20 R2; P10 R2; B25 R2; B00 R2 | least A 0, least B 9, least I 9
+   1741 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 9 7 10 11; none | by I: spare 9 11 10 10 13 12 10; none | least A 0, least B 8, least I 10
+   1741 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 9 7 10 12; none | by I: spare 8 11 10 10 13 11 9; none | least A 0, least B 8, least I 9
+   1742 (UPPER) from DARK to OUT | by A: spare -2 0 0 1 5 6 7; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | by B: spare 3 7 7 9 7 8 11; C R2; P20 R2; P10 R2; B25 R2; B00 R2 | by I: spare -14 -14 12 12 13 13 10; P20 R2; P10 R2; P00 R2; B00 R2; bare R2 | least A 0, least B 7, least I 10
+   1742 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 1 5 7 7; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | by B: spare 2 6 7 10 8 8 11; none | by I: spare -14 11 10 10 13 12 10; P10 R2; P00 R2; bare R2 | least A 0, least B 7, least I 10
+   1743 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 4 7 7; none | by B: spare 1 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1743 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 1 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1748 (LOWER) from OUT to DARK | by A: spare -6 -3 -1 1 2 5 6; P10 U4 | by B: spare 2 4 6 8 5 7 10; none | by I: spare 5 6 8 8 9 8 9; none | least A -1, least B 6, least I 8
+   1748 (LOWER) from OUT to LIGHT 0.5 | by A: spare -5 -2 1 2 4 6 7; none | by B: spare 2 4 8 10 5 8 11; none | by I: spare 6 10 10 10 13 11 10; none | least A 1, least B 8, least I 10
+   1749 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 4 7 8 10 8 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1749 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 3 7 8 10 8 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1750 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 1 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 9; none | least A 0, least B 8, least I 9
+   1750 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 1 7 8 10 8 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1753 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 9 10 7 10 11; none | by I: spare 8 10 11 10 13 11 10; none | least A 0, least B 9, least I 10
+   1753 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 9 10 7 10 11; none | by I: spare 8 10 11 10 13 11 10; none | least A 0, least B 9, least I 10
+   1755 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 1 7 8 10 6 10 11; none | by I: spare 8 10 10 10 12 10 10; none | least A 0, least B 8, least I 10
+   1755 (LOWER) from DARK to LIGHT 0.5 | by A: spare -3 0 0 2 5 7 7; none | by B: spare 1 7 8 10 7 10 11; none | by I: spare 8 10 10 10 12 10 10; none | least A 0, least B 8, least I 10
+   1756 (UPPER) from DARK to OUT | by A: spare -2 -1 1 2 5 7 7; none | by B: spare 2 7 8 10 6 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 1, least B 8, least I 10
+   1756 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 1 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 1, least B 8, least I 10
+   1757 (LOWER) from DARK to OUT | by A: spare -1 -1 -1 2 4 6 7; P10 U4 | by B: spare 0 5 7 10 5 9 11; none | by I: spare 5 8 8 9 11 9 10; none | least A -1, least B 7, least I 8
+   1757 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 -1 -1 2 5 6 7; P10 U4 | by B: spare 2 6 8 10 6 10 11; none | by I: spare 5 8 9 10 11 9 10; none | least A -1, least B 8, least I 9
+   1760 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1760 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1761 (LOWER) from DARK to OUT | by A: spare 1 1 1 2 5 7 7; none | by B: spare 2 6 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 1, least B 8, least I 10
+   1761 (LOWER) from DARK to LIGHT 0.5 | by A: spare 1 1 1 2 5 7 7; none | by B: spare 3 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 1, least B 8, least I 10
+   1764 (UPPER, the line's own) from DARK to OUT | by A: spare -1 0 0 2 4 7 7; none | by B: spare 2 6 8 10 5 10 11; none | by I: spare 8 10 10 10 12 11 10; none | least A 0, least B 8, least I 10
+   1764 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -1 0 0 2 4 7 7; none | by B: spare 2 7 8 10 5 10 11; none | by I: spare 8 10 10 10 12 11 10; none | least A 0, least B 8, least I 10
+   1766 (LOWER) from DARK to OUT | by A: spare -3 0 0 1 4 6 8; none | by B: spare 1 5 7 8 5 9 9; none | by I: spare 6 7 7 6 9 9 8; none | least A 0, least B 7, least I 6
+   1766 (LOWER) from DARK to LIGHT 0.5 | by A: spare -3 0 0 2 4 6 8; none | by B: spare 1 4 7 9 5 9 9; none | by I: spare 6 7 7 7 9 10 8; none | least A 0, least B 7, least I 7
+   1767 (LOWER) from DARK to OUT | by A: spare -2 -1 0 3 5 5 10; none | by B: spare 1 4 9 9 8 8 12; none | by I: spare 10 8 7 8 12 12 10; none | least A 0, least B 8, least I 7
+   1767 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 -1 -1 3 4 5 10; P10 U4 | by B: spare 2 6 9 10 7 10 12; none | by I: spare 9 10 8 9 13 12 10; none | least A -1, least B 9, least I 8
+   1770 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 11 13 13 11; none | least A 0, least B 8, least I 10
+   1770 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 11 11 12 13 11; none | least A 0, least B 8, least I 11
+   1771 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 9 7 10 12; none | by I: spare 8 10 10 9 13 11 10; none | least A 0, least B 8, least I 9
+   1771 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 12; none | by I: spare 8 10 10 9 13 11 10; none | least A 0, least B 8, least I 9
+   1776 (LOWER) from DARK to OUT | by A: spare -2 0 0 3 5 7 7; none | by B: spare 2 8 8 10 8 11 11; none | by I: spare 8 10 11 10 13 12 10; none | least A 0, least B 8, least I 10
+   1776 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 3 5 7 7; none | by B: spare 2 8 8 10 8 11 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1777 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 1 5 7 6; none | by B: spare 2 7 8 10 7 11 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1777 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 6; none | by B: spare 2 6 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1779 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 9 13 11 10; none | least A 0, least B 8, least I 9
+   1779 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 9 13 11 10; none | least A 0, least B 8, least I 9
+   1780 (UPPER, the line's own) from DARK to OUT | by A: spare -1 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1780 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1781 (LOWER) from DARK to OUT | by A: spare -1 0 0 2 4 7 7; none | by B: spare 2 7 8 11 6 10 11; none | by I: spare 8 10 10 11 11 12 10; none | least A 0, least B 8, least I 10
+   1781 (LOWER) from DARK to LIGHT 0.5 | by A: spare -1 0 0 2 5 7 7; none | by B: spare 2 7 8 11 7 10 11; none | by I: spare 8 10 9 10 13 12 10; none | least A 0, least B 8, least I 9
+   1782 (LOWER) from OUT to DARK | by A: spare -5 -3 -3 0 1 2 6; P10 U4 | by B: spare 1 4 5 10 3 9 10; none | by I: spare 6 6 6 9 6 10 9; none | least A -3, least B 5, least I 6
+   1782 (LOWER) from OUT to LIGHT 0.5 | by A: spare -5 -1 -1 2 3 6 7; P10 U4 | by B: spare 1 6 7 10 6 9 11; none | by I: spare 8 10 9 10 12 11 10; none | least A -1, least B 7, least I 9
+   1783 (LOWER) from DARK to OUT | by A: spare 1 2 2 2 6 7 8; none | by B: spare 3 7 7 11 8 10 11; none | by I: spare 10 11 10 11 12 12 11; none | least A 2, least B 7, least I 10
+   1783 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 1 1 2 5 7 7; none | by B: spare 2 7 7 11 8 10 11; none | by I: spare 10 11 10 10 12 12 11; none | least A 1, least B 7, least I 10
+   1784 (LOWER) from DARK to OUT | by A: spare -5 -3 -2 1 2 5 7; P10 U4 | by B: spare -2 2 4 8 4 6 11; none | by I: spare 4 6 6 9 9 9 10; none | least A -2, least B 4, least I 6
+   1784 (LOWER) from DARK to LIGHT 0.5 | by A: spare -5 -2 -3 2 2 5 7; P10 U4 | by B: spare 0 4 4 10 4 8 11; none | by I: spare 5 7 8 9 10 9 10; none | least A -3, least B 4, least I 8
+   1788 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1788 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1793 (LOWER) from DARK to OUT | by A: spare -5 -2 -2 1 4 6 8; P10 U4 | by B: spare 1 4 5 8 5 7 9; none | by I: spare 6 6 7 8 9 9 9; none | least A -2, least B 5, least I 7
+   1793 (LOWER) from DARK to LIGHT 0.5 | by A: spare -5 -1 -2 1 4 5 7; P10 U4 | by B: spare 0 4 5 11 4 8 10; none | by I: spare 6 7 8 9 10 11 8; none | least A -2, least B 5, least I 8
+   1796 (LOWER, the line's own) from DARK to OUT | by A: spare -1 0 -1 -2 5 4 3; P10 U4; P00 U4 | by B: spare 4 7 7 11 7 8 8; none | by I: spare 10 10 8 9 12 10 7; bare R2 | least A -2, least B 7, least I 7
+   1796 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -1 0 -2 -2 5 5 4; P10 U4; P00 U4 | by B: spare 2 6 7 10 6 9 11; none | by I: spare 10 10 9 9 12 10 7; none | least A -2, least B 7, least I 7
+   1804 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1804 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1805 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1805 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1806 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1806 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1807 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1807 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1808 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1808 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1810 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1810 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1811 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 6; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 9 11 11 10 13 11 10; none | least A 0, least B 8, least I 10
+   1811 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 11 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1812 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 9 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1812 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1814 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1814 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1818 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1818 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1821 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1821 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1825 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1825 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1826 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1826 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1827 (UPPER) from DARK to OUT | by A: spare -2 0 1 1 5 5 4; none | by B: spare 4 9 9 10 8 10 9; none | by I: spare 10 12 11 10 13 11 9; none | least A 1, least B 9, least I 9
+   1827 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 1 1 5 6 5; none | by B: spare 3 9 9 10 8 10 10; none | by I: spare 10 12 11 10 13 10 8; none | least A 1, least B 9, least I 8
+   1830 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1830 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 6; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1833 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 9 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1833 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 9 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1835 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1835 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1837 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 9; none | least A 0, least B 8, least I 9
+   1837 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 9; none | least A 0, least B 8, least I 9
+   1838 (UPPER) from DARK to OUT | by A: spare -4 0 2 4 2 5 3; C R2; B00 R2 | by B: spare 2 7 8 9 7 10 7; none | by I: spare 10 9 9 9 12 11 11; none | least A 2, least B 7, least I 9
+   1838 (UPPER) from DARK to LIGHT 0.5 | by A: spare -4 -2 -3 1 2 4 4; P10 U4; bare R2 | by B: spare 2 7 7 7 7 10 6; none | by I: spare 7 8 9 8 12 11 9; P20 R2; B25 R2 | least A -3, least B 6, least I 8
+   1840 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1840 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1841 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1841 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1842 (UPPER) from DARK to OUT | by A: spare -2 1 0 3 5 7 8; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | by B: spare 3 7 8 10 7 10 11; none | by I: spare -14 -14 10 11 13 11 12; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | least A 0, least B 8, least I 10
+   1842 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 1 0 3 5 7 8; none | by B: spare 3 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 12; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2 | least A 0, least B 8, least I 10
+   1845 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1845 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1846 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1846 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1847 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1847 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1848 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1848 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1852 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1852 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1853 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1853 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1856 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1856 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1857 (LOWER) from DARK to OUT | by A: spare -2 1 0 2 5 7 7; none | by B: spare 2 7 9 10 7 10 11; none | by I: spare 8 10 11 10 13 11 10; none | least A 0, least B 9, least I 10
+   1857 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1860 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1860 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1862 (LOWER) from DARK to OUT | by A: spare -3 -2 -2 0 -1 2 7; P10 U4 | by B: spare -3 2 2 3 1 5 6; none | by I: spare 4 7 6 2 7 6 8; none | least A -2, least B 2, least I 2
+   1862 (LOWER) from DARK to LIGHT 0.5 | by A: spare -3 -2 -1 0 0 5 7; P10 U4 | by B: spare -2 3 3 3 1 5 8; none | by I: spare 3 7 6 3 7 7 9; none | least A -1, least B 3, least I 3
+   1863 (LOWER) from LIGHT 0.5 to OUT | by A: spare -1 1 1 5 5 7 9; none | by B: spare 3 7 8 9 6 10 11; none | by I: spare 6 10 10 10 13 11 10; none | least A 1, least B 8, least I 10
+   1863 (LOWER) from LIGHT 0.5 to DARK | by A: spare -3 0 -2 3 1 5 7; P10 U4 | by B: spare 0 6 7 9 5 8 11; none | by I: spare 4 9 10 11 12 11 11; none | least A -2, least B 7, least I 10
+   1866 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 1 4 5 6 8; none | by B: spare 2 7 8 10 7 10 10; none | by I: spare 8 10 10 10 13 11 11; none | least A 1, least B 8, least I 10
+   1866 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 3 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 9 13 11 11; none | least A 0, least B 8, least I 9
+   1867 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 1 1 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 1, least B 8, least I 10
+   1867 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 1 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 1, least B 8, least I 10
+   1868 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1868 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1870 (LOWER) from DARK to OUT | by A: spare -2 0 -2 1 1 4 7; P10 U4 | by B: spare -2 3 4 4 2 9 9; none | by I: spare 6 6 10 9 11 11 9; none | least A -2, least B 4, least I 9
+   1870 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 -2 1 3 6 7; P10 U4 | by B: spare -1 4 6 5 2 9 11; none | by I: spare 9 8 8 9 11 11 9; none | least A -2, least B 5, least I 8
+   1871 (LOWER) from DARK to OUT | by A: spare -2 2 1 5 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 11; none | least A 1, least B 8, least I 10
+   1871 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 1 1 5 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 9 13 11 11; none | least A 1, least B 8, least I 9
+   1874 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 10; none | by I: spare 8 10 10 10 13 11 11; none | least A 0, least B 8, least I 10
+   1874 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 11 13 11 10; none | least A 0, least B 8, least I 10
+   1875 (LOWER) from OUT to DARK | by A: spare -2 0 0 3 3 5 8; none | by B: spare 2 7 6 7 6 8 11; none | by I: spare 7 10 9 8 12 10 11; none | least A 0, least B 6, least I 8
+   1875 (LOWER) from OUT to LIGHT 0.5 | by A: spare -2 0 0 3 5 7 8; none | by B: spare 2 7 8 8 7 10 11; none | by I: spare 7 10 10 9 12 11 11; none | least A 0, least B 8, least I 9
+   1876 (LOWER) from DARK to OUT | by A: spare -1 1 2 3 5 7 7; none | by B: spare 3 8 9 10 8 10 11; none | by I: spare 9 12 11 10 13 11 10; none | least A 2, least B 9, least I 10
+   1876 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 2 3 5 7 7; none | by B: spare 3 9 9 10 7 10 11; none | by I: spare 9 12 11 10 13 11 10; none | least A 2, least B 9, least I 10
+   1877 (LOWER) from DARK to OUT | by A: spare -1 0 2 1 4 7 7; none | by B: spare 2 6 6 7 5 7 8; none | by I: spare 6 9 8 7 10 9 10; none | least A 1, least B 6, least I 7
+   1877 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 -2 0 0 3 7 7; none | by B: spare 2 6 6 7 5 7 9; none | by I: spare 6 9 8 7 10 9 10; none | least A 0, least B 6, least I 7
+   1885 (LOWER) from DARK to OUT | by A: spare 0 1 3 4 5 7 8; none | by B: spare 2 7 7 7 5 8 11; none | by I: spare 8 12 10 10 13 11 10; none | least A 3, least B 7, least I 10
+   1885 (LOWER) from DARK to LIGHT 0.5 | by A: spare 0 1 2 4 5 7 8; none | by B: spare 2 7 8 8 7 9 11; none | by I: spare 8 12 10 9 12 11 10; none | least A 2, least B 8, least I 9
+   1886 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1886 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1887 (LOWER) from DARK to OUT | by A: spare -1 0 1 4 5 7 8; none | by B: spare 3 7 8 9 7 10 11; none | by I: spare 7 10 10 10 13 11 11; none | least A 1, least B 8, least I 10
+   1887 (LOWER) from DARK to LIGHT 0.5 | by A: spare -1 0 1 4 5 7 8; none | by B: spare 3 7 8 9 7 10 11; none | by I: spare 7 10 10 10 13 11 11; none | least A 1, least B 8, least I 10
+   1888 (LOWER, the line's own) from DARK to OUT | by A: spare -2 -1 1 1 5 5 3; none | by B: spare 2 7 8 10 7 10 8; none | by I: spare 9 12 11 10 13 10 10; none | least A 1, least B 8, least I 10
+   1888 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 1 5 6 4; none | by B: spare 2 7 8 10 7 10 8; none | by I: spare 8 11 10 10 13 10 9; none | least A 0, least B 8, least I 9
+   1889 (UPPER) from DARK to OUT | by A: spare -4 -3 -1 1 1 4 7; C R2; P20 R2; P10 R2; P10 U4; P00 R2; B25 R2; B00 R2; bare R2 | by B: spare 4 4 5 6 3 6 10; none | by I: spare 7 8 7 7 9 7 11; C R2; P20 R2; bare R2 | least A -1, least B 5, least I 7
+   1889 (UPPER) from DARK to LIGHT 0.5 | by A: spare -4 -3 0 2 3 5 7; none | by B: spare 4 6 7 8 6 8 11; none | by I: spare 6 6 6 7 7 5 11; C R2; P20 R2; P10 R2; P00 R2; B25 R2; B00 R2; bare R2 | least A 0, least B 7, least I 5
+   1924 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   1924 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6864 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6864 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6865 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6865 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6866 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6866 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6867 (UPPER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6867 (UPPER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6868 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6868 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6869 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6869 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6872 (neither) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6872 (neither) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6876 (LOWER) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   6876 (LOWER) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7331 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7331 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7332 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7332 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7333 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7333 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7334 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7334 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7338 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7338 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7343 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 12; none | by I: spare 8 10 10 10 13 11 9; none | least A 0, least B 8, least I 9
+   7343 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 12; none | by I: spare 8 10 10 10 13 11 9; none | least A 0, least B 8, least I 9
+   7344 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 12; none | by I: spare 8 10 10 10 13 11 9; none | least A 0, least B 8, least I 9
+   7344 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 12; none | by I: spare 8 10 10 10 13 11 9; none | least A 0, least B 8, least I 9
+   7345 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7345 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7346 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7346 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7347 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 12; none | by I: spare 8 10 10 9 13 11 10; none | least A 0, least B 8, least I 9
+   7347 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 9 13 11 10; none | least A 0, least B 8, least I 9
+   7348 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7348 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7349 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7349 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7350 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7350 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7351 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7351 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7353 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7353 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7356 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7356 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7357 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7357 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7358 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7358 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7359 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7359 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7360 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7360 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7361 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7361 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7362 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7362 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 8; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7363 (UPPER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7363 (UPPER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7364 (LOWER, the line's own) from DARK to OUT | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+   7364 (LOWER, the line's own) from DARK to LIGHT 0.5 | by A: spare -2 0 0 2 5 7 7; none | by B: spare 2 7 8 10 7 10 11; none | by I: spare 8 10 10 10 13 11 10; none | least A 0, least B 8, least I 10
+===== IN SHORT
+   K4 itself: green gone red by A: none; by B: none; by I: none; least A 0, least B 8, least I 10
+   of the 266 neighbours: keep every green row by A: 230; by B: 263; by I: 251; by A and B both: 230; by A, B and I: 227
+   among the 230 that keep by A and B, least A by count: 0: 203, 1: 22, 2: 4, 3: 1
+   among the 230 that keep by A and B, least B by count: 6: 3, 7: 7, 8: 211, 9: 9
+   among the 230 that keep by A and B, least I by count: 5: 1, 6: 1, 7: 4, 8: 4, 9: 26, 10: 193, 11: 1
+   green gone red by A, B00 R2: 13 moves: 1691>OUT 1691>LIGHT 0.5 1692>OUT 1692>LIGHT 0.5 1694>OUT 1736>OUT 1740>OUT 1740>LIGHT 0.5 1742>OUT 1742>LIGHT 0.5 1838>OUT 1842>OUT 1889>OUT
+   green gone red by A, B25 R2: 10 moves: 1691>OUT 1691>LIGHT 0.5 1692>OUT 1692>LIGHT 0.5 1740>OUT 1740>LIGHT 0.5 1742>OUT 1742>LIGHT 0.5 1842>OUT 1889>OUT
+   green gone red by A, C R2: 11 moves: 1691>OUT 1691>LIGHT 0.5 1692>OUT 1692>LIGHT 0.5 1740>OUT 1740>LIGHT 0.5 1742>OUT 1742>LIGHT 0.5 1838>OUT 1842>OUT 1889>OUT
+   green gone red by A, P00 R2: 11 moves: 1691>OUT 1691>LIGHT 0.5 1692>OUT 1692>LIGHT 0.5 1694>OUT 1740>OUT 1740>LIGHT 0.5 1742>OUT 1742>LIGHT 0.5 1842>OUT 1889>OUT
+   green gone red by A, P00 U4: 3 moves: 1727>OUT 1796>OUT 1796>LIGHT 0.5
+   green gone red by A, P10 R2: 11 moves: 1691>OUT 1691>LIGHT 0.5 1692>OUT 1692>LIGHT 0.5 1694>OUT 1740>OUT 1740>LIGHT 0.5 1742>OUT 1742>LIGHT 0.5 1842>OUT 1889>OUT
+   green gone red by A, P10 U4: 26 moves: 1688>OUT 1688>LIGHT 0.5 1689>DARK 1691>OUT 1691>LIGHT 0.5 1727>OUT 1727>LIGHT 0.5 1748>DARK 1757>OUT 1757>LIGHT 0.5 1767>LIGHT 0.5 1782>DARK 1782>LIGHT 0.5 1784>OUT 1784>LIGHT 0.5 1793>OUT 1793>LIGHT 0.5 1796>OUT 1796>LIGHT 0.5 1838>LIGHT 0.5 1862>OUT 1862>LIGHT 0.5 1863>DARK 1870>OUT 1870>LIGHT 0.5 1889>OUT
+   green gone red by A, P20 R2: 10 moves: 1691>OUT 1691>LIGHT 0.5 1692>OUT 1692>LIGHT 0.5 1740>OUT 1740>LIGHT 0.5 1742>OUT 1742>LIGHT 0.5 1842>OUT 1889>OUT
+   green gone red by A, bare R2: 9 moves: 1691>OUT 1692>OUT 1694>OUT 1740>OUT 1740>LIGHT 0.5 1742>OUT 1742>LIGHT 0.5 1838>LIGHT 0.5 1889>OUT
+   green gone red by B, B00 R2: 2 moves: 1692>OUT 1742>OUT
+   green gone red by B, B25 R2: 2 moves: 1692>OUT 1742>OUT
+   green gone red by B, C R2: 2 moves: 1692>OUT 1742>OUT
+   green gone red by B, P00 R2: 1 moves: 1740>OUT
+   green gone red by B, P10 R2: 2 moves: 1692>OUT 1742>OUT
+   green gone red by B, P20 R2: 2 moves: 1692>OUT 1742>OUT
+   green gone red by B, bare R2: 1 moves: 1740>OUT
+   green gone red by I, B00 R2: 10 moves: 1691>LIGHT 0.5 1692>OUT 1692>LIGHT 0.5 1694>OUT 1736>OUT 1740>LIGHT 0.5 1742>OUT 1842>OUT 1842>LIGHT 0.5 1889>LIGHT 0.5
+   green gone red by I, B25 R2: 10 moves: 1691>LIGHT 0.5 1692>OUT 1692>LIGHT 0.5 1694>OUT 1736>OUT 1740>LIGHT 0.5 1838>LIGHT 0.5 1842>OUT 1842>LIGHT 0.5 1889>LIGHT 0.5
+   green gone red by I, C R2: 8 moves: 1691>LIGHT 0.5 1692>LIGHT 0.5 1694>OUT 1736>OUT 1740>LIGHT 0.5 1842>LIGHT 0.5 1889>OUT 1889>LIGHT 0.5
+   green gone red by I, P00 R2: 11 moves: 1691>LIGHT 0.5 1692>OUT 1692>LIGHT 0.5 1694>OUT 1694>LIGHT 0.5 1736>OUT 1742>OUT 1742>LIGHT 0.5 1842>OUT 1842>LIGHT 0.5 1889>LIGHT 0.5
+   green gone red by I, P10 R2: 11 moves: 1691>LIGHT 0.5 1692>OUT 1692>LIGHT 0.5 1694>OUT 1736>OUT 1740>LIGHT 0.5 1742>OUT 1742>LIGHT 0.5 1842>OUT 1842>LIGHT 0.5 1889>LIGHT 0.5
+   green gone red by I, P20 R2: 12 moves: 1691>LIGHT 0.5 1692>OUT 1692>LIGHT 0.5 1694>OUT 1736>OUT 1740>LIGHT 0.5 1742>OUT 1838>LIGHT 0.5 1842>OUT 1842>LIGHT 0.5 1889>OUT 1889>LIGHT 0.5
+   green gone red by I, bare R2: 8 moves: 1691>LIGHT 0.5 1692>OUT 1694>LIGHT 0.5 1742>OUT 1742>LIGHT 0.5 1796>OUT 1889>OUT 1889>LIGHT 0.5
+   LISTED: neighbours that keep every green row by A and B both and have a least A over K4's 0: 27
+      1885 (LOWER) from DARK to OUT | A spare 0 1 3 4 5 7 8 | B spare 2 7 7 7 5 8 11 | I spare 8 12 10 10 13 11 10 | I's green gone red: none | least A 3, least B 7, least I 10
+      1876 (LOWER) from DARK to OUT | A spare -1 1 2 3 5 7 7 | B spare 3 8 9 10 8 10 11 | I spare 9 12 11 10 13 11 10 | I's green gone red: none | least A 2, least B 9, least I 10
+      1876 (LOWER) from DARK to LIGHT 0.5 | A spare -2 0 2 3 5 7 7 | B spare 3 9 9 10 7 10 11 | I spare 9 12 11 10 13 11 10 | I's green gone red: none | least A 2, least B 9, least I 10
+      1885 (LOWER) from DARK to LIGHT 0.5 | A spare 0 1 2 4 5 7 8 | B spare 2 7 8 8 7 9 11 | I spare 8 12 10 9 12 11 10 | I's green gone red: none | least A 2, least B 8, least I 9
+      1783 (LOWER) from DARK to OUT | A spare 1 2 2 2 6 7 8 | B spare 3 7 7 11 8 10 11 | I spare 10 11 10 11 12 12 11 | I's green gone red: none | least A 2, least B 7, least I 10
+      1827 (UPPER) from DARK to OUT | A spare -2 0 1 1 5 5 4 | B spare 4 9 9 10 8 10 9 | I spare 10 12 11 10 13 11 9 | I's green gone red: none | least A 1, least B 9, least I 9
+      1827 (UPPER) from DARK to LIGHT 0.5 | A spare -2 0 1 1 5 6 5 | B spare 3 9 9 10 8 10 10 | I spare 10 12 11 10 13 10 8 | I's green gone red: none | least A 1, least B 9, least I 8
+      1459 (UPPER) from DARK to OUT | A spare -2 1 1 3 6 8 7 | B spare 3 7 8 10 7 10 11 | I spare 8 9 10 11 12 11 11 | I's green gone red: none | least A 1, least B 8, least I 10
+      1459 (UPPER) from DARK to LIGHT 0.5 | A spare -2 1 1 3 6 8 7 | B spare 3 7 8 10 7 10 11 | I spare 9 10 9 10 13 11 11 | I's green gone red: none | least A 1, least B 8, least I 9
+      1698 (LOWER) from DARK to OUT | A spare -2 0 1 2 5 7 7 | B spare 2 7 8 10 7 10 11 | I spare 8 10 10 10 13 11 10 | I's green gone red: none | least A 1, least B 8, least I 10
+      1698 (LOWER) from DARK to LIGHT 0.5 | A spare -2 0 1 3 5 7 8 | B spare 2 7 8 10 7 10 11 | I spare 8 10 10 10 13 11 10 | I's green gone red: none | least A 1, least B 8, least I 10
+      1748 (LOWER) from OUT to LIGHT 0.5 | A spare -5 -2 1 2 4 6 7 | B spare 2 4 8 10 5 8 11 | I spare 6 10 10 10 13 11 10 | I's green gone red: none | least A 1, least B 8, least I 10
+      1756 (UPPER) from DARK to OUT | A spare -2 -1 1 2 5 7 7 | B spare 2 7 8 10 6 10 11 | I spare 8 10 10 10 13 11 10 | I's green gone red: none | least A 1, least B 8, least I 10
+      1756 (UPPER) from DARK to LIGHT 0.5 | A spare -2 0 1 2 5 7 7 | B spare 2 7 8 10 7 10 11 | I spare 8 10 10 10 13 11 10 | I's green gone red: none | least A 1, least B 8, least I 10
+      1761 (LOWER) from DARK to OUT | A spare 1 1 1 2 5 7 7 | B spare 2 6 8 10 7 10 11 | I spare 8 10 10 10 13 11 10 | I's green gone red: none | least A 1, least B 8, least I 10
+      1761 (LOWER) from DARK to LIGHT 0.5 | A spare 1 1 1 2 5 7 7 | B spare 3 7 8 10 7 10 11 | I spare 8 10 10 10 13 11 10 | I's green gone red: none | least A 1, least B 8, least I 10
+      1863 (LOWER) from LIGHT 0.5 to OUT | A spare -1 1 1 5 5 7 9 | B spare 3 7 8 9 6 10 11 | I spare 6 10 10 10 13 11 10 | I's green gone red: none | least A 1, least B 8, least I 10
+      1866 (LOWER, the line's own) from DARK to OUT | A spare -2 0 1 4 5 6 8 | B spare 2 7 8 10 7 10 10 | I spare 8 10 10 10 13 11 11 | I's green gone red: none | least A 1, least B 8, least I 10
+      1867 (LOWER, the line's own) from DARK to OUT | A spare -2 0 1 1 5 7 7 | B spare 2 7 8 10 7 10 11 | I spare 8 10 10 10 13 11 10 | I's green gone red: none | least A 1, least B 8, least I 10
+      1867 (LOWER, the line's own) from DARK to LIGHT 0.5 | A spare -2 0 1 2 5 7 8 | B spare 2 7 8 10 7 10 11 | I spare 8 10 10 10 13 11 10 | I's green gone red: none | least A 1, least B 8, least I 10
+      1871 (LOWER) from DARK to OUT | A spare -2 2 1 5 5 7 8 | B spare 2 7 8 10 7 10 11 | I spare 8 10 10 10 13 11 11 | I's green gone red: none | least A 1, least B 8, least I 10
+      1871 (LOWER) from DARK to LIGHT 0.5 | A spare -2 1 1 5 5 7 8 | B spare 2 7 8 10 7 10 11 | I spare 8 10 10 9 13 11 11 | I's green gone red: none | least A 1, least B 8, least I 9
+      1887 (LOWER) from DARK to OUT | A spare -1 0 1 4 5 7 8 | B spare 3 7 8 9 7 10 11 | I spare 7 10 10 10 13 11 11 | I's green gone red: none | least A 1, least B 8, least I 10
+      1887 (LOWER) from DARK to LIGHT 0.5 | A spare -1 0 1 4 5 7 8 | B spare 3 7 8 9 7 10 11 | I spare 7 10 10 10 13 11 11 | I's green gone red: none | least A 1, least B 8, least I 10
+      1888 (LOWER, the line's own) from DARK to OUT | A spare -2 -1 1 1 5 5 3 | B spare 2 7 8 10 7 10 8 | I spare 9 12 11 10 13 10 10 | I's green gone red: none | least A 1, least B 8, least I 10
+      1783 (LOWER) from DARK to LIGHT 0.5 | A spare -2 1 1 2 5 7 7 | B spare 2 7 7 11 8 10 11 | I spare 10 11 10 10 12 12 11 | I's green gone red: none | least A 1, least B 7, least I 10
+      1877 (LOWER) from DARK to OUT | A spare -1 0 2 1 4 7 7 | B spare 2 6 6 7 5 7 8 | I spare 6 9 8 7 10 9 10 | I's green gone red: none | least A 1, least B 6, least I 7
+ended after 29 s; peak memory 505 MB
