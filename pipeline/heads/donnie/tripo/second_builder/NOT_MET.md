@@ -2625,3 +2625,39 @@ NOT MET by name (29 of his seen points over 3 mm, greatest 3.44 mm), not mended.
 
 UNKNOWN: where the 5 triangles newly against their points' normals lie; whether any other rule meets all five bars; how
 the standing px counts over 3 mm in the hairline box from the seat (554 and 1,187 at 26.3) lie on the head (not read).
+
+## 4:20 AM MT, Dec 10: the film ears: words and bars pushed BEFORE any count; a count in memory alone, NO build, no film byte changes
+
+Why this item: the next of my own list in the head's files alone after the rough hairline (B5784 (5): rough brows, film
+brows, rough ears, rough hairline, film ears, film hairline). The film hairline reads 0 of his seen points over 3 mm.
+
+MEASURED before (`his_points_to_a_heads_triangles_laid_close_ears_standing_film_and_rough.json`, film ecafd11e): of
+Brandon's file's seen points in the ears' boxes (|x| >= 95, -75 <= y <= 25, -172 <= z <= -78 mm; seen from the side) his
+left ear has 35,983, of them 12 over 3 mm from the film's triangles laid close, in one place at 98.2, -34.0, -120.0
+(greatest 3.41 mm; over 2 mm 120); his right ear has 35,654, of them 8 over 3 mm, 7 at -97.9, -34.4, -119.9 and 1 at
+-98.8, -31.1, -122.4 (greatest 3.32 mm; over 2 mm 66).
+
+THE MOVE, in words (rule R; in memory alone; the film alone):
+- Per ear, rounds, at most 30, until no seen point of his in that ear's box stands over 3.00 mm from the film's triangles.
+- In a round each of his seen points over 2.5 mm pulls the three corners of the triangle that holds its nearest place
+  toward itself, by that place's weights on the corners. A corner of the head draw inside the ear's box moves by half of
+  the weighted mean of its pulls. A corner outside the box, or of another draw (the hair, the eyeballs, the mouth's parts),
+  does not move.
+- Points that share a place move alike (the mean of their moves).
+- Nothing else would move: no shape, no normal, no paint, no index, no other draw.
+
+THE BARS, named before the count:
+1. His seen points over 3 mm: 0 and 0 (standing 12 and 8); over 2 mm not more than the standing 120 and 66; the greatest
+   not over 3.00 mm at each ear.
+2. Triangles with a moved corner: turned over 0, newly against the mean of their points' normals 0, of area under
+   0.000001 mm2 0, at rest, at the laugh's peak and at every shape of the head draw that moves a moved point (at 1); places
+   split 0.
+3. Points moved outside the ears' boxes 0; the greatest move of a point not over 1.00 mm.
+4. From the seat at 26.3 and at 13.3, in the px whose nearest place of his lies in each ear's box: px where ours stands
+   nearer than his by over 3 mm not more than standing; px where his stands nearer than ours by over 3 mm not more than
+   standing; each ear.
+5. The same counts from the seat mirrored through the head's middle plane (x to -x), at both angles: not more than standing.
+Not read by a count (they need a file): the film's bars on points, bytes and draws; the rows.
+If a bar reads red in the count: I write which and by how much and build nothing. If every bar reads met: I mail the
+count; a build is the lead's to rule. STATED beforehand (B3311): a greatest move of 1.00 mm is about 1.7 px at 26.3 from
+the seat; whether a reader sees it at 1x is UNKNOWN.
