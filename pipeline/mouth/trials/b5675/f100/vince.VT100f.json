@@ -1,0 +1,11 @@
+{
+  "name": "VT100f",
+  "what": "B5675 (4): one film trial on scratch, one change: the colour bytes of 8 of the hollow's own rows at the mouth's two corners set to the back wall's range's least",
+  "base": "VT99f /dev/shm/mi/vt99/VT99f/vince-head.film.glb",
+  "baseSha256": "8d1974f4cce4a413b3108f285e6c1b0856231d6f7532f8d1e675cfa61de6b4ce",
+  "rows": [24232, 24233, 24255, 24256, 24280, 24281, 24282, 24304],
+  "storedBefore": [[38, 13, 12], [38, 14, 13], [38, 19, 17], [38, 16, 14], [38, 15, 13], [38, 19, 17], [38, 19, 17], [38, 19, 17]],
+  "colour": [20, 5, 4],
+  "bars": "BARS_f100.md",
+  "out": "/dev/shm/mi/vt100/VT100f/vince-head.film.glb"
+}
