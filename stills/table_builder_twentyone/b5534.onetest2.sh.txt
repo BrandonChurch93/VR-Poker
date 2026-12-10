@@ -1,0 +1,20 @@
+#!/bin/bash
+# /tmp/onetest2.sh <test file> <out txt>: one test file alone on the checkout as it stands, every row named
+# (--reporter=verbose); stopped at 900 s (the lead's B5534 (1)); prints the whole command, the commit and the times.
+cd /home/user/workspace/VR-Poker || exit 9
+T="$1"; OUT="$2"
+{
+echo "HEAD $(git rev-parse HEAD); changes $(git status --short | wc -l); zz_ files $(ls tests | grep -c '^zz_')"
+echo "free memory before: $(free -m | awk 'NR==2{print $4}') MB free"
+echo "COMMAND NO_COLOR=1 timeout -k 5 900 npx vitest run --project unit --reporter=verbose $T"
+echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') MT"
+S=$(date +%s)
+NO_COLOR=1 timeout -k 5 900 npx vitest run --project unit --reporter=verbose "$T" 2>&1
+echo "VITEST EXIT $? (124 would be: stopped at 900 s)"
+echo "SECONDS BY THE CLOCK $(( $(date +%s) - S ))"
+echo "END $(TZ=America/Boise date '+%-I:%M:%S %p') MT"
+pkill -f "vitest run" 2>/dev/null
+echo "after: changes $(git status --short | wc -l)"
+echo "Headset: UNKNOWN"
+} > "$OUT" 2>&1
+echo ONETEST DONE >> "$OUT"

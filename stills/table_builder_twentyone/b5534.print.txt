@@ -1,0 +1,187 @@
+B5534: (1) tests/table.loosesteps and tests/table.fansteps themselves on the pot's one-tick trial and its line;
+(2) the hand's outline over the pot on seed 1987. Two reads, no build, nothing named.
+Written 6:24:45 PM MT, Dec 9 2026. Every number MEASURED by the commands below, MINE,
+NOT CAST by the first table. Headset: UNKNOWN against every ms and second. No bar moved, no test changed.
+The trial is 34cd2458c015fe6b85148fad5c8ae075420e8179; its line is aef3b0181bdb6a344c1a5db37426865d429a6946.
+Each file alone on the machine, on a detached checkout with 0 changes. The verbose reporter names every row;
+timeout 900 is the lead's stop at 15 minutes; neither touches a test.
+
+=== (1) RUN loosesteps.trial.34cd2458: the whole of /home/user/prints/b5534.1.loosesteps.trial.34cd2458.raw.txt, empty lines left out ===
+HEAD 34cd2458c015fe6b85148fad5c8ae075420e8179; changes 0; zz_ files 0
+free memory before: 4667 MB free
+COMMAND NO_COLOR=1 timeout -k 5 900 npx vitest run --project unit --reporter=verbose tests/table.loosesteps.test.ts
+START 5:59:44 PM MT
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+MEASURED rough, seed 2, the list read (THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.), 71632 ticks, 10593224 steps of drawn things (89984 on a path, 2429 of those a card with some of its way from a hand left): over 60 mm by the table 0, its largest step 58.6 mm at tick 16096, stack.Vince.5, Vince doing "ante"; with a man's hold that itself went over 60 mm 0; in the player's hands 0
+MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+MEASURED the same night, a man's glass drawn in his hand: steps over 60 mm 0
+ ✓ |unit| tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 222167ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:59:45
+   Duration  224.75s (transform 2.06s, setup 0ms, import 2.40s, tests 222.17s, environment 0ms)
+VITEST EXIT 0 (124 would be: stopped at 900 s)
+SECONDS BY THE CLOCK 225
+END 6:03:29 PM MT
+after: changes 0
+Headset: UNKNOWN
+ONETEST DONE
+
+=== (1) RUN loosesteps.line.aef3b018: the whole of /home/user/prints/b5534.1.loosesteps.line.aef3b018.raw.txt, empty lines left out ===
+HEAD aef3b0181bdb6a344c1a5db37426865d429a6946; changes 0; zz_ files 0
+free memory before: 4673 MB free
+COMMAND NO_COLOR=1 timeout -k 5 900 npx vitest run --project unit --reporter=verbose tests/table.loosesteps.test.ts
+START 6:03:30 PM MT
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+MEASURED rough, seed 2, the list read (THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.), 71632 ticks, 10593224 steps of drawn things (89984 on a path, 2429 of those a card with some of its way from a hand left): over 60 mm by the table 0, its largest step 58.6 mm at tick 16096, stack.Vince.5, Vince doing "ante"; with a man's hold that itself went over 60 mm 0; in the player's hands 0
+MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+MEASURED the same night, a man's glass drawn in his hand: steps over 60 mm 0
+ ✓ |unit| tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 224227ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:03:31
+   Duration  226.85s (transform 2.06s, setup 0ms, import 2.44s, tests 224.23s, environment 0ms)
+VITEST EXIT 0 (124 would be: stopped at 900 s)
+SECONDS BY THE CLOCK 228
+END 6:07:18 PM MT
+after: changes 0
+Headset: UNKNOWN
+ONETEST DONE
+
+=== (1) RUN fansteps.trial.34cd2458: the whole of /home/user/prints/b5534.1.fansteps.trial.34cd2458.raw.txt, empty lines left out ===
+HEAD 34cd2458c015fe6b85148fad5c8ae075420e8179; changes 0; zz_ files 0
+free memory before: 4665 MB free
+COMMAND NO_COLOR=1 timeout -k 5 900 npx vitest run --project unit --reporter=verbose tests/table.fansteps.test.ts
+START 6:07:23 PM MT
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+MEASURED rough, seed 2, the list read (THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.), 71632 ticks, 624805 steps of the men's cards in fan and row, 9959 of them drawn on a way: over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 55.7 mm at tick 26361, card.17, Sal doing "idle"; with the hold's own step over 60 mm 0 (Sal 0, Vince 0, Donnie 0); the largest of all 55.7 mm at tick 26361, card.17, Sal doing "idle"; by action: none; standing cards over 0.15 m from the hold 0; the least face angle of a card not face up 92.0 degrees at tick 41780, card.46, Vince doing "call"
+MEASURED the same night, a standing card's middle from the man's left hold, the farthest ON ITS WAY (the bar 250 mm): Sal 197.5 mm (tick 6086, card.10, "idle", on its way); Vince 100.7 mm (tick 43374, card.14, "show his cards", on its way); Donnie 88.3 mm (tick 61161, card.37, "idle", on its way); AT AN END (the bar 150 mm): Sal 92.5 mm, Vince 87.7 mm, Donnie 70.8 mm; past its bar at 0 steps
+MEASURED the same night, the ways between row and hand: 9139 ticks of a card on such a way, the way stood on 2460 of them (his body's step); it went on while his hold went over 5 mm on 0; the largest step of his hold on a tick a way went on 0.0 mm at 
+MEASURED the same night, the world's own place of the same cards (t.p): steps over 60 mm 0; the largest 43.4 mm at tick 6466, card.17, Vince doing "ask for cards"
+MEASURED the same night, a card not turned face up against the ten places of the seat's box, by man: Sal: under 90 degrees at 0 steps, the least 96.2 (tick 10405, card.4, "look at his cards", on its way, to the place [-0.30, 1.05, 1.00]); on a way between row and hand 5462 steps, the least there 96.2; Vince: under 90 degrees at 0 steps, the least 92.0 (tick 41780, card.46, "call", at an end, to the place [0.30, 1.05, 0.55]); on a way between row and hand 1366 steps, the least there 92.0; Donnie: under 90 degrees at 0 steps, the least 97.0 (tick 59192, card.31, "idle", at an end, to the place [-0.30, 1.05, 1.00]); on a way between row and hand 1856 steps, the least there 101.0
+MEASURED the same night, a card's turn in one tick on a way to or from a man's hand: over 30 degrees Sal 0 of 6305 steps (0 of them on a tick the way went on), Vince 0 of 1872 steps (0 of them on a tick the way went on), Donnie 0 of 2602 steps (0 of them on a tick the way went on); the most 26.0 degrees at tick 33105, card.37, Vince doing "show his cards"; the most on a tick the way went on 26.0 at tick 33105, card.37, Vince doing "show his cards"
+MEASURED the same night, the show's turn (a card turned face up where it lies in a man's row): steps read Sal 0, Vince 0, Donnie 0; of them with the card standing Sal 0, Vince 0, Donnie 0. A card that left a hand on a path with its way still on it, its turn in one tick as drawn: over 30 degrees Sal 0 of 873 steps, Vince 0 of 818 steps, Donnie 0 of 738 steps; the most 17.1 degrees at tick 50893, card.47, Donnie doing "ask for cards"
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way 222624ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none
+MEASURED rough, seed 2, tick 4702 (Donnie has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 4731 (Sal has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 5011 (Vince has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none 11922ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none
+MEASURED rough, seed 2, the first 20000 ticks drawn at every tick: 25 cards that left a fan on a path (Donnie, Sal, Vince), 318 ticks of them read: the drawn hand's offset changed 0.000 mm in a tick at the most (card.20 at tick 17927, out of Vince's fan since tick 17913); the man's left hold itself went 78.8 mm in a tick at the most meanwhile (Sal's left hold at tick 12868, card.4 out of his fan since tick 12859)
+MEASURED rough, seed 2, tick 5972 (card.8, out of the fan of Donnie): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 6604 (card.10, out of the fan of Sal): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 17920 (card.1, out of the fan of Vince): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none 56903ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt
+MEASURED rough, seed 5, the list read: at tick 52508 5 cards of Donnie's (card.22, card.31, card.34, card.42, card.45) are turned face up where they lay in his row; drawn at every tick from tick 52507 to 52522: the most a card turned in one tick 25.7 degrees (card.22 at tick 52509); each turned on 7 to 7 ticks; its middle off its slot's place on the felt 0.00 mm at the most; its lowest corner -0.00 mm from the felt at the lowest; its middle 31.1 mm over the felt at the highest; from the turn's second tick on, the back and not the face to the player's eyes at 0 card-ticks, the face's side 66.7 degrees off the line to the eyes at the most
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt 21855ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth
+MEASURED, the show's turn in closed form, every slot of the row: the faces are to the player's eyes from the turn's tick Sal 4, Vince 1, Donnie 1 on (of 7)
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn in closed form: from face down to face up about the card's long side in equal steps, the lower edge on the felt 3ms
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth 2ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:07:24
+   Duration  315.99s (transform 2.10s, setup 0ms, import 2.50s, tests 313.31s, environment 0ms)
+VITEST EXIT 0 (124 would be: stopped at 900 s)
+SECONDS BY THE CLOCK 317
+END 6:12:40 PM MT
+after: changes 0
+Headset: UNKNOWN
+ONETEST DONE
+
+=== (1) RUN fansteps.line.aef3b018: the whole of /home/user/prints/b5534.1.fansteps.line.aef3b018.raw.txt, empty lines left out ===
+HEAD aef3b0181bdb6a344c1a5db37426865d429a6946; changes 0; zz_ files 0
+free memory before: 4663 MB free
+COMMAND NO_COLOR=1 timeout -k 5 900 npx vitest run --project unit --reporter=verbose tests/table.fansteps.test.ts
+START 6:12:40 PM MT
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+MEASURED rough, seed 2, the list read (THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.), 71632 ticks, 624805 steps of the men's cards in fan and row, 9959 of them drawn on a way: over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 55.7 mm at tick 26361, card.17, Sal doing "idle"; with the hold's own step over 60 mm 0 (Sal 0, Vince 0, Donnie 0); the largest of all 55.7 mm at tick 26361, card.17, Sal doing "idle"; by action: none; standing cards over 0.15 m from the hold 0; the least face angle of a card not face up 92.0 degrees at tick 41780, card.46, Vince doing "call"
+MEASURED the same night, a standing card's middle from the man's left hold, the farthest ON ITS WAY (the bar 250 mm): Sal 197.5 mm (tick 6086, card.10, "idle", on its way); Vince 100.7 mm (tick 43374, card.14, "show his cards", on its way); Donnie 88.3 mm (tick 61161, card.37, "idle", on its way); AT AN END (the bar 150 mm): Sal 92.5 mm, Vince 87.7 mm, Donnie 70.8 mm; past its bar at 0 steps
+MEASURED the same night, the ways between row and hand: 9139 ticks of a card on such a way, the way stood on 2460 of them (his body's step); it went on while his hold went over 5 mm on 0; the largest step of his hold on a tick a way went on 0.0 mm at 
+MEASURED the same night, the world's own place of the same cards (t.p): steps over 60 mm 0; the largest 43.4 mm at tick 6466, card.17, Vince doing "ask for cards"
+MEASURED the same night, a card not turned face up against the ten places of the seat's box, by man: Sal: under 90 degrees at 0 steps, the least 96.2 (tick 10405, card.4, "look at his cards", on its way, to the place [-0.30, 1.05, 1.00]); on a way between row and hand 5462 steps, the least there 96.2; Vince: under 90 degrees at 0 steps, the least 92.0 (tick 41780, card.46, "call", at an end, to the place [0.30, 1.05, 0.55]); on a way between row and hand 1366 steps, the least there 92.0; Donnie: under 90 degrees at 0 steps, the least 97.0 (tick 59192, card.31, "idle", at an end, to the place [-0.30, 1.05, 1.00]); on a way between row and hand 1856 steps, the least there 101.0
+MEASURED the same night, a card's turn in one tick on a way to or from a man's hand: over 30 degrees Sal 0 of 6305 steps (0 of them on a tick the way went on), Vince 0 of 1872 steps (0 of them on a tick the way went on), Donnie 0 of 2602 steps (0 of them on a tick the way went on); the most 26.0 degrees at tick 33105, card.37, Vince doing "show his cards"; the most on a tick the way went on 26.0 at tick 33105, card.37, Vince doing "show his cards"
+MEASURED the same night, the show's turn (a card turned face up where it lies in a man's row): steps read Sal 0, Vince 0, Donnie 0; of them with the card standing Sal 0, Vince 0, Donnie 0. A card that left a hand on a path with its way still on it, its turn in one tick as drawn: over 30 degrees Sal 0 of 873 steps, Vince 0 of 818 steps, Donnie 0 of 738 steps; the most 17.1 degrees at tick 50893, card.47, Donnie doing "ask for cards"
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way 220439ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none
+MEASURED rough, seed 2, tick 4702 (Donnie has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 4731 (Sal has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 5011 (Vince has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none 11755ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none
+MEASURED rough, seed 2, the first 20000 ticks drawn at every tick: 25 cards that left a fan on a path (Donnie, Sal, Vince), 318 ticks of them read: the drawn hand's offset changed 0.000 mm in a tick at the most (card.20 at tick 17927, out of Vince's fan since tick 17913); the man's left hold itself went 78.8 mm in a tick at the most meanwhile (Sal's left hold at tick 12868, card.4 out of his fan since tick 12859)
+MEASURED rough, seed 2, tick 5972 (card.8, out of the fan of Donnie): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 6604 (card.10, out of the fan of Sal): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 17920 (card.1, out of the fan of Vince): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none 56431ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt
+MEASURED rough, seed 5, the list read: at tick 52508 5 cards of Donnie's (card.22, card.31, card.34, card.42, card.45) are turned face up where they lay in his row; drawn at every tick from tick 52507 to 52522: the most a card turned in one tick 25.7 degrees (card.22 at tick 52509); each turned on 7 to 7 ticks; its middle off its slot's place on the felt 0.00 mm at the most; its lowest corner -0.00 mm from the felt at the lowest; its middle 31.1 mm over the felt at the highest; from the turn's second tick on, the back and not the face to the player's eyes at 0 card-ticks, the face's side 66.7 degrees off the line to the eyes at the most
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt 21267ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth
+MEASURED, the show's turn in closed form, every slot of the row: the faces are to the player's eyes from the turn's tick Sal 4, Vince 1, Donnie 1 on (of 7)
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn in closed form: from face down to face up about the card's long side in equal steps, the lower edge on the felt 4ms
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth 2ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:12:41
+   Duration  312.68s (transform 2.23s, setup 0ms, import 2.60s, tests 309.90s, environment 0ms)
+VITEST EXIT 0 (124 would be: stopped at 900 s)
+SECONDS BY THE CLOCK 314
+END 6:17:54 PM MT
+after: changes 0
+Headset: UNKNOWN
+ONETEST DONE
+
+=== (1) THE ROWS' OWN LINES, trial against line (diff of the MEASURED lines and the rows' states, times cut off) ===
+loosesteps: lines trial 4, line 4; diff trial against line: exit 0, 0 lines
+fansteps: lines trial 22, line 22; diff trial against line: exit 0, 0 lines
+
+=== (2) THE HAND'S OUTLINE, seed 1987, the probe unchanged (sha256 f78d971130a7d961d3dd80554e2819bcaccb1b92f0c6a89a3cc647231df2f2dd, in this branch as zz_handoutline.test.ts.txt) ===
+HEAD 81b224a50209800f7904fcb3a3b79527220c65d8 changes 0 (the probe tests/zz_handoutline.test.ts untracked beside)
+PROBE /home/user/probes/zz_handoutline.test.ts sha256 f78d971130a7d961d3dd80554e2819bcaccb1b92f0c6a89a3cc647231df2f2dd
+COMMAND ZZ_SEED=1987 NO_COLOR=1 npx vitest run --project unit tests/zz_handoutline.test.ts   (by /tmp/probe.sh zz_handoutline /home/user/prints/b5534.2.handoutline.s1987.raw.txt ZZ_SEED=1987)
+START 6:18:00 PM free 4594 MB
+HANDOUTLINE KINDS (src/scenes/table/kinds.ts): roll shape disc, size 66.00 x 54.00 x 54.00 mm; stack shape box, size 134.00 x 6.00 x 63.00 mm; the pot's disc 125.00 mm about (0, 0): 490.9 cm2 (490.2 cm2 by the grid of 2.00 mm); the felt at 740.00 mm; the eye (0, 1.2, 0.898) m
+HANDOUTLINE THE ROLL IN THE FILE public/models/table/table_props.rough.glb, things named with "roll": "tablethingroll" (Mesh): its box 66.00 x 54.00 x 52.65 mm (x, up, z, in the file's own frame); from above its skin covers 34.1 cm2 (280 triangles). How src/scenes/table/draw.ts sizes and turns it was NOT read.
+HANDOUTLINE A MAN: Sal (his wrist 462.14 mm from that seat's middle at tick 1); 2 skinned meshes with a hand or forearm; points of hands 805, of forearms 694, triangles 1325; wrist bones hand_L, hand_R
+HANDOUTLINE A MAN: Vince (his wrist 313.80 mm from that seat's middle at tick 1); 2 skinned meshes with a hand or forearm; points of hands 1438, of forearms 836, triangles 3053; wrist bones hand_L, hand_R
+HANDOUTLINE A MAN: Donnie (his wrist 357.26 mm from that seat's middle at tick 1); 2 skinned meshes with a hand or forearm; points of hands 1181, of forearms 842, triangles 2521; wrist bones hand_L, hand_R
+HANDOUTLINE THE ROLL'S OUTLINE FROM ABOVE BY THE WORLD (footprintOf, tick 1, roll.Donnie.0, its own up 1.0000 of the room's up, its middle 27.00 mm over the felt): 16 corners, 34.66 cm2, 67.29 mm along x by 67.29 mm along z; the circle it is drawn around: radius 33.00 mm, 34.21 cm2; it stands 54.00 mm high. A stack from above: 84.42 cm2, five of them 422.10 cm2.
+HANDOUTLINE THE NIGHT seed 1987: 122309 ticks (last world.tick 122309), over true
+HANDOUTLINE Sal: ticks with his hand over the pot's disc 2456, in 54 visits (5 of them with a stamped stack of his own on its way: pot). THE DISC UNDER HAND AND FOREARM, the most: from above 144.1 cm2 (tick 19736); from the eyes, thrown on the felt, 5.6 cm2 (tick 30028); of the disc's 490.2 cm2. The hand's lowest point over the felt on those ticks: least 7.05 mm, middle 43.52 mm, most 174.34 mm (a roll stands 54.00 mm).
+HANDOUTLINE Sal: THE HAND ALONE (one hand, no forearm), on the 4580 hand-ticks it is over the pot's disc (right 2420, left 2160; ticks with both hands over 2124), a grid of 2.00 mm, 800.00 mm square about (0, 0):
+HANDOUTLINE Sal: FROM ABOVE, ITS WHOLE OUTLINE: least 174.0 cm2 (tick 20104), middle 261.0 cm2, most 265.6 cm2 (tick 71587, hand R), the most is 62.9 of 100 of the five stacks' 422.10 cm2
+HANDOUTLINE Sal: FROM ABOVE, THE PART OF IT OVER THE DISC: least 0.0 cm2 (tick 20104), middle 35.2 cm2, most 144.1 cm2 (tick 19739, hand R), the most is 34.1 of 100 of the five stacks' 422.10 cm2
+HANDOUTLINE Sal: FROM THE EYES THROWN ON THE FELT, ITS WHOLE OUTLINE: least 0.0 cm2 (tick 8228), middle 109.3 cm2, most 528.4 cm2 (tick 108207, hand L), the most is 125.2 of 100 of the five stacks' 422.10 cm2
+HANDOUTLINE Sal: FROM THE EYES THROWN ON THE FELT, THE PART OVER THE DISC: least 0.0 cm2 (tick 8220), middle 0.0 cm2, most 5.6 cm2 (tick 30031, hand L), the most is 1.3 of 100 of the five stacks' 422.10 cm2
+HANDOUTLINE Sal: FROM ABOVE, BOTH HANDS AND FOREARMS OF HIS INSIDE THE GRID (no bar, for the size): least 323.9 cm2 (tick 8444), middle 795.8 cm2, most 799.0 cm2 (tick 108255, hand L), the most is 189.3 of 100 of the five stacks' 422.10 cm2
+HANDOUTLINE Vince: ticks with his hand over the pot's disc 0, in 0 visits (0 of them with a stamped stack of his own on its way: none). THE DISC UNDER HAND AND FOREARM, the most: from above -0.0 cm2 (tick 0); from the eyes, thrown on the felt, -0.0 cm2 (tick 0); of the disc's 490.2 cm2. The hand's lowest point over the felt on those ticks: least none mm, middle NaN mm, most none mm (a roll stands 54.00 mm).
+HANDOUTLINE Vince: THE HAND ALONE (one hand, no forearm), on the 0 hand-ticks it is over the pot's disc (right 0, left 0; ticks with both hands over 0), a grid of 2.00 mm, 800.00 mm square about (0, 0):
+HANDOUTLINE Vince: FROM ABOVE, ITS WHOLE OUTLINE: none
+HANDOUTLINE Vince: FROM ABOVE, THE PART OF IT OVER THE DISC: none
+HANDOUTLINE Vince: FROM THE EYES THROWN ON THE FELT, ITS WHOLE OUTLINE: none
+HANDOUTLINE Vince: FROM THE EYES THROWN ON THE FELT, THE PART OVER THE DISC: none
+HANDOUTLINE Vince: FROM ABOVE, BOTH HANDS AND FOREARMS OF HIS INSIDE THE GRID (no bar, for the size): none
+HANDOUTLINE Donnie: ticks with his hand over the pot's disc 0, in 0 visits (0 of them with a stamped stack of his own on its way: none). THE DISC UNDER HAND AND FOREARM, the most: from above -0.0 cm2 (tick 0); from the eyes, thrown on the felt, -0.0 cm2 (tick 0); of the disc's 490.2 cm2. The hand's lowest point over the felt on those ticks: least none mm, middle NaN mm, most none mm (a roll stands 54.00 mm).
+HANDOUTLINE Donnie: THE HAND ALONE (one hand, no forearm), on the 0 hand-ticks it is over the pot's disc (right 0, left 0; ticks with both hands over 0), a grid of 2.00 mm, 800.00 mm square about (0, 0):
+HANDOUTLINE Donnie: FROM ABOVE, ITS WHOLE OUTLINE: none
+HANDOUTLINE Donnie: FROM ABOVE, THE PART OF IT OVER THE DISC: none
+HANDOUTLINE Donnie: FROM THE EYES THROWN ON THE FELT, ITS WHOLE OUTLINE: none
+HANDOUTLINE Donnie: FROM THE EYES THROWN ON THE FELT, THE PART OVER THE DISC: none
+HANDOUTLINE Donnie: FROM ABOVE, BOTH HANDS AND FOREARMS OF HIS INSIDE THE GRID (no bar, for the size): none
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  376.59s (transform 2.40s, setup 0ms, import 2.85s, tests 373.56s, environment 0ms)
+EXIT 0
+END 6:24:18 PM
+after: changes 0, zz 0
+PROBE DONE
+
+NOT A MEASURE, as on seed 2: the lines 'FROM THE EYES THROWN ON THE FELT, ITS WHOLE OUTLINE' are cut off at the
+grid's edge: UNKNOWN. The player's own hand is not in this scene: NOT READ.
