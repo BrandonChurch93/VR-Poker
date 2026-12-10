@@ -1,0 +1,98 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_alike_and_bright_inside_the_eyes_box.py",
+ "fileStill": {
+  "file": "/dev/shm/rr3/t8/cards.film.gl/named.film.rest.png",
+  "sha256": "0f7abb2d6c7038c76a2675599a00b654f7e6700a16a82b0c348946f0a7275ff3"
+ },
+ "markedStill": {
+  "file": "/dev/shm/rr3/t8/cards.film.gl/wb.film.rest.png",
+  "sha256": "dedb34cb81c160b6a334d7026a3c0f68772e115c55352e97f50dfe1d1ac8b9af"
+ },
+ "alikeWithin": 2,
+ "boxes": [
+  {
+   "boxPx": [
+    495,
+    379,
+    508,
+    392
+   ],
+   "pxThatDiffer": 156,
+   "pxAlikeInsideTheBallsPx": 1,
+   "overLum": {
+    "120": {
+     "px": 1,
+     "columns": [
+      507
+     ],
+     "mostLum": 226.9
+    },
+    "150": {
+     "px": 1,
+     "columns": [
+      507
+     ],
+     "mostLum": 226.9
+    },
+    "180": {
+     "px": 1,
+     "columns": [
+      507
+     ],
+     "mostLum": 226.9
+    },
+    "200": {
+     "px": 1,
+     "columns": [
+      507
+     ],
+     "mostLum": 226.9
+    }
+   }
+  },
+  {
+   "boxPx": [
+    568,
+    381,
+    597,
+    393
+   ],
+   "pxThatDiffer": 289,
+   "pxAlikeInsideTheBallsPx": 15,
+   "overLum": {
+    "120": {
+     "px": 4,
+     "columns": [
+      575,
+      576
+     ],
+     "mostLum": 240.5
+    },
+    "150": {
+     "px": 4,
+     "columns": [
+      575,
+      576
+     ],
+     "mostLum": 240.5
+    },
+    "180": {
+     "px": 4,
+     "columns": [
+      575,
+      576
+     ],
+     "mostLum": 240.5
+    },
+    "200": {
+     "px": 4,
+     "columns": [
+      575,
+      576
+     ],
+     "mostLum": 240.5
+    }
+   }
+  }
+ ]
+}

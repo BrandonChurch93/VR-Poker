@@ -85,3 +85,42 @@ stays unspent. No box, bar, pin or limit is moved; no row reworded.
 Rows that read NOT MET on both trees alike (by name, not new): ball
 px rough over film at the laugh; the corner's black; the ear's pale
 rim, wedge and dash; the rough lids at the laugh on my tree.
+
+## Swiftshader, one draw, tip beside own (MEASURED, jobs 1094 and 1098)
+
+| row | tip ss | own | on the tip |
+|---|---|---|---|
+| named file, far eye dark, film | named 82, file 82, set inside 0 | 91, 92 | MET |
+| lid edge, held, film | (444, 1.0, 1.0, 0), (470, 1.0, 1.0, 0) | (419, 1.0, 1.0, 0), (510, 1.0, 1.0, 0) | MET |
+| lid edge, held, rough | (451, 1.0, 1.0, 0), (480, 1.0, 2.0, 0) | (397, 1.0, 1.0, 0), (492, 0.5, 1.0, 0) | NOT MET on ss alone: near eye's upper edge 2.0 at column 711 (gl 1.0) |
+| lid edge, laugh, film 26.3 | (195, 1.0, 2.0, 0), (243, 1.0, 1.0, 0) | (183, 1.0, 2.0, 0), (245, 1.0, 2.0, 0) | MET |
+| lid edge, laugh, film 13.3 | (851, 1.0, 1.0, 0), (1013, 0.0, 1.0, 0) | (768, 1.0, 2.0, 0), (1002, 1.0, 1.0, 0) | MET |
+| lid edge, laugh, rough 26.3 | (238, 1.0, 2.0, 0), (235, 0.0, 1.0, 0) | (216, 0.0, 2.0, 0), (256, 2.0, 2.0, 2) | inside the bar on this draw; own NOT MET by name |
+| lid edge, laugh, rough 13.3 | (1012, 0.0, 1.0, 0), (997, 0.0, 1.0, 0) | (881, 1.0, 1.0, 0), (1067, 3.0, 3.0, 9) | inside the bar on this draw; own NOT MET by name |
+| ball px, rough over film, laugh 26.3 | 1.221, 0.967 | 1.18, 1.045 | NOT MET by name (both trees) |
+| ball px, rough over film, laugh 13.3 | 1.189, 0.984 | 1.147, 1.065 | NOT MET by name (both trees) |
+| cards look, far eye, two px inside the ends, rough | 10 columns, 1.0, 3.0, crossed 6 | 10 columns, 1.0, 0.5, 0 | NOT MET (as on gl) |
+| cards look, ball seen away from the opening, rough | 3 | 2 | NOT MET on both trees |
+| blink, ball px showing, rough | 2, 1 | 1, 0 | NOT MET on ss (gl 0, 0) |
+| ear: pale rim, rough | file 6.86, his 25.73; lines 27 of 36; columns 0 of 3 | file 7.06, his 24.68; 28 of 37; 0 of 2 | NOT MET by name (both trees) |
+| ear: wedge lum, head over his | 0.7634 | 0.7634 | NOT MET by name (both trees) |
+| ear: dash dark px | 25, his 0 | 35, his 0 | NOT MET by name (both trees) |
+| ear: bar bright px | 0, his 8 | 0, his 5 | MET |
+
+The corner's black was read on gl alone (its row names one drawer).
+The cards look and the blink on film, swiftshader: added when job
+1098 ends.
+
+## The reader px_alike_and_bright_inside_the_eyes_box.py (193138884)
+
+MEASURED on the tip's cards stills, gl: far eye's box 495,379,508,392:
+rough 160 px differ between the file's still and the marked copy's,
+0 px alike inside them; film 156 differ, 1 alike (column 507, lum
+over 200). Near eye's box 568,381,597,393: rough 288 differ, 3 alike
+(column 576); film 289 differ, 15 alike, 4 of them over lum 120
+(columns 575, 576). Its rule asks ball px on both sides of a px, so
+it does not catch a speck at the ball's end beside the nose: the far
+eye's speck on rough stays UNKNOWN by measure.
+With every differing px taken as ball (lid_page_rows.py) the far eye
+reads, gl: rough 144 px, 1.5, 0.5, crossed 5; film 140 px, 1.0, 1.0,
+crossed 4. The near eye reads crossed 0 on both.

@@ -1,0 +1,86 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_alike_and_bright_inside_the_eyes_box.py",
+ "fileStill": {
+  "file": "/dev/shm/rr3/t8/cards.rough.gl/named.rough.rest.png",
+  "sha256": "6ecae7a9bb91e804a867265ae7e12d899383394d7c863dd9f109650adc309a24"
+ },
+ "markedStill": {
+  "file": "/dev/shm/rr3/t8/cards.rough.gl/wb.rough.rest.png",
+  "sha256": "0217cb3c4ac674f2f868c71248a7860f9c0a710f445cb3805fc39d17b6748ab9"
+ },
+ "alikeWithin": 2,
+ "boxes": [
+  {
+   "boxPx": [
+    495,
+    379,
+    508,
+    392
+   ],
+   "pxThatDiffer": 160,
+   "pxAlikeInsideTheBallsPx": 0,
+   "overLum": {
+    "120": {
+     "px": 0,
+     "columns": [],
+     "mostLum": null
+    },
+    "150": {
+     "px": 0,
+     "columns": [],
+     "mostLum": null
+    },
+    "180": {
+     "px": 0,
+     "columns": [],
+     "mostLum": null
+    },
+    "200": {
+     "px": 0,
+     "columns": [],
+     "mostLum": null
+    }
+   }
+  },
+  {
+   "boxPx": [
+    568,
+    381,
+    597,
+    393
+   ],
+   "pxThatDiffer": 288,
+   "pxAlikeInsideTheBallsPx": 3,
+   "overLum": {
+    "120": {
+     "px": 3,
+     "columns": [
+      576
+     ],
+     "mostLum": 242.1
+    },
+    "150": {
+     "px": 3,
+     "columns": [
+      576
+     ],
+     "mostLum": 242.1
+    },
+    "180": {
+     "px": 3,
+     "columns": [
+      576
+     ],
+     "mostLum": 242.1
+    },
+    "200": {
+     "px": 3,
+     "columns": [
+      576
+     ],
+     "mostLum": 242.1
+    }
+   }
+  }
+ ]
+}
