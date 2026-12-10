@@ -1,0 +1,5 @@
+v101B_f13 film wide before: root 822 MB, /dev/shm 2749 MB, load 1.31, mem 5547 MB, 11:17:53 PM; head 80d6a64de552
+guard ok load 1.31 mem 5543 06:17:53
+v101B_f13 film wide: 66 s; /dev/shm/mi/lit/v101B_f13/vince_film_cam_aaWidest.png 
+192 bake.film.note;147 log.film.wide.txt;964965 vince_film_cam_aaWidest.png;
+v101B_f13 film wide after: root 822 MB, /dev/shm 2748 MB, 11:18:59 PM
