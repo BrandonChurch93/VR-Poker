@@ -1,0 +1,57 @@
+ON THE 3 SEAT PAIRS: THE FIRST ANSWER OF THE STEP, WHOLE, AND WHAT BRINGS THE EARLIER ONE
+Written 10:41 AM MT, Dec 10, by the men's glass holds' builder, after pairsseat.read.txt (its NOT READ). Read only; nothing built,
+no mend named.
+
+WHAT THIS IS. Two counts on the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099, each plus one probe file, not proofs:
+  probes/zz.pairsfirst.test.ts.txt: tsc exit 0; 2 passed of 2; 217 s; free 2,094 MB before and after, 2,039 in the run; load
+    before 0.34 0.71 0.88. Things of the earlier first asking put into the later one ALONE.
+  probes/zz.pairsfirst2.test.ts.txt: tsc exit 0; 2 passed of 2; 214 s; free 2,094 MB before and after, 2,039 in the run; load
+    before 0.89 0.97 0.96. The same, with things put in TOGETHER.
+Of each of the 9 second askings that differ (pairsseat.read.txt) the FIRST asking of the same step is taken on both draws,
+its whole answer held and compared leaf by leaf. The faces' turnAt and faceAt are watched, not changed.
+
+MEASURED (Donnie; seed 2 tick 8,628; seed 3 ticks 33,576 and 58,968):
+  seed 2 tick 8,628, the step's tick 8,607 (faceAt): 13 leaves of the first answer differ; the head's pitch 0.126260 then 0.094469 rad (1.8215 degrees); the line's state "playing" then "cut";
+      the line's files with his slice's lineId, together, bring the WHOLE earlier answer.
+  seed 2 tick 8,628, the step's tick 8,616 (turnAt): the whole first answer is the same on both draws (0 leaves).
+  seed 2 tick 8,628, the step's tick 8,612 (turnAt): 1 leaves of the first answer differ; the head's pitch 0.092093 then 0.094469 rad (0.1361 degrees);
+      the line's files with his slice's lineId, together, bring the WHOLE earlier answer.
+  seed 3 tick 33,576, the step's tick 33,451 (faceAt): 13 leaves of the first answer differ; the head's pitch 0.114148 then 0.059414 rad (3.1360 degrees); the line's state "playing" then "cut";
+      the line's files with his slice's lineId, together, bring the WHOLE earlier answer.
+  seed 3 tick 33,576, the step's tick 33,556 (turnAt): 1 leaves of the first answer differ; the head's pitch 0.086462 then 0.094469 rad (0.4587 degrees);
+      the line's files with his slice's lineId, together, bring the WHOLE earlier answer.
+  seed 3 tick 33,576, the step's tick 33,552 (turnAt): 1 leaves of the first answer differ; the head's pitch 0.103518 then 0.094469 rad (0.5185 degrees);
+      the line's files with his slice's lineId, together, bring the WHOLE earlier answer.
+  seed 3 tick 58,968, the step's tick 58,935 (faceAt): 12 leaves of the first answer differ; the head's pitch 0.137342 then 0.094469 rad (2.4565 degrees); the line's state "playing" then "cut";
+      the line's files with his slice's lineId, together, bring the WHOLE earlier answer.
+  seed 3 tick 58,968, the step's tick 58,956 (turnAt): 1 leaves of the first answer differ; the head's pitch 0.086462 then 0.094469 rad (0.4587 degrees);
+      the line's files with his slice's lineId, together, bring the WHOLE earlier answer.
+  seed 3 tick 58,968, the step's tick 58,952 (turnAt): 1 leaves of the first answer differ; the head's pitch 0.103518 then 0.094469 rad (0.5185 degrees);
+      the line's files with his slice's lineId, together, bring the WHOLE earlier answer.
+
+ALL 9 (MEASURED):
+  1. Asked again, each first asking gives its own whole answer again: 9 of 9, both draws.
+  2. The line's file handed over: a file on the step before, NONE on the pair's tick, 9 of 9; the last line's file a file on
+     both; the seat of the first asking the same on both, 9 of 9.
+  3. The whole first answer differs on 8 of the 9, in the head's pitch on all 8 (on the three askings for the step before the
+     action's first also in the face's shapes and the line's state, 12 or 13 leaves; on the five turnAt askings in the head's
+     pitch alone). On 1 of the 9 (seed 2, the step's tick 8,616) the whole first answer is the same.
+  4. NOTHING put in alone brings the whole earlier answer, 9 of 9: not the line's files, not the world, not his slice's lineId
+     (the world alone and his lineId alone give a third answer on the three faceAt askings, the later answer on the turnAt ones).
+  5. TOGETHER, the line's files and his slice's lineId bring the WHOLE earlier answer on 8 of 8. The line's files with the
+     talk do not (the later answer, 8 of 8); his slice's line things without the files do not (8 of 8).
+
+STATED, by file read on the trial: src/scenes/donnie/built/man.ts line 335 hands the faces the line's file of his slice's
+lineId as it is on the tick drawn; src/faces/line.ts line 50 reads the line's state from his slice of the world passed in;
+src/faces/face.ts lines 210 and 365 take the head's accents from the line's file while its state is playing or over.
+
+SO, for these 3 pairs, MEASURED end to end as far as the probes hold: his own line leaves his slice between the two draws; a
+step read back after that is asked with no line's file and under a slice with no lineId; its first answer has another head's
+pitch (up to 3.14 degrees); that answer is laid on the bones, the eyes stand 0.0007 to 8.41 mm elsewhere (pairsseat.read.txt),
+and the second asking, from that seat, gives another turn (pairsinput.read.txt, pairsinput6.read.txt: by 0.0001 to 0.0055
+degrees on these three pairs' askings). On the one asking whose first answer is the same the seat still stands 0.0007 mm
+elsewhere: by which way is NOT READ (the first answer is paced before it is laid on the bones; the paced answer was not held).
+No mend is named. The files are the men's builder's and the faces' owner's; nothing was written in either.
+
+NOT READ: the paced first answer as it is laid on the bones; the 8 first-action pairs of the 17; Vince on such a pair (all 3
+are Donnie's).

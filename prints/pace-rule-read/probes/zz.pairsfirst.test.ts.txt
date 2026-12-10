@@ -1,0 +1,167 @@
+// zz.pairsfirst: zz.pairsseat's nights; of each differing second asking, the FIRST asking of the same step on both draws: its whole answer
+// leaf by leaf, and each thing of the earlier first asking put into the later one, alone. Nothing of the game is changed.
+// (from) zz.pairsseat: on the 3 pairs whose first differing asking is brought by the seat alone (Donnie), which part of the seat is other,
+// and whether what is posed for the step's tick (performanceAt, enteredOf, the reach's drawnOf) is other between the two draws,
+// with each thing of his slice of the earlier draw put in alone. Nothing of the game is changed.
+// SCRATCH PROBE zz.pairsinput (after pairs9.read.txt; the men's glass and holds builder, Dec 10, 2026): on three of the 9
+// later pairs, WHICH thing handed to the faces makes the read under a look KEPT differ from the read under the same look
+// while it was ON. The men are drawn as zz.pairs9 draws them (rough, by steps, on every tick, the reach registered). The
+// faces' `turnAt` and `faceAt` are watched, not changed: on the step before the pair (tick T - 4) and on the pair's tick T
+// every asking for the man is held (the world, the seat and the body copied). An asking on T is matched to the asking on
+// T - 4 for the same step's tick (and the same place among the askings for that tick). For the first askings that differ,
+// each thing of the EARLIER asking is put into the LATER one, one at a time, and the faces asked again. A count on the
+// trial plus one probe file, not a proof. Nothing of src/ is changed.
+import { describe, expect, it, vi } from "vitest";
+
+const H = vi.hoisted(() => {
+  interface Call { fn: string; at: number; input: Record<string, unknown>; yaw: number; headYaw: number; out: unknown }
+  type Fn = (i: unknown) => { shoulders: { yaw: number }; head: { yaw: number } };
+  const P = { on: false, who: "", calls: [] as Call[], real: {} as Record<string, Fn> };
+  return { P };
+});
+vi.mock("../src/faces/face", async (importOriginal) => {
+  const m = (await importOriginal()) as Record<string, unknown>;
+  const wrap = (fn: string) => {
+    const orig = m[fn] as (i: unknown) => { shoulders: { yaw: number }; head: { yaw: number } };
+    H.P.real[fn] = orig;
+    return (input: Record<string, unknown>): unknown => {
+      const out = orig(input);
+      if (H.P.on && input.man === H.P.who) H.P.calls.push({ fn, at: input.tick as number, input: { ...input, world: structuredClone(input.world), seat: structuredClone(input.seat), body: structuredClone(input.body) }, yaw: out.shoulders.yaw, headYaw: out.head.yaw, out: structuredClone(out) });
+      return out;
+    };
+  };
+  return { ...m, turnAt: wrap("turnAt"), faceAt: wrap("faceAt") };
+});
+
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { enteredOf } from "../src/scenes/donnie/built/played";
+import { registerReach } from "../src/scenes/men/reach";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+
+type Who = "Vince" | "Donnie";
+type Rec = Record<string, unknown>;
+type Call = (typeof H.P.calls)[number];
+interface Man { drawAt(world: World, tick: number): unknown }
+const K = 4;
+const j = (x: unknown): string => JSON.stringify(x) ?? "undefined";
+const NIGHTS: readonly { seed: number; pairs: readonly { who: Who; T: number }[] }[] = [
+  { seed: 2, pairs: [{ who: "Donnie", T: 8628 }] },
+  { seed: 3, pairs: [{ who: "Donnie", T: 33576 }, { who: "Donnie", T: 58968 }] },
+];
+
+describe("probe: which thing handed to the faces makes a read under a kept look differ from the read under the same look on", () => {
+  for (const night of NIGHTS) it(`reads what is posed for the step's tick on both draws: seed ${night.seed}`, async () => {
+    await readTheList();
+    let cases = 0;
+    {
+      const run = startNight({ preset: "night.first", seed: night.seed, mode: "capture", autoplay: true });
+      const held = new Map<string, unknown>();
+      const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+      const offs: (() => void)[] = [];
+      const make = async (who: Who): Promise<Man> => {
+        const f = who.toLowerCase();
+        const b = await parseGlb(repoPath("public", "assets", "men", `${f}-body.rough.glb`));
+        const h = await parseGlb(repoPath("public", "assets", "men", `${f}-head.rough.glb`));
+        const o = { config, body: b.scene, animations: b.animations, tier: "rough", head: headOf(who, "rough", h.scene), lines, stepped: true } as never;
+        if (who === "Donnie") {
+          const m = joinDonnie(o); seatDonnie(m, config);
+          const r = reachDonnie(m, config);
+          if (!r) throw new Error("Donnie: no reach");
+          offs.push(registerReach(r));
+          return m as unknown as Man;
+        }
+        const m = joinVince(o); seatVince(m, config);
+        const r = reachVince(m, config);
+        if (!r) throw new Error("Vince: no reach");
+        offs.push(registerReach(r));
+        return m as unknown as Man;
+      };
+      const men: { who: Who; man: Man }[] = [];
+      for (const who of ["Vince", "Donnie"] as const) men.push({ who, man: await make(who) });
+      const w = run.engine.world as World;
+      const last = Math.max(...night.pairs.map((p) => p.T));
+      const before = new Map<string, Call[]>();
+      const slices = new Map<string, unknown>(), worlds = new Map<string, unknown>();
+      for (; !w.game.over && w.tick <= last; run.engine.step(1)) {
+        for (const a of men) {
+          const mine = night.pairs.filter((p) => p.who === a.who && (p.T === w.tick || p.T - K === w.tick));
+          H.P.on = mine.length > 0; H.P.who = a.who; H.P.calls = [];
+          a.man.drawAt(w, w.tick);
+          H.P.on = false;
+          const calls = H.P.calls;
+          for (const p of mine) {
+            const key = `${p.who}.${p.T}`;
+            if (p.T - K === w.tick) { before.set(key, calls); slices.set(key, structuredClone(w.men[p.who])); worlds.set(key, structuredClone(w)); continue; }
+            cases++;
+            const A = before.get(key) ?? [];
+            const tag = `PAIRSFIRST seed ${night.seed} ${p.who} tick ${p.T}`;
+            const place = (list: Call[]): Map<Call, string> => {
+              const n = new Map<string, number>(), out = new Map<Call, string>();
+              for (const c of list) { const k = `${c.fn} ${c.at}`; const i = n.get(k) ?? 0; n.set(k, i + 1); out.set(c, `${k} #${i}`); }
+              return out;
+            };
+            const pa = place(A), pb = place(calls);
+            const byPlace = new Map<string, Call>();
+            for (const c of A) byPlace.set(pa.get(c)!, c);
+            let matched = 0;
+            const differ: { ka: Call; kb: Call; n: number }[] = [];
+            calls.forEach((kb, n) => {
+              const ka = byPlace.get(pb.get(kb)!);
+              if (!ka) return;
+              matched++;
+              if (!Object.is(ka.yaw, kb.yaw) || !Object.is(ka.headYaw, kb.headYaw)) differ.push({ ka, kb, n });
+            });
+            const sA = slices.get(key) as Rec, sB = structuredClone(w.men[p.who]) as unknown as Rec;
+            const wA = worlds.get(key) as never, wB = w as never;
+            const m = a.man as unknown as { names: ReadonlySet<string>; reach: { drawnOf(world: never, s: never, now: never, entered: (of?: never) => unknown): unknown } };
+            const fields = Object.keys({ ...sA, ...sB }).filter((f) => j(sA[f]) !== j(sB[f]));
+            const leaves = (x: unknown, y: unknown, path: string, out: string[]): string[] => {
+              if (j(x) === j(y)) return out;
+              if (x && y && typeof x === "object" && typeof y === "object") { for (const k of Object.keys({ ...(x as Rec), ...(y as Rec) })) leaves((x as Rec)[k], (y as Rec)[k], path ? `${path}.${k}` : k, out); return out; }
+              out.push(`${path}: earlier ${j(x).slice(0, 70)} later ${j(y).slice(0, 70)}`);
+              return out;
+            };
+            const tellOf = (name: string, of: (s: Rec, world: never) => unknown): string => {
+              const xa = of(sA, wA), xb = of(sB, wB);
+              if (j(xa) === j(xb)) return `${name} the same`;
+              const alone = fields.filter((f) => j(of({ ...sB, [f]: sA[f] }, wB)) === j(xa));
+              const worldAlone = j(of(sB, wA)) === j(xa);
+              const d = leaves(xa, xb, "", []);
+              return `${name} OTHER (${d.length} leaves differ; the first: ${d.slice(0, 4).join(" | ")}); of his slice put in alone, bringing the earlier: [${alone.join(", ")}]; the earlier world alone ${worldAlone ? "brings the earlier" : "does not"}`;
+            };
+            console.log(`${tag}: the action ${j(sB.action)} since ${j(sB.actionSince)}; askings on tick ${p.T - K}: ${A.length}, on tick ${p.T}: ${calls.length}; matched ${matched}; of them ${differ.length} differ; his slice differs in: ${fields.join(", ")}; lineId earlier ${j(sA.lineId)} later ${j(sB.lineId)}, lastLineId earlier ${j(sA.lastLineId)} later ${j(sB.lastLineId)}, lineAtStart earlier ${j(sA.lineAtStart)} later ${j(sB.lineAtStart)}; ${tellOf("what came in (enteredOf)", (s) => enteredOf(s as never, K, m.names))}`);
+            for (const { kb, n } of differ.slice(0, 3)) {
+              const first = `${kb.fn} ${kb.at} #0`;
+              const a0 = byPlace.get(first), b0 = calls.find((c) => pb.get(c) === first);
+              if (!a0 || !b0) { console.log(`${tag} ASKING ${n + 1} (${pb.get(kb)}): NO first asking of the step on one of the draws`); continue; }
+              const real = H.P.real[kb.fn]! as unknown as (input: unknown) => unknown;
+              const d = leaves(a0.out, b0.out, "", []);
+              const tell = (input: unknown): string => {
+                const o = real(input);
+                if (j(o) === j(b0.out)) return "";
+                if (j(o) === j(a0.out)) return "brings the WHOLE earlier answer";
+                return `another answer (${leaves(a0.out, o, "", []).length} leaves from the earlier, ${leaves(o, b0.out, "", []).length} from the later)`;
+              };
+              const again = j(real(b0.input)) === j(b0.out) && j(real(a0.input)) === j(a0.out);
+              const wa = a0.input.world as Rec, wb = b0.input.world as Rec;
+              const top: [string, unknown][] = [["the line's files", { ...b0.input, performance: a0.input.performance, lastPerformance: a0.input.lastPerformance }], ["the line's file alone", { ...b0.input, performance: a0.input.performance }], ["the last line's file alone", { ...b0.input, lastPerformance: a0.input.lastPerformance }], ["the seat", { ...b0.input, seat: a0.input.seat }], ["the body's numbers", { ...b0.input, body: a0.input.body }], ["the world", { ...b0.input, world: wa }]];
+              const topSaid = top.map(([name, input]) => ({ name, t: tell(input) })).filter((x) => x.t).map((x) => `${x.name} ${x.t}`);
+              const ma = (wa.men as Record<string, Rec>)[p.who]!, mb = (wb.men as Record<string, Rec>)[p.who]!;
+              const hisSaid = Object.keys({ ...ma, ...mb }).filter((f) => j(ma[f]) !== j(mb[f])).map((f) => ({ f, t: tell({ ...b0.input, world: { ...wb, men: { ...(wb.men as Rec), [p.who]: { ...mb, [f]: ma[f] } } } }) })).filter((x) => x.t).map((x) => `${x.f} ${x.t}`);
+              const has = (x: unknown): string => (x ? "a file" : "none");
+              console.log(`${tag} ASKING ${n + 1} of ${calls.length} (${pb.get(kb)}): THE FIRST ASKING OF ITS STEP (${first}): asked again each gives its own answer again: ${again ? "yes" : "NO"}; the line's file handed over: earlier ${has(a0.input.performance)}, later ${has(b0.input.performance)}; the last line's file: earlier ${has(a0.input.lastPerformance)}, later ${has(b0.input.lastPerformance)}; the seat ${j(a0.input.seat) === j(b0.input.seat) ? "the same" : "OTHER"}; ITS WHOLE ANSWER: ${d.length} leaves differ${d.length ? `: ${d.slice(0, 12).join(" | ")}` : ""}; PUT INTO THE LATER FIRST ASKING ALONE: [${topSaid.join("; ")}]; OF HIS SLICE: [${hisSaid.join("; ")}]`);
+            }
+          }
+        }
+      }
+      for (const off of offs) off();
+    }
+    expect(cases).toBe(night.pairs.length);
+  }, 600_000);
+});
