@@ -1,0 +1,16 @@
+K8PART seed 8, line 0f22bc1a against trial ba2ed3ab: card-ticks that differ 32
+  18 card-ticks: money under its middle differs
+  11 card-ticks: money under another part of it differs
+  3 card-ticks: no money under any part of it on either tree, in the air on both
+  runs 10, by what lies under the card on the run's first tick: {'money under its middle differs': 10}
+  run: card.23 from tick 77585: money under its middle differs; height line 824.150 trial 830.150 mm (table/table)
+  run: card.40 from tick 85803: money under its middle differs; height line 873.849 trial 878.150 mm (air/table)
+  run: card.41 from tick 76222: money under its middle differs; height line 843.547 trial 848.150 mm (air/table)
+  run: card.41 from tick 77585: money under its middle differs; height line 824.150 trial 818.150 mm (table/table)
+  run: card.42 from tick 76222: money under its middle differs; height line 845.451 trial 848.150 mm (air/table)
+  run: card.42 from tick 85804: money under its middle differs; height line 876.452 trial 885.102 mm (air/air)
+  run: card.42 from tick 102785: money under its middle differs; height line 841.364 trial 842.150 mm (air/table)
+  run: card.43 from tick 108451: money under its middle differs; height line 818.150 trial 824.150 mm (table/table)
+  run: card.48 from tick 85803: money under its middle differs; height line 874.582 trial 878.150 mm (air/table)
+  run: card.50 from tick 85803: money under its middle differs; height line 876.086 trial 878.150 mm (air/table)
+  the most a card's height differs on such a tick: 11.848 mm; place from above or turn not the same: 0 card-ticks
