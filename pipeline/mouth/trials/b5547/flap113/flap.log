@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 /dev/shm/c113
+
+stdout | tests/scene.sal.laugh-flap.browser.test.ts > scene.sal.laugh-flap (B2204) > shows 0 px of skin flap occluding the cigar barrel inside the mouth opening at Sal's laugh on both tiers
+[laugh-flap] film: flapPx=0 (cigarPxInBox=2992, box=[367..454, 190..223])
+[laugh-flap] rough: flapPx=0 (cigarPxInBox=2992, box=[367..454, 190..223])
+
+ ✓  browser  tests/scene.sal.laugh-flap.browser.test.ts (1 test) 117326ms
+     ✓ shows 0 px of skin flap occluding the cigar barrel inside the mouth opening at Sal's laugh on both tiers  117324ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  02:16:32
+   Duration  118.27s (transform 84ms, setup 0ms, import 656ms, tests 117.33s, environment 0ms)
+
+JSON report written to /dev/shm/mi/flap113/flap.json
