@@ -1,0 +1,27 @@
+THE TOOTHPICK'S REST PLACE: a trial's bars, written before any tool or make exists. Clock read 5:36:29 PM MT, Dec 9.
+Lead's B5511 (2): "If the forecast clears (ii) and turns no green row red: build on scratch, test first." B5060 (2) stands: OWN_POSE.Vince and src/faces untouched.
+
+THE ONE CHANGE: in each tier's head file the node "toothpick" has its translation moved by (-4.03, +5.96, -3.88) mm (the same in both tiers).
+Nothing else: no point, shape, colour, triangle, picture, ride (extras.rideM), mesh or other node.
+
+WHERE THE FORECAST COMES FROM: a sum (Report 82, 5:35 PM): a copy of tests/faces.head.vince.test.ts whose stickOf takes the move from outside; the placed pair
+(film ce2108cb, rough b8de1b3f) in the game's tree a47f466e. No file was made for it.
+
+THE BARS (each MET or NOT MET; none is reworded after its number is read; the test's rows keep the test's own bars, none is moved here):
+T1  row (i), the stick beside F2's in its four cells, read by the test itself on the make: every cell's thick, outside and slope true, both tiers.
+    Forecast: MET on both (film outside 0.325, 0.427, 0.419, 0.409; rough 0.334, 0.461, 0.438, 0.442).
+T2  row (ii), the laugh with jawOpen 0.50: from -0.3 mm to +0.5 mm clear of the lower jaw's skin, both tiers. Forecast: MET (film +0.37, rough -0.07).
+T3  row (iii), the middle line through no tooth that shows at any tenth of the rise. Forecast: NOT MET on both (film 1, 2, 2 places at 0.3, 0.4, 0.5; rough 1, 2
+    at 0.3, 0.4). The trial is made knowing this; the row stays NOT MET by name and is not claimed.
+T4  row (iv), the inner end hidden from the seat at every tenth (0 of 13). Forecast: MET on film; NOT MET on rough (4, 8, 13 of 13 at 0.8, 0.9, 1.0).
+T5  row (v), the four closed faces: upper, lower and free true, both tiers. Forecast: MET on both.
+T6  tests/faces.head.vince.test.ts whole, alone, on the make: no row that is green with the placed pair (31 passed, 11 failed, 5 expected fail of 47) is red
+    with the make. Forecast: 38 passed, 4 failed, 5 expected fail.
+T7  pick_hold.py (pipeline/heads/vince/tripo; its own bar in pick_hold.json, not moved) on the make: every bound reading that stands within its bar on the
+    placed pair stands within it on the make. The placed pair's reading is taken first, before the make. Forecast: UNKNOWN.
+T8  the bytes: film 9,989,532 B before and after (+0 B; spare 10,468 B against 10,000,000 B), rough 3,539,896 B before and after; the two files differ from
+    the placed pair inside the JSON part's toothpick node's translation alone; the binary part the same byte for byte.
+T9  the gate (gate5.sh, alone): tsc exit 0; no test red with the make that is green with the placed pair; then the joiner's three, each alone, pass.
+T10 nothing is placed in public/assets/men/ or in tripo/built/, nothing named, before the gate's rows, a blind sheet with a null row and the lead's word.
+
+NOT A BAR HERE, said so: any look. The move lifts the stick 5.96 mm in y at every face against where the faces' pose laid it; a look is read by readers alone.
