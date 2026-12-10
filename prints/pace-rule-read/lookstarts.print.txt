@@ -1,0 +1,79 @@
+THE 58 AGAINST 45 (W11), STEP BY STEP, by man, tick and file (B5657 (1)). Written 10:25 PM MT, Wed Dec 9 2026 (TZ=America/Boise date). A read; no build.
+Base: 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950. Full walk: 68c9eb2579cad25a0bdb457c40decaada7a10ea2 (scratch, NOT MET by name, not carried, not named).
+From the nights' steps of each commit (night.first, seeds 1987 and 2, rough tier, the men by whole steps): a trace of a clean commit plus one
+probe file, a count and not a proof. "File" is given two ways, as I read the word: the steps file each line is read from (my scratch,
+/tmp/scratch/p21/<base|fw>/rough.<seed>.<man>.steps.gz, not committed) and the clip the man plays on that step (its data is in
+pipeline/blender/<man>/actions.json, the generated men's builder's). A line is a whole step on which a look begins with the pace on and the
+drawn turn moves more than the band widens on that step (0.25 degree in the band's first 8 steps, 1.50 after).
+
+SUMS: over on both commits 45; over only on the full walk 13 (Vince 2, Donnie 11); over only on the base 0.
+  Of the 45 over on both: moved the same on 36, further on the full walk on 9 (the most +1.4541 degree, Donnie, seed 1987, tick 85760), less on 0.
+  By clip, the 58: idle-at-the-table.1 30, push-a-bet.2 5, push-a-bet.1 4, pull-in-the-pot.1 4, look-at-his-cards.1 4, idle-at-the-table.3 4,
+  and one each of show-his-cards.1, push-a-bet.3, pull-in-the-pot.3, look-at-the-player.1, look-at-his-cards.3, laugh.3.
+  Of the 13 new on the full walk, 11 are on step 0 of idle-at-the-table.1 inside the action idle.0; no cause is named here.
+
+COLUMNS: tick | the action and its variant | the clip and its step | where the look begins | the widening on the step | the turn's move in degree on
+the base and on the full walk (the difference) | over on which | whether the base plays the same clip step.
+Vince, seed 1987 | files p21/base/rough.1987.Vince.steps.gz and p21/fw/rough.1987.Vince.steps.gz | look's starts with the pace on 462 | over the widening: base 13, fw 14
+  tick  13088 | ante.1                       | push-a-bet.2@0                     | on the action's first tick | widening 0.25 | moved: base 0.6821, full walk 0.6821 (+0.0000) | over on both | same clip step
+  tick  19960 | pull in the pot.2            | pull-in-the-pot.1@0                | on the action's first tick | widening 0.25 | moved: base 0.4537, full walk 0.4537 (+0.0000) | over on both | same clip step
+  tick  25412 | ante.0                       | push-a-bet.1@0                     | on the action's first tick | widening 0.25 | moved: base 0.6821, full walk 0.6821 (+0.0000) | over on both | same clip step
+  tick  25588 | idle.0                       | idle-at-the-table.1@0              | on the action's first tick | widening 0.25 | moved: base 0.7392, full walk 0.7392 (+0.0000) | over on both | same clip step
+  tick  29660 | idle.0                       | idle-at-the-table.1@0              | on the action's first tick | widening 0.25 | moved: base 0.8229, full walk 0.8229 (+0.0000) | over on both | same clip step
+  tick  41812 | look at his cards.1          | look-at-his-cards.1@0              | on the action's first tick | widening 0.25 | moved: base 0.5101, full walk 0.5101 (+0.0000) | over on both | same clip step
+  tick  51936 | ante.1                       | push-a-bet.2@0                     | on the action's first tick | widening 0.25 | moved: base 1.2182, full walk 1.2182 (+0.0000) | over on both | same clip step
+  tick  63104 | ante.1                       | push-a-bet.2@0                     | on the action's first tick | widening 0.25 | moved: base 0.6821, full walk 0.6821 (+0.0000) | over on both | same clip step
+  tick  73600 | ante.1                       | push-a-bet.2@0                     | on the action's first tick | widening 0.25 | moved: base 0.6821, full walk 0.6821 (+0.0000) | over on both | same clip step
+  tick  80996 | look at his cards.2          | look-at-his-cards.1@0              | on the action's first tick | widening 0.25 | moved: base 0.8950, full walk 0.8950 (+0.0000) | over on both | same clip step
+  tick  94784 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 0.25 | moved: base 0.2583, full walk 0.2583 (+0.0000) | over on both | same clip step
+  tick  99356 | ante.0                       | push-a-bet.1@0                     | on the action's first tick | widening 0.25 | moved: base 1.2182, full walk 1.2182 (+0.0000) | over on both | same clip step
+  tick 105776 | look at his cards.1          | look-at-his-cards.1@0              | on the action's first tick | widening 0.25 | moved: base 0.9953, full walk 0.9953 (+0.0000) | over on both | same clip step
+  tick 112416 | shoot his cuffs.0            | idle-at-the-table.1@4              | inside the action | widening 0.25 | moved: base 0.1124, full walk 0.3240 (+0.2115) | over on only the full walk | same clip step
+Donnie, seed 1987 | files p21/base/rough.1987.Donnie.steps.gz and p21/fw/rough.1987.Donnie.steps.gz | look's starts with the pace on 797 | over the widening: base 17, fw 21
+  tick   3512 | ante.2                       | push-a-bet.3@0                     | on the action's first tick | widening 0.25 | moved: base 1.8878, full walk 1.8878 (+0.0000) | over on both | same clip step
+  tick   8804 | ante.0                       | push-a-bet.1@0                     | on the action's first tick | widening 0.25 | moved: base 1.0431, full walk 1.0431 (+0.0000) | over on both | same clip step
+  tick  15276 | look at his cards.2          | look-at-his-cards.3@0              | on the action's first tick | widening 0.25 | moved: base 0.2943, full walk 0.2943 (+0.0000) | over on both | same clip step
+  tick  31000 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 1.4959, full walk 1.8125 (+0.3166) | over on only the full walk | same clip step
+  tick  32408 | laugh.0                      | laugh.1@0                          | on the action's first tick | widening 0.25 | moved: base 2.0950, full walk 2.0950 (+0.0000) | over on both | same clip step
+  tick  43168 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 0.6378, full walk 1.9579 (+1.3201) | over on only the full walk | same clip step
+  tick  51584 | pull in the pot.0            | pull-in-the-pot.1@0                | on the action's first tick | widening 0.25 | moved: base 1.5150, full walk 1.5150 (+0.0000) | over on both | same clip step
+  tick  62244 | play with his chain.0        | idle-at-the-table.3@3              | inside the action | widening 0.25 | moved: base 4.0970, full walk 4.3470 (+0.2500) | over on both | same clip step
+  tick  62308 | idle.0                       | idle-at-the-table.1@0              | on the action's first tick | widening 0.25 | moved: base 0.2862, full walk 0.2862 (+0.0000) | over on both | same clip step
+  tick  66040 | eat a peanut.0               | idle-at-the-table.1@1              | inside the action | widening 0.25 | moved: base 0.3252, full walk 0.3252 (+0.0000) | over on both | same clip step
+  tick  73144 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 1.5168, full walk 2.1669 (+0.6501) | over on both | same clip step
+  tick  77732 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 1.4959, full walk 1.8128 (+0.3169) | over on only the full walk | same clip step
+  tick  80468 | eat a peanut.0               | idle-at-the-table.1@6              | inside the action | widening 0.25 | moved: base 3.2474, full walk 3.9974 (+0.7500) | over on both | same clip step
+  tick  81600 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 2.7322, full walk 2.7322 (+0.0000) | over on both | same clip step
+  tick  84568 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 0.25 | moved: base 3.8917, full walk 4.1417 (+0.2500) | over on both | same clip step
+  tick  84972 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 2.0639, full walk 2.0639 (+0.0000) | over on both | same clip step
+  tick  85760 | drum the rail.0              | idle-at-the-table.1@8              | inside the action | widening 1.50 | moved: base 2.0659, full walk 3.5200 (+1.4541) | over on both | same clip step
+  tick  85820 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 0.25 | moved: base 1.8362, full walk 1.8362 (+0.0000) | over on both | same clip step
+  tick  86496 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 0.5839, full walk 1.6013 (+1.0174) | over on only the full walk | same clip step
+  tick  90560 | drum the rail.0              | idle-at-the-table.1@16             | inside the action | widening 1.50 | moved: base 1.5168, full walk 2.1669 (+0.6501) | over on both | same clip step
+  tick  94760 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 0.25 | moved: base 1.1519, full walk 1.1519 (+0.0000) | over on both | same clip step
+Vince, seed 2 | files p21/base/rough.2.Vince.steps.gz and p21/fw/rough.2.Vince.steps.gz | look's starts with the pace on 254 | over the widening: base 6, fw 7
+  tick  13652 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 0.25 | moved: base 1.4701, full walk 1.4942 (+0.0242) | over on both | same clip step
+  tick  23120 | ante.0                       | push-a-bet.1@0                     | on the action's first tick | widening 0.25 | moved: base 0.2951, full walk 0.2951 (+0.0000) | over on both | same clip step
+  tick  29304 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 1.3992, full walk 1.7340 (+0.3348) | over on only the full walk | same clip step
+  tick  33192 | show his cards.2             | show-his-cards.1@0                 | on the action's first tick | widening 0.25 | moved: base 1.0096, full walk 1.0096 (+0.0000) | over on both | same clip step
+  tick  33632 | pull in the pot.2            | pull-in-the-pot.1@0                | on the action's first tick | widening 0.25 | moved: base 0.4537, full walk 0.4537 (+0.0000) | over on both | same clip step
+  tick  54448 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 1.7177, full walk 1.7177 (+0.0000) | over on both | same clip step
+  tick  58040 | ante.1                       | push-a-bet.2@0                     | on the action's first tick | widening 0.25 | moved: base 1.2182, full walk 1.2182 (+0.0000) | over on both | same clip step
+Donnie, seed 2 | files p21/base/rough.2.Donnie.steps.gz and p21/fw/rough.2.Donnie.steps.gz | look's starts with the pace on 428 | over the widening: base 9, fw 16
+  tick   5564 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 0.9449, full walk 1.6118 (+0.6669) | over on only the full walk | same clip step
+  tick  17016 | look at his cards.0          | look-at-his-cards.1@0              | on the action's first tick | widening 0.25 | moved: base 0.7745, full walk 0.7745 (+0.0000) | over on both | same clip step
+  tick  22656 | pull in the pot.2            | pull-in-the-pot.3@0                | on the action's first tick | widening 0.25 | moved: base 0.6318, full walk 0.6318 (+0.0000) | over on both | same clip step
+  tick  29304 | play with his chain.0        | idle-at-the-table.3@18             | inside the action | widening 1.50 | moved: base 1.4114, full walk 1.5266 (+0.1152) | over on only the full walk | same clip step
+  tick  33636 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 0.25 | moved: base 0.5895, full walk 0.5895 (+0.0000) | over on both | same clip step
+  tick  34296 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 1.1635, full walk 1.5039 (+0.3405) | over on only the full walk | same clip step
+  tick  40064 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 1.5000, full walk 1.8592 (+0.3591) | over on only the full walk | same clip step
+  tick  42892 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 2.1160, full walk 2.1160 (+0.0000) | over on both | same clip step
+  tick  48072 | laugh.2                      | laugh.3@1                          | inside the action | widening 0.25 | moved: base 3.0359, full walk 3.0359 (+0.0000) | over on both | same clip step
+  tick  49156 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 1.4959, full walk 1.8125 (+0.3166) | over on only the full walk | same clip step
+  tick  53076 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 1.4959, full walk 2.1262 (+0.6303) | over on only the full walk | same clip step
+  tick  55012 | play with his chain.0        | idle-at-the-table.3@6              | inside the action | widening 0.25 | moved: base 1.7919, full walk 3.1370 (+1.3451) | over on both | same clip step
+  tick  65184 | play with his chain.0        | idle-at-the-table.3@8              | inside the action | widening 1.50 | moved: base 3.6866, full walk 4.4083 (+0.7218) | over on both | same clip step
+  tick  68320 | idle.0                       | idle-at-the-table.1@0              | inside the action | widening 1.50 | moved: base 1.3825, full walk 1.5189 (+0.1363) | over on only the full walk | same clip step
+  tick  68492 | lean in.0                    | look-at-the-player.1@0             | on the action's first tick | widening 0.25 | moved: base 0.3186, full walk 0.3186 (+0.0000) | over on both | same clip step
+  tick  69812 | pull in the pot.0            | pull-in-the-pot.1@0                | on the action's first tick | widening 0.25 | moved: base 0.5895, full walk 0.5895 (+0.0000) | over on both | same clip step
+SUMS: both 45, only the full walk 13, only the base 0 | Donnie both 26, Donnie only the full walk 11, Vince both 19, Vince only the full walk 2
