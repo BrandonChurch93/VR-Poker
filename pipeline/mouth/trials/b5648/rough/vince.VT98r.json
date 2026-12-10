@@ -1,0 +1,12 @@
+{
+  "name": "VT98r",
+  "what": "B5648 (3) FIRST: one rough trial on scratch; the paint of 9 rows of the lower teeth (the tops of the two last lower teeth); no shape",
+  "base": "VT95r /dev/shm/mi/vt95/VT95r/vince-head.rough.glb",
+  "baseSha256": "27ea6640",
+  "rows": [5970, 5971, 5972, 5973, 6046, 6047, 6048, 6049, 6050],
+  "colourOf255": [30, 7, 6],
+  "takenFromRows": {"left": 6096, "right": 6056},
+  "takenFromPart": "gums",
+  "bars": "BARS_r98.md",
+  "out": "/dev/shm/mi/vt98/VT98r/vince-head.rough.glb"
+}
