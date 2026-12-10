@@ -1,0 +1,53 @@
+B5513 (4): the outline over the pot of the built hand, in cm2, beside the five stacks' 5 x 84.42 cm2.
+Written 5:50:19 PM MT, Dec 9 2026. Every number MEASURED by the one run below, MINE, NOT CAST by
+the first table. ONE READ, NO BUILD. No bar moved, no test changed.
+
+THE PROBE: zz_handoutline.test.ts (beside this print as zz_handoutline.test.ts.txt): my zz_handcover of B5416 (4)
+with the hand alone added (one hand at a time, the right or the left, no forearm) and the stacks' and the
+roll's shares left out. A HAND is the points of a man's skin whose heaviest bone is named thumb, index,
+middle, ring, little, pinky, hand or palm, _R or _L (so the wrist bone's own points are in it); its outline
+is its triangles laid straight down on a grid of 2 mm, 800 mm square about the pot's middle. OVER THE POT:
+a tick on which some point of that hand is inside the disc of 125 mm and under 300 mm above the felt.
+NOT A MEASURE: the lines 'FROM THE EYES THROWN ON THE FELT, ITS WHOLE OUTLINE' are cut off at the grid's
+edge (a hand thrown from the eye lands past 400 mm), so they are not a whole outline; UNKNOWN.
+The player's own hand is not in this scene and is NOT READ.
+
+HEAD 81b224a50209800f7904fcb3a3b79527220c65d8 changes 0 (the probe tests/zz_handoutline.test.ts untracked beside)
+PROBE /home/user/probes/zz_handoutline.test.ts sha256 f78d971130a7d961d3dd80554e2819bcaccb1b92f0c6a89a3cc647231df2f2dd
+COMMAND ZZ_SEED=2 NO_COLOR=1 npx vitest run --project unit tests/zz_handoutline.test.ts   (by /tmp/probe.sh zz_handoutline /home/user/prints/b5513.4.handoutline.raw.txt ZZ_SEED=2)
+START 5:46:03 PM free 4637 MB
+HANDOUTLINE KINDS (src/scenes/table/kinds.ts): roll shape disc, size 66.00 x 54.00 x 54.00 mm; stack shape box, size 134.00 x 6.00 x 63.00 mm; the pot's disc 125.00 mm about (0, 0): 490.9 cm2 (490.2 cm2 by the grid of 2.00 mm); the felt at 740.00 mm; the eye (0, 1.2, 0.898) m
+HANDOUTLINE THE ROLL IN THE FILE public/models/table/table_props.rough.glb, things named with "roll": "tablethingroll" (Mesh): its box 66.00 x 54.00 x 52.65 mm (x, up, z, in the file's own frame); from above its skin covers 34.1 cm2 (280 triangles). How src/scenes/table/draw.ts sizes and turns it was NOT read.
+HANDOUTLINE A MAN: Sal (his wrist 462.14 mm from that seat's middle at tick 1); 2 skinned meshes with a hand or forearm; points of hands 805, of forearms 694, triangles 1325; wrist bones hand_L, hand_R
+HANDOUTLINE A MAN: Vince (his wrist 313.80 mm from that seat's middle at tick 1); 2 skinned meshes with a hand or forearm; points of hands 1438, of forearms 836, triangles 3053; wrist bones hand_L, hand_R
+HANDOUTLINE A MAN: Donnie (his wrist 357.26 mm from that seat's middle at tick 1); 2 skinned meshes with a hand or forearm; points of hands 1181, of forearms 842, triangles 2521; wrist bones hand_L, hand_R
+HANDOUTLINE THE ROLL'S OUTLINE FROM ABOVE BY THE WORLD (footprintOf, tick 1, roll.Donnie.0, its own up 1.0000 of the room's up, its middle 27.00 mm over the felt): 16 corners, 34.66 cm2, 67.29 mm along x by 67.29 mm along z; the circle it is drawn around: radius 33.00 mm, 34.21 cm2; it stands 54.00 mm high. A stack from above: 84.42 cm2, five of them 422.10 cm2.
+HANDOUTLINE THE NIGHT seed 2: 71492 ticks (last world.tick 71492), over true
+HANDOUTLINE Sal: ticks with his hand over the pot's disc 1328, in 31 visits (5 of them with a stamped stack of his own on its way: pot). THE DISC UNDER HAND AND FOREARM, the most: from above 129.3 cm2 (tick 15148); from the eyes, thrown on the felt, 22.8 cm2 (tick 52332); of the disc's 490.2 cm2. The hand's lowest point over the felt on those ticks: least 7.22 mm, middle 40.93 mm, most 175.86 mm (a roll stands 54.00 mm).
+HANDOUTLINE Sal: THE HAND ALONE (one hand, no forearm), on the 2452 hand-ticks it is over the pot's disc (right 1256, left 1196; ticks with both hands over 1124), a grid of 2.00 mm, 800.00 mm square about (0, 0):
+HANDOUTLINE Sal: FROM ABOVE, ITS WHOLE OUTLINE: least 174.1 cm2 (tick 33776), middle 260.3 cm2, most 265.6 cm2 (tick 56327, hand R), the most is 62.9 of 100 of the five stacks' 422.10 cm2
+HANDOUTLINE Sal: FROM ABOVE, THE PART OF IT OVER THE DISC: least 0.0 cm2 (tick 28764), middle 35.2 cm2, most 129.3 cm2 (tick 52331, hand L), the most is 30.6 of 100 of the five stacks' 422.10 cm2
+HANDOUTLINE Sal: FROM THE EYES THROWN ON THE FELT, ITS WHOLE OUTLINE: least 0.0 cm2 (tick 8436), middle 61.6 cm2, most 532.0 cm2 (tick 28535, hand L), the most is 126.0 of 100 of the five stacks' 422.10 cm2
+HANDOUTLINE Sal: FROM THE EYES THROWN ON THE FELT, THE PART OVER THE DISC: least 0.0 cm2 (tick 8428), middle 0.0 cm2, most 22.8 cm2 (tick 52335, hand L), the most is 5.4 of 100 of the five stacks' 422.10 cm2
+HANDOUTLINE Sal: FROM ABOVE, BOTH HANDS AND FOREARMS OF HIS INSIDE THE GRID (no bar, for the size): least 325.0 cm2 (tick 8620), middle 796.6 cm2, most 798.3 cm2 (tick 61999, hand L), the most is 189.1 of 100 of the five stacks' 422.10 cm2
+HANDOUTLINE Vince: ticks with his hand over the pot's disc 0, in 0 visits (0 of them with a stamped stack of his own on its way: none). THE DISC UNDER HAND AND FOREARM, the most: from above -0.0 cm2 (tick 0); from the eyes, thrown on the felt, -0.0 cm2 (tick 0); of the disc's 490.2 cm2. The hand's lowest point over the felt on those ticks: least none mm, middle NaN mm, most none mm (a roll stands 54.00 mm).
+HANDOUTLINE Vince: THE HAND ALONE (one hand, no forearm), on the 0 hand-ticks it is over the pot's disc (right 0, left 0; ticks with both hands over 0), a grid of 2.00 mm, 800.00 mm square about (0, 0):
+HANDOUTLINE Vince: FROM ABOVE, ITS WHOLE OUTLINE: none
+HANDOUTLINE Vince: FROM ABOVE, THE PART OF IT OVER THE DISC: none
+HANDOUTLINE Vince: FROM THE EYES THROWN ON THE FELT, ITS WHOLE OUTLINE: none
+HANDOUTLINE Vince: FROM THE EYES THROWN ON THE FELT, THE PART OVER THE DISC: none
+HANDOUTLINE Vince: FROM ABOVE, BOTH HANDS AND FOREARMS OF HIS INSIDE THE GRID (no bar, for the size): none
+HANDOUTLINE Donnie: ticks with his hand over the pot's disc 0, in 0 visits (0 of them with a stamped stack of his own on its way: none). THE DISC UNDER HAND AND FOREARM, the most: from above -0.0 cm2 (tick 0); from the eyes, thrown on the felt, -0.0 cm2 (tick 0); of the disc's 490.2 cm2. The hand's lowest point over the felt on those ticks: least none mm, middle NaN mm, most none mm (a roll stands 54.00 mm).
+HANDOUTLINE Donnie: THE HAND ALONE (one hand, no forearm), on the 0 hand-ticks it is over the pot's disc (right 0, left 0; ticks with both hands over 0), a grid of 2.00 mm, 800.00 mm square about (0, 0):
+HANDOUTLINE Donnie: FROM ABOVE, ITS WHOLE OUTLINE: none
+HANDOUTLINE Donnie: FROM ABOVE, THE PART OF IT OVER THE DISC: none
+HANDOUTLINE Donnie: FROM THE EYES THROWN ON THE FELT, ITS WHOLE OUTLINE: none
+HANDOUTLINE Donnie: FROM THE EYES THROWN ON THE FELT, THE PART OVER THE DISC: none
+HANDOUTLINE Donnie: FROM ABOVE, BOTH HANDS AND FOREARMS OF HIS INSIDE THE GRID (no bar, for the size): none
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  208.45s (transform 2.24s, setup 0ms, import 2.68s, tests 205.58s, environment 0ms)
+EXIT 0
+END 5:49:32 PM
+after: changes 0, zz 0
+PROBE DONE

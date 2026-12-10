@@ -1,0 +1,381 @@
+// zz_handoutline: ONE READ, NO BUILD (the lead's B5513 (4)): THE HAND ALONE's outline in cm2 on the ticks it is over the
+// pot's disc, one hand at a time (the right or the left, no forearm), whole and the part of it over the disc, from straight
+// above and thrown from the eyes onto the felt; the grid is 2 mm, 800 mm square about (0, 0). zz_handcover (B5416 (4),
+// sha256 8f8793da...) with that added and its stacks' and roll's shares left out (they are not read again). Its words:
+// zz_handcover: ONE MEASURE, NO BUILD (the lead's B5416 (4)): a roll's outline from above, and how much of the pot's disc
+// and of the pot's pieces a man's hand and forearm cover, from straight above and from the player's eyes. A probe:
+// untracked, never committed, taken out again. Nothing is asserted but that the night was played.
+// THE SCENE is the first table builder's road as in zz_wayheap3k (`sceneOf`): the three built men from the rough files on
+// disk, the table built, sal.draw, vince.draw, donnie.draw, tableSystem.draw on EVERY tick. night.first to its end by the
+// made-up player, the sound's list read first, seed ZZ_SEED (2).
+// A HAND: of a man's skinned meshes, the points whose heaviest bone is named (thumb|index|middle|ring|little|pinky|hand|
+// palm)..._R or _L (the men's own tools' reading, src/scenes/men/sipyaw.tool.ts line 205); HIS FOREARM: (forearm|lower_arm)
+// ..._R or _L. Triangles all of whose corners are of that hand or forearm are its skin.
+// OVER THE POT'S DISC: on a tick some point of the HAND (not the forearm) lies, from straight above, inside the disc of
+// 125 mm about (0, 0) (LINE.potDiscRadius) and under 300 mm above the felt. MY READING of "a hand over the pot's disc".
+// FROM ABOVE: the skin laid straight down. FROM THE EYES: the skin thrown from the eye point (0, 1.2, 0.898) m (the seat's
+// eye of my seat stills: config seat.eyeHeightM 1.2, SEATS.You.at) onto a level plane; a point of a piece is HIDDEN when
+// the skin, thrown onto the plane of that point's own height, covers it and that skin is higher than the point.
+// A grid of 2 mm. The player's own hand is NOT read (no hand of his is in this scene).
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+import * as THREE from "three";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing, World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+import { kindOf } from "../src/scenes/table/kinds";
+import { footprintOf } from "../src/scenes/table/landing";
+import { LINE, SEATS, TABLE } from "../src/scenes/table/layout";
+
+const SEED = Number(process.env.ZZ_SEED ?? "2");
+const EYE = new THREE.Vector3(0, 1.2, 0.898);
+const R = LINE.potDiscRadius;
+const FELT = TABLE.feltY;
+const G = 0.002, N = 400, HALF = (N * G) / 2;
+const cell = (v: number) => Math.floor((v + HALF) / G);
+const cm2 = (cells: number) => (cells * G * G * 1e4).toFixed(1);
+const mm = (v: number) => (v * 1000).toFixed(2);
+const say = (s: string) => console.info(`HANDOUTLINE ${s}`);
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => { throw new Error("a stand-in was asked for: the built files did not load"); };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({ standIn: noStandIn, load: async () => { const body = await parseGlb(bodyFile("vince")); return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" }); } })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({ standIn: noStandIn, load: async () => { const body = await parseGlb(bodyFile("donnie")); return joinDonnie({ config, body: body.scene, animations: body.animations }); } })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn]).toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  return {
+    stageRoot: root,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f); vince.draw(world, f); donnie.draw(world, f); tableSystem.draw!(world, f);
+    },
+  };
+};
+
+/** Fills `mask` with the triangles `tris` of the flat points P (x, z by twos); `ok` says which points may be used. */
+const raster = (mask: Uint8Array, P: Float64Array, ok: Uint8Array, tris: Uint32Array): void => {
+  for (let t = 0; t < tris.length; t += 3) {
+    const a = tris[t]!, b = tris[t + 1]!, c = tris[t + 2]!;
+    if (!ok[a] || !ok[b] || !ok[c]) continue;
+    const ax = P[2 * a]!, az = P[2 * a + 1]!, bx = P[2 * b]!, bz = P[2 * b + 1]!, cx = P[2 * c]!, cz = P[2 * c + 1]!;
+    const det = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+    if (Math.abs(det) < 1e-14) continue;
+    const i0 = Math.max(0, cell(Math.min(ax, bx, cx))), i1 = Math.min(N - 1, cell(Math.max(ax, bx, cx)));
+    const j0 = Math.max(0, cell(Math.min(az, bz, cz))), j1 = Math.min(N - 1, cell(Math.max(az, bz, cz)));
+    for (let j = j0; j <= j1; j++) {
+      const pz = -HALF + (j + 0.5) * G;
+      for (let i = i0; i <= i1; i++) {
+        const px = -HALF + (i + 0.5) * G;
+        const l1 = ((bz - cz) * (px - cx) + (cx - bx) * (pz - cz)) / det;
+        const l2 = ((cz - az) * (px - cx) + (ax - cx) * (pz - cz)) / det;
+        if (l1 >= 0 && l2 >= 0 && 1 - l1 - l2 >= 0) mask[j * N + i] = 1;
+      }
+    }
+  }
+};
+const at = (mask: Uint8Array, x: number, z: number): number => { const i = cell(x), j = cell(z); return i < 0 || j < 0 || i >= N || j >= N ? 0 : mask[j * N + i]!; };
+const IN_DISC = new Uint8Array(N * N);
+let discCells = 0;
+for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) if (Math.hypot(-HALF + (i + 0.5) * G, -HALF + (j + 0.5) * G) <= R) { IN_DISC[j * N + i] = 1; discCells += 1; }
+const inDisc = (mask: Uint8Array): number => { let n = 0; for (let k = 0; k < mask.length; k++) if (mask[k] && IN_DISC[k]) n += 1; return n; };
+const allOf = (mask: Uint8Array): number => { let n = 0; for (let k = 0; k < mask.length; k++) if (mask[k]) n += 1; return n; };
+const area = (poly: readonly (readonly [number, number])[]): number => { let s = 0; for (let i = 0; i < poly.length; i++) { const p = poly[i]!, q = poly[(i + 1) % poly.length]!; s += p[0] * q[1] - q[0] * p[1]; } return Math.abs(s) / 2; };
+
+type Part = { mesh: THREE.SkinnedMesh; verts: Uint32Array; hand: Uint8Array; left: Uint8Array; tris: Uint32Array; W: Float64Array };
+type Man = { name: string; parts: Part[]; wrists: THREE.Object3D[] };
+const HAND = /(thumb|index|middle|ring|little|pinky|hand|palm).*_(R|L)$/i;
+const ARM = /^(forearm|lower_?arm).*_(R|L)$/i;
+
+describe("zz_handoutline", () => {
+  it(`seed ${SEED}: a roll's outline, and a hand's cover over the pot's disc from above and from the player's eyes`, async () => {
+    await readTheList();
+    const scene = await sceneOf();
+    // ---- (1) the roll's outline ----
+    const rk = kindOf("roll"), sk = kindOf("stack");
+    say(`KINDS (src/scenes/table/kinds.ts): roll shape ${rk.shape}, size ${rk.size.map(mm).join(" x ")} mm; stack shape ${sk.shape}, size ${sk.size.map(mm).join(" x ")} mm; the pot's disc ${mm(R)} mm about (0, 0): ${(Math.PI * R * R * 1e4).toFixed(1)} cm2 (${cm2(discCells)} cm2 by the grid of ${mm(G)} mm); the felt at ${mm(FELT)} mm; the eye (${EYE.toArray().join(", ")}) m`);
+    try {
+      const glb = await parseGlb(join(repo, "public", "models", "table", "table_props.rough.glb"));
+      glb.scene.updateMatrixWorld(true);
+      const found: string[] = [];
+      glb.scene.traverse((o) => {
+        if (!/roll/i.test(o.name)) return;
+        const box = new THREE.Box3().setFromObject(o);
+        const size = box.getSize(new THREE.Vector3());
+        let tris = 0;
+        const mask = new Uint8Array(N * N);
+        const mid = box.getCenter(new THREE.Vector3());
+        o.traverse((m) => {
+          const mesh = m as THREE.Mesh;
+          if (!mesh.isMesh) return;
+          const pos = mesh.geometry.getAttribute("position"), idx = mesh.geometry.getIndex();
+          const P = new Float64Array(pos.count * 2), ok = new Uint8Array(pos.count).fill(1), v = new THREE.Vector3();
+          for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld); P[2 * i] = v.x - mid.x; P[2 * i + 1] = v.z - mid.z; }
+          const T = idx ? Uint32Array.from(idx.array as ArrayLike<number>) : Uint32Array.from({ length: pos.count }, (_, i) => i);
+          tris += T.length / 3;
+          raster(mask, P, ok, T);
+        });
+        found.push(`"${o.name}" (${o.type}): its box ${mm(size.x)} x ${mm(size.y)} x ${mm(size.z)} mm (x, up, z, in the file's own frame); from above its skin covers ${cm2(allOf(mask))} cm2 (${tris} triangles)`);
+      });
+      say(`THE ROLL IN THE FILE public/models/table/table_props.rough.glb, things named with "roll": ${found.length ? found.join(" | ") : "none found"}. How src/scenes/table/draw.ts sizes and turns it was NOT read.`);
+    } catch (e) { say(`THE ROLL IN THE FILE: not read (${e instanceof Error ? e.message : String(e)}): UNKNOWN`); }
+
+    // ---- the men's hands ----
+    const men: Man[] = [];
+    const bySkel = new Map<THREE.Skeleton, Man>();
+    scene.stageRoot.traverse((o) => {
+      const s = o as THREE.SkinnedMesh;
+      if (!s.isSkinnedMesh) return;
+      const si = s.geometry.getAttribute("skinIndex"), sw = s.geometry.getAttribute("skinWeight"), idx = s.geometry.getIndex();
+      if (!si || !sw || !idx) return;
+      const names = s.skeleton.bones.map((b) => b.name);
+      const local = new Int32Array(si.count).fill(-1);
+      const verts: number[] = [], hand: number[] = [];
+      const side: string[] = [];
+      for (let i = 0; i < si.count; i++) {
+        let most = 0;
+        for (let c = 1; c < 4; c++) if (sw.getComponent(i, c) > sw.getComponent(i, most)) most = c;
+        const bone = names[si.getComponent(i, most)] ?? "";
+        const isHand = HAND.test(bone), isArm = !isHand && ARM.test(bone);
+        if (!isHand && !isArm) continue;
+        local[i] = verts.length; verts.push(i); hand.push(isHand ? 1 : 0); side.push(bone.slice(-1).toUpperCase());
+      }
+      if (!verts.length) return;
+      const tris: number[] = [];
+      for (let t = 0; t < idx.count; t += 3) {
+        const a = local[idx.getX(t)]!, b = local[idx.getX(t + 1)]!, c = local[idx.getX(t + 2)]!;
+        if (a < 0 || b < 0 || c < 0 || side[a] !== side[b] || side[a] !== side[c]) continue;
+        tris.push(a, b, c);
+      }
+      let man = bySkel.get(s.skeleton);
+      if (!man) {
+        man = { name: "", parts: [], wrists: s.skeleton.bones.filter((b) => b.name === "hand_R" || b.name === "hand_L") };
+        bySkel.set(s.skeleton, man); men.push(man);
+      }
+      man.parts.push({ mesh: s, verts: Uint32Array.from(verts), hand: Uint8Array.from(hand), left: Uint8Array.from(side.map((c) => (c === "L" ? 1 : 0))), tris: Uint32Array.from(tris), W: new Float64Array(verts.length * 3) });
+    });
+
+    let stackMesh: THREE.InstancedMesh | null = null;
+    scene.stageRoot.traverse((o) => { if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every stack") stackMesh = o as THREE.InstancedMesh; });
+    const mesh = stackMesh! as THREE.InstancedMesh;
+    const M = new THREE.Matrix4(), P3 = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), v = new THREE.Vector3();
+
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world: World = n.engine.world;
+    type Best = { v: number; tick: number; note: string };
+    const best = (): Best => ({ v: -1, tick: 0, note: "" });
+    const up = (b: Best, val: number, tick: number, note: string) => { if (val > b.v) { b.v = val; b.tick = tick; b.note = note; } };
+    type Visit = { from: number; last: number; k: number; rest: number; rollU: number; rollM: number; kinds: Set<string> };
+    type One = { tick: number; side: string; allA: number; discA: number; allE: number; discE: number; armA: number };
+    type Stat = { ones: One[]; both: number; ticks: number; visits: Visit[]; open: Visit | null; above: Best; eye: Best; lows: number[]; kEye: Best; kAbove: Best; ticksK5: number; ticksRest5: number; rollM: Best; rollU: Best; ticksRollM: number; ticksRollU: number; stackShare: Best };
+    const stats = new Map<string, Stat>();
+    const maskA = new Uint8Array(N * N), maskE = new Uint8Array(N * N), maskH = new Uint8Array(N * N);
+    let ticks = 0, rollOutlineSaid = false, named = false;
+    const up0 = new THREE.Vector3();
+    for (let i = 0; i < 400000 && !world.game.over; i++) {
+      n.engine.step(1);
+      ticks += 1;
+      const list = world.things.list as Thing[];
+      scene.draw(world, SEED);
+      scene.stageRoot.updateMatrixWorld(true);
+      if (!named) {
+        named = true;
+        for (const m of men) {
+          const w = m.wrists[0]!.getWorldPosition(new THREE.Vector3());
+          let d = Infinity;
+          for (const s of ["Sal", "Vince", "Donnie"] as const) { const dd = Math.hypot(w.x - SEATS[s].at[0], w.z - SEATS[s].at[1]); if (dd < d) { d = dd; m.name = s; } }
+          stats.set(m.name, { ones: [], both: 0, ticks: 0, visits: [], open: null, above: best(), eye: best(), lows: [], kEye: best(), kAbove: best(), ticksK5: 0, ticksRest5: 0, rollM: best(), rollU: best(), ticksRollM: 0, ticksRollU: 0, stackShare: best() });
+          say(`A MAN: ${m.name} (his wrist ${mm(d)} mm from that seat's middle at tick ${world.tick}); ${m.parts.length} skinned meshes with a hand or forearm; points of hands ${m.parts.reduce((a, p) => a + p.hand.reduce((x, y) => x + y, 0), 0)}, of forearms ${m.parts.reduce((a, p) => a + p.hand.length - p.hand.reduce((x, y) => x + y, 0), 0)}, triangles ${m.parts.reduce((a, p) => a + p.tris.length / 3, 0)}; wrist bones ${m.wrists.map((b) => b.name).join(", ")}`);
+        }
+      }
+      if (!rollOutlineSaid) {
+        const roll = list.find((t) => t && t.kind === "roll" && t.where === "table" && t.heldBy === null);
+        if (roll) {
+          rollOutlineSaid = true;
+          const poly = footprintOf(roll);
+          const xs = poly.map((p) => p[0]), zs = poly.map((p) => p[1]);
+          const upY = up0.set(0, 1, 0).applyQuaternion(new THREE.Quaternion(roll.q[0], roll.q[1], roll.q[2], roll.q[3]).normalize()).y;
+          say(`THE ROLL'S OUTLINE FROM ABOVE BY THE WORLD (footprintOf, tick ${world.tick}, ${roll.id}, its own up ${upY.toFixed(4)} of the room's up, its middle ${mm(roll.p[1] - FELT)} mm over the felt): ${poly.length} corners, ${(area(poly) * 1e4).toFixed(2)} cm2, ${mm(Math.max(...xs) - Math.min(...xs))} mm along x by ${mm(Math.max(...zs) - Math.min(...zs))} mm along z; the circle it is drawn around: radius ${mm(rk.size[0] / 2)} mm, ${(Math.PI * (rk.size[0] / 2) ** 2 * 1e4).toFixed(2)} cm2; it stands ${mm(rk.size[1])} mm high. A stack from above: ${(sk.size[0] * sk.size[2] * 1e4).toFixed(2)} cm2, five of them ${(5 * sk.size[0] * sk.size[2] * 1e4).toFixed(2)} cm2.`);
+        }
+      }
+      // which men have a hand near
+      let potRest: { id: string; p: number[]; q: number[] }[] | null = null;
+      for (const m of men) {
+        let near = false;
+        for (const wst of m.wrists) { wst.getWorldPosition(v); if (Math.hypot(v.x, v.z) < R + 0.22 && v.y < FELT + 0.4) near = true; }
+        const st = stats.get(m.name)!;
+        let over = false;
+        const overSide = [false, false];
+        let low = Infinity, sx = 0, sz = 0, sn = 0;
+        if (near) {
+          for (const p of m.parts) {
+            p.mesh.skeleton.update();
+            for (let k = 0; k < p.verts.length; k++) {
+              p.mesh.getVertexPosition(p.verts[k]!, v).applyMatrix4(p.mesh.matrixWorld);
+              p.W[3 * k] = v.x; p.W[3 * k + 1] = v.y; p.W[3 * k + 2] = v.z;
+              if (p.hand[k] && Math.hypot(v.x, v.z) <= R && v.y < FELT + 0.3) { over = true; overSide[p.left[k]!] = true; if (v.y < low) low = v.y; sx += v.x; sz += v.z; sn += 1; }
+            }
+          }
+        }
+        if (!over) { if (st.open && world.tick - st.open.last > 1) { st.visits.push(st.open); st.open = null; } continue; }
+        st.ticks += 1;
+        st.lows.push(low - FELT);
+        if (!st.open) st.open = { from: world.tick, last: world.tick, k: 0, rest: 0, rollU: 0, rollM: 0, kinds: new Set() };
+        st.open.last = world.tick;
+        for (const t of list) if (t && t.kind === "stack" && t.data && typeof t.data.mvFirst === "number" && String(t.data.mvSeat) === m.name && (t.data.path === true || t.where !== "table")) st.open.kinds.add(String(t.data.mvKind));
+        // masks
+        const mask = (y0: number | null, into: Uint8Array, only = -1): Uint8Array => {
+          into.fill(0);
+          for (const p of m.parts) {
+            const F = new Float64Array(p.verts.length * 2), ok = new Uint8Array(p.verts.length);
+            for (let k = 0; k < p.verts.length; k++) {
+              const x = p.W[3 * k]!, y = p.W[3 * k + 1]!, z = p.W[3 * k + 2]!;
+              if (only >= 0 && (!p.hand[k] || p.left[k] !== only)) continue;
+              if (y0 === null) { F[2 * k] = x; F[2 * k + 1] = z; ok[k] = 1; continue; }
+              if (y <= y0 + 1e-6 || y >= EYE.y - 1e-6) continue;
+              const s = (EYE.y - y0) / (EYE.y - y);
+              F[2 * k] = EYE.x + (x - EYE.x) * s; F[2 * k + 1] = EYE.z + (z - EYE.z) * s; ok[k] = 1;
+            }
+            raster(into, F, ok, p.tris);
+          }
+          return into;
+        };
+        mask(null, maskA);
+        up(st.above, inDisc(maskA), world.tick, "");
+        mask(FELT, maskE);
+        up(st.eye, inDisc(maskE), world.tick, "");
+        const armA = allOf(maskA);
+        if (overSide[0] && overSide[1]) st.both += 1;
+        for (const sd of [0, 1]) {
+          if (!overSide[sd]) continue;
+          mask(null, maskH, sd);
+          const allA = allOf(maskH), discA = inDisc(maskH);
+          mask(FELT, maskH, sd);
+          st.ones.push({ tick: world.tick, side: sd ? "L" : "R", allA, discA, allE: allOf(maskH), discE: inDisc(maskH), armA });
+        }
+        if (SEED > -1) continue;
+        const levels = new Map<number, Uint8Array>();
+        const levelOf = (y: number): Uint8Array => { const key = Math.round(y * 2000); let mk = levels.get(key); if (!mk) { mk = mask(key / 2000, new Uint8Array(N * N)); levels.set(key, mk); } return mk; };
+        // the pot's stacks at rest, where they are drawn
+        if (potRest === null) {
+          potRest = [];
+          const drawnAt = new Map<string, { p: number[]; q: number[] }>();
+          if (mesh.visible) {
+            const rows = mesh.userData.rows as string[];
+            for (let r = 0; r < mesh.count; r++) {
+              const id = rows[r];
+              if (!id) continue;
+              mesh.getMatrixAt(r, M);
+              M.premultiply(mesh.matrixWorld);
+              const e = M.elements;
+              if (Math.hypot(e[4]!, e[5]!, e[6]!) <= 0) continue;
+              M.decompose(P3, Q, S);
+              drawnAt.set(id, { p: [P3.x, P3.y, P3.z], q: [Q.x, Q.y, Q.z, Q.w] });
+            }
+          }
+          for (const t of list) {
+            if (!t || t.kind !== "stack" || !t.data || t.data.spot !== "pot" || t.heldBy !== null) continue;
+            const d = drawnAt.get(t.id);
+            if (!d) continue;
+            const apart = Math.hypot(d.p[0]! - t.p[0], d.p[1]! - t.p[1], d.p[2]! - t.p[2]);
+            if (apart >= 0.000005 || t.data.path === true || t.where !== "table") continue;
+            potRest.push({ id: t.id, p: d.p, q: d.q });
+          }
+        }
+        let kEye = 0, kAbove = 0;
+        for (const s of potRest) {
+          Q.set(s.q[0]!, s.q[1]!, s.q[2]!, s.q[3]!).normalize();
+          let hidE = 0, hidA = 0, all = 0;
+          for (let a = 0; a < 9; a++) for (let b = 0; b < 5; b++) {
+            v.set((a / 8 - 0.5) * sk.size[0] * 0.96, sk.size[1] / 2, (b / 4 - 0.5) * sk.size[2] * 0.96).applyQuaternion(Q);
+            const x = s.p[0]! + v.x, y = s.p[1]! + v.y, z = s.p[2]! + v.z;
+            all += 1;
+            if (at(maskA, x, z)) hidA += 1;
+            const mk = levelOf(y);
+            const sc = 1; void sc;
+            if (at(mk, x, z)) hidE += 1;
+          }
+          if (hidE / all >= 0.5) kEye += 1;
+          if (hidA / all >= 0.5) kAbove += 1;
+          up(st.stackShare, hidE / all, world.tick, s.id);
+        }
+        up(st.kEye, kEye, world.tick, `of ${potRest.length} at rest`);
+        up(st.kAbove, kAbove, world.tick, `of ${potRest.length} at rest`);
+        if (potRest.length >= 5) st.ticksRest5 += 1;
+        if (kEye >= 5) st.ticksK5 += 1;
+        st.open.k = Math.max(st.open.k, kEye);
+        st.open.rest = Math.max(st.open.rest, potRest.length);
+        // a roll that would stand on the felt: its top (37 points) and the half of its side that faces the eye (3 heights x 9)
+        const rollShare = (cx: number, cz: number): number => {
+          const r = rk.size[0] / 2, h = rk.size[1];
+          let hid = 0, all = 0;
+          const one = (x: number, y: number, z: number) => { all += 1; if (at(levelOf(y), x, z)) hid += 1; };
+          one(cx, FELT + h, cz);
+          for (const [rr, cnt] of [[r / 3, 6], [(2 * r) / 3, 12], [r * 0.97, 18]] as const) for (let a = 0; a < cnt; a++) one(cx + rr * Math.cos((2 * Math.PI * a) / cnt), FELT + h, cz + rr * Math.sin((2 * Math.PI * a) / cnt));
+          const toEye = Math.atan2(EYE.z - cz, EYE.x - cx);
+          for (const hh of [0.2, 0.5, 0.8]) for (let a = 0; a < 9; a++) { const ang = toEye - Math.PI / 2 + (Math.PI * (a + 0.5)) / 9; one(cx + r * Math.cos(ang), FELT + h * hh, cz + r * Math.sin(ang)); }
+          return hid / all;
+        };
+        const rm = rollShare(0, 0);
+        let ux = sx / sn, uz = sz / sn;
+        const far = Math.hypot(ux, uz), room = R - rk.size[0] / 2;
+        if (far > room) { ux *= room / far; uz *= room / far; }
+        const ru = rollShare(ux, uz);
+        up(st.rollM, rm, world.tick, "");
+        up(st.rollU, ru, world.tick, `at (${mm(ux)}, ${mm(uz)}) mm, the hand's lowest point ${mm(low - FELT)} mm over the felt`);
+        if (rm >= 0.5) st.ticksRollM += 1;
+        if (ru >= 0.5) st.ticksRollU += 1;
+        st.open.rollM = Math.max(st.open.rollM, rm);
+        st.open.rollU = Math.max(st.open.rollU, ru);
+      }
+    }
+    say(`THE NIGHT seed ${SEED}: ${ticks} ticks (last world.tick ${world.tick}), over ${String(world.game.over)}`);
+    for (const [name, st] of stats) {
+      if (st.open) st.visits.push(st.open);
+      const lows = st.lows.slice().sort((a, b) => a - b);
+      const med = lows.length ? lows[Math.floor(lows.length / 2)]! : NaN;
+      const V = st.visits;
+      const put = V.filter((x) => x.kinds.size > 0);
+      say(`${name}: ticks with his hand over the pot's disc ${st.ticks}, in ${V.length} visits (${put.length} of them with a stamped stack of his own on its way: ${[...new Set(put.flatMap((x) => [...x.kinds]))].sort().join(", ") || "none"}). THE DISC UNDER HAND AND FOREARM, the most: from above ${cm2(st.above.v)} cm2 (tick ${st.above.tick}); from the eyes, thrown on the felt, ${cm2(st.eye.v)} cm2 (tick ${st.eye.tick}); of the disc's ${cm2(discCells)} cm2. The hand's lowest point over the felt on those ticks: least ${lows.length ? mm(lows[0]!) : "none"} mm, middle ${mm(med)} mm, most ${lows.length ? mm(lows[lows.length - 1]!) : "none"} mm (a roll stands ${mm(rk.size[1])} mm).`);
+      const five = 5 * sk.size[0] * sk.size[2] * 1e4;
+      const O = st.ones;
+      const row = (label: string, f: (o: One) => number) => {
+        if (!O.length) return `${label}: none`;
+        const srt = O.slice().sort((a, b) => f(a) - f(b));
+        const top = srt[srt.length - 1]!, low1 = srt[0]!, mid = srt[Math.floor(srt.length / 2)]!;
+        return `${label}: least ${cm2(f(low1))} cm2 (tick ${low1.tick}), middle ${cm2(f(mid))} cm2, most ${cm2(f(top))} cm2 (tick ${top.tick}, hand ${top.side}), the most is ${(100 * f(top) * G * G * 1e4 / five).toFixed(1)} of 100 of the five stacks' ${five.toFixed(2)} cm2`;
+      };
+      say(`${name}: THE HAND ALONE (one hand, no forearm), on the ${O.length} hand-ticks it is over the pot's disc (right ${O.filter((o) => o.side === "R").length}, left ${O.filter((o) => o.side === "L").length}; ticks with both hands over ${st.both}), a grid of ${mm(G)} mm, ${mm(N * G)} mm square about (0, 0):`);
+      say(`${name}: ${row("FROM ABOVE, ITS WHOLE OUTLINE", (o) => o.allA)}`);
+      say(`${name}: ${row("FROM ABOVE, THE PART OF IT OVER THE DISC", (o) => o.discA)}`);
+      say(`${name}: ${row("FROM THE EYES THROWN ON THE FELT, ITS WHOLE OUTLINE", (o) => o.allE)}`);
+      say(`${name}: ${row("FROM THE EYES THROWN ON THE FELT, THE PART OVER THE DISC", (o) => o.discE)}`);
+      say(`${name}: ${row("FROM ABOVE, BOTH HANDS AND FOREARMS OF HIS INSIDE THE GRID (no bar, for the size)", (o) => o.armA)}`);
+      if (SEED > -1) continue;
+      say(`${name}: THE POT'S STACKS AT REST HIDDEN BY HALF OR MORE OF THEIR TOP (45 points each): from the eyes the most at once ${st.kEye.v} (${st.kEye.note}, tick ${st.kEye.tick}); from above the most ${st.kAbove.v} (${st.kAbove.note}, tick ${st.kAbove.tick}); ticks with 5 or more at rest ${st.ticksRest5}, ticks with 5 or more hidden by half from the eyes ${st.ticksK5}; the most of one stack hidden from the eyes ${st.stackShare.v.toFixed(3)} (${st.stackShare.note}, tick ${st.stackShare.tick}). BY VISIT: with 5 or more at rest ${V.filter((x) => x.rest >= 5).length}; with 5 or more hidden by half on some tick ${V.filter((x) => x.k >= 5).length}; with 1 or more ${V.filter((x) => x.k >= 1).length}; the most by visit: ${[0, 1, 2, 3, 4].map((k) => `${k}: ${V.filter((x) => x.k === k).length}`).join(", ")}, 5 or more: ${V.filter((x) => x.k >= 5).length}`);
+      say(`${name}: A ROLL STANDING ON THE FELT (its top and the half of its side to the eyes, 64 points), the share hidden from the eyes by his hand and forearm: at the disc's middle the most ${st.rollM.v.toFixed(3)} (tick ${st.rollM.tick}), 0.5 or more on ${st.ticksRollM} ticks, in ${V.filter((x) => x.rollM >= 0.5).length} of ${V.length} visits; UNDER THE HAND (the middle of the hand's points over the disc, kept inside the disc) the most ${st.rollU.v.toFixed(3)} (tick ${st.rollU.tick}, ${st.rollU.note}), 0.5 or more on ${st.ticksRollU} ticks, in ${V.filter((x) => x.rollU >= 0.5).length} of ${V.length} visits (of the ${put.length} with a put of his: ${put.filter((x) => x.rollU >= 0.5).length})`);
+    }
+    expect(world.game.over).toBe(true);
+  }, 2400000);
+});
