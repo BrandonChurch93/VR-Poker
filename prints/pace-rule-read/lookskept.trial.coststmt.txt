@@ -1,0 +1,18 @@
+THE WORLD'S COPY AT ITS TWO STATEMENTS (the lead's B5716 (2)). Men's glass and holds builder, 12:37 AM MT, Dec 10, 2026. Headset: UNKNOWN by name.
+One probe, once, on the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099 with one probe file laid (probes/zz.coststmt.test.ts.txt: the probe of
+lookskept.trial.costsplit.txt with the two statements of worldUnderLook written out and timed each alone). Rough, seed 2, the list read first, the first 24,000
+ticks. A count on the commit plus one probe file, not a proof. tsc 0; 1 passed (1), 75 s; free 2,136 MB before, 2,080 in the run, 2,134 after; load 0.02 0.41
+0.51 at its start. One timing each. The copies timed are 2,000 of the night's own (the world as it stands at tick 24,000, each kept look as it was), 200 rounds.
+
+MEASURED, nanoseconds a copy:                         Vince      Donnie
+ the whole copy (worldUnderLook, sip.ts 526 to 531)   14,364     13,827
+ line 529, his slice laid over with the kept look     13,417     14,139
+ line 530, the world and its men laid over                61        116     (its men alone 30 and 90; the world alone 45 and 46)
+ the keys: the world 14 own keys, its men 3, his slice 51 (one of the 51 read through a getter); all three plain objects.
+In the night, as before: 262.2 ms over 14,982 copies (Vince), 478.7 ms over 28,780 (Donnie), each call inside one pair of the clock.
+
+SO: the copy's cost is line 529, the laying over of his slice; line 530 is under one per cent of it.
+STATED by reading, no cause named: the one getter on his slice is `headDrawn`, laid not enumerable (src/scenes/sal/puppet/drawnhead.ts line 234), so a
+laying over does not read it. Why 50 keys laid over take 13 to 14 microseconds: NOT COUNTED.
+OF THE SAME SHAPE, NOT TIMED: lookAsOf (sip.ts 515 to 524) lays his slice over the same way each time it gives an older look: 12,399 times (Vince) and 23,765
+(Donnie) on these 24,000 ticks (lookskept.trial.costsplit.txt). If each costs as line 529 that is about 166 and 336 ms more, a SUM and not a read.

@@ -1,0 +1,32 @@
+THE POT'S REACH, WAY (b), IN SIX LINES: SECOND WRITING, THE BET'S NUMBERS BESIDE THE PULL'S (the lead's B5716 (3)). Men's glass and holds builder, 12:38 AM MT, Dec 10, 2026.
+Words alone; nothing is built. Way (b), the lead's B5702: the chips are let go at the arm's reach with the trunk as posed.
+STRUCK, BY NAME: the six lines I mailed at 12:01 AM MT, Dec 10, to /root/men_builder and /root/table_builder_twenty. They gave the pull's gap, 246.2 to 305.2 mm,
+as the chip's way on every reach; on a bet that is wrong by the numbers below. Their words stand in that mail alone: I hold no copy in a file and write none
+from memory here. The men's builder is asked for them as he received them, to be laid beside this print when they come.
+
+EVERY NUMBER IS MARKED: [M] MEASURED by me (pot.reach.print.txt and pot.place.print.txt: rough, seeds 1987 and 2, sums on the drawn joints of 16fbd8cb, the pull's
+pose: Vince pull_pot_reach 8 steps, Donnie pot_reach 26 steps). [S] STATED by the men's builder (his mail of 12:24 AM MT, MEASURED by him on c999a1d6, the clips'
+own poses, rough, no look, no breath, no reach solved; print pot.c999a1d6.raw.txt on scratch/men_builder-holds 4e5d31a3, not read by me). [C] STATED in
+config/showcase.json. [SUM] a sum of mine on the numbers beside it, not a read.
+
+1. WHAT LEAVES THE HAND. On a bet (ante, bet, call, raise): the chips of that bet, let go by the pushing hand; the bodies give the hold from the touch to the
+   let go today (reach.ts) [S]. On a pull nothing leaves the hand: the pot's pieces come to it; the bodies give the table no steps for a pull (reach.ts line 914)
+   [S], so a pull needs a giver that is not written. Whether the hand is open at the let go: NOT READ [S].
+2. WHERE, flat from the pot's place [0, 740, 0] mm [M], the trunk as posed.
+   ON A BET, at the let go: the hold stands 395.7 mm (Vince) and 386.1 to 389.5 mm (Donnie) [S], 809.8 and 794.0 to 808.0 mm high [S]; the arm is at 99.2 %
+   and 98.5 % of its length, and laid straight it stops at 368.3 and 330.1 to 338.5 mm [S].
+   ON A PULL, on the pose's steps: the hold stands 321.3 to 348.3 mm (Vince) and 357.8 to 378.1 mm (Donnie) as drawn [M] (nearest, on clip step 8: 321.3 and
+   358.8 [S]); laid straight it stops at 288.3 to 305.2 and 246.2 to 270.6 mm [M] (285.4 and 258.2 [S]), at 800 and 780 mm high [M].
+3. THE CHIP'S WAY OVER WHAT IS LEFT, with no hand on it.
+   ON A BET: 386.1 to 395.7 mm to the pot's place [S], 261.5 to 271.1 mm to the pale disc's edge [SUM: less the disc's 124.6 mm [M]], and 54.0 to 69.8 mm down to
+   the table's top at 740 mm [SUM on [S] and [C]]. At no more than 60 mm a tick that is 7 ticks or more to the place [S], 5 or more to the disc's edge [SUM].
+   ON A PULL: 246.2 to 305.2 mm with the arm laid straight [M], 321.3 to 378.1 mm from the hold as drawn [M]: 5 to 6 ticks or more, and 6 to 7 or more [SUM].
+   The way itself (flat over the felt, or an arc): not ruled; no number is mine.
+4. WHAT IT MAY NOT PASS THROUGH. The table's top and its rail; the cards and the other stacks that lie on the felt; any hand, arm or glass of a man, of Sal or of
+   the player. The bodies give the pushing hand's hold alone; where any other arm is on a tick is known only by drawing the man [S]; whether it can be given: UNKNOWN [S].
+   The rail's own size: UNKNOWN to me [M: not read].
+5. WHERE IT LANDS. On a bet: on the felt inside the pot's pale disc, 124.6 mm in radius about [0, 740, 0] [M]. On a pull: at his own place, under the hold that
+   takes it; that needs the giver of line 1, and the hold's way after clip step 8 is NOT READ [S].
+6. WHAT IS HEARD. Not the body's [S]. Which sound, on which tick and from whose file: NOT READ by me; no line here is a number.
+
+WHAT STILL DIFFERS: the bet's numbers are his and not read by me; they stand on c999a1d6, which is not in my clone. W5-POT stays as written and NOT MET by number.
