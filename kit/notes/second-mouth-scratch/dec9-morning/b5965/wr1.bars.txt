@@ -1,0 +1,39 @@
+wr1.bars.txt, the second mouth's builder, Dec 10, by B5965 (4). Written before the trial's draw. Clock: 1:45:18 PM MT.
+Trial wr1, rough alone, on scratch, over bcbbbe7c. Named to no one, offered nowhere, no sheet.
+The ONE thing changed: pipeline/mouth/fit/donnie.json, wallsIn.rough gains {rings [1], turnFrom 0.49, turnTo 0.51, mm -4.0}.
+It moves one row, 6714, the hollow's ring-1 row at his right corner, 4.0 mm away from the hollow's middle: -35.83, -90.32, 11.89 to -39.39, -90.35, 13.73 mm.
+This is not the Mail 296 wording (toward the middle): by my read toward the middle keeps all 15 and 7 px.
+Files: trial rough 235c0bdc, 3,489,212 B. Control from bcbbbe7c's tool 695d329a = the base's rough.
+
+THE BARS, as B5965 (4) words them. None is moved.
+(a) rough near class, my far-dots file unchanged (582ce216): tick 71 no more than 1 px, tick 100 0 px, ticks 40 and 125 0 px. Base: 0, 15, 7, 0.
+    Read: the [beforeskin] rough lines of /tmp/l11/far_wr1.rough.log, DONNIE_FARDOTS_ROUGH=/tmp/l11/wr1.rough.glb, on bcbbbe7c.
+(b) the dots at ticks 40, 71, 100, 125: no count over 6, 1, 4, 2.
+    Read: the [fardots] rough lines of the same log, the samples as shipped.
+(c) 0 open edges and 0 holes at the corners in the shapes, by the files.
+    Read: t2_true.py line (2) (edges one triangle alone holds, base against trial, 60 poses; the loop's copies off the skin) and t2_holes.py (60 poses by 55 eyes: lines that meet a front in the base and none in the trial).
+(d) the film file byte for byte. Read: cmp of the film built by the trial's tool against the base's 1b847a62.
+(e) 0 px differ outside the mouth's box on each still against the base's.
+    The stills: the five frames of the s113 sheet (laugh's peak and laugh's hold at 26.3 and 70 degrees, the spoken frame at 26.3), 1600 by 900, base and trial drawn in one run by wr1_stills.sh.
+    The mouth's box: the s113 sheet's own row boxes, 642,443,962,661 at 26.3 degrees and 660,341,980,559 at 70. Named here before any still is drawn.
+    Beside it, no bar: one base still drawn a second time (twb), to say what the drawer itself differs by.
+    Read: wr1_pxdiff.py /tmp/l11/str.
+(f) of my unit rows none that is green turns red.
+    Read: wr1_rows.sh: pipeline.mouth.bytes, scene.donnie.mouth-inside, scene.donnie.mouth-tone on bcbbbe7c as it lies, then with the trial's fit and rough file laid in. Row by row.
+
+MEASURED BEFORE THE DRAW (wr1.read.out):
+(d) met: the trial's film is 1b847a62, 7,732,964 B, cmp the same.
+(c) open edges: the same in 59 of 60 poses, sums 16,980 and 16,980; the loop's 35 copies 0.0000 mm off the skin in both. Holes: 0 in 60 poses by 55 eyes.
+What the change costs, by the same read: the piece's triangles on the moved row turn their backs to the far eye (at rest 11813, 11814, 11815). The material is one-sided, so they are not drawn from there.
+    Lines where the nearest front passes, 60 poses by 55 eyes: piece to skin 15,141; skin to piece 6,577; piece to teeth 1,086; teeth to piece 8. At rest: 0 passes.
+    Most skin to piece: mouthStretchRight 1,304, viseme_TH 1,116, viseme_kk 1,048, viseme_I 656, viseme_E 564, viseme_DD 481.
+    By the far eye alone, near class px: more in the trial in 2 poses of 60 (mouthFrownRight 4 to 5, viseme_DD 0 to 5); sums 381 to 101.
+
+THE RED I EXPECT:
+(a) I expect it met: 1 px (11811's) at tick 71 and 0 at tick 100 by the reckoning on the log's own px. 11811 is not on the moved row.
+(b) UNKNOWN. The skin-to-piece lines above say the piece may show anew from other eyes; whether a dot rises at the far frames I cannot say before the draw.
+(c) met by the read above.
+(d) met.
+(e) UNKNOWN. One row at his right corner moves; I expect the px that differ to lie in the box. What the drawer differs by itself: twb says.
+(f) I expect pipeline.mouth.bytes' Donnie rough row RED on the trial if it is green on the base: the record built/bytes.json holds 695d329a and I move no pin. That row alone would make (f) NOT MET. Said here before the rows are read.
+A bar NOT MET closes the trial by name, with its numbers in the mail. Film is not tried.
