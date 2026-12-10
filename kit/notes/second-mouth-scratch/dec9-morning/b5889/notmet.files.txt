@@ -11,7 +11,7 @@ Every number below is STATED from my own earlier mail, named beside it, unless i
    THE FILE: pipeline/mouth/fit_mouth.py, where the piece's wall and its colour at the corners are written. WHOSE: mine.
    In the way: the step pr1 used (pit_split.py) lives in scratch alone; a colour that meets (i) and (ii) both is UNKNOWN; no reader has read it.
 2. FILM HOLD PITS, 38 | 27 px, base (as mail 231 writes them). Closed by name (ps1; my added row F9 read red on ps1: 24 px left, 1 px right).
-   Reads (mails 223, 244, 247): the same wall, both corners. The film page's own two hold rows read green on the base.
+   Reads (mails 223, 244, 247): the same wall, both corners. By the base's log the film page's row 15 reads red: dark px of the piece in the corners' boxes 38 and 27, bar 0 (/tmp/s95/page_read.film.log). PUT RIGHT: the first copy of this line said the film page's two hold rows read green on the base; that was my copy of a line of mail 247, and the log does not bear it. Which rows mail 247 meant: UNKNOWN to me now.
    THE FILE: pipeline/mouth/fit_mouth.py. WHOSE: mine. In the way: as line 1.
 3. FAR DOTS, FILM, base (tests/world.donnie.fardots.test.ts, my file; the tip does not list it).
    3a. Near class, 71 px at tick 71 and 78 px at tick 100, bar 0. Reads (mail 239): the piece's band on the lip loop at both corners stands 0.04 to 7.43 mm before the skin.
@@ -22,7 +22,7 @@ Every number below is STATED from my own earlier mail, named beside it, unless i
        MEASURED today, the one run of B5929 (3)(c), a number and not a proof: with the older film file b48f5f03 laid under today's test the slit reads the same 22 px in 1 piece at tick 125. The two files differ by my fit's changes AND by the head's own file under them (b48f5f03 was fitted over the head's 657a61c8, 1b847a62 over ecafd11e; the fits' own reports, inSha256). So by that number the 22 px came with neither.
    3c. Clause (b), 9 px at tick 40 and 2 px at tick 100, bar 0. Reads (mail 255): his right corner; at tick 40, columns 438 to 442, the head's own file is open by 9 px where the base is open by 6; at tick 100, columns 436 to 455, by 104 px where the base is open by 38.
        MEASURED today, the same run: on b48f5f03 clause (b) takes 0 px at ticks 40, 71 and 100 (the opening 2,896 px at tick 40 against the base's 2,801). So by that number the 9 px and the 2 px came between the two files.
-       MEASURED after it, by files (t2_twoheads.py, t2_twoins.py, t2_whosestep.py; prints twoheads.out, twoins.out, whosestep.out): the skin at rest is the same in both fitted files (0 of 11,731 points differ). Of the shapes at tick 40's pose only jawOpen's step differs on the skin: at 116 of 121 skin points in a box at his right corner, 7.362 mm at the most, 0.648 mm at that pose.
+       MEASURED after it, by files (t2_twoheads.py, t2_twoins.py, t2_whosestep.py; prints twoheads.out, twoins.out, whosestep.out): the skin at rest is the same in both fitted files (0 of 11,731 points differ). Of the shapes mail 255 names in tick 40's pose (mouthSmile 0.467 each, jawOpen 0.088) only jawOpen's step differs on the skin: at 116 of 121 skin points in a box at his right corner, 7.362 mm at the most, 0.648 mm at that pose.
        On the 94 of those 121 points that pair at rest with the head's own files at under 0.001 mm, the whole change stands already in the head's own two files (657a61c8 to ecafd11e): the fits add 0.000 mm, and neither fit moves that step there. The other 27 points are ones a fit moved at rest; they are not read.
        THE FILE: Donnie's head's film file, jawOpen's step at the corner. WHOSE: the head's builder's (B5684: I mend nothing of the head's). UNKNOWN: the 27 points; and no draw was made with the head's older step under today's fit, so the px are not counted that way.
 4. FAR DOTS, ROUGH, base. Dots 6, 1, 4, 2 at ticks 40, 71, 100, 125; near class 15 px and 7 px. Old red rows of the base (mail 241).
@@ -33,18 +33,32 @@ Every number below is STATED from my own earlier mail, named beside it, unless i
 6. ROUGH ROW A, 16 columns against 0 (tests/scene.donnie.mouth-inside.test.ts on the base). Closed by name.
    Reads (mail 262): 5 runs of 2 to 4 columns in the picture's right part of the row; the same 16 on film, where no bar reads it. STATED from my reading of the numbers: the gaps between his side teeth.
    THE FILE: pipeline/mouth/make_piece.py, which makes the model pipeline/mouth/built/piece.<tier>.npz that fit_mouth.py lays in (its line 398). WHOSE: UNKNOWN to me by name; the model is not Donnie's alone. In the way: "No second model" (B5640).
-7. THE MOUTH PAGE, base (tests/world.donnie.mouthpage.test.ts, my file; the tip does not list it). Film rows red 1, 5, 7, 8, 9, 12, 13. Rough rows red 1, 2, 4, 5, 7, 8, 9, 10, 11.
-   Row 1, dark px between his lip's edge and the tooth tops. Reads (mail 259): rough 137 px, 130 of them skin and 7 upper teeth; film 33 px, all skin.
-       THE FILE: Donnie's head's two files (the lip's under side). WHOSE: the head's builder's. In the way: B5684, B2469. The 7 teeth px on rough: pipeline/mouth/fit/donnie.json, teethTopShade.rough, mine.
-   Rows 5, 8, 11, the row's ends against its middle. Reads (mails 258, 259): the teeth's draw is as tall at its ends as in its middle (rough 1.023 and 1.060); only the lip hides it.
+7. THE MOUTH PAGE, base (tests/world.donnie.mouthpage.test.ts, my file; the tip does not list it).
+   PUT RIGHT at 11:28 AM MT: the first copy of this line (commits fb984d2f, 1ffca763) gave film's rows the rough page's numbers. The film page has 16 rows, the rough page 15, and from row 7 on the numbers do not name the same rows. My fault. Below each tier has its own numbers.
+   Numbers STATED by the base's own logs, both on bcbbbe7c: film /tmp/s95/page_read.film.log (8 failed | 8 passed), rough /tmp/s106/page_base.rough.log.
+   ROUGH, red 1, 2, 4, 5, 7, 8, 9, 10, 11 (and 14, the hold pit, line 1).
+   Rough 1, dark px between his lip's edge and the tooth tops, 137 px. Reads (mail 259): 130 of them skin, 7 upper teeth.
+       THE FILE: Donnie's head's rough file (the lip's under side). WHOSE: the head's builder's. In the way: B5684, B2469. The 7 teeth px: pipeline/mouth/fit/donnie.json, teethTopShade.rough, mine.
+   Rough 2, the page's count of the slits between his teeth: one thing with line 6. THE FILE and WHOSE: as line 6.
+   Rough 4, level run 38 px against 14 (mail 262: 39 px by files, the two front teeth).
+       THE FILE: pipeline/mouth/fit/donnie.json, upperRow.edgeByTier, which names film alone. WHOSE: mine. In the way: closed by name (B5368, B5485 (1)).
+   Rough 9 and 10, the lower edge's low points and its steps. THE FILE: the same knob, upperRow.edgeByTier. WHOSE: mine. A read by files of these two rows one by one: not made; which part is the lip's is UNKNOWN.
+   Rough 5, 8, 11, the row's ends against its middle. Reads (mails 258, 259): the teeth's draw is as tall at its ends as in its middle (1.023 and 1.060); only the lip hides it.
        THE FILE: the teeth's model, as line 6. In the way: "No second model" (B5640); "No mend of the ends is opened" (B5393).
-   Row 4, level run, rough 38 px against 14 (mail 262: 39 px by files, the two front teeth; rough has no edge entry).
-       THE FILE: pipeline/mouth/fit/donnie.json: edgeByTier names film alone. WHOSE: mine. In the way: closed by name (B5368, B5485 (1)).
-   Row 2, rough, the page's count of the slits between his teeth: one thing with line 6. THE FILE and WHOSE: as line 6.
-   Rows 9 and 10, the lower edge's low points and steps (row 9 red on both tiers, row 10 on rough). THE FILE: the same knob, edgeByTier. WHOSE: mine. A read by files of these two rows one by one: not made; which part is the lip's is UNKNOWN.
-   Row 7, the row's light. THE FILE: UNKNOWN between two: pipeline/mouth/fit/donnie.json (teethLift, teethTopShade; mine) or the lamps' file lights.ts (not mine; I touch no line of it, B5287).
-   Rows 12, 13, film, the dark at the corners and px outside the head's draws. Read by files: not made by me row by row. THE FILE: UNKNOWN.
+   Rough 7, the row's light, 186.9 against 140 to 155. THE FILE: UNKNOWN between two: pipeline/mouth/fit/donnie.json (teethLift, teethTopShade; mine) or the lamps' file lights.ts (not mine; I touch no line of it, B5287). The bar 186.9 is not moved (B5224).
    Rough's tooth row stands 3.3 mm higher than film's (mail 260): pipeline/mouth/fit/donnie.json on the base, upperShiftMmByTier names film alone. WHOSE: mine. No row reads it alone.
+   FILM, red 1, 5, 7, 8, 9, 12, 13 (and 15, the hold pit, line 2).
+   Film 1, dark px between his lip's edge and the tooth tops: 33 px in 15 of 132 columns. Reads (mail 259): all skin.
+       THE FILE: Donnie's head's film file (the lip's under side). WHOSE: the head's builder's. In the way: B5684, B2469.
+   Film 5, 9, 12, the row's ends against its middle: end bands 0.756 and 0.805 (the copy 0.61, 0.76); the outermost 8 in 100 at 0.712 and 0.805 (the copy 0.39, 0.64); end tenths 0.673 and 0.668 (the copy 0.443, 0.697; the left alone red).
+       Reads (mail 259): the draw's own ends 0.728 and 0.724 of its middle. THE FILE: the teeth's model, as line 6. In the way: B5640, B5393.
+   Film 7, his upper teeth's light over his lower lip's top band: 170 against 160.7, 1.058 against the copy's 0.986 within 0.05.
+       THE FILE: UNKNOWN between three: pipeline/mouth/fit/donnie.json (teethLift.film, teethTopShade.film; mine), the head's film file (the lip's colour; the head's builder's), lights.ts (not mine). Mail 203 read that the band's number moves with the box the page finds. What the tone test's bars leave room for: not read.
+   Film 8, his lower lip's light from its top band to its box: 160.7 against 151, 1.064 against the copy's 1.18 within 0.05.
+       THE FILE: none of mine reads in it; the lip is the head's and the light is the lamps'. Between the head's film file (the head's builder's) and lights.ts (not mine): UNKNOWN.
+   Film 13, the dark between each end of his upper row and his mouth's corner: 0.076 at the picture's left (the copy 0.097, within 0.04: holds), 0.096 at its right (the copy 0.168: red), the row 0.828 of the mouth's width (the copy 0.735: red).
+       THE FILE: pipeline/mouth/fit/donnie.json, the row's width (upperRowWideIn.film 1.19 at each side; scale 1.25). WHOSE: mine. In the way: no trial was made; what a narrower row does to rows 5, 9, 12 and to the other files' pins is UNKNOWN; "No mend of the ends is opened" (B5393).
+   Green on film, said so no one reads my first copy for them: the slits (2, no bar), level run (4), low points (10), steps (11), px outside the head's draws (14), the hold's line (16).
 8. MOUTH-INSIDE, FILM, on the tip: the lower row 12 px against the upper row's 19, 0.63 against a bar of 0.58 (mail 256; closed to my trials by name).
    STATED by the joiner (his mail of 11:20:37 AM): on his tip 3d532969 the row stands red by name, 0.6316 against 0.58 (B5586 (1)); I have not read that tip.
    Reads (mail 256): the tooth tops stand alike on both tiers; the lower lip's skin ends lower on film (the lip's top 1.55 mm lower by files at jawOpen 0.6).
