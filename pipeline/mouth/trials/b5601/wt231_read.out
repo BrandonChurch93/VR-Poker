@@ -1,0 +1,51 @@
+wt231: HEAD 231c197c, status entries 4944
+top folder | state | entries | files on disk under them | of them links | MB on disk
+.tools | ?? | 1 | 1 | 1 | 0.0
+audio | ?? | 52 | 52 | 1 | 1.8
+audio | D | 2038 | 5 | 0 | 32.8
+audio | M | 12 | 12 | 0 | 3.4
+audio | T | 645 | 645 | 645 | 0.0
+config | M | 2 | 2 | 0 | 0.1
+index.html | M | 1 | 1 | 0 | 0.0
+kit | ?? | 2 | 63 | 0 | 0.4
+kit | M | 3 | 3 | 0 | 7.1
+node_modules | ?? | 1 | 1 | 1 | 0.0
+out | M | 4 | 4 | 0 | 0.5
+package.json | M | 1 | 1 | 0 | 0.0
+pipeline | ?? | 380 | 2989 | 0 | 132.6
+pipeline | D | 2 | 0 | 0 | 0.0
+pipeline | M | 246 | 246 | 0 | 4.3
+public | ?? | 239 | 279 | 0 | 28.8
+public | M | 614 | 614 | 0 | 77.8
+references | ?? | 1 | 1 | 1 | 0.0
+references | D | 69 | 16 | 0 | 74.5
+scripts | ?? | 5 | 5 | 0 | 0.0
+src | ?? | 58 | 62 | 0 | 1.9
+src | M | 134 | 134 | 0 | 4.3
+tests | ?? | 294 | 304 | 0 | 4.3
+tests | M | 115 | 115 | 0 | 2.9
+tools | ?? | 11 | 354 | 0 | 3.4
+tools | M | 13 | 13 | 0 | 0.4
+vite.config.ts | M | 1 | 1 | 0 | 0.0
+ALL ?? 1044 173.3 MB
+ALL D 2109 107.3 MB
+ALL M 1146 100.8 MB
+ALL T 645 0.0 MB
+
+second read: untracked entries (and public's changed) by folder, 1 MB or more: folder | state | entries | files | MB
+pipeline/look/bench | ?? | 104 | 1426 | 102.1
+public/assets/men | M | 10 | 10 | 44.9
+public/baked | ?? | 1 | 41 | 24.0
+public/models/hands | M | 6 | 6 | 20.4
+pipeline/heads/vince | ?? | 245 | 843 | 20.4
+pipeline/sound/scratch | ?? | 1 | 545 | 6.5
+public/models/table | M | 2 | 2 | 3.7
+public/audio/manifest.json | M | 1 | 1 | 3.5
+tools/table-scratch | ?? | 1 | 344 | 3.3
+public/audio/opus | ?? | 119 | 119 | 2.5
+public/audio/mp3 | ?? | 119 | 119 | 2.3
+pipeline/sound/reports | ?? | 11 | 65 | 2.1
+src/scenes | ?? | 39 | 39 | 1.6
+pipeline/mouth | ?? | 1 | 88 | 1.3
+public/assets/ui | M | 4 | 4 | 1.1
+audio/sfx | ?? | 2 | 2 | 1.1
