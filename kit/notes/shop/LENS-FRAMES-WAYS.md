@@ -364,3 +364,28 @@ whole shapes, and keeps the last share together.
 
 - On the first aim the sums reach 5 frames only by four changes together and with nothing to spare. On the
   second aim they do not reach it in triangles. Bar 4 stays NOT MET; it is not moved here.
+
+## 9. Section 8's sums read as one number each (read by 6:03 AM MT, scratch 46008707, rough, first held aim)
+
+MEASURED by /tmp/fg/lv/heavy25.mjs (exit 0 in 134 s): the renderer's own count read at the start and the end
+of every draw of the scene in a still, the eye's and the lens's apart; every earlier frame of every snap drawn
+first.
+
+| tick | the eye's draw | the lens's part | count at the lens's end | the page's count | told as over |
+|---|---|---|---|---|---|
+| 2018 | 95 / 182,948 | 2 / 242 | 97 / 183,190 | 96 / 182,950 | no |
+| 2020 | 95 / 182,948 | 5 / 5,016 | 100 / 187,964 | 96 / 182,950 | yes, room 4 |
+| 2200 | 96 / 182,764 | none | 96 / 182,764 | 97 / 182,766 | no |
+| 2202 | 98 / 182,790 | 2 / 16,665 | 100 / 199,455 | 99 / 182,792 | no |
+| 2222 | 95 / 182,998 | 2 / 50 | 97 / 183,048 | 96 / 183,000 | no |
+| 2224 | 95 / 183,000 | 7 / 4,860 | 102 / 187,860 | 96 / 183,002 | yes, room 4 |
+
+- The page's count is the eye's draw and 1 draw of 2 triangles more, made outside any draw of the scene; the
+  lens's part is not in it. What that draw is was not read.
+- So section 8's "101 by sum" at tick 2202 is 100 draws of the scene and the lens together, and 101 with the
+  page's one draw. Tick 2020, told as over: 100 and 101. Tick 2224, told as over: 102 and 103.
+- At tick 2020 the room was 4 because the frame before drew 96 by the page's count; the eye's own draw on
+  that frame was 95. The part of 5 was told as over and the scene and the lens together made 100.
+- By the page's own count no frame read is over 100 (99 at most). With the lens's part added, tick 2224 is
+  over by the renderer's own count, 102, whichever way the page's one draw is taken.
+- Triangles: 199,455 at tick 2202 at the lens's end, under 200,000 by 545.
