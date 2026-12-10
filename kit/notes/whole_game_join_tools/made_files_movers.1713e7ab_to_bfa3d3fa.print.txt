@@ -1,0 +1,75 @@
+Made and model files that differ between the tip 1713e7ab4d53fb29803702c0f482b4a38b4666b4 (Z114) and the top of the unread line bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (Z129), each with the first-parent links of the unread line that touch it (B4567 (2)). Written by the joiner after the clock read 4:12:43 AM MT, Dec 10, 2026. PREPARED AHEAD: the tip has not moved; it moves on the lead's word alone (B5692 (2)).
+Commands: `git diff --name-only 1713e7ab4d53fb29803702c0f482b4a38b4666b4 bfa3d3fa81434d2aed95b7bc658c187efdcc04c9` (28 files); dropped by the method of the earlier prints: tests/ (10 files), src/*.ts (11 files), pipeline/faces/ tools and words (2 files). Left: 5 files.
+
+MEASURED: the made and model files that differ, each with the first-parent links that touch it:
+
+pipeline/look/film-lab-record.json  (1 file changed, 2 insertions(+), 2 deletions(-))
+  b894c25aef5803b3af1aa41af7b112dd9f046ddf Join's own record after the men's scenes' builder's merge 47016648: pipeline/look/film-lab-record.json made again by node tools/record-film-lab.mjs on 0ba05737 (rc 0, 00:30:09 to 00:33:21 MT; two lines differ: the sha256 of src/scenes/sal/built/man.ts and of src/scenes/sal/puppet/system.ts; B2262 (6), B2275 (2))
+  464a6b6a28883a8e6e8a3c6b37da3349841e1dd8 Join's own record after the faces' cigar ease 768131a5: pipeline/look/film-lab-record.json made again by node tools/record-film-lab.mjs
+
+src/scenes/men/holds.measured.json  (1 file changed, 14 insertions(+), 14 deletions(-))
+  5cbfe8340b71b30a25866e28c427f198f3d63a50 Join's own made files after the faces' Vince rest mouth 66f0d018: holds.measured.json and lips.measured.json made again by command
+
+src/scenes/men/lips.measured.json  (1 file changed, 44 insertions(+), 44 deletions(-))
+  5cbfe8340b71b30a25866e28c427f198f3d63a50 Join's own made files after the faces' Vince rest mouth 66f0d018: holds.measured.json and lips.measured.json made again by command
+
+src/scenes/sal/built/headsteps.json  (1 file changed, 2 insertions(+), 2 deletions(-))
+  42fc04de28e9242044752a8e31c06bcc0a72ccfc Join's own (upper line, unread): one made file made again by its command on 464a6b6a after the faces' cigar ease at its new tip 768131a5: src/scenes/sal/built/headsteps.json (npm run sal:headsteps; two numbers, 0.0156 to 0.0164 and 0.1414 to 0.1415; the same bytes as the stopped stack's 7d0951e9 holds). All made-file commands exit 0; the date line of audio/records/PHASE5-GAT
+
+src/scenes/sal/built/places.json  (1 file changed, 3 insertions(+), 3 deletions(-))
+  1871251eb4d5f43cdac390be0a377bfb3dee444e Join (upper line, unread, local): the faces' Sal cigar ease at its new tip 768131a5 laid on a merge of its own over the join's 5cbfe834 (scratch/faces-b5539-cigar-ease, 14 commits over 86528775; it carries 4b39bf51 and two test commits over it, dc4cee0f words and 768131a5, which move the pin of tests/faces.config.test.ts to 62961524 bytes and bar (d) of tests/faces.sal-cigar
+
+No head model file (.glb) differs between the two: `git diff --name-only 1713e7ab4d53fb29803702c0f482b4a38b4666b4 bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 | grep -c '\.glb'` prints 0.
+
+All 28 files that differ:
+  pipeline/faces/compose_b5539_sal_cigar_sheet.py
+  pipeline/faces/render_b5539_sal_cigar_sheet.mjs
+  pipeline/look/film-lab-record.json
+  src/core/world.ts
+  src/faces/face.ts
+  src/faces/head.ts
+  src/faces/live.ts
+  src/faces/names.ts
+  src/faces/rest.ts
+  src/faces/types.ts
+  src/scenes/men/holds.measured.json
+  src/scenes/men/lips.measured.json
+  src/scenes/sal/built/headsteps.json
+  src/scenes/sal/built/man.ts
+  src/scenes/sal/built/moneyway.ts
+  src/scenes/sal/built/places.json
+  src/scenes/sal/built/plan.ts
+  src/scenes/sal/puppet/system.ts
+  tests/faces.config.test.ts
+  tests/faces.sal-cigar-b5539-ease.test.ts
+  tests/faces.sal-cigar-mouth-hold.test.ts
+  tests/faces.vince-between-lines-rest.test.ts
+  tests/faces.vince-pick-lip-crossing.browser.test.ts
+  tests/faces.vince-pick-teeth-slit.browser.test.ts
+  tests/scene.sal.b707-sip-look.test.ts
+  tests/scene.sal.ended-pace.test.ts
+  tests/scene.sal.idle-sipcut.test.ts
+  tests/scene.sal.money-top-landing.test.ts
+
+The 12 first-parent links of 1713e7ab4d53fb29803702c0f482b4a38b4666b4..bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (`git log --first-parent --format='%H %s'`):
+  bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 Join (upper line, unread): the faces' mask mend a9bedd2b laid on a merge of its own (two commits over 18852ea5: aa95935e, words; a9bedd2b; one file, tests/faces.vince-pick-lip-crossing.browser.test.ts, +21 −8). Its gate is its owner's on its own base (STA
+  c8063a7a5fe19f862666ad942f0b52f6fddb541a Join (upper line, unread): the old stopped stack's third, 7d0951e9 (the join's own made file headsteps.json after 4b39bf51), laid as a merge of its own by the lead's B5682 (2), so that no hash dies (B3398). It brings its hash and no byte: the tree after it 
+  e397456a93d28f2dad6ab3d7480c58435d3920bb Join (upper line, unread): the old stopped stack's second, 8c75ac3f (the join's own record after 4b39bf51), laid as a merge of its own by the lead's B5682 (2), so that no hash dies (B3398). It brings its hash and no byte. One conflict, in the made file pipe
+  7eefc8fbf228c25335e4439e6bfd7e11da0f4b06 Join (upper line, unread): the old stopped stack's first, 46c050fd (the faces' cigar ease at its old tip 4b39bf51, once laid over ec9a27e2), laid as a merge of its own by the lead's B5682 (2), so that no hash dies (B3398). It brings its hashes and no byte: 
+  b894c25aef5803b3af1aa41af7b112dd9f046ddf Join's own record after the men's scenes' builder's merge 47016648: pipeline/look/film-lab-record.json made again by node tools/record-film-lab.mjs on 0ba05737 (rc 0, 00:30:09 to 00:33:21 MT; two lines differ: the sha256 of src/scenes/sal/built/man.ts and o
+  0ba05737b437261a5a538001508db10100b2c64e Join (upper line, unread): the men's scenes' builder's merge 47016648 laid on a merge of its own by the lead's B5692 (3), red by name (scratch/men_builder-b5552-merge, five commits on its first-parent line over b581e6db: fa33c063 the ramp 3321c7c9, 688796ad
+  42fc04de28e9242044752a8e31c06bcc0a72ccfc Join's own (upper line, unread): one made file made again by its command on 464a6b6a after the faces' cigar ease at its new tip 768131a5: src/scenes/sal/built/headsteps.json (npm run sal:headsteps; two numbers, 0.0156 to 0.0164 and 0.1414 to 0.1415; the sam
+  464a6b6a28883a8e6e8a3c6b37da3349841e1dd8 Join's own record after the faces' cigar ease 768131a5: pipeline/look/film-lab-record.json made again by node tools/record-film-lab.mjs
+  1871251eb4d5f43cdac390be0a377bfb3dee444e Join (upper line, unread, local): the faces' Sal cigar ease at its new tip 768131a5 laid on a merge of its own over the join's 5cbfe834 (scratch/faces-b5539-cigar-ease, 14 commits over 86528775; it carries 4b39bf51 and two test commits over it, dc4cee0f wor
+  5cbfe8340b71b30a25866e28c427f198f3d63a50 Join's own made files after the faces' Vince rest mouth 66f0d018: holds.measured.json and lips.measured.json made again by command
+  fd65c337e2540c236067758b9b71bb2d751e04e8 Join (upper line, unread): the faces' Vince rest mouth 66f0d018 laid on a merge of its own over Z115 ec9a27e2 (agent/faces-b5562-vince-rest-mouth, three commits over 86528775: the new tests/faces.vince-between-lines-rest.test.ts first (8feaa4b8), then src/f
+  ec9a27e2ba1d8164518e97f553549f33794ae3fd Join (upper line, unread): the faces' test-only link 18852ea5 laid on a merge of its own (scratch/faces-b5569-stick-masks, two commits over 86528775: tests/faces.vince-pick-lip-crossing.browser.test.ts and tests/faces.vince-pick-teeth-slit.browser.test.ts, 
+
+Of the film record, MEASURED at this print: `bash /tmp/reccheck.sh bfa3d3fa81434d2aed95b7bc658c187efdcc04c9` prints 'named 15 differ 0'.
+
+Movers by name (from the links' own lines above and the notes of each lay):
+ - src/scenes/men/holds.measured.json and src/scenes/men/lips.measured.json: made again by command as the join's own Z120 5cbfe8340b71b30a25866e28c427f198f3d63a50; mover the faces' Vince rest mouth 66f0d018 (link Z119 fd65c337).
+ - src/scenes/sal/built/places.json: changed inside the faces' cigar ease 768131a5 (link Z121 1871251eb4d5f43cdac390be0a377bfb3dee444e); not a file of the join's own.
+ - src/scenes/sal/built/headsteps.json: made again by npm run sal:headsteps as the join's own Z123 42fc04de28e9242044752a8e31c06bcc0a72ccfc; mover the faces' cigar ease 768131a5.
+ - pipeline/look/film-lab-record.json: made again by node tools/record-film-lab.mjs twice, as the join's own Z122 464a6b6a28883a8e6e8a3c6b37da3349841e1dd8 (mover the faces' cigar ease 768131a5) and Z125 b894c25aef5803b3af1aa41af7b112dd9f046ddf (mover the men's scenes' builder's merge 47016648, link Z124 0ba05737b437261a5a538001508db10100b2c64e: the sha256 of src/scenes/sal/built/man.ts and of src/scenes/sal/puppet/system.ts).
+No head model file is laid between the two, so no made file that names a head's hash had to be made again (B5064 (4)).

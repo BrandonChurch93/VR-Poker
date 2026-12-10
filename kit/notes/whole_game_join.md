@@ -5908,3 +5908,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED by ls-remote at 4:10 AM: agent/whole-game-upper 1713e7ab4d53fb29803702c0f482b4a38b4666b4; agent/whole-game-upper-unread-2 bfa3d3fa81434d2aed95b7bc658c187efdcc04c9; main 4870e697d63d6de3f096ac152c0fb2d1f523c5e1 (ONE gh api call on that commit: files kit/CLOCK.json and kit/PROGRESS.md only, "kit: Status 383 (stamp 3:15 AM MT, Dec 10)", parent 681a897e; the lead's, not mine; not fetched).
 - Mail (1743) to the lead at 4:11 AM. My machine idle from 4:11:34 AM; nothing laid; the tip stays 1713e7ab until the lead's word (B5692 (2)).
 - Clock reads: 4:05:54, 4:10:23, 4:10:48, 4:11:36, 4:11:42 AM.
+
+### 4:14 AM MT, Dec 10: the movers' print prepared ahead for 1713e7ab to bfa3d3fa
+- `kit/notes/whole_game_join_tools/made_files_movers.1713e7ab_to_bfa3d3fa.print.txt` (B4567 (2), B5064 (4)): 28 files differ (`git diff --name-only`), 5 made files left after the method's drops, each with its mover by name; 0 .glb files differ; 12 first-parent links; `bash /tmp/reccheck.sh bfa3d3fa` prints 'named 15 differ 0'. PREPARED AHEAD: the tip has not moved and moves on the lead's word alone.
+- Clock reads: 4:12:20, 4:12:43 AM.
