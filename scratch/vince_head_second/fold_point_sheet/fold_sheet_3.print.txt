@@ -1,0 +1,8 @@
+PRINT of sheet_fold3.py's one run (tool at feb728e441ac5a616daf1fae2b1b7526859021ab, plan at 6db24bec4ea39d21307b01a08761df2f969700da), written by
+/root/vince_head_second, clock read 11:08:17 PM MT, Dec 9, 2026. No draw was made: the 18 stills were in hand. The key is not here and is pushed nowhere.
+The tool's own line (MEASURED):
+{"bytes": 3159131, "sha256": "1f2e764826dc56e6549841801b1010335f845088b9eca53eb58edeb04f882e26", "px": [1348, 5798], "rows": 14, "lotDraws": 1}
+The sheet alone in its commit: sheets/vince_head_second at 07177e51995e3785e7408310fabf53ad2dc70df1, path sheets/vince_head_second/fold_sheet_3.png,
+blob 0d3ecde7c9b4cb0437265f1528f3b86904c99fe9, 3,159,131 B read back from the blob, the same sha256.
+The tool's own asserts held (MEASURED): the null row's two cells px for px; the changed row px for px another row's cells with their sides changed;
+no other row's two cells px for px. Nothing is placed or named by it. No row of a per-row count is written here, so that nothing here names a cell.
