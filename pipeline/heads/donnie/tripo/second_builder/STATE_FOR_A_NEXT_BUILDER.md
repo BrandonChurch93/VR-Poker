@@ -859,3 +859,9 @@ State at 12:29 PM MT, Dec 9:
   move 1.556 mm against 1.50, seat 13.3 his nearer over 3 mm 3,589 against 3,366, the seat mirrored red at both angles.
   Nothing built; rough hairline NOT MET by name. Next of my list: the film ears (12 and 8 of his points over 3 mm, greatest
   3.41 mm): words with bars first, then a count in memory; no build, no film byte changes. Next queue number 1052.
+- 4:25 AM MT, Dec 10: the film ears (words and bars 7d28c5f97; tool 22e6beb43; job 1053): rule R in memory brings his seen
+  points over 3 mm from 12 and 8 to 0 and 0 in 1 round but reads red: 1 triangle turned over and 2 newly against their
+  points' normals at rest, greatest move 1.502 mm against 1.00, seat his nearer over 3 mm at his left ear 69 against 68 at
+  26.3 and 288 against 276 at 13.3. Nothing built; film ears NOT MET by name. Next: the rough ears with the same committed
+  tool (the earlier scratch test stands as no record): words with bars first, then a count in memory; no build. Next queue
+  number 1054.

@@ -2661,3 +2661,35 @@ Not read by a count (they need a file): the film's bars on points, bytes and dra
 If a bar reads red in the count: I write which and by how much and build nothing. If every bar reads met: I mail the
 count; a build is the lead's to rule. STATED beforehand (B3311): a greatest move of 1.00 mm is about 1.7 px at 26.3 from
 the seat; whether a reader sees it at 1x is UNKNOWN.
+
+## 4:25 AM MT, Dec 10: the film ears, rule R COUNTED in memory: red on three bars; NO build
+
+The tool was pushed before its run (22e6beb43); job 1053 ran it from that commit (0 files differing by its record). Proof:
+`ear_move_arithmetic_on_a_tier_standing_film.json` (film ecafd11e). A count in memory, not a file: no head file was
+written, none changed. Its lines before the move gave the standing numbers of the laid-close ears reader (35,983 seen
+points, 12 over 3 mm, greatest 3.41 mm; 35,654, 8, 3.32 mm).
+
+MEASURED by the tool's print (his left ear, his right ear; 1 round at each; 16 and 8 points moved, mean move 1.338 mm, 87
+triangles with a moved corner, 33 states read):
+
+| bar | the count | reads |
+|---|---|---|
+| 1 his seen points over 3 mm | 0, 0 (standing 12, 8) | met |
+| 1 over 2 mm; greatest | 0, 4 (standing 120, 66); 1.95, 2.16 mm | met |
+| 2 turned over | 1 in each of the 33 states | RED by 1 at rest |
+| 2 newly against their points' normals | 2 in each of the 33 states | RED by 2 at rest |
+| 2 of area 0; places split | 0; 0 | met |
+| 3 points moved outside the boxes | 0 | met |
+| 3 greatest move | 1.502 mm against 1.00 mm (all 24 moves over 1 mm) | RED by 0.502 mm |
+| 4 seat 26.3, his nearer over 3 mm | 69, 2 (standing 68, 2) | RED at his left by 1 px |
+| 4 seat 13.3, his nearer over 3 mm | 288, 12 (standing 276, 12) | RED at his left by 12 px |
+| 4 seat, ours nearer over 3 mm | 88, 0 (standing 110, 0) at 26.3; 369, 2 (standing 461, 2) at 13.3 | met |
+| 5 seat mirrored, both angles, both ways | as standing (1, 104 and 1, 80 at 26.3; 10, 429 and 4, 320 at 13.3) | met |
+
+The differences are by my own subtraction of the tool's numbers. From the seat his left ear's box covers 7,905 px at 26.3
+and 31,781 at 13.3; his right ear's 126 and 529 (the far ear); mirrored 60 and 7,766; 248 and 31,227.
+
+By the words pushed before the count: bars 2, 3 and 4 read red, so nothing is built on rule R. The film ears stay NOT MET
+by name (12 and 8 of his seen points over 3 mm, greatest 3.41 mm), not mended. No bar is moved. No film byte changed.
+
+UNKNOWN: which triangle turns over and where; whether any other rule meets all five bars.
