@@ -1,0 +1,31 @@
+eye_white_line_mark.txt -- a MARK on my list, after the lead's B5935 (3) (10:52 AM MT, Dec 10, 2026). Written 10:54 AM MT (clock read 10:54:18 AM).
+Read by file alone (the GitHub API's contents, commits and compare for src/world/lights.ts; no tree fetched, no draw, nothing changed).
+
+WHICH LIGHT'S FILE MY COPY HOLDS (MEASURED)
+ my game tree /tmp/vh/game stands at a47f466e2f4d11cdef65c575f29c4b79b0c02634 (its head since 2026-12-09 18:21:36 UTC by its reflog).
+ its src/world/lights.ts is blob f4ad45012514b5089d3cd818536fe4f0fd9da054, 98,095 B. That is the blob at
+  4d5ee77eecf63f60fd0c4e6077b856eedf4de019 (2026-12-09 12:39:54 UTC, the joiner's laying of the light's 5ab2e67b), the newest commit
+  on that file reachable from my copy's head. Under it: 5ab2e67b3aae3259e00b8d7f34e606deb88ce5e3 (blob 60cf115b..., 98,085 B) and
+  66920e158ef7e0a5916390ffd7a249f38d61cc3e (blob 5127f57d..., 96,853 B).
+ 66920e15 is an ancestor of my copy (compare: ahead 186, behind 0). 74b399665908baac7fffa15fb0f7d67193aba035 is NOT (diverged: 59, 13).
+ line 269 of my copy: VINCE_EYE_SCLERA_FILL_ROUGH = [0.331, 0.29, 0.32]; one rough fill, no second.
+
+WHAT THE JOINED TIP HOLDS (MEASURED)
+ bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (2026-12-10 07:43:10 UTC): src/world/lights.ts is blob
+  100e9233f64047534d45888269ca2980d3b27735, 99,584 B, the same blob as at 74b39966. Read whole (to /tmp, git hash-object gives that blob):
+  line 269 VINCE_EYE_SCLERA_FILL_ROUGH = [0.355, 0.305, 0.340]; line 270 VINCE_EYE_SCLERA_FILL_ROUGH_R = [0.310, 0.295, 0.315], taken
+  for the rough tier's object whose name begins eyeball_L (lines 588-590 and the line that sets isVinceRoughViewerR). Film's fill line
+  267 [0.28, 0.29, 0.30] is the same in both.
+ my copy against bfa3d3fa: diverged (bfa3d3fa ahead 159, behind 3). The two files differ in 44 lines: the two-fill form (74b39966) and a
+  struck shop flare light of strength 0 unless struck (34fcb8340e21e09908d27c7d11c1cebddd3f9e1d). Other files of the join: not read.
+
+ON WHICH LINE MY NUMBERS WERE READ (MEASURED by the stills' times and the tree's reflog)
+ the placed pair's rough stills (/tmp/vh/normals/draw1_rough_placed, written Dec 10 7:10 AM MT), on which 7.4 to 7.5 and R less G 0.076
+  to 0.082 were read: drawn from my game tree at a47f466e, the OLDER, one-fill line.
+ my one draw of 10:27 AM MT (the copy with line 269 set to film's): a copy of that same tree, the OLDER line.
+ film's stills (/tmp/vh/lower4/drawB, Dec 10 4:36 AM MT): the same tree; film's fill is the same on both lines.
+
+THE MARK
+ Every row of mine on the rough eye white (Reports 198 to 203: the cause read, E1, E2, E3 and the 24 px of E3) was read on a line of the
+ light's file that the join no longer holds. They say nothing of the join's two-fill form. Nothing is drawn again on that line until
+ the lead rules. No bar, pin or row is moved by this mark.
