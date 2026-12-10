@@ -220,3 +220,28 @@ State at 12:29 PM MT, Dec 9:
 - Scratch cleared at 5:39 PM: /dev/shm/x/fold.h1b, rr3.h1b and
   /dev/shm/x/rr.h2/b (h2's box traces). h2's copy
   /dev/shm/x/fold.h2 stands; h2's eyes' chains have not run.
+- 5:49 PM, Dec 9. B5528 (5:45 PM): on sheet m474 n1 is CARRIED as
+  to the mouth's edge; not placed, not named; the key stays
+  unpushed. n1 is named only when its chains have read and its
+  reds stand by name.
+- One red of n1 by name, MEASURED, mailed to the lead 5:49 PM
+  (shape_normals_at_the_laugh_and_the_blink.json in the clone's
+  folder and in /dev/shm/x/fold.n1; read on the raw heads): row
+  "skin is shaded by the moved surface's normal (B2266 (5)), film,
+  in the lips' band at the laugh's peak": standing ecafd11e mean
+  27.62 deg, n1 e0478455 27.7 (bar 5; red on both); off by over
+  20 deg 451 on both; over 30 deg 239 and 243. The blink's row is
+  the same on both. So n1 reads under standing on that row by
+  0.08 deg (B4920). No word yet.
+- Two readers by files (498bfef0c):
+  readings_leaves_that_differ_between_two_folders.py (the values
+  under a row that is red by its record) and
+  standing_pair_over_fs1_chains_8_and_9_in_a_private_copy.sh (a
+  base line: the folder's fitted readings are on the join's fit
+  2da45963, n1's on the fit over fs1; the base line reads the
+  standing pair over fs1, c2ba657f and 695d329a, in the copy
+  /dev/shm/x/fold.s1; rows to /dev/shm/g/s1s). Queued as 0981b
+  after chain 7 far eye. A scratch read of the leaves (not a
+  proof; chains still write): 961 json files in both folders, 912
+  the same bytes, 35 differing in named leaves alone, 14 with
+  value leaves that differ.
