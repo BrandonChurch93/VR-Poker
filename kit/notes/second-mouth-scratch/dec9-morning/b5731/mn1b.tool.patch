@@ -1,0 +1,24 @@
+--- /tmp/s104/mouth/fit_mouth.py	2026-12-10 03:19:27.148961608 +0000
++++ mouth2/fit_mouth.py	2026-12-10 08:24:52.863837617 +0000
+@@ -697,6 +697,21 @@
+                     eg_y_new[eg_k] = eg_y
+                 for eg_k, eg_y in eg_y_new.items():
+                     eg_e = eg_teeth[eg_k][1]; eg_moved += int((np.abs(eg_y - V[eg_e, 1]) > 1e-9).sum()); V[eg_e, 1] = eg_y
++            # SCRATCH knob (B5736, the film trial mn1). midNotchMm {tier: {"headFileMm": d, "reachHeadFileMm": w}}, named under `upperRow`:
++            # the notch between the two teeth at the middle line alone. Their edge's points within w of the meeting side (the head
++            # file's millimetres: the piece's own times the fit's scale) rise to the line that stands d over the higher of the two
++            # teeth's edges at the side and falls straight to the tooth's own edge at w. Taken after `notchMm`, so no point sinks.
++            # No point is added. A fit without the knob, or a tier it does not name, is left byte for byte as it was.
++            eg_mn = (ur.get("midNotchMm") or {}).get(a.tier)
++            if eg_mn:
++                eg_ia = max(i_ for i_, t_ in enumerate(eg_teeth) if t_[0] < 0); eg_ib = eg_ia + 1
++                eg_top = max(eg_levels[eg_ia], eg_levels[eg_ib]) + float(eg_mn["headFileMm"]) / s; eg_rw = float(eg_mn["reachHeadFileMm"]) / s; eg_said = []
++                for eg_k, eg_right in ((eg_ia, True), (eg_ib, False)):
++                    eg_e = eg_teeth[eg_k][1]; eg_x = eg_P0[eg_e, 0]; eg_d = (eg_x.max() - eg_x) if eg_right else (eg_x - eg_x.min())
++                    eg_w = np.clip(1.0 - eg_d / max(1e-9, eg_rw), 0.0, 1.0); eg_y = np.where(eg_w > 0.0, np.maximum(V[eg_e, 1], eg_levels[eg_k] + (eg_top - eg_levels[eg_k]) * eg_w), V[eg_e, 1])   # no point beyond the reach moves (mn1_reach.py (a), red on 02f41fc6)
++                    eg_said += [[int(i_), round(float(x_), 2), round(float((y1_ - y0_) * s), 3)] for i_, x_, y0_, y1_ in zip(eg_e, eg_x, V[eg_e, 1], eg_y) if y1_ - y0_ > 1e-9]
++                    V[eg_e, 1] = eg_y
++                report["upperRowMidNotch"] = {"tier": a.tier, **eg_mn, "pointsRaised": len(eg_said), "pointXPieceMmRiseHeadFileMm": eg_said}
+             report["upperRowEdge"] = {"tier": a.tier, **eg_ed, "teethRead": len(eg_teeth), "edgePoints": int(sum(len(t[1]) for t in eg_teeth)), "pointMoves": eg_moved,
+                                       "levelsMm": [round(eg_v - sh[1] - float(ur.get("upMm", 0.0)), 2) for eg_v in eg_levels]}
+         report["upperRow"] = dict(ur)
