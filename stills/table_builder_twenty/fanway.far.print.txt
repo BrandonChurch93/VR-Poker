@@ -1,0 +1,41 @@
+A MAN'S CARD BETWEEN HIS ROW AND HIS HAND: THE WORLD'S PLACE AGAINST THE DRAWN ONE (the lead's B5699 (3))
+table_builder_twenty, Dec 10, 2026, 1:55 AM MT. MEASURED on 49025ee7 (the line 0f22bc1a and one row), night.first, the list read.
+World: every tick a card of Sal's, Vince's or Donnie's is on no path, not away, in no hand of the player's, and
+in his fan with a share under 1 or in his row with a share over 0 (zz_fanwaytake). Drawn: every sixth such tick
+written as a take of one state and drawn by the page, rough, 640x360, the men built; the card's row in the
+table's one mesh of cards read in the page (still-file.fan.mjs). Seeds 3 and 8 were stepped to tick 100,000
+with the night not over; seed 5 ended at 97,740. Headset: UNKNOWN.
+Rows that print share 1.000 or 0.000 are cards at the end of a way with the six-place rest of it still on them
+(0.000003 of a tick; seen on seed 2, tick 31,067).
+
+ZZF END seed 3: last tick 100000, over false; ticks with a man's card between his row and his hand 3015; card-ticks 15250; takes 502
+ZZF END seed 5: last tick 97740, over true; ticks with a man's card between his row and his hand 3002; card-ticks 15219; takes 500
+ZZF END seed 8: last tick 100000, over false; ticks with a man's card between his row and his hand 2837; card-ticks 14439; takes 472
+
+FAR seed 3: ticks read 502; card-ticks not found in the drawn rows 0
+  all: card-ticks 2548; greatest 339.5 mm (tick 14244, card.27, Sal, spot fan, share 1.000; world (29.2, 1001.7, -467.9), drawn (341.8, 898.4, -550.8)); middle 125.7 mm; under 1 mm 176, over 60 mm 1946
+  Sal: card-ticks 1486; greatest 339.5 mm (tick 14244, card.27, Sal, spot fan, share 1.000; world (29.2, 1001.7, -467.9), drawn (341.8, 898.4, -550.8)); middle 133.5 mm; under 1 mm 102, over 60 mm 1161
+  Vince: card-ticks 509; greatest 247.7 mm (tick 26623, card.27, Vince, spot fan, share 1.000; world (-457.4, 1000.6, 14.9), drawn (-612.0, 851.4, -108.5)); middle 108.5 mm; under 1 mm 44, over 60 mm 366
+  Donnie: card-ticks 553; greatest 232.6 mm (tick 20868, card.49, Donnie, spot fan, share 1.000; world (459.0, 997.7, 29.2), drawn (509.7, 851.2, 202.7)); middle 117.5 mm; under 1 mm 30, over 60 mm 419
+  spot fan: card-ticks 1450; greatest 339.5 mm (tick 14244, card.27, Sal, spot fan, share 1.000; world (29.2, 1001.7, -467.9), drawn (341.8, 898.4, -550.8)); middle 140.6 mm; under 1 mm 25, over 60 mm 1200
+  spot row: card-ticks 1098; greatest 302.2 mm (tick 67113, card.12, Sal, spot row, share 0.889; world (27.5, 972.6, -444.2), drawn (305.1, 883.5, -523.7)); middle 98.2 mm; under 1 mm 151, over 60 mm 746
+FAR seed 5: ticks read 500; card-ticks not found in the drawn rows 0
+  all: card-ticks 2531; greatest 344.1 mm (tick 47039, card.29, Sal, spot fan, share 1.000; world (29.2, 1001.7, -467.9), drawn (347.8, 907.7, -557.8)); middle 124.7 mm; under 1 mm 196, over 60 mm 1888
+  Sal: card-ticks 1454; greatest 344.1 mm (tick 47039, card.29, Sal, spot fan, share 1.000; world (29.2, 1001.7, -467.9), drawn (347.8, 907.7, -557.8)); middle 132.9 mm; under 1 mm 116, over 60 mm 1116
+  Vince: card-ticks 469; greatest 247.7 mm (tick 20788, card.37, Vince, spot fan, share 1.000; world (-457.4, 1000.6, 14.9), drawn (-611.8, 850.8, -108.0)); middle 110.8 mm; under 1 mm 34, over 60 mm 327
+  Donnie: card-ticks 608; greatest 232.5 mm (tick 23961, card.49, Donnie, spot fan, share 1.000; world (459.0, 997.7, 29.2), drawn (509.7, 851.5, 202.7)); middle 99.2 mm; under 1 mm 46, over 60 mm 445
+  spot fan: card-ticks 1440; greatest 344.1 mm (tick 47039, card.29, Sal, spot fan, share 1.000; world (29.2, 1001.7, -467.9), drawn (347.8, 907.7, -557.8)); middle 150.3 mm; under 1 mm 20, over 60 mm 1235
+  spot row: card-ticks 1091; greatest 299.0 mm (tick 36861, card.36, Sal, spot row, share 0.889; world (27.5, 972.6, -444.2), drawn (305.1, 894.9, -523.7)); middle 94.4 mm; under 1 mm 176, over 60 mm 653
+FAR seed 8: ticks read 472; card-ticks not found in the drawn rows 0
+  all: card-ticks 2415; greatest 353.2 mm (tick 90916, card.38, Sal, spot fan, share 1.000; world (-29.2, 1002.7, -470.0), drawn (304.5, 898.5, -420.1)); middle 127.4 mm; under 1 mm 167, over 60 mm 1864
+  Sal: card-ticks 1430; greatest 353.2 mm (tick 90916, card.38, Sal, spot fan, share 1.000; world (-29.2, 1002.7, -470.0), drawn (304.5, 898.5, -420.1)); middle 132.5 mm; under 1 mm 102, over 60 mm 1128
+  Vince: card-ticks 448; greatest 245.2 mm (tick 76757, card.46, Vince, spot fan, share 1.000; world (-457.4, 1000.6, 14.9), drawn (-610.4, 850.8, -104.7)); middle 116.3 mm; under 1 mm 23, over 60 mm 339
+  Donnie: card-ticks 537; greatest 232.2 mm (tick 89628, card.28, Donnie, spot fan, share 1.000; world (459.0, 997.7, 29.2), drawn (509.7, 851.9, 202.7)); middle 116.2 mm; under 1 mm 42, over 60 mm 397
+  spot fan: card-ticks 1385; greatest 353.2 mm (tick 90916, card.38, Sal, spot fan, share 1.000; world (-29.2, 1002.7, -470.0), drawn (304.5, 898.5, -420.1)); middle 145.5 mm; under 1 mm 15, over 60 mm 1205
+  spot row: card-ticks 1030; greatest 295.3 mm (tick 56180, card.11, Sal, spot row, share 1.000; world (14.9, 1005.9, -466.4), drawn (291.5, 912.2, -510.2)); middle 96.2 mm; under 1 mm 152, over 60 mm 659
+
+WHAT READS THE WORLD'S PLACE ON THOSE TICKS
+MEASURED from the world on all 3,015 / 3,002 / 2,837 such ticks (seeds 3 / 5 / 8): no thing in free flight, the
+player's hands hold nothing, the keys on the table on no way.
+By files (STATED): grabbable (queries.ts 143-150) reads a row card on its way down and refuses where "man"
+(queries.ts 223); landing.ts 519 and 1020 skip where "man" and read the rest at the world's place.
