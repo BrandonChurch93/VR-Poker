@@ -1,0 +1,13 @@
+the widest speech, close (13.3 degrees): the trial lmB_r13 sha256 51b69176b96f20e8, the base k3_c13 sha256 51b69176b96f20e8; px that differ: the whole still 0, the cell (x 310..1029, y 240..689) 0; by over 2 of 255 in the cell 0; the greatest step in the cell 0
+the widest speech, from the seat (70 degrees): the trial lmB_r70 sha256 26882cc589148714, the base k3_c70 sha256 26882cc589148714; px that differ: the whole still 0, the cell (x 525..764, y 303..452) 0; by over 2 of 255 in the cell 0; the greatest step in the cell 0
+the head's shape in the two files: the same list of arrays True; shapes (morph targets) 68 and 68, the same names True
+   COLOR_0: the same
+   NORMAL: the same
+   POSITION: the same
+   TANGENT: the same
+   TEXCOORD_0: the same
+   TEXCOORD_1: the same
+   _PART: the same
+   shapes that differ: 1
+      mouthSmileLeft POSITION: 1 rows, the greatest step 3.177 mm
+   the widest speech (viseme_aa 1, jawOpen 0.749) posed by the files: rows whose place differs 0 of 6240; the greatest step 0.0000 mm
