@@ -1,0 +1,114 @@
+THE FOLD'S THIRD TRIAL: THE READ OF ITS BARS (kit/notes/men_fold_hand_bars3.txt, N1 to N10). Every line MEASURED unless said.
+Written: Wed Dec  9 21:52:57 MST 2026 (TZ=America/Boise date). Runs 7:54 PM to 9:52 PM MT, Dec 9, 2026.
+The trial: 45beaae6158551f80a93739cb16c624f14c99217 (src/scenes/men/foldhand.ts c6c92639, src/scenes/vince/built/man.ts 1aa2d942,
+src/scenes/donnie/built/man.ts 6f6cf9bb). Read on a scratch of the local merge of that commit with the join's top b8802e5d
+(b2fdf7935b53618811a207c8a33f0912efdefdb1, never pushed; the scratch hashed against it after the last run: 44 files differ, 5 under audio/ and 39 under pipeline/, 0 under src/ or tests/; 4 files not in the tree, under out/work/men_pace/).
+"Before" is the join's top b8802e5d alone, read in a second scratch in the same hour.
+NOT NAMED, NOT CARRIED (B5590 (2): "Nothing is named yet"). The lead says where it is named.
+
+50.0 mm IS NO BAR. THE BAR IS 55 mm (the lead's B5590 (1): "50.0 is no bar, the bar is 55; write that beside the trial so no
+one reads 50.0 as a bar later"). 50.0 mm (FOLD_HAND.stepMostM 0.05) is the length the build cuts the go to, counted on two
+poses of his CLIP's own steps; the look's turn of his shoulders and his breath are not in those poses, so the step AS DRAWN
+stands a little off it: on the 10 folds where the go is cut the drawn step is 49.89 to 50.12 mm, and on 6 of the 10 it is over
+50.0 (50.03, 50.03, 50.03, 50.07, 50.09, 50.12). The largest is 50.122 mm (seed 1987, Vince, tick 96,616). None is over 55.0.
+
+N1 (bar: the left wrist's whole step at most 55 mm on N1's ticks of every fold of the nights of seeds 2, 1987 and 3; wrists60
+  6 of 6): MET. Folds 30 (the same 30 stamps before and after; Vince 23, Donnie 7); with a step over 55.0 mm: 0; the largest
+  50.122 mm; on the 20 folds where the go is not cut the largest step is 40.00 to 44.62 mm.
+  With the step back onto the first step without a share counted too (NOT in the bar, said so no one reads it in): 52.86 to
+  53.22 mm on the 6 folds of vince.action.fold.1 (the largest 53.22 mm, seed 1987, stamp 106,508); it is the clip's own step
+  with the last third of the go coming off; under 55.0; tests/men.wrists60's bar is 60 mm.
+  The built go against the go counted on the drawn wrist (the forecast's arithmetic), all 30 folds: apart at most 0.142 mm
+  (seed 1987, Vince, stamp 106,508: built 14.677, drawn-wrist 14.819); on the 20 uncut folds 0.000 mm. (The second trial, which
+  drew him whole and asked his face, stood under 0.0001 mm apart: this is the price of not asking, by number.)
+  Ticks off the whole step with a step of the left wrist: 0. Ticks outside the three steps with a share where the left wrist
+  differs from before by more than 0.001 mm: 0. Right wrist ticks differing: 0. Action rows (action, clip, step) differing: 0.
+  In the nights the travel over the 5 ticks after the stamp is at least 40.00 mm on all 30 folds (half his ante: Vince 35.40,
+  Donnie 29.95).
+  tests/men.wrists60: 6 passed of 6, 394 s, exit 0.
+N2 (the stamp clause): MET. Takes hand.whole, Vince seed 2 and Donnie seed 17, every tick, before against after: the stamp's
+  tick the same (5,598; 5,918); the fold's cards' stamps, parts and world places: 6,005 rows a take, 0 differ; the fold's cards
+  as drawn: 34,200 rows a take, 0 differ; other cards and stacks: 929,920 rows (Vince's take) and 929,968 (Donnie's), 0 differ;
+  other things alone: 20,788 and 20,792 rows, 0 differ; his action and its first tick: 6,840 ticks a take, 0 differ.
+  (0.001 mm / 1e-6 of a turn.)
+N3: MET. tests/men.foldcard 6 passed of 6, 31 s, exit 0 (read again in the groups: 6 of 6, 29 s). In Vince's take the wrist's
+  steps onto the ticks 5,600, 5,604, 5,608: 40.93, 20.53, 20.88 mm (before 2.14, 22.74, 22.71).
+N4: MET. His L wrist and left hold differ from before on 12 ticks a take and on no other: Vince 5,600 to 5,611, Donnie 5,920 to
+  5,931 (the three steps with a share; most 40.000 mm, on the first); 0 on the stamp's tick and before it, 0 from the first
+  step with no share on.
+N5: MET. His R wrist and head's middle: 6,840 rows each, 0 differ; the other two men's wrists, heads and holds: 0 differ (both
+  takes).
+N6: MET. On each of the 12 ticks with a share, Vince's take: the wrist 0.000 mm from the asked place (the card's way, the
+  share's length); the offsets 40.00, 26.67, 13.33 mm, 0.000 mm up. Donnie's take the same: 0.000 mm on its
+  12 ticks; his steps onto 5,920, 5,924, 5,928: 40.00, 3.61, 25.45 mm (before 0.06, 14.81, 38.21).
+N7: MET. tests/scene.vince.body-wholestep 6 passed and 3 expected fail, 266 s; tests/scene.donnie.body-wholestep 6 passed and
+  3 expected fail, 305 s; tests/men.rowswhole 3 of 3, 160 s. The same counts as on the top alone.
+N8: MET for tsc: 0 lines (5 s at 7:54 PM; 0 again, 4 s, at 9:36 PM with the probes removed). Pins: 0 moved in the files read
+  (the list below); B446's three on this merge 5 of 5 in 81 s, 12 of 12 in 91 s, 6 of 6 in 74 s.
+N9: MET. tests/men.joinread.test.ts (blob 29edcdac, the holds' builder's file, not changed) read ALONE: 3 passed of 3, 431 s,
+  exit 0. His body's asks of his face against his sum's, seeds 3 / 2 / 1987: 488,218 and 488,218; 332,878 and 332,878; 570,996
+  and 570,996; the ticks they ask for differ on 0 ticks. The same counts as on the top alone. (The second trial: 3 failed of 3,
+  40 / 62 / 154 asks more.)
+N10: BY READING ONLY. NO ROW READS IT (the lead's B5590 (3): "The tenth point, by reading only, stays said so: no row reads
+  it"). STATED from the code: makeFoldHand keeps nothing from one drawing to the next; the go of a fold is made on each
+  drawing from the world and two poses of his clip's own steps, his bones kept before and laid back after. Whether a tick
+  drawn alone and the same tick of a played night give the same wrist is NOT MEASURED by any row of this read.
+
+EVERY NOT MET, BY NAME:
+  Of N1 to N9: none. N10 is not a met bar: it is BY READING ONLY (above).
+  RED BY NAME before this trial and red on it, counts unmoved: tests/men.pacestep.test.ts, "Vince, cutting sip.1: the read is
+  made, and its count is the one the row below says (64 of 549 drawn steps of the count)" and "Vince, cutting sip.2 ... (63
+  of 550 drawn steps of the count)" (the lead's B3598 (2)).
+  RED LINE (B2995 (1)(b)): tests/men.sipcuts alone, 41 passed and 1 expected fail, 259 s; ms a start Vince 9.3 to 9.8 (mean
+  of 6 rows 9.46), Donnie 11.0 to 11.6 (mean of 9 rows 11.25), against 9.087 and 11.012 on the follow's restack's gate two
+  hours before: 0.37 and 0.24 ms more. UNKNOWN whether the trial's code or the machine (four alone reads of one code on Dec 8
+  gave means 9.20 to 9.77 and 11.38 to 11.60). Not read turn about. No cap moved.
+  NOT IN THIS TREE: tests/men.followhand.test.ts (it stands on the follow's restack df55e7ef, not under this trial): "No test
+  files found", no row read. The fold's hand and the follow's hand have NOT been read together in one tree.
+  NOT READ BY ANY BAR: how it looks. No picture was drawn of this form.
+
+THE MEN'S THREE GROUPS ON THE MERGE (B5590 (2)), 8:36 PM to 9:52 PM MT, two lanes then one; no row fell on time, so none was
+read again alone:
+  tests/men: 75 files read (men.joinread, men.wrists60, men.rowswhole, men.foldcard alone or two abreast at 7:54 to 8:20 PM;
+  the rest in the lanes): 599 rows: 572 passed, 25 expected fail, 2 failed (the two RED BY NAME above). men.followhand is not
+  among the 75.
+  tests/scene.vince.actions 2 passed and 2 skipped; body 8 and 2 skipped; loading 4 and 1 skipped; the two body-wholesteps as N7.
+  tests/men.sipcuts alone: above. tsc 0.
+  npx tsx src/scenes/men/sipyaw.tool.ts --check: exit 0, 165 s. headtable.tool.ts --check: exit 0, 3 s. clipsteps.tool.ts
+  --check: exit 0, 2 s. siplooks.tool.ts --check: exit 0, 455 s. glassnight.tool.ts --check: exit 0, 943 s (under my wrapper's cap of 1,500 s).
+  The five --check tools exit 0: no made file of theirs moves on this merge.
+
+PRINT, every fold (the nights' reads, after):
+folds before 30, after 30; in one file alone: 0 []
+seed 2 Donnie stamp 27693 (donnie.action.idle-at-the-table.1 step 0): N1's ticks 27694 to 27707: largest step  40.00 mm at 27696; with the step after  40.00; window travel  40.00 mm (half the ante 29.95); go built at 27696: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 2 Donnie stamp 38310 (donnie.action.idle-at-the-table.1 step 0): N1's ticks 38311 to 38323: largest step  40.00 mm at 38312; with the step after  40.00; window travel  40.00 mm (half the ante 29.95); go built at 38312: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 2 Donnie stamp 43094 (donnie.action.idle-at-the-table.1 step 0): N1's ticks 43095 to 43107: largest step  40.00 mm at 43096; with the step after  40.00; window travel  40.00 mm (half the ante 29.95); go built at 43096: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 2 Vince stamp 17913 (vince.action.idle-at-the-table.1 step 0): N1's ticks 17914 to 17927: largest step  44.57 mm at 17916; with the step after  44.57; window travel  44.57 mm (half the ante 35.40); go built at 17916: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 2 Vince stamp 25816 (vince.action.fold.1 step 0): N1's ticks 25817 to 25831: largest step  50.03 mm at 25820; with the step after  52.94; window travel  50.03 mm (half the ante 35.40); go built at 25820: 14.677 mm, forecast's 14.634, apart 0.043; offset on steps 1..4: 14.68, 9.78, 4.89, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 2 Vince stamp 45734 (vince.action.idle-at-the-table.1 step 0): N1's ticks 45735 to 45747: largest step  40.93 mm at 45736; with the step after  40.93; window travel  40.93 mm (half the ante 35.40); go built at 45736: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 2 Vince stamp 54323 (vince.action.idle-at-the-table.1 step 0): N1's ticks 54324 to 54335: largest step  44.56 mm at 54324; with the step after  44.56; window travel  75.79 mm (half the ante 35.40); go built at 54324: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 2 Vince stamp 60113 (vince.action.idle-at-the-table.1 step 0): N1's ticks 60114 to 60127: largest step  44.55 mm at 60116; with the step after  44.55; window travel  44.55 mm (half the ante 35.40); go built at 60116: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 2 Vince stamp 67985 (vince.action.idle-at-the-table.1 step 0): N1's ticks 67986 to 67999: largest step  44.53 mm at 67988; with the step after  44.53; window travel  44.53 mm (half the ante 35.40); go built at 67988: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 3 Donnie stamp 32584 (donnie.action.fold.3 step 0): N1's ticks 32585 to 32599: largest step  50.03 mm at 32588; with the step after  50.03; window travel  50.03 mm (half the ante 29.95); go built at 32588: 35.492 mm, forecast's 35.463, apart 0.029; offset on steps 1..4: 35.49, 23.66, 11.83, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 3 Vince stamp 21379 (vince.action.idle-at-the-table.1 step 0): N1's ticks 21380 to 21391: largest step  44.58 mm at 21380; with the step after  44.58; window travel  75.97 mm (half the ante 35.40); go built at 21380: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 3 Vince stamp 38087 (vince.action.idle-at-the-table.1 step 0): N1's ticks 38088 to 38099: largest step  44.55 mm at 38088; with the step after  44.55; window travel  75.71 mm (half the ante 35.40); go built at 38088: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 3 Vince stamp 68014 (vince.action.idle-at-the-table.1 step 0): N1's ticks 68015 to 68027: largest step  44.40 mm at 68016; with the step after  44.40; window travel  44.40 mm (half the ante 35.40); go built at 68016: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 3 Vince stamp 94211 (vince.action.idle-at-the-table.1 step 0): N1's ticks 94212 to 94223: largest step  44.57 mm at 94212; with the step after  44.57; window travel  75.90 mm (half the ante 35.40); go built at 94212: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Donnie stamp 22648 (donnie.action.fold.3 step 0): N1's ticks 22649 to 22663: largest step  49.99 mm at 22652; with the step after  49.99; window travel  49.99 mm (half the ante 29.95); go built at 22652: 35.492 mm, forecast's 35.505, apart 0.013; offset on steps 1..4: 35.49, 23.66, 11.83, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Donnie stamp 71738 (donnie.action.idle-at-the-table.1 step 0): N1's ticks 71739 to 71751: largest step  40.00 mm at 71740; with the step after  40.00; window travel  40.00 mm (half the ante 29.95); go built at 71740: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Donnie stamp 78624 (donnie.action.fold.2 step 0): N1's ticks 78625 to 78639: largest step  50.03 mm at 78628; with the step after  50.03; window travel  50.03 mm (half the ante 29.95); go built at 78628: 35.646 mm, forecast's 35.620, apart 0.026; offset on steps 1..4: 35.65, 23.76, 11.88, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 7502 (vince.action.idle-at-the-table.1 step 0): N1's ticks 7503 to 7515: largest step  40.90 mm at 7504; with the step after  40.90; window travel  40.90 mm (half the ante 35.40); go built at 7504: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 10516 (vince.action.fold.1 step 0): N1's ticks 10517 to 10531: largest step  50.07 mm at 10520; with the step after  52.86; window travel  50.07 mm (half the ante 35.40); go built at 10520: 15.050 mm, forecast's 14.966, apart 0.084; offset on steps 1..4: 15.05, 10.03, 5.02, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 32292 (vince.action.fold.1 step 0): N1's ticks 32293 to 32307: largest step  49.94 mm at 32296; with the step after  53.12; window travel  49.94 mm (half the ante 35.40); go built at 32296: 15.050 mm, forecast's 15.121, apart 0.071; offset on steps 1..4: 15.05, 10.03, 5.02, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 42541 (vince.action.idle-at-the-table.1 step 0): N1's ticks 42542 to 42555: largest step  40.94 mm at 42544; with the step after  40.94; window travel  40.94 mm (half the ante 35.40); go built at 42544: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 49075 (vince.action.idle-at-the-table.1 step 0): N1's ticks 49076 to 49087: largest step  44.62 mm at 49076; with the step after  44.62; window travel  75.91 mm (half the ante 35.40); go built at 49076: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 55697 (vince.action.idle-at-the-table.1 step 0): N1's ticks 55698 to 55711: largest step  40.94 mm at 55700; with the step after  40.94; window travel  40.94 mm (half the ante 35.40); go built at 55700: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 69988 (vince.action.fold.1 step 0): N1's ticks 69989 to 70003: largest step  50.09 mm at 69992; with the step after  52.94; window travel  50.09 mm (half the ante 35.40); go built at 69992: 14.677 mm, forecast's 14.561, apart 0.116; offset on steps 1..4: 14.68, 9.78, 4.89, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 79031 (vince.action.idle-at-the-table.1 step 0): N1's ticks 79032 to 79043: largest step  44.54 mm at 79032; with the step after  44.54; window travel  75.60 mm (half the ante 35.40); go built at 79032: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 96612 (vince.action.fold.2 step 0): N1's ticks 96613 to 96627: largest step  50.12 mm at 96616; with the step after  50.12; window travel  50.12 mm (half the ante 35.40); go built at 96616: 35.978 mm, forecast's 35.845, apart 0.134; offset on steps 1..4: 35.98, 23.99, 11.99, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 106508 (vince.action.fold.1 step 0): N1's ticks 106509 to 106523: largest step  49.89 mm at 106512; with the step after  53.22; window travel  49.89 mm (half the ante 35.40); go built at 106512: 14.677 mm, forecast's 14.819, apart 0.142; offset on steps 1..4: 14.68, 9.78, 4.89, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 110550 (vince.action.idle-at-the-table.1 step 0): N1's ticks 110551 to 110563: largest step  44.56 mm at 110552; with the step after  44.56; window travel  44.56 mm (half the ante 35.40); go built at 110552: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 116735 (vince.action.idle-at-the-table.1 step 0): N1's ticks 116736 to 116747: largest step  40.98 mm at 116736; with the step after  40.98; window travel  61.28 mm (half the ante 35.40); go built at 116736: 40.000 mm, forecast's 40.000, apart 0.000; offset on steps 1..4: 40.00, 26.67, 13.33, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+seed 1987 Vince stamp 121000 (vince.action.fold.1 step 0): N1's ticks 121001 to 121015: largest step  49.93 mm at 121004; with the step after  53.13; window travel  49.93 mm (half the ante 35.40); go built at 121004: 15.050 mm, forecast's 15.133, apart 0.083; offset on steps 1..4: 15.05, 10.03, 5.02, 0.00; ticks off the whole step with a step: 0; ticks outside the share differing: 0; R wrist ticks differing: 0; action rows differing: 0
+
+SUMMARY: folds 30; with a step over 55.0 mm on N1's ticks: 0; the largest 50.122 mm (seed 1987 Vince tick 96616); window travel under half the ante: 0; the built go farthest from the forecast's: 0.142 mm (seed 1987 Vince stamp 106508 (built 14.677, forecast 14.819)); ticks off the whole step with a step of the L wrist: 0; ticks outside the share where the L wrist differs: 0 (most 0.000 mm); R wrist ticks differing: 0; action rows differing: 0
