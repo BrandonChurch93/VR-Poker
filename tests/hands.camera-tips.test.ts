@@ -330,7 +330,8 @@ const night = (seed: number, pose: PoseName, read: Read, hands3d: Record<Tier, H
     if (!now) continue;
     const c = cam();
     const local = (p: Vec3): Vec3 => rot(qConj(c.q as Quat), sub(p, c.p as Vec3));
-    const pts = handPoints(SIDE, h.wrist, h.pinch, h.curl);
+    // (the thumb's reach round the thing is the hand's own, as the page draws it)
+    const pts = handPoints(SIDE, h.wrist, h.pinch, h.curl, builtHandPose(world, SIDE).around);
     const tips = {} as Row["tips"];
     TIPS.forEach((name, f) => {
       const at = local(pts.tips[f]!);

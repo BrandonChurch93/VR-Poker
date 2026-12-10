@@ -362,3 +362,57 @@ A correction of the table above, found by the row: the little finger's middle (2
 flash window's outline seen along the lens, by 1.3 mm, 23.5 mm before the window, and 2.2 mm outside the barrel's
 widest circle (24.6 mm; 3.7 mm outside its front rim, 23.1 mm). The ring's middle lies 6.6 mm under the window's
 outline. So in (C21)'s own words it is the little finger that is before the flash window, not the ring.
+
+## THE WRAP (the lead's B5463 (3), B5473 (4), B5483, B5496): the bars as words, written before its build
+
+The lead's words for the hold: "the right end in the palm, the thumb behind the back face, the index on top, the three
+others before the housing, clear of the lens barrel and the flash window". The fingers alone, the camera left where
+(R1) to (R3) held it, cannot meet (C18) to (C21) (MEASURED, a scan of each finger's curl against the camera's own
+triangles: the little finger alone is outside both outlines at 0.462 to 0.464 and nowhere else); the lead's B5483 (3):
+the wrap is built. B5496: the way in is (a): the bought camera stands with its back to the player (a half turn about
+the upright at the same place: the table's to lay; on this scratch one line of the hands' builder's own, marked), the
+right hand of a script slides to its right end with the fingers forward, closes, lifts and aims.
+
+- (W1) The camera goes with the hand (the readers' find (i): the hand stood still while the camera turned under it,
+  103.4 to 104.5 degrees drawn over five ticks). From the first held tick to the let-go the camera's turn in the
+  hand's own frame changes by no more than 3 degrees from one tick to the next and 15 degrees in all, and its middle
+  there by no more than 3 mm from one tick to the next. Before the wrap: 23.6 degrees in one tick, a quarter turn in
+  all. Row (R8) of tests/hands.camera-turn.test.ts.
+- (W2) No camera drawn over the hand (find (ii)): (C20)'s 2.8 mm for EVERY point of the drawn hand's own skin (the
+  palm, the ball of the thumb, all the fingers' bones), not the last joints alone, both tiers, at the show and at the
+  press.
+- (W3) No finger past an edge (find (iii)): each tip falls on the face it is named for, inside that face's outline:
+  the thumb's middle behind the housing's back face, the middle's, the ring's and the little finger's before the
+  housing's front face, each inside the housing's breadth and the body's height; the index's over the top face, inside
+  the housing's breadth and depth.
+- (G1), (G3), (G4) as written above, with the lead's word of 4:52 PM MT, Dec 9: (G3) is read
+  against the HOUSING's front face (z 3.9 mm), not the kind's box; (G2) is held by (C18) against the camera's own
+  triangles; (C7)'s second half against the box stays NOT MET by name for the three tips that lie before the housing.
+- (G6) At the closing the camera's back stands no more than 45 degrees off the line from the camera to the player's
+  eyes (B5463 (3)). Row in tests/hands.camera-press.test.ts.
+- (G8) Scripted hands alone, and the right hand alone (B5312 (3)): the left hand's hold of a camera is as it was.
+
+The rows. tests/hands.camera-wrap.test.ts lays the camera where `CAMERA_WRAP` of src/hands/grips.ts has it in the right
+hand's frame and reads (C18) to (C21), (W2), (W3), (G1), (G4) and the index's press on both tiers' built hands at the
+show (pinch 0) and at the press (pinch LENS.closed): no night is stepped. tests/hands.camera-turn.test.ts holds the
+night to that place: (R1) the lens within 1 degree of the wrap's, (R3) the middle within 0.1 mm of the wrap's on every
+held tick, (R8) = (W1). tests/hands.camera-tips.test.ts reads (C18) to (C21) on the night as before, with the thumb's
+reach round as the hand has it.
+
+(R1) to (R3), the words before beside the words now (B5483 (3): only the words of the camera's place in the hand
+change, no number loosens):
+- (R1) before: "the lens' part across the camera's up lies within LENS_DEG of the hand's +x part across it".
+  Now: "the lens lies within LENS_DEG of where the wrap has it in the hand (CAMERA_WRAP's turn: along the fingers)".
+  LENS_DEG stays 1; the whole angle is read now, not its part across the up. The left hand's (R5) keeps the old words.
+- (R2) unchanged: "the camera's up in the hand stays within UP_DEG of where it was on the first held tick, on every
+  held tick". UP_DEG stays 0.1.
+- (R3) before: "the camera's middle in the hand is where the same hold WITHOUT the field has it, tick for tick, within
+  MIDDLE_MM, and that hold without the field keeps the turn it had when taken within KEPT_DEG". Now: "the camera's
+  middle in the hand is where the wrap has it (CAMERA_WRAP's place), on every held tick, within MIDDLE_MM; and the
+  same hold WITHOUT the field keeps the turn it had when taken within KEPT_DEG". MIDDLE_MM stays 0.1, KEPT_DEG 0.001.
+- (R4), by the same change: the whole turn it reads is "that hold's turn to the wrap's", where it was "that hold's
+  lens to the hand's +x, about the up". STEP_SLACK_DEG stays 0.01.
+
+Printed with the wrap's rows, no bar: how near the palm's own skin comes to the camera. The hand's fingers bend all
+three joints by one number, so the hand cannot hook square round the housing's front edge with the palm flat on the
+right end; the palm stands at a slant, a gap between it and the end. The number is in the build's report.

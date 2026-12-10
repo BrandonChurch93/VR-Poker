@@ -1,44 +1,59 @@
-// THE HAND TURNS A HELD CAMERA IN THE GRIP (the lead's B5342 (3), B5363 B (1); bars (C12), (C14), (C15) of
-// pipeline/look/bench/hands_tools/camera_script/BARS.md).
+// THE CAMERA IN THE HAND OF A SCRIPT (the lead's B5342 (3), B5363 B (1), B5463 (3), B5483 (3), B5496; bars (C12),
+// (C14), (C15), (C17), (W1) of pipeline/look/bench/hands_tools/camera_script/BARS.md).
 //
-// A thing that is not flat and not wrapped keeps in the hand the turn it had when taken. The camera as bought stands
-// with its lens toward the player, so taken it lies with its lens along the forearm, and MEASURED by sums no place
-// of the wrist inside the arm's bars (reach 0.54 m, the wrist's bend 75 degrees) then points it at a man with the
-// print falling on clear felt: 0 of 44 places for either hand. So, as the fingers settle, a camera whose hold a
-// SCRIPT names (HandInput.byScript) turns in the hand about its own up alone until its lens, the part of it across
-// that up, lies along the hand's own +x (src/hands/grips.ts, lensAcross). No other source's hold turns it.
+// THE RIGHT HAND WRAPS IT. The bought camera stands with its back to the player (B5496 (1); the table's to lay). The
+// right hand of a SCRIPT (HandInput.byScript) slides to its right end with the fingers forward and closes there, in
+// the wrap's own place (src/hands/grips.ts, CAMERA_WRAP: the right end in the palm, the thumb behind the back face,
+// the index on top, the three others before the housing). It is in that place from the first held tick: nothing
+// turns in the hand. No other source's hold is changed: a hold that names itself and is no script is the generic
+// fist's and keeps the turn it had when taken.
+// THE LEFT HAND is as it was (B5312 (3): the right hand is the camera's): as its fingers settle the camera turns
+// about its own up alone until its lens, the part of it across that up, lies along the hand's own +x (lensAcross).
 //
 // THE ROWS, on night.later, the camera bought by the shop's own press, taken and held up for two seconds:
-//   (R1) each seed of SEEDS, the right hand: from the tick the grip is whole to the let-go, the lens' part across the
-//        camera's up lies within LENS_DEG of the hand's +x part across it
+//   (R1) each seed of SEEDS, the right hand: from the tick the grip is whole to the let-go, the lens lies within
+//        LENS_DEG of where the wrap has it in the hand (CAMERA_WRAP's turn: along the fingers)
+//        [the words before the wrap: "the lens' part across the camera's up lies within LENS_DEG of the hand's +x
+//        part across it"; the left hand's (R5) keeps them]
 //   (R2) the camera's up in the hand stays within UP_DEG of where it was on the first held tick, on every held tick
-//   (R3) the camera's middle in the hand is where the same hold WITHOUT the field has it, tick for tick, within
-//        MIDDLE_MM, and that hold without the field keeps the turn it had when taken within KEPT_DEG ((C15): a
+//        [unchanged]
+//   (R3) the camera's middle in the hand is where the wrap has it (CAMERA_WRAP's place), on every held tick, within
+//        MIDDLE_MM; and the same hold WITHOUT the field keeps the turn it had when taken within KEPT_DEG ((C15): a
 //        source that names its hold and is no script, as a mouse's)
+//        [the words before the wrap: "the camera's middle in the hand is where the same hold WITHOUT the field has
+//        it, tick for tick, within MIDDLE_MM, and that hold without the field keeps the turn it had when taken
+//        within KEPT_DEG"]
 //   (R4) the turn rises with the grip's blend and by no other clock: on every held tick the camera is turned from
-//        where the hold without the field has it by the whole turn (that hold's lens to the hand's +x, about the
-//        up) times the grip's blend smoothed, within STEP_SLACK_DEG; and no tick turns it back
-//   (R5) printed, with (R1)'s bar: the left hand on the first seed (the turn is not a quarter there)
-//   (R6) a camera set down after the turn and taken again is turned no more than AGAIN_DEG in the hand, and its lens
-//        lies again within LENS_DEG
+//        where the hold without the field has it by the whole turn (that hold's turn to the wrap's) times the
+//        grip's blend smoothed, within STEP_SLACK_DEG; and no tick turns it back
+//        [before the wrap the whole turn was "that hold's lens to the hand's +x, about the up"]
+//   (R5) printed, with the bar and the words (R1) had before the wrap: the left hand on the first seed (the turn is
+//        not a quarter there)
+//   (R6) a camera set down and taken again is turned no more than AGAIN_DEG in the hand, and its lens lies again
+//        within LENS_DEG of the wrap's
 //   (R7) A GUARD AND NO MORE (the lead's B5437 (3); bar (C17)): on each seed of SEEDS, the right hand, no one tick
 //        turns the camera in the hand further than STACK_FASTEST_DEG, the fastest turn of a held thing in a hand
 //        that already stands in the game (the banded stack's in the play-through). It holds the camera to that and
 //        says NOTHING of whether the turn reads as a hand's: a reader says that, from the strip of the turn on film.
+//   (R8) THE CAMERA GOES WITH THE HAND ((W1), the lead's B5483 (4) (i)): on each seed of SEEDS, the right hand, from
+//        the first held tick to the let-go the camera's turn in the hand's own frame changes by no more than
+//        WITH_STEP_DEG from one tick to the next and WITH_ALL_DEG in all (from the first held tick to any other),
+//        and its middle there by no more than WITH_STEP_MM from one tick to the next
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Quat, Vec3 } from "../src/core/world";
+import { CAMERA_WRAP } from "../src/hands/grips";
 import { cross, dist, dot, norm, qConj, qMul, rot, scale, smooth, sub } from "../src/hands/math";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 
 const SEEDS = [1987, 2, 5, 9];
-/** (R1) the lens across the hand, degrees (mine, in BARS.md before the build). */
+/** (R1) the lens off the wrap's (the right hand) or across the hand (the left), degrees (mine, in BARS.md before the build). */
 const LENS_DEG = 1;
 /** (R2) the camera's up in the hand, degrees. */
 const UP_DEG = 0.1;
-/** (R3) the camera's middle in the hand against the hold without the field, mm; and that hold's kept turn, degrees. */
+/** (R3) the camera's middle in the hand against the wrap's place, mm; and the kept turn of the hold without the field, degrees. */
 const MIDDLE_MM = 0.1;
 const KEPT_DEG = 0.001;
 /** (R4) off the blend's own share of the whole turn, degrees. */
@@ -55,9 +70,20 @@ const AGAIN_DEG = 5;
  * again by this row: if the stack's turn is slowed, this bar is read again by hand.
  */
 const STACK_FASTEST_DEG = 23.72;
+/** (R8), (W1): the camera's turn in the hand from one tick to the next and in all, degrees; its middle's move from one tick to the next, mm (mine, to the lead before the build; taken in B5483, B5496). */
+const WITH_STEP_DEG = 3;
+const WITH_ALL_DEG = 15;
+const WITH_STEP_MM = 3;
 const FIELD = "byScript";
 
 const deg = (a: Vec3, b: Vec3): number => (Math.acos(Math.max(-1, Math.min(1, dot(norm(a), norm(b))))) * 180) / Math.PI;
+/** The angle of the turn from one turn to another, degrees. */
+const turnDeg = (a: Quat, b: Quat): number => {
+  const d = qMul(qConj(a), b);
+  return (2 * Math.acos(Math.min(1, Math.abs(d[3]))) * 180) / Math.PI;
+};
+/** Where the wrap has the lens in the hand. */
+const WRAP_LENS: Vec3 = rot(CAMERA_WRAP.q, [0, 0, 1]);
 const acrossOf = (v: Vec3, up: Vec3): Vec3 => sub(v, scale(up, dot(v, up)));
 /** The signed angle about `up` from a to b, both taken across it, degrees. */
 const about = (a: Vec3, b: Vec3, up: Vec3): number => {
@@ -68,8 +94,9 @@ const about = (a: Vec3, b: Vec3, up: Vec3): number => {
 
 interface Tick {
   blend: number;
-  /** The camera in the hand: its middle, its lens, its up. */
+  /** The camera in the hand: its middle, its turn, its lens, its up. */
   p: Vec3;
+  q: Quat;
   lens: Vec3;
   up: Vec3;
 }
@@ -116,7 +143,7 @@ const take = (seed: number, side: HandSide, withField: boolean, after: (stood: V
       if (!held) holds.push({ ticks: [], skipped: [] });
       const c = cam();
       const q = qMul(qConj(h.wrist.q as Quat), c.q as Quat);
-      holds[holds.length - 1]!.ticks.push({ blend: h.gripBlend, p: rot(qConj(h.wrist.q as Quat), sub(c.p as Vec3, h.wrist.p as Vec3)), lens: rot(q, [0, 0, 1]), up: rot(q, [0, 1, 0]) });
+      holds[holds.length - 1]!.ticks.push({ blend: h.gripBlend, q, p: rot(qConj(h.wrist.q as Quat), sub(c.p as Vec3, h.wrist.p as Vec3)), lens: rot(q, [0, 0, 1]), up: rot(q, [0, 1, 0]) });
     }
     held = h.holds === thing;
   }
@@ -124,8 +151,8 @@ const take = (seed: number, side: HandSide, withField: boolean, after: (stood: V
   return holds;
 };
 const show = (side: HandSide) => (): ScriptStep[] => [{ do: "show", hand: side, seconds: 2 }];
-/** Of one hold: how far the lens lies from the hand's +x across the up once the grip is whole, the up's greatest move, the turn from the first held tick to the last, the greatest step of a tick and the greatest step back. */
-const read = (hold: Hold) => {
+/** Of one hold: how far the lens lies from the wrap's (the right hand) or from the hand's +x across the up (the left) once the grip is whole, the up's greatest move, the turn from the first held tick to the last, the greatest step of a tick and the greatest step back. */
+const read = (hold: Hold, side: HandSide = "right") => {
   const first = hold.ticks[0]!;
   const whole = hold.ticks.filter((t) => t.blend === 1);
   let lens = 0;
@@ -133,7 +160,7 @@ const read = (hold: Hold) => {
   let most = 0;
   let back = 0;
   const all = about(first.lens, hold.ticks[hold.ticks.length - 1]!.lens, first.up);
-  for (const t of whole) lens = Math.max(lens, Math.abs(about(t.lens, [1, 0, 0], t.up)));
+  for (const t of whole) lens = Math.max(lens, side === "right" ? deg(t.lens, WRAP_LENS) : Math.abs(about(t.lens, [1, 0, 0], t.up)));
   for (let i = 0; i < hold.ticks.length; i++) {
     const t = hold.ticks[i]!;
     up = Math.max(up, deg(t.up, first.up));
@@ -146,7 +173,7 @@ const read = (hold: Hold) => {
   return { held: hold.ticks.length, whole: whole.length, lens, up, all, most, back };
 };
 
-describe("a camera whose hold a script names turns in the hand until its lens lies across it (rulings B5342, B5363)", () => {
+describe("a camera whose hold a script names: the right hand wraps it and nothing turns in the hand; the left turns it across (rulings B5342, B5363, B5463, B5496)", () => {
   for (const seed of SEEDS) {
     it(`seed ${seed}, the right hand: (R1) to (R4)`, { timeout: 60_000 }, () => {
       const turned = take(seed, "right", true, show("right"));
@@ -158,15 +185,15 @@ describe("a camera whose hold a script names turns in the hand until its lens li
       let middle = 0;
       let off = 0;
       const n = Math.min(turned[0]!.ticks.length, kept[0]!.ticks.length);
-      const full = about(kept[0]!.ticks[0]!.lens, [1, 0, 0], kept[0]!.ticks[0]!.up);
+      const full = turnDeg(kept[0]!.ticks[0]!.q, CAMERA_WRAP.q);
       for (let i = 0; i < n; i++) {
         const t = turned[0]!.ticks[i]!;
         const was = kept[0]!.ticks[i]!;
-        middle = Math.max(middle, dist(t.p, was.p) * 1000);
-        off = Math.max(off, Math.abs(about(was.lens, t.lens, was.up) - full * smooth(t.blend)));
+        middle = Math.max(middle, dist(t.p, CAMERA_WRAP.p) * 1000);
+        off = Math.max(off, Math.abs(turnDeg(was.q, t.q) - full * smooth(t.blend)));
       }
       console.log(
-        `seed ${seed}, right: held ${r.held} ticks (${r.whole} with the grip whole); the lens from the hand's +x across the up ${r.lens.toFixed(3)} deg at the most; the up's move ${r.up.toFixed(4)} deg; the turn from the first held tick ${r.all.toFixed(2)} deg, the greatest step of a tick ${r.most.toFixed(3)} deg, the greatest step back ${r.back.toFixed(4)}; the whole turn by the hold without the field ${full.toFixed(2)} deg, off the blend's own share of it ${off.toFixed(4)} deg at the most; the middle against the hold without the field ${middle.toFixed(4)} mm over ${n} ticks. ` +
+        `seed ${seed}, right: held ${r.held} ticks (${r.whole} with the grip whole); the lens from the wrap's ${r.lens.toFixed(3)} deg at the most; the up's move ${r.up.toFixed(4)} deg; the turn from the first held tick ${r.all.toFixed(2)} deg, the greatest step of a tick ${r.most.toFixed(3)} deg, the greatest step back ${r.back.toFixed(4)}; the whole turn by the hold without the field ${full.toFixed(2)} deg, off the blend's own share of it ${off.toFixed(4)} deg at the most; the middle against the hold without the field ${middle.toFixed(4)} mm over ${n} ticks. ` +
           `Without the field: held ${k.held} ticks, the whole turn ${k.all.toFixed(4)} deg, the lens from the hand's +x ${k.lens.toFixed(2)} deg`,
       );
       expect(r.whole).toBeGreaterThan(30);
@@ -203,7 +230,7 @@ describe("a camera whose hold a script names turns in the hand until its lens li
   it(`seed ${SEEDS[0]}, the left hand: (R5)`, { timeout: 60_000 }, () => {
     const turned = take(SEEDS[0]!, "left", true, show("left"));
     expect(turned).toHaveLength(1);
-    const r = read(turned[0]!);
+    const r = read(turned[0]!, "left");
     console.log(`seed ${SEEDS[0]}, left: held ${r.held} ticks (${r.whole} with the grip whole); the lens from the hand's +x across the up ${r.lens.toFixed(3)} deg at the most; the up's move ${r.up.toFixed(4)} deg; the whole turn ${r.all.toFixed(2)} deg`);
     expect(r.whole).toBeGreaterThan(30);
     expect(r.lens).toBeLessThanOrEqual(LENS_DEG);
@@ -222,8 +249,34 @@ describe("a camera whose hold a script names turns in the hand until its lens li
     expect(holds).toHaveLength(2);
     const a = read(holds[0]!);
     const b = read(holds[1]!);
-    console.log(`taken again: the first hold's turn ${a.all.toFixed(2)} deg, the second hold's ${b.all.toFixed(2)} deg; the lens from the hand's +x at the second ${b.lens.toFixed(3)} deg`);
+    console.log(`taken again: the first hold's turn ${a.all.toFixed(2)} deg, the second hold's ${b.all.toFixed(2)} deg; the lens from the wrap's at the second ${b.lens.toFixed(3)} deg`);
     expect(Math.abs(b.all)).toBeLessThanOrEqual(AGAIN_DEG);
     expect(b.lens).toBeLessThanOrEqual(LENS_DEG);
+  });
+
+  it(`the right hand on seeds ${SEEDS.join(", ")}: (R8), (W1) the camera goes with the hand from the first held tick to the let-go`, { timeout: 60_000 }, () => {
+    const rows: string[] = [];
+    const read8: { seed: number; step: number; all: number; moved: number }[] = [];
+    for (const seed of SEEDS) {
+      const turned = take(seed, "right", true, show("right"));
+      expect(turned).toHaveLength(1);
+      const ticks = turned[0]!.ticks;
+      let step = 0;
+      let all = 0;
+      let moved = 0;
+      for (let i = 1; i < ticks.length; i++) {
+        step = Math.max(step, turnDeg(ticks[i - 1]!.q, ticks[i]!.q));
+        all = Math.max(all, turnDeg(ticks[0]!.q, ticks[i]!.q));
+        moved = Math.max(moved, dist(ticks[i - 1]!.p, ticks[i]!.p) * 1000);
+      }
+      read8.push({ seed, step, all, moved });
+      rows.push(`seed ${seed}: ${ticks.length} held ticks; the greatest turn in the hand in one tick ${step.toFixed(3)} deg, in all ${all.toFixed(3)} deg; the middle's greatest move in one tick ${moved.toFixed(3)} mm`);
+    }
+    console.log(`(R8), (W1) the camera in the hand's own frame, against ${WITH_STEP_DEG} deg a tick, ${WITH_ALL_DEG} deg in all, ${WITH_STEP_MM} mm a tick:\n  ${rows.join("\n  ")}`);
+    for (const r of read8) {
+      expect(r.step, `seed ${r.seed}: the camera's greatest turn in the hand in one tick, degrees`).toBeLessThanOrEqual(WITH_STEP_DEG);
+      expect(r.all, `seed ${r.seed}: the camera's turn in the hand in all, degrees`).toBeLessThanOrEqual(WITH_ALL_DEG);
+      expect(r.moved, `seed ${r.seed}: the camera's middle's greatest move in the hand in one tick, mm`).toBeLessThanOrEqual(WITH_STEP_MM);
+    }
   });
 });

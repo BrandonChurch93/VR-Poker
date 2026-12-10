@@ -18,6 +18,8 @@
 //   (C3)  no two closings stand nearer than the shop's recharge time
 //   (C4)  at the closing the lens (the camera's own +z) points at the asked man's head within 10 degrees and the
 //         camera's own up stands within 10 degrees of upright
+//   (G6)  at the closing the camera's back (its own -z) stands no more than 45 degrees off the line from the camera
+//         to the player's eyes (the lead's B5463 (3))
 //   (C5)  printed, no bar: how far the camera is from each man's head at the closing (the shop names a man at 0.4 m)
 //   (C6)  one print is made, and it comes to rest flat on the felt, on the player's side of his line and inside the
 //         felt, its outline's circle (69 mm) clear of every other thing's
@@ -66,6 +68,8 @@ const OPEN = 0.4;
 const MOVED_M = 0.001;
 const LENS_DEG = 10;
 const UP_DEG = 10;
+/** (G6) at the closing the camera's back no further off the line from the camera to the player's eyes, degrees (the lead's B5463 (3)). */
+const EYE_BACK_DEG = 45;
 const TIP_M = 0.008;
 const OTHERS_M = 0.001;
 const BACK_M = 0.01;
@@ -99,6 +103,8 @@ interface Row {
   flashes: number[];
   lensDeg: number | null;
   upDeg: number | null;
+  /** (G6) the camera's back off the line to the player's eyes at the first closing, degrees */
+  eyeBackDeg: number | null;
   toHeads: Record<string, number> | null;
   lifted: { lensDeg: number; upDeg: number; toHeads: Record<string, number>; p: Vec3 };
   prints: { id: string; asleep: boolean; where: string; overFelt: number; fromMiddle: number; playersSide: boolean; clear: number; nearest: string }[];
@@ -154,7 +160,7 @@ const night = (seed: number): Row => {
   const hitsOf = (): string[] => world.things.happened.filter((h) => (h.what === "hit" || h.what === "struck") && (h.id === thing || h.on === thing)).map((h) => `${world.tick}: ${h.what} ${h.id} on ${h.on}`);
 
   hands.add(linesOf(thing!, stood));
-  const row: Row = { seed, skipped: [], movedBefore: 0, heldTicks: 0, gaps: 0, closings: [], flashes: [], lensDeg: null, upDeg: null, toHeads: null, lifted: { lensDeg: 180, upDeg: 180, toHeads: {}, p: [0, 0, 0] }, prints: [], tipMoved: 0, othersMoved: [], hits: [], backM: 0, backDeg: 0, restSame: false, scriptTicks: 0, bendMost: 0, reachAtClosing: null, reachMost: 0 };
+  const row: Row = { seed, skipped: [], movedBefore: 0, heldTicks: 0, gaps: 0, closings: [], flashes: [], lensDeg: null, upDeg: null, eyeBackDeg: null, toHeads: null, lifted: { lensDeg: 180, upDeg: 180, toHeads: {}, p: [0, 0, 0] }, prints: [], tipMoved: 0, othersMoved: [], hits: [], backM: 0, backDeg: 0, restSame: false, scriptTicks: 0, bendMost: 0, reachAtClosing: null, reachMost: 0 };
   const lookAt = () => {
     const c = cam();
     const q = c.q as Quat;
@@ -195,6 +201,7 @@ const night = (seed: number): Row => {
             const at = lookAt();
             row.lensDeg = at.lensDeg;
             row.upDeg = at.upDeg;
+            row.eyeBackDeg = deg(rot(cam().q as Quat, [0, 0, -1]), sub(eyesOf("You") as Vec3, cam().p as Vec3));
             row.toHeads = at.toHeads;
           }
         }
@@ -279,6 +286,9 @@ describe("one hand lifts the bought camera and presses", () => {
       expect(r.lensDeg, `${s} (C4): a closing to read the lens at`).not.toBeNull();
       expect(r.lensDeg ?? 180, `${s} (C4): the lens off ${ASKED}'s head, degrees`).toBeLessThanOrEqual(LENS_DEG);
       expect(r.upDeg ?? 180, `${s} (C4): the camera's up off upright, degrees`).toBeLessThanOrEqual(UP_DEG);
+      // (G6)
+      console.log(`${s} (G6): the camera's back ${(r.eyeBackDeg ?? NaN).toFixed(1)} deg off the line to the player's eyes at the closing, against ${EYE_BACK_DEG}`);
+      expect(r.eyeBackDeg ?? 180, `${s} (G6): the camera's back off the line to the player's eyes, degrees`).toBeLessThanOrEqual(EYE_BACK_DEG);
       // (C6)
       expect(r.prints.length, `${s} (C6): prints made`).toBe(PRESSES);
       for (const p of r.prints) {
