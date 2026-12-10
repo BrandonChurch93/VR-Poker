@@ -1,0 +1,22 @@
+7:34:04 PM before the read by parts: root 748 MB, /dev/shm 2857 MB, load 2.53, memory 5676 MB
+draws of the file: mesh eyeball_L: 1 primitive, material clay_eye; mesh eyeball_R: 1 primitive, material clay_eye; mesh toothpick: 1 primitive, material clay_toothpick; mesh head: 1 primitive, material clay_head
+VT95r: the toothpick's mesh lies on the close still within x 663..811, y 429..519; cells of the laid box (x 746..761, y 374..389) on which it is nearest: 0
+carried: the toothpick's mesh lies on the close still within x 663..811, y 429..519; cells of the laid box (x 746..761, y 374..389) on which it is nearest: 0
+px of the laid box darker on VT95r's still by more than 2 in luma: (x 754, y 380: -18.9), (x 754, y 381: -18.2), (x 754, y 382: -9.2), (x 753, y 384: -19.4)
+px x 754, y 380: the lit stills read VT95r [188, 144, 126], carried [203, 164, 146] (luma -18.9)
+   VT95r: of 64 cells, nearest: skin that shows 64; triangles: 3331 (skin that shows, rows [842, 1834, 967]) 21, 4079 (skin that shows, rows [5116, 5120, 1834]) 43
+   carried: of 64 cells, nearest: skin that shows 64; triangles: 3331 (skin that shows, rows [842, 1834, 967]) 21, 4079 (skin that shows, rows [5116, 5120, 1834]) 43
+   cells whose nearest part or triangle differs between the two files: 0 of 64; greatest change of the nearest depth 0.000 mm
+px x 754, y 381: the lit stills read VT95r [187, 144, 126], carried [202, 163, 146] (luma -18.2)
+   VT95r: of 64 cells, nearest: skin that shows 64; triangles: 3331 (skin that shows, rows [842, 1834, 967]) 4, 3544 (skin that shows, rows [1077, 967, 1834]) 6, 4079 (skin that shows, rows [5116, 5120, 1834]) 22, 4088 (skin that shows, rows [5122, 1834, 5120]) 10, 4130 (skin that shows, rows [5122, 1077, 1834]) 22
+   carried: of 64 cells, nearest: skin that shows 64; triangles: 3331 (skin that shows, rows [842, 1834, 967]) 4, 3544 (skin that shows, rows [1077, 967, 1834]) 6, 4079 (skin that shows, rows [5116, 5120, 1834]) 22, 4088 (skin that shows, rows [5122, 1834, 5120]) 10, 4130 (skin that shows, rows [5122, 1077, 1834]) 22
+   cells whose nearest part or triangle differs between the two files: 0 of 64; greatest change of the nearest depth 0.000 mm
+px x 754, y 382: the lit stills read VT95r [204, 152, 132], carried [202, 164, 146] (luma -9.2)
+   VT95r: of 64 cells, nearest: skin that shows 64; triangles: 4079 (skin that shows, rows [5116, 5120, 1834]) 2, 4088 (skin that shows, rows [5122, 1834, 5120]) 29, 4130 (skin that shows, rows [5122, 1077, 1834]) 33
+   carried: of 64 cells, nearest: skin that shows 64; triangles: 4079 (skin that shows, rows [5116, 5120, 1834]) 2, 4088 (skin that shows, rows [5122, 1834, 5120]) 29, 4130 (skin that shows, rows [5122, 1077, 1834]) 33
+   cells whose nearest part or triangle differs between the two files: 0 of 64; greatest change of the nearest depth 0.000 mm
+px x 753, y 384: the lit stills read VT95r [182, 140, 121], carried [199, 160, 142] (luma -19.4)
+   VT95r: of 64 cells, nearest: skin that shows 64; triangles: 4079 (skin that shows, rows [5116, 5120, 1834]) 8, 4088 (skin that shows, rows [5122, 1834, 5120]) 56
+   carried: of 64 cells, nearest: skin that shows 64; triangles: 4079 (skin that shows, rows [5116, 5120, 1834]) 8, 4088 (skin that shows, rows [5122, 1834, 5120]) 56
+   cells whose nearest part or triangle differs between the two files: 0 of 64; greatest change of the nearest depth 0.000 mm
+px of the laid box with any cell whose nearest triangle or depth differs between the two files: 10: (x 756, y 374: 47 cells), (x 757, y 374: 20 cells), (x 756, y 375: 62 cells), (x 757, y 375: 16 cells), (x 756, y 376: 57 cells), (x 757, y 376: 8 cells), (x 756, y 377: 43 cells), (x 757, y 377: 3 cells), (x 756, y 378: 28 cells), (x 756, y 379: 7 cells)

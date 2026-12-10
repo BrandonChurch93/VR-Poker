@@ -1,0 +1,8 @@
+7:33:38 PM before the lit read of the face: root 748 MB, /dev/shm 2857 MB, load 3.85, memory 5675 MB
+D1.10 frame 25, close (13.3 degrees): made 31e09c26c30d, base 36159211972c
+  px that differ at all: 22; inside the mouth's box 22, outside it 0; x 818..823, y 372..380; greatest 36 levels; made darker in luma by more than 2 on 8 px, lighter by more than 2 on 13 px (greatest darker -6.8, greatest lighter 35.6)
+  px that differ by more than 2 of 255: 21; inside the mouth's box 21, outside it 0; x 818..823, y 372..380; greatest 36 levels; made darker in luma by more than 2 on 8 px, lighter by more than 2 on 13 px (greatest darker -6.8, greatest lighter 35.6)
+D1.10 frame 25, the seat (70 degrees): made aa697e120e82, base d46bbb8a5b75
+  px that differ at all: 1; inside the mouth's box 1, outside it 0; x 669..669, y 363..363; greatest 4 levels; made darker in luma by more than 2 on 0 px, lighter by more than 2 on 1 px (greatest darker 0.0, greatest lighter 3.8)
+  px that differ by more than 2 of 255: 1; inside the mouth's box 1, outside it 0; x 669..669, y 363..363; greatest 4 levels; made darker in luma by more than 2 on 0 px, lighter by more than 2 on 1 px (greatest darker 0.0, greatest lighter 3.8)
+px outside the mouth's box in the four counts: 0

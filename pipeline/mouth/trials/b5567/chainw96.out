@@ -1,0 +1,12 @@
+7:23:58 PM before the draw vt96w_placed laugh: root 748 MB, /dev/shm 2864 MB, load 0.28, memory 5673 MB
+vt96w_placed film laugh before: root 748 MB, /dev/shm 2864 MB, load 0.28, mem 5673 MB, 7:23:58 PM; head e46e8164da9b
+guard ok load 0.28 mem 5673 02:23:58
+vt96w_placed film laugh: 76 s; /dev/shm/mi/lit/vt96w_placed/vince_film_cam_laugh.png 
+147 log.film.laugh.txt;1248691 vince_film_cam_laugh.png;
+vt96w_placed film laugh after: root 748 MB, /dev/shm 2863 MB, 7:25:14 PM
+7:25:14 PM before the draw vt96w_placed wide: root 748 MB, /dev/shm 2863 MB, load 2.92, memory 5687 MB
+vt96w_placed film wide before: root 748 MB, /dev/shm 2863 MB, load 2.92, mem 5687 MB, 7:25:14 PM; head e46e8164da9b
+guard ok load 2.92 mem 5676 02:25:15
+vt96w_placed film wide: 80 s; /dev/shm/mi/lit/vt96w_placed/vince_film_cam_aaWidest.png 
+217 bake.film.note;147 log.film.laugh.txt;150 log.film.wide.txt;1246185 vince_film_cam_aaWidest.png;1248691 vince_film_cam_laugh.png;
+vt96w_placed film wide after: root 748 MB, /dev/shm 2862 MB, 7:26:34 PM

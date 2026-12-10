@@ -1,0 +1,4 @@
+7:23:40 PM before tsc: root 748 MB, /dev/shm 2864 MB, load 0.05, memory 5688 MB; HEAD d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b
+film in place fa3640d35ffa, rough cf2fda54cd23
+tsc --noEmit exit 0 , 4 s, 0 lines of output
+back: film e46e8164da9b; status: ?? pipeline/mouth/proofb29.mjs 

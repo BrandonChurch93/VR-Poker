@@ -1,0 +1,15 @@
+7:33:57 PM before the read of the fields under roomMade: root 748 MB, /dev/shm 2857 MB, load 2.75, memory 5677 MB
+ed9b45530d28 28306 B pipeline/mouth/trials/b5288/tongue/VT94f.vince.film.json
+f52726a4ab1e 28468 B pipeline/mouth/trials/b5547/vince.film.VT96f.report.json
+f52726a4ab1e 28468 B /dev/shm/mi/vt96/VT96f/vince.film.json
+roomworse.py (pipeline/mouth/trials/b5112/roomworse.py, as it stood): the base's fit report VT94f against VT96f's fit report
+roomMade: faces 27; fields worse than the refit's: 0
+fields that differ and are not worse: 0
+faces under roomMade: base 27, VT96f 27; faces whose whole entry is the same: 27; that differ: []
+  viseme_aa: base {"into": "viseme_aa", "points": 2, "farthestMm": 2.6, "notCleared": 0, "farthestToothMm": 0.0, "teeth": {}, "farthestIs": "a gum", "gumFarthestMm": 2.6, "gumPoints": 2}
+  viseme_aa: VT96f {"into": "viseme_aa", "points": 2, "farthestMm": 2.6, "notCleared": 0, "farthestToothMm": 0.0, "teeth": {}, "farthestIs": "a gum", "gumFarthestMm": 2.6, "gumPoints": 2}
+  jawOpen: base {"into": "jawOpen", "points": 14, "farthestMm": 3.35, "notCleared": 0, "farthestToothMm": 0.85, "teeth": {"upper x -34.1 z +20.8": 0.85}, "farthestIs": "a gum", "gumFarthestMm": 3.35, "gumPoints": 12}
+  jawOpen: VT96f {"into": "jawOpen", "points": 14, "farthestMm": 3.35, "notCleared": 0, "farthestToothMm": 0.85, "teeth": {"upper x -34.1 z +20.8": 0.85}, "farthestIs": "a gum", "gumFarthestMm": 3.35, "gumPoints": 12}
+  rest: base {"into": "the piece's place at rest", "points": 8, "farthestMm": 3.35, "notCleared": 0, "farthestToothMm": 0.0, "teeth": {}, "farthestIs": "a gum", "gumFarthestMm": 3.35, "gumPoints": 8}
+  rest: VT96f {"into": "the piece's place at rest", "points": 8, "farthestMm": 3.35, "notCleared": 0, "farthestToothMm": 0.0, "teeth": {}, "farthestIs": "a gum", "gumFarthestMm": 3.35, "gumPoints": 8}
+the report's other top fields that differ between the two: wallsIn

@@ -1,0 +1,24 @@
+7:28:54 PM before the draw f96_made_c: root 748 MB, /dev/shm 2862 MB, load 0.72, memory 5670 MB
+f96_made_c film wide before: root 748 MB, /dev/shm 2862 MB, load 0.72, mem 5670 MB, 7:28:54 PM; head fa3640d35ffa
+guard ok load 0.72 mem 5672 02:28:55
+f96_made_c film wide: 64 s; /dev/shm/mi/lit/f96_made_c/vince_film_cam_aaWidest.png 
+466 bake.film.note;148 log.film.wide.txt;1009432 vince_film_cam_aaWidest.png;
+f96_made_c film wide after: root 748 MB, /dev/shm 2861 MB, 7:29:58 PM
+7:29:58 PM before the draw f96_base_c: root 748 MB, /dev/shm 2861 MB, load 2.56, memory 5658 MB
+f96_base_c film wide before: root 748 MB, /dev/shm 2861 MB, load 2.56, mem 5658 MB, 7:29:58 PM; head 30fd4eebb149
+guard ok load 2.56 mem 5660 02:29:59
+f96_base_c film wide: 63 s; /dev/shm/mi/lit/f96_base_c/vince_film_cam_aaWidest.png 
+466 bake.film.note;148 log.film.wide.txt;1009409 vince_film_cam_aaWidest.png;
+f96_base_c film wide after: root 748 MB, /dev/shm 2860 MB, 7:31:01 PM
+7:31:01 PM before the draw f96_made_s: root 748 MB, /dev/shm 2860 MB, load 2.68, memory 5646 MB
+f96_made_s film wide before: root 748 MB, /dev/shm 2860 MB, load 2.68, mem 5646 MB, 7:31:01 PM; head fa3640d35ffa
+guard ok load 2.54 mem 5664 02:31:01
+f96_made_s film wide: 76 s; /dev/shm/mi/lit/f96_made_s/vince_film_cam_aaWidest.png 
+466 bake.film.note;148 log.film.wide.txt;1247217 vince_film_cam_aaWidest.png;
+f96_made_s film wide after: root 748 MB, /dev/shm 2858 MB, 7:32:17 PM
+7:32:17 PM before the draw f96_base_s: root 748 MB, /dev/shm 2858 MB, load 3.46, memory 5686 MB
+f96_base_s film wide before: root 748 MB, /dev/shm 2858 MB, load 3.46, mem 5686 MB, 7:32:17 PM; head 30fd4eebb149
+guard ok load 3.46 mem 5683 02:32:18
+f96_base_s film wide: 77 s; /dev/shm/mi/lit/f96_base_s/vince_film_cam_aaWidest.png 
+466 bake.film.note;148 log.film.wide.txt;1247216 vince_film_cam_aaWidest.png;
+f96_base_s film wide after: root 748 MB, /dev/shm 2857 MB, 7:33:34 PM

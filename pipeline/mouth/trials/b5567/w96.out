@@ -1,0 +1,20 @@
+7:26:40 PM before W1's read: root 748 MB, /dev/shm 2862 MB, load 3.18, memory 5670 MB
+the laugh's peak | made (vt96_made, sha256 e3e392c7cc42): the opening 270 px; under 35: 101 (0.3741); under 70: 177 (0.6556); middle luma 50.5083
+the laugh's peak | base (vt94_made, sha256 e3e392c7cc42): the opening 270 px; under 35: 101 (0.3741); under 70: 177 (0.6556); middle luma 50.5083
+the laugh's peak | placed (vt96w_placed, sha256 03f590694360): the opening 319 px; under 35: 261 (0.8182); under 70: 285 (0.8934); middle luma 24.1286
+the laugh's peak | placedOld (placed, sha256 03f590694360): the opening 319 px; under 35: 261 (0.8182); under 70: 285 (0.8934); middle luma 24.1286
+  the placed file drawn again against its older still: 0 px differ at all, greatest 0 levels
+  (W1) the laugh's peak, share under 35: placed 0.8182; the base 30fd4eeb 0.3741: MET; VT96f 0.3741: MET
+  (W1) the laugh's peak, share under 70: placed 0.8934; the base 30fd4eeb 0.6556: MET; VT96f 0.6556: MET
+  (W1) the laugh's peak, middle luma: placed 24.1286; the base 30fd4eeb 50.5083: MET; VT96f 50.5083: MET
+  beside, no bar: px of the whole still on which VT96f's draw differs from the base's at all: 0 (0 in the mask's box, 0 outside it)
+the widest speech | made (vt96_made, sha256 6e5c687edba2): the opening 831 px; under 35: 363 (0.4368); under 70: 590 (0.7100); middle luma 38.5262
+the widest speech | base (vt94_made, sha256 6e5c687edba2): the opening 831 px; under 35: 363 (0.4368); under 70: 590 (0.7100); middle luma 38.5262
+the widest speech | placed (vt96w_placed, sha256 4469ec157192): the opening 896 px; under 35: 589 (0.6574); under 70: 697 (0.7779); middle luma 28.6168
+the widest speech | placedOld (placed, sha256 4469ec157192): the opening 896 px; under 35: 589 (0.6574); under 70: 697 (0.7779); middle luma 28.6168
+  the placed file drawn again against its older still: 0 px differ at all, greatest 0 levels
+  (W1) the widest speech, share under 35: placed 0.6574; the base 30fd4eeb 0.4368: MET; VT96f 0.4368: MET
+  (W1) the widest speech, share under 70: placed 0.7779; the base 30fd4eeb 0.7100: MET; VT96f 0.7100: MET
+  (W1) the widest speech, middle luma: placed 28.6168; the base 30fd4eeb 38.5262: MET; VT96f 38.5262: MET
+  beside, no bar: px of the whole still on which VT96f's draw differs from the base's at all: 0 (0 in the mask's box, 0 outside it)
+lines read: 6; red on VT96f: 0; red on VT96f and green on the base: 0
