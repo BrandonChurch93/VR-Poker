@@ -1,0 +1,47 @@
+gate_placed.vince_lines.txt -- lines copied by grep from the placed pair's gate log (gate5.sh pins_placed; the log's file time 11:17:45 AM MT, Dec 9, 2026;
+the first two blobs the gate wrote as laid: ce2108cbbc380eef25c1ad16bf692e433231bf95 (film), b8de1b3f95d5de4ba7b3567688b892013957f8fc (rough); its base 704ab2341ee44dfd75e8a30778b166ffc770c9e5). The log itself is in no commit; these are its lines, not one changed.
+
+== the counts
+ Test Files  4 failed | 71 passed (75)
+      Tests  14 failed | 319 passed | 20 expected fail | 5 skipped (358)
+
+== the lines that name Vince's head in rows that stand as expected failures in the faces' owner's files
+380:MEASURED B1252 Vince film laugh | L: rat=0.444 low=0.556±0.09 up=0.000±0.09 maxH/pupil=1.08@0.27D | R: rat=0.370 low=0.630±0.09 up=0.000±0.09 maxH/pupil=1.20@-0.31D | dMouthOpen=0.2008 IOD (20.24mm) mouthGap=0.2469 IOD (24.88mm)
+381:MEASURED B1252 Vince rough laugh | L: rat=0.407 low=0.593±0.09 up=0.000±0.09 maxH/pupil=1.18@0.19D | R: rat=0.370 low=0.593±0.09 up=0.037±0.09 maxH/pupil=1.20@-0.34D | dMouthOpen=0.1725 IOD (17.39mm) mouthGap=0.2472 IOD (24.92mm)
+524:MEASURED B1252 Vince (C6.21) film laugh | L: pic rat=0.444 low=0.556±0.09 up=0.000±0.09 maxH/pupil=1.17@0.24D | R: pic rat=0.370 low=0.630±0.09 up=0.000±0.09 maxH/pupil=1.20@-0.31D | oldVertex(film): L rat=0.315 low=0.674 up=0.011, R rat=0.307 low=0.680 up=0.013 | mouth: dOpen=0.2008 IOD (20.24mm) gap=0.2469 IOD (24.88mm)
+525:MEASURED B1252 Vince (C6.21) rough laugh | L: pic rat=0.407 low=0.593±0.09 up=0.000±0.09 maxH/pupil=1.18@0.20D | R: pic rat=0.407 low=0.593±0.09 up=0.000±0.09 maxH/pupil=1.09@-0.34D | oldVertex(film): L rat=0.315 low=0.674 up=0.011, R rat=0.307 low=0.680 up=0.013 | mouth: dOpen=0.1725 IOD (17.39mm) gap=0.2472 IOD (24.92mm)
+767:MEASURED B2575 (3) Vince rough gaze ray miss (deg): rest L=14.34 (ray yaw=-0.39 pitch=14.18 vs want yaw=-2.34 pitch=-0.03), R=19.13 (ray yaw=-11.62 pitch=13.25 vs want yaw=2.34 pitch=0.03) | tick64 L=14.34 (ray yaw=-4.47 pitch=11.88 vs want yaw=-4.53 pitch=-2.46), R=17.35 (ray yaw=-10.51 pitch=11.00 vs want yaw=0.59 pitch=-2.39)
+776:MEASURED B3107 Vince rough tick=64 (look on You): picL(R) share=0.561 | picR(L) share=0.446 | diff=0.115 (bar <= 0.050)
+782:MEASURED B2575 (3) Vince film gaze ray miss (deg): rest L=15.03 (ray yaw=2.51 pitch=14.21 vs want yaw=-2.34 pitch=-0.03), R=16.98 (ray yaw=-8.29 pitch=13.36 vs want yaw=2.34 pitch=0.03) | tick64 L=14.66 (ray yaw=-1.60 pitch=11.91 vs want yaw=-4.53 pitch=-2.46), R=15.54 (ray yaw=-7.20 pitch=11.08 vs want yaw=0.59 pitch=-2.39)
+791:MEASURED B3107 Vince film tick=64 (look on You): picL(R) share=0.567 | picR(L) share=0.453 | diff=0.114 (bar <= 0.050)
+
+== the row of scene.men.holds (line 7 of the list)
+ FAIL  |unit| tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+AssertionError: Vince film: expected { …(6) } to deeply equal { …(6) }
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    "eyesM": [
+      0.0001,
+      -0.171,
+      1.276,
+    ],
+-   "head": "e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9",
++   "head": "2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6",
+    "lipsAtHomeM": [
+      -0.0011,
+      -0.1892,
+
+== the it.fails rows that name Vince in the faces' files of the gate's tree (a47f466e), by rg, the test's own lines
+tests/faces.eye-disc-drawn.test.ts:622:      it.fails(`Vince (${tier}): ball-to-painted-disc ray hits look point within <= 2 deg at rest and at tick 64 (B2575 (3))`, () => {
+tests/faces.eye-disc-drawn.test.ts:666:      it.fails(`Vince (${tier}): two eyes' horizontal disc shares agree within <= 0.05 at tick 64 looking at You (B3107)`, () => {
+tests/faces.laugh-squeeze.test.ts:343:    const clipIt = clip.man === "Vince" ? it.fails : it;
+tests/faces.laugh-shapes.test.ts:81:  it.fails("Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows", () => {
+tests/faces.laugh-shapes.test.ts:114:  it.fails("Vince laugh peak chin drop and teeth rows gap stand inside their bands on both tiers (B1493 (4), B1550 (3))", () => {
+tests/faces.laugh-shapes.test.ts:193:    const shapeIt = man === "Vince" ? it.fails : it;
+tests/faces.laugh-shapes.test.ts:239:  it.fails("Vince's laugh brows drop into F2's band [-0.0935, -0.0535] IOD on both tiers (B1392 (4) / B1527 (4), owed by Vince's head builder)", () => {
+    shapeIt(`${man}: the opening's shape (greatest visible-ball height <= ${OPENING_SHAPE_BAR}x pupil column in laugh and smile, both eyes, both tiers)`, () => {
+    clipIt(`${clip.man} (${clip.lineId}): peak lid opening in [${clip.minRatio}, ${clip.maxRatio}], brow direction, and lower-lid/cheek lift`, () => {
+tests/faces.sheet-reader.ts:361:export const OPENING_SHAPE_BAR = 1.15;
