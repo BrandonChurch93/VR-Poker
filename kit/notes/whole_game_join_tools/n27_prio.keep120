@@ -1,0 +1,5 @@
+stamp "PR120 begins: tests/page.b3635-reload alone on 3d532969e4cbbdee711ac2e2ff9962a75e84be64 after the third reader's lost browser (free $(df -m / | tail -1 | awk '{print $4}') MB; load $(cut -d' ' -f1-3 /proc/loadavg))"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t86_co_3d532969 none
+stamp "dist stamp: $(tr -d '\n' < dist.stamp.json | cut -c1-120); free $(df -m / | tail -1 | awk '{print $4}') MB"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t86_reload_alone browser tests/page.b3635-reload.test.ts
+stamp "PR120 ends (free $(df -m / | tail -1 | awk '{print $4}') MB; load $(cut -d' ' -f1-3 /proc/loadavg); status lines $(git status --short | wc -l))"
