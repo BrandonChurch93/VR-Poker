@@ -1,0 +1,120 @@
+written 2:44:40 PM MT
+== the run's own log (tests.log), whole:
+tree a47f466e2f4d11cdef65c575f29c4b79b0c02634; status before: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+BEFORE 2:40:11 PM: mem avail 7113 MB; root free 1678M; shm free 3896M
+laid public/assets/men/vince-head.film.glb 4bcaaff2541e780a61e9c549424e8c0e0a355568 commit's 4bcaaff2541e780a61e9c549424e8c0e0a355568
+laid public/assets/men/vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc commit's b8de1b3f95d5de4ba7b3567688b892013957f8fc
+laid pipeline/heads/vince/tripo/built/vince-head.film.glb 4bcaaff2541e780a61e9c549424e8c0e0a355568 commit's 4bcaaff2541e780a61e9c549424e8c0e0a355568
+laid pipeline/heads/vince/tripo/built/vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc commit's b8de1b3f95d5de4ba7b3567688b892013957f8fc
+laid pipeline/heads/vince/tripo/built/fit_head.json 601fe4f81869eb256181e0783df4e5bb686a7397 commit's 601fe4f81869eb256181e0783df4e5bb686a7397
+laid pipeline/heads/vince/tripo/shape_pins.json 96fd21dcb98b9a02664131b259581e6323e4e3a6 commit's 96fd21dcb98b9a02664131b259581e6323e4e3a6
+laid pipeline/heads/vince/tripo/shape_pins.points.json b06c75c6dc80bf810f0467599fbbabd87171870b commit's b06c75c6dc80bf810f0467599fbbabd87171870b
+laid tests/faces.head.vince.test.ts 6a8fed3cd4e821f85358f39bba0658ef9abe1a68 commit's 6a8fed3cd4e821f85358f39bba0658ef9abe1a68
+laid the MADE rough over public/assets/men/vince-head.rough.glb: 72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188
+laid the MADE rough over pipeline/heads/vince/tripo/built/vince-head.rough.glb: 72ec5f2a50d20a0d3d8f2fba19f21cdfcdbe1188
+the made film 4bcaaff2541e780a61e9c549424e8c0e0a355568 against the film laid 4bcaaff2541e780a61e9c549424e8c0e0a355568: the same
+== tests/faces.head.vince.test.ts alone, start 2:40:12 PM
+tests/faces.head.vince.test.ts exit 1 in 44 s
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 32 passed | 5 expected fail (47)
+   Start at  21:40:13
+   Duration  42.90s (transform 1.16s, setup 0ms, import 1.52s, tests 41.16s, environment 0ms)
+
+== tests/faces.laugh-shapes.test.ts -t Vince alone, start 2:40:56 PM
+tests/faces.laugh-shapes.test.ts exit 0 in 3 s
+
+ Test Files  1 passed (1)
+      Tests  4 expected fail | 6 skipped (10)
+   Start at  21:40:57
+   Duration  1.57s (transform 173ms, setup 0ms, import 251ms, tests 1.16s, environment 0ms)
+
+== tests/faces.laugh-squeeze.test.ts -t Vince alone, start 2:40:59 PM
+tests/faces.laugh-squeeze.test.ts exit 0 in 1 s
+
+ Test Files  1 passed (1)
+      Tests  1 expected fail | 2 skipped (3)
+   Start at  21:40:59
+   Duration  794ms (transform 170ms, setup 0ms, import 245ms, tests 358ms, environment 0ms)
+
+== tests/faces.eye-disc-drawn.test.ts -t Vince alone, start 2:41:00 PM
+tests/faces.eye-disc-drawn.test.ts exit 0 in 141 s
+
+ Test Files  1 passed (1)
+      Tests  10 passed | 4 expected fail (14)
+   Start at  21:41:01
+   Duration  140.27s (transform 183ms, setup 0ms, import 623ms, tests 139.48s, environment 0ms)
+
+status after: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs ; film back ce2108cbbc380eef25c1ad16bf692e433231bf95; rough back b8de1b3f95d5de4ba7b3567688b892013957f8fc; end 2:43:22 PM
+AFTER 2:43:22 PM: mem avail 7084 MB; root free 1674M; shm free 3896M
+DONE
+
+== (e3) the head's test, tests/faces.head.vince.test.ts
+mark lines of the 47 rows, in the log's order: placed 47 lines, made 47 lines, cmp says THE SAME
+marks counted, placed:      10 ×      37 ✓  made:      10 ×      37 ✓ 
+lines that hold AssertionError or Error: (a failing row's own numbers): placed 9 lines, made 9 lines, cmp says THE SAME
+summary lines, placed:       Tests  10 failed | 32 passed | 5 expected fail (47)
+summary lines, made:         Tests  10 failed | 32 passed | 5 expected fail (47)
+the made log's 47 mark lines, whole:
+✓ names its parts point by point, and carries every shape his faces use
+✓ a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+✓ in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+× the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+× in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+× at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+× at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+× in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+✓ at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+✓ at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+✓ at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+✓ every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+✓ at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+✓ at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+✓ the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+✓ no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+✓ names its parts point by point, and carries every shape his faces use
+✓ a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+✓ in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+× the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+× in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+× at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+× at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+× in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+✓ at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+✓ at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+✓ at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+✓ every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+✓ at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+✓ at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+✓ the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+✓ no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+✓ the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+✓ a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+✓ no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+✓ the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+✓ the 40 front rows of the rough hairline hold 4 texels a square millimetre or more at the middle, in the one colour picture (lead's B1696 (3))
+✓ a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+✓ no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+✓ the rough head's one material reads its roughness from a picture on the second unwrapping, and no metal
+✓ a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1
+✓ the rough file is 4 draws, 1 of them casting, and under 14,000 triangles
+✓ every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+✓ every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+✓ seed 2: his greatest jawOpen stays under the weight at which the step is whole
+✓ seed 1987: his greatest jawOpen stays under the weight at which the step is whole
+✓ seed 3: his greatest jawOpen stays under the weight at which the step is whole
+
+== (e4) the three faces' tests -t Vince (placed: one run of the three together; made: each alone)
+mark lines (sorted): placed 5 lines, made 5 lines, cmp says THE SAME
+the made logs' mark lines, whole:
+✓ Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, and lower-lid/cheek lift
+✓ Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows
+✓ |browser| tests/faces.eye-disc-drawn.test.ts (14 tests)
+✓ |unit| tests/faces.laugh-shapes.test.ts (10 tests | 6 skipped)
+✓ |unit| tests/faces.laugh-squeeze.test.ts (3 tests | 2 skipped)
+lines that hold MEASURED (sorted): placed 18 lines, made 18 lines, cmp says THE SAME
+summary line, placed (three together):       Tests  10 passed | 9 expected fail | 8 skipped (27)
+summary line, made, laugh-shapes alone:       Tests  4 expected fail | 6 skipped (10)
+summary line, made, laugh-squeeze alone:       Tests  1 expected fail | 2 skipped (3)
+summary line, made, eye-disc-drawn alone:       Tests  10 passed | 4 expected fail (14)
+NOTE: these logs print a mark line for a row only where the file failed or the row was slow; of the 27 faces' rows a mark line is printed for 2 rows and 3 files in each log. For the other 25 rows the logs hold counts alone.
