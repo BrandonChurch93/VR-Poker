@@ -1,0 +1,15 @@
+TEST men: the card's bar on Vince's 23 folds, over the trial line of B5877 (the same file as TEST f25a0679)
+
+tests/men.foldcardvince.test.ts, blob unchanged, stacked over the trial's one line (a643823a) so the row
+and the line it reads stand in one tree.
+
+MEASURED on this tree's files in a scratch hashed against a643823a (44 files off, all under audio/ and
+pipeline/), two lanes running, read at 7:39 AM MT, Dec 10, 2026: 3 passed of 3 in 233 s; 0 finger vertices inside a card's
+box and 0 folds with a card's face cutting his left hand, on 23 folds; of the row's 210 printed lines
+145 are the same as on bfa3d3fa and 65 differ (the 7 folds written on their stamp's tick, and two
+nights' count lines). On bfa3d3fa the same row reads 1 failed and 2 passed, 22 vertices inside on 5
+folds, 7 of 23 folds cut.
+
+A trial, named to no one, laid nowhere.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

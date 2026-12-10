@@ -1,0 +1,11 @@
+TRIAL, table: a fold written on its stamp's own tick goes alone as the other folds do (B5877 (2), a fold only)
+
+One line of code in src/scenes/table/handsteps.ts, aloneSteps: it answered only when the man's action was
+written after the move's first tick (known > move.first). It now answers too for a fold written on the
+first tick itself. Three lines of comment say so. Nothing else is touched.
+
+A scratch build by the generated men's builder on the lead's word (B5877 (3)); the file is the first
+table's builder's. Named to no one, laid nowhere. No number is written here: none was read when this
+was written (7:33 AM MT, Dec 10, 2026).
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

@@ -1,0 +1,70 @@
+// A PROBE, NOT A ROW (B5877, Dec 10, 2026; Sal joined on the rough tier with his giver; every fold's cards where the table draws them on the 14 ticks from the stamp)
+// A PROBE, NOT A ROW (B5869, Dec 10, 2026): every stamped move of the three nights, the tick it was stamped
+// (`mvFirst`), the tick his action was written on it (`mvKnown`), and the road the table draws it by on that tick
+// (`stepsOnMove`: a hand's steps, alone, or none = where the world has it). The men are joined and their reaches
+// registered as on the page; no man is drawn. Nothing is barred but that stamps were read.
+import { expect, test } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { registerReach } from "../src/scenes/men/reach";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk, lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEEDS = String(process.env.SEEDS ?? "3,2,1987").split(",").map(Number);
+const LAST: Record<number, number> = { 3: 94211 + 40, 2: 67985 + 40, 1987: 121000 + 40 };
+const file = (man: string, part: string): string => repoPath("public", "assets", "men", `${man}-${part}.rough.glb`);
+
+for (const seed of SEEDS) test(`every stamped move of the night of seed ${seed}`, async () => {
+  await readTheList();
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const vb = await parseGlb(file("vince", "body")), vh = await parseGlb(file("vince", "head"));
+  const vince = joinVince({ config, body: vb.scene, animations: vb.animations, tier: "rough", head: headOf("Vince", "rough", vh.scene), lines } as never);
+  seatVince(vince, config);
+  const db = await parseGlb(file("donnie", "body")), dh = await parseGlb(file("donnie", "head"));
+  const donnie = joinDonnie({ config, body: db.scene, animations: db.animations, head: headOf("Donnie", "rough", dh.scene), lines } as never);
+  seatDonnie(donnie, config);
+  const rv = reachVince(vince, config), rd = reachDonnie(donnie, config);
+  if (!rv || !rd) throw new Error("a man's reach was not made");
+  const sal = await joinFromDisk("rough");
+  seatSal(sal, config);
+  const off = [registerReach(rv), registerReach(rd), registerSalHandSteps(sal, config)];
+  const out: string[] = [];
+  const seen = new Set<string>();
+  try {
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = night.engine.world as World;
+    while (world.tick < LAST[seed]! && !world.game.over) {
+      night.engine.step(1);
+      const T = world.tick;
+      const list = world.things.list as Thing[];
+      for (const t of list) {
+        if (t && t.data && t.kind === "card" && t.data.mvKind === "fold" && typeof t.data.mvFirst === "number" && T - Number(t.data.mvFirst) <= 13 && T >= Number(t.data.mvFirst)) {
+          const d = drawnOnMove(world, t, T);
+          const p = d ? d.p : t.p;
+          const m = (world.men as unknown as Record<string, { action: string; variant: number; actionSince: number }>)[String(t.data.mvSeat)];
+          out.push(`GO ${seed} ${t.data.mvSeat} ${t.data.mvFirst} ${T - Number(t.data.mvFirst)} ${t.id} ${d ? d.part : "thing"} p ${(p[0] * 1000).toFixed(1)} ${(p[1] * 1000).toFixed(1)} ${(p[2] * 1000).toFixed(1)} known ${typeof t.data.mvKnown === "number" ? t.data.mvKnown : "none"} nth ${t.data.mvNth} man ${m ? `${m.action}.${m.variant}` : "none"} since ${m ? m.actionSince : "none"}`);
+        }
+        if (!t || !t.data || typeof t.data.mvSeat !== "string" || typeof t.data.mvKnown !== "number") continue;
+        const key = `${t.id}|${t.data.mvFirst}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const on = t.heldBy === null ? stepsOnMove(list, t) : null;
+        const road = t.heldBy !== null ? "held" : !on ? "world" : on.alone ? "alone" : "hand";
+        out.push(`STAMP ${seed} ${t.data.mvSeat} ${t.data.mvKind} ${t.kind} first ${t.data.mvFirst} known ${t.data.mvKnown} since ${t.data.mvSince} alone ${t.data.mvAlone === true ? "yes" : "no"} nth ${t.data.mvNth} of ${t.data.mvOf} read ${T} road ${road}`);
+      }
+    }
+    console.log(`NIGHT ${seed} read to tick ${world.tick}, over ${world.game.over ? "yes" : "no"}, stamps ${out.length}`);
+    for (const x of out) console.log(x);
+  } finally {
+    off.forEach((f) => f());
+  }
+  expect(out.length, "stamps read").toBeGreaterThan(0);
+}, 600_000);

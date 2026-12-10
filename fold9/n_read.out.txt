@@ -1,0 +1,53 @@
+== foldgo (NARROW build a643823a; Vince, Donnie and Sal joined, Sal's giver registered; no man drawn): Test Files  1 passed (1); Tests  3 passed (3)
+   NIGHT 3 read to tick 94251, over no, stamps 2327
+   NIGHT 2 read to tick 68025, over no, stamps 2090
+   NIGHT 1987 read to tick 121040, over no, stamps 3961
+  Vince: folds 23, cards 115; folds whose action is written on the tick his fold's action begins (mvKnown = action since): 23 of 23; cards whose first step over 30 mm is on action since + 1: 80 of 115; folds with every card so: 16 of 23
+     by ticks from the stamp to his action's start: [(0, 7), (1, 7), (2, 4), (3, 5)]
+     a card's parts over the ticks read (s stands, g goes, r rides, l landed, w where the world has it), by count of cards: [((0, 'ggggggggggggg'), 35), ((1, 'sgggggggggggg'), 35), ((2, 'ssggggggggggg'), 20), ((3, 'sssgggggggggg'), 25)]
+     ticks read, counted from the stamp (first, last): [((1, 13), 115)]
+     BY PART: cards first drawn going on action since + 1: 115 of 115; folds with every card so: 23 of 23; folds whose cards all first go and first step over 30 mm on one tick: 23 of 23
+       action since = stamp+0: 35 cards; the step after the first tick drawn going 42.9 to 43.8 mm; the way over the 4 ticks after it 165.7 to 169.3 mm
+       action since = stamp+1: 35 cards; the step after the first tick drawn going 42.9 to 43.8 mm; the way over the 4 ticks after it 165.4 to 169.2 mm
+       action since = stamp+2: 20 cards; the step after the first tick drawn going 42.8 to 43.9 mm; the way over the 4 ticks after it 165.4 to 169.1 mm
+       action since = stamp+3: 25 cards; the step after the first tick drawn going 43.2 to 43.8 mm; the way over the 4 ticks after it 166.3 to 169.1 mm
+     cards not so (35), first 8 (seed, stamp, card, action since, first long step from the stamp, known): [(2, 25816, 'card.3', 25816, 2, 25816), (2, 25816, 'card.20', 25816, 2, 25816), (2, 25816, 'card.31', 25816, 2, 25816), (2, 25816, 'card.41', 25816, 2, 25816), (2, 25816, 'card.51', 25816, 2, 25816), (1987, 10516, 'card.12', 10516, 2, 10516), (1987, 10516, 'card.26', 10516, 2, 10516), (1987, 10516, 'card.34', 10516, 2, 10516)]
+  Donnie: folds 7, cards 35; folds whose action is written on the tick his fold's action begins (mvKnown = action since): 7 of 7; cards whose first step over 30 mm is on action since + 1: 20 of 35; folds with every card so: 4 of 7
+     by ticks from the stamp to his action's start: [(0, 3), (2, 3), (3, 1)]
+     a card's parts over the ticks read (s stands, g goes, r rides, l landed, w where the world has it), by count of cards: [((0, 'ggggggggggggg'), 2), ((0, 'ggggggggggggl'), 3), ((0, 'gggggggggggll'), 10), ((2, 'ssggggggggggg'), 15), ((3, 'sssgggggggggg'), 5)]
+     ticks read, counted from the stamp (first, last): [((1, 13), 35)]
+     BY PART: cards first drawn going on action since + 1: 35 of 35; folds with every card so: 7 of 7; folds whose cards all first go and first step over 30 mm on one tick: 7 of 7
+       action since = stamp+0: 15 cards; the step after the first tick drawn going 34.7 to 41.2 mm; the way over the 4 ticks after it 129.2 to 151.4 mm
+       action since = stamp+2: 15 cards; the step after the first tick drawn going 34.6 to 41.1 mm; the way over the 4 ticks after it 129.3 to 151.0 mm
+       action since = stamp+3: 5 cards; the step after the first tick drawn going 36.1 to 40.1 mm; the way over the 4 ticks after it 133.9 to 148.2 mm
+     cards not so (15), first 8 (seed, stamp, card, action since, first long step from the stamp, known): [(3, 32584, 'card.17', 32584, 2, 32584), (3, 32584, 'card.25', 32584, 2, 32584), (3, 32584, 'card.28', 32584, 2, 32584), (3, 32584, 'card.42', 32584, 2, 32584), (3, 32584, 'card.45', 32584, 2, 32584), (1987, 22648, 'card.18', 22648, 2, 22648), (1987, 22648, 'card.33', 22648, 2, 22648), (1987, 22648, 'card.36', 22648, 2, 22648)]
+  Sal: folds 21, cards 105; folds whose action is written on the tick his fold's action begins (mvKnown = action since): 21 of 21; cards whose first step over 30 mm is on action since + 1: 0 of 105; folds with every card so: 0 of 21
+     by ticks from the stamp to his action's start: [(0, 4), (1, 10), (2, 4), (3, 3)]
+     a card's parts over the ticks read (s stands, g goes, r rides, l landed, w where the world has it), by count of cards: [((0, 'sssssssssssss'), 20), ((1, 'sssssssssssss'), 50), ((2, 'sssssssssssss'), 20), ((3, 'sssssssssssss'), 15)]
+     ticks read, counted from the stamp (first, last): [((1, 13), 105)]
+     BY PART: cards first drawn going on action since + 1: 0 of 105; folds with every card so: 0 of 21; folds whose cards all first go and first step over 30 mm on one tick: 21 of 21
+     cards not so (105), first 8 (seed, stamp, card, action since, first long step from the stamp, known): [(3, 6578, 'card.23', 6580, None, 6580), (3, 6578, 'card.27', 6580, None, 6580), (3, 6578, 'card.36', 6580, None, 6580), (3, 6578, 'card.43', 6580, None, 6580), (3, 6578, 'card.48', 6580, None, 6580), (3, 10983, 'card.10', 10984, None, 10984), (3, 10983, 'card.23', 10984, None, 10984), (3, 10983, 'card.38', 10984, None, 10984)]
+== moves that differ, build against bfa3d3fa, Vince and Donnie: stamped things base 1350, build 1350; in one and not the other 0/0; things that differ 50 in 10 moves
+     how (seat, kind, road on base, road on build, the rest): things: [(('Donnie', 'fold', 'world', 'alone', 'known,since,alone same'), 15), (('Vince', 'fold', 'world', 'alone', 'known,since,alone same'), 35)]
+     the moves, by seat and kind: [(('Donnie', 'fold'), 3), (('Vince', 'fold'), 7)]
+== moves that differ, build against bfa3d3fa, Sal (base probe had NO giver of his: not like for like): stamped things base 3713, build 3713; in one and not the other 0/0; things that differ 3712 in 470 moves
+     how (seat, kind, road on base, road on build, the rest): things: [(('Sal', 'ante', 'world', 'hand', 'known,since,alone same'), 51), (('Sal', 'bet', 'world', 'hand', 'known,since,alone same'), 8), (('Sal', 'call', 'world', 'alone', 'known,since,alone same'), 1), (('Sal', 'call', 'world', 'hand', 'known,since,alone same'), 77), (('Sal', 'deal', 'world', 'hand', 'known,since,alone same'), 1456), (('Sal', 'discard', 'world', 'hand', 'known,since,alone same'), 97), (('Sal', 'fold', 'world', 'hand', 'known,since,alone same'), 105), (('Sal', 'gather', 'world', 'hand', 'known,since,alone same'), 1384), (('Sal', 'pot', 'world', 'alone', 'known,since,alone same'), 235), (('Sal', 'pot', 'world', 'hand', 'known,since,alone same'), 194), (('Sal', 'raise', 'world', 'hand', 'known,since,alone same'), 66), (('Sal', 'top_up', 'world', 'hand', 'known,since,alone same'), 38)]
+     the moves, by seat and kind: [(('Sal', 'ante'), 51), (('Sal', 'bet'), 6), (('Sal', 'call'), 42), (('Sal', 'deal'), 211), (('Sal', 'discard'), 40), (('Sal', 'fold'), 21), (('Sal', 'gather'), 49), (('Sal', 'pot'), 25), (('Sal', 'raise'), 23), (('Sal', 'top_up'), 2)]
+== Sal's folds on the build, his giver registered (ticks written after the stamp, road): moves: [((0, 'hand'), 4), ((1, 'hand'), 10), ((2, 'hand'), 4), ((3, 'hand'), 3)]
+   Sal's stamped things on the build by kind and road: [(('ante', 'hand'), 51), (('ante', 'world'), 1), (('bet', 'hand'), 8), (('call', 'alone'), 1), (('call', 'hand'), 77), (('deal', 'hand'), 1456), (('discard', 'hand'), 97), (('fold', 'hand'), 105), (('gather', 'hand'), 1384), (('pot', 'alone'), 235), (('pot', 'hand'), 194), (('raise', 'hand'), 66), (('top_up', 'hand'), 38)]
+== Vince's discards, lane a: Test Files  1 passed (1); Tests  2 passed (2); printed lines base 200, build 200, the same 200; inside lines over 0: 0; cut lines over 0: 0
+== Vince's discards, lane b: Test Files  1 passed (1); Tests  1 passed (1); printed lines base 136, build 136, the same 136; inside lines over 0: 0; cut lines over 0: 0
+== Donnie's discards, lane a: Test Files  1 passed (1); Tests  2 passed (2); printed lines base 254, build 254, the same 254; inside lines over 0: 0; cut lines over 0: 0
+== Donnie's discards, lane b: Test Files  1 passed (1); Tests  1 passed (1); printed lines base 181, build 181, the same 181; inside lines over 0: 0; cut lines over 0: 0
+== Donnie's 7 folds by the fold row's reading, both hands (build): Test Files  1 passed (1); Tests  3 passed (3)
+   on the stamp: folds 3: T1+0 least 147.38-155.74 inside 0 cut 0; T1+4 least 170.67-176.69 inside 0 cut 0; T1+8 least 165.94-181.95 inside 0 cut 0; T1+12 least 159.00-173.67 inside 0 cut 0; T1+16 least 154.00-154.52 inside 0 cut 0; T1+20 least 138.78-138.97 inside 0 cut 0; T1+24 least 133.37-133.51 inside 0 cut 0; T1+28 least 139.77-140.09 inside 0 cut 0
+   after the stamp: folds 4: T1+0 least 113.94-131.17 inside 0 cut 0; T1+4 least 140.37-150.92 inside 0 cut 0; T1+8 least 189.64-197.53 inside 0 cut 0; T1+12 least 189.15-215.50 inside 0 cut 0; T1+16 least 185.56-200.27 inside 0 cut 0; T1+20 least 154.07-154.83 inside 0 cut 0; T1+24 least 138.78-138.97 inside 0 cut 0; T1+28 least 133.33-133.40 inside 0 cut 0
+== tests/men.foldcardvince on the build (two lanes): Test Files  1 passed (1); Tests  3 passed (3)
+   printed lines base 210, build 210, the same 145; inside over 0 on 0 lines; cut over 0 on 0 lines
+    seed 3: of Vince's 4 folds, the folds on which a card's face cuts a triangle of his left hand on a tick (the most on a tick): 0
+    seed 2: of Vince's 6 folds, the folds on which a card's face cuts a triangle of his left hand on a tick (the most on a tick): 0
+    seed 1987: of Vince's 13 folds, the folds on which a card's face cuts a triangle of his left hand on a tick (the most on a tick): 0
+   action since = stamp+0: T1+0 least 70.49-79.69; T1+4 least 155.18-193.56; T1+8 least 252.09-338.44; T1+12 least 289.56-465.78; T1+16 least 293.14-536.24
+   action since = stamp+1: T1+0 least 17.76-24.56; T1+4 least 74.40-84.62; T1+8 least 167.22-198.52; T1+12 least 275.87-342.16; T1+16 least 317.12-471.96
+   action since = stamp+2: T1+0 least 4.03-10.57; T1+4 least 83.67-88.96; T1+8 least 174.18-223.85; T1+12 least 278.47-374.25; T1+16 least 316.85-496.00
+   action since = stamp+3: T1+0 least 1.49-4.13; T1+4 least 89.28-94.23; T1+8 least 191.41-239.75; T1+12 least 306.64-391.88; T1+16 least 324.35-496.04
