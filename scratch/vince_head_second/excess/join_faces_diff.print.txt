@@ -1,0 +1,158 @@
+join_faces_diff.print.txt -- the prints of join_faces_diff.sh (scratch 562209d1, pushed before its run; exit 0; ended 11:00:54 AM MT) and of between_rest_read.py (scratch ce3f03d4, pushed before its run; exit 0; ended 11:01:32 AM MT), Dec 10, 2026. By file alone; no tree fetched, no draw, nothing changed. No word made.
+===== join_faces_diff.sh
+the joined tip: bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 | my game tree's head: a47f466e2f4d11cdef65c575f29c4b79b0c02634
+== src/faces/face.ts | the tip's 22830 B, blob 13a74e0c1aa51d2d18f88e30df719d3789116eaf | lines that differ: mine only 3, the tip only 21
+< import { restOf } from "./rest";
+> import { betweenLinesRestOf, restOf } from "./rest";
+>   const laughWeight = Math.max(addsLaughWeight, beatFloorJaw > 0 ? 1 : 0);
+>   // B5533 (2): Between-lines resting face (Vince presets.json faces.rest): whole when nothing is added
+>   const betweenRest = input.rest ? {} : betweenLinesRestOf(man, c);
+>   let betweenRestScale = 0;
+>     betweenRestScale = maxAdd === 0 ? 1 : Math.max(0, 1 - maxAdd / 0.10);
+<     const live = (rest[name] ?? 0) + (adds[name] ?? 0);
+>       (rest[name] ?? 0) +
+>       (betweenRestScale > 0 ? betweenRestScale * (betweenRest[name] ?? 0) : 0) +
+== src/faces/head.ts | the tip's 11907 B, blob 9988414b864f376d78dd75d822e1be9451526186 | lines that differ: mine only 5, the tip only 57
+>     /** Unlifted hand-carry rest place and turn when OWN_POSE carries `mouthHoldOnly: true` (B5520 (2)). */
+>     handRest?: [number, number, number];
+>     handRestTurn?: THREE.Quaternion;
+>     /** B5539 (4): extra mouth-hold Z lift around `pivotLocalM` eased by laugh weight and clip hand-take ramp. */
+>     mouthExtraTurnZRad?: number;
+>     mouthExtraClipWeight?: number;
+>   let handRest: [number, number, number] | undefined;
+>   let handRestTurn: THREE.Quaternion | undefined;
+>     if (pose.mouthHoldOnly) {
+>       handRest = [thing.position.x, thing.position.y, thing.position.z];
+>       handRestTurn = thing.quaternion.clone();
+<     own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: rideMOf(thing.userData), home: thing.parent ?? root, restTurn: thing.quaternion.clone()
+>           rest: [thing.position.x, thing.position.y, thing.position.z],
+>           restTurn: thing.quaternion.clone(),
+>           restSize: thing.scale.clone(),
+>           ...(handRest && handRestTurn ? { handRest, handRestTurn } : {}),
+>           ...(OWN_POSE[man]?.mouthExtraTurnZRad && OWN_POSE[man]?.pivotLocalM
+>                 mouthExtraTurnZRad: OWN_POSE[man]!.mouthExtraTurnZRad,
+>                 mouthExtraClipWeight: 1,
+<     const at = rideOf(head.own.rest, head.own.rideM, face.shapes);
+>     let basePos: readonly [number, number, number] = head.own.rest;
+>     if (head.own.mouthExtraTurnZRad && head.own.pivotLocalM && head.own.handRest && head.own.handRestTurn) {
+>       const cw = Math.max(0, Math.min(1, head.own.mouthExtraClipWeight ?? 1));
+>       const theta = (head.own.baseTurnZRad ?? 0) + head.own.mouthExtraTurnZRad * (1 - lw) * cw;
+>       basePos = [head.own.handRest[0] + dx, head.own.handRest[1] + dy, head.own.handRest[2]];
+>       head.own.node.quaternion.copy(head.own.handRestTurn).multiply(ownZQuat);
+== src/faces/live.ts | the tip's 54536 B, blob 69c900b9e474169969662e3ac06ed3a1a480c8e8 | lines that differ: mine only 2, the tip only 6
+== src/faces/names.ts | the tip's 7541 B, blob c630f8ff25735f22bfc420aeb7185b176ea7b052 | lines that differ: mine only 0, the tip only 15
+>       /** When true, the pose lift applies on the mouth hold alone and eases out during hand carry (B5520 (2)). */
+>       readonly mouthHoldOnly?: boolean;
+>       /** Extra mouth-hold Z lift (rad) around `pivotLocalM` eased out by laugh weight and before hand take (B5539 (4)). */
+>       readonly mouthExtraTurnZRad?: number;
+>   // B5361 (3) / B5520 (2) / B5539 (4): Sal's cigar base +3.0 deg about Z around local mouth end
+>   // p_in = [-0.012004, -0.001939, 0.006899] (0.00 mm shift at the mouth corner), mouth hold alone,
+>   // plus +10.5 deg extra mouth-hold lift (+13.5 deg at rest, eased to +3.0 deg on laugh and before hand take).
+>     mouthHoldOnly: true,
+>     mouthExtraTurnZRad: (10.5 * Math.PI) / 180,
+== src/faces/rest.ts | the tip's 2338 B, blob c98f6b21a75c77253d082d7d0df2b1b3750975e0 | lines that differ: mine only 2, the tip only 24
+> import vincePresets from "../../pipeline/heads/vince/presets.json";
+<   // Vince and Donnie have no sheet file yet (STATED by the tree: only pipeline/blender/sal/ is there).
+<   // Until they have, their resting face is the head's own rest: every shape at 0.
+>   // Vince and Donnie have no blender/<man>/<man>.json sheet file; Donnie keeps his head's own rest (all 0).
+>  * B5533 (2) & B5562 (b): Vince's presets.json resting mouth laid strictly between lines (whole where nothing
+>  * Excludes browOuterUpLeft (0.25 in presets.json) per B5562 (a)-(b) so Vince's right brow and lid fold
+>  * remain identical to the base rest.
+>   Vince: Object.fromEntries(
+>     Object.entries(vincePresets.faces.rest as Record<string, number>).filter(([k]) => !/^brow/i.test(k)),
+> /** Resting face laid strictly between lines when no expression add or spoken line is active (B5533 (2)). */
+> export const betweenLinesRestOf = (man: ManName, c: ShowcaseConfig = defaultConfig): Record<string, number> => {
+== src/faces/types.ts | the tip's 7857 B, blob 5c30a3548fa2cf097dc95a5549fedfd4493f3028 | lines that differ: mine only 0, the tip only 2
+>   /** 0 to 1: active laugh weight alone (sound laugh hold, wordless laugh hold, or speaking-row laugh envelope; 0 at rest/smile/speech). */
+== src/scenes/vince/built/man.ts | the tip's 48009 B, blob 8e1f0f5dd60ff52bf976448e018bb18df0d31f04 | lines that differ: mine only 3, the tip only 29
+<         const before = faceOf(lookTickBefore(st), sip || entered.step > 0 ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldNow ?? heldWas, pac
+>         const before = faceOf(heldTick, sip || entered.step > 0 ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldNow ?? heldWas, paceWas).shou
+<           return faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince)).shoulders.yaw;
+>           return faceOf(heldStartTick, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince)).shoulders.yaw;
+== src/scenes/men/headsum.ts | the tip's 36573 B, blob 341fba0ab03ff3c8f3ed972647f387773486d5bb | lines that differ: mine only 3, the tip only 15
+== src/scenes/men/lookhold.ts | the tip's 10223 B, blob 3736b06853eeea4ba586609ade51dcbc67b5b148 | lines that differ: mine only 1, the tip only 41
+>  * WHY. The head's ease of a look takes at least 0.6 s (config.faces.live) and a sip's rise is over by the clip's
+>  * ease inside the clip; and a look that changed 12 to 24 ticks before the sip turned the head on the same drawn
+>  * faces'). A man with no list of his head's own in the rise (Vince) is not in it: his callers do not ask.
+== src/scenes/men/reach.ts | the tip's 68368 B, blob d7ff98efeea55fcfea5757e6480078f77ebc6a78 | lines that differ: mine only 4, the tip only 152
+>    * goes in equal steps. Where the clip's own wrist stands (a step under `stillM`) on one of the first two steps
+>    * (fewer where the clip's wrist stands again from the third on, or where the reach's ease ends before) is gone
+>    * touched; the hand's turn and the fingers are the clip's own step's.
+>    * step's own pose on a step of it (0: on none). Null: the clip's own steps (its wrist does not stand on the
+>   goOnOf(clip: string, grab: number): { n: number; stepsM: number[]; todayM: number[]; aheadM: number[]; underM: number } | null;
+>    * `at[i]`: the reach's own wanted wrist on the step `i` after the let go, in the clip's own pose (the file's
+>    * solves for; `underM`: the most a point stands under the floor of its step's own pose. Null: the clip's wrist
+>    * does not stand on the first two steps after that let go (or goes nowhere): the clip's own steps.
+>           // go to (`reachAt`, the share of the way 0: the clip's own with the felt under it), by the reach's share.
+>             at.push(file[i]!.clone().setY(file[i]!.y + (gGo.y - gClip.y) * sh.abs));
+>             grip.push(gClip.clone());
+>     // at once, in equal drawn steps along the reach's own wanted way (`REACH.goOnSteps`). The turn is the clip's own step's.
+<   return { seat, piles: spots, clips: names, grabsOf: (clip) => tracks.get(clip)?.grabs ?? [], apply, drawnOf, lateOf, clipStepOf, homeWrist: [homeAt.x, homeAt.y, homeAt.z], giver, namer, 
+>   return { seat, piles: spots, clips: names, grabsOf: (clip) => tracks.get(clip)?.grabs ?? [],
+>     goOnOf: (clip, grab) => {
+>       const t = tracks.get(clip);
+>       const way = t ? goOnOf(t, clip, grab) : null;
+>     apply, drawnOf, lateOf, clipStepOf, homeWrist: [homeAt.x, homeAt.y, homeAt.z], giver, namer, lateTable };
+== src/scenes/men/lips.measured.json | the tip's 9289 B, blob fe5fc24b696e939e7128691d2edb9d1315cdf9a6 | lines that differ: mine only 45, the tip only 45
+<           "rimLowestToLipsMm": 0.4,
+<           "rimNearestToLipsMm": 0.3,
+>           "rimLowestToLipsMm": 1,
+>           "rimNearestToLipsMm": 1,
+<           "rimLowestToLipsMm": 0.4,
+<           "rimNearestToLipsMm": 0.3,
+>           "rimLowestToLipsMm": 1,
+>           "rimNearestToLipsMm": 1,
+<           "rimLowestToLipsMm": 0.3,
+<           "rimNearestToLipsMm": 0.3,
+>           "rimLowestToLipsMm": 0.7,
+>           "rimNearestToLipsMm": 0.6,
+<           "rimLowestToLipsMm": 0.3,
+<           "rimNearestToLipsMm": 0.3,
+>           "rimLowestToLipsMm": 0.7,
+>           "rimNearestToLipsMm": 0.6,
+== src/scenes/men/holds.measured.json | the tip's 18077 B, blob 8785c64d7461e145cdff5f09f8be85e8758fc52b | lines that differ: mine only 15, the tip only 15
+<     "vince-head.film.glb": "2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6",
+>     "vince-head.film.glb": "e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9",
+<         "rimToLipsLeastMm": 0.1,
+>         "rimToLipsLeastMm": 1,
+<         "rimThroughLipsMostMm": -4.3,
+<         "rimThroughLipsStep": 28,
+<         "rimToLipsSignedMm": 0.1,
+>         "rimThroughLipsMostMm": -4.6,
+>         "rimThroughLipsStep": 23,
+>         "rimToLipsSignedMm": 1,
+<         "rimToLipsLeastMm": 0.1,
+>         "rimToLipsLeastMm": 1,
+<         "rimThroughLipsMostMm": -4.3,
+<         "rimThroughLipsStep": 28,
+<         "rimToLipsSignedMm": 0.1,
+>         "rimThroughLipsMostMm": -4.6,
+>         "rimThroughLipsStep": 23,
+>         "rimToLipsSignedMm": 1,
+<         "rimToLipsLeastMm": 0.2,
+>         "rimToLipsLeastMm": 0.5,
+<         "rimThroughLipsMostMm": -6.1,
+>         "rimThroughLipsMostMm": -5.6,
+<         "rimToLipsSignedMm": 0.2,
+>         "rimToLipsSignedMm": 0.5,
+<         "rimToLipsLeastMm": 0.2,
+>         "rimToLipsLeastMm": 0.5,
+<         "rimThroughLipsMostMm": -6.1,
+>         "rimThroughLipsMostMm": -5.6,
+<         "rimToLipsSignedMm": 0.2,
+>         "rimToLipsSignedMm": 0.5,
+===== between_rest_read.py
+presets.json faces.rest: {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5}
+less the brow names (the tip's between-lines sheet for Vince): {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "vince_toothpickBite": 0.5}
+vince-head.film.glb: 68 shape names in the file | of the sheet's 7 names the file carries: ['eyeLookDownLeft', 'eyeLookDownRight', 'mouthFrownLeft', 'mouthFrownRight', 'mouthPressLeft', 'mouthPressRight', 'vince_toothpickBite'] | does not carry: []
+vince-head.rough.glb: 68 shape names in the file | of the sheet's 7 names the file carries: ['eyeLookDownLeft', 'eyeLookDownRight', 'mouthFrownLeft', 'mouthFrownRight', 'mouthPressLeft', 'mouthPressRight', 'vince_toothpickBite'] | does not carry: []
+/tmp/vh/lower4/drawB/weights.jsonl: 8 rows
+   {"cell": "/tmp/vh/lower4/drawB/vince_film_close_rest.png", "tick": 1260, "lineId": null, "lineSince": 0, "action": "idle", "shapes": {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344}, "toothpickMm": [13.77, -104.71, 47.9], "foldRead": {"fourPx": {"5798": [579.08, 476.94], "5810": [586.89, 474.78], "5886": [580.13, 476.7], "5887": [580.13, 476.4], "5888": [580.18, 476.32]}, "meshPoints": 28273, "meshName": "head", "skinned": false, "tri4022": [5796, 5798, 5810], "tri4023": [5888, 5942, 5943], "
+   {"cell": "/tmp/vh/lower4/drawB/vince_film_seat_rest.png", "tick": 1260, "lineId": null, "lineSince": 0, "action": "idle", "shapes": {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344}, "toothpickMm": [13.77, -104.71, 47.9], "foldRead": {"fourPx": {"5798": [639.6, 366.97], "5810": [640.9, 366.62], "5886": [639.77, 366.93], "5887": [639.77, 366.88], "5888": [639.78, 366.87]}, "meshPoints": 28273, "meshName": "head", "skinned": false, "tri4022": [5796, 5798, 5810], "tri4023": [5888, 5942, 5943], "c
+/tmp/vh/normals/draw1_rough_placed/weights.jsonl: 6 rows
+   {"cell": "/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png", "tick": 1260, "lineId": null, "lineSince": 0, "action": "idle", "shapes": {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344}, "toothpickMm": [13.39, -105.26, 49.32], "foldRead": {"fourPx": {"1689": [599.59, 483.15], "1698": [599.59, 480.01], "1767": [578.73, 480.87], "1776": [588.61, 480.56]}, "meshPoints": 7439, "meshName": "head", "skinned": false, "tri4022": [1689, 1776, 1767], "tri4023": [1689, 1767, 1870], "camFov": 
+   {"cell": "/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png", "tick": 1260, "lineId": null, "lineSince": 0, "action": "idle", "shapes": {"eyeBlinkLeft": 0.0418, "eyeLookDownLeft": 0.07, "eyeLookInLeft": 0.1365, "eyeBlinkRight": 0.0418, "eyeLookDownRight": 0.07, "eyeLookInRight": 0.0344}, "toothpickMm": [13.39, -105.26, 49.32], "foldRead": {"fourPx": {"1689": [643.01, 368.01], "1698": [643.01, 367.49], "1767": [639.54, 367.63], "1776": [641.18, 367.58]}, "meshPoints": 7439, "meshName": "head", "skinned": false, "tri4022": [1689, 1776, 1767], "tri4023": [1689, 1767, 1870], "camFov": 7
+===== the tip's commits on src/faces/rest.ts (GitHub's commits for the path, the newest three):
+66f0d01859b0300083367d7dddb650cebe168d15	2026-12-10T02:20:00Z	faces: B5562 (b) keep Vince presets.json resting mouth only, brow untouched
+a54b7d864c85cbd34adeed9a7a305dd7d3e2be0b	2026-12-10T01:16:27Z	scratch(faces): B5533 (2) lay Vince presets.json faces.rest strictly between lines
+bb8530cc5d45cb36f19adb2bf94f3a4e67f79b33	2026-12-02T11:50:39Z	faces: the player (line, steps, live layer, adding up) and its tests
