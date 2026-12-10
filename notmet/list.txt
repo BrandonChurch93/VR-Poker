@@ -1,5 +1,5 @@
 MY NOT MET LIST BY NAME, AS IT STANDS (generated_men_builder; the lead's B5729 (3): "go down your own NOT MET list by name, reading only, no bar moved").
-Written: Thu Dec 10 01:23:06 MST 2026 (TZ=America/Boise date).
+Written: Thu Dec 10 01:23:06 MST 2026 (TZ=America/Boise date). Lines A6 N10 and E written anew after the reads of 1:24 to 1:58 AM MT.
 How to read it: "READ TODAY" = MEASURED between 1:09 AM and 1:21 AM MT, Dec 10, 2026, on 1713e7ab4d53fb29803702c0f482b4a38b4666b4 (agent/whole-game-upper-unread-2 as fetched 10:22 PM Dec 9) or on the local merge 3c971c1d of it with the fold's third trial; the print is named. Every other number is STATED from my working notes of Dec 8 to 10 (the ruling's number is given); it was MEASURED on the tree of its hour and has NOT been read again on today's tree. No bar is reworded here; where a bar is quoted it is as it was set. No look is judged.
 
 A. THE FOLD'S HAND
@@ -9,7 +9,7 @@ A3. On the LINE (B5399 (4)): a card across the drinking glass's outline, rows 2 
 A4. The SECOND trial eb6ef597 (rests, carried on its rows, NOT named, B5399 (1)): (i) the step back 52.89 to 53.18 mm; (ii) the go 14.56 to 35.84 mm on 10 of 30 folds; (iii) the cut 50.0 against the first bars' 55.0. Against it on the sheet (B5399 (2)): Donnie's hand into the bottle's outline sooner and on more tiles (rows 5, 7, 8), over the fan's corner on one tile of row 5.
 A5. The bottle (B5399 (3), B5429 (2)), line and second trial: 0 ticks with a finger vertex inside the bottle's solid on both; least distance by row, line 71.38 / 61.67 / 42.53 / 27.28 mm, trial 58.53 / 54.79 / 42.06 / 27.28 mm; at row 9 the fingers stand BEHIND the bottle from the strip's eye on both trees (488 vertices) and change the px seen through it.
 A6. The THIRD trial 45beaae6 (note 47c04209, scratch/generated_men_builder-fold-trial3):
-    - N10. READ TODAY on 2 of the 32 folds (n10/read.txt): a tick drawn alone against the same tick of a night drawn on every tick, hand_L, hand_R, chest, 10 ticks a man about the stamp, Vince seed 2 and Donnie seed 17 of hand.whole: 0 on all 20 ticks on the trial (both orders of the rows) and on the base. The 30 folds of the nights of seeds 2, 1987 and 3: NOT READ. Not called met by me.
+    - N10. READ TODAY twice. (i) n10/read.txt: hand.whole, Vince seed 2 and Donnie seed 17, a tick drawn alone against the same tick of a night drawn on every tick, hand_L, hand_R, chest, 10 ticks a man about the stamp: 0 on all 20 ticks on the trial (both orders of the rows) and on the base. (ii) n10/night.read.txt, n10/night.beside.txt (1:24 to 1:57 AM MT): the 30 folds of the nights of seeds 2, 1987 and 3 (Vince 23, Donnie 7), two ticks a fold (the first whole step after the stamp, and that + 9), a night stepped with no drawing but on those ticks against the night drawn on every tick: 0.000 mm on all 60 ticks, three bones, on the trial 3c971c1d; the same 0.000 on the base 1713e7ab. The left wrist's step onto that first whole step: trial 40.00 to 50.12 mm; base 0.09 to 39.38 mm. NOT READ: film tier, other bones, other ticks of a fold. Not called met by me.
     - The built go against the go counted on the drawn wrist: apart at most 0.142 mm (seed 1987, Vince, stamp 106,508).
     - 50.0 mm is NO BAR; the bar is 55 mm (B5590 (1)). Largest drawn step 50.122 mm.
     - "The fold's hand and the follow's hand not read in one tree": READ in gate g39 (fold7/g39.read.txt): tests/men.followhand 5 of 5, tests/men.foldcard 6 of 6 on 3c971c1d.
@@ -31,7 +31,7 @@ D. THE BREATH, THE HANDS, THE SLEEVE
 D1. B4749 (2)(a): the hands, cuff and sleeve go down with the chest px for px. READ TODAY (hands/today/read.txt): Vince's breath act on D2.r04, 8 acts over seeds 2, 1987 and 3: chest 4.00 mm, each wrist 4.00 mm, 1.00 of the chest's, on all 8. The bar I said on Dec 9 (under a HOLD at most 0.25): NOT MET on 7 of 7 HOLD acts. The hold 8276f630 (agent/men-breath-hands-trial-b4779) is carried, NOT placed; with it the hands stay and the sleeve carries a jump of about 1.2 px: the jump NOT MET by name (B5659 (3)); no mend trial.
 D2. B4749 (2)(b): on the tile after the pulse the lips part 3 to 5 px. The face file's (B4768 (1)); ruled by the lead to the faces' owner.
 
-E. THE TWO ROWS RED BY NAME (B3598 (2)): tests/men.pacestep.test.ts, Vince cutting sip.1 (79 of 549 against 64) and sip.2 (78 of 550 against 63). Red on 3c971c1d in g39, the same counts as since Dec 9.
+E. THE TWO ROWS RED BY NAME (B3598 (2)): tests/men.pacestep.test.ts, Vince cutting sip.1 (79 of 549 against 64) and sip.2 (78 of 550 against 63). Red on 3c971c1d in g39, the same counts as since Dec 9. READ TODAY alone on 1713e7ab (pace/read.txt, 13 s, ended 1:57:49 AM MT): 2 failed, 12 passed, 7 expected fail of 21; the same two rows, the same counts 79 of 549 and 78 of 550.
 
 F. THE LOOK
 F1. Sheen: the fourth kind MET on F1 to F6 (B5659 (1)); its naming waits on the lead's tally of sheet m495. Kind 3 not carried.

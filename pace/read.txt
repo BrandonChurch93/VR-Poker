@@ -1,0 +1,31 @@
+tests/men.pacestep.test.ts (blob 0d2038615d33613407c846cacc3391321bbba66f) READ ALONE on 1713e7ab4d53fb29803702c0f482b4a38b4666b4, scratch h19z. MEASURED.
+pacestep on h19z 1713e7ab exit 1 13 s (alone, ended 01:57:49)
+
+     ✓ Vince, from his rest: the read is made, and its count is the one the row below says (9 of 122 drawn steps of the count)  1146ms
+     ✓ Vince, from his rest: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3)) 0ms
+     ✓ NOT MET (B3287 (3)): Vince, from his rest: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 9 of 122 drawn steps over) 6ms
+     × Vince, cutting sip.1: the read is made, and its count is the one the row below says (64 of 549 drawn steps of the count) 1401ms
+     ✓ Vince, cutting sip.1: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3)) 0ms
+     ✓ NOT MET (B3287 (3)): Vince, cutting sip.1: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 64 of 549 drawn steps over) 1ms
+     × Vince, cutting sip.2: the read is made, and its count is the one the row below says (63 of 550 drawn steps of the count) 1338ms
+     ✓ Vince, cutting sip.2: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3)) 0ms
+     ✓ NOT MET (B3287 (3)): Vince, cutting sip.2: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 63 of 550 drawn steps over) 1ms
+     ✓ Donnie, from his rest: the read is made, and its count is the one the row below says (17 of 151 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 17 of 148)  467ms
+     ✓ Donnie, from his rest: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3); one drawn step later than before the faces' c1c16b694 and 2bad8517 on 3 of 8 starts) 0ms
+     ✓ NOT MET (B3287 (3)): Donnie, from his rest: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 17 of 151 drawn steps over) 1ms
+     ✓ Donnie, cutting sip.1: the read is made, and its count is the one the row below says (68 of 606 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 68 of 595)  1561ms
+     ✓ Donnie, cutting sip.1: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3); one drawn step later than before the faces' c1c16b694 and 2bad8517 on 11 of 32 starts) 0ms
+     ✓ NOT MET (B3287 (3)): Donnie, cutting sip.1: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 68 of 606 drawn steps over) 1ms
+     ✓ Donnie, cutting sip.2: the read is made, and its count is the one the row below says (65 of 609 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 65 of 597)  1611ms
+     ✓ Donnie, cutting sip.2: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3); one drawn step later than before the faces' c1c16b694 and 2bad8517 on 12 of 32 starts) 0ms
+     ✓ NOT MET (B3287 (3)): Donnie, cutting sip.2: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 65 of 609 drawn steps over) 1ms
+     ✓ Donnie, cutting sip.3: the read is made, and its count is the one the row below says (68 of 606 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 68 of 595)  1533ms
+     ✓ Donnie, cutting sip.3: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3); one drawn step later than before the faces' c1c16b694 and 2bad8517 on 11 of 32 starts) 0ms
+     ✓ NOT MET (B3287 (3)): Donnie, cutting sip.3: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 68 of 606 drawn steps over) 1ms
+ FAIL   unit  tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Vince, cutting sip.1: the read is made, and its count is the one the row below says (64 of 549 drawn steps of the count)
+AssertionError: expected '79 of 549' to be '64 of 549' // Object.is equality
+ FAIL   unit  tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Vince, cutting sip.2: the read is made, and its count is the one the row below says (63 of 550 drawn steps of the count)
+AssertionError: expected '78 of 550' to be '63 of 550' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed | 7 expected fail (21)
+   Duration  12.39s (transform 2.48s, setup 0ms, import 3.12s, tests 9.07s, environment 0ms)
