@@ -17,8 +17,11 @@ NOT meet my three counts, so it is not MEASURED.
 | px not black forecast so | 4 of 8,975 | 0 of 8,975 | 3 or fewer: A no, B yes |
 - The grade undone and done again gives the stills' bytes back with a greatest step of 0 of 255 on every field.
 - With the colours at the points themselves, every one of the 10 is forecast a tooth-and-tongue colour or the lining's red ([84, 15, 11] to [207, 169, 150]):
-  none dark. With the colours carried to the middle, 8 of the 10 are forecast darker by one pattern or both, some far darker ([8, 0, 0], [58, 0, 0],
-  [22, 3, 0], [44, 19, 10]), and 2 reach 0 or under; the corner px (571, 366) at 40 degrees is not forecast darker at all ([124, 20, 16]).
+  none dark. With the colours carried to the middle, 10 of the 10 are forecast darker by one pattern or both (the three bytes' sum lower by over 6: by
+  both patterns 6 px, by A alone 1, by B alone 3), some far darker ([8, 0, 0], [58, 0, 0], [22, 3, 0], [44, 19, 10]), and 2 (A) and 1 (B) reach 0 or
+  under in all three. The corner px (571, 366) at 40 degrees is darker by B alone and by little ([105, 12, 11] against [147, 19, 18]).
+  MY SLIP, mended 12:37 AM MT: this file first said "8 of the 10" and that (571, 366) "is not forecast darker at all"; I had read the print's lines by eye and
+  missed pattern B on three px. The count above is made from black3.out by a parse, not by eye. The rule's counts and the answer STATED do not change.
 - Beside, no rule: on 3,179 px not black whose 4 points lie on more than one triangle, the forecast's greatest channel step against the still has the
   middle value 7 (A) and 5 (B) of 255 carried to the middle, 6 and 5 at the points. So this forecast cannot tell the two ways of carrying apart on
   ordinary px, and it does not say which way up the card lays its 4 points.
