@@ -12,6 +12,7 @@ import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
 import { qLying } from "./kinds";
 import type { ManName } from "../../game/events";
+import { heightOverWay } from "./overway";
 import { aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
 const fin = (v: unknown, fallback = 0): number => {
@@ -171,15 +172,28 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
   const isCard = t.kind === "card";
   const fromYaw = fin(t.data.fromYaw, 0);
   const toYaw = fin(t.data.toYaw, 0);
+  let p = at.p;
   let q: Quat;
   if (at.part === "stands" || at.part === "rides") q = qLying(fromYaw, isCard ? t.data.mvFace === true : true);
   else if (at.part === "landed") q = qLying(toYaw, isCard ? t.data.toFaceUp === true : true);
   else {
     // It turns as it goes, the turns of its way with it, and a card shows the face it lands on.
     const leaves = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
-    const u = Math.min(1, Math.max(0, (tick - leaves) / Math.max(1, lands - leaves)));
-    const e = 1 - (1 - u) * (1 - u);
-    q = qLying(fromYaw + turnOnWay(toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0)) * e, isCard ? t.data.toFaceUp === true : true);
+    const span = Math.max(1, lands - leaves);
+    const whole = turnOnWay(toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0));
+    const yawAt = (k: number): number => {
+      const u = Math.min(1, Math.max(0, k / span));
+      return fromYaw + whole * (1 - (1 - u) * (1 - u));
+    };
+    q = qLying(yawAt(tick - leaves), isCard ? t.data.toFaceUp === true : true);
+    // A card that goes on from his hand goes over what stands under its way (overway.ts): the height alone.
+    if (isCard && leaves >= steps.touch) {
+      const y = heightOverWay(list, (s) => standsAsDrawn(world, s, tick), lands - leaves, (k) => ({ p: placeOnMove(move, steps, leaves + k, tickHz).p, yaw: yawAt(k) }), tick - leaves);
+      if (y !== at.p[1]) p = [at.p[0], y, at.p[2]];
+    }
   }
-  return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
+  return { p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };
+/** A thing that stands on the table where the world has it: in no hand, on no path, and not drawn elsewhere on a man's move. */
+const standsAsDrawn = (world: Readonly<World>, s: Thing, tick: number): boolean =>
+  s.where === "table" && s.heldBy === null && s.data?.path !== true && (typeof s.data?.mvSeat !== "string" || onMoveOf(world, s, tick) === null);
