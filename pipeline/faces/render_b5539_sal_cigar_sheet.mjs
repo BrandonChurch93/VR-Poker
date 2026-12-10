@@ -89,21 +89,24 @@ async function renderOne(label, distDir, tier) {
             const cz = dot(d, fwd);
             return [(0.5 + ((cx * f) / aspect / cz) * 0.5) * w, (0.5 - ((cy * f) / cz) * 0.5) * h];
           };
-          const m = cigar.matrixWorld.elements;
-          const pos = cigar.geometry.attributes.position;
-          let minX = Infinity, maxX = -Infinity;
-          let pIn = [0, 0, 0], pOut = [0, 0, 0];
           const projPts = [];
-          for (let i = 0; i < pos.count; i++) {
-            const lx = pos.getX(i), ly = pos.getY(i), lz = pos.getZ(i);
-            const wx = m[0] * lx + m[4] * ly + m[8] * lz + m[12];
-            const wy = m[1] * lx + m[5] * ly + m[9] * lz + m[13];
-            const wz = m[2] * lx + m[6] * ly + m[10] * lz + m[14];
-            const [sx, sy] = project([wx, wy, wz]);
-            projPts.push([sx, sy]);
-            if (sx < minX) { minX = sx; pIn = [sx, sy]; }
-            if (sx > maxX) { maxX = sx; pOut = [sx, sy]; }
-          }
+          let minX = Infinity, maxX = -Infinity;
+          let pIn = [0, 0], pOut = [0, 0];
+          cigar.traverse((o) => {
+            if (!o.isMesh || !o.geometry?.attributes?.position) return;
+            const m = o.matrixWorld.elements;
+            const pos = o.geometry.attributes.position;
+            for (let i = 0; i < pos.count; i++) {
+              const lx = pos.getX(i), ly = pos.getY(i), lz = pos.getZ(i);
+              const wx = m[0] * lx + m[4] * ly + m[8] * lz + m[12];
+              const wy = m[1] * lx + m[5] * ly + m[9] * lz + m[13];
+              const wz = m[2] * lx + m[6] * ly + m[10] * lz + m[14];
+              const [sx, sy] = project([wx, wy, wz]);
+              projPts.push([sx, sy]);
+              if (sx < minX) { minX = sx; pIn = [sx, sy]; }
+              if (sx > maxX) { maxX = sx; pOut = [sx, sy]; }
+            }
+          });
           // Screen-space upward angle: +Y is down in image coords so dy = -(pOut[1] - pIn[1])
           const angleDeg = (Math.atan2(-(pOut[1] - pIn[1]), pOut[0] - pIn[0]) * 180) / Math.PI;
 
