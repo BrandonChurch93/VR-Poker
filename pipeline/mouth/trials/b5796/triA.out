@@ -1,0 +1,18 @@
+triA.py: VT102f sha256 20dd89b6b85da7e3
+triA.py: file A sha256 51a5f218f7f630fc
+triA.py: (A0) VT102f from L20 by this tool: THROUGH on 31 px, 138 cells, all on lining triangle 43156 (31 px, 138 cells, x 781..783, y 430..454, triangles [43156]): MET
+   file A: node 'eyeball_L': notes []
+   file A: node 'eyeball_R': notes []
+   file A: node 'toothpick': notes ['rideM', 'ridesOn']
+   file A: node 'head': notes ['blinkShutAt', 'eyeTurnDegrees', 'partNumbers']; partNumbers {'skin': 0, 'teeth_upper': 1, 'teeth_lower': 2, 'tongue': 3, 'gums': 4, 'mouth_interior': 5, 'hair': 6, 'brow': 7}
+   file A: a node with the parts' numbers: found
+   file A: 27670 rows, 50600 triangles; skin behind the lips by its note: 0 rows (none: all skin counts as showing skin); the mouth's inside 11515 triangles, the seam 148; by kind: showing skin 27395, skin behind the lips 0, upper teeth 2462, lower teeth 2462, gums 2118, tongue 457, lining 4104, other 11602
+   from L20, the line's place x 771..793, y 420..464: THROUGH on 0 px, 0 cells; the seam with skin behind it on 5 px, 11 cells, before the skin by 0.01 to 0.43 mm
+      what is nearest in the line's place, in cells: showing skin 16549, lining 2, other 9
+   from L20, the whole box (judged by no one: the inner lips' skin counts as showing here): THROUGH on 8 px, 36 cells (x 671..676, y 385..386); by part: gums 36; the seam with skin behind it on 38 px, 104 cells (x 515..781, y 420..445)
+   where triangle 43156's three rows rest, the nearest rows of file A: row 6689 (skin) 0.00 mm off; row 6687 (skin) 0.00 mm off; row 3007 (skin) 8.07 mm off; one triangle joins the three: no
+      row 6689 is held by 5 triangles: showing skin 3, the seam 2
+      row 6687 is held by 3 triangles: showing skin 1, the seam 2
+      row 3007 is held by 6 triangles: showing skin 6
+   file A's 4104 lining triangles at the laugh: the longest side's middle value 6.4 mm, the greatest 27.0 mm; with a side of 30 mm or more: 0; of those within 30 mm of triangle 43156's middle: 0; any lining triangle within 30 mm of it: 220
+triA.py: no bar is put on any file here; the three rows of B5796 (1) stay on the list by name whatever is read
