@@ -2423,3 +2423,27 @@ STATED:
 UNKNOWN: what the first builder laid them for (by the shapes they read as lid skin folded to nothing at rest that opens when
 the lid closes or the cheek rises; not read in his tools); whether any place of them comes to the front in a still where a
 shape opens them (a blink, the laugh): not read here.
+
+## 3:54 AM MT, Dec 10: at which tier the rough head is drawn, by files (an UNKNOWN of b5's words answered); a read
+
+MEASURED by files at this checkout (read alone; neither file is mine, neither is changed):
+- `src/capture/api.ts` line 163 (last changed at 69f58ffc4): `const setOf = (t: Tier): AssetSet => (t === "rough" ? "rough" :
+  "film");` The rough set of files is drawn at the tier "rough" alone; the tiers "preview" and "film" draw the film set.
+- `config/showcase.json`, "tiers": rough: "one sample, with the smaller set of assets: the same scene, materials and code as
+  the film tier; the tier that runs live in a headset and in tests"; its note: "a judged still is always made at the film
+  tier".
+STATED: so no frame of the film tier draws the rough head from any seat; the rough head is what a headset and the tests draw,
+with the same cameras as the film tier. My words of 3:27 AM ("from which seats and at how many px the film draws the rough")
+asked a thing that does not happen. UNKNOWN: the px a mm takes in a headset (no file read for it); whether the join's tip
+holds the same line (this checkout is my branch).
+
+The rough ears, where his points over 3 mm lie (MEASURED 3:31 AM, job 1036, proof
+`his_points_to_a_heads_triangles_laid_close_ears_standing_film_and_rough.json`; said here by place, no new read):
+- his left ear, 339 points in 5 places: 218 at 120.9, 12.9, -169.2 (span 3.4, 11.1, 6.5 mm; greatest 3.83 mm); 92 at 113.8,
+  4.1, -101.2 (greatest 3.61); 17 at 98.2, -34.1, -120.1 (3.54); 7 at 112.1, -26.8, -171.8 (3.11).
+- his right ear, 320 points in 6 places: 122 at -114.8, 6.0, -108.3 (3.58); 119 at -111.5, -10.8, -101.8 (3.39); 43 at -122.4,
+  -6.7, -161.7 (3.28); 29 at -98.0, -34.8, -120.0 (3.73).
+- The film's 12 and 8 points lie at 98.2, -34.0, -120.0 and -97.9, -34.4, -119.9: the same place as the rough's 17 and 29.
+- The rough holds 431 and 443 points, 792 and 806 triangles in the ears' boxes (median first side 5.77 and 5.99 mm).
+STATED: every place stands under 1 mm past the 3 mm line (greatest 3.83). No words with bars yet: a count in memory comes
+first (a new tool file), as for the brows. No build.
