@@ -1,0 +1,38 @@
+rest_teeth_film.sum.print.txt -- Vince's head, FILM: THE SUM BY FILES for rest_teeth_film.bars.txt (line 6 of the standing list).
+Written 3:20:59 AM MT, Dec 10, 2026, by /root/vince_head_second. Tool: rest_teeth_sum.sh as committed at 3e7f813b (run 7 times, about 5 s
+each, one after another, nothing beside; no make, no draw, no file written but its logs; the tree put back, MEASURED by git status).
+SAID OF THE ORDER: the tool's first run (no point moved) was made at 3:18 AM, before the tool's commit was pushed; the tool was
+committed unchanged after it and before any number of it was written anywhere. Tool and print are two commits.
+The pair read: the placed pair in the gate's tree a47f466e: film blob ce2108cb, rough blob b8de1b3f (the tool's own two lines).
+Free at the print: memory 7166 MB; root 2596 MB; /dev/shm 3979 MB.
+
+1. THE FILE AS IT IS (no point moved), film, the row's four cells: his resting face, front 0; his resting face, the proofs' eye 0;
+   no weight at all, front 0; no weight at all, the proofs' eye 38 (as the placed pair's log has it). Rough: 0 in all four.
+2. WHAT THE 38 CELLS ARE (no weight at all, the proofs' eye; mm across, up, toward the eye, in the eye's own lines):
+   They lie in cells 1014..1050 across and 113..123 down of the row's box: across 11.46 to 13.31 mm, up -106.06 to -105.51 mm.
+   The triangles that show in them, all of the upper teeth: 48381 [18145, 18146, 18151] 17 cells; 49627 [18151, 18146, 18153] 18 cells;
+   49620 [18151, 18147, 18145] 3 cells. Their points: 18145 (12.18, -107.57, 55.52); 18146 (14.64, -107.49, 54.70);
+   18151 (11.32, -105.17, 56.11); 18147 (3.04, -109.01, 57.17); 18153 (15.65, -100.18, 54.02).
+   What stands straight above the cells in their columns: the skin behind the lips, triangle 36927 [5796, 5798, 5810] over 35 cells,
+   36915 [5779, 5781, 5796] over 2, 36939 [5532, 5796, 5810] over 1. Straight below: the skin behind the lips, triangle 16763
+   [5888, 5942, 5943] under 26 cells, 36991 [5886, 5887, 6013] under 12. Those points: 5798 (10.32, -106.35, 59.57); 5810 (13.22,
+   -105.54, 59.81); 5796 (13.45, -105.12, 60.37); 5888 (11.77, -106.02, 63.01); 5943 (15.07, -105.01, 63.56); 5942 (15.13, -105.90,
+   63.57); 5887 (11.93, -106.00, 63.60); 5886 (12.01, -106.08, 63.87); 6013 (8.59, -106.46, 62.65).
+   IN PLAIN WORDS: the 38 cells are a slit between the upper lip's and the lower lip's skin behind the lips, 1.85 mm long and one to
+   two cells (0.05 to 0.10 mm) high, and through it shows the FACE of an upper tooth that stands 3.5 to 8 mm behind the two skins.
+   The tooth's lower edge (18145 - 18146) is at up -107.57 and -107.49 mm, 1.4 mm BELOW the slit; its face reaches up to -100.18 mm.
+3. THE MOVES SUMMED (the five points of the three triangles, 18145, 18146, 18151, 18147, 18153, all moved by 0.50 mm, the greatest
+   move (1) of the bars allows, one direction a run): across +: 38 cells; across -: 38; up +: 38 (48381 23, 49620 8, 49627 7);
+   up -: 38; toward the eye: 38; away from the eye: 38. In every run the other three cells read 0 and the rough reads 0 in all four.
+   That the move was laid is MEASURED: in the run "up +" point 18145 reads up -107.07 (was -107.57).
+4. WHAT THE SUM DOES NOT HOLD: every move (1) allows has not been summed (24 points, any direction). What is MEASURED is where the
+   slit lies on the tooth's face: 1.4 mm above its lower edge and more than 5 mm below its top, 0.14 mm from its edge at 18151 on
+   his right side, with triangle 49620 running on to across 3.04 mm. A move of 0.50 mm brings no edge of the tooth across the slit.
+
+THE BARS' (2), by name: no move inside (1) that was summed reads 0 in all four cells. NO MAKE IS WRITTEN. The build as the bars word
+it (points of the upper teeth alone) is CLOSED on this line with these numbers. Q1 was not read on any make; Q2 to Q9: not read.
+Line 6 of the standing list stands as worded: NOT MET, film, 38 cells. No bar is reworded. +0 B to film; the film file is not opened
+for writing. Nothing placed, nothing named, no sheet.
+WHAT WOULD TAKE THE SLIT, said and not built: a move of points of the SKIN BEHIND THE LIPS (5798, 5810 of the upper; 5888, 5887, 5886
+of the lower) of about 0.10 to 0.20 mm toward each other at rest. That is another form than (1); it has no bar in force and is the
+lead's to open.
