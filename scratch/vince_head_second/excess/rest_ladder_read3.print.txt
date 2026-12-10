@@ -1,0 +1,27 @@
+rest_ladder_read3.print.txt -- column A's opened files whole on two held steps (C, P00), no draw; tool rest_ladder_read3.sh pushed before its run. Written 12:23:42 PM MT, Dec 10.
+Read by the lines of columns_mm.py (the step's sed copy) and line_dark_sum.py: column A's upper-lip row is made by lips_rest_outline.py, which opens the still named and no other file; A's mm bands take from the raster R alone (R's T0, S, h, X, Y and cells_of), made by raster(tier, 'restb', seat camera, box) from the head file and the step's restb pose; lines 77..121 of line_dark_sum.py hold 0 assignments into R. The nine older files go into the laugh's raster L, LS, W, T and F2, which columns_mm.py does not name.
+blobs: clone rough b8de1b3f95d5de4ba7b3567688b892013957f8fc | export rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+
+===== step C 12:22:35 PM
+rerun_step: /tmp/vh/ladder/var/C/columns_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_C_film, /tmp/vh/joinrest/L_C_rough
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+   columns with no upper lip read today: 25 | of them beyond 31 mm: 5 (x [624, 625, 626, 627, 628]) | between 23 and 31 mm: 4 (x [629, 630, 631, 632]) | within 23 mm: 16 (x [633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 5, between 23 and 31 mm: 4
+rerun_step: names given the step's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_step: other files opened: /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1; pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0
+the step file's count lines:
+   columns with no upper lip read today: 25 | of them beyond
+   columns with no upper lip read today: 25 | of them beyond
+===== step P00 12:23:04 PM
+rerun_step: /tmp/vh/ladder/var/P00/columns_mm.py | film head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | step folders /tmp/vh/joinrest/L_P00_film, /tmp/vh/joinrest/L_P00_rough
+   columns with no upper lip read today: 24 | of them beyond 31 mm: 4 (x [624, 625, 626, 627]) | between 23 and 31 mm: 4 (x [628, 629, 630, 631]) | within 23 mm: 16 (x [632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647]) | columns of the 28 beyond 31 mm in all: 4, between 23 and 31 mm: 4
+   columns with no upper lip read today: 24 | of them beyond 31 mm: 3 (x [625, 626, 627]) | between 23 and 31 mm: 4 (x [628, 629, 630, 631]) | within 23 mm: 17 (x [632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648]) | columns of the 28 beyond 31 mm in all: 4, between 23 and 31 mm: 4
+rerun_step: names given the step's file: /tmp/vh/pw/restb.film.json x1; /tmp/vh/pw/restb.rough.json x1; public/assets/men/vince-head.film.glb x4
+rerun_step: names of MAP never opened: ['/tmp/vh/lower4/drawB/vince_film_seat_rest.png', '/tmp/vh/lower4/drawB/vince_film_close_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png', '/tmp/vh/normals/draw1_rough_placed/vince_rough_close_rest.png', '/tmp/vh/game/src/world/lights.ts']
+rerun_step: other files opened: /tmp/vh/lit/film/vince_film_cam_rest.png x1; /tmp/vh/lit/rough/vince_rough_cam_rest.png x1; /tmp/vh/pw/laugh.film.json x1; /tmp/vh/pw/laugh.rough.json x1; /tmp/vh/sr/lit/vince_film_cam_laugh.png x1; /tmp/vh/sr/lit/vince_rough_cam_laugh.png x1; /tmp/vh/ulr2/rest/film/vince_film_cam_rest.png x1; /tmp/vh/ulr2/rest/rough/vince_rough_cam_rest.png x1; /tmp/vh/ulr2/upper_lip_red_form2.json x1; pipeline/heads/vince/tripo/tripo.json x4; public/assets/men/vince-head.rough.glb x4
+exit 0
+the step file's count lines:
+   columns with no upper lip read today: 24 | of them beyond
+   columns with no upper lip read today: 24 | of them beyond
+ended 12:23:32 PM
