@@ -171,3 +171,22 @@ State at 12:29 PM MT, Dec 9:
   piece points; on his NOT MET list. Nothing of it is mended here.
 - The saw-teeth of row 4 (B5443 (3)): mine by name; no build
   before the lead's word.
+
+## State at 5:06 PM MT, Dec 9 (n1's sheet is out)
+
+- A turn of mine was stopped by a filter between 4:44 and 5:02 PM;
+  the queue ran on. The lead's word of 5:00 PM: send the five-row
+  sheet to the clerk with its null row, the key to the lead alone,
+  and read the unread rows in the order of the list.
+- Sent 5:04 PM: branch sheets/donnie_head_second, commit
+  3ee2f3ad1, the png alone (sha256 2f7839dc, 912 x 1224 px, five
+  rows, two of them null). The path and four measuring questions
+  went to the clerk, two fresh readers asked. The key went to the
+  lead by mail; it is in /dev/shm/k/n1.sheet.KEY.json and is NOT
+  pushed while an answer is out.
+- L4 is still being read as the sheet is out (the lead's word):
+  n1's chain 3b runs; 8, 4, 9 wait in the queue. Rows after 3a:
+  362 rows, 257 red (131 with a reading, 126 unread), 0 red with
+  a reading that are not so on the standing pair (48b55e271).
+- When the readers answer: the answers by the key go to the lead;
+  nothing lands without his word.
