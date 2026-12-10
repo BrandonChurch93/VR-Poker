@@ -1,0 +1,83 @@
+# The nails against H4 and H5: the read, and bars as words for ONE build (rulings B5677 (4), B5697 (4))
+
+Written by `hands_unit_twentyfive` before any build. Mine, not in force until the lead says so. Page reads only; no
+picture is kept in the repo.
+
+## How a nail is read
+
+A patch on the nail's middle and a patch on the lit skin of the same finger beside the nail, places set by eye; the
+median colour of each; the nail's light (linear) over the skin's; the nail's saturation less the skin's; the two hues.
+Patches are 11 by 11 px on the copies and 5 by 5 px on ours (the nail on our page is about 18 px wide).
+
+## The copies (MEASURED on /tmp copies; H5 turned left for right)
+
+| nail | nail, sRGB | skin beside, sRGB | nail's light over the skin's | saturation, nail less skin | hue, nail / skin, deg |
+|---|---|---|---|---|---|
+| H4, the lighter's hand, 1 | 218,158,131 | 199,133,109 | 1.37 | -0.05 | 19 / 16 |
+| H4, the lighter's hand, 2 | 221,162,133 | 209,147,120 | 1.20 | -0.03 | 20 / 18 |
+| H4, the lighter's hand, 3 | 217,159,133 | 201,134,107 | 1.34 | -0.08 | 19 / 17 |
+| H4, the bottle's hand, 1 | 222,167,140 | 213,148,115 | 1.23 | -0.09 | 20 / 20 |
+| H4, the bottle's hand, 2 | 210,147,124 | 195,132,109 | 1.24 | -0.03 | 16 / 16 |
+| H4, the bottle's hand, 3 | 213,155,130 | 191,129,107 | 1.41 | -0.05 | 18 / 16 |
+| H4, the money's hand, 1 | 225,171,143 | 211,160,134 | 1.17 | -0.00 | 20 / 20 |
+| H4, the money's hand, 2 | 222,170,142 | 202,147,124 | 1.32 | -0.03 | 21 / 18 |
+| H5, the thumb | 222,167,146 | 204,138,117 | 1.40 | -0.08 | 17 / 14 |
+
+On the copies a nail is the hand's own clay, a little lighter and a little less red: 1.17 to 1.41 of the skin beside
+it, 0.00 to 0.09 less saturated, the hue 0 to 3 degrees from the skin's. H5's fingertip under the fan is not used: the
+skin beside it lies in shade.
+
+## Ours today
+
+MEASURED; seed 1987, the eyes' view, 2720 by 1530, frame 400, both hands at rest; the thumbs' nails are the only nails
+on show at rest.
+
+Places: right thumb's nail (1509,1025), skin below it (1512,1042), skin beside it (1496,1026); left thumb's nail
+(1211,1025), skin below it (1208,1042), skin beside it (1224,1026).
+
+| tier, nail | nail, sRGB | skin below, sRGB | light over the skin below | saturation less | hue, nail / skin | light over the skin beside (said only) |
+|---|---|---|---|---|---|---|
+| film, right thumb | 245,198,170 | 201,137,106 | 2.00 | -0.17 | 22 / 20 | 2.72 |
+| film, left thumb | 244,196,168 | 199,136,106 | 2.00 | -0.16 | 22 / 19 | 2.93 |
+| rough, right thumb | 245,199,171 | 201,137,106 | 2.02 | -0.17 | 23 / 20 | 2.76 |
+| rough, left thumb | 244,197,169 | 199,135,104 | 2.04 | -0.17 | 22 / 20 | 2.89 |
+
+Said only: at the look (film, frame 1500) two fingertips' nails are seen edge on, a few px wide: 0.82 and 1.02 of the
+skin beside them.
+
+## The cause, read in the files
+
+- The nail's picture (MEASURED off `right-hand.film.glb`): median 210,170,154; the clay's picture 199,152,135. By a
+  sum the nail's picture is 1.23 of the clay's in light and 0.05 less saturated: inside the copies' ranges.
+- STATED by `src/world/lights.ts` lines 734 to 745 and 1094 to 1098 (the light's file, not mine): the page grades
+  the skin's meshes alone (a mix of 0.18 toward grey, then times 0.62, 0.63, 0.68) and not the nails'. By a sum that
+  makes the nail 1.23 / 0.63 = 1.95 of the skin on the page; the page reads 2.00 to 2.04.
+
+## The ONE build
+
+In `pipeline/blender/hands/build_hands.py` alone: the nail's three colours (lines 569 to 571) are passed through the
+skin's grade as the light's file states it today, in the nail's picture alone, so the nail stands to the skin on the
+page as its picture stands to the clay's. Forecast by a sum before the build: 1.22 of the skin below, 0.03 less
+saturated. Said, not done: the same could be had in the light's file by adding the two nails' names to its list of
+skin meshes; and if the light's grade is changed later the nail's picture has to follow it.
+
+## Bars
+
+- (N1) Where: the page at 2720 wide from the seat's eyes, seed 1987, frame 400, both tiers, both thumbs' nails, the
+  places above, patches 5 by 5 px, the skin below the nail.
+- (N2) The nail's light is 1.17 to 1.41 of the skin's below it, each thumb, each tier.
+- (N3) The nail's saturation is 0.00 to 0.09 less than that skin's.
+- (N4) The nail's hue is within 5 degrees of that skin's.
+- (N5) Only the nail's picture changes. Film: the nail's colour picture alone; every other picture and every mesh
+  byte for byte. Rough: the sheet's colour picture changes inside the nails' place alone; every other picture and
+  every mesh byte for byte.
+- (N6) No px of the page changes off the nails: at frame 400 on both tiers every px that differs from the still
+  before by more than 8 of 255 lies within 20 px of a nail's place (the two thumbs' nails; a nail is about 18 px wide there.
+  First pushed as 12 px, mended to 20 before the bars were mailed and before any build, since 12 px does not hold the
+  nail's own ends).
+- (N7) tsc 0; the hands' group with nothing red beyond the rows red by name; `tests/world.hand.skin.test.ts` green
+  and untouched; no file over its size bar.
+- (N8) Nothing else moves: no pose, no hold, no bar in force, nothing of the light's, the table's or the shop's.
+
+Not bars, NOT MET by name until a tool reads it: on the copies a pressed line runs round each nail, darker than the
+skin; ours has the picture's shaded rim alone.

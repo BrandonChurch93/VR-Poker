@@ -107,6 +107,10 @@ def linear_to_srgb(c):
     return np.where(c <= 0.0031308, c * 12.92, 1.055 * (c ** (1.0 / 2.4)) - 0.055)
 
 
+# The skin's grade on the page as src/world/lights.ts states it (PLAYER_HAND_SKIN_GRADE), for the nail's picture alone.
+NAIL_SKIN_GRADE = {"desat": 0.18, "scale": (0.62, 0.63, 0.68)}
+
+
 def hex_to_linear_rgb(h):
     h = h.lstrip("#")
     srgb = np.array([int(h[i : i + 2], 16) / 255.0 for i in (0, 2, 4)], dtype=np.float64)
@@ -566,9 +570,18 @@ def generate_textures(level):
     # UV: v=0 at cuticle base, v=1 at nail tip; u=0..1 across width
     v_n = 1.0 - nyy
     u_n = nxx
-    nail_mid = hex_to_linear_rgb("#dfb8a8")   # warm sculpted clay nail (gently lighter than clay skin)
-    nail_cut = hex_to_linear_rgb("#a67160")   # clear warm cuticle recess
-    nail_tip = hex_to_linear_rgb("#ead0c3")   # subtle warm pale nail tip edge
+    # The page grades the skin's meshes and not the nails' (src/world/lights.ts, PLAYER_HAND_SKIN_GRADE: a mix of
+    # 0.18 toward grey, then times 0.62, 0.63, 0.68), so a nail drawn from its own colours stood 2.00 to 2.04 times
+    # the skin beside it on the page where the approved pictures have 1.17 to 1.41. The nail's three colours are
+    # passed through that grade here, so the nail stands to the skin on the page as its picture stands to the clay's
+    # (NAIL_BARS.md). If the light's grade changes, these numbers follow it.
+    def nail_graded(h):
+        c = np.asarray(hex_to_linear_rgb(h), dtype=np.float64)
+        y = float(c @ np.array([0.2126, 0.7152, 0.0722]))
+        return (c * (1.0 - NAIL_SKIN_GRADE["desat"]) + y * NAIL_SKIN_GRADE["desat"]) * np.asarray(NAIL_SKIN_GRADE["scale"])
+    nail_mid = nail_graded("#dfb8a8")   # warm sculpted clay nail (gently lighter than clay skin)
+    nail_cut = nail_graded("#a67160")   # clear warm cuticle recess
+    nail_tip = nail_graded("#ead0c3")   # subtle warm pale nail tip edge
     # Cuticle darkening at v < 0.22 and side edges (u near 0 or 1)
     edge_d = np.exp(-((u_n - 0.5) / 0.46) ** 6)
     cut_mask = np.clip((0.22 - v_n) / 0.22, 0.0, 1.0) ** 1.5
