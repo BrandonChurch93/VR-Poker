@@ -1,0 +1,7 @@
+join_rest.bars.note.txt -- a note beside join_rest.bars.txt, no bar reworded. Clock read 11:10:42 AM MT, Dec 10, 2026.
+Two things in the bars file are not as its first lines say, and I say them here:
+ (1) the export's stream was STARTED at 11:07:12 AM MT, before the bars file was written (11:10 AM); what is left out was decided and typed into
+     the stream's own line then, and written into the bars file after. The words "said before it is taken" are wrong by about three minutes.
+ (2) X2's number (the lock file is the same blob, 311fe9ae..., on the tip and on my game tree) was READ at 11:06:18 AM, before my bars file. The
+     condition itself is the lead's, written in B5938 (2) at 11:05 AM before I read it; my file only repeats it. X1, X3 and X4 were written
+     before their numbers.
