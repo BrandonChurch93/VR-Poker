@@ -89,3 +89,25 @@ The forecast of the line's light was not tested by this read: where the line sho
 
 The build is NOT MET by its bars and stays on scratch. No second build without a read first: which part of the plate's
 picture is on show (the clay's cut, in the plate's own u and v) is to be read on the mesh before any further line.
+
+## The read on the mesh (00:10 MT), all MEASURED, no build
+
+The read is `/tmp/wp/nailline/shown2.py` (a tool of mine, not a test): the plate's top face is sampled 41 across by
+81 along, a ray goes from each sample along the plate's mean normal (the nail seen from straight above), and the
+sample is hidden where the ray meets the clay. v is the builder's: root 0, tip 1.
+
+| thumb's plate, film file | on show | the clay's cut at u 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0 |
+|---|---|---|
+| right | 0.71 of the plate | v 0.34, 0.26, 0.22, 0.21, 0.20, 0.21, 0.24, 0.27, 0.34, 0.44, 0.56 |
+| left | 0.69 | v 0.59, 0.41, 0.36, 0.30, 0.25, 0.24, 0.22, 0.22, 0.25, 0.30, 0.39 |
+
+- The thumb's plate is 16.3 mm long and 11.9 mm across; its root lies under the clay for 0.20 to 0.59 of its length
+  (3.3 to 9.6 mm), up to 1.47 mm deep. The trial's root line (v under 0.12) is wholly under the clay; its side lines
+  show only between the cut and their fade (0.60 to 0.80), a short piece on each side. That is the corner piece read
+  on the page.
+- The four fingers' plates (9.6 to 11.6 mm long) are not under the clay anywhere by this read: 0.00 hidden.
+- The cut is the builder's own and not the mended clay's: a fresh build by build_hands.py gives the same eleven
+  numbers on both hands, and the nails' mesh in the standing files is byte for byte the fresh build's.
+- One picture serves all five nails of both hands. The two thumbs' cuts are not mirror images (0.34 against 0.39,
+  0.56 against 0.59 at the rims) and the fingers have no cut, so no line in the picture can follow the thumb's cut
+  on both hands and sit at the fingers' rims too. The thumb's line is the mesh's: the plate's seat in `add_nail`.
