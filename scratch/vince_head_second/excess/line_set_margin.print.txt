@@ -1,0 +1,162 @@
+line_set_margin.print.txt -- Vince's head: A READ OF MARGIN BY SUM for the rough sets of Report 252. No make, no draw, no head file written; it rules
+nothing; nothing placed, named or laid. Written 3:13:07 PM MT, Dec 10. Tool: line_set_margin.py, pushed before its run; run from the clone under the cap,
+ended 3:11:58 PM MT, exit 0, stderr 0 bytes, 35 s, peak memory 505 MB. Every number is MEASURED by that run. A sum is not a draw. No line is cut.
+
+IN SHORT
+ 1. S92 (the 41 LOWER-side points that are not the line's own OUT, the other 92 DARK), the lower lip over the 28 columns, where U4 is green with
+    the placed pair. Columns reading 1 px or less (15 are needed), then the greatest (no more than 9):
+              placed, drawn   fourth make, drawn   S92 in I    S92 in A    S92 in B
+      P10     17, 9           12, 6                17, 9       17, 9        8, 7
+      P00     19, 9           14, 6                17, 9       18, 10      10, 7
+      B00     18, 9           15, 6                19, 9       18, 9       10, 7
+      bare    23, 9           23, 5                21, 9       24, 9       14, 8
+    So in I and A the count stands 2 to 9 columns over the 15 needed, and the greatest stands AT the bar's 9 (the placed pair's own 9) in I; in A at
+    P00 one column reads 10. In B the count stands 1 to 7 columns under 15.
+ 2. WHAT PICTURE B READS OF THE PLACED PAIR ITSELF (line_set_search.print.txt, the checks): the fourth make's still summed back to no paint reads
+    U4's middle 4.0, 3.5, 5.0, 4.5, 5.0, 4.0, 2.0 at C, P20, P10, P00, B25, B00 and the bare rest, where the placed pair's own drawn still reads 1.0
+    at all seven. Picture B's U4 for S92 reads 4.0, 3.5, 5.0, 5.0, 5.0, 4.0, 1.5.
+ 3. The tool's "least margin" line (0 for S92, SL and S132) is the least of three numbers and is 0 because the greatest reads 9 against the bar's 9;
+    the counts are those of 1.
+ 4. ONE BACK: of S92's 41 OUT points put back DARK alone, 37 leave every row that must stay green green in picture I; 4 do not (1748, 1761, 1783 at
+    P10, 1885 at P00: U4 1.5 and 9).
+ 5. ONE OUT: of S92's 92 DARK points taken OUT alone, 81 leave every such row green in I; 11 do not (R2 over 20 for 1692, 1694, 1736, 1742, 1842,
+    1889; U4 1.5 or 2.0 for 1720, 1727, 1796, 1827, 1888).
+ 6. BACK IN ORDER: 40 of the 41 can go back DARK one after another with picture I green on every such row; the last, 1783, cannot. The set reached
+    (132 dark, 1783 out) reads U4 in I 1.0 at P10, P00, B00 and the bare rest; in B 1.5 at P10 and 1.0 at P00, B00 and bare; in A 2.5, 1.5, 2.0, 1.0.
+    So what picture I reads green is not one set but many, from one point out to 41 out, and it turns on single columns.
+
+===== the tool's lines as printed (margin.out)
+line_set_margin.py: line_set_search2.py's model run as it stands (70 lines of its print held back); the placed rough file public/assets/men/vince-head.rough.glb, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc
+===== MARGIN: the lower lip's px high over the 28 columns x 624..651 (U4 green: no more than 13 columns of 0 px, no fewer than 15 of 1 px or less, greatest no more than 9)
+   C    U4 red with the placed pair
+        the placed pair's still, drawn:  0 px:  0, 1 px or less: 15, greatest 10, middle 1.0 | 5 1 1 2 1 1 1 1 1 1 1 1 8 8 10 2 2 8 9 9 9 9 1 1 2 1 1 1
+        the fourth make's still, drawn: 0 px:  0, 1 px or less:  9, greatest  5, middle 3.0 | 1 1 3 1 2 2 1 1 1 1 1 3 4 4 4 2 5 4 1 4 4 5 4 4 5 3 2 4
+        S92  picture I:                0 px:  0, 1 px or less: 14, greatest 10, middle 1.5 | 5 1 1 1 1 1 8 1 1 1 1 1 8 8 10 2 2 8 9 9 9 9 1 1 2 1 2 1
+        S92  picture A:                0 px:  0, 1 px or less: 15, greatest 10, middle 1.0 | 5 1 1 2 1 1 1 1 1 1 1 1 8 8 10 2 2 8 9 9 9 9 1 1 2 1 1 1
+        S92  picture B:                0 px:  0, 1 px or less:  3, greatest  7, middle 4.0 | 1 1 3 3 5 1 3 3 7 4 3 3 7 7 6 7 5 4 4 4 4 6 6 6 7 3 2 5
+        SL   picture I:                0 px:  0, 1 px or less: 11, greatest 10, middle 6.0 | 5 1 7 7 1 1 8 1 1 1 1 1 8 8 10 10 10 8 9 9 8 9 1 1 2 9 2 1
+        SL   picture A:                0 px:  0, 1 px or less: 15, greatest 10, middle 1.0 | 6 1 1 8 1 1 1 1 1 1 1 1 9 8 10 2 2 8 9 9 9 9 1 1 2 1 1 1
+        SL   picture B:                0 px:  0, 1 px or less:  3, greatest  7, middle 4.0 | 1 1 3 3 3 5 3 3 1 4 3 3 6 6 5 5 5 6 4 4 4 6 6 5 7 3 2 4
+        S132 picture I:                0 px:  0, 1 px or less: 10, greatest  5, middle 3.0 | 1 1 3 1 2 1 1 1 1 1 1 3 4 4 4 2 5 4 1 4 4 5 4 4 5 3 2 4
+        S132 picture A:                0 px:  0, 1 px or less:  9, greatest  8, middle 6.0 | 6 1 1 2 2 1 1 1 1 1 8 6 6 7 7 7 7 7 7 7 7 7 1 7 2 7 7 1
+        S132 picture B:                0 px:  0, 1 px or less:  9, greatest  5, middle 3.0 | 1 1 3 1 2 1 3 1 1 1 1 3 4 4 4 2 5 4 1 4 4 5 4 4 5 3 2 4
+   P20  U4 red with the placed pair
+        the placed pair's still, drawn:  0 px:  0, 1 px or less: 16, greatest 10, middle 1.0 | 6 1 1 1 1 1 1 1 1 1 1 1 8 8 2 2 10 9 9 9 7 2 1 1 2 1 1 1
+        the fourth make's still, drawn: 0 px:  0, 1 px or less: 11, greatest  5, middle 3.0 | 1 1 1 3 2 3 2 1 1 3 1 4 4 4 5 1 4 4 5 5 4 4 1 1 1 1 3 3
+        S92  picture I:                0 px:  0, 1 px or less: 17, greatest 10, middle 1.0 | 6 1 1 1 1 1 1 1 1 1 1 1 8 8 2 2 10 9 8 9 7 2 1 1 1 1 1 1
+        S92  picture A:                0 px:  0, 1 px or less: 16, greatest 10, middle 1.0 | 6 1 1 1 1 1 1 1 1 1 1 1 8 8 2 2 10 9 9 9 7 2 1 1 2 1 1 1
+        S92  picture B:                0 px:  0, 1 px or less:  8, greatest  7, middle 3.5 | 1 1 1 3 1 1 1 3 3 3 5 6 7 6 7 1 4 4 7 7 4 4 5 6 1 5 3 3
+        SL   picture I:                0 px:  0, 1 px or less: 15, greatest 10, middle 1.0 | 1 1 1 1 1 1 1 1 1 8 1 8 8 8 2 2 8 8 8 8 7 10 1 1 1 1 10 1
+        SL   picture A:                0 px:  0, 1 px or less: 14, greatest 10, middle 1.5 | 6 1 1 1 1 1 1 1 1 9 1 9 8 8 2 2 10 8 8 9 7 10 1 1 2 1 1 1
+        SL   picture B:                0 px:  0, 1 px or less:  8, greatest  7, middle 3.5 | 1 1 1 3 1 4 1 3 3 3 5 5 6 5 7 1 4 4 6 6 4 4 1 5 1 5 3 3
+        S132 picture I:                0 px:  0, 1 px or less: 14, greatest  5, middle 1.5 | 1 1 1 3 2 1 1 1 1 1 1 4 4 4 5 1 4 4 5 5 4 4 1 1 1 1 3 3
+        S132 picture A:                0 px:  0, 1 px or less: 14, greatest  8, middle 2.0 | 1 1 1 1 3 1 1 1 1 1 1 6 7 6 7 7 7 7 7 7 7 7 1 1 5 1 1 8
+        S132 picture B:                0 px:  0, 1 px or less: 12, greatest  5, middle 3.0 | 1 1 1 3 2 4 1 3 1 1 1 4 4 4 5 1 4 4 5 5 4 4 1 1 1 1 3 3
+   P10  U4 green with the placed pair
+        the placed pair's still, drawn:  0 px:  0, 1 px or less: 17, greatest  9, middle 1.0 | 1 1 1 1 1 1 1 1 1 1 1 1 2 9 2 2 8 9 9 9 9 2 1 1 2 1 1 1
+        the fourth make's still, drawn: 0 px:  0, 1 px or less: 12, greatest  6, middle 2.0 | 1 1 1 1 3 3 1 1 1 1 4 5 2 5 2 2 4 5 5 6 1 4 1 1 1 4 5 4
+        S92  picture I:                0 px:  0, 1 px or less: 17, greatest  9, middle 1.0 | 1 1 1 1 1 1 1 1 1 1 1 1 2 9 2 2 8 9 9 9 9 2 1 1 1 1 2 1
+        S92  picture A:                0 px:  0, 1 px or less: 17, greatest  9, middle 1.0 | 1 1 1 1 1 1 1 1 1 1 1 1 2 9 2 2 8 9 9 9 9 2 1 1 2 1 1 1
+        S92  picture B:                0 px:  0, 1 px or less:  8, greatest  7, middle 5.0 | 1 1 1 1 1 1 1 5 6 6 6 6 2 6 6 4 4 7 7 7 6 4 4 6 1 7 7 5
+        SL   picture I:                0 px:  0, 1 px or less: 15, greatest  8, middle 1.0 | 1 1 1 1 1 1 1 1 8 1 1 8 2 8 2 2 8 8 8 8 8 2 1 1 1 1 2 1
+        SL   picture A:                0 px:  0, 1 px or less: 17, greatest  8, middle 1.0 | 1 1 1 1 1 1 1 1 1 1 1 1 7 8 2 2 8 8 8 8 8 2 1 1 2 1 1 1
+        SL   picture B:                0 px:  0, 1 px or less:  9, greatest  7, middle 4.0 | 1 1 1 1 1 1 1 5 5 1 6 5 2 5 5 4 4 6 7 7 6 4 4 2 1 5 6 5
+        S132 picture I:                0 px:  0, 1 px or less: 15, greatest  6, middle 1.0 | 1 1 1 1 1 1 1 1 1 1 1 5 2 5 2 2 4 5 5 6 1 4 1 1 1 4 5 4
+        S132 picture A:                0 px:  0, 1 px or less: 11, greatest  8, middle 5.0 | 1 1 1 1 1 1 1 1 1 1 7 8 6 6 6 2 7 7 7 7 7 7 7 1 2 6 4 7
+        S132 picture B:                0 px:  0, 1 px or less: 14, greatest  6, middle 1.5 | 1 1 1 1 3 1 1 1 1 1 1 5 2 5 2 2 4 5 5 6 1 4 1 1 1 4 5 4
+   P00  U4 green with the placed pair
+        the placed pair's still, drawn:  0 px:  0, 1 px or less: 19, greatest  9, middle 1.0 | 5 1 1 1 1 1 1 1 1 1 1 1 1 9 2 1 1 8 9 9 8 2 1 1 2 1 1 1
+        the fourth make's still, drawn: 0 px:  0, 1 px or less: 14, greatest  6, middle 1.5 | 5 1 1 1 3 2 1 1 1 1 1 1 1 5 4 1 1 5 6 6 5 2 1 2 3 5 4 1
+        S92  picture I:                0 px:  0, 1 px or less: 17, greatest  9, middle 1.0 | 5 1 1 1 1 1 1 1 1 1 1 1 1 9 2 2 2 3 9 9 8 2 1 1 2 1 1 1
+        S92  picture A:                0 px:  0, 1 px or less: 18, greatest 10, middle 1.0 | 5 1 1 1 1 1 1 1 1 1 1 1 1 9 2 2 1 10 9 9 8 2 1 1 2 1 1 1
+        S92  picture B:                0 px:  0, 1 px or less: 10, greatest  7, middle 5.0 | 5 1 1 1 1 1 6 1 1 5 6 1 1 7 4 7 1 7 7 7 7 6 5 4 6 5 5 5
+        SL   picture I:                0 px:  0, 1 px or less: 15, greatest  9, middle 1.0 | 5 1 1 1 1 1 1 1 1 1 1 1 1 8 2 2 8 8 9 8 8 2 2 2 2 1 1 1
+        SL   picture A:                0 px:  0, 1 px or less: 16, greatest  9, middle 1.0 | 5 1 1 1 1 1 1 1 1 1 1 1 1 9 2 2 1 8 9 9 8 2 1 2 2 2 1 1
+        SL   picture B:                0 px:  0, 1 px or less: 11, greatest  7, middle 5.0 | 5 1 1 1 1 1 1 1 1 5 1 1 1 6 4 6 6 7 7 7 7 6 5 4 6 5 5 5
+        S132 picture I:                0 px:  0, 1 px or less: 16, greatest  6, middle 1.0 | 5 1 1 1 1 1 1 1 1 1 1 1 1 5 4 1 1 5 6 6 5 2 1 2 3 5 4 1
+        S132 picture A:                0 px:  0, 1 px or less: 12, greatest  7, middle 2.0 | 5 1 1 1 1 1 1 1 1 1 1 7 7 7 2 6 7 5 7 7 7 2 1 2 2 7 4 1
+        S132 picture B:                0 px:  0, 1 px or less: 15, greatest  6, middle 1.0 | 5 1 1 1 3 1 1 1 1 1 1 1 1 5 4 1 1 5 6 6 5 2 1 2 3 5 4 1
+   B25  U4 red with the placed pair
+        the placed pair's still, drawn:  0 px:  0, 1 px or less: 16, greatest 10, middle 1.0 | 6 1 1 2 1 1 1 1 1 1 1 1 9 9 2 2 8 1 10 9 9 2 1 1 2 1 1 1
+        the fourth make's still, drawn: 0 px:  0, 1 px or less: 10, greatest  6, middle 2.0 | 1 1 1 4 2 2 2 2 1 3 1 4 5 5 2 2 5 1 5 6 5 5 1 1 1 5 4 1
+        S92  picture I:                0 px:  0, 1 px or less: 18, greatest 10, middle 1.0 | 6 1 1 1 1 1 1 1 1 1 1 1 9 9 2 2 8 1 10 9 9 2 1 1 1 1 1 1
+        S92  picture A:                0 px:  0, 1 px or less: 17, greatest 10, middle 1.0 | 6 1 1 1 1 1 1 1 1 1 1 1 9 9 2 2 8 1 10 9 9 2 1 1 2 1 1 1
+        S92  picture B:                0 px:  0, 1 px or less:  4, greatest  7, middle 5.0 | 5 1 6 3 5 5 1 1 3 3 5 6 6 6 2 4 7 7 7 7 7 6 4 4 1 6 5 5
+        SL   picture I:                0 px:  0, 1 px or less: 16, greatest  9, middle 1.0 | 6 1 1 1 1 1 1 1 1 1 1 1 9 9 2 2 8 8 8 8 8 2 1 2 1 1 1 1
+        SL   picture A:                0 px:  0, 1 px or less: 14, greatest 10, middle 1.5 | 6 1 1 2 1 1 1 1 1 1 1 9 9 9 2 2 8 1 10 8 9 2 1 2 2 1 1 1
+        SL   picture B:                0 px:  0, 1 px or less:  9, greatest  7, middle 4.0 | 1 1 1 6 3 1 1 1 1 3 1 5 6 5 2 4 6 6 7 7 6 6 4 4 1 5 5 5
+        S132 picture I:                0 px:  0, 1 px or less: 14, greatest  6, middle 1.5 | 1 1 1 4 2 1 1 1 1 1 1 4 5 5 2 2 5 1 5 6 5 5 1 1 1 5 4 1
+        S132 picture A:                0 px:  0, 1 px or less: 10, greatest  7, middle 3.5 | 6 1 1 1 3 1 1 1 1 1 1 6 6 7 2 7 7 7 6 7 7 6 7 2 3 7 4 1
+        S132 picture B:                0 px:  0, 1 px or less: 14, greatest  6, middle 1.5 | 1 1 1 4 2 1 1 1 1 1 1 4 5 5 2 2 5 1 5 6 5 5 1 1 1 5 4 1
+   B00  U4 green with the placed pair
+        the placed pair's still, drawn:  0 px:  0, 1 px or less: 18, greatest  9, middle 1.0 | 6 1 1 1 1 1 1 1 1 1 1 1 1 9 2 2 2 9 9 9 1 2 1 1 2 1 1 1
+        the fourth make's still, drawn: 0 px:  0, 1 px or less: 15, greatest  6, middle 1.0 | 1 1 1 1 3 3 2 1 1 1 1 1 1 4 2 2 5 6 1 1 1 2 2 2 1 4 4 1
+        S92  picture I:                0 px:  0, 1 px or less: 19, greatest  9, middle 1.0 | 6 1 1 1 1 1 1 1 1 1 1 1 1 9 2 2 2 9 9 9 1 2 1 1 1 1 1 1
+        S92  picture A:                0 px:  0, 1 px or less: 18, greatest  9, middle 1.0 | 6 1 1 1 1 1 1 1 1 1 1 1 1 9 2 2 2 9 9 9 1 2 1 1 2 1 1 1
+        S92  picture B:                0 px:  0, 1 px or less: 10, greatest  7, middle 4.0 | 1 1 1 1 5 6 1 1 1 6 6 1 4 4 6 7 7 7 7 7 1 6 7 6 1 4 4 2
+        SL   picture I:                0 px:  0, 1 px or less: 17, greatest  9, middle 1.0 | 5 1 1 1 1 1 1 1 1 1 1 1 1 8 2 2 2 8 9 8 1 2 2 2 1 1 1 1
+        SL   picture A:                0 px:  0, 1 px or less: 17, greatest  9, middle 1.0 | 6 1 1 1 1 1 1 1 1 1 1 1 1 9 2 2 2 9 9 9 1 2 2 1 2 1 1 1
+        SL   picture B:                0 px:  0, 1 px or less: 12, greatest  7, middle 4.0 | 1 1 1 1 1 5 1 1 1 5 6 1 4 4 6 2 6 6 6 7 1 6 6 6 1 4 4 1
+        S132 picture I:                0 px:  0, 1 px or less: 17, greatest  6, middle 1.0 | 1 1 1 1 3 1 1 1 1 1 1 1 1 4 2 2 5 6 1 1 1 2 2 2 1 4 4 1
+        S132 picture A:                0 px:  0, 1 px or less: 12, greatest  8, middle 2.0 | 1 1 1 1 3 1 1 1 1 1 1 7 7 6 2 2 7 7 8 7 7 5 2 2 3 1 2 1
+        S132 picture B:                0 px:  0, 1 px or less: 16, greatest  6, middle 1.0 | 1 1 1 1 3 4 1 1 1 1 1 1 1 4 2 2 5 6 1 1 1 2 2 2 1 4 4 1
+   bare U4 green with the placed pair
+        the placed pair's still, drawn:  0 px:  0, 1 px or less: 23, greatest  9, middle 1.0 | 1 1 1 2 1 1 1 1 1 1 1 1 1 2 1 1 1 9 1 9 1 2 1 1 1 1 1 1
+        the fourth make's still, drawn: 0 px:  0, 1 px or less: 23, greatest  5, middle 1.0 | 1 1 1 1 2 1 1 1 1 1 1 1 1 5 5 1 2 1 1 1 1 1 2 1 1 1 1 1
+        S92  picture I:                0 px:  0, 1 px or less: 21, greatest  9, middle 1.0 | 1 1 1 2 1 1 1 1 1 1 1 1 1 2 1 1 1 9 1 9 1 2 2 1 2 1 1 1
+        S92  picture A:                0 px:  0, 1 px or less: 24, greatest  9, middle 1.0 | 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 9 1 9 1 2 1 1 1 1 1 1
+        S92  picture B:                0 px:  0, 1 px or less: 14, greatest  8, middle 1.5 | 1 1 1 1 1 1 1 1 1 1 1 1 7 7 6 7 5 7 8 8 1 7 2 1 5 6 6 2
+        SL   picture I:                0 px:  1, 1 px or less: 19, greatest  9, middle 1.0 | 1 1 1 2 1 1 1 1 1 1 1 1 1 8 2 1 1 9 9 9 1 2 2 1 8 1 1 0
+        SL   picture A:                0 px:  0, 1 px or less: 23, greatest  9, middle 1.0 | 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 1 1 9 1 9 1 9 1 1 1 1 1 1
+        SL   picture B:                0 px:  0, 1 px or less: 15, greatest  8, middle 1.0 | 1 1 1 1 1 1 4 1 1 1 1 1 6 6 5 6 1 7 1 8 1 6 2 1 5 2 6 2
+        S132 picture I:                0 px:  0, 1 px or less: 23, greatest  5, middle 1.0 | 1 1 1 1 2 1 1 1 1 1 1 1 1 5 5 1 2 1 1 1 1 1 2 1 1 1 1 1
+        S132 picture A:                0 px:  0, 1 px or less: 16, greatest  8, middle 1.0 | 1 1 1 1 3 1 1 1 1 1 1 1 7 7 6 7 7 7 8 8 7 8 1 1 5 1 1 1
+        S132 picture B:                0 px:  0, 1 px or less: 23, greatest  5, middle 1.0 | 1 1 1 1 2 1 1 1 1 1 1 1 1 5 5 1 2 1 1 1 1 1 2 1 1 1 1 1
+   S92 in picture I: rows that must stay green and read red: none; the least margin over the poses where U4 must stay green: 0
+   SL in picture I: rows that must stay green and read red: none; the least margin over the poses where U4 must stay green: 0
+   S132 in picture I: rows that must stay green and read red: none; the least margin over the poses where U4 must stay green: 0
+===== ONE BACK: S92 with one of its 41 OUT points put back DARK, in picture I
+   point 1748 (LOWER side) back: P10 U4 (1.5 and 9)
+   point 1761 (LOWER side) back: P10 U4 (1.5 and 9)
+   point 1783 (LOWER side) back: P10 U4 (1.5 and 9)
+   point 1885 (LOWER side) back: P00 U4 (1.5 and 9)
+   of the 41: 37 put back alone leave every such row green; 4 do not
+===== ONE OUT: S92 with one of its 92 DARK points taken OUT, in picture I
+   point 1692 (UPPER side) out: C R2 (56.8), P20 R2 (52.7), P10 R2 (50.3), P00 R2 (47.9), B25 R2 (53.1), B00 R2 (52.0), bare R2 (31.7)
+   point 1694 (UPPER side, the line's own) out: C R2 (24.5), P20 R2 (28.8), P10 R2 (32.0), P00 R2 (35.4), B25 R2 (24.4), B00 R2 (29.0), B00 U4 (1.0 and 10)
+   point 1720 (LOWER side, the line's own) out: P00 U4 (1.5 and 9)
+   point 1727 (UPPER side) out: P10 U4 (1.5 and 9), P00 U4 (1.5 and 9)
+   point 1736 (UPPER side) out: C R2 (28.3), P20 R2 (27.3), P10 R2 (25.8), P00 R2 (25.1), B25 R2 (28.8), B00 R2 (29.3)
+   point 1742 (UPPER side) out: P10 R2 (22.3), P00 R2 (27.0), B00 R2 (21.3), bare R2 (52.2)
+   point 1796 (LOWER side, the line's own) out: P10 U4 (2.0 and 9), P00 U4 (2.0 and 9), bare R2 (24.3)
+   point 1827 (UPPER side) out: P00 U4 (1.5 and 9)
+   point 1842 (UPPER side) out: C R2 (44.2), P20 R2 (41.5), P10 R2 (37.6), P00 R2 (35.1), B25 R2 (39.1), B00 R2 (36.4)
+   point 1888 (LOWER side, the line's own) out: P10 U4 (1.5 and 9), P00 U4 (2.0 and 9)
+   point 1889 (UPPER side) out: C R2 (43.5), P20 R2 (44.4), P10 U4 (1.5 and 7), bare R2 (36.5)
+   of the 92: 81 taken out alone leave every such row green; 11 do not
+===== BACK IN ORDER: from S92, the 41 put back DARK one after another while picture I reads every row that must stay green green
+   put back: 40 of the 41 (point, the least margin after it): 1688(0) 1766(1) 1793(3) 1755(4) 1689(4) 1698(4) 1703(4) 1749(4) 1750(4) 1748(4) 1757(4) 1767(4) 1771(4) 1776(4) 1781(4) 1782(4) 1784(4) 1761(4) 1788(4) 1805(4) 1835(4) 1840(4) 1846(4) 1847(4) 1848(4) 1853(4) 1856(4) 1857(4) 1862(4) 1868(4) 1871(4) 1875(4) 1876(4) 1877(4) 1885(4) 1887(4) 1924(4) 6876(4) 1870(3) 1863(1)
+   left OUT: 1: 1783
+   the set reached: DARK 132, LIGHT 0.25 0, LIGHT 0.5 0, OUT 1 | dark or light by rule: rules 1 to 7 64 of 64, the ring 68 of 69 | by side: UPPER 53 of 53, LOWER 66 of 67, neither 13 of 13 | the line's own 47 of 47
+   C    I: row y 365 | R1 0.810 MET (bar 0.51) | R2 2.4 MET (green with the placed pair) | U1 5 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 2.0 and 5 NOT MET (red with the placed pair)
+   C    A: row y 365 | R1 0.608 MET (bar 0.51) | R2 6.1 MET (green with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 2.5 and 7 NOT MET (red with the placed pair)
+   C    B: row y 365 | R1 0.810 MET (bar 0.51) | R2 2.4 MET (green with the placed pair) | U1 5 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 2.0 and 5 NOT MET (red with the placed pair)
+   P20  I: row y 365 | R1 0.795 (no bar here) | R2 1.6 MET (green with the placed pair) | U1 5 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 5 MET (red with the placed pair)
+   P20  A: row y 365 | R1 0.598 (no bar here) | R2 5.9 MET (green with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 2.0 and 8 NOT MET (red with the placed pair)
+   P20  B: row y 365 | R1 0.795 (no bar here) | R2 1.6 MET (green with the placed pair) | U1 5 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.5 and 5 NOT MET (red with the placed pair)
+   P10  I: row y 365 | R1 0.805 (no bar here) | R2 1.4 MET (green with the placed pair) | U1 6 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 6 MET (green with the placed pair)
+   P10  A: row y 365 | R1 0.610 (no bar here) | R2 5.1 MET (green with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 2.5 and 7 NOT MET (green with the placed pair)
+   P10  B: row y 365 | R1 0.805 (no bar here) | R2 1.4 MET (green with the placed pair) | U1 6 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.5 and 6 NOT MET (green with the placed pair)
+   P00  I: row y 365 | R1 0.816 (no bar here) | R2 1.4 MET (green with the placed pair) | U1 3 MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 6 MET (green with the placed pair)
+   P00  A: row y 365 | R1 0.606 (no bar here) | R2 5.1 MET (green with the placed pair) | U1 12 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 6 and 0.0 NOT MET (red with the placed pair) | U4 1.5 and 7 NOT MET (green with the placed pair)
+   P00  B: row y 365 | R1 0.811 (no bar here) | R2 1.4 MET (green with the placed pair) | U1 3 MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 6 MET (green with the placed pair)
+   B25  I: row y 365 | R1 0.805 (no bar here) | R2 1.6 MET (green with the placed pair) | U1 4 MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 6 MET (red with the placed pair)
+   B25  A: row y 365 | R1 0.595 (no bar here) | R2 5.9 MET (green with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 3.0 and 7 NOT MET (red with the placed pair)
+   B25  B: row y 365 | R1 0.800 (no bar here) | R2 1.6 MET (green with the placed pair) | U1 4 MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 6 MET (red with the placed pair)
+   B00  I: row y 365 | R1 0.823 (no bar here) | R2 1.4 MET (green with the placed pair) | U1 5 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 6 MET (green with the placed pair)
+   B00  A: row y 365 | R1 0.611 (no bar here) | R2 5.4 MET (green with the placed pair) | U1 14 NOT MET (red with the placed pair) | U2 1.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 2.0 and 8 NOT MET (green with the placed pair)
+   B00  B: row y 365 | R1 0.820 (no bar here) | R2 1.4 MET (green with the placed pair) | U1 5 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 6 MET (green with the placed pair)
+   bare I: row y 365 | R1 0.848 MET (bar 0.484) | R2 1.0 MET (green with the placed pair) | U1 4 MET (red with the placed pair) | U2 2.5 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 2 MET (green with the placed pair)
+   bare A: row y 365 | R1 0.627 MET (bar 0.484) | R2 4.2 MET (green with the placed pair) | U1 9 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 4 and 2.0 NOT MET (red with the placed pair) | U4 1.0 and 8 MET (green with the placed pair)
+   bare B: row y 365 | R1 0.848 MET (bar 0.484) | R2 1.0 MET (green with the placed pair) | U1 4 MET (red with the placed pair) | U2 2.5 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 5 MET (green with the placed pair)
+ended after 35 s; peak memory 505 MB
