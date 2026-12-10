@@ -839,3 +839,7 @@ State at 12:29 PM MT, Dec 9:
   read 358 or 359 cells against b4's bar of 357: b6 cannot meet b4's bars either (a miss of mine at 3:37 AM, said). The build
   is not spent; it waits on the lead. Cleared from scratch: /dev/shm/rr3/w and /dev/shm/rr3/chn (old stills, 738 MB by my
   sum). Next: B5784 (4), the triangles of area 0 by files. Next queue number 1044.
+- 3:52 AM MT, Dec 10: B5784 (4) read, job 1045, `film_triangles_of_area_0_by_files.py`: the 1,259 triangles of area 0 all lie in the
+  lids' box (622 his left eye, 637 his right), behind the front (0 at the front from the seat at rest at 26.3 and 13.3);
+  Brandon's file holds none; the film file holds 1,259 at every commit since 86a2d7839. Not mended. The earlier film files
+  were read from /dev/shm/sh/hist (by git show; cleared after the read). Next queue number 1046.

@@ -2382,3 +2382,44 @@ STATED:
   triangle's side is 8.8 mm, so one point's move carries many cells.
 - A count is not a file: float32 and the page's fit can differ by a px. UNKNOWN: whether another kind of move (along the
   seat's line of sight, or new points in the brows) could meet both bars; not counted, not built.
+
+## 3:52 AM MT, Dec 10: the 1,259 triangles of area 0 in the film's head draw, by files alone (B5784 (4)); a read, NO mend
+
+Reader `film_triangles_of_area_0_by_files.py` (committed f78cb7f16 before its proof), job 1045, proof
+`film_triangles_of_area_0_by_files_standing_film.json` (from f78cb7f16, 0 files differing). The standing raw film ecafd11e
+(the repo's film file). Area 0 = under 0.000001 mm2 at rest.
+
+MEASURED (the reader's print):
+- In which parts: all 1,259 lie in the lids' box; no other part holds one; no other draw holds one.
+  - his left eye 622 (148 above the eye's middle, 474 below or at it), middles in x 25.45 to 59.47, y -5.51 to 6.87,
+    z -8.53 to -0.65; 13.82 to 23.79 mm from the eyeball node's place (median 19.79).
+  - his right eye 637 (178 above, 459 below or at it), middles in x -61.39 to -30.44, y -6.40 to 6.66, z -8.91 to -1.03;
+    13.54 to 22.63 mm from the eyeball node's place (median 19.62).
+- Kinds: 641 with three corners at one place, 513 with two corners at one place, 105 with three places in one line; none
+  with two rows the same. They use 839 rows at 201 places; 473 of those rows are used by no triangle that has an area.
+- At the shapes: at 37 of the head draw's 66 shapes with a move some of them open (area 0.000001 mm2 or more at 1):
+  cheekSquintRight 589, cheekSquintLeft 568, browInnerUp 299, eyeBlinkRight 265 (greatest area 50.89 mm2), eyeBlinkLeft 255
+  (53.29 mm2), browDownRight 228, eyeLookInLeft 200, eyeLookInRight 200; mouthSmileLeft 156, mouthSmileRight 162, jawOpen 90.
+- Brandon's file: in the head's frame (3,088,604 triangles) 0 triangles of area under 0.000001 mm2 in the whole file, 0 in the
+  box of ours grown by 2 mm (his 3,954 triangles there have a least area of 0.0055 mm2); 0 of ours have an area-0 triangle
+  of his within half a mm. As it came (4,995,584 triangles): 0 with two rows the same, 0 with three corners at one place, 0
+  with an area under one millionth of the square of their longest side. From ours' middles to his nearest POINT: 0.28 to
+  9.07 mm, median 4.31; 6 within 1 mm; 1,181 over 3 mm.
+- Since when: the film file at each of the 13 commits that changed it since 86a2d7839 (by git show) holds 26,531 triangles
+  in the head draw and 1,259 of area 0, the first (86a2d7839, e8d939c5) as the last (47ee8bddd, ecafd11e).
+- Under a px of a seat still, at rest (depth pictures of all the film's draws, 1600 x 900): at 26.3 all 1,259 lie in the
+  picture and 0 stand at the front; they lie 1.32 to 9.69 mm behind the front (median 6.28), behind the head draw's skin
+  (704), eyeball_L (326), eyeball_R (229). At 13.3: 0 at the front; 1.24 to 9.39 mm behind (median 6.27); head 681,
+  eyeball_L 342, eyeball_R 236.
+
+STATED:
+- Brandon's file does not hold them: it has no triangle of area 0 anywhere, and most of these places lie over 3 mm from his
+  nearest point (inside the head, behind the lids and beside the eyeballs). They stand in the film file since the first head
+  made from his file (86a2d7839, the first builder's); no later commit added or took one.
+- A triangle of area 0 in the room has area 0 in every picture: it fills no px of its own. At rest none of their places is
+  seen from the seat at either angle.
+- They are a found thing, on this list by name, NOT mended; b4's rule read past them (it counted only triangles with a moved
+  corner).
+UNKNOWN: what the first builder laid them for (by the shapes they read as lid skin folded to nothing at rest that opens when
+the lid closes or the cheek rises; not read in his tools); whether any place of them comes to the front in a still where a
+shape opens them (a blink, the laugh): not read here.
