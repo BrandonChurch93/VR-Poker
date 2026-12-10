@@ -1,0 +1,73 @@
+THE SCRATCH BUILD OF THE SHOULDERS' PACE, READ AGAINST ITS BARS (the lead's B5474 (4), B5510), Dec 9, 2026
+The holds' builder. Build: scratch/men_glass_holds_builder-pacehold 5e9d57b06e9615f9d480698b7e4f3d286ab5ca45
+(its first commit cf4a9ca5 does not compile; 5e9d57b0 takes one stray line out), on the TEST commit
+16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950, on the base fc23c30843ef760924d986ce9301de1c05a9bcfe. Named to no one.
+All runs on 5e9d57b0 clean in a worktree, one at a time, 5:07 to 5:48 PM MT. The bars are
+prints/pace-rule-read/pacerule.bars.txt (39b24632). The men's group was not run (not before the lead's word).
+
+THE ROWS
+tsc exit 0 | 4 s | lines 0
+tests/men.pacestep on 5e9d57b06e9615f9d480698b7e4f3d286ab5ca45 | Tests  14 failed | 7 passed (21) | 14 s | free 2170 MB
+men.headturn | Tests  2 passed (2) | 226 s | free 2170 -> 2170 MB
+faces.eye-disc-drawn | Tests  10 passed | 4 expected fail (14) | 163 s | free 2170 -> 2165 MB
+scene.men.holds | Tests  15 passed (15) | 11 s | free 2165 -> 2165 MB
+men.joinread | Tests  3 passed (3) | 476 s | free 2165 -> 2165 MB
+men.headcost | Tests  2 failed | 2 passed | 2 expected fail (6) | 22 s | free 2165 -> 2165 MB
+table.dealjoin | Tests  5 passed (5) | 84 s | free 2151 -> 2151 MB
+shop.economy-stress | Tests  12 passed (12) | 95 s | free 2151 -> 2151 MB
+hands.playthrough | Tests  6 passed (6) | 77 s | free 2151 -> 2151 MB
+on the base fc23c308, for the pins of tests/men.headcost: men.headcost | Tests  4 passed | 2 expected fail (6) | 22 s | free 2151 -> 2151 MB
+trace hold on 5e9d57b06e9615f9d480698b7e4f3d286ab5ca45 | tsc exit 0 | Tests  4 passed (4) | 1179 s | files 16, 15 MB | status lines 0 | free 2151 MB
+
+tests/men.headcost's two count rows on the build (the pins stand; red on the scratch build by name):
+Expected: "Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most"
+Received: "Vince 5.32 a sum, 12 at the most; Donnie 6.90 a sum, 24 at the most"
+Expected: "Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most"
+Received: "Vince 5.71 a sum, 16 at the most; Donnie 7.00 a sum, 24 at the most"
+
+BARS 1, 2, 3: tests/men.pacestep by the hook's list (two scratch probes laid on the commit by the run script and taken
+away after; a count on the commit plus two probe files)
+FAST hold | Vince rest | the base 9, the build 9 | gone 0 () | new 0 | the build's by kind: 9 before free, now free
+FAST hold | Vince sip.1 | the base 79, the build 63 | gone 16 (16 before HELD, now free) | new 0 | the build's by kind: 62 before free, now free; 1 before free, now HELD
+FAST hold | Vince sip.2 | the base 78, the build 62 | gone 16 (16 before HELD, now free) | new 0 | the build's by kind: 61 before free, now free; 1 before free, now HELD
+FAST hold | Donnie rest | the base 17, the build 17 | gone 0 () | new 0 | the build's by kind: 9 before free, now free; 8 before free, now HELD
+FAST hold | Donnie sip.1 | the base 68, the build 68 | gone 0 () | new 0 | the build's by kind: 36 before free, now free; 32 before free, now HELD
+FAST hold | Donnie sip.2 | the base 65, the build 65 | gone 0 () | new 0 | the build's by kind: 33 before free, now free; 32 before free, now HELD
+FAST hold | Donnie sip.3 | the base 68, the build 68 | gone 0 () | new 0 | the build's by kind: 36 before free, now free; 32 before free, now HELD
+ADDED hold | Vince cutting sip.1 | of the 15 added cases: over the pace on the base 15, on the build 1 [('raise.3', 44, 'clip step 8')]
+ADDED hold | Vince cutting sip.2 | of the 15 added cases: over the pace on the base 15, on the build 1 [('raise.3', 44, 'clip step 8')]
+
+BAR 4: the lag (the drawn turn against the base's, the 185 starts)
+LAG hold | Vince | 3888 read steps | the drawn turn differs from the base's (over 0.000001 degree) on 39, by over 0.5 degree on 0, the most 0.2226 degrees (raise.3 sip.1 cut after step 8 (sip.1), drawn step 15: the base -6.2847, the build -6.5072, the look's own -6.2804) | the look's own turn differs on 0, the most 0.000000 degrees | the clip and step differ on 0
+LAG hold | Donnie | 4992 read steps | the drawn turn differs from the base's (over 0.000001 degree) on 60, by over 0.5 degree on 0, the most 0.0031 degrees (push-a-bet.1 sip.1 cut after step 30 (sip.1), drawn step 13: the base 3.8230, the build 3.8199, the look's own 3.8230) | the look's own turn differs on 0, the most 0.000000 degrees | the clip and step differ on 0
+
+BARS 5, 6: the nights' traces against the base's (seeds 1987 and 2, both tiers, both joins, both men)
+TRACE hold | film.1987.Donnie.smooth | 122309 ticks | lines that differ 58: the clip or step 0, the shoulders' turn 16 (most 0.0046 degrees, tick 73600 donnie.action.push-a-bet.1@7 PLAYS), the head's turn 55 (most 0.4029 degrees), hand_R 12, hand_L 16 | a wrist's greatest move 0.03 mm (tick 73600 donnie.action.push-a-bet.1@7 PLAYS, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | film.1987.Donnie.steps | 122309 ticks | lines that differ 64: the clip or step 0, the shoulders' turn 16 (most 0.0046 degrees, tick 73600 donnie.action.push-a-bet.1@7 PLAYS), the head's turn 64 (most 0.4029 degrees), hand_R 12, hand_L 16 | a wrist's greatest move 0.03 mm (tick 73600 donnie.action.push-a-bet.1@7 PLAYS, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | film.1987.Vince.smooth | 122309 ticks | lines that differ 5: the clip or step 0, the shoulders' turn 4 (most 0.0005 degrees, tick 68340 vince.action.push-a-bet.3@1 PLAYS), the head's turn 5 (most 0.1546 degrees), hand_R 0, hand_L 4 | a wrist's greatest move 0.00 mm (tick 68340 vince.action.push-a-bet.3@1 PLAYS, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | film.1987.Vince.steps | 122309 ticks | lines that differ 4: the clip or step 0, the shoulders' turn 4 (most 0.0005 degrees, tick 68340 vince.action.push-a-bet.3@1 PLAYS), the head's turn 4 (most 0.0021 degrees), hand_R 0, hand_L 4 | a wrist's greatest move 0.00 mm (tick 68340 vince.action.push-a-bet.3@1 PLAYS, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | film.2.Donnie.smooth | 71492 ticks | lines that differ 8: the clip or step 0, the shoulders' turn 8 (most 0.1291 degrees, tick 55812 donnie.action.idle-at-the-table.1@0 HOLD), the head's turn 8 (most 0.7719 degrees), hand_R 8, hand_L 8 | a wrist's greatest move 0.80 mm (tick 55812 donnie.action.idle-at-the-table.1@0 HOLD, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | film.2.Donnie.steps | 71492 ticks | lines that differ 8: the clip or step 0, the shoulders' turn 8 (most 0.1291 degrees, tick 55812 donnie.action.idle-at-the-table.1@0 HOLD), the head's turn 8 (most 0.1072 degrees), hand_R 8, hand_L 8 | a wrist's greatest move 0.80 mm (tick 55812 donnie.action.idle-at-the-table.1@0 HOLD, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | film.2.Vince.smooth | 71492 ticks | lines that differ 1: the clip or step 0, the shoulders' turn 0 (most 0.0000 degrees, ), the head's turn 1 (most 0.0010 degrees), hand_R 0, hand_L 0 | a wrist's greatest move 0.00 mm () | ticks with a wrist over 8.0 mm: 0
+TRACE hold | film.2.Vince.steps | 71492 ticks | lines that differ 4: the clip or step 0, the shoulders' turn 0 (most 0.0000 degrees, ), the head's turn 4 (most 0.0010 degrees), hand_R 0, hand_L 0 | a wrist's greatest move 0.00 mm () | ticks with a wrist over 8.0 mm: 0
+TRACE hold | rough.1987.Donnie.smooth | 122309 ticks | lines that differ 58: the clip or step 0, the shoulders' turn 16 (most 0.0046 degrees, tick 73600 donnie.action.push-a-bet.1@7 PLAYS), the head's turn 55 (most 0.4029 degrees), hand_R 12, hand_L 16 | a wrist's greatest move 0.03 mm (tick 73600 donnie.action.push-a-bet.1@7 PLAYS, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | rough.1987.Donnie.steps | 122309 ticks | lines that differ 64: the clip or step 0, the shoulders' turn 16 (most 0.0046 degrees, tick 73600 donnie.action.push-a-bet.1@7 PLAYS), the head's turn 64 (most 0.4029 degrees), hand_R 12, hand_L 16 | a wrist's greatest move 0.03 mm (tick 73600 donnie.action.push-a-bet.1@7 PLAYS, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | rough.1987.Vince.smooth | 122309 ticks | lines that differ 5: the clip or step 0, the shoulders' turn 4 (most 0.0005 degrees, tick 68340 vince.action.push-a-bet.3@1 PLAYS), the head's turn 5 (most 0.1546 degrees), hand_R 0, hand_L 4 | a wrist's greatest move 0.00 mm (tick 68340 vince.action.push-a-bet.3@1 PLAYS, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | rough.1987.Vince.steps | 122309 ticks | lines that differ 4: the clip or step 0, the shoulders' turn 4 (most 0.0005 degrees, tick 68340 vince.action.push-a-bet.3@1 PLAYS), the head's turn 4 (most 0.0021 degrees), hand_R 0, hand_L 4 | a wrist's greatest move 0.00 mm (tick 68340 vince.action.push-a-bet.3@1 PLAYS, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | rough.2.Donnie.smooth | 71492 ticks | lines that differ 8: the clip or step 0, the shoulders' turn 8 (most 0.1291 degrees, tick 55812 donnie.action.idle-at-the-table.1@0 HOLD), the head's turn 8 (most 0.7719 degrees), hand_R 8, hand_L 8 | a wrist's greatest move 0.80 mm (tick 55812 donnie.action.idle-at-the-table.1@0 HOLD, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | rough.2.Donnie.steps | 71492 ticks | lines that differ 8: the clip or step 0, the shoulders' turn 8 (most 0.1291 degrees, tick 55812 donnie.action.idle-at-the-table.1@0 HOLD), the head's turn 8 (most 0.1072 degrees), hand_R 8, hand_L 8 | a wrist's greatest move 0.80 mm (tick 55812 donnie.action.idle-at-the-table.1@0 HOLD, hand_L) | ticks with a wrist over 8.0 mm: 0
+TRACE hold | rough.2.Vince.smooth | 71492 ticks | lines that differ 1: the clip or step 0, the shoulders' turn 0 (most 0.0000 degrees, ), the head's turn 1 (most 0.0010 degrees), hand_R 0, hand_L 0 | a wrist's greatest move 0.00 mm () | ticks with a wrist over 8.0 mm: 0
+TRACE hold | rough.2.Vince.steps | 71492 ticks | lines that differ 4: the clip or step 0, the shoulders' turn 0 (most 0.0000 degrees, ), the head's turn 4 (most 0.0010 degrees), hand_R 0, hand_L 0 | a wrist's greatest move 0.00 mm () | ticks with a wrist over 8.0 mm: 0
+TRACE hold | ALL 16 | 1550408 lines, 304 differ | the greatest move of a wrist 0.80 mm (film.2.Donnie.smooth: tick 55812 donnie.action.idle-at-the-table.1@0 HOLD, hand_L)
+
+READ AGAINST THE BARS
+1 NOT MET: tests/men.pacestep 14 failed | 7 passed (21); the rows 9, 63, 62; 17, 68, 65, 68, not 0.
+2 met by the counts above: Vince 63 and 62 (the bar: no higher than 64 and 63); no other row higher than the base.
+3 NOT MET by name: 1 of the 15 added cases stays (raise.3 after the sip's step 44, the clip's drawn step 8).
+4 met: the most 0.2226 degree (Vince), 0.0031 (Donnie); the bar 1.00.
+5 met: the greatest move of a wrist 0.80 mm; 0 ticks over 8.0 mm in the 16 traces.
+6 counts: 304 of 1,550,408 lines differ: the clip or step 0; the shoulders' turn 112; the head's turn 298; hand_R 80;
+  hand_L 112 (a line can be in more than one kind).
+7 short rows as the bar has them; tests/men.headcost's two count rows are red on the build (asks moved, named, no pin
+  moved); the men's group whole NOT RUN.
+8 no other test line edited, no pin moved, no timeout lengthened, nothing named.
