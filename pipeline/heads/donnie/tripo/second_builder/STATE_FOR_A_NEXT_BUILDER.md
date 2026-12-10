@@ -663,3 +663,9 @@ State at 12:29 PM MT, Dec 9:
   stills /dev/shm/x/rr.h2 and rr3.h2 (h2's heads and fits are
   kept in /dev/shm/t and /dev/shm/f). m502: no answer yet.
   Nothing built; no queue job runs.
+
+- 12:35 AM MT, Dec 10: m502's first answer came from the clerk at
+  12:34 AM (reader rq3; sha256 begins aad3a71f9f8d82bf; 200,989
+  B). Read by the key and mailed to the lead 12:35 AM. The
+  reading by key lies on scratch, /dev/shm/k/, and is not pushed
+  while the second answer is out. The second answer is awaited.
