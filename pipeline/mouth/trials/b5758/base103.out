@@ -1,0 +1,23 @@
+(U8) before: the carried film VT102f 20dd89b6; the rough VT95r 27ea6640; the carried rough ad91a0d7; agent/mouth-inside-carried on origin now: af0b0545
+the base tree: HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501; status: ?? pipeline/mouth/proofb29.mjs 
+2:46:00 AM before (U7) the four files, ctl: root 817 MB, /dev/shm 2684 MB, load 0.02, memory 5489 MB
+heads in place: film 20dd89b6, rough ad91a0d7
+own.ctl: exit 1, 182 s
+2:49:02 AM before (U7) the 47 rows, ctl: root 817 MB, /dev/shm 2686 MB, load 0.96, memory 5506 MB
+rows.ctl: exit 1, 49 s
+heads put back; status: ?? pipeline/mouth/proofb29.mjs 
+(U7) the CONTROL (film VT102f, the carried rough): the 47 rows: rows 47, passed 36, failed 11 (forecast 36 passed, 11 failed); the mouth's own four files: rows 10, passed 8, failed 2 (forecast 8 passed, 2 failed); files that report 4 of 4
+   faces.b3670-vince-opening.test.ts: the control ('passed', 1)
+   mouth.bake.test.ts: the control ('passed', 1)
+   pipeline.mouth.bytes.test.ts: the control ('failed', 4)
+   world.vince.mouth-switch.test.ts: the control ('passed', 4)
+2:49:52 AM before the draw k5_c13 laugh 13.3: root 817 MB, /dev/shm 2684 MB, load 1.02, memory 5486 MB
+k5_c13 rough laugh: 24 s; /dev/shm/mi/lit/k5_c13/vince_rough_cam_laugh.png 
+k5_c13 laugh: 930491 B, sha256 ff37016d89e8d15a
+2:50:16 AM before the draw k5_c70 laugh 70: root 817 MB, /dev/shm 2683 MB, load 2.15, memory 5485 MB
+k5_c70 rough laugh: 23 s; /dev/shm/mi/lit/k5_c70/vince_rough_cam_laugh.png 
+k5_c70 laugh: 1298126 B, sha256 36cbb1bf79adf35f
+the scratch clone is at d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; status: ?? pipeline/mouth/proofb29.mjs 
+(U8) after: the carried film VT102f 20dd89b6; the rough VT95r 27ea6640; the carried rough ad91a0d7; agent/mouth-inside-carried on origin now: af0b0545
+2:50:44 AM the end (done): root 817 MB, /dev/shm 2682 MB
+exit 0

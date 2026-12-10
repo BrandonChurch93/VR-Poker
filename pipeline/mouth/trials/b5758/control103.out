@@ -1,0 +1,92 @@
+2:50:52 AM control103.sh: root 817 MB, /dev/shm 2682 MB, load 2.21, memory 5503 MB
+read103.py lay (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   (U1) the widest speech, close: px with a cell of the lower teeth 3340 in 3 groups; the row 3189 px; px apart from the row 151 at x 572..737, y 543..554
+   (U1) the laugh's peak, close: px with a cell of the lower teeth 1763 in 2 groups; the row 1738 px; px apart from the row 25 at x 662..670, y 451..455
+read103.py lay: (U1) the rule (P6) on rough by the lay: 151 px at the widest speech (0 asked; 151 on the base), 25 px at the laugh's peak (25 or fewer asked; 25 on the base; above 0 it stays NOT MET by name): NOT MET
+---- exit 8 of: lay
+read103.py bar4 /dev/shm/mi/vt103/bar4.ctl.out (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   ==== THE WIDEST SPEECH; rough, the carried rough: sha256 ad91a0d7, 6240 rows, 10302 triangles
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   ==== THE LAUGH'S PEAK; rough, the carried rough: sha256 ad91a0d7, 6240 rows, 10302 triangles
+   THROUGH: 7.2 px in area on 16 px of the still (5 px half or more), in 1 lumps; by part: lining 7.2
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.20 px in area on 3 px (0 half or more; the greatest share 8 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+read103.py bar4: (U6) bar 4 on the built file: lines read 6 of 6; the eight counts (the widest speech's four, then the laugh's four) [0, 0, 0, 0, 16, 0, 3, 0] against the base's of gate_r6.out [0, 0, 0, 0, 16, 0, 3, 0] (none greater asked): MET
+---- exit 0 of: bar4 /dev/shm/mi/vt103/bar4.ctl.out
+read103.py u3 wide 13.3 (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   the base's still /dev/shm/mi/lit/k3_c13/vince_rough_cam_aaWidest.png: sha256 51b69176b96f20e8; the trial's /dev/shm/mi/lit/k3_c13/vince_rough_cam_aaWidest.png: sha256 51b69176b96f20e8
+   gums triangles that hold one of the 10 rows: 32; their box on this still x 542..762, y 533..618; cells of them nearest by the trial's lay 12880 (805.0 px in area) on 917 px; px within 3 px of such a cell 1918
+   px of the 1280 x 720 still that differ at all 0; by over 2 of 255 in any byte 0; of those within 3 px of such a cell 0; ELSEWHERE 0
+read103.py u3: (U3) wide, 13.3 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 0: MET
+---- exit 0 of: u3 wide 13.3
+read103.py u3 laugh 13.3 (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   the base's still /dev/shm/mi/lit/k5_c13/vince_rough_cam_laugh.png: sha256 ff37016d89e8d15a; the trial's /dev/shm/mi/lit/k5_c13/vince_rough_cam_laugh.png: sha256 ff37016d89e8d15a
+   gums triangles that hold one of the 10 rows: 32; their box on this still x 477..704, y 447..502; cells of them nearest by the trial's lay 246 (15.4 px in area) on 25 px; px within 3 px of such a cell 145
+   px of the 1280 x 720 still that differ at all 0; by over 2 of 255 in any byte 0; of those within 3 px of such a cell 0; ELSEWHERE 0
+read103.py u3: (U3) laugh, 13.3 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 0: MET
+---- exit 0 of: u3 laugh 13.3
+read103.py u3 wide 70 (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   the base's still /dev/shm/mi/lit/k3_c70/vince_rough_cam_aaWidest.png: sha256 26882cc589148714; the trial's /dev/shm/mi/lit/k3_c70/vince_rough_cam_aaWidest.png: sha256 26882cc589148714
+   gums triangles that hold one of the 10 rows: 32; their box on this still x 620..664, y 385..407; cells of them nearest by the trial's lay 353 (22.1 px in area) on 43 px; px within 3 px of such a cell 271
+   px of the 1280 x 720 still that differ at all 0; by over 2 of 255 in any byte 0; of those within 3 px of such a cell 0; ELSEWHERE 0
+read103.py u3: (U3) wide, 70 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 0: MET
+---- exit 0 of: u3 wide 70
+read103.py u3 laugh 70 (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   the base's still /dev/shm/mi/lit/k5_c70/vince_rough_cam_laugh.png: sha256 36cbb1bf79adf35f; the trial's /dev/shm/mi/lit/k5_c70/vince_rough_cam_laugh.png: sha256 36cbb1bf79adf35f
+   gums triangles that hold one of the 10 rows: 32; their box on this still x 609..654, y 371..387; cells of them nearest by the trial's lay 7 (0.4 px in area) on 3 px; px within 3 px of such a cell 63
+   px of the 1280 x 720 still that differ at all 0; by over 2 of 255 in any byte 0; of those within 3 px of such a cell 0; ELSEWHERE 0
+read103.py u3: (U3) laugh, 70 degrees: px that differ by over 2 elsewhere 0 (0 asked); inside 0: MET
+---- exit 0 of: u3 laugh 70
+read103.py r1 (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   the base's own lay (the carried rough, the widest speech, close): patches 2, of [93, 58] px, at x 722..737, y 544..552; x 572..581, y 543..554
+-- (R1)'s rule on THE BASE: the carried rough ad91a0d7, its own still k3_c13: the lower teeth's px with a cell 3340 in 3 groups; the main row 3189 px; patches 2
+patch 1: 93 px at x 722..737, y 544..552; core 77 px, mean colour [146, 117, 98]; ring 186 px, mean colour [178, 90, 72]
+   (a) the core's middle luminance 121.7 against the ring's 10th..90th 71.6..170.1 (least..greatest 49.7..175.6): inside
+   (b) the core's middle red over green 1.211 against the ring's 10th..90th 1.395..2.629 (least..greatest 1.317..3.528): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 69 of 77 (0.896; 0.1 at most): OUTSIDE
+patch 2: 58 px at x 572..581, y 543..554; core 43 px, mean colour [157, 118, 99]; ring 168 px, mean colour [177, 96, 77]
+   (a) the core's middle luminance 127.9 against the ring's 10th..90th 52.3..159.8 (least..greatest 33.6..173.8): inside
+   (b) the core's middle red over green 1.203 against the ring's 10th..90th 1.390..2.942 (least..greatest 1.285..3.667): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 28 of 43 (0.651; 0.1 at most): OUTSIDE
+   (R1) on THE BASE: the carried rough ad91a0d7, its own still k3_c13: NOT MET
+-- (R1)'s rule on THE CONTROL: the carried rough against itself ad91a0d7, its draw k3_c13 (sha256 51b69176b96f20e8), the SAME px, cores and rings: the lower teeth's px with a cell 3340 in 3 groups; the main row 3189 px; patches 2
+patch 1: 93 px at x 722..737, y 544..552; core 77 px, mean colour [146, 117, 98]; ring 186 px, mean colour [178, 90, 72]
+   (a) the core's middle luminance 121.7 against the ring's 10th..90th 71.6..170.1 (least..greatest 49.7..175.6): inside
+   (b) the core's middle red over green 1.211 against the ring's 10th..90th 1.395..2.629 (least..greatest 1.317..3.528): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 69 of 77 (0.896; 0.1 at most): OUTSIDE
+patch 2: 58 px at x 572..581, y 543..554; core 43 px, mean colour [157, 118, 99]; ring 168 px, mean colour [177, 96, 77]
+   (a) the core's middle luminance 127.9 against the ring's 10th..90th 52.3..159.8 (least..greatest 33.6..173.8): inside
+   (b) the core's middle red over green 1.203 against the ring's 10th..90th 1.390..2.942 (least..greatest 1.285..3.667): OUTSIDE
+   (c) the core's px outside the ring's least..greatest in either number: 28 of 43 (0.651; 0.1 at most): OUTSIDE
+   (R1) on THE CONTROL: the carried rough against itself ad91a0d7, its draw k3_c13 (sha256 51b69176b96f20e8), the SAME px, cores and rings: NOT MET
+read103.py r1: (U4) (R1) on the base's own two patches: the base's still NOT MET (forecast NOT MET), the trial's draw NOT MET (MET asked): NOT MET
+---- exit 8 of: r1
+read103.py p3s (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   THE BASE: the carried rough ad91a0d7, its still k5_c70 (sha256 36cbb1bf79adf35f): the box x 585..680, y 340..400; all-lining px 141, not judged 0; pale px 7 at x 644..654, y 362..373: (654, 362), (644, 372), (645, 372), (646, 372), (647, 372), (645, 373), (646, 373)
+   THE CONTROL: the carried rough against itself ad91a0d7, its still k5_c70 (sha256 36cbb1bf79adf35f): the box x 585..680, y 340..400; all-lining px 141, not judged 0; pale px 7 at x 644..654, y 362..373: (654, 362), (644, 372), (645, 372), (646, 372), (647, 372), (645, 373), (646, 373)
+read103.py p3s: (U5) (P3s) on rough at the laugh's peak from the seat: the trial 7 px (7 or fewer asked; it stays NOT MET by name above 0), the base 7; on the trial alone 0: MET
+---- exit 0 of: p3s
+read103.py black wide 13.3 (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   THE BASE: the carried rough ad91a0d7, its still k3_c13 (sha256 51b69176b96f20e8): the box x 369..971, y 269..661 (at 70 degrees x 595..695, y 345..410); the mouth's field 35878 px; under luminance 12: 3; of [0, 0, 0]: 0; of [0, 0, 0] in the whole box, field or not: 0
+   THE CONTROL: the carried rough against itself ad91a0d7, its still k3_c13 (sha256 51b69176b96f20e8): the box x 369..971, y 269..661 (at 70 degrees x 595..695, y 345..410); the mouth's field 35878 px; under luminance 12: 3; of [0, 0, 0]: 0; of [0, 0, 0] in the whole box, field or not: 0
+read103.py black: (U5) px of [0, 0, 0] in the mouth's field, wide, 13.3 degrees: the trial 0, the base 0 (no more than the base's asked): MET
+---- exit 0 of: black wide 13.3
+read103.py black laugh 13.3 (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   THE BASE: the carried rough ad91a0d7, its still k5_c13 (sha256 ff37016d89e8d15a): the box x 375..791, y 299..487 (at 70 degrees x 596..665, y 350..381); the mouth's field 20141 px; under luminance 12: 0; of [0, 0, 0]: 0; of [0, 0, 0] in the whole box, field or not: 0
+   THE CONTROL: the carried rough against itself ad91a0d7, its still k5_c13 (sha256 ff37016d89e8d15a): the box x 375..791, y 299..487 (at 70 degrees x 596..665, y 350..381); the mouth's field 20141 px; under luminance 12: 0; of [0, 0, 0]: 0; of [0, 0, 0] in the whole box, field or not: 0
+read103.py black: (U5) px of [0, 0, 0] in the mouth's field, laugh, 13.3 degrees: the trial 0, the base 0 (no more than the base's asked): MET
+---- exit 0 of: black laugh 13.3
+read103.py black wide 70 (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   THE BASE: the carried rough ad91a0d7, its still k3_c70 (sha256 26882cc589148714): the box x 595..695, y 345..410 (at 70 degrees x 595..695, y 345..410); the mouth's field 1052 px; under luminance 12: 1; of [0, 0, 0]: 1: (652, 368); of [0, 0, 0] in the whole box, field or not: 1
+   THE CONTROL: the carried rough against itself ad91a0d7, its still k3_c70 (sha256 26882cc589148714): the box x 595..695, y 345..410 (at 70 degrees x 595..695, y 345..410); the mouth's field 1052 px; under luminance 12: 1; of [0, 0, 0]: 1: (652, 368); of [0, 0, 0] in the whole box, field or not: 1
+read103.py black: (U5) px of [0, 0, 0] in the mouth's field, wide, 70 degrees: the trial 1, the base 1 (no more than the base's asked): MET
+---- exit 0 of: black wide 70
+read103.py black laugh 70 (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+   THE BASE: the carried rough ad91a0d7, its still k5_c70 (sha256 36cbb1bf79adf35f): the box x 596..665, y 350..381 (at 70 degrees x 596..665, y 350..381); the mouth's field 629 px; under luminance 12: 1; of [0, 0, 0]: 1: (603, 361); of [0, 0, 0] in the whole box, field or not: 1
+   THE CONTROL: the carried rough against itself ad91a0d7, its still k5_c70 (sha256 36cbb1bf79adf35f): the box x 596..665, y 350..381 (at 70 degrees x 596..665, y 350..381); the mouth's field 629 px; under luminance 12: 1; of [0, 0, 0]: 1: (603, 361); of [0, 0, 0] in the whole box, field or not: 1
+read103.py black: (U5) px of [0, 0, 0] in the mouth's field, laugh, 70 degrees: the trial 1, the base 1 (no more than the base's asked): MET
+---- exit 0 of: black laugh 70
+2:51:16 AM control103.sh: the end; root 817 MB, /dev/shm 2682 MB
+exit 0
