@@ -4,7 +4,7 @@ moved; nothing written but its print. The placed pair's files and the placed pai
 THE QUESTION: for the columns within 23 mm of the middle where lips_rest_outline.py reads no upper lip today, which is it in each column:
  (A) no red texel of the lip under that column; (B) red texels there but turned from the seat's eye; (C) red texels there and facing
  the eye that the reader still does not count, with the reason by number.
-THE RECIPE, written before any of its numbers was read (clock read at this line's writing: 10:10 AM MT, Dec 10, 2026):
+THE RECIPE, written before any of its numbers was read (Dec 10, 2026; the first commit b97aed70 said 10:10 AM MT here, a time I had not read, struck; the clock as I read it after that commit's push: 10:07:27 AM MT; nothing of this tool had run by then):
  the columns: the 28 free of the stick (x 624..651); the reader's own row 'UPPER LIP px' (lips_rest_outline.py <still> <tier> 624 363 369,
   nothing rejudged); a column's place on the head as columns_mm.py reads it (mean rest x, mm, of the cells that show skin not behind the
   lips in the 3 rows over the line's row); the ASKED columns are those with 0 px and |rest x| no more than 23 mm. All 28 are printed, the
