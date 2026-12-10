@@ -1,0 +1,21 @@
+# SCRATCH B5942 (5), (6): the lot of the ONE sheet of the open hand at the keys, drawn before the draws.
+# Kinds: 'build' = 675acb13 (the open hand), 'base' = 45814ad0. One moment: age 29 of "take the keys" (the touch), night.first seed 7, from the seat.
+# Rows: rough and film once each (the two with opposite sides, which way by lot); one tier by lot (X) holds two rows more:
+# ONE CELL TWICE IN A ROW (one kind by lot, Y, in both cells: the row shown twice, B5193) and the pair of that tier with its sides
+# changed (beside it, not instead). Every row is drawn anew (B5116 (2)): no draw lies in two rows. Row order by lot.
+import json, os, secrets
+D='/tmp/k/b5942/sheet'; keyp=D+'/sheet_key.json'
+assert not os.path.exists(keyp), 'the lot is drawn once'
+rng=secrets.SystemRandom()
+o=['base','build']; rng.shuffle(o)
+tiers=['rough','film']; X=rng.choice(tiers); Y=rng.choice(['base','build']); Z='build' if Y=='base' else 'base'
+first={'film':o[:], 'rough':o[::-1]}
+ch=first[X][::-1]
+rows=[dict(tier='film',kinds=first['film'],draws=[1,1],what='first'),dict(tier='rough',kinds=first['rough'],draws=[1,1],what='first'),
+      dict(tier=X,kinds=[Y,Y],draws=[2,3],what='one cell twice in a row'),
+      dict(tier=X,kinds=ch,draws=[4 if k==Y else 2 for k in ch],what='sides changed')]
+rng.shuffle(rows)
+json.dump({'rows':rows,'tier of the two rows more':X,'kind shown twice':Y},open(keyp,'w'))
+n={(k,t):1 for k in o for t in tiers}; n[(Y,X)]=4; n[(Z,X)]=2
+open(D+'/draws.txt','w').write(''.join(f"{k}_{t}_{i} {t}\n" for k in ['base','build'] for t in tiers for i in range(1,n[(k,t)]+1)))
+print('lot drawn; draws.txt written (the draws alone, no sides):'); print(open(D+'/draws.txt').read())
