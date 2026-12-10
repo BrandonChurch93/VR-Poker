@@ -1,9 +1,13 @@
-// B3962 (2) (Dec 8, 2026, m263 — pn 67+0 mm carried over pq 67+21 mm) & B4923 (2) (Dec 9, 2026):
+// B3962 (2) (Dec 8, 2026, m263 — pn 67+0 mm carried over pq 67+21 mm), B4923 (2) & B5569 (4) (Dec 9, 2026):
 // At pose c of C6.21 frame 40 on both tiers (film, rough) and both cameras (close, seat):
 //   1. Lit stick px lying on upper-tooth px (_PART === 1, teeth_upper) === 0.
 //   2. Px lighter than the slit's dark inside the slit between two upper teeth === 0.
-// Mask restated per B4923 (2) to read upper teeth by flat _PART colour (_PART === 1) so skin under
-// Vince's light grade (2afd8001) is never taken for teeth; no bar number moved.
+// Mask restated per B4923 (2) and B5569 (4) (bars unchanged at 0):
+//   - Upper-tooth mask = flat _PART === 1 (teeth_upper) draw at full interior value (partial-coverage
+//     rim px with 128 <= lum < fullVal are set aside, counted, and printed with no bar).
+//   - Count rules unchanged: maxDiff > 8 && lum(with) >= 100 && g >= 0.68 * r on inner upper-tooth px (bar === 0),
+//     and maxInc > 8 && lum(with) > lum(no) in inter-tooth slits (bar === 0).
+//   - Old >= 128 rim-included counts kept in record (on trial make W2: film close 29, film seat 3, rough close 1, rough seat 0).
 import { beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper command
 import { openPage } from "../tools/lib/page.mjs";
@@ -16,8 +20,11 @@ type ViewRead = {
   tier: "film" | "rough";
   camera: "close" | "seat";
   upperToothPx: number;
+  rimToothPx: number;
+  fullPartVal: number;
   slitPx: number;
   litStickOnTeethPx: number;
+  litStickOnRimPx: number;
   slitLighterPx: number;
   headPitchDeg: number;
 };
@@ -179,12 +186,23 @@ const measureTier = async (tier: "film" | "rough"): Promise<ViewRead[]> => {
           const y0 = Math.floor(H * 0.35);
           const y1 = Math.ceil(H * 0.75);
 
-          // Upper teeth strictly from _PART === 1 (flat white in partPx); brightTooth excludes dark crevices
-          // so inter-tooth slits between bright tooth surfaces are still counted in slitPx.
+          // Upper teeth strictly from _PART === 1 at full interior value (B5569 (4)); partial-coverage rim px
+          // (128 <= pLum < fullPartVal) are set aside, counted, and printed with no bar.
+          let fullPartVal = 0;
+          for (let y = y0; y < y1; y++) {
+            for (let x = x0; x < x1; x++) {
+              const i = (y * W + x) * 4;
+              const pLum = Math.round(lum(partPx[i]!, partPx[i + 1]!, partPx[i + 2]!));
+              if (pLum > fullPartVal) fullPartVal = pLum;
+            }
+          }
+
           const upperToothPart = new Uint8Array(W * H);
           const brightTooth = new Uint8Array(W * H);
           let upperToothPx = 0;
+          let rimToothPx = 0;
           let litStickOnTeethPx = 0;
+          let litStickOnRimPx = 0;
           let tyMin = H;
           let tyMax = 0;
           let txMin = W;
@@ -194,27 +212,38 @@ const measureTier = async (tier: "film" | "rough"): Promise<ViewRead[]> => {
             for (let x = x0; x < x1; x++) {
               const idx = y * W + x;
               const i = idx * 4;
-              if (lum(partPx[i]!, partPx[i + 1]!, partPx[i + 2]!) < 128) continue;
-              upperToothPart[idx] = 1;
-              upperToothPx++;
-              if (y < tyMin) tyMin = y;
-              if (y > tyMax) tyMax = y;
-              if (x < txMin) txMin = x;
-              if (x > txMax) txMax = x;
+              const pLum = Math.round(lum(partPx[i]!, partPx[i + 1]!, partPx[i + 2]!));
+              const isInner = fullPartVal >= 128 && pLum === fullPartVal;
+              const isRim = !isInner && pLum >= 128 && pLum < fullPartVal;
+              if (!isInner && !isRim) continue;
 
               const rn = noPx[i]!,
                 gn = noPx[i + 1]!,
                 bn = noPx[i + 2]!;
-              if (lum(rn, gn, bn) >= 70) {
-                brightTooth[idx] = 1;
-              }
-
               const rw = withPx[i]!,
                 gw = withPx[i + 1]!,
                 bw = withPx[i + 2]!;
               const maxDiff = Math.max(Math.abs(rw - rn), Math.abs(gw - gn), Math.abs(bw - bn));
-              if (maxDiff > 8 && lum(rw, gw, bw) >= 100 && gw >= 0.68 * rw) {
-                litStickOnTeethPx++;
+              const isLitStick = maxDiff > 8 && lum(rw, gw, bw) >= 100 && gw >= 0.68 * rw;
+
+              if (isInner) {
+                upperToothPart[idx] = 1;
+                upperToothPx++;
+                if (y < tyMin) tyMin = y;
+                if (y > tyMax) tyMax = y;
+                if (x < txMin) txMin = x;
+                if (x > txMax) txMax = x;
+                if (lum(rn, gn, bn) >= 70) {
+                  brightTooth[idx] = 1;
+                }
+                if (isLitStick) {
+                  litStickOnTeethPx++;
+                }
+              } else {
+                rimToothPx++;
+                if (isLitStick) {
+                  litStickOnRimPx++;
+                }
               }
             }
           }
@@ -263,8 +292,11 @@ const measureTier = async (tier: "film" | "rough"): Promise<ViewRead[]> => {
 
           return {
             upperToothPx,
+            rimToothPx,
+            fullPartVal,
             slitPx,
             litStickOnTeethPx,
+            litStickOnRimPx,
             slitLighterPx,
           };
         };
@@ -333,13 +365,13 @@ describe("B3962 (2): Vince toothpick C6.21 frame 40 (pose c) — 0 lit stick px 
     filmReads = await measureTier("film");
     for (const r of filmReads) {
       console.log(
-        `MEASURED B3962(2) ${r.tier} ${r.camera} (C6.21 f40, headPitch=${r.headPitchDeg} deg): upperToothPx=${r.upperToothPx} slitPx=${r.slitPx} litStickOnTeethPx=${r.litStickOnTeethPx} slitLighterPx=${r.slitLighterPx}`
+        `MEASURED B3962(2)/B5569(4) ${r.tier} ${r.camera} (C6.21 f40, headPitch=${r.headPitchDeg} deg): upperToothPx=${r.upperToothPx} rimToothPx=${r.rimToothPx} fullPartVal=${r.fullPartVal} slitPx=${r.slitPx} litStickOnTeethPx=${r.litStickOnTeethPx} litStickOnRimPx=${r.litStickOnRimPx} slitLighterPx=${r.slitLighterPx}`
       );
     }
     roughReads = await measureTier("rough");
     for (const r of roughReads) {
       console.log(
-        `MEASURED B3962(2) ${r.tier} ${r.camera} (C6.21 f40, headPitch=${r.headPitchDeg} deg): upperToothPx=${r.upperToothPx} slitPx=${r.slitPx} litStickOnTeethPx=${r.litStickOnTeethPx} slitLighterPx=${r.slitLighterPx}`
+        `MEASURED B3962(2)/B5569(4) ${r.tier} ${r.camera} (C6.21 f40, headPitch=${r.headPitchDeg} deg): upperToothPx=${r.upperToothPx} rimToothPx=${r.rimToothPx} fullPartVal=${r.fullPartVal} slitPx=${r.slitPx} litStickOnTeethPx=${r.litStickOnTeethPx} litStickOnRimPx=${r.litStickOnRimPx} slitLighterPx=${r.slitLighterPx}`
       );
     }
   }, 240_000);
