@@ -1,0 +1,28 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN85 begins: the top over the faces' mouth-hold lift, Z113 b581e6db (Z111 MEND 86528775, Z112 record, Z113 made files): tsc; the three in the side tree; its file and actions-props; tests/faces. unit; Sal's unit set; nights tests/faces. tests/scene.sal. and hand.skin.seat; then browser files one at a time (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+rm -f /tmp/three_bis.done; echo b581e6db7d37679ff6d6a1959c96f95dabb93501 > /tmp/T3.sha
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_test unit tests/faces.sal-cigar-mouth-hold.test.ts tests/scene.sal.actions-props.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_faces_u unit tests/faces.
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_sal_u unit tests/scene.sal. tests/head.sal tests/scene.men.holds.test.ts tests/men.lookhold.test.ts tests/table.far.test.ts tests/join.portraits.test.ts tests/ui.portraits.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_skinseat nights tests/world.hand.skin.seat.test.ts
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_nights nights tests/faces. tests/scene.sal.
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN85: the three: $(cat /tmp/three_bis.done)"
+cp /tmp/three_bis.log /tmp/three_bis.in85.log
+sleep 10
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_cigargap browser tests/faces.sal-laugh-cigar-lip-gap.browser.test.ts
+sleep 10
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_bodymask browser tests/world.sal.bodymask.test.ts
+sleep 10
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_headcap browser tests/faces.downward-head-cap.test.ts
+sleep 10
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_eyearch browser tests/faces.sal-laugh-eye-arch.test.ts
+sleep 10
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_flap browser tests/scene.sal.laugh-flap.browser.test.ts
+sleep 10
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_lipstep browser tests/scene.sal.lower-lip-step.browser.test.ts
+sleep 10
+step b581e6db7d37679ff6d6a1959c96f95dabb93501 l_t65_far browser tests/table.far.browser.test.ts
+stamp "IN85 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
