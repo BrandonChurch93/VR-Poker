@@ -1,0 +1,12 @@
+stamp "PR89a begins: Z115 ec9a27e2ba1d8164518e97f553549f33794ae3fd (the faces' test-only link 18852ea5) and Z116 46c050fdc41d5c27262bdf750bd22a5a2c31036f (the faces' cigar ease 4b39bf51): tsc and the three on Z115; the record and the made files on Z116; Z115's two browser files (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+rm -f /tmp/three_bis.done; echo ec9a27e2ba1d8164518e97f553549f33794ae3fd > /tmp/T3.sha; ( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step ec9a27e2ba1d8164518e97f553549f33794ae3fd l_t69_z115_faces_u unit tests/faces.
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+cp /tmp/three_bis.log /tmp/three_bis.in89a.log; stamp "three on ec9a27e2ba1d8164518e97f553549f33794ae3fd: $(grep -E 'Test Files|Tests |Duration' /tmp/three_bis.log | tr -s ' ' | tr '\n' ';' | cut -c1-600)"
+echo 46c050fdc41d5c27262bdf750bd22a5a2c31036f > /tmp/TL.sha; rm -f /tmp/t_recordL.done; sh /tmp/rec_L.sh; stamp "record on 46c050fdc41d5c27262bdf750bd22a5a2c31036f: $(cat /tmp/t_recordL.done)"
+echo 46c050fdc41d5c27262bdf750bd22a5a2c31036f > /tmp/RH.sha; sh /tmp/made_h.sh; cp /tmp/made_h.patch /tmp/made_h.z116.patch; cp /tmp/made_h.status2 /tmp/made_h.z116.status2; cp /tmp/made_h.log /tmp/made_h.z116.log; stamp "made_h on 46c050fdc41d5c27262bdf750bd22a5a2c31036f: $(cat /tmp/made_h.done) status lines $(wc -l < /tmp/made_h.status2)"
+sleep 10
+step ec9a27e2ba1d8164518e97f553549f33794ae3fd l_t69_lipcross_b browser tests/faces.vince-pick-lip-crossing.browser.test.ts
+sleep 10
+step ec9a27e2ba1d8164518e97f553549f33794ae3fd l_t69_teethslit_b browser tests/faces.vince-pick-teeth-slit.browser.test.ts
+stamp "PR89a ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
