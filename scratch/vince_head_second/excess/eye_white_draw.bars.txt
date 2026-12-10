@@ -8,7 +8,13 @@ src/world/lights.ts is changed: VINCE_EYE_SCLERA_FILL_ROUGH = [0.331, 0.29, 0.32
 else is changed. PURPOSE: to read whether the rough-only fill gives the whole of the rough eye white's redness (Report 199 found
 agreement of direction and proportion, not a draw). Of the six stills the two rest cells are read; the other four are not read.
 The copy is deleted after the read. Nothing is placed; nothing is pushed to any line; the game tree, the world light's file in it and
-both head files are untouched (said before and after by git status and by blob). The copy holds no file of references/.
+both head files are untouched (said before and after by git status and by blob).
+STRUCK BEFORE ANY STILL (clock read 10:26:16 AM MT): this line said "The copy holds no file of references/." A first run of the script at
+10:24:56 AM made NO still: the copy's page refused at its own startup check, 14 lines "the approved picture <key> is missing"
+(the build asks only whether each of the 14 files config/showcase.json names stands on disk; tools/lib/facts.mjs, existsSync, no
+file opened). So the copy now holds, in shared memory, COPIES of those 14 pictures taken from the game tree's own checked-out folder
+(rule (a): work on copies in /tmp or /dev/shm and delete them after); they are deleted with the copy after the read and are never
+pushed. No file inside references/approved of the clone or of the game tree is opened for writing. No bar below is changed by this.
 
 THE FORECAST AND ITS BARS (the px are those of eye_white_why.py's read: all 64 cells a ball's WHITE texel on both tiers; by its print
 close view his right eye 1,784 px, his left 1,574 px; seat his right 29 px, his left 28 px; q = 100 (R - G) / (R + G + B), middle value):
