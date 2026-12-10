@@ -1,0 +1,111 @@
+THE FULL WALK'S FIRST READS, bars W5, W5-POT, W6, W11 (B5603 (4), B5613 (2), (4)). Written 9:04 PM MT, Wed Dec 9 2026 (TZ=America/Boise date).
+Bars: prints/pace-rule-read/fullwalk.bars.txt (ac0c450c W1-W10; 2aebb7e3 W11, added after the build and before its nights' steps existed).
+Build: scratch/men_glass_holds_builder-fullwalk = 68c9eb2579cad25a0bdb457c40decaada7a10ea2 (parent 5382089a = the TEST commit 16fbd8cb + the nights' rows). Named to no one.
+Base: 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950, the TEST commit on the joined line's fc23c308. The other tree of B5613 (2), da87694e, is my read-back build
+on scratch (PACE_BACK_STEPS 4 and 8), named to no one, carried nowhere; by my count the worse at a look's change (58 against 45) and on my list by name.
+What each read is: the nights' steps are a trace of each clean commit plus one probe file (a count, not a proof). The hands and the pot are each
+commit's OWN drawing, nothing altered, at the same whole steps (probe mode own of probes/zz.walkhands.test.ts.txt as of this commit; tsc 0, 2 passed (2), 56 s on
+16fbd8cb and 58 s on 68c9eb25): a count on each commit plus one probe file, not a proof. Rough tier, seeds 1987 and 2. The hero tier is NOT READ: UNKNOWN by name.
+The three nights' rows of tests/men.pacestep are RED on 68c9eb25 as on the base and on da87694e (K1 NOT MET by name; ticks 29660, 62244, 48072).
+
+W11, THE LOOK'S STARTS: NOT MET. Whole steps on which a look begins with the pace on and the drawn turn goes over the widening:
+  base 1987 Vince:	over the widening 13, most 1.2182 at 51936 ante.1
+  base 1987 Donnie:	over the widening 17, most 4.0970 at 62244 play with his chain.0
+  base 2 Vince:	over the widening 6, most 1.7177 at 54448 idle.0
+  base 2 Donnie:	over the widening 9, most 3.6866 at 65184 play with his chain.0
+  back 1987 Vince:	over the widening 14, most 1.2182 at 51936 ante.1
+  back 1987 Donnie:	over the widening 21, most 4.3470 at 62244 play with his chain.0
+  back 2 Vince:	over the widening 7, most 1.7340 at 29304 idle.0
+  back 2 Donnie:	over the widening 16, most 4.4083 at 65184 play with his chain.0
+  fw 1987 Vince:	over the widening 14, most 1.2182 at 51936 ante.1
+  fw 1987 Donnie:	over the widening 21, most 4.3470 at 62244 play with his chain.0
+  fw 2 Vince:	over the widening 7, most 1.7340 at 29304 idle.0
+  fw 2 Donnie:	over the widening 16, most 4.4083 at 65184 play with his chain.0
+  Sums: base 45, read-back da87694e 58, full walk 68c9eb25 58. The full walk reads the read-back's counts and mosts row for row.
+
+W6, THE NIGHTS' STEPS AGAINST THE BASE'S (a count, no bar) and the turn's distance from the base's (W4's line read on the nights; W4 itself is on the 185 starts, NOT YET READ):
+  fw rough.1987.Vince: whole steps 30578, lines that differ from the base's 9660, the drawn turn on 248 | the turn further from the base's than 0.7955 degree on 54, than 1.00 on 41, the most 2.0313 (tick 29688 idle.0) | whole steps of pull in the pot 26 | steps for the probe 79
+  fw rough.1987.Donnie: whole steps 30578, lines that differ from the base's 17281, the drawn turn on 715 | the turn further from the base's than 0.9111 degree on 80, than 1.00 on 77, the most 1.8170 (tick 71936 play with his chain.0) | whole steps of pull in the pot 207 | steps for the probe 287
+  fw rough.2.Vince: whole steps 17873, lines that differ from the base's 5261, the drawn turn on 131 | the turn further from the base's than 0.7955 degree on 10, than 1.00 on 6, the most 1.8691 (tick 52436 idle.0) | whole steps of pull in the pot 78 | steps for the probe 87
+  fw rough.2.Donnie: whole steps 17873, lines that differ from the base's 9431, the drawn turn on 340 | the turn further from the base's than 0.9111 degree on 30, than 1.00 on 29, the most 1.5000 (tick 26464 drum the rail.0) | whole steps of pull in the pot 95 | steps for the probe 125
+
+W5 (K5 as worded in B5603 (1)) ON THE BUILD'S OWN DRAWING: on the steps read, MET for every hand whose thing the action's data names: over 8.0 mm on 0 steps in each of the 24 lines below.
+Steps read: every whole step where the build's turn is further from the base's than the 8.0 mm line (0.7955 degree Vince, 0.9111 Donnie) and every step of
+pull in the pot where the turn differs: 144 (seed 1987) and 48 (seed 2) rows. A hand whose pose names no thing, or lies between two things, carries no number (n/a).
+THE SLIDE ALONG THE TOP, no bar, printed beside K5: the most on the build Vince 10.593 mm, Donnie 9.110 mm (the reckoned walk's were 10.593 and 20.206 mm).
+  THE HANDS ON THE RECKONED FULL WALK, label fwown: by night, man, hand and the thing the action's own data gives the hand
+    room = the wrist's joint, walk against base, mm; off = how far the hand goes from ITS THING, walk against base, mm (held: the mm wrist to hold; table: the wrist's height; body: the wrist in the chest's frame; room: the wrist in the room)
+    seed 1987 Donnie L | held:cards                         |  80 steps | room most 11.261 (flat 11.261, up 0.000) | off most  0.002, over 8.0 mm on 0 | held 0.002 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 45, rail -> rail 30, past the rail's edge -> rail 3, rail -> past the rail's edge 2 | idle-at-the-table.1 58, idle-at-the-table.1 between two keys 11, idle-at-the-table.3 between two keys 7, idle-at-the-table.3 4
+    seed 1987 Donnie R | table                              |  77 steps | room most  9.110 (flat  9.110, up 0.000) | off most  0.000, over 8.0 mm on 0 | held 0.002 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 51, past the rail's edge -> rail 16, felt -> felt 6, rail -> past the rail's edge 3, rail -> rail 1 | idle-at-the-table.1 58, idle-at-the-table.1 between two keys 11, pull-in-the-pot.1 between two keys 6, idle-at-the-table.3 2
+    seed 1987 Vince  L | held:cards                         |  46 steps | room most 11.251 (flat 11.251, up 0.000) | off most  0.001, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: rail -> rail 36, past the rail's edge -> past the rail's edge 5, rail -> past the rail's edge 4, felt -> felt 1 | idle-at-the-table.1 41, lean-back.1 3, pull-in-the-pot.1 1, lean-back.1 moving to it 1
+    seed 1987 Vince  R | table                              |  50 steps | room most 10.567 (flat 10.567, up 0.000) | off most  0.000, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 45, felt -> felt 4, rail -> rail 1 | idle-at-the-table.1 41, pull-in-the-pot.1 moving to it 3, lean-back.1 3, pull-in-the-pot.1 2
+    seed 1987 Vince  L | between: held:cards / table        |   4 steps | room most 10.593 (flat 10.593, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.000 body 0.000 | under the wrist: felt -> felt 4 | pull-in-the-pot.1 moving to it 2, show-his-cards.1 moving to it 2
+    seed 1987 Vince  L | table                              |   6 steps | room most 10.593 (flat 10.593, up 0.000) | off most  0.000, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: felt -> felt 6 | show-his-cards.1 4, pull-in-the-pot.1 1, pull-in-the-pot.1 moving to it 1
+    seed 1987 Donnie L | between: held:cards / table        |   2 steps | room most  0.034 (flat  0.034, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: rail -> rail 2 | pull-in-the-pot.1 between two keys 2
+    seed 1987 Donnie L | table                              |   4 steps | room most  7.148 (flat  7.148, up 0.000) | off most  0.000, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: felt -> felt 4 | pull-in-the-pot.1 between two keys 4
+    seed 1987 Vince  L | unsaid                             |   2 steps | room most  7.257 (flat  7.257, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.000 body 0.000 | under the wrist: rail -> past the rail's edge 2 | push-a-bet.3 moving to it 1, push-a-bet.1 moving to it 1
+    seed 1987 Vince  R | between: room:@betline / room:@money |   2 steps | room most  0.000 (flat  0.000, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.000 body 9.210 | under the wrist: felt -> felt 2 | push-a-bet.3 moving to it 1, push-a-bet.1 moving to it 1
+    seed 1987 Donnie R | between: nothing:lifted / table    |   7 steps | room most  9.110 (flat  9.110, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 7 | idle-at-the-table.3 between two keys 7
+    seed 1987 Donnie R | nothing:lifted                     |   2 steps | room most  5.615 (flat  5.615, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 2 | idle-at-the-table.3 2
+    seed 1987 Vince  R | between: table / unsaid            |   2 steps | room most  5.380 (flat  5.380, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 2 | show-his-cards.1 moving to it 2
+    seed 1987 Vince  R | unsaid                             |   4 steps | room most  5.329 (flat  5.329, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.000 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 4 | show-his-cards.1 4
+    seed 2    Donnie L | held:cards                         |  30 steps | room most  9.317 (flat  9.317, up 0.000) | off most  0.001, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 18, rail -> rail 9, past the rail's edge -> rail 2, rail -> past the rail's edge 1 | idle-at-the-table.1 24, idle-at-the-table.1 between two keys 4, idle-at-the-table.2 between two keys 1, idle-at-the-table.3 between two keys 1
+    seed 2    Donnie R | table                              |  32 steps | room most  7.790 (flat  7.790, up 0.000) | off most  0.000, over 8.0 mm on 0 | held 0.002 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 20, past the rail's edge -> rail 8, felt -> felt 4 | idle-at-the-table.1 24, idle-at-the-table.1 between two keys 4, pull-in-the-pot.3 between two keys 3, pull-in-the-pot.3 1
+    seed 2    Donnie R | between: body / table              |   1 steps | room most  4.756 (flat  4.756, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 1 | idle-at-the-table.2 between two keys 1
+    seed 2    Donnie L | between: nothing:fan down / table  |   2 steps | room most  4.666 (flat  4.666, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: rail -> rail 1, felt -> felt 1 | pull-in-the-pot.3 between two keys 2
+    seed 2    Donnie L | table                              |   2 steps | room most  0.495 (flat  0.495, up 0.000) | off most  0.000, over 8.0 mm on 0 | held 0.000 body 0.000 | under the wrist: felt -> felt 2 | pull-in-the-pot.3 1, pull-in-the-pot.3 between two keys 1
+    seed 2    Vince  L | held:cards                         |  10 steps | room most 10.353 (flat 10.353, up 0.000) | off most  0.001, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: rail -> rail 8, felt -> felt 1, rail -> past the rail's edge 1 | idle-at-the-table.1 9, pull-in-the-pot.1 1
+    seed 2    Vince  R | table                              |  14 steps | room most  9.722 (flat  9.722, up 0.000) | off most  0.000, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 9, felt -> felt 4, rail -> rail 1 | idle-at-the-table.1 9, pull-in-the-pot.1 moving to it 3, pull-in-the-pot.1 2
+    seed 2    Vince  L | between: held:cards / table        |   2 steps | room most  1.116 (flat  1.116, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.000 body 0.000 | under the wrist: felt -> felt 2 | pull-in-the-pot.1 moving to it 2
+    seed 2    Vince  L | table                              |   2 steps | room most  9.887 (flat  9.887, up 0.000) | off most  0.000, over 8.0 mm on 0 | held 0.001 body 0.000 | under the wrist: felt -> felt 2 | pull-in-the-pot.1 1, pull-in-the-pot.1 moving to it 1
+    seed 2    Donnie R | between: nothing:lifted / table    |   1 steps | room most  6.744 (flat  6.744, up 0.000) | off most    n/a, over 8.0 mm on 0 | held 0.000 body 0.000 | under the wrist: past the rail's edge -> past the rail's edge 1 | idle-at-the-table.3 between two keys 1
+  THE WORST BY THE WRIST IN THE ROOM (each hand a line):
+    seed 1987 Donnie tick 71944 play with his chain.0 (idle-at-the-table.3@9; poses idle3_drum_down+idle3_drum_up) hand L: turn walk - base +1.8170 deg | room 11.261 mm | thing: held:cards, off 0.000 mm | wrist to hold 69.642 / 69.642 mm | wrist over the table under it 80.732 / 80.732 mm | wrist from the table's middle 592.9 / 602.1 mm (base / walk)
+    seed 1987 Donnie tick 71940 play with his chain.0 (idle-at-the-table.3@8; poses idle3_drum_down+idle3_drum_up) hand L: turn walk - base +1.8170 deg | room 11.261 mm | thing: held:cards, off 0.001 mm | wrist to hold 69.642 / 69.643 mm | wrist over the table under it 81.318 / 81.318 mm | wrist from the table's middle 600.5 / 609.9 mm (base / walk)
+    seed 1987 Donnie tick 71936 play with his chain.0 (idle-at-the-table.3@7; poses idle3_drum_down) hand L: turn walk - base +1.8170 deg | room 11.261 mm | thing: held:cards, off 0.001 mm | wrist to hold 69.643 / 69.642 mm | wrist over the table under it 81.930 / 81.930 mm | wrist from the table's middle 608.3 / 618.0 mm (base / walk)
+    seed 1987 Vince tick 29688 idle.0 (idle-at-the-table.1@0; poses home) hand L: turn walk - base +2.0313 deg | room 11.251 mm | thing: held:cards, off 0.000 mm | wrist to hold 73.539 / 73.539 mm | wrist over the table under it 109.127 / 109.127 mm | wrist from the table's middle 595.8 / 603.2 mm (base / walk)
+    seed 1987 Vince tick 85420 show his cards.1 (show-his-cards.1@5; poses show1_way_in+show_cards_round) hand L: turn walk - base -1.0800 deg | room 10.593 mm | thing: between: held:cards / table, off n/a | wrist to hold 73.540 / 73.539 mm | wrist over the table under it 81.877 / 81.877 mm | wrist from the table's middle 442.3 / 432.7 mm (base / walk)
+    seed 1987 Vince tick 85428 show his cards.1 (show-his-cards.1@7; poses show_cards_round) hand L: turn walk - base -1.0800 deg | room 10.593 mm | thing: table, off 0.000 mm | wrist to hold 73.539 / 73.539 mm | wrist over the table under it 81.202 / 81.202 mm | wrist from the table's middle 446.8 / 437.1 mm (base / walk)
+    seed 1987 Vince tick 85424 show his cards.1 (show-his-cards.1@6; poses show_cards_round) hand L: turn walk - base -1.0800 deg | room 10.593 mm | thing: table, off 0.000 mm | wrist to hold 73.539 / 73.539 mm | wrist over the table under it 81.531 / 81.531 mm | wrist from the table's middle 444.5 / 434.9 mm (base / walk)
+    seed 1987 Vince tick 85432 show his cards.1 (show-his-cards.1@8; poses show_cards_round) hand L: turn walk - base -1.0800 deg | room 10.592 mm | thing: table, off 0.000 mm | wrist to hold 73.540 / 73.540 mm | wrist over the table under it 80.891 / 80.891 mm | wrist from the table's middle 460.5 / 450.6 mm (base / walk)
+
+W5-POT (B5603 (2): each hand no farther from the pot's things on the walk than on the base), every whole step of pull in the pot, both men: NOT MET by name.
+  Vince's right hand, the nearest thing: 7.001 mm farther (78.052 -> 85.053, seed 1987 tick 20004) and 7.503 mm farther (73.805 -> 81.308, seed 2 tick 33676).
+  Donnie's left hand, the nearest thing: 6.394 mm farther (163.336 -> 169.731, seed 1987 tick 32924) and 4.147 mm farther (188.932 -> 193.079, seed 2 tick 22684).
+  Vince's left hand 0.934 and 0.938 mm farther; Donnie's right hand 0.023 mm farther on seed 1987 and on no step of seed 2.
+  The pot's things are drawn at the same places on both commits on every step read (0 steps differ).
+  seed 1987: rows base 366, fw 366 | lost 0 / 0 | read on both 366 | another action on the step 0, another clip step 0 | the probe's turn off the steps file's on 0 | rows for the hands' reader 144
+    W5-POT seed 1987 Donnie: whole steps of pull in the pot 207, with no pot thing of his 0, the things drawn elsewhere on the build 0, the turn differs on 6 (most 0.8287 degree)
+      hand L: farther from the nearest thing than on the base on 4 steps, the most 6.394 mm (32924, 'pull-in-the-pot.1@11', 163.336, 169.731, 0.8287) | farther from any thing at most 6.876 mm | the base's nearest 147.341 mm, the build's there 147.341 mm (51644, 'pull-in-the-pot.1@15', 24)
+      hand R: farther from the nearest thing than on the base on 2 steps, the most 0.023 mm (51600, 'pull-in-the-pot.1@4', 125.195, 125.218, 0.0052) | farther from any thing at most 1.539 mm | the base's nearest 18.860 mm, the build's there 18.860 mm (51616, 'pull-in-the-pot.1@8', 24)
+    W5-POT seed 1987 Vince: whole steps of pull in the pot 26, with no pot thing of his 0, the things drawn elsewhere on the build 0, the turn differs on 5 (most 1.0107 degree)
+      hand L: farther from the nearest thing than on the base on 3 steps, the most 0.934 mm (19984, 'pull-in-the-pot.1@6', 274.099, 275.033, 0.123) | farther from any thing at most 1.113 mm | the base's nearest 250.810 mm, the build's there 250.810 mm (20056, 'pull-in-the-pot.1@24', 33)
+      hand R: farther from the nearest thing than on the base on 2 steps, the most 7.001 mm (20004, 'pull-in-the-pot.1@11', 78.052, 85.053, 1.0107) | farther from any thing at most 8.199 mm | the base's nearest 78.052 mm, the build's there 85.053 mm (20004, 'pull-in-the-pot.1@11', 33)
+  seed 2: rows base 212, fw 212 | lost 0 / 0 | read on both 212 | another action on the step 0, another clip step 0 | the probe's turn off the steps file's on 0 | rows for the hands' reader 48
+    W5-POT seed 2 Donnie: whole steps of pull in the pot 95, with no pot thing of his 0, the things drawn elsewhere on the build 0, the turn differs on 4 (most 0.5569 degree)
+      hand L: farther from the nearest thing than on the base on 4 steps, the most 4.147 mm (22684, 'pull-in-the-pot.3@7', 188.932, 193.079, 0.5569) | farther from any thing at most 4.435 mm | the base's nearest 147.909 mm, the build's there 147.909 mm (62168, 'pull-in-the-pot.3@18', 12)
+      hand R: farther from the nearest thing than on the base on 0 steps, the most 0.000 mm None | farther from any thing at most 1.805 mm | the base's nearest 45.561 mm, the build's there 45.561 mm (62128, 'pull-in-the-pot.3@8', 12)
+    W5-POT seed 2 Vince: whole steps of pull in the pot 78, with no pot thing of his 0, the things drawn elsewhere on the build 0, the turn differs on 5 (most 1.0107 degree)
+      hand L: farther from the nearest thing than on the base on 3 steps, the most 0.938 mm (33656, 'pull-in-the-pot.1@6', 273.427, 274.366, 0.123) | farther from any thing at most 1.097 mm | the base's nearest 245.358 mm, the build's there 245.358 mm (52544, 'pull-in-the-pot.1@24', 11)
+      hand R: farther from the nearest thing than on the base on 2 steps, the most 7.503 mm (33676, 'pull-in-the-pot.1@11', 73.805, 81.308, 1.0107) | farther from any thing at most 8.112 mm | the base's nearest 56.109 mm, the build's there 56.109 mm (39488, 'pull-in-the-pot.1@10', 17)
+
+W7, THE COST (no bar), read at 8:52 PM MT and printed here for the first time in a file:
+  THE COST OF A WHOLE-STEP DRAWING, the night of seed 2, its first 24,000 ticks, each man alone, rough, by steps
+    Vince: 16fbd8cb 6000 whole-step drawings, 0.506 ms a drawing | da87694e 6000 whole-step drawings, 0.634 ms a drawing | 68c9eb25 6000 whole-step drawings, 0.844 ms a drawing
+    Donnie: 16fbd8cb 6000 whole-step drawings, 0.541 ms a drawing | da87694e 6000 whole-step drawings, 0.865 ms a drawing | 68c9eb25 6000 whole-step drawings, 1.104 ms a drawing
+    by sip or not and the step of the action: drawings and ms a drawing, 16fbd8cb -> da87694e -> 68c9eb25
+      Donnie steps 1-34  not sip    | 2849 / 2849 / 2849 drawings | 0.737 -> 1.372 -> 1.796 ms a drawing | 2099 -> 3908 -> 5118 ms in all
+      Donnie steps 1-34  sip        | 170 / 170 / 170 drawings | 0.753 -> 1.406 -> 2.488 ms a drawing | 128 -> 239 -> 423 ms in all
+      Donnie steps 35 on not sip    | 2973 / 2973 / 2973 drawings | 0.343 -> 0.349 -> 0.364 ms a drawing | 1020 -> 1039 -> 1081 ms in all
+      Donnie steps 35 on sip        | 8 / 8 / 8 drawings | 0.375 -> 0.375 -> 0.500 ms a drawing | 3 -> 3 -> 4 ms in all
+      Vince  steps 1-34  not sip    | 1632 / 1632 / 1632 drawings | 0.831 -> 1.298 -> 2.006 ms a drawing | 1357 -> 2118 -> 3273 ms in all
+      Vince  steps 1-34  sip        | 102 / 102 / 102 drawings | 0.676 -> 1.088 -> 2.108 ms a drawing | 69 -> 111 -> 215 ms in all
+      Vince  steps 35 on not sip    | 4215 / 4215 / 4215 drawings | 0.377 -> 0.370 -> 0.369 ms a drawing | 1591 -> 1558 -> 1556 ms in all
+      Vince  steps 35 on sip        | 51 / 51 / 51 drawings | 0.373 -> 0.373 -> 0.353 ms a drawing | 19 -> 19 -> 18 ms in all
+    the calls of lookPaced in one drawing, the most:
+      16fbd8cb: Vince 6; Donnie 8
+      da87694e: Vince 14; Donnie 22
+      68c9eb25: Vince 70; Donnie 70
+
+NOT YET READ on 68c9eb25: W2, W3, W4 on the 185 starts; W8's small files; tests/men.headcost; tests/men.sipcuts (W10); the three whole-night files.
+The men's group whole: NOT RUN (B5510 (2), B5613 (1)). Readers: /tmp scratch p23/ownmerge.py, hands.py, lookchg.py, fwhits.py (not committed but for the probe file).
