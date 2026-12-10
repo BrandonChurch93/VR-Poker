@@ -3089,3 +3089,39 @@ Job 1075 (`job_1075_area0_own_state_ss.sh`; scratch stills, not in git, sent to 
 rough's still against the still of the copy without the 45: 0 px differ at 26.3; 0 px differ at 13.3. So at the page's own
 state for the look held on the seat both drawers give the same px with and without those 45 triangles. UNKNOWN: other
 states of play. Nothing mended; no head file changed.
+
+## 5:58 AM MT, Dec 10: B5834 (3) One: the look-out shapes' largest weight in play; the rough drawn at it from the seat's own eye
+
+### The probe, two nights (job 1076; tool pushed first, e92fd9046; /tmp/w/j2 at 3ee7ed375, 0 files differing before and after)
+Proof: `look_out_weights_in_play_seeds_1987_and_2.json`. Nights of seeds 1987 (113,921 ticks) and 2 (67,059 ticks), each to its
+end, every tick, as `src/capture/testing/looktick.ts` steps a night. No head file read, nothing drawn.
+MEASURED by the probe's print (the seat is the plain seated head of the tests, not the built man's own):
+| shape | largest, both nights | first tick at it | the look there | ticks at it, 1987; 2 | largest on a look 69 ticks old or more |
+|---|---|---|---|---|---|
+| eyeLookOutRight | 0.9 (the cap) | 77 | at Sal, point -0.0012, 1.2689, -0.5884, begun at tick 72, from You 0, 1.2, 0.9 | 4,039; 2,818 | 0.721; 0.7209 |
+| eyeLookOutLeft | 0.9 (the cap) | 5 | at You, point 0, 1.2, 0.9, begun at tick 0, from 0, 1.1362, 0 | 3,955; 2,793 | 0.7418; 0.7414 |
+- Ticks with eyeLookOutRight at or over 0.3: 35,961 (seed 1987) and 19,455 (seed 2); at or over 0.5: 32,691 and 17,821.
+- Ticks with eyeLookOutLeft at or over 0.4: 21,199 and 13,704; at or over 0.5: 9,659 and 6,629.
+- At the largest the look is 5 ticks old: the eyes are ahead of the head (eyes 28.8 and 27 degrees; head not yet turned).
+
+### The rough DRAWN at those two looks (jobs 1077, 1078; scratch stills, not a proof, sent to no one, not in git)
+Tool `ring_still_with_the_looks_from_point_and_age.mjs` (pushed first, e29a227bd): the page's own state, the look 5 ticks old
+with the probe's two points. Each still's record (the page's own shapes at the still): eyeLookOutRight 0.9 with eyeLookInLeft 0.9
+(eyeballs 28.8 and 27 degrees to his right), and eyeLookOutLeft 0.9 with eyeLookInRight 0.9 (28.8 and 27 to his left). So the
+built man's own seat gives the cap too (MEASURED on the page, tree j2 at 3ee7ed375, 0 files differing).
+Camera: the seat's eye 0, 1.25, 0.898 aimed at his head 0.827, 1.26, 0; the game's size by files: `config/showcase.json`
+formats.seatFovDegrees 70 and formats.preview 1280 by 720 (`src/capture/views.ts` line 48, `src/main.ts` line 70).
+Heads: the standing rough 0ede6f9a; the scratch copy without the 45 named triangles (01b17c77); a scratch copy in which all 673
+triangles of area 0 at rest draw nothing (5bba4ce9; the list by a scratch count of mine, 673 as the reader of record gave).
+MEASURED (px that differ, by `stills_px_that_differ_with_their_places.py`):
+| pair | look to his right (Out Right 0.9) | look to his left (Out Left 0.9) |
+|---|---|---|
+| fov 70, 1280 by 720, gl, drawn twice | 0 | not drawn twice |
+| fov 70, gl, with against without the 45 | 0 | 0 |
+| fov 70, gl, with against without the 673 | 0 | 0 |
+| fov 70, ss, with against without the 673 | 0 | 0 |
+| a control, fov 13.3, 1600 by 900, gl, without the 673 | 0 | 2 (1 by over 8 of 255; greatest 22; box 536, 383 to 538, 389) |
+STATED: at the game's size, at the largest weight play gives, the triangles draw 0 px on both drawers: the thing rests as FOUND
+and NOT DRAWN IN PLAY at these two looks. UNKNOWN: the cause at the drawer; which part of the head the 2 px at 13.3 lie on; any
+state of play not drawn here (a look-out weight with a blink, a laugh or a line on top; the film's own cuts, which draw the film).
+No normal is changed; the ONE build is not spent; nothing is built.

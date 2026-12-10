@@ -927,3 +927,7 @@ State at 12:29 PM MT, Dec 9:
   Next: job 1077, scratch stills at those two looks from the seat's eye at fov 70, 1280 by 720, with a new still tool
   (ring_still_with_the_looks_from_point_and_age.mjs: ring_still.mjs with --from and --into). Scratch copy rough.less673.glb 5bba4ce9
   (every triangle of area 0 at rest drawing nothing), /dev/shm/sh/a0, not in git. Next queue number 1078.
+- 5:58 AM MT, Dec 10: B5834 (3) done as reads. One: both look-out shapes reach 0.9 in play (seeds 1987, 2; proof
+  look_out_weights_in_play_seeds_1987_and_2.json); at those looks the rough drawn from the seat's eye at fov 70, 1280 by 720 differs in
+  0 px with and without the area-0 triangles (gl, ss; jobs 1077, 1078; scratch stills /dev/shm/rr3/lo). Two: NOT_MET_ONE_PAGE.md.
+  Nothing built. Next queue number 1079.

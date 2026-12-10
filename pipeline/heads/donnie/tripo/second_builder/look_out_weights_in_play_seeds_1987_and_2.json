@@ -1,0 +1,562 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/look_out_weights_in_play.probe.ts, run by look_out_weights_in_play.sh",
+ "ranFromCommitOfThisBranch": "e92fd9046",
+ "checkout": {
+  "path": "/tmp/w/j2",
+  "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+  "filesThatDifferBefore": 0,
+  "filesThatDifferAfter": 0
+ },
+ "job": 1076,
+ "says": "a probe by files: no head file read, nothing drawn; the seat is the plain seated head of tests/faces.look.night.test.ts, not the built man's own",
+ "nights": [
+  {
+   "seed": 1987,
+   "firstTick": 0,
+   "lastTick": 113921,
+   "ticks": 113921,
+   "over": true,
+   "tickHz": 60,
+   "heldFromTicks": 69,
+   "eyeUse": 0.9,
+   "eyeTurnDegrees": {
+    "in": 30,
+    "out": 32,
+    "up": 22,
+    "down": 26
+   },
+   "seat": {
+    "eyes": [
+     0.8555,
+     1.2965,
+     -0.0018
+    ],
+    "forward": [
+     -1,
+     0,
+     0.0021
+    ]
+   },
+   "eyeLookOutLeft": {
+    "largest": 0.9,
+    "ticksAtIt": 3955,
+    "there": {
+     "tick": 5,
+     "seconds": 0.0833,
+     "lookAt": "You",
+     "lookPoint": [
+      0,
+      1.2,
+      0.9
+     ],
+     "lookSince": 0,
+     "ticksIntoTheLook": 5,
+     "fromEyes": [
+      0,
+      1.1362,
+      0
+     ],
+     "fromHead": [
+      0,
+      1.1362,
+      0
+     ],
+     "fromShoulders": [
+      0,
+      1.1362,
+      0
+     ],
+     "action": "idle",
+     "tells": [],
+     "away": false,
+     "held": false,
+     "shapes": {
+      "eyeLookOutLeft": 0.9,
+      "eyeLookInLeft": 0,
+      "eyeLookDownLeft": 0,
+      "eyeLookUpLeft": 0.0091,
+      "eyeLookOutRight": 0,
+      "eyeLookInRight": 0.9,
+      "eyeLookDownRight": 0,
+      "eyeLookUpRight": 0.0091
+     },
+     "degrees": {
+      "leftEye": [
+       28.8,
+       -0.2011
+      ],
+      "rightEye": [
+       27,
+       -0.2011
+      ],
+      "head": [
+       0,
+       6.3658
+      ],
+      "shoulders": 0
+     }
+    },
+    "largestHeld": 0.7418,
+    "heldThere": {
+     "tick": 78409,
+     "seconds": 1306.8167,
+     "lookAt": "You",
+     "lookPoint": [
+      0,
+      1.2,
+      0.9
+     ],
+     "lookSince": 78092,
+     "ticksIntoTheLook": 317,
+     "fromEyes": [
+      -0.0012,
+      1.2689,
+      -0.5884
+     ],
+     "fromHead": [
+      -0.0012,
+      1.2689,
+      -0.5884
+     ],
+     "fromShoulders": [
+      -0.0012,
+      1.2689,
+      -0.5884
+     ],
+     "action": "idle",
+     "tells": [],
+     "away": true,
+     "held": true,
+     "shapes": {
+      "eyeLookOutLeft": 0.7418,
+      "eyeLookInLeft": 0,
+      "eyeLookDownLeft": 0.244,
+      "eyeLookUpLeft": 0,
+      "eyeLookOutRight": 0,
+      "eyeLookInRight": 0.9,
+      "eyeLookDownRight": 0.244,
+      "eyeLookUpRight": 0
+     },
+     "degrees": {
+      "leftEye": [
+       23.7387,
+       6.3436
+      ],
+      "rightEye": [
+       27,
+       6.3436
+      ],
+      "head": [
+       24.392,
+       2.6622
+      ],
+      "shoulders": 5.7364
+     }
+    },
+    "atOrOver": {
+     "0.3": 21408,
+     "0.4": 21199,
+     "0.5": 9659,
+     "0.9": 3955
+    }
+   },
+   "eyeLookOutRight": {
+    "largest": 0.9,
+    "ticksAtIt": 4039,
+    "there": {
+     "tick": 77,
+     "seconds": 1.2833,
+     "lookAt": "Sal",
+     "lookPoint": [
+      -0.0012,
+      1.2689,
+      -0.5884
+     ],
+     "lookSince": 72,
+     "ticksIntoTheLook": 5,
+     "fromEyes": [
+      0,
+      1.2,
+      0.9
+     ],
+     "fromHead": [
+      0,
+      1.2,
+      0.9
+     ],
+     "fromShoulders": [
+      0,
+      1.2,
+      0.9
+     ],
+     "action": "idle",
+     "tells": [],
+     "away": false,
+     "held": false,
+     "shapes": {
+      "eyeLookOutLeft": 0,
+      "eyeLookInLeft": 0.9,
+      "eyeLookDownLeft": 0.0187,
+      "eyeLookUpLeft": 0,
+      "eyeLookOutRight": 0.9,
+      "eyeLookInRight": 0,
+      "eyeLookDownRight": 0.0187,
+      "eyeLookUpRight": 0
+     },
+     "degrees": {
+      "leftEye": [
+       -27,
+       0.4863
+      ],
+      "rightEye": [
+       -28.8,
+       0.4863
+      ],
+      "head": [
+       24.392,
+       2.6622
+      ],
+      "shoulders": 5.7364
+     }
+    },
+    "largestHeld": 0.721,
+    "heldThere": {
+     "tick": 63249,
+     "seconds": 1054.15,
+     "lookAt": "Sal",
+     "lookPoint": [
+      -0.0012,
+      1.2689,
+      -0.5884
+     ],
+     "lookSince": 63180,
+     "ticksIntoTheLook": 69,
+     "fromEyes": [
+      0,
+      1.2,
+      0.9
+     ],
+     "fromHead": [
+      0,
+      1.2,
+      0.9
+     ],
+     "fromShoulders": [
+      0.0017,
+      1.1924,
+      0.8044
+     ],
+     "action": "idle",
+     "tells": [],
+     "away": false,
+     "held": true,
+     "shapes": {
+      "eyeLookOutLeft": 0,
+      "eyeLookInLeft": 0.9,
+      "eyeLookDownLeft": 0.0232,
+      "eyeLookUpLeft": 0,
+      "eyeLookOutRight": 0.721,
+      "eyeLookInRight": 0,
+      "eyeLookDownRight": 0.0232,
+      "eyeLookUpRight": 0
+     },
+     "degrees": {
+      "leftEye": [
+       -27,
+       0.6019
+      ],
+      "rightEye": [
+       -23.0717,
+       0.6019
+      ],
+      "head": [
+       -7.972,
+       0.912
+      ],
+      "shoulders": -0.6382
+     }
+    },
+    "atOrOver": {
+     "0.3": 35961,
+     "0.4": 33553,
+     "0.5": 32691,
+     "0.9": 4039
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "firstTick": 0,
+   "lastTick": 67059,
+   "ticks": 67059,
+   "over": true,
+   "tickHz": 60,
+   "heldFromTicks": 69,
+   "eyeUse": 0.9,
+   "eyeTurnDegrees": {
+    "in": 30,
+    "out": 32,
+    "up": 22,
+    "down": 26
+   },
+   "seat": {
+    "eyes": [
+     0.8555,
+     1.2965,
+     -0.0018
+    ],
+    "forward": [
+     -1,
+     0,
+     0.0021
+    ]
+   },
+   "eyeLookOutLeft": {
+    "largest": 0.9,
+    "ticksAtIt": 2793,
+    "there": {
+     "tick": 5,
+     "seconds": 0.0833,
+     "lookAt": "You",
+     "lookPoint": [
+      0,
+      1.2,
+      0.9
+     ],
+     "lookSince": 0,
+     "ticksIntoTheLook": 5,
+     "fromEyes": [
+      0,
+      1.1362,
+      0
+     ],
+     "fromHead": [
+      0,
+      1.1362,
+      0
+     ],
+     "fromShoulders": [
+      0,
+      1.1362,
+      0
+     ],
+     "action": "idle",
+     "tells": [],
+     "away": false,
+     "held": false,
+     "shapes": {
+      "eyeLookOutLeft": 0.9,
+      "eyeLookInLeft": 0,
+      "eyeLookDownLeft": 0,
+      "eyeLookUpLeft": 0.0091,
+      "eyeLookOutRight": 0,
+      "eyeLookInRight": 0.9,
+      "eyeLookDownRight": 0,
+      "eyeLookUpRight": 0.0091
+     },
+     "degrees": {
+      "leftEye": [
+       28.8,
+       -0.2011
+      ],
+      "rightEye": [
+       27,
+       -0.2011
+      ],
+      "head": [
+       0,
+       6.3658
+      ],
+      "shoulders": 0
+     }
+    },
+    "largestHeld": 0.7414,
+    "heldThere": {
+     "tick": 7042,
+     "seconds": 117.3667,
+     "lookAt": "You",
+     "lookPoint": [
+      0,
+      1.2,
+      0.9
+     ],
+     "lookSince": 6768,
+     "ticksIntoTheLook": 274,
+     "fromEyes": [
+      0.07,
+      0.76,
+      -0.0001
+     ],
+     "fromHead": [
+      0.07,
+      0.76,
+      -0.0001
+     ],
+     "fromShoulders": [
+      0.07,
+      0.76,
+      -0.0001
+     ],
+     "action": "idle",
+     "tells": [],
+     "away": true,
+     "held": true,
+     "shapes": {
+      "eyeLookOutLeft": 0.7414,
+      "eyeLookInLeft": 0,
+      "eyeLookDownLeft": 0.271,
+      "eyeLookUpLeft": 0,
+      "eyeLookOutRight": 0,
+      "eyeLookInRight": 0.9,
+      "eyeLookDownRight": 0.271,
+      "eyeLookUpRight": 0
+     },
+     "degrees": {
+      "leftEye": [
+       23.7263,
+       7.0448
+      ],
+      "rightEye": [
+       27,
+       7.0448
+      ],
+      "head": [
+       24.392,
+       2.6622
+      ],
+      "shoulders": 5.7364
+     }
+    },
+    "atOrOver": {
+     "0.3": 13870,
+     "0.4": 13704,
+     "0.5": 6629,
+     "0.9": 2793
+    }
+   },
+   "eyeLookOutRight": {
+    "largest": 0.9,
+    "ticksAtIt": 2818,
+    "there": {
+     "tick": 77,
+     "seconds": 1.2833,
+     "lookAt": "Sal",
+     "lookPoint": [
+      -0.0012,
+      1.2689,
+      -0.5884
+     ],
+     "lookSince": 72,
+     "ticksIntoTheLook": 5,
+     "fromEyes": [
+      0,
+      1.2,
+      0.9
+     ],
+     "fromHead": [
+      0,
+      1.2,
+      0.9
+     ],
+     "fromShoulders": [
+      0,
+      1.2,
+      0.9
+     ],
+     "action": "idle",
+     "tells": [],
+     "away": false,
+     "held": false,
+     "shapes": {
+      "eyeLookOutLeft": 0,
+      "eyeLookInLeft": 0.9,
+      "eyeLookDownLeft": 0.0187,
+      "eyeLookUpLeft": 0,
+      "eyeLookOutRight": 0.9,
+      "eyeLookInRight": 0,
+      "eyeLookDownRight": 0.0187,
+      "eyeLookUpRight": 0
+     },
+     "degrees": {
+      "leftEye": [
+       -27,
+       0.4863
+      ],
+      "rightEye": [
+       -28.8,
+       0.4863
+      ],
+      "head": [
+       24.392,
+       2.6622
+      ],
+      "shoulders": 5.7364
+     }
+    },
+    "largestHeld": 0.7209,
+    "heldThere": {
+     "tick": 54265,
+     "seconds": 904.4167,
+     "lookAt": "Sal",
+     "lookPoint": [
+      -0.0012,
+      1.2689,
+      -0.5884
+     ],
+     "lookSince": 54196,
+     "ticksIntoTheLook": 69,
+     "fromEyes": [
+      0,
+      1.2,
+      0.9
+     ],
+     "fromHead": [
+      0,
+      1.2,
+      0.9
+     ],
+     "fromShoulders": [
+      0,
+      1.2,
+      0.9
+     ],
+     "action": "idle",
+     "tells": [],
+     "away": false,
+     "held": true,
+     "shapes": {
+      "eyeLookOutLeft": 0,
+      "eyeLookInLeft": 0.9,
+      "eyeLookDownLeft": 0,
+      "eyeLookUpLeft": 0.0023,
+      "eyeLookOutRight": 0.7209,
+      "eyeLookInRight": 0,
+      "eyeLookDownRight": 0,
+      "eyeLookUpRight": 0.0023
+     },
+     "degrees": {
+      "leftEye": [
+       -27,
+       -0.0515
+      ],
+      "rightEye": [
+       -23.0703,
+       -0.0515
+      ],
+      "head": [
+       -7.972,
+       0.912
+      ],
+      "shoulders": -0.6382
+     }
+    },
+    "atOrOver": {
+     "0.3": 19455,
+     "0.4": 18265,
+     "0.5": 17821,
+     "0.9": 2818
+    }
+   }
+  }
+ ]
+}
