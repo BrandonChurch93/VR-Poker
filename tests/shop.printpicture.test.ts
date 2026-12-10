@@ -45,13 +45,17 @@ describe("the print's picture: what the drawer stands on, from the world alone",
     const w = n.engine.world;
     const END = 900 + SHOTS * EVERY + 120;
     const firstSeen = new Map<string, number>();
-    // The row's own truth: snap tick -> the id of the print thing first seen in the room after the row was.
+    // The row's own truth: snap tick -> the id of the print thing first seen in world.things after the row was,
+    // away or in the room (the first table's c6fa7092, the lead's B5655 (1): the print is made away on T and is
+    // in the room on H = T + config shop.printOutTicks, where the paper stood).
     const truth = new Map<number, string>();
     const known = new Set<string>();
+    const inRoom = new Set<string>();
     const waiting: number[] = [];
+    const madeBy: number[] = [];
     const lateBy: number[] = [];
     const faults: string[] = [];
-    let pairedMost = 0, quarters = 0, snaps = 0, lastFlash: number | null = null;
+    let pairedMost = 0, quarters = 0, snaps = 0, lastFlash: number | null = null, awayBesideOlder = 0;
     while (w.tick < END) {
       n.engine.step(1);
       const t = w.tick;
@@ -61,12 +65,18 @@ describe("the print's picture: what the drawer stands on, from the world alone",
       const seen = new Set<string>();
       let paired = 0;
       for (const row of w.shop.prints) if (!firstSeen.has(`tick ${row.tick}`)) { firstSeen.set(`tick ${row.tick}`, t); waiting.push(row.tick); }
-      for (const th of printThings) {
+      const everyPrint = w.things.list.filter((th) => th && th.kind === "print");
+      for (const th of everyPrint) {
         if (known.has(th.id)) continue;
         known.add(th.id);
         const snap = waiting.shift();
         if (snap === undefined) { faults.push(`tick ${t}: the print thing ${th.id} came with no row waiting for a thing`); continue; }
         truth.set(snap, th.id);
+        madeBy.push(t - snap);
+      }
+      for (const [snap, id] of truth) {
+        if (inRoom.has(id) || !printThings.some((th) => th.id === id)) continue;
+        inRoom.add(id);
         lateBy.push(t - snap);
       }
       if (waiting.length > 1) faults.push(`tick ${t}: ${waiting.length} rows wait for a thing at once`);
@@ -75,22 +85,30 @@ describe("the print's picture: what the drawer stands on, from the world alone",
         const thing = thingOfPrint(w, row);
         const ownId = truth.get(row.tick) ?? null;
         const own = ownId === null ? null : (printThings.find((th) => th.id === ownId) ?? null);
-        if (thing !== own) faults.push(`tick ${t}: the row ${row.id} (snap ${row.tick}) is given ${thing ? thing.id : "no thing"}, and its own thing (the print thing first in the room after it) is ${own ? own.id : ownId ? `${ownId}, not in the room` : "none yet"}`);
+        if (thing !== own) faults.push(`tick ${t}: the row ${row.id} (snap ${row.tick}) is given ${thing ? thing.id : "no thing"}, and its own thing (the print thing first in world.things after it) is ${own ? own.id : ownId ? `${ownId}, away` : "none yet"}`);
+        // A row whose own thing is away while an older print lies in the room: the case a pairing with the things in the room alone gets wrong.
+        if (ownId !== null && !own && printThings.length > 0) awayBesideOlder++;
         if (thing) { if (seen.has(thing.id)) faults.push(`tick ${t}: two rows are given the thing ${thing.id}`); seen.add(thing.id); paired++; }
-        // The thing is made the tick after the row is first in the world: from then the row names it.
-        else if (t > born + 1) faults.push(`tick ${t}: the row ${row.id} (snap ${row.tick}, first in the world at tick ${born}) names no thing in the room; the print things there: ${printThings.map((th) => th.id).join(" ") || "none"}`);
+        // The thing is made the tick after the row is first in the world: from then it is in world.things, away or in the room.
+        else if (t > born + 1 && ownId === null) faults.push(`tick ${t}: the row ${row.id} (snap ${row.tick}, first in the world at tick ${born}) has no print thing in world.things; the print things there: ${everyPrint.map((th) => th.id).join(" ") || "none"}`);
       }
       pairedMost = Math.max(pairedMost, paired);
     }
-    const told = `shots that flashed ${snaps}; loose quarters in the room at the most ${quarters}; rows at the end ${w.shop.prints.map((p) => `${p.id}@${p.tick}`).join(" ")}; print things in the room ${w.things.list.filter((th) => th && th.kind === "print" && th.where !== "away").map((th) => th.id).join(" ")}; ticks from each snap to its thing ${lateBy.join(" ")}; rows paired at the most ${pairedMost}; faults ${faults.length}: ${faults.slice(0, 4).join(" | ")}`;
+    const told = `shots that flashed ${snaps}; loose quarters in the room at the most ${quarters}; rows at the end ${w.shop.prints.map((p) => `${p.id}@${p.tick}`).join(" ")}; print things in the room ${w.things.list.filter((th) => th && th.kind === "print" && th.where !== "away").map((th) => th.id).join(" ")}; ticks from each snap to its thing in world.things ${madeBy.join(" ")}, to its thing in the room ${lateBy.join(" ")}; ticks on which a row's own thing was away beside an older print in the room ${awayBesideOlder}; rows paired at the most ${pairedMost}; faults ${faults.length}: ${faults.slice(0, 4).join(" | ")}`;
     console.log(`PRINT the rows and their things: ${told}`);
     // Not on nothing: the 8 shots flashed, the roll was cracked (so a print's number and its thing's differ), 6 are kept.
     expect(snaps, told).toBe(SHOTS);
     expect(quarters, told).toBeGreaterThan(0);
     expect(w.shop.prints, told).toHaveLength(config.shop.printsKept);
     expect(pairedMost, told).toBe(config.shop.printsKept);
-    // Every shot's thing came, each the same number of ticks after its snap: the number the pairing stands on.
-    expect(lateBy, told).toEqual(Array(SHOTS).fill(PRINT_PICTURE.thingLateTicks));
+    // Every shot's thing came into world.things the same number of ticks after its snap (the number the pairing
+    // stands on), and into the room config shop.printOutTicks after that (the camera lies at rest all night).
+    // Until Dec 9, 2026 this line read "each the same number of ticks after its snap" of the thing in the room:
+    // the print was made in the room on T then.
+    expect(madeBy, told).toEqual(Array(SHOTS).fill(PRINT_PICTURE.thingLateTicks));
+    expect(lateBy, told).toEqual(Array(SHOTS).fill(PRINT_PICTURE.thingLateTicks + config.shop.printOutTicks));
+    // Not on nothing: a newest row's own thing was away while an older print lay in the room.
+    expect(awayBesideOlder, told).toBeGreaterThan(0);
     expect(faults, told).toEqual([]);
   }, 60_000);
 
