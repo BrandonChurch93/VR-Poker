@@ -1,0 +1,100 @@
+HEAD f2b398c5916ff5d9764697de7266f2c4c2a666c9  BEGIN 8:47:00 PM MT
+tests/table.tier-and-engine.test.ts | unit | exit 0 | 3 passed (3) | 29.55s | 8:47:00 PM to 8:47:31 PM
+tests/livesound.engine.test.ts | unit | exit 0 | 14 passed (14) | 22.31s | 8:47:32 PM to 8:47:55 PM
+tests/ui.system.test.ts | unit | exit 0 | 13 passed (13) | 3.01s | 8:47:55 PM to 8:47:59 PM
+tests/shop.disposal.test.ts | unit | exit 0 | 6 passed (6) | 2.09s | 8:47:59 PM to 8:48:02 PM
+tests/hands.sentto.test.ts | unit | exit 0 | 2 passed (2) | 13.44s | 8:48:02 PM to 8:48:17 PM
+tests/talk.siren.test.ts | unit | exit 0 | 15 passed (15) | 402.34s | 8:48:17 PM to 8:55:00 PM
+tests/game.night.test.ts | unit | exit 0 | 23 passed (23) | 3.83s | 8:55:00 PM to 8:55:05 PM
+tests/engine.reviewhand.test.ts | unit | exit 0 | 4 passed (4) | 103.81s | 8:55:05 PM to 8:56:50 PM
+tests/engine.test.ts | unit | exit 0 | 23 passed (23) | 228.72s | 8:56:50 PM to 9:00:40 PM
+tests/faces.downward-head-cap.test.ts | nights | exit 1 |  |  | 9:00:40 PM to 9:00:42 PM
+tests/faces.eye-own-forward.test.ts | unit | exit 0 | 6 passed (6) | 4.20s | 9:00:42 PM to 9:00:47 PM
+tests/faces.seat-head-turn.test.ts | unit | exit 0 | 6 passed (6) | 32.05s | 9:00:47 PM to 9:01:20 PM
+tests/hands.ease.test.ts | unit | exit 0 | 4 passed (4) | 28.00s | 9:01:20 PM to 9:01:49 PM
+tests/shop.cardhands.test.ts | unit | exit 0 | 21 passed (21) | 16.60s | 9:01:49 PM to 9:02:07 PM
+tests/shop.gags.test.ts | unit | exit 0 | 133 passed (133) | 28.62s | 9:02:07 PM to 9:02:36 PM
+tests/shop.loops.test.ts | unit | exit 0 | 27 passed (27) | 7.80s | 9:02:36 PM to 9:02:45 PM
+tests/shop.serve.test.ts | unit | exit 0 | 5 passed (5) | 6.71s | 9:02:45 PM to 9:02:53 PM
+tests/shop.take.test.ts | unit | exit 0 | 3 passed (3) | 4.35s | 9:02:53 PM to 9:02:58 PM
+tests/table.stackband.test.ts | unit | exit 0 | 7 passed (7) | 8.97s | 9:02:58 PM to 9:03:08 PM
+tests/talk.mouth-drawn.test.ts | unit | exit 0 | 2 passed (2) | 39.19s | 9:03:08 PM to 9:03:48 PM
+tests/ui.caption-hands.test.ts | unit | exit 0 | 2 passed (2) | 14.35s | 9:03:48 PM to 9:04:04 PM
+tests/ui.trial-e.test.ts | unit | exit 0 | 6 passed (6) | 27.35s | 9:04:04 PM to 9:04:32 PM
+tests/men.actlaugh.test.ts | unit | exit 0 | 2 passed (2) | 73.54s | 9:04:32 PM to 9:05:47 PM
+tests/men.asked.test.ts | unit | exit 0 | 2 passed (2) | 2.20s | 9:05:47 PM to 9:05:50 PM
+tests/men.beforeshead.test.ts | unit | exit 0 | 1 passed (1) | 4.70s | 9:05:50 PM to 9:05:56 PM
+tests/men.breathact.test.ts | unit | exit 0 | 6 passed (6) | 74.26s | 9:05:56 PM to 9:07:11 PM
+tests/men.breathcorners.test.ts | unit | exit 0 | 4 passed (4) | 8.04s | 9:07:11 PM to 9:07:21 PM
+tests/men.breathrow.test.ts | unit | exit 0 | 1 passed (1) | 6.18s | 9:07:21 PM to 9:07:28 PM
+tests/men.clips.test.ts | unit | exit 0 | 3 passed (3) | 17.18s | 9:07:28 PM to 9:07:46 PM
+tests/men.collarband.test.ts | unit | exit 0 | 5 passed (5) | 2.70s | 9:07:46 PM to 9:07:49 PM
+tests/men.collargap.test.ts | unit | exit 0 | 2 passed (2) | 1.62s | 9:07:49 PM to 9:07:52 PM
+tests/men.cutclock.test.ts | unit | exit 0 | 8 passed | 1 expected fail (9) | 78.56s | 9:07:52 PM to 9:09:12 PM
+tests/men.cuts.test.ts | unit | exit 0 | 5 passed (5) | 180.83s | 9:09:12 PM to 9:12:14 PM
+tests/men.emptyhold.test.ts | unit | exit 0 | 71 passed | 2 expected fail (73) | 267.37s | 9:12:14 PM to 9:16:42 PM
+tests/men.facereads.test.ts | unit | exit 0 | 5 passed | 5 expected fail (10) | 38.17s | 9:16:42 PM to 9:17:21 PM
+tests/men.farwrists.test.ts | unit | exit 0 | 4 passed (4) | 309ms | 9:17:21 PM to 9:17:23 PM
+tests/men.fold.test.ts | unit | exit 0 | 4 passed (4) | 1.91s | 9:17:23 PM to 9:17:25 PM
+tests/men.headcost.test.ts | unit | exit 0 | 4 passed | 2 expected fail (6) | 20.07s | 9:17:25 PM to 9:17:46 PM
+tests/men.headdrawn.test.ts | unit | exit 0 | 11 passed | 3 expected fail (14) | 937.81s | 9:17:46 PM to 9:33:25 PM
+tests/men.headturn.test.ts | unit | exit 0 | 2 passed (2) | 212.32s | 9:33:25 PM to 9:36:59 PM
+tests/men.idle.test.ts | unit | exit 0 | 2 passed (2) | 22.54s | 9:36:59 PM to 9:37:23 PM
+tests/men.joinread.test.ts | unit | exit 0 | 3 passed (3) | 435.73s | 9:37:23 PM to 9:44:39 PM
+tests/men.keptin.test.ts | unit | exit 0 | 3 passed (3) | 431ms | 9:44:39 PM to 9:44:41 PM
+tests/men.laughbeats-draw.test.ts | unit | exit 0 | 1 passed (1) | 5.15s | 9:44:41 PM to 9:44:47 PM
+tests/men.laughbeats.test.ts | unit | exit 0 | 3 passed (3) | 5.15s | 9:44:47 PM to 9:44:53 PM
+tests/men.laughbuild.test.ts | unit | exit 0 | 30 passed (30) | 142.25s | 9:44:53 PM to 9:47:17 PM
+tests/men.laughcount.test.ts | unit | exit 0 | 25 passed (25) | 90.75s | 9:47:17 PM to 9:48:48 PM
+tests/men.laughover.test.ts | unit | exit 0 | 9 passed (9) | 11.24s | 9:48:48 PM to 9:49:01 PM
+tests/men.laughsaid.test.ts | unit | exit 0 | 12 passed (12) | 69.74s | 9:49:01 PM to 9:50:11 PM
+tests/men.laughstop-headstep.test.ts | unit | exit 0 | 1 passed (1) | 5.61s | 9:50:11 PM to 9:50:18 PM
+tests/men.lean.test.ts | unit | exit 0 | 5 passed (5) | 2.24s | 9:50:18 PM to 9:50:21 PM
+tests/men.limit.test.ts | unit | exit 0 | 6 passed (6) | 1.44s | 9:50:21 PM to 9:50:24 PM
+tests/men.linewait.test.ts | unit | exit 0 | 2 passed (2) | 85.95s | 9:50:24 PM to 9:51:51 PM
+tests/men.lipsplace.test.ts | unit | exit 0 | 6 passed (6) | 2.52s | 9:51:51 PM to 9:51:54 PM
+tests/men.lookbound.test.ts | unit | exit 0 | 8 passed (8) | 6.26s | 9:51:54 PM to 9:52:01 PM
+tests/men.lookhold.test.ts | unit | exit 0 | 4 passed (4) | 2.20s | 9:52:01 PM to 9:52:04 PM
+tests/men.lookstand.test.ts | unit | exit 0 | 3 passed (3) | 95.51s | 9:52:04 PM to 9:53:41 PM
+tests/men.mix.test.ts | unit | exit 0 | 4 passed (4) | 358ms | 9:53:41 PM to 9:53:42 PM
+tests/men.moneyfar.test.ts | unit | exit 0 | 29 passed | 4 expected fail (33) | 83.76s | 9:53:42 PM to 9:55:07 PM
+tests/men.moneyhand.test.ts | unit | exit 0 | 15 passed (15) | 481.78s | 9:55:07 PM to 10:03:10 PM
+tests/men.neckseen.test.ts | unit | exit 0 | 2 passed (2) | 7.23s | 10:03:10 PM to 10:03:18 PM
+tests/men.outsidesip.test.ts | unit | exit 0 | 2 passed (2) | 122.82s | 10:03:18 PM to 10:05:22 PM
+tests/men.pacebefore.test.ts | unit | exit 0 | 21 passed (21) | 278.05s | 10:05:22 PM to 10:10:01 PM
+tests/men.pacedmix.test.ts | unit | exit 0 | 11 passed (11) | 11.51s | 10:10:01 PM to 10:10:14 PM
+tests/men.pacejoin.test.ts | unit | exit 0 | 3 passed (3) | 66.15s | 10:10:14 PM to 10:11:21 PM
+tests/men.pacestep.test.ts | unit | exit 1 | 2 failed | 12 passed | 7 expected fail (21) | 11.62s | 10:11:21 PM to 10:11:34 PM
+tests/men.reach-aftertopup.test.ts | unit | exit 0 | 2 passed (2) | 5.09s | 10:11:34 PM to 10:11:40 PM
+tests/men.reach.test.ts | unit | exit 0 | 10 passed (10) | 331.86s | 10:11:40 PM to 10:17:13 PM
+tests/men.reachjoins.test.ts | unit | exit 0 | 2 passed (2) | 27.43s | 10:17:13 PM to 10:17:41 PM
+tests/men.reachlook.test.ts | unit | exit 0 | 2 passed (2) | 15.07s | 10:17:42 PM to 10:17:58 PM
+tests/men.rest.test.ts | unit | exit 0 | 5 passed (5) | 9.40s | 10:17:58 PM to 10:18:08 PM
+tests/men.restglass.test.ts | unit | exit 0 | 2 passed (2) | 2.55s | 10:18:08 PM to 10:18:12 PM
+tests/men.resthands.test.ts | unit | exit 0 | 4 passed (4) | 1.90s | 10:18:12 PM to 10:18:14 PM
+tests/men.rowact.test.ts | unit | exit 0 | 2 passed (2) | 4.66s | 10:18:14 PM to 10:18:20 PM
+tests/men.rowlook.test.ts | unit | exit 0 | 11 passed (11) | 8.99s | 10:18:20 PM to 10:18:30 PM
+tests/men.rowseconds.test.ts | unit | exit 0 | 6 passed (6) | 15.68s | 10:18:30 PM to 10:18:47 PM
+tests/men.rowswhole.test.ts | unit | exit 0 | 3 passed (3) | 162.36s | 10:18:47 PM to 10:21:30 PM
+tests/men.salglassbetween.test.ts | unit | exit 0 | 3 passed (3) | 406.98s | 10:21:30 PM to 10:28:18 PM
+tests/men.salholdstands.test.ts | unit | exit 0 | 3 passed (3) | 325.04s | 10:28:18 PM to 10:33:44 PM
+tests/men.seconds.test.ts | unit | exit 0 | 2 passed (2) | 8.40s | 10:33:44 PM to 10:33:54 PM
+tests/men.secondturn.test.ts | unit | exit 0 | 6 passed (6) | 86.54s | 10:33:54 PM to 10:35:22 PM
+tests/men.sip.test.ts | unit | exit 0 | 5 passed (5) | 236.83s | 10:35:22 PM to 10:39:20 PM
+tests/men.sipaim.test.ts | unit | exit 0 | 8 passed (8) | 2.09s | 10:39:20 PM to 10:39:23 PM
+tests/men.sipcut.test.ts | unit | exit 0 | 1 passed (1) | 8.91s | 10:39:23 PM to 10:39:33 PM
+tests/men.sipcuthome.test.ts | unit | exit 0 | 5 passed (5) | 14.47s | 10:39:33 PM to 10:39:48 PM
+tests/men.sipcuts.test.ts | unit | exit 0 | 41 passed | 1 expected fail (42) | 264.53s | 10:39:48 PM to 10:44:14 PM
+tests/men.sipease.test.ts | unit | exit 0 | 10 passed (10) | 307ms | 10:44:14 PM to 10:44:15 PM
+tests/men.sipfan.test.ts | unit | exit 0 | 4 passed (4) | 1.95s | 10:44:15 PM to 10:44:18 PM
+tests/men.siprelease.test.ts | unit | exit 0 | 10 passed (10) | 190.71s | 10:44:18 PM to 10:47:30 PM
+tests/men.sipway.test.ts | unit | exit 0 | 4 passed (4) | 1.85s | 10:47:30 PM to 10:47:33 PM
+tests/men.squeeze.test.ts | unit | exit 0 | 3 passed (3) | 780ms | 10:47:33 PM to 10:47:35 PM
+tests/men.startcost.test.ts | unit | exit 0 | 5 passed (5) | 38.25s | 10:47:35 PM to 10:48:14 PM
+tests/men.tells.test.ts | unit | exit 0 | 3 passed (3) | 4.94s | 10:48:14 PM to 10:48:20 PM
+tests/men.test.ts | unit | exit 0 | 27 passed (27) | 181.87s | 10:48:20 PM to 10:51:23 PM
+tests/men.walk.test.ts | unit | exit 0 | 5 passed (5) | 50.68s | 10:51:23 PM to 10:52:14 PM
+tests/men.wayin.test.ts | unit | exit 0 | 2 passed (2) | 11.29s | 10:52:14 PM to 10:52:27 PM
+tests/men.wrists60.test.ts | unit | exit 0 | 6 passed (6) | 389.00s | 10:52:27 PM to 10:58:57 PM
+tests/men.wriststeps.test.ts | unit | exit 0 | 6 passed (6) | 2.54s | 10:58:57 PM to 10:59:00 PM
+END 10:59:00 PM MT

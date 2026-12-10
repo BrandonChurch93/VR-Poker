@@ -1,0 +1,77 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Vince, from his rest: the read is made, and its count is the one the row below says (9 of 122 drawn steps of the count)
+MEASURED Vince, from his rest: 1.0 s, 9 starts read 48 drawn steps each; (i) THE HOLD: 18 first drawings of a step with no room, the turn moved on 18, the most 0.250 degrees (raise.3 from his rest, drawn step 3 (its step 2): the turn -5.01 -> -5.26 degrees); (ii) THE TURN GOES ON: the pace alone reaches the look's own turn inside the read in 9 starts (not inside it in 0; the look's own turn stood up to 4.02 degrees from the turn before the clip), late in 0; THE BAND'S PACE: 9 of 122 drawn steps of the count move the turn more than the band widens on that step, in 5 of 9 starts, the most 0.579 degrees over (push-a-bet.3 from his rest, drawn step 8 (the clip's drawn step 8): the turn moved 0.829 degrees, the band widens 0.25 on that step); PRINTED, NO BAR: 1 of them move it more than 1.5 degrees
+
+stdout | tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Vince, cutting sip.1: the read is made, and its count is the one the row below says (64 of 549 drawn steps of the count)
+MEASURED Vince, cutting sip.1: 1.4 s, 36 starts read 48 drawn steps each; (i) THE HOLD: 72 first drawings of a step with no room, the turn moved on 72, the most 0.398 degrees (push-a-bet.1 sip.1 cut after step 8, drawn step 10 (its step 2): the turn -4.98 -> -4.58 degrees); (ii) THE TURN GOES ON: the pace alone reaches the look's own turn inside the read in 36 starts (not inside it in 0; the look's own turn stood up to 5.57 degrees from the turn before the clip), late in 0; THE BAND'S PACE: 79 of 549 drawn steps of the count move the turn more than the band widens on that step, in 24 of 36 starts, the most 0.583 degrees over (push-a-bet.3 sip.1 cut after step 8, drawn step 15 (the clip's drawn step 8): the turn moved 0.833 degrees, the band widens 0.25 on that step); PRINTED, NO BAR: 3 of them move it more than 1.5 degrees
+
+stdout | tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Vince, cutting sip.2: the read is made, and its count is the one the row below says (63 of 550 drawn steps of the count)
+MEASURED Vince, cutting sip.2: 1.2 s, 36 starts read 48 drawn steps each; (i) THE HOLD: 72 first drawings of a step with no room, the turn moved on 72, the most 0.398 degrees (push-a-bet.1 sip.2 cut after step 8, drawn step 10 (its step 2): the turn -4.98 -> -4.58 degrees); (ii) THE TURN GOES ON: the pace alone reaches the look's own turn inside the read in 36 starts (not inside it in 0; the look's own turn stood up to 5.97 degrees from the turn before the clip), late in 0; THE BAND'S PACE: 78 of 550 drawn steps of the count move the turn more than the band widens on that step, in 23 of 36 starts, the most 0.583 degrees over (push-a-bet.3 sip.2 cut after step 8, drawn step 15 (the clip's drawn step 8): the turn moved 0.833 degrees, the band widens 0.25 on that step); PRINTED, NO BAR: 2 of them move it more than 1.5 degrees
+
+stdout | tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Donnie, from his rest: the read is made, and its count is the one the row below says (17 of 151 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 17 of 148)
+MEASURED Donnie, from his rest: 0.4 s, 8 starts read 48 drawn steps each; (i) THE HOLD: 12 first drawings of a step with no room, the turn moved on 12, the most 0.676 degrees (fold.3 from his rest, drawn step 12 (its step 11): the turn 6.76 -> 6.08 degrees); (ii) THE TURN GOES ON: the pace alone reaches the look's own turn inside the read in 8 starts (not inside it in 0; the look's own turn stood up to 3.05 degrees from the turn before the clip), late in 0; THE BAND'S PACE: 17 of 151 drawn steps of the count move the turn more than the band widens on that step, in 8 of 8 starts, the most 0.233 degrees over (push-a-bet.2 from his rest, drawn step 3 (the clip's drawn step 3): the turn moved 0.483 degrees, the band widens 0.25 on that step); PRINTED, NO BAR: 0 of them move it more than 1.5 degrees
+
+stdout | tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Donnie, cutting sip.1: the read is made, and its count is the one the row below says (68 of 606 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 68 of 595)
+MEASURED Donnie, cutting sip.1: 1.4 s, 32 starts read 48 drawn steps each; (i) THE HOLD: 48 first drawings of a step with no room, the turn moved on 48, the most 0.676 degrees (fold.3 sip.1 cut after step 5, drawn step 17 (its step 11): the turn 6.76 -> 6.08 degrees); (ii) THE TURN GOES ON: the pace alone reaches the look's own turn inside the read in 32 starts (not inside it in 0; the look's own turn stood up to 3.08 degrees from the turn before the clip), late in 0; THE BAND'S PACE: 68 of 606 drawn steps of the count move the turn more than the band widens on that step, in 32 of 32 starts, the most 0.235 degrees over (push-a-bet.2 sip.1 cut after step 5, drawn step 8 (the clip's drawn step 3): the turn moved 0.485 degrees, the band widens 0.25 on that step); PRINTED, NO BAR: 0 of them move it more than 1.5 degrees
+
+stdout | tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Donnie, cutting sip.2: the read is made, and its count is the one the row below says (65 of 609 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 65 of 597)
+MEASURED Donnie, cutting sip.2: 1.4 s, 32 starts read 48 drawn steps each; (i) THE HOLD: 48 first drawings of a step with no room, the turn moved on 48, the most 0.676 degrees (fold.3 sip.2 cut after step 5, drawn step 17 (its step 11): the turn 6.76 -> 6.08 degrees); (ii) THE TURN GOES ON: the pace alone reaches the look's own turn inside the read in 32 starts (not inside it in 0; the look's own turn stood up to 3.24 degrees from the turn before the clip), late in 0; THE BAND'S PACE: 65 of 609 drawn steps of the count move the turn more than the band widens on that step, in 32 of 32 starts, the most 0.239 degrees over (fold.3 sip.2 cut after step 29, drawn step 9 (the clip's drawn step 5): the turn moved 0.489 degrees, the band widens 0.25 on that step); PRINTED, NO BAR: 0 of them move it more than 1.5 degrees
+
+stdout | tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Donnie, cutting sip.3: the read is made, and its count is the one the row below says (68 of 606 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 68 of 595)
+MEASURED Donnie, cutting sip.3: 1.4 s, 32 starts read 48 drawn steps each; (i) THE HOLD: 48 first drawings of a step with no room, the turn moved on 48, the most 0.676 degrees (fold.3 sip.3 cut after step 5, drawn step 17 (its step 11): the turn 6.76 -> 6.08 degrees); (ii) THE TURN GOES ON: the pace alone reaches the look's own turn inside the read in 32 starts (not inside it in 0; the look's own turn stood up to 3.08 degrees from the turn before the clip), late in 0; THE BAND'S PACE: 68 of 606 drawn steps of the count move the turn more than the band widens on that step, in 32 of 32 starts, the most 0.235 degrees over (push-a-bet.2 sip.3 cut after step 5, drawn step 8 (the clip's drawn step 3): the turn moved 0.485 degrees, the band widens 0.25 on that step); PRINTED, NO BAR: 0 of them move it more than 1.5 degrees
+
+ ❯ |unit| tests/men.pacestep.test.ts (21 tests | 2 failed) 8335ms
+     ✓ Vince, from his rest: the read is made, and its count is the one the row below says (9 of 122 drawn steps of the count)  1043ms
+     ✓ Vince, from his rest: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3)) 0ms
+     ✓ NOT MET (B3287 (3)): Vince, from his rest: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 9 of 122 drawn steps over) 7ms
+     × Vince, cutting sip.1: the read is made, and its count is the one the row below says (64 of 549 drawn steps of the count) 1368ms
+     ✓ Vince, cutting sip.1: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3)) 0ms
+     ✓ NOT MET (B3287 (3)): Vince, cutting sip.1: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 64 of 549 drawn steps over) 1ms
+     × Vince, cutting sip.2: the read is made, and its count is the one the row below says (63 of 550 drawn steps of the count) 1243ms
+     ✓ Vince, cutting sip.2: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3)) 0ms
+     ✓ NOT MET (B3287 (3)): Vince, cutting sip.2: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 63 of 550 drawn steps over) 1ms
+     ✓ Donnie, from his rest: the read is made, and its count is the one the row below says (17 of 151 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 17 of 148)  437ms
+     ✓ Donnie, from his rest: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3); one drawn step later than before the faces' c1c16b694 and 2bad8517 on 3 of 8 starts) 0ms
+     ✓ NOT MET (B3287 (3)): Donnie, from his rest: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 17 of 151 drawn steps over) 1ms
+     ✓ Donnie, cutting sip.1: the read is made, and its count is the one the row below says (68 of 606 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 68 of 595)  1419ms
+     ✓ Donnie, cutting sip.1: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3); one drawn step later than before the faces' c1c16b694 and 2bad8517 on 11 of 32 starts) 0ms
+     ✓ NOT MET (B3287 (3)): Donnie, cutting sip.1: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 68 of 606 drawn steps over) 1ms
+     ✓ Donnie, cutting sip.2: the read is made, and its count is the one the row below says (65 of 609 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 65 of 597)  1390ms
+     ✓ Donnie, cutting sip.2: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3); one drawn step later than before the faces' c1c16b694 and 2bad8517 on 12 of 32 starts) 0ms
+     ✓ NOT MET (B3287 (3)): Donnie, cutting sip.2: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 65 of 609 drawn steps over) 1ms
+     ✓ Donnie, cutting sip.3: the read is made, and its count is the one the row below says (68 of 606 drawn steps of the count; before the faces' c1c16b694 and 2bad8517: 68 of 595)  1419ms
+     ✓ Donnie, cutting sip.3: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3); one drawn step later than before the faces' c1c16b694 and 2bad8517 on 11 of 32 starts) 0ms
+     ✓ NOT MET (B3287 (3)): Donnie, cutting sip.3: no drawn step of the count moves the turn more than the band widens on that step (read on the line: 68 of 606 drawn steps over) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Vince, cutting sip.1: the read is made, and its count is the one the row below says (64 of 549 drawn steps of the count)
+AssertionError: expected '79 of 549' to be '64 of 549' // Object.is equality
+
+Expected: "64 of 549"
+Received: "79 of 549"
+
+ ❯ tests/men.pacestep.test.ts:289:43
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Vince, cutting sip.2: the read is made, and its count is the one the row below says (63 of 550 drawn steps of the count)
+AssertionError: expected '78 of 550' to be '63 of 550' // Object.is equality
+
+Expected: "63 of 550"
+Received: "78 of 550"
+
+ ❯ tests/men.pacestep.test.ts:289:43
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed | 7 expected fail (21)
+   Start at  05:11:22
+   Duration  11.62s (transform 2.42s, setup 0ms, import 3.08s, tests 8.34s, environment 0ms)
+
