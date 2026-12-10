@@ -28,16 +28,20 @@ WHICH DEPTH THE MAKE TAKES, written before the run: the deepest of 83, 70, 57 at
  and film's first line no less than 0.583; if there is none, the depth with the fewest of U1 to U4 NOT MET over both tiers, the
  deepest at a tie. If U1 to U3 at rest read NOT MET by the sum at every depth, V7's own sentence holds (89b7e8da: "If the sum
  shows that this breaks U1 to U3 at rest, I mail the lead the sum's numbers before any make and reword nothing")."""
+# ADDED after the first run read 0 texels asked (Report 195): the switch FOUR_BLOCKS_WHOLE=1 lifts (c): every block under an asked
+# texel is written whole, the weights as (a) and (b) give them (the rim counted from the texels another triangle reads and from
+# the texels above the border's row). Then texels outside the field move by the block's writing; the tool counts them and no
+# longer stops on them. With the switch the tool makes NOTHING ('make' refuses): a sum for the lead, no more.
 import sys, io, json, contextlib, subprocess, os, struct, hashlib, shutil, functools, numpy as np
 from PIL import Image
 from scipy import ndimage
 from scipy.fft import dctn
 sys.path.insert(0, "/dev/shm/vh/pylib"); import jpeglib
 print = functools.partial(print, flush=True)
-MODE = sys.argv[1]; assert MODE in ("sum", "make"); DEPTHS = [83, 70, 57] if MODE == "sum" else [int(sys.argv[2])]
+MODE = sys.argv[1]; assert MODE in ("sum", "make"); LIFT = os.environ.get("FOUR_BLOCKS_WHOLE") == "1"; assert not (LIFT and MODE == "make"), "no make with (c) lifted"; DEPTHS = [83, 70, 57] if MODE == "sum" else [int(sys.argv[2])]
 BOUND = 10000000; ROUNDS = 4; RIM = 6.0; AROUND = 2; OUT = "/tmp/vh/four"; tmp = "/dev/shm/vh/four"; os.makedirs(tmp, exist_ok=True); os.makedirs(OUT + "/w", exist_ok=True)
 sh = lambda *a: subprocess.run(a, capture_output=True, text=True).stdout.strip(); blob = lambda b: hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest(); pad = lambda n: n + (-n % 4)
-print("upper_lip_red_4_sum.py %s %s | clone at %s, status lines %d | jpeglib %s" % (MODE, DEPTHS, sh("git", "rev-parse", "HEAD"), len([l for l in sh("git", "status", "--short").splitlines() if l]), jpeglib.__version__))
+print("(c) LIFTED by FOUR_BLOCKS_WHOLE=1: blocks written whole; NO MAKE" if LIFT else "(c) in force"); print("upper_lip_red_4_sum.py %s %s | clone at %s, status lines %d | jpeglib %s" % (MODE, DEPTHS, sh("git", "rev-parse", "HEAD"), len([l for l in sh("git", "status", "--short").splitlines() if l]), jpeglib.__version__))
 SRC = open("/tmp/vh/linedark/line_dark_sum.py").read(); ns = {}
 with contextlib.redirect_stdout(io.StringIO()): exec(SRC[SRC.index("import sys, io, json"):SRC.index("# the sum's own error")], ns)
 D = ns["D"]; LY = {"film": 366, "rough": 365}; RB = {"film": (586, 340, 694, 399), "rough": (586, 340, 694, 399)}; LB = (381, 331, 859, 649); BEH = [3, 4, 12]
@@ -121,13 +125,13 @@ for t in ("film", "rough"):
     tu = uv[T0]; near = (tu[..., 0].max(1) >= bb[0]) & (tu[..., 0].min(1) <= bb[2]) & (tu[..., 1].max(1) >= bb[1]) & (tu[..., 1].min(1) <= bb[3]) & ~candT
     covo, _ = raster(T0[near], uv, vals[:, :1], H, Wd); covb, _ = raster(T0[near & beh[T0].any(1)], uv, vals[:, :1], H, Wd)
     yscr = out[..., 0]; above = cov & (yscr < ly - 3.5); keep = covo | above; keepd = ndimage.binary_dilation(keep, structure=np.ones((2 * AROUND + 1, 2 * AROUND + 1), bool))
-    blocked = keepd.reshape(H // 16, 16, Wd // 16, 16).any(axis=(1, 3)); blockedt = np.repeat(np.repeat(blocked, 16, 0), 16, 1); dist = ndimage.distance_transform_edt(~(blockedt | keep))
-    s_ = np.clip((yscr - (ly - 3.5)) / 0.75, 0, 1); up = s_ * s_ * (3 - 2 * s_); fall = np.clip((31.0 - np.abs(out[..., 1])) / 8.0, 0, 1); Wt = np.where(cov & ~blockedt & ~covo, fall * up * np.clip(dist / RIM, 0, 1), 0.0); Wt[Wt < 0.02] = 0.0
+    blocked = keepd.reshape(H // 16, 16, Wd // 16, 16).any(axis=(1, 3)); nblocked = int((cov.reshape(H // 16, 16, Wd // 16, 16).any(axis=(1, 3)) & blocked).sum()); blocked = blocked & (not LIFT); blockedt = np.repeat(np.repeat(blocked, 16, 0), 16, 1); dist = ndimage.distance_transform_edt(~(blockedt | keep))
+    s_ = np.clip((yscr - (ly - 3.5)) / 0.75, 0, 1); up = s_ * s_ * (3 - 2 * s_); fall = np.clip((31.0 - np.abs(out[..., 1])) / 8.0, 0, 1); Wt = np.where(cov & ~blockedt & ~covo & ~above, fall * up * np.clip(dist / RIM, 0, 1), 0.0); Wt[Wt < 0.02] = 0.0
     a3 = 0.5 * np.linalg.norm(np.cross(P0[TA[:, 1]] - P0[TA[:, 0]], P0[TA[:, 2]] - P0[TA[:, 0]]), axis=1).sum(); pxmm = np.median(np.abs(np.diff(Ys[TA], axis=1)).max(1) / np.maximum(np.abs(np.diff(P0[TA][:, :, 1], axis=1)).max(1), 1e-9))
     print("== %s | %s git blob %s, %d B | points %d, behind the lips %d | the field's triangles %d (rest |x| 0..%.1f mm, y %.1f..%.1f, z %.1f..%.1f) | their texels %d, %.1f texels to a mm | of them above the border's row %d, read by another triangle too %d | other triangles reading nearby %d (with a corner behind the lips %d)" % (
         t, f, blob(raw), len(raw), nP, int(beh.sum()), len(TA), ax[TA].max(), P0[TA][..., 1].min(), P0[TA][..., 1].max(), P0[TA][..., 2].min(), P0[TA][..., 2].max(), int(cov.sum()), np.sqrt(cov.sum() / max(a3, 1e-9)), int(above.sum()), int((cov & covo).sum()), int(near.sum()), int((near & beh[T0].any(1)).sum())))
     print("   blocks of 16 by 16 holding a texel of the field's triangles %d | of them not to be changed %d | texels asked (weight 0.02 or more) %d, with weight 0.98 or more %d, in %d blocks | asked texels by the row they stand in at rest from seat1 (row over the line's row: count): %s" % (
-        int(cov.reshape(H // 16, 16, Wd // 16, 16).any(axis=(1, 3)).sum()), int((cov.reshape(H // 16, 16, Wd // 16, 16).any(axis=(1, 3)) & blocked).sum()), int((Wt > 0).sum()), int((Wt >= 0.98).sum()), int((Wt > 0).reshape(H // 16, 16, Wd // 16, 16).any(axis=(1, 3)).sum()),
+        int(cov.reshape(H // 16, 16, Wd // 16, 16).any(axis=(1, 3)).sum()), nblocked, int((Wt > 0).sum()), int((Wt >= 0.98).sum()), int((Wt > 0).reshape(H // 16, 16, Wd // 16, 16).any(axis=(1, 3)).sum()),
         ", ".join("%d: %d (of the field's %d)" % (k, int(((Wt > 0) & (np.floor(yscr) == ly + k)).sum()), int((cov & (np.floor(yscr) == ly + k)).sum())) for k in range(-4, 4))))
     open(tmp + "/in.jpg", "wb").write(pic); J = jpeglib.read_dct(tmp + "/in.jpg"); assert J.Y.shape == (H // 8, Wd // 8, 8, 8) and J.Cb.shape == (H // 16, Wd // 16, 8, 8) and list(J.quant_tbl_no) == [0, 1, 1]
     Y0c, Cb0, Cr0 = J.Y.copy(), J.Cb.copy(), J.Cr.copy(); qY, qC = J.qt[0].astype(float), J.qt[1].astype(float)
@@ -157,7 +161,11 @@ for t in ("film", "rough"):
         nf, same, nv = filed(newpic); chg = (NEW != NP).any(2); sp = BOUND - len(nf)
         print("   -- %s depth %d | S2: the picture %d B -> %d B (%+d) | the file %d B -> %d B (%+d), git blob %s%s | texels changed %d; of them read by another triangle %d, of the field's above the border's row %d (both must be 0) | asked texels off what was asked %.1f on the mean | %d of %d other views hold the bytes they held" % (
             t, depth, len(pic), len(newpic), len(newpic) - len(pic), len(raw), len(nf), len(nf) - len(raw), blob(nf), (" | film's spare %d B -> %d B %s" % (BOUND - len(raw), sp, "INSIDE" if sp >= 0 else "OVER")) if t == "film" else "", int(chg.sum()), int((chg & covo).sum()), int((chg & above).sum()), float(np.abs(NEW - WANT).max(-1)[asked].mean()), same, nv))
-        assert not (chg & covo).any() and not (chg & above).any() and same == nv
+        assert LIFT or (not (chg & covo).any() and not (chg & above).any()); assert same == nv
+        if LIFT:
+            dl = np.abs(NEW - NP).max(-1); dg = (NEW - NP)[..., 1]; oth = covo & ~covb & mcut
+            for nm_, m_ in (("read by a triangle with a corner behind the lips", covb & mcut), ("read by another triangle not behind the lips", oth), ("of the field's triangles above the border's row", above & mcut), ("of the field's triangles with weight 0 otherwise", cov & ~above & ~covo & ~asked & mcut), ("read by no triangle", mcut & ~cov & ~covo)):
+                print("        (c) lifted, texels of the written blocks %s: %d | changed %d | greatest change %.0f, mean %.2f | G lower on %d, by %.2f on the mean of all of them" % (nm_, int(m_.sum()), int((chg & m_).sum()), dl[m_].max() if m_.any() else 0, dl[m_].mean() if m_.any() else 0, int((dg[m_] < 0).sum()), -dg[m_].mean() if m_.any() else 0))
         PICS[(t, depth)] = NEW
         if MODE == "make":
             os.makedirs(OUT + "/make", exist_ok=True); p = "%s/make/vince-head.%s.glb" % (OUT, t); open(p, "wb").write(nf); print("   THE MAKE: %s, %d B, git blob %s, sha256 %s" % (p, len(nf), blob(nf), hashlib.sha256(nf).hexdigest()))
