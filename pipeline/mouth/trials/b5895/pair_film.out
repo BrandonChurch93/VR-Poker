@@ -1,0 +1,14 @@
+film head: 26,221 points, piece rows 23855..26220, 49,288 triangles, primitives 1
+piece row 26178 at rest (mm): [39.27, -81.894, 35.752]; head row 6769: [39.27, -81.894, 35.752]; apart 0.00000 mm
+head rows within 1 mm of piece row 26178 at rest: 9: [(6769, 0.0), (6786, 0.0), (6425, 0.4787), (6068, 0.6985), (6505, 0.7023), (6156, 0.7548), (6761, 0.8003), (6069, 0.9132), (6126, 0.9177)]
+other piece rows within 1 mm of it at rest: 1: [(26179, 0.8003)]
+   piece row 26179 against piece row 26178: shapes that part them by over 0.001 mm: 38: [('eyeSquintLeft', 1.48), ('eyeSquintRight', 1.48), ('jawForward', 1.501), ('jawLeft', 2.477), ('jawRight', 2.301), ('jawOpen', 0.711)]
+   head row 6769 against piece row 26178: shapes that part them by over 0.001 mm: 34
+   head row 6786 against piece row 26178: shapes that part them by over 0.001 mm: 2
+   head row 6425 against piece row 26178: shapes that part them by over 0.001 mm: 40
+   head row 6068 against piece row 26178: shapes that part them by over 0.001 mm: 41
+triangles holding piece row 26178: 2, their other rows: [25956, 26177, 26179]; triangles holding head row 6769: 3, their other rows: [6069, 6070, 6761, 6786]
+the 70 pairs' piece rows: 26150..26220; is 26178 beside them in the list: rows [26175, 26176, 26177, 26178, 26179, 26180, 26181]
+shapes parting the pair by over 1 mm, with (piece row's step, head row's step) mm: [('jawForward', 3.904, 5.081), ('jawLeft', 5.044, 3.227), ('mouthFunnel', 2.763, 4.326), ('mouthPucker', 1.532, 4.561), ('mouthRight', 3.229, 6.955), ('mouthRollLower', 0.0, 1.524), ('mouthRollUpper', 0.0, 5.351), ('cheekPuff', 1.618, 2.819), ('viseme_CH', 2.631, 4.698), ('viseme_RR', 1.993, 3.466), ('viseme_O', 4.612, 6.712), ('viseme_U', 2.534, 7.24)]
+by sum over the rows' curves alone (the player's own adding in code is not in this sum): Sal's rows 294, ticks 48,413; the pair's greatest gap 3.971 mm on row B7.11 (line, 185 frames) at tick 11; rows where it goes over 1 mm: 227; ticks over 1 mm: 2,849
+pair_film.py: a read alone; nothing built, drawn or changed

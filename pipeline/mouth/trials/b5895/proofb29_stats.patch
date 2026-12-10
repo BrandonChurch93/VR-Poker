@@ -1,0 +1,15 @@
+--- /dev/shm/mi/b5895/proofb29.before.mjs	2026-12-10 15:17:59.390151597 +0000
++++ /dev/shm/c79/pipeline/mouth/proofb29.mjs	2026-12-10 15:17:59.402151597 +0000
+@@ -170,6 +170,12 @@
+           if (readBackTick !== T) throw new Error(`${file}: read-back tick ${readBackTick} differs from asked tick ${T}`);
+         }
+         console.log(file);
++        if (argv.includes("--stats")) {  // B5895 (4) (c): the page's own count for the frame just drawn, then its count by part
++          const st = await page.evaluate(() => window.vrPoker.stats());
++          console.log(`stats ${JSON.stringify(st)}`);
++          const dr = await page.evaluate(() => { try { return window.vrPoker.measure.draws(); } catch (e) { return { error: String(e) }; } });
++          console.log(`draws ${JSON.stringify(dr)}`);
++        }
+       }
+     }
+   } finally {
