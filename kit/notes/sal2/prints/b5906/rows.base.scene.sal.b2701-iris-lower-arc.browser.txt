@@ -1,0 +1,9 @@
+B2701_IRIS_ARC (film, R@(232,186), L@(408,185)): eyeR width=40px leftY=31 rightY=30 minMidY=28 notch=2px; eyeL width=44px leftY=29 rightY=30 minMidY=27 notch=2px
+B2701_IRIS_ARC (rough, R@(232,186), L@(408,185)): eyeR width=44px leftY=27 rightY=28 minMidY=25 notch=2px; eyeL width=37px leftY=31 rightY=26 minMidY=25 notch=1px
+     × film: rest-pose iris lower edge is one arc with no upward notch (<= 1px) on both eyes
+     × rough: rest-pose iris lower edge is one arc with no upward notch (<= 1px) on both eyes
+AssertionError: expected [ …(2) ] to deeply equal []
++   "film eyeR lower-iris notch 2px > 1px",
++   "film eyeL lower-iris notch 2px > 1px",
+AssertionError: expected [ Array(1) ] to deeply equal []
++   "rough eyeR lower-iris notch 2px > 1px",

@@ -1,0 +1,21 @@
+START 675acb13351239a0b3fe3e478397f75696d4b1e6
+start | status 0 disk 1763 9:10:45 AM
+TSC exit 0 | status 0 disk 1763 9:10:50 AM
+keys-part whole before | status 0 disk 1763 9:10:50 AM
+keys-part whole exit 1 | Tests 10 failed | 6 passed (16) | status 0 disk 1763 9:14:47 AM
+probe before | status 0 disk 1763 9:14:47 AM
+probe after | status 0 disk 1763 9:17:31 AM
+keysend before | status 0 disk 1763 9:17:31 AM
+keysend exit 1 | Tests 1 failed | 2 passed (3) | status 0 disk 1763 9:18:30 AM
+own files before: 87 unit (keys-part read above) and 17 browser | status 0 disk 1763 9:18:30 AM
+STOPPED BY ME for the red file's read on 45814ad0 | status 0 disk 1749 9:35:53 AM
+on 45814ad0 for tests/scene.sal.body-wholestep.test.ts | status 0 disk 1749 9:36:07 AM
+back on the build 675acb13 | status 0 disk 1748 9:42:52 AM
+STOPPED BY ME a second time for the red browser file's read on 45814ad0 | status 0 disk 1736 10:26:07 AM
+on 45814ad0 for tests/scene.sal.b2701-iris-lower-arc.browser.test.ts | status 0 disk 1736 10:26:12 AM
+back on the build 675acb13 | status 0 disk 1736 10:28:25 AM
+own files after: 104 read | status 0 disk 1736 11:07:33 AM
+RED on the build among the own files: 8; still to read on 45814ad0: 6 | status 0 disk 1736 11:07:33 AM
+on 45814ad0 for the red files | status 0 disk 1736 11:07:34 AM
+back on the build | status 0 disk 1736 11:14:58 AM
+DONE ff16c96a | status 0 disk 1736 11:14:59 AM

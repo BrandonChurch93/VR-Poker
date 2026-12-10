@@ -1,0 +1,104 @@
+tests/scene.sal.actions-props.test.ts exit 0 | Tests 5 passed (5) | disk 1763 9:18:45 AM
+tests/scene.sal.all-clips.test.ts exit 0 | Tests 3 passed (3) | disk 1763 9:19:04 AM
+tests/scene.sal.audio-and-perf.test.ts exit 0 | Tests 2 passed (2) | disk 1763 9:19:19 AM
+tests/scene.sal.b1000-cigar-return.test.ts exit 0 | Tests 1 passed (1) | disk 1763 9:19:24 AM
+tests/scene.sal.b1000-rest-hand.test.ts exit 0 | Tests 2 passed (2) | disk 1763 9:19:29 AM
+tests/scene.sal.b1197-cut-sip.test.ts exit 0 | Tests 2 passed (2) | disk 1763 9:19:31 AM
+tests/scene.sal.b1813-sip1-looks.test.ts exit 0 | Tests 6 passed (6) | disk 1763 9:19:35 AM
+tests/scene.sal.b2518-brow-fold-nostril.test.ts exit 0 | Tests 3 passed (3) | disk 1763 9:19:37 AM
+tests/scene.sal.b2763-eyeball-radial-guard.test.ts exit 0 | Tests 3 passed (3) | disk 1763 9:19:38 AM
+tests/scene.sal.b707-sip-look.test.ts exit 0 | Tests 16 passed (16) | disk 1763 9:26:35 AM
+tests/scene.sal.b720-hand-rule.test.ts exit 0 | Tests 5 passed (5) | disk 1763 9:27:22 AM
+tests/scene.sal.b798-holdsteps.test.ts exit 0 | Tests 4 passed (4) | disk 1763 9:27:53 AM
+tests/scene.sal.b931-gather.test.ts exit 0 | Tests 6 passed (6) | disk 1763 9:28:33 AM
+tests/scene.sal.befores-keep.test.ts exit 0 | Tests 2 passed (2) | disk 1763 9:28:36 AM
+tests/scene.sal.befores-knocks.test.ts exit 0 | Tests 1 passed (1) | disk 1763 9:28:43 AM
+tests/scene.sal.body-wholestep.test.ts exit 1 | Tests 7 failed | 20 passed (27) | disk 1762 9:35:29 AM
+tests/scene.sal.cigar-drawn.test.ts exit 0 | Tests 7 passed (7) | disk 1748 9:43:23 AM
+tests/scene.sal.collar-cap.test.ts exit 0 | Tests 4 passed (4) | disk 1748 9:43:32 AM
+tests/scene.sal.collar-yield-edges.test.ts exit 0 | Tests 2 passed (2) | disk 1748 9:43:34 AM
+tests/scene.sal.collar.test.ts exit 0 | Tests 3 passed (3) | disk 1748 9:43:35 AM
+tests/scene.sal.concurrency.test.ts exit 0 | Tests 2 passed (2) | disk 1748 9:43:44 AM
+tests/scene.sal.draw-cost.test.ts exit 0 | Tests 5 passed (5) | disk 1748 9:48:14 AM
+tests/scene.sal.ended-pace.test.ts exit 0 | Tests 5 passed (5) | disk 1748 9:48:17 AM
+tests/scene.sal.engine-integration.test.ts exit 0 | Tests 2 passed (2) | disk 1748 9:50:07 AM
+tests/scene.sal.fold1-one-track.test.ts exit 0 | Tests 1 passed (1) | disk 1748 9:50:10 AM
+tests/scene.sal.handsteps.test.ts exit 0 | Tests 10 passed (10) | disk 1748 9:51:29 AM
+tests/scene.sal.head-cost.test.ts exit 0 | Tests 16 passed (16) | disk 1748 9:51:58 AM
+tests/scene.sal.head-nod.test.ts exit 0 | Tests 6 passed (6) | disk 1748 9:52:24 AM
+tests/scene.sal.head-seat.test.ts exit 0 | Tests 2 passed (2) | disk 1748 9:53:01 AM
+tests/scene.sal.head-serve.test.ts exit 0 | Tests 2 passed (2) | disk 1748 9:53:08 AM
+tests/scene.sal.head-slice.test.ts exit 0 | Tests 25 passed (25) | disk 1748 9:54:09 AM
+tests/scene.sal.head-takeoff-calledoff.test.ts exit 0 | Tests 6 passed (6) | disk 1748 9:54:15 AM
+tests/scene.sal.head-takeoff.test.ts exit 0 | Tests 2 passed (2) | disk 1748 9:54:22 AM
+tests/scene.sal.headsteps.test.ts exit 0 | Tests 2 passed (2) | disk 1748 9:54:30 AM
+tests/scene.sal.headsum-once.test.ts exit 0 | Tests 4 passed (4) | disk 1748 9:55:04 AM
+tests/scene.sal.idle-sipcut.test.ts exit 1 | Tests 4 failed | 2 passed (6) | disk 1748 9:56:09 AM
+tests/scene.sal.idle-start.test.ts exit 0 | Tests 7 passed (7) | disk 1748 9:59:23 AM
+tests/scene.sal.jaw-open-parity.test.ts exit 0 | Tests 3 passed (3) | disk 1748 9:59:25 AM
+tests/scene.sal.joined.test.ts exit 0 | Tests 14 passed (14) | disk 1748 9:59:47 AM
+tests/scene.sal.k4-brow-and-skin.test.ts exit 0 | Tests 4 passed (4) | disk 1748 9:59:49 AM
+tests/scene.sal.laugh-line-at-start.test.ts exit 0 | Tests 3 passed (3) | disk 1748 10:00:00 AM
+tests/scene.sal.laugh-look.test.ts exit 0 | Tests 9 passed (9) | disk 1748 10:01:16 AM
+tests/scene.sal.laugh-stop-headstep.test.ts exit 0 | Tests 4 passed (4) | disk 1748 10:01:29 AM
+tests/scene.sal.lid-edge-and-glint.test.ts exit 0 | Tests 8 passed (8) | disk 1748 10:01:32 AM
+tests/scene.sal.lifecycle.test.ts exit 0 | Tests 4 passed (4) | disk 1748 10:01:49 AM
+tests/scene.sal.lip-rim.test.ts exit 1 | Tests 1 failed | 5 passed (6) | disk 1748 10:01:50 AM
+tests/scene.sal.lip-seam-parity.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:01:52 AM
+tests/scene.sal.loading.test.ts exit 0 | Tests 7 passed (7) | disk 1748 10:01:54 AM
+tests/scene.sal.money-top-landing.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:01:55 AM
+tests/scene.sal.mouth-drawn.test.ts exit 0 | Tests 4 passed (4) | disk 1748 10:02:20 AM
+tests/scene.sal.pbr-and-budget.test.ts exit 0 | Tests 4 passed (4) | disk 1748 10:02:26 AM
+tests/scene.sal.pitch30-clearance.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:03:09 AM
+tests/scene.sal.places.test.ts exit 0 | Tests 3 passed (3) | disk 1748 10:03:12 AM
+tests/scene.sal.plainchange.test.ts exit 0 | Tests 4 passed (4) | disk 1748 10:03:17 AM
+tests/scene.sal.played.test.ts exit 0 | Tests 7 passed (7) | disk 1748 10:03:19 AM
+tests/scene.sal.rough-albedo-card.test.ts exit 0 | Tests 1 passed (1) | disk 1748 10:03:20 AM
+tests/scene.sal.rough-cull.test.ts exit 0 | Tests 1 passed (1) | disk 1748 10:03:21 AM
+tests/scene.sal.rough-lid-dots-and-crease.test.ts exit 1 | Tests 2 failed | 1 passed (3) | disk 1748 10:03:23 AM
+tests/scene.sal.rough-shape-parity.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:03:24 AM
+tests/scene.sal.serve-step.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:03:43 AM
+tests/scene.sal.serve.test.ts exit 0 | Tests 10 passed (10) | disk 1748 10:04:30 AM
+tests/scene.sal.sip-glass.test.ts exit 0 | Tests 5 passed (5) | disk 1748 10:04:50 AM
+tests/scene.sal.slerp-alias.test.ts exit 0 | Tests 1 passed (1) | disk 1748 10:04:52 AM
+tests/scene.sal.slice-keys.test.ts exit 0 | Tests 1 passed (1) | disk 1748 10:04:55 AM
+tests/scene.sal.smoke-stress.test.ts exit 0 | Tests 4 passed (4) | disk 1748 10:05:09 AM
+tests/scene.sal.smoke-track.test.ts exit 0 | Tests 3 passed (3) | disk 1748 10:05:14 AM
+tests/scene.sal.smokecaption.test.ts exit 0 | Tests 8 passed (8) | disk 1748 10:05:19 AM
+tests/scene.sal.steptalk.test.ts exit 0 | Tests 6 passed | 3 expected fail (9) | disk 1748 10:05:20 AM
+tests/scene.sal.sync-fan.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:05:37 AM
+tests/scene.sal.takeoff-fingers.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:05:44 AM
+tests/scene.sal.takeoff-onehold.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:05:56 AM
+tests/scene.sal.takeoff-slide.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:06:02 AM
+tests/scene.sal.takeoff.test.ts exit 0 | Tests 3 passed (3) | disk 1748 10:06:04 AM
+tests/scene.sal.tier-switch.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:06:13 AM
+tests/scene.sal.transitions.test.ts exit 0 | Tests 5 passed (5) | disk 1748 10:06:33 AM
+tests/scene.sal.vr-and-resilience.test.ts exit 0 | Tests 3 passed (3) | disk 1748 10:06:39 AM
+tests/scene.sal.walkhome-cutters.test.ts exit 0 | Tests 34 passed (34) | disk 1748 10:09:34 AM
+tests/scene.sal.walkhome-seeds.test.ts exit 0 | Tests 11 passed (11) | disk 1748 10:13:27 AM
+tests/scene.sal.walkhome-table.test.ts exit 0 | Tests 1 passed (1) | disk 1748 10:13:36 AM
+tests/scene.sal.walkhome.test.ts exit 0 | Tests 4 passed (4) | disk 1748 10:13:47 AM
+tests/scene.sal.wrist.test.ts exit 0 | Tests 3 passed (3) | disk 1748 10:13:53 AM
+tests/scene.sal.wristjump.test.ts exit 0 | Tests 5 passed (5) | disk 1748 10:14:20 AM
+tests/world.sal.bodymask.test.ts exit 1 | Tests 1 failed | 3 passed (4) | disk 1748 10:14:53 AM
+tests/world.sal.bodymask.whole.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:15:40 AM
+tests/world.sal.browband.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:15:42 AM
+tests/world.sal.eyewhite.test.ts exit 0 | Tests 2 passed (2) | disk 1748 10:15:43 AM
+tests/world.sal.sockets.test.ts exit 0 | Tests 8 passed | 5 expected fail (13) | disk 1748 10:17:15 AM
+tests/scene.sal.b2611-brow-holes.browser.test.ts exit 0 | Tests 4 passed (4) | disk 1748 10:21:24 AM
+tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts exit 0 | Tests 4 passed (4) | disk 1748 10:23:18 AM
+tests/scene.sal.b2701-iris-lower-arc.browser.test.ts exit 1 | Tests 2 failed (2) | disk 1748 10:25:14 AM
+tests/scene.sal.b2712-laugh-pupil-hidden.browser.test.ts exit 0 | Tests 2 passed (2) | disk 1736 10:30:27 AM
+tests/scene.sal.blink-slit.browser.test.ts exit 0 | Tests 1 passed (1) | disk 1736 10:32:52 AM
+tests/scene.sal.closed-lid-colour.browser.test.ts exit 0 | Tests 1 passed (1) | disk 1736 10:34:49 AM
+tests/scene.sal.closed-lid-spread.browser.test.ts exit 0 | Tests 1 passed (1) | disk 1736 10:36:26 AM
+tests/scene.sal.collar-fold-dark.browser.test.ts exit 0 | Tests 1 passed | 1 expected fail (2) | disk 1736 10:38:05 AM
+tests/scene.sal.collar.browser.test.ts exit 0 | Tests 8 passed | 1 expected fail (9) | disk 1736 10:40:18 AM
+tests/scene.sal.eye-glint.browser.test.ts exit 0 | Tests 6 passed | 2 expected fail (8) | disk 1736 10:49:43 AM
+tests/scene.sal.eyewhite-film.browser.test.ts exit 0 | Tests 1 passed (1) | disk 1736 10:52:00 AM
+tests/scene.sal.laugh-flap.browser.test.ts exit 0 | Tests 1 passed (1) | disk 1736 10:54:06 AM
+tests/scene.sal.lid-rim.browser.test.ts exit 1 | Tests 1 failed (1) | disk 1736 10:57:05 AM
+tests/scene.sal.lower-lip-step.browser.test.ts exit 1 | Tests 1 failed (1) | disk 1736 10:59:42 AM
+tests/scene.sal.rough-lid-wedge-block.browser.test.ts exit 0 | Tests 1 passed (1) | disk 1736 11:01:15 AM
+tests/scene.sal.under-eye-color.browser.test.ts exit 0 | Tests 2 passed (2) | disk 1736 11:04:50 AM
+tests/scene.sal.whole-blink.browser.test.ts exit 0 | Tests 1 passed (1) | disk 1736 11:07:30 AM

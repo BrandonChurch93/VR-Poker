@@ -1,0 +1,48 @@
+KA away rough seed 7: landing (-35.9, -465.7), nearest of his money 201.3 away, the way from it (0.844, -0.537); 22 pieces
+KA abs rough seed 7: action from 72516; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs rough seed 7 SET 0 as it stands: (f) 0 (g) 1; by ages 29-58 0/0, 59-84 0/0; ticks 1 [5]; wrist 41.1/15.0/32.5 over 0; miss 0.2 at 15; from the keys' ride 0.0 at 48; hold's step 20.5 at 44; elbow's step 106.4 at 2, under 1, lowest -3.9; forearm under 0; least bone 23.3
+KA bones rough seed 7 SET 0 (f) by bone: none
+KA away film seed 7: landing (-35.9, -465.7), nearest of his money 201.3 away, the way from it (0.844, -0.537); 22 pieces
+KA abs film seed 7: action from 72516; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs film seed 7 SET 0 as it stands: (f) 0 (g) 1; by ages 29-58 0/0, 59-84 0/0; ticks 1 [5]; wrist 41.1/15.0/32.5 over 0; miss 0.2 at 15; from the keys' ride 0.0 at 48; hold's step 20.5 at 44; elbow's step 106.4 at 2, under 1, lowest -3.9; forearm under 0; least bone 23.3
+KA bones film seed 7 SET 0 (f) by bone: none
+KA away rough seed 3: landing (-35.9, -465.7), nearest of his money 202.4 away, the way from it (0.851, -0.526); 24 pieces
+KA abs rough seed 3: action from 101164; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs rough seed 3 SET 0 as it stands: (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 43.6/15.0/32.5 over 0; miss 28.6 at 29; from the keys' ride 28.6 at 29; hold's step 31.2 at 8; elbow's step 98.1 at 2, under 0, lowest 6.1; forearm under 0; least bone 75.2
+KA bones rough seed 3 SET 0 (f) by bone: none
+KA away film seed 3: landing (-35.9, -465.7), nearest of his money 202.4 away, the way from it (0.851, -0.526); 24 pieces
+KA abs film seed 3: action from 101164; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs film seed 3 SET 0 as it stands: (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 43.6/15.0/32.5 over 0; miss 28.6 at 29; from the keys' ride 28.6 at 29; hold's step 31.2 at 8; elbow's step 98.1 at 2, under 0, lowest 6.1; forearm under 0; least bone 75.2
+KA bones film seed 3 SET 0 (f) by bone: none
+KA away rough seed 11: landing (-35.9, -465.7), nearest of his money 131.0 away, the way from it (0.657, -0.754); 27 pieces
+KA abs rough seed 11: action from 39824; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs rough seed 11 SET 0 as it stands: (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 45.0/15.0/32.5 over 0; miss 0.4 at 11; from the keys' ride 0.0 at 48; hold's step 56.3 at 4; elbow's step 413.9 at 12, under 0, lowest 13.3; forearm under 0; least bone 60.0
+KA bones rough seed 11 SET 0 (f) by bone: none
+KA away film seed 11: landing (-35.9, -465.7), nearest of his money 131.0 away, the way from it (0.657, -0.754); 27 pieces
+KA abs film seed 11: action from 39824; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs film seed 11 SET 0 as it stands: (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 45.0/15.0/32.5 over 0; miss 0.4 at 11; from the keys' ride 0.0 at 48; hold's step 56.3 at 4; elbow's step 413.9 at 12, under 0, lowest 13.3; forearm under 0; least bone 60.0
+KA bones film seed 11 SET 0 (f) by bone: none
+KA away rough seed 13: landing (-35.9, -465.7), nearest of his money 205.0 away, the way from it (0.832, -0.555); 2 pieces
+KA abs rough seed 13: action from 52752; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs rough seed 13 SET 0 as it stands: (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 45.0/15.0/32.5 over 0; miss 0.0 at 48; from the keys' ride 0.0 at 48; hold's step 27.1 at 9; elbow's step 175.5 at 15, under 2, lowest -27.3; forearm under 0; least bone 101.5
+KA bones rough seed 13 SET 0 (f) by bone: none
+KA away film seed 13: landing (-35.9, -465.7), nearest of his money 205.0 away, the way from it (0.832, -0.555); 2 pieces
+KA abs film seed 13: action from 52752; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs film seed 13 SET 0 as it stands: (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 45.0/15.0/32.5 over 0; miss 0.0 at 48; from the keys' ride 0.0 at 48; hold's step 27.1 at 9; elbow's step 175.5 at 15, under 2, lowest -27.3; forearm under 0; least bone 101.5
+KA bones film seed 13 SET 0 (f) by bone: none
+KA away rough seed 12: landing (-35.9, -465.7), nearest of his money 131.0 away, the way from it (0.657, -0.754); 50 pieces
+KA abs rough seed 12: action from 64888; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs rough seed 12 SET 0 as it stands: (f) 0 (g) 2; by ages 29-58 0/0, 59-84 0/0; ticks 2 [14,16]; wrist 45.0/15.0/32.5 over 0; miss 0.1 at 17; from the keys' ride 0.0 at 48; hold's step 25.9 at 9; elbow's step 125.4 at 83, under 0, lowest 13.2; forearm under 0; least bone 37.9
+KA bones rough seed 12 SET 0 (f) by bone: none
+KA away film seed 12: landing (-35.9, -465.7), nearest of his money 131.0 away, the way from it (0.657, -0.754); 50 pieces
+KA abs film seed 12: action from 64888; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs film seed 12 SET 0 as it stands: (f) 0 (g) 11; by ages 29-58 0/0, 59-84 0/0; ticks 3 [14,15,16]; wrist 45.0/15.0/32.5 over 0; miss 0.1 at 17; from the keys' ride 0.0 at 48; hold's step 25.9 at 9; elbow's step 125.4 at 83, under 0, lowest 13.2; forearm under 0; least bone 37.9
+KA bones film seed 12 SET 0 (f) by bone: none
+KA away rough seed 14: landing (-35.9, -465.7), nearest of his money 203.0 away, the way from it (0.843, -0.537); 18 pieces
+KA abs rough seed 14: action from 29472; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs rough seed 14 SET 0 as it stands: (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 39.1/15.0/32.5 over 0; miss 0.3 at 11; from the keys' ride 0.0 at 48; hold's step 53.8 at 5; elbow's step 446.4 at 11, under 0, lowest 13.5; forearm under 0; least bone 98.5
+KA bones rough seed 14 SET 0 (f) by bone: none
+KA away film seed 14: landing (-35.9, -465.7), nearest of his money 203.0 away, the way from it (0.843, -0.537); 18 pieces
+KA abs film seed 14: action from 29472; 85 drawings; 1 sets (ages 0 to 29 of the arm's sets are read on set 0 alone and carried to every set)
+KA abs film seed 14 SET 0 as it stands: (f) 0 (g) 0; by ages 29-58 0/0, 59-84 0/0; ticks 0; wrist 39.1/15.0/32.5 over 0; miss 0.3 at 11; from the keys' ride 0.0 at 48; hold's step 53.8 at 5; elbow's step 446.4 at 11, under 0, lowest 13.5; forearm under 0; least bone 98.5
+KA bones film seed 14 SET 0 (f) by bone: none

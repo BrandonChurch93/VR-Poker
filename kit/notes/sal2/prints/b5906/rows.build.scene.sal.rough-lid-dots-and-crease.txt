@@ -1,0 +1,9 @@
+MEASURED B2474 (3)(a) rough outer upper lid: R(dip>6=1, maxDip=45.7, minLum=83.8, med=130.9, normP95=3.2) L(dip>6=5, maxDip=45.5, minLum=82.7, med=130.9, normP95=3.2)
+MEASURED B2474 (3)(b) upper-lid meeting rim: film L(p10=75.9, med=124.6, contrast=48.8) R(p10=87.7, med=125.4, contrast=37.7) | rough L(min=87.3, p10=87.3, med=130.9, contrast=43.5) R(min=129.7, p10=129.7, med=130.8, contrast=1.1)
+MEASURED B2474 (3)(c) film 1x seat openings: w=0.00(L=3px/9.74mm, R=3.18px/10.32mm) w=0.25(L=2.21px/7.18mm, R=2.37px/7.71mm) w=0.50(L=1.43px/4.63mm, R=1.53px/4.98mm) w=0.75(L=0.64px/2.07mm, R=0.69px/2.25mm) w=1.00(L=0px/0mm, R=0px/0mm)
+MEASURED B2474 (3)(c) rough 1x seat openings: w=0.00(L=2.98px/9.69mm, R=2.62px/8.52mm) w=0.25(L=2.23px/7.23mm, R=1.93px/6.27mm) w=0.50(L=1.46px/4.75mm, R=1.24px/4.02mm) w=0.75(L=0.7px/2.27mm, R=0.54px/1.77mm) w=1.00(L=0px/0mm, R=0px/0mm)
+     × B2474 (3)(a): rough outer upper-lid albedo has 0 dark dot dips (> 6 lum below 5x5 median) and smooth normals (p95 <= 30)
+     × B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contrast >= 28 lum, min >= 45 lum)
+     ✓ B2474 (3)(c): seat-distance (1x = 70 deg) eye opening decreases monotonically across w = 0.25, 0.50, 0.75, 1.00 on both tiers
+AssertionError: rough R outer upper lid dark dot px (dip > 6 lum): expected 1 to be +0 // Object.is equality
+AssertionError: rough R rim p10 lum: expected 129.6586 to be less than or equal to 98

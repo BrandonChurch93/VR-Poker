@@ -1,0 +1,6 @@
+MEASURED B3181 (3) F1.03 f124 film: span=177px drop8=12px (bar <= 7.9px) rms=3.2px (bar <= 1.19px) step1=2px steps>=3px=0 climb=0px
+MEASURED B3181 (3) D2.10 f9 film: span=175px drop8=12px (bar <= 7.8px) rms=2.14px (bar <= 1.18px) step1=12px steps>=3px=7 climb=6px
+MEASURED B3181 (3) F1.03 f124 rough: span=170px drop8=11px (bar <= 7.6px) rms=2.65px (bar <= 1.14px) step1=2px steps>=3px=0 climb=1px
+MEASURED B3181 (3) D2.10 f9 rough: span=171px drop8=13px (bar <= 7.7px) rms=1.72px (bar <= 1.15px) step1=2px steps>=3px=0 climb=15px
+     × steepest 8-column fall and RMS off best 2nd-degree curve stay within scaled copy bars (6 px / 0.9 px at 134 px span)
+AssertionError: F1.03 f124 film steepest 8-col fall: expected 12 to be less than or equal to 7.9

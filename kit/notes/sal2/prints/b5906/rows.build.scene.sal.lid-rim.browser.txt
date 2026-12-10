@@ -1,0 +1,6 @@
+MEASURED B1867 (4) rest: eyeR(vL) rough=187.1 vs film=200.9 (diff=-13.8), eyeL(vR) rough=188.0 vs film=204.3 (diff=-16.3)
+MEASURED B1867 (4) cards: eyeR(vL) rough=195.2 vs film=203.7 (diff=-8.4), eyeL(vR) rough=193.2 vs film=207.6 (diff=-14.4)
+MEASURED B1867 (4) blink_half: eyeR(vL) rough=177.2 vs film=178.7 (diff=-1.5), eyeL(vR) rough=189.5 vs film=174.2 (diff=+15.3)
+     × at rest, look at his cards, and blink half, rough lower-lid rim lightest px is at most 15 levels above film on both eyes
+AssertionError: expected [ Array(1) ] to deeply equal []
++   "blink_half eyeL(vR): rough 189.5 > film 174.2 + 15 (diff +15.3)",

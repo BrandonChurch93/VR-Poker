@@ -1,0 +1,13 @@
+MEASURED B1705 (3)(a) film: {
+MEASURED B1705 (3)(a) rough: {
+MEASURED B1705 (3)(b) film: {
+MEASURED B1705 (3)(b) rough: {
+MEASURED B1705 (3)(c) film: { islandCount: 0, standingApartCount: 0, maxJaw1SepMm: 0 }
+MEASURED B1705 (3)(c) rough: { islandCount: 0, standingApartCount: 0, maxJaw1SepMm: 0 }
+     × film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 334 of 767 within 3 mm)
+     ✓ rough: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 294 of 756 within 3 mm)
+     ✓ film: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak
+     ✓ rough: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak
+     ✓ film: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1
+     ✓ rough: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1
+AssertionError: expected 3.19 to be less than or equal to 3
