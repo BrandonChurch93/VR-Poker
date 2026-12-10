@@ -214,6 +214,29 @@ describe("what a use of a bought thing makes", () => {
     expect(seen(cracker)).toBe(true);
   });
 
+  // THE STRING ON THE CRACKER'S OWN TICK (the lead's B5676 (2), Dec 9, 2026). The row above reads the string from
+  // the tick after T, as it always has. This row reads it on T itself: from before the naming to after that step.
+  it("the string of firecrackers does not move on the tick a cracker is made off it (1e-6 m), nor on the 180 ticks after", () => {
+    const n = night();
+    n.step(3);
+    const string = n.lay("bought.2", "firecrackers", -0.2, 0.1);
+    n.step(30);
+    const before = [string.p[0], string.p[1], string.p[2]];
+    const turnBefore = [...string.q];
+    n.world.shop.made = [{ id: "made.2", kind: "firecracker", count: 1, from: "bought.2" }];
+    // Tick T.
+    n.step(1);
+    const onT = Math.hypot(string.p[0] - before[0], string.p[1] - before[1], string.p[2] - before[2]);
+    const turned = Math.max(...string.q.map((v, i) => Math.abs(v - turnBefore[i])));
+    const after = [string.p[0], string.p[1], string.p[2]];
+    n.step(180);
+    const later = Math.hypot(string.p[0] - after[0], string.p[1] - after[1], string.p[2] - after[2]);
+    const cracker = thingById(n.world.things, "made.2")!;
+    console.log(`MEASURED, one cracker made off a string at rest on the felt: on tick T the string's middle moved ${(onT * 1000).toFixed(2)} mm (${((string.p[0] - before[0]) * 1000).toFixed(2)} mm along x, ${((string.p[1] - before[1]) * 1000).toFixed(2)} mm up, ${((string.p[2] - before[2]) * 1000).toFixed(2)} mm along z, to the end of the read) and its turn's numbers by ${turned.toFixed(6)} at the most; on the 180 ticks after it moved ${(later * 1000).toFixed(4)} mm; the gap between the cracker's outline and the string's, seen from above, is then ${(gapBetween(footprintOf(cracker), footprintOf(string)) * 1000).toFixed(2)} mm`);
+    expect(onT, "the string's middle on tick T, in metres").toBeLessThan(1e-6);
+    expect(later, "the string's middle on the 180 ticks after T, in metres").toBeLessThan(1e-6);
+  });
+
   it("a row makes nothing when it names no kind of the table's, no thing in the world, no count, or an id already made; and never more than nine", () => {
     const n = night();
     n.step(3);
