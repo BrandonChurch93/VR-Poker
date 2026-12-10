@@ -1,0 +1,160 @@
+// THE KEYS' PART (the lead's B5479 (5) and B5500 (2), Dec 9, 2026; a SCRATCH row for a scratch build).
+//
+// On a night the player loses with his keys staked, the dealer takes them: the puppet's action "take the keys"
+// (1.2 s, 72 ticks; the mark "grab" at 0.4 and "release" at 0.8). The table lays the staked keys 70 mm nearer
+// the dealer than the pot's middle (the lead's B5503; src/scenes/table/keysend.ts, the first table's builder's)
+// and begins their way to the dealer's money as HIS move (kind "keys") two ticks before the grab mark. Built Sal
+// had no part for it (PLAYED.md: NONE): his scene's giver answered nothing, so the keys went alone.
+//
+// The lead's bar, in his words: "no tick shows the keys moving with no hand at them." Read here on the night
+// itself (night.first, seed 3, the made-up player), film and rough, with the built man's own giver registered
+// as the game registers it and the built man drawn on every tick from keys_lost to 24 ticks after the action:
+//   (a) the table has steps of his hand for the move: not null, not a move that goes alone; the touch within 4
+//       ticks of the grab mark and not before the move's first tick; the let go within 4 ticks of the release mark;
+//   (b) as drawn by the table (drawnOnMove) the keys stand till the touch and ride on every tick from the touch
+//       to the let go;
+//   (c) on every tick the drawn keys moved, his drawn right hold is no further from them than STEPS.touchMostM
+//       (30 mm); and at the touch it is no further than that from where they lie;
+//   (d) his drawn right hold steps no more than STEPS.stepMostM (60 mm) in a tick, the way in and the way home too.
+// Printed, no bar: the lowest right-hand bone over the felt; how far the hold is from where it rested, at the end.
+import * as THREE from "three";
+import { afterEach, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config, clockNumbers } from "../src/core/config";
+import type { Thing, Vec3, World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { marksOf } from "../src/scenes/sal/puppet/api";
+import { STEPS, forgetNoSteps } from "../src/scenes/table/handsteps";
+import { TABLE } from "../src/scenes/table/layout";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+
+const ACTION = "take the keys";
+const EPS_M = 0.000001;
+const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+const mm = (p: readonly number[]) => `(${p.map((x) => (x * 1000).toFixed(1)).join(", ")})`;
+const shown = (world: World, kind: string) => (world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === kind);
+
+const takeAway: (() => void)[] = [];
+afterEach(() => {
+  while (takeAway.length) takeAway.pop()!();
+  forgetNoSteps();
+});
+
+describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the keys he takes", () => {
+  for (const tier of ["film", "rough"] as const) {
+    it.skipIf(!builtOnDisk(tier))(`${tier}: night.first, seed 3: no tick shows the keys moving with no hand at them`, async () => {
+      await readTheList();
+      const tickHz = clockNumbers(config).tickHz;
+      const man = await joinFromDisk(tier);
+      seatSal(man, config);
+      takeAway.push(registerSalHandSteps(man, config));
+      const night = startNight({ preset: "night.first", seed: 3, mode: "capture", autoplay: true });
+      const world = night.engine.world as World;
+      const keysOf = (): Thing => (world.things.list as Thing[]).find((t) => t && t.kind === "keys")!;
+      let lost = -1;
+      for (let i = 0; i < 400_000 && !world.game.over; i++) {
+        night.engine.step(1);
+        if (shown(world, "keys_lost")) { lost = world.tick; break; }
+      }
+      expect(lost, "keys_lost was shown").toBeGreaterThan(0);
+      const lay: Vec3 = [keysOf().p[0], keysOf().p[1], keysOf().p[2]];
+      const handBones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|pinky/.test(o.name));
+      const hold = new THREE.Vector3();
+      const v = new THREE.Vector3();
+      let since = -1, until = -1, grab = -1, release = -1, first = -1, touch = -1, letGo = -1, alone = false, asked = false;
+      let wasDrawn: Vec3 = lay, wasHold: Vec3 | null = null, restHold: Vec3 | null = null;
+      let moved = 0, movedFar = 0, moveGap = 0, moveGapAt = -1, touchGap = NaN, letGoGap = NaN, stepMost = 0, stepAt = -1, rides = 0, low = Infinity, lowAt = -1, lowName = "", endGap = NaN, landed = -1;
+      const early: string[] = [];
+      const notRiding: string[] = [];
+      const noHand: string[] = [];
+      let to: Vec3 = [NaN, NaN, NaN];
+      for (let i = 0; i < 2000 && !world.game.over; i++) {
+        const tick = world.tick;
+        const k = keysOf();
+        const sal = world.men.Sal!;
+        if (since < 0 && sal.action === ACTION) {
+          since = sal.actionSince;
+          until = sal.actionUntil;
+          const marks = marksOf(sal, "Sal");
+          grab = marks.find((m) => m.mark === "grab")?.tick ?? -1;
+          release = marks.find((m) => m.mark === "release")?.tick ?? -1;
+        }
+        if (first < 0 && k.data.mvSeat === "Sal" && k.data.mvKind === "keys") first = Number(k.data.mvFirst);
+        if (first >= 0 && !asked && typeof k.data.mvSince === "number") {
+          asked = true;
+          const on = stepsOnMove(world.things.list as Thing[], k);
+          if (on) {
+            alone = on.alone === true;
+            touch = on.steps.touch;
+            letGo = on.steps.letGo;
+            to = on.move.to;
+          }
+        }
+        const d = drawnOnMove(world, k, tick);
+        const drawn: Vec3 = d ? [d.p[0], d.p[1], d.p[2]] : [k.p[0], k.p[1], k.p[2]];
+        man.drawAt(world, tick);
+        man.root.updateMatrixWorld(true);
+        man.body.holds.R.getWorldPosition(hold);
+        const h: Vec3 = [hold.x, hold.y, hold.z];
+        if (!restHold) restHold = h;
+        if (wasHold) {
+          const s = far(h, wasHold);
+          if (s > stepMost) { stepMost = s; stepAt = tick; }
+        }
+        const gap = far(h, drawn);
+        if (far(drawn, wasDrawn) > EPS_M) {
+          moved++;
+          if (gap > moveGap) { moveGap = gap; moveGapAt = tick; }
+          if (gap > STEPS.touchMostM + EPS_M) {
+            movedFar++;
+            if (noHand.length < 6) noHand.push(`tick ${tick}: the keys at ${mm(drawn)}, his hold ${(gap * 1000).toFixed(1)} mm from them`);
+          }
+        }
+        if (touch >= 0 && touch < Number.MAX_SAFE_INTEGER) {
+          if (tick < touch && far(drawn, lay) > EPS_M) early.push(`tick ${tick}: ${(far(drawn, lay) * 1000).toFixed(2)} mm off their place, ${touch - tick} ticks before the touch`);
+          if (tick === touch) touchGap = far(h, lay);
+          if (tick === letGo) letGoGap = far(h, to);
+          if (tick >= touch && tick <= letGo) {
+            if (d?.part === "rides") rides++;
+            else notRiding.push(`tick ${tick}: ${d ? d.part : "drawn as the world has it"}`);
+          }
+          if (landed < 0 && tick > letGo && far(drawn, to) <= EPS_M) landed = tick;
+        }
+        for (const o of handBones) {
+          const y = o.getWorldPosition(v).y;
+          if (y < low) { low = y; lowAt = tick; lowName = o.name; }
+        }
+        wasDrawn = drawn;
+        wasHold = h;
+        if (since >= 0 && tick >= until + 24) { endGap = far(h, restHold); break; }
+        night.engine.step(1);
+      }
+      const end = keysOf();
+      console.log(
+        `KEYS' PART ${tier}, seed 3: keys_lost shown ${lost}, the keys lying at ${mm(lay)}; "take the keys" ${since} to ${until}, the grab mark ${grab}, the release mark ${release}; the move's first tick ${first}; ` +
+          `the giver's touch ${touch < 0 ? "none" : touch}, let go ${letGo < 0 ? "none" : letGo}${alone ? " (a move that goes ALONE)" : ""}, to ${mm(to)}; ` +
+          `ticks the drawn keys moved ${moved}, of them with his hold over ${(STEPS.touchMostM * 1000).toFixed(0)} mm from them ${movedFar}, the furthest ${(moveGap * 1000).toFixed(1)} mm at tick ${moveGapAt}; ` +
+          `at the touch his hold ${(touchGap * 1000).toFixed(1)} mm from where they lie, at the let go ${(letGoGap * 1000).toFixed(1)} mm from their place; riding ${rides} of ${touch >= 0 ? letGo - touch + 1 : 0} ticks; drawn landed at tick ${landed}; ` +
+          `his hold's largest step ${(stepMost * 1000).toFixed(1)} mm at tick ${stepAt}; the lowest right-hand bone ${lowName} ${((low - TABLE.feltY) * 1000).toFixed(1)} mm over the felt at tick ${lowAt}; ` +
+          `at tick ${world.tick} his hold ${(endGap * 1000).toFixed(1)} mm from where it was at keys_lost; the keys then at ${mm(end.p)}, owner ${String(end.owner)}`,
+      );
+      expect(since, 'the dealer did "take the keys"').toBeGreaterThan(0);
+      expect(first, "the table began the keys' way as his move").toBeGreaterThan(0);
+      expect(touch, "(a) the table has steps of his hand for the move").toBeGreaterThanOrEqual(first);
+      expect(alone, "(a) and not a move that goes alone").toBe(false);
+      expect(Math.abs(touch - grab), "(a) the touch within 4 ticks of the grab mark").toBeLessThanOrEqual(4);
+      expect(Math.abs(letGo - release), "(a) the let go within 4 ticks of the release mark").toBeLessThanOrEqual(4);
+      expect(early, "(b) as drawn the keys stand till the touch").toEqual([]);
+      expect(notRiding, "(b) and ride on every tick from the touch to the let go").toEqual([]);
+      expect(rides, "(b) riding ticks").toBe(letGo - touch + 1);
+      expect(moved, "the drawn keys moved").toBeGreaterThan(0);
+      expect(noHand, "(c) no tick shows the keys moving with no hand at them").toEqual([]);
+      expect(movedFar, "(c) the count of such ticks").toBe(0);
+      expect(touchGap, "(c) at the touch his hold is at the keys").toBeLessThanOrEqual(STEPS.touchMostM + EPS_M);
+      expect(stepMost, "(d) his hold's largest step in a tick").toBeLessThanOrEqual(STEPS.stepMostM + EPS_M);
+    }, 300_000);
+  }
+});
