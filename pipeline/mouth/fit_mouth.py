@@ -568,6 +568,14 @@ def main():
     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
     if "upperShiftMm" in fit:                                # a fit without the knob is left byte for byte as it was
         V[upper_rows] += np.array(fit["upperShiftMm"], float)
+    # upperShiftMmByTier {tier: [x, y, z]}: on that tier alone the upper row and its gum go that much further, the
+    # piece's own millimetres, on top of upperShiftMm (B4178 (4)(ii): a head whose film lip stands lower over the row
+    # than its rough lip does). The scale of `upperRow` is taken about the biting edge where both shifts leave it.
+    # A fit without the knob, or a tier it does not name, is left byte for byte as it was.
+    ust = (fit.get("upperShiftMmByTier") or {}).get(a.tier)
+    if ust is not None:
+        V[upper_rows] += np.array(ust, float)
+        report["upperShiftMmByTier"] = {a.tier: list(ust)}
     # tongueWide {"x": k, "upMm": u, "fromZ": z}: the tongue alone (part 3), in the piece's own frame, k times as wide
     # about its middle line and u mm up, both eased in over 6 mm behind the piece's z `fromZ` (without `fromZ`: the
     # whole tongue). A value one man's fit names, for a head whose rows stand wider than the piece's tongue fills
@@ -587,9 +595,12 @@ def main():
     # byte for byte as it was (tests/pipeline.mouth.bytes.test.ts).
     ur = fit.get("upperRow")
     if ur:
-        sh = np.array(fit.get("upperShiftMm", [0, 0, 0]), float)
+        sh = np.array(fit.get("upperShiftMm", [0, 0, 0]), float); ends_back = None
+        if ust is not None:
+            sh = sh + np.array(ust, float)
         V[upper_rows, 0] *= float(ur.get("x", 1.0))
         V[upper_rows, 1] = (V[upper_rows, 1] - sh[1]) * float(ur.get("y", 1.0)) + sh[1] + float(ur.get("upMm", 0.0))
+        y_base = V[:, 1].copy()                                  # the heights before the roots' and the ends' knobs, for `edgeByTier` alone
         # rootsByTier {tier: {"fromMm": y, "k": k}}: on that tier the row's heights over y (the piece's own millimetres
         # above the biting edge, before the scale) grow k times instead of `y` times, so that the roots stand nearer
         # the lip's edge. For a tier whose row has no points between its teeth's middle and their roots (rough: none
@@ -600,10 +611,94 @@ def main():
         if rb:
             ky = float(ur.get("y", 1.0)); f0 = float(rb["fromMm"]); up0 = float(ur.get("upMm", 0.0))
             y_now = V[upper_rows, 1] - sh[1] - up0; over = y_now > f0 * ky
-            y_now[over] = f0 * ky + (y_now[over] / ky - f0) * float(rb["k"])
+            kx = np.full(int(upper_rows.sum()), float(rb["k"]))
+            # "across" {"fromMm": x0, "toMm": x1}: the roots' k holds from the row's middle out to x0 (the piece's millimetres from
+            # its middle line, after `x`), and rises evenly to `y` at x1 and beyond: toward the row's ends, where this head's lip
+            # lifts higher over the teeth than at the middle, the roots stand as tall as without the knob, so that the gum above
+            # them stays behind the lip (B2941 (3)(b), (4)(a)). A tier's knob without "across" is left byte for byte as it was.
+            ac = rb.get("across")
+            if ac:
+                x0 = float(ac["fromMm"]); x1 = float(ac["toMm"]); t_ = np.clip((np.abs(V[upper_rows, 0]) - x0) / max(1e-9, x1 - x0), 0.0, 1.0)
+                kx = kx + (ky - kx) * t_
+            y_now[over] = f0 * ky + (y_now[over] / ky - f0) * kx[over]
+            # "across".upMm: the whole row and its gum stand that many millimetres higher at x1 and beyond, rising evenly from
+            # x0: the biting edge bows up toward the ends, as the copy's end teeth show shorter than its middle ones.
+            # "upMm" [a, b] (B3125): a at the side where the piece's x is under 0, b at the other, since the copy's lower edge
+            # rises more at one end than at the other. One number is both sides, byte for byte as it was.
+            # "upFromMm" x, "upToMm" x' and "upPower" p (B3141): the lift begins at x in place of x0, is whole at x' in place of
+            # x1 and rises as the p-th power of the way between, so that the biting edge can leave the level at the row's
+            # middle and at its ends as the copy's arc does. Absent, the lift runs from x0 to x1 evenly, byte for byte as it was.
+            tu = t_ if ac else None
+            if ac and ("upFromMm" in ac or "upToMm" in ac or "upPower" in ac):
+                u0 = float(ac.get("upFromMm", ac["fromMm"])); u1 = float(ac.get("upToMm", ac["toMm"]))
+                tu = np.clip((np.abs(V[upper_rows, 0]) - u0) / max(1e-9, u1 - u0), 0.0, 1.0) ** float(ac.get("upPower", 1.0))
+            if ac and isinstance(ac.get("upMm"), (list, tuple)):
+                y_now = y_now + np.where(V[upper_rows, 0] < 0, float(ac["upMm"][0]), float(ac["upMm"][1])) * tu
+            elif ac and ac.get("upMm"): y_now = y_now + float(ac["upMm"]) * tu
+            # "across"."ends" {"fromMm": x, "toMm": x', "upMm": [a, b], "backMm": [a, b], "power": p} (B3215 (4)(a)): a second
+            # ramp for the row's last teeth alone, 0 at x and whole at x' (the p-th power of the way between): the row and
+            # its gum stand upMm higher there, so that the end teeth show shorter under the lip, and backMm further back
+            # (toward the throat), so that they stand in behind the mouth's corner. One number is both sides; [a, b] is a
+            # where the piece's x is under 0 and b at the other side (fromMm, toMm and power may be [a, b] as well). A fit without "ends" is left byte for byte as it was.
+            en = ac.get("ends") if ac else None
+            if en:
+                both = lambda v: np.where(V[upper_rows, 0] < 0, float(v[0]), float(v[1])) if isinstance(v, (list, tuple)) else float(v)
+                te = np.clip((np.abs(V[upper_rows, 0]) - both(en["fromMm"])) / np.maximum(1e-9, both(en["toMm"]) - both(en["fromMm"])), 0.0, 1.0) ** both(en.get("power", 1.0))
+                if en.get("upMm"): y_now = y_now + both(en["upMm"]) * te
+                if en.get("backMm"): ends_back = both(en["backMm"]) * te
             V[upper_rows, 1] = y_now + sh[1] + up0
             report["upperRowRoots"] = {"tier": a.tier, **rb, "pointsOver": int(over.sum()), "ofTheRowAndItsGum": int(upper_rows.sum())}
+            if ac: report["upperRowRoots"]["rowAcrossMm"] = [round(float(V[upper_rows, 0].min()), 2), round(float(V[upper_rows, 0].max()), 2)]
         V[upper_rows, 2] = (V[upper_rows, 2] - sh[2]) * float(ur.get("z", 1.0)) + sh[2]
+        if ends_back is not None: V[upper_rows, 2] -= ends_back
+        # edgeByTier {tier: {"underMm": u, "teeth": n, "tipMm": t, "level": l, "notchMm": d, "wideMm": w, "flatMm": f,
+        # "stepMm": s}} (B3292 (1), (2)):
+        # the biting edge of the upper row, tooth by tooth (a tooth is one joined part of the piece's part 1; its edge is
+        # its points under u of the piece's own millimetres; `teeth` n: the n teeth nearest the middle line alone).
+        # `tipMm` t: no edge point of a tooth stands more than t under the middle (median) of its tooth's edge, so that a
+        # canine authored as one point is a tip as wide as its tooth. `level` l (0 to 1): the lift the knobs above give
+        # the edge's points (`across`, `ends`) is, by that share, the tooth's own mean lift at each of its points, so
+        # that an edge that rises toward the row's ends rises tooth by tooth and not as one slope. `notchMm` d over
+        # `wideMm` w: where two teeth meet, the edge's points within w of the meeting side rise toward d over the
+        # higher of the two teeth's edges, whole at the side and by nothing at w: a notch between two tips. `flatMm` f:
+        # no edge point of a tooth stands more than f over the middle of its tooth's edge either, so that a tip is a
+        # level run and no point. `stepMm` s: a notch climbs no more than s over its own tooth's edge, so that a tooth
+        # beside a far higher one does not end in a step. A fit without the knob, or a tier it does not name, is left
+        # byte for byte as it was.
+        eg_ed = (ur.get("edgeByTier") or {}).get(a.tier)
+        if eg_ed:
+            from scipy.sparse import coo_matrix
+            from scipy.sparse.csgraph import connected_components
+            eg_pf = piece["f"].astype(int); eg_P0 = piece["v"].astype(float); eg_ky = float(ur.get("y", 1.0))
+            eg_u, eg_lab = connected_components(coo_matrix((np.ones(len(eg_pf) * 3), (np.r_[eg_pf[:, 0], eg_pf[:, 1], eg_pf[:, 2]], np.r_[eg_pf[:, 1], eg_pf[:, 2], eg_pf[:, 0]])), shape=(len(V), len(V))), directed=False)
+            eg_teeth = []
+            for eg_c in np.unique(eg_lab[pp == 1]):
+                eg_m = np.nonzero((eg_lab == eg_c) & (pp == 1))[0]; eg_e = eg_m[eg_P0[eg_m, 1] < float(eg_ed.get("underMm", 1.6))]
+                if len(eg_e): eg_teeth.append((float(eg_P0[eg_m, 0].mean()), eg_e))
+            eg_teeth.sort(key=lambda t: abs(t[0]))
+            if "teeth" in eg_ed: eg_teeth = eg_teeth[:int(eg_ed["teeth"])]
+            eg_teeth.sort(key=lambda t: t[0])
+            eg_moved = 0; eg_levels = []
+            for _eg_x0, eg_e in eg_teeth:
+                eg_y_was = V[eg_e, 1].copy(); eg_lift = V[eg_e, 1] - y_base[eg_e]; eg_own = (eg_P0[eg_e, 1] - np.median(eg_P0[eg_e, 1])) * eg_ky
+                eg_kept = np.maximum(eg_own, -float(eg_ed["tipMm"]) * eg_ky) if "tipMm" in eg_ed else eg_own
+                if "flatMm" in eg_ed: eg_kept = np.minimum(eg_kept, float(eg_ed["flatMm"]) * eg_ky)
+                V[eg_e, 1] = y_base[eg_e] + (eg_kept - eg_own) + eg_lift + float(eg_ed.get("level", 0.0)) * (eg_lift.mean() - eg_lift)
+                eg_levels.append(float(np.median(V[eg_e, 1]))); eg_moved += int((np.abs(V[eg_e, 1] - eg_y_was) > 1e-9).sum())
+            if eg_ed.get("notchMm"):
+                eg_wide = float(eg_ed.get("wideMm", 1.0)); eg_y_new = {}
+                for eg_k in range(len(eg_teeth)):
+                    eg_e = eg_teeth[eg_k][1]; eg_x = eg_P0[eg_e, 0]; eg_y = V[eg_e, 1].copy()
+                    for eg_nb, eg_d in ((eg_k - 1, eg_x - eg_x.min()), (eg_k + 1, eg_x.max() - eg_x)):
+                        if eg_nb < 0 or eg_nb >= len(eg_teeth): continue
+                        eg_w = np.clip(1.0 - eg_d / max(1e-9, eg_wide), 0.0, 1.0); eg_top = max(eg_levels[eg_k], eg_levels[eg_nb]) + float(eg_ed["notchMm"])
+                        if "stepMm" in eg_ed: eg_top = min(eg_top, eg_levels[eg_k] + float(eg_ed["stepMm"]))
+                        eg_y = np.maximum(eg_y, V[eg_e, 1] + (eg_top - V[eg_e, 1]) * eg_w)
+                    eg_y_new[eg_k] = eg_y
+                for eg_k, eg_y in eg_y_new.items():
+                    eg_e = eg_teeth[eg_k][1]; eg_moved += int((np.abs(eg_y - V[eg_e, 1]) > 1e-9).sum()); V[eg_e, 1] = eg_y
+            report["upperRowEdge"] = {"tier": a.tier, **eg_ed, "teethRead": len(eg_teeth), "edgePoints": int(sum(len(t[1]) for t in eg_teeth)), "pointMoves": eg_moved,
+                                      "levelsMm": [round(eg_v - sh[1] - float(ur.get("upMm", 0.0)), 2) for eg_v in eg_levels]}
         report["upperRow"] = dict(ur)
     # A body whose neck runs up inside the head (neck_front.py reads where) is drawn there, lit, behind the teeth of
     # the open mouth, unless the hollow closes in front of it. `neck.frontMm` is the neck's front in the head's frame
@@ -702,7 +797,13 @@ def main():
         if nm == "jawOpen" and "lowerRowUpAtJawOpenMm" in fit:
             # the lower row and its gum drop less than the jaw's fit by this much at jawOpen 1 (the fit follows the chin,
             # whose skin drops further than the lip's crest does): the row's tops stand over the lip in the open laugh
-            dX[i][(pp == 2) | ((pp == 4) & (pj > 0.5))] += np.array([0.0, float(fit["lowerRowUpAtJawOpenMm"]) * 0.001, 0.0])
+            # lowerRowUpAtJawOpenMmByTier {tier: mm}: on that tier alone this many mm in place of lowerRowUpAtJawOpenMm
+            # (B4219 (3): the look's pitch at the faces' 0.8 lets the seat see one px more of the film row). A fit without
+            # the knob, or a tier it does not name, is left byte for byte as it was.
+            lru_ = (fit.get("lowerRowUpAtJawOpenMmByTier") or {}).get(a.tier)
+            if lru_ is not None:
+                report["lowerRowUpAtJawOpenMmByTier"] = {a.tier: float(lru_)}
+            dX[i][(pp == 2) | ((pp == 4) & (pj > 0.5))] += np.array([0.0, float(fit["lowerRowUpAtJawOpenMm"] if lru_ is None else lru_) * 0.001, 0.0])
         if nm in slide:
             dX[i] += pj[:, None] * np.array(slide[nm])
         for k, wgt in tongue_by_shape.get(nm, {}).items():
@@ -1081,6 +1182,26 @@ def main():
             Qc[sel, 2] -= float(w_["mm"]) * 0.001
             said.append({"turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "mm": w_["mm"], "points": [int(n_old + n_new + r) for r in sel]})
         report["edgeBack"] = said
+    # edgeBackIn (Dec 8, 2026, the lead's B4148 (3); off unless a fit names it, and a fit without it is left byte for byte
+    # as it was). edgeBack moves the piece's copies of the loop's points at rest, so the band begins behind the lip's edge in
+    # every face: at his widest spoken mouths, his head down, the line of sight then passes between the lip's edge and the
+    # band and reaches his neck (tests/scene.donnie.mouth-neck, MEASURED on trial pairs with 2 to 12 mm at the corners).
+    # `edgeBackIn` [{turnFrom, turnTo, shapes: {"<shape>": mm}}] leaves the copies at rest where the lip's edge is and
+    # adds `mm` straight back (the head's -z) to their step in each named shape, at the shape's weight 1: the band
+    # begins behind the lip's edge only as far as that shape is laid. The head's own points are not touched.
+    ebi = fit.get("edgeBackIn")
+    ebi = (ebi.get(a.tier, []) if isinstance(ebi, dict) else ebi) if ebi else None
+    if ebi:
+        said = []
+        for w_ in ebi:
+            sel = np.nonzero((np.asarray(turn) >= float(w_["turnFrom"]) - 1e-6) & (np.asarray(turn) <= float(w_["turnTo"]) + 1e-6))[0]
+            for nm_, mm_ in w_["shapes"].items():
+                i_ = list(names).index(nm_)
+                new_shapes[i_] = np.array(new_shapes[i_], dtype=float)
+                new_shapes[i_][n_old + n_new + sel, 2] -= float(mm_) * 0.001
+            said.append({"turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "shapes": w_["shapes"], "points": [int(n_old + n_new + r) for r in sel],
+                         "xMm": [round(float(v) * 1000, 1) for v in newP[n_old + n_new + sel, 0]]})
+        report["edgeBackIn"] = said
     # roofDown (B1960 (2); off unless a fit names it, and a fit without it is left byte for byte as it was). Where a
     # part of the hollow's roof lies behind a triangle of the head's own skin that stands on edge to the seat (Sal's
     # rough: skin row 1337 at his right nostril's wing, hollow rows 11605 and 11574 behind it), `roofDown`
@@ -1155,6 +1276,26 @@ def main():
             pn[sel, 1] = y; pn[sel, 2] = z
             said[str(prt)] = {"degrees": float(deg), "points": int(len(sel))}
         report["normalsUp"] = said
+    # cornerBand {tier: {"turns": w, "fade": f, "normalShare": s, "colourTimes": g, "rings": [1]}} (B4443, the hold's corner pits; off unless
+    # a fit names it for the tier, and a fit without it is left byte for byte as it was). The first band of the hollow runs from the lip
+    # loop's copies to ring 1. The copies carry the skin's own normals, which at a corner face down and away from the room's light, so the
+    # band draws darker there than its colours (film, the hold, candidate 5a0f4a69: 7 to 19 where the hollow's floor draws 24). Within
+    # `turns` of a corner (and falling to nothing over `fade` more) the copies' normals are turned by `normalShare` toward oneLight's
+    # direction, as the hollow's are; and with `colourTimes` the copies' colours are multiplied by it and the points of `rings` take that
+    # colour too (the mean of the copies inside `turns`, times g), so the band at the corner is one colour to ring 1. Positions are not touched.
+    cb = (fit.get("cornerBand") or {}).get(a.tier)
+    if cb:
+        cb_w = float(cb["turns"]); cb_f = float(cb.get("fade", 0.0))
+        def cb_weight(u):
+            u = np.asarray(u, float) % 1.0; d = np.minimum(np.minimum(u, 1.0 - u), np.abs(u - 0.5))
+            return np.clip(1.0 - (d - cb_w) / cb_f, 0.0, 1.0) if cb_f > 0 else (d <= cb_w + 1e-9).astype(float)
+        cb_wl = cb_weight(turn)
+        cb_ol = fit.get("oneLight") or {}; cb_ol = cb_ol.get(a.tier, cb_ol) if isinstance(cb_ol.get(a.tier), dict) else cb_ol
+        cb_to = np.array(cb_ol.get("toward", [0.0, 0.5, 1.0]), float); cb_to /= np.linalg.norm(cb_to)
+        s_ = float(cb.get("normalShare", 0.0)) * cb_wl
+        v = (1 - s_)[:, None] * loopN + s_[:, None] * cb_to
+        loopN = v / np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
+        report["cornerBand"] = {"turns": cb_w, "fade": cb_f, "normalShare": float(cb.get("normalShare", 0.0)), "loopCopiesTurned": int((s_ > 0).sum()), "ofLoopCopies": int(L)}
     newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
     # colour: the head's own colour picture at one texel, times the point's colour
     old_teeth = np.nonzero(part == 1)[0]
@@ -1264,6 +1405,22 @@ def main():
             assert lift >= 1.0, "teethLift is 1 or more: it never darkens"
             pc[tooth] = 1.0 - (1.0 - np.clip(pc[tooth], 0.0, 1.0)) ** lift
             report["teethLift"] = lift
+        # teethLightAfterLift (B3215 (4)(b)): one number a tier, within 0 to 1, times the teeth's colour AFTER the lift, so
+        # that the rows can stand darker as a whole (the copy's row reads a mean Lum of 155) with the lift's even tone
+        # kept; teethLight, which comes before the lift, is taken back by it. {"1": upper, "2": lower} gives each row its
+        # own, whole or under a tier's name. A fit without it is left byte for byte as it was.
+        tal = fit.get("teethLightAfterLift")
+        if tal is not None:
+            if isinstance(tal, dict) and a.tier in tal: tal = tal[a.tier]
+            if isinstance(tal, dict) and ("1" in tal or "2" in tal):
+                said = {}
+                for prt in (1, 2):
+                    tv = float(tal.get(str(prt), 1.0)); assert 0.0 < tv <= 1.0, "teethLightAfterLift is within 0 to 1"
+                    pc[tooth & (pp_all == prt)] *= tv; said[str(prt)] = tv
+                report["teethLightAfterLift"] = said
+            elif not isinstance(tal, dict):
+                tv = float(tal); assert 0.0 < tv <= 1.0, "teethLightAfterLift is within 0 to 1"
+                pc[tooth] *= tv; report["teethLightAfterLift"] = tv
         # teethBackShade {"from": z, "to": z, "gain": g [, "lower": g]}: the teeth darken toward the back of the arch as a
         # mouth's own do (the readers on Sal's m1 and my eye on Vince's trial: "white blocks at the right end of the
         # lower row"). z is the piece's own millimetres (0 at the front teeth, about -35 at the last); a tooth's colour
@@ -1275,7 +1432,13 @@ def main():
             zp = np.concatenate([piece["v"].astype(float)[:, 2], np.zeros(L)])
             pt = np.concatenate([pp, np.zeros(L, int)])
             t_ = np.clip((float(tb["from"]) - zp) / (float(tb["from"]) - float(tb["to"])), 0, 1); t_ = t_ * t_ * (3 - 2 * t_)
-            gn = np.where(pt == 2, float(tb.get("lower", tb["gain"])), float(tb["gain"]))
+            # "gain" [a, b] (B3215 (4)(a)): a where the piece's x is under 0 (the picture's left), b at the other side
+            if isinstance(tb["gain"], (list, tuple)):
+                xp = np.concatenate([piece["v"].astype(float)[:, 0], np.zeros(L)])
+                g_side = np.where(xp < 0, float(tb["gain"][0]), float(tb["gain"][1]))
+                gn = np.where(pt == 2, float(tb["lower"]) if "lower" in tb else g_side, g_side)
+            else:
+                gn = np.where(pt == 2, float(tb.get("lower", tb["gain"])), float(tb["gain"]))
             assert 0.0 < gn.min() and gn.max() <= 1.0
             pc[tooth] *= (1.0 - (1.0 - gn) * t_)[tooth, None]
             report["teethBackShade"] = {**{k: tb[k] for k in tb if k in ("from", "to", "gain", "lower")}, "teethPointsShaded": int((tooth & (t_ > 0)).sum())}
@@ -1292,6 +1455,24 @@ def main():
         assert 0.0 < float(tt["gain"]) <= 1.0
         pc[up_] *= (1.0 - (1.0 - float(tt["gain"])) * t_)[up_, None]
         report["teethTopShade"] = {**{k: tt[k] for k in ("from", "to", "gain")}, "upperTeethPointsShaded": int((up_ & (t_ > 0)).sum()), "ofUpperTeethPoints": int(up_.sum())}
+    # teethEndsShade {tier: {"left": [[x, g], ...], "right": [[x, g], ...]}} (B4301 (2), B4335 (2)): the upper row's colours darken toward its
+    # ends by the row's WIDTH, where teethBackShade darkens by depth and so takes the gaps between two teeth (which lie deeper than the
+    # teeth's fronts beside them) first. x is the piece's own millimetres from its middle line (the row's last points stand near 27),
+    # "left" where the piece's x is under 0 (the picture's left), "right" at the other side; each list is stops of [x, gain] with x rising:
+    # times 1 up to the first stop's x where its gain is 1 (the first stop's gain inward of it), evenly from stop to stop, the last stop's
+    # gain beyond it. A side not named is left alone. A fit without the knob, or a tier it does not name, is left byte for byte as it was.
+    te_ = (fit.get("teethEndsShade") or {}).get(a.tier)
+    if te_ and tooth.any():
+        xp = np.concatenate([piece["v"].astype(float)[:, 0], np.zeros(L)]); up_ = tooth & (pp_all == 1); said = {}
+        for side, pick in (("left", xp < 0), ("right", xp >= 0)):
+            stops = te_.get(side)
+            if not stops: continue
+            sx = np.array([float(q[0]) for q in stops]); sg = np.array([float(q[1]) for q in stops])
+            assert (np.diff(sx) > 0).all() and 0.0 < sg.min() and sg.max() <= 1.0, "teethEndsShade: the stops' x rise and each gain is within 0 to 1"
+            g_ = np.interp(np.abs(xp), sx, sg); rows_ = up_ & pick
+            pc[rows_] *= g_[rows_, None]
+            said[side] = {"stops": [[float(q[0]), float(q[1])] for q in stops], "upperTeethPointsShaded": int((rows_ & (g_ < 1.0)).sum()), "ofUpperTeethPointsAtThatSide": int(rows_.sum()), "leastGain": round(float(g_[rows_].min()), 4) if rows_.any() else None}
+        report["teethEndsShade"] = said
     # tongueShade {"from": z, "to": z, "gain": g}: the tongue's own colours darken with depth as the teeth's do under
     # teethBackShade (z in the piece's own millimetres, the tip at -10 and the root at -62.6): times 1 at `from`, times
     # `gain` at `to` and behind it. No lamp is added (B2008 (3) T2). A fit without the knob is left as it was.
@@ -1335,6 +1516,13 @@ def main():
         report["tongueEdge"] = {**te, "tonguePointsFaded": int((w_ > 0).sum()), "ofTonguePoints": int(tg.sum())}
     if "tongueStepIn" in fit:
         report["tongueStepIn"] = fit["tongueStepIn"]
+    if cb and "colourTimes" in cb:
+        g_ = float(cb["colourTimes"]); lc = pc[n_new:n_new + L].copy(); inside = cb_wl >= 1.0
+        tgt = g_ * lc[inside].mean(0)
+        pc[n_new:n_new + L] = lc * (1.0 + (g_ - 1.0) * cb_wl)[:, None]
+        wr = np.where((pp == 5) & np.isin(ring, cb.get("rings", [1])), cb_weight(pturn), 0.0)
+        pc[:n_new] += (tgt - pc[:n_new]) * wr[:, None]
+        report["cornerBand"].update({"colourTimes": g_, "rings": [int(x) for x in cb.get("rings", [1])], "theBandsColour": [round(float(x), 4) for x in tgt], "loopCopiesLifted": int((cb_wl > 0).sum()), "ringPointsLifted": int((wr > 0).sum())})
     pc = np.clip(pc, 0.0, 1.0)
     report["colourOverOne"] = int((pc > 1.0).any(1).sum())
     new_attrs = {}

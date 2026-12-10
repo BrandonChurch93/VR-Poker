@@ -3,7 +3,7 @@
  "tier": "rough",
  "in": "donnie-head.rough.glb",
  "inSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
- "inFromCommit": "9deed3b5ff9b4e0439e72243670eefe3c22e4953",
+ "inFromCommit": "708fd2123fe4a05a212e9d5a2f9f4d2c3c24ca4a",
  "liningByRows": {
   "rows": [
    [
@@ -292,15 +292,48 @@
   "tier": "rough",
   "fromMm": 3.0,
   "k": 0.8,
+  "across": {
+   "fromMm": 8,
+   "toMm": 18,
+   "upMm": 1.5
+  },
   "pointsOver": 116,
-  "ofTheRowAndItsGum": 206
+  "ofTheRowAndItsGum": 206,
+  "rowAcrossMm": [
+   -29.19,
+   29.19
+  ]
  },
  "upperRow": {
   "y": 1.4,
   "rootsByTier": {
+   "film": {
+    "fromMm": 3.0,
+    "k": 1.4,
+    "across": {
+     "fromMm": 5,
+     "toMm": 15,
+     "upMm": 1.5
+    }
+   },
    "rough": {
     "fromMm": 3.0,
-    "k": 0.8
+    "k": 0.8,
+    "across": {
+     "fromMm": 8,
+     "toMm": 18,
+     "upMm": 1.5
+    }
+   }
+  },
+  "edgeByTier": {
+   "film": {
+    "underMm": 1.6,
+    "teeth": 6,
+    "notchMm": 0.6,
+    "wideMm": 0.8,
+    "stepMm": 1.2,
+    "flatMm": 0.0
    }
   }
  },
@@ -516,6 +549,20 @@
   "stepsChanged": 117,
   "greatestChangeOfAStepMm": 10.2
  },
+ "wallsIn": [
+  {
+   "rings": [
+    1
+   ],
+   "turnFrom": 0.7,
+   "turnTo": 0.8,
+   "mm": 2.5,
+   "points": [
+    7025,
+    7026
+   ]
+  }
+ ],
  "oneLight": {
   "toward": [
    0.0,
@@ -524,9 +571,10 @@
   ],
   "parts": {
    "5": 1.0,
-   "4": 0.5
+   "4": 0.5,
+   "1": 0.25
   },
-  "pointsTurned": 147
+  "pointsTurned": 301
  },
  "normalsUp": {
   "1": {
@@ -593,6 +641,50 @@
   "gain": 0.05,
   "upperTeethPointsShaded": 64,
   "ofUpperTeethPoints": 154
+ },
+ "teethEndsShade": {
+  "left": {
+   "stops": [
+    [
+     16.0,
+     1.0
+    ],
+    [
+     19.0,
+     0.85
+    ],
+    [
+     27.0,
+     0.6
+    ]
+   ],
+   "upperTeethPointsShaded": 37,
+   "ofUpperTeethPointsAtThatSide": 77,
+   "leastGain": 0.6
+  },
+  "right": {
+   "stops": [
+    [
+     14.0,
+     1.0
+    ],
+    [
+     18.0,
+     0.7
+    ],
+    [
+     24.0,
+     0.7
+    ],
+    [
+     26.5,
+     0.3
+    ]
+   ],
+   "upperTeethPointsShaded": 45,
+   "ofUpperTeethPointsAtThatSide": 77,
+   "leastGain": 0.3
+  }
  },
  "tongueShade": {
   "from": -20,
@@ -735,14 +827,14 @@
    "points": 0
   },
   "laugh": {
-   "points": 30,
-   "pointsBySteepRays": 30,
+   "points": 33,
+   "pointsBySteepRays": 33,
    "byPart": {
     "1": 0,
-    "2": 17,
+    "2": 20,
     "3": 13
    },
-   "farthestFromASoftPointMm": 10.22,
+   "farthestFromASoftPointMm": 12.38,
    "boxInThePieceMm": [
     [
      -24.6,
@@ -752,7 +844,7 @@
     [
      25.0,
      -6.0,
-     -11.3
+     -10.4
     ]
    ]
   },
@@ -813,17 +905,17 @@
    "points": 0
   },
   "aaWidest": {
-   "points": 221,
-   "pointsBySteepRays": 221,
+   "points": 218,
+   "pointsBySteepRays": 218,
    "byPart": {
-    "1": 5,
+    "1": 2,
     "2": 154,
     "3": 62
    },
    "farthestFromASoftPointMm": 19.83,
    "boxInThePieceMm": [
     [
-     -25.3,
+     -24.6,
      -12.2,
      -62.6
     ],
