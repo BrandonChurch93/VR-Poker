@@ -1,0 +1,53 @@
+# B5669 (2): the right hand's place in the room at the pose of the pot's reach (the pose's "at" through the seat's frame) against the pot's
+# place of the table's layout; by files, with the drawn wrist of base.arm.<seed>.jsonl (16fbd8cb) beside it.
+import json, math
+PPM = 674 / 1.2; C = (790.5, 800.5)                                   # src/scenes/table/layout.ts lines 25, 26; config/showcase.json line 623
+HEAD = {'Vince': (308.0, 799.5), 'Donnie': (1271.0, 799.5)}           # src/scenes/sal/puppet/picture.ts HEAD_CIRCLE_PX
+AT = {'Vince': ('pull_pot_reach', {'R': (-0.14, -0.54, 0.80), 'L': (0.32, -0.54, 0.80)}, 'pull-in-the-pot.1', (9, 10)),      # pipeline/blender/vince/actions.json 432-447, 820
+      'Donnie': ('pot_reach', {'R': (0.040, -0.500, 0.780), 'L': (0.240, -0.490, 0.780)}, 'pull-in-the-pot', (8, 9))}       # pipeline/blender/donnie/actions.json 109-113, 283-285
+FELT_Y = 0.74; DISC = 70 / PPM                                        # config/showcase.json line 624; layout.ts line 239's read: the pale disc, radius 70 pixels
+POT = (0.0, FELT_Y, 0.0)
+rows = {seed: [json.loads(l) for l in open(f'/tmp/scratch/p23/base.arm.{seed}.jsonl')] for seed in (1987, 2)}
+print('the pot\'s place (layout.ts line 239, at [0, 0] on the felt): room [0, %.0f, 0] mm; the pale disc under the pot: radius %.1f mm' % (FELT_Y * 1000, DISC * 1000))
+for who in ('Vince', 'Donnie'):
+    pose, ats, clip, held = AT[who]
+    x, z = (HEAD[who][0] - C[0]) / PPM, (HEAD[who][1] - C[1]) / PPM
+    n = math.hypot(x, z); f = (-x / n, -z / n)                        # src/scenes/sal/puppet/pose.ts frameOf, lines 31-35
+    print('%s: seat [%.1f, 0, %.1f] mm, facing [%.5f, 0, %.5f] | pose %s' % (who, x * 1000, z * 1000, f[0], f[1], pose))
+    for hand in 'RL':
+        bx, by, bz = ats[hand]
+        fwd, up = -by, bz                                             # the pose's frame: -y toward the table, z up, +x his left (Blender); the body's root faces +z in the room's axes
+        w = (x + fwd * f[0] + bx * f[1], up, z + fwd * f[1] - bx * f[0])
+        d = [1000 * (w[i] - POT[i]) for i in range(3)]; flat = math.hypot(d[0], d[2])
+        print('  hand %s "at" %s -> room [%.1f, %.1f, %.1f] mm | from the pot\'s place: x %+.1f, y %+.1f, z %+.1f mm, in all %.1f mm, flat %.1f mm | %s the pale disc\'s edge by %.1f mm' % (hand, list(ats[hand]), w[0] * 1000, w[1] * 1000, w[2] * 1000, d[0], d[1], d[2], math.hypot(flat, d[1]), flat, 'SHORT OF' if flat > DISC * 1000 else 'OVER, inside', abs(flat - DISC * 1000)))
+        for seed in (1987, 2):
+            R = [r for r in rows[seed] if r.get('who') == who and clip in r['now'] and int(r['now'].split('@')[1]) in held]
+            if not R: continue
+            ws = [r[hand]['hand'] for r in R]; hs = [r[hand]['hold'] for r in R]
+            off = [math.dist(p, [1000 * c for c in w]) for p in ws]
+            fl = [math.hypot(p[0], p[2]) for p in ws]; fh = [math.hypot(p[0], p[2]) for p in hs]
+            a = R[0][hand]; arm = math.dist(a['upper'], a['fore']) + math.dist(a['fore'], a['hand']); ext = [math.dist(r[hand]['upper'], r[hand]['hand']) for r in R]
+            th = [math.hypot(t['drawn'][0], t['drawn'][2]) for r in R for t in r['things']]
+            nearH = [min(math.hypot(t['drawn'][0]-r[hand]['hold'][0], t['drawn'][2]-r[hand]['hold'][2]) for t in r['things']) for r in R if r['things']]
+            thing = ' | his pot\'s things on those steps: %.1f to %.1f mm flat from the pot\'s place; the hold\'s flat way to the nearest of them %.1f to %.1f mm' % (min(th), max(th), min(nearH), max(nearH)) if th else ' | no thing of the pot drawn on those steps'
+            print('    drawn, seed %d, %d steps with the pose held (%s): the wrist %s .. from the "at" %.1f to %.1f mm | flat from the pot\'s place: wrist %.1f to %.1f mm, hold %.1f to %.1f mm | arm drawn %.1f to %.1f of %.1f mm' % (seed, len(R), ', '.join(sorted({r['now'].split('.action.')[1] for r in R})), [round(v, 1) for v in ws[0]], min(off), max(off), min(fl), max(fl), min(fh), max(fh), min(ext), max(ext), arm) + thing)
+    for seed in (1987, 2):
+        first = {r['since']: r for r in rows[seed] if r.get('who') == who and r['now'].endswith('@0') and r['things']}
+        for hand in 'RL':
+            bx, by, bz = ats[hand]; w = (1000 * (x - by * f[0] + bx * f[1]), 1000 * (z - by * f[1] - bx * f[0]))
+            fromAt = [min(math.hypot(t['drawn'][0] - w[0], t['drawn'][2] - w[1]) for t in r['things']) for r in first.values()]
+            fromHold = [min(math.hypot(t['drawn'][0] - r[hand]['hold'][0], t['drawn'][2] - r[hand]['hold'][2]) for t in first[r['since']]['things']) for r in rows[seed] if r.get('who') == who and clip in r['now'] and int(r['now'].split('@')[1]) in held and r['since'] in first]
+            if fromAt: print('  seed %d, hand %s, against the pieces WHERE THEY LAY on the action\'s step 0 (%d turns): the "at" is %.1f to %.1f mm flat short of the nearest piece; the drawn hold on the pose\'s steps %.1f to %.1f mm flat short of it' % (seed, hand, len(first), min(fromAt), max(fromAt), min(fromHold), max(fromHold)))
+    for seed in (1987, 2):
+        for hand in 'RL':
+            R = [r for r in rows[seed] if r.get('who') == who and clip in r['now'] and int(r['now'].split('@')[1]) in held]
+            if not R: continue
+            py = 1000 * ats[hand][2]
+            j = [math.dist(r[hand]['upper'], [0, py, 0]) for r in R]; a = R[0][hand]
+            arm = math.dist(a['upper'], a['fore']) + math.dist(a['fore'], a['hand']); hp = [math.dist(r[hand]['hand'], r[hand]['hold']) for r in R]
+            near = [math.dist(r[hand]['upper'], t['drawn']) for r in R for t in (next((q for q in rows[seed] if q['who'] == who and q['since'] == r['since'] and q['now'].endswith('@0')), r))['things']]
+            print('  seed %d, hand %s, the arm\'s length against the place: the arm\'s joint on the pose\'s steps is %.1f to %.1f mm from the point over the pot\'s place at the pose\'s height (%.0f mm); the arm is %.1f mm and the hold %.1f to %.1f mm past the wrist: the wrist cannot come nearer that point than %.1f mm, with the body where the pose leans it%s' % (seed, hand, min(j), max(j), py, arm, min(hp), max(hp), min(j) - arm, (' | from the joint to the pieces where they lay on step 0: %.1f to %.1f mm' % (min(near), max(near))) if near else ''))
+    for seed in (1987, 2):
+        R0 = [r for r in rows[seed] if r.get('who') == who and r['now'].endswith('@0') and r['things']]
+        fl = [math.hypot(t['drawn'][0], t['drawn'][2]) for r in R0 for t in r['things']]
+        if fl: print('  the pot\'s things of his as drawn on the action\'s step 0, seed %d (%d turns of the action, %d things): %.1f to %.1f mm flat from the pot\'s place' % (seed, len(R0), len(fl), min(fl), max(fl)))

@@ -1,0 +1,73 @@
+# B5673 (3): (a) how many looks deep a walk of 34 steps back reaches; (b) a forecast, by the rule of src/scenes/men/sip.ts lookPaced mirrored here
+# and the steps files of the full walk 68c9eb25 (p21/fw), of the look's starts over the widening if the walk did NOT stop at the look's own change
+# (each step read back taken as it was drawn under the look then on: what a kept look would give). Nothing is drawn here: a sum on files.
+import gzip, math, sys, collections
+DEG = 180 / math.pi; PACE = 0.25 / DEG; FREE = 1.5 / DEG; MOST = 40 / DEG; OVER = 8; BACK = 34
+band_at = lambda i: 0.0 if i <= 0 else PACE * min(i, OVER) + FREE * max(0, i - OVER)
+def step_of(band):
+    for i in range(1, 40):
+        if abs(band_at(i) - band) < 1e-8: return i
+    return None
+nf = lambda a, b, most: a + (most if b > a else -most) if abs(b - a) > most else b
+clamp = lambda own, before, band: before + max(-band, min(band, own - before)) if abs(own - before) > band else own
+def rows_of(lb, seed, who):
+    out = []
+    for l in gzip.open(f'/tmp/scratch/p21/{lb}/rough.{seed}.{who}.steps.gz', 'rt'):
+        p = l.rstrip('\n').split('|')
+        r = dict(t=int(p[0]), act=p[1], A=int(p[2]), L=int(p[3]), clip=p[4], yaw=float(p[5]), sip='.sip.' in p[4])
+        if p[7]: r['own'], r['before'], r['band'], r['to'] = map(float, p[7].split())
+        if p[8]: r['from'], r['pace'] = map(float, p[8].split()); r['turns'] = list(map(float, p[9].split()))
+        out.append(r)
+    return out
+def walk(R, i, stop_at_look, before=None):
+    r = R[i]; p = step_of(r['band'])
+    if before is not None: r = dict(r, before=before)
+    if p is None: return None
+    turns, paces, looks, far = [], [], [], p
+    for k in range(1, BACK + 1):
+        if p - k < 1 or i - k < 0: break
+        q = R[i - k]
+        if q['A'] != r['A'] or q['t'] != r['t'] - 4 * k: break
+        if stop_at_look and r['L'] > q['t']: break
+        if q['sip'] != r['sip'] or 'own' not in q: break
+        turns.insert(0, clamp(q['own'], r['before'], band_at(p - k))); paces.insert(0, band_at(p - k) - band_at(p - k - 1)); far = p - k
+        if q['L'] != r['L']: looks.append(q['L'])
+    to = clamp(r['own'], r['before'], r['band'])
+    if turns:
+        at = r['before'] if far == 1 else turns[0]
+        for a, b in zip(turns, paces): at = nf(at, a, b)
+        to = nf(at, to, max(0.0, r['band'] - band_at(p - 1)))
+    return to, turns, len(set(looks))
+tot = collections.Counter(); depth = collections.Counter(); lines = []
+for seed in (1987, 2):
+    for who in ('Vince', 'Donnie'):
+        R = rows_of('fw', seed, who); B = rows_of('base', seed, who)
+        assert [r['t'] for r in R] == [r['t'] for r in B]
+        ok = bad = sameyaw = nowalk = chg = chgL = 0; kept = []; kept2 = []; first = {}; dd = collections.Counter()
+        for i, r in enumerate(R):
+            if 'own' not in r: kept.append(r['yaw']); kept2.append(r['yaw']); continue
+            w = walk(R, i, True); rt = r.get('turns', [])
+            good = w is not None and len(w[1]) == len(rt) and abs(w[0] - r['to']) < 2e-9 and all(abs(a - b) < 2e-9 for a, b in zip(w[1], rt)) and abs(r['yaw'] - r['to']) < 2e-9
+            nowalk += 'turns' not in r
+            ok += good; bad += not good; sameyaw += abs(r['yaw'] - r['to']) < 2e-9
+            if not good: kept.append(r['yaw']); kept2.append(r['yaw']); continue          # a row the mirror does not give again is left as drawn
+            if r['A'] not in first: first[r['A']] = r['before']
+            chg += r['before'] != first[r['A']]; chgL += r['before'] != first[r['A']] and r['L'] <= r['A']
+            k2 = walk(R, i, False, first[r['A']]); kept2.append(k2[0])
+            k = walk(R, i, False); kept.append(k[0]); dd[k[2]] += 1; depth[k[2]] += 1; depth[(who, seed, k[2])] += 1
+        print('%s seed %d: %d drawn steps, the pace on %d of them (no step read back on %d of those) | the mirror gives the drawn yaw, the paced turn and every turn read back again on %d of them, not on %d (left as drawn) | the drawn yaw is the paced turn on %d | looks deep (looks other than the one on, among the steps a walk of %d back reads inside the action): %s' % (who, seed, len(R), ok + bad, nowalk, ok, bad, sameyaw, BACK, ', '.join('%d deep on %d steps' % (d, n) for d, n in sorted(dd.items()))))
+        print('   the turn before (`before`) on a paced step is not the one of the action\'s first paced step on %d of the %d steps the mirror gives again (%d of them with no look begun inside the action)' % (chg, ok, chgL))
+        for i in range(1, len(R)):
+            a, b = R[i - 1], R[i]
+            if b['L'] != b['t'] or a['L'] == b['L'] or 'band' not in b: continue
+            wide = 0.25 if b['band'] * DEG <= 2.0 + 1e-6 else 1.5
+            d0 = abs(B[i]['yaw'] - B[i - 1]['yaw']) * DEG; d1 = abs(b['yaw'] - a['yaw']) * DEG; d2 = abs(kept[i] - kept[i - 1]) * DEG; d3 = abs(kept2[i] - kept2[i - 1]) * DEG
+            o0, o1, o2 = d0 > wide + 1e-3, d1 > wide + 1e-3, d2 > wide + 1e-3; o3 = d3 > wide + 1e-3
+            tot['base'] += o0; tot['full walk'] += o1; tot['kept look'] += o2; tot['kept2'] += o3; tot['starts'] += 1
+            if o1 and not o0: tot['the 13'] += 1; tot['the 13 under with a kept look'] += not o2; tot['13u2'] += not o3
+            if o1 and not o0 and wide == 1.5 and b['clip'].endswith('idle-at-the-table.1@0'): tot['the 11'] += 1; tot['the 11 under with a kept look'] += not o2; tot['11u2'] += not o3
+            if o0 or o1 or o2 or o3: lines.append('  %s seed %d tick %6d | %-26s | %-32s | widening %.2f | moved: base %.4f, full walk %.4f, kept look %.4f, kept look and kept before %.4f | over on: %s' % (who, seed, b['t'], b['act'], b['clip'].split('.action.')[-1], wide, d0, d1, d2, d3, ' '.join(n for n, o in (('base', o0), ('fullwalk', o1), ('kept', o2), ('keptbefore', o3)) if o) ))
+print('LOOKS DEEP, all four: ' + ', '.join('%d deep on %d steps' % (d, n) for d, n in sorted((k, v) for k, v in depth.items() if isinstance(k, int))))
+print('SUMS over %d look\'s starts with the pace on: over the widening on the base %d, on the full walk %d, with a kept look (forecast) %d | of the %d only on the full walk, under with a kept look %d | of the %d on step 0 of idle-at-the-table.1 with the widening 1.50, under with a kept look %d' % (tot['starts'], tot['base'], tot['full walk'], tot['kept look'], tot['the 13'], tot['the 13 under with a kept look'], tot['the 11'], tot['the 11 under with a kept look']))
+print('SECOND FORECAST, the look kept AND the turn before kept as it stood on the action\'s first paced step: over the widening %d | of the %d only on the full walk, under %d | of the %d on step 0 of idle-at-the-table.1, under %d' % (tot['kept2'], tot['the 13'], tot['13u2'], tot['the 11'], tot['11u2']))
+print('\n'.join(lines))
