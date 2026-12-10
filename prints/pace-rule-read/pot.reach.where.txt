@@ -1,0 +1,35 @@
+THE POT'S REACH: WHERE IT IS SET AND WHOSE EACH FILE IS (B5657 (3)). Written 10:27 PM MT, Wed Dec 9 2026 (TZ=America/Boise date).
+A read of the code on the TEST commit 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950; everything below is STATED by file and line unless marked. No build.
+Vince's pull in the pot is the case read (Donnie's has the same road through his own files; not read line by line here).
+
+THE HAND'S SIDE, in the order the reach passes:
+1. pipeline/blender/vince/actions.json, pose pull_pot_reach, lines 432 to 447: "lean": 8.0; the right hand "at": [-0.14, -0.54, 0.80], "dir",
+   "palm", "grip": "flat"; the left "at": [0.32, -0.54, 0.80]. The clip vince.action.pull-in-the-pot.1, line 820: beats pull_pot_way_in (4),
+   pull_pot_reach (5, held 1), pull_pot_back (6, held 3), pull_pot_way_out (3), home (3, held 1). THIS IS WHERE THE REACH IS SET: three numbers
+   for the hand in his own frame and one lean. OWNER: the generated men's builder (/root/generated_men_builder; my task mail).
+2. pipeline/blender/vince/actions.py: _resolve_hand (line 125) takes "at" as the numbers written; solve (line 234) lays the lean over hips,
+   spine and chest (lines 276 to 279) and solves the arm; the clip is baked from it. OWNER: the generated men's builder.
+3. public/assets/men/vince-body.rough.glb and vince-body.film.glb, the made bodies with the baked clips. OWNER: the generated men's builder
+   (the body files).
+4. src/scenes/vince/built/played.ts (which clip and step an action plays) and src/scenes/vince/built/man.ts (joinVince line 171 draws the
+   clip's step; seatVince line 729 stands him at his seat; the reach of src/scenes/men/reach.ts is applied at lines 674 to 680 only where it
+   answers). OWNER: the generated men's builder (the body files; B5189: nothing in a man.ts is written by me).
+5. src/scenes/men/reach.ts: PUSH_KINDS, line 58, is ante, bet, call, raise; the giver, lines 913 to 914, answers nothing for another kind. So at
+   run time NO line sends a hand to a pot thing: the hand at the pot stands where the baked pose puts it. OWNER: me (the men's glass and holds;
+   my branch's commits on the file, the last 4ad13974d).
+6. src/scenes/men/sip.ts, lookPaced: the look's turn of the shoulders, which carries the hand on the walk (the 7.001 and 7.503 mm of W5-POT are
+   this file's on the build 68c9eb25; on the base it is as joined). OWNER: me.
+7. The seat's frame: frameOf("Vince", config) in src/scenes/sal/puppet/pose.ts with src/core/config.ts (man.ts line 730). OWNERS: Sal's puppet's
+   and the core's; their names I do not hold: UNKNOWN.
+
+THE THINGS' SIDE:
+8. src/scenes/table/money.ts, potTo, line 277: the pot's pieces are chosen (rolls first, then stacks, line 285), each given the spot "pile"
+   and sent to the seat's roll spot or next pile (lines 289 to 300); called from src/scenes/table/index.ts line 171; the pot's place
+   src/scenes/table/layout.ts line 239 (at: [0, 0] on the felt); drawn through drawnOnMove, src/scenes/table/onmove.ts line 119, by
+   src/scenes/table/draw.ts line 1960. With no giver's steps for the kind "pot" a thing goes alone (onmove.ts, header lines 51 to 64).
+   OWNER: the first table's builder (/root/table_builder_twenty; his word at 9:17 PM MT).
+
+WHAT MEETS WHERE (MEASURED earlier, pot.arm.print.txt, a count plus one probe file): the baked pose puts the right wrist 78.052 and 73.805 mm
+from the nearest pot thing at the clip's nearest step, the arm at 496.000 of 500.000 mm, the thing 51.720 and 44.957 mm beyond the arm's length
+from the shoulder's place of that pose. The two sides share no number: the pose's "at" (1) is written without the pot's place (8), and no file
+between them reads the one against the other. Which side would move is yours to order; I move neither.
