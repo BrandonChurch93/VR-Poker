@@ -31,9 +31,9 @@ B. THE SAME LIST FOR 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (agent/whole-game-
   1. The unit whole: the back reader, ONE run, ended 4:08 PM: 728 files, 6,329 rows, 6,216 passed, 25 failed (24 red by value, all named; the clip row not readable there), 56 expected failures, 32 skipped, 0 fell on time; against his whole of 3d532969 2 rows differ, both failed to passed (the table's two). STATED by him. READ.
   2. The browser group whole: the third reader, begun 2:26:06 PM, NOT ENDED: 30 of 83 files, 151 rows at 4:26 PM; failed 9, the named nine; none off the list; no browser lost; the reload file's three rows and the headset file's two rows green in it. STATED by him. His END is expected about 5:32 PM, then three readings alone of each of the two files.
   3. The nights: mine, five commands, 30 files, 215 rows, 3:01 to 4:08 PM: every row passed in every reading but the placer's seed 2 once. MEASURED. READ.
-  4. The placer alone right before a move (B5761): NOT READ as such; it is owed right before any move. Its readings on the hash so far, mine, 13: seed 2 red 1 of 13 (2.613 ms at 3:01:53 PM, after a checkout and a tsc), green 12 of 13 (three alone, three after a tsc, three with nothing before, three after a checkout and a tsc); seed 1987 green 13 of 13. MEASURED. The back reader's six: green (STATED).
-  5. The rows the back reader's machine skipped (32 there): NOT READ on this hash by me.
-  6. The four rows of tests/scene.vince.actions and tests/scene.vince.body (B5652 (4)): NOT READ on this hash by me; skipped on the back reader's machine.
+  4. The placer alone right before a move (B5761): NOT READ as such; it is owed right before any move, if one is ruled. Its readings on the hash so far, mine, 13: seed 2 red 1 of 13 (2.613 ms at 3:01:53 PM, after a checkout and a tsc), green 12 of 13 (three alone, three after a tsc, three with nothing before, three after a checkout and a tsc); seed 1987 green 13 of 13. MEASURED. The back reader's six: green (STATED).
+  5. The rows the back reader's machine skipped (32 there): READ by me at 4:40 to 4:41 PM (added after a clock read of 4:41:26 PM), 7 commands, `--project unit`, 1 file each, every exit 0: tests/blender.sal 3 passed, 14 skipped; tests/look.clay 2 skipped; tests/look.lip 4 skipped; tests/look.winding 4 skipped; tests/look.rides 2 passed, 1 skipped; tests/pipeline-faces 12 passed, 1 skipped; tests/scene.vince.loading 4 passed, 1 skipped. 27 skipped on my machine (NOT READ, UNKNOWN by name), the same 27 as on 3d532969; none red. MEASURED.
+  6. The four rows of tests/scene.vince.actions and tests/scene.vince.body (B5652 (4)): READ by me at 4:40 PM (added after a clock read of 4:41:26 PM), `--project unit`, 1 file each: 4 of 4 and 10 of 10. MEASURED.
   7. tsc exit 0; the three alone 5 of 5, 12 of 12, 6 of 6; tests/table.loosesteps 1 of 1 and tests/table.fansteps 6 of 6: mine. MEASURED. The build: NOT made by me on this hash; exit 0 on the back reader's and the third reader's machines (STATED).
   8. Record check 15 named, 0 differ; the made files' commands move no made file; approved 15 OK: mine, about 2:10 PM. MEASURED.
   9. The line's own checks (read again 4:28 PM, MEASURED): 3d532969 an ancestor; 2 commits between (b263872d0a4915f5b54684204e799cccf50903e7 and the merge 0743e0b4), author Brandon Church and the trailer once on each; 1 file, src/scenes/table/cards.ts, +9 -2; 0 files under the seven guarded paths.
@@ -44,7 +44,7 @@ B. THE SAME LIST FOR 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (agent/whole-game-
   - tests/ui.placer-budget seed 2: on this hash red 1 of 13 of mine, green 6 of 6 of the back reader's.
  NOT READ on the hash:
   - The browser whole to its end (53 of 83 files still to come at 4:26 PM).
-  - Rows 5 and 6 above (mine to read).
+  - The 27 skipped rows (seven files): NOT READ on any machine.
   - tests/tools.media's clip row.
   - The four found faults F1 to F4 (F1 counts the table's draws on rough; the link changes a file of the table).
   - A second reading of any whole.

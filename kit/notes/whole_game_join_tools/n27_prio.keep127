@@ -1,0 +1,7 @@
+stamp "PR127 begins: on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: tests/scene.vince.actions and tests/scene.vince.body, each alone (B5652 (4)), then the seven files with skipped rows, one file alone at a time, disk before each (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+for q in scene.vince.actions scene.vince.body blender.sal look.clay look.lip look.winding look.rides pipeline-faces scene.vince.loading; do
+[ "$(df -m / | tail -1 | awk '{print $4}')" -ge 1000 ] || { stamp "NOT BEGUN tests/$q.test.ts: under the floor"; continue; }
+stamp "disk before tests/$q.test.ts: free $(df -m / | tail -1 | awk '{print $4}') MB"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t92_$q unit tests/$q.test.ts
+done
+stamp "PR127 ends (free $(df -m / | tail -1 | awk '{print $4}') MB; status: $(git status --short | tr '\n' ';' | cut -c1-120))"

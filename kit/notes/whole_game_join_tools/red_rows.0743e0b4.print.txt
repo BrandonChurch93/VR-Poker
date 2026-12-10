@@ -49,7 +49,7 @@ SAL'S SCENE (/root/sal_scene_second, B5755), 4 rows: row 1 of tests/scene.sal.id
 32. his right hold: hold R 76.8 mm.
 33. his left hold: hold L 104.5 mm.
 
-RED BY TURNS, CAUSE UNKNOWN (B5973 (2)): a class of its own, not inside the 33, not with the passed rows, none called MET. They hold no lay to the unread line; they hold any lay to main and the third review stop. Each reading of each file, by hash:
+RED BY TURNS, CAUSE UNKNOWN (B5973 (2), B5983 (2)): six rows in three files, a class of its own, not inside the 33, not with the passed rows, none called MET. They hold no lay to the unread line; they hold any lay to main and the third review stop. Each reading of each file, by hash:
  A. tests/engine.headset.test.ts, two rows: "starts a session from Sit down ... ends cleanly" and "M45 in the emulator: a lost context ...".
     on 3d532969: third reader's first whole GREEN (8:38, 8:40 AM, STATED); his second whole RED, both fell (11:46 AM, STATED: "Execution context was destroyed, most likely because of a navigation", line 300; then "Cannot read properties of undefined (reading 'headset')", line 372); mine alone GREEN (11:47:58 to 11:54:47 AM, 1 file, 8 of 8, 407.02 s, MEASURED); his three alone GREEN (8 of 8 each: 395.92, 393.74, 399.00 s, STATED).
     on 0743e0b4: third reader's first whole GREEN, 8 of 8, 393.6 s, ended 3:27:25 PM (row A 136.1 s, row B 123.6 s; STATED; added after a clock read of 3:41:02 PM). No reading of mine on this hash.
@@ -62,15 +62,20 @@ RED BY TURNS, CAUSE UNKNOWN (B5973 (2)): a class of its own, not inside the 33, 
       2:50:47 to 2:59:10 PM, alone: B4478 (2) green (largest 0.080 s); B4561 (2) green; rough green, 4.78 s.
     on 0743e0b4: third reader's first whole, ended 2:34:25 PM: GREEN on the three (B4478 (2) 98.8 s; B4561 (2) 227.7 s; rough 4.74 s), no browser lost (STATED). No reading of mine on this hash.
     So on 3d532969 two of the three rows have also read red BY VALUE on my machine, not only by a lost browser. Why: UNKNOWN.
+ C. tests/ui.placer-budget.test.ts, one row: "ui.step least of 3 worsts stays <= 2.0 ms on night.first seed 2" (put in this class by the lead's B5983 (2), 4:16 PM; OFF THE LIST; not called MET on this hash).
+    on 3d532969: mine alone, 9:43 AM and 11:06 AM, green (11:06 AM: least 1.652 ms; worsts 1.652, 2.499, 2.348).
+    on 0743e0b4, mine (MEASURED, `--project nights tests/ui.placer-budget`, 1 file each, 13 readings; the figure is the least of 3 worsts against 2.0):
+      3:01:53 PM, after a checkout from 3d532969 and a tsc ended one second before: RED, 2.613 ms (worsts 2.613, 32.473, 3.657).
+      4:07:59 PM, alone, 30 s after the nights' last part: green, 0.639 ms.   4:08:20 PM, alone: green, 0.818 ms.   4:08:42 PM, alone: green, 0.969 ms.
+      4:17:43 PM, one second after a tsc: green, 1.151 ms.   4:18:31 PM, after a tsc: green, 1.112 ms.   4:19:17 PM, after a tsc: green, 0.868 ms.
+      4:20:29 PM, nothing run for 60 s before: green, 1.392 ms.   4:21:41 PM, the same: green, 0.831 ms.   4:22:52 PM, the same: green, 1.005 ms.
+      4:25:02 PM, after a checkout from 3d532969 and a tsc: green, 1.602 ms.   4:25:53 PM, the same: green, 1.109 ms.   4:26:44 PM, the same: green, 1.182 ms.
+      (times are each reading's end.) Red 1 of 13, green 12 of 13. A single worst over 2.0 ms for seed 2 came in 7 of the 9 readings from 4:17 to 4:26 PM (after a tsc 3 of 3, with nothing before 2 of 3, after a checkout and a tsc 2 of 3) and in none of the three of 4:07 to 4:08 PM; the row judges the least of three.
+    on 0743e0b4, the back reader's six (STATED, 4:16 to 4:18 PM; three with nothing before, three each one second after a tsc): all green, least 0.8 to 1.619 ms.
+    Cause UNKNOWN; the readings name none.
 
 NOT IN THE 33, BY NAME:
- - tests/ui.placer-budget.test.ts, seed 2: RED BY TURNS on this hash on my machine, OFF THE LIST, not ruled on. Four readings of mine (MEASURED, `--project nights`, 1 file each):
-     3:01:53 PM, one second after a tsc on the machine: RED, least of 3 worsts 2.613 ms against 2.0 (worsts 2.613, 32.473, 3.657).
-     4:07:59 PM, alone, 30 s after the last run: green, least 0.639 ms (worsts 1.64, 1.113, 0.639).
-     4:08:20 PM, alone: green, least 0.818 ms (worsts 1.667, 0.818, 1.369).
-     4:08:42 PM, alone: green, least 0.969 ms (worsts 1.739, 1.106, 0.969).
-   On 3d532969 alone at 11:06 AM: green, least 1.652 ms.
- - the same file, seed 1987 (B5761): green in all four readings on this hash: least 1.172 ms (3:01:53 PM), 0.676, 0.807, 0.81 ms (4:07 to 4:08 PM); on 3d532969 at 11:06 AM least 0.913 ms.
+ - tests/ui.placer-budget.test.ts, seed 1987 (B5761): green in all 13 readings of mine on this hash (least 0.602 to 1.33 ms) and in the back reader's six (STATED); on 3d532969 at 11:06 AM least 0.913 ms. The read "right before any lay on the line for main" is still owed when such a lay is named.
  - N1, T1, T2, tests/tools.media's clip row, the 27 skipped rows (UNKNOWN by name, seven files; skipped27.wants.3d532969.print.txt) and the four found faults F1 to F4: as in red_rows.3d532969.print.txt; none read again on this hash by me (the link changes no file they read except that F1 counts the table's draws: NOT READ on this hash).
 THE NIGHTS ON THIS HASH, MEASURED by me in five parts, one at a time (3:01 to 4:08 PM): `--project nights tests/shop. tests/table. tests/world.` 7 files, 121 of 121; `tests/faces. tests/hands. tests/join.` 9 files, 16 of 16; `tests/men.` 4 files, 13 of 13; `tests/scene.` 9 files, 63 of 63; `tests/ui.placer-budget` 1 file, 2 rows: 1 of 2 at 3:01 PM, 2 of 2 three times after. 30 files, 215 rows; no red row but the placer's seed 2 in its first reading.
 NOT READ on this hash by me: every browser file, the unit whole (the third reader's browser whole is running; the back reader's unit whole is above).
