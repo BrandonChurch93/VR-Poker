@@ -1,0 +1,250 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/head_points_behind_brandons_front_by_part.py",
+ "says": "B5750, a read of why, the lids: the film and rough head files of commit 86a2d7839 (the head from Brandon's file, the ear one layer), seen points against Brandon's frontmost surface",
+ "checkout": {
+  "commit": "a1b317540c9e804286ffdce8d6892172b4aedf7d",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "points": 1575595,
+  "placesApart": 1545223,
+  "shells": 3,
+  "theLargestShellsPoints": 1571571,
+  "shellsOfOver1000Points": 3,
+  "byPart": {
+   "browHisLeft": {
+    "hisSeenPoints": 6673,
+    "shells": 1,
+    "inTheLargestShellOfTheFile": 6673,
+    "inOtherShells": 0,
+    "otherShellsLargestFirst": []
+   },
+   "browHisRight": {
+    "hisSeenPoints": 6541,
+    "shells": 1,
+    "inTheLargestShellOfTheFile": 6541,
+    "inOtherShells": 0,
+    "otherShellsLargestFirst": []
+   },
+   "lids": {
+    "hisSeenPoints": 12061,
+    "shells": 1,
+    "inTheLargestShellOfTheFile": 12061,
+    "inOtherShells": 0,
+    "otherShellsLargestFirst": []
+   },
+   "nose": {
+    "hisSeenPoints": 9282,
+    "shells": 1,
+    "inTheLargestShellOfTheFile": 9282,
+    "inOtherShells": 0,
+    "otherShellsLargestFirst": []
+   },
+   "lips": {
+    "hisSeenPoints": 10350,
+    "shells": 1,
+    "inTheLargestShellOfTheFile": 10350,
+    "inOtherShells": 0,
+    "otherShellsLargestFirst": []
+   },
+   "chin": {
+    "hisSeenPoints": 7244,
+    "shells": 1,
+    "inTheLargestShellOfTheFile": 7244,
+    "inOtherShells": 0,
+    "otherShellsLargestFirst": []
+   }
+  }
+ },
+ "rule": "gap = his frontmost z in the point's cell minus the point's z (mm); over 0 the point stands behind his front",
+ "heads": [
+  {
+   "name": "filmFirst",
+   "file": {
+    "path": "/dev/shm/t/c_86a2d7839.film.glb",
+    "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc"
+   },
+   "parts": {
+    "browHisLeft": {
+     "points": 167,
+     "medianGapMm": 0.24,
+     "p95GapMm": 3.41,
+     "greatestGapMm": 4.32,
+     "greatestAtMm": [
+      43.8,
+      25.7,
+      18.3
+     ],
+     "gapOver1mm": 29,
+     "gapOver3mm": 13,
+     "gapUnderMinus1mm": 0
+    },
+    "browHisRight": {
+     "points": 158,
+     "medianGapMm": 0.26,
+     "p95GapMm": 2.13,
+     "greatestGapMm": 3.79,
+     "greatestAtMm": [
+      -21.3,
+      32.9,
+      22.1
+     ],
+     "gapOver1mm": 28,
+     "gapOver3mm": 4,
+     "gapUnderMinus1mm": 0
+    },
+    "lids": {
+     "points": 1182,
+     "medianGapMm": 0.16,
+     "p95GapMm": 0.65,
+     "greatestGapMm": 0.87,
+     "greatestAtMm": [
+      -56.5,
+      -6.1,
+      0.1
+     ],
+     "gapOver1mm": 0,
+     "gapOver3mm": 0,
+     "gapUnderMinus1mm": 34
+    },
+    "nose": {
+     "points": 653,
+     "medianGapMm": 0.33,
+     "p95GapMm": 0.83,
+     "greatestGapMm": 1.5,
+     "greatestAtMm": [
+      -23.6,
+      -58.4,
+      23.6
+     ],
+     "gapOver1mm": 13,
+     "gapOver3mm": 0,
+     "gapUnderMinus1mm": 0
+    },
+    "lips": {
+     "points": 499,
+     "medianGapMm": 0.26,
+     "p95GapMm": 0.81,
+     "greatestGapMm": 2.01,
+     "greatestAtMm": [
+      34.4,
+      -90.8,
+      17.2
+     ],
+     "gapOver1mm": 10,
+     "gapOver3mm": 0,
+     "gapUnderMinus1mm": 0
+    },
+    "chin": {
+     "points": 285,
+     "medianGapMm": 0.08,
+     "p95GapMm": 0.32,
+     "greatestGapMm": 0.7,
+     "greatestAtMm": [
+      33.8,
+      -148.4,
+      14.3
+     ],
+     "gapOver1mm": 0,
+     "gapOver3mm": 0,
+     "gapUnderMinus1mm": 0
+    }
+   }
+  },
+  {
+   "name": "roughFirst",
+   "file": {
+    "path": "/dev/shm/t/c_86a2d7839.rough.glb",
+    "sha256": "923e98bcea729421b031016936abcc481e681107950bcc99bb2c0a6a2898d973"
+   },
+   "parts": {
+    "browHisLeft": {
+     "points": 33,
+     "medianGapMm": 0.43,
+     "p95GapMm": 3.19,
+     "greatestGapMm": 3.98,
+     "greatestAtMm": [
+      59.8,
+      25.8,
+      9.4
+     ],
+     "gapOver1mm": 11,
+     "gapOver3mm": 3,
+     "gapUnderMinus1mm": 0
+    },
+    "browHisRight": {
+     "points": 38,
+     "medianGapMm": 0.44,
+     "p95GapMm": 2.68,
+     "greatestGapMm": 2.8,
+     "greatestAtMm": [
+      -31.1,
+      23.7,
+      22.7
+     ],
+     "gapOver1mm": 16,
+     "gapOver3mm": 0,
+     "gapUnderMinus1mm": 0
+    },
+    "lids": {
+     "points": 351,
+     "medianGapMm": 0.17,
+     "p95GapMm": 0.71,
+     "greatestGapMm": 1.2,
+     "greatestAtMm": [
+      -34.9,
+      4.0,
+      3.7
+     ],
+     "gapOver1mm": 7,
+     "gapOver3mm": 0,
+     "gapUnderMinus1mm": 14
+    },
+    "nose": {
+     "points": 290,
+     "medianGapMm": 0.26,
+     "p95GapMm": 0.72,
+     "greatestGapMm": 1.77,
+     "greatestAtMm": [
+      17.8,
+      -61.8,
+      29.4
+     ],
+     "gapOver1mm": 9,
+     "gapOver3mm": 0,
+     "gapUnderMinus1mm": 0
+    },
+    "lips": {
+     "points": 148,
+     "medianGapMm": 0.36,
+     "p95GapMm": 0.9,
+     "greatestGapMm": 1.37,
+     "greatestAtMm": [
+      40.4,
+      -87.0,
+      18.1
+     ],
+     "gapOver1mm": 3,
+     "gapOver3mm": 0,
+     "gapUnderMinus1mm": 0
+    },
+    "chin": {
+     "points": 95,
+     "medianGapMm": 0.09,
+     "p95GapMm": 0.32,
+     "greatestGapMm": 0.67,
+     "greatestAtMm": [
+      39.5,
+      -142.5,
+      14.2
+     ],
+     "gapOver1mm": 0,
+     "gapOver3mm": 0,
+     "gapUnderMinus1mm": 0
+    }
+   }
+  }
+ ]
+}

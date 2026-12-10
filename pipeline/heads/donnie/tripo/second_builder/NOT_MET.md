@@ -1899,3 +1899,26 @@ stands behind his front.
   whether those lids points are rows a landed step moved.
 - For b3 (words above, NOT built): the points it would move are
   these 57 (29 his left, 28 his right). Its bars stand as written.
+
+## Since when the lids and brows points stand off (B5750, 2:21 AM MT, Dec 10)
+
+A read alone; no build. MEASURED by the same tool at a1b317540, 0
+files differing (two JSONs beside it), on the head files of three
+commits and the standing raw files. Points over 1 mm in FRONT of
+his front in the lids' boxes; over 1 mm BEHIND it in the brows
+(his left, his right):
+- film at 86a2d7839 (Dec 6, 8:24 AM, the head from Brandon's file):
+  lids 34 of 1,182; brows 29, 28.
+- film at 20fb5d523: lids 34; brows 29, 28.
+- film at 3a673d341 (the lower lids' rim step): lids 32 of 1,181;
+  brows 29, 28.
+- standing raw film ecafd11e: lids 32 of 1,181; brows 29, 28.
+- rough at 86a2d7839: lids 14 of 351; brows 11, 16. At 3a673d341
+  and standing: lids 9 of 348; brows 11, 16.
+So both stand as they stood at the first head file from Brandon's
+file in this log: no step since has put them there; the lower lids'
+rim step took 2 (film) and 5 (rough) of the lids points back within
+1 mm. The UNKNOWN of 2:19 AM (a landed step's rows?) is answered:
+not a step since 86a2d7839. UNKNOWN still: what in the making of
+that first file set the lids points forward (not read: the files
+before 86a2d7839 are the older head, which is not used or drawn).

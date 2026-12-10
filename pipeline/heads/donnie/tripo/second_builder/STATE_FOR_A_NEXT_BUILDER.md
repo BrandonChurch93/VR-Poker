@@ -781,3 +781,8 @@ State at 12:29 PM MT, Dec 9:
   brow points stand over 1 mm behind his front. b3 stays words, NOT
   built. Sheet m507 out; key and record unpushed. Next queue number
   1021.
+
+- 2:21 AM MT, Dec 10: jobs 1021 and 1022: the lids' and brows' points
+  that stand off his front stood so at 86a2d7839 already (NOT_MET.md,
+  last section). No build. b3 stays words. Sheet m507 out; key and
+  record unpushed. Next queue number 1023.
