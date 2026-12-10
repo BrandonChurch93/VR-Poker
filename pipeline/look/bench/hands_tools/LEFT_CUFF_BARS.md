@@ -136,3 +136,19 @@ wording above and its reads stay printed. No limit moves.
 
 The frames of the ONE fresh read, fixed here before it: the look at frame 1500, the rest at frame 400, a take of 3,200
 ticks, both tiers.
+
+### The ONE fresh read (made after the words were pushed; ended 23:44 MT; MEASURED, a take of 3,200 ticks)
+
+| tier | frame | cuff | ring to ring px | across px | mm from the eye | ribs apart px (median) | share of ribs under 2 px |
+|---|---|---|---|---|---|---|---|
+| rough | 1500 (the look) | right, the fan's hand | 207.3 | 301.3 | 498 | 5.85 | 0.04 |
+| rough | 400 (rest) | left | 110.0 | 205.8 | 541 | 3.09 | 0.12 |
+| rough | 400 (rest) | right | 109.6 | 204.4 | 542 | 3.39 | 0.10 |
+| film | 1500 (the look) | right, the fan's hand | 205.7 | 302.0 | 498 | 5.73 | 0.04 |
+| film | 400 (rest) | left | 109.5 | 206.7 | 541 | 3.11 | 0.19 |
+| film | 400 (rest) | right | 109.1 | 205.1 | 542 | 3.48 | 0.10 |
+
+By this read: (LC1) read where it says. (LC2) MET on both tiers (207.3 and 205.7 px against 145). (LC3) MET on both
+tiers (5.85 and 5.73 px against 3.6). (LC4) MET on both tiers (1.004 and 1.004). (LC5) nothing moved; nothing was built.
+By the first wording (the left hand holding the fan) the row stays as printed above: NOT MET, no frame of the take
+has it.
