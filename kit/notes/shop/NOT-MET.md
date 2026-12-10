@@ -442,3 +442,56 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   read again after the slot's row and the half turn; the field on the card's paper 58.5 mm on 88; the smoke over
   the flare by the readers of sheet 06; no flame or spark; the pale specks; H7 as written; the snap by an unturned
   wrist; the stick in the glass's outline; H5 (b) narrow on the parted build.
+
+## Brought up to mail 233 (written 8:37 PM MT, Dec 9, 2026, by the clock)
+
+Rulings since the last block, by their numbers: B5561 (7:16 PM), B5565 (7:22 PM), B5574 (8:06 PM), B5589 (8:16 PM).
+
+- P8'S CAUSE (the mend 2e27b546 on agent/shop-slot-paper, pushed, named to no one; the cause is in its message):
+  three.js draws every caster with no depth material of its own with one shared depth material, which asks for a
+  program anew when a caster differs from the one before it; the paper coming into and leaving the lamp's shadow
+  pass made one program on tick 660. The paper has its own depth material now. MEASURED there: programs 71 at
+  ticks 602, 604, 720, 840, 900.
+- THE MOUTH'S COST (B5561 (3)(a), MEASURED on 2e27b546 by a scratch unit test): film, the camera 6 draws and 236
+  triangles, the mouth 1 draw and 12 triangles; rough, the mouth 0 draws and 12 of 236 triangles. The mouth does
+  not decide the frame.
+- THE MOUTH FROM THE HAND (B5561 (3)(b)): as held by the source's take, no half turn, 0 px on both tiers; by a
+  led wrist of my own (18 rough stills) 204 to 898 px, the fullest 898 px on rough and film, mouth median RGB
+  0,0,0 against the front's 2,1,0, 8 of 898 px parting by more than 8. NOT MET by name; the lead took it so.
+  B5574 (8), STATED from copies under /tmp: none of the fourteen approved pictures shows the camera. B5589 (3):
+  the pale lip is not built; the row stays until the print is seen leaving the slot in a strip on the merge.
+- THE LENS'S HAND (B5561 (6)): agent/shop-lens-hand, TEST bffae085 (L3, L4 seen red), build e68a95ff; pushed,
+  named to no one. The holding hand's root (`hands.built.<side>`) is hidden for the lens's draw by its name. L2
+  (the hands' row): 0 of 3,645 skin points inside the lens's view on the hold as the tree gives it (nearest 5.2 mm
+  outside on 2e27b546; 16.3 mm on the merge). The hands' builder's hold of 8:24 PM (numbers, in no src), set from
+  his numbers by kit/notes/shop/scratch/held/zz.handshold.scratch.test.ts on the merge: 0 of 3,645 on show
+  (nearest 48.7 mm outside, thumb) and at the press (45.5 mm, index); pinch 0 taken by me. On a tree with his
+  solve: UNKNOWN until he names one (B5589 (1)).
+- THE SCRATCH MERGE (B5565, B5574 (2)): scratch/shop_wire_builder-halves, pushed by the lead's word, named to the
+  hands' builder and the first table's builder alone at 03a3a855; now 749307c0 (the lens's place row of
+  tests/shop.printpicture.test.ts takes the merge's two numbers by hand; it was red there since 03a3a855 and I
+  had not run that unit file on the merge). The numbers: cameraSlotM 0, -0.03827, 0.04231; cameraLensM 0,
+  0.01404, 0.04692. The print's row of tests/table.made is red on the merge and is the first table's.
+- THE FLARE (B5574 (7)): the parted build 85d06404 is the one carried on scratch; cdef0924 is closed and kept on
+  its branch. Nothing named. Sheet 07's reads went to the lead by mail and are not written here.
+- THE SNAP'S FRAME, ROUGH, NOT MET BY NAME (budgets.rough 100 draws and 200,000 triangles), each MEASURED by
+  tests/shop.printpicture.browser.test.ts (16 of 16 each time) on an unpushed merge:
+  - as carried (0317e6fc = the merge with the lens's hand): eye 88 and 179,484, lens 44 and 117,102, together
+    132 and 296,586;
+  - with the first leave-out build 5e8293de (f2cc67e4): lens 15 and 61,985, together 103 and 241,469; P1 0 px of
+    262,144 on rough and film, P12 0 px. NOT CARRIED (LV6 in PRINT-PICTURE-BARS.md: the walk cost more than it
+    saved on this machine, the frame 11.6 ms before and 33.5 ms after);
+  - with the second build ab063004 (810b0c4a; my default, not ruled): lens 22 and 94,292, together 110 and
+    273,776; P1 0 px on rough and film, P12 0 px; the frame median 9.7 ms, the lens's draw with its reading
+    2.4 ms against 3.3 ms before, the reading 0.2 ms, one run each on this machine. Headset UNKNOWN.
+  In the held night (`node kit/notes/shop/scratch/held/lensparts4.mjs rough`, 89.4 s, on 810b0c4a): the drawer's
+  lens's draw 17 draws and 74,306 triangles (44 and 107,688 on 0317e6fc), 59 shapes left out, the reading 1.10 ms
+  here; the eye's draw by the tool 77 and 167,724; by sum 94 and 242,030 (a sum, not a row). The picture's px in
+  the held night against a whole draw: not read (UNKNOWN).
+- THE CARD'S LINE (B5589 (5), the first table's read of 8:08 PM), one read, no build, STATED: no clock, count of
+  frames or random number in the card's draw (src/shop/draw3d.ts lines 2603 to 2748). What it keeps between
+  draws: the face's canvas painted on a key's change and after the typefaces are in (lines 2652 to 2659); the
+  bought things' rest read against the last draw (lines 2432 to 2440, 2563 to 2567, 2460). Cause UNKNOWN.
+- NOT MET, carried: the picture's branch not named; the paper's half and the lens's hand pushed and not offered;
+  the field 58.5 mm on 88; sheet 06's smoke; no flame or spark; the pale specks; H7; the snap by an unturned
+  wrist (the hands'); H5 (b); src/core/required-keys.json lacks the three shop keys (the engine's).
