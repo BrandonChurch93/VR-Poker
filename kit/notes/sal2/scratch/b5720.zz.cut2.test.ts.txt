@@ -42,6 +42,7 @@ describe.skipIf(!builtOnDisk("rough"))("probe: the one cut", () => {
       const curH = new THREE.Vector3();
       const prevH = new THREE.Vector3();
       let hasPrev = false;
+      const rises: number[] = [];
       for (let tick = sipAt - k; tick <= cutAt + Number(process.env.CUT2_STEPS ?? "5") * k; tick += k) {
         world.tick = tick;
         const s = world.men.Sal as unknown as Record<string, unknown>;
@@ -50,7 +51,11 @@ describe.skipIf(!builtOnDisk("rough"))("probe: the one cut", () => {
         else if (tick < cutAt) { phase = `sip ${(tick - sipAt) / k}`; Object.assign(s, { action: "sip", variant: c.sip, actionSince: sipAt, actionUntil: sipAt + 4000, cut: false, cutOf: null, before: idleB, befores: [idleB, endedB], homing: null }); }
         else { phase = `cut+${(tick - cutAt) / k}`; Object.assign(s, { action: "idle", variant: 0, actionSince: cutAt, actionUntil: cutAt + 4000, cut: true, cutOf: sipB, before: sipB, befores: [sipB, idleB, endedB], homing: { ...sipB, cutAt } }); }
         (globalThis as unknown as { __probe?: unknown[] }).__probe = [];
+        // CUT2_RISE=1: the back-reads are handed the breath's rise of the step each reads back (the forecast's read).
+        (globalThis as unknown as { __rises?: number[] }).__rises = process.env.CUT2_RISE === "1" ? [0, rises[rises.length - 1] ?? 0, rises[rises.length - 2] ?? 0, rises[rises.length - 3] ?? 0] : undefined;
         man.drawAt(world, tick);
+        (globalThis as unknown as { __rises?: number[] }).__rises = undefined;
+        { const b = ((globalThis as unknown as { __probe: Record<string, unknown>[] }).__probe ?? []).find((x) => x.BETWEEN === "after the breath's rise"); rises.push(b ? Number(b.riseMm) / 1000 : 0); }
         const g = (globalThis as unknown as { __probe: Record<string, unknown>[] }).__probe ?? [];
         (globalThis as unknown as { __probe?: unknown[] }).__probe = undefined;
         hand.getWorldPosition(cur);

@@ -1,0 +1,106 @@
+CUT "shuffle" variant 1, the idle 5 steps, sip variant 1 cut on its step 2
+  idle 4: hand_L at 255.2,860.8,-379.0 step - mm (move -); hold L step - mm
+      LAY 1, pose idle-at-the-table.1#0, chain idle-at-the-table.1#0@0.500/shuffle, w0 0.5, bell 1, bellLeft 1, shedL -0.0,75.3,0.0, underL 0.0,0.0,0.0, mixL 255.2,784.2,-379.0, laidL 255.2,859.5,-379.0, liftedL 255.2,859.5,-379.0
+      BETWEEN before applyBody, handL 255.2,859.5,-379.0
+      BETWEEN after applyBody, handL 255.2,859.5,-379.0
+      BETWEEN after the shoulders' yaw, yaw 0, handL 255.2,859.5,-379.0
+      BETWEEN after the breath's rise, riseMm 1.303, look 1, handL 255.2,860.8,-379.0
+      FINAL 1, towardGrip 0, justCut false, wideTurn false, beforeGuardL 255.2,860.8,-379.0, guardMoved true, guardMove 0.0,0.0,-0.0, carry 0.0,0.0,0.0, carryLaid false, guardAgain false, carryMove 0.0,0.0,0.0, endL 255.2,860.8,-379.0
+  sip 0: hand_L at 258.0,860.0,-381.0 step 3.5 mm (move 2.7,-0.8,-2.0); hold L step 16.2 mm
+      LAY 1, pose sip.2#0, chain sip.2#0@0.022/idle > idle-at-the-table.1#0@0.500/shuffle, w0 0.022, bell 0.087, bellLeft 0.087, shedL 0.0,0.0,0.0, underL 0.0,0.0,0.0, mixL 257.6,783.5,-381.0, laidL 257.6,783.5,-381.0, liftedL 257.6,783.5,-381.0
+      BETWEEN before applyBody, handL 257.6,783.5,-381.0
+      BETWEEN after applyBody, handL 257.6,783.5,-381.0
+      BETWEEN after the shoulders' yaw, yaw 0, handL 257.6,783.5,-381.0
+      BETWEEN after the breath's rise, riseMm 2.061, look 1, handL 257.6,785.6,-381.0
+      FINAL 1, towardGrip 0.022, justCut false, wideTurn true, beforeGuardL 257.6,785.6,-381.0, guardMoved true, guardMove 0.4,74.4,0.1, carry 0.0,0.0,0.0, carryLaid false, guardAgain false, carryMove 0.0,0.0,0.0, endL 258.0,860.0,-381.0
+  sip 1: hand_L at 274.7,870.5,-375.7 step 20.5 mm (move 16.8,10.5,5.3); hold L step 17.8 mm
+      LAY 1, pose sip.2#1, chain sip.2#1@0.090/idle > idle-at-the-table.1#0@0.500/shuffle, w0 0.09, bell 0.328, bellLeft 0.328, shedL 0.0,0.0,0.0, underL 0.0,0.0,0.0, mixL 266.3,781.9,-387.7, laidL 266.3,781.9,-387.7, liftedL 266.3,781.9,-387.7
+      BETWEEN before applyBody, handL 266.3,781.9,-387.7
+      BETWEEN after applyBody, handL 266.3,781.9,-387.7
+      BETWEEN after the shoulders' yaw, yaw 0, handL 266.3,781.9,-387.7
+      BETWEEN after the breath's rise, riseMm 2.794, look 1, handL 266.3,784.7,-387.7
+      FINAL 1, towardGrip 0.09, justCut false, wideTurn true, beforeGuardL 266.3,784.7,-387.7, guardMoved true, guardMove 8.5,85.7,12.1, carry 0.0,0.0,0.0, carryLaid false, guardAgain false, carryMove 0.0,0.0,0.0, endL 274.7,870.5,-375.7
+  cut+0: hand_L at 275.9,871.9,-376.8 step 2.2 mm (move 1.1,1.5,-1.1); hold L step 3.6 mm
+      LAY 1, pose idle-at-the-table.1#0, chain idle-at-the-table.1#0@0.022/sip > sip.2#1@0.090/idle > idle-at-the-table.1#0@0.500/shuffle, w0 0.022, bell 0.087, bellLeft 0.079, shedL -26.3,46.0,-26.3, underL 0.0,0.0,0.0, mixL 268.3,781.5,-389.9, laidL 266.3,785.1,-392.0, liftedL 266.3,785.1,-392.0
+      BETWEEN before applyBody, handL 266.3,785.1,-392.0
+      BETWEEN after applyBody, handL 266.3,785.1,-392.0
+      BETWEEN after the shoulders' yaw, yaw 0, handL 266.3,785.1,-392.0
+      BETWEEN after the breath's rise, riseMm 3.492, look 1, handL 266.3,788.6,-392.0
+      FINAL 1, towardGrip 0.088, justCut false, wideTurn true, beforeGuardL 266.3,788.6,-392.0, guardMoved true, guardMove 9.6,83.3,15.2, carry 0.0,0.0,0.0, carryLaid false, guardAgain false, carryMove 0.0,0.0,0.0, endL 275.9,871.9,-376.8
+  cut+1: hand_L at 272.4,874.7,-390.0 step 14.0 mm (move -3.5,2.8,-13.2); hold L step 18.8 mm
+      BACK 1, poseStep -1, wBack 0.022, shareBack 0.088, justBack false, wideBack true, layShedMm 4.678, layUnderMm 0, mixL 268.3,781.5,-389.9, laidL 266.3,785.1,-392.0, guardMove 7.3,84.6,11.0, factor 0.64, carryNow 4.6,54.1,7.1
+      LAY 1, pose idle-at-the-table.1#0, chain idle-at-the-table.1#0@0.090/sip > sip.2#1@0.090/idle > idle-at-the-table.1#0@0.500/shuffle, w0 0.09, bell 0.328, bellLeft 0.301, shedL -26.3,46.0,-26.3, underL 0.0,0.0,0.0, mixL 274.7,780.3,-397.0, laidL 266.7,794.2,-404.9, liftedL 266.7,794.2,-404.9
+      BETWEEN before applyBody, handL 266.7,794.2,-404.9
+      BETWEEN after applyBody, handL 266.7,794.2,-404.9
+      BETWEEN after the shoulders' yaw, yaw 0, handL 266.7,794.2,-404.9
+      BETWEEN after the breath's rise, riseMm 4.147, look 1, handL 266.7,798.3,-404.9
+      FINAL 1, towardGrip 0.082, justCut false, wideTurn true, beforeGuardL 266.7,798.3,-404.9, guardMoved true, guardMove 5.6,76.4,14.9, carry 4.6,54.1,7.1, carryLaid false, guardAgain false, carryMove 0.0,0.0,0.0, endL 272.4,874.7,-390.0
+  cut+2: hand_L at 272.5,862.9,-416.0 step 28.6 mm (move 0.1,-11.8,-26.0); hold L step 32.6 mm
+      BACK 1, poseStep -1, wBack 0.09, shareBack 0.082, justBack false, wideBack true, layShedMm 17.826, layUnderMm 0, mixL 274.7,780.3,-397.0, laidL 266.7,794.2,-404.9, guardMove 5.4,80.7,14.7, factor 0.64, carryNow 3.5,51.6,9.4
+      BACK 2, poseStep -1, wBack 0.022, shareBack 0.088, justBack false, wideBack true, layShedMm 4.678, layUnderMm 0, mixL 268.3,781.5,-389.9, laidL 266.3,785.1,-392.0, guardMove 7.3,84.6,11.0, factor 0.4, carryNow 3.5,51.6,9.4
+      LAY 1, pose idle-at-the-table.1#0, chain idle-at-the-table.1#0@0.200/sip > sip.2#1@0.090/idle > idle-at-the-table.1#0@0.500/shuffle, w0 0.2, bell 0.64, bellLeft 0.594, shedL -26.3,46.0,-26.3, underL 0.0,0.0,0.0, mixL 284.6,779.1,-409.8, laidL 269.0,806.5,-425.4, liftedL 269.0,806.5,-425.4
+      BETWEEN before applyBody, handL 269.0,806.5,-425.4
+      BETWEEN after applyBody, handL 269.0,806.5,-425.4
+      BETWEEN after the shoulders' yaw, yaw 0, handL 269.0,806.5,-425.4
+      BETWEEN after the breath's rise, riseMm 4.75, look 1, handL 269.0,811.3,-425.4
+      FINAL 1, towardGrip 0.072, justCut false, wideTurn true, beforeGuardL 269.0,811.3,-425.4, guardMoved true, guardMove -12.6,45.0,-13.8, carry 3.5,51.6,9.4, carryLaid true, guardAgain true, carryMove 16.1,6.7,23.3, endL 272.5,862.9,-416.0
+  cut+3: hand_L at 267.4,856.6,-457.4 step 42.2 mm (move -5.1,-6.3,-41.4); hold L step 54.7 mm
+      BACK 1, poseStep -1, wBack 0.2, shareBack 0.072, justBack false, wideBack true, layShedMm 35.155, layUnderMm 0, mixL 284.6,779.1,-409.8, laidL 269.0,806.5,-425.4, guardMove -11.3,52.0,-10.3, factor 0.64, carryNow -7.3,33.3,-6.6
+      BACK 2, poseStep -1, wBack 0.09, shareBack 0.082, justBack false, wideBack true, layShedMm 17.826, layUnderMm 0, mixL 274.7,780.3,-397.0, laidL 266.7,794.2,-404.9, guardMove 5.4,80.7,14.7, factor 0.4, carryNow -7.3,33.3,-6.6
+      BACK 3, poseStep -1, wBack 0.022, shareBack 0.088, justBack false, wideBack true, layShedMm 4.678, layUnderMm 0, mixL 268.3,781.5,-389.9, laidL 266.3,785.1,-392.0, guardMove 7.3,84.6,11.0, factor 0.16, carryNow -7.3,33.3,-6.6
+      LAY 1, pose idle-at-the-table.1#0, chain idle-at-the-table.1#0@0.342/sip > sip.2#1@0.090/idle > idle-at-the-table.1#0@0.500/shuffle, w0 0.342, bell 0.9, bellLeft 0.846, shedL -26.3,46.0,-26.3, underL 0.0,0.0,0.0, mixL 296.9,779.1,-428.6, laidL 274.7,818.0,-450.8, liftedL 274.7,818.0,-450.8
+      BETWEEN before applyBody, handL 274.7,818.0,-450.8
+      BETWEEN after applyBody, handL 274.7,818.0,-450.8
+      BETWEEN after the shoulders' yaw, yaw 0, handL 274.7,818.0,-450.8
+      BETWEEN after the breath's rise, riseMm 5.293, look 1, handL 274.7,823.3,-450.8
+      FINAL 1, towardGrip 0.059, justCut false, wideTurn true, beforeGuardL 274.7,823.3,-450.8, guardMoved true, guardMove -3.8,5.3,-4.0, carry -7.3,33.3,-6.6, carryLaid true, guardAgain false, carryMove -3.4,28.0,-2.6, endL 267.4,856.6,-457.4
+  cut+4: hand_L at 280.0,851.4,-481.7 step 27.8 mm (move 12.6,-5.2,-24.3); hold L step 29.7 mm
+      BACK 1, poseStep -1, wBack 0.342, shareBack 0.059, justBack false, wideBack true, layShedMm 50.075, layUnderMm 0, mixL 296.9,779.1,-428.6, laidL 274.7,818.0,-450.8, guardMove -3.8,5.3,-4.0, factor 0.64, carryNow -2.4,3.4,-2.6
+      BACK 2, poseStep -1, wBack 0.2, shareBack 0.072, justBack false, wideBack true, layShedMm 35.155, layUnderMm 0, mixL 284.6,779.1,-409.8, laidL 269.0,806.5,-425.4, guardMove -11.3,52.0,-10.3, factor 0.4, carryNow -4.5,20.8,-4.1
+      BACK 3, poseStep -1, wBack 0.09, shareBack 0.082, justBack false, wideBack true, layShedMm 17.826, layUnderMm 0, mixL 274.7,780.3,-397.0, laidL 266.7,794.2,-404.9, guardMove 5.4,80.7,14.7, factor 0.16, carryNow -4.5,20.8,-4.1
+      LAY 1, pose idle-at-the-table.1#0, chain idle-at-the-table.1#0@0.500/sip > sip.2#1@0.090/idle > idle-at-the-table.1#0@0.500/shuffle, w0 0.5, bell 1, bellLeft 0.955, shedL -26.3,46.0,-26.3, underL 0.0,0.0,0.0, mixL 309.6,780.9,-452.5, laidL 284.5,824.9,-477.6, liftedL 284.5,824.9,-477.6
+      BETWEEN before applyBody, handL 284.5,824.9,-477.6
+      BETWEEN after applyBody, handL 284.5,824.9,-477.6
+      BETWEEN after the shoulders' yaw, yaw 0, handL 284.5,824.9,-477.6
+      BETWEEN after the breath's rise, riseMm 5.771, look 1, handL 284.5,830.6,-477.6
+      FINAL 1, towardGrip 0.045, justCut false, wideTurn true, beforeGuardL 284.5,830.6,-477.6, guardMoved false, guardMove 0.0,0.0,0.0, carry -4.5,20.8,-4.1, carryLaid true, guardAgain false, carryMove -4.5,20.8,-4.1, endL 280.0,851.4,-481.7
+  cut+5: hand_L at 296.1,839.4,-503.7 step 29.9 mm (move 16.2,-12.0,-22.1); hold L step 28.4 mm
+      BACK 1, poseStep -1, wBack 0.5, shareBack 0.045, justBack false, wideBack true, layShedMm 56.504, layUnderMm 0, mixL 309.6,780.9,-452.5, laidL 284.5,824.9,-477.6, guardMove none, factor 0.64, carryNow 0.0,0.0,0.0
+      BACK 2, poseStep -1, wBack 0.342, shareBack 0.059, justBack false, wideBack true, layShedMm 50.075, layUnderMm 0, mixL 296.9,779.1,-428.6, laidL 274.7,818.0,-450.8, guardMove -3.8,5.3,-4.0, factor 0.4, carryNow -1.5,2.1,-1.6
+      BACK 3, poseStep -1, wBack 0.2, shareBack 0.072, justBack false, wideBack true, layShedMm 35.155, layUnderMm 0, mixL 284.6,779.1,-409.8, laidL 269.0,806.5,-425.4, guardMove -11.3,52.0,-10.3, factor 0.16, carryNow -1.8,8.3,-1.6
+      LAY 1, pose idle-at-the-table.1#0, chain idle-at-the-table.1#0@0.658/sip > sip.2#1@0.090/idle > idle-at-the-table.1#0@0.500/shuffle, w0 0.658, bell 0.9, bellLeft 0.872, shedL -26.3,46.0,-26.3, underL 0.0,0.0,0.0, mixL 320.9,784.7,-479.2, laidL 298.0,824.9,-502.1, liftedL 298.0,824.9,-502.1
+      BETWEEN before applyBody, handL 298.0,824.9,-502.1
+      BETWEEN after applyBody, handL 298.0,824.9,-502.1
+      BETWEEN after the shoulders' yaw, yaw 0, handL 298.0,824.9,-502.1
+      BETWEEN after the breath's rise, riseMm 6.176, look 1, handL 298.0,831.1,-502.1
+      FINAL 1, towardGrip 0.031, justCut false, wideTurn true, beforeGuardL 298.0,831.1,-502.1, guardMoved false, guardMove 0.0,0.0,0.0, carry -1.8,8.3,-1.6, carryLaid true, guardAgain false, carryMove -1.8,8.3,-1.6, endL 296.1,839.4,-503.7
+  cut+6: hand_L at 312.4,826.2,-522.4 step 28.0 mm (move 16.3,-13.2,-18.6); hold L step 27.0 mm
+      BACK 1, poseStep -1, wBack 0.658, shareBack 0.031, justBack false, wideBack true, layShedMm 51.596, layUnderMm 0, mixL 320.9,784.7,-479.2, laidL 298.0,824.9,-502.1, guardMove none, factor 0.64, carryNow 0.0,0.0,0.0
+      BACK 2, poseStep -1, wBack 0.5, shareBack 0.045, justBack false, wideBack true, layShedMm 56.504, layUnderMm 0, mixL 309.6,780.9,-452.5, laidL 284.5,824.9,-477.6, guardMove none, factor 0.4, carryNow 0.0,0.0,0.0
+      BACK 3, poseStep -1, wBack 0.342, shareBack 0.059, justBack false, wideBack true, layShedMm 50.075, layUnderMm 0, mixL 296.9,779.1,-428.6, laidL 274.7,818.0,-450.8, guardMove -3.8,5.3,-4.0, factor 0.16, carryNow -0.6,0.8,-0.6
+      LAY 1, pose idle-at-the-table.1#0, chain idle-at-the-table.1#0@0.800/sip > sip.2#1@0.090/idle > idle-at-the-table.1#0@0.500/shuffle, w0 0.8, bell 0.64, bellLeft 0.629, shedL -26.3,46.0,-26.3, underL 0.0,0.0,0.0, mixL 329.5,789.9,-505.2, laidL 313.0,818.9,-521.7, liftedL 313.0,818.9,-521.7
+      BETWEEN before applyBody, handL 313.0,818.9,-521.7
+      BETWEEN after applyBody, handL 313.0,818.9,-521.7
+      BETWEEN after the shoulders' yaw, yaw 0, handL 313.0,818.9,-521.7
+      BETWEEN after the breath's rise, riseMm 6.505, look 1, handL 313.0,825.4,-521.7
+      FINAL 1, towardGrip 0.018, justCut false, wideTurn true, beforeGuardL 313.0,825.4,-521.7, guardMoved false, guardMove 0.0,0.0,0.0, carry -0.6,0.8,-0.6, carryLaid true, guardAgain false, carryMove -0.6,0.8,-0.6, endL 312.4,826.2,-522.4
+  cut+7: hand_L at 326.7,816.8,-535.2 step 21.4 mm (move 14.3,-9.4,-12.9); hold L step 21.0 mm
+      BACK 1, poseStep -1, wBack 0.8, shareBack 0.018, justBack false, wideBack true, layShedMm 37.204, layUnderMm 0, mixL 329.5,789.9,-505.2, laidL 313.0,818.9,-521.7, guardMove none, factor 0.64, carryNow 0.0,0.0,0.0
+      BACK 2, poseStep -1, wBack 0.658, shareBack 0.031, justBack false, wideBack true, layShedMm 51.596, layUnderMm 0, mixL 320.9,784.7,-479.2, laidL 298.0,824.9,-502.1, guardMove none, factor 0.4, carryNow 0.0,0.0,0.0
+      BACK 3, poseStep -1, wBack 0.5, shareBack 0.045, justBack false, wideBack true, layShedMm 56.504, layUnderMm 0, mixL 309.6,780.9,-452.5, laidL 284.5,824.9,-477.6, guardMove none, factor 0.16, carryNow 0.0,0.0,0.0
+      LAY 1, pose idle-at-the-table.1#0, chain idle-at-the-table.1#0@0.910/sip > sip.2#1@0.090/idle > idle-at-the-table.1#0@0.500/shuffle, w0 0.91, bell 0.328, bellLeft 0.326, shedL -26.3,46.0,-26.3, underL 0.0,0.0,0.0, mixL 335.2,795.1,-526.7, laidL 326.7,810.0,-535.2, liftedL 326.7,810.0,-535.2
+      BETWEEN before applyBody, handL 326.7,810.0,-535.2
+      BETWEEN after applyBody, handL 326.7,810.0,-535.2
+      BETWEEN after the shoulders' yaw, yaw 0, handL 326.7,810.0,-535.2
+      BETWEEN after the breath's rise, riseMm 6.753, look 1, handL 326.7,816.8,-535.2
+      FINAL 1, towardGrip 0.008, justCut false, wideTurn true, beforeGuardL 326.7,816.8,-535.2, guardMoved false, guardMove 0.0,0.0,0.0, carry 0.0,0.0,0.0, carryLaid false, guardAgain false, carryMove 0.0,0.0,0.0, endL 326.7,816.8,-535.2
+  cut+8: hand_L at 336.0,809.6,-542.8 step 13.9 mm (move 9.3,-7.2,-7.5); hold L step 14.5 mm
+      BACK 1, poseStep -1, wBack 0.91, shareBack 0.008, justBack false, wideBack true, layShedMm 19.261, layUnderMm 0, mixL 335.2,795.1,-526.7, laidL 326.7,810.0,-535.2, guardMove none, factor 0.64, carryNow 0.0,0.0,0.0
+      BACK 2, poseStep -1, wBack 0.8, shareBack 0.018, justBack false, wideBack true, layShedMm 37.204, layUnderMm 0, mixL 329.5,789.9,-505.2, laidL 313.0,818.9,-521.7, guardMove none, factor 0.4, carryNow 0.0,0.0,0.0
+      BACK 3, poseStep -1, wBack 0.658, shareBack 0.031, justBack false, wideBack true, layShedMm 51.596, layUnderMm 0, mixL 320.9,784.7,-479.2, laidL 298.0,824.9,-502.1, guardMove none, factor 0.16, carryNow 0.0,0.0,0.0
+      LAY 1, pose idle-at-the-table.1#0, chain idle-at-the-table.1#0@0.978/sip > sip.2#1@0.090/idle > idle-at-the-table.1#0@0.500/shuffle, w0 0.978, bell 0.087, bellLeft 0.087, shedL -26.3,46.0,-26.3, underL 0.0,0.0,0.0, mixL 338.2,798.7,-540.5, laidL 336.0,802.7,-542.8, liftedL 336.0,802.7,-542.8
+      BETWEEN before applyBody, handL 336.0,802.7,-542.8
+      BETWEEN after applyBody, handL 336.0,802.7,-542.8
+      BETWEEN after the shoulders' yaw, yaw 0, handL 336.0,802.7,-542.8
+      BETWEEN after the breath's rise, riseMm 6.916, look 1, handL 336.0,809.6,-542.8
+      FINAL 1, towardGrip 0.002, justCut false, wideTurn true, beforeGuardL 336.0,809.6,-542.8, guardMoved false, guardMove 0.0,0.0,0.0, carry 0.0,0.0,0.0, carryLaid false, guardAgain false, carryMove 0.0,0.0,0.0, endL 336.0,809.6,-542.8
