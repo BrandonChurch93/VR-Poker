@@ -1,0 +1,20 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.breathrow 508277a7ae10
+START 3:38:03 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.breathrow.test.ts > Vince's breath (D2.r04) lays no laugh over him (B4063 (a)) > over the puppet's nights of seeds 1987, 2, 3 (silent lengths) the rule lays a laugh over him on 0 puppet steps of the row, and the row is said to him 1 time or more over them
+BREATHROW D2.r04, Vince, the puppet's nights (playMenNight, silent lengths):
+  seed 1987 (last tick 114162): said 1 time(s) (since 29666 at idle), 12 puppet steps of the row read, a laugh laid on 0; the rule's ticks for the row: none (no row of the table)
+  seed 2 (last tick 67300): said 1 time(s) (since 55564 at look at his cards), 11 puppet steps of the row read, a laugh laid on 0; the rule's ticks for the row: none (no row of the table)
+  seed 3 (last tick 96654): said 0 time(s) (never), 0 puppet steps of the row read, a laugh laid on 0; the rule's ticks for the row: none (no row of the table)
+
+ ✓ |unit| tests/men.breathrow.test.ts (1 test) 4273ms
+     ✓ over the puppet's nights of seeds 1987, 2, 3 (silent lengths) the rule lays a laugh over him on 0 puppet steps of the row, and the row is said to him 1 time or more over them  4271ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:38:04
+   Duration  5.57s (transform 899ms, setup 0ms, import 1.13s, tests 4.27s, environment 0ms)
+
+EXIT 0 END 3:38:10 PM

@@ -1,0 +1,17 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.laughstop-headstep c35409124d84
+START 3:36:51 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.laughstop-headstep.test.ts > Sal's head on the step his laugh is stopped under B2.r01 > rough, seed 5: B2.r01 said by Sal at rest, the puppet stops his laugh inside a run: no drawn puppet step of his head over 0.3 rad to the row's end
+MEASURED B4560 (3) rough seed 5 B2.r01: the most 0.2370 rad (+65 idle-at-the-table.1.0 "idle" v0 laid 1.00: 0.2370), bar 0.3; the laugh stopped on the row's tick 65 (variant 1, 48 ticks before the run's end); the same step without the laugh laid over 0.0013 rad; the most without it 0.1492 (+33 laugh.2.4 "laugh" v1 laid 0.00: 0.1492); steps over 0.20 rad: +65 idle-at-the-table.1.0 "idle" v0 laid 1.00: 0.2370
+
+ ✓ |unit| tests/men.laughstop-headstep.test.ts (1 test) 2464ms
+     ✓ rough, seed 5: B2.r01 said by Sal at rest, the puppet stops his laugh inside a run: no drawn puppet step of his head over 0.3 rad to the row's end  2463ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:36:52
+   Duration  5.14s (transform 1.94s, setup 0ms, import 2.50s, tests 2.46s, environment 0ms)
+
+EXIT 0 END 3:36:58 PM

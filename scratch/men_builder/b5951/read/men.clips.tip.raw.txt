@@ -1,0 +1,22 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.clips 240d4f036ad8
+START 3:40:13 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.clips.test.ts > an action of a built man lasts as long as its clip (B520 (2)) > in a night: every action of his ends on its clip's last step; no change of action is drawn as a cut; the game's own wait for him is not moved
+MEASURED night seed 2, 20,000 ticks: {"Vince":{"starts":32,"drawn":32,"changes":66,"goingOver":56,"bareCuts":0,"gameWaits":17,"clipOtherThanTheWait":14,"shownSteps":648},"Donnie":{"starts":46,"drawn":46,"changes":91,"goingOver":79,"bareCuts":0,"gameWaits":20,"clipOtherThanTheWait":20,"shownSteps":972}}; changes whose clip is drawn late, read on the tick it joins: {"Vince":{"starts":0,"mostTicks":0,"cutBeforeTheJoin":0},"Donnie":{"starts":2,"mostTicks":8,"cutBeforeTheJoin":0}}
+
+stdout | tests/men.clips.test.ts > an action of a built man lasts as long as its clip (B520 (2)) > in a night: a business he picked himself is not cut by an action of his that was known when it began
+MEASURED night seed 2, 40,000 ticks: {"Vince":{"business":17,"sips":3,"ranWhole":16,"cutByKnown":0,"cutByOther":{"idle":1}},"Donnie":{"business":48,"sips":7,"ranWhole":45,"cutByKnown":0,"cutByOther":{"lean back":1,"idle":2}}}
+
+ ✓ |unit| tests/men.clips.test.ts (3 tests) 13840ms
+     ✓ each man's table of steps and of his sips' rows is what his body's file gives (made by the tool, not typed by hand)  612ms
+     ✓ in a night: every action of his ends on its clip's last step; no change of action is drawn as a cut; the game's own wait for him is not moved  5267ms
+     ✓ in a night: a business he picked himself is not cut by an action of his that was known when it began  7959ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  22:40:14
+   Duration  16.36s (transform 2.11s, setup 0ms, import 2.28s, tests 13.84s, environment 0ms)
+
+EXIT 0 END 3:40:30 PM

@@ -1,0 +1,21 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.wayin ccf90256c9ed
+START 3:39:16 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.wayin.test.ts > the way in to Donnie's standing glass, as the night draws him (B1326 (3) (b)) > Donnie, rough: seed 2, list read, to the end of the first sip of each performance: no point of the right hand over 2 mm inside the standing glass, no fingertip over its mouth
+WAYIN Donnie rough, seed 2 to tick 12483, list read: sips donnie.action.sip.3, donnie.action.sip.1, donnie.action.sip.2; ticks read with the glass standing 340; hand's points 591; ticks with a point over 2 mm inside 0; nearest 1.7 mm (under 0: inside) at seed 2 tick 6516, donnie.action.sip.3 step 6, thumb_3_R; ticks with a fingertip over the mouth 0
+
+stdout | tests/men.wayin.test.ts > the way in to Donnie's standing glass, as the night draws him (B1326 (3) (b)) > Donnie, film: seed 2, list read, to the end of the first sip of each performance: no point of the right hand over 2 mm inside the standing glass, no fingertip over its mouth
+WAYIN Donnie film, seed 2 to tick 12483, list read: sips donnie.action.sip.3, donnie.action.sip.1, donnie.action.sip.2; ticks read with the glass standing 340; hand's points 650; ticks with a point over 2 mm inside 0; nearest 1.7 mm (under 0: inside) at seed 2 tick 6516, donnie.action.sip.3 step 6, ring_3_R; ticks with a fingertip over the mouth 0
+
+ ✓ |unit| tests/men.wayin.test.ts (2 tests) 7359ms
+     ✓ Donnie, rough: seed 2, list read, to the end of the first sip of each performance: no point of the right hand over 2 mm inside the standing glass, no fingertip over its mouth  4253ms
+     ✓ Donnie, film: seed 2, list read, to the end of the first sip of each performance: no point of the right hand over 2 mm inside the standing glass, no fingertip over its mouth  3104ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:39:17
+   Duration  10.21s (transform 2.11s, setup 0ms, import 2.65s, tests 7.36s, environment 0ms)
+
+EXIT 0 END 3:39:27 PM

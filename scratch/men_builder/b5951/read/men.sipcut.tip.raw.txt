@@ -1,0 +1,17 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.sipcut 26445d6e7284
+START 3:38:54 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.sipcut.test.ts > a line of a man's own cuts the sip, the puff with the hand and the peanut he picked himself (B231) > in a night: after the puppet step that sees his line none of them runs and his hand holds no glass, cigar or peanut; a puff with no hand runs on under his line
+MEASURED night seed 3, 20,000 ticks: own lines that started while his own-picked sip, puff with the hand or peanut ran 7 ({"sip":5,"puff his cigar":2}; Sal 5, Vince 0, Donnie 2), all 7 cut by the puppet step that saw the line; ticks with one of them under his own line after that step 0; ticks with a glass, a cigar or a peanut in his hand 0; ticks with another own-picked action under his own line 88, of them the puff with no hand 88
+
+ ✓ |unit| tests/men.sipcut.test.ts (1 test) 5849ms
+     ✓ in a night: after the puppet step that sees his line none of them runs and his hand holds no glass, cigar or peanut; a puff with no hand runs on under his line  5847ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:38:55
+   Duration  8.45s (transform 1.90s, setup 0ms, import 2.43s, tests 5.85s, environment 0ms)
+
+EXIT 0 END 3:39:04 PM

@@ -1,0 +1,97 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.laughcount 044d7c2b4874
+START 3:48:48 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > the read is made: each night ends, and on the four nights a man picks a laugh after one said in a moment
+MEASURED the four nights: laughs picked after a laugh of the same man said in a moment 12
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 1987, Sal: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 1987 (the night's end at tick 122309) Sal: his pool F1.01, F1.02, F1.03, F1.04, F1.05; laughs heard 5 (in a moment 3, picked 2); picked with 4 or more heard before 0; picked with the sound he said last 0
+  1. tick 14540 D1.r03 (sounds F1.02), in the moment D1.m04
+  2. tick 24523 F1.03, PICKED
+  3. tick 40892 B2.r01 (sounds F1.01), in the moment B2.m03
+  4. tick 103591 F1.03, PICKED
+  5. tick 115576 D2.r02 (sounds F1.01), in the moment D2.m02
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 1987, Vince: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 1987 (the night's end at tick 122309) Vince: his pool D2.r04; laughs heard 2 (in a moment 1, picked 1); picked with 4 or more heard before 0; picked with the sound he said last 0 (a pool of one row: not barred)
+  1. tick 19695 D2.r04 (sounds F1.17), PICKED
+  2. tick 33685 D2.r04 (sounds F1.17), in the moment D2.m04
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 1987, Donnie: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 1987 (the night's end at tick 122309) Donnie: his pool F1.31, F1.32, F1.33, F1.34, F1.35; laughs heard 4 (in a moment 0, picked 4); picked with 4 or more heard before 0; picked with the sound he said last 0
+  1. tick 11863 F1.33, PICKED
+  2. tick 32407 F1.34, PICKED
+  3. tick 43739 F1.31, PICKED
+  4. tick 50267 F1.35, PICKED
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 2, Sal: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 2 (the night's end at tick 71492) Sal: his pool F1.01, F1.02, F1.03, F1.04, F1.05; laughs heard 2 (in a moment 1, picked 1); picked with 4 or more heard before 0; picked with the sound he said last 0
+  1. tick 9593 D1.r03 (sounds F1.02), in the moment D1.m04
+  2. tick 57615 F1.05, PICKED
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 2, Vince: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 2 (the night's end at tick 71492) Vince: his pool D2.r04; laughs heard 3 (in a moment 0, picked 3); picked with 4 or more heard before 0; picked with the sound he said last 2 (a pool of one row: not barred)
+  1. tick 33367 D2.r04 (sounds F1.17), PICKED
+  2. tick 38879 D2.r04 (sounds F1.17), PICKED
+  3. tick 52291 D2.r04 (sounds F1.17), PICKED
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 2, Donnie: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 2 (the night's end at tick 71492) Donnie: his pool F1.31, F1.32, F1.33, F1.34, F1.35; laughs heard 4 (in a moment 1, picked 3); picked with 4 or more heard before 0; picked with the sound he said last 0
+  1. tick 4307 D1.r02 (sounds F1.31), in the moment D1.m02
+  2. tick 21483 F1.33, PICKED
+  3. tick 48067 F1.34, PICKED
+  4. tick 61907 F1.31, PICKED
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 3, Sal: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 3 (the night's end at tick 101814) Sal: his pool F1.01, F1.02, F1.03, F1.04, F1.05; laughs heard 5 (in a moment 2, picked 3); picked with 4 or more heard before 0; picked with the sound he said last 0
+  1. tick 47697 B2.r01 (sounds F1.01), in the moment B2.m03
+  2. tick 58599 F1.04, PICKED
+  3. tick 68951 F1.02, PICKED
+  4. tick 81623 F1.04, PICKED
+  5. tick 89368 D2.r02 (sounds F1.01), in the moment D2.m02
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 3, Vince: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 3 (the night's end at tick 101814) Vince: his pool D2.r04; laughs heard 4 (in a moment 0, picked 4); picked with 4 or more heard before 0; picked with the sound he said last 3 (a pool of one row: not barred)
+  1. tick 51527 D2.r04 (sounds F1.17), PICKED
+  2. tick 63835 D2.r04 (sounds F1.17), PICKED
+  3. tick 74475 D2.r04 (sounds F1.17), PICKED
+  4. tick 101163 D2.r04 (sounds F1.17), PICKED
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 3, Donnie: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 3 (the night's end at tick 101814) Donnie: his pool F1.31, F1.32, F1.33, F1.34, F1.35; laughs heard 4 (in a moment 0, picked 4); picked with 4 or more heard before 0; picked with the sound he said last 0
+  1. tick 7087 F1.34, PICKED
+  2. tick 11423 F1.35, PICKED
+  3. tick 16467 F1.31, PICKED
+  4. tick 27407 F1.33, PICKED
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 6, Sal: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 6 (the night's end at tick 101464) Sal: his pool F1.01, F1.02, F1.03, F1.04, F1.05; laughs heard 3 (in a moment 2, picked 1); picked with 4 or more heard before 0; picked with the sound he said last 0
+  1. tick 8019 F1.02, PICKED
+  2. tick 49012 B2.r01 (sounds F1.01), in the moment B2.m03
+  3. tick 55802 D2.r02 (sounds F1.01), in the moment D2.m02
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 6, Vince: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 6 (the night's end at tick 101464) Vince: his pool D2.r04; laughs heard 4 (in a moment 1, picked 3); picked with 4 or more heard before 0; picked with the sound he said last 2 (a pool of one row: not barred)
+  1. tick 12175 D2.r04 (sounds F1.17), PICKED
+  2. tick 26087 D2.r04 (sounds F1.17), PICKED
+  3. tick 33127 D2.r04 (sounds F1.17), PICKED
+  4. tick 40069 D2.r04 (sounds F1.17), in the moment D2.m04
+
+stdout | tests/men.laughcount.test.ts > B4826 (3): a laugh said aloud is a laugh said, whatever said it (night.first, the list read, the whole night) > seed 6, Donnie: no laugh is picked once 4 laughs of his have been heard that night
+MEASURED seed 6 (the night's end at tick 101464) Donnie: his pool F1.31, F1.32, F1.33, F1.34, F1.35; laughs heard 4 (in a moment 1, picked 3); picked with 4 or more heard before 0; picked with the sound he said last 0
+  1. tick 19347 D1.r02 (sounds F1.31), in the moment D1.m02
+  2. tick 38263 F1.32, PICKED
+  3. tick 43679 F1.34, PICKED
+  4. tick 59067 F1.35, PICKED
+
+ ✓ |unit| tests/men.laughcount.test.ts (25 tests) 85054ms
+     ✓ the read is made: each night ends, and on the four nights a man picks a laugh after one said in a moment  85046ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  22:48:49
+   Duration  87.48s (transform 1.76s, setup 0ms, import 2.23s, tests 85.05s, environment 0ms)
+
+EXIT 0 END 3:50:16 PM

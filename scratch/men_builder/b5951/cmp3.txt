@@ -1,0 +1,117 @@
+men.sipaim: 77035a24 8 passed | 7d696ab7 8 passed | after the bake 8 passed
+   77035a24 -> 7d696ab7 (the tip's): 0 lines differ
+   7d696ab7 -> after the bake (the bake's): 4 lines differ
+      MEASURED Vince rough vince.action.sip.1 (the file's own steps): ...: [f10c991e6d98,] -> [f9945aba180a,]; [5fc72afcf2c9;] -> [cf2fda54cd23;]; [1.0] -> [0.0]
+      MEASURED Vince rough vince.action.sip.2 (the file's own steps): ...: [f10c991e6d98,] -> [f9945aba180a,]; [5fc72afcf2c9;] -> [cf2fda54cd23;]; [1.0] -> [0.0]
+      MEASURED Vince film vince.action.sip.1 (the file's own steps): ...: [f10c991e6d98,] -> [f9945aba180a,]; [f4392514a6fa;] -> [29570caa9cfa;]; [0.6] -> [0.0]
+      MEASURED Vince film vince.action.sip.2 (the file's own steps): ...: [f10c991e6d98,] -> [f9945aba180a,]; [f4392514a6fa;] -> [29570caa9cfa;]; [0.6] -> [0.0]
+scene.men.holds: 77035a24 15 passed | 7d696ab7 15 passed | after the bake 15 passed
+   77035a24 -> 7d696ab7 (the tip's): 2 lines differ
+      MEASURED Vince film vince.action.sip.1 (head e46e8164da9b): lips' step ...: [e46e8164da9b):] -> [29570caa9cfa):]
+      MEASURED Vince film vince.action.sip.2 (head e46e8164da9b): lips' step ...: [e46e8164da9b):] -> [29570caa9cfa):]
+   7d696ab7 -> after the bake (the bake's): 8 lines differ
+      MEASURED Vince rough vince.action.sip.1: grab 9, back 34 ...: [1] -> [0]
+      MEASURED Vince rough vince.action.sip.2: grab 9, back 34 ...: [1] -> [0]
+      MEASURED Vince film vince.action.sip.1: grab 9, back 34 ...: [0.5] -> [0.1]
+      MEASURED Vince film vince.action.sip.2: grab 9, back 34 ...: [0.5] -> [0.1]
+      MEASURED Vince rough vince.action.sip.1 (head cf2fda54cd23): lips' step ...: [1] -> [0.2]; [1] -> [0.2]; [[-0.0119,-0.2101,1.2269],] -> [[-0.0123,-0.2105,1.2278],]; [[-0.0002,-0.0004,0.0009]] -> [[0.0002,0,0]]
+      MEASURED Vince rough vince.action.sip.2 (head cf2fda54cd23): lips' step ...: [1] -> [0.2]; [1] -> [0.2]; [[-0.0119,-0.2101,1.2269],] -> [[-0.0123,-0.2105,1.2278],]; [[-0.0002,-0.0004,0.0009]] -> [[0.0002,0,0]]
+      MEASURED Vince film vince.action.sip.1 (head 29570caa9cfa): lips' step ...: [0.7] -> [0.2]; [0.6] -> [0.2]; [[-0.0129,-0.2113,1.228],] -> [[-0.0126,-0.211,1.2285],]; [[0.0005,0.0003,0.0005]] -> [[0.0002,0,0]]
+      MEASURED Vince film vince.action.sip.2 (head 29570caa9cfa): lips' step ...: [0.7] -> [0.2]; [0.6] -> [0.2]; [[-0.0129,-0.2113,1.228],] -> [[-0.0126,-0.211,1.2285],]; [[0.0005,0.0003,0.0005]] -> [[0.0002,0,0]]
+men.pacedmix: 77035a24 11 passed | 7d696ab7 11 passed | after the bake 11 passed
+   77035a24 -> 7d696ab7 (the tip's): 0 lines differ
+   7d696ab7 -> after the bake (the bake's): 1 lines differ
+      MEASURED vince: the film body file's arms stand ...: [314] -> [143]
+men.collarband: 77035a24 5 passed | 7d696ab7 5 passed | after the bake 5 passed
+   77035a24 -> 7d696ab7 (the tip's): 1 lines differ
+      +      ✓ film: from the seat at 70 degrees upright over 1080 px, in the look at the player, his bare neck shows between his chin and what he wears: no less than 0.082 of the head's height in the columns under the chin (P3's front: 0.164) T
+   7d696ab7 -> after the bake (the bake's): 0 lines differ
+men.startcost: 77035a24 5 passed | 7d696ab7 5 passed | after the bake 5 passed
+   77035a24 -> 7d696ab7 (the tip's): 2 lines differ
+      MEASURED Vince, sip.1 cut by "call" then "raise": ...: [0.32] -> [0.31]
+      MEASURED Vince, sip.2 cut by "call" then "raise": ...: [0.32] -> [0.30]
+   7d696ab7 -> after the bake (the bake's): 2 lines differ
+      MEASURED Donnie, sip.1 cut by "call" then "raise": ...: [0.36] -> [0.35]
+      MEASURED Donnie, sip.3 cut by "call" then "raise": ...: [0.36] -> [0.35]
+men.walk: 77035a24 5 passed | 7d696ab7 5 passed | after the bake 5 passed
+   77035a24 -> 7d696ab7 (the tip's): 2 lines differ
+      WALK Vince: 13340 draws, the list 6 at ...: [0.515] -> [0.509]; [0.383] -> [0.384]; [0.451] -> [0.430]; [0.387] -> [0.388]; [0.644] -> [0.616]; [0.465] -> [0.410]
+      WALK Donnie: 13340 draws, the list 16 at ...: [0.442] -> [0.438]; [0.587] -> [0.585]; [0.518] -> [0.512]; [0.643] -> [0.660]; [0.542] -> [0.513]; [0.730] -> [0.737]; [0.539] -> [0.509]; [0.526] -> [0.505]; [0.586] -> [0.614]; [0.830] -> [0.857]; [0.798] -> [0.717]; [0.742] -> [0.685]; [0.372] -> [0.369]; [0.459] -> [0.546]; [0.435] -> [0.423]
+   7d696ab7 -> after the bake (the bake's): 2 lines differ
+      WALK Vince: 13340 draws, the list 6 at ...: [0.509] -> [0.499]; [] -> [0.385 (2), 0.452 (3),]; [(2), 0.430 (3), 0.388] -> []; [0.616] -> [0.648]; [0.410] -> [0.466]
+      WALK Donnie: 13340 draws, the list 16 at ...: [0.437] -> [0.453]; [0.438] -> [0.464]; [0.585] -> [0.598]; [0.512] -> [0.533]; [0.660] -> [0.673]; [0.513] -> [0.541]; [0.737] -> [0.740]; [0.509] -> [0.529]; [0.505] -> [0.559]; [0.614] -> [0.646]; [0.857] -> [0.867]; [0.717] -> [0.934]; [0.685] -> [0.669]; [0.546] -> [0.501]; [0.423] -> [0.444]
+men.moneyhand: 77035a24 15 passed | 7d696ab7 15 passed | after the bake 15 passed
+   77035a24 -> 7d696ab7 (the tip's): 0 lines differ
+   7d696ab7 -> after the bake (the bake's): 2 lines differ
+      away before the hand (drawn elsewhere than where ...: [348.7] -> [348.8]
+      away before the hand (drawn elsewhere than where ...: [349.3] -> [349.5]
+men.headdrawn: 77035a24 11 passed | 3 expected fail | 7d696ab7 11 passed | 3 expected fail | after the bake 11 passed | 3 expected fail
+   77035a24 -> 7d696ab7 (the tip's): 2 lines differ
+      MEASURED Vince, film (public/assets/men/vince-head.film.glb blob ce2108cbbc380ee ...: [ce2108cbbc380eef25c1ad16bf692e433231bf95;] -> [4bcaaff2541e780a61e9c549424e8c0e0a355568;]
+      MEASURED /home/user/workspace/VR-Poker/src/scenes/vince/built/head.json: equal t ...: [ce2108cbbc380eef25c1ad16bf692e433231bf95;] -> [4bcaaff2541e780a61e9c549424e8c0e0a355568;]
+   7d696ab7 -> after the bake (the bake's): 8 lines differ
+      MEASURED Vince, rough (public/assets/men/vince-head.rough.glb blob b8de1b3f95d5d ...: [ba5a47ff7adf971a58b8ee831f395b7d776bca3e),] -> [87ed79791670a7d2636d393aa748376178b57810),]
+      MEASURED Vince, film (public/assets/men/vince-head.film.glb blob 4bcaaff2541e780 ...: [ddd32ea7ad47e37028c23de6f79fb20af828be02),] -> [84567f17c910bfb7bf81aef05d623128663d05b3),]
+      MEASURED Vince, rough (public/assets/men/vince-head.rough.glb blob b8de1b3f95d5d ...: [ba5a47ff7adf971a58b8ee831f395b7d776bca3e),] -> [87ed79791670a7d2636d393aa748376178b57810),]
+      MEASURED Vince, rough (public/assets/men/vince-head.rough.glb blob b8de1b3f95d5d ...: [ba5a47ff7adf971a58b8ee831f395b7d776bca3e),] -> [87ed79791670a7d2636d393aa748376178b57810),]
+      MEASURED Vince, rough (public/assets/men/vince-head.rough.glb blob b8de1b3f95d5d ...: [ba5a47ff7adf971a58b8ee831f395b7d776bca3e),] -> [87ed79791670a7d2636d393aa748376178b57810),]
+      MEASURED /home/user/workspace/VR-Poker/src/scenes/vince/built/head.json: equal t ...: [ddd32ea7ad47e37028c23de6f79fb20af828be02;] -> [84567f17c910bfb7bf81aef05d623128663d05b3;]; [ba5a47ff7adf971a58b8ee831f395b7d776bca3e;] -> [87ed79791670a7d2636d393aa748376178b57810;]
+      MEASURED Vince, rough (public/assets/men/vince-body.rough.glb blob ba5a47ff7adf9 ...: [ba5a47ff7adf971a58b8ee831f395b7d776bca3e):] -> [87ed79791670a7d2636d393aa748376178b57810):]
+      MEASURED Vince, rough (public/assets/men/vince-head.rough.glb blob b8de1b3f95d5d ...: [ba5a47ff7adf971a58b8ee831f395b7d776bca3e),] -> [87ed79791670a7d2636d393aa748376178b57810),]
+men: 27 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.laughbeats-draw: 1 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.laughstop-headstep: 1 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.reach-aftertopup: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.resthands: 4 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.wriststeps: 6 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.sipway: 4 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.sipfan: 4 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.farwrists: 4 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.keptin: 3 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.mix: 4 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.sipease: 10 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.squeeze: 3 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.collargap: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.fold: 4 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.limit: 6 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.lookhold: 4 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.restglass: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.asked: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.beforeshead: 1 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.laughbeats: 3 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.rowact: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.tells: 3 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.breathrow: 1 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.breathcorners: 4 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.neckseen: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.seconds: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.rest: 5 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.rowlook: 11 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.sipcut: 1 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.laughover: 9 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.wayin: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.sipcuthome: 5 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.reachlook: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.rowseconds: 6 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.clips: 3 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.idle: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.reachjoins: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.laughsaid: 12 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.pacejoin: 3 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.breathact: 6 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.actlaugh: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.secondturn: 6 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.linewait: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.laughcount: 25 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.lookstand: 3 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.outsidesip: 2 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.laughbuild: 30 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.rowswhole: 3 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.cuts: 5 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.salholdstands: 3 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.reach: 10 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.salglassbetween: 3 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.wrists60: 6 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.lipsplace: 6 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+men.lean: 5 passed; the same print on 77035a24, on 7d696ab7 and after the bake
+read on 7d696ab7 so far: 64 of 64; the same three ways 56

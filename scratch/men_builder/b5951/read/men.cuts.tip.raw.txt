@@ -1,0 +1,48 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.cuts ac2b48980fb5
+START 3:58:36 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.cuts.test.ts > every cut eased (B237): whole nights of seeds 2, 1987 and 3 > at a cut no hand and no held thing moves further in one puppet step than the same man's largest move of it inside a whole action
+MEASURED, the largest move in one puppet step, mm:
+Sal, the bound (inside whole actions, the smallest of the three seeds), mm: handL 516, handR 573, glass 439, cigar 569
+  seed 2: 55 cuts. At a cut, before: handL 400, handR 585, glass 579, cigar 523; after: handL 400, handR 432, glass 15, cigar 450
+  seed 1987: 81 cuts. At a cut, before: handL 382, handR 788, glass 618, cigar 645; after: handL 327, handR 434, glass 15, cigar 457
+  seed 3: 69 cuts. At a cut, before: handL 418, handR 774, glass 593, cigar 607; after: handL 418, handR 432, glass 15, cigar 508
+Vince, the bound (inside whole actions, the smallest of the three seeds), mm: handL 338, handR 497, glass 497, cigar 283
+  seed 2: 1 cuts. At a cut, before: handL 0, handR 162, glass 0, cigar 4; after: handL 0, handR 115, glass 0, cigar 4
+  seed 1987: 4 cuts. At a cut, before: handL 26, handR 236, glass 0, cigar 98; after: handL 59, handR 140, glass 0, cigar 98
+  seed 3: 2 cuts. At a cut, before: handL 0, handR 268, glass 53, cigar 147; after: handL 0, handR 131, glass 53, cigar 147
+Donnie, the bound (inside whole actions, the smallest of the three seeds), mm: handL 654, handR 632, glass 389, cigar 282
+  seed 2: 9 cuts. At a cut, before: handL 261, handR 344, glass 49, cigar 209; after: handL 153, handR 204, glass 49, cigar 209
+  seed 1987: 4 cuts. At a cut, before: handL 0, handR 268, glass 0, cigar 208; after: handL 0, handR 232, glass 0, cigar 208
+  seed 3: 13 cuts. At a cut, before: handL 2, handR 632, glass 507, cigar 204; after: handL 2, handR 632, glass 15, cigar 204
+
+stdout | tests/men.cuts.test.ts > every cut eased (B237): whole nights of seeds 2, 1987 and 3 > no held thing leaves a hand without a move of its own: what a hand held at a cut is carried
+MEASURED over the three nights: 38 cuts with a thing in a hand; carried after: 38, before: 0
+
+stdout | tests/men.cuts.test.ts > every cut eased (B237): whole nights of seeds 2, 1987 and 3 > his slice says each cut: `cut` is true and `cutOf` names the action that was cut, its variant and its first tick; else false and null; and `before` names the action before at every start
+STATED by the characters' files: the steps a start is kept in befores: Sal 9, Vince 57, Donnie 46; the list's most 16
+MEASURED befores, seed 2: Sal 511 starts, 73 with more than one entry, the longest list 3; Vince 220 starts, 138 with more than one entry, the longest list 9; Donnie 383 starts, 275 with more than one entry, the longest list 13
+MEASURED befores, seed 1987: Sal 906 starts, 143 with more than one entry, the longest list 3; Vince 382 starts, 235 with more than one entry, the longest list 13; Donnie 717 starts, 526 with more than one entry, the longest list 13
+MEASURED befores, seed 3: Sal 769 starts, 115 with more than one entry, the longest list 3; Vince 363 starts, 235 with more than one entry, the longest list 9; Donnie 603 starts, 445 with more than one entry, the longest list 16
+
+stdout | tests/men.cuts.test.ts > every cut eased (B237): whole nights of seeds 2, 1987 and 3 > the game and the talk are the same on every tick with the cuts eased and as they were before
+MEASURED seed 2: last tick 67059; the chained sha256 of world.game and world.talk over every tick fb006ade283c9afd… both ways
+MEASURED seed 1987: last tick 113921; the chained sha256 of world.game and world.talk over every tick 2d18a5ba95b4984a… both ways
+MEASURED seed 3: last tick 96413; the chained sha256 of world.game and world.talk over every tick 0ff70a0a381a3c5d… both ways
+
+stdout | tests/men.cuts.test.ts > every cut eased (B237): whole nights of seeds 2, 1987 and 3 > a cut on the exact puppet step the cut action's own release key fires does not spuriously carry the released thing (CONTRACT.md section K; the case found by a search of the nights' openings, the list read)
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+MEASURED (seeds 16, 3, 14, 26, 4, 1, the first 5000 ticks of each, the list read; 2676 ticks stepped to the first case): seed 16, Sal, tick 2676: sip #0 begun on tick 2460, cut to idle; carried []; the glass moves 57.0 mm in that puppet step
+
+ ✓ |unit| tests/men.cuts.test.ts (5 tests) 170104ms
+     ✓ at a cut no hand and no held thing moves further in one puppet step than the same man's largest move of it inside a whole action  169621ms
+     ✓ a cut on the exact puppet step the cut action's own release key fires does not spuriously carry the released thing (CONTRACT.md section K; the case found by a search of the nights' openings, the list read)  477ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  22:58:37
+   Duration  172.64s (transform 1.84s, setup 0ms, import 2.35s, tests 170.10s, environment 0ms)
+
+EXIT 0 END 4:01:30 PM

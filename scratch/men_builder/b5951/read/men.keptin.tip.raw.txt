@@ -1,0 +1,22 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.keptin b869d0276999
+START 3:37:16 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.keptin.test.ts > the look's whole turn kept inside a bound: by a difference, never by a quotient > the tick the fault was read on (seed 2, tick 33,339: parts +3.19 and -3.24 degrees, the edge at -0.346, weight 0.694): neither part moves further than the difference
+MEASURED the named tick: the difference -0.205 degrees; head 3.19 -> 2.98, shoulders -3.24 -> -3.24 degrees
+
+stdout | tests/men.keptin.test.ts > the look's whole turn kept inside a bound: by a difference, never by a quotient > every pair of parts from -40 to 40 degrees by half a degree, five bounds, three weights: the sum lands on the bounded sum, no part moves further than the difference or against it
+MEASURED the grid: 388815 pairs read, the bound acted on 206205 (88014 with the parts opposed); the largest move of a part 1.000 times the difference (head -7.5, shoulders 38, bound 12 to 30, weight 0.25); pairs over a bar: 0
+
+stdout | tests/men.keptin.test.ts > the look's whole turn kept inside a bound: by a difference, never by a quotient > parts of one sign: what the quotient gave, to 1e-12 rad
+MEASURED parts of one sign: 12217 pairs, furthest from the quotient's 1.67e-16 rad
+
+ ✓ |unit| tests/men.keptin.test.ts (3 tests) 78ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  22:37:17
+   Duration  400ms (transform 109ms, setup 0ms, import 143ms, tests 78ms, environment 0ms)
+
+EXIT 0 END 3:37:18 PM

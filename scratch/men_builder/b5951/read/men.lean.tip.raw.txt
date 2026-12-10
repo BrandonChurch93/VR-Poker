@@ -1,0 +1,33 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.lean f2ee0218b5af
+START 4:25:27 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > every pose of both men is drawn at its number: its travel from the rest is its number less home's within 0.01 degree (B614 (2))
+Lean, MEASURED (vince, rough): 46 of 56 poses are held by a performance (in none: fold_push, show_cards, sip_way_1, sip_way_2, sip_lean_back, sip_in, sip_lift, lean_in, sip_up, sip_over); the rest is drawn at -5 deg (number -5); drawn travel from the rest unlike the number's by more than 0.01 deg: 0; drawn the other way: 0 of 45 that travel (before the mend 23 of 23).
+Lean, MEASURED (donnie, rough): 34 of 36 poses are held by a performance (in none: drum_down, swap_scoop); the rest is drawn at -3.4377 deg (number -3.4377); drawn travel from the rest unlike the number's by more than 0.01 deg: 0; drawn the other way: 0 of 33 that travel (before the mend 26 of 26).
+
+stdout | tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > lean in goes forward and lean back goes back, on both men; before the mend both went the other way
+Lean, MEASURED (vince, rough): the head's farthest travel toward the table, mm from the rest: lean in 102.9 (before the mend -103.2); lean back -52.9 (before the mend 159.6).
+Lean, MEASURED (donnie, rough): the head's farthest travel toward the table, mm from the rest: lean in 65.2 (before the mend -56.6); lean back -50.6, -50.6, -50.6 (before the mend 112.5).
+
+stdout | tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > the rest is drawn as it was before the mend outside the arms: no joint of either body file but the arms' and the holds', on either tier, stands elsewhere (B611, B1027 (3))
+Rest, MEASURED (vince, rough): 13 joints outside the arms against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0. The arms' and holds' 40 joints (B1027 (3)): furthest apart 111.1 mm (index_1_R), 19.1 deg (upper_arm_R)
+
+stdout | tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > the rest is drawn as it was before the mend outside the arms: no joint of either body file but the arms' and the holds', on either tier, stands elsewhere (B611, B1027 (3))
+Rest, MEASURED (vince, film): 13 joints outside the arms against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0. The arms' and holds' 40 joints (B1027 (3)): furthest apart 111.1 mm (index_1_R), 19.1 deg (upper_arm_R)
+
+stdout | tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > the rest is drawn as it was before the mend outside the arms: no joint of either body file but the arms' and the holds', on either tier, stands elsewhere (B611, B1027 (3))
+Rest, MEASURED (donnie, rough): 14 joints outside the arms against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0. The arms' and holds' 40 joints (B1027 (3)): furthest apart 137.6 mm (middle_3_R), 20.3 deg (forearm_R)
+
+stdout | tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > the rest is drawn as it was before the mend outside the arms: no joint of either body file but the arms' and the holds', on either tier, stands elsewhere (B611, B1027 (3))
+Rest, MEASURED (donnie, film): 14 joints outside the arms against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0. The arms' and holds' 40 joints (B1027 (3)): furthest apart 137.6 mm (middle_3_R), 20.3 deg (forearm_R)
+
+ ✓ |unit| tests/men.lean.test.ts (5 tests) 1465ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  23:25:28
+   Duration  1.85s (transform 906ms, setup 0ms, import 223ms, tests 1.46s, environment 0ms)
+
+EXIT 0 END 4:25:30 PM

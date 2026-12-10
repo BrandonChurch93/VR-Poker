@@ -1,0 +1,23 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.linewait fb1f51ca2c3b
+START 3:47:25 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.linewait.test.ts > the men's faces take a spoken row up at once (B2279 (2)) > three nights, the list read: no play of a man's waits more than 1 tick for his face, and his body's changes stay on his puppet steps
+MEASURED seed 2 (night.first, THE LIST READ (772 items, from public/audio/manifest.json on), 71492 ticks: 397 plays of the three men named by the man's state; ticks a play stood in the world's talk with his state not naming it: 1 ticks: 397; the longest 1 (Donnie, row E1.01, begun on tick 0, in the talk from tick 1, named by his state on tick 2); the tick his state names it less the play's start tick: 2 ticks: 397; plays gone from the talk before his state named them: 0
+MEASURED seed 1987 (night.first, THE LIST READ (772 items, from public/audio/manifest.json on), 122309 ticks: 666 plays of the three men named by the man's state; ticks a play stood in the world's talk with his state not naming it: 1 ticks: 666; the longest 1 (Donnie, row E1.01, begun on tick 0, in the talk from tick 1, named by his state on tick 2); the tick his state names it less the play's start tick: 2 ticks: 666; plays gone from the talk before his state named them: 0
+MEASURED seed 3 (night.first, THE LIST READ (772 items, from public/audio/manifest.json on), 101814 ticks: 544 plays of the three men named by the man's state; ticks a play stood in the world's talk with his state not naming it: 1 ticks: 544; the longest 1 (Donnie, row E1.01, begun on tick 0, in the talk from tick 1, named by his state on tick 2); the tick his state names it less the play's start tick: 2 ticks: 544; plays gone from the talk before his state named them: 0
+
+stdout | tests/men.linewait.test.ts > the men's faces take a spoken row up at once (B2279 (2)) > drawn, seed 2, the rough files: from the tick his face's row names a play, each man's drawn face shows that play on every tick the face player says it for his face's row (its rule on the join's line: the faces' e78fbe5e, a play from its own first tick), on no other, and first no later than 3 ticks after the play's first tick (12 plays a man)
+MEASURED seed 2 (night.first, the list read), to tick 10873, the rough files: plays read Sal 12, Vince 12, Donnie 12; of them taken up for his face before his body's puppet step Sal 11, Vince 12, Donnie 8; the tick the handed world names the play less its start tick: 2 ticks: 36; the tick his DRAWN face first shows the play less its start tick: 2 ticks: 36 (what lies between the two is the face player's own, src/faces/line.ts, a face step of 4 ticks: not this file's bar, printed for the lead); faults 0; first shown more than 3 ticks after the play's first tick: 0
+
+ ✓ |unit| tests/men.linewait.test.ts (2 tests) 78412ms
+     ✓ three nights, the list read: no play of a man's waits more than 1 tick for his face, and his body's changes stay on his puppet steps  75921ms
+     ✓ drawn, seed 2, the rough files: from the tick his face's row names a play, each man's drawn face shows that play on every tick the face player says it for his face's row (its rule on the join's line: the faces' e78fbe5e, a play from its own first tick), on no other, and first no later than 3 ticks after the play's first tick (12 plays a man)  2489ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:47:26
+   Duration  81.31s (transform 2.10s, setup 0ms, import 2.69s, tests 78.41s, environment 0ms)
+
+EXIT 0 END 3:48:48 PM

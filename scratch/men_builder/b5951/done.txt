@@ -249,3 +249,261 @@ bake men.wrists60 END 2:55:50 PM:  Tests 6 passed (6)
 DISK before men.moneyhand: 1839 MB 2:55:50 PM
 bake men.moneyhand END 3:03:49 PM:  Tests 15 passed (15)
 ENDED tag bake 3:03:49 PM, disk 1839 MB
+B5977 (2): on 7d696ab7 detached 3:07:53 PM, git status 0 lines
+ON 7d696ab7 tag tip 3:07:53 PM, disk 1839 MB
+DISK before men.sipaim: 1839 MB 3:07:53 PM
+tip men.sipaim END 3:07:57 PM:  Tests 8 passed (8)
+ENDED tag tip 3:07:57 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:07:57 PM, disk 1839 MB
+DISK before scene.men.holds: 1839 MB 3:07:57 PM
+tip scene.men.holds END 3:08:06 PM:  Tests 15 passed (15)
+ENDED tag tip 3:08:06 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:08:06 PM, disk 1839 MB
+DISK before men.pacedmix: 1839 MB 3:08:06 PM
+tip men.pacedmix END 3:08:18 PM:  Tests 11 passed (11)
+ENDED tag tip 3:08:18 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:08:18 PM, disk 1839 MB
+DISK before men.collarband: 1839 MB 3:08:18 PM
+tip men.collarband END 3:08:22 PM:  Tests 5 passed (5)
+ENDED tag tip 3:08:22 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:08:22 PM, disk 1839 MB
+DISK before men.startcost: 1839 MB 3:08:22 PM
+tip men.startcost END 3:08:59 PM:  Tests 5 passed (5)
+ENDED tag tip 3:08:59 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:08:59 PM, disk 1839 MB
+DISK before men.walk: 1839 MB 3:08:59 PM
+tip men.walk END 3:09:51 PM:  Tests 5 passed (5)
+ENDED tag tip 3:09:51 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:09:51 PM, disk 1839 MB
+DISK before men.moneyhand: 1839 MB 3:09:51 PM
+tip men.moneyhand END 3:17:48 PM:  Tests 15 passed (15)
+ENDED tag tip 3:17:48 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:17:48 PM, disk 1839 MB
+DISK before men.headdrawn: 1839 MB 3:17:48 PM
+tip men.headdrawn END 3:33:48 PM:  Tests 11 passed | 3 expected fail (14)
+ENDED tag tip 3:33:48 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:33:48 PM, disk 1839 MB
+DISK before men: 1839 MB 3:33:48 PM
+tip men END 3:36:45 PM:  Tests 27 passed (27)
+ENDED tag tip 3:36:45 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:36:45 PM, disk 1839 MB
+DISK before men.laughbeats-draw: 1839 MB 3:36:45 PM
+tip men.laughbeats-draw END 3:36:51 PM:  Tests 1 passed (1)
+ENDED tag tip 3:36:51 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:36:51 PM, disk 1839 MB
+DISK before men.laughstop-headstep: 1839 MB 3:36:51 PM
+tip men.laughstop-headstep END 3:36:58 PM:  Tests 1 passed (1)
+ENDED tag tip 3:36:58 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:36:58 PM, disk 1839 MB
+DISK before men.reach-aftertopup: 1839 MB 3:36:58 PM
+tip men.reach-aftertopup END 3:37:03 PM:  Tests 2 passed (2)
+ENDED tag tip 3:37:03 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:03 PM, disk 1839 MB
+DISK before men.resthands: 1839 MB 3:37:03 PM
+tip men.resthands END 3:37:06 PM:  Tests 4 passed (4)
+ENDED tag tip 3:37:06 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:06 PM, disk 1839 MB
+DISK before men.wriststeps: 1839 MB 3:37:06 PM
+tip men.wriststeps END 3:37:09 PM:  Tests 6 passed (6)
+ENDED tag tip 3:37:09 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:09 PM, disk 1839 MB
+DISK before men.sipway: 1839 MB 3:37:09 PM
+tip men.sipway END 3:37:12 PM:  Tests 4 passed (4)
+ENDED tag tip 3:37:12 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:12 PM, disk 1839 MB
+DISK before men.sipfan: 1839 MB 3:37:12 PM
+tip men.sipfan END 3:37:15 PM:  Tests 4 passed (4)
+ENDED tag tip 3:37:15 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:15 PM, disk 1839 MB
+DISK before men.farwrists: 1839 MB 3:37:15 PM
+tip men.farwrists END 3:37:16 PM:  Tests 4 passed (4)
+ENDED tag tip 3:37:16 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:16 PM, disk 1839 MB
+DISK before men.keptin: 1839 MB 3:37:16 PM
+tip men.keptin END 3:37:18 PM:  Tests 3 passed (3)
+ENDED tag tip 3:37:18 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:18 PM, disk 1839 MB
+DISK before men.mix: 1839 MB 3:37:18 PM
+tip men.mix END 3:37:19 PM:  Tests 4 passed (4)
+ENDED tag tip 3:37:19 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:19 PM, disk 1839 MB
+DISK before men.sipease: 1839 MB 3:37:19 PM
+tip men.sipease END 3:37:21 PM:  Tests 10 passed (10)
+ENDED tag tip 3:37:21 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:21 PM, disk 1839 MB
+DISK before men.squeeze: 1839 MB 3:37:21 PM
+tip men.squeeze END 3:37:23 PM:  Tests 3 passed (3)
+ENDED tag tip 3:37:23 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:23 PM, disk 1839 MB
+DISK before men.collargap: 1839 MB 3:37:23 PM
+tip men.collargap END 3:37:25 PM:  Tests 2 passed (2)
+ENDED tag tip 3:37:25 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:25 PM, disk 1839 MB
+DISK before men.fold: 1839 MB 3:37:25 PM
+tip men.fold END 3:37:28 PM:  Tests 4 passed (4)
+ENDED tag tip 3:37:28 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:28 PM, disk 1839 MB
+DISK before men.limit: 1839 MB 3:37:28 PM
+tip men.limit END 3:37:31 PM:  Tests 6 passed (6)
+ENDED tag tip 3:37:31 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:31 PM, disk 1839 MB
+DISK before men.lookhold: 1839 MB 3:37:31 PM
+tip men.lookhold END 3:37:34 PM:  Tests 4 passed (4)
+ENDED tag tip 3:37:34 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:34 PM, disk 1839 MB
+DISK before men.restglass: 1839 MB 3:37:34 PM
+tip men.restglass END 3:37:37 PM:  Tests 2 passed (2)
+ENDED tag tip 3:37:37 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:37 PM, disk 1839 MB
+DISK before men.asked: 1839 MB 3:37:37 PM
+tip men.asked END 3:37:41 PM:  Tests 2 passed (2)
+ENDED tag tip 3:37:41 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:41 PM, disk 1839 MB
+DISK before men.beforeshead: 1839 MB 3:37:41 PM
+tip men.beforeshead END 3:37:46 PM:  Tests 1 passed (1)
+ENDED tag tip 3:37:46 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:46 PM, disk 1839 MB
+DISK before men.laughbeats: 1839 MB 3:37:46 PM
+tip men.laughbeats END 3:37:52 PM:  Tests 3 passed (3)
+ENDED tag tip 3:37:52 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:52 PM, disk 1839 MB
+DISK before men.rowact: 1839 MB 3:37:52 PM
+tip men.rowact END 3:37:57 PM:  Tests 2 passed (2)
+ENDED tag tip 3:37:57 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:37:57 PM, disk 1839 MB
+DISK before men.tells: 1839 MB 3:37:57 PM
+tip men.tells END 3:38:03 PM:  Tests 3 passed (3)
+ENDED tag tip 3:38:03 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:38:03 PM, disk 1839 MB
+DISK before men.breathrow: 1839 MB 3:38:03 PM
+tip men.breathrow END 3:38:10 PM:  Tests 1 passed (1)
+ENDED tag tip 3:38:10 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:38:10 PM, disk 1839 MB
+DISK before men.breathcorners: 1839 MB 3:38:10 PM
+tip men.breathcorners END 3:38:18 PM:  Tests 4 passed (4)
+ENDED tag tip 3:38:18 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:38:18 PM, disk 1839 MB
+DISK before men.neckseen: 1839 MB 3:38:18 PM
+tip men.neckseen END 3:38:26 PM:  Tests 2 passed (2)
+ENDED tag tip 3:38:26 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:38:26 PM, disk 1839 MB
+DISK before men.seconds: 1839 MB 3:38:26 PM
+tip men.seconds END 3:38:35 PM:  Tests 2 passed (2)
+ENDED tag tip 3:38:35 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:38:35 PM, disk 1839 MB
+DISK before men.rest: 1839 MB 3:38:35 PM
+tip men.rest END 3:38:44 PM:  Tests 5 passed (5)
+ENDED tag tip 3:38:44 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:38:44 PM, disk 1839 MB
+DISK before men.rowlook: 1839 MB 3:38:44 PM
+tip men.rowlook END 3:38:54 PM:  Tests 11 passed (11)
+ENDED tag tip 3:38:54 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:38:54 PM, disk 1839 MB
+DISK before men.sipcut: 1839 MB 3:38:54 PM
+tip men.sipcut END 3:39:04 PM:  Tests 1 passed (1)
+ENDED tag tip 3:39:04 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:39:04 PM, disk 1839 MB
+DISK before men.laughover: 1839 MB 3:39:04 PM
+tip men.laughover END 3:39:16 PM:  Tests 9 passed (9)
+ENDED tag tip 3:39:16 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:39:16 PM, disk 1839 MB
+DISK before men.wayin: 1839 MB 3:39:16 PM
+tip men.wayin END 3:39:27 PM:  Tests 2 passed (2)
+ENDED tag tip 3:39:27 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:39:27 PM, disk 1839 MB
+DISK before men.sipcuthome: 1839 MB 3:39:27 PM
+tip men.sipcuthome END 3:39:41 PM:  Tests 5 passed (5)
+ENDED tag tip 3:39:41 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:39:41 PM, disk 1839 MB
+DISK before men.reachlook: 1839 MB 3:39:41 PM
+tip men.reachlook END 3:39:56 PM:  Tests 2 passed (2)
+ENDED tag tip 3:39:56 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:39:56 PM, disk 1839 MB
+DISK before men.rowseconds: 1839 MB 3:39:56 PM
+tip men.rowseconds END 3:40:13 PM:  Tests 6 passed (6)
+ENDED tag tip 3:40:13 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:40:13 PM, disk 1839 MB
+DISK before men.clips: 1839 MB 3:40:13 PM
+tip men.clips END 3:40:30 PM:  Tests 3 passed (3)
+ENDED tag tip 3:40:30 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:40:30 PM, disk 1839 MB
+DISK before men.idle: 1839 MB 3:40:30 PM
+tip men.idle END 3:40:53 PM:  Tests 2 passed (2)
+ENDED tag tip 3:40:53 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:40:53 PM, disk 1839 MB
+DISK before men.reachjoins: 1839 MB 3:40:53 PM
+tip men.reachjoins END 3:41:21 PM:  Tests 2 passed (2)
+ENDED tag tip 3:41:21 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:41:21 PM, disk 1839 MB
+DISK before men.laughsaid: 1839 MB 3:41:21 PM
+tip men.laughsaid END 3:42:32 PM:  Tests 12 passed (12)
+ENDED tag tip 3:42:32 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:42:32 PM, disk 1839 MB
+DISK before men.pacejoin: 1839 MB 3:42:32 PM
+tip men.pacejoin END 3:43:36 PM:  Tests 3 passed (3)
+ENDED tag tip 3:43:36 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:43:36 PM, disk 1839 MB
+DISK before men.breathact: 1839 MB 3:43:36 PM
+tip men.breathact END 3:44:50 PM:  Tests 6 passed (6)
+ENDED tag tip 3:44:50 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:44:50 PM, disk 1839 MB
+DISK before men.actlaugh: 1839 MB 3:44:50 PM
+tip men.actlaugh END 3:46:04 PM:  Tests 2 passed (2)
+ENDED tag tip 3:46:04 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:46:04 PM, disk 1839 MB
+DISK before men.secondturn: 1839 MB 3:46:04 PM
+tip men.secondturn END 3:47:25 PM:  Tests 6 passed (6)
+ENDED tag tip 3:47:25 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:47:25 PM, disk 1839 MB
+DISK before men.linewait: 1839 MB 3:47:25 PM
+tip men.linewait END 3:48:48 PM:  Tests 2 passed (2)
+ENDED tag tip 3:48:48 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:48:48 PM, disk 1839 MB
+DISK before men.laughcount: 1839 MB 3:48:48 PM
+tip men.laughcount END 3:50:16 PM:  Tests 25 passed (25)
+ENDED tag tip 3:50:16 PM, disk 1839 MB
+ON 7d696ab7 tag tip 3:50:16 PM, disk 1839 MB
+DISK before men.lookstand: 1839 MB 3:50:16 PM
+tip men.lookstand END 3:51:47 PM:  Tests 3 passed (3)
+ENDED tag tip 3:51:47 PM, disk 1838 MB
+ON 7d696ab7 tag tip 3:51:47 PM, disk 1838 MB
+DISK before men.outsidesip: 1838 MB 3:51:47 PM
+tip men.outsidesip END 3:53:46 PM:  Tests 2 passed (2)
+ENDED tag tip 3:53:46 PM, disk 1838 MB
+ON 7d696ab7 tag tip 3:53:46 PM, disk 1838 MB
+DISK before men.laughbuild: 1838 MB 3:53:46 PM
+tip men.laughbuild END 3:56:02 PM:  Tests 30 passed (30)
+ENDED tag tip 3:56:02 PM, disk 1838 MB
+ON 7d696ab7 tag tip 3:56:02 PM, disk 1838 MB
+DISK before men.rowswhole: 1838 MB 3:56:02 PM
+tip men.rowswhole END 3:58:36 PM:  Tests 3 passed (3)
+ENDED tag tip 3:58:36 PM, disk 1838 MB
+ON 7d696ab7 tag tip 3:58:36 PM, disk 1838 MB
+DISK before men.cuts: 1838 MB 3:58:36 PM
+tip men.cuts END 4:01:30 PM:  Tests 5 passed (5)
+ENDED tag tip 4:01:30 PM, disk 1838 MB
+ON 7d696ab7 tag tip 4:01:30 PM, disk 1838 MB
+DISK before men.salholdstands: 1838 MB 4:01:30 PM
+tip men.salholdstands END 4:06:49 PM:  Tests 3 passed (3)
+ENDED tag tip 4:06:49 PM, disk 1838 MB
+ON 7d696ab7 tag tip 4:06:49 PM, disk 1838 MB
+DISK before men.reach: 1838 MB 4:06:49 PM
+tip men.reach END 4:12:13 PM:  Tests 10 passed (10)
+ENDED tag tip 4:12:13 PM, disk 1838 MB
+ON 7d696ab7 tag tip 4:12:13 PM, disk 1838 MB
+DISK before men.salglassbetween: 1838 MB 4:12:13 PM
+tip men.salglassbetween END 4:18:46 PM:  Tests 3 passed (3)
+ENDED tag tip 4:18:46 PM, disk 1838 MB
+ON 7d696ab7 tag tip 4:18:46 PM, disk 1838 MB
+DISK before men.wrists60: 1838 MB 4:18:46 PM
+tip men.wrists60 END 4:25:24 PM:  Tests 6 passed (6)
+ENDED tag tip 4:25:24 PM, disk 1838 MB
+ON 7d696ab7 tag tip 4:25:24 PM, disk 1838 MB
+DISK before men.lipsplace: 1838 MB 4:25:24 PM
+tip men.lipsplace END 4:25:27 PM:  Tests 6 passed (6)
+ENDED tag tip 4:25:27 PM, disk 1838 MB
+ON 7d696ab7 tag tip 4:25:27 PM, disk 1838 MB
+DISK before men.lean: 1838 MB 4:25:27 PM
+tip men.lean END 4:25:30 PM:  Tests 5 passed (5)
+ENDED tag tip 4:25:30 PM, disk 1838 MB
+B5977 (2): back on scratch/men_builder-b5951-joined bc9d55e3 4:25:30 PM, git status 0 lines, disk 1838 MB

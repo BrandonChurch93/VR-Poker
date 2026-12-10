@@ -1,0 +1,19 @@
+TREE 7d696ab7 with what git status shows:  rough b58801683672, film b026b3946d8e, men.breathcorners 8195d55bd3f5
+START 3:38:10 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.breathcorners.test.ts
+MEASURED seed 1987: his first laugh of the game begun with D2.r04: the row from tick 19695, the laugh from tick 19696; on its first tick his slice holds lineId none, the face's line none, the start's record D2.r04, and his book plays nothing (his home pose held); on the 43 ticks of the laugh read up to 48 ticks after the row's first, his book plays a clip on 0; 48 ticks after the row's first (tick 19743) his slice holds action laugh, lineId none, lastLineId D2.r04, and his book plays nothing (his home pose held)
+
+stdout | tests/men.breathcorners.test.ts > the two corners of the breath act's drawer, and the body's whole step under it: the row said with a start is in the puppet's record of the start > the body's whole step (the lead's B2864): on every body step of that laugh, up to 48 ticks after the row's first, his book plays the same on each tick of the step
+MEASURED seed 1987: the laugh from tick 19696: 47 ticks read in 12 body steps; a clip played on 0 of them (ticks none); steps played two ways: 0
+
+ ✓ |unit| tests/men.breathcorners.test.ts (4 tests) 4737ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  22:38:11
+   Duration  7.11s (transform 1.76s, setup 0ms, import 2.21s, tests 4.74s, environment 0ms)
+
+EXIT 0 END 3:38:18 PM
