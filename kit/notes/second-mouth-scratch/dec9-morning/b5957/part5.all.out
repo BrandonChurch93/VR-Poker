@@ -1,0 +1,95 @@
+part5.out, the second mouth's builder, Dec 10, read at 12:57 to 12:58 PM MT. Line 4 by files at rest, no draw, no build. MEASURED: python3 -B t2_part5.py /tmp/t2d/gl <label=glb> ... (disk 3,265 MB before it).
+--- first run, four files (the named triangles of report 101 and the counts):
+base.rough.695d329a:
+   triangle 11810: parts 5 5 5; middle [-34.65, -84.01, 11.8] mm; longest edge 19.410 mm, height over it 4.6304 mm
+   triangle 11811: parts 5 5 5; middle [-35.77, -85.25, 10.8] mm; longest edge 18.886 mm, height over it 0.9739 mm
+   triangle 11812: parts 5 5 5; middle [-36.11, -85.7, 10.29] mm; longest edge 18.886 mm, height over it 1.3129 mm
+base.rough.695d329a: points 6785 (part 5: 78); triangles of part 5: 119; height over the longest edge under 0.10 mm: 0, under 0.05 mm: 0, the least 0.4002 mm, median 9.285 mm
+tip.rough.6d6ee6fb:
+   triangle 11810: parts 5 5 5; middle [-34.65, -84.01, 11.8] mm; longest edge 19.410 mm, height over it 4.6304 mm
+   triangle 11811: parts 5 5 5; middle [-35.77, -85.25, 10.8] mm; longest edge 18.886 mm, height over it 0.9739 mm
+   triangle 11812: parts 5 5 5; middle [-36.11, -85.7, 10.29] mm; longest edge 18.886 mm, height over it 1.3129 mm
+tip.rough.6d6ee6fb: points 6785 (part 5: 78); triangles of part 5: 119; height over the longest edge under 0.10 mm: 0, under 0.05 mm: 0, the least 0.4002 mm, median 9.347 mm
+base.film.1b847a62:
+   triangle 11810: parts 0 0 0; middle [105.09, -31.98, -97.06] mm; longest edge 4.440 mm, height over it 0.6250 mm
+   triangle 11811: parts 0 0 0; middle [106.17, -30.94, -95.21] mm; longest edge 4.548 mm, height over it 1.1927 mm
+   triangle 11812: parts 0 0 0; middle [106.97, -30.64, -93.81] mm; longest edge 3.561 mm, height over it 1.2512 mm
+base.film.1b847a62: points 12499 (part 5: 322); triangles of part 5: 561; height over the longest edge under 0.10 mm: 3, under 0.05 mm: 3, the least 0.0022 mm, median 3.333 mm
+   the thin ones stand, head-file mm: x -35.9 to 36.0, y -91.3 to -91.1, z 15.5 to 15.7; on his left (x > 0) 2, on his right 1
+tip.film.db9ba1f1:
+   triangle 11810: parts 0 0 0; middle [105.09, -31.98, -97.06] mm; longest edge 4.440 mm, height over it 0.6250 mm
+   triangle 11811: parts 0 0 0; middle [106.17, -30.94, -95.21] mm; longest edge 4.548 mm, height over it 1.1927 mm
+   triangle 11812: parts 0 0 0; middle [106.97, -30.64, -93.81] mm; longest edge 3.561 mm, height over it 1.2512 mm
+tip.film.db9ba1f1: points 12499 (part 5: 322); triangles of part 5: 561; height over the longest edge under 0.10 mm: 3, under 0.05 mm: 3, the least 0.0027 mm, median 3.333 mm
+   the thin ones stand, head-file mm: x -35.9 to 36.0, y -91.3 to -91.1, z 15.7 to 16.8; on his left (x > 0) 2, on his right 1
+base.rough.695d329a against tip.rough.6d6ee6fb: the same count of part-5 triangles; their middles differ at 12 of 119, the most 1.567 mm, mean 0.096 mm
+base.rough.695d329a against base.film.1b847a62: part-5 triangles 119 against 561
+base.rough.695d329a against tip.film.db9ba1f1: part-5 triangles 119 against 561
+tip.rough.6d6ee6fb against base.film.1b847a62: part-5 triangles 119 against 561
+tip.rough.6d6ee6fb against tip.film.db9ba1f1: part-5 triangles 119 against 561
+base.film.1b847a62 against tip.film.db9ba1f1: the same count of part-5 triangles; their middles differ at 9 of 561, the most 1.333 mm, mean 0.017 mm
+
+--- second run, three files, with the slivers listed:
+base.rough.695d329a:
+   slivers of part 5 (height under 0.08 of the longest edge, that edge over 10 mm): 7 of 119
+      triangle 11799: middle [19.7, -77.3, 23.4] mm, longest edge 28.03 mm, height 1.464 mm; the nearest skin point to its middle 7.15 mm off (it stands 2.87 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11811: middle [-35.8, -85.3, 10.8] mm, longest edge 18.89 mm, height 0.974 mm; the nearest skin point to its middle 5.96 mm off (it stands 4.63 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11812: middle [-36.1, -85.7, 10.3] mm, longest edge 18.89 mm, height 1.313 mm; the nearest skin point to its middle 5.86 mm off (it stands 3.60 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11817: middle [-32.2, -91.3, 16.1] mm, longest edge 10.15 mm, height 0.662 mm; the nearest skin point to its middle 1.16 mm off (it stands 1.01 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11835: middle [35.5, -94.2, 10.7] mm, longest edge 18.75 mm, height 0.409 mm; the nearest skin point to its middle 4.94 mm off (it stands 4.33 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11836: middle [35.8, -94.0, 10.9] mm, longest edge 19.14 mm, height 0.400 mm; the nearest skin point to its middle 4.61 mm off (it stands 4.10 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11837: middle [36.1, -93.8, 10.8] mm, longest edge 19.14 mm, height 0.868 mm; the nearest skin point to its middle 4.56 mm off (it stands 4.19 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+base.rough.695d329a: points 6785 (part 5: 78); triangles of part 5: 119; height over the longest edge under 0.10 mm: 0, under 0.05 mm: 0, the least 0.4002 mm, median 9.285 mm
+tip.rough.6d6ee6fb:
+   slivers of part 5 (height under 0.08 of the longest edge, that edge over 10 mm): 7 of 119
+      triangle 11799: middle [19.7, -77.3, 23.4] mm, longest edge 28.03 mm, height 1.464 mm; the nearest skin point to its middle 7.15 mm off (it stands 2.87 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11811: middle [-35.8, -85.3, 10.8] mm, longest edge 18.89 mm, height 0.974 mm; the nearest skin point to its middle 5.96 mm off (it stands 4.63 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11812: middle [-36.1, -85.7, 10.3] mm, longest edge 18.89 mm, height 1.313 mm; the nearest skin point to its middle 5.86 mm off (it stands 3.60 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11817: middle [-32.2, -91.3, 16.1] mm, longest edge 10.15 mm, height 0.662 mm; the nearest skin point to its middle 1.16 mm off (it stands 1.01 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11835: middle [35.5, -94.2, 10.7] mm, longest edge 18.75 mm, height 0.409 mm; the nearest skin point to its middle 4.94 mm off (it stands 4.33 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11836: middle [35.8, -94.0, 10.9] mm, longest edge 19.14 mm, height 0.400 mm; the nearest skin point to its middle 4.61 mm off (it stands 4.10 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 11837: middle [36.1, -93.8, 10.8] mm, longest edge 19.14 mm, height 0.868 mm; the nearest skin point to its middle 4.56 mm off (it stands 4.19 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+tip.rough.6d6ee6fb: points 6785 (part 5: 78); triangles of part 5: 119; height over the longest edge under 0.10 mm: 0, under 0.05 mm: 0, the least 0.4002 mm, median 9.347 mm
+base.film.1b847a62:
+   slivers of part 5 (height under 0.08 of the longest edge, that edge over 10 mm): 36 of 561
+      triangle 21820: middle [-38.4, -94.0, 9.6] mm, longest edge 18.18 mm, height 1.063 mm; the nearest skin point to its middle 3.41 mm off (it stands 2.55 mm further back in z than that point); its nearest corner to any skin point 1.390 mm
+      triangle 22215: middle [30.0, -85.0, 17.5] mm, longest edge 29.81 mm, height 2.092 mm; the nearest skin point to its middle 5.58 mm off (it stands 2.04 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22217: middle [28.1, -83.5, 19.5] mm, longest edge 30.40 mm, height 2.116 mm; the nearest skin point to its middle 6.80 mm off (it stands 3.48 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22220: middle [24.0, -82.3, 22.6] mm, longest edge 30.96 mm, height 2.029 mm; the nearest skin point to its middle 7.49 mm off (it stands 2.51 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22222: middle [21.5, -81.8, 24.2] mm, longest edge 29.48 mm, height 1.785 mm; the nearest skin point to its middle 7.40 mm off (it stands 2.39 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22224: middle [18.9, -81.4, 26.1] mm, longest edge 28.08 mm, height 1.803 mm; the nearest skin point to its middle 7.27 mm off (it stands 6.98 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22225: middle [17.6, -81.4, 26.8] mm, longest edge 29.51 mm, height 1.769 mm; the nearest skin point to its middle 7.13 mm off (it stands 6.31 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22227: middle [14.7, -81.2, 28.6] mm, longest edge 28.26 mm, height 1.923 mm; the nearest skin point to its middle 6.58 mm off (it stands 6.44 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22228: middle [13.4, -81.3, 28.8] mm, longest edge 29.30 mm, height 1.523 mm; the nearest skin point to its middle 6.75 mm off (it stands 6.19 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22230: middle [10.3, -81.2, 30.1] mm, longest edge 28.07 mm, height 2.240 mm; the nearest skin point to its middle 6.73 mm off (it stands 6.60 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22237: middle [-6.5, -81.1, 31.0] mm, longest edge 26.76 mm, height 2.131 mm; the nearest skin point to its middle 6.61 mm off (it stands 6.60 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22239: middle [-10.0, -81.2, 29.7] mm, longest edge 28.11 mm, height 2.020 mm; the nearest skin point to its middle 6.96 mm off (it stands 6.35 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22241: middle [-13.1, -81.3, 28.3] mm, longest edge 29.28 mm, height 1.546 mm; the nearest skin point to its middle 7.08 mm off (it stands 6.07 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22242: middle [-14.5, -81.1, 28.0] mm, longest edge 28.05 mm, height 2.225 mm; the nearest skin point to its middle 6.86 mm off (it stands 5.13 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22244: middle [-17.4, -81.5, 26.2] mm, longest edge 29.15 mm, height 1.517 mm; the nearest skin point to its middle 6.80 mm off (it stands 5.20 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22245: middle [-18.6, -81.6, 25.7] mm, longest edge 28.13 mm, height 1.885 mm; the nearest skin point to its middle 6.70 mm off (it stands 4.19 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22247: middle [-21.1, -82.1, 23.8] mm, longest edge 29.78 mm, height 1.723 mm; the nearest skin point to its middle 6.86 mm off (it stands 4.75 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22249: middle [-23.5, -82.7, 21.9] mm, longest edge 31.09 mm, height 1.678 mm; the nearest skin point to its middle 6.99 mm off (it stands 5.00 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22250: middle [-24.9, -82.8, 21.2] mm, longest edge 29.63 mm, height 2.017 mm; the nearest skin point to its middle 6.93 mm off (it stands 5.71 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22252: middle [-27.4, -83.6, 19.1] mm, longest edge 30.54 mm, height 2.135 mm; the nearest skin point to its middle 6.87 mm off (it stands 2.56 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22254: middle [-29.3, -85.0, 17.1] mm, longest edge 29.63 mm, height 1.911 mm; the nearest skin point to its middle 6.17 mm off (it stands 3.27 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22278: middle [-31.9, -93.1, 15.1] mm, longest edge 22.15 mm, height 1.362 mm; the nearest skin point to its middle 3.81 mm off (it stands 2.42 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22280: middle [-30.9, -95.0, 15.8] mm, longest edge 27.83 mm, height 1.694 mm; the nearest skin point to its middle 5.12 mm off (it stands 2.88 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22281: middle [-30.1, -94.9, 16.3] mm, longest edge 28.07 mm, height 0.562 mm; the nearest skin point to its middle 5.24 mm off (it stands 2.35 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22283: middle [-28.7, -95.8, 17.8] mm, longest edge 29.41 mm, height 1.766 mm; the nearest skin point to its middle 6.10 mm off (it stands 2.95 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22284: middle [-27.2, -95.6, 18.6] mm, longest edge 31.21 mm, height 1.733 mm; the nearest skin point to its middle 6.30 mm off (it stands 3.96 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22286: middle [-24.7, -96.1, 20.8] mm, longest edge 30.81 mm, height 2.172 mm; the nearest skin point to its middle 6.43 mm off (it stands 3.91 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22288: middle [-22.0, -96.6, 23.1] mm, longest edge 30.47 mm, height 2.303 mm; the nearest skin point to its middle 5.96 mm off (it stands 5.19 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22291: middle [-17.3, -96.9, 26.0] mm, longest edge 31.10 mm, height 2.024 mm; the nearest skin point to its middle 5.65 mm off (it stands 4.68 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22309: middle [19.5, -96.9, 25.8] mm, longest edge 29.58 mm, height 2.211 mm; the nearest skin point to its middle 5.54 mm off (it stands 4.30 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22311: middle [22.4, -96.5, 23.6] mm, longest edge 30.78 mm, height 2.337 mm; the nearest skin point to its middle 6.26 mm off (it stands 4.94 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22313: middle [25.1, -96.0, 21.4] mm, longest edge 31.18 mm, height 2.144 mm; the nearest skin point to its middle 6.29 mm off (it stands 5.29 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22315: middle [27.8, -95.6, 19.1] mm, longest edge 31.72 mm, height 2.110 mm; the nearest skin point to its middle 5.91 mm off (it stands 2.75 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22317: middle [29.7, -94.6, 16.8] mm, longest edge 30.02 mm, height 1.527 mm; the nearest skin point to its middle 5.24 mm off (it stands 2.99 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22318: middle [30.7, -94.8, 16.2] mm, longest edge 27.79 mm, height 1.180 mm; the nearest skin point to its middle 4.95 mm off (it stands 1.93 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+      triangle 22320: middle [31.3, -93.3, 16.3] mm, longest edge 23.38 mm, height 1.131 mm; the nearest skin point to its middle 3.78 mm off (it stands 1.89 mm further back in z than that point); its nearest corner to any skin point 0.000 mm
+base.film.1b847a62: points 12499 (part 5: 322); triangles of part 5: 561; height over the longest edge under 0.10 mm: 3, under 0.05 mm: 3, the least 0.0022 mm, median 3.333 mm
+   the thin ones stand, head-file mm: x -35.9 to 36.0, y -91.3 to -91.1, z 15.5 to 15.7; on his left (x > 0) 2, on his right 1
+base.rough.695d329a against tip.rough.6d6ee6fb: the same count of part-5 triangles; their middles differ at 12 of 119, the most 1.567 mm, mean 0.096 mm
+base.rough.695d329a against base.film.1b847a62: part-5 triangles 119 against 561
+tip.rough.6d6ee6fb against base.film.1b847a62: part-5 triangles 119 against 561
