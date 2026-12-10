@@ -5789,3 +5789,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED on b894c25a (PR92d (b), (c)): `--project nights tests/faces. tests/scene.sal.`: 10 files, 67 of 67, 946.10 s; tests/world.sal.bodymask (`--project browser`, alone): 4 of 4, 25.42 s. B2275 (2): tests/world.sal.bodymask and tests/world.hand.skin.seat both read before the push.
 - MEASURED on bfa3d3fa (the mask mend, local): the three, tests/table.dealjoin 5 of 5, 79.64 s; tests/shop.economy-stress 12 of 12, 88.26 s; tests/hands.playthrough 6 of 6, 68.74 s; exit 0 each. Its faces unit and two browser files run now (PR92d (d)).
 - Clock reads: 1:44:38, 1:44:57, 1:45:24 AM.
+
+### 1:51 AM MT, Dec 10 — the faces' mask mend pushed to the unread line: Z129 bfa3d3fa
+
+- MEASURED 1:51 AM: agent/whole-game-upper-unread-2 pushed c8063a7a to **bfa3d3fa81434d2aed95b7bc658c187efdcc04c9**, fast-forward, no force (ls-remote after). One link: Z129, the faces' mask mend a9bedd2b715db1334b20bc09f810c0a89e84951c, a merge of its own. 1 file differs from c8063a7a: tests/faces.vince-pick-lip-crossing.browser.test.ts. Approved: status 0, 15 OK.
+- MEASURED on bfa3d3fa (PR92d (d)): tsc exit 0; the three 79.64 / 88.26 / 68.74 s, exit 0; `--project unit tests/faces.`: 63 files, 283 rows, 261 passed, 11 failed (all tests/faces.head.vince.test.ts, on the list), 11 expected, 99.97 s; tests/faces.vince-pick-lip-crossing.browser alone 2 of 2, 144.23 s; tests/faces.vince-pick-teeth-slit.browser alone 4 of 4, 149.89 s. Nothing red off the list. The list stays 36 on this link.
+- PR92d ended 01:48:51. The chain is idle; local top = unread top = bfa3d3fa. Nothing local is left unpushed to the unread line.
+- Mails at 1:45 AM: (1735) to the lead with the two counts; the back reader HIGH (Z124 to Z128 named); the third reader low; the four rows once to the men's scenes' builder and Sal's scene's second builder.
+- Back reader (STATED), PART 1 of Z124 1:49 AM: the three new files 13 rows, 9 passed, 4 failed (2, 19, 2, 19 against 0), 0 skipped on his machine.
+- Clock reads: 1:50:33, 1:51:11, 1:51:14 AM.
