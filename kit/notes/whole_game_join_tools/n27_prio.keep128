@@ -1,0 +1,13 @@
+fre() { df -m / | tail -1 | awk '{print $4}'; }
+stamp "PR128 begins: B5992 (3): the four found faults on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, drawn the way they were found; HEAD $(git rev-parse HEAD); status lines $(git status --short | wc -l); free $(fre) MB"
+if [ "$(fre)" -ge 1120 ]; then
+stamp "before F1-F3 drawlines rough: free $(fre) MB"
+T0=$(date +%s); VRPOKER_AGENT=whole_game_joiner node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough > /tmp/b5992_dl_rough.log 2>&1; stamp "B5992 drawlines rough exit $? ($(( $(date +%s) - T0 )) s; free $(fre) MB; status lines $(git status --short | wc -l))"
+else stamp "F1-F3 NOT BEGUN: free $(fre) MB under 1120"; fi
+sleep 10
+if [ "$(fre)" -ge 1120 ]; then
+stamp "before F4 Vince 3x rest film: free $(fre) MB"
+mkdir -p /tmp/stills_b5839/0743e0b4
+T0=$(date +%s); VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man vince --tier film --out /tmp/stills_b5839/0743e0b4 > /tmp/stills_b5839/film_0743e0b4_vince.log 2>&1; stamp "B5992 stills film vince on 0743e0b4 exit $? ($(( $(date +%s) - T0 )) s; free $(fre) MB; status lines $(git status --short | wc -l))"
+else stamp "F4 NOT BEGUN: free $(fre) MB under 1120"; fi
+stamp "PR128 ends (free $(fre) MB)"

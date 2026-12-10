@@ -6324,3 +6324,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - The print red_rows.0743e0b4.print.txt: the placer's seed 2 moved into the red-by-turns class (C) with its 13 readings of mine and the back reader's six (B5983 (2)); the list move_rests…print.txt brought up with rows 5 and 6 read.
 - Slips: the clock reads of 4:40:15 PM stood in a block with other commands; used nowhere.
 - Clock reads: 4:39:39, 4:41:26 PM.
+
+### B5992 (3): the four found faults on 0743e0b4 (clock read 4:54:29 PM MT, Dec 10)
+- B5992 (4:49 PM): no move now; the joined tip stays 3d532969e4cbbdee711ac2e2ff9962a75e84be64; nothing laid anywhere; review stop 3 held.
+- PR128 (n27_prio.keep128), 4:49:33 to 4:53:11 PM MT, on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0 lines, disk 1,214 MB before, 1,210 MB after.
+- MEASURED: F1 table's draws on rough 25 of 20; F2 Sal's head group 5 of 4; F3 Donnie's head group 5 of 4 (drawlines rough, exit 1, 61 s; print's bytes equal 3d532969's print by `cmp`, 2 files). F4 Vince's rest mouth: still's bytes equal 3d532969's still by `cmp`, 2 files; against ec9a27e2: 215,723 px differ, 35,487 outside the "tenth" box, 2,151 outside the widest. All four read as on 3d532969; all four STAND.
+- Paths: kit/notes/whole_game_join_tools/b5992_faults/drawlines_rough.0743e0b4.log.txt; kit/notes/whole_game_join_tools/stills_b5839/where_vince_0743e0b4_vs_ec9a27e2_film.txt; kit/notes/whole_game_join_tools/stills_b5839/0743e0b4/.
+- Next by B5992 (4): at the third reader's END on 0743e0b4, the placer alone three times, then a mail of what a move would rest on. No move without the lead's word.
