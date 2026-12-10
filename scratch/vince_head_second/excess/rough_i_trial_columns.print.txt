@@ -1,0 +1,65 @@
+rough_i_trial_columns.print.txt: the print of rough_i_trial_columns.py, picture I's miss counted in columns on makes that were drawn, by sum on rough; no make, no draw, nothing placed, named or laid; it rules nothing and has no bar. No line of the tool's output is cut.
+run: started 3:57:01 PM MT, done-file reads: exit 0 3:57:13 PM MT, Dec 10; under ulimit -v 3000000; stderr 0 B; lines of output 48
+IN SHORT (each MEASURED by this run; these lines are the tool's own, picked by grep and sed, none reworded):
+  - the tool's column recipe against rows_of() on all 18 pictures: EQUAL
+  - THE WHOLE IN ONE TABLE: each picture against the draw
+      trial | pose | picture            | columns whose height differs | on the other side of 1 | 2 | columns of 1 or less, picture less draw | middle, picture and draw | greatest, picture and draw
+      T1    | C    | I (placed, third)  |                            4 |                          4 |                                      -2 | 3.5 and 3.0              | 5 and 5
+      T1    | C    | A (from placed)    |                           25 |                         11 |                                      -5 | 6.0 and 3.0              | 8 and 5
+      T1    | C    | T (from third)     |                            1 |                          1 |                                      +1 | 2.5 and 3.0              | 5 and 5
+      T1    | bare | I (placed, third)  |                            1 |                          1 |                                      -1 | 1.0 and 1.0              | 5 and 5
+      T1    | bare | A (from placed)    |                           13 |                          9 |                                      -7 | 1.0 and 1.0              | 8 and 5
+      T1    | bare | T (from third)     |                            4 |                          4 |                                      -2 | 1.0 and 1.0              | 5 and 5
+      T2    | C    | I (placed, third)  |                           22 |                          3 |                                      +1 | 8.0 and 6.0              | 10 and 9
+      T2    | C    | A (from placed)    |                           23 |                          6 |                                      +4 | 8.0 and 6.0              | 10 and 9
+      T2    | C    | T (from third)     |                           23 |                          3 |                                      -1 | 4.5 and 6.0              | 7 and 9
+  - ended after 11 s; peak memory 504 MB
+===== THE TOOL'S OUTPUT, WHOLE
+rough_i_trial_columns.py: line_set_search2.py's model run as it stands (44 lines of its print held back); the placed rough file public/assets/men/vince-head.rough.glb, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B
+the sets: the fourth make's 133 of the 168; the second make's 75, of them among the 168: 75 (the model lays only the 168)
+===== T1 at C: the fourth make's set (133) against its draw (/tmp/vh/linepaint4/J_C_rough/vince_rough_seat_rest.png) (the tool's column recipe against rows_of() on the 6 pictures: EQUAL)
+   column x           | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 1 or less | to spare | U4
+   placed drawn       |   365 |   5   1   1   2   1   1   1   1   1   1   1   1   8   8  10   2   2   8   9   9   9   9   1   1   2   1   1   1 |    1.0 |       10 |                   15 |        0 | NOT MET
+   third drawn        |   365 |   1   1   1   1   1   1   2   1   1   1   1   3   4   4   4   2   5   4   1   4   4   5   4   4   5   3   2   4 |    2.5 |        5 |                   11 |       -4 | NOT MET
+   the draw           |   365 |   1   1   3   1   2   2   1   1   1   1   1   3   4   4   4   2   5   4   1   4   4   5   4   4   5   3   2   4 |    3.0 |        5 |                    9 |       -6 | NOT MET
+   I (placed, third)  |   365 |   5   1   1   2   2   2   1   1   4   1   1   3   4   4   4   2   5   4   1   4   4   5   4   4   5   3   2   4 |    3.5 |        5 |                    7 |       -8 | NOT MET
+   A (from placed)    |   365 |   6   1   1   2   2   2   3   4   5   6   8   6   6   7   7   7   7   7   7   7   7   7   1   7   2   7   7   1 |    6.0 |        8 |                    4 |      -11 | NOT MET
+   T (from third)     |   365 |   1   1   1   1   2   2   1   1   1   1   1   3   4   4   4   2   5   4   1   4   4   5   4   4   5   3   2   4 |    2.5 |        5 |                   10 |       -5 | NOT MET
+   I (placed, third)  against the draw: columns whose height differs 4 of 28; on the other side of 1 | 2: 4 (1 or less in the picture and 2 or more in the draw: 1; the other way: 3), at x 624 626 627 632; columns of 1 or less, picture less draw: -2; middle 3.5 against 3.0; greatest 5 against 5
+   A (from placed)    against the draw: columns whose height differs 25 of 28; on the other side of 1 | 2: 11 (1 or less in the picture and 2 or more in the draw: 3; the other way: 8), at x 624 626 627 630 631 632 633 634 642 646 651; columns of 1 or less, picture less draw: -5; middle 6.0 against 3.0; greatest 8 against 5
+   T (from third)     against the draw: columns whose height differs 1 of 28; on the other side of 1 | 2: 1 (1 or less in the picture and 2 or more in the draw: 1; the other way: 0), at x 626; columns of 1 or less, picture less draw: +1; middle 2.5 against 3.0; greatest 5 against 5
+===== T1 at bare: the fourth make's set (133) against its draw (/tmp/vh/linepaint4/B_rough/vince_rough_seat_rest.png) (the tool's column recipe against rows_of() on the 6 pictures: EQUAL)
+   column x           | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 1 or less | to spare | U4
+   placed drawn       |   365 |   1   1   1   2   1   1   1   1   1   1   1   1   1   2   1   1   1   9   1   9   1   2   1   1   1   1   1   1 |    1.0 |        9 |                   23 |        8 | MET
+   third drawn        |   365 |   2   2   2   2   2   1   1   1   1   1   1   1   1   5   5   1   2   1   1   1   1   1   2   1   1   1   1   1 |    1.0 |        5 |                   19 |        4 | MET
+   the draw           |   365 |   1   1   1   1   2   1   1   1   1   1   1   1   1   5   5   1   2   1   1   1   1   1   2   1   1   1   1   1 |    1.0 |        5 |                   23 |        8 | MET
+   I (placed, third)  |   365 |   1   1   1   1   2   2   1   1   1   1   1   1   1   5   5   1   2   1   1   1   1   1   2   1   1   1   1   1 |    1.0 |        5 |                   22 |        7 | MET
+   A (from placed)    |   365 |   1   1   1   1   3   1   1   1   1   1   1   1   7   7   6   7   7   7   8   8   7   8   1   1   5   1   1   1 |    1.0 |        8 |                   16 |        1 | MET
+   T (from third)     |   365 |   2   2   2   1   1   1   1   1   1   1   1   1   1   5   5   1   2   1   1   1   1   1   2   1   1   1   1   1 |    1.0 |        5 |                   21 |        6 | MET
+   I (placed, third)  against the draw: columns whose height differs 1 of 28; on the other side of 1 | 2: 1 (1 or less in the picture and 2 or more in the draw: 0; the other way: 1), at x 629; columns of 1 or less, picture less draw: -1; middle 1.0 against 1.0; greatest 5 against 5
+   A (from placed)    against the draw: columns whose height differs 13 of 28; on the other side of 1 | 2: 9 (1 or less in the picture and 2 or more in the draw: 1; the other way: 8), at x 636 639 641 642 643 644 645 646 648; columns of 1 or less, picture less draw: -7; middle 1.0 against 1.0; greatest 8 against 5
+   T (from third)     against the draw: columns whose height differs 4 of 28; on the other side of 1 | 2: 4 (1 or less in the picture and 2 or more in the draw: 1; the other way: 3), at x 624 625 626 628; columns of 1 or less, picture less draw: -2; middle 1.0 against 1.0; greatest 5 against 5
+===== T2 at C: the second make's set (75) against its draw (/tmp/vh/linepaint2/J_C_rough/vince_rough_seat_rest.png) (the tool's column recipe against rows_of() on the 6 pictures: EQUAL)
+   column x           | row y | 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 | middle | greatest | columns of 1 or less | to spare | U4
+   placed drawn       |   365 |   5   1   1   2   1   1   1   1   1   1   1   1   8   8  10   2   2   8   9   9   9   9   1   1   2   1   1   1 |    1.0 |       10 |                   15 |        0 | NOT MET
+   third drawn        |   365 |   1   1   1   1   1   1   2   1   1   1   1   3   4   4   4   2   5   4   1   4   4   5   4   4   5   3   2   4 |    2.5 |        5 |                   11 |       -4 | NOT MET
+   the draw           |   365 |   3   1   4   4   4   7   7   6   7   8   1   9   7   6   7   4   4   4   3   2   8   8   6   6   7   6   3   3 |    6.0 |        9 |                    2 |      -13 | NOT MET
+   I (placed, third)  |   365 |   3   4   6   8   7   8   8   8   9   1   1   1   8   8  10   2  10   8   9   8   8   8   8   6   7   8   8   8 |    8.0 |       10 |                    3 |      -12 | NOT MET
+   A (from placed)    |   365 |   4   5   6   8   7   8   8   8   9   1   1   1   8   8  10   2  10   8   9   9   8   8   8   6   7   1   1   1 |    8.0 |       10 |                    6 |       -9 | NOT MET
+   T (from third)     |   365 |   5   5   3   4   6   6   2   4   6   4   3   3   6   6   6   7   5   4   4   4   4   6   6   6   5   3   1   4 |    4.5 |        7 |                    1 |      -14 | NOT MET
+   I (placed, third)  against the draw: columns whose height differs 22 of 28; on the other side of 1 | 2: 3 (1 or less in the picture and 2 or more in the draw: 2; the other way: 1), at x 625 633 635; columns of 1 or less, picture less draw: +1; middle 8.0 against 6.0; greatest 10 against 9
+   A (from placed)    against the draw: columns whose height differs 23 of 28; on the other side of 1 | 2: 6 (1 or less in the picture and 2 or more in the draw: 5; the other way: 1), at x 625 633 635 649 650 651; columns of 1 or less, picture less draw: +4; middle 8.0 against 6.0; greatest 10 against 9
+   T (from third)     against the draw: columns whose height differs 23 of 28; on the other side of 1 | 2: 3 (1 or less in the picture and 2 or more in the draw: 1; the other way: 2), at x 625 634 650; columns of 1 or less, picture less draw: -1; middle 4.5 against 6.0; greatest 7 against 9
+===== THE WHOLE IN ONE TABLE: each picture against the draw
+   trial | pose | picture            | columns whose height differs | on the other side of 1 | 2 | columns of 1 or less, picture less draw | middle, picture and draw | greatest, picture and draw
+   T1    | C    | I (placed, third)  |                            4 |                          4 |                                      -2 | 3.5 and 3.0              | 5 and 5
+   T1    | C    | A (from placed)    |                           25 |                         11 |                                      -5 | 6.0 and 3.0              | 8 and 5
+   T1    | C    | T (from third)     |                            1 |                          1 |                                      +1 | 2.5 and 3.0              | 5 and 5
+   T1    | bare | I (placed, third)  |                            1 |                          1 |                                      -1 | 1.0 and 1.0              | 5 and 5
+   T1    | bare | A (from placed)    |                           13 |                          9 |                                      -7 | 1.0 and 1.0              | 8 and 5
+   T1    | bare | T (from third)     |                            4 |                          4 |                                      -2 | 1.0 and 1.0              | 5 and 5
+   T2    | C    | I (placed, third)  |                           22 |                          3 |                                      +1 | 8.0 and 6.0              | 10 and 9
+   T2    | C    | A (from placed)    |                           23 |                          6 |                                      +4 | 8.0 and 6.0              | 10 and 9
+   T2    | C    | T (from third)     |                           23 |                          3 |                                      -1 | 4.5 and 6.0              | 7 and 9
+the tool's column recipe against rows_of() on all 18 pictures: EQUAL
+ended after 11 s; peak memory 504 MB
