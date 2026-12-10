@@ -1,0 +1,64 @@
+night 7
+age  0 w     - lean     - elbow ( -382.7, 905.9, -542.5) r 663.9 step    0.0 | hold step   0.0 hold over asked   0.0 | g 0
+age  1 w 0.028 lean  0.39 elbow ( -376.5, 872.7, -548.7) r 665.5 step   34.3 | hold step   4.1 hold over asked   0.0 | g 0
+age  2 w 0.104 lean  1.51 elbow ( -312.7, 794.8, -582.9) r 661.5 step  106.3 OVER | hold step  10.8 hold over asked   0.0 | g 0
+age  3 w 0.216 lean  3.31 elbow ( -247.5, 769.7, -599.2) r 648.3 step   71.7 OVER | hold step  14.2 hold over asked   0.0 | g 0
+age  4 w 0.352 lean  5.45 elbow ( -238.4, 750.1, -593.8) r 639.9 step   22.3 | hold step  11.2 hold over asked   0.0 | g 0
+age  5 w 0.500 lean  8.44 elbow ( -221.7, 736.2, -581.8) r 622.6 step   24.8 | hold step  11.1 hold over asked   0.0 | g 1
+age  6 w 0.648 lean 12.01 elbow ( -197.2, 729.6, -570.8) r 603.9 step   27.7 | hold step   8.8 hold over asked   0.0 | g 0
+age  7 w 0.784 lean 16.00 elbow ( -163.1, 736.1, -562.1) r 585.3 step   35.8 | hold step  11.6 hold over asked   0.0 | g 0
+age  8 w 0.896 lean 18.85 elbow ( -129.8, 755.9, -564.7) r 579.4 step   38.8 | hold step  15.4 hold over asked   0.0 | g 0
+age  9 w 0.972 lean 22.74 elbow (  -76.5, 811.0, -569.0) r 574.1 step   76.8 OVER | hold step  17.6 hold over asked   0.0 | g 0
+age 10 w 1.000 lean 25.00 elbow (  -58.3, 840.4, -563.7) r 566.7 step   35.0 | hold step  14.7 hold over asked  -0.1 | g 0
+age 11 w 1.000 lean 25.00 elbow (  -55.8, 843.5, -553.2) r 556.0 step   11.2 | hold step  15.2 hold over asked  -0.1 | g 0
+age 12 w 1.000 lean 25.00 elbow (  -60.6, 828.8, -546.7) r 550.0 step   16.8 | hold step   6.2 hold over asked   0.0 | g 0
+age 13 w 1.000 lean 25.00 elbow (  -58.8, 824.7, -533.1) r 536.3 step   14.3 | hold step  17.2 hold over asked   0.0 | g 0
+age 14 w 1.000 lean 25.00 elbow (  -57.1, 817.4, -518.5) r 521.6 step   16.4 | hold step  17.7 hold over asked   0.0 | g 0
+age 15 w 1.000 lean 25.00 elbow (  -55.9, 807.7, -503.2) r 506.3 step   18.2 | hold step  18.2 hold over asked  -0.1 | g 0
+age 16 w 1.000 lean 25.00 elbow (  -62.1, 791.0, -491.2) r 495.1 step   21.5 | hold step   8.3 hold over asked   0.0 | g 0
+age 17 w 1.000 lean 25.00 elbow (  -62.1, 781.6, -476.1) r 480.1 step   17.8 | hold step  19.8 hold over asked   0.0 | g 0
+age 18 w 1.000 lean 25.00 elbow (  -61.5, 777.4, -463.5) r 467.6 step   13.3 | hold step  19.8 hold over asked   0.0 | g 0
+age 19 w 1.000 lean 25.00 elbow (  -61.8, 777.3, -452.7) r 456.9 step   10.8 | hold step  19.5 hold over asked   0.0 | g 0
+age 20 w 1.000 lean 25.00 elbow (  -35.9, 824.5, -457.3) r 458.7 step   54.0 | hold step  14.0 hold over asked   0.0 | g 0
+age 21 w 1.000 lean 25.00 elbow (  -37.5, 823.2, -444.0) r 445.6 step   13.5 | hold step  19.1 hold over asked   0.0 | g 0
+age 22 w 1.000 lean 25.00 elbow (  -37.8, 826.2, -431.2) r 432.9 step   13.2 | hold step  18.0 hold over asked   0.0 | g 0
+age 23 w 1.000 lean 25.00 elbow (  -53.0, 800.5, -416.3) r 419.7 step   33.4 | hold step  15.9 hold over asked   4.7 | g 0
+age 24 w 1.000 lean 25.00 elbow (  -42.5, 826.2, -407.2) r 409.4 step   29.2 | hold step  12.6 hold over asked  13.7 | g 0
+age 25 w 1.000 lean 25.00 elbow (  -46.3, 824.9, -395.2) r 397.9 step   12.7 | hold step  13.3 hold over asked  19.2 | g 0
+age 26 w 1.000 lean 25.00 elbow (  -49.8, 824.0, -385.2) r 388.4 step   10.6 | hold step  10.7 hold over asked  23.8 | g 0
+age 27 w 1.000 lean 25.00 elbow (  -52.9, 823.1, -377.5) r 381.2 step    8.3 | hold step   8.0 hold over asked  27.1 | g 0
+age 28 w 1.000 lean 25.00 elbow (  -58.2, 816.3, -372.5) r 377.0 step   10.0 | hold step   4.7 hold over asked  28.5 | g 0
+age 29 w 1.000 lean 25.00 elbow (  -58.8, 816.6, -370.8) r 375.4 step    1.8 | hold step   1.8 hold over asked  29.3 | g 0
+age 30 w 1.000 lean 25.00 elbow (  -58.3, 816.2, -372.3) r 376.8 step    1.6 | hold step   1.5 hold over asked  29.0 | g 0
+night 3
+age  0 w     - lean     - elbow ( -367.6, 750.1, -753.8) r 838.7 step    0.0 | hold step   0.0 hold over asked   0.0 | g 0
+age  1 w 0.028 lean  0.00 elbow ( -402.1, 761.5, -743.3) r 845.1 step   37.8 | hold step   2.1 hold over asked   0.1 | g 0
+age  2 w 0.104 lean  0.00 elbow ( -476.3, 815.8, -709.0) r 854.1 step   98.1 OVER | hold step   5.8 hold over asked   0.1 | g 0
+age  3 w 0.216 lean  0.00 elbow ( -501.6, 856.1, -685.2) r 849.2 step   53.2 | hold step   9.9 hold over asked   0.0 | g 0
+age  4 w 0.352 lean  0.00 elbow ( -488.8, 845.7, -676.9) r 834.9 step   18.5 | hold step  14.6 hold over asked  -0.1 | g 0
+age  5 w 0.500 lean  0.00 elbow ( -469.8, 829.9, -664.4) r 813.7 step   27.7 | hold step  19.7 hold over asked  -0.1 | g 0
+age  6 w 0.648 lean  0.00 elbow ( -442.8, 808.9, -647.5) r 784.4 step   38.2 | hold step  24.6 hold over asked  -0.1 | g 0
+age  7 w 0.784 lean  0.00 elbow ( -406.9, 786.2, -627.4) r 747.8 step   47.0 | hold step  28.8 hold over asked   0.0 | g 0
+age  8 w 0.896 lean  0.40 elbow ( -366.9, 768.7, -606.6) r 708.9 step   48.4 | hold step  31.3 hold over asked  -0.1 | g 0
+age  9 w 0.972 lean  3.75 elbow ( -319.5, 752.8, -588.1) r 669.3 step   53.3 | hold step  30.6 hold over asked   0.0 | g 0
+age 10 w 1.000 lean  7.52 elbow ( -275.0, 745.7, -576.0) r 638.3 step   46.7 | hold step  25.3 hold over asked   0.0 | g 0
+age 11 w 1.000 lean 11.39 elbow ( -239.9, 743.2, -568.8) r 617.3 step   35.9 | hold step  22.0 hold over asked   0.0 | g 0
+age 12 w 1.000 lean 15.44 elbow ( -203.4, 746.1, -563.1) r 598.7 step   37.1 | hold step  23.0 hold over asked   0.0 | g 0
+age 13 w 1.000 lean 19.63 elbow ( -166.7, 756.2, -558.5) r 582.8 step   38.3 | hold step  23.7 hold over asked   0.0 | g 0
+age 14 w 1.000 lean 23.93 elbow ( -132.8, 772.7, -552.5) r 568.2 step   38.2 | hold step  24.3 hold over asked   0.0 | g 0
+age 15 w 1.000 lean 25.00 elbow ( -113.9, 790.0, -544.5) r 556.3 step   26.8 | hold step  24.7 hold over asked   0.0 | g 0
+age 16 w 1.000 lean 25.00 elbow ( -115.9, 791.4, -529.7) r 542.2 step   15.0 | hold step  24.9 hold over asked   0.0 | g 0
+age 17 w 1.000 lean 25.00 elbow ( -118.7, 792.5, -513.9) r 527.4 step   16.1 | hold step  25.0 hold over asked   0.0 | g 0
+age 18 w 1.000 lean 25.00 elbow ( -124.7, 791.4, -496.5) r 511.9 step   18.4 | hold step  24.8 hold over asked   0.0 | g 0
+age 19 w 1.000 lean 25.00 elbow ( -133.2, 789.6, -477.9) r 496.1 step   20.5 | hold step  24.2 hold over asked   0.0 | g 0
+age 20 w 1.000 lean 25.00 elbow ( -147.4, 789.5, -457.3) r 480.5 step   25.0 | hold step  23.4 hold over asked   0.0 | g 0
+age 21 w 1.000 lean 25.00 elbow ( -153.7, 796.3, -438.9) r 465.0 step   20.6 | hold step  22.2 hold over asked   0.0 | g 0
+age 22 w 1.000 lean 25.00 elbow ( -167.3, 801.2, -416.3) r 448.7 step   26.8 | hold step  20.7 hold over asked   0.0 | g 0
+age 23 w 1.000 lean 25.00 elbow ( -172.9, 817.6, -396.6) r 432.6 step   26.2 | hold step  18.9 hold over asked   0.0 | g 0
+age 24 w 1.000 lean 25.00 elbow ( -177.6, 841.0, -373.2) r 413.3 step   33.4 | hold step  16.9 hold over asked   8.0 | g 0
+age 25 w 1.000 lean 25.00 elbow ( -187.6, 872.9, -350.6) r 397.6 step   40.4 | hold step   7.7 hold over asked  15.2 | g 0
+age 26 w 1.000 lean 25.00 elbow ( -188.1, 872.7, -350.3) r 397.6 step    0.6 | hold step   1.3 hold over asked  21.1 | g 0
+age 27 w 1.000 lean 25.00 elbow ( -188.5, 872.6, -350.1) r 397.6 step    0.5 | hold step   0.9 hold over asked  25.6 | g 0
+age 28 w 1.000 lean 25.00 elbow ( -186.8, 872.3, -345.6) r 392.9 step    4.8 | hold step   4.9 hold over asked  28.2 | g 0
+age 29 w 1.000 lean 25.00 elbow ( -186.8, 872.3, -345.5) r 392.8 step    0.1 | hold step   0.1 hold over asked  29.2 | g 0
+age 30 w 1.000 lean 25.00 elbow ( -186.6, 872.3, -345.7) r 392.8 step    0.3 | hold step   0.6 hold over asked  28.9 | g 0
