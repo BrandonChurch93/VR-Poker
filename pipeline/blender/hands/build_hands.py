@@ -1989,6 +1989,20 @@ def build_fingernails(side, joints, level, clay_obj=None):
                 for lp in f.loops:
                     lp[uv_layer].uv = (0.1, 0.5)
 
+        # The top's rim points are the wall's too, so their normals were the mean of the top's and the wall's faces:
+        # 38 to 48 degrees off the surface's own at the outer rows (MEASURED Dec 10, 2026). While the thumb's root lay
+        # under the clay that was never seen; now the plate ends where the clay begins, and on the page the root's
+        # rim read 0.39 to 0.48 of the plate's light where the picture's line is 0.54 (that the lean is the cause
+        # was not measured apart). The thumb's top is cut from its wall for the normals (an edge marked sharp; no
+        # point moves, none is added to the file).
+        if seated:
+            rim = [(grid_top[0][iu][0], grid_top[0][iu + 1][0]) for iu in range(seg_u)]
+            rim += [(grid_top[-1][iu][0], grid_top[-1][iu + 1][0]) for iu in range(seg_u)]
+            rim += [(grid_top[iv][0][0], grid_top[iv + 1][0][0]) for iv in range(seg_v)]
+            rim += [(grid_top[iv][-1][0], grid_top[iv + 1][-1][0]) for iv in range(seg_v)]
+            for va_, vb_ in rim:
+                bm.edges.get((va_, vb_)).smooth = False
+
         bm.verts.index_update()
         bm.verts.ensure_lookup_table()
         for row in grid_top + grid_bot:
