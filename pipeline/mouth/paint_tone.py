@@ -56,7 +56,12 @@ def main():
     for name, sel in kinds.items():
         tell(name, paint, drawn, mask, keep, sel)
     for k, name, node in ((1, "upperTeethFront", "teeth_upper"), (2, "lowerTeethFront", "teeth_lower")):
-        if glbio.node_of(g, node)[1] is None:
+        row = None  # the row's points inside a draw of both rows, told by the mark _PART; None: the draw holds the one row alone
+        if glbio.node_of(g, node)[1] is None and glbio.node_of(g, "teeth")[1] is not None:
+            # both rows as ONE draw named teeth (pipeline/mouth/teeth_nodes.py --one): the row is found by the mark _PART that
+            # the draw's points carry (1 upper, 2 lower), not by a draw's name (B5905 (2))
+            node, row = "teeth", k
+        elif glbio.node_of(g, node)[1] is None:
             # the row inside the head's draw, told by _PART: under the head's shader, the grade where the mask lets it
             sel = (part == k) & mid & (P[:, 2] > P[part == k, 2].max() - 0.006)
             tell(name, paint, drawn, mask, keep, sel); out[name]["drawnBy"] = "the head's draw"
@@ -68,9 +73,10 @@ def main():
         tlin = np.where(tl <= 0.04045, tl / 12.92, ((tl + 0.055) / 1.055) ** 2.4); th, tw = tlin.shape[:2]
         tp = tlin[np.clip((TA["TEXCOORD_0"][:, 1] * th).astype(int), 0, th - 1), np.clip((TA["TEXCOORD_0"][:, 0] * tw).astype(int), 0, tw - 1)]
         tp = tp * TA["COLOR_0"][:, :3] * np.array((tm.get("baseColorFactor") or [1, 1, 1, 1])[:3], float)
-        TP = TA["POSITION"]; sel = (np.abs(TP[:, 0]) < 0.02) & (TP[:, 2] > TP[:, 2].max() - 0.006)
+        TP = TA["POSITION"]; own = np.ones(len(TP), bool) if row is None else np.round(TA["_PART"][:, 0]).astype(int) == row
+        sel = own & (np.abs(TP[:, 0]) < 0.02) & (TP[:, 2] > TP[own, 2].max() - 0.006)
         none = np.zeros(len(TP))
-        tell(name, tp, tp, none, 1 - ss(0.75, 1.15, np.linalg.norm((TP - box[:3]) / box[3:], axis=1)), sel); out[name]["drawnBy"] = node
+        tell(name, tp, tp, none, 1 - ss(0.75, 1.15, np.linalg.norm((TP - box[:3]) / box[3:], axis=1)), sel); out[name]["drawnBy"] = node if row is None else "%s, its points marked _PART %d" % (node, row)
     print(json.dumps(out))
 
 
