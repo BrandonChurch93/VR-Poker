@@ -3201,3 +3201,27 @@ WHAT IT RISKS (STATED): the teeth are of the mouth's build, not of the head befo
 mouth); two tests read the meshes by name (`tests/faces.donnie-chin.test.ts` line 43, `tests/faces.donnie-laugh-mouth.test.ts`
 lines 33 and 34): a draw of another name reads red there, and no test is weakened. UNKNOWN: whether the drawer gives the same px
 with 18 shapes on one draw (a sum is not a still). No build; nothing named to the joiner by me.
+
+## 1:09 PM MT, Dec 10: the rough hairline, rule QH: words and bars pushed BEFORE any count; a count in memory alone, NO build
+
+Why this item: B5926's reads are mailed whole (the tip's four reds on Donnie's eyes lie in the page's files, not the head's).
+The next of my own list in the head's files alone (B5770 (3)) whose rule has one count and no held count is the rough
+hairline (rule Q, 4:19 AM: red on four bars). The ONE build stays unspent; this is a count, not a build (B5878 (3), B5893 (4)).
+
+THE MOVE, in words (rule QH; in memory alone; the rough alone): rule Q as worded at 4:12 AM, with the holds of the ears' rule RH:
+- after each round a point's whole move is shortened to 1.50 mm if it is longer;
+- then every triangle with a moved corner is read at rest, at the laugh's peak and at every shape of the head draw (at 1):
+  if it is turned over (its normal against the standing one) or stands newly against the mean of its points' normals, the
+  moves of its corners' places are multiplied by 0.75; this is done again, up to 40 passes, and after that such moves are set
+  to 0, until no such triangle stands;
+- the rounds end when no seen point of his stands over 3.00 mm, or at round 30, or when a round leaves no fewer of his seen
+  points over 3 mm than the round before.
+Nothing else would move: no shape, no normal, no paint, no index, no other draw, no film byte.
+
+THE BARS: the five named at 4:12 AM for rule Q, word for word, not moved (1: his seen points over 3 mm 0, over 2 mm not more
+than 1,231, greatest not over 3.00 mm; 2: turned over 0, newly against normals 0, of area 0 0, places split 0; 3: moved
+outside the box 0, greatest move not over 1.50 mm; 4: from the seat at 26.3 and 13.3 the px of ours nearer over 3 mm and of
+his nearer over 3 mm not more than standing; 5: the same from the mirrored seat).
+If a bar reads red in the count: I write which and by how much and build nothing. If every bar reads met: I mail the count;
+a build is the lead's to rule. STATED beforehand: rule Q read red on bar 4 by 223 px and on bar 5 by 49, 30 and 83 px; the
+holds are not made for those; whether QH meets them is UNKNOWN before the count.
