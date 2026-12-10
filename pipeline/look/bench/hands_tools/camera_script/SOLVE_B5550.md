@@ -317,3 +317,37 @@ Two one-line mails went at 9:27 PM MT, nothing attached. Both answers are theirs
 - What stands on the third-ranked hold after both: the reach NOT MET (0.666 m against 0.56 at its one place the
   list allows; none of the places within 0.56 m can hold the camera as the table stands); the palm 19.2 mm against
   12.6; the index on show 18.3 against 15.6. No hold is built.
+
+## Whether any start of the search keeps the index's way clear (B5622 (3)), 21:44 MT
+
+All MEASURED by me with the same probe as the three ranked holds (the drawn skin of both tiers against the camera as
+drawn without paper on the shop's 03a3a855; not committed), on every start under 8.0 of both searches: 13 starts (9 of
+the search as ordered, 4 of the search beside). Each finger alone from curl 0 to the hold's in 20 steps; the five
+together from the open hand to the hold's by one share; the press, pinch 0 to 0.85 in 17 steps. The palm is the
+nearest drawn palm point to the camera on show (12.6 mm is the bar); the index on show is its tip's middle over the
+housing's top (15.6 mm is the bar). Nothing is built and nothing is named on any of them.
+
+- The index alone: its way is clear of the camera on 12 of the 13 starts, both tiers. The one start where it is not
+  is the first-ranked hold (5.3 mm through the top on the film tier).
+- The five together and the press, both tiers clear: 5 of the 13. They are the third-ranked hold and four starts of
+  the search as ordered (seed 21 start 4; seed 41 starts 2 and 4; seed 32 start 4).
+- The other 8: the first-ranked (index 5.2 mm); the little finger through the camera on five (second-ranked 8.6 mm;
+  seed 21 start 1 12.0; seed 41 start 1 10.1; seed 42 start 2 6.5; the beside's seed 41 start 0 9.4); seed 41 start 5
+  (thumb 12.1 mm, little 8.0, 14.9 at the press); seed 22 start 0 (the palm 2.7 mm inside on show, thumb 0.9).
+- The four of the search as ordered that close and press clear (film tier, rough beside where it differs):
+
+  | start | palm on show, mm | index on show, mm | way in | places by the sleeve of 61 | by the line | least reach, m |
+  |---|---|---|---|---|---|---|
+  | seed 21 start 4 | 6.9 (rough 8.0) | 17.5 | clear | 0 | 1 | 0.663 |
+  | seed 41 start 2 | 3.3 (rough 3.7) | 17.7 | clear | 0 | 14 | 0.675 |
+  | seed 41 start 4 | 10.1 (rough 11.0) | 16.4 | clear | 0 | 49 | 0.675 |
+  | seed 32 start 4 | 10.0 (rough 10.3) | 23.6 | clear | 0 | 16 | 0.669 |
+  | third-ranked (beside, seed 21 start 5) | 19.2 (rough 19.3) | 18.3 | clear | 1 | 1 | 0.666 |
+
+- What it says: the index's way is not what stops the search; one start alone fails by it. No start meets all of it:
+  the four that close clear with the palm within 12.6 mm hold no place by the measured sleeve with 10 mm asked, and
+  their index on show is 16.4 to 23.6 mm against 15.6 (the least is 0.8 mm over); the one that holds a place has the
+  palm at 19.2 mm. The reach is NOT MET on all 13 (least 0.663 m against 0.56).
+- UNKNOWN on the four: the rise after the let-go; (L2) (the shop's reader has not read them); a tracked hand; the
+  sleeve against the rail.
+- The print of all 13: /tmp/wp/wrap/sum13.txt on my machine (not committed; the numbers above are from it).
