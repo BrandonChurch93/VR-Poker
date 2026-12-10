@@ -1,0 +1,19 @@
+THE TICK VINCE'S AND DONNIE'S PLAYED FAN TURNS, SEEDS 2, 3, 5 AND 8 (the lead's B5722 (3), the second read)
+table_builder_twenty, Dec 10, 2026, 2:24 AM MT. MEASURED on agent/blender-table-trial-fanfirst-line cfd0688d, night.first, rough,
+the list read, the three men built, every tick drawn (tools/fanfirst.mkprobe3.py). Seeds 3 and 8 stepped to
+tick 100,000 with the night not over. Headset: UNKNOWN.
+The turn is read from what he plays: held.fanFlipTicks (src/scenes/men/holds.ts) is 0 on that tick. The drawer
+reads the played share only while a card of his is in his fan (draw.ts, fan.some(inFan)).
+
+ZZPLAYED seed 2 Vince: ticks his played fan turns 12; card-ticks in his fan (the world has no way on them) under 12 ticks after such a turn 0, of them on the turn's own tick 0; steps over 60 mm among them 0; the largest step 0.0 mm at 
+ZZPLAYED seed 2 Donnie: ticks his played fan turns 32; card-ticks in his fan (the world has no way on them) under 12 ticks after such a turn 0, of them on the turn's own tick 0; steps over 60 mm among them 0; the largest step 0.0 mm at 
+ZZPLAYED seed 3 Vince: ticks his played fan turns 10; card-ticks in his fan (the world has no way on them) under 12 ticks after such a turn 0, of them on the turn's own tick 0; steps over 60 mm among them 0; the largest step 0.0 mm at 
+ZZPLAYED seed 3 Donnie: ticks his played fan turns 48; card-ticks in his fan (the world has no way on them) under 12 ticks after such a turn 0, of them on the turn's own tick 0; steps over 60 mm among them 0; the largest step 0.0 mm at 
+ZZPLAYED seed 5 Vince: ticks his played fan turns 16; card-ticks in his fan (the world has no way on them) under 12 ticks after such a turn 0, of them on the turn's own tick 0; steps over 60 mm among them 0; the largest step 0.0 mm at 
+ZZPLAYED seed 5 Donnie: ticks his played fan turns 46; card-ticks in his fan (the world has no way on them) under 12 ticks after such a turn 0, of them on the turn's own tick 0; steps over 60 mm among them 0; the largest step 0.0 mm at 
+ZZPLAYED seed 8 Vince: ticks his played fan turns 12; card-ticks in his fan (the world has no way on them) under 12 ticks after such a turn 0, of them on the turn's own tick 0; steps over 60 mm among them 0; the largest step 0.0 mm at 
+ZZPLAYED seed 8 Donnie: ticks his played fan turns 44; card-ticks in his fan (the world has no way on them) under 12 ticks after such a turn 0, of them on the turn's own tick 0; steps over 60 mm among them 0; the largest step 0.0 mm at 
+
+By files: the world lays their fans on the game's own events (src/scenes/table/index.ts 96 a fold, 140 cards
+swapped, 163 a hand shown) and takes the row up on turn_started (146); fanDownAt (holds.ts 120) turns steps
+later in his clip (Donnie from step 6 of a fold and step 7 of showing; Vince after the push of his fold).
