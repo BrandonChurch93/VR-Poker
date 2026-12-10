@@ -1,0 +1,72 @@
+--- /tmp/s104/mouth/fit_mouth.py	2026-12-10 03:19:27.148961608 +0000
++++ /tmp/s110/mouth/fit_mouth.py	2026-12-10 04:38:15.884961608 +0000
+@@ -385,6 +385,49 @@
+     return R, t, share, slide
+ 
+ 
++def _upper_edge_tips(piece, knob):
++    from scipy.sparse import coo_matrix
++    from scipy.sparse.csgraph import connected_components
++    a, b = (float(x) for x in knob["shares"]); down = float(knob.get("downMm", 0.0))
++    assert 0.015 < a < 0.5 < b < 0.985, "upperEdgeTips.shares: one at each side of the middle, inside the corners"
++    V = piece["v"].astype(np.float64); F = piece["f"].astype(np.int64); part = piece["part"].astype(int); N = len(V)
++    n_c, lab = connected_components(coo_matrix((np.ones(len(F) * 3), (np.r_[F[:, 0], F[:, 1], F[:, 2]], np.r_[F[:, 1], F[:, 2], F[:, 0]])), shape=(N, N)), directed=False)
++    teeth = []
++    for c in range(n_c):
++        idx = np.nonzero(lab == c)[0]
++        if len(idx) != 15 or not (part[idx] == 1).all() or idx[-1] - idx[0] != 14:
++            continue
++        last = idx[10:]
++        if np.ptp(V[last, 1]) > 1e-6:
++            continue  # a canine: its corners sit higher than its middle
++        teeth.append(int(idx[0]))
++    assert len(teeth) == 4, f"upperEdgeTips: {len(teeth)} upper incisors found in the piece, 4 looked for"
++    per_point = [k for k in piece.keys() if k != "f" and getattr(piece[k], "ndim", 0) >= 1 and piece[k].shape[0] == N]
++    grown = {k: [piece[k]] for k in per_point}; newF = F.copy(); extra = []; said = []
++    for j, t0 in enumerate(teeth):
++        c5, c6, c7 = t0 + 5, t0 + 6, t0 + 7; e0, e1, e2 = t0 + 10, t0 + 11, t0 + 12; new = N + j
++        mid = V[e1].copy(); ta = (0.5 - a) / (0.5 - 0.015); tb = (b - 0.5) / (0.985 - 0.5)
++        pa = mid + (V[e0] - mid) * ta; pb = mid + (V[e2] - mid) * tb
++        pa[1] = mid[1] - down; pb[1] = mid[1] - down
++        for k in per_point:
++            row = piece[k][e1:e1 + 1].copy()
++            if k == "v":
++                row[0] = pb.astype(row.dtype)
++            grown[k].append(row)
++        V[e1] = pa
++        band = np.nonzero((newF == [c6, e2, e1]).all(1))[0]; cap = np.nonzero((newF == [e0, e1, e2]).all(1))[0]
++        assert len(band) == 1 and len(cap) == 1, "upperEdgeTips: the tooth's band and cap are not as make_piece.py lays them"
++        newF[band[0]] = [c6, e2, new]; newF[cap[0]] = [e0, e1, new]
++        extra += [[c6, new, e1], [e0, new, e2]]
++        said.append({"tooth": t0, "points": [int(e1), int(new)], "xMm": [round(float(pa[0]), 3), round(float(pb[0]), 3)], "yMm": round(float(pa[1]), 3)})
++    out = dict(piece)
++    for k in per_point:
++        out[k] = np.concatenate(grown[k])
++    v2 = out["v"].copy(); v2[:N] = V.astype(v2.dtype); out["v"] = v2
++    out["f"] = np.concatenate([newF, np.array(extra, dtype=np.int64)]).astype(piece["f"].dtype)
++    return out, {"shares": [a, b], "downMm": down, "teeth": said, "pointsAdded": len(teeth), "trianglesAdded": len(extra)}
++
++
+ def main():
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--man", required=True); ap.add_argument("--tier", required=True)
+@@ -396,9 +439,19 @@
+     _flesh.ONE_SHEET = bool(fit.get("oneSheet"))
+     _flesh.STEEP_RAYS = bool(fit.get("steepRays"))
+     piece = np.load(a.piece or os.path.join(HERE, "built", f"piece.{a.tier}.npz"))
++    # SCRATCH knob (B5640 (3), a rough trial; absent: the piece as it is read, today's bytes). `upperEdgeTips` {"shares": [a, b], "downMm": d},
++    # named by a man's fit under one tier: on each upper incisor of the piece (a tooth of part 1 with 15 points whose biting edge's 5 points
++    # stand on one y) the one middle point of the biting edge's front becomes two, at shares a and b of the tooth's width (corners 0.015 and
++    # 0.985, the middle today 0.50) on the front's own line corner-middle-corner, both d lower in the piece's own number. The new point of
++    # each tooth is laid at the end of the piece's rows, so no point of today changes its number; +1 point and +2 triangles a tooth.
++    edge_tips_said = None
++    if fit.get("upperEdgeTips"):
++        piece, edge_tips_said = _upper_edge_tips(dict(piece), fit["upperEdgeTips"])
+     import hashlib
+     report = {"man": a.man, "tier": a.tier, "in": os.path.basename(a.src), "inSha256": hashlib.sha256(open(a.src, "rb").read()).hexdigest(),
+               "inFromCommit": a.from_commit}
++    if edge_tips_said:
++        report["upperEdgeTips"] = edge_tips_said
+ 
+     g, bin_ = glbio.load(a.src)
+     draw = glbio.read_draw(g, bin_, fit.get("headNode", "head"))
