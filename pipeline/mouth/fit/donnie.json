@@ -231,6 +231,11 @@
    "2": 4
   }
  },
+ "teethLightAfterLift": {
+  "film": {
+   "1": 0.935
+  }
+ },
  "teethTopShade": {
   "film": {
    "from": 3.93,
