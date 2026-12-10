@@ -1,0 +1,40 @@
+rest_lips_skin_film.sum.print.txt -- Vince's head, FILM: THE SUM of rest_lips_skin_film.bars.txt (the second form on line 6, B5779 (2)).
+Written 3:28:24 AM MT, Dec 10, 2026, by /root/vince_head_second. Tools as committed and pushed BEFORE the first run: rest_lips_skin_sum.sh
+at 7233b17e, calling rest_teeth_sum.sh (3e7f813b). ONE run of the driver, 3:26:45 AM on: twelve runs of the row's copy one after another,
+nothing beside; no make, no draw; the film file not opened for writing; the tree put back after each (the driver's own lines).
+The pair read: the placed pair in the gate's tree a47f466e: film blob ce2108cb, rough blob b8de1b3f. Free at the print: memory 7175 MB;
+root 2595 MB; /dev/shm 3979 MB.
+
+Cells of a tooth, the gums or the tongue on FILM, in the row's four cells (his resting face from the front | his resting face from the
+proofs' eye | no weight at all from the front | no weight at all from the proofs' eye); the rough reads 0 0 0 0 in all twelve runs:
+  L 0.05 mm: 0 | 0 | 0 | 10
+  L 0.10 mm: 0 | 0 | 0 | 0
+  L 0.15 mm: 0 | 0 | 0 | 0
+  L 0.20 mm: 0 | 0 | 0 | 0
+  U 0.05 mm: 0 | 0 | 0 | 5
+  U 0.10 mm: 0 | 0 | 0 | 0
+  U 0.15 mm: 0 | 0 | 0 | 0
+  U 0.20 mm: 0 | 0 | 0 | 0
+  B 0.05 mm: 0 | 0 | 0 | 0
+  B 0.10 mm: 0 | 0 | 0 | 0
+  B 0.15 mm: 0 | 0 | 0 | 0
+  B 0.20 mm: 0 | 0 | 0 | 0
+  (L: the lower three, 5888, 5887, 5886, up; U: the upper two, 5798, 5810, down; B: both; along the proofs' eye's up; the placed: 0 | 0 | 0 | 38.)
+
+THE FILE (by the driver's last lines): the film's head draw holds 28,273 points; POSITION is 4-byte floats, a row every 12 B, the first
+at byte 80,928 of the file. Others standing at the placed place of one of the five (within 0.001 mm):
+  point 5798 at rest (-8.176, -108.453, 56.088) mm: others at its place: none
+  point 5810 at rest (-5.516, -107.660, 57.282) mm: others at its place: none
+  point 5888 at rest (-7.914, -108.250, 59.819) mm: others at its place: [27816]
+  point 5887 at rest (-7.951, -108.253, 60.432) mm: others at its place: none
+  point 5886 at rest (-7.961, -108.345, 60.711) mm: others at its place: none
+
+BY THE BARS' OWN WORDS
+  The ways of the twelve that read 0 in all four cells: L at 0.10, 0.15, 0.20; U at 0.10, 0.15, 0.20; B at 0.05, 0.10, 0.15, 0.20.
+  R10: point 5888 has another point, 27816, at its placed place. The form names five and no others, so 5888 IS NOT MOVED. Every L and
+  every B of the twelve moves 5888; none of them is taken. No move outside the twelve is summed.
+  The ways left are U: the least that reads 0 is 0.10 mm; one step more as spare is 0.15 mm, inside 0.20 mm, and reads 0.
+  THE MAKE, by the bars: the upper two, 5798 and 5810, each moved 0.15 mm down along the proofs' eye's up, that is by
+  (+0.00165, -0.14985, -0.00510) mm; 5888, 5887, 5886 not moved. Two POSITION rows, 24 B of the file, no byte added.
+  Neither 5798 nor 5810 has another point at its place (R10 holds for the make by this print).
+Nothing made yet, nothing placed, nothing named. Line 6 stands NOT MET until a make reads its bars.
