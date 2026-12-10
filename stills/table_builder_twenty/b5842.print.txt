@@ -1,0 +1,308 @@
+B5842 READS (table_builder_twenty, Dec 10). Rough, one run at a time. Headset: UNKNOWN.
+
+(3) D8 (a), card-ticks of the player's five dealt cards with a point between faces of a hand at rest, left / right:
+  seed 2: on 0674f2d5 (before the builds) 3 / 4; on the tip 61985a33 8 / 4
+  seed 3: on 0674f2d5 4 / 3; on the tip 8 / 3 (read before, mails of 5:01 and 5:35 AM)
+  seed 5: on 0674f2d5 1 / 6; on the tip 8 / 6
+  seed 8: on 0674f2d5 4 / 5; on the tip 9 / 5
+  (b) and (c) the same on both trees and every seed: first card 7 of 9 points under the left hand, fifth 7 of 9 under the right; 299 and 298 px of 715 covered at 640x360.
+  second road for the tip: the no-browser dump to tick 5,300 on the tip has the same bytes as on 5ff6e275 on seeds 2, 5 and 8 (sha256 first 16: 9e5f83e74f5c0ddf, 8dca43b1e96a7986, d6cf758b08ea6917), and 5ff6e275 drawn read 8/4, 8/6, 9/5.
+
+== 0674f2d5 seed 2
+D8 from hand.draw.0674f2d5.rough.s2.log: the player's dealt cards and their ways (let go to landing): card.15 4380 to 4421; card.26 4400 to 4440; card.11 4420 to 4459; card.45 4440 to 4479; card.42 4460 to 4500
+D8 left hand, card.15: ticks read 42 of 42; (a) ticks with a point between faces 1 (ticks 4407 to 4407, most points 1); ticks before the landing with a face above a point 16 (ticks 4405 to 4420, most points 7); (b) on the landing tick 4421: points with a face above 7 of 9, the nearest 6.97 mm above, the card at 740.15 mm
+D8 left hand, card.26: ticks read 41 of 41; (a) ticks with a point between faces 2 (ticks 4432 to 4433, most points 1); ticks before the landing with a face above a point 4 (ticks 4432 to 4435, most points 1); (b) on the landing tick 4440: points with a face above 0 of 9
+D8 left hand, card.11: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4459: points with a face above 0 of 9
+D8 left hand, card.45: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4479: points with a face above 0 of 9
+D8 left hand, card.42: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4500: points with a face above 0 of 9
+D8 left hand SUM: (a) card-ticks with a point between faces 3; (b) cards of 5 that land with a face above a point 1
+D8 right hand, card.15: ticks read 42 of 42; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4421: points with a face above 0 of 9
+D8 right hand, card.26: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4440: points with a face above 0 of 9
+D8 right hand, card.11: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4459: points with a face above 0 of 9
+D8 right hand, card.45: ticks read 40 of 40; (a) ticks with a point between faces 1 (ticks 4472 to 4472, most points 1); ticks before the landing with a face above a point 4 (ticks 4471 to 4474, most points 1); (b) on the landing tick 4479: points with a face above 0 of 9
+D8 right hand, card.42: ticks read 41 of 41; (a) ticks with a point between faces 3 (ticks 4488 to 4493, most points 1); ticks before the landing with a face above a point 16 (ticks 4484 to 4499, most points 7); (b) on the landing tick 4500: points with a face above 7 of 9, the nearest 7.90 mm above, the card at 740.15 mm
+D8 right hand SUM: (a) card-ticks with a point between faces 4; (b) cards of 5 that land with a face above a point 1
+D8 (c) rough 640x360 card.15, landing tick 4421: the card's outline 715 px; px of it that show the card 414; that do not 301; inside the left hand's and sleeve's outline 325 px, of them not showing the card (px of the card the left hand covers) 299, showing it 26; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.26, landing tick 4440: the card's outline 715 px; px of it that show the card 705; that do not 10; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.11, landing tick 4459: the card's outline 728 px; px of it that show the card 713; that do not 15; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.45, landing tick 4479: the card's outline 715 px; px of it that show the card 703; that do not 12; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.42, landing tick 4500: the card's outline 715 px; px of it that show the card 416; that do not 299; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 328 px, of them not showing the card (px of the card the right hand covers) 298, showing it 30
+== 61985a33 seed 2
+D8 from hand.draw.61985a33.rough.s2.log: the player's dealt cards and their ways (let go to landing): card.15 4380 to 4421; card.26 4400 to 4440; card.11 4420 to 4459; card.45 4440 to 4479; card.42 4460 to 4500
+D8 left hand, card.15: ticks read 42 of 42; (a) ticks with a point between faces 6 (ticks 4412 to 4417, most points 4); ticks before the landing with a face above a point 9 (ticks 4412 to 4420, most points 7); (b) on the landing tick 4421: points with a face above 7 of 9, the nearest 6.97 mm above, the card at 740.15 mm
+D8 left hand, card.26: ticks read 41 of 41; (a) ticks with a point between faces 2 (ticks 4432 to 4433, most points 1); ticks before the landing with a face above a point 4 (ticks 4432 to 4435, most points 1); (b) on the landing tick 4440: points with a face above 0 of 9
+D8 left hand, card.11: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4459: points with a face above 0 of 9
+D8 left hand, card.45: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4479: points with a face above 0 of 9
+D8 left hand, card.42: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4500: points with a face above 0 of 9
+D8 left hand SUM: (a) card-ticks with a point between faces 8; (b) cards of 5 that land with a face above a point 1
+D8 right hand, card.15: ticks read 42 of 42; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4421: points with a face above 0 of 9
+D8 right hand, card.26: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4440: points with a face above 0 of 9
+D8 right hand, card.11: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4459: points with a face above 0 of 9
+D8 right hand, card.45: ticks read 40 of 40; (a) ticks with a point between faces 1 (ticks 4472 to 4472, most points 1); ticks before the landing with a face above a point 4 (ticks 4471 to 4474, most points 1); (b) on the landing tick 4479: points with a face above 0 of 9
+D8 right hand, card.42: ticks read 41 of 41; (a) ticks with a point between faces 3 (ticks 4488 to 4493, most points 1); ticks before the landing with a face above a point 16 (ticks 4484 to 4499, most points 7); (b) on the landing tick 4500: points with a face above 7 of 9, the nearest 7.90 mm above, the card at 740.15 mm
+D8 right hand SUM: (a) card-ticks with a point between faces 4; (b) cards of 5 that land with a face above a point 1
+D8 (c) rough 640x360 card.15, landing tick 4421: the card's outline 715 px; px of it that show the card 414; that do not 301; inside the left hand's and sleeve's outline 325 px, of them not showing the card (px of the card the left hand covers) 299, showing it 26; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.26, landing tick 4440: the card's outline 715 px; px of it that show the card 705; that do not 10; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.11, landing tick 4459: the card's outline 728 px; px of it that show the card 713; that do not 15; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.45, landing tick 4479: the card's outline 715 px; px of it that show the card 703; that do not 12; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.42, landing tick 4500: the card's outline 715 px; px of it that show the card 416; that do not 299; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 328 px, of them not showing the card (px of the card the right hand covers) 298, showing it 30
+== 0674f2d5 seed 5
+D8 from hand.draw.0674f2d5.rough.s5.log: the player's dealt cards and their ways (let go to landing): card.32 4188 to 4229; card.9 4208 to 4248; card.21 4228 to 4267; card.48 4248 to 4287; card.49 4268 to 4308
+D8 left hand, card.32: ticks read 42 of 42; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 15 (ticks 4214 to 4228, most points 7); (b) on the landing tick 4229: points with a face above 7 of 9, the nearest 6.97 mm above, the card at 740.15 mm
+D8 left hand, card.9: ticks read 41 of 41; (a) ticks with a point between faces 1 (ticks 4236 to 4236, most points 1); ticks before the landing with a face above a point 2 (ticks 4236 to 4237, most points 1); (b) on the landing tick 4248: points with a face above 0 of 9
+D8 left hand, card.21: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4267: points with a face above 0 of 9
+D8 left hand, card.48: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4287: points with a face above 0 of 9
+D8 left hand, card.49: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4308: points with a face above 0 of 9
+D8 left hand SUM: (a) card-ticks with a point between faces 1; (b) cards of 5 that land with a face above a point 1
+D8 right hand, card.32: ticks read 42 of 42; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4229: points with a face above 0 of 9
+D8 right hand, card.9: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4248: points with a face above 0 of 9
+D8 right hand, card.21: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4267: points with a face above 0 of 9
+D8 right hand, card.48: ticks read 40 of 40; (a) ticks with a point between faces 3 (ticks 4274 to 4277, most points 1); ticks before the landing with a face above a point 3 (ticks 4274 to 4277, most points 1); (b) on the landing tick 4287: points with a face above 0 of 9
+D8 right hand, card.49: ticks read 41 of 41; (a) ticks with a point between faces 3 (ticks 4295 to 4299, most points 1); ticks before the landing with a face above a point 16 (ticks 4292 to 4307, most points 7); (b) on the landing tick 4308: points with a face above 7 of 9, the nearest 7.90 mm above, the card at 740.15 mm
+D8 right hand SUM: (a) card-ticks with a point between faces 6; (b) cards of 5 that land with a face above a point 1
+D8 (c) rough 640x360 card.32, landing tick 4229: the card's outline 715 px; px of it that show the card 414; that do not 301; inside the left hand's and sleeve's outline 325 px, of them not showing the card (px of the card the left hand covers) 299, showing it 26; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.9, landing tick 4248: the card's outline 715 px; px of it that show the card 705; that do not 10; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.21, landing tick 4267: the card's outline 728 px; px of it that show the card 713; that do not 15; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.48, landing tick 4287: the card's outline 715 px; px of it that show the card 703; that do not 12; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.49, landing tick 4308: the card's outline 715 px; px of it that show the card 416; that do not 299; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 328 px, of them not showing the card (px of the card the right hand covers) 298, showing it 30
+== 61985a33 seed 5
+D8 from hand.draw.61985a33.rough.s5.log: the player's dealt cards and their ways (let go to landing): card.32 4188 to 4229; card.9 4208 to 4248; card.21 4228 to 4267; card.48 4248 to 4287; card.49 4268 to 4308
+D8 left hand, card.32: ticks read 42 of 42; (a) ticks with a point between faces 7 (ticks 4219 to 4225, most points 5); ticks before the landing with a face above a point 10 (ticks 4219 to 4228, most points 7); (b) on the landing tick 4229: points with a face above 7 of 9, the nearest 6.97 mm above, the card at 740.15 mm
+D8 left hand, card.9: ticks read 41 of 41; (a) ticks with a point between faces 1 (ticks 4236 to 4236, most points 1); ticks before the landing with a face above a point 2 (ticks 4236 to 4237, most points 1); (b) on the landing tick 4248: points with a face above 0 of 9
+D8 left hand, card.21: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4267: points with a face above 0 of 9
+D8 left hand, card.48: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4287: points with a face above 0 of 9
+D8 left hand, card.49: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4308: points with a face above 0 of 9
+D8 left hand SUM: (a) card-ticks with a point between faces 8; (b) cards of 5 that land with a face above a point 1
+D8 right hand, card.32: ticks read 42 of 42; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4229: points with a face above 0 of 9
+D8 right hand, card.9: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4248: points with a face above 0 of 9
+D8 right hand, card.21: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4267: points with a face above 0 of 9
+D8 right hand, card.48: ticks read 40 of 40; (a) ticks with a point between faces 3 (ticks 4274 to 4277, most points 1); ticks before the landing with a face above a point 3 (ticks 4274 to 4277, most points 1); (b) on the landing tick 4287: points with a face above 0 of 9
+D8 right hand, card.49: ticks read 41 of 41; (a) ticks with a point between faces 3 (ticks 4295 to 4299, most points 1); ticks before the landing with a face above a point 16 (ticks 4292 to 4307, most points 7); (b) on the landing tick 4308: points with a face above 7 of 9, the nearest 7.90 mm above, the card at 740.15 mm
+D8 right hand SUM: (a) card-ticks with a point between faces 6; (b) cards of 5 that land with a face above a point 1
+D8 (c) rough 640x360 card.32, landing tick 4229: the card's outline 715 px; px of it that show the card 414; that do not 301; inside the left hand's and sleeve's outline 325 px, of them not showing the card (px of the card the left hand covers) 299, showing it 26; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.9, landing tick 4248: the card's outline 715 px; px of it that show the card 705; that do not 10; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.21, landing tick 4267: the card's outline 728 px; px of it that show the card 713; that do not 15; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.48, landing tick 4287: the card's outline 715 px; px of it that show the card 703; that do not 12; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.49, landing tick 4308: the card's outline 715 px; px of it that show the card 416; that do not 299; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 328 px, of them not showing the card (px of the card the right hand covers) 298, showing it 30
+== 0674f2d5 seed 8
+D8 from hand.draw.0674f2d5.rough.s8.log: the player's dealt cards and their ways (let go to landing): card.15 4644 to 4683; card.34 4656 to 4694; card.0 4668 to 4708; card.17 4680 to 4719; card.25 4692 to 4732
+D8 left hand, card.15: ticks read 40 of 40; (a) ticks with a point between faces 2 (ticks 4669 to 4673, most points 1); ticks before the landing with a face above a point 15 (ticks 4668 to 4682, most points 7); (b) on the landing tick 4683: points with a face above 7 of 9, the nearest 6.97 mm above, the card at 740.15 mm
+D8 left hand, card.34: ticks read 39 of 39; (a) ticks with a point between faces 2 (ticks 4686 to 4687, most points 1); ticks before the landing with a face above a point 4 (ticks 4686 to 4689, most points 1); (b) on the landing tick 4694: points with a face above 0 of 9
+D8 left hand, card.0: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4708: points with a face above 0 of 9
+D8 left hand, card.17: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4719: points with a face above 0 of 9
+D8 left hand, card.25: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4732: points with a face above 0 of 9
+D8 left hand SUM: (a) card-ticks with a point between faces 4; (b) cards of 5 that land with a face above a point 1
+D8 right hand, card.15: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4683: points with a face above 0 of 9
+D8 right hand, card.34: ticks read 39 of 39; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4694: points with a face above 0 of 9
+D8 right hand, card.0: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4708: points with a face above 0 of 9
+D8 right hand, card.17: ticks read 40 of 40; (a) ticks with a point between faces 2 (ticks 4711 to 4712, most points 1); ticks before the landing with a face above a point 4 (ticks 4711 to 4714, most points 1); (b) on the landing tick 4719: points with a face above 0 of 9
+D8 right hand, card.25: ticks read 41 of 41; (a) ticks with a point between faces 3 (ticks 4720 to 4725, most points 1); ticks before the landing with a face above a point 16 (ticks 4716 to 4731, most points 7); (b) on the landing tick 4732: points with a face above 7 of 9, the nearest 7.90 mm above, the card at 740.15 mm
+D8 right hand SUM: (a) card-ticks with a point between faces 5; (b) cards of 5 that land with a face above a point 1
+D8 (c) rough 640x360 card.15, landing tick 4683: the card's outline 715 px; px of it that show the card 414; that do not 301; inside the left hand's and sleeve's outline 325 px, of them not showing the card (px of the card the left hand covers) 299, showing it 26; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.34, landing tick 4694: the card's outline 715 px; px of it that show the card 705; that do not 10; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.0, landing tick 4708: the card's outline 728 px; px of it that show the card 713; that do not 15; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.17, landing tick 4719: the card's outline 715 px; px of it that show the card 703; that do not 12; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.25, landing tick 4732: the card's outline 715 px; px of it that show the card 416; that do not 299; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 328 px, of them not showing the card (px of the card the right hand covers) 298, showing it 30
+== 61985a33 seed 8
+D8 from hand.draw.61985a33.rough.s8.log: the player's dealt cards and their ways (let go to landing): card.15 4644 to 4683; card.34 4656 to 4694; card.0 4668 to 4708; card.17 4680 to 4719; card.25 4692 to 4732
+D8 left hand, card.15: ticks read 40 of 40; (a) ticks with a point between faces 6 (ticks 4674 to 4679, most points 5); ticks before the landing with a face above a point 9 (ticks 4674 to 4682, most points 7); (b) on the landing tick 4683: points with a face above 7 of 9, the nearest 6.97 mm above, the card at 740.15 mm
+D8 left hand, card.34: ticks read 39 of 39; (a) ticks with a point between faces 3 (ticks 4686 to 4688, most points 1); ticks before the landing with a face above a point 4 (ticks 4686 to 4689, most points 1); (b) on the landing tick 4694: points with a face above 0 of 9
+D8 left hand, card.0: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4708: points with a face above 0 of 9
+D8 left hand, card.17: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4719: points with a face above 0 of 9
+D8 left hand, card.25: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4732: points with a face above 0 of 9
+D8 left hand SUM: (a) card-ticks with a point between faces 9; (b) cards of 5 that land with a face above a point 1
+D8 right hand, card.15: ticks read 40 of 40; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4683: points with a face above 0 of 9
+D8 right hand, card.34: ticks read 39 of 39; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4694: points with a face above 0 of 9
+D8 right hand, card.0: ticks read 41 of 41; (a) ticks with a point between faces 0; ticks before the landing with a face above a point 0; (b) on the landing tick 4708: points with a face above 0 of 9
+D8 right hand, card.17: ticks read 40 of 40; (a) ticks with a point between faces 2 (ticks 4711 to 4712, most points 1); ticks before the landing with a face above a point 4 (ticks 4711 to 4714, most points 1); (b) on the landing tick 4719: points with a face above 0 of 9
+D8 right hand, card.25: ticks read 41 of 41; (a) ticks with a point between faces 3 (ticks 4720 to 4725, most points 1); ticks before the landing with a face above a point 16 (ticks 4716 to 4731, most points 7); (b) on the landing tick 4732: points with a face above 7 of 9, the nearest 7.90 mm above, the card at 740.15 mm
+D8 right hand SUM: (a) card-ticks with a point between faces 5; (b) cards of 5 that land with a face above a point 1
+D8 (c) rough 640x360 card.15, landing tick 4683: the card's outline 715 px; px of it that show the card 414; that do not 301; inside the left hand's and sleeve's outline 325 px, of them not showing the card (px of the card the left hand covers) 299, showing it 26; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.34, landing tick 4694: the card's outline 715 px; px of it that show the card 705; that do not 10; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.0, landing tick 4708: the card's outline 728 px; px of it that show the card 713; that do not 15; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.17, landing tick 4719: the card's outline 715 px; px of it that show the card 703; that do not 12; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 0 px, of them not showing the card (px of the card the right hand covers) 0, showing it 0
+D8 (c) rough 640x360 card.25, landing tick 4732: the card's outline 715 px; px of it that show the card 416; that do not 299; inside the left hand's and sleeve's outline 0 px, of them not showing the card (px of the card the left hand covers) 0, showing it 0; inside the right hand's and sleeve's outline 328 px, of them not showing the card (px of the card the right hand covers) 298, showing it 30
+
+(5) The table's draws on the tip 61985a33 (node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough --top 80; 1280x720, hand.before-draw frame 33; the command's exit 1):
+rough 1280x720, hand.before-draw frame 33, one sample: the whole frame 79 draws, 178950 triangles; 60 lines of 77 shapes sum to 79 draws, 178950 triangles; the rest (0 draws, 0 triangles) is the whole frame's own (the pass for shapes that bend light: without them the frame is 79 draws).
+draws  main  shadow  tri      shapes  line                                                          file
+2      2     0       1374     2       table: ashtray                                                src/scenes/table/draw.ts
+1      0     1       12586    1       table: table.caster (the shadows of the table's things at rest, one shape)src/scenes/table/farcast.ts
+1      1     0       3360     1       table: every stack                                            src/scenes/table/draw.ts
+1      1     0       3168     1       table: every glass                                            src/scenes/table/draw.ts
+1      1     0       2688     1       table: every peanut_bowl                                      src/scenes/table/draw.ts
+1      1     0       2520     1       table: every cap                                              src/scenes/table/draw.ts
+1      1     0       2440     1       table: Scene/tabletable                                       src/scenes/table/draw.ts
+1      1     0       2304     1       table: Scene/tablethe-line                                    src/scenes/table/draw.ts
+1      1     0       2288     1       table: every card                                             src/scenes/table/draw.ts
+1      1     0       1800     1       table: every liquid                                           src/scenes/table/draw.ts
+1      1     0       1536     1       table: Scene/tablerail                                        src/scenes/table/draw.ts
+1      1     0       1536     1       table: every whiskey_bottle                                   src/scenes/table/draw.ts
+1      1     0       1216     1       table: Scene/tablefelt                                        src/scenes/table/draw.ts
+1      1     0       1120     1       table: every roll                                             src/scenes/table/draw.ts
+1      1     0       996      1       table: every cigar_cutter                                     src/scenes/table/draw.ts
+1      1     0       668      1       table: every keys                                             src/scenes/table/draw.ts
+1      1     0       624      1       table: Scene/tablechairs                                      src/scenes/table/draw.ts
+1      1     0       552      1       table: every cigar_box                                        src/scenes/table/draw.ts
+1      1     0       396      1       table: every lighter                                          src/scenes/table/draw.ts
+1      1     0       360      1       table: Scene/tablerailtape                                    src/scenes/table/draw.ts
+1      1     0       292      1       table: every bottle_opener                                    src/scenes/table/draw.ts
+1      1     0       120      1       table: every die                                              src/scenes/table/draw.ts
+1      1     0       84       1       table: every matchbook                                        src/scenes/table/draw.ts
+1      1     0       20       2       table: ranking_card                                           src/scenes/table/draw.ts
+0      0     0       0        1       table: Scene/tableside-crate                                  src/scenes/table/draw.ts
+0      0     0       0        1       table: Scene/tableside-table                                  src/scenes/table/draw.ts
+0      0     0       0        2       table: beer_case                                              src/scenes/table/draw.ts
+! table                                       25 of 20      44048 of 45000      OVER by 5 draws
+  the whole frame                             79 of 100     178950 of 200000    within
+sum of the table's lines by a second reckoning: 27 lines (3 of them draw nothing at this frame), 25 draws, 44,048 triangles.
+
+The materials and pictures of the two rough files (glbmats.py, glbimgs.py):
+== table.rough
+materials:
+  m0 table.table.mat              base [1, 1, 1, 1] rough 1 metal 0 map tex1(img1 table.table.mat_albedo) mr tex2(img2 table.table.mat_roughness) normal tex0(img0 table.table.mat_normal) alpha OPAQUE double True ext ['KHR_materials_specular']
+  m1 table.felt.mat               base [1, 1, 1, 1] rough 1 metal 0 map tex4(img4 table.felt.mat_albedo) mr tex5(img5 table.felt.mat_roughness) normal tex3(img3 table.felt.mat_normal) alpha OPAQUE double True ext ['KHR_materials_specular']
+  m2 table.rail.mat               base [1, 1, 1, 1] rough 1 metal 0 map tex7(img7 table.rail.mat_albedo) mr tex8(img8 table.rail.mat_roughness) normal tex6(img6 table.rail.mat_normal) alpha OPAQUE double True ext ['KHR_materials_specular']
+  m3 table.rail.tape.mat          base [1, 1, 1, 1] rough 1 metal 0.14000000059604645 map tex10(img10 table.rail.tape.mat_albedo) mr tex11(img11 table.rail.tape.mat_roughness) normal tex9(img9 table.rail.tape.mat_normal) alpha OPAQUE double True ext ['KHR_materials_specular']
+  m4 table.side-crate.mat         base [1, 1, 1, 1] rough 1 metal 0 map tex13(img13 table.side-crate.mat_albedo) mr tex14(img14 table.side-crate.mat_roughness) normal tex12(img12 table.side-crate.mat_normal) alpha OPAQUE double True ext ['KHR_materials_specular']
+  m5 table.side-table.mat         base [1, 1, 1, 1] rough 1 metal 0 map tex16(img16 table.side-table.mat_albedo) mr tex17(img17 table.side-table.mat_roughness) normal tex15(img15 table.side-table.mat_normal) alpha OPAQUE double True ext ['KHR_materials_specular']
+  m6 table.the-line.mat           base [1, 1, 1, 1] rough 1 metal 0 map tex19(img19 table.the-line.mat_albedo) mr tex20(img20 table.the-line.mat_roughness) normal tex18(img18 table.the-line.mat_normal) alpha OPAQUE double True ext ['KHR_materials_specular']
+meshes:
+  mesh table.chairs               nodes table.chairs                       tri    624 material m0 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.felt                 nodes table.felt                         tri   1216 material m1 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.rail                 nodes table.rail                         tri   1536 material m2 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.rail.tape            nodes table.rail.tape                    tri    360 material m3 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.side-crate           nodes table.side-crate                   tri    372 material m4 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.side-table           nodes table.side-table                   tri    192 material m5 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.table                nodes table.table                        tri   2440 material m0 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.the-line             nodes table.the-line                     tri   2304 material m6 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  img0   table.table.mat_normal                         image/jpeg     13351 bytes 256x256    2a773faae801
+  img1   table.table.mat_albedo                         image/jpeg      8431 bytes 256x256    be7bdb521d37
+  img2   table.table.mat_roughness                      image/jpeg      3575 bytes 128x128    0f0e2963bfb7
+  img3   table.felt.mat_normal                          image/jpeg    562475 bytes 1024x1024  18d2970e4e89
+  img4   table.felt.mat_albedo                          image/jpeg    145720 bytes 1024x1024  b19b68079ab7
+  img5   table.felt.mat_roughness                       image/jpeg      3208 bytes 256x256    05bb56ed5500
+  img6   table.rail.mat_normal                          image/jpeg     86465 bytes 1024x256   53541c31cbef
+  img7   table.rail.mat_albedo                          image/jpeg     33065 bytes 1024x256   173a53042a1b
+  img8   table.rail.mat_roughness                       image/jpeg     38607 bytes 1024x256   497da00ffbde
+  img9   table.rail.tape.mat_normal                     image/jpeg      9740 bytes 256x256    3811ff6305fa
+  img10  table.rail.tape.mat_albedo                     image/jpeg      7968 bytes 256x256    846b50759918
+  img11  table.rail.tape.mat_roughness                  image/jpeg      2327 bytes 128x128    6ccf213ad170
+  img12  table.side-crate.mat_normal                    image/jpeg     16328 bytes 256x256    2bb51f19e29a
+  img13  table.side-crate.mat_albedo                    image/jpeg     11436 bytes 256x256    09378f136b9f
+  img14  table.side-crate.mat_roughness                 image/jpeg      3285 bytes 128x128    705ab6020967
+  img15  table.side-table.mat_normal                    image/jpeg     44533 bytes 512x512    28114bfdc722
+  img16  table.side-table.mat_albedo                    image/jpeg     31216 bytes 512x512    b734983dbd87
+  img17  table.side-table.mat_roughness                 image/jpeg     10713 bytes 256x256    f3d0c12ab294
+  img18  table.the-line.mat_normal                      image/jpeg      5491 bytes 128x128    b162779375d8
+  img19  table.the-line.mat_albedo                      image/jpeg      4874 bytes 128x128    24f64cee282d
+  img20  table.the-line.mat_roughness                   image/jpeg      3129 bytes 128x128    e7e7289b9cd9
+== table_props.rough
+materials:
+  m0 prop.ashtray.mat             base [1, 1, 1, 1] rough 1 metal 0 map tex1(img1 prop.ashtray.mat_albedo) mr tex2(img2 prop.ashtray.mat_rough) normal tex0(img0 prop.ashtray.mat_norm) alpha BLEND double True ext ['KHR_materials_clearcoat', 'KHR_materials_ior', 'KHR_materials_specular']
+  m1 prop.ashtray.ash.mat         base [1, 1, 1, 1] rough 1 metal 0 map tex4(img4 prop.ashtray.ash.mat_albedo) mr tex5(img5 prop.ashtray.ash.mat_rough) normal tex3(img3 prop.ashtray.ash.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m2 prop.stack.mat               base [1, 1, 1, 1] rough 1 metal 0 map tex7(img7 stack_512) mr tex8(img8 prop.stack.mat_rough) normal tex6(img6 prop.stack.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m3 prop.bbottle.mat             base [1, 1, 1, 1] rough 1 metal 1 map tex10(img10 beer_bottle_512) mr tex11(img11 prop.bbottle.mat_metal-prop.bbottle.mat_rough) normal tex9(img9 prop.bbottle.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m4 prop.bcase.mat               base [1, 1, 1, 1] rough 1 metal 0 map tex13(img13 beer_carrier_512) mr tex14(img14 prop.bcase.mat_rough) normal tex12(img12 prop.bcase.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m5 prop.caps.mat                base [1, 1, 1, 1] rough 1 metal 1 map tex16(img16 prop.caps.mat_albedo) mr tex17(img17 prop.caps.mat_metal-prop.caps.mat_rough) normal tex15(img15 prop.caps.mat_norm) alpha OPAQUE double True ext ['KHR_materials_clearcoat', 'KHR_materials_ior', 'KHR_materials_specular']
+  m6 prop.opener.mat              base [1, 1, 1, 1] rough 1 metal 0.4399999976158142 map tex19(img19 prop.opener.mat_albedo) mr tex20(img20 prop.opener.mat_rough) normal tex18(img18 prop.opener.mat_norm) alpha OPAQUE double True ext ['KHR_materials_clearcoat', 'KHR_materials_ior', 'KHR_materials_specular']
+  m7 prop.keys.mat                base [1, 1, 1, 1] rough 1 metal 1 map tex22(img22 prop.keys.mat_albedo) mr tex23(img23 prop.keys.mat_metal-prop.keys.mat_rough) normal tex21(img21 prop.keys.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m8 prop.cards.mat               base [1, 1, 1, 1] rough 1 metal 0 map tex25(img25 cards_atlas_512) mr tex26(img26 prop.cards.mat_rough) normal tex24(img24 prop.cards.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m9 prop.cbox.mat                base [1, 1, 1, 1] rough 1 metal 1 map tex28(img28 prop.cbox.mat_albedo) mr tex29(img29 prop.cbox.mat_metal-prop.cbox.mat_rough) normal tex27(img27 prop.cbox.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m10 prop.cutter.mat              base [1, 1, 1, 1] rough 1 metal 0.36000001430511475 map tex31(img31 prop.cutter.mat_albedo) mr tex32(img32 prop.cutter.mat_rough) normal tex30(img30 prop.cutter.mat_norm) alpha OPAQUE double True ext ['KHR_materials_clearcoat', 'KHR_materials_ior', 'KHR_materials_specular']
+  m11 prop.cigar.mat               base [1, 1, 1, 1] rough 1 metal 0 map tex34(img34 prop.cigar.mat_albedo) mr tex35(img35 prop.cigar.mat_rough) normal tex33(img33 prop.cigar.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m12 prop.dice.mat                base [1, 1, 1, 1] rough 1 metal 0 map tex37(img37 prop.dice.mat_albedo) mr tex38(img38 prop.dice.mat_rough) normal tex36(img36 prop.dice.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m13 prop.lighter.mat             base [1, 1, 1, 1] rough 1 metal 1 map tex40(img40 prop.lighter.mat_albedo) mr tex41(img41 prop.lighter.mat_metal-prop.lighter.mat_rough) normal tex39(img39 prop.lighter.mat_norm) alpha OPAQUE double True ext ['KHR_materials_clearcoat', 'KHR_materials_ior', 'KHR_materials_specular']
+  m14 prop.liquid.mat              base [1, 1, 1, 1] rough 1 metal 0 map tex43(img43 prop.liquid.mat_albedo) mr tex44(img44 prop.liquid.mat_rough) normal tex42(img42 prop.liquid.mat_norm) alpha BLEND double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m15 prop.match.mat               base [1, 1, 1, 1] rough 1 metal 0 map tex46(img46 prop.match.mat_albedo) mr tex47(img47 prop.match.mat_rough) normal tex45(img45 prop.match.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m16 prop.peanut.mat              base [1, 1, 1, 1] rough 1 metal 0 map tex49(img49 prop.peanut.mat_albedo) mr tex50(img50 prop.peanut.mat_rough) normal tex48(img48 prop.peanut.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m17 prop.pbowl.mat               base [1, 1, 1, 1] rough 1 metal 0 map tex52(img52 prop.pbowl.mat_albedo) mr tex53(img53 prop.pbowl.mat_rough) normal tex51(img51 prop.pbowl.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m18 prop.roll.mat                base [1, 1, 1, 1] rough 1 metal 0 map tex55(img55 roll_512) mr tex56(img56 prop.roll.mat_rough) normal tex54(img54 prop.roll.mat_norm) alpha OPAQUE double True ext ['KHR_materials_ior', 'KHR_materials_specular']
+  m19 prop.wbottle.mat             base [1, 1, 1, 1] rough 1 metal 0 map tex58(img58 whiskey_bottle_512) mr tex59(img59 prop.wbottle.mat_rough) normal tex57(img57 prop.wbottle.mat_norm) alpha BLEND double True ext ['KHR_materials_clearcoat', 'KHR_materials_ior', 'KHR_materials_specular']
+  m20 prop.glass.mat               base [1, 1, 1, 1] rough 1 metal 0 map tex61(img61 prop.glass.mat_albedo) mr tex62(img62 prop.glass.mat_rough) normal tex60(img60 prop.glass.mat_norm) alpha BLEND double True ext ['KHR_materials_clearcoat', 'KHR_materials_ior', 'KHR_materials_specular']
+meshes:
+  mesh table.thing.ashtray        nodes table.thing.ashtray                tri    504 material m0 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.ashtray        nodes table.thing.ashtray                tri    366 material m1 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.banded-stack   nodes table.thing.banded-stack           tri     56 material m2 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.beer-bottle    nodes table.thing.beer-bottle            tri    364 material m3 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.beer-case      nodes table.thing.beer-case              tri    132 material m4 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.beer-case      nodes table.thing.beer-case              tri   1260 material m3 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.bottle-caps    nodes table.thing.bottle-caps            tri    840 material m5 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.bottle-opener  nodes table.thing.bottle-opener          tri    292 material m6 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.car-keys       nodes table.thing.car-keys               tri    668 material m7 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.cards          nodes table.thing.cards                  tri     44 material m8 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.cigar-box      nodes table.thing.cigar-box              tri    552 material m9 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.cigar-cutter   nodes table.thing.cigar-cutter           tri    996 material m10 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.cigars         nodes table.thing.cigars                 tri    100 material m11 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.dice           nodes table.thing.dice                   tri     60 material m12 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.lighter        nodes table.thing.lighter                tri    396 material m13 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.liquid         nodes table.thing.liquid                 tri    180 material m14 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.matchbook      nodes table.thing.matchbook              tri     84 material m15 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.peanut         nodes table.thing.peanut                 tri    100 material m16 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.peanut-bowl    nodes table.thing.peanut-bowl            tri   2688 material m17 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.roll           nodes table.thing.roll                   tri    280 material m18 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.whiskey-bottle nodes table.thing.whiskey-bottle         tri    768 material m19 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  mesh table.thing.whiskey-glass  nodes table.thing.whiskey-glass          tri    396 material m20 attrs ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']
+  img0   prop.ashtray.mat_norm                          image/jpeg      1821 bytes 256x256    e2b6c139bff4
+  img1   prop.ashtray.mat_albedo                        image/png       8244 bytes 256x256    cfde11390396
+  img2   prop.ashtray.mat_rough                         image/png       7741 bytes 256x256    c56ca50856c3
+  img3   prop.ashtray.ash.mat_norm                      image/jpeg     13907 bytes 256x256    3b323a65b855
+  img4   prop.ashtray.ash.mat_albedo                    image/jpeg     19605 bytes 256x256    d45ff309b805
+  img5   prop.ashtray.ash.mat_rough                     image/png       1985 bytes 256x256    1febe35a21d0
+  img6   prop.stack.mat_norm                            image/jpeg     17572 bytes 512x512    bf718837fa94
+  img7   stack_512                                      image/png      80733 bytes 512x512    f5c47fe53063
+  img8   prop.stack.mat_rough                           image/png      92907 bytes 512x512    0d0e7ca34e4f
+  img9   prop.bbottle.mat_norm                          image/jpeg      1912 bytes 256x256    8ec57def8c32
+  img10  beer_bottle_512                                image/png       7696 bytes 512x512    031fe8f6bde0
+  img11  prop.bbottle.mat_metal-prop.bbottle.mat_rough  image/png       1961 bytes 256x256    508472238d69
+  img12  prop.bcase.mat_norm                            image/jpeg      3572 bytes 256x256    0d77c968e147
+  img13  beer_carrier_512                               image/png     218758 bytes 512x512    5fa971fafe6b
+  img14  prop.bcase.mat_rough                           image/png      27690 bytes 256x256    cbc4761aa34b
+  img15  prop.caps.mat_norm                             image/jpeg     10839 bytes 256x256    230fa7d87f1e
+  img16  prop.caps.mat_albedo                           image/jpeg     11929 bytes 256x256    42a65382378a
+  img17  prop.caps.mat_metal-prop.caps.mat_rough        image/png      36582 bytes 256x256    11a3eee02b8c
+  img18  prop.opener.mat_norm                           image/jpeg      5207 bytes 256x256    7aa123ba68a6
+  img19  prop.opener.mat_albedo                         image/jpeg     11375 bytes 256x256    f6742139d222
+  img20  prop.opener.mat_rough                          image/png      35682 bytes 256x256    6ada73fd1202
+  img21  prop.keys.mat_norm                             image/jpeg       711 bytes 64x64      b62de190c905
+  img22  prop.keys.mat_albedo                           image/jpeg      1015 bytes 64x64      7a028a496454
+  img23  prop.keys.mat_metal-prop.keys.mat_rough        image/png       2356 bytes 64x64      61c709f94830
+  img24  prop.cards.mat_norm                            image/jpeg     13070 bytes 1024x640   3d83e5afdb89
+  img25  cards_atlas_512                                image/png     222623 bytes 1024x640   960083285914
+  img26  prop.cards.mat_rough                           image/png     113117 bytes 1024x640   b67399a6ff45
+  img27  prop.cbox.mat_norm                             image/jpeg      8013 bytes 256x256    242bf422a565
+  img28  prop.cbox.mat_albedo                           image/jpeg      9375 bytes 256x256    060935bc0e1d
+  img29  prop.cbox.mat_metal-prop.cbox.mat_rough        image/png       1957 bytes 256x256    7d32f49e7626
+  img30  prop.cutter.mat_norm                           image/jpeg      5260 bytes 256x256    69ea6a639777
+  img31  prop.cutter.mat_albedo                         image/jpeg     11100 bytes 256x256    728795d6d435
+  img32  prop.cutter.mat_rough                          image/png      36545 bytes 256x256    0f7ecf648795
+  img33  prop.cigar.mat_norm                            image/jpeg      8002 bytes 256x256    84985f6a5352
+  img34  prop.cigar.mat_albedo                          image/jpeg      8424 bytes 256x256    a4b2d0c476ee
+  img35  prop.cigar.mat_rough                           image/png       1888 bytes 256x256    fdc6249e4a70
+  img36  prop.dice.mat_norm                             image/jpeg     10469 bytes 512x512    c2c2dbd7ca6c
+  img37  prop.dice.mat_albedo                           image/jpeg     25853 bytes 512x512    afa1d4da2471
+  img38  prop.dice.mat_rough                            image/png     109849 bytes 512x512    94c4cce708e7
+  img39  prop.lighter.mat_norm                          image/jpeg      7568 bytes 256x256    81000d6ff70e
+  img40  prop.lighter.mat_albedo                        image/jpeg     12730 bytes 256x256    1bc5206ae3fa
+  img41  prop.lighter.mat_metal-prop.lighter.mat_rough  image/png      48731 bytes 256x256    f8f74664d0f0
+  img42  prop.liquid.mat_norm                           image/jpeg      2380 bytes 256x256    1c22c616f0db
+  img43  prop.liquid.mat_albedo                         image/png      21832 bytes 256x256    6ed61d338dd2
+  img44  prop.liquid.mat_rough                          image/png      12765 bytes 256x256    9a1a15c9eae7
+  img45  prop.match.mat_norm                            image/jpeg      9571 bytes 256x256    6834ca388e9c
+  img46  prop.match.mat_albedo                          image/jpeg      8813 bytes 256x256    996164965601
+  img47  prop.match.mat_rough                           image/png       6086 bytes 256x256    cb350fdd7566
+  img48  prop.peanut.mat_norm                           image/jpeg     24734 bytes 256x256    4d3c8ec9af63
+  img49  prop.peanut.mat_albedo                         image/jpeg     18759 bytes 256x256    6ad96dcb9624
+  img50  prop.peanut.mat_rough                          image/png      20759 bytes 256x256    687eb2b9b377
+  img51  prop.pbowl.mat_norm                            image/jpeg     15008 bytes 256x256    6e034970ff5e
+  img52  prop.pbowl.mat_albedo                          image/jpeg     13429 bytes 256x256    332e5c3199c5
+  img53  prop.pbowl.mat_rough                           image/png       1957 bytes 256x256    745c67b3dca4
+  img54  prop.roll.mat_norm                             image/jpeg     14929 bytes 256x256    63b25044d56b
+  img55  roll_512                                       image/png     129440 bytes 512x512    89c36c23c23b
+  img56  prop.roll.mat_rough                            image/png      23384 bytes 256x256    012065c759c9
+  img57  prop.wbottle.mat_norm                          image/jpeg      1906 bytes 256x256    c7e437fc8f72
+  img58  whiskey_bottle_512                             image/png      34122 bytes 512x512    76911de53d6c
+  img59  prop.wbottle.mat_rough                         image/png       2895 bytes 256x256    009d60d16f56
+  img60  prop.glass.mat_norm                            image/jpeg      1762 bytes 256x256    0f91f414f4bf
+  img61  prop.glass.mat_albedo                          image/png      36542 bytes 256x256    f987585a0b5e
+  img62  prop.glass.mat_rough                           image/png       1137 bytes 64x64      d26d71f7e572
