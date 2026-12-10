@@ -2,7 +2,8 @@
 
 The copy's numbers for bars V1 and V2 of scratch/upper_lip_red_3.bars.txt (89b7e8da). A read; it decides nothing.
 THE RECIPE, written before any px of the copy's laugh panel was read by a tool of mine for a height, and before V1's ratios
-were read on the copy (clock read at this line's writing: 6:57 PM MT, Dec 9, 2026). What I had read on the copy before: its
+were read on the copy (this file's first commit on scratch said 6:57 PM here, a time I had not read: struck. The clock, read after that
+commit's push and before any run of this file: 6:56:13 PM MT, Dec 9, 2026). What I had read on the copy before: its
 rest panel's q table and lip heights (skin_paint/lips_rest_outline.out.txt, lines 85 on); the cells as pictures on my sheets.
 
 V1 (rest). The rest panel is the copy's left upper 1200 x 896. Its box (530.3, 519.7, 668.1, 616.3) is brought to 40 x 28 px by
