@@ -174,3 +174,19 @@ committed), NOT A PROOF. Base = 16fbd8cb0cc08e204a31fd2d73d27fa36bdd0950, build 
    the 24 drawn steps after each cut, all of them inside the 34. That is the cause as far as it is measured; what one read-back
    costs by its parts (the posing, the faces' reader, the bones' writing) was not taken apart.
 NOT COVERED: the film tier; the men drawn smooth; seeds other than 1987 and 2; the pot's chips' places (1e); steps under the 8.0 mm line.
+
+
+ADDED 8:31 PM MT, Dec 9, 2026 (clock read): THE POT'S CHIPS (section 1e's UNKNOWN), read in the code of 16fbd8cb, STATED, not measured:
+- src/scenes/table/handsteps.ts lines 1 to 15: a thing stands where it lay until the touch, rides at the hold until the let go, then goes
+  to its landing place, IF the man's scene gives steps for the move; "with no giver or no answer the thing moves as it did before".
+- src/scenes/men/reach.ts lines 913 and 914: Vince's and Donnie's giver answers only the kinds ante, bet, call and raise (PUSH_KINDS,
+  line 58); for the kind "pot" it answers null. No other giver is registered for the two (registerHandSteps is called at reach.ts
+  line 1044 and for Sal only).
+So on the base as on the walk the pot's chips go their own way at places of the room while Vince pulls in the pot; no rule binds his
+hands to them. The mm between his hands and the chips on step 11 of pull-in-the-pot.1 was NOT MEASURED on either: UNKNOWN. What is
+measured stays: his wrists stand 9.887 mm (left) and 8.397 mm (right) from where the base has them on that step, on both nights.
+ALSO ADDED, the men's builder's answer on Vince's beats (STATED by him at his 8:34 PM mail, read on his tree, his blobs not compared
+with 16fbd8cb's by either of us): a beat is [pose, steps moving to it, steps held], as I read it; a fourth number paces the move by
+equal steps; the first beat moves from "home"; a pose counts as reached on the LAST step of its move, one step earlier than my
+reader has it. On step 11 of pull-in-the-pot.1 both readings give the hands moving from pull_pot_reach to pull_pot_back, flat on
+the felt; the things named in section 1 do not change by it, the words "moving to it" and "reached" in the list may be a step off.
