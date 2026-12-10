@@ -294,3 +294,19 @@ The tip's `src` and `config` in my scratch page, my two light files kept, and on
 27. Which of the 20 commits: job 1129 puts live.ts in as it stood at 4867c1f2a and at c1c16b694 ("B3271 (2)(a): make
     headShare 0.80 / eyeComfortYaw 10 per-man (Donnie only)"). That choice is a guess from the commit's words; the read
     says whether it holds. UNKNOWN until read.
+
+## Added after job 1126 (MEASURED): the film's lower edge by smaller parts, gl
+
+| kept as mine besides the light | page | film cards, far eye |
+|---|---|---|
+| src/scenes/donnie (7 files) | does not load | not read |
+| src/scenes/men (20 files) | does not load | not read |
+| src/world/materials.ts, src/world/baked.ts | does not load | not read |
+| src/core (10 files) | does not load | not read |
+| src/capture (4 files), src/main.ts | loads | 138; 9, 1.5, 1.0, 0 |
+
+28. Four of the five parts do not load apart (waitForFunction 30000 ms); with `src/capture` and `src/main.ts` kept as
+    mine the lower edge stays 1.5. So the film's lower edge is not placed by parts. UNKNOWN: its file.
+29. Next way (job 1131): the tip's own line (447 commits by git rev-list --first-parent --count 2e3f4fe7..bfa3d3fa) is
+    halved; at each middle commit its whole `src` and `config` go into my scratch page with my two light files kept, one
+    film gl draw, the lower edge read. The halving assumes one place of change on the line.
