@@ -1,0 +1,14 @@
+folds: build 52 base4 52; keys only in build 0, only in base 0
+Sal wrist L: folds 22 places 198 differing over 0.0001 mm 0, most 0.0000 mm at None; four-tick travels 176: over 55.0 mm build 4 base 4
+   build's over 55: [(147.1, 1987, 42716, 8), (147.1, 1987, 38712, 8), (133.6, 1987, 87724, 8), (133.6, 1987, 32408, 8)]
+   base's over 55: [(147.1, 1987, 42716, 8), (147.1, 1987, 38712, 8), (133.6, 1987, 87724, 8), (133.6, 1987, 32408, 8)]
+Sal wrist R: folds 22 places 198 differing over 0.0001 mm 0, most 0.0000 mm at None; four-tick travels 176: over 55.0 mm build 0 base 0
+   Sal acts at the stamp: {'idle.0': 8, 'fold.1': 5, 'fold.2': 4, 'fold.0': 5}
+Vince wrist L: folds 23 places 207 differing over 0.0001 mm 138, most 40.0008 mm at ((1987, 'Vince', 49075), 2); four-tick travels 184: over 55.0 mm build 0 base 51
+   base's over 55: [(57.8, 1987, 106508, 6), (57.8, 1987, 106508, 5), (57.7, 1987, 121000, 6), (57.7, 1987, 121000, 5), (57.7, 1987, 79031, 7), (57.7, 1987, 79031, 6)]
+Vince wrist R: folds 23 places 207 differing over 0.0001 mm 0, most 0.0000 mm at None; four-tick travels 184: over 55.0 mm build 0 base 0
+   Vince acts at the stamp: {'idle.0': 9, 'fold.0': 5, 'fold.2': 7, 'fold.1': 2}
+Donnie wrist L: folds 7 places 63 differing over 0.0001 mm 42, most 40.0005 mm at ((1987, 'Donnie', 71738), 3); four-tick travels 56: over 55.0 mm build 0 base 7
+   base's over 55: [(57.1, 1987, 78624, 4), (57.1, 2, 43094, 5), (57.1, 2, 38310, 5), (57.0, 1987, 71738, 5), (57.0, 1987, 22648, 4), (57.0, 3, 32584, 4)]
+Donnie wrist R: folds 7 places 63 differing over 0.0001 mm 0, most 0.0000 mm at None; four-tick travels 56: over 55.0 mm build 0 base 0
+   Donnie acts at the stamp: {'idle.0': 4, 'fold.2': 2, 'fold.1': 1}

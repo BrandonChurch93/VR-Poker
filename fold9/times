@@ -18,3 +18,21 @@ arm probe BUILD (h19k) exit 0 35 s (two lanes, ended 05:45:58)
 arm probe BASE (h19z) exit 0 35 s (two lanes, ended 05:46:33)
 free MB 3035 before pos base4 seed 2
 free MB 3020 before nearsum
+nearsum probe (h19z base) exit 0 107 s (two lanes, ended 05:49:53)
+pos base4 (h19z) seed 2 exit 0 212 s (two lanes, ended 05:50:05)
+free MB 3035 before pos base4 seed 3
+free MB 3020 before nearall seed 3
+nearall BUILD (h19k) seed 3 exit 0 142 s (two lanes, ended 05:53:21)
+free MB 3020 before nearall seed 2
+nearall BUILD (h19k) seed 2 exit 0 103 s (two lanes, ended 05:55:04)
+free MB 3020 before nearall seed 1987
+pos base4 (h19z) seed 3 exit 0 303 s (two lanes, ended 05:55:08)
+free MB 3026 before pos base4 seed 1987
+nearall BUILD (h19k) seed 1987 exit 0 176 s (two lanes, ended 05:58:00)
+pos base4 (h19z) seed 1987 exit 0 363 s (two lanes, ended 06:01:11)
+free MB 3035 before nearall BASE seed 2
+free MB 3035 before nearall BASE seed 1987
+nearall BASE (h19z) seed 2 exit 0 106 s (two lanes, ended 06:03:42)
+free MB 3021 before nearall BASE seed 3
+nearall BASE (h19z) seed 1987 exit 0 182 s (two lanes, ended 06:04:58)
+nearall BASE (h19z) seed 3 exit 0 149 s (two lanes, ended 06:06:11)

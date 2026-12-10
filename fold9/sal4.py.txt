@@ -1,0 +1,40 @@
+import re, glob, math, os
+def load(kind):
+    folds = []
+    for p in sorted(glob.glob(f"/tmp/gen/wr/fold9/pos.{kind}.s*.txt")):
+        seed = int(re.search(r"\.s(\d+)\.txt", p).group(1)); cur = None
+        for l in open(p):
+            if l.startswith("F "):
+                a, act, to = [x.strip() for x in l[2:].split("|")]
+                man, stamp, t1 = a.split()
+                cur = dict(seed=seed, man=man, stamp=int(stamp), t1=int(t1), act=act, L={}, R={}); folds.append(cur)
+            elif l.startswith("P "):
+                v = l.split(); t = int(v[1]); f = list(map(float, v[2:]))
+                n = (t - cur["t1"]) // 4 + 1; cur["L"][n] = f[:3]; cur["R"][n] = f[3:]
+    return folds
+a2 = load("a2"); b4 = load("base4"); key = lambda f: (f["seed"], f["man"], f["stamp"])
+B = {key(f): f for f in b4}; A = {key(f): f for f in a2}; d = math.dist; out = []
+out.append(f"folds: build {len(a2)} base4 {len(b4)}; keys only in build {len(set(A)-set(B))}, only in base {len(set(B)-set(A))}")
+for man in ("Sal", "Vince", "Donnie"):
+    ks = sorted(k for k in A if k[1] == man and k in B)
+    for side in ("L", "R"):
+        nplaces = 0; differ = 0; most = 0.0; mostk = None; over_b = 0; over_a = 0; trav = 0; big_a = []; big_b = []
+        for k in ks:
+            fa, fb = A[k], B[k]
+            for n in sorted(fa[side]):
+                if n in fb[side]:
+                    nplaces += 1; e = d(fa[side][n], fb[side][n]) * 1000
+                    if e > 1e-4: differ += 1
+                    if e > most: most, mostk = e, (k, n)
+            for n in range(1, 9):
+                if n in fa[side] and n - 1 in fa[side] and n in fb[side] and n - 1 in fb[side]:
+                    trav += 1; sa = d(fa[side][n], fa[side][n-1]) * 1000; sb = d(fb[side][n], fb[side][n-1]) * 1000
+                    if sa > 55: over_a += 1; big_a.append((round(sa, 1), k[0], k[2], n))
+                    if sb > 55: over_b += 1; big_b.append((round(sb, 1), k[0], k[2], n))
+        out.append(f"{man} wrist {side}: folds {len(ks)} places {nplaces} differing over 0.0001 mm {differ}, most {most:.4f} mm at {mostk}; four-tick travels {trav}: over 55.0 mm build {over_a} base {over_b}")
+        if big_a: out.append(f"   build's over 55: {sorted(big_a, reverse=True)[:6]}")
+        if big_b: out.append(f"   base's over 55: {sorted(big_b, reverse=True)[:6]}")
+    acts = {}
+    for k in ks: acts.setdefault(A[k]["act"].split(" since")[0], 0); acts[A[k]["act"].split(" since")[0]] += 1
+    out.append(f"   {man} acts at the stamp: {acts}")
+open("sal4.out.txt.tmp", "w").write("\n".join(out) + "\n"); os.replace("sal4.out.txt.tmp", "sal4.out.txt")

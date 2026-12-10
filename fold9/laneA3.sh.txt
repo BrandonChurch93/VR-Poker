@@ -1,0 +1,7 @@
+#!/bin/bash
+W=/tmp/gen/wr/fold9; export GIT_NO_LAZY_FETCH=1
+cd /tmp/gen/h19k; cp $W/zz_nearall.test.ts tests/zz_nearall.test.ts.tmp; mv -f tests/zz_nearall.test.ts.tmp tests/zz_nearall.test.ts
+for sd in 3 2 1987; do echo "free MB $(df -m /tmp | tail -1 | awk '{print $4}') before nearall seed $sd" >> $W/times
+  s=$(date +%s); SEED=$sd npx vitest run --project unit tests/zz_nearall.test.ts > $W/nearall.s$sd.log 2>&1; e=$?
+  echo "nearall BUILD (h19k) seed $sd exit $e $(( $(date +%s)-s )) s (two lanes, ended $(TZ=America/Boise date +%T))" >> $W/times
+done; rm -f tests/zz_nearall.test.ts; touch $W/nearall.done

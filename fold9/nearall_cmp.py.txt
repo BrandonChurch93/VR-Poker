@@ -1,0 +1,27 @@
+import re, os
+def load(pref):
+    R = {}
+    for s in (3, 2, 1987):
+        for l in open(f"{pref}.s{s}.log", errors="replace"):
+            l = re.sub(r'\x1b\[[0-9;]*m', '', l)
+            m = re.search(r'NEAR (\d+) (\w+) (\d+) (\S+) step (\d+) ticks (\d+) least ([\d.]+) inside (\d+) cut (\d+) hide (\d+) of (\d+) above (\d+) below (\d+)', l)
+            if m:
+                g = m.groups(); R[(int(g[0]), g[1], int(g[2]), int(g[4]))] = dict(act=g[3], least=float(g[6]), inside=int(g[7]), cut=int(g[8]), hide=int(g[9]), of=int(g[10]), above=int(g[11]), below=int(g[12]))
+    return R
+A = load("nearall"); B = load("nearallbase"); out = []
+out.append(f"rows build {len(A)} base {len(B)}; keys only in build {len(set(A)-set(B))} only in base {len(set(B)-set(A))}")
+for man in ("Vince", "Donnie"):
+    ks = sorted(k for k in A if k[1] == man and k in B)
+    folds = sorted({(k[0], k[2]) for k in ks})
+    for nm, R in (("build", A), ("base", B)):
+        out.append(f"{man} {nm}: folds {len(folds)} rows {len(ks)}; rows with cut>0 {sum(R[k]['cut']>0 for k in ks)} on {len({(k[0],k[2]) for k in ks if R[k]['cut']>0})} folds; rows with inside>0 {sum(R[k]['inside']>0 for k in ks)} on {len({(k[0],k[2]) for k in ks if R[k]['inside']>0})} folds; most cut {max(R[k]['cut'] for k in ks)}; most inside {max(R[k]['inside'] for k in ks)}; most hide {max(R[k]['hide'] for k in ks)}")
+    for st in range(8):
+        S = [k for k in ks if k[3] == st]
+        f = lambda R: f"least min {min(R[k]['least'] for k in S):.2f} cut>0 {sum(R[k]['cut']>0 for k in S)} (most {max(R[k]['cut'] for k in S)}) inside>0 {sum(R[k]['inside']>0 for k in S)} (most {max(R[k]['inside'] for k in S)}) hide most {max(R[k]['hide'] for k in S)} sum {sum(R[k]['hide'] for k in S)}"
+        same = sum(1 for k in S if all(A[k][x] == B[k][x] for x in ('least','inside','cut','hide','above','below')))
+        out.append(f"  {man} step {st} (T1+{4*st}..+{4*st+3}): rows {len(S)} same in all six counts {same} | build {f(A)} | base {f(B)}")
+    for k in ks:
+        a, b = A[k], B[k]
+        if a['cut'] or b['cut'] or a['inside'] or b['inside']:
+            out.append(f"  ROW {man} seed {k[0]} stamp {k[2]} {a['act']} step {k[3]}: build least {a['least']} inside {a['inside']} cut {a['cut']} hide {a['hide']} above {a['above']} below {a['below']} | base least {b['least']} inside {b['inside']} cut {b['cut']} hide {b['hide']} above {b['above']} below {b['below']}")
+open("nearall_cmp.out.txt.tmp", "w").write("\n".join(out) + "\n"); os.replace("nearall_cmp.out.txt.tmp", "nearall_cmp.out.txt")

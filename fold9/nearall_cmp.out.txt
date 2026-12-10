@@ -1,0 +1,41 @@
+rows build 240 base 240; keys only in build 0 only in base 0
+Vince build: folds 23 rows 184; rows with cut>0 17 on 16 folds; rows with inside>0 9 on 8 folds; most cut 146; most inside 12; most hide 1059
+Vince base: folds 23 rows 184; rows with cut>0 7 on 7 folds; rows with inside>0 5 on 5 folds; most cut 65; most inside 10; most hide 130
+  Vince step 0 (T1+0..+3): rows 23 same in all six counts 0 | build least min 0.00 cut>0 16 (most 146) inside>0 8 (most 12) hide most 1059 sum 2886 | base least min 0.00 cut>0 7 (most 65) inside>0 5 (most 10) hide most 130 sum 663
+  Vince step 1 (T1+4..+7): rows 23 same in all six counts 0 | build least min 0.00 cut>0 1 (most 104) inside>0 1 (most 6) hide most 856 sum 856 | base least min 3.30 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Vince step 2 (T1+8..+11): rows 23 same in all six counts 0 | build least min 55.21 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 55.43 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Vince step 3 (T1+12..+15): rows 23 same in all six counts 0 | build least min 54.74 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 65.68 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Vince step 4 (T1+16..+19): rows 23 same in all six counts 0 | build least min 63.44 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 65.35 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Vince step 5 (T1+20..+23): rows 23 same in all six counts 0 | build least min 38.38 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 39.84 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Vince step 6 (T1+24..+27): rows 23 same in all six counts 23 | build least min 55.06 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 55.06 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Vince step 7 (T1+28..+31): rows 23 same in all six counts 23 | build least min 100.60 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 100.60 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  ROW Vince seed 2 stamp 17913 idle.0 step 0: build least 0.12 inside 0 cut 47 hide 89 above 14 below 1239 | base least 3.39 inside 0 cut 0 hide 0 above 0 below 295
+  ROW Vince seed 2 stamp 25816 fold.0 step 0: build least 0.0 inside 1 cut 72 hide 172 above 378 below 489 | base least 1.12 inside 0 cut 52 hide 130 above 84 below 222
+  ROW Vince seed 2 stamp 45734 idle.0 step 0: build least 0.16 inside 0 cut 35 hide 93 above 7 below 1470 | base least 4.03 inside 0 cut 0 hide 0 above 0 below 515
+  ROW Vince seed 2 stamp 60113 idle.0 step 0: build least 0.85 inside 0 cut 44 hide 82 above 14 below 1239 | base least 3.73 inside 0 cut 0 hide 0 above 0 below 295
+  ROW Vince seed 2 stamp 67985 idle.0 step 0: build least 0.0 inside 2 cut 59 hide 129 above 25 below 1228 | base least 1.49 inside 0 cut 0 hide 0 above 0 below 295
+  ROW Vince seed 3 stamp 68014 idle.0 step 0: build least 1.23 inside 0 cut 11 hide 14 above 1 below 1463 | base least 9.6 inside 0 cut 0 hide 0 above 0 below 524
+  ROW Vince seed 1987 stamp 7502 idle.0 step 0: build least 0.0 inside 1 cut 23 hide 44 above 4 below 1441 | base least 5.84 inside 0 cut 0 hide 0 above 0 below 516
+  ROW Vince seed 1987 stamp 10516 fold.2 step 0: build least 0.4 inside 0 cut 78 hide 179 above 393 below 529 | base least 0.66 inside 0 cut 51 hide 128 above 84 below 222
+  ROW Vince seed 1987 stamp 32292 fold.0 step 0: build least 0.0 inside 5 cut 62 hide 180 above 501 below 421 | base least 0.0 inside 2 cut 50 hide 78 above 162 below 144
+  ROW Vince seed 1987 stamp 42541 idle.0 step 0: build least 0.06 inside 0 cut 57 hide 221 above 40 below 1327 | base least 1.99 inside 0 cut 0 hide 0 above 0 below 287
+  ROW Vince seed 1987 stamp 55697 idle.0 step 0: build least 0.71 inside 0 cut 39 hide 120 above 22 below 1345 | base least 4.13 inside 0 cut 0 hide 0 above 0 below 287
+  ROW Vince seed 1987 stamp 69988 fold.2 step 0: build least 0.0 inside 12 cut 63 hide 160 above 469 below 398 | base least 0.0 inside 10 cut 52 hide 93 above 149 below 157
+  ROW Vince seed 1987 stamp 96612 fold.1 step 0: build least 0.0 inside 7 cut 146 hide 1059 above 957 below 2236 | base least 0.0 inside 2 cut 21 hide 37 above 6 below 581
+  ROW Vince seed 1987 stamp 96612 fold.1 step 1: build least 0.0 inside 6 cut 104 hide 856 above 624 below 67 | base least 3.3 inside 0 cut 0 hide 0 above 6 below 0
+  ROW Vince seed 1987 stamp 106508 fold.2 step 0: build least 0.0 inside 4 cut 82 hide 152 above 440 below 427 | base least 0.0 inside 2 cut 65 hide 112 above 127 below 179
+  ROW Vince seed 1987 stamp 110550 idle.0 step 0: build least 0.79 inside 0 cut 10 hide 15 above 1 below 1362 | base least 10.57 inside 0 cut 0 hide 0 above 0 below 532
+  ROW Vince seed 1987 stamp 121000 fold.2 step 0: build least 0.0 inside 7 cut 62 hide 177 above 499 below 423 | base least 0.0 inside 6 cut 50 hide 85 above 160 below 146
+Donnie build: folds 7 rows 56; rows with cut>0 3 on 3 folds; rows with inside>0 0 on 0 folds; most cut 32; most inside 0; most hide 309
+Donnie base: folds 7 rows 56; rows with cut>0 0 on 0 folds; rows with inside>0 0 on 0 folds; most cut 0; most inside 0; most hide 12
+  Donnie step 0 (T1+0..+3): rows 7 same in all six counts 0 | build least min 68.26 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 93.36 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Donnie step 1 (T1+4..+7): rows 7 same in all six counts 0 | build least min 33.23 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 65.13 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Donnie step 2 (T1+8..+11): rows 7 same in all six counts 0 | build least min 1.84 cut>0 0 (most 0) inside>0 0 (most 0) hide most 1 sum 1 | base least min 30.30 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Donnie step 3 (T1+12..+15): rows 7 same in all six counts 0 | build least min 0.02 cut>0 3 (most 32) inside>0 0 (most 0) hide most 309 sum 802 | base least min 8.32 cut>0 0 (most 0) inside>0 0 (most 0) hide most 12 sum 20
+  Donnie step 4 (T1+16..+19): rows 7 same in all six counts 0 | build least min 24.52 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 39.83 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Donnie step 5 (T1+20..+23): rows 7 same in all six counts 0 | build least min 57.51 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 65.94 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Donnie step 6 (T1+24..+27): rows 7 same in all six counts 7 | build least min 81.58 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 81.58 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  Donnie step 7 (T1+28..+31): rows 7 same in all six counts 7 | build least min 112.12 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0 | base least min 112.12 cut>0 0 (most 0) inside>0 0 (most 0) hide most 0 sum 0
+  ROW Donnie seed 3 stamp 32584 fold.2 step 3: build least 0.02 inside 0 cut 32 hide 233 above 55 below 58 | base least 8.32 inside 0 cut 0 hide 1 above 0 below 0
+  ROW Donnie seed 1987 stamp 22648 fold.2 step 3: build least 0.07 inside 0 cut 25 hide 309 above 89 below 24 | base least 8.52 inside 0 cut 0 hide 12 above 0 below 0
+  ROW Donnie seed 1987 stamp 78624 fold.1 step 3: build least 0.92 inside 0 cut 31 hide 260 above 66 below 39 | base least 8.33 inside 0 cut 0 hide 7 above 0 below 0
