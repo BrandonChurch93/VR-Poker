@@ -1,0 +1,48 @@
+MY NOT MET LIST BY NAME, AS IT STANDS (generated_men_builder; the lead's B5729 (3): "go down your own NOT MET list by name, reading only, no bar moved").
+Written: Thu Dec 10 01:23:06 MST 2026 (TZ=America/Boise date).
+How to read it: "READ TODAY" = MEASURED between 1:09 AM and 1:21 AM MT, Dec 10, 2026, on 1713e7ab4d53fb29803702c0f482b4a38b4666b4 (agent/whole-game-upper-unread-2 as fetched 10:22 PM Dec 9) or on the local merge 3c971c1d of it with the fold's third trial; the print is named. Every other number is STATED from my working notes of Dec 8 to 10 (the ruling's number is given); it was MEASURED on the tree of its hour and has NOT been read again on today's tree. No bar is reworded here; where a bar is quoted it is as it was set. No look is judged.
+
+A. THE FOLD'S HAND
+A1. On the LINE (both cells of the sheet b5264.fold.seat.jpg, sheets/men 21c3f420; B5399 (4)): the hand moves on one step of a row and stands while the cards go on. The third trial 45beaae6 is built for it; NOT named, NOT carried; the lead's words on it are owed (B5729 (3)).
+A2. On the LINE (B5399 (4)): row 4's jump of 64.0 to 68.5 px with a change of the hand's shape and no shape between. Row 4 is ticks 25,831 to 25,834 of Vince's fold.1 (seed 2). In mm, STATED from the trials' notes: the left wrist's step onto the first step with no share is 57.31 mm on the line on Vince's six fold.1 folds, 52.89 to 53.18 mm on the second trial, 52.86 to 53.22 mm on the third. tests/men.wrists60's bar is 60 mm; N1's is 55 mm. No mend opened (B5399 (4)).
+A3. On the LINE (B5399 (4)): a card across the drinking glass's outline, rows 2 and 3. Whose it is: not said in my notes. No mend opened.
+A4. The SECOND trial eb6ef597 (rests, carried on its rows, NOT named, B5399 (1)): (i) the step back 52.89 to 53.18 mm; (ii) the go 14.56 to 35.84 mm on 10 of 30 folds; (iii) the cut 50.0 against the first bars' 55.0. Against it on the sheet (B5399 (2)): Donnie's hand into the bottle's outline sooner and on more tiles (rows 5, 7, 8), over the fan's corner on one tile of row 5.
+A5. The bottle (B5399 (3), B5429 (2)), line and second trial: 0 ticks with a finger vertex inside the bottle's solid on both; least distance by row, line 71.38 / 61.67 / 42.53 / 27.28 mm, trial 58.53 / 54.79 / 42.06 / 27.28 mm; at row 9 the fingers stand BEHIND the bottle from the strip's eye on both trees (488 vertices) and change the px seen through it.
+A6. The THIRD trial 45beaae6 (note 47c04209, scratch/generated_men_builder-fold-trial3):
+    - N10. READ TODAY on 2 of the 32 folds (n10/read.txt): a tick drawn alone against the same tick of a night drawn on every tick, hand_L, hand_R, chest, 10 ticks a man about the stamp, Vince seed 2 and Donnie seed 17 of hand.whole: 0 on all 20 ticks on the trial (both orders of the rows) and on the base. The 30 folds of the nights of seeds 2, 1987 and 3: NOT READ. Not called met by me.
+    - The built go against the go counted on the drawn wrist: apart at most 0.142 mm (seed 1987, Vince, stamp 106,508).
+    - 50.0 mm is NO BAR; the bar is 55 mm (B5590 (1)). Largest drawn step 50.122 mm.
+    - "The fold's hand and the follow's hand not read in one tree": READ in gate g39 (fold7/g39.read.txt): tests/men.followhand 5 of 5, tests/men.foldcard 6 of 6 on 3c971c1d.
+    - No picture of this form exists; how it looks is read by no bar. A px read of a strip is offered to the lead, not begun.
+
+B. THE HAND AFTER THE ANTE'S LET GO (THE FOLLOW)
+B1. Form 1 (2f9650c4): CLOSED by tests/men.moneyhand line 460 (B5201 (1)). Form 2 (041a1329): CLOSED by its own bar G1 (8.53, 8.53, 8.53, 7.42, 15.28, 7.63 against 6.9 to 7.3; B5241 (2)). Form 4 (fc8bc43c, restacked df55e7ef): CARRIED (B5519 (2)); it is inside 1713e7ab. No fifth form: the eased end stays unbuilt (B5507 (2)); its bars stand as words (follow4/eased_end_bars.txt); by my sum the same four steps eased would be red on bar A on 4 of 12 moves.
+B2. C3 of the first bars: a push from both piles (two let gos): the first let go keeps the line's place; the follow is laid after the last one only. On the list (B5201 (1)).
+B3. The clip of two grabs: the last let go is laid as the last grab of the move that takes a stack. On the list (B5201 (1)).
+B4. In all six cells of sheet m471 alike (B5519 (3)): (a) the wad's one step of 187.5 to 195.1 px with a turn of 108 to 112.5 degrees, tile 2 to 3; (b) the low wad going about 112 px up the tile, tile 1 to 2, with no hand on it; (c) the wad's right end seen through the glass on tile 1 and drawn over the glass's lower part on tile 2. Read in mm and ticks at 5:32 PM Dec 9 (workfiles 9abd07f0: follow4/longstep.txt, wads/READ.txt); (a) and (b), the going, went to the first table's builder with the numbers.
+B5. Sheet m447, a find sheet (B5295): 1. the wad's end inside the glass, tile 2 (5,367 px); 2. the wad's corner inside the roll, tile 3 (435 / 421 px); 3. the other man's wad shifting (+16,-111), (+2,-12) px: these three the table's, passed by the lead (B5309 (1)). 4. the hand standing on tiles 2 to 4 while the wad goes 187 / 186 px: mine; the forms of B1 are for it. 5. 84 skin px of the little finger in the pile's side, tile 6: mine; not taken up.
+B6. A find of the first table's builder (B5349, his numbers): the wad riding in Vince's hand stands 38.12 mm inside his glass on 13 ticks (3,564 to 3,576, seed 2). "Riding in the hand is yours." Answered in one line at 2:01 PM Dec 9; no build.
+
+C. THE SHOVE (the last step in the hand before the let go)
+C1. B5065 (2), on the shove's trial aa526493 (rests, B5241 (3); NOT in 1713e7ab): (a) on the table's tree 3cfc66bf the arm short on the step after the touch 3.60 mm against 2.35 mm; (b) the parting of the giver's hold and the drawn hand on the step before the let go, up to 3.19 mm on my tree, 4.83 mm on the table's.
+    READ TODAY on 1713e7ab (ride/today.1713e7ab.3576.txt, 12 s, alone): the ride of stack.Vince.14 (night.first, seed 2, let go 3,576) is the ride as it was before the shove's trial on every tick 3,546 to 3,579 (34 rows the same as the print of that day); it differs on 3,580 to 3,586, after the let go (the follow's fourth form). The last step in the hand, tick 3,575 to 3,576: 52.37 mm = 51.53 flat, 9.30 up (the shove's trial: 51.84 = 51.00 flat, 9.30 up). The arm short: 0.00 mm on every tick read. The nearest drawn point of his body to the giver's hold on the whole steps 3,552 to 3,576: 4.08, 3.49, 3.49, 3.61, 2.08, 3.04, 4.27 mm. The probe that read (b) is not on my disk any more; (b) is NOT read today.
+
+D. THE BREATH, THE HANDS, THE SLEEVE
+D1. B4749 (2)(a): the hands, cuff and sleeve go down with the chest px for px. READ TODAY (hands/today/read.txt): Vince's breath act on D2.r04, 8 acts over seeds 2, 1987 and 3: chest 4.00 mm, each wrist 4.00 mm, 1.00 of the chest's, on all 8. The bar I said on Dec 9 (under a HOLD at most 0.25): NOT MET on 7 of 7 HOLD acts. The hold 8276f630 (agent/men-breath-hands-trial-b4779) is carried, NOT placed; with it the hands stay and the sleeve carries a jump of about 1.2 px: the jump NOT MET by name (B5659 (3)); no mend trial.
+D2. B4749 (2)(b): on the tile after the pulse the lips part 3 to 5 px. The face file's (B4768 (1)); ruled by the lead to the faces' owner.
+
+E. THE TWO ROWS RED BY NAME (B3598 (2)): tests/men.pacestep.test.ts, Vince cutting sip.1 (79 of 549 against 64) and sip.2 (78 of 550 against 63). Red on 3c971c1d in g39, the same counts as since Dec 9.
+
+F. THE LOOK
+F1. Sheen: the fourth kind MET on F1 to F6 (B5659 (1)); its naming waits on the lead's tally of sheet m495. Kind 3 not carried.
+F2. Donnie's collar: by my sum no body build meets K1 and K2 with K3 (collar/READ.txt, collar/v1/READ2.txt); no build; the lead's words owed (B5507 (1)).
+F3. The comb on Donnie's film jeans: STATED until a second read: drawn by the tone and height bytes of the world's denim (band power 0.084 of the base with them at their means, 0.91 with the slope at 0). The material is the world light's builder's; I change nothing in it (B5729 (2)).
+
+G. TIME
+G1. tests/men.sipcuts, ms a start (B2995 (1)(b)): READ TODAY turn about, each alone: restack df55e7ef 9.135 / 11.300 and 9.231 / 11.351; base 1713e7ab 9.536 / 11.176 and 9.412 / 11.176 (Vince / Donnie). UNKNOWN whether any gap is a tree's.
+
+H. NAMED TO ME FOR KNOWLEDGE, NOTHING ASKED YET
+H1. The pot's reach (B5659): pipeline/blender/vince/actions.json, pose pull_pot_reach, lines 432 to 447, the hand's place written without the pot's place (the men's glass builder's read).
+H2. The holds' builder's two red wrist rows of Dec 9 (tests/men.reachjoins on his scratch: right wrist apart between the two joins, Donnie 0.1227 mm, Vince 0.7881 mm). What became of them after 10:43 AM Dec 9 is not in the lines of my notes I read for this list.
+
+NOT ON THIS LIST BY RULING: tick 98,616 (B5241 (4)); tests/table.loosesteps on seed 2 (the table's, B5679).
