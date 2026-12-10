@@ -41,7 +41,11 @@ B. ROWS THAT COMPARE TWO WRITINGS OF A TEXT THAT HOLDS A MAN'S SLICE (the key is
   tests/ui.system.test.ts:56-58         the whole world without ui, before and after
   tests/shop.disposal.test.ts:541       the whole world written as JSON
   tests/hands.sentto.test.ts:46-48      sha256 over the hands' slice of every tick and the whole world at the end (PRINTED, not barred)
-  tests/scene.sal.collar.browser.test.ts:770  the page's state, men.Sal as JSON (browser file; not run by me)
+  tests/scene.sal.collar.browser.test.ts:770  CORRECTED 8:57 PM MT (B5608, B5615 (4)): NOT a text that holds the key. The row reads the page's state of men.Sal
+                                        and compares nine named fields of it against Node's (lines 105-106: action, variant, actionSince, lookAt, lookSince,
+                                        lookVariant, lineId, lineSince, head) at ticks 124 and 148. None is before, befores or beforesLong: its green says
+                                        nothing of the key. Run alone on f2b398c5, 8:44:55 to 8:46:52 PM: 8 passed, 1 expected fail, 115.12 s (MEASURED).
+                                        The line as first written here ("the page's state, men.Sal as JSON") was wrong.
 
 C. ROWS THAT WRITE OR READ A WORLD TAKE (worldTakeText, parseWorldTake, makeWorldTake; the men's slice is one of the take's eight). Files; lines in hits.take.txt:
   tests/engine.reviewhand.test.ts (4 lines)
@@ -81,3 +85,7 @@ WHAT IS RUN AND WHAT IS NOT, on a tree that carries the key:
   RUN, MEASURED: every tests/scene.sal.* and tests/world.sal.* unit file on 688796ad (so B's scene.sal rows and D); Vince's and Donnie's groups there.
   NOT RUN by me on any tree that carries the key: tests/men*.test.ts, tests/table.tier-and-engine, tests/livesound.engine, tests/ui.system, tests/shop.disposal,
   tests/hands.sentto, tests/talk.siren, tests/game.night, every file of C outside Sal's group, every browser file. UNKNOWN there, by name.
+
+ADDED 8:57 PM MT (B5615 (4)). UNKNOWN BY NAME: whether any browser file compares a text that holds the key, or a drawn pose across the key. The two read
+  (tests/table.wholehand.browser: draws and triangles only; tests/scene.sal.collar.browser: nine fields without the key) do neither. No new browser row
+  is built for it now, by the lead's word. The browser files beyond those two stay UNKNOWN by name until the third reader's next whole read after a laying.
