@@ -1,0 +1,113 @@
+film_rule_sum.print.txt -- Vince's head: SUMS FOR FILM BY RULE on the second make's 197 painted film points. No make, no draw, no head file written;
+it rules nothing and was asked by no one (done while the lead rules on Reports 252 and 253); nothing placed, named or laid. Written 3:14:25 PM MT,
+Dec 10. Tool: film_rule_sum.py, pushed before its run; run from the clone under the cap, 3:13:23 to 3:13:53 PM MT, exit 0, stderr 0 bytes, 30 s, peak
+memory 1,949 MB. Every number is MEASURED by that run. A sum is not a draw; picture I has no trial on film. No line is cut.
+
+IN SHORT (pictures I | A | B; U4 as middle and greatest)
+ Rows green with the placed pair's film: at the join's rest (C) R2 alone; at the bare rest R1, U2 and U4.
+ The placed film, drawn:  C R1 0.434, R2 12.3, U1 25, U2 0.0, U3 11 and 0.0, U4 1.5 and 9 | bare R1 0.583, R2 56.2, U1 12, U2 2.0, U3 7 and 0.0, U4 1.0 and 9
+ The 197, drawn:          C R1 0.871, R2 5.6, U1 15, U2 0.0, U3 10 and 0.0, U4 8.0 and 9 | bare R1 0.910, R2 7.5, U1 12, U2 2.0, U3 8 and 0.0, U4 2.0 and 8
+ FB  the LOWER side that is not the line's own OUT and the 34 OUT (110 painted: UPPER 81, LOWER 26, neither 3; the line's own 58):
+      C:    R1 0.572 | 0.552 | 0.698; R2 8.4 | 8.1 | 8.8; U1 24 | 24 | 23; U2 0.0; U3 11 and 0.0 | 11 and 0.0 | 10 and 0.0; U4 7.5 and 10 | 7.5 and 10 | 8.0 and 10
+      bare: R1 0.911 | 0.797 | 0.901; R2 7.5 | 8.8 | 7.5; U1 16 | 16 | 15; U2 0.0 | 0.0 | 0.0; U3 9 and 0.0 | 8 and 0.0 | 8 and 0.0; U4 1.0 and 9 | 1.0 and 9 | 2.5 and 9
+      green rows that read red: at C none in any picture; at the bare rest U2 in all three, and U4 in B alone. The laugh: 0 px outside the box from
+      the seat and 0 from close.
+ FA  the same with the 34 left painted (129): the same rows as FB at both rests; the laugh 24 px outside from the seat and 405 from close.
+ FC, FD  the line's own and the UPPER side painted (120; less the 34: 107): the same rows as FB at both rests; the laugh 20 and 335; less the 34: 0 and 0.
+ FE  the line's own alone painted (61): C R1 0.433 | 0.430 | 0.620, U4 2.0 and 9 | 2.0 and 9 | 8.0 and 10; bare R2 78.1 | 71.5 | 85.4, U2 2.0, U4 1.0 and 9
+      | 1.0 and 9 | 5.0 and 9; green rows that read red: none in I and A, U4 at the bare rest in B; the laugh 7 and 93.
+ FF  the 197 less the 34 (163): as film_band_sum.print.txt has it; U4 at the bare rest 2.0 in all three (green with the placed pair, red here).
+ So on film, by sum, leaving the LOWER side out reads R1 at C over 0.51 and R2 at the bare rest under 20 in all three pictures, with U2 at the bare
+ rest read 0.0 in all three where the placed film reads 2.0, and U4 at C read 7.5 to 8.0 with greatest 10 where the placed film reads 1.5 and 9.
+
+===== the tool's lines as printed (rule.out)
+film_rule_sum.py: film_band_sum.py's model run as it stands (19 lines of its print held back); the placed film file pipeline/heads/vince/tripo/built/vince-head.film.glb, blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B
+===== THE STILLS AS DRAWN (R1 marked by its rounded number)
+   C    the placed pair's film:        row y 365 | R1 0.434 NOT MET (bar 0.51) | R2 12.3 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 and 0.0 NOT MET | U4 1.5 and 9 NOT MET
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 14, greatest  9, middle 1.5 | 1 1 6 1 7 1 1 1 1 1 1 8 8 8 9 9 8 8 9 9 9 2 2 1 1 1 1 1
+   C    the second make's film (197): row y 366 | R1 0.871 MET (bar 0.51) | R2 5.6 MET | U1 15 NOT MET | U2 0.0 NOT MET | U3 10 and 0.0 NOT MET | U4 8.0 and 9 NOT MET
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less:  1, greatest  9, middle 8.0 | 4 5 6 6 6 7 7 7 7 8 8 7 7 9 9 8 8 8 9 8 9 8 9 8 1 9 7 8
+   bare the placed pair's film:        row y 366 | R1 0.583 MET (bar 0.583) | R2 56.2 NOT MET | U1 12 NOT MET | U2 2.0 MET | U3 7 and 0.0 NOT MET | U4 1.0 and 9 MET
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 15, greatest  9, middle 1.0 | 1 1 1 1 1 1 1 1 1 1 2 2 8 9 9 9 9 3 3 2 3 1 2 1 1 2 1 1
+   bare the second make's film (197): row y 365 | R1 0.910 MET (bar 0.583) | R2 7.5 MET | U1 12 NOT MET | U2 2.0 MET | U3 8 and 0.0 NOT MET | U4 2.0 and 8 NOT MET
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less:  1, greatest  8, middle 2.0 | 4 3 6 5 5 7 7 6 8 2 2 2 2 8 2 2 2 3 3 2 3 2 2 2 2 2 2 1
+   rows green with the placed pair's film: C: R2; bare: R1 U2 U4
+===== FA  the LOWER side that is not the line's own OUT, the rest painted: painted 129 (UPPER 91, LOWER 29, neither 9; the line's own 61; of the 34: 19), OUT 68
+   C    I: row y 366 | R1 0.572 MET (red with the placed pair) (bar 0.51) | R2 8.4 MET (green with the placed pair) | U1 24 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 7.5 and 10 NOT MET (red with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 11, greatest 10, middle 7.5 | 1 1 6 7 7 8 1 1 1 1 1 8 8 10 10 9 9 8 9 8 9 8 10 9 1 1 1 1
+   C    A: row y 366 | R1 0.552 MET (red with the placed pair) (bar 0.51) | R2 8.1 MET (green with the placed pair) | U1 24 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 7.5 and 10 NOT MET (red with the placed pair)
+   C    B: row y 366 | R1 0.698 MET (red with the placed pair) (bar 0.51) | R2 8.8 MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 8.0 and 10 NOT MET (red with the placed pair)
+   C    rows green with the placed pair's film that read red: in I: none; in A: none; in B: none
+   bare I: row y 365 | R1 0.911 MET (green with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 16, greatest  9, middle 1.0 | 1 1 1 1 1 1 7 1 1 1 1 2 2 9 8 8 9 3 3 2 2 1 1 1 1 1 1 2
+   bare A: row y 365 | R1 0.797 MET (green with the placed pair) (bar 0.583) | R2 8.8 MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+   bare B: row y 365 | R1 0.901 MET (green with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.5 and 9 NOT MET (green with the placed pair)
+   bare rows green with the placed pair's film that read red: in I: U2; in A: U2; in B: U2 U4
+   the laugh's peak, seat: px outside the mouth box: 24; the nearest such px inside stands from the box's left -5 px, right 20, top 5, bottom 18
+   the laugh's peak, close: px outside the mouth box: 405; the nearest such px inside stands from the box's left -32 px, right 109, top 35, bottom 107
+===== FB  FA, and the 34 OUT: painted 110 (UPPER 81, LOWER 26, neither 3; the line's own 58; of the 34: 0), OUT 87
+   C    I: row y 366 | R1 0.572 MET (red with the placed pair) (bar 0.51) | R2 8.4 MET (green with the placed pair) | U1 24 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 7.5 and 10 NOT MET (red with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 11, greatest 10, middle 7.5 | 1 1 6 7 7 8 1 1 1 1 1 8 8 10 10 9 9 8 9 8 9 8 10 9 1 1 1 1
+   C    A: row y 366 | R1 0.552 MET (red with the placed pair) (bar 0.51) | R2 8.1 MET (green with the placed pair) | U1 24 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 7.5 and 10 NOT MET (red with the placed pair)
+   C    B: row y 366 | R1 0.698 MET (red with the placed pair) (bar 0.51) | R2 8.8 MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 8.0 and 10 NOT MET (red with the placed pair)
+   C    rows green with the placed pair's film that read red: in I: none; in A: none; in B: none
+   bare I: row y 365 | R1 0.911 MET (green with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 15, greatest  9, middle 1.0 | 1 1 2 1 1 1 7 1 1 1 1 2 2 9 8 8 9 3 3 2 2 1 1 1 1 1 1 2
+   bare A: row y 365 | R1 0.797 MET (green with the placed pair) (bar 0.583) | R2 8.8 MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+   bare B: row y 365 | R1 0.901 MET (green with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.5 and 9 NOT MET (green with the placed pair)
+   bare rows green with the placed pair's film that read red: in I: U2; in A: U2; in B: U2 U4
+   the laugh's peak, seat: px outside the mouth box: 0; the nearest such px inside stands from the box's left 1 px, right 20, top 5, bottom 18
+   the laugh's peak, close: px outside the mouth box: 0; the nearest such px inside stands from the box's left 1 px, right 109, top 35, bottom 107
+===== FC  the line's own and the UPPER side painted, the rest OUT: painted 120 (UPPER 91, LOWER 29, neither 0; the line's own 61; of the 34: 13), OUT 77
+   C    I: row y 366 | R1 0.572 MET (red with the placed pair) (bar 0.51) | R2 8.4 MET (green with the placed pair) | U1 24 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 7.5 and 10 NOT MET (red with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 11, greatest 10, middle 7.5 | 1 1 6 7 7 8 1 1 1 1 1 8 8 10 10 9 9 8 9 8 9 8 10 9 1 1 1 1
+   C    A: row y 366 | R1 0.552 MET (red with the placed pair) (bar 0.51) | R2 8.1 MET (green with the placed pair) | U1 24 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 7.5 and 10 NOT MET (red with the placed pair)
+   C    B: row y 366 | R1 0.698 MET (red with the placed pair) (bar 0.51) | R2 8.8 MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 8.0 and 10 NOT MET (red with the placed pair)
+   C    rows green with the placed pair's film that read red: in I: none; in A: none; in B: none
+   bare I: row y 365 | R1 0.911 MET (green with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 16, greatest  9, middle 1.0 | 1 1 1 1 1 1 7 1 1 1 1 2 2 9 8 8 9 3 3 2 2 1 1 1 1 1 1 2
+   bare A: row y 365 | R1 0.797 MET (green with the placed pair) (bar 0.583) | R2 8.8 MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+   bare B: row y 365 | R1 0.901 MET (green with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.5 and 9 NOT MET (green with the placed pair)
+   bare rows green with the placed pair's film that read red: in I: U2; in A: U2; in B: U2 U4
+   the laugh's peak, seat: px outside the mouth box: 20; the nearest such px inside stands from the box's left -5 px, right 20, top 6, bottom 18
+   the laugh's peak, close: px outside the mouth box: 335; the nearest such px inside stands from the box's left -32 px, right 111, top 36, bottom 107
+===== FD  FC, and the 34 OUT: painted 107 (UPPER 81, LOWER 26, neither 0; the line's own 58; of the 34: 0), OUT 90
+   C    I: row y 366 | R1 0.572 MET (red with the placed pair) (bar 0.51) | R2 8.4 MET (green with the placed pair) | U1 24 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 7.5 and 10 NOT MET (red with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 11, greatest 10, middle 7.5 | 1 1 6 7 7 8 1 1 1 1 1 8 8 10 10 9 9 8 9 8 9 8 10 9 1 1 1 1
+   C    A: row y 366 | R1 0.552 MET (red with the placed pair) (bar 0.51) | R2 8.1 MET (green with the placed pair) | U1 24 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 7.5 and 10 NOT MET (red with the placed pair)
+   C    B: row y 366 | R1 0.698 MET (red with the placed pair) (bar 0.51) | R2 8.8 MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 8.0 and 10 NOT MET (red with the placed pair)
+   C    rows green with the placed pair's film that read red: in I: none; in A: none; in B: none
+   bare I: row y 365 | R1 0.911 MET (green with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 15, greatest  9, middle 1.0 | 1 1 2 1 1 1 7 1 1 1 1 2 2 9 8 8 9 3 3 2 2 1 1 1 1 1 1 2
+   bare A: row y 365 | R1 0.797 MET (green with the placed pair) (bar 0.583) | R2 8.8 MET (red with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+   bare B: row y 365 | R1 0.901 MET (green with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.5 and 9 NOT MET (green with the placed pair)
+   bare rows green with the placed pair's film that read red: in I: U2; in A: U2; in B: U2 U4
+   the laugh's peak, seat: px outside the mouth box: 0; the nearest such px inside stands from the box's left 1 px, right 20, top 6, bottom 18
+   the laugh's peak, close: px outside the mouth box: 0; the nearest such px inside stands from the box's left 1 px, right 111, top 36, bottom 107
+===== FE  the line's own alone painted: painted 61 (UPPER 32, LOWER 29, neither 0; the line's own 61; of the 34: 3), OUT 136
+   C    I: row y 365 | R1 0.433 NOT MET (red with the placed pair) (bar 0.51) | R2 12.3 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 2.0 and 9 NOT MET (red with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 13, greatest  9, middle 2.0 | 1 1 6 1 7 8 1 1 1 1 1 8 8 8 8 9 8 7 8 8 8 2 2 1 1 1 1 1
+   C    A: row y 365 | R1 0.430 NOT MET (red with the placed pair) (bar 0.51) | R2 12.1 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 2.0 and 9 NOT MET (red with the placed pair)
+   C    B: row y 366 | R1 0.620 MET (red with the placed pair) (bar 0.51) | R2 16.1 MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 8.0 and 10 NOT MET (red with the placed pair)
+   C    rows green with the placed pair's film that read red: in I: none; in A: none; in B: none
+   bare I: row y 366 | R1 0.806 MET (green with the placed pair) (bar 0.583) | R2 78.1 NOT MET (red with the placed pair) | U1 12 NOT MET (red with the placed pair) | U2 2.0 MET (green with the placed pair) | U3 7 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less: 18, greatest  9, middle 1.0 | 1 1 1 1 1 1 1 1 1 1 1 1 8 9 9 9 9 3 3 2 2 1 2 1 1 1 1 1
+   bare A: row y 366 | R1 0.742 MET (green with the placed pair) (bar 0.583) | R2 71.5 NOT MET (red with the placed pair) | U1 12 NOT MET (red with the placed pair) | U2 2.0 MET (green with the placed pair) | U3 7 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+   bare B: row y 366 | R1 0.886 MET (green with the placed pair) (bar 0.583) | R2 85.4 NOT MET (red with the placed pair) | U1 12 NOT MET (red with the placed pair) | U2 2.0 MET (green with the placed pair) | U3 7 and 0.0 NOT MET (red with the placed pair) | U4 5.0 and 9 NOT MET (green with the placed pair)
+   bare rows green with the placed pair's film that read red: in I: none; in A: none; in B: U4
+   the laugh's peak, seat: px outside the mouth box: 7; the nearest such px inside stands from the box's left -5 px, right 32, top 10, bottom 18
+   the laugh's peak, close: px outside the mouth box: 93; the nearest such px inside stands from the box's left -32 px, right 181, top 62, bottom 107
+===== FF  the 197 less the 34: painted 163 (UPPER 81, LOWER 79, neither 3; the line's own 58; of the 34: 0), OUT 34
+   C    I: row y 366 | R1 0.871 MET (red with the placed pair) (bar 0.51) | R2 5.6 MET (green with the placed pair) | U1 14 NOT MET (red with the placed pair) | U2 1.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 8.0 and 9 NOT MET (red with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less:  1, greatest  9, middle 8.0 | 5 4 6 6 6 7 7 7 7 8 8 7 7 9 9 8 8 8 9 8 9 8 9 8 1 9 7 8
+   C    A: row y 366 | R1 0.748 MET (red with the placed pair) (bar 0.51) | R2 1.9 MET (green with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 7.0 and 9 NOT MET (red with the placed pair)
+   C    B: row y 366 | R1 0.871 MET (red with the placed pair) (bar 0.51) | R2 5.6 MET (green with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 8.0 and 9 NOT MET (red with the placed pair)
+   C    rows green with the placed pair's film that read red: in I: none; in A: none; in B: none
+   bare I: row y 365 | R1 0.910 MET (green with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 11 NOT MET (red with the placed pair) | U2 2.0 MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.0 and 8 NOT MET (green with the placed pair)
+        its lower lip over the 28 columns: 0 px:  0, 1 px or less:  1, greatest  8, middle 2.0 | 6 5 6 5 5 7 7 6 8 2 2 2 2 8 2 2 2 3 3 2 3 2 2 2 2 2 2 1
+   bare A: row y 365 | R1 0.777 MET (green with the placed pair) (bar 0.583) | R2 8.8 MET (red with the placed pair) | U1 13 NOT MET (red with the placed pair) | U2 2.0 MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.0 and 9 NOT MET (green with the placed pair)
+   bare B: row y 365 | R1 0.910 MET (green with the placed pair) (bar 0.583) | R2 7.5 MET (red with the placed pair) | U1 12 NOT MET (red with the placed pair) | U2 2.0 MET (green with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 2.0 and 8 NOT MET (green with the placed pair)
+   bare rows green with the placed pair's film that read red: in I: U4; in A: U4; in B: U4
+   the laugh's peak, seat: px outside the mouth box: 0; the nearest such px inside stands from the box's left 0 px, right 20, top 5, bottom 15
+   the laugh's peak, close: px outside the mouth box: 0; the nearest such px inside stands from the box's left 0 px, right 109, top 35, bottom 90
+ended after 30 s; peak memory 1949 MB
