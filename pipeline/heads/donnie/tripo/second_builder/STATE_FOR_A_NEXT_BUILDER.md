@@ -414,3 +414,20 @@ State at 12:29 PM MT, Dec 9:
   fold.n1, its head files, and the two still records proofs
   name (/dev/shm/g/keep). /dev/shm 914 MB free after.
 - Job 0982 (n1's lids) was stopped; n1 is closed (B5557 (1)).
+
+## State at 7:59 PM MT, Dec 9 (u1's parts run)
+
+- Job 0984 (fit over fs1): exit 0, 48 s. The fit's report: 578
+  lines, 2 differ from the standing film's fit (the order of the
+  points in cornerLining.hisLeft.points and .hisRight.points;
+  the same points). Fitted film /dev/shm/f/u1.fs1.n.film.glb.
+- Job 0985 (chain 1): exit 0, 42 s; 8 steps exit 0, none other.
+  Rows after chain 1: 362, 260 red (117 by value, 143 unread:
+  the later chains read them).
+- A flaw of the print in trial_film_alone_chain_in_a_private_
+  copy.sh: "steps not exit 0: 0" is followed by a line "no log"
+  (grep -c leaves exit 1 at a count of 0). Read: "0" then "no
+  log" = the log stands and counts 0; "no log" alone = no log.
+  Not mended while the queue's jobs run it.
+- Job 0986 (chain 2, the mouth's stills, film) runs since
+  7:43 PM.
