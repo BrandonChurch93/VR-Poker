@@ -1,0 +1,8 @@
+nothing of the head: 117783 px; differ at all 0, over 2 of 255 0; middle of R over G before 1.5000, after 1.5000; middle luma before 64.5, after 64.5
+skin that shows: 112452 px; differ at all 1002, over 2 of 255 829; on those the mean change R -33.5, G -4.1, B -0.4; greatest 77; middle of R over G before 1.3301, after 1.3301; middle luma before 126.5, after 126.5
+skin behind the lips: 1795 px; differ at all 1017, over 2 of 255 939; on those the mean change R -41.0, G -5.1, B -0.3; greatest 77; middle of R over G before 1.6452, after 1.5938; middle luma before 97.5, after 86.2
+upper teeth: 1105 px; differ at all 5, over 2 of 255 5; on those the mean change R -6.8, G -0.6, B +0.0; greatest 16; middle of R over G before 1.1466, after 1.1466; middle luma before 192.6, after 192.6
+lower teeth: 2467 px; differ at all 27, over 2 of 255 1; on those the mean change R -10.0, G -1.0, B +0.0; greatest 10; middle of R over G before 1.1385, after 1.1385; middle luma before 199.7, after 199.7
+gums: 840 px; differ at all 23, over 2 of 255 23; on those the mean change R -12.2, G -1.8, B +0.3; greatest 24; middle of R over G before 2.5417, after 2.5417; middle luma before 85.9, after 85.9
+tongue: 9530 px; differ at all 5471, over 2 of 255 3856; on those the mean change R +9.3, G +2.1, B -0.8; greatest 30; middle of R over G before 1.5796, after 1.5981; middle luma before 124.3, after 125.5
+lining: 19858 px; differ at all 172, over 2 of 255 149; on those the mean change R -15.5, G -1.5, B +0.0; greatest 51; middle of R over G before 4.4706, after 4.4444; middle luma before 30.7, after 30.7

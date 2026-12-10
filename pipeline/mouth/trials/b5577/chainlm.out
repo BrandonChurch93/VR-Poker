@@ -1,0 +1,43 @@
+tree B: HEAD b581e6db7d37679ff6d6a1959c96f95dabb93501; status: ?? pipeline/mouth/proofb29.mjs ; lights.ts blob 100e9233f640
+8:10:02 PM before the 47 rows on tree B: root 835 MB, /dev/shm 2857 MB, load 0.12, memory 5649 MB
+heads in place: film fa3640d35ffa, rough 27ea664055b0
+47 rows on tree B: exit 1, 46 s
+heads put back; status: ?? pipeline/mouth/proofb29.mjs 
+8:10:48 PM before the draw lmB_f70 laugh: root 835 MB, /dev/shm 2857 MB, load 0.63, memory 5650 MB
+lmB_f70 film laugh: 86 s; /dev/shm/mi/lit/lmB_f70/vince_film_cam_laugh.png 
+8:12:14 PM before the draw lmB_f70 wide: root 835 MB, /dev/shm 2855 MB, load 2.79, memory 5663 MB
+lmB_f70 film wide: 84 s; /dev/shm/mi/lit/lmB_f70/vince_film_cam_aaWidest.png 
+8:13:38 PM before the draw lmB_f13 laugh: root 835 MB, /dev/shm 2854 MB, load 3.37, memory 5641 MB
+lmB_f13 film laugh: 62 s; /dev/shm/mi/lit/lmB_f13/vince_film_cam_laugh.png 
+8:14:40 PM before the draw lmB_f13 wide: root 835 MB, /dev/shm 2853 MB, load 3.71, memory 5643 MB
+lmB_f13 film wide: 64 s; /dev/shm/mi/lit/lmB_f13/vince_film_cam_aaWidest.png 
+8:15:45 PM before the draw lmB_r70 laugh: root 835 MB, /dev/shm 2852 MB, load 3.41, memory 5657 MB
+lmB_r70 rough laugh: 23 s; /dev/shm/mi/lit/lmB_r70/vince_rough_cam_laugh.png 
+8:16:08 PM before the draw lmB_r70 wide: root 835 MB, /dev/shm 2851 MB, load 3.66, memory 5655 MB
+lmB_r70 rough wide: 27 s; /dev/shm/mi/lit/lmB_r70/vince_rough_cam_aaWidest.png 
+8:16:35 PM before the draw lmB_r13 laugh: root 835 MB, /dev/shm 2850 MB, load 3.56, memory 5643 MB
+lmB_r13 rough laugh: 20 s; /dev/shm/mi/lit/lmB_r13/vince_rough_cam_laugh.png 
+8:16:55 PM before the draw lmB_r13 wide: root 835 MB, /dev/shm 2849 MB, load 3.24, memory 5647 MB
+lmB_r13 rough wide: 25 s; /dev/shm/mi/lit/lmB_r13/vince_rough_cam_aaWidest.png 
+tree A: HEAD 2b6474c11cfc53ce2e3f5279d6e6e00a64aed829; status: ?? pipeline/mouth/proofb29.mjs ; lights.ts blob 45e311b515b9
+8:17:20 PM before the 47 rows on tree A: root 835 MB, /dev/shm 2848 MB, load 3.74, memory 5631 MB
+heads in place: film fa3640d35ffa, rough 27ea664055b0
+47 rows on tree A: exit 1, 47 s
+heads put back; status: ?? pipeline/mouth/proofb29.mjs 
+8:18:08 PM before the draw lmA_f70 laugh: root 835 MB, /dev/shm 2848 MB, load 2.67, memory 5634 MB
+lmA_f70 film laugh: 80 s; /dev/shm/mi/lit/lmA_f70/vince_film_cam_laugh.png 
+8:19:29 PM before the draw lmA_f70 wide: root 835 MB, /dev/shm 2847 MB, load 3.36, memory 5652 MB
+lmA_f70 film wide: 80 s; /dev/shm/mi/lit/lmA_f70/vince_film_cam_aaWidest.png 
+8:20:49 PM before the draw lmA_f13 laugh: root 835 MB, /dev/shm 2845 MB, load 3.82, memory 5644 MB
+lmA_f13 film laugh: 66 s; /dev/shm/mi/lit/lmA_f13/vince_film_cam_laugh.png 
+8:21:55 PM before the draw lmA_f13 wide: root 835 MB, /dev/shm 2844 MB, load 3.62, memory 5652 MB
+lmA_f13 film wide: 67 s; /dev/shm/mi/lit/lmA_f13/vince_film_cam_aaWidest.png 
+8:23:02 PM before the draw lmA_r70 laugh: root 835 MB, /dev/shm 2844 MB, load 3.57, memory 5641 MB
+lmA_r70 rough laugh: 25 s; /dev/shm/mi/lit/lmA_r70/vince_rough_cam_laugh.png 
+8:23:27 PM before the draw lmA_r70 wide: root 835 MB, /dev/shm 2842 MB, load 3.28, memory 5629 MB
+lmA_r70 rough wide: 27 s; /dev/shm/mi/lit/lmA_r70/vince_rough_cam_aaWidest.png 
+8:23:54 PM before the draw lmA_r13 laugh: root 835 MB, /dev/shm 2841 MB, load 2.93, memory 5622 MB
+lmA_r13 rough laugh: 21 s; /dev/shm/mi/lit/lmA_r13/vince_rough_cam_laugh.png 
+8:24:15 PM before the draw lmA_r13 wide: root 835 MB, /dev/shm 2840 MB, load 2.96, memory 5635 MB
+lmA_r13 rough wide: 20 s; /dev/shm/mi/lit/lmA_r13/vince_rough_cam_aaWidest.png 
+the scratch clone is back at d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; status: ?? pipeline/mouth/proofb29.mjs 
