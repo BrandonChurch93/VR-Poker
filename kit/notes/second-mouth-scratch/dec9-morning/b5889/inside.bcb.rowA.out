@@ -1,0 +1,7 @@
+scene.donnie.mouth-inside, unit project, tree bcbbbe7cec31e2bd19432646fd0917d77837c39b, heads 1b847a62 and 695d329a, 6 s, exit 1
+Donnie rough, cell 640x480 at 13.3 degrees from the seat, laugh's peak, the slits by his lamps on the points' normals: 129 columns of upper teeth, 121 inside; lit under 0.25 of the row's median: 16 columns (338+3 351+3 363+4 371+4 378+2); under 0.15: 9; under 0.35: 20; under 0.5: 25; under 0.7: 37. No bar: columns whose normals lie over 0.3 further across the picture than their faces: 7
+Donnie film, cell 640x480 at 13.3 degrees from the seat, laugh's peak, the slits by his lamps on the points' normals: 137 columns of upper teeth, 129 inside; lit under 0.25 of the row's median: 16 columns (318+1 339+2 353+2 364+4 375+3 381+4); under 0.15: 9; under 0.35: 23; under 0.5: 31; under 0.7: 41. No bar: columns whose normals lie over 0.3 further across the picture than their faces: 6
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: columns lit under 0.25 of the row's median: 338+3 351+3 363+4 371+4 378+2: expected 16 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
