@@ -6121,3 +6121,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### 9:59 AM MT, Dec 10: heartbeat; the nights' parts 2, 3 and 4 on 3d532969 green
 - PR114 on 3d532969e4cbbdee711ac2e2ff9962a75e84be64 (MEASURED from the chain's log): part 2 `--project nights tests/shop. tests/table. tests/world.` 7 files, 121 rows, 121 passed, exit 0, 224.31 s (ended 9:43:30 AM); part 3 `--project nights tests/ui.placer-budget` 1 file, 2 passed of 2, exit 0, 10.94 s (9:43:42 AM; alone, nothing beside it); part 4 `--project nights tests/men.` 4 files, 13 passed of 13, exit 0, 658.89 s (9:54:41 AM). Part 5 (tests/scene., 9 files) runs since 9:54:41 AM. Disk 1,245 MB.
 - Clock reads: 9:43:31, 9:48:04, 9:52:35, 9:54:45, 9:59:18, 9:59:22 AM.
+
+### 10:11 AM MT, Dec 10: the nights' 30 files on 3d532969: 215 of 215
+- PR114 ended 10:11:36 AM (MEASURED; status 0 lines; disk 1,259 MB). Part 5 `--project nights tests/scene.` on 3d532969e4cbbdee711ac2e2ff9962a75e84be64: 9 files, 63 passed of 63, exit 0, 1,012.67 s (ended 10:11:35 AM).
+- The five parts together (MEASURED from the five json files, 30 files, 5 commands): 215 rows, 215 passed, 0 failed, 0 skipped; 9 + 7 + 1 + 4 + 9 files; 16 + 121 + 2 + 13 + 63 rows. One part after another, nothing of mine beside them.
+- The placer's file (B5761) in this read: alone in nights, 2 of 2, 10.94 s. This is not the read "right before any lay on the line for main"; that one is still owed when such a lay is named.
+- The third reader (STATED, 9:59 AM): browser whole on 3d532969, 37 of 83 files, 177 rows, 9 failed, the same nine, none off the list; read green with Vince's changed film head: tests/faces.vince-pick-lip-crossing.browser 2 of 2, tests/faces.vince-pick-teeth-slit.browser 4 of 4, tests/faces.eye-disc-drawn 10 passed and 4 expected failures, tests/world.vince.crease-seam.browser 2 of 2, tests/world.vince.cheek-redness.browser 2 of 2, tests/world.vince.face-lift.browser 2 of 2, tests/world.vince.mouthbox 2 of 2. The back reader (STATED, 10:01 AM): unit whole on 3d532969, red unchanged, 11 files, 27 rows, all on the list.
+- Mailed as (1762).
+- Clock reads: 10:04:09, 10:08:41, 10:11:38, 10:11:43 AM.
