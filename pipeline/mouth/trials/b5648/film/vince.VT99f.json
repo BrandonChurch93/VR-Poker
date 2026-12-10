@@ -1,0 +1,16 @@
+{
+  "name": "VT99f",
+  "what": "B5648 (3) SECOND: one film trial on scratch, two parts: the paint of the lining's side wall's 5 rows inside the back wall's range; the lining's 2 triangles at the tongue set straight back by the least step",
+  "base": "VT96f /dev/shm/mi/vt96/made/vince-head.film.glb",
+  "baseSha256": "fa3640d3",
+  "sideTriangles": [42617, 42618, 42620],
+  "sideRows": [24209, 24210, 24257, 24258, 24259],
+  "rangeLeast": [20, 5, 4],
+  "rangeGreatest": [31, 8, 7],
+  "nickTriangles": [43036, 43037],
+  "nickRows": [24436, 24437, 24438, 24449],
+  "ladderMm": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+  "behindMm": 0.05,
+  "bars": "BARS_f99.md",
+  "out": "/dev/shm/mi/vt99/VT99f/vince-head.film.glb"
+}
