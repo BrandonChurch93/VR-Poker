@@ -452,9 +452,12 @@ export const hasGiver = (seat: ManName): boolean => givers.has(seat);
  * A move with no steps whose man's action was written late: by then the thing has waited where it lay, so
  * it does not move as before (that way is some ticks on already, and joining it would be a step in one
  * tick). It goes alone from the tick the action was written, as a move cut before the touch does.
+ * A FOLD whose action was written on its first tick goes the same (the lead's B5877 (2), Dec 10, 2026, a fold
+ * only): its cards go together from the tick his clip begins, as on every other fold, and not one by one
+ * on the world's way under his hand.
  */
 export const aloneSteps = (move: Readonly<HandMove>, known: number): { move: HandMove; steps: HandSteps } | null =>
-  known > move.first ? { move: { ...move, cutAt: known }, steps: { touch: Number.MAX_SAFE_INTEGER, letGo: Number.MAX_SAFE_INTEGER, holdAt: () => [move.from[0], move.from[1], move.from[2]] } } : null;
+  known > move.first || (move.kind === "fold" && known === move.first) ? { move: { ...move, cutAt: known }, steps: { touch: Number.MAX_SAFE_INTEGER, letGo: Number.MAX_SAFE_INTEGER, holdAt: () => [move.from[0], move.from[1], move.from[2]] } } : null;
 
 /** The move a thing carries, with its landing place `to`, or null: no stamp, or one whose man's action is not written yet. */
 export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
