@@ -1,0 +1,20 @@
+start 11:09:50 AM free 2810 MB; drawer gl; tiers rough film; page 3ee7ed37, 0 files differing; trials: look_and_knee=/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/b5926/hunks/b247e7113_look_and_knee.patch look_and_cap=/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/b5926/hunks/b247e7113_look_and_cap.patch look_knee_and_cap=/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/b5926/hunks/b247e7113_look_knee_and_cap.patch
+look_and_knee: the patch b247e7113_look_and_knee.patch laid on the page (2 files, 2 hunks, 38 patch lines, sha256 7efea656); 2 files differing 11:09:50 AM
+look_and_knee/cards.rough.gl exit 0 11:10:20 AM
+look_and_knee rough: pagerows exit 0, lamp reader exit 0 11:10:29 AM
+look_and_knee/cards.film.gl exit 0 11:12:11 AM
+look_and_knee film: pagerows exit 0, lamp reader exit 0 11:12:20 AM
+look_and_knee: put back; 0 files differing 11:12:20 AM
+look_and_cap: the patch b247e7113_look_and_cap.patch laid on the page (2 files, 2 hunks, 42 patch lines, sha256 8d7c0126); 2 files differing 11:12:20 AM
+look_and_cap/cards.rough.gl exit 0 11:12:48 AM
+look_and_cap rough: pagerows exit 0, lamp reader exit 0 11:12:57 AM
+look_and_cap/cards.film.gl exit 0 11:14:39 AM
+look_and_cap film: pagerows exit 0, lamp reader exit 0 11:14:49 AM
+look_and_cap: put back; 0 files differing 11:14:49 AM
+look_knee_and_cap: the patch b247e7113_look_knee_and_cap.patch laid on the page (2 files, 3 hunks, 51 patch lines, sha256 cb4fbedb); 2 files differing 11:14:49 AM
+look_knee_and_cap/cards.rough.gl exit 0 11:15:15 AM
+look_knee_and_cap rough: pagerows exit 0, lamp reader exit 0 11:15:24 AM
+look_knee_and_cap/cards.film.gl exit 0 11:17:09 AM
+look_knee_and_cap film: pagerows exit 0, lamp reader exit 0 11:17:18 AM
+look_knee_and_cap: put back; 0 files differing 11:17:18 AM
+trees: j2 0 main-tracked 0 files differing; free 2810 MB; done 11:17:18 AM

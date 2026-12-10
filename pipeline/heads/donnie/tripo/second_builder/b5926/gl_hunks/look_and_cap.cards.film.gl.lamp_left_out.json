@@ -1,0 +1,262 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_edge_lamp_left_out.py",
+ "pxThatDifferAwayFromTheEyes": 0,
+ "lampsHighlightPxLeftOutOfTheEdgeFind": 58,
+ "lampsHighlightBoxesPx": [
+  [
+   573,
+   382,
+   579,
+   389
+  ],
+  [
+   505,
+   383,
+   508,
+   389
+  ]
+ ],
+ "named": {
+  "still": "named.film.rest.png",
+  "sha256": "0c6971c6c32cb7bdb9e07bcc61af2b9177eeb6d9350be3102fff17853f0b18f5"
+ },
+ "marked": {
+  "still": "wb.film.rest.png",
+  "sha256": "45b7bcc986ed44e254423609c67ea826ef8ae484fbbc7aeae28ccaaa1e8092d2"
+ },
+ "tier": "film",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "markedCopySha256": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1c901",
+ "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "px": "the page's own format",
+ "state": null,
+ "eyeShapesThePageHadSet": null,
+ "stepPx": 1.3,
+ "nearPx": 4,
+ "darkL": 12,
+ "markedColouredPxNotJoinedToAnEyeAndLeftOut": 969,
+ "lampsHighlightPxTakenAsBall": 0,
+ "eyesFromThePicturesLeft": [
+  {
+   "boxPx": [
+    496,
+    380,
+    508,
+    393
+   ],
+   "columns": 13,
+   "ballPx": 119,
+   "lowerEdge": {
+    "steps": 0,
+    "greatestStepPx": 1.0,
+    "atColumn": 499,
+    "stepColumns": []
+   },
+   "upperEdge": {
+    "steps": 0,
+    "greatestStepPx": 0.0,
+    "atColumn": 496,
+    "stepColumns": []
+   },
+   "crossed": {
+    "columns": 0,
+    "px": 0,
+    "atColumns": [],
+    "pxOfTheHighlightsRimLeftOut": 0
+   },
+   "twoPxInsideTheEnds": {
+    "columnsRead": 9,
+    "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+     "greatestPx": 1.0,
+     "atColumn": 498
+    },
+    "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+     "greatestPx": 1.0,
+     "atColumn": 506
+    },
+    "crossedPx": 0
+   },
+   "darkBeside": {
+    "px": 0,
+    "underTheBallsLowestPx": 0,
+    "boxPx": null
+   },
+   "darkOnTheLowerLid": {
+    "px": 41,
+    "bandsMedianLuma": 126.0,
+    "boxPx": [
+     497,
+     399,
+     508,
+     404
+    ]
+   }
+  },
+  {
+   "boxPx": [
+    568,
+    381,
+    597,
+    393
+   ],
+   "columns": 30,
+   "ballPx": 218,
+   "lowerEdge": {
+    "steps": 0,
+    "greatestStepPx": 1.0,
+    "atColumn": 571,
+    "stepColumns": []
+   },
+   "upperEdge": {
+    "steps": 0,
+    "greatestStepPx": 1.0,
+    "atColumn": 578,
+    "stepColumns": []
+   },
+   "crossed": {
+    "columns": 0,
+    "px": 0,
+    "atColumns": [],
+    "pxOfTheHighlightsRimLeftOut": 0
+   },
+   "twoPxInsideTheEnds": {
+    "columnsRead": 26,
+    "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+     "greatestPx": 1.0,
+     "atColumn": 584
+    },
+    "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+     "greatestPx": 0.5,
+     "atColumn": 577
+    },
+    "crossedPx": 0
+   },
+   "darkBeside": {
+    "px": 0,
+    "underTheBallsLowestPx": 0,
+    "boxPx": null
+   },
+   "darkOnTheLowerLid": {
+    "px": 1,
+    "bandsMedianLuma": 126.8,
+    "boxPx": [
+     570,
+     399,
+     570,
+     399
+    ]
+   }
+  }
+ ],
+ "withEveryPxWhereTheTwoStillsDifferTakenAsBall": {
+  "rule": "a px is the ball's also where MARKED stands over 40 in a channel from NAMED and it is joined to the ball: the two files differ in the balls' colours alone",
+  "pxAdded": 89,
+  "ofThemEnclosedPxWhereTheStillsReadAlike": 26,
+  "eyesFromThePicturesLeft": [
+   {
+    "boxPx": [
+     495,
+     380,
+     508,
+     393
+    ],
+    "columns": 14,
+    "ballPx": 137,
+    "lowerEdge": {
+     "steps": 0,
+     "greatestStepPx": 1.0,
+     "atColumn": 498,
+     "stepColumns": []
+    },
+    "upperEdge": {
+     "steps": 0,
+     "greatestStepPx": 0.0,
+     "atColumn": 495,
+     "stepColumns": []
+    },
+    "crossed": {
+     "columns": 3,
+     "px": 11,
+     "atColumns": [
+      505,
+      506,
+      507
+     ],
+     "pxOfTheHighlightsRimLeftOut": 0
+    },
+    "twoPxInsideTheEnds": {
+     "columnsRead": 10,
+     "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+      "greatestPx": 1.0,
+      "atColumn": 497
+     },
+     "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+      "greatestPx": 1.0,
+      "atColumn": 506
+     },
+     "crossedPx": 5
+    }
+   },
+   {
+    "boxPx": [
+     567,
+     381,
+     598,
+     393
+    ],
+    "columns": 32,
+    "ballPx": 289,
+    "lowerEdge": {
+     "steps": 1,
+     "greatestStepPx": 2.0,
+     "atColumn": 570,
+     "stepColumns": [
+      570
+     ]
+    },
+    "upperEdge": {
+     "steps": 0,
+     "greatestStepPx": 0.0,
+     "atColumn": 567,
+     "stepColumns": []
+    },
+    "crossed": {
+     "columns": 0,
+     "px": 0,
+     "atColumns": [],
+     "pxOfTheHighlightsRimLeftOut": 0
+    },
+    "twoPxInsideTheEnds": {
+     "columnsRead": 28,
+     "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+      "greatestPx": 1.0,
+      "atColumn": 584
+     },
+     "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+      "greatestPx": 0.5,
+      "atColumn": 582
+     },
+     "crossedPx": 0
+    }
+   }
+  ]
+ },
+ "readerIs": "second_builder/readers_for_a_trial_page: a copy of the row's reader that reads a still of a trial page (B5926 (2)); not a row's record",
+ "stillsFilesThatDifferFromTheirCommit": [
+  2,
+  2
+ ]
+}

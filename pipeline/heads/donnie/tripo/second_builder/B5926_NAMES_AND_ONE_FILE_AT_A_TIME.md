@@ -129,3 +129,27 @@ One draw each on my page 3ee7ed37, standing pair, drawer ss; read by the same co
    The tip's ss read of B5910 (job 1098): rough 1.0, 3.0, crossed 6; film 1.5, 3.5, crossed 4.
 10. The rough ball px away from the opening on ss: my page 2, with the commit 3 (the tip's ss read: 3). The 2 on my own
     page on ss stands in the B5910 file already (NOT MET on both trees on ss; gl 0 on my page); it is not new here.
+
+## Added after job 1114 (MEASURED): one hunk of that commit's lights.ts lines at a time, gl
+
+Each trial lays b247e7113's look.json lines and the named hunks of its lights.ts lines on my page 3ee7ed37 (patches in
+b5926/hunks/, made by patch_with_chosen_hunks.py; each applied by git apply). Hunks of its lights.ts lines, in the patch's
+order: 1 at line 194 (EYE_SPEC_KNEE 3.0 to 3.60); 2 at 210 (Sal's sclera fills and target); 3 at 345 (injectEyePointShader:
+wTan, wTanLen, wHalfCap, wLeanCap: the half vector capped at 0.42 off the forward; on the tip these are lines 508 to 512);
+4 at 426 and 5 at 439 (tagBuiltEyes, the target's key).
+
+| in my page | tier | far eye | near eye | away | lamp px |
+|---|---|---|---|---|---|
+| look.json lines and hunk 1 (the knee) | rough | 144; 10, 1.0, 0.5, 0 | 270; 25, 1.0, 0.5, 0 | 0 | 0 |
+| look.json lines and hunk 1 (the knee) | film | 139; 9, 1.0, 1.5, 0 | 262; 26, 1.0, 0.5, 0 | 0 | 0 |
+| look.json lines and hunk 3 (the cap) | rough | 126; 10, 1.0, 3.0, 6 | 227; 25, 1.0, 5.0, 11 | 1 | 34 |
+| look.json lines and hunk 3 (the cap) | film | 119; 9, 1.0, 3.5, 5 | 218; 26, 1.0, 4.5, 5 | 0 | 58 |
+| look.json lines and hunks 1 and 3 | rough | 126; 10, 1.0, 3.0, 6 | 227; 25, 1.0, 5.0, 11 | 1 | 34 |
+| look.json lines and hunks 1 and 3 | film | 119; 9, 1.0, 3.5, 5 | 218; 26, 1.0, 4.5, 5 | 0 | 0 |
+
+11. The knee (hunk 1) with the look.json lines gives the cells of the look.json lines alone: it moves no far-eye cell.
+    The cap (hunk 3) with the look.json lines gives the whole commit's far-eye and near-eye cells on both tiers. So the
+    cells of the cards look's red come with two things together: the look.json lines 84 to 88 (roughness 0.052, strength
+    22) and the capped half vector in the eye's shader, both of commit b247e7113.
+    With the knee left at 3.0 the lamp reader leaves out 58 px on film (0 with the knee at 3.60; the tip's page 57).
+12. Hunks 2, 4 and 5 (Sal's) were left out of these trials; with hunks 1 and 3 the cells are those of the whole commit.

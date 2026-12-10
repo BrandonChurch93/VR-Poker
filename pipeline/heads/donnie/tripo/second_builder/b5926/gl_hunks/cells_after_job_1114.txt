@@ -1,0 +1,6 @@
+look_and_cap                 rough far [126, 10, 1.0, 3.0, 6] near [227, 25, 1.0, 5.0, 11] away 1 lamp px 34
+look_and_cap                 film  far [119, 9, 1.0, 3.5, 5] near [218, 26, 1.0, 4.5, 5] away 0 lamp px 58
+look_and_knee                rough far [144, 10, 1.0, 0.5, 0] near [270, 25, 1.0, 0.5, 0] away 0 lamp px 0
+look_and_knee                film  far [139, 9, 1.0, 1.5, 0] near [262, 26, 1.0, 0.5, 0] away 0 lamp px 0
+look_knee_and_cap            rough far [126, 10, 1.0, 3.0, 6] near [227, 25, 1.0, 5.0, 11] away 1 lamp px 34
+look_knee_and_cap            film  far [119, 9, 1.0, 3.5, 5] near [218, 26, 1.0, 4.5, 5] away 0 lamp px 0
