@@ -1,0 +1,19 @@
+// PROBE ONLY (B5570 (1)), never committed: the nights of seeds 1, 2, 3 and 1987 by sha256. After EVERY tick the
+// eight slices a world take writes (TAKE_SLICES of src/capture/worldtake.ts), as JSON, go into one hash a night.
+import { createHash } from "node:crypto";
+import { it } from "vitest";
+import { startNight, TAKE_SLICES } from "../src/capture/worldtake";
+it("the four nights by sha256", () => {
+  for (const seed of [1, 2, 3, 1987]) {
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = night.engine.world as unknown as Record<string, unknown> & { tick: number; game: { over: boolean } };
+    const h = createHash("sha256");
+    let bytes = 0;
+    let spans = 0;
+    const put = () => { const t = `${world.tick} ` + JSON.stringify(TAKE_SLICES.map((k) => world[k])) + "\n"; bytes += t.length; h.update(t); };
+    put();
+    while (!world.game.over) { night.engine.step(1); put(); }
+    for (const m of ["Sal", "Vince", "Donnie"]) for (const b of ((world.men as Record<string, { beforesLong: { span?: number }[] }>)[m]!.beforesLong)) if (b.span !== undefined) spans++;
+    console.log(`NIGHT seed ${seed}: over at tick ${world.tick}, ${bytes} characters hashed, entries with a span in the three long lists at the end ${spans}, sha256 ${h.digest("hex")}`);
+  }
+}, 3_600_000);

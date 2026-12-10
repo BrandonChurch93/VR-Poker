@@ -1,0 +1,19 @@
+START 8:07:29 PM on 688796ad79b8c74138c05afa92ebc8723840c632
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b5570nights.test.ts > the four nights by sha256
+NIGHT seed 1: over at tick 95916, 10683298899 characters hashed, entries with a span in the three long lists at the end 4, sha256 e5218eb42ac854fc79dab0aac636d09d6fd5302722e7ab48604bcb4212d2c4da
+NIGHT seed 2: over at tick 67059, 6315205881 characters hashed, entries with a span in the three long lists at the end 7, sha256 54273eb3305a2244d01ed7ae43945c42ae7c63bbb8d4675038927b8f7f28515c
+NIGHT seed 3: over at tick 96413, 10375632807 characters hashed, entries with a span in the three long lists at the end 20, sha256 129ab18641923318c79bd4b8d47a56dd0910679893876eecc90e2ecf5982734e
+NIGHT seed 1987: over at tick 113921, 14483020677 characters hashed, entries with a span in the three long lists at the end 5, sha256 cc70d4d79a5cad3b42dc3921315e745fab552453df53397264dc7d3944a9af0c
+
+ ✓ |unit| tests/zz_b5570nights.test.ts (1 test) 496672ms
+   ✓ the four nights by sha256  496670ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  03:07:30
+   Duration  499.96s (transform 2.34s, setup 0ms, import 3.00s, tests 496.67s, environment 0ms)
+
+END 0 8:15:50 PM

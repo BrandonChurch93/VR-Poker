@@ -1,0 +1,17 @@
+START 8:17:02 PM on f2b398c5916ff5d9764697de7266f2c4c2a666c9
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > no start the most (16) lets go moves a built man: three nights, each man drawn with the game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough)
+MEASURED the span of every entry of the row's own writing, by the puppet's rule (spanGiven) fed with the slice after the tick before the start: starts read 5011 (9 of them the nights' first entries, taken as they stand), the span unlike the game's on 0; entries with no span 9: seed 1987 Sal tick 0 ("idle" since 0); seed 1987 Vince tick 0 ("idle" since 0); seed 1987 Donnie tick 0 ("idle" since 0); seed 2 Sal tick 0 ("idle" since 0); seed 2 Vince tick 0 ("idle" since 0); seed 2 Donnie tick 0 ("idle" since 0); seed 3 Sal tick 0 ("idle" since 0); seed 3 Vince tick 0 ("idle" since 0); seed 3 Donnie tick 0 ("idle" since 0)
+MEASURED befores, the three nights, every man drawn twice on every puppet step (rough; 221715 draws of two, the lists differing on 266); the most 16: seed 1987 Sal: longest 4, with no most 4, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 1987 Vince: longest 9, with no most 9, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 1987 Donnie: longest 13, with no most 13, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 2 Sal: longest 3, with no most 3, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 2 Vince: longest 11, with no most 11, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 2 Donnie: longest 13, with no most 13, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 3 Sal: longest 3, with no most 3, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 3 Vince: longest 9, with no most 9, the two lists differ on 0 puppet steps, the farthest apart 0.000 mm; seed 3 Donnie: longest 16, with no most 19 (that length first at tick 52460), the two lists differ on 266 puppet steps, the farthest apart 0.000 mm
+
+ ✓ |unit| tests/scene.sal.b707-sip-look.test.ts (16 tests | 15 skipped) 343230ms
+     ✓ no start the most (16) lets go moves a built man: three nights, each man drawn with the game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough)  341154ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 15 skipped (16)
+   Start at  03:17:04
+   Duration  347.48s (transform 3.40s, setup 0ms, import 3.99s, tests 343.23s, environment 0ms)
+
+END 0 8:22:52 PM
