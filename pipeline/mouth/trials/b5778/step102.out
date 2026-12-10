@@ -1,0 +1,23 @@
+step102.py: the three functions gave the made-up numbers' own answers (one stair at column 2; not new beside a stair one column off; new beside one two columns off; no edge where no gums px lies below)
+step102.py: VT102f 20dd89b6: the lay x 563..622, y 537..586; in the box x 573..612, y 547..576: px by part: tongue 506, gums 345; columns with an edge 25 of 40
+step102.py: VT101f 80d6a64d: the lay x 563..622, y 537..586; in the box x 573..612, y 547..576: px by part: tongue 532, gums 312; columns with an edge 25 of 40
+   the control: rows whose rest place differs between the two files: [23933, 23934, 23939, 23940, 24071, 24072, 24077, 24078]; by 0.7500 to 0.7500 mm; the recipe's 8: the same rows
+   x     : 573 574 575 576 577 578 579 580 581 582 583 584 585 586 587 588 589 590 591 592 593 594 595 596 597 598 599 600 601 602 603 604 605 606 607 608 609 610 611 612
+   VT102f edge y:   .   .   .   .   .   .   .   .   . 551 552 553 553 554 554 554 554 554 557 558 559 560 561 562 563 564   . 565 566 567 568 568 569 570   . 571   .   .   .   .
+   VT102f gums run:   0   0   0   0   0   0   0   0   0   9  10  11  12  13  14  16  17  19  17  18  18  18  18  18  19  19   0  20  20  14   7   5   3   2   0   1   0   0   0   0
+   VT101f edge y:   .   .   .   .   .   .   .   .   . 551 552 553 554 555 556 557 558 559 559 560 561 561 562 563 563 564 565   . 566 567 568 568 569 570   . 571   .   .   .   .
+   VT101f gums run:   0   0   0   0   0   0   0   0   0   8   7   7   6  12  12  13  13  14  15  16  16  17  17  17  19  19  19   0  20  14   7   5   3   2   0   1   0   0   0   0
+   VT102f: stairs (column x, the edge at x, the edge at x + 1): [(590, 554, 557)]
+   VT101f: stairs (column x, the edge at x, the edge at x + 1): []
+step102.py: (S1) 1 to 4 stairs on VT102f (1), each new (1 new): MET
+   the stair at columns 590 and 591 (edges y 554 and 557):
+      the gums px (590, 555): 12 gums cells; the gum stands before what lies behind it by 0.00 to 0.01 mm (median 0.01); the parts behind: ['tongue']
+      the gums px (591, 558): 14 gums cells; the gum stands before what lies behind it by 0.00 to 0.10 mm (median 0.09); the parts behind: ['tongue']
+      gums triangle 42123: rows [23940, 23934, 23933]; moved rows among them [23940, 23934, 23933]
+      VT102f still, column 590, y 551..557: [152,99,87] [148,97,85] [144,95,84] [140,93,83] [130,55,44] [130,55,45] [136,56,44]
+      VT102f still, column 591, y 554..560: [140,95,86] [135,91,82] [124,80,73] [120,68,62] [139,58,46] [152,54,40] [156,57,42]
+      VT101f still, column 590, y 551..557: [152,99,87] [148,97,85] [144,95,84] [140,93,83] [124,80,73] [115,71,67] [118,67,60]
+      VT101f still, column 591, y 554..560: [140,95,86] [135,91,82] [124,80,73] [117,71,65] [118,65,57] [102,50,42] [127,48,37]
+step102.py: (S2) at every stair a gums triangle holds a moved row and a row not moved (0 of 1): NOT MET
+step102.py: (S2) NOT MET: the stair is not the move's edge by this read; no form; no build
+step102.py: the row 'the red 2 px step' stays on the list by name whatever is read here
