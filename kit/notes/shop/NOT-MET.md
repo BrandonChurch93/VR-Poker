@@ -532,3 +532,13 @@ clock read 9:55:59 PM before it was written and 9:56:42 PM after.
   snap's tick kept besides the world and the map, 0 px of 262,144 on the lamp-out night (4,216 px without them),
   and 0 px on the test's night and the held night. 65 numbers on 33 materials moved on the lamp-out night, 580 B;
   3 numbers, 36 B, on the other two. A read, not a build: it stays on this list until a built row reads it.
+
+- ADDED 10:31 PM MT, Dec 9, 2026 (clock read). TWO THINGS OF THE SPREAD, MEASURED by the same read (see
+  LENS-SPREAD-WORDS.md, MEASURED AFTER, FOURTH), both reads and not builds:
+  (1) the still draws 1 draw and 2 triangles besides the scene (88 and 179,484 against 87 and 179,482). The tool's
+  room did not count them: as a sum the held night's largest frame stands at 98 draws and 200,002 triangles, over
+  budgets.rough's triangles by 2. The build's room must be taken after everything the frame draws.
+  (2) kinds (a)'s table lacked: numbers given once an instance (19,328 B on the 17 shapes shown), and shapes whose
+  own points are written anew (the page's words, the flare's pieces, the smoke's threads; 33,900 B as a sum).
+  CORRECTION carried here too: my line in THIRD that the tool keeps none of the instances' own numbers was wrong;
+  it has kept them since its first run.

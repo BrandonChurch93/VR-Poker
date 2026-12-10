@@ -45,7 +45,7 @@ frame the lamp's map is not copied; it is handed to the lens, and the lamp is gi
 for the frames after, until the target is whole. No draw is added. A copy would cost 1 draw and 2 triangles.
 
 Three things here are UNKNOWN and are not hidden by the table:
-1. An instance's own numbers besides its place (a card's face, a stack's colour): which instanced shapes hold them
+1. (Read since: see MEASURED AFTER, FOURTH at the foot.) An instance's own numbers besides its place (a card's face, a stack's colour): which instanced shapes hold them
    and how many bytes. Not read by kept.mjs.
 2. (Read since on three nights: see MEASURED AFTER, THIRD at the foot.) Of the 48 shapes with a shader of their own, which are given a number that moves from tick to tick (the room's
    lamp and neon levels and the flagged mark in src/scenes/room/shapes.ts, the smoke, the liquid, the print's own
@@ -265,8 +265,71 @@ What that says of (a) and of bar 3:
   for the reason above, and name it so you can rule the other way.
 - Bar 3's proposal stays 0 px, now said with the materials' numbers of tick T kept besides the world and the map.
   By the tool it is 0 px on all three nights. No build is begun.
-- UNKNOWN 1 of (a) (an instance's own numbers besides its place) is still not read: the tool keeps none and A
+- (WRONG AS WRITTEN, see the CORRECTION in MEASURED AFTER, FOURTH: the tool does keep them.) UNKNOWN 1 of (a) (an instance's own numbers besides its place) is still not read: the tool keeps none and A
   is 0 px on the nights read, which says only that none of them moved in a way the picture shows there.
 - STATED, not read: three of the head's numbers (uDonnieLowerLidGain, uHeadWrapScale, uDonnieHairGain) stand on
   one material that three men share and are likely set before each man's draw; the tool sees them "moved" by
   which man was drawn last. If so they need no keeping; the default above keeps them all the same.
+
+## MEASURED AFTER, FOURTH (10:29 PM MT, Dec 9, 2026, clock read): the instances' own numbers, the shapes' own points, and the still's own draw
+
+CORRECTION of a line of mine in THIRD: "the tool keeps none" of the instances' own numbers was wrong. I had not
+read my own tool before writing it. Since its first run the tool has kept, for every instanced mesh, how many are
+drawn, the places, the colours and every other number given once an instance, and handed them over in A. So A's
+0 px was always read WITH them kept. What was not read was which they are, their bytes, and which move. That is
+read now, with the tool printing them; and besides, every list of points and the like of every shape (540 lists)
+is copied on the snap's tick and laid against what stands in each frame that holds a part.
+
+On the unpushed scratch merge 194942c1, every shape drawn, three nights (the test's, the held, the lamp-out).
+
+The instanced shapes shown on the snap's tick, the same on all three nights: 17 with 164 instances drawn; places
+10,496 B; colours of their own on none. Other numbers given once an instance, by the tool's own sums:
+cardUvOffset 416 B, cardHeldSeat 208 B and cardFront 832 B on the cards; placeForEyeA 8,896 B and placeForEyeB
+8,896 B on 16 shapes; whiskeyFit 80 B. As a sum of mine 19,328 B. (a)'s table lacked that row; with it (a)'s
+sum without the map and without the materials is 31,481 + 19,328 = 50,809 B.
+
+What moved between the snap's tick and the whole target:
+
+| What | Bytes | The test's night | The held night | The lamp-out night |
+| --- | --- | --- | --- | --- |
+| the snap's own print ("every print"): its instance's place and placeForEyeA | 64 B and 64 B | numbers differ | numbers differ | numbers differ |
+| the smoke's threads: aStart (given once an instance, on a plain mesh) | 32 B | numbers differ | numbers differ | numbers differ |
+| the unlit words of the page (ui.words.rough.unlit): color | 1,152 B | written anew, same numbers | written anew, same numbers | numbers differ |
+| the unlit words: position, uv | 1,920 B | written anew, same numbers | the same | the same |
+| the lit words (ui.words.rough.lit): position, normal, uv, color | 20,812 B | written anew, same numbers | the same | the same |
+| the flare's pieces (shop.flare.pieces, the shop's): position, aSize, aColor, aKind, aThin | 9,984 B | written anew, same numbers | the same | the same |
+
+No card's number and no stack's moved on these nights. The tool's own sum of all that moved: 34,028 B, of which
+with numbers that differ 160 B (1,312 B on the lamp-out night).
+
+What that says:
+- The print's own instance goes when P15 is mended (the print is then not in its own picture).
+- The smoke's two shapes hold numbers given once an instance on a plain mesh. The tool does NOT keep those
+  (it looks at instanced meshes alone), and aStart differs on every night read, with A at 0 px all the same. Why
+  it changes no px is not read. A new kind for (a): STATED, the build must keep them or name the smoke out.
+- A NEW KIND for (a), not in its table: a shape whose own points are written anew by its owner (the page's words,
+  the flare's pieces). On the lamp-out night the unlit words' colours differ and the tool keeps no points; A2 is
+  0 px all the same, why not read. MY DEFAULT for the build: on the snap's frame, of the shapes the lens draws,
+  every list whose count of writes (three.js keeps one a list) has moved since the drawer first saw it is copied;
+  no list of names. On these nights that set is 33,900 B as a sum of the table above without the print's.
+  Its cost when such a shape lies in a part: the list is sent to the card twice in that frame. No ms.
+- STATED from the print spread.194942c1.drawer.test.txt, not read by a run of its own: of the 23 shapes the
+  drawer's own lens's draw holds on the test's night, none is the flare's, the words' or the smoke's. So with the
+  drawer's leaving-out as it stands today, the only moving list in the picture on that night is the print's own.
+- One thing of the shop's seen here and not gone after: the flare's pieces are written anew (9,984 B) with the
+  same numbers in each frame read after the snap. Whether that is every frame of the night is not read.
+
+THE STILL'S OWN DRAW, MEASURED on all three nights: one still more after the target is whole, nothing drawn in
+parts: the eye's draw of the scene 87 draws and 179,482 triangles (77 and 167,724 on the held night); the count
+that stands when the still is back 88 and 179,484 (78 and 167,726). So the still draws 1 draw and 2 triangles
+besides the scene. STATED from src/capture/api.ts (the comment at B767 (2), read, not changed): on the flat
+screen the scene is drawn into a target and the canvas gets one graded quad after it. STATED from the same file:
+the headset's draw calls the renderer on the scene alone; no headset count is said (B5305).
+What it does to bar 1: the tool took its room from the eye's draw of the scene alone. As sums, with the quad:
+the test's night's largest frame 97 draws and 200,000 triangles; the held night's 98 and 200,002, over the
+triangles' bar by 2. The quad is drawn after the scene, so the drawer cannot count it in the frame it is drawn
+in. MY DEFAULT for the build, named as a default and a point for your ruling: the room is the bars less the
+larger of two counts: this frame's draw of the scene, and the WHOLE count of the frame before less the part the
+drawer itself drew in it. STATED from src/capture/api.ts, read and not changed: each system's draw is called
+before the renderer's count is set back to nothing, on the flat screen and in the headset's draw alike, so the
+shop's own draw can read the frame before's whole count with no line in a file that is not the shop's. Not built.

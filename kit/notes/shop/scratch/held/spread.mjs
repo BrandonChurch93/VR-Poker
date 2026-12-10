@@ -43,7 +43,7 @@ const { page, close } = await openPage({ ...SIZE, tier, seed: cfg.seed, query: {
 try {
   const r = await page.evaluate(async ({ script, ticks, first, lensAt, seed, preset, bars, drawerOnly }) => {
     const w = window, v = w.vrPoker, out = { notes: [], frames: [], shapes: [], stills: [] };
-    let drawerShown = null, passive = false;
+    let drawerShown = null, passive = false, R = null, eyeSeen = null;
     const made = await v.makeTake({ preset, seed, script, ticks });
     await v.loadTake(made.text);
     let scene = w.vrPokerWorld.lights.group;
@@ -159,8 +159,31 @@ try {
       }
     };
     const moved = new Map();
+    const movedI = new Map();
+    const diffArr = (a, b, n) => { for (let i = 0; i < n; i++) if (a[i] !== b[i]) return true; return false; };
+    /** What of the instanced shapes and of the shapes' own points is not as it stood on the snap's tick. */
+    const movedInst = (kept, live) => {
+      const at = new Map(live.inst.map((row) => [row[0], row]));
+      for (const [o, count, im, ic, others] of kept.inst) {
+        const l = at.get(o); if (!l) continue;
+        const name = path(o).split(" < ")[0];
+        if (l[1] !== count) movedI.set(`${name} | how many are drawn`, [4, "numbers differ"]);
+        const n = Math.min(count, l[1]);
+        if (diffArr(im, l[2], n * 16)) movedI.set(`${name} | the instances' places`, [count * 64, "numbers differ"]);
+        if (ic && l[3] && diffArr(ic, l[3], n * (ic.length / (im.length / 16)))) movedI.set(`${name} | the instances' colours`, [count * (ic.length / (im.length / 16)) * ic.BYTES_PER_ELEMENT, "numbers differ"]);
+        for (const [i, [an, a, arr]] of others.entries()) { const la = l[4][i]; if (la && diffArr(arr, la[2], Math.min(arr.length, la[2].length))) movedI.set(`${name} | the instances' ${an}`, [count * a.itemSize * arr.BYTES_PER_ELEMENT, "numbers differ"]); }
+      }
+      const ver = new Map(live.geo.map((row) => [row[2], row[3]]));
+      for (const [o, an, a, version, bytes, copy] of kept.geo) {
+        if (!ver.has(a)) continue;
+        const differs = copy.length !== a.array.length || diffArr(copy, a.array, copy.length);
+        const key = `${path(o).split(" < ")[0]} | the shape's own ${an}`;
+        if (differs) movedI.set(key, [bytes, "numbers differ"]);
+        else if (ver.get(a) !== version && !movedI.has(key)) movedI.set(key, [bytes, "written anew with the same numbers"]);
+      }
+    };
     const snapshot = (sc, s) => {
-      const k = { objs: [], mw: [], vis: [], skinned: [], morph: [], inst: [], lights: [], shadows: [], back: sc.background && sc.background.isColor ? sc.background.clone() : sc.background };
+      const k = { objs: [], mw: [], vis: [], skinned: [], morph: [], inst: [], lights: [], shadows: [], geo: [], odd: [], back: sc.background && sc.background.isColor ? sc.background.clone() : sc.background };
       const seen = new Set();
       const add = (o) => { if (!o || seen.has(o)) return; seen.add(o); k.objs.push(o); k.mw.push(Float64Array.from(o.matrixWorld.elements)); k.vis.push(o.visible); };
       sc.traverse(add);
@@ -171,6 +194,10 @@ try {
           const others = [];
           for (const [name, a] of Object.entries(o.geometry.attributes)) if (a.isInstancedBufferAttribute) others.push([name, a, a.array.slice()]);
           k.inst.push([o, o.count, o.instanceMatrix.array.slice(), o.instanceColor ? o.instanceColor.array.slice() : null, others]);
+        }
+        if (drawable(o) && o.geometry) {
+          for (const [name, a] of Object.entries(o.geometry.attributes)) if ((!a.isInstancedBufferAttribute || !o.isInstancedMesh) && !a.isInterleavedBufferAttribute) k.geo.push([o, name, a, a.version, a.array.byteLength]);
+          if (o.geometry.isInstancedBufferGeometry && !o.isInstancedMesh) k.odd.push(o);
         }
         if (o.isLight) {
           if (o.target) add(o.target);
@@ -233,6 +260,7 @@ try {
           out.shapes = s.left.map((p) => ({ name: p.name, calls: p.calls, triangles: p.triangles, see: p.see, odd: p.odd }));
           out.sum = s.left.reduce((a, p) => [a[0] + p.calls, a[1] + p.triangles], [0, 0]);
           s.kept = snapshot(sc, s);
+          for (const row of s.kept.geo) row.push(row[2].array.slice());
           s.keptM = snapMats(sc, r);
           out.kept = { things: s.kept.objs.length, skinned: s.kept.skinned.length, morph: s.kept.morph.length, inst: s.kept.inst.length, lights: s.kept.lights.length, maps: s.kept.shadows.length };
           // C: every part on the snap's frame itself, by this frame's room.
@@ -258,6 +286,7 @@ try {
           lensDraw(r, sc, s, s.tg.D, only, s.first);
           // B: the kept world, this frame's maps.
           const live = snapshot(sc, s);
+          movedInst(s.kept, live);
           sc.matrixWorldAutoUpdate = false;
           put(s.kept);
           if (s.kept.back && s.kept.back.isColor && sc.background && sc.background.isColor) sc.background.copy(s.kept.back);
@@ -308,6 +337,19 @@ try {
           out.A = differ(s.px0, read(r, s.tg.A));
           out.A2 = differ(s.px0, read(r, s.tg.A2));
           out.moved = [...moved.entries()];
+          out.movedI = [...movedI.entries()];
+          {
+            const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+            const rows = [];
+            let places = 0, colours = 0, nColours = 0; const byName = new Map();
+            for (const [o, count, im, ic, others] of s.kept.inst) {
+              if (!shown(o)) continue;
+              rows.push(o); places += count * 64;
+              if (ic) { nColours++; colours += count * (ic.length / (im.length / 16)) * ic.BYTES_PER_ELEMENT; }
+              for (const [an, a, arr] of others) { const b = byName.get(an) ?? [0, 0]; b[0]++; b[1] += count * a.itemSize * arr.BYTES_PER_ELEMENT; byName.set(an, b); }
+            }
+            out.instKept = { shapes: rows.length, drawn: s.kept.inst.filter(([o]) => shown(o)).reduce((a, [, c]) => a + c, 0), places, nColours, colours, others: [...byName.entries()], odd: s.kept.odd.map((o) => path(o).split(" < ")[0]), geo: s.kept.geo.length };
+          }
           { let n = 0, bytes = 0; for (const k of s.keptM.values()) { for (const v of Object.values(k.props)) { n++; bytes += sizeOf(v); } for (const v of Object.values(k.uni)) { n++; bytes += sizeOf(v); } } out.keptM = [s.keptM.size, n, bytes]; }
           out.B = differ(s.px0, read(r, s.tg.B));
           out.D = differ(s.px0, read(r, s.tg.D));
@@ -330,6 +372,7 @@ try {
         drawerShown = new Set();
         sc.traverse((o) => { if (!drawable(o)) return; for (let p = o; p; p = p.parent) if (!p.visible) return; drawerShown.add(o); });
       }
+      if (!busy && !lensDrawOfTheDrawer && bound && !sc.overrideMaterial) { R = r; eyeSeen = [eyeCount.calls, eyeCount.triangles]; }
       const ret = wasAfter.apply(this, a);
       if (passive || busy || lensDrawOfTheDrawer || sc.overrideMaterial || !bound || handled === still) return ret;
       handled = still; busy = true;
@@ -347,6 +390,13 @@ try {
         still = f;
         out.stills.push([f, await v.still("eyes", f)]);
         if (!S || S.done) break;
+      }
+      if (S && S.done) {
+        // One still more with nothing done here: the eye's draw of the scene against the count that stands when the still is back.
+        passive = true; const f = out.stills.at(-1)[0] + 1; still = -3; eyeSeen = null;
+        await v.still("eyes", f);
+        passive = false;
+        out.after = { tick: f, eye: eyeSeen, whole: R ? [R.info.render.calls, R.info.render.triangles] : null };
       }
     } finally { scene.onAfterRender = wasAfter; }
     out.done = Boolean(S && S.done);
@@ -391,6 +441,11 @@ try {
       log(`MEASURED [${tier}] kept for A2: ${r.keptM[0]} materials of the scene's meshes, points and lines (shown or not), ${r.keptM[1]} numbers, colours, vectors and arrays, ${r.keptM[2]} B in all`);
       log(`MEASURED [${tier}] numbers of materials not as they stood on the snap's tick, in any frame that held a part: ${r.moved.length} on ${new Set(r.moved.map(([k]) => k.split(" | ")[0])).size} shapes' materials, ${r.moved.reduce((a, [, b]) => a + b, 0)} B in all`);
       for (const [name, [count, bytes, shapes]] of names) log(`MOVED [${tier}] ${name}: ${count} materials, ${bytes} B (${shapes.slice(0, 8).join(", ")}${shapes.length > 8 ? ", ..." : ""})`);
+      const ik = r.instKept;
+      log(`MEASURED [${tier}] the instanced shapes shown on the snap's tick: ${ik.shapes} with ${ik.drawn} instances drawn; places ${ik.places} B; colours of their own on ${ik.nColours} shapes, ${ik.colours} B; other numbers of their own: ${ik.others.length ? ik.others.map(([n, [c, b]]) => `${n} on ${c} shapes ${b} B`).join(", ") : "none"}; shapes with instanced numbers that are not instanced meshes: ${ik.odd.length ? ik.odd.join(", ") : "none"}`);
+      log(`MEASURED [${tier}] of the instanced shapes and of the shapes' own points (${ik.geo} lists of points and the like, by their version), not as on the snap's tick in any frame that held a part: ${r.movedI.length}, ${r.movedI.reduce((a, [, b]) => a + b[0], 0)} B in all; of them with numbers that differ ${r.movedI.filter(([, b]) => b[1] === "numbers differ").length}, ${r.movedI.filter(([, b]) => b[1] === "numbers differ").reduce((a, [, b]) => a + b[0], 0)} B`);
+      for (const [key, [bytes, how]] of r.movedI) log(`MOVED [${tier}] ${key}: ${bytes} B, ${how}`);
+      if (r.after && r.after.eye && r.after.whole) log(`MEASURED [${tier}] one still more, nothing drawn in parts (frame ${r.after.tick}): the eye's draw of the scene ${r.after.eye[0]} draws and ${r.after.eye[1]} triangles; the count that stands when the still is back ${r.after.whole[0]} and ${r.after.whole[1]}; so the still draws ${r.after.whole[0] - r.after.eye[0]} draws and ${r.after.whole[1] - r.after.eye[1]} triangles besides the scene`);
       if (r.E) log(`MEASURED [${tier}] E, ONE whole draw of the kept world on the frame after the snap's (tick ${r.E.tick}): with that frame's map ${H(r.E.later)}; with the kept map ${H(r.E.kept)}`);
     } else log(`NOT WHOLE [${tier}] after ${r.frames.length} frames`);
     if (r.bar5) log(`MEASURED [${tier}] BAR 5: each still with its part drawn after it against the same still on a second page with no parts: ${r.bar5.map(([f, n, of]) => `tick ${f * PER} ${n} px of ${of}`).join("; ")}`);
