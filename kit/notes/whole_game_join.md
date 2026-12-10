@@ -5977,3 +5977,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Third reader's END, 5:26:08 AM (STATED by him, MEASURED on his machine): browser group whole on bfa3d3fa, 2:19:23 to 5:25:42 AM, exit 1: 83 files (76 passed whole, 7 with failed rows), 347 rows, 323 passed, 9 failed, 15 expected failures, 0 skipped; all 9 on the named list, none off it; against the whole on ec9a27e2 0 rows new, 0 gone, 0 changed state. Reload rough passed at 4.62 s against 5 s (never called MET); tests/page.b4797-uploads 2 of 2. He began a second reading of the same whole at 5:27:27 AM (end about 8:33 AM).
 - So both wholes named in B5802 (1) are in: the back reader's unit whole (END 5:08 AM) and the third reader's browser whole (END 5:26 AM). No red row off the list in either. The lead's word is awaited for any lay; nothing laid; the tip stays 1713e7ab.
 - Clock read: 5:28:35 AM.
+
+### 5:31 AM MT, Dec 10: (1746) sent; the red rows' print for bfa3d3fa prepared ahead
+- (1746) to the lead: the film half's 14 stills, paths, px sizes, the px counts; both wholes in; I wait for the word under B5802 (1) and (4). Slip to own: the mail's head says 5:30 AM on a clock read of 5:29:31.
+- `kit/notes/whole_game_join_tools/red_rows.bfa3d3fa.print.txt`: prepared ahead for the day the tip moves to bfa3d3fa; 36 against 36, each row with its owner and its value on this hash; sent to no owner yet.
+- Clock reads: 5:29:31, 5:30:09 AM.

@@ -1,0 +1,60 @@
+RED ROWS BY NAME ON bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (Z129, the top of agent/whole-game-upper-unread-2), each with its owner. PREPARED AHEAD.
+Written by the joiner, clock read 5:30:09 AM MT, Dec 10, 2026, on the lead's B5419 (3). It is NOT the tip's print: the tip for main stays 1713e7ab4d53fb29803702c0f482b4a38b4666b4 (Z114) until the lead's word (B5802 (1)). It goes to the owners only when the tip moves to this hash.
+THE COUNT: 36 against 36. 27 unit rows red by value and 9 browser rows. The same 36 rows as on Z124 to Z128 (red_rows.c8063a7a.print.txt). Off the list: none in any of the three reads below.
+THE READS ON THIS HASH:
+ - MEASURED by me, in parts, 12 commands, 758 files (728 unit, 30 nights): 6,544 rows, 6,432 passed, 29 failed, 56 expected failures, 27 skipped. The 29: the 27 below, the placer row (recorded apart, B5761) and tests/tools.media's clip row (not readable for disk).
+ - STATED by the back reader (END 5:08:39 AM): `npx vitest run --project unit` in ONE run, 728 files, 6,329 rows, 6,213 passed, 28 failed, 56 expected failures, 32 skipped, 0 fell on time; the 28 are the 27 below and tests/tools.media's clip row.
+ - STATED by the third reader (END 5:26:08 AM): the browser group whole, 83 files, 347 rows, 323 passed, 9 failed, 15 expected failures, 0 skipped; the 9 are the browser rows below.
+Owner = the builder a ruling of the lead or the notes name as the row's mender; where none is named, the builder whose branch brought the row. Values of unit rows are from my read; values of browser rows are the third reader's (STATED).
+
+SAL'S HEAD (/root/head_try2_depth_six), 9 rows
+ 1. tests/scene.sal.lip-rim.test.ts, film: 3.19 mm against 3.
+ 2. tests/scene.sal.rough-lid-dots-and-crease.test.ts, B2474 (3)(a): rough R outer upper lid dark dot px 1 against 0.
+ 3. the same file, B2474 (3)(b): rough R rim p10 lum 129.6586 against at most 98.
+ 4. tests/head.sal-b4038-laugh-lower-row.test.ts, rough level: 0.207 against at least 0.25.
+ 5. the same file, rough seat: 0.226 against at least 0.25.
+ 6. tests/scene.sal.lid-rim.browser.test.ts line 259: blink_half eyeL(vR) rough 189.5 > film 174.2 + 15 (diff +15.3).
+ 7. tests/scene.sal.lower-lip-step.browser.test.ts line 313: film steepest 8-col fall 12 against 7.9.
+ 8. tests/scene.sal.b2701-iris-lower-arc.browser.test.ts line 193, film: notch 2 px on both eyes against 1 px.
+ 9. the same file, rough: eyeR notch 2 px against 1 px.
+
+THE FIRST MOUTH (/root/mouth_inside_builder), 3 rows
+10. tests/pipeline.mouth.bytes.test.ts, sal rough: the landed file's sha256 is not what his fit builds (B5191 (4): the refit comes as ONE commit).
+11. the same file, sal film: the same.
+12. tests/faces.sal-laugh-eye-arch.test.ts line 333, film: eyeL sag/w 0.05012 against 0.05.
+
+THE SECOND MOUTH (/root/mouth_builder_second), 1 row
+13. tests/scene.donnie.mouth-inside.test.ts, film: lower row 12 px against 19, 0.6316 against 0.58. (B5586 (1): stays red by name.)
+
+VINCE'S HEAD (/root/vince_head_second), 11 rows
+14 to 24. tests/faces.head.vince.test.ts: 11 rows (6 on one head tier, 5 on the other, as the file prints them).
+
+THE MEN (/root/generated_men_builder), 2 rows
+25. tests/men.pacestep.test.ts, Vince, cutting sip.1: '79 of 549' against '64 of 549'.
+26. the same file, Vince, cutting sip.2: '78 of 550' against '63 of 550'. (B5467 (4): both stay red by name.)
+
+THE TABLE (first /root/table_builder_twenty, second /root/table_builder_twentyone; B5629 (1): the shop's builder traces them), 2 rows
+27. tests/table.loosesteps.test.ts, rough, the whole night of seed 2: steps over 60 mm 2 against 0.
+28. tests/table.fansteps.test.ts, rough, the whole night of seed 2: steps over 60 mm 2 against 0. (B5178: no revert of ab14c7dc without the lead's word.)
+
+THE LIGHT (/root/world_light_m193), 3 rows
+29. tests/world.donnie.eyewhite.test.ts line 212, rough: 13.3 deg L_white lum 158.7 under L_lid lum 170.1.
+30. the same file line 227, film: 13.3 deg shaded-side drop -1.1 against 10.
+31. tests/shop.flareglow.browser.test.ts line 284, row (c): 0.604 against 0.35.
+
+THE PAGE (/root/page_dist_builder), 1 row
+32. tests/page.b3635-reload.test.ts line 379, film: 65.722 s against 5 s on a software-drawing machine.
+
+SAL'S SCENE (/root/sal_scene_second, B5755), 4 rows: row 1 of tests/scene.sal.idle-sipcut.test.ts in its four parts
+33. his right wrist: the first cut the row names, hand_R 78.8 mm.
+34. his left wrist: the first cut the row names, hand_L 102.9 mm.
+35. his right hold: hold R 76.8 mm.
+36. his left hold: hold L 104.5 mm.
+
+NOT IN THE 36, BY NAME:
+ - N1 tests/page.b3635-reload.test.ts, rough: passed in the third reader's whole at 4.62 s against 5 s (STATED); never called MET.
+ - T1 tests/table.steady-alloc and T2 tests/page.b4797-uploads film, red by turns (B5419 (4)): both read green on this hash (T1 in my tests/table. read, MEASURED; T2 in the third reader's whole, STATED). They stay on the list.
+ - tests/ui.placer-budget.test.ts, seed 1987 (B5761, recorded, not on the list): 5.892 ms against 2.0 side by side with 68 files; alone in nights 2 of 2. To be read alone once more right before any lay.
+ - tests/tools.media.test.ts, the clip row: NOT READABLE on my machine nor the back reader's (disk; work.freeDiskGb asks 5 GB). Last read by the third reader on 8fe04290, 32 of 32 (STATED); the file and tools/ unchanged from there to here.
+UNKNOWN, skipped by the files' own conditions on my machine (27 rows): tests/blender.sal 14, tests/look.clay 2, tests/look.lip 4, tests/look.rides 1, tests/look.winding 4, tests/pipeline-faces 1, tests/scene.vince.loading 1. The four rows of tests/scene.vince.actions and tests/scene.vince.body not read on the back reader's machine stand on my read alone (B5652 (4)).
+NOT READ on this hash by anyone: the nights whole in one run (17 of 30 night files ran in my unit commands side by side, 13 in a nights run of mine).
