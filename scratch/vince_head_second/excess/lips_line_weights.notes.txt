@@ -1,0 +1,16 @@
+lips_line_weights.notes.txt -- said in Report 225: by the head files alone (no draw, no page, no build), how far each of the join's rest weights
+BY ITSELF moves the places that matter to the lips' line, in mm, both tiers. Written before the tool is run.
+THE MOVE: mouth_read.py's posed(g, weights) - posed(g, {}) = the head file's own morph targets times the weight (model space, y up, z to the
+front; the page's bones and the head's turn are not in it; morphs add, so "all" is the sum).
+THE WEIGHTS (the join's presets.json faces.rest, read by me in the export): mouthFrownLeft 0.25, mouthFrownRight 0.3, mouthPressLeft 0.3,
+mouthPressRight 0.3, vince_toothpickBite 0.5. Rows: frown alone | press alone | bite alone | all (= C) | frown + bite (= P00) | frown + press (= B00).
+THE SETS OF PLACES (each tier's own):
+  U    the places that stand on the line's px at C (lips_line_places.py's: nearest corner of the triangle each cell shows)
+  UL   the head's line's own places not at the lower middle (class 1), within 12 mm of the middle
+  LL   the head's places at the lower middle (classes 2 and 3), within 12 mm of the middle
+  SH   the shaded places (class 0) within 12 mm of the middle
+PRINTED, one line a row and tier:  row | for U, UL, LL, SH: places, dy least, middle, greatest (mm, + up), dz middle (mm, + to the front)
+  | gap = middle height of UL - middle height of LL under the row (at rest printed first) | U over LL = least height of U - middle height of LL
+MEANINGS: dy of U or UL under 0 = the upper lip comes down; dy of LL over 0 = the lower lip comes up; the gap falling = the lips close.
+Also printed: every shape name of the head file that holds "Frown", "Press" or "Bite", and whether each of the five names is in the file.
+No bar is made, moved or reworded. No line is cut. Nothing is built on it. No word on how a state reads to the eye.
