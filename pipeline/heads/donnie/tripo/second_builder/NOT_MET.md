@@ -2033,3 +2033,37 @@ PX OF PLACE FROM THE SEAT, before and after (his file over 1 mm nearer (over 3 m
 
 STATED: b3 as worded does not meet bars 1 and 3. With no point added, 57 points do not carry our triangles onto his brows: 162 of
 his points stay over 3 mm off, at the outer ends of both brows. No bar is moved. b3 is not mended and not built again.
+
+### b3, bar 6 (B3311) and two reads beside it (2:53 AM MT, Dec 10)
+
+MEASURED (jobs 1027, 1028; `trial_b3_px_over_8_at_rest_from_the_seat.json`, `trial_b3_px_over_8_one_file_drawn_twice.json`,
+0 files differing): the standing film and b3, each fitted by the second mouth's tool of tree fs1 (fitted c2ba657f and ba86528d;
+they differ in 57 rows of the head's places alone, 176 bytes), drawn at rest from the seat on his page (c72fe573a, 0 files
+differing). Px differing by more than 8:
+
+| still | inside the brows' box | outside it | greatest outside |
+|---|---|---|---|
+| 26.3, drawer gl (box 680, 330 to 925, 385) | 714 | 223 | 20 |
+| 26.3, drawer ss | 724 | 212 | 20 |
+| 13.3, drawer gl (box 562, 210 to 1046, 320) | 3,367 | 542 | 18 |
+| 13.3, drawer ss | 3,375 | 529 | 18 |
+| one file (the standing) drawn twice, 26.3, gl | 0 | 0 | 0 |
+
+Bar 6 as written: not 0, on both drawers; so b3 is not ended by B3311's px. UNKNOWN: whether a reader sees it at 1x (no sheet).
+A FOUND THING, not in b3's bars as written: the px outside the brows' box lie in the picture's box 882, 656 to 953, 732 at 26.3,
+on the collar at his left under the jaw; there b3's px are darker (mean of red, green, blue 114.7 standing, 105.6 b3, by a read
+of my own on the two stills; inside the box 67.7 and 74.4). The reader carries the bar of B4605 (outside 0) and writes
+"withinTheBar false"; that bar was not written for b3. UNKNOWN: why 57 brow points change px on the collar (STATED as a guess,
+not read: the head's shadow's edge there).
+Still for the lead: `trial_b3_rest_26.3_gl_standing_then_trial_then_px_that_differ.png` (standing, b3, px that differ: grey
+over 0, black over 8, red over 16; picture's box 640, 300 to 1000, 760).
+
+THE TWO TRIANGLES TURNED OVER AT REST (bar 3), MEASURED by a read of my own on the two raw files:
+- triangle 700 of the draw head (points 7746, 7747, 7748; two moved by 2.94 and 1.14 mm), middle -42.7, 25.8, 21.4, on the
+  under side of his right brow: its normal went from (-0.19, -0.97, 0.15) to (0.15, 0.94, 0.29); against the mean of its points'
+  normals 0.86 before, -0.56 after; area 3.438 to 1.780 mm2.
+- triangle 4658 (points 7877, 7878, 7879; two moved by 3.47 and 3.16 mm), middle 61.3, 25.3, 8.5, on the under side of his left
+  brow's outer end: normal (0.07, -0.97, 0.23) to (0.01, 0.95, 0.30); against its points' normals 0.68 before, -0.22 after; area
+  0.312 to 0.237 mm2.
+- Of the 151 triangles holding a moved point, against their points' normals (dot under 0): 1 before, 3 after.
+STATED: both lie on the brow's under side, where the front points went forward and the back point stayed.

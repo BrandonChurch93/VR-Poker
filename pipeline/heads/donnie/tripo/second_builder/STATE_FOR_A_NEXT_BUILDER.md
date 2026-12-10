@@ -806,3 +806,6 @@ State at 12:29 PM MT, Dec 9:
   95th 1.90, bar 1.50); bar 3 RED (2 triangles turned over at rest by the tool's rule); bars 2 and 4 met; bar 5 not read; bar 6
   in job 1027 (fit over fs1, 8 stills at rest, px over 8). Records: trial_b3_*.json here. The trial file is in scratch alone
   (/dev/shm/t/b3.film.glb, 0517acc0); laid nowhere. Next queue number 1028.
+- 2:53 AM MT, Dec 10: b3's bar 6 read (jobs 1027, 1028): px over 8 inside the brows' box 714 (gl) and 724 (ss) at 26.3, 3,367 and
+  3,375 at 13.3; outside it 223 and 212 (on the collar at his left; why UNKNOWN); one file drawn twice 0. b3 stays RED on bars
+  1 and 3; bar 5 not read; not mended, not built again, laid nowhere. Stills /dev/shm/rr3/b3 (scratch). Next queue number 1029.
