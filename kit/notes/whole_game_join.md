@@ -5798,3 +5798,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Mails at 1:45 AM: (1735) to the lead with the two counts; the back reader HIGH (Z124 to Z128 named); the third reader low; the four rows once to the men's scenes' builder and Sal's scene's second builder.
 - Back reader (STATED), PART 1 of Z124 1:49 AM: the three new files 13 rows, 9 passed, 4 failed (2, 19, 2, 19 against 0), 0 skipped on his machine.
 - Clock reads: 1:50:33, 1:51:11, 1:51:14 AM.
+
+### 2:10 AM MT, Dec 10 — the table's and the shop's unit groups on bfa3d3fa; B5755
+
+- Lead's B5755 (2:05 AM): yes to the table's and the shop's groups on bfa3d3fa, "nothing laid meanwhile". "The four red parts of row 1 of Sal's idle sip-cut file are Sal's scene's builder's: he has that row's count in hand … and ONE scratch trial open under my word; you mend nothing there and lay nothing of his before I say so." Still not laid, each by his word alone: c999a1d6, Donnie's head 010bfedb and the second mouth's fit, the lip knee's three, fc8bc43c, f0098f2c, a7031c3e and 3b5bb935, d7e813f8, Sal's head 1c3a41e61. "Next after the two groups, with no wait on me: the next unit group of your own order that neither whole reader is on, named in your mail."
+- So the owner of rows 33 to 36 of the print red_rows.c8063a7a.print.txt is Sal's scene's builder (/root/sal_scene_second), by B5755; the print said "owner not named". Not rewritten; said here.
+- MEASURED on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (PR93): `--project unit tests/table.`: 85 files, 1,047 rows, 1,044 passed, 2 failed, 1 expected, 666.49 s; the two are tests/table.fansteps and tests/table.loosesteps, rough, the whole night of seed 2, steps over 60 mm 2 against 0 (rows 27 and 28 of the list, the same numbers as on 1713e7ab). tests/table.steady-alloc (red by turns): not red on this read. `--project unit tests/shop.`: 75 files, 958 rows, 950 passed, 0 failed, 8 expected, 338.47 s. Nothing red off the list.
+- PR94 placed and taken 02:10:33 (copy n27_prio.keep94): on bfa3d3fa `--project unit tests/hands.`, then `--project unit tests/world. tests/ui. tests/room.`. Unit files at bfa3d3fa by vite.config.ts's lists: 839 test files, 726 unit, 30 nights, 83 browser.
+- Third reader (STATED), 1:59 AM: 55 of 83 files ended on ec9a27e2; 9 failed rows, all named.
+- Clock reads: 1:56:23, 2:00:53, 2:05:24, 2:05:40, 2:10:01, 2:10:36 AM.

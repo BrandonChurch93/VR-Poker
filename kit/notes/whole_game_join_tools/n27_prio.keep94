@@ -1,0 +1,4 @@
+stamp "PR94 begins: the unread top bfa3d3fa81434d2aed95b7bc658c187efdcc04c9: tests/hands. unit, then tests/world. tests/ui. tests/room. unit (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t75_top_hands_u unit tests/hands.
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t75_top_wur_u unit tests/world. tests/ui. tests/room.
+stamp "PR94 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"

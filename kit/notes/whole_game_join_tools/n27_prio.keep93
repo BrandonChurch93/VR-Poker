@@ -1,0 +1,4 @@
+stamp "PR93 begins: the unread top bfa3d3fa81434d2aed95b7bc658c187efdcc04c9: tests/table. unit, then tests/shop. unit (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t75_top_table_u unit tests/table.
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t75_top_shop_u unit tests/shop.
+stamp "PR93 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
