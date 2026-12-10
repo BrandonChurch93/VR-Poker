@@ -1,0 +1,67 @@
+RED ROWS BY NAME ON THE TIP 1713e7ab4d53fb29803702c0f482b4a38b4666b4 (Z114, agent/whole-game-upper), each with its owner.
+Written by the joiner, clock read 11:27:44 PM MT, Dec 9, 2026, on the lead's B5419 (3), (4) and B5692 (1). The tip before it: 8fe0429016da0429fdcc70a0376ad766f72d3a67 (Z103), 34. Before that: 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 (Z100), 34; b8802e5d0a104063ec30605b29b1f86af05ce748 (Z92), 36.
+COUNT: 32 red by name (23 unit and nights, 9 browser), 1 row named NOT MET that read green (counted apart), 2 red by turns. Against 36: 32 (the lead's B5629 (1): Z114 stands at 32 against 36).
+WHAT THE TIP STANDS ON, each read by its own hash (the lead's B5692 (1)):
+ - the back reader's END on 1713e7ab (10:19 PM MT, his words, STATED to me): tsc 0, build exit 0; the owed-green files 8 files, 45 of 45; the men's set (tests/men. tests/scene.vince. tests/scene.donnie. tests/scene.men., unit and nights) 94 files, 718 rows, 679 passed, 3 failed, 31 expected, 5 skipped; tests/table. (unit and nights) 85 files, 1,047 rows, 1,044 passed, 2 failed, 1 expected; the 5 red rows on the named list. Four rows of tests/scene.vince.actions (2) and tests/scene.vince.body (2) were NOT READ on his machine (out/work/vince absent there); they stand on the joiner's read alone (MEASURED: passed in my run on 1713e7ab, `npx vitest run --project unit tests/men. tests/scene.vince. tests/scene.donnie. tests/scene.men.`, 94 files, 718 rows, 683 passed, 3 failed, 31 expected, 1 skipped).
+ - the third reader's browser group whole on b581e6db7d37679ff6d6a1959c96f95dabb93501 (Z113), ended 11:08 PM MT (his words, STATED to me): 83 files, 347 rows, 323 passed, 9 failed, 15 expected, 0 skipped, 10,948.31 s; the nine on the list by name; one row fewer red than on 8fe04290.
+ - tests/tools.media.test.ts alone on 8fe04290 by the third reader (11:10 PM MT, STATED to me): 1 file, 32 of 32, 38.29 s; the row of line 814 passed.
+ - NOT READ on 1713e7ab by that very hash: the browser group whole. The third reader's whole on ec9a27e2ba1d8164518e97f553549f33794ae3fd (Z115; begun 11:11:57 PM MT, end about 2:14 AM MT, STATED) is the read that will speak for it. Z115 differs from Z114 in 2 browser test files only.
+ - NOT READ on 1713e7ab by that very hash: the unit whole and the nights whole. The back reader's last unit whole is on 8fe04290 (721 files, 6,307 rows, 24 failed, STATED); above it he read each link's own groups (Z106 to Z114). The joiner read 19 nights files each alone on Z113 b581e6db, all exit 0 so far (18 ended at this print).
+Owner = the builder a ruling of the lead or the notes name as the row's mender; where none is named, the builder whose branch brought the row.
+
+SAL'S HEAD (/root/head_try2_depth_six), 9 rows
+ 1. tests/scene.sal.lip-rim.test.ts, film: lower-lip vertices part 3.19 mm against 3. (Carried from the unit whole on 8fe04290.)
+ 2. tests/scene.sal.rough-lid-dots-and-crease.test.ts, B2474 (3)(a): rough R outer upper lid dark dot px 1 against 0. (Carried.)
+ 3. the same file, B2474 (3)(b): rough R rim p10 lum 129.6586 against at most 98. (Carried.)
+ 4. tests/head.sal-b4038-laugh-lower-row.test.ts, rough level 0.207 against 0.25. (Carried.)
+ 5. the same file, rough seat 0.226 against 0.25. (Carried.)
+ 6. tests/scene.sal.lid-rim.browser.test.ts line 259: rough 189.5 > film 174.2 + 15 (diff +15.3). Read red on b581e6db.
+ 7. tests/scene.sal.lower-lip-step.browser.test.ts line 313: F1.03 f124 film fall 12 against 7.9. Read red on b581e6db.
+ 8. tests/scene.sal.b2701-iris-lower-arc.browser.test.ts line 193, film: notch 2 px against 1. Read red on b581e6db.
+ 9. the same file, rough: eyeR notch 2 px against 1. Read red on b581e6db.
+
+THE FIRST MOUTH (/root/mouth_inside_builder), 3 rows
+10. tests/pipeline.mouth.bytes.test.ts, sal rough (B5191 (4): the refit comes as ONE commit). (Carried.)
+11. the same file, sal film. (Carried.)
+12. tests/faces.sal-laugh-eye-arch.test.ts line 333, film: eyeL sag/w 0.05012 against 0.05. Read red on b581e6db.
+
+THE SECOND MOUTH (/root/mouth_builder_second), 1 row
+13. tests/scene.donnie.mouth-inside.test.ts, film: lower row 12 px against 19, 0.6316 against 0.58. Read red on 1713e7ab. (B5586 (1): stays red by name; mover the link 8bee29fb, the faces' b0fb0ddf, STATED.)
+
+VINCE'S HEAD (/root/vince_head_second), 11 rows
+14 to 24. tests/faces.head.vince.test.ts: 11 rows (6 on the film head, 5 on the rough head). Read red on Z113 and Z115 by the back reader and on Z115 by me (tests/faces. is not touched by Z114).
+
+THE MEN (/root/generated_men_builder), 2 rows
+25. tests/men.pacestep.test.ts, Vince, cutting sip.1: '79 of 549' against '64 of 549'. Read red on 1713e7ab.
+26. the same file, Vince, cutting sip.2: '78 of 550' against '63 of 550'. Read red on 1713e7ab. (B5467 (4): both stay red by name.)
+
+THE TABLE (first /root/table_builder_twenty, second /root/table_builder_twentyone; B5629 (1): the shop's builder /root/shop_wire_builder traces them), 2 rows
+27. tests/table.loosesteps.test.ts line 234, rough, the whole night of seed 2: steps over 60 mm 2 against 0. Read red on 1713e7ab.
+28. tests/table.fansteps.test.ts line 433, rough, the whole night of seed 2: steps over 60 mm 2 against 0. Read red on 1713e7ab.
+    (First red link 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c, the men's a093d006; code commit ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1. B5178: no revert without the lead's word.)
+
+THE LIGHT (/root/world_light_m193), 3 rows
+29. tests/world.donnie.eyewhite.test.ts line 212, rough: L_white lum 158.7 < L_lid lum 170.1. Read red on b581e6db.
+30. the same file line 227, film: shaded-side drop -1.1 against at least 10. Read red on b581e6db.
+31. tests/shop.flareglow.browser.test.ts line 284, row (c): 0.604 against at most 0.35 (0.614 on 8fe04290; mover the light's 34fcb834; B5191 (3)). Read red on b581e6db.
+
+THE PAGE (/root/page_dist_builder), 1 row
+32. tests/page.b3635-reload.test.ts line 379, film: reload committed after 66.635 s against 5 s on a software-drawing machine (63.841 s on 8fe04290). Read red on b581e6db.
+
+OFF THE LIST SINCE THE TIP BEFORE, 2 rows (each read green by a reader, not taken off by my own word)
+ - tests/scene.sal.laugh-flap.browser.test.ts line 259 (was row 12, the first mouth): green 1 of 1 in the third reader's whole on b581e6db; green by me on Z113 (flapPx 0), from the faces' MEND 865287750930d91090698f2f0d51f76e8e187970 on Z111 342a35bf.
+ - tests/scene.sal.b707-sip-look.test.ts, the longest list of befores (was row 34, Sal's scene's second builder): his row 143265887db45184ab68309a08434954254c4519 on Z109 590df9d0 replaced it; read green on Z109 and Z113 by the back reader and by me.
+
+NAMED NOT MET, counted apart (not one of the 36)
+N1. tests/page.b3635-reload.test.ts line 622, rough: passed in the third reader's whole on b581e6db, 4.81 s against 5 s (4.34 s on 8fe04290, 5.111 s on 4e2fcf66). Never called MET. Owner: the page.
+
+RED BY TURNS, 2 (they stay on the list as red until an owner says why they turn)
+T1. tests/table.steady-alloc.test.ts line 1115. On 1713e7ab: not among the 2 failed rows of the back reader's tests/table. read (85 files, 1,047 rows) nor of mine (`--project unit tests/table.`, 85 files, 1,047 rows, 1,044 passed, 2 failed). Owner: the first table.
+T2. tests/page.b4797-uploads.test.ts, film row. 2 of 2 in the third reader's whole on b581e6db (349.0 s for the file). Owner: the page.
+
+WAS UNKNOWN, NOW READ
+U1. tests/tools.media line 814: read by the third reader alone on 8fe04290, 32 of 32, the row passed in 22,084 ms (STATED to me). Not read on 1713e7ab by that hash. MEASURED: `git diff --name-only 8fe04290 1713e7ab -- tests/tools.media.test.ts tools/` prints 0 files.
+
+BY OWNER: Sal's head 9; the first mouth 3; the second mouth 1; Vince's head 11; the men 2; the table 2; the light 3; the page 1. Sum 32.
+THE NUMBER: 36 on Z92, 34 on Z100, 34 on Z103, 32 on Z114.
+ABOVE THIS TIP, by this list and not by a whole: Z115 ec9a27e2, Z119 fd65c337 and Z120 5cbfe834 of the unread line stand at the same 32 (no link of them names a mend of a listed row; the back reader's ENDs on Z115 and Z119 and his PART 1 on Z120 read nothing red off the list).

@@ -1,0 +1,58 @@
+Made and model files that differ between the tip 8fe0429016da0429fdcc70a0376ad766f72d3a67 (Z103) and the link of the unread line 1713e7ab4d53fb29803702c0f482b4a38b4666b4 (Z114), each with the first-parent links of the unread line that touch it (B4567 (2)). Written by the joiner after the clock read 11:27:44 PM MT, Dec 9, 2026.
+Commands: `git diff --name-only 8fe0429016da0429fdcc70a0376ad766f72d3a67 1713e7ab4d53fb29803702c0f482b4a38b4666b4` (20 files); dropped by the method of the earlier prints: tests/ (5 files), src/*.ts (5 files), kit/ (2 files), pipeline/faces/ tools and words (3 files), vite.config.ts (1 file). Left: 4 files.
+
+MEASURED: the made and model files that differ, each with its mover:
+
+pipeline/look/film-lab-record.json  (1 file changed, 1 insertion(+), 1 deletion(-))
+  02fe0f47180c68b45b07aad629247844cedd7550 Join's own (upper line, unread): the film record made again by node tools/record-film-lab.mjs on 342a35bf, after the faces' MEND 86528775 moved src/scenes/sal/built/man.ts (one line: that file's sha)
+
+public/assets/ui/portrait-sal.png  (1 file changed, 0 insertions(+), 0 deletions(-))
+  b581e6db7d37679ff6d6a1959c96f95dabb93501 Join's own (upper line, unread): two made files made again by command on 02fe0f47 after the faces' MEND 86528775 (B1222 (2)): src/scenes/sal/built/headsteps.json (npm run sal:headsteps) and public/assets/ui/portrait-sal.png (node tools/render-portraits.mjs)
+
+src/scenes/sal/built/headsteps.json  (1 file changed, 5 insertions(+), 5 deletions(-))
+  b581e6db7d37679ff6d6a1959c96f95dabb93501 Join's own (upper line, unread): two made files made again by command on 02fe0f47 after the faces' MEND 86528775 (B1222 (2)): src/scenes/sal/built/headsteps.json (npm run sal:headsteps) and public/assets/ui/portrait-sal.png (node tools/render-portraits.mjs)
+
+src/scenes/sal/built/places.json  (1 file changed, 2 insertions(+), 2 deletions(-))
+  342a35bf1000b03cb11a1f2c9c26e9300c6f9e32 Merge the faces' MEND 86528775 (agent/faces-b5520-mouth-hold-lift, laid UNREAD on a merge of its own; one commit over dee0aaa7: src/faces/names.ts, src/faces/head.ts, src/scenes/sal/built/man.ts, src/scenes/sal/built/places.json): Sal's +3.0 degree cigar lift carried on the mouth's hold
+
+Movers by name:
+ - src/scenes/sal/built/places.json: changed inside the faces' MEND 86528775 (link Z111 342a35bf1000b03cb11a1f2c9c26e9300c6f9e32). The join's made-files command on 02fe0f47 (which runs sal:places) moved two other files and not this one, so the join's own Z113 does not hold it.
+ - pipeline/look/film-lab-record.json: made again by node tools/record-film-lab.mjs as the join's own Z112 02fe0f47180c68b45b07aad629247844cedd7550; mover the faces' MEND 86528775 (src/scenes/sal/built/man.ts).
+ - src/scenes/sal/built/headsteps.json and public/assets/ui/portrait-sal.png: made again by command as the join's own Z113 b581e6db7d37679ff6d6a1959c96f95dabb93501; mover the faces' MEND 86528775.
+
+No head model file (.glb) differs between the two: `git diff --name-only 8fe0429016da0429fdcc70a0376ad766f72d3a67 1713e7ab4d53fb29803702c0f482b4a38b4666b4 | grep -c '\.glb'` prints 0. So no head file is laid by this move and no made file that names a head's hash had to be made again (B5064 (4)).
+
+All 20 files that differ:
+  kit/notes/men_follow_hand_bars3.txt
+  kit/notes/men_follow_hand_bars4.txt
+  pipeline/faces/b5280_sal_rest_cigar_bars.md
+  pipeline/faces/compose_b5361_sal_cigar_sheet.py
+  pipeline/faces/render_b5361_sal_cigar_sheet.mjs
+  pipeline/look/film-lab-record.json
+  public/assets/ui/portrait-sal.png
+  src/faces/head.ts
+  src/faces/names.ts
+  src/scenes/men/reach.ts
+  src/scenes/sal/built/headsteps.json
+  src/scenes/sal/built/man.ts
+  src/scenes/sal/built/places.json
+  src/shop/flare3d.ts
+  tests/faces.sal-cigar-mouth-hold.test.ts
+  tests/men.followhand.test.ts
+  tests/scene.sal.b707-sip-look.test.ts
+  tests/scene.sal.smoke-track.test.ts
+  tests/shop.flarewall.browser.test.ts
+  vite.config.ts
+
+The 9 first-parent links of 8fe0429016da0429fdcc70a0376ad766f72d3a67..1713e7ab4d53fb29803702c0f482b4a38b4666b4 (`git log --first-parent --format='%H %s'`):
+  1713e7ab4d53fb29803702c0f482b4a38b4666b4 Join (upper line, unread): the men's follow, fourth form, df55e7ef laid on a merge of its own, as ONE commit by its builder's naming (scratch/generated_men_builder-follow4-restack, four commits over a093d006: two note
+  b581e6db7d37679ff6d6a1959c96f95dabb93501 Join's own (upper line, unread): two made files made again by command on 02fe0f47 after the faces' MEND 86528775 (B1222 (2)): src/scenes/sal/built/headsteps.json (npm run sal:headsteps) and public/assets/ui/portrait-s
+  02fe0f47180c68b45b07aad629247844cedd7550 Join's own (upper line, unread): the film record made again by node tools/record-film-lab.mjs on 342a35bf, after the faces' MEND 86528775 moved src/scenes/sal/built/man.ts (one line: that file's sha)
+  342a35bf1000b03cb11a1f2c9c26e9300c6f9e32 Merge the faces' MEND 86528775 (agent/faces-b5520-mouth-hold-lift, laid UNREAD on a merge of its own; one commit over dee0aaa7: src/faces/names.ts, src/faces/head.ts, src/scenes/sal/built/man.ts, src/scenes/sal/built/
+  60c2bb435faa649219f7f3a09b13e65ac50839a6 Merge the faces' TEST dee0aaa7 (agent/faces-b5520-mouth-hold-lift, laid UNREAD on a merge of its own; four commits over ce45fe8e: the three of b0c5eb43, Sal's +3.0 degree cigar lift in src/faces/names.ts and the guard
+  590df9d0ace8cbca5087ed9b4c2d475ec0d61d6b Merge Sal's scene's TEST 14326588 (agent/sal2-befores-row, a row alone, laid UNREAD on a merge of its own): tests/scene.sal.b707-sip-look.test.ts, the befores row reads the thing itself (B5479 (1), way (a)); the new r
+  0a86b76c96e5e2ba983af3a197e615af6c3314d5 Merge Sal's scene's TEST 02a89579 (agent/sal2-fan-row, a row alone, laid UNREAD on a merge of its own): tests/scene.sal.smoke-track.test.ts, the fan's end read from the world inside 16 steps
+  f37f95b1fc39d84a144dffe11a1a9d3095a84efc Merge the shop's MEND cdef0924 (agent/shop-flare-wall, laid UNREAD): the struck flare no longer washes the far wall, src/shop/flare3d.ts alone (+17 -4: glareM 3.2 to 1.6, hazeShade 0.25)
+  f2f7deedd05198bc72dbadfee3509ddadc927128 Merge the shop's TEST 02a0dcbc (agent/shop-flare-wall, three TEST commits 1d8e54bf, 2006d1e7, 02a0dcbc, laid UNREAD before their mend): tests/shop.flarewall.browser.test.ts new, the flare's far wall H1 and H5 and the 
+
+Of the film record, MEASURED at this print: `bash /tmp/reccheck.sh 1713e7ab4d53fb29803702c0f482b4a38b4666b4` prints 'named 15 differ 0'.
