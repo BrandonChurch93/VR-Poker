@@ -1,0 +1,88 @@
+before: the carried rough ad91a0d7, VT95r 27ea6640
+3:14:40 AM before o0: root 816 MB, /dev/shm 2678 MB, load 0.22, memory 5490 MB
+b4read.py o0: VT95r 27ea6640 against the carried rough ad91a0d7
+   the widest speech, 13.3 degrees: the carried rough's k3_c13 (sha256 51b69176b96f20e8) against VT95r's lmB_r13 (sha256 51b69176b96f20e8): px that differ at all 0 of 921600
+   the laugh's peak, 13.3 degrees, the control: k5_c13 (sha256 ff37016d89e8d15a) against itself: 0 px; VT95r's still there is lmB_r13 (sha256 4733c975fa640526), (1280, 720)
+   the widest speech, 70 degrees: the carried rough's k3_c70 (sha256 26882cc589148714) against VT95r's lmB_r70 (sha256 26882cc589148714): px that differ at all 0 of 921600
+   the laugh's peak, 70 degrees, the control: k5_c70 (sha256 36cbb1bf79adf35f) against itself: 0 px; VT95r's still there is lmB_r70 (sha256 f65ca1128e0e1e24), (1280, 720)
+b4read.py o0: (O0) the pairs are one tree's: [0, 0, 0, 0] (all 0 asked): MET
+3:14:40 AM before o1: root 816 MB, /dev/shm 2678 MB, load 0.22, memory 5500 MB
+b4read.py o1: VT95r 27ea6640 against the carried rough ad91a0d7
+   ==== THE WIDEST SPEECH; rough, the carried rough: sha256 ad91a0d7, 6240 rows, 10302 triangles
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   ==== THE LAUGH'S PEAK; rough, the carried rough: sha256 ad91a0d7, 6240 rows, 10302 triangles
+   THROUGH: 7.2 px in area on 16 px of the still (5 px half or more), in 1 lumps; by part: lining 7.2
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.20 px in area on 3 px (0 half or more; the greatest share 8 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   ==== THE WIDEST SPEECH; rough, VT95r: sha256 27ea6640, 6240 rows, 10302 triangles
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+   ==== THE LAUGH'S PEAK; rough, VT95r: sha256 27ea6640, 6240 rows, 10302 triangles
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+b4read.py o1: (O1) bar 4's eight counts: the carried rough [0, 0, 0, 0, 16, 0, 3, 0] (the control: 0, 0, 0, 0, 16, 0, 3, 0 asked: right); VT95r [0, 0, 0, 0, 0, 0, 0, 0] (all 0 asked): MET
+3:14:47 AM before o23: root 816 MB, /dev/shm 2678 MB, load 0.28, memory 5504 MB
+b4read.py o23: VT95r 27ea6640 against the carried rough ad91a0d7
+   posed at the laugh by the files: rows whose place differs [6178]; row 6178: 3.5000 mm, direction [-0.908, +0.294, -0.300]; triangles that hold row 6178: 10: [10210, 10212, 10213, 10295, 10296, 10297, 10298, 10299, 10300, 10301], kinds [6] (6 lining)
+==== the laugh's peak, close (13.3 degrees): the carried rough's still k5_c13, VT95r's lmB_r13
+   the box of the row's triangles x 709..809, y 338..544; cells of them nearest: the carried rough 115 on 16 px, VT95r 0 on 0 px; px with such a cell by either lay 16; within 3 px of one 130 (x 753..760, y 366..382)
+   the control of this tool's THROUGH: the carried rough 16 px (5 by half or more; 7.2 px in area) at x 756..757, y 369..379; VT95r 0 px (bar4s.py's own print reads 16, 5 and 7.2 on the carried rough and 0 on VT95r)
+   px that differ at all 19; by over 2 of 255 in any byte 19 (x 753..757, y 370..384; greatest 148); of those within 3 px of a cell of the row's triangles 18; ELSEWHERE 1 at x 753..753, y 384..384: (753, 384) by 21
+   in luminance: VT95r DARKER by over 2 on 4 px (x 753..754, y 380..384); lighter by over 2 on 15 px (x 756..757, y 370..379); darker px that are px of the carried rough's THROUGH 0; lighter px that are 15
+   the carried rough's THROUGH px: on its own still mean [165, 115, 98], the 5 by half or more [119, 61, 49]; on VT95r's still the same px mean [204, 163, 145]; the 111 px within 3 px of them that do not differ: mean [201, 156, 138]
+   darker px (754, 380): the carried rough [203, 164, 146], VT95r [188, 144, 126], luminance -18.9; within 3 px of the row's cells: yes; VT95r's lay at 1,024 cells: showing skin 1024; the row's triangles lie on 1024 cells, behind the nearest by 1.69 to 6.16 mm (middle 3.20; within 0.1 mm 0, within 0.5 mm 0); on the carried rough's lay they lie on 1024 cells, -0.91 to +4.31 mm from the nearest; as a share of the THROUGH px's colour laid over the carried rough's px: 0.194, off by 1.4 of 255 at most
+   darker px (754, 381): the carried rough [202, 163, 146], VT95r [187, 144, 126], luminance -18.2; within 3 px of the row's cells: yes; VT95r's lay at 1,024 cells: showing skin 1024; the row's triangles lie on 1024 cells, behind the nearest by 1.39 to 4.62 mm (middle 3.19; within 0.1 mm 0, within 0.5 mm 0); on the carried rough's lay they lie on 1024 cells, -0.72 to +2.71 mm from the nearest; as a share of the THROUGH px's colour laid over the carried rough's px: 0.192, off by 1.5 of 255 at most
+   darker px (754, 382): the carried rough [202, 164, 146], VT95r [204, 152, 132], luminance -9.2; within 3 px of the row's cells: yes; VT95r's lay at 1,024 cells: showing skin 1024; the row's triangles lie on 1024 cells, behind the nearest by 1.69 to 4.21 mm (middle 3.51; within 0.1 mm 0, within 0.5 mm 0); on the carried rough's lay they lie on 1024 cells, -0.41 to +0.74 mm from the nearest; as a share of the THROUGH px's colour laid over the carried rough's px: 0.090, off by 9.5 of 255 at most
+   darker px (753, 384): the carried rough [199, 160, 142], VT95r [182, 140, 121], luminance -19.4; within 3 px of the row's cells: NO; VT95r's lay at 1,024 cells: showing skin 1024; the row's triangles lie on 1024 cells, behind the nearest by 2.81 to 5.66 mm (middle 3.74; within 0.1 mm 0, within 0.5 mm 0); on the carried rough's lay they lie on 1024 cells, +0.66 to +3.29 mm from the nearest; as a share of the THROUGH px's colour laid over the carried rough's px: 0.213, off by 1.3 of 255 at most
+==== the laugh's peak, from the seat (70 degrees): the carried rough's still k5_c70, VT95r's lmB_r70
+   the box of the row's triangles x 641..679, y 346..401; cells of them nearest: the carried rough 3 on 1 px, VT95r 0 on 0 px; px with such a cell by either lay 1; within 3 px of one 49 (x 656..662, y 359..365)
+   the control of this tool's THROUGH: the carried rough 1 px (0 by half or more; 0.2 px in area) at x 659..659, y 362..362; VT95r 0 px (at 16 cells a px here; bar4s.py's seat count is at 64 cells a px in its own box)
+   px that differ at all 5; by over 2 of 255 in any byte 5 (x 659..659, y 361..366; greatest 24); of those within 3 px of a cell of the row's triangles 4; ELSEWHERE 1 at x 659..659, y 366..366: (659, 366) by 24
+   in luminance: VT95r DARKER by over 2 on 1 px (x 659..659, y 361..361); lighter by over 2 on 4 px (x 659..659, y 362..366); darker px that are px of the carried rough's THROUGH 0; lighter px that are 1
+   the carried rough's THROUGH px: on its own still mean [187, 141, 122], the 0 by half or more [0, 0, 0]; on VT95r's still the same px mean [190, 143, 124]; the 45 px within 3 px of them that do not differ: mean [154, 104, 88]
+   darker px (659, 361): the carried rough [208, 160, 140], VT95r [194, 140, 121], luminance -18.7; within 3 px of the row's cells: yes; VT95r's lay at 1,024 cells: showing skin 527, skin behind the lips 497; the row's triangles lie on 1024 cells, behind the nearest by -1.99 to 6.87 mm (middle 2.54; within 0.1 mm 368, within 0.5 mm 409); on the carried rough's lay they lie on 1024 cells, -2.50 to +4.44 mm from the nearest; as a share of the THROUGH px's colour laid over the carried rough's px: 0.099, off by 6.6 of 255 at most
+b4read.py o23: (O2) px that differ by over 2 ELSEWHERE: close 1, seat 1 (0 and 0 asked): NOT MET
+b4read.py o23: (O3) px DARKER on VT95r by over 2 in luminance: close 4, seat 1 (0 and 0 asked; forecast NOT MET close with 4, MET seat): NOT MET
+3:14:48 AM before o4: root 816 MB, /dev/shm 2678 MB, load 0.34, memory 5503 MB
+b4read.py o4: VT95r 27ea6640 against the carried rough ad91a0d7
+      read103.py p3s: THE TRIAL: rough VT95r 27ea6640; the base the carried rough ad91a0d7
+      THE BASE: the carried rough ad91a0d7, its still k5_c70 (sha256 36cbb1bf79adf35f): the box x 585..680, y 340..400; all-lining px 141, not judged 0; pale px 7 at x 644..654, y 362..373: (654, 362), (644, 372), (645, 372), (646, 372), (647, 372), (645, 373), (646, 373)
+      THE TRIAL: rough VT95r 27ea6640, its still lmB_r70 (sha256 f65ca1128e0e1e24): the box x 585..680, y 340..400; all-lining px 141, not judged 0; pale px 7 at x 644..654, y 362..373: (654, 362), (644, 372), (645, 372), (646, 372), (647, 372), (645, 373), (646, 373)
+      read103.py p3s: (U5) (P3s) on rough at the laugh's peak from the seat: the trial 7 px (7 or fewer asked; it stays NOT MET by name above 0), the base 7; on the trial alone 0: MET
+      read103.py black laugh 13.3: THE TRIAL: rough VT95r 27ea6640; the base the carried rough ad91a0d7
+      THE BASE: the carried rough ad91a0d7, its still k5_c13 (sha256 ff37016d89e8d15a): the box x 375..791, y 299..487 (at 70 degrees x 596..665, y 350..381); the mouth's field 20141 px; under luminance 12: 0; of [0, 0, 0]: 0; of [0, 0, 0] in the whole box, field or not: 0
+      THE TRIAL: rough VT95r 27ea6640, its still lmB_r13 (sha256 4733c975fa640526): the box x 375..791, y 299..487 (at 70 degrees x 596..665, y 350..381); the mouth's field 20124 px; under luminance 12: 0; of [0, 0, 0]: 0; of [0, 0, 0] in the whole box, field or not: 0
+      read103.py black: (U5) px of [0, 0, 0] in the mouth's field, laugh, 13.3 degrees: the trial 0, the base 0 (no more than the base's asked): MET
+      read103.py black laugh 70: THE TRIAL: rough VT95r 27ea6640; the base the carried rough ad91a0d7
+      THE BASE: the carried rough ad91a0d7, its still k5_c70 (sha256 36cbb1bf79adf35f): the box x 596..665, y 350..381 (at 70 degrees x 596..665, y 350..381); the mouth's field 629 px; under luminance 12: 1; of [0, 0, 0]: 1: (603, 361); of [0, 0, 0] in the whole box, field or not: 1
+      THE TRIAL: rough VT95r 27ea6640, its still lmB_r70 (sha256 f65ca1128e0e1e24): the box x 596..665, y 350..381 (at 70 degrees x 596..665, y 350..381); the mouth's field 628 px; under luminance 12: 1; of [0, 0, 0]: 1: (603, 361); of [0, 0, 0] in the whole box, field or not: 1
+      read103.py black: (U5) px of [0, 0, 0] in the mouth's field, laugh, 70 degrees: the trial 1, the base 1 (no more than the base's asked): MET
+      read103.py lay (CONTROL): THE CONTROL: the carried rough against itself ad91a0d7; the base the carried rough ad91a0d7
+      (U1) the widest speech, close: px with a cell of the lower teeth 3340 in 3 groups; the row 3189 px; px apart from the row 151 at x 572..737, y 543..554
+      (U1) the laugh's peak, close: px with a cell of the lower teeth 1763 in 2 groups; the row 1738 px; px apart from the row 25 at x 662..670, y 451..455
+      read103.py lay: (U1) the rule (P6) on rough by the lay: 151 px at the widest speech (0 asked; 151 on the base), 25 px at the laugh's peak (25 or fewer asked; 25 on the base; above 0 it stays NOT MET by name): NOT MET
+      read103.py lay: THE TRIAL: rough VT95r 27ea6640; the base the carried rough ad91a0d7
+      (U1) the widest speech, close: px with a cell of the lower teeth 3340 in 3 groups; the row 3189 px; px apart from the row 151 at x 572..737, y 543..554
+      (U1) the laugh's peak, close: px with a cell of the lower teeth 1763 in 2 groups; the row 1738 px; px apart from the row 25 at x 662..670, y 451..455
+      read103.py lay: (U1) the rule (P6) on rough by the lay: 151 px at the widest speech (0 asked; 151 on the base), 25 px at the laugh's peak (25 or fewer asked; 25 on the base; above 0 it stays NOT MET by name): NOT MET
+b4read.py o4: (O4) VT95r no greater than the carried rough: (P3s) at the laugh from the seat 7 against 7 (on VT95r alone 0); px of [0, 0, 0] in the mouth's field at the laugh, close 0 against 0, seat 1 against 1; (P6) by the lay, the widest speech 151 against 151, the laugh's peak 25 against 25: MET (the rows stay NOT MET by name above 0)
+3:14:57 AM before o5: root 816 MB, /dev/shm 2678 MB, load 0.39, memory 5494 MB
+b4read.py o5: VT95r 27ea6640 against the carried rough ad91a0d7
+   posed at the laugh by the files: rows whose place differs [6178]; row 6178: 3.5000 mm, direction [-0.908, +0.294, -0.300]; triangles that hold row 6178: 10: [10210, 10212, 10213, 10295, 10296, 10297, 10298, 10299, 10300, 10301], kinds [6] (6 lining)
+   row 6178's step between the two files at the laugh: 3.5000 mm; scaled in memory on the carried rough (the share 0 is the carried rough, 1 is VT95r's place); the darker px of the close stills read here: 4
+   share 0.00 (0.00 mm): the laugh's four counts THROUGH 16, PAST BACK 0, at the seat's size 3 and 0; on the darker px the row's triangles lie behind the nearest by at least (mm): (754, 380) -0.88, (754, 381) -0.70, (754, 382) -0.39, (753, 384) 0.68
+   share 0.50 (1.75 mm): the laugh's four counts THROUGH 6, PAST BACK 0, at the seat's size 1 and 0; on the darker px the row's triangles lie behind the nearest by at least (mm): (754, 380) -0.06, (754, 381) 0.23, (754, 382) 0.57, (753, 384) 1.83
+   share 0.60 (2.10 mm): the laugh's four counts THROUGH 3, PAST BACK 0, at the seat's size 0 and 0; on the darker px the row's triangles lie behind the nearest by at least (mm): (754, 380) 0.09, (754, 381) 0.39, (754, 382) 0.73, (753, 384) 2.01
+   share 0.70 (2.45 mm): the laugh's four counts THROUGH 2, PAST BACK 0, at the seat's size 0 and 0; on the darker px the row's triangles lie behind the nearest by at least (mm): (754, 380) 0.25, (754, 381) 0.55, (754, 382) 0.90, (753, 384) 2.20
+   share 0.80 (2.80 mm): the laugh's four counts THROUGH 0, PAST BACK 0, at the seat's size 1 and 0; on the darker px the row's triangles lie behind the nearest by at least (mm): (754, 380) 0.40, (754, 381) 0.72, (754, 382) 1.07, (753, 384) 2.38
+   share 0.90 (3.15 mm): the laugh's four counts THROUGH 0, PAST BACK 0, at the seat's size 0 and 0; on the darker px the row's triangles lie behind the nearest by at least (mm): (754, 380) 0.59, (754, 381) 0.88, (754, 382) 1.24, (753, 384) 2.57
+   share 1.00 (3.50 mm): the laugh's four counts THROUGH 0, PAST BACK 0, at the seat's size 0 and 0; its places against VT95r's: 0.000000 mm at most; on the darker px the row's triangles lie behind the nearest by at least (mm): (754, 380) 1.73, (754, 381) 1.43, (754, 382) 1.76, (753, 384) 2.84
+   share 1.25 (4.38 mm): the laugh's four counts THROUGH 0, PAST BACK 0, at the seat's size 0 and 0; on the darker px the row's triangles lie behind the nearest by at least (mm): (754, 380) 3.00, (754, 381) 3.35, (754, 382) 3.60, (753, 384) 4.09
+   share 1.50 (5.25 mm): the laugh's four counts THROUGH 0, PAST BACK 0, at the seat's size 0 and 0; on the darker px the row's triangles lie behind the nearest by at least (mm): (754, 380) 3.25, (754, 381) 3.61, (754, 382) 3.86, (753, 384) 5.33
+   share 2.00 (7.00 mm): the laugh's four counts THROUGH 0, PAST BACK 0, at the seat's size 0 and 0; on the darker px the row's triangles lie behind the nearest by at least (mm): (754, 380) 3.73, (754, 381) 4.11, (754, 382) 4.38, (753, 384) 5.89
+b4read.py o5: done (no bar; a share of 1 or less is no file but VT95r's own entry scaled; over 1 is a greater entry)
+after: the carried rough ad91a0d7, VT95r 27ea6640; 3:15:10 AM the end
