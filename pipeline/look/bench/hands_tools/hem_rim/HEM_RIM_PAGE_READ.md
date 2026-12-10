@@ -275,3 +275,37 @@ MEASURED by the bars' own tool (hem_bars.py), one line a cuff; W by hand on ours
 - With a lip the peak reads inside the copies' span at each of the 5 places. The shade's place reads at the copies'
   far end or 0.001 of W past it (0.011 against 0.010), with or without a lip; half a px at this size.
 - band400.py is pushed here as it was run for the table of two outlines (its second run printed the same lines).
+
+## Added 11:37 MT: read (a) of B5943: the profile across the hem beside the copies' eleven (prof.py, t_prof.txt)
+
+MEASURED. The median luma across the hem over the cuff's own median, at 22 steps of 0.005 W from 0.070 W in from
+the edge to 0.035 W out past it, by the bars' own walk. The copies' eleven cuffs give a least and a most at each
+step; ours is read at frames 400 (both cuffs), 833 and 1500 (right cuff), both tiers: 8 places as it stands, and
+15 with a lip (film at frame 833 with the lip 0.08 was read at 10:42 and its still cleared). Film at frames 833 (lip
+0.06) and 1500 were drawn for this (hf4.sh; the null 0 px both times; tf4_833.txt, tf4_1500.txt) and rough at frame
+833 drawn again for its profile (0 px). t_prof.txt holds every row whole.
+
+| where | the copies' eleven | ours as it stands (8 places) | ours with a lip (15) |
+|---|---|---|---|
+| 0.070 W in | 0.80 to 0.89 | 0.95 to 1.05: over by 0.06 to 0.16 | 0.97 to 1.01: over by 0.08 to 0.12 |
+| 0.055 to 0.065 W in | 0.73 to 1.00 | 0.97 to 1.15: over at 8 of 8 rows by 0.01 to 0.15 | 0.97 to 1.06: over at 15 of 15 rows by 0.01 to 0.07 |
+| 0.040 to 0.050 W in | 0.75 to 1.18 | 1.09 to 1.25: over at 6 of 8 by 0.02 to 0.10 | 1.01 to 1.20: over at 5 of 15 by 0.01 to 0.05 |
+| 0.030 W in | 1.14 to 1.28 | 1.08 to 1.15: under at 6 of 8 by 0.01 to 0.07 | 1.22 to 1.33: over at 6 of 15 by 0.02 to 0.04 |
+| 0.015 to 0.025 W in | 1.18 to 1.38 | 0.83 to 1.07: under by 0.16 to 0.35 | 1.16 to 1.42: over at 7 of 15 by 0.01 to 0.07; under at 1 by 0.02 |
+| 0.005 to 0.010 W in | 0.94 to 1.37 | 0.65 to 0.84: under by 0.19 to 0.29 | 0.95 to 1.23: inside |
+| the edge | 0.65 to 0.90 | 0.52 to 0.63: under by 0.02 to 0.13 | 0.66 to 0.83: inside |
+| 0.005 to 0.035 W out | 0.26 to 0.97 | inside at every step | inside but for +0.01 to +0.02 at one step on 3 rows |
+
+Red first:
+- As it stands our bright band lies 0.040 to 0.045 W in (its peak 1.13 to 1.25) and the cuff falls from there to the
+  edge: 0.83 to 1.07 where the copies' rim stands at 1.18 to 1.38, 0.65 to 0.75 at 0.005 W in where they stand at
+  0.94 to 1.26, 0.52 to 0.63 at the edge itself where they stand at 0.65 to 0.90. The same on both tiers and at the
+  three frames; film reads 0.03 to 0.09 lower than rough across the band.
+- Further in than the rim the copies hold a dark line that ours does not: at 0.070 W in their most is 0.89 and ours
+  reads 0.95 to 1.05 as it stands and 0.97 to 1.01 with a lip, at every row. What that line is in the copies (a
+  seam's fold, the stitch row's shade) I have not read. No bar names it.
+- With a lip the rim's steps (0.035 W in to the edge) read inside the copies' span at 4 of 15 rows (the lip 0.06:
+  the left cuff at frame 400 on both tiers, film at frames 833 and 1500); 10 read over the copies' most by 0.01 to
+  0.07 at one step or more (every row of the lip 0.08 on rough; 0.06 on rough's right cuff at the three frames), 1
+  under by 0.02 (the lip 0.08 on film's left cuff at frame 400). A step counts when it lies more than 0.005 outside.
+- Out past the edge (the shade and the sleeve) ours reads inside the copies' span as it stands at every step.
