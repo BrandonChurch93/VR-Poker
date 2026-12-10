@@ -1,0 +1,1 @@
+{"T":600,"ticks":800,"thing":"nothing; a road flare is struck on tick 540 and burns at the snap","rows":[{"tick":30,"presses":["shop.buy:camera"]},{"tick":40,"presses":["shop.buy:flare"]},{"tick":540,"presses":["shop.use:{\"item\":\"flare\",\"kind\":\"strike\"}"]},{"tick":600,"presses":["shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"]}]}

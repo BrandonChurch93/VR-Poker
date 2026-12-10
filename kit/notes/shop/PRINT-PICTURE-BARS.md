@@ -398,3 +398,69 @@ line is in src/scenes/table/bought.ts, the first table's, and waits on the lead'
 
 Seen red (the row uncommitted on 6172cdd8, /tmp/fg/lv/pp.p15red.txt, 239.6 s): 2 failed, 16 passed of 18;
 "px of the print's picture that are the snap's own print: expected 54220 to be +0" on rough and on film.
+
+## P16. THE LENS'S DRAW IS SPREAD OVER FRAMES (the lead's B5656 and B5672, Dec 9, 2026; written 10:35 PM MT by the clock, before any row and before any line of the build)
+
+The road is ruled: kit/notes/shop/LENS-SPREAD-WORDS.md as written, with its four MEASURED AFTER sections. The
+numbers under these bars are reads by a scratch tool (spread.mjs) on the unpushed merge 194942c1; nothing of the
+build has been read against any of them.
+
+Words. T: the snap's tick. The snap's frame: the first frame drawn that meets the row in time (P2). A part: the
+shapes of the lens's draw that are drawn in one frame. Whole: every shape of the lens's draw has been drawn once.
+The one-frame draw: the row's own draw of the room through the lens on the snap's frame (P1's), with what the
+drawer leaves out left out. The page file's count: the renderer's count that stands when a still is back (the
+scene and everything else the frame draws) and that frame's part added.
+
+P16.1 EVERY FRAME WITHIN THE BARS, on the rough tier. From the snap's frame to the frame the target is whole,
+each frame's count by the page file is no more than budgets.rough's 100 draws and 200,000 triangles. The room a
+part may take is what is left after everything the frame draws: the bars less the larger of this frame's scene
+and the frame before's whole count less the drawer's own part (B5672 (3)). The standing line of P9, P14 stays:
+no other still of the 180 ticks after the snap is over budgets.rough. With this the snap's frame itself comes
+under the bars (today 111 draws and 273,788 triangles: NOT MET by name until this row is green).
+
+P16.2 FORM A AS THE COUNT (B5672 (1)). Each shape is drawn once; the parts' draws and triangles, summed, are one
+whole draw; it begins on the snap's frame; it is of the world as it stood on the snap's tick. A snap pressed 90
+ticks after one that worked makes no row and no part.
+  THE LINE OF P9, P14 ON TICKS, WORDED ANEW (B5672 (1), Dec 9, 2026): "the lens's draws begin on each snap's
+  frame, met in time; the parts fall on that frame and on the frames after it within the bar of no more than 5
+  frames; no draw of the lens falls on any other tick."
+  THE OLD LINE, REPLACED BY THE LEAD'S WORD B5672 (1) ON DEC 9, 2026, and kept here: "one lens's draw on the
+  snap's frame and none on any other"; in the row, "the ticks of the lens's draws: each snap's frame met in
+  time, and no other". It is not a bar moved after a read: nothing of the build has been read against it.
+  The drawer's own tool tells every tick a part was drawn on, and each part's draws and triangles; it is not
+  bent to fit a row.
+
+P16.3 THE PICTURE IS OF ONE TICK. The target when whole against the one-frame draw of the snap's tick: 0 px of
+262,144 differ, on four nights: the test's night; the held night (the right hand holds the camera, snap on 622);
+the lamp-out night (the lamp's chain pulled on T + 3); and a night on which a road flare burns at the snap
+(B5672 (2): struck on tick 540, the snap on 600). What is kept of the snap's tick for it (B5656 (1), B5672):
+the world's places, the lamp's map, every number of every material the lens draws, the instances' own numbers,
+and every list of a drawn shape whose count of writes has moved since the drawer first saw it. No list of
+names anywhere. If the flare's night is not held at 0 px it is NOT MET by name and mailed at once.
+  P1 then reads the target at the frame it is whole (the words file, ruled). P2, P7, P10, P11, P12 keep their
+  words. P15 stays as it is, a red row on scratch, the first table's to turn (B5656 (4)).
+
+P16.4 NO MORE THAN 5 FRAMES, on the rough tier, with the drawer's own shapes (reads: 5 on the test's night, 3 on
+the held night).
+  ON FILM, my default, named: budgets.rough is the rough tier's bar and a film still draws the room 16 times;
+  there is no frame's bar to spread under. On film the whole draw is one part on the snap's frame, by the same
+  code with no room's limit, so the film's rows keep their frames. P16.3's 0 px is asked on film too.
+
+P16.5 THE EYE'S PICTURE IS UNTOUCHED. Each still that holds a part, drawn a second time straight after, is the
+same px as its first drawing, 0 differing; a frame drawn a second time draws no part. And P13 stands.
+
+P16.6 THE PAPER (words file (c), ruled). The picture's share is held at 0 until the target is whole: at every
+still from the snap's frame to the one before the whole one, the still is the same still with the fields left
+out, 0 px differing; from the whole frame on the share is what the row's two ticks give (P6's sum, unchanged).
+The drawer's tool tells both: the row's share by its ticks, and the share the field is drawn with.
+
+P16.7 NOTHING MADE AFTER THE SNAP'S FRAME. P8 and P10 as they stand. What the keeping needs that one snap did not
+make before: a second map for each light that casts, made once (the first snap that light casts on) and on the
+snap's frame itself, never on a later frame; rooms for the kept numbers, which are not the renderer's.
+
+P16.8 THE MS, PRINTED, NOT YET BARRED (B5656 (2)). On rough and on film: the ms of each frame's part with its
+keeping and handing back, beside the ms of a draw of the scene. A bar is proposed after the print and ruled by
+the lead. Headset: UNKNOWN from this machine (B5305).
+
+Order: this file pushed; then the rows, each seen red on 194942c1 before a line of src/shop changes; then the
+build in src/shop alone.
