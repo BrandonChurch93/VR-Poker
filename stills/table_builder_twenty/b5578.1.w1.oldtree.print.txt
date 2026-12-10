@@ -1,0 +1,11 @@
+B5578 (1), W1 on the tree as it is (8cf78da0 = 15e565a9 and the rows; no warm let go), MEASURED in Node, read alone, one run at a time; Headset: UNKNOWN.
+The first let go of a fresh process (tests/table.potletwarm.child.ts night 2), ms, five processes a run:
+run 1: 1.3973 1.4315 1.4333 1.4339 1.5983 
+run 2: 1.5012 1.4348 1.5056 1.3917 1.4233 
+run 3: 1.3556 1.4254 1.3724 1.5770 1.5004 
+run 4: 1.3410 1.3867 1.4301 1.4696 1.4808 
+run 5: 1.4833 1.4329 1.4221 1.4007 1.3819 
+run 6: 1.4702 1.7186 1.4591 1.3628 1.8330 
+Over 2.0 ms: 0 of 30. Least 1.3410, most 1.8330. The rows were not seen red.
+Read before, in another form (a vitest worker, tool zz_potletms, the first of five nights in one process): 3.1848, 1.4999, 1.5391.
+Beside the group on 8cf78da0 (read beside other work): 1.3734 1.3069 1.4756 1.4380 1.7966 : 0 of 5 over. In all 0 of 35.

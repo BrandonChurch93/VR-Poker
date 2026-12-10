@@ -1,0 +1,43 @@
+B5578 (2): the third row of tests/table.pothand.test.ts with what it guards undone, on a copy of 8cf78da0, not committed.
+== UNDONE A: index.ts takes anew whatever the hand names and does not hold (the diff, then the run)
+diff --git a/src/scenes/table/index.ts b/src/scenes/table/index.ts
+index 0e10524a8..4efdd1296 100644
+--- a/src/scenes/table/index.ts
++++ b/src/scenes/table/index.ts
+@@ -387,8 +387,8 @@ export const system: System = {
+           // (The bowl of peanuts let go over its seat by a hand that stood until this tick is put, not thrown: queries.ts, putAtSeat.)
+           if (!sent || !releaseTo(things, was.holds, sent, heads)) release(things, was.holds, putAtSeat(things, was.holds, v, thrown.record), w, heads);
+         }
+-        if (hand.holds !== null) hold(things, hand.holds, side, grip);
+       }
++      if (hand.holds !== null && things.list.find((g) => g.id === hand.holds)?.heldBy !== side) hold(things, hand.holds, side, grip);
+       // A held thing that meets the rail on this tick: one "struck" row (queries.ts, readStruck; B2817 (6)). Read before it is carried there.
+       if (hand.holds !== null) readStruck(things, hand.holds, grip, safeTick, clock.tickHz, Math.round(handsTuning.knockAgainSeconds * clock.tickHz), was.holds !== hand.holds);
+       // (The hand's own step on this tick goes with it: a hand that jitters at a man's seat's axis, things.ts, HELD_AT_AXIS.)
+14:     ✓ night.first, seed 2, the world alone: taken, it is told once as grabbed on the pot; let go 40 ticks later, standing still, it goes back to the heap place it was taken from, no step over 50 mm, never at rest outside the ring; the seats' dollars are the game's at the hand's end  4077ms
+15:     ✓ night.first, seed 2, the world alone: kept until the pot is pushed, the table ends the hold on one tick and tells it in one row, and the piece's way begins on the tick after; no piece of the pot is on a way while a hand holds it; the seats' dollars are the game's at the hand's end  2956ms
+16:     × the table's own step, no night: a hand that still names the piece on every tick after the table ended its hold at the pot's push takes nothing: in no hand on any tick after, no row grabbed told of it, never where the hand is, and at rest on the winner's pile as his 107ms
+18:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+21:AssertionError: P3: the table ended the hold on the tick of the push: expected 'right' to be null // Object.is equality
+40:AssertionError: (c) in no hand on any tick after the ending: expected [ 'tick 82: held by right', …(4) ] to deeply equal []
+65:AssertionError: (c) never where the hand is after the ending: expected [ 'tick 84: where the hand is', …(4) ] to deeply equal []
+90:AssertionError: (c) it came to rest: expected -1 to be greater than 0
+103:      Tests  1 failed | 2 passed (3)
+== UNDONE B: carry's check that this side holds the thing taken out (the diff, then the run)
+diff --git a/src/scenes/table/queries.ts b/src/scenes/table/queries.ts
+index e99fe1344..c10a6742d 100644
+--- a/src/scenes/table/queries.ts
++++ b/src/scenes/table/queries.ts
+@@ -274,7 +274,7 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
+   const safeGrip: Pose = { p: grip.p, q: qUnit(grip.q) };
+   if (id === FAN_ID) return void poseFan(things, "You", safeGrip, side, heads);
+   const t = thingById(things, id);
+-  if (!t || t.heldBy !== side) return;
++  if (!t) return;
+   // A single card is held as a fan of one: its face to the holder. Everything else turns with the hand.
+   const pose = isCard(t) ? fanCardPose(safeGrip, 0, 1) : safeGrip;
+   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
+13: ✓ |unit| tests/table.pothand.test.ts (3 tests) 6790ms
+14:     ✓ night.first, seed 2, the world alone: taken, it is told once as grabbed on the pot; let go 40 ticks later, standing still, it goes back to the heap place it was taken from, no step over 50 mm, never at rest outside the ring; the seats' dollars are the game's at the hand's end  3923ms
+15:     ✓ night.first, seed 2, the world alone: kept until the pot is pushed, the table ends the hold on one tick and tells it in one row, and the piece's way begins on the tick after; no piece of the pot is on a way while a hand holds it; the seats' dollars are the game's at the hand's end  2849ms
+18:      Tests  3 passed (3)
