@@ -14,8 +14,9 @@ So the two px are the edge line's ordinary px. NO form; NO build. My forecast (b
 - Every edge px reads under its px below (45.3 to 46.9) and, but for one, over its px above (42.8 to 43.7; at (687, 504) the px above reads 44.0
   and the edge px 43.7).
 - The line that RESULT_f99.md gave as STATED ("they are the tongue's own edge px, darker than any all-tongue px because the rule's all-tongue px
-  leave the edge line out") is now MEASURED on VT102f: (T2s)'s ring held 55 all-tongue px, least 44.7; the whole edge line but 2 px ((648, 502)
-  and (649, 502), 44.8) reads under that.
+  leave the edge line out") is now MEASURED on VT102f: (T2s)'s ring held 55 all-tongue px, least 44.7; of the 21 edge px, 16 read 44.4 or
+  under, 3 read 44.7 and 2 read 44.8. (This file's first writing, at cf720571, said "the whole edge line but 2 px reads under that"; the print
+  does not bear that out for the 3 px at 44.7. Set right before the mail.)
 
 ## What stands, and what is the lead's
 - **(T2s) stays NOT MET by name at 2 px.** It is not worded again and no bar is moved. It was my own bar; its ring left the edge line out (owned in
