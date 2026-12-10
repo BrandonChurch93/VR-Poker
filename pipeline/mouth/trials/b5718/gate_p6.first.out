@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5718/gate_p6.py", line 14, in <module>
+    g0 = M.load(V101); j = g0["json"]; at = [x for x in j["meshes"] if x.get("name") == "head"][0]["primitives"][0]["attributes"]; NRM = g0["acc"](at["NORMAL"]).astype(float)[ROWS]; NRM /= np.linalg.norm(NRM, axis=1, keepdims=True); P0 = g0["head"]["P"]; a = j["accessors"][at["POSITION"]]
+         ^
+NameError: name 'M' is not defined

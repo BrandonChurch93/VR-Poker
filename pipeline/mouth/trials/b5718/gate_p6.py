@@ -5,11 +5,14 @@ The carried film VT101f 80d6a64d is read; in memory the rest place of the 8 gums
   (i)  the lay's own count of (P6) at the widest speech close and the laugh's peak close (p6depth.py's count, pale2.py's lay, 16 cells a px);
   (ii) bar4s.py itself, word for word, run on the moved places: THROUGH and PAST BACK, both poses, close and at the seat's size.
 The gate HOLDS at an amount when (i) reads 0 px and 0 px and every count of (ii) reads 0 px. The amount of the trial is the least that holds.
-Beside, no rule: rows at a moved row's rest place that are not moved (a seam would open there); px whose lay changes, and where."""
+Beside, no rule: rows at a moved row's rest place that are not moved (a seam would open there); px whose lay changes, and where.
+ONE MEND before any number was read: the first run stopped at line 14 (NameError: M; gate_p6.first.out): mouth_read is imported inside bar4s.py's own
+namespace, not here. The one line added: the import below. Nothing else changed."""
 import sys, os, io, math, re, contextlib, numpy as np
 from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__)); P2 = f"{HERE}/../b5700"; src = open(f"{P2}/pale2.py").read().replace('os.path.dirname(os.path.abspath(__file__))', repr(P2)); exec(src[:src.index("STILLS = (")])
 V101 = "/dev/shm/mi/vt101/VT101f/vince-head.film.glb"; ROWS = np.array([23933, 23934, 23939, 23940, 24071, 24072, 24077, 24078]); S = 4; CE = np.array([((i + 0.5) / S, (j + 0.5) / S) for j in range(S) for i in range(S)]); E8 = np.ones((3, 3), bool)
+sys.path.insert(0, "/dev/shm/mi/vh2"); import mouth_read as M
 KEY = 'h = g["head"]\n'; assert SRC.count(KEY) == 1 and HEAD.count(KEY) == 1; PATCH = 'h = g["head"]; h["P"][MOVE_ROWS] += MOVE_STEP\n'
 g0 = M.load(V101); j = g0["json"]; at = [x for x in j["meshes"] if x.get("name") == "head"][0]["primitives"][0]["attributes"]; NRM = g0["acc"](at["NORMAL"]).astype(float)[ROWS]; NRM /= np.linalg.norm(NRM, axis=1, keepdims=True); P0 = g0["head"]["P"]; a = j["accessors"][at["POSITION"]]
 same = [int(((np.abs(P0 - P0[q]).max(1) < 1e-7).sum()) - 1) for q in ROWS]; tri = g0["head"]["T"]; held = np.isin(tri, ROWS).any(1); part = g0["head"]["part"]
