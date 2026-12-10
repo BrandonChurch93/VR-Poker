@@ -1,0 +1,7 @@
+skin points in the box 121; left unread by t2_whosestep.py: 27
+paired by the skin picture's place in all four files: 18 of 27; not paired: 9
+   at rest: the newer fit moved them from its input by 0.064 to 0.954 mm; the older fit by 0.064 to 0.954 mm; the two inputs apart by at most 0.0000 mm; the two fitted files apart by at most 0.0000 mm
+   the step of jawOpen: the fitted files, newer less older: differs at 18, the most 6.487 mm, mean 3.389
+   the head's own files, newer less older: differs at 18, the most 6.487 mm, mean 3.389
+   what the fits add to the change (the first less the second): over 0.001 mm at 0, the most 0.000 mm, mean 0.000
+   each fit against its own input, the step of jawOpen: the older fit changes it at 18 points, the most 1.908 mm; the newer at 18, the most 1.908 mm
