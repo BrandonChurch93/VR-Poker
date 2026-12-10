@@ -1,0 +1,25 @@
+THE TRIAL'S ADDED CALLS BY KIND (the cost's red line, the lead's B5702 THREE). Written 2026-12-10 00:03 MT.
+On the trial 9e098956bdee5bcdac8c26c4fdcfb128607a9099 (not offered, not named) with one probe file laid (probes/zz.costkind.test.ts.txt): a count on the commit plus
+one probe file, not a proof. tsc 0; 1 passed (1), 36 s. Seed 2, the first 24,000 ticks, every whole-step drawing of each man alone, rough, timed once.
+A call of lookPaced is counted "under a kept look" when the last world handed on by worldUnderLook carried a look that began on another tick than the look that is on.
+
+  COST costkind | Vince seed 2 ticks to 24000 | 6000 whole-step drawings, 1.043 ms a drawing
+  KIND costkind | Vince | steps 1-34|no call under a kept look | 873 drawings | 2.235 ms a drawing | 1951 ms in all | calls of lookPaced 20764, of them under a kept look 0 | worldUnderLook 22576, with a kept look 864 | lookAsOf 432, gave an older look 432, gave none 0
+  KIND costkind | Vince | steps 1-34|some call under a kept look | 861 drawings | 3.191 ms a drawing | 2748 ms in all | calls of lookPaced 32230, of them under a kept look 12396 | worldUnderLook 33952, with a kept look 14118 | lookAsOf 11967, gave an older look 11967, gave none 0
+  KIND costkind | Vince | steps 35 on|no call under a kept look | 4266 drawings | 0.366 ms a drawing | 1561 ms in all | calls of lookPaced 0, of them under a kept look 0 | worldUnderLook 8532, with a kept look 0 | lookAsOf 0, gave an older look 0, gave none 0
+  COST costkind | Donnie seed 2 ticks to 24000 | 6000 whole-step drawings, 1.373 ms a drawing
+  KIND costkind | Donnie | steps 1-34|no call under a kept look | 1401 drawings | 1.887 ms a drawing | 2644 ms in all | calls of lookPaced 33330, of them under a kept look 0 | worldUnderLook 36250, with a kept look 1010 | lookAsOf 505, gave an older look 505, gave none 0
+  KIND costkind | Donnie | steps 1-34|some call under a kept look | 1618 drawings | 2.828 ms a drawing | 4576 ms in all | calls of lookPaced 56722, of them under a kept look 24534 | worldUnderLook 59958, with a kept look 27770 | lookAsOf 23260, gave an older look 23260, gave none 0
+  KIND costkind | Donnie | steps 35 on|no call under a kept look | 2981 drawings | 0.341 ms a drawing | 1018 ms in all | calls of lookPaced 0, of them under a kept look 0 | worldUnderLook 5962, with a kept look 0 | lookAsOf 0, gave an older look 0, gave none 0
+
+READ, MEASURED:
+  Vince: 12,396 of his 52,994 calls of lookPaced are under a kept look, all in 861 of 6,000 drawings; those 861 cost 3.191 ms each and 2,748 ms of 6,260 in all.
+         The other 873 drawings of steps 1 to 34 cost 2.235 ms each. Against the full walk the trial has 10,602 calls more (52,994 against 42,392, lookskept.trial.c9.txt).
+  Donnie: 24,534 of his 90,052 calls are under a kept look, all in 1,618 of 6,000 drawings; those cost 2.828 ms each and 4,576 ms of 8,238 in all. The other 1,401
+         drawings of steps 1 to 34 cost 1.887 ms each. Against the full walk the trial has 21,016 calls more (90,052 against 69,036).
+  lookAsOf gave an older look 12,399 times (Vince) and 23,765 times (Donnie) and never none.
+  Steps 35 on: no call of lookPaced, 0.366 and 0.341 ms a drawing.
+THE CAUSE AS FAR AS COUNTED: the added seconds are the reads made under a kept look: the calls so made (12,396 and 24,534) cover the calls added over the full walk
+  (10,602 and 21,016), and the drawings that hold them cost 0.94 to 0.96 ms more than the other drawings of steps 1 to 34.
+NOT COUNTED: how many of those reads are the walk read on before the look's change and how many the turn before read under the kept look; what a drawing of the full
+  walk cost on the same 861 and 1,618 drawings; the cost of worldUnderLook's own copy of the world (65,060 and 102,170 calls in these 24,000 ticks). No mend is named.
