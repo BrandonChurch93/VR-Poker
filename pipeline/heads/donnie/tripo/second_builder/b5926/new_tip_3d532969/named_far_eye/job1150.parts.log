@@ -1,0 +1,10 @@
+parts named.gl named.ss start 2:52:48 PM free 2788 MB
+named.gl exit 0 2:53:33 PM
+tip.gl.named 657a61c8 3d532969 dark 82 set inside 0 of them over lum 100 0 []
+tip.gl.standing ecafd11e bfa3d3fa dark 82 set inside 0 of them over lum 100 0 []
+PART named.gl done 2:53:33 PM
+named.ss exit 0 2:56:36 PM
+tip.ss.named 657a61c8 3d532969 dark 82 set inside 0 of them over lum 100 0 []
+tip.ss.standing ecafd11e bfa3d3fa dark 82 set inside 0 of them over lum 100 0 []
+PART named.ss done 2:56:36 PM
+trees: j3 0 main-tracked 0 files differing; free 2788 MB; parts named.gl named.ss done 2:56:36 PM

@@ -585,3 +585,10 @@ picture's left.
     mended, nothing committed to the tip, no bar moved.
     So, with points 44 to 53: on 3d532969 every row of my B5910 read is drawn again on both drawers and reads as on
     bfa3d3fa, but the NAMED film file's far eye row (fe.rule.named), which is not drawn there.
+
+55. (2:57 PM MT, Dec 10; job 1150, 228 s; MEASURED) The far eye row of the film file 657a61c8 on the scratch tree of the tip at
+    3d532969, gl and swiftshader, by the row's own rule in the box 496,381,512,396: dark 82 on both drawers, of them over
+    lum 100: 0; beside it the standing film file's still drawn on bfa3d3fa (not drawn again): dark 82, 0. Set leaf by leaf
+    beside the committed reports of bfa3d3fa (b5910/): 2 reports of 2, 26 leaves each, the only leaf that differs is the
+    page's commit word. Reports: b5926/new_tip_3d532969/named_far_eye/. A read; no head file changed; nothing laid.
+    So every row of my B5910 read is now drawn again on 3d532969 on both drawers and reads as on bfa3d3fa.

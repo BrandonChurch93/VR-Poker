@@ -1,0 +1,35 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/reports_beside_their_committed_ones_leaf_by_leaf.py",
+ "old": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/b5910",
+ "new": "/dev/shm/g/b10",
+ "rows": [
+  {
+   "report": "fe.rule.named.gl.json",
+   "leaves": 26,
+   "leavesThatDiffer": 1,
+   "wordsOfTheDrawThatDiffer": 0,
+   "first": [
+    {
+     "path": "rows/tip.gl.named/pageCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ],
+   "wordsOfTheDraw": []
+  },
+  {
+   "report": "fe.rule.named.ss.json",
+   "leaves": 26,
+   "leavesThatDiffer": 1,
+   "wordsOfTheDrawThatDiffer": 0,
+   "first": [
+    {
+     "path": "rows/tip.ss.named/pageCommit",
+     "old": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+     "new": "3d532969e4cbbdee711ac2e2ff9962a75e84be64"
+    }
+   ],
+   "wordsOfTheDraw": []
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+job 1150 start 2:52:48 PM free 2788 MB; j3 3d532969e, 0 files differing
+parts done 2:56:36 PM; j3 0 files differing; main-tracked 0 files differing
+   fe.rule.named.gl.json leaves 26 ; that differ 1 ; words of the draw that differ 0
+       rows/tip.gl.named/pageCommit : bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 -> 3d532969e4cbbdee711ac2e2ff9962a75e84be64
+   fe.rule.named.ss.json leaves 26 ; that differ 1 ; words of the draw that differ 0
+       rows/tip.ss.named/pageCommit : bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 -> 3d532969e4cbbdee711ac2e2ff9962a75e84be64
+done 2:56:36 PM
