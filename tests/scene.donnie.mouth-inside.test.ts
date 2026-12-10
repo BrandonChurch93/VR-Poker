@@ -128,7 +128,7 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
     const own = mesh.name === "teeth_upper";
-    const p = mesh.name === "head" ? mesh.geometry.attributes._part : undefined;
+    const p = mesh.name === "head" || mesh.name === "teeth" ? mesh.geometry.attributes._part : undefined; // td2 (B5889): or ONE draw named teeth, its points marked in _PART
     if (!p && !own) return;
     for (let i = 0; i < mesh.geometry.attributes.position!.count; i++) {
       if (!own && Math.round(p!.getX(i)) !== 1) continue;
@@ -170,7 +170,7 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
     if (!mesh.isMesh || !mesh.visible || !mesh.geometry.attributes.position) return;
     let underHead = false;
     for (let p: THREE.Object3D | null = mesh; p; p = p.parent) if (p === m.body.mount) underHead = true;
-    const marks = mesh.name === "head" ? mesh.geometry.attributes._part : undefined;
+    const marks = mesh.name === "head" || mesh.name === "teeth" ? mesh.geometry.attributes._part : undefined; // td2 (B5889): or ONE draw named teeth, its points marked in _PART
     const material = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.Material;
     const n = mesh.geometry.attributes.position.count;
     const colour = mesh.geometry.attributes.color;
@@ -354,19 +354,22 @@ const lowerRowEnds = async (set: Set): Promise<{ leftMm: number; rightMm: number
   let row: THREE.Mesh | null = null;
   headFile.scene.traverse((o) => {
     const mesh = o as THREE.Mesh;
-    if (mesh.isMesh && mesh.name === "teeth_lower") row = mesh;
+    if (mesh.isMesh && (mesh.name === "teeth_lower" || mesh.name === "teeth")) row = mesh; // td2 (B5889): or ONE draw named teeth; of it, the points marked 2 in _PART
   });
   if (!row) throw new Error("his head's file has no draw named teeth_lower");
   const mesh = row as THREE.Mesh;
   const pos = mesh.geometry.attributes.position!;
+  const mark = mesh.name === "teeth" ? mesh.geometry.attributes._part : undefined;
+  const lower = (i: number): boolean => !mark || Math.round(mark.getX(i)) === 2;
   const dict = mesh.morphTargetDictionary ?? {};
   const steps = mesh.geometry.morphAttributes.position ?? [];
   const mouth = peak();
   let x0 = Infinity, x1 = -Infinity;
-  for (let i = 0; i < pos.count; i++) { x0 = Math.min(x0, pos.getX(i)); x1 = Math.max(x1, pos.getX(i)); }
+  for (let i = 0; i < pos.count; i++) if (lower(i)) { x0 = Math.min(x0, pos.getX(i)); x1 = Math.max(x1, pos.getX(i)); }
   const eighth = (x1 - x0) / 8;
   const top = new Array<number>(8).fill(-Infinity);
   for (let i = 0; i < pos.count; i++) {
+    if (!lower(i)) continue;
     let y = pos.getY(i);
     for (const [k, v] of Object.entries(mouth)) {
       const at = steps[dict[k] ?? -1];

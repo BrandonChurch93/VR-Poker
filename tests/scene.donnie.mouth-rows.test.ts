@@ -125,7 +125,7 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
     const own = mesh.name === "teeth_upper";
-    const p = mesh.name === "head" ? mesh.geometry.attributes._part : undefined;
+    const p = mesh.name === "head" || mesh.name === "teeth" ? mesh.geometry.attributes._part : undefined; // td2 (B5889): or ONE draw named teeth, its points marked in _PART
     if (!p && !own) return;
     for (let i = 0; i < mesh.geometry.attributes.position!.count; i++) {
       if (!own && Math.round(p!.getX(i)) !== 1) continue;
@@ -164,7 +164,7 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh || !mesh.geometry.attributes.position) return;
     const own = mesh.name === "teeth_upper" ? 1 : mesh.name === "teeth_lower" ? 2 : 0;
-    const marks = mesh.name === "head" ? mesh.geometry.attributes._part : undefined;
+    const marks = mesh.name === "head" || mesh.name === "teeth" ? mesh.geometry.attributes._part : undefined; // td2 (B5889): or ONE draw named teeth, its points marked in _PART
     if (!own && !marks) return;
     for (let i = 0; i < mesh.geometry.attributes.position.count; i++) {
       const k = own || Math.round(marks!.getX(i));
@@ -186,7 +186,7 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
     if (!mesh.isMesh || !mesh.visible || !mesh.geometry.attributes.position) return;
     let underHead = false;
     for (let p: THREE.Object3D | null = mesh; p; p = p.parent) if (p === m.body.mount) underHead = true;
-    const marks = mesh.name === "head" ? mesh.geometry.attributes._part : undefined;
+    const marks = mesh.name === "head" || mesh.name === "teeth" ? mesh.geometry.attributes._part : undefined; // td2 (B5889): or ONE draw named teeth, its points marked in _PART
     const material = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.Material;
     const n = mesh.geometry.attributes.position.count;
     const sx = new Float64Array(n);
