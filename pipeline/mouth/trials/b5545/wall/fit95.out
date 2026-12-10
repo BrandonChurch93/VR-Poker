@@ -1,0 +1,6 @@
+6:37:55 PM before the control: root 749 MB, /dev/shm 3028 MB, load 0.11, memory 5844 MB
+rough sha256 ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e blob 7ed77f3c 3142148 B
+(c0) MET: the control is ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e, the carried rough file byte for byte
+6:38:03 PM before VT95r: root 749 MB, /dev/shm 3024 MB, load 0.18, memory 5841 MB
+rough sha256 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29 blob 7aa4588c 3142148 B
+6:38:11 PM after: root 749 MB, /dev/shm 3021 MB

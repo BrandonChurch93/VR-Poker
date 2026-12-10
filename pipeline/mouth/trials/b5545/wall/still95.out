@@ -1,0 +1,4 @@
+(L1) the stills: 1280 x 720; px that differ at all: 19; by more than 2 of 255: 19, of which inside x 712..806, y 340..541: 19, OUTSIDE: 0; they lie x 753..757, y 370..384; the greatest difference 148
+(L1) MET
+     the lump's 22 px (x 756..757, y 369..379): the carried still's middle RGB [187, 145, 126], the made still's [202, 163, 145]; of them differing by more than 2: 15
+     picture /dev/shm/mi/vt95/b5545_vt95r.png: still px x 690..829, y 320..559, each px shown 4 x 4 by nearest neighbour (no filter): the carried file, the made file, the px differing by more than 2 in white

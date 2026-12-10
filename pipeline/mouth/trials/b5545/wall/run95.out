@@ -1,0 +1,48 @@
+the made file: sha256 27ea664055b077dc6fd47f2cb89b43271f774f7a633f777f565ff87f50c67c29, blob 7aa4588c0c7e901bbcc0a72353a3c95e3d47eb2e, 3142148 B
+(k1) MET: the recipes differ in the keys ['trial', 'wallsIn']; rough's wallsIn was [{"rings": [2], "turnFrom": 0.5, "turnTo": 0.571, "mm": 4, "shape": "viseme_aa"}], is [{"rings": [2], "turnFrom": 0.5, "turnTo": 0.571, "mm": 4, "shape": "viseme_aa"}, {"rings": [1], "turnFrom": 0.92, "turnTo": 0.93, "mm": 3.5, "shape": "mouthSmileLeft"}]
+(k2) MET: the report's wallsIn: [{"rings": [2], "turnFrom": 0.5, "turnTo": 0.571, "mm": 4, "points": [6186], "shape": "viseme_aa"}, {"rings": [1], "turnFrom": 0.92, "turnTo": 0.93, "mm": 3.5, "points": [6178], "shape": "mouthSmileLeft"}]
+(g1) rows 6240, triangles 10302, the index list the same: True; the mouth's inside 848 triangles (cap 900); POSITION at rest differs on 0 rows; shapes whose POSITION step differs: [('mouthSmileLeft', [6178])]
+     row 6178's step in mouthSmileLeft moved by 3.5000 mm (3.49 to 3.51), direction [-0.908, 0.294, -0.3], 0.02 degrees from the sum's (3 or less)
+(g1) MET
+(g2) MET: COLOR_0 differs on 0 rows; NORMAL at rest on rows []; shapes' normal steps that differ: []; rows outside the 11 allowed: []; the other attributes: TANGENT 0 rows; TEXCOORD_0 0 rows; TEXCOORD_1 0 rows; _PART 0 rows
+the bytes: carried 3142148 made 3142148
+==== THE LAUGH'S PEAK; rough, the made file VT95r: sha256 27ea6640, 6240 rows, 10302 triangles
+   triangles: the mouth's inside (no skin row) 848; the seam (a skin row and a row of a mouth's part) 0, of which bar4r.py named 0 by their first row as a part of the inside and 0 as other; hair, brow and the rest 2659
+   the control, the seat's 70 degrees, box x 585..680, y 340..400: px that differ from the shares in hand by a cell or more: 3 of 5856; greatest difference 8 cells of 64
+   close view (13.3 degrees), still px x 300..980, y 330..719: a part of the mouth's inside nearest on 18093.1 px in area: upper teeth 6667.1; lower teeth 1628.2; gums 15.4; tongue 2190.8; lining 7591.6; the seam nearest on 0.0 px in area
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM nearest, with showing skin behind it within 15 mm (not counted as through: it is the join): 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM seen past a fold's back: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+==== THE WIDEST SPEECH; rough, the made file VT95r: sha256 27ea6640, 6240 rows, 10302 triangles
+   triangles: the mouth's inside (no skin row) 848; the seam (a skin row and a row of a mouth's part) 0, of which bar4r.py named 0 by their first row as a part of the inside and 0 as other; hair, brow and the rest 2659
+   the control, the seat's 70 degrees, box x 595..695, y 345..410: px that differ from the shares in hand by a cell or more: 0 of 6666; greatest difference 0 cells of 64
+   close view (13.3 degrees), still px x 300..980, y 330..719: a part of the mouth's inside nearest on 33366.9 px in area: upper teeth 1314.1; lower teeth 3153.1; gums 805.0; tongue 8248.9; lining 19845.8; the seam nearest on 0.0 px in area
+   THROUGH: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   PAST BACK: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM nearest, with showing skin behind it within 15 mm (not counted as through: it is the join): 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   THE SEAM seen past a fold's back: 0.0 px in area on 0 px of the still (0 px half or more), in 0 lumps
+   at the seat's own size (70 degrees), the control's box: THROUGH 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64); PAST BACK 0.00 px in area on 0 px (0 half or more; the greatest share 0 of 64)
+6:38:22 PM before the draw vt95_was: root 749 MB, /dev/shm 3021 MB, load 0.58, memory 5847 MB
+vt95_3021 rough laugh before: root 749 MB, /dev/shm 3021 MB, load 0.58, mem 5847 MB, 6:38:22 PM; head ad91a0d7e99d
+guard ok load 0.58 mem 5846 01:38:22
+vt95_3021 rough laugh: 21 s; /dev/shm/mi/lit/vt95_3021/vince_rough_cam_laugh.png 
+145 log.rough.laugh.txt;930403 vince_rough_cam_laugh.png;
+vt95_3021 rough laugh after: root 749 MB, /dev/shm 3020 MB, 6:38:43 PM
+6:38:43 PM before the draw vt95_made: root 749 MB, /dev/shm 3020 MB, load 2.07, memory 5840 MB
+vt95_3020 rough laugh before: root 749 MB, /dev/shm 3020 MB, load 2.07, mem 5840 MB, 6:38:43 PM; head 27ea664055b0
+guard ok load 2.07 mem 5839 01:38:43
+vt95_3020 rough laugh: 22 s; /dev/shm/mi/lit/vt95_3020/vince_rough_cam_laugh.png 
+145 log.rough.laugh.txt;930307 vince_rough_cam_laugh.png;
+vt95_3020 rough laugh after: root 749 MB, /dev/shm 3019 MB, 6:39:05 PM
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5545/wall/still95.py", line 6, in <module>
+    a = np.asarray(Image.open(sys.argv[1]).convert("RGB")).astype(int); b = np.asarray(Image.open(sys.argv[2]).convert("RGB")).astype(int); d = np.abs(a - b).max(2); box = (712, 340, 806, 541)
+                   ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/PIL/Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+  File "/home/user/.local/lib/python3.14/site-packages/usercustomize.py", line 14, in _guarded
+    return _open(file, *a, **k)
+FileNotFoundError: [Errno 2] No such file or directory: '/dev/shm/mi/lit/vt95_was/vince_rough_cam_laugh.png'
+6:39:06 PM after: root 749 MB, /dev/shm 3019 MB
