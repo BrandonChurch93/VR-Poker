@@ -416,6 +416,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const existing = port.shape(world, st.holds);
       if (input.holds === null || (input.holds === undefined && isOpen({ pinch: inPinch, curl: inCurl })) || (typeof input.holds === "string" && input.holds !== st.holds)) letGo = true;
       else if (!existing || !finiteBounded3(existing.p) || !Number.isFinite(existing.radius) || !Number.isFinite(existing.halfHeight)) letGo = true;
+      // THE TABLE ALONE SAYS WHERE A THING IS (the lead's B5573 (1)): a hold that was whole, whose thing the table has since taken from the hand, ends.
+      else if (st.gripBlend >= 1 && existing.where !== "hand") letGo = true;
     }
     if (letGo) releaseHold(st, m, tick);
     if (st.holds === null && !letGo) {
