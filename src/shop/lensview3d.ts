@@ -7,7 +7,9 @@
 // skinned shapes, whose own sphere three.js makes once at rest, and the instanced ones), and three.js reads the
 // rest by their sphere alone. Here, once, on the snap's frame, each shown shape on the lens's layers is read
 // against the lens's six planes:
-//   a plain shape   its geometry's sphere, then the eight corners of its geometry's box;
+//   a plain shape   its geometry's sphere, then the eight corners of its geometry's box (a geometry that holds no
+//                   sphere or no box is read by the sphere and the box of its own corners, made here and not left
+//                   on it: LV2b);
 //   a skinned shape is NOT READ and never left out (the lead's B5589 (4): the walk of its corners in the pose it is
 //                   drawn in, three.js's own, cost more on the builder's machine than the leaving out saved: the
 //                   snap's frame 11.6 ms before and 33.5 ms after, of which the reading 20.9 ms; so it is not
@@ -25,6 +27,8 @@ const screen = new THREE.Matrix4();
 const place = new THREE.Matrix4();
 const sphere = new THREE.Sphere();
 const ownBox = new THREE.Box3();
+const ownSphere = new THREE.Sphere();
+const corner = new THREE.Vector3();
 const corners = [0, 1, 2, 3, 4, 5, 6, 7].map(() => new THREE.Vector3());
 
 /** The sphere, carried by the matrix, lies wholly beyond one plane. A sphere of no size, or of no number, is not outside. */
@@ -58,6 +62,24 @@ const boxOf = (g: THREE.BufferGeometry): THREE.Box3 | null => {
   return ownBox.setFromBufferAttribute(at);
 };
 
+/**
+ * The geometry's own sphere: the one it holds, or one made here as three.js makes it (its middle the middle of the
+ * corners' box, its radius the farthest corner's distance) and not left on it; null when it cannot be had.
+ */
+const sphereOf = (g: THREE.BufferGeometry, box: THREE.Box3 | null): THREE.Sphere | null => {
+  if (g.boundingSphere) return g.boundingSphere;
+  const at = g.attributes.position as THREE.BufferAttribute | undefined;
+  if (!at || g.morphAttributes.position || box === null || box.isEmpty()) return null;
+  box.getCenter(ownSphere.center);
+  let most = 0;
+  for (let i = 0; i < at.count; i++) {
+    const d = corner.fromBufferAttribute(at, i).distanceToSquared(ownSphere.center);
+    if (d > most) most = d;
+  }
+  ownSphere.radius = Math.sqrt(most);
+  return ownSphere;
+};
+
 const outside = (o: THREE.Mesh): boolean => {
   const g = o.geometry;
   if (!g) return false;
@@ -67,16 +89,18 @@ const outside = (o: THREE.Mesh): boolean => {
     // None drawn: the draw makes nothing of it, and nothing is touched.
     if (!(many.count > 0)) return false;
     const box = boxOf(g);
+    const ball = sphereOf(g, box);
     for (let i = 0; i < many.count; i++) {
       many.getMatrixAt(i, place);
       place.premultiply(o.matrixWorld);
-      const out = (g.boundingSphere !== null && sphereOutside(g.boundingSphere, place)) || (box !== null && boxOutside(box, place));
+      const out = (ball !== null && sphereOutside(ball, place)) || (box !== null && boxOutside(box, place));
       if (!out) return false;
     }
     return true;
   }
-  if (g.boundingSphere !== null && sphereOutside(g.boundingSphere, o.matrixWorld)) return true;
   const box = boxOf(g);
+  const ball = sphereOf(g, box);
+  if (ball !== null && sphereOutside(ball, o.matrixWorld)) return true;
   return box !== null && boxOutside(box, o.matrixWorld);
 };
 
