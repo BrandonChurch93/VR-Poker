@@ -5934,3 +5934,17 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - PR101 (`n27_prio.keep101`) placed 4:49 AM: the 7 rough stills on bfa3d3fa, then the same 7 on 1713e7ab4d53fb29803702c0f482b4a38b4666b4, same frames and cameras.
 - Back reader's line 4:34 AM (STATED): unit whole on bfa3d3fa alive since 3:36:00 AM; red so far 11 files, 28 rows, all on the list; none off the list. Third reader's line 4:38 AM (STATED): browser whole 37 of 83 files, 9 failed rows, all named before; none off the list; end about 5:23 AM.
 - Clock reads: 4:27:25, 4:31:42, 4:37:49, 4:39:31, 4:48:25 AM.
+
+### 4:52 AM MT, Dec 10: the 14 rough scratch stills (B5802 (3)); film placed
+- MEASURED (PR101, `n27_prio.keep101`, both exits 0, 0 status lines; tsc on 1713e7ab exit 0): 7 rough stills on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 and the same 7 on 1713e7ab4d53fb29803702c0f482b4a38b4666b4, each 1280x720, 4 samples, each with a `.record.json` naming the full commit with no `+changes`. Scratch, not a proof. In `kit/notes/whole_game_join_tools/stills_b5802/bfa3d3fa/` and `.../1713e7ab/`: seat_rest, sal_3x_rest, vince_3x_rest, donnie_3x_rest, sal_3x_laugh, vince_3x_laugh, donnie_3x_laugh, each `_rough.png`.
+- MEASURED, px that differ between the two commits (`python3 diff.py rough`, 7 pairs, a px differs when any of its 4 channels differs; no bar; `stills_b5802/diff_rough.txt`):
+  - seat_rest: 16,303 of 921,600; box x 63..835, y 69..301.
+  - sal_3x_rest: 20,908; box x 704..1057, y 0..450.
+  - vince_3x_rest: 45,342; box x 532..890, y 198..493.
+  - donnie_3x_rest: 0 (same file bytes).
+  - sal_3x_laugh: 24; box x 738..800, y 387..413.
+  - vince_3x_laugh: 0 (same file bytes).
+  - donnie_3x_laugh: 0 (same file bytes).
+- UNKNOWN: which of the 28 files that differ between the two commits moves which px; not read.
+- PR102 (`n27_prio.keep102`) placed 4:51 AM: the 7 film stills (2720x1530) on 1713e7ab, then on bfa3d3fa.
+- Clock reads: 4:51:39, 4:52:03 AM.

@@ -1,0 +1,7 @@
+stamp "PR102 begins: B5802 (3) scratch stills on film, 1713e7ab then bfa3d3fa (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 1713e7ab4d53fb29803702c0f482b4a38b4666b4 l_t76_st_co1713b none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5802/stills.mjs --mode draw --tier film --out /tmp/stills_b5802/1713e7ab --frames /tmp/stills_b5802/bfa3d3fa/laugh_frames.json > /tmp/stills_b5802/film_1713.log 2>&1; stamp "stills film on 1713e7ab exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+sleep 10
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t76_st_cobfa none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5802/stills.mjs --mode draw --tier film --out /tmp/stills_b5802/bfa3d3fa --frames /tmp/stills_b5802/bfa3d3fa/laugh_frames.json > /tmp/stills_b5802/film_bfa.log 2>&1; stamp "stills film on bfa3d3fa exit $? (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"
+stamp "PR102 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"

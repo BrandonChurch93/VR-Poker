@@ -1,0 +1,7 @@
+seat_rest_rough.png  1280x720  px that differ 16303 of 921600  greatest channel step 189  box (63, 69, 835, 301)  sha256 bfa b2d75a593dd6 1713 70ecb85dbce5
+sal_3x_rest_rough.png  1280x720  px that differ 20908 of 921600  greatest channel step 216  box (704, 0, 1057, 450)  sha256 bfa 6594a59c40b9 1713 204cd58be279
+vince_3x_rest_rough.png  1280x720  px that differ 45342 of 921600  greatest channel step 198  box (532, 198, 890, 493)  sha256 bfa c2e9edfd1149 1713 6365cd3b3516
+donnie_3x_rest_rough.png  1280x720  px that differ 0 of 921600  greatest channel step 0  box None  sha256 bfa 7820bf2a74aa 1713 7820bf2a74aa
+sal_3x_laugh_rough.png  1280x720  px that differ 24 of 921600  greatest channel step 125  box (738, 387, 800, 413)  sha256 bfa 63a8a422b7fd 1713 e46ecb03fdbd
+vince_3x_laugh_rough.png  1280x720  px that differ 0 of 921600  greatest channel step 0  box None  sha256 bfa 773b1131dfa6 1713 773b1131dfa6
+donnie_3x_laugh_rough.png  1280x720  px that differ 0 of 921600  greatest channel step 0  box None  sha256 bfa a609debe2a1c 1713 a609debe2a1c
