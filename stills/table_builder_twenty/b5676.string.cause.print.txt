@@ -1,0 +1,17 @@
+CAUSE before T: string at (-200.00, 747.15, 100.00) moved 0.00 mm, asleep true, v (0.00, 0.00, 0.00) mm/s, where table
+CAUSE near the string before T: ashtray (ashtray, flat false) at (-152.00, 755.00, 182.00), radiusOf 69.00, middles 95.02 mm apart, radii's sum 113.50, outlines' gap 0.00 mm, asleep true, top 770.00
+CAUSE near the string before T: roll.You.0 (roll, flat false) at (-172.00, 767.00, 292.00), radiusOf 27.00, middles 194.03 mm apart, radii's sum 71.50, outlines' gap 83.35 mm, asleep true, top 794.00
+CAUSE near the string before T: stack.Vince.1 (stack, flat true) at (-349.15, 743.00, 90.94), radiusOf 31.50, middles 149.43 mm apart, radii's sum 76.00, outlines' gap 54.90 mm, asleep true, top 746.00
+CAUSE near the string before T: stack.Vince.3 (stack, flat true) at (-353.30, 749.00, 84.05), radiusOf 31.50, middles 154.13 mm apart, radii's sum 76.00, outlines' gap 62.87 mm, asleep true, top 752.00
+CAUSE near the string before T: stack.Vince.5 (stack, flat true) at (-353.05, 755.00, 90.94), radiusOf 31.50, middles 153.32 mm apart, radii's sum 76.00, outlines' gap 60.48 mm, asleep true, top 758.00
+CAUSE near the string before T: stack.Vince.7 (stack, flat true) at (-350.77, 761.00, 87.23), radiusOf 31.50, middles 151.31 mm apart, radii's sum 76.00, outlines' gap 57.84 mm, asleep true, top 764.00
+CAUSE near the string before T: stack.Vince.9 (stack, flat true) at (-349.01, 767.00, 87.27), radiusOf 31.50, middles 149.55 mm apart, radii's sum 76.00, outlines' gap 56.79 mm, asleep true, top 770.00
+CAUSE near the string before T: stack.Vince.11 (stack, flat true) at (-350.33, 773.00, 90.09), radiusOf 31.50, middles 150.66 mm apart, radii's sum 76.00, outlines' gap 57.46 mm, asleep true, top 776.00
+CAUSE near the string before T: stack.Vince.13 (stack, flat true) at (-350.14, 779.00, 90.21), radiusOf 31.50, middles 150.46 mm apart, radii's sum 76.00, outlines' gap 59.65 mm, asleep true, top 782.00
+CAUSE near the string before T: roll.Vince.0 (roll, flat false) at (-275.00, 767.00, 8.00), radiusOf 27.00, middles 118.70 mm apart, radii's sum 71.50, outlines' gap 1.80 mm, asleep true, top 794.00
+CAUSE after stepBought alone (the make's own placing): string at (-200.00, 747.15, 100.00) moved 0.00 mm, asleep true, v (0.00, 0.00, 0.00) mm/s, where table; cracker at (-200.00, 747.15, 200.00), where air, asleep false, v (0.00, 0.00, 0.00); outlines' gap 5.00 mm; middles 100.00 mm apart seen from above; radiusOf string 44.50, cracker 4.00, their sum 48.50
+CAUSE after stepFreeThings alone, once: string at (-208.41, 747.15, 85.66) moved 16.62 mm, asleep false, v (0.00, 0.00, 0.00) mm/s, where table; cracker at (-220.26, 745.11, 207.60), where air, asleep false, v (0.00, -163.50, 0.00); outlines' gap 26.93 mm; middles 122.51 mm apart seen from above; radiusOf string 44.50, cracker 4.00, their sum 48.50
+CAUSE moved in that one step: ashtray (ashtray) by 1.87 mm (1.02, 0.00, 1.56), asleep before true
+CAUSE moved in that one step: bought.2 (firecrackers) by 16.62 mm (-8.41, 0.00, -14.34), asleep before true
+CAUSE after stepFreeThings a second time: string at (-208.41, 747.15, 85.66) moved 16.62 mm, asleep false, v (0.00, 0.00, 0.00) mm/s, where table; cracker at (-220.26, 744.00, 207.60), where table, asleep false, v (0.00, 0.00, 0.00); outlines' gap 26.93 mm; middles 122.51 mm apart seen from above; radiusOf string 44.50, cracker 4.00, their sum 48.50
+CAUSE kinds: string size 89.00 x 14.30 x 150.00, flat false, shape box; cracker size 8.00 x 8.00 x 40.00, flat false, shape box
