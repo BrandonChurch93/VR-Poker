@@ -113,3 +113,20 @@ f1ba15a34e472226b7ea2b40cd3ebe48bd0e1a5a (scratch only, named to no one). The na
 
 The trial stays on scratch, not named, not laid. Forecast by the page's own answer, not built: the nail's picture at
 0.77 of the trial's light would read near 1.29. A second build is not made without the lead's word.
+
+## The files bar, a line added by ruling B5756 (3), Dec 10, 2026, 02:09 MT
+
+- (N5) (P5) (S4), read together, hold as they stand, and to them is added: whenever a nails' trial is laid, the
+  skin's shade picture (film `clay_shade`, rough `<side>_skin_shade`) is made again by `skin_shade.py` from the
+  files as the trial leaves them, and the record names it as a changed picture. This adds to the bar and weakens
+  nothing: every other picture and every byte range stays as the bar has it.
+- Why, MEASURED on the rim trial's film files (715dcc3f): `skin_shade.py` run on them gives a picture that differs
+  from the carried one at 16,129 texels (left) and 7,270 (right) of 1,048,576, largest 25 and 21 of 255, at the five
+  nail beds. How much of that is the thumb's moved plate and how much the sampler's shifted stream: NOT measured.
+- The carry (B5756 (2)): `carry_norm.py` is committed beside the rim trial on its scratch branch. Before any nails'
+  trial is offered, as words first, one of two: the committed build gives the nails' points in the order the swap
+  tool takes, or `swap_cloth.py` takes the nails as a set (each point found by its place and its picture place, one
+  to one, or the swap stops). A set by place does not serve a trial that moves a point, so for such a trial the
+  order is the one that holds. Why a fresh build with the rim's edges marked orders the nails' points otherwise
+  (the same 1,390 pairs, from point 1112 right and 1134 left): UNKNOWN, not read.
+- No nails' build is made without the lead's word (B5756 (1)).
