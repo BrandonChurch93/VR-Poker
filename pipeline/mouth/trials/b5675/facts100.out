@@ -1,0 +1,36 @@
+facts100.py: VT99f, the laugh's peak, close: pale px 452; the greatest group 261 px, mean [171, 126, 94]; its run 510 px, x 668..814, y 425..511 (the stick: left out below); the file's rows 24524, loopPoints 74
+1. pale px that do not touch the run: 191 in 34 groups; the greatest 94 px
+   94 px at x 441..455, y 378..390: the still's mean [93, 40, 27]; flat 2.41 times its surround; the light's share 1.82 times: PAINT
+   23 px at x 739..747, y 374..384: the still's mean [98, 38, 26]; flat 1.55 times its surround; the light's share 1.35 times: PAINT
+   17 px at x 697..713, y 417..433: the still's mean [94, 30, 22]; flat 1.12 times its surround; the light's share 2.08 times: LIGHT
+   13 px at x 749..752, y 362..371: the still's mean [136, 47, 35]; flat 1.40 times its surround; the light's share 2.37 times: LIGHT
+   5 px at x 723..727, y 401..405: the still's mean [92, 25, 18]; flat 1.10 times its surround; the light's share 2.06 times: LIGHT
+   4 px at x 589..592, y 429..429: the still's mean [103, 53, 41]; flat 0.99 times its surround; the light's share 3.75 times: LIGHT
+   4 px at x 566..569, y 429..429: the still's mean [104, 56, 44]; flat 0.98 times its surround; the light's share 4.55 times: LIGHT
+   3 px at x 717..719, y 410..412: the still's mean [92, 26, 18]; flat 1.09 times its surround; the light's share 2.01 times: LIGHT
+   in all: PAINT 117 px, LIGHT 74 px
+2. the PAINT groups lie on 13 triangles (42664: 77.1 px, 42663: 8.4 px, 42711: 8.1 px, 43163: 5.9 px, 42666: 5.4 px, 42712: 5.2 px, 43170: 2.4 px, 42949: 1.6 px, 42952: 1.3 px, 43168: 0.9 px, 43169: 0.3 px, 42950: 0.2 px, 43162: 0.1 px), all lining; their rows 20; rows over the range's greatest [31, 8, 7]: 13
+   row 24209: stored [31, 8, 7] inside; at rest 42.9, -104.9, 20.5 mm; the hollow own row; held by 7 triangles {'lining': 7}
+   row 24232: stored [38, 13, 12] OVER; at rest -44.6, -104.1, 22.2 mm; the hollow own row; held by 9 triangles {'lining': 9}
+   row 24233: stored [38, 14, 13] OVER; at rest -44.8, -106.8, 21.9 mm; the hollow own row; held by 9 triangles {'lining': 9}
+   row 24255: stored [38, 19, 17] OVER; at rest 45.3, -115.3, 15.8 mm; the hollow own row; held by 7 triangles {'lining': 7}
+   row 24256: stored [38, 16, 14] OVER; at rest 42.5, -109.7, 19.3 mm; the hollow own row; held by 12 triangles {'lining': 12}
+   row 24257: stored [31, 8, 7] inside; at rest 63.4, -110.8, 6.4 mm; the hollow own row; held by 6 triangles {'lining': 6}
+   row 24280: stored [38, 15, 13] OVER; at rest -65.1, -98.4, 6.4 mm; the hollow own row; held by 6 triangles {'lining': 6}
+   row 24281: stored [38, 19, 17] OVER; at rest -63.0, -110.8, 5.8 mm; the hollow own row; held by 6 triangles {'lining': 6}
+   row 24282: stored [38, 19, 17] OVER; at rest -62.2, -121.6, 5.6 mm; the hollow own row; held by 6 triangles {'lining': 6}
+   row 24304: stored [38, 19, 17] OVER; at rest 63.1, -122.1, 6.4 mm; the hollow own row; held by 6 triangles {'lining': 6}
+   row 24375: stored [24, 4, 4] inside; at rest -54.7, -96.8, -44.3 mm; the hollow own row; held by 6 triangles {'lining': 6}
+   row 24376: stored [24, 5, 4] inside; at rest -55.8, -102.5, -44.3 mm; the hollow own row; held by 6 triangles {'lining': 6}
+   row 24423: stored [18, 5, 4] inside; at rest -40.2, -102.2, -44.6 mm; the hollow own row; held by 5 triangles {'lining': 5}
+   row 24424: stored [20, 5, 4] inside; at rest -41.2, -106.2, -45.2 mm; the hollow own row; held by 5 triangles {'lining': 5}
+   row 24425: stored [24, 6, 5] inside; at rest -41.5, -110.8, -45.3 mm; the hollow own row; held by 5 triangles {'lining': 5}
+   row 24473: stored [56, 11, 10] OVER; at rest 43.4, -104.9, 22.5 mm; a lip loop copy; held by 3 triangles {'lining': 3}
+   row 24474: stored [56, 11, 10] OVER; at rest 43.3, -105.3, 22.4 mm; a lip loop copy; held by 2 triangles {'lining': 2}
+   row 24475: stored [56, 11, 10] OVER; at rest 43.4, -105.6, 22.5 mm; a lip loop copy; held by 2 triangles {'lining': 2}
+   row 24479: stored [56, 11, 10] OVER; at rest 42.2, -107.8, 22.3 mm; a lip loop copy; held by 2 triangles {'lining': 2}
+   row 24480: stored [56, 11, 10] OVER; at rest 40.8, -108.4, 24.1 mm; a lip loop copy; held by 3 triangles {'lining': 3}
+   the rows to bring to the range's nearest edge: [24232, 24233, 24255, 24256, 24280, 24281, 24282, 24304, 24473, 24474, 24475, 24479, 24480]; after: 24232 [38, 13, 12] -> [31, 8, 7]; 24233 [38, 14, 13] -> [31, 8, 7]; 24255 [38, 19, 17] -> [31, 8, 7]; 24256 [38, 16, 14] -> [31, 8, 7]; 24280 [38, 15, 13] -> [31, 8, 7]; 24281 [38, 19, 17] -> [31, 8, 7]; 24282 [38, 19, 17] -> [31, 8, 7]; 24304 [38, 19, 17] -> [31, 8, 7]; 24473 [56, 11, 10] -> [31, 8, 7]; 24474 [56, 11, 10] -> [31, 8, 7]; 24475 [56, 11, 10] -> [31, 8, 7]; 24479 [56, 11, 10] -> [31, 8, 7]; 24480 [56, 11, 10] -> [31, 8, 7]
+3. the forecast, the rows of line 2 brought to the range's nearest edge:
+   the laugh's peak, close: triangles that hold a row 46, their cells seen 10950 (684.4 px); px that move by over 2 of 255: 678 at x 423..754, y 355..391; (P3), the stick's run left out: VT99f as drawn 191 pale px in 34 groups, the greatest 94 px at x 441..455, y 378..390; the forecast 161 pale px in 34 groups, the greatest 93 px at x 441..454, y 378..390
+   the widest speech, close: triangles that hold a row 46, their cells seen 0 (0.0 px); px that move by over 2 of 255: 0; (P3), the stick's run left out: VT99f as drawn 26 pale px in 12 groups, the greatest 7 px at x 634..640, y 414..414; the forecast 26 pale px in 12 groups, the greatest 7 px at x 634..640, y 414..414
