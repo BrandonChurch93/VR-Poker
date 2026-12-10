@@ -1,0 +1,237 @@
+rough_smile_fit.print.txt -- Vince's head, ROUGH: the px outside the mouth box at the drawer's SMILE for the three nearest sets of Report 252, BY SUM,
+the head's place fitted to the draw's own print of four named points and set against the px that differ between two DRAWN smile stills (the placed
+pair's and the fourth make's). No make, no draw, no page run, no head file written; it rules nothing and was asked by no one; nothing placed, named
+or laid. Written 3:37:38 PM MT, Dec 10. Tool: rough_smile_fit.py, pushed before its run; its bars stand in its head text, written before any number.
+Run 3:33:23 to 3:36:55 PM MT from the clone under the cap, exit 0, stderr 0 bytes, 212 s, peak memory 1,374 MB. Every number is MEASURED by that
+run. The raster holds the head and its two balls, not the toothpick. A sum is not a draw. No line is cut.
+
+IN SHORT
+ 0. The tool's own sum where the head's place is printed: the four points within 0.004 and 0.005 px at the laugh, 0.006 and 0.006 px at the bare
+    rest (seat, close). Bar 0.05 px: inside.
+ 1. FIT A (one number, on the path from the rest's place to the laugh's) DOES NOT HOLD: 5.03 px from the seat, 30.29 px from close.
+    FIT B (six numbers) HOLDS: 0.01 px and 0.00 px.
+ 2. THE DRAWN CHECK of fit B (the 133's drawn px against the sum's px): seat: drawn 619, all 619 among the sum's 664; close: drawn 20,772, of which
+    20,758 among the sum's 21,857 and 14 alone, none more than 1 px from a px of the sum. It passes: fit B is ALLOWED.
+    The drawn px outside the mouth box are 0 from the seat and 0 from close (as line_paint_4's step 3 print has it).
+ 3. THE TURNS: of the turns of 4, 2 and 1 degrees about the head's own three axes, both ways, ONE is allowed: 1 degree about the head's own y (up),
+    one way. Every other turn tried leaves drawn px more than 1 px from the sum's (from close 36 to 629 such px), or moves the named points over
+    1.0 px (4 degrees about z). So on rough the drawn px hold the head's turn to about 1 degree. 2 places are allowed.
+ 4. THE SMILE'S ROWS ON ROUGH (px outside the mouth box, over the 2 allowed places):
+      the 133 (the fourth make; SL): seat 0, close 0: READ 0 and 0. Nearest inside: seat 3 px from the left edge, 3 from the top; close 14 and 17.
+      S132:                          seat 0, close 0: READ 0 and 0. Nearest inside: seat 3 and 3; close 14 and 17.
+      S92:                           seat 0, close 0: READ 0 and 0. Nearest inside: seat 3 and 3; close 18 and 17.
+ 5. What this is and is not: a count under a head place that the draw's print and the drawn px allow, not under the page's own place, which no print
+    holds; a sum, not a draw.
+
+===== rough_smile_fit.py's lines as printed (rsmile.out)
+rough_smile_fit.py: the placed rough file public/assets/men/vince-head.rough.glb, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B
+===== (0) THE TOOL'S OWN SUM TRIED where the head's place is printed (bar: each named point within 0.05 px in both views)
+   laugh under its printed place: the four points' greatest distance from the draw's print: seat 0.004 px, close 0.005 px (inside)
+   rest under its printed place: the four points' greatest distance from the draw's print: seat 0.006 px, close 0.006 px (inside)
+the two draws (the placed pair's, the fourth make's): shapes EQUAL; their prints of the four named points stand 0.00 px apart at the most; tick 1260 and 1260, action laugh and laugh
+the four named points by number: 1689 1698 1767 1776; the draw's print, seat: (631.08, 365.85) (631.05, 365.26) (626.83, 365.42) (628.79, 365.38); close: (527.83, 470.19) (527.65, 466.66) (502.31, 467.65) (514.07, 467.39)
+   the smile's shapes under the laugh's printed place: seat 5.14 px, close 30.92 px; under the rest's: seat 12.06 px, close 72.52 px
+===== (1) FIT A: the part fitted 1.1036 (0 is the rest's place, 1 the laugh's); by the tool's sum the four points stand within: seat 5.03 px, close 30.29 px
+===== (1) FIT B: turned 3.63 degrees and shifted 10.58 mm from fit A; by the tool's sum the four points stand within: seat 0.01 px, close 0.00 px
+   how firmly the print holds the six numbers (px of the 16 printed numbers per 0.01 of a turn in radians or per mm of shift, the six in order, greatest first): 5.809 5.801 0.218 0.026 0.010 0.008
+===== THE DRAWN PX (the fourth make's smile still against the placed pair's, the 133)
+   smile seat: px that differ outside the mouth box: 0; inside it: 619; they span x 609..658, y 353..371
+   smile close: px that differ outside the mouth box: 0; inside it: 20772; they span x 395..694, y 392..506
+===== THE FITS BY THE RASTER
+   fit A: (1) by the raster's own sum the four points stand within: seat 5.03 px, close 30.29 px (over 1.0 px: DOES NOT HOLD)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 409; drawn alone 210; the sum's alone 247; of the drawn alone the farthest stands 6 px from a px of the sum; 156 stand more than 1 px off (DOES NOT PASS)
+      (2) smile close, the 133, drawn px against the sum's px: in both 12773; drawn alone 7999; the sum's alone 8638; of the drawn alone the farthest stands 37 px from a px of the sum; 7602 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 656; the nearest such px inside stands from the box's left 4 px, right 21, top 7, bottom 20
+      smile seat, S132: px outside the mouth box: 0; inside it: 656; the nearest such px inside stands from the box's left 4 px, right 21, top 7, bottom 20
+      smile seat, S92: px outside the mouth box: 0; inside it: 428; the nearest such px inside stands from the box's left 4 px, right 21, top 7, bottom 26
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21411; the nearest such px inside stands from the box's left 20 px, right 117, top 42, bottom 121
+      smile close, S132: px outside the mouth box: 0; inside it: 21411; the nearest such px inside stands from the box's left 20 px, right 117, top 42, bottom 121
+      smile close, S92: px outside the mouth box: 0; inside it: 13211; the nearest such px inside stands from the box's left 25 px, right 117, top 42, bottom 156
+      this place is NOT ALLOWED
+   fit B: (1) by the raster's own sum the four points stand within: seat 0.01 px, close 0.00 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 619; drawn alone 0; the sum's alone 45; of the drawn alone the farthest stands 0 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20758; drawn alone 14; the sum's alone 1099; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 664; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 664; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 430; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21857; the nearest such px inside stands from the box's left 14 px, right 121, top 17, bottom 148
+      smile close, S132: px outside the mouth box: 0; inside it: 21857; the nearest such px inside stands from the box's left 14 px, right 121, top 17, bottom 148
+      smile close, S92: px outside the mouth box: 0; inside it: 13541; the nearest such px inside stands from the box's left 18 px, right 121, top 17, bottom 185
+      this place is ALLOWED
+===== (3) THE TURNS from fit B: the head turned about the four points' middle, about each of the head's own axes, both ways
+   turned +4 degrees about the head's own x (ear to ear): (1) by the raster's own sum the four points stand within: seat 0.02 px, close 0.14 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 606; drawn alone 13; the sum's alone 55; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 19937; drawn alone 835; the sum's alone 1597; of the drawn alone the farthest stands 10 px from a px of the sum; 526 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 661; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 661; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 432; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21534; the nearest such px inside stands from the box's left 14 px, right 121, top 13, bottom 150
+      smile close, S132: px outside the mouth box: 0; inside it: 21534; the nearest such px inside stands from the box's left 14 px, right 121, top 13, bottom 150
+      smile close, S92: px outside the mouth box: 0; inside it: 13371; the nearest such px inside stands from the box's left 18 px, right 121, top 13, bottom 185
+      this place is NOT ALLOWED
+   turned +2 degrees about the head's own x (ear to ear): (1) by the raster's own sum the four points stand within: seat 0.01 px, close 0.07 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 617; drawn alone 2; the sum's alone 49; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20402; drawn alone 370; the sum's alone 1311; of the drawn alone the farthest stands 5 px from a px of the sum; 173 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 666; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 666; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 434; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21713; the nearest such px inside stands from the box's left 14 px, right 121, top 15, bottom 149
+      smile close, S132: px outside the mouth box: 0; inside it: 21713; the nearest such px inside stands from the box's left 14 px, right 121, top 15, bottom 149
+      smile close, S92: px outside the mouth box: 0; inside it: 13468; the nearest such px inside stands from the box's left 18 px, right 121, top 15, bottom 185
+      this place is NOT ALLOWED
+   turned +1 degrees about the head's own x (ear to ear): (1) by the raster's own sum the four points stand within: seat 0.01 px, close 0.03 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 618; drawn alone 1; the sum's alone 44; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20607; drawn alone 165; the sum's alone 1181; of the drawn alone the farthest stands 3 px from a px of the sum; 40 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 662; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 662; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 428; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21788; the nearest such px inside stands from the box's left 14 px, right 121, top 16, bottom 149
+      smile close, S132: px outside the mouth box: 0; inside it: 21788; the nearest such px inside stands from the box's left 14 px, right 121, top 16, bottom 149
+      smile close, S92: px outside the mouth box: 0; inside it: 13504; the nearest such px inside stands from the box's left 18 px, right 121, top 16, bottom 185
+      this place is NOT ALLOWED
+   about the head's own x (ear to ear), way +1: no turn of 1 degree or more is allowed
+   turned -4 degrees about the head's own x (ear to ear): (1) by the raster's own sum the four points stand within: seat 0.03 px, close 0.14 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 605; drawn alone 14; the sum's alone 67; of the drawn alone the farthest stands 2 px from a px of the sum; 1 stand more than 1 px off (DOES NOT PASS)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20123; drawn alone 649; the sum's alone 1939; of the drawn alone the farthest stands 10 px from a px of the sum; 472 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 672; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 24
+      smile seat, S132: px outside the mouth box: 0; inside it: 672; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 24
+      smile seat, S92: px outside the mouth box: 0; inside it: 435; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 22062; the nearest such px inside stands from the box's left 15 px, right 121, top 20, bottom 147
+      smile close, S132: px outside the mouth box: 0; inside it: 22062; the nearest such px inside stands from the box's left 15 px, right 121, top 20, bottom 147
+      smile close, S92: px outside the mouth box: 0; inside it: 13615; the nearest such px inside stands from the box's left 18 px, right 121, top 20, bottom 185
+      this place is NOT ALLOWED
+   turned -2 degrees about the head's own x (ear to ear): (1) by the raster's own sum the four points stand within: seat 0.02 px, close 0.07 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 615; drawn alone 4; the sum's alone 58; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20488; drawn alone 284; the sum's alone 1484; of the drawn alone the farthest stands 5 px from a px of the sum; 145 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 673; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 24
+      smile seat, S132: px outside the mouth box: 0; inside it: 673; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 24
+      smile seat, S92: px outside the mouth box: 0; inside it: 432; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21972; the nearest such px inside stands from the box's left 15 px, right 121, top 19, bottom 148
+      smile close, S132: px outside the mouth box: 0; inside it: 21972; the nearest such px inside stands from the box's left 15 px, right 121, top 19, bottom 148
+      smile close, S92: px outside the mouth box: 0; inside it: 13588; the nearest such px inside stands from the box's left 18 px, right 121, top 19, bottom 185
+      this place is NOT ALLOWED
+   turned -1 degrees about the head's own x (ear to ear): (1) by the raster's own sum the four points stand within: seat 0.01 px, close 0.03 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 618; drawn alone 1; the sum's alone 48; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20647; drawn alone 125; the sum's alone 1268; of the drawn alone the farthest stands 3 px from a px of the sum; 36 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 666; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 666; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 430; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21915; the nearest such px inside stands from the box's left 15 px, right 121, top 18, bottom 148
+      smile close, S132: px outside the mouth box: 0; inside it: 21915; the nearest such px inside stands from the box's left 15 px, right 121, top 18, bottom 148
+      smile close, S92: px outside the mouth box: 0; inside it: 13555; the nearest such px inside stands from the box's left 18 px, right 121, top 18, bottom 185
+      this place is NOT ALLOWED
+   about the head's own x (ear to ear), way -1: no turn of 1 degree or more is allowed
+   turned +4 degrees about the head's own y (up): (1) by the raster's own sum the four points stand within: seat 0.01 px, close 0.06 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 599; drawn alone 20; the sum's alone 51; of the drawn alone the farthest stands 2 px from a px of the sum; 6 stand more than 1 px off (DOES NOT PASS)
+      (2) smile close, the 133, drawn px against the sum's px: in both 19962; drawn alone 810; the sum's alone 1414; of the drawn alone the farthest stands 11 px from a px of the sum; 629 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 650; the nearest such px inside stands from the box's left 2 px, right 24, top 3, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 650; the nearest such px inside stands from the box's left 2 px, right 24, top 3, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 412; the nearest such px inside stands from the box's left 2 px, right 24, top 3, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21376; the nearest such px inside stands from the box's left 8 px, right 132, top 17, bottom 148
+      smile close, S132: px outside the mouth box: 0; inside it: 21376; the nearest such px inside stands from the box's left 8 px, right 132, top 17, bottom 148
+      smile close, S92: px outside the mouth box: 0; inside it: 13028; the nearest such px inside stands from the box's left 13 px, right 132, top 17, bottom 185
+      this place is NOT ALLOWED
+   turned +2 degrees about the head's own y (up): (1) by the raster's own sum the four points stand within: seat 0.00 px, close 0.04 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 611; drawn alone 8; the sum's alone 46; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20396; drawn alone 376; the sum's alone 1244; of the drawn alone the farthest stands 6 px from a px of the sum; 237 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 657; the nearest such px inside stands from the box's left 2 px, right 23, top 3, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 657; the nearest such px inside stands from the box's left 2 px, right 23, top 3, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 417; the nearest such px inside stands from the box's left 3 px, right 23, top 3, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21640; the nearest such px inside stands from the box's left 11 px, right 127, top 17, bottom 148
+      smile close, S132: px outside the mouth box: 0; inside it: 21640; the nearest such px inside stands from the box's left 11 px, right 127, top 17, bottom 148
+      smile close, S92: px outside the mouth box: 0; inside it: 13299; the nearest such px inside stands from the box's left 16 px, right 127, top 17, bottom 185
+      this place is NOT ALLOWED
+   turned +1 degrees about the head's own y (up): (1) by the raster's own sum the four points stand within: seat 0.00 px, close 0.02 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 615; drawn alone 4; the sum's alone 44; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20596; drawn alone 176; the sum's alone 1163; of the drawn alone the farthest stands 3 px from a px of the sum; 75 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 659; the nearest such px inside stands from the box's left 2 px, right 22, top 3, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 659; the nearest such px inside stands from the box's left 2 px, right 22, top 3, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 423; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21759; the nearest such px inside stands from the box's left 13 px, right 124, top 17, bottom 148
+      smile close, S132: px outside the mouth box: 0; inside it: 21759; the nearest such px inside stands from the box's left 13 px, right 124, top 17, bottom 148
+      smile close, S92: px outside the mouth box: 0; inside it: 13426; the nearest such px inside stands from the box's left 17 px, right 124, top 17, bottom 185
+      this place is NOT ALLOWED
+   about the head's own y (up), way +1: no turn of 1 degree or more is allowed
+   turned -4 degrees about the head's own y (up): (1) by the raster's own sum the four points stand within: seat 0.03 px, close 0.14 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 613; drawn alone 6; the sum's alone 62; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20407; drawn alone 365; the sum's alone 1817; of the drawn alone the farthest stands 7 px from a px of the sum; 244 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 675; the nearest such px inside stands from the box's left 4 px, right 20, top 2, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 675; the nearest such px inside stands from the box's left 4 px, right 20, top 2, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 442; the nearest such px inside stands from the box's left 4 px, right 20, top 2, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 22224; the nearest such px inside stands from the box's left 21 px, right 111, top 17, bottom 148
+      smile close, S132: px outside the mouth box: 0; inside it: 22224; the nearest such px inside stands from the box's left 21 px, right 111, top 17, bottom 148
+      smile close, S92: px outside the mouth box: 0; inside it: 13974; the nearest such px inside stands from the box's left 24 px, right 111, top 17, bottom 185
+      this place is NOT ALLOWED
+   turned -2 degrees about the head's own y (up): (1) by the raster's own sum the four points stand within: seat 0.01 px, close 0.06 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 617; drawn alone 2; the sum's alone 53; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20633; drawn alone 139; the sum's alone 1433; of the drawn alone the farthest stands 3 px from a px of the sum; 64 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 670; the nearest such px inside stands from the box's left 3 px, right 21, top 2, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 670; the nearest such px inside stands from the box's left 3 px, right 21, top 2, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 433; the nearest such px inside stands from the box's left 4 px, right 21, top 2, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 22066; the nearest such px inside stands from the box's left 18 px, right 116, top 17, bottom 148
+      smile close, S132: px outside the mouth box: 0; inside it: 22066; the nearest such px inside stands from the box's left 18 px, right 116, top 17, bottom 148
+      smile close, S92: px outside the mouth box: 0; inside it: 13766; the nearest such px inside stands from the box's left 21 px, right 116, top 17, bottom 185
+      this place is NOT ALLOWED
+   turned -1 degrees about the head's own y (up): (1) by the raster's own sum the four points stand within: seat 0.01 px, close 0.03 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 619; drawn alone 0; the sum's alone 49; of the drawn alone the farthest stands 0 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20730; drawn alone 42; the sum's alone 1238; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 668; the nearest such px inside stands from the box's left 3 px, right 21, top 3, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 668; the nearest such px inside stands from the box's left 3 px, right 21, top 3, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 432; the nearest such px inside stands from the box's left 3 px, right 21, top 3, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21968; the nearest such px inside stands from the box's left 16 px, right 119, top 17, bottom 148
+      smile close, S132: px outside the mouth box: 0; inside it: 21968; the nearest such px inside stands from the box's left 16 px, right 119, top 17, bottom 148
+      smile close, S92: px outside the mouth box: 0; inside it: 13650; the nearest such px inside stands from the box's left 20 px, right 119, top 17, bottom 185
+      this place is ALLOWED
+   about the head's own z (forward) by +4 degrees: by the tool's sum the four points stand within: seat 0.18 px, close 1.09 px (over 1.0 px; not counted)
+   turned +2 degrees about the head's own z (forward): (1) by the raster's own sum the four points stand within: seat 0.09 px, close 0.54 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 611; drawn alone 8; the sum's alone 57; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20102; drawn alone 670; the sum's alone 1765; of the drawn alone the farthest stands 8 px from a px of the sum; 402 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 668; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 668; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 437; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21867; the nearest such px inside stands from the box's left 15 px, right 123, top 13, bottom 149
+      smile close, S132: px outside the mouth box: 0; inside it: 21867; the nearest such px inside stands from the box's left 15 px, right 123, top 13, bottom 149
+      smile close, S92: px outside the mouth box: 0; inside it: 13548; the nearest such px inside stands from the box's left 17 px, right 123, top 13, bottom 186
+      this place is NOT ALLOWED
+   turned +1 degrees about the head's own z (forward): (1) by the raster's own sum the four points stand within: seat 0.05 px, close 0.27 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 617; drawn alone 2; the sum's alone 48; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20472; drawn alone 300; the sum's alone 1384; of the drawn alone the farthest stands 4 px from a px of the sum; 110 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 665; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 665; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 433; the nearest such px inside stands from the box's left 3 px, right 22, top 2, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21856; the nearest such px inside stands from the box's left 15 px, right 122, top 15, bottom 149
+      smile close, S132: px outside the mouth box: 0; inside it: 21856; the nearest such px inside stands from the box's left 15 px, right 122, top 15, bottom 149
+      smile close, S92: px outside the mouth box: 0; inside it: 13535; the nearest such px inside stands from the box's left 18 px, right 122, top 15, bottom 186
+      this place is NOT ALLOWED
+   about the head's own z (forward), way +1: no turn of 1 degree or more is allowed
+   about the head's own z (forward) by -4 degrees: by the tool's sum the four points stand within: seat 0.18 px, close 1.09 px (over 1.0 px; not counted)
+   turned -2 degrees about the head's own z (forward): (1) by the raster's own sum the four points stand within: seat 0.09 px, close 0.54 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 609; drawn alone 10; the sum's alone 65; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20078; drawn alone 694; the sum's alone 1793; of the drawn alone the farthest stands 5 px from a px of the sum; 390 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 674; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 24
+      smile seat, S132: px outside the mouth box: 0; inside it: 674; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 24
+      smile seat, S92: px outside the mouth box: 0; inside it: 439; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21871; the nearest such px inside stands from the box's left 14 px, right 120, top 21, bottom 148
+      smile close, S132: px outside the mouth box: 0; inside it: 21871; the nearest such px inside stands from the box's left 14 px, right 120, top 21, bottom 148
+      smile close, S92: px outside the mouth box: 0; inside it: 13549; the nearest such px inside stands from the box's left 19 px, right 120, top 21, bottom 185
+      this place is NOT ALLOWED
+   turned -1 degrees about the head's own z (forward): (1) by the raster's own sum the four points stand within: seat 0.04 px, close 0.27 px (HOLDS)
+      (2) smile seat, the 133, drawn px against the sum's px: in both 616; drawn alone 3; the sum's alone 55; of the drawn alone the farthest stands 1 px from a px of the sum; 0 stand more than 1 px off (passes)
+      (2) smile close, the 133, drawn px against the sum's px: in both 20495; drawn alone 277; the sum's alone 1374; of the drawn alone the farthest stands 3 px from a px of the sum; 68 stand more than 1 px off (DOES NOT PASS)
+      smile seat, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 671; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 25
+      smile seat, S132: px outside the mouth box: 0; inside it: 671; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 25
+      smile seat, S92: px outside the mouth box: 0; inside it: 434; the nearest such px inside stands from the box's left 3 px, right 22, top 3, bottom 31
+      smile close, the 133 (the fourth make; SL): px outside the mouth box: 0; inside it: 21869; the nearest such px inside stands from the box's left 14 px, right 121, top 19, bottom 148
+      smile close, S132: px outside the mouth box: 0; inside it: 21869; the nearest such px inside stands from the box's left 14 px, right 121, top 19, bottom 148
+      smile close, S92: px outside the mouth box: 0; inside it: 13544; the nearest such px inside stands from the box's left 19 px, right 121, top 19, bottom 185
+      this place is NOT ALLOWED
+   about the head's own z (forward), way -1: no turn of 1 degree or more is allowed
+===== (4) THE SMILE'S ROWS ON ROUGH: the count at fit B and the least and greatest over the 2 allowed places (the fit and 1 turned places)
+   smile seat, the 133 (the fourth make; SL): at the fit 0 px outside; over the allowed places: least 0, greatest 0: READ 0; the nearest inside over them stands from the box's left 3 px, right 21, top 3, bottom 25
+   smile seat, S132: at the fit 0 px outside; over the allowed places: least 0, greatest 0: READ 0; the nearest inside over them stands from the box's left 3 px, right 21, top 3, bottom 25
+   smile seat, S92: at the fit 0 px outside; over the allowed places: least 0, greatest 0: READ 0; the nearest inside over them stands from the box's left 3 px, right 21, top 3, bottom 31
+   smile close, the 133 (the fourth make; SL): at the fit 0 px outside; over the allowed places: least 0, greatest 0: READ 0; the nearest inside over them stands from the box's left 14 px, right 119, top 17, bottom 148
+   smile close, S132: at the fit 0 px outside; over the allowed places: least 0, greatest 0: READ 0; the nearest inside over them stands from the box's left 14 px, right 119, top 17, bottom 148
+   smile close, S92: at the fit 0 px outside; over the allowed places: least 0, greatest 0: READ 0; the nearest inside over them stands from the box's left 18 px, right 119, top 17, bottom 185
+the allowed places: fit B; -1 deg about the head's own y (up); fit A does not hold; fit B is fitted to the points it is checked on, and the drawn px are the check it did not see
+ended after 212 s; peak memory 1374 MB
