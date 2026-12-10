@@ -1,0 +1,84 @@
+N10 OF THE FOLD'S THIRD TRIAL (kit/notes/men_fold_hand_bars3.txt), READ BY A PROBE, NO BUILD (the lead's B5729 (3)). Every line MEASURED unless said.
+Written: Thu Dec 10 01:14:44 MST 2026 (TZ=America/Boise date). Runs 1:09 AM to 1:14 AM MT, Dec 10, 2026, each alone.
+Trial tree: local merge 3c971c1dd3b7c8fb6f2fb90c0877a2b8eb48087d (1713e7ab4d53fb29803702c0f482b4a38b4666b4 x 47c04209de0cade608780b74342bbc03c3300b22, never pushed). Base: 1713e7ab alone.
+Probe: n10/zz_n10.test.ts.txt (laid as tests/zz_n10.test.ts in the scratch, removed after; no timeout written, every row under 13 s). Variant b: the same with the alone rows BEFORE the played row.
+What is read: the take hand.whole, rough tier, Vince seed 2 (fold's stamp 5,598) and Donnie seed 17 (stamp 5,918). 'played': a night drawn on every tick from its first; 'alone': a new scene and a new night stepped to the tick with no drawing before it, drawn once. Bones hand_L, hand_R, chest, world place.
+Ticks: Vince 5596 5598 5600 5601 5604 5607 5608 5611 5612 5616; Donnie 5916 5918 5920 5921 5924 5927 5928 5931 5932 5936 (the stamp, the 12 ticks with a share at both ends of each step, and ticks before and after).
+
+RESULT: on all 20 ticks, all three bones, alone from played: 0 (printed 0.00e+0 mm) on the trial, played first; 0 on the trial, alone first (variant b); 0 on the base.
+The go is in the read: the trial's hand_L from the base's, played: 40.000/40.001 mm on the first step's ticks, 26.667 on the second's, 13.333 on the third's, 0.000 on the stamp's tick, before it and from the fourth step; hand_R and chest 0.000 on all 20.
+NOT READ: the other 28 folds of the nights of seeds 2, 1987 and 3 (a night stepped to tick 96,000 a row was not tried); a drawing after a skipped stretch (drawn at T-40, then T); the film tier; any bone but these three.
+
+== trial, played first
+PROBE Vince seed 2 played to tick 5616 in 9514 ms
+PROBE Vince seed 2 tick 5596: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -578.761 863.780 -141.200; hand_R -634.445 813.780 188.685; chest -863.818 868.978 -1.650
+PROBE Vince seed 2 tick 5598: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -578.761 863.780 -141.200; hand_R -634.445 813.780 188.685; chest -863.818 868.978 -1.650
+PROBE Vince seed 2 tick 5600: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -538.038 865.373 -145.018; hand_R -631.733 816.033 185.451; chest -863.567 869.089 -1.648
+PROBE Vince seed 2 tick 5601: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -538.038 865.373 -145.018; hand_R -631.733 816.033 185.451; chest -863.567 869.089 -1.648
+PROBE Vince seed 2 tick 5604: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -540.090 881.718 -132.765; hand_R -601.519 839.195 149.882; chest -860.800 869.189 -1.630
+PROBE Vince seed 2 tick 5607: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -540.090 881.718 -132.765; hand_R -601.519 839.195 149.882; chest -860.800 869.189 -1.630
+PROBE Vince seed 2 tick 5608: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -542.267 898.180 -120.101; hand_R -572.117 863.438 114.151; chest -858.033 869.228 -1.616
+PROBE Vince seed 2 tick 5611: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -542.267 898.180 -120.101; hand_R -572.117 863.438 114.151; chest -858.033 869.228 -1.616
+PROBE Vince seed 2 tick 5612: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -544.554 914.760 -107.022; hand_R -543.595 888.780 78.376; chest -855.266 869.207 -1.608
+PROBE Vince seed 2 tick 5616: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -538.844 923.959 -101.117; hand_R -529.176 903.959 58.903; chest -853.757 869.148 -1.605
+PROBE Donnie seed 17 played to tick 5936 in 11303 ms
+PROBE Donnie seed 17 tick 5916: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 556.896 830.008 193.841; hand_R 595.184 807.008 -148.239; chest 854.184 925.142 -1.778
+PROBE Donnie seed 17 tick 5918: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 556.896 830.008 193.841; hand_R 595.184 807.008 -148.239; chest 854.184 925.142 -1.778
+PROBE Donnie seed 17 tick 5920: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 528.021 830.065 166.160; hand_R 595.184 807.065 -148.239; chest 854.184 925.199 -1.778
+PROBE Donnie seed 17 tick 5921: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 528.021 830.065 166.160; hand_R 595.184 807.065 -148.239; chest 854.184 925.199 -1.778
+PROBE Donnie seed 17 tick 5924: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 525.736 827.406 167.028; hand_R 596.567 807.176 -148.962; chest 853.342 925.310 -2.118
+PROBE Donnie seed 17 tick 5927: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 525.736 827.406 167.028; hand_R 596.567 807.176 -148.962; chest 853.342 925.310 -2.118
+PROBE Donnie seed 17 tick 5928: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 504.526 820.427 154.823; hand_R 600.135 807.340 -150.827; chest 851.175 925.460 -3.010
+PROBE Donnie seed 17 tick 5931: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 504.526 820.427 154.823; hand_R 600.135 807.340 -150.827; chest 851.175 925.460 -3.010
+PROBE Donnie seed 17 tick 5932: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 471.759 810.875 134.981; hand_R 605.013 807.554 -153.376; chest 848.227 925.624 -4.264
+PROBE Donnie seed 17 tick 5936: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 425.721 800.497 103.152; hand_R 610.328 807.818 -156.154; chest 845.035 925.790 -5.675
+== trial, alone first (variant b)
+PROBE Vince seed 2 played to tick 5616 in 8726 ms
+PROBE Vince seed 2 tick 5596: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L -578.761 863.780 -141.200; hand_R -634.445 813.780 188.685; chest -863.818 868.978 -1.650
+PROBE Vince seed 2 tick 5598: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L -578.761 863.780 -141.200; hand_R -634.445 813.780 188.685; chest -863.818 868.978 -1.650
+PROBE Vince seed 2 tick 5600: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L -538.038 865.373 -145.018; hand_R -631.733 816.033 185.451; chest -863.567 869.089 -1.648
+PROBE Vince seed 2 tick 5601: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L -538.038 865.373 -145.018; hand_R -631.733 816.033 185.451; chest -863.567 869.089 -1.648
+PROBE Vince seed 2 tick 5604: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L -540.090 881.718 -132.765; hand_R -601.519 839.195 149.882; chest -860.800 869.189 -1.630
+PROBE Vince seed 2 tick 5607: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L -540.090 881.718 -132.765; hand_R -601.519 839.195 149.882; chest -860.800 869.189 -1.630
+PROBE Vince seed 2 tick 5608: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L -542.267 898.180 -120.101; hand_R -572.117 863.438 114.151; chest -858.033 869.228 -1.616
+PROBE Vince seed 2 tick 5611: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L -542.267 898.180 -120.101; hand_R -572.117 863.438 114.151; chest -858.033 869.228 -1.616
+PROBE Vince seed 2 tick 5612: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L -544.554 914.760 -107.022; hand_R -543.595 888.780 78.376; chest -855.266 869.207 -1.608
+PROBE Vince seed 2 tick 5616: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L -538.844 923.959 -101.117; hand_R -529.176 903.959 58.903; chest -853.757 869.148 -1.605
+PROBE Donnie seed 17 played to tick 5936 in 11101 ms
+PROBE Donnie seed 17 tick 5916: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L 556.896 830.008 193.841; hand_R 595.184 807.008 -148.239; chest 854.184 925.142 -1.778
+PROBE Donnie seed 17 tick 5918: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L 556.896 830.008 193.841; hand_R 595.184 807.008 -148.239; chest 854.184 925.142 -1.778
+PROBE Donnie seed 17 tick 5920: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L 528.021 830.065 166.160; hand_R 595.184 807.065 -148.239; chest 854.184 925.199 -1.778
+PROBE Donnie seed 17 tick 5921: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L 528.021 830.065 166.160; hand_R 595.184 807.065 -148.239; chest 854.184 925.199 -1.778
+PROBE Donnie seed 17 tick 5924: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L 525.736 827.406 167.028; hand_R 596.567 807.176 -148.962; chest 853.342 925.310 -2.118
+PROBE Donnie seed 17 tick 5927: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L 525.736 827.406 167.028; hand_R 596.567 807.176 -148.962; chest 853.342 925.310 -2.118
+PROBE Donnie seed 17 tick 5928: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L 504.526 820.427 154.823; hand_R 600.135 807.340 -150.827; chest 851.175 925.460 -3.010
+PROBE Donnie seed 17 tick 5931: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L 504.526 820.427 154.823; hand_R 600.135 807.340 -150.827; chest 851.175 925.460 -3.010
+PROBE Donnie seed 17 tick 5932: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L 471.759 810.875 134.981; hand_R 605.013 807.554 -153.376; chest 848.227 925.624 -4.264
+PROBE Donnie seed 17 tick 5936: alone from played: hand_L 0.00e+0 mm, hand_R 0.00e+0 mm, chest 0.00e+0 mm | played at (mm): hand_L 425.721 800.497 103.152; hand_R 610.328 807.818 -156.154; chest 845.035 925.790 -5.675
+== base
+PROBE Vince seed 2 played to tick 5616 in 9578 ms
+PROBE Vince seed 2 tick 5596: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -578.761 863.780 -141.200; hand_R -634.445 813.780 188.685; chest -863.818 868.978 -1.650
+PROBE Vince seed 2 tick 5598: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -578.761 863.780 -141.200; hand_R -634.445 813.780 188.685; chest -863.818 868.978 -1.650
+PROBE Vince seed 2 tick 5600: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -577.746 865.373 -140.192; hand_R -631.733 816.033 185.451; chest -863.567 869.089 -1.648
+PROBE Vince seed 2 tick 5601: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -577.746 865.373 -140.192; hand_R -631.733 816.033 185.451; chest -863.567 869.089 -1.648
+PROBE Vince seed 2 tick 5604: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -566.500 881.718 -129.075; hand_R -601.519 839.195 149.882; chest -860.800 869.189 -1.630
+PROBE Vince seed 2 tick 5607: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -566.500 881.718 -129.075; hand_R -601.519 839.195 149.882; chest -860.800 869.189 -1.630
+PROBE Vince seed 2 tick 5608: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -555.436 898.180 -118.015; hand_R -572.117 863.438 114.151; chest -858.033 869.228 -1.616
+PROBE Vince seed 2 tick 5611: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -555.436 898.180 -118.015; hand_R -572.117 863.438 114.151; chest -858.033 869.228 -1.616
+PROBE Vince seed 2 tick 5612: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -544.554 914.760 -107.022; hand_R -543.595 888.780 78.376; chest -855.266 869.207 -1.608
+PROBE Vince seed 2 tick 5616: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L -538.844 923.959 -101.117; hand_R -529.176 903.959 58.903; chest -853.757 869.148 -1.605
+PROBE Donnie seed 17 played to tick 5936 in 12034 ms
+PROBE Donnie seed 17 tick 5916: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 556.896 830.008 193.841; hand_R 595.184 807.008 -148.239; chest 854.184 925.142 -1.778
+PROBE Donnie seed 17 tick 5918: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 556.896 830.008 193.841; hand_R 595.184 807.008 -148.239; chest 854.184 925.142 -1.778
+PROBE Donnie seed 17 tick 5920: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 556.896 830.065 193.842; hand_R 595.184 807.065 -148.239; chest 854.184 925.199 -1.778
+PROBE Donnie seed 17 tick 5921: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 556.896 830.065 193.842; hand_R 595.184 807.065 -148.239; chest 854.184 925.199 -1.778
+PROBE Donnie seed 17 tick 5924: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 544.914 827.406 185.557; hand_R 596.567 807.176 -148.962; chest 853.342 925.310 -2.118
+PROBE Donnie seed 17 tick 5927: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 544.914 827.406 185.557; hand_R 596.567 807.176 -148.962; chest 853.342 925.310 -2.118
+PROBE Donnie seed 17 tick 5928: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 514.012 820.427 164.193; hand_R 600.135 807.340 -150.827; chest 851.175 925.460 -3.010
+PROBE Donnie seed 17 tick 5931: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 514.012 820.427 164.193; hand_R 600.135 807.340 -150.827; chest 851.175 925.460 -3.010
+PROBE Donnie seed 17 tick 5932: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 471.759 810.875 134.981; hand_R 605.013 807.554 -153.376; chest 848.227 925.624 -4.264
+PROBE Donnie seed 17 tick 5936: alone from played: hand_L 0.0000 mm, hand_R 0.0000 mm, chest 0.0000 mm | played at (mm): hand_L 425.721 800.497 103.152; hand_R 610.328 807.818 -156.154; chest 845.035 925.790 -5.675
+== times
+trial exit 0 94 s (alone, ended 01:10:40)
+base exit 0 97 s (alone, ended 01:12:17)
+trial.b exit 0 94 s (alone first, ended 01:14:05)

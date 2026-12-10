@@ -1,0 +1,159 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { gamePresets } from "../src/capture/presets";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, Thing, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { PUSH_KINDS } from "../src/scenes/men/reach";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+type Man = "Vince" | "Donnie";
+/** The seeds of `hand.whole` on which the man folds (MEASURED Dec 9, 2026 by the engine alone, the list read, on seeds 1 to 40: Vince on 14 of them, seed 2 the first; Donnie on seed 17 alone). */
+const CASES: readonly (readonly [number, Man])[] = [[2, "Vince"], [17, "Donnie"]];
+
+/** The three built men and the table of the rough tier, built into one root as the page builds them (as tests/table.loosesteps.test.ts). */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  return {
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+// PROBE, NOT A ROW OF THE GAME (B5729 (3): N10 by reading only). The take hand.whole; the man's wrists and chest as drawn on a
+// tick of a night drawn on EVERY tick ("played") against the same tick drawn ALONE (a new scene, the night stepped to the tick
+// with no drawing before it, drawn once).
+const CASES2: readonly (readonly [number, Man, readonly number[]])[] = [
+  [2, "Vince", [5596, 5598, 5600, 5601, 5604, 5607, 5608, 5611, 5612, 5616]],
+  [17, "Donnie", [5916, 5918, 5920, 5921, 5924, 5927, 5928, 5931, 5932, 5936]],
+];
+const BONES = ["hand_L", "hand_R", "chest"] as const;
+type Row = Record<string, [number, number, number]>;
+const played = new Map<string, Row>();
+const alone = new Map<string, Row>();
+const bonesOf = (man: Man): Record<string, THREE.Object3D> => {
+  const manRoot = (man === "Vince" ? builtVinceState().man! : builtDonnieState().man!).root as THREE.Object3D;
+  const out: Record<string, THREE.Object3D> = {};
+  manRoot.traverse((o) => {
+    if ((o as THREE.Bone).isBone && (BONES as readonly string[]).includes(o.name)) out[o.name] = o;
+  });
+  return out;
+};
+const readRow = (b: Record<string, THREE.Object3D>): Row => {
+  const v = new THREE.Vector3();
+  const r: Row = {};
+  for (const k of BONES) {
+    b[k]!.getWorldPosition(v);
+    r[k] = [v.x, v.y, v.z];
+  }
+  return r;
+};
+describe("probe: a tick drawn alone against the same tick of a played night", () => {
+  for (const [seed, man, ticks] of CASES2) {
+    it(`${man} seed ${seed}: played`, async () => {
+      await readTheList();
+      const scene = await sceneOf();
+      try {
+        const n = startNight({ preset: "hand.whole", seed, mode: "capture", autoplay: true });
+        const world: World = n.engine.world;
+        const b = bonesOf(man);
+        const last = Math.max(...ticks);
+        const t0 = Date.now();
+        while (world.tick < last) {
+          n.engine.step(1);
+          scene.draw(world, seed);
+          if (ticks.includes(world.tick)) played.set(`${man} ${world.tick}`, readRow(b));
+        }
+        console.log(`PROBE ${man} seed ${seed} played to tick ${world.tick} in ${Date.now() - t0} ms`);
+      } finally {
+        scene.dispose();
+      }
+    });
+    for (const tick of ticks) {
+      it(`${man} seed ${seed}: tick ${tick} alone`, async () => {
+        await readTheList();
+        const scene = await sceneOf();
+        try {
+          const n = startNight({ preset: "hand.whole", seed, mode: "capture", autoplay: true });
+          const world: World = n.engine.world;
+          const b = bonesOf(man);
+          while (world.tick < tick) n.engine.step(1);
+          scene.draw(world, seed);
+          alone.set(`${man} ${world.tick}`, readRow(b));
+        } finally {
+          scene.dispose();
+        }
+      });
+    }
+    it(`${man} seed ${seed}: print`, () => {
+      for (const tick of ticks) {
+        const p = played.get(`${man} ${tick}`);
+        const a = alone.get(`${man} ${tick}`);
+        if (!p || !a) {
+          console.log(`PROBE ${man} seed ${seed} tick ${tick}: NOT READ (played ${Boolean(p)}, alone ${Boolean(a)})`);
+          continue;
+        }
+        const d = BONES.map((k) => `${k} ${(Math.hypot(p[k]![0] - a[k]![0], p[k]![1] - a[k]![1], p[k]![2] - a[k]![2]) * 1000).toFixed(4)} mm`).join(", ");
+        const at = BONES.map((k) => `${k} ${p[k]!.map((x) => (x * 1000).toFixed(3)).join(" ")}`).join("; ");
+        console.log(`PROBE ${man} seed ${seed} tick ${tick}: alone from played: ${d} | played at (mm): ${at}`);
+      }
+      expect(played.size).toBeGreaterThan(0);
+    });
+  }
+});
