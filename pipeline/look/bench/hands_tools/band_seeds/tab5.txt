@@ -1,0 +1,14 @@
+after_all_back | right: 6.2, 9.4, 0.26, 0.30; band 5.8 | left: 35.3, 8.7, 0.45, 0.31; band 3.5 | missed: F1 right, F2 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+as_it_stands | right: 6.2, 9.4, 0.26, 0.30; band 5.8 | left: 35.3, 8.7, 0.45, 0.31; band 3.5 | missed: F1 right, F2 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+c12_14_m7_6_7_m4_k1_n | right: 0.8, 8.2, 0.46, 0.35; band 1.5 | left: 89.7, 9.0, 0.68, 0.32; band 1.0 | missed: F1 right, F2 right, F3 right, F4 right, F1 left, F4 left
+c12_14_m7_6_7_m4_k2_n | right: 47.2, 9.8, 0.51, 0.39; band 1.5 | left: 81.5, 9.2, 0.72, 0.36; band 1.0 | missed: F1 right, F2 right, F1 left, F2 left, F4 left
+c12_14_m7_6_7_m4_k3_n | right: 49.2, 11.6, 0.54, 0.40; band 1.6 | left: 76.8, 9.7, 0.75, 0.40; band 1.0 | missed: F1 right, F1 left, F2 left
+c14_12_6_7_6_3_k1_n | right: 30.5, 9.7, 0.40, 0.34; band 2.3 | left: 61.5, 9.5, 0.66, 0.36; band 1.5 | missed: F1 right, F2 right, F4 right, F4 left
+c14_12_6_7_6_3_k2_n | right: 42.1, 11.2, 0.47, 0.38; band 2.3 | left: 63.8, 9.7, 0.69, 0.39; band 1.5 | missed: F1 right, F2 right, F2 left
+c14_12_6_7_6_3_k3_n | right: 45.8, 12.8, 0.51, 0.40; band 2.3 | left: 65.9, 10.1, 0.72, 0.43; band 1.5 | missed: F1 right, F2 right, F3 right, F1 left, F2 left
+c18_10_0_9_5_0_k1_n | right: 5.7, 10.0, 0.32, 0.32; band 5.7 | left: 39.4, 8.7, 0.47, 0.32; band 3.5 | missed: F1 right, F2 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+c18_10_0_9_5_0_k2_n | right: 32.0, 11.4, 0.41, 0.35; band 5.6 | left: 52.2, 8.9, 0.55, 0.36; band 3.4 | missed: F1 right, F2 right, F4 right, B1 right, F3 left, F4 left, B1 left
+c18_10_0_9_5_0_k3_n | right: 41.5, 12.9, 0.47, 0.37; band 5.4 | left: 60.1, 9.4, 0.63, 0.41; band 3.4 | missed: F1 right, F2 right, F3 right, B1 right, B1 left
+c8_20_0_4_10_0_k1_n | right: 66.5, 8.1, 0.63, 0.36; band 1.2 | left: 83.8, 8.0, 0.78, 0.37; band 1.4 | missed: F1 right, F3 right, F4 right, F1 left, F2 left, F3 left
+c8_20_0_4_10_0_k2_n | right: 58.1, 9.8, 0.63, 0.39; band 1.2 | left: 78.8, 8.2, 0.79, 0.42; band 1.5 | missed: F1 left, F2 left, F3 left
+c8_20_0_4_10_0_k3_n | right: 55.7, 11.6, 0.63, 0.41; band 1.3 | left: 75.6, 8.6, 0.80, 0.46; band 1.5 | missed: F1 left, F2 left, F3 left

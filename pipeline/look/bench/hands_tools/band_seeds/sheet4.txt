@@ -1,0 +1,10 @@
+c12_14_m7_s1 | fine 0.349, coarse 0.0372, mottle 0.0260, dark 2.55 % | inside the three bars
+c12_14_m7_s2 | fine 0.340, coarse 0.0365, mottle 0.0262, dark 2.52 % | inside the three bars
+c12_14_m7_s3 | fine 0.346, coarse 0.0366, mottle 0.0263, dark 2.63 % | inside the three bars
+c12_14_m7_s4 | fine 0.343, coarse 0.0399, mottle 0.0263, dark 2.64 % | inside the three bars
+c12_14_m7_s5 | fine 0.348, coarse 0.0355, mottle 0.0264, dark 2.58 % | inside the three bars
+c8_20_0_s1 | fine 0.342, coarse 0.0423, mottle 0.0284, dark 3.41 % | outside: mottle, dark
+c8_20_0_s2 | fine 0.344, coarse 0.0392, mottle 0.0270, dark 2.75 % | inside the three bars
+c8_20_0_s3 | fine 0.348, coarse 0.0380, mottle 0.0270, dark 2.86 % | inside the three bars
+c8_20_0_s4 | fine 0.354, coarse 0.0384, mottle 0.0272, dark 3.03 % | outside: mottle, dark
+c8_20_0_s5 | fine 0.335, coarse 0.0351, mottle 0.0260, dark 2.44 % | inside the three bars

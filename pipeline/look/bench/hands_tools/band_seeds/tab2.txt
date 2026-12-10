@@ -1,0 +1,34 @@
+as_it_stands | right: 6.2, 9.4, 0.26, 0.30; band 5.8 | left: 35.3, 8.7, 0.45, 0.31; band 3.5 | missed: F1 right, F2 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+c10_14_7_5_7_4 | right: 18.1, 7.4, 0.34, 0.32; band 2.7 | left: 66.2, 7.8, 0.65, 0.33; band 1.8 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F3 left, F4 left
+c10_16_0_5_8_0 | right: 26.4, 7.9, 0.48, 0.29; band 1.9 | left: 72.8, 7.2, 0.65, 0.32; band 1.0 | missed: F1 right, F2 right, F3 right, F4 right, F1 left, F3 left, F4 left
+c10_16_8_5_8_4 | right: 21.8, 7.8, 0.41, 0.29; band 4.6 | left: 65.9, 6.9, 0.66, 0.37; band 2.0 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F3 left
+c10_16_m8_5_8_m4 | right: 52.8, 8.6, 0.55, 0.32; band 3.2 | left: 72.9, 7.7, 0.61, 0.30; band 1.7 | missed: F3 right, F4 right, B1 right, F1 left, F3 left, F4 left
+c10_18_0_5_9_0 | right: 42.0, 8.4, 0.50, 0.29; band 2.2 | left: 79.3, 7.7, 0.69, 0.33; band 0.9 | missed: F1 right, F2 right, F3 right, F4 right, F1 left, F2 left, F3 left, F4 left
+c10_18_9_5_9_5 | right: 40.4, 8.5, 0.47, 0.30; band 3.0 | left: 71.8, 7.9, 0.73, 0.38; band 1.8 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F2 left, F3 left
+c10_20_0_5_10_0 | right: 56.3, 8.9, 0.53, 0.29; band 2.1 | left: 82.3, 8.1, 0.73, 0.34; band 0.9 | missed: F2 right, F3 right, F4 right, F1 left, F2 left, F3 left, F4 left
+c12_12_0_6_6_0 | right: 13.1, 7.7, 0.44, 0.28; band 3.0 | left: 65.4, 6.8, 0.60, 0.30; band 0.8 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F3 left, F4 left
+c12_12_6_6_6_3 | right: 1.5, 9.0, 0.29, 0.29; band 4.2 | left: 51.3, 8.4, 0.55, 0.30; band 1.4 | missed: F1 right, F2 right, F4 right, B1 right, F1 left, F3 left, F4 left
+c12_12_m6_6_6_m3 | right: 18.8, 7.9, 0.38, 0.30; band 1.2 | left: 82.2, 8.1, 0.58, 0.28; band 1.7 | missed: F1 right, F2 right, F3 right, F4 right, F1 left, F3 left, F4 left
+c12_14_0_6_7_0 | right: 13.5, 7.9, 0.43, 0.29; band 2.7 | left: 69.2, 8.1, 0.62, 0.29; band 2.1 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F3 left, F4 left
+c12_14_7_6_7_4 | right: 7.0, 7.7, 0.32, 0.31; band 3.6 | left: 56.1, 7.5, 0.60, 0.35; band 1.5 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F3 left, F4 left
+c12_14_m7_6_7_m4 | right: 30.7, 7.7, 0.43, 0.32; band 1.4 | left: 84.3, 9.1, 0.67, 0.30; band 1.0 | missed: F1 right, F2 right, F3 right, F4 right, F1 left, F4 left
+c12_16_0_6_8_0 | right: 28.2, 8.2, 0.46, 0.30; band 2.3 | left: 79.8, 9.1, 0.69, 0.30; band 2.1 | missed: F1 right, F2 right, F3 right, F4 right, F1 left, F2 left, F4 left
+c12_16_8_6_8_4 | right: 19.5, 9.2, 0.32, 0.32; band 3.6 | left: 56.9, 7.8, 0.58, 0.35; band 2.0 | missed: F1 right, F2 right, F4 right, B1 right, F3 left, F4 left
+c14_10_0_7_5_0 | right: 6.5, 7.5, 0.40, 0.29; band 3.3 | left: 72.4, 7.2, 0.57, 0.29; band 1.8 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F3 left, F4 left
+c14_10_5_7_5_3 | right: 8.3, 9.5, 0.31, 0.30; band 4.8 | left: 54.9, 8.6, 0.59, 0.33; band 1.7 | missed: F1 right, F2 right, F4 right, B1 right, F3 left, F4 left
+c14_10_m5_7_5_m3 | right: 20.5, 7.6, 0.41, 0.31; band 3.2 | left: 59.2, 7.6, 0.53, 0.32; band 1.1 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F2 left, F3 left, F4 left
+c14_12_0_7_6_0 | right: 27.7, 8.9, 0.49, 0.29; band 3.0 | left: 76.6, 8.9, 0.64, 0.29; band 1.8 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F3 left, F4 left
+c14_12_6_7_6_3 | right: 16.4, 9.1, 0.35, 0.31; band 2.3 | left: 60.7, 9.6, 0.65, 0.35; band 1.5 | missed: F1 right, F2 right, F4 right, F4 left
+c14_12_m6_7_6_m3 | right: 40.0, 9.0, 0.47, 0.32; band 2.5 | left: 70.3, 9.2, 0.61, 0.31; band 1.4 | missed: F1 right, F2 right, F4 right, B1 right, F1 left, F4 left
+c8_18_m9_4_9_m5 | right: 50.8, 7.3, 0.52, 0.33; band 1.7 | left: 71.1, 7.7, 0.67, 0.35; band 1.5 | missed: F1 right, F2 right, F3 right, F4 right, F1 left, F3 left, F4 left
+c8_20_0_4_10_0 | right: 79.3, 7.6, 0.62, 0.32; band 1.2 | left: 86.8, 8.3, 0.78, 0.35; band 1.4 | missed: F1 right, F3 right, F4 right, F1 left, F2 left, F3 left, F4 left
+after_all_back | right: 6.2, 9.4, 0.26, 0.30; band 5.8 | left: 35.3, 8.7, 0.45, 0.31; band 3.5 | missed: F1 right, F2 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+c16_10_0_8_5_0 | right: 4.4, 7.9, 0.39, 0.28; band 1.9 | left: 55.1, 7.5, 0.54, 0.31; band 2.1 | missed: F1 right, F2 right, F3 right, F4 right, F3 left, F4 left
+c16_10_5_8_5_3 | right: 11.9, 8.9, 0.33, 0.30; band 2.9 | left: 45.1, 7.3, 0.50, 0.36; band 2.5 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+c16_10_m5_8_5_m3 | right: 15.5, 7.2, 0.38, 0.32; band 2.6 | left: 44.9, 7.0, 0.50, 0.32; band 2.9 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+c16_12_0_8_6_0 | right: 0.6, 8.2, 0.42, 0.30; band 2.4 | left: 63.3, 8.0, 0.58, 0.31; band 2.1 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F3 left, F4 left
+c16_12_6_8_6_3 | right: 4.1, 8.6, 0.27, 0.31; band 3.9 | left: 46.7, 7.4, 0.51, 0.35; band 2.2 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left
+c16_12_m6_8_6_m3 | right: 20.0, 7.9, 0.40, 0.33; band 2.5 | left: 78.9, 7.5, 0.55, 0.31; band 2.4 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F3 left, F4 left, B1 left
+c16_14_0_8_7_0 | right: 7.2, 8.0, 0.40, 0.31; band 1.8 | left: 71.1, 7.8, 0.62, 0.33; band 2.0 | missed: F1 right, F2 right, F3 right, F4 right, F1 left, F3 left, F4 left
+c18_10_5_9_5_3 | right: 0.1, 8.7, 0.24, 0.32; band 4.7 | left: 36.3, 9.0, 0.43, 0.31; band 4.0 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F2 left, F4 left, B1 left
+c18_12_6_9_6_3 | right: 0.6, 8.8, 0.32, 0.31; band 4.5 | left: 46.3, 8.4, 0.51, 0.34; band 3.5 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left

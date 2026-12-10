@@ -97,3 +97,14 @@ measured again for this page.
   there, 0 (30.7), 0 (33.1), 0 (28.1), 0 (28.1).
 - The next open row in this page's own order is B1, the sleeve's band, by reads first.
 
+
+## Added 09:32 MT (no row above is taken away)
+
+- B1, the sleeve's band, and F1 to F4 beside it: read on a page fed from /tmp (SLEEVE_BAND_SEEDS_READ.md in
+  band_seeds/). No bar is called MET on it and no row is moved. All of them stay NOT MET by name on ad2d9f1e.
+- What the read says: the band at frame 833 moves by the cells' seed alone (as it stands 3.2 to 5.8 over six seeds);
+  no form of the field holds 2.3 on the right for every seed; the nearest (8 by 20 with creases in the normal
+  picture at twice the probe's depth) holds the right sleeve's five rows in 2 of 6 seeds, the left sleeve's way and
+  share in 0 of 6, and its normal picture is 708,947 B against 700,000.
+- No build is made. A build of this kind is a trial and waits on the lead's word; the reads go on with film and
+  other frames.

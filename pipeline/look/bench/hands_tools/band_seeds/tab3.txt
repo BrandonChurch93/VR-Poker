@@ -1,0 +1,12 @@
+after_all_back | right: 6.2, 9.4, 0.26, 0.30; band 5.8 | left: 35.3, 8.7, 0.45, 0.31; band 3.5 | missed: F1 right, F2 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+as_it_stands | right: 6.2, 9.4, 0.26, 0.30; band 5.8 | left: 35.3, 8.7, 0.45, 0.31; band 3.5 | missed: F1 right, F2 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+c14_12_6_s1 | right: 7.4, 7.3, 0.32, 0.30; band 3.9 | left: 57.1, 7.4, 0.59, 0.34; band 2.4 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F3 left, F4 left, B1 left
+c14_12_6_s2 | right: 16.4, 8.4, 0.35, 0.28; band 3.1 | left: 48.8, 7.9, 0.53, 0.32; band 1.4 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left
+c14_12_6_s3 | right: 20.8, 8.4, 0.36, 0.30; band 2.9 | left: 59.1, 8.2, 0.61, 0.31; band 1.9 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F3 left, F4 left
+c14_12_6_s4 | right: 21.6, 8.7, 0.34, 0.31; band 3.1 | left: 61.0, 9.4, 0.66, 0.34; band 1.0 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F4 left
+c14_12_6_s5 | right: 24.3, 8.4, 0.38, 0.30; band 2.8 | left: 55.4, 8.9, 0.60, 0.32; band 1.6 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F3 left, F4 left
+std_s1 | right: 10.6, 8.8, 0.29, 0.32; band 3.2 | left: 31.3, 7.6, 0.44, 0.32; band 2.7 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+std_s2 | right: 6.8, 8.8, 0.26, 0.33; band 3.8 | left: 35.6, 8.1, 0.45, 0.33; band 2.2 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left
+std_s3 | right: 4.7, 8.0, 0.32, 0.32; band 3.7 | left: 48.2, 7.5, 0.51, 0.32; band 2.5 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+std_s4 | right: 11.9, 9.1, 0.25, 0.33; band 4.1 | left: 33.4, 8.0, 0.44, 0.32; band 3.2 | missed: F1 right, F2 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left, B1 left
+std_s5 | right: 3.9, 7.9, 0.31, 0.32; band 4.7 | left: 30.5, 6.9, 0.44, 0.33; band 2.2 | missed: F1 right, F2 right, F3 right, F4 right, B1 right, F1 left, F2 left, F3 left, F4 left

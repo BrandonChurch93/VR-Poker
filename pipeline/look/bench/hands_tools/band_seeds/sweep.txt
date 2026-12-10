@@ -1,0 +1,108 @@
+8_10_0_4_5_0 | fine 0.352, coarse 0.0239, mottle 0.0241, dark 1.81 % | outside: coarse
+8_10_5_4_5_3 | fine 0.343, coarse 0.0267, mottle 0.0244, dark 1.90 % | outside: coarse
+8_10_m5_4_5_m3 | fine 0.339, coarse 0.0245, mottle 0.0242, dark 1.83 % | outside: coarse
+8_12_0_4_6_0 | fine 0.344, coarse 0.0277, mottle 0.0244, dark 2.00 % | outside: coarse
+8_12_6_4_6_3 | fine 0.348, coarse 0.0278, mottle 0.0245, dark 1.98 % | outside: coarse
+8_12_m6_4_6_m3 | fine 0.349, coarse 0.0283, mottle 0.0250, dark 2.20 % | outside: coarse
+8_14_0_4_7_0 | fine 0.340, coarse 0.0292, mottle 0.0243, dark 1.91 % | outside: coarse
+8_14_7_4_7_4 | fine 0.342, coarse 0.0329, mottle 0.0252, dark 2.12 % | outside: coarse
+8_14_m7_4_7_m4 | fine 0.351, coarse 0.0317, mottle 0.0252, dark 2.18 % | outside: coarse
+8_16_0_4_8_0 | fine 0.334, coarse 0.0312, mottle 0.0248, dark 1.92 % | outside: coarse
+8_16_8_4_8_4 | fine 0.344, coarse 0.0336, mottle 0.0255, dark 2.32 % | outside: coarse
+8_16_m8_4_8_m4 | fine 0.350, coarse 0.0339, mottle 0.0256, dark 2.32 % | outside: coarse
+8_18_0_4_9_0 | fine 0.337, coarse 0.0334, mottle 0.0255, dark 2.30 % | outside: coarse
+8_18_9_4_9_5 | fine 0.348, coarse 0.0356, mottle 0.0270, dark 3.09 % | outside: dark
+8_18_m9_4_9_m5 | fine 0.345, coarse 0.0356, mottle 0.0264, dark 2.62 % | inside the three bars
+8_20_0_4_10_0 | fine 0.344, coarse 0.0349, mottle 0.0266, dark 2.85 % | inside the three bars
+8_20_10_4_10_5 | fine 0.343, coarse 0.0366, mottle 0.0277, dark 3.41 % | outside: mottle, dark
+8_20_m10_4_10_m5 | fine 0.347, coarse 0.0378, mottle 0.0275, dark 3.11 % | outside: mottle, dark
+10_10_0_5_5_0 | fine 0.341, coarse 0.0275, mottle 0.0244, dark 1.89 % | outside: coarse
+10_10_5_5_5_3 | fine 0.344, coarse 0.0332, mottle 0.0250, dark 2.10 % | outside: coarse
+10_10_m5_5_5_m3 | fine 0.346, coarse 0.0299, mottle 0.0248, dark 2.08 % | outside: coarse
+10_12_0_5_6_0 | fine 0.342, coarse 0.0311, mottle 0.0247, dark 2.01 % | outside: coarse
+10_12_6_5_6_3 | fine 0.350, coarse 0.0327, mottle 0.0253, dark 2.31 % | outside: coarse
+10_12_m6_5_6_m3 | fine 0.350, coarse 0.0330, mottle 0.0253, dark 2.24 % | outside: coarse
+10_14_0_5_7_0 | fine 0.345, coarse 0.0330, mottle 0.0254, dark 2.30 % | outside: coarse
+10_14_7_5_7_4 | fine 0.347, coarse 0.0341, mottle 0.0258, dark 2.44 % | inside the three bars
+10_14_m7_5_7_m4 | fine 0.347, coarse 0.0340, mottle 0.0258, dark 2.52 % | outside: coarse
+10_16_0_5_8_0 | fine 0.346, coarse 0.0343, mottle 0.0260, dark 2.55 % | inside the three bars
+10_16_8_5_8_4 | fine 0.349, coarse 0.0353, mottle 0.0263, dark 2.57 % | inside the three bars
+10_16_m8_5_8_m4 | fine 0.345, coarse 0.0357, mottle 0.0264, dark 2.82 % | inside the three bars
+10_18_0_5_9_0 | fine 0.348, coarse 0.0361, mottle 0.0268, dark 2.79 % | inside the three bars
+10_18_9_5_9_5 | fine 0.351, coarse 0.0369, mottle 0.0270, dark 2.86 % | inside the three bars
+10_18_m9_5_9_m5 | fine 0.347, coarse 0.0379, mottle 0.0268, dark 3.01 % | outside: dark
+10_20_0_5_10_0 | fine 0.346, coarse 0.0376, mottle 0.0269, dark 2.79 % | inside the three bars
+10_20_10_5_10_5 | fine 0.349, coarse 0.0383, mottle 0.0279, dark 3.38 % | outside: mottle, dark
+10_20_m10_5_10_m5 | fine 0.351, coarse 0.0392, mottle 0.0280, dark 3.69 % | outside: mottle, dark
+12_10_0_6_5_0 | fine 0.343, coarse 0.0295, mottle 0.0245, dark 1.99 % | outside: coarse
+12_10_5_6_5_3 | fine 0.348, coarse 0.0316, mottle 0.0250, dark 2.26 % | outside: coarse
+12_10_m5_6_5_m3 | fine 0.354, coarse 0.0339, mottle 0.0253, dark 2.22 % | outside: coarse
+12_12_0_6_6_0 | fine 0.347, coarse 0.0345, mottle 0.0252, dark 2.18 % | inside the three bars
+12_12_6_6_6_3 | fine 0.343, coarse 0.0372, mottle 0.0255, dark 2.39 % | inside the three bars
+12_12_m6_6_6_m3 | fine 0.348, coarse 0.0372, mottle 0.0258, dark 2.52 % | inside the three bars
+12_14_0_6_7_0 | fine 0.350, coarse 0.0383, mottle 0.0259, dark 2.75 % | inside the three bars
+12_14_7_6_7_4 | fine 0.343, coarse 0.0386, mottle 0.0262, dark 2.51 % | inside the three bars
+12_14_m7_6_7_m4 | fine 0.344, coarse 0.0379, mottle 0.0261, dark 2.57 % | inside the three bars
+12_16_0_6_8_0 | fine 0.348, coarse 0.0406, mottle 0.0268, dark 2.87 % | inside the three bars
+12_16_8_6_8_4 | fine 0.336, coarse 0.0402, mottle 0.0267, dark 2.77 % | inside the three bars
+12_16_m8_6_8_m4 | fine 0.348, coarse 0.0406, mottle 0.0275, dark 3.21 % | outside: mottle, dark
+12_18_0_6_9_0 | fine 0.348, coarse 0.0415, mottle 0.0273, dark 3.22 % | outside: mottle, dark
+12_18_9_6_9_5 | fine 0.337, coarse 0.0418, mottle 0.0279, dark 3.34 % | outside: mottle, dark
+12_18_m9_6_9_m5 | fine 0.347, coarse 0.0424, mottle 0.0286, dark 3.80 % | outside: mottle, dark
+12_20_0_6_10_0 | fine 0.345, coarse 0.0429, mottle 0.0282, dark 3.57 % | outside: mottle, dark
+12_20_10_6_10_5 | fine 0.338, coarse 0.0424, mottle 0.0291, dark 3.90 % | outside: mottle, dark
+12_20_m10_6_10_m5 | fine 0.349, coarse 0.0437, mottle 0.0296, dark 4.32 % | outside: mottle, dark
+14_10_0_7_5_0 | fine 0.341, coarse 0.0358, mottle 0.0256, dark 2.17 % | inside the three bars
+14_10_5_7_5_3 | fine 0.345, coarse 0.0388, mottle 0.0262, dark 2.44 % | inside the three bars
+14_10_m5_7_5_m3 | fine 0.348, coarse 0.0380, mottle 0.0260, dark 2.42 % | inside the three bars
+14_12_0_7_6_0 | fine 0.345, coarse 0.0391, mottle 0.0265, dark 2.68 % | inside the three bars
+14_12_6_7_6_3 | fine 0.340, coarse 0.0394, mottle 0.0264, dark 2.61 % | inside the three bars
+14_12_m6_7_6_m3 | fine 0.348, coarse 0.0406, mottle 0.0268, dark 2.87 % | inside the three bars
+14_14_0_7_7_0 | fine 0.344, coarse 0.0408, mottle 0.0271, dark 2.87 % | outside: mottle
+14_14_7_7_7_4 | fine 0.341, coarse 0.0402, mottle 0.0271, dark 2.76 % | outside: mottle
+14_14_m7_7_7_m4 | fine 0.352, coarse 0.0407, mottle 0.0277, dark 3.30 % | outside: mottle, dark
+14_16_0_7_8_0 | fine 0.343, coarse 0.0423, mottle 0.0279, dark 3.29 % | outside: mottle, dark
+14_16_8_7_8_4 | fine 0.344, coarse 0.0420, mottle 0.0278, dark 3.30 % | outside: mottle, dark
+14_16_m8_7_8_m4 | fine 0.351, coarse 0.0431, mottle 0.0284, dark 3.76 % | outside: mottle, dark
+14_18_0_7_9_0 | fine 0.341, coarse 0.0440, mottle 0.0284, dark 3.46 % | outside: mottle, dark
+14_18_9_7_9_5 | fine 0.348, coarse 0.0437, mottle 0.0287, dark 3.52 % | outside: mottle, dark
+14_18_m9_7_9_m5 | fine 0.350, coarse 0.0442, mottle 0.0292, dark 4.21 % | outside: coarse, mottle, dark
+14_20_0_7_10_0 | fine 0.339, coarse 0.0451, mottle 0.0297, dark 4.04 % | outside: coarse, mottle, dark
+14_20_10_7_10_5 | fine 0.349, coarse 0.0465, mottle 0.0307, dark 4.69 % | outside: coarse, mottle, dark
+14_20_m10_7_10_m5 | fine 0.351, coarse 0.0461, mottle 0.0310, dark 5.19 % | outside: coarse, mottle, dark
+16_10_0_8_5_0 | fine 0.348, coarse 0.0372, mottle 0.0256, dark 2.51 % | inside the three bars
+16_10_5_8_5_3 | fine 0.346, coarse 0.0399, mottle 0.0266, dark 2.66 % | inside the three bars
+16_10_m5_8_5_m3 | fine 0.347, coarse 0.0364, mottle 0.0266, dark 2.61 % | inside the three bars
+16_12_0_8_6_0 | fine 0.344, coarse 0.0376, mottle 0.0262, dark 2.64 % | inside the three bars
+16_12_6_8_6_3 | fine 0.341, coarse 0.0403, mottle 0.0266, dark 2.59 % | inside the three bars
+16_12_m6_8_6_m3 | fine 0.346, coarse 0.0369, mottle 0.0264, dark 2.67 % | inside the three bars
+16_14_0_8_7_0 | fine 0.343, coarse 0.0394, mottle 0.0267, dark 2.77 % | inside the three bars
+16_14_7_8_7_4 | fine 0.342, coarse 0.0431, mottle 0.0276, dark 3.17 % | outside: mottle, dark
+16_14_m7_8_7_m4 | fine 0.344, coarse 0.0395, mottle 0.0270, dark 2.82 % | outside: mottle
+16_16_0_8_8_0 | fine 0.342, coarse 0.0423, mottle 0.0273, dark 3.06 % | outside: mottle, dark
+16_16_8_8_8_4 | fine 0.341, coarse 0.0434, mottle 0.0282, dark 3.28 % | outside: mottle, dark
+16_16_m8_8_8_m4 | fine 0.347, coarse 0.0421, mottle 0.0281, dark 3.53 % | outside: mottle, dark
+16_18_0_8_9_0 | fine 0.341, coarse 0.0430, mottle 0.0279, dark 3.19 % | outside: mottle, dark
+16_18_9_8_9_5 | fine 0.341, coarse 0.0451, mottle 0.0291, dark 3.99 % | outside: coarse, mottle, dark
+16_18_m9_8_9_m5 | fine 0.348, coarse 0.0425, mottle 0.0289, dark 3.96 % | outside: mottle, dark
+16_20_0_8_10_0 | fine 0.343, coarse 0.0446, mottle 0.0289, dark 3.81 % | outside: coarse, mottle, dark
+16_20_10_8_10_5 | fine 0.340, coarse 0.0442, mottle 0.0300, dark 4.42 % | outside: coarse, mottle, dark
+16_20_m10_8_10_m5 | fine 0.347, coarse 0.0448, mottle 0.0298, dark 4.23 % | outside: coarse, mottle, dark
+18_10_0_9_5_0 | fine 0.347, coarse 0.0382, mottle 0.0264, dark 2.47 % | inside the three bars
+18_10_5_9_5_3 | fine 0.341, coarse 0.0408, mottle 0.0267, dark 2.60 % | inside the three bars
+18_10_m5_9_5_m3 | fine 0.350, coarse 0.0399, mottle 0.0273, dark 3.02 % | outside: mottle, dark
+18_12_0_9_6_0 | fine 0.345, coarse 0.0407, mottle 0.0271, dark 2.76 % | outside: mottle
+18_12_6_9_6_3 | fine 0.337, coarse 0.0406, mottle 0.0267, dark 2.49 % | inside the three bars
+18_12_m6_9_6_m3 | fine 0.349, coarse 0.0409, mottle 0.0277, dark 3.29 % | outside: mottle, dark
+18_14_0_9_7_0 | fine 0.339, coarse 0.0418, mottle 0.0272, dark 2.97 % | outside: mottle
+18_14_7_9_7_4 | fine 0.342, coarse 0.0433, mottle 0.0281, dark 3.37 % | outside: mottle, dark
+18_14_m7_9_7_m4 | fine 0.346, coarse 0.0441, mottle 0.0285, dark 3.67 % | outside: coarse, mottle, dark
+18_16_0_9_8_0 | fine 0.340, coarse 0.0422, mottle 0.0276, dark 3.00 % | outside: mottle
+18_16_8_9_8_4 | fine 0.343, coarse 0.0455, mottle 0.0293, dark 3.91 % | outside: coarse, mottle, dark
+18_16_m8_9_8_m4 | fine 0.346, coarse 0.0437, mottle 0.0289, dark 3.78 % | outside: mottle, dark
+18_18_0_9_9_0 | fine 0.342, coarse 0.0433, mottle 0.0282, dark 3.34 % | outside: mottle, dark
+18_18_9_9_9_5 | fine 0.344, coarse 0.0458, mottle 0.0304, dark 4.57 % | outside: coarse, mottle, dark
+18_18_m9_9_9_m5 | fine 0.348, coarse 0.0444, mottle 0.0299, dark 4.37 % | outside: coarse, mottle, dark
+18_20_0_9_10_0 | fine 0.343, coarse 0.0446, mottle 0.0294, dark 3.98 % | outside: coarse, mottle, dark
+18_20_10_9_10_5 | fine 0.342, coarse 0.0443, mottle 0.0306, dark 4.70 % | outside: coarse, mottle, dark
+18_20_m10_9_10_m5 | fine 0.348, coarse 0.0448, mottle 0.0301, dark 4.53 % | outside: coarse, mottle, dark

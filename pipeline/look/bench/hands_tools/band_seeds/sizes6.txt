@@ -1,0 +1,11 @@
+c/14_12_6_7_6_3_k2_s1 normal 708947 B colour 539062 B
+c/14_12_6_7_6_3_k2_s2 normal 708947 B colour 539482 B
+c/14_12_6_7_6_3_k2_s3 normal 708947 B colour 540132 B
+c/14_12_6_7_6_3_k2_s4 normal 708947 B colour 541164 B
+c/14_12_6_7_6_3_k2_s5 normal 708947 B colour 538222 B
+c/8_20_0_4_10_0_k2_s1 normal 708947 B colour 539709 B
+c/8_20_0_4_10_0_k2_s2 normal 708947 B colour 537277 B
+c/8_20_0_4_10_0_k2_s3 normal 708947 B colour 538755 B
+c/8_20_0_4_10_0_k2_s4 normal 708947 B colour 539615 B
+c/8_20_0_4_10_0_k2_s5 normal 708947 B colour 539013 B
+c/8_20_0_4_10_0_k15 normal 702441 B colour 541097 B
