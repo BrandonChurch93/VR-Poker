@@ -1,0 +1,10 @@
+px 19 rows 337 342 x 401 412
+luma with less luma without: least 12.4 greatest 52.4, lighter on 19 of 19
+stick px in the picture of the stick alone (G over R+35 and over B+35): 19 of 19
+stick px in the flat picture with the head, same rule: 0
+flat picture with the head on them: R 196..241 G 140..201 B 178..212
+one row under : stick px 5 of 19
+two rows under : stick px 14 of 19
+one row over : stick px 0 of 19
+two rows over : stick px 0 of 19
+stick px (flat, with the head) in the band: 497 | on the mask: 15 | on the mask above row 346: 0
