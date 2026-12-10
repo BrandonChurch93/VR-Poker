@@ -1,0 +1,79 @@
+pictureRight: corner point 2342 at px 912.1,540.5; box 906,540 to 916,546; px by kind {'hollow': 39, 'skin': 21}; piece triangles {23143: 6, 23145: 2, 22312: 1, 22303: 1, 22295: 1, 22230: 1, 22224: 1, 22314: 1, 22298: 1, 22235: 1, 22232: 1, 22226: 1, 22255: 1, 22254: 1, 22251: 1, 22233: 1, 22228: 1, 23144: 1, 22257: 1, 22253: 1, 22248: 1, 22246: 1, 23146: 1, 22259: 1, 22250: 1, 22243: 1, 22241: 1, 23148: 1, 23142: 1, 22261: 1, 22245: 1, 22662: 1, 22667: 1}
+    triangle 22312: 1 px, Lum 54.7 to 54.7, under 40: 0, under 20: 0
+    triangle 22303: 1 px, Lum 56.4 to 56.4, under 40: 0, under 20: 0
+    triangle 22295: 1 px, Lum 56.4 to 56.4, under 40: 0, under 20: 0
+    triangle 22230: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22224: 1 px, Lum 53.2 to 53.2, under 40: 0, under 20: 0
+    triangle 23145: 2 px, Lum 42.9 to 55.2, under 40: 0, under 20: 0
+    triangle 22314: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22298: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22235: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22232: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22226: 1 px, Lum 56.4 to 56.4, under 40: 0, under 20: 0
+    triangle 22255: 1 px, Lum 55.7 to 55.7, under 40: 0, under 20: 0
+    triangle 22254: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22251: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22233: 1 px, Lum 56.4 to 56.4, under 40: 0, under 20: 0
+    triangle 22228: 1 px, Lum 55.6 to 55.6, under 40: 0, under 20: 0
+    triangle 23144: 1 px, Lum 55.4 to 55.4, under 40: 0, under 20: 0
+    triangle 23143: 6 px, Lum 52.7 to 55.4, under 40: 0, under 20: 0
+    triangle 22257: 1 px, Lum 55.6 to 55.6, under 40: 0, under 20: 0
+    triangle 22253: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22248: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22246: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 23146: 1 px, Lum 55.4 to 55.4, under 40: 0, under 20: 0
+    triangle 22259: 1 px, Lum 55.4 to 55.4, under 40: 0, under 20: 0
+    triangle 22250: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22243: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22241: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 23148: 1 px, Lum 55.4 to 55.4, under 40: 0, under 20: 0
+    triangle 23142: 1 px, Lum 55.3 to 55.3, under 40: 0, under 20: 0
+    triangle 22261: 1 px, Lum 53.5 to 53.5, under 40: 0, under 20: 0
+    triangle 22245: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22662: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 22667: 1 px, Lum 56.4 to 56.4, under 40: 0, under 20: 0
+    drawn Lum of the still / reckoned linear Lum x1000 of the vertex colours, px of the piece (skin: --)
+     55/ 95  56/ 95  56/ 95  57/ 95  53/ 95  43/ 95 s 45    s 48    s 57    s 65   
+     57/ 95  57/ 95  57/ 95  57/ 95  56/ 95  55/ 95 s 47    s 45    s 51    s 61   
+     56/ 95  57/ 95  57/ 95  56/ 95  56/ 95  55/ 95  55/ 95 s 52    s 49    s 61   
+     56/ 95  57/ 95  57/ 95  57/ 95  55/ 95  55/ 95  53/ 95 s 64    s 56    s 66   
+     55/ 95  57/ 95  57/ 95  57/ 95  55/ 95  55/ 95  55/ 93 s 67    s 48    s 74   
+     53/ 95  57/ 95  57/ 95  56/ 95  55/ 95  55/ 95 s 46    s 34    s 58    s 88   
+pictureLeft: corner point 1705 at px 762.1,545.9; box 759,545 to 769,551; px by kind {'skin': 30, 'hollow': 30}; piece triangles {23064: 1, 23065: 1, 23068: 1, 23070: 1, 22427: 1, 22487: 1, 22488: 1, 23053: 1, 23055: 1, 22538: 1, 22432: 1, 22422: 1, 22491: 1, 23046: 1, 22528: 1, 22539: 1, 22429: 1, 22424: 1, 23035: 1, 22526: 1, 22533: 1, 22541: 1, 22543: 1, 22520: 1, 22525: 1, 22545: 1, 22547: 1, 22523: 1, 22532: 1, 22550: 1}
+    triangle 23064: 1 px, Lum 57.1 to 57.1, under 40: 0, under 20: 0
+    triangle 23065: 1 px, Lum 57.8 to 57.8, under 40: 0, under 20: 0
+    triangle 23068: 1 px, Lum 54.7 to 54.7, under 40: 0, under 20: 0
+    triangle 23070: 1 px, Lum 50.6 to 50.6, under 40: 0, under 20: 0
+    triangle 22427: 1 px, Lum 57.8 to 57.8, under 40: 0, under 20: 0
+    triangle 22487: 1 px, Lum 59.8 to 59.8, under 40: 0, under 20: 0
+    triangle 22488: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 23053: 1 px, Lum 53.9 to 53.9, under 40: 0, under 20: 0
+    triangle 23055: 1 px, Lum 53.5 to 53.5, under 40: 0, under 20: 0
+    triangle 22538: 1 px, Lum 53.7 to 53.7, under 40: 0, under 20: 0
+    triangle 22432: 1 px, Lum 58.8 to 58.8, under 40: 0, under 20: 0
+    triangle 22422: 1 px, Lum 60.1 to 60.1, under 40: 0, under 20: 0
+    triangle 22491: 1 px, Lum 56.6 to 56.6, under 40: 0, under 20: 0
+    triangle 23046: 1 px, Lum 48.8 to 48.8, under 40: 0, under 20: 0
+    triangle 22528: 1 px, Lum 58.1 to 58.1, under 40: 0, under 20: 0
+    triangle 22539: 1 px, Lum 60.1 to 60.1, under 40: 0, under 20: 0
+    triangle 22429: 1 px, Lum 61.0 to 61.0, under 40: 0, under 20: 0
+    triangle 22424: 1 px, Lum 57.8 to 57.8, under 40: 0, under 20: 0
+    triangle 23035: 1 px, Lum 88.7 to 88.7, under 40: 0, under 20: 0
+    triangle 22526: 1 px, Lum 55.6 to 55.6, under 40: 0, under 20: 0
+    triangle 22533: 1 px, Lum 61.0 to 61.0, under 40: 0, under 20: 0
+    triangle 22541: 1 px, Lum 61.0 to 61.0, under 40: 0, under 20: 0
+    triangle 22543: 1 px, Lum 61.0 to 61.0, under 40: 0, under 20: 0
+    triangle 22520: 1 px, Lum 106.3 to 106.3, under 40: 0, under 20: 0
+    triangle 22525: 1 px, Lum 61.0 to 61.0, under 40: 0, under 20: 0
+    triangle 22545: 1 px, Lum 61.0 to 61.0, under 40: 0, under 20: 0
+    triangle 22547: 1 px, Lum 59.1 to 59.1, under 40: 0, under 20: 0
+    triangle 22523: 1 px, Lum 113.7 to 113.7, under 40: 0, under 20: 0
+    triangle 22532: 1 px, Lum 61.1 to 61.1, under 40: 0, under 20: 0
+    triangle 22550: 1 px, Lum 57.8 to 57.8, under 40: 0, under 20: 0
+    drawn Lum of the still / reckoned linear Lum x1000 of the vertex colours, px of the piece (skin: --)
+    s 96    s 94    s 85     57/ 95  58/ 95  55/ 95  51/ 95  58/ 95  60/ 95  57/ 95
+    s144    s130    s126    s101     54/ 95  53/ 95  54/ 95  59/ 95  60/ 95  57/ 95
+    s157    s155    s155    s139    s 73     49/ 95  58/ 95  60/ 95  61/ 95  58/ 95
+    s163    s166    s167    s159    s148     89/ 36  56/ 95  61/ 95  61/ 95  61/ 95
+    s165    s170    s166    s166    s165    s159    106/ 45  61/ 95  61/ 95  59/ 95
+    s168    s171    s168    s170    s166    s160    s161    114/ 79  61/ 95  58/ 95

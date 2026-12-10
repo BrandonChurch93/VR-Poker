@@ -1,0 +1,47 @@
+corner points px: pictureRight 912.1,540.5 pictureLeft 762.1,545.9; trial file the same points 912.1,540.5 | 762.1,545.9
+px differing by more than Lum 8: 99 in the whole still; farther than 60 px from both corner points: 0
+   pictureRight: within 60 px 56; in the box 40 (of 60 px); outside the box 16; lighter 56, darker 0; largest rise 48.0, largest fall -0.7; farthest such px 8.8 px from the corner point
+   pictureLeft: within 60 px 43; in the box 29 (of 60 px); outside the box 14; lighter 43, darker 0; largest rise 41.5, largest fall -0.7; farthest such px 9.6 px from the corner point
+px differing by more than Lum 4: 112 in the whole still; farther than 60 px from both corner points: 0
+   pictureRight: within 60 px 60; in the box 41 (of 60 px); outside the box 19; lighter 60, darker 0; largest rise 48.0, largest fall -0.7; farthest such px 8.8 px from the corner point
+   pictureLeft: within 60 px 52; in the box 32 (of 60 px); outside the box 20; lighter 52, darker 0; largest rise 41.5, largest fall -0.7; farthest such px 9.9 px from the corner point
+px differing by more than Lum 16: 79 in the whole still; farther than 60 px from both corner points: 0
+   pictureRight: within 60 px 44; in the box 39 (of 60 px); outside the box 5; lighter 44, darker 0; largest rise 48.0, largest fall -0.7; farthest such px 7.6 px from the corner point
+   pictureLeft: within 60 px 35; in the box 27 (of 60 px); outside the box 8; lighter 35, darker 0; largest rise 41.5, largest fall -0.7; farthest such px 8.7 px from the corner point
+   pictureRight, the trial less the base in Lum, rows y 535 to 550, columns x 896 to 925 ([ ] = in the box)
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    1    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0   -1    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    1    8   11   14   14    4    1    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0   11 [ 30][ 32][ 32][ 32][ 29][ 31][  3][  0][  0][  0]   0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0   12 [ 32][ 32][ 32][ 32][ 33][ 46][ 18][  0][  0][  0]   0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0   11 [ 31][ 32][ 32][ 32][ 35][ 48][ 43][  7][  0][  0]   0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0   -0    0    0   10 [ 31][ 32][ 32][ 32][ 40][ 46][ 34][  4][  0][  0]   0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0   -0    9 [ 31][ 32][ 32][ 33][ 44][ 41][ 13][  0][  0][  0]   0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0   -0    0    7 [ 29][ 32][ 32][ 35][ 44][ 27][  1][  0][  0][  0]   0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    1    6   22   27   36   35    3    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    0    2   10   35    2    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    0    0    9    1    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0   -1   -1    0    1    0    0    0    0    1    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+   pictureLeft, the trial less the base in Lum, rows y 540 to 555, columns x 749 to 778 ([ ] = in the box)
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0   -1    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    1    1    3    3    0   -1    0    1    1    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    1    0    2    8   15   18   19   16   24   11    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0 [  0][  0][  6][ 41][ 36][ 30][ 26][ 31][ 33][ 30]   4    0   -0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0 [  0][  0][  0][  7][ 31][ 28][ 28][ 32][ 33][ 30]   5    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0 [  0][  0][  0][  0][  7][ 24][ 32][ 33][ 34][ 31]   6    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0 [  0][  0][  0][  0][  0][  0][ 29][ 34][ 34][ 34]  23    1    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0 [  0][  0][  0][  0][  0][  0][  9][ 34][ 34][ 32]  31    9   -0   -0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0 [  0][  0][  0][  0][  0][  0][  0][ 11][ 34][ 31]  18   11    0    0    0    0    0    0   -0   -0 
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0   17   28    6    3    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    6    5    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    1    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0 
+       0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    1    0   -1   -1    0    0    0    0 
+B4: the head stands in the room at scale 1.0000
+   pictureRight window (852, 501, 972, 581): px 9600; hit on both 9600; part differs at 0 px; hit on one alone 0; depth differs by more than 0.01 head-file mm at 0 px; largest 0.00000 mm
+   pictureLeft window (702, 506, 822, 586): px 9600; hit on both 9600; part differs at 0 px; hit on one alone 0; depth differs by more than 0.01 head-file mm at 0 px; largest 0.00000 mm
