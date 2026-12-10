@@ -1,0 +1,27 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_keysway.test.ts > keysway
+AT seed 5 tick 50127: keys p -309.83, 744.00, 144.49 drawn as the world path true owner null spot pot; stack.Vince.18: kind stack p -347.94, 749.00, 90.00 half 3.00 where table held null owner Vince spot pile pile 1 path false outline (-396.83, 34.41) (-336.32, 16.88) (-299.04, 145.60) (-359.56, 163.12)
+AT seed 5 tick 53736: keys p -308.72, 744.00, 143.73 drawn as the world path true owner You spot undefined; stack.Vince.35: kind stack p -350.27, 785.00, 91.86 half 3.00 where table held null owner Vince spot pile pile 1 path false outline (-400.19, 37.19) (-340.01, 18.54) (-300.35, 146.54) (-360.53, 165.19)
+AT seed 5 tick 53757: keys p -390.00, 744.00, 200.00 drawn as the world path false owner You spot undefined; stack.Vince.35: kind stack p -350.27, 785.00, 91.86 half 3.00 where table held null owner Vince spot pile pile 1 path false outline (-400.19, 37.19) (-340.01, 18.54) (-300.35, 146.54) (-360.53, 165.19)
+KEYSWAY seed 5: keys_staked shown 50121, keys_won shown 53710
+  the stake's way: 47 ticks; things standing or stacks at rest: thing-ticks 0.50 mm or more inside 16, the deepest 49.06 mm (stack.Vince.18 [pile], tick 50127); flat low things (cards, the two table cards): 0 thing-ticks, the deepest -60.40 mm (ranking_card tick 50141); things on a way of their own: 0 thing-ticks, the deepest -Infinity mm ()
+  the way home (won): 47 ticks; things standing or stacks at rest: thing-ticks 0.50 mm or more inside 231, the deepest 50.16 mm (stack.Vince.35 [pile], tick 53736); flat low things (cards, the two table cards): 0 thing-ticks, the deepest -48.30 mm (card.47 tick 53722); things on a way of their own: 67 thing-ticks, the deepest 75.07 mm (stack.Vince.24 tick 53717)
+AT seed 3 tick 98726: keys p -309.83, 744.00, 144.49 drawn as the world path true owner null spot pot; stack.Donnie.8: kind stack p -347.82, 827.00, 91.42 half 3.00 where table held null owner Vince spot pile pile 1 path false outline (-395.31, 34.62) (-334.38, 18.61) (-300.32, 148.22) (-361.26, 164.23)
+AT seed 3 tick 101517: keys p 0.00, 744.00, -70.00 drawn as the world path false owner null spot pot; stack.Sal.4: kind stack p -277.15, 803.00, -321.38 half 3.00 where table held null owner Sal spot pile pile 0 path false outline (-344.45, -290.54) (-343.84, -353.54) (-209.85, -352.23) (-210.46, -289.23)
+AT seed 3 tick 101580: keys p -153.58, 744.00, -362.96 drawn -268.23, 759.06, -321.67 part goes path false owner Sal spot undefined; stack.Sal.4: kind stack p -277.15, 803.00, -321.38 half 3.00 where table held null owner Sal spot pile pile 0 path false outline (-344.45, -290.54) (-343.84, -353.54) (-209.85, -352.23) (-210.46, -289.23)
+AT seed 3 tick 101600: keys p -153.58, 744.00, -362.96 drawn as the world path false owner Sal spot undefined; stack.Sal.4: kind stack p -277.15, 803.00, -321.38 half 3.00 where table held null owner Sal spot pile pile 0 path false outline (-344.45, -290.54) (-343.84, -353.54) (-209.85, -352.23) (-210.46, -289.23)
+KEYSWAY seed 3: keys_staked shown 98720, keys_lost shown 101517
+  the stake's way: 47 ticks; things standing or stacks at rest: thing-ticks 0.50 mm or more inside 146, the deepest 51.01 mm (stack.Donnie.8 [pile], tick 98726); flat low things (cards, the two table cards): 0 thing-ticks, the deepest -60.40 mm (ranking_card tick 98740); things on a way of their own: 0 thing-ticks, the deepest -Infinity mm ()
+  the dealer's take (lost), going after the let go or before the touch: 10 ticks; things standing or stacks at rest: thing-ticks 0.50 mm or more inside 112, the deepest 76.13 mm (stack.Sal.4 [pile], tick 101580); flat low things (cards, the two table cards): 0 thing-ticks, the deepest -34.47 mm (card.49 tick 101587); things on a way of their own: 0 thing-ticks, the deepest -4.31 mm (stack.Vince.24 tick 101548)
+  the dealer's take (lost), riding his hold: 30 ticks; things standing or stacks at rest: thing-ticks 0.50 mm or more inside 94, the deepest 47.30 mm (stack.Sal.4 [pile], tick 101572); flat low things (cards, the two table cards): 0 thing-ticks, the deepest -92.90 mm (card.24 tick 101560); things on a way of their own: 0 thing-ticks, the deepest -4.31 mm (stack.Vince.24 tick 101549)
+
+ ✓ |unit| tests/zz_keysway.test.ts (1 test) 44754ms
+   ✓ keysway  44753ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:16:47
+   Duration  47.35s (transform 1.85s, setup 0ms, import 2.40s, tests 44.75s, environment 0ms)
+

@@ -1,0 +1,99 @@
+// A reading tool of table_builder_twenty's, no bar in it (the words' K6): the keys' own ways against what stands
+// or lies at rest on the table. Night.first, the world alone, seed 5 (won) and seed 3 (lost; a giver for the
+// dealer made from the puppet's own marks and right hand, as tests/table.keysend.test.ts makes it; the place is
+// the drawn one, drawnOnMove). The keys are their disc (radius 45 mm, 8 mm thick) at the place read; another
+// thing is its own outline seen from above (the table's footprintOf) up to its top (its middle + halfOf). DEPTH:
+// how far the disc's rim is inside the outline, seen from above (the disc's middle against the outline's edges,
+// reckoned here), counted only on ticks the keys' 8 mm of height and the thing's own height share 0.50 mm or more.
+// ZZ_AT (seed:tick:id, by commas) prints the two things' rows on a tick.
+import { it } from "vitest";
+import type { ManState, Thing, Vec3 } from "../src/core/world";
+import type { ManName } from "../src/game/events";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { readTheList } from "../src/sound/testing/listread";
+import { CHARACTERS, marksOf } from "../src/scenes/sal/puppet/api";
+import { poseOf } from "../src/scenes/sal/puppet/pose";
+import { forgetNoSteps, registerHandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
+import { footprintOf } from "../src/scenes/table/landing";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { halfOf } from "../src/scenes/table/things";
+
+const DEALER = config.game.dealer as ManName;
+const R = 0.045, HALF = 0.004;
+const depthIn = (poly: readonly (readonly [number, number])[], at: readonly [number, number]): number => {
+  let least = Infinity, inside = true, sign = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    const ex = b[0] - a[0], ez = b[1] - a[1], px = at[0] - a[0], pz = at[1] - a[1];
+    const cross = ex * pz - ez * px;
+    if (cross !== 0) { if (sign === 0) sign = Math.sign(cross); else if (Math.sign(cross) !== sign) inside = false; }
+    const t = Math.max(0, Math.min(1, (px * ex + pz * ez) / (ex * ex + ez * ez || 1)));
+    least = Math.min(least, Math.hypot(px - ex * t, pz - ez * t));
+  }
+  return R - (inside ? -least : least);
+};
+const mm = (v: number) => (v * 1000).toFixed(2);
+const LOW = new Set(["card", "ranking_card", "house_card", "print"]);
+
+it("keysway", { timeout: 600_000 }, async () => {
+  await readTheList();
+  for (const seed of [5, 3]) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    const handAt = (s: Readonly<ManState>, tick: number): Vec3 => { const h = poseOf(s as ManState, tick, seed, CHARACTERS[DEALER]).handR; return [h[0], h[1], h[2]]; };
+    const giver: StepsGiver = (move) => {
+      const sal = world.men[DEALER];
+      if (move.thingKind !== "keys" || sal.action !== "take the keys" || sal.actionSince !== move.actionSince) return null;
+      const s = structuredClone(sal) as ManState;
+      const marks = marksOf(s, DEALER);
+      return { touch: marks.find((m) => m.mark === "grab")?.tick ?? NaN, letGo: marks.find((m) => m.mark === "release")?.tick ?? NaN, holdAt: (tick) => handAt(s, tick) };
+    };
+    const off = registerHandSteps(DEALER, giver);
+    type Sum = { ticks: number; in05: number; deepest: number; who: string; tick: number; lowIn05: number; lowDeepest: number; lowWho: string; onWayIn05: number; onWayDeepest: number; onWayWho: string };
+    const sums = new Map<string, Sum>();
+    let staked = -1, ended = -1, endKind = "", wasMoving = false, way = "";
+    let wasP: Vec3 | null = null;
+    for (let i = 0; i < 400000 && !world.game.over; i++) {
+      n.engine.step(1);
+      const tick = world.tick;
+      const k = (world.things.list as Thing[]).find((t) => t && t.kind === "keys")!;
+      for (const h of world.game.happenings as { kind: string }[]) {
+        if (h.kind === "keys_staked") staked = tick;
+        if (h.kind === "keys_won" || h.kind === "keys_lost") { ended = tick; endKind = h.kind; }
+      }
+      if (staked < 0) continue;
+      for (const a of String(process.env.ZZ_AT ?? "").split(",")) {
+        const [sd, tk, id] = a.split(":");
+        if (Number(sd) !== seed || Number(tk) !== tick) continue;
+        const o = (world.things.list as Thing[]).find((t) => t && t.id === id);
+        const dk = drawnOnMove(world, k, tick);
+        console.log(`AT seed ${seed} tick ${tick}: keys p ${k.p.map(mm).join(", ")} drawn ${dk ? dk.p.map(mm).join(", ") + " part " + dk.part : "as the world"} path ${String(k.data.path)} owner ${String(k.owner)} spot ${String(k.data.spot)}; ${id}: ${o ? `kind ${o.kind} p ${o.p.map(mm).join(", ")} half ${mm(halfOf(o))} where ${o.where} held ${String(o.heldBy)} owner ${String(o.owner)} spot ${String(o.data?.spot)} pile ${String(o.data?.pile)} path ${String(o.data?.path)} outline ${footprintOf(o).map((c) => `(${mm(c[0])}, ${mm(c[1])})`).join(" ")}` : "not there"}`);
+      }
+      const d = drawnOnMove(world, k, tick);
+      const p: Vec3 = d ? d.p : [k.p[0], k.p[1], k.p[2]];
+      const moved = wasP !== null && Math.hypot(p[0] - wasP[0], p[1] - wasP[1], p[2] - wasP[2]) > 1e-6;
+      wasP = p;
+      const moving = k.data.path === true || moved || d?.part === "rides";
+      if (moving && !wasMoving) way = ended < 0 ? "the stake's way" : endKind === "keys_won" ? "the way home (won)" : "the dealer's take (lost)";
+      wasMoving = moving;
+      if (!moving) continue;
+      const name = way + (d?.part === "rides" ? ", riding his hold" : way.startsWith("the dealer") ? ", going after the let go or before the touch" : "");
+      let s = sums.get(name);
+      if (!s) { s = { ticks: 0, in05: 0, deepest: -Infinity, who: "", tick: -1, lowIn05: 0, lowDeepest: -Infinity, lowWho: "", onWayIn05: 0, onWayDeepest: -Infinity, onWayWho: "" }; sums.set(name, s); }
+      s.ticks++;
+      for (const t of world.things.list as Thing[]) {
+        if (!t || t === k || t.where !== "table" || t.heldBy !== null) continue;
+        if (p[1] - HALF >= t.p[1] + halfOf(t) - 0.0005 || p[1] + HALF <= t.p[1] - halfOf(t) + 0.0005) continue;
+        const depth = depthIn(footprintOf(t), [p[0], p[2]]);
+        if (t.data?.path === true) { if (depth >= 0.0005) s.onWayIn05++; if (depth > s.onWayDeepest) { s.onWayDeepest = depth; s.onWayWho = `${t.id} tick ${tick}`; } continue; }
+        if (LOW.has(t.kind)) { if (depth >= 0.0005) s.lowIn05++; if (depth > s.lowDeepest) { s.lowDeepest = depth; s.lowWho = `${t.id} tick ${tick}`; } continue; }
+        if (depth >= 0.0005) s.in05++;
+        if (depth > s.deepest) { s.deepest = depth; s.who = `${t.id} [${String(t.data?.spot)}]`; s.tick = tick; }
+      }
+    }
+    off();
+    forgetNoSteps();
+    console.log(`KEYSWAY seed ${seed}: keys_staked shown ${staked}, ${endKind} shown ${ended}\n${[...sums.entries()].map(([name, s]) => `  ${name}: ${s.ticks} ticks; things standing or stacks at rest: thing-ticks 0.50 mm or more inside ${s.in05}, the deepest ${mm(s.deepest)} mm (${s.who}, tick ${s.tick}); flat low things (cards, the two table cards): ${s.lowIn05} thing-ticks, the deepest ${mm(s.lowDeepest)} mm (${s.lowWho}); things on a way of their own: ${s.onWayIn05} thing-ticks, the deepest ${mm(s.onWayDeepest)} mm (${s.onWayWho})`).join("\n")}`);
+  }
+});
