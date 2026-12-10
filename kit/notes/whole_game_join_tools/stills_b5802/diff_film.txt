@@ -1,0 +1,7 @@
+seat_rest_film.png  2720x1530  px that differ 75561 of 4161600  greatest channel step 188  box (152, 145, 1775, 639)  sha256 bfa ee0dd12aab50 1713 2d706435cbe6
+sal_3x_rest_film.png  2720x1530  px that differ 94778 of 4161600  greatest channel step 209  box (1494, 0, 2250, 955)  sha256 bfa cbd17af4d883 1713 61b3b92c776d
+vince_3x_rest_film.png  2720x1530  px that differ 215723 of 4161600  greatest channel step 186  box (1154, 458, 1889, 1048)  sha256 bfa 4d30896d41eb 1713 1fd7dd7d351a
+donnie_3x_rest_film.png  2720x1530  px that differ 0 of 4161600  greatest channel step 0  box None  sha256 bfa 16c637ca36ee 1713 16c637ca36ee
+sal_3x_laugh_film.png  2720x1530  px that differ 398 of 4161600  greatest channel step 11  box (1433, 0, 2226, 897)  sha256 bfa 76f52990ebad 1713 a2343bd33401
+vince_3x_laugh_film.png  2720x1530  px that differ 0 of 4161600  greatest channel step 0  box None  sha256 bfa 8805d0b0f3e9 1713 8805d0b0f3e9
+donnie_3x_laugh_film.png  2720x1530  px that differ 0 of 4161600  greatest channel step 0  box None  sha256 bfa 5ba724926a36 1713 5ba724926a36

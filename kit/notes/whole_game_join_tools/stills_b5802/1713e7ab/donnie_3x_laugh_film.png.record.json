@@ -1,0 +1,46 @@
+{
+  "made": "Dec 10, 2026, 5:09 AM MT",
+  "agent": "whole_game_joiner",
+  "commit": "1713e7ab4d53fb29803702c0f482b4a38b4666b4",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "B5802 (3) scratch still, not a proof: donnie_3x_laugh",
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "2720x1530"
+  },
+  "seed": 1988,
+  "preset": "night.first",
+  "line": "F1.33",
+  "frame": 88,
+  "takeSha256": "40689a0388a0deb1505a9d61bfafd9d933abf858012519af5f06115d38666800",
+  "view": "free camera",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      0.8774873306986857,
+      1.2061676803079575,
+      0.02876504487920313
+    ],
+    "fov": 26.27556255681157
+  },
+  "times": 3,
+  "peakFrom": "laugh_frames.json of the scan on bfa3d3fa",
+  "drawSeconds": 156.902598414
+}

@@ -1,0 +1,52 @@
+{
+  "made": "Dec 10, 2026, 5:16 AM MT",
+  "agent": "whole_game_joiner",
+  "commit": "bfa3d3fa81434d2aed95b7bc658c187efdcc04c9",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "B5802 (3) scratch still, not a proof: sal_3x_rest",
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "2720x1530"
+  },
+  "seed": 1987,
+  "preset": "hand.before-draw",
+  "frame": 33,
+  "takeSha256": "9c72cadecc4cdf74fd8ee5465d212a63859c8a9cb8e77a5e964b4c5851c724cc",
+  "view": "free camera",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      0.09122586388807022,
+      1.19572347064937,
+      -0.6377991644735344
+    ],
+    "fov": 26.27556255681157
+  },
+  "times": 3,
+  "headMount": {
+    "at": [
+      0.09122586388807022,
+      1.27572347064937,
+      -0.6377991644735344
+    ],
+    "jawOpen": 0
+  },
+  "drawSeconds": 149.414929523
+}

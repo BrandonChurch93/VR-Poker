@@ -5962,3 +5962,18 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Third reader's line 5:06 AM (STATED): browser whole 54 of 83 files, 9 failed rows, all named before, none off the list; end about 5:25 AM.
 - MEASURED: PR102's film stills on 1713e7ab ended exit 0 (7 stills); on bfa3d3fa 5 of 7 drawn at 5:23 AM.
 - Nothing laid. The tip stays 1713e7ab. Clock reads: 5:10:55, 5:24:14 AM.
+
+### 5:29 AM MT, Dec 10: the 14 film scratch stills (B5802 (3)); the third reader's END of the browser whole on bfa3d3fa
+- MEASURED (PR102, `n27_prio.keep102`, both exits 0, 0 status lines, 4:51:39 to 5:28:26 AM): 7 film stills on 1713e7ab4d53fb29803702c0f482b4a38b4666b4 and the same 7 on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9, each 2720x1530, 16 samples, 115 to 202 s a still, each with a `.record.json` naming the full commit with no `+changes`. Scratch, not a proof. Same folders and names as the rough ones, `_film.png`. Largest file 6,173,033 bytes.
+- MEASURED, px that differ between the two commits (`python3 diff.py film`, 7 pairs, of 4,161,600 px each; no bar; `stills_b5802/diff_film.txt`):
+  - seat_rest: 75,561; box x 152..1775, y 145..639.
+  - sal_3x_rest: 94,778; box x 1494..2250, y 0..955.
+  - vince_3x_rest: 215,723; box x 1154..1889, y 458..1048.
+  - donnie_3x_rest: 0 (same file bytes).
+  - sal_3x_laugh: 398, greatest channel step 11; box x 1433..2226, y 0..897.
+  - vince_3x_laugh: 0 (same file bytes).
+  - donnie_3x_laugh: 0 (same file bytes).
+- All 28 stills of B5802 (3) are in: `find kit/notes/whole_game_join_tools/stills_b5802 -name '*.png' | wc -l` = 28, with 28 records.
+- Third reader's END, 5:26:08 AM (STATED by him, MEASURED on his machine): browser group whole on bfa3d3fa, 2:19:23 to 5:25:42 AM, exit 1: 83 files (76 passed whole, 7 with failed rows), 347 rows, 323 passed, 9 failed, 15 expected failures, 0 skipped; all 9 on the named list, none off it; against the whole on ec9a27e2 0 rows new, 0 gone, 0 changed state. Reload rough passed at 4.62 s against 5 s (never called MET); tests/page.b4797-uploads 2 of 2. He began a second reading of the same whole at 5:27:27 AM (end about 8:33 AM).
+- So both wholes named in B5802 (1) are in: the back reader's unit whole (END 5:08 AM) and the third reader's browser whole (END 5:26 AM). No red row off the list in either. The lead's word is awaited for any lay; nothing laid; the tip stays 1713e7ab.
+- Clock read: 5:28:35 AM.
