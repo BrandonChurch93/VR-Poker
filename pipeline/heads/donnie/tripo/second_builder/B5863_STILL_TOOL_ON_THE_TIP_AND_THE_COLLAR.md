@@ -56,3 +56,24 @@ bytes in my own tree j2, and the piece stands there too (STATED by my look at th
 is a fault is UNKNOWN to me; the film's part is named a rib and its material a black rib cloth. No mend.
 Not sure: 121 and 185 px of the box stand at an edge between two parts; of the draws that hold under 250 px of the box only the
 hair is listed; all stand in the b5863_collar_box_parts files.
+
+## Added 7:02 AM MT: the head files alone, on the tip's own page (job 1088)
+
+The read the section above said was not made. The standing pair (rough 0ede6f9a, film ecafd11e) served on the tip's tree j3, the
+same eight frames, same tool, against job 1086's stills of the tip's own pair (rough 6d6ee6fb, film db9ba1f1). Records: 0 page
+errors, 0 files differing. MEASURED (b5863_px_standing_pair_against_the_tips_pair_on_the_tips_tree.json), counts, no bar:
+
+| pair | px that differ | over 8 | over 32 | greatest | box of all that differ |
+|---|---|---|---|---|---|
+| rough close rest | 513 | 7 | 0 | 16 | 431,624 to 639,639 |
+| rough close laugh | 11,423 | 7,909 | 5,843 | 240 | 256,582 to 639,639 |
+| rough seat rest | 1,320 | 225 | 99 | 155 | 779,532 to 886,562 |
+| rough seat laugh | 8,302 | 7,721 | 7,191 | 245 | 754,520 to 919,605 |
+| film close rest | 35 | 4 | 0 | 10 | 383,505 to 626,526 |
+| film close laugh | 26,438 | 20,639 | 17,158 | 229 | 220,485 to 639,639 |
+| film seat rest | 1,786 | 485 | 175 | 124 | 773,497 to 897,565 |
+| film seat laugh | 11,623 | 9,955 | 9,176 | 233 | 744,490 to 924,611 |
+
+Outside each box 0 px differ (the box is the tool's box of every px that differs). STATED by my look at the stills: from the seat
+each box lies on his mouth; the close frame shows his eyes and the boxes lie at its lower edge. Which bytes of the two pairs differ
+is not read here. Nothing is mended; the mouth is not mine.
