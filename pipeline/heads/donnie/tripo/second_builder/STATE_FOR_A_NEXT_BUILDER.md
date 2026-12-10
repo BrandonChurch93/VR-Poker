@@ -351,3 +351,36 @@ State at 12:29 PM MT, Dec 9:
   after the nose step: unread 6 = chain 7 lids film 2 + no step
   of the ladder 4 (the film json's row; three rough rows unread
   on the standing folder too).
+- 7:24 PM, Dec 9. B5557 (the lead, 7:16 PM): (1) n1 is CLOSED as a
+  head pair (it moves no row by value); named to no one, stays
+  on scratch; the list stands on s1 (192 red of 362; 189 read, 3
+  unread). Chain 7's lids on n1 (job 0982) stopped by kill at
+  7:19 PM, exit 143: its two rows are read on s1 (pass); it
+  stood in a stills step; the repo's tree and /tmp/w/j2 read 0
+  files differing after. (2) Normals on the shapes, film alone:
+  ONE scratch build allowed only through a gate, (a) first a sum.
+  The sum says NO for all four rows; nothing is built:
+  the normals' row at the peak with all 7 at 0 reads mean 27.36
+  (27.62 today; sum 22,069.84 over 799 points less the seven's
+  210.1; bar 5), by my sum; the lower lip's colour row at the
+  peak reads columns x 743, 778, 823 and the seven points'
+  triangles lie at x 854.2 to 877.4, y 525 to 531.6 on that
+  still's frame: 0 of 3 columns cross them, the red column
+  (0.017, bar 0.095) 111.2 px aside, the nearest 31.2 px
+  (proof b5557_2a_the_seven_points_fans_against_the_lower_lips_
+  colour_columns_film_laugh.json at 824dc26f0; a check of the
+  frame: a lower lip point at x 0 mm falls at x 790 to 792, y
+  603 to 610, in the middle column's rows, 12 to 14 px aside of
+  its x 778); the left corner's row at the hold counts px of the
+  mouth's piece and depth, and is red by its box on s1; the lump
+  has no row with a bar (light there x1.51 to x4.96 on standing
+  by my sum from b6daf71fa's numbers; seen or not UNKNOWN).
+  Mailed 7:24 PM. The lead rules on that.
+  (3) The list goes on on s1, each row alone. Named 7:24 PM, film:
+  1. upper lip keeps its height beside the middle in the laugh
+  (B2312 (6)), on the file: 0.874, 0.857, 0.831 at cuts x +6,
+  -6, +15 mm; each must reach 0.90. 2. upper lip lit at the
+  mouth's middle on the page (B2266 (5)), at rest: 0.0577; must
+  reach 0.060. 3. lower lip's top rim over the body (B2338 (8)),
+  at rest on the page: 1.297; must reach 1.29 or less.
+  Next: row 1 by files, no build before its bars are committed.
