@@ -1,0 +1,47 @@
+THE 28 ROWS THE BACK READER'S MACHINE SKIPPED, READ BY THE JOINER ON 3d532969e4cbbdee711ac2e2ff9962a75e84be64 (B5936 (2)).
+MEASURED, PR115, 11:05:24 to 11:05:40 AM MT, Dec 10, 2026: `npx vitest run --project unit tests/<file>.test.ts`, 7 commands, 1 file each, one after another, disk 1,257 MB before each, every exit 0.
+In sum on my machine: 28 rows = 27 skipped (NOT READ, UNKNOWN by name, each with its reason) + 1 read, passed. Red: none. On bfa3d3fa before that tip's move the same 27 were skipped on my machine and all 28 on the back reader's (red_rows.bfa3d3fa.print.txt): none of the 27 was read on bfa3d3fa, so by B5936 (2) none holds the move.
+
+tests/blender.sal.test.ts: 17 rows, 3 passed, 0 failed, 14 skipped. Reason of the skip: out/work/sal/ (Sal's built body files and records, git-ignored) is not on my machine; `it.skipIf(!there)` and the like in the file.
+  NOT READ: Sal's built body: the colours of its 8 materials are body.json's, in linear light out/work/sal/sal-body.film.glb: 8 materials, each named, none with a picture, each mesh wearing its own
+  NOT READ: Sal's built body: the colours of its 8 materials are body.json's, in linear light out/work/sal/sal-body.film.glb: every baseColorFactor is body.json's colour turned to linear light, to 0.002
+  NOT READ: Sal's built body: the colours of its 8 materials are body.json's, in linear light out/work/sal/sal-body.rough.glb: 8 materials, each named, none with a picture, each mesh wearing its own
+  NOT READ: Sal's built body: the colours of its 8 materials are body.json's, in linear light out/work/sal/sal-body.rough.glb: every baseColorFactor is body.json's colour turned to linear light, to 0.002
+  NOT READ: Sal's built body: the record says when a hand has the cigar, and which asked action a row shows every performance of the record is an animation of the film file, by name
+  NOT READ: Sal's built body: the record says when a hand has the cigar, and which asked action a row shows `cigar` is in the four performances that take it out, with the hand-over's steps, and in no other
+  NOT READ: Sal's built body: the record says when a hand has the cigar, and which asked action a row shows `shows` is in every row, in the game's own words; three different puffs, one squaring of the deck, the tell not among them
+  NOT READ: Sal's built body: the record says when a hand has the cigar, and which asked action a row shows every row says what of his face a hand covers from the eye; the hand at the cigar stays under a quarter of it
+  NOT READ: Sal's built body: the head is drawn larger by ONE number, on the node sal_head_mount the node's scale in both built files is body.json headMount.scale, and the drawn head over the shoulder corners is the one rule's share
+  NOT READ: Sal's laugh: the action holds the posture, the shoulders' beat is ONE number of body.json for the scene both records carry `laughBeat` as a top-level key, and it is body.json's: bones, degrees at beat 1, rise, turn
+  NOT READ: the dealt cards name the seat they go to from Sal's own chair `cardLeaves[].to`: a pose to his left names Donnie, to his right Vince, to the player You, his own Sal
+  NOT READ: the draw as a chain of pieces (a TRIAL, the lead's M83, way B, way (ii)): ten rows beside the three built draws each piece says what it is, chains pose-to-pose with no lead step after take-up, and has zero counts
+  NOT READ: the pat on his head: he sinks under the hand from the first moving step, not toward it `sal.answer.hands.head.sal`: the mount goes down, never up or back first
+  NOT READ: the record is the same from the same source: it holds no time of the build neither record has the top-level key `seconds`; same.json, when it names the records, names one sha256
+
+tests/look.clay.test.ts: 2 rows, 0 passed, 0 failed, 2 skipped. Reason of the skip: out/work/look/ict_facekit/sal-head.{film,rough}.glb (git-ignored) is not on my machine; `it.skipIf(!there)`.
+  NOT READ: look: the skin of Sal's film head carries the look's clay colour (out/work/look/ict_facekit/sal-head.film.glb) the colour most skin points carry is config/look.json materials.clay.colourA (#d9a08e)
+  NOT READ: look: the skin of Sal's rough head carries the look's clay colour (out/work/look/ict_facekit/sal-head.rough.glb) the colour most skin points carry is config/look.json materials.clay.colourA (#d9a08e)
+
+tests/look.lip.test.ts: 4 rows, 0 passed, 0 failed, 4 skipped. Reason of the skip: neither the live head dir out/work/look/ict_facekit nor .tools/templates/ICT-FaceKit is on my machine (.tools/blender/blender is); `it.skipIf(!canRun)`.
+  NOT READ: look: the upper lip of Sal's film head is not met from its back (6f1b3722 fixture on base B) LP (u0.51): 0 skin back-face pixels from player's eye and front
+  NOT READ: look: the upper lip of Sal's film head is not met from its back (6f1b3722 fixture on base B) u0.6: 0 skin back-face pixels from player's eye and front
+  NOT READ: look: the upper lip of Sal's rough head is not met from its back (6f1b3722 fixture on base B) LP (u0.51): 0 skin back-face pixels from player's eye and front
+  NOT READ: look: the upper lip of Sal's rough head is not met from its back (6f1b3722 fixture on base B) u0.6: 0 skin back-face pixels from player's eye and front
+
+tests/look.winding.test.ts: 4 rows, 0 passed, 0 failed, 4 skipped. Reason of the skip: out/work/look/ict_facekit/sal-head.{film,rough}.glb (git-ignored) is not on my machine; `it.skipIf(!there)`.
+  NOT READ: look: which way the eyeballs and the teeth of Sal's film head face (out/work/look/ict_facekit/sal-head.film.glb) each eyeball: every triangle and every point normal faces away from its middle
+  NOT READ: look: which way the eyeballs and the teeth of Sal's film head face (out/work/look/ict_facekit/sal-head.film.glb) each of the 28 teeth: every triangle and every point normal faces away from the tooth's middle
+  NOT READ: look: which way the eyeballs and the teeth of Sal's rough head face (out/work/look/ict_facekit/sal-head.rough.glb) each eyeball: every triangle and every point normal faces away from its middle
+  NOT READ: look: which way the eyeballs and the teeth of Sal's rough head face (out/work/look/ict_facekit/sal-head.rough.glb) each of the 28 teeth: every triangle and every point normal faces away from the tooth's middle
+
+tests/look.rides.test.ts: 3 rows, 2 passed, 0 failed, 1 skipped. Reason of the skip: .tools/templates/ICT-FaceKit is not on my machine (.tools/blender/blender is); `it.skipIf(!hasBlenderAndTemplates)`.
+  NOT READ: look: rides and ridesFromZ on lateOps in pipeline/blender/look/sculpt.py a full head built with no rides word comes out byte-for-byte identical with vs without rest passed
+
+tests/pipeline-faces.test.ts: 13 rows, 12 passed, 0 failed, 1 skipped. Reason of the skip: Sal's built head (HEADS.Sal of pipeline/faces/faces.mjs) is not on my machine; `it.runIf(haveDict && fs.existsSync(HEADS.Sal))`.
+  NOT READ: the checks the gate calls: npm run faces -- check (kit/14, section 9) with Sal's head built: every shape of his files is on his head, and the shares over his voiced lines are reported with the worst twenty
+  READ, PASSED here (skipped on the back reader's machine, 2 skipped there against 1 here, STATED by him): the checks the gate calls: npm run faces -- check (kit/14, section 9) with the pinned dictionary on the machine: every row made again gives the bytes of its file
+
+tests/scene.vince.loading.test.ts: 5 rows, 4 passed, 0 failed, 1 skipped. Reason of the skip: `it.skipIf(BUILT_FILES_ON_MAIN)` and src/scenes/vince/built/shipped.ts line 7 sets BUILT_FILES_ON_MAIN = true: the row is skipped by the tree itself on every machine.
+  NOT READ: loading the built Vince when BUILT_FILES_ON_MAIN is false, nothing is fetched and stand-in draws cleanly
+
+Skipped rows named above: 27.

@@ -1,0 +1,6 @@
+stamp "PR115 begins: B5936 (2): on 3d532969 the seven files that hold the 28 rows the back reader's machine skipped, one file alone at a time, disk before each"
+for q in blender.sal look.clay look.lip look.winding look.rides pipeline-faces scene.vince.loading; do
+stamp "disk before tests/$q.test.ts: free $(df -m / | tail -1 | awk '{print $4}') MB"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t82_sk_$q unit tests/$q.test.ts
+done
+stamp "PR115 ends (free $(df -m / | tail -1 | awk '{print $4}') MB; status: $(git status --short | tr '\n' ';' | cut -c1-120))"

@@ -1,0 +1,3 @@
+stamp "PR116 begins: B5936 (3), B5761: tests/ui.placer-budget alone (nights) on 3d532969 right before the tip's move (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 3d532969e4cbbdee711ac2e2ff9962a75e84be64 l_t82_placer_alone nights tests/ui.placer-budget
+stamp "PR116 ends (status: $(git status --short | tr '\n' ';' | cut -c1-120))"
