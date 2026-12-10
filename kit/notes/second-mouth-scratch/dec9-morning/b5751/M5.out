@@ -1,0 +1,52 @@
+A files 73 rows 353 {'passed': 313, 'failed': 40}
+B files 74 rows 381 {'passed': 368, 'failed': 13}
+rows in A alone: 0 ; rows in B alone: 28
+passed on A and not passed on B: 0
+not passed on A and passed on B: 28
+   scene.donnie.mouth-inside.test.ts | what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) rough | failed
+   scene.donnie.mouth-inside.test.ts | what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) rough | failed
+   scene.donnie.mouth-inside.test.ts | what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) rough | failed
+   scene.donnie.mouth-inside.test.ts | what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) rough | failed
+   scene.donnie.mouth-inside.test.ts | what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) film: | failed
+   scene.donnie.mouth-inside.test.ts | what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) film: | failed
+   scene.donnie.mouth-inside.test.ts | what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) film: | failed
+   scene.donnie.mouth-inside.test.ts | Donnie's lower row of teeth stands level from side to side at his laugh's peak, read from his head's file rough: the top of his lower row at his left  | failed
+   scene.donnie.mouth-neck.test.ts | Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws rough: at his 36 widest spoken mouths, his laugh's peak and th | failed
+   scene.donnie.mouth-reach.test.ts | Donnie's upper row across his open mouth at the laugh's peak (B2790 (1)): 0.74 to 0.80 of the opening, 0.09 to 0.17 of it dark at each side rough, fro | failed
+   scene.donnie.mouth-reach.test.ts | Donnie's upper row across his open mouth at the laugh's peak (B2790 (1)): 0.74 to 0.80 of the opening, 0.09 to 0.17 of it dark at each side rough, fro | failed
+   scene.donnie.mouth-reach.test.ts | Donnie's upper row across his open mouth at the laugh's peak (B2790 (1)): 0.74 to 0.80 of the opening, 0.09 to 0.17 of it dark at each side film, from | failed
+   scene.donnie.mouth-reach.test.ts | Donnie's upper row across his open mouth at the laugh's peak (B2790 (1)): 0.74 to 0.80 of the opening, 0.09 to 0.17 of it dark at each side film, from | failed
+   scene.donnie.mouth-reach.test.ts | Donnie's upper row does not change its width by 3 px or more between neighbouring steps of the laugh's take, from the seat (B2823 (1)) rough: line F1. | failed
+   scene.donnie.mouth-reach.test.ts | No black corner in Donnie's open mouth at the laugh's peak from the seat (B2823 (3)): 0 px at 0,0,0 inside the opening on rough rough: no px of the ce | failed
+   scene.donnie.mouth-reach.test.ts | No black corner in Donnie's open mouth at the laugh's peak from the seat (B2823 (3)): 0 px at 0,0,0 inside the opening on rough film: no px of the cel | failed
+   scene.donnie.mouth-rim.test.ts | the rim over Donnie's upper teeth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) ro | failed
+   scene.donnie.mouth-rows.test.ts | Donnie's two rows of teeth at his laugh's peak in the close cell (640 x 480 at 13.3 degrees) rough: with the eye straight on his face, as the copy of  | failed
+   scene.donnie.mouth-rows.test.ts | Donnie's two rows of teeth at his laugh's peak in the close cell (640 x 480 at 13.3 degrees) rough: with the eye straight on his face, his lower row's | failed
+   scene.donnie.mouth-tone.test.ts | Donnie's teeth against his skin, as the page draws their paint (B2348 (2), B2360 (4): each row apart) rough: the front of his upper row reads no less  | failed
+   scene.donnie.mouth-tone.test.ts | Donnie's teeth against his skin, as the page draws their paint (B2348 (2), B2360 (4): each row apart) rough: the front of his lower row reads no less  | failed
+   scene.donnie.mouth-tone.test.ts | Donnie's teeth against his skin, as the page draws their paint (B2348 (2), B2360 (4): each row apart) film: the front of his upper row reads no less t | failed
+   scene.donnie.mouth-tone.test.ts | Donnie's teeth against his skin, as the page draws their paint (B2348 (2), B2360 (4): each row apart) film: the front of his lower row reads no less t | failed
+   scene.donnie.mouth-tongue-width.test.ts | No bar set (B2648 (2)): how wide Donnie's tongue is seen at his laugh's peak as a share of his upper row's width, in the close cell (640 x 480 at 13.3 | failed
+   scene.donnie.mouth-tongue-width.test.ts | No bar set (B2648 (2)): how wide Donnie's tongue is seen at his laugh's peak as a share of his upper row's width, in the close cell (640 x 480 at 13.3 | failed
+   scene.donnie.mouth-tongue-width.test.ts | No bar set (B2648 (2)): how wide Donnie's tongue is seen at his laugh's peak as a share of his upper row's width, in the close cell (640 x 480 at 13.3 | failed
+   scene.donnie.mouth-tongue-width.test.ts | No bar set (B2648 (2)): how wide Donnie's tongue is seen at his laugh's peak as a share of his upper row's width, in the close cell (640 x 480 at 13.3 | failed
+   scene.men.holds.test.ts | each man's glass.json and the measures stand on his body files as they are Donnie: holds.measured.json is what is measured on his files now | failed
+failed on both: 12
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) the toothpick beside F2's in each of its four cells: its thickness and its lengt
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passe
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from the 
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in his closed faces the toothpick comes out between the lips: both lips' showing
+   faces.head.vince.test.ts | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at rest none of the mouth's light parts shows between the lips: 0 cells of a too
+   faces.head.vince.test.ts | Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) the toothpick beside F2's in each of its four cells: its thickness and its len
+   faces.head.vince.test.ts | Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 
+   faces.head.vince.test.ts | Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line pas
+   faces.head.vince.test.ts | Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from th
+   faces.head.vince.test.ts | Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in his closed faces the toothpick comes out between the lips: both lips' showi
+   scene.men.holds.test.ts | each man's glass.json and the measures stand on his body files as they are Donnie: lips.measured.json is what is read from his head and body files now
+B's rows that A lacks, by file:
+   scene.donnie.mouth-inside.test.ts {'passed': 5, 'failed': 1}
+   scene.donnie.mouth-rim.test.ts {'passed': 8}
+   scene.donnie.mouth-rows.test.ts {'passed': 4}
+   scene.donnie.mouth-speech.test.ts {'passed': 10}
+   failed: scene.donnie.mouth-inside.test.ts | what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) rough

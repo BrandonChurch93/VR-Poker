@@ -1,0 +1,128 @@
+start memory 7155 disk 3346 2:27:41 AM
+tree 010bfedb68fc9e6fb0690e6cd57d84b8f469d16e + donnie film ecafd11e3a5dcf3c rough 0ede6f9a04447d4e
+2:27:41 AM
+tsc exit 0
+2:27:48 AM
+@@ -28,27 +28,27 @@
+          -0.0706,
+          -0.2127,
+          1.2361,
+        ],
+        "lipsM": [
+-         0.0016,
++         0.0019,
+          -0.1587,
+-         1.1937,
++         1.1936,
+        ],
+        "moveM": [
++         0.0003,
+          0,
+-         0,
+-         -0.0003,
++         -0.0004,
+        ],
+        "nearestPadMm": 1.7,
+        "rimLowestM": [
+          0.0016,
+          -0.1587,
+          1.194,
+        ],
+-       "rimLowestToLipsMm": 0.3,
+-       "rimNearestToLipsMm": 0.3,
++       "rimLowestToLipsMm": 0.5,
++       "rimNearestToLipsMm": 0.5,
+        "step": 15,
+        "tiltDeg": 53.3,
+      },
+      "donnie.action.sip.2": {
+        "handDeepestMm": 1.1,
+@@ -57,27 +57,27 @@
+          -0.0706,
+          -0.2127,
+          1.2361,
+        ],
+        "lipsM": [
+-         0.0016,
++         0.0019,
+          -0.1587,
+-         1.1937,
++         1.1936,
+        ],
+        "moveM": [
+-         0,
++         0.0003,
+          0,
+-         -0.0003,
++         -0.0004,
+        ],
+        "nearestPadMm": 1.7,
+        "rimLowestM": [
+          0.0016,
+          -0.1587,
+          1.194,
+        ],
+-       "rimLowestToLipsMm": 0.3,
+-       "rimNearestToLipsMm": 0.3,
++       "rimLowestToLipsMm": 0.5,
++       "rimNearestToLipsMm": 0.5,
+        "step": 14,
+        "tiltDeg": 53.3,
+      },
+      "donnie.action.sip.3": {
+        "handDeepestMm": 1.1,
+@@ -86,27 +86,27 @@
+          -0.0706,
+          -0.2127,
+          1.2361,
+        ],
+        "lipsM": [
+-         0.0016,
++         0.0019,
+          -0.1587,
+-         1.1937,
++         1.1936,
+        ],
+        "moveM": [
+-         0,
++         0.0003,
+          0,
+-         -0.0003,
++         -0.0004,
+        ],
+        "nearestPadMm": 1.7,
+        "rimLowestM": [
+          0.0016,
+          -0.1587,
+          1.194,
+        ],
+-       "rimLowestToLipsMm": 0.3,
+-       "rimNearestToLipsMm": 0.3,
++       "rimLowestToLipsMm": 0.5,
++       "rimNearestToLipsMm": 0.5,
+        "step": 15,
+        "tiltDeg": 53.3,
+      },
+    },
+  }
+
+ ❯ tests/scene.men.holds.test.ts:59:51
+     57|       for (const set of SETS) {
+     58|         const now = await measureLips(who, set, rows);
+     59|         expect(onDisk[who][set], `${who} ${set}`).toEqual(JSON.parse(J…
+       |                                                   ^
+     60|         expect(now.head, `${who} ${set}: the head's sha256`).toBe(JSON…
+     61|         for (const [name, a] of Object.entries(now.sips)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/40]⎯
+
+
+ Test Files  9 failed | 64 passed (73)
+      Tests  40 failed | 299 passed | 14 expected fail (353)
+   Start at  09:27:50
+   Duration  298.14s (transform 6.56s, setup 0ms, import 22.97s, tests 618.07s, environment 7ms)
+
+JSON report written to /tmp/don/gate_donnie.json
+vitest exit 1
+2:32:48 AM
+end disk 3346
