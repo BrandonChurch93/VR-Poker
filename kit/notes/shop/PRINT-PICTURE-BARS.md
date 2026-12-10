@@ -372,3 +372,9 @@ morphs on its places is not read this way. No new number. A skinned shape stays 
 The row (tests/shop.lensview.test.ts LV2b): a ball that holds no sphere, 10.0 mm behind the lens by its sphere,
 its box's farthest corner 129.3 mm before it (the near plane at 50.0 mm), is left out of the lens's draw; its
 geometry holds no sphere and no box after. Red on ab063004: "the ball ... DRAWN" (/tmp/fg/lv/lv2b.red.log).
+
+CORRECTION to LV2b (8:56 PM MT, Dec 9): the cause named above was WRONG. MEASURED after by nosphere.mjs: sal's head
+holds a sphere (297.5 mm) and a box; it is drawn because three drawn shapes stand under it and the reading never
+leaves out such a shape. No plain or instanced shape of the 83 shown on the snap's frame holds no sphere, so the
+row LV2b and its mend stand for a case that is in no shape of the room tonight; the page file on the merge
+04993a41 reads the lens at 22 draws and 94,292 triangles as before. See LENS-PRINT-B5606.md.
