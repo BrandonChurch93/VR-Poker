@@ -6248,3 +6248,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - A slip: the clock read of 3:01:30 PM stood in a block with other commands; it is written nowhere else.
 - Clock read: 3:02:36 PM.
 - The print of the unread top: `kit/notes/whole_game_join_tools/red_rows.0743e0b4.print.txt` (written after a clock read of 3:03:25 PM): 33 against 36 by value, the red-by-turns class beside the count with each reading of each file by hash (B5973 (2)), the placer seed 2 by name off the list. The 24 unit rows stand there by reckoning, NOT READ on the hash yet.
+
+### 3:20 PM MT, Dec 10: the nights on 0743e0b4, the table's part: 7 of 7 files, 121 of 121
+- PR122 step 2 (MEASURED): `npx vitest run --project nights tests/shop. tests/table. tests/world.` (7 files) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, ended 3:05:59 PM: exit 0, 7 files passed, 121 rows, 121 passed, 0 failed, 0 skipped, 233.69 s (on 3d532969 this morning: 7 files, 121 of 121, 224.31 s). Free 1,238 MB after; status 0 lines.
+- Running: `--project nights tests/faces. tests/hands. tests/join.` (9 files; 2,112 s on 3d532969, so to about 3:41 PM), then men (4 files), scene (9 files); then the placer alone three times (PR123).
+- Back reader (STATED, 3:06 PM): unit whole on 0743e0b4 running alone since 2:37:54 PM; red so far 9 files, 25 rows, all on the named list (tests/tools.media as not readable there); the table's two not among them; 0 time falls; none off the list; end near 4:11 PM.
+- Clock read: 3:20:16 PM.
