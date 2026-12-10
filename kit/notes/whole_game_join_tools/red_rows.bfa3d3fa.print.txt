@@ -1,5 +1,5 @@
-RED ROWS BY NAME ON bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (Z129, the top of agent/whole-game-upper-unread-2), each with its owner. PREPARED AHEAD.
-Written by the joiner, clock read 5:30:09 AM MT, Dec 10, 2026, on the lead's B5419 (3). It is NOT the tip's print: the tip for main stays 1713e7ab4d53fb29803702c0f482b4a38b4666b4 (Z114) until the lead's word (B5802 (1)). It goes to the owners only when the tip moves to this hash.
+RED ROWS BY NAME ON THE TIP bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (Z129, agent/whole-game-upper since 5:59 AM MT, Dec 10, 2026), each with its owner.
+Written by the joiner, clock read 5:30:09 AM MT, Dec 10, 2026, on the lead's B5419 (3). Prepared ahead at 5:30 AM; the tip moved to this hash at 5:59 AM on the lead's B5838 (4), a plain move from 1713e7ab4d53fb29803702c0f482b4a38b4666b4, no new commit. By B5835 (3) the tip is named to the lead alone: this print is sent to no owner by the joiner.
 THE COUNT: 36 against 36. 27 unit rows red by value and 9 browser rows. The same 36 rows as on Z124 to Z128 (red_rows.c8063a7a.print.txt). Off the list: none in any of the three reads below.
 THE READS ON THIS HASH:
  - MEASURED by me, in parts, 12 commands, 758 files (728 unit, 30 nights): 6,544 rows, 6,432 passed, 29 failed, 56 expected failures, 27 skipped. The 29: the 27 below, the placer row (recorded apart, B5761) and tests/tools.media's clip row (not readable for disk).
@@ -58,3 +58,8 @@ NOT IN THE 36, BY NAME:
  - tests/tools.media.test.ts, the clip row: NOT READABLE on my machine nor the back reader's (disk; work.freeDiskGb asks 5 GB). Last read by the third reader on 8fe04290, 32 of 32 (STATED); the file and tools/ unchanged from there to here.
 UNKNOWN, skipped by the files' own conditions on my machine (27 rows): tests/blender.sal 14, tests/look.clay 2, tests/look.lip 4, tests/look.rides 1, tests/look.winding 4, tests/pipeline-faces 1, tests/scene.vince.loading 1. The four rows of tests/scene.vince.actions and tests/scene.vince.body not read on the back reader's machine stand on my read alone (B5652 (4)).
 NOT READ on this hash by anyone: the nights whole in one run (17 of 30 night files ran in my unit commands side by side, 13 in a nights run of mine).
+
+FOUND FAULTS PUT ON THE NAMED LIST BY THE LEAD'S B5838 (3), 3, on both hashes (1713e7ab and bfa3d3fa); bench lines of `node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough`, not test rows, so not counted in the 36; not closed, not called MET; the lead carries them to the builders:
+ F1. The table's draws on rough: 25 of 20 (its triangles 44,048 of 45,000 within).
+ F2. Sal's head group on rough: 5 of 4 draws.
+ F3. Donnie's head group on rough: 5 of 4 draws.
