@@ -1,0 +1,4 @@
+stamp "PR95 begins: the unread top bfa3d3fa81434d2aed95b7bc658c187efdcc04c9: tests/ui.placer-budget alone (nights), then tests/sound. tests/livesound. unit (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t75_top_placer_alone nights tests/ui.placer-budget
+step bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 l_t75_top_sound_u unit tests/sound. tests/livesound.
+stamp "PR95 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"

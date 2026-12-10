@@ -5815,3 +5815,15 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Back reader (STATED): END Z124 2:18 AM (three commands on 0ba05737; 0 rows skipped on his machine; the four idle-sipcut parts red with my numbers; the old five; nothing off the list; his count of my Sal set "fits to the row"); END Z125 2:18 AM (tests/world.hand.skin.seat 3 of 3; no red row). He reads Z126, Z127, Z128 (the men's set and the table there), Z129 next.
 - Mail (1737) to the lead at 2:10 AM.
 - Clock reads: 2:15:24, 2:19:44, 2:20 AM.
+
+### 2:26 AM MT, Dec 10: PR94 ended; one row red off the list in the world/ui/room group; PR95 placed
+- Mail (1738) to the lead at 2:20 AM (the hands' group; the readers' ENDs as STATED).
+- MEASURED on bfa3d3fa81434d2aed95b7bc658c187efdcc04c9 (PR94): `--project unit tests/world. tests/ui. tests/room.`: 69 files, 289 rows, 288 passed, 1 failed, 0 expected, 0 skipped, 156.78 s.
+- The failed row, off the list of 36: tests/ui.placer-budget.test.ts, "ui.step least of 3 worsts stays <= 2.0 ms on night.first seed 1987", line 113, expected 5.892 to be less than or equal to 2 (worsts 10.22, 8.685, 5.892 ms). Seed 2 passed in the same command (worsts 16.106, 8.335, 1.15 ms; least 1.15). The file is a nights file that ran under the unit project beside 68 other files.
+- MEASURED alone at once after (PR95, `--project nights tests/ui.placer-budget`, 1 file): 2 rows, 2 passed, 11.56 s; seed 2 worsts 0.024, 0.014, 0.002 ms; seed 1987 worsts 2.658, 0.969, 1.47 ms, least 0.969 against 2.0.
+- STATED from these notes: the same file was red side by side and passed alone on d4693e12 and e9c312cb (the lead's B3286 (3): recorded red beside a loaded machine and passed alone; not struck). UNKNOWN: how it turns on the readers' machines on bfa3d3fa.
+- By B5467 (1) the row stops any lay of mine on this line until an owner or the lead says how it stands. Mailed once to the page's builder (low) and to the lead as (1739) at 2:25 AM. No bar moved, no row rewritten.
+- Back reader (STATED): END Z126 2:19 AM and END Z127 2:20 AM (the tree of Z125 to the last digit, 0 files differ; tsc 0, build 0; tests/head.sal-b2960c-laugh-undereye-patches 2 of 2; tests/faces.laugh-bursts 2 of 2; no whole and no browser file read on those hashes by their own hash). He reads Z128 (tests/table., tests/shop., the men's set; END near 3:32 AM), then Z129.
+- Third reader (STATED): browser whole on bfa3d3fa begun 2:19:23 AM (end about 5:23 AM); the reload film row red on value 65.722 s against 5, on the list.
+- PR95 placed 2:25 AM (`kit/notes/whole_game_join_tools/n27_prio.keep95`): the placer file alone, then `--project unit tests/sound. tests/livesound.`. Disk free before it 1,515 MB.
+- Clock reads: 2:24:54, 2:25:51 AM.
