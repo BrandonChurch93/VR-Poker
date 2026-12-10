@@ -1,0 +1,98 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_sipcutdump.test.ts > B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt > row 1, his right wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own
+MEASURED an idle cutting a sip begun out of an idle under 9 steps old: 23 of 4620 cuts with a step over 60 mm that is more than 60 mm over the plain cut's own (47 steps, 36 of them on the tick of the cut; hand_R in 2, hand_L in 19, hold R in 4, hold L in 19); the largest: "shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 3, hold L 104.5 mm (the plain cut's own 0.8 mm) in the idle's step 5; "shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 3, hand_L 102.9 mm (the plain cut's own 0.8 mm) in the idle's step 5; "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3, hold L 86.8 mm (the plain cut's own 0.8 mm) in the idle's step 0; "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3, hand_L 86.6 mm (the plain cut's own 0.7 mm) in the idle's step 0
+MEASURED the case of the night, "deal the draw" variant 0, the idle 5 steps, sip variant 2 cut on its step 1, on the tick of the cut: hand_R 2.78 mm, hand_L 3.28 mm, hold R 2.97 mm, hold L 2.65 mm
+
+ ❯ |unit| tests/zz_sipcutdump.test.ts (5 tests | 4 failed) 62089ms
+     × row 1, his right wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own 61498ms
+     × row 1, his left wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own 1ms
+     × row 1, his right hold: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own 1ms
+     × row 1, his left hold: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own 1ms
+     ✓ row 2, the case of the night (seed 1987, tick 106,988: "deal the draw" variant 0, the idle 5 steps, sip variant 2 cut on its step 1): no wrist and no hold moves over 60 mm on the tick of the cut 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_sipcutdump.test.ts > B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt > row 1, his right wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own
+AssertionError: cuts with a step of hand_R over the bar: "pull in the pot" variant 2, the idle 3 steps, sip variant 0 cut on its step 3, hand_R 78.8 mm (the plain cut's own 8.8 mm) in the idle's step 1; "pull in the pot" variant 2, the idle 3 steps, sip variant 2 cut on its step 3, hand_R 75.7 mm (the plain cut's own 8.9 mm) in the idle's step 1: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/zz_sipcutdump.test.ts:256:92
+    254|       () => {
+    255|         allRead();
+    256|         expect(cutsOf(part), `cuts with a step of ${part} over the bar…
+       |                                                                                            ^
+    257|       },
+    258|       600_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/zz_sipcutdump.test.ts > B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt > row 1, his left wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own
+AssertionError: cuts with a step of hand_L over the bar: "shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 3, hand_L 102.9 mm (the plain cut's own 0.8 mm) in the idle's step 5; "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3, hand_L 86.6 mm (the plain cut's own 0.7 mm) in the idle's step 0; "shuffle" variant 1, the idle 5 steps, sip variant 0 cut on its step 3, hand_L 85.5 mm (the plain cut's own 0.8 mm) in the idle's step 0; "shuffle" variant 1, the idle 5 steps, sip variant 1 cut on its step 3, hand_L 82.2 mm (the plain cut's own 0.1 mm) in the idle's step 0; "shuffle" variant 1, the idle 6 steps, sip variant 1 cut on its step 2, hand_L 81.9 mm (the plain cut's own 0.0 mm) in the idle's step 0; "shuffle" variant 1, the idle 6 steps, sip variant 2 cut on its step 2, hand_L 80.8 mm (the plain cut's own 0.3 mm) in the idle's step 0: expected 19 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 19
+
+ ❯ tests/zz_sipcutdump.test.ts:256:92
+    254|       () => {
+    255|         allRead();
+    256|         expect(cutsOf(part), `cuts with a step of ${part} over the bar…
+       |                                                                                            ^
+    257|       },
+    258|       600_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/zz_sipcutdump.test.ts > B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt > row 1, his right hold: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own
+AssertionError: cuts with a step of hold R over the bar: "pull in the pot" variant 2, the idle 3 steps, sip variant 0 cut on its step 3, hold R 76.8 mm (the plain cut's own 9.8 mm) in the idle's step 1; "pull in the pot" variant 2, the idle 3 steps, sip variant 2 cut on its step 3, hold R 73.6 mm (the plain cut's own 9.7 mm) in the idle's step 1; "lean back" variant 2, the idle 1 steps, sip variant 0 cut on its step 1, hold R 63.7 mm (the plain cut's own 0.3 mm) in the idle's step 4; "lean back" variant 2, the idle 1 steps, sip variant 2 cut on its step 1, hold R 63.7 mm (the plain cut's own 0.3 mm) in the idle's step 4; "lean back" variant 2, the idle 1 steps, sip variant 0 cut on its step 1, hold R 63.2 mm (the plain cut's own 0.3 mm) in the idle's step 5; "lean back" variant 2, the idle 1 steps, sip variant 2 cut on its step 1, hold R 63.2 mm (the plain cut's own 0.3 mm) in the idle's step 5: expected 4 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ tests/zz_sipcutdump.test.ts:256:92
+    254|       () => {
+    255|         allRead();
+    256|         expect(cutsOf(part), `cuts with a step of ${part} over the bar…
+       |                                                                                            ^
+    257|       },
+    258|       600_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/zz_sipcutdump.test.ts > B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt > row 1, his left hold: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own
+AssertionError: cuts with a step of hold L over the bar: "shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 3, hold L 104.5 mm (the plain cut's own 0.8 mm) in the idle's step 5; "shuffle" variant 1, the idle 5 steps, sip variant 2 cut on its step 3, hold L 86.8 mm (the plain cut's own 0.8 mm) in the idle's step 0; "shuffle" variant 1, the idle 5 steps, sip variant 0 cut on its step 3, hold L 85.6 mm (the plain cut's own 0.9 mm) in the idle's step 0; "shuffle" variant 1, the idle 6 steps, sip variant 1 cut on its step 2, hold L 82.9 mm (the plain cut's own 0.0 mm) in the idle's step 0; "shuffle" variant 1, the idle 6 steps, sip variant 2 cut on its step 2, hold L 81.8 mm (the plain cut's own 0.6 mm) in the idle's step 0; "shuffle" variant 1, the idle 6 steps, sip variant 0 cut on its step 2, hold L 81.7 mm (the plain cut's own 0.6 mm) in the idle's step 0: expected 19 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 19
+
+ ❯ tests/zz_sipcutdump.test.ts:256:92
+    254|       () => {
+    255|         allRead();
+    256|         expect(cutsOf(part), `cuts with a step of ${part} over the bar…
+       |                                                                                            ^
+    257|       },
+    258|       600_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  00:07:11
+   Duration  63.78s (transform 1.19s, setup 0ms, import 1.49s, tests 62.09s, environment 0ms)
+

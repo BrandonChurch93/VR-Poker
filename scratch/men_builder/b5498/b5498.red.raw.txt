@@ -1,0 +1,106 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.idle-sipcut.test.ts > B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt > row 1, his right wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own
+MEASURED an idle cutting a sip begun out of an idle under 9 steps old: 473 of 4620 cuts with a step over 60 mm that is more than 60 mm over the plain cut's own (1373 steps, 1366 of them on the tick of the cut; hand_R in 378, hand_L in 301, hold R in 392, hold L in 301); the largest: "lean back" variant 2, the idle 1 steps, sip variant 0 cut on its step 1, hold R 299.9 mm (the plain cut's own 0.1 mm) in the idle's step 0; "lean back" variant 2, the idle 1 steps, sip variant 2 cut on its step 1, hold R 299.9 mm (the plain cut's own 0.1 mm) in the idle's step 0; "raise" variant 0, the idle 1 steps, sip variant 0 cut on its step 1, hand_R 288.8 mm (the plain cut's own 0.1 mm) in the idle's step 0; "raise" variant 0, the idle 1 steps, sip variant 2 cut on its step 1, hand_R 288.8 mm (the plain cut's own 0.1 mm) in the idle's step 0
+MEASURED the case of the night, "deal the draw" variant 0, the idle 5 steps, sip variant 2 cut on its step 1, on the tick of the cut: hand_R 164.97 mm, hand_L 131.96 mm, hold R 183.07 mm, hold L 101.66 mm
+
+ ❯ |unit| tests/scene.sal.idle-sipcut.test.ts (5 tests | 5 failed) 55501ms
+     × row 1, his right wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own 54918ms
+     × row 1, his left wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own 1ms
+     × row 1, his right hold: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own 1ms
+     × row 1, his left hold: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own 1ms
+     × row 2, the case of the night (seed 1987, tick 106,988: "deal the draw" variant 0, the idle 5 steps, sip variant 2 cut on its step 1): no wrist and no hold moves over 60 mm on the tick of the cut 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/scene.sal.idle-sipcut.test.ts > B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt > row 1, his right wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own
+AssertionError: cuts with a step of hand_R over the bar: "raise" variant 0, the idle 1 steps, sip variant 0 cut on its step 1, hand_R 288.8 mm (the plain cut's own 0.1 mm) in the idle's step 0; "raise" variant 0, the idle 1 steps, sip variant 2 cut on its step 1, hand_R 288.8 mm (the plain cut's own 0.1 mm) in the idle's step 0; "call the ante" variant 0, the idle 1 steps, sip variant 0 cut on its step 1, hand_R 277.5 mm (the plain cut's own 0.1 mm) in the idle's step 0; "call the ante" variant 0, the idle 1 steps, sip variant 2 cut on its step 1, hand_R 277.5 mm (the plain cut's own 0.1 mm) in the idle's step 0; "raise" variant 0, the idle 2 steps, sip variant 0 cut on its step 1, hand_R 267.6 mm (the plain cut's own 0.1 mm) in the idle's step 0; "raise" variant 0, the idle 2 steps, sip variant 2 cut on its step 1, hand_R 267.6 mm (the plain cut's own 0.1 mm) in the idle's step 0: expected 378 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 378
+
+ ❯ tests/scene.sal.idle-sipcut.test.ts:254:92
+    252|       () => {
+    253|         allRead();
+    254|         expect(cutsOf(part), `cuts with a step of ${part} over the bar…
+       |                                                                                            ^
+    255|       },
+    256|       600_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |unit| tests/scene.sal.idle-sipcut.test.ts > B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt > row 1, his left wrist: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own
+AssertionError: cuts with a step of hand_L over the bar: "deal the draw" variant 0, the idle 1 steps, sip variant 0 cut on its step 1, hand_L 256.4 mm (the plain cut's own 0.1 mm) in the idle's step 0; "dealer draws" variant 0, the idle 1 steps, sip variant 0 cut on its step 1, hand_L 256.4 mm (the plain cut's own 0.1 mm) in the idle's step 0; "deal the draw" variant 0, the idle 1 steps, sip variant 2 cut on its step 1, hand_L 256.4 mm (the plain cut's own 0.1 mm) in the idle's step 0; "dealer draws" variant 0, the idle 1 steps, sip variant 2 cut on its step 1, hand_L 256.4 mm (the plain cut's own 0.1 mm) in the idle's step 0; "fold" variant 1, the idle 1 steps, sip variant 0 cut on its step 1, hand_L 253.8 mm (the plain cut's own 0.1 mm) in the idle's step 0; "fold" variant 2, the idle 1 steps, sip variant 0 cut on its step 1, hand_L 253.8 mm (the plain cut's own 0.1 mm) in the idle's step 0: expected 301 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 301
+
+ ❯ tests/scene.sal.idle-sipcut.test.ts:254:92
+    252|       () => {
+    253|         allRead();
+    254|         expect(cutsOf(part), `cuts with a step of ${part} over the bar…
+       |                                                                                            ^
+    255|       },
+    256|       600_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |unit| tests/scene.sal.idle-sipcut.test.ts > B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt > row 1, his right hold: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own
+AssertionError: cuts with a step of hold R over the bar: "lean back" variant 2, the idle 1 steps, sip variant 0 cut on its step 1, hold R 299.9 mm (the plain cut's own 0.1 mm) in the idle's step 0; "lean back" variant 2, the idle 1 steps, sip variant 2 cut on its step 1, hold R 299.9 mm (the plain cut's own 0.1 mm) in the idle's step 0; "raise" variant 0, the idle 1 steps, sip variant 0 cut on its step 1, hold R 282.7 mm (the plain cut's own 0.1 mm) in the idle's step 0; "raise" variant 0, the idle 1 steps, sip variant 2 cut on its step 1, hold R 282.7 mm (the plain cut's own 0.1 mm) in the idle's step 0; "lean back" variant 2, the idle 2 steps, sip variant 0 cut on its step 1, hold R 277.5 mm (the plain cut's own 0.1 mm) in the idle's step 0; "lean back" variant 2, the idle 2 steps, sip variant 2 cut on its step 1, hold R 277.5 mm (the plain cut's own 0.1 mm) in the idle's step 0: expected 392 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 392
+
+ ❯ tests/scene.sal.idle-sipcut.test.ts:254:92
+    252|       () => {
+    253|         allRead();
+    254|         expect(cutsOf(part), `cuts with a step of ${part} over the bar…
+       |                                                                                            ^
+    255|       },
+    256|       600_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |unit| tests/scene.sal.idle-sipcut.test.ts > B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt > row 1, his left hold: where the idle cuts a sip on its first steps and the sip began out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the plain cut's own
+AssertionError: cuts with a step of hold L over the bar: "shuffle" variant 1, the idle 2 steps, sip variant 0 cut on its step 1, hold L 259.6 mm (the plain cut's own 0.1 mm) in the idle's step 0; "shuffle" variant 1, the idle 2 steps, sip variant 2 cut on its step 1, hold L 259.6 mm (the plain cut's own 0.1 mm) in the idle's step 0; "shuffle" variant 1, the idle 1 steps, sip variant 0 cut on its step 1, hold L 258.3 mm (the plain cut's own 0.1 mm) in the idle's step 0; "shuffle" variant 1, the idle 1 steps, sip variant 2 cut on its step 1, hold L 258.3 mm (the plain cut's own 0.1 mm) in the idle's step 0; "shuffle" variant 1, the idle 3 steps, sip variant 0 cut on its step 1, hold L 254.3 mm (the plain cut's own 0.1 mm) in the idle's step 0; "shuffle" variant 1, the idle 3 steps, sip variant 2 cut on its step 1, hold L 254.3 mm (the plain cut's own 0.1 mm) in the idle's step 0: expected 301 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 301
+
+ ❯ tests/scene.sal.idle-sipcut.test.ts:254:92
+    252|       () => {
+    253|         allRead();
+    254|         expect(cutsOf(part), `cuts with a step of ${part} over the bar…
+       |                                                                                            ^
+    255|       },
+    256|       600_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |unit| tests/scene.sal.idle-sipcut.test.ts > B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt > row 2, the case of the night (seed 1987, tick 106,988: "deal the draw" variant 0, the idle 5 steps, sip variant 2 cut on its step 1): no wrist and no hold moves over 60 mm on the tick of the cut
+AssertionError: hand_R on the tick of the cut (hand_R 164.97 mm, hand_L 131.96 mm, hold R 183.07 mm, hold L 101.66 mm; the night drew hold R 185.06, hold L 100.94, hand_R 166.15, hand_L 131.39 mm on ab14c7dc): expected 164.97321732191287 to be less than or equal to 60
+ ❯ tests/scene.sal.idle-sipcut.test.ts:265:174
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  00:02:34
+   Duration  57.10s (transform 1.12s, setup 0ms, import 1.39s, tests 55.50s, environment 0ms)
+
+EXIT 1
