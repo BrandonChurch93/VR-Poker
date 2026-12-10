@@ -1,0 +1,33 @@
+join_rest_second_reading.txt -- a SECOND READING set beside the first in my list; no row struck, none reworded, no bar, pin or limit moved.
+Clock read 11:29:43 AM MT, Dec 10, 2026. Vince's head's builder (/root/vince_head_second), under the lead's B5938 (1), (2); after Reports 214 to 216.
+It answers the last line of rest_mouth_line_mark.txt ("What these rows read on the join's line is UNKNOWN") for the rows at rest alone.
+WHAT WAS READ: one export of the joined tip bfa3d3fa... (GitHub's tarball, no fetch), in it the page at rest, my tick and views, drawn four times:
+rough twice (control: 0 px between them, seat and close), film as the tip stands (ce2108cbbc380eef25c1ad16bf692e433231bf95), film with the placed
+4bcaaff2541e780a61e9c549424e8c0e0a355568 laid into that copy alone. Rough b8de1b3f95d5de4ba7b3567688b892013957f8fc. lights.ts 100e9233f64047534d45888269ca2980d3b27735 (two rough fills).
+The page laid on Vince at rest: mouthPressLeft 0.3, mouthPressRight 0.3, mouthFrownLeft 0.25, mouthFrownRight 0.3, vince_toothpickBite 0.5.
+Prints on this branch: join_rest_draws.print.txt, join_rest_read2.print.txt, join_rest_tests.print.txt; bars join_rest.bars.txt and its note.
+ALL MEASURED by me. "join" = the join's rest, "bare" = my older rest (every mouth shape at 0). Film's two head files read the same where one number stands.
+
+LINE 12 (bars as written): film R1 join 0.434 NOT MET | bare 0.583 MET.   film R2 join 12 (x 643) MET | bare 56 NOT MET.
+                           rough R1 join 0.467 NOT MET | bare 0.484 NOT MET. rough R2 join 18 MET | bare 13 MET.   The line's row: join y 365.
+LINE 11 (bars as written): film U1 join 25 | bare 12; U2 join 0.0 | bare 2.0 MET; U3 join 11 of 11 none | bare 7; U4 join middle 1.5, greatest 9 NOT MET | bare MET.
+                           rough U1 join 25 | bare 18; U2 join 0.0 | bare 0.0; U3 join 11 | bare 9; U4 join middle 1.0, greatest 10 NOT MET | bare MET.
+                           On the join's rest U1 to U4 are NOT MET on both tiers.
+THE DARK RUN, THE GAP IN MM (no bar of mine; lips_gap_mm.py, its region the bare rest's): close columns with a dark run: film join 0 of 85 | bare 85 of 85;
+                           rough join 0 of 85 | bare 57 of 85. The gap in mm has no number on the join's rest (no run). Depth step, seat x 636..649: film -0.78 to +0.11 mm,
+                           rough -0.96 to +0.04 mm.
+THE PALE BAND (no bar of mine; rough_pale_band.py, its 1,000 px box the bare rest's): rough PALE join 172 | bare 89; BRIGHT 267 | 72; DARK 0 | 73.
+                           film (placed) PALE join 259 | bare 84; BRIGHT 289 | 318; DARK 0 | 149. film (the tip's) PALE 255, BRIGHT 288, DARK 0.
+THE COLUMNS: the line's row y 365, luma x 637..647: film 72 72 72 75 80 86 87 84 79 75 73; rough 65 70 73 78 88 77 69 71 70 68 68.
+                           NOT READ on the join's rest: columns_mm.py, line12_r2_columns.py (they assert the bare row 366; no changed copy was run).
+THE TOOTHPICK'S REST ROWS (parked, B5851 (3), B5916 (3)): seat px of luma 180 and more: film join 30 (x 656..672 y 366..376) | bare 34 (x 654..673 y 366..378);
+                           rough join 61 in 3 groups, the stick's 32 | bare 62, the stick's 33. The tip's own tests in the export (film the tip's):
+                           faces.head.vince.test.ts -t toothpick 10 failed of 10 run, rest cells "outside" false and "free" false on both tiers;
+                           faces.vince-between-lines-rest.test.ts 2 passed. Not run by me on the placed film file.
+THE ROUGH EYE WHITE (no row of mine is made for the fill, B5928 (3)); q film, rough; rough over film R G B in linear light, same pure-white px:
+                           seat his right 6.3, 7.4; 1.128 1.045 1.102 | bare (one rough fill) 7.4; 1.093 1.016 1.056
+                           seat his left  6.4, 6.9; 1.051 1.010 1.035 | bare 7.5; 1.084 1.003 1.044
+                           close his right 6.2, 7.4; 1.122 1.039 1.092 | bare 7.4; 1.086 1.009 1.047
+                           close his left  6.3, 6.8; 1.054 1.018 1.037 | bare 7.4; 1.086 1.009 1.047
+                           E3 was of the copy and is not read again.
+NOT under this reading: every row at the laugh, the smile and speech (no draw of them on the join's line was ruled); they stay under the mark's (1) and (3).
