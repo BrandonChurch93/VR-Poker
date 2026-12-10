@@ -234,13 +234,14 @@ export const mouthLiftWeight = (step: number, row: Readonly<CigarStepsRow> | und
   const d = Math.min(step - row.out, row.back - 1 - step);
   return d === 0 ? 1 : d === 1 ? 0.5 : 0;
 };
-/** 0 to 1: how much of the extra mouth-hold cigar lift above +3.0 deg remains before take / after return (B5539 (4): 6-step linear ramp inside mouth hold, 1.75 deg/step on +10.5 deg; lands at out-1 when out >= 7, else at out). */
+/** 0 to 1: how much of the extra mouth-hold cigar lift above +3.0 deg remains before take / after return (B5539 (4) / B5569 (7): linear ramp inside mouth hold landing at out-1 over min(6, out-1) steps so s0 === rest and s(out-1)->s(out) is 0.00 mm). */
 export const mouthExtraWeight = (step: number, row: Readonly<CigarStepsRow> | undefined): number => {
   if (!row || !Number.isFinite(step)) return 1;
   if (step >= row.out && step < row.back) return 0;
   if (step < row.out) {
-    const land = row.out >= 7 ? row.out - 1 : row.out;
-    return Math.min(1, Math.max(0, (land - step) / 6));
+    const land = row.out - 1;
+    const span = Math.min(6, Math.max(1, land));
+    return Math.min(1, Math.max(0, (land - step) / span));
   }
   return Math.min(1, Math.max(0, (step - row.back) / 6));
 };
