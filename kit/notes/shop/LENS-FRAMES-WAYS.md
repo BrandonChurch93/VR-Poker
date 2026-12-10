@@ -1356,3 +1356,104 @@ tests/shop.oneshadow.test.ts`, free disk 6,153 MB before each:
   named are not read.
 
 No row is added or changed by this section. A row that reads every thing at rest through the pass is NOT WRITTEN.
+
+## 26. B5948: the three reads, and the cause of bar 4 and of the first-drawing row by print (11:59 AM MT)
+
+**The rows.** Commit 57814da9 on scratch/shop_wire_builder-shadowpass (over 70ea7dcb over 1e8988f6; the test file
+only), pushed before its first run. Row A reads all four cases and names each (in a hand, awake, on a path, in the
+air); rows A and B each run a second time under the room's own lamp and its box as the page sets them. The old two
+rows are untouched.
+
+**Read one, MEASURED** (`npx vitest run --project unit tests/shop.oneshadow.test.ts`):
+
+- The base with the rows: 1 failed, 16 passed. The one: row B under the room's lamp, "that draw: bought.1 (lighter)
+  casts no triangle by its own shapes: expected 0 to be greater than 0" (read two tells why).
+- Control (b) on the build, one thing left out of the joined shape and not drawn by its own: awake (bought.4, beer
+  bottle), on a path (bought.6, peanut bowl), in the air (bought.7.3, dart): each 5 failed, 12 passed; row A under
+  both lamps names only that case, with 376, 804 and 132 triangles not drawn.
+- Control (c) on the build, the thing's own flag left true while it is in the joined shape: bought.4 and bought.6
+  each 5 failed, "376 / 804 drawn more often". The dart: 3 failed, 14 passed, row A PASSES: the dart's own shape has
+  the flag true and is not seen (visible false), so the pass draws it once (2 draws: 7190 triangles from
+  `shop.things.shadow`, 132 from `shop.things.shadow.moving`). The dart taken into the joined shape twice instead:
+  5 failed, "132 drawn more often".
+- The build as it stands with the rows: 3 failed, 14 passed: the old two, and row B under the room's lamp.
+
+**Read two, MEASURED by print in the test file, taken back after.** The room's lamp at rest: at (0, 1.610, 0),
+straight down, angle 38.00 degrees, its box 72.20 degrees wide, aspect 1, near 0.05 m, far 7 m, map 1024 px. At
+the lighter's height (0.775 m) the box is 0.609 m to each side of the lamp's line. Row B carries the lighter 3 m
+in x, which is out of the box: the lighter is left out of the pass when its place is 0.670 m or more from the
+lamp's line in x or z (from (0.185, 0.775, 0.215): drawn carried +0.484 m in x and not +0.485; -0.854 and not
+-0.855; +0.454 in z and not +0.455; -0.884 and not -0.885). STATED: so row B under the room's lamp is red on the
+base and on the build by the row's own 3 m, not by the build; what the row is to carry under that lamp is the
+lead's to rule. The lamp is read at rest only, not swung.
+
+**Read three.** In section 25: the glass's wall under `shop.prop.glass`, 40 triangles, two-sided, material
+`glassWall` with no name, `src/shop/props3d.ts` buildGlass (line 792; the material 796 to 803; the mesh 808, on
+1e8988f6).
+
+**The cause of bar 4, by print.** MEASURED on 46008707 (scratch/halves-10, local, named to no one), rough, the
+heavy night (night.later, seed 1987, darts, lighter, firecrackers, bottle rocket and flare bought, 8 snaps at 600,
+1000 ... 2200, the flare struck at 1970, the gags), `HEAVY_ORDER=darts,lighter,firecrackers,bottle_rocket,flare
+HEAVY_GAP=180 HEAVY_TEST=1 HEAVY_GAGS=1 HEAVY_LONG=7,8 HEAVY_FRAMES=9 HEAVY_SHORT=8 node heavy14.mjs rough` (a
+scratch tool, not in the tree), exit 0 in 88 s:
+
+| snap | frames | the lens's list (draws / triangles) | the eye's frame (draws / triangles) | room on each frame (draws; triangles) | room of five frames |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 5 | 23 / 94,304 | 89 / 180,796 | 12, 11, 12, 12, 13; 19,204 to 19,726 | 60 / 96,548 |
+| 2 | 6 | 24 / 95,792 | 89 / 181,990 | 12, 11, 12, 12, 12, 12; 18,010 to 18,012 | 59 / 90,058 |
+| 3 | 6 | 24 / 95,996 | 90 / 182,400 | 11, 10, 11, 11, 11, 11; 17,600 to 17,602 | 54 / 88,008 |
+| 4 | 6 | 24 / 96,008 | 91 / 182,426 | 10, 9, 10, 10, 10, 10; 17,574 to 17,576 | 49 / 87,878 |
+| 5 | 6 | 24 / 96,236 | 92 / 182,884 | 9, 8, 9, 9, 9, 9; 17,116 to 17,118 | 44 / 85,588 |
+| 6 | 6 | 24 / 96,248 | 93 / 182,910 | 8, 7, 8, 8, 8, 8; 17,090 to 17,092 | 39 / 85,458 |
+| 7 | 7 | 26 / 96,286 | 95 / 182,948 | 6, 5, 6, 6, 6, 6, 6; 17,052 to 17,054 | 29 / 85,262 |
+| 8 | 7 | 28 / 96,130 | 97 / 182,792 | 4, 3, 4, 4, 6, 6, 6; 17,002 to 17,210 | 21 / 85,472 |
+
+The eye's frame is as the tool prints it on the snap's first frame. What the print says:
+
+- The sixth frame is the triangles'. The lens's list is 94,304 to 96,286 triangles on every snap; the room left on
+  a frame is 200,000 less the eye's frame. At snap 1 five frames have room for 96,548 and the list of 94,304 goes
+  in. From snap 2 on five frames have room for 85,262 to 90,058 and the list is over by 5,734 (snap 2) to 11,024
+  (snap 7) triangles. At snaps 2 to 6 the draws are not short: 24 against 39 to 59.
+- The seventh frame is the draws'. At snap 7 the first five frames are filled by triangles with 16 draws (4, 3, 2,
+  2, 5), which leaves 10 shapes of 13,309 triangles; the sixth frame has room for 6 draws and takes 6 (9,935
+  triangles); 4 shapes of 3,374 triangles go to a seventh. At snap 8 the list is over five frames' room in both:
+  28 draws against 21, 96,130 triangles against 85,472; six frames have room for 27 draws.
+- STATED from an older print of the same list by owner (heavy12c, tick 1002): the list is the room as the lens
+  sees it, most of it not the shop's: the table 31,462, Vince 23,542, Donnie 22,538, Sal 19,026, the two hands
+  14,792 and 14,300, the table's caster 12,586 triangles, the shop's own scene 3,412.
+
+File and lines (`src/shop/printpicture3d.ts` on 46008707): 470 and 471, the room of a frame, `bars.drawCalls -
+Math.max(keep.calls, before.calls)` and `bars.triangles - Math.max(keep.triangles, before.triangles)`; 472,
+`choose(roomCalls, roomTriangles)`; 353, the least frames, `Math.max(1, Math.ceil(calls / roomCalls),
+Math.ceil(triangles / roomTriangles))`; the laying, lines 263 to 361; choose, 364 to 420. The bars themselves:
+`config/showcase.json` lines 1347 and 1348 (200,000 triangles, 100 draws). STATED: the code does what the bars
+say; the frames come from the list's size against the room, not from a fault in the laying that I can name. Bar 4
+stays NOT MET at 6 and 7 against 5; no mend is made.
+
+**The cause of the first-drawing row, by print.** MEASURED on 1e8988f6 itself (checked out detached, the tree put
+back after), rough, the over-frame row's night with the camera on the table, `node heavy47.mjs rough` (a scratch
+tool: every shape of the shop's hooked, each told by pass), exit 0 in 24 s. On the snap's first frame, tick 1458:
+the page's frame 97 draws; the lens's part 3 draws, room 4; the shop's hooks 14: the eye's pass 9, the lamp's
+shadow pass 5.
+
+| the shop's shape | eye's pass | shadow pass | draws | file and lines on 1e8988f6 |
+| --- | --- | --- | --- | --- |
+| `shop.thing.dart.rough`, three darts not at rest | 3 | 3 | 6 | `src/shop/roughthing.ts` 334 (the one shape of a thing); `src/shop/draw3d.ts` 2453 to 2462 (`m.castShadow = !rests`, 2460) |
+| `shop.slot.paper` | 1 | 1 | 2 | `src/shop/slotpaper3d.ts` 34 to 37; `src/shop/draw3d.ts` 2578 |
+| `shop.things.shadow` | hook, no draw | 1 | 1 | `src/shop/roughthing.ts` 455 to 475 (the range past the last corner in the eye's frame, 470 to 475); `src/shop/draw3d.ts` 2465 |
+| `shop.things.still` | 1 | 0 | 1 | `src/shop/roughthing.ts` 685, 737; `src/shop/draw3d.ts` 2502 |
+| `shop.house-card.lit` | 1 | 0 | 1 | `src/shop/draw3d.ts` 2144 |
+| `shop.print.field.0` | 1 | 0 | 1 | `src/shop/printpicture3d.ts` 125 to 137; drawn once on the frame the row is met, 669 to 677 |
+| `shop.flare.pieces` | 1 | 0 | 1 | `src/shop/flare3d.ts` 218 |
+| sum | 8 | 5 | 13 | the row: `tests/shop.overframe.browser.test.ts` 142 (the share, 10), 195 to 226 |
+
+13 draws against the share of 10: the same 13 the row reads. STATED: the three over are in the three darts in the
+air on that frame, each drawn by its own shape twice, once for the eye and once for the lamp (6 of the 13); 13 less the
+three draws the lamp makes of them is 10, by sum only: what the row reads on a commit where their shadows go
+through the joined shape is not read in this section. On the frame after (tick 1460) the hooks are 13: the print's
+field is not hooked again. The same print on 46008707 reads the same 14 hooks at
+tick 1458. The first-drawing row stays NOT MET at 13 against 10 on 1e8988f6.
+
+**Limits.** Bar 4's print is on 46008707, not on 1e8988f6 and not on the build. The list by owner is from an older
+print, not made again here. No headset number. No bar, pin or limit moved; no row removed, reworded, skipped or
+marked; the trial stays closed NOT MET by name.
