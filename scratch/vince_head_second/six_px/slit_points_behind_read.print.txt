@@ -1,0 +1,33 @@
+slit_points_behind_read.print.txt -- the print of slit_points_behind_read.py (tool pushed first: scratch/vince_head_second-tools c6e0e0822f3681b20f02fb11fce2b06782f340d7), run once (26.3 s), by files alone, no make, no draw, no bar: a count. The map is a FIT; px are counted by their middles; facing is not read (see the tool's head).
+
+vince_film_close_rest.png: the slit's place x 575..590 y 470..481; the fit's greatest miss 0.005 px, 2.894 px a mm
+  point  5798: px outside the box covered by its triangles: 2; of them its triangle is the nearest at 0; where it is not, the nearest is: {'skin behind the lips': 2}; next behind its triangle (all 2): {'teeth_upper': 2}
+  point  5810: px outside the box covered by its triangles: 11; of them its triangle is the nearest at 2 (x 593..594 y 472..472); where it is not, the nearest is: {'skin behind the lips': 8, 'lip edge (behind and showing)': 1}; next behind its triangle (all 11): {'teeth_upper': 4, 'skin behind the lips': 7}
+  point  5888: px outside the box covered by its triangles: 0; of them its triangle is the nearest at 0; where it is not, the nearest is: none; next behind its triangle (all 0): none
+  point  5887: px outside the box covered by its triangles: 1; of them its triangle is the nearest at 0; where it is not, the nearest is: {'skin behind the lips': 1}; next behind its triangle (all 1): {'skin behind the lips': 1}
+  point  5886: px outside the box covered by its triangles: 3; of them its triangle is the nearest at 0; where it is not, the nearest is: {'skin behind the lips': 3}; next behind its triangle (all 3): {'skin behind the lips': 3}
+  point 27816: px outside the box covered by its triangles: 4; of them its triangle is the nearest at 0; where it is not, the nearest is: {'lip edge (behind and showing)': 2, 'skin behind the lips': 2}; next behind its triangle (all 4): {'teeth_upper': 2, 'skin behind the lips': 2}
+
+vince_film_close_smile.png: the slit's place x 499..516 y 454..468; the fit's greatest miss 0.003 px, 2.852 px a mm
+  point  5798: px outside the box covered by its triangles: 5; of them its triangle is the nearest at 0; where it is not, the nearest is: {'skin behind the lips': 5}; next behind its triangle (all 5): {'teeth_upper': 5}
+  point  5810: px outside the box covered by its triangles: 11; of them its triangle is the nearest at 2 (x 520..521 y 456..456); where it is not, the nearest is: {'lip edge (behind and showing)': 8, 'skin behind the lips': 1}; next behind its triangle (all 11): {'teeth_upper': 6, 'skin behind the lips': 4, 'lip edge (behind and showing)': 1}
+  point  5888: px outside the box covered by its triangles: 0; of them its triangle is the nearest at 0; where it is not, the nearest is: none; next behind its triangle (all 0): none
+  point  5887: px outside the box covered by its triangles: 5; of them its triangle is the nearest at 0; where it is not, the nearest is: {'skin behind the lips': 5}; next behind its triangle (all 5): {'teeth_upper': 5}
+  point  5886: px outside the box covered by its triangles: 0; of them its triangle is the nearest at 0; where it is not, the nearest is: none; next behind its triangle (all 0): none
+  point 27816: px outside the box covered by its triangles: 7; of them its triangle is the nearest at 0; where it is not, the nearest is: {'lip edge (behind and showing)': 6, 'skin behind the lips': 1}; next behind its triangle (all 7): {'teeth_upper': 7}
+
+vince_film_close_laugh.png: the slit's place x 504..525 y 465..552; the fit's greatest miss 0.023 px, 2.835 px a mm
+  point  5798: px outside the box covered by its triangles: 16; of them its triangle is the nearest at 0; where it is not, the nearest is: {'showing skin': 16}; next behind its triangle (all 16): {'skin behind the lips': 16}
+  point  5810: px outside the box covered by its triangles: 3; of them its triangle is the nearest at 0; where it is not, the nearest is: {'showing skin': 3}; next behind its triangle (all 3): {'skin behind the lips': 3}
+  point  5888: px outside the box covered by its triangles: 0; of them its triangle is the nearest at 0; where it is not, the nearest is: none; next behind its triangle (all 0): none
+  point  5887: px outside the box covered by its triangles: 11; of them its triangle is the nearest at 0; where it is not, the nearest is: {'lip edge (behind and showing)': 11}; next behind its triangle (all 11): {'tongue': 11}
+  point  5886: px outside the box covered by its triangles: 5; of them its triangle is the nearest at 0; where it is not, the nearest is: {'lip edge (behind and showing)': 2, 'skin behind the lips': 3}; next behind its triangle (all 5): {'tongue': 5}
+  point 27816: px outside the box covered by its triangles: 18; of them its triangle is the nearest at 0; where it is not, the nearest is: {'lip edge (behind and showing)': 18}; next behind its triangle (all 18): {'tongue': 18}
+
+vince_film_close_speak_t14.png: the slit's place x 575..591 y 465..531; the fit's greatest miss 0.015 px, 2.883 px a mm
+  point  5798: px outside the box covered by its triangles: 0; of them its triangle is the nearest at 0; where it is not, the nearest is: none; next behind its triangle (all 0): none
+  point  5810: px outside the box covered by its triangles: 7; of them its triangle is the nearest at 0; where it is not, the nearest is: {'showing skin': 7}; next behind its triangle (all 7): {'lip edge (behind and showing)': 2, 'teeth_upper': 3, 'gums': 2}
+  point  5888: px outside the box covered by its triangles: 0; of them its triangle is the nearest at 0; where it is not, the nearest is: none; next behind its triangle (all 0): none
+  point  5887: px outside the box covered by its triangles: 4; of them its triangle is the nearest at 0; where it is not, the nearest is: {'lip edge (behind and showing)': 4}; next behind its triangle (all 4): {'tongue': 4}
+  point  5886: px outside the box covered by its triangles: 0; of them its triangle is the nearest at 0; where it is not, the nearest is: none; next behind its triangle (all 0): none
+  point 27816: px outside the box covered by its triangles: 5; of them its triangle is the nearest at 0; where it is not, the nearest is: {'showing skin': 1, 'lip edge (behind and showing)': 4}; next behind its triangle (all 5): {'tongue': 5}
