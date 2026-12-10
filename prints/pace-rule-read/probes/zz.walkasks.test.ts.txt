@@ -1,0 +1,115 @@
+// SCRATCH PROBE (the lead's B5886 (3)): which ask of the read-back loop carries how many of the walks in a draw.
+// The read is tests/men.walk's own (night.first seed 3 to tick 53,360, every 4th tick, rough, the second draw of a
+// tick counted). The two men's `played` modules are wrapped: each call of performanceAt, enteredOf, enteredBeforeOf,
+// lateOfStart, drawnCutOfStart notes how far WALKED.starts moved in it. On the two draws named (Vince tick 25856,
+// Donnie tick 52016) and on every tick that is a multiple of 64 the caller's line in man.ts is read from the stack.
+// A count on the commit plus one probe file, not a proof. Nothing of src/ is changed.
+import { describe, expect, it, vi } from "vitest";
+
+const H = vi.hoisted(() => {
+  type Sum = { calls: number; walks: number };
+  const P = { cap: false, now: 0, depth: 0, on: false, by: new Map<string, Sum>(), all: new Map<string, Sum>(), one: new Map<string, Sum>() };
+  const add = (m: Map<string, Sum>, key: string, walks: number): void => {
+    const e = m.get(key) ?? { calls: 0, walks: 0 };
+    e.calls++; e.walks += walks;
+    m.set(key, e);
+  };
+  const NAMES = ["performanceAt", "enteredOf", "enteredBeforeOf", "lateOfStart", "drawnCutOfStart"];
+  const wrapAll = async (orig: Record<string, unknown>, man: string): Promise<Record<string, unknown>> => {
+    const { WALKED } = await import("../src/scenes/men/drawn");
+    const out: Record<string, unknown> = { ...orig };
+    for (const name of NAMES) {
+      const f = orig[name] as (...a: unknown[]) => unknown;
+      out[name] = (...a: unknown[]): unknown => {
+        if (!P.on || P.depth > 0) return f(...a);
+        P.depth++;
+        const w0 = WALKED.starts;
+        try {
+          return f(...a);
+        } finally {
+          P.depth--;
+          const d = WALKED.starts - w0;
+          const key = name === "performanceAt" ? ((a[1] as number) < P.now ? "performanceAt of an earlier tick" : "performanceAt of the tick drawn") : name;
+          add(P.all, `${man} ${key}`, d);
+          if (P.cap) {
+            const m = /built\/man\.ts:(\d+)/.exec(new Error().stack ?? "");
+            const k2 = `${man} ${name} from man.ts:${m ? m[1] : "?"}`;
+            add(P.by, k2, d);
+            add(P.one, k2, d);
+          }
+        }
+      };
+    }
+    return out;
+  };
+  return { P, wrapAll };
+});
+vi.mock("../src/scenes/vince/built/played", async (importOriginal) => H.wrapAll(await importOriginal<Record<string, unknown>>(), "Vince"));
+vi.mock("../src/scenes/donnie/built/played", async (importOriginal) => H.wrapAll(await importOriginal<Record<string, unknown>>(), "Donnie"));
+
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headDrawnAt as sumDonnie } from "../src/scenes/donnie/built/headdrawn";
+import { WALKED } from "../src/scenes/men/drawn";
+import { headDrawnAt as sumVince } from "../src/scenes/vince/built/headdrawn";
+import { readTheList } from "../src/sound/testing/listread";
+import { MEN, seatMen, type Man } from "./men.reach.helpers";
+
+const SEED = 3;
+const LAST_TICK = 53360;
+const EVERY = 4;
+const NAMED: Record<Man, number> = { Vince: 25856, Donnie: 52016 };
+
+describe("scratch probe: the asks of the read-back loop and the walks they carry", () => {
+  it("reads the night as tests/men.walk does", async () => {
+    await readTheList();
+    const seated = await seatMen("rough");
+    seated.enter();
+    const night = startNight({ preset: "night.first" as never, seed: SEED, mode: "capture", autoplay: true });
+    const P = H.P;
+    const tot: Record<Man, { draws: number; walks: number; wrapped: number; most: number; mostAt: string; turns: number; turnsMost: number; drawsWithTurns: number }> = {
+      Vince: { draws: 0, walks: 0, wrapped: 0, most: 0, mostAt: "", turns: 0, turnsMost: 0, drawsWithTurns: 0 },
+      Donnie: { draws: 0, walks: 0, wrapped: 0, most: 0, mostAt: "", turns: 0, turnsMost: 0, drawsWithTurns: 0 },
+    };
+    const wrappedOf = (who: Man): number => { let n = 0; for (const [key, e] of P.all) if (key.startsWith(who + " ")) n += e.walks; return n; };
+    const backOf = (who: Man): number => P.all.get(`${who} performanceAt of an earlier tick`)?.calls ?? 0;
+    for (let n = 0; n < LAST_TICK && !(night.engine.world as World).game.over; n++) {
+      night.engine.step(1);
+      const w = night.engine.world as World;
+      if (w.tick % EVERY !== 0) continue;
+      for (const who of MEN) {
+        const length = (w.men as unknown as Record<string, { befores?: unknown[] }>)[who]!.befores?.length ?? 0;
+        seated.men[who].drawAt(w, w.tick);
+        const named = w.tick === NAMED[who];
+        P.now = w.tick; P.on = true; P.cap = named || w.tick % 64 === 0;
+        if (named) P.one.clear();
+        const wr0 = wrappedOf(who);
+        const b0 = backOf(who);
+        WALKED.starts = 0;
+        seated.men[who].drawAt(w, w.tick);
+        const walks = WALKED.starts;
+        P.on = false; P.cap = false;
+        const t = tot[who];
+        const back = backOf(who) - b0;
+        t.draws++; t.walks += walks; t.wrapped += wrappedOf(who) - wr0; t.turns += back; t.turnsMost = Math.max(t.turnsMost, back);
+        if (back > 0) t.drawsWithTurns++;
+        if (walks > t.most) { t.most = walks; t.mostAt = `${walks} walks with ${length} in the list, tick ${w.tick}`; }
+        if (named) {
+          console.log(`PROBE NAMED ${who} tick ${w.tick}, ${length} in the list: ${walks} walks in the draw; in the wrapped asks ${wrappedOf(who) - wr0}; asks of an earlier tick ${back}`);
+          for (const [key, e] of [...P.one].sort((a, b) => b[1].walks - a[1].walks)) console.log(`PROBE NAMED   ${key}: ${e.calls} calls, ${e.walks} walks`);
+        }
+        WALKED.starts = 0;
+        (who === "Donnie" ? sumDonnie : sumVince)(w, w.tick, config);
+      }
+    }
+    seated.leave();
+    for (const who of MEN) {
+      const t = tot[who];
+      console.log(`PROBE NIGHT ${who}: ${t.draws} draws, ${t.walks} walks in all, ${t.wrapped} of them in the wrapped asks; the most in a draw: ${t.mostAt}; asks of an earlier tick ${t.turns} in all, in ${t.drawsWithTurns} draws, ${t.turnsMost} at most in a draw`);
+      for (const [key, e] of [...P.all].filter(([k2]) => k2.startsWith(who + " ")).sort((a, b) => b[1].walks - a[1].walks)) console.log(`PROBE NIGHT   ${key}: ${e.calls} calls, ${e.walks} walks`);
+      for (const [key, e] of [...P.by].filter(([k2]) => k2.startsWith(who + " ")).sort((a, b) => b[1].walks - a[1].walks)) console.log(`PROBE LINES (the named draw and every tick that is a multiple of 64)   ${key}: ${e.calls} calls, ${e.walks} walks`);
+    }
+    expect(tot.Donnie.draws).toBe(Math.floor(LAST_TICK / EVERY));
+  }, 240_000);
+});

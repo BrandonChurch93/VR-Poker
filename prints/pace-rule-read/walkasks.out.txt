@@ -1,0 +1,56 @@
+THE ASKS OF THE READ-BACK LOOP AND THE WALKS THEY CARRY (the lead's B5886 (3)); a count, not a proof
+Written 7:45 AM MT, Dec 10 (clock read). The full walk 68c9eb2579cad25a0bdb457c40decaada7a10ea2 plus one probe file (probes/zz.walkasks.test.ts.txt): a count on the commit plus one probe file, not a proof. Nothing of src/ changed. Scratch only, named to no one.
+The read is tests/men.walk's own (night.first seed 3 to tick 53,360, every 4th tick, rough, the second draw of a tick counted).
+
+THE RUN'S LOG
+start 07:42:15 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 status lines 0 free 2100 MB load 0.08 0.24 0.44 pid 26368
+zz.walkasks.test.ts walkasks on 68c9eb2579cad25a0bdb457c40decaada7a10ea2 | tsc exit 0 | Tests  1 passed (1) | 88 s | status lines 0 | free 2046 MB
+END 07:43:46 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2100 MB
+      Tests  1 passed (1)
+   Duration  81.83s (transform 2.26s, setup 0ms, import 2.86s, tests 78.79s, environment 0ms)
+
+THE PROBE'S OWN LINES
+PROBE NAMED Vince tick 25856, 6 in the list: 247 walks in the draw; in the wrapped asks 247; asks of an earlier tick 32
+PROBE NAMED   Vince performanceAt from man.ts:613: 32 calls, 224 walks
+PROBE NAMED   Vince performanceAt from man.ts:269: 1 calls, 7 walks
+PROBE NAMED   Vince enteredOf from man.ts:576: 1 calls, 6 walks
+PROBE NAMED   Vince enteredBeforeOf from man.ts:448: 2 calls, 5 walks
+PROBE NAMED   Vince enteredOf from man.ts:460: 1 calls, 5 walks
+PROBE NAMED Donnie tick 52016, 14 in the list: 535 walks in the draw; in the wrapped asks 535; asks of an earlier tick 32
+PROBE NAMED   Donnie performanceAt from man.ts:563: 32 calls, 480 walks
+PROBE NAMED   Donnie performanceAt from man.ts:264: 1 calls, 15 walks
+PROBE NAMED   Donnie enteredOf from man.ts:527: 1 calls, 14 walks
+PROBE NAMED   Donnie enteredBeforeOf from man.ts:397: 2 calls, 13 walks
+PROBE NAMED   Donnie enteredOf from man.ts:408: 1 calls, 13 walks
+PROBE NIGHT Vince: 13340 draws, 207180 walks in all, 207180 of them in the wrapped asks; the most in a draw: 247 walks with 6 in the list, tick 25856; asks of an earlier tick 43532 in all, in 4143 draws, 32 at most in a draw
+PROBE NIGHT   Vince performanceAt of an earlier tick: 43532 calls, 138611 walks
+PROBE NIGHT   Vince performanceAt of the tick drawn: 13340 calls, 46796 walks
+PROBE NIGHT   Vince enteredOf: 7808 calls, 15516 walks
+PROBE NIGHT   Vince enteredBeforeOf: 7188 calls, 6098 walks
+PROBE NIGHT   Vince lateOfStart: 119 calls, 159 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Vince performanceAt from man.ts:613: 2618 calls, 8409 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Vince performanceAt from man.ts:269: 833 calls, 2926 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Vince enteredOf from man.ts:576: 277 calls, 610 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Vince enteredBeforeOf from man.ts:448: 452 calls, 387 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Vince enteredOf from man.ts:460: 175 calls, 304 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Vince enteredOf from man.ts:615: 28 calls, 56 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Vince enteredOf from man.ts:715: 11 calls, 16 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Vince lateOfStart from man.ts:774: 9 calls, 12 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Vince enteredOf from man.ts:652: 9 calls, 12 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Vince enteredOf from man.ts:274: 2 calls, 4 walks
+PROBE NIGHT Donnie: 13340 draws, 494284 walks in all, 494284 of them in the wrapped asks; the most in a draw: 535 walks with 14 in the list, tick 52016; asks of an earlier tick 75686 in all, in 7318 draws, 32 at most in a draw
+PROBE NIGHT   Donnie performanceAt of an earlier tick: 75686 calls, 349966 walks
+PROBE NIGHT   Donnie performanceAt of the tick drawn: 13340 calls, 67879 walks
+PROBE NIGHT   Donnie enteredOf: 13530 calls, 48021 walks
+PROBE NIGHT   Donnie enteredBeforeOf: 13132 calls, 27707 walks
+PROBE NIGHT   Donnie lateOfStart: 232 calls, 711 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Donnie performanceAt from man.ts:563: 4779 calls, 21563 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Donnie performanceAt from man.ts:264: 834 calls, 4258 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Donnie enteredOf from man.ts:527: 496 calls, 1809 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Donnie enteredBeforeOf from man.ts:397: 822 calls, 1727 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Donnie enteredOf from man.ts:408: 328 calls, 1123 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Donnie enteredOf from man.ts:639: 17 calls, 47 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Donnie lateOfStart from man.ts:770: 17 calls, 47 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Donnie enteredOf from man.ts:646: 17 calls, 47 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Donnie lateOfStart from man.ts:467: 2 calls, 6 walks
+PROBE LINES (the named draw and every tick that is a multiple of 64)   Donnie enteredBeforeOf from man.ts:472: 2 calls, 6 walks
