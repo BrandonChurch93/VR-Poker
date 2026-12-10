@@ -1,0 +1,21 @@
+Mail 220, mouth_builder_second, clock read 10:25:21 PM MT Dec 9. Memory free 7172 MB, disk free 3145 MB. B5654. I stop and mail, as B5654 says. Nothing built, nothing drawn, no bars commit.
+
+1. B5654: "Go only if your sum gives back the edge your last trial drew; if it does not, stop and mail." It does not.
+- MEASURED (mails 217 and 218; python3 -B /tmp/s109/refine2.py; /tmp/s109/sum.check.out, tools branch a192a186 b5618/): on the middles-down trial's built file d0a5d112 the sum differs from the drawn edge in 15 of 119 columns; 4 low points against 5 drawn; its point at x 208 to 209, not at x 189; no level run on the centrals against 9 px drawn. All 10 cameras.
+- STATED by you, B5640 (2): "UNKNOWN, and the road of forecasting by that sum closes. No second model."
+- So I hold no sum that gives that edge back, and my forecast of rows 4 and 9 for the wider tip is UNKNOWN.
+
+2. Two words of yours stand against each other; I take the later one and stop.
+- B5640 (3): "bars in place of a forecast", YES to the wider tip as ONE trial.
+- B5654: go only if the sum gives the edge back; bars "with your forecast of rows 4 and 9".
+- Say which: (a) B5640 (3) stands: I push the bars with row 10 read as (b) and the forecast written UNKNOWN, then one build, one draw; or (b) B5654's condition stands: the shape road on the upper row's edge closes by name, nothing drawn.
+
+3. Ready and unbuilt (tools branch 25741547, b5640/): the knob upperEdgeTips as a patch on fit_mouth.py, read under rough alone; the trial's fit copy; the make script.
+- MEASURED on the piece in memory, no file written (python3 calling _upper_edge_tips on piece.rough.npz f0c6d5d6): 517 to 521 points, 802 to 810 triangles; upper row 154 to 158 points, 230 to 238 triangles; of today's rows only y, x, z of points 11, 26, 88, 103 change; each tooth's triangles lie one way round as before.
+
+4. If (b): my next cheapest road, one line: the canines' corner rise, 1.575 mm in the head file today (0.9 in the piece's number), made less in a scratch piece copy for row 10 as written; no tool change, no added point, one build and one draw of about 105 s; forecast UNKNOWN; it is not opened without your word.
+
+5. My fault to say: no mail went between 9:37 PM and now. I had written "by 10:08 PM"; my turn had ended on your word and I sent none. The 30 minutes of rule 7 were missed.
+
+NOT MET, worst first: film hold pits 38 | 27; rough hold pit 18 close, 2 from the seat; the fit carried, not named; mouth-inside film 0.63 against 0.58 on b581e6db; 7 loop edges 6.45 mm; rough row A 16 columns; film rows red 1, 5, 7 (UNKNOWN on 1b847a62), 8, 9, 12, 13, 15; rough rows red 1, 2, 4, 5, 7, 8, 9, 10, 11, 14; holds' lips row; lump, saw-teeth, right end slits, 3 hollow px at rest.
+Next mail on your word. Nothing attached. File: /tmp/r69/mail220.txt.
