@@ -189,15 +189,9 @@ const roomLamp = (): THREE.Light => {
   parent.updateMatrixWorld(true);
   return lights.lamp;
 };
-/**
- * Each lamp with how far, in m along x, the row of the thing that is somewhere else carries its thing. The row's own
- * lamp has a box wide enough for 3 m. The room's own lamp does not: at the lighter's height its box draws the
- * lighter carried up to 0.484 m along x and not from 0.485 m, so under it the thing is carried 0.25 m and stays in
- * the box on every draw the row reads.
- */
-const LAMPS: readonly [string, () => THREE.Light, number][] = [
-  ["", rowLamp, 3],
-  ["; under the room's own lamp and its box as the page sets them", roomLamp, 0.25],
+const LAMPS: readonly [string, () => THREE.Light][] = [
+  ["", rowLamp],
+  ["; under the room's own lamp and its box as the page sets them", roomLamp],
 ];
 /** The same room with the one shadow shape and the one still shape both asked off: every bought thing casts by its own shapes and by nothing else. */
 const builtOwnShapes = (): { stage: Stage; drawer: ShopSceneDrawer; world: World } => {
@@ -385,7 +379,7 @@ describe("one shadow-only shape for the resting bought things (B719, 2; B803)", 
 
   // The rows below read the lamp's shadow pass itself (the lead's B5940, B5948); the two rows above read each thing's
   // flag. Each is read twice: under the row's own lamp, and under the room's own lamp and its box.
-  for (const [under, lampOf, carry] of LAMPS) {
+  for (const [under, lampOf] of LAMPS) {
     // Every line of every case is read (expect.soft): a case that fails does not stop the cases after it, and each
     // failure names its case, the thing's id and its kind.
     it(`a thing in a hand, awake, on a path or in the air is drawn by the lamp's shadow pass, every triangle that casts, once; and is not in the at-rest shape${under}`, () => {
@@ -436,7 +430,7 @@ describe("one shadow-only shape for the resting bought things (B719, 2; B803)", 
       own.drawer.dispose();
     });
 
-    it(`a thing that is somewhere else than at the last draw is drawn by the lamp's shadow pass once on that draw, at its new place, and once on the next, when it is in the shape again${under}${carry === 3 ? "" : `, the thing carried ${carry} m so that it stays in that box`}`, () => {
+    it(`a thing that is somewhere else than at the last draw is drawn by the lamp's shadow pass once on that draw, at its new place, and once on the next, when it is in the shape again${under}`, () => {
       const { stage, drawer, world } = built("shape");
       const own = builtOwnShapes();
       const lamp = lampOf();
@@ -449,27 +443,26 @@ describe("one shadow-only shape for the resting bought things (B719, 2; B803)", 
       const before = box();
       const stood = thrownOnce(readShadowPass(stage, lamp), readShadowPass(own.stage, lamp), own.drawer, t);
       expect(`before: ${stood.reads}`).toBe(`before: ${stood.holds}`);
-      t.p = [t.p[0] + carry, t.p[1], t.p[2]];
-      o.p = [o.p[0] + carry, o.p[1], o.p[2]];
+      t.p = [t.p[0] + 3, t.p[1], t.p[2]];
+      o.p = [o.p[0] + 3, o.p[1], o.p[2]];
       drawer.draw(world, frame(2), closed, 500);
       own.drawer.draw(own.world, frame(2), closed, 500);
       expect(shape.userData.things).toBe(20);
       const moved = thrownOnce(readShadowPass(stage, lamp), readShadowPass(own.stage, lamp), own.drawer, t);
-      console.log(`shadow pass${under}, moved ${carry} m: before: ${stood.reads}; that draw: ${moved.reads}`);
+      console.log(`shadow pass${under}, moved 3 m: before: ${stood.reads}; that draw: ${moved.reads}`);
       expect(moved.casts, `that draw: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
       expect(`that draw: ${moved.reads}`).toBe(`that draw: ${moved.holds}`);
-      // at its new place: the triangles the pass was matched against stand more than two thirds of the carry (2 m of 3 m) on from where they stood
-      expect(moved.middleX).toBeGreaterThan(stood.middleX + (carry * 2) / 3);
+      // at its new place: the triangles the pass was matched against stand more than 2 m on from where they stood
+      expect(moved.middleX).toBeGreaterThan(stood.middleX + 2);
       drawer.draw(world, frame(3), closed, 500);
       own.drawer.draw(own.world, frame(3), closed, 500);
       expect(shape.userData.things).toBe(21);
       const stays = thrownOnce(readShadowPass(stage, lamp), readShadowPass(own.stage, lamp), own.drawer, t);
-      console.log(`shadow pass${under}, moved ${carry} m: the next draw: ${stays.reads}`);
+      console.log(`shadow pass${under}, moved 3 m: the next draw: ${stays.reads}`);
       expect(stays.casts, `the next draw: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
       expect(`the next draw: ${stays.reads}`).toBe(`the next draw: ${stays.holds}`);
-      expect(stays.middleX).toBeGreaterThan(stood.middleX + (carry * 2) / 3);
-      // the shape's own box grows only where the carry takes the thing past every other thing: the 3 m carry
-      if (carry === 3) expect(box().max.x).toBeGreaterThan(before.max.x + 2);
+      expect(stays.middleX).toBeGreaterThan(stood.middleX + 2);
+      expect(box().max.x).toBeGreaterThan(before.max.x + 2);
       expect(shape.userData.made).toBe(3);
       (lamp as THREE.DirectionalLight | THREE.SpotLight).shadow.dispose();
       drawer.dispose();
@@ -515,6 +508,50 @@ describe("one shadow-only shape for the resting bought things (B719, 2; B803)", 
       own.drawer.dispose();
     });
   }
+
+  // The lead's B5956 (4): a row of its own beside the 3 m row under the room's own lamp; it replaces nothing. The
+  // room's own lamp's box, as the page sets it, draws the lighter carried up to 0.484 m along x and not from
+  // 0.485 m: carried 3 m the lighter is out of the box and the row above can tell nothing under that lamp. Here the
+  // thing is carried 0.25 m and stays in the box on every draw the row reads. Its two checks beside the reads:
+  // (1) the triangles the pass was matched against stand more than two thirds of the carry on from where they
+  //     stood (the 3 m row asks 2 m of its 3 m; this is the same share of 0.25 m): the shadow is at the new place;
+  // (2) the 3 m row's check that the joined shape's own box grows by more than 2 m is not made: a carry of 0.25 m
+  //     does not take the lighter past every other thing, so the box of all 21 does not grow by it.
+  it("a thing carried 0.25 m, so that it stays in the room's own lamp's box, is drawn by that lamp's shadow pass once on that draw, at its new place, and once on the next, when it is in the shape again; under the room's own lamp and its box as the page sets them", () => {
+    const carry = 0.25;
+    const { stage, drawer, world } = built("shape");
+    const own = builtOwnShapes();
+    const lamp = roomLamp();
+    expect(lamp.castShadow).toBe(true);
+    const shape = shapeOf(stage) as THREE.Mesh;
+    const t = world.things.list.find((x) => x.data.bought) as Thing;
+    const o = own.world.things.list.find((x) => x.id === t.id) as Thing;
+    expect(o).toBeDefined();
+    const stood = thrownOnce(readShadowPass(stage, lamp), readShadowPass(own.stage, lamp), own.drawer, t);
+    expect(`before: ${stood.reads}`).toBe(`before: ${stood.holds}`);
+    t.p = [t.p[0] + carry, t.p[1], t.p[2]];
+    o.p = [o.p[0] + carry, o.p[1], o.p[2]];
+    drawer.draw(world, frame(2), closed, 500);
+    own.drawer.draw(own.world, frame(2), closed, 500);
+    expect(shape.userData.things).toBe(20);
+    const moved = thrownOnce(readShadowPass(stage, lamp), readShadowPass(own.stage, lamp), own.drawer, t);
+    console.log(`shadow pass; under the room's own lamp, moved ${carry} m: before: ${stood.reads}; that draw: ${moved.reads}`);
+    expect(moved.casts, `that draw: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
+    expect(`that draw: ${moved.reads}`).toBe(`that draw: ${moved.holds}`);
+    expect(moved.middleX).toBeGreaterThan(stood.middleX + (carry * 2) / 3);
+    drawer.draw(world, frame(3), closed, 500);
+    own.drawer.draw(own.world, frame(3), closed, 500);
+    expect(shape.userData.things).toBe(21);
+    const stays = thrownOnce(readShadowPass(stage, lamp), readShadowPass(own.stage, lamp), own.drawer, t);
+    console.log(`shadow pass; under the room's own lamp, moved ${carry} m: the next draw: ${stays.reads}`);
+    expect(stays.casts, `the next draw: ${t.id} (${t.kind}) casts no triangle by its own shapes`).toBeGreaterThan(0);
+    expect(`the next draw: ${stays.reads}`).toBe(`the next draw: ${stays.holds}`);
+    expect(stays.middleX).toBeGreaterThan(stood.middleX + (carry * 2) / 3);
+    expect(shape.userData.made).toBe(3);
+    (lamp as THREE.DirectionalLight | THREE.SpotLight).shadow.dispose();
+    drawer.dispose();
+    own.drawer.dispose();
+  });
 
   // The reader's own row. Seen on the base: the disc on top of the whiskey bottle stands at y = 1.02 m, on the edge
   // of one of the reader's cells, and the reader counted each of its 16 triangles twice in one pass and once in the
