@@ -81,12 +81,24 @@ room). Which, if either, is built is the lead's to rule.
 - It spends the ONE build on the smallest miss of my list (29 points) while the brows (3,913 points) and the rough ears
   (659 by my sum) stay NOT MET by name with every rule counted red.
 
-## What a build would be, step by step, if the lead gives the word (nothing of this is done)
-1. A tool that writes the rule's places into a scratch copy of the rough in /dev/shm (no file of the repo changed), pushed
-   before it runs; the written file read back against the five bars by the same counts.
-2. The file's own bars and every other part's values by part against the standing rough.
-3. My unit rows and the page's rows on both drawers, the standing rough drawn the same way beside it.
-4. A sheet by lot for the blind readers through the clerk (B4714), the key to the lead alone; nothing named or laid.
+## What a build would be, step by step, if the lead gives the word (nothing of this is done; the tools are on this branch)
+1. THE WRITE: `hairline_places_of_a_record_into_a_scratch_copy_of_the_rough.py --in /dev/shm/t/w7.rough.glb --places
+   qh4/hairline_qh4_float32.json --out /dev/shm/t/NAME.rough.glb` (pushed at 1b2e46f2e; run without --out at 4:59 PM: a
+   write would change 36 rows and 302 bytes of the head draw's POSITION, the accessor's min and max stay; no file written).
+   No file of the repo changes; no film byte changes.
+2. THE FIVE BARS read on the written file by the same counters (a new job; the file in place of the count in memory).
+3. THE FIT as the join fits: `fit_a_trial_rough.sh NAME`, the standing rough fitted beside it (its fitted file reads
+   6d6ee6fb).
+4. THE FILE'S OWN BARS (triangles, points, draws, bytes) and every other part's values by part against the standing rough.
+5. THE GATES: `gate_on_trial_named_in_a_tree.sh TREE NAME` on a scratch tree of mine, the standing pair read the same way
+   beside it; my unit rows; the page's rows on both drawers (gl, ss) by every red value. A row red on the written file and
+   not on the standing rough stops the trial (B4920).
+6. THE STILLS from the seat at 26.3 and 13.3, both drawers, the standing rough drawn the same way.
+7. A SHEET by lot for the blind readers through the clerk (B4714), one row a pair drawn again px for px with its sides
+   changed (B5193), the key to the lead alone. Nothing named or laid; the second mouth's builder and the faces' owner are
+   told only if a head file of the repo changes (B4077), which this does not do.
+Forecast of the time, from like jobs (STATED, not measured for this file): the write and the bars about 25 minutes; the
+fit, the gates on both drawers and the stills about 60 to 90 minutes.
 
 ## What I ask
 Nothing. By the count rule QH3 meets its five bars, one of them with nothing to spare. I build nothing without the lead's
