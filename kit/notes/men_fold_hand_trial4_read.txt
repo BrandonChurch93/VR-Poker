@@ -1,0 +1,67 @@
+THE FOLD'S HAND, FOURTH TRIAL (form A2): THE READ SO FAR
+Written Thu Dec 10 06:19:11 MST 2026 (clock read by command). Builder: generated_men_builder.
+Every claim is MEASURED (a run or a count by script, its file named), STATED (drawn from rows, not run), UNKNOWN or NOT READ.
+No look is called anything here; numbers say what is the same, what differs and by how much.
+
+WHAT WAS BUILT
+- Branch scratch/generated_men_builder-fold-trial4, named to no one, merged nowhere (B5827 (4), B5830 (4)).
+  TEST 7b254f43 (tests/men.foldcard.test.ts, the 32-tick row), CODE 25131b6e (src/scenes/men/foldhand.ts: holdSteps 3,
+  backSteps 4, stepMostM 0.052), TEST 636d383f (tests/men.foldcardnear.test.ts, the card's row, B5830 (2)).
+- A2's shares of the go on the whole steps after the stamp, n = 1..8 (n = 1 is T1): 1, 1, 1, 3/4, 1/2, 1/4, 0, 0.
+- Read on a local merge, never pushed: join top 1713e7ab x 25131b6e, scratch hashed against its tree
+  (off: 44 files, audio 5 + pipeline 39, 0 under src, tests, public). "Base" below is 1713e7ab alone;
+  it carries no src/scenes/men/foldhand.ts, so the base is the hand with no go (share 0).
+- Work files: branch scratch/generated_men_builder-workfiles, tip bd319f16, folder fold9/ (and fold8/bottle2/).
+
+RED FIRST
+R1 (MEASURED, fold9/nearall_cmp.out.txt; probe fold9/zz_nearall.test.ts.txt; nights 3, 2, 1987; 240 rows a side).
+   Vince, 23 folds, the fingers of his left hand against that fold's cards, 32 ticks from T1:
+   base: vertices inside a card's box on 5 folds (2, 10, 2, 2, 6), a card's face cuts hand triangles on 7 folds (21 to 65), all on T1..T1+3;
+   build: inside on 8 folds (most 12), cuts on 16 folds (most 146); the 9 new are his 9 folds stamped while he idles;
+   worst seed 1987 stamp 96612: T1..T1+3 cut 146, inside 7, hides 1,059 px (base 21, 2, 37); T1+4..T1+7 cut 104, inside 6, 856 px (base 0, 0, 0);
+   px of the nearest card hidden at T1, summed over 23 folds: 2,886 against 663; from T1+8: 0 cuts, 0 inside on both.
+   The card's row (636d383f) reads Donnie's three folds only; its bar laid on Vince would fall red on the base.
+R2 (MEASURED, tests/men.foldcardnear.test.ts on build and base; fold9/near2.{build,base}.log.gz). Donnie's three folds stamped
+   while his clip runs (seed 3 stamp 32584; seed 1987 stamps 22648, 78624): the bar (0 finger vertices of 527 inside a card's box)
+   holds on both, 1 of 1. On T1+12 on the build a card's face cuts 32/25/31 hand triangles (base 0), vertices on both sides
+   (above 55/89/66, below 58/24/39), nearest 0.02/0.07/0.92 mm (base 8.32/8.52/8.33), the hand hides 233/309/260 of 1,499 px (base 1/12/7).
+   On T1+8 the vertices are below only (50/50/62). His other 4 folds: 0 cuts (R1's probe).
+R3 (MEASURED, fold9/read4.out.txt, fold9/arm.{build,base}.log.gz). N11's bar (sum against drawn 0.2 mm): Donnie's left wrist
+   6.63/5.63/6.62 mm off the sum at T1+16 on those three folds. Cause: upper 255.00 + fore 245.00 = 500.00 mm; build shoulder
+   to wrist 499.50 mm at T1+16 and T1+20 (the solve stops there), base 492.08 at T1+16. Vince: at the most 0.135 mm.
+R4 (MEASURED, fold9/read4.out.txt). From the seat, Donnie's largest left-wrist step: build 63.83 px (onto T1, seed 1987
+   stamp 22648) against the base's 59.06 px (onto T1+12); steps over 40 px 32 against 28. Vince 40.90 against 40.09 px; over 40 px 6 against 6.
+
+THE SHARES BY SUM ON THE BASE (the go of a share laid flat on every vertex of the left hand)
+- How far the sum holds (MEASURED): Vince, share 0 against the base as drawn 184 of 184 rows the same; A2's shares against the
+  build as drawn 162 of 184 the same, the rest off by at most 1 triangle, 3 px, 0.08 mm (fold9/nearsumv_read.out.txt).
+  Donnie, share 3/4 at T1+12: 0.02/0.07/0.92 mm, cut 32/25/31, hide 232/309/260 against the drawn 233/309/260 (fold9/nearsum.rows.txt.gz).
+- Vince at T1, folds cut of 23 (idle-stamped of 9) by share (MEASURED, fold9/nearsumv_read.out.txt, fold9/nearsumg_read.out.txt):
+  0: 7 (0); 1/16: 9 (2); 1/8: 11 (4); 3/16: 12 (5); 1/4 to 2/3: 12 (5); 3/4: 14 (7); 1: 16 (9).
+  At T1+4 only seed 1987 stamp 96612 is cut, at 1/8 and more. From T1+8 to T1+28: 0 cuts at every share read.
+- Donnie's three folds at T1+12, cut triangles by share (MEASURED, fold9/nearsum.rows.txt.gz, fold9/nearsumg_read.out.txt):
+  0: 0/0/0; 1/16, 1/8, 3/16, 1/4, 13/48: 0/0/0 (nearest at 13/48: 1.51/1.83/1.28 mm); 7/24: 0/0/4; 5/16: 5/0/8; 1/3: 7/0/9;
+  1/2: 22/15/15; 2/3: 31/23/25; 3/4: 32/25/31; 1: 45/27/42. At T1+8, T1, T1+4, T1+16, T1+20: 0 cuts at every share read.
+- STATED from these rows: Donnie's cut is the share at T1+12; Vince's is the share at T1, and 7 of his folds are cut with no go.
+
+WHAT IS THE SAME, WHAT DIFFERS (MEASURED, fold9/read4.out.txt unless named)
+- Left wrist, four-tick steps over 55.0 mm: Vince 0 of 184 (base 51), Donnie 0 of 56 (base 7). Largest: Vince 54.30 mm
+  (seed 1987 stamp 106508 onto T1+20), Donnie 52.25 mm; first step largest 52.12 / 52.03; over 52.5 mm: Vince 18, Donnie 0.
+- Right wrist, build against base: 0.0000 mm on every place read. Left wrist on T1-4, T1+24, T1+28: 0.0000 mm.
+- Sal (fold9/sal4.out.txt): 22 folds, both wrists, 396 places, build against base 0 differ. His four left-wrist steps over 55.0 mm
+  (147.1, 147.1, 133.6, 133.6 mm onto T1+28, seed 1987 stamps 38712, 42716, 32408, 87724) stand the same on the base.
+- Donnie's bottle by sum (fold8/bottle2/rows6.out.txt): nearest over the fold 36.17 to 39.51 mm on his 7 folds against the base's
+  27.28; nearer step against step on the first 2 to 3 steps (the most 55.71 against 71.38 mm); 0 ticks inside.
+- The cards' path (hand.whole takes, Vince seed 2, Donnie seed 17): the fold's cards as drawn 34,200 rows a take 0 differ; other
+  cards and stacks 929,920 / 929,968 rows 0 differ; the folding man's hand_L and holdL differ on 24 ticks, the most 40.000 mm.
+
+ROWS ON THE BUILD (MEASURED, two lanes; logs fold9/*.log.gz)
+tsc 0; men.foldcard 8 of 8; men.followhand 5 of 5; men.wrists60 6 of 6 (406 s); men.rowswhole 3 of 3 (162 s); men.joinread 3 of 3 (440 s);
+men.foldcardnear 1 of 1 (105 s); scene.vince.body-wholestep 6 + 3 xfail (266 s); scene.donnie.body-wholestep 6 + 3 xfail (298 s).
+On the trial-3 tree the new row of men.foldcard fell red first: Donnie seed 17, 56.9 mm (1 failed, 7 passed).
+
+NOT READ / UNKNOWN
+- Whole tests/men on the build: NOT RUN. The gate list (B446's three, sipcuts alone, the tools' --check): NOT RUN.
+- Trial 3's form under the drawn probe of R1: NOT READ (its share at T1 is also 1: STATED).
+- Whether Sal is drawn on every tick: UNKNOWN.
+- No row for Vince and the card is written; no form after A2 is built. Both wait on the lead's ruling.
