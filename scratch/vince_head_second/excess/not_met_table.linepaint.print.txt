@@ -33,3 +33,14 @@ G4  THE FOURTH MAKE (agent/head-vince-line-paint-4 at 6fc7c8a4074c99a21d0e9f6264
 
 A READ THAT RULES NOTHING, for a later film make (B5972 (7)) [film_u4_feed.print.txt]: of the second make's 197 painted film points, 74 feed the px
 under the line's row in the 14 columns of G2 b; without them and without the 34 of the px outside the box (7 are in both), 96 are left.
+
+G4, RULED (written 2:51:36 PM MT; G4's words above stay as they were written). The lead's B5975 (1), (2), 2:51 PM MT, STATED by the lead: "Rough U4 at a
+    ladder step is a row of the closing rule." The FOURTH MAKE (agent/head-vince-line-paint-4, the make at 6fc7c8a4074c99a21d0e9f6264cbffbdb9892d88)
+    is CLOSED NOT MET by name on rough U4 at step P10 (middle 1.0 with the placed pair, 2.0 with the make) and at step P00 (middle 1.0 with the
+    placed pair, 1.5 with the make), both green with the placed pair and red with the make. It stays on its branch; nothing is placed, named or laid;
+    agent/head-vince stays at 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7. What it read inside its bars stands as reads of that make alone.
+    Its tests, reads of that make alone, placing nothing and closing nothing (B5975 (3)): the head's test 10 failed | 32 passed | 5 expected fail of
+    47, the 47 mark lines the same as 85a2bb58's log; the three faces' tests -t Vince each alone, counts equal to 85a2bb58's log (10 passed | 9
+    expected fail | 8 skipped of 27), 25 of the 27 rows' marks UNKNOWN from the logs of record; a SECOND READ with the verbose reporter on the made
+    pair and on 85a2bb58's own files: 27 mark lines against 27, the same. [line_paint_4.tests.print.txt, line_paint_4.tests_rows.print.txt]
+    The 14 copies of approved pictures in the export were deleted at 2:51:22 PM MT; root read 1,747 MB after.
