@@ -90,7 +90,15 @@ describe("B5554 (2): Vince mouthInside head keeps crease mask under skin grade",
     await page.waitForFunction(() => Boolean((window as any).vrPoker?.ready), null, { timeout: 120000 });
 
     const counts = await page.evaluate(
-      async ({ eye, aim, fov }) => {
+      async ({
+        eye,
+        aim,
+        fov,
+      }: {
+        eye: readonly [number, number, number];
+        aim: readonly [number, number, number];
+        fov: number;
+      }) => {
         const api = (window as any).vrPoker;
         await api.ready;
         api.step(60);
