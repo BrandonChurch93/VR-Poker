@@ -1,0 +1,282 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/brandons_file_against_a_head_from_the_seat_in_px.py",
+ "says": "B5770 (3): px of place from the seat at 26.3 before (standing ecafd11e) and after (b4)",
+ "checkout": {
+  "commit": "7afe2bae9023fdfbb42a56cfe52a6daf961142d7",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "trianglesLaid": 3088604,
+  "placesLaid": 50208577
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "uprightAngleDeg": 26.3,
+  "px": [
+   1600,
+   900
+  ],
+  "focalLengthPx": 1926.14,
+  "mmAPxAtTheMouthsMiddle": 0.5915
+ },
+ "headsWorldFromTheRecord": {
+  "record": "o2S.film.open.png.record.json",
+  "recordSha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1",
+  "hangsOnWorld": [
+   0.5100568,
+   0,
+   0.8601407,
+   0,
+   0.0035973,
+   0.9999914,
+   -0.0021331,
+   0,
+   -0.8601333,
+   0.0041822,
+   0.5100523,
+   0,
+   0.7890692,
+   1.2916441,
+   0.0421288,
+   1
+  ]
+ },
+ "rule": "depth along the camera's axis in mm; nearer = his depth less than the head file's; a px takes the part of his nearest place in it",
+ "heads": [
+  {
+   "name": "standing",
+   "file": {
+    "path": "/dev/shm/t/w7.film.glb",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+   },
+   "triangles": 52483,
+   "parts": {
+    "browHisLeft": {
+     "pxHisCovers": 4056,
+     "pxBothCover": 4056,
+     "hisNearerOver1mm": 1031,
+     "hisNearerOver3mm": 322,
+     "hisFartherOver1mm": 35,
+     "hisFartherOver3mm": 0,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 5.59
+    },
+    "browHisRight": {
+     "pxHisCovers": 3063,
+     "pxBothCover": 3063,
+     "hisNearerOver1mm": 672,
+     "hisNearerOver3mm": 187,
+     "hisFartherOver1mm": 19,
+     "hisFartherOver3mm": 0,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 5.46
+    },
+    "lids": {
+     "pxHisCovers": 7559,
+     "pxBothCover": 7559,
+     "hisNearerOver1mm": 99,
+     "hisNearerOver3mm": 0,
+     "hisFartherOver1mm": 501,
+     "hisFartherOver3mm": 3,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 2.5
+    },
+    "nose": {
+     "pxHisCovers": 7064,
+     "pxBothCover": 7064,
+     "hisNearerOver1mm": 45,
+     "hisNearerOver3mm": 7,
+     "hisFartherOver1mm": 10,
+     "hisFartherOver3mm": 2,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 15.25
+    },
+    "lips": {
+     "pxHisCovers": 5961,
+     "pxBothCover": 5961,
+     "hisNearerOver1mm": 120,
+     "hisNearerOver3mm": 44,
+     "hisFartherOver1mm": 79,
+     "hisFartherOver3mm": 0,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 8.33
+    },
+    "chin": {
+     "pxHisCovers": 9516,
+     "pxBothCover": 9516,
+     "hisNearerOver1mm": 1,
+     "hisNearerOver3mm": 0,
+     "hisFartherOver1mm": 0,
+     "hisFartherOver3mm": 0,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 1.02
+    },
+    "hairline": {
+     "pxHisCovers": 28645,
+     "pxBothCover": 28640,
+     "hisNearerOver1mm": 549,
+     "hisNearerOver3mm": 316,
+     "hisFartherOver1mm": 224,
+     "hisFartherOver3mm": 13,
+     "hisAlone": 5,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 35.84
+    },
+    "ears": {
+     "pxHisCovers": 8031,
+     "pxBothCover": 8011,
+     "hisNearerOver1mm": 242,
+     "hisNearerOver3mm": 70,
+     "hisFartherOver1mm": 226,
+     "hisFartherOver3mm": 110,
+     "hisAlone": 20,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 30.05
+    }
+   },
+   "whole": {
+    "pxHisCovers": 187225,
+    "pxBothCover": 183062,
+    "hisNearerOver1mm": 7569,
+    "hisNearerOver3mm": 3656,
+    "hisFartherOver1mm": 3355,
+    "hisFartherOver3mm": 863,
+    "hisAlone": 4163,
+    "hisAloneClear": 3784,
+    "greatestHisNearerMm": 145.86,
+    "oursAlone": 42,
+    "oursAloneClear": 0,
+    "aboveThePicturesRow": 649
+   }
+  },
+  {
+   "name": "b4",
+   "file": {
+    "path": "/dev/shm/t/b4.film.glb",
+    "sha256": "d8bce9b833dfb12ad1ccc7d5354cb4e9af75991f1a62b694c6e982c6eed042ac"
+   },
+   "triangles": 52483,
+   "parts": {
+    "browHisLeft": {
+     "pxHisCovers": 4056,
+     "pxBothCover": 4056,
+     "hisNearerOver1mm": 726,
+     "hisNearerOver3mm": 251,
+     "hisFartherOver1mm": 109,
+     "hisFartherOver3mm": 0,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 5.58
+    },
+    "browHisRight": {
+     "pxHisCovers": 3063,
+     "pxBothCover": 3063,
+     "hisNearerOver1mm": 546,
+     "hisNearerOver3mm": 110,
+     "hisFartherOver1mm": 37,
+     "hisFartherOver3mm": 1,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 5.1
+    },
+    "lids": {
+     "pxHisCovers": 7559,
+     "pxBothCover": 7559,
+     "hisNearerOver1mm": 99,
+     "hisNearerOver3mm": 0,
+     "hisFartherOver1mm": 501,
+     "hisFartherOver3mm": 3,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 2.5
+    },
+    "nose": {
+     "pxHisCovers": 7064,
+     "pxBothCover": 7064,
+     "hisNearerOver1mm": 45,
+     "hisNearerOver3mm": 7,
+     "hisFartherOver1mm": 10,
+     "hisFartherOver3mm": 2,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 15.25
+    },
+    "lips": {
+     "pxHisCovers": 5961,
+     "pxBothCover": 5961,
+     "hisNearerOver1mm": 120,
+     "hisNearerOver3mm": 44,
+     "hisFartherOver1mm": 79,
+     "hisFartherOver3mm": 0,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 8.33
+    },
+    "chin": {
+     "pxHisCovers": 9516,
+     "pxBothCover": 9516,
+     "hisNearerOver1mm": 1,
+     "hisNearerOver3mm": 0,
+     "hisFartherOver1mm": 0,
+     "hisFartherOver3mm": 0,
+     "hisAlone": 0,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 1.02
+    },
+    "hairline": {
+     "pxHisCovers": 28645,
+     "pxBothCover": 28640,
+     "hisNearerOver1mm": 549,
+     "hisNearerOver3mm": 316,
+     "hisFartherOver1mm": 224,
+     "hisFartherOver3mm": 13,
+     "hisAlone": 5,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 35.84
+    },
+    "ears": {
+     "pxHisCovers": 8031,
+     "pxBothCover": 8011,
+     "hisNearerOver1mm": 242,
+     "hisNearerOver3mm": 70,
+     "hisFartherOver1mm": 226,
+     "hisFartherOver3mm": 110,
+     "hisAlone": 20,
+     "hisAloneClear": 0,
+     "greatestHisNearerMm": 30.05
+    }
+   },
+   "whole": {
+    "pxHisCovers": 187225,
+    "pxBothCover": 183062,
+    "hisNearerOver1mm": 7132,
+    "hisNearerOver3mm": 3506,
+    "hisFartherOver1mm": 3469,
+    "hisFartherOver3mm": 872,
+    "hisAlone": 4163,
+    "hisAloneClear": 3784,
+    "greatestHisNearerMm": 145.86,
+    "oursAlone": 42,
+    "oursAloneClear": 0,
+    "aboveThePicturesRow": 649
+   }
+  }
+ ]
+}

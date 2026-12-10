@@ -2152,3 +2152,28 @@ FOUND while the b4 tool was tried on scratch (3:08 AM MT, Dec 10; MEASURED on sc
 standing raw film's draw "head" holds triangles of area under 0.000001 mm2 that no brow move touches: 1,259 at rest (1,199,
 1,031, 960, 1,076, 1,062 at the five brow shapes; 81 at the laugh's peak). UNKNOWN which part they lie in (not read). A found
 thing, on this list by name, not mended. The b4 rule looks only at triangles with a moved corner; that gives rule H's moves.
+
+### b4: the bars read (3:14 AM MT, Dec 10; scratch, film alone; bar 6's px over 8 still being drawn)
+
+MEASURED (job 1032 from the clean commit 7afe2bae9, 0 files differing in each record; scratch file `/dev/shm/t/b4.film.glb`,
+sha256 begins d8bce9b8, from the standing raw film ecafd11e; proofs `trial_b4_*.json`):
+
+| bar | read | by its bar |
+|---|---|---|
+| 1 turned over, seven states | 0, 0, 0, 0, 0, 0, 0; of area 0 among the 287 triangles with a moved point 0; places split 0; against their points' normals after 1, 17, 11, 3, 3, 5, 1, before 1, 17, 11, 5, 4, 8, 1 | met |
+| 2 cells, ours before his over 3 mm | 0 and 0 | met |
+| 3 cells, his before ours over 3 mm | 357 and 70 (standing 533 and 190) | met |
+| 4 bytes | 152 points' z bytes differ (82 his left, 70 his right), 0 outside the boxes; greatest move 3.241 mm; 29,044 points, 7 draws, 9,909,776 B; normals, UV, paint, indices, shapes, JSON part and every byte outside the head's POSITION rows the same | met |
+| 5 other parts | his file against the head by part: 0 values of another part differ; head against his file: 0 values of another part differ (the draw's points seen from the front 7,117 from 7,118); points behind, where: 0 values of another part differ | met |
+| 6 seat px, his nearer over 3 mm | 26.3: 251 and 110 (standing 322 and 187); 13.3: 976 and 414 (standing 1,261 and 718) | met |
+| 6 seat px, OURS nearer over 3 mm, not more than standing | 26.3: 0 and 1 (standing 0 and 0); 13.3: 5 and 3 (standing 0 and 0) | RED by value |
+| 6 px over 8, no shadows, outside the box 0 | not yet read (job 1033) | UNKNOWN |
+
+Beside the bars, MEASURED: his points against the head's triangles in the brows: median 0.43, 95th 2.82, greatest 5.14 mm; over
+1 mm 3,535, over 3 mm 579 of 13,245 (standing 0.60, 3.11, 5.15; 4,965; 720). Our brow points to his nearest point at rest 0.04 /
+0.35 / 0.81 mm (standing 0.03 / 0.18 / 0.61); at the laugh's peak 1.90 / 4.28 / 6.17 (standing 1.78 / 4.19 / 5.90). Seat px
+where ours stands nearer by over 1 mm: 26.3: 109 and 37 (standing 35 and 19); 13.3: 457 and 156 (standing 144 and 95). The
+whole frame's px where ours stands nearer by over 3 mm: 872 from 863 at 26.3, 3,311 from 3,275 at 13.3.
+STATED: b4 is RED on its own bar 6 by value (1 px at 26.3; 5 and 3 px at 13.3 where our surface now stands before his by over
+3 mm from the seat, though 0 cells from the front). It stays on scratch, unnamed, laid nowhere, not mended; no cell goes to
+the clerk (B5770 (4)). No bar is moved.
