@@ -1,0 +1,9 @@
+breath row D2.r04 said from tick 38879 (out/work/men/b5608/men.breathact.raw.txt, seed 2); the act's top tick 38888
+phase at 38880 0.989821, at 38884 0.971812; the act at 38880 0.0, 38884 0.5, 38888 1.0
+the clip of bb21df51 / e21adde7 / b6d9ada6 (grab 9) : share at step 4 0.0741, at step 3 0.0000; chest at 38880 3.666 mm, at 38884 1.887 mm; step 1.7787590670056033 mm
+the clip of d132284d (grab 12), were the same sip under way on the same ticks (UNKNOWN) : share at step 4 0.0000, at step 3 0.0000; chest at 38880 3.959 mm, at 38884 1.887 mm; step 2.0720394942295894 mm
+the rise's own part of the step with grab 9: 0.221 mm; the act's part 2.000 mm
+the common ease's largest share step 0.2407; times the rise's most 4.0 mm = 0.963 mm
+row from 33367 top 33376 the chest's steps with no share, mm: [(33372, 2.31), (33376, 2.33), (33380, 1.254), (33384, 0.84), (33388, 0.43), (33392, 0.023)]
+row from 38879 top 38888 the chest's steps with no share, mm: [(38884, 2.072), (38888, 2.107), (38892, 1.459), (38896, 1.026), (38900, 0.594), (38904, 0.165)]
+row from 52291 top 52300 the chest's steps with no share, mm: [(52296, 1.67), (52300, 1.69), (52304, 1.888), (52308, 1.463), (52312, 1.035), (52316, 0.606)]

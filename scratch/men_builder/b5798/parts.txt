@@ -1,0 +1,19 @@
+bb21df51 (records as written) : steps over the bar a cutter 46 ; with the clip's own step alone over 60: 32 ; under 60 by the clip alone (the cut's turn takes them over): 14
+    ('sip.1', 38, 39) 7 steps; clip alone 58.31; drawn 60.51 to 63.84; whole sip 56.96; the cut's turn adds 2.20 to 5.54 mm (-1.044 to -0.415 deg a step)
+    ('sip.1', 39, 40) 8 steps; clip alone 61.04; drawn 62.34 to 66.25; whole sip 57.51; the cut's turn adds 1.30 to 5.21 mm (-0.961 to -0.235 deg a step)
+    ('sip.1', 40, 41) 8 steps; clip alone 61.81; drawn 60.54 to 60.66; whole sip 55.56; the cut's turn adds -1.28 to -1.16 mm (0.250 to 0.250 deg a step)
+    ('sip.2', 38, 39) 7 steps; clip alone 58.31; drawn 60.70 to 64.17; whole sip 56.54; the cut's turn adds 2.40 to 5.86 mm (-1.044 to -0.415 deg a step)
+    ('sip.2', 39, 40) 8 steps; clip alone 61.04; drawn 62.40 to 66.69; whole sip 56.77; the cut's turn adds 1.36 to 5.65 mm (-0.961 to -0.212 deg a step)
+    ('sip.2', 40, 41) 8 steps; clip alone 61.81; drawn 60.25 to 60.41; whole sip 56.09; the cut's turn adds -1.56 to -1.41 mm (0.250 to 0.250 deg a step)
+    by drawn step after the cut: [(1, 6), (2, 6), (3, 6), (4, 6), (5, 6), (6, 6), (7, 6), (8, 4)]
+    by the stage's tick the step ends on: [(4156, 14), (4160, 16), (4164, 16)]
+the list, by arithmetic : steps over the bar a cutter 47 ; with the clip's own step alone over 60: 45 ; under 60 by the clip alone (the cut's turn takes them over): 2
+    ('sip.1', 39, 40) 8 steps; clip alone 61.04; drawn 60.74 to 62.49; whole sip 56.66; the cut's turn adds -0.31 to 1.46 mm (-0.252 to 0.073 deg a step)
+    ('sip.1', 40, 41) 8 steps; clip alone 61.81; drawn 61.53 to 63.59; whole sip 56.90; the cut's turn adds -0.29 to 1.77 mm (-0.298 to 0.063 deg a step)
+    ('sip.1', 41, 42) 7 steps; clip alone 60.56; drawn 60.05 to 62.15; whole sip 55.32; the cut's turn adds -0.51 to 1.59 mm (-0.256 to 0.102 deg a step)
+    ('sip.2', 38, 39) 2 steps; clip alone 58.30; drawn 60.15 to 60.26; whole sip 54.49; the cut's turn adds 1.85 to 1.95 mm (-0.298 to -0.282 deg a step)
+    ('sip.2', 39, 40) 8 steps; clip alone 61.04; drawn 60.82 to 62.84; whole sip 56.08; the cut's turn adds -0.22 to 1.80 mm (-0.252 to 0.082 deg a step)
+    ('sip.2', 40, 41) 8 steps; clip alone 61.81; drawn 61.32 to 63.27; whole sip 57.31; the cut's turn adds -0.50 to 1.46 mm (-0.298 to 0.083 deg a step)
+    ('sip.2', 41, 42) 6 steps; clip alone 60.56; drawn 60.25 to 61.80; whole sip 55.95; the cut's turn adds -0.31 to 1.23 mm (-0.256 to 0.042 deg a step)
+    by drawn step after the cut: [(1, 4), (2, 5), (3, 6), (4, 7), (5, 7), (6, 6), (7, 6), (8, 6)]
+    by the stage's tick the step ends on: [(4156, 2), (4160, 16), (4164, 16), (4168, 13)]

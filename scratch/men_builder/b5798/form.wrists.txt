@@ -1,0 +1,8 @@
+rough no form bb21df51 lists R over 60 on 506 steps at the 13 looks, longest 70.14 (sip.2 C19 15 afterBack yaw -20.00); L over 60 on 267 steps at the 13 looks, longest 64.94 (sip.1 C19 14 afterBack yaw -16.67)
+rough no form the list R over 60 on 0 steps at the 13 looks, longest 59.85 (sip.1 C19 10 afterBack yaw -3.92); L over 60 on 0 steps at the 13 looks, longest 56.84 (sip.2 C19 16 afterBack yaw -18.50)
+rough the form bb21df51 lists R over 60 on 623 steps at the 13 looks, longest 69.95 (sip.2 C19 15 afterBack yaw -20.00); L over 60 on 0 steps at the 13 looks, longest 46.53 (sip.2 C19 15 afterBack yaw -20.00)
+rough the form the list R over 60 on 120 steps at the 13 looks, longest 60.15 (sip.1 C19 13 afterBack yaw -14.40); L over 60 on 0 steps at the 13 looks, longest 48.00 (sip.1 W 37 afterBack yaw -11.07)
+film no form bb21df51 lists R over 60 on 506 steps at the 13 looks, longest 70.14 (sip.2 C19 15 afterBack yaw -20.00); L over 60 on 267 steps at the 13 looks, longest 64.94 (sip.1 C19 14 afterBack yaw -16.67)
+film no form the list R over 60 on 0 steps at the 13 looks, longest 59.85 (sip.1 C19 10 afterBack yaw -3.92); L over 60 on 0 steps at the 13 looks, longest 56.84 (sip.2 C19 16 afterBack yaw -18.50)
+film the form bb21df51 lists R over 60 on 623 steps at the 13 looks, longest 69.95 (sip.2 C19 15 afterBack yaw -20.00); L over 60 on 0 steps at the 13 looks, longest 46.53 (sip.2 C19 15 afterBack yaw -20.00)
+film the form the list R over 60 on 120 steps at the 13 looks, longest 60.15 (sip.1 C19 13 afterBack yaw -14.40); L over 60 on 0 steps at the 13 looks, longest 48.00 (sip.1 W 37 afterBack yaw -11.07)
