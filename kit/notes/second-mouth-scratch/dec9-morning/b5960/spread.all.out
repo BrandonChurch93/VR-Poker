@@ -1,0 +1,10 @@
+spread.out, the second mouth's builder, Dec 10, read at 1:06 PM MT. Line 6 by files at rest: whose the normals of his rough upper row are. No draw, no build. Disk 3,265 MB before it.
+MEASURED: python3 -B t2_spread.py /tmp/t2d/gl /tmp/l9/tool/built/piece.rough.npz base.rough.695d329a=<glb>=35 tip.rough.6d6ee6fb=<glb>=35 (35 = normalsUp.rough.1 in both fits, python3 json read).
+STATED from my reading of bcbbbe7c's pipeline/mouth/fit_mouth.py: line 1243 reckons one normal per point of the piece from all its triangles (vertex_normals, lines 42 to 48: the faces' cross products summed); lines 1262 to 1277 turn part 1's normals by normalsUp.
+
+the model /tmp/l9/tool/built/piece.rough.npz holds: v f part col jaw ring turn columns tongue_tipUp tongue_backDown tongue_backUp tongue_between tongue_out
+   its upper row (part 1): points 154, triangles 230; points whose faces spread over 60 degrees: 134, over 80: 110; the median spread 89 degrees
+base.rough.695d329a: teeth_upper points 154, triangles 230; points whose faces spread over 60 degrees: 141, over 80: 102
+   the file's normal against the faces the point stands on, the most per point: over 45 degrees 144 points, over 60: 109, over 75: 55 (median 71); with the fit's normalsUp of 35 degrees taken back: over 45: 134, over 60: 87, over 75: 44 (median 64)
+tip.rough.6d6ee6fb: teeth_upper points 154, triangles 230; points whose faces spread over 60 degrees: 142, over 80: 98
+   the file's normal against the faces the point stands on, the most per point: over 45 degrees 140 points, over 60: 106, over 75: 55 (median 68); with the fit's normalsUp of 35 degrees taken back: over 45: 129, over 60: 76, over 75: 31 (median 60)
