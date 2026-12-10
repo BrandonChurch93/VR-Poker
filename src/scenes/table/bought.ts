@@ -166,6 +166,10 @@ const NONE: readonly string[] = [];
  * Where, when it stays (a print out of the camera, one cracker off the string): beside it, off the end of its
  * longest side that is nearer the player, `MADE.besideM` clear of it, at its height, so nothing is made
  * inside a thing that is still there and nothing is pushed out of it.
+ * A print leaves the camera by the side its slot is in (`slotWay`), whichever way the camera is turned, and
+ * not by the end nearer the player: the slot's middle is the shop's one place, config.shop.cameraSlotM, and
+ * the print is made on the line out of the camera's middle through it, seen from above (the lead's B5578 (6);
+ * tests/table.printslot).
  * Either way they are let go there with no speed, wherever `from` is (on the felt or in a hand): from then
  * they are plain loose things, and the things' own rules let them fall and come to rest.
  * A row that names no kind of the table's, no thing in the world, or an id already made, makes nothing.
@@ -177,6 +181,19 @@ export const MADE = {
   besideM: 0.005,
 } as const;
 export const madeIds = (id: string, count: number): string[] => boughtIds(id, count);
+
+/**
+ * The flat way out of the camera by which a print leaves it, in the camera thing's own space: from its middle
+ * toward its slot's middle, seen from above. Null when the config names no slot with a flat way.
+ */
+const slotWay = (): Vec3 | null => {
+  const at = config.shop?.cameraSlotM;
+  if (!Array.isArray(at)) return null;
+  const x = Number(at[0]);
+  const z = Number(at[2]);
+  const length = hyp2(x, z);
+  return Number.isFinite(length) && length > 1e-6 ? [x / length, 0, z / length] : null;
+};
 
 const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] => {
   if (!row || typeof row.id !== "string" || row.id === "" || typeof row.kind !== "string" || !hasKind(row.kind) || typeof row.from !== "string") return [];
@@ -202,6 +219,18 @@ const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] =
   const flatLength = hyp2(off[0], off[2]);
   off = flatLength > 0.3 ? [off[0] / flatLength, 0, off[2] / flatLength] : [0, 0, 1];
   if (off[2] < 0) off = [-off[0], 0, -off[2]];
+  // How far the outline of what they come out of reaches that way from its middle.
+  let reach = size[axis] / 2;
+  // A print out of the camera: off the side the slot is in, as the camera stands, and never turned about toward the player.
+  const way = !usedUp && from.kind === "camera" && row.kind === "print" ? slotWay() : null;
+  if (way) {
+    const out = qTurn(q, way);
+    const outLength = hyp2(out[0], out[2]);
+    if (outLength > 0.3) {
+      off = [out[0] / outLength, 0, out[2] / outLength];
+      reach = (Math.abs(way[0]) * size[0] + Math.abs(way[2]) * size[2]) / 2;
+    }
+  }
   const out: Thing[] = [];
   for (let n = 0; n < count; n++) {
     const step = count === 1 ? 0 : ((n + 0.5) / count - 0.5) * size[axis];
@@ -210,7 +239,7 @@ const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] =
     if (!usedUp) {
       // Clear of it by their outlines seen from above, and by the rounds the things push apart by.
       const ownHalf = Math.max(kind.size[0], kind.size[2]) / 2;
-      const far = Math.max(size[axis] / 2 + ownHalf, kind.flat ? 0 : radiusOf(from) + radiusOf(t)) + MADE.besideM;
+      const far = Math.max(reach + ownHalf, kind.flat ? 0 : radiusOf(from) + radiusOf(t)) + MADE.besideM;
       const row2 = (n - (count - 1) / 2) * (Math.min(kind.size[0], kind.size[2]) + MADE.besideM);
       t.p = [from.p[0] + off[0] * far + off[2] * row2, from.p[1], from.p[2] + off[2] * far - off[0] * row2];
     }
