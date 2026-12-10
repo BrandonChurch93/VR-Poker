@@ -111,3 +111,21 @@ files; job_1102_read_the_trial_pages_stills.sh; readers_for_a_trial_page/; cards
 8. Not drawn: the tip's page with that commit taken out. Its reverse does not apply to the tip's lights.ts by git apply
    (git apply -R --check: "patch failed: src/world/lights.ts:194"); a reverse by hand would be a change of my own to the
    page's file and is not made.
+
+## Added after jobs 1110 to 1113 (MEASURED): the swiftshader drawer
+
+One draw each on my page 3ee7ed37, standing pair, drawer ss; read by the same copies of the readers.
+
+| in my page | tier | far eye | near eye | away | lamp px | job |
+|---|---|---|---|---|---|---|
+| nothing (my page as it stands) | rough | 144; 10, 1.0, 0.5, 0 | 271; 25, 1.0, 0.5, 0 | 2 | 0 | 1110 |
+| nothing (my page as it stands) | film | 138; 9, 1.0, 0.5, 0 | 261; 26, 1.0, 0.5, 0 | 0 | 0 | 1112 |
+| b247e7113 laid alone (look.json, lights.ts) | rough | 126; 10, 1.0, 3.0, 6 | 229; 25, 1.0, 5.0, 10 | 3 | 0 | 1111 |
+| b247e7113 laid alone (look.json, lights.ts) | film | 119; 9, 1.0, 3.5, 5 | 218; 26, 1.0, 4.5, 5 | 0 | 0 | 1113 |
+
+9. This takes point 5's second UNKNOWN away. On ss as on gl the far eye's cells on my page are inside the row's bar
+   (both edges under 1.3, crossed 0) and with that one commit laid alone they are outside it (upper 3.0 on rough, 3.5 on
+   film; crossed 6 and 5). The far eye's cells with the commit are the same on the two drawers on both tiers.
+   The tip's ss read of B5910 (job 1098): rough 1.0, 3.0, crossed 6; film 1.5, 3.5, crossed 4.
+10. The rough ball px away from the opening on ss: my page 2, with the commit 3 (the tip's ss read: 3). The 2 on my own
+    page on ss stands in the B5910 file already (NOT MET on both trees on ss; gl 0 on my page); it is not new here.
