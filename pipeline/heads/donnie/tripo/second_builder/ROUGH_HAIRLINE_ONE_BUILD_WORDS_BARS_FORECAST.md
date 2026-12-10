@@ -59,7 +59,8 @@ other part's values by part; px over 8 in a drawing; my unit rows; the page's ro
   within 0.01 mm outside the line; that stop is the rule's own, no bar): ALL FIVE BARS READ MET BY COUNT, every cell under
   standing: bar 1: 0 over 3 mm, 817 over 2 mm, greatest 2.81 mm; bar 2: 0; 0; 0; 0; bar 3: 0 outside, greatest move
   1.489 mm; bar 4: 529; 1,095; 2,132; 3,187; bar 5: 477; 1,214; 1,886; 3,362. Mean move 0.732 mm. The tightest cell has 5
-  px of room and 5 px within 0.01 mm outside its line. Float64 alone: QH4 on float32 places is UNKNOWN.
+  px of room and 5 px within 0.01 mm outside its line. Counted again on the places as a float32 file
+  holds them (job 1157; record qh4/hairline_qh4_float32.json, which holds the 36 moved points): every number the same.
 So two forecasts stand met by count: QH3 (bar 1's greatest 2.70 mm; one cell with no room) and QH4 (2.81 mm; 5 px of
 room). Which, if either, is built is the lead's to rule.
 

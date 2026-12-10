@@ -3706,3 +3706,18 @@ each seat cell its room under standing and its px outside the 3 mm line by less 
 rounded moves are written into the record, so that a later written file, if the lead rules one, can be read against them.
 If a bar reads red on the float32 places: I write which and by how much; QH4 then stands as red by count on float32 places
 and is not offered. No rule is worded by this count; no bar is named or moved; no head file is written. Job 1157.
+
+## 4:56 PM MT, Dec 10: QH4 on float32 places counted (job 1157, 1,242 s): MEASURED as a count; every number as in float64; no build
+
+Record: `qh4/hairline_qh4_float32.json` and `.log` (checkout a5e474c7d, 0 files differing; rough 0ede6f9a; his file
+0e612e02). QH4 counted again read as in job 1156 (6 passes of QH3, 8 further passes, no cell tight at the end). The 36
+moved points' places as a float32 file holds them differ from the float64 places by at most 0.0000049 mm; the standing
+places rounded the same way differ by 0.0; greatest move 1.489 mm, 0 moves over 1.50 mm.
+On the float32 places: bar 1: 0 over 3 mm, 817 over 2 mm, greatest 2.81 mm; bars 2 and 3: 0 turned over, 0 newly against
+normals, 0 of area 0, 0 places split, 0 outside the box, greatest move 1.489 mm (154 triangles, 13 states); bars 4 and 5,
+each as in float64: 529; 1,095; 2,132; 3,187; 477; 1,214; 1,886; 3,362; cells over standing: none. Room and px outside
+the line by less than 0.01 mm: 25, 3; 92, 6; 77, 7; 179, 25; mirrored 5, 5; 67, 5; 35, 11; 126, 13.
+The record holds the 36 moved points with their places as the file would hold them.
+So QH4 reads met on all five bars by count, in float64 and on float32 places. A count is not a file: the gates on a
+written file and a reader at 1x are UNKNOWN. Nothing built; no bar named or moved; the ONE build stays unspent; the
+hairline stays NOT MET by name on 0ede6f9a.
