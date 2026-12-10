@@ -1421,6 +1421,21 @@
     "axisOnTheLipLine": true,
     "axisOnTheLipLineNote": "the cigar's middle line lies on the line where the lips meet at the cigar's own place, so both lips part round it. Before, it lay 3.5 mm under that line and the lower lip alone was pushed down, 9 to 11 mm at the middle of the mouth; with the clench on, the lower lip stood 4.48 to 8.10 mm from the upper teeth at the F and V sounds (MEASURED with the faces' own code)",
     "acrossFromMiddleM": 0.0241,
+    "b5963CigarSeat": {
+      "nodeMoveZM": {
+        "film": 0.0170,
+        "rough": 0.0178
+      },
+      "clenchWrapClearanceM": 0.0012,
+      "clenchZoneM": {
+        "xMin": 0.002,
+        "xMax": 0.044,
+        "yMin": -0.100,
+        "yMax": -0.064,
+        "zMin": 0.025
+      },
+      "note": "B5963 (1:20 PM MT, Dec 10): +Z node move alone (+17.0mm film, +17.8mm rough) + sal_cigarClench lip wrap remake via scripts/mend-sal-b5963-cigar-seat.py"
+    },
     "lipsHold": {
       "fullWithinM": 0.0015,
       "fadeAcrossM": 0.008,

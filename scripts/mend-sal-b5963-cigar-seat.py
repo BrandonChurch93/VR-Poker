@@ -264,7 +264,7 @@ def remake_clench(tier: str, g, b, hp, tn, hpos0, part, tris, dz_m: float):
     add_delta = np.zeros((n, 3), dtype=np.float64)
     r_target = r_med + 0.0012  # 1.2 mm clearance outside r_med so triangle centroids also clear
 
-    for it in range(55):
+    for it in range(110):
         # 1) Push piercing allowed vertices & piercing triangle vertices at rest (highest priority -> 0 seen tris!)
         P_r = hpos0 + t_rest_base + add_delta
         # Also check eye-facing piercing triangles at rest
@@ -318,6 +318,31 @@ def remake_clench(tier: str, g, b, hp, tn, hpos0, part, tris, dz_m: float):
                 if need_mm > 0:
                     add_delta[vi] += weight * need_mm * u
 
+        # 1b) Clear any chord triangles straddling upper/lower lip slit whose centroid dips into eye-facing half
+        if it >= 30 and np.any(eye_vis_t):
+            for ti in np.where(eye_vis_t)[0]:
+                a, b_i, c = skin_tris[ti]
+                n_v = np.cross(P_r[b_i] - P_r[a], P_r[c] - P_r[a])
+                c_pt = tc[ti]
+                if np.dot(n_v, EYE_SEAT - c_pt) <= 0 and np.dot(n_v, EYE_FRONT - c_pt) <= 0:
+                    continue
+                # Push all 3 vertices of a remaining chord triangle in the SAME direction
+                # (either tucking behind near end along -axis if s < 24mm, or moving the whole
+                # triangle centroid radially outward along tperp / ±e_up)
+                d_rad = tperp[ti]
+                d_norm = float(np.linalg.norm(d_rad))
+                if d_norm > 1e-5:
+                    u_c = d_rad / d_norm
+                else:
+                    u_c = e_up if float(np.dot(c_pt - orig_rest, e_up)) >= 0 else -e_up
+                for vi in (a, b_i, c):
+                    if not allowed[vi]:
+                        continue
+                    if ts[ti] < 0.024:
+                        add_delta[vi] += -(min(0.006, float(ts[ti]) + 0.002)) * axis
+                    else:
+                        add_delta[vi] += 0.0020 * u_c
+
         # 2) Gentle smoothing (first 30 iterations only, so final passes hit 0 seen tris cleanly)
         if it < 30:
             nxt = add_delta.copy()
@@ -348,6 +373,57 @@ def remake_clench(tier: str, g, b, hp, tn, hpos0, part, tris, dz_m: float):
                             add_delta[u] *= 0.90
                             add_delta[v] *= 0.90
             if not changed:
+                break
+
+    # Final polish: clear any last 2-3 chord triangles at rest to 0 seen tris while respecting Bar 4 step cap
+    for _ in range(60):
+        P_r = hpos0 + t_rest_base + add_delta
+        v0, v1, v2 = P_r[skin_tris[:, 0]], P_r[skin_tris[:, 1]], P_r[skin_tris[:, 2]]
+        tc = (v0 + v1 + v2) / 3.0
+        ts = (tc - orig_rest) @ axis
+        tax = orig_rest + np.outer(ts, axis)
+        tperp = tc - tax
+        tr = np.linalg.norm(tperp, axis=1)
+        hit_any = False
+        for ti in np.where((ts >= 0.0) & (ts <= cigar_len) & (tr < r_med + 0.0005))[0]:
+            a, b_i, c = skin_tris[ti]
+            c_pt = tc[ti]
+            ap = tax[ti]
+            if np.dot(tperp[ti], EYE_SEAT - ap) <= 0 and np.dot(tperp[ti], EYE_FRONT - ap) <= 0:
+                continue
+            n_v = np.cross(P_r[b_i] - P_r[a], P_r[c] - P_r[a])
+            if np.dot(n_v, EYE_SEAT - c_pt) <= 0 and np.dot(n_v, EYE_FRONT - c_pt) <= 0:
+                continue
+            hit_any = True
+            step_v = -(min(0.004, float(ts[ti]) + 0.0015)) * axis
+            for vi in (a, b_i, c):
+                if allowed[vi]:
+                    add_delta[vi] += step_v
+                    # Also carry immediate allowed neighbours slightly so z_edges stay under step cap
+                    for nb in adj[vi]:
+                        if allowed[nb]:
+                            add_delta[nb] += 0.35 * step_v
+        if not hit_any:
+            break
+        for _ in range(25):
+            ch = False
+            for t_b, lim3d, limy in (
+                (t_smile_base, base_sm_3d - 0.02, base_sm_y - 0.02),
+                (t_laugh_base, base_lp_3d - 0.02, base_lp_y - 0.02),
+            ):
+                t_c = t_b + add_delta
+                for u, v in z_edges:
+                    diff = (t_c[u] - t_c[v]) * 1000.0
+                    if float(np.linalg.norm(diff)) > lim3d or float(abs(diff[1])) > limy:
+                        ch = True
+                        if allowed[u] and not allowed[v]:
+                            add_delta[u] *= 0.90
+                        elif allowed[v] and not allowed[u]:
+                            add_delta[v] *= 0.90
+                        elif allowed[u] and allowed[v]:
+                            add_delta[u] *= 0.94
+                            add_delta[v] *= 0.94
+            if not ch:
                 break
 
     add_delta[~allowed] = 0.0
