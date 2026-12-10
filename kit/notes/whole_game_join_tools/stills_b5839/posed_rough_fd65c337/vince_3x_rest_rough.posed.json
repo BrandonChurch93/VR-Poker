@@ -1,0 +1,147 @@
+{
+ "commit": "fd65c337e2540c236067758b9b71bb2d751e04e8",
+ "what": "B5848 (2) scratch: the face as posed for the still",
+ "tier": "rough",
+ "frame": 33,
+ "posed": {
+  "shapes": {
+   "head": {
+    "eyeBlinkLeft": 0.028870256546987147,
+    "eyeLookDownLeft": 0.09663805531759276,
+    "eyeLookInLeft": 0.015879515848658744,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeSquintLeft": 0,
+    "eyeWideLeft": 0,
+    "eyeBlinkRight": 0.028870256546987147,
+    "eyeLookDownRight": 0.09663805531759276,
+    "eyeLookInRight": 0.10462825947829454,
+    "eyeLookOutRight": 0,
+    "eyeLookUpRight": 0,
+    "eyeSquintRight": 0,
+    "eyeWideRight": 0,
+    "jawForward": 0,
+    "jawLeft": 0,
+    "jawRight": 0,
+    "jawOpen": 0,
+    "mouthClose": 0,
+    "mouthFunnel": 0,
+    "mouthPucker": 0,
+    "mouthLeft": 0,
+    "mouthRight": 0,
+    "mouthSmileLeft": 0,
+    "mouthSmileRight": 0,
+    "mouthFrownLeft": 0.25,
+    "mouthFrownRight": 0.3,
+    "mouthDimpleLeft": 0,
+    "mouthDimpleRight": 0,
+    "mouthStretchLeft": 0,
+    "mouthStretchRight": 0,
+    "mouthRollLower": 0,
+    "mouthRollUpper": 0,
+    "mouthShrugLower": 0,
+    "mouthShrugUpper": 0,
+    "mouthPressLeft": 0.3,
+    "mouthPressRight": 0.3,
+    "mouthLowerDownLeft": 0,
+    "mouthLowerDownRight": 0,
+    "mouthUpperUpLeft": 0,
+    "mouthUpperUpRight": 0,
+    "browDownLeft": 0,
+    "browDownRight": 0,
+    "browInnerUp": 0,
+    "browOuterUpLeft": 0,
+    "browOuterUpRight": 0,
+    "cheekPuff": 0,
+    "cheekSquintLeft": 0,
+    "cheekSquintRight": 0,
+    "noseSneerLeft": 0,
+    "noseSneerRight": 0,
+    "tongueOut": 0,
+    "viseme_sil": 0,
+    "viseme_PP": 0,
+    "viseme_FF": 0,
+    "viseme_TH": 0,
+    "viseme_DD": 0,
+    "viseme_kk": 0,
+    "viseme_CH": 0,
+    "viseme_SS": 0,
+    "viseme_nn": 0,
+    "viseme_RR": 0,
+    "viseme_aa": 0,
+    "viseme_E": 0,
+    "viseme_I": 0,
+    "viseme_O": 0,
+    "viseme_U": 0,
+    "vince_toothpickBite": 0.5
+   }
+  },
+  "parts": {
+   "vince_head": {
+    "place": [
+     0,
+     0,
+     0.10773000121116638
+    ],
+    "turn": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "head": {
+    "place": [
+     0,
+     0,
+     0
+    ],
+    "turn": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "eyeball_L": {
+    "place": [
+     0.047810000000000005,
+     -0.00133,
+     0.0042699999999999995
+    ],
+    "turn": [
+     -0.10200217500617824,
+     0.04805401996707737,
+     0.0018342676728112638,
+     0.9936211566392481
+    ]
+   },
+   "eyeball_R": {
+    "place": [
+     -0.052840000000000005,
+     -0.00272,
+     0.0013100000000000002
+    ],
+    "turn": [
+     -0.09534943482072047,
+     -0.019947079494806893,
+     0.003388750811626582,
+     0.9952382205617576
+    ]
+   },
+   "toothpick": {
+    "place": [
+     0.013989341243664345,
+     -0.10344139086766117,
+     0.048396000856967075
+    ],
+    "turn": [
+     0,
+     0,
+     0.08280820751220433,
+     0.9965655024977614
+    ]
+   }
+  }
+ }
+}

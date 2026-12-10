@@ -1,0 +1,8 @@
+stamp "PR108 begins: B5848 (2)/B5860 (2) the posed face values of Vince from the page on rough, ec9a27e2 then fd65c337; then tsc on Z130 b072d538 (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step ec9a27e2ba1d8164518e97f553549f33794ae3fd l_t79_co_ec9a_posed none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man vince --tier rough --out /tmp/stills_b5839/posed_ec9a27e2 > /tmp/stills_b5839/posed_ec9a27e2.log 2>&1; stamp "posed vince rough on ec9a27e2 exit $? (status lines $(git status --short | wc -l))"
+sleep 10
+step fd65c337e2540c236067758b9b71bb2d751e04e8 l_t79_co_fd65_posed none
+VRPOKER_AGENT=whole_game_joiner node /tmp/stills_b5839/stills.mjs --man vince --tier rough --out /tmp/stills_b5839/posed_fd65c337 > /tmp/stills_b5839/posed_fd65c337.log 2>&1; stamp "posed vince rough on fd65c337 exit $? (status lines $(git status --short | wc -l))"
+step b072d53828ee3c46ccc9ae7de3523b5aed346bcf l_t79_z130_tsc none
+stamp "PR108 ends (free $(df -m / | tail -1 | awk '{print $4}') MB; status lines $(git status --short | wc -l))"

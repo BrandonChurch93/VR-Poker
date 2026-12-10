@@ -1,0 +1,139 @@
+{
+ "commit": "fd65c337e2540c236067758b9b71bb2d751e04e8",
+ "what": "B5839 (3) scratch: boxes in the still's px, x0 y0 x1 y1, from the head's drawn points through the still's camera numbers (up 0 1 0, fov the frame's height)",
+ "tier": "rough",
+ "format": {
+  "width": 1280,
+  "height": 720,
+  "name": "1280x720"
+ },
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aim": [
+   -0.8515373853513941,
+   1.2513984631002244,
+   -0.000549306198167236
+  ],
+  "fov": 26.27556255681157
+ },
+ "frame": 33,
+ "boxes": {
+  "head": [
+   466.17693041986854,
+   10.680184708458151,
+   889.192881389604,
+   504.69138148825675
+  ],
+  "meshes": [
+   {
+    "name": "head",
+    "points": 7439,
+    "box": [
+     466.17693041986854,
+     10.680184708458151,
+     846.166864202355,
+     504.69138148825675
+    ],
+    "shapes": 68
+   },
+   {
+    "name": "eyeball_L",
+    "points": 241,
+    "box": [
+     757.9015276328868,
+     217.63957631162577,
+     822.0097210974538,
+     289.4347791268128
+    ],
+    "shapes": 0
+   },
+   {
+    "name": "eyeball_R",
+    "points": 241,
+    "box": [
+     662.3432559388158,
+     206.6313783500527,
+     733.8955323184297,
+     283.0486633861349
+    ],
+    "shapes": 0
+   },
+   {
+    "name": "toothpick",
+    "points": 60,
+    "box": [
+     805.5250655548379,
+     380.18851432338425,
+     889.192881389604,
+     418.35557293910506
+    ],
+    "shapes": 0
+   }
+  ],
+  "groups": {
+   "mouth": {
+    "anyStep": [
+     545.2688246472816,
+     217.27876153202092,
+     846.166864202355,
+     500.674388871913
+    ],
+    "tenthOfGreatest": [
+     594.100819174542,
+     273.711585632779,
+     846.166864202355,
+     494.1390013087158
+    ],
+    "points": 5208,
+    "shapesFound": [
+     "head:mouthPressLeft greatest step 0.009956",
+     "head:mouthPressRight greatest step 0.008076",
+     "head:mouthFrownLeft greatest step 0.009355",
+     "head:mouthFrownRight greatest step 0.009309"
+    ]
+   },
+   "toothpick": {
+    "anyStep": [
+     622.8913241862485,
+     221.16915331796196,
+     846.166864202355,
+     500.68113248756185
+    ],
+    "tenthOfGreatest": [
+     680.9291105333222,
+     283.415387758367,
+     846.166864202355,
+     493.7562517082709
+    ],
+    "points": 1508,
+    "shapesFound": [
+     "head:vince_toothpickBite greatest step 0.008848"
+    ]
+   },
+   "eyesDown": {
+    "anyStep": [
+     627.8284036322632,
+     136.63755830787463,
+     832.1601998035914,
+     423.13898214219114
+    ],
+    "tenthOfGreatest": [
+     649.1711683763608,
+     191.75096371189576,
+     826.5932609509584,
+     282.64238536769153
+    ],
+    "points": 1250,
+    "shapesFound": [
+     "head:eyeLookDownLeft greatest step 0.013869",
+     "head:eyeLookDownRight greatest step 0.013508"
+    ]
+   }
+  },
+  "posed": true
+ }
+}

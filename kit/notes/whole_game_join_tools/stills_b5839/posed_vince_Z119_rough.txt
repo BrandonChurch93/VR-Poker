@@ -1,0 +1,13 @@
+B5848 (2) / B5860 (2) scratch: Vince's face as posed by the page for the rest still (take hand.before-draw, seed 1987, frame 33), rough tier, read after the still was drawn, on Z119's first parent ec9a27e2ba1d8164518e97f553549f33794ae3fd and on Z119 fd65c337e2540c236067758b9b71bb2d751e04e8 (files posed_rough_<hash>/vince_3x_rest_rough.posed.json).
+The shape `head` carries 68 face shapes. 5 differ:
+  mouthFrownLeft 0 -> 0.25
+  mouthFrownRight 0 -> 0.3
+  mouthPressLeft 0 -> 0.3
+  mouthPressRight 0 -> 0.3
+  vince_toothpickBite 0 -> 0.5
+Of the 14 shapes whose name begins with eye, 0 differ. eyeLookDownLeft and eyeLookDownRight are 0.09663805531759276 on both hashes (the look's own value; the sheet's 0.12 is on neither).
+Parts under the head mount (vince_head, head, eyeball_L, eyeball_R, toothpick), each one's place and turn against its parent: 1 differs, the toothpick's place:
+  [0.013386091243664347, -0.10525249086766118, 0.04931885085696707] -> [0.013989341243664345, -0.10344139086766117, 0.048396000856967075]   (its turn is equal)
+The two eyeballs' places and turns are equal on both hashes.
+The rough stills drawn in the same runs have the bytes of B5802's rough stills of 1713e7ab and of bfa3d3fa.
+Tier: these are the rough page's values. The film page's were not read (a film read draws a still of about 150 s on each hash).
