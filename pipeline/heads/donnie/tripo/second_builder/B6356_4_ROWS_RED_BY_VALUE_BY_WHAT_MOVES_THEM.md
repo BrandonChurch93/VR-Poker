@@ -1179,3 +1179,12 @@ dark's share 4, eyes at the laugh 13.3 2, chin's depth 4 of ty8's
 1, eyes' discs 2, skin beside the hair's front edge 3, round black
 middle 1, eyes at rest 4, no band 1, no dark line 2, closed smile
 1. That is 69 by this line, and 128 less 59 is 69.
+
+The lower lids' 22, the note read whole (12:26 PM MT; shapes.test.mjs
+lines 805 to 819, the first builder's, STATED): "The cause read so
+far (B1961 (1), B1971 (2)): the painted disc stands 1.6 mm proud
+of the white's ball and comes through the lid's skin once the ball
+turns". So the note names a cause on the ball and says no owner of
+a mend. The standing rule "no eyeball point moved" lies across it.
+B1961 and B1971 themselves: not read by me. The rows stay on their
+own line (B6402 (1)); nothing is built on them.

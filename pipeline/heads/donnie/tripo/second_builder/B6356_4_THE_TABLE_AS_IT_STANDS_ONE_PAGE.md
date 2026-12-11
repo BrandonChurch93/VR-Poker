@@ -181,3 +181,12 @@ file 5, this head file 9, the head's shape at the laugh 1); says
 and for 122 says whose the bar or the look is, or nothing, and not
 whose the mend is (29 the faces' look or hold, 24 the body's draw,
 69 others). The 122 were read from cut sentences, not whole notes.
+
+The lower lids' 22, the note read whole (12:26 PM MT; shapes.test.mjs
+lines 805 to 819, the first builder's, STATED): "The cause read so
+far (B1961 (1), B1971 (2)): the painted disc stands 1.6 mm proud
+of the white's ball and comes through the lid's skin once the ball
+turns". So the note names a cause on the ball and says no owner of
+a mend. The standing rule "no eyeball point moved" lies across it.
+B1961 and B1971 themselves: not read by me. The rows stay on their
+own line (B6402 (1)); nothing is built on them.
