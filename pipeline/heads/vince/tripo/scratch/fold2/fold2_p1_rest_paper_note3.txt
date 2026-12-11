@@ -1,0 +1,13 @@
+fold2_p1_rest_paper_note3.txt -- a third dated note beside fold2_p1_rest_paper_VII.txt and its notes 1 and 2; none is reworded.
+By /root/vince_head_second, clock read 7:41:23 AM MT, Dec 11, 2026. FILE READS ONLY (jq, git cat-file, sha256sum). No build.
+Note2's last line says "Whether this record is of the build that pair n's film 72111dd2 came from: UNKNOWN". Read since, MEASURED:
+the record's own tiers.film.written is, as jq printed it:
+  {"bytes":9990576,"sha256":"2ffa98d65fc4a93221f63a385de6a90cca1fa3de79c9a693e8c65f034c890e7e"}
+and the three film files of the clone's reach are, by git cat-file and sha256sum:
+  at 4a8d41e8: 9989532 B, sha256 2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6
+  at 0db74d3a: 9989532 B, sha256 e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9
+  at 85a2bb58: 9989532 B, sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843
+So the record is of a film file of another size and another sha256 than pair n's: the make's record is NOT of pair n's film as
+it stands. What was done to the film between the make's file and pair n's (which steps by places, by file and commit): UNKNOWN
+from this clone. The make's numbers of note2 (54 film points, 7 rough points left over at the make's pose) are therefore of the
+make's own file and say nothing MEASURED of pair n's film or of the placed film.
