@@ -66,3 +66,23 @@ Q19 Forecasts. a9: the moved points within 25 px of the ends, MISSED (they run i
    by the files. a10: the hold's edge within 1 px in 9 columns of 10, MISSED (3 px at the ends); more gum or hollow on bcbbbe7c's at the right in the hold,
    MISSED (alike within 0.02). By my own words before the read that leaves the hold's lump to the light; but Q17 reads the edge itself 3 px apart, which I
    did not forecast, so I do not say that.
+
+PUT RIGHT 3:12:10 AM MT Dec 11 (clock read). Q11, Q13's name "the upper lip's points" and Q17 above are WRONG and are struck by these lines. MEASURED by files
+(b6133/a11.out, a12.out, a12b.out; python3 -B a11.py; python3 -B a12.py; python3 -B a12.py spoken; words before each).
+Q20 Where I went wrong. Q8, Q9 and Q13 cut the window in two at the middle y of its skin points (y 527 or 528). The upper lip's seen edge stands at y 524 to
+   541. So the rim's own points fell in my "lower half". "A few moved points (29 and 5)" and "within 1 px in the hold" were said of the skin above the rim.
+Q21 At the upper lip's seen edge itself (skin points within 4 px of it on bcbbbe7c's film), the picture's right 40 columns, left 40, and between:
+   the hold:  59 of 63, 58 of 61, 49 of 54 differ between the two films; the tip's the higher by a mean 1.61, 0.98, 2.53 px; the most 4.61 px.
+   the laugh: 64 of 71, 73 of 76, 52 of 58 differ; the tip's the higher by a mean 3.23, 1.86, 6.52 px; the most 11.52 px.
+   the spoken shape: 0 of 26, 5 of 28, 0 of 22 differ; the most 1.45 px.
+Q22 Q17's test, by my own words before the read: in the hold a part of the mouth stands before skin that faces the eye at 0 and 4 places (4 a px) on
+   bcbbbe7c's film and 28 and 51 on the tip's, right and left 40 columns; all hollow, no teeth; none between. 28 and 47 apart, where an edge 3 px apart would
+   take some 480. So what stands before the skin does not make the edge's gap. Q17 falls. In the laugh: 10 and 20 against 72 and 98, all hollow; one place
+   on the tip reads 167.33 mm before the skin, the rest 6.10 mm or under.
+   This is my own quick count for one question. It is NOT the list's piece_before_skin count and no bar.
+Q23 So, of Q3: in the laugh and in the hold the upper lip's rim itself differs between the head's two films, at 9 points in 10 along it. A thing of shape
+   on that rim in bcbbbe7c's cell alone lies where the head's film of 47ee8bdd differs from dbbcddf7's. Whether z2's lump is that: UNKNOWN; no look, no map.
+   Of Q2: in the spoken shape the upper lip's rim is the tip's but for 5 points (1.45 px at most); the lower lip differs (Q7). Q7 and Q10 stand, with
+   "point for point" read as "but for 5 points".
+Q24 Forecasts. a11: 200 places or more apart, MISSED (28 and 47). a12: more than half differ, held; the sizes MISSED (I said 2 to 4 px at the ends in the
+   hold and under 1.5 px between; 5 to 9 px in the laugh). a12b: I gave no number; under 1 in 10 differ (5 of 76).
