@@ -7635,3 +7635,24 @@ CTRL: THE CONTROL MET: the die's height equal to die169's print on 7 of 7 ticks
 ```
 
 No mend; no place named; neither owner mailed; no file of the hands' opened.
+
+## 175. The 13 places where the set thing rose, asked of the table's pile rule: words and forecasts before the run (4:56 PM MT)
+
+A default of mine, named to the lead in Mail 464 ("say no and I stop"), on my own word by his B6562 (2): it opens the NOT READ of section 162, whether the rise of the set things at the 13 places not clear (42.0 mm, to 48.0; 6.0 at the dice's 17) is the table's pile rule, as section 174 found for one pushed die. Wider than the mail's words by one thing, said here before the run: the ten seeds of why20, not seed 1 alone, so that the control can be why20's own printed range.
+
+My notes searched first by word ("pileAt", "footprintHolds"): sections 172 to 174 only, one start; no read of the 13 places asks them.
+
+THE TOOL: /tmp/fg/lv/cfg/up175.mts (scratch, not in the tree, 99 lines, sha256 b56169b0415901bb19a77fa11b8bbf591c61c0a1a767d3b52175c9eb2467e787), why20.mts's starts and its lines of the set, kept; parsed (esbuild, exit 0) and NOT RUN before this push. `npx tsx /tmp/fg/lv/cfg/up175.mts` on 1c6baf8b checked out detached, once, read only. It calls five things of the table's things.ts as they stand (footprintHolds, groundAt, halfOf, isFlat, pileAt) and changes no file. No file of the hands' opened. No take is asked anywhere.
+
+WORDS. The 13 places: bottle rocket 5; dice 14, 15, 16, 17, 19; darts 9, 13, 14; quarters 10, 16; flare 6, 10. Seeds 1987 and 1 to 9, the order bought and then set at the place. For each thing of the order: (a) at the set, before any tick: pileAt at its place and the highest flat thing on the table whose footprint holds its middle; (b) at the asking, 2 s on: how far it rose from where it was set, its underside over the ground the table names there, pileAt at its place, the highest flat thing whose footprint holds its middle. Counted per place and over the 13: the things over 1 mm higher; of them those with pileAt over 0 at the set; of them those whose underside equals pileAt within 0.05 mm at the asking; the things not over 1 mm higher, and of them those with pileAt over 0 at the set. THE CONTROL: for each place the range of the rise of the thing that rose most reads as why20's own print, 13 of 13.
+
+LIMITS, said before the run. A set thing, not a served one; 2 s. Asking pileAt and footprintHolds at the set adds to the table's own tallies and may leave a mark inside its module; the control is the guard that the asking did not turn the starts, and it guards the rise alone. The footprint is asked of a thing's middle, not its whole outline.
+
+FORECASTS, each with its ground.
+- G0. The control met, 13 of 13. Ground: the same starts and lines as why20; weaker by the limit above. Medium to high.
+- G1. Every thing over 1 mm higher at the asking had pileAt over 0 at the set. Ground: section 174; the rises printed (6.0, 42.0, 48.0 mm) and a stack 6 mm thick by file. Medium.
+- G2. Every such thing's underside equals pileAt at its place at the asking. Ground: section 174's ticks 36 to 180. Medium to high.
+- G3. The highest flat thing under each is a banded stack (an id that begins "stack."). Ground: why20 printed a stack as the nearest middle at the dice's 14, the darts' 13 and the quarters' 10; it printed the keys at the bottle rocket's 5, so there low. Medium over all.
+- G4. No thing of the order that is not over 1 mm higher had pileAt over 0 at the set. Ground: G1 turned round; none of my own. Low to medium.
+
+A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
