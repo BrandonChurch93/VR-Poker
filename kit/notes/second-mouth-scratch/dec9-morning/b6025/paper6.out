@@ -1,0 +1,31 @@
+B6025 (6), on paper, words only: what I would have line 4's test do about a px the software GL alone draws.
+Written at 9:20:50 PM MT Dec 10. I change no test. Nothing made, carried, placed or named. No bar moved.
+RED FIRST: line 4 stays NOT MET, dots 6, 1, 4, 2 against 0 on the swiftshader. A card's GL is UNKNOWN, and by config/showcase.json the
+ rough is the tier a headset runs: until a card is read, nothing below says a headset draws no dot.
+WHAT THE DRAWS AND THE READS SAY, in four lines
+ a. The 13 dots are px where a triangle that is truly behind the skin (by 1.2 to 22 mm along the eye's line) covers one sample of four
+    and the swiftshader takes it as nearest. By my read of its source the depth of a sample is read .25 or .75 px to the side in x.
+ b. The swiftshader with the samples off draws 0 of the 13. Mesa's llvmpipe with 4 samples draws 0 of the 13.
+ c. My read by files with the depth taken at the sample itself gives 0 of the 13; with the turned depth it gives 13 of 13 and the
+    still's list to 1 px of 15,995.
+ d. A card's GL is UNKNOWN.
+WHAT THE STANDING ROW DOES NOW: it counts the px outside the opening where the piece or the teeth show, on the swiftshader with the
+ samples as shipped; bar 0. It reads red, 6, 1, 4, 2. Beside it the file already prints the same count with the samples off, no bar.
+WHAT I WOULD HAVE THE TEST DO, three things, each a row or a print beside the standing one; the standing row and its bar not touched:
+ 1. THE SAMPLES-OFF COUNT AS A ROW, bar 0. The file draws it already, so it costs no draw. What it guards: a dot that is a whole px.
+    What it does not: a true gap under a px wide, which a card would draw at a quarter's weight; this row would not see it.
+ 2. A ROW BY FILES, no GL in it: at each of the four samples of every px outside the opening, the triangle nearest truly, on the head
+    as the page poses it; bar 0 px where it is the piece's or the teeth's. It is the standing "piece before the skin" row (B3880 (2))
+    read at the four samples in place of the px' middle. What it guards: the true gap that row 1 misses, on any GL that reads depth at
+    the sample. What it rests on: my laying of the head (tonight 1 px of 15,995 off, on a corner at the rounding's turn), the sample
+    places as the source writes them, and the fill rule; a card with other sample places would differ at px on an outline.
+ 3. THE CAUSE PRINTED BESIDE EACH DOT of the standing row, no bar: for each dot px, whether row 2's read shows it. A dot row 2 does not
+    show is printed "the software GL's sampling, not on the files"; one it shows is printed "on the files". The row stays red on both.
+ Not asked for, and I would not have it: the standing row drawn on Mesa's in place of the swiftshader. It needs a display and the
+ machine's Mesa, it is still no card, and it would hide what the swiftshader shows.
+WHAT I WOULD NOT HAVE THE TEST DO: take the 13 px off the count by a list of px, or raise the bar to 13. A list goes stale with the
+ next head file; a bar of 13 hides a fourteenth.
+WHAT STAYS OPEN WHATEVER IS RULED: whether a headset's GL draws the dots (yours, B6025 (4)). If a card draws them, the cause above is
+ wrong or not the whole of it, and the hidden triangles are the next thing to read: 2 dots and the 7 px beside on my band's four
+ triangles, 11 dots on make_piece.py's shapes (b6018/dots22.out).
+WHOSE: the far-dots file is mine. I change no test; a second row lands only on your word and by the two readers (B3175).
