@@ -119,3 +119,28 @@ print('left pinch, halfway', lst('left','quarters',[0.265,0.385,0.5,0.5,0.5]))
 fl=lambda side: np.array([out[side][0]*-0.003,-0.028-0.55*0.01215,-0.068])
 print('right whole hand, fist curls', lst('right','quarters',[0.6,0.9,0.9,0.9,0.9],fl('right')))
 print('right whole hand, halfway', lst('right','quarters',[0.325,0.49,0.5,0.5,0.5],fl('right')))
+print('--- whole hand on the roll: the curl at which each tip first touches (right hand)')
+t=-1; ctr=np.array([t*-0.003,-0.028-0.55*0.01215,-0.068]); r=0.01215
+def touch(fn,body):
+    last=0.0
+    for i in range(1,201):
+        c=i/200; d=fn(c)-ctr
+        dist=np.linalg.norm(d) if body=='ball' else (np.hypot(d[1],d[2]) if abs(d[0])<=0.035 else np.hypot(np.hypot(d[1],d[2]),abs(d[0])-0.035))
+        if r+0.0095-dist>0: return last
+        last=c
+    return 1.0
+def least(fn,body):
+    m=9; 
+    for i in range(0,201):
+        c=i/200; d=fn(c)-ctr
+        dist=np.linalg.norm(d) if body=='ball' else (np.hypot(d[1],d[2]) if abs(d[0])<=0.035 else np.hypot(np.hypot(d[1],d[2]),abs(d[0])-0.035))
+        m=min(m,dist-r-0.0095)
+    return round(m*1000,1)
+fns=[('thumb',lambda c: thumb(t,c))]+[(n,(lambda f: (lambda c: finger(t,f,c)))(f)) for f,n in ((1,'index'),(2,'middle'),(3,'ring'),(4,'little'))]
+for body in ('ball','roll'):
+    print(body,[(n,touch(fn,body),least(fn,body)) for n,fn in fns])
+pal=np.array([t*-0.003,-0.028,-0.056]); print('palm point to the middle mm',round(float(np.linalg.norm(pal-ctr))*1000,1),'reach mm',round(float(np.linalg.norm(pal-ctr))*1000-12.15,1))
+def depth(fn,c):
+    d=fn(c)-ctr; dist=np.hypot(d[1],d[2]) if abs(d[0])<=0.035 else np.hypot(np.hypot(d[1],d[2]),abs(d[0])-0.035); return round(float(r+0.0095-dist)*1000,1)
+print('depth in the roll at the stand-in grip curls', [(n,c,depth(fn,c)) for (n,fn),c in zip(fns,(0.5,1.0,1.0,0.705,1.0))])
+print('depth at the fist curls of the closing', [(n,c,depth(fn,c)) for (n,fn),c in zip(fns,(0.6,0.9,0.9,0.9,0.9))])
