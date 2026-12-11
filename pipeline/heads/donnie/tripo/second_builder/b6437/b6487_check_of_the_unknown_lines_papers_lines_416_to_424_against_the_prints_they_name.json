@@ -1,0 +1,13 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6487_2_MY_UNKNOWN_LINES_AGAINST_HIS_RECORDS.md",
+ "fromLine": 416,
+ "toLine": 424,
+ "records": 2,
+ "leaves": 390,
+ "least": 1.0,
+ "numbersRead": 30,
+ "foundInARecord": 30,
+ "foundInNone": 0,
+ "notFound": []
+}

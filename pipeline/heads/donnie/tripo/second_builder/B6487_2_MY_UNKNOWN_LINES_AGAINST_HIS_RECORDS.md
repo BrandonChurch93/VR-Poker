@@ -956,3 +956,29 @@ Forecast:
 - U2: the second tool classes under 40 as "none".
 - U3: no number met, read by eye, is a count that a record holds
   under another value.
+
+## The check on lines 1 to 498: the read (4:50 PM MT). U1, U2 held; U3 held as far as read
+
+Records b6437/b6487_check_of_the_unknown_lines_papers_lines_1_
+to_498_against_the_records_of_b6437.json and b6437/b6487_the_
+unknown_lines_papers_numbers_found_in_none_sought_as_sums_
+products_shares_and_in_other_records.json.
+- numbers read 263; found in a record of b6437 181 (68.8 in
+  100); found in none 82. U1 held.
+- of the 82 by the second tool: a sum or difference 20; a share
+  15; a leaf of a record outside b6437 43; none 4. U2 held.
+- the 4 "none" are lines of a paper or of code (1642, 2420,
+  1817, 1448).
+- the 43 "other", by eye: most are lines of a paper or of code
+  that a record holds by chance; the rest are numbers of
+  records the lines name (his corner_black_on_the_page_26_3.json
+  943; his chin_before_the_body_on_the_page.json 3,935; my two
+  prints of Dec 9 for the table of lights). The table of lights
+  (lines 416 to 424) run against its two prints with the first
+  tool, every number of 1 or more: 30 of 30 found (record b6437/
+  b6487_check_of_the_unknown_lines_papers_lines_416_to_424_
+  against_the_prints_they_name.json).
+- U3 held as far as read: no number met is a count a record
+  holds under another value. Not each of the 43 was read in the
+  record its line names; a sum or a share may hold by chance.
+Forecasts in all: 170 cells, 53 not held, 2 not judged.

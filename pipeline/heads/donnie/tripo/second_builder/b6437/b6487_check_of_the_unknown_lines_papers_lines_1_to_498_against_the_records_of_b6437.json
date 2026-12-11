@@ -1,0 +1,424 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6487_2_MY_UNKNOWN_LINES_AGAINST_HIS_RECORDS.md",
+ "fromLine": 1,
+ "toLine": 498,
+ "records": 135,
+ "leaves": 3504,
+ "least": 100.0,
+ "numbersRead": 263,
+ "foundInARecord": 181,
+ "foundInNone": 82,
+ "notFound": [
+  {
+   "line": 3,
+   "number": "2026",
+   "text": "Started 1:59 PM MT, Dec 11, 2026. By file only: no draw, no head"
+  },
+  {
+   "line": 31,
+   "number": "1990",
+   "text": "| 1 | 1990, 1997 | what makes the lining's px near black; whether the page's material keep"
+  },
+  {
+   "line": 31,
+   "number": "1997",
+   "text": "| 1 | 1990, 1997 | what makes the lining's px near black; whether the page's material keep"
+  },
+  {
+   "line": 32,
+   "number": "2094",
+   "text": "| 2 | 2094 and the one page | rough's rows 2918 to 2920 written as found | known and by de"
+  },
+  {
+   "line": 33,
+   "number": "2245",
+   "text": "| 3 | 2245 to 2256 | the dark line on a fitted rough | known and a fault | line_px_on_the_"
+  },
+  {
+   "line": 33,
+   "number": "2256",
+   "text": "| 3 | 2245 to 2256 | the dark line on a fitted rough | known and a fault | line_px_on_the_"
+  },
+  {
+   "line": 34,
+   "number": "2256",
+   "text": "| 4 | 2256 | the dark line on a fitted film; the band on a fitted tier | not in his record"
+  },
+  {
+   "line": 35,
+   "number": "690",
+   "text": "| 5 | 690 | B3406 (2)'s 2 rows: the shape's or the light's | known and a fault | the same "
+  },
+  {
+   "line": 36,
+   "number": "901",
+   "text": "| 6 | 901, 1137, 1642, 1671; one page | whether the second mouth's step was made; the 6 ro"
+  },
+  {
+   "line": 36,
+   "number": "1642",
+   "text": "| 6 | 901, 1137, 1642, 1671; one page | whether the second mouth's step was made; the 6 ro"
+  },
+  {
+   "line": 36,
+   "number": "1671",
+   "text": "| 6 | 901, 1137, 1642, 1671; one page | whether the second mouth's step was made; the 6 ro"
+  },
+  {
+   "line": 37,
+   "number": "1338",
+   "text": "| 7 | 1338; one page | the upper lip's lit rows with the light's ellipsoid off, on the sta"
+  },
+  {
+   "line": 38,
+   "number": "2420",
+   "text": "| 8 | 2420 | the lower lip's top band with the light's parts off, on the standing pair; th"
+  },
+  {
+   "line": 39,
+   "number": "2355",
+   "text": "| 9 | 2338, 2355 | what the light's blocks do to a near-black product | not in his records"
+  },
+  {
+   "line": 39,
+   "number": "164.9",
+   "text": "| 9 | 2338, 2355 | what the light's blocks do to a near-black product | not in his records"
+  },
+  {
+   "line": 40,
+   "number": "1955",
+   "text": "| 10 | 1955 | whether a turn of the lining would change one px of the line or the band | n"
+  },
+  {
+   "line": 41,
+   "number": "483",
+   "text": "| 11 | 483, 501 | why that unturn trial was not landed | not in his records | the record's"
+  },
+  {
+   "line": 42,
+   "number": "346",
+   "text": "| 12 | 346, 525; one page | whether \"the eye rows\" of NOT_MET.md 822 to 827 take in the lo"
+  },
+  {
+   "line": 42,
+   "number": "822",
+   "text": "| 12 | 346, 525; one page | whether \"the eye rows\" of NOT_MET.md 822 to 827 take in the lo"
+  },
+  {
+   "line": 44,
+   "number": "1775",
+   "text": "| 14 | 1009, 1023, 1775 | whether stills and dumps stood on this disk; a draw's time | (no"
+  },
+  {
+   "line": 46,
+   "number": "290",
+   "text": "| 16 | 290 | what holds 3 of the lower lids' 22 red at the look up | not in his records | "
+  },
+  {
+   "line": 47,
+   "number": "612",
+   "text": "| 17 | 612 | the chin line's px: the head's pitch, the jaw's drop or the jacket's place | "
+  },
+  {
+   "line": 48,
+   "number": "822",
+   "text": "| 18 | 822, 947 | what a fitted head reads of the 214 turned lining triangles | not in his"
+  },
+  {
+   "line": 51,
+   "number": "1562",
+   "text": "| 21 | 1562, 1609, 1817 | the time of read 3's two browser draws | (no word) | not run; no"
+  },
+  {
+   "line": 51,
+   "number": "1609",
+   "text": "| 21 | 1562, 1609, 1817 | the time of read 3's two browser draws | (no word) | not run; no"
+  },
+  {
+   "line": 51,
+   "number": "1817",
+   "text": "| 21 | 1562, 1609, 1817 | the time of read 3's two browser draws | (no word) | not run; no"
+  },
+  {
+   "line": 64,
+   "number": "285",
+   "text": "paper's lines 285 to 288 before his record was opened again. Opened"
+  },
+  {
+   "line": 90,
+   "number": "285",
+   "text": "| 16 | long paper 285 to 290, from his record: steps 0.6, 0.7 and 0.3 mm, 1 column each ha"
+  },
+  {
+   "line": 90,
+   "number": "290",
+   "text": "| 16 | long paper 285 to 290, from his record: steps 0.6, 0.7 and 0.3 mm, 1 column each ha"
+  },
+  {
+   "line": 98,
+   "number": "1343",
+   "text": "- The head's blocks, by their names between lines 1343 and 1592:"
+  },
+  {
+   "line": 100,
+   "number": "1662",
+   "text": "headSkinWrap. The block at line 1662 (menBodySkinColor) is set on"
+  },
+  {
+   "line": 101,
+   "number": "226",
+   "text": "materials named in MEN_BODY_SKIN_MATS (line 226); donnie_clay_face"
+  },
+  {
+   "line": 103,
+   "number": "1448",
+   "text": "- headSkinGrade (line 1448 on), for Donnie: the mask is"
+  },
+  {
+   "line": 108,
+   "number": "1504",
+   "text": "- headSkinLight (line 1504): the felt's lamp and Donnie's brow band"
+  },
+  {
+   "line": 113,
+   "number": "1345",
+   "text": "1345), not Donnie's."
+  },
+  {
+   "line": 141,
+   "number": "0.001",
+   "text": "11,731 points) the place is the same within 0.001 mm on 11,000"
+  },
+  {
+   "line": 141,
+   "number": "11,000",
+   "text": "11,731 points) the place is the same within 0.001 mm on 11,000"
+  },
+  {
+   "line": 159,
+   "number": "0.001",
+   "text": "| The 67 shapes on mark 0 | 0 differ by more than 0.001 mm |"
+  },
+  {
+   "line": 177,
+   "number": "0.308",
+   "text": "on this disk; his counts by part fit it); his \"least 0.308, 105"
+  },
+  {
+   "line": 183,
+   "number": "2.48",
+   "text": "By file the light keeps its grade (1.92, 2.48, 2.28 on Donnie) and"
+  },
+  {
+   "line": 186,
+   "number": "1453",
+   "text": "centre 0, -84, 10 mm, radii 36, 12, 18 mm; lines 1453, 1454, 1504)."
+  },
+  {
+   "line": 186,
+   "number": "1454",
+   "text": "centre 0, -84, 10 mm, radii 36, 12, 18 mm; lines 1453, 1454, 1504)."
+  },
+  {
+   "line": 186,
+   "number": "1504",
+   "text": "centre 0, -84, 10 mm, radii 36, 12, 18 mm; lines 1453, 1454, 1504)."
+  },
+  {
+   "line": 233,
+   "number": "3,935",
+   "text": "counted px, 14 of 16 cells not 0; film 3,935, 12 of 16 not 0."
+  },
+  {
+   "line": 235,
+   "number": "3,845",
+   "text": "rough 4,009 of 4,090, film 3,845 of 3,935. The laugh's peak:"
+  },
+  {
+   "line": 235,
+   "number": "3,935",
+   "text": "rough 4,009 of 4,090, film 3,845 of 3,935. The laugh's peak:"
+  },
+  {
+   "line": 277,
+   "number": "36.4",
+   "text": "0; median paint 142.7 Lum, drawn 36.4 (gl) and 34.8 (ss); 3 of"
+  },
+  {
+   "line": 298,
+   "number": "459",
+   "text": "2 eyes): under 459 for the picture's left eye, under 465 for"
+  },
+  {
+   "line": 298,
+   "number": "465",
+   "text": "2 eyes): under 459 for the picture's left eye, under 465 for"
+  },
+  {
+   "line": 311,
+   "number": "459",
+   "text": "459 and 465."
+  },
+  {
+   "line": 311,
+   "number": "465",
+   "text": "459 and 465."
+  },
+  {
+   "line": 323,
+   "number": "286",
+   "text": "| rough, left | 276 | 218 | 58 | 286 | 380 | 666 |"
+  },
+  {
+   "line": 324,
+   "number": "339",
+   "text": "| rough, right | 339 | 278 | 61 | 345 | 366 | 711 |"
+  },
+  {
+   "line": 324,
+   "number": "278",
+   "text": "| rough, right | 339 | 278 | 61 | 345 | 366 | 711 |"
+  },
+  {
+   "line": 326,
+   "number": "346",
+   "text": "| film, right | 346 | 270 (and 1 on the white) | 75 | 341 | 396 | 737 |"
+  },
+  {
+   "line": 326,
+   "number": "341",
+   "text": "| film, right | 346 | 270 (and 1 on the white) | 75 | 341 | 396 | 737 |"
+  },
+  {
+   "line": 418,
+   "number": "180.4",
+   "text": "| lit | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |"
+  },
+  {
+   "line": 418,
+   "number": "163.7",
+   "text": "| lit | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |"
+  },
+  {
+   "line": 418,
+   "number": "192.1",
+   "text": "| lit | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |"
+  },
+  {
+   "line": 418,
+   "number": "162.5",
+   "text": "| lit | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |"
+  },
+  {
+   "line": 418,
+   "number": "1.182",
+   "text": "| lit | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |"
+  },
+  {
+   "line": 419,
+   "number": "165.9",
+   "text": "| no man-fill-donnie | 165.9, 139.0, 1.193 | 190.8, 157.1, 1.215 |"
+  },
+  {
+   "line": 419,
+   "number": "190.8",
+   "text": "| no man-fill-donnie | 165.9, 139.0, 1.193 | 190.8, 157.1, 1.215 |"
+  },
+  {
+   "line": 419,
+   "number": "157.1",
+   "text": "| no man-fill-donnie | 165.9, 139.0, 1.193 | 190.8, 157.1, 1.215 |"
+  },
+  {
+   "line": 419,
+   "number": "1.215",
+   "text": "| no man-fill-donnie | 165.9, 139.0, 1.193 | 190.8, 157.1, 1.215 |"
+  },
+  {
+   "line": 420,
+   "number": "180.4",
+   "text": "| no neon | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |"
+  },
+  {
+   "line": 420,
+   "number": "163.7",
+   "text": "| no neon | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |"
+  },
+  {
+   "line": 420,
+   "number": "192.1",
+   "text": "| no neon | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |"
+  },
+  {
+   "line": 420,
+   "number": "162.5",
+   "text": "| no neon | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |"
+  },
+  {
+   "line": 420,
+   "number": "1.182",
+   "text": "| no neon | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |"
+  },
+  {
+   "line": 421,
+   "number": "1.106",
+   "text": "| no fill | 177.0, 160.0, 1.106 | 189.5, 158.2, 1.198 |"
+  },
+  {
+   "line": 421,
+   "number": "189.5",
+   "text": "| no fill | 177.0, 160.0, 1.106 | 189.5, 158.2, 1.198 |"
+  },
+  {
+   "line": 421,
+   "number": "158.2",
+   "text": "| no fill | 177.0, 160.0, 1.106 | 189.5, 158.2, 1.198 |"
+  },
+  {
+   "line": 421,
+   "number": "1.198",
+   "text": "| no fill | 177.0, 160.0, 1.106 | 189.5, 158.2, 1.198 |"
+  },
+  {
+   "line": 422,
+   "number": "155.9",
+   "text": "| no lamp-bounce | 155.9, 138.6, 1.125 | 173.0, 132.5, 1.305 |"
+  },
+  {
+   "line": 422,
+   "number": "138.6",
+   "text": "| no lamp-bounce | 155.9, 138.6, 1.125 | 173.0, 132.5, 1.305 |"
+  },
+  {
+   "line": 422,
+   "number": "132.5",
+   "text": "| no lamp-bounce | 155.9, 138.6, 1.125 | 173.0, 132.5, 1.305 |"
+  },
+  {
+   "line": 422,
+   "number": "1.305",
+   "text": "| no lamp-bounce | 155.9, 138.6, 1.125 | 173.0, 132.5, 1.305 |"
+  },
+  {
+   "line": 455,
+   "number": "943",
+   "text": "26.3. In the corner's box of 943 px: 416 black px (under 30);"
+  },
+  {
+   "line": 472,
+   "number": "3,935",
+   "text": "rough alone: fell ... film 3,935, 12 of 16 not 0\" and, in the one"
+  },
+  {
+   "line": 474,
+   "number": "1103",
+   "text": "By file, his suite's own lines (shapes.test.mjs 1103 to 1140) and"
+  },
+  {
+   "line": 478,
+   "number": "3,935",
+   "text": "The 3,935 px are the count against every draw of the body,"
+  }
+ ]
+}
