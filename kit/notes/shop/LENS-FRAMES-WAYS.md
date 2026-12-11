@@ -5561,3 +5561,29 @@ Forecast, before it runs:
 If U2 falls I stop there: the system's own choice cannot be read from outside by a copy of mine, and I name to the lead the one line a read of it would need.
 
 Nothing named, offered or laid. The found faults stand by name, not mended.
+
+## 115. As found: a copy of the thumb's lines on the things before the step reads the record's around on 39 of 39 and names the tipped glass. In words: the 58 tipped-glass starts, why 42 rise and 16 do not (11:37 AM MT)
+
+**Section 114's print as found.** Run after section 114 was pushed (4e8e156c; units149 exit 0, 75 passed, 3 expected fail of 78, 177.67 s), on 1c6baf8b checked out with no branch, the tree's status 0 after.
+
+MEASURED (`npx tsx /tmp/fg/lv/cfg/why9d.mts` on 1c6baf8b, exit 0, 3 s, error file 0 bytes, 213 lines: 49 WHY, 53 AROUND, 57 NEAR, 54 PRE).
+
+- U1 MET, the control: the WHY, AROUND and NEAR lines are byte for byte why9c.mts's (diff 0, 159 lines).
+- U2 MET: my copy of the thumb's lines, given the things as they lay before the tick's step, gives the record's around to 0.001 on 39 of 39 PRE lines on which the hand holds nothing and the real wrist moved (most apart 0.000 as printed). The control start (darts seed 1987) prints no PRE line.
+- U3 MET: on those 39 lines the one thing the copy names is glass.You, tipped before the step.
+- Of the 42 ticks of the rise the real wrist moved on 28 (darts seed 9 ticks 27 to 36, flare seed 9 ticks 28 to 36, bottle rocket seed 9 ticks 27 to 35), all among the 39. On the other 14 the real wrist did not move and the record keeps the number of its last moved tick (0.982, 0.813, 0.997), as the system's lines say (set only on a tick the hand moved).
+- So S2's fall in section 114 is accounted for: that copy read the things after the step.
+
+**Where the chain stands now.** The last link, that the around is for the tipped glass, is carried by a copy of mine that meets its control on 39 of 39. It is not the system's own word: the record has no field for which thing. Three starts of seed 9 and one control only.
+
+**The words of one read more, before it runs.** `npx tsx /tmp/fg/lv/cfg/why58.mts` on 1c6baf8b (scratch, not in the tree, 114 lines, sha256 5214c37c0df702200d14d9584284bf89e4dd83c0e77259b05813f2290a87520f). It reads its list of starts from asked2's print on 1c6baf8b (/tmp/fg/lv/asked2.base.txt): the 58 MORE2 lines that say glass.You tipped (bottle rocket 5, darts 24, flare 14, quarters 15, all the right hand). Per start, over the ticks from the asking to the tick before the phases' hold tick, a W58 line: the tick by which the glass is first tipped; the world's wrist over the record's real wrist on the tick before the hold tick, set beside asked2's number; the most the record's around reads; the lowest any ball of the hand stands over the table's top at the real wrist with the record's around, and which ball; on how many ticks the system's own keepOut moves the wrist, and the most; my copy of the thumb's lines on the things before the step: on how many ticks (the hand empty, the real wrist moved, either number over 0) it reads the record's around to 0.001, and which things it names; the glass's nearest to its place in the grip and its axis's angle from across the palm on that tick. One SUM58 line. No src line, no row, no bar. The why of it: 42 of the 58 rise and 16 (flare seed 17 and the 15 quarters) do not, which I hold as UNKNOWN.
+
+Forecast, before it runs:
+- W1, the control (good trust): 58 starts read; the rise on the tick before the hold tick is asked2's number to 0.1 mm in 58 of 58.
+- W2 (medium trust): in each of the 42 that rise over 5 mm the record's around is over 0, the lowest ball is the thumb's tip (tip 0) under the top, keepOut moves the wrist, and my copy names glass.You alone.
+- W3 (medium trust): my copy reads the record's around to 0.001 on every counted tick of the 58.
+- W4 (low trust): in each of the 16 that do not rise the record's around is 0 on every tick of the reach.
+- W5 (medium trust): in each of the 16 keepOut puts the wrist up by under 5 mm on every tick.
+If W4 falls and W5 holds, the thumb is laid back for the glass in those starts too and its tip stays over the top; the line then says by how much.
+
+Nothing named, offered or laid. The found faults stand by name, not mended.
