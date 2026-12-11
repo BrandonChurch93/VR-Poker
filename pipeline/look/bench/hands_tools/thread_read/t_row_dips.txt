@@ -1,0 +1,98 @@
+the copies, H3
+   H3 third cuff (cards), middle      middle  81 px, 25 dark columns (0.31 of the length) | of them thread by colour 0.64 | colour kept 0.79 | their luma over the cloth beside 0.67; under the cloth's 1.00 of them
+   H3 third cuff (cards), middle      middle  81 px, 26 dark columns (0.32 of the length) | of them thread by colour 0.85 | colour kept 0.79 | their luma over the cloth beside 0.68; under the cloth's 1.00 of them
+   H3 second cuff (ring), middle      middle  81 px, 31 dark columns (0.38 of the length) | of them thread by colour 0.35 | colour kept 0.52 | their luma over the cloth beside 0.65; under the cloth's 1.00 of them
+   H3 second cuff (ring), middle      middle  81 px, 23 dark columns (0.28 of the length) | of them thread by colour 0.48 | colour kept 0.73 | their luma over the cloth beside 0.59; under the cloth's 1.00 of them
+   H3 third cuff (cards), first       first   81 px, 28 dark columns (0.35 of the length) | of them thread by colour 0.82 | colour kept 0.80 | their luma over the cloth beside 0.74; under the cloth's 1.00 of them
+   H3 third cuff (cards), first       first   81 px, 23 dark columns (0.28 of the length) | of them thread by colour 0.70 | colour kept 0.83 | their luma over the cloth beside 0.77; under the cloth's 1.00 of them
+   H3 second cuff (ring), first       first   81 px, 26 dark columns (0.32 of the length) | of them thread by colour 0.96 | colour kept 0.86 | their luma over the cloth beside 0.73; under the cloth's 1.00 of them
+   H3 second cuff (ring), first       first   81 px, 24 dark columns (0.30 of the length) | of them thread by colour 0.83 | colour kept 0.81 | their luma over the cloth beside 0.89; under the cloth's 0.83 of them
+   H3 third cuff (cards), last        last    81 px, 17 dark columns (0.21 of the length) | of them thread by colour 0.53 | colour kept 0.75 | their luma over the cloth beside 0.69; under the cloth's 1.00 of them
+   H3 third cuff (cards), last        last    81 px, 26 dark columns (0.32 of the length) | of them thread by colour 0.58 | colour kept 0.74 | their luma over the cloth beside 0.59; under the cloth's 1.00 of them
+   H3 second cuff (ring), last        last    81 px, 29 dark columns (0.36 of the length) | of them thread by colour 0.17 | colour kept 0.66 | their luma over the cloth beside 0.80; under the cloth's 0.97 of them
+   H3 second cuff (ring), last        last    81 px, 21 dark columns (0.26 of the length) | of them thread by colour 0.24 | colour kept 0.60 | their luma over the cloth beside 0.77; under the cloth's 1.00 of them
+   in all (12 rows read of 12): thread by colour 0.17 to 0.96 (median 0.61) | colour kept 0.52 to 0.86 (median 0.77) | luma 0.59 to 0.89 (median 0.71) | under the cloth's 0.83 to 1.00 (median 1.00); rows whose dark columns are thread by colour for 0.75 or more: 4; for 0.50 or less: 4
+the copies, H4
+   H4 third cuff (lighter), middle    middle  98 px, 33 dark columns (0.34 of the length) | of them thread by colour 0.85 | colour kept 0.78 | their luma over the cloth beside 0.72; under the cloth's 1.00 of them
+   H4 third cuff (lighter), middle    middle  98 px, 39 dark columns (0.40 of the length) | of them thread by colour 0.82 | colour kept 0.83 | their luma over the cloth beside 0.71; under the cloth's 1.00 of them
+   H4 third cuff (lighter), first     first  101 px, 32 dark columns (0.32 of the length) | of them thread by colour 0.75 | colour kept 4.02 | their luma over the cloth beside 0.61; under the cloth's 1.00 of them
+   H4 third cuff (lighter), first     first  101 px, 31 dark columns (0.31 of the length) | of them thread by colour 0.45 | colour kept 0.99 | their luma over the cloth beside 0.65; under the cloth's 1.00 of them
+   H4 third cuff (lighter), last      last    98 px, 32 dark columns (0.33 of the length) | of them thread by colour 0.59 | colour kept 0.77 | their luma over the cloth beside 0.77; under the cloth's 1.00 of them
+   H4 third cuff (lighter), last      last    98 px, 30 dark columns (0.31 of the length) | of them thread by colour 0.47 | colour kept 0.67 | their luma over the cloth beside 0.69; under the cloth's 1.00 of them
+   in all (6 rows read of 6): thread by colour 0.45 to 0.85 (median 0.67) | colour kept 0.67 to 4.02 (median 0.81) | luma 0.61 to 0.77 (median 0.70) | under the cloth's 1.00 to 1.00 (median 1.00); rows whose dark columns are thread by colour for 0.75 or more: 3; for 0.50 or less: 2
+the copies, H5
+   H5 right cuff, middle              middle 101 px, 37 dark columns (0.37 of the length) | of them thread by colour 0.97 | colour kept 0.82 | their luma over the cloth beside 0.77; under the cloth's 1.00 of them
+   H5 right cuff, middle              middle 101 px, 31 dark columns (0.31 of the length) | of them thread by colour 0.90 | colour kept 0.90 | their luma over the cloth beside 0.65; under the cloth's 1.00 of them
+   H5 right cuff, first               first  101 px, 30 dark columns (0.30 of the length) | of them thread by colour 0.87 | colour kept 0.79 | their luma over the cloth beside 0.80; under the cloth's 1.00 of them
+   H5 right cuff, first               first  101 px, 27 dark columns (0.27 of the length) | of them thread by colour 1.00 | colour kept 0.96 | their luma over the cloth beside 0.77; under the cloth's 1.00 of them
+   H5 right cuff, last                last   109 px, 34 dark columns (0.31 of the length) | of them thread by colour 1.00 | colour kept 0.87 | their luma over the cloth beside 0.75; under the cloth's 1.00 of them
+   H5 right cuff, last                last   109 px, 41 dark columns (0.38 of the length) | of them thread by colour 1.00 | colour kept 0.79 | their luma over the cloth beside 0.70; under the cloth's 1.00 of them
+   in all (6 rows read of 6): thread by colour 0.87 to 1.00 (median 0.99) | colour kept 0.79 to 0.96 (median 0.84) | luma 0.65 to 0.80 (median 0.76) | under the cloth's 1.00 to 1.00 (median 1.00); rows whose dark columns are thread by colour for 0.75 or more: 6; for 0.50 or less: 0
+the copies in all
+   H3 third cuff (cards), middle      middle  81 px, 25 dark columns (0.31 of the length) | of them thread by colour 0.64 | colour kept 0.79 | their luma over the cloth beside 0.67; under the cloth's 1.00 of them
+   H3 third cuff (cards), middle      middle  81 px, 26 dark columns (0.32 of the length) | of them thread by colour 0.85 | colour kept 0.79 | their luma over the cloth beside 0.68; under the cloth's 1.00 of them
+   H3 second cuff (ring), middle      middle  81 px, 31 dark columns (0.38 of the length) | of them thread by colour 0.35 | colour kept 0.52 | their luma over the cloth beside 0.65; under the cloth's 1.00 of them
+   H3 second cuff (ring), middle      middle  81 px, 23 dark columns (0.28 of the length) | of them thread by colour 0.48 | colour kept 0.73 | their luma over the cloth beside 0.59; under the cloth's 1.00 of them
+   H4 third cuff (lighter), middle    middle  98 px, 33 dark columns (0.34 of the length) | of them thread by colour 0.85 | colour kept 0.78 | their luma over the cloth beside 0.72; under the cloth's 1.00 of them
+   H4 third cuff (lighter), middle    middle  98 px, 39 dark columns (0.40 of the length) | of them thread by colour 0.82 | colour kept 0.83 | their luma over the cloth beside 0.71; under the cloth's 1.00 of them
+   H5 right cuff, middle              middle 101 px, 37 dark columns (0.37 of the length) | of them thread by colour 0.97 | colour kept 0.82 | their luma over the cloth beside 0.77; under the cloth's 1.00 of them
+   H5 right cuff, middle              middle 101 px, 31 dark columns (0.31 of the length) | of them thread by colour 0.90 | colour kept 0.90 | their luma over the cloth beside 0.65; under the cloth's 1.00 of them
+   H3 third cuff (cards), first       first   81 px, 28 dark columns (0.35 of the length) | of them thread by colour 0.82 | colour kept 0.80 | their luma over the cloth beside 0.74; under the cloth's 1.00 of them
+   H3 third cuff (cards), first       first   81 px, 23 dark columns (0.28 of the length) | of them thread by colour 0.70 | colour kept 0.83 | their luma over the cloth beside 0.77; under the cloth's 1.00 of them
+   H3 second cuff (ring), first       first   81 px, 26 dark columns (0.32 of the length) | of them thread by colour 0.96 | colour kept 0.86 | their luma over the cloth beside 0.73; under the cloth's 1.00 of them
+   H3 second cuff (ring), first       first   81 px, 24 dark columns (0.30 of the length) | of them thread by colour 0.83 | colour kept 0.81 | their luma over the cloth beside 0.89; under the cloth's 0.83 of them
+   H4 third cuff (lighter), first     first  101 px, 32 dark columns (0.32 of the length) | of them thread by colour 0.75 | colour kept 4.02 | their luma over the cloth beside 0.61; under the cloth's 1.00 of them
+   H4 third cuff (lighter), first     first  101 px, 31 dark columns (0.31 of the length) | of them thread by colour 0.45 | colour kept 0.99 | their luma over the cloth beside 0.65; under the cloth's 1.00 of them
+   H5 right cuff, first               first  101 px, 30 dark columns (0.30 of the length) | of them thread by colour 0.87 | colour kept 0.79 | their luma over the cloth beside 0.80; under the cloth's 1.00 of them
+   H5 right cuff, first               first  101 px, 27 dark columns (0.27 of the length) | of them thread by colour 1.00 | colour kept 0.96 | their luma over the cloth beside 0.77; under the cloth's 1.00 of them
+   H3 third cuff (cards), last        last    81 px, 17 dark columns (0.21 of the length) | of them thread by colour 0.53 | colour kept 0.75 | their luma over the cloth beside 0.69; under the cloth's 1.00 of them
+   H3 third cuff (cards), last        last    81 px, 26 dark columns (0.32 of the length) | of them thread by colour 0.58 | colour kept 0.74 | their luma over the cloth beside 0.59; under the cloth's 1.00 of them
+   H3 second cuff (ring), last        last    81 px, 29 dark columns (0.36 of the length) | of them thread by colour 0.17 | colour kept 0.66 | their luma over the cloth beside 0.80; under the cloth's 0.97 of them
+   H3 second cuff (ring), last        last    81 px, 21 dark columns (0.26 of the length) | of them thread by colour 0.24 | colour kept 0.60 | their luma over the cloth beside 0.77; under the cloth's 1.00 of them
+   H4 third cuff (lighter), last      last    98 px, 32 dark columns (0.33 of the length) | of them thread by colour 0.59 | colour kept 0.77 | their luma over the cloth beside 0.77; under the cloth's 1.00 of them
+   H4 third cuff (lighter), last      last    98 px, 30 dark columns (0.31 of the length) | of them thread by colour 0.47 | colour kept 0.67 | their luma over the cloth beside 0.69; under the cloth's 1.00 of them
+   H5 right cuff, last                last   109 px, 34 dark columns (0.31 of the length) | of them thread by colour 1.00 | colour kept 0.87 | their luma over the cloth beside 0.75; under the cloth's 1.00 of them
+   H5 right cuff, last                last   109 px, 41 dark columns (0.38 of the length) | of them thread by colour 1.00 | colour kept 0.79 | their luma over the cloth beside 0.70; under the cloth's 1.00 of them
+   in all (24 rows read of 24): thread by colour 0.17 to 1.00 (median 0.79) | colour kept 0.52 to 4.02 (median 0.79) | luma 0.59 to 0.89 (median 0.72) | under the cloth's 0.83 to 1.00 (median 1.00); rows whose dark columns are thread by colour for 0.75 or more: 13; for 0.50 or less: 6
+ours, rough
+   ours rough 400 left, middle        middle  16 px,  0 dark columns (0.00 of the length): too few to read
+   ours rough 400 left, middle        middle  43 px,  7 dark columns (0.16 of the length) | of them thread by colour 0.29 | colour kept 0.67 | their luma over the cloth beside 0.97; under the cloth's 0.57 of them
+   ours rough 400 right, middle       middle  57 px, 13 dark columns (0.23 of the length) | of them thread by colour 0.62 | colour kept 0.68 | their luma over the cloth beside 0.95; under the cloth's 0.85 of them
+   ours rough 400 right, middle       middle  56 px, 11 dark columns (0.20 of the length) | of them thread by colour 0.45 | colour kept 0.64 | their luma over the cloth beside 0.98; under the cloth's 0.55 of them
+   ours rough 400 right, first        first   42 px,  8 dark columns (0.19 of the length) | of them thread by colour 0.25 | colour kept 0.48 | their luma over the cloth beside 0.88; under the cloth's 0.62 of them
+   ours rough 400 right, first        first   61 px, 13 dark columns (0.21 of the length) | of them thread by colour 0.46 | colour kept 0.52 | their luma over the cloth beside 0.95; under the cloth's 0.69 of them
+   ours rough 400 left, last          last    44 px, 11 dark columns (0.25 of the length) | of them thread by colour 0.45 | colour kept 0.69 | their luma over the cloth beside 0.88; under the cloth's 0.91 of them
+   ours rough 400 left, last          last    58 px, 20 dark columns (0.34 of the length) | of them thread by colour 0.55 | colour kept 0.71 | their luma over the cloth beside 0.98; under the cloth's 0.60 of them
+   in all (7 rows read of 8): thread by colour 0.25 to 0.62 (median 0.45) | colour kept 0.48 to 0.71 (median 0.67) | luma 0.88 to 0.98 (median 0.95) | under the cloth's 0.55 to 0.91 (median 0.62); rows whose dark columns are thread by colour for 0.75 or more: 0; for 0.50 or less: 5
+ours, film
+   ours film 400 left, middle         middle  56 px, 14 dark columns (0.25 of the length) | of them thread by colour 0.57 | colour kept 0.61 | their luma over the cloth beside 0.98; under the cloth's 0.57 of them
+   ours film 400 left, middle         middle  55 px, 12 dark columns (0.22 of the length) | of them thread by colour 0.25 | colour kept 0.53 | their luma over the cloth beside 1.07; under the cloth's 0.33 of them
+   ours film 400 right, middle        middle  57 px, 12 dark columns (0.21 of the length) | of them thread by colour 0.42 | colour kept 0.53 | their luma over the cloth beside 1.01; under the cloth's 0.42 of them
+   ours film 400 right, middle        middle  56 px, 13 dark columns (0.23 of the length) | of them thread by colour 0.38 | colour kept 0.41 | their luma over the cloth beside 1.11; under the cloth's 0.23 of them
+   ours film 400 left, first          first   12 px,  1 dark columns (0.08 of the length): too few to read
+   ours film 400 right, first         first   61 px,  8 dark columns (0.13 of the length) | of them thread by colour 0.25 | colour kept 0.57 | their luma over the cloth beside 1.04; under the cloth's 0.38 of them
+   ours film 400 right, first         first   59 px,  9 dark columns (0.15 of the length) | of them thread by colour 0.44 | colour kept 0.53 | their luma over the cloth beside 1.01; under the cloth's 0.44 of them
+   ours film 400 left, last           last    59 px, 11 dark columns (0.19 of the length) | of them thread by colour 0.55 | colour kept 0.67 | their luma over the cloth beside 1.05; under the cloth's 0.27 of them
+   ours film 400 left, last           last    65 px, 16 dark columns (0.25 of the length) | of them thread by colour 0.75 | colour kept 0.67 | their luma over the cloth beside 1.09; under the cloth's 0.38 of them
+   ours film 400 right, last          last    17 px,  4 dark columns (0.24 of the length) | of them thread by colour 0.50 | colour kept 0.65 | their luma over the cloth beside 1.09; under the cloth's 0.25 of them
+   in all (9 rows read of 10): thread by colour 0.25 to 0.75 (median 0.44) | colour kept 0.41 to 0.67 (median 0.57) | luma 0.98 to 1.11 (median 1.05) | under the cloth's 0.23 to 0.57 (median 0.38); rows whose dark columns are thread by colour for 0.75 or more: 1; for 0.50 or less: 6
+ours in all
+   ours rough 400 left, middle        middle  16 px,  0 dark columns (0.00 of the length): too few to read
+   ours rough 400 left, middle        middle  43 px,  7 dark columns (0.16 of the length) | of them thread by colour 0.29 | colour kept 0.67 | their luma over the cloth beside 0.97; under the cloth's 0.57 of them
+   ours rough 400 right, middle       middle  57 px, 13 dark columns (0.23 of the length) | of them thread by colour 0.62 | colour kept 0.68 | their luma over the cloth beside 0.95; under the cloth's 0.85 of them
+   ours rough 400 right, middle       middle  56 px, 11 dark columns (0.20 of the length) | of them thread by colour 0.45 | colour kept 0.64 | their luma over the cloth beside 0.98; under the cloth's 0.55 of them
+   ours film 400 left, middle         middle  56 px, 14 dark columns (0.25 of the length) | of them thread by colour 0.57 | colour kept 0.61 | their luma over the cloth beside 0.98; under the cloth's 0.57 of them
+   ours film 400 left, middle         middle  55 px, 12 dark columns (0.22 of the length) | of them thread by colour 0.25 | colour kept 0.53 | their luma over the cloth beside 1.07; under the cloth's 0.33 of them
+   ours film 400 right, middle        middle  57 px, 12 dark columns (0.21 of the length) | of them thread by colour 0.42 | colour kept 0.53 | their luma over the cloth beside 1.01; under the cloth's 0.42 of them
+   ours film 400 right, middle        middle  56 px, 13 dark columns (0.23 of the length) | of them thread by colour 0.38 | colour kept 0.41 | their luma over the cloth beside 1.11; under the cloth's 0.23 of them
+   ours rough 400 right, first        first   42 px,  8 dark columns (0.19 of the length) | of them thread by colour 0.25 | colour kept 0.48 | their luma over the cloth beside 0.88; under the cloth's 0.62 of them
+   ours rough 400 right, first        first   61 px, 13 dark columns (0.21 of the length) | of them thread by colour 0.46 | colour kept 0.52 | their luma over the cloth beside 0.95; under the cloth's 0.69 of them
+   ours film 400 left, first          first   12 px,  1 dark columns (0.08 of the length): too few to read
+   ours film 400 right, first         first   61 px,  8 dark columns (0.13 of the length) | of them thread by colour 0.25 | colour kept 0.57 | their luma over the cloth beside 1.04; under the cloth's 0.38 of them
+   ours film 400 right, first         first   59 px,  9 dark columns (0.15 of the length) | of them thread by colour 0.44 | colour kept 0.53 | their luma over the cloth beside 1.01; under the cloth's 0.44 of them
+   ours rough 400 left, last          last    44 px, 11 dark columns (0.25 of the length) | of them thread by colour 0.45 | colour kept 0.69 | their luma over the cloth beside 0.88; under the cloth's 0.91 of them
+   ours rough 400 left, last          last    58 px, 20 dark columns (0.34 of the length) | of them thread by colour 0.55 | colour kept 0.71 | their luma over the cloth beside 0.98; under the cloth's 0.60 of them
+   ours film 400 left, last           last    59 px, 11 dark columns (0.19 of the length) | of them thread by colour 0.55 | colour kept 0.67 | their luma over the cloth beside 1.05; under the cloth's 0.27 of them
+   ours film 400 left, last           last    65 px, 16 dark columns (0.25 of the length) | of them thread by colour 0.75 | colour kept 0.67 | their luma over the cloth beside 1.09; under the cloth's 0.38 of them
+   ours film 400 right, last          last    17 px,  4 dark columns (0.24 of the length) | of them thread by colour 0.50 | colour kept 0.65 | their luma over the cloth beside 1.09; under the cloth's 0.25 of them
+   in all (16 rows read of 18): thread by colour 0.25 to 0.75 (median 0.45) | colour kept 0.41 to 0.71 (median 0.63) | luma 0.88 to 1.11 (median 0.99) | under the cloth's 0.23 to 0.91 (median 0.49); rows whose dark columns are thread by colour for 0.75 or more: 1; for 0.50 or less: 11

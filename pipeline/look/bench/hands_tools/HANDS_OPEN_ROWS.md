@@ -465,3 +465,10 @@ measured again for this page.
   darkest tenth along a row 0.92 to 1.06 over the three frames against the copies' 0.53 to 0.81; the median 1.21 to
   1.35 against 0.91 to 1.29; the dark 0.009 to 0.029 W off the top against 0.005 to 0.014 W. Red by name; no bar; no
   build.
+
+## Added 19:51 MT (no row above is taken away)
+
+- What the dark columns along a row are (THREAD_OWN_LINE_READ.md): on the copies they lie at 0.59 to 0.89 of the
+  cloth beside the row and mostly keep the thread's colour (median 0.79 of them); on ours they stand at the cloth's
+  own luma (0.88 to 1.11) and mostly read as cloth (median 0.45 thread). Red by name under "the row as the median
+  along a stretch"; no bar; no build.

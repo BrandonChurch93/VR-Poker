@@ -379,3 +379,29 @@ read; the first and the middle third hold two rows each: four rows a frame.
 
 UNKNOWN: film at 833 and 1500 (no still of film at those frames is kept); the left cuff there (seen from 56.0 and
 50.9 degrees; its hem's points are not known at those frames).
+
+## What the dark columns along a row ARE, added 19:51 MT (row_dips.py)
+
+No picture opened; the dumps of the three thirds at frame 400, row_lit.py's measures. A column is dark where its
+luma lies under 0.85 of the row's median. Control: the dark columns' share of the length comes back as row_lit.py
+prints it (0.21 to 0.40 on the copies' 24 rows, 0.00 to 0.34 on ours' 18). Two of ours' rows hold fewer than 3 dark
+columns (12 and 16 px rows) and are not read: 16 of ours' 18. Print: `t_row_dips.txt`.
+
+| the dark columns of a row | the copies, 24 rows | ours, 16 rows |
+|---|---|---|
+| their luma over the cloth beside the row, same column | 0.59 to 0.89 (median 0.72) | 0.88 to 1.11 (median 0.99); rough 0.88 to 0.98, film 0.98 to 1.11 |
+| how many of them lie under that cloth's luma | 0.83 to 1.00 (median 1.00) | 0.23 to 0.91 (median 0.49) |
+| how many of them read as thread by colour, the light out | 0.17 to 1.00 (median 0.79); H5 0.87 to 1.00; 13 of 24 rows at 0.75 or more | 0.25 to 0.75 (median 0.45); 1 of 16 at 0.75 or more, 11 at 0.50 or less |
+| their colour over the rest of the row's | 0.52 to 4.02 (median 0.79; the 4.02 is one row of H4) | 0.41 to 0.71 (median 0.63) |
+
+- On the copies a row's dark columns are DARKER THAN THE CLOTH beside the row (0.59 to 0.89 of it), and on most rows
+  they still hold the thread's colour: dark thread, or shade lying on the thread. On ours a row's dark columns
+  stand AT the cloth's own luma (0.88 to 1.11) and mostly read as cloth: the cloth showing between two stitches.
+- So the difference in the row's form along its line is this, on a measure the light does not move: the copies'
+  rows fall under their cloth at places; ours' never fall under it by more than 0.12 and on film not at all on the
+  median.
+- This agrees with the sheets (7:32 PM): ours' sheets hold the cloth's own luma between the stitches (0.92 to 1.07).
+
+UNKNOWN: whether the copies' dark is the stitch's ends going into the cloth, a fold's shade across the row, or
+paint; what laying such a dark on ours' rows does to the stitch test's rows and to (T1) (the best-lit thread would
+not move by its form; not run).
