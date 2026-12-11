@@ -1,0 +1,116 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (../../../../tmp/placer_probe/vitest.probe.config.ts:3:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | ../../../../tmp/placer_probe/placer.probe.test.ts > B6098 (5) probe: ui.step on night.first seed 2, three runs, the three windows > prints the windows
+PROBE control loop worsts ms: 0.012, 0.004, 0.01; gc entries the runtime reported in the whole probe: 115
+PROBE run 0: steps 7200; worst 1.789 ms at tick 0; ticks over 2 ms 0; p50 0.009 p99 0.288 ms; placeCaption calls in the run 41
+PROBE run 0 window 6060 to 6068: 9 ticks; worst of the window 1.566 ms at tick 6064
+PROBE run 0 tick 6060 (step's tick argument 6060): 0.005 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 0 tick 6061 (step's tick argument 6061): 0.004 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 0 tick 6062 (step's tick argument 6062): 0.004 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 0 tick 6063 (step's tick argument 6063): 0.007 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 0 tick 6064 (step's tick argument 6064): 1.566 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 6065 (step's tick argument 6065): 0.203 ms; placeCaption calls 1; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 6066 (step's tick argument 6066): 0.244 ms; placeCaption calls 0; captions before: none; after: E2.04[51 letters] (first caption's place object changed); talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 6067 (step's tick argument 6067): 0.014 ms; placeCaption calls 0; captions before: E2.04[51 letters]; after: E2.04[51 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 6068 (step's tick argument 6068): 0.010 ms; placeCaption calls 0; captions before: E2.04[51 letters]; after: E2.04[51 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 window 6500 to 6508: 9 ticks; worst of the window 0.811 ms at tick 6505
+PROBE run 0 tick 6500 (step's tick argument 6500): 0.005 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 0 tick 6501 (step's tick argument 6501): 0.488 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 6502 (step's tick argument 6502): 0.406 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 6503 (step's tick argument 6503): 0.428 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 6504 (step's tick argument 6504): 0.288 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 6505 (step's tick argument 6505): 0.811 ms; placeCaption calls 1; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 6506 (step's tick argument 6506): 0.011 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 6507 (step's tick argument 6507): 0.010 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 6508 (step's tick argument 6508): 0.007 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 window 4044 to 4052: 9 ticks; worst of the window 0.017 ms at tick 4046
+PROBE run 0 tick 4044 (step's tick argument 4044): 0.012 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 4045 (step's tick argument 4045): 0.015 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 4046 (step's tick argument 4046): 0.017 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 4047 (step's tick argument 4047): 0.012 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 4048 (step's tick argument 4048): 0.011 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 4049 (step's tick argument 4049): 0.009 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 4050 (step's tick argument 4050): 0.009 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 4051 (step's tick argument 4051): 0.011 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 tick 4052 (step's tick argument 4052): 0.010 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 0 every tick over 2 ms in the run (1):
+PROBE run 0 OVER tick 7200: 2.658 ms; placeCaption calls 0; captions after: A3.01[30 letters]; talk speaking 1, coming 0; gc inside the step: scavenge 1.646 ms
+PROBE run 1: steps 7200; worst 0.918 ms at tick 2399; ticks over 2 ms 0; p50 0.009 p99 0.252 ms; placeCaption calls in the run 41
+PROBE run 1 window 6060 to 6068: 9 ticks; worst of the window 0.278 ms at tick 6064
+PROBE run 1 tick 6060 (step's tick argument 6060): 0.006 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 1 tick 6061 (step's tick argument 6061): 0.005 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 1 tick 6062 (step's tick argument 6062): 0.005 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 1 tick 6063 (step's tick argument 6063): 0.008 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 1 tick 6064 (step's tick argument 6064): 0.278 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 6065 (step's tick argument 6065): 0.194 ms; placeCaption calls 1; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 6066 (step's tick argument 6066): 0.188 ms; placeCaption calls 0; captions before: none; after: E2.04[51 letters] (first caption's place object changed); talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 6067 (step's tick argument 6067): 0.017 ms; placeCaption calls 0; captions before: E2.04[51 letters]; after: E2.04[51 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 6068 (step's tick argument 6068): 0.012 ms; placeCaption calls 0; captions before: E2.04[51 letters]; after: E2.04[51 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 window 6500 to 6508: 9 ticks; worst of the window 0.584 ms at tick 6505
+PROBE run 1 tick 6500 (step's tick argument 6500): 0.007 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 1 tick 6501 (step's tick argument 6501): 0.368 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 6502 (step's tick argument 6502): 0.349 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 6503 (step's tick argument 6503): 0.348 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 6504 (step's tick argument 6504): 0.266 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 6505 (step's tick argument 6505): 0.584 ms; placeCaption calls 1; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 6506 (step's tick argument 6506): 0.013 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 6507 (step's tick argument 6507): 0.011 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 6508 (step's tick argument 6508): 0.008 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 window 4044 to 4052: 9 ticks; worst of the window 0.012 ms at tick 4047
+PROBE run 1 tick 4044 (step's tick argument 4044): 0.010 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 4045 (step's tick argument 4045): 0.011 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 4046 (step's tick argument 4046): 0.009 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 4047 (step's tick argument 4047): 0.012 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 4048 (step's tick argument 4048): 0.010 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 4049 (step's tick argument 4049): 0.009 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 4050 (step's tick argument 4050): 0.011 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 4051 (step's tick argument 4051): 0.012 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 tick 4052 (step's tick argument 4052): 0.010 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 1 every tick over 2 ms in the run (1):
+PROBE run 1 OVER tick 7200: 2.721 ms; placeCaption calls 0; captions after: A3.01[30 letters]; talk speaking 1, coming 0; gc inside the step: scavenge 1.646 ms
+PROBE run 2: steps 7200; worst 2.73 ms at tick 4868; ticks over 2 ms 1; p50 0.01 p99 0.209 ms; placeCaption calls in the run 41
+PROBE run 2 window 6060 to 6068: 9 ticks; worst of the window 0.248 ms at tick 6064
+PROBE run 2 tick 6060 (step's tick argument 6060): 0.006 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 2 tick 6061 (step's tick argument 6061): 0.007 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 2 tick 6062 (step's tick argument 6062): 0.006 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 2 tick 6063 (step's tick argument 6063): 0.009 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 2 tick 6064 (step's tick argument 6064): 0.248 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 6065 (step's tick argument 6065): 0.197 ms; placeCaption calls 1; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 6066 (step's tick argument 6066): 0.184 ms; placeCaption calls 0; captions before: none; after: E2.04[51 letters] (first caption's place object changed); talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 6067 (step's tick argument 6067): 0.017 ms; placeCaption calls 0; captions before: E2.04[51 letters]; after: E2.04[51 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 6068 (step's tick argument 6068): 0.012 ms; placeCaption calls 0; captions before: E2.04[51 letters]; after: E2.04[51 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 window 6500 to 6508: 9 ticks; worst of the window 0.547 ms at tick 6505
+PROBE run 2 tick 6500 (step's tick argument 6500): 0.007 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 0, coming 0; gc inside the step: none
+PROBE run 2 tick 6501 (step's tick argument 6501): 0.373 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 6502 (step's tick argument 6502): 0.338 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 6503 (step's tick argument 6503): 0.304 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 6504 (step's tick argument 6504): 0.283 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 6505 (step's tick argument 6505): 0.547 ms; placeCaption calls 1; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 6506 (step's tick argument 6506): 0.014 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 6507 (step's tick argument 6507): 0.012 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 6508 (step's tick argument 6508): 0.009 ms; placeCaption calls 0; captions before: none; after: none; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 window 4044 to 4052: 9 ticks; worst of the window 0.018 ms at tick 4049
+PROBE run 2 tick 4044 (step's tick argument 4044): 0.015 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 4045 (step's tick argument 4045): 0.011 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 4046 (step's tick argument 4046): 0.010 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 4047 (step's tick argument 4047): 0.014 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 4048 (step's tick argument 4048): 0.012 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 4049 (step's tick argument 4049): 0.018 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 4050 (step's tick argument 4050): 0.011 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 4051 (step's tick argument 4051): 0.015 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 tick 4052 (step's tick argument 4052): 0.010 ms; placeCaption calls 0; captions before: D1.05[36 letters]; after: D1.05[36 letters]; talk speaking 1, coming 0; gc inside the step: none
+PROBE run 2 every tick over 2 ms in the run (1):
+PROBE run 2 OVER tick 4868: 2.730 ms; placeCaption calls 0; captions after: A6.11[47 letters]; talk speaking 1, coming 0; gc inside the step: scavenge 1.646 ms
+
+ ✓ ../../../../tmp/placer_probe/placer.probe.test.ts (1 test) 5062ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  08:29:50
+   Duration  7.94s (transform 2.13s, setup 0ms, import 2.69s, tests 5.06s, environment 0ms)
+
+exit 0

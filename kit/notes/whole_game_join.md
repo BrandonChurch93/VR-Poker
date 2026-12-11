@@ -6512,3 +6512,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - FORECAST OF ITS DISK (STATED): under 30 MB deep, 0 left in the tree (the 27 readings of the row moved the free disk by 0 to 1 MB each). Lowest free forecast over 1,146 MB. Not begun under 1,030 MB; stopped under 1,000 MB.
 - FORECAST, FIRST (STATED, mine): tick 6,064 is the worst of its window in all three runs, and it carries a placeCaption call. Basis, thin: the night is the same each run by its seed, and in the 81 kept runs tick 6,064 was a run's worst twice with no other tick of 6,060 to 6,068 ever a run's worst. For the other two windows I forecast no one tick: in the kept runs the worsts near 6,500 fell on 6,501, 6,502, 6,503, 6,504 and 6,505 by turns, and 4,048 was a run's worst once.
 - If the probe itself does not load (its config is new), that is a fault of my probe, not a red of a row; I say so and mend only my own file outside the tree.
+
+### B6098 (5): the placer probe ran once (clock read 1:31:13 AM MT, Dec 11; disk 1,175 MB free)
+- MEASURED: PR135, 1:29:49 to 1:29:59 AM, exit 0, 7.94 s, lowest free 1,163 MB; whole tree status 0 lines. Print: kit/notes/whole_game_join_tools/placer_probe_b6098.0743e0b4.print.txt.
+- Tick 6,064 was the worst of its window in 3 of 3 runs (1.566, 0.278, 0.248 ms): forecast held. It carries NO placeCaption call (my forecast of that was wrong): a line begins speaking there; the call is at 6,065, the caption at 6,066. Window 6,500 to 6,508: worst at 6,505 in 3 of 3 (the call). Window 4,044 to 4,052: 0.018 ms or less, nothing done.
+- 1 tick of 21,600 over 2 ms: run 2, tick 4,868, 2.730 ms, with a scavenge of 1.646 ms inside it by Node's own entry.
+- Found beside: the row's wrapper is never taken off the one ui system object, so later runs are timed through 2 to 6 wrappers. Whether it bears on the red: UNKNOWN.

@@ -1,0 +1,55 @@
+THE PLACER PROBE ON 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (B6098 (5)): SEED 2, THREE RUNS, THE THREE WINDOWS.
+Written after a clock read of 1:31:13 AM MT, Dec 11, 2026. MEASURED by me unless marked. No file of the tree changed (git status --short 0 lines before and after); no change in src; no bar read, no mark touched, nothing mended. The row stays red by turns, 1 of 27, cause UNKNOWN.
+
+WHAT RAN (PR135, n27_prio.keep135): in the whole tree at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, `npx vitest run --config /tmp/placer_probe/vitest.probe.config.ts` (1 file, /tmp/placer_probe/placer.probe.test.ts, outside the tree; both kept beside this print as b6098_*.txt). 1:29:49 to 1:29:59 AM MT, exit 0, 7.94 s, once. Load before 0.01 0.01 0.09; vitest alive 0.
+DISK: forecast under 30 MB deep, lowest free over 1,146 MB (pushed at df3bdceef42b066c5374fbdffa0ecc02cc791d2e). MEASURED: 1,175 MB before, lowest seen 1,163 MB (12 MB deep), 1,175 MB after.
+IT IS NOT THE ROW: another file, a wrapper that reads a little more each tick, an observer of collections on. Its times are its own.
+
+WHAT IT READS, all held by the code or the runtime already: the step's time (the row's own way: a wrapper round the ui system's step); `placeCaptionCalls()` of src/ui/placer.ts; world.ui.captions before and after the step; world.talk.speaking and .coming; the step's tick argument (it equals the row's tick in every line); Node's own "gc" entries (perf_hooks) that fall inside the step.
+
+MY FORECAST AGAINST WHAT CAME:
+ - "Tick 6,064 is the worst of its window in all three runs": HELD, 3 of 3 (1.566, 0.278, 0.248 ms).
+ - "and it carries a placeCaption call": WRONG. placeCaption calls at tick 6,064: 0 in all three runs. The call falls one tick later, at 6,065.
+
+THE WINDOWS (ms; three runs; "calls" = placeCaption calls in the step; no gc entry fell inside any step of the windows):
+ 6,060 to 6,068:
+  tick   run 0   run 1   run 2   calls   what the counts show
+  6060   0.005   0.006   0.006   0       no caption, no line speaking
+  6061   0.004   0.005   0.007   0       the same
+  6062   0.004   0.005   0.006   0       the same
+  6063   0.007   0.008   0.009   0       the same
+  6064   1.566   0.278   0.248   0       world.talk.speaking goes 0 to 1 (the line E2.04 begins); no caption yet
+  6065   0.203   0.194   0.197   1       the one placeCaption call; no caption yet
+  6066   0.244   0.188   0.184   0       the caption E2.04 (51 letters) appears with its place
+  6067   0.014   0.017   0.017   0       the caption held
+  6068   0.010   0.012   0.012   0       the caption held
+ 6,500 to 6,508 (worst of the window: tick 6,505 in 3 of 3):
+  6500   0.005   0.007   0.007   0       no caption, no line speaking
+  6501   0.488   0.368   0.373   0       speaking goes 0 to 1; no caption yet
+  6502   0.406   0.349   0.338   0       no caption yet
+  6503   0.428   0.348   0.304   0       no caption yet
+  6504   0.288   0.266   0.283   0       no caption yet
+  6505   0.811   0.584   0.547   1       the one placeCaption call; no caption yet
+  6506   0.011   0.013   0.014   0       no caption yet (to 6,508)
+  6507   0.010   0.011   0.012   0
+  6508   0.007   0.008   0.009   0
+ 4,044 to 4,052 (worst of the window: 0.017 ms at 4,046; 0.012 at 4,047; 0.018 at 4,049):
+  every tick 0.009 to 0.018 ms in all three runs; 0 calls; the caption D1.05 (36 letters) held unchanged; one line speaking.
+ So, by these counts: at 6,064 and at 6,501 to 6,504 the step works in the ticks after a line begins and before placeCaption is called (the file's own words for such work, src/ui/system.ts lines 1479 to 1480: "Sliced pre-placing for upcoming lines ... Runs at most 1 deterministic slice per tick"; which lines of the step ran there the counts do not say). At 4,048 the step does nothing these counts show: the red reading's 3.657 ms there stood on a tick that took 0.010 to 0.012 ms in the probe.
+
+EVERY TICK OVER 2 MS IN THE PROBE: 1 of 21,600 (3 runs of 7,200).
+ run 2, tick 4,868: 2.730 ms; placeCaption calls 0; caption A6.11 (47 letters) showing; and one collection inside that step, by Node's own entry: a scavenge of 1.646 ms. The step less the collection: 1.084 ms.
+ The runs' worsts: run 0 1.789 ms at tick 0; run 1 0.918 ms at tick 2,399; run 2 2.730 ms at tick 4,868. placeCaption calls in a run: 41, the same in each. gc entries in the whole probe: 115. Control loop worsts 0.012, 0.004, 0.010 ms.
+ (The log prints "OVER tick 7200" under runs 0 and 1: 2.658 and 2.721 ms. Those are not ticks of runs 0 and 1. They are the same step of run 2, tick 4,868, timed once more by the wrappers of the earlier runs, which are still on the system; see the next point.)
+
+FOUND BESIDE, MEASURED (by the probe's own lines above and by file read): THE ROW'S WRAPPER IS NEVER TAKEN OFF.
+ - src/core/systems.ts line 16 takes `system as ui` from src/ui/system: one object for the whole file's run; every night made by startNight holds that same object.
+ - tests/ui.placer-budget.test.ts line 51 puts its timing wrapper on that object's `step` in each run and never puts the first step back (`rg -n "restore|finally" tests/ui.placer-budget.test.ts`: 0 lines, 1 file). My probe does the same, as written from it.
+ - So in the row: seed 2's first run is timed through 1 wrapper, its second through 2, its third through 3; seed 1987's three runs through 4, 5 and 6. Each older wrapper still takes two clock readings and adds a number to its own run's list at every step.
+ - Whether this bears on the red reading: UNKNOWN. Against it as the cause of slow ticks: in the 81 kept runs of seed 2 the FIRST run, the one with a single wrapper, is the one most often over 2.0 ms (20 of 27 readings; second 3; third 7).
+ I change nothing: the test is not mine and I mend nothing.
+
+WHAT THE PROBE DOES NOT SAY: what stood inside the three slow ticks of the red reading of 3:01:53 PM Dec 10 (the row records no collection and no count). One slow tick with a collection inside it, in one probe, is one reading. The cause of the red reading stays UNKNOWN.
+NOT DONE: no second probe (the lead's word was for one read). A probe that lists every collection that falls inside a step over a whole reading, in the row's own shape of six runs, would need no change in src either; its disk would be as this one's.
+
+FILES BESIDE THIS PRINT: b6098_placer_probe.0743e0b4.log.txt (the probe's whole output, 3 runs, every tick of the windows); b6098_placer.probe.test.ts.txt; b6098_vitest.probe.config.ts.txt; b6098_pr135.0743e0b4.chainlog.txt; n27_prio.keep135.
