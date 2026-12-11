@@ -1,0 +1,47 @@
+{
+ "tool": "shape_normal_rows_over_5_degrees_by_group_and_targets_that_carry_a_normal.py",
+ "head": {
+  "file": "join.film.copy.glb",
+  "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+  "bytes": 7731296,
+  "underTenMillion": 2268704
+ },
+ "draws": [
+  {
+   "mesh": "eyeball_L",
+   "primitive": 0,
+   "targets": 0,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "eyeball_R",
+   "primitive": 0,
+   "targets": 0,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "hair",
+   "primitive": 0,
+   "targets": 0,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "head",
+   "primitive": 0,
+   "targets": 67,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "teeth_upper",
+   "primitive": 0,
+   "targets": 2,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "teeth_lower",
+   "primitive": 0,
+   "targets": 19,
+   "targetsThatCarryANormal": 0
+  }
+ ]
+}

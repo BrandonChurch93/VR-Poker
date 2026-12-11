@@ -1,0 +1,139 @@
+{
+ "tool": "shape_normal_rows_over_5_degrees_by_group_and_targets_that_carry_a_normal.py",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244,
+  "underTenMillion": 6449756
+ },
+ "draws": [
+  {
+   "mesh": "eyeball_L",
+   "primitive": 0,
+   "targets": 0,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "eyeball_R",
+   "primitive": 0,
+   "targets": 0,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "head",
+   "primitive": 0,
+   "targets": 57,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "mouth",
+   "primitive": 0,
+   "targets": 15,
+   "targetsThatCarryANormal": 0
+  }
+ ],
+ "skinPoints": 4346,
+ "perShapeRowsOver5Deg": {
+  "eyeBlinkLeft": 142,
+  "eyeLookDownLeft": 164,
+  "eyeLookInLeft": 122,
+  "eyeLookOutLeft": 128,
+  "eyeLookUpLeft": 91,
+  "eyeSquintLeft": 131,
+  "eyeWideLeft": 55,
+  "eyeBlinkRight": 140,
+  "eyeLookDownRight": 167,
+  "eyeLookInRight": 111,
+  "eyeLookOutRight": 120,
+  "eyeLookUpRight": 88,
+  "eyeSquintRight": 146,
+  "eyeWideRight": 58,
+  "jawOpen": 1382,
+  "mouthFunnel": 1009,
+  "mouthPucker": 1014,
+  "mouthLeft": 1281,
+  "mouthSmileLeft": 773,
+  "mouthSmileRight": 847,
+  "mouthFrownLeft": 342,
+  "mouthFrownRight": 421,
+  "mouthStretchLeft": 274,
+  "mouthStretchRight": 301,
+  "mouthRollLower": 172,
+  "mouthRollUpper": 379,
+  "mouthShrugLower": 424,
+  "mouthShrugUpper": 381,
+  "mouthPressLeft": 315,
+  "mouthPressRight": 354,
+  "mouthLowerDownLeft": 146,
+  "mouthLowerDownRight": 165,
+  "mouthUpperUpLeft": 543,
+  "mouthUpperUpRight": 652,
+  "browDownLeft": 179,
+  "browDownRight": 177,
+  "browInnerUp": 282,
+  "browOuterUpLeft": 169,
+  "browOuterUpRight": 182,
+  "cheekSquintLeft": 563,
+  "cheekSquintRight": 625,
+  "noseSneerLeft": 832,
+  "noseSneerRight": 892,
+  "viseme_PP": 555,
+  "viseme_FF": 589,
+  "viseme_TH": 695,
+  "viseme_DD": 507,
+  "viseme_kk": 524,
+  "viseme_CH": 1008,
+  "viseme_SS": 869,
+  "viseme_nn": 272,
+  "viseme_RR": 893,
+  "viseme_aa": 1037,
+  "viseme_E": 954,
+  "viseme_I": 985,
+  "viseme_O": 1120,
+  "viseme_U": 1145
+ },
+ "groups": {
+  "laugh": {
+   "shapes": 14,
+   "inTheFile": 14,
+   "rowsOver5Deg": 6611,
+   "bytesAt14ARow": 92554,
+   "underTenMillionAfter": 6357202
+  },
+  "smile": {
+   "shapes": 4,
+   "inTheFile": 4,
+   "rowsOver5Deg": 2808,
+   "bytesAt14ARow": 39312,
+   "underTenMillionAfter": 6410444
+  },
+  "blink": {
+   "shapes": 2,
+   "inTheFile": 2,
+   "rowsOver5Deg": 282,
+   "bytesAt14ARow": 3948,
+   "underTenMillionAfter": 6445808
+  },
+  "speech": {
+   "shapes": 41,
+   "inTheFile": 41,
+   "rowsOver5Deg": 24039,
+   "bytesAt14ARow": 336546,
+   "underTenMillionAfter": 6113210
+  },
+  "the four together": {
+   "shapes": 45,
+   "inTheFile": 45,
+   "rowsOver5Deg": 25545,
+   "bytesAt14ARow": 357630,
+   "underTenMillionAfter": 6092126
+  },
+  "all of the file": {
+   "shapes": 57,
+   "inTheFile": 57,
+   "rowsOver5Deg": 27892,
+   "bytesAt14ARow": 390488,
+   "underTenMillionAfter": 6059268
+  }
+ }
+}

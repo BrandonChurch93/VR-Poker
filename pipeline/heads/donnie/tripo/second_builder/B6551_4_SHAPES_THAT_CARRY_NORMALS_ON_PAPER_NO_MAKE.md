@@ -246,3 +246,72 @@ the targets' count also on 2da45963, on copies of db9ba1f1 and
 - Y13: film, the speech's 41: 55,000 to 70,000 rows.
 - Y14: film, the four together (45 shapes): 58,000 to 73,000
   rows, 9 to 11 times the spare. All of the file: 84,392 rows.
+
+## The read by the 5 degree rule, by group (3:38 PM MT)
+
+A READ BY FILES; no make; it calls nothing MET. Reader at
+af1c8c244, unchanged. Rows on heads NOT FITTED (this folder's
+film ecafd11e and rough 0ede6f9a). The rule is the first
+builder's as his tool's words say it; the reader is mine; the
+numbers are NOT read against his records (his counts are of
+older files), but two cells equal my own record of Dec 9 (all 67
+shapes 84,392 rows; the blink 853). Records: b6437/b6551_rows_
+over_5_degrees_and_targets_with_a_normal_*.json (six).
+
+MEASURED, a row = a skin point one shape alone turns by over 5
+degrees, 14 B a row; the words of the new accessors NOT summed:
+
+| group | shapes | film ecafd11e: rows; bytes; spare after (90,224 now) | rough 0ede6f9a: rows; bytes |
+|---|---|---|---|
+| laugh (F1.33's 14) | 14 | 16,302; 228,228 B; -138,004 | 6,611; 92,554 B |
+| smile | 4 | 6,444; 90,216 B; +8 | 2,808; 39,312 B |
+| blink | 2 | 853; 11,942 B; +78,282 | 282; 3,948 B |
+| speech (41 names) | 41 | 58,444; 818,216 B; -727,992 | 24,039; 336,546 B |
+| the four together, each shape once | 45 | 61,516; 861,224 B; -771,000 | 25,545; 357,630 B |
+| all of the file | 67 film, 57 rough | 84,392; 1,181,488 B; -1,091,264 | 27,892; 390,488 B |
+
+- On the film, under 10,000,000 B, the blink's pair alone goes
+  in. The smile's 4 are 8 B under by the rows alone; with the
+  accessors' words they are over (z2's two smile shapes cost
+  1,656 B beyond their rows, a tool's subtraction). The laugh's
+  14 are 138,004 B over; the four together 9.55 times the spare.
+- The rough has no byte bar that I hold: the four together add
+  357,630 B to 3,550,244 B.
+- The limit as I hold it is on this folder's film (7 draws,
+  9,909,776 B). The FITTED film is smaller (2da45963, 7,733,064
+  B, 6 draws): against 10,000,000 it has 2,266,936 B, and the
+  four groups' 861,224 B would leave 1,405,712 B. Whether the
+  limit holds on the fitted file is the lead's to say; I move no
+  bar and reword none.
+- Targets that carry a NORMAL, MEASURED by file: 0 in each of the
+  six (ecafd11e 0 of 103 over 7 draws; 0ede6f9a 0 of 72 over 4;
+  2da45963 0 of 88; a copy of db9ba1f1 0 of 88; a copy of
+  6d6ee6fb 0 of 75; 1b847a62 0 of 88).
+
+Forecast: Y9 HELD. Y10 MISSED (film 16,302, not 13,900 to 15,500;
+rough 6,611, not 5,400 to 6,000; "over the spare" held). Y11
+MISSED (film 6,444, not 3,900 to 4,900; rough 2,808; under the
+spare by 8 B of rows alone, over with the accessors' words). Y12
+HELD. Y13 HELD. Y14 HELD. Of Y7 to Y14: 8 cells, 3 not held, 1 not
+judged. Sum of all by a tool's adding: 72 cells, 28 not held, 2
+not judged.
+
+## What it would take, in one place (B6551 (4))
+
+1. Shapes: of the 45 in the four groups all 45 move skin by the
+   mouth or the eyes (2da45963; 36 by the mouth, 23 by the eyes).
+2. Bytes: film, by the 5 degree rule, 861,224 B for the four
+   against a spare of 90,224 B; only the blink (11,942 B) goes
+   in. Rough 357,630 B, no byte bar held.
+3. Loader and material (by file, three 0.185.0): they take a
+   shape's NORMAL as they stand; every shape of the draw must
+   then carry one (GLTFLoader.js 2373).
+4. The join's build (by file): fit_mouth.py carries it as floats;
+   teeth_nodes.py line 40 stops. A mend there is its owner's.
+5. What a normal in a shape cannot do (STATED, his record; and my
+   z2's px): the page adds each shape's row, so under the laugh's
+   shapes laid together the normal does not come onto the moved
+   surface; z2's smile pair changed 22,188 px outside the
+   corner's box at the hold against a bar of 0.
+
+Nothing is made, tried, offered or laid; the road stays closed.
