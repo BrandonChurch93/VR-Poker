@@ -5193,3 +5193,25 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **Limits.** The game's record is written only when the two close faster than 0.35 m/s and not inside its own cooldown; no record is not proof of no meeting. "Within one tick's way" says a thing could reach the bottle, not that it did. The read names what the game says struck the bottle; it changes nothing and mends nothing.
 
 **Nothing mended.** The fault stands by name as found; whose file a mend opens in is the lead's to rule (B6311, 6).
+
+## 102. As found: in all 29 the game records the glass striking the bottle on the tick it first moves (K1 to K5 met) (9:57 AM MT)
+
+**The read of section 101 as found.** MEASURED (`npx tsx /tmp/fg/lv/cfg/bottle15.mts` on 1c6baf8b checked out with no branch, exit 0, 23 s, error file 0 bytes, 364 lines, the tree's status 0 after; run after section 101 was pushed, b632155c).
+
+- K1 MET, the tool's control: its START and SUM lines are byte for byte those of bottle29.mts (diff 0 lines): 29 and 151; by the port's radii glass.You 14 and nothing 15; nothing 151.
+- K2 MET: in the 15 the game's own record names glass.You against the bottle on the tick the bottle first moves in 15 of 15 (forecast at least 12).
+- K3 MET: in the 14, 14 of 14 (forecast at least 10).
+- K4 MET: in the 151 the game's record names nothing, 151 of 151; by the table's own radii nothing is within one tick's way of the bottle there.
+- K5 MET: by the table's own radii the glass is within one tick's way of the bottle before the tick in 29 of 29: gap before 1.6 to 12.0 mm in the 15 and 10.2 to 22.9 mm in the 14; the glass's flat speed before the tick 0.870 to 1.796 m/s; one tick's way 14.5 to 29.9 mm in the 15.
+- The bottle's way on that tick lies 0 to 3 degrees off the line from the glass to the bottle in the 15, 0 to 7 degrees in the 14.
+- The 29 are seed for seed the 29 right-hand starts of the quarters (15) and the flare (14) with "tipped" for the player's own glass in the tipped read (python over both prints).
+
+**A wrong look of mine, named.** Section 98's read looked within 1 mm of the bottle's outline before and after the tick. A struck glass meets the bottle and is off again inside the tick's two substeps; the 15 "nothing" were that look's, not the game's.
+
+**What it says.** MEASURED: of the 180 right-hand starts in which the bottle is sent away, the hand's push on a copy names the bottle on the tick it first moves or the tick before in 151; in 29 it does not, and the game records the glass striking the bottle on that tick. STATED: in those 29 the struck glass is the bottle's first mover, by the table's pushApart. UNKNOWN: whether the hand's push also reaches the bottle later in those 29.
+
+**Nothing mended.** The found faults stand by name: the tipped glass (58 of 900); the ball inside the bottle's outline at the quarters' grasp; the whiskey bottle sent away in the right hand's take of the quarters and the flare (90 of 90 each; by the hand's push in 151, by the struck glass in 29); on f0aca6de the dart start at -0.1 mm (the wrist's ball) and the left hand's flare at -6.2 mm.
+
+**UNKNOWN, mine:** why the world's hold comes later than the script's in 9 starts on 1c6baf8b.
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
