@@ -1,0 +1,23 @@
+rows155, WORDS AND FORECAST, written 6:55:18 AM MT Dec 11 (clock read), before the run. A read at rest: no draw, nothing made, no file
+changed, no knob stepped (B6168 (3): reads at rest that make, draw, step and change nothing are not barred). Taken as the next item
+after Mail 447 (6:52:56 AM), which said so; the lead has not answered it yet.
+THE UNKNOWN IT READS: c104 printed, over the lip's top in the band's columns, rows y 155 and 156 of the box whose px the parts'
+  picture calls skin, lit at Lum 194 and 180 with the paint alone at 217 and 189, and laid by my print on skin far behind (rest z
+  -165.8 and -79.3 mm). What the head's own draw holds on top there is not known.
+WHAT IT DOES: python3 /tmp/l99/rows155.py /tmp/s113/base.film.glb /tmp/l99/page_c103.film.log /tmp/l99/page_c104.film.log
+  gradeopen.py's laying as it stands (its four checks print again). For rows y 151 to 162 of the box, columns x 181 to 215: what
+  the head's draw holds on top at each px (a triangle all of skin, a triangle of skin and piece points mixed, a triangle of the
+  piece, nothing of the head); how many of those tops would read white on the parts' picture by the test's own colours (line 430);
+  the paint's Lum of the top from the head's own texture; its rest place; and c104's row beside it.
+WEAKNESSES, said first: the laying is flat and mine, set by the hold's two corners and the lip's top; it can stand a px off. The
+  teeth's two nodes are not laid (how the page moves them with the jaw is not in this tool), so where the head holds nothing on top
+  the tool cannot say what is drawn. It changes and mends nothing of the head's (B5684).
+THE CHECK, seen first: CHECK 5: at the lip's top and the 4 rows under it (y 158 to 162) the paint's Lum by the file stands within 8
+  of c104's drawn paint on each row. If not, the rows over the top are not leaned on.
+FORECAST, before any print:
+  G1 CHECK 5 holds.
+  G2 at y 155 the head's draw holds no all-skin triangle on top at 25 or more of the 35 px.
+  G3 more likely than not what is on top there is the piece or nothing of the head, and where it is the piece its paint is not within
+     20 of the drawn 217. If so the bright px of the draw are the lower teeth's node, and why the parts' picture calls them skin
+     stays UNKNOWN by this tool.
+  G4 mixed triangles near the mouth: 0 (the loop's points are doubled, skin and piece, at one place).
