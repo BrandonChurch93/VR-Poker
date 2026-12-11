@@ -1,0 +1,30 @@
+import json, math, importlib.util, sys
+sys.argv=['x']; spec=importlib.util.spec_from_file_location('g','/tmp/b6371/glassways.py'); g=importlib.util.module_from_spec(spec); spec.loader.exec_module(g)
+d=json.load(open('/tmp/flare91/list.e6404835.json'))['places']
+G=g.G; NEED=g.NEED
+print('ALL LISTS, first place, right hand: glass from shoulder way / from seat-elbow way; clear at 98?')
+n=0; xs=[]; zs=[]
+for k,rows in d.items():
+    if not rows: print(' ',k,'no place'); continue
+    P=(rows[0][0]*1000,rows[0][1]*1000); xs.append(P[0]); zs.append(P[1])
+    a=g.segd(G,g.S['right'],P); b=g.segd(G,g.E['right'],P); la=g.segd(G,g.S['left'],P); lb=g.segd(G,g.E['left'],P)
+    c=a>=NEED and b>=NEED; n+=c
+    print(f"  {k}: ({P[0]:.0f}, {P[1]:.0f}) right {a:.1f} / {b:.1f} {'clear' if c else 'not'}; left {la:.1f} / {lb:.1f} {'clear' if la>=NEED and lb>=NEED else 'not'}")
+print('first places clear for the right hand:',n,'of',len(xs),'; x',min(xs),'to',max(xs),'z',min(zs),'to',max(zs))
+for z in (90,120,150,160):
+    lo=max(x for x in range(-400,239) if g.segd(G,g.S['right'],(x,z))>=NEED and g.segd(G,g.E['right'],(x,z))>=NEED)
+    hi=min(x for x in range(239,600) if g.segd(G,g.S['right'],(x,z))>=NEED and g.segd(G,g.E['right'],(x,z))>=NEED)
+    print(f' at z {z}: the right hand clear of the glass by the flat sum for x <= {lo} or x >= {hi}; x {lo} is {math.hypot(lo,z):.1f} from the table\'s middle; x {hi} is {math.hypot(hi-328,z-199):.1f} from the bottle\'s middle')
+for mv in (50,):
+    for sgn in (1,-1):
+        g2=(G[0]+sgn*mv,G[1]); out=[]
+        for k in ['bottle_rocket','darts','quarters','flare','dice']:
+            P=(d[k][0][0]*1000,d[k][0][1]*1000)
+            out.append(f"{k} {g.segd(g2,g.S['right'],P)-84:+.1f} / {g.segd(g2,g.E['right'],P)-84:+.1f}")
+        print(f' the glass {sgn*mv:+d} mm in x, to ({g2[0]:.0f}, {g2[1]:.0f}): flat room (less 39 and 45) shoulder way / seat-elbow way:', '; '.join(out))
+# straight away from the things: the glass toward the player
+for dz in (50,):
+    g2=(G[0],G[1]+dz); out=[]
+    for k in ['bottle_rocket','darts','quarters','flare','dice']:
+        P=(d[k][0][0]*1000,d[k][0][1]*1000); out.append(f"{k} {g.segd(g2,g.S['right'],P)-84:+.1f} / {g.segd(g2,g.E['right'],P)-84:+.1f}")
+    print(f' the glass +{dz} mm in z, to ({g2[0]:.0f}, {g2[1]:.0f}):', '; '.join(out))

@@ -1,0 +1,52 @@
+# moves.py: a reckoning on paper for the lead's B6371 and B6372 (6) (table_builder_twenty). It reads the hands'
+# builder's print places14.txt (802b128c, BY SUM by him) as parsed into rows.json and reckons, to the first order,
+# what a move of a standing thing would clear. Nothing is run; no file of his is changed.
+import json, math, collections
+rows=[r for r in json.load(open('/tmp/b6371/rows.json')) if r['lst'] in ('game','tip')]
+LINE=14.0; SAT=(-26.0,-12.0,-9.5)
+AT={'whiskey_bottle':(328,199),'ashtray':(-152,182),'glass.You':(238,328)}
+REST={'right':(140,460),'left':(-140,460)}   # the middle of each resting hand's box (x 70 to 210, z 300 to 620)
+def unit(a,b):
+    d=(b[0]-a[0],b[1]-a[1]); n=math.hypot(*d); return (d[0]/n,d[1]/n) if n>1e-9 else (0.0,0.0)
+def nearest_on(a,b,p):
+    dx,dz=b[0]-a[0],b[1]-a[1]; L=dx*dx+dz*dz; u=max(0,min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/L)) if L else 0
+    return (a[0]+dx*u,a[1]+dz*u)
+print('READS of the game and tip lists:',len(rows),'; not clear',sum(not r['clear'] for r in rows))
+print('least thing over the not clear:',collections.Counter(r['thing'] for r in rows if not r['clear']).most_common())
+for h in ('right','left'):
+    print(h,'not clear',sum((not r['clear']) and r['hand']==h for r in rows),'of',sum(r['hand']==h for r in rows),collections.Counter(r['thing'] for r in rows if not r['clear'] and r['hand']==h).most_common())
+# rows clear by hand
+by=collections.defaultdict(dict)
+for r in rows: by[(r['kind'],r['row'],r['x'],r['z'],r['t'])][r['hand']]=r
+for kind in ('flare','quarters','darts','dice','bottle_rocket'):
+    ks=sorted(k for k in by if k[0]==kind); 
+    R=[k[1] for k in ks if by[k]['right']['clear']]; L=[k[1] for k in ks if by[k]['left']['clear']]
+    B=[k for k in ks if by[k]['right']['clear'] and by[k]['left']['clear']]
+    N=[k for k in ks if by[k]['right' if k[2]>0 else 'left']['clear']]
+    print(f"{kind}: {len(ks)} rows; clear right {R}; clear left {L}; clear for both {[(k[1],(k[2],k[3])) for k in B]}; clear for the hand of its own side {[(k[1],(k[2],k[3])) for k in N]}")
+# a move of one standing thing
+def gain(r,X,v):
+    P=(r['x'],r['z'])
+    src=P if r['when']=='the way down' else nearest_on(REST[r['hand']],P,AT[X])
+    u=unit(src,AT[X]); return v[0]*u[0]+v[1]*u[1]
+for X in ('whiskey_bottle','ashtray'):
+    mine=[r for r in rows if r['thing']==X]
+    nc=[r for r in mine if not r['clear']]
+    sat=[r for r in nc if r['least'] in SAT]
+    print(f"\n{X} at {AT[X]}: the least thing in {len(mine)} reads; not clear {len(nc)} (right {sum(r['hand']=='right' for r in nc)}, left {sum(r['hand']=='left' for r in nc)}); of them a ball's middle inside its outline {len(sat)}; short of the line by 10 mm or less {sum(14-r['least']<=10 for r in nc)}, by 20 or less {sum(14-r['least']<=20 for r in nc)}")
+    best=[]
+    for d in (10,20,30,40,50,80,120):
+        for ang in range(0,360,15):
+            v=(d*math.cos(math.radians(ang)),d*math.sin(math.radians(ang)))   # ang 0 = toward +x, 90 = toward +z (the player)
+            cl={'right':0,'left':0}; lost={'right':0,'left':0}
+            for r in mine:
+                g=r['least']+gain(r,X,v)
+                if not r['clear'] and r['least'] not in SAT and g>=LINE: cl[r['hand']]+=1
+                if r['clear'] and g<LINE: lost[r['hand']]+=1
+            best.append((cl['right']+cl['left']-lost['right']-lost['left'],d,ang,cl,lost))
+    for d in (10,20,30,40,50,80,120):
+        b=max((x for x in best if x[1]==d),key=lambda x:x[0])
+        br=max((x for x in best if x[1]==d),key=lambda x:x[3]['right']-x[4]['right'])
+        bl=max((x for x in best if x[1]==d),key=lambda x:x[3]['left']-x[4]['left'])
+        v=(d*math.cos(math.radians(b[2])),d*math.sin(math.radians(b[2])))
+        print(f"  moved {d} mm: most cleared at {b[2]} deg to ({AT[X][0]+v[0]:.0f}, {AT[X][1]+v[1]:.0f}): right {b[3]['right']}, left {b[3]['left']}, newly not clear right {b[4]['right']}, left {b[4]['left']}; best for the right alone {br[2]} deg: {br[3]['right']} less {br[4]['right']}; for the left alone {bl[2]} deg: {bl[3]['left']} less {bl[4]['left']}")

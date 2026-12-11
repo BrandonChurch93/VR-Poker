@@ -1,0 +1,41 @@
+# glassways.py: a reckoning on paper for the lead's B6371 (table_builder_twenty). By the lists alone; no night is run.
+# Flat sums, millimetres: x to the player's right, z toward the player, the table's middle (0, 0).
+import json, math, sys
+G=(238.0,328.0); GR=39.0           # glass.You, layout.ts key 2; kinds.ts glass 78 across
+B=(328.0,199.0); BR=46.0           # whiskey bottle, layout.ts key 3
+S={'right':(200.0,900.0),'left':(-200.0,900.0)}   # shoulderOf: 0.2 out, table radius 0.6 + 0.3 behind (src/hands/sleeve.ts 115)
+E={'right':(300.0,950.0),'left':(-300.0,950.0)}   # the elbow by the seat: 0.3 out, 0.35 behind the rim (sleeve.ts 20 to 22)
+HAND=45.0; LINE=14.0               # PUSH.radiusM (src/hands/sources/mouse.ts 169); the hands' builder's 14 mm line
+NEED=GR+HAND+LINE
+def segd(p,a,b):
+    ax,az=a; bx,bz=b; px,pz=p
+    dx,dz=bx-ax,bz-az; L=dx*dx+dz*dz
+    u=max(0,min(1,((px-ax)*dx+(pz-az)*dz)/L)) if L>0 else 0
+    return math.hypot(px-(ax+dx*u),pz-(az+dz*u))
+def side(p,a,b):  # +: p lies to the +x side of the way a->b (looking from above, going away from the player)
+    ax,az=a; bx,bz=b; return (bz-az)*(p[0]-ax)-(bx-ax)*(p[1]-az)
+kinds=['bottle_rocket','darts','quarters','flare','dice']
+for name in sys.argv[1:]:
+    d=json.load(open(name))['places']
+    print('LIST',name)
+    for k in kinds:
+        rows=d[k]; x,z,t=rows[0][0]*1000,rows[0][1]*1000,rows[0][2]
+        P=(x,z)
+        print(f" {k}: first place ({x:.0f}, {z:.0f}) turn {t:g}; from the glass's middle: dx {x-G[0]:+.0f}, dz {z-G[1]:+.0f}, flat {math.hypot(x-G[0],z-G[1]):.1f}; from the bottle's middle flat {math.hypot(x-B[0],z-B[1]):.1f}")
+        for hand in ('right','left'):
+            ds=segd(G,S[hand],P); de=segd(G,E[hand],P)
+            sd='the +x side' if side(G,S[hand],P)<0 else 'the -x side'
+            print(f"   {hand} hand: the glass's middle {ds:.1f} from the straight way shoulder to place ({sd} of it), {de:.1f} from the way seat-elbow to place; less glass {GR:.0f} and hand {HAND:.0f}: {ds-GR-HAND:+.1f} and {de-GR-HAND:+.1f}; the bottle's middle {segd(B,S[hand],P):.1f} and {segd(B,E[hand],P):.1f}")
+        for hand in ('right','left'):
+            clear=[i+1 for i,r in enumerate(rows) if segd(G,S[hand],(r[0]*1000,r[1]*1000))>=NEED and segd(G,E[hand],(r[0]*1000,r[1]*1000))>=NEED]
+            fr=clear[0] if clear else None
+            print(f"   {hand} hand: rows of the list with the glass {NEED:.0f} or more from both ways: {len(clear)} of {len(rows)}; the first row {fr}" + (f" at ({rows[fr-1][0]*1000:.0f}, {rows[fr-1][1]*1000:.0f}) turn {rows[fr-1][2]:g}" if fr else ""))
+    # the glass moved along x alone: least move that puts it NEED from both ways of the right hand to the four first places
+    four=[(d[k][0][0]*1000,d[k][0][1]*1000) for k in kinds[:4]]
+    def ok(g,places,hands=('right',)):
+        return all(segd(g,S[h],p)>=NEED and segd(g,E[h],p)>=NEED for p in places for h in hands)
+    for label,places in (('the four the right hand is named at',four),('all five',four+[(d['dice'][0][0]*1000,d['dice'][0][1]*1000)])):
+        for sgn,nm in ((1,'toward +x'),(-1,'toward -x')):
+            m=next((s for s in range(0,400) if ok((G[0]+sgn*s,G[1]),places)),None)
+            g=(G[0]+sgn*m,G[1]) if m is not None else None
+            print(f" the glass moved {nm} alone, for {label}: least move {m} mm, to ({g[0]:.0f}, {g[1]:.0f}); then its rim {math.hypot(g[0]-B[0],g[1]-B[1])-GR-BR:.1f} from the bottle's; from the table's middle {math.hypot(*g):.1f}" if m is not None else f" the glass moved {nm} alone, for {label}: none within 400 mm")
