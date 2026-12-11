@@ -34,3 +34,5 @@ chain trial_chain_11_the_four_rows_of_the_joins_tree.sh sha256 b23b0ffbb679d498 
 chain trial_chain_11_the_four_rows_of_the_joins_tree.sh exit 0 end 11:01:51 AM MT; clone differs 0
 chain trial_chain_7c_the_rough_lids_on_the_machines_gl_the_disk_said_before_each_browser.sh sha256 4f3d3db5bbfa08ac on x5 start 11:06:30 AM MT
 chain trial_chain_7c_the_rough_lids_on_the_machines_gl_the_disk_said_before_each_browser.sh exit 0 end 11:08:26 AM MT; clone differs 0
+chain trial_chain_7d_the_rough_lids_on_swiftshader_the_disk_said_before_each_browser.sh sha256 40698e97538e4f7b on x5 start 11:09:17 AM MT
+chain trial_chain_7d_the_rough_lids_on_swiftshader_the_disk_said_before_each_browser.sh exit 0 end 11:15:39 AM MT; clone differs 0

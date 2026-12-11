@@ -1305,3 +1305,24 @@ FORECAST:
 - THE COUNT (the rows' reader's print): passed 168, red by value 187, unread 7 of 362, as forecast. New by value: chain 8's 19,
   none other. Red there and passed now: 0. Disk 2,694 MB before each browser step.
 - NEXT: chain 7d (job 1287), about 6,200 s.
+
+## Chain 7d read (11:17 AM MT, Dec 11): job 1287, exit 0, 390 s. WITH THE NECK STEP. TWO MISSES OF MY FORECAST.
+
+- MISS 1, L2 and L3 (a fifth wrong word of mine): ONE of its two rows is not passed. "rough, the look at his cards, on the software
+  drawer (red by name on software drawing: it reads 7 px there): 0 counted px off the opening's edge in two draws of three" reads
+  7 px: RED BY VALUE. It is red by value on the standing folder too, by its own name, with the same 7 px (588,456; 604,487;
+  737,479; 827,439; 828,445; 828,446; 829,451; 7 in each of the three draws on both files). I called both rows "passed as on the
+  standing folder" without reading the standing folder's rows. By the words of my own forecast ("one of the five rows not passed")
+  it is a red I did not forecast; by whole names it is no new red: red by value there and red by value now.
+  The same wrong word stood above: "red by value there and unread now ... one of the four forecast" was this row; of the four
+  forecast unread three are unread on the standing folder and one passed there (the rough is the file its json names).
+- MISS 2, the cost: 390 s against my about 6,200 s. The rough's draw on SwiftShader took 61 to 67 s; the 1,030 s a draw was the
+  film's and I laid it on the rough.
+- The other row (the page's nearest frame to rest) passed: 0 px in each draw, as the folder's.
+- THE COUNT (the rows' reader's print): passed 169, red by value 188, unread 5 of 362. Forecast L3: 170, 187, 5.
+- By whole names beside the standing folder: passed there and passed now 169; passed there and red by value now 19 (chain 8's 19,
+  none other); passed there and unread now 2; red by value there and red by value now 169; unread there and unread now 3. Red
+  there and passed now: 0. EVERY ROW RED BY VALUE ON THE STANDING FOLDER (169) IS NOW READ ON x5 AND RED BY VALUE.
+- THE 5 UNREAD, by name: the rough is the file its json names (passed there); the lower lids' probe's count (passed there); point
+  1457, rows C and SP; the fold's texels step nc1, two rows (these three unread there). No end MET; none taken off a list.
+- Disk 2,694 MB before each of the six draws. The chains are whole as far as my chains read.
