@@ -6596,3 +6596,34 @@ WORDS AND FORECASTS, PUSHED BEFORE THE FIRST RUN OF EITHER. The lead's B6533 (3)
 - It prints, a line a tick from the flare's first move to the hold tick: how far it lies and how far it went in the step; whether the push's mark on it is new; the table's rows that name it; its own record of a hit; other things' records naming it. And sums: its way in steps with the push's mark new, and in steps without.
 - THE CONTROL: first move on ticks 25, 26, 21 and 61.8, 61.3, 61.2 mm on the hold tick, as asked.base.txt prints.
 - FORECASTS: F1, the control met in 3 of 3 (ground: the same starts on the same tree). F2, the push's mark on the flare is new on the tick it first moves, 3 of 3 (ground: asked.base, the push on a copy names it on that tick). F3, the greater part of the way is gone in steps with the push's mark new, 3 of 3 (ground: weak; the hand's flat pushes a thing along its way, and section 81 reads these three 0.2 to 0.8 mm short of the grasp's reach, as a thing pushed ahead of the hand would be). F4, no table's row of a hit names the flare before the hold tick, 3 of 3 (ground: asked.base says no hit on the first tick; weak for the later ticks, since the bottle is 22.2 mm off, outline to outline, and is itself pushed in these starts; if a row names the bottle and the flare, F4 falls and I say so).
+
+## 151. As found: what moves the flare in the three never held; the row withdrawn; glass.You on turn 195 from the notes (3:06 PM MT)
+
+MISSES AND CROSSINGS FIRST.
+
+1. THE ROW OF SECTION 150 (1) IS WITHDRAWN. The lead's B6540 (2), 3:03 PM MT: "Your default 2 is withdrawn, and B6533 (3)'s yes to that row with it: no row." It reached me at 3:04 PM. By then the row stood as a commit on my local scratch branch (c8711426, tests/shop.flareheld.test.ts, 83 lines) and the units before its push were running. I killed that command before the push and before the row's first run. MEASURED: `git ls-remote origin refs/heads/scratch/shop_wire_builder-bottlerow` reads 119f261cb1fa4e59795e159af9966e232dfe465c, unmoved; `git branch -r --contains c8711426` prints 0 lines; no print of the row exists. My local branch was set back to 119f261c; no pushed commit was rewritten. Section 150 (1) stands as written and is void: the row was never pushed and never run, and its forecast is neither met nor fallen. The units run 184 was killed by me and says nothing.
+2. THE READ OF SECTION 150 (2) RAN at 3:03 PM, before B6540 (3) reached me ("first search your notes by word ... if it stands there, give the line and run nothing"). The line did stand (below). The read was forecast first, read only, once, 2 s.
+3. A DEFAULT OF MINE WITHDRAWN. Mail 450 named one more read, of what tips glass.You on the flare's turn 195. By the lead's own rule of B6540 (3) I searched first, and it stands in the notes (below, C). Nothing was run for it.
+
+A. THE LINE THAT STOOD (section 105, MEASURED on 1c6baf8b by asked.mts): "of the 831 starts in which the thing asked for moves before its hold (or moves and is never held), the table's push on a copy names it on the tick it first moves or the tick before in 805", and of the never held, 52 of 900, "the push names it at its first move in 36, not in 16 (darts right 12, rocket right 4)". The flare's five are among the 36. Its limit: a copy of the push, asked on one tick.
+
+B. THE READ, AS FOUND. MEASURED: `npx tsx /tmp/fg/lv/cfg/flare3.mts` (75 lines, sha256 f4cb83d4bd694d28b927102a0efae1258799e76506efc1e7bd12f257d4bf87aa) on 1c6baf8b checked out detached, once, 2 s, exit 0, error stream 0 bytes, 47 lines (print /tmp/fg/lv/flare3.base.txt), `git status --short` empty after. The bought flare, the right hand, seeds 1, 3, 70; nothing set.
+
+F1, F2, F3, F4: all MET. No forecast fell.
+
+The script's own sums, whole:
+
+```
+SUMF 1: THE CONTROL met; the hold tick 39; the flare first over 0.01 mm from where it lay on tick 25; on the hold tick 61.8 mm; the push's mark on it new on 5 ticks, its way in those steps 43.5 mm; its way in the other steps 18.2 mm, over 0.01 mm in 5 of them; the table's rows that name it, to the hold tick: none
+SUMF 3: THE CONTROL met; the hold tick 42; the flare first over 0.01 mm from where it lay on tick 26; on the hold tick 61.3 mm; the push's mark on it new on 6 ticks, its way in those steps 49.5 mm; its way in the other steps 11.7 mm, over 0.01 mm in 4 of them; the table's rows that name it, to the hold tick: none
+SUMF 70: THE CONTROL met; the hold tick 31; the flare first over 0.01 mm from where it lay on tick 21; on the hold tick 61.2 mm; the push's mark on it new on 5 ticks, its way in those steps 43.3 mm; its way in the other steps 18.0 mm, over 0.01 mm in 5 of them; the table's rows that name it, to the hold tick: none
+SUMF: 3 starts; THE CONTROL met in 3
+```
+
+From the 43 tick lines, by `rg` and `awk`: the push's mark is new on ticks 25 to 29 (seed 1), 26 to 31 (seed 3), 21 to 25 (seed 70); "rows: none; its own record of a hit: not new; another thing's record new and naming it: none" on 43 of 43; "held by no hand" on 43 of 43. Seed 1's steps after the mark: 6.4, 5.0, 3.6, 2.3, 0.9 mm, then 0.0 to the hold tick.
+
+What it says. MEASURED: the table's own push writes its mark on the flare for 5 to 6 ticks from its first move, and 43.3 to 49.5 of the 61.2 to 61.8 mm go in those steps; the rest goes in 4 to 5 steps after; no row, no hit record and no other thing's record names the flare. STATED, my reading: the hand's push moves it and it slides on to rest. Limit: "new" is a change of the mark's two numbers; a push that wrote the same two numbers again would read as not new.
+
+C. WHAT TIPS glass.You ON THE FLARE'S TURN 195: FROM THE NOTES, NOTHING RUN. MEASURED by `rg` and `sed` over turn3's print: the 14 starts with glass.You tipped before the hold tick on the flare's turn 195 are seeds 1987 4 9 10 13 14 17 46 47 54 58 60 80 85; on turn 0, the same 14; and bottle900's line for the game as it stands names the same 14 ("SUMB flare right: ... glass.You tipped in 14 (seeds 1987 4 9 10 13 14 17 46 47 54 58 60 80 85)"). They are the flare's 14 of the found fault of the tipped glass (58 of 900; sections 88, 89, 107 to 116: the right hand's take tips the player's own glass). Limit: on turn 195 itself the push's mark on glass.You was not printed; the seeds are the same and the flare lies where it lay.
+
+No mend, no place, no row. Nothing named, offered or laid.
