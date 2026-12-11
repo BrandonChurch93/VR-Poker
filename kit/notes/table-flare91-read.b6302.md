@@ -35,3 +35,19 @@ The table's whole group on 30f88308 (running as this is written; its own note). 
 the list. `firstClear` at play is untouched: on a night where the first place is taken the flare goes down its
 list as before, and its place at 43.2 mm is a bare-table one. Whether the hand's way in still moves the
 bottle with the flare at 96.3 mm: the hands' and the shop's to measure, NOT READ by me.
+
+## The table's whole group on 30f88308 (9:26:07 to 9:38:32 AM, one process)
+
+| what | forecast | measured |
+|---|---|---|
+| files, rows | 88, 1,061 | 88, 1,061 |
+| red | 1 by name: tests/table.keysend WON seed 5 K2 | 2: that one, and tests/table.hyp "no file of the table calls Math.hypot". A RED I DID NOT FORECAST |
+| pass; expected fail | 1,059; 1 | 1,058; 1 |
+| file lines against e6404835 | 0 differ | 1 differs: tests/table.hyp (3 tests, 1 failed) |
+
+The cause, in words: the trial's one new ask in src/scenes/table/serve-list.ts (line 70) measures the flare's
+middle to the bottle's with Math.hypot; the table's files use hyp2 (src/scenes/table/hyp.ts) and
+tests/table.hyp holds them to it. It is the trial's own line and no row of the list: hyp2 gives Math.hypot's
+number to the last bit (tests/table.hyp's own row, 3,088,723 numbers, 0 differ), so the list so made would be
+the same. I did not run tests/table.hyp among my eight files; it is not a file that reads the list.
+Not mended: the set-right is one word in that line and one import, and waits on the lead's word.
