@@ -1,0 +1,51 @@
+pins_meaning.print -- the read of pins_meaning_words.txt (pushed before this read), by /root/vince_head_second. Started 1:58:28 AM MT, Dec 11 | root free 1666 MB, /dev/shm 3835 MB, memory 7019 MB | the clone at 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 | under ulimit -v 3000000, python3 -B, one process. No make, no draw, no test run; no file of the tree written. CUT, said here: the test's lines are cut at 330 characters each; the pin file's hashes are printed whole.
+=== A. shape_pins.json: its lines 1 to 6 and its keys
+{
+ "what": "the moves of every shape of the pair before, by sha256 of its float32 moves point by point; written by shape_pins.py",
+ "pairBefore": "0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157",
+ "theMendNames": [],
+ "film": {
+  "points": 28273,
+=== B. shape_pins.points.json: its lines 1 to 4, cut at 330
+{
+ "what": "for a head with a mouth fitted over it: the rest place of every pinned point of the pair the mouth is fitted over and a short sha256 of its moves in every shape the mend does not name; written by shape_pins_points.py",
+ "pairOf": "0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157",
+ "pairBefore": "0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157",
+=== C. the placed pair's shapes hashed by shape_pins.py's own function pins() (imported; its __main__ not run, so nothing written) against shape_pins.json
+   keys of the pin file: ['film', 'pairBefore', 'rough', 'theMendNames', 'what'] | pairBefore 0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157 | theMendNames []
+   film: public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | points: the file 28273, the pin 28273 | shapes: the file 68, the pin 68 | hash the same 68, another 0 [] | in the file alone [] | in the pin alone []
+      mouthStretchLeft: the file's ad02ec1295cb4f9e6e3f4e0248475c785d44b12b745aed1eefe9242e984a1ba3 | the pin's ad02ec1295cb4f9e6e3f4e0248475c785d44b12b745aed1eefe9242e984a1ba3 | the same
+      mouthStretchRight: the file's c0f4f8cc1e96b17b531f5c8ab5229beff3cd54b0fd0e508ab47dad3e412ec301 | the pin's c0f4f8cc1e96b17b531f5c8ab5229beff3cd54b0fd0e508ab47dad3e412ec301 | the same
+   rough: public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc | points: the file 7439, the pin 7439 | shapes: the file 68, the pin 68 | hash the same 68, another 0 [] | in the file alone [] | in the pin alone []
+      mouthStretchLeft: the file's 041a8b6886b57a856407caaaad618ba91dc5de266f7eff93908c66cacdd5e9fa | the pin's 041a8b6886b57a856407caaaad618ba91dc5de266f7eff93908c66cacdd5e9fa | the same
+      mouthStretchRight: the file's 916c7aa7eb84787334985ab0b83399ff9cd7896c5ce294f860b23f93652471bf | the pin's 916c7aa7eb84787334985ab0b83399ff9cd7896c5ce294f860b23f93652471bf | the same
+   0.5 s; peak memory 86 MB
+=== D. tests/faces.head.vince.test.ts: every line that names shape_pins, pairBefore, theMendNames or the pins, with its number (grep -n), cut at 330
+1016:    // and no row said so. pipeline/heads/vince/tripo/shape_pins.json holds, for the pair before, every shape's moves point by
+1023:      const pins = JSON.parse(readFileSync("pipeline/heads/vince/tripo/shape_pins.json", "utf8")) as { pairBefore: string; theMendNames: string[] } & Record<"film" | "rough", { points: number; shapes: Record<string, string> }>;
+1030:      // of no such file. The same question is asked point by point: pipeline/heads/vince/tripo/shape_pins.points.json
+1031:      // (shape_pins_points.py) holds, for every pinned point of the pair the mouth is fitted over, its rest place and a short
+1033:      // read shape_pins.json's sha256 on that pair. A point of the fitted file is held when a pinned point stands within
+1042:        const pp = JSON.parse(readFileSync("pipeline/heads/vince/tripo/shape_pins.points.json", "utf8")) as { pairOf: string; shapePinsSha256: string; withinM: number; shapes: string[] } & Record<"film" | "rough", { points: number; rest: string; moves: string }>;
+1043:        expect(pp.shapePinsSha256, "shape_pins.points.json is written from the shape_pins.json of this tree").toBe(createHash("sha256").update(readFileSync("pipeline/heads/vince/tripo/shape_pins.json")).digest("hex"));
+1044:        expect(pp.shapes, "the shapes of shape_pins.points.json are the pin's that the mend does not name").toEqual(Object.keys(pins[tier].shapes).filter((name) => !pins.theMendNames.includes(name)));
+1045:        expect(pp[tier].points, "the points of shape_pins.points.json are the pin's").toBe(pins[tier].points);
+1046:        for (const name of Object.keys(pins[tier].shapes)) if (!prim.shapes.get(name)) gone.push(name);
+1096:            `the mouth's piece ${piecePoints} points, laid in where no pinned point stands ${pieceIn}, at a pinned point's place ${pieceAtAPin} (${pieceAtAPinAlike} of them moving as it); the mend names ${pins.theMendNames.join(", ") || "no shape"}`,
+1099:        expect(otherwise, `held points of the skin, hair and brow that move otherwise than on the pair of ${pins.pairBefore.slice(0, 8)} in a shape the mend does not name`).toEqual([]);
+1103:      for (const [name, was] of Object.entries(pins[tier].shapes)) {
+1106:        const sum = createHash("sha256").update(new Uint8Array(now.buffer, now.byteOffset, Math.min(now.byteLength, 12 * pins[tier].points))).digest("hex");
+1107:        if (sum !== was && !pins.theMendNames.includes(name)) moved.push(name);
+1109:      console.log(`faces: Vince's ${tier} head against the pair of ${pins.pairBefore.slice(0, 8)}: the mend names ${pins.theMendNames.join(", ") || "no shape"}; shapes that move a point otherwise and are not named: ${moved.length ? moved.join(", ") : "none"}`);
+1115:      expect(n, "points of the head's draw, not under the pair before's").toBeGreaterThanOrEqual(pins[tier].points);
+1118:      for (let i = 0; i < pins[tier].points; i++) (at.get(key(i)) ?? at.set(key(i), []).get(key(i))!).push(i);
+1121:      for (let i = pins[tier].points; i < n; i++) if (!(at.get(key(i)) ?? []).some((j) => movesAs(i, j))) noTwin.push(i);
+1122:      if (n > pins[tier].points) console.log(`faces: Vince's ${tier} head holds ${n - pins[tier].points} points past the pair before's ${pins[tier].points}; of them not a copy of a pinned point in place and in every shape's move: ${noTwin.length}`);
+1123:      // The points file is this pair's own (lead's B5221 (3)). shape_pins.points.json holds the rest places that a fitted
+1129:      // run shape_pins.py and shape_pins_points.py over the pair. The bar is the points file's own number.
+1130:      const pp = JSON.parse(readFileSync("pipeline/heads/vince/tripo/shape_pins.points.json", "utf8")) as { pairOf: string; withinM: number } & Record<"film" | "rough", { points: number; rest: string }>;
+1141:        `faces: Vince's ${tier} head against the rest places of shape_pins.points.json (written from the pair of ${pp.pairOf.slice(0, 8)}): ${pp[tier].points} pinned points; ` +
+1146:      expect(moved, `shapes the mend does not name that move a point otherwise than on the pair of ${pins.pairBefore.slice(0, 8)}`).toEqual([]);
+1147:      expect(pp[tier].points, "the points of shape_pins.points.json are the pin's").toBe(pins[tier].points);
+1148:      expect(notThere, `pinned points of this file that do not stand within ${(pp.withinM * 1000).toFixed(2)} mm of their rest place in shape_pins.points.json (the pin files are written again whenever a rest place moves)`).toEqual([]);
+exit 0 | ended 1:58:29 AM MT | root free after 1666 MB | clone status lines 0
