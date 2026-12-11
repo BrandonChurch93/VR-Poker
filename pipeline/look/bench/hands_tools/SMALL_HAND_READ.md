@@ -45,3 +45,14 @@ A second source, five people: 39.0, 22.2, 15.0 for the index; 44.4, 27.3, 15.9 f
   standing test (hands.fan-pinch) reads it on the model's size alone.
 - The row can measure it with no line of src changed: two more lengths, x 1.24 and x 1.33, and one more grip (a
   whole fist AT THE CARD, bar: takes none). That is a third build of the row: not opened without the lead's word.
+
+## SET RIGHT, 06:53 MT (after reading system.ts lines 160 to 168 and 451; the lines above stand as written)
+- The forecast (TF7) is narrower than I wrote. Line 451 refuses the card on EITHER of two reads: the pinch read
+  under 0.7, or the index end in at the palm. MEASURED in the row, the fist's own pinch read falls as the hand
+  grows: 0.91 (x 0.88), 0.83 (the model), 0.76 (x 1.12). BY SUM on that slope it goes under 0.7 at about x 1.22.
+  So the fist would take the card only in a band, about x 1.13 to x 1.22 BY SUM (about the women's 5th to the
+  women's middle by the end joint); over it the pinch read refuses, and then by the same slope the PINCH ALONE
+  of a large hand is the thing to read: the row's pinch read 1.00, 1.00, 0.96 over the same three sizes.
+- Both slopes are two-point lines from three made hands. FORECAST only. The palm's middle is a fixed place in the
+  wrist's frame (skeleton.ts line 297), not one that grows with the hand: that is why the lines are not straight.
+- The file says it of itself, system.ts line 164: "A real hand's sizes on a headset: UNKNOWN."
