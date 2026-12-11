@@ -1,0 +1,12 @@
+851a852,853
+>                 let part14: string[] = []; // SCRATCH c114
+>                 lipTriScratch.push(`c114 the teeth's px, head line: each draw's normal matrix by number (9 numbers, columns first): ${ms9.map((o: any, k: number) => `${k} ${tl13[k].nm}: ${nm13.getNormalMatrix(o.matrixWorld).elements.map((q: number) => q.toFixed(5)).join(" ")}`).join("; ")}; each px: box x,picture y:the stored normal's three parts in the file's frame (the three points' stored normals laid by the px's weights in the triangle, made of length 1),the page's normal's three parts in the room (the same through the draw's normal matrix)`); // SCRATCH c114
+863a866,871
+>                     { const na14 = ms9[h.ci].geometry.attributes.normal; if (na14 && N) { // SCRATCH c114
+>                       const s14 = [h.w0 * na14.getX(h.i0) + h.w1 * na14.getX(h.i1) + h.w2 * na14.getX(h.i2), h.w0 * na14.getY(h.i0) + h.w1 * na14.getY(h.i1) + h.w2 * na14.getY(h.i2), h.w0 * na14.getZ(h.i0) + h.w1 * na14.getZ(h.i1) + h.w2 * na14.getZ(h.i2)];
+>                       const w14 = [h.w0 * N[3 * h.i0]! + h.w1 * N[3 * h.i1]! + h.w2 * N[3 * h.i2]!, h.w0 * N[3 * h.i0 + 1]! + h.w1 * N[3 * h.i1 + 1]! + h.w2 * N[3 * h.i2 + 1]!, h.w0 * N[3 * h.i0 + 2]! + h.w1 * N[3 * h.i1 + 2]! + h.w2 * N[3 * h.i2 + 2]!];
+>                       const ls14 = Math.hypot(s14[0]!, s14[1]!, s14[2]!) || 1, lw14 = Math.hypot(w14[0]!, w14[1]!, w14[2]!) || 1;
+>                       part14.push(`${c.x - x0},${y}:${s14.map((q) => (q / ls14).toFixed(4)).join(",")},${w14.map((q) => (q / lw14).toFixed(4)).join(",")}`);
+>                     } }
+865a874
+>                   if ((k + 1) % 12 === 0 || k === cols.length - 1) { lipTriScratch.push(`c114 px: ${part14.join(" ")}`); part14 = []; } // SCRATCH c114

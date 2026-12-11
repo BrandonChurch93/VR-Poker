@@ -1,0 +1,9 @@
+c114r.words.txt -- written 12:46:25 PM MT Dec 11 (clock read), before the run of c114r.py and before c114's log is read (the draw is open; begun 12:44:39 PM). The tool reads E1 to E6 and makes the sum for the paper: row 7 carried to two turns of the table, 30 and 20 degrees, three ways (L the line, C the curve of ten lots, G the line before the screen's curve). The two turns are places on a table for a forecast; they name no value for placing. At rest; no file written, no number moved. One check of letters (py_compile) was run on the tool before this push.
+FORECAST of the sum:
+F1. At the key's own turn the carry gives each px its own share within 0.001.
+F2. The mean share over the teeth_upper px with no turn stands between 0.44 and 0.50.
+F3. By L, row 7 stands inside its bar at 30 degrees and under it at 20 (c113s.py's unsound carry read 0.992 and 0.921); each within 0.02 of those.
+F4. C and G stand within 0.03 of L at 30 degrees.
+F5. By L, row 3's right stand-in at 30 degrees stands under 0.72; at 20 it stands at 0.72 or over.
+IF E5 misses, no forecast is written. IF F4 misses, the forecast is given as the spread of the three and named loose.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
