@@ -1,0 +1,13 @@
+c112w.words.txt -- words and forecast before the run of c112w.py. Written 12:03:10 PM MT Dec 11 (clock read). For B6382 (4): rows 7 and 8 at rest with the lamp's print, read only. The base film's file, c112's kept log (its lamp line, its 396 px, c104's kept rows of the lip), a copy of the light file as c112g.py reads it. No draw, nothing made, no bar, no src line.
+WHAT I HAD READ BEFORE THESE WORDS: the log's rows 7 and 8 (teeth 170 over the band's 160.7 is 1.058 against 0.986; band 160.7 over the box's 151 is 1.064 against 1.18; the copy 159.4 over 135.1); c104's rows of the lip (lit 158.5 over paint 140.5 at the lip's top, 139.1 over 156.0 fifteen rows down); the lamp line (his top lamp stands nearly straight over him; his fill's cone ends short of his mouth). NOT read before these words: any normal of the lower lip or of the teeth, any ray.
+WHY: the copy's teeth read near 157 where mine read 170; the copy's box reads 135.1 where the page's reads 151, with the band alike (159.4, 160.7). The read asks which lamps hold the teeth and the lip's rows, so the table can say whose each row is.
+FORECAST:
+W1. The lower lip's rows are found: a px's triangle stands off its row's printed rest place by under 1.5 mm in the mean.
+W2. By a ray at rest, 0.80 or more of the lip's box stands in the head's own shade from his top lamp (the upper lip and the nose stand over it).
+W3. The fill's cone share at the lip and at the teeth is under 0.10.
+W4. So the sky lamps hold the lip: over the lip's rows the share lit over paint follows the smoothed sky share with r of 0.80 or more.
+W5. The smoothed sky share on the top band stands 0.08 or more over that of the box under the band.
+W6. The seen teeth: their area by the px for a mm stands within 0.25 of the outline's 2379 px (0.75 to 1.25 of it).
+W7. By a ray at rest, 0.80 or more of the seen teeth stand in shade from his top lamp, and their smoothed sky share stands between 0.35 and 0.65.
+IF W2 or W7 misses, the top lamp reaches the piece by this read and the paper says so; the game's own shadow map is not read here either way.
+IF W6 misses, the teeth's numbers are named as from a selection that does not match the page and carry no weight.
