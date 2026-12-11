@@ -1,0 +1,12 @@
+rough right: 30 corners of the ring v 0.1960 face the eye; the local map misses a neighbour's seen place by up to 0.21 px; the build moves these corners by up to 3.24 px in the still
+  standing: first 19.80 px (12 corners), middle 20.39 (6), last 21.18 (6) | first against the middle -0.0026 W, last against the middle +0.0035 W
+  build:    first 19.98 px (12 corners), middle 22.94 (6), last 19.98 (6) | first against the middle -0.0131 W, last against the middle -0.0131 W
+rough left: 30 corners of the ring v 0.1960 face the eye; the local map misses a neighbour's seen place by up to 0.24 px; the build moves these corners by up to 4.86 px in the still
+  standing: first 19.90 px (6 corners), middle 21.58 (4), last 19.81 (12) | first against the middle -0.0075 W, last against the middle -0.0079 W
+  build:    first 21.19 px (6 corners), middle 23.69 (4), last 21.13 (12) | first against the middle -0.0111 W, last against the middle -0.0114 W
+film right: 31 corners of the ring v 0.1960 face the eye; the local map misses a neighbour's seen place by up to 0.53 px; the build moves these corners by up to 3.37 px in the still
+  standing: first 19.76 px (13 corners), middle 20.55 (5), last 20.95 (7) | first against the middle -0.0035 W, last against the middle +0.0018 W
+  build:    first 19.98 px (13 corners), middle 23.08 (5), last 19.66 (7) | first against the middle -0.0138 W, last against the middle -0.0152 W
+film left: 30 corners of the ring v 0.1960 face the eye; the local map misses a neighbour's seen place by up to 0.46 px; the build moves these corners by up to 5.01 px in the still
+  standing: first 19.28 px (6 corners), middle 22.45 (6), last 19.48 (13) | first against the middle -0.0141 W, last against the middle -0.0132 W
+  build:    first 20.22 px (7 corners), middle 24.02 (4), last 21.11 (13) | first against the middle -0.0169 W, last against the middle -0.0129 W

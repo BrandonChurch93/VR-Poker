@@ -145,3 +145,37 @@ way_seen.py, t_way_seen.txt (the standing tree: the hem's ring and the flat ring
 and build); normals_turn.py, t_normals_turn.txt; page_move.py, t_page_move.txt. Held and read, not made again: the page's
 corners of the standing tree (dump.mjs, 11:44 MT Dec 10) and of the build (03:09 MT Dec 11); the seen places of the standing
 tree's corners at frame 400 (proj.mjs); the hand files' corners of both; t_sw1.txt, t_sw2.txt, t_sw6.txt.
+
+## 6. Added 04:03 MT: a check that weakens section 2. The (SW2) cause is NOT established
+
+By sum again on the same held files, nothing run on a page, no picture read (way_seen_e.py, edge_ring.py and their prints; the
+line 9 paper ROWS_PLACE_BY_SUM.md on the words' scratch).
+
+- Section 2's fit takes the hem's widest ring v 0.1880 as the edge the tool reads the rows against. Two sums made since say
+  the tool's own zero is not on that ring: (i) lines400.txt's line lies 1.9 to 4.5 px from the ring v 0.1880 and 1.0 to 4.0
+  px from the ring v 0.1920 (medians over the 12 stretches), and 11.7 to 18.5 px from the ring beside the first row, where
+  the tool reads that row 18.9 to 28.6 px in: hem_rows.py sets its zero again at the steepest fall of light, 4 to 8 px
+  farther toward the sleeve; (ii) the rows' MEASURED places fit the corners with the zero 8.8 to 9.6 px outside the widest
+  ring, which is the ring v 0.1960, the foot of the hem's step.
+- With the ring v 0.1960 as the edge the same sum does NOT fit the read, on either tree:
+
+  | cuff, pair | standing, by sum from v 0.1960 | standing, read | build, by sum from v 0.1960 | build, read |
+  |---|---|---|---|---|
+  | rough right, first against the middle | -0.0026 W | +0.015; +0.013 | -0.0131 W | -0.002; -0.003 |
+  | film right, first against the middle | -0.0035 | +0.013; +0.014 | -0.0138 | -0.003; -0.003 |
+  | rough left, last against the middle | -0.0079 | +0.002; +0.004 | -0.0114 | -0.003; -0.003 |
+  | film left, last against the middle | -0.0132 | +0.005; +0.005 | -0.0129 | -0.004; -0.003 |
+
+  It is off by 0.008 to 0.018 W on all eight.
+- So the fit of section 2 (within 0.0015 W on the build's four pairs) holds with one ring as the edge and fails with the
+  ring the other sums point to. Four numbers fitting by one choice of ring is not a cause. **I withdraw "the cause BY SUM" of
+  section 2 as a cause; it stays a guess, named as one.**
+- What stands of (SW2), and no more: MEASURED, the build's slide is -0.002 to -0.004 W where the bar wants 0.002 in size and
+  the standing tree reads +0.002 to +0.015; BY SUM, the hem is flat against the rows in the files and within 0.002 to 0.009 of
+  the wide width on the page; BY SUM, the build turns the hem's normals (section 2). Why a hem that flat does not read 0.000
+  from the seat is **UNKNOWN**: the view of a round cuff, the normals made anew, or where the tool's zero falls by the light
+  on each stretch; I cannot split them from held files.
+- Section 4, line 2 falls with it: the "0.81 to 0.86 of the wave out" was read off the withdrawn fit. It is withdrawn.
+- What would settle it (named, not made): the tool's own zero on each stretch of the two held stills, printed against the
+  rings' seen places (arithmetic on held stills and corners, no draw; it reads recorded stills again, so on the lead's word,
+  B5791 (5)); with it, read (a) of the mail of 3:53 AM MT for the build's corners.
