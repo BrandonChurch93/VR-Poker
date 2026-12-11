@@ -274,3 +274,11 @@ measured again for this page.
   0.025 W (rough) and 0.030 W (film), the widest 0.27 to 0.33 at 0.015 W. By file the painted lip has its most
   3.63 and 3.86 mm in from the edge ring and falls toward the edge before any lamp. A read; no bar is written, no
   row moves.
+
+## Added 17:12 MT (no row above is taken away)
+
+- NOT MET, hem (H1n), (H3n): where the lip is painted, in the script's own terms (a read by file,
+  HEM_LIP_PLACE_READ.md): the wide pale band's middle at v 0.186 (build_hands.py line 661), the even rim's at
+  v 0.189 (line 676), the step's face v 0.192 to 0.196, the shade's middle 0.1968 with half width 0.0012 toward
+  the face; the files' most lies on the ring v 0.188, 3.63 and 3.86 mm in from the step's foot. This is road A of
+  HEM_TRIAL_BARS.md named by line; no road and no bar is added, no row moves.
