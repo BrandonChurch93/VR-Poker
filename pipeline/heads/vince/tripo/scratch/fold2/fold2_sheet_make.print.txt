@@ -1,0 +1,1 @@
+{"sheet": "fold2_sheet_1.png", "bytes": 1913076, "sha256": "9e3e12b5605fe6c3da86229665e60203ce577352bda0f98acfd31bde9eec2c6b", "px": [1316, 3452], "rows": 8, "theLotIsTheSeals": true}

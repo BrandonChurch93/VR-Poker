@@ -1,0 +1,44 @@
+fold2_sheet_note1.txt -- a dated note beside fold2_sheet_words.txt (no file is reworded). /root/vince_head_second, clock read 3:05:17 AM MT,
+Dec 11, 2026. Every number here was read on my screen in an earlier command. MEASURED unless said.
+
+WHAT WAS DONE. 2:50:23 the lot drawn; 2:50:33 its seal pushed. 2:51:53 the 14 copies of approved pictures laid under /dev/shm/vh_appr5 and
+the export's one link (lp_draw5.sh begin). Draw tip 2:53:30 to 2:57:56; draw trial 2:58:07 to 3:02:30; ONE at a time, nothing beside.
+3:02:45 the copies and the link deleted (lp_draw5.sh end): copies of approved pictures left outside the game's tree and the clone: 0.
+3:03:08 the sheet's tool pushed; 3:03:18 run; 3:04:20 the PNG alone in a commit on sheets/vince_head_second (7968d533), 1,913,076 B,
+1316 x 3452 px. The clerk mailed 3:04:25; the key and the lot mailed to the lead alone 3:04:39. Neither is pushed.
+
+FORECAST AGAINST READ.
+ the two shapes: forecast 0.45 and 0.45 at each of the three ticks. Read back from the page: 12 of 12 stills at mouthStretchLeft 0.45,
+   mouthStretchRight 0.45 (jawOpen 0.36, 22 shapes with a weight on each); the tick asked is the tick read back on 12 of 12.
+ time: forecast 200 to 350 s each. Read: 266 s (tip), 263 s (trial).
+ memory's low: forecast 4,000 MB or more. Read: 4,260 MB (tip), 4,213 MB (trial).
+ /dev/shm: forecast low 3,500 MB or more. Read at the draws' ends 3,744 and 3,738 MB; during a draw UNKNOWN.
+ the PNG: forecast 1.6 to 2.8 MB. Read 1,913,076 B.
+ ROOT'S LOW: forecast 1,654 MB (1,653 to 1,657). READ 1,649 MB at 3:04:20 AM, after the sheet's commit: UNDER my forecast by 5 MB, and 4 MB
+   under the bottom of its range. The reads in order: 1,657 (2:51:53), 1,656 before and 1,657 after the tip's draw, 1,657 before and after
+   the trial's, 1,656 (3:02:45), 1,656 before and after the sheet's tool (3:03:24), 1,651 (3:03:47, before the commit), 1,649 after it.
+   The fall from 1,656 to 1,651 fell between 3:03:24 and 3:03:47, where I ran one read of the key, one crop of 247,017 B in /dev/shm
+   (deleted) and the approved check. Files on root changed in those minutes and over 200 KB, by find at 3:03:56: three under
+   /home/user/.perplexity/ds/ (1,151,824 B, 2,836,480 B, 2,828,808 B; 6,817,112 B together), the machine's own tool files, not mine and
+   not touched. Whether they are the whole of the fall: UNKNOWN. The commit itself took 2 MB (1,651 to 1,649), as its PNG's size forecast.
+   No draw was made under 1,640 MB; the stop of 1,600 MB was not reached. Root now stands UNDER my own level of 1,650 MB: from here
+   prints are not pushed one by one; this note and the three prints go in one commit.
+
+MY OWN ERRORS.
+ 1. fold2_sheet_words.txt says the laugh's envelope was read in "src/faces/live.ts" and names no tree. It was the game tree's file
+    (/tmp/vh/game). In the export, before the draw, I had read only that "mouthStretchLeft: 0.45" stands once. The read-back above decides.
+ 2. fold2_sheet_draw.sh refused itself twice (2:51:59 and 2:52:36 AM; no draw made): its guard counted every python3 but pid 2981, and a
+    git command of the tool's own first lines starts the machine's python3 "asi-cli-telemetry flush" anew. The guard of 2:26 AM was wrong
+    for a tool that runs git before it. fold2_sheet_draw2.sh (guard changed; pushed 2:53:26, before the first draw) made both draws. The
+    one-line print of the first refusal was written over by the second's, and that by the tip's draw print; they are not kept.
+ 3. Each draw's log holds one line "fatal: not a git repository (or any of the parent directories): .git" (the export is no git tree).
+    What inside the drawer prints it: UNKNOWN, not read. It stands the same in both draws; both ended with exit 0 and six stills.
+
+BESIDE THE WORDS' PARAGRAPH ON THE TREE. The tip's close still at tick 60 from the export (sha256 fe9682a68b47.., 997,773 B) is byte for
+byte the still /tmp/vh/lower4/drawB/vince_film_close_laugh.png drawn on Dec 10 in the game tree /tmp/vh/game (same sha256, read 3:05:17 AM).
+The seat's still at tick 60 is NOT the same file as drawB's seat laugh (1,248,767 B against 1,248,732 B). What the tree of 85a2bb58
+lays: UNKNOWN, as the words say.
+
+I looked once at the top 460 rows of the sheet (row 1 and the label of row 2) to see that the labels and both cells lie inside the
+picture. No word is said on how any still reads to the eye. Line 8 stays NOT MET by name on both pairs whatever the readers say.
+Nothing is named, offered or placed; no pin is written; no film file is committed.

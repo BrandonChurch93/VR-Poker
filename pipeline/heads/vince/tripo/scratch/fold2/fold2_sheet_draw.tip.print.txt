@@ -1,0 +1,29 @@
+fold2_sheet_draw2.sh tip | 2:53:30 AM MT | root free 1656 MB (no draw under 1,640); shm free 3751 MB; mem avail 6921 MB
+head given: /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B (as git names it) | the export's lights.ts before: 100e9233f64047534d45888269ca2980d3b27735 | the drawer: blob 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 266 s; memory's low while it ran: 4260 MB; the log's lines without WARN: 7 (all of them follow, each cut at 220 chars)
+fatal: not a git repository (or any of the parent directories): .git
+/dev/shm/fold2_sheet/tip/vince_film_close_laugh_t18.png
+/dev/shm/fold2_sheet/tip/vince_film_close_laugh_t60.png
+/dev/shm/fold2_sheet/tip/vince_film_close_laugh_t70.png
+/dev/shm/fold2_sheet/tip/vince_film_seat_laugh_t18.png
+/dev/shm/fold2_sheet/tip/vince_film_seat_laugh_t60.png
+/dev/shm/fold2_sheet/tip/vince_film_seat_laugh_t70.png
+   vince_film_close_laugh_t18.png 999316 B sha256 a07666ec99d80666592d57df68e2709467fb7ae0b30a8bc627c92bcc2b6be8d1
+   vince_film_close_laugh_t60.png 997773 B sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b
+   vince_film_close_laugh_t70.png 994147 B sha256 a357f6b3a7b08253dea4674bbbffd854091bca2cd7034e346495dc0ffd5d30e8
+   vince_film_seat_laugh_t18.png 1254831 B sha256 485b06c4aac149eb0b5388c3c8d17dd469f3d9aa3cdb0bf27698ae5e27ba9ded
+   vince_film_seat_laugh_t60.png 1248767 B sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4
+   vince_film_seat_laugh_t70.png 1252383 B sha256 03889d940af507e81b581fa9117aacf2591b9f039c86a3dc01acb6427f1bc466
+   laid on vince_film_close_laugh_t18.png: tick 1218, line C6.21 since 1200, action laugh | mouthStretchLeft 0.45, mouthStretchRight 0.45 (forecast 0.45, 0.45: AS FORECAST) | jawOpen 0.36 | shapes with a weight 22
+   laid on vince_film_close_laugh_t60.png: tick 1260, line C6.21 since 1200, action laugh | mouthStretchLeft 0.45, mouthStretchRight 0.45 (forecast 0.45, 0.45: AS FORECAST) | jawOpen 0.36 | shapes with a weight 22
+   laid on vince_film_close_laugh_t70.png: tick 1270, line C6.21 since 1200, action laugh | mouthStretchLeft 0.45, mouthStretchRight 0.45 (forecast 0.45, 0.45: AS FORECAST) | jawOpen 0.36 | shapes with a weight 22
+   laid on vince_film_seat_laugh_t18.png: tick 1218, line C6.21 since 1200, action laugh | mouthStretchLeft 0.45, mouthStretchRight 0.45 (forecast 0.45, 0.45: AS FORECAST) | jawOpen 0.36 | shapes with a weight 22
+   laid on vince_film_seat_laugh_t60.png: tick 1260, line C6.21 since 1200, action laugh | mouthStretchLeft 0.45, mouthStretchRight 0.45 (forecast 0.45, 0.45: AS FORECAST) | jawOpen 0.36 | shapes with a weight 22
+   laid on vince_film_seat_laugh_t70.png: tick 1270, line C6.21 since 1200, action laugh | mouthStretchLeft 0.45, mouthStretchRight 0.45 (forecast 0.45, 0.45: AS FORECAST) | jawOpen 0.36 | shapes with a weight 22
+   tick of vince_film_close_laugh_t18.png: asked 18, read back 18
+   tick of vince_film_close_laugh_t60.png: asked 60, read back 60
+   tick of vince_film_close_laugh_t70.png: asked 70, read back 70
+   tick of vince_film_seat_laugh_t18.png: asked 18, read back 18
+   tick of vince_film_seat_laugh_t60.png: asked 60, read back 60
+   tick of vince_film_seat_laugh_t70.png: asked 70, read back 70
+after: the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735: the same blob as before | clone status lines 0 | exit 0 | root free 1657 MB; shm free 3744 MB; mem avail 6921 MB | 2:57:56 AM MT
