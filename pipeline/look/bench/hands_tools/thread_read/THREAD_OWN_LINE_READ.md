@@ -29,7 +29,7 @@ were loose. The read below keeps both as hem_rows.py has them.
   1.00), the red less blue the same on 16 of 16, the two sides' least the same on 31 of 32 (the one: ours' rough
   left second row, where the recorded print ends at 0.200 W and this read goes on to 0.205).
 - The row's top lies 0.1 to 0.6 px from the recorded step on 15 of 16 rows (2.6 px on ours' film left first row).
-- On ours' own lines the still's top lies 0.5 to 1.5 px off the geometry's line, on the side away from the hem;
+- On ours' own lines the still's top lies 1.0 to 1.5 px off the geometry's line, on the side away from the hem;
   column by column it wanders 0.2 to 0.9 px about its smoothed way, and that way runs 0.0 to 1.0 px end to end.
   As laid and slid differ by 0.02 at most in any number: the own line holds no smear to that.
 - Lines read: 55 to 57 px on seven of ours' rows, 43 px on one, 16 px on one (rough left, first row: few corners
