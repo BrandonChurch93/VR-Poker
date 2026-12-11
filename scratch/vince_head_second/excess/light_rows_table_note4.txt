@@ -1,0 +1,21 @@
+light_rows_table_note4.txt -- note 4, written 10:35:01 PM MT by /root/vince_head_second: a correction of row 2's REACH in light_rows_table.txt (the row
+world.vince.crease-seam, B4816). The table's own words are not reworded; this note stands beside them. No draw, no test; a read on kept stills.
+
+WHAT THE TABLE SAYS: "REACH: the box's keep, yes (my box_red count: 60 and 36 as the page stands, 2,364 and 3,750 with the box moved)."
+WHAT IS MEASURED NOW (print not_met_table.b_box_place.print.txt, blob 8b99fab2b69365567403f9f2f14aa5da717b41fa): on the stills the row's own code
+read in the trial W2 (960 x 540, its camera, the placed heads given), the px that differ between s20 and s00, which mark the place of the lips'
+box (centre 0, -0.102, 0.059; halves 0.036, 0.012, 0.018), lie in x 435..536, y 388..421 at rest on film (2,583 px), x 435..535, y 388..419 on
+rough (2,565 px); at f11 in x 435..537, y 405..440 on film (2,775 px), x 436..537, y 405..438 on rough (2,706 px). Inside the row's mouth box
+(x 420..539, y 300..379): 0 px on both tiers and both poses. Inside its face box (x 340..619, y 100..439): all at rest; all but 8 on film at f11.
+The row's mouthRedPx read the same on s00, s05, s10 and s20 (film 7 and 6, rough 4 and 3); its lipsRG rose on every rung; faceRedPx rose at f11.
+
+THE CORRECTION: my count box_red is taken on my own close still (1280 x 720, 13.3 degrees, patch x 440..839, y 340..659) and is not the row's
+mouthRedPx. With the placed heads the box of mouthRedPx lies over the lips' box and holds none of it. So for row 2:
+  mouthRedPx: reach of a change at the lips, by place: none shown; UNKNOWN for the box at z 0.059 (never read by the row's code).
+  lipsRG: reach yes (its region is in the head's own frame, y -0.115 to -0.075; MEASURED moving with S in W2).
+  faceRedPx: reach yes by place (its box holds the lips' rows; its bar is R/G over 2.2; MEASURED moving at f11 in W2, not at rest).
+  lidMaxRG: reach none by place (MEASURED the same on all four rungs).
+The camera of the row looks at the centre of the bounds of the mesh named head, + 0.005 in y (the test's lines 143 to 145): the lips' rows in the
+still follow the head given. On rough the head given was the export's own by blob; on film the export holds another head, and where the lips lie
+in the row's still with it is UNKNOWN. Whether the row's box was laid for another head's bounds: UNKNOWN (the test's history is not in my clone).
+This note says nothing on what the row should hold; that is the light's and the lead's.
