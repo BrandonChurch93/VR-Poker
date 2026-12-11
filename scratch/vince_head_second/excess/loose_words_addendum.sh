@@ -4,6 +4,7 @@
 # taken by awk (mawk) from the two whole per-still prints black_lip_read.print.txt and black_close_read.print.txt. No python, no still opened, no
 # make, no draw, no build. No number of M or N is changed and neither print is written again. No bar. No line is cut.
 # SECOND FORM: the first form, pushed, had a quote mark inside an awk text and bash would not read it (bash -n said so after the push; it was never run); the mark is now written \047. Nothing else changed.
+# THIRD FORM: the head line said "Reports 277 to 279"; my notes hold only that M and N went in one of Reports 276 to 279; the line now says so. No number changed; the second form's print was not pushed.
 L=/tmp/vh/u1/black_lip_read.print.txt; C=/tmp/vh/u1/black_close_read.print.txt; M=/tmp/vh/excess/not_met_table.black_lip.print.txt; N=/tmp/vh/excess/not_met_table.black_close.print.txt
 for f in $L $C $M $N; do [ -s $f ] || { echo "MISSING $f"; exit 1; }; done
 bad=0; chk () { f=$1; shift; for n in "$@"; do grep -qF -- "$n" $f || { echo "NOT FOUND in $f: $n"; bad=1; }; done; }
@@ -11,7 +12,7 @@ chk $M "where U1 came down toward its bar, the greater part of the px counted as
 chk $N "the close stills read as the seat's did (addendum M)" "black in few columns or none" "in nearly every column" "nearly all are black"
 [ $bad = 0 ] || exit 1
 echo "ADDENDUM W TO THE NOT MET FILE -- written $(TZ=America/Boise date '+%-I:%M:%S %p') MT by loose_words_addendum.sh (pushed before its run). Addenda M and N (reported in"
-echo "Reports 277 to 279) carry words that are not numbers. Here each such word stands quoted with the numbers of its own rows beside it, every still"
+echo "one of Reports 276 to 279; which, I do not read again here) carry words that are not numbers. Here each such word stands quoted with the numbers of its own rows beside it, every still"
 echo "on its own, taken by awk from the two whole per-still prints (black_lip_read.print.txt, $(wc -l < $L) lines, $(wc -c < $L) B, blob $(git -C /home/user/workspace/VR-Poker hash-object $L);"
 echo "black_close_read.print.txt, $(wc -l < $C) lines, $(wc -c < $C) B, blob $(git -C /home/user/workspace/VR-Poker hash-object $C)). No still is opened, nothing is run"
 echo "again, no number of M or N is changed, M's and N's prints stand as they were pushed. A read of words; NO BAR IS OFFERED; no row of the table is"
