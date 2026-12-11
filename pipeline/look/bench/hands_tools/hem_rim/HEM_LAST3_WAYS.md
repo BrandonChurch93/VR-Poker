@@ -32,10 +32,14 @@ Standing on ad2d9f1e: 0.707 to 0.784 at frame 400; 0.753 to 0.790 rough and 0.76
 
 1. The lamp. The edge's turn is dark because of where the lamp stands against the hem. config/look.json is the light
    builder's (rule 9). What lamp the copies' hems want was never read: UNKNOWN. A number for the light builder at most.
-2. Whether (H4n) and (H3n) can both be read inside on any ONE of the copies' eleven cuffs at the pose we draw. Seven of
-   the eleven lie outside one bar or another by 0.001 to 0.103 (HEM_CAUSE_READ.md (5)); the bars' ends come from four
-   copies at their own poses. Which copies hold both bars at once was not put in one table: it is in prints I hold and
-   would be a sum, on the lead's word (B5791 (5): no recorded number measured again without it).
+2. MENDED (I first wrote here that the copies' cuffs holding (H3n) and (H4n) together "was not put in one table". It
+   was: HEM_CAUSE_READ.md (5), read at noon Dec 10. A slip of mine, found on opening that file after this page was first
+   pushed.) By that table the copies hold both at once: the last 3 px at 0.936 or over on 11 of 11 cuffs and the shade at
+   0.360 or over on 10 of 11 (H5 left 0.257, its line by hand); inside both bars on 7 of 11 (three of H4's are over in
+   the last 3 px by 0.011 to 0.076). No form of ours that was read holds the two together at frames 400 and 1500. Why
+   the copies can: the profile across the hem (HT3) has ours under the copies' least on 6 or 7 of its 8 steps from
+   0.035 W in to the edge, by 0.01 to 0.34. What in the copies' picture keeps the edge light over a dark shade (the
+   lamp, the cloth's turn, a painted lip) is not read apart on the copies and cannot be by parts: UNKNOWN.
 3. Film's 0.034 with all four parts off: its holder is UNKNOWN (two further sheets were read by file, 9:16 PM Dec 10).
 4. The left cuff at frame 833: no bar reads it; printed beside.
 5. The last 3 px at frames 833 and 1500 since the afternoon of Dec 10: not read again (B6072 (7)).
