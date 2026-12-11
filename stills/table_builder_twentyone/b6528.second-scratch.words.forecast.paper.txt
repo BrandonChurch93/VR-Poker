@@ -1,0 +1,37 @@
+B6528 (3), THE SECOND SCRATCH OF C: WORDS AND FORECAST, pushed before its first run. 3:06:55 PM MT Dec 11, 2026.
+The table's second builder. Every number MINE, NOT CAST by the first table. Headset: UNKNOWN.
+
+WHAT IT IS. Local commit b504a118e23de52616256be70796bf1e2846e814 on c2e36d6c on ab14c7dc, local branch
+scratch/c-handstep-never-pushed, on no game branch. src/scenes/table/draw.ts alone: against ab14c7dc 33 lines in,
+3 out (b6528.2.scratch-c2.diff.txt); against the first scratch 15 in, 1 out (b6528.2.scratch-c2.over-c1.diff.txt).
+npx tsc --noEmit -p . printed nothing, EXIT 0 (MEASURED).
+
+WHY. The first scratch c2e36d6c took Sal's left hold of the tick before from the table's holdLThen, which poses
+him at that tick in the world of NOW. MEASURED on it (stills b7b1b7e5, b6528.3.cmp.txt, b6528.3.cmp.bycut.txt):
+built less reckoned on the cut +13.66 mm at 31056, -4.59 at 50964, -3.63 at 67220, +2.54 at 37280, 0.11 to 0.14
+on three more; 5 card steps over 50 mm at 31056. RECKONED cause: his chest's yaw of this tick, not of the one
+he was drawn with (15.74 mm at 31056 by the probe's line; B6489 (3) had 15.75 mm).
+
+WHAT IT DOES. Each draw in which Sal's left hold is read for his fan, the hold is kept as it was DRAWN, with the
+tick; the one kept before it is kept beside. On the tick he starts to lay his fan down the card's PLACE in hand
+is taken from the hold drawn on the tick before, when that tick was the last one drawn; else from holdLThen as
+the first scratch did. The card's turn is not changed. Nothing else is changed.
+
+A LIMIT I NAME, not a number: the table's kept holds (thenHoldCache) are written to be "the answer of a question
+with one answer ... so a still is the same whether the night was played to it or stepped to it". This one is
+not: the cut's tick drawn alone, the tick before never drawn, is drawn as the first scratch drew it. Whether a
+row of the table's or of another's reads that is UNKNOWN until the rows are run. In the game a frame that skips
+a tick does the same (UNKNOWN how often; Headset: UNKNOWN).
+
+FORECAST, the same probe on the same night (zz_cut36, seed 2, rough), written before the run:
+ - the built step within 0.05 mm of the reckoned on all 164 cards of the 34 cuts, the cut and the tick after;
+ - on the cut: over 60 mm 0, over 50 mm 0, greatest 41.84 mm (cut 55152, card.8); card.39 at 31056 38.40 mm;
+ - on the tick after: over 60 mm 0, over 50 mm 0, greatest 35.16 mm (cut 31056);
+ - +2 and on as the line: greatest 55.15 mm (cut 57080);
+ - the probe EXIT 0, 1 passed, 195 to 245 s; the table's steps over 60 mm in the night 0.
+DOUBT: the probe must draw every tick once in order for the kept hold to be the tick before's; it reads steps
+tick by tick, so I take it that it does; NOT MEASURED until this run.
+Then, on this build, the lead's order: tests/table.loosesteps.test.ts (forecast 1 passed, 195 to 245 s),
+tests/table.fansteps.test.ts (forecast 6 passed, 280 to 340 s; doubt on its rows at lines 469 and 523),
+tests/table.carryfan.test.ts and tests/table.heldcards.test.ts (forecast all pass; times UNKNOWN), one more
+night (seed 1987), the strip. Both rows stay red by name on the line; no bar moves; nothing named, offered, laid.
