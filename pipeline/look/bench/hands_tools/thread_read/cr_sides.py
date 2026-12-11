@@ -3,7 +3,8 @@
 # both sides alike or on one. A table from a print; no picture opened.
 import re
 names, rows = [], []
-for l in open('/tmp/wp/thr2/t_cloth_rows.txt'):
+import sys
+for l in open(sys.argv[1] if len(sys.argv) > 1 else '/tmp/wp/thr2/t_cloth_rows.txt'):   # the print to read (default: the eight cuffs')
     if ': part' in l: names.append(l.split(':')[0])
     if 'line by line' in l: rows.append([(int(i.split()[0]), float(i.split()[1]), float(i.split()[2]), '<-row' in i) for i in l.split('): ')[1].split(' | ')])
 for n, r in zip(names, rows):

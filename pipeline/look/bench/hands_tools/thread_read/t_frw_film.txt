@@ -1,0 +1,9 @@
+the null picture against the standing one made at noon (tc/film_d035): texels that differ: 0 of 1048576; greatest step 0; rows y -
+texels changed, f035 against the null: texels that differ: 56872 of 1048576; greatest step 41; rows y 835..1017
+texels changed, f050 against the null: texels that differ: 60042 of 1048576; greatest step 62; rows y 834..1019
+texels changed, f065 against the null: texels that differ: 62280 of 1048576; greatest step 87; rows y 834..1019
+the same draw twice (as it stands against after_all_back.png): 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+the null picture fed against as it stands: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+px changed, f035 against as it stands: 2720x1530 px: differ at all 14391; by a step over 8 of 255: 1520; their box: x 936 to 1778, y 1066 to 1209; th
+px changed, f050 against as it stands: 2720x1530 px: differ at all 14928; by a step over 8 of 255: 3660; their box: x 930 to 1784, y 1065 to 1210; th
+px changed, f065 against as it stands: 2720x1530 px: differ at all 15333; by a step over 8 of 255: 5371; their box: x 926 to 1786, y 1065 to 1214; th

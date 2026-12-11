@@ -632,3 +632,12 @@ Four rows carried since the morning, by file read and the records alone (nothing
   run through the row's line. In steps of 255 ours' thread and cloth stand at 0.45 to 0.69 of the copies'.
 - The dark by a row, by sides (the same file, cr_sides.py): on H3 and H4 both sides read 0.70 to 0.89 at 2 and 3 px
   off and the line itself 0.61 to 0.82; on H5 the hem's side alone (0.83, 0.86). Ours hold nothing under 0.93.
+
+## Added 21:43 MT (no row above is taken away)
+
+- The dark through the row's line, on a page fed from /tmp (thread_read/FURROW_PAGE_READ.md; a read, no bar called
+  MET, no row moved; controls 0 texels and 0 px on both tiers). With the cloth's colour darkened through the three
+  rows' own lines at depths 0.35, 0.50, 0.65: rough's lowest line by a row reads 0.82 to 0.84, 0.75 to 0.81, 0.68 to
+  0.77 (the copies 0.59 to 0.81; ours as it stands 0.90 to 0.94); film's 0.89 to 0.92, 0.86 to 0.88, 0.80 to 0.83.
+  Red first: the cuff's median falls 8 to 11 in 100 at 0.65, so the hem's rim and last 3 px rise as numbers while
+  standing still in steps of 255: not a mend of the hem. (T1) by its own measure stays inside its bar at every depth.

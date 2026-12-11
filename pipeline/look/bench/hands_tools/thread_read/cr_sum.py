@@ -2,7 +2,8 @@
 # and how many lines in a run through it lie under 0.95 of the box's cloth (px, W, mm at 69 mm a W); and the rim's highest line.
 import re
 names, Ws, rows = [], [], []
-for l in open('/tmp/wp/thr2/t_cloth_rows.txt'):
+import sys
+for l in open(sys.argv[1] if len(sys.argv) > 1 else '/tmp/wp/thr2/t_cloth_rows.txt'):   # the print to read (default: the eight cuffs')
     if ': part' in l: names.append(l.split(':')[0]); Ws.append(float(re.search(r'W (\d+)', l).group(1)))
     if 'line by line' in l: rows.append([(int(i.split()[0]), float(i.split()[1]), '<-row' in i) for i in l.split('): ')[1].split(' | ')])
 for n, W, r in zip(names, Ws, rows):
