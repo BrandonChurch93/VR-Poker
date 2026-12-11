@@ -1,0 +1,91 @@
+COMMIT bcbbbe7c
+FILE src/capture/api.ts: 997 lines at bcbbbe7c
+FILE src/core/headsetgrade.ts: 86 lines at bcbbbe7c
+FILE src/world/index.ts: 53 lines at bcbbbe7c
+FILE config/look.json: 900 lines at bcbbbe7c
+PART 1, api.ts: the lines that name the graded quad, the tone step and the grade:
+19:import { useHeadsetGrade } from "../core/headsetgrade";
+31:import { gradeNumbers } from "../world";
+91:  /** When true (e.g. ?stats=1 or ?mode=probe), keeps drawing every animation frame before Sit down. Otherwise a live night draws frozen tick 0 once and again only on resize or a picture-changing update (B2353 (2)). */
+167:  // B767 (2): the flat-screen canvas only receives the final graded fullscreen quad (samples are paid for once
+238:  let seatedAgainAt = -1;
+296:   * that tier on the stage. It is built again when the tier in use is no longer the tier it was built at
+308:      // The scene that is no longer drawn gives back its shapes and its programs; a picture shared with the next scene is loaded again when it is used.
+342:    const g = gradeNumbers();
+343:    return { exposure: g.exposure, gain: g.gain, lift: g.lift, saturation: g.saturation, toneCurve: diagnostic === "linear" ? "none" : g.toneCurve };
+360:    // B2099 (2): When drawing from a camera other than the player's eyes, place captions against the drawn camera
+381:      grade: grade(),
+404:   * shutter: the tone curve, the exposure and the grade's gain, lift and saturation run at the end of every
+463:      grade: grade(),
+507:          // "Set my seat again" on the watch (src/hands, watch.seat): the room is placed again from the head now.
+509:          const again = !!world && world.hands.presses.includes("watch.seat") && seatedAgainAt !== world.tick;
+510:          if (again) seatedAgainAt = world.tick;
+512:          if (!xrFrame || !session.frame(xrFrame, again)) {
+727:      // is built again at this tier if it was built at another (B208, 2a).
+799:      // returns none. A draw of 0 calls throws as well: every still ends in the grade's quad drawn to the canvas
+826:    /** Starts the game's state again at tick 0, with a seed and a preset if given. */
+882:        const tone = { mapping: renderer.toneMapping, exposure: renderer.toneMappingExposure };
+890:            renderer.toneMapping = tone.mapping;
+891:            renderer.toneMappingExposure = tone.exposure;
+901:        // (src/core/headsetgrade.ts): the tone curve at the exposure, then gain, lift and saturation, as the
+906:        const g = gradeNumbers();
+907:        useHeadsetGrade(renderer, { exposure: g.exposure, toneCurve: g.toneCurve, gain: [g.gain[0], g.gain[1], g.gain[2]], lift: [g.lift[0], g.lift[1], g.lift[2]], saturation: g.saturation });
+935:      // M45: sat down on a context still lost: the count starts again.
+936:      contextHold.again();
+976:       * drawing a row, no samples and no lens), then the picture is drawn again as it was. Null with no game.
+PART 2, which files of src at bcbbbe7c hold the grade's shader words:
+bcbbbe7c:src/capture/api.ts
+bcbbbe7c:src/core/HANDOVER.md
+bcbbbe7c:src/core/headsetgrade.ts
+bcbbbe7c:src/core/sampler.ts
+bcbbbe7c:src/scenes/sal/built/bench.page.ts
+bcbbbe7c:src/world/README.md
+bcbbbe7c:src/world/look.ts
+bcbbbe7c:src/world/materials.ts
+PART 3, where gradeNumbers is written:
+bcbbbe7c:src/capture/api.ts:31:import { gradeNumbers } from "../world";
+bcbbbe7c:src/capture/api.ts:342:    const g = gradeNumbers();
+bcbbbe7c:src/capture/api.ts:906:        const g = gradeNumbers();
+bcbbbe7c:src/core/HANDOVER.md:2840:| 9cb60ff | Row 5 of kit/REQUESTS.md: `grade()` and the headset's grade read `gradeNumbers()` of src/world; the stand-in men wear `worldMaterial(kind, tier)` and cast and take shadows (
+bcbbbe7c:src/core/HANDOVER.md:2881:- What it does: at a session's start `useHeadsetGrade(renderer, gradeNumbers())` puts the grade at the end of
+bcbbbe7c:src/scenes/donnie/built/bench.page.ts:9:import { gradeNumbers } from "../../../world";
+bcbbbe7c:src/scenes/donnie/built/bench.page.ts:23:renderer.toneMappingExposure = gradeNumbers().exposure;
+bcbbbe7c:src/scenes/sal/built/bench.page.ts:11:import { buildLights, gradeNumbers } from "../../../world";
+bcbbbe7c:src/scenes/sal/built/bench.page.ts:35:  renderer.toneMappingExposure = gradeNumbers().exposure;
+bcbbbe7c:src/world/HANDOVER.md:827:- `src/world/look.ts`: reads the file. `groupGains`, `addGroups`, `liveStrengths`, `gradeNumbers`, `materialNumbers`, `layerPixels`.
+bcbbbe7c:src/world/HANDOVER.md:956:   `gradeNumbers()`): run the three seat stills again and log the patches; most of V1's patches lie on the men.
+bcbbbe7c:src/world/README.md:11:| `look.ts` | Reads `config/look.json`. `addGroups` adds the three baked light groups, each with its strength (`lightGroups.<group>.baked`). `liveStrengths` gives the matching live lights'
+bcbbbe7c:src/world/README.md:252:- The headset path applies the grade's gain, lift and saturation via `useHeadsetGrade` (`src/core/headsetgrade.ts`, called at `src/capture/api.ts:637`, reading `gradeNumbers()`), proven o
+bcbbbe7c:src/world/index.ts:5://   gradeNumbers               exposure, tone curve and grade, in one place
+bcbbbe7c:src/world/look.ts:182:export const gradeNumbers = (): GradeNumbers => ({
+PART 4, config/look.json: the lines that name the grade, the exposure and the tone:
+3:  "exposure": 1.0,
+4:  "toneCurve": "aces",
+119:    "note": "Each group has one number, `baked`, that sets both how strong its baked light is on the room and how strong its live light is on what moves (live = baked times candelaPerBaked), so the two stay together. `strength` is read 
+181:  "grade": {
+182:    "gain": [
+187:    "lift": [
+192:    "saturation": 1
+227:    "note": "The shared materials of src/world (kit/03-METHOD.md, The clay and the cloth). Each has two colours (A, and B where its layer's tone shows), its roughness at A and at B, the size of one repeat of its layer in metres (tileM),
+268:            "tone": 0.12,
+282:            "tone": 0.12
+298:            "tone": 0.0
+358:            "tone": 1
+384:            "tone": 0.5
+410:            "tone": 1
+418:            "tone": 0.3
+434:            "tone": 0.4
+445:            "tone": 0.5
+472:            "tone": 0.25
+483:            "tone": 0.15
+499:            "tone": 0.5
+507:            "tone": 0.3,
+537:            "tone": 0.3
+545:            "tone": 0.4,
+564:            "tone": 0.3
+575:            "tone": 0.4
+610:            "tone": 1
+662:            "tone": 0.6
+670:            "tone": 0.25,
+703:            "tone": 0.5
+739:            "tone": 0.6
