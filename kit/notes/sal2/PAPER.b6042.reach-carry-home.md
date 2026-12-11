@@ -1113,8 +1113,9 @@ read); 4's curl is in a file UNKNOWN to me and the hold's node is the body's; 1 
   arm's two bones and no finger bone (no finger's name stands in it but the knuckle's, line 46).
 - SO, by files: the fingers at the touch are the HOME POSE's fingers (his hand at rest at the table), carried on the arm to the
   keys with the hand levelled. That clip lies in the body's file (made by pipeline/blender/sal; not mine). No file of mine
-  writes a finger there. This agrees with the print: on night 11 he is "idle" at the touch and his hand has the same shape
-  (the hold over the lowest drawn point 37.0 against 31.5 to 33.6).
+  writes a finger there. Beside the print: on night 11 he is "idle" at the touch and the hold stands 37.0 mm over the lowest drawn
+  point, against 31.5 to 33.6 on the other nights: 3.4 to 5.5 mm more, not the same. [The word "the same shape" stood here
+  first; corrected, my slip, said in the 4:27 AM mail.]
 - By the same lines the lift IS run on his right arm in the keys' part: man.ts 2385 to 2387 run it when the plan is no take-off,
   not under the table and not carrying; the keys' plan is none of the three. (Candidate 3, by file; the size stays RECKONED.)
 - UNKNOWN by measure: whether at the touch the home pose stands alone or in a mix (drawAt's `mix` would say; not printed).
