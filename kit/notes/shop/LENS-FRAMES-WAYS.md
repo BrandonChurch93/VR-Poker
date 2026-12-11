@@ -6578,3 +6578,21 @@ What it says.
 - NOT READ: what tips glass.You on the flare's turn 195.
 
 No mend, no place. A measure for the lead's ruling.
+
+## 150. The row for the flare's hold, and what moves the flare: words and forecasts before the runs (3:00 PM MT)
+
+WORDS AND FORECASTS, PUSHED BEFORE THE FIRST RUN OF EITHER. The lead's B6533 (3) and (4), 2:55 PM MT.
+
+1. THE ROW FOR THE FLARE'S HOLD. The lead's B6533 (3): "the row for the flare's hold on scratch alone, six starts, red by name, not offered, not laid". My Mail 448 had withdrawn it, since the fault is section 81's and not a second one; the lead's yes stands, and MEASURED by `rg` over tests/ on scratch/shop_wire_builder-bottlerow no row there asks the hold (the bottle rows and Donnie's row only print it). A found fault with no row gets one.
+- The file: tests/shop.flareheld.test.ts, on scratch/shop_wire_builder-bottlerow alone. One row.
+- The starts, six: the bought flare, the made-up player's right hand, night.later, bought half a second in, the take asked 2 s after it lies asleep; seeds 1, 3, 70 (never held) and 1987, 2, 12 (Donnie's row's three flare starts).
+- The measure: the world's own word for what the right hand holds, on every tick from the asking to 3 s after it.
+- The bar, in words: on some tick of those the hand holds the flare asked for. The 3 s is the lead's own (B6533 (2), (3)). No new number. No time limit set.
+- No standing test or limit is touched. Not offered, not laid, not named to the joiner.
+- THE FORECAST: `npx vitest run --project unit tests/shop.flareheld.test.ts` exits 1, 1 failed of 1; three faults, seeds 1, 3 and 70, each "does not hold the flare", the flare 61.2 to 61.8 mm from where it lay; seeds 1987, 2 and 12 without a fault. Under 30,000 ms. Ground: turn3's print on 1c6baf8b (turn 0: not held in seeds 1 3 70; seeds 1987, 2, 12 held on ticks 35, 41, 44) and section 81; MEASURED, `git diff --stat 1c6baf8b HEAD -- src` on the scratch branch prints nothing, so its src is 1c6baf8b's.
+
+2. WHAT MOVES THE FLARE THOSE 61 MM (B6533 (4)). My notes searched by word first: the print asked.base.txt (sections 104 and 105, MEASURED on 1c6baf8b) has for these three starts: the flare first moves on ticks 25, 26, 21; the table's push on a COPY names it on that tick; the game's record of a hit on it not new on that tick; on the phases' hold tick 61.8, 61.3, 61.2 mm. That read asked a copy of the push and one tick. This asks the table's own marks and rows on every tick to the hold tick.
+- The tool: /tmp/fg/lv/cfg/flare3.mts, scratch, not in the tree, 75 lines, sha256 f4cb83d4bd694d28b927102a0efae1258799e76506efc1e7bd12f257d4bf87aa; parsed, not run. `npx tsx /tmp/fg/lv/cfg/flare3.mts` on 1c6baf8b checked out detached, read only, once, under 1 minute.
+- It prints, a line a tick from the flare's first move to the hold tick: how far it lies and how far it went in the step; whether the push's mark on it is new; the table's rows that name it; its own record of a hit; other things' records naming it. And sums: its way in steps with the push's mark new, and in steps without.
+- THE CONTROL: first move on ticks 25, 26, 21 and 61.8, 61.3, 61.2 mm on the hold tick, as asked.base.txt prints.
+- FORECASTS: F1, the control met in 3 of 3 (ground: the same starts on the same tree). F2, the push's mark on the flare is new on the tick it first moves, 3 of 3 (ground: asked.base, the push on a copy names it on that tick). F3, the greater part of the way is gone in steps with the push's mark new, 3 of 3 (ground: weak; the hand's flat pushes a thing along its way, and section 81 reads these three 0.2 to 0.8 mm short of the grasp's reach, as a thing pushed ahead of the hand would be). F4, no table's row of a hit names the flare before the hold tick, 3 of 3 (ground: asked.base says no hit on the first tick; weak for the later ticks, since the bottle is 22.2 mm off, outline to outline, and is itself pushed in these starts; if a row names the bottle and the flare, F4 falls and I say so).
