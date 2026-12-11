@@ -1,0 +1,12 @@
+l4.words.txt: NOT MET line 4, the far dots on rough. A read by files, by B6011 (5c). Words alone, written 7:18:53 PM MT, Dec 10, before the read. No build, no make, no draw, no trial.
+THE BASE: the rough base carried on scratch, wr2 at b312d975, rough 89529eaa. Its far draw is kept (/tmp/l18/far_wr2.rough.log) and is read as it lies.
+The far eye's records are the ones my far test kept in one draw of 695d329a (b5995, under /tmp alone): the eye, the pose and the head's place at ticks 40, 71, 100, 125. They are the frame's, not the file's.
+THE BARS, as they stand in my file tests/world.donnie.fardots.test.ts and in wr2's pushed words (b5995/wr2.bars.txt, 0a941f69); none new, none moved:
+ the dots: 0 at each tick (today 6, 1, 4, 2); the near class: 0 px at each tick (today 0, 1, 0, 0);
+ a road's own bars beside them, wr2's (a) to (g): no more near class and no more dots than wr2's; 0 open edges more and 0 holes; film byte for byte; 0 px outside the mouth's box on the five stills; no unit row green to red; (g) 0 px ON SKIN at the spoken still.
+THE READ, each tool pushed before its run:
+ 1. t2_dots.py: at each dot px and at the near class px of wr2's kept far log, wr2's file laid at that tick's kept eye and pose, 64 places a px: every triangle of the head's draw the sight line meets,
+    nearest first, with its part (skin, the band, the hollow's own), its facing, and how far behind the nearest skin it stands. So: which triangles and points carry each dot.
+ 2. The roads on the dots and on the 1 px, in one list, each with its cost and what shuts it. A road that moves a point is reckoned with b5995/t2_far.py as it lies (class px at the four ticks, px touched at the four near eyes).
+ 3. The peak's run of 7 px is not read here: it is a line of its own, UNKNOWN to a third eye by B6009 (3), and no reader is asked.
+If no road reads the dots and the near class both at 0 with wr2's bars held, one line says so.
