@@ -1086,3 +1086,29 @@ named above, which moved this folder's FILM lip and no rough.
 Whether any row or ruling asks the two tiers' upper lips to
 stand alike at the laugh: UNKNOWN, not sought yet. Nothing is
 called a fault here and nothing is called MET.
+
+## Sought now: it is in NOT_MET.md already (3:15 PM MT)
+
+The line above left "whether any row asks" not sought. Sought, by
+file: my own NOT_MET.md lines 206 to 250 hold it since Dec 9.
+STATED from there (MEASURED then, not read again now):
+
+- Row B2312 (6), "red by value": the upper lip's band at the
+  laugh's peak, of its rest height, cuts x +6, -6, +15, -15 mm:
+  rough 0.744, 0.752, 0.630, 0.743; film 0.874, 0.857, 0.831,
+  1.094; against 0.90, "the first builder's own bar, not ruled".
+  It reads each tier by itself; it does not ask the tiers alike.
+- The cause is named there: "three steps landed on film alone,
+  each with the rough unchanged (52097c355, 92beef09e,
+  47ee8bddd)... The rough holds no such step."
+- Trial r1 (scratch, rough alone, NOT placed) carried it to the
+  rough: 0.997, 0.872, 0.900, 0.982; 0.90 not reached at -6 mm;
+  sheet m414 read by two readers. It stays scratch; nothing of
+  it is offered here.
+
+So the upper lip standing higher on the roughs and on the join's
+film than on ecafd11e is a KNOWN thing of these papers, twice
+over (his record, my NOT_MET.md). No word search of mine over
+shapes.test.mjs or the .md papers finds a row or ruling that asks
+the two tiers' upper lips alike; a search by words, so UNKNOWN
+whether one stands under other words.
