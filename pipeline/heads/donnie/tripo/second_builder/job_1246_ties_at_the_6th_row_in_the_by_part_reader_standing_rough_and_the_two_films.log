@@ -1,0 +1,33 @@
+start 6:06:12 AM free 2712 MB rough 0ede6f9a film ecafd11e scratch film a4ed93f6 his 0e612e02
+rough exit 0 6:08:26 AM
+films exit 0 6:13:41 AM free 2712 MB
+brows standing_rough his points 13245 ; tie at the 6th row 2203 ; by places not the reader's 97 of those with a tie 14 greatest change mm 0.864
+lids standing_rough his points 12099 ; tie at the 6th row 1873 ; by places not the reader's 185 of those with a tie 78 greatest change mm 2.461
+nose standing_rough his points 9203 ; tie at the 6th row 959 ; by places not the reader's 10 of those with a tie 8 greatest change mm 0.514
+lips standing_rough his points 10341 ; tie at the 6th row 2316 ; by places not the reader's 166 of those with a tie 61 greatest change mm 2.339
+chin standing_rough his points 7235 ; tie at the 6th row 295 ; by places not the reader's 0 of those with a tie 0 greatest change mm 0.0
+ears standing_rough his points 71597 ; tie at the 6th row 5795 ; by places not the reader's 770 of those with a tie 148 greatest change mm 5.482
+hairline standing_rough his points 92324 ; tie at the 6th row 6938 ; by places not the reader's 626 of those with a tie 210 greatest change mm 6.359
+rows / places [('standing_rough', 7765, 6654)] ; rows whose place differs 0
+brows standing_film his points 13245 ; tie at the 6th row 2910 ; by places not the reader's 0 of those with a tie 0 greatest change mm 0.0
+brows scratch_film his points 13245 ; tie at the 6th row 2910 ; by places not the reader's 0 of those with a tie 0 greatest change mm 0.0
+brows the two heads: differ 0 {'touchedByAMovedRow': 0, 'sixPlacesSameRowsNot': 0, 'sixPlacesDiffer': 0, 'sixRowsSame': 0} ; by places: differ 0 ; values the same: the reader's True by places True
+lids standing_film his points 12099 ; tie at the 6th row 1823 ; by places not the reader's 167 of those with a tie 95 greatest change mm 1.379
+lids scratch_film his points 12099 ; tie at the 6th row 1823 ; by places not the reader's 168 of those with a tie 96 greatest change mm 1.379
+lids the two heads: differ 1 {'touchedByAMovedRow': 0, 'sixPlacesSameRowsNot': 1, 'sixPlacesDiffer': 0, 'sixRowsSame': 0} ; by places: differ 0 ; values the same: the reader's True by places True
+nose standing_film his points 9203 ; tie at the 6th row 544 ; by places not the reader's 5 of those with a tie 3 greatest change mm 0.414
+nose scratch_film his points 9203 ; tie at the 6th row 544 ; by places not the reader's 5 of those with a tie 3 greatest change mm 0.414
+nose the two heads: differ 0 {'touchedByAMovedRow': 0, 'sixPlacesSameRowsNot': 0, 'sixPlacesDiffer': 0, 'sixRowsSame': 0} ; by places: differ 0 ; values the same: the reader's True by places True
+lips standing_film his points 10341 ; tie at the 6th row 498 ; by places not the reader's 1 of those with a tie 1 greatest change mm 0.082
+lips scratch_film his points 10341 ; tie at the 6th row 498 ; by places not the reader's 1 of those with a tie 1 greatest change mm 0.082
+lips the two heads: differ 0 {'touchedByAMovedRow': 0, 'sixPlacesSameRowsNot': 0, 'sixPlacesDiffer': 0, 'sixRowsSame': 0} ; by places: differ 0 ; values the same: the reader's True by places True
+chin standing_film his points 7235 ; tie at the 6th row 345 ; by places not the reader's 0 of those with a tie 0 greatest change mm 0.0
+chin scratch_film his points 7235 ; tie at the 6th row 345 ; by places not the reader's 0 of those with a tie 0 greatest change mm 0.0
+chin the two heads: differ 0 {'touchedByAMovedRow': 0, 'sixPlacesSameRowsNot': 0, 'sixPlacesDiffer': 0, 'sixRowsSame': 0} ; by places: differ 0 ; values the same: the reader's True by places True
+ears standing_film his points 71597 ; tie at the 6th row 1450 ; by places not the reader's 50 of those with a tie 9 greatest change mm 2.745
+ears scratch_film his points 71597 ; tie at the 6th row 1454 ; by places not the reader's 51 of those with a tie 8 greatest change mm 2.745
+ears the two heads: differ 1863 {'touchedByAMovedRow': 1862, 'sixPlacesSameRowsNot': 1, 'sixPlacesDiffer': 0, 'sixRowsSame': 0} ; by places: differ 1862 ; values the same: the reader's False by places False
+hairline standing_film his points 92324 ; tie at the 6th row 123 ; by places not the reader's 0 of those with a tie 0 greatest change mm 0.0
+hairline scratch_film his points 92324 ; tie at the 6th row 123 ; by places not the reader's 0 of those with a tie 0 greatest change mm 0.0
+hairline the two heads: differ 0 {'touchedByAMovedRow': 0, 'sixPlacesSameRowsNot': 0, 'sixPlacesDiffer': 0, 'sixRowsSame': 0} ; by places: differ 0 ; values the same: the reader's True by places True
+rows / places [('standing_film', 29044, 26052), ('scratch_film', 29044, 26052)] ; rows whose place differs 20

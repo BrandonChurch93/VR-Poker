@@ -1,0 +1,545 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/ties_at_the_6th_row_in_his_points_to_ours_by_part.py",
+ "toolSha256": "03dc506ec1f132abe4de8826c9efc56a0137bdce855d24c96c46a7518734496f",
+ "readersLinesRun": {
+  "file": "brandons_file_against_a_head_by_part.py",
+  "sha256": "40516058006a5fb92f8f4cebd16261ff2d947a71da41bbe26fd997916c3464a8",
+  "upTo": "res = []"
+ },
+ "says": "the reader's ties on the standing film and on the scratch film a4ed93f6, and the two beside each other; a read on the scratch film calls nothing MET and places nothing",
+ "checkout": {
+  "commit": "578bdeb3445758809b0d02bacb72d6d7fd474267",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "heads": [
+  {
+   "name": "standing_film",
+   "file": "w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "rows": 29044,
+   "places": 26052,
+   "rowsAtAPlaceHeldByAnotherRow": 2992
+  },
+  {
+   "name": "scratch_film",
+   "file": "rhf6.film.glb",
+   "sha256": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b7539",
+   "rows": 29044,
+   "places": 26052,
+   "rowsAtAPlaceHeldByAnotherRow": 2992
+  }
+ ],
+ "theTwoHeadsHoldTheSameRowsAndTriangles": true,
+ "rowsWhosePlaceDiffers": 20,
+ "parts": {
+  "brows": {
+   "hisPoints": 13245,
+   "standing_film": {
+    "tieAtThe6thRow": 2910,
+    "byPlacesNotTheReaders": 0,
+    "ofThoseWithATie": 0,
+    "greatestChangeMm": 0.0,
+    "theReaders": {
+     "median": 0.6,
+     "p95": 3.11,
+     "greatest": 5.15,
+     "over1mm": 4965,
+     "over3mm": 720,
+     "nearestOnDraw": {
+      "head": 13245
+     }
+    },
+    "byPlaces": {
+     "median": 0.6,
+     "p95": 3.11,
+     "greatest": 5.15,
+     "over1mm": 4965,
+     "over3mm": 720,
+     "nearestOnDraw": {
+      "head": 13245
+     }
+    }
+   },
+   "scratch_film": {
+    "tieAtThe6thRow": 2910,
+    "byPlacesNotTheReaders": 0,
+    "ofThoseWithATie": 0,
+    "greatestChangeMm": 0.0,
+    "theReaders": {
+     "median": 0.6,
+     "p95": 3.11,
+     "greatest": 5.15,
+     "over1mm": 4965,
+     "over3mm": 720,
+     "nearestOnDraw": {
+      "head": 13245
+     }
+    },
+    "byPlaces": {
+     "median": 0.6,
+     "p95": 3.11,
+     "greatest": 5.15,
+     "over1mm": 4965,
+     "over3mm": 720,
+     "nearestOnDraw": {
+      "head": 13245
+     }
+    }
+   },
+   "theTwoHeads": {
+    "hisPointsThatDiffer": 0,
+    "distanceDiffers": 0,
+    "drawDiffers": 0,
+    "classes": {
+     "touchedByAMovedRow": 0,
+     "sixPlacesSameRowsNot": 0,
+     "sixPlacesDiffer": 0,
+     "sixRowsSame": 0
+    },
+    "byPlacesHisPointsThatDiffer": 0,
+    "byPlacesValuesTheSame": true,
+    "theReadersValuesTheSame": true
+   }
+  },
+  "lids": {
+   "hisPoints": 12099,
+   "standing_film": {
+    "tieAtThe6thRow": 1823,
+    "byPlacesNotTheReaders": 167,
+    "ofThoseWithATie": 95,
+    "greatestChangeMm": 1.379,
+    "theReaders": {
+     "median": 0.15,
+     "p95": 0.91,
+     "greatest": 2.09,
+     "over1mm": 398,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "eyeball_L": 1303,
+      "eyeball_R": 1229,
+      "head": 9567
+     }
+    },
+    "byPlaces": {
+     "median": 0.14,
+     "p95": 0.9,
+     "greatest": 2.09,
+     "over1mm": 376,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "eyeball_L": 1314,
+      "eyeball_R": 1245,
+      "head": 9540
+     }
+    }
+   },
+   "scratch_film": {
+    "tieAtThe6thRow": 1823,
+    "byPlacesNotTheReaders": 168,
+    "ofThoseWithATie": 96,
+    "greatestChangeMm": 1.379,
+    "theReaders": {
+     "median": 0.15,
+     "p95": 0.91,
+     "greatest": 2.09,
+     "over1mm": 398,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "eyeball_L": 1303,
+      "eyeball_R": 1229,
+      "head": 9567
+     }
+    },
+    "byPlaces": {
+     "median": 0.14,
+     "p95": 0.9,
+     "greatest": 2.09,
+     "over1mm": 376,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "eyeball_L": 1314,
+      "eyeball_R": 1245,
+      "head": 9540
+     }
+    }
+   },
+   "theTwoHeads": {
+    "hisPointsThatDiffer": 1,
+    "distanceDiffers": 1,
+    "drawDiffers": 0,
+    "classes": {
+     "touchedByAMovedRow": 0,
+     "sixPlacesSameRowsNot": 1,
+     "sixPlacesDiffer": 0,
+     "sixRowsSame": 0
+    },
+    "byPlacesHisPointsThatDiffer": 0,
+    "byPlacesValuesTheSame": true,
+    "theReadersValuesTheSame": true,
+    "differingHisPointsToTheNearestMovedRowMm": {
+     "least": 133.1
+    }
+   }
+  },
+  "nose": {
+   "hisPoints": 9203,
+   "standing_film": {
+    "tieAtThe6thRow": 544,
+    "byPlacesNotTheReaders": 5,
+    "ofThoseWithATie": 3,
+    "greatestChangeMm": 0.414,
+    "theReaders": {
+     "median": 0.08,
+     "p95": 0.29,
+     "greatest": 0.91,
+     "over1mm": 0,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 9203
+     }
+    },
+    "byPlaces": {
+     "median": 0.08,
+     "p95": 0.29,
+     "greatest": 0.91,
+     "over1mm": 0,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 9203
+     }
+    }
+   },
+   "scratch_film": {
+    "tieAtThe6thRow": 544,
+    "byPlacesNotTheReaders": 5,
+    "ofThoseWithATie": 3,
+    "greatestChangeMm": 0.414,
+    "theReaders": {
+     "median": 0.08,
+     "p95": 0.29,
+     "greatest": 0.91,
+     "over1mm": 0,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 9203
+     }
+    },
+    "byPlaces": {
+     "median": 0.08,
+     "p95": 0.29,
+     "greatest": 0.91,
+     "over1mm": 0,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 9203
+     }
+    }
+   },
+   "theTwoHeads": {
+    "hisPointsThatDiffer": 0,
+    "distanceDiffers": 0,
+    "drawDiffers": 0,
+    "classes": {
+     "touchedByAMovedRow": 0,
+     "sixPlacesSameRowsNot": 0,
+     "sixPlacesDiffer": 0,
+     "sixRowsSame": 0
+    },
+    "byPlacesHisPointsThatDiffer": 0,
+    "byPlacesValuesTheSame": true,
+    "theReadersValuesTheSame": true
+   }
+  },
+  "lips": {
+   "hisPoints": 10341,
+   "standing_film": {
+    "tieAtThe6thRow": 498,
+    "byPlacesNotTheReaders": 1,
+    "ofThoseWithATie": 1,
+    "greatestChangeMm": 0.082,
+    "theReaders": {
+     "median": 0.15,
+     "p95": 0.75,
+     "greatest": 1.45,
+     "over1mm": 195,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 10341
+     }
+    },
+    "byPlaces": {
+     "median": 0.15,
+     "p95": 0.75,
+     "greatest": 1.45,
+     "over1mm": 195,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 10341
+     }
+    }
+   },
+   "scratch_film": {
+    "tieAtThe6thRow": 498,
+    "byPlacesNotTheReaders": 1,
+    "ofThoseWithATie": 1,
+    "greatestChangeMm": 0.082,
+    "theReaders": {
+     "median": 0.15,
+     "p95": 0.75,
+     "greatest": 1.45,
+     "over1mm": 195,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 10341
+     }
+    },
+    "byPlaces": {
+     "median": 0.15,
+     "p95": 0.75,
+     "greatest": 1.45,
+     "over1mm": 195,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 10341
+     }
+    }
+   },
+   "theTwoHeads": {
+    "hisPointsThatDiffer": 0,
+    "distanceDiffers": 0,
+    "drawDiffers": 0,
+    "classes": {
+     "touchedByAMovedRow": 0,
+     "sixPlacesSameRowsNot": 0,
+     "sixPlacesDiffer": 0,
+     "sixRowsSame": 0
+    },
+    "byPlacesHisPointsThatDiffer": 0,
+    "byPlacesValuesTheSame": true,
+    "theReadersValuesTheSame": true
+   }
+  },
+  "chin": {
+   "hisPoints": 7235,
+   "standing_film": {
+    "tieAtThe6thRow": 345,
+    "byPlacesNotTheReaders": 0,
+    "ofThoseWithATie": 0,
+    "greatestChangeMm": 0.0,
+    "theReaders": {
+     "median": 0.07,
+     "p95": 0.29,
+     "greatest": 0.55,
+     "over1mm": 0,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 7235
+     }
+    },
+    "byPlaces": {
+     "median": 0.07,
+     "p95": 0.29,
+     "greatest": 0.55,
+     "over1mm": 0,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 7235
+     }
+    }
+   },
+   "scratch_film": {
+    "tieAtThe6thRow": 345,
+    "byPlacesNotTheReaders": 0,
+    "ofThoseWithATie": 0,
+    "greatestChangeMm": 0.0,
+    "theReaders": {
+     "median": 0.07,
+     "p95": 0.29,
+     "greatest": 0.55,
+     "over1mm": 0,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 7235
+     }
+    },
+    "byPlaces": {
+     "median": 0.07,
+     "p95": 0.29,
+     "greatest": 0.55,
+     "over1mm": 0,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 7235
+     }
+    }
+   },
+   "theTwoHeads": {
+    "hisPointsThatDiffer": 0,
+    "distanceDiffers": 0,
+    "drawDiffers": 0,
+    "classes": {
+     "touchedByAMovedRow": 0,
+     "sixPlacesSameRowsNot": 0,
+     "sixPlacesDiffer": 0,
+     "sixRowsSame": 0
+    },
+    "byPlacesHisPointsThatDiffer": 0,
+    "byPlacesValuesTheSame": true,
+    "theReadersValuesTheSame": true
+   }
+  },
+  "ears": {
+   "hisPoints": 71597,
+   "standing_film": {
+    "tieAtThe6thRow": 1450,
+    "byPlacesNotTheReaders": 50,
+    "ofThoseWithATie": 9,
+    "greatestChangeMm": 2.745,
+    "theReaders": {
+     "median": 0.1,
+     "p95": 0.64,
+     "greatest": 4.97,
+     "over1mm": 1731,
+     "over3mm": 144,
+     "nearestOnDraw": {
+      "hair": 39373,
+      "head": 32224
+     }
+    },
+    "byPlaces": {
+     "median": 0.1,
+     "p95": 0.64,
+     "greatest": 4.97,
+     "over1mm": 1710,
+     "over3mm": 142,
+     "nearestOnDraw": {
+      "hair": 39386,
+      "head": 32211
+     }
+    }
+   },
+   "scratch_film": {
+    "tieAtThe6thRow": 1454,
+    "byPlacesNotTheReaders": 51,
+    "ofThoseWithATie": 8,
+    "greatestChangeMm": 2.745,
+    "theReaders": {
+     "median": 0.1,
+     "p95": 0.65,
+     "greatest": 4.97,
+     "over1mm": 1745,
+     "over3mm": 122,
+     "nearestOnDraw": {
+      "hair": 39377,
+      "head": 32220
+     }
+    },
+    "byPlaces": {
+     "median": 0.1,
+     "p95": 0.65,
+     "greatest": 4.97,
+     "over1mm": 1725,
+     "over3mm": 120,
+     "nearestOnDraw": {
+      "hair": 39390,
+      "head": 32207
+     }
+    }
+   },
+   "theTwoHeads": {
+    "hisPointsThatDiffer": 1863,
+    "distanceDiffers": 1863,
+    "drawDiffers": 4,
+    "classes": {
+     "touchedByAMovedRow": 1862,
+     "sixPlacesSameRowsNot": 1,
+     "sixPlacesDiffer": 0,
+     "sixRowsSame": 0
+    },
+    "byPlacesHisPointsThatDiffer": 1862,
+    "byPlacesValuesTheSame": false,
+    "theReadersValuesTheSame": false,
+    "differingHisPointsToTheNearestMovedRowMm": {
+     "least": 0.0
+    }
+   }
+  },
+  "hairline": {
+   "hisPoints": 92324,
+   "standing_film": {
+    "tieAtThe6thRow": 123,
+    "byPlacesNotTheReaders": 0,
+    "ofThoseWithATie": 0,
+    "greatestChangeMm": 0.0,
+    "theReaders": {
+     "median": 0.08,
+     "p95": 0.31,
+     "greatest": 2.59,
+     "over1mm": 471,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "hair": 88146,
+      "head": 4178
+     }
+    },
+    "byPlaces": {
+     "median": 0.08,
+     "p95": 0.31,
+     "greatest": 2.59,
+     "over1mm": 471,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "hair": 88146,
+      "head": 4178
+     }
+    }
+   },
+   "scratch_film": {
+    "tieAtThe6thRow": 123,
+    "byPlacesNotTheReaders": 0,
+    "ofThoseWithATie": 0,
+    "greatestChangeMm": 0.0,
+    "theReaders": {
+     "median": 0.08,
+     "p95": 0.31,
+     "greatest": 2.59,
+     "over1mm": 471,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "hair": 88146,
+      "head": 4178
+     }
+    },
+    "byPlaces": {
+     "median": 0.08,
+     "p95": 0.31,
+     "greatest": 2.59,
+     "over1mm": 471,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "hair": 88146,
+      "head": 4178
+     }
+    }
+   },
+   "theTwoHeads": {
+    "hisPointsThatDiffer": 0,
+    "distanceDiffers": 0,
+    "drawDiffers": 0,
+    "classes": {
+     "touchedByAMovedRow": 0,
+     "sixPlacesSameRowsNot": 0,
+     "sixPlacesDiffer": 0,
+     "sixRowsSame": 0
+    },
+    "byPlacesHisPointsThatDiffer": 0,
+    "byPlacesValuesTheSame": true,
+    "theReadersValuesTheSame": true
+   }
+  }
+ }
+}

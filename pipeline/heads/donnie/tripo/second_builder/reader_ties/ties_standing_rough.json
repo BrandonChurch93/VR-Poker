@@ -1,0 +1,239 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/ties_at_the_6th_row_in_his_points_to_ours_by_part.py",
+ "toolSha256": "03dc506ec1f132abe4de8826c9efc56a0137bdce855d24c96c46a7518734496f",
+ "readersLinesRun": {
+  "file": "brandons_file_against_a_head_by_part.py",
+  "sha256": "40516058006a5fb92f8f4cebd16261ff2d947a71da41bbe26fd997916c3464a8",
+  "upTo": "res = []"
+ },
+ "says": "the reader's ties on the standing rough alone",
+ "checkout": {
+  "commit": "578bdeb3445758809b0d02bacb72d6d7fd474267",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "heads": [
+  {
+   "name": "standing_rough",
+   "file": "w7.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "rows": 7765,
+   "places": 6654,
+   "rowsAtAPlaceHeldByAnotherRow": 1111
+  }
+ ],
+ "theTwoHeadsHoldTheSameRowsAndTriangles": false,
+ "rowsWhosePlaceDiffers": 0,
+ "parts": {
+  "brows": {
+   "hisPoints": 13245,
+   "standing_rough": {
+    "tieAtThe6thRow": 2203,
+    "byPlacesNotTheReaders": 97,
+    "ofThoseWithATie": 14,
+    "greatestChangeMm": 0.864,
+    "theReaders": {
+     "median": 1.99,
+     "p95": 4.92,
+     "greatest": 6.24,
+     "over1mm": 9217,
+     "over3mm": 3938,
+     "nearestOnDraw": {
+      "head": 13245
+     }
+    },
+    "byPlaces": {
+     "median": 1.99,
+     "p95": 4.92,
+     "greatest": 6.24,
+     "over1mm": 9213,
+     "over3mm": 3938,
+     "nearestOnDraw": {
+      "head": 13245
+     }
+    }
+   }
+  },
+  "lids": {
+   "hisPoints": 12099,
+   "standing_rough": {
+    "tieAtThe6thRow": 1873,
+    "byPlacesNotTheReaders": 185,
+    "ofThoseWithATie": 78,
+    "greatestChangeMm": 2.461,
+    "theReaders": {
+     "median": 0.27,
+     "p95": 1.43,
+     "greatest": 4.01,
+     "over1mm": 1490,
+     "over3mm": 17,
+     "nearestOnDraw": {
+      "eyeball_L": 1301,
+      "eyeball_R": 1245,
+      "head": 9553
+     }
+    },
+    "byPlaces": {
+     "median": 0.27,
+     "p95": 1.42,
+     "greatest": 2.55,
+     "over1mm": 1475,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "eyeball_L": 1313,
+      "eyeball_R": 1246,
+      "head": 9540
+     }
+    }
+   }
+  },
+  "nose": {
+   "hisPoints": 9203,
+   "standing_rough": {
+    "tieAtThe6thRow": 959,
+    "byPlacesNotTheReaders": 10,
+    "ofThoseWithATie": 8,
+    "greatestChangeMm": 0.514,
+    "theReaders": {
+     "median": 0.18,
+     "p95": 0.81,
+     "greatest": 1.94,
+     "over1mm": 162,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 9203
+     }
+    },
+    "byPlaces": {
+     "median": 0.18,
+     "p95": 0.81,
+     "greatest": 1.94,
+     "over1mm": 162,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 9203
+     }
+    }
+   }
+  },
+  "lips": {
+   "hisPoints": 10341,
+   "standing_rough": {
+    "tieAtThe6thRow": 2316,
+    "byPlacesNotTheReaders": 166,
+    "ofThoseWithATie": 61,
+    "greatestChangeMm": 2.339,
+    "theReaders": {
+     "median": 0.39,
+     "p95": 1.39,
+     "greatest": 2.76,
+     "over1mm": 1481,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 10341
+     }
+    },
+    "byPlaces": {
+     "median": 0.38,
+     "p95": 1.39,
+     "greatest": 2.39,
+     "over1mm": 1450,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 10341
+     }
+    }
+   }
+  },
+  "chin": {
+   "hisPoints": 7235,
+   "standing_rough": {
+    "tieAtThe6thRow": 295,
+    "byPlacesNotTheReaders": 0,
+    "ofThoseWithATie": 0,
+    "greatestChangeMm": 0.0,
+    "theReaders": {
+     "median": 0.18,
+     "p95": 0.58,
+     "greatest": 1.33,
+     "over1mm": 19,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 7235
+     }
+    },
+    "byPlaces": {
+     "median": 0.18,
+     "p95": 0.58,
+     "greatest": 1.33,
+     "over1mm": 19,
+     "over3mm": 0,
+     "nearestOnDraw": {
+      "head": 7235
+     }
+    }
+   }
+  },
+  "ears": {
+   "hisPoints": 71597,
+   "standing_rough": {
+    "tieAtThe6thRow": 5795,
+    "byPlacesNotTheReaders": 770,
+    "ofThoseWithATie": 148,
+    "greatestChangeMm": 5.482,
+    "theReaders": {
+     "median": 0.53,
+     "p95": 4.13,
+     "greatest": 6.83,
+     "over1mm": 21064,
+     "over3mm": 6138,
+     "nearestOnDraw": {
+      "head": 71597
+     }
+    },
+    "byPlaces": {
+     "median": 0.52,
+     "p95": 4.02,
+     "greatest": 6.83,
+     "over1mm": 20745,
+     "over3mm": 5782,
+     "nearestOnDraw": {
+      "head": 71597
+     }
+    }
+   }
+  },
+  "hairline": {
+   "hisPoints": 92324,
+   "standing_rough": {
+    "tieAtThe6thRow": 6938,
+    "byPlacesNotTheReaders": 626,
+    "ofThoseWithATie": 210,
+    "greatestChangeMm": 6.359,
+    "theReaders": {
+     "median": 0.5,
+     "p95": 1.51,
+     "greatest": 7.21,
+     "over1mm": 15807,
+     "over3mm": 317,
+     "nearestOnDraw": {
+      "head": 92324
+     }
+    },
+    "byPlaces": {
+     "median": 0.5,
+     "p95": 1.48,
+     "greatest": 5.8,
+     "over1mm": 15512,
+     "over3mm": 141,
+     "nearestOnDraw": {
+      "head": 92324
+     }
+    }
+   }
+  }
+ }
+}
