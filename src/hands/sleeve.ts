@@ -88,6 +88,8 @@ export const CUFF = {
   /** The band that rides whole, from the wrist up the arm, and the cloth behind it that gathers as it rides, metres. */
   bandM: 0.045,
   blendM: 0.07,
+  /** Where the builder's arch of the left lip is nothing, metres up the arm: the draw forward falls evenly to nothing here (trial, B6087). */
+  archEndM: 0.086,
   /**
    * The cuff's button on the cloth as drawn (clay-pose.ts, seatCuffButton): its underside lies this far under the
    * cloth's face, metres; the face is the cloth within buttonFaceM of its highest point under the button, read

@@ -627,7 +627,7 @@ function splitForearm(rig: ClayHandRig): void {
           let z = place.getZ(i);
           if (what === "cloth") {
             const here = lip.at(place.getX(i), place.getY(i));
-            const share = Math.max(0, Math.min(1, (here - CUFF.lipSideM) / dip)) * (1 - smoothStep((z - here) / CUFF.blendM));
+            const share = Math.max(0, Math.min(1, (here - CUFF.lipSideM) / dip)) * Math.max(0, Math.min(1, 1 - (z - here) / Math.max(1e-6, CUFF.archEndM - here)));
             if (share > 0) {
               z -= share * fill;
               place.setZ(i, z);
