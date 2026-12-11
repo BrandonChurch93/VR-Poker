@@ -803,3 +803,17 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - STILL NOT READ: what moves the thing asked for before the hold tick at the clear places; which hand the game
   sends when no hand is asked; the 30 cells of section 154; why glass.You stands on the quarters' turn 195; what
   tips Donnie's things in the left hand's 8; anything after 3 s; a cloth read at any place.
+
+## Brought up to mail 460 (written 4:28 PM MT, Dec 11, 2026, by the clock)
+
+- WHICH HAND THE GAME SENDS WHEN NO HAND IS ASKED: STATED by the hands' builder by file, through the lead's B6578
+  (3): nothing sends the nearer hand to a bought thing. Not read by me; no file of the hands' opened.
+- THE THING ASKED FOR BEFORE THE HOLD TICK (sections 165, 166): at the bottle rocket's and the flare's clear places,
+  the right hand, it is moved in 86 of 90, flat, with the hand's road, first 6 to 19 ticks before the hold tick
+  with the wrist 118.7 to 138.5 mm off; never held 21 of 90, each with the thing 61.3 mm or more from where it lay.
+  No forecast fell.
+- FOUND FAULT, NOT MENDED, by name: the thing asked for moved before its hold with the take never held; the same
+  at place 1 and at the other clear places of the bottle rocket and the flare.
+- STILL NOT READ: what touches the thing asked for (which part of the hand, the sleeve's cloth); the 30 cells of
+  section 154; why glass.You stands on the quarters' turn 195; what tips Donnie's things in the left hand's 8;
+  anything after 3 s; a cloth read at any place.
