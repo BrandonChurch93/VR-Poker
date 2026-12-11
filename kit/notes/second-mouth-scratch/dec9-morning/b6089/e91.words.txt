@@ -1,0 +1,7 @@
+e91, words before the run. The second mouth's builder, Dec 11, 2026. By logs alone: no make, no draw, no bar. Named in Mail 399 as what I would read next.
+THE QUESTION: film row 10 reads 6 low points on the base (1.19) and at 1.07, and 5 at 1.11. Which px drop the point at 1.11, and how near does the base's own 6 stand to 5?
+READ: the three kept film page logs' own line "lower edge by column" (the last tooth px's y in each column): the base /tmp/s95/page_read.film.log, w11 and w13.
+THE RULE, as the page file has it (its line 541, read): a low point is a column, or a level run of columns, whose y is greater than the y of the column at each side of the run.
+PRINTED (python3 -B e91.py): the y by column from x 198 of the box to the row's end, for each log; the level runs there as (x from, x to, y); and for each low point at the
+  picture's right the two steps that make it (the run's y less the neighbour's at each side), so that a point made by a step of 1 px is named.
+FORECAST: on the base the point at x 221 to 227 stands on a step of 1 px at one side; at 1.11 that step reads 0.
