@@ -918,3 +918,15 @@ is one file, 9b203296, 9,884,148 B, 7 draws, 103 targets in all
 draws; 0 carry a NORMAL. U1 HELD.
 FORECAST U2, before one more copy is read: his film at 900b8e93f
 (where his rough first carried them, by my Y15) carries 0.
+
+## READ: his film at 900b8e93f (4:10 PM MT)
+
+MEASURED by file on a copy, read against his commits: film
+e8d939c5, 9,912,836 B, 7 draws; the head's draw 67 targets, gums
+18, teeth_lower 18; 0 carry a NORMAL. U2 HELD.
+So by his three commits read: his rough carried shape normals
+from 900b8e93f until 9e58ce90f; his film at those commits never
+did. Whether an older film did: not read.
+Forecasts in all: 114 cells, 41 not held, 2 not judged.
+(The three film copies are taken off /dev/shm again; their
+sha256 stand in the records.)
