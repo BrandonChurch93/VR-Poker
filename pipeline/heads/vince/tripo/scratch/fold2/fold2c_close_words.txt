@@ -1,0 +1,49 @@
+fold2c_close_words.txt -- words and forecast BEFORE the second picture and the two paper reads of the lead's B6319 (9:47 AM MT, Dec 11).
+Written by /root/vince_head_second after the clock read 9:52:01 AM MT; root free 1,672 MB, /dev/shm 3,780 MB read in the same command.
+No draw, no make, no film or other head file written. One process at a time, each through the guard, everything under /dev/shm.
+No step starts under 1,640 MB of root. Nothing placed, named, offered or laid. No bar is moved or reworded.
+
+I. THE SECOND PICTURE (B6319 (3)): from the close camera's stills that exist (base: /dev/shm/fold2_sheet/tip, the 2:53 AM draw of the
+   placed film; form C: /dev/shm/fold2c/draw_laugh_formC, the 9:17 AM draw of the scratch file), ticks 18, 60, 70.
+   One PNG, three rows (tick 18, 60, 70), three cells a row: base | form C | the px that differ, marked.
+   Each cell is a CUT of the 1280 x 720 still at DRAWN SIZE (one px a px, nothing scaled): x 320..719, y 400..599. The tool counts
+   the px that differ outside the cut and prints the count (by my earlier print the boxes of the px that differ lie inside it).
+   Base and form C cells: no px of a still changed; marks stand in the margins. Third cell: form C's cut in grey, and on it
+   red = a px whose greatest channel step is over 8 and whose three channels' sum is LOWER in form C (darker),
+   green = over 8 and higher (lighter), blue = a step of 1 to 8.
+   Point 5982 (line 8's greatest) and the six raised points are marked by ticks in the margins of the TICK 60 row alone: their places
+   come from the laugh's record /tmp/vh/pw/laugh.film.json, which the first picture's tool used beside tick 60's still (that the record is tick 60's own is not checked by a tool of mine; on the seat's still at tick 60 the px of the greatest step lies beside 5982's place from that record). At ticks 18
+   and 70 the head stands elsewhere in the still (the boxes of the px that differ lie about 40 and 31 px further left) and I hold no
+   record for them: their place there is UNKNOWN and no mark is drawn rather than a guessed one. This is short of the order's
+   "marked in each"; I name it in the mail.
+   Already MEASURED (not forecast): close stills differ in 1,142 / 1,233 / 1,194 px; over 8: 209 / 242 / 238; greatest step 120 / 100 / 116.
+   FORECAST, written before the tool exists:
+   (k1) of the px with a step over 8, at each of the three ticks over three quarters are darker in form C.
+   (k2) at tick 60 the px over 8 lie as a band along the lower edge of the mouth's opening: in at least 9 of 10 columns that hold
+        any, they span 4 rows or fewer.
+   (k3) at tick 60 the px of the greatest step lies within 15 px of 5982's place (479.51, 539.73) or of 6009's (491.70, 545.64 in form C).
+   (k4) a count the tool prints, as a number beside the lead's own bar and not in its stead: px over 8 at which form C's px is
+        darker than BOTH the px above and the px below it by more than 8 (sum of channels), where the base's px at the same place is
+        not. Forecast: under 20 at each tick (I expect an edge that has moved by a part of a px to 2 px, not a new dark row between
+        two lighter ones).
+   (k5) what I expect the picture to show: in the third cell a thin row of red along the lower lip's rim from one end of the mouth
+        to the other, a few green px at the six raised points' columns; in form C's cell the dark of the mouth's inside reaching up
+        to 2 px lower than in the base along that rim (the 77 lowered points drop up to 0.589 mm; 1 px is 0.362 mm), and the rim up
+        to 2.3 px higher at the six. Whether that reads as a line the base does not have is the lead's to rule; I say nothing on it.
+   Cost: under 6 s, under 300 MB, root 0 to 1 MB, /dev/shm under 2 MB.
+
+II. THE TWO FORMS ON PAPER (B6319 (5)), in memory as form C's moves were laid by read C (fold2_three_reads_3.py, which stays as
+   pushed and is carried whole with two lines added), no file written but the print:
+   FORM D: form C with point 6009 left at the tip's place (its rise 0.8311 mm not laid; the other five rises and the 77 drops as form C).
+   FORM E: form C with point 5982 carried with 6009 (5982 raised by 6009's own 0.8311 mm along the head's up; all else as form C).
+   Read for each: the fold's count over 0.5 mm and its highest; line 8's row B (points, median, over 10, over 20, greatest) and its
+   four greatest by point. The tool's other lines (the teeth px, the stored min and max, rows a file would have to add) come as the
+   carried tool prints them, without a forecast of mine.
+   FORECAST D: fold 1 to 3 of 134 over 0.5 mm, highest between 0.50 and 1.31 mm (6009 serves 6010, 6011, 27839 by the list's own
+        lines; 6011 stands at 0.4800 with the rim raised). Line 8: 25 or 26 over 20; greatest between 72.0 and 77.5 degrees, at 5982
+        (the closed trial, with no rim point raised, read 74.97 there).
+   FORECAST E: fold 0 of 134 over, highest 0.48 mm. Line 8: 25 to 29 over 20; greatest between 66 and 85 degrees, at 5982 or at a
+        point that shares a triangle with it; which way against form C's 77.5: UNKNOWN, I forecast no direction.
+        Whether 5982 has a row in the two shapes, and whether its rise stays inside their stored min and max: UNKNOWN; the tool prints it.
+   Whatever they read, line 8 stays NOT MET by name, and no build of either is made before the lead's word.
+   Cost of each: 60 to 100 s, under 400 MB, root 0 to 1 MB, /dev/shm under 1 MB.
