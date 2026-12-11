@@ -736,3 +736,27 @@ Counted by tool: answered by a record or by file 7; answered in part 8; the lead
 Still UNKNOWN in whole or in part: 4, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 19, 21.
 Every "answered" here is a read of a record or a file; none is
 a draw of today, none calls a row MET, none places a thing.
+
+## No. 17: whose the record's cells are, and a FORECAST by pose (4:31 PM MT)
+
+Whose the cells are (checked by tool against the file as it
+stood at 2c1ff4ebe): the ROUGH's 16 rows are the same cell for
+cell and of the same head 0ede6f9a: HIS. The FILM's 16 rows are
+the same cell for cell, but his were of film c79d6710 and the
+head's sha256 and the checkout were written again by my re-reads
+(efe9e79b6, 378bdef0b) on ecafd11e: the film's cells are his
+numbers, read again by me on the standing film with no change.
+My 4:24 PM mail's "read against his record" holds for rough; for
+film it is his numbers on an older film and mine on this one.
+No. 17 asks which it is on rough: the head's pitch, the jaw's
+drop or the jacket's place. The record holds 16 rows by pose. A
+reader by key, no page, no draw. Forecast:
+- P1: the two rough rows that read 0 are laugh's rows.
+- P2: the largest rough row is at the page's largest downward
+  pitch with the widest speech.
+- P3: by look, the rough's sums rise with the degrees below
+  level: the look held on the player least, the largest
+  downward pitch most.
+- P4: at each pose the row at 70 counts fewer px than at 26.3.
+- P5: the rough's px are of both parts: the body drawn first
+  and the skin first with the body under 2 mm behind.
