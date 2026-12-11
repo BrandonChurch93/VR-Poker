@@ -1,0 +1,38 @@
+shade5830_bars.txt -- the BARS of the scratch trial "shade 5830", written BEFORE any tool of the trial exists and before any file
+of it is made. By /root/vince_head_second; clock read 10:55:28 AM MT, Friday December 11; root free 1,671 MB, /dev/shm 3,780 MB
+(read in the same command). On the lead's B6325 (5): the fold stays NOT MET by name, and I take the next failed name of my own
+list. The name: LINE 16 of the standing NOT MET table (bar P2 of pair_before_shade: lip_shade.py as it stands gives the film file
+back), NOT MET on film by one point, 5830; whether the page lays that face today UNKNOWN (the lead's B6120 (1)).
+Why this name and not another, by my own sheet (needs_sheet_note1.txt): lines 1 to 5, 13, 14 and P2 are toothpick rows, parked;
+7 is a row in the joiner's tree; 8's make is closed; 9 and A9 (c) wait (B6215 (4)); 10 stays by name (B5881 (5)); 11 and 12 need
+a ruling on the light's file; 17 is by its own drawers; 19 to 25 are the faces' owner's; E3 is not mine to mend; G1 to G4 are
+closed; K7 is not ordered. Line 16 is the one left whose step is a make's step on my own file.
+
+WHAT IS KNOWN (MEASURED earlier; the prints named): the placed film (blob 4bcaaff2..., 9,989,532 B) holds point 5830 of the
+head's COLOR_0 at (157, 52, 44), bytes at the 1-based places 1008985, 1008986, 1008987 (line16_point.print); the tree's rule
+shades it (its jawOpen move in y is -3.7716 mm against the rule's edge -4.0 mm) and the factor 0.08 makes (13, 4, 4) of that
+colour, and no other point of the placed film parts from the rule (line16_rule.print). On form C's file with the placed rough
+line16_point.py read the same one point on film and none on rough (fold2c_line16.print, 9:16 AM today).
+
+THE TRIAL, on paper until the lead's word on a make: ONE film file under /dev/shm, the placed film with those three bytes
+written as 13, 4, 4 and nothing else. No byte is added: the file keeps 9,989,532 B (the spare stays 10,468 B). The rough is the
+placed file, not opened for writing. Nothing is committed of the film; nothing placed, named, offered or laid.
+
+THE BARS (each MET or NOT MET; none reworded after its number is read)
+ Q1 (line 16 itself): line16_point.py (as pushed on scratch/vince_head_second-tools, not changed) over a folder holding the made
+    film and the placed rough prints, for film and for rough, "THE RULE SHADES, THE FILE HOLDS UNSHADED: 0 point(s)", "THE RULE
+    KEEPS, THE FILE HOLDS SHADED: 0 point(s)" and "OF THE SKIN BEHIND, ANOTHER COLOUR: 0 point(s)". MET if all six read 0.
+ Q2 (nothing else moved): the made film against the placed film, byte for byte: the same length, 9,989,532 B; the bytes that
+    differ are 3 and no more, at the 1-based places 1008985, 1008986, 1008987, and read 13, 4, 4. MET if so.
+ Q3 (no test worse): the head's test (tests/faces.head.vince.test.ts) on the made film with the placed rough fails the same
+    names as on the placed pair, one for one, and no more (today's log on form C's file read 14 failed | 32 passed | 5 expected
+    fail of 51; that those are the placed pair's names I mailed this morning and do not read again here). MET if the two sets
+    of failed names are one and the same.
+ Q4 (the seat, 1280 x 720, which decides by B5066): the seat's stills of the made film at rest and at the laugh's three kept
+    ticks, each against the still of the placed film at the same tick: px that differ 0. MET if 0 in each of the four.
+ Q5 (the close camera, same four moments): px that differ no more than 8 in each still, every one of them within 6 px of the
+    place where point 5830 falls on that still. MET if so in each of the four.
+NOT A BAR, a count to be mailed with the bars: at the pose with no mouth shape (pw/restb) from the close camera, how many px
+differ (line16_cams.print read 15 of the 64-places in 4 px for 5830's triangles there).
+Order of work if a make is allowed: Q2, then Q1 (both by files, no draw); then Q3; then the draws, one at a time, Q4 and Q5.
+A bar NOT MET is mailed as numbers, with no mend and no second make.
