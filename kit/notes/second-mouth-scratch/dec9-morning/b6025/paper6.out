@@ -36,3 +36,8 @@ PUT RIGHT (9:24:34 PM MT; b6025/rule25.out): the "0 or 1" above left out the rul
  it is written (largest piece, holes filled, grown 2 px), laid on the true read's list: 0, 0, 0, 0 px outside the opening at the four
  ticks, on the old base and on wr2. My copy of the rule gives the file's logged 6, 5, 5, 4 on the still's own list. So the row by
  files would read 0, 0, 0, 0 tonight; the standing row reads 6, 1, 4, 2 after its clauses.
+ADDED (9:28:43 PM MT; b6025/glslope.out): the signs read in the source were run on a blank page. On the swiftshader with 4 samples a strip
+ behind a sheet is drawn where its plane is nearer at the sample's place turned over in x (32 of 32 px), and its control is not (0);
+ Mesa's draws neither (0, 0) and is not blind (32 of 32 on strips before the sheet). So a fourth thing the test could do, words only:
+ (iv) print beside line 4's row whether the GL it ran on turns a sample's depth over in x, by such a blank-page strip (yes on this
+ swiftshader, no on Mesa's): a print, no bar, so a reader sees on which kind of GL the count was taken. I change no test.

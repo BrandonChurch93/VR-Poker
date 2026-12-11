@@ -1,0 +1,33 @@
+Line 4: the signs I read in the swiftshader's source, run on a blank page. A print with its bars worded first; no draw of the game.
+Written at 9:28:43 PM MT Dec 10. Disk 3211 MB. Words and tool first: f63b7eef (first run), 6fc7a704 (second run). Five runs, each under 10 s.
+Nothing made, carried, placed or named. No bar moved. No test changed. No page of the game opened, no file of the tree touched.
+RED FIRST
+1. Line 4 stays NOT MET: the standing row reads 6, 1, 4, 2 on the swiftshader. This print takes no dot away.
+2. Taken without a word, under rule 7. Mail 370 named line 8 as next; I took this first, because it was my own trust line left unrun.
+3. MY MISS in the first words: bars (2) and (3) could be met by a blind tool. (2) IS blind by its making (a strip 0.15 px wide never
+   covers a px's middle with the samples off): its 0 says nothing and I count it as nothing. (3) was put to the second run below.
+4. It is a blank page with six strips, one slope (1 a px), one width. It does not say the game's 13 dots are this; dots17, rule25
+   and the three draws of B6025 (3) speak to that. A card's GL stays UNKNOWN.
+MEASURED (node glslope.mjs <way> <samples> [front]; px of 32 on which each strip shows; browser 159.0.8154.6):
+ THE STRIPS TRULY BEHIND THE SHEET (+0.1)                       A   B   C   D   E   F
+  the swiftshader, 4 samples                                   32   0  32   0   0   0    bar (1) as worded: MET (A, C at 160,96,96: one sample of four)
+  the swiftshader, samples off                                  0   0   0   0   0   0    bar (2): blind by its making, counted as nothing
+  Mesa's llvmpipe, 4 samples                                    0   0   0   0   0   0    bar (3) as worded: MET, and not blind by the line below
+ THE STRIPS TRULY BEFORE THE SHEET (-0.1)
+  Mesa's llvmpipe, 4 samples                                   32  32  32  32  32  32    bar (4) as worded: MET: Mesa's samples lie under all six
+  the swiftshader, 4 samples                                   32   0  32   0  32  32    bar (5) as worded: MET: B and D do not show though before
+IN WORDS
+ On this browser's swiftshader, in a store of 4 samples, a strip that stands behind the sheet at every sample it covers is drawn when
+ its depth plane comes nearer than the sheet at the sample's place turned over in x within the px (A, C); and a strip that stands
+ before the sheet is NOT drawn when the plane at that turned place lies behind it (B, D). Tilted in y the strips are drawn as they
+ truly stand (E, F): no turn in y. Mesa's draws all twelve as they truly stand. That is the read of PixelRoutine.cpp I gave from the
+ source (depth x MINUS the sample's offset, y PLUS), now run: MEASURED on a blank page, no longer by my reading alone.
+ It also says the dots have a twin I had not looked for: a px where a near thing is left out at one sample (B, D). Whether the game's
+ far frame holds such px is UNKNOWN; none of my reads counted them.
+UNKNOWN: a card's GL (the lead's to arrange). Whether the swiftshader's makers hold this a fault: not asked, not searched.
+THE PRINTS
+[glslope] way s, samples asked 4, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","asked":4,"given":4,"complete":true,"err":0,"sheet":[128,128,128],"A":32,"B":0,"C":32,"D":0,"E":0,"F":0,"of":32,"allOff":64,"sampleA":[160,96,96],"sampleC":[160,96,96]}
+[glslope] way s, samples asked 0, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","asked":0,"given":0,"complete":true,"err":0,"sheet":[128,128,128],"A":0,"B":0,"C":0,"D":0,"E":0,"F":0,"of":32,"allOff":0,"sampleA":[128,128,128],"sampleC":[128,128,128]}
+[glslope] way g, samples asked 4, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","asked":4,"given":4,"complete":true,"err":0,"sheet":[128,128,128],"A":0,"B":0,"C":0,"D":0,"E":0,"F":0,"of":32,"allOff":0,"sampleA":[128,128,128],"sampleC":[128,128,128]}
+[glslope] way g, samples asked 4, strips at -0.1, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","asked":4,"given":4,"complete":true,"err":0,"sheet":[128,128,128],"A":32,"B":32,"C":32,"D":32,"E":32,"F":32,"of":32,"allOff":192,"sampleA":[160,96,96],"sampleC":[160,96,96]}
+[glslope] way s, samples asked 4, strips at -0.1, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","asked":4,"given":4,"complete":true,"err":0,"sheet":[128,128,128],"A":32,"B":0,"C":32,"D":0,"E":32,"F":32,"of":32,"allOff":128,"sampleA":[160,96,96],"sampleC":[160,96,96]}
