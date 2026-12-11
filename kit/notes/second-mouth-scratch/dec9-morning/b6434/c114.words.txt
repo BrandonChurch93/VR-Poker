@@ -1,0 +1,12 @@
+c114.words.txt -- written 12:44:35 PM MT Dec 11 (clock read), before the build and before the draw. B6434 (3) opens one read-only draw of the base film if it costs at most 15 minutes. Its cost by c113: 10 min 38 s (12:21:41 PM to 12:32:19 PM), lowest disk 3165 MB, one process. So it is made, once.
+WHAT THE DRAW IS: the base film /tmp/s113/base.film.glb (1b847a62) on bcbbbe7c, c113's lay with ONE print added, read by no row: for each px of the teeth_upper outline that c113's print lays on a triangle, the stored normal's three parts in the file's frame with the page's normal's three parts in the room beside; a head line with each draw's normal matrix. Built by c114.build.py into /tmp/l99/c114lay/mp.ts only. No src line, no number, no bar, no fit key, no test of the branch changed.
+CORRECTION OF MY PAPER rows7.c113.paper.txt, part 3 (c), and of Mail 478's (c), a miss of mine found at 12:44 PM by reading my own copy of the page test (mp.base.ts lines 548 to 582): rows 12 and 13 do NOT cut on R over 127. They read "the row as lit": px with Lum by the page's weights over 100 and green over 0.7 of red, joined to a px of the middle tooth; the dark outward of each end is Lum under a cut (70 for the row). R over 127 is row 1's rule. I wrote (c) from memory.
+FORECAST, before the draw:
+E1. 8 failed, 8 passed; every row keeps its state; red by place 1, 5, 7, 8, 9, 12, 13, 15; no red row new.
+E2. c113's 31 scratch print lines come back to the letter; the new lines are 12 (one head line, 11 px lines), each beginning c114.
+E3. 2379 px carry both normals (every px c113 laid on a triangle).
+E4. The up part of the page's normal gives c113's printed angle within 0.1 degree on every px.
+E5. The stored normal through the head line's normal matrix gives the page's normal within 0.001 a part on every px.
+E6. The draw takes 12 minutes or less; lowest disk 3,150 MB or more; memory over 6,000 MB.
+IF E5 misses, the carry by the stored normal is not sound and the paper says so again.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
