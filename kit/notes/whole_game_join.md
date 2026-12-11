@@ -6469,3 +6469,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### The clip row read by the third reader on 0743e0b4 (clock read 12:45:59 AM MT, Dec 11; disk 1,189 MB free)
 - STATED by the third reader (12:45:46 AM): tests/tools.media alone on his machine, 32 rows, 32 passed; the clip row passed in 21.9 s. Written into the red rows' print. The clip row is no longer NOT READ on this hash (one reading, his). His earlier mail's "37 rows" and its header time are corrected by him: 32 rows; the time was not read from the clock.
 - No count changed (the clip row was never in the 33); no row called MET by me.
+
+### The third reader's END of B6085 (3) to (5) written into the red rows' print (clock read 12:49:34 AM MT, Dec 11; disk 1,187 MB free)
+- STATED by the third reader (END 12:49:02 AM): headset file alone once on 0743e0b4, 8 of 8; the clip row of tests/tools.media passed there (32 of 32); the two falls on 3d532969 set out from his kept logs (fall 1: a document that went away under page.evaluate, then no vrPoker on the page; fall 2: a crashed page process, then a lost browser); cause of both UNKNOWN. His two papers copied unchanged to kit/notes/whole_game_join_tools/third_reader_b6085/.
+- My sum written under it: 33 against 36 by value unchanged; six rows red by turns beside it; the clip row now READ (STATED green, one reading); still NOT READ: the 27 skipped rows and 42 of the 56 unit expected failures by name.
+- Nothing of mine runs; the tip is held; nothing laid.

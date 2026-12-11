@@ -1,0 +1,18 @@
+READINGS OF THE RED-BY-TURNS ROWS, third reader, all MEASURED on this machine (software drawing), each reading alone on the machine.
+A class of their own (B5974 (1)): not inside the reds by value, not with the passed rows; none is called MET; cause UNKNOWN.
+
+tests/engine.headset.test.ts, the two rows:
+ A = "... > starts a session from Sit down, places the room under the emulated head, draws both eyes, reads emulated tracked hands, and ends cleanly"
+ B = "... > M45 in the emulator: a lost context in a session holds the night; after the restore the session's frames and the night go on, and the page's frame writes no fault on the lost context"
+ hash 3d532969e4cbbdee711ac2e2ff9962a75e84be64: whole 1 green (8:38 AM Dec 10); whole 2 RED both (11:46:45 and 11:46:46 AM Dec 10); alone x3 green (1:54 to 2:14 PM Dec 10); whole 3 did not reach the file.
+ hash 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: whole 1 green; whole 2 green; whole 3 green; alone x3 green (5:54 to 6:14 PM Dec 10); alone once more green (12:37:35 to 12:44:12 AM Dec 11, 8 of 8, 395.75 s; A 136.9 s, B 123.1 s); whole 4 (part) did not reach the file.
+ Sum on 0743e0b4: 7 readings, 7 green, 0 red.
+
+tests/page.b3635-reload.test.ts, the three rows:
+ B4478 = "... > film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); ...)"
+ B4561 = "... > film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); ...)"
+ rough = "... > rough: the reload of a seated page is committed within 5 s (...)"
+ hash 3d532969e4cbbdee711ac2e2ff9962a75e84be64: whole 1 green (7:43 to 7:48 AM Dec 10); whole 2 green (10:53 to 10:57 AM Dec 10); whole 3 RED all three (2:17:40, 2:17:56, 2:17:57 PM Dec 10: a crashed page process, then a lost browser).
+ hash 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: whole 1 green; alone x3 green (5:29 to 5:54 PM Dec 10); whole 2 green; whole 3 green; whole 4 (part, ended by order 12:37:21 AM Dec 11) green.
+ Sum on 0743e0b4: 7 readings, 7 green, 0 red. The rough row's printed reload times in those seven: 4.74, 4.82, 4.80, 4.76, 4.87, 4.75, 4.56 s against the bar of 5 s. Green here is a reading, not MET.
+ The film row of the same file is a named red on value in every reading (61.7 to 63.8 s against 5); it is not in this class.

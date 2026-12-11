@@ -1,0 +1,131 @@
+THE TWO FALLS ON 3d532969e4cbbdee711ac2e2ff9962a75e84be64, ON PAPER FROM THE THIRD READER'S KEPT LOGS (B6085 (5))
+Written 12:48:12 AM MT, December 11. Nothing was run for this paper; every line below is copied from a kept log unless marked STATED.
+This is a first line toward a cause, not a cause. The cause of both falls stays UNKNOWN.
+Lines longer than 300 characters are cut at 300. The recorder (rows.mjs, outside the repo) kept, per failed row, the first 15 lines of the error (failed.txt) and the last 60 (failed_full.txt), and the count of lines.
+MEASURED: tests/engine.headset.test.ts and tests/page.b3635-reload.test.ts are the same blobs on 3d532969 and on 0743e0b4 (d7d23c93a1a1403c87acbdc81c74f3301173665a; aa259338aae4e3a2010e681e446ee179424094b3), so line numbers read on the 0743e0b4 checkout hold for 3d532969.
+
+################ FALL 1: the headset rows, whole 2 of 3d532969, 11:46 AM December 10
+File: tests/engine.headset.test.ts. In that reading: 8 rows, 6 passed, 2 failed (browser.plain: '(8 tests | 2 failed) 255966ms').
+
+ROW A: ... > starts a session from Sit down, places the room under the emulated head, draws both eyes, reads emulated tracked hands, and ends cleanly
+MEASURED: failed 11:46:45 AM after 119.884 s; the row's limit 600 s. The whole error is 5 lines (recorder's count), so the first 30 are all of it:
+  | Error: page.evaluate: Execution context was destroyed, most likely because of a navigation
+  | page.evaluate: Execution context was destroyed, most likely because of a navigation
+  |     at settle (/home/user/workspace/VR-Poker/tests/engine.headset.test.ts:300:12)
+  |     at /home/user/workspace/VR-Poker/tests/engine.headset.test.ts:326:25
+  |     at async file:///home/user/workspace/VR-Poker/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+The same row as vitest printed it at the end of the whole (browser.plain 1218-1227):
+  | Error: page.evaluate: Execution context was destroyed, most likely because of a navigation
+  |  ❯ settle tests/engine.headset.test.ts:300:12
+  |     298|     // again, and the page is told (Page.onSessionEnd): it shows "Sit …
+  |     299|     const settle = async (what: "quit" | "end") =>
+  |     300|       page.evaluate(async (how) => {
+  |        |            ^
+  |     301|         const p = how === "quit" ? w2().vrPokerEmulator.quit() : w2().…
+  |     302|         for (let i = 0; i < 50; i++) {
+  |  ❯ tests/engine.headset.test.ts:326:25
+WHAT FAILED BY NAME (MEASURED from the lines above): NOT a value against a bar (no expect was reached), NOT the time limit (119.9 s of 600 s), NOT a lost browser (the next rows of the file ran in the same file: row 7 passed 73.6 s at 11:48:12 AM, row 8 passed 33.9 s at 11:48:49 AM). It is a Playwright error: page.evaluate at line 300 (inside settle), called from line 326, 'Execution context was destroyed, most likely because of a navigation'.
+STATED (my reading of the file): line 326 is 'const ended = await settle("quit")', the first end of the session, where the emulator ends it from outside the page (vrPokerEmulator.quit(), then 50 pumps). The document the evaluate ran in went away while that call was open. What made the document go is UNKNOWN.
+
+ROW B: ... > M45 in the emulator: a lost context in a session holds the night; after the restore the session's frames and the night go on, and the page's frame writes no fault on the lost context
+MEASURED: failed 11:46:46 AM after 0.782 s; the row's limit 600 s. The whole error is 10 lines (recorder's count):
+  | Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'headset')
+  |     at eval (eval at evaluate (:370:30), <anonymous>:1:22)
+  |     at UtilityScript.evaluate (<anonymous>:372:16)
+  |     at UtilityScript.<anonymous> (<anonymous>:1:44)
+  | page.evaluate: TypeError: Cannot read properties of undefined (reading 'headset')
+  |     at eval (eval at evaluate (:370:30), <anonymous>:1:22)
+  |     at UtilityScript.evaluate (<anonymous>:372:16)
+  |     at UtilityScript.<anonymous> (<anonymous>:1:44)
+  |     at /home/user/workspace/VR-Poker/tests/engine.headset.test.ts:372:28
+  |     at async file:///home/user/workspace/VR-Poker/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+The same row as vitest printed it (browser.plain 1232-1240):
+  | Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'headset')
+  |     at eval (eval at evaluate (:370:30), <anonymous>:1:22)
+  |     at UtilityScript.evaluate (<anonymous>:372:16)
+  |     at UtilityScript.<anonymous> (<anonymous>:1:44)
+  |  ❯ tests/engine.headset.test.ts:372:28
+  |     370|     const linesBefore = consoleLines.length;
+  |     371|     await page.click("#sit");
+  |     372|     let state = await page.evaluate(() => (window as unknown as Emulat…
+  |        |                            ^
+WHAT FAILED BY NAME (MEASURED): NOT a value against a bar, NOT the time limit (0.8 s), NOT a lost browser. A TypeError inside the page: 'Cannot read properties of undefined (reading headset)' at line 372.
+STATED (my reading): line 372 is 'page.evaluate(() => window.vrPoker.headset.state())' right after page.click("#sit") at 371; so window.vrPoker was undefined on the page at that moment. This row uses the page row A left; it fell one second after row A. That fits a page that had just taken a new document and had not yet set vrPoker; it is a fit, not a proof.
+
+THE MACHINE AT THAT FALL (MEASURED, atfall.txt written by the recorder at 11:46:45 AM): load average 4.14, 3.61, 3.63; memory available 5,425 MB; no swap; dmesg's last line is from boot+21576 s (hrtimer), nothing of that minute; Chrome processes alive (largest 721,876 kB and 579,820 kB, 2 min 10 s old). The whole ran alone on the machine (one file at a time by the tree's config, STATED).
+READINGS OF THESE TWO ROWS: on 3d532969: whole 1 green, whole 2 RED (this fall), alone three times green. On 0743e0b4: wholes 1, 2, 3 green, alone four times green. One red in twelve readings on these two hashes (the file is the same blob on both). Cause UNKNOWN; none is called MET.
+
+################ FALL 2: the reload rows, whole 3 of 3d532969, 2:17 PM December 10
+File: tests/page.b3635-reload.test.ts. In that reading: 5 rows, 1 passed (B4837, 0.17 s, 2:15:05 PM), 4 failed. STATED (my reading): one browser is launched in beforeAll for the whole file (line 318: launch(...)); the failure's own log names it: '<launched> pid=17200'.
+
+ROW 2, the film reload row (named; red on value in every reading on this machine): failed 2:17:31 PM after 146.063 s, limit 600 s. Whole error 4 lines:
+  | AssertionError: expected 63.388 to be less than or equal to 5
+  | AssertionError: expected 63.388 to be less than or equal to 5
+  |     at /home/user/workspace/VR-Poker/tests/page.b3635-reload.test.ts:379:32
+  |     at async file:///home/user/workspace/VR-Poker/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+WHAT FAILED BY NAME: a value against a bar, 63.388 s against 5 s, at 379:32. This is the named red, not part of the fall.
+
+ROW 3, B4478: ... > film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); ...)
+MEASURED: failed 2:17:40 PM after 9.584 s; limit 900 s. Whole error 5 lines:
+  | Error: page.waitForFunction: Target crashed 
+  | page.waitForFunction: Target crashed 
+  |     at leave (/home/user/workspace/VR-Poker/tests/page.b3635-reload.test.ts:432:18)
+  |     at async /home/user/workspace/VR-Poker/tests/page.b3635-reload.test.ts:468:18
+  |     at async file:///home/user/workspace/VR-Poker/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+WHAT FAILED BY NAME (MEASURED): NOT a value against a bar (no expect was reached), NOT the time limit (9.6 s of 900 s). Playwright's 'page.waitForFunction: Target crashed' at line 432 (inside leave), called from 468.
+STATED (my reading): 468 is 'const film = await leave("film")', the first of the two tiers; 432 is the wait for the Sit button on a page just opened (goto at 431), before any press and before any reload. 'Target crashed' is Playwright's word for the page's own process dying; the browser itself still answered then (the next row began in it).
+THE MACHINE AT THAT LINE (MEASURED, atfall.txt 2:17:40 PM): load average 3.85, 3.27, 3.24; memory available 6,246 MB; no swap; dmesg nothing of that minute; Chrome processes: pid 17237 at 676,364 kB (2 min 36 s old), pid 17200 at 202,444 kB, and pid 17909, 9 s old, with 0 kB (STATED: a process with no memory left to it, as one that has ended and is not yet collected; it was 9 s old and the row had run 9.6 s).
+
+ROW 4, B4561: ... > film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); ...)
+MEASURED: failed 2:17:56 PM after 16.191 s; limit 900 s. The error is 299 lines (recorder's count). Kept: lines 1-15 and lines 240-299. Lines 16-239 were NOT kept, so the first 30 lines cannot be given whole; given instead, said plainly: the first 15 and the last 15.
+Lines 1-15:
+  | Error: page.waitForFunction: Target page, context or browser has been closed
+  | Browser logs:
+  | 
+  | <launching> /home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-w
+  | <launched> pid=17200
+  | [pid=17200][err] [17200:17222:1210/211504.736772:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+  | [pid=17200][err] [17200:17222:1210/211504.738473:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+  | [pid=17200][err] [17200:17222:1210/211504.738512:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+  | [pid=17200][err] [17200:17218:1210/211504.742026:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+  | [pid=17200][err] [17200:17218:1210/211504.742053:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+  | [pid=17200][err] [17200:17218:1210/211504.742090:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+  | [pid=17200][err] [17200:17218:1210/211504.742130:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+  | [pid=17200][err] [17200:17218:1210/211504.742150:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+  | [pid=17200][err] [17200:17218:1210/211504.742163:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+  | [pid=17200][err] [17200:17218:1210/211504.743332:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+Lines 285-299 (the last 15):
+  | [pid=17200][err] [17238:17267:1210/211744.459414:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  | [pid=17200][err] [17238:17267:1210/211744.460729:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  | [pid=17200][err] [17238:17267:1210/211745.370784:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  | [pid=17200][err] [17238:17267:1210/211745.371421:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  | [pid=17200][err] [17238:17267:1210/211746.770249:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  | [pid=17200][err] [17238:17267:1210/211746.770771:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  | [pid=17200][err] [17238:17267:1210/211748.894607:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  | [pid=17200][err] [17238:17267:1210/211748.895279:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  | [pid=17200][err] [17238:17267:1210/211752.201129:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  | [pid=17200][err] [17238:17267:1210/211752.202671:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  | [pid=17200][err] [17238:17267:1210/211756.413211:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  | [pid=17200][err] [17238:17267:1210/211756.414415:ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+  |     at built (/home/user/workspace/VR-Poker/tests/page.b3635-reload.test.ts:566:18)
+  |     at async /home/user/workspace/VR-Poker/tests/page.b3635-reload.test.ts:614:18
+  |     at async file:///home/user/workspace/VR-Poker/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+MEASURED of the kept last 60 lines: 57 are Chrome's own stderr 'net/socket/ssl_client_socket_impl.cc:946 handshake failed; returned -1, SSL error code 1, net_error -100', stamped 21:15:37.97 to 21:17:56.41 UTC (2:15:37 to 2:17:56 PM MT), then 3 stack lines. Whether such lines are also written in a green reading is UNKNOWN (Playwright prints the browser's log only on a failure of this kind).
+WHAT FAILED BY NAME (MEASURED): NOT a value against a bar, NOT the time limit (16.2 s of 900 s). A LOST BROWSER: 'page.waitForFunction: Target page, context or browser has been closed' at line 566 (inside built), called from 614.
+STATED (my reading): 614 is 'const film = await built("film")'; 566 is again the wait for the Sit button on a page just opened (goto at 565), before any press.
+
+ROW 5, the rough reload row: ... > rough: the reload of a seated page is committed within 5 s (...)
+MEASURED: failed 2:17:57 PM after 0.005 s; limit 600 s. Whole error 5 lines:
+  | Error: browser.newContext: Target page, context or browser has been closed
+  | browser.newContext: Target page, context or browser has been closed
+  |     at async read (/home/user/workspace/VR-Poker/tests/page.b3635-reload.test.ts:341:21)
+  |     at async /home/user/workspace/VR-Poker/tests/page.b3635-reload.test.ts:622:14
+  |     at async file:///home/user/workspace/VR-Poker/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+WHAT FAILED BY NAME (MEASURED): NOT a value against a bar (no reload was timed; no value exists for this reading), NOT the time limit. A LOST BROWSER: 'browser.newContext: Target page, context or browser has been closed' at 341 (inside read), called from 622.
+
+THE MACHINE AFTER THE BROWSER WAS LOST (MEASURED, keep_b4478_1417.txt, 2:17:56 PM): load average 3.50, 3.23, 3.23; memory available 6,919 MB of 7,957; no swap; Chrome processes alive 0; /dev/shm 3,979 MB free of 3,979; / 7,048 MB free; dmesg's last line from boot+21576 s, no killer line, nothing of that minute. The busiest processes then: falcon-sensor 2.8 %, the run's own node 1.4 % and 0.5 %.
+ORDER OF THE FALL (MEASURED from the stamps): 2:15:04 PM browser pid 17200 launched; 2:17:31 film row red on value (146 s); 2:17:40 the page's process of the next row crashed 9.6 s into it (Target crashed); 2:17:56 the browser was closed under the row after it, 16.2 s into it; 2:17:57 the last row found no browser. So by name: first a crashed page process, then a lost browser, in that order, 16 s apart. Why the page process crashed and why the browser went are UNKNOWN: memory was not short by any print I hold (6,246 MB and 6,919 MB available), the kernel log is silent, /dev/shm was empty after.
+The whole went on after it (lid-rim 2:20:45 PM and lower-lip-step 2:23:08 PM fell on their named values in a new browser) and was ended by order at 2:25 PM with 3 of 83 files ended.
+READINGS OF THE THREE ROWS (B4478, B4561, rough): on 3d532969: whole 1 green, whole 2 green, whole 3 RED (this fall). On 0743e0b4: wholes 1, 2, 3 and the part whole 4 green, alone three times green (rough reload 4.74, 4.82, 4.80, 4.76, 4.87, 4.75, 4.56 s against 5; never called MET). Cause UNKNOWN; none is called MET.
+
+WHAT THE TWO FALLS SHARE AND DO NOT (MEASURED): neither is a value against a bar; neither is a time limit; fall 1 kept its browser (a document went away under a call), fall 2 lost a page process and then the browser. Both came in a whole and none came in a reading alone (fall 1: 57 minutes into whole 2, which began 10:49 AM; fall 2: 2 min 36 s after the browser of whole 3's first file was launched, the whole having begun 2:15:03 PM). In the green readings of the same rows on 3d532969 the times were: B4478 98.3 and 100.3 s, B4561 229.3 and 227.8 s, rough 23.5 and 23.3 s; headset row A 138.3 s, row B 126.4 s. Load average was 3.5 to 4.1 on 4 cores at both. Nothing here names a cause.
