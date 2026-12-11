@@ -1,0 +1,6 @@
+teeth_upper: points 154; shapes of the peak in the draw: ['mouthSmileLeft', 'mouthSmileRight']; shape normals in the file: False; COLOR_0: (154, 4)
+the middle 24 mm of the row (|x| < 12 mm), 38 points; biting edge at y -90.79 mm; front part n.z over 0.3 alone:
+   0 to  2 mm over the edge:    9 points; colour 0.862; normal up 0.041, front 0.833; z 23.09 mm
+   2 to  4 mm over the edge:    4 points; colour 0.918; normal up 0.587, front 0.720; z 25.37 mm
+   4 to  6 mm over the edge:    3 points; colour 0.835; normal up 0.492, front 0.599; z 22.96 mm
+  12 to 16 mm over the edge:    6 points; colour 0.036; normal up 0.580, front 0.639; z 24.65 mm

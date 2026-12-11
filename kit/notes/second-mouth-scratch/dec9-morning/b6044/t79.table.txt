@@ -14,8 +14,9 @@ Words and kept files alone; nothing made, nothing drawn. MEASURED and STATED nam
    the notch's lowest column). Barred: closed by name; B5368.
  6 Rough row A, 16 columns. THE FIRST MOUTH'S BUILDER'S (pipeline/mouth/make_piece.py, the model). MEASURED in the model; whose STATED by the lead (B5957 (5)).
  7 The page's rows.
-   Rough 1, 137 px: THE HEAD'S 130 (the lip's under side), STATED by the page's log. The 7 teeth px: PUT RIGHT TODAY: not my paint. By the log they read 41.5 as lit and 145.4
-     with the paint alone against a limit of 70; with no shade at all they reckon to about 64. So between the teeth's normals (mine; barred, B5368) and lights.ts: UNKNOWN.
+   Rough 1, 137 px: THE HEAD'S 130 (the lip's under side), STATED by the page's log. The 7 teeth px: PUT RIGHT TODAY, twice. Not my paint by the log (145.4 with the paint
+     alone, limit 70). Not my normals, MEASURED 12:40:51 AM MT (n79.out): the normal's up part at the roots 0.580 against 0.587 at 2 to 4 mm over the edge. So the page's light at
+     the lip's under edge: which part of it UNKNOWN; not my files. My first reckoning (about 64 with no shade) is not to be leaned on: the lit still is tone mapped.
    Rough 2: as line 6. Rough 4, level run: MINE (upperRow.edgeByTier names film alone), barred, closed by name (B5368, B5485 (1)).
    Rough 9, low points: THE MODEL'S (make_piece.py), MEASURED on the model before any fit. Barred: B5640.
    Rough 10, one low point of 4 columns: UNKNOWN between my knob upperRowWideIn.rough, the model and the eye (it turns with the eye, MEASURED). No step reckons it met;
