@@ -1,0 +1,21 @@
+b6321a.words.txt -- words and forecast before the run of b6321a.py (B6321 (4)(a) and (b)). No draw, nothing made, no bar, no fit key, no paint. Written 9:54:22 AM MT Dec 11 (clock read).
+
+SAID FIRST, a line I left out of Mail 461: the prints of c109 were of the peak's page (the weights of LAUGH_PEAK: rows 1 to 14), not of the hold's (LAUGH_HOLD: rows 15 and 16). The px rows and the depths 1158 to 1186 mm are the peak's. B6321 (2) and (4) write "at the hold". The sum is run at rest, at the peak and at the hold, each named.
+
+WHAT IS READ: /tmp/s113/base.film.glb (sha256 starts 1b847a62), the head draw alone: its places, its _PART marks, its 67 shapes; and the two lines of weights in the page's test file at bcbbbe7c.
+
+THE POINTS: the least point of the triangle drawn at the first lit px of each row of px in c109: left 1333, 1556, 1559, 1703, 1702; right 2106, 1664, 1732, 1755, 1756, 1834, 1979, 1980. 13 points. They are least points of triangles, not the px themselves.
+
+THE LIP LINE: the loop the page's hold rows use: points of mark 0 that share their rest place with a point of a mark over 0. Its two corners: least and greatest rest x. A loop point is upper if its rest y is over the line through the two corners, else lower.
+
+THE NAME'S RULE (my own, no bar): upper lip = over the corners' line at its rest x, between the corners' rest x, at most 10 mm from the lip line at rest; lower lip = the same under the line; cheek = beyond its corner's rest x; else far skin. The 10 mm is my number. The mm and the hops are printed beside so the head's builder can name them by his own rule.
+
+THE SUM: at each pose the point's place by the file's shapes at the page's weights; the nearest triangle of the piece (any point of a mark over 0, in the head draw) behind it and before it on the head's own forward line (the file's +z). This is NOT the eye's ray: the head's place in the room is not in the file. The eye stands on the head's forward line at 1221 mm, so the two lines lie close; by how much they part is UNKNOWN. The draw's own per px numbers at the peak are the check.
+
+FORECAST:
+F1. (b) No point of the piece carries mark 0: the points of mark 0 are one block from point 0, 11731 of them (14107 points after the fit less 2376 of the piece).
+F2. Names: no point is named upper lip. At least 8 of 13 are named lower lip; the rest cheek.
+F3. The points of the highest rows of px (1333 left; 2106 and 1664 right) stand within 2 hops of the lip line.
+F4. At the hold the piece lies behind at least 10 of the 13 points on the forward line, by 0.5 to 30 mm.
+F5. At the peak the sum's mm (over the mids of the triangles) holds the draw's per px number within 3 mm for at least 9 of 13 points. The draw's: 1333: 14; 1556: 0.7 to 1.5; 1559: 23.2; 1703: 24 to 26; 1702: 27.4; 2106: 18.7; 1664: 13.0; 1732: 13.9; 1755: 15.5; 1756: 19.4; 1834: 0.9; 1979: 2.3 to 2.9; 1980: 3.8.
+F6. At each pose the lip line's points and the piece's points of the same rest place stand under 0.1 mm apart.
