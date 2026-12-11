@@ -11,9 +11,10 @@ import type { ManName } from "../game/events";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
 import { eyesOf } from "../scenes/table/layout";
-import { isManName } from "./catalog";
+import { isManName, secondsToTicks } from "./catalog";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
 import { lensOf, manInLens } from "./printpicture";
+import { flightStaysOverTheTop, ROCKET_FLIGHT } from "./rocket";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
@@ -545,7 +546,12 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         }
         break;
       case "bottle_rocket":
-        if (inFlame && !mem.on.has(id)) {
+        // NOT HEARD UNLESS THE FLIGHT IT WOULD START STAYS OVER THE TABLE'S TOP (the lead's B6040 (2);
+        // src/shop/rocket.ts, flightStaysOverTheTop). Asked of the thing's own pose in world.things on this step:
+        // the engine takes that same pose for its word of the launch. A rocket that is not let is not
+        // remembered as lit: brought, still in the flame, to where its flight stays over the top, it launches.
+        // Nothing tells the player why it does not go: no sound and no word (the lead's, UNKNOWN in the headset).
+        if (inFlame && !mem.on.has(id) && flightStaysOverTheTop(thing, secondsToTicks(ROCKET_FLIGHT.seconds))) {
           mem.on.add(id);
           out.push({ item: "bottle_rocket", kind: "launch", thing: id });
         }

@@ -72,8 +72,8 @@ const finite4 = (v: unknown): v is Quat => Array.isArray(v) && v.length >= 4 && 
  * rocket to the floor by the seat; launched from there its path ran under the table and came up through the top
  * (38 ticks, the lowest 752.0 mm under the rail's top; tests/shop.rocketflight.test.ts).
  * A PRESS is a script's or a gag's (src/shop/system.ts, handlePress). The hands' own launch is no press: a rocket
- * held in the lit lighter's flame (src/shop/hears.ts, worksHeard) goes to the engine as it did; this guard does
- * not read it.
+ * held in the lit lighter's flame (src/shop/hears.ts, worksHeard) is not read by this guard; it has its own,
+ * flightStaysOverTheTop below.
  */
 export const rocketLiesOnTheFelt = (world: Readonly<World> | null | undefined, id: string | null): boolean => {
   const list = world?.things?.list;
@@ -226,6 +226,40 @@ export const rocketPoseAt = (r: ShopRocket, tick: number): RocketPose => {
   // Come down, it lies flat, its nose the way it went.
   const q = tick >= r.until ? noseTo(rocketHeading(r)) : u < edge ? slerp(r.from.q, flying, u / edge) : flying;
   return { phase: tick >= r.until ? "ended" : "flight", p, q };
+};
+
+/**
+ * THE GUARD ON A LAUNCH FROM THE HAND (the lead's B6040 (2), Dec 10, 2026: "not heard unless the flight it would
+ * start stays over the top"). True when the flight a rocket would make from the pose `from` has, on every tick
+ * from the one after the launch to the flight's end (`span` ticks), no point of its solid that is over the felt
+ * or the rail under that top. It is the rows' own measure (tests/shop.rocketflight.test.ts,
+ * tests/shop.rocketlow.test.ts) asked before the launch and not after it, with the rows' own numbers and none of
+ * its own: the table's top is the table's word (groundAt), the solid is the rod along its middle line at 281
+ * places less its half thickness, and 1e-6 m is given for the sums. The guard and the rows are one measure, so
+ * the guard is never looser than they are.
+ * Found (scratch nights, the wrists scripted): held to the flame beside the seat under the top, the rocket flew
+ * up through the rail (35 ticks, the lowest 532.2 mm under); held above the top far behind the seat, it came
+ * down through the table at the flight's end (23 ticks, the lowest 842.6 mm under), which a rule that asks only
+ * where the launch starts does not stop.
+ * A pose that is not whole is not let. src/shop/hears.ts (worksHeard) asks it of the thing's own pose in
+ * world.things on the step of the launch, which is the pose the engine takes for its word on that same step.
+ */
+export const flightStaysOverTheTop = (from: { readonly p: Vec3; readonly q: Quat }, span: number): boolean => {
+  if (!from || !finite3(from.p) || !finite4(from.q) || !Number.isFinite(span) || !(span > 0)) return false;
+  const r: ShopRocket = { thing: "", since: 0, until: span, from: { p: from.p, q: from.q } };
+  const half = Math.max(...KINDS.bottle_rocket.size) / 2;
+  const thick = Math.min(...KINDS.bottle_rocket.size) / 2;
+  for (let tick = 1; tick <= span; tick++) {
+    const pose = rocketPoseAt(r, tick);
+    const axis = turned(pose.q, NOSE);
+    for (let i = 0; i <= 280; i++) {
+      const s = -half + (2 * half * i) / 280;
+      const ground = groundAt(pose.p[0] + axis[0] * s, pose.p[2] + axis[2] * s);
+      if (ground.name !== "felt" && ground.name !== "rail") continue;
+      if (pose.p[1] + axis[1] * s - thick - ground.y < -1e-6) return false;
+    }
+  }
+  return true;
 };
 
 /**
