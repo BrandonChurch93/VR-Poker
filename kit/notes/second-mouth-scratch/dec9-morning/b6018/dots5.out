@@ -1,0 +1,347 @@
+B6018 (2), the dots' read by files, wr2 rough 89529eaa. Printed 8:18:11 PM MT Dec 10. Words and bar first: b6018/dots5.words.txt (0ab4bd48). Tool: b6018/t2_dots5.py (8c8ad787).
+MEASURED: python3 t2_dots5.py /tmp/t2d/gl /tmp/l18/wr2.rough.glb /tmp/s113/base.rough.glb /tmp/l17/far_keep /tmp/l25/farlog.wr2.out /tmp/l25/dots2.out
+RED FIRST
+ THE GUESS DOES NOT HOLD, on either way of laying the four samples.
+ Bar (ii) is NOT MET: at every dot px the carried colour and the inside colour are the same colour (0 px of 13 differ; control 0 of 13).
+ Why, from the files: the dots are counted on flat-colour stills. The head's draw there has no picture's place (maskhead.py takes TEXCOORD_0 off),
+ no colour picture and no light (unlit, baseColorFactor 1,1,1,1). Every sample of every dot px is owned by an all-skin triangle that faces the eye
+ (52 of 52); its three points hold 128,128,128, so its plane gives 128,128,128 inside and past its edge alike.
+ Bar (i) alone is met: dot px with the middle outside a sample's owner 6 of 13, control 3 of 13 (as written); 6 of 13, control 2 of 13 (y turned
+ over). The middle lies outside by 0.02 to 0.22 px at the dots.
+ So a colour carried past a triangle's edge does not make these dots. What does: UNKNOWN. Not read here: whether the DEPTH is carried the same way
+ (l4.out D7: carried 1 px past its edge the hidden triangle's plane stands before the skin at 11 of 13 dots). That is a guess, not a read.
+ Print only, the lit picture, where no dot is counted: on the head as shipped the carried picture's place lies at most 0.3 texels from the inside
+ one (1024 x 1024 picture), and the two texels are the same texel at every sample read.
+ A find beside it, on none of my lists: at control px 451,358 (tick 71) an all-skin triangle seen from behind is the nearest at 2 samples of 4
+ (triangles 1090, 3842). The flat-colour stills draw it in both stills alike; the page as shipped draws no backs.
+ TRUST: the teeth nodes are laid as the records' file poses them; the laying is t2_dots.py's (at most 3.5 mm from the records' posed points);
+ which way up the GL lays the samples is UNKNOWN; a middle 0.02 px outside an edge is nearer than this laying can tell.
+(3) is not opened (the guess does not hold). (4) is next: the far-dots file's draw with 2 samples and with 8, counts alone.
+
+THE COUNTS PER PX
+dot px, samples whose owner does not hold the middle (as written | y turned over), and by how far the middle lies outside (px):
+  tick  40 px 503,400  0 | 0
+  tick  40 px 504,404  2 | 1   outside by 0.11 to 0.11 px; shipped head, carried picture's place at most 0.1 texels off
+  tick  40 px 505,409  0 | 0
+  tick  40 px 506,413  0 | 0
+  tick  40 px 507,418  1 | 1   outside by 0.22 to 0.22 px; shipped head, carried picture's place at most 0.1 texels off
+  tick  40 px 508,422  0 | 0
+  tick  71 px 448,358  2 | 1   outside by 0.08 to 0.08 px; shipped head, carried picture's place at most 0.1 texels off
+  tick 100 px 618,424  0 | 0
+  tick 100 px 502,454  0 | 0
+  tick 100 px 511,455  2 | 1   outside by 0.17 to 0.17 px; shipped head, carried picture's place at most 0.1 texels off
+  tick 100 px 520,456  2 | 2   outside by 0.02 to 0.02 px; shipped head, carried picture's place at most 0.0 texels off
+  tick 125 px 690,365  0 | 0
+  tick 125 px 617,419  1 | 2   outside by 0.10 to 0.10 px; shipped head, carried picture's place at most 0.1 texels off
+control px, samples whose owner does not hold the middle (as written | y turned over), and by how far the middle lies outside (px):
+  tick  40 px 506,400  0 | 0
+  tick  40 px 507,404  0 | 0
+  tick  40 px 508,409  0 | 0
+  tick  40 px 509,413  0 | 0
+  tick  40 px 510,418  0 | 0
+  tick  40 px 511,422  0 | 0
+  tick  71 px 451,358  1 | 0   outside by 0.33 to 0.33 px; shipped head, carried picture's place at most 0.2 texels off
+  tick 100 px 621,424  0 | 0
+  tick 100 px 505,454  0 | 0
+  tick 100 px 514,455  0 | 0
+  tick 100 px 523,456  0 | 0
+  tick 125 px 693,365  2 | 4   outside by 0.09 to 0.15 px; shipped head, carried picture's place at most 0.2 texels off
+  tick 125 px 620,419  1 | 1   outside by 0.30 to 0.30 px; shipped head, carried picture's place at most 0.3 texels off
+owners of the samples, dot px, as written: head (skin) 52
+owners of the samples, dot px, y turned over: head (skin) 52
+owners of the samples, control px, as written: head (skin seen from behind 2, head (skin) 50
+owners of the samples, control px, y turned over: head (skin seen from behind 1, head (skin) 51
+
+THE TOOL'S OWN PRINT
+the shipped head's colour picture: 1024 x 1024 texels
+tick 40, dot px 503,400: drawn [196, 201, 178] against [208, 191, 191]; one sample of four would be [160, 231, 139]
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3818 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3818 (skin) parts 0 0 0, middle inside
+tick 40, dot px 504,404: drawn [196, 201, 178] against [208, 191, 191]; one sample of four would be [160, 231, 139]
+   samples as written: middle outside the owner at 2 of 4
+      0.375 0.125: head triangle 3818 (skin) parts 0 0 0, middle OUTSIDE by 0.11 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [214, 112, 110] against [214, 112, 110]
+      0.875 0.375: head triangle 3818 (skin) parts 0 0 0, middle OUTSIDE by 0.11 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [214, 112, 110] against [214, 112, 110]
+      0.125 0.625: head triangle 6405 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 6405 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 1 of 4
+      0.375 0.875: head triangle 6405 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 6405 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 6405 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3818 (skin) parts 0 0 0, middle OUTSIDE by 0.11 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [214, 112, 110] against [214, 112, 110]
+tick 40, dot px 505,409: drawn [196, 201, 178] against [208, 191, 191]; one sample of four would be [160, 231, 139]
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3806 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3806 (skin) parts 0 0 0, middle inside
+tick 40, dot px 506,413: drawn [196, 201, 178] against [208, 191, 191]; one sample of four would be [160, 231, 139]
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3806 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3806 (skin) parts 0 0 0, middle inside
+tick 40, dot px 507,418: drawn [196, 201, 178] against [208, 191, 191]; one sample of four would be [160, 231, 139]
+   samples as written: middle outside the owner at 1 of 4
+      0.375 0.125: head triangle 3817 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3820 (skin) parts 0 0 0, middle OUTSIDE by 0.22 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [220, 122, 119] against [220, 122, 119]
+      0.125 0.625: head triangle 3817 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3817 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 1 of 4
+      0.375 0.875: head triangle 3817 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3820 (skin) parts 0 0 0, middle OUTSIDE by 0.22 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [220, 122, 119] against [220, 122, 119]
+      0.125 0.375: head triangle 3817 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3817 (skin) parts 0 0 0, middle inside
+tick 40, dot px 508,422: drawn [196, 201, 178] against [208, 191, 191]; one sample of four would be [160, 231, 139]
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3820 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3820 (skin) parts 0 0 0, middle inside
+tick 40, control px 506,400
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 1162 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 1162 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 1162 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 1162 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 1162 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 1162 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 1162 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 1162 (skin) parts 0 0 0, middle inside
+tick 40, control px 507,404
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3818 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3818 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3818 (skin) parts 0 0 0, middle inside
+tick 40, control px 508,409
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3806 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3806 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3806 (skin) parts 0 0 0, middle inside
+tick 40, control px 509,413
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 1117 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 1117 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 1117 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 1117 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 1117 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 1117 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 1117 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 1117 (skin) parts 0 0 0, middle inside
+tick 40, control px 510,418
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3820 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3820 (skin) parts 0 0 0, middle inside
+tick 40, control px 511,422
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3820 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3820 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3820 (skin) parts 0 0 0, middle inside
+tick 71, dot px 448,358: drawn [220, 202, 202] against [208, 191, 191]; one sample of four would be [256, 235, 235]
+   samples as written: middle outside the owner at 2 of 4
+      0.375 0.125: head triangle 6367 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 6367 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3840 (skin) parts 0 0 0, middle OUTSIDE by 0.08 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [220, 129, 128] against [220, 129, 128]
+      0.625 0.875: head triangle 3840 (skin) parts 0 0 0, middle OUTSIDE by 0.08 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [220, 129, 128] against [220, 129, 128]
+   samples y turned over: middle outside the owner at 1 of 4
+      0.375 0.875: head triangle 3840 (skin) parts 0 0 0, middle OUTSIDE by 0.08 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [220, 129, 128] against [220, 129, 128]
+      0.875 0.625: head triangle 6367 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 6367 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 6367 (skin) parts 0 0 0, middle inside
+tick 71, control px 451,358
+   samples as written: middle outside the owner at 1 of 4
+      0.375 0.125: head triangle 6367 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 6367 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 1090 (skin, seen from behind) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3842 (skin, seen from behind) parts 0 0 0, middle OUTSIDE by 0.33 px; plane's colour at the middle [0, 255, 255], at the nearest inside place [0, 255, 255] (the same); shipped head, print only: carried picture's place 0.2 texels from the inside one, texel [199, 128, 122] against [199, 128, 122]
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 1090 (skin, seen from behind) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 6367 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 6367 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 6367 (skin) parts 0 0 0, middle inside
+tick 100, dot px 618,424: drawn [220, 176, 201] against [208, 191, 191]; one sample of four would be [256, 131, 231]
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3985 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3985 (skin) parts 0 0 0, middle inside
+tick 100, dot px 502,454: drawn [220, 202, 202] against [208, 191, 191]; one sample of four would be [256, 235, 235]
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 5913 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 5913 (skin) parts 0 0 0, middle inside
+tick 100, dot px 511,455: drawn [220, 202, 202] against [208, 191, 191]; one sample of four would be [256, 235, 235]
+   samples as written: middle outside the owner at 2 of 4
+      0.375 0.125: head triangle 3871 (skin) parts 0 0 0, middle OUTSIDE by 0.17 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [218, 148, 138] against [218, 148, 138]
+      0.875 0.375: head triangle 3871 (skin) parts 0 0 0, middle OUTSIDE by 0.17 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [218, 148, 138] against [218, 148, 138]
+      0.125 0.625: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 5913 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 1 of 4
+      0.375 0.875: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3871 (skin) parts 0 0 0, middle OUTSIDE by 0.17 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [218, 148, 138] against [218, 148, 138]
+tick 100, dot px 520,456: drawn [220, 202, 202] against [208, 191, 191]; one sample of four would be [256, 235, 235]
+   samples as written: middle outside the owner at 2 of 4
+      0.375 0.125: head triangle 1152 (skin) parts 0 0 0, middle OUTSIDE by 0.02 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.0 texels from the inside one, texel [217, 147, 137] against [217, 147, 137]
+      0.875 0.375: head triangle 1152 (skin) parts 0 0 0, middle OUTSIDE by 0.02 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.0 texels from the inside one, texel [217, 147, 137] against [217, 147, 137]
+      0.125 0.625: head triangle 6425 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 6425 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 2 of 4
+      0.375 0.875: head triangle 6425 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 1152 (skin) parts 0 0 0, middle OUTSIDE by 0.02 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.0 texels from the inside one, texel [217, 147, 137] against [217, 147, 137]
+      0.125 0.375: head triangle 6425 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 1152 (skin) parts 0 0 0, middle OUTSIDE by 0.02 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.0 texels from the inside one, texel [217, 147, 137] against [217, 147, 137]
+tick 100, control px 621,424
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3985 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3985 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3985 (skin) parts 0 0 0, middle inside
+tick 100, control px 505,454
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 5913 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 5913 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 5913 (skin) parts 0 0 0, middle inside
+tick 100, control px 514,455
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3871 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3871 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3871 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3871 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3871 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3871 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3871 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3871 (skin) parts 0 0 0, middle inside
+tick 100, control px 523,456
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 1152 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 1152 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 1152 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 1152 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 1152 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 1152 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 1152 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 1152 (skin) parts 0 0 0, middle inside
+tick 125, dot px 690,365: drawn [220, 202, 202] against [208, 191, 191]; one sample of four would be [256, 235, 235]
+   samples as written: middle outside the owner at 0 of 4
+      0.375 0.125: head triangle 3891 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 3891 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 3891 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 3891 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 0 of 4
+      0.375 0.875: head triangle 3891 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 3891 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 3891 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 3891 (skin) parts 0 0 0, middle inside
+tick 125, dot px 617,419: drawn [220, 176, 201] against [208, 191, 191]; one sample of four would be [256, 131, 231]
+   samples as written: middle outside the owner at 1 of 4
+      0.375 0.125: head triangle 4049 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 6459 (skin) parts 0 0 0, middle OUTSIDE by 0.10 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [217, 136, 129] against [217, 136, 129]
+      0.125 0.625: head triangle 4049 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 4049 (skin) parts 0 0 0, middle inside
+   samples y turned over: middle outside the owner at 2 of 4
+      0.375 0.875: head triangle 4049 (skin) parts 0 0 0, middle inside
+      0.875 0.625: head triangle 6459 (skin) parts 0 0 0, middle OUTSIDE by 0.10 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [217, 136, 129] against [217, 136, 129]
+      0.125 0.375: head triangle 4049 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 6459 (skin) parts 0 0 0, middle OUTSIDE by 0.10 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [217, 136, 129] against [217, 136, 129]
+tick 125, control px 693,365
+   samples as written: middle outside the owner at 2 of 4
+      0.375 0.125: head triangle 3891 (skin) parts 0 0 0, middle OUTSIDE by 0.09 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [220, 124, 125] against [220, 124, 125]
+      0.875 0.375: head triangle 1243 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 1243 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 1244 (skin) parts 0 0 0, middle OUTSIDE by 0.15 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.2 texels from the inside one, texel [220, 124, 125] against [220, 124, 125]
+   samples y turned over: middle outside the owner at 4 of 4
+      0.375 0.875: head triangle 1244 (skin) parts 0 0 0, middle OUTSIDE by 0.15 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.2 texels from the inside one, texel [220, 124, 125] against [220, 124, 125]
+      0.875 0.625: head triangle 1244 (skin) parts 0 0 0, middle OUTSIDE by 0.15 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.2 texels from the inside one, texel [220, 124, 125] against [220, 124, 125]
+      0.125 0.375: head triangle 3891 (skin) parts 0 0 0, middle OUTSIDE by 0.09 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [220, 124, 125] against [220, 124, 125]
+      0.625 0.125: head triangle 3891 (skin) parts 0 0 0, middle OUTSIDE by 0.09 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.1 texels from the inside one, texel [220, 124, 125] against [220, 124, 125]
+tick 125, control px 620,419
+   samples as written: middle outside the owner at 1 of 4
+      0.375 0.125: head triangle 6459 (skin) parts 0 0 0, middle inside
+      0.875 0.375: head triangle 6459 (skin) parts 0 0 0, middle inside
+      0.125 0.625: head triangle 6459 (skin) parts 0 0 0, middle inside
+      0.625 0.875: head triangle 6468 (skin) parts 0 0 0, middle OUTSIDE by 0.30 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.3 texels from the inside one, texel [216, 138, 130] against [216, 138, 130]
+   samples y turned over: middle outside the owner at 1 of 4
+      0.375 0.875: head triangle 6468 (skin) parts 0 0 0, middle OUTSIDE by 0.30 px; plane's colour at the middle [128, 128, 128], at the nearest inside place [128, 128, 128] (the same); shipped head, print only: carried picture's place 0.3 texels from the inside one, texel [216, 138, 130] against [216, 138, 130]
+      0.875 0.625: head triangle 6459 (skin) parts 0 0 0, middle inside
+      0.125 0.375: head triangle 6459 (skin) parts 0 0 0, middle inside
+      0.625 0.125: head triangle 6459 (skin) parts 0 0 0, middle inside
+== (d) THE COUNTS
+samples as written: dot px with the middle outside an owner 6 of 13 (samples 10 of 52); control px 3 of 13 (samples 4 of 52); px where the carried colour differs from the inside colour: dots 0, control 0
+   bar (i) more dot px than control px: yes; bar (ii) the carried colour nearer the dot's colour than the inside colour at the dot px so counted: NO (the two colours are the same at every one) -> the guess DOES NOT HOLD on this way
+samples y turned over: dot px with the middle outside an owner 6 of 13 (samples 8 of 52); control px 2 of 13 (samples 5 of 52); px where the carried colour differs from the inside colour: dots 0, control 0
+   bar (i) more dot px than control px: yes; bar (ii) the carried colour nearer the dot's colour than the inside colour at the dot px so counted: NO (the two colours are the same at every one) -> the guess DOES NOT HOLD on this way
