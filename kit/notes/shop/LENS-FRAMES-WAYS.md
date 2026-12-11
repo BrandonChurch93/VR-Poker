@@ -6058,3 +6058,27 @@ MEASURED (`npx tsx /tmp/fg/lv/cfg/donnie49.mts` on 1c6baf8b, exit 0, 35 s, error
 **Where the bottle's fault stands on 1c6baf8b, by the reads of sections 118 to 130.** In the right hand's take of the quarters or the flare the bottle lies tipped in 93 of 900 starts: moved by the hand's push in 86, by the struck glass in 7. Sent away, it tips Donnie's roll in 89 and strikes and tips Donnie's glass in 49. Not mended. No row reads Donnie's things.
 
 **Limits.** As section 129 said. Whether roll.Donnie.0 carried the tipped mark at the asking is not read. "Tipped" is the table's mark alone; nothing is said of a look. Nothing named, offered or laid. No mend is opened.
+
+## 131. In words, forecast first: on f0aca6de's own ticks, would road (b)'s line pass the bottle by where the hand's flat reaches it (1:24 PM MT)
+
+Section 126's forecast of a tree holding f0aca6de and d6e4e1a5 leaned on two things. Section 128 measured the first (f0aca6de's 100 are the hand's push). The second stays STATED: that from over the pinch point stays within road (b)'s measure of the bottle wherever the hand's flat reaches it. A read on f0aca6de alone can ask it without a tree holding both. Named to the lead in Mail 440 as a default of mine ("say no and I stop"). Read-only, no branch, f0aca6de checked out detached, once. No merge; nothing built.
+
+The tool: `/tmp/fg/lv/cfg/pinch100.mts` (scratch, not in the tree, 99 lines, sha256 6eb06875ada5b0ee2e0d1cc360fbed140a67f67d5cff069342a8e03ba17cd9d3; parsed, not run). It reads f0aca6de's 100 starts from bottle900's print on that tree and starts each as bottle900.mts does. On each tick from the asking to the tick before the hold tick, with the bottle taken AS IT STOOD AT THE ASKING, it reads two copies of mine:
+
+- a copy of the test by which the table's pushWith says the hand's flat reaches a thing (src/scenes/table/queries.ts lines 829 to 849 on f0aca6de), on the table's own record of the hand before and after the step, with the table's own two numbers (HAND_FLAT);
+- a copy of road (b)'s one line (d6e4e1a5): the hand's pinch point after the step to the bottle's middle, less the greater of its radius and half height, against the hands' reach (handsTuning.grabReachM).
+
+It also reads whether roll.Donnie.0 carries the tipped mark at the asking (the limit left in section 130).
+
+THE CONTROL of the first copy: on the first tick the push's mark on the bottle is new (the table's own pushWith reached it; the bottle stood in its place until then) my copy says the flat reaches the bottle, and on every tick before that one it says it does not.
+
+`npx tsx /tmp/fg/lv/cfg/pinch100.mts` on f0aca6de.
+
+Forecasts.
+
+- L1, the control (medium trust; a copy of mine): met in 100 of 100.
+- L2 (medium trust): on the first tick the push's mark is new, road (b)'s line would pass the bottle by in 100 of 100.
+- L3 (low to medium trust): in at least 95 of the 100, every tick to the tick before the hold tick on which the flat reaches the standing bottle is passed by.
+- L4 (medium trust): roll.Donnie.0 carries the tipped mark at the asking in 0 of the 100.
+
+**What it can and cannot say.** If L2 and L3 are met, the second lean of section 126's forecast is carried by two copies of mine on f0aca6de, one with a control; it is still not a count on a tree holding both, and the forecast stays a forecast. It reads to the tick before the hold tick alone. It takes the hand's way as f0aca6de leads it with the bottle pushed; whether the source would lead the hand another way past a bottle that stayed is not read. The bar does not move on it. Nothing named, offered or laid. No mend is opened.
