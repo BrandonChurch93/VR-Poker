@@ -1,0 +1,545 @@
+ADDENDUM X TO THE NOT MET FILE -- written 7:50:11 PM MT by page_steps_addendum.sh. The sum the lead asked in B6014 (2): the page's colour step and
+tone curve, as src/core/sampler.ts and config/look.json write them, run backward on the kept lit stills of the placed pair (85a2bb58) at the
+join's C rest, close view and seat view, rough and film, and forward on the kept unlit values. A read by files and kept stills alone: no make,
+no draw, no build, no test. NO BAR IS MOVED AND NO ROW IS CALLED MET; line 11 stays NOT MET by name on placed film and placed rough. No file of
+the tree is changed. No word is said on how a still reads to the eye. All MEASURED by the four runs below unless marked.
+
+PART 1. THE FOUR LINES THAT B6014 (3) AND (4) ASK, in words, each number checked by this script to stand in the outputs below:
+1. THE FALL OF q WITH BRIGHTNESS: MEASURED, by the backward read (d) (named after the first run was read; the words say so): in set OVER, from the
+   dimmest to the brightest step of 20 px or more, the lit q less the unlit q falls by -6.9 (close rough), -6.5 (close film), -5.1 (seat rough),
+   -4.9 (seat film). With the colour step alone taken back the fall is -6.4, -6.0, -4.8, -4.6. With the tone curve taken back too it is -0.6,
+   -0.7, -0.4, -0.4. So the fall comes with the TONE CURVE and not with the colour step (gain 1.13, 0.93, 0.93).
+2. THE FORWARD MODEL (c), E1: it does NOT explain my read by E1's words. FULL's greatest distance from the measured is 13.4 with a white light
+   and 20.8 with the lamp's colour (close rough); 13.4 and 20.7 (close film); 12.5 and 19.2 (seat rough); 12.7 and 19.3 (seat film); the words
+   asked within 1.0. The model takes a px as its unlit colour times one light. Beside it, by (d): the px taken back through both steps stands
+   UNDER its own unlit q, at the dimmest and at the brightest such step, by -8.5 and -9.2 (close rough), -8.5 and -9.1 (close film), -8.7 and
+   -9.1 (seat rough), -8.8 and -9.2 (seat film). So before the two steps the px is already less red than its unlit colour by those numbers.
+   WHY (the light's colour, or what else the page adds before its last pass) is NOT read: UNKNOWN.
+   (SECOND FORM of this writer: word 2 said "the bar of the words" and "by about that at every brightness"; E1 is no bar, and the numbers now
+   stand in place of "about"; done before any print of it was pushed; no number changed, nothing run again.)
+3. THE RED BAND, E2: at the CLOSE view its middle is 8.0 px on the lit still, 7.0 px with the colour step taken back, 1.0 px with the curve
+   taken back too (rough); 7.0, 6.0, 0.0 (film). By E2's words the band COMES WITH the steps: with the curve; it does not stand before them.
+   At the SEAT view the rule brought by 6.05 (not the reader of record) reads a middle of 0.0 px on the lit still itself, both tiers, so E2 is
+   not read there: UNKNOWN.
+4. For B6014 (4), in one line: by this sum the red band over the lips' line at the close view comes with the page's tone curve (the aces of
+   src/core/sampler.ts at config/look.json's exposure 1.0); those files are not mine, I mend nothing there, and whose it is the lead rules.
+NOT UNDONE, as the words say: the 8-bit rounding; the cuts to 0..1 (no px of the columns' rows met one: taken back whole 27710 of 27710 at
+the close view and 784 of 784 at the seat's, both tiers); the mean of the tier's samples and the lens's blur, which stand before the curve.
+That the kept stills were drawn through this pass with these numbers is STATED by the files' words; this sum did not test it.
+
+PART 2. THE WORDS, whole, as pushed before the tool (first form) and before the tool's second form (second form): 69 lines, 8411 B
+page_steps_words.txt -- THE WORDS OF THE SUM page_steps_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS AND BEFORE ANY NUMBER OF IT IS READ.
+Asked by the lead in B6014 (2). By /root/vince_head_second. A read by files and kept stills alone: no make, no draw, no build, no test. It writes
+prints alone. It rules nothing, moves no bar, calls no row met. No file of the tree is changed; config/look.json and src/core/sampler.ts are READ.
+
+WHERE THE STEP LIVES (read by me in the tree at 85a2bb58, text read, MEASURED as a read of text): src/core/sampler.ts holds the page's last pass:
+  c = max(sum of the samples, 0); c = aces(c) [color *= exposure / 0.6; inputMat; RRTAndODTFit; outputMat; clamp 0..1] when the curve is "aces";
+  c = c * gain + lift; luma = dot(c, (0.2126, 0.7152, 0.0722)); c = mix(luma, c, saturation); out = toSrgb(clamp(c, 0, 1)).
+  config/look.json holds the numbers: "exposure" 1.0, "toneCurve" "aces", "grade": gain 1.13, 0.93, 0.93; lift 0, 0, 0; saturation 1.
+  src/core/headsetgrade.ts writes the same sums for a headset session; the page's stills go by sampler.ts (STATED by headsetgrade.ts's own head lines).
+  That my kept stills were drawn through this pass with these numbers is STATED by those files' words; the tool checks it only so far as part (c) does.
+
+WHAT THE SUM TAKES IN: the kept lit stills of the placed pair at the join's C rest, close view and seat view, rough and film (four stills,
+  /tmp/vh/joinrest/L_C_<tier>/vince_<tier>_{close,seat}_rest.png); the placed head files in the tree; the kept pose; the unlit drawn colour of all
+  that shows of the head, the kinds, the columns and each column's line px exactly as lit_shift_close.py (close) and seat_kinds_read.py (seat) make
+  them (their own lines, taken from their files at run time, from their imports to their first print); the numbers of config/look.json; the
+  constants of sampler.ts, which the tool asserts to stand in that file letter for letter before it uses them.
+
+RUN BACKWARD, px by px (each is a rule on one px): toSrgb (by its inverse); saturation (about the luma, which the step keeps); lift and gain;
+  outputMat (by its inverse); RRTAndODTFit (each channel a quotient of two squares: the root that is not negative); inputMat (by its inverse); the
+  exposure / 0.6.
+NOT RUN BACKWARD AND LEFT OUT, said plainly: (1) the 8-bit rounding of the still (each channel within half a step of 255; not undone); (2) the three
+  cuts to 0..1 (a channel that stands at 0 or 255 in the still, or leaves 0..1 on the way back, cannot be taken back: such px are COUNTED and left
+  out of part (c)'s like, and in part (b) they keep the value the inverse gives with the cut value); (3) the mean of the tier's samples over the px,
+  the lens and the shutter: it stands BEFORE the curve, so a px taken back is that mean itself, and the lens's blur is not undone; (4) any glow:
+  I find none in sampler.ts (the tool prints a count of the words bloom and glow in that file).
+
+WHAT IT GIVES OUT, one view and one tier a run (rough before film; the close view before the seat's):
+ (a) THE PX TAKEN BACK: three pictures beside the LIT STILL as it stands:
+       G = the colour step alone taken back (toSrgb's inverse, saturation, lift, gain; then written again with toSrgb);
+       GC = the colour step and the tone curve taken back, written with toSrgb (so that it stands in the same writing as the unlit drawn colour);
+       GC-lin = the same px as plain linear numbers, not written with toSrgb.
+     and the count of px in the columns' rows that could not be taken back whole (a channel at 0 or 255, or outside the curve's reach).
+ (b) THE ROW'S OWN COUNT on each: the red band over the lips' line, by own_picture_close.py's rule as it stands (close: the 170 columns x 488..657;
+     the line's px the least Lum of the LIT still in y 440..510; the skin's q the mean of rows y1-84..y1-73; the band = the px going up from y1-1
+     whose q stays at or over the skin's q + 2.0 without a break, never past y1-72; under likewise). At the SEAT view the same rule brought to the
+     seat's px by 6.05 (the 28 columns x 624..651; the line's px the least Lum in y 363..369; the skin's q the mean of rows y1-14..y1-12 and
+     y1+11..y1+13; never past y1-11 and y1+10): it is NOT the reader of record. Printed: middle, least, greatest, columns with 0, for the LIT STILL,
+     G, GC, GC-lin and the UNLIT DRAWN COLOUR; q by row, the middle over the columns, for each. Beside them the 8.0 px (rough) and 7.0 px (film) of
+     the lit stills and the 0.0 px of the head's own picture at the close view, as addendum R has them.
+ (c) THE SAME RULES FORWARD on the kept unlit values: for each px of the sets OVER, UNDER and BEHIND (as the two tools have them), its unlit drawn
+     colour made linear, times a light of colour W, times one number k, through FOUR variants: FULL (curve, then gain); CURVE ALONE (gain 1, 1, 1);
+     GAIN ALONE (no curve: cut to 0..1, then gain); NEITHER. k is found for each px and variant so that the Lum of what comes out equals the Lum
+     of that px in the lit still (so the model is laid at the lit still's own brightness, px by px). W is run twice: WHITE (1, 1, 1) and the LAMP's
+     colour "#ffe6c2" made linear. What light fell on a px is NOT read: both are a guess of the light's colour and are named so.
+     Printed for each set, by the lit still's Lum in steps of 10: the px; the MEASURED lit q less unlit q; and for each W and variant the model's q
+     less the unlit q; the px whose k could not be found are counted and left out.
+ q = 100 (R - G) / (R + G + B); Lum = 0.2126 R + 0.7152 G + 0.0722 B; on values written with toSrgb times 255, unless a line says linear.
+
+WHAT WOULD COUNT AS THE SUM EXPLAINING MY READ (written before any number; these are not bars of the table and move none):
+ E1, THE FALL OF q WITH BRIGHTNESS. In set OVER, over the steps that hold 20 px or more: the measured fall is the lit-less-unlit of the brightest
+     such step less that of the dimmest. A variant GIVES THE FALL if its own fall over the same two steps is at least half the measured fall.
+     The FULL variant EXPLAINS THE READ, for a W, if in every such step its number stands within 1.0 of the measured. If FULL does so for neither W
+     it is said so, and the cause stays UNKNOWN so far as it is not within 1.0. Which of the two steps gives the fall is read from CURVE ALONE and
+     GAIN ALONE by the same half; if neither reaches half: NEITHER, UNKNOWN.
+ E2, THE RED BAND. If the band's middle on GC (curve and colour step taken back) is at least half the lit still's middle on the same view and
+     tier, the band STANDS BEFORE the two steps (then the light, or what stands before the curve, gives it). If it is under half, the band COMES
+     WITH the steps; with which, by G: if G's middle is under half the lit still's, with the colour step; else with the curve. If the lit still's
+     own middle is 0.0 on a view and tier (the seat's rule is new), E2 is not read there and that is said.
+ Each of E1 and E2 is printed for each view and tier as MEASURED with its numbers, or UNKNOWN. No word is said on how a still reads to the eye.
+
+SECOND FORM OF THESE WORDS, ADDED AFTER THE FIRST RUN (close, rough) WAS READ, and said so: nothing above is changed. That run's part (c) showed the
+ forward model far from the measured (its E1 lines stand in the print), and a forward model must guess the light's colour. So one read is ADDED that
+ guesses nothing, named after those numbers were seen and therefore no test of E1 or E2:
+ (d) THE BACKWARD READ BY BRIGHTNESS: in the same sets and the same steps of the lit still's Lum, beside the measured lit q less unlit q: the q of G
+     less the unlit q, and the q of GC less the unlit q (the middle over the step's px). And one line a view and tier, set OVER, steps of 20 px or
+     more: the fall of each of the three from the dimmest such step to the brightest. Read thus, in words fixed here before (d)'s numbers: if GC's
+     fall is under half the measured fall, the two steps together carry at least half the fall; if GC's fall is at least half the measured, at
+     least half the fall stands before the two steps. G against GC says the same of the colour step alone. No bar; it rules nothing.
+ The tool's second form adds (d) and changes no other sum; the first run's output is kept beside the second's (psr_close_rough.first.out).
+
+PART 3. THE LINES THAT SETTLE, by grep from the four outputs (the (a) and (b) lines but for q by row, the E1, (d) and E2 lines):
+(a) THE PX TAKEN BACK, close rough: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 10.8, middle 44.2, greatest 101.0; the lit still's Lum there: least 41.2, middle 122.0, greatest 179.8
+(b) close rough, the LIT STILL as it stands: THE RED BAND over the line: middle 8.0 px (2.80 thousandths), least 0, greatest 20, columns with 0: 37 of 170 | under the line: middle 3.0 px, least 0, greatest 14, columns with 0: 8 | the skin's q, middle over the columns: over 12.7, under 9.5
+(b) close rough, G, the colour step taken back: THE RED BAND over the line: middle 7.0 px (2.45 thousandths), least 0, greatest 20, columns with 0: 38 of 170 | under the line: middle 3.0 px, least 0, greatest 62, columns with 0: 8 | the skin's q, middle over the columns: over 9.3, under 6.2
+(b) close rough, GC, the colour step and the curve taken back, written with toSrgb: THE RED BAND over the line: middle 1.0 px (0.35 thousandths), least 0, greatest 12, columns with 0: 78 of 170 | under the line: middle 27.0 px, least 6, greatest 45, columns with 0: 0 | the skin's q, middle over the columns: over 8.3, under 5.9
+(b) close rough, GC-lin, the same px as linear numbers: THE RED BAND over the line: middle 2.0 px (0.70 thousandths), least 0, greatest 17, columns with 0: 59 of 170 | under the line: middle 42.0 px, least 15, greatest 63, columns with 0: 0 | the skin's q, middle over the columns: over 18.9, under 13.6
+(b) close rough, the UNLIT DRAWN COLOUR of all that shows of the head: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 5, columns with 0: 88 of 170 | under the line: middle 26.0 px, least 7, greatest 41, columns with 0: 0 | the skin's q, middle over the columns: over 17.3, under 14.8
+E1 close rough, set OVER, steps of 20 px or more: 12, from lit Lum 60..69 to 170..179 | the MEASURED fall -6.9 (from -0.7 to -7.6); half of it -3.47
+   E1 close rough, light WHITE, FULL: its fall -14.1 (from 12.7 to -1.4): GIVES the fall | its greatest distance from the measured over those steps 13.4: not within 1.0 in every step
+   E1 close rough, light WHITE, CURVE ALONE: its fall -13.5 (from 9.1 to -4.4): GIVES the fall | its greatest distance from the measured over those steps 9.8
+   E1 close rough, light WHITE, GAIN ALONE: its fall -2.0 (from 5.3 to 3.3): does not give the fall | its greatest distance from the measured over those steps 10.9
+   E1 close rough, light WHITE, NEITHER: its fall -1.7 (from 1.7 to -0.0): does not give the fall | its greatest distance from the measured over those steps 7.6
+   E1 close rough, light LAMP #ffe6c2, FULL: its fall -18.7 (from 20.1 to 1.4): GIVES the fall | its greatest distance from the measured over those steps 20.8: not within 1.0 in every step
+   E1 close rough, light LAMP #ffe6c2, CURVE ALONE: its fall -18.2 (from 16.5 to -1.7): GIVES the fall | its greatest distance from the measured over those steps 17.1
+   E1 close rough, light LAMP #ffe6c2, GAIN ALONE: its fall -6.2 (from 10.8 to 4.5): GIVES the fall | its greatest distance from the measured over those steps 15.0
+   E1 close rough, light LAMP #ffe6c2, NEITHER: its fall -2.5 (from 7.1 to 4.5): does not give the fall | its greatest distance from the measured over those steps 12.2
+(d) close rough, set OVER, the same two steps: the fall of the MEASURED lit q less unlit q -6.9 (from -0.7 to -7.6) | of G's q less the unlit q -6.4 (from -4.4 to -10.8) | of GC's q less the unlit q -0.6 (from -8.5 to -9.2) | by (d)'s words: GC's fall is under half the measured: the two steps together carry at least half the fall; G's fall is at least half the measured
+E2 close rough: the band's middle: the lit still 8.0 px; G (the colour step taken back) 7.0 px; GC (both taken back) 1.0 px; half the lit still's 4.00 | by E2's words: the band COMES WITH the steps: with the curve
+(a) THE PX TAKEN BACK, close film: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 15.2, middle 42.9, greatest 86.5; the lit still's Lum there: least 56.0, middle 119.9, greatest 170.2
+(b) close film, the LIT STILL as it stands: THE RED BAND over the line: middle 7.0 px (2.46 thousandths), least 0, greatest 18, columns with 0: 43 of 170 | under the line: middle 7.5 px, least 1, greatest 64, columns with 0: 0 | the skin's q, middle over the columns: over 12.8, under 9.7
+(b) close film, G, the colour step taken back: THE RED BAND over the line: middle 6.0 px (2.10 thousandths), least 0, greatest 18, columns with 0: 47 of 170 | under the line: middle 7.5 px, least 1, greatest 63, columns with 0: 0 | the skin's q, middle over the columns: over 9.4, under 6.4
+(b) close film, GC, the colour step and the curve taken back, written with toSrgb: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 9, columns with 0: 103 of 170 | under the line: middle 34.0 px, least 5, greatest 41, columns with 0: 0 | the skin's q, middle over the columns: over 8.2, under 5.9
+(b) close film, GC-lin, the same px as linear numbers: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 14, columns with 0: 86 of 170 | under the line: middle 42.0 px, least 18, greatest 54, columns with 0: 0 | the skin's q, middle over the columns: over 18.6, under 13.5
+(b) close film, the UNLIT DRAWN COLOUR of all that shows of the head: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 4, columns with 0: 149 of 170 | under the line: middle 30.0 px, least 10, greatest 40, columns with 0: 0 | the skin's q, middle over the columns: over 17.2, under 14.9
+E1 close film, set OVER, steps of 20 px or more: 11, from lit Lum 60..69 to 160..169 | the MEASURED fall -6.5 (from -0.9 to -7.4); half of it -3.23
+   E1 close film, light WHITE, FULL: its fall -13.4 (from 12.4 to -1.0): GIVES the fall | its greatest distance from the measured over those steps 13.4: not within 1.0 in every step
+   E1 close film, light WHITE, CURVE ALONE: its fall -12.9 (from 8.8 to -4.0): GIVES the fall | its greatest distance from the measured over those steps 9.8
+   E1 close film, light WHITE, GAIN ALONE: its fall -1.9 (from 5.2 to 3.3): does not give the fall | its greatest distance from the measured over those steps 10.7
+   E1 close film, light WHITE, NEITHER: its fall -1.6 (from 1.6 to 0.0): does not give the fall | its greatest distance from the measured over those steps 7.4
+   E1 close film, light LAMP #ffe6c2, FULL: its fall -17.8 (from 19.8 to 2.0): GIVES the fall | its greatest distance from the measured over those steps 20.7: not within 1.0 in every step
+   E1 close film, light LAMP #ffe6c2, CURVE ALONE: its fall -17.3 (from 16.2 to -1.2): GIVES the fall | its greatest distance from the measured over those steps 17.1
+   E1 close film, light LAMP #ffe6c2, GAIN ALONE: its fall -5.1 (from 10.7 to 5.7): GIVES the fall | its greatest distance from the measured over those steps 14.9
+   E1 close film, light LAMP #ffe6c2, NEITHER: its fall -2.2 (from 7.0 to 4.8): does not give the fall | its greatest distance from the measured over those steps 12.2
+(d) close film, set OVER, the same two steps: the fall of the MEASURED lit q less unlit q -6.5 (from -0.9 to -7.4) | of G's q less the unlit q -6.0 (from -4.6 to -10.6) | of GC's q less the unlit q -0.7 (from -8.5 to -9.1) | by (d)'s words: GC's fall is under half the measured: the two steps together carry at least half the fall; G's fall is at least half the measured
+E2 close film: the band's middle: the lit still 7.0 px; G (the colour step taken back) 6.0 px; GC (both taken back) 0.0 px; half the lit still's 3.50 | by E2's words: the band COMES WITH the steps: with the curve
+(a) THE PX TAKEN BACK, seat rough: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 16.6, middle 44.2, greatest 91.2; the lit still's Lum there: least 60.6, middle 121.9, greatest 172.8
+(b) seat rough, the LIT STILL as it stands: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 2, columns with 0: 18 of 28 | under the line: middle 1.0 px, least 0, greatest 9, columns with 0: 5 | the skin's q, middle over the columns: over 13.2, under 10.1
+(b) seat rough, G, the colour step taken back: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 2, columns with 0: 18 of 28 | under the line: middle 1.0 px, least 0, greatest 9, columns with 0: 5 | the skin's q, middle over the columns: over 9.8, under 6.7
+(b) seat rough, GC, the colour step and the curve taken back, written with toSrgb: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 1, columns with 0: 26 of 28 | under the line: middle 5.0 px, least 0, greatest 7, columns with 0: 1 | the skin's q, middle over the columns: over 8.5, under 6.1
+(b) seat rough, GC-lin, the same px as linear numbers: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 1, columns with 0: 25 of 28 | under the line: middle 7.0 px, least 4, greatest 9, columns with 0: 0 | the skin's q, middle over the columns: over 18.9, under 13.8
+(b) seat rough, the UNLIT DRAWN COLOUR of all that shows of the head: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 0, columns with 0: 28 of 28 | under the line: middle 5.0 px, least 2, greatest 6, columns with 0: 0 | the skin's q, middle over the columns: over 17.2, under 15.1
+E1 seat rough, set OVER, steps of 20 px or more: 8, from lit Lum 80..89 to 160..169 | the MEASURED fall -5.1 (from -2.3 to -7.4); half of it -2.56
+   E1 seat rough, light WHITE, FULL: its fall -11.4 (from 10.3 to -1.1): GIVES the fall | its greatest distance from the measured over those steps 12.5: not within 1.0 in every step
+   E1 seat rough, light WHITE, CURVE ALONE: its fall -10.9 (from 6.8 to -4.2): GIVES the fall | its greatest distance from the measured over those steps 9.1
+   E1 seat rough, light WHITE, GAIN ALONE: its fall -1.3 (from 4.6 to 3.3): does not give the fall | its greatest distance from the measured over those steps 10.7
+   E1 seat rough, light WHITE, NEITHER: its fall -1.1 (from 1.1 to -0.0): does not give the fall | its greatest distance from the measured over those steps 7.4
+   E1 seat rough, light LAMP #ffe6c2, FULL: its fall -15.1 (from 16.9 to 1.8): GIVES the fall | its greatest distance from the measured over those steps 19.2: not within 1.0 in every step
+   E1 seat rough, light LAMP #ffe6c2, CURVE ALONE: its fall -14.7 (from 13.3 to -1.3): GIVES the fall | its greatest distance from the measured over those steps 15.6
+   E1 seat rough, light LAMP #ffe6c2, GAIN ALONE: its fall -4.6 (from 9.9 to 5.3): GIVES the fall | its greatest distance from the measured over those steps 15.1
+   E1 seat rough, light LAMP #ffe6c2, NEITHER: its fall -1.6 (from 6.3 to 4.8): does not give the fall | its greatest distance from the measured over those steps 12.2
+(d) seat rough, set OVER, the same two steps: the fall of the MEASURED lit q less unlit q -5.1 (from -2.3 to -7.4) | of G's q less the unlit q -4.8 (from -5.8 to -10.6) | of GC's q less the unlit q -0.4 (from -8.7 to -9.1) | by (d)'s words: GC's fall is under half the measured: the two steps together carry at least half the fall; G's fall is at least half the measured
+E2 seat rough: the lit still's own band has a middle of 0.0 px by this rule; E2 is not read here: UNKNOWN
+(a) THE PX TAKEN BACK, seat film: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 18.9, middle 41.9, greatest 86.1; the lit still's Lum there: least 67.4, middle 118.2, greatest 170.0
+(b) seat film, the LIT STILL as it stands: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 2, columns with 0: 16 of 28 | under the line: middle 2.0 px, least 0, greatest 9, columns with 0: 4 | the skin's q, middle over the columns: over 13.1, under 10.0
+(b) seat film, G, the colour step taken back: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 2, columns with 0: 16 of 28 | under the line: middle 2.0 px, least 0, greatest 9, columns with 0: 4 | the skin's q, middle over the columns: over 9.7, under 6.7
+(b) seat film, GC, the colour step and the curve taken back, written with toSrgb: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 0, columns with 0: 28 of 28 | under the line: middle 5.0 px, least 0, greatest 7, columns with 0: 1 | the skin's q, middle over the columns: over 8.2, under 6.0
+(b) seat film, GC-lin, the same px as linear numbers: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 4, columns with 0: 25 of 28 | under the line: middle 7.0 px, least 2, greatest 8, columns with 0: 0 | the skin's q, middle over the columns: over 18.3, under 13.7
+(b) seat film, the UNLIT DRAWN COLOUR of all that shows of the head: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 0, columns with 0: 28 of 28 | under the line: middle 5.0 px, least 0, greatest 6, columns with 0: 1 | the skin's q, middle over the columns: over 17.1, under 14.9
+E1 seat film, set OVER, steps of 20 px or more: 8, from lit Lum 80..89 to 160..169 | the MEASURED fall -4.9 (from -2.5 to -7.4); half of it -2.47
+   E1 seat film, light WHITE, FULL: its fall -11.1 (from 10.2 to -0.9): GIVES the fall | its greatest distance from the measured over those steps 12.7: not within 1.0 in every step
+   E1 seat film, light WHITE, CURVE ALONE: its fall -10.7 (from 6.7 to -4.0): GIVES the fall | its greatest distance from the measured over those steps 9.2
+   E1 seat film, light WHITE, GAIN ALONE: its fall -1.3 (from 4.6 to 3.3): does not give the fall | its greatest distance from the measured over those steps 10.7
+   E1 seat film, light WHITE, NEITHER: its fall -1.1 (from 1.1 to 0.0): does not give the fall | its greatest distance from the measured over those steps 7.4
+   E1 seat film, light LAMP #ffe6c2, FULL: its fall -14.8 (from 16.8 to 2.1): GIVES the fall | its greatest distance from the measured over those steps 19.3: not within 1.0 in every step
+   E1 seat film, light LAMP #ffe6c2, CURVE ALONE: its fall -14.4 (from 13.2 to -1.1): GIVES the fall | its greatest distance from the measured over those steps 15.7
+   E1 seat film, light LAMP #ffe6c2, GAIN ALONE: its fall -4.2 (from 9.9 to 5.7): GIVES the fall | its greatest distance from the measured over those steps 14.8
+   E1 seat film, light LAMP #ffe6c2, NEITHER: its fall -1.5 (from 6.3 to 4.8): does not give the fall | its greatest distance from the measured over those steps 12.2
+(d) seat film, set OVER, the same two steps: the fall of the MEASURED lit q less unlit q -4.9 (from -2.5 to -7.4) | of G's q less the unlit q -4.6 (from -6.0 to -10.6) | of GC's q less the unlit q -0.4 (from -8.8 to -9.2) | by (d)'s words: GC's fall is under half the measured: the two steps together carry at least half the fall; G's fall is at least half the measured
+E2 seat film: the lit still's own band has a middle of 0.0 px by this rule; E2 is not read here: UNKNOWN
+
+PART 4. THE FOUR OUTPUTS, WHOLE, each with what its run wrote of disk, memory, exit and times (one run at a time, nothing beside it):
+##### psr_close_rough.out: 101 lines, 21829 B | before the run: root 1705 MB free;memory available 7090 MB; | exit 0 started 7:48:08 PM ended 7:48:19 PM; stderr 0 B
+page_steps_read.py close rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_close_rest.png | 170 columns x 488..657 | the line's px y1: least 467, middle 470, greatest 474 | 1 px is 0.349 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.8 s
+(a) THE PX TAKEN BACK, close rough: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 10.8, middle 44.2, greatest 101.0; the lit still's Lum there: least 41.2, middle 122.0, greatest 179.8
+(b) close rough, the LIT STILL as it stands: THE RED BAND over the line: middle 8.0 px (2.80 thousandths), least 0, greatest 20, columns with 0: 37 of 170 | under the line: middle 3.0 px, least 0, greatest 14, columns with 0: 8 | the skin's q, middle over the columns: over 12.7, under 9.5
+      q by row from each column's own line px, -84 to 78, the middle over the columns: 13.9 13.8 13.7 13.4 13.1 12.7 12.4 12.2 12.0 11.8 11.9 11.7 11.6 11.6 11.6 11.5 11.4 11.4 11.4 11.3 11.3 11.3 11.3 11.3 11.2 11.2 11.2 11.1 11.1 11.1 11.0 11.0 10.9 10.8 10.8 10.7 10.6 10.5 10.4 10.3 10.3 10.2 10.1 10.0 10.0 9.9 9.7 9.8 9.7 9.6 9.6 9.5 9.4 9.3 9.2 9.1 9.0 8.9 8.7 8.7 9.0 9.2 9.2 9.3 9.5 10.1 10.4 10.5 10.7 11.4 12.4 13.2 13.9 14.5 14.9 15.4 15.7 15.9 16.0 16.1 16.3 16.7 17.5 18.5 19.5 16.1 13.1 12.3 11.2 10.7 10.5 10.2 10.1 10.3 10.5 10.8 11.3 12.0 12.9 13.2 13.2 13.3 13.5 13.6 13.6 13.6 13.7 13.6 13.6 13.7 13.8 13.9 13.9 14.0 14.3 14.3 14.2 14.1 14.0 13.8 13.8 13.6 13.6 13.5 13.5 13.3 13.2 13.0 12.9 12.9 12.7 12.7 12.6 12.5 12.5 12.3 12.2 12.1 12.0 12.0 12.0 11.9 11.8 11.7 11.5 11.3 11.1 10.9 10.7 10.7 10.6 10.3 10.3 10.1 9.9 9.7 9.5 9.3 9.2 9.1 9.1 8.9 8.9
+(b) close rough, G, the colour step taken back: THE RED BAND over the line: middle 7.0 px (2.45 thousandths), least 0, greatest 20, columns with 0: 38 of 170 | under the line: middle 3.0 px, least 0, greatest 62, columns with 0: 8 | the skin's q, middle over the columns: over 9.3, under 6.2
+      q by row from each column's own line px, -84 to 78, the middle over the columns: 10.5 10.4 10.2 10.0 9.7 9.3 9.1 8.8 8.7 8.5 8.5 8.4 8.3 8.2 8.2 8.2 8.1 8.1 8.0 8.0 8.0 8.0 8.0 8.0 7.9 7.9 7.8 7.8 7.8 7.8 7.7 7.7 7.6 7.5 7.5 7.4 7.3 7.2 7.1 7.1 6.9 6.9 6.8 6.7 6.7 6.6 6.4 6.5 6.4 6.4 6.3 6.2 6.2 6.1 6.0 5.9 5.8 5.6 5.5 5.5 5.7 5.9 5.9 6.0 6.3 6.8 7.1 7.2 7.4 8.1 9.0 9.8 10.4 11.0 11.4 11.8 12.1 12.3 12.4 12.5 12.7 13.0 13.9 14.8 15.8 12.7 9.9 9.1 8.0 7.5 7.2 7.0 6.9 7.1 7.2 7.6 8.0 8.7 9.5 9.8 9.8 10.0 10.1 10.2 10.2 10.2 10.3 10.2 10.2 10.2 10.3 10.4 10.4 10.5 10.7 10.7 10.7 10.6 10.5 10.3 10.2 10.1 10.0 9.9 9.9 9.7 9.7 9.5 9.4 9.3 9.2 9.2 9.1 9.1 8.9 8.8 8.7 8.6 8.5 8.5 8.5 8.5 8.3 8.2 8.0 7.8 7.7 7.5 7.3 7.3 7.2 7.0 7.0 6.7 6.6 6.5 6.2 6.1 5.9 5.8 5.8 5.7 5.6
+(b) close rough, GC, the colour step and the curve taken back, written with toSrgb: THE RED BAND over the line: middle 1.0 px (0.35 thousandths), least 0, greatest 12, columns with 0: 78 of 170 | under the line: middle 27.0 px, least 6, greatest 45, columns with 0: 0 | the skin's q, middle over the columns: over 8.3, under 5.9
+      q by row from each column's own line px, -84 to 78, the middle over the columns: 8.3 8.4 8.4 8.3 8.1 8.1 8.0 8.0 7.9 7.9 7.9 7.9 7.8 7.8 7.7 7.8 7.7 7.7 7.6 7.6 7.5 7.5 7.5 7.5 7.5 7.5 7.4 7.5 7.4 7.4 7.3 7.3 7.3 7.2 7.2 7.1 7.0 7.0 6.9 6.9 6.7 6.7 6.7 6.7 6.6 6.6 6.6 6.6 6.6 6.5 6.5 6.5 6.4 6.4 6.4 6.4 6.4 6.3 6.3 6.2 6.2 6.2 6.3 6.3 6.4 6.5 6.5 6.7 6.9 7.2 7.6 7.9 8.2 8.4 8.6 8.7 8.8 8.9 8.9 9.0 9.1 9.3 9.8 10.5 11.0 12.0 11.3 10.4 9.7 9.4 9.1 9.0 8.9 8.7 8.7 8.7 8.6 8.8 8.8 8.8 8.8 8.8 8.8 8.8 8.7 8.7 8.6 8.5 8.4 8.2 8.2 8.2 8.1 8.1 8.0 7.9 7.9 7.8 7.7 7.6 7.6 7.5 7.5 7.5 7.4 7.3 7.3 7.1 7.1 7.0 7.0 6.9 6.9 6.9 6.9 6.8 6.8 6.7 6.7 6.6 6.6 6.6 6.5 6.5 6.4 6.3 6.3 6.3 6.2 6.2 6.2 6.1 6.2 6.1 6.1 6.0 6.0 5.9 5.7 5.7 5.7 5.7 5.7
+(b) close rough, GC-lin, the same px as linear numbers: THE RED BAND over the line: middle 2.0 px (0.70 thousandths), least 0, greatest 17, columns with 0: 59 of 170 | under the line: middle 42.0 px, least 15, greatest 63, columns with 0: 0 | the skin's q, middle over the columns: over 18.9, under 13.6
+      q by row from each column's own line px, -84 to 78, the middle over the columns: 18.5 18.7 18.8 18.6 18.5 18.3 18.3 18.2 18.2 18.1 18.1 18.1 18.0 18.0 17.9 17.9 17.9 17.8 17.6 17.4 17.3 17.3 17.3 17.3 17.3 17.3 17.2 17.2 17.1 17.0 16.9 16.8 16.8 16.6 16.6 16.4 16.2 16.1 16.0 15.9 15.6 15.4 15.4 15.4 15.3 15.3 15.3 15.3 15.3 15.3 15.2 15.1 15.1 15.0 15.0 14.8 14.7 14.7 14.7 14.6 14.7 14.6 14.7 14.7 15.0 15.0 15.1 15.5 15.9 16.5 17.3 17.9 18.4 18.7 19.0 19.2 19.3 19.3 19.5 19.7 19.8 20.2 21.3 22.6 23.8 27.5 26.2 24.3 22.9 22.0 21.4 21.1 20.9 20.5 20.4 20.4 20.2 20.2 20.1 20.0 20.0 20.0 20.0 20.0 19.8 19.7 19.4 19.3 18.9 18.5 18.4 18.3 18.2 18.0 17.7 17.6 17.4 17.3 17.2 16.9 16.8 16.7 16.5 16.5 16.3 16.2 16.2 15.8 15.6 15.6 15.6 15.3 15.3 15.4 15.3 15.2 15.1 14.9 14.9 14.8 14.7 14.7 14.6 14.5 14.4 14.3 14.2 14.2 14.1 14.2 14.2 13.9 14.0 13.9 14.0 13.8 13.7 13.7 13.3 13.2 13.2 13.1 13.1
+(b) close rough, the UNLIT DRAWN COLOUR of all that shows of the head: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 5, columns with 0: 88 of 170 | under the line: middle 26.0 px, least 7, greatest 41, columns with 0: 0 | the skin's q, middle over the columns: over 17.3, under 14.8
+      q by row from each column's own line px, -84 to 78, the middle over the columns: 17.0 17.1 17.2 17.1 17.0 17.0 17.0 16.9 17.0 16.9 16.9 16.9 16.9 16.9 16.8 16.8 16.8 16.8 16.7 16.7 16.6 16.6 16.6 16.6 16.5 16.5 16.5 16.4 16.4 16.4 16.4 16.3 16.2 16.2 16.2 16.1 16.1 15.9 15.9 15.8 15.8 15.8 15.7 15.7 15.6 15.6 15.6 15.6 15.6 15.6 15.5 15.5 15.5 15.5 15.4 15.4 15.4 15.4 15.3 15.3 15.3 15.2 15.2 15.3 15.4 15.4 15.5 15.7 15.9 16.0 16.5 16.9 17.1 17.2 17.3 17.4 17.5 17.5 17.6 17.6 17.7 17.8 18.2 18.7 19.5 21.0 21.2 20.0 19.3 18.8 18.6 18.3 18.2 18.1 18.1 18.1 18.0 17.7 17.7 17.7 17.7 17.7 17.7 17.7 17.6 17.5 17.5 17.4 17.2 17.1 17.1 17.0 17.0 16.9 16.8 16.7 16.6 16.6 16.5 16.3 16.3 16.2 16.1 16.1 16.0 16.0 15.9 15.9 15.8 15.7 15.7 15.7 15.7 15.7 15.6 15.6 15.5 15.5 15.4 15.5 15.4 15.4 15.4 15.3 15.2 15.2 15.2 15.1 15.1 15.1 15.1 15.1 15.1 15.1 15.0 14.9 14.9 14.8 14.7 14.7 14.7 14.7 14.6
+(c) close rough, set OVER: 13499 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  50.. 59:     6 px | MEASURED lit q less unlit q 0.3 | the model's q less the unlit q: WHITE: FULL 14.4, CURVE ALONE 10.7, GAIN ALONE 5.8, NEITHER 2.1 | LAMP #ffe6c2: FULL 22.3, CURVE ALONE 18.6, GAIN ALONE 11.5, NEITHER 7.7
+      (d) the same step, taken back: G's q less the unlit q -3.5 | GC's q less the unlit q -8.5
+   lit Lum  60.. 69:   137 px | MEASURED lit q less unlit q -0.7 | the model's q less the unlit q: WHITE: FULL 12.7, CURVE ALONE 9.1, GAIN ALONE 5.3, NEITHER 1.7 | LAMP #ffe6c2: FULL 20.1, CURVE ALONE 16.5, GAIN ALONE 10.8, NEITHER 7.1
+      (d) the same step, taken back: G's q less the unlit q -4.4 | GC's q less the unlit q -8.5
+   lit Lum  70.. 79:   724 px | MEASURED lit q less unlit q -1.6 | the model's q less the unlit q: WHITE: FULL 11.5, CURVE ALONE 7.9, GAIN ALONE 4.9, NEITHER 1.4 | LAMP #ffe6c2: FULL 18.5, CURVE ALONE 14.9, GAIN ALONE 10.3, NEITHER 6.7
+      (d) the same step, taken back: G's q less the unlit q -5.2 | GC's q less the unlit q -8.6
+   lit Lum  80.. 89:   462 px | MEASURED lit q less unlit q -2.3 | the model's q less the unlit q: WHITE: FULL 10.1, CURVE ALONE 6.6, GAIN ALONE 4.6, NEITHER 1.1 | LAMP #ffe6c2: FULL 16.7, CURVE ALONE 13.2, GAIN ALONE 9.9, NEITHER 6.3
+      (d) the same step, taken back: G's q less the unlit q -5.9 | GC's q less the unlit q -8.7
+   lit Lum  90.. 99:   441 px | MEASURED lit q less unlit q -3.0 | the model's q less the unlit q: WHITE: FULL 8.6, CURVE ALONE 5.1, GAIN ALONE 4.2, NEITHER 0.8 | LAMP #ffe6c2: FULL 14.6, CURVE ALONE 11.1, GAIN ALONE 9.4, NEITHER 5.9
+      (d) the same step, taken back: G's q less the unlit q -6.5 | GC's q less the unlit q -8.8
+   lit Lum 100..109:   482 px | MEASURED lit q less unlit q -3.7 | the model's q less the unlit q: WHITE: FULL 7.2, CURVE ALONE 3.8, GAIN ALONE 4.0, NEITHER 0.6 | LAMP #ffe6c2: FULL 12.8, CURVE ALONE 9.3, GAIN ALONE 9.2, NEITHER 5.6
+      (d) the same step, taken back: G's q less the unlit q -7.1 | GC's q less the unlit q -8.8
+   lit Lum 110..119:   986 px | MEASURED lit q less unlit q -4.4 | the model's q less the unlit q: WHITE: FULL 5.7, CURVE ALONE 2.4, GAIN ALONE 3.8, NEITHER 0.5 | LAMP #ffe6c2: FULL 10.9, CURVE ALONE 7.4, GAIN ALONE 8.9, NEITHER 5.4
+      (d) the same step, taken back: G's q less the unlit q -7.8 | GC's q less the unlit q -8.9
+   lit Lum 120..129:  2715 px | MEASURED lit q less unlit q -5.0 | the model's q less the unlit q: WHITE: FULL 4.4, CURVE ALONE 1.1, GAIN ALONE 3.7, NEITHER 0.3 | LAMP #ffe6c2: FULL 9.0, CURVE ALONE 5.6, GAIN ALONE 8.7, NEITHER 5.2
+      (d) the same step, taken back: G's q less the unlit q -8.3 | GC's q less the unlit q -8.9
+   lit Lum 130..139:  3562 px | MEASURED lit q less unlit q -5.5 | the model's q less the unlit q: WHITE: FULL 3.3, CURVE ALONE 0.1, GAIN ALONE 3.6, NEITHER 0.2 | LAMP #ffe6c2: FULL 7.6, CURVE ALONE 4.3, GAIN ALONE 8.6, NEITHER 5.1
+      (d) the same step, taken back: G's q less the unlit q -8.8 | GC's q less the unlit q -9.0
+   lit Lum 140..149:   854 px | MEASURED lit q less unlit q -6.1 | the model's q less the unlit q: WHITE: FULL 2.1, CURVE ALONE -1.1, GAIN ALONE 3.4, NEITHER 0.1 | LAMP #ffe6c2: FULL 6.0, CURVE ALONE 2.7, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.4 | GC's q less the unlit q -9.0
+   lit Lum 150..159:   674 px | MEASURED lit q less unlit q -6.7 | the model's q less the unlit q: WHITE: FULL 0.6, CURVE ALONE -2.6, GAIN ALONE 3.3, NEITHER 0.1 | LAMP #ffe6c2: FULL 4.0, CURVE ALONE 0.7, GAIN ALONE 8.3, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -9.9 | GC's q less the unlit q -9.0
+   lit Lum 160..169:  2298 px | MEASURED lit q less unlit q -7.4 | the model's q less the unlit q: WHITE: FULL -1.1, CURVE ALONE -4.1, GAIN ALONE 3.3, NEITHER -0.0 | LAMP #ffe6c2: FULL 1.9, CURVE ALONE -1.3, GAIN ALONE 5.4, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -10.6 | GC's q less the unlit q -9.1
+   lit Lum 170..179:   158 px | MEASURED lit q less unlit q -7.6 | the model's q less the unlit q: WHITE: FULL -1.4, CURVE ALONE -4.4, GAIN ALONE 3.3, NEITHER -0.0 | LAMP #ffe6c2: FULL 1.4, CURVE ALONE -1.7, GAIN ALONE 4.5, NEITHER 4.5
+      (d) the same step, taken back: G's q less the unlit q -10.8 | GC's q less the unlit q -9.2
+(c) close rough, set UNDER: 11220 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  70.. 79:   620 px | MEASURED lit q less unlit q -2.1 | the model's q less the unlit q: WHITE: FULL 10.8, CURVE ALONE 7.2, GAIN ALONE 4.8, NEITHER 1.2 | LAMP #ffe6c2: FULL 17.7, CURVE ALONE 14.1, GAIN ALONE 10.1, NEITHER 6.5
+      (d) the same step, taken back: G's q less the unlit q -5.7 | GC's q less the unlit q -8.7
+   lit Lum  80.. 89:  3029 px | MEASURED lit q less unlit q -2.8 | the model's q less the unlit q: WHITE: FULL 9.6, CURVE ALONE 6.1, GAIN ALONE 4.5, NEITHER 1.0 | LAMP #ffe6c2: FULL 16.1, CURVE ALONE 12.5, GAIN ALONE 9.7, NEITHER 6.1
+      (d) the same step, taken back: G's q less the unlit q -6.3 | GC's q less the unlit q -8.7
+   lit Lum  90.. 99:  2165 px | MEASURED lit q less unlit q -3.3 | the model's q less the unlit q: WHITE: FULL 8.5, CURVE ALONE 5.1, GAIN ALONE 4.2, NEITHER 0.8 | LAMP #ffe6c2: FULL 14.7, CURVE ALONE 11.2, GAIN ALONE 9.4, NEITHER 5.9
+      (d) the same step, taken back: G's q less the unlit q -6.8 | GC's q less the unlit q -8.8
+   lit Lum 100..109:  1371 px | MEASURED lit q less unlit q -3.8 | the model's q less the unlit q: WHITE: FULL 7.1, CURVE ALONE 3.7, GAIN ALONE 4.0, NEITHER 0.6 | LAMP #ffe6c2: FULL 12.8, CURVE ALONE 9.3, GAIN ALONE 9.1, NEITHER 5.6
+      (d) the same step, taken back: G's q less the unlit q -7.3 | GC's q less the unlit q -8.9
+   lit Lum 110..119:  1729 px | MEASURED lit q less unlit q -4.4 | the model's q less the unlit q: WHITE: FULL 5.8, CURVE ALONE 2.5, GAIN ALONE 3.8, NEITHER 0.4 | LAMP #ffe6c2: FULL 11.0, CURVE ALONE 7.5, GAIN ALONE 8.9, NEITHER 5.4
+      (d) the same step, taken back: G's q less the unlit q -7.8 | GC's q less the unlit q -8.9
+   lit Lum 120..129:  1067 px | MEASURED lit q less unlit q -4.9 | the model's q less the unlit q: WHITE: FULL 4.7, CURVE ALONE 1.4, GAIN ALONE 3.7, NEITHER 0.3 | LAMP #ffe6c2: FULL 9.5, CURVE ALONE 6.1, GAIN ALONE 8.7, NEITHER 5.2
+      (d) the same step, taken back: G's q less the unlit q -8.2 | GC's q less the unlit q -8.9
+   lit Lum 130..139:   952 px | MEASURED lit q less unlit q -5.6 | the model's q less the unlit q: WHITE: FULL 3.3, CURVE ALONE 0.0, GAIN ALONE 3.5, NEITHER 0.2 | LAMP #ffe6c2: FULL 7.6, CURVE ALONE 4.2, GAIN ALONE 8.5, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -8.9 | GC's q less the unlit q -9.0
+   lit Lum 140..149:   225 px | MEASURED lit q less unlit q -6.0 | the model's q less the unlit q: WHITE: FULL 2.1, CURVE ALONE -1.1, GAIN ALONE 3.4, NEITHER 0.1 | LAMP #ffe6c2: FULL 6.0, CURVE ALONE 2.7, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.3 | GC's q less the unlit q -9.0
+   lit Lum 150..159:    45 px | MEASURED lit q less unlit q -7.1 | the model's q less the unlit q: WHITE: FULL 0.2, CURVE ALONE -3.0, GAIN ALONE 3.3, NEITHER -0.0 | LAMP #ffe6c2: FULL 3.6, CURVE ALONE 0.4, GAIN ALONE 8.3, NEITHER 4.9
+      (d) the same step, taken back: G's q less the unlit q -10.3 | GC's q less the unlit q -9.2
+   lit Lum 160..169:    17 px | MEASURED lit q less unlit q -7.9 | the model's q less the unlit q: WHITE: FULL -1.2, CURVE ALONE -4.3, GAIN ALONE 3.2, NEITHER -0.1 | LAMP #ffe6c2: FULL 1.8, CURVE ALONE -1.4, GAIN ALONE 4.9, NEITHER 4.7
+      (d) the same step, taken back: G's q less the unlit q -11.1 | GC's q less the unlit q -9.3
+(c) close rough, set BEHIND: 1287 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  40.. 49:    22 px | MEASURED lit q less unlit q 2.2 | the model's q less the unlit q: WHITE: FULL 17.8, CURVE ALONE 14.1, GAIN ALONE 6.8, NEITHER 3.0 | LAMP #ffe6c2: FULL 26.3, CURVE ALONE 22.7, GAIN ALONE 12.8, NEITHER 8.9
+      (d) the same step, taken back: G's q less the unlit q -1.7 | GC's q less the unlit q -8.7
+   lit Lum  50.. 59:    79 px | MEASURED lit q less unlit q 0.6 | the model's q less the unlit q: WHITE: FULL 15.2, CURVE ALONE 11.5, GAIN ALONE 6.0, NEITHER 2.3 | LAMP #ffe6c2: FULL 23.3, CURVE ALONE 19.6, GAIN ALONE 11.8, NEITHER 8.0
+      (d) the same step, taken back: G's q less the unlit q -3.2 | GC's q less the unlit q -8.7
+   lit Lum  60.. 69:   293 px | MEASURED lit q less unlit q -0.4 | the model's q less the unlit q: WHITE: FULL 13.0, CURVE ALONE 9.4, GAIN ALONE 5.3, NEITHER 1.7 | LAMP #ffe6c2: FULL 20.5, CURVE ALONE 16.9, GAIN ALONE 10.9, NEITHER 7.2
+      (d) the same step, taken back: G's q less the unlit q -4.1 | GC's q less the unlit q -8.5
+   lit Lum  70.. 79:   438 px | MEASURED lit q less unlit q -1.4 | the model's q less the unlit q: WHITE: FULL 11.7, CURVE ALONE 8.1, GAIN ALONE 5.0, NEITHER 1.4 | LAMP #ffe6c2: FULL 18.8, CURVE ALONE 15.2, GAIN ALONE 10.4, NEITHER 6.7
+      (d) the same step, taken back: G's q less the unlit q -5.0 | GC's q less the unlit q -8.5
+   lit Lum  80.. 89:    43 px | MEASURED lit q less unlit q -2.2 | the model's q less the unlit q: WHITE: FULL 10.2, CURVE ALONE 6.7, GAIN ALONE 4.6, NEITHER 1.1 | LAMP #ffe6c2: FULL 16.9, CURVE ALONE 13.3, GAIN ALONE 9.9, NEITHER 6.3
+      (d) the same step, taken back: G's q less the unlit q -5.8 | GC's q less the unlit q -8.7
+   lit Lum  90.. 99:    18 px | MEASURED lit q less unlit q -1.7 | the model's q less the unlit q: WHITE: FULL 8.9, CURVE ALONE 5.4, GAIN ALONE 4.1, NEITHER 0.6 | LAMP #ffe6c2: FULL 14.8, CURVE ALONE 11.3, GAIN ALONE 9.4, NEITHER 5.8
+      (d) the same step, taken back: G's q less the unlit q -5.2 | GC's q less the unlit q -8.6
+   lit Lum 100..109:    21 px | MEASURED lit q less unlit q -3.2 | the model's q less the unlit q: WHITE: FULL 7.5, CURVE ALONE 4.1, GAIN ALONE 3.9, NEITHER 0.5 | LAMP #ffe6c2: FULL 13.0, CURVE ALONE 9.5, GAIN ALONE 9.1, NEITHER 5.6
+      (d) the same step, taken back: G's q less the unlit q -6.7 | GC's q less the unlit q -9.0
+   lit Lum 110..119:    22 px | MEASURED lit q less unlit q -4.7 | the model's q less the unlit q: WHITE: FULL 5.1, CURVE ALONE 1.8, GAIN ALONE 3.6, NEITHER 0.2 | LAMP #ffe6c2: FULL 9.9, CURVE ALONE 6.5, GAIN ALONE 8.7, NEITHER 5.3
+      (d) the same step, taken back: G's q less the unlit q -8.1 | GC's q less the unlit q -9.5
+   lit Lum 120..129:    25 px | MEASURED lit q less unlit q -4.9 | the model's q less the unlit q: WHITE: FULL 4.1, CURVE ALONE 0.8, GAIN ALONE 3.4, NEITHER 0.0 | LAMP #ffe6c2: FULL 8.6, CURVE ALONE 5.2, GAIN ALONE 8.5, NEITHER 5.1
+      (d) the same step, taken back: G's q less the unlit q -8.3 | GC's q less the unlit q -9.5
+   lit Lum 130..139:    64 px | MEASURED lit q less unlit q -6.8 | the model's q less the unlit q: WHITE: FULL 1.6, CURVE ALONE -1.6, GAIN ALONE 3.1, NEITHER -0.2 | LAMP #ffe6c2: FULL 5.5, CURVE ALONE 2.2, GAIN ALONE 8.3, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -10.1 | GC's q less the unlit q -9.9
+   lit Lum 140..149:   103 px | MEASURED lit q less unlit q -7.6 | the model's q less the unlit q: WHITE: FULL 0.0, CURVE ALONE -3.2, GAIN ALONE 3.0, NEITHER -0.3 | LAMP #ffe6c2: FULL 3.5, CURVE ALONE 0.2, GAIN ALONE 7.5, NEITHER 4.7
+      (d) the same step, taken back: G's q less the unlit q -10.9 | GC's q less the unlit q -10.0
+   lit Lum 150..159:    96 px | MEASURED lit q less unlit q -8.5 | the model's q less the unlit q: WHITE: FULL -1.6, CURVE ALONE -4.7, GAIN ALONE 2.9, NEITHER -0.4 | LAMP #ffe6c2: FULL 1.5, CURVE ALONE -1.7, GAIN ALONE 3.9, NEITHER 3.9
+      (d) the same step, taken back: G's q less the unlit q -11.8 | GC's q less the unlit q -9.9
+   lit Lum 160..169:    62 px | MEASURED lit q less unlit q -8.7 | the model's q less the unlit q: WHITE: FULL -2.3, CURVE ALONE -5.3, GAIN ALONE 2.2, NEITHER -0.2 | LAMP #ffe6c2: FULL 0.6, CURVE ALONE -2.6, GAIN ALONE 2.5, NEITHER 2.5
+      (d) the same step, taken back: G's q less the unlit q -12.0 | GC's q less the unlit q -9.7
+   lit Lum 170..179:     1 px | MEASURED lit q less unlit q -10.2 | the model's q less the unlit q: WHITE: FULL -3.5, CURVE ALONE -6.5, GAIN ALONE -0.2, NEITHER -0.4 | LAMP #ffe6c2: FULL -0.9, CURVE ALONE -4.0, GAIN ALONE 0.1, NEITHER 0.1
+      (d) the same step, taken back: G's q less the unlit q -13.5 | GC's q less the unlit q -11.2
+E1 close rough, set OVER, steps of 20 px or more: 12, from lit Lum 60..69 to 170..179 | the MEASURED fall -6.9 (from -0.7 to -7.6); half of it -3.47
+   E1 close rough, light WHITE, FULL: its fall -14.1 (from 12.7 to -1.4): GIVES the fall | its greatest distance from the measured over those steps 13.4: not within 1.0 in every step
+   E1 close rough, light WHITE, CURVE ALONE: its fall -13.5 (from 9.1 to -4.4): GIVES the fall | its greatest distance from the measured over those steps 9.8
+   E1 close rough, light WHITE, GAIN ALONE: its fall -2.0 (from 5.3 to 3.3): does not give the fall | its greatest distance from the measured over those steps 10.9
+   E1 close rough, light WHITE, NEITHER: its fall -1.7 (from 1.7 to -0.0): does not give the fall | its greatest distance from the measured over those steps 7.6
+   E1 close rough, light LAMP #ffe6c2, FULL: its fall -18.7 (from 20.1 to 1.4): GIVES the fall | its greatest distance from the measured over those steps 20.8: not within 1.0 in every step
+   E1 close rough, light LAMP #ffe6c2, CURVE ALONE: its fall -18.2 (from 16.5 to -1.7): GIVES the fall | its greatest distance from the measured over those steps 17.1
+   E1 close rough, light LAMP #ffe6c2, GAIN ALONE: its fall -6.2 (from 10.8 to 4.5): GIVES the fall | its greatest distance from the measured over those steps 15.0
+   E1 close rough, light LAMP #ffe6c2, NEITHER: its fall -2.5 (from 7.1 to 4.5): does not give the fall | its greatest distance from the measured over those steps 12.2
+(d) close rough, set OVER, the same two steps: the fall of the MEASURED lit q less unlit q -6.9 (from -0.7 to -7.6) | of G's q less the unlit q -6.4 (from -4.4 to -10.8) | of GC's q less the unlit q -0.6 (from -8.5 to -9.2) | by (d)'s words: GC's fall is under half the measured: the two steps together carry at least half the fall; G's fall is at least half the measured
+E2 close rough: the band's middle: the lit still 8.0 px; G (the colour step taken back) 7.0 px; GC (both taken back) 1.0 px; half the lit still's 4.00 | by E2's words: the band COMES WITH the steps: with the curve
+ended; 11.2 s; peak memory 1231 MB
+
+##### psr_close_film.out: 93 lines, 20467 B | before the run: root 1705 MB free;memory available 7085 MB; | exit 0 started 7:48:19 PM ended 7:48:30 PM; stderr 0 B
+page_steps_read.py close film: the still /tmp/vh/joinrest/L_C_film/vince_film_close_rest.png | 170 columns x 488..657 | the line's px y1: least 462, middle 470, greatest 472 | 1 px is 0.351 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.9 s
+(a) THE PX TAKEN BACK, close film: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 15.2, middle 42.9, greatest 86.5; the lit still's Lum there: least 56.0, middle 119.9, greatest 170.2
+(b) close film, the LIT STILL as it stands: THE RED BAND over the line: middle 7.0 px (2.46 thousandths), least 0, greatest 18, columns with 0: 43 of 170 | under the line: middle 7.5 px, least 1, greatest 64, columns with 0: 0 | the skin's q, middle over the columns: over 12.8, under 9.7
+      q by row from each column's own line px, -84 to 78, the middle over the columns: 13.7 13.6 13.6 13.3 13.2 13.0 12.7 12.5 12.3 12.2 12.0 12.0 11.8 11.8 11.7 11.7 11.6 11.6 11.5 11.5 11.4 11.4 11.3 11.4 11.4 11.4 11.3 11.2 11.2 11.1 11.1 11.0 10.8 10.8 10.8 10.7 10.7 10.7 10.6 10.6 10.5 10.4 10.4 10.3 10.3 10.3 10.1 10.1 10.0 9.9 9.9 9.8 9.8 9.7 9.6 9.6 9.5 9.5 9.4 9.4 9.4 9.3 9.4 9.4 9.5 9.7 9.7 10.0 10.2 10.4 10.8 11.4 12.0 12.6 13.3 14.0 14.8 15.4 15.8 16.0 16.1 16.3 16.4 16.8 17.5 18.0 15.7 13.8 13.1 12.6 12.0 11.8 11.7 11.6 11.7 11.7 12.1 12.5 12.7 13.0 13.2 13.4 13.6 13.7 13.8 13.9 14.2 14.3 14.4 14.4 14.5 14.4 14.4 14.4 14.4 14.5 14.6 14.7 14.5 14.3 14.2 14.0 13.6 13.5 13.3 13.3 13.1 13.0 12.9 12.7 12.5 12.4 12.4 12.2 12.1 12.1 12.1 12.0 11.9 11.9 11.7 11.7 11.6 11.5 11.3 11.2 11.1 10.9 10.8 10.6 10.5 10.3 10.2 10.1 9.9 9.8 9.6 9.5 9.5 9.3 9.2 9.2 9.1
+(b) close film, G, the colour step taken back: THE RED BAND over the line: middle 6.0 px (2.10 thousandths), least 0, greatest 18, columns with 0: 47 of 170 | under the line: middle 7.5 px, least 1, greatest 63, columns with 0: 0 | the skin's q, middle over the columns: over 9.4, under 6.4
+      q by row from each column's own line px, -84 to 78, the middle over the columns: 10.2 10.2 10.1 9.9 9.8 9.6 9.3 9.1 9.0 8.9 8.6 8.7 8.5 8.5 8.4 8.3 8.2 8.2 8.2 8.2 8.1 8.1 8.0 8.0 8.0 8.0 8.0 7.9 7.9 7.8 7.7 7.6 7.5 7.5 7.4 7.4 7.4 7.4 7.3 7.3 7.2 7.1 7.1 7.0 7.0 7.0 6.8 6.8 6.7 6.6 6.6 6.5 6.5 6.4 6.4 6.3 6.3 6.2 6.1 6.1 6.1 6.1 6.1 6.2 6.3 6.4 6.4 6.7 6.9 7.1 7.4 8.0 8.6 9.2 9.8 10.5 11.2 11.8 12.1 12.4 12.5 12.7 12.8 13.2 13.8 14.3 12.4 10.5 9.8 9.3 8.7 8.5 8.4 8.4 8.4 8.4 8.8 9.2 9.4 9.7 9.9 10.0 10.2 10.3 10.3 10.4 10.7 10.9 10.9 10.9 11.0 10.9 10.9 10.9 10.9 10.9 11.0 11.1 10.9 10.7 10.6 10.4 10.0 9.9 9.8 9.8 9.6 9.5 9.4 9.2 9.0 8.8 8.8 8.7 8.7 8.6 8.6 8.5 8.5 8.4 8.3 8.3 8.1 8.1 8.0 7.9 7.7 7.5 7.4 7.2 7.2 7.0 6.9 6.7 6.6 6.5 6.3 6.2 6.2 6.1 5.9 5.9 5.8
+(b) close film, GC, the colour step and the curve taken back, written with toSrgb: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 9, columns with 0: 103 of 170 | under the line: middle 34.0 px, least 5, greatest 41, columns with 0: 0 | the skin's q, middle over the columns: over 8.2, under 5.9
+      q by row from each column's own line px, -84 to 78, the middle over the columns: 8.1 8.1 8.2 8.2 8.3 8.2 8.1 8.1 8.0 8.0 8.0 7.9 7.8 7.8 7.7 7.7 7.6 7.6 7.6 7.6 7.6 7.5 7.5 7.5 7.5 7.5 7.5 7.4 7.4 7.4 7.3 7.2 7.2 7.2 7.2 7.2 7.0 7.0 6.9 6.9 6.9 6.8 6.8 6.8 6.8 6.8 6.7 6.7 6.6 6.5 6.5 6.5 6.5 6.4 6.4 6.3 6.3 6.3 6.2 6.2 6.2 6.2 6.2 6.2 6.2 6.3 6.3 6.3 6.4 6.5 6.7 7.0 7.3 7.6 7.9 8.2 8.5 8.6 8.9 8.9 9.0 9.1 9.1 9.3 9.8 10.5 10.8 10.4 10.1 9.6 9.4 9.2 9.1 8.9 8.9 8.6 8.6 8.6 8.7 8.7 8.7 8.6 8.7 8.6 8.6 8.6 8.6 8.6 8.5 8.3 8.3 8.3 8.2 8.1 8.0 8.0 8.0 8.0 7.9 7.8 7.6 7.5 7.3 7.3 7.2 7.3 7.1 7.1 7.0 7.0 6.9 6.8 6.7 6.7 6.7 6.7 6.6 6.6 6.6 6.6 6.6 6.6 6.5 6.6 6.5 6.4 6.4 6.3 6.3 6.2 6.2 6.1 6.1 6.0 6.0 6.0 5.9 5.8 5.8 5.8 5.7 5.7 5.7
+(b) close film, GC-lin, the same px as linear numbers: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 14, columns with 0: 86 of 170 | under the line: middle 42.0 px, least 18, greatest 54, columns with 0: 0 | the skin's q, middle over the columns: over 18.6, under 13.5
+      q by row from each column's own line px, -84 to 78, the middle over the columns: 18.4 18.3 18.3 18.6 18.4 18.5 18.5 18.5 18.4 18.4 18.2 18.2 18.0 17.8 17.7 17.6 17.6 17.5 17.5 17.4 17.4 17.2 17.3 17.3 17.2 17.3 17.2 17.0 16.9 16.9 16.7 16.6 16.6 16.5 16.5 16.4 16.2 16.2 15.9 16.0 15.9 15.7 15.7 15.7 15.6 15.6 15.4 15.4 15.3 15.1 15.1 15.0 15.0 14.8 14.7 14.7 14.6 14.6 14.5 14.5 14.5 14.4 14.4 14.4 14.4 14.4 14.5 14.5 14.8 15.0 15.4 16.0 16.5 17.1 17.7 18.4 18.8 19.0 19.3 19.4 19.6 19.8 19.9 20.3 21.2 23.6 24.9 24.0 23.4 22.4 21.8 21.5 21.2 20.7 20.6 20.1 19.8 19.7 19.8 19.8 19.9 19.8 19.8 19.5 19.4 19.3 19.3 19.2 19.0 18.6 18.3 18.4 18.2 18.0 17.8 17.7 17.7 17.7 17.5 17.1 16.6 16.4 16.2 16.1 16.0 16.2 15.8 15.7 15.5 15.4 15.2 15.2 14.9 14.9 14.9 14.8 14.8 14.8 14.7 14.8 14.8 14.7 14.6 14.7 14.6 14.5 14.5 14.3 14.2 14.1 14.0 13.9 13.8 13.8 13.7 13.7 13.6 13.4 13.4 13.4 13.3 13.2 13.2
+(b) close film, the UNLIT DRAWN COLOUR of all that shows of the head: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 4, columns with 0: 149 of 170 | under the line: middle 30.0 px, least 10, greatest 40, columns with 0: 0 | the skin's q, middle over the columns: over 17.2, under 14.9
+      q by row from each column's own line px, -84 to 78, the middle over the columns: 16.9 16.9 16.9 17.0 17.1 17.1 17.1 17.1 17.0 17.0 17.0 16.9 16.9 16.8 16.8 16.7 16.7 16.7 16.7 16.6 16.5 16.5 16.5 16.5 16.4 16.5 16.4 16.4 16.3 16.3 16.3 16.2 16.2 16.2 16.1 16.1 16.0 15.9 15.9 15.9 15.8 15.8 15.8 15.8 15.7 15.7 15.7 15.7 15.6 15.5 15.5 15.5 15.4 15.4 15.4 15.3 15.3 15.3 15.2 15.2 15.2 15.2 15.1 15.1 15.1 15.1 15.2 15.2 15.3 15.4 15.6 15.9 16.1 16.4 16.7 17.0 17.2 17.3 17.4 17.5 17.5 17.6 17.7 17.8 18.2 19.0 20.3 19.8 19.4 19.0 18.8 18.5 18.3 18.2 18.0 17.7 17.6 17.6 17.6 17.6 17.6 17.6 17.6 17.5 17.4 17.4 17.4 17.4 17.3 17.1 17.0 17.0 16.9 16.9 16.8 16.7 16.7 16.7 16.7 16.5 16.2 16.1 16.1 16.0 16.0 16.0 15.9 15.8 15.8 15.7 15.7 15.6 15.4 15.4 15.4 15.5 15.4 15.4 15.4 15.4 15.4 15.5 15.5 15.4 15.4 15.4 15.3 15.2 15.2 15.1 15.1 15.1 15.0 15.0 15.0 14.9 14.9 14.8 14.8 14.8 14.7 14.7 14.7
+(c) close film, set OVER: 14134 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  60.. 69:   173 px | MEASURED lit q less unlit q -0.9 | the model's q less the unlit q: WHITE: FULL 12.4, CURVE ALONE 8.8, GAIN ALONE 5.2, NEITHER 1.6 | LAMP #ffe6c2: FULL 19.8, CURVE ALONE 16.2, GAIN ALONE 10.7, NEITHER 7.0
+      (d) the same step, taken back: G's q less the unlit q -4.6 | GC's q less the unlit q -8.5
+   lit Lum  70.. 79:  1135 px | MEASURED lit q less unlit q -1.5 | the model's q less the unlit q: WHITE: FULL 11.6, CURVE ALONE 8.1, GAIN ALONE 5.0, NEITHER 1.4 | LAMP #ffe6c2: FULL 18.7, CURVE ALONE 15.1, GAIN ALONE 10.4, NEITHER 6.7
+      (d) the same step, taken back: G's q less the unlit q -5.1 | GC's q less the unlit q -8.6
+   lit Lum  80.. 89:   460 px | MEASURED lit q less unlit q -2.3 | the model's q less the unlit q: WHITE: FULL 10.2, CURVE ALONE 6.7, GAIN ALONE 4.6, NEITHER 1.1 | LAMP #ffe6c2: FULL 16.9, CURVE ALONE 13.3, GAIN ALONE 9.9, NEITHER 6.3
+      (d) the same step, taken back: G's q less the unlit q -5.8 | GC's q less the unlit q -8.7
+   lit Lum  90.. 99:   406 px | MEASURED lit q less unlit q -3.0 | the model's q less the unlit q: WHITE: FULL 8.6, CURVE ALONE 5.2, GAIN ALONE 4.2, NEITHER 0.8 | LAMP #ffe6c2: FULL 14.6, CURVE ALONE 11.1, GAIN ALONE 9.5, NEITHER 5.9
+      (d) the same step, taken back: G's q less the unlit q -6.5 | GC's q less the unlit q -8.8
+   lit Lum 100..109:   548 px | MEASURED lit q less unlit q -3.7 | the model's q less the unlit q: WHITE: FULL 7.2, CURVE ALONE 3.8, GAIN ALONE 4.0, NEITHER 0.6 | LAMP #ffe6c2: FULL 12.8, CURVE ALONE 9.3, GAIN ALONE 9.2, NEITHER 5.6
+      (d) the same step, taken back: G's q less the unlit q -7.1 | GC's q less the unlit q -8.8
+   lit Lum 110..119:  1461 px | MEASURED lit q less unlit q -4.4 | the model's q less the unlit q: WHITE: FULL 5.7, CURVE ALONE 2.4, GAIN ALONE 3.8, NEITHER 0.4 | LAMP #ffe6c2: FULL 10.8, CURVE ALONE 7.4, GAIN ALONE 8.9, NEITHER 5.4
+      (d) the same step, taken back: G's q less the unlit q -7.8 | GC's q less the unlit q -8.9
+   lit Lum 120..129:  3298 px | MEASURED lit q less unlit q -5.0 | the model's q less the unlit q: WHITE: FULL 4.4, CURVE ALONE 1.1, GAIN ALONE 3.7, NEITHER 0.3 | LAMP #ffe6c2: FULL 9.0, CURVE ALONE 5.6, GAIN ALONE 8.7, NEITHER 5.2
+      (d) the same step, taken back: G's q less the unlit q -8.4 | GC's q less the unlit q -9.0
+   lit Lum 130..139:  3347 px | MEASURED lit q less unlit q -5.5 | the model's q less the unlit q: WHITE: FULL 3.5, CURVE ALONE 0.2, GAIN ALONE 3.6, NEITHER 0.3 | LAMP #ffe6c2: FULL 7.9, CURVE ALONE 4.5, GAIN ALONE 8.6, NEITHER 5.1
+      (d) the same step, taken back: G's q less the unlit q -8.8 | GC's q less the unlit q -9.0
+   lit Lum 140..149:   803 px | MEASURED lit q less unlit q -6.1 | the model's q less the unlit q: WHITE: FULL 2.0, CURVE ALONE -1.2, GAIN ALONE 3.5, NEITHER 0.1 | LAMP #ffe6c2: FULL 5.9, CURVE ALONE 2.6, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.3 | GC's q less the unlit q -9.0
+   lit Lum 150..159:   856 px | MEASURED lit q less unlit q -6.7 | the model's q less the unlit q: WHITE: FULL 0.6, CURVE ALONE -2.5, GAIN ALONE 3.4, NEITHER 0.1 | LAMP #ffe6c2: FULL 4.0, CURVE ALONE 0.8, GAIN ALONE 8.3, NEITHER 4.9
+      (d) the same step, taken back: G's q less the unlit q -9.9 | GC's q less the unlit q -9.0
+   lit Lum 160..169:  1645 px | MEASURED lit q less unlit q -7.4 | the model's q less the unlit q: WHITE: FULL -1.0, CURVE ALONE -4.0, GAIN ALONE 3.3, NEITHER 0.0 | LAMP #ffe6c2: FULL 2.0, CURVE ALONE -1.2, GAIN ALONE 5.7, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -10.6 | GC's q less the unlit q -9.1
+   lit Lum 170..179:     2 px | MEASURED lit q less unlit q -7.7 | the model's q less the unlit q: WHITE: FULL -1.4, CURVE ALONE -4.4, GAIN ALONE 3.3, NEITHER -0.0 | LAMP #ffe6c2: FULL 1.4, CURVE ALONE -1.7, GAIN ALONE 4.6, NEITHER 4.6
+      (d) the same step, taken back: G's q less the unlit q -10.8 | GC's q less the unlit q -9.2
+(c) close film, set UNDER: 11220 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  70.. 79:  1333 px | MEASURED lit q less unlit q -2.1 | the model's q less the unlit q: WHITE: FULL 10.8, CURVE ALONE 7.3, GAIN ALONE 4.8, NEITHER 1.3 | LAMP #ffe6c2: FULL 17.8, CURVE ALONE 14.1, GAIN ALONE 10.1, NEITHER 6.5
+      (d) the same step, taken back: G's q less the unlit q -5.7 | GC's q less the unlit q -8.7
+   lit Lum  80.. 89:  2601 px | MEASURED lit q less unlit q -2.7 | the model's q less the unlit q: WHITE: FULL 9.7, CURVE ALONE 6.2, GAIN ALONE 4.5, NEITHER 1.0 | LAMP #ffe6c2: FULL 16.2, CURVE ALONE 12.7, GAIN ALONE 9.8, NEITHER 6.2
+      (d) the same step, taken back: G's q less the unlit q -6.3 | GC's q less the unlit q -8.7
+   lit Lum  90.. 99:  2061 px | MEASURED lit q less unlit q -3.3 | the model's q less the unlit q: WHITE: FULL 8.5, CURVE ALONE 5.1, GAIN ALONE 4.2, NEITHER 0.8 | LAMP #ffe6c2: FULL 14.6, CURVE ALONE 11.1, GAIN ALONE 9.4, NEITHER 5.9
+      (d) the same step, taken back: G's q less the unlit q -6.8 | GC's q less the unlit q -8.8
+   lit Lum 100..109:  1577 px | MEASURED lit q less unlit q -3.9 | the model's q less the unlit q: WHITE: FULL 7.1, CURVE ALONE 3.7, GAIN ALONE 4.0, NEITHER 0.6 | LAMP #ffe6c2: FULL 12.7, CURVE ALONE 9.2, GAIN ALONE 9.1, NEITHER 5.6
+      (d) the same step, taken back: G's q less the unlit q -7.4 | GC's q less the unlit q -8.9
+   lit Lum 110..119:  1417 px | MEASURED lit q less unlit q -4.4 | the model's q less the unlit q: WHITE: FULL 5.9, CURVE ALONE 2.6, GAIN ALONE 3.8, NEITHER 0.4 | LAMP #ffe6c2: FULL 11.2, CURVE ALONE 7.7, GAIN ALONE 8.9, NEITHER 5.4
+      (d) the same step, taken back: G's q less the unlit q -7.8 | GC's q less the unlit q -8.9
+   lit Lum 120..129:  1122 px | MEASURED lit q less unlit q -5.0 | the model's q less the unlit q: WHITE: FULL 4.6, CURVE ALONE 1.3, GAIN ALONE 3.7, NEITHER 0.3 | LAMP #ffe6c2: FULL 9.4, CURVE ALONE 6.0, GAIN ALONE 8.7, NEITHER 5.2
+      (d) the same step, taken back: G's q less the unlit q -8.3 | GC's q less the unlit q -9.0
+   lit Lum 130..139:   945 px | MEASURED lit q less unlit q -5.5 | the model's q less the unlit q: WHITE: FULL 3.4, CURVE ALONE 0.2, GAIN ALONE 3.6, NEITHER 0.2 | LAMP #ffe6c2: FULL 7.8, CURVE ALONE 4.4, GAIN ALONE 8.5, NEITHER 5.1
+      (d) the same step, taken back: G's q less the unlit q -8.8 | GC's q less the unlit q -9.0
+   lit Lum 140..149:    85 px | MEASURED lit q less unlit q -6.3 | the model's q less the unlit q: WHITE: FULL 1.7, CURVE ALONE -1.5, GAIN ALONE 3.4, NEITHER 0.1 | LAMP #ffe6c2: FULL 5.6, CURVE ALONE 2.3, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.6 | GC's q less the unlit q -9.2
+   lit Lum 150..159:    64 px | MEASURED lit q less unlit q -7.1 | the model's q less the unlit q: WHITE: FULL 0.1, CURVE ALONE -3.0, GAIN ALONE 3.3, NEITHER -0.0 | LAMP #ffe6c2: FULL 3.5, CURVE ALONE 0.3, GAIN ALONE 8.3, NEITHER 4.9
+      (d) the same step, taken back: G's q less the unlit q -10.4 | GC's q less the unlit q -9.2
+   lit Lum 160..169:    15 px | MEASURED lit q less unlit q -7.7 | the model's q less the unlit q: WHITE: FULL -1.2, CURVE ALONE -4.3, GAIN ALONE 3.2, NEITHER -0.1 | LAMP #ffe6c2: FULL 1.9, CURVE ALONE -1.3, GAIN ALONE 5.1, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -10.9 | GC's q less the unlit q -9.3
+(c) close film, set BEHIND: 704 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  60.. 69:   149 px | MEASURED lit q less unlit q -0.7 | the model's q less the unlit q: WHITE: FULL 12.6, CURVE ALONE 9.0, GAIN ALONE 5.2, NEITHER 1.6 | LAMP #ffe6c2: FULL 20.0, CURVE ALONE 16.4, GAIN ALONE 10.8, NEITHER 7.0
+      (d) the same step, taken back: G's q less the unlit q -4.4 | GC's q less the unlit q -8.5
+   lit Lum  70.. 79:   141 px | MEASURED lit q less unlit q -1.1 | the model's q less the unlit q: WHITE: FULL 12.0, CURVE ALONE 8.4, GAIN ALONE 5.0, NEITHER 1.5 | LAMP #ffe6c2: FULL 19.2, CURVE ALONE 15.6, GAIN ALONE 10.5, NEITHER 6.8
+      (d) the same step, taken back: G's q less the unlit q -4.8 | GC's q less the unlit q -8.5
+   lit Lum  80.. 89:    36 px | MEASURED lit q less unlit q -1.6 | the model's q less the unlit q: WHITE: FULL 10.6, CURVE ALONE 7.2, GAIN ALONE 4.4, NEITHER 0.9 | LAMP #ffe6c2: FULL 17.2, CURVE ALONE 13.6, GAIN ALONE 9.8, NEITHER 6.2
+      (d) the same step, taken back: G's q less the unlit q -5.2 | GC's q less the unlit q -9.1
+   lit Lum  90.. 99:    37 px | MEASURED lit q less unlit q -2.8 | the model's q less the unlit q: WHITE: FULL 8.6, CURVE ALONE 5.2, GAIN ALONE 4.1, NEITHER 0.6 | LAMP #ffe6c2: FULL 14.4, CURVE ALONE 10.9, GAIN ALONE 9.3, NEITHER 5.8
+      (d) the same step, taken back: G's q less the unlit q -6.3 | GC's q less the unlit q -9.3
+   lit Lum 100..109:    27 px | MEASURED lit q less unlit q -3.3 | the model's q less the unlit q: WHITE: FULL 7.2, CURVE ALONE 3.9, GAIN ALONE 3.8, NEITHER 0.4 | LAMP #ffe6c2: FULL 12.6, CURVE ALONE 9.1, GAIN ALONE 9.1, NEITHER 5.6
+      (d) the same step, taken back: G's q less the unlit q -6.7 | GC's q less the unlit q -9.3
+   lit Lum 110..119:    76 px | MEASURED lit q less unlit q -4.4 | the model's q less the unlit q: WHITE: FULL 5.4, CURVE ALONE 2.1, GAIN ALONE 3.6, NEITHER 0.2 | LAMP #ffe6c2: FULL 10.3, CURVE ALONE 6.9, GAIN ALONE 8.8, NEITHER 5.3
+      (d) the same step, taken back: G's q less the unlit q -7.9 | GC's q less the unlit q -9.4
+   lit Lum 120..129:    83 px | MEASURED lit q less unlit q -5.2 | the model's q less the unlit q: WHITE: FULL 4.1, CURVE ALONE 0.8, GAIN ALONE 3.5, NEITHER 0.1 | LAMP #ffe6c2: FULL 8.7, CURVE ALONE 5.2, GAIN ALONE 8.6, NEITHER 5.2
+      (d) the same step, taken back: G's q less the unlit q -8.6 | GC's q less the unlit q -9.4
+   lit Lum 130..139:    66 px | MEASURED lit q less unlit q -6.2 | the model's q less the unlit q: WHITE: FULL 2.1, CURVE ALONE -1.1, GAIN ALONE 3.4, NEITHER 0.0 | LAMP #ffe6c2: FULL 6.1, CURVE ALONE 2.8, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.6 | GC's q less the unlit q -9.4
+   lit Lum 140..149:    67 px | MEASURED lit q less unlit q -6.6 | the model's q less the unlit q: WHITE: FULL 1.5, CURVE ALONE -1.8, GAIN ALONE 3.3, NEITHER -0.0 | LAMP #ffe6c2: FULL 5.3, CURVE ALONE 1.9, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.9 | GC's q less the unlit q -9.3
+   lit Lum 150..159:    13 px | MEASURED lit q less unlit q -7.6 | the model's q less the unlit q: WHITE: FULL -0.6, CURVE ALONE -3.7, GAIN ALONE 3.2, NEITHER -0.1 | LAMP #ffe6c2: FULL 2.7, CURVE ALONE -0.6, GAIN ALONE 6.3, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -10.8 | GC's q less the unlit q -9.3
+   lit Lum 160..169:     9 px | MEASURED lit q less unlit q -8.2 | the model's q less the unlit q: WHITE: FULL -1.6, CURVE ALONE -4.7, GAIN ALONE 3.1, NEITHER -0.2 | LAMP #ffe6c2: FULL 1.4, CURVE ALONE -1.8, GAIN ALONE 4.0, NEITHER 4.0
+      (d) the same step, taken back: G's q less the unlit q -11.4 | GC's q less the unlit q -9.5
+E1 close film, set OVER, steps of 20 px or more: 11, from lit Lum 60..69 to 160..169 | the MEASURED fall -6.5 (from -0.9 to -7.4); half of it -3.23
+   E1 close film, light WHITE, FULL: its fall -13.4 (from 12.4 to -1.0): GIVES the fall | its greatest distance from the measured over those steps 13.4: not within 1.0 in every step
+   E1 close film, light WHITE, CURVE ALONE: its fall -12.9 (from 8.8 to -4.0): GIVES the fall | its greatest distance from the measured over those steps 9.8
+   E1 close film, light WHITE, GAIN ALONE: its fall -1.9 (from 5.2 to 3.3): does not give the fall | its greatest distance from the measured over those steps 10.7
+   E1 close film, light WHITE, NEITHER: its fall -1.6 (from 1.6 to 0.0): does not give the fall | its greatest distance from the measured over those steps 7.4
+   E1 close film, light LAMP #ffe6c2, FULL: its fall -17.8 (from 19.8 to 2.0): GIVES the fall | its greatest distance from the measured over those steps 20.7: not within 1.0 in every step
+   E1 close film, light LAMP #ffe6c2, CURVE ALONE: its fall -17.3 (from 16.2 to -1.2): GIVES the fall | its greatest distance from the measured over those steps 17.1
+   E1 close film, light LAMP #ffe6c2, GAIN ALONE: its fall -5.1 (from 10.7 to 5.7): GIVES the fall | its greatest distance from the measured over those steps 14.9
+   E1 close film, light LAMP #ffe6c2, NEITHER: its fall -2.2 (from 7.0 to 4.8): does not give the fall | its greatest distance from the measured over those steps 12.2
+(d) close film, set OVER, the same two steps: the fall of the MEASURED lit q less unlit q -6.5 (from -0.9 to -7.4) | of G's q less the unlit q -6.0 (from -4.6 to -10.6) | of GC's q less the unlit q -0.7 (from -8.5 to -9.1) | by (d)'s words: GC's fall is under half the measured: the two steps together carry at least half the fall; G's fall is at least half the measured
+E2 close film: the band's middle: the lit still 7.0 px; G (the colour step taken back) 6.0 px; GC (both taken back) 0.0 px; half the lit still's 3.50 | by E2's words: the band COMES WITH the steps: with the curve
+ended; 11.2 s; peak memory 1335 MB
+
+##### psr_seat_rough.out: 89 lines, 16563 B | before the run: root 1705 MB free;memory available 7088 MB; | exit 0 started 7:48:30 PM ended 7:48:33 PM; stderr 0 B
+page_steps_read.py seat rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 365 | 1 px is 2.100 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 1.6 s
+(a) THE PX TAKEN BACK, seat rough: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 16.6, middle 44.2, greatest 91.2; the lit still's Lum there: least 60.6, middle 121.9, greatest 172.8
+(b) seat rough, the LIT STILL as it stands: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 2, columns with 0: 18 of 28 | under the line: middle 1.0 px, least 0, greatest 9, columns with 0: 5 | the skin's q, middle over the columns: over 13.2, under 10.1
+      q by row from each column's own line px, -14 to 13, the middle over the columns: 14.0 13.2 12.2 11.4 11.3 11.2 10.9 10.5 9.9 9.5 9.1 9.6 11.0 14.1 16.9 14.0 12.0 12.6 13.5 13.6 14.3 13.5 13.0 12.4 11.9 11.1 10.0 9.1
+(b) seat rough, G, the colour step taken back: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 2, columns with 0: 18 of 28 | under the line: middle 1.0 px, least 0, greatest 9, columns with 0: 5 | the skin's q, middle over the columns: over 9.8, under 6.7
+      q by row from each column's own line px, -14 to 13, the middle over the columns: 10.5 9.8 8.8 8.1 8.0 7.9 7.6 7.2 6.6 6.2 5.8 6.4 7.6 10.6 13.3 10.7 8.7 9.3 10.1 10.2 10.7 10.0 9.4 8.9 8.4 7.7 6.7 5.8
+(b) seat rough, GC, the colour step and the curve taken back, written with toSrgb: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 1, columns with 0: 26 of 28 | under the line: middle 5.0 px, least 0, greatest 7, columns with 0: 1 | the skin's q, middle over the columns: over 8.5, under 6.1
+      q by row from each column's own line px, -14 to 13, the middle over the columns: 8.3 8.5 8.0 7.7 7.5 7.4 7.2 7.0 6.7 6.6 6.4 6.5 7.0 8.0 9.3 10.4 9.3 8.9 8.7 8.2 8.0 7.4 7.1 6.8 6.6 6.3 6.0 5.7
+(b) seat rough, GC-lin, the same px as linear numbers: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 1, columns with 0: 25 of 28 | under the line: middle 7.0 px, least 4, greatest 9, columns with 0: 0 | the skin's q, middle over the columns: over 18.9, under 13.8
+      q by row from each column's own line px, -14 to 13, the middle over the columns: 18.4 18.9 18.5 17.9 17.4 17.0 16.7 16.1 15.6 15.3 14.7 15.1 16.0 17.7 20.3 24.0 21.7 20.3 19.8 18.6 17.6 16.4 15.7 15.2 14.7 14.2 13.7 13.2
+(b) seat rough, the UNLIT DRAWN COLOUR of all that shows of the head: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 0, columns with 0: 28 of 28 | under the line: middle 5.0 px, least 2, greatest 6, columns with 0: 0 | the skin's q, middle over the columns: over 17.2, under 15.1
+      q by row from each column's own line px, -14 to 13, the middle over the columns: 17.0 17.3 17.2 16.9 16.7 16.5 16.3 15.9 15.6 15.6 15.4 15.3 15.6 16.9 17.7 19.7 18.6 17.7 17.6 17.2 16.7 16.3 15.8 15.5 15.4 15.2 15.1 14.7
+(c) seat rough, set OVER: 385 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  60.. 69:     2 px | MEASURED lit q less unlit q -0.8 | the model's q less the unlit q: WHITE: FULL 12.6, CURVE ALONE 9.0, GAIN ALONE 5.3, NEITHER 1.7 | LAMP #ffe6c2: FULL 19.9, CURVE ALONE 16.3, GAIN ALONE 10.8, NEITHER 7.1
+      (d) the same step, taken back: G's q less the unlit q -4.4 | GC's q less the unlit q -8.5
+   lit Lum  70.. 79:    10 px | MEASURED lit q less unlit q -1.6 | the model's q less the unlit q: WHITE: FULL 11.3, CURVE ALONE 7.8, GAIN ALONE 4.9, NEITHER 1.3 | LAMP #ffe6c2: FULL 18.2, CURVE ALONE 14.6, GAIN ALONE 10.3, NEITHER 6.6
+      (d) the same step, taken back: G's q less the unlit q -5.2 | GC's q less the unlit q -8.7
+   lit Lum  80.. 89:    24 px | MEASURED lit q less unlit q -2.3 | the model's q less the unlit q: WHITE: FULL 10.3, CURVE ALONE 6.8, GAIN ALONE 4.6, NEITHER 1.1 | LAMP #ffe6c2: FULL 16.9, CURVE ALONE 13.3, GAIN ALONE 9.9, NEITHER 6.3
+      (d) the same step, taken back: G's q less the unlit q -5.8 | GC's q less the unlit q -8.7
+   lit Lum  90.. 99:     7 px | MEASURED lit q less unlit q -3.3 | the model's q less the unlit q: WHITE: FULL 8.1, CURVE ALONE 4.7, GAIN ALONE 4.2, NEITHER 0.7 | LAMP #ffe6c2: FULL 14.1, CURVE ALONE 10.5, GAIN ALONE 9.4, NEITHER 5.8
+      (d) the same step, taken back: G's q less the unlit q -6.7 | GC's q less the unlit q -9.0
+   lit Lum 100..109:    21 px | MEASURED lit q less unlit q -3.7 | the model's q less the unlit q: WHITE: FULL 6.9, CURVE ALONE 3.6, GAIN ALONE 4.0, NEITHER 0.6 | LAMP #ffe6c2: FULL 12.4, CURVE ALONE 8.9, GAIN ALONE 9.1, NEITHER 5.6
+      (d) the same step, taken back: G's q less the unlit q -7.2 | GC's q less the unlit q -8.9
+   lit Lum 110..119:    32 px | MEASURED lit q less unlit q -4.4 | the model's q less the unlit q: WHITE: FULL 5.6, CURVE ALONE 2.3, GAIN ALONE 3.8, NEITHER 0.4 | LAMP #ffe6c2: FULL 10.7, CURVE ALONE 7.3, GAIN ALONE 8.9, NEITHER 5.4
+      (d) the same step, taken back: G's q less the unlit q -7.7 | GC's q less the unlit q -8.9
+   lit Lum 120..129:    89 px | MEASURED lit q less unlit q -5.0 | the model's q less the unlit q: WHITE: FULL 4.4, CURVE ALONE 1.1, GAIN ALONE 3.7, NEITHER 0.3 | LAMP #ffe6c2: FULL 9.1, CURVE ALONE 5.7, GAIN ALONE 8.7, NEITHER 5.2
+      (d) the same step, taken back: G's q less the unlit q -8.4 | GC's q less the unlit q -9.0
+   lit Lum 130..139:    97 px | MEASURED lit q less unlit q -5.5 | the model's q less the unlit q: WHITE: FULL 3.3, CURVE ALONE 0.0, GAIN ALONE 3.6, NEITHER 0.2 | LAMP #ffe6c2: FULL 7.6, CURVE ALONE 4.2, GAIN ALONE 8.6, NEITHER 5.1
+      (d) the same step, taken back: G's q less the unlit q -8.8 | GC's q less the unlit q -9.0
+   lit Lum 140..149:    29 px | MEASURED lit q less unlit q -6.0 | the model's q less the unlit q: WHITE: FULL 2.2, CURVE ALONE -1.0, GAIN ALONE 3.5, NEITHER 0.1 | LAMP #ffe6c2: FULL 6.2, CURVE ALONE 2.8, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.2 | GC's q less the unlit q -9.0
+   lit Lum 150..159:    23 px | MEASURED lit q less unlit q -6.9 | the model's q less the unlit q: WHITE: FULL 0.4, CURVE ALONE -2.7, GAIN ALONE 3.3, NEITHER 0.0 | LAMP #ffe6c2: FULL 3.8, CURVE ALONE 0.6, GAIN ALONE 8.2, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -10.1 | GC's q less the unlit q -9.1
+   lit Lum 160..169:    51 px | MEASURED lit q less unlit q -7.4 | the model's q less the unlit q: WHITE: FULL -1.1, CURVE ALONE -4.2, GAIN ALONE 3.3, NEITHER -0.0 | LAMP #ffe6c2: FULL 1.8, CURVE ALONE -1.3, GAIN ALONE 5.3, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -10.6 | GC's q less the unlit q -9.1
+(c) seat rough, set UNDER: 328 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  70.. 79:    18 px | MEASURED lit q less unlit q -2.1 | the model's q less the unlit q: WHITE: FULL 10.7, CURVE ALONE 7.2, GAIN ALONE 4.7, NEITHER 1.2 | LAMP #ffe6c2: FULL 17.6, CURVE ALONE 14.0, GAIN ALONE 10.1, NEITHER 6.4
+      (d) the same step, taken back: G's q less the unlit q -5.7 | GC's q less the unlit q -8.7
+   lit Lum  80.. 89:    85 px | MEASURED lit q less unlit q -2.9 | the model's q less the unlit q: WHITE: FULL 9.5, CURVE ALONE 6.1, GAIN ALONE 4.5, NEITHER 1.0 | LAMP #ffe6c2: FULL 16.1, CURVE ALONE 12.5, GAIN ALONE 9.7, NEITHER 6.1
+      (d) the same step, taken back: G's q less the unlit q -6.4 | GC's q less the unlit q -8.8
+   lit Lum  90.. 99:    46 px | MEASURED lit q less unlit q -3.3 | the model's q less the unlit q: WHITE: FULL 8.6, CURVE ALONE 5.1, GAIN ALONE 4.3, NEITHER 0.8 | LAMP #ffe6c2: FULL 14.8, CURVE ALONE 11.2, GAIN ALONE 9.5, NEITHER 5.9
+      (d) the same step, taken back: G's q less the unlit q -6.7 | GC's q less the unlit q -8.8
+   lit Lum 100..109:    48 px | MEASURED lit q less unlit q -3.9 | the model's q less the unlit q: WHITE: FULL 7.1, CURVE ALONE 3.8, GAIN ALONE 4.0, NEITHER 0.6 | LAMP #ffe6c2: FULL 12.8, CURVE ALONE 9.3, GAIN ALONE 9.1, NEITHER 5.6
+      (d) the same step, taken back: G's q less the unlit q -7.3 | GC's q less the unlit q -8.8
+   lit Lum 110..119:    36 px | MEASURED lit q less unlit q -4.3 | the model's q less the unlit q: WHITE: FULL 6.0, CURVE ALONE 2.6, GAIN ALONE 3.8, NEITHER 0.5 | LAMP #ffe6c2: FULL 11.2, CURVE ALONE 7.7, GAIN ALONE 8.9, NEITHER 5.4
+      (d) the same step, taken back: G's q less the unlit q -7.7 | GC's q less the unlit q -8.9
+   lit Lum 120..129:    47 px | MEASURED lit q less unlit q -4.9 | the model's q less the unlit q: WHITE: FULL 4.5, CURVE ALONE 1.3, GAIN ALONE 3.7, NEITHER 0.3 | LAMP #ffe6c2: FULL 9.3, CURVE ALONE 5.9, GAIN ALONE 8.7, NEITHER 5.2
+      (d) the same step, taken back: G's q less the unlit q -8.3 | GC's q less the unlit q -9.0
+   lit Lum 130..139:    37 px | MEASURED lit q less unlit q -5.7 | the model's q less the unlit q: WHITE: FULL 3.1, CURVE ALONE -0.1, GAIN ALONE 3.5, NEITHER 0.2 | LAMP #ffe6c2: FULL 7.4, CURVE ALONE 4.0, GAIN ALONE 8.5, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.0 | GC's q less the unlit q -9.0
+   lit Lum 140..149:     6 px | MEASURED lit q less unlit q -6.3 | the model's q less the unlit q: WHITE: FULL 1.8, CURVE ALONE -1.4, GAIN ALONE 3.4, NEITHER 0.1 | LAMP #ffe6c2: FULL 5.7, CURVE ALONE 2.4, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.6 | GC's q less the unlit q -9.3
+   lit Lum 150..159:     5 px | MEASURED lit q less unlit q -7.4 | the model's q less the unlit q: WHITE: FULL -0.4, CURVE ALONE -3.5, GAIN ALONE 3.3, NEITHER -0.0 | LAMP #ffe6c2: FULL 2.9, CURVE ALONE -0.3, GAIN ALONE 7.0, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -10.6 | GC's q less the unlit q -9.3
+(c) seat rough, set BEHIND: 32 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  60.. 69:     9 px | MEASURED lit q less unlit q 0.3 | the model's q less the unlit q: WHITE: FULL 12.9, CURVE ALONE 9.3, GAIN ALONE 5.4, NEITHER 1.8 | LAMP #ffe6c2: FULL 20.5, CURVE ALONE 16.8, GAIN ALONE 10.9, NEITHER 7.2
+      (d) the same step, taken back: G's q less the unlit q -3.4 | GC's q less the unlit q -7.8
+   lit Lum  70.. 79:     3 px | MEASURED lit q less unlit q -2.0 | the model's q less the unlit q: WHITE: FULL 11.2, CURVE ALONE 7.7, GAIN ALONE 4.8, NEITHER 1.3 | LAMP #ffe6c2: FULL 18.2, CURVE ALONE 14.6, GAIN ALONE 10.2, NEITHER 6.6
+      (d) the same step, taken back: G's q less the unlit q -5.6 | GC's q less the unlit q -8.9
+   lit Lum  80.. 89:     2 px | MEASURED lit q less unlit q -2.0 | the model's q less the unlit q: WHITE: FULL 9.8, CURVE ALONE 6.3, GAIN ALONE 4.3, NEITHER 0.9 | LAMP #ffe6c2: FULL 16.1, CURVE ALONE 12.6, GAIN ALONE 9.7, NEITHER 6.1
+      (d) the same step, taken back: G's q less the unlit q -5.5 | GC's q less the unlit q -8.7
+   lit Lum  90.. 99:     5 px | MEASURED lit q less unlit q -2.3 | the model's q less the unlit q: WHITE: FULL 8.5, CURVE ALONE 5.1, GAIN ALONE 4.0, NEITHER 0.6 | LAMP #ffe6c2: FULL 14.4, CURVE ALONE 10.9, GAIN ALONE 9.3, NEITHER 5.8
+      (d) the same step, taken back: G's q less the unlit q -5.8 | GC's q less the unlit q -8.5
+   lit Lum 110..119:     1 px | MEASURED lit q less unlit q -4.7 | the model's q less the unlit q: WHITE: FULL 5.5, CURVE ALONE 2.1, GAIN ALONE 3.7, NEITHER 0.3 | LAMP #ffe6c2: FULL 10.4, CURVE ALONE 7.0, GAIN ALONE 8.8, NEITHER 5.4
+      (d) the same step, taken back: G's q less the unlit q -8.1 | GC's q less the unlit q -9.4
+   lit Lum 120..129:     6 px | MEASURED lit q less unlit q -5.2 | the model's q less the unlit q: WHITE: FULL 3.8, CURVE ALONE 0.5, GAIN ALONE 3.4, NEITHER 0.1 | LAMP #ffe6c2: FULL 8.3, CURVE ALONE 4.8, GAIN ALONE 8.6, NEITHER 5.1
+      (d) the same step, taken back: G's q less the unlit q -8.6 | GC's q less the unlit q -9.3
+   lit Lum 130..139:     2 px | MEASURED lit q less unlit q -5.7 | the model's q less the unlit q: WHITE: FULL 2.5, CURVE ALONE -0.7, GAIN ALONE 3.3, NEITHER -0.0 | LAMP #ffe6c2: FULL 6.7, CURVE ALONE 3.3, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.1 | GC's q less the unlit q -9.1
+   lit Lum 140..149:     1 px | MEASURED lit q less unlit q -6.4 | the model's q less the unlit q: WHITE: FULL 1.6, CURVE ALONE -1.6, GAIN ALONE 3.2, NEITHER -0.1 | LAMP #ffe6c2: FULL 5.5, CURVE ALONE 2.1, GAIN ALONE 8.3, NEITHER 4.9
+      (d) the same step, taken back: G's q less the unlit q -9.7 | GC's q less the unlit q -9.3
+   lit Lum 150..159:     1 px | MEASURED lit q less unlit q -10.1 | the model's q less the unlit q: WHITE: FULL -2.4, CURVE ALONE -5.5, GAIN ALONE 1.8, NEITHER -0.5 | LAMP #ffe6c2: FULL 0.6, CURVE ALONE -2.6, GAIN ALONE 2.3, NEITHER 2.3
+      (d) the same step, taken back: G's q less the unlit q -13.4 | GC's q less the unlit q -11.5
+   lit Lum 160..169:     1 px | MEASURED lit q less unlit q -8.4 | the model's q less the unlit q: WHITE: FULL -1.7, CURVE ALONE -4.8, GAIN ALONE 3.1, NEITHER -0.2 | LAMP #ffe6c2: FULL 1.2, CURVE ALONE -2.0, GAIN ALONE 3.7, NEITHER 3.7
+      (d) the same step, taken back: G's q less the unlit q -11.6 | GC's q less the unlit q -9.7
+   lit Lum 170..179:     1 px | MEASURED lit q less unlit q -11.3 | the model's q less the unlit q: WHITE: FULL -4.6, CURVE ALONE -7.6, GAIN ALONE -2.3, NEITHER -2.3 | LAMP #ffe6c2: FULL -2.2, CURVE ALONE -5.3, GAIN ALONE -2.0, NEITHER -2.0
+      (d) the same step, taken back: G's q less the unlit q -14.6 | GC's q less the unlit q -11.8
+E1 seat rough, set OVER, steps of 20 px or more: 8, from lit Lum 80..89 to 160..169 | the MEASURED fall -5.1 (from -2.3 to -7.4); half of it -2.56
+   E1 seat rough, light WHITE, FULL: its fall -11.4 (from 10.3 to -1.1): GIVES the fall | its greatest distance from the measured over those steps 12.5: not within 1.0 in every step
+   E1 seat rough, light WHITE, CURVE ALONE: its fall -10.9 (from 6.8 to -4.2): GIVES the fall | its greatest distance from the measured over those steps 9.1
+   E1 seat rough, light WHITE, GAIN ALONE: its fall -1.3 (from 4.6 to 3.3): does not give the fall | its greatest distance from the measured over those steps 10.7
+   E1 seat rough, light WHITE, NEITHER: its fall -1.1 (from 1.1 to -0.0): does not give the fall | its greatest distance from the measured over those steps 7.4
+   E1 seat rough, light LAMP #ffe6c2, FULL: its fall -15.1 (from 16.9 to 1.8): GIVES the fall | its greatest distance from the measured over those steps 19.2: not within 1.0 in every step
+   E1 seat rough, light LAMP #ffe6c2, CURVE ALONE: its fall -14.7 (from 13.3 to -1.3): GIVES the fall | its greatest distance from the measured over those steps 15.6
+   E1 seat rough, light LAMP #ffe6c2, GAIN ALONE: its fall -4.6 (from 9.9 to 5.3): GIVES the fall | its greatest distance from the measured over those steps 15.1
+   E1 seat rough, light LAMP #ffe6c2, NEITHER: its fall -1.6 (from 6.3 to 4.8): does not give the fall | its greatest distance from the measured over those steps 12.2
+(d) seat rough, set OVER, the same two steps: the fall of the MEASURED lit q less unlit q -5.1 (from -2.3 to -7.4) | of G's q less the unlit q -4.8 (from -5.8 to -10.6) | of GC's q less the unlit q -0.4 (from -8.7 to -9.1) | by (d)'s words: GC's fall is under half the measured: the two steps together carry at least half the fall; G's fall is at least half the measured
+E2 seat rough: the lit still's own band has a middle of 0.0 px by this rule; E2 is not read here: UNKNOWN
+ended; 1.9 s; peak memory 307 MB
+
+##### psr_seat_film.out: 81 lines, 15196 B | before the run: root 1705 MB free;memory available 7089 MB; | exit 0 started 7:48:33 PM ended 7:48:37 PM; stderr 0 B
+page_steps_read.py seat film: the still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 369 | 1 px is 2.108 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 3.9 s
+(a) THE PX TAKEN BACK, seat film: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 18.9, middle 41.9, greatest 86.1; the lit still's Lum there: least 67.4, middle 118.2, greatest 170.0
+(b) seat film, the LIT STILL as it stands: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 2, columns with 0: 16 of 28 | under the line: middle 2.0 px, least 0, greatest 9, columns with 0: 4 | the skin's q, middle over the columns: over 13.1, under 10.0
+      q by row from each column's own line px, -14 to 13, the middle over the columns: 13.6 13.2 12.3 11.7 11.4 11.1 10.8 10.5 10.1 9.8 9.5 9.5 11.3 14.3 16.5 14.6 12.5 13.2 13.9 14.4 14.4 13.6 12.6 12.0 11.6 10.9 10.0 9.2
+(b) seat film, G, the colour step taken back: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 2, columns with 0: 16 of 28 | under the line: middle 2.0 px, least 0, greatest 9, columns with 0: 4 | the skin's q, middle over the columns: over 9.7, under 6.7
+      q by row from each column's own line px, -14 to 13, the middle over the columns: 10.1 9.8 8.9 8.4 8.0 7.8 7.5 7.2 6.9 6.5 6.3 6.3 8.0 10.8 12.8 11.2 9.2 9.8 10.4 10.8 10.8 10.0 9.1 8.5 8.2 7.6 6.7 5.9
+(b) seat film, GC, the colour step and the curve taken back, written with toSrgb: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 0, columns with 0: 28 of 28 | under the line: middle 5.0 px, least 0, greatest 7, columns with 0: 1 | the skin's q, middle over the columns: over 8.2, under 6.0
+      q by row from each column's own line px, -14 to 13, the middle over the columns: 8.1 8.1 8.0 7.8 7.5 7.4 7.1 6.9 6.7 6.5 6.3 6.3 7.1 8.3 9.1 9.9 9.3 8.7 8.6 8.2 7.9 7.4 6.8 6.6 6.5 6.3 6.0 5.7
+(b) seat film, GC-lin, the same px as linear numbers: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 4, columns with 0: 25 of 28 | under the line: middle 7.0 px, least 2, greatest 8, columns with 0: 0 | the skin's q, middle over the columns: over 18.3, under 13.7
+      q by row from each column's own line px, -14 to 13, the middle over the columns: 18.5 18.2 18.5 18.1 17.3 17.0 16.4 16.0 15.4 15.0 14.6 14.5 16.1 18.5 19.9 22.8 21.6 19.9 19.4 18.4 17.5 16.3 15.1 14.7 14.5 14.3 13.8 13.3
+(b) seat film, the UNLIT DRAWN COLOUR of all that shows of the head: THE RED BAND over the line: middle 0.0 px (0.00 thousandths), least 0, greatest 0, columns with 0: 28 of 28 | under the line: middle 5.0 px, least 0, greatest 6, columns with 0: 1 | the skin's q, middle over the columns: over 17.1, under 14.9
+      q by row from each column's own line px, -14 to 13, the middle over the columns: 17.0 17.0 17.0 16.7 16.6 16.4 16.0 15.9 15.7 15.5 15.3 15.2 15.9 17.4 17.7 19.0 18.3 17.7 17.4 17.0 16.7 16.0 15.7 15.4 15.4 15.2 14.9 14.7
+(c) seat film, set OVER: 392 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  70.. 79:    14 px | MEASURED lit q less unlit q -1.6 | the model's q less the unlit q: WHITE: FULL 11.5, CURVE ALONE 7.9, GAIN ALONE 4.9, NEITHER 1.4 | LAMP #ffe6c2: FULL 18.6, CURVE ALONE 14.9, GAIN ALONE 10.3, NEITHER 6.7
+      (d) the same step, taken back: G's q less the unlit q -5.2 | GC's q less the unlit q -8.7
+   lit Lum  80.. 89:    24 px | MEASURED lit q less unlit q -2.5 | the model's q less the unlit q: WHITE: FULL 10.2, CURVE ALONE 6.7, GAIN ALONE 4.6, NEITHER 1.1 | LAMP #ffe6c2: FULL 16.8, CURVE ALONE 13.2, GAIN ALONE 9.9, NEITHER 6.3
+      (d) the same step, taken back: G's q less the unlit q -6.0 | GC's q less the unlit q -8.8
+   lit Lum  90.. 99:    13 px | MEASURED lit q less unlit q -3.2 | the model's q less the unlit q: WHITE: FULL 8.6, CURVE ALONE 5.2, GAIN ALONE 4.3, NEITHER 0.8 | LAMP #ffe6c2: FULL 14.8, CURVE ALONE 11.3, GAIN ALONE 9.5, NEITHER 5.9
+      (d) the same step, taken back: G's q less the unlit q -6.7 | GC's q less the unlit q -9.0
+   lit Lum 100..109:    20 px | MEASURED lit q less unlit q -3.8 | the model's q less the unlit q: WHITE: FULL 7.0, CURVE ALONE 3.6, GAIN ALONE 4.0, NEITHER 0.6 | LAMP #ffe6c2: FULL 12.5, CURVE ALONE 9.0, GAIN ALONE 9.1, NEITHER 5.6
+      (d) the same step, taken back: G's q less the unlit q -7.3 | GC's q less the unlit q -8.9
+   lit Lum 110..119:    39 px | MEASURED lit q less unlit q -4.4 | the model's q less the unlit q: WHITE: FULL 5.7, CURVE ALONE 2.4, GAIN ALONE 3.8, NEITHER 0.4 | LAMP #ffe6c2: FULL 10.8, CURVE ALONE 7.4, GAIN ALONE 8.9, NEITHER 5.4
+      (d) the same step, taken back: G's q less the unlit q -7.8 | GC's q less the unlit q -8.9
+   lit Lum 120..129:   101 px | MEASURED lit q less unlit q -5.0 | the model's q less the unlit q: WHITE: FULL 4.5, CURVE ALONE 1.2, GAIN ALONE 3.7, NEITHER 0.3 | LAMP #ffe6c2: FULL 9.2, CURVE ALONE 5.8, GAIN ALONE 8.7, NEITHER 5.2
+      (d) the same step, taken back: G's q less the unlit q -8.3 | GC's q less the unlit q -9.0
+   lit Lum 130..139:    95 px | MEASURED lit q less unlit q -5.5 | the model's q less the unlit q: WHITE: FULL 3.4, CURVE ALONE 0.2, GAIN ALONE 3.6, NEITHER 0.3 | LAMP #ffe6c2: FULL 7.8, CURVE ALONE 4.4, GAIN ALONE 8.6, NEITHER 5.1
+      (d) the same step, taken back: G's q less the unlit q -8.8 | GC's q less the unlit q -9.0
+   lit Lum 140..149:    27 px | MEASURED lit q less unlit q -6.0 | the model's q less the unlit q: WHITE: FULL 2.2, CURVE ALONE -1.0, GAIN ALONE 3.5, NEITHER 0.2 | LAMP #ffe6c2: FULL 6.2, CURVE ALONE 2.9, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.3 | GC's q less the unlit q -9.0
+   lit Lum 150..159:    23 px | MEASURED lit q less unlit q -6.6 | the model's q less the unlit q: WHITE: FULL 0.7, CURVE ALONE -2.4, GAIN ALONE 3.4, NEITHER 0.1 | LAMP #ffe6c2: FULL 4.2, CURVE ALONE 0.9, GAIN ALONE 8.3, NEITHER 4.9
+      (d) the same step, taken back: G's q less the unlit q -9.8 | GC's q less the unlit q -9.0
+   lit Lum 160..169:    36 px | MEASURED lit q less unlit q -7.4 | the model's q less the unlit q: WHITE: FULL -0.9, CURVE ALONE -4.0, GAIN ALONE 3.3, NEITHER 0.0 | LAMP #ffe6c2: FULL 2.1, CURVE ALONE -1.1, GAIN ALONE 5.7, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -10.6 | GC's q less the unlit q -9.2
+(c) seat film, set UNDER: 334 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  70.. 79:    29 px | MEASURED lit q less unlit q -2.3 | the model's q less the unlit q: WHITE: FULL 10.7, CURVE ALONE 7.2, GAIN ALONE 4.7, NEITHER 1.2 | LAMP #ffe6c2: FULL 17.6, CURVE ALONE 14.0, GAIN ALONE 10.1, NEITHER 6.4
+      (d) the same step, taken back: G's q less the unlit q -5.8 | GC's q less the unlit q -8.7
+   lit Lum  80.. 89:    74 px | MEASURED lit q less unlit q -2.7 | the model's q less the unlit q: WHITE: FULL 9.8, CURVE ALONE 6.3, GAIN ALONE 4.5, NEITHER 1.0 | LAMP #ffe6c2: FULL 16.4, CURVE ALONE 12.8, GAIN ALONE 9.8, NEITHER 6.2
+      (d) the same step, taken back: G's q less the unlit q -6.2 | GC's q less the unlit q -8.8
+   lit Lum  90.. 99:    56 px | MEASURED lit q less unlit q -3.4 | the model's q less the unlit q: WHITE: FULL 8.5, CURVE ALONE 5.1, GAIN ALONE 4.2, NEITHER 0.8 | LAMP #ffe6c2: FULL 14.8, CURVE ALONE 11.2, GAIN ALONE 9.5, NEITHER 5.9
+      (d) the same step, taken back: G's q less the unlit q -6.9 | GC's q less the unlit q -8.8
+   lit Lum 100..109:    42 px | MEASURED lit q less unlit q -4.0 | the model's q less the unlit q: WHITE: FULL 7.0, CURVE ALONE 3.7, GAIN ALONE 4.0, NEITHER 0.6 | LAMP #ffe6c2: FULL 12.7, CURVE ALONE 9.2, GAIN ALONE 9.1, NEITHER 5.5
+      (d) the same step, taken back: G's q less the unlit q -7.4 | GC's q less the unlit q -8.9
+   lit Lum 110..119:    48 px | MEASURED lit q less unlit q -4.4 | the model's q less the unlit q: WHITE: FULL 5.9, CURVE ALONE 2.6, GAIN ALONE 3.8, NEITHER 0.5 | LAMP #ffe6c2: FULL 11.1, CURVE ALONE 7.7, GAIN ALONE 8.9, NEITHER 5.4
+      (d) the same step, taken back: G's q less the unlit q -7.8 | GC's q less the unlit q -8.9
+   lit Lum 120..129:    40 px | MEASURED lit q less unlit q -4.9 | the model's q less the unlit q: WHITE: FULL 4.7, CURVE ALONE 1.4, GAIN ALONE 3.7, NEITHER 0.3 | LAMP #ffe6c2: FULL 9.6, CURVE ALONE 6.1, GAIN ALONE 8.7, NEITHER 5.2
+      (d) the same step, taken back: G's q less the unlit q -8.3 | GC's q less the unlit q -8.9
+   lit Lum 130..139:    31 px | MEASURED lit q less unlit q -5.6 | the model's q less the unlit q: WHITE: FULL 3.3, CURVE ALONE 0.1, GAIN ALONE 3.5, NEITHER 0.2 | LAMP #ffe6c2: FULL 7.6, CURVE ALONE 4.3, GAIN ALONE 8.5, NEITHER 5.1
+      (d) the same step, taken back: G's q less the unlit q -8.8 | GC's q less the unlit q -9.0
+   lit Lum 140..149:    11 px | MEASURED lit q less unlit q -6.3 | the model's q less the unlit q: WHITE: FULL 1.7, CURVE ALONE -1.5, GAIN ALONE 3.4, NEITHER 0.1 | LAMP #ffe6c2: FULL 5.6, CURVE ALONE 2.2, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.6 | GC's q less the unlit q -9.1
+   lit Lum 150..159:     1 px | MEASURED lit q less unlit q -7.3 | the model's q less the unlit q: WHITE: FULL -0.4, CURVE ALONE -3.5, GAIN ALONE 3.2, NEITHER -0.1 | LAMP #ffe6c2: FULL 2.8, CURVE ALONE -0.4, GAIN ALONE 6.9, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -10.6 | GC's q less the unlit q -9.2
+   lit Lum 160..169:     2 px | MEASURED lit q less unlit q -7.5 | the model's q less the unlit q: WHITE: FULL -1.0, CURVE ALONE -4.1, GAIN ALONE 3.2, NEITHER -0.1 | LAMP #ffe6c2: FULL 2.1, CURVE ALONE -1.1, GAIN ALONE 5.6, NEITHER 4.8
+      (d) the same step, taken back: G's q less the unlit q -10.7 | GC's q less the unlit q -9.1
+(c) seat film, set BEHIND: 17 px | px whose k could not be found (left out of that variant's middles): WHITE FULL 0; WHITE CURVE ALONE 0; WHITE GAIN ALONE 0; WHITE NEITHER 0; LAMP #ffe6c2 FULL 0; LAMP #ffe6c2 CURVE ALONE 0; LAMP #ffe6c2 GAIN ALONE 0; LAMP #ffe6c2 NEITHER 0
+   lit Lum  60.. 69:     1 px | MEASURED lit q less unlit q -0.2 | the model's q less the unlit q: WHITE: FULL 12.6, CURVE ALONE 9.1, GAIN ALONE 5.2, NEITHER 1.6 | LAMP #ffe6c2: FULL 20.0, CURVE ALONE 16.3, GAIN ALONE 10.7, NEITHER 7.0
+      (d) the same step, taken back: G's q less the unlit q -3.8 | GC's q less the unlit q -8.2
+   lit Lum  90.. 99:     4 px | MEASURED lit q less unlit q -2.1 | the model's q less the unlit q: WHITE: FULL 9.4, CURVE ALONE 6.0, GAIN ALONE 4.2, NEITHER 0.7 | LAMP #ffe6c2: FULL 15.6, CURVE ALONE 12.1, GAIN ALONE 9.5, NEITHER 6.0
+      (d) the same step, taken back: G's q less the unlit q -5.6 | GC's q less the unlit q -8.8
+   lit Lum 100..109:     2 px | MEASURED lit q less unlit q -3.6 | the model's q less the unlit q: WHITE: FULL 6.9, CURVE ALONE 3.5, GAIN ALONE 3.9, NEITHER 0.5 | LAMP #ffe6c2: FULL 12.3, CURVE ALONE 8.8, GAIN ALONE 9.0, NEITHER 5.5
+      (d) the same step, taken back: G's q less the unlit q -7.1 | GC's q less the unlit q -9.0
+   lit Lum 110..119:     5 px | MEASURED lit q less unlit q -4.3 | the model's q less the unlit q: WHITE: FULL 6.0, CURVE ALONE 2.6, GAIN ALONE 3.7, NEITHER 0.3 | LAMP #ffe6c2: FULL 11.1, CURVE ALONE 7.7, GAIN ALONE 8.9, NEITHER 5.4
+      (d) the same step, taken back: G's q less the unlit q -7.8 | GC's q less the unlit q -9.3
+   lit Lum 120..129:     3 px | MEASURED lit q less unlit q -5.0 | the model's q less the unlit q: WHITE: FULL 3.9, CURVE ALONE 0.6, GAIN ALONE 3.5, NEITHER 0.2 | LAMP #ffe6c2: FULL 8.3, CURVE ALONE 4.9, GAIN ALONE 8.6, NEITHER 5.2
+      (d) the same step, taken back: G's q less the unlit q -8.4 | GC's q less the unlit q -9.3
+   lit Lum 130..139:     1 px | MEASURED lit q less unlit q -5.9 | the model's q less the unlit q: WHITE: FULL 2.7, CURVE ALONE -0.5, GAIN ALONE 3.4, NEITHER 0.1 | LAMP #ffe6c2: FULL 6.8, CURVE ALONE 3.5, GAIN ALONE 8.5, NEITHER 5.1
+      (d) the same step, taken back: G's q less the unlit q -9.2 | GC's q less the unlit q -9.3
+   lit Lum 140..149:     1 px | MEASURED lit q less unlit q -6.5 | the model's q less the unlit q: WHITE: FULL 1.4, CURVE ALONE -1.8, GAIN ALONE 3.4, NEITHER 0.0 | LAMP #ffe6c2: FULL 5.2, CURVE ALONE 1.9, GAIN ALONE 8.4, NEITHER 5.0
+      (d) the same step, taken back: G's q less the unlit q -9.8 | GC's q less the unlit q -9.3
+E1 seat film, set OVER, steps of 20 px or more: 8, from lit Lum 80..89 to 160..169 | the MEASURED fall -4.9 (from -2.5 to -7.4); half of it -2.47
+   E1 seat film, light WHITE, FULL: its fall -11.1 (from 10.2 to -0.9): GIVES the fall | its greatest distance from the measured over those steps 12.7: not within 1.0 in every step
+   E1 seat film, light WHITE, CURVE ALONE: its fall -10.7 (from 6.7 to -4.0): GIVES the fall | its greatest distance from the measured over those steps 9.2
+   E1 seat film, light WHITE, GAIN ALONE: its fall -1.3 (from 4.6 to 3.3): does not give the fall | its greatest distance from the measured over those steps 10.7
+   E1 seat film, light WHITE, NEITHER: its fall -1.1 (from 1.1 to 0.0): does not give the fall | its greatest distance from the measured over those steps 7.4
+   E1 seat film, light LAMP #ffe6c2, FULL: its fall -14.8 (from 16.8 to 2.1): GIVES the fall | its greatest distance from the measured over those steps 19.3: not within 1.0 in every step
+   E1 seat film, light LAMP #ffe6c2, CURVE ALONE: its fall -14.4 (from 13.2 to -1.1): GIVES the fall | its greatest distance from the measured over those steps 15.7
+   E1 seat film, light LAMP #ffe6c2, GAIN ALONE: its fall -4.2 (from 9.9 to 5.7): GIVES the fall | its greatest distance from the measured over those steps 14.8
+   E1 seat film, light LAMP #ffe6c2, NEITHER: its fall -1.5 (from 6.3 to 4.8): does not give the fall | its greatest distance from the measured over those steps 12.2
+(d) seat film, set OVER, the same two steps: the fall of the MEASURED lit q less unlit q -4.9 (from -2.5 to -7.4) | of G's q less the unlit q -4.6 (from -6.0 to -10.6) | of GC's q less the unlit q -0.4 (from -8.8 to -9.2) | by (d)'s words: GC's fall is under half the measured: the two steps together carry at least half the fall; G's fall is at least half the measured
+E2 seat film: the lit still's own band has a middle of 0.0 px by this rule; E2 is not read here: UNKNOWN
+ended; 4.1 s; peak memory 410 MB
+
+THE FIRST FORM'S RUN, close rough (before (d) was added): exit 0 started 7:47:01 PM ended 7:47:12 PM; stderr 0 B; its output is kept, 63 lines, 17894 B;
+lines of it that differ from the second form's output when the (d) lines, the ended line and the head line's seconds are left out: 0
