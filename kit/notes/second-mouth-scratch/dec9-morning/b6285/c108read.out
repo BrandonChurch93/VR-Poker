@@ -1,0 +1,29 @@
+the c108 print lines in page_c108.film.log: 1
+  the picture's left: 153 dark px; by the code at the new cut: hollow 142, lower teeth 7, skin 4; at the old cut: hollow 142, skin 11; px more than 6 from every flat colour 15 (hollow 4, lower teeth 7, skin 4)
+     y 93: dark: skin x 132 to 132, hollow x 117 to 131, skin x 116 to 116
+     y 94: lit before the dark: skin x 132 to 132 (Lum 70 to 70); dark: hollow x 116 to 131
+     y 95: lit before the dark: skin x 132 to 132 (Lum 73 to 73); dark: hollow x 119 to 131, skin x 117 to 118, lower teeth x 116 to 116
+     y 96: lit before the dark: skin x 132 to 132 (Lum 72 to 72); dark: hollow x 120 to 131, lower teeth x 119 to 119
+     y 97: lit before the dark: skin x 132 to 132 (Lum 74 to 74); dark: hollow x 120 to 131
+     y 98: dark: lower teeth x 132 to 132, hollow x 121 to 131
+     y 99: dark: lower teeth x 132 to 132, hollow x 121 to 131
+     y 100: dark: lower teeth x 132 to 132, hollow x 122 to 131
+     y 101: dark: lower teeth x 132 to 132, hollow x 123 to 131
+     y 102: dark: lower teeth x 132 to 132, hollow x 124 to 131
+     y 103: dark: hollow x 124 to 132
+     y 104: dark: hollow x 125 to 132
+     y 105: dark: hollow x 125 to 132
+  the picture's right: 157 dark px; by the code at the new cut: hollow 152, lower teeth 4, skin 1; at the old cut: hollow 152, skin 5; px more than 6 from every flat colour 13 (hollow 8, lower teeth 4, skin 1)
+     y 94: lit before the dark: upper teeth x 263 to 263 (Lum 77 to 77); dark: hollow x 264 to 281; beyond the dark to x 295: skin x 282 to 295 (Lum 6 to 112)
+     y 95: lit before the dark: upper teeth x 263 to 263 (Lum 82 to 82); dark: hollow x 264 to 280, skin x 281 to 281; beyond the dark to x 295: skin x 282 to 295 (Lum 5 to 114)
+     y 96: lit before the dark: upper teeth x 263 to 263 (Lum 83 to 83); dark: hollow x 264 to 279, lower teeth x 280 to 280; beyond the dark to x 295: skin x 281 to 295 (Lum 6 to 117)
+     y 97: lit before the dark: upper teeth x 263 to 263 (Lum 83 to 83); dark: hollow x 264 to 278, lower teeth x 279 to 279; beyond the dark to x 295: skin x 280 to 295 (Lum 6 to 122)
+     y 98: lit before the dark: upper teeth x 263 to 263 (Lum 84 to 84); dark: hollow x 264 to 277, lower teeth x 278 to 278; beyond the dark to x 295: skin x 279 to 295 (Lum 5 to 142)
+     y 99: lit before the dark: upper teeth x 263 to 263 (Lum 85 to 85); dark: hollow x 264 to 276, lower teeth x 277 to 277; beyond the dark to x 295: skin x 278 to 295 (Lum 5 to 141)
+     y 100: lit before the dark: upper teeth x 263 to 263 (Lum 85 to 85); dark: hollow x 264 to 276; beyond the dark to x 295: skin x 277 to 295 (Lum 5 to 152)
+     y 101: lit before the dark: upper teeth x 263 to 263 (Lum 85 to 85); dark: hollow x 264 to 275; beyond the dark to x 295: lower teeth x 276 to 276 (Lum 79 to 79), skin x 277 to 295 (Lum 6 to 157)
+     y 102: lit before the dark: skin x 263 to 263 (Lum 79 to 79); dark: hollow x 264 to 275; beyond the dark to x 295: skin x 276 to 295 (Lum 6 to 160)
+     y 103: lit before the dark: skin x 263 to 263 (Lum 75 to 75); dark: hollow x 264 to 274; beyond the dark to x 295: lower teeth x 275 to 275 (Lum 96 to 96), skin x 276 to 295 (Lum 7 to 160)
+     y 104: lit before the dark: skin x 263 to 263 (Lum 71 to 71); dark: hollow x 264 to 274; beyond the dark to x 295: skin x 275 to 295 (Lum 9 to 162)
+     beyond the dark, px by name: skin 193, lower teeth 2
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

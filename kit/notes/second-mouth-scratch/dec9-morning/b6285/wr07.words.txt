@@ -1,0 +1,51 @@
+Written 8:53:44 AM MT Dec 11 (clock read). Disk free 3328 MB, memory free 7138 MB (df -m, free -m).
+wr07, WORDS AND FORECAST, pushed before the make and the draw (B6285 (4)). The second mouth's builder.
+
+MISSES FIRST
+M1. By my own forecast this trial brings NO red row inside its bar. It is opened because B6285 (4) opens the one trial I
+    name first in (3), and because his right end has been in no draw.
+M2. It is closed NOT MET by name whatever it reads. Nothing is placeable by it.
+M3. Every number forecast below for the picture's left is a RECKONING from the other end's drawn step (w13). The two ends
+    are not one shape; the bands are wide on purpose.
+
+WHAT IT IS. ONE THING CHANGED AND NAMED (B2983): in a COPY in /tmp of bcbbbe7c's fit (my file pipeline/mouth/fit/donnie.json),
+upperRowWideIn.film.mouthSmileRight goes from 1.19 to 1.07. His right, the picture's left. Nothing else: no head shape, no
+paint, no lamp, no test, no bar. The film is made in /tmp by the road of w13 and w11 (l11_make.sh; the tool's four files
+read the same sha256 as bcbbbe7c's). Before it, a control make of bcbbbe7c's own fit by the same road, to see whether the
+road gives the base film byte for byte. Then ONE draw of the film page on the trial film, tree bcbbbe7c, the laid copy of
+c108 (the measure as in the two draws, with the side prints), one process, t17_chain.sh as pushed.
+Kept in /tmp. No hand-off, no sheet, nothing placed, named, offered; no row skipped or pinned.
+If the control does not give the base film's bytes: I say so red first; the draw is then read against a base the road
+does not rebuild, and its numbers are marked so.
+If the disk stands under 3,250 MB before the draw (the chain's own gate) or would fall under 3,000: no draw, said at once.
+
+FORECAST, the trial against the base's draws (c106, c107), row by row
+ row 1  dark px over the tooth tops: 33 -> 33 to 45. RED stays. (w13: 33 to 41 at the other end.)
+ row 2  slits: 12 columns -> 10 to 12. green stays (no number bar on film).
+ row 3  ends' light: left 0.827 -> 0.80 to 0.84; right 0.701 as now. green stays. AT RISK at the left (room 0.013).
+ row 4  level run: 13 px -> 13. green stays.
+ row 5  ends' height: left 0.756 -> 0.71 to 0.755; right 0.805 within 0.005. RED stays.
+ row 6  fall into the corners: left 0.736 -> 0.60 to 0.74; right 0.614 as now. green stays.
+ row 7  teeth over the lip's top band: 1.058 -> 1.05 to 1.06. RED stays.
+ row 8  lip's fall: 1.064 -> 1.064. RED stays.
+ row 9  outer 8 in 100: left 0.712 -> 0.64 to 0.71; right 0.805 within 0.01. RED stays.
+ row 10 low points: 6 -> 6. green stays. AT RISK (room 0; w11 lost one).
+ row 11 steps and points: 0 and 0 -> the same. green stays.
+ row 12 taper: left 0.673 -> 0.60 to 0.67; right 0.668 within 0.01. RED on the left stays; the right stays inside.
+ row 13 corners: the row 130 -> 121 to 126 px; left dark 12 -> 16 to 21 px; right dark 15 -> 15; mouth 155 to 159 px.
+        Shares: left 0.10 to 0.135 (inside; ceiling 0.137), right 0.094 to 0.097, the row 0.77 to 0.80. RED stays by the
+        right dark; the row share is forecast over its ceiling of 0.775 or at it.
+ row 14 outline's px outside his head: 0 -> 0. green stays.
+ row 15 the hold's corners: right 38 -> 38; left 27 -> UNKNOWN which way. RED stays.
+ row 16 the hold's line: 0 -> 0. green stays.
+ IN ALL: 8 failed, 8 passed, as the base. Rows forecast to change state: none. Rows at risk of turning red: 10, 3 left, 4.
+ The outline: 132 columns -> 125 to 127, its left end in by 5 to 7 px (x 132 -> 137 to 139 of the box).
+ The control make: forecast the base film's bytes (sha256 1b847a62, 7,732,964 B). Ground thin: w11's make by this road
+ gave 7,732,912 B from a fit one number away.
+A red I did not forecast is mailed at once.
+
+DISK AND TIME: a make took 47 s and 14 MB (MEASURED, /tmp/l11/w11.film.log); two makes, then a draw of about 600 to 650 s
+with a fall of about 146 MB (MEASURED, c106 and c107).
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

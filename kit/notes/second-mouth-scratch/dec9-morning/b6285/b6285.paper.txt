@@ -1,0 +1,90 @@
+b6285.paper.txt, written 8:53:44 AM MT Dec 11 (clock read).
+THE PAPERS OF B6285 (3) AND (5). By file and from kept logs. No draw and no make for these papers.
+Labels: MEASURED = I ran it (print named). STATED = someone said it. UNKNOWN = no print says. RECKONING = a sum of mine, not measured.
+Prints leaned on: c106read.out, c107read.out, row13.out (this morning); /tmp/l89/w13.cmp.out and /tmp/l90 (the drawn trials w13
+and w11, both closed NOT MET); a5.page.txt, bars.paper.txt, nk1.paper.txt, gap.paper.txt, b6239.paper.txt (my papers).
+
+MISSES FIRST
+- No item on my paper list is forecast to bring any red row inside its bar. Each moves a row nearer at most, or further.
+- For rows 7, 8 and 15 my list holds no item at all: what sets them is in no file of mine (b6239.paper.txt).
+- MISS in my wording, Mails 453 and 456: I wrote rows 2, 3, 4, 6, 14 and 16 "green by the changed measure". The change
+  touches the measure of row 16 alone. Rows 2, 3, 4, 6, 10, 11 and 14 read no code; their measure did not change. See (5).
+
+(3) FOR EACH RED ROW, THE ONE ITEM OF MY PAPER LIST FORECAST TO MOVE IT
+My list: F2 and F3 (the ends' shade key lighter or off at the picture's left), nk1 (that key off whole), trial (a) = K3 (the
+knob upperRowWideIn.film in at both ends) and the knobs one end at a time. The knob at his left is drawn twice (w13 at 1.07,
+w11 at 1.11; both closed NOT MET). The knob at his right (the picture's left) has been in no draw.
+
+ row 1, "no dark px stands between his lip's edge and the tops of his upper teeth": 33 px, bar 0.
+   Item: F3. RECKONING (bars.paper N4): 19 to 33 px; it can touch 14 of the 33 at most. RED still. 26 of the 33 are lip skin
+   in the lamps' shade and no item of mine moves them. At risk: row 6 left turns RED by forecast; row 3 left sits at its edge.
+ row 5, "the end bands of his upper row stand no taller against its middle third": 0.756 and 0.805, bars 0.61 and 0.76.
+   Item: the knob, one end. MEASURED on w13 (his left 1.07): the right 0.805 to 0.779. RED still, 0.019 over. The left by the
+   knob at his right: RECKONING 0.71 to 0.755; RED still (0.146 over now). At risk: rows 10, 4, 3 (rooms below).
+ row 7, "his upper teeth as lit stand over the top band of his lower lip": 1.058, bar 0.986 within 0.05.
+   Item: none. The band is the head's skin, the lamps and the page's grade. w13 moved the teeth's mean by 0.3 Lum (MEASURED).
+ row 8, "his lower lip's light falls from its top band to its box": 1.064, bar 1.18 within 0.05.
+   Item: none. The band is all lip skin (MEASURED, c105) and holds 0 px of two draws, as the box (MEASURED, c106).
+ row 9, "the outermost 8 in 100 of his upper row's columns at each end": 0.712 and 0.805, bars 0.39 and 0.64 within 0.06.
+   Item: the knob, one end. MEASURED on w13: the right 0.805 to 0.76 (a5.page). RED still, 0.06 over. The left by the knob at
+   his right: RECKONING 0.64 to 0.71; RED still (0.262 over now). At risk: as row 5.
+ row 12 left, "his upper row as lit thins toward its ends": 0.673, bar 0.443 within 0.06.
+   Item: the knob at his right. RECKONING from w13's other end (0.668 to 0.626): 0.60 to 0.67. RED still. F3 moves it the
+   wrong way (to about 0.70 to 0.72). At risk: row 12's own right is not touched; rows 10, 4, 3.
+ row 13, "the dark between each end of his upper row and his mouth's corner": 0.076, 0.096, the row 0.828.
+   Item: the knob at his left, drawn (w13): right dark 15 to 22.5 px, inside its bar; the row 130 to 123 px, 0.781, 1 px
+   over. It cost row 1 (33 to 41 px, a run of 17) and row 12's right (0.626, under its floor) and is closed NOT MET.
+   By the knob at his right alone: RECKONING the row 121 to 126 px, the left dark 16 to 21 px (ceiling 21.5), the right dark
+   15 px as now: RED still by the right dark. At risk: row 13's own left part at its ceiling; rows 10, 4, 3.
+ row 15, "the hold: no px under Lum 40 of the mouth's piece stands in the box at either corner": 38 and 27 px, bar 0.
+   Item: none. The hollow shows between the head's lips at the corners; the piece's ends are make_piece.py's (not mine); a
+   paint trial is shut (B6168 (3)). What the knob does to the hold's boxes: UNKNOWN, in no print.
+
+ The green rows' rooms (MEASURED, c107's lines): row 10: 6 low points, bar 6 to 8, room 0 (w11 lost one; w13 kept 6).
+ Row 4: 13 px, bar 14, room 1. Row 3: 0.827 and 0.701, bars 0.84 and 0.72, rooms 0.013 and 0.019. Row 6: 0.736 and 0.614,
+ bars 0.78 and 0.75. Row 12 right: 0.668, floor 0.637.
+
+ WHICH I BUILD FIRST AND WHY: the knob upperRowWideIn.film at his right alone (the picture's left), 1.19 to 1.07; the
+ mirror of w13's one step. Name: wr07.
+ - It is the one item forecast to move the most red rows toward their bars at once: 5, 9 and 12 at the left, and row 13's
+   row share. None is forecast inside. I say that before the draw.
+ - His right has been in no draw. Every number above for it is a RECKONING from the other end. One draw turns four of
+   them into MEASURED, whichever way they read.
+ - It is one number of one key in my own file (pipeline/mouth/fit/donnie.json), on a copy in /tmp. It changes no head
+   shape, no paint, no lamp and no test.
+ - F2, F3 and nk1 are forecast to turn green rows RED (6, and 3 at the edge) and to push row 12 left further out. K3 moves
+   two numbers at once (B2983).
+ What it may cost: a green row at the edge (10, 4, 3 left); row 1 more px at the left end column, as w13 at the right.
+ It closes nothing. It is closed NOT MET by name whatever it reads, kept in /tmp, placed and named nowhere.
+
+(5) THE ROWS I CALLED GREEN "BY THE CHANGED MEASURE"
+ The change: in the parts' picture's code, R over 127 became R over 200, at the test's lines 516, 520, 590, 668 and 1062, on
+ the scratch copy alone. On whose word: the lead's, B6253 (2) at 7:42 AM MT and B6256 (2) at 7:49 AM MT, Dec 11. My Mail 452
+ had it on paper only. No bar was changed by anyone.
+ "Before" below = the test as it stands at bcbbbe7c. The before measure's reads: c103, c104, c105 (drawn under it). On the
+ two draws' kept logs (c106, c107): where the row reads no code, the row's own line IS the before measure's read.
+
+ row 2, "the reading with no bar ... of the columns inside his upper row" (slits). Reads no code. Words and number before
+   and after the same: 12 columns, no number bar on film. Before measure on c106 and c107: 12 and 12. Not changed by anyone.
+ row 3, "the end bands of his upper row are no lighter against its middle third". Reads no code. Before and after the
+   same: 0.827 and 0.701, bars at most 0.84 and 0.72. On c106 and c107: the same. Not changed by anyone.
+ row 4, "the lower edge of his upper row runs level for no more px than the copy's". Reads no code. Before and after the
+   same: 13 px, bar 14. On c106 and c107: 13 and 13. Not changed by anyone.
+ row 6, "over the last 20 px into each corner the light of his upper row falls". Reads no code. Before and after the same:
+   0.736 and 0.614, bars at most 0.78 and 0.75. On c106 and c107: the same. Not changed by anyone.
+ row 14, "no px the outline of his upper row takes stands outside his head's draws". Reads no code. Before and after the
+   same: 0 px, bar 0. On c106 and c107: 0 and 0. Not changed by anyone.
+ row 16, "the hold: the line above the tops of his upper teeth holds no px of the mouth's piece". READS THE CODE (line 1062).
+   Before: the line's px under Lum 40 whose code, with R over 127, is hollow, gums, lower teeth, tongue or upper teeth.
+   After: the same with R over 200. Bar 0 both. Changed on the lead's word above.
+   Number before (c103, c104, c105): 0 of 7 px (skin 7). After (c106, c107): 0 of 7 px (skin 7).
+   The before measure on the two draws' kept logs: MEASURED from the line's own px list in c106's log (c106read.py PART C:
+   at the cut 127, skin 7, of the piece 0); c107's px list is c106's to the letter (c107read.out), so 0 there too.
+ rows 10 and 11, "the lower edge of his upper row has 6 to 8 low points" and "inside his upper row ... no step ... no low
+   point of 4 columns or fewer". Read no code; they read the outline at its own cut, Lum over 127. That cut was changed by
+   no one. Before and after the same: 6 low points; 0 steps and 0 points. On c106 and c107: the same.
+   At a cut of 194 (my side print of c103, no bar): the end columns go from 11 to 6 at the left and both rows read red.
+   That is the named weakness of B6207 (3); it is not a change and not a bar.
+ MEASURED for "reads no code" twice over: by the test's lines (the five are the only reads of the code; grep at bcbbbe7c),
+ and by the draws: each number of rows 1 to 14 is the same in c105 (before) and c106 (after); the lines that differ are
+ side prints of names with no bar.
