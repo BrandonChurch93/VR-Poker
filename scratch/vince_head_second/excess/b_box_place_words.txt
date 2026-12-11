@@ -1,0 +1,13 @@
+b_box_place_words.txt -- words of ONE read on kept stills, written 10:32:05 PM MT by /root/vince_head_second BEFORE its tool or any number of it exists.
+No draw, no page, no bar: a print laid against nothing. No word on how a still reads to the eye. Nothing is placed, named or laid.
+
+WHAT IS ASKED: where, in the px of the light's own row B4816 (960 x 540, its camera), does the lips' box of the trial W2 lie? The box is
+centre (0, -0.102, 0.059), halves (0.036, 0.012, 0.018) in the head's rest frame; the band of the way W5 on paper (y -0.1099 to -0.0957) lies
+inside it. The rows of the light's Vince files name their boxes in px of stills of that size (light_rows_table.txt); this read puts the lips' box
+beside them, for the row B4816's own camera alone (20 degrees; the rows at 19 and 28 degrees have other cameras and are not read here).
+
+WHAT IS READ: the kept stills of b4816_still.mjs, /dev/shm/vh_w2/B_<s00|s20>_<tier>/b4816_<tier>_<rest|f11>.png. Per tier and pose: the count of
+px where s20 differs from s00 (greatest of the three channels), the least and greatest x and y of them, the greatest difference in levels, the
+count of them inside the row's mouth box (x 420..539, y 300..379) and inside its face box (x 340..619, y 100..439) and outside both; and per row y
+of the still the count of px that differ (every row that holds one, none cut). The px that differ are where the box's keep changed the still, which
+is the box's place as far as the grade acts there; where the grade's mask is 0 no px differs, so the place read is no greater than the box.
