@@ -1,0 +1,26 @@
+tip_mouth_words.txt -- THE WORDS OF THE TEXT READ tip_mouth_read.sh, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS.
+By /root/vince_head_second, Dec 10, 2026; named to the lead in Report 287 as read (i). It follows addenda AA and AB: by the model px = k x unlit
+colour x lamp x grade, the light's share k of the band's px stands at 0.523 to 0.581 of their column's skin (middles), and what k holds is
+UNKNOWN. KNOWN BEFORE THESE WORDS, from the text read tip_colour: the export's src/world/lights.ts holds, in its vince block, a line 155
+"mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018]", and in its block world.lights:headSkinGrade (lines 1449 to 1465) the word sgMouthKeep,
+made from vHeadRestPos and the box, which keeps the grade OFF inside the box. NOT known before these words: any other line of that file that
+uses the box or the rest place, and whether any line dims the head's colour or light by rest place. A read of TEXT alone: no picture is opened,
+no make, no draw, no build, no test; it writes a print alone; it rules nothing, moves no bar, calls no row met; no file of any tree is changed.
+
+TAKES IN: /tmp/vh/tip/src/world/lights.ts (the export of the joiner's tip that the kept lit stills were drawn on; read, not changed).
+GIVES OUT:
+ (A) The file's lines and bytes. For each of these words, the count of lines that hold it and those lines' numbers, all of them: mouthBox,
+     MouthKeep, vinceMouthOn, vHeadRestPos, headRest, uMouth, occlusion, aoMap, shadow, darken, vignette (the last five without regard to case).
+ (B) WHOLE, with their numbers, no line cut: every line that holds mouthBox, MouthKeep, vinceMouthOn, vHeadRestPos, headRest or uMouth, each
+     with the 3 lines before it and the 3 after it (runs that touch are joined; a line is printed once).
+ (C) WHOLE, with their numbers: every line that holds occlusion, aoMap, darken or vignette (without regard to case), if they are 40 or fewer;
+     if more than 40, their numbers alone, and the print says so there. Lines that hold shadow: their count and numbers alone (said here: the
+     lines themselves are NOT printed).
+WHAT WOULD COUNT (no bar of the table, and it moves none):
+ M1: if (B) or (C) shows a line that multiplies the head's colour, or the light on it, by a term made from the rest place (vHeadRestPos) or from
+     the mouth's box, OTHER than the grade's mask (sgMask, lines 1461 to 1463): A WRITTEN STEP OF THE PAGE THAT DIMS BY REST PLACE CAN BE NAMED;
+     its lines are given by number. That such a line dims is MY READING of the text, said as such; how much it dims at the band's px is NOT
+     read: UNKNOWN.
+ M2: if no such line stands in (B) or (C): NO WRITTEN STEP OF THIS FILE that dims by rest place can be named; what k holds stays UNKNOWN (the
+     lamp's shade on the shape, or a step of another file).
+ The file is not mine; I mend nothing and name nothing to its owner. No word is said on how a still reads to the eye.
