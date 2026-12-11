@@ -125,3 +125,4 @@ THE THIRD READER'S END ON 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, AND HIS ALON
  His second whole of the browser group on the same hash began 6:14:53 PM; STATED to end about 9:20 PM.
  C. tests/ui.placer-budget.test.ts, seed 2 (MEASURED by me): 27 readings on this hash, red 1 (3:01:53 PM, 2.613 ms against 2.0), green 26; set out in this print above and in placer_load.0743e0b4.print.txt (sets A and B of B6001 (3)).
  The six rows stay red by turns; none is called MET; they hold any lay to main and review stop 3 (B5973 (2), B5983 (2)).
+ Added after a clock read of 6:37:21 PM MT, STATED by the third reader (6:23:25 PM): B, a fifth reading on 0743e0b4, in his second whole (begun 6:14:53 PM): tests/page.b3635-reload ended 6:23:17 PM, 502.6 s, 5 rows, 4 passed, 1 failed (film 61.656 s against 5); B4478 passed 99.6 s, B4561 passed 233.2 s, rough passed, printed 4.87 s against 5; no browser lost.

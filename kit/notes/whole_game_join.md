@@ -6379,3 +6379,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - STATED by the third reader (END, 6:15:30 PM): browser whole on 0743e0b4: 83 files, 347 rows, 323 passed, 9 failed = the named nine, 15 expected failures, 0 skipped; headset file alone three times 8 of 8 each; reload file alone three times 4 of 5 each (the film row red by value: 62.09, 62.55, 61.96 s), B4478, B4561, rough green in all. Cause of both falls UNKNOWN.
 - Written as he states it into kit/notes/whole_game_join_tools/red_rows.0743e0b4.print.txt. The six rows stay red by turns, none MET.
 - The unit whole of B6001 (3)(b) runs: 10 files of 728 printed at 6:19 PM; disk 1,192 MB.
+
+### Heartbeat: the unit whole of B6001 (3)(b) runs (clock read 6:37:21 PM MT, Dec 10; disk 1,191 MB free)
+- MEASURED: 13 files of 728 printed at 6:37 PM (begun 5:53:28 PM); files with failed rows 9, failed rows 25, none new since 6:01 PM; tests/men.headdrawn 14 of 14 in 895.4 s, tests/men.moneyhand 15 of 15 in 470.3 s.
+- Estimate, STATED only: vitest's cache on my machine sums the unit files' last durations to 21,536 s (786 entries, 1 file read); the whole would end near midnight MT. Mailed to the lead as (1787) with the choice of the clip row first; no answer yet; the whole runs on.
+- STATED by the third reader (6:23:25 and 6:35:10 PM): in his second browser whole on 0743e0b4 (begun 6:14:53 PM) the reload file read 5 rows, 4 passed, 1 failed (film 61.656 s against 5); B4478 99.6 s, B4561 233.2 s, rough 4.87 s against 5, all passed; the named nine failed again, each the same value; none off the list; 7 of 83 files ended.
+- Mails sent: (1785) sets A and B; (1786) the third reader's END into the print; (1787) the whole's length.
