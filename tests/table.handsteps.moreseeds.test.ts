@@ -153,3 +153,21 @@ describe("hand.whole with a made-up giver for the three men, the seeds 10, 11 an
     });
   }
 });
+
+// SEED 21, A ROW OF ITS OWN BESIDE THE STANDING LIST (the lead's B6033 (6), Dec 10, 2026). The list above
+// (seeds 10, 11 and 15) is not changed and no bar is moved: the same giver, the same reader and the same four
+// bars, read on one more night. Seed 21 is not of the 16 seeds the first probe read; on it one move read
+// 62.2 mm in a tick (MEASURED Dec 10 by a probe with this reader). If the row is red it names the move.
+describe("hand.whole with a made-up giver for the three men, seed 21, a row of its own beside the standing list (B6033, 6)", () => {
+  it("seed 21: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick", () => {
+    const seed = 21;
+    for (const man of MEN) takeAway.push(registerHandSteps(man, madeUp));
+    const r = readNight(seed);
+    console.log(`Hand steps, MEASURED (hand.whole, seed ${seed}, made-up giver): ${r.moves} moves ${JSON.stringify(r.byKind)}; left early ${r.leftEarly}; over 30 mm at the touch ${r.farAtTouch} (farthest ${r.farthestAtTouchMm.toFixed(1)} mm); over 60 mm in a tick ${r.over60} (longest ${r.longestStepMm.toFixed(1)} mm: ${r.longestIs}); a move begun before the one before had landed ${r.overtaken}, of them a step over 60 mm ${r.overtakenOver60}; no steps ${JSON.stringify(r.noSteps)}.${r.overs.length ? ` The moves over 60 mm: ${r.overs.join("; ")}.` : ""}`);
+    expect(r.moves).toBeGreaterThan(40);
+    expect(r.leftEarly).toBe(0);
+    expect(r.farAtTouch).toBe(0);
+    expect(r.over60, `the moves with a step over 60 mm: ${r.overs.join("; ")}`).toBe(0);
+    expect(r.noSteps).toEqual({});
+  });
+});
