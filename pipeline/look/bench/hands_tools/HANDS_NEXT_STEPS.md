@@ -64,3 +64,35 @@ stands in the table and is pushed with this page before the files are read. Then
 - NO NEW ROAD comes of it. A dark in the gaps is the fifth way, and with the cloth's dark the sixth: both were read
   (FURROW_W_READ.md). The sixth fell on (T2) on film, r/g 1.414 and 1.421 against 1.40 (one level of green is 0.024 of
   r/g), and was not offered. Line 3's cheapest next step is now NONE without the lead's word.
+
+## Line 4, read: see hem_rim/LINE4_CAUSE_READ.md (6:00 MT). The cause is NOT FOUND; both forecasts missed.
+
+## Line 7, BY SUM from the record, 06:03 MT (no draw, no print opened beyond HANDS_OPEN_ROWS.md's sections of 20:18 to 20:42 MT Dec 10)
+Not a blind forecast: I read those sections before I made the sum, and say so. The table's forecast for F1 was pushed
+at 5:55 and is the record's own numbers.
+- With the builder's broad colour field out (two page reads, B5780 (2), no bar called on them): the light and shade
+  from 0.19 to 0.51 W falls to 0.40 to 0.47 of what stands on the rough right, 0.28 to 0.37 on the rough left, 0.47 to
+  0.60 on the film right, 0.72 to 0.75 on the film left (STATED).
+- BY SUM on F2's standing 0.26, 0.28 rough and 0.45, 0.53 film against its bar 0.54 to 0.68, taking those shares as
+  F2's (they are the same light and shade over a narrower run of widths, so this is a mark, not F2's own read):
+  rough about 0.07 to 0.13, film about 0.21 to 0.40. Every one lies FURTHER under the bar than what stands.
+- F1 with the field out: 24.9 on rough (bar from 51.9), 65.3 on film (bar to 63.8) (STATED); by bands the rough right's
+  rest lies at 3.5 to 12.7 degrees and film's at 31.4 to 48.5: the tiers do not agree under the field (STATED).
+- NO ROAD by the field alone: out, it lowers F2 and brings F1 inside on neither tier. Line 7's cheapest next step is
+  now NONE without the lead's word (a build of folds on the mesh is the closed sleeves' trial and dent build).
+
+## A tracked hand, read BY FILE, 06:03 MT (no test run; the 11 files searched by word, not every row read line by line)
+Forecast (pushed 5:55): 0 of my NOT MET rows is read with joints. HELD, by word search.
+- 11 of 98 hands test files name src/hands/sources/tracked.ts (MEASURED by search): resilience, clearance-and-parity,
+  player, table, fan-pinch, playthrough, fuzz, hold-source, xr-switch, gestures, moves.
+- What they feed it: joints made by the hands' OWN skeleton, jointsOf(side, wrist, pinch, five curls) (skeleton.ts
+  line 355), 25 joints of 7 numbers. player, table and moves feed the scripted player's own joints back tick by tick
+  (the scripted source fills them by the same jointsOf); resilience and clearance-and-parity also feed broken sets
+  (too few, not finite), which tracked.ts turns into a hand held where it last was.
+- No file of the tree holds joints recorded from a headset (0 by search); fuzz, resilience and xr-switch hold no
+  line with the words noise or jitter (0 by search).
+- None of the 11 names a picture; 2 name a .glb, 1 the cuff in a comment, 1 imports the sleeve's shoulder.
+- So in the tests a tracked hand is the model's own hand said again as joints: its own bone lengths, no noise, no
+  hand out of the headset's view but the broken sets. What a hand in a headset does stays UNKNOWN after this read,
+  and no cheaper read with no headset is left by file: the next would be a row fed a made hand of other bone lengths
+  and noise, which is a new test and waits on the lead's word.
