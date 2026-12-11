@@ -1,0 +1,10 @@
+ ✓  unit  tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > film: deal, gather, pull in the pot, push the pot all yield <= 60 mm/tick and 0 left-early from the clips' own keys
+ ✓  unit  tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > rough: deal, gather, pull in the pot, push the pot all yield <= 60 mm/tick and 0 left-early from the clips' own keys
+ ✓  unit  tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+ ✓  unit  tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+ ✓  unit  tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+ ✓  unit  tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+ ✓  unit  tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+ ✓  unit  tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+ ✓  unit  tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60
+ ✓  unit  tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60

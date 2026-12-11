@@ -1,0 +1,8 @@
+B6166-c START on e78d7369ac47d7aede049876718c546772dfd8b0, the grip trial + keysend.ts | status 1 disk 1631 4:49:19 AM
+B6166-c tsc EXIT 0 disk before 1631 | status 1 disk 1631 4:49:27 AM
+B6166-c plainchange EXIT 0 | Tests 4 passed (4) | 4 s | disk before 1631 low 1625 | status 1 disk 1631 4:49:31 AM
+B6166-c handsteps EXIT 0 | Tests 10 passed (10) | 77 s | disk before 1631 low 1617 | status 1 disk 1631 4:50:48 AM
+B6166-c body-wholestep EXIT 0 | Tests 27 passed (27) | 397 s | disk before 1631 low 1617 | status 1 disk 1631 4:57:25 AM
+B6166-c idle-start EXIT 0 | Tests 7 passed (7) | 190 s | disk before 1631 low 1617 | status 1 disk 1631 5:00:36 AM
+B6166-c idle-sipcut EXIT 1 | Tests 4 failed | 2 passed (6) | 63 s | disk before 1631 low 1625 | status 1 disk 1631 5:01:40 AM
+B6166-c DONE tree ff16c96a | status 0 disk 1631 5:01:40 AM

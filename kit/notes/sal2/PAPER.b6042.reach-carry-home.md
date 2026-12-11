@@ -1123,6 +1123,74 @@ read); 4's curl is in a file UNKNOWN to me and the hold's node is the body's; 1 
   poses the fingers by serve.ts as it stands, which I do not change); or the home pose's fingers (the body's file, not mine;
   it is his hand at rest in every idle). What a grip would read at the touch is UNKNOWN before a build.
 
+## 25. ADDED Dec 11, 2026 (B6166): the hold before and after the lift (3), and ONE trial of a grip on the keys' plan (4). The trial does NOT meet the bars
+### 25.1 B6166 (3). MEASURED: the lift's size, eight runs, exit 0 each; no pose changed
+Read on 6a6963ec + keysend.ts of 7ed25e2f + one printing line of man.ts (line 2387 made hook-before; lift; hook-after), all in the
+working tree alone and put back; the line is in no commit of record and is offered to no one. `PL_SEED=<n> PL_TIER=<tier> npx vitest
+run tests/zz.b6166.l.test.ts --project unit`. That the line changes no pose: (m1) and (p1) read the same as B6159's to 0.1 mm on all eight.
+- The lift in height, nights 3, 7, 11, 12: 20.7, 29.3, 38.0, 28.2 mm, rough = film. 20 or more on all eight.
+- Before the lift the hold stands on its aim to 0.0 mm on nights 7, 11, 12. On night 3 it stands 8.5 mm over and 27.3 mm flat off it
+  with no lift at all: the arm does not bring the hold to the place there. No grip answers that part.
+- The home pose at the touch: alone on nights 3 and 12 (mix null); in a mix on night 7 (base sal.action.push-the-pot.1 step 33, the
+  home pose laid over at 0.910) and on night 11 (base sal.action.pull-in-the-pot.3 step 9, the home pose at 0.022).
+- Forecast (WORDS.b6166-3-lift-print.md): the four sizes held (night 11 at the top edge of 30-38); the hold before the lift held;
+  the lowest tip before held; disk held. MISSED: "mix null on night 7".
+
+### 25.2 B6166 (4). MEASURED: the one trial, e78d7369 on agent/sal2-keys-grip-trial (base 6a6963ec, keys.ts alone, +16 -2)
+The plan gets a grip from the touch to the let go, in and out over KEYS_BLEND_TICKS: family "flat", thingKind "keys", the kind's shape
+and size, weight 1 at the touch; `carrying` stays false, so the rig lays the family's base curls (serve.ts 2449-2451) and the lift is
+still run (man.ts 2386). Forecast pushed first (836ca16e). Read by the same eight runs with the same printing line and one more
+print, (g1). The bars are the lead's (B6166 (4)), not the trial's.
+- BAR (a), any skin to the drawn mesh under 5.0 mm on all eight: NOT MET on all eight. Rough 15.0, 12.4, 12.3, 12.4; film 14.2, 11.4,
+  11.4, 11.4. Forecast (9 to 30, none under 5.0): held.
+- BAR (b), no skin point under the felt: NOT MET on night 3 (1 point rough, 2 film, the lowest -0.5 mm, little_3_R); 0 on the other
+  six. Forecast (0 on all eight): MISSED on night 3.
+- BAR (c), my green unit rows stay green: UNKNOWN as a whole; A PART read, see 25.3.
+- Count, no bar: skin points inside the metal's own box: 0 on all eight (its box, not its solid).
+- The lift with the grip: 4.7, 12.4, 12.4, 12.4 mm. The hold after it: 13.2, 12.4, 12.4, 12.4 mm over its aim.
+No draw (B6166 (5)). The trial is offered to no one. The reach stays NOT MET by name on all four nights.
+
+### 25.3 Bar (c), A PART, MEASURED on the trial e78d7369 + keysend.ts of 7ed25e2f (working tree alone), one process at a time
+`npx tsc --noEmit`: exit 0. Each file `npx vitest run tests/scene.sal.<name>.test.ts --project unit --reporter=verbose`:
+| file | on the trial | on the unmended join |
+|---|---|---|
+| scene.sal.plainchange | 4 of 4, exit 0 | 4 of 4 on c2ad106d (B6075); the unmended join not read |
+| scene.sal.handsteps | 10 of 10, exit 0 | not read on the unmended join |
+| scene.sal.body-wholestep | 27 of 27, exit 0, 397 s | 27 of 27 (23.1) |
+| scene.sal.idle-start | 7 of 7, exit 0 | 7 of 7 on c2ad106d (B6075); the unmended join not read |
+| scene.sal.idle-sipcut | 2 green, 4 red, exit 1 | 2 green, 4 red, the same six row names (B6075) |
+No row of these five turned. The other 80 unit files named tests/scene.sal.* and tests/world.sal.* were NOT run on the trial
+(STATED at 2,873 s for all 85 by B6075's times): bar (c) as a whole is UNKNOWN. No browser file was run. The trial is not named.
+
+### 25.4 The eight runs of (3) and of (4) side by side (mm; from the prints kit/notes/sal2/prints/b6166/l.* and g.*)
+| run | tier | night | hold before the lift: over aim / flat off | lowest tip before | LIFT in height | hold after: over aim / flat off | lowest tip after | any skin to the mesh | fingers to the mesh | lowest drawn point over the felt | points under the felt | points in the metal's box |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| (3) as it stands | rough | 3 | 8.5 / 27.3 | -19.3 | 20.7 | 29.2 / 20.9 | 5.3 | 28.6 | 37.3 | 7.6 | 0 | not read |
+| (3) as it stands | rough | 7 | 0.0 / 0.0 | -28.8 | 29.3 | 29.3 / 10.1 | 7.0 | 28.5 | 51.8 | 9.0 | 0 | not read |
+| (3) as it stands | rough | 11 | 0.0 / 0.0 | -37.5 | 38.0 | 38.0 / 13.6 | 8.5 | 37.3 | 59.5 | 13.1 | 0 | not read |
+| (3) as it stands | rough | 12 | 0.0 / 0.0 | -27.8 | 28.2 | 28.2 / 10.5 | 6.8 | 27.5 | 51.7 | 8.7 | 0 | not read |
+| (3) as it stands | film | 3 | 8.5 / 27.3 | -19.3 | 20.7 | 29.2 / 20.9 | 5.3 | 28.6 | 37.3 | 7.6 | 0 | not read |
+| (3) as it stands | film | 7 | 0.0 / 0.0 | -28.8 | 29.3 | 29.3 / 10.1 | 7.0 | 28.1 | 50.5 | 9.0 | 0 | not read |
+| (3) as it stands | film | 11 | 0.0 / 0.0 | -37.5 | 38.0 | 38.0 / 13.6 | 8.5 | 36.3 | 59.0 | 13.2 | 0 | not read |
+| (3) as it stands | film | 12 | 0.0 / 0.0 | -27.8 | 28.2 | 28.2 / 10.5 | 6.8 | 26.9 | 50.4 | 8.7 | 0 | not read |
+| (4) grip trial | rough | 3 | 8.5 / 27.3 | -2.9 | 4.7 | 13.2 / 25.8 | 2.7 | 15.0 | 23.1 | -0.5 | 1 | 0 |
+| (4) grip trial | rough | 7 | -0.0 / 0.0 | -11.4 | 12.4 | 12.4 / 4.5 | 4.1 | 12.4 | 39.1 | 0.5 | 0 | 0 |
+| (4) grip trial | rough | 11 | -0.0 / 0.0 | -11.4 | 12.4 | 12.4 / 4.8 | 4.1 | 12.3 | 39.4 | 0.5 | 0 | 0 |
+| (4) grip trial | rough | 12 | -0.0 / 0.0 | -11.4 | 12.4 | 12.4 / 4.9 | 4.1 | 12.4 | 39.4 | 0.5 | 0 | 0 |
+| (4) grip trial | film | 3 | 8.5 / 27.3 | -2.9 | 4.7 | 13.2 / 25.8 | 2.7 | 14.2 | 23.1 | -0.5 | 2 | 0 |
+| (4) grip trial | film | 7 | -0.0 / 0.0 | -11.4 | 12.4 | 12.4 / 4.5 | 4.1 | 11.4 | 37.9 | 0.5 | 0 | 0 |
+| (4) grip trial | film | 11 | -0.0 / 0.0 | -11.4 | 12.4 | 12.4 / 4.8 | 4.1 | 11.4 | 38.1 | 0.5 | 0 | 0 |
+| (4) grip trial | film | 12 | -0.0 / 0.0 | -11.4 | 12.4 | 12.4 / 4.9 | 4.1 | 11.4 | 38.2 | 0.5 | 0 | 0 |
+
+### 25.5 What the numbers leave. RECKONED, not measured, and no mend made or built
+- With the flat grip the fingers' lowest tip still stands 11.4 mm under the felt before the lift on nights 7, 11, 12 (2.9 on night 3),
+  and the lift answers it by 12.4 mm (4.7). The hold ends 12.4 to 13.2 mm over its aim, the palm 11.4 to 15.0 mm from the mesh.
+- Night 3 is short of its place by 27.3 mm flat and 8.5 mm in height before any lift, with or without the grip.
+- With the hold AT its aim and the home pose kept (24.2's shift read) rough reads 5.6 to 6.9 mm, film 1.1 to 1.3 mm: the rough tier's
+  437 points stand over 5.0 even there.
+- Not tried, not built: family "pinch" (serve.ts's own for keys), `carrying: true` (the rig's contact solve, no lift), any change of
+  the 8 mm, of the rig, of the lift or of the home pose's fingers. Limits: skin POINTS not the surface; four nights; the touch alone.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
