@@ -382,6 +382,19 @@ points to a block at its foot. Nothing is built.
     behind: no inside of its own behind the lips, by that count.
     Forecasts 155 cells, 48 not held, 2 not judged.
 
+73. Added 4:44 PM MT: (a) a word made exact: the 799 of B6580 (4) are the
+    lips' box's skin points the laugh's peak MOVES; 849 rest in the
+    box on film ecafd11e (two records of mine, named in the (4)
+    paper). No number changed. (b) WRONG WORD 46, mine: kinds of
+    numbers counted by hand (11, 8, 26); by tool 12, 8, 25. Not
+    mailed. (c) A check tool (700532846) sought the hand-written
+    numbers of three papers in my records: the (4) paper 114 of
+    159 found, the UNKNOWN lines' paper 135 of 169, this page's
+    items 56 to 72 54 of 65; every number found in none is a
+    guess, a bar, a line number, or a sum added again; none a
+    wrong count. The check cannot say a number stands by the
+    right words. Forecasts 161 cells, 49 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
