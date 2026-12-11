@@ -29,8 +29,8 @@ for tier in ("rough", "film"):
         else: print("       x %+3d |   0 | none" % c)
     mid = L[np.abs(L[:, 0]) <= 4.0]; y0 = float(mid[:, 1].mean())
     print("   the line's middle y (mean of the %d points of the bin at 0): %.2f mm" % (len(mid), y0))
-    skin = (part == 0) & (~S) & (np.abs(P[:, 0]) <= 0.028); Q = P[skin] * 1000.0; NQ = Nn[skin]
-    print("   (2) the skin's points with |x| no more than 28 mm, by bands of 2 mm of y from the line's middle (plus is over it): band | y of the band's foot | points | mean z | middle of the normal's y | points with normal y under -0.10 | under -0.40")
+    skin = (part == 0) & (~S) & (np.abs(P[:, 0]) <= 0.028) & (P[:, 2] >= 0.020); Q = P[skin] * 1000.0; NQ = Nn[skin]
+    print("   (2) FORM 2 (z no less than 20 mm; lip_band_words_note1.txt): the skin's points with |x| no more than 28 mm, by bands of 2 mm of y from the line's middle (plus is over it): band | y of the band's foot | points | mean z | middle of the normal's y | points with normal y under -0.10 | under -0.40")
     for k in range(6, -17, -1):
         lo = y0 + 2.0 * k; m = (Q[:, 1] >= lo) & (Q[:, 1] < lo + 2.0); n = int(m.sum())
         if n: print("       %+3d to %+3d | %8.2f | %4d | %6.2f | %+.3f | %4d | %4d" % (2 * k, 2 * k + 2, lo, n, Q[m, 2].mean(), float(np.median(NQ[m, 1])), int((NQ[m, 1] < -0.10).sum()), int((NQ[m, 1] < -0.40).sum())))
