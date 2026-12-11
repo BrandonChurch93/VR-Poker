@@ -1,0 +1,34 @@
+lip11_next_words.txt -- ON PAPER ONLY: the one next read I would make for line 11, with its forecast, written after the clock read
+12:01:06 PM MT, Friday December 11, by /root/vince_head_second, on the lead's holding word B6389 (1). NOT RUN. No tool of it exists and
+none is written before the lead's word. It is no ruling and opens nothing: B6376 (6) stands (no trial of a paint before the lead's word).
+
+WHY THIS READ. The paper of lip11_paper.py reckons a paint on set A's MIDDLE colour alone, and lip11_cost.py reads that point colours
+laid on set A's corner points reach px beyond set A (film 203 seat px, rough 397), on both tiers the line's own row (y 365) and on rough
+the reader's skin rows (y 351..353). So what the reader's recipe would give column by column is not yet read, nor what line 12's px
+would give when the line's own px are reached too. It is chosen by what the seat sees: it is read on the seat's own columns and rows.
+
+THE READ, as it would be made (one run a tier through the guard, by files, in memory; no file written but the print; no paint made, no
+head file made, no draw, no test): the seat's raster and the unlit drawn colour of seat_kinds_read.py as they stand; then the same unlit
+colour reckoned again with the point colour of set A's corner points (88 film, 32 rough) holding 255 f in green and blue, f = the three
+factors of lip11_paper.py (q + 2.0, 4.0, 6.0 on set A's middle colour: 0.8903, 0.7935 film / 0.7936 rough, 0.7080). For each factor:
+ (i)  UNLIT: the reader's recipe (lips_rest_outline.py's, as lip11_read.py copies it) on that reckoned unlit colour: per column peak
+      less skin; columns at 2.0 or over of 28; the heights; the 11 middle columns.
+ (ii) LIT, A RECKONING: each px of the kept seat still times (its reckoned unlit colour over its unlit colour now), channel by channel
+      (as if the page's light were one multiplier a px on the base colour; whether it is so is NOT read), then the same recipe: columns
+      with no upper lip of 28, the middle height, the 11 middle columns with none and their middle height, the lower lip's numbers;
+      and line 12's share by lip11_paper.py's lines on the same reckoned px. These are no numbers of line 11 or of line 12: those are
+      their readers' alone, on a drawn still.
+ CONTROL: at f = 1 both give lip11_read.py's own columns (unlit 0 of 28 at 2.0 or over; lit 25 of 28 with none) and line 12's 0.4344
+ film, 0.4672 rough. COST FORECAST: root 0 MB; under 400 MB of memory and under 10 s a tier (the seat's raster alone).
+
+THE FORECAST, written before any tool of it exists:
+ (N1) UNLIT, film: columns at 2.0 or over: no more than 6 of 28 at q + 2.0; 24 or more at q + 4.0; 28 at q + 6.0.
+ (N2) UNLIT, rough: fewer columns at 2.0 or over than film at q + 4.0 (the reach touches rough's skin rows).
+ (N3) LIT RECKONING, film: columns with no upper lip more than 4 of 28 at q + 2.0 and at q + 4.0; 3 to 6 at q + 6.0; of the 11 middle
+      columns more than 2 with none at every one of the three factors. (By lip11_paper's lit needs: the 24th of 28 is 5.81, the 9th
+      of the 11 middle 6.33.)
+ (N4) LIT RECKONING: the middle height where an upper lip is read: 3 to 5 px on both tiers (the paint lies on three rows).
+ (N5) LIT RECKONING, line 12's share: under its number now at every factor on both tiers; at q + 6.0 lower by 0.010 to 0.040.
+ (N6) The lower lip's numbers (U4) read as now at every factor on film.
+WHAT IT WOULD NOT SAY: how the page's light answers a changed paint; a drawn still alone says that. The gate and a blind sheet are not
+replaced by it. The reader of record's recipe and its skin rows stay as they are.
