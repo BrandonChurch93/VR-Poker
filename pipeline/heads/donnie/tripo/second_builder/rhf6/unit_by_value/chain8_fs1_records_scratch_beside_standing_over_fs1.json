@@ -1,0 +1,132 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/records_of_a_copy_beside_the_folders.py",
+ "copy": "/dev/shm/k/after8_fs1",
+ "folder": "/dev/shm/x/fold.s1",
+ "keysCountedApart": [
+  "at",
+  "checkout",
+  "commit",
+  "drawnFrom",
+  "file",
+  "fitReport",
+  "fitted",
+  "from",
+  "glb",
+  "in",
+  "jobs",
+  "json",
+  "made",
+  "name",
+  "out",
+  "path",
+  "picture",
+  "raw",
+  "record",
+  "report",
+  "says",
+  "sha256",
+  "still",
+  "stills",
+  "tool",
+  "toolSha256",
+  "trace",
+  "when"
+ ],
+ "records": {
+  "corner_pit_at_the_hold_fitted.json": {
+   "leavesInBoth": 1160,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 16,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    52,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "second_builder/corner_pit_at_the_carried_hold_fitted.json": {
+   "leavesInBoth": 1424,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 16,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    51,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "second_builder/corner_pit_at_the_pages_closed_smile_fitted_film_gl.json": {
+   "leavesInBoth": 189,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 9,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    53,
+    0
+   ]
+  },
+  "lip_edge_bow_at_sound_f132_frame_23_fitted.json": {
+   "leavesInBoth": 281,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 12,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    54,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "second_builder/lip_edge_bow_at_the_carried_hold_fitted_film.json": {
+   "leavesInBoth": 170,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 12,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    55,
+    0,
+    0
+   ]
+  },
+  "lip_point_off_middle_at_the_laugh_fitted_film.json": {
+   "leavesInBoth": 150,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 8,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    56,
+    0,
+    0
+   ]
+  }
+ }
+}

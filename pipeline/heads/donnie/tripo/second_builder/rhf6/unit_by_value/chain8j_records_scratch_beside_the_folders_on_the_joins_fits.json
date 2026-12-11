@@ -1,0 +1,169 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/records_of_a_copy_beside_the_folders.py",
+ "copy": "/dev/shm/x/fold.rhf6",
+ "folder": "..",
+ "keysCountedApart": [
+  "at",
+  "checkout",
+  "commit",
+  "drawnFrom",
+  "file",
+  "fitReport",
+  "fitted",
+  "from",
+  "glb",
+  "in",
+  "jobs",
+  "json",
+  "made",
+  "name",
+  "out",
+  "path",
+  "picture",
+  "raw",
+  "record",
+  "report",
+  "says",
+  "sha256",
+  "still",
+  "stills",
+  "tool",
+  "toolSha256",
+  "trace",
+  "when"
+ ],
+ "records": {
+  "hold_opening_by_points_fitted.json": {
+   "leavesInBoth": 346,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 6,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    60
+   ]
+  },
+  "second_builder/lip_foot_at_the_carried_hold_by_points.json": {
+   "leavesInBoth": 101,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 4,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    61
+   ]
+  },
+  "second_builder/corner_pit_at_the_carried_hold_fitted.json": {
+   "leavesInBoth": 1480,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 37,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    62,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "corner_pit_at_the_hold_fitted.json": {
+   "leavesInBoth": 1160,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 37,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    62,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "second_builder/corner_pit_at_the_pages_closed_smile_fitted_film_gl.json": {
+   "leavesInBoth": 186,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 13,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    62,
+    0
+   ]
+  },
+  "lip_edge_bow_at_sound_f132_frame_23_fitted.json": {
+   "leavesInBoth": 281,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 21,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    62,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "second_builder/lip_edge_bow_at_the_carried_hold_fitted_film.json": {
+   "leavesInBoth": 170,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 15,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    62,
+    0,
+    0
+   ]
+  },
+  "lip_point_off_middle_at_the_laugh_fitted_film.json": {
+   "leavesInBoth": 150,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 11,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    62,
+    0,
+    0
+   ]
+  },
+  "second_builder/corner_slit_by_points_fitted.json": {
+   "leavesInBoth": 346,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 2,
+   "filesThatDifferFromTheCommitInTheCopysRecord": []
+  }
+ }
+}
