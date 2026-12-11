@@ -548,3 +548,12 @@ fitted to its own line; its room is small (42 px of 25,302 at 13.3 mirrored; 0.0
 the neighbours x4 and x10, one factor apart, read red on bars 1 and 5. For QH6 the count and the written file did not
 part; whether they part here is UNKNOWN. What a reader sees at 1x is UNKNOWN. It is a count, not a file. The ONE build is
 spent; NO build comes of this without the lead's word. Nothing is named, offered or placed.
+
+## 6:17 AM MT, Dec 11: x5 on two reads it was not chosen on: WORDS AND A FORECAST BEFORE THE COUNT (job 1247; on paper alone)
+The risk I named for x5: its factors were chosen from counts on the line's own four reads. A check on paper: the same count
+(seat px over 1 mm either way in the hairline box, beside standing) for x5, x2 and QH6 on two reads none of them was
+chosen on: the seat's record o2S.film.open with its camera's fovDeg alone set to 18.6 and to 37.2 (copies made by the job on
+/dev/shm; no still was drawn at them), and each mirrored. THESE READS ARE NOT THE LINE'S AND ARE IN NO BAR; the tool will
+print "bars red" by them for cells over 3 mm: those are not the hairline's bars and are not read as such. No file, no build.
+Forecast: x5 reads not over standing on each of the four (18.6; 37.2; each mirrored). x2 the same. QH6: no forecast.
+If x5 reads over standing on one, I say it first: the rule then meets the line on its own four reads alone.
