@@ -1,0 +1,63 @@
+HEAD e6404835724c1bbcf7d33484a4afe7405f978216 changes: 0
+NAME rough: night.first, seed 3: no tick shows the keys moving with no hand at them
+START 10:59:41 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/scene.sal.keys-part.test.ts > B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the keys he takes > rough: night.first, seed 3: no tick shows the keys moving with no hand at them
+KEYS' PART rough, seed 3: keys_lost shown 101161, the keys lying at (0.0, 744.0, -70.0); "take the keys" 101164 to 101236, the grab mark 101193, the release mark 101222; the move's first tick 101191; the giver's touch 101193, let go 101222, to (-83.0, 744.0, -459.5); ticks the drawn keys moved 29, of them with his hold over 30 mm from them 11, the furthest 41.8 mm at tick 101194; at the touch his hold 42.7 mm from where they lie, at the let go 38.8 mm from their place; riding 30 of 30 ticks; drawn landed at tick 101223; PRINTED, no bar: seen from above his hold is at the most 19.6 mm from the moving keys (tick 101194), 37.2 mm over them at the touch; the serve rig's finger-cup (middle_1_R) at the most 91.3 mm from them (tick 101222); the hand's length stands at the most 44.9 deg off the forearm's (tick 101174); (e) the wrist as his guard reads it: bent or stretched at the most 43.6 deg (tick 101176; the guard's 45), toward the thumb 15.0 deg (tick 101179; 15), toward the little finger 32.5 deg (tick 101168; 32.5), ticks outside any of the three 0; PRINTED, no bar: on the last tick before the action, by the same read, bent or stretched 18.5 deg, toward the thumb 0.0, toward the little finger 26.1; his hold's largest step 31.2 mm at tick 101172; the lowest right-hand bone little_3_R 26.5 mm over the felt at tick 101209; at tick 101260 his hold 70.9 mm from where it was at keys_lost; the keys then at (-83.0, 744.0, -459.5), owner Sal
+
+ ❯ |unit| tests/scene.sal.keys-part.test.ts (16 tests | 1 failed | 15 skipped) 23915ms
+     ↓ film: night.first, seed 3: no tick shows the keys moving with no hand at them
+     × rough: night.first, seed 3: no tick shows the keys moving with no hand at them 23914ms
+     ↓ film: night.first, seed 7: no tick shows the keys moving with no hand at them
+     ↓ rough: night.first, seed 7: no tick shows the keys moving with no hand at them
+     ↓ film: night.first, seed 3: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece of it
+     ↓ rough: night.first, seed 3: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece of it
+     ↓ film: night.first, seed 7: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece of it
+     ↓ rough: night.first, seed 7: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece of it
+     ↓ film: night.first, seed 3: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part
+     ↓ film: night.first, seed 3: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge
+     ↓ rough: night.first, seed 3: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part
+     ↓ rough: night.first, seed 3: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge
+     ↓ film: night.first, seed 7: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part
+     ↓ film: night.first, seed 7: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge
+     ↓ rough: night.first, seed 7: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part
+     ↓ rough: night.first, seed 7: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/scene.sal.keys-part.test.ts > B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the keys he takes > rough: night.first, seed 3: no tick shows the keys moving with no hand at them
+AssertionError: (c) no tick shows the keys moving with no hand at them: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tick 101194: the keys at (-0.3, 744.3, -71.4), his hold 41.8 mm from them",
++   "tick 101195: the keys at (-1.1, 745.3, -75.3), his hold 39.3 mm from them",
++   "tick 101196: the keys at (-2.5, 746.8, -81.6), his hold 34.5 mm from them",
++   "tick 101197: the keys at (-4.3, 748.9, -90.2), his hold 32.7 mm from them",
++   "tick 101198: the keys at (-6.5, 751.4, -100.7), his hold 30.6 mm from them",
++   "tick 101217: the keys at (-76.4, 751.4, -428.8), his hold 30.5 mm from them",
++ ]
+
+ ❯ tests/scene.sal.keys-part.test.ts:248:80
+    246|       expect(rides, "(b) riding ticks").toBe(letGo - touch + 1);
+    247|       expect(moved, "the drawn keys moved").toBeGreaterThan(0);
+    248|       expect(noHand, "(c) no tick shows the keys moving with no hand a…
+       |                                                                                ^
+    249|       expect(movedFar, "(c) the count of such ticks").toBe(0);
+    250|       expect(touchGap, "(c) at the touch his hold is at the keys").toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (16)
+   Start at  17:59:42
+   Duration  26.59s (transform 1.95s, setup 0ms, import 2.51s, tests 23.92s, environment 0ms)
+
+EXIT 1 END 11:00:08 AM disk 2199 MB
+after: status 0

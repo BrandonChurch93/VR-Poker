@@ -1,0 +1,65 @@
+HEAD e6404835724c1bbcf7d33484a4afe7405f978216 changes before the probe was laid: 0
+SEEDS 14,3
+START 10:57:18 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_keyshand.test.ts > B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the keys he takes > rough: night.first, seed 14: no tick shows the keys moving with no hand at them
+KEYS' PART rough, seed 14: keys_lost shown 29430, the keys lying at (0.0, 744.0, -70.0); "take the keys" 29472 to 29500, the grab mark 29483, the release mark 29494; the move's first tick 29481; the giver's touch 29501, let go 29530, to (-83.0, 744.0, -459.5); ticks the drawn keys moved 16, of them with his hold over 30 mm from them 16, the furthest 263.3 mm at tick 29510; at the touch his hold 48.0 mm from where they lie, at the let go NaN mm from their place; riding 0 of 30 ticks; drawn landed at tick -1; PRINTED, no bar: seen from above his hold is at the most 258.7 mm from the moving keys (tick 29510), 46.2 mm over them at the touch; the serve rig's finger-cup (middle_1_R) at the most 311.2 mm from them (tick 29510); the hand's length stands at the most 44.3 deg off the forearm's (tick 29487); (e) the wrist as his guard reads it: bent or stretched at the most 38.7 deg (tick 29487; the guard's 45), toward the thumb 15.0 deg (tick 29494; 15), toward the little finger 32.5 deg (tick 29476; 32.5), ticks outside any of the three 0; PRINTED, no bar: on the last tick before the action, by the same read, bent or stretched 1.8 deg, toward the thumb 0.0, toward the little finger 32.5; his hold's largest step 385.1 mm at tick 29472; the lowest right-hand bone little_3_R 29.6 mm over the felt at tick 29516; at tick 29524 his hold 101.5 mm from where it was at keys_lost; the keys then at (-83.0, 744.0, -459.5), owner Sal
+
+stdout | tests/zz_keyshand.test.ts > B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the keys he takes > rough: night.first, seed 3: no tick shows the keys moving with no hand at them
+KEYS' PART rough, seed 3: keys_lost shown 101161, the keys lying at (0.0, 744.0, -70.0); "take the keys" 101164 to 101236, the grab mark 101193, the release mark 101222; the move's first tick 101191; the giver's touch 101193, let go 101222, to (-83.0, 744.0, -459.5); ticks the drawn keys moved 29, of them with his hold over 30 mm from them 11, the furthest 41.8 mm at tick 101194; at the touch his hold 42.7 mm from where they lie, at the let go 38.8 mm from their place; riding 30 of 30 ticks; drawn landed at tick 101223; PRINTED, no bar: seen from above his hold is at the most 19.6 mm from the moving keys (tick 101194), 37.2 mm over them at the touch; the serve rig's finger-cup (middle_1_R) at the most 91.3 mm from them (tick 101222); the hand's length stands at the most 44.9 deg off the forearm's (tick 101174); (e) the wrist as his guard reads it: bent or stretched at the most 43.6 deg (tick 101176; the guard's 45), toward the thumb 15.0 deg (tick 101179; 15), toward the little finger 32.5 deg (tick 101168; 32.5), ticks outside any of the three 0; PRINTED, no bar: on the last tick before the action, by the same read, bent or stretched 18.5 deg, toward the thumb 0.0, toward the little finger 26.1; his hold's largest step 31.2 mm at tick 101172; the lowest right-hand bone little_3_R 26.5 mm over the felt at tick 101209; at tick 101260 his hold 70.9 mm from where it was at keys_lost; the keys then at (-83.0, 744.0, -459.5), owner Sal
+
+ ❯ |unit| tests/zz_keyshand.test.ts (2 tests | 2 failed) 31350ms
+     × rough: night.first, seed 14: no tick shows the keys moving with no hand at them 8125ms
+     × rough: night.first, seed 3: no tick shows the keys moving with no hand at them 23223ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_keyshand.test.ts > B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the keys he takes > rough: night.first, seed 14: no tick shows the keys moving with no hand at them
+AssertionError: (a) the touch within 4 ticks of the grab mark: expected 18 to be less than or equal to 4
+ ❯ tests/zz_keyshand.test.ts:245:87
+    243|       expect(touch, "(a) the table has steps of his hand for the move"…
+    244|       expect(alone, "(a) and not a move that goes alone").toBe(false);
+    245|       expect(Math.abs(touch - grab), "(a) the touch within 4 ticks of …
+       |                                                                                       ^
+    246|       expect(Math.abs(letGo - release), "(a) the let go within 4 ticks…
+    247|       expect(early, "(b) as drawn the keys stand till the touch").toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/zz_keyshand.test.ts > B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the keys he takes > rough: night.first, seed 3: no tick shows the keys moving with no hand at them
+AssertionError: (c) no tick shows the keys moving with no hand at them: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tick 101194: the keys at (-0.3, 744.3, -71.4), his hold 41.8 mm from them",
++   "tick 101195: the keys at (-1.1, 745.3, -75.3), his hold 39.3 mm from them",
++   "tick 101196: the keys at (-2.5, 746.8, -81.6), his hold 34.5 mm from them",
++   "tick 101197: the keys at (-4.3, 748.9, -90.2), his hold 32.7 mm from them",
++   "tick 101198: the keys at (-6.5, 751.4, -100.7), his hold 30.6 mm from them",
++   "tick 101217: the keys at (-76.4, 751.4, -428.8), his hold 30.5 mm from them",
++ ]
+
+ ❯ tests/zz_keyshand.test.ts:251:80
+    249|       expect(rides, "(b) riding ticks").toBe(letGo - touch + 1);
+    250|       expect(moved, "the drawn keys moved").toBeGreaterThan(0);
+    251|       expect(noHand, "(c) no tick shows the keys moving with no hand a…
+       |                                                                                ^
+    252|       expect(movedFar, "(c) the count of such ticks").toBe(0);
+    253|       expect(touchGap, "(c) at the touch his hold is at the keys").toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  17:57:19
+   Duration  34.30s (transform 2.12s, setup 0ms, import 2.71s, tests 31.35s, environment 0ms)
+
+EXIT 1 END 10:57:54 AM disk 2199 MB
+Headset: UNKNOWN
+after: status 0
