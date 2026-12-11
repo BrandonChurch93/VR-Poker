@@ -1,0 +1,72 @@
+== files that name frame 124
+pipeline/mouth/trials/idboxes.py
+pipeline/mouth/trials/b6294/r2_lowstrip.out
+pipeline/mouth/trials/b6294/RESULT_b6294.md
+pipeline/mouth/trials/b6294/p6_blame.out
+pipeline/mouth/trials/b6294/r3_reader.out
+pipeline/mouth/trials/ru2sheet.py
+pipeline/mouth/trials/b2952sheet.py
+pipeline/mouth/trials/b4845/laughstrip.trial.json
+pipeline/mouth/trials/b4845/sal.jaw.json
+pipeline/mouth/trials/b4038/head.sal-b4038-laugh-lower-row.test.ts
+pipeline/mouth/trials/b4038/laugh_strip.py
+pipeline/mouth/trials/b4038/sal.SR1.json
+pipeline/mouth/trials/b4038/laughstrip.trial.json
+pipeline/mouth/trials/b4038/b4046draw.sh
+pipeline/mouth/trials/b4038/laughstrip.SR1.json
+pipeline/mouth/trials/b4038/sal.laughLowerRow.json
+pipeline/mouth/trials/b4038/laughstrip.stands_5ad445c5e.json
+pipeline/mouth/trials/b4038/b4038_driver.patch
+pipeline/mouth/trials/b4038/SR1.md
+pipeline/mouth/trials/b4038/b4046sheet.py
+pipeline/mouth/trials/b4038/draw.SR1.txt
+pipeline/mouth/trials/b4038/b4046chain.sh
+pipeline/mouth/trials/b4553/salfinds3.txt
+pipeline/mouth/trials/salfinds_film.py
+pipeline/mouth/trials/sal25.sh
+pipeline/mouth/trials/up3count.py
+pipeline/mouth/trials/trio.py
+pipeline/mouth/trials/b4238/sal.B.json
+pipeline/mouth/trials/b4238/laughstrip.B_over_a60d195ec.json
+pipeline/mouth/trials/b4238/laughstrip.trial1_over_80da47003.json
+== lines
+pipeline/mouth/trials/idboxes.py:2:"""idboxes.py <lit dir> <id dir> <out.png>: B3978 (3), for m260's prints 2, 4, 5 on Sal's close cell of the take (F1.03 frame 124): three boxes on each tier
+pipeline/mouth/trials/idboxes.py:15:    L = Image.open(f'{lit}/sal_{t}_seat6_F1.03_f124.png').convert('RGB'); I = Image.open(f'{idd}/sal_{t}_seat6_F1.03_f124.png').convert('RGB')
+pipeline/mouth/trials/b6294/r2_lowstrip.out:12:pose: "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)"
+pipeline/mouth/trials/b6294/RESULT_b6294.md:29:10. My draws' instant is tick 60 of the laugh; the record's pose is "take F1.03 frame 124". I have not shown the two
+pipeline/mouth/trials/b6294/p6_blame.out:10:81:+    // TRIAL DRIVER (B4038, scratch tree only, not in git): sal_laughLowerRow takes the weight of sal_laughUpperLip. The take's face at F1.03 f124 carries
+pipeline/mouth/trials/b6294/r3_reader.out:3:['pose', 'seenFromMm', 'bars'] {'pose': "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)", 'seenFromMm': 0.2, 'bars': 'dict', 'tiers': 'dict'}
+pipeline/mouth/trials/ru2sheet.py:3:raise. Rows: film then rough, each: the laugh's peak close (the game's take F1.03 frame 124 on night.first, the seat's eye at 13.3 degrees upright), the same
+pipeline/mouth/trials/ru2sheet.py:14:POSES = [('the laugh\'s peak, close', 'seat6', 'F1.03_f124'), ('the laugh\'s peak, from the seat', 'seat', 'F1.03_f124'), ('rest, close', 'seat6', 'rest'), ('the smile, close', 'seat6', 'smile'), ('the widest speech shape, close', 'seat6', 'speechWidest')]
+pipeline/mouth/trials/b2952sheet.py:3:(proof.mjs --faces smile), the laugh's peak (the game's own take F1.03, frame 124) and D2.10's frame 9 (the game's own take), each on rough then film, each close
+pipeline/mouth/trials/b2952sheet.py:15:FACES = (('smile', 'smile', 'the smile'), ('F1.03_f124', 'laugh', "the laugh's peak (F1.03 frame 124)"), ('D2.10_f9', 'laugh', 'D2.10 frame 9'))
+pipeline/mouth/trials/b2952sheet.py:17:rows = [(f, r, w, t, v) for f, r, w in FACES if f in os.environ.get('SHFACES', 'smile,F1.03_f124,D2.10_f9').split(',') for t in os.environ.get('SHTIERS', 'rough,film').split(',') for v in ('front13.3', 'seat26.3')]
+pipeline/mouth/trials/b4845/laughstrip.trial.json:2: "pose": "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)",
+pipeline/mouth/trials/b4845/sal.jaw.json:545: "laughLowerRowNote": "B4038, a TRIAL on agent/mouth-inside-fit-b3852, not landed, not named to the joiner: a shape of the laugh's own for the lower row, sal_laughLowerRow, beside sal_laughUpperLip. At weight 1 on the laugh at its peak (atPose: the page's weights of dafddb6ae at F1.03
+pipeline/mouth/trials/b4038/head.sal-b4038-laugh-lower-row.test.ts:13:// at the peak of the take F1.03, frame 124 on night.first. The row does not measure; it checks that the record speaks
+pipeline/mouth/trials/b4038/laugh_strip.py:4:the seat's +0.44 degree over the head's level. The pose (K4) is the face the page holds at the peak of the take F1.03, frame 124 on night.first,
+pipeline/mouth/trials/b4038/laugh_strip.py:17:R = {"pose": "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)", "seenFromMm": H, "bars": {"widthShare": [0.50, 0.70], "greatestShare": [0.25, 0.40]}, "tiers": {}}
+pipeline/mouth/trials/b4038/sal.SR1.json:545: "laughLowerRowNote": "B4038, a TRIAL on agent/mouth-inside-fit-b3852, not landed, not named to the joiner: a shape of the laugh's own for the lower row, sal_laughLowerRow, beside sal_laughUpperLip. At weight 1 on the laugh at its peak (atPose: the page's weights of dafddb6ae at F1.03
+pipeline/mouth/trials/b4038/laughstrip.trial.json:2: "pose": "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)",
+pipeline/mouth/trials/b4038/b4046draw.sh:7:# 13.3 degrees upright: "close") and seat (26.3). take: the game's take F1.03 frame 124 on night.first (proof's seed 1987; m260's was 1988); faces: rest and the
+pipeline/mouth/trials/b4038/laughstrip.SR1.json:2: "pose": "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)",
+pipeline/mouth/trials/b4038/sal.laughLowerRow.json:397: "laughLowerRowNote": "B4038, a TRIAL on agent/mouth-inside-fit-b3852, not landed, not named to the joiner: a shape of the laugh's own for the lower row, sal_laughLowerRow, beside sal_laughUpperLip. At weight 1 on the laugh at its peak (atPose: the page's weights of dafddb6a
+pipeline/mouth/trials/b4038/laughstrip.stands_5ad445c5e.json:2: "pose": "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)",
+pipeline/mouth/trials/b4038/b4038_driver.patch:81:+    // TRIAL DRIVER (B4038, scratch tree only, not in git): sal_laughLowerRow takes the weight of sal_laughUpperLip. The take's face at F1.03 f124 carries
+pipeline/mouth/trials/b4038/SR1.md:47:- (r6) drawn (draw.SR1.txt; take F1.03 frame 124, night.first, the scratch tree /tmp/wt231, config mend; control and SR1, one after the other):
+pipeline/mouth/trials/b4038/b4046sheet.py:3:raise. Rows: film then rough, each: the laugh's peak close (the game's take F1.03 frame 124 on night.first, the seat's eye at 13.3 degrees upright), the same
+pipeline/mouth/trials/b4038/b4046sheet.py:14:POSES = [(n + ', ' + w, v, st) for n, st in (('rest', 'rest'), ('the smile', 'smile'), ("the laugh's peak", 'F1.03_f124'), ('the widest speech shape', 'speechWidest')) for w, v in (('close', 'seat6'), ('from the seat at 70', 'seat1'))]
+pipeline/mouth/trials/b4038/b4046sheet.py:15:C1 = {'F1.03_f124': (560, 545), 'rest': (530, 570), 'smile': (527, 542), 'speechWidest': (527, 571)}   # the mouth's middle in the seat1 stills (the seat at 70 degrees, no zoom): crop 200 x 90 px, shown at three times its size
+pipeline/mouth/trials/b4038/b4046sheet.py:16:C6 = {'F1.03_f124': (390, 475), 'rest': (190, 555), 'smile': (160, 395), 'speechWidest': (110, 595)}   # ru2sheet.py's own close crops, 600 x 270
+pipeline/mouth/trials/b4038/draw.SR1.txt:1:Sal rough, take F1.03 frame 124 (night.first, takeSha256 67d4f57e...), parts stills, 1080 x 1080; rule: lower row px = G > R + 40 and G > B + 40; upper row px = R > 200, G < 60, B < 60
+pipeline/mouth/trials/b4038/b4046chain.sh:3:# against 5ad445c5e's pair (/tmp/wtfit/public/assets/men), take F1.03 f124, rest, smile, widest speech; views seat6 (13.3 degrees) and seat1 (the seat at 70).
+pipeline/mouth/trials/b4553/salfinds3.txt:1:Sal's laugh (take F1.03 frame 124, preset night.first, the seat's eye at 13.3 degrees upright, 1,080 px), the named pair (film sha256 120129b402d5b89f, rough e9947cac015a56b8; the joiner's 1f68b5ad1)
+pipeline/mouth/trials/salfinds_film.py:3:game's own take (saltake.sh's stills, F1.03 frame 124; crops as up3sheet.py: front 225,452,825,722; seat 386,511,686,646) and on the copy (a /tmp copy of F1,
+pipeline/mouth/trials/salfinds_film.py:85:            name, d = k.split('='); g, p = read(Image.open(f"{d}/sal_{t}_{v}_F1.03_f124.png").crop(CROPS[v]), (0.40, 60, 45, 22.0), 1.0 if v == 'front' else 0.5); row.append(p.resize((600, 270), Image.NEAREST))
+pipeline/mouth/trials/sal25.sh:8:D=$1; n=$2; tiers=${3:-rough film}; O=/tmp/mouth-proof/sal231/f124/$n; W=/home/user/workspace/VR-Poker; mkdir -p $O $D/nl
+pipeline/mouth/trials/b4238/sal.B.json:545: "laughLowerRowNote": "B4038, a TRIAL on agent/mouth-inside-fit-b3852, not landed, not named to the joiner: a shape of the laugh's own for the lower row, sal_laughLowerRow, beside sal_laughUpperLip. At weight 1 on the laugh at its peak (atPose: the page's weights of dafddb6ae at F1.03 f
+pipeline/mouth/trials/up3count.py:2:"""up3count.py <paint.png> <name=dir of stills> ...: B3571 (2), the lower row's row on the game's own take (saltake.sh's stills, F1.03 frame 124, 1,080 px
+pipeline/mouth/trials/up3count.py:27:TAKE = __import__('os').environ.get('UP3TAKE', 'F1.03_f124')  # B3630 (2): another take's stills (saltake2.sh), e.g. D2.10_f9; the crops hold the mouth there too (looked at)
+pipeline/mouth/trials/b4238/laughstrip.B_over_a60d195ec.json:2: "pose": "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)",
+pipeline/mouth/trials/trio.py:15:        c = Image.open(f"{root}/{k}/sal_{t}_{s}_F1.03_f124.png").convert('RGB').crop(b); c = c.resize((c.width * z, c.height * z), Image.LANCZOS)
+pipeline/mouth/trials/b4238/laughstrip.trial1_over_80da47003.json:2: "pose": "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)",

@@ -1,0 +1,18 @@
+== at the tip 0743e0b4, by blob name alone
+src/capture/worldtake.ts held: 4a3b3f200a
+src/core/tick.ts held: 745cb159d2
+38:  /** A row of script/lines.json said at the preset's start (the address's `line`). Said through the talk (src/talk, say). */
+156:  if (o.line && !set.talk.say(engine.world, engine.ctx, o.line)) notes.push(`VR Poker: line=${o.line} is no row of script/lines.json that a man says; no line is played.`);
+321:    tick: take.startTick + at,
+4:// In capture, time is the frame index over clock.captureFps. In a test the test steps the ticks.
+10:  captureFps: number;
+21:  if (c.tickHz % c.captureFps !== 0) problems.push(`clock: tickHz ${c.tickHz} does not divide evenly by captureFps ${c.captureFps}`);
+22:  if (c.captureFps % c.puppetStepHz !== 0) problems.push(`clock: captureFps ${c.captureFps} does not divide evenly by puppetStepHz ${c.puppetStepHz}`);
+23:  if (c.captureFps % c.faceStepHz !== 0) problems.push(`clock: captureFps ${c.captureFps} does not divide evenly by faces.stepHz ${c.faceStepHz}`);
+27:export const ticksPerFrame = (c: ClockNumbers) => c.tickHz / c.captureFps;
+29:export const tickOfFrame = (c: ClockNumbers, frame: number) => frame * ticksPerFrame(c);
+the root clone's own tree:
+27:export const ticksPerFrame = (c: ClockNumbers) => c.tickHz / c.captureFps;
+29:export const tickOfFrame = (c: ClockNumbers, frame: number) => frame * ticksPerFrame(c);
+config/showcase.json:634:    "tickHz": 60,
+config/showcase.json:637:    "captureFps": 30,

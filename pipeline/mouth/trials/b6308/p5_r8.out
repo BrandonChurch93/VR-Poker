@@ -1,0 +1,10 @@
+== B6294's words as kept in my files
+pipeline/mouth/trials/b6294/WORDS_b6294_2.md:1:# B6294: the reads, the way, the bars and the forecast, written before any draw (9:03 AM Mountain Time, Dec 11)
+pipeline/mouth/trials/b6294/WORDS_b6294_2.md:3:## Read by file first (prints /dev/shm/mi/b6294/r1 to r6; no run of the game)
+pipeline/mouth/trials/b6294/WORDS_b6294_2.md:15:## The way (drawb6294.mjs, chain_b6294.sh, green_px.py beside this file)
+pipeline/mouth/trials/b6294/WORDS_b6294.md:1:# B6294: words before any tool or read (8:59 AM Mountain Time, Dec 11)
+RESULT_b6294.md WORDS_b6294.md WORDS_b6294_2.md chain_a.out chain_b.out chain_b6294.sh chain_back.out chain_preset.out chain_tip.out drawb6294.mjs green_px.py p1_logS_root.out p2_range.out p3_blobs_blame.out p4_blame_raw.out p5_upperlip.out p6_blame.out p7_tests.out r2_lowstrip.out r3_reader.out r4_lines_list.out r5_area_list.out r6_nightopen.out r7_preset_read.out r8_control.out r9_fourpx.out 
+== the 14 px (a read added after the draw, not in the words)
+11 px: (x, y, px under the 8:43 opening's lowest dark px, luminance at 8:43 AM)
+[(464, 619, 1, 65), (465, 619, 1, 65), (466, 619, 1, 65), (467, 619, 1, 64), (468, 619, 1, 64), (469, 619, 1, 64), (490, 619, 1, 59), (491, 619, 1, 58), (668, 613, 1, 63), (669, 613, 1, 62), (670, 613, 1, 62)]
+plain against 8:43 AM: px that differ 3277 ; x 433 to 670 , y 597 to 630

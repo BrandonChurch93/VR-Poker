@@ -1,0 +1,48 @@
+== the note's atPose (sal.laughLowerRow.json line 397)
+ "laughLowerRowNote": "B4038, a TRIAL on agent/mouth-inside-fit-b3852, not landed, not named to the joiner: a shape of the laugh's own for the lower row, sal_laughLowerRow, beside sal_laughUpperLip. At weight 1 on the laugh at its peak (atPose: the page's weights of dafddb6ae at F1.03 frame 124) the lower row and the jaw's side of the gum are turned as one stiff thing, the front teeth up 9 degrees about a level axis 26 mm (film) or 35 mm (rough) behind the row's front. One angle on both tiers; the axis differs because the two tiers' lower lips differ. Nothing else is in the shape: the lips' crest stays the faces' and the head's. No face names it until the faces' owner adds it to names.ts after the readers; the trial's draw drives it by the weight of sal_laughUpperLip."
+== b4046draw.sh head
+#!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
+# ru2draw.sh <step: take|faces|speech> <tier> <label> <dir of sal-head.<tier>.glb>: B3916, one draw step of the sheet for Sal's lower row's trial raise, on the
+# scratch tree /tmp/wt231 (laid at 1d81c7dae: the joiner's c833bf2be + the fit f7bf99f0d + the faces' dafddb6ae, so the laugh is the one dafddb6ae gives),
+# Env RU2SET names the stills' set (ru2: the laugh of dafddb6ae; p9: the scratch tree's live.ts at p9's pose, B3951). faces and speech ask --nocaptions.
+# with the bench's proof.mjs of /tmp/wt26 copied in as pipeline/mouth/proofT.mjs (the tree's own proof.mjs knows no --take). Views: seat6 (the seat's eye,
+# 13.3 degrees upright: "close") and seat (26.3). take: the game's take F1.03 frame 124 on night.first (proof's seed 1987; m260's was 1988); faces: rest and the
+# smile by the page's own face code; speech: the widest speech shape baked into the head by bake.py and served at rest. Run through slot.sh, one at a time.
+s=$1; t=$2; l=$3; D=$4; O=/tmp/mouth-proof/sal231/take/${RU2SET:-ru2}/$l; W=/home/user/workspace/VR-Poker; mkdir -p $O; cd /tmp/wt231
+case $s in
+  take) node pipeline/mouth/proofT.mjs --man Sal --tiers $t --views ${VIEWS:-seat6,seat1} --take F1.03 --frames 124 --preset night.first --head $D/sal-head.$t.glb --out $O > $O/log.$t.take.txt 2>&1 || echo "FAILED take $l $t";;
+  faces) node pipeline/mouth/proofT.mjs --man Sal --tiers $t --views ${VIEWS:-seat6,seat1} --faces rest,smile --nocaptions --head $D/sal-head.$t.glb --out $O > $O/log.$t.faces.txt 2>&1 || echo "FAILED faces $l $t";;
+  speech) python3 $W/pipeline/mouth/bake.py --man sal --glb $D/sal-head.$t.glb --face speechWidest --out /tmp/mi/ru2bake.$l.$t.glb > $O/bake.$t.note 2>&1 || { echo "FAILED bake $l $t"; exit 1; }
+    node pipeline/mouth/proofT.mjs --man Sal --tiers $t --views ${VIEWS:-seat6,seat1} --serve /tmp/mi/ru2bake.$l.$t.glb --as speechWidest --nocaptions --out $O > $O/log.$t.speech.txt 2>&1 || echo "FAILED speech $l $t"; rm -f /tmp/mi/ru2bake.$l.$t.glb;;
+esac
+echo "$s $t $l done $(date +%T) $(df -m / | tail -1 | awk '{print $4}') MB"
+== sal25.sh
+#!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
+# sal25.sh <fit dir> <out name> [tiers]: B2666 (4): Sal's upper row against his upper lip at mouthUpperUp 0.1183 and at 0.5, level and with the head pitched 25
+# degrees down. The fit's laugh with jawOpen 0.4435 and mouthUpperUpLeft/Right as named is baked into the head (bake.py --mix; the game left at rest), then the
+# baked head is drawn over merge 31 (/tmp/wt26) from faceFrontNear (level, the eye 0.6 m from the upper teeth's middle, the picture the size of the 13.3 degree view from the seat's distance) and from
+# faceFrontHighNear (the same eye lifted 25 degrees about the teeth: a level eye on a head pitched 25 degrees down): the part mask of each weight (u0118, u0500),
+# the part mask with the lips' skin left out (nolips.py; the teeth do not move with the weight, so once), and the lit stills at 0.1183. uprow.py reads them.
+D=$1; n=$2; tiers=${3:-rough film}; O=/tmp/mouth-proof/sal231/f124/$n; W=/home/user/workspace/VR-Poker; mkdir -p $O $D/nl
+mix() { python3 -c "
+import json; f=json.load(open('$W/pipeline/mouth/fit/sal.json'))['faces']['laugh']; f['jawOpen']=0.4435; f['mouthUpperUpLeft']=$1; f['mouthUpperUpRight']=$1; print(json.dumps(f))"; }
+draw() { # <tier> <glb> <as>
+  /tmp/mi/slot.sh bash -c "cd /tmp/wt26 && node pipeline/mouth/proof.mjs --man Sal --tiers $1 --views faceFrontNear,faceFrontHighNear --faceTurn 0 --faceAim -0.0003,1.1795,-0.6449 --serve $2 --as $3 --out $O > $O/log.$3.$1.txt 2>&1 || echo FAILED $3 $1"; rm -f $2; }
+for t in $tiers; do
+  for u in 0.1183 0.5; do k=u$(python3 -c "print('%04d' % round($u*1000))")
+    python3 $W/pipeline/mouth/bake.py --man sal --glb $D/sal-head.$t.glb --mix "$(mix $u)" --out $D/nl/bake.$k.$t.glb > $D/nl/bake.$k.$t.note 2>&1
+    python3 /tmp/mi/maskhead.py $D/nl/bake.$k.$t.glb $D/nl/m.$k.$t.glb > /dev/null; draw $t $D/nl/m.$k.$t.glb ${k}mask
+    if [ $u = 0.1183 ]; then python3 /tmp/mi/nolips.py $D/nl/bake.$k.$t.glb $D/nl/n.$k.$t.glb; python3 /tmp/mi/maskhead.py $D/nl/n.$k.$t.glb $D/nl/nm.$k.$t.glb > /dev/null; rm -f $D/nl/n.$k.$t.glb; draw $t $D/nl/nm.$k.$t.glb nolipsmask; fi
+    if [ $u = 0.1183 ]; then draw $t $D/nl/bake.$k.$t.glb $k; else rm -f $D/nl/bake.$k.$t.glb; fi
+  done
+  for v in faceFrontNear faceFrontHighNear; do for k in u0118 u0500; do python3 /tmp/mi/uprow.py $O/sal_${t}_${v}_${k}mask.png $O/sal_${t}_${v}_nolipsmask.png 0.3794 300,780 "L4 $t $v mouthUpperUp $k"; done; done
+done
+echo d > /tmp/mi/sal25.$n.done
+== draw.SR1.txt
+Sal rough, take F1.03 frame 124 (night.first, takeSha256 67d4f57e...), parts stills, 1080 x 1080; rule: lower row px = G > R + 40 and G > B + 40; upper row px = R > 200, G < 60, B < 60
+seat6 (13.3 deg upright)   sr_ctl  lower px   921, columns 175 (x 598..779), greatest column 10 px | upper px  8623, columns 282, greatest column 39 px | lower columns / upper columns 0.621, greatest lower / greatest upper 0.256
+seat6 (13.3 deg upright)   sr_SR1  lower px  1461, columns 195 (x 593..787), greatest column 13 px | upper px  8623, columns 282, greatest column 39 px | lower columns / upper columns 0.691, greatest lower / greatest upper 0.333
+seat (26.3 deg upright)    sr_ctl  lower px   204, columns  79 (x 570..652), greatest column  5 px | upper px  2099, columns 141, greatest column 19 px | lower columns / upper columns 0.560, greatest lower / greatest upper 0.263
+seat (26.3 deg upright)    sr_SR1  lower px   344, columns  96 (x 567..662), greatest column  6 px | upper px  2099, columns 141, greatest column 19 px | lower columns / upper columns 0.681, greatest lower / greatest upper 0.316

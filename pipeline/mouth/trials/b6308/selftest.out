@@ -1,0 +1,12 @@
+stills 1080 x 1080; the box x 330 to 700, y 510 to 630
+green px (the flat colour): 17578 in the whole still; 59 in the box; 17519 outside it; green px in the plain still 0
+px that differ between the plain and the painted still: 17947; of them not green 369
+the dark opening of this draw's plain still (luminance under 30, in the box): 17529 px, x 344 to 699, y 523 to 620; green px on it: 0
+the dark opening of the plain still of 8:43 AM (luminance under 30, in the box): 17529 px, x 344 to 699, y 523 to 620; green px on it: 0
+green px within the 8:43 opening's span (between its highest and lowest dark px, by column): 0; green px on px that were lit and outside that span at 8:43 AM: 17578
+the green: x 406 to 686, y 627 to 699; columns 281; the tallest column 73 px at x 469; the median column 64.0 px; the plain still's luminance under the green: least 90, median 105, greatest 177
+by column against the opening of this draw's plain still: columns with both green and dark 281; the green's top less the opening's lowest dark px: least 9, median 14, greatest 54 px; columns where the top is at or over the opening's lowest dark px (0 or less): 0
+by column against the opening of the plain still of 8:43 AM: columns with both green and dark 281; the green's top less the opening's lowest dark px: least 9, median 14, greatest 54 px; columns where the top is at or over the opening's lowest dark px (0 or less): 0
+the table, every column: /dev/shm/mi/b6308/selftest.columns.txt (281 columns)
+this draw's plain still against the plain still of 8:43 AM: px that differ 0, in the box 0; of the 8:43 dark opening's px, lit now (luminance 30 or more): 0
+written: /dev/shm/mi/b6308/selftest.crop.png (1110 x 360, the box at 3 times, nearest)

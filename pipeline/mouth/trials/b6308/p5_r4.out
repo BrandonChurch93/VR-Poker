@@ -1,0 +1,87 @@
+== records that keep the frame's tick
+pipeline/mouth/proof.mjs:159:          appendFileSync(`${OUT}/frames.jsonl`, JSON.stringify({ cell: file, line: TAKE, preset: TAKE_PRESET, takeSha256: loaded.sha256, askedFrame: f, frame: at.index, tick: at.tick }) + "\n");
+pipeline/mouth/trials/b6294/RESULT_b6294.md:29:10. My draws' instant is tick 60 of the laugh; the record's pose is "take F1.03 frame 124". I have not shown the two
+pipeline/mouth/trials/scratch/proof.mjs:159:          appendFileSync(`${OUT}/frames.jsonl`, JSON.stringify({ cell: file, line: TAKE, preset: TAKE_PRESET, takeSha256: loaded.sha256, askedFrame: f, frame: at.index, tick: at.tick }) + "\n");
+pipeline/mouth/trials/b6281/WORDS_b6281_2.md:56:  sal_laughLowerRow 1.0 (the take F1.03 at frame 124); this still is the drawer's peak, tick 60 of the laugh, and
+pipeline/mouth/trials/b4432/proofP_lights.diff:34:           appendFileSync(`${OUT}/frames.jsonl`, JSON.stringify({ cell: file, line: TAKE, preset: TAKE_PRESET, takeSha256: loaded.sha256, askedFrame: f, frame: at.index, tick: at.tick }) + "\n");
+pipeline/mouth/trials/proof_seed.mjs:164:          appendFileSync(`${OUT}/frames.jsonl`, JSON.stringify({ cell: file, line: TAKE, preset: TAKE_PRESET, takeSha256: loaded.sha256, askedFrame: f, frame: at.index, tick: at.tick }) + "\n");
+pipeline/mouth/trials/b5006/sal_rough_d210_f9.frames.jsonl:1:{"cell":"/tmp/mouth-proof/sal231/take/parts/mend/join_d210/sal_rough_seat6_D2.10_f9.png","line":"D2.10","preset":"night.first","takeSha256":"78c81374ba5446c49fb492f95b7dee5780385cbdbee7a3704851bcd622d190a5","askedFrame":9,"frame":9,"tick":18}
+pipeline/mouth/trials/b5006/sal_rough_d210_f9.frames.jsonl:2:{"cell":"/tmp/mouth-proof/sal231/take/parts/mend/join_d210/sal_rough_seat_D2.10_f9.png","line":"D2.10","preset":"night.first","takeSha256":"78c81374ba5446c49fb492f95b7dee5780385cbdbee7a3704851bcd622d190a5","askedFrame":9,"frame":9,"tick":18}
+pipeline/mouth/trials/b5006/sal_rough_d210_f9.frames.jsonl:3:{"cell":"/tmp/mouth-proof/sal231/take/parts/mend/join_d210/sal_rough_front_D2.10_f9.png","line":"D2.10","preset":"night.first","takeSha256":"78c81374ba5446c49fb492f95b7dee5780385cbdbee7a3704851bcd622d190a5","askedFrame":9,"frame":9,"tick":18}
+pipeline/mouth/trials/b5006/sal_peak_f124.frames.jsonl:1:{"cell":"/tmp/mouth-proof/sal231/take/parts/mend/join_peak/sal_film_seat6_F1.03_f124.png","line":"F1.03","preset":"night.first","takeSha256":"67d4f57e9ad6d7720deb026dac151a1471372bfaa62d9041b943a84e156f7ff2","askedFrame":124,"frame":124,"tick":248}
+pipeline/mouth/trials/b5006/sal_peak_f124.frames.jsonl:2:{"cell":"/tmp/mouth-proof/sal231/take/parts/mend/join_peak/sal_film_seat_F1.03_f124.png","line":"F1.03","preset":"night.first","takeSha256":"67d4f57e9ad6d7720deb026dac151a1471372bfaa62d9041b943a84e156f7ff2","askedFrame":124,"frame":124,"tick":248}
+pipeline/mouth/trials/b5006/sal_peak_f124.frames.jsonl:3:{"cell":"/tmp/mouth-proof/sal231/take/parts/mend/join_peak/sal_rough_seat6_F1.03_f124.png","line":"F1.03","preset":"night.first","takeSha256":"67d4f57e9ad6d7720deb026dac151a1471372bfaa62d9041b943a84e156f7ff2","askedFrame":124,"frame":124,"tick":248}
+pipeline/mouth/trials/b5006/sal_peak_f124.frames.jsonl:4:{"cell":"/tmp/mouth-proof/sal231/take/parts/mend/join_peak/sal_rough_seat_F1.03_f124.png","line":"F1.03","preset":"night.first","takeSha256":"67d4f57e9ad6d7720deb026dac151a1471372bfaa62d9041b943a84e156f7ff2","askedFrame":124,"frame":124,"tick":248}
+pipeline/mouth/trials/README.md:858:is frame 124 at 30 fps = tick 248, where F1.03's own sound gives jaw 0.986; the proof's page cannot draw tick 248 (its
+== frames.jsonl files
+tests/shop.take.test.ts
+tests/hands.knock-or-take.test.ts
+tests/shop.takeoff.test.ts
+pipeline/sound/proposals/vince-one-sound/F1.25.take1.second.wav
+pipeline/sound/proposals/vince-one-sound/F1.22.take1.remake.second.wav
+pipeline/sound/proposals/vince-one-sound/F1.29.take1.remake.second.wav
+pipeline/sound/proposals/vince-one-sound/F1.29.take1.first.wav
+pipeline/sound/proposals/vince-one-sound/F1.27.take1.remake.first.wav
+pipeline/sound/proposals/vince-one-sound/F1.22.take1.second.wav
+pipeline/sound/proposals/vince-one-sound/F1.25.take1.remake.second.wav
+pipeline/sound/proposals/vince-one-sound/F1.22.take1.first.wav
+pipeline/sound/proposals/vince-one-sound/F1.27.take1.second.wav
+pipeline/sound/proposals/vince-one-sound/F1.29.take1.remake.first.wav
+pipeline/sound/proposals/vince-one-sound/F1.29.take1.second.wav
+pipeline/sound/proposals/vince-one-sound/F1.27.take1.first.wav
+pipeline/sound/proposals/vince-one-sound/F1.27.take1.remake.second.wav
+pipeline/sound/proposals/vince-one-sound/F1.22.take1.remake.first.wav
+pipeline/sound/proposals/vince-one-sound/F1.25.take1.first.wav
+pipeline/sound/proposals/vince-one-sound/F1.25.take1.remake.first.wav
+pipeline/mouth/trials/saltake.sh
+== src: where makeTake, loadTake, frame( live
+src/capture/take.ts:41:  clock: { tickHz: number; physicsSubsteps: number; captureFps: number; puppetStepHz: number; faceStepHz: number };
+src/capture/headset.ts:23:  frame(frame: unknown, again?: boolean): boolean;
+src/capture/headset.ts:64:    frame(given, again = false) {
+src/capture/testing/looktick.ts:28:const k = config.clock.tickHz / config.clock.puppetStepHz;
+src/capture/testing/looktick.ts:37:  const end = review ? first + 160 * config.clock.tickHz : MOST_TICKS;
+src/capture/testing/cigarscan.ts:17:const k = config.clock.tickHz / config.clock.puppetStepHz;
+src/capture/testing/sirens.ts:23:const hz = config.clock.tickHz;
+src/capture/testing/drawwait.ts:78:  const hz = config.clock.tickHz;
+src/capture/testing/drawwait.ts:88:  const hz = config.clock.tickHz;
+src/capture/testing/stepmove.ts:30:const k = config.clock.tickHz / config.clock.puppetStepHz;
+src/capture/testing/stepmove.ts:62:  const endTick = review ? firstTick + 160 * config.clock.tickHz : MOST_TICKS;
+src/capture/testing/owncuts.ts:16:const k = config.clock.tickHz / config.clock.puppetStepHz;
+src/capture/testing/owncuts.ts:23:  const end = review ? first + 160 * config.clock.tickHz : 200_000;
+src/capture/testing/handseconds.ts:38:  const hz = config.clock.tickHz;
+src/capture/testing/handseconds.ts:47:  `seed ${n.seed}: ${n.hands} hands, last tick ${n.lastTick} (${round1(n.lastTick / config.clock.tickHz / 60)} min); a hand takes mean ${round1(n.mean)} s, shortest ${round1(n.shortest)} s, longest ${ro
+src/capture/focus.ts:201:  tickHz: number,
+src/capture/focus.ts:205:  const rate = 1 / Math.max(1, Math.round(0.2 * tickHz));
+src/capture/api.ts:10:import { TickClock, tickOfFrame, ticksPerFrame } from "../core/tick";
+src/capture/api.ts:12:import { Phase0Sim, makeTake } from "../scenes/phase0/sim";
+src/capture/api.ts:160:  const framesOf = (ticks: number) => Math.floor(ticks / ticksPerFrame(clock)) + 1;
+src/capture/api.ts:166:  const liveLoopTicks = Math.round(8 * clock.tickHz);
+src/capture/api.ts:233:    const turn = Math.max(0, Math.floor(world.tick / ticksPerFrame(clock)));
+src/capture/api.ts:281:      const frame = worldTake ? Math.floor(tick / ticksPerFrame(clock)) : o.mode === "capture" ? Math.floor(game.world.tick / ticksPerFrame(clock)) : -1;
+src/capture/api.ts:310:    const open = look.shutterFraction * ticksPerFrame(clock);
+src/capture/api.ts:311:    const frame = Math.floor(whole / ticksPerFrame(clock));
+src/capture/api.ts:354:          if (!xrFrame || !session.frame(xrFrame, again)) {
+src/capture/api.ts:447:      tickHz: clock.tickHz,
+src/capture/api.ts:505:    loadTake: async (t: Take | WorldTake | string) => {
+src/capture/api.ts:520:      return { preset: take.preset, seed: take.seed, ticks: take.ticks, frames: Math.floor(take.ticks / ticksPerFrame(clock)) + 1 };
+src/capture/api.ts:526:      if (!loaded) throw new Error("No take is loaded: call loadTake first.");
+src/capture/api.ts:543:      if (loaded && Number.isInteger(index)) frameIndex = Math.min(Math.max(index as number, 0), Math.floor(loaded.ticks / ticksPerFrame(clock)));
+src/capture/api.ts:689:    makeTake: async (inputs?: Partial<TakeInputs> & Partial<TakeOptions>) => {
+src/capture/api.ts:701:        ticks: inputs?.ticks ?? Math.round(presets[name].seconds * clock.tickHz),
+src/capture/api.ts:704:      const text = takeText(makeTake(full, clock));
+src/capture/worldtake.ts:231:  const ticks = Math.max(0, Math.floor(o.ticks ?? gamePresets[night.preset].seconds * clock.tickHz));
+src/world/smoke.ts:21:export const smokeSeconds = (tick: number, shutter: number, tickHz: number): number => {
+src/world/smoke.ts:22:  const hz = Number.isFinite(tickHz) && tickHz > 0 ? tickHz : 60;
+src/world/smoke.ts:163:  set(now: LightsNow, frame: FrameInfo, tickHz: number, cigarTip?: readonly [number, number, number] | null): void;
+src/world/smoke.ts:256:  const set = (now: LightsNow, frame: FrameInfo, tickHz: number, liveCigarTip?: readonly [number, number, number] | null): void => {
+src/world/smoke.ts:258:    const seconds = smokeSeconds(frame.tick, frame.next ? frame.shutter : 0, tickHz);
+src/world/bench/still.mjs:43:    const t = await window.vrPoker.makeTake({ preset, seed });
+src/world/bench/still.mjs:44:    await window.vrPoker.loadTake(t.text);
+src/world/bench/men.mjs:136:        const t = await window.vrPoker.makeTake({ preset, seed });
+src/world/bench/men.mjs:137:        await window.vrPoker.loadTake(t.text);
+src/world/bench/heads.mjs:54:      const t = await window.vrPoker.makeTake({ preset, seed });
+src/world/bench/heads.mjs:55:      await window.vrPoker.loadTake(t.text);
+src/core/config.ts:14:  tickHz: c.clock.tickHz,
+src/core/HANDOVER.md:1293:ticks the tell has shown (60 ticks a second, `clock.tickHz` of the config; a puppet step is 4 ticks), so
+src/core/HANDOVER.md:1782:const hz = config.clock.tickHz;
+src/core/HANDOVER.md:1796:const hz = config.clock.tickHz, k = hz / config.clock.puppetStepHz;

@@ -1,0 +1,54 @@
+9:21:25 AM before the ONE draw of B6308 (4): root 771 MB, /dev/shm 2597 MB, load 0.19, memory 5409 MB
+the clone: HEAD 0743e0b4; its own rough head b59581fc60e6c303; the make 3397200 B, sha256 11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3
+the draw: exit 0, 28 s
+case row1
+the hold: {"mesh":"head","shape":"sal_laughLowerRow","index":69,"heldAt":1,"otherWeightsTouched":0}
+asked: preset hand.before-draw, tier rough, seed 1987, 1080 x 1080, eye 0,1.25,0.898, aim 0,1.2,-0.859, fov 13.313 degrees; head 3397200 B sha256 11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3
+the page: address ?mode=capture&tier=rough&w=1080&h=1080&preset=hand.before-draw&seed=1987
+the page's info(): preset hand.before-draw, seed 1987, mode capture, page game-stand-ins, tier rough, game {"startTick":4416,"tick":4476,"autoplay":false,"over":false,"standInSystems":["moves"]}, take null, format {"width":1080,"height":1080}, captions true
+the page's world: preset hand.before-draw, seed 1987, mode capture, tick 4476
+the world's game: {"started":true,"view":"{28 keys}","pending":"{2 keys}","happenings":[],"happeningsBefore":35,"waitingSince":4415,"stepNumber":10,"over":false}
+the world's room: {"lamp":"{13 keys}","fan":"{5 keys}","beads":"{4 keys}","neon":"{5 keys}","radio":"{2 keys}","radioQueue":"{5 keys}","marks":[],"handsWas":"{2 keys}","soundLastAt":"{1 keys}"}
+the men before the draw's hand: {"Donnie":{"action":"idle","lineId":null,"lookAt":"cards","actionSince":4392},"Vince":{"action":"idle","lineId":null,"lookAt":"Donnie","actionSince":4396},"Sal":{"action":"idle","lineId":null,"lookAt":"Donnie","actionSince":4408}}
+the page's own notes (warnings and errors, 0): []
+asks: the head file 1 (/assets/men/sal-head.rough.glb), voice json 38
+after the still: {"infoPreset":"hand.before-draw","worldPreset":"hand.before-draw","tick":1260,"action":"laugh","actionSince":1200,"ticksIntoTheLaugh":60,"lineId":"F1.03","format":{"width":1080,"height":1080},"tier":"rough","sceneTier":"rough","assets":"rough"}
+/dev/shm/mi/b6308/draw/sal_rough_seat6_laugh_lowerrow1.png: 1364843 B, sha256 862ece55187e363df1670960187266c4d6174cfd22c9da7929d2fd88a931fe61
+Sal's head at the plain still: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":70,"points":6525,"indexCount":35127,"attributes":["_part","position","normal","uv","color"],"material":"MeshStandardMaterial","children":["cigar","eyeball_L","eyeball_R","mouth"],"weightsNotZero":26,"weights":{"eyeBlinkLeft":0.0892,"eyeLookDownLeft":0.0477,"eyeLookInLeft":0.0481,"eyeBlinkRight":0.0892,"eyeLookDownRight":0.0477,"eyeLookInRight":0.0974,"jawOpen":0.22,"mouthSmileLeft":0.78,"mouthSmileRight":0.78,"mouthFrownLeft":0.4,"mouthFrownRight":0.4,"mouthShrugLower":0.6,"mouthLowerDownLeft":0.22,"mouthLowerDownRight":0.25,"mouthUpperUpLeft":0.5,"mouthUpperUpRight":0.5,"browInnerUp":0.12,"browOuterUpLeft":0.52,"browOuterUpRight":0.11,"cheekSquintLeft":0.6,"cheekSquintRight":0.6,"noseSneerLeft":0.14,"noseSneerRight":0.14,"sal_cigarClench":1,"sal_laughUpperLip":1,"sal_laughLowerRow":1}}
+the paint: {"partsFrom":"the page's own attribute _part","pointsOfPart2":154,"trianglesOfTheHead":11709,"trianglesPainted":230,"material":"a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped","polygonOffset":"-1, -1 (so the flat mesh wins over the row's own equal depth)","drawnAfterTheHead":true,"depthTest":true,"headMaterial":"MeshStandardMaterial","headSide":0,"headRenderOrder":0}
+/dev/shm/mi/b6308/draw/sal_rough_seat6_laugh_lowerrow1.lowerrow_flat.png: 1360902 B, sha256 b9c126b8d2635710a4cbd99050d5030ace57f451c464324b6338da1a22099e85
+Sal's weights at the painted still: {"eyeBlinkLeft":0.0892,"eyeLookDownLeft":0.0477,"eyeLookInLeft":0.0481,"eyeBlinkRight":0.0892,"eyeLookDownRight":0.0477,"eyeLookInRight":0.0974,"jawOpen":0.22,"mouthSmileLeft":0.78,"mouthSmileRight":0.78,"mouthFrownLeft":0.4,"mouthFrownRight":0.4,"mouthShrugLower":0.6,"mouthLowerDownLeft":0.22,"mouthLowerDownRight":0.25,"mouthUpperUpLeft":0.5,"mouthUpperUpRight":0.5,"browInnerUp":0.12,"browOuterUpLeft":0.52,"browOuterUpRight":0.11,"cheekSquintLeft":0.6,"cheekSquintRight":0.6,"noseSneerLeft":0.14,"noseSneerRight":0.14,"sal_cigarClench":1,"sal_laughUpperLip":1,"sal_laughLowerRow":1}; the same as at the plain still: true
+/dev/shm/mi/b6308/draw/sal_rough_seat6_laugh_lowerrow1.lowerrow_flat_depthoff.png: 1344197 B, sha256 7a94d6e7c17c4eac81d23eadc5816c7d3703dfabe0f319f445448b8d97a85545; the paint's depth test: {"depthTest":false}
+Sal's weights at the depth-off still the same as at the plain still: true
+after the painted still: {"infoPreset":"hand.before-draw","tick":1260,"action":"laugh","ticksIntoTheLaugh":60,"lineId":"F1.03"}
+the print: /dev/shm/mi/b6308/draw/sal_rough_seat6_laugh_lowerrow1.preset.json
+files: 160 .;160 ..;2 exit;4614 log.txt;1360902 sal_rough_seat6_laugh_lowerrow1.lowerrow_flat.png;1344197 sal_rough_seat6_laugh_lowerrow1.lowerrow_flat_depthoff.png;1364843 sal_rough_seat6_laugh_lowerrow1.png;12455 sal_rough_seat6_laugh_lowerrow1.preset.json;
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]; its rough head b59581fc60e6c303
+9:21:53 AM after the draw: root 771 MB, /dev/shm 2593 MB
+== THE PAINT WITH THE DEPTH TEST ON (what of the row is seen)
+stills 1080 x 1080; the box x 330 to 700, y 510 to 630
+green px (the flat colour): 3107 in the whole still; 3107 in the box; 0 outside it; green px in the plain still 0
+px that differ between the plain and the painted still: 3276; of them not green 169
+the dark opening of this draw's plain still (luminance under 30, in the box): 14436 px, x 344 to 699, y 523 to 618; green px on it: 0
+the dark opening of the plain still of 8:43 AM (luminance under 30, in the box): 17529 px, x 344 to 699, y 523 to 620; green px on it: 3093
+green px within the 8:43 opening's span (between its highest and lowest dark px, by column): 3093; green px on px that were lit and outside that span at 8:43 AM: 14
+the green: x 433 to 670, y 597 to 620; columns 238; the tallest column 19 px at x 592; the median column 15.0 px; the plain still's luminance under the green: least 76, median 172, greatest 197
+by column against the opening of this draw's plain still: columns with both green and dark 238; the green's top less the opening's lowest dark px: least 1, median 1, greatest 1 px; columns where the top is at or over the opening's lowest dark px (0 or less): 0
+by column against the opening of the plain still of 8:43 AM: columns with both green and dark 238; the green's top less the opening's lowest dark px: least -18, median -14, greatest 1 px; columns where the top is at or over the opening's lowest dark px (0 or less): 236
+the table, every column: /dev/shm/mi/b6308/draw/depthon.columns.txt (238 columns)
+this draw's plain still against the plain still of 8:43 AM: px that differ 3277, in the box 3276; of the 8:43 dark opening's px, lit now (luminance 30 or more): 3093
+written: /dev/shm/mi/b6308/draw/depthon.mouth_3x_nearest.png (1110 x 360, the box at 3 times, nearest)
+== THE PAINT WITH THE DEPTH TEST OFF (where the row lies)
+stills 1080 x 1080; the box x 330 to 700, y 510 to 630
+green px (the flat colour): 17603 in the whole still; 6311 in the box; 11292 outside it; green px in the plain still 0
+px that differ between the plain and the painted still: 17785; of them not green 182
+the dark opening of this draw's plain still (luminance under 30, in the box): 14436 px, x 344 to 699, y 523 to 618; green px on it: 0
+the dark opening of the plain still of 8:43 AM (luminance under 30, in the box): 17529 px, x 344 to 699, y 523 to 620; green px on it: 3093
+green px within the 8:43 opening's span (between its highest and lowest dark px, by column): 3093; green px on px that were lit and outside that span at 8:43 AM: 14510
+the green: x 406 to 687, y 597 to 681; columns 282; the tallest column 75 px at x 502; the median column 64.0 px; the plain still's luminance under the green: least 63, median 142, greatest 197
+by column against the opening of this draw's plain still: columns with both green and dark 282; the green's top less the opening's lowest dark px: least 1, median 1, greatest 51 px; columns where the top is at or over the opening's lowest dark px (0 or less): 0
+by column against the opening of the plain still of 8:43 AM: columns with both green and dark 282; the green's top less the opening's lowest dark px: least -18, median -13, greatest 51 px; columns where the top is at or over the opening's lowest dark px (0 or less): 236
+the table, every column: /dev/shm/mi/b6308/draw/depthoff.columns.txt (282 columns)
+this draw's plain still against the plain still of 8:43 AM: px that differ 3277, in the box 3276; of the 8:43 dark opening's px, lit now (luminance 30 or more): 3093
+written: /dev/shm/mi/b6308/draw/depthoff.mouth_3x_nearest.png (1110 x 360, the box at 3 times, nearest)
+exit 0

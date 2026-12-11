@@ -1,0 +1,35 @@
+== worldtake.ts: the line in a take
+38:  /** A row of script/lines.json said at the preset's start (the address's `line`). Said through the talk (src/talk, say). */
+39:  line?: string | null;
+54:  startTick: number;
+59:  /** The two wrists of the ticks just before the world's own, the nearest first, kept as the night steps from the preset's start (FrameInfo.wristsBefore). */
+109:    // For drawing alone: the wrists of the last ticks (src/core/world.ts, keepWrists), counted from the preset's start as a take's are.
+155:  const startTick = engine.world.tick;
+156:  if (o.line && !set.talk.say(engine.world, engine.ctx, o.line)) notes.push(`VR Poker: line=${o.line} is no row of script/lines.json that a man says; no line is played.`);
+161:  // The script counts its ticks from the preset's start.
+162:  const scripted = scriptedSource(script.map((row) => ({ ...row, tick: row.tick + startTick })), config);
+166:    const own = preset.hands(config, startTick);
+176:  return { engine, set, preset: name, seed, startTick, autoplay, notes, setSource, wristsBefore };
+191:  startTick: number;
+192:  /** How many ticks the take runs. It holds ticks + 1 states: before the first tick and after each. */
+193:  ticks: number;
+197:  /** The row said at the take's start by the review menu's `line`, or null. */
+198:  line: string | null;
+206:  /** For each part of the world: [ticks into the take, the part as it is from then on], written only when it changed. */
+208:  /** Every sound event of the night up to the take's end, in tick order (the night's ticks). */
+210:  /** [ticks into the take, how many of `sound` had been written by then], written only when it changed. */
+219:  /** How many ticks; left out, the preset's seconds. */
+220:  ticks?: number;
+231:  const ticks = Math.max(0, Math.floor(o.ticks ?? gamePresets[night.preset].seconds * clock.tickHz));
+250:  for (let t = 1; t <= ticks; t++) {
+260:    startTick: night.startTick,
+261:    ticks,
+265:    line: o.line ?? null,
+278:/** The two wrists as they stood on the ticks before `t` ticks into the take, the nearest first, read from the take alone (FrameInfo.wristsBefore). */
+280:  const at = Math.min(take.ticks, Math.max(0, Math.floor(t)));
+311:/** The world as it stood `t` ticks into the take, read from the take alone. */
+313:  const at = Math.min(take.ticks, Math.max(0, Math.floor(t)));
+317:    tick: take.startTick + at,
+== jawat.ts
+pipeline/mouth/trials/jawat.ts
+pipeline/mouth/trials/peakcmp.ts

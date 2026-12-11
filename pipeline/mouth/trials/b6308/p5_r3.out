@@ -1,0 +1,28 @@
+== files that know --take
+pipeline/mouth/proof.mjs
+pipeline/mouth/trials/proof_seed.mjs
+pipeline/mouth/trials/scratch/proof.mjs
+src/sound/HAND-OVER.md
+src/sound/README.md
+src/sound/testing/peakplaces.mjs
+src/sound/testing/nightend.mjs
+src/sound/testing/takepeak.mjs
+src/sound/testing/taketimed.mjs
+src/sound/testing/nightguard.mjs
+== lines on take, frames, fps, tick in proof.mjs
+40:// --take F1.03 --frames 124,35 [--preset night.later] (B2776): the stills come from the game's own take with the list read, and not from the laugh set on the
+41:// page above: makeTake({ preset, line }), loadTake, frame(n), setCamera, still("eyes"), the five calls of B2744. No sound of the page's is replaced (the row's
+42:// own sound file drives the faces). The file's name ends _<line>_f<frame>; <out>/frames.jsonl keeps one line a still with the frame and tick the page gave back.
+43:const TAKE = flag("take");
+44:const TAKE_FRAMES = flag("frames", "124").split(",").map(Number);
+45:const TAKE_PRESET = flag("preset", "night.later");
+122:  const { page, close } = await openPage({ width: SIZE, height: SIZE, tier, seed: 1987, query: TAKE ? { preset: TAKE_PRESET } : NOSHADOW ? { preset: "night.open", noshadow: "1" } : { preset: "night.open" } });
+124:    if (!TAKE) await page.route("**/audio/*/voice/*.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) }));
+148:    if (TAKE) {
+149:      const loaded = await page.evaluate(async ({ preset, line }) => { const t = await window.vrPoker.makeTake({ preset, line }); const l = await window.vrPoker.loadTake(t.text); return { sha256: t.sha256, ticks: t.ticks, frames: l.frames, preset: l.preset
+150:      console.log(`take ${TAKE} on ${TAKE_PRESET}: ${JSON.stringify(loaded)}`);
+151:      for (const f of TAKE_FRAMES) {
+152:        const at = await page.evaluate((f) => window.vrPoker.frame(f), f);
+153:        if (at.index !== f) throw new Error(`frame ${f} asked, the page drew ${at.index}`);
+157:          const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${TAKE}_f${f}.png`;
+159:          appendFileSync(`${OUT}/frames.jsonl`, JSON.stringify({ cell: file, line: TAKE, preset: TAKE_PRESET, takeSha256: loaded.sha256, askedFrame: f, frame: at.index, tick: at.tick }) + "\n");

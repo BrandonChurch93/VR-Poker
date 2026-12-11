@@ -1,0 +1,51 @@
+== trials/README.md 852 to 862
+voice file (PEAK_SOUND: 4.0 s, one burst 0.1 to 3.5 s, level30 -10 dB), so the page's stills are driven by that and not
+by each row's own file. MEASURED with `peakcmp.ts` (tsx, from the tree): at each row's peak tick the page's sound gives
+jaw 1.000 and hold 1.000 as the row's own sound does (D1.r03 tick 10: hold 0.926 against 1.000), so the six rows above
+stand at the jaw's peak. (2) "The list" named above (SAL_LAUGH_POOL_IDS) was a misreading of "with the list read"; it is
+UNKNOWN whether the proof's page reads the sound's list as the game's take does. (3) The "tick 124" stills of Sal were
+at the page's constant peak (jaw 1.000); on F1.03's own sound tick 124 gives jaw 0.071 (`jawat.ts`). The readers' f124
+is frame 124 at 30 fps = tick 248, where F1.03's own sound gives jaw 0.986; the proof's page cannot draw tick 248 (its
+row ends at tick 240).
+
+B2753, Sal, the join's pair beside L4 (`salpic.sh`; F1.03 tick 136; front 13.3 degrees and seat 26.3 degrees, both
+tiers; the page over merge 31, not the join's tree). Heads: the join's pair of ff5c27d6, rough blob 9a9ba351, film
+== api.ts makeTake (689 to 712)
+      return night ? night.engine.world.hands.autoplay : false;
+    },
+    /** Runs a take through once without drawing and returns its text and hash. */
+    makeTake: async (inputs?: Partial<TakeInputs> & Partial<TakeOptions>) => {
+      const asked = inputs?.preset ?? preset;
+      if (isGamePreset(asked) || (!presets[asked] && night)) {
+        const gameName = isGamePreset(asked) ? asked : preset;
+        const made = makeWorldTake({ ...inputs, preset: gameName, seed: inputs?.seed ?? (gameName === preset ? seed : null), cards: inputs?.cards ?? o.cards ?? null, line: inputs?.line ?? o.line ?? null, gag: inputs?.gag ?? o.gag ?? null, captions: inputs?.captions ?? captions });
+        const text = worldTakeText(made);
+        return { text, sha256: await sha256Hex(text), ticks: made.ticks, bytes: text.length };
+      }
+      const name = inputs?.preset && presets[inputs.preset] ? inputs.preset : presets[preset] ? preset : defaultPreset;
+      const full: TakeInputs = {
+        preset: name,
+        seed: inputs?.seed ?? seed,
+        ticks: inputs?.ticks ?? Math.round(presets[name].seconds * clock.tickHz),
+        hands: inputs?.hands ?? presets[name].hands(clock),
+      };
+      const text = takeText(makeTake(full, clock));
+      return { text, sha256: await sha256Hex(text), ticks: full.ticks, bytes: text.length };
+    },
+    /** For `npm run budget` only: hides or shows one part of the test scene to learn what it costs. */
+    measure: {
+      part: (name: string, on: boolean) => stage?.setPart(name, on) ?? false,
+      /**
+       * For `npm run draws`: the count of draws by part of the game's scene as it was last drawn (one plain
+       * drawing a row, no samples and no lens), then the picture is drawn again as it was. Null with no game.
+== drawer: how the laugh and the tick are set
+23:const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
+57:  await page.route("**/audio/*/voice/*.json", (route) => { soundAsks += 1; return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) }); });
+87:      const baseTick = 1200;
+92:      m.action = "idle"; m.actionSince = 0; m.actionUntil = 0; m.temper = 0; m.tells = [];
+97:        m.action = "laugh"; m.variant = 0; m.actionSince = baseTick; m.actionUntil = endTick;
+99:        m.action = "laugh"; m.variant = 0; m.actionSince = baseTick; m.actionUntil = endTick;
+169:      return { infoPreset: i.preset, worldPreset: w.preset, tick: w.tick, action: m.action, actionSince: m.actionSince, ticksIntoTheLaugh: w.tick - m.actionSince, lineId: m.lineId, format: i.format, tier: i.tier, sceneTier: i.sceneTier, assets: i.assets }; }, MAN);
+209:      print.afterThePaintedStill = await page.evaluate((man) => { const i = window.vrPoker.info(), w = window.vrPoker.state(), m = w.men[man]; return { infoPreset: i.preset, tick: w.tick, action: m.action, ticksIntoTheLaugh: w.tick - m.actionSince, lineId: m.lineId }; }, MAN);
+211:    print.theDrawsOwnHand = "not from the preset: the world's tick set to 1260, Sal's line F1.03 and action laugh from tick 1200, his look to the eye, the camera, the head file on the one tier, the answer to voice/*.json";
+231:  console.log(`the men before the draw's hand: ${JSON.stringify(Object.fromEntries(Object.entries(p.men).map(([k, m]) => [k, { action: m.action, lineId: m.lineId, lookAt: m.lookAt, actionSince: m.actionSince }])))}`);
