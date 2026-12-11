@@ -1,5 +1,8 @@
 # The glass, the bottle and the ashtray against the listed places: paper for the lead (B6371, B6372 (6))
 
+SET RIGHT (Dec 11, after this was sent): section 4 (a)'s line on the 23 reads "at the bottle itself" is WRONG, and
+"at the most" there and in the last line of section 4 does not hold. See kit/notes/table-sixthings-ways.b6397.md.
+
 On paper. Nothing is run, no list is changed, nothing is built, named, offered or laid. Headset: UNKNOWN.
 Sources: my lists (src/scenes/table/serve-places.json on e6404835, the same blob as the joined line's), layout.ts
 and kinds.ts; and the hands' builder's print places14.txt at 802b128c (BY SUM by him: one night, seed 1987,
