@@ -6482,3 +6482,45 @@ FORECASTS, each with its ground:
 - W8. roll.Donnie.0 and glass.Donnie first tipped by 3 s: 0 each on quarters turn 180, quarters turn 195 and flare turn 195; at most 10 each on flare turn 180. Ground: section 145, in the 93 they go over under the falling bottle alone. No number forecast for turn 0 by order: after93 and donpush print the 93 together, and no print reads the other 87.
 
 Limits, said before the run. Three turns of twenty-four. The bottle alone is moved; where the thing is served is not. A set bottle that stands still for 2 s is not shown to stand where a man would put it, or where the film's picture has it. A start counted out is not read at all, so a turn with many counted out says little. To 3 s after the asking.
+
+## 147. Three bearings asked of the game itself, as found (2:52 PM MT)
+
+AS FOUND, the fallen forecasts and one correction of mine first. MEASURED: `npx tsx /tmp/fg/lv/cfg/turn3.mts` on 1c6baf8b checked out detached, once, 152 s, exit 0, error stream empty, 552 lines (print /tmp/fg/lv/turn3.base.txt), `git status --short` empty after. Words and forecasts stood pushed first (section 146, a597aa36). The lead's B6525 (2:44 PM MT, yes, with one print added) crossed the run, which was already going; the added print is NOT in it and is section 148's.
+
+FELL:
+- W2. The flare's turn 180: counted out 90 of 90, each by "another thing not where it lies at the asking on turn 0, or its tipped mark other". Forecast: fewer than 45. That turn is not read.
+- W5. The hand holds the thing asked for by 3 s: the flare on turn 0, 87 of 90 (not held in seeds 1, 3, 70); the flare on turn 195, 82 of 90 (not held in seeds 1, 3, 29, 49, 52, 63, 70, 77). Forecast: every start.
+- W6. The flare's turn 195: the thing asked for over 1 mm from where it lay before the hold tick in 83, more than turn 0's 66.
+- W8. The flare's turn 195: roll.Donnie.0 first tipped by 3 s in 14 and glass.Donnie in 7. Forecast: 0 each.
+
+A CORRECTION OF MINE (Mails 447 and 448). Mail 447 said the flare's take that never holds was not on my list and that whether an earlier read saw it was UNKNOWN. Wrong. Section 81 of these notes (2:58 AM MT, MEASURED on 1c6baf8b) prints "Flare, never held: right, seeds 1 3 70 (61.2 to 61.8 mm off)", and the notes hold "never held 52 of 900 (rocket 35, darts 12, flare 5)". It is the found fault "the thing asked for moved before its hold". W5 was forecast against my own print. It is not a second fault; no row is written for it. Corrected in Mail 448, 2:49 PM MT. My rule from it: before I call a ground weak or a thing UNKNOWN, I search these notes for it by word.
+
+MET: W1 (the control, 90 of 90 for each order), W3 and W4 where read (0, 0, 0), W7.
+
+The script's own sums, whole:
+
+```
+SUMT quarters turn 0: 90 starts; counted out 0; read 90; THE CONTROL, the bottle tipped on the tick before the hold tick in just bottle900's seeds: met in 90; the bottle at the asking 111.0 to 111.0 mm flat from the thing asked for
+SUMT quarters turn 0, of 90 read: no hold tick in 0 (hold ticks 31 to 50); on the tick before the hold tick the bottle tipped in 52, over 1 mm from where it stood in 90 (89.7 to 443.7 mm), the push's mark on it new before the hold tick in 90; the thing asked for over 1 mm from where it lay in 72 (0.0 to 29.5 mm); glass.You tipped in 15; the hand holds the thing asked for on some tick by 3 s in 90 (first on ticks 31 to 50), on or before the hold tick in 90; at the asking roll.Donnie.0 tipped in 0, glass.Donnie in 0; first tipped by 3 s: roll.Donnie.0 in 48, glass.Donnie in 32
+SUMT quarters turn 180: 90 starts; counted out 0; read 90; the bottle at the asking 111.0 to 111.0 mm flat from the thing asked for
+SUMT quarters turn 180, of 90 read: no hold tick in 0 (hold ticks 31 to 50); on the tick before the hold tick the bottle tipped in 0, over 1 mm from where it stood in 0 (0.0 to 0.0 mm), the push's mark on it new before the hold tick in 0; the thing asked for over 1 mm from where it lay in 72 (0.0 to 17.0 mm); glass.You tipped in 0; the hand holds the thing asked for on some tick by 3 s in 90 (first on ticks 31 to 50), on or before the hold tick in 90; at the asking roll.Donnie.0 tipped in 0, glass.Donnie in 0; first tipped by 3 s: roll.Donnie.0 in 0, glass.Donnie in 0
+SUMT quarters turn 195: 90 starts; counted out 0; read 90; the bottle at the asking 111.0 to 111.0 mm flat from the thing asked for
+SUMT quarters turn 195, of 90 read: no hold tick in 0 (hold ticks 31 to 50); on the tick before the hold tick the bottle tipped in 0, over 1 mm from where it stood in 0 (0.0 to 0.0 mm), the push's mark on it new before the hold tick in 0; the thing asked for over 1 mm from where it lay in 72 (0.0 to 17.0 mm); glass.You tipped in 0; the hand holds the thing asked for on some tick by 3 s in 90 (first on ticks 31 to 50), on or before the hold tick in 90; at the asking roll.Donnie.0 tipped in 0, glass.Donnie in 0; first tipped by 3 s: roll.Donnie.0 in 0, glass.Donnie in 0
+SUMT flare turn 0: 90 starts; counted out 0; read 90; THE CONTROL, the bottle tipped on the tick before the hold tick in just bottle900's seeds: met in 90; the bottle at the asking 87.2 to 87.2 mm flat from the thing asked for
+SUMT flare turn 0, of 90 read: no hold tick in 0 (hold ticks 29 to 47); on the tick before the hold tick the bottle tipped in 41, over 1 mm from where it stood in 90 (56.3 to 401.3 mm), the push's mark on it new before the hold tick in 89; the thing asked for over 1 mm from where it lay in 66 (0.0 to 61.8 mm); glass.You tipped in 14; the hand holds the thing asked for on some tick by 3 s in 87 (first on ticks 29 to 47), on or before the hold tick in 87; not held in seeds 1 3 70; at the asking roll.Donnie.0 tipped in 0, glass.Donnie in 0; first tipped by 3 s: roll.Donnie.0 in 41, glass.Donnie in 17
+SUMT flare turn 180: 90 starts; counted out 90 (another thing not where it lies at the asking on turn 0, or its tipped mark other 90); read 0; the bottle at the asking none mm flat from the thing asked for
+SUMT flare turn 195: 90 starts; counted out 0; read 90; the bottle at the asking 87.2 to 87.2 mm flat from the thing asked for
+SUMT flare turn 195, of 90 read: no hold tick in 0 (hold ticks 29 to 47); on the tick before the hold tick the bottle tipped in 0, over 1 mm from where it stood in 0 (0.0 to 0.0 mm), the push's mark on it new before the hold tick in 0; the thing asked for over 1 mm from where it lay in 83 (0.0 to 76.5 mm); glass.You tipped in 14; the hand holds the thing asked for on some tick by 3 s in 82 (first on ticks 29 to 47), on or before the hold tick in 82; not held in seeds 1 3 29 49 52 63 70 77; at the asking roll.Donnie.0 tipped in 0, glass.Donnie in 0; first tipped by 3 s: roll.Donnie.0 in 14, glass.Donnie in 7
+```
+
+(The second line of the flare's turn 180, of 0 read, is left out: every count in it is 0 of 0.)
+
+From the print's lines, by `rg` and `sed`: on the flare's turn 195 the 14 starts in which roll.Donnie.0 is tipped at 3 s are seeds 1987, 4, 9, 10, 13, 14, 17, 46, 47, 54, 58, 60, 80, 85, and in each glass.You is tipped before the hold tick; glass.Donnie is tipped in seeds 10, 14, 17, 46, 47, 54, 60 of them.
+
+What it says, and its limits.
+- As the game stands (turn 0) the bottle lies over 1 mm from where it stood before the hold tick in 90 of 90 for each order; tipped in 52 and 41.
+- With the bottle set on turn 180 or 195 the quarters' take leaves it standing in 90 of 90, glass.You not tipped in 90 of 90 (15 on turn 0), Donnie's things not tipped, held in 90 of 90. The thing asked for still lies over 1 mm from where it lay in 72 of 90: that fault does not go with the bottle.
+- With the bottle set on turn 195 the flare's take leaves the bottle standing before the hold tick in 90 of 90, and is worse in three other lines: never held 8 against 3, the thing asked for moved in 83 against 66, and glass.You tipped in the same 14.
+- I NARROW section 145's reading: "Donnie's things go over under the falling bottle and not under the hand" stands for the 93 starts it was read on. It is not shown for a bottle set elsewhere.
+- NOT READ: what tips Donnie's things on the flare's turn 195; where the bottle is after the hold tick; what stands near the set bottle (the lead's added print); the flare's turn 180 at all.
+- Three turns of twenty-four; the bottle alone moved; a set bottle that stands for 2 s is not a place a man would put it. A measure for the lead's ruling. No mend.
