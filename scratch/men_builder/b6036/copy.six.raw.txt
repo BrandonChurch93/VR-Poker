@@ -1,0 +1,227 @@
+start Thu Dec 10 21:53:44 MST 2026
+HEAD 34f8f39f7401de0fe7a498d590d6bfaebe04bc0c with the changes of B6036 (4), (5) in the working tree
+disk before: 1822M
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b6036_six.test.ts
+LISTREAD THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+MEASURED the largest part of the look's turn given back in one drawn step: the common share 0.241, Vince's own 0.1667
+
+ ❯ |unit| tests/zz_b6036_six.test.ts (11 tests | 1 failed | 10 skipped) 154ms
+     ↓ a drawn step is 4 ticks
+     × Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed 23ms
+     ↓ each of Vince's two sips has at least 8 drawn steps after `back`, as many as his release has entries: a shorter clip would fall to the common share unseen (B6036 (4)(c))
+     ↓ Donnie's own release: a tenth each on a sip's last two fast steps, a list of its own for the sip that ends a step sooner; no fall over the common share's largest; nothing from the grab to `back` is changed
+     ↓ Donnie's head and neck give the look back by a list of their own, five equal fifths after `back`, and take it off by five equal fifths before the grab; his shoulders' shares are not changed by either; Vince has none (B3804 (2), B4332 (1))
+     ↓ Vince's head and Donnie's turn under 0.24 rad in every drawn step on which a sip's share comes off (Donnie's bar: the lead's B2284 (3))
+     ↓ the share's part of Donnie's head's step (the look's own turn and the clip's own turn of the mount both out of it) is at most 0.20 rad on every drawn step on which a sip's share comes off, the walk home after a cut too, over the three nights; a whole step over 0.20 rad is named with its tick and does not fail here (the lead's B3804 (2), B3856 (2), B3878)
+     ↓ the share's part of Donnie's head's step is at most 0.20 rad on every drawn step on which a sip's share goes on (the rise before the grab), over the three nights; on a step that ends at a full share the look's own turn is read with it; a whole step over 0.20 rad is named with its tick and does not fail here (the lead's B4332 (1))
+     ↓ Donnie's head's whole step is at most 0.20 rad on every drawn step of a rise whose sip began inside a look's ease: the look changed on or before the sip's first tick and the head's aim (the faces' lookFromNow) was still on its way at it (the lead's B4922 (3)), over the three nights
+     ↓ the head's sum (world.men.<man>.headDrawn's q) stands at most 0.0001 rad from the head root as drawn (Donnie's as the page's join draws it, the face smooth) on every drawn step on which a sip's share comes off, Vince's and Donnie's, and on every drawn step on which Donnie's goes on (the rise), over the three nights (the lead's B4078 (1), (3), B4380 (1))
+     ↓ no step of a wrist of Vince's or Donnie's is over 60 mm after `back` or at rest after a sip, on either tier, at any turn of the look
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: his release, entry by entry: expected [ 0.16666666666666666, …(5) ] to deeply equal [ 0.1959, 0.165, 0.1924, 0.1666, …(4) ]
+
+- Expected
++ Received
+
+  [
+-   0.1959,
+-   0.165,
+-   0.1924,
+-   0.1666,
+-   0.0658,
+-   0.064,
+-   0.0755,
+-   0.0748,
++   0.16666666666666666,
++   0.16666666666666666,
++   0.16666666666666666,
++   0.16666666666666666,
++   0.16666666666666666,
++   0.16666666666666666,
+  ]
+
+ ❯ tests/zz_b6036_six.test.ts:450:58
+    448|     const row: SipRow = { grab: 12, back: 39, steps: 60, top: 25, lowe…
+    449|     const own = { fall: [1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6] };
+    450|     expect.soft(own.fall, "his release, entry by entry").toEqual(VINCE…
+       |                                                          ^
+    451|     expect.soft(own.fall.length).toBe(8);
+    452|     expect.soft(own.fall.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: expected 6 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 6
+
+ ❯ tests/zz_b6036_six.test.ts:451:34
+    449|     const own = { fall: [1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6] };
+    450|     expect.soft(own.fall, "his release, entry by entry").toEqual(VINCE…
+    451|     expect.soft(own.fall.length).toBe(8);
+       |                                  ^
+    452|     expect.soft(own.fall.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12…
+    453|     expect.soft(Math.max(...own.fall), "the largest part of the turn g…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: the largest part of the turn given back in one drawn step: expected 0.16666666666666666 to be 0.1959 // Object.is equality
+
+- Expected
++ Received
+
+- 0.1959
++ 0.16666666666666666
+
+ ❯ tests/zz_b6036_six.test.ts:453:101
+    451|     expect.soft(own.fall.length).toBe(8);
+    452|     expect.soft(own.fall.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12…
+    453|     expect.soft(Math.max(...own.fall), "the largest part of the turn g…
+       |                                                                                                     ^
+    454|     for (let s = 0; s <= row.back; s++) expect.soft(sipShareAt(row, s,…
+    455|     for (let s = row.back + 1; s < row.steps; s++) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: step 40: expected 0.16666666666666663 to be close to 0.1959, received difference is 0.02923333333333336, but expected 5e-13
+ ❯ tests/zz_b6036_six.test.ts:457:42
+    455|     for (let s = row.back + 1; s < row.steps; s++) {
+    456|       const gaveBack = sipShareAt(row, s - 1, own) - sipShareAt(row, s…
+    457|       expect.soft(gaveBack, `step ${s}`).toBeCloseTo(VINCE_EIGHT[s - r…
+       |                                          ^
+    458|     }
+    459|     // What the eight costs the look: 0.1503 of the turn still off at …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: step 41: expected 0.16666666666666663 to be close to 0.165, received difference is 0.0016666666666666219, but expected 5e-13
+ ❯ tests/zz_b6036_six.test.ts:457:42
+    455|     for (let s = row.back + 1; s < row.steps; s++) {
+    456|       const gaveBack = sipShareAt(row, s - 1, own) - sipShareAt(row, s…
+    457|       expect.soft(gaveBack, `step ${s}`).toBeCloseTo(VINCE_EIGHT[s - r…
+       |                                          ^
+    458|     }
+    459|     // What the eight costs the look: 0.1503 of the turn still off at …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: step 42: expected 0.16666666666666663 to be close to 0.1924, received difference is 0.025733333333333358, but expected 5e-13
+ ❯ tests/zz_b6036_six.test.ts:457:42
+    455|     for (let s = row.back + 1; s < row.steps; s++) {
+    456|       const gaveBack = sipShareAt(row, s - 1, own) - sipShareAt(row, s…
+    457|       expect.soft(gaveBack, `step ${s}`).toBeCloseTo(VINCE_EIGHT[s - r…
+       |                                          ^
+    458|     }
+    459|     // What the eight costs the look: 0.1503 of the turn still off at …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: step 43: expected 0.16666666666666663 to be close to 0.1666, received difference is 0.00006666666666663157, but expected 5e-13
+ ❯ tests/zz_b6036_six.test.ts:457:42
+    455|     for (let s = row.back + 1; s < row.steps; s++) {
+    456|       const gaveBack = sipShareAt(row, s - 1, own) - sipShareAt(row, s…
+    457|       expect.soft(gaveBack, `step ${s}`).toBeCloseTo(VINCE_EIGHT[s - r…
+       |                                          ^
+    458|     }
+    459|     // What the eight costs the look: 0.1503 of the turn still off at …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: step 44: expected 0.16666666666666666 to be close to 0.0658, received difference is 0.10086666666666666, but expected 5e-13
+ ❯ tests/zz_b6036_six.test.ts:457:42
+    455|     for (let s = row.back + 1; s < row.steps; s++) {
+    456|       const gaveBack = sipShareAt(row, s - 1, own) - sipShareAt(row, s…
+    457|       expect.soft(gaveBack, `step ${s}`).toBeCloseTo(VINCE_EIGHT[s - r…
+       |                                          ^
+    458|     }
+    459|     // What the eight costs the look: 0.1503 of the turn still off at …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: step 45: expected 0.16666666666666682 to be close to 0.064, received difference is 0.10266666666666682, but expected 5e-13
+ ❯ tests/zz_b6036_six.test.ts:457:42
+    455|     for (let s = row.back + 1; s < row.steps; s++) {
+    456|       const gaveBack = sipShareAt(row, s - 1, own) - sipShareAt(row, s…
+    457|       expect.soft(gaveBack, `step ${s}`).toBeCloseTo(VINCE_EIGHT[s - r…
+       |                                          ^
+    458|     }
+    459|     // What the eight costs the look: 0.1503 of the turn still off at …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: step 46: expected +0 to be close to 0.0755, received difference is 0.0755, but expected 5e-13
+ ❯ tests/zz_b6036_six.test.ts:457:42
+    455|     for (let s = row.back + 1; s < row.steps; s++) {
+    456|       const gaveBack = sipShareAt(row, s - 1, own) - sipShareAt(row, s…
+    457|       expect.soft(gaveBack, `step ${s}`).toBeCloseTo(VINCE_EIGHT[s - r…
+       |                                          ^
+    458|     }
+    459|     // What the eight costs the look: 0.1503 of the turn still off at …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: step 47: expected +0 to be close to 0.0748, received difference is 0.0748, but expected 5e-13
+ ❯ tests/zz_b6036_six.test.ts:457:42
+    455|     for (let s = row.back + 1; s < row.steps; s++) {
+    456|       const gaveBack = sipShareAt(row, s - 1, own) - sipShareAt(row, s…
+    457|       expect.soft(gaveBack, `step ${s}`).toBeCloseTo(VINCE_EIGHT[s - r…
+       |                                          ^
+    458|     }
+    459|     // What the eight costs the look: 0.1503 of the turn still off at …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: still off at `back` + 6: expected +0 to be close to 0.1503, received difference is 0.1503, but expected 5e-13
+ ❯ tests/zz_b6036_six.test.ts:461:80
+    459|     // What the eight costs the look: 0.1503 of the turn still off at …
+    460|     // sixths left none; all of it is back from `back` + 8 on.
+    461|     expect.soft(sipShareAt(row, row.back + 6, own), "still off at `bac…
+       |                                                                                ^
+    462|     expect.soft(sipShareAt(row, row.back + 7, own), "still off at `bac…
+    463|     for (let s = row.back + 8; s < row.steps; s++) expect.soft(sipShar…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |unit| tests/zz_b6036_six.test.ts > the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3)) > Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed
+AssertionError: still off at `back` + 7: expected +0 to be close to 0.0748, received difference is 0.0748, but expected 5e-13
+ ❯ tests/zz_b6036_six.test.ts:462:80
+    460|     // sixths left none; all of it is back from `back` + 8 on.
+    461|     expect.soft(sipShareAt(row, row.back + 6, own), "still off at `bac…
+    462|     expect.soft(sipShareAt(row, row.back + 7, own), "still off at `bac…
+       |                                                                                ^
+    463|     for (let s = row.back + 8; s < row.steps; s++) expect.soft(sipShar…
+    464|     // The common share's largest step after `back`, for the two to be…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  04:53:46
+   Duration  3.08s (transform 2.11s, setup 0ms, import 2.67s, tests 154ms, environment 0ms)
+
+exit 1
+end Thu Dec 10 21:53:49 MST 2026
+disk after: 1822M
