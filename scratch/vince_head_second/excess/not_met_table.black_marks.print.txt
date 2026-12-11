@@ -1,0 +1,63 @@
+ADDENDUM L TO THE NOT MET FILE -- on the lead's B6003 (2): "say in your NOT MET file, by the kept stills alone and with no new draw, which of your
+marks count that black on the skin and which do not. A read; no bar is offered on it."
+A read by kept stills (black_marks_read.py, pushed before its run; its print black_marks_read.print.txt, whole). No make, no draw, no build. NO BAR
+IS OFFERED and no row of the table is reworded. No word is said on how a still reads to the eye. Least and greatest below are taken by awk from
+that print. The fifth make of the line's paint stays CLOSED, NOT MET by name (B6000 (3), B6003 (1)); rough U1 stays beside it, NOT MET by name.
+
+WHAT IS COUNTED. BLACK = a px with Lum under 30 (reader x2's own rule, STATED by x2). BLACK ONLY IN THE MAKE = black in the make's still, not black
+in the placed pair's still of the same state and view. MEASURED, rough, seat, 1280 x 720:
+  the seven rests, in the order C (the join's rest), bare, P10, P00, P20, B25, B00, as the print's table has them:
+   C     | 207; 207, 0 | 0.882; 11; 15 | 144; 22; 39; 15 (2); 27; 41 (0) | 7, 2.0 | 6
+   bare  | 249; 249, 0 | 0.912; 11; 14 | 179; 23; 59; 13 (2); 14; 70 (0) | 5, 3.0 | 24
+   P10   | 215; 215, 0 | 0.934; 11; 14 | 154; 22; 43; 14 (0); 31; 44 (0) | 7, 2.0 | 6
+   P00   | 224; 224, 0 | 0.926; 11; 13 | 162; 22; 49; 15 (1); 23; 53 (0) | 5, 2.0 | 8
+   P20   | 212; 212, 0 | 0.932; 11; 16 | 151; 22; 43; 16 (1); 32; 38 (0) | 7, 2.0 | 6
+   B25   | 216; 216, 0 | 0.990; 11; 16 | 155; 22; 45; 16 (2); 24; 48 (0) | 7, 2.0 | 6
+   B00   | 219; 219, 0 | 0.929; 11; 13 | 157; 21; 43; 11 (0); 16; 66 (0) | 6, 2.0 | 6
+  (the columns: the rest | black-only px in the still; inside bar (4)'s box, outside | R1; of its 11 line's px black-only; of its 22 px beside |
+   in the 28 columns: black-only px; at the line's px; over and counted as upper lip; over and not counted (more than 4 rows over); under and
+   counted as lower lip; under and not counted (more than 9 rows under) | U1, U2 on the make | px counted as upper lip with the placed still)
+  Black only in the make at the seven rests: 207 to 249 px. At the join's rest 207 and at the bare rest 249: reader x2 gives 207 and 249
+  for rows 1 and 6 of sheet m520 (STATED by x2); the counts are equal.
+  On the other kept stills (black only in the make): seat, the laugh's peak 168 (outside the box 0); seat, the spoken frame 247 (outside the box 0); seat, the smile 209 (outside the box 0); close, the join's rest 6273 (outside the box 0); close, the bare rest 8004 (outside the box 0); close, the laugh's peak 4829 (outside the box 0); close, the spoken frame 7456 (outside the box 0); close, the smile 6826 (outside the box 0).
+
+1. THE MARK THAT COUNTS NONE OF IT: bar (4) of line_paint_5.bars.txt ("0 px outside the mouth box on every still"). MEASURED: on all 15 kept
+   stills read (the seven seat rests and the eight above) every black-only px lies INSIDE the mouth box (seat x 606..680, y 350..396; close
+   x 380..815, y 375..655); outside it: 0 at all seven rests, and 0 on each of the eight above. Bar (4) reads px outside the box and nothing inside it; it read 0 and was MET,
+   and it has no word for what stands inside the box.
+
+2. THE MARKS THAT COUNT IT, BUT AS THE LINE OR AS LIP, NOT AS BLACK ON SKIN:
+   R1 (lips_line_rest.py; bar no less than 0.51 at the join's rest, 0.484 at the bare rest): of its 11 line's px, black only in the make 11 at all seven rests;
+     of its 22 px "beside" (2 rows over and 2 under the line's px), black only in the make 13 to 16. R1 takes those as "the lips beside the
+     line" and reads the line against them; it read 0.882 to 0.990 on the make. R1 is one Lum over another and has no floor on the Lum of the px beside.
+   R2 (the same tool; bar no more than 20): of its 11 px of the line's row, black only in the make: 11 of 11 at each of the 7 rests. R2 takes them as
+     the line.
+   U1, U2, U3 (upper_lip_red_row.py by lips_rest_outline.py; U1 no more than 4, U2 2.0 to 4.0, U3 no more than 2 and middle no less than 1.0): the
+     reader counts a px as UPPER LIP by its redness q = 100 (R - G) / (R + G + B), over a threshold half-way from the skin's q to the peak's. Of
+     the px it counts as upper lip in the make's 28 columns, black only in the make (C, bare, P10, P00, P20, B25, B00): 39 of 47, 59 of 67, 43 of 49, 49 of 58, 43 of 49, 45 of 52, 43 of 49.
+     At the join's rest the q of the black-only px over the line has its middle at 29.4, where the skin's q is 12.8 and the threshold 18.8 (the
+     print's q line): q is a share of a sum that is small on a px near black, so a black px reads as red to this reader. With the placed still
+     the reader counts 6 to 24 px as upper lip in those columns. So the make's U1 (5 to 7 columns with none, against 18 to 25 with the placed stills; NOT
+     MET against no more than 4) and its U2 and U3 inside their bars stand, for the greater part, on px that are black only in the make.
+   U4 (the same reader, LOWER lip; middle 1.0, greatest no more than 9): of the px it counts as lower lip in the make, black only in the make
+     (the same order): 27 of 49, 14 of 35, 31 of 50, 23 of 46, 32 of 56, 24 of 48, 16 of 37.
+
+3. THE BLACK NO MARK OF THE MAKE'S BARS COUNTS AT ALL (the 28 columns x 624..651, the seven rests): over the line's px and not counted as upper lip
+   11 to 16 px (of them more than 4 rows over, U2's upper bar: 0 to 2); under the line's px and not counted as lower lip 38 to 70 px (of them more
+   than 9 rows under, U4's bar: 0 at all seven rests). These px lie beyond what the reader takes for lip and no bar of line_paint_5.bars.txt reads them.
+   The black-only px in the columns x 652 and over (the stick's side) are read by none of U1 to U4: the 28 columns hold, of all the black-only px of the still (the same order): 144 of 207, 179 of 249, 154 of 215, 162 of 224, 151 of 212, 155 of 216, 157 of 219.
+
+4. AGAINST THE PLACES READER x1 GIVES AS ON THE SKIN (STATED by x1, by eye, enlarged, row 1 of m520, the join's rest; x1 himself: "where the lip ends
+   and the skin begins under the black cannot be told"):
+     x1's band over the upper lip (still x 634..666, y 358..362): black-only px 23; of them counted as upper lip by my reader 11; in columns my reader does not read (x 664 and over) 0; not counted 12
+     x1's band under the lower lip (still x 625..662, y 369..371): black-only px 36; of them counted as lower lip by my reader 8; in columns my reader does not read (x 664 and over) 0; not counted 28
+
+5. THE MARKS READ AFTER THE MAKE, WITH NO BAR (line_height.py's H, S and the line's share; upper_floor.py; line_dark_sum.py): they count the height
+   and the share of the dark at the line and do not tell lip from skin. Their prints stand as they are; this read ran none of them again.
+
+IN WORDS. No mark among the make's bars counts the black as black on the skin. Bar (4) counts none of it, because all of it lies inside its box.
+R1 and R2 count part of it as the line and part as the lips beside the line. U1 to U4 count part of it as lip, because the reader's redness reads
+high on a px near black; the rest no bar reads. I HOLD NO MASK OF THE SKIN: my readers tell lip from skin by redness alone, so WHERE THE LIP ENDS
+AND THE SKIN BEGINS UNDER THE BLACK IS UNKNOWN to every mark of mine; how many of the black-only px stand on skin is therefore UNKNOWN by my
+marks, and is STATED only by the two blind readers, by eye. The rows of the make's bars read as Report 274 has them, by the bars as
+written, with rough U1 NOT MET and carried by name; by this read those rows took the black the readers named for the line, for lip, or not at all. No bar is offered on this. Nothing is placed, named or laid.
