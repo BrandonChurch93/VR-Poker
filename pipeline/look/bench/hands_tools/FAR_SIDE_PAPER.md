@@ -56,3 +56,11 @@ The forecast below was written after the file read and before any build; there i
 - (FS3) quarters not moved 150 to 180 of 180; flare under 90 of 180; 3 or more of his use rows red.
 - None of the three mends the flare by sum alone. What does, by sum: the flare laid 3.8 mm or more farther
   from the bottle AND a grip point at or past its middle; that is the table's place, not mine.
+
+## SET RIGHT, 08:33 MT (my slips, found on reading my own page against the files; no line above is deleted)
+- "grips.ts 544-546" for the fist's place in the hand is wrong: the lines are grips.ts 552-554.
+- "99 mm or more" for the quarters under (FS3) is wrong by sum: 111.0 less 12.4 is 98.6 mm or more.
+- "so the hands PINCH them" I wrote as read by file. I read the rule (grips.ts 163-164) but not how a shape's
+  radius is drawn from the kind's size. That the quarters and the flare are pinched is the shop's word (the
+  comment of his stand-in f0aca6de), STATED, not read by me.
+- The turns of (FS2) are sums on a 43 mm that is itself within 20 mm: read them as rough.
