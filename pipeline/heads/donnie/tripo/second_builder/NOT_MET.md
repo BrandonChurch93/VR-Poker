@@ -5004,3 +5004,30 @@ file, each beside the count; the film's own bars (points, bytes, draws); (5) fou
 - The built film goes, alone, onto a scratch branch off my tip; my branch's own head files do not change, so nobody is
   told of a head file (B4077 names the repo's standing head files; B6022 (2): nothing named).
 - My disk floor: no browser or gate read under 2,000 MB free on /; said at once under 1,500 MB. Now 2753 MB.
+
+## 9:04 PM MT, Dec 10: B6027 IN HAND (the lead, 9:02 PM; a correction of B6022); job 1191 READ (109 s): bar 6 on the count's record; the row before any head file
+
+B6027: the order is the rough ears' count first (done: job 1190, bar 1 red, no rough rule), then the sixth rule as one
+trial build on scratch with the added bar worded before it (done at 8:57 PM). The names: my fifth rule is RHF5, my sixth
+is RHF6 (RHF5 with the places of rows 14730 and 14789 not moved), as my mails of 8:22 and 8:42 PM and
+FILM_EARS_RULE_RHF5_WORDS_BARS_FORECAST.md word them. What held the build back: B5784, "No film byte changes"; a write of
+RHF6 changes 160 bytes of the film file. The 41 px: at the seat's 26.3, the px of the 1600 by 900 picture whose depth of
+our draws RHF6 changes by over 0.25 mm (178 at 13.3); 39 go toward his file and 2 from it (172 and 6 at 13.3).
+
+Job 1191 (report rhf6/ear_rhf6_bar6_by_count.json and .log; tool at 8701c6217, 0 tracked files differing; film ecafd11e
+read, not written; record 17b4b5fe). A count in memory. MEASURED by the tool's print, standing to with the moves:
+| | 26.3 | 13.3 | 26.3 mirrored | 13.3 mirrored |
+|---|---|---|---|---|
+| 6a middle mm to his, px changed over 0.25 mm (px) | 2.59 to 1.77 (41) | 2.88 to 2.14 (178) | none (0) | 13.02 to 12.73 (3) |
+| 6b px over 2 mm from his, every px | 5,998 to 5,995 | 23,107 to 23,090 | 5,862 to 5,862 | 22,578 to 22,578 |
+| every px where his has a place and ours stands | 183,062 | 633,961 | 183,612 | 633,502 |
+| px over 2 mm from his among the px changed over 0.25 mm | 22 to 20 | 105 to 91 | 0 to 0 | 2 to 2 |
+| set beside: px whose depth changes at all; toward / from his | 126; 97 / 29 | 521; 401 / 120 | 51; 20 / 31 | 224; 65 / 159 |
+| set beside: their middle mm to his | 1.62 to 1.39 | 1.59 to 1.23 | 0.19 to 0.20 | 0.17 to 0.18 |
+| px that come or go at the outline | 0 | 0 | 0 | 0 |
+By count bar 6 reads met at 26.3 and at 13.3 (6a falls; 6b falls by 3 and by 17, my subtraction). Said by name, set beside
+and not in the bar as worded: in the MIRRORED reads the px whose depth changes at all (all but 0 and 3 of them by under
+0.25 mm) go from his more than toward it (31 against 20; 159 against 65) and their middle rises by 0.01 mm.
+The row before any head file: on the standing film ecafd11e bar 1 reads 12 and 8 of his seen points over 3 mm against 0
+(red; records at 7a4119935), and bar 6 at standing reads the left numbers above.
+Next, at once: job 1192, the write to /dev/shm/t/rhf6.film.glb.

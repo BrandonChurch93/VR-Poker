@@ -1,0 +1,342 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_from_the_seat_toward_his_or_from_it_and_px_over_2_mm_from_his.py",
+ "says": "the film ears, bar 6 on RHF6's float32 record: a count in memory, no head file written",
+ "checkout": {
+  "commit": "8701c62171609167504958e75e3268b55677ebbb",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "places": {
+  "file": "ear_rhf6_float32.json",
+  "sha256": "17b4b5fe37db76556e017c4f28aaeeb04e70ee23b142f44894c6bae391f8bb67"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "pointsMoved": 20,
+ "greatestMoveMm": 1.0,
+ "picture": [
+  1600,
+  900
+ ],
+ "fromTheSeat": {
+  "o2S.film.open.png.record.json at 26.3": {
+   "over 0.25 mm": {
+    "px": 41,
+    "pxWhereHisFileHasAPlace": 41,
+    "towardHis": 39,
+    "fromHis": 2,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 2.59,
+    "middleMmOursToHisWithTheMoves": 1.77,
+    "over2mmFromHisAtStanding": 22,
+    "over2mmFromHisWithTheMoves": 20
+   },
+   "over 1 mm": {
+    "px": 11,
+    "pxWhereHisFileHasAPlace": 11,
+    "towardHis": 11,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 6.29,
+    "middleMmOursToHisWithTheMoves": 4.63,
+    "over2mmFromHisAtStanding": 10,
+    "over2mmFromHisWithTheMoves": 9
+   },
+   "over 2 mm": {
+    "px": 2,
+    "pxWhereHisFileHasAPlace": 2,
+    "towardHis": 2,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 7.57,
+    "middleMmOursToHisWithTheMoves": 5.34,
+    "over2mmFromHisAtStanding": 2,
+    "over2mmFromHisWithTheMoves": 2
+   },
+   "over 5 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null,
+    "over2mmFromHisAtStanding": 0,
+    "over2mmFromHisWithTheMoves": 0
+   },
+   "every px where his file has a place and a draw of ours stands in front": {
+    "pxAtStanding": 183062,
+    "pxWithTheMoves": 183062,
+    "over2mmFromHisAtStanding": 5998,
+    "over2mmFromHisWithTheMoves": 5995,
+    "middleMmOursToHisAtStanding": 0.11,
+    "middleMmOursToHisWithTheMoves": 0.11
+   },
+   "the px whose depth changes at all or that come or go": {
+    "px": 126,
+    "over2mmFromHisAtStanding": 55,
+    "over2mmFromHisWithTheMoves": 52,
+    "towardHis": 97,
+    "fromHis": 29,
+    "pxThatComeOrGo": 0,
+    "middleMmOursToHisAtStanding": 1.62,
+    "middleMmOursToHisWithTheMoves": 1.39
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3": {
+   "over 0.25 mm": {
+    "px": 178,
+    "pxWhereHisFileHasAPlace": 178,
+    "towardHis": 172,
+    "fromHis": 6,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 2.88,
+    "middleMmOursToHisWithTheMoves": 2.14,
+    "over2mmFromHisAtStanding": 105,
+    "over2mmFromHisWithTheMoves": 91
+   },
+   "over 1 mm": {
+    "px": 53,
+    "pxWhereHisFileHasAPlace": 53,
+    "towardHis": 53,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 6.26,
+    "middleMmOursToHisWithTheMoves": 4.82,
+    "over2mmFromHisAtStanding": 52,
+    "over2mmFromHisWithTheMoves": 43
+   },
+   "over 2 mm": {
+    "px": 7,
+    "pxWhereHisFileHasAPlace": 7,
+    "towardHis": 7,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 7.46,
+    "middleMmOursToHisWithTheMoves": 5.32,
+    "over2mmFromHisAtStanding": 7,
+    "over2mmFromHisWithTheMoves": 7
+   },
+   "over 5 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null,
+    "over2mmFromHisAtStanding": 0,
+    "over2mmFromHisWithTheMoves": 0
+   },
+   "every px where his file has a place and a draw of ours stands in front": {
+    "pxAtStanding": 633961,
+    "pxWithTheMoves": 633961,
+    "over2mmFromHisAtStanding": 23107,
+    "over2mmFromHisWithTheMoves": 23090,
+    "middleMmOursToHisAtStanding": 0.11,
+    "middleMmOursToHisWithTheMoves": 0.11
+   },
+   "the px whose depth changes at all or that come or go": {
+    "px": 521,
+    "over2mmFromHisAtStanding": 240,
+    "over2mmFromHisWithTheMoves": 223,
+    "towardHis": 401,
+    "fromHis": 120,
+    "pxThatComeOrGo": 0,
+    "middleMmOursToHisAtStanding": 1.59,
+    "middleMmOursToHisWithTheMoves": 1.23
+   }
+  },
+  "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+   "over 0.25 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null,
+    "over2mmFromHisAtStanding": 0,
+    "over2mmFromHisWithTheMoves": 0
+   },
+   "over 1 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null,
+    "over2mmFromHisAtStanding": 0,
+    "over2mmFromHisWithTheMoves": 0
+   },
+   "over 2 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null,
+    "over2mmFromHisAtStanding": 0,
+    "over2mmFromHisWithTheMoves": 0
+   },
+   "over 5 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null,
+    "over2mmFromHisAtStanding": 0,
+    "over2mmFromHisWithTheMoves": 0
+   },
+   "every px where his file has a place and a draw of ours stands in front": {
+    "pxAtStanding": 183612,
+    "pxWithTheMoves": 183612,
+    "over2mmFromHisAtStanding": 5862,
+    "over2mmFromHisWithTheMoves": 5862,
+    "middleMmOursToHisAtStanding": 0.11,
+    "middleMmOursToHisWithTheMoves": 0.11
+   },
+   "the px whose depth changes at all or that come or go": {
+    "px": 51,
+    "over2mmFromHisAtStanding": 8,
+    "over2mmFromHisWithTheMoves": 8,
+    "towardHis": 20,
+    "fromHis": 31,
+    "pxThatComeOrGo": 0,
+    "middleMmOursToHisAtStanding": 0.19,
+    "middleMmOursToHisWithTheMoves": 0.2
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+   "over 0.25 mm": {
+    "px": 3,
+    "pxWhereHisFileHasAPlace": 3,
+    "towardHis": 2,
+    "fromHis": 1,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 13.02,
+    "middleMmOursToHisWithTheMoves": 12.73,
+    "over2mmFromHisAtStanding": 2,
+    "over2mmFromHisWithTheMoves": 2
+   },
+   "over 1 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null,
+    "over2mmFromHisAtStanding": 0,
+    "over2mmFromHisWithTheMoves": 0
+   },
+   "over 2 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null,
+    "over2mmFromHisAtStanding": 0,
+    "over2mmFromHisWithTheMoves": 0
+   },
+   "over 5 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null,
+    "over2mmFromHisAtStanding": 0,
+    "over2mmFromHisWithTheMoves": 0
+   },
+   "every px where his file has a place and a draw of ours stands in front": {
+    "pxAtStanding": 633502,
+    "pxWithTheMoves": 633502,
+    "over2mmFromHisAtStanding": 22578,
+    "over2mmFromHisWithTheMoves": 22578,
+    "middleMmOursToHisAtStanding": 0.11,
+    "middleMmOursToHisWithTheMoves": 0.11
+   },
+   "the px whose depth changes at all or that come or go": {
+    "px": 224,
+    "over2mmFromHisAtStanding": 32,
+    "over2mmFromHisWithTheMoves": 32,
+    "towardHis": 65,
+    "fromHis": 159,
+    "pxThatComeOrGo": 0,
+    "middleMmOursToHisAtStanding": 0.17,
+    "middleMmOursToHisWithTheMoves": 0.18
+   }
+  }
+ }
+}
