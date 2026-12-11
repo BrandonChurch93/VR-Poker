@@ -840,3 +840,20 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
   clear (section 162) is the same cause; what touches the thing asked for (the hands' builder's cloth read, not
   mine); the 30 cells of section 154; why glass.You stands on the quarters' turn 195; what tips Donnie's things
   in the left hand's 8; anything after 3 s.
+
+## Brought up to mail 464 (written 4:56 PM MT, Dec 11, 2026, by the clock)
+
+- WITHDRAWN, my miss: the second line "a pushed die asleep 42.0 mm over the felt with nothing under it by the
+  table's rounds" (mail 463, section 172). The die lies on Donnie's seven banded stacks by the table's own pile
+  rule (section 174); my tool had taken a stack's short half (radiusOf, 31.5 mm) for its outline.
+- FOUND, NOT MENDED, by name, unchanged: the tipped glass; the whiskey bottle tipped in the right hand's quarters
+  and flare with Donnie's roll and glass under it; the thing asked for moved before its hold with the takes never
+  held (one shape of it: the dice pushed on to Donnie's banded stacks, the dice's 11, 1 start of 10); the ball
+  inside the bottle's outline; on f0aca6de the dart start and the left hand's flare; on d6e4e1a5 the hand
+  through the standing bottle.
+- RED BY NAME, unchanged: the seam row at 2 of 180; the three overframe rows; flareglow (c); P15 on both tiers;
+  the rough tier's draws.
+- STILL NOT READ: whether the 42.0 mm of the set things at 13 places not clear is the pile rule too (section 175
+  opens it); which line of the table's step lays a die on a pile; the bottle's 543.8 mm beside place66's 393.5 mm;
+  what touches the thing asked for (the hands' builder's cloth read, not mine); the 30 cells of section 154; why
+  glass.You stands on the quarters' turn 195; what tips Donnie's things in the left hand's 8; anything after 3 s.
