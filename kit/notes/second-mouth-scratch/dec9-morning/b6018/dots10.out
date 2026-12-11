@@ -1,0 +1,47 @@
+Line 4, the far dots, rough, wr2 89529eaa: the triangles under the dots, on paper. Written at 8:36:55 PM MT Dec 10. Disk 3235 MB.
+A print with no bar. No make, no draw. Nothing carried, placed or named. No road is named. dots9's bar stays NOT MET (9 of 13, 11 px).
+RED FIRST
+1. Every one of the nine triangles dots9.out names stands 0.10 to 3.82 degrees from edge-on to the eye at its tick (MEASURED: t2_dots10.py).
+   Seven of them are no slivers in the file; they are full triangles seen edge-on, 0.031 to 0.770 px high on the page.
+2. Two are thin in the file as well, both of the band, which my own tool lays (fit_mouth.py lines 1009 to 1024):
+   11812: at rest sides 1.51 18.18 18.89 head-file mm, least height 1.31 mm; 11837: sides 0.89 18.98 19.14, least height 0.87 mm (MEASURED: t2_dots11.py).
+   Their short side lies between two copies of lip-loop points (a ring point stands 2.06 mm or more from any skin point, t2_dots12.py):
+   the short side is the head's own spacing along the lip's edge, 1.51 and 0.89 mm; the long sides are the band's reach to the first ring.
+3. WHOSE, by fit_mouth.py line 1058 and t2_dots12.py (part 5: 70 piece triangles 11721 to 11790, 49 band triangles 11791 to 11839):
+   of the 9 dots foretold, 2 lie on band triangles (mine, fit_mouth.py): 448,358 tick 71 (11812); 690,365 tick 125 (11837).
+   7 lie on triangles whose shape make_piece.py lays (the first mouth's builder's): lower teeth 224, 225 (503,400 505,409 507,418; my teeth_nodes.py
+   moves them to their own draw, shape unchanged); gums 11590 (618,424 tick 100; 617,419 tick 125); hollow 11739 (511,455 520,456 tick 100).
+4. THE SOURCE'S REVISION. MEASURED: ~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --version prints Google Chrome for Testing 159.0.8154.6.
+   STATED by chromium.googlesource.com, DEPS at tag 159.0.8154.6 (read through the page fetch, not by my own bytes): swiftshader_revision cddb5c91b23ff70a1f607ea31610aa0d7f4b5ad5.
+   MEASURED: curl of raw.githubusercontent.com/google/swiftshader at that revision, cmp against the master copies read before: PixelRoutine.cpp,
+   SetupRoutine.cpp, Constants.hpp, Constants.cpp, QuadRasterizer.cpp are the same bytes (sha256 begins 53a420a2, 40c6f2e1, fe1667e5, a01e5945, fd08acf2).
+   UNKNOWN: whether the far-dots run launches that chrome or the headless shell beside it (both build 1255); whether I read the signs right (not run); a card's GL.
+5. TRUST: an edge-on face is in any closed shape for some eye; this print does not say a make would take the dots away. dots9's lines of trust stand.
+THE PRINTS
+tick 40, teeth_lower triangle 224 (teeth_lower; points 153 149 148): in the world as posed sides 6.44 11.14 12.15 mm, least height 5.85 mm; on the page sides 1.87 27.53 29.40 px, least height 0.040 px; its face 0.14 degrees from edge-on to the eye
+tick 40, teeth_lower triangle 225 (teeth_lower; points 152 153 148): in the world as posed sides 4.30 11.07 12.15 mm, least height 3.91 mm; on the page sides 1.14 27.53 28.67 px, least height 0.031 px; its face 0.16 degrees from edge-on to the eye
+tick 71, head triangle 11810 (part 5 5 5; points 6750 6784 6713): in the world as posed sides 8.31 11.49 11.89 mm, least height 7.63 mm; on the page sides 13.32 17.58 30.86 px, least height 0.770 px; its face 2.10 degrees from edge-on to the eye
+tick 71, head triangle 11812 (part 5 5 5; points 6783 6782 6713): in the world as posed sides 0.92 14.12 14.14 mm, least height 0.91 mm; on the page sides 0.45 36.96 37.40 px, least height 0.077 px; its face 1.79 degrees from edge-on to the eye
+tick 100, head triangle 11739 (part 5 5 5; points 6716 6717 6731): in the world as posed sides 19.65 23.28 27.24 mm, least height 16.44 mm; on the page sides 6.79 39.75 46.54 px, least height 0.114 px; its face 0.10 degrees from edge-on to the eye
+tick 100, head triangle 11590 (part 4 4 4; points 6639 6640 6635): in the world as posed sides 10.06 11.17 13.93 mm, least height 7.98 mm; on the page sides 6.49 19.83 26.31 px, least height 0.188 px; its face 0.37 degrees from edge-on to the eye
+tick 125, head triangle 11837 (part 5 5 5; points 6765 6764 6720): in the world as posed sides 1.33 23.29 23.77 mm, least height 1.23 mm; on the page sides 3.01 49.24 52.24 px, least height 0.268 px; its face 3.82 degrees from edge-on to the eye
+tick 125, head triangle 11838 (part 5 5 5; points 6764 6763 6720): in the world as posed sides 2.78 23.77 24.40 mm, least height 2.67 mm; on the page sides 5.21 52.24 57.42 px, least height 0.515 px; its face 3.63 degrees from edge-on to the eye
+tick 125, head triangle 11590 (part 4 4 4; points 6639 6640 6635): in the world as posed sides 10.06 12.92 15.56 mm, least height 8.31 mm; on the page sides 6.54 19.79 26.34 px, least height 0.098 px; its face 0.16 degrees from edge-on to the eye
+head file at rest: extent 0.2560 0.3970 0.3142 in the file's unit; points 6785, triangles 11840
+tick 40: the head's world matrix scales a file unit by 1.00000 1.00000 1.00000
+tick 125: the head's world matrix scales a file unit by 1.00000 1.00000 1.00000
+unit taken: 1 file unit = 1000 mm
+head triangle 11810 (part 5 5 5): at rest sides 4.92 18.35 19.41 head-file mm, least height 4.63 mm
+head triangle 11812 (part 5 5 5): at rest sides 1.51 18.18 18.89 head-file mm, least height 1.31 mm
+head triangle 11739 (part 5 5 5): at rest sides 19.40 28.18 33.40 head-file mm, least height 16.35 mm
+head triangle 11590 (part 4 4 4): at rest sides 10.06 12.92 15.56 head-file mm, least height 8.31 mm
+head triangle 11837 (part 5 5 5): at rest sides 0.89 18.98 19.14 head-file mm, least height 0.87 mm
+head triangle 11838 (part 5 5 5): at rest sides 3.15 18.09 18.98 head-file mm, least height 2.94 mm
+part 5: 78 points, 35 lie on a skin point (0 mm), numbers 6750 to 6784; the rest stand 2.06 mm or more from any skin point
+part 5: 119 triangles, numbers 11721 to 11839; BAND (one or two loop copies) 49, numbers 11791 to 11839, unbroken True; three copies 0; PIECE (no copy) 70, numbers 11721 to 11790
+head triangle 11810: points 6750 6784 6713, loop copies among them 2: BAND, fit_mouth.py
+head triangle 11812: points 6783 6782 6713, loop copies among them 2: BAND, fit_mouth.py
+head triangle 11739: points 6716 6717 6731, loop copies among them 0: PIECE, make_piece.py
+head triangle 11837: points 6765 6764 6720, loop copies among them 2: BAND, fit_mouth.py
+head triangle 11838: points 6764 6763 6720, loop copies among them 2: BAND, fit_mouth.py
+head triangle 11590: part 4 4 4, the gums: PIECE, make_piece.py (part 4 runs 11449 to 11600, before the band)
