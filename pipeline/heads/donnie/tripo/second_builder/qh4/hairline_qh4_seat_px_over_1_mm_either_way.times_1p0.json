@@ -1,0 +1,608 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_a_records_places_seat_px_over_1_mm_either_way_beside_the_five_bars.py",
+ "says": "rule qh4 on its own float32 record: seat px over 1 mm from his either way beside the five bars; a count in memory, no head file written",
+ "checkout": {
+  "commit": "3fb1b9b9d51e22a9611af8c2afaddb441106c6fe",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "places": {
+  "file": "hairline_qh4_float32.json",
+  "sha256": "6c061e9f2cf23b313dc1bf6f9a7e890746369c84d793061318d6ef41339f1e02"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "pointsNamed": [
+  2550
+ ],
+ "pointsWhoseMoveIsShortened": [
+  2550
+ ],
+ "times": 1.0,
+ "hisSeenPointsStanding": {
+  "hisSeenPoints": 92432,
+  "medianMm": 0.5,
+  "p95Mm": 1.45,
+  "greatestMm": 3.44,
+  "over1mm": 15223,
+  "over2mm": 1231,
+  "over3mm": 29
+ },
+ "theRecordWhole": {
+  "hisSeenPointsToOurTriangles": {
+   "hisSeenPoints": 92432,
+   "medianMm": 0.5,
+   "p95Mm": 1.44,
+   "greatestMm": 2.81,
+   "over1mm": 15275,
+   "over2mm": 817,
+   "over3mm": 0
+  },
+  "movesAndTriangles": {
+   "pointsMoved": 36,
+   "placesMoved": 33,
+   "outsideTheBox": 0,
+   "greatestMoveMm": 1.489,
+   "movesOver1p5Mm": 0,
+   "trianglesWithAMovedCorner": 154,
+   "statesRead": 13,
+   "placesSplit": 0,
+   "turnedOver": 0,
+   "newlyAgainstTheirPointsNormals": 0,
+   "ofArea0": 0,
+   "ofArea0Standing": 0
+  },
+  "fromTheSeatPxInTheHairlineBox": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "oursNearerOver3mm": {
+     "standing": 554,
+     "now": 529,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 1187,
+     "now": 1095,
+     "overStanding": false
+    },
+    "oursNearerOver1mm": {
+     "standing": 2106,
+     "now": 2096,
+     "overStanding": false
+    },
+    "hisNearerOver1mm": {
+     "standing": 8811,
+     "now": 8836,
+     "overStanding": true
+    },
+    "over1mmEitherWay": {
+     "standing": 10917,
+     "now": 10932,
+     "overStanding": true
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "oursNearerOver3mm": {
+     "standing": 2209,
+     "now": 2132,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 3366,
+     "now": 3187,
+     "overStanding": false
+    },
+    "oursNearerOver1mm": {
+     "standing": 6500,
+     "now": 6802,
+     "overStanding": true
+    },
+    "hisNearerOver1mm": {
+     "standing": 19805,
+     "now": 20323,
+     "overStanding": true
+    },
+    "over1mmEitherWay": {
+     "standing": 26305,
+     "now": 27125,
+     "overStanding": true
+    }
+   },
+   "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+    "oursNearerOver3mm": {
+     "standing": 482,
+     "now": 477,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 1281,
+     "now": 1214,
+     "overStanding": false
+    },
+    "oursNearerOver1mm": {
+     "standing": 1949,
+     "now": 1956,
+     "overStanding": true
+    },
+    "hisNearerOver1mm": {
+     "standing": 8248,
+     "now": 8364,
+     "overStanding": true
+    },
+    "over1mmEitherWay": {
+     "standing": 10197,
+     "now": 10320,
+     "overStanding": true
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+    "oursNearerOver3mm": {
+     "standing": 1921,
+     "now": 1886,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 3488,
+     "now": 3362,
+     "overStanding": false
+    },
+    "oursNearerOver1mm": {
+     "standing": 5857,
+     "now": 6122,
+     "overStanding": true
+    },
+    "hisNearerOver1mm": {
+     "standing": 19445,
+     "now": 20211,
+     "overStanding": true
+    },
+    "over1mmEitherWay": {
+     "standing": 25302,
+     "now": 26333,
+     "overStanding": true
+    }
+   }
+  },
+  "barsRedByTheCounts": []
+ },
+ "theNamedPointsShortened": {
+  "hisSeenPointsToOurTriangles": {
+   "hisSeenPoints": 92432,
+   "medianMm": 0.5,
+   "p95Mm": 1.44,
+   "greatestMm": 2.81,
+   "over1mm": 15275,
+   "over2mm": 817,
+   "over3mm": 0
+  },
+  "movesAndTriangles": {
+   "pointsMoved": 36,
+   "placesMoved": 33,
+   "outsideTheBox": 0,
+   "greatestMoveMm": 1.489,
+   "movesOver1p5Mm": 0,
+   "trianglesWithAMovedCorner": 154,
+   "statesRead": 13,
+   "placesSplit": 0,
+   "turnedOver": 0,
+   "newlyAgainstTheirPointsNormals": 0,
+   "ofArea0": 0,
+   "ofArea0Standing": 0
+  },
+  "fromTheSeatPxInTheHairlineBox": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "oursNearerOver3mm": {
+     "standing": 554,
+     "now": 529,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 1187,
+     "now": 1095,
+     "overStanding": false
+    },
+    "oursNearerOver1mm": {
+     "standing": 2106,
+     "now": 2096,
+     "overStanding": false
+    },
+    "hisNearerOver1mm": {
+     "standing": 8811,
+     "now": 8836,
+     "overStanding": true
+    },
+    "over1mmEitherWay": {
+     "standing": 10917,
+     "now": 10932,
+     "overStanding": true
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "oursNearerOver3mm": {
+     "standing": 2209,
+     "now": 2132,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 3366,
+     "now": 3187,
+     "overStanding": false
+    },
+    "oursNearerOver1mm": {
+     "standing": 6500,
+     "now": 6802,
+     "overStanding": true
+    },
+    "hisNearerOver1mm": {
+     "standing": 19805,
+     "now": 20323,
+     "overStanding": true
+    },
+    "over1mmEitherWay": {
+     "standing": 26305,
+     "now": 27125,
+     "overStanding": true
+    }
+   },
+   "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+    "oursNearerOver3mm": {
+     "standing": 482,
+     "now": 477,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 1281,
+     "now": 1214,
+     "overStanding": false
+    },
+    "oursNearerOver1mm": {
+     "standing": 1949,
+     "now": 1956,
+     "overStanding": true
+    },
+    "hisNearerOver1mm": {
+     "standing": 8248,
+     "now": 8364,
+     "overStanding": true
+    },
+    "over1mmEitherWay": {
+     "standing": 10197,
+     "now": 10320,
+     "overStanding": true
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+    "oursNearerOver3mm": {
+     "standing": 1921,
+     "now": 1886,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 3488,
+     "now": 3362,
+     "overStanding": false
+    },
+    "oursNearerOver1mm": {
+     "standing": 5857,
+     "now": 6122,
+     "overStanding": true
+    },
+    "hisNearerOver1mm": {
+     "standing": 19445,
+     "now": 20211,
+     "overStanding": true
+    },
+    "over1mmEitherWay": {
+     "standing": 25302,
+     "now": 26333,
+     "overStanding": true
+    }
+   }
+  },
+  "barsRedByTheCounts": []
+ },
+ "theMovedPointsOfTheHeadDraw": [
+  {
+   "point": 2125,
+   "moveMm": [
+    -1.2279525399208069,
+    0.3523603081703186,
+    0.61793252825737
+   ]
+  },
+  {
+   "point": 2195,
+   "moveMm": [
+    0.6617456674575806,
+    0.26125460863113403,
+    0.45360252261161804
+   ]
+  },
+  {
+   "point": 2509,
+   "moveMm": [
+    -0.29438920319080353,
+    0.5544200539588928,
+    1.2513762339949608
+   ]
+  },
+  {
+   "point": 2550,
+   "moveMm": [
+    0.057470984756946564,
+    0.4857257008552551,
+    1.256242860108614
+   ]
+  },
+  {
+   "point": 2578,
+   "moveMm": [
+    -0.3060232847929001,
+    0.561244785785675,
+    1.2577930028783157
+   ]
+  },
+  {
+   "point": 2579,
+   "moveMm": [
+    -0.2547726035118103,
+    0.5476772785186768,
+    1.2535660061985254
+   ]
+  },
+  {
+   "point": 2606,
+   "moveMm": [
+    0.05697319284081459,
+    0.4550144076347351,
+    1.2421970022842288
+   ]
+  },
+  {
+   "point": 3894,
+   "moveMm": [
+    -0.11939555406570435,
+    -0.506371259689331,
+    -0.5839336663484573
+   ]
+  },
+  {
+   "point": 3905,
+   "moveMm": [
+    -0.16022473573684692,
+    -0.677846372127533,
+    -0.7859133183956146
+   ]
+  },
+  {
+   "point": 3909,
+   "moveMm": [
+    -0.1193806529045105,
+    -0.5068406462669373,
+    -0.5876589566469193
+   ]
+  },
+  {
+   "point": 4124,
+   "moveMm": [
+    -0.02444349229335785,
+    -0.03651529550552368,
+    -0.43698307126760483
+   ]
+  },
+  {
+   "point": 4134,
+   "moveMm": [
+    0.36463141441345215,
+    1.0403171181678772,
+    -0.7979627698659897
+   ]
+  },
+  {
+   "point": 4140,
+   "moveMm": [
+    -0.09666755795478821,
+    0.26504695415496826,
+    0.0940409954637289
+   ]
+  },
+  {
+   "point": 4154,
+   "moveMm": [
+    0.0576116144657135,
+    -0.05586445331573486,
+    -0.03023119643330574
+   ]
+  },
+  {
+   "point": 4179,
+   "moveMm": [
+    -0.2674385905265808,
+    -0.4167631268501282,
+    -1.4047501608729362
+   ]
+  },
+  {
+   "point": 4203,
+   "moveMm": [
+    -0.1105237752199173,
+    -0.1763477921485901,
+    -0.564107671380043
+   ]
+  },
+  {
+   "point": 4215,
+   "moveMm": [
+    0.02344604581594467,
+    0.003129243850708008,
+    0.005076639354228973
+   ]
+  },
+  {
+   "point": 4222,
+   "moveMm": [
+    -0.2706260420382023,
+    -0.4292130470275879,
+    -1.3169990852475166
+   ]
+  },
+  {
+   "point": 4223,
+   "moveMm": [
+    0.05191401578485966,
+    -0.09710341691970825,
+    -0.15252269804477692
+   ]
+  },
+  {
+   "point": 4227,
+   "moveMm": [
+    0.4156320355832577,
+    0.02682209014892578,
+    0.0641639344394207
+   ]
+  },
+  {
+   "point": 4233,
+   "moveMm": [
+    0.0555720180273056,
+    0.006750226020812988,
+    0.01133698970079422
+   ]
+  },
+  {
+   "point": 4238,
+   "moveMm": [
+    -0.25051999546121806,
+    -0.0840499997138977,
+    0.9968401864171028
+   ]
+  },
+  {
+   "point": 4247,
+   "moveMm": [
+    0.9017889387905598,
+    -0.3836899995803833,
+    -0.00012386590242385864
+   ]
+  },
+  {
+   "point": 4262,
+   "moveMm": [
+    0.8986638858914375,
+    -0.3073960542678833,
+    -0.026456080377101898
+   ]
+  },
+  {
+   "point": 4270,
+   "moveMm": [
+    -0.05673803389072418,
+    0.03772228956222534,
+    -0.035597942769527435
+   ]
+  },
+  {
+   "point": 4287,
+   "moveMm": [
+    0.012612901628017426,
+    0.043973326683044434,
+    0.06475578993558884
+   ]
+  },
+  {
+   "point": 4391,
+   "moveMm": [
+    0.045921653509140015,
+    -0.022336840629577637,
+    0.12254598550498486
+   ]
+  },
+  {
+   "point": 4410,
+   "moveMm": [
+    0.0031739473342895508,
+    -0.0022426247596740723,
+    0.023350119590759277
+   ]
+  },
+  {
+   "point": 4427,
+   "moveMm": [
+    -0.02378597855567932,
+    -0.4512369632720947,
+    0.1442478969693184
+   ]
+  },
+  {
+   "point": 4438,
+   "moveMm": [
+    -0.33373013138771057,
+    -0.6360188126564026,
+    -1.0232669301331043
+   ]
+  },
+  {
+   "point": 4447,
+   "moveMm": [
+    0.005610287189483643,
+    -0.010348856449127197,
+    0.1777149736881256
+   ]
+  },
+  {
+   "point": 4548,
+   "moveMm": [
+    0.027917325496673584,
+    -0.03331899642944336,
+    -0.01426786184310913
+   ]
+  },
+  {
+   "point": 4568,
+   "moveMm": [
+    0.8178055286407471,
+    -1.0395795106887817,
+    -0.35110488533973694
+   ]
+  },
+  {
+   "point": 6360,
+   "moveMm": [
+    0.05191401578485966,
+    -0.09710341691970825,
+    -0.15252269804477692
+   ]
+  },
+  {
+   "point": 6361,
+   "moveMm": [
+    0.012612901628017426,
+    0.043973326683044434,
+    0.06475578993558884
+   ]
+  },
+  {
+   "point": 6391,
+   "moveMm": [
+    0.8178055286407471,
+    -1.0395795106887817,
+    -0.35110488533973694
+   ]
+  }
+ ]
+}

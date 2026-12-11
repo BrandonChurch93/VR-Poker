@@ -268,3 +268,26 @@ FORECAST (STATED, before the count): for QH4, QH5 and QH6 each of the four sums 
 each rule's 3 mm cells read at or under standing, and his seen points over 1 mm fall (15,223 to 14,978 with QH6). The brows'
 rule missed this very forecast in kind, so it may be missed here; if it is, it is written as missed.
 This is a count, not a bar: I word no line for the hairline; whether one is to stand is the lead's.
+
+## 4:39 AM MT, Dec 11: the count over 1 mm either way is read: MY FORECAST IS MISSED (job 1234, 542 s, disk low 2,716 MB free)
+MEASURED as counts in memory (reports qh4/hairline_qh4_, qh5_ and qh6_seat_px_over_1_mm_either_way.times_1p0.json; tool and job
+committed at 3fb1b9b9d before the run). The check on itself held: each record's five bars read as its own (no bar red by the
+counts for QH4, QH5 and QH6; the 3 mm cells the same numbers as written above). Seat px in the hairline box over 1 mm from his
+file EITHER WAY (ours nearer over 1 mm plus his nearer over 1 mm); in brackets ours nearer, his nearer:
+
+| seat read | standing | QH4 | QH5 | QH6 |
+|---|---|---|---|---|
+| 26.3 | 10,917 (2,106; 8,811) | 10,932 (2,096; 8,836) OVER | 10,776 (2,071; 8,705) | 10,756 (2,065; 8,691) |
+| 13.3 | 26,305 (6,500; 19,805) | 27,125 (6,802; 20,323) OVER | 26,491 (6,667; 19,824) OVER | 26,414 (6,629; 19,785) OVER |
+| 26.3 mirrored | 10,197 (1,949; 8,248) | 10,320 (1,956; 8,364) OVER | 10,184 (1,933; 8,251) | 10,164 (1,923; 8,241) |
+| 13.3 mirrored | 25,302 (5,857; 19,445) | 26,333 (6,122; 20,211) OVER | 25,784 (5,998; 19,786) OVER | 25,695 (5,958; 19,737) OVER |
+
+My forecast was: each sum not more than standing for all three rules. It is MISSED: QH4 reads over standing in 4 of 4 sums;
+QH5 in 2 of 4 (both at 13.3: by 186 and 482, my subtraction); QH6 in 2 of 4 (both at 13.3: by 109 and 393, my subtraction).
+At 26.3, seat and mirrored, QH5 and QH6 read under standing (QH5 by 141 and 13; QH6 by 161 and 33, my subtraction).
+His seen points over 1 mm from our triangles: standing 15,223; QH4 15,275; QH5 14,997; QH6 14,978.
+
+What this says and does not: the hairline has NO line over 1 mm; none is worded by me and none is moved. If a line like the
+one worded for the brows (not more than standing, each read alone) stood for the hairline, QH4, QH5 and QH6 would each read
+NOT MET on it at 13.3, seat and mirrored, by these counts. The five bars as written still read met by count for all three.
+Whether such a line is to stand, and whether either rule is built, is the lead's. Nothing is built; the ONE build is unspent.

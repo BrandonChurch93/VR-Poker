@@ -235,3 +235,9 @@ count; it is worded on paper at 8dc3a612c (seat px over 1 mm from his file eithe
 rule lines counted (H and N as first counted and at the shares 0.76 to 1.0) none meets bar 3, bar 4, bar 6's counted lines and that line together;
 no rule meets more than 2 of its 4 cells. By B6162 (5) the rule is CLOSED NOT MET ON PAPER; no build is made; the ONE scratch
 build stays unspent. The rough's brows stay NOT MET by name.
+
+Added 4:40 AM MT, Dec 11 (item 4, the rough's hairline): the cost the brows showed (seat px over 1 mm from his file either way,
+in no bar) was counted for QH4, QH5 and QH6 (job 1234; ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md, last section). My
+forecast (each of the four sums not more than standing) is MISSED: standing 10,917; 26,305; mirrored 10,197; 25,302; QH5 10,776;
+26,491; 10,184; 25,784; QH6 10,756; 26,414; 10,164; 25,695; QH4 over standing in all four. The five bars still read met by
+count for the three. No line is worded for the hairline; nothing is built; the choice stays the lead's.
