@@ -4013,3 +4013,258 @@ hand, not served by the shop: what the shop's serving adds to its data is not in
 
 If a print parts from a line of this forecast, that line is said first in the mail. A start never held is
 mailed at once.
+
+## 78. Prints (a) and (b) of the lead's B6116 (3) as found; and B6125 (4)'s small print in words with its forecast (2:30 AM MT)
+
+**THE 180 STARTS BELOW ARE OF MY OWN NAMING AND ARE NOT THE SEAM ROW'S.** The seam's row plays one night; its
+"2 of 180" are 2 of one flight's 180 ticks (section 77, the slip). The seam row's own start, as one line
+(section 76, MEASURED there): seed 1987, the lighter taken by the left hand first, then the right hand takes
+the rocket: first wakes at tick 551, pushWith names it, 56.0 mm off its rest when the hold is first named at
+tick 565, 6.0 mm to spare, held at tick 565.
+
+**Print (a)**, MEASURED: `npx tsx /tmp/fg/lv/cfg/starts.mts`, exit 0, 49 seconds, 183 lines
+(/tmp/fg/lv/cfg/starts.txt), outside the tree, trial's branch at 1c6baf8b, 60 ticks a second; words and
+forecast in section 77, pushed at 1f5cdaed before the run. Run once. In all 180 the rocket slept at
+(0.180, 0.760, 0.150) and the take was asked at tick 381.
+
+| hand | starts | held | never held | under 0 mm to spare | to spare, least to greatest | never held: off their rest | held: off their rest |
+|---|---|---|---|---|---|---|---|
+| right | 90 | 63 | 27 | 27 | -52.0 to 33.9 mm | 64.3 to 105.5 mm | 0.0 to 58.0 mm |
+| left | 90 | 82 | 8 | 9 | -13.7 to 36.0 mm | 64.2 to 75.7 mm | 26.0 to 62.9 mm |
+| both | 180 | 145 | 35 | 36 | | | |
+
+- Right hand, never held, the seeds: 1 2 9 13 14 23 29 32 37 40 42 44 45 46 49 52 54 59 60 63 66 68 72 77 80
+  87 89. Left hand, never held: 1 13 29 41 49 54 60 89.
+- Under 0 and yet held: left, seed 66, -0.9 mm, hold first named at tick 421, held at tick 437. The
+  reckoning is mine and parts from the hands' own test by that one start of 180.
+- pushWith names the rocket on the tick it first wakes in 175 of 180. Not in 4 (right hand, seeds 9, 14, 46,
+  54, all never held; what woke them is UNKNOWN). In 1 (right, seed 58) it never woke before the hold.
+- The median: the right hand's starts lie 52.8 mm off when the hold is named, the left's 42.9 mm.
+
+**The forecast of section 77 against it**: G1 FELL (0 forecast; 36 under 0, 35 never held). G2 FELL (the
+right hand's starts are not near one number). G3 MET in the count only (8 never held to 27). G4: no such
+starts. G5 MET (below).
+
+| seed | hand | first wakes | pushWith names it then | off its rest the tick before the hold is named, mm | the most before a hold, mm | hold first named | to spare, mm | held |
+|---|---|---|---|---|---|---|---|---|
+| 1987 | right | 405 | yes | 43.5 | 43.5 | 415 | 18.5 | 415 |
+| 1 | right | 405 | yes | 73.4 | 73.4 | 419 | -11.4 | NEVER |
+| 2 | right | 405 | yes | 66.0 | 66.0 | 421 | -4.0 | NEVER |
+| 3 | right | 407 | yes | 55.5 | 55.5 | 423 | 6.5 | 423 |
+| 4 | right | 408 | yes | 50.8 | 50.8 | 420 | 11.2 | 420 |
+| 5 | right | 401 | yes | 53.0 | 53.0 | 415 | 9.0 | 415 |
+| 6 | right | 407 | yes | 41.9 | 41.9 | 425 | 20.1 | 425 |
+| 7 | right | 401 | yes | 54.5 | 54.5 | 410 | 7.5 | 410 |
+| 8 | right | 406 | yes | 54.0 | 54.0 | 420 | 8.0 | 420 |
+| 9 | right | 412 | no | 105.5 | 160.0 | 421 | -52.0 | NEVER |
+| 10 | right | 410 | yes | 48.0 | 48.0 | 427 | 14.0 | 427 |
+| 11 | right | 405 | yes | 58.0 | 58.0 | 416 | 4.0 | 416 |
+| 12 | right | 408 | yes | 41.8 | 41.8 | 425 | 20.2 | 425 |
+| 13 | right | 406 | yes | 81.6 | 84.2 | 416 | -19.6 | NEVER |
+| 14 | right | 407 | no | 71.1 | 71.1 | 422 | -21.1 | NEVER |
+| 15 | right | 407 | yes | 41.5 | 41.5 | 417 | 20.5 | 417 |
+| 16 | right | 409 | yes | 43.2 | 43.2 | 426 | 18.8 | 426 |
+| 17 | right | 405 | yes | 42.5 | 42.5 | 415 | 19.5 | 415 |
+| 18 | right | 405 | yes | 41.0 | 41.0 | 420 | 21.0 | 420 |
+| 19 | right | 408 | yes | 41.5 | 41.5 | 423 | 20.5 | 423 |
+| 20 | right | 404 | yes | 56.1 | 56.1 | 419 | 5.9 | 419 |
+| 21 | right | 403 | yes | 53.6 | 53.6 | 418 | 8.4 | 418 |
+| 22 | right | 411 | yes | 30.4 | 30.4 | 426 | 31.6 | 426 |
+| 23 | right | 405 | yes | 64.4 | 64.4 | 421 | -2.4 | NEVER |
+| 24 | right | 404 | yes | 55.6 | 55.6 | 419 | 6.4 | 419 |
+| 25 | right | 411 | yes | 28.1 | 28.1 | 427 | 33.9 | 427 |
+| 26 | right | 408 | yes | 52.7 | 52.7 | 418 | 9.3 | 418 |
+| 27 | right | 407 | yes | 48.9 | 48.9 | 423 | 13.1 | 423 |
+| 28 | right | 401 | yes | 55.3 | 55.3 | 416 | 6.7 | 416 |
+| 29 | right | 404 | yes | 69.7 | 69.7 | 416 | -7.7 | NEVER |
+| 30 | right | 405 | yes | 52.8 | 52.8 | 422 | 9.2 | 422 |
+| 31 | right | 404 | yes | 41.0 | 41.0 | 418 | 21.0 | 418 |
+| 32 | right | 400 | yes | 69.5 | 70.1 | 410 | -7.5 | NEVER |
+| 33 | right | 406 | yes | 43.9 | 43.9 | 424 | 18.1 | 424 |
+| 34 | right | 406 | yes | 41.6 | 41.6 | 417 | 20.4 | 417 |
+| 35 | right | 408 | yes | 41.1 | 41.1 | 424 | 20.9 | 424 |
+| 36 | right | 404 | yes | 51.3 | 51.3 | 418 | 10.7 | 418 |
+| 37 | right | 403 | yes | 69.2 | 69.2 | 418 | -7.2 | NEVER |
+| 38 | right | 410 | yes | 43.7 | 43.7 | 427 | 18.3 | 427 |
+| 39 | right | 410 | yes | 35.2 | 35.2 | 427 | 26.8 | 427 |
+| 40 | right | 407 | yes | 64.3 | 64.3 | 424 | -2.3 | NEVER |
+| 41 | right | 404 | yes | 53.5 | 53.5 | 420 | 8.5 | 420 |
+| 42 | right | 407 | yes | 68.6 | 68.6 | 422 | -6.6 | NEVER |
+| 43 | right | 407 | yes | 33.4 | 33.4 | 418 | 28.6 | 418 |
+| 44 | right | 401 | yes | 67.4 | 70.0 | 410 | -5.4 | NEVER |
+| 45 | right | 407 | yes | 66.9 | 66.9 | 422 | -4.9 | NEVER |
+| 46 | right | 405 | no | 65.1 | 65.1 | 418 | -16.0 | NEVER |
+| 47 | right | 409 | yes | 41.5 | 41.5 | 422 | 20.5 | 422 |
+| 48 | right | 403 | yes | 52.3 | 52.3 | 420 | 9.7 | 420 |
+| 49 | right | 401 | yes | 69.2 | 69.2 | 416 | -7.2 | NEVER |
+| 50 | right | 408 | yes | 52.8 | 52.8 | 425 | 9.2 | 425 |
+| 51 | right | 409 | yes | 36.5 | 36.5 | 422 | 25.5 | 422 |
+| 52 | right | 405 | yes | 64.5 | 64.5 | 417 | -2.5 | NEVER |
+| 53 | right | 409 | yes | 35.9 | 35.9 | 423 | 26.1 | 423 |
+| 54 | right | 408 | no | 91.5 | 108.0 | 418 | -39.1 | NEVER |
+| 55 | right | 408 | yes | 42.3 | 42.3 | 422 | 19.7 | 422 |
+| 56 | right | 407 | yes | 35.2 | 35.2 | 420 | 26.8 | 420 |
+| 57 | right | 409 | yes | 48.5 | 48.5 | 422 | 13.5 | 422 |
+| 58 | right | never before a hold | - | 0.0 | 0.0 | 421 | 20.1 | 421 |
+| 59 | right | 406 | yes | 65.5 | 65.7 | 416 | -3.5 | NEVER |
+| 60 | right | 404 | yes | 70.3 | 70.3 | 418 | -8.3 | NEVER |
+| 61 | right | 405 | yes | 53.5 | 53.5 | 414 | 8.5 | 414 |
+| 62 | right | 405 | yes | 32.3 | 32.3 | 413 | 29.7 | 413 |
+| 63 | right | 404 | yes | 69.5 | 69.5 | 419 | -7.5 | NEVER |
+| 64 | right | 408 | yes | 44.8 | 44.8 | 425 | 17.2 | 425 |
+| 65 | right | 403 | yes | 41.0 | 41.0 | 420 | 21.0 | 420 |
+| 66 | right | 402 | yes | 72.0 | 72.0 | 415 | -10.0 | NEVER |
+| 67 | right | 401 | yes | 54.5 | 54.5 | 410 | 7.5 | 410 |
+| 68 | right | 400 | yes | 69.5 | 69.5 | 416 | -7.5 | NEVER |
+| 69 | right | 406 | yes | 34.8 | 34.8 | 417 | 27.2 | 417 |
+| 70 | right | 402 | yes | 55.6 | 55.6 | 412 | 6.4 | 412 |
+| 71 | right | 407 | yes | 40.9 | 40.9 | 415 | 21.1 | 415 |
+| 72 | right | 401 | yes | 70.2 | 70.2 | 416 | -8.2 | NEVER |
+| 73 | right | 408 | yes | 52.9 | 52.9 | 426 | 9.1 | 426 |
+| 74 | right | 406 | yes | 34.8 | 34.8 | 416 | 27.2 | 416 |
+| 75 | right | 410 | yes | 44.4 | 44.4 | 423 | 17.6 | 423 |
+| 76 | right | 403 | yes | 53.2 | 53.2 | 412 | 8.8 | 412 |
+| 77 | right | 402 | yes | 67.9 | 70.4 | 411 | -5.9 | NEVER |
+| 78 | right | 407 | yes | 33.8 | 33.8 | 418 | 28.2 | 418 |
+| 79 | right | 409 | yes | 34.3 | 34.3 | 420 | 27.7 | 420 |
+| 80 | right | 403 | yes | 65.4 | 65.4 | 420 | -3.4 | NEVER |
+| 81 | right | 411 | yes | 47.6 | 47.6 | 426 | 14.4 | 426 |
+| 82 | right | 405 | yes | 52.9 | 52.9 | 419 | 9.1 | 419 |
+| 83 | right | 407 | yes | 36.6 | 36.6 | 418 | 25.4 | 418 |
+| 84 | right | 410 | yes | 47.5 | 47.5 | 421 | 14.5 | 421 |
+| 85 | right | 408 | yes | 47.3 | 47.3 | 418 | 14.7 | 418 |
+| 86 | right | 406 | yes | 41.0 | 41.0 | 416 | 21.0 | 416 |
+| 87 | right | 407 | yes | 66.3 | 66.3 | 418 | -4.3 | NEVER |
+| 88 | right | 404 | yes | 44.5 | 44.5 | 421 | 17.5 | 421 |
+| 89 | right | 403 | yes | 74.1 | 74.1 | 414 | -12.1 | NEVER |
+| 1987 | left | 411 | yes | 49.4 | 49.4 | 423 | 12.6 | 423 |
+| 1 | left | 410 | yes | 64.2 | 64.2 | 425 | -2.2 | NEVER |
+| 2 | left | 412 | yes | 42.3 | 42.3 | 429 | 19.7 | 429 |
+| 3 | left | 413 | yes | 44.4 | 44.4 | 430 | 17.6 | 430 |
+| 4 | left | 416 | yes | 48.0 | 48.0 | 429 | 14.0 | 429 |
+| 5 | left | 406 | yes | 49.1 | 49.1 | 421 | 12.9 | 421 |
+| 6 | left | 414 | yes | 30.2 | 30.2 | 433 | 31.8 | 433 |
+| 7 | left | 406 | yes | 50.8 | 50.8 | 416 | 11.2 | 416 |
+| 8 | left | 413 | yes | 36.5 | 36.5 | 428 | 25.5 | 428 |
+| 9 | left | 417 | yes | 51.7 | 51.7 | 430 | 10.3 | 430 |
+| 10 | left | 417 | yes | 44.8 | 44.8 | 436 | 17.2 | 436 |
+| 11 | left | 412 | yes | 40.6 | 40.6 | 424 | 21.4 | 424 |
+| 12 | left | 414 | yes | 34.0 | 34.0 | 432 | 28.0 | 432 |
+| 13 | left | 411 | yes | 74.2 | 74.4 | 422 | -12.2 | NEVER |
+| 14 | left | 413 | yes | 35.0 | 35.0 | 430 | 27.0 | 430 |
+| 15 | left | 413 | yes | 47.0 | 47.0 | 425 | 15.0 | 425 |
+| 16 | left | 416 | yes | 30.7 | 30.7 | 434 | 31.3 | 434 |
+| 17 | left | 411 | yes | 48.3 | 48.3 | 423 | 13.7 | 423 |
+| 18 | left | 410 | yes | 40.2 | 40.2 | 426 | 21.8 | 426 |
+| 19 | left | 415 | yes | 40.3 | 40.3 | 432 | 21.7 | 432 |
+| 20 | left | 410 | yes | 42.6 | 42.6 | 426 | 19.4 | 426 |
+| 21 | left | 410 | yes | 36.2 | 36.2 | 426 | 25.8 | 426 |
+| 22 | left | 418 | yes | 32.0 | 32.0 | 435 | 30.0 | 435 |
+| 23 | left | 411 | yes | 49.1 | 49.1 | 428 | 12.9 | 428 |
+| 24 | left | 410 | yes | 42.2 | 42.2 | 426 | 19.8 | 426 |
+| 25 | left | 417 | yes | 34.7 | 34.7 | 435 | 27.3 | 435 |
+| 26 | left | 415 | yes | 35.6 | 35.6 | 426 | 26.4 | 426 |
+| 27 | left | 415 | yes | 30.8 | 30.8 | 432 | 31.2 | 432 |
+| 28 | left | 406 | yes | 51.4 | 51.4 | 422 | 10.6 | 422 |
+| 29 | left | 408 | yes | 75.5 | 75.5 | 421 | -13.5 | NEVER |
+| 30 | left | 412 | yes | 35.7 | 35.7 | 430 | 26.3 | 430 |
+| 31 | left | 409 | yes | 40.2 | 40.2 | 424 | 21.8 | 424 |
+| 32 | left | 406 | yes | 49.5 | 49.5 | 417 | 12.5 | 417 |
+| 33 | left | 413 | yes | 31.2 | 31.2 | 432 | 30.8 | 432 |
+| 34 | left | 412 | yes | 33.7 | 33.7 | 424 | 28.3 | 424 |
+| 35 | left | 413 | yes | 58.9 | 58.9 | 431 | 3.1 | 431 |
+| 36 | left | 411 | yes | 34.9 | 34.9 | 426 | 27.1 | 426 |
+| 37 | left | 408 | yes | 35.9 | 35.9 | 423 | 26.1 | 423 |
+| 38 | left | 417 | yes | 31.1 | 31.1 | 435 | 30.9 | 435 |
+| 39 | left | 416 | yes | 41.6 | 41.6 | 435 | 20.4 | 435 |
+| 40 | left | 413 | yes | 49.0 | 49.0 | 431 | 13.0 | 431 |
+| 41 | left | 409 | yes | 72.3 | 72.3 | 427 | -10.3 | NEVER |
+| 42 | left | 414 | yes | 43.9 | 43.9 | 430 | 18.1 | 430 |
+| 43 | left | 412 | yes | 50.5 | 50.5 | 425 | 11.5 | 425 |
+| 44 | left | 406 | yes | 60.6 | 60.6 | 416 | 1.4 | 416 |
+| 45 | left | 413 | yes | 51.0 | 51.0 | 429 | 11.0 | 429 |
+| 46 | left | 410 | yes | 55.7 | 55.7 | 426 | 6.3 | 426 |
+| 47 | left | 415 | yes | 47.1 | 47.1 | 430 | 14.9 | 430 |
+| 48 | left | 409 | yes | 42.0 | 42.0 | 427 | 20.0 | 427 |
+| 49 | left | 405 | yes | 74.9 | 74.9 | 421 | -12.9 | NEVER |
+| 50 | left | 414 | yes | 42.5 | 42.5 | 432 | 19.5 | 432 |
+| 51 | left | 415 | yes | 43.2 | 43.2 | 430 | 18.8 | 430 |
+| 52 | left | 411 | yes | 49.2 | 49.2 | 424 | 12.8 | 424 |
+| 53 | left | 416 | yes | 26.7 | 26.7 | 431 | 35.3 | 431 |
+| 54 | left | 411 | yes | 72.0 | 72.0 | 425 | -10.0 | NEVER |
+| 55 | left | 414 | yes | 34.3 | 34.3 | 429 | 27.7 | 429 |
+| 56 | left | 413 | yes | 41.5 | 41.5 | 428 | 20.5 | 428 |
+| 57 | left | 416 | yes | 35.8 | 35.8 | 430 | 26.2 | 430 |
+| 58 | left | 414 | yes | 44.3 | 44.3 | 430 | 17.7 | 430 |
+| 59 | left | 412 | yes | 50.1 | 50.1 | 423 | 11.9 | 423 |
+| 60 | left | 408 | yes | 75.7 | 75.7 | 423 | -13.7 | NEVER |
+| 61 | left | 410 | yes | 49.8 | 49.8 | 420 | 12.2 | 420 |
+| 62 | left | 410 | yes | 49.1 | 49.1 | 420 | 12.9 | 420 |
+| 63 | left | 409 | yes | 36.0 | 36.0 | 424 | 26.0 | 424 |
+| 64 | left | 414 | yes | 51.1 | 51.1 | 433 | 10.9 | 433 |
+| 65 | left | 408 | yes | 40.2 | 40.2 | 426 | 21.8 | 426 |
+| 66 | left | 407 | yes | 62.9 | 62.9 | 421 | -0.9 | 437 |
+| 67 | left | 407 | yes | 41.7 | 41.7 | 417 | 20.3 | 417 |
+| 68 | left | 405 | yes | 60.6 | 60.6 | 422 | 1.4 | 422 |
+| 69 | left | 412 | yes | 41.0 | 41.0 | 425 | 21.0 | 425 |
+| 70 | left | 407 | yes | 51.6 | 51.6 | 418 | 10.4 | 418 |
+| 71 | left | 413 | yes | 33.3 | 33.3 | 422 | 28.7 | 422 |
+| 72 | left | 407 | yes | 49.7 | 49.7 | 423 | 12.3 | 423 |
+| 73 | left | 415 | yes | 36.1 | 36.1 | 434 | 25.9 | 434 |
+| 74 | left | 413 | yes | 26.0 | 26.0 | 424 | 36.0 | 424 |
+| 75 | left | 415 | yes | 60.0 | 60.0 | 430 | 2.0 | 430 |
+| 76 | left | 408 | yes | 49.5 | 49.5 | 418 | 12.5 | 418 |
+| 77 | left | 407 | yes | 61.3 | 61.3 | 417 | 0.7 | 417 |
+| 78 | left | 413 | yes | 40.3 | 40.3 | 426 | 21.7 | 426 |
+| 79 | left | 415 | yes | 41.0 | 41.0 | 428 | 21.0 | 428 |
+| 80 | left | 410 | yes | 41.8 | 41.8 | 428 | 20.2 | 428 |
+| 81 | left | 418 | yes | 35.1 | 35.1 | 434 | 26.9 | 434 |
+| 82 | left | 411 | yes | 40.2 | 40.2 | 426 | 21.8 | 426 |
+| 83 | left | 413 | yes | 43.2 | 43.2 | 426 | 18.8 | 426 |
+| 84 | left | 418 | yes | 30.1 | 30.1 | 430 | 31.9 | 430 |
+| 85 | left | 415 | yes | 44.2 | 44.2 | 427 | 17.8 | 427 |
+| 86 | left | 412 | yes | 33.2 | 33.2 | 423 | 28.8 | 423 |
+| 87 | left | 413 | yes | 50.6 | 50.6 | 425 | 11.4 | 425 |
+| 88 | left | 410 | yes | 37.1 | 37.1 | 428 | 24.9 | 428 |
+| 89 | left | 408 | yes | 64.8 | 64.8 | 420 | -2.8 | NEVER |
+
+**Print (b)**, MEASURED: `npx tsx /tmp/fg/lv/cfg/grips.mts`, exit 0, 19 lines (/tmp/fg/lv/cfg/grips.txt).
+Each thing made by hand on the felt of an empty world, not served by the shop.
+
+| order | kind | count | the table's grip word | the port's radius | half height | gripFor left | gripFor right | the scripted hand's way |
+|---|---|---|---|---|---|---|---|---|
+| lighter | lighter | 1 | lighter | 0.0065 | 0.0347 | fist | fist | from over it |
+| whiskey_bottle | whiskey_bottle | 1 | whiskey bottle | 0.0460 | 0.1400 | fist | fist | from over it |
+| glass | glass | 1 | whiskey glass | 0.0390 | 0.0425 | fist | fist | from over it |
+| beer | beer_bottle | 1 | beer bottle | 0.0300 | 0.1150 | fist | fist | from over it |
+| dice | die | 2 | dice | 0.0080 | 0.0080 | pinch | pinch | the one reach |
+| peanuts | peanut_bowl | 1 | fist | 0.0640 | 0.0250 | fist | fist | from over it |
+| darts | dart | 3 | pinch | 0.0060 | 0.0060 | pinch | pinch | the one reach |
+| ball | ball | 1 | fist | 0.0300 | 0.0300 | fist | fist | from over it |
+| quarters | quarters | 1 | roll | 0.0121 | 0.0121 | pinch | pinch | the one reach |
+| camera | camera | 1 | fist | 0.0470 | 0.0475 | fist | fist | from over it |
+| boombox | boombox | 1 | fist | 0.0820 | 0.1490 | fist | fist | from over it |
+| hairspray | hairspray | 1 | fist | 0.0275 | 0.0875 | fist | fist | from over it |
+| flare | flare | 1 | fist | 0.0190 | 0.0190 | pinch | pinch | the one reach |
+| firecrackers | firecrackers | 1 | pinch | 0.0445 | 0.0072 | fist | fist | from over it |
+| bottle_rocket | bottle_rocket | 1 | pinch | 0.0200 | 0.0200 | pinch | pinch | the one reach |
+| extinguisher | extinguisher | 1 | fist | 0.0650 | 0.1900 | fist | fist | from over it |
+| clippers | clippers | 1 | fist | 0.0320 | 0.0165 | fist | fist | from over it |
+| tonic | tonic | 1 | fist | 0.0260 | 0.0800 | fist | fist | from over it |
+
+- Pinched for both hands: 5 of 18 orders: dice, darts, quarters, flare, bottle rocket. Each of the 5 gets
+  the one reach, for both hands. The other 13 are "fist" and are come to from over.
+- Where the table's own grip word and the hands' gripFor part: the flare (the table's word "fist", the
+  hands' "pinch", radius 0.0190) and the firecrackers (the table's word "pinch", the hands' "fist", radius
+  0.0445). The quarters' word at the table is "roll"; the hands' is "pinch".
+- Not asked here: the things an order makes later (a single firecracker, a quarter, the camera's print).
+
+**B6125 (4), the small print in words** (`npx tsx /tmp/fg/lv/cfg/starts2.mts`, outside the tree): print
+(a)'s own line for seed 1987 and both hands at 30, 60 and 120 ticks a second (the config's clock.tickHz
+changed in a copy; the night and the scripted hands made with it; the same seconds: bought half a second
+in, two seconds after it sleeps the take, 2.5 seconds given). Six lines.
+
+**Its forecast** (STATED, low trust: print (a) has just felled two of my lines): the two lines at 60 read as
+in print (a) (right 18.5 mm to spare, left 12.6, both held). At 30 both are held and lie under 10 mm off.
+At 120 the rocket lies farther off than at 60 for both hands; the left is never held; the right is held
+with under 10 mm to spare.
