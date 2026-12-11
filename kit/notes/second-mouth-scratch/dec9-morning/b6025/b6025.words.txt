@@ -1,0 +1,22 @@
+B6025 (3), the three draws: the cost, the floor, the words and the bars. Written at 9:00:57 PM MT Dec 10, before any draw. Disk 3234 MB.
+Nothing is made, carried, placed or named. No bar of a test moves. No test file of the tree is changed: each draw runs a /tmp copy of my
+far-dots file (tests/world.donnie.fardots.test.ts of bcbbbe7c) laid in the run tree for the run alone and taken out by the wrapper.
+THE COST (B6025 (5)). MEASURED on the far draw of 5:19 PM (/tmp/l17/far_read.prog): rough, four ticks, both ways, 96 s; disk 3,145 MB
+ before and 3,140 after with 6 MB of records kept. So (a) and (b), rough: about 5 MB and 100 s each. (c), the film: UNKNOWN; the film's
+ head has more points, so its records are larger; my guess 20 to 40 MB and under 300 s. In all 30 to 50 MB by my guess.
+MY FLOOR: 3,000 MB of disk (B6005); under 3,200 MB I clear my own old scratch first; memory 1,500 MB. A draw is not opened under either.
+ Disk is printed before each draw. One draw at a time, each under the 1,200 s cap; on a stall ONE print, then stop.
+(a) MESA'S SOFTWARE GL. First a probe that opens no page of the game (glprobe.mjs): which GL the browser reports with the far-dots file's
+ own launch (the control) and with ANGLE on the desktop GL under LIBGL_ALWAYS_SOFTWARE=1. If no way reports Mesa's software GL (the word
+ llvmpipe or softpipe in the renderer), I say so and leave the draw. If one does: the draw is the keep copy of my far-dots file with ONE
+ thing changed, named: the launch line 145's arguments (and, if the probe needs a window, headless false on a display of my own).
+ THE BAR, worded before the run: the 13 dot px are tick 40: 503,400 504,404 505,409 506,413 507,418 508,422; tick 71: 448,358;
+ tick 100: 618,424 502,454 511,455 520,456; tick 125: 690,365 617,419. If the dots are the swiftshader's sampling alone, Mesa's draw
+ with the samples as shipped shows 0 of the 13 as dots at those px. Any of the 13 it shows weighs against the read, and I say so.
+ Beside it, no bar: Mesa's own dot counts at the four ticks, the samples it gave, and the piece's px counts.
+ What a 0 would NOT say: that a card draws none. Mesa's is one more software GL; a card's GL stays UNKNOWN (B6025 (4)).
+(b) SWIFTSHADER, MULTISAMPLING OFF. My far-dots file as it lies already draws this way beside its row (the "off" way: 0 samples given
+ where the page asks 4). So nothing is changed for (b) but the keep lines of b5995/fardots.keep.test.ts.
+ THE BAR, worded before the run: 0 of the 13 dots at those px with the samples off, if the read is right.
+ NOT BLIND: the same way was drawn at 5:19 PM (the base) and 5:49 PM (wr2) and showed 0 dots; I knew that when I wrote this bar.
+(c) THE FILM'S RECORDS: the keep copy on the film tier, then t2_dots17.py unchanged on the record. A print for line 3, no bar.
