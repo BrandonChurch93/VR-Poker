@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SCRATCH c92c.py <label> <film.glb>: see c92c.words.txt. Reads one film file and the base's kept still's record; writes nothing. No light, no draw, no bar."""
 import sys, numpy as np, io, contextlib
-label, glb = sys.argv[1], sys.argv[2]
+label, glb = sys.argv[1], sys.argv[2]; WANT = sys.argv[3] if len(sys.argv) > 3 else ''
 sys.argv = ['t2_row13k.py', '/tmp/t2d/gl', glb, 'x', '/tmp/l16/str/base_film_laugh_seat26.3.png.record.json', 'x', 'x', 'film']
 src = open('/tmp/l26/t2_row13k.py').read().split('\n'); cut = next(i for i, l in enumerate(src) if l.startswith('S0 = np.vstack(Ss)'))
 with contextlib.redirect_stdout(io.StringIO()): exec(compile('\n'.join(src[:cut]), 't2_row13k.py', 'exec'), globals())
@@ -43,7 +43,7 @@ for c in cols:
         while j + 1 <= end and s[j + 1] == s[i]: j += 1
         runs.append('%s%d' % (s[i], j - i + 1)); i = j + 1
     rows.append((best[0], c + bx[0], best[1] + bx[1], best[2] + bx[1], top + bx[1], end + bx[1], inside, ' '.join(runs)))
-want = set(int(v) for v in sys.argv[3].split(',')) if len(sys.argv) > 3 and sys.argv[3] else set()
+want = set(int(v) for v in WANT.split(',')) if WANT else set()
 print('   columns with a run of skin of 4 px or more right over an upper tooth px: %d; with any: %d; the sum of the tallest runs over all columns %d px' % (sum(r[0] >= 4 for r in rows), sum(r[0] > 0 for r in rows), sum(r[0] for r in rows)))
 print('   box x (page x): tallest skin run right over a tooth px, its rows | outline rows | skin px inside the outline\'s own column run | runs from 25 px over the outline\'s top down')
 for r in sorted(rows, key=lambda r: -r[0])[:12] + [r for r in rows if (r[1] - 642) in want]:
