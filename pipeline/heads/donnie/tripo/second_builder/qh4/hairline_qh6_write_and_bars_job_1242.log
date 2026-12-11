@@ -1,0 +1,18 @@
+start 5:27:38 AM free 2713 MB rough 0ede6f9a his 0e612e02 places e1abe646
+rows named 36 ; rows whose bytes would differ 36 ; bytes that would differ 297 ; moves differ from the record by at most mm 0.0 ; move mm {'least': 0.024, 'greatest': 1.419, 'mean': 0.604} ; the accessor min and max stay
+WROTE /dev/shm/t/qh6.rough.glb cc88b043 bytes 3550244 {'theJsonPart': True, 'everyByteOutsideTheHeadsPositionRows': True, 'bytesTheSameCount': True}
+written cc88b043 3550244 B; standing 3550244 B
+standing seat o2S.film.open.png.record.json at 26.3 ours nearer over 3 mm 554 ; his nearer over 3 mm 1187
+standing seat o2S.film.open.13.png.record.json at 13.3 ours nearer over 3 mm 2209 ; his nearer over 3 mm 3366
+standing seat o2S.film.open.png.record.json at 26.3 MIRRORED ours nearer over 3 mm 482 ; his nearer over 3 mm 1281
+standing seat o2S.film.open.13.png.record.json at 13.3 MIRRORED ours nearer over 3 mm 1921 ; his nearer over 3 mm 3488
+files: in 0ede6f9a trial cc88b043 ; points whose places differ 36 ; the same in both {'indices': True, 'normals': True, 'shapes': True, 'everyOtherDrawsPlaces': True, 'bytesTheSameCount': True, 'theJsonPart': True}
+seat o2S.film.open.png.record.json at 26.3 ours nearer over 3 mm 538 (standing 554 ); his nearer over 3 mm 1097 (standing 1187 )
+seat o2S.film.open.13.png.record.json at 13.3 ours nearer over 3 mm 2147 (standing 2209 ); his nearer over 3 mm 3200 (standing 3366 )
+seat o2S.film.open.png.record.json at 26.3 MIRRORED ours nearer over 3 mm 482 (standing 482 ); his nearer over 3 mm 1210 (standing 1281 )
+seat o2S.film.open.13.png.record.json at 13.3 MIRRORED ours nearer over 3 mm 1903 (standing 1921 ); his nearer over 3 mm 3337 (standing 3488 )
+bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.42, 'greatestMm': 2.81, 'over1mm': 14978, 'over2mm': 737, 'over3mm': 0} (standing {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.45, 'greatestMm': 3.44, 'over1mm': 15223, 'over2mm': 1231, 'over3mm': 29} )
+bars 2 and 3 {'pointsMoved': 36, 'placesMoved': 33, 'outsideTheBox': 0, 'greatestMoveMm': 1.419, 'movesOver1p5Mm': 0, 'trianglesWithAMovedCorner': 154, 'statesRead': 13, 'placesSplit': 0, 'turnedOver': 0, 'newlyAgainstTheirPointsNormals': 0, 'ofArea0': 0, 'ofArea0Standing': 0}
+cells over standing []
+the five bars by value {'bar1': 'met', 'bar2': 'met', 'bar3': 'met', 'bar4': 'met', 'bar5': 'met'}
+bars exit 0 5:30:13 AM

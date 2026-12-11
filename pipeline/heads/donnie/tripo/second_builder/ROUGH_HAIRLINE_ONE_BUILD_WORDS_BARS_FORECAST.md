@@ -381,3 +381,25 @@ HOW IT CLOSES, written before the file:
   the line is to the unit is the lead's. Nothing is named, offered or placed either way; the hairline stays NOT MET by name.
 Disk: root reads 2,713 MB free; the write and the bars are in /dev/shm; forecast low of root for steps 1 and 2: 2,700 MB
 (STATED). No browser run under 2,000 MB. Steps 1 and 2 first (job 1242); the fit, the by-part read, the gates after.
+
+## 5:30 AM MT, Dec 11: THE ONE BUILD IS SPENT: QH6 written on scratch; five bars MET on the file; the line MISSED at 13.3 as foretold (job 1242, 155 s, disk low 2,713 MB free)
+MEASURED from commit 2e3f31b59 with 0 files differing (qh4/hairline_bars_on_the_written_file_qh6_cc88b043.json,
+qh4/qh6.rough.written_cc88b043.json and the log beside them). The file: /dev/shm/t/qh6.rough.glb, sha256 cc88b043f799e2866e5e65f2bb4441a9a347d58dac143872a4f44d5b17008467,
+3,550,244 B as the standing rough. It is in no commit, laid nowhere, named to no one but the lead.
+- The write: 36 rows, 297 bytes differ; every byte outside the head draw's POSITION rows the same; the JSON part the same;
+  the accessor's least and greatest stay. Indices, normals, shapes and every other draw's places the same in both files.
+- Bar 1: his seen points over 3 mm 0; over 2 mm 737; the greatest 2.81 mm (standing 29; 1,231; 3.44 mm). MET.
+- Bars 2 and 3: 36 points at 33 places moved; outside the box 0; greatest move 1.419 mm; 13 states read: places split 0,
+  turned over 0, newly against their points' normals 0, of area 0: 0. MET.
+- Bar 4: 26.3: 538; 1,097 (bar 554; 1,187). 13.3: 2,147; 3,200 (bar 2,209; 3,366). MET.
+- Bar 5: mirrored 26.3: 482; 1,210 (bar 482; 1,281): the first AT its bar. Mirrored 13.3: 1,903; 3,337 (bar 1,921; 3,488). MET.
+- THE LINE, over 1 mm either way (ours nearer; his nearer; the sums are mine): 26.3: 10,756 (2,065; 8,691) against 10,917;
+  13.3: 26,414 (6,629; 19,785) against 26,305: OVER by 109; 26.3 mirrored: 10,164 (1,923; 8,241) against 10,197;
+  13.3 mirrored: 25,695 (5,958; 19,737) against 25,302: OVER by 393. MISSED at 13.3, seat and mirrored.
+- His seen points over 1 mm: 14,978 (standing 15,223).
+Every number reads as the count foretold: count and file do not part on any bar or on the line.
+
+BY WHAT WAS WRITTEN BEFORE THE FILE: the five bars are met; the line as I word it is missed at 13.3; the trial stays on
+scratch; the hairline stays NOT MET by name; nothing is named, offered or placed. What the line is to the unit is the lead's.
+NOT yet read on the file: the file's own bars by the reader, the other parts by part, the fit, px over 8, the unit rows and
+the page's rows on both drawers. They are read next, one job at a time; nothing is placed by any of them.
