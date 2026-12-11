@@ -1067,3 +1067,57 @@ the laugh's 14, mine; none of his.
   3,143 more; over the spare at 14 B and at 5 B a row too.
 - K4: the speech's 41, rough, the lips' box: 6,000 to 12,000 rows.
 - K5: the blink's 2: 0 rows resting in the lips' box, both tiers.
+
+## The other three groups by the lips' box: the read (4:22 PM MT)
+
+MEASURED by file and by sum, heads NOT FITTED, no make. Reader
+6a88dcff7 unchanged. Not read against his records: none of his
+counts rows by a box of rest places (sought by name). Records
+b6437/b6551_shape_normal_rows_in_the_lips_box_and_its_ends_
+the_speechs_41_{film,rough}.json and the_four_together_45_
+{film,rough}.json; the smile's and the blink's from the laugh's
+two records by shape (summed by tool).
+
+| group | film ecafd11e: rows all skin; in the lips' box; B at 14; at 5 | rough 0ede6f9a: the same |
+|---|---|---|
+| laugh's 14 | 16,302; 3,143; 44,002; 15,715 | 6,611; 1,842; 25,788; 9,210 |
+| smile's 4 | 6,444; 1,165; 16,310; 5,825 | 2,808; 698; 9,772; 3,490 |
+| blink's 2 | 853; 0; 0; 0 | 282; 0; 0; 0 |
+| speech's 41 | 58,444; 14,887; 208,418; 74,435 | 24,039; 8,911; 124,754; 44,555 |
+| four together, 45 | 61,516; 16,132; 225,848; 80,660 | 25,545; 9,619; 134,666; 48,095 |
+
+Forecast: K1 HELD (1,165). K2 HELD (14,887; 208,418 B over the
+spare 90,224). K3 FELL in its last part: the four together by
+the lips' box at 5 B a row are 80,660 B, UNDER the spare, not
+over; at 14 B 225,848, over, as forecast; 1,245 rows more than
+the speech's. K4 HELD (8,911). K5 HELD (0 and 0).
+The JSON words are not in these sums (307.64 characters a target
+at Sal's mean, above: 45 targets about 13,844 by a line of
+arithmetic of my own). Signed bytes are my z1's kind; no file of
+the join's carries a shape's normal that way (Sal's are floats).
+Forecasts in all: 128 cells, 41 not held, 2 not judged.
+
+## B6580 (5): the rough's spare and the cost at 9e58ce90f: FORECAST (4:22 PM MT)
+
+Sought first by name and by rg, his records and mine.
+The rough's limit in bytes, STATED by file, his suite (first
+committed e392ba354, Dec 5, before 2c1ff4ebe: his or older):
+pipeline/heads/donnie/head.test.mjs line 16, MAX_BYTES = 10 *
+1024 * 1024 = 10,485,760 B, held at line 32 for BOTH tiers on
+the file in public/assets/men. shapes.test.mjs names no byte
+limit of the rough's (rg). The lead's bar as I hold it names
+10,000,000 B for FILM alone and none for rough. So the rough's
+spare is written against both numbers, each named; which is the
+bar is the lead's to say.
+The cost at 9e58ce90f, his record first: the commit's own
+donnie-head.rough.json gains one key, shapesPositionsAlone
+(targets_no_normals.py's report): 57 shapes carried a NORMAL, 0
+after; lostByShape's pointsWithANormalAddition sum to 10,573
+over the 57 (tool). The commit's message and its stat: 3,581,080
+B to 3,417,624 B.
+- N1: my committed readers on the copy of 25b800a6 (the rough of
+  05706261d): 57 NORMAL accessors, sparse, floats, index 2 B.
+- N2: their rows: 10,573 to 10,700; at 14 B 148,022 to 149,800.
+- N3: their JSON words: 14,250 to 17,670 characters.
+- N4: N2's bytes and N3's characters together within 1,000 B of
+  163,456 (3,581,080 less 3,417,624, the commit's own numbers).

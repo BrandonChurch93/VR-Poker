@@ -1,0 +1,373 @@
+{
+ "tool": "shape_normal_rows_over_5_degrees_in_boxes_of_rest_places_for_named_shapes.py",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244,
+  "underTenMillion": 6449756,
+  "points": 6677,
+  "skinPoints": 4346
+ },
+ "shapes": [
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "jawOpen",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthFunnel",
+  "mouthLeft",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthPucker",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "viseme_CH",
+  "viseme_DD",
+  "viseme_E",
+  "viseme_FF",
+  "viseme_I",
+  "viseme_O",
+  "viseme_PP",
+  "viseme_RR",
+  "viseme_SS",
+  "viseme_TH",
+  "viseme_U",
+  "viseme_aa",
+  "viseme_kk",
+  "viseme_nn",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight"
+ ],
+ "boxesMm": {
+  "the lips box": [
+   -45,
+   -110,
+   45,
+   -70
+  ],
+  "the -x end": [
+   -40,
+   -100,
+   -20,
+   -78
+  ],
+  "the +x end": [
+   20,
+   -100,
+   40,
+   -78
+  ]
+ },
+ "skinPointsThatRestInEachBox": {
+  "the lips box": 468,
+  "the -x end": 130,
+  "the +x end": 127
+ },
+ "rowsByShape": {
+  "browDownLeft": {
+   "all of the skin": 179,
+   "the lips box": 0,
+   "the -x end": 0,
+   "the +x end": 0
+  },
+  "browDownRight": {
+   "all of the skin": 177,
+   "the lips box": 0,
+   "the -x end": 0,
+   "the +x end": 0
+  },
+  "browInnerUp": {
+   "all of the skin": 282,
+   "the lips box": 0,
+   "the -x end": 0,
+   "the +x end": 0
+  },
+  "browOuterUpLeft": {
+   "all of the skin": 169,
+   "the lips box": 0,
+   "the -x end": 0,
+   "the +x end": 0
+  },
+  "browOuterUpRight": {
+   "all of the skin": 182,
+   "the lips box": 0,
+   "the -x end": 0,
+   "the +x end": 0
+  },
+  "cheekSquintLeft": {
+   "all of the skin": 563,
+   "the lips box": 56,
+   "the -x end": 0,
+   "the +x end": 46
+  },
+  "cheekSquintRight": {
+   "all of the skin": 625,
+   "the lips box": 70,
+   "the -x end": 64,
+   "the +x end": 0
+  },
+  "eyeBlinkLeft": {
+   "all of the skin": 142,
+   "the lips box": 0,
+   "the -x end": 0,
+   "the +x end": 0
+  },
+  "eyeBlinkRight": {
+   "all of the skin": 140,
+   "the lips box": 0,
+   "the -x end": 0,
+   "the +x end": 0
+  },
+  "eyeSquintLeft": {
+   "all of the skin": 131,
+   "the lips box": 0,
+   "the -x end": 0,
+   "the +x end": 0
+  },
+  "eyeSquintRight": {
+   "all of the skin": 146,
+   "the lips box": 0,
+   "the -x end": 0,
+   "the +x end": 0
+  },
+  "eyeWideLeft": {
+   "all of the skin": 55,
+   "the lips box": 0,
+   "the -x end": 0,
+   "the +x end": 0
+  },
+  "eyeWideRight": {
+   "all of the skin": 58,
+   "the lips box": 0,
+   "the -x end": 0,
+   "the +x end": 0
+  },
+  "jawOpen": {
+   "all of the skin": 1382,
+   "the lips box": 436,
+   "the -x end": 127,
+   "the +x end": 121
+  },
+  "mouthFrownLeft": {
+   "all of the skin": 342,
+   "the lips box": 194,
+   "the -x end": 6,
+   "the +x end": 117
+  },
+  "mouthFrownRight": {
+   "all of the skin": 421,
+   "the lips box": 202,
+   "the -x end": 124,
+   "the +x end": 10
+  },
+  "mouthFunnel": {
+   "all of the skin": 1009,
+   "the lips box": 429,
+   "the -x end": 123,
+   "the +x end": 119
+  },
+  "mouthLeft": {
+   "all of the skin": 1281,
+   "the lips box": 432,
+   "the -x end": 126,
+   "the +x end": 120
+  },
+  "mouthPressLeft": {
+   "all of the skin": 315,
+   "the lips box": 125,
+   "the -x end": 0,
+   "the +x end": 80
+  },
+  "mouthPressRight": {
+   "all of the skin": 354,
+   "the lips box": 141,
+   "the -x end": 100,
+   "the +x end": 0
+  },
+  "mouthPucker": {
+   "all of the skin": 1014,
+   "the lips box": 415,
+   "the -x end": 122,
+   "the +x end": 114
+  },
+  "mouthSmileLeft": {
+   "all of the skin": 773,
+   "the lips box": 274,
+   "the -x end": 42,
+   "the +x end": 122
+  },
+  "mouthSmileRight": {
+   "all of the skin": 847,
+   "the lips box": 298,
+   "the -x end": 125,
+   "the +x end": 50
+  },
+  "mouthStretchLeft": {
+   "all of the skin": 274,
+   "the lips box": 141,
+   "the -x end": 2,
+   "the +x end": 99
+  },
+  "mouthStretchRight": {
+   "all of the skin": 301,
+   "the lips box": 131,
+   "the -x end": 100,
+   "the +x end": 0
+  },
+  "noseSneerLeft": {
+   "all of the skin": 832,
+   "the lips box": 235,
+   "the -x end": 25,
+   "the +x end": 119
+  },
+  "noseSneerRight": {
+   "all of the skin": 892,
+   "the lips box": 235,
+   "the -x end": 121,
+   "the +x end": 26
+  },
+  "viseme_CH": {
+   "all of the skin": 1008,
+   "the lips box": 423,
+   "the -x end": 120,
+   "the +x end": 118
+  },
+  "viseme_DD": {
+   "all of the skin": 507,
+   "the lips box": 307,
+   "the -x end": 105,
+   "the +x end": 107
+  },
+  "viseme_E": {
+   "all of the skin": 954,
+   "the lips box": 400,
+   "the -x end": 123,
+   "the +x end": 119
+  },
+  "viseme_FF": {
+   "all of the skin": 589,
+   "the lips box": 273,
+   "the -x end": 84,
+   "the +x end": 81
+  },
+  "viseme_I": {
+   "all of the skin": 985,
+   "the lips box": 404,
+   "the -x end": 126,
+   "the +x end": 122
+  },
+  "viseme_O": {
+   "all of the skin": 1120,
+   "the lips box": 432,
+   "the -x end": 124,
+   "the +x end": 122
+  },
+  "viseme_PP": {
+   "all of the skin": 555,
+   "the lips box": 291,
+   "the -x end": 107,
+   "the +x end": 94
+  },
+  "viseme_RR": {
+   "all of the skin": 893,
+   "the lips box": 403,
+   "the -x end": 110,
+   "the +x end": 113
+  },
+  "viseme_SS": {
+   "all of the skin": 869,
+   "the lips box": 384,
+   "the -x end": 125,
+   "the +x end": 118
+  },
+  "viseme_TH": {
+   "all of the skin": 695,
+   "the lips box": 371,
+   "the -x end": 116,
+   "the +x end": 117
+  },
+  "viseme_U": {
+   "all of the skin": 1145,
+   "the lips box": 417,
+   "the -x end": 118,
+   "the +x end": 119
+  },
+  "viseme_aa": {
+   "all of the skin": 1037,
+   "the lips box": 414,
+   "the -x end": 125,
+   "the +x end": 122
+  },
+  "viseme_kk": {
+   "all of the skin": 524,
+   "the lips box": 343,
+   "the -x end": 112,
+   "the +x end": 111
+  },
+  "viseme_nn": {
+   "all of the skin": 272,
+   "the lips box": 235,
+   "the -x end": 90,
+   "the +x end": 85
+  },
+  "mouthLowerDownLeft": {
+   "all of the skin": 146,
+   "the lips box": 145,
+   "the -x end": 15,
+   "the +x end": 75
+  },
+  "mouthLowerDownRight": {
+   "all of the skin": 165,
+   "the lips box": 164,
+   "the -x end": 81,
+   "the +x end": 17
+  },
+  "mouthUpperUpLeft": {
+   "all of the skin": 543,
+   "the lips box": 197,
+   "the -x end": 18,
+   "the +x end": 110
+  },
+  "mouthUpperUpRight": {
+   "all of the skin": 652,
+   "the lips box": 202,
+   "the -x end": 119,
+   "the +x end": 18
+  }
+ },
+ "rowsInAll": {
+  "all of the skin": 25545,
+  "the lips box": 9619,
+  "the -x end": 3025,
+  "the +x end": 2911
+ },
+ "bytesAt14ARow": {
+  "all of the skin": 357630,
+  "the lips box": 134666,
+  "the -x end": 42350,
+  "the +x end": 40754
+ },
+ "bytesAt5ARow": {
+  "all of the skin": 127725,
+  "the lips box": 48095,
+  "the -x end": 15125,
+  "the +x end": 14555
+ }
+}
