@@ -1,0 +1,35 @@
+line16_before_note1.txt -- the forecasts of line16_before_words.txt and line16_before2_words.txt against the reads, written 1:19:24 AM MT,
+Friday December 11, by /root/vince_head_second. The prints: not_met_table.line16_before.print.txt (25 lines) and
+not_met_table.line16_before2.print.txt (25 lines); each 0.2 s, peak 64 MB, exit 0; root 1,670 MB before and after both; the copy of the
+older film lay in /dev/shm and is deleted (the print's last line); clone status 0 lines; the game tree's status as before (2 lines,
+my two untracked files) and its film's blob the same after. Every number MEASURED by those prints. lip_shade.py was not run; no draw,
+no test, no bar. No word on how anything reads to the eye.
+SAID of the tool's second form: its headings say "the placed film" and its lines W1 to W4 judge the FIRST words' forecast for the
+placed film; on another film they are not this read's forecast. In line16_before2.print the tool's own "W1 WRONG, W2 WRONG, W4 WRONG"
+mean only that the older film does not read as the placed one. The forecasts X and Y are judged here.
+
+THE THREE FILMS MY CLONE'S HISTORY HOLDS (git log on the film's path: 3 commits), point 5830 by lip_shade.py's rule as it stands:
+ film (commit)                         | jawOpen's move in y | kept | the rule gives | its colour     | S   | S at an unshaded colour
+ 72111dd2 (4a8d41e8)                   | -4.060              | yes  | 1              | (157, 52, 44)  | 422 | 0
+ ce2108cb (0db74d3a, "rest lips close")| -3.772              | no   | the factor     | (157, 52, 44)  | 423 | 1 (5830)
+ 4bcaaff2 (85a2bb58, "lower four")     | -3.772              | no   | the factor     | (157, 52, 44)  | 423 | 1 (5830)
+ The limit is -4.0 thousandths. Its place in y: -105.75 on the first, -105.89 on the two later. Its neighbours 5831 and 27805 moved
+ too (-3.446 to -3.142; -3.416 to -3.136); 5529, 5530, 5801, 5816 did not.
+
+FORECAST AGAINST THE READ.
+ X1 (28,273 points on the film before): HELD.  X2 (the rule gives 5830 the factor there too; colour (157, 52, 44)): HELD.
+ X3 (its move within 0.05 of -3.772): -3.772. HELD.  X4 (S 423, 422 at the two colours): HELD.
+ Y1 (28,273 points on the film at 4a8d41e8): HELD.
+ Y2 (there the rule does NOT give 5830 the factor; colour (157, 52, 44); the step is "rest lips close"): 5830 is KEPT there (move
+    -4.060, under the limit by 0.060: a margin, said as a margin). HELD.
+ Y3 (there no point of S holds an unshaded colour): S 422, all at (13, 4, 4) or (20, 20, 20). HELD: by the rule's own sets the tool
+    would change no point of that film that is not shaded already. (That it "gives that film back" byte for byte is NOT measured:
+    the tool was not run, and shaded points multiplied again would change; the bar P2's own way of reading is partD's.)
+
+WHAT IT MEASURES. The step that left line 16 NOT MET is the one between the films of 4a8d41e8 and 0db74d3a: the trial "rest lips
+close" (the lead's B5185 by that commit's subject). It changed point 5830's jawOpen move from -4.060 to -3.772 (and its place in y by
+-0.14), across the rule's limit of -4.0, and left its colour as it was. "lower four" changed nothing of this. line16_rule_note1's
+"RECKONED ... which step: UNKNOWN" is closed: MEASURED. Whether "rest lips close" was meant to move jawOpen's moves of such points
+is not read here (its own words and records: not opened).
+WHAT IT DOES NOT CHANGE. Line 16 stays NOT MET on film by name, by one point (5830); rough equal. No make is ordered; the placed pair
+stays 85a2bb58.
