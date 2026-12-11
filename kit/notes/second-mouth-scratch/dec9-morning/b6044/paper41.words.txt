@@ -1,0 +1,8 @@
+paper41, words before the run. The second mouth's builder, Dec 10, 2026. B6067 (6): on paper and by files, no make, no draw, no bar.
+(a) The LEFT end's px at ticks 71 and 100 on the base's film 1b847a62: the old rule with the box (box38's bounds), the px at x of 600 or under, by triangle of the piece:
+    how many px, how many of them have a skin's back before the piece (held by the turned copy in the stills, so not on the list), how far behind the skin's front lies, and
+    which skin triangles. Then a line from the eye through each such triangle's middle, as line35 prints it, and whether the middle lies behind a skin's face.
+(b) The piece of 3 px outside the opening at the frame's right at tick 100 on A20 34a065c5 (the dots row's 709,365 and 708,366): the pose by files (the base's kept pose plus
+    the file's change, as line39), a line from the eye through the middle of each px of x 705 to 712, y 362 to 369: the nearest triangle the STILLS draw (skin either way round,
+    the piece and teeth where they face the eye) and the nearest by FRONTS ALONE, with what lies behind. The same px on the base, beside it.
+TOOL: paper41.py, line39.py's pose and line, with the targets taken from the count and from named px. FORECAST: I do not know the triangles of (b). Time under 1 minute.

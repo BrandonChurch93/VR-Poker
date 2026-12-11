@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""SCRATCH paper41.py <label> <film glb> <tick> left|px:<x0>,<x1>,<y0>,<y1> (B6067 (6)): see paper41.words.txt. line39.py's pose (the base's kept pose plus the named file's
+change at rest and per shape times the tick's weight) and line35's line. Reads; writes nothing but a temp record. By files; no bar; no draw."""
+import sys, os, json, base64, subprocess, numpy as np
+sys.path.insert(0, '/tmp/t2d/gl'); import glbio
+dec = lambda b, ty: np.frombuffer(base64.b64decode(b), ty); enc = lambda a: base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
+label, what, tick, mode = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+g, b = glbio.load('/tmp/s113/base.film.glb'); D = glbio.read_draw(g, b, 'head'); P0 = D['attrs']['POSITION'].astype(float).reshape(-1, 3); T0 = [t.reshape(-1, 3) for t in D['targets']]; names = D['names']
+Wt = json.load(open('/tmp/l37/w.json')); assert Wt['names'] == names
+g1, b1 = glbio.load(what); D1 = glbio.read_draw(g1, b1, 'head'); P1 = D1['attrs']['POSITION'].astype(float).reshape(-1, 3); T1 = [t.reshape(-1, 3) for t in D1['targets']]
+assert P1.shape == P0.shape and len(T1) == len(T0) and D1['names'] == names
+J = json.load(open(f'/tmp/l31/keep_film/film.pose.on.{tick}.json')); heads = [m for m in J['meshes'] if m.get('part')]
+hp = lambda m: int((dec(m['part'], np.float32).round().astype(int)[dec(m['index'], np.uint32).reshape(-1, 3)] != 0).all(1).sum()); m = max(heads, key=hp)
+M = np.array(m['matrixWorld']).reshape(4, 4).T; w = np.array(Wt[str(tick)]['w']); dH = (P1 - P0) + sum(w[i] * (T1[i] - T0[i]) for i in range(len(names))); dW = dH @ M[:3, :3].T
+P = dec(m['world'], np.float32).reshape(-1, 3).astype(float) + dW; I = dec(m['index'], np.uint32).reshape(-1, 3).astype(int); part = dec(m['part'], np.float32).round().astype(int)
+for mm_ in J['meshes']:
+    if mm_.get('part') and len(dec(mm_['world'], np.float32)) == 3 * len(P): mm_['world'] = enc((dec(mm_['world'], np.float32).reshape(-1, 3).astype(float) + dW).astype(np.float32))
+teeth = [(t['name'], dec(t['world'], np.float32).reshape(-1, 3).astype(float), dec(t['index'], np.uint32).reshape(-1, 3).astype(int)) for t in J['meshes'] if t['name'] in ('teeth_upper', 'teeth_lower')]
+pt = part[I]; skin = (pt == 0).all(1); piece = (pt != 0).all(1); A, B, C = P[I[:, 0]], P[I[:, 1]], P[I[:, 2]]
+eye, aim = np.array(J['eye'], float), np.array(J['aim'], float); f = aim - eye; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f); t = np.tan(np.radians(J['fov']) / 2); Wd, Ht = J['W'], J['H']
+def cross(o, d, A, B, C):
+    e1, e2 = B - A, C - A; p = np.cross(d, e2); det = (e1 * p).sum(1); ok = np.abs(det) > 1e-18; inv = np.where(ok, 1 / np.where(ok, det, 1), 0); tv = o - A
+    uu = (tv * p).sum(1) * inv; qv = np.cross(tv, e1); vv = (qv @ d) * inv; tt = (e2 * qv).sum(1) * inv; e = 1e-7
+    return np.nonzero(ok & (uu >= -e) & (vv >= -e) & (uu + vv <= 1 + e) & (tt > 0))[0], tt
+def line(d, own=()):
+    hit, tt = cross(eye, d, A, B, C); rows = []
+    for k in hit: n = np.cross(B[k] - A[k], C[k] - A[k]); rows.append((tt[k], 'skin' if skin[k] else 'piece' if piece[k] else 'mixed', bool((n @ d) < 0), int(k)))
+    for nm, TP, TI in teeth:
+        h2, t2 = cross(eye, d, TP[TI[:, 0]], TP[TI[:, 1]], TP[TI[:, 2]])
+        for k in h2: n = np.cross(TP[TI[k, 1]] - TP[TI[k, 0]], TP[TI[k, 2]] - TP[TI[k, 0]]); rows.append((t2[k], nm, bool((n @ d) < 0), -1))
+    rows.sort(); return [x for x in rows if x[0] - rows[0][0] < .04] if rows else []
+def say(rows, own=()):
+    if not rows: return 'nothing crossed'
+    return ' | '.join(f"{'>> ' if k in own else ''}{kind}'s {'face' if fr else 'back'} {k if k >= 0 else ''} +{1000 * (tt_ - rows[0][0]):.2f}" for tt_, kind, fr, k in rows[:9])
+pxdir = lambda x, y: (lambda v: v / np.linalg.norm(v))(f + r * ((x - Wd / 2) / (Ht / 2) * t) + u * ((Ht / 2 - y) / (Ht / 2) * t))
+print(f'== {label}: {os.path.basename(what)}, tick {tick}; points moved against the base\'s kept pose: {int((np.linalg.norm(dW, axis=1) > 1e-7).sum())}')
+if mode == 'left':
+    kept = [list(map(int, p)) for p in J['px']]; seen = {tuple(p) for p in kept}; xs = [p[0] for p in kept]; ys = [p[1] for p in kept]
+    J['px'] = kept + [[x, y] for x in range(min(xs) - 25, max(xs) + 26) for y in range(min(ys) - 25, max(ys) + 26) if (x, y) not in seen]
+    tmp = f'/tmp/l41/tmp.{os.getpid()}.json'; json.dump(J, open(tmp, 'w'))
+    o = json.loads(subprocess.run(['python3', '-B', '/tmp/l33/tree/pipeline/mouth/piece_before_skin.py', tmp], capture_output=True, text=True, check=True).stdout); os.remove(tmp)
+    L = [p for p in o['at'] if p['mm'] < 50 and p['x'] <= 600]; by = {}
+    for p in L: by.setdefault(p['triangle'], []).append(p)
+    print(f" the LEFT end by the old rule with the box: {len(L)} px; on the list {sum(1 for p in L if (p['x'], p['y']) in seen)}; by what the stills draw {sum(1 for p in L if not p['backBefore'])}; px x {min(p['x'] for p in L)}..{max(p['x'] for p in L)}, y {min(p['y'] for p in L)}..{max(p['y'] for p in L)}")
+    for k, ps in sorted(by.items()):
+        mmv = [p['mm'] for p in ps]; sk = sorted({p['skin'] for p in ps}); rows = P[I[k]]; mid = rows.mean(0); d = mid - eye; d /= np.linalg.norm(d); ln = line(d); own_t = [x[0] for x in ln if x[3] == k]
+        before = [1000 * (own_t[0] - x[0]) for x in ln if x[1] == 'skin' and x[2] and own_t and x[0] < own_t[0] - 2e-5]
+        print(f" triangle {k} (points {I[k].tolist()}, parts {pt[k].tolist()}): {len(ps)} px, {sum(1 for p in ps if p['backBefore'])} with a skin's back before it, {sum(1 for p in ps if p['back'])} with a back between; the skin's front {min(mmv):.2f} to {max(mmv):.2f} mm behind, triangles {sk[:8]}{' ...' if len(sk) > 8 else ''}")
+        z = (mid - eye) @ f; print(f"   its middle, px {Wd / 2 + ((mid - eye) @ r) / z / t * (Ht / 2):.1f},{Ht / 2 - ((mid - eye) @ u) / z / t * (Ht / 2):.1f}: {say(ln, {k})}")
+        print(f"   the middle is {'BEHIND a skin face by %.2f mm' % max(before) if before else 'NOT behind a skin face'}")
+else:
+    x0, x1, y0, y1 = map(int, mode[3:].split(','))
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            ln = line(pxdir(x + .5, y + .5)); st = next((q for q in ln if q[1] == 'skin' or q[2]), None); fr = next((q for q in ln if q[2]), None)
+            nm = lambda q: 'nothing' if q is None else f"{q[1]}'s {'face' if q[2] else 'back'} {q[3] if q[3] >= 0 else ''}".strip()
+            if (st and st[1] == 'piece') or (fr and fr[1] == 'piece'): print(f" px {x},{y}: the stills draw {nm(st)}; fronts alone {nm(fr)}; the line: {say(ln)}")
