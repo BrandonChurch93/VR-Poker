@@ -1,0 +1,24 @@
+line16_point_words.txt -- words and a forecast, written 1:08:58 AM MT, Friday December 11, by /root/vince_head_second, BEFORE any tool of it
+exists. LINE 16 (bar P2 of pair_before_shade: lip_shade.py gives the film file back; NOT MET on film by one point, partD). It closes
+partD's "which point it is today is not read here". By the PLACED FILM FILE ALONE, read only (public/assets/men/vince-head.film.glb,
+blob 4bcaaff2...): no make, no run of lip_shade.py, no draw, no test; nothing written but the print; no bar made, moved or reworded;
+line 16 stays as it reads. No word on how anything reads to the eye.
+
+THE READ (a tool to be written after this push and pushed before its run; under the cap; SIZED: one read of a file of 9,989,532 B and
+sums on its points, far under 3,000,000 kB; shade_sum.py's head loads the same file and more within 296 MB by line9_changed's print).
+ (1) the three bytes at the 1-based places 1008985 to 1008987 of the placed film, as numbers;
+ (2) which accessor of the file holds those places, of which mesh and node, which attribute, and which point (index) it is;
+ (3) that point's place in the file's own axes (thousandths), its colour whole, and the count of the points of that mesh that share
+     its place (twins);
+ (4) the points that share a triangle with it or with a twin: how many, and their colours (how many hold (13, 4, 4), how many
+     another colour);
+ (5) over the mesh: how many points hold exactly (13, 4, 4) in the three colour bytes; the least distance from this point to one that
+     does; and the point's distance from the mean of those points.
+ Why lip_shade.py shades it and the placed film does not is NOT read here (that is the tool's rule against the file's history).
+
+FORECAST (written now; nothing read):
+ T1. The three bytes are 157, 52, 44 (partD: octal 235, 64, 54).
+ T2. They lie in COLOR_0 of the head's skin mesh, and the point's index is NOT 5830 (the list named 5830 on the film before; the
+     film file changed since by "lower four").
+ T3. At least one point that shares a triangle with it (or with a twin) holds (13, 4, 4).
+ T4. The mesh holds 422 points of (13, 4, 4) (partD: "the placed film holds shaded 422").
