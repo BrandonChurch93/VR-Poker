@@ -57,7 +57,16 @@
 // whose count is 0 gets no row. The rows (`SEEDS_MORE`, a loop of its own after the four that stand, none of which
 // is touched) ask what the three seed rows ask and ONE LINE MORE: the join's read is made on more than 0 ticks of
 // that night, so a night that moves to 0 fails by name and does not stand as a pass that reads no join.
-// NOT SEEN RED: the four have not been read with the hold out of his man.ts; UNKNOWN whether they would fail there.
+// SEEN RED WITH THE HOLD OUT (the lead's B6029 (5) and B6036 (2), Dec 10, 2026; MEASURED 9:19 to 9:28 PM MT on
+// 1e3f3b1f, the four rows alone by name, the hold's line in his man.ts made `heldJoinTick = joinTick` in the
+// working tree alone and put back byte for byte after; never committed): 4 failed. His body makes the join's read
+// on the same 112, 376, 124 and 420 ticks; on 112, 228, 124 and 324 of them his body and his sum ask his face for
+// different ticks (0 with the hold), and that line fails each row. Ticks apart on the whole night: 112 in 1 run
+// (seed 1), 228 in 3 (seed 5), 124 in 1 (seed 7), 384 in 5 (seed 1988). The shoulders' yaw between the joins: 0.
+// NOT READ with the hold out: the rows of seeds 3, 2 and 1987 and the row of the three together (skipped by name
+// in that read; the seed-3 row was seen red on e965d5e7, above).
+// UNKNOWN, not traced: why 60 of seed 1988's 384 ticks apart are not ticks the wrap counts as the join's read; why
+// on seeds 5 and 1988 his body and his sum ask alike on 148 and 96 ticks of the join's read with the hold out.
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
