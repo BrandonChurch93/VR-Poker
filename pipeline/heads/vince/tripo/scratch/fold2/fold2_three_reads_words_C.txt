@@ -1,0 +1,34 @@
+fold2_three_reads_words_C.txt -- words, list of points and forecast for the third read in memory of the lead's B6190 (3) (5:46 AM MT,
+Dec 11, 2026): the rim's own line. Written by /root/vince_head_second after reads A and B (prints at commits 7f9a5944 and 92c34a27)
+and BEFORE read C runs. The lead's word for moving these points in memory is in B6190 (3); they are written to no file.
+
+THE LIST OF POINTS (B6167 (2)), as printed by read A with nothing moved, and the same lines as fold2_three_reads_C_list.txt:
+  6 points of the rim, each raised along the head's own up by its rise in mm:
+  5880 0.8311 | 5938 0.2473 | 6009 0.8311 | 6455 0.0821 | 6456 0.4372 | 6470 0.4372
+  None of the 6 is among the 98 moved points of the trial or among the 21 (read A's print). The tool reads the list file and stops,
+  moving nothing, if it is not its own list point for point and rise for rise.
+  A rise is the greatest need of the fold points whose rim pieces hold the point; a need is a fold point's height over the rim at
+  the tip's place less 0.48 mm.
+
+WHAT IS READ, by fold2_three_reads_2.py C (pushed at a5a7800b, not changed): the form with the 21 points at the tip's place, the
+  other 77 moved points as the trial, and the 6 raised. The rise is laid as the trial's drop was laid: on the two stretch shapes'
+  carrier. Read: P1's rim row and line 10's two rows by the sum's own line(); the 13 points' heights over the rim; line 8's row B;
+  the teeth px in H1's two boxes at the close camera; the stored min and max of the two stretch shapes for the 6 points and how
+  many rows a file would have to add. A rise that would leave a stored min or max is NOT made and the point and distance are
+  printed (B6120 (3)).
+
+NO BAR IS REWORDED. H1 (box 1 at 1 or under and box 2 at 3 or under) and H2 (the rim row 0 of 134 over 0.5 mm) stand as worded;
+  the print lays its numbers against them and no more. Line 8 stays NOT MET by name whatever it reads. Nothing is made, drawn,
+  placed, named, offered or laid; no file goes to root.
+
+FORECAST C, written before the run:
+  - the rim row: 0 of 134 over, highest 0.48 mm (a margin of 0.02 mm to the bar, not room).
+  - teeth px at the middle: box 1 at 1 or under, box 2 at 3 or under.
+  - line 10's front row: IN BAND, less sure than the rest (the trial as made stood 0.003 inside); the seat row AT OR UNDER the cap.
+  - line 8's row B, greatest: between 71.6 and 73.5, under 75.0.
+  - the stored min and max: every one of the 6 rises inside; rises not made: 0; rows a file would have to add: 0 to 6 a shape.
+  - what I hold least sure: line 10's front row and line 8.
+  Cost forecast: 60 to 105 s, peak memory under 450 MB, root moves by no more than 2 MB, no file but the print in /dev/shm.
+
+NOT READ by C, and said in its print: what the raised rim does to the lips' line in a still, at rest or in any other face; the
+  seat; other ticks; the rough head; the light; the head's tests; the film's bytes; how any of it reads to the eye.
