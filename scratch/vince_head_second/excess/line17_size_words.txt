@@ -1,0 +1,18 @@
+line17_size_words.txt -- words and a forecast, written 1:06:26 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the read. It
+closes the "how many draws: UNKNOWN (not sized)" of needs_sheet_note1.txt for LINE 17 (lid_fold_drawn.json). By files alone, a few
+lines of shell (ls, wc, grep -n, git hash-object) on the scripts that the record's readers are, in my clone: no script of them is RUN,
+no make, no draw, no test, no fetch; no bar; nothing asked. The scripts are the head builder's and the light's builder's; I change none.
+
+THE READ. For pipeline/heads/vince/tripo/fold_plain.sh, his_drawers.py, lid_top_drawn.py and any no_look.sh that the clone holds:
+ (1) the file's blob and its count of lines, in my clone and in my game tree (the same or not);
+ (2) by grep, the lines that start a page or a draw (chrome, playwright, vite, node, npm, npx), the lines that name stills or ticks,
+     and the lines that WRITE (a path with pipeline/look/bench, ">", "open(", "write", "save"), each with its number, cut at 200
+     characters by the print (said there);
+ (3) from those lines, by my reading: how many stills a read of line 17's two rows takes, on which tiers, in which tree, and whether
+     it writes into the tracked folder pipeline/look/bench (the lead's B6083 (4)).
+
+FORECAST (written now; nothing read):
+ S1. fold_plain.sh starts a page (one of the six words above is in it) and is not a sum on kept stills alone.
+ S2. The stills it takes are 12 or more (the rows file holds cells for two tiers, at least two ticks' names and two eyes).
+ S3. At least one of the scripts writes into pipeline/look/bench (the three rows files stand there).
+ If the scripts cannot be read to a number of stills by grep alone, I say NOT SIZED and why, and guess nothing.
