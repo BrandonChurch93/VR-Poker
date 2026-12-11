@@ -1,0 +1,39 @@
+pins_meaning_note1.txt -- dated note, written 1:59:52 AM MT, Friday December 11, by /root/vince_head_second, after reading
+not_met_table.pins_meaning.print.txt (51 lines, 7,442 B) and not_met_table.pins_meaning2.print.txt (18 lines, 2,070 B) whole on
+screen, and shape_pins.py (33 lines), the first 14 lines of shape_pins_points.py and the test's lines 1016 to 1029, 1041, 1100 to
+1114 and 1123 to 1129 on screen, all in earlier commands. It stands beside p1_make_paper.txt and its notes 1 to 3 (not reworded).
+It rules nothing and proposes nothing. Nothing was run but the pin tool's own function pins() (imported, writing nothing).
+
+READ (MEASURED on the clone at 85a2bb58).
+ 1. A pin is the sha256 of ONE shape's moves: three little-endian float32 a point, every point of the head's draw (shape_pins.py's
+    own words and its function pins()). The file holds 68 pins for the film (28,273 points) and 68 for the rough (7,439 points);
+    pairBefore 0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157; theMendNames [].
+ 2. The placed pair's shapes hashed by that function: film 68 of 68 the same as the pin file's, rough 68 of 68 the same;
+    mouthStretchLeft and mouthStretchRight the same on both tiers.
+ 3. The test row at line 1018 has three ways: (1) line 1022 returns if asset.generator does not end with fit_head.py; (2) line
+    1041, if a mesh carries extras.mouthInside: point by point through shape_pins.points.json, returning at line 1101; (3) else the
+    hash loop of lines 1103 to 1107 and the expects of lines 1146 to 1148. The placed film and rough: generator
+    pipeline/heads/vince/tripo/fit_head.py, no mesh with extras.mouthInside: way (3) on both tiers.
+ 4. shape_pins.py's own words on its use: "Run after a pair is named, on that pair, with the names of the shapes the next mend
+    is to change." It writes shape_pins.json whole: pairBefore, theMendNames and both tiers' pins.
+ 5. shape_pins.points.json: "pairOf" and "pairBefore" both 0db74d3a...; withinM 1e-05; way (2)'s line 1043 holds its
+    shapePinsSha256 to the sha256 of shape_pins.json as it lies in the tree, and line 1044 its shapes to the pin's that the mend
+    does not name.
+
+FORECAST AGAINST READ.
+ M1 (one shape, every point): HELD.
+ M2 (the row hashes each shape and holds all that theMendNames does not name; [] in the file): HELD for way (3), which the placed
+    pair takes; my words did not know of ways (1) and (2).
+ M3 (the placed film's two shapes hash to the pin's): HELD, and read on the rough too.
+ M4 (a rough pin: UNKNOWN to me): the file holds both tiers.
+ The second read's forecast (way (3) on both tiers): HELD. So the forecast of the paper's notes 1 and 3 (a film with other moves
+ in mouthStretchLeft and mouthStretchRight reads red at line 1146 while theMendNames is []) stands AS A FORECAST; nothing run.
+ Sizes: the first print "under 6 kB": 7,442 B, MISSED. Memory under 200 MB: 86, held; time under 5 s: 0.5 s, held. The second
+ print under 3 kB: 2,070 B, held; its memory: NOT PRINTED by me, UNKNOWN. Root 1,666 to 1,667 MB by the prints' own lines.
+
+RECKONED FROM THE FILES, NOT RUN, for the paper's question of the pin: by item 4 the tool's own way to let a mend of two shapes
+past line 1146 is its run over the pair with the two names. Run over the placed pair that would write pairBefore anew, theMendNames
+with two names, and by item 2 the same 136 hashes. By item 5 a head with a mouth fitted over it (way (2)) then reads
+shape_pins.points.json against the new shape_pins.json at lines 1043 and 1044: red there unless shape_pins_points.py is run too.
+Whether a pin file written again with two names is "a pin moved" in the words of B5912 (7): the lead's to rule; I name no make.
+NOT READ: the rest of shape_pins_points.py and of way (2); who else reads the two pin files (no grep of the tree run for it).
