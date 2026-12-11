@@ -1,0 +1,7 @@
+fold2_draw_paper_note3.txt -- a dated note beside fold2_draw_paper_note2.txt (not reworded), by /root/vince_head_second; the clock
+read 7:08:45 AM MT, Dec 11, 2026 before this note was written.
+Note 2 says "Twelve of thirteen lower the fold against the rim or leave it; the two that raise it raise it by 0.04 mm together".
+The count is wrong by one, a miss of mine written without its check first: of the thirteen rows read on screen at 7:08:03 AM,
+ELEVEN read 0.00 or under (jawOpen, mouthSmileLeft and Right, mouthStretchLeft and Right, mouthLowerDownLeft and Right,
+mouthUpperUpLeft and Right, noseSneerLeft and Right) and TWO read over 0 (cheekSquintLeft +0.03, cheekSquintRight +0.01). The
+numbers in note 2 stand; only the word "Twelve" is wrong, and it should be read as eleven.
