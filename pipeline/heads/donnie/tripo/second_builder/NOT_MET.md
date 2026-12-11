@@ -4840,3 +4840,23 @@ each unchanged, on the film ecafd11e and RHF5's float32 record (rhf5/ear_rhf5_fl
 (over 0.1, 0.25, 0.5, 1.0 mm) and the outline's px that come or go; the px toward his or from it. Those readers' box is
 the hairline's box, so their "in the box" numbers say nothing of the ears and are not quoted; their numbers over the whole
 picture are. They name no bar and word no rule. Counts in memory; the film read, not written; no film byte changes.
+
+## 8:22 PM MT, Dec 10: job 1185 READ (211 s): the film ears: the px RHF5 changes from the seat; from the seat the changed px read FARTHER from his in the middle; NO build
+
+Reports: second_builder/rhf5/ear_rhf5_px_from_the_seat.json, ear_rhf5_px_toward_his.json and logs (tools at 4fc7850bf;
+film ecafd11e read, not written). Counts in memory on RHF5's float32 record; seat reads 26.3; 13.3; 26.3 mirrored; 13.3
+mirrored. MEASURED by the tools' prints, over the whole picture (the readers' box is the hairline's; not quoted):
+- Outline px that came / went: 0 / 0 in all four.
+- Px whose depth changes by over 0.25 mm: 161; 657; 0; 3. Over 1 mm: 40; 184; 0; 0. Greatest change 2.486; 2.611;
+  0.219; 0.292 mm.
+- Of those over 0.25 mm, toward his / from his: 75 / 86; 310 / 347; 0 / 0; 2 / 1. Over 1 mm: 24 / 16; 109 / 75; none;
+  none. Over 2 mm: 9 / 0; 41 / 0; none; none.
+- The middle mm from ours to his over the px that change by over 0.25 mm, standing then with the moves: 0.41 to 0.79 at
+  26.3; 0.42 to 0.80 at 13.3. Over 1 mm: 1.13 to 1.33; 1.10 to 1.30. Over 2 mm: 3.56 to 1.33; 5.00 to 2.69.
+What this says, by the counts alone: RHF5 meets its five bars, and it brings the 9 and 41 px that change by over 2 mm
+toward his; but of all the px it changes by over 0.25 mm more go from his than toward (86 against 75; 347 against 310),
+and their middle distance to his rises (0.41 to 0.79 mm; 0.42 to 0.80 mm). The five bars do not count that. From the
+mirrored seat almost no px changes (0 and 3 over 0.25 mm).
+So RHF5 is NOT offered for a build by me: a trial that reads under the standing head on a read does not place (B4920),
+and this read, though it is no row, reads the changed px farther from his. The film ears stay NOT MET by name on ecafd11e,
+not mended. No bar moved; no film byte changed. UNKNOWN: what a reader sees at 1x (161 px change by over 0.25 mm at 26.3).

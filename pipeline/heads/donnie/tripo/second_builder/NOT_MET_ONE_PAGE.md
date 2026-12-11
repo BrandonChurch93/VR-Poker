@@ -110,6 +110,9 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    and 429 against 429, room 0). The writer without --out: 176 bytes would differ. Worded in
    FILM_EARS_RULE_RHF5_WORDS_BARS_FORECAST.md. A count, not a file; what a reader sees: UNKNOWN. Not built: a build
    would change film bytes (B5784); the lead's to rule.
+   Counted since (job 1185, 8:22 PM): from the seat RHF5 changes 161 and 657 px by over 0.25 mm (26.3; 13.3); more go from
+   his than toward (86 against 75; 347 against 310) and their middle distance to his rises (0.41 to 0.79 mm; 0.42 to
+   0.80 mm); the five bars do not count that. RHF5 is NOT offered for a build by me.
 6. THE FOUR ROUGH LIDS ROWS (B2892 (2), B2902 (1)). The eye at the picture's left shows on rough 1.163, 1.180, 1.155, 1.147 of
    film's ball px; the bar is 0.9 to 1.1. B5258: film moves toward the copy, rough is not moved toward film; the ONE trial is
    spent (e1). A build: the film's lower lid toward the copy. Risk: film bytes; the rows' other eye (1.016 to 1.065, inside).

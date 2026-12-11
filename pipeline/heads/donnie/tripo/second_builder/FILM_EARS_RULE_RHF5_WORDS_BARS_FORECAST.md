@@ -35,9 +35,13 @@ The writer without --out: 22 rows, 176 bytes would differ; the accessor's min an
 
 ## What it risks, what is UNKNOWN
 - 14 of the 16 seat cells stand AT their bars (room 0); two fall. A drawer's fill is not this reader's places every 0.25 mm.
-- 14 of the 16 cells of px over 3 mm read as standing. How many px change by less was not counted when this was written
-  (job 1185 counts it); whether any reader sees a difference at 1x is UNKNOWN (B3311: a difference no reader sees at 1x
-  is not a step).
+- 14 of the 16 cells of px over 3 mm read as standing. Counted since (job 1185, 8:22 PM; seat 26.3; 13.3): px whose depth
+  changes by over 0.25 mm 161; 657 (mirrored 0; 3); outline px came 0, went 0. Of them toward his / from his 75 / 86;
+  310 / 347; their middle distance to his RISES, 0.41 to 0.79 mm and 0.42 to 0.80 mm. The px that change by over 2 mm
+  (9; 41) all go toward his. The five bars do not count this. Whether any reader sees a difference at 1x is UNKNOWN
+  (B3311: a difference no reader sees at 1x is not a step).
+- By that read the second builder does NOT offer RHF5 for a build (B4920 in its sense: it reads the changed px farther
+  from his than the standing film does).
 - The film's bars on points, bytes and draws, the unit rows and the page's rows on both drawers are not read by a count.
 - The mouth's builder and the faces' owner would have to be told of a film head file (B4077; ONE PATH) if one is laid.
 
