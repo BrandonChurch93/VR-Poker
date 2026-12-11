@@ -1,0 +1,11 @@
+import json,sys
+def load(n): return json.load(open(f'/tmp/b6301/bytes_{n}.json'))
+def line(r): return (r['tick'],r['key'],r['w'],r['h'],r['sha'])
+def cmp(a,b):
+    A=load(a); B=load(b); ra=A['rows']; rb=B['rows']
+    same=sum(1 for x,y in zip(ra,rb) if line(x)==line(y))
+    first=next((i for i,(x,y) in enumerate(zip(ra,rb)) if line(x)!=line(y)),None)
+    ms=lambda R: sum(r['ms'] for r in R)/max(1,len(R))
+    print(f"{a} against {b}: cards {len(ra)} and {len(rb)}; equal line for line {same}; first unequal {first}; ticks {A['ticks']} {B['ticks']}; distinct card hashes {len(set(r['sha'] for r in ra))}; sizes {sorted(set((r['w'],r['h']) for r in ra))}; dims {sorted(set(r['dim'] for r in ra))}; mean ms a card {ms(ra):.1f} and {ms(rb):.1f}; kept {json.dumps(B.get('kept'))[:330]} peak {B.get('peakKept')}",
+          "-> EQUAL" if len(ra)==len(rb)==same else "-> NOT EQUAL")
+for a,b in [x.split(':') for x in sys.argv[1:]]: cmp(a,b)

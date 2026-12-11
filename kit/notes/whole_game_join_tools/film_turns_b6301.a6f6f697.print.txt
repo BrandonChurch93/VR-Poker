@@ -508,3 +508,38 @@ ON PAPER ONLY, NOT BUILT, since it is not the form opened: the same kept disc ma
   card's place for a line not yet said (one row or two). It needs the lead's word.
 RUNS: one process at a time, 10 s before each browser read, no build and no read under 1,500 MB, the tip back after with status 0. Nothing named,
   offered or laid; no row, bar or pin changed; no time limit raised.
+
+==== B6359 (3): RESULTS SO FAR, BARS B1, B2, B5, written 11:35:40 AM MT Dec 11 (clock read in its own step; disk 1,841 MB, floor 1,500) ====
+THE TRIAL COMMIT T = e62c57801145d2cc9929d5d0af30f81d16bf11eb, parent the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, branch
+  scratch/whole-game-w3-round-face-kept, pushed; 2 files (git diff --stat tip T: src/ui/cards.ts +50 -10, src/ui/lettering/lettering.ts +67; 117 added,
+  10 taken out). Made without touching a worktree (a tree written from the tip's index with the two files' new blobs), since the tip's tree was being read.
+THE READ BRANCH R = ae7bd3c8dbd0bc06aa2a604fa8ed398c2d5284ed, git merge --no-ff of 5a50d7fc372d070008a6d87dccf36ad9475f8fda and T, no conflict,
+  branch scratch/whole-game-w3-read-on-m2, pushed. Both scratch, named and offered to no one.
+B1  tsc --noEmit on T (the main worktree at T, status 0): exit 0, no line of output. MEASURED. -> MET.
+B2  THE BYTE TEST (b6301/bytes.mts.txt; lists b6301/bytes_list_rough.0743e0b4.txt and bytes_list_film.0743e0b4.txt, 678 lines each). MEASURED:
+    each run: night.first, seed 1987, 216,000 ticks = 3,600 s of the night at 60 ticks a second (the night did not end before), 59,888 captions with a
+    place and 0 without, 678 cards made (272 different pictures), speakers Donnie, Sal, Vince.
+      rough (capital 70 px, cards 1551x401): the tip against the tip 678 of 678 equal; the tip against T 678 of 678 equal.
+      film  (capital 105 px, cards 2327x604 and 2328x604): the tip against the tip 678 of 678 equal; the tip against T 678 of 678 equal.
+    -> MET, within what the test covers. WHAT IT DID NOT COVER, found by the run and not said before: in this night the lamp never goes out, so every
+    card has the dim 1.000, and every card has one height; the kept disc was therefore made once a speaker and never made again. The paths "made again
+    when the dim differs" and "no built face" are not walked by the bar's test. An EXTRA beyond the bar walks them (bytes_extra.mts: each caption of
+    the night's first 120 s made six ways in a row); its result follows below when it has ended.
+    The tree T was read as /tmp/w3tree (the tip's src copied, the two files changed, all else linked to the tip's tree); diff -rq of it against the
+    main worktree at T: 0 lines; git diff tip T outside the two files: nothing.
+B5  MEMORY OF THE KEPT FACES, counted by the trial's own keptRoundBytes() at each card: three discs, never more.
+      rough: box 304x304 each, 1,016,576 B a disc, 3,049,728 B in all, the peak the same.
+      film:  box 455x455 each, 2,277,275 B a disc, 6,831,825 B in all, the peak the same.
+    Beside it each entry holds the face picture's own object, which the page holds already (no copy). MEASURED in node; a page has one tier.
+FORECASTS AGAINST THESE: H1 HELD. H2 HELD. H6 MISSED on both: I said under 0.7 MB a disc on rough and under 1.5 MB on film, under 4.5 MB in all; it is
+  1.02 MB and 2.28 MB a disc, 6.83 MB in all on film. I counted the box from a radius I had not read.
+H4 (node, not the page; the runs stood 4 to 6 beside each other on 4 processors, so the times are rough): captionCard's mean on a speaker's later
+  cards, 675 cards: rough 227.1 and 207.8 ms on the tip, 182.5 ms on T (12 to 20 % under); film 475.7 and 476.4 ms on the tip, 378.1 ms on T
+  (21 % under). Forecast 25 to 45 % under: MISSED. In node the backing is drawn where the page copies it, so the card is longer in node and the
+  share smaller. The first card of each speaker on T, film: 897.2, 1,005.3, 613.7 ms against 549.6, 410.1, 450.0 and 658.4, 461.2, 440.7 on the tip:
+  longer on T in this read; under what load each fell is NOT READ.
+NEXT, running (b6301/seq14.sh.txt): B3 the plate's turn on R built plain, film 60 twice; then B4 the 24 files on T (19 in the unit project, 5 in the
+  browser project), T built as the tip's dist was built; then the tip back.
+THIRD READER, his mail of 11:31:02 AM (STATED by him): turns 17, 18 on the tip: headset 8 of 8 green both; B4478, B4561 green; rough reload green,
+  prints 4.76 and 4.72 s; film reload red by name, 61.81 and 62.97 s. Rough reload row 24 readings = 20 green, 4 red (turns 1, 6, 9, 10). No red off
+  the list. Nothing asked.

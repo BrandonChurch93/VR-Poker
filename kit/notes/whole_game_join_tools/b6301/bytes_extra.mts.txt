@@ -1,0 +1,68 @@
+// B6359 (3), EXTRA beyond bar B2 (bytes.mts is the bar's test): each caption made six ways in a row. Run with the repo's tsx against a tree's root:
+//   node_modules/.bin/tsx /tmp/b6301/bytes.mts <root> <film|rough> <out.json> [seconds of the night]
+// One night (night.first, the preset's seed, captions on, the made-up player), stepped tick by tick. On every tick, for every caption that has a
+// place, the card's arguments are computed as src/ui/words3d.ts computes them; each time a key comes into view that was not in view on the tick
+// before, captionCard is called; the card's width, height and sha256 are written down. Changes nothing in the tree.
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { performance } from "node:perf_hooks";
+const [root, tier, out, secs] = process.argv.slice(2);
+const im = (p: string) => import(`${root}/src/${p}`);
+const { startNight } = await im("capture/worldtake.ts");
+const cards = await im("ui/cards.ts");
+const { captionRows } = await im("ui/system.ts");
+const { decodePngRgba } = await im("ui/portraits-defer.ts");
+const { config } = await im("core/config.ts");
+const c = config;
+const capPx = cards.capPxFor(tier, c);
+const faces = new Map<string, any>();
+for (const man of ["Sal", "Vince", "Donnie"]) {
+  const b = readFileSync(`${root}/public/assets/ui/portrait-${man.toLowerCase()}.png`);
+  const pic = await decodePngRgba(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+  if (!pic) throw new Error(`no face decoded for ${man}`);
+  faces.set(man, { width: pic.width, height: pic.height, data: pic.data });
+}
+const night = startNight({ preset: "night.first", captions: true, autoplay: true, mode: "capture" });
+const eng = night.engine;
+const hz = Math.round(1 / (eng.clock.tickSeconds ?? eng.clock.dt ?? (1 / (eng.clock.ticksPerSecond ?? eng.clock.hz ?? 60))));
+const maxTicks = Math.round((Number(secs) || 3600) * hz);
+const rows: any[] = [];
+let before = new Set<string>();
+let ticks = 0, withPlace = 0, noPlace = 0, peakKept = 0;
+const t0 = performance.now();
+for (; ticks < maxTicks; ticks++) {
+  const world = eng.step(1);
+  const lampLevel = world.room.lamp.on ? Math.max(0, Math.min(1, world.room.lamp.level)) : 0;
+  const effectiveDark = lampLevel > 0.05 ? 1 - lampLevel : 1;
+  const portraitDim = effectiveDark > 0.001 ? 1 - (tier === "rough" ? 0.2 : 0.16) * effectiveDark : 1;
+  const now = new Set<string>();
+  if (world.ui.captionsOn) for (const caption of world.ui.captions) {
+    if (!caption.place) { noPlace++; continue; }
+    withPlace++;
+    const face = faces.get(caption.speaker) ?? null;
+    const rws = captionRows(caption);
+    const minWidthCaps = caption.place.heightM > 0 ? (caption.place.widthM / caption.place.heightM) * cards.captionSize(rws, c).heightCaps : 0;
+    const key = `caption|${caption.speaker}|${face ? "f" : "s"}|${Math.round(portraitDim * 100)}|${caption.text}|${Math.round(minWidthCaps * 10)}`;
+    now.add(key);
+    if (before.has(key)) continue;
+    // EXTRA, beyond the bar: the same caption made four ways in a row: as the night has it; with the lamp-out dim; as the night has it again
+    // (the kept disc must be made again each time the dim differs); and with no built face (the old way, nothing kept).
+    const low = 1 - (tier === "rough" ? 0.2 : 0.16);
+    for (const [vn, vface, vdim] of [["night", face, portraitDim], ["lampout", face, low], ["night2", face, portraitDim], ["noface", null, portraitDim], ["lampout2", face, low], ["lampout3", face, low]] as const) {
+      const a = performance.now();
+      const card = cards.captionCard({ rows: rws, face: vface, speaker: caption.speaker, capPx, minWidthCaps, portraitDim: vdim }, c);
+      const ms = performance.now() - a;
+      const px = card.pixels;
+      rows.push({ tick: ticks, speaker: caption.speaker, dim: vdim, w: px.width, h: px.height, sha: createHash("sha256").update(px.data).digest("hex"), ms, key: createHash("sha256").update(key).digest("hex").slice(0, 12) + "." + vn });
+    }
+    if (cards.keptRoundBytes) peakKept = Math.max(peakKept, cards.keptRoundBytes().bytes);
+  }
+  before = now;
+}
+const kept = cards.keptRoundBytes ? cards.keptRoundBytes() : null;
+const res = { root, tier, capPx, hz, ticks, nightSeconds: ticks / hz, seed: night.seed, withPlace, noPlace, cards: rows.length, wallMs: performance.now() - t0, kept, peakKept, rows };
+writeFileSync(out, JSON.stringify(res));
+const first = new Set<string>(); let f = 0, fn = 0, l = 0, ln = 0;
+for (const r of rows) { if (first.has(r.speaker)) { l += r.ms; ln++; } else { first.add(r.speaker); f += r.ms; fn++; } }
+const all = createHash("sha256").update(rows.map((r) => `${r.tick} ${r.key} ${r.w}x${r.h} ${r.sha}`).join("\n")).digest("hex");
+console.log(`${tier} capPx ${capPx} hz ${hz} ticks ${ticks} (${(ticks / hz).toFixed(0)} s of the night) seed ${night.seed} captions with a place ${withPlace}, without ${noPlace}; cards made ${rows.length}; speakers ${[...first].join(",")}; dims ${[...new Set(rows.map((r) => r.dim.toFixed(3)))].join(",")}; sizes ${[...new Set(rows.map((r) => `${r.w}x${r.h}`))].slice(0, 6).join(",")}; first card of a speaker mean ${(f / Math.max(1, fn)).toFixed(1)} ms (${fn}), later cards mean ${(l / Math.max(1, ln)).toFixed(1)} ms (${ln}); kept ${JSON.stringify(kept)} peak ${peakKept}; list sha ${all.slice(0, 16)}; wall ${((performance.now() - t0) / 1000).toFixed(1)} s`);

@@ -1,0 +1,9 @@
+#!/bin/bash
+# B6359 (3), EXTRA beyond bar B2: each caption of the night's first 120 s made six ways in a row, the tip's src (/tmp/w3base, git archive of 0743e0b4) against the trial's (/tmp/w3tree).
+L=/tmp/b6301/seq13.log
+echo "BEGIN extra $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L
+for w in base tree; do for t in film rough; do
+  ( cd /tmp/w3$w && node_modules/.bin/tsx /tmp/b6301/bytes_extra.mts /tmp/w3$w $t /tmp/b6301/bytes_extra_${w}_$t.json 120 > /tmp/b6301/bytes_extra_${w}_$t.out 2>&1; echo "extra $w $t exit $? $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L ) &
+done; done
+wait
+echo "END extra $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L

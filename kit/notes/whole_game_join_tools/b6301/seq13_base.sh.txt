@@ -1,0 +1,12 @@
+#!/bin/bash
+# B6359 (3) B2, first half: the tip against the tip. Two runs of the byte test per tier, on the tip's tree, nothing changed.
+cd /home/user/workspace/VR-Poker
+L=/tmp/b6301/seq13.log
+[ "$(git rev-parse HEAD)" = "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5" ] || { echo "NOT BEGUN: head is not the tip" >> $L; exit 1; }
+free=$(df -m / | tail -1 | awk '{print $4}'); [ "$free" -lt 1500 ] && { echo "NOT BEGUN: disk $free MB" >> $L; exit 1; }
+echo "BEGIN base $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) disk $free MB" >> $L
+for r in A B; do for t in film rough; do
+  ( node_modules/.bin/tsx /tmp/b6301/bytes.mts "$PWD" $t /tmp/b6301/bytes_base${r}_$t.json 3600 > /tmp/b6301/bytes_base${r}_$t.out 2>&1; echo "base$r $t exit $? $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L ) &
+done; done
+wait
+echo "END base $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) disk $(df -m / | tail -1 | awk '{print $4}') MB" >> $L

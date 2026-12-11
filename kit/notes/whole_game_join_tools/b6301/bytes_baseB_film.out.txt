@@ -1,0 +1,1 @@
+film capPx 105 hz 60 ticks 216000 (3600 s of the night) seed 1987 captions with a place 59888, without 0; cards made 678; speakers Donnie,Sal,Vince; dims 1.000; sizes 2327x604,2328x604; first card of a speaker mean 520.1 ms (3), later cards mean 476.4 ms (675); kept null peak 0; list sha 8442e4be7cb486c4; wall 382.0 s

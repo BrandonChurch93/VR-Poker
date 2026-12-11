@@ -1,0 +1,11 @@
+#!/bin/bash
+# B6359 (3) B2, second half: the byte test on the trial's tree (/tmp/w3tree: the tip's src copied, the two files changed; all else the tip's by link).
+cd /tmp/w3tree
+L=/tmp/b6301/seq13.log
+free=$(df -m / | tail -1 | awk '{print $4}'); [ "$free" -lt 1500 ] && { echo "NOT BEGUN trial: disk $free MB" >> $L; exit 1; }
+echo "BEGIN trial $(TZ=America/Boise date '+%-I:%M:%S %p MT') disk $free MB" >> $L
+for t in film rough; do
+  ( node_modules/.bin/tsx /tmp/b6301/bytes.mts /tmp/w3tree $t /tmp/b6301/bytes_trial_$t.json 3600 > /tmp/b6301/bytes_trial_$t.out 2>&1; echo "trial $t exit $? $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L ) &
+done
+wait
+echo "END trial $(TZ=America/Boise date '+%-I:%M:%S %p MT') disk $(df -m / | tail -1 | awk '{print $4}') MB" >> $L

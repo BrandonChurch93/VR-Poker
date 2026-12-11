@@ -1,0 +1,20 @@
+BEGIN base 11:25:31 AM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 disk 1876 MB
+BEGIN trial 11:27:06 AM MT disk 1860 MB
+trial rough exit 1 11:27:08 AM MT
+trial film exit 1 11:27:08 AM MT
+END trial 11:27:08 AM MT disk 1860 MB
+BEGIN trial 11:27:56 AM MT disk 1860 MB
+baseB rough exit 0 11:28:59 AM MT
+baseA rough exit 0 11:29:12 AM MT
+trial rough exit 0 11:31:01 AM MT
+baseB film exit 0 11:31:56 AM MT
+baseA film exit 0 11:31:56 AM MT
+END base 11:31:56 AM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 disk 1857 MB
+trial film exit 0 11:33:13 AM MT
+END trial 11:33:13 AM MT disk 1857 MB
+BEGIN extra 11:33:57 AM MT
+extra tree rough exit 0 11:35:02 AM MT
+extra base rough exit 0 11:35:05 AM MT
+extra tree film exit 0 11:36:03 AM MT
+extra base film exit 0 11:36:09 AM MT
+END extra 11:36:09 AM MT

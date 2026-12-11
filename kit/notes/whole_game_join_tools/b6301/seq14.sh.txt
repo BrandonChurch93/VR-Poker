@@ -1,0 +1,32 @@
+#!/bin/bash
+# B6359 (3): B3 the plate's turn on R (the merge of 5a50d7fc and T) built plain, film 60 twice; then B4 the 24 files on T, built as the tip's dist was built
+# (VRP_SKIP_LOBBY_STILL=1); then the tip back. One process at a time, 10 s before each; nothing begun under 1,500 MB.
+cd /home/user/workspace/VR-Poker
+L=/tmp/b6301/seq14.log
+R=ae7bd3c8dbd0bc06aa2a604fa8ed398c2d5284ed; T=e62c57801145d2cc9929d5d0af30f81d16bf11eb; TIP=0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+[ "$(git rev-parse HEAD)" = "$R" ] || { echo "NOT BEGUN: head is not R" >> $L; exit 1; }
+while ! grep -q '^END extra' /tmp/b6301/seq13.log; do sleep 2; done
+ok() { free=$(df -m / | tail -1 | awk '{print $4}'); if [ "$free" -lt 1500 ]; then echo "NOT BEGUN $1 (disk $free MB under 1,500) $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; return 1; fi; [ -e /tmp/b6301/STOP ] && { echo "NOT BEGUN $1 (stopped)" >> $L; return 1; }; return 0; }
+back() { git switch -q --detach $TIP 2>/dev/null; rm -rf dist && mv /tmp/b6261/dist_tip dist && cp /tmp/b6261/dist.stamp.tip.json dist.stamp.json
+  echo "TIP BACK $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) index $(sha256sum dist/index.html | cut -c1-16) disk $(df -m / | tail -1 | awk '{print $4}') MB" >> $L; }
+ok buildR || exit 1
+cp dist.stamp.json /tmp/b6261/dist.stamp.tip.json && mv dist /tmp/b6261/dist_tip
+npm run build > /tmp/b6301/build14R.log 2>&1; echo "build R exit $?" >> $L
+echo "BUILT R $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) still $(ls dist/lobby-still.* 2>/dev/null | wc -l) stamp $(tr -d '\n' < dist.stamp.json | cut -c1-200)" >> $L
+cp dist/assets/index-*.js /tmp/b6301/bundle_R.js
+run() { n=$1; shift; ok $n || return; sleep 10
+  echo "BEGIN $n $(TZ=America/Boise date '+%-I:%M:%S %p MT') disk $(df -m / | tail -1 | awk '{print $4}') MB head $(git rev-parse HEAD) status $(git status --short | wc -l)" >> $L
+  "$@" > /tmp/b6301/out_$n.txt 2>&1
+  echo "END $n exit $? $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; }
+run Q1 node /tmp/b6301/a5.mjs film 60 Q1
+run Q2 node /tmp/b6301/a5.mjs film 60 Q2
+echo "READS DONE $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L
+git switch -q --detach $T 2>/dev/null
+rm -rf dist
+if ok buildT; then
+  VRP_SKIP_LOBBY_STILL=1 npm run build > /tmp/b6301/build14T.log 2>&1; echo "build T exit $?" >> $L
+  echo "BUILT T $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) stamp $(tr -d '\n' < dist.stamp.json | cut -c1-200)" >> $L
+  run rows_unit npx vitest run --project unit  tests/scene.sal.smokecaption.test.ts tests/scene.sal.wrist.test.ts tests/table.draw.test.ts tests/talk-parts.test.ts tests/ui.captions.lighting.test.ts tests/ui.captions.orientation.test.ts tests/ui.help-card.test.ts tests/ui.lettering.test.ts tests/ui.placer.test.ts tests/ui.plate-edges.test.ts tests/ui.portraits.built.test.ts tests/ui.portraits.test.ts tests/ui.ranking-card.test.ts tests/ui.ranking.folded.test.ts tests/ui.ranking.held.test.ts tests/ui.system.test.ts tests/ui.trial-e.test.ts tests/ui.watch-time.test.ts tests/ui.words.roughbudget.test.ts --reporter=default --reporter=json --outputFile=/tmp/b6301/rows_unit_T.json
+  run rows_browser npx vitest run --project browser  tests/page.b3198-portraits.test.ts tests/page.b3635-reload.test.ts tests/page.prebake.test.ts tests/ui.words.pass5.browser.test.ts tests/ui.words3d.test.ts --reporter=default --reporter=json --outputFile=/tmp/b6301/rows_browser_T.json
+fi
+back
