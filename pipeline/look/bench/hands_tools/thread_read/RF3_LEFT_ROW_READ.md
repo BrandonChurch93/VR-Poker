@@ -188,3 +188,22 @@ file's corners, the page's rule laid on them in arithmetic, against the dump). U
   rest on every frame (B3142 and B5865 stand on the rest pose: the lead's to say whether the cloth's lay falls under them), and
   every left row along the sleeve reads it. Its size in the page's numbers, and the forecast of the twins' mm and the run's px by
   it: the next read, forecast pushed first.
+
+## 13. The control of the cause, and the size of (a): forecast, 00:21 MT, before the read (no draw; the two tiers' .glb files read, none written)
+
+The read: the cloth's corners as BUILT, from the standing hand files under public/models/hands (read only); the page's rule of
+clay-pose.ts lines 366 to 400 and 619 to 634 laid on them in arithmetic with the files' own numbers; the result against the page's
+mesh at rest (the dump).
+Forecast of the control:
+- The rule gives the page's mesh back within 0.01 mm at every cloth corner, on both tiers and both cuffs. If it does not, the cause
+  stays STATED and I say by how much it parts.
+- As BUILT (before the page's step) the left's gaps along the arm over the back of the wrist read UNDER 7.5 mm, down to 5.6 to 6.5,
+  and the right's 7.50 at every u (the right's 7.82 to 7.85 on the page are the page's step on the right's own small dips).
+Forecast of (a), by the same arithmetic, the page's draw forward made to fall as the builder's arch falls (evenly, to nothing 85 mm
+up the arm from the wrist's line, in place of the smooth step over 70 mm from the lip):
+- the left's gaps along the arm in the band 7.5 to 7.6 mm at every u; the twins 6.8 to 7.2 mm at every u (as the right's);
+- the lip's corners moved by 0.0 mm against the page's mesh as it stands; the cloth behind the lip moved back up the arm by at most
+  6.5 mm, the greatest between 20 and 45 mm up the arm;
+- the run by the twins' share: 9 px to 7.9, so 8 px, with 0.1 px to spare.
+A lesser change is read beside it, in no offer: CUFF.blendM alone, 0.07 to 0.10, 0.14 and 0.20, with the smooth step kept. Forecast:
+none of the three brings the twins under 7.3 mm over the whole seen third; 0.20 comes nearest.
