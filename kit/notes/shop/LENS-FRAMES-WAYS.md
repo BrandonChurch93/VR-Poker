@@ -6757,3 +6757,21 @@ FORECASTS, each with its ground.
 - P1. The control met in 90 of 90 for each order. Ground: turn3's print on the same tree and starts.
 - P2. Within an order the place of turn 195 is one place over the 90 seeds: its x and its z each read one number to 0.1 mm. Ground: turn3 prints one distance over the 90 ("111.0 to 111.0", "87.2 to 87.2") and near195 one least distance ("52.9 to 52.9", "14.7 to 14.7").
 - P3. The quarters' place of turn 195 and the flare's are not one place: over 10 mm apart in 90 of 90. Ground: WEAK. The two distances differ (111.0 against 87.2 mm) and the nearest thing differs (the thing asked for at 52.9 mm; a die at 14.7 mm, section 149); whether the two things are served to one spot is not read, so the two places could still fall near each other.
+
+## 156. As found: where the set bottle stands on turn 195, the quarters and the flare (3:38 PM MT)
+
+AS FOUND. MEASURED: `npx tsx /tmp/fg/lv/cfg/place195.mts` on 1c6baf8b checked out detached, once, 12 s, exit 0, error stream 0 bytes, 183 lines (print /tmp/fg/lv/place195.base.txt), `git status --short` empty after. Words and forecasts stood pushed first (section 155, f01dc2f1). Nothing set, nothing woken, no take asked.
+
+P1, P2, P3: all MET. No forecast fell.
+
+It crossed the lead's B6557 (3:33 PM MT; (2): no to the 24 turns, the bottle's move is the road he takes last). The run was at 3:34 PM and the mail reached me at 3:35 PM. It maps no turn.
+
+The script's own sums, whole:
+
+```
+SUMP quarters: 90 read of 90; THE CONTROL, the bottle 111.0 mm flat from the thing: met in 90; the thing asked for at x 250.0 to 250.0, z 120.0 to 120.0 mm; the bottle's middle at x 328.0 to 328.0, z 199.0 to 199.0 mm; its bearing from the thing 45.4 to 45.4 degrees; the place of turn 195 at x 195.1 to 195.1, z 23.5 to 23.5 mm
+SUMP flare: 90 read of 90; THE CONTROL, the bottle 87.2 mm flat from the thing: met in 90; the thing asked for at x 250.0 to 250.0, z 160.0 to 160.0 mm; the bottle's middle at x 328.0 to 328.0, z 199.0 to 199.0 mm; its bearing from the thing 26.6 to 26.6 degrees; the place of turn 195 at x 184.8 to 184.8, z 102.1 to 102.1 mm
+SUMP both: 90 seeds with both; the quarters' place of turn 195 lies 79.3 to 79.3 mm flat from the flare's; over 10 mm apart in 90
+```
+
+What it says. MEASURED: the quarters asked for lie at x 250.0, z 120.0 mm and the flare at x 250.0, z 160.0 mm in 90 of 90 each; "turn 195" as turn3 and turn3L set the bottle is two places, 79.3 mm apart, one for each thing. So section 154's turn-195 cells for the quarters and for the flare are not cells of one place of the bottle. A measure of my tool's setting; no place named for the game.
