@@ -1,0 +1,16 @@
+the trial w13, his left 1.07 (w13.film.glb). The facing kept, by each draw's own nearest triangles: head (skin) -1 (0.17 of them that way), upper teeth -1 (0.11), lower teeth -1 (0.00); the reckoner kept +1 for all.
+   the outline that shows: page x 774 to 899 (box x 132 to 257; box x = page x - 642), 126 columns, 2186 px (the page's log: 2252 px in 126). Rows are page y.
+   the upper teeth's own outline, nothing hiding it: page x 774 to 899, 126 columns, 3952 px (the page's log: 2252). CHECK within 30 px: MISSED
+   columns with skin inside the outline's own run, from its top: 124 of 126; their sum 1766 px; skin anywhere in the run, all columns: 1766 px
+   box x (page x): skin px from the outline's top down, their rows | the outline's own rows | skin anywhere in the run | runs from the outline's top down
+    190 ( 832): 17 px, y 520 to 536 | y 520 to 557 | 17 | S17 U21
+    191 ( 833): 17 px, y 520 to 536 | y 520 to 557 | 17 | S17 U21
+    195 ( 837): 17 px, y 520 to 536 | y 520 to 556 | 17 | S17 U20
+    196 ( 838): 17 px, y 520 to 536 | y 520 to 556 | 17 | S17 U20
+    197 ( 839): 17 px, y 520 to 536 | y 520 to 556 | 17 | S17 U20
+    201 ( 843): 17 px, y 520 to 536 | y 520 to 556 | 17 | S17 U20
+    202 ( 844): 17 px, y 520 to 536 | y 520 to 556 | 17 | S17 U20
+    203 ( 845): 17 px, y 520 to 536 | y 520 to 556 | 17 | S17 U20
+    204 ( 846): 17 px, y 520 to 536 | y 520 to 556 | 17 | S17 U20
+    205 ( 847): 17 px, y 520 to 536 | y 520 to 556 | 17 | S17 U20
+   THE COLUMN where skin covers the most of the outline's own run: box x 239 (page x 881), 17 px, y 519 to 535. By files alone; which px are dark is the light's.
