@@ -1,0 +1,14 @@
+the scratch file (blob f734ff07, 60fefd1e6), 3397200 B, ball meshes ['eyeball_L.001', 'eyeball_R.001']
+   eyeball_L.001: points 302, triangles 428; FACING OUT 428 OF 428; not out []
+   eyeball_R.001: points 302, triangles 428; FACING OUT 428 OF 428; not out []
+the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (blob f7e0655d1d6983b9ea745dc621edba57651bef6f), 3397200 B, ball meshes ['eyeball_L.001', 'eyeball_R.001']
+   eyeball_L.001: points 302, triangles 428; FACING OUT 426 OF 428; not out [22, 23]
+   eyeball_R.001: points 302, triangles 428; FACING OUT 426 OF 428; not out [22, 23]
+the scratch file against the tip:
+   eyeball_L.001: index lists equal True; stored normals differ at 1 points; points at another place 1 of 302: 30 by 4.894 mm
+      scratch: the three lowest cos of a face against the outward line: triangle 27 +0.0511, triangle 423 +0.1917, triangle 420 +0.2193
+      tip: the three lowest cos of a face against the outward line: triangle 22 -0.1267, triangle 23 -0.0863, triangle 27 +0.0511
+   eyeball_R.001: index lists equal True; stored normals differ at 1 points; points at another place 1 of 302: 30 by 2.922 mm
+      scratch: the three lowest cos of a face against the outward line: triangle 294 +0.0826, triangle 27 +0.1018, triangle 284 +0.1220
+      tip: the three lowest cos of a face against the outward line: triangle 23 -0.2073, triangle 22 -0.1626, triangle 294 +0.0826
+blobs left in /dev/shm: []

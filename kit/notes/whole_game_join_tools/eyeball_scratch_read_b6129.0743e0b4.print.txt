@@ -1,0 +1,19 @@
+B6129 (2): THE ONE READ OF THE SCRATCH FILE'S TWO BALLS (written after my clock read of 2:52:07 AM MT, Dec 11; the read ran between my clock reads of 2:51:19 and 2:52:07 AM MT)
+All MEASURED by me unless marked. No build, no draw, no checkout, no git fetch. Nothing laid; the tip is 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote at 2:52 AM.
+
+WHAT WAS READ: blob f734ff072b2cfeb84faa9fa467b3cf6cf0ba68ec = public/assets/men/sal-head.rough.glb at 60fefd1e64c265247a6decdc0c35c6114262bfdc (GitHub's listing of that commit's folder). Taken by GitHub's blob read to /dev/shm, 3,397,200 B, sha256 267176b3e6601f27e74cec47930a5dceb14d358f362873e1a87c8316ad0a8b90, git hash-object f734ff072b2cfeb84faa9fa467b3cf6cf0ba68ec (the three agree with the builder's STATED numbers). Read once in memory, dropped; the tip's blob f7e0655d1d6983b9ea745dc621edba57651bef6f read beside it from /dev/shm, dropped. /dev/shm holds no .glb after. Root disk 1,169 MB before and after.
+
+MY WAY OF COUNTING, ONE LINE: a triangle faces out when the cross product of its edges in index order (B-A x C-A), dotted with the line from the middle of the ball's own box of points to the triangle's middle, is above 0.
+
+THE TWO COUNTS (the same as the builder's):
+  eyeball_L.001: 428 of 428 face out; none not out.   (the tip: 426 of 428; triangles 22 and 23 not out)
+  eyeball_R.001: 428 of 428 face out; none not out.   (the tip: 426 of 428; triangles 22 and 23 not out)
+
+BESIDE THE TIP: each ball 302 points, 428 triangles in both files; index lists equal; ONE point at another place on each ball: point 30, moved 4.894 mm on the left ball and 2.922 mm on the right; stored normals differ at 1 point on each ball.
+  Lowest cos of a face against the outward line, scratch file: left triangle 27 +0.0511, then 423 +0.1917; right triangle 294 +0.0826, then 27 +0.1018. On the tip triangles 27 (+0.0511) and 294 (+0.0826) read the same; they are not changed by the move.
+
+FORECAST AGAINST RESULT: 428 of 428 on each ball forecast, 428 of 428 read. Disk and memory forecasts held (root 0 MB, /dev/shm 4 MB at most).
+
+NOT READ BY ME: the bytes of the file outside the two balls (his "38 bytes differ" is STATED by him); any draw of the eye, the lid or the ball's outline; any row of the standing tests on his commit; whether a ball's point now stands outside or inside the lid. I say nothing of how the eye looks.
+ON THE WAY, by GitHub's listing: 60fefd1e6's parent is d15ba507bcfa0943a924844e6ec841aae7b3ae4a (notes only), whose parent is the tip; 60fefd1e6 changes the rough head and scripts/mend_sal_rough_eyeball_v30.py; the film head's blob there is b069756197ec8d64b9c097c6580904c717657c3b, equal to the tip's; the scratch branch now reads 68b3f62ae820a24ebc974b7bdea336818a7666e5 (two notes files on top).
+Files: b6129_eye_file.py.txt (the reader), b6129_eye_file.out.txt (its print).

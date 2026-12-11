@@ -1,0 +1,42 @@
+# B6129 (2): the two balls of the scratch file (blob f734ff072b2cfeb84faa9fa467b3cf6cf0ba68ec, the rough head at
+# 60fefd1e64c265247a6decdc0c35c6114262bfdc), read once in memory beside the tip's. Both blobs in /dev/shm, dropped after.
+# usage: python3 b6129_eye_file.py <path of the blob in /dev/shm> <full commit to set beside it>
+import sys
+src=open('/tmp/eye_hist/eye_two.py').read().split("W='b0abac8d")[0]
+exec(src)
+TMP='/dev/shm/b6129_tip_blob.glb'
+def facing(P,T):
+    c=mid(P); out=[]
+    for a,b,cc in T:
+        n=cross(sub(P[b],P[a]),sub(P[cc],P[a])); cen=sub([(P[a][k]+P[b][k]+P[cc][k])/3 for k in range(3)],c); out.append(dot(n,cen)>0)
+    return out
+_git=git
+def balls_file(path):
+    data=open(path,'rb').read()
+    def g(*a):
+        if a[0]=='rev-parse': return b'FILE\n'
+        return data
+    globals()['git']=g
+    try: return balls('x')
+    finally: globals()['git']=_git
+import shutil
+path,tip=sys.argv[1],sys.argv[2]
+shutil.copy(path,path+'.keep')            # balls() removes TMP after its read; keep the named path for the hash lines
+TMP=path; _,size,a=balls_file(path+'.keep'); os.remove(path+'.keep')
+TMP='/dev/shm/b6129_tip_blob.glb'; tb,tsize,b=balls(tip)
+for lab,sz,x in (('the scratch file (blob f734ff07, 60fefd1e6)',size,a),('the tip %s (blob %s)'%(tip,tb),tsize,b)):
+    print('%s, %d B, ball meshes %s'%(lab,sz,sorted(x)))
+    for nm in sorted(x):
+        o=facing(x[nm]['P'],x[nm]['T'])
+        print('   %s: points %d, triangles %d; FACING OUT %d OF %d; not out %s'%(nm,len(x[nm]['P']),len(x[nm]['T']),sum(o),len(o),[t for t,v in enumerate(o) if not v]))
+print('the scratch file against the tip:')
+for nm in sorted(a):
+    if nm not in b: print('   %s: not in the tip'%nm); continue
+    mv=[(i,1000*math.dist(a[nm]['P'][i],b[nm]['P'][i])) for i in range(min(len(a[nm]['P']),len(b[nm]['P']))) if a[nm]['P'][i]!=b[nm]['P'][i]]
+    nd=sum(1 for i in range(min(len(a[nm]['N']),len(b[nm]['N']))) if a[nm]['N'][i]!=b[nm]['N'][i])
+    print('   %s: index lists equal %s; stored normals differ at %d points; points at another place %d of %d%s'%(nm,a[nm]['T']==b[nm]['T'],nd,len(mv),len(a[nm]['P']),(': '+', '.join('%d by %.3f mm'%(i,d) for i,d in mv[:12])) if mv else ''))
+    # the least margin of any triangle, both files: cos of the face against the outward line
+    for lab,x in (('scratch',a[nm]),('tip',b[nm])):
+        cs=sorted((tri(x,t)['cos'],t) for t in range(len(x['T'])))
+        print('      %s: the three lowest cos of a face against the outward line: %s'%(lab,', '.join('triangle %d %+.4f'%(t,c) for c,t in cs[:3])))
+print('blobs left in /dev/shm:',[f for f in os.listdir('/dev/shm') if f.endswith('.glb') or f.endswith('.keep')])

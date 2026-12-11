@@ -6573,3 +6573,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Disk forecast: root 0 MB for the blob (this note and the print, a few KB, go in the notes commit); /dev/shm 4 MB at most at one time. Memory forecast: under 300 MB. Both say yes.
 - Result forecast, written before the read: 428 of 428 on each ball by my count too. If only point 30 had been set back to its old place the right ball would read 426 (my part E); his commit says "onto sphere below v17-v18 ring", another place, so I cannot say more.
 - MEASURED on the way, by GitHub's listing, nothing fetched: 60fefd1e6's parent is d15ba507bcfa0943a924844e6ec841aae7b3ae4a (notes only), whose parent is the tip 0743e0b4; 60fefd1e6 changes two files (the rough head and scripts/mend_sal_rough_eyeball_v30.py); the film head's blob there is b069756197ec8d64b9c097c6580904c717657c3b, the same as on the tip; the branch scratch/sal-rough-eyeball-v30 now reads 68b3f62ae820a24ebc974b7bdea336818a7666e5 (notes only, on top of 60fefd1e6).
+
+### B6129 (2) read (clock read 2:52:07 AM MT, Dec 11; root 1,169 MB free)
+- MEASURED: the scratch file's two balls read 428 of 428 facing out on each, the same as the builder's count; one point moved on each ball (point 30: 4.894 mm left, 2.922 mm right); index lists equal the tip's. Print: kit/notes/whole_game_join_tools/eyeball_scratch_read_b6129.0743e0b4.print.txt. Nothing fetched, nothing laid; blobs dropped from /dev/shm.
+- B6124 (2): both numbers are mine, MEASURED: 96 commits, 47 with both balls whole, 49 not.
