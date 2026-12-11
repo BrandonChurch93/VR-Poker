@@ -5225,3 +5225,11 @@ still have no reading of this file (the chains to come draw and read them).
 A CORRECTION of my forecast mailed at 10:25 PM (8,308 s by my sum): it left out the lids chain; the chain's own head
 says about 1,030 s a draw on swiftshader, six draws a tier (STATED there). The film alone is then more than I mailed.
 Next: job 1210, chain 2 (the mouth's stills), film; then one chain a job, the rows after each.
+
+## 10:49 PM MT, Dec 10: job 1210 (1,189 s) READ: chain 2, the mouth's 13 stills of the scratch film drawn in the copy
+
+MEASURED (rhf6/unit_by_value/chains.log): chain 2 exit 0, 1,183 s, 13 stills (gl and swiftshader) of the film in the
+copy's scratch. It draws and reads nothing into the folder: the suite's rows stand as after chain 1 (362 rows, 102
+passed, 117 red by value, 143 with no reading of this file; red by value now and not by value there 0). My job file's
+one line printed row names where a count was meant; job 1211 is the same file with the count (a new file).
+Next: chain 3 on the film (the mouth on the page: pf, page, comp, rows, eyes, chinband, px; then the boxes).
