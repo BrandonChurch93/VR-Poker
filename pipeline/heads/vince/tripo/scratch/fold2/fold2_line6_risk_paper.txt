@@ -1,0 +1,49 @@
+fold2_line6_risk_paper.txt -- Vince's head, FILM: PAPER for the lead's B6265 (5): by which standing row the rest slit line's
+risk would be read, and my forecast for it under each form of the mend. By /root/vince_head_second, clock read 8:01:17 AM MT,
+Dec 11, 2026. ON PAPER, NO RUN: file reads only (grep, sed, rg on the clone at 85a2bb58 and on prints held under /tmp/vh).
+Nothing built, drawn, placed, named or laid. Labels: MEASURED (run and read; by whom and when said), STATED, RECKONED, FORECAST.
+
+THE STANDING ROW (line 6 of the list, "the rest slit")
+ tests/faces.head.vince.test.ts line 996, by `grep -n` in the tree at 85a2bb58: "at rest none of the mouth's light parts shows
+ between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from
+ the proofs' eye (lead's B4554 (2))". FOUR cells, drawn flat at 0.05 mm a cell: his resting face from the front | his resting
+ face from the proofs' eye | no weight at all from the front | no weight at all from the proofs' eye. The bar: 0 in all four.
+ "His resting face" is FACES.rest of pipeline/heads/vince/presets.json (its line 5): eyeLookDownLeft, eyeLookDownRight,
+ mouthPressLeft, mouthPressRight, mouthFrownLeft, mouthFrownRight, browOuterUpLeft, vince_toothpickBite. No mouthStretch in it.
+THE CHEAP READ OF IT, by files: /tmp/vh/restteeth/rest_teeth_sum.sh (as committed at 3e7f813b): one row of a COPY of the
+ test in the gate's game tree, the points named in a moves file moved in memory; no make, no draw; the tree put back after.
+ It runs vitest; it is a run and is NOT run here. Its cost when it last ran (MEASURED Dec 10, the sum's print of 4:25:37 AM):
+ four runs one after another in 22 s. FORECAST for one run with a moves file of 27 points: 5 to 15 s; its memory and what it
+ writes under root were not printed then: UNKNOWN, to be said before any such run.
+
+WHAT IS HELD OF THAT ROW (MEASURED Dec 10, rest_lips_lower_four.sum.print.txt and .make.print.txt, read again now by sed)
+ film ce2108cb ("rest lips close", before the lower four): 0 | 0 | 0 | 38.
+ the lower four (5888, 5887, 5886, 27816) up 0.05 mm: 0 | 0 | 0 | 9;  up 0.10, 0.15, 0.20 mm: 0 | 0 | 0 | 0.
+ the make with 0.15 mm (the placed film 4bcaaff2): R1, row 996 on film: 0 | 0 | 0 | 0, MET.
+ Where the 38 cells lay (STATED in the lower four's bars from rest_teeth_film.sum.print.txt): across 11.46 to 13.31 mm; under 26
+ of them triangle 16763 [5888, 5942, 5943], under 12 of them triangle 36991 [5886, 5887, 6013]; over 35 of them 36927 [5796,
+ 5798, 5810]. Only the fourth cell (no weight at all, from the proofs' eye) has read over 0 in any of these sums.
+
+FORM A: the 27 points' rest rows lowered to stand 0.45 mm over the rim at the peak (the paper of 369c4a79)
+ All THREE corners of triangle 36991 are among the 27. RECKONED from read VI's heights at the peak less 0.45:
+   5886 down 0.323 mm, 5887 down 0.277 mm, 6013 down 0.316 mm.
+ Against film ce2108cb, where the row read 38: 5886 would stand 0.173 mm lower, 5887 0.127 mm lower, 6013 0.316 mm lower (no
+ placed step ever raised 6013). Triangle 16763's corners are not among the 27 and stay (5888 keeps its 0.15 mm).
+ FORECAST for row 996 under form A: 0 | 0 | 0 | 12 to 40. The 26 cells over 16763 stay shut; the 12 over 36991 open again and
+ the slit there is taller than on ce2108cb. Cells one to three: 0, held less firmly (0 to 10). The row NOT MET: I hold it
+ 4 to 1. Line 6 would go from MET back to NOT MET.
+ No variant of form A escapes it: P1 at the peak needs these three points down (they stand 0.773, 0.727 and 0.766 mm over
+ the rim there), and form A takes them down by the rest rows.
+
+FORM C: the form of read C (21 points in the laugh's carrier, six rim points raised there; nothing at rest)
+ The carrier is mouthStretchLeft and mouthStretchRight (read C lays it by their weights). Neither of the row's two faces holds
+ mouthStretch ("no weight at all" holds nothing; FACES.rest as listed above). MEASURED in read IV: at the page's rest record the
+ carrier's weight is 0 and the form lies 0.0000 mm from the placed film. The rest rows of the file are not written.
+ FORECAST for row 996 under form C: 0 | 0 | 0 | 0, cell for cell what the placed film reads. I hold it as firmly as the two
+ sentences above; the one thing not read is the row itself on a made file of form C, since none is made.
+
+BESIDE BOTH: read VIII (dff4fab8) MEASURED that pair n's film already had all 27 over 0.5 mm with no shape, and that the two
+ placed steps (the ones that shut the slit) raised five of them further. So line 6 and P1 pull the same three points of
+ triangle 36991 opposite ways AT REST; they do not in the laugh's shapes. That is why form A costs line 6 and form C does not.
+NOT READ: row 996 under either form (no run); the rough head; any still; how any of it reads to the eye. Neither form is
+ built; both stay on paper (B6265 (4)).
