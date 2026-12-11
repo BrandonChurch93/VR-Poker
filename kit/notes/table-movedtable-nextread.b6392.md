@@ -44,3 +44,11 @@ The left hand's rest box begins at z 300 (x -210 to -70). The ashtray, 138 acros
 from it. At (-132, 217) or (-117, 217) it reaches z 286: 14 mm from the box. So the 40 to 50 mm move that clears
 the most reads by the first-order sum also brings the ashtray's rim to 14 mm of the left hand at rest.
 The bottle's rim on the pocket's side goes from x 282 to x 321.
+
+## Added before the run (Dec 11, after the lead's YES in B6397 (1))
+
+One thing beside the paper above, said before the run: the probe makes a fourth table first, the table as it is
+(no thing moved), as a check of the probe itself. Forecast for it: the maker's lists are the file's, 0 first
+places changed, 0 rows changed, 223 rows. If it is not so the read is void and I say so. With it the time
+forecast is 40 to 75 seconds of wall. The read runs on e6404835 (detached), one process, once.
+The print also carries the line of B6397 (3): the ashtray's rim against the left hand's rest box.
