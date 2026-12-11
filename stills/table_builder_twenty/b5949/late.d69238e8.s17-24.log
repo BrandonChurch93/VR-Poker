@@ -1,0 +1,54 @@
+HEAD d69238e83945e47caa661139e9ef726ffb51356e
+START 6:20:51 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_late.test.ts > zz late > seed 17
+ZZL seed 17: 47 moves in 6840 ticks. By kind: 5 x [card with a way from his hand, a hand's steps, written 0 after first]; 6 x [card with a way from his hand, a hand's steps, written 1 after first]; 23 x [other, a hand's steps, written 0 after first]; 6 x [other, a hand's steps, written 1 after first]; 7 x [other, a hand's steps, written 2 after first]
+ZZL seed 17: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 18
+ZZL seed 18: 45 moves in 6840 ticks. By kind: 5 x [card with a way from his hand, a hand's steps, written 0 after first]; 5 x [card with a way from his hand, a hand's steps, written 2 after first]; 28 x [other, a hand's steps, written 0 after first]; 2 x [other, a hand's steps, written 1 after first]; 1 x [other, a hand's steps, written 2 after first]; 4 x [other, a hand's steps, written 3 after first]
+ZZL seed 18: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 19
+ZZL seed 19: 41 moves in 6840 ticks. By kind: 5 x [card with a way from his hand, a hand's steps, written 1 after first]; 1 x [card with a way from his hand, a hand's steps, written 2 after first]; 3 x [card with a way from his hand, a hand's steps, written 3 after first]; 26 x [other, a hand's steps, written 0 after first]; 2 x [other, a hand's steps, written 2 after first]; 4 x [other, a hand's steps, written 3 after first]
+ZZL seed 19: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 20
+ZZL seed 20: 53 moves in 6840 ticks. By kind: 8 x [card with a way from his hand, a hand's steps, written 0 after first]; 3 x [card with a way from his hand, a hand's steps, written 3 after first]; 28 x [other, a hand's steps, written 0 after first]; 8 x [other, a hand's steps, written 1 after first]; 3 x [other, a hand's steps, written 2 after first]; 3 x [other, a hand's steps, written 3 after first]
+ZZL seed 20: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 21
+ZZL seed 21: 52 moves in 6840 ticks. By kind: 1 x [card with a way from his hand, a hand's steps, written 0 after first]; 11 x [card with a way from his hand, a hand's steps, written 3 after first]; 28 x [other, a hand's steps, written 0 after first]; 4 x [other, a hand's steps, written 1 after first]; 2 x [other, a hand's steps, written 2 after first]; 6 x [other, a hand's steps, written 3 after first]
+ZZL seed 21: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 22
+ZZL seed 22: 51 moves in 6840 ticks. By kind: 9 x [card with a way from his hand, a hand's steps, written 1 after first]; 22 x [other, a hand's steps, written 0 after first]; 11 x [other, a hand's steps, written 1 after first]; 3 x [other, a hand's steps, written 2 after first]; 6 x [other, a hand's steps, written 3 after first]
+ZZL seed 22: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 23
+ZZL seed 23: 56 moves in 6840 ticks. By kind: 3 x [card with a way from his hand, a hand's steps, written 1 after first]; 6 x [card with a way from his hand, a hand's steps, written 3 after first]; 30 x [other, a hand's steps, written 0 after first]; 3 x [other, a hand's steps, written 1 after first]; 3 x [other, a hand's steps, written 2 after first]; 11 x [other, a hand's steps, written 3 after first]
+ZZL seed 23: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 24
+ZZL seed 24: 43 moves in 6840 ticks. By kind: 4 x [card with a way from his hand, a hand's steps, written 0 after first]; 3 x [card with a way from his hand, a hand's steps, written 2 after first]; 25 x [other, a hand's steps, written 0 after first]; 1 x [other, a hand's steps, written 1 after first]; 4 x [other, a hand's steps, written 2 after first]; 6 x [other, a hand's steps, written 3 after first]
+ZZL seed 24: 0 moves with a step over 55 mm, 0 over 60 mm
+
+ ✓ |unit| tests/zz_late.test.ts (8 tests) 48798ms
+     ✓ seed 17  7851ms
+     ✓ seed 18  6450ms
+     ✓ seed 19  6114ms
+     ✓ seed 20  6244ms
+     ✓ seed 21  4218ms
+     ✓ seed 22  6190ms
+     ✓ seed 23  6234ms
+     ✓ seed 24  5496ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  01:20:52
+   Duration  51.31s (transform 1.81s, setup 0ms, import 2.33s, tests 48.80s, environment 0ms)
+
+EXIT 0 END 6:21:44 PM
+after: status 0
