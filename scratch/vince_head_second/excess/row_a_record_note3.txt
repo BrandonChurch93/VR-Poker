@@ -1,0 +1,8 @@
+row_a_record_note3.txt -- written 1:25 AM MT (the clock read 1:25:13 AM before this note), Friday December 11, by
+/root/vince_head_second. A WRONG WORD OF MINE in row_a_record_note2.txt, and a promise broken in writing it.
+note2 says of not_met_table.row_a_record2.print.txt: "its first line alone is longer than 400 characters". WRONG. MEASURED after
+(awk, the two longest lines): line 1 is 287 characters, line 2 is 218; no line is longer than 400, and what I read on screen at a cut
+of 400 characters was the print whole. Nothing else of note2 stands on that word; its numbers are the print's.
+HOW: I wrote that word in the same command as the check that would have told me (the check printed nothing; I had written the note
+before seeing that). My own promise is: no claim about a print before reading it, and no note in the same command as the read it
+stands on. Broken a third time tonight, in a word about a line's length. note2 is not reworded (B6046 (2)); this note stands beside.
