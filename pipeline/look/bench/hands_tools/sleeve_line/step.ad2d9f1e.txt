@@ -1,0 +1,76 @@
+STEP seed 1987 roll.You.0, tick 4148 (the deepest cloth sample): the line in play "put" by the left hand; left holds nothing; right holds fan.You; the thing at (-0.172, 0.292), radius 27.00 mm; the left wrist 150.32 mm across from its middle and 27.30 mm over its top; BY THE SCRIPT'S SUM the hand's solid is 100.31 mm clear of it, nearest the wrist
+STEP seed 1987 roll.You.0, ticks 4147 to 4153: the least of the script's sum 100.31 mm at tick 4148, nearest the wrist
+STEP seed 1987 roll.You.0 span, ticks 4107 to 4145: the line in play "put" by the left hand; left holds card.3; right holds fan.You
+STEP seed 1987 roll.You.0 span, ticks 4146 to 4164: the line in play "put" by the left hand; left holds nothing; right holds fan.You
+STEP seed 1987 roll.You.0 span, ticks 4165 to 4165: the line in play none; left holds nothing; right holds fan.You
+STEP seed 1987 roll.You.0 span, ticks 4166 to 4183: the line in play "rest" by the left hand; left holds nothing; right holds fan.You
+STEP seed 1987 roll.You.0 span, ticks 4184 to 4193: the line in play none; left holds nothing; right holds fan.You
+STEP seed 2 roll.You.0, tick 4353 (the deepest cloth sample): the line in play "put" by the left hand; left holds nothing; right holds fan.You; the thing at (-0.172, 0.292), radius 27.00 mm; the left wrist 150.32 mm across from its middle and 27.30 mm over its top; BY THE SCRIPT'S SUM the hand's solid is 100.31 mm clear of it, nearest the wrist
+STEP seed 2 ashtray, tick 4685 (the deepest cloth sample): the line in play "put" by the left hand; left holds nothing; right holds fan.You; the thing at (-0.152, 0.182), radius 69.00 mm; the left wrist 109.11 mm across from its middle and -2.21 mm over its top; BY THE SCRIPT'S SUM the hand's solid is 14.11 mm clear of it, nearest the wrist
+STEP seed 2 roll.You.0, ticks 4352 to 4518: the least of the script's sum 87.57 mm at tick 4366, nearest the wrist
+STEP seed 2 roll.You.0 span, ticks 4312 to 4350: the line in play "put" by the left hand; left holds card.15; right holds fan.You
+STEP seed 2 roll.You.0 span, ticks 4351 to 4365: the line in play "put" by the left hand; left holds nothing; right holds fan.You
+STEP seed 2 roll.You.0 span, ticks 4366 to 4366: the line in play none; left holds nothing; right holds fan.You
+STEP seed 2 roll.You.0 span, ticks 4367 to 4372: the line in play "pull" by the right hand; left holds nothing; right holds fan.You
+STEP seed 2 roll.You.0 span, ticks 4373 to 4422: the line in play "pull" by the left hand; left holds nothing; right holds fan.You
+STEP seed 2 roll.You.0 span, ticks 4423 to 4471: the line in play "pull" by the left hand; left holds card.26; right holds fan.You
+STEP seed 2 roll.You.0 span, ticks 4472 to 4472: the line in play none; left holds card.26; right holds fan.You
+STEP seed 2 roll.You.0 span, ticks 4473 to 4511: the line in play "put" by the left hand; left holds card.26; right holds fan.You
+STEP seed 2 roll.You.0 span, ticks 4512 to 4526: the line in play "put" by the left hand; left holds nothing; right holds fan.You
+STEP seed 2 roll.You.0 span, ticks 4527 to 4527: the line in play none; left holds nothing; right holds fan.You
+STEP seed 2 roll.You.0 span, ticks 4528 to 4534: the line in play "pull" by the right hand; left holds nothing; right holds fan.You
+STEP seed 2 roll.You.0 span, ticks 4535 to 4558: the line in play "pull" by the left hand; left holds nothing; right holds fan.You
+STEP seed 2 ashtray, ticks 4674 to 4691: the least of the script's sum 14.11 mm at tick 4685, nearest the wrist
+STEP seed 2 ashtray span, ticks 4634 to 4636: the line in play "pull" by the left hand; left holds card.11; right holds fan.You
+STEP seed 2 ashtray span, ticks 4637 to 4637: the line in play none; left holds card.11; right holds fan.You
+STEP seed 2 ashtray span, ticks 4638 to 4682: the line in play "put" by the left hand; left holds card.11; right holds fan.You
+STEP seed 2 ashtray span, ticks 4683 to 4701: the line in play "put" by the left hand; left holds nothing; right holds fan.You
+STEP seed 2 ashtray span, ticks 4702 to 4702: the line in play none; left holds nothing; right holds fan.You
+STEP seed 2 ashtray span, ticks 4703 to 4728: the line in play "rest" by the left hand; left holds nothing; right holds fan.You
+STEP seed 2 ashtray span, ticks 4729 to 4731: the line in play none; left holds nothing; right holds fan.You
+STEP seed 5 roll.You.0, tick 4701 (the deepest cloth sample): the line in play "put" by the left hand; left holds nothing; right holds fan.You; the thing at (-0.172, 0.292), radius 27.00 mm; the left wrist 150.32 mm across from its middle and 27.30 mm over its top; BY THE SCRIPT'S SUM the hand's solid is 100.31 mm clear of it, nearest the wrist
+STEP seed 5 ashtray, tick 5046 (the deepest cloth sample): the line in play "put" by the left hand; left holds nothing; right holds fan.You; the thing at (-0.152, 0.182), radius 69.00 mm; the left wrist 109.11 mm across from its middle and -2.21 mm over its top; BY THE SCRIPT'S SUM the hand's solid is 14.11 mm clear of it, nearest the wrist
+STEP seed 5 roll.You.0, ticks 4700 to 4879: the least of the script's sum 87.51 mm at tick 4724, nearest the wrist
+STEP seed 5 roll.You.0 span, ticks 4660 to 4660: the line in play none; left holds card.32; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4661 to 4698: the line in play "put" by the left hand; left holds card.32; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4699 to 4714: the line in play "put" by the left hand; left holds nothing; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4715 to 4715: the line in play none; left holds nothing; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4716 to 4721: the line in play "pull" by the right hand; left holds nothing; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4722 to 4775: the line in play "pull" by the left hand; left holds nothing; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4776 to 4825: the line in play "pull" by the left hand; left holds card.9; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4826 to 4826: the line in play none; left holds card.9; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4827 to 4872: the line in play "put" by the left hand; left holds card.9; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4873 to 4888: the line in play "put" by the left hand; left holds nothing; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4889 to 4889: the line in play none; left holds nothing; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4890 to 4894: the line in play "pull" by the right hand; left holds nothing; right holds fan.You
+STEP seed 5 roll.You.0 span, ticks 4895 to 4919: the line in play "pull" by the left hand; left holds nothing; right holds fan.You
+STEP seed 5 ashtray, ticks 5035 to 5052: the least of the script's sum 14.11 mm at tick 5046, nearest the wrist
+STEP seed 5 ashtray span, ticks 4995 to 4995: the line in play none; left holds card.21; right holds fan.You
+STEP seed 5 ashtray span, ticks 4996 to 5043: the line in play "put" by the left hand; left holds card.21; right holds fan.You
+STEP seed 5 ashtray span, ticks 5044 to 5060: the line in play "put" by the left hand; left holds nothing; right holds fan.You
+STEP seed 5 ashtray span, ticks 5061 to 5061: the line in play none; left holds nothing; right holds fan.You
+STEP seed 5 ashtray span, ticks 5062 to 5080: the line in play "rest" by the left hand; left holds nothing; right holds fan.You
+STEP seed 5 ashtray span, ticks 5081 to 5092: the line in play none; left holds nothing; right holds fan.You
+STEP seed 9 roll.You.0, tick 4661 (the deepest cloth sample): the line in play "put" by the left hand; left holds nothing; right holds fan.You; the thing at (-0.172, 0.292), radius 27.00 mm; the left wrist 150.32 mm across from its middle and 27.30 mm over its top; BY THE SCRIPT'S SUM the hand's solid is 100.31 mm clear of it, nearest the wrist
+STEP seed 9 ashtray, tick 4993 (the deepest cloth sample): the line in play "put" by the left hand; left holds nothing; right holds fan.You; the thing at (-0.152, 0.182), radius 69.00 mm; the left wrist 109.11 mm across from its middle and -2.21 mm over its top; BY THE SCRIPT'S SUM the hand's solid is 14.11 mm clear of it, nearest the wrist
+STEP seed 9 roll.You.0, ticks 4660 to 4824: the least of the script's sum 87.57 mm at tick 4674, nearest the wrist
+STEP seed 9 roll.You.0 span, ticks 4620 to 4658: the line in play "put" by the left hand; left holds card.11; right holds fan.You
+STEP seed 9 roll.You.0 span, ticks 4659 to 4673: the line in play "put" by the left hand; left holds nothing; right holds fan.You
+STEP seed 9 roll.You.0 span, ticks 4674 to 4674: the line in play none; left holds nothing; right holds fan.You
+STEP seed 9 roll.You.0 span, ticks 4675 to 4682: the line in play "pull" by the right hand; left holds nothing; right holds fan.You
+STEP seed 9 roll.You.0 span, ticks 4683 to 4730: the line in play "pull" by the left hand; left holds nothing; right holds fan.You
+STEP seed 9 roll.You.0 span, ticks 4731 to 4779: the line in play "pull" by the left hand; left holds card.4; right holds fan.You
+STEP seed 9 roll.You.0 span, ticks 4780 to 4780: the line in play none; left holds card.4; right holds fan.You
+STEP seed 9 roll.You.0 span, ticks 4781 to 4817: the line in play "put" by the left hand; left holds card.4; right holds fan.You
+STEP seed 9 roll.You.0 span, ticks 4818 to 4836: the line in play "put" by the left hand; left holds nothing; right holds fan.You
+STEP seed 9 roll.You.0 span, ticks 4837 to 4837: the line in play none; left holds nothing; right holds fan.You
+STEP seed 9 roll.You.0 span, ticks 4838 to 4843: the line in play "pull" by the right hand; left holds nothing; right holds fan.You
+STEP seed 9 roll.You.0 span, ticks 4844 to 4864: the line in play "pull" by the left hand; left holds nothing; right holds fan.You
+STEP seed 9 ashtray, ticks 4985 to 4998: the least of the script's sum 14.11 mm at tick 4993, nearest the wrist
+STEP seed 9 ashtray span, ticks 4945 to 4947: the line in play "pull" by the left hand; left holds card.19; right holds fan.You
+STEP seed 9 ashtray span, ticks 4948 to 4948: the line in play none; left holds card.19; right holds fan.You
+STEP seed 9 ashtray span, ticks 4949 to 4990: the line in play "put" by the left hand; left holds card.19; right holds fan.You
+STEP seed 9 ashtray span, ticks 4991 to 5006: the line in play "put" by the left hand; left holds nothing; right holds fan.You
+STEP seed 9 ashtray span, ticks 5007 to 5007: the line in play none; left holds nothing; right holds fan.You
+STEP seed 9 ashtray span, ticks 5008 to 5030: the line in play "rest" by the left hand; left holds nothing; right holds fan.You
+STEP seed 9 ashtray span, ticks 5031 to 5038: the line in play none; left holds nothing; right holds fan.You
