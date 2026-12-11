@@ -1,0 +1,7 @@
+rows 142
+right hand, places on its own side: 47; held 0; balls out of glass.You and the bottle 3 (bottle_rocket 6, darts 10, flare 7); by 14 mm or more 2 (darts 10, flare 7); glass.You or the bottle inside at the RINGS 39, at an END alone 5 (dice 15, dice 19, dice 20, darts 14, quarters 10); out of every thing read 1 (flare 7); by 14 mm or more 0 (none)
+right hand, places across the middle: 24; held 23; balls out of glass.You and the bottle 24; by 14 mm or more 24; glass.You or the bottle inside at the RINGS 0, at an END alone 0; out of every thing read 0 (none); by 14 mm or more 0 (none)
+   right hand, things inside by balls, places counted: ashtray END 9, ashtray RINGS 15, glass.You RINGS 39, lighter END 2, lighter RINGS 4, roll RINGS 3, whiskey_bottle END 10, whiskey_bottle RINGS 3
+left hand, places on its own side: 24; held 0; balls out of glass.You and the bottle 24; by 14 mm or more 24; glass.You or the bottle inside at the RINGS 0, at an END alone 0; out of every thing read 15; by 14 mm or more 5 (bottle_rocket 5, dice 17, darts 9, quarters 11, flare 6)
+left hand, places across the middle: 47; held 39; balls out of glass.You and the bottle 41; by 14 mm or more 41; glass.You or the bottle inside at the RINGS 0, at an END alone 6 (bottle_rocket 6, dice 15, darts 10, darts 14, quarters 10, flare 7); out of every thing read 32; by 14 mm or more 22
+   left hand, things inside by balls, places counted: ashtray END 4, ashtray RINGS 3, die END 1, die RINGS 16, roll RINGS 9, whiskey_bottle END 6
