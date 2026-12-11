@@ -1,0 +1,33 @@
+B6035 (4), second part: wr2's rough 89529eaa on Mesa's with 8 samples given, ONE draw, read. Written at 9:56:23 PM MT Dec 10. Disk 3511 MB.
+Words, cost and test copy first: a16285b2. Nothing made, carried, placed or named. No bar moved. No test of the tree changed.
+RED FIRST
+1. Line 4 stays NOT MET on the swiftshader, 6, 1, 4, 2. A card's GL UNKNOWN.
+2. THE DRAW WITH 2 WAS NOT MADE: a store asked for 2 holds 4 on Mesa's and on the swiftshader (b6035/glslope2.out). 2 samples stay
+   UNREAD on both software GLs. The swiftshader's most is 4, so past 4 it stays unread there.
+3. The log's own words for the second pass say "the samples off (0 given ...)": that is the file's standing wording; in this copy
+   the pass was given 8, and the store's own number beside it says so (10808).
+WHICH GL, before and after: ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6).
+THE COST: 57 s. Disk 3,511 MB before, LOWEST 3,352 MB (forecast about 3,350; floor 3,000), 3,511 MB after. Run tree back at
+ 4afd7ee6e, 0 stray; /tmp/lay gone. No records kept (the knob copy keeps none); the log is /tmp/l31/give8.log.
+MEASURED (bash draw2.sh give8 /tmp/l33/fardots.knob.mesa.test.ts rough g "/tmp/l18/wr2.rough.glb DONNIE_FARDOTS_GIVE=8"):
+ The store's own number: the shipped pass 10804 (the GL's most 8, the store holds 4); the given pass 10808 (holds 8), at all four ticks.
+ (1) the shipped pass, 4 samples: dots 0, 0, 0, 0; near class 0, 0, 0, 0; the piece 1646, 6555, 7449, 298 px in one piece: as
+     B6035 (3)'s draw read, px count for px count. It holds.
+ (2) the pass given 8: dots 0, 0, 0, 0; near class 0, 0, 0, 0; the piece 1680, 6591, 7489, 315 px, in one piece at each tick. It holds.
+ The file's rows: 8 passed, 0 failed (12 skipped: the film's).
+IN WORDS: on Mesa's llvmpipe wr2's dots stand at 0 with 0, 4 and 8 samples (0: B6035 (3)'s draw, lists 1492, 6376, 7265, 225 px).
+ The piece's px grow with the samples (more px touched at its rim), in one piece each time. On the swiftshader: 0 samples 0 dots,
+ 4 samples 13 dots. So the dots follow the GL, not the count, as far as the two software GLs can be read.
+THE PRINT
+tick 40: the samples as shipped (the page asked GL for 4 and 10804): the piece shows at 1646 px in pieces of 1646|dots 0:|the samples off (0 given where the page asks 4 and 10808): the piece shows at 1680 px in pieces of 1680|dots 0:|
+
+tick 71: the samples as shipped (the page asked GL for 4 and 10804): the piece shows at 6555 px in pieces of 6555|dots 0:|the samples off (0 given where the page asks 4 and 10808): the piece shows at 6591 px in pieces of 6591|dots 0:|
+
+tick 100: the samples as shipped (the page asked GL for 4 and 10804): the piece shows at 7449 px in pieces of 7449|dots 0:|the samples off (0 given where the page asks 4 and 10808): the piece shows at 7489 px in pieces of 7489|dots 0:|
+
+tick 125: the samples as shipped (the page asked GL for 4 and 10804): the piece shows at 298 px in pieces of 298|dots 0:|the samples off (0 given where the page asks 4 and 10808): the piece shows at 315 px in pieces of 315|dots 0:|
+
+tick 40 the piece before the skin's front at 0 with the samples off, of 1680 px: 0 tick 71 the piece before the skin's front at 0 with the samples off, of 6591 px: 0 tick 100 the piece before the skin's front at 0 with the samples off, of 7489 px: 0 tick 125 the piece before the skin's front at 0 with the samples off, of 315 px: 0 
+
+before the far draw 9:54:58 PM memory 7155 disk 3511
+after the far draw: CAP ended after 57 s; wtJ 4afd7ee6e stray 0 9:55:58 PM ; kept 0 files, 0 MB 9:56:00 PM memory 7150 disk 3511
