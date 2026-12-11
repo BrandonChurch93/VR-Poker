@@ -253,6 +253,8 @@ before and after; ended 10:56:56 PM. Prints: prints/b6052/nextmust.join.seed11.t
 - (Closed in 7.4: Sal's next must on night 11; the lengths 40 and 28 with the built man seated.)
 - Whether B5845 (2) would let the lean be spread; I treat it as kept unbuilt.
 - What his next action's arm does in the 12 ticks after the action's end.
+  (READ in part, section 15.2: the next action is idle on nights 3, 7, 12; the arm's draw not read.)
+- What holds end_hand for the 7 and 13 ticks after +120 on nights 11 and 12 (section 15.1).
 
 ## 11. ADDED 11:21 PM MT (B6058 (3)): THE GRAB MARK, every reader of it, and the reach in 9 with the mark moved. BY FILES; no run, no build
 All lines as on 6a6963ec unless said.
@@ -428,6 +430,24 @@ disk 1,637 MB before and after; ended 11:25:53 PM. Prints: kit/notes/sal2/prints
   where Donnie's sound ends and Sal's line begins on the same step. They are the read's edges, not a gap in the hold. (ii) The
   print's last run reads "+413 to +412" and the like: my sum's end is written one short. The counts are right; that line is not.
   (iii) Four nights. (iv) Autoplay, capture mode, rough; no browser.
+### 15.1 ADDED 11:30 PM MT: the 7 and 13 ticks on nights 11 and 12, BY FILES (6a6963ec); no run. Stays UNKNOWN BY NAME
+- The due tick: src/game/night.ts 224 to 225 gives end_hand the wait paceSeconds.gatherCards, and line 283 sets dueTick = the
+  tick the step before it was done + ticksOf(that wait). pot_pushed is at +0 on all four nights. So +120 if ticksOf does not
+  scale; ticksOf itself NOT READ.
+- The gate at the due tick, in order: Sal busy (src/game/system.ts 83): 0 ticks, MEASURED. The rows' gate: off
+  (config/showcase.json 617). The talk (src/talk/engine.ts 1536 to 1545): (i) Sal's own voice live: not until +127 / +133 by the
+  world's list; (ii) a play of level 1 waiting or live; (iii) the first turn of a hand after an exchange at the shuffle.
+- script/moments.json: B12.m04 ("You lose it, and the game is over"; B12.15 Sal "a beat", B12.16 Donnie "right away", B12.17
+  Vince "a beat") is of LEVEL 2, not 1. So clause (ii) does not hold through that moment by its level.
+- F1.31 and F1.34 are rows of kind "sound" in block F1 of script/lines.json ("a quick giggle", "a nervous laugh"); no moment of
+  moments.json names them by id. Which play carries them and at what level: NOT READ.
+- So by the lines I read no clause says no from +120 until Sal's line is live on nights 11 and 12, and hand_ended waits all the
+  same. What holds those 7 and 13 ticks is UNKNOWN BY NAME. Not read: ticksOf; whether the talk's own list holds Sal's line from
+  an earlier tick than world.talk.speaking shows (the line "lands a beat"); the level of the play that carries Donnie's sound.
+- On nights 3 and 7 the question does not arise: Sal's line is live from +93 and +91, before +120.
+### 15.2 ADDED 11:30 PM MT: Sal's next action after the take, MEASURED in the same prints
+"idle" on all four nights, 16 ticks: 76 to 92, 74 to 90, 72 to 88, 75 to 91 after keys_lost. So in the 12 ticks between the
+action's end (age 72) and the part's rest (age 84) his action is idle on nights 3, 7 and 12. What the arm draws in them: not read.
 
 ## 10. Lists by name, as they stand
 RED BY NAME: keys-part rows (h), the no-hand rows, (i) on night 7, (f)/(g)/(j) on nights 3, 7, 11, 12; the short action on night 11.
