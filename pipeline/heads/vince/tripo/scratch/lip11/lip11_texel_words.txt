@@ -1,0 +1,34 @@
+lip11_texel_words.txt -- by /root/vince_head_second; written after the clock read 1:05:47 PM MT, Friday December 11, on the lead's
+B6458 (3). PUSHED BEFORE ANY TOOL OF IT EXISTS AND BEFORE ANY GREP OF IT IS RUN. Read only: no paint, no head file, no draw, no test
+changed, no file of a reader written; one process at a time; it opens no trial and names no bar.
+
+READ (a), BY GREP ALONE, line by line: which readers of record on my list (not_met_table.print.txt and its parts: the head's test,
+the faces' three tests, the gate's rows, upper_lip_red_row.py, lips_line_rest.py, the hold's bar, the toothpick at the page's rest,
+lip_shade.py, lid_fold_drawn, the scratch rows of P1 and P2, and the tools of E3, G1 to G4, A9 (c), H1 where I hold them) run or
+import lips_rest_outline.py. HOW: grep -n for the name lips_rest_outline over (1) every tracked file of my clone at 85a2bb58 (git
+grep), (2) /tmp/vh and /dev/shm (files of text); then a second pass for the names of the files the first pass finds, to catch a
+reader that runs one of them. A reader whose file I do not hold on this machine is said UNKNOWN by name.
+ FORECAST (G1) of the readers of record, one names it: upper_lip_red_row.py (line 11), by subprocess.
+ FORECAST (G2) lips_line_rest.py (line 12): 0 lines.
+ FORECAST (G3) git grep over the clone's tracked files at 85a2bb58: 0 lines (the head's test, the faces' tests and the gate's rows
+   do not name it).
+ FORECAST (G4) the other files that name it are tools and prints of mine (lip11_*.py and their like), no reader of record.
+
+READ (b), THE ROAD BY TEXELS ON PAPER, by file: tool lip11_texel.py <rough|film>, pushed before its run, one run a tier through the
+guard. Set A, the seat's raster at rest (1280 x 720, 64 samples a px) and the head's colour picture are lip11_cost.py's own lines
+over seat_kinds_read.py's, copied. It prints: the texels of the head's colour picture under set A's 84 px (their count; their box in
+the picture, in texels, and how much of the box they fill; their colours now: least, middle, greatest and mean a channel); the
+sampler the head's file names for that picture (mag, min, wrap, or none); and how many texels fall in one px there: a px for px fit
+of u and v over the 64 samples' places, giving the texels a px along the screen's x and y, the area in texels of one px, and the
+level log2 of the greater length (the level a mip filter would take, RECKONED by the usual rule, not read from the page).
+Beside it, by grep of the page's source (src/ and the loader three ships): the filter, mip, anisotropy and colour space the page
+loads that picture with. Nothing is drawn; what the page's filter does to a painted texel stays RECKONED.
+ FORECAST (T1) the count of distinct texels under set A: film 3500, rough 809 (lip11_paper's own print) -- the CONTROL; if it reads
+   otherwise the tool says STOP and prints no more.
+ FORECAST (T2) the box: film 250 to 500 texels by 30 to 120 (either way round); rough 60 to 130 by 8 to 35.
+ FORECAST (T3) the colours now: the middle of red over the middle of green over the middle of blue, both tiers.
+ FORECAST (T4) the file names a sampler with min filter 9987 (linear, mip linear) and mag 9729, or none; the page's source sets no
+   filter and no anisotropy for the head's picture, so the loader's defaults stand (linear with mips, anisotropy 1).
+ FORECAST (T5) texels in one px, the middle over set A's px, by the greater length: film 9 to 16 (level 3 to 4); rough 2.3 to 4
+   (level 1 to 2).
+ COST FORECAST: root 0 MB (prints in /dev/shm alone); under 450 MB of memory and under 10 s a tier. No run is begun under 1,640 MB.
