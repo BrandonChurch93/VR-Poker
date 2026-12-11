@@ -1,0 +1,231 @@
+ADDENDUM AE TO THE NOT MET FILE -- written 8:35:14 PM MT by box_reach_addendum.sh. The read box_reach, close view, both tiers: the mouth's box
+that the export's src/world/lights.ts writes for vince (line 155), run on the placed pair's own POSITION (85a2bb58; the two glb files of my
+clone, read and not changed) at each sample of the columns' rows. A read by files alone: no make, no draw, no build, no test. NO BAR IS
+MOVED AND NO ROW IS CALLED MET; nothing here judges a row. No file of any tree is changed. No word is said on how a still reads to the eye.
+The numbers are MEASURED by the runs below; what a line of the export says is STATED by that file.
+
+PART 1. THE LINES IN WORDS, each number checked by this script to stand in the outputs below, or taken from them by awk:
+1. B1, BOTH TIERS (the words' test, written before any number): no row from 84 px over the lips' line to 78 px under it has a middle of
+   the box's term under 0.99; px with the term under 0.99: 0 of 27710, each tier. BY THE FILE'S NUMBERS THE MOUTH'S BOX DOES NOT REACH THE
+   PX OF THE COLUMNS' ROWS, the lips' line among them.
+2. WHERE THE LINE LIES AGAINST THE BOX, by the file's numbers: on the line's own px the rest place's y stands at -0.1054 (rough) and
+   -0.1052 (film) by the middle, inside the box's reach in y (-0.1158 to -0.0882); its z stands at 0.0590 and 0.0586 by the middle, least
+   0.0410 and 0.0419, against the box's centre z 0.010 and reach in z 0.0207. The distance d in the box's own radii (the edges are 0.75
+   and 1.15): rough, 61 rows printed; the rows' middles of d from 2.764 to 3.143; film, 61 rows printed; the rows' middles of d from 2.737 to 3.167.
+3. WHAT STANDS WITHOUT THE ASSUMPTION: addendum Z, read from the page's own stills, has the grade whole on the px of the lips' line and of
+   the 12 rows under it (the row's middles of m_g at row 0: 0.997 and 0.997). Lines 29 to 32 of the export, printed whole in part 3, STATE
+   what is masked out of the grade. So on these stills the grade is NOT kept off the px at the lips' line, by addendum Z's model; this
+   read gives a reason for it by the file's numbers (the box's z), IF the assumption of the words holds (the page's position is the glb's
+   POSITION, number for number). Printed beside it: POSITION is float32 in both files; the head node writes no translation, rotation,
+   scale or matrix. The loader's lines are NOT read: the assumption stays an assumption. This read cannot tell the assumption from its
+   failing by the agreement alone, since the box's term is 1 in every row.
+4. The same step of the page (line 1504, hfMouthOut; addendum AC) keeps the felt fill off inside the box; by this read the fill is then
+   not kept off these px either, under the same assumption.
+5. The three boxes as the export writes them (addendum AC's print): line 139 [0.0, -0.072, 0.048, 0.058, 0.032, 0.075]; line 155 (vince)
+   [0.0, -0.102, 0.010, 0.036, 0.012, 0.018]; line 168 [0.0, -0.084, 0.010, 0.036, 0.012, 0.018]. Whose block lines 139 and 168 are is in
+   that print. For which head and frame vince's box was written, and whether its place is meant: NOT read: UNKNOWN.
+6. The file is the light's owner's, on the joiner's tip; the placed pair is the game's. I mend nothing, name nothing to their owners, and
+   offer no bar; the lead rules whose it is.
+
+PART 2. THE WORDS, whole: box_reach_words.txt (36 lines, 4034 B; one form; pushed before its tool existed):
+box_reach_words.txt -- THE WORDS OF THE READ box_reach_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS.
+By /root/vince_head_second, Dec 10, 2026; a read on line 9's kept stills, close view, that follows addendum AC's word 6 ("whether the box lies
+where the lips of the placed pair are at rest: NOT read"). KNOWN BEFORE THESE WORDS: the export's src/world/lights.ts writes the mouth's box for
+vince as [0.0, -0.102, 0.010, 0.036, 0.012, 0.018] (line 155) and uses it twice with the edges 0.75 and 1.15: to keep the grade off (lines 1454,
+1460) and to keep the felt fill off (line 1504, hfMouthOut); its comment lines 29 to 32 STATE that lips and the mouth's inside are masked out
+of the grade; addendum Z read the grade WHOLE in every row from 84 px over the line to 78 px under it (the rows' middles of m_g 0.995 to 1.017 at
+the close view). NOT known before these words: any number of a rest place, of the placed pair's POSITION, or of the box's term on any px.
+A read by files alone (the placed pair's two glb files in my clone, read and not changed; the kept pose; text of the export): no picture is
+opened beyond what the earlier tool's own lines open, no make, no draw, no build, no test; it writes prints alone; it rules nothing, moves no
+bar, calls no row met.
+
+SAID AS AN ASSUMPTION, NOT READ: that the page's own `position` of the head (vHeadRestPos = position, line 1388) holds the glb's POSITION
+  numbers as the file holds them, with no scale, shift or re-centring between the file and the page's geometry. The loader's lines are not
+  read here. If the assumption does not hold, this read says nothing of the page. Printed beside it: the accessor's count and number kind, the
+  least and greatest x, y, z of the head's points, and the head node's own keys.
+TAKES IN: page_steps_read.py's own lines up to its part (b), close view, one tier a run, and inside them the earlier raster's own numbers: for
+  each of the 64 samples of a px its triangle and its weights on the triangle's three corners; the glb's POSITION by the same reader that
+  raster uses; each column's line px.
+THE SUM, per sample that shows the head (eyeballs aside): p = the weighted mix of its three corners' POSITION; d = the length of
+  (p - (0.0, -0.102, 0.010)) / (0.036, 0.012, 0.018), channel by channel; out = smoothstep(0.75, 1.15, d): the box's term, 0 inside the box and 1
+  outside it. Per px: the mean of out and of p over its head samples.
+GIVES OUT, no line cut:
+ (0) the accessor's and node's lines said above.
+ (1) BY ROW from each column's own line px, rows -30 to 30: the middle over the columns of p's y and z, of d, of out; beside it the middle of
+     m_g of the same row as addendum Z's output file gsr_close_<tier>.out holds it (copied from that file by this tool).
+ (2) Over ALL rows -84 to 78: px, px with out under 0.99, under 0.50; the rows whose middle of out is under 0.99 (count, first, last).
+ (3) THE LIPS' LINE: over the columns, the middle, least and greatest of p's y on the line's own px (row 0), beside the box's centre y -0.102
+     and its reach in y (0.012 x 1.15 = 0.0138 by the file's numbers).
+WHAT WOULD COUNT (no bar of the table, and it moves none), each tier:
+ B1: if no row from -84 to 78 has a middle of out under 0.99: BY THE FILE'S NUMBERS THE MOUTH'S BOX DOES NOT REACH THE PX OF THE COLUMNS' ROWS,
+     the lips' line among them; this agrees with addendum Z's whole grade there. Then, if the assumption holds, the box lies elsewhere than the
+     lips' line of the placed pair, and the grade and the felt fill are NOT kept off these lips, against what the comment lines 29 to 32 STATE.
+ B2: if a row has a middle of out under 0.90 while addendum Z's middle of m_g for that row is 0.95 or more: THE SUM AND ADDENDUM Z DO NOT AGREE;
+     the assumption or the model does not hold; which: UNKNOWN.
+ B3: any other outcome: said with its rows and numbers; UNKNOWN.
+No word is said on how a still reads to the eye. The files are not mine; I mend nothing, name nothing to their owners, and offer no bar.
+
+PART 3. LINES 29 TO 32 OF THE EXPORT'S src/world/lights.ts, whole, with their numbers (1816 lines, 99584 B, blob 100e9233f64047534d45888269ca2980d3b27735):
+29:  * Unified per-man skin grade and felt-bounce table (B1269 (2)/(3), B1281 (2), B1292 (1)/(2)).
+30:  * Applied identically on both `rough` and `film` tiers so the two tiers match within a few counts;
+31:  * dark brows/hair (low albedo luminance) and lips/mouth interior (rest-pose local mouth ellipsoid)
+32:  * are masked out so they remain at their ungraded base.
+
+PART 4. THE LINES THAT SETTLE, by grep:
+box_reach_read.py close rough | the glb public/assets/men/vince-head.rough.glb | (0) POSITION: 7439 points, number kind float32; over all points x -0.1370 to 0.1370, y -0.1952 to 0.1832, z -0.2428 to 0.0946 | the head node's keys: ['children', 'extras', 'mesh', 'name'] | its translation not written, rotation not written, scale not written, matrix not written
+    the points the samples of the picture's box use: 303; their x -0.0497 to 0.0297, y -0.1669 to -0.0552, z 0.0310 to 0.0946 | the box: centre (0.0, -0.102, 0.010), radii (0.036, 0.012, 0.018), edges 0.75 and 1.15
+(2) OVER ALL ROWS -84 to 78, close rough: px 27710 (without a head sample: 0) | px with out under 0.99: 0; under 0.50: 0 | rows whose middle of out is under 0.99: 0 | the least row middle of out 1.000
+(3) THE LIPS' LINE, close rough: p's y on the line's own px over the 170 columns: middle -0.1054, least -0.1067, greatest -0.1039 | p's z there: middle 0.0590, least 0.0410, greatest 0.0623 | the box's centre y -0.102, its reach in y 0.0138 (so y from -0.1158 to -0.0882 at the centre's x and z), centre z 0.010, reach in z 0.0207
+B close rough: B1: BY THE FILE'S NUMBERS THE MOUTH'S BOX DOES NOT REACH THE PX OF THE COLUMNS' ROWS, the lips' line among them; this agrees with addendum Z's whole grade there
+box_reach_read.py close film | the glb public/assets/men/vince-head.film.glb | (0) POSITION: 28273 points, number kind float32; over all points x -0.1370 to 0.1369, y -0.1952 to 0.1855, z -0.2431 to 0.0947 | the head node's keys: ['children', 'extras', 'mesh', 'name'] | its translation not written, rotation not written, scale not written, matrix not written
+    the points the samples of the picture's box use: 971; their x -0.0450 to 0.0227, y -0.1627 to -0.0557, z 0.0313 to 0.0947 | the box: centre (0.0, -0.102, 0.010), radii (0.036, 0.012, 0.018), edges 0.75 and 1.15
+(2) OVER ALL ROWS -84 to 78, close film: px 27710 (without a head sample: 0) | px with out under 0.99: 0; under 0.50: 0 | rows whose middle of out is under 0.99: 0 | the least row middle of out 1.000
+(3) THE LIPS' LINE, close film: p's y on the line's own px over the 170 columns: middle -0.1052, least -0.1059, greatest -0.1024 | p's z there: middle 0.0586, least 0.0419, greatest 0.0636 | the box's centre y -0.102, its reach in y 0.0138 (so y from -0.1158 to -0.0882 at the centre's x and z), centre z 0.010, reach in z 0.0207
+B close film: B1: BY THE FILE'S NUMBERS THE MOUTH'S BOX DOES NOT REACH THE PX OF THE COLUMNS' ROWS, the lips' line among them; this agrees with addendum Z's whole grade there
+
+PART 5. THE TWO OUTPUTS OF box_reach_read.py, WHOLE, each with what its run wrote of disk, memory, exit and times (one run at a time,
+nothing beside it):
+##### box_close_rough.out: 70 lines, 6054 B | before the run: root 1703 MB free;memory available 7084 MB; | exit 0 started 8:33:46 PM ended 8:33:57 PM; stderr 0 B
+page_steps_read.py close rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_close_rest.png | 170 columns x 488..657 | the line's px y1: least 467, middle 470, greatest 474 | 1 px is 0.349 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.7 s
+(a) THE PX TAKEN BACK, close rough: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 10.8, middle 44.2, greatest 101.0; the lit still's Lum there: least 41.2, middle 122.0, greatest 179.8
+box_reach_read.py close rough | the glb public/assets/men/vince-head.rough.glb | (0) POSITION: 7439 points, number kind float32; over all points x -0.1370 to 0.1370, y -0.1952 to 0.1832, z -0.2428 to 0.0946 | the head node's keys: ['children', 'extras', 'mesh', 'name'] | its translation not written, rotation not written, scale not written, matrix not written
+    the points the samples of the picture's box use: 303; their x -0.0497 to 0.0297, y -0.1669 to -0.0552, z 0.0310 to 0.0946 | the box: centre (0.0, -0.102, 0.010), radii (0.036, 0.012, 0.018), edges 0.75 and 1.15
+(1) BY ROW from each column's own line px, close rough: row | p's y middle | p's z middle | d middle | out (the box's term) middle | addendum Z's m_g middle for the row
+    row  -30 |  -0.0944 |   0.0648 |  3.143 | 1.000 | 0.999
+    row  -29 |  -0.0947 |   0.0649 |  3.140 | 1.000 | 0.998
+    row  -28 |  -0.0951 |   0.0649 |  3.137 | 1.000 | 0.999
+    row  -27 |  -0.0954 |   0.0650 |  3.134 | 1.000 | 0.999
+    row  -26 |  -0.0957 |   0.0650 |  3.131 | 1.000 | 0.999
+    row  -25 |  -0.0961 |   0.0650 |  3.127 | 1.000 | 0.998
+    row  -24 |  -0.0964 |   0.0650 |  3.124 | 1.000 | 0.998
+    row  -23 |  -0.0968 |   0.0650 |  3.118 | 1.000 | 0.998
+    row  -22 |  -0.0971 |   0.0650 |  3.113 | 1.000 | 0.997
+    row  -21 |  -0.0975 |   0.0650 |  3.109 | 1.000 | 0.999
+    row  -20 |  -0.0978 |   0.0650 |  3.103 | 1.000 | 0.999
+    row  -19 |  -0.0982 |   0.0649 |  3.098 | 1.000 | 0.998
+    row  -18 |  -0.0985 |   0.0649 |  3.093 | 1.000 | 0.999
+    row  -17 |  -0.0989 |   0.0649 |  3.087 | 1.000 | 0.999
+    row  -16 |  -0.0992 |   0.0647 |  3.079 | 1.000 | 0.997
+    row  -15 |  -0.0996 |   0.0645 |  3.063 | 1.000 | 0.999
+    row  -14 |  -0.1000 |   0.0643 |  3.054 | 1.000 | 0.998
+    row  -13 |  -0.1004 |   0.0641 |  3.034 | 1.000 | 0.997
+    row  -12 |  -0.1008 |   0.0638 |  3.016 | 1.000 | 0.998
+    row  -11 |  -0.1011 |   0.0635 |  3.001 | 1.000 | 0.998
+    row  -10 |  -0.1015 |   0.0632 |  2.986 | 1.000 | 0.997
+    row   -9 |  -0.1019 |   0.0629 |  2.966 | 1.000 | 0.998
+    row   -8 |  -0.1023 |   0.0626 |  2.949 | 1.000 | 0.999
+    row   -7 |  -0.1027 |   0.0622 |  2.932 | 1.000 | 0.998
+    row   -6 |  -0.1031 |   0.0619 |  2.913 | 1.000 | 0.999
+    row   -5 |  -0.1035 |   0.0615 |  2.895 | 1.000 | 0.998
+    row   -4 |  -0.1039 |   0.0611 |  2.869 | 1.000 | 0.998
+    row   -3 |  -0.1043 |   0.0606 |  2.845 | 1.000 | 0.997
+    row   -2 |  -0.1047 |   0.0600 |  2.816 | 1.000 | 0.996
+    row   -1 |  -0.1050 |   0.0595 |  2.790 | 1.000 | 0.999
+    row    0 |  -0.1054 |   0.0590 |  2.764 | 1.000 | 0.997
+    row    1 |  -0.1069 |   0.0587 |  2.776 | 1.000 | 1.008
+    row    2 |  -0.1082 |   0.0591 |  2.802 | 1.000 | 1.017
+    row    3 |  -0.1086 |   0.0594 |  2.833 | 1.000 | 1.012
+    row    4 |  -0.1090 |   0.0597 |  2.858 | 1.000 | 1.012
+    row    5 |  -0.1095 |   0.0600 |  2.880 | 1.000 | 1.010
+    row    6 |  -0.1100 |   0.0601 |  2.895 | 1.000 | 1.010
+    row    7 |  -0.1104 |   0.0603 |  2.913 | 1.000 | 1.009
+    row    8 |  -0.1108 |   0.0606 |  2.935 | 1.000 | 1.005
+    row    9 |  -0.1112 |   0.0607 |  2.952 | 1.000 | 1.005
+    row   10 |  -0.1116 |   0.0607 |  2.959 | 1.000 | 1.006
+    row   11 |  -0.1119 |   0.0606 |  2.966 | 1.000 | 1.005
+    row   12 |  -0.1124 |   0.0606 |  2.973 | 1.000 | 1.003
+    row   13 |  -0.1128 |   0.0606 |  2.981 | 1.000 | 1.000
+    row   14 |  -0.1132 |   0.0606 |  2.994 | 1.000 | 0.997
+    row   15 |  -0.1136 |   0.0605 |  3.006 | 1.000 | 0.998
+    row   16 |  -0.1140 |   0.0605 |  3.016 | 1.000 | 0.998
+    row   17 |  -0.1144 |   0.0605 |  3.026 | 1.000 | 0.997
+    row   18 |  -0.1149 |   0.0605 |  3.037 | 1.000 | 0.997
+    row   19 |  -0.1153 |   0.0605 |  3.050 | 1.000 | 0.996
+    row   20 |  -0.1157 |   0.0605 |  3.063 | 1.000 | 0.997
+    row   21 |  -0.1161 |   0.0606 |  3.078 | 1.000 | 0.997
+    row   22 |  -0.1165 |   0.0606 |  3.093 | 1.000 | 0.998
+    row   23 |  -0.1169 |   0.0605 |  3.105 | 1.000 | 0.998
+    row   24 |  -0.1173 |   0.0603 |  3.108 | 1.000 | 0.998
+    row   25 |  -0.1177 |   0.0600 |  3.109 | 1.000 | 1.000
+    row   26 |  -0.1181 |   0.0598 |  3.111 | 1.000 | 0.998
+    row   27 |  -0.1185 |   0.0595 |  3.114 | 1.000 | 0.997
+    row   28 |  -0.1189 |   0.0593 |  3.115 | 1.000 | 0.997
+    row   29 |  -0.1193 |   0.0590 |  3.116 | 1.000 | 0.999
+    row   30 |  -0.1197 |   0.0588 |  3.118 | 1.000 | 0.998
+(2) OVER ALL ROWS -84 to 78, close rough: px 27710 (without a head sample: 0) | px with out under 0.99: 0; under 0.50: 0 | rows whose middle of out is under 0.99: 0 | the least row middle of out 1.000
+(3) THE LIPS' LINE, close rough: p's y on the line's own px over the 170 columns: middle -0.1054, least -0.1067, greatest -0.1039 | p's z there: middle 0.0590, least 0.0410, greatest 0.0623 | the box's centre y -0.102, its reach in y 0.0138 (so y from -0.1158 to -0.0882 at the centre's x and z), centre z 0.010, reach in z 0.0207
+B close rough: B1: BY THE FILE'S NUMBERS THE MOUTH'S BOX DOES NOT REACH THE PX OF THE COLUMNS' ROWS, the lips' line among them; this agrees with addendum Z's whole grade there
+ended; 10.3 s; peak memory 1302 MB
+
+##### box_close_film.out: 70 lines, 6044 B | before the run: root 1703 MB free;memory available 7090 MB; | exit 0 started 8:34:10 PM ended 8:34:21 PM; stderr 0 B
+page_steps_read.py close film: the still /tmp/vh/joinrest/L_C_film/vince_film_close_rest.png | 170 columns x 488..657 | the line's px y1: least 462, middle 470, greatest 472 | 1 px is 0.351 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.7 s
+(a) THE PX TAKEN BACK, close film: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 15.2, middle 42.9, greatest 86.5; the lit still's Lum there: least 56.0, middle 119.9, greatest 170.2
+box_reach_read.py close film | the glb public/assets/men/vince-head.film.glb | (0) POSITION: 28273 points, number kind float32; over all points x -0.1370 to 0.1369, y -0.1952 to 0.1855, z -0.2431 to 0.0947 | the head node's keys: ['children', 'extras', 'mesh', 'name'] | its translation not written, rotation not written, scale not written, matrix not written
+    the points the samples of the picture's box use: 971; their x -0.0450 to 0.0227, y -0.1627 to -0.0557, z 0.0313 to 0.0947 | the box: centre (0.0, -0.102, 0.010), radii (0.036, 0.012, 0.018), edges 0.75 and 1.15
+(1) BY ROW from each column's own line px, close film: row | p's y middle | p's z middle | d middle | out (the box's term) middle | addendum Z's m_g middle for the row
+    row  -30 |  -0.0941 |   0.0655 |  3.154 | 1.000 | 0.999
+    row  -29 |  -0.0944 |   0.0656 |  3.153 | 1.000 | 0.999
+    row  -28 |  -0.0948 |   0.0657 |  3.152 | 1.000 | 1.000
+    row  -27 |  -0.0951 |   0.0658 |  3.152 | 1.000 | 0.998
+    row  -26 |  -0.0954 |   0.0659 |  3.152 | 1.000 | 0.999
+    row  -25 |  -0.0958 |   0.0660 |  3.153 | 1.000 | 0.998
+    row  -24 |  -0.0962 |   0.0660 |  3.154 | 1.000 | 0.997
+    row  -23 |  -0.0965 |   0.0662 |  3.154 | 1.000 | 0.998
+    row  -22 |  -0.0969 |   0.0662 |  3.156 | 1.000 | 0.998
+    row  -21 |  -0.0972 |   0.0662 |  3.158 | 1.000 | 0.998
+    row  -20 |  -0.0976 |   0.0662 |  3.161 | 1.000 | 0.998
+    row  -19 |  -0.0979 |   0.0662 |  3.165 | 1.000 | 0.996
+    row  -18 |  -0.0983 |   0.0662 |  3.167 | 1.000 | 0.998
+    row  -17 |  -0.0986 |   0.0662 |  3.161 | 1.000 | 0.997
+    row  -16 |  -0.0990 |   0.0661 |  3.153 | 1.000 | 0.997
+    row  -15 |  -0.0994 |   0.0659 |  3.142 | 1.000 | 0.998
+    row  -14 |  -0.0997 |   0.0657 |  3.129 | 1.000 | 0.998
+    row  -13 |  -0.1001 |   0.0655 |  3.117 | 1.000 | 0.999
+    row  -12 |  -0.1005 |   0.0653 |  3.103 | 1.000 | 0.998
+    row  -11 |  -0.1008 |   0.0651 |  3.089 | 1.000 | 0.998
+    row  -10 |  -0.1012 |   0.0647 |  3.071 | 1.000 | 0.998
+    row   -9 |  -0.1016 |   0.0643 |  3.050 | 1.000 | 0.999
+    row   -8 |  -0.1019 |   0.0639 |  3.026 | 1.000 | 0.997
+    row   -7 |  -0.1023 |   0.0633 |  2.996 | 1.000 | 0.998
+    row   -6 |  -0.1027 |   0.0627 |  2.962 | 1.000 | 0.997
+    row   -5 |  -0.1031 |   0.0621 |  2.932 | 1.000 | 0.998
+    row   -4 |  -0.1035 |   0.0614 |  2.896 | 1.000 | 0.999
+    row   -3 |  -0.1039 |   0.0606 |  2.845 | 1.000 | 0.999
+    row   -2 |  -0.1044 |   0.0597 |  2.799 | 1.000 | 0.995
+    row   -1 |  -0.1048 |   0.0591 |  2.767 | 1.000 | 0.995
+    row    0 |  -0.1052 |   0.0586 |  2.744 | 1.000 | 0.997
+    row    1 |  -0.1058 |   0.0583 |  2.737 | 1.000 | 1.002
+    row    2 |  -0.1080 |   0.0590 |  2.800 | 1.000 | 1.009
+    row    3 |  -0.1086 |   0.0594 |  2.830 | 1.000 | 1.008
+    row    4 |  -0.1089 |   0.0597 |  2.834 | 1.000 | 1.006
+    row    5 |  -0.1093 |   0.0598 |  2.855 | 1.000 | 1.005
+    row    6 |  -0.1097 |   0.0600 |  2.887 | 1.000 | 1.006
+    row    7 |  -0.1102 |   0.0604 |  2.908 | 1.000 | 1.006
+    row    8 |  -0.1107 |   0.0606 |  2.931 | 1.000 | 1.005
+    row    9 |  -0.1111 |   0.0609 |  2.953 | 1.000 | 1.004
+    row   10 |  -0.1115 |   0.0611 |  2.974 | 1.000 | 1.003
+    row   11 |  -0.1119 |   0.0613 |  2.991 | 1.000 | 1.001
+    row   12 |  -0.1122 |   0.0614 |  3.008 | 1.000 | 1.001
+    row   13 |  -0.1126 |   0.0616 |  3.028 | 1.000 | 1.000
+    row   14 |  -0.1130 |   0.0617 |  3.048 | 1.000 | 0.999
+    row   15 |  -0.1133 |   0.0618 |  3.064 | 1.000 | 0.998
+    row   16 |  -0.1137 |   0.0618 |  3.073 | 1.000 | 0.998
+    row   17 |  -0.1141 |   0.0616 |  3.080 | 1.000 | 0.998
+    row   18 |  -0.1145 |   0.0614 |  3.085 | 1.000 | 0.997
+    row   19 |  -0.1150 |   0.0612 |  3.091 | 1.000 | 0.998
+    row   20 |  -0.1154 |   0.0611 |  3.099 | 1.000 | 0.997
+    row   21 |  -0.1158 |   0.0610 |  3.102 | 1.000 | 0.999
+    row   22 |  -0.1162 |   0.0608 |  3.108 | 1.000 | 0.998
+    row   23 |  -0.1167 |   0.0606 |  3.111 | 1.000 | 0.998
+    row   24 |  -0.1172 |   0.0603 |  3.111 | 1.000 | 0.998
+    row   25 |  -0.1176 |   0.0600 |  3.112 | 1.000 | 0.998
+    row   26 |  -0.1181 |   0.0598 |  3.114 | 1.000 | 0.998
+    row   27 |  -0.1185 |   0.0595 |  3.116 | 1.000 | 0.998
+    row   28 |  -0.1189 |   0.0593 |  3.118 | 1.000 | 0.997
+    row   29 |  -0.1193 |   0.0590 |  3.119 | 1.000 | 0.998
+    row   30 |  -0.1197 |   0.0587 |  3.121 | 1.000 | 0.998
+(2) OVER ALL ROWS -84 to 78, close film: px 27710 (without a head sample: 0) | px with out under 0.99: 0; under 0.50: 0 | rows whose middle of out is under 0.99: 0 | the least row middle of out 1.000
+(3) THE LIPS' LINE, close film: p's y on the line's own px over the 170 columns: middle -0.1052, least -0.1059, greatest -0.1024 | p's z there: middle 0.0586, least 0.0419, greatest 0.0636 | the box's centre y -0.102, its reach in y 0.0138 (so y from -0.1158 to -0.0882 at the centre's x and z), centre z 0.010, reach in z 0.0207
+B close film: B1: BY THE FILE'S NUMBERS THE MOUTH'S BOX DOES NOT REACH THE PX OF THE COLUMNS' ROWS, the lips' line among them; this agrees with addendum Z's whole grade there
+ended; 10.3 s; peak memory 1407 MB
+
