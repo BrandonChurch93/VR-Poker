@@ -124,3 +124,14 @@ the build is not made without the lead's word.
 
 Forecast: of the hands' files in vite.config.ts's browser list, 2 to 5 read the cuff's hem or its rows on a picture from the seat
 and so could move with the seam rings' wave out; my marks are the hem's and the thread's files. UNKNOWN until read.
+
+## The browser list read, 01:48 MT (STATED by vite.config.ts and the files, read only; no test run)
+
+The forecast (2 to 5 of the hands' files in the browser list): MISSED. The browser list holds ONE hands file,
+tests/hands.normal-sign.test.ts (line 201). Its rows read the cloth's normal picture (the groove under the hem a hollow, lit as a
+hollow; row 831, red as it stands at 134 against 136), not where the seam's rings lie on the mesh. Two more hands files stand in
+the nights' list, tests/hands.mouse-press.test.ts and tests/hands.stroke-calls.test.ts; by their rows' names neither reads the
+cuff's seam. Files of other names that draw the seat's picture (the join's, the seat's) were not read here: UNKNOWN.
+So by the files line 10's road crosses no row of the hands' own tests, unit or browser, that reads the seam rings' place. It is
+a forecast by file; what the built files and the seat's pictures read with the wave out stays UNKNOWN until built, and that is
+not built without the lead's word.
