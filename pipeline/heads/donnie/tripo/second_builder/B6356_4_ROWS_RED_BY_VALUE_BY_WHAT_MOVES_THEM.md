@@ -1956,3 +1956,17 @@ turn of the lining would change one px here: UNKNOWN, and by this
 read not likely the matter. It judges nothing; nothing is built.
 Records: b6437/side_shown.{line,band}.{film,rough}.{gl,ss}.not_fitted.json
 (six files).
+
+### The lining's near-black px: the paint's or the light's. FORECAST, before any run (1:30 PM MT)
+
+The same px and traces. The trace carries, for a triangle of the
+head, the head's own colour picture read at its place (STATED by
+his header: before any light). New reader
+dark_px_still_and_picture_lum_by_draw_on_a_head_not_fitted.py lays
+that Lum beside the still's, by kind. No browser, no draw. HEAD
+FILES NOT FITTED; it calls nothing MET; nothing is built or
+repainted (B6411).
+Forecast, not sure: the lining's px read a picture's Lum under 10
+on both tiers (the lining painted near black), so the near black
+is the paint's there. The skin's px read a picture's Lum over 60
+(the paint is not dark; the light or the shade makes them dark).
