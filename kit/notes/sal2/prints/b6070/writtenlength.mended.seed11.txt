@@ -1,0 +1,4 @@
+WL seed 11 keys_lost at 39780; written 72 ticks; the take 44 to 116 after it: 72 ticks; grab at age 29, release at age 58; written marks at ages 29 and 58; his action before it: pull in the pot 4 to 44
+ ✓  unit  tests/zz.b6058.writtenlength.test.ts (1 test) 10457ms
+   ✓ the take plays its written length, seed 11  10455ms
+      Tests  1 passed (1)

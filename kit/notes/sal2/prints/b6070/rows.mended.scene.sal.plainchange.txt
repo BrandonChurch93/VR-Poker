@@ -1,0 +1,4 @@
+MEASURED plain change into the idle: 0 of 55 ended actions (0 of 901 changes in the three nights) with a wrist step over 60 mm that is more than 60 mm over the idle's own (0 steps; the right wrist in 0 endings, the left in 0)
+ ✓  unit  tests/scene.sal.plainchange.test.ts (4 tests) 1772ms
+     ✓ row 7, his right wrist: where an action ends and the idle begins, it does not move over 60 mm in a drawn step and more than 60 mm over the idle's own  1148ms
+      Tests  4 passed (4)

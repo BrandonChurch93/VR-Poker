@@ -1,0 +1,2 @@
+HV seed 11 keys_lost shown at 39781; the take 43 to 115 after it (72 ticks); the move's first tick at age 27; touch at age 28, let go at age 56, alone false; grab mark at age 29, release mark at age 58; first half 1 ticks apart: held; second half 2 ticks apart: held
+HV seed 11 his actions over 240 ticks after keys_lost: idle -29 to -13; pull in the pot 3 to 43; take the keys 43 to 115; idle 115 to 131

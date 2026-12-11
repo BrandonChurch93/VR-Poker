@@ -464,7 +464,85 @@ disk 1,637 MB before and after; ended 11:25:53 PM. Prints: kit/notes/sal2/prints
 "idle" on all four nights, 16 ticks: 76 to 92, 74 to 90, 72 to 88, 75 to 91 after keys_lost. So in the 12 ticks between the
 action's end (age 72) and the part's rest (age 84) his action is idle on nights 3, 7 and 12. What the arm draws in them: not read.
 
+## 16. ADDED 11:58 PM MT Dec 10 (B6070): THE TAKE'S LENGTH, mended on a trial branch NOT TO LAY, and the ways read again
+### 16.1 The mend
+- File src/scenes/sal/puppet/system.ts, folder src/scenes/sal/puppet/, the one line that makes `run` (line 739 on 6a6963ec; now
+  lines 739 to 743: 4 lines of comment and the line). One commit c2ad106d4afa3ddeb5f5bca7fb08d189ee14b201 on 6a6963ec, branch
+  agent/sal2-take-length-NOT-TO-LAY, read back by ls-remote the same. 5 insertions, 1 deletion.
+- What it does: in a run of musts given on one puppet step, a must whose action is not of kind "game" keeps its own seconds;
+  the musts of kind "game" are squeezed as before (same squeeze, same sum). By files the musts of kind react are two: "take
+  the keys" (respond.ts 104) and "good night" (respond.ts 36).
+- WHOSE FILE, the default I took where two words meet: B6053 says I change no line under src/scenes/sal/puppet/; B6070 (5) says
+  a cause under src/scenes/sal/ is mine to mend now; kit/PROGRESS.md line 810 STATES the puppet is the engine's owner's (B191).
+  So the mend is made, and it sits on a branch whose name ends NOT-TO-LAY, named and offered to no one. The lead rules the lay.
+- NOT MENDED and said as found: "pull in the pot" still plays 40 of its written 108 ticks on night 11 (kind game, squeezed as
+  before). It is not in the bar of B6070 (6).
+### 16.2 The bar of B6070 (6), read. MEASURED on the mended join (c2ad106d with keysend.ts of 7ed25e2f laid over in the working
+tree alone), rough, one process at a time, disk 1,636 MB before and after each. Runner kit/notes/sal2/scratch/b6070.run.sh.
+| read | command | exit | count |
+|---|---|---|---|
+| types | `npx tsc --noEmit` | 0 | |
+| ended-pace | `npx vitest run tests/scene.sal.ended-pace.test.ts --project unit` | 0 | 5 of 5 |
+| men.squeeze | `npx vitest run tests/men.squeeze.test.ts --project unit` | 0 | 3 of 3 |
+| plainchange | `npx vitest run tests/scene.sal.plainchange.test.ts --project unit` | 0 | 4 of 4 |
+| the scratch row, "the take plays its written length" | `WL_SEED=N npx vitest run tests/zz.b6058.writtenlength.test.ts --project unit`, N 3, 7, 11, 12 | 0, 0, 0, 0 | 4 green of 4 nights (was 1 red, 3 green) |
+| both halves of row (a) | `HV_SEED=N npx vitest run tests/zz.b6070.halves.test.ts --project unit` | 0, 0, 0, 0 | 4 of 4 nights |
+| end_hand | `EH_SEED=N npx vitest run tests/zz.b6058.endhand.test.ts --project unit` | 0, 0, 0, 0 | prints |
+| places | `PL_SEED=N npx vitest run tests/zz.b6042.places.test.ts --project unit` | 0, 0, 0, 0 | prints |
+| tests/men.test.ts | `npx vitest run tests/men.test.ts --project unit` | 0 | 27 of 27 |
+- The take, ticks after keys_lost: night 3: 4 to 76; night 7: 2 to 74; night 11: 44 to 116 (was 44 to 72); night 12: 3 to 75.
+  72 ticks on all four, marks at ages 29 and 58 on all four. (The halves print counts night 11 as 43 to 115 from the tick the
+  happening is shown; the same 72 ticks.)
+- Nothing cuts it: on night 11 Sal's actions read pull in the pot, take the keys (72 ticks, whole), idle (16 ticks, 116 to 132).
+  hand_ended stays at +447, Sal's line B12.15 127 to 447, the table's gather 448 to 556. The lead's reckoning in B6070 (6)
+  (a take ending 116 ticks after keys_lost has room) is right: MEASURED, 331 ticks of room before hand_ended.
+- Both halves of row (a) on all four nights: the move's first tick at age 27, touch age 28, let go age 56, grab mark 29,
+  release mark 58: first half 1 tick apart, second half 2 ticks apart, both inside the row's 4. On night 11 they were 17 and 34
+  apart before the mend.
+- Nights 3, 7, 12: the end_hand prints and the places prints are byte for byte what they were before the mend (`cmp`). No
+  happening of those nights moved by a tick in these prints.
+- THE FORECAST (words at 713e992a and b48e98d6, pushed before the run) held on every point read: three files green, the
+  scratch row 4 green, no row of tests/men.test.ts turned (27 of 27), nights 3, 7, 12 unmoved, the take uncut.
+- THE LIMITS OF THIS READ, in my words: unit project, the puppet with the built man seated, four nights; no picture drawn; the
+  whole of tests/scene.sal.keys-part.test.ts and the other scene.sal.* and world.sal.* files were NOT run on the mend, so
+  nothing here is fit to be named. tests/men.test.ts was not read on the unmended join in this run: its 27 of 27 is the mend's
+  alone, no before beside it.
+### 16.3 The 7 and 13 ticks after plus 120 (B6070 (7)): STAY UNKNOWN BY NAME
+The end_hand read was run again in the same run (no draw). On night 11 the 7 ticks +120 to +126 carry Donnie's sound F1.31 as
+before the mend; nothing new is printed about what holds end_hand there; night 12's 13 ticks are byte for byte as before.
+ticksOf's scale and the level of the play that carries F1.31 and F1.34 are still not read.
+### 16.4 The ways read again on four nights, both halves, with the take whole. Marks: grab age 29, release age 58 on ALL FOUR
+Only night 11's places moved: chords reach 537.9 mm (was 537.7), carry 392.8 (was 393.7), way home 200.2 (was 199.9). Its
+largest measured steps: reach hold 178.3 (as before), carry hold 86.6 (was 87.1), home hold 52.6 (as before); elbow 466.1,
+108.5 (was 109.6), 121.8; shoulder 160.6, 71.6 (was 73.4), 39.4. M and R as in 14.3; RED rows first.
+| way | (a) first half | (a) second half | reach | carry | way home to age 84 | reads |
+|---|---|---|---|---|---|---|
+| as it is: ease, 7 + 7 + 7 | held (1) | held (2) | 108.8, 74.6, 178.3, 103.6 M | 85.0, 86.6, 86.6, 86.6 M | 51.8, 50.9, 52.6, 60.3 M | RED: reach, carry, home on night 12 |
+| A even, 7 steps | held | held | as it is M | 51.8, 55.9, 56.1, 55.9 R | as it is M | RED: reach; home on night 12 |
+| B half steps at both ends, 8 | held | held (2 after) | as it is M | 51.8, 55.9, 56.1, 55.9 R | 6 steps: 33.0, 32.7, 33.4, 38.2 R | RED: reach |
+| C even, 9 steps | held | BROKEN (6 after) | as it is M | 40.3, 43.5, 43.6, 43.5 R | 5 steps: 39.5, 39.2, 40.0, 45.9 R | RED: reach, second half |
+| D half steps at both ends, 9 | held | BROKEN (6 after) | as it is M | 45.4, 48.9, 49.1, 48.9 R | 5 steps: 39.5, 39.2, 40.0, 45.9 R | RED: reach, second half |
+| E the ease kept, 10 steps | held | BROKEN (10 after) | as it is M | 53.7, 57.9, 58.1, 57.9 R | 4 steps: 49.4, 49.0, 50.1, 57.4 R | RED: reach, second half |
+| F the ease kept, 11 steps | held | BROKEN (14 after) | as it is M | 49.4, 53.2, 53.4, 53.2 R | 3 steps: 65.9, 65.3, 66.7, 76.5 R | RED: reach, second half, home |
+| G reach in 9, grab mark alone to age 32 | BROKEN as it stands (7 after 29) | held (2 after) | 57.2, 35.6, 59.8, 54.3 R | 6 steps: 60.5, 65.3, 65.5, 65.2 R | 6 steps: 33.0, 32.7, 33.4, 38.2 R | RED: first half, carry |
+| H reach in 9, both marks moved (32, 60) | BROKEN as it stands (7 after 29) | BROKEN as it stands (6 after 58) | 57.2, 35.6, 59.8, 54.3 R | 7 steps: 51.8, 55.9, 56.1, 55.9 R | 5 steps: 39.5, 39.2, 40.0, 45.9 R | RED: both halves as the marks stand |
+- Read across: STILL NO ROW of the nine has the reach, the carry and the way home under 60 mm with both halves of row (a) held as
+  the marks stand. What the mend changed: night 11 now reads as the other three do (before it, both halves broke on night 11
+  for every row). What it did not change: the reach.
+- H's room on night 11 is now 0.2 mm (59.8 against 60), was 0.3: a margin, not a plain pass, and a floor at that (the drawn
+  reach path on night 11 is 593.8 mm in 7 steps, longer than its chord; over 9 even steps along the path it would be 66.0 mm).
+- The reach stays NOT MET by name. No way is chosen or built here; B6068 (2) stands, no mark moves.
+### 16.5 Found, not mended in this step (B6070 (8)); lines as on 6a6963ec
+- "take the keys" is of kind react (src/scenes/sal/puppet/actions.ts 336) and holds no gather: `busyUntil` is set for actions
+  of kind "game" alone (src/scenes/sal/puppet/system.ts 547), and the game's gate reads it (src/game/system.ts 81 to 100). So
+  the game does not wait on the take.
+- hand_ended gives Sal the must "gather the cards" (respond.ts 96). By puppet/system.ts 734 to 751 a new must cuts an action
+  that is not a whole row of the game's; a take still running when hand_ended is said would be cut. On these four nights the
+  take ends 331 to 378 ticks before hand_ended (337, 337, 331, 378) (MEASURED); on other nights UNKNOWN.
+- By file a may can begin over an action of kind react (the man counts as free, puppet/system.ts about 716). Whether one does
+  on nights other than 3, 7, 11, 12 stays UNKNOWN by name (B6058 (7)).
 ## 10. Lists by name, as they stand
-RED BY NAME: keys-part rows (h), the no-hand rows, (i) on night 7, (f)/(g)/(j) on nights 3, 7, 11, 12; the short action on night 11.
+RED BY NAME: keys-part rows (h), the no-hand rows, (i) on night 7, (f)/(g)/(j) on nights 3, 7, 11, 12; the short action on night 11
+(green on the NOT-TO-LAY trial c2ad106d alone, not laid; section 16); the reach NOT MET.
 CLOSED NOT MET: a484f8f5, 494f1fb5, 114765f1 (way (d)), and the earlier ones. NOT BUILT: every way of this paper (R1 to R6, A to F,
 W1 to W3, T1 to T3, S1 to S6), the lean's change. No bar moved; no row changed, reworded, skipped or loosened.
