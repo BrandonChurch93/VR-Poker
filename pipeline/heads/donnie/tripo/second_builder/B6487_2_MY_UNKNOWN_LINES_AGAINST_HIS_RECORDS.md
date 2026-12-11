@@ -142,3 +142,52 @@ draw. FORECAST (STATED, from no run): the same count of points
 points or more, under that is a miss; own colour the same on all
 of mark 0; the picture's bytes the same; the fit's pieces (marks 3
 and 4) differ in own colour. It calls nothing MET.
+
+## B6492, first ask: the run (2:13 PM MT), MEASURED by file, FITTED
+
+Reader two_fitted_files_heads_draws_point_by_point.py at fb8879472,
+one process, no draw. A: the repo's film file at bcbbbe7c (sha256
+1b847a62, fetched by its git blob 2ece119d to /dev/shm). B: my
+fitted film 2da45963 (my standing film ecafd11e through the join's
+fit at 0743e0b4e, neck step run).
+
+| Thing | Read |
+|---|---|
+| Draws and their points | the same six in both; head 12,499 |
+| Rows' indices of the head's draw | the same |
+| Skin as handed to the fit (mark 0), 11,731 points: place, own colour, TEXCOORD_0, NORMAL | 0 points differ in each |
+| The 67 shapes on mark 0 | 0 differ by more than 0.001 mm |
+| The head's picture | the same bytes (sha256 b0983c35, 469,482 B) |
+| The fit's piece 3, 122 points | 0 differ |
+| The fit's piece 4, 324 points | 162 differ in place, 2.81 mm at most; 157 in NORMAL; 0 in colour |
+| The fit's piece 5, 322 points | 6 differ in place, 2.0 mm at most; 0 in colour |
+
+Forecast: count HELD; place on mark 0 HELD (11,731 of 11,731); own
+colour on mark 0 HELD; picture HELD; "pieces 3 and 4 differ in own
+colour" MISSED: none differs. His counts under 0.10 (tongue 96 of
+122, gums 8 of 324) are read by this reader on both files when the
+largest of red, green and blue is taken; my 100 and 68 are by the
+mean of the three. A difference of measure, not of file.
+
+So the repo's film at bcbbbe7c holds the same skin, shapes and
+picture as my fitted film; the two differ in the fit's pieces 4
+and 5. Not read: the shapes' own normals, the pieces' shapes, the
+bones and weights, the other five draws point by point. UNKNOWN:
+whether his /tmp/s113/base.film.glb is that repo's file (it is not
+on this disk; his counts by part fit it); his "least 0.308, 105
+under 0.50" on skin are not this reader's (0.233 and 109 by the
+mean).
+
+## B6492 (b): a second reader, forecast before its run (2:13 PM MT)
+
+By file the light keeps its grade (1.92, 2.48, 2.28 on Donnie) and
+its felt lamp off the skin by the point's REST place inside an
+ellipsoid (src/world/lights.ts at 0743e0b4e: mouthBox line 168,
+centre 0, -84, 10 mm, radii 36, 12, 18 mm; lines 1453, 1454, 1504).
+The reader skin_points_of_a_fitted_file_inside_the_lights_mouth_
+ellipsoid.py counts the fitted film's skin points by that rule, the
+rule typed by hand. FORECAST (STATED, from no run): 300 or more of
+the 11,731 skin points lie wholly inside (under 0.75); the skin's
+edge at the opening lies wholly inside at 9 in 10 points or more;
+the edge's two ends (the corners) read |d| between 0.6 and 1.15.
+It calls nothing MET and does not say what the page draws.
