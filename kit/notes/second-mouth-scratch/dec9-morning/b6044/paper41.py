@@ -114,3 +114,25 @@ if mode.startswith('sliver'):
                     for v in set(ks_) - {0}: tri[v] = tri.get(v, 0) + 1
         print(f" {nm_} (x {x0}..{x1}, y {y0}..{y1}, {len(sel)} triangles): px whose middle is NEAR {mid}; px whose middle is not, with 1 or more of 16 places NEAR: {len(strip)} (4 or more of 16: {sum(1 for s in strip if s[2] >= 4)}); by the piece's triangle {dict(sorted(tri.items()))}")
         print('   those of 4 or more of 16: ' + (' '.join(f'{x},{y}({n_})' for x, y, n_ in strip if n_ >= 4) or 'none'))
+if mode == 'mix':
+    # added before its run (mix41.words.txt): the kept draw's list beside the places inside a px, by fronts alone, in the two ends' boxes.
+    kept = {tuple(map(int, p)) for p in J['px']}; pxs = np.array([[Wd / 2 + ((p - eye) @ r) / ((p - eye) @ f) / t * (Ht / 2), Ht / 2 - ((p - eye) @ u) / ((p - eye) @ f) / t * (Ht / 2)] for p in P]); tp = pxs[I]
+    for nm_, (x0, x1) in (('the frame\'s LEFT', (430, 475)), ('the frame\'s RIGHT', (690, 725))):
+        y0, y1 = 345, 385; sel = np.nonzero((tp[:, :, 0].max(1) > x0 - 2) & (tp[:, :, 0].min(1) < x1 + 3) & (tp[:, :, 1].max(1) > y0 - 2) & (tp[:, :, 1].min(1) < y1 + 3))[0]
+        As, Bs, Cs = A[sel], B[sel], C[sel]; pc = piece[sel]; N = np.cross(Bs - As, Cs - As)
+        def kind(d):
+            best = (1e9, 0); hit, tt = cross(eye, d, As, Bs, Cs); fr = hit[(N[hit] @ d) < 0]
+            if len(fr): k = fr[np.argmin(tt[fr])]; best = (tt[k], 1 if pc[k] else 0)
+            for nm, TP, TI in teeth:
+                h2, t2 = cross(eye, d, TP[TI[:, 0]], TP[TI[:, 1]], TP[TI[:, 2]])
+                for k in h2:
+                    if t2[k] < best[0] and (np.cross(TP[TI[k, 1]] - TP[TI[k, 0]], TP[TI[k, 2]] - TP[TI[k, 0]]) @ d) < 0: best = (t2[k], 1)
+            return best[1]
+        tab = {}; ex = []
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                m_ = kind(pxdir(x + .5, y + .5)); n_ = sum(kind(pxdir(x + (i + .5) / 4, y + (j + .5) / 4)) for i in range(4) for j in range(4)); on = (x, y) in kept
+                key = ('middle piece' if m_ else 'middle skin', '0' if n_ == 0 else '1-3' if n_ < 4 else '4-7' if n_ < 8 else '8-11' if n_ < 12 else '12-16'); a = tab.setdefault(key, [0, 0]); a[0] += on; a[1] += 1
+                if (not m_ and on) or (m_ and not on): ex.append(f"{x},{y}({'piece' if m_ else 'skin'},{n_},{'on' if on else 'off'})")
+        print(f" {nm_}: by the middle and by how many of 16 places are the piece or teeth: px on the kept draw's list of all such px: " + '; '.join(f'{k[0]}, {k[1]} of 16: {v[0]} of {v[1]}' for k, v in sorted(tab.items())))
+        print('   px where the middle and the list part: ' + (' '.join(ex[:60]) or 'none') + (' ...' if len(ex) > 60 else ''))
