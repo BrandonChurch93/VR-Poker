@@ -1,0 +1,24 @@
+line16_cams_words.txt -- words and forecast BEFORE any tool, written 2:10:59 AM MT, Friday December 11, by /root/vince_head_second.
+Line 16 stays NOT MET on film by name with the lead's words of B6103 (3). Point 5830 was read from the seat at three poses (the
+kept rest still's, the laugh's and the cards' records) and from the close camera at those and at D2.r04 and two mixed poses.
+Of the pose records I hold, NOT yet read from the SEAT: D2.r04 (/tmp/vh/pw/d2r04.film.json; the head is turned there) and
+restj (/tmp/vh/pw/restj.film.json: the rest's still with 11 shapes laid, where the kept rest record holds 6); and D2.r04's record
+names a camera of its own (the seat's eye and aim at 20 degrees) from which nothing was read. This read is of those. It rules nothing.
+
+THE READ (by files; no make, no draw, no test, no bar; no file written; no still's colour read): line16_poses_read.py with its
+camera taken from the command line and its poses changed to three records: D2.r04, restj, and /tmp/vh/pw/restb.film.json (a rest
+record of Dec 9, 6 shapes, with the balls). Run three times, one after the other, into one print:
+ (S) the seat 0,1.25,0.898,-0.859,1.23,0,70; (M) D2.r04's own camera 0,1.25,0.898,-0.859,1.23,0,20; (C) the close camera
+ 0,1.25,0.898,-0.827,1.26,0,13.3 as a control (D2.r04 from it read 0 nearest and 805 covered in 28 px in line16_poses.print).
+ No still is laid beside any of the nine, so the camera and the pose are checked by the control alone.
+ NOT read: every other pose; the drawer's own 16 places; the stick, the body, the room (not laid).
+
+FORECAST, before the tool exists.
+ G1: places whose nearest surface is a triangle of 5830: 0 at all nine (three poses, three cameras), under every pattern; share 0.0000.
+ G2: the control: D2.r04 from (C): covered with no depth tested by the 64: 805 places in 28 px, as read before.
+ G3: from the seat, covered with no depth tested by the 64: 10 to 150 places at each pose (the seat read 24, 94, 21 at the three
+     poses before); from (M): 100 to 1,500.
+ A red I would mail at once: G1 over 20 places at a pose from the seat; G2 not 805 in 28 px.
+
+DISK AND SIZE, said first: root 1,666 MB (2:10:03 AM MT, MEASURED). 0 MB of root but the print (forecast 25 to 40 kB: three runs of
+about 11 to 13 kB) and about six pushes. Memory 500 to 600 MB each run (the two before: 550, 527). Time 1 to 5 s each.
