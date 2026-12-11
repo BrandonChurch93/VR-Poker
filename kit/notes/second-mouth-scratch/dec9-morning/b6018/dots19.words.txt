@@ -1,0 +1,12 @@
+Line 4, the far dots, rough: the one px in the turned read's list alone. Written at 8:55:20 PM MT Dec 10, before any number of it.
+No make, no draw, no bar moved. Nothing carried, placed or named. A PRINT, NO BAR.
+WHAT: dots17 left 1 px of 15,995 where the turned read's list and the still's own differ: 661,384 at tick 71, in the read alone; the true
+ read has it too. And 451,367 at tick 100 is in the true read's list alone (the turned read does not have it, nor the still).
+THE READ: t2_dots19.py = t2_dots16.py with its px list alone changed (and the mm printed to three places), on the old base's own file
+ 695d329a, samples y turned over: for each of the two px, at each of the four samples, the triangles that cover it on the source's grid,
+ the nearest truly and the nearest by the turned read, and how far the best piece stands from the best skin.
+WHAT IT MAY SAY, written before: (a) the piece is nearest by a margin under what 32-bit rounding carries (my trust line: equal depths are
+ not weighed): then the px is a tie my read cannot call, and I say so; (b) no all-skin triangle covers the sample on my grid though the
+ GL's rounding covers it: then it is my grid's edge; (c) neither: then it is UNKNOWN and stays so. No count of this print is a bar.
+The far-dots file counts a px as "the piece shows" by its colour; a px my read gives to the piece at one sample of four may be mixed
+ under the file's threshold (8 in a channel, my trust line). That is a fourth thing it may be, and this print cannot tell it apart.
