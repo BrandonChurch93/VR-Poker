@@ -1,0 +1,18 @@
+538a539
+>         const cutScratch: string[] = []; for (const cut of [127, 194]) { const cc: { x: number; n: number; s: number }[] = []; for (const c of cols) { let n = 0, s = 0; for (let y = c.top; y <= c.end; y++) if (lum(mask, c.x, y) > cut) { n++; s += lum(lamps, c.x, y); } if (n) cc.push({ x: c.x, n, s }); } const six = Math.round(cc.length / 6), thr = Math.round(cc.length / 3), out8 = Math.max(1, Math.round(cc.length * 0.08)); const bd = (from: number, to: number): string => { let n = 0, s = 0; for (const c of cc.slice(from, to)) { n += c.n; s += c.s; } return `${(n / Math.max(1, to - from)).toFixed(2)} px tall, Lum ${(s / Math.max(1, n)).toFixed(1)}`; }; cutScratch.push(`cut ${cut}: ${cc.length} columns, x ${cc.length ? cc[0]!.x : -1} to ${cc.length ? cc[cc.length - 1]!.x : -1}, ${cc.reduce((p, c) => p + c.n, 0)} px; left sixth ${bd(0, six)}; right sixth ${bd(cc.length - six, cc.length)}; middle third ${bd(thr, cc.length - thr)}; outermost 8 in 100: left ${bd(0, out8)}, right ${bd(cc.length - out8, cc.length)}; end columns ${cc.length ? cc[0]!.n : 0} and ${cc.length ? cc[cc.length - 1]!.n : 0} px`); } // SCRATCH c103, a print added, no rule changed
+714a716
+>           cutScratch, // SCRATCH c103
+783a786
+>       console.log(`[mouthpage SCRATCH c103] ${tier} the outline at two cuts of the flat white picture, no bar (px of the outline's columns over the cut; the lights are Lum as lit): ${((r as unknown as { cutScratch?: string[] }).cutScratch ?? []).join(' | ')}`); // SCRATCH c103
+1071a1075
+>         const linePxScratch: string[] = [], pitPxScratch: string[] = []; // SCRATCH c103, prints added, no rule changed
+1076a1081
+>             if (k === 7) { const i = (y * a.W + x) * 4; pitPxScratch.push(`${n === 0 ? 'right' : 'left'} ${x},${y}: parts ${parts[i]} ${parts[i + 1]} ${parts[i + 2]}; lit ${Math.round(L)}`); } // SCRATCH c103
+1097a1103
+>           for (let y = top - 4; y < top; y++) if (lum(x, y) < a.dark) { const i = (y * a.W + x) * 4; linePxScratch.push(`${x},${y}: parts ${parts[i]} ${parts[i + 1]} ${parts[i + 2]}; lit ${Math.round(lum(x, y))}; the tooth's top y ${top}`); } // SCRATCH c103
+1100c1106
+<         return { loopPoints, shapesSet, pits, line: { box: [bx0, by0, bx1, by1], columns, columnsWithALine: withLine, px: linePx, by: lineBy } };
+---
+>         return { linePxScratch, pitPxScratch, /* SCRATCH c103 */ loopPoints, shapesSet, pits, line: { box: [bx0, by0, bx1, by1], columns, columnsWithALine: withLine, px: linePx, by: lineBy } };
+1130a1137
+>       console.log(`[mouthhold SCRATCH c103] ${tier} the hold, px by px, no bar: the line's px (${((h as unknown as { linePxScratch?: string[] }).linePxScratch ?? []).length}): ${((h as unknown as { linePxScratch?: string[] }).linePxScratch ?? []).join(' | ')} || the corner boxes' px that the code reads as skin (${((h as unknown as { pitPxScratch?: string[] }).pitPxScratch ?? []).length}): ${((h as unknown as { pitPxScratch?: string[] }).pitPxScratch ?? []).join(' | ')}`); // SCRATCH c103
