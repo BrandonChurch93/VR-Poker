@@ -11,3 +11,8 @@ b6071, words before the runs. The second mouth's builder, Dec 10, 2026. B6071 (6
     carried by a shape of weight w needs 1/w of it.
 (c) after (b): which of my rows at rest, the smile, the laugh and the widest speech shape each move would touch, by files, with a forecast for each.
 FORECAST: I do not know the mm. I guess back is the least or near it, under 6 mm, and that 12200 alone or 12202 alone leaves px.
+ADDED before the second runs (clock read at the push): the first run of table41.py (left, the fan points 12201 and 12202 together) reads that the fan points' move ALONE does not
+put the left-over pieces behind the skin: back 12 mm leaves at least 12 | 7 and at most 18 | 15 (no move: 12 | 8 and 18 | 16); the other directions the same or more. By the
+distances from the eye the left-over px hang on the RIM rows of those pieces (12492..12496), not on the fan points. So the table is run on the rim rows too: the rim rows of the
+left-over pieces alone (12492,12493 for 22271 and 22270; 12494,12495,12496 for 22267 and 22268; 12418,12498 for 22263), the five together, and the five with the fan points; at
+the right 12454 and 12177 (22332's two other rows) alone and with 12224. The same steps, directions and prints. FORECAST: I do not know; I guess the rims back with the fans cure it under 6 mm.
