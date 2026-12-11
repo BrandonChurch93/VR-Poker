@@ -4906,3 +4906,31 @@ For each start, from the asking to the tick the hold is given (or the end where 
 - W4: in the 7 dice starts on e21a994c, the grip point no more than 39 mm over the glass's top when the glass first moves. FORECAST: 7 of 7.
 
 LIMITS, said before the run: the world's hand, not the way read ahead (the phase is the script's own); "the last tick read" is the tick the hold is given, not the end of the reach; a start never held is read to the end of its ticks.
+
+## 93. As found: the cause I stated is not shown; the lead's B6234; one read of the way read ahead, in words, forecast first (6:59 AM MT)
+
+Section 92 went up as 5d95aa54. MEASURED before its push: approved status empty, 15 OK, `npx tsc --noEmit` exit 0, units exit 0, 75 passed, 3 expected fail of 78, 190.38 s.
+
+THE LEAD'S B6234 (6:54 AM MT), in short: e21a994c is NOT MET on both counted bars and is no candidate; (1) the print first; (2) neither test group runs on a form that missed its counted bars; (3) if the print shows that a standing thing inside the push's reach of the grip's end is what hands the way back, one second form on scratch that leaves such a thing out, counted and printed by thing with how far the hand moves it, one more bar (no thing left out moved over 1 mm); if the print does not show that cause, no build and a mail; (4) the push's numbers may be asked through src/hands/table-port.ts; (6) one mail by about 7:25 AM MT.
+
+THE PRINT AS FOUND, MEASURED (`npx tsx /tmp/fg/lv/cfg/why.mts` on 1c6baf8b and on e21a994c, exit 0 both; the prints /tmp/fg/lv/why.base.txt and /tmp/fg/lv/why.p.txt, 65 lines each):
+
+- W1 MET: the wrist's greatest height the same on the two trees in 58 of 58 (most difference 0.00 mm). Not raised.
+- W2 FELL: on e21a994c a standing thing other than the glass inside the shape on the last tick read in 11 of 58 (forecast 58 of 58): another dart of the buy in 9 darts starts, the whiskey bottle in 1 quarters start and 1 flare start. A die of the table's inside the shape: 0 of 65 starts on either tree. Nothing but the glass inside the shape on any tick in 20 of the 58 (rocket 5 of 5, darts 15 of 24). The whiskey bottle inside it on 3 to 12 ticks of the way in 29 (quarters 15, flare 14).
+- W3 MET IN ITS COUNT, FELL IN ITS SENSE: in the 7 dice starts the heights differ by over 5 mm in 7 of 7, the stand-in's the lower by 43.41 to 44.40 mm. On 1c6baf8b the glass does not move over 1 mm before the hold in the 7.
+- W4 MET: 20.6 to 24.9 mm over the glass's top when it first moves, 7 of 7. The seventh, seed 58, is never held on the stand-in.
+
+So the cause I STATED in Mail 400 and in section 92 (a die of the table's at the grip's end) is NOT SHOWN, and by B6234 (3) no second form is built. Mailed as a correction, Mail 401 (6:57 AM MT). UNKNOWN by name: why no raise of 0.01 to 0.08 m clears in the 20 starts where nothing but the glass is ever inside the shape.
+
+B6234 (4) BY FILE, STATED: src/hands/table-port.ts line 18 imports the table's HAND (as TABLE_HAND) and gripPointOf; HAND holds gripOffset (src/scenes/table/queries.ts line 26), pushRadiusM (line 30) and palmBelowM (line 31). So it holds that the port's file has them without a copy. What it lacks: scripted.ts reaches the table through the TablePort of src/hands/port.ts alone, which has no call that hands these out; a second form that copies no number would add one call to port.ts and to table-port.ts, two more files of the hands' on scratch.
+
+THE READ IN WORDS (scratch /tmp/fg/lv/cfg/why2.mts with /tmp/fg/lv/cfg/ows-dbg.py; the print lines are put into the checked-out src/hands/sources/scripted.ts for the run alone, never committed, and taken out by `git checkout -- src/hands/sources/scripted.ts`; they change no number and no way; run once on 1c6baf8b and once on e21a994c; 23 starts, right hand: rocket 9, 14, 46, 54, 58; darts 9, 11, 14, 17, 26; quarters 1987, 4, 9; flare 1987, 4, 9; dice 10, 14, 17, 46, 50, 54, 58):
+
+As overWhatStands is asked for the take's reach, for the way read ahead itself (the same ease, arc, bow and fingers), at the lift in use and at each of the six raises: the solid's read at its least, with the thing and the tick of the way; and the push's read as the stand-in has it (0.045 m and the radius and 0.014 m, flat; the top no lower than the point less 0.039 m), with each thing and its first and last tick of the way.
+
+- D1: in the rocket's 5 and the darts' 5, the push's read names the glass at every one of the six raises, from a tick in the first third of the way. FORECAST: 10 of 10. My reading: the glass stands so near the right hand's rest that the grip point is inside the push's reach and margin of it while the arc, which is 0 at the way's start, has not yet risen.
+- D2: in the same 10 on 1c6baf8b, the solid's read is under 14 mm at the lift in use and at every raise. FORECAST: 10 of 10 (that is why the way is not raised there today).
+- D3: in the quarters' 3 and the flare's 3, the same as D1 for the glass. FORECAST: 6 of 6.
+- D4: in the 7 dice starts, the solid's read is under 14 mm at the lift in use and 14 mm or more at a raise of 0.045 m or less; and the push's read names the glass at every raise. FORECAST: 7 of 7 for each.
+
+LIMITS, said before the run: 23 starts of the 65, not all; the push's read printed on 1c6baf8b is the stand-in's words put there for the print alone.
