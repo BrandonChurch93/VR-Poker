@@ -1,0 +1,7 @@
+c125 words, second part, written before the rerun. The first run's out is kept as c125.v1.out. No forecast of the first part is reworded.
+ADDED: the seam. The probe's rule makes points at one place share one normal across all parts. At the lip's edge a skin point may share its place with a point of the mouth's inside. There the rule mixes the inside's faces into the skin's normal, at rest and at the laugh, so the turn from rest1 to moved1 holds the inside's turn too. The added part counts, at the 7 high-end px and the new columns' px, how many of the px's three points stand at such a place, and makes the same turn within a part only, with its sum.
+FORECAST
+G8. Of those 11 px, 8 or more hold a point at a shared place.
+G9. With the turn made within a part the sum says darker on fewer px than with the one-place turn.
+G10. Among the skin points at a shared place the stored normal stands nearer the within-a-part rule than the one-place rule (the mean angle is smaller).
+If G8 misses, the seam is not my reading of the high end.

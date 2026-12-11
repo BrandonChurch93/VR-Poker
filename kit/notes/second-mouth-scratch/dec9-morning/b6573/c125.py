@@ -118,6 +118,31 @@ for bx in new:
         elif r['nm'] != 'head': what.append('y %d: %s in front at the middle (no normal of the head there)' % (y, r['what']))
         else: what.append('y %d: %s, points %s; stored to turned %.1f degrees; up-angle %.1f>%.1f; sum %.4f>%.4f (%s)' % (y, r['what'], r['pts'], ang(r['n0'], r['n_turned']), ang(r['n0'], up), ang(r['n_turned'], up), r['E0'], r['E_turned'], lamps_said(r, 'turned')))
     out('NEW COLUMN box x %d: the outline\'s run y %d to %d; the first px at Lum 90 or over: y %d on the first still, y %d on turned; the dark px on turned: y %s; Lum first>turned down the column: %s. By the lay: %s' % (bx, top, end, f0, fT, pT, col, ' | '.join(what)))
+# (5) ADDED after the first run (see c125.words2.txt): the seam. How many of a px's three points stand at a place shared with a
+# point of ANOTHER _PART (there the one-place rule mixes the inside's faces into the skin's normal), and the same turn made
+# within a _PART only (points at one place are one within their own part), with its sum.
+part = hd['part']; mix = {}
+for i in range(len(P0)): mix.setdefault(int(grp[i]), set()).add(int(part[i]))
+shared = np.array([len(mix[int(grp[i])]) > 1 for i in range(len(P0))])
+key2 = {}; grp2 = np.zeros(len(P0), dtype=int)
+for i, p in enumerate(P0): grp2[i] = key2.setdefault('%d;%.6f,%.6f,%.6f' % ((int(part[i]),) + tuple(p)), len(key2))
+def smooth2(P):
+    fn = np.cross(P[tri[:, 1]] - P[tri[:, 0]], P[tri[:, 2]] - P[tri[:, 0]]); acc3 = np.zeros((len(key2), 3))
+    for k in range(3): np.add.at(acc3, grp2[tri[:, k]], fn)
+    n = acc3[grp2]; l = np.linalg.norm(n, axis=1, keepdims=True); return n / np.where(l > 0, l, 1)
+SR2 = smooth2(P0); SM2 = smooth2(P1); NT2 = np.array([turn(SR2[i], SM2[i], N0[i]) for i in range(len(N0))])
+out('THE SEAM: skin points (part 0) %d; of them at a place shared with a point of another part: %d. The stored normal against the rule at rest: one place for all parts %.2f degrees in the mean over the shared skin points, within a part %.2f; over the other skin points %.2f and %.2f' % (int(np.sum(part == 0)), int(np.sum(shared & (part == 0))), dg(N0, SR)[shared & (part == 0)].mean(), dg(N0, SR2)[shared & (part == 0)].mean(), dg(N0, SR)[~shared & (part == 0)].mean(), dg(N0, SR2)[~shared & (part == 0)].mean()))
+def seam_said(bx, y):
+    f = front(bx + 642 + 0.5, y + 0.5); z, nm, t, w = f; i = tri[t]; G = w[0] * hd['W'][i[0]] + w[1] * hd['W'][i[1]] + w[2] * hd['W'][i[2]]
+    def nrm(N):
+        n = NM @ (w[0] * N[i[0]] + w[1] * N[i[1]] + w[2] * N[i[2]]); return n / np.linalg.norm(n)
+    n0 = nrm(N0); nA = nrm(NT); nB = nrm(NT2); E0, _ = light(G, n0, 'A'); EA, _ = light(G, nA, 'A'); EB, _ = light(G, nB, 'A')
+    return '%d,%d: page %.0f>%.0f; points at a shared place %d of 3; one place for all parts: turn %.1f, up-angle %.1f>%.1f, sum %.4f>%.4f; within a part: turn %.1f, up-angle %.1f>%.1f, sum %.4f>%.4f' % (bx, y, L('first', bx, y), L('turned', bx, y), int(sum(shared[q] for q in i)), ang(n0, nA), ang(n0, up), ang(nA, up), E0, EA, ang(n0, nB), ang(n0, up), ang(nB, up), E0, EB), int(sum(shared[q] for q in i)), EA - E0, EB - E0
+ss = [seam_said(x, y) for x, y, r in rows if x >= 256] + [seam_said(bx, rT[bx][1][0]) for bx in new if at_px(bx, rT[bx][1][0]) and at_px(bx, rT[bx][1][0])['nm'] == 'head']
+out('THE SEAM AT THE 7 HIGH-END PX AND THE NEW COLUMNS\' PX: %s' % ' | '.join(s[0] for s in ss))
+out('THE SEAM, counted: of these %d px, %d hold a point at a shared place; the sum says darker with the one-place turn on %d and with the within-a-part turn on %d' % (len(ss), sum(1 for s in ss if s[1]), sum(1 for s in ss if s[2] < 0), sum(1 for s in ss if s[3] < 0)))
+sl = [seam_said(x, y) for x, y, r in rows if x <= 142]
+out('THE SEAM AT THE LOW END, for a like read: of %d px, %d hold a point at a shared place; the sum says lighter with the one-place turn on %d and with the within-a-part turn on %d' % (len(sl), sum(1 for s in sl if s[1]), sum(1 for s in sl if s[2] > 0), sum(1 for s in sl if s[3] > 0)))
 # the px right over the tooth tops, all columns
 d1 = {bx: L('turned', bx, run[bx][0] - 1) - L('first', bx, run[bx][0] - 1) for bx in run if run[bx][0] - 1 >= Y0}
 bands = (('box x 132 to 142', 132, 142), ('143 to 199', 143, 199), ('200 to 255', 200, 255), ('256 to 263', 256, 263))
