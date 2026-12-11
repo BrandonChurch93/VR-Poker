@@ -1,0 +1,36 @@
+skin_rows_curve_words.txt -- words and a forecast, written 12:56:07 AM MT, Friday December 11, by /root/vince_head_second, BEFORE any tool of it
+exists. The read named in skin_rows_note2.txt (5), which the lead's B6083 (3) allows "if it is by kept stills alone and costs no disk".
+It is a read on LINE 12's seat stills (the skin rows 12 to 14 over the lips' line against the peak rows 2 to 8 over it). No make, no
+draw, no test; no bar made, moved or reworded; no line of the light's file changed (I read it; B6024 (2)); line 12 stays as it reads.
+
+WHAT IS OPEN (skin_rows.print, MEASURED there, the middle of the 11 columns x 637..647): the still's peak less skin in q
+(q = 100 x (R - G) / (R + G + B) of a px's colour) is -3.49 on the rough and -3.31 on the film; the unlit colour's at the same rows is
+-0.81 on both; LEFT after the texels -2.85 and -2.51. skin_rows_note2 RECKONED that what is left goes with the light's LEVEL through
+the page's tone curve and not with a differing share of the grade; how much: UNKNOWN.
+
+THE READ (a tool to be written after this push, pushed before its run; one tier a run, each alone, under the cap; sized first). It
+carries skin_rows_read.py whole (the same px, the same rows, the same unlit colour, the same q) and page_steps_read.py's own lines for
+the page's last pass taken backward (ungrade: the colour step; uncurve: the tone curve). For each of the 11 columns, on the skin rows
+and on the still's peak row, each px of the kept still is taken back in two steps, and q is read at each stage on the stage's colour
+written as sRGB (the texel's own form), so that four numbers of peak less skin stand in a row:
+   D_unlit (the texels) | D_before (before the curve) | D_after (after the curve, before the colour step) | D_still.
+ Then, by column, exactly: LEFT = D_still - D_unlit = (D_before - D_unlit) + (D_after - D_before) + (D_still - D_after):
+   the part BEFORE THE CURVE (light and skin grade), the part IN THE CURVE, the part IN THE COLOUR STEP. The middle of the 11 columns of
+   each is printed (the middles need not add up; said). Beside: the level (the luminance before the curve) on both sets of rows, and
+   the px that cannot be taken back whole (at 0 or 255, or out of the curve's reach), by count; such a px drops its column.
+ Printed first: that config/look.json's exposure, toneCurve and grade and the 15 lines of src/core/sampler.ts that page_steps_read.py
+ takes are the same in my clone (where that tool reads them) and in the export that drew the stills. (Read at 12:55 AM by a capped
+ one-line python while I sized this: exposure 1.0, aces, gain [1.13, 0.93, 0.93], lift 0, saturation 1 in all three trees; the two
+ files' blobs differ between clone and export. So page_steps_read.py and addendum Z read the clone's copies of files whose blobs are
+ not the drawer's; the numbers they take are the same. Said here as it was found.)
+ On the rough the drawer's tree holds 4 samples a px; these px are skin with no side of another kind in them by skin_rows' cells
+ (192 of 192 cells of the showing skin on the skin rows); the peak rows' kinds are as that print has them.
+
+FORECAST (written now; nothing of it run):
+ V1. The part BEFORE the curve, the middle of the 11 columns: within 0.5 of 0 on both tiers (addendum Z: the grade's share is whole on
+     both sets of rows, so the light's colour is one and the texels' difference passes through).
+ V2. The part IN THE CURVE is the greatest of the three on both tiers and is negative (the peak rows, at the higher level, lose more
+     of their red share in the curve): -1.5 or lower (further from 0) on both tiers.
+ V3. The part IN THE COLOUR STEP: within 0.7 of 0 on both tiers.
+ V4. The level before the curve is higher on the peak rows than on the skin rows in at least 9 of the 11 columns on both tiers.
+ If V1 fails, the light's colour is not one on the two sets of rows and skin_rows_note2's reckoning is wrong in that; said so.
