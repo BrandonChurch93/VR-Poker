@@ -1,0 +1,7 @@
+folders_read_note2.txt -- a dated correction beside folders_read_note1.txt, written 12:39:36 AM MT, Friday December 11, by /root/vince_head_second.
+Note 1 is not reworded.
+A WRONG COUNT OF MY OWN in note 1, part A: "12 lines of 9 files". The 12 lines stand in 8 files of src (strand-tile.ts, headcast.ts,
+scenes/table/draw.ts, scenes/men/glassnight.tool.ts, scenes/donnie/built/bench.shots.mjs, shop/roughthing.ts, shop/draw3d.ts,
+hands/grips.ts), not 9.
+ON MY zz_ TESTS, said more exactly than note 1: the copies kept under /tmp/vh were searched (the count stands in the mail that carries
+this note); the tests as they stood in a tree when run are no longer in any tree (status 0 lines), so the search is of the kept copies.
