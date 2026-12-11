@@ -1,0 +1,15 @@
+B6044 (5), paper6's (iii), my default taken: the cause printed beside each dot. Words before the tool. Written at 10:43:09 PM MT Dec 10. Disk 3470 MB.
+A PRINT, NO BAR, by files; no draw, no build. Nothing made, carried, placed or named. No bar moved. Line 4 stays NOT MET whatever this prints.
+THE TOOL: dot_cause.py <pose record> [x,y;x,y...]: for each dot px the record names (or the px named), the eye's line through each of the px's four sample
+ places, taken both ways up (8 places; the two ways are the ones rule25 laid, "as written" and "y turned over"). At each place: the nearest of what the
+ test's stills draw, the depth read AT the place itself: his skin whichever way it faces, the piece's and the teeth's triangles that face the eye.
+ A dot is printed "on the files" when at one place or more the nearest is the piece's or the teeth's. Otherwise it is printed
+ "the software GL's sampling, not on the files", with how near the piece or the teeth come behind what is nearest.
+WHAT IT RESTS ON: the page's pose as my far-dots file keeps it; the sample places as the swiftshader's source writes them; my laying of the eye's line.
+ It is a second tool for what rule25 read tonight (0 of 13 dots in the true read's list). It reads only the dot px, not the whole box, and lays no rule.
+READ BEFORE THE RUN, what it must print or the tool is at fault and I say so:
+ (1) the 13 dots of the old base (/tmp/l17/far_keep) and of wr2 (/tmp/l31/keep_sw_wr2), each at its tick: 13 of 13 "not on the files" (rule25: 0 of 13).
+ (2) wr2, tick 71, px 455,365 (tonight's still: the piece's colour at its middle with the samples off): "on the files".
+ (3) the old base, tick 71, px 454,372 (the piece's 11817 nearest at its middle): "on the files".
+THEN, if (1) to (3) hold: a check of the tool in the unit project, seen red first on a commit without the tool, on scratch. The print inside my far-dots file
+ needs a rough draw to be seen; that is a draw and I hold on it (B6044 (5)).
