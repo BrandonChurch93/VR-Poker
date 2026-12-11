@@ -5544,3 +5544,16 @@ A read on the scratch film calls nothing MET and places nothing.
   not.
 - The copy's rows: 152 passed, 179 red by value, 31 unread. No row red by value that was not after chain 6.
 - No still was looked at; no look is stated.
+
+## The by-value read of the scratch film: chain 7's lids, NECK STEP LEFT OUT in this copy (3:09 AM, Dec 11)
+
+A read on the scratch film calls nothing MET and places nothing.
+
+- MEASURED: job 1225 (chain 7, step lids, film; 5,985 s, exit 0): six draws on SwiftShader (frame first 1 to 3,
+  frame cards 1 to 3) each exit 0, reread_lid_counted_px exit 0; tree /tmp/w/j2 0 files differing after.
+- lid_counted_px_off_the_edge_on_the_page.json beside the folder's, leaf by leaf (220 leaves): 0 numbers part;
+  4 words part, each a headSha256 (the film's two readings a4ed93f6 beside ecafd11e; under readAgain/before
+  ecafd11e beside c79d6710, the reading that stood before shifted by one place).
+- The copy's rows: 154 passed, 179 red by value, 29 unread. No row red by value that was not after the far eye.
+- No still was looked at; no look is stated.
+- Next, by rhf6/unit_by_value/WHAT_THE_UNREAD_ROWS_WANT.md: jobs 1226 to 1229.

@@ -1,0 +1,19 @@
+chain 7 steps fareye tiers film film a4ed93f6 rough 0ede6f9a 08:16:13
+fe.ss.1 exit 0 08:19:24
+fe.ss.2 exit 0 08:22:39
+fe.ss.3 exit 0 08:25:48
+fe.gl.1 exit 0 08:26:38
+fe.gl.2 exit 0 08:27:29
+fe.gl.3 exit 0 08:28:20
+far_eye_dark swiftshader exit 0 08:28:20
+far_eye_dark llvmpipe exit 0 08:28:21
+chain 7 done, j2 differs 0 08:28:21
+chain 7 steps lids tiers film film a4ed93f6 rough 0ede6f9a 08:29:17
+lid.film.first.1 exit 0 08:45:50
+lid.film.first.2 exit 0 09:02:18
+lid.film.first.3 exit 0 09:19:01
+lid.film.cards.1 exit 0 09:35:37
+lid.film.cards.2 exit 0 09:52:15
+lid.film.cards.3 exit 0 10:08:52
+reread_lid_counted_px film exit 0 10:08:53
+chain 7 done, j2 differs 0 10:08:53
