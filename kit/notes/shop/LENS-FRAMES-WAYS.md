@@ -6148,3 +6148,28 @@ Forecasts: M1 MET (100 of 100). M2 MET (100 of 100; forecast at least 90). M3 ME
 **Where this leaves the bottle, STATED from sections 96, 126, 132 and this one.** The quarters lie 111.0 mm and the flare 87.2 mm flat from the bottle's middle at the asking (section 96). No way of the hand that I hold, and not the push's one line, keeps both the bottle standing and the hand out of it. What is left is the place the thing is served to (the table's: landing.ts, bought.ts) or the grasp (the hands'). Neither is mine; I open nothing.
 
 The found faults stay found, not mended. The bar does not move. Nothing named, offered or laid. No mend is opened.
+
+## 135. In words, forecast first: how far out along its own bearing the bottle would have to stand, on f0aca6de's way of the hand (1:45 PM MT)
+
+Section 134 left the bottle at "the place the thing is served to (the table's) or the grasp (the hands')". This read puts a measure to the place, on f0aca6de's way of the hand alone. Named to the lead in Mail 442 as a default of mine ("say no and I stop"). Read-only, no branch, f0aca6de checked out detached, once. No merge; nothing built; no line of the table's or the hands' opened. It is a measure for the lead's ruling, not a bar and not a number for any file.
+
+The tool: `/tmp/fg/lv/cfg/far180.mts` (scratch, not in the tree, 116 lines, sha256 f1d90f5dede47bf0673d221c3452b59e9e8114bf32faf316ac9fa9b4915d3649; parsed, not run). The 180 right-hand starts of the quarters and the flare (seeds 1987 and 1 to 89, as bottle900.mts has them), started as bottle900.mts starts them. Per start it keeps the hand's balls and the table's record of the hand on every tick from the asking to the tick before the hold tick. Then it sets an upright round of the bottle's own radius and half height, at the bottle's own height, at the thing asked for's place plus d along the bottle's own flat bearing from that thing, d from the bottle's own distance outward in steps of 1 mm to 600 mm, and asks at each d, on every kept tick:
+
+- (a) the ball measure of first93.mts and through100.mts: is a ball of the hand's solid inside the outline;
+- (b) my copy of the test by which the table's pushWith says the hand's flat reaches a thing (as in pinch100.mts).
+
+For each it prints the least d from which on, out to 600 mm, the test is clear on every tick.
+
+THE CONTROLS: (1) the thing asked for lies as far flat from the bottle's middle at the asking as section 96 read; (2) where the push's mark on the bottle is new on some tick, my copy of the reach at the bottle's own place first says "reaches" on that tick.
+
+`npx tsx /tmp/fg/lv/cfg/far180.mts` on f0aca6de.
+
+Forecasts.
+
+- N1, control (1) (high trust): the quarters 111.0 mm in 90 of 90, the flare 87.2 mm in 90 of 90.
+- N2, control (2) (medium trust): asked in 180 of 180, met in 180.
+- N3: at its own place a ball is inside on some tick in the 100 tipped by bottle900's line, 100 of 100 (high trust; section 134 read it), and in 180 of 180 (medium trust).
+- N4 (low trust): (a) is clear within 600 mm in 180 of 180, and from somewhere between 150 and 350 mm on in at least 150 of the 180.
+- N5 (low trust): (b) is clear from no farther out than (a) in at least 150 of the 180.
+
+**What it can and cannot say.** It takes the hand's way as f0aca6de leads it with the bottle where it is today; the source may lead the hand another way with the bottle elsewhere, and that is not read. It asks one bearing, the bottle's own from the thing asked for; another bearing may clear nearer or farther. It asks nothing of whether the felt reaches as far as d or of what else stands there. The ball measure has no control of its own. It reads to the tick before the hold tick alone. It is the right hand's quarters and flare alone. The bar does not move on it. Nothing named, offered or laid. No mend is opened.
