@@ -1,0 +1,31 @@
+fold2_formC_points_list.txt -- Vince's head, FILM: THE LIST OF POINTS of form C, BY FILE, for B6167 (2) ("before any later step
+that moves points, the list of points goes into the pushed words first"). By /root/vince_head_second, clock read 8:46:00 AM MT,
+Dec 11, 2026. NO STEP IS ORDERED; nothing is built, written into a film, placed, named or laid. Every number below is taken BY
+COMMAND (grep, sed, awk; none typed) from three pushed files: the trial's make print fold2_make.print.txt (its line "the points
+and their drops in mm"), read C's print fold2_three_reads_3.C.print.txt (its line 15) and fold2_three_reads_C_list.txt.
+Counts read by command: the trial's form 98 points, drops' sum 20.65 mm; the 21 of read C 21, of them among the 98: 21;
+left to drop 77; rim points raised 6.
+The carrier of all of it: the shapes mouthStretchLeft and mouthStretchRight alone, each taking (the mm / 0.90). No rest row.
+
+(1) THE 77 POINTS DROPPED AS THE TRIAL DROPPED THEM (point, drop in mm at the peak, as the make's print gives it to 3 places):
+  5519 0.108 | 5538 0.108 | 5550 0.092 | 5859 0.036 | 5865 0.036 | 5866 0.036 | 5873 0.091 | 5874 0.071
+  5878 0.091 | 5879 0.091 | 5886 0.393 | 5888 0.185 | 5940 0.287 | 5946 0.105 | 5947 0.196 | 5948 0.287
+  5949 0.287 | 5950 0.287 | 5961 0.065 | 5962 0.091 | 5963 0.181 | 5964 0.181 | 5965 0.107 | 5983 0.574
+  5984 0.574 | 5985 0.393 | 5986 0.211 | 5987 0.105 | 6012 0.589 | 6013 0.393 | 6014 0.211 | 6015 0.105
+  6353 0.044 | 6361 0.144 | 6362 0.144 | 6364 0.144 | 6368 0.144 | 6370 0.287 | 6371 0.287 | 6376 0.156
+  6378 0.431 | 6379 0.287 | 6383 0.156 | 6384 0.311 | 6388 0.048 | 6389 0.048 | 6391 0.024 | 6444 0.024
+  6445 0.024 | 6452 0.037 | 6453 0.156 | 6466 0.156 | 6467 0.311 | 6488 0.048 | 6489 0.024 | 6514 0.048
+  6515 0.072 | 6516 0.048 | 6517 0.024 | 27262 0.105 | 27754 0.108 | 27757 0.108 | 27761 0.092 | 27812 0.036
+  27814 0.071 | 27816 0.185 | 27830 0.105 | 27831 0.287 | 27833 0.181 | 27834 0.107 | 27835 0.574 | 27885 0.044
+  27887 0.144 | 27889 0.287 | 27890 0.048 | 27899 0.024 | 27912 0.048
+
+(2) THE 21 POINTS LEFT AT THE TIP'S PLACE (not moved; the trial dropped them by the mm beside each):
+  5883 0.574 | 5884 0.574 | 5887 0.277 | 5939 0.287 | 5941 0.216 | 5942 0.185 | 6010 0.590 | 6011 0.861
+  6454 0.311 | 6468 0.467 | 6469 0.311 | 6487 0.156 | 27815 0.574 | 27826 0.287 | 27827 0.216 | 27828 0.185
+  27839 0.590 | 27904 0.311 | 27906 0.467 | 27907 0.311 | 27908 0.156
+
+(3) THE SIX RIM POINTS RAISED (point, rise in mm at the peak):
+  5880 0.8311 | 5938 0.2473 | 6009 0.8311 | 6455 0.0821 | 6456 0.4372 | 6470 0.4372
+
+Points that move in form C: 77 + 6 = 83. Whether any of the six is also one of the 98: 0 of 6.
+NOT IN THIS LIST: the rows' own numbers as float32 (a make would print them); the rough head; any rest row.
