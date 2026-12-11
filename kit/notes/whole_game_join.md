@@ -6661,3 +6661,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### B6231 taken: the head files under my teeth-band reading (clock read 6:46:31 AM MT, Dec 11; disk 1,933 MB free)
 - MEASURED: the rough head in my tree and in my dist is sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54, 3,397,200 B, the tip's blob f7e0655d1d6983b9ea745dc621edba57651bef6f; the film head a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351, 5,451,236 B, the tip's blob b069756197ec8d64b9c097c6580904c717657c3b.
 - Ruled by the lead: the row is UNKNOWN between two readings, not yet a red off the list. Offer 476df052 waits. Floor 1,000 MB. Held.
+
+### The third reader's file with no row (clock read 6:53:40 AM MT, Dec 11; disk 1,932 MB free)
+- STATED by him: tests/scene.sal.mouth-drawn.test.ts lost its worker at 5:17 AM before any row ran; 4 rows NOT READ on his machine; cause UNKNOWN; he reads it again. His unit group ended 6:51:59 AM.
+- MEASURED by me, file read: not on the list; in my unit whole the file's 4 rows passed and no file was without a row.
+- A miss of mine: in (1817) I wrote "ls-remote at 6:47 AM"; the clock I had read was 6:46:31 AM and the ls-remote came right after it; 6:47 was not read from the clock.
