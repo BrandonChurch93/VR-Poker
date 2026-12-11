@@ -1,0 +1,32 @@
+read_b6554.py | 0. the draw: 241 s; the instant {'f': 46, 'tick': 92, 'action': 'laugh', 'variant': 1, 'lineId': 'C6.21', 'jaw': 0.35537}; the eye [-0.1471, 1.2, 1.0355] (b6374's [-0.1471, 1.2, 1.0355]); the aim [-0.7625, 1.225, 0.072]
+   weights at 4 places the same as b6374's c3: True; the paint left the weights: True; the plain still sha256 f36f01080fceefe5 (b6374's f36f01080fceefe5): the same bytes True
+   painted triangles {'skin3': 3}; the seeds on the page {'1535': {'page': [1712, 1716, 68], 'file': [1712, 1716, 68], 'same': True}, '1559': {'page': [1757, 1785, 1784], 'file': [1757, 1785, 1784], 'same': True}, '3985': {'page': [68, 6782, 1712], 'file': [68, 6782, 1712], 'same': True}}; head asks 1; notes 0; cameras the page holds 0 (the eye: MADE, not read)
+   THE HEAD'S SKIN MATERIAL as the page holds it: {"isArray": false, "count": 1, "type": "MeshStandardMaterial", "name": "clay_head", "side": 0, "depthWrite": true, "depthTest": true, "depthFunc": 3, "alphaTest": 0, "transparent": false, "opacity": 1, "alphaToCoverage": false, "alphaHash": false, "blending": 1, "colorWrite": true, "polygonOffset": false, "polygonOffsetFactor": 0, "polygonOffsetUnits": 0, "vertexColors": true, "flatShading": false, "visible": true, "wireframe": false, "displacementMap": false, "displacementScale": 1, "alphaMap": false, "map": true, "defines": {"STANDARD": ""}, "onBeforeCompile": {"length": 13006, "head": "(e,t)=>{j?.(e,t),e.uniforms.uHeadFeltLamp=g,h&&(e.uniforms.uSalRimColor=_),n===`sal`&&(e.uniforms.uSalBrowBandStrength=v),n===`donnie`&&(e.uniforms.uDonnieLowerLidGain=y),C>0&&(e.uniforms.uHeadWrapSca"}, "cacheKey": "(e,t)=>{j?.(e,t),e.uniforms.uHeadFeltLamp=g,h&&(e.uniforms.uSalRimColor=_),n===`sal`&&(e.uniforms.uSalBrowBandStrength=v),n===`donnie`&&(e.uniforms.uDonnieLowerLidGain=y),C>0&&(e.uniforms.uHeadWrapScale=R),T&&(e.uniforms.uDonnieHairGain=z);let p=[`varying vec3 vHeadFeltWorldPos;`,`varying vec3 vHead", "userData": []}
+   THE DRAW ORDER: {"headRenderOrder": 0, "drawsOfTheHead": 1, "groups": [], "drawRange": {"start": 0, "count": "Infinity"}, "indexCount": 37938, "trianglesAKindByNumberInTheOneDraw": {"0": {"triangles": 6795, "least": 0, "greatest": 10321}, "1": {"triangles": 818, "least": 11828, "greatest": 12645}, "2": {"triangles": 818, "least": 11010, "greatest": 11827}, "3": {"triangles": 62, "least": 10368, "greatest": 11008}, "4": {"triangles": 525, "least": 10322, "greatest": 11009}, "5": {"triangles": 804, "least": 8687, "greatest": 10014}, "6": {"triangles": 2314, "least": 1650, "greatest": 7256}, "7": {"triangles": 59, "least": 439, "greatest": 3690}, "-2": {"triangles": 451, "least": 411, "greatest": 11005}}, "layersMask": 1, "frustumCulled": true, "customDepthMaterial": false, "onBeforeRender": {"length": 18, "head": "onBeforeRender(){}"}, "meshesUnderTheMount": [{"name": "head", "renderOrder": 0, "visible": true, "material": "MeshStandardMaterial", "side": 0, "transparent": false, "depthWrite": true, "depthTest": true, "alphaTest": 0}, {"name": "eyeball_L", "renderOrder": 0, "visible": true, "material": "MeshPhysicalMaterial", "side": 0, "transparent": false, "depthWrite": true, "depthTest": true, "alphaTest": 0}, {"name": "eyeball_R", "renderOrder": 0, "visible": true, "material": "MeshPhysicalMaterial", "side": 0, "transparent": false, "depthWrite": true, "depthTest": true, "alphaTest": 0}, {"name": "toothpick", "renderOrder": 0, "visible": true, "material": "MeshStandardMaterial", "side": 0, "transparent": false, "depthWrite": true, "depthTest": true, "alphaTest": 0}, {"name": "b6554_skin3_flat", "renderOrder": 1, "visible": false, "material": "MeshBasicMaterial", "side": 0, "transparent": false, "depthWrite": true, "depthTest": true, "alphaTest": 0}]}
+   -> (u1) HELD; (u5) HELD
+A. the lay from the file through this draw's printed matrixWorld against the page's own px: within 0.01 px 24 of 24; greatest 0.000063 px
+B. the SKIN3 still, 1080 x 1080, no scale: px painted by the count rule 46 in the still, 46 in the mouth's box; px that differ from the plain at all 49; the plain against b6374's plain: px that differ 0
+   the lay's cover of the three triangles as the nearest front face, 16 x 16 cells a px, in the mouth's box: 30.46 px2 together; px with half or more 29; px with any 64
+   paint against the lay (half or more): in both 28; painted and under half in the lay 18; half or more in the lay and not painted 1; painted with none of the lay 0
+   c3 (497, 527): plain [70, 41, 33], SKIN3 painted [125, 210, 64]: by the count rule PAINTED; share against the full paint (156, 221, 86) by bytes R G B [0.64, 0.939, 0.585], in linear light [0.53, 0.888, 0.463]; the lay's cover of the three at this px 0.992
+      beside it b6374's lining still at the px [85, 156, 45] (share in linear light [0.109, 0.443, 0.142]); the green shares in linear light, SKIN3 and lining together: 1.331
+      7 x 7 px about it, the px in the middle, rows down ('S' SKIN3 painted, 'L' lining painted, 'T' lower teeth painted, 'B' two of them, '.' none); beside each row the lay's cover of the three in tenths:
+         y 524: .......   0000000
+         y 525: .SSSSSS   0246874
+         y 526: .SSSSSS   0599999
+         y 527: ..SBSSS   0049999
+         y 528: .......   0000000
+         y 529: .......   0000000
+         y 530: .......   0000000
+   c3 (528, 556): plain [177, 135, 104], SKIN3 painted [181, 216, 112]: by the count rule not painted; share against the full paint (156, 221, 86) by bytes R G B [-0.19, 0.942, -0.444], in linear light [-0.209, 0.924, -0.52]; the lay's cover of the three at this px 1.000
+      beside it b6374's lower teeth still at the px [122, 165, 72] (share in linear light [2.286, 0.279, 1.623]); the green shares in linear light, SKIN3 and lower teeth together: 1.203
+      7 x 7 px about it, the px in the middle, rows down ('S' SKIN3 painted, 'L' lining painted, 'T' lower teeth painted, 'B' two of them, '.' none); beside each row the lay's cover of the three in tenths:
+         y 553: .......   0000000
+         y 554: S......   5100000
+         y 555: SSS....   4962000
+         y 556: .SSTS..   0179700
+         y 557: ...SS..   0004100
+         y 558: .......   0000000
+         y 559: .......   0000000
+   -> (u3) FELL (the paint of the three gives (497, 527): True; (528, 556): False); (u4) px painted 46: HELD; (u6) the run 241 s: HELD
+exit 0

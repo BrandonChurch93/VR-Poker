@@ -68,3 +68,8 @@ No start under root 1,900 MB, shared memory 900 MB, memory 1,500 MB, or over loa
 
 It meets no bar. The eye's side stays made, not read, until the second mouth's builder's print of the page's own camera is pushed and read.
 It says nothing of c2 (504, 545) or c4 (540, 566), nor of the film tier.
+
+## Dated line, Dec 11, 4:20 PM MT (clock read)
+
+A miss, and it stays in the text: two scripts ran unpushed and were named in no words before they ran. pic_b6554.py (sha256 5d796fae779221a9563a01b952aaf80be39cf479862e5c3ebda654afe7a3f9cb) made the picture of B6554 (5) from stills held; spot_b6554.py (sha256 f1e6ea704b193f216439abe35e5b9926354ef3d5419521c3831df844cb685af9) read the cell at px (529, 526) and the cell at (502, 562) in the stills of b6374. Neither draws. The reader read_b6554.py was pinned above by its sha256 before its run; these two were not.
+By B6569 (2) the cell at px (529, 526) of c3 joins the trace as a sixth cell by name, outside the count rule.

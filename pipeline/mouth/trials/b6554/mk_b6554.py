@@ -1,0 +1,27 @@
+# mk_b6554.py: makes tracedraw_b6554.mjs from the pushed tracedraw_b6537.mjs by named swaps (each must match once), and sets_b6554.json from the rough file.
+import json, struct, hashlib, numpy as np
+s = open("/dev/shm/mi/b6537/tracedraw_b6537.mjs").read()
+def swap(s, x, y, n=1):
+    assert s.count(x) == n, (s.count(x), x[:70]); return s.replace(x, y)
+s = swap(s, "// tracedraw_b6537.mjs (B6537 (4), (5); WORDS_b6537.md pushed first at 809f943a4): a scratch copy of sheetdraw_b6374.mjs.", "// tracedraw_b6554.mjs (B6554 (2)(c), (4); WORDS_b6554.md pushed first): tracedraw_b6537.mjs with three things changed, each named in the words: ONE\n// paint (SKIN3: skin triangles 1535, 3985, 1559); two stills (plain, SKIN3); the probe also prints the head's skin material and the draw order.\n// The rest as tracedraw_b6537.mjs, a scratch copy of sheetdraw_b6374.mjs.")
+s = swap(s, "    const lining = []; for (let t = 0; t + 2 < idx.count; t += 3) { const a = idx.getX(t), b = idx.getX(t + 1), c = idx.getX(t + 2); if (part[a] === 5 && part[b] === 5 && part[c] === 5) lining.push(a, b, c); }\n    const tri = { sheet: sets.sheet, seam: sets.seam, lining };", "    const tri = { skin3: sets.skin3 };")
+s = swap(s, 'o.name = `b6537_${k}_flat`', 'o.name = `b6554_${k}_flat`')
+s = swap(s, 'for (const k of ["sheet", "seam", "lining"])', 'for (const k of ["skin3"])')
+s = swap(s, "    const cap = [];", r'''    const hm = Array.isArray(head.material) ? head.material[0] : head.material, fnInfo = (fn) => (fn ? { length: String(fn).length, head: String(fn).replace(/\s+/g, " ").slice(0, 200) } : null);
+    out.material = { isArray: Array.isArray(head.material), count: Array.isArray(head.material) ? head.material.length : 1, type: hm.type, name: hm.name, side: hm.side, depthWrite: hm.depthWrite, depthTest: hm.depthTest, depthFunc: hm.depthFunc, alphaTest: hm.alphaTest, transparent: hm.transparent, opacity: hm.opacity,
+      alphaToCoverage: hm.alphaToCoverage ?? null, alphaHash: hm.alphaHash ?? null, blending: hm.blending, colorWrite: hm.colorWrite, polygonOffset: hm.polygonOffset, polygonOffsetFactor: hm.polygonOffsetFactor, polygonOffsetUnits: hm.polygonOffsetUnits, vertexColors: hm.vertexColors, flatShading: hm.flatShading,
+      visible: hm.visible, wireframe: hm.wireframe, displacementMap: Boolean(hm.displacementMap), displacementScale: hm.displacementScale ?? null, alphaMap: Boolean(hm.alphaMap), map: Boolean(hm.map), defines: hm.defines ?? null, onBeforeCompile: fnInfo(hm.onBeforeCompile),
+      cacheKey: (() => { try { return String(hm.customProgramCacheKey()).slice(0, 300); } catch (e) { return `failed: ${e}`; } })(), userData: Object.keys(hm.userData || {}) };
+    { const gq = head.geometry, pk = Object.keys(gq.attributes).find((k) => /^_?part$/i.test(k)), pa = gq.attributes[pk], ix = gq.index, kinds = {};
+      for (let t = 0; t + 2 < ix.count; t += 3) { const a = Math.round(pa.getX(ix.getX(t))), b = Math.round(pa.getX(ix.getX(t + 1))), c = Math.round(pa.getX(ix.getX(t + 2))), k = a === b && b === c ? a : -2, n = t / 3; const q = (kinds[k] ??= { triangles: 0, least: n, greatest: n }); q.triangles += 1; q.greatest = n; }
+      const others = []; mount.traverse((o) => { if (!o.isMesh) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; others.push({ name: o.name, renderOrder: o.renderOrder, visible: o.visible, material: m.type, side: m.side, transparent: m.transparent, depthWrite: m.depthWrite, depthTest: m.depthTest, alphaTest: m.alphaTest }); });
+      out.order = { headRenderOrder: head.renderOrder, drawsOfTheHead: 1, groups: gq.groups.map((q) => ({ start: q.start, count: q.count, materialIndex: q.materialIndex })), drawRange: { start: gq.drawRange.start, count: Number.isFinite(gq.drawRange.count) ? gq.drawRange.count : "Infinity" }, indexCount: ix.count,
+        trianglesAKindByNumberInTheOneDraw: kinds, layersMask: head.layers.mask, frustumCulled: head.frustumCulled, customDepthMaterial: Boolean(head.customDepthMaterial), onBeforeRender: fnInfo(head.onBeforeRender), meshesUnderTheMount: others }; }
+    const cap = [];''')
+s = swap(s, "console.log(`[${el()} s] the probe: cameras found", "console.log(`[${el()} s] the head's material: ${JSON.stringify(rec.probe.material)}`); console.log(`[${el()} s] the draw order: ${JSON.stringify(rec.probe.order)}`);\n  console.log(`[${el()} s] the probe: cameras found")
+open("/dev/shm/mi/b6554/tracedraw_b6554.mjs", "w").write(s)
+GLB = "/dev/shm/mi/b6374/draw/vince_tip.rough.glb"; b = open(GLB, "rb").read(); clen = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20 + clen]); bin0 = 20 + clen + 8; CT = {5121: "u1", 5123: "<u2", 5125: "<u4"}
+hm = [m for m in j["meshes"] if m.get("name") == "head"][0]; a = j["accessors"][hm["primitives"][0]["indices"]]; v = j["bufferViews"][a["bufferView"]]
+T = np.frombuffer(b, CT[a["componentType"]], a["count"], bin0 + v.get("byteOffset", 0) + a.get("byteOffset", 0)).astype(int).reshape(-1, 3); old = json.load(open("/dev/shm/mi/b6537/sets.json")); THREE = [1535, 3985, 1559]
+json.dump({"glbSha256": hashlib.sha256(b).hexdigest(), "rows": old["rows"], "triangles": len(T), "seeds": {str(t): T[t].tolist() for t in THREE}, "skin3Triangles": THREE, "skin3": T[THREE].ravel().tolist(), "probeRows": old["probeRows"]}, open("/dev/shm/mi/b6554/sets_b6554.json", "w"))
+print("mk_b6554.py | the drawer written,", len(s), "B; the sets:", open("/dev/shm/mi/b6554/sets_b6554.json").read()[:400])

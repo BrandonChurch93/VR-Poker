@@ -1,0 +1,36 @@
+face_b6554.py | draw head: 7,439 rows, 12,646 triangles, 22 shapes with a weight, the determinant of its matrixWorld +1.000000
+face_b6554.py | draw eyeball_L: 241 rows, 408 triangles
+face_b6554.py | draw eyeball_R: 241 rows, 408 triangles
+face_b6554.py | draw toothpick: 60 rows, 116 triangles
+the eye [-0.1471, 1.2, 1.0355], the aim [-0.7625, 1.225, 0.072], 70 degrees, MADE from setCamera's arguments (not read from the page)
+1. triangle 1535 (skin): its normal stands 52.48 degrees off the line to the eye -> its FRONT is toward the eye; its area in the still 17.79 px2, signed -17.79 (y down: minus is counter-clockwise as seen, the front); 1117.3 mm from the eye; its corners in px [(497.11, 527.98), (509.25, 528.18), (498.95, 525.08)]
+1. triangle 3985 (skin): its normal stands 54.42 degrees off the line to the eye -> its FRONT is toward the eye; its area in the still 5.29 px2, signed -5.29 (y down: minus is counter-clockwise as seen, the front); 1124.7 mm from the eye; its corners in px [(498.95, 525.08), (494.8, 525.88), (497.11, 527.98)]
+1. triangle 1559 (skin): its normal stands 51.03 degrees off the line to the eye -> its FRONT is toward the eye; its area in the still 7.36 px2, signed -7.36 (y down: minus is counter-clockwise as seen, the front); 1099.0 mm from the eye; its corners in px [(521.85, 552.98), (528.96, 557.74), (530.04, 556.39)]
+2. c3 (497, 527), the count's lining: along the eye's line through the px's middle, 5 faces met (of 93 near it), nearest first:
+       1124.663 mm from the eye,    0.000 mm behind the first: skin, triangle 1535, its FRONT toward the eye
+       1152.593 mm from the eye,   27.930 mm behind the first: lining, triangle 9598, its BACK toward the eye
+       1183.165 mm from the eye,   58.502 mm behind the first: gums, triangle 10684, its FRONT toward the eye
+       1197.209 mm from the eye,   72.546 mm behind the first: lining, triangle 9583, its FRONT toward the eye
+       1324.909 mm from the eye,  200.246 mm behind the first: hair, triangle 5578, its BACK toward the eye
+3. c3 (497, 527), 64 x 64 lines through the px: the first face of ANY side {'skin front': 4096}; lines whose first face shows its back 0; lines meeting nothing 0; the first FRONT face {np.str_('skin'): 4096}
+      lining with its front toward the eye, behind the first front face: on 4096 of 4,096 lines, 16.37 to 76.47 mm behind (middle 71.34)
+      lower teeth with its front toward the eye, behind the first front face: on 0 of 4,096 lines
+      seam with its front toward the eye, behind the first front face: on 0 of 4,096 lines
+2. c3 (528, 556), the count's lower teeth: along the eye's line through the px's middle, 12 faces met (of 67 near it), nearest first:
+       1098.300 mm from the eye,    0.000 mm behind the first: skin, triangle 1559, its FRONT toward the eye
+       1110.165 mm from the eye,   11.865 mm behind the first: lining, triangle 9526, its BACK toward the eye
+       1117.329 mm from the eye,   19.029 mm behind the first: tongue, triangle 10606, its FRONT toward the eye
+       1117.455 mm from the eye,   19.155 mm behind the first: lower teeth, triangle 11667, its FRONT toward the eye
+       1119.302 mm from the eye,   21.003 mm behind the first: lower teeth, triangle 11331, its BACK toward the eye
+       1119.481 mm from the eye,   21.181 mm behind the first: tongue, triangle 10423, its BACK toward the eye
+       1120.362 mm from the eye,   22.062 mm behind the first: lower teeth, triangle 11357, its FRONT toward the eye
+       1126.918 mm from the eye,   28.619 mm behind the first: lower teeth, triangle 11683, its BACK toward the eye
+       1128.154 mm from the eye,   29.854 mm behind the first: tongue, triangle 10795, its FRONT toward the eye
+       1245.704 mm from the eye,  147.404 mm behind the first: gums, triangle 10943, its FRONT toward the eye
+       1248.125 mm from the eye,  149.825 mm behind the first: lining, triangle 9962, its FRONT toward the eye
+       1298.844 mm from the eye,  200.544 mm behind the first: skin, triangle 4918, its BACK toward the eye
+3. c3 (528, 556), 64 x 64 lines through the px: the first face of ANY side {'skin front': 4096}; lines whose first face shows its back 0; lines meeting nothing 0; the first FRONT face {np.str_('skin'): 4096}
+      lining with its front toward the eye, behind the first front face: on 4096 of 4,096 lines, 148.34 to 150.92 mm behind (middle 149.72)
+      lower teeth with its front toward the eye, behind the first front face: on 4096 of 4,096 lines, 18.57 to 21.54 mm behind (middle 19.25)
+      seam with its front toward the eye, behind the first front face: on 0 of 4,096 lines
+exit 0

@@ -1,0 +1,12 @@
+spot_b6554.py | plain, x 528..532 by y 524..528:
+spot_b6554.py |  y 524 [(167, 125, 108), (167, 125, 108), (169, 127, 109), (170, 128, 110), (171, 128, 111)]
+spot_b6554.py |  y 525 [(169, 127, 110), (169, 127, 110), (170, 128, 110), (171, 129, 112), (172, 129, 112)]
+spot_b6554.py |  y 526 [(171, 130, 112), (202, 163, 134), (171, 129, 112), (172, 130, 113), (172, 130, 113)]
+spot_b6554.py |  y 527 [(172, 131, 114), (172, 130, 113), (171, 130, 112), (171, 129, 112), (172, 131, 113)]
+spot_b6554.py |  y 528 [(173, 132, 115), (173, 131, 114), (172, 131, 113), (172, 130, 113), (173, 131, 114)]
+spot_b6554.py | c3_seat_l20.part1.png cells of the window or (502, 562) that differ from plain: [((529, 526), (202, 163, 134), (157, 176, 104))]
+spot_b6554.py | c3_seat_l20.part2.png cells of the window or (502, 562) that differ from plain: []
+spot_b6554.py | c3_seat_l20.part3.png cells of the window or (502, 562) that differ from plain: []
+spot_b6554.py | c3_seat_l20.part4.png cells of the window or (502, 562) that differ from plain: []
+spot_b6554.py | c3_seat_l20.part5.png cells of the window or (502, 562) that differ from plain: [((502, 562), (113, 80, 67), (125, 167, 80))]
+exit 0
