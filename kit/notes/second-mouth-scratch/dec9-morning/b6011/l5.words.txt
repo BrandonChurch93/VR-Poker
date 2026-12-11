@@ -1,0 +1,13 @@
+l5.words.txt: NOT MET line 5, the notch between his two front upper teeth, film. A read by files and kept prints, by B6011 (5c). Words alone, written 7:34:04 PM MT, Dec 10, before the read. No build, no make, no draw, no trial.
+THE LINE: trial mn1b (knob upperRow.midNotchMm, film alone: 2.05 mm over the edge at the middle, falling straight to 0 at 2.0 mm) is closed by name and stays closed. It is not carried: the film base reads as 1b847a62 at the upper teeth.
+THE BARS, as pushed in mn1.bars.txt and read by mn1_bars.py; none new, none moved. On the laugh's peak, close (cut 642,443 to 962,661):
+ (i) the notch 3 to 4 px deep and 9 columns wide at most;  (ii) tooth showing on the notch column, the middle of the three at x 193 to 195: 18 px or under;
+ (iii) tooth showing at k -0.08, -0.04, +0.04, +0.08 within 1 px of the base's 21, 21, 21, 20;  (iv) 0 px of dark band, and 0 px differing by more than 8 outside the notch's box (its columns widened by 3, rows level - 8 to level + 3).
+ Kept reads (mn1b_bars.out, mn1b_cols.out): base (ii) 20 px, (i) 2 px deep; mn1b (i) 3 px deep, 6 columns: holds; (ii) 19 px (columns read 18, 19, 19): missed; (iii) holds; (iv) 1 px outside the box: missed.
+THE READ, tool t2_notchpx.py pushed before its run:
+ 1. The knob's own rule written out from the two files: the draw teeth_upper of 1b847a62 beside mn1b's (which points rose and by how much), set beside the rule as mn1b.tool.patch words it. Check printed: the rule gives back each rise.
+ 2. The upper teeth laid at the kept laugh still's own eye (the record of the base's film still; t2_pit.py's laying as it lies): per column of the cut, where the row's lower edge stands, to a part of a px.
+    Check printed: my columns' lows beside the kept lows of both files (mn1b_cols.out).
+ 3. The knob's two numbers stepped by files: the depth d from 2.05 up at reach 2.0; the reach w from 2.0 up at depth 2.05; and both. For each: the lows at the columns, then (i), (ii), (iii) read by mn1_bars.py's own rule on the kept base's columns with the reckoned change laid in.
+    (iv) is not reckoned by files beyond this: the columns whose low changes and whether they lie in the notch's box.
+ A step that reads (i), (ii), (iii) met and no changed column outside the box is named as a road, with what files cannot say. If none does, one line says so.
