@@ -6402,3 +6402,6 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### Heartbeat: the unit whole of B6001 (3)(b) runs (clock read 7:44:31 PM MT, Dec 10; disk 1,186 MB free)
 - MEASURED: 27 files of 728 printed at 7:44 PM (begun 5:53:28 PM); files with failed rows 9, failed rows 25, none new since 6:01 PM. Last three printed: ✓ unit tests/engine.test.ts (23 tests) 219424ms; ✓ unit tests/men.sip.test.ts (5 tests) 229607ms; ✓ unit tests/scene.sal.walkhome-seeds.test.ts (11 tests) 216541ms;
 - STATED by the third reader (7:43:44 PM): second browser whole on 0743e0b4: 17 of 83 files ended, failed 9 = the named nine, none off the list.
+
+### Heartbeat: the unit whole of B6001 (3)(b) runs (clock read 8:01:23 PM MT, Dec 10; disk 1,185 MB free)
+- MEASURED: 32 files, 7560 s summed of 728 printed at 8:01 PM (begun 5:53:28 PM); files with failed rows 9, failed rows 25, none new since 6:01 PM. Last three printed: ✓ unit tests/scene.sal.idle-start.test.ts (7 tests) 190137ms; ✓ unit tests/men.siprelease.test.ts (10 tests) 193701ms; ✓ unit tests/shop.cap.test.ts (40 tests) 177743ms;
