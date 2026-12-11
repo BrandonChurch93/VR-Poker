@@ -1983,3 +1983,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   against two spares; the cost at 9e58ce90f = 163,456 B). The four
   groups by the lips' box are there too. Forecasts 132 cells, 41
   not held. MAILS_SENT.md holds each mail's words from here.
+- 4:27 PM MT Dec 11: mail sent 4:24 PM on B6580 (149 words; its words in
+  MAILS_SENT.md). No. 16 read by key (reader a2068cb6c): at the
+  file's rest the four lower-lid places of the look up hold; the
+  ball's turn alone brings two red, the look's shape the third.
+  R1, R2, R5 fell. Forecasts 137 cells, 44 not held. LESSON
+  again: rg my own papers of the day by the subject's words
+  before writing UNKNOWN or NO in a table. Next mail 4:49 PM.

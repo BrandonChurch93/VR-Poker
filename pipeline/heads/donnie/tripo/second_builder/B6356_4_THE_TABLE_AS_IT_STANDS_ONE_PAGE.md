@@ -348,6 +348,17 @@ points to a block at its foot. Nothing is built.
     part (45 shapes at 5 B: 80,660 B, under the film's spare).
     Forecasts 132 cells, 41 not held, 2 not judged.
 
+70. Added 4:27 PM MT, a MISS and a read: my UNKNOWN line No. 16 (the 3
+    lower-lid rows red at the look up) was part answered by my own
+    paper of 11:36 AM, which I did not read before B6487 (2)'s
+    table. Read further by key, the record alone (its cells my
+    re-reads of Dec 8 by his tool; NOT FITTED): at the file's rest
+    all four places hold; the ball turned up with no shape laid
+    brings two red (film and rough eyeball_R); the look's own
+    shape brings the third (film eyeball_L). Why the ball's turn
+    alone moves the edge there: UNKNOWN. Forecast R1, R2, R5
+    fell; in all 137 cells, 44 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

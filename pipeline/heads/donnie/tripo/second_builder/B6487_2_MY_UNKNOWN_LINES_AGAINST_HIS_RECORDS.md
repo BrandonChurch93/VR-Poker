@@ -601,3 +601,46 @@ files_rest.py. Forecast:
 - R4: rough eyeball_L holds at all three readings.
 - R5: so two of the three are red at the file's rest, before any
   look: the edge's own place on the file, not the look's doing.
+
+## No. 16: the read by key (4:27 PM MT). R1, R2, R5 FELL; R3, R4 held
+
+MEASURED from the record alone (lid_looks_on_the_file.json, its
+cells my own re-reads of Dec 8 by his tool, film ecafd11e and
+rough 0ede6f9a, NOT FITTED). Reader lower_lid_rows_at_one_look_
+beside_the_files_rest.py at a2068cb6c, committed before its run;
+record b6437/b6487_no16_lower_lid_rows_at_the_look_up_beside_
+the_files_rest_standing_pair.json. No run of lid_looks.py, no
+draw. Each cell: the edge's step mm; columns at 0.5 mm or more;
+the most from his painted line mm.
+
+| tier, ball | the file's rest | up, lids at rest | up, the page's lids |
+|---|---|---|---|
+| film, eyeball_R | 0.3; none; 0.4: holds | 0.6; +5.0; 0.8: fails | 0.6; +5.0; 1.0: fails |
+| film, eyeball_L | 0.2; none; 0.3: holds | 0.2; none; 0.4: holds | 0.7; +10.5; 0.5: fails |
+| rough, eyeball_R | 0.4; none; 0.4: holds | 0.3; +10.0, +10.5; 0.5: fails | 0.3; -11.5; 0.5: fails |
+| rough, eyeball_L | 0.3; none; 0.4: holds | 0.3; none; 0.4: holds | 0.2; none; 0.4: holds |
+
+The red column of each, mm from his line at the three readings:
+film eyeball_R +5.0: 0.2, 0.8, 1.0. Film eyeball_L +10.5: 0.3,
+0.4, 0.5. Rough eyeball_R -11.5: 0.2, 0.4, 0.5.
+- R1 FELL: film eyeball_R holds at the file's rest.
+- R2 FELL: rough eyeball_R holds at the file's rest.
+- R3 held. R4 held.
+- R5 FELL: none of the three is red at the file's rest. All
+  three are red by the look.
+So No. 16, by record: at the file's rest all four places hold
+the row's lines. The ball turned up with no shape laid brings
+two red (film eyeball_R at +5.0; rough eyeball_R at +10.0 and
++10.5). The look's own shape brings the third (film eyeball_L:
+step 0.2 to 0.7 mm, +10.5 from 0.4 to 0.5 mm), and on rough
+eyeball_R it changes which column is red (+10.0, +10.5 no
+longer; -11.5 now).
+STATED from his tool's header (lid_looks.py): the edge read is
+that of the places where the ball is the nearest surface, from
+the front; the ball is turned about its own middle. WHY a turn
+of the ball alone moves that edge 0.6 mm at film eyeball_R's
++5.0 with no disc coming through under the middle there
+(theBallShowsUnderHisLineThere: false): NOT READ; no record
+holds the ball's own surface at that column. That part stays
+UNKNOWN. No lid is built on (B6402 (2)).
+Forecasts in all: 137 cells, 44 not held, 2 not judged.
