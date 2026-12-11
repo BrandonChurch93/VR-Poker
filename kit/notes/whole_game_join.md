@@ -6619,3 +6619,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 
 ### Third reader's four idle-sipcut reds (clock read 5:14:06 AM MT, Dec 11; disk 1,163 MB free)
 - STATED by him (5:11 AM): tests/scene.sal.idle-sipcut, 4 rows red on value. MEASURED by me, file read: on the named list, rows 30 to 33, same four values. Tip held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid.
+
+### B6178 taken; the last three named unit reds (clock read 5:21:05 AM MT, Dec 11; disk 1,162 MB free)
+- STATED by the third reader (5:17, 5:18 AM): lip-rim 1 row and rough-lid-dots-and-crease 2 rows red on value. MEASURED by me, file read: rows 1, 2, 3 of the named list, same numbers. All 24 named unit rows have now fallen in his read; a unit red from here on is off the list.
+- B6178: (2) his 2 setup rows are counted apart; (3) Sal's head's word on the lip-rim row written in the owner column as STATED; (4) the question on Donnie's rough is named again in one short mail; (5) hold, lay nothing, mend nothing.
