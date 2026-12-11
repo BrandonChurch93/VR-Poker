@@ -1,0 +1,46 @@
+lip11_three_words.txt -- the words and the forecasts of three reads the lead orders in B6376 (4) and (5), written after the clock read
+11:30:34 AM MT, Friday December 11, by /root/vince_head_second, BEFORE any of the three tools exists and before any number of them is
+read. Each is a read by files of the placed pair at the kept seat rest (pose restb.<tier>.json), one run a tier through the guard, not
+under 1,640 MB of root, nothing beside it. No make, no draw, no test, no paint, no file written but the prints. No bar; they rule nothing.
+Set A = the px 2, 3, 4 rows over each column's line px in the 28 columns x 624..651 (as lip11_paper_words.txt), its corner points and
+texels as lip11_paper.py takes them. No word is said on how a still reads to the eye.
+
+READ ONE, lip11_sets.py (B6376 (4)): the row B4816's own sets, taken from its own code as the export has it at /tmp/vh/tip/tests/
+world.vince.crease-seam.browser.test.ts (read by me today; its lines are copied into the tool by hand, not run): lips_seam = the head's
+points with _part no more than 0.5 whose own texel (round(u (W-1)), round(v (H-1))) reads 0.01 < sgL < 0.25 and R less B (linear) over
+0.005, in the box |x| < 0.042, -0.115 < y < -0.075, z > 0.020 of the file's own places; lipsRG = red over green summed over the px of
+the row's still that those points land on. faceRedPx = px of the row's still (960 x 540, the seat's eye, 20 degrees, aimed at the head's
+box centre + 0.005 y) in x 340..619, y 100..439 with R over 40 and R / G over 2.2; mouthRedPx the same in x 420..539, y 300..379 over 2.0.
+The row's camera is RECKONED by me from the file's rest box under the pose's world matrix; the page's own aim is not read.
+ (S1) Of set A's corner points 0 are in lips_seam's set today, on both tiers; at least half of them stand inside its box.
+ (S2) With the texels' linear green and blue times 0.8903, 0.7935, 0.7080: 0 enter the set at the first two; at the third no more than
+      1 in 10 of them. (A point colour does not enter the row's test at all: its code reads the picture alone.)
+ (S3) At least 1 of lips_seam's own points shares a triangle with a set A corner point, on each tier.
+ (S4) Every set A corner point lands inside faceRedPx's box and inside mouthRedPx's box in the row's frame as I reckon it.
+ (S5) Of set A's 84 px of the seat's lit still, 0 read R / G over 2.0 now, and 0 with green lowered by the q + 6.0 colour's byte ratio.
+
+READ TWO, lip11_place.py (B6376 (5)(a)): the skin's own profile in the middle (rest points of the skin not behind the lips with |x| under
+4 mm; the greatest z in steps of 2 mm of y), in mm from the middle line px of lip11_read.py's PART 2; the place and the facing (the rest
+triangles' own normals, y up) of what the reader's skin rows fall on in the 11 middle columns; the two eyeballs' places from the file
+(read from its JSON before these words: y -0.00133 and -0.00272, so about 101 and 102 mm over the line; no forecast is made of them).
+ (P1) The profile holds a corner, its least z between 5 mm over the line and the foremost point, at 12 to 24 mm over the line.
+ (P2) The skin rows' surface in the 11 middle columns stands over that corner and under the foremost point, on both tiers.
+ (P3) The triangles under those rows face down: the middle of their normals' y is under -0.30 on both tiers; under the px 2 to 4 over the
+      line (set A, the same columns) it is over -0.30.
+
+READ THREE, lip11_cost.py (B6376 (5)(b)): what each road costs before any paint.
+ POINT COLOURS: a triangle is "reached" when it holds a set A corner point. Counted at 64 samples a px: the px of the seat's frame (1280 x
+ 720, the seat's camera) and of the close frame (my close reads' camera 0,1.25,0.898,-0.827,1.26,0,13.3, 1280 x 720) with any sample on a
+ reached triangle that shows; of them the px where the painted points' share of the sample weights is 0.1 or more, and 0.5 or more.
+ "Beyond set A" = those px less set A's 84 (seat) or less the px of the close frame that show set A's own triangles' samples of set A (not
+ counted apart at the close frame: there the whole count is given and said as such).
+ (C1) Seat's frame, px with any reached sample, beyond set A's 84: film 40 to 250, rough 80 to 600. Rough's count is the greater.
+ (C2) The close frame's count is greater than the seat's on both tiers.
+ TEXELS: in memory alone (no file written), the picture decoded by PIL and written again by PIL with the file's own quantisation tables
+ and sampling ("keep"), twice: (w1) as PIL writes by default, (w2) with optimize. The file's length after = the file's length less the
+ picture's bytes now plus the new, each rounded up to 4 (RECKONED: the JSON's own digits not counted). Texels that differ after decoding
+ in any channel, the greatest difference, how many differ by more than 2 levels, and how many of set A's texels differ.
+ (C3) w2 is no longer than w1; each differs from the picture's bytes now by under 10 of 100.
+ (C4) w1 brings the film file over 10,000,000 B; w2 does not. (A guess: whether the picture now was written with optimised tables is
+      UNKNOWN to me.)
+ (C5) The texels that differ are between 1 and 40 of 100 of all texels; the greatest difference is no more than 12 levels.
