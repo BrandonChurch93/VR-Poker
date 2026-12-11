@@ -1,0 +1,33 @@
+B6561 (5), the steps over 60 mm on the night of seed 1987, tick by tick: words and forecast
+Written 3:40:30 PM MT Dec 11, 2026, by the table's second builder, before the two runs. MINE, NOT CAST by the first table.
+
+WHAT IS KNOWN (MEASURED, zz_cut36s, rough, seed 1987, 122,309 ticks):
+  line ab14c7dc (3:30:51 to 3:37:04 PM, 368.45 s): over 60 mm by the table 24: 10 card, Sal doing "deal the draw";
+    9 card, Donnie doing "pull in the pot"; 4 card, Sal doing "idle", sent as deal; 1 card, Sal doing "gather the
+    cards", sent as gather. Largest 65.9 mm at tick 47268, card.2.
+  second scratch b504a118 (3:21:07 to 3:27:08 PM, 356.20 s): over 60 mm by the table 16: the 9, the 4, the 1, and
+    2 card, Sal doing "dealer draws". Largest 62.9 mm at tick 11081, card.17.
+  So the scratch has 2 the line has not, by kind. The probe prints kinds and counts, no ticks.
+
+THE PROBE: zz_cut36t = zz_cut36s with two prints added and no reading changed:
+  OVER: every step over 60 mm counted by the table: tick, thing, mm, who is doing what, sent as, path, spot, fanUp.
+  FD: every tick on which what Sal plays starts his fan down (salFanUp under 1 where it stood at 1 the tick before;
+    the test the scratch fires on): his action, his look, his left hold's step and his cards' largest step on that
+    tick and on the tick after.
+  Command: /tmp/probe.sh zz_cut36t <raw> ZZ_SEED=1987 ZZ_OUT=<ticks> PROBE_OUT=<mencuts> ZZ_FD=<fd>
+  once on b504a118, once on ab14c7dc, one at a time, about 6 minutes each. EXIT 1 on both (the copied line of
+  loosesteps, as before): forecast.
+
+FORECAST (RECKONED, not measured):
+  1. Scratch: 16 OVER lines; line: 24 OVER lines.
+  2. The 14 that are not Sal's cut's (9 Donnie, 4 sent as deal, 1 sent as gather) stand at the same tick, on the
+     same card, with the same mm to 0.01 on both trees: the scratch changes no card on a path.
+  3. The scratch's 2 in "dealer draws" stand on the tick AFTER an FD tick (11081 after 11080 for one), and on that
+     FD tick his left hold's step is large (over 25 mm): the form takes the hand's step off the tick his fan starts
+     down and the card goes 10/12 of it on the tick after with a twelfth of the way.
+  4. The line's 10 in "deal the draw" stand each on an FD tick that is also the tick his action begins.
+  5. FD ticks: more than the 50 cuts the sum followed. How many: UNKNOWN. On the scratch the FD tick's largest
+     card step is under 50 mm at every FD tick; the tick after's is over 60 mm at 2 or fewer FD ticks.
+  DOUBT, said before the run: whether an FD tick can fall where his cards are not in his hand at all (then no
+  card steps and the line reads 0); and whether the 2 are one FD tick with two cards or two FD ticks.
+Headset: UNKNOWN against every seconds number.

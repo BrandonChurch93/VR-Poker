@@ -1,0 +1,354 @@
+// PROBE, never committed (taken out again): THE DRAW'S FIRST TICK (the lead's B5183 (3)), ONE print, no build.
+// The men's probe zz_cuts (scratch/generated_men_builder-workfiles 5b742fd7, cards/zz_cuts.test.ts.txt) line for line, and beside it:
+// on every tick Sal begins "deal the draw" or "dealer draws" (the cut) and the 13 ticks after, his cards as drawn, their world
+// data.fanUp, what he plays (salFanUp), his left hold; written to ZZ_OUT. The men's own file goes to PROBE_OUT as before.
+// NO LOOSE THING OF THE TABLE GOES FURTHER THAN 60 MM IN A TICK AS IT IS DRAWN, PATHS INCLUDED (the lead's
+// rulings B528, B785 (4) and B850 (2), Dec 5, 2026). One whole night (`night.first`, seed 2, the made-up player
+// playing the player's moves; the sound's list read first as the page reads it, `readTheList`) is stepped tick
+// by tick on the rough tier, the headset's; at every tick the three built men and the table are drawn, and the
+// place every thing of `world.things` is drawn at (its row of its kind's one instanced mesh, or its own
+// object) is read against the place it was drawn at on the tick before. A thing not drawn on either tick (it
+// is away, or hidden in a hand) has no step on that tick.
+// Whose a step over 60 mm is:
+//   - the player's: the thing is in a hand of the player's on either tick (the made-up player's hands here);
+//   - a man's hold's own: a hold of a man (left or right) itself went over 60 mm in the tick and the thing is
+//     drawn within WITH_HOLD_M of it (his hand goes that far with the thing in it: the men's builders');
+//   - the table's: every other. Counted by kind and by what the man who moves it (its stamp's seat, or its
+//     seat) is doing. These are what is held: none of a card, a stack or any other thing but a man's glass, and
+//     of a man's glass GLASS_OVER_MOST or fewer (a holding line: see there).
+// What was there before (MEASURED by the joiner's probe on seeds 2, 5 and 9, which reads the world's place and
+// not the drawn one): a stack that lands on a pile was lifted to its top in one tick (466 steps, to 234 mm:
+// mended in pathAt, the pile is climbed on the way); a card laid down from a man's hand and put on a path on
+// the same tick (a fold, a discard, a gather) was at its path's start at once (577 steps, to 373 mm: mended
+// in cards.ts, what is left of its way from the hand rides on its path: wayLeftOf).
+// No browser and nothing rendered: the scene's own objects are read, as tests/table.fansteps.test.ts reads them.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { fanUpOf, rowCardPose, salFanUp, spotOf } from "../src/scenes/table/cards";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+const SEED = Number(process.env.ZZ_SEED ?? 2);
+/** B528: no thing goes further than this in a tick, metres. */
+const STEP_MOST_M = 0.06;
+/** The lead's bar for the largest step of all (B785, 4): under this, metres. */
+const LARGEST_UNDER_M = 0.1;
+/** A thing this near a man's hold that itself went over STEP_MOST_M in the tick went with his hand, metres. */
+const WITH_HOLD_M = 0.3;
+
+/** The table's steps over 60 mm in the night of every thing but a man's glass. */
+const TABLE_OVER_MOST = 0;
+/**
+ * A HOLDING LINE, NOT THE BAR (what is asked is 0, as the lead's B832 (3) has it for the fan): the steps over
+ * 60 mm of a man's glass that the table draws in his hand at a sip (draw.ts, carryGlass). MEASURED Dec 5, 2026
+ * on this night, 16: 8 of Donnie's while he sips; 8 of Sal's, of which 6 on the tick his sip is cut by another
+ * action with the glass still up (it is drawn back at its place on the felt at once: the largest, 407.4 mm at
+ * tick 27536, as he calls for the cards). When a glass may be in the hand is the gate's (`mayCarryGlass` of
+ * the holds' builder, ruling B818: it waits for the join's tip); this goes to 0 in the gate's commit or is
+ * said again there with what is left.
+ */
+const GLASS_OVER_MOST = 16;
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  return {
+    // The table's own group: its instanced meshes and the objects of the things that have one are its children.
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+let SALMAX = 0;
+let SALMAXID = "";
+let LASTHS = 0;
+let HSWAS = 0;
+const IDLE: Record<string | number, number> = { n: 0, most: 0, at: 0 };
+const CUTS: string[] = [];
+const OVER: string[] = [];
+const FD: string[] = [];
+let fdPend: { tick: number; text: string } | null = null;
+let SALMAXT = 0;
+let SALMAXTID = "";
+const ZZ: string[] = [];
+type ZRow = { p: [number, number, number]; fanUp: number | null; spot: string; path: boolean; slot: number; faceUp: boolean };
+let zzWas = new Map<string, ZRow>();
+let zzOpen = 0;
+let zzPend: { tick: number; header: string; line: string; ids: string[]; cut: { tick: number; action: string; hold: number; most: number; mostId: string; own: number; hand: number; way: number; share: number; fore: number } } | null = null;
+let zzCut = 0;
+let zzPlayWas = 1;
+const zzCuts: { tick: number; action: string; hold: number; most: number; mostId: string; own: number; hand: number; way: number; share: number; fore: number }[] = [];
+describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2)", () => {
+  it(`rough, the whole night of seed ${SEED}, every thing as drawn: but for a man's glass in his hand the table's steps over ${STEP_MOST_M * 1000} mm are ${TABLE_OVER_MOST} and its largest step is under ${LARGEST_UNDER_M * 1000} mm; a man's glass ${GLASS_OVER_MOST} or fewer`, async () => {
+    const read = await readTheList();
+    const scene = await sceneOf();
+    try {
+      const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const m = new THREE.Matrix4();
+      const v = new THREE.Vector3();
+      const holds: { man: Man; side: "L" | "R"; at: THREE.Object3D }[] = [];
+      const bodies: Record<Man, { holds: { L: unknown; R: unknown } }> = { Sal: builtSalState().man!.body, Vince: builtVinceState().man!.body, Donnie: builtDonnieState().man!.body };
+      for (const man of MEN) for (const side of ["L", "R"] as const) holds.push({ man, side, at: bodies[man].holds[side] as THREE.Object3D });
+      const many: THREE.InstancedMesh[] = [];
+      const alone = new Map<string, THREE.Object3D>();
+      let before = new Map<string, [number, number, number]>();
+      let heldBefore = new Set<string>();
+      let holdWas: THREE.Vector3[] | null = null;
+      const byWhat = new Map<string, number>();
+      const glassSteps: string[] = [];
+      const withHolds: { d: number; line: string }[] = [];
+      let glasses = 0;
+      let table = 0;
+      let players = 0;
+      let holdsOwn = 0;
+      let largest = 0;
+      let largestAt = "";
+      let ticks = 0;
+      let steps = 0;
+      let onPath = 0;
+      let riding = 0;
+      for (let i = 0; i < 400000 && !world.game.over; i++) {
+        n.engine.step(1);
+        scene.draw(world, SEED);
+        ticks += 1;
+        const holdNow = holds.map((h) => h.at.getWorldPosition(new THREE.Vector3()));
+        // Every drawn thing's place: the rows of the instanced meshes, and the things with an object of their own.
+        many.length = 0;
+        for (const o of scene.root.children) {
+          if ((o as THREE.InstancedMesh).isInstancedMesh && Array.isArray(o.userData.rows)) many.push(o as THREE.InstancedMesh);
+          else if (o.name && !alone.has(o.name)) alone.set(o.name, o);
+        }
+        const now = new Map<string, [number, number, number]>();
+        for (const mesh of many) {
+          if (!mesh.visible) continue;
+          const rows = mesh.userData.rows as string[];
+          for (let r = 0; r < mesh.count; r++) {
+            const id = rows[r];
+            if (!id) continue;
+            mesh.getMatrixAt(r, m);
+            m.premultiply(mesh.matrixWorld);
+            const e = m.elements;
+            if (Math.hypot(e[4]!, e[5]!, e[6]!) <= 0) continue;
+            now.set(id, [e[12]!, e[13]!, e[14]!]);
+          }
+        }
+        const heldNow = new Set<string>();
+        for (const t of world.things.list) {
+          if (t.heldBy !== null) heldNow.add(t.id);
+          if (now.has(t.id) || t.where === "away") continue;
+          const o = alone.get(t.id);
+          if (!o || !o.visible) continue;
+          o.getWorldPosition(v);
+          now.set(t.id, [v.x, v.y, v.z]);
+        }
+        for (const t of world.things.list) {
+          const at = now.get(t.id);
+          const was = before.get(t.id);
+          if (!at || !was) continue;
+          steps += 1;
+          if (t.data.path) onPath += 1;
+          if (t.data.path && typeof t.data.fanUp === "number") riding += 1;
+          const d = Math.hypot(at[0] - was[0], at[1] - was[1], at[2] - was[2]);
+          if (t.kind === "card" && t.data.seat === "Sal" && t.where === "man" && d > SALMAX) { SALMAX = d; SALMAXID = t.id; }
+          if (d <= STEP_MOST_M * 0.5) continue;
+          const over = d > STEP_MOST_M;
+          if (heldNow.has(t.id) || heldBefore.has(t.id)) {
+            if (over) players += 1;
+            continue;
+          }
+          const withHold = holdWas !== null && holds.some((_, h) => holdNow[h]!.distanceTo(holdWas![h]!) > STEP_MOST_M && Math.hypot(at[0] - holdNow[h]!.x, at[1] - holdNow[h]!.y, at[2] - holdNow[h]!.z) <= WITH_HOLD_M);
+          if (withHold) {
+            if (over) {
+              holdsOwn += 1;
+              // Which hold went, and how far: the men's builders' to read (the ten largest are printed).
+              const h = holds.findIndex((_, k) => holdNow[k]!.distanceTo(holdWas![k]!) > STEP_MOST_M && Math.hypot(at[0] - holdNow[k]!.x, at[1] - holdNow[k]!.y, at[2] - holdNow[k]!.z) <= WITH_HOLD_M);
+              const man = holds[h]!.man;
+              withHolds.push({ d, line: `${t.id} ${(d * 1000).toFixed(1)} mm at tick ${world.tick}, ${man}'s ${holds[h]!.side} hold went ${(holdNow[h]!.distanceTo(holdWas![h]!) * 1000).toFixed(1)} mm, ${man} doing "${world.men[man].action}"` });
+            }
+            continue;
+          }
+          const who = typeof t.data.mvSeat === "string" ? t.data.mvSeat : typeof t.data.fanSeat === "string" ? t.data.fanSeat : String(t.data.seat ?? t.owner ?? "");
+          const doing = (MEN as readonly string[]).includes(who) ? `${who} doing "${world.men[who as Man].action}"` : "no man";
+          if (t.kind === "glass" && (MEN as readonly string[]).includes(who)) {
+            if (over) glasses += 1;
+            if (over) glassSteps.push(`${t.id} ${(d * 1000).toFixed(1)} mm at tick ${world.tick}, ${doing}`);
+            continue;
+          }
+          if (d > largest) {
+            largest = d;
+            largestAt = `tick ${world.tick}, ${t.id}, ${doing}${t.data.path ? ", on a path" : ""}`;
+          }
+          if (!over) continue;
+          table += 1;
+          OVER.push(`OVER tick ${world.tick} ${t.id} ${(d * 1000).toFixed(2)} mm, ${doing}${typeof t.data.mvKind === "string" ? `, sent as ${t.data.mvKind}` : ""}${t.data.path ? ", on a path" : ""}, where ${String(t.where)}, spot ${String(spotOf(t))}, fanUp ${typeof t.data.fanUp === "number" ? t.data.fanUp.toFixed(4) : "none"}`);
+          const key = `${t.kind}, ${doing}${typeof t.data.mvKind === "string" ? `, sent as ${t.data.mvKind}` : ""}`;
+          byWhat.set(key, (byWhat.get(key) ?? 0) + 1);
+        }
+        {
+          const sal = world.men.Sal as unknown as Record<string, unknown>;
+          const kL = holds.findIndex((h) => h.man === "Sal" && h.side === "L");
+          const hs = holdWas && kL >= 0 ? holdNow[kL]!.distanceTo(holdWas[kL]!) * 1000 : 0;
+          if (hs > 0) { if (sal.action === "idle") { IDLE.n += 1; for (const b of [8, 10, 12, 12.6, 13, 15, 20]) if (hs > b) IDLE[b] = (IDLE[b] ?? 0) + 1; if (hs > IDLE.most) { IDLE.most = hs; IDLE.at = world.tick; } } LASTHS = hs; }
+          if (sal.actionSince === world.tick && SALMAX > 0.02) CUTS.push(`${world.tick} ${String(sal.action)}.${String(sal.variant)} hold L on the cut ${hs.toFixed(2)} mm, the step before ${HSWAS.toFixed(2)} mm, look ${String(sal.lookAt)}.${String(sal.lookVariant)} since ${String(sal.lookSince)}, his fan's largest ${(SALMAX * 1000).toFixed(2)} mm ${SALMAXID}`);
+          if (world.tick % 4 === 3) HSWAS = LASTHS;
+          SALMAXT = SALMAX * 1000;
+          SALMAXTID = SALMAXID;
+          SALMAX = 0;
+        }
+        {
+          const sal = world.men.Sal as unknown as Record<string, unknown>;
+          const kL = holds.findIndex((h) => h.man === "Sal" && h.side === "L");
+          const hs = holdWas && kL >= 0 ? holdNow[kL]!.distanceTo(holdWas[kL]!) * 1000 : 0;
+          const play = salFanUp(world.men.Sal as never, world.tick);
+          if (fdPend) {
+            FD.push(`${fdPend.text}; the tick after: hold L step ${hs.toFixed(2)} mm, his cards' largest step ${SALMAXT.toFixed(2)} mm (${SALMAXTID})`);
+            fdPend = null;
+          }
+          if (play < 1 && zzPlayWas >= 1) fdPend = { tick: world.tick, text: `FD tick ${world.tick} ${String(sal.action)}.${String(sal.variant)} since ${String(sal.actionSince)}, look ${String(sal.lookAt)}.${String(sal.lookVariant)} since ${String(sal.lookSince)}: hold L step ${hs.toFixed(2)} mm, his cards' largest step ${SALMAXT.toFixed(2)} mm (${SALMAXTID})` };
+          const rowsNow = new Map<string, ZRow>();
+          for (const t of world.things.list) {
+            if (t.kind !== "card" || t.data.seat !== "Sal") continue;
+            const at = now.get(t.id);
+            if (!at) continue;
+            rowsNow.set(t.id, { p: at, fanUp: typeof t.data.fanUp === "number" ? t.data.fanUp : null, spot: String(spotOf(t)), path: !!t.data.path, slot: Number(t.data.slot), faceUp: t.data.faceUp === true });
+          }
+          // The tick before was a cut if the world has laid a card of that tick's standing fan on this one (tests/table.loosesteps).
+          if (zzPend) {
+            if (zzPend.ids.some((id) => rowsNow.get(id)?.fanUp !== null && rowsNow.get(id) !== undefined)) {
+              ZZ.push(zzPend.header);
+              ZZ.push(zzPend.line);
+              zzCuts.push(zzPend.cut);
+              zzOpen = 13;
+              zzCut = zzPend.tick;
+            }
+            zzPend = null;
+          }
+          const zzIds = sal.actionSince === world.tick ? [...rowsNow].filter(([id, r]) => r.spot === "fan" && r.fanUp === null && zzWas.has(id)).map(([id]) => id) : [];
+          const isCand = zzIds.length > 0;
+          if (zzOpen > 0 || isCand) {
+            const follows = zzOpen > 0;
+            if (follows) zzOpen -= 1;
+            const mm = (x: number) => (x * 1000).toFixed(2);
+            const parts: string[] = [];
+            let most = 0, mostId = "", mostOwn = 0, mostHand = 0, mostWay = 0, mostShare = 1, mostFore = 0;
+            for (const [id, r] of rowsNow) {
+              const w = zzWas.get(id);
+              if (!w) continue;
+              const d = Math.hypot(r.p[0] - w.p[0], r.p[1] - w.p[1], r.p[2] - w.p[2]);
+              const t = world.things.list.find((x) => x.id === id)!;
+              const share = Math.min(spotOf(t) === "fan" ? play : 1, fanUpOf(t));
+              const row = rowCardPose("Sal", r.slot, r.faceUp).p;
+              // Where the card would be drawn in his hand on this tick (share 1), from its drawn place and its share of the way.
+              const inHand: [number, number, number] | null = share > 0 && share < 1 ? [row[0] + (r.p[0] - row[0]) / share, row[1] + (r.p[1] - row[1]) / share, row[2] + (r.p[2] - row[2]) / share] : share >= 1 ? r.p : null;
+              const way = inHand ? Math.hypot(inHand[0] - row[0], inHand[1] - row[1], inHand[2] - row[2]) : NaN;
+              const fore = inHand ? Math.hypot(inHand[0] - w.p[0], inHand[1] - w.p[1], inHand[2] - w.p[2]) : NaN;
+              if (d > 0.0005 || r.fanUp !== null || isCand) parts.push(`${id} slot ${r.slot} ${r.spot}${r.path ? " path" : ""} step ${mm(d)} fanUp ${r.fanUp === null ? "none" : r.fanUp.toFixed(3)} share ${share.toFixed(4)} way ${Number.isFinite(way) ? mm(way) : "?"} toHand ${Number.isFinite(fore) ? mm(fore) : "?"}`);
+              if (d > most) { most = d; mostId = id; mostWay = way; mostShare = share; mostFore = fore; mostOwn = Number.isFinite(way) ? way * (1 - share) : NaN; mostHand = fore; }
+            }
+            const since = Number(sal.actionSince);
+            const tail = `body step ${Number.isFinite(since) && (((world.tick - since) % 4) + 4) % 4 === 0 ? "yes" : "no"}; hold L step ${hs.toFixed(2)} mm; salFanUp ${play.toFixed(4)} (was ${zzPlayWas.toFixed(4)}); ${parts.join(" | ")}`;
+            if (follows) ZZ.push(`  tick ${world.tick} (+${world.tick - zzCut}) ${tail}`);
+            if (isCand)
+              zzPend = {
+                tick: world.tick,
+                header: `CUT ${world.tick} ${String(sal.action)}.${String(sal.variant)}; before it ${JSON.stringify((sal.before as { action?: string; variant?: number; since?: number } | null) ?? null)}; look ${String(sal.lookAt)}.${String(sal.lookVariant)} since ${String(sal.lookSince)}`,
+                line: `  tick ${world.tick} (+0) ${tail}`,
+                ids: zzIds,
+                cut: { tick: world.tick, action: String(sal.action), hold: hs, most: most * 1000, mostId, own: mostOwn * 1000, hand: mostHand * 1000, way: mostWay * 1000, share: mostShare, fore: mostFore * 1000 },
+              };
+          }
+          zzWas = rowsNow;
+          zzPlayWas = play;
+        }
+        before = now;
+        heldBefore = heldNow;
+        holdWas = holdNow;
+      }
+      expect(world.game.over, "the night was played to its end").toBe(true);
+      const named = [...byWhat.entries()].sort((a, b) => b[1] - a[1]).map(([k, c]) => `${c} ${k}`);
+      console.log(
+        `MEASURED rough, seed ${SEED}, ${read.timed} (${read.said}), ${ticks} ticks, ${steps} steps of drawn things (${onPath} on a path, ${riding} of those a card with some of its way from a hand left): over ${STEP_MOST_M * 1000} mm by the table ${table}${named.length ? ` (${named.join("; ")})` : ""}, its largest step ${(largest * 1000).toFixed(1)} mm${largestAt ? ` at ${largestAt}` : ""}; with a man's hold that itself went over ${STEP_MOST_M * 1000} mm ${holdsOwn}; in the player's hands ${players}`,
+      );
+      console.log(`MEASURED the same night, the ten largest steps over ${STEP_MOST_M * 1000} mm of a thing that went with a man's hold: ${withHolds.sort((a, b) => b.d - a.d).slice(0, 10).map((w) => w.line).join("; ") || "none"}`);
+      {
+        const lines = zzCuts.map((c) => `ZZF CUT ${c.tick} ${c.action}: hold L ${c.hold.toFixed(2)} mm; the fan's largest step ${c.most.toFixed(2)} mm (${c.mostId}); its share of the way after the cut ${c.share.toFixed(4)}; the whole way row to hand ${c.way.toFixed(2)} mm; the way's own part on the cut (way x (1 - share)) ${c.own.toFixed(2)} mm; from where it was drawn to where his hand has it on the cut (the step with NO part of the way) ${c.fore.toFixed(2)} mm`);
+        const mostOf = (f: (c: (typeof zzCuts)[number]) => number) => Math.max(...zzCuts.map(f)).toFixed(2);
+        const leastOf = (f: (c: (typeof zzCuts)[number]) => number) => Math.min(...zzCuts.map(f)).toFixed(2);
+        lines.push(`ZZF ALL ${zzCuts.length} cuts: the fan's largest step ${leastOf((c) => c.most)} to ${mostOf((c) => c.most)} mm; hold L ${leastOf((c) => c.hold)} to ${mostOf((c) => c.hold)} mm; the way's own part ${leastOf((c) => c.own)} to ${mostOf((c) => c.own)} mm; the step with no part of the way ${leastOf((c) => c.fore)} to ${mostOf((c) => c.fore)} mm; cuts over 50 mm: ${zzCuts.filter((c) => c.most > 50).length}, over 60 mm: ${zzCuts.filter((c) => c.most > 60).length}; with no part of the way over 50 mm: ${zzCuts.filter((c) => c.fore > 50).length}`);
+        for (const l of lines) console.log(l);
+        (await import("node:fs")).writeFileSync(process.env.ZZ_OUT ?? "/tmp/zz_cut36.txt", lines.join("\n") + "\n\n" + ZZ.join("\n") + "\n");
+      }
+      for (const l of OVER) console.log(l);
+      console.log(`FD ALL: ${FD.length} ticks on which what he plays starts his fan down`);
+      (await import("node:fs")).writeFileSync(process.env.ZZ_FD ?? "/tmp/zz_cut36.fd.txt", OVER.join("\n") + "\n\n" + FD.join("\n") + "\n");
+      (await import("node:fs")).writeFileSync(process.env.PROBE_OUT ?? "/tmp/zz_cut36.mencuts.txt", `IDLE ${JSON.stringify(IDLE)}\n` + CUTS.join("\n") + "\n");
+      console.log(`MEASURED the same night, a man's glass drawn in his hand: steps over ${STEP_MOST_M * 1000} mm ${glasses}${glassSteps.length ? `: ${glassSteps.join("; ")}` : ""}`);
+      expect(onPath, "things were drawn on paths in this night").toBeGreaterThan(10000);
+      expect(riding, "cards rode from a hand onto a path in this night").toBeGreaterThan(100);
+      expect(largest, `the table's largest step, at ${largestAt}`).toBeLessThan(LARGEST_UNDER_M);
+      expect(table, `the table's steps over 60 mm: ${named.join("; ")}`).toBeLessThanOrEqual(TABLE_OVER_MOST);
+      expect(glasses, "the steps over 60 mm of a man's glass in his hand (a holding line)").toBeLessThanOrEqual(GLASS_OVER_MOST);
+    } finally {
+      scene.dispose();
+    }
+  }, 600000);
+});
