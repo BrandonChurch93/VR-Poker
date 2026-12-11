@@ -1,0 +1,8 @@
+B6044 (3): the read by files of wt1's flat pair. Words before the tool. Written at 10:24:00 PM MT Dec 10. Disk 3502 MB. No draw, no film draw.
+WHAT RUNS: flat33.sh makes, for the old base's film 1b847a62 and for wt1's film f616c3b4 (copies under /tmp), the far-dots file's own flat pair, by its
+ own five steps (maskhead.py and join_variants.py of bcbbbe7c as they lie, taken out of the commit into /tmp/l34/t; neither is mine, B5957; neither is changed).
+ It prints each file's sha256 and size, the MB the folder held at its most, removes the ten flat files and the two tools' copies, and prints the disk after.
+WHAT IS LOOKED FOR, no bar: mask.glb of wt1 = mask.glb of the base, and nomask.glb likewise, byte for byte. If so, a far draw of wt1's film would be handed
+ the same two files as the base's draw was: the dots' px lists come from those stills alone. The pose the near-class rows read is taken from the same page.
+ If the bytes differ, cmp33.py (tri31b.py with the two files' names as its words) prints which mesh, attribute or picture differs, before the files are removed.
+FORECAST: seconds; about 75 MB under /tmp at its most; lowest disk about 3422 MB; floor 3,000 MB.
