@@ -19,7 +19,7 @@ def closest(P, A, B, C):
         t = np.clip(d2 / (d2 - d6), 0, 1); put((vb <= 0) & (d2 >= 0) & (d6 <= 0), A + ac * t[..., None])
         t = np.clip(d1 / (d1 - d3), 0, 1); put((vc <= 0) & (d1 >= 0) & (d3 <= 0), A + ab * t[..., None])
     put((d6 >= 0) & (d5 <= d6), np.broadcast_to(C, Q.shape)); put((d3 >= 0) & (d4 <= d3), np.broadcast_to(B, Q.shape)); put((d1 <= 0) & (d2 <= 0), np.broadcast_to(A, Q.shape))
-    return np.linalg.norm(P - Q, axis=-1), Q, inside
+    d = np.linalg.norm(P - Q, axis=-1); return np.where(np.isnan(d), np.inf, d), Q, inside   # SECOND RUN, the one thing changed: a triangle with no area gave no distance (nan) and was taken as the nearest; it is now passed over
 def read(P, I, part, rows):
     skin = (part[I] == 0).all(1); S = I[skin]; sk = np.nonzero(skin)[0]; lo, hi = P[rows].min(0) - .03, P[rows].max(0) + .03
     near = ((P[S].max(1) >= lo) & (P[S].min(1) <= hi)).all(1); S = S[near]; sk = sk[near]; A, B, C = P[S[:, 0]], P[S[:, 1]], P[S[:, 2]]; N = np.cross(B - A, C - A); N /= np.maximum(np.linalg.norm(N, axis=1), 1e-30)[:, None]
