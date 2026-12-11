@@ -253,3 +253,35 @@ STATED, from no read:
   made (over 150 of the px).
 - F5a: the painted read stands in the same file and names 177 of
   178 px changed; it names no shape and no lamp.
+
+## Nos. 3 and 5: his records opened by key (3:53 PM MT)
+
+By file, no run, no draw. Both files are his alone (one commit
+each, before 2c1ff4ebe; line_px_on_the_join_by_part.json is the
+same now as at 2c1ff4ebe, by git diff). TIER rough, FITTED:
+0ede6f9a through the join's fit = 6d6ee6fb, the join's own rough
+by name. A fitted read: nothing MET, nothing placed.
+- F3a HELD: two rows (drawers gl and ss), 178 and 179 px; by part
+  61 + 108 + 6 + 3 and 61 + 109 + 6 + 3 (added by tool); 6 on the
+  head's skin in each.
+- F3b FELL: the part with the most px is the mouth's piece 4 with
+  108 and 109, not over 150. The fit's pieces 5, 4 and 3 together
+  hold 172 and 173.
+- F5a FELL in one part: the painted read is not in that file; it
+  is his line_px_on_the_join_painted_parts.json (gl alone). 177
+  of 178 px change, in 72 of 72 columns; it names no shape and no
+  lamp: held.
+What the record says more, STATED from his file, not said in my
+cells before:
+- the head's skin's 6 px: dark by the light 6, by its own colour
+  0; median paint 142.7 Lum, drawn 36.4 (gl) and 34.8 (ss); 3 of
+  6 face down; on 5 triangles; rest places x -4.2 to 34.4, y
+  -90.9 to -87.3, z 18.4 to 30.0 mm.
+- the mouth's piece 4's 108 px: all dark by the light, all face
+  down. Piece 5's 61: all dark by their own colour. Piece 3's 3:
+  2 by colour, 1 by the light.
+So for No. 5 ("the shape's or the light's") his record does say,
+for the 6 px on my skin: the light, not the colour. Which lamp,
+and whether a shape's normal is in it: not in the record.
+The pieces are not mine. Nothing mended, nothing moved.
+Forecasts in all: 91 cells, 35 not held, 2 not judged.
