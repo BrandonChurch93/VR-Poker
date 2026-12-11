@@ -795,3 +795,26 @@ cells, 13 not held, 1 not judged.
 Nothing is called MET or red. Not read against his records: the
 fit's own records (fitted_by_the_joins_fit_film.json and the like)
 were not opened for what the fit adds; that is the next read.
+
+## What the 1.000 and 0.200 mm are, by the fit's own lines (3:01 PM MT)
+
+STATED from the join's file pipeline/mouth/fit_mouth.py at
+0743e0b4e (read, not run; the fit is not mine):
+- Lines 195 to 204, close_rest_lips: "At rest the lips must leave
+  no slit ... each lip's skin about its edge goes half the way and
+  overlap more ... No shape's delta is touched. The skin is the
+  head's builder's: every move is counted here and named to him."
+  Its cap, closeRestLipsMostMm, stands at 1.0 mm when a fit names
+  none; fit/donnie.json names none (rg: no line).
+- Lines 502 to 506 and fit/donnie.json line 164: the closing "is
+  given back as the jaw opens", giveBackClosingAtJawOpen 0.5.
+So the join's film's foot points are, on this showing, the raw
+file's lip skin moved up to 1.000 mm at rest by the fit's closing
+of the rest lips, with 0.200 mm of it left at the reader's faces
+(jawOpen 0.6). That the five points ARE those skin points is not
+proved point by point (the reader seeks the nearest; UNKNOWN past
+that). This is a known doing of the join's fit (B1383 (2) (iii) by
+its own comment), not a fault found. Read against his records:
+not sought there; fitted_by_the_joins_fit_film.json (the second
+builder's) holds the fit's report, whose closing count was not
+opened.
