@@ -1,0 +1,17 @@
+commit aefc6df97396522b7dedbdb6d3e8b6f94c71ef9e, changes 0, START 1:17:02 AM
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/wt[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/scene.sal.transitions.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 17300[2mms[22m[39m
+     [33m[2m✓[22m[39m blends realistic poker hand sequences and mid-clip interrupts cleanly with zero NaN, bounded bone/cigar jumps, zero felt/rail penetrations, and clean return to home rest [33m 7050[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps cigar cleanly seated, smoke origin continuous (<= 0.1 mm), and eye/nose smoke clearance safe during concurrent speech/laughing morphs and active gaze [33m 2117[2mms[22m[39m
+     [33m[2m✓[22m[39m disposes every Sal and smoke GPU resource (geometries, materials, owned textures) cleanly on teardown with zero leaks [33m 1359[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps Sal's card fan flat on the felt during single and double interrupts out of flat-cards actions so cards never enter his face clearance envelope [33m 811[2mms[22m[39m
+     [33m[2m✓[22m[39m audits mid-sip whiskey glass interrupt continuity via tableSystem.draw(): glass snaps cleanly to coaster with zero floating, zero tilt, and safe hand/face clearance [33m 5960[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 08:17:03
+[2m   Duration [22m 18.67s[2m (transform 1.72s, setup 0ms, import 1.21s, tests 17.30s, environment 0ms)[22m
+
+EXIT 0 END 1:17:22 AM

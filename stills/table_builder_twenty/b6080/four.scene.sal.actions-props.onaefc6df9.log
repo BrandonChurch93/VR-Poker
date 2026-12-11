@@ -1,0 +1,23 @@
+commit aefc6df97396522b7dedbdb6d3e8b6f94c71ef9e, changes 0, START 1:16:42 AM
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/wt[39m
+
+[90mstdout[2m | tests/scene.sal.actions-props.test.ts[2m > [22m[2mCall 254: Sal prop-interaction audit (puff, tap-ash, look-at-his-cards, push-a-bet)[2m > [22m[2menforces >= 3 cm surface-to-surface air between Sal's card fan and his glass at every tick of every played clip
+[22m[39mMEASURED card-to-glass surface air (film, 65 played clips, 2921 steps): smallestAir=96.75 mm >= 30 mm at film sal.act.H1.04.1@18 (lean back#0, laysDown=false, card#4)
+
+[90mstdout[2m | tests/scene.sal.actions-props.test.ts[2m > [22m[2mCall 254: Sal prop-interaction audit (puff, tap-ash, look-at-his-cards, push-a-bet)[2m > [22m[2menforces >= 3 cm surface-to-surface air between Sal's card fan and his glass at every tick of every played clip
+[22m[39mMEASURED card-to-glass surface air (rough, 65 played clips, 2921 steps): smallestAir=96.75 mm >= 30 mm at rough sal.act.H1.04.1@18 (lean back#0, laysDown=false, card#4)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/scene.sal.actions-props.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 12211[2mms[22m[39m
+     [33m[2m✓[22m[39m verifies puff variants (idle.1, .4, .5, act.E8.06) keep 0.00 mm handoff, <= 0.0001 mm smoke lag, and eye/nose/card clearance [33m 2092[2mms[22m[39m
+     [33m[2m✓[22m[39m verifies tap-ash (sal.action.idle-at-the-table.2) cigar handoff, ashtray reach, smoke lag, and prop clearances [33m 1073[2mms[22m[39m
+     [33m[2m✓[22m[39m verifies look-at-his-cards.1..3 (lifted fan vs flat-table) and push-a-bet.1..3 clearances and return to rest [33m 1988[2mms[22m[39m
+     [33m[2m✓[22m[39m renders Sal's cards lifted during look-at-his-cards.1, flat on felt during look-at-his-cards.2, and back in hand at rest via tableSystem.draw() [33m 3971[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces >= 3 cm surface-to-surface air between Sal's card fan and his glass at every tick of every played clip [33m 3084[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 08:16:43
+[2m   Duration [22m 13.61s[2m (transform 1.62s, setup 0ms, import 1.23s, tests 12.21s, environment 0ms)[22m
+
+EXIT 0 END 1:16:57 AM

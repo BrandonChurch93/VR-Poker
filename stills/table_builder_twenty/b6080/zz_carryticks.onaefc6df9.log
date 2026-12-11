@@ -1,0 +1,91 @@
+commit aefc6df97396522b7dedbdb6d3e8b6f94c71ef9e
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/wt[39m
+
+[90mstdout[2m | tests/zz_carryticks.test.ts[2m > [22m[2mthe table carries each man's fan of the game's cards in his left hand[2m > [22m[2mrough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+[22m[39mZZW rough Vince fold.1@16: on its way down, 4 ticks since the flip, share gone 0.333
+ZZT Vince fold.1: tick 60 of the action (step 15), down, 0 ticks since the laying tick: card.0 is 235.80 mm from its place in the row and 0.00 mm from its place in the hand of this tick; row to hand 235.8 mm
+ZZT Vince fold.1: tick 61 of the action (step 15), down, 1 ticks since the laying tick: card.0 is 216.15 mm from its place in the row and 19.65 mm from its place in the hand of this tick; row to hand 235.8 mm
+ZZT Vince fold.1: tick 62 of the action (step 15), down, 2 ticks since the laying tick: card.0 is 196.50 mm from its place in the row and 39.30 mm from its place in the hand of this tick; row to hand 235.8 mm
+ZZT Vince fold.1: tick 63 of the action (step 15), down, 3 ticks since the laying tick: card.0 is 176.85 mm from its place in the row and 58.95 mm from its place in the hand of this tick; row to hand 235.8 mm
+ZZT Vince fold.1: tick 64 of the action (step 16), down, 4 ticks since the laying tick: card.0 is 162.50 mm from its place in the row and 81.25 mm from its place in the hand of this tick; row to hand 243.8 mm
+ZZT Vince fold.1: tick 65 of the action (step 16), down, 5 ticks since the laying tick: card.0 is 142.19 mm from its place in the row and 101.56 mm from its place in the hand of this tick; row to hand 243.8 mm
+ZZT Vince fold.1: tick 66 of the action (step 16), down, 6 ticks since the laying tick: card.0 is 121.88 mm from its place in the row and 121.88 mm from its place in the hand of this tick; row to hand 243.8 mm
+ZZT Vince fold.1: tick 67 of the action (step 16), down, 7 ticks since the laying tick: card.0 is 101.56 mm from its place in the row and 142.19 mm from its place in the hand of this tick; row to hand 243.8 mm
+ZZT Vince fold.1: tick 68 of the action (step 17), down, 8 ticks since the laying tick: card.0 is 93.49 mm from its place in the row and 186.97 mm from its place in the hand of this tick; row to hand 280.5 mm
+ZZT Vince fold.1: tick 69 of the action (step 17), down, 9 ticks since the laying tick: card.0 is 70.11 mm from its place in the row and 210.34 mm from its place in the hand of this tick; row to hand 280.5 mm
+ZZT Vince fold.1: tick 70 of the action (step 17), down, 10 ticks since the laying tick: card.0 is 46.74 mm from its place in the row and 233.71 mm from its place in the hand of this tick; row to hand 280.5 mm
+ZZT Vince fold.1: tick 71 of the action (step 17), down, 11 ticks since the laying tick: card.0 is 23.37 mm from its place in the row and 257.09 mm from its place in the hand of this tick; row to hand 280.5 mm
+ZZT Vince fold.1: tick 72 of the action (step 18), down, 12 ticks since the laying tick: card.0 is 0.00 mm from its place in the row and 323.79 mm from its place in the hand of this tick; row to hand 323.8 mm
+ZZT Vince fold.1: tick 73 of the action (step 18), down, 13 ticks since the laying tick: card.0 is 0.00 mm from its place in the row and 323.79 mm from its place in the hand of this tick; row to hand 323.8 mm
+ZZT Vince fold.1: tick 74 of the action (step 18), down, 14 ticks since the laying tick: card.0 is 0.00 mm from its place in the row and 323.79 mm from its place in the hand of this tick; row to hand 323.8 mm
+MEASURED rough Vince: the table's fan drawn at his left hold at 253 steps read, on their way at 1, laid in his row at 7 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.8 mm; no mesh of a fan of his own
+ZZW rough Donnie fold.0@8: on its way down, 8 ticks since the flip, share gone 0.667
+ZZW rough Donnie fold.1@8: on its way down, 8 ticks since the flip, share gone 0.667
+ZZW rough Donnie fold.2@8: on its way down, 8 ticks since the flip, share gone 0.667
+ZZW rough Donnie show his cards.0@8: on its way down, 4 ticks since the flip, share gone 0.333
+ZZW rough Donnie show his cards.1@8: on its way down, 4 ticks since the flip, share gone 0.333
+ZZW rough Donnie show his cards.2@8: on its way down, 4 ticks since the flip, share gone 0.333
+ZZW rough Donnie pull in the pot.0@20: on its way up, 0 ticks since the flip, share gone 0.083
+ZZW rough Donnie pull in the pot.0@22: on its way up, 8 ticks since the flip, share gone 0.750
+ZZW rough Donnie pull in the pot.1@20: on its way up, 4 ticks since the flip, share gone 0.417
+ZZW rough Donnie pull in the pot.1@21: on its way up, 8 ticks since the flip, share gone 0.750
+ZZW rough Donnie pull in the pot.2@24: on its way up, 8 ticks since the flip, share gone 0.750
+ZZT Donnie fold.1: tick 24 of the action (step 6), down, 0 ticks since the laying tick: card.5 is 234.36 mm from its place in the row and 0.00 mm from its place in the hand of this tick; row to hand 234.4 mm
+ZZT Donnie fold.1: tick 25 of the action (step 6), down, 1 ticks since the laying tick: card.5 is 214.86 mm from its place in the row and 19.53 mm from its place in the hand of this tick; row to hand 234.4 mm
+ZZT Donnie fold.1: tick 26 of the action (step 6), down, 2 ticks since the laying tick: card.5 is 195.36 mm from its place in the row and 39.07 mm from its place in the hand of this tick; row to hand 234.4 mm
+ZZT Donnie fold.1: tick 27 of the action (step 6), down, 3 ticks since the laying tick: card.5 is 175.86 mm from its place in the row and 58.62 mm from its place in the hand of this tick; row to hand 234.5 mm
+ZZT Donnie fold.1: tick 28 of the action (step 7), down, 4 ticks since the laying tick: card.5 is 153.09 mm from its place in the row and 76.54 mm from its place in the hand of this tick; row to hand 229.6 mm
+ZZT Donnie fold.1: tick 29 of the action (step 7), down, 5 ticks since the laying tick: card.5 is 133.97 mm from its place in the row and 95.70 mm from its place in the hand of this tick; row to hand 229.7 mm
+ZZT Donnie fold.1: tick 30 of the action (step 7), down, 6 ticks since the laying tick: card.5 is 114.86 mm from its place in the row and 114.86 mm from its place in the hand of this tick; row to hand 229.7 mm
+ZZT Donnie fold.1: tick 31 of the action (step 7), down, 7 ticks since the laying tick: card.5 is 95.73 mm from its place in the row and 134.02 mm from its place in the hand of this tick; row to hand 229.8 mm
+ZZT Donnie fold.1: tick 32 of the action (step 8), down, 8 ticks since the laying tick: card.5 is 78.02 mm from its place in the row and 156.03 mm from its place in the hand of this tick; row to hand 234.0 mm
+ZZT Donnie fold.1: tick 33 of the action (step 8), down, 9 ticks since the laying tick: card.5 is 58.52 mm from its place in the row and 175.56 mm from its place in the hand of this tick; row to hand 234.1 mm
+ZZT Donnie fold.1: tick 34 of the action (step 8), down, 10 ticks since the laying tick: card.5 is 39.02 mm from its place in the row and 195.10 mm from its place in the hand of this tick; row to hand 234.1 mm
+ZZT Donnie fold.1: tick 35 of the action (step 8), down, 11 ticks since the laying tick: card.5 is 19.51 mm from its place in the row and 214.65 mm from its place in the hand of this tick; row to hand 234.2 mm
+ZZT Donnie fold.1: tick 36 of the action (step 9), down, 12 ticks since the laying tick: card.5 is 0.00 mm from its place in the row and 247.18 mm from its place in the hand of this tick; row to hand 247.2 mm
+ZZT Donnie fold.1: tick 37 of the action (step 9), down, 13 ticks since the laying tick: card.5 is 0.00 mm from its place in the row and 247.21 mm from its place in the hand of this tick; row to hand 247.2 mm
+ZZT Donnie fold.1: tick 38 of the action (step 9), down, 14 ticks since the laying tick: card.5 is 0.00 mm from its place in the row and 247.24 mm from its place in the hand of this tick; row to hand 247.2 mm
+ZZT Donnie show his cards.1: tick 28 of the action (step 7), down, 0 ticks since the laying tick: card.5 is 334.95 mm from its place in the row and 0.00 mm from its place in the hand of this tick; row to hand 334.9 mm
+ZZT Donnie show his cards.1: tick 29 of the action (step 7), down, 1 ticks since the laying tick: card.5 is 307.06 mm from its place in the row and 27.91 mm from its place in the hand of this tick; row to hand 335.0 mm
+ZZT Donnie show his cards.1: tick 30 of the action (step 7), down, 2 ticks since the laying tick: card.5 is 279.17 mm from its place in the row and 55.83 mm from its place in the hand of this tick; row to hand 335.0 mm
+ZZT Donnie show his cards.1: tick 31 of the action (step 7), down, 3 ticks since the laying tick: card.5 is 251.28 mm from its place in the row and 83.76 mm from its place in the hand of this tick; row to hand 335.0 mm
+ZZT Donnie show his cards.1: tick 32 of the action (step 8), down, 4 ticks since the laying tick: card.5 is 232.44 mm from its place in the row and 116.22 mm from its place in the hand of this tick; row to hand 348.7 mm
+ZZT Donnie show his cards.1: tick 33 of the action (step 8), down, 5 ticks since the laying tick: card.5 is 203.40 mm from its place in the row and 145.29 mm from its place in the hand of this tick; row to hand 348.7 mm
+ZZT Donnie show his cards.1: tick 34 of the action (step 8), down, 6 ticks since the laying tick: card.5 is 174.36 mm from its place in the row and 174.36 mm from its place in the hand of this tick; row to hand 348.7 mm
+ZZT Donnie show his cards.1: tick 35 of the action (step 8), down, 7 ticks since the laying tick: card.5 is 145.31 mm from its place in the row and 203.44 mm from its place in the hand of this tick; row to hand 348.7 mm
+ZZT Donnie show his cards.1: tick 36 of the action (step 9), down, 8 ticks since the laying tick: card.5 is 125.26 mm from its place in the row and 250.52 mm from its place in the hand of this tick; row to hand 375.8 mm
+ZZT Donnie show his cards.1: tick 37 of the action (step 9), down, 9 ticks since the laying tick: card.5 is 93.95 mm from its place in the row and 281.86 mm from its place in the hand of this tick; row to hand 375.8 mm
+ZZT Donnie show his cards.1: tick 38 of the action (step 9), down, 10 ticks since the laying tick: card.5 is 62.64 mm from its place in the row and 313.20 mm from its place in the hand of this tick; row to hand 375.8 mm
+ZZT Donnie show his cards.1: tick 39 of the action (step 9), down, 11 ticks since the laying tick: card.5 is 31.32 mm from its place in the row and 344.55 mm from its place in the hand of this tick; row to hand 375.9 mm
+ZZT Donnie show his cards.1: tick 40 of the action (step 10), down, 12 ticks since the laying tick: card.5 is 0.00 mm from its place in the row and 407.16 mm from its place in the hand of this tick; row to hand 407.2 mm
+ZZT Donnie show his cards.1: tick 41 of the action (step 10), down, 13 ticks since the laying tick: card.5 is 0.00 mm from its place in the row and 407.19 mm from its place in the hand of this tick; row to hand 407.2 mm
+ZZT Donnie show his cards.1: tick 42 of the action (step 10), down, 14 ticks since the laying tick: card.5 is 0.00 mm from its place in the row and 407.23 mm from its place in the hand of this tick; row to hand 407.2 mm
+MEASURED rough Donnie: the table's fan drawn at his left hold at 222 steps read, on their way at 11, laid in his row at 33 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+[90mstdout[2m | tests/zz_carryticks.test.ts[2m > [22m[2mthe table carries each man's fan of the game's cards in his left hand[2m > [22m[2mfilm: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+[22m[39mZZW film Vince fold.1@16: on its way down, 4 ticks since the flip, share gone 0.333
+MEASURED film Vince: the table's fan drawn at his left hold at 253 steps read, on their way at 1, laid in his row at 7 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.8 mm; no mesh of a fan of his own
+ZZW film Donnie fold.0@8: on its way down, 8 ticks since the flip, share gone 0.667
+ZZW film Donnie fold.1@8: on its way down, 8 ticks since the flip, share gone 0.667
+ZZW film Donnie fold.2@8: on its way down, 8 ticks since the flip, share gone 0.667
+ZZW film Donnie show his cards.0@8: on its way down, 4 ticks since the flip, share gone 0.333
+ZZW film Donnie show his cards.1@8: on its way down, 4 ticks since the flip, share gone 0.333
+ZZW film Donnie show his cards.2@8: on its way down, 4 ticks since the flip, share gone 0.333
+ZZW film Donnie pull in the pot.0@20: on its way up, 0 ticks since the flip, share gone 0.083
+ZZW film Donnie pull in the pot.0@22: on its way up, 8 ticks since the flip, share gone 0.750
+ZZW film Donnie pull in the pot.1@20: on its way up, 4 ticks since the flip, share gone 0.417
+ZZW film Donnie pull in the pot.1@21: on its way up, 8 ticks since the flip, share gone 0.750
+ZZW film Donnie pull in the pot.2@24: on its way up, 8 ticks since the flip, share gone 0.750
+MEASURED film Donnie: the table's fan drawn at his left hold at 222 steps read, on their way at 11, laid in his row at 33 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/zz_carryticks.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 5938[2mms[22m[39m
+     [33m[2m✓[22m[39m rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own [33m 2626[2mms[22m[39m
+     [33m[2m✓[22m[39m film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own [33m 3310[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 08:16:10
+[2m   Duration [22m 7.63s[2m (transform 1.74s, setup 0ms, import 1.51s, tests 5.94s, environment 0ms)[22m
+
+EXIT 0

@@ -1,0 +1,54 @@
+commit 3df37f29e52665e68880e0c3097d70895ea3d659, START 1:12:07 AM
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/wt[39m
+
+[90mstdout[2m | tests/zz_keysticks.test.ts[2m > [22m[2mZZ keys ticks[2m > [22m[2mseed 3
+[22m[39mZZK seed 3: keys_lost shown 101161; kept on tick 101162 (-83.0, -459.5), 8.0 mm from the point, money 114.8 mm
+ZZK seed 3: take the keys seen on tick 101164: since 101164, until 101236, variant 0, args [], busyUntil null; marks grab 101193, release 101222
+ZZK seed 3: the way is seen begun on tick 101192 (31 ticks after keys_lost is shown); the place kept has money at 114.8 mm (stack.Sal.6); the nearer-kept place (-83.0, -459.5) is 0.0 mm from the place kept, money at 114.8 mm (stack.Sal.6)
+ZZK seed 3 END: keys_lost 101161; take the keys since 101164, grab mark 101193, way seen begun 101192; asks 29 (28 in take the keys); answers off the place kept 0 (0 in take the keys), the farthest 0.0 mm at tick -1; no answer 0; one ask ms: median 0.731, largest 1.618, sum 23.8; 400 ticks after the way began (tick 101593) the keys at (-83.0, -459.5), owner Sal. Headset: UNKNOWN.
+
+[90mstdout[2m | tests/zz_keysticks.test.ts[2m > [22m[2mZZ keys ticks[2m > [22m[2mseed 7
+[22m[39mZZK seed 7: keys_lost shown 72515; kept on tick 72516 (-83.0, -459.5), 8.0 mm from the point, money 113.9 mm
+ZZK seed 7: take the keys seen on tick 72517: since 72516, until 72588, variant 0, args [], busyUntil null; marks grab 72545, release 72574
+ZZK seed 7: the way is seen begun on tick 72544 (29 ticks after keys_lost is shown); the place kept has money at 113.9 mm (stack.Sal.34); the nearer-kept place (-83.0, -459.5) is 0.0 mm from the place kept, money at 113.9 mm (stack.Sal.34)
+ZZK seed 7 END: keys_lost 72515; take the keys since 72516, grab mark 72545, way seen begun 72544; asks 27 (27 in take the keys); answers off the place kept 0 (0 in take the keys), the farthest 0.0 mm at tick -1; no answer 0; one ask ms: median 0.626, largest 1.405, sum 19.5; 400 ticks after the way began (tick 72945) the keys at (-83.0, -459.5), owner Sal. Headset: UNKNOWN.
+
+[90mstdout[2m | tests/zz_keysticks.test.ts[2m > [22m[2mZZ keys ticks[2m > [22m[2mseed 11
+[22m[39mZZK seed 11: keys_lost shown 39781; kept on tick 39782 (-83.0, -459.5), 8.0 mm from the point, money 61.4 mm
+ZZK seed 11: take the keys seen on tick 39824: since 39824, until 39852, variant 0, args [], busyUntil null; marks grab 39835, release 39846
+ZZK seed 11: the way is seen begun on tick 39834 (53 ticks after keys_lost is shown); the place kept has money at 61.4 mm (roll.Sal.0); the nearer-kept place (-83.0, -459.5) is 0.0 mm from the place kept, money at 61.4 mm (roll.Sal.0)
+ZZK seed 11 END: keys_lost 39781; take the keys since 39824, grab mark 39835, way seen begun 39834; asks 51 (10 in take the keys); answers off the place kept 0 (0 in take the keys), the farthest 0.0 mm at tick -1; no answer 0; one ask ms: median 0.485, largest 0.579, sum 24.9; 400 ticks after the way began (tick 40235) the keys at (-83.0, -459.5), owner Sal. Headset: UNKNOWN.
+
+[90mstdout[2m | tests/zz_keysticks.test.ts[2m > [22m[2mZZ keys ticks[2m > [22m[2mseed 12
+[22m[39mZZK seed 12: keys_lost shown 64886; kept on tick 64887 (-83.0, -459.5), 8.0 mm from the point, money 61.4 mm
+ZZK seed 12: take the keys seen on tick 64888: since 64888, until 64960, variant 0, args [], busyUntil null; marks grab 64917, release 64946
+ZZK seed 12: the way is seen begun on tick 64916 (30 ticks after keys_lost is shown); the place kept has money at 61.4 mm (roll.Sal.0); the nearer-kept place (-83.0, -459.5) is 0.0 mm from the place kept, money at 61.4 mm (roll.Sal.0)
+ZZK seed 12 END: keys_lost 64886; take the keys since 64888, grab mark 64917, way seen begun 64916; asks 28 (28 in take the keys); answers off the place kept 0 (0 in take the keys), the farthest 0.0 mm at tick -1; no answer 0; one ask ms: median 0.602, largest 1.109, sum 18.0; 400 ticks after the way began (tick 65317) the keys at (-83.0, -459.5), owner Sal. Headset: UNKNOWN.
+
+[90mstdout[2m | tests/zz_keysticks.test.ts[2m > [22m[2mZZ keys ticks[2m > [22m[2mseed 13
+[22m[39mZZK seed 13: keys_lost shown 52749; kept on tick 52750 (-83.0, -459.5), 8.0 mm from the point, money 118.1 mm
+ZZK seed 13: take the keys seen on tick 52752: since 52752, until 52824, variant 0, args [], busyUntil null; marks grab 52781, release 52810
+ZZK seed 13: the way is seen begun on tick 52780 (31 ticks after keys_lost is shown); the place kept has money at 118.1 mm (stack.Donnie.18); the nearer-kept place (-83.0, -459.5) is 0.0 mm from the place kept, money at 118.1 mm (stack.Donnie.18)
+ZZK seed 13 END: keys_lost 52749; take the keys since 52752, grab mark 52781, way seen begun 52780; asks 29 (28 in take the keys); answers off the place kept 0 (0 in take the keys), the farthest 0.0 mm at tick -1; no answer 0; one ask ms: median 0.714, largest 0.810, sum 20.8; 400 ticks after the way began (tick 53181) the keys at (-83.0, -459.5), owner Sal. Headset: UNKNOWN.
+
+[90mstdout[2m | tests/zz_keysticks.test.ts[2m > [22m[2mZZ keys ticks[2m > [22m[2mseed 14
+[22m[39mZZK seed 14: keys_lost shown 29430; kept on tick 29431 (-83.0, -459.5), 8.0 mm from the point, money 121.7 mm
+ZZK seed 14: take the keys seen on tick 29472: since 29472, until 29500, variant 0, args [], busyUntil null; marks grab 29483, release 29494
+ZZK seed 14: the way is seen begun on tick 29482 (52 ticks after keys_lost is shown); the place kept has money at 115.6 mm (stack.Sal.4); the nearer-kept place (-83.0, -459.5) is 0.0 mm from the place kept, money at 115.6 mm (stack.Sal.4)
+ZZK seed 14 END: keys_lost 29430; take the keys since 29472, grab mark 29483, way seen begun 29482; asks 50 (10 in take the keys); answers off the place kept 0 (0 in take the keys), the farthest 0.0 mm at tick -1; no answer 0; one ask ms: median 0.506, largest 1.292, sum 27.1; 400 ticks after the way began (tick 29883) the keys at (-83.0, -459.5), owner Sal. Headset: UNKNOWN.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/zz_keysticks.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 76845[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 3 [33m 23757[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 7 [33m 15867[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 11 [33m 7710[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 12 [33m 13675[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 13 [33m 10479[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 14 [33m 5355[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 08:12:08
+[2m   Duration [22m 79.16s[2m (transform 1.68s, setup 0ms, import 2.13s, tests 76.85s, environment 0ms)[22m
+
+EXIT 0 END 1:13:27 AM
