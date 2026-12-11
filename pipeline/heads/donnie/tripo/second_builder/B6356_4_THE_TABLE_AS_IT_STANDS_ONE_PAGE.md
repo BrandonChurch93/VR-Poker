@@ -49,7 +49,9 @@ them and 49 with them. Nothing is built on the 22.
 
 Words beside the rows, as ruled:
 - The lamps' 27: 10 held there by a note (the paint's cells pass,
-  the page's cells are red); 4 by the chin's fold's own note; 1 "the
+  the page's cells are red; for 6 of the 10, lower lip redder 4
+  and its top rim 2, the note CANNOT SAY: seventeenth wrong word);
+  4 by the chin's fold's own note; 1 "the
   shape at the laugh under the page's light, not the paint"; 1 the
   shape or the normal picture, CANNOT SAY which; 6 (the upper lip
   lit) CANNOT SAY whether shape, lamps or grade; 5 (the eyes' dark
