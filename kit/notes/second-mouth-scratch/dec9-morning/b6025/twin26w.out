@@ -1,0 +1,28 @@
+Line 4's twin by files, on wr2 89529eaa. A print, no bar; no draw. Written at 9:31:33 PM MT Dec 10. Disk 3211 MB. Words first: eeae09d4.
+RED FIRST
+1. Line 4 stays NOT MET: 6, 1, 4, 2 on the swiftshader.
+2. WHAT I LOOKED FOR DID NOT COME: I wrote that wr2 would show the base's 5 twin px. It shows none. My reason ("not in shape there")
+   was not read before I wrote it; it was a guess and it was wrong or beside the point. Which change of wr2's takes the 5 px away is
+   UNKNOWN; I have not read it.
+3. The still's list beside it is the base's, so "left out whole" has no check on wr2. Only the box round the opening is read.
+MEASURED (python3 -B t2_twin26.py /tmp/t2d/gl /tmp/l18/wr2.rough.glb /tmp/s113/base.rough.glb /tmp/l17/far_keep
+ /tmp/l25/farlog.wr2.out /tmp/l25/dots2.out; samples y turned over), ticks 40, 71, 100, 125:
+  the two reads name another triangle at 159, 438, 472, 113 samples (the base: 159, 442, 474, 113).
+  truly skin, drawn as the piece or teeth (the dots' kind): 7, 5, 5, 4 samples, one a px: 21 px: the 13 dots, the 7 beside, and
+   547,395 at tick 40. (The base had 454,372 and 451,368 besides; wr2 has not.)
+  truly the piece, drawn as skin (THE TWIN): 0, 0, 0, 0.   px left out whole: 0, 0, 0, 0.
+THE PRINT
+   twin26, tick 40: samples in the box 169600; the two reads name another triangle at 159 samples on 153 px
+      twin26: truly skin, by the turned read teeth: 7 samples on 7 px (the first 30): 547,395 503,400 504,404 505,409 506,413 507,418 508,422
+      twin26: px the true read holds and the turned read leaves out whole: 0 (none); of them in the still's list 0
+   twin26, tick 71: samples in the box 193888; the two reads name another triangle at 438 samples on 402 px
+      twin26: truly skin, by the turned read the piece: 5 samples on 5 px (the first 30): 451,350 447,355 446,356 448,358 445,362
+      twin26: px the true read holds and the turned read leaves out whole: 0 (none); of them in the still's list 0
+   twin26, tick 100: samples in the box 194832; the two reads name another triangle at 472 samples on 405 px
+      twin26: truly skin, by the turned read the piece: 5 samples on 5 px (the first 30): 442,353 618,424 502,454 511,455 520,456
+      twin26: px the true read holds and the turned read leaves out whole: 0 (none); of them in the still's list 0
+   twin26, tick 125: samples in the box 168304; the two reads name another triangle at 113 samples on 108 px
+      twin26: truly skin, by the turned read the piece: 4 samples on 4 px (the first 30): 691,360 691,361 690,365 617,419
+      twin26: px the true read holds and the turned read leaves out whole: 0 (none); of them in the still's list 0
+samples y turned over, the turned read: list 15968 px; in both 15967; in the read alone 1; in the still alone 27; the two lists differ at 28 px; dots in the list 13 of 13 (the part the same at 13)
+samples y turned over, the true read: list 15948 px; in both 15947; in the read alone 1; in the still alone 47; the two lists differ at 48 px; dots in the list 0 of 13 (the part the same at 0)
