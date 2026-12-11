@@ -411,3 +411,12 @@ measured again for this page.
 - The dark beside the rows (red, no bar), its place: on the copies' eight rows the dark's least lies 0.07 to 0.16 of
   the twin rows' gap from the top, at or inside the thread's half width (thread 0.18 to 0.30 of the gap); on ours
   0.11 to 0.47, outside the thread (0.17 to 0.22), as the script lays it (0.113 by file). No build.
+
+## Added 19:31 MT (no row above is taken away)
+
+- The row as the median along a stretch (red, no bar), its cause by a read along the row (THREAD_OWN_LINE_READ.md):
+  ours' thread is not paler than the copies' (at its palest 1.31 to 1.41 of the cuff against 1.28 to 1.85). On the
+  copies 0.30 to 0.43 of the row's top line reads pale and the gaps between stitches read 0.72 to 0.89; on ours
+  0.65 to 1.00 reads pale and the gaps 1.03 to 1.30. The 19:23 section's word "pale top" is that, not the thread.
+- By file: tests/hands.cuff-stitch.test.ts holds the rows' places, width, repeat and the thread's colour on the
+  sheet; it holds no luma, no trough and no share of a stitch that is thread. No build.

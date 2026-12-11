@@ -114,3 +114,72 @@ by 0.886 in linear light). This read's own sum gives the same 0.00292 of v and 0
 
 UNKNOWN: whether the copies' dark flank is the thread's own round side in shade, a cast shade or paint (no model of
 theirs); what the same read gives on the other stretches and frames; a tracked hand.
+
+## Along the row, column by column, added 19:31 MT (row_along.py; no picture opened: from this read's strips)
+
+The row's top line read along its length with no median along it: the luma over the cuff's median and the red less
+blue at each column; a column "reads as thread" where its red less blue lies over the half way between the row's
+10th and 90th (as the test parts stitches from gaps); "pale" where its luma is 1.15 of the cuff's or more. Print:
+`t_row_along.txt`. The check: the tools print the 7:25 PM and 7:28 PM numbers with 0 lines changed.
+
+       H3 third cuff (cards), mid | 81 px | luma over the cuff: 10th 0.62, 50th 1.02, 90th 1.28 | red less blue:   -5,  +53,  +84 | reads as thread 0.65 of the length, pale 0.31 | luma on the thread 1.14, in the gaps 0.74
+       H3 third cuff (cards), mid | 81 px | luma over the cuff: 10th 0.65, 50th 1.08, 90th 1.31 | red less blue:  +23,  +55,  +77 | reads as thread 0.58 of the length, pale 0.30 | luma on the thread 1.15, in the gaps 0.81
+       H3 second cuff (ring), mid | 81 px | luma over the cuff: 10th 0.61, 50th 1.11, 90th 1.43 | red less blue:  -37,  +48,  +83 | reads as thread 0.57 of the length, pale 0.42 | luma on the thread 1.23, in the gaps 0.77
+       H3 second cuff (ring), mid | 81 px | luma over the cuff: 10th 0.67, 50th 1.04, 90th 1.38 | red less blue:  -32,  +43,  +73 | reads as thread 0.60 of the length, pale 0.38 | luma on the thread 1.08, in the gaps 0.89
+       H4 third cuff (lighter), m | 98 px | luma over the cuff: 10th 0.60, 50th 1.04, 90th 1.37 | red less blue:  -25,  +50,  +74 | reads as thread 0.67 of the length, pale 0.34 | luma on the thread 1.13, in the gaps 0.76
+       H4 third cuff (lighter), m | 98 px | luma over the cuff: 10th 0.64, 50th 1.09, 90th 1.43 | red less blue:  -21,  +51,  +72 | reads as thread 0.69 of the length, pale 0.43 | luma on the thread 1.20, in the gaps 0.78
+       H5 right cuff, middle      | 101 px | luma over the cuff: 10th 0.61, 50th 1.00, 90th 1.72 | red less blue:  +12,  +20,  +37 | reads as thread 0.47 of the length, pale 0.39 | luma on the thread 1.39, in the gaps 0.73
+       H5 right cuff, middle      | 101 px | luma over the cuff: 10th 0.59, 50th 1.02, 90th 1.85 | red less blue:  +12,  +24,  +34 | reads as thread 0.52 of the length, pale 0.42 | luma on the thread 1.36, in the gaps 0.72
+       ours rough 400 left, middl | v 0.1708  16 px | luma over the cuff: 10th 1.22, 50th 1.28, 90th 1.38 | red less blue:   -1,  +23,  +28 | reads as thread 0.69 of the length, pale 1.00 | luma on the thread 1.28, in the gaps 1.30
+       ours rough 400 left, middl | v 0.1451  43 px | luma over the cuff: 10th 1.03, 50th 1.19, 90th 1.31 | red less blue:   -6,  +20,  +25 | reads as thread 0.70 of the length, pale 0.79 | luma on the thread 1.19, in the gaps 1.17
+       ours rough 400 right, midd | v 0.1708  57 px | luma over the cuff: 10th 1.08, 50th 1.26, 90th 1.33 | red less blue:   -7,  +22,  +26 | reads as thread 0.75 of the length, pale 0.84 | luma on the thread 1.27, in the gaps 1.17
+       ours rough 400 right, midd | v 0.1451  56 px | luma over the cuff: 10th 1.14, 50th 1.21, 90th 1.32 | red less blue:  -10,  +18,  +24 | reads as thread 0.77 of the length, pale 0.82 | luma on the thread 1.20, in the gaps 1.26
+       ours film 400 left, middle | v 0.1708  56 px | luma over the cuff: 10th 0.89, 50th 1.32, 90th 1.41 | red less blue:   -4,  +18,  +31 | reads as thread 0.59 of the length, pale 0.70 | luma on the thread 1.36, in the gaps 1.03
+       ours film 400 left, middle | v 0.1451  55 px | luma over the cuff: 10th 0.99, 50th 1.24, 90th 1.33 | red less blue:   -7,  +18,  +27 | reads as thread 0.60 of the length, pale 0.65 | luma on the thread 1.29, in the gaps 1.06
+       ours film 400 right, middl | v 0.1708  57 px | luma over the cuff: 10th 1.00, 50th 1.33, 90th 1.40 | red less blue:   -5,  +24,  +29 | reads as thread 0.68 of the length, pale 0.77 | luma on the thread 1.36, in the gaps 1.06
+       ours film 400 right, middl | v 0.1451  56 px | luma over the cuff: 10th 1.09, 50th 1.31, 90th 1.35 | red less blue:   -4,  +23,  +27 | reads as thread 0.73 of the length, pale 0.88 | luma on the thread 1.32, in the gaps 1.22
+
+| | luma on the top line: 10th, 50th, 90th of 100 columns | the length that reads pale | luma where it reads as thread | luma in the gaps | the palest within 0.0075 W of the line: 10th, 50th, 90th |
+|---|---|---|---|---|---|
+| the copies' eight rows | 0.59 to 0.67, 1.00 to 1.11, 1.28 to 1.85 | 0.30 to 0.43 | 1.08 to 1.39 | 0.72 to 0.89 | 0.73 to 1.02, 1.10 to 1.38, 1.38 to 2.05 |
+| ours' eight rows, own line | 0.89 to 1.22, 1.19 to 1.33, 1.31 to 1.41 | 0.65 to 1.00 | 1.19 to 1.36 | 1.03 to 1.30 | 1.09 to 1.26, 1.23 to 1.36, 1.42 to 1.63 |
+
+- A mend to what I wrote at 7:25 PM. The number stands (the median along the top line: ours 1.19 to 1.33, the
+  copies' 1.00 to 1.11), but the words "how pale ours' thread is" do not: at its palest ours' thread (the 90th:
+  1.31 to 1.41) lies inside the copies' (1.28 to 1.85). Ours' thread is not paler than the copies'.
+- What differs is along the row. On the copies 0.30 to 0.43 of the top line reads pale and its darkest tenth reads
+  0.59 to 0.67 of the cuff, darker than the cloth; on ours 0.65 to 1.00 reads pale and the darkest tenth 0.89 to
+  1.22. Between the stitches the copies read 0.72 to 0.89; ours 1.03 to 1.30 (rough 1.17 to 1.30, as pale as the
+  thread; film 1.03 to 1.22).
+- Part of the copies' dark on the line is the row not lying on one straight line: taking the palest within 0.0075 W
+  of it, the copies' middle column reads 1.10 to 1.38, as ours' does (1.23 to 1.36). Their darkest tenth still
+  reads 0.73 to 1.02 against ours' 1.09 to 1.26. (The palest of several px is raised by the cloth's own grain; it
+  is a second look, not a bar.)
+- The stitch's repeat along ours' rows reads 8 to 9 px on seven of eight (0.43 to 0.59 of the gap; by file 0.54).
+  On the copies the same read finds a repeat on H5's two rows alone (6 px, 0.28 of the gap); on H3 and H4 none:
+  UNKNOWN there by this tool.
+
+## What tests/hands.cuff-stitch.test.ts holds of a row, by file (no test run, none touched)
+
+It reads the colour sheet (not a still), red less blue averaged along u 0.60 to 0.95 at each line of the cuff's band.
+
+| what it holds | its bars | the script's number |
+|---|---|---|
+| three rows found, each 12 or more over the cloth's median, averaged along the row (gaps in) | 3 | 3 |
+| the wrist row's place, of the cuff's length | 0.05 to 0.08 | 0.065 |
+| the near twin's | 0.735 to 0.77 | 0.745 |
+| the far twin's | 0.88 to 0.915, and 0.887 at the most | 0.885 |
+| the twins apart | 0.138 to 0.16, and 0.142 at the most | 0.140 |
+| a row's width at half height | 0.019 to 0.028 | 0.0230 (a sum) |
+| a stitch with its gap, along the row | 0.065 to 0.09 | 0.0753 (a sum) |
+| the far twin's stitches, red over green and green over blue | 1.2 to 1.5, 0.9 to 1.15 | the thread's two colours |
+
+It names no luma, no trough, no share of a stitch that is thread (the script's 0.80) and no edge of a stitch (the
+script's 9.0). So, STATED from the file and not run:
+- the trough's depth, place and width are held by no test;
+- the share of a stitch that is thread is held only through the first row of the table (the row's red less blue,
+  gaps in, must stay 12 over the cloth's) and through the repeat (which a shorter thread does not change);
+- a shade on the thread's own flank would narrow the red less blue's hill, since both fall with the luma; the width
+  has 0.0040 of room below (0.0230 against 0.019). How much a given shade takes: UNKNOWN until read on a sheet.
+
+No trial is offered here. The hem's rulings stand before it.
