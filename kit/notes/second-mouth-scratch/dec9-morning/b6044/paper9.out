@@ -1,0 +1,77 @@
+B6044 (6), line 3 on paper. Words only. Written at 10:40:17 PM MT Dec 10. Disk 3470 MB. No build, no draw, no file of the game changed. Nothing made, carried, placed or named. No bar moved.
+RED FIRST
+1. Line 3 stays NOT MET: the film's near class 0, 71, 78, 0 by the old count; 0, 58, 66, 0 by what the page draws. Old base's film 1b847a62.
+2. The read AT REST is weak. I set the file's points by the mesh's own matrix of tick 71. On 8,060 skin points far from the mouth that placing lies
+   0.87 mm (middle) and up to 12.54 mm from the posed points. So the head is not placed by that matrix alone, and an order at rest under about 1 mm is NOT read.
+3. The read is at the MIDDLE of each triangle. A triangle's px lie all over it. What holds at the middle is not shown to hold at each px.
+4. WHY the lip's edge stands before other skin there in the laugh is NOT read. It is the head's, not mine.
+5. No way below has a count. Each is words. None is forecast to bring 58 and 66 to 0.
+THE ONE READ BY FILES, MEASURED (python3 -B /tmp/l35/line35.py; words and tool e7179cdd before the run; print b6044/line35.out, 48 lines):
+ the eye's line through the middle of each of the 11 triangles and through rows 12224, 12201, 12202; what it crosses within 40 mm, in order; mm are head-file mm.
+ "first" = nothing before it on the line. "skin's face behind" = mm from the target to the first skin triangle behind it that faces the eye.
+ TICK 71 (58 px):
+  frame's right: 22329 (18 px) first; skin's face 4.93 behind; no skin's back between.
+                 22330 (10 px) the piece's own back 22327 0.64 before it; skin's face 0.12 behind.
+  frame's left:  22272 (9 px) first; a skin's back 0.30 behind, skin's face 3.97 behind.
+                 22273 (9 px) first; a skin's back 3.06 behind, skin's face 4.03 behind.
+                 22268 (9 px) a skin's back 2.16 before it; skin's face 3.50 behind.
+                 22271 (1 px) a skin's back 1.25 before it; skin's face 4.03 behind.
+                 22270 (1 px) first; no skin within 40 mm behind. 22263 (1 px) a skin's face 4.78 before it.
+  fan points: 12224 a skin's face 4.67 before it. 12201 and 12202 first; no skin within 40 mm behind.
+ TICK 100 (66 px):
+  frame's right: 22329 (22 px) the piece's own back 22327 0.32 before it; skin's face 5.88 behind.
+                 22330 (16 px) first; a skin's back 1.22 behind, skin's face 1.26 behind.
+                 22328 (3 px) first; skin's face 5.95 behind; no skin's back between. 22205 (1 px) a skin's face 1.09 before it.
+  frame's left:  22268 (12 px) the piece's own back 22271 1.02 before it; skin's face 3.83 behind.
+                 22272 (7 px) first; a skin's back 1.55 behind, skin's face 4.34 behind.
+                 22270 (2 px) a skin's back 2.12 before it; skin's face 1.92 behind.
+                 22273 (2 px) and 22265 (1 px) first; no skin within 40 mm behind.
+  fan points: 12224 a skin's face 4.04 before it. 12201 and 12202 first; no skin within 40 mm behind.
+ AT REST (see red 2): at no target is the piece's face first with a skin's face behind it. A skin's face lies before 22263, 22265, 22270, 22271, 22272,
+  22273, 22328 and before rows 12224 (6.72 mm) and 12202 (4.14 mm). 22205, 22268, 22329, 22330 and row 12201 are first, with no skin within 40 mm behind.
+ Right end, both ticks: the skin's face behind the band (10666, 10665) lies 0.01 to 0.33 mm from the hollow's own wall seen from its back (21867).
+WHAT THE 58 AND 66 PX ARE, AS THE SEAT SEES THEM
+ The 11 triangles are the BAND that my fit tool lays from the lip's edge to the hollow's first ring, at the mouth's two ends. Its rim rows are the piece's
+ copies of the lip loop's points (on the skin, 0.00 mm, b6035/end32.out). Its fan points are the first ring's end points.
+ At these px the band is what the page draws, and a skin triangle that faces the seat lies 0.1 to 6 mm behind it. Without the band the page would draw skin there.
+ So the seat is shown the hollow's paint over skin in two small patches, one at each end of his mouth, in the laugh:
+  tick 71: 28 px at the frame's right, 30 at the left. Tick 100: 42 px at the right, 24 at the left. Ticks 40 and 125: 0.
+ What the hollow's paint is at those triangles against the skin's beside it: NOT read tonight. No look is judged.
+ The order on the line (band; at some a skin's back; then a skin's face) is the order my tool's own note on edgeBack describes (fit_mouth.py lines 1168 to 1174,
+ STATED from my own file): where the lip's skin lies folded over itself in a face, the lip's own edge stands before other skin and the band's first part is
+ drawn before that skin. The read shows the order. That it is a fold of the lip's sheet is NOT read as a fold.
+ It comes with the pose, as far as red 2 lets me say: at rest the same targets lie behind a skin's face or have no skin behind.
+ The fan points are not the px: 12224 lies behind a skin's face at all three; 12201 and 12202 have no skin behind. The px lie between them and the rims.
+ edgeBack.film is laid at one end only today (turns 0.495 to 0.52, 2 mm): his right, the frame's left. That end still holds 30 and 24 px. The other end has none.
+THE WAYS TO MEND. Each: what it moves | what it costs elsewhere in the fit | the red row first. All are my fit tool's; the head's skin is not touched in any.
+ A. edgeBackIn at both ends, film alone (a key my tool has; the fit names none today). 
+    Moves: the rim rows' steps in the laugh's named shapes, straight back; at rest they stay on the lip's edge.
+    Costs: the band then begins behind the lip's edge in the laugh. STATED from my tool's note (lines 1185 to 1191; trial pairs of Dec 8): with 2 to 12 mm
+     at the corners the seat's line passes between the lip's edge and the band and reaches his neck (tests/scene.donnie.mouth-neck). The slit (22) and
+     clause (b) may rise. By the fit's own note, 2 mm of edgeBack took 152 and 140 px to 130 and 119: about 11 px a mm. The skin lies 4 to 6 mm behind the
+     band at the frame's right. So I forecast several mm, where the neck row is known to turn. A forecast, no count.
+    Red row first: the far-dots film row at ticks 71 and 100 by what the page draws, red on bcbbbe7c (58, 66). Beside it, to be seen as they stand before
+     the trial: the mouth-neck row, the slit, clause (b).
+ B. edgeBack at the other end too, or more than 2 mm. B5194 stands: no trial on edgeBack.film. Named, not asked.
+    Moves: the rim rows at rest and so in every face. Costs: as A, in every face and not the laugh alone. Red row first: as A.
+ C. The first ring's end points (rows 12224, 12201, 12202) further back or in: rings.backMm, rings.inMm, by tier for the film alone.
+    Moves: the fan points in every face; the band's tilt; the rims stay on the lip's edge.
+    Costs: the read says the px lie toward the rims and the fan points are not before skin. So I forecast little from it. It moves the hollow's first ring:
+     the rings' order (gapMm), the folds' count, the film's hold pits (line 2: 38 | 27) may change.
+    Red row first: as A. Beside it: line 2's row and the folds' print.
+ D. No band at the ends: the band's triangles within a window of turns about each corner left out (a new key in my tool; a build).
+    Moves: 11 or more triangles go; no point moves. Costs: a gap from the lip's edge to the first ring at each end. The seat's line may pass it to the
+     hollow's wall from behind, to his neck or through his head: the mouth-neck row, the slit and line 8 (mouth-inside film 0.63 against 0.58) may turn.
+    Red row first: as A. Beside it: the mouth-neck row and the slit.
+ E. The rim rows at the ends carried toward the mouth's middle in the laugh's shapes, not straight back (a new key in my tool; a build).
+    Moves: the rim rows' steps in the named shapes, sideways. Costs: the band leaves the lip's edge sideways: a gap beside the corner, seen from the front
+     seats more than from this one; line 9 (the loop's edges) does not move since the skin's own points stay. Whether a sideways move puts the band behind
+     the skin that faces this seat: UNKNOWN; the read gives distances along this eye's line alone.
+    Red row first: as A. Beside it: the slit and the mouth-neck row.
+ NOT A WAY OF MINE: the lip's own edge standing before other skin in the laugh is the head's shapes. I mend nothing of the head's. Named so that it is seen.
+MY ORDER, if asked: A first, at the frame's right end alone (his left, where no edgeBack lies), one shape or one number at a time. It is the one way that
+ leaves rest as it is and needs no build of the tool. I do not forecast that it reaches 0.
+WHAT A TRIAL COSTS: each needs a film head made (a make) and a film far draw (693 s tonight). Both wait on the lead's word. A row by files alone cannot
+ stand in: the pose is written by the page in a draw, and I hold no tool tonight that lays the shapes and bones by files to within a px. UNKNOWN whether one could.
+UNKNOWN: the film on Mesa's. A card's GL. Whether the page draws the piece's own back where it lies before the band (22327, 22271): the px is the piece's
+ either way. The px by px order (this read is at the middles).

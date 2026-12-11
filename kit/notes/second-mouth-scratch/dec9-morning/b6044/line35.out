@@ -1,0 +1,48 @@
+AT REST = the file's points set by tick 71's mesh matrix: on the 8060 skin points more than 90 mm from the fan points it lies 12.54 mm at the most from the posed points (middle 0.87 mm)
+the face of a triangle: the winding whose normal points at the eye is the face by piece_before_skin.py's own rule (100.0% of the triangles it calls facing agree)
+each line: what the eye's line crosses within 40 mm of the target, in order from the eye; + mm behind the first crossing; >> marks the target's own triangle(s)
+AT REST (the file's points, tick 71's mesh matrix and eye):
+  triangle 22205, through px 675.1,387.6: >> piece's face 22205 +0.00 | piece's back 22206 +1.17 | piece's face 21866 +4.72 | piece's back 21867 +6.44
+  triangle 22263, through px 480.6,386.9: skin's face 9767 +0.00 | >> piece's back 22263 +2.48 | piece's face 22265 +3.92 | piece's back 21818 +4.09
+  triangle 22265, through px 479.8,387.5: skin's face 10138 +0.00 | piece's back 22263 +1.82 | >> piece's face 22265 +3.46 | piece's back 21818 +3.76 | piece's face 22013 +42.25
+  triangle 22268, through px 480.0,389.3: >> piece's back 22268 +0.00 | piece's face 22013 +38.85
+  triangle 22270, through px 479.1,389.5: skin's face 9842 +0.00 | piece's back 22269 +2.47 | >> piece's face 22270 +3.02 | piece's back 21820 +3.13 | piece's face 22013 +40.38
+  triangle 22271, through px 479.5,389.9: skin's face (2 triangles) +0.00 | >> piece's back 22271 +2.09 | piece's face 22270 +3.37 | piece's back 21820 +3.42 | piece's face 22013 +40.46
+  triangle 22272, through px 481.6,389.4: skin's face 10224 +0.00 | >> piece's back 22272 +1.42
+  triangle 22273, through px 484.0,388.7: skin's face 9764 +0.00 | piece's back 22260 +0.67 | skin's face 9868 +2.25 | >> piece's back 22273 +3.45
+  triangle 22328, through px 672.6,388.8: skin's back 10729 +0.00 | skin's face 10727 +0.28 | >> piece's face 22328 +1.13 | piece's back 21867 +5.20
+  triangle 22329, through px 673.4,388.6: >> piece's face 22329 +0.00 | piece's back 22330 +0.00 | piece's face 22331 +0.00 | piece's back 21867 +4.46
+  triangle 22330, through px 673.4,388.6: piece's face 22329 +0.00 | >> piece's back 22330 +0.00 | piece's face 22331 +0.00 | piece's back 21867 +4.47
+  row 12224, through px 669.0,388.4: skin's face 10268 +0.00 | piece's back 22209 +1.54 | skin's face 10373 +2.57 | >> piece's face 22329 +6.72 | >> piece's back (3 triangles) +6.72 | >> piece's face (2 triangles) +6.72 | >> piece's back (3 triangles) +6.72 | >> piece's face (2 triangles) +6.72 | piece's face 22155 +45.27
+  row 12201, through px 479.2,388.7: >> piece's back (3 triangles) +0.00 | >> piece's face (2 triangles) +0.00 | >> piece's back 21821 +0.00 | >> piece's face (2 triangles) +0.00 | >> piece's back 21818 +0.00 | piece's face 22013 +38.27
+  row 12202, through px 479.9,390.5: skin's face 10222 +0.00 | >> piece's back (6 triangles) +4.14 | >> piece's face 22270 +4.14 | >> piece's back 22272 +4.14 | piece's face 22013 +40.76
+TICK 71:
+  triangle 22205, through px 703.7,362.6: >> piece's face 22205 +0.00 | piece's back 21866 +2.73 | piece's face 21965 +21.89
+  triangle 22263, through px 452.6,366.3: skin's face 9764 +0.00 | piece's back 22259 +0.42 | skin's back 9867 +4.72 | >> piece's face 22263 +4.78 | piece's face 22268 +6.27 | piece's back 22267 +6.38 | piece's face 22270 +6.42 | piece's back 22269 +6.46 | skin's face 10160 +9.46 | piece's back 21821 +10.21 | piece's face 22013 +27.68
+  triangle 22265, through px 459.4,366.9: >> piece's face 22265 +0.00 | piece's face 22270 +0.35 | piece's back 22269 +0.35 | piece's back 21821 +2.27 | piece's face 22010 +23.12
+  triangle 22268, through px 450.9,367.1: skin's back 9867 +0.00 | piece's face 22271 +1.56 | >> piece's face 22268 +2.16 | piece's back 22269 +2.28 | piece's back 22266 +3.33 | piece's face 22265 +3.56 | skin's face 10167 +5.66 | piece's back 21821 +6.54 | piece's face 22013 +23.03
+  triangle 22270, through px 457.3,367.9: >> piece's face 22270 +0.00 | piece's face 22268 +0.02 | piece's back 22269 +0.07 | piece's back 21821 +2.60 | piece's face 22013 +22.34
+  triangle 22271, through px 451.9,367.6: skin's back 10222 +0.00 | >> piece's face 22271 +1.25 | piece's face 22268 +2.08 | piece's back 22269 +2.15 | skin's face 10167 +5.28 | piece's back 21821 +6.15 | piece's face 22013 +23.12
+  triangle 22272, through px 454.9,370.1: >> piece's face 22272 +0.00 | skin's back 10222 +0.30 | skin's face 10160 +3.97 | piece's back 21821 +5.49 | piece's face 22013 +23.72
+  triangle 22273, through px 457.3,372.5: >> piece's face 22273 +0.00 | skin's back 10220 +3.06 | skin's face 10160 +4.03 | piece's back 21823 +4.67 | piece's face 22013 +25.47
+  triangle 22328, through px 707.6,366.6: piece's face 22329 +0.00 | >> piece's back 22328 +0.17 | skin's face 10666 +4.89 | piece's back 21867 +5.02 | piece's face 22058 +22.26
+  triangle 22329, through px 707.2,366.2: >> piece's face 22329 +0.00 | piece's back 22327 +0.32 | skin's face 10666 +4.93 | piece's back 21867 +4.94 | piece's face 22058 +22.46
+  triangle 22330, through px 704.6,366.7: piece's back 22327 +0.00 | >> piece's face 22330 +0.64 | skin's face 10727 +0.76 | skin's back 10728 +1.46 | piece's back 21866 +4.02 | skin's face 10411 +4.12 | piece's face 22058 +23.43
+  row 12224, through px 697.6,374.6: skin's face 10430 +0.00 | piece's back 22324 +0.03 | >> piece's face 22325 +4.67 | >> piece's back 22327 +4.67 | >> piece's face 22330 +4.67 | >> piece's back (3 triangles) +4.67 | >> piece's face (2 triangles) +4.67 | >> piece's back 21866 +4.67 | >> piece's face (2 triangles) +4.67 | piece's face 22059 +28.89
+  row 12201, through px 466.6,368.3: >> piece's back 22269 +0.00 | >> piece's face 22270 +0.00 | >> piece's back (3 triangles) +0.00 | >> piece's face (2 triangles) +0.00 | >> piece's back (2 triangles) +0.00 | piece's face 22011 +24.35
+  row 12202, through px 461.0,371.4: >> piece's face 22272 +0.00 | >> piece's back (3 triangles) +0.00 | >> piece's face (4 triangles) +0.00 | piece's face 22013 +23.15
+TICK 100:
+  triangle 22205, through px 705.9,357.9: skin's face 10324 +0.00 | skin's back 10298 +0.55 | >> piece's face 22205 +1.09 | piece's back 21773 +3.19 | piece's face 21965 +21.51
+  triangle 22263, through px 449.0,361.2: skin's face 9823 +0.00 | >> piece's face 22263 +0.08 | skin's back 9892 +0.33 | skin's back 9778 +0.81 | piece's back 21821 +3.97 | skin's face 10160 +4.34 | piece's face 22013 +21.22
+  triangle 22265, through px 452.6,362.1: >> piece's face 22265 +0.00 | piece's back 21818 +1.33 | piece's face 22010 +20.49
+  triangle 22268, through px 445.5,365.9: piece's back 22271 +0.00 | >> piece's face 22268 +1.02 | piece's face 22270 +1.11 | piece's back 22269 +1.13 | skin's face 10167 +4.85 | piece's back 21821 +5.41 | piece's face 22012 +20.37
+  triangle 22270, through px 451.4,366.2: skin's back 10222 +0.00 | >> piece's face 22270 +2.12 | skin's face 10161 +4.04 | piece's back 21820 +4.43 | piece's face 22013 +22.41
+  triangle 22271, through px 448.6,366.8: skin's face 10224 +0.00 | skin's back 10222 +0.49 | >> piece's back 22271 +2.21 | piece's face 22270 +3.23 | skin's face 10167 +6.45 | piece's back 21821 +6.75 | piece's face 22013 +23.19
+  triangle 22272, through px 452.3,368.0: >> piece's face 22272 +0.00 | skin's back 10220 +1.55 | piece's back 22271 +2.13 | piece's face 22270 +2.37 | skin's face 10161 +4.34 | piece's back 21820 +4.68 | piece's face 22013 +23.27
+  triangle 22273, through px 455.0,370.0: >> piece's face 22273 +0.00 | piece's back 21820 +4.86 | piece's face 22013 +25.16
+  triangle 22328, through px 710.6,366.0: >> piece's face 22328 +0.00 | piece's back 22327 +0.05 | piece's back 21867 +5.62 | skin's face 10665 +5.95 | piece's face 22058 +22.36
+  triangle 22329, through px 710.4,365.0: piece's back 22327 +0.00 | >> piece's face 22329 +0.32 | piece's back 21867 +5.79 | skin's face 10665 +6.20 | piece's face 22058 +22.76
+  triangle 22330, through px 707.4,364.3: >> piece's face 22330 +0.00 | skin's back 10728 +1.22 | skin's face 10725 +1.26 | piece's back 21866 +3.07 | piece's face 22058 +22.24
+  row 12224, through px 701.0,372.2: skin's face 10429 +0.00 | >> piece's face (2 triangles) +4.04 | >> piece's back (2 triangles) +4.04 | >> piece's face (2 triangles) +4.04 | >> piece's back 21867 +4.04 | >> piece's face 22329 +4.04 | >> piece's back (3 triangles) +4.04 | piece's face 22059 +27.74
+  row 12201, through px 455.7,363.9: >> piece's back (3 triangles) +0.00 | >> piece's face (5 triangles) +0.00 | >> piece's back 21820 +0.00 | piece's face 22013 +20.47
+  row 12202, through px 458.5,369.8: >> piece's back (3 triangles) +0.00 | >> piece's face (3 triangles) +0.00 | >> piece's back 21823 +0.00 | >> piece's face 22274 +0.00 | piece's face 22013 +22.37
