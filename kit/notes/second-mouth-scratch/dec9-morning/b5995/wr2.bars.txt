@@ -1,0 +1,61 @@
+wr2.bars.txt, the second mouth's builder, Dec 10, by B5995 (4c). Written before the make. Clock: 5:37:53 PM MT. Disk 3137 MB, memory 7164 MB.
+Trial wr2: the ONE make of the rough alone that B5995 (4c) gives, and no second. On scratch, over bcbbbe7c. Named to no one, offered nowhere.
+WHAT IS CHANGED, two files of mine, one move:
+ pipeline/mouth/fit_mouth.py: a wallsIn entry may name "along" [x, y, z] (the head's own axes at rest); its points then move mm along that
+   line in place of toward the hollow's middle. Off unless an entry names it (B2716 (2): behind a knob in the man's fit). 12 lines differ.
+ pipeline/mouth/fit/donnie.json: wallsIn.rough gains {rings [1], turnFrom 0.49, turnTo 0.51, mm 4.0, along [-1, -0.15, -0.2]}.
+ It moves one point, 6714 (part 5, the hollow's ring-1 row at his right corner), 4.0 mm: by -3.88, -0.58, -0.78 mm, from -35.83, -90.32, 11.89
+ to -39.71, -90.90, 11.11. To his right, a little down, a little back. The closed part moved it -3.55, -0.03, +1.84 (to the front).
+No head file is in the commit. The film is not tried. wt1's two thin holds (film row 7 by 0.4 Lum; film row 12's right end by 0.008, about
+2 px) are film rows: this make is no step on wt1 and must leave the film byte for byte (bar (d)); they stay on the NOT MET list by name.
+
+WHY THIS MOVE, by files, each a read that rules nothing (tools branch, b5995/):
+ far.out: 6714 to his right takes class px at ticks 71 and 100 and touches 0 px at the four near eyes to 3.0 mm; to the front it lays the line.
+ fine.out: along this line at 4.0 mm: of the row's own class px my rule leaves 1 of 15 at tick 71 and 0 of 7 at tick 100; no new class px;
+   0 px taken from the skin at each of the four near eyes at 64 places a px. The same at 3.75 and at 4.5 mm.
+ pass.out: from 55 eyes in 63 faces (rest, each shape alone at 1, the far faces, the three near faces): lines where the moved point's
+   triangles come before skin: 1,366 in 15 faces for this move, the fewest of the eleven moves read; the closed part's move 6,866
+   (t2_holes.py on its true file had 6,577). In the three near faces: 0, 0, 0 (the closed part: 887, 10, 18). Most: viseme_TH 297,
+   mouthFrownRight 284, viseme_E 273. This is no bar. It says the piece may show before the skin in faces and from eyes no bar reads.
+
+THE BARS. (a) to (f) are the rough part's, word for word from b5965/wr1.bars.txt, with only the trial's name and files put in. None is moved.
+(a) rough near class, my far-dots file unchanged (582ce216): tick 71 no more than 1 px, tick 100 0 px, ticks 40 and 125 0 px. Base: 0, 15, 7, 0.
+    Read: the [beforeskin] rough lines of /tmp/l18/far_wr2.rough.log, DONNIE_FARDOTS_ROUGH=/tmp/l18/wr2.rough.glb, on bcbbbe7c.
+(b) the dots at ticks 40, 71, 100, 125: no count over 6, 1, 4, 2.
+    Read: the [fardots] rough lines of the same log, the samples as shipped.
+(c) 0 open edges and 0 holes at the corners in the shapes, by the files.
+    Read: t2_true.py line (2) and t2_holes.py as they lie, base against trial.
+(d) the film file byte for byte. Read: cmp of the film built by the trial's tool against the base's 1b847a62.
+(e) 0 px differ outside the mouth's box on each still against the base's.
+    The stills: the five frames (laugh's peak and laugh's hold at 26.3 and 70 degrees, the spoken frame at 26.3), 1600 by 900, base and trial
+    drawn in one run by wr2_stills.sh. The mouth's box: 642,443,962,661 at 26.3 degrees and 660,341,980,559 at 70.
+    Beside it, no bar: one base still drawn a second time (twb). Read: wr2_pxdiff.py /tmp/l18/str.
+(f) of my unit rows none that is green turns red.
+    Read: wr2_rows.sh: pipeline.mouth.bytes, scene.donnie.mouth-inside, scene.donnie.mouth-tone on bcbbbe7c as it lies, then with the trial's
+    fit, tool and rough file laid in. Row by row.
+(g) ADDED by B5995 (4c): at the spoken frame, close, no px on skin outside the mouth differs from the base's still.
+    In my tool's terms (b5995/t2_g.py): the base's rough laid at the spoken still's own eye over the box 642,443 to 962,661 at 64 places a
+    px. A px is ON SKIN when skin is the nearest triangle facing the eye at all 64 places on the base; ON THE RIM when at some and not at
+    others. MET when 0 px that differ between the trial's spoken still and the base's are ON SKIN. Px that differ on the rim are printed
+    beside and are no bar: if the lead reads "on skin" to hold the rim too, the rim's count closes it by his word.
+    The tool's check on the closed part (g.check.out): 13 px differ, 11 ON SKIN, 2 on the rim: (g) NOT MET, as both readers saw.
+
+THE RED I EXPECT, said before the make:
+(a) I expect it met: 1 px (triangle 11811's, not on the moved point) at tick 71, 0 at tick 100. The row's own draw is what counts.
+(b) UNKNOWN before the draw.
+(c) UNKNOWN before the make; read by the files as soon as the file is made, before any draw.
+(d) I expect it met: no film entry names the knob.
+(e) UNKNOWN; I expect the px that differ to lie in the box.
+(f) I expect ONE row red: pipeline.mouth.bytes' Donnie rough row. built/bytes.json holds 695d329a and I move no pin. B5970 counts the rows
+    that pin bytes apart; I print that row by name and the other rows' count beside it. Any other row green on the base and red on the trial
+    closes the make. The tool is changed too, so Sal's and Vince's rows of that file say whether the knob, not named, leaves them byte for byte.
+(g) I expect it met by the files' reckoning (0 px taken from the skin). I expect about 4 px to differ ON THE RIM at the spoken frame: the
+    base's piece shows at 4 px before the skin there (the thin edge on the lip's rim, a read on my list, no row) and the move takes it off.
+    At the laugh's peak and hold, close, the reckoning has 10 and 9 such px.
+A bar NOT MET closes the make NOT MET by name, with its numbers in the mail, and no second make. If all are met: the rows go on a sheet by
+B5982 (3) and (4), the rows' list first, the key to the lead alone, before any naming.
+
+ORDER: this file and the tool parts pushed; the fit and the tool pushed as one commit on scratch/mouth_builder_second-trial-wr2; disk and
+memory printed; the makes (the trial's rough and film; a control of each by the changed tool with the base's fit, which must give 695d329a
+and 1b847a62); (c), (d) and (g)'s reckoning by files; the unit rows; ONE far draw; the stills; one process at a time; floors 1,500 MB
+memory and 3,000 MB disk.

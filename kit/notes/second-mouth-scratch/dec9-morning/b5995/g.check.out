@@ -1,0 +1,11 @@
+trial against the base: points that differ at rest: [6714]; by (mm) -3.55 -0.03 1.84; the triangles' lists the same: True; the shapes' steps the same: True
+near, the spoken eye (A6.79frame171 at 26.3), by files, the box 642,443 to 962,661 at 64 places a px: A (skin on the base, not skin in the trial) 15 px, 179 places; B (not skin on the base, skin in the trial) 4 px
+   A px: 765,575 766,575 766,576 767,576 767,577 768,577 768,578 769,578 769,579 770,579 770,580 771,580 771,581 772,581 772,582
+   B px: 766,572 766,573 766,574 765,575
+far tick 40, by files: class px in the box: base 0, trial 0 (new against the base 0); of the row's own 0 class px my rule finds on the base 0, on the trial 0
+far tick 71, by files: class px in the box: base 46, trial 8 (new against the base 0); of the row's own 15 class px my rule finds on the base 15, on the trial 1
+far tick 100, by files: class px in the box: base 32, trial 13 (new against the base 0); of the row's own 7 class px my rule finds on the base 7, on the trial 0
+far tick 125, by files: class px in the box: base 0, trial 0 (new against the base 0); of the row's own 0 class px my rule finds on the base 0, on the trial 0
+the stills (1600, 900) px: px that differ 13; in the box 13: ON SKIN 11, on the rim 2, no skin 0; outside the box 0
+   766,573 rim (largest step 15); 766,574 rim (largest step 7); 767,576 ON SKIN (largest step 15); 767,577 ON SKIN (largest step 29); 768,577 ON SKIN (largest step 15); 768,578 ON SKIN (largest step 28); 769,578 ON SKIN (largest step 13); 769,579 ON SKIN (largest step 27); 770,579 ON SKIN (largest step 14); 770,580 ON SKIN (largest step 27); 771,580 ON SKIN (largest step 13); 771,581 ON SKIN (largest step 28); 772,581 ON SKIN (largest step 13)
+BAR (g): NOT MET (11 px that differ are ON SKIN)

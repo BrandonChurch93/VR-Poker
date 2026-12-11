@@ -1,0 +1,88 @@
+far tick 40: my laying beside the record's posed points: at most 0.0001 mm apart over 6785 points; the triangles' lists the same: True; the row's own class px 0
+far tick 71: my laying beside the record's posed points: at most 0.0001 mm apart over 6785 points; the triangles' lists the same: True; the row's own class px 15
+far tick 100: my laying beside the record's posed points: at most 0.0001 mm apart over 6785 points; the triangles' lists the same: True; the row's own class px 7
+far tick 125: my laying beside the record's posed points: at most 0.0001 mm apart over 6785 points; the triangles' lists the same: True; the row's own class px 0
+point 6714; the base: class px in the box at ticks 40, 71, 100, 125: 0, 46, 32, 0; the row's own: 15 and 7
+== to his right (-1.000 0.000 0.000)
+   3.00 mm: own left 3, 0; box 0 10 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.25 mm: own left 2, 0; box 0 9 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.50 mm: own left 1, 0; box 0 9 13 0; new 0 1 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.75 mm: own left 1, 0; box 0 9 13 0; new 0 1 0 0; near: T 1 (1) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   4.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 1 (1) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   4.50 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 1 (3) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   5.00 mm: own left 1, 0; box 0 9 13 0; new 0 1 0 0; near: T 1 (5) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   6.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 2 (6) B 4 A 2 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+== right, a tenth back (-0.995 0.000 -0.100)
+   3.00 mm: own left 3, 0; box 0 10 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.25 mm: own left 2, 0; box 0 9 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.50 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   3.75 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   4.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   4.50 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   5.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   6.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+== right, a fifth back (-0.981 0.000 -0.196)
+   3.00 mm: own left 4, 0; box 0 11 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.25 mm: own left 2, 0; box 0 9 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.50 mm: own left 2, 0; box 0 9 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.75 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   4.00 mm: own left 1, 0; box 0 9 13 0; new 0 1 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   4.50 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   5.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   6.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+== right, three tenths back (-0.958 0.000 -0.287)
+   3.00 mm: own left 4, 0; box 0 11 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.25 mm: own left 3, 0; box 0 10 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.50 mm: own left 2, 0; box 0 9 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.75 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   4.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   4.50 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   5.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   6.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+== right, half back (-0.894 0.000 -0.447)
+   3.00 mm: own left 5, 0; box 0 13 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.25 mm: own left 4, 0; box 0 11 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.50 mm: own left 4, 0; box 0 11 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.75 mm: own left 3, 0; box 0 10 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   4.00 mm: own left 2, 0; box 0 9 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   4.50 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   5.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   6.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+== right, a tenth front (-0.995 0.000 0.100)
+   3.00 mm: own left 2, 0; box 0 10 13 0; new 0 1 0 0; near: T 2 (3) B 4 A 2 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.25 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 3 (6) B 4 A 3 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.50 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 3 (8) B 4 A 3 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.75 mm: own left 1, 0; box 0 9 13 0; new 0 1 0 0; near: T 3 (12) B 4 A 3 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   4.00 mm: own left 1, 0; box 0 9 13 0; new 0 1 0 0; near: T 2 (12) B 4 A 2 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   4.50 mm: own left 1, 0; box 0 9 13 0; new 0 1 0 0; near: T 3 (13) B 4 A 3 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   5.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 3 (16) B 4 A 3 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   6.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 5 (18) B 4 A 5 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+== right, 0.15 up (-0.989 0.148 0.000)
+   3.00 mm: own left 5, 1; box 0 13 14 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.25 mm: own left 5, 0; box 0 12 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.50 mm: own left 4, 0; box 0 11 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.75 mm: own left 4, 0; box 0 11 13 0; new 0 0 0 0; near: T 1 (1) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   4.00 mm: own left 3, 0; box 0 11 13 0; new 0 1 0 0; near: T 2 (2) B 4 A 2 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   4.50 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 1 (2) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   5.00 mm: own left 1, 0; box 0 9 13 0; new 0 1 0 0; near: T 1 (2) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   6.00 mm: own left 1, 0; box 0 9 13 0; new 0 1 0 0; near: T 1 (6) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+== right, 0.15 down (-0.989 -0.148 0.000)
+   3.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   3.25 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   3.50 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   3.75 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 1 (2) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   4.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 1 (1) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   4.50 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 1 (2) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   5.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 1 (4) B 4 A 1 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   6.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 2 (2) B 4 A 2 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+== right, 0.15 down, a fifth back (-0.970 -0.146 -0.194)
+   3.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   3.25 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   3.50 mm: own left 1, 0; box 0 9 13 0; new 0 1 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0
+   3.75 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   4.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   4.50 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   5.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+   6.00 mm: own left 1, 0; box 0 8 13 0; new 0 0 0 0; near: T 0 (0) B 4 A 0 | T 0 (0) B 10 A 0 | T 0 (0) B 9 A 0 | T 0 (0) B 3 A 0  <- for the make
+FOR THE MAKE (28): right, a tenth back 3.50 mm; right, a tenth back 3.75 mm; right, a tenth back 4.00 mm; right, a tenth back 4.50 mm; right, a tenth back 5.00 mm; right, a tenth back 6.00 mm; right, a fifth back 3.75 mm; right, a fifth back 4.50 mm; right, a fifth back 5.00 mm; right, a fifth back 6.00 mm; right, three tenths back 3.75 mm; right, three tenths back 4.00 mm; right, three tenths back 4.50 mm; right, three tenths back 5.00 mm; right, three tenths back 6.00 mm; right, half back 4.50 mm; right, half back 5.00 mm; right, half back 6.00 mm; right, 0.15 down 3.00 mm; right, 0.15 down 3.25 mm; right, 0.15 down 3.50 mm; right, 0.15 down, a fifth back 3.00 mm; right, 0.15 down, a fifth back 3.25 mm; right, 0.15 down, a fifth back 3.75 mm; right, 0.15 down, a fifth back 4.00 mm; right, 0.15 down, a fifth back 4.50 mm; right, 0.15 down, a fifth back 5.00 mm; right, 0.15 down, a fifth back 6.00 mm
+the near eyes, in their order: A6.79frame171 at 26.3; laughPeakA62f at 26.3; laughHold_k60 at 26.3; laughPeakA62f at 70
