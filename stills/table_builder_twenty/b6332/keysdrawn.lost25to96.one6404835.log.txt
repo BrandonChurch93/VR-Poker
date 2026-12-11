@@ -1,0 +1,325 @@
+HEAD e6404835724c1bbcf7d33484a4afe7405f978216 changes before the probe was laid: 0
+SEEDS 26,27,28,29,31,34,35,36,37,43,49,52,53,54,57,60,62,69,72,75,78,79,82,83,87,91,92,96
+START 11:08:25 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 26
+ZZD seed 26: night over true on tick 26774; a place kept from 26123; the keys stamped from 26152, their stamped way begun 26152, at rest 26190; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 26153, last 26189); the most apart 92.1 mm flat on tick 26161, part rides
+ZZP seed 26: part stands: ticks 26152 to 26152, 1 ticks
+ZZP seed 26: part rides: ticks 26153 to 26182, 30 ticks
+ZZP seed 26: part landed: ticks 26183 to 26189, 7 ticks
+ZZS seed 26: steps: first 26151, action since 26124, cut at null, touch 26153, let go 26182, alone false, by Sal kind keys
+ZZQ seed 26: tick 26123 (kept + 0): "idle" 25640 to 25656 (16 ticks), waiting in his queue []
+ZZQ seed 26: tick 26124 (kept + 1): "take the keys" 26124 to 26196 (72 ticks), waiting in his queue []
+ZZD seed 26 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 27
+ZZD seed 27: night over true on tick 30609; a place kept from 29659; the keys stamped from 29710, their stamped way begun 29710, at rest 29748; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 29711, last 29747); the most apart 287.9 mm flat on tick 29728, part stands
+ZZP seed 27: part stands: ticks 29710 to 29728, 19 ticks
+ZZP seed 27: part goes: ticks 29729 to 29743, 15 ticks
+ZZP seed 27: part landed: ticks 29744 to 29747, 4 ticks
+ZZS seed 27: steps: first 29709, action since 29700, cut at null, touch 29729, let go 29758, alone false, by Sal kind keys
+ZZS seed 27: steps: first 29709, action since 29700, cut at 29728, touch 29729, let go 29758, alone false, by Sal kind keys
+ZZQ seed 27: tick 29659 (kept + 0): "idle" 29632 to 29648 (16 ticks), waiting in his queue []
+ZZQ seed 27: tick 29660 (kept + 1): "pull in the pot" 29660 to 29700 (40 ticks), waiting in his queue [take the keys 29]
+ZZQ seed 27: tick 29700 (kept + 41): "take the keys" 29700 to 29728 (28 ticks), waiting in his queue []
+ZZQ seed 27: tick 29728 (kept + 69): "idle" 29728 to 29744 (16 ticks), waiting in his queue []
+ZZD seed 27 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 28
+ZZD seed 28: night over true on tick 36294; a place kept from 35642; the keys stamped from 35672, their stamped way begun 35672, at rest 35710; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 35673, last 35709); the most apart 92.1 mm flat on tick 35681, part rides
+ZZP seed 28: part stands: ticks 35672 to 35672, 1 ticks
+ZZP seed 28: part rides: ticks 35673 to 35702, 30 ticks
+ZZP seed 28: part landed: ticks 35703 to 35709, 7 ticks
+ZZS seed 28: steps: first 35671, action since 35644, cut at null, touch 35673, let go 35702, alone false, by Sal kind keys
+ZZQ seed 28: tick 35642 (kept + 0): "idle" 34800 to 34816 (16 ticks), waiting in his queue []
+ZZQ seed 28: tick 35644 (kept + 2): "take the keys" 35644 to 35716 (72 ticks), waiting in his queue []
+ZZD seed 28 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 29
+ZZD seed 29: night over true on tick 46443; a place kept from 45663; the keys stamped from 45692, their stamped way begun 45692, at rest 45730; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 45693, last 45729); the most apart 92.1 mm flat on tick 45701, part rides
+ZZP seed 29: part stands: ticks 45692 to 45692, 1 ticks
+ZZP seed 29: part rides: ticks 45693 to 45722, 30 ticks
+ZZP seed 29: part landed: ticks 45723 to 45729, 7 ticks
+ZZS seed 29: steps: first 45691, action since 45664, cut at null, touch 45693, let go 45722, alone false, by Sal kind keys
+ZZQ seed 29: tick 45663 (kept + 0): "idle" 45168 to 45184 (16 ticks), waiting in his queue []
+ZZQ seed 29: tick 45664 (kept + 1): "take the keys" 45664 to 45736 (72 ticks), waiting in his queue []
+ZZD seed 29 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 31
+ZZD seed 31: night over true on tick 54930; a place kept from 54281; the keys stamped from 54308, their stamped way begun 54308, at rest 54346; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 54309, last 54345); the most apart 92.1 mm flat on tick 54317, part rides
+ZZP seed 31: part stands: ticks 54308 to 54308, 1 ticks
+ZZP seed 31: part rides: ticks 54309 to 54338, 30 ticks
+ZZP seed 31: part landed: ticks 54339 to 54345, 7 ticks
+ZZS seed 31: steps: first 54307, action since 54280, cut at null, touch 54309, let go 54338, alone false, by Sal kind keys
+ZZQ seed 31: tick 54281 (kept + 0): "take the keys" 54280 to 54352 (72 ticks), waiting in his queue []
+ZZD seed 31 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 34
+ZZD seed 34: night over true on tick 84197; a place kept from 83296; the keys stamped from 83324, their stamped way begun 83324, at rest 83362; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 83325, last 83361); the most apart 92.1 mm flat on tick 83333, part rides
+ZZP seed 34: part stands: ticks 83324 to 83324, 1 ticks
+ZZP seed 34: part rides: ticks 83325 to 83354, 30 ticks
+ZZP seed 34: part landed: ticks 83355 to 83361, 7 ticks
+ZZS seed 34: steps: first 83323, action since 83296, cut at null, touch 83325, let go 83354, alone false, by Sal kind keys
+ZZQ seed 34: tick 83296 (kept + 0): "take the keys" 83296 to 83368 (72 ticks), waiting in his queue []
+ZZD seed 34 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 35
+ZZD seed 35: night over true on tick 27598; a place kept from 26946; the keys stamped from 26976, their stamped way begun 26976, at rest 27014; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 26977, last 27013); the most apart 92.1 mm flat on tick 26985, part rides
+ZZP seed 35: part stands: ticks 26976 to 26976, 1 ticks
+ZZP seed 35: part rides: ticks 26977 to 27006, 30 ticks
+ZZP seed 35: part landed: ticks 27007 to 27013, 7 ticks
+ZZS seed 35: steps: first 26975, action since 26948, cut at null, touch 26977, let go 27006, alone false, by Sal kind keys
+ZZQ seed 35: tick 26946 (kept + 0): "idle" 26728 to 26744 (16 ticks), waiting in his queue []
+ZZQ seed 35: tick 26948 (kept + 2): "take the keys" 26948 to 27020 (72 ticks), waiting in his queue []
+ZZD seed 35 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 36
+ZZD seed 36: night over true on tick 59648; a place kept from 58962; the keys stamped from 59014, their stamped way begun 59014, at rest 59052; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 59015, last 59051); the most apart 287.9 mm flat on tick 59032, part stands
+ZZP seed 36: part stands: ticks 59014 to 59032, 19 ticks
+ZZP seed 36: part goes: ticks 59033 to 59047, 15 ticks
+ZZP seed 36: part landed: ticks 59048 to 59051, 4 ticks
+ZZS seed 36: steps: first 59013, action since 59004, cut at null, touch 59033, let go 59062, alone false, by Sal kind keys
+ZZS seed 36: steps: first 59013, action since 59004, cut at 59032, touch 59033, let go 59062, alone false, by Sal kind keys
+ZZQ seed 36: tick 58962 (kept + 0): "idle" 58936 to 58952 (16 ticks), waiting in his queue []
+ZZQ seed 36: tick 58964 (kept + 2): "pull in the pot" 58964 to 59004 (40 ticks), waiting in his queue [take the keys 29]
+ZZQ seed 36: tick 59004 (kept + 42): "take the keys" 59004 to 59032 (28 ticks), waiting in his queue []
+ZZQ seed 36: tick 59032 (kept + 70): "idle" 59032 to 59048 (16 ticks), waiting in his queue []
+ZZD seed 36 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 37
+ZZD seed 37: night over true on tick 52423; a place kept from 51730; the keys stamped from 51760, their stamped way begun 51760, at rest 51798; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 51761, last 51797); the most apart 92.1 mm flat on tick 51769, part rides
+ZZP seed 37: part stands: ticks 51760 to 51760, 1 ticks
+ZZP seed 37: part rides: ticks 51761 to 51790, 30 ticks
+ZZP seed 37: part landed: ticks 51791 to 51797, 7 ticks
+ZZS seed 37: steps: first 51759, action since 51732, cut at null, touch 51761, let go 51790, alone false, by Sal kind keys
+ZZQ seed 37: tick 51730 (kept + 0): "idle" 51668 to 51684 (16 ticks), waiting in his queue []
+ZZQ seed 37: tick 51732 (kept + 2): "take the keys" 51732 to 51804 (72 ticks), waiting in his queue []
+ZZD seed 37 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 43
+ZZD seed 43: night over true on tick 103188; a place kept from 102584; the keys stamped from 102612, their stamped way begun 102612, at rest 102650; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 102613, last 102649); the most apart 92.1 mm flat on tick 102621, part rides
+ZZP seed 43: part stands: ticks 102612 to 102612, 1 ticks
+ZZP seed 43: part rides: ticks 102613 to 102642, 30 ticks
+ZZP seed 43: part landed: ticks 102643 to 102649, 7 ticks
+ZZS seed 43: steps: first 102611, action since 102584, cut at null, touch 102613, let go 102642, alone false, by Sal kind keys
+ZZQ seed 43: tick 102584 (kept + 0): "take the keys" 102584 to 102656 (72 ticks), waiting in his queue []
+ZZD seed 43 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 49
+ZZD seed 49: night over true on tick 55061; a place kept from 54111; the keys stamped from 54140, their stamped way begun 54140, at rest 54178; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 54141, last 54177); the most apart 92.1 mm flat on tick 54149, part rides
+ZZP seed 49: part stands: ticks 54140 to 54140, 1 ticks
+ZZP seed 49: part rides: ticks 54141 to 54170, 30 ticks
+ZZP seed 49: part landed: ticks 54171 to 54177, 7 ticks
+ZZS seed 49: steps: first 54139, action since 54112, cut at null, touch 54141, let go 54170, alone false, by Sal kind keys
+ZZQ seed 49: tick 54111 (kept + 0): "idle" 54004 to 54020 (16 ticks), waiting in his queue []
+ZZQ seed 49: tick 54112 (kept + 1): "take the keys" 54112 to 54184 (72 ticks), waiting in his queue []
+ZZD seed 49 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 52
+ZZD seed 52: night over true on tick 77946; a place kept from 77296; the keys stamped from 77324, their stamped way begun 77324, at rest 77362; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 77325, last 77361); the most apart 92.1 mm flat on tick 77333, part rides
+ZZP seed 52: part stands: ticks 77324 to 77324, 1 ticks
+ZZP seed 52: part rides: ticks 77325 to 77354, 30 ticks
+ZZP seed 52: part landed: ticks 77355 to 77361, 7 ticks
+ZZS seed 52: steps: first 77323, action since 77296, cut at null, touch 77325, let go 77354, alone false, by Sal kind keys
+ZZQ seed 52: tick 77296 (kept + 0): "take the keys" 77296 to 77368 (72 ticks), waiting in his queue []
+ZZD seed 52 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 53
+ZZD seed 53: night over true on tick 66318; a place kept from 65669; the keys stamped from 65696, their stamped way begun 65696, at rest 65734; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 65697, last 65733); the most apart 92.1 mm flat on tick 65705, part rides
+ZZP seed 53: part stands: ticks 65696 to 65696, 1 ticks
+ZZP seed 53: part rides: ticks 65697 to 65726, 30 ticks
+ZZP seed 53: part landed: ticks 65727 to 65733, 7 ticks
+ZZS seed 53: steps: first 65695, action since 65668, cut at null, touch 65697, let go 65726, alone false, by Sal kind keys
+ZZQ seed 53: tick 65669 (kept + 0): "take the keys" 65668 to 65740 (72 ticks), waiting in his queue []
+ZZD seed 53 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 54
+ZZD seed 54: night over true on tick 67527; a place kept from 66923; the keys stamped from 66952, their stamped way begun 66952, at rest 66990; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 66953, last 66989); the most apart 92.1 mm flat on tick 66961, part rides
+ZZP seed 54: part stands: ticks 66952 to 66952, 1 ticks
+ZZP seed 54: part rides: ticks 66953 to 66982, 30 ticks
+ZZP seed 54: part landed: ticks 66983 to 66989, 7 ticks
+ZZS seed 54: steps: first 66951, action since 66924, cut at null, touch 66953, let go 66982, alone false, by Sal kind keys
+ZZQ seed 54: tick 66923 (kept + 0): "idle" 66908 to 66924 (16 ticks), waiting in his queue []
+ZZQ seed 54: tick 66924 (kept + 1): "take the keys" 66924 to 66996 (72 ticks), waiting in his queue []
+ZZD seed 54 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 57
+ZZD seed 57: night over true on tick 58245; a place kept from 57296; the keys stamped from 57324, their stamped way begun 57324, at rest 57362; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 57325, last 57361); the most apart 92.1 mm flat on tick 57333, part rides
+ZZP seed 57: part stands: ticks 57324 to 57324, 1 ticks
+ZZP seed 57: part rides: ticks 57325 to 57354, 30 ticks
+ZZP seed 57: part landed: ticks 57355 to 57361, 7 ticks
+ZZS seed 57: steps: first 57323, action since 57296, cut at null, touch 57325, let go 57354, alone false, by Sal kind keys
+ZZQ seed 57: tick 57296 (kept + 0): "take the keys" 57296 to 57368 (72 ticks), waiting in his queue []
+ZZD seed 57 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 60
+ZZD seed 60: night over true on tick 41499; a place kept from 40895; the keys stamped from 40924, their stamped way begun 40924, at rest 40962; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 40925, last 40961); the most apart 92.1 mm flat on tick 40933, part rides
+ZZP seed 60: part stands: ticks 40924 to 40924, 1 ticks
+ZZP seed 60: part rides: ticks 40925 to 40954, 30 ticks
+ZZP seed 60: part landed: ticks 40955 to 40961, 7 ticks
+ZZS seed 60: steps: first 40923, action since 40896, cut at null, touch 40925, let go 40954, alone false, by Sal kind keys
+ZZQ seed 60: tick 40895 (kept + 0): "idle" 40600 to 40616 (16 ticks), waiting in his queue []
+ZZQ seed 60: tick 40896 (kept + 1): "take the keys" 40896 to 40968 (72 ticks), waiting in his queue []
+ZZD seed 60 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 62
+ZZD seed 62: night over true on tick 40762; a place kept from 40111; the keys stamped from 40140, their stamped way begun 40140, at rest 40178; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 40141, last 40177); the most apart 92.1 mm flat on tick 40149, part rides
+ZZP seed 62: part stands: ticks 40140 to 40140, 1 ticks
+ZZP seed 62: part rides: ticks 40141 to 40170, 30 ticks
+ZZP seed 62: part landed: ticks 40171 to 40177, 7 ticks
+ZZS seed 62: steps: first 40139, action since 40112, cut at null, touch 40141, let go 40170, alone false, by Sal kind keys
+ZZQ seed 62: tick 40111 (kept + 0): "idle" 39124 to 39140 (16 ticks), waiting in his queue []
+ZZQ seed 62: tick 40112 (kept + 1): "take the keys" 40112 to 40184 (72 ticks), waiting in his queue []
+ZZD seed 62 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 69
+ZZD seed 69: night over true on tick 30516; a place kept from 29832; the keys stamped from 29860, their stamped way begun 29860, at rest 29898; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 29861, last 29897); the most apart 92.1 mm flat on tick 29869, part rides
+ZZP seed 69: part stands: ticks 29860 to 29860, 1 ticks
+ZZP seed 69: part rides: ticks 29861 to 29890, 30 ticks
+ZZP seed 69: part landed: ticks 29891 to 29897, 7 ticks
+ZZS seed 69: steps: first 29859, action since 29832, cut at null, touch 29861, let go 29890, alone false, by Sal kind keys
+ZZQ seed 69: tick 29832 (kept + 0): "take the keys" 29832 to 29904 (72 ticks), waiting in his queue []
+ZZD seed 69 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 72
+ZZD seed 72: night over true on tick 73075; a place kept from 72382; the keys stamped from 72412, their stamped way begun 72412, at rest 72450; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 72413, last 72449); the most apart 92.1 mm flat on tick 72421, part rides
+ZZP seed 72: part stands: ticks 72412 to 72412, 1 ticks
+ZZP seed 72: part rides: ticks 72413 to 72442, 30 ticks
+ZZP seed 72: part landed: ticks 72443 to 72449, 7 ticks
+ZZS seed 72: steps: first 72411, action since 72384, cut at null, touch 72413, let go 72442, alone false, by Sal kind keys
+ZZQ seed 72: tick 72382 (kept + 0): "idle" 72320 to 72336 (16 ticks), waiting in his queue []
+ZZQ seed 72: tick 72384 (kept + 2): "take the keys" 72384 to 72456 (72 ticks), waiting in his queue []
+ZZD seed 72 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 75
+ZZD seed 75: night over true on tick 70517; a place kept from 69913; the keys stamped from 69940, their stamped way begun 69940, at rest 69978; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 69941, last 69977); the most apart 92.1 mm flat on tick 69949, part rides
+ZZP seed 75: part stands: ticks 69940 to 69940, 1 ticks
+ZZP seed 75: part rides: ticks 69941 to 69970, 30 ticks
+ZZP seed 75: part landed: ticks 69971 to 69977, 7 ticks
+ZZS seed 75: steps: first 69939, action since 69912, cut at null, touch 69941, let go 69970, alone false, by Sal kind keys
+ZZQ seed 75: tick 69913 (kept + 0): "take the keys" 69912 to 69984 (72 ticks), waiting in his queue []
+ZZD seed 75 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 78
+ZZD seed 78: night over true on tick 64322; a place kept from 63671; the keys stamped from 63700, their stamped way begun 63700, at rest 63738; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 63701, last 63737); the most apart 92.1 mm flat on tick 63709, part rides
+ZZP seed 78: part stands: ticks 63700 to 63700, 1 ticks
+ZZP seed 78: part rides: ticks 63701 to 63730, 30 ticks
+ZZP seed 78: part landed: ticks 63731 to 63737, 7 ticks
+ZZS seed 78: steps: first 63699, action since 63672, cut at null, touch 63701, let go 63730, alone false, by Sal kind keys
+ZZQ seed 78: tick 63671 (kept + 0): "idle" 63392 to 63408 (16 ticks), waiting in his queue []
+ZZQ seed 78: tick 63672 (kept + 1): "take the keys" 63672 to 63744 (72 ticks), waiting in his queue []
+ZZD seed 78 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 79
+ZZD seed 79: night over true on tick 37051; a place kept from 36360; the keys stamped from 36388, their stamped way begun 36388, at rest 36426; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 36389, last 36425); the most apart 92.1 mm flat on tick 36397, part rides
+ZZP seed 79: part stands: ticks 36388 to 36388, 1 ticks
+ZZP seed 79: part rides: ticks 36389 to 36418, 30 ticks
+ZZP seed 79: part landed: ticks 36419 to 36425, 7 ticks
+ZZS seed 79: steps: first 36387, action since 36360, cut at null, touch 36389, let go 36418, alone false, by Sal kind keys
+ZZQ seed 79: tick 36360 (kept + 0): "take the keys" 36360 to 36432 (72 ticks), waiting in his queue []
+ZZD seed 79 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 82
+ZZD seed 82: night over true on tick 60910; a place kept from 60259; the keys stamped from 60310, their stamped way begun 60310, at rest 60348; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 60311, last 60347); the most apart 287.9 mm flat on tick 60328, part stands
+ZZP seed 82: part stands: ticks 60310 to 60328, 19 ticks
+ZZP seed 82: part goes: ticks 60329 to 60343, 15 ticks
+ZZP seed 82: part landed: ticks 60344 to 60347, 4 ticks
+ZZS seed 82: steps: first 60309, action since 60300, cut at null, touch 60329, let go 60358, alone false, by Sal kind keys
+ZZS seed 82: steps: first 60309, action since 60300, cut at 60328, touch 60329, let go 60358, alone false, by Sal kind keys
+ZZQ seed 82: tick 60259 (kept + 0): "lean back" 60216 to 60304 (88 ticks), waiting in his queue []
+ZZQ seed 82: tick 60260 (kept + 1): "pull in the pot" 60260 to 60300 (40 ticks), waiting in his queue [take the keys 29]
+ZZQ seed 82: tick 60300 (kept + 41): "take the keys" 60300 to 60328 (28 ticks), waiting in his queue []
+ZZQ seed 82: tick 60328 (kept + 69): "idle" 60328 to 60344 (16 ticks), waiting in his queue []
+ZZD seed 82 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 83
+ZZD seed 83: night over true on tick 64586; a place kept from 63934; the keys stamped from 63964, their stamped way begun 63964, at rest 64002; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 63965, last 64001); the most apart 92.1 mm flat on tick 63973, part rides
+ZZP seed 83: part stands: ticks 63964 to 63964, 1 ticks
+ZZP seed 83: part rides: ticks 63965 to 63994, 30 ticks
+ZZP seed 83: part landed: ticks 63995 to 64001, 7 ticks
+ZZS seed 83: steps: first 63963, action since 63936, cut at null, touch 63965, let go 63994, alone false, by Sal kind keys
+ZZQ seed 83: tick 63934 (kept + 0): "idle" 63920 to 63936 (16 ticks), waiting in his queue []
+ZZQ seed 83: tick 63936 (kept + 2): "take the keys" 63936 to 64008 (72 ticks), waiting in his queue []
+ZZD seed 83 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 87
+ZZD seed 87: night over true on tick 44652; a place kept from 44048; the keys stamped from 44076, their stamped way begun 44076, at rest 44114; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 44077, last 44113); the most apart 92.1 mm flat on tick 44085, part rides
+ZZP seed 87: part stands: ticks 44076 to 44076, 1 ticks
+ZZP seed 87: part rides: ticks 44077 to 44106, 30 ticks
+ZZP seed 87: part landed: ticks 44107 to 44113, 7 ticks
+ZZS seed 87: steps: first 44075, action since 44048, cut at null, touch 44077, let go 44106, alone false, by Sal kind keys
+ZZQ seed 87: tick 44048 (kept + 0): "take the keys" 44048 to 44120 (72 ticks), waiting in his queue []
+ZZD seed 87 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 91
+ZZD seed 91: night over true on tick 78967; a place kept from 78363; the keys stamped from 78392, their stamped way begun 78392, at rest 78430; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 78393, last 78429); the most apart 92.1 mm flat on tick 78401, part rides
+ZZP seed 91: part stands: ticks 78392 to 78392, 1 ticks
+ZZP seed 91: part rides: ticks 78393 to 78422, 30 ticks
+ZZP seed 91: part landed: ticks 78423 to 78429, 7 ticks
+ZZS seed 91: steps: first 78391, action since 78364, cut at null, touch 78393, let go 78422, alone false, by Sal kind keys
+ZZQ seed 91: tick 78363 (kept + 0): "idle" 78244 to 78260 (16 ticks), waiting in his queue []
+ZZQ seed 91: tick 78364 (kept + 1): "take the keys" 78364 to 78436 (72 ticks), waiting in his queue []
+ZZD seed 91 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 92
+ZZD seed 92: night over true on tick 94788; a place kept from 94184; the keys stamped from 94212, their stamped way begun 94212, at rest 94250; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 94213, last 94249); the most apart 92.1 mm flat on tick 94221, part rides
+ZZP seed 92: part stands: ticks 94212 to 94212, 1 ticks
+ZZP seed 92: part rides: ticks 94213 to 94242, 30 ticks
+ZZP seed 92: part landed: ticks 94243 to 94249, 7 ticks
+ZZS seed 92: steps: first 94211, action since 94184, cut at null, touch 94213, let go 94242, alone false, by Sal kind keys
+ZZQ seed 92: tick 94184 (kept + 0): "take the keys" 94184 to 94256 (72 ticks), waiting in his queue []
+ZZD seed 92 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 96
+ZZD seed 96: night over true on tick 45205; a place kept from 44302; the keys stamped from 44354, their stamped way begun 44354, at rest 44392; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 44355, last 44391); the most apart 287.9 mm flat on tick 44372, part stands
+ZZP seed 96: part stands: ticks 44354 to 44372, 19 ticks
+ZZP seed 96: part goes: ticks 44373 to 44387, 15 ticks
+ZZP seed 96: part landed: ticks 44388 to 44391, 4 ticks
+ZZS seed 96: steps: first 44353, action since 44344, cut at null, touch 44373, let go 44402, alone false, by Sal kind keys
+ZZS seed 96: steps: first 44353, action since 44344, cut at 44372, touch 44373, let go 44402, alone false, by Sal kind keys
+ZZQ seed 96: tick 44302 (kept + 0): "idle" 44288 to 44304 (16 ticks), waiting in his queue []
+ZZQ seed 96: tick 44304 (kept + 2): "pull in the pot" 44304 to 44344 (40 ticks), waiting in his queue [take the keys 29]
+ZZQ seed 96: tick 44344 (kept + 42): "take the keys" 44344 to 44372 (28 ticks), waiting in his queue []
+ZZQ seed 96: tick 44372 (kept + 70): "idle" 44372 to 44388 (16 ticks), waiting in his queue []
+ZZD seed 96 done. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_keysdrawn.test.ts (28 tests) 321568ms
+     ✓ seed 26  6857ms
+     ✓ seed 27  6823ms
+     ✓ seed 28  7222ms
+     ✓ seed 29  9147ms
+     ✓ seed 31  10921ms
+     ✓ seed 34  18558ms
+     ✓ seed 35  5084ms
+     ✓ seed 36  11952ms
+     ✓ seed 37  9794ms
+     ✓ seed 43  21673ms
+     ✓ seed 49  11281ms
+     ✓ seed 52  16167ms
+     ✓ seed 53  13497ms
+     ✓ seed 54  13957ms
+     ✓ seed 57  10684ms
+     ✓ seed 60  8124ms
+     ✓ seed 62  7630ms
+     ✓ seed 69  5791ms
+     ✓ seed 72  15001ms
+     ✓ seed 75  13587ms
+     ✓ seed 78  12669ms
+     ✓ seed 79  7030ms
+     ✓ seed 82  12378ms
+     ✓ seed 83  12867ms
+     ✓ seed 87  8599ms
+     ✓ seed 91  15580ms
+     ✓ seed 92  19847ms
+     ✓ seed 96  8437ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  18:08:26
+   Duration  324.42s (transform 2.07s, setup 0ms, import 2.67s, tests 321.57s, environment 0ms)
+
+EXIT 0 END 11:13:50 AM disk 2198 MB
+Headset: UNKNOWN
+after: status 0
