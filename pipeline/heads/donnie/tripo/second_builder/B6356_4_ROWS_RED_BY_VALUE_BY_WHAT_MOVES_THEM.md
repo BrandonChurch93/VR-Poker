@@ -1313,3 +1313,27 @@ alone, "No bar is moved and no row is dropped." So of the 102 with
 no owner of a mend, 3 stand red by name already and 99 do not (my
 sum). The third red row of lids from the seat carries no such
 words.
+
+### In his record already: the upper lip's 6 and the light (12:34 PM MT)
+
+STATED by the first builder's record
+lips_on_the_page_with_and_without_the_lights_mouth_ellipsoid.json
+(98a8fc513, Dec 7), read by hand; of OLDER head files (rough
+70f50376, film 657a61c8), not the standing pair; llvmpipe, 1280 x
+720, the mustache's rest width 149 px. "A reading only; no head
+file changed and nothing here is landed"; the light's line was
+changed on a local scratch never pushed, "the line is the light's".
+
+| Cell | Lit rows of the upper lip, as it stood | With the light's mouth ellipsoid off |
+| --- | --- | --- |
+| rough, rest | 2 | 6 |
+| rough, laugh's peak | 2 | 5 |
+| film, rest | 2 | 5 |
+| film, laugh's peak | 2 | 4 |
+
+The row's bar is 0.060 of the mustache's rest width: 8.94 rows of
+149 px (my sum). So on those older files the light's ellipsoid
+moves the count by 2 to 4 rows and leaves each cell under the bar
+(6 of 149 is 0.040, my sum). What it says of the standing pair:
+UNKNOWN, not read on it. The six rows stay under "cannot say"; no
+row is moved by this.
