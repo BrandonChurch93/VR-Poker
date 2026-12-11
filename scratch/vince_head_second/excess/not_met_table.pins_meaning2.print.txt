@@ -1,0 +1,18 @@
+pins_meaning2.print -- the read of pins_meaning2_words.txt (pushed before this read), by /root/vince_head_second. Started 1:59:10 AM MT, Dec 11 | root free 1667 MB | the clone at 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 | under ulimit -v 3000000, python3 -B. No make, no draw, no test run. CUT, said here: a mouthInside record is cut at 400 characters; the test's lines at 330.
+   film: asset {"version": "2.0", "generator": "pipeline/heads/vince/tripo/fit_head.py"} | generator ends with fit_head.py: True
+      mesh 0 name eyeball_L | primitives 1 | extras keys ['castShadow'] | mouthInside: absent
+      mesh 1 name eyeball_R | primitives 1 | extras keys ['castShadow'] | mouthInside: absent
+      mesh 2 name toothpick | primitives 1 | extras keys ['castShadow'] | mouthInside: absent
+      mesh 3 name head | primitives 1 | extras keys ['targetNames'] | mouthInside: absent
+   rough: asset {"version": "2.0", "generator": "pipeline/heads/vince/tripo/fit_head.py"} | generator ends with fit_head.py: True
+      mesh 0 name eyeball_L | primitives 1 | extras keys ['castShadow'] | mouthInside: absent
+      mesh 1 name eyeball_R | primitives 1 | extras keys ['castShadow'] | mouthInside: absent
+      mesh 2 name toothpick | primitives 1 | extras keys ['castShadow'] | mouthInside: absent
+      mesh 3 name head | primitives 1 | extras keys ['targetNames'] | mouthInside: absent
+=== the test's lines that choose the way (grep -n), cut at 330
+1021:      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string }; meshes?: { extras?: { mouthInside?: { by?: string; points?: number; triangles?: number } } }[] };
+1022:      if (!(json.asset.generator ?? "").endsWith("fit_head.py")) return;
+1029:      // mesh with extras.mouthInside; the points left are renumbered, so a sha256 over the points in their order can be asked
+1040:      const mark = (json.meshes ?? []).map((m) => m.extras?.mouthInside).find((m) => m);
+1101:        return;
+ended 1:59:10 AM MT | root free after 1667 MB | clone status lines 0
