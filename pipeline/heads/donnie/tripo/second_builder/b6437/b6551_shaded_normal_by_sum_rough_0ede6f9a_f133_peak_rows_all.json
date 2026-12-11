@@ -1,0 +1,64 @@
+{
+ "tool": "shaded_normal_under_a_face_if_named_shapes_carried_rows_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "face": "F1.33's peak",
+ "shapes": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "eyeBlinkLeft": 0.067,
+  "eyeBlinkRight": 0.067
+ },
+ "shapesGivenARowInMemory": {
+  "jawOpen": 1382,
+  "mouthSmileLeft": 773,
+  "mouthSmileRight": 847,
+  "cheekSquintLeft": 563,
+  "cheekSquintRight": 625,
+  "mouthLowerDownLeft": 146,
+  "mouthLowerDownRight": 165,
+  "mouthUpperUpLeft": 543,
+  "mouthUpperUpRight": 652,
+  "browOuterUpLeft": 169,
+  "browOuterUpRight": 182,
+  "browInnerUp": 282,
+  "eyeBlinkLeft": 142,
+  "eyeBlinkRight": 140
+ },
+ "rowsGiven": 6611,
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "allOfTheHead": {
+  "pointsTheFaceMoves": 3694,
+  "offOver5Deg": 948,
+  "offOver10Deg": 424,
+  "offOver20Deg": 189,
+  "offOver30Deg": 116,
+  "largestOffDeg": 155.2,
+  "meanOffDeg": 5.46
+ },
+ "inTheBox": {
+  "pointsTheFaceMoves": 444,
+  "offOver5Deg": 344,
+  "offOver10Deg": 237,
+  "offOver20Deg": 127,
+  "offOver30Deg": 88,
+  "largestOffDeg": 155.2,
+  "meanOffDeg": 19.98
+ }
+}

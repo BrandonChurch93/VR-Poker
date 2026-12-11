@@ -1903,3 +1903,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   laugh's 14 228,228 B, smile's 4 90,216, blink's 2 11,942,
   speech's 41 818,216, together 861,224 against 90,224 spare;
   rough 357,630 B. Forecasts 72 cells, 28 not held. No make.
+- 3:45 PM MT Dec 11: B6551 (4) paper grown, all by file or by sum, no
+  make: his landed rough carried shape normals Dec 6 until
+  9e58ce90f (B1646 (2)); a signed-byte row is 5 B (z1) and three
+  0.185.0 takes it by file; by sum (reader 45b5fd76c, his
+  shape_normals.py's lines) rows in the laugh's 14 leave 342 of
+  799 points of the lips' box over 10 degrees off on film
+  ecafd11e (715 today), 237 of 444 on rough 0ede6f9a (404
+  today); at the ends 115 of 182 and 116 of 165. Forecasts 84
+  cells, 30 not held. Not yet mailed (next mail about 4:04 PM).

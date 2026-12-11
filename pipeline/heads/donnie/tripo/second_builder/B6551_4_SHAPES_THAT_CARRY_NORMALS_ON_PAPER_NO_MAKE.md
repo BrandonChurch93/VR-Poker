@@ -557,3 +557,24 @@ lips' box. STATED, from no run:
   10 degrees; mean 24 to 32.
 - Z9: rows in all 14 (6,611 rows): 35 to 55 in 100 over 10
   degrees; mean 11 to 17.
+
+## The sum on the rough (3:45 PM MT), rough 0ede6f9a
+
+A SUM IN MEMORY, head NOT FITTED, no file made; reader 45b5fd76c
+unchanged; F1.33's peak; the lips' box (444 skin points moved).
+Not read against his records (his record's rough cell is of his
+own face, jaw 0.5). Records: b6437/b6551_shaded_normal_by_sum_
+rough_0ede6f9a_f133_peak_rows_*.json (two).
+
+| shapes given rows | box: over 10 / 20 / 30 deg; mean | all of the head: moved; over 10 / 20 / 30; mean |
+|---|---|---|
+| none, as the file stands | 404 / 309 / 191; 32.77 | 3,694; 1,549 / 911 / 515; 14.24 |
+| all 14 (6,611 rows) | 237 / 127 / 88; 19.98 | 3,694; 424 / 189 / 116; 5.46 |
+
+Rows in all 14 would leave 237 of 444 points of the lips' box
+(53.4 in 100) over 10 degrees off on the rough; on the film 342
+of 799 (42.8 in 100).
+
+Forecast: Z8 MISSED (91.0 in 100 held; the mean 32.77, not 24 to
+32). Z9 MISSED (53.4 in 100 held; the mean 19.98, not 11 to 17).
+Sum by a tool's adding: 84 cells, 30 not held, 2 not judged.
