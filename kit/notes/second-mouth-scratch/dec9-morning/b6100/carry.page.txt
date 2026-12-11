@@ -1,4 +1,5 @@
 THE CARRYING, ON PAPER. B6100 (4) and (5). Written 1:48:43 AM MT Dec 11, 2026 (clock read). From prints I hold; no draw, no run, nothing made.
+WHICH TIP THIS PAGE SPEAKS FOR, put on 2:49:24 AM MT Dec 11 (B6133 (4)): "the tip" here is the joined line's tip, not agent/mouth-inside. MEASURED by the blobs' ids: the film and the rough on the line's tip 0743e0b4 are the same blobs as this page's tip's (film sha256 db9ba1f1, rough 6d6ee6fb), which the sheet m458's key names at 4e2fcf666.
 Every line below is MEASURED by me (print named), STATED (who), or UNKNOWN. Nothing here is called met. All 15 lines of the table stay NOT MET.
 
 THE TWO SIDES

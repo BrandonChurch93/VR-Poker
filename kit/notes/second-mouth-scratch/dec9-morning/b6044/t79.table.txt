@@ -53,3 +53,23 @@ WHAT WOULD OPEN A TRIAL, each by one ruling of the lead's, with my forecast:
      MADE AND DRAWN ONCE by B6100 (5), 1:55:51 AM MT Dec 11 (b6100/wl14.cmp.out): 12 failed | 3 passed against 10 | 5. Rough 10 RED still, the tip 4 columns at x 237 to 240. Rough 3 and rough 12 turned RED, not forecast. On paper now; no further make of this knob.
   b) film 13 (B5393): upperRowWideIn.film at his left 1.19 -> 1.07. Forecast: row 13 met, row 12's right end red.
   c) 8, 12, 15: no trial; a ruling on the carrying or on the count.
+
+PUT ON 2:49:24 AM MT Dec 11, 2026 (clock read), by B6127 (3), (4) and B6133 (1) to (4). bcbbbe7c is the base my own trials, prints and list stand on, and no one else's.
+Nothing is pushed to agent/mouth-inside, placed, named or offered. bcbbbe7c cannot be placed as it stands whatever a sheet says (B6133 (2)).
+16 Film row 13 on bcbbbe7c, RED BY NAME, MINE TO CLOSE NEXT. It stands further from its bars than the tip's film on two numbers (MEASURED, b6109/t16.cmp.out):
+   the row's width 0.828 of the mouth against 0.795 (the copy's 0.735, within 0.04); the page's right dark 0.096 against 0.108 (the bar 0.168, within 0.04).
+17 Rows outside the page, green on the line's tip and red on bcbbbe7c (b6100/carry.page.txt, E):
+   scene.men.holds, Donnie's lips row: 15 of 15 on the tip, RED on bcbbbe7c. MEASURED earlier (the page's E); the record is the men's builder's.
+   scene.donnie.mouth-inside's rough row A: RED on bcbbbe7c; the tip's copy of the test holds no row A.
+   ui.portraits 1 and join.portraits 2: UNKNOWN until read. My guess alone; not read on this pair.
+18 What the two readers name in bcbbbe7c's cell alone on sheet m458 (record and key 3086f94e6 on sheets/mouth_builder_second), STATED by x2 and z2, in their
+   words as my Mail 180 gives them:
+   x2: film rows 1, 2, 3, the right end of the row "much darker" (0.66 to 0.70 of the middle, the tip 0.87 to 0.88). z2: the end teeth darker, right end over middle 0.69.
+   x2: film row 4, saw-toothed lip edges at the corners.
+   z2: film rows 1 and 3, a lump on the upper lip's rim at the right (row 1, x 240 to 270, y 80 to 92).
+   z2: rough rows 5, 6, 7, slits at the picture's right end only.
+   A new sheet is owed before any placing, with a row shown again with its sides changed and the widest speech shape named on it; it is not built until line 16
+   and line 17 are closed or the lead says so (B6133 (3)).
+   THE TIP'S FILES, MEASURED 2:49:24 AM MT Dec 11 (gh api contents of public/assets/men at 0743e0b4, the blobs' ids beside git hash-object of my copies): the film and the
+   rough on the joined line's tip 0743e0b4 are the same blobs as the ones my pages and the sheet's key call the tip's (film 402b8286, sha256 db9ba1f1; rough
+   f233a81f, sha256 6d6ee6fb).
