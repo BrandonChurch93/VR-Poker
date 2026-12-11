@@ -1,0 +1,25 @@
+p1_film_points_note1.txt -- the forecast of p1_film_points_words.txt against the read, written 1:43:39 AM MT, Friday December 11, by
+/root/vince_head_second, after reading not_met_table.p1_film_points.print.txt in commands before this one (44 lines, 9,219 B; 57.3 s,
+peak memory 278 MB, exit 0; root 1,668 MB after; clone status 0 lines). HOW IT WAS READ: lines 2 to 44 on screen at a cut of 700
+characters, awk naming no line over 700 (so none was cut); line 1 is my own header (507 characters), not read on screen again.
+Every number MEASURED by that print unless it says RECKONED. No make, no draw, no test, no bar.
+
+THE READ (the placed film, the laugh's pose record, the seat's camera, 64 places a px of this tool's own).
+ Control: 527 places in 41 px without the stick; 460 in 36 px with it; 36 of the 69 triangles hold at least one place in both counts.
+ OF THE 27 POINTS OVER 0.5 MM OVER THE RIM: ALL 27 LIE UNDER THE 41 PX (their places fall in 10 of the 41 px: 618,375; 620,376;
+ 622,377; 625,378; 627,378; 641,377; 645,375; 646,374; 647,374; 648,373; in the other 31 px none of the 27 falls).
+ With the stick laid 24 lie under the 36 px; the 3 that do not: 6378, 6379, 27889 (all in px 648,373: 31 of 64 without, 0 with).
+ 23 of the 27 have at least one place on a triangle that holds them, without the stick and with it; the 4 with none: 6013, 27831,
+ 27834, 27904. Three of the four stand at the place of a point that has places (27831 at 5950's place, 27834 at 5965's, 27904 at
+ 6454's, each equal to 2 decimals of a px); 6013 stands at 625.52, 378.37, in the px of 6010, 6011, 6012 and 27839.
+ The 27 points stand at 18 places (9 places hold two points each), counted from the print's places at 2 decimals.
+
+FORECAST AGAINST THE READ.
+ T1 (527 in 41; 460 in 36): HELD.   T2 (15 to 27 under the 41 px): 27. HELD.
+ T3 (20 to 27 with a place on a triangle of their own): 23. HELD. "With the stick 1 to 6 fewer": 0 fewer. WRONG.
+ Size: time 60 to 90 s forecast, 57.3 s read: WRONG, under by 2.7 s. Memory 280 to 360 MB forecast, 278 MB read: WRONG, under by
+ 2 MB. Print under 12 kB: 9,219 B. HELD. Root 1,668 MB before and after.
+
+A WRONG WORD OF MINE in p1_film_stick_note1.txt (pushed 1:37 AM MT): under "Every number below MEASURED by the print" stands
+"(87 in 100)". The print holds no such number; I reckoned it. 460 / 527 = 0.8729 (RECKONED by awk in a command before this note).
+The note is not reworded; this line stands beside it.
