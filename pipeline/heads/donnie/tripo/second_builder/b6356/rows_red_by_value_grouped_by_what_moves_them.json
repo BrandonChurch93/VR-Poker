@@ -1,0 +1,1133 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rows_red_by_value_grouped_by_what_moves_them.py",
+ "says": "counts by the groups a paper names; which group a row stands in is the writer's holding (STATED), the counts and the values are cut from the rows' own messages",
+ "there": {
+  "file": "rhf6/unit_by_value/standing_folder.rows.json",
+  "sha256": "47c9d928c57716086628f7976804314a7e0f14985a6b702fcdebbc2f72c4ce57",
+  "folderRead": "pipeline/heads/donnie/tripo",
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "rows": 362,
+  "passed": 190,
+  "redByValue": 169,
+  "unread": 3
+ },
+ "now": {
+  "file": "x5/unit_by_value/x5.rows.after7d.vs_folder.json",
+  "sha256": "7ec27d86804e40c1f7e8a5ff233aa9188d482ed20cd0c5e3dab671b01ee432ae",
+  "folderRead": "/dev/shm/x/fold.x5",
+  "rough": "a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32884a",
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "rows": 362,
+  "passed": 169,
+  "redByValue": 188,
+  "unread": 5
+ },
+ "groupsFile": {
+  "file": "b6356/groups_by_what_moves_them.json",
+  "sha256": "dfdb28b966a92d1e98a02c0956c6a477d15ce0b98bd6f186895005400ae88ed8"
+ },
+ "groups": {
+  "the head's shape (its points at rest and the shapes' rows)": {
+   "count": 99,
+   "film": 46,
+   "rough": 53,
+   "noTierInTheName": 0,
+   "largestOverABarOf0": {
+    "value": 646.0,
+    "tier": "film",
+    "name": "Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) film, viseme_aa 1 with jawOpen 0.749: no skin triangle of the chin and the fold under the lower lip is turn"
+   },
+   "largestShareOverABarNot0": {
+    "share": 10.15,
+    "value": 6.09,
+    "op": "<=",
+    "bar": 0.6,
+    "tier": "film",
+    "label": "",
+    "name": "Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4)) film, the laugh's hold as the join's tip lays it, the corner at picture right: the skin'"
+   },
+   "under0AgainstALowerBar": [
+    {
+     "value": -0.53,
+     "bar": 0.0,
+     "name": "Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the upper lip's lower edge stands no lower than its place at rest (B3542 (3), bar B3551 (1)) f"
+    },
+    {
+     "value": -0.52,
+     "bar": 0.0,
+     "name": "Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the upper lip's lower edge stands no lower than its place at rest (B3542 (3), bar B3551 (1)) r"
+    }
+   ],
+   "starts": {
+    "upper lids at the look down": {
+     "count": 2,
+     "film": 2,
+     "rough": 0,
+     "furthest": {
+      "value": 6.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "film"
+     },
+     "values": [
+      6.0,
+      2.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "skin under the lower lip does not turn over": {
+     "count": 4,
+     "film": 2,
+     "rough": 2,
+     "furthest": {
+      "value": 646.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "film"
+     },
+     "values": [
+      93.0,
+      646.0,
+      44.0,
+      146.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "fold under the lower lip does not turn over": {
+     "count": 3,
+     "film": 2,
+     "rough": 1,
+     "furthest": {
+      "value": 87.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "film"
+     },
+     "values": [
+      10.0,
+      87.0,
+      4.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "lids at his laugh's peak from the seat": {
+     "count": 8,
+     "film": 0,
+     "rough": 8,
+     "furthest": {
+      "value": 3.0,
+      "op": "<",
+      "bar": 1.3,
+      "tier": "rough"
+     },
+     "values": [
+      2.0,
+      2.0,
+      3.0,
+      3.0,
+      1.1630434782608696,
+      1.180327868852459,
+      1.154746423927178,
+      1.1471354166666667
+     ],
+     "bars": [
+      1.1,
+      1.3
+     ]
+    },
+    "lids from the seat at 26.3 degrees upright": {
+     "count": 3,
+     "film": 0,
+     "rough": 3,
+     "furthest": {
+      "value": 2.0,
+      "op": "<",
+      "bar": 1.3,
+      "tier": "rough"
+     },
+     "values": [
+      2.0,
+      2.0,
+      1.0
+     ],
+     "bars": [
+      0.0,
+      1.3
+     ]
+    },
+    "lower lids' edge on the file with each ball at the ends of the looks": {
+     "count": 22,
+     "film": 11,
+     "rough": 11,
+     "furthest": {
+      "value": 19.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      0.7,
+      0.9,
+      0.6,
+      0.7,
+      0.6,
+      0.7,
+      0.5,
+      0.6,
+      0.7,
+      16.0,
+      0.6,
+      0.5,
+      0.7,
+      1.0,
+      0.5,
+      0.7,
+      0.5,
+      0.6,
+      0.7,
+      19.0,
+      10.0,
+      6.0
+     ],
+     "bars": [
+      0.0,
+      0.5
+     ]
+    },
+    "lids on the page: no counted px": {
+     "count": 1,
+     "film": 0,
+     "rough": 1,
+     "furthest": {
+      "value": 7.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      7.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "left mouth corner at the widest speech": {
+     "count": 1,
+     "film": 0,
+     "rough": 1,
+     "furthest": {
+      "value": 39.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      39.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "eyes' forwards, on the file": {
+     "count": 4,
+     "film": 2,
+     "rough": 2,
+     "furthest": {
+      "value": 6.1,
+      "op": "<=",
+      "bar": 1.0,
+      "tier": "rough"
+     },
+     "values": [
+      6.07,
+      5.56,
+      6.1,
+      5.59
+     ],
+     "bars": [
+      1.0
+     ]
+    },
+    "mouth pocket does not come out": {
+     "count": 1,
+     "film": 1,
+     "rough": 0,
+     "furthest": {
+      "value": 2.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "film"
+     },
+     "values": [
+      2.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "upper lip in the spoken frame": {
+     "count": 2,
+     "film": 1,
+     "rough": 1,
+     "furthest": {
+      "value": -0.53,
+      "op": ">=",
+      "bar": 0.0,
+      "tier": "film"
+     },
+     "values": [
+      -0.53,
+      -0.52
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "eyes: held on the player": {
+     "count": 2,
+     "film": 1,
+     "rough": 1,
+     "furthest": {
+      "value": 5.59,
+      "op": "<=",
+      "bar": 1.0,
+      "tier": "rough"
+     },
+     "values": [
+      5.59,
+      5.56
+     ],
+     "bars": [
+      1.0
+     ]
+    },
+    "skin is shaded by the moved surface's normal": {
+     "count": 4,
+     "film": 2,
+     "rough": 2,
+     "furthest": {
+      "value": 28.45,
+      "op": "<=",
+      "bar": 5.0,
+      "tier": "rough"
+     },
+     "values": [
+      27.62,
+      21.14,
+      28.45,
+      18.8
+     ],
+     "bars": [
+      5.0
+     ]
+    },
+    "upper lip keeps its height": {
+     "count": 2,
+     "film": 1,
+     "rough": 1,
+     "furthest": {
+      "value": 0.744,
+      "op": ">=",
+      "bar": 0.9,
+      "tier": "rough"
+     },
+     "values": [
+      0.874,
+      0.744
+     ],
+     "bars": [
+      0.9
+     ]
+    },
+    "mouth corners on the page: no row of the head file": {
+     "count": 4,
+     "film": 2,
+     "rough": 2,
+     "furthest": {
+      "value": 45.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      33.0,
+      2.0,
+      14.0,
+      45.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "open mouth on the page: no black piece": {
+     "count": 1,
+     "film": 0,
+     "rough": 1,
+     "furthest": {
+      "value": 18.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      18.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "open mouth on the page: no skin is drawn inside": {
+     "count": 4,
+     "film": 2,
+     "rough": 2,
+     "furthest": {
+      "value": 45.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "film"
+     },
+     "values": [
+      45.0,
+      24.0,
+      5.0,
+      10.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "laugh on the page: no lit px": {
+     "count": 1,
+     "film": 0,
+     "rough": 1,
+     "furthest": {
+      "value": 2.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      2.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "laugh on the page: no pale px of the head file": {
+     "count": 1,
+     "film": 0,
+     "rough": 1,
+     "furthest": {
+      "value": 57.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      57.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "laugh on the page: none of the head file's own": {
+     "count": 2,
+     "film": 1,
+     "rough": 1,
+     "furthest": {
+      "value": 22.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      22.0,
+      14.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "eyes at the copy's size: the dark middle and the ring": {
+     "count": 3,
+     "film": 3,
+     "rough": 0,
+     "furthest": {
+      "value": 27.299999999999997,
+      "op": "<=",
+      "bar": 8.0,
+      "tier": "film"
+     },
+     "values": [
+      27.299999999999997,
+      12.3,
+      4.6
+     ],
+     "bars": [
+      3.5,
+      8.0
+     ]
+    },
+    "eyes at the copy's size: each eye's dark part": {
+     "count": 2,
+     "film": 1,
+     "rough": 1,
+     "furthest": {
+      "value": 286.0,
+      "op": "<=",
+      "bar": 32.0,
+      "tier": "film"
+     },
+     "values": [
+      286.0,
+      232.0
+     ],
+     "bars": [
+      32.0
+     ]
+    },
+    "eyes at the laugh: the dark's share of the opening": {
+     "count": 4,
+     "film": 2,
+     "rough": 2,
+     "furthest": {
+      "value": 0.288,
+      "op": "<=",
+      "bar": 0.05,
+      "tier": "rough"
+     },
+     "values": [
+      0.272,
+      0.25,
+      0.288,
+      0.24
+     ],
+     "bars": [
+      0.05,
+      0.1
+     ]
+    },
+    "eyes at the laugh, 13.3 from the seat": {
+     "count": 2,
+     "film": 1,
+     "rough": 1,
+     "furthest": {
+      "value": 0.538,
+      "op": ">=",
+      "bar": 0.67,
+      "tier": "rough"
+     },
+     "values": [
+      0.557,
+      0.538
+     ],
+     "bars": [
+      0.67
+     ]
+    },
+    "chin at his laugh's peak from the seat, by reader ty8": {
+     "count": 8,
+     "film": 4,
+     "rough": 4,
+     "furthest": {
+      "value": 0.63,
+      "op": "<=",
+      "bar": 0.552,
+      "tier": "film"
+     },
+     "values": [
+      0.623,
+      0.353,
+      0.63,
+      0.362,
+      0.613,
+      0.235,
+      0.609,
+      0.235
+     ],
+     "bars": [
+      0.52,
+      0.552
+     ]
+    },
+    "upper lip's point under the mustache": {
+     "count": 2,
+     "film": 2,
+     "rough": 0,
+     "furthest": {
+      "value": 0.125,
+      "op": "<=",
+      "bar": 0.05,
+      "tier": "film"
+     },
+     "values": [
+      0.125,
+      0.125
+     ],
+     "bars": [
+      0.05
+     ]
+    },
+    "lips' skin beside the mouth corners": {
+     "count": 5,
+     "film": 3,
+     "rough": 2,
+     "furthest": {
+      "value": 6.09,
+      "op": "<=",
+      "bar": 0.6,
+      "tier": "film"
+     },
+     "values": [
+      6.09,
+      1.27,
+      4.53,
+      3.82,
+      4.78
+     ],
+     "bars": [
+      0.6
+     ]
+    },
+    "picture-right mouth corner at the carried hold": {
+     "count": 1,
+     "film": 0,
+     "rough": 1,
+     "furthest": {
+      "value": 15.0,
+      "op": "<=",
+      "bar": 4.0,
+      "tier": "rough"
+     },
+     "values": [
+      15.0
+     ],
+     "bars": [
+      4.0
+     ]
+    }
+   }
+  },
+  "the paint (Brandon's pictures, and the pictures at the hair's edge)": {
+   "count": 19,
+   "film": 5,
+   "rough": 14,
+   "noTierInTheName": 0,
+   "largestOverABarOf0": {
+    "value": 142.0,
+    "tier": "rough",
+    "name": "Donnie's skin beside the hair's front edge before the ear: the wedge and the dash (B2711 (2)): rough, at rest, 26.3 handed to the page's camera, read on this head file the texels: 0 skin texels 2.4 mm"
+   },
+   "largestShareOverABarNot0": {
+    "share": 12.104,
+    "value": 60.522291701752046,
+    "op": "<=",
+    "bar": 5.0,
+    "tier": "rough",
+    "label": "hue, degrees from F3's",
+    "name": "Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1)) rough eyeball_L: an iris of 12 points or more, 6 degrees or more from the axis, whose hue is within 5 degrees of F3's"
+   },
+   "under0AgainstALowerBar": [],
+   "starts": {
+    "eyes' discs: F3's hue": {
+     "count": 2,
+     "film": 0,
+     "rough": 2,
+     "furthest": {
+      "value": 60.522291701752046,
+      "op": "<=",
+      "bar": 5.0,
+      "tier": "rough"
+     },
+     "values": [
+      60.522291701752046,
+      60.522291701752046
+     ],
+     "bars": [
+      5.0
+     ]
+    },
+    "lower lip is redder": {
+     "count": 4,
+     "film": 2,
+     "rough": 2,
+     "furthest": {
+      "value": 0.017,
+      "op": ">=",
+      "bar": 0.095,
+      "tier": "film"
+     },
+     "values": [
+      0.042,
+      0.017,
+      0.047,
+      0.06
+     ],
+     "bars": [
+      0.095
+     ]
+    },
+    "lower lip's top rim": {
+     "count": 2,
+     "film": 1,
+     "rough": 1,
+     "furthest": {
+      "value": 1.454,
+      "op": "<=",
+      "bar": 1.29,
+      "tier": "rough"
+     },
+     "values": [
+      1.297,
+      1.454
+     ],
+     "bars": [
+      1.29
+     ]
+    },
+    "mustache's colour": {
+     "count": 4,
+     "film": 2,
+     "rough": 2,
+     "furthest": {
+      "value": 32.6,
+      "op": ">=",
+      "bar": 72.4,
+      "tier": "film"
+     },
+     "values": [
+      32.6,
+      35.1,
+      32.7,
+      37.0
+     ],
+     "bars": [
+      62.0,
+      72.4
+     ]
+    },
+    "mustache's ends and thickness": {
+     "count": 1,
+     "film": 0,
+     "rough": 1,
+     "furthest": {
+      "value": 0.0207,
+      "op": ">=",
+      "bar": 0.025,
+      "tier": "rough"
+     },
+     "values": [
+      0.0207
+     ],
+     "bars": [
+      0.025
+     ]
+    },
+    "pale rim at the hair's front edge, bar by bar": {
+     "count": 3,
+     "film": 0,
+     "rough": 3,
+     "furthest": {
+      "value": 0.1351,
+      "op": ">=",
+      "bar": 0.75402,
+      "tier": "rough"
+     },
+     "values": [
+      52.72,
+      47.71,
+      0.1351
+     ],
+     "bars": [
+      0.75402,
+      53.658,
+      90.054
+     ]
+    },
+    "skin beside the hair's front edge before the ear: the wedge and the dash": {
+     "count": 3,
+     "film": 0,
+     "rough": 3,
+     "furthest": {
+      "value": 0.7634,
+      "op": ">=",
+      "bar": 0.9,
+      "tier": "rough"
+     },
+     "values": [
+      0.7634,
+      35.0,
+      142.0
+     ],
+     "bars": [
+      0.0,
+      0.9
+     ]
+    }
+   }
+  },
+  "the lamps and the grade": {
+   "count": 13,
+   "film": 5,
+   "rough": 8,
+   "noTierInTheName": 0,
+   "largestOverABarOf0": null,
+   "largestShareOverABarNot0": {
+    "share": 8.0,
+    "value": 8.0,
+    "op": "=",
+    "bar": 1.0,
+    "tier": "film",
+    "label": "",
+    "name": "Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) film, close, at rest: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file"
+   },
+   "under0AgainstALowerBar": [],
+   "starts": {
+    "round black middle on the page": {
+     "count": 1,
+     "film": 0,
+     "rough": 1,
+     "furthest": {
+      "value": 1.45,
+      "op": "<=",
+      "bar": 1.4,
+      "tier": "rough"
+     },
+     "values": [
+      1.45
+     ],
+     "bars": [
+      1.4
+     ]
+    },
+    "eyes at rest: the dark part of each eye is one whole piece": {
+     "count": 4,
+     "film": 3,
+     "rough": 1,
+     "furthest": {
+      "value": 8.0,
+      "op": "=",
+      "bar": 1.0,
+      "tier": "film"
+     },
+     "values": [
+      3.0,
+      4.0,
+      8.0,
+      4.0
+     ],
+     "bars": [
+      1.0
+     ]
+    },
+    "upper lip is lit at the mouth's middle": {
+     "count": 3,
+     "film": 1,
+     "rough": 2,
+     "furthest": {
+      "value": 0.0264,
+      "op": ">=",
+      "bar": 0.06,
+      "tier": "rough"
+     },
+     "values": [
+      0.0577,
+      0.0317,
+      0.0264
+     ],
+     "bars": [
+      0.06
+     ]
+    },
+    "upper lip is lit beside the mouth's middle": {
+     "count": 3,
+     "film": 1,
+     "rough": 2,
+     "furthest": {
+      "value": 0.0211,
+      "op": ">=",
+      "bar": 0.043,
+      "tier": "rough"
+     },
+     "values": [
+      0.0367,
+      0.0368,
+      0.0211
+     ],
+     "bars": [
+      0.043
+     ]
+    },
+    "pale rim on the skin at the hair's front edge before the ear, by the light alone": {
+     "count": 1,
+     "film": 0,
+     "rough": 1,
+     "furthest": {
+      "value": 7.06,
+      "op": ">=",
+      "bar": 22.212,
+      "tier": "rough"
+     },
+     "values": [
+      7.06
+     ],
+     "bars": [
+      22.212
+     ]
+    },
+    "shade under the temple end": {
+     "count": 1,
+     "film": 0,
+     "rough": 1,
+     "furthest": {
+      "value": 261.0,
+      "op": "<=",
+      "bar": 107.0,
+      "tier": "rough"
+     },
+     "values": [
+      261.0
+     ],
+     "bars": [
+      107.0
+     ]
+    }
+   }
+  },
+  "the mouth's piece (and how it sits behind the lips)": {
+   "count": 14,
+   "film": 8,
+   "rough": 6,
+   "noTierInTheName": 0,
+   "largestOverABarOf0": {
+    "value": 48.0,
+    "tier": "rough",
+    "name": "Donnie's laugh on the page: no dark line under Lum 40 stands in the 4 px above the tooth tops (B3227 (2)) rough, his laugh's peak, 26.3 from the seat, both drawers: 0 columns hold a px under Lum 40 in"
+   },
+   "largestShareOverABarNot0": null,
+   "under0AgainstALowerBar": [],
+   "starts": {
+    "laugh on the page: no band under Lum 40": {
+     "count": 1,
+     "film": 0,
+     "rough": 1,
+     "furthest": {
+      "value": 5.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      5.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "laugh on the page: no dark line under Lum 40": {
+     "count": 2,
+     "film": 1,
+     "rough": 1,
+     "furthest": {
+      "value": 48.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      13.0,
+      48.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "rough head on the join at the laugh's peak: no px of the dark line above the tooth tops": {
+     "count": 2,
+     "film": 0,
+     "rough": 2,
+     "furthest": {
+      "value": 6.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      6.0,
+      6.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "lower lip's left corner at the hold": {
+     "count": 2,
+     "film": 2,
+     "rough": 0,
+     "furthest": {
+      "value": 10.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "film"
+     },
+     "values": [
+      4.0,
+      10.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "mouth corners at the laugh's hold show no dark px of the mouth's piece": {
+     "count": 6,
+     "film": 4,
+     "rough": 2,
+     "furthest": {
+      "value": 35.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "film"
+     },
+     "values": [
+      34.0,
+      34.0,
+      34.0,
+      35.0,
+      21.0,
+      21.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "mouth corners at the page's closed smile show no dark px of the mouth's piece": {
+     "count": 1,
+     "film": 1,
+     "rough": 0,
+     "furthest": {
+      "value": 6.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "film"
+     },
+     "values": [
+      6.0
+     ],
+     "bars": [
+      0.0
+     ]
+    }
+   }
+  },
+  "the page (the body under the head and the head's pitch)": {
+   "count": 24,
+   "film": 2,
+   "rough": 22,
+   "noTierInTheName": 0,
+   "largestOverABarOf0": {
+    "value": 1177.0,
+    "tier": "rough",
+    "name": "Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (4)) rough, the page's largest "
+   },
+   "largestShareOverABarNot0": null,
+   "under0AgainstALowerBar": [],
+   "starts": {
+    "chin on the page: the body is drawn before no px": {
+     "count": 14,
+     "film": 0,
+     "rough": 14,
+     "furthest": {
+      "value": 1177.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      821.0,
+      93.0,
+      2.0,
+      806.0,
+      90.0,
+      2.0,
+      800.0,
+      89.0,
+      35.0,
+      5.0,
+      1177.0,
+      133.0,
+      34.0,
+      3.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "chin at a spoken frame: at line A6.79's frame 171": {
+     "count": 8,
+     "film": 2,
+     "rough": 6,
+     "furthest": {
+      "value": 18.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      3.0,
+      1.0,
+      6.0,
+      1.0,
+      6.0,
+      1.0,
+      18.0,
+      3.0
+     ],
+     "bars": [
+      0.0
+     ]
+    },
+    "chin at the spoken frame with the jaw open widest": {
+     "count": 2,
+     "film": 0,
+     "rough": 2,
+     "furthest": {
+      "value": 3.0,
+      "op": "=",
+      "bar": 0.0,
+      "tier": "rough"
+     },
+     "values": [
+      3.0,
+      1.0
+     ],
+     "bars": [
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "redByValueNowAndNotThere": {
+  "count": 19,
+  "byStart": {
+   "upper lip's edge does not hang under the line": 2,
+   "upper lip's edge at sound F1.32 frame 23": 4,
+   "mouth corners at the laugh's hold show no dark px of the mouth's piece": 2,
+   "laugh's hold opens under the upper teeth": 6,
+   "upper lip's foot by the head's own points": 4,
+   "mouth corners at the page's closed smile show no dark px of the mouth's piece": 1
+  }
+ },
+ "sums": {
+  "inGroups": 169,
+  "redByValueThere": 169,
+  "redByValueNow": 188
+ }
+}

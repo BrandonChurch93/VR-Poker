@@ -1,0 +1,179 @@
+# The rows red by value, grouped by what moves them (B6356 (4), B6369 (3))
+
+Written 11:26 AM MT, Dec 11, 2026, by the second builder of Donnie's
+head. On paper only: nothing is built, placed, named or offered,
+no bar is moved, no row is run for it. The table is no bar.
+
+## Misses first
+
+- MISS: B6369 (3) asks the table over 187. The count stands at 188
+  since chain 7d (the lids' counted px on the software drawer, 7 px,
+  red by its own name on the standing folder too). The table is over
+  188: the standing folder's 169 and chain 8's 19.
+- MISS: which group a row stands in is MY HOLDING (STATED), read from
+  the row's own words and its reader's first lines. I measured no
+  cause for it. Where I hold a row between two groups it is said.
+- MISS: the trial's forecast is from no run and no print of mine on
+  the lever; it is a sum on the standing record's numbers.
+
+## How it is counted (MEASURED by the tool)
+
+Tool `rows_red_by_value_grouped_by_what_moves_them.py`, committed
+at cbf5bc2d3 before its numbers were sent. Groups:
+`b6356/groups_by_what_moves_them.json`. Record:
+`b6356/rows_red_by_value_grouped_by_what_moves_them.json`.
+
+- It reads the standing folder's rows (rough 0ede6f9a, film
+  ecafd11e): passed 190, red by value 169, unread 3 of 362. Each
+  value and bar is cut from the row's own message there.
+- It reads the x5 scratch copy's rows after chain 7d (WITH THE NECK
+  STEP, chain 11): passed 169, red by value 188, unread 5.
+- In groups: 169 of 169. Red by value now and not there: 19.
+- A read on the scratch file calls nothing MET (B6096 (3)).
+
+## The table (counts and values MEASURED, groups STATED)
+
+| What moves them | Rows | Film | Rough | Worst value |
+| --- | --- | --- | --- | --- |
+| The head's shape | 99 | 46 | 53 | 646 skin triangles turned over against 0 (film, skin under the lower lip, widest speech); 6.09 mm against at most 0.6 (film, lips' skin beside the mouth corners at the hold) |
+| The paint | 19 | 5 | 14 | hue 60.5 degrees from F3's against at most 5 (rough, eyes' discs); 142 texels against 0 (rough, the wedge's third row) |
+| The lamps and the grade | 13 | 5 | 8 | 8 pieces against 1 (film, an eye's dark part at rest); 7.06 against at least 22.212 (rough, pale rim by the light alone) |
+| The mouth's piece | 14 | 8 | 6 | 48 px against 0 (rough, dark line above the tooth tops); 35 px against 0 (film, mouth corners at the hold) |
+| The page | 24 | 2 | 22 | 1,177 px against 0 (rough, the body drawn before the chin's skin) |
+| Sum (my sum, and the tool's) | 169 | 66 | 103 | |
+
+Under the table, on its own line and in no group: chain 8's 19,
+red by value on the x5 copy and passed on the standing folder. That
+read was withdrawn (B6077 (1)); they are not x5's reds. By kind: the
+laugh's hold opens under the upper teeth 6; the upper lip's edge at
+sound F1.32 frame 23, 4; the upper lip's foot by the head's own
+points 4; the upper lip's edge under the corners' line at the hold
+2; mouth corners at the hold 2; at the closed smile 1.
+
+### The head's shape, 99, by kind (furthest value against its bar)
+
+| Kind | Rows | Furthest |
+| --- | --- | --- |
+| Lower lids' edge on the file at the looks (B1971 (3)) | 22 | step 0.9 mm against under 0.5; 19 columns against 0 |
+| Lids at the laugh's peak from the seat | 8 | 3 px against under 1.3; rough over film 1.180 against 1.1 |
+| Lids at 26.3 upright | 3 | 2 px against under 1.3 |
+| Lids' counted px, software drawer | 1 | 7 px against 0 |
+| Upper lids at the look down | 2 | 6 against 0 |
+| Eyes' forwards, on the file and held | 4 | 6.1 degrees against at most 1 |
+| Eyes held on the player | 2 | 5.59 degrees against at most 1 |
+| Eyes at the copy's size, dark part | 2 | 286 px off against at most 32 |
+| Eyes at the copy's size, middle and ring | 3 | 27.3 off against at most 8 |
+| Eyes at the laugh, disc over opening | 2 | 0.538 against at least 0.67 |
+| Eyes at the laugh, the dark's share | 4 | 0.288 off against at most 0.05 |
+| Skin under the lower lip turns over | 4 | 646 triangles against 0 |
+| Fold under the lower lip turns over | 3 | 87 against 0 |
+| Mouth pocket through the skin | 1 | 2 against 0 |
+| Mouth corners, rows over own skin | 4 | 45 against 0 |
+| Open mouth, skin inside the opening | 4 | 45 against 0 |
+| Open mouth, black piece beside it | 1 | 18 against 0 |
+| Left mouth corner, widest speech | 1 | 39 against 0 |
+| Laugh, lit px in the black | 1 | 2 against 0 |
+| Laugh, pale px edging the black | 1 | 57 against 0 |
+| Laugh, head's own between lip and teeth | 2 | 22 against 0 |
+| Lips' skin beside the corners at the hold | 5 | 6.09 mm against at most 0.6 |
+| Upper lip in the spoken frame 171 | 2 | -0.53 against at least 0 |
+| Upper lip keeps its height in the laugh | 2 | 0.744 against at least 0.9 |
+| Upper lip's point under the mustache | 2 | 0.125 against at most 0.05 |
+| Pale line at the picture-right corner | 1 | 15 against at most 4 |
+| Skin shaded by the moved surface's normal | 4 | 28.45 degrees against at most 5 |
+| Chin at the laugh's peak, reader ty8's rules | 8 | 0.63 against at most 0.552; 0.235 against at least 0.52 |
+
+Held between groups (STATED): the 11 rows of the eyes against the
+copy of F3 (2, 3, 2, 4) stand under shape by my holding; the disc's
+painted size and the light on it may move them too. UNKNOWN which.
+The 4 rows of the moved surface's normal are shape rows; the normals
+road stays closed.
+
+### The other groups, by kind
+
+- Paint, 19: eyes' discs' hue 2 (60.5 degrees); lower lip redder 4
+  (0.017 against at least 0.095); lower lip's top rim 2 (1.454
+  against at most 1.29); mustache's colour 4 (32.6 against at least
+  72.4); mustache's ends 1 (0.0207 against at least 0.025); pale rim
+  bar by bar 3 (0.1351 against at least 0.75402); the wedge and the
+  dash 3 (0.7634 against at least 0.9; dash 35; 142 texels).
+  Brandon's paint is not repainted.
+- Lamps and grade, 13: eyes at rest one whole piece 4 (8 pieces);
+  upper lip lit at the middle 3 (0.0264 against at least 0.06) and
+  beside it 3 (0.0211 against at least 0.043); round black middle 1
+  (1.45 against at most 1.4); shade under the lower lid's roll 1
+  (261 px against at most 107); pale rim by the light alone 1.
+- Mouth's piece, 14: mouth corners at the hold 6 (35 px); lower
+  lip's left corner 2 (10); dark line above the tooth tops 2 (48);
+  the same line on the join's fitted file 2 (6 px each); band above
+  the tooth tops 1 (5); corners at the closed smile 1 (6).
+- The page, 24: chin on the page 14 (1,177 px); chin at spoken
+  frame 171, 8 (18 px); jaw open widest, frame 119, 2 (3 px).
+
+## The one trial of my own (a proposal; nothing is built)
+
+THE LEVER (one): the POSITION rows of the eight eyeLook shapes (In,
+Out, Up, Down, Left and Right) at the lower lids' points, on both
+tiers, so the lower lid's skin stands in front of the painted disc
+where the turned ball brings it through.
+
+WHY THIS ONE: it is the largest kind whose lever is my own and is on
+no closed list I hold: 22 rows (11 film, 11 rough). The lips' and
+mouth's kinds are closed trials or the mouth's; the eyes' forwards
+need a ball turned; paint, lamps and page are not mine.
+
+MEASURED on the standing pair (`lid_looks_on_the_file.json`, by
+`lid_looks.py`): with the page's lids laid, the disc comes through
+the skin at up to 2,883 places (film, eyeball_L, toward the
+nose); film, eyeball_L, held: 1,378 places, 13.78 mm2, at most
+1.77 mm in front of the skin. With the lids at rest the same look
+reads 1,699. The eight shapes as they stand do not carry the lid in
+front of the disc. STATED by the test's own words: the disc stands
+1.6 mm proud of the white's ball.
+
+BARS, in words, written before any build:
+
+- L1 the 22 rows as they stand, not moved: the edge's own step
+  under 0.5 mm, and under 0.5 mm from his painted line in every
+  column read, at each ball, each look, both tiers.
+- L2 changed: POSITION rows of the eyeLook shapes at lower-lid
+  points alone. No rest point, no normal, no paint, no ball point,
+  no other shape, no point added. Nothing toward a black disc.
+- L3 the files' bars: rough at most 14,000 triangles, 4 draws,
+  8,000 points; film at most 30,000 points, 10,000,000 B, 7 draws.
+- L4 no row that passes on the standing pair turns red by value;
+  the lids', the blink's and the eyes' rows read on both drawers;
+  rows unread named.
+- L5 scratch only, made from the standing rough 0ede6f9a and the
+  standing film ecafd11e, not from x5; no standing film byte
+  changes (B5784); placed nowhere, named to no one. A sheet by lot
+  only on the lead's word, its key to the lead alone.
+
+FORECAST (STATED, from no run): of the 22, 14 turn; 22 at most;
+under 8 is a miss. The 5 column rows and the steps at 0.5 and 0.6
+first; the steps at 0.7 and 0.9 last, since one shape must serve
+looks that mix it at part weight. New reds forecast: 0. Rows I hold
+at risk: lids at 26.3 upright, the lid specks on the page, the
+lids' counted px. Whether the move shows at 1 to 1: UNKNOWN.
+
+## The 5 unread on the x5 copy: what would read each
+
+1. "rough ... is the file its json names": a build's own json that
+   names the file. A scratch file is in no json; only a made and
+   recorded build reads it.
+2. The lower lids' probe's whole count (`lid_specks_page.py`): the
+   page's builder's probe draws the page tree's own rough and takes
+   no head file. A commit of the page's tree that holds this head
+   would read it.
+3. Point 1457, rows C and SP: `rows_c_and_sp.py` on two stills
+   drawn by the hair's builder's tool in his tree. His draw of this
+   file would read it.
+4. The fold's texels step nc1, the chain of two readings:
+   `glb_rows_diff.py` of this file against the rough 205d9630.
+5. The same step, 17 px of the normal picture:
+   `pictures_px_differ.py` of this file against the rough 90406a6d.
+
+For 4 and 5 the folder's records are of the rough fa1c1f2c. Where
+the roughs 205d9630 and 90406a6d stand on this disk: UNKNOWN, not
+looked for. 3, 4 and 5 are unread on the standing folder too. The
+unread are no end MET and none is taken off a list (B6313 (2)).
