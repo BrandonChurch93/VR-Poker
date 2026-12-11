@@ -1,0 +1,15 @@
+cpedge WORDS, written 4:35:09 AM MT Dec 11 (clock read), BEFORE the run. A read at rest of two things I hold: the /tmp copy of F3 (/tmp/don/f3copy.png,
+its cut 1640, 440 to 1960, 658; the approved folder is not opened) and bcbbbe7c's film by my reader. No draw, no make, no knob stepped, no test changed.
+WHY: the bars paper's N2 lays the copy's short left end (0.443) on the upper lip, and that is a reckoning. The end can be short from above (the
+lip's edge standing lower there) or from below (the teeth's lower edge standing higher there). Which: UNKNOWN.
+THE TOOL: cpedge.py.
+  The copy, by the test's own row rule (its lines 257, 258 and its words): the px with Lum over 100 and green over 0.7 of red that hang together
+  by their sides with the seed px (155, 66) of the box. THE CHECK FIRST, against the test's own words: the row on x 96 to 213, 118 columns, a tenth
+  12, 7.4 and 11.7 px over 16.8 px (0.443 and 0.697), the end columns 2 and 8 px. If the check fails the tool says so and what follows is its own.
+  Then, column by column: the row's upper edge and lower edge (box y). Means over the left tenth, the middle tenth and the right tenth, and how far
+  each end's upper edge stands under the middle's and each end's lower edge over the middle's.
+  bcbbbe7c, by my reader (the page's eye; parts, not light): the same edges of the upper teeth as seen under the skin, on its own tenths.
+FORECAST, a guess: on the copy the left end's upper edge stands 5 px or more under the middle's upper edge and gives more than half of the
+shortening; on bcbbbe7c the ends' upper edges stand within 2 px of the middle's.
+WHAT IT CANNOT SAY: whether the copy's head is tipped in the picture (a tip moves both edges the same way at an end; printed, not judged); what the
+copy's edge is made of (lip, shade or tooth); a lit edge on bcbbbe7c (my reader gives the seen edge; the page's lit row is 1.6 and 2.6 px less).
