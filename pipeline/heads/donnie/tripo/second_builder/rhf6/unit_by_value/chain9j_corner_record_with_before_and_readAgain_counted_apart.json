@@ -1,0 +1,54 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/records_of_a_copy_beside_the_folders.py",
+ "copy": "/dev/shm/x/fold.rhf6",
+ "folder": "pipeline/heads/donnie/tripo",
+ "keysCountedApart": [
+  "at",
+  "before",
+  "checkout",
+  "commit",
+  "drawnFrom",
+  "file",
+  "fitReport",
+  "fitted",
+  "from",
+  "glb",
+  "in",
+  "jobs",
+  "json",
+  "made",
+  "name",
+  "out",
+  "path",
+  "picture",
+  "raw",
+  "readAgain",
+  "record",
+  "report",
+  "says",
+  "sha256",
+  "still",
+  "stills",
+  "tool",
+  "toolSha256",
+  "trace",
+  "when"
+ ],
+ "records": {
+  "corner_black_on_the_page_26_3.json": {
+   "leavesInBoth": 108,
+   "inTheCopyAlone": 17,
+   "inTheFolderAlone": 12,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 24,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

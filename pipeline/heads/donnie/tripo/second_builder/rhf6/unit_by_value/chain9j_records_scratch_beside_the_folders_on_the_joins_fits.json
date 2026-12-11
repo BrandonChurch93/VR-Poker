@@ -1,0 +1,115 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/records_of_a_copy_beside_the_folders.py",
+ "copy": "/dev/shm/x/fold.rhf6",
+ "folder": "pipeline/heads/donnie/tripo",
+ "keysCountedApart": [
+  "at",
+  "checkout",
+  "commit",
+  "drawnFrom",
+  "file",
+  "fitReport",
+  "fitted",
+  "from",
+  "glb",
+  "in",
+  "jobs",
+  "json",
+  "made",
+  "name",
+  "out",
+  "path",
+  "picture",
+  "raw",
+  "record",
+  "report",
+  "says",
+  "sha256",
+  "still",
+  "stills",
+  "tool",
+  "toolSha256",
+  "trace",
+  "when"
+ ],
+ "records": {
+  "second_builder/right_corners_thin_pale_line_px_by_part_at_the_carried_hold_film_gl.json": {
+   "leavesInBoth": 178,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 8,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    72
+   ]
+  },
+  "second_builder/right_corners_thin_pale_line_px_by_part_at_the_carried_hold_rough_gl.json": {
+   "leavesInBoth": 298,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 6,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    73
+   ]
+  },
+  "corner_black_on_the_page_26_3.json": {
+   "leavesInBoth": 108,
+   "inTheCopyAlone": 17,
+   "inTheFolderAlone": 12,
+   "valuesThatAreNumbersAndDiffer": 19,
+   "theGreatestSix": [
+    {
+     "path": "/tiers/rough/before/head/bytes",
+     "copy": 3550244,
+     "folder": 3542804
+    },
+    {
+     "path": "/readAgain/before/bagBeforeTheSkinPx",
+     "copy": 0,
+     "folder": 166
+    },
+    {
+     "path": "/readAgain/before/blackPx",
+     "copy": 416,
+     "folder": 562
+    },
+    {
+     "path": "/readAgain/before/ofThemElsewhere/head",
+     "copy": 2,
+     "folder": 143
+    },
+    {
+     "path": "/readAgain/before/bagBeforeTheSkinBlackPx",
+     "copy": 0,
+     "folder": 141
+    },
+    {
+     "path": "/tiers/rough/before/blackPx",
+     "copy": 416,
+     "folder": 422
+    }
+   ],
+   "valuesThatAreWordsAndDiffer": 1,
+   "theFirstFour": [
+    {
+     "path": "/readAgain/before/headSha256",
+     "copy": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de",
+     "folder": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c5"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 4,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

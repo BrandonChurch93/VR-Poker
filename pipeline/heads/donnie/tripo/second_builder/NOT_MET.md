@@ -5442,3 +5442,51 @@ trial mend of the rim on scratch in the gap before chain 8.
   each, the head file's sha256 (a4ed93f6 beside ecafd11e)
   (`rhf6/unit_by_value/chain4j_records_scratch_beside_the_folders_on_the_joins_fits.json`).
 - a4ed93f6 stays on scratch, named to no one but the lead (B6030 (3)).
+
+## B6077 (4): the two hashes named for the join's film fit, said by files (12:36 AM, Dec 11)
+
+MEASURED now by sha256sum; nothing from memory.
+
+- The tree: /tmp/w/j3, the joined line at commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, 0 files differing.
+- `/dev/shm/f/w7.j3.n.film.glb`, 7,733,064 B, sha256 2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de:
+  the STANDING film ecafd11e laid by the join's fit in that tree (its fit report w7.j3.fit.film.json: inSha256
+  ecafd11e...). This is 2da45963. The standing folder's records name it as the fitted film.
+- `/dev/shm/f/rhf6.j3.n.film.glb`, 7,733,064 B, sha256 883c6eb2e41db4666371b842630847d91a13579b84b9db112e7ead1529305532:
+  the SCRATCH film a4ed93f6 laid by the same fit in the same tree (rhf6.j3.fit.film.json: inSha256 a4ed93f6...).
+  This is 883c6eb2. It is on no branch.
+- So both stand, each for its own bytes: 2da45963 is the join's fit of the standing film, 883c6eb2 the join's fit
+  of the scratch film. Neither is in the tree.
+- The tree's own film file, public/assets/men/donnie-head.film.glb at that commit: 7,731,296 B, sha256
+  db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c (db9ba1f1), last changed at 3022cca13: neither of the two (said before in this file, at
+  "the tip's own film there is db9ba1f1").
+- From here on a line of mine on a fitted film says which film was fitted and the hash together.
+
+## B6077 (5): chain 8 on the scratch film ran with its NECK STEP LEFT OUT
+
+- Jobs 1213 and 1218 (chain 8): the neck step did not run (its tree /tmp/w/jn at 01cede1ac was removed earlier for
+  room). The step reads the join's two neck rows of the ROUGH on the folder's raw rough; the rough here is the
+  standing rough 0ede6f9a. What it would read in the copy: UNKNOWN, not run.
+- So every count of rows of the private copy (after chains 8, 4, 9 and on) is a count WITH THE NECK STEP LEFT OUT and
+  is not laid beside the standing folder's count, which ran with it. What is laid beside the folder's is each record
+  a chain wrote, leaf by leaf.
+
+## The by-value read of the scratch film: chain 9 (corner, pale line), NECK STEP LEFT OUT in this copy (12:36 AM)
+
+- MEASURED: job 1221 (chain 9 through job 1218's file, 55 s, exit 0; corner, pale line film, pale line rough each
+  exit 0): the copy's rows read 133 passed, 168 red by value, 61 unread (after chain 4: 132, 168, 62). No row red
+  by value that was not red by value after chain 4.
+- Leaf by leaf beside the folder's records: the right corner's thin pale line at the carried hold, film (178
+  leaves) and rough (298 leaves): 0 numbers part, 0 words part. The film read is of the scratch film a4ed93f6
+  fitted by the join's fit (883c6eb2).
+- corner_black_on_the_page_26_3.json (the ROUGH alone, the standing rough): with the keys before and readAgain
+  counted apart (they hold the readings that stood before, so they shift by one place when a reading is laid):
+  0 numbers part, 0 words part; the tier's own reading is 416 black px, 39 on the rows, in both. With those keys
+  counted in: 19 numbers and 1 word part, all under before or readAgain.
+
+## B6077 (3), the lead's ruling at 12:33 AM, Dec 11: the push back is closed on paper and is not made
+
+- STATED by the lead: neither side alone clears the corners on paper (my table; the second mouth's table, by which
+  no move of his rim that reaches 0 is free of a slit). The corner px at the far eye stay NOT MET by name on the
+  head's side; the lips' look under his fit stays UNKNOWN; no make is opened on either side from the two tables.
+- The rim trial d8ca3420 stays on its scratch branch, named, offered and laid nowhere.
+- B6077 (1): the 18 reds of 11:52 PM stand as a read withdrawn, not as reds and not as greens.
