@@ -63,3 +63,12 @@ when I wrote the forecast's third line with the wrong reason (I wrote that the t
 its limits are lines 90 to 92, 187 and 188).
 
 UNKNOWN: what a tracked hand in a headset does; frames 833 and 1500; the copies' own edge. Nothing here is MEASURED on a still.
+
+## Added 04:03 MT: a second sum on the tool's zero (edge_ring.py, t_edge_ring.txt; held files, no page, no picture)
+
+lines400.txt's line (the line the tool starts from) lies, by the medians of the 12 stretches, 1.9 to 4.5 px from the ring
+v 0.1880, 1.0 to 4.0 px from the ring v 0.1920, 5.0 to 8.1 px from the ring v 0.1960 and 11.7 to 18.5 px from the ring beside
+the first row (film). The tool reads that row 18.9 to 28.6 px in. BY FILE hem_rows.py sets its zero again at the steepest fall
+of the median light across (its head note), so its zero lies 4 to 8 px farther toward the sleeve than lines400.txt's line: at
+about the foot of the hem's step, as line 1 of the read above says from the rows' places. Two sums agree on it; neither is a
+print of the tool's own zero, which stays UNKNOWN until printed.
