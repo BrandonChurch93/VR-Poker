@@ -1,0 +1,12 @@
+B6025 (6), a number for the paper's row by files: the pieces of each read's list. Written at 9:22:11 PM MT Dec 10, before any number of it.
+A PRINT, NO BAR, by files; no draw. Nothing made, carried, placed or named. No bar moved. I change no test.
+WHAT: the far-dots file's first rule takes the largest 4-joined piece of the px where the piece shows as the opening; what lies off it
+ is a dot unless clause (b) or (c) or a teeth colour takes it in. t2_dots24.py = t2_dots17.py with ONE thing added: at each tick, the
+ 4-joined pieces of the turned read's list, of the true read's list and of the still's own list, and the px off the largest.
+ On the old base's file 695d329a (the still's lists kept) and on wr2's 89529eaa (its lists not kept: the read's pieces alone, beside
+ the pieces wr2's own run printed: 1649 and six of 1; 6556 and five of 1; 7442 and five of 1; 299, 2, 1, 1, 1).
+WHAT IT IS AND IS NOT: the px off the largest piece of the TRUE read's list is what the paper's row by files would count by the first
+ rule alone, before clauses (b) and (c) and before holes are filled; the row itself would apply those. So it is the row's number from
+ above, not the row. If the true read's list is in ONE piece at a tick, the row's count there is 0 whatever the clauses do.
+WHAT I KNOW BEFORE: Mesa's draw showed the piece in one piece at each tick; the swiftshader's still off the largest: 6, 5, 5, 5.
+ The true read's pieces I have not seen.
