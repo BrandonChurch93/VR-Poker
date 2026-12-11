@@ -1,0 +1,19 @@
+import json,sys
+for tag in sys.argv[1:]:
+    try: d=json.load(open(f'/tmp/b6301/a8_{tag}.got.json'))
+    except Exception as e: print(tag,'NOT READ',str(e)[:80]); continue
+    g=d['got']; tk=g['ticks']; tr={t['n']:t for t in g.get('turns',[])}
+    b=g['b6340']; f0=b['f0']
+    miss=[c for c in b['cap'] if c['op']=='get-miss']
+    w=lambda n: (tr[n].get('work') if n in tr else None)
+    fa=g.get('firstAsks',[])
+    wb=[a for a in fa if a['kind']=='MeshBasicMaterial' and a['marks'] and 'USE_MAP' in a['marks'] and 'USE_COLOR' in a['marks']]
+    slow=[(c['name'],round(c['ms'],1),c['frame']-f0) for c in g['slow'] if c['afterPress']]
+    line=f"{tag}: turns' starts s {[round(x,2) for x in tk[:5]]}; page-thread ms turn 1 {w(1):.1f}, turn 2 {w(2):.1f}, turn 3 {(w(3) or 0):.1f}"
+    if miss:
+        m=miss[0]; n=m['frame']-f0
+        line+=f"; first caption's card asked on turn {n}, {((m['t']-b['press'])/1000 if 'press' in b else float('nan')):.2f} s after the press" if 't' in m else f"; card keys {list(m.keys())}"
+        if n and n in tr: line+=f"; that turn's callbacks end {tk[n-1]+ (tr[n].get('work') or 0)/1000:.2f} s; the next turn starts {tk[n] if n < len(tk) else float('nan'):.2f} s"
+    else: line+="; no caption card asked in the read"
+    line+=f"; first asks of programs: {sum(1 for a in fa if not a['after'])} before the press, {sum(1 for a in fa if a['after'])} after ({[(a['kind'],a['turn']) for a in fa if a['after']][:6]}); the words batch's program [USE_MAP USE_COLOR] first asked: {[('turn '+str(a['turn'])+' after the press' if a['after'] else 'before the press, page turn '+str(a['pageTurn'])+' of '+str(g.get('pressFrames'))) for a in wb]}; drawer calls of 50 ms or over after the press: {slow}; first built after the press {len(g.get('first',[]))}; hook error {g.get('hookError')}"
+    print(line)

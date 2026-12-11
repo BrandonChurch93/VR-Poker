@@ -1,0 +1,31 @@
+#!/bin/bash
+# B6414 (2): the trial T2 (6c4b7847) and the tip, each built plain; reader a8.mjs plain; rough 12 turns twice each, film 3 turns twice each; one process at a time; the tip back after.
+cd /home/user/workspace/VR-Poker
+L=/tmp/b6301/seq16.log
+T2=6c4b78473303cad4475bb300fefeed8426a9af13; TIP=0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+[ "$(git rev-parse HEAD)" = "$T2" ] || { echo "NOT BEGUN: head is not T2" >> $L; exit 1; }
+ok() { free=$(df -m / | tail -1 | awk '{print $4}'); if [ "$free" -lt 1500 ]; then echo "NOT BEGUN $1 (disk $free MB under 1,500) $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; return 1; fi; [ -e /tmp/b6301/STOP ] && { echo "NOT BEGUN $1 (stopped)" >> $L; return 1; }; return 0; }
+build() { ok "build $1" || return 1; rm -rf dist; npm run build > /tmp/b6301/build16_$1.log 2>&1; echo "build $1 exit $?" >> $L
+  echo "BUILT $1 $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) stamp $(tr -d '\n' < dist.stamp.json | cut -c1-150)" >> $L; }
+run() { n=$1; shift; ok $n || return; sleep 10
+  echo "BEGIN $n $(TZ=America/Boise date '+%-I:%M:%S %p MT') disk $(df -m / | tail -1 | awk '{print $4}') MB head $(git rev-parse HEAD) status $(git status --short | wc -l)" >> $L
+  "$@" > /tmp/b6301/out_$n.txt 2>&1
+  echo "END $n exit $? $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; }
+cp dist.stamp.json /tmp/b6261/dist.stamp.tip.json && mv dist /tmp/b6261/dist_tip
+build T2a
+run R1 node /tmp/b6301/a8.mjs rough 12 R1 plain
+run R2 node /tmp/b6301/a8.mjs rough 12 R2 plain
+git switch -q --detach $TIP 2>/dev/null
+build TIP
+run S1 node /tmp/b6301/a8.mjs rough 12 S1 plain
+run S2 node /tmp/b6301/a8.mjs rough 12 S2 plain
+echo "ROUGH DONE $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L
+run G1 node /tmp/b6301/a8.mjs film 3 G1 plain
+run G2 node /tmp/b6301/a8.mjs film 3 G2 plain
+git switch -q --detach $T2 2>/dev/null
+build T2b
+run F1 node /tmp/b6301/a8.mjs film 3 F1 plain
+run F2 node /tmp/b6301/a8.mjs film 3 F2 plain
+git switch -q --detach $TIP 2>/dev/null
+rm -rf dist && mv /tmp/b6261/dist_tip dist && cp /tmp/b6261/dist.stamp.tip.json dist.stamp.json
+echo "TIP BACK $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) index $(sha256sum dist/index.html | cut -c1-16) disk $(df -m / | tail -1 | awk '{print $4}') MB" >> $L

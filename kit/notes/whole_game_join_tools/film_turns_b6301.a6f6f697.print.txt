@@ -730,3 +730,27 @@ FORECAST, before the change:
       (I hold no tip film read of turn 2): UNKNOWN before the read. The trial's code does not run on film.
   L5  tsc exit 0. The files that name the batch or words3d in tests (unit project), run on the trial after the reads: all green.
   A red I do not forecast: a hook error, a program first built after the press, or status not 0: stop and mail.
+
+==== B6414 (2): THE TRIAL AND THE ROUGH READS, written 12:30:20 PM MT Dec 11 (clock read in its own step; disk 1,544 MB with a second dist standing, floor 1,500) ====
+THE TRIAL COMMIT T2 = 6c4b78473303cad4475bb300fefeed8426a9af13, parent the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, branch
+  scratch/whole-game-w4-rough-words-asked-early, pushed; src/ui/roughbatch.ts +17, src/ui/words3d.ts +10, nothing taken out. tsc --noEmit exit 0.
+  One thing more than the words said: the chain is made only where the stage has a scene (a test's stage in node may have none).
+ROUGH, MEASURED on my machine (4 processors; drawer "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)"), each built
+plain, reader a8.mjs plain (no waiting call of its own), 12 turns after the press, one process at a time. Outputs b6301/out_S1, S2, R1, R2.txt.
+                                                        BEFORE, the tip   S1 | S2        AFTER, T2   R1 | R2
+  turn 2 on the page's thread                                 4,979.5 | 5,222.6 ms          145.1 | 94.1 ms
+  drawer calls of 50 ms or over after the press        1 | 1 (getProgramParameter 4,854.1 | 5,115.7)      0 | 0
+  the batch's program [USE_MAP USE_COLOR] first asked    turn 2 after the press | the same      before the press, on the lobby turn that
+                                                                                                 pays all the other first asks (61 on one turn)
+  the press -> the first caption's card asked                    6.63 | 7.36 s               7.03 | 7.66 s
+  the press -> the end of that turn's callbacks                 11.59 | 12.56 s              7.14 | 7.74 s
+  the press -> the next turn's start                            11.59 | 12.57 s             11.93 | 12.25 s
+  turn 1 on the page's thread                                   111.5 | 140.8 ms            118.5 | 110.6 ms
+  first asks of programs before | after the press                  60 | 3                      61 | 2   (the 2: MeshDepthMaterial, turn 1)
+  programs first built after the press 0 in all four; no hook error; status 0 at each build.
+WHAT IT SAYS: with the ask moved, turn 2 no longer holds the page's thread (5.0 to 5.2 s -> 0.09 to 0.15 s). So the program held on turn 2 IS
+  the rough words batch's: MEASURED now, no longer STATED. The time from the press to the next turn's start does not move (11.59, 12.57 against
+  11.93, 12.25 s): the first caption's picture is with the drawer no sooner. What the player gains is a page's thread free for about 5 s.
+FORECASTS: L1 HELD (4,979.5, 5,222.6). L2 HELD (145.1 and 94.1, both under 150; asked before the press; no call of 50 ms). L3 HELD (card asked
+  6.63 to 7.66 s; next turn's start 11.59 to 12.57 s, before and after alike). L5's tsc HELD. No red I did not forecast so far.
+FILM: running (the tip twice, then T2 twice, 3 turns each).
