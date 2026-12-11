@@ -135,3 +135,41 @@ cuff's seam. Files of other names that draw the seat's picture (the join's, the 
 So by the files line 10's road crosses no row of the hands' own tests, unit or browser, that reads the seam rings' place. It is
 a forecast by file; what the built files and the seat's pictures read with the wave out stays UNKNOWN until built, and that is
 not built without the lead's word.
+
+## Line 1 mended from the run's own log, and its numbers by file, 01:57 MT (no test run again, no file edited; MEASURED lines are the 01:37 run's on ad2d9f1e, print t_folds_standing.log)
+
+A fault of mine, by name: at 1:37 AM and in line 1 above I wrote that the fold file stops at its first failing line and that
+the other three counts are UNKNOWN. The file prints all four reads before it tests any (tests/hands.sleeve-folds.test.ts lines
+213 to 215, then 216 to 219), and the log of that one run holds them. MEASURED on ad2d9f1e, 01:37 MT:
+
+| sleeve | rings within 90 mm | what slants, mm from the sleeve's own run | dents 30 mm or longer | shorter dents | bar |
+|---|---|---|---|---|---|
+| rough left | 5 | -0.58 to +0.39 | 0 | 0 | 3 |
+| rough right | 5 | -0.52 to +0.48 | 0 | 0 | 3 |
+| film left | 11 | -1.03 to +1.05 | 0 | 0 | 4 |
+| film right | 11 | -1.11 to +1.03 | 0 | 1 | 4 |
+
+So the fold row reads 0, 0, 0, 0 MEASURED tonight, not 0 and three UNKNOWN. The logs of the same file on the eighth way's two
+draws hold no such lines (they were cut to the failing line); those three counts on b1068186 and 6d2c341f stay UNKNOWN.
+
+The row's numbers (STATED by the file): a dent is a joined piece 0.8 mm or more under (DEPTH_M 0.0008), 30 mm or longer (LENGTH_M
+0.03), within 90 mm of the sleeve's first ring (WITHIN_M 0.09), on strips 0.25 to 0.75 of the turn; before that the row takes off
+each ring's mean and its first three turns round the arm, and then the mean of the rings within 16.5 mm up and down (ALONG_M).
+On the rough tier nothing stands 0.8 mm under anywhere (the deepest -0.58); on film the deepest stands -1.03 and -1.11, in
+pieces shorter than 30 mm.
+
+The builder's numbers that draw the sleeve's folds (STATED by pipeline/blender/hands/build_hands.py, lines 2100 to 2103):
+gather, 5 and 8 round the arm, 2.6 and 1.5 mm, straight along the arm, fading over the sleeve's first part; diag1, 2 round, 4.6
+mm; diag2, 3 round, 3.2 mm; cross_f, 1.5 round, 2.6 mm, brought to nothing at the long seam. STATED by arithmetic, not measured:
+a wave of 2 or of 3 whole turns round the arm is, ring by ring, part of the first three turns that the row takes off, and the
+gather runs straight along the arm, which the row takes off too; of the four terms as written only cross_f and what the rings'
+spacing leaves over can be counted as slanting. That agrees in kind with the reads above (about 1 mm on film, about 0.5 mm on
+rough, against the 2.6 to 4.6 mm written); how much of each term is left was not computed: UNKNOWN.
+
+Roads closed, by number, as the records have them (SLEEVE_DENT_FORMS_READ.md): thirteen dent forms, 3 to 8 round, grooves 1 to
+3 times as wide, 1.0 to 2.0 strips a ring; the least depth that holds the count is 3.84 to 8.40 mm where reached, and every
+form then has 42 to 686 edges over 34 degrees; the ribs' row reads 0 only up to 0.12 to 2.16 mm of depth. 34 degrees, 3, 3, 4, 4
+and 30,000 stay (B5900 (2)). No road of mine with a forecast inside: unchanged.
+
+Lines 2 and 3 are named by number in the records already and I add nothing: FOLD_WIDTH_READ.md and BODY_FROM_HEM_READ.md (F1 to
+F4), band_seeds/SLEEVE_BAND_SEEDS_READ.md (B1: six seeds 3.2 to 5.8 against 2.3).

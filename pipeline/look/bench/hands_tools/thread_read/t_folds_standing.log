@@ -1,0 +1,32 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/VR-Poker[39m
+
+[90mstdout[2m | tests/hands.sleeve-folds.test.ts[2m > [22m[2mthe sleeve's folds across the forearm[2m > [22m[2mthe half of the sleeve turned to the eyes holds 4 or more slanting dents 30 mm or longer within 90 mm of the hem on the film tier, 3 or more on the rough tier, both hands
+[22m[39mMEASURED rough left: 5 rings within 90 mm; what slants lies -0.58 to 0.39 mm from the sleeve's own run; dents 30 mm or longer: 0 ( mm), shorter: 0
+MEASURED rough right: 5 rings within 90 mm; what slants lies -0.52 to 0.48 mm from the sleeve's own run; dents 30 mm or longer: 0 ( mm), shorter: 0
+MEASURED film left: 11 rings within 90 mm; what slants lies -1.03 to 1.05 mm from the sleeve's own run; dents 30 mm or longer: 0 ( mm), shorter: 0
+MEASURED film right: 11 rings within 90 mm; what slants lies -1.11 to 1.03 mm from the sleeve's own run; dents 30 mm or longer: 0 ( mm), shorter: 1
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/hands.sleeve-folds.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 265[2mms[22m[39m
+[31m     [31m×[31m the half of the sleeve turned to the eyes holds 4 or more slanting dents 30 mm or longer within 90 mm of the hem on the film tier, 3 or more on the rough tier, both hands[39m[32m 8[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.sleeve-folds.test.ts[2m > [22mthe sleeve's folds across the forearm[2m > [22mthe half of the sleeve turned to the eyes holds 4 or more slanting dents 30 mm or longer within 90 mm of the hem on the film tier, 3 or more on the rough tier, both hands
+[31m[1mAssertionError[22m: rough left: slanting dents 30 mm or longer: expected 0 to be greater than or equal to 3[39m
+[36m [2m❯[22m tests/hands.sleeve-folds.test.ts:[2m218:89[22m[39m
+    [90m216|[39m     [35mfor[39m ([35mconst[39m [name[33m,[39m r] [35mof[39m reads) {
+    [90m217|[39m       [35mconst[39m tier [33m=[39m name[33m.[39m[34msplit[39m([32m" "[39m)[[34m0[39m] [35mas[39m [32m"film"[39m [33m|[39m [32m"rough"[39m[33m;[39m
+    [90m218|[39m       expect(r.dents.length, `${name}: slanting dents ${LENGTH_M * 100…
+    [90m   |[39m                                                                                         [31m^[39m
+    [90m219|[39m     }
+    [90m220|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 08:37:37
+[2m   Duration [22m 549ms[2m (transform 33ms, setup 0ms, import 103ms, tests 265ms, environment 0ms)[22m
+
