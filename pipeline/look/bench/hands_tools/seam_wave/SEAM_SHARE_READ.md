@@ -52,7 +52,8 @@ the one rule (rough alone 0.69 to 0.86 and 0.73 to 0.86; film alone 0.72 to 0.86
   1500 and a tracked hand UNKNOWN.
 - The read that would put a measured point between the ends, named and not made: the page with the rings slid by a share
   (parts3.mjs's own way, on the page alone from /tmp; B5780 (2), it calls nothing) at one or two shares on both tiers, read
-  over the same 17 lays. It is a draw: two to four fed stills and the frame as it stands and put back on each tier, 32 to 63
-  MB, which from 5,038 MB reaches or passes the 5,000 MB line; it needs the lead's word and a clearing named first.
+  over the same 17 lays. It is a draw: on each tier one or two fed stills, the frame as it stands and the frame put back, at
+  6.3 MB a still 38 to 50 MB in all, which from 5,038 MB reaches or passes the 5,000 MB line; it needs the lead's word and a
+  clearing named first.
 
 Nothing is built, drawn, laid, named or offered. (SW1), (SW2) and (SW6) stay NOT MET by name on be0330db; it stays CLOSED.
