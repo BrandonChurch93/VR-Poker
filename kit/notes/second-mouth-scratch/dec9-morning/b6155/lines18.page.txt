@@ -1,0 +1,82 @@
+lines18 PAGE, by B6155 (6). Written 4:20:26 AM MT Dec 11 (clock read). Files and kept prints alone; nothing made, nothing drawn, no test changed.
+Each line: what it reads, what bars it, and where a ruling of the lead's bars it, the ONE step I would take if that bar were lifted, its cost and its
+forecast. Costs MEASURED tonight (roads15, c101): a make about 10 s and 8 MB; a film page draw about 620 to 630 s and 146 MB at its peak; a rough page
+draw about 100 s and 141 MB. Disk now 3,340 MB, so one make and one film draw forecast a low of about 3,186 MB. Every forecast is a reckoning or a
+guess and says so. No line is called met; none is taken off. Answer line by line.
+
+FIRST, AS ASKED: ROWS 1, 12, 13 AND THE FAR DOTS
+
+A  FILM ROW 1, the dark over the tooth tops: 33 px, bar 0. RED.
+   By files tonight (a14, a15): 13 px are the lip's skin; 13 are the tooth's top row, 1 px from the lip's edge; 7 stand in the row's two end columns.
+   BARS: B5684 (the 13 of the lip are the head's); B5393 (the 7 at the ends); B5287 (the lamps). Whose the 13 at the lip's edge are: UNKNOWN.
+   IF B5393 WERE LIFTED: no step of mine reaches 0. At most the 7 end px are mine, and the left 5 stand where the row ends at half a px; a move
+   under 1 px I cannot forecast (my reckoner's check fails; B6109 (3)). The one step that would MEASURE whose the 7 are is F3 of the bars paper.
+   COST: F3's, one make and one film draw. FORECAST: RED still; 26 to 33 px.
+
+B  FILM ROW 12, the ends as lit against the middle: left 0.673 where the copy's 0.443 asks 0.383 to 0.503, RED; right 0.668 in 0.637 to 0.757, green.
+   BARS: B5640 and B5393. Whose: the model's, STATED (mails 258, 259); for film I hold no measure of my own.
+   A FOUND THING, MEASURED from the test's own numbers and my print: at the left the copy's end is SHORT (0.443 of the middle's height) and LIGHT
+   (0.912 to 0.978 of its light). bcbbbe7c's is tall (0.673) and shaded (0.845 to 0.873). My ends paint has stood in for a shape.
+   IF THE BARS WERE LIFTED: first a read by files, 0 MB: the left end tenth's height on the model's piece before any fit, and after it, to MEASURE
+   whether the 0.673 is the model's or my fit's. Only then a step. FORECAST of the read: UNKNOWN. I name no make for row 12 today.
+   Under F2 or F3 of the bars paper the left end as lit grows taller, by forecast: row 12's left stands further from its bar.
+
+C  FILM ROW 13 (list line 16), the dark at the corners and the row's width: 0.076, 0.096, row 0.828; asked 0.057 to 0.137, 0.128 to 0.208, 0.695 to 0.775. RED.
+   BARS: B6100 (2), B6109 (3), B6138 (2).
+   IF LIFTED, ONE STEP: K3 of a5.page, once: upperRowWideIn.film at his left 1.19 to about 1.15 and his right 1.19 to about 1.13. His right has
+   been in no draw. COST: 8 MB and one film draw; low about 3,186 MB.
+   FORECAST, a guess from the two drawn steps: darks 15.2 and 17 px, 0.097 and 0.108, row 0.795. RED STILL: as near as the tip, no nearer. To pass
+   asks the right dark at 20.1 px and the row at 121.7 px. Rooms: row 10, 0 low points; row 4, 1 px. Either may turn red; I cannot forecast them.
+   WHAT THE DRAWS SAY (w13, w11): no value of this knob meets the width and keeps row 12's right end. So K3 would measure and would not close.
+   The rest of the width is the dark outward of the ends, the hollow seen between the row's end and the lip's skin: 12 and 15 px where the copy has
+   15.5 and 27. Where the lip's corner stands is the head's (B5684).
+
+D  FAR DOTS, FILM (list line 3). At least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what
+   the stills draw. Bar 0.
+   3a the near class. Mine: the band my fit sews on the lip loop. BARS: B5194 (no trial on edgeBack.film); B6079 (2).
+      IF B5194 WERE LIFTED, ONE STEP: first a read by files, 0 MB: the band's place before the skin as edgeBack.film steps, the knob stepped in
+      memory. Then one make and one far draw (693 s on film, MEASURED; its disk peak is not on my pages: UNKNOWN, taken as a page draw's 146 MB).
+      FORECAST: UNKNOWN. The knob has been in no trial and no reckoning. The other road drawn (wf2, wallsIn) read 0, 55, 70, 0 and opened holes.
+   3b the slit, 22. Whose: UNKNOWN between my fit's move of the skin and the head's own gap at rest. BARS: B5684. Step of mine: none.
+   3c clause (b), 9 and 2. The head's (jawOpen's step). BARS: B5684. Step of mine: none.
+
+E  FAR DOTS, ROUGH (list line 4). 6, 1, 4, 2. Cause UNKNOWN: by what the stills draw the same places read 0, 0, 0, 0.
+   BARS: B6025, "No make on the dots", and "You change no test".
+   IF LIFTED: no make. The step is a wording on paper, 0 MB: the row read by what the stills draw. FORECAST: 0, 0, 0, 0 (MEASURED on the stills).
+   Whether the dots are the tests' library's draw alone: a graphics card's draw, yours.
+
+THE REST, IN THE LIST'S ORDER
+
+ 1 Rough hold pit, 18 px. BARS: B5813, B6011. IF LIFTED: none. No road of mine reckons the pit and R2, R3, R9 all met (roads2.out).
+ 2 Film hold pits, 38 and 27. BARS: ps1 closed by name; B5368; B5194. IF LIFTED: none. No road of mine reckons B1, B2, B3 and F9 met (l2.out).
+ 5 The notch, 19 against 18. BARS: closed by name; B5368. IF LIFTED: one step of mn1b's knob; 8 MB and a film draw. FORECAST: UNKNOWN; not
+   reckoned since the row closed. The bar reads the opening's middle, 2 columns beside the notch's lowest column (STATED, mine).
+ 6 Rough row A, 16 columns. The first mouth's builder's model. BARS: B5640. Step of mine: none.
+ 7 The page's other rows.
+   Rough 10: BARS B6100 (2), B6109 (3). Made once (wl14), RED still, and it turned rough 3 and 12 red. IF LIFTED: none.
+   Rough 4: BARS closed by name; B5368; B5485 (1). IF LIFTED: none named. Rough 1: the head's 130 px and the light's 7; B5684, B5287. None of mine.
+   Rough 2, 5, 8, 9, 11: the model's; B5640, B5393. Rough 7: lights.ts; B5287. None of mine.
+   Film 7: BARS B5982, "no second k". IF LIFTED: one more k. FORECAST: the one reading held is "met by 0.048 of 0.05", at the bar's edge; not called.
+   Film 5, 8, 9: the head's or the model's; B5684, B5640, B5393. None of mine.
+ 8 Mouth-inside film: 0.63 on the tip against the bar 0.58; 0.55 on bcbbbe7c, MEASURED. BARS: B6133 (no placing; bcbbbe7c cannot be placed as
+   it stands). The road is a carrying, yours. COST: 0 MB; the rows the carrying turns red (carry.page). FORECAST: 0.55, room 0.03.
+ 9 Seven loop edges, 6.45 mm; a number, no bar. BARS: B5194. IF LIFTED: the same read and trial as D 3a. FORECAST: UNKNOWN.
+10 The holds' lips row. The men's builder's record. BARS: B2446 (4). Step of mine: none.
+11 tests/faces.donnie-laugh-mouth throws at load. The faces' owner's. BARS: B6025; not my file. Step of mine: none; my words for him at cb8a8eb3.
+12 Mouth-tone. Reads 4 of 4 on the tip and on bcbbbe7c. NOT MET by name until you say. No step; your word.
+13 pipeline.mouth.bytes, 2 rows. Mine (the test's line 72; bytes.json). BARS: B5905, B6025, B6079 (5). IF LIFTED: the record made again and the
+   line mended; 0 MB. FORECAST: UNKNOWN; I hold no reckoning of the two rows after a new record.
+14 scene.men.holds, ui.portraits, join.portraits, men.headdrawn's head.json. The men's builder's. BARS: B2446 (4). Step of mine: none.
+15 piece_before_skin.py's fault. The mend stands on scratch (e0c48f1b), both counts printed. BARS: none but your word on which count stands. 0 MB.
+17 The rows outside the page that are red on bcbbbe7c. Their owners' records, made again after a laying (B6138 (1)). Step of mine: none.
+18 What readers x2 and z2 name in bcbbbe7c's cell alone:
+   the right end much darker: my ends paint. Now under the bars paper; from the seat it stands within 0.041 of the copy by five rules.
+   saw-toothed lip edges, the spoken shape; a lump on the upper lip's rim: where the head's two films differ (a8, a13). BARS: B5684. None of mine.
+   slits at the picture's right end on rough: mine alone; stands with E and line 6. BARS: B6025, B5640.
+
+THE SUM
+ Steps of mine that a lifted bar would open, each a measure and none forecast to close its line: C (K3), D 3a with line 9 (edgeBack.film), line 5
+ (the notch), film 7 (one more k), line 13 (the bytes' record). Reads by files that cost nothing and that no ruling bars as I read them: B's read of
+ the model's end height; D 3a's read of the band. I take B's read next and say so.
+ Yours alone: the bars (the paper of Mail 424); the carrying (8, 12, 15); a graphics card's draw (E).
+ Not mine: 3b, 3c, 6, 10, 11, 14, 17, and in 18 the lip's edges.
