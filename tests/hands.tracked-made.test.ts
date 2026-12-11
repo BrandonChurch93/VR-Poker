@@ -6,6 +6,9 @@
 // on every tick. It is a made hand, not a headset: what a tracked hand in a headset does stays UNKNOWN.
 // Words, bars and forecast: pipeline/look/bench/hands_tools/TRACKED_MADE_HAND_ROW.md (pushed before this file).
 // A red here is a found fault by name. No line of the hands' source is changed for it.
+// SECOND BUILD (the lead's B6218 (2)): the take's tick printed truly, a hand shut in one tick, a hand carried while
+// shut, and an error that drifts beside the white one (TRACKED_MADE_HAND_ROW_2.md, pushed before it). The first
+// build's cells, draws and bars stand as they were.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { FiveFingers, HandInput, Inputs, Pose, Quat, Vec3 } from "../src/core/world";
@@ -29,12 +32,20 @@ const LENGTHS: Lengths[] = [
   { name: "L3 thumb x 0.90, fingers x 1.10", palm: 1, thumb: 0.9, finger: 1.1 },
 ];
 // ---- the noise: the mean length of each joint's move (metres) and the mean angle of its turn (degrees), drawn again every tick ----
-interface Noise { name: string; m: number; deg: number }
+/** `tau`: seconds the error stays (it drifts: carried from tick to tick); none: drawn anew each tick (white). */
+interface Noise { name: string; m: number; deg: number; tau?: number }
 const NOISES: Noise[] = [
   { name: "N0 none", m: 0, deg: 0 },
   { name: "N1 1 mm, 1 deg", m: 0.001, deg: 1 },
   { name: "N2 3 mm, 3 deg", m: 0.003, deg: 3 },
   { name: "N3 11 mm, 9.6 deg", m: 0.011, deg: 9.6 },
+];
+// The drift's sizes are the white levels' own; how long it stays (0.5 s) is the builder's choice, no source read.
+const DRIFT_TAU_S = 0.5;
+const DRIFTS: Noise[] = [
+  { name: "D1 drift 1 mm, 1 deg", m: 0.001, deg: 1, tau: DRIFT_TAU_S },
+  { name: "D2 drift 3 mm, 3 deg", m: 0.003, deg: 3, tau: DRIFT_TAU_S },
+  { name: "D3 drift 11 mm, 9.6 deg", m: 0.011, deg: 9.6, tau: DRIFT_TAU_S },
 ];
 const SEEDS = [1987, 2, 5, 9];
 /** The mean length of a draw of three even axes is this many times one axis's sd. */
@@ -69,22 +80,34 @@ const relaid = (joints: readonly number[], L: Lengths): number[] => {
   }
   return out;
 };
-/** Each joint moved and turned by its own draw. */
-const noisy = (joints: readonly number[], N: Noise, g: () => number): number[] => {
-  if (N.m === 0 && N.deg === 0) return [...joints];
-  const out = [...joints];
+/** Each joint moved and turned by its own draw: drawn anew each tick, or (a drift) carried from the tick before. */
+const noiseOf = (N: Noise, g: () => number, hz: number) => {
   const sdM = N.m / MEAN_OF_3, sdR = ((N.deg * Math.PI) / 180) / MEAN_OF_3;
-  for (let j = 0; j < 25; j++) {
-    const o = j * 7;
-    out[o] += g() * sdM; out[o + 1] += g() * sdM; out[o + 2] += g() * sdM;
-    const v: Vec3 = [g() * sdR, g() * sdR, g() * sdR];
-    const ang = Math.hypot(v[0], v[1], v[2]);
-    const s = ang > 1e-12 ? Math.sin(ang / 2) / ang : 0.5;
-    const turn: Quat = [v[0] * s, v[1] * s, v[2] * s, Math.cos(ang / 2)];
-    const q = qMul(turn, [out[o + 3], out[o + 4], out[o + 5], out[o + 6]] as Quat);
-    out[o + 3] = q[0]; out[o + 4] = q[1]; out[o + 5] = q[2]; out[o + 6] = q[3];
-  }
-  return out;
+  const keep = N.tau ? Math.exp(-1 / (N.tau * hz)) : 0;
+  const fresh = Math.sqrt(1 - keep * keep);
+  // a drift begins from a draw of its resting spread
+  const e: number[] | null = N.tau ? Array.from({ length: 25 * 6 }, (_, i) => g() * (i % 6 < 3 ? sdM : sdR)) : null;
+  return (joints: readonly number[]): number[] => {
+    if (N.m === 0 && N.deg === 0) return [...joints];
+    const out = [...joints];
+    for (let j = 0; j < 25; j++) {
+      const o = j * 7;
+      const d: number[] = [0, 0, 0, 0, 0, 0];
+      for (let k = 0; k < 6; k++) {
+        const sd = k < 3 ? sdM : sdR;
+        if (e) { e[j * 6 + k] = keep * e[j * 6 + k]! + fresh * sd * g(); d[k] = e[j * 6 + k]!; }
+        else d[k] = g() * sd;
+      }
+      out[o] += d[0]!; out[o + 1] += d[1]!; out[o + 2] += d[2]!;
+      const v: Vec3 = [d[3]!, d[4]!, d[5]!];
+      const ang = Math.hypot(v[0], v[1], v[2]);
+      const s = ang > 1e-12 ? Math.sin(ang / 2) / ang : 0.5;
+      const turn: Quat = [v[0] * s, v[1] * s, v[2] * s, Math.cos(ang / 2)];
+      const q = qMul(turn, [out[o + 3], out[o + 4], out[o + 5], out[o + 6]] as Quat);
+      out[o + 3] = q[0]; out[o + 4] = q[1]; out[o + 5] = q[2]; out[o + 6] = q[3];
+    }
+    return out;
+  };
 };
 
 // ---- the two grips ----
@@ -122,8 +145,15 @@ const GRIPS: Grip[] = [
 ];
 
 const OPEN_TICKS = 90, SHUT_OVER = 6, SHUT_TICKS = 240, GRACE = 12, AFTER = 60;
-interface Run { falls: string[]; tookAt: number; letAt: number; pinchOpen: [number, number]; pinchShut: [number, number]; fistOpen: [number, number]; fistShut: [number, number]; indexOut: number; dropped: number; takenOpen: number }
-const played = (L: Lengths, N: Noise, G: Grip, seed: number): Run => {
+// the carry: from CARRY_FROM ticks after the shut, CARRY_M sideways in CARRY_TICKS, stands CARRY_TICKS, back in CARRY_TICKS
+const CARRY_FROM = 30, CARRY_TICKS = 30, CARRY_M = 0.2;
+const easeBoth = (u: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)));
+/** How far along the carry the asked wrist is, 0 to 1, `n` ticks after the hand is whole shut. */
+const carried = (n: number): number => (n <= CARRY_FROM ? 0 : n <= CARRY_FROM + CARRY_TICKS ? easeBoth((n - CARRY_FROM) / CARRY_TICKS) : n <= CARRY_FROM + 2 * CARRY_TICKS ? 1 : 1 - easeBoth((n - CARRY_FROM - 2 * CARRY_TICKS) / CARRY_TICKS));
+interface How { shutOver?: number; carry?: boolean }
+interface Run { falls: string[]; tookAt: number; letAt: number; longest: number; pinchOpen: [number, number]; pinchShut: [number, number]; fistOpen: [number, number]; fistShut: [number, number]; indexOut: number; dropped: number; takenOpen: number }
+const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run => {
+  const shutOver = how.shutOver ?? SHUT_OVER;
   const bench = handsBench({ seed: 6208 });
   bench.world.ui.screen = "seated";
   let thing: ThingShape | null = null;
@@ -136,17 +166,21 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number): Run => {
   hands.init?.(bench.world, bench.engine.ctx);
   const left = restPose("left", config);
   const laid = G.lay(L);
-  const g = rng(seed * 7919 + LENGTHS.indexOf(L) * 101 + NOISES.indexOf(N) * 11 + GRIPS.indexOf(G));
+  // (the first build's cells draw as they did; a drift, a one-tick shut and a carry each draw apart)
+  const g = rng(seed * 7919 + LENGTHS.indexOf(L) * 101 + (N.tau ? 4 + DRIFTS.indexOf(N) : NOISES.indexOf(N)) * 11 + GRIPS.indexOf(G) + (how.shutOver !== undefined ? 1000003 : 0) + (how.carry ? 2000003 : 0));
+  const noisy = noiseOf(N, g, bench.engine.ctx.clock.tickHz);
+  let along = 0;
+  const wristNow = (): Pose => ({ p: [laid.wrist.p[0] + along * CARRY_M, laid.wrist.p[1], laid.wrist.p[2]], q: laid.wrist.q });
   let last: HandInput = { tracked: true, wrist: laid.wrist, pinch: 0, curl: CURLS.open, joints: null };
   const inputs = (tick: number, closed: number): Inputs => {
-    const model = jointsOf("right", laid.wrist, mix(0, G.shut.pinch, closed), CURLS.open.map((c, i) => mix(c, G.shut.curl[i]!, closed)) as FiveFingers);
-    last = trackedHand("right", noisy(relaid(model, L), N, g), last);
+    const model = jointsOf("right", wristNow(), mix(0, G.shut.pinch, closed), CURLS.open.map((c, i) => mix(c, G.shut.curl[i]!, closed)) as FiveFingers);
+    last = trackedHand("right", noisy(relaid(model, L)), last);
     return { tick, head: HEAD, hands: { left: { tracked: true, wrist: { p: left.p, q: left.q }, pinch: 0, curl: left.curl, joints: null }, right: last }, presses: [] };
   };
   const held = () => bench.world.hands.right.holds === THING_ID;
   const span = (): [number, number] => [Infinity, -Infinity];
   const see = (s: [number, number], v: number) => { s[0] = Math.min(s[0], v); s[1] = Math.max(s[1], v); };
-  const r: Run = { falls: [], tookAt: -1, letAt: -1, pinchOpen: span(), pinchShut: span(), fistOpen: span(), fistShut: span(), indexOut: NaN, dropped: 0, takenOpen: 0 };
+  const r: Run = { falls: [], tookAt: -1, letAt: -1, longest: 0, pinchOpen: span(), pinchShut: span(), fistOpen: span(), fistShut: span(), indexOut: NaN, dropped: 0, takenOpen: 0 };
   let tick = 0;
   for (; tick < 40; tick++) hands.step?.(bench.world, inputs(tick, 0), tick, bench.engine.ctx);
   thing = laid.thing;
@@ -156,17 +190,25 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number): Run => {
     see(r.pinchOpen, last.pinch); see(r.fistOpen, fistOf(last.curl));
     if (held()) r.takenOpen++;
   }
-  // shut over SHUT_OVER ticks, then shut
-  for (let i = 1; i <= SHUT_OVER + SHUT_TICKS; i++, tick++) {
-    hands.step?.(bench.world, inputs(tick, Math.min(1, i / SHUT_OVER)), tick, bench.engine.ctx);
-    if (i >= SHUT_OVER) { see(r.pinchShut, last.pinch); see(r.fistShut, fistOf(last.curl)); }
-    if (i === SHUT_OVER && last.joints) {
+  // shut over `shutOver` ticks, then shut; `tookAt` is the tick of the closing on which the thing is first held
+  let stretch = 0;
+  for (let i = 1; i <= shutOver + SHUT_TICKS; i++, tick++) {
+    if (how.carry) {
+      along = carried(i - shutOver);
+      // the made thing goes with the asked wrist, as a held thing does (and on a tick it is dropped too: the kinder reading)
+      thing = { ...laid.thing, p: [laid.thing.p[0] + along * CARRY_M, laid.thing.p[1], laid.thing.p[2]] };
+    }
+    hands.step?.(bench.world, inputs(tick, Math.min(1, i / shutOver)), tick, bench.engine.ctx);
+    if (i >= shutOver) { see(r.pinchShut, last.pinch); see(r.fistShut, fistOf(last.curl)); }
+    if (i === shutOver && last.joints) {
       const tip = jointPlace(last.joints, JOINT["index-finger-tip"]), palm = toRoom(last.wrist, palmPointLocal("right"));
       r.indexOut = Math.hypot(tip[0] - palm[0], tip[1] - palm[1], tip[2] - palm[2]);
     }
-    if (r.tookAt < 0 && held()) r.tookAt = i - SHUT_OVER;
-    else if (r.tookAt >= 0 && !held()) r.dropped++;
+    if (r.tookAt < 0 && held()) r.tookAt = i;
+    if (r.tookAt >= 0 && i > shutOver && !held()) { r.dropped++; stretch++; r.longest = Math.max(r.longest, stretch); } else stretch = 0;
   }
+  along = 0;
+  if (how.carry) thing = laid.thing;
   const heldAtOpening = held();
   // opens over SHUT_OVER ticks, then open
   for (let i = 1; i <= SHUT_OVER + AFTER; i++, tick++) {
@@ -175,8 +217,8 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number): Run => {
     if (i > SHUT_OVER + GRACE && held()) r.takenOpen++;
   }
   hands.dispose();
-  if (r.tookAt < 0 || r.tookAt > GRACE) r.falls.push(r.tookAt < 0 ? "F1 not taken" : `F1 taken late, tick ${r.tookAt} after shut`);
-  if (r.dropped > 0) r.falls.push(`F2 dropped, ${r.dropped} of ${SHUT_TICKS} ticks`);
+  if (r.tookAt < 0 || r.tookAt > shutOver + GRACE) r.falls.push(r.tookAt < 0 ? "F1 not taken" : `F1 taken late, tick ${r.tookAt - shutOver} after shut`);
+  if (r.dropped > 0) r.falls.push(`F2 dropped, ${r.dropped} of ${SHUT_TICKS} ticks, longest stretch ${r.longest}`);
   if (r.takenOpen > 0) r.falls.push(`F3 taken open, ${r.takenOpen} ticks`);
   if (heldAtOpening && (r.letAt < 0 || r.letAt > GRACE)) r.falls.push(r.letAt < 0 ? "F4 not let go" : `F4 let go late, tick ${r.letAt} after open`);
   return r;
@@ -184,18 +226,20 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number): Run => {
 
 const f2 = (s: [number, number]) => `${s[0].toFixed(2)} to ${s[1].toFixed(2)}`;
 /** One cell's runs, printed; the falls come back named. */
-const cell = (L: Lengths, N: Noise, G: Grip): string[] => {
+const cell = (L: Lengths, N: Noise, G: Grip, how: How = {}): string[] => {
+  const way = `${how.shutOver !== undefined ? `shut in ${how.shutOver} tick` : "shut over 6 ticks"}${how.carry ? ", carried" : ""}`;
   const wrong: string[] = [];
   for (const seed of N.m === 0 ? [0] : SEEDS) {
-    const r = played(L, N, G, seed);
-    console.log(`[tracked-made] ${L.name} | ${N.name} | ${G.name} | seed ${seed}: pinch open ${f2(r.pinchOpen)}, shut ${f2(r.pinchShut)}; last three fingers open ${f2(r.fistOpen)}, shut ${f2(r.fistShut)}; index end ${(r.indexOut * 1000).toFixed(1)} mm from the palm's middle at the shut; took ${r.tookAt < 0 ? "never" : `tick ${r.tookAt}`}, let go ${r.letAt < 0 ? "never" : `tick ${r.letAt}`}; ${r.falls.length ? "FALLS: " + r.falls.join("; ") : "no fall"}`);
-    for (const f of r.falls) wrong.push(`${L.name} | ${N.name} | ${G.name} | seed ${seed}: ${f}`);
+    const r = played(L, N, G, seed, how);
+    console.log(`[tracked-made] ${L.name} | ${N.name} | ${G.name} | ${way} | seed ${seed}: pinch open ${f2(r.pinchOpen)}, shut ${f2(r.pinchShut)}; last three fingers open ${f2(r.fistOpen)}, shut ${f2(r.fistShut)}; index end ${(r.indexOut * 1000).toFixed(1)} mm from the palm's middle at the shut; took ${r.tookAt < 0 ? "never" : `on tick ${r.tookAt} of the closing (whole shut on tick ${how.shutOver ?? SHUT_OVER})`}, let go ${r.letAt < 0 ? "never" : `tick ${r.letAt}`}; ${r.falls.length ? "FALLS: " + r.falls.join("; ") : "no fall"}`);
+    for (const f of r.falls) wrong.push(`${L.name} | ${N.name} | ${G.name} | ${way} | seed ${seed}: ${f}`);
   }
   return wrong;
 };
-const over = (Ls: Lengths[], Ns: Noise[], Gs: Grip[] = GRIPS): string[] => Ls.flatMap((L) => Ns.flatMap((N) => Gs.flatMap((G) => cell(L, N, G))));
+const over = (Ls: Lengths[], Ns: Noise[], how: How = {}, Gs: Grip[] = GRIPS): string[] => Ls.flatMap((L) => Ns.flatMap((N) => Gs.flatMap((G) => cell(L, N, G, how))));
 const [L0, L1, L2, L3] = LENGTHS as [Lengths, Lengths, Lengths, Lengths];
 const [N0, N1, N2, N3] = NOISES as [Noise, Noise, Noise, Noise];
+const [D1, D2, D3] = DRIFTS as [Noise, Noise, Noise];
 
 describe("a tracked hand that is not the model's hand: other bone lengths, and noise from tick to tick (ruling B6208 (5))", () => {
   it("(TM1) the control, the model's lengths and no noise: a pinch takes the card, a fist the glass, each is held 240 ticks and let go", () => {
@@ -216,4 +260,20 @@ describe("a tracked hand that is not the model's hand: other bone lengths, and n
     it(`(TM5) the figures STATED for a headset laid on white, 11 mm and 9.6 degrees, ${L.name}, four seeds`, () => {
       expect(over([L], [N3])).toEqual([]);
     });
+  // ---- the second build ----
+  it("(TM6) shut in ONE tick, no noise: the four lengths, both grips", () => {
+    expect(over(LENGTHS, [N0], { shutOver: 1 })).toEqual([]);
+  });
+  it("(TM7) carried while shut, 0.20 m sideways in 30 ticks and back: the four lengths, no noise, 1 mm and 1 degree, 3 mm and 3 degrees", () => {
+    expect(over(LENGTHS, [N0, N1, N2], { carry: true })).toEqual([]);
+  });
+  it("(TM8) carried while shut with the figures STATED for a headset laid on white, 11 mm and 9.6 degrees", () => {
+    expect(over(LENGTHS, [N3], { carry: true })).toEqual([]);
+  });
+  it("(TM9) an error that drifts (it stays 0.5 s), the hand still: 1 mm and 1 degree, 3 mm and 3 degrees", () => {
+    expect(over(LENGTHS, [D1, D2])).toEqual([]);
+  });
+  it("(TM10) an error that drifts at the figures STATED for a headset, 11 mm and 9.6 degrees, the hand still", () => {
+    expect(over(LENGTHS, [D3])).toEqual([]);
+  });
 });
