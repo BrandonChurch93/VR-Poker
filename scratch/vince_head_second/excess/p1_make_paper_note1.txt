@@ -1,0 +1,17 @@
+p1_make_paper_note1.txt -- a dated note beside p1_make_paper.txt (not reworded), written 1:44:58 AM MT, Friday December 11, by
+/root/vince_head_second, after two reads by files in commands before this one (1:44:36 and 1:44:42 AM MT; 0 MB; no make, no draw).
+
+THE PAPER SAID of the pins: "What those words are taken over: NOT READ tonight." READ NOW (MEASURED, the clone at 85a2bb58):
+ pipeline/heads/vince/tripo/shape_pins.json, its own word "what": "the moves of every shape of the pair before, by sha256 of its
+ float32 moves point by point; written by shape_pins.py". pairBefore 0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157. theMendNames: []
+ (empty). film: points 28273, 68 shapes; rough: 68 shapes.
+ tests/faces.head.vince.test.ts names the file at its lines 1016, 1023, 1043, 1044, 1107 and 1109 (grep -n). Line 1107, as grep
+ printed it: "if (sum !== was && !pins.theMendNames.includes(name)) moved.push(name);" and line 1109 logs "shapes that move a point
+ otherwise and are not named". Line 1043 holds shape_pins.points.json to the sha256 of shape_pins.json.
+WHAT FOLLOWS (RECKONED from those lines; the row's expect itself, between lines 1109 and 1123, was NOT read): a film whose
+ mouthStretchLeft and mouthStretchRight move points otherwise than the pin's pair gives two names in "moved" while theMendNames is
+ empty. For the make of the paper to pass that row, shape_pins.json changes (the two names in theMendNames, or two words written
+ anew) and with it shape_pins.points.json (its shapePinsSha256). That is a pin moved: B5912 (7) forbids it without a ruling. So
+ the paper's "If" is read: the make I named cannot be laid without a ruling on the pin record, beside the ruling on the make.
+ Lines of the table this adds: none by name; the head's test row at about line 1016 is green on the placed pair ([H]) and would
+ read red on such a film until the pin record is ruled and written. FORECAST, nothing run.
