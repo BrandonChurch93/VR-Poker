@@ -1,0 +1,27 @@
+ADDENDUM M TO THE NOT MET FILE -- following addendum L: through the five makes of the line's paint, how many of the px my reader of record counts
+as LIP are BLACK. A read by kept stills (black_lip_read.py, pushed before its run; its print black_lip_read.print.txt, whole, every still on a
+line of its own). No make, no draw, no build. NO BAR IS OFFERED (the marks were read before any bar) and no row of the table is reworded. No
+word is said on how a still reads to the eye. Least and greatest below are taken by awk from that print. All MEASURED unless marked.
+BLACK = a px with Lum under 30 (reader x2's rule, STATED by x2). The reader is lips_rest_outline.py's recipe as it stands, the 28 columns x 624..651,
+seat rest stills of 1280 x 720. Which head each folder's draw held is STATED by that folder's own draw log and print, not read again.
+U1 is the reader's count of columns with no upper lip px (bar: no more than 4).
+
+   ROUGH, THE PLACED PAIR: stills kept 7 (not kept 0) | upper lip px 6 to 24; of them black 0 | U1 18 to 25 | columns with no upper lip px when black px are not counted 18 to 25 | lower lip px 47 to 98; of them black 0 | the line's px Lum 61.1 to 69.6
+   ROUGH, MAKE 1 OF THE LINE'S PAINT: stills kept 5 (not kept 2) | upper lip px 14 to 30; of them black 10 to 16 | U1 13 to 21 | columns with no upper lip px when black px are not counted 19 to 26 | lower lip px 48 to 74; of them black 1 to 4 | the line's px Lum 48.3 to 57.5
+   ROUGH, MAKE 2 OF THE LINE'S PAINT: stills kept 1 (not kept 6) | upper lip px 16; of them black 6 | U1 20 | columns with no upper lip px when black px are not counted 21 | lower lip px 145; of them black 17 | the line's px Lum 3.4
+   ROUGH, MAKE 3 OF THE LINE'S PAINT: stills kept 2 (not kept 5) | upper lip px 42 to 62; of them black 37 to 60 | U1 5 to 7 | columns with no upper lip px when black px are not counted 23 to 26 | lower lip px 43 to 74; of them black 28 to 59 | the line's px Lum 2.8 to 3.8
+   ROUGH, MAKE 4 OF THE LINE'S PAINT: stills kept 7 (not kept 0) | upper lip px 47 to 65; of them black 35 to 55 | U1 3 to 6 | columns with no upper lip px when black px are not counted 21 to 23 | lower lip px 39 to 78; of them black 20 to 58 | the line's px Lum 3.0 to 3.9
+   ROUGH, MAKE 5 OF THE LINE'S PAINT: stills kept 7 (not kept 0) | upper lip px 47 to 67; of them black 39 to 59 | U1 5 to 7 | columns with no upper lip px when black px are not counted 21 to 24 | lower lip px 35 to 56; of them black 14 to 32 | the line's px Lum 2.8 to 3.8
+   FILM, THE PLACED PAIR: stills kept 7 (not kept 0) | upper lip px 6 to 35; of them black 0 | U1 12 to 25 | columns with no upper lip px when black px are not counted 12 to 25 | lower lip px 78 to 116; of them black 0 | the line's px Lum 63.6 to 72.9
+   FILM, MAKE 1 OF THE LINE'S PAINT: stills kept 5 (not kept 2) | upper lip px 8 to 12; of them black 1 to 4 | U1 21 to 23 | columns with no upper lip px when black px are not counted 22 to 25 | lower lip px 36 to 65; of them black 1 to 2 | the line's px Lum 62.6 to 69.1
+   FILM, MAKE 2 OF THE LINE'S PAINT: stills kept 1 (not kept 6) | upper lip px 27; of them black 1 | U1 15 | columns with no upper lip px when black px are not counted 15 | lower lip px 203; of them black 2 | the line's px Lum 18.4
+   FILM, MAKE 3 OF THE LINE'S PAINT: stills kept 1 (not kept 6) | upper lip px 36; of them black 4 | U1 12 | columns with no upper lip px when black px are not counted 12 | lower lip px 97; of them black 13 | the line's px Lum 11.1
+   FILM, MAKE 4 OF THE LINE'S PAINT: no still kept (7 named)
+   FILM, MAKE 5 OF THE LINE'S PAINT: no still kept (7 named)
+
+IN WORDS, by the rows above and no more: on the placed pair's stills, rough and film, no px the reader counts as lip is black. On the rough stills
+of makes 3, 4 and 5, where U1 came down toward its bar, the greater part of the px counted as upper lip are black; when the black px are not
+counted, the columns with no upper lip px on every kept rough still of makes 3, 4 and 5 are 21 or more of the 28 (the rows above), against the bar's
+no more than 4 and the placed pair's 18 to 25. So by this read no make of the line's paint brought U1 near its bar on px that are not black. Film was drawn for makes 1, 2 and 3 alone among the kept stills. Whether a black px counted as
+lip stands on lip or on skin is UNKNOWN to my reader (addendum L: I hold no mask of the skin). Nothing is proposed; no bar is offered; nothing is
+placed, named or laid. The fifth make stays CLOSED, NOT MET by name; rough U1 stays NOT MET by name on the placed rough.
