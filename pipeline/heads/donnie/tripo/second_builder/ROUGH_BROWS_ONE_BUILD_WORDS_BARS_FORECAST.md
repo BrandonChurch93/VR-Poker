@@ -233,3 +233,23 @@ Bars 5 and 7 and the px over 8 (B6162 (6)): bar 5 CAN be read by a count in memo
 rule N before: the values that differed were the brows' own). Bar 7 cannot: its rows read a drawing of a file in the page.
 Bar 6's px over 8 cannot: they need a still; in memory only the px where a moved triangle is drawn can be counted (for N
 7,986 at 26.3 and 31,520 at 13.3), not how many of them would be over 8.
+
+## 6:26 AM MT, Dec 11: a factor for each moved place: WORDS AND A FORECAST BEFORE THE COUNT (job 1249; in memory; NO build; no bar moved)
+This page closed NOT MET on paper at 4:24 AM with one thing UNKNOWN: whether a rule of another kind could hold the line. Every
+rule counted gave ONE share to every brow point. What each moved PLACE carries was not counted. That count is the cheapest next
+step on this line (said to the lead at 6:04 AM and 6:22 AM); it is a count in memory and no more. The ONE scratch build stays
+unspent; nothing is built of it without the lead's word (B5792 (1): nothing is built on a rule whose count is red).
+The tool: brow_a_factor_for_each_moved_place_against_bars_2_3_4_6_and_the_line_over_1_mm.py, a copy of the sent tool of job 1231
+(not changed). Base: rule N at share 1.0, moves held to 3.00 mm (on this page: bar 3 705, 423; bar 6 his nearer over 3 mm 525,
+433; the line 1,694, 1,300 at 26.3 and 6,723, 5,118 at 13.3; 51 points moved). Job 1249 counts standing, the base, and for each
+moved place the rule "that place at 0, the rest as the base", beside bars 1, 2, 3, 4, 6 (its counted lines) and the line over
+1 mm. Bars 5 and 7 and the px over 8 are not read by it.
+FORECAST, before the count:
+1. The base prints the page's numbers for N at 1.0 (above), or the tool is not a copy and I say so first.
+2. Standing prints the line as the page has it: 1,750, 1,219 at 26.3; 6,789, 4,771 at 13.3.
+(A smoke of the draft tool, job 1248, 74 s, ran to its end before this commit and printed lines 1 and 2 as foretold and 40
+   moved places, 20 and 20; so lines 1 and 2 are not forecasts any more and are not claimed as such.)
+3. No rule of ONE place at 0 meets the line on its four cells with no bar red (his right is over by 81 px at 26.3 and by 347 px
+   at 13.3 on the base, my subtraction; I do not expect one place to carry that and leave bar 3 at 448 or under).
+4. No forecast of which places carry his right's px over the line; that is what the count is for.
+If the count names places, a second job counts worded rules from them; each such rule is fitted to its own line and is said so.
