@@ -6775,3 +6775,114 @@ SUMP both: 90 seeds with both; the quarters' place of turn 195 lies 79.3 to 79.3
 ```
 
 What it says. MEASURED: the quarters asked for lie at x 250.0, z 120.0 mm and the flare at x 250.0, z 160.0 mm in 90 of 90 each; "turn 195" as turn3 and turn3L set the bottle is two places, 79.3 mm apart, one for each thing. So section 154's turn-195 cells for the quarters and for the flare are not cells of one place of the bottle. A measure of my tool's setting; no place named for the game.
+
+## 157. The five things' lists of places by file, the places my 900 starts read, and the cost of the rest (3:38 PM MT)
+
+The lead's B6557 (3), 3:33 PM MT: "Add beside it, by file and from prints alone, no run: for each of the five things the places of its own list in the order the game fills them and the hand the table's file gives each; which of those places your 900 starts read; and what one read would cost in minutes of the takes from the places not yet read, with the bottle and glass.You where they stand. Say the cost; do not start."
+
+Nothing of the game was run. MEASURED: `node /tmp/fg/lv/cfg/table6.cjs` (scratch, not in the tree, 17 lines, sha256 9d6ea2ec7df05562cdbd49e249288c1c6be47a690a9b9b1a9a809cac2e90ab1c), a script over a copy of src/scenes/table/serve-places.json as it stands on 1c6baf8b (`git show`); exit 0.
+
+BY FILE, STATED, on 1c6baf8b (the table's files; read, not touched):
+- The lists: src/scenes/table/serve-places.json, a made file ("Made by src/scenes/table/serve-list.ts ... do not edit by hand. For each order of the menu, the places it may land on, first choice first").
+- The order the game fills them: bought.ts orderChoice takes "the first place of its list that is clear (landing.ts, `firstClear`), or the floor", on the tick the serve begins to slide, from the world as it lies; no more than config.table.serve.placesTriedMost places are read (config/showcase.json: 20).
+- The hand: bought.ts line 82, serveSide: "Which of Sal's hands carries a thing to a place: his left (1) to the player's right, his right (-1) to the player's left", by the place's x (under 0, his right). The table's file gives no hand of the player's to a place.
+
+The lists, the script's own lines. The mark "THE PLACE MY 900 STARTS READ" on each first place is written by the script for all five; what carries it is said under the lists.
+
+```
+LIST bottle rocket: 8 places
+  1. x 0.18, z 0.15 m, turn 90 degrees, room 9.35 mm; Sal's left hand, to the player's right; THE PLACE MY 900 STARTS READ
+  2. x 0.20, z 0.14 m, turn 105 degrees, room 14.15 mm; Sal's left hand, to the player's right
+  3. x 0.17, z 0.15 m, turn 90 degrees, room 9.99 mm; Sal's left hand, to the player's right
+  4. x 0.17, z 0.13 m, turn 90 degrees, room 18.25 mm; Sal's left hand, to the player's right
+  5. x -0.36, z 0.15 m, turn 120 degrees, room 68 mm; Sal's right hand, to the player's left
+  6. x 0.36, z 0.15 m, turn 60 degrees, room 68 mm; Sal's left hand, to the player's right
+  7. x -0.20, z 0.16 m, turn 150 degrees, room 31.32 mm; Sal's right hand, to the player's left
+  8. x 0.20, z 0.16 m, turn 30 degrees, room 24.46 mm; Sal's left hand, to the player's right
+SUML bottle rocket: 8 places; to the player's right 6, to the player's left 2; read by my 900 starts 1 (the first); not read 7
+LIST dice: 20 places
+  1. x 0.18, z 0.09 m, turn 120 degrees, room 36.95 mm; Sal's left hand, to the player's right; THE PLACE MY 900 STARTS READ
+  2. x 0.17, z 0.09 m, turn 90 degrees, room 35.75 mm; Sal's left hand, to the player's right
+  3. x -0.17, z 0.05 m, turn 90 degrees, room 34.94 mm; Sal's right hand, to the player's left
+  4. x 0.25, z 0.10 m, turn 30 degrees, room 32.63 mm; Sal's left hand, to the player's right
+  5. x 0.17, z 0.01 m, turn 90 degrees, room 29.75 mm; Sal's left hand, to the player's right
+  6. x -0.17, z -0.01 m, turn 0 degrees, room 22.63 mm; Sal's right hand, to the player's left
+  7. x -0.22, z 0.10 m, turn 75 degrees, room 42.93 mm; Sal's right hand, to the player's left
+  8. x 0.22, z 0.08 m, turn 30 degrees, room 12.4 mm; Sal's left hand, to the player's right
+  9. x 0.19, z 0.04 m, turn 90 degrees, room 12.37 mm; Sal's left hand, to the player's right
+  10. x 0.19, z -0.01 m, turn 90 degrees, room 12.36 mm; Sal's left hand, to the player's right
+  11. x 0.29, z 0.09 m, turn 105 degrees, room 18.75 mm; Sal's left hand, to the player's right
+  12. x 0.14, z 0.08 m, turn 90 degrees, room 9.57 mm; Sal's left hand, to the player's right
+  13. x 0.14, z 0.03 m, turn 90 degrees, room 5.44 mm; Sal's left hand, to the player's right
+  14. x -0.40, z 0.10 m, turn 120 degrees, room 89.43 mm; Sal's right hand, to the player's left
+  15. x 0.41, z 0.09 m, turn 75 degrees, room 87.25 mm; Sal's left hand, to the player's right
+  16. x -0.43, z 0.02 m, turn 15 degrees, room 65.27 mm; Sal's right hand, to the player's left
+  17. x -0.31, z 0.11 m, turn 120 degrees, room 54.12 mm; Sal's right hand, to the player's left
+  18. x -0.23, z 0.10 m, turn 150 degrees, room 47.45 mm; Sal's right hand, to the player's left
+  19. x 0.40, z 0.01 m, turn 165 degrees, room 53.63 mm; Sal's left hand, to the player's right
+  20. x 0.33, z 0.10 m, turn 15 degrees, room 45.14 mm; Sal's left hand, to the player's right
+SUML dice: 20 places; to the player's right 13, to the player's left 7; read by my 900 starts 1 (the first); not read 19
+LIST darts: 15 places
+  1. x 0.22, z 0.15 m, turn 0 degrees, room 29.31 mm; Sal's left hand, to the player's right; THE PLACE MY 900 STARTS READ
+  2. x 0.19, z 0.14 m, turn 0 degrees, room 19.25 mm; Sal's left hand, to the player's right
+  3. x 0.25, z 0.15 m, turn 165 degrees, room 25.17 mm; Sal's left hand, to the player's right
+  4. x 0.24, z 0.15 m, turn 0 degrees, room 29.43 mm; Sal's left hand, to the player's right
+  5. x 0.17, z 0.05 m, turn 0 degrees, room 11.94 mm; Sal's left hand, to the player's right
+  6. x 0.16, z 0.05 m, turn 0 degrees, room 6.55 mm; Sal's left hand, to the player's right
+  7. x 0.16, z 0.06 m, turn 165 degrees, room 3.2 mm; Sal's left hand, to the player's right
+  8. x -0.18, z 0.04 m, turn 0 degrees, room 8.13 mm; Sal's right hand, to the player's left
+  9. x -0.35, z 0.15 m, turn 45 degrees, room 76.92 mm; Sal's right hand, to the player's left
+  10. x 0.36, z 0.15 m, turn 135 degrees, room 72.9 mm; Sal's left hand, to the player's right
+  11. x -0.21, z 0.15 m, turn 45 degrees, room 46.39 mm; Sal's right hand, to the player's left
+  12. x 0.22, z 0.14 m, turn 120 degrees, room 31.79 mm; Sal's left hand, to the player's right
+  13. x -0.42, z 0.05 m, turn 120 degrees, room 17.33 mm; Sal's right hand, to the player's left
+  14. x 0.42, z 0.05 m, turn 60 degrees, room 19.43 mm; Sal's left hand, to the player's right
+  15. x -0.17, z 0.04 m, turn 0 degrees, room 16.55 mm; Sal's right hand, to the player's left
+SUML darts: 15 places; to the player's right 10, to the player's left 5; read by my 900 starts 1 (the first); not read 14
+LIST quarters: 17 places
+  1. x 0.25, z 0.12 m, turn 0 degrees, room 33.85 mm; Sal's left hand, to the player's right; THE PLACE MY 900 STARTS READ
+  2. x 0.18, z 0.10 m, turn 0 degrees, room 22.21 mm; Sal's left hand, to the player's right
+  3. x 0.26, z 0.12 m, turn 0 degrees, room 33.96 mm; Sal's left hand, to the player's right
+  4. x 0.26, z 0.11 m, turn 0 degrees, room 23.97 mm; Sal's left hand, to the player's right
+  5. x 0.26, z 0.10 m, turn 0 degrees, room 13.98 mm; Sal's left hand, to the player's right
+  6. x 0.17, z 0.09 m, turn 0 degrees, room 12.98 mm; Sal's left hand, to the player's right
+  7. x -0.18, z 0.07 m, turn 0 degrees, room 12.72 mm; Sal's right hand, to the player's left
+  8. x 0.17, z 0.01 m, turn 0 degrees, room 2.06 mm; Sal's left hand, to the player's right
+  9. x -0.39, z 0.12 m, turn 0 degrees, room 73.41 mm; Sal's right hand, to the player's left
+  10. x 0.40, z 0.11 m, turn 0 degrees, room 65.24 mm; Sal's left hand, to the player's right
+  11. x -0.26, z 0.12 m, turn 0 degrees, room 48.96 mm; Sal's right hand, to the player's left
+  12. x 0.29, z 0.12 m, turn 0 degrees, room 34.37 mm; Sal's left hand, to the player's right
+  13. x 0.19, z 0.11 m, turn 0 degrees, room 27.12 mm; Sal's left hand, to the player's right
+  14. x -0.18, z 0.08 m, turn 0 degrees, room 19.74 mm; Sal's right hand, to the player's left
+  15. x -0.46, z 0.06 m, turn 0 degrees, room 17.69 mm; Sal's right hand, to the player's left
+  16. x -0.38, z 0.03 m, turn 0 degrees, room 17.24 mm; Sal's right hand, to the player's left
+  17. x -0.17, z 0.07 m, turn 0 degrees, room 9.33 mm; Sal's right hand, to the player's left
+SUML quarters: 17 places; to the player's right 10, to the player's left 7; read by my 900 starts 1 (the first); not read 16
+LIST flare: 11 places
+  1. x 0.25, z 0.16 m, turn 90 degrees, room 9.5 mm; Sal's left hand, to the player's right; THE PLACE MY 900 STARTS READ
+  2. x 0.20, z 0.16 m, turn 105 degrees, room 20.46 mm; Sal's left hand, to the player's right
+  3. x 0.18, z 0.15 m, turn 90 degrees, room 10.35 mm; Sal's left hand, to the player's right
+  4. x 0.17, z 0.07 m, turn 90 degrees, room 19.02 mm; Sal's left hand, to the player's right
+  5. x 0.17, z 0.15 m, turn 90 degrees, room 19.32 mm; Sal's left hand, to the player's right
+  6. x -0.32, z 0.15 m, turn 150 degrees, room 82.2 mm; Sal's right hand, to the player's left
+  7. x 0.36, z 0.17 m, turn 60 degrees, room 79.68 mm; Sal's left hand, to the player's right
+  8. x 0.22, z 0.16 m, turn 30 degrees, room 42.85 mm; Sal's left hand, to the player's right
+  9. x -0.17, z 0.15 m, turn 135 degrees, room 30.13 mm; Sal's right hand, to the player's left
+  10. x -0.36, z 0.06 m, turn 165 degrees, room 16.41 mm; Sal's right hand, to the player's left
+  11. x 0.14, z 0.14 m, turn 45 degrees, room 5.97 mm; Sal's left hand, to the player's right
+SUML flare: 11 places; to the player's right 8, to the player's left 3; read by my 900 starts 1 (the first); not read 10
+SUML all: 71 places on the five lists; read 5; not read 66; one read of every place not read, both hands, 90 starts each: 132 sets of 90 (11880 starts); at turn3's time (152 s for 6 sets) 56 minutes, at turn3L's (146 s for 6 sets) 54 minutes; with 10 starts a set in place of 90: 6 minutes at turn3's time
+not read: to the player's right 42, to the left 24
+```
+
+WHICH PLACES MY 900 STARTS READ: the first of each list and no other. Each start buys one thing on night.later's table with no other bought thing.
+- Quarters and flare: MEASURED, place 1 in 90 of 90 each (section 156: x 250.0, z 120.0 mm; x 250.0, z 160.0 mm).
+- Darts: by one print of one start (section 100's quoted line: bought.1 at x 0.2000, z 0.1500; bought.1.2 at x 0.2200), the three about place 1's middle. The other seeds: STATED, not printed.
+- Bottle rocket: by a print of another tool (rocket2.rest.txt: "the rocket bought alone is served table at (0.180, 0.760, 0.150)"), place 1. For the 900's own starts: STATED, not printed.
+- Dice: no print holds their place. STATED by file: place 1. NOT READ by a print.
+
+Which trees, MEASURED by a script over `git show`: the five lists are the same on 1c6baf8b and on the joiner's tip 0743e0b4 (only the camera's list differs there); on main 962190e2 all five differ from these (`git diff --numstat 962190e2 1c6baf8b` on the file: 15 in, 15 out).
+
+THE COST, SAID AND NOT STARTED. By the script's last sum: one read of every place not read, both hands, 90 starts a place, is 132 sets of 90 (11,880 starts): 56 minutes at turn3's time, 54 at turn3L's; with 10 starts a set, 6 minutes. STATED beside it: a tool to write first, about 20 minutes with its control, words and forecasts pushed before its run. Two ways to put a thing on place n, each with its limit: (i) set it in the run's world at the list's place and turn, a stand-in for the serve, the rest of the table untouched; (ii) let the game fill it by buying the same order n times, the earlier ones then standing on the felt in the hand's way. Either way the bottle and glass.You stay where they stand.
+
+No mend, no place named. A measure for the lead's ruling.
