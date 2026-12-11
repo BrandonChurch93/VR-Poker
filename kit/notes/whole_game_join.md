@@ -6632,3 +6632,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Tip agent/whole-game-upper reads 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote (MEASURED). Nothing laid, nothing mended, no run made.
 - STATED by the third reader at 5:36 AM: unit group, 423 of 728 files ended; failed rows 24 named, 0 off the list; apart, the 2 setup falls of his clone, each green on a second reading.
 - Count unchanged: 33 against 36.
+
+### Heartbeat, holding (clock read 6:00:21 AM MT, Dec 11; disk 1,161 MB free, MEASURED)
+- Tip agent/whole-game-upper reads 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote (MEASURED). Nothing laid, nothing mended, no run made. No mail since the third reader's 5:36 AM line.
+- Count unchanged: 33 against 36.
