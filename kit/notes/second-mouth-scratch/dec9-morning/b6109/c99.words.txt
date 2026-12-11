@@ -1,6 +1,6 @@
 c99, words and forecast before the draw. Written 2:12:32 AM MT Dec 11, 2026 (clock read). B6109 (4), the second of two draws: "the one film page draw of the kept trial
 film 7a0e61ff that prints the column of row 1's 17 px run, which closes B6100 (3)." Disk 3374 MB, memory 7156 MB (df, free). Prints only. No bar is called met. No make.
-WHAT IS DRAWN: bash t16_chain.sh c99 /tmp/l11/w13.film.glb lay. ONE film page draw on bcbbbe7c of the kept trial film 7a0e61ff, as it was drawn at 1:2x AM (l89/page_w13.film.log).
+WHAT IS DRAWN: bash t16_chain.sh c99 /tmp/l11/w13.film.glb lay. ONE film page draw on bcbbbe7c of the kept trial film 7a0e61ff, as it was drawn before (l89/page_w13.film.log; its time is in b6100's prints, not here).
 HOW THE COLUMN IS PRINTED, said plainly: the page's file prints row 1's sum, its columns and its tallest run, and no column's place. So for this ONE draw a copy of the
   page's file with FOUR lines added (b6109/c99.copy.diff: 4 lines in, 0 out) is laid over tests/world.donnie.mouthpage.test.ts in the run tree /tmp/wtJ alone, and the
   runner puts the tree back after (git checkout). The added lines keep, for each column that row 1 counts, its x, its px, the run's top and bottom y, the outline's own
