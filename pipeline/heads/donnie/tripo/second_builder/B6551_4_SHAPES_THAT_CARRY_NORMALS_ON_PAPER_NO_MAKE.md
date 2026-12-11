@@ -930,3 +930,75 @@ did. Whether an older film did: not read.
 Forecasts in all: 114 cells, 41 not held, 2 not judged.
 (The three film copies are taken off /dev/shm again; their
 sha256 stand in the records.)
+
+## B6551 (4) in one place, as it stands 4:11 PM MT (takes the place of the block of 3:49 PM)
+
+Every number below is written here by a tool from my json records
+(b6437/b6551_*), not copied by hand. On paper only: no head file
+made, no trial, no draw. Tiers and FITTED or NOT are said per line.
+
+1. How many of the 67 move skin by the mouth and by the eyes
+   (over 1 mm; film FITTED 2da45963; reader f87897756):
+   | group | shapes | by the mouth | by the eyes | by either |
+   |---|---|---|---|---|
+   | the laugh's (F1.33's peak) | 14 | 9 | 12 | 14 |
+   | the smile's | 4 | 4 | 4 | 4 |
+   | the blink's | 2 | 0 | 2 | 2 |
+   | the speech shapes | 41 | 32 | 21 | 41 |
+   | the four together | 45 | 36 | 23 | 45 |
+   | all of the file | 67 | 49 | 33 | 66 |
+2. Bytes a tier, by my sum, heads NOT FITTED (film ecafd11e,
+   spare 90,224 B under 10,000,000; rough 0ede6f9a), rows by the
+   5 degree rule at 14 B a row (reader af1c8c244):
+   | group | film rows | film B | rough rows | rough B |
+   |---|---|---|---|---|
+   | laugh | 16,302 | 228,228 | 6,611 | 92,554 |
+   | smile | 6,444 | 90,216 | 2,808 | 39,312 |
+   | blink | 853 | 11,942 | 282 | 3,948 |
+   | speech | 58,444 | 818,216 | 24,039 | 336,546 |
+   | the four together | 61,516 | 861,224 | 25,545 | 357,630 |
+   | all of the file | 84,392 | 1,181,488 | 27,892 | 390,488 |
+   The laugh's 14 kept to where the point rests (reader 6a88dcff7):
+   | place | film rows | film B at 14; at 5 | rough rows | rough B at 14; at 5 |
+   |---|---|---|---|---|
+   | all of the skin | 16,302 | 228,228; 81,510 | 6,611 | 92,554; 33,055 |
+   | the lips box | 3,143 | 44,002; 15,715 | 1,842 | 25,788; 9,210 |
+   | the -x end | 790 | 11,060; 3,950 | 591 | 8,274; 2,955 |
+   | the +x end | 717 | 10,038; 3,585 | 559 | 7,826; 2,795 |
+   Against the film's spare 90,224 B: the laugh's 14 over all
+   the skin do not go in as floats (228,228 B); kept to the lips' box
+   they do by rows alone (44,002 B). The JSON words of 67 new
+   accessors are not in any sum. At 5 B a row (signed bytes, my z1's
+   kind) the file needs KHR_mesh_quantization and the join's fit
+   misreads the rows (STATED, my z1 record).
+3. Whether the page takes a shape's normal as it stands, by file:
+   yes. three 0.185.0's loader reads a target's NORMAL; the page's
+   hooks leave three's own step in; and the join's own Sal film
+   a461f884 carries a NORMAL in 70 of 70 shapes today (2,455 rows,
+   34,370 B by my sum, sparse floats) under a row of the join's
+   (B3384 (2)). No draw of mine.
+4. What stands in the way, by file:
+   - the normals road is closed (B4600, B4605, B5546).
+   - his row holds Donnie's ROUGH to positions alone (shapes.test.mjs
+     241 to 257, B1605 (4), B1646 (2)). No such row for film.
+   - the join's teeth step stops on a shape's NORMAL (teeth_nodes.py
+     line 40); only Donnie's fit names that step. Its owner's.
+   - the page's texture of the head's shapes doubles once any shape
+     carries one (13,398,928 to 26,797,856 B on FITTED 2da45963).
+   - the fit takes points out and their rows with them (my z2).
+   - my z2 trial of Dec 9 (the smile's pair as floats) read 22,188
+     px outside the corner's box at the hold against a bar of 0.
+5. What rows would change, by sum, no file made (film ecafd11e NOT
+   FITTED, F1.33's peak, the lips' box): points shaded over 10
+   degrees off 715 of 799 as the file stands, 342 with rows in the
+   laugh's 14; mean 28.0 to 13.73 degrees. The -x end 175 to 115
+   of 182; the +x end 149 to 116 of 165. Rough 0ede6f9a: 404 to 237
+   of 444. Rows kept to the box give the same counts inside it.
+6. His own road, by his commits: his landed ROUGH carried a NORMAL
+   in 57 of 57 shapes from 900b8e93f until 9e58ce90f (Dec 6), when
+   B1646 (2) took them off; his FILM at those commits carried none.
+   Why B1646 (2): UNKNOWN to me; no paper of his here says.
+Nothing made, named, offered or laid. The lead's to rule, not
+mine: whether the road opens, and for film alone; whether the
+rough's row stands; whose the teeth step's stop is to mend.
+
