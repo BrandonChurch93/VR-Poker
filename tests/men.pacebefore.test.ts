@@ -303,6 +303,15 @@ const CUTS: readonly { who: Who; seed: number; tick: number; wristMm: number }[]
   { who: "Donnie", seed: 2, tick: 14_352, wristMm: 60 },
   { who: "Donnie", seed: 1987, tick: 81_112, wristMm: 60 },
   { who: "Donnie", seed: 3, tick: 4_656, wristMm: 60 },
+  // One row more (the lead's B5997 (3)(c), Dec 10, 2026): Vince's one cut of a sip below its grab with steps to walk
+  // out in the nights of seeds 2, 1987 and 3 as they play today (read with nothing drawn, Dec 10, 2026): seed 2, tick
+  // 38,880, laugh.1 cuts sip.2 of tick 38,856 on its step 5, the grab on step 9. No row above is changed or taken out.
+  // THIS ROW HOLDS NO BAR TODAY: it is NOT SEEN FAILING with the mend of B2527 (2) out. MEASURED Dec 10, 2026, on
+  // 23123696 with this line, rough and film, the mend taken out in memory by this file's own switch for the drawing
+  // (68 of 68 asks of `enteredBeforeOf` answered null) and then with the mend in: the same print to the last digit;
+  // 0 of 5 walked steps over bar (i), 0 off bar (ii), the look unchanged, hand_R 52.1 mm onto the cut's tick. The
+  // turn stood at 0.000 degrees on the cut's step and each walked step redrew the sip's own turn with or without it.
+  { who: "Vince", seed: 2, tick: 38_880, wristMm: 60 },
 ];
 const PAST_THE_JOIN = 5;
 /**
