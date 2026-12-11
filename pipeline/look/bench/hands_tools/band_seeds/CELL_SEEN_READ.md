@@ -97,3 +97,23 @@ outline, which is why the right reads 69.5 here and 75.7 there.)
   at frame 833 goes with the moved arm and the far piece in the outline.
 - The rows of record are read at frame 833. There the left row's make-up is a matter of the pose, not of the
   cloth's picture alone.
+
+## The far piece by the builder's file, added 20:09 MT (file read alone; nothing run)
+
+- What it is (build_hands.py lines 2004 to 2021, STATED by the file): the sleeve goes on past its body's last ring
+  to SLEEVE_FAR_END_M (0.52 m from the wrist). On the film tier the far piece has 16 rings and the folds go on at
+  SLEEVE_FAR_FOLD (1.0) of their size. On the ROUGH tier it has ONE ring, at its far end, and no fold: line 2020
+  gives it a fold of 0.0, and the file's own words are "its triangles are ruled".
+- Its picture (lines 372 to 385, STATED by the file): the strip begins again at FAR_STRIP_FROM (28 of 134 ribs,
+  v 0.209) at the body's last ring and runs the body's way to v 1. The picture's slow fields are brought round over
+  the last 0.10 of v (the worn patches over 0.05) so that v 1 carries the row at v 0.209; the file records the
+  join's step after that as +1.1 of 255 (rms 2.6) on film and +1.2 (rms 2.7) on rough. Not measured again here.
+- Put beside the split above (MEASURED): at frame 833 on rough, 0.73 of the px in the fold tool's left outline lie
+  on 22 triangles of that one ruled stretch, about 2,970 px each and 499 px from ring to ring in the still, where
+  the left body's 192 triangles hold about 123 px each over 215 px of length. No fold of the mesh lies under
+  those 0.73: what light and shade the left row finds there on rough comes from the pictures and the round of the
+  tube alone.
+- The record's left rows by tier (STATED from this page's table): the folds' way 35.3 on rough against 53.3 on
+  film (inside the bar); share along 0.45 against 0.53; band 3.5 against 2.4. The far piece has its folds on film
+  and none on rough. How much of the film's left outline is far piece at frame 833 is UNKNOWN (no corners kept for
+  film at that frame), so this is set beside, not proven as the cause.

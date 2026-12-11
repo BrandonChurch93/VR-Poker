@@ -491,3 +491,12 @@ measured again for this page.
   frames 400, 833 and 1500 (one cell 36 to 37 px by 88 to 91); the left is body alone at frame 400 (37 by 91, as
   the right) and 0.77 far piece at 833 and 1500, its body 38.6 and 45.2 degrees off the eye's way against 69.3 at
   frame 400. All rows stay NOT MET by name; no bar and no outline is moved.
+
+## Added 20:09 MT (no row above is taken away)
+
+- The far piece by the builder's file (CELL_SEEN_READ.md; file read alone): on rough it is one ruled stretch with one
+  ring at its far end and no fold (build_hands.py line 2020: fold 0.0); on film 16 rings with the folds on. At
+  frame 833 it holds 0.73 of the px in the fold tool's left outline on rough. The record's left rows read 35.3 on
+  rough against 53.3 on film (F1). Set beside, not proven as the cause: film's left outline at 833 is UNKNOWN.
+  The join where the picture begins again: the file records a step of +1.2 of 255 (rms 2.7) on rough, not measured
+  again. All rows stay NOT MET by name.
