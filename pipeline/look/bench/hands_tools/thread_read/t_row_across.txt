@@ -1,0 +1,32 @@
+the copies, middle third, 8 rows
+   over the stretch  thread 0.013 to 0.021 W wide | top 1.00 to 1.11 | hem side least 0.67 to 0.88 at 0.005 to 0.008 W | far side least 0.67 to 1.01 at 0.005 to 0.011 W | the darker flank 0.67 to 0.88, at 0.005 to 0.011 W off the top; that flank over the top 0.64 to 0.86
+   by column         thread 0.014 to 0.021 W wide | top 0.94 to 1.10 | hem side least 0.62 to 0.78 at 0.005 to 0.007 W | far side least 0.71 to 0.95 at 0.006 to 0.021 W | the darker flank 0.62 to 0.78, at 0.005 to 0.011 W off the top; that flank over the top 0.65 to 0.81
+   row by row, the darker flank (over the stretch, by column): 0.67, 0.71; 0.69, 0.62; 0.75, 0.72; 0.78, 0.72; 0.69, 0.69; 0.76, 0.69; 0.73, 0.76; 0.88, 0.78
+ours, middle third, 8 rows
+   over the stretch  thread 0.014 to 0.016 W wide | top 1.19 to 1.33 | hem side least 0.80 to 0.91 at 0.009 to 0.020 W | far side least 0.79 to 0.92 at 0.011 to 0.033 W | the darker flank 0.79 to 0.89, at 0.011 to 0.033 W off the top; that flank over the top 0.62 to 0.72
+   by column         thread 0.013 to 0.015 W wide | top 1.23 to 1.47 | hem side least 0.81 to 1.01 at 0.009 to 0.022 W | far side least 0.78 to 1.01 at 0.009 to 0.033 W | the darker flank 0.78 to 1.01, at 0.011 to 0.022 W off the top; that flank over the top 0.60 to 0.74
+   row by row, the darker flank (over the stretch, by column): 0.79, 0.78; 0.82, 0.88; 0.80, 0.81; 0.85, 0.88; 0.85, 0.89; 0.89, 1.01; 0.83, 0.89; 0.88, 0.98
+the copies, first third, 8 rows
+   over the stretch  thread 0.014 to 0.023 W wide | top 1.02 to 1.37 | hem side least 0.53 to 0.92 at 0.005 to 0.009 W | far side least 0.51 to 0.94 at 0.006 to 0.019 W | the darker flank 0.51 to 0.92, at 0.005 to 0.019 W off the top; that flank over the top 0.50 to 0.86
+   by column         thread 0.014 to 0.023 W wide | top 0.99 to 1.29 | hem side least 0.56 to 0.93 at 0.006 to 0.009 W | far side least 0.55 to 0.94 at 0.006 to 0.018 W | the darker flank 0.55 to 0.93, at 0.006 to 0.010 W off the top; that flank over the top 0.48 to 0.84
+   row by row, the darker flank (over the stretch, by column): 0.51, 0.56; 0.70, 0.64; 0.56, 0.55; 0.70, 0.72; 0.85, 0.93; 0.92, 0.82; 0.73, 0.71; 0.82, 0.74
+ours, first third, 5 rows
+   over the stretch  thread 0.014 to 0.015 W wide | top 1.26 to 1.52 | hem side least 0.83 to 1.00 at 0.009 to 0.018 W | far side least 0.82 to 1.00 at 0.011 to 0.024 W | the darker flank 0.82 to 1.00, at 0.009 to 0.024 W off the top; that flank over the top 0.64 to 0.67
+   by column         thread 0.013 to 0.015 W wide | top 1.24 to 1.35 | hem side least 0.86 to 0.98 at 0.009 to 0.018 W | far side least 0.85 to 0.95 at 0.011 to 0.027 W | the darker flank 0.85 to 0.93, at 0.011 to 0.027 W off the top; that flank over the top 0.65 to 0.71
+   row by row, the darker flank (over the stretch, by column): 0.98, 0.85; 0.94, 0.86; 0.82, 0.90; 0.94, 0.91; 1.00, 0.93
+the copies, last third, 8 rows
+   over the stretch  thread 0.013 to 0.029 W wide | top 1.02 to 1.27 | hem side least 0.76 to 0.96 at 0.006 to 0.018 W | far side least 0.81 to 0.90 at 0.006 to 0.013 W | the darker flank 0.76 to 0.88, at 0.006 to 0.013 W off the top; that flank over the top 0.65 to 0.84
+   by column         thread 0.013 to 0.025 W wide | top 0.91 to 1.20 | hem side least 0.74 to 0.88 at 0.006 to 0.014 W | far side least 0.77 to 0.89 at 0.005 to 0.019 W | the darker flank 0.74 to 0.88, at 0.005 to 0.014 W off the top; that flank over the top 0.63 to 0.90
+   row by row, the darker flank (over the stretch, by column): 0.76, 0.74; 0.81, 0.77; 0.76, 0.76; 0.82, 0.78; 0.84, 0.87; 0.87, 0.88; 0.86, 0.87; 0.88, 0.78
+ours, last third, 5 rows
+   over the stretch  thread 0.015 to 0.016 W wide | top 1.22 to 1.49 | hem side least 0.91 to 1.03 at 0.009 to 0.018 W | far side least 0.80 to 1.06 at 0.011 to 0.031 W | the darker flank 0.80 to 1.03, at 0.011 to 0.031 W off the top; that flank over the top 0.63 to 0.69
+   by column         thread 0.014 to 0.015 W wide | top 1.22 to 1.39 | hem side least 0.88 to 1.00 at 0.009 to 0.020 W | far side least 0.83 to 0.97 at 0.016 to 0.031 W | the darker flank 0.83 to 0.94, at 0.013 to 0.031 W off the top; that flank over the top 0.65 to 0.68
+   row by row, the darker flank (over the stretch, by column): 0.96, 0.83; 1.03, 0.89; 0.94, 0.92; 0.99, 0.88; 0.80, 0.94
+the copies, all thirds, 24 rows
+   over the stretch  thread 0.013 to 0.029 W wide | top 1.00 to 1.37 | hem side least 0.53 to 0.96 at 0.005 to 0.018 W | far side least 0.51 to 1.01 at 0.005 to 0.019 W | the darker flank 0.51 to 0.92, at 0.005 to 0.019 W off the top; that flank over the top 0.50 to 0.86
+   by column         thread 0.013 to 0.025 W wide | top 0.91 to 1.29 | hem side least 0.56 to 0.93 at 0.005 to 0.014 W | far side least 0.55 to 0.95 at 0.005 to 0.021 W | the darker flank 0.55 to 0.93, at 0.005 to 0.014 W off the top; that flank over the top 0.48 to 0.90
+   the darker flank by column less over the stretch, row by row: -0.10 to +0.08, median -0.02
+ours, all thirds, 18 rows
+   over the stretch  thread 0.014 to 0.016 W wide | top 1.19 to 1.52 | hem side least 0.80 to 1.03 at 0.009 to 0.020 W | far side least 0.79 to 1.06 at 0.011 to 0.033 W | the darker flank 0.79 to 1.03, at 0.009 to 0.033 W off the top; that flank over the top 0.62 to 0.72
+   by column         thread 0.013 to 0.015 W wide | top 1.22 to 1.47 | hem side least 0.81 to 1.01 at 0.009 to 0.022 W | far side least 0.78 to 1.01 at 0.009 to 0.033 W | the darker flank 0.78 to 1.01, at 0.011 to 0.031 W off the top; that flank over the top 0.60 to 0.74
+   the darker flank by column less over the stretch, row by row: -0.13 to +0.14, median +0.00

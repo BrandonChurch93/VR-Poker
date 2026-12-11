@@ -443,3 +443,11 @@ measured again for this page.
   withdrawn. Column by column over the cloth beside it: the darkest tenth of a row's columns is 0.53 to 0.81 on all
   24 of the copies' rows and 0.87 to 1.19 on all 18 of ours; the median 0.91 to 1.29 against 1.22 to 1.47. Red by
   name under "the row as the median along a stretch"; no bar; no build.
+
+## Added 19:44 MT (no row above is taken away)
+
+- The numbers across a row hold little of the light along the cuff (THREAD_OWN_LINE_READ.md): by column the darker
+  flank moves -0.10 to +0.08 on the copies and -0.13 to +0.14 on ours. On all thirds, by column: top 1.22 to 1.47
+  against the copies' 0.91 to 1.29; darker flank 0.78 to 1.01 against 0.55 to 0.93, lying 0.011 to 0.031 W off the
+  top against 0.005 to 0.014 W; the flank over the top 0.60 to 0.74, inside the copies' 0.48 to 0.90. Red by name
+  under "the trough" and "the row as the median along a stretch"; no bar; no build.

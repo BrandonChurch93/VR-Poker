@@ -296,3 +296,32 @@ three prints are the recorded ones again, 0 lines differ). Each column of a row 
 
 UNKNOWN: a stitch's length on H3 and H4 (no beat found but on one row); whether the copies' dark columns are the
 thread dipping into the cloth, shade from a fold, or paint; frames 833 and 1500; a tracked hand.
+
+## The numbers ACROSS a row, put to the same test, added 19:44 MT (row_across.py)
+
+No picture opened. The form across a row as row_prof.py reads it (the same lines), twice: over the stretch (the
+median along, over the stretch's recorded cuff luma, as mailed at 7:28 PM) and by column (each column first set over
+its own cloth on the side away from the hem, then the median along). Control: on the middle thirds the first reading
+is row_prof.py's print again (thread 0.013 to 0.021 W and 0.014 to 0.016 W; the dark's least 0.005 to 0.011 W and
+0.009 to 0.033 W off the top); row_own.py's three prints and row_prof.py's come back with 0 lines differing after
+the dump was widened. Print: `t_row_across.txt`.
+
+| all thirds | the copies, 24 rows: over the stretch | by column | ours, 18 rows: over the stretch | by column |
+|---|---|---|---|---|
+| the thread's width, W | 0.013 to 0.029 | 0.013 to 0.025 | 0.014 to 0.016 | 0.013 to 0.015 |
+| the top | 1.00 to 1.37 | 0.91 to 1.29 | 1.19 to 1.52 | 1.22 to 1.47 |
+| the darker flank | 0.51 to 0.92 | 0.55 to 0.93 | 0.79 to 1.03 | 0.78 to 1.01 |
+| where it lies off the top, W | 0.005 to 0.019 | 0.005 to 0.014 | 0.009 to 0.033 | 0.011 to 0.031 |
+| that flank over the top | 0.50 to 0.86 | 0.48 to 0.90 | 0.62 to 0.72 | 0.60 to 0.74 |
+
+- Row by row the darker flank moves by -0.10 to +0.08 (median -0.02) on the copies and by -0.13 to +0.14 (median
+  0.00) on ours when the light is taken out by column. The numbers across a row hold little of the light's change
+  along the cuff: the 7:25 PM and 7:28 PM lines stand, to within those steps.
+- What they say, on both readings: the dark beside ours' row is not shallow against its own thread (the flank over
+  the top 0.60 to 0.74, inside the copies' 0.48 to 0.90). The whole of ours' row, thread and flank, stands paler
+  against the cloth beside it (top 1.22 to 1.47 against 0.91 to 1.29; flank 0.78 to 1.01 against 0.55 to 0.93), and
+  its dark lies farther out (0.011 to 0.031 W off the top against 0.005 to 0.014 W, by a thread 0.013 to 0.015 W wide
+  against 0.013 to 0.025 W).
+
+UNKNOWN: whether the cloth beside ours' rows is too dark or the rows too pale: the measure is a ratio and does not
+say which; the cuff's own luma against the sleeve's is another row's read.
