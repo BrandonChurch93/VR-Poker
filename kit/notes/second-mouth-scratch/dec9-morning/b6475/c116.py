@@ -24,7 +24,14 @@ raw = open(GLB, 'rb').read(); jl = struct.unpack('<I', raw[12:16])[0]; J = json.
 CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 def acc(i):
-    a = J['accessors'][i]; bv = J['bufferViews'][a['bufferView']]; dt = np.dtype(CT[a['componentType']]); n = NC[a['type']]
+    a = J['accessors'][i]; dt = np.dtype(CT[a['componentType']]); n = NC[a['type']]
+    if 'bufferView' not in a:  # a thin accessor: noughts, with the few places named in "sparse" laid on
+        arr = np.zeros((a['count'], n)); sp = a.get('sparse')
+        if sp:
+            bi = J['bufferViews'][sp['indices']['bufferView']]; ii = np.frombuffer(BIN, dtype=CT[sp['indices']['componentType']], count=sp['count'], offset=bi.get('byteOffset', 0) + sp['indices'].get('byteOffset', 0)).astype(int)
+            bw = J['bufferViews'][sp['values']['bufferView']]; arr[ii] = np.frombuffer(BIN, dtype=dt, count=sp['count'] * n, offset=bw.get('byteOffset', 0) + sp['values'].get('byteOffset', 0)).reshape(sp['count'], n)
+        return arr, a
+    bv = J['bufferViews'][a['bufferView']]
     off = bv.get('byteOffset', 0) + a.get('byteOffset', 0); st = bv.get('byteStride', 0) or dt.itemsize * n
     if st == dt.itemsize * n: arr = np.frombuffer(BIN, dtype=dt, count=a['count'] * n, offset=off).reshape(a['count'], n)
     else: arr = np.stack([np.frombuffer(BIN, dtype=dt, count=n, offset=off + k * st) for k in range(a['count'])])
