@@ -1,0 +1,115 @@
+B6032 (5): the whole-step probe (scratch/b6013.zz.probe.test.ts.txt), each whole step of the part, mm. Printed 9:39 PM MT, Dec 10, 2026.
+L = left hold, R = right hold, E = right elbow. On a484f8f5 and on the join the touch is at age 28 and the let go at age 56.
+The sums: reach = ages 0 to 28, carry = 32 to 56, home = 60 to 84.
+
+JOIN seed 3:
+right hold path: reach 522.9, carry 377.1, home 209.4, whole part 1109.3 mm | elbow path: reach 827.0, carry 476.6, home 384.9, whole 1688.6 mm
+  largest whole step R: reach 108.79 (age 8), carry 85.06 (age 44), home 51.78 (age 68); whole steps over 60 mm: 8
+  largest whole step E: reach 178.68 (age 12), carry 133.97 (age 36), home 113.52 (age 84); whole steps over 60 mm: 13
+  largest whole step L: reach 157.67 (age 12), carry 108.83 (age 48), home 40.27 (age 64); whole steps over 60 mm: 4
+a484f8f5 seed 3 (lay's place):
+right hold path: reach 522.9, carry 307.5, home 197.1, whole part 1027.6 mm | elbow path: reach 827.0, carry 478.7, home 325.2, whole 1630.9 mm
+  largest whole step R: reach 108.79 (age 8), carry 69.90 (age 44), home 49.97 (age 68); whole steps over 60 mm: 8
+  largest whole step E: reach 178.68 (age 12), carry 120.37 (age 36), home 117.86 (age 84); whole steps over 60 mm: 11
+  largest whole step L: reach 157.67 (age 12), carry 98.98 (age 52), home 59.70 (age 64); whole steps over 60 mm: 3
+JOIN seed 7:
+right hold path: reach 363.3, carry 392.1, home 206.3, whole part 961.8 mm | elbow path: reach 648.1, carry 429.8, home 370.5, whole 1448.5 mm
+  largest whole step R: reach 74.69 (age 20), carry 86.52 (age 44), home 50.94 (age 68); whole steps over 60 mm: 6
+  largest whole step E: reach 218.55 (age 4), carry 113.12 (age 44), home 104.89 (age 84); whole steps over 60 mm: 10
+  largest whole step L: reach 98.03 (age 8), carry 78.55 (age 52), home 41.20 (age 64); whole steps over 60 mm: 3
+a484f8f5 seed 7 (lay's place):
+right hold path: reach 363.3, carry 322.2, home 196.9, whole part 882.5 mm | elbow path: reach 648.1, carry 403.8, home 317.7, whole 1369.5 mm
+  largest whole step R: reach 74.69 (age 20), carry 69.42 (age 44), home 49.51 (age 68); whole steps over 60 mm: 6
+  largest whole step E: reach 218.55 (age 4), carry 128.93 (age 48), home 109.14 (age 84); whole steps over 60 mm: 7
+  largest whole step L: reach 98.03 (age 8), carry 62.53 (age 52), home 62.25 (age 64); whole steps over 60 mm: 3
+
+== JOIN seed 3
+age 0 L 0.44 R 0.44 E 0.44 lean - w - rig - c2r - r2h -,
+age 4 L 15.16 R 32.99 E 172.36 lean 0.00 w 0.352 rig - c2r 176.87 r2h 28.27,
+age 8 L 11.06 R 108.79 E 167.83 lean 1.25 w 0.896 rig 163.01 c2r 104.72 r2h 56.38,
+age 12 L 157.67 R 105.54 E 178.68 lean 17.22 w 1.000 rig 174.82 c2r 206.61 r2h 68.49,
+age 16 L 87.61 R 101.86 E 91.66 lean 25.00 w 1.000 rig 116.95 c2r 307.64 r2h 51.74,
+age 20 L 5.38 R 98.96 E 83.22 lean 25.00 w 1.000 rig 90.50 c2r 344.08 r2h 48.47,
+age 24 L 3.48 R 68.50 E 127.55 lean 25.00 w 1.000 rig 86.91 c2r 395.87 r2h 93.31,
+age 28 L 5.65 R 5.80 E 5.25 lean 25.00 w 1.000 rig 70.21 c2r 438.00 r2h 26.17,
+age 32 L 8.32 R 11.47 E 7.58 lean 25.00 w 1.000 rig 76.35 c2r 387.17 r2h 103.18,
+age 36 L 11.78 R 59.26 E 133.97 lean 25.00 w 1.000 rig 87.10 c2r 335.94 r2h 49.13,
+age 40 L 16.35 R 80.74 E 95.58 lean 25.00 w 1.000 rig 94.71 c2r 294.96 r2h 43.79,
+age 44 L 22.16 R 85.06 E 94.41 lean 25.00 w 1.000 rig 103.50 c2r 200.51 r2h 50.91,
+age 48 L 108.83 R 72.83 E 73.00 lean 18.19 w 1.000 rig 78.55 c2r 153.40 r2h 56.41,
+age 52 L 96.26 R 49.26 E 52.78 lean 10.77 w 1.000 rig 57.74 c2r 139.32 r2h 61.13,
+age 56 L 26.73 R 18.43 E 19.33 lean 8.10 w 1.000 rig 21.75 c2r 142.09 r2h 63.62,
+age 60 L 16.50 R 16.56 E 11.36 lean 5.99 w 1.000 rig 4.11 c2r 142.83 r2h 55.29,
+age 64 L 40.27 R 36.80 E 11.47 lean 0.95 w 1.000 rig 11.46 c2r 136.38 r2h 51.13,
+age 68 L 7.20 R 51.78 E 26.65 lean 0.00 w 1.000 rig 25.02 c2r 114.40 r2h 60.46,
+age 72 L 0.77 R 43.97 E 56.23 lean 0.00 w 1.000 rig 56.57 c2r 64.06 r2h 68.20,
+age 76 L 0.78 R 34.50 E 85.27 lean 0.00 w 0.896 rig 81.40 c2r 43.88 r2h 59.70,
+age 80 L 0.78 R 23.13 E 80.43 lean 0.00 w 0.352 rig 94.28 c2r 118.01 r2h 27.12,
+age 84 L 0.77 R 2.64 E 113.52 lean - w - rig - c2r - r2h -,
+age 88 L 0.75 R 0.75 E 0.75 lean - w - rig - c2r - r2h -,
+MOST whole step: left 157.67 right 108.79 elbow 178.68; off-step most 0
+
+== a484f8f5 seed 3, the lay's place (prints/b6013/probe.build.txt)
+age 0 L 0.44 R 0.44 E 0.44 lean - w - rig - c2r - r2h -,
+age 4 L 15.16 R 32.99 E 172.36 lean 0.00 w 0.352 rig - c2r 176.87 r2h 28.27,
+age 8 L 11.06 R 108.79 E 167.83 lean 1.25 w 0.896 rig 163.01 c2r 104.72 r2h 56.38,
+age 12 L 157.67 R 105.54 E 178.68 lean 17.22 w 1.000 rig 174.82 c2r 206.61 r2h 68.49,
+age 16 L 87.61 R 101.86 E 91.66 lean 25.00 w 1.000 rig 116.95 c2r 307.64 r2h 51.74,
+age 20 L 5.38 R 98.96 E 83.22 lean 25.00 w 1.000 rig 90.50 c2r 344.08 r2h 48.47,
+age 24 L 3.48 R 68.50 E 127.55 lean 25.00 w 1.000 rig 86.91 c2r 395.87 r2h 93.31,
+age 28 L 5.65 R 5.80 E 5.25 lean 25.00 w 1.000 rig 70.21 c2r 438.00 r2h 26.17,
+age 32 L 8.32 R 7.54 E 6.88 lean 25.00 w 1.000 rig 71.65 c2r 390.03 r2h 100.04,
+age 36 L 11.78 R 47.71 E 120.37 lean 25.00 w 1.000 rig 78.10 c2r 346.05 r2h 49.49,
+age 40 L 16.35 R 67.52 E 82.22 lean 25.00 w 1.000 rig 81.39 c2r 316.57 r2h 44.05,
+age 44 L 22.16 R 69.90 E 73.29 lean 25.00 w 1.000 rig 81.21 c2r 241.37 r2h 51.79,
+age 48 L 28.52 R 60.94 E 120.21 lean 25.00 w 1.000 rig 131.03 c2r 147.02 r2h 63.82,
+age 52 L 98.98 R 39.43 E 56.00 lean 18.54 w 1.000 rig 61.39 c2r 91.25 r2h 68.55,
+age 56 L 25.10 R 14.50 E 19.74 lean 16.08 w 1.000 rig 22.15 c2r 72.68 r2h 70.60,
+age 60 L 25.02 R 15.88 E 15.61 lean 13.76 w 1.000 rig 6.88 c2r 65.66 r2h 60.70,
+age 64 L 59.70 R 36.17 E 23.17 lean 8.06 w 1.000 rig 18.38 c2r 47.44 r2h 54.80,
+age 68 L 54.75 R 49.97 E 31.91 lean 1.19 w 1.000 rig 32.53 c2r 24.04 r2h 62.12,
+age 72 L 9.11 R 41.40 E 42.75 lean 0.00 w 1.000 rig 35.54 c2r 35.83 r2h 62.87,
+age 76 L 0.78 R 31.00 E 46.67 lean 0.00 w 0.896 rig 41.03 c2r 71.41 r2h 55.64,
+age 80 L 0.78 R 20.27 E 47.23 lean 0.00 w 0.352 rig 58.75 c2r 122.29 r2h 27.02,
+age 84 L 0.77 R 2.45 E 117.86 lean - w - rig - c2r - r2h -,
+age 88 L 0.75 R 0.75 E 0.75 lean - w - rig - c2r - r2h -,
+MOST whole step: left 157.67 right 108.79 elbow 178.68; off-step most 0
+
+== JOIN seed 7
+age 0 L 14.14 R 9.37 E 0.23 lean - w - rig - c2r - r2h -,
+age 4 L 53.20 R 39.48 E 218.55 lean 5.51 w 0.352 rig - c2r 223.89 r2h 27.31,
+age 8 L 98.03 R 34.03 E 117.76 lean 19.44 w 0.896 rig 92.47 c2r 283.19 r2h 61.53,
+age 12 L 31.32 R 52.15 E 97.23 lean 25.00 w 1.000 rig 85.62 c2r 308.61 r2h 61.39,
+age 16 L 32.95 R 65.15 E 73.64 lean 25.00 w 1.000 rig 72.81 c2r 299.65 r2h 64.48,
+age 20 L 39.61 R 74.69 E 58.60 lean 25.00 w 1.000 rig 71.40 c2r 352.95 r2h 50.89,
+age 24 L 43.04 R 61.53 E 51.75 lean 25.00 w 1.000 rig 53.15 c2r 397.40 r2h 47.68,
+age 28 L 40.50 R 26.95 E 30.33 lean 25.00 w 1.000 rig 30.51 c2r 410.03 r2h 51.43,
+age 32 L 27.63 R 23.34 E 26.06 lean 25.00 w 1.000 rig 26.40 c2r 393.66 r2h 50.94,
+age 36 L 10.13 R 59.75 E 59.37 lean 25.00 w 1.000 rig 58.03 c2r 355.34 r2h 50.31,
+age 40 L 0.27 R 80.23 E 77.84 lean 25.00 w 1.000 rig 78.37 c2r 306.06 r2h 50.74,
+age 44 L 0.33 R 86.52 E 113.12 lean 25.00 w 1.000 rig 118.39 c2r 207.97 r2h 57.35,
+age 48 L 68.48 R 74.13 E 78.21 lean 18.19 w 1.000 rig 80.45 c2r 160.71 r2h 59.31,
+age 52 L 78.55 R 49.67 E 55.37 lean 10.77 w 1.000 rig 58.85 c2r 143.30 r2h 62.40,
+age 56 L 28.72 R 18.48 E 19.87 lean 8.10 w 1.000 rig 22.12 c2r 144.47 r2h 64.62,
+age 60 L 17.10 R 15.97 E 11.18 lean 6.00 w 1.000 rig 3.23 c2r 144.08 r2h 56.44,
+age 64 L 41.20 R 36.08 E 12.53 lean 0.99 w 1.000 rig 11.53 c2r 136.04 r2h 51.86,
+age 68 L 8.57 R 50.94 E 27.41 lean 0.00 w 1.000 rig 25.78 c2r 112.72 r2h 60.74,
+age 72 L 0.76 R 43.21 E 56.12 lean 0.00 w 1.000 rig 56.57 c2r 62.08 r2h 67.96,
+age 76 L 0.78 R 34.06 E 82.04 lean 0.00 w 0.896 rig 78.42 c2r 41.73 r2h 59.49,
+age 80 L 0.78 R 23.16 E 76.37 lean 0.00 w 0.352 rig 89.05 c2r 110.06 r2h 26.75,
+age 84 L 0.78 R 2.93 E 104.89 lean - w - rig - c2r - r2h -,
+age 88 L 0.76 R 0.76 E 0.76 lean - w - rig - c2r - r2h -,
+MOST whole step: left 98.03 right 86.52 elbow 218.55; off-step most 0
+
+== a484f8f5 seed 7, the lay's place (run at 9
+MOST whole step: left  right  elbow ; off-step most 0
+
+== state lines
+B6032 START on a484f8f5125e1039fe4c404f619db889bdbada54 + src/scenes/table/keysend.ts of 7ed25e2f (diff to his: 0 lines; changed files:  M src/scenes/table/keysend.ts ) | status 1 disk 1662 9:26:37 PM
+b6 tsc EXIT 0 | status 1 disk 1662 9:26:43 PM
+b6 scene.sal.keys-part EXIT 1 disk before 1662 |       Tests  10 failed | 6 passed (16) | status 1 disk 1663 9:30:31 PM
+b6 pb3 first 101164 EXIT 0 disk before 1663 | status 1 disk 1662 9:31:00 PM
+b6 pb7 first 72516 EXIT 0 disk before 1662 | status 1 disk 1662 9:31:23 PM
+b6 scene.sal.body-wholestep EXIT 0 disk before 1662 |       Tests  27 passed (27) | status 1 disk 1662 9:37:59 PM
+B6032 DONE tree ff16c96a | status 0 disk 1662 9:37:59 PM
+b6 pb7 on a484f8f5 plain EXIT 0 disk before 1662 | status 0 disk 1662 9:38:39 PM tree ff16c96a
