@@ -1,0 +1,21 @@
+pair_part_words2.txt -- words and forecast of ONE MORE READ by pair_part.py (56862c02), by /root/vince_head_second, written after the
+clock read 2:35:47 PM MT, Friday December 11, before that read exists. By the lead's B6514 (2): rows 1058 and 3500 read 0.934 mm
+at my pose and not 0.792, so the read is run once more with the first mouth's builder's pose file. Read only; no mend; no tool changed.
+
+THE POSE: his file pipeline/mouth/trials/b6468/pose.json at commit 576e5c15e of agent/mouth-inside-trials (his mail of 2:33 PM),
+taken as one file to /dev/shm/lip11/mb/tick92.pose.json, 627 B, blob 8351d0abe3c0a4b4e9e7aa2c45038f6771b951dc (the same blob the
+branch lists for it). Its "shapes" holds 22 weights: jawOpen 0.3554, mouthSmile 1 and 1, mouthStretch 0.45, mouthLowerDown 0.1974,
+mouthUpperUp 0.1382, browInnerUp 0.9, cheekSquint 0.4977, eyeSquint 0.5674, noseSneer 0.11, eyeBlink 0.1374, eyeLookOutLeft 0.7031,
+eyeLookInRight 0.63, eyeLookUp 0.1559. That it is tick 92's: STATED by him. It was read off the rough head; the film head is given
+the same named weights here (whether the page gives film the same at that tick: UNKNOWN).
+
+THE RUNS: the same tool, unchanged, the pose file as its second word; rough, then film; one process at a time, through the guard.
+
+THE FORECAST, written before any number of it:
+R1 rough rows 1058 and 3500 at this pose: 0.792 mm, within 0.005.
+R2 rough pairs parting by over 0.05 mm: 1 (that pair), worded else.
+R3 the 68 rows no triangle holds on rough, the widest two apart: 4.194 mm, within 0.01 (his where2.out says 4.194).
+R4 film pairs parting by over 0.05 mm: 4, the same four pairs of rows as at my pose (11988 and 11990; 684 and 14087; 1971 and
+   11568; 547 and 12070), all worded else; the widest between 1.2 and 1.7 mm.
+R5 no pair on either tier worded lip, corner or cheek.
+Cost: root 0 MB, under 150 MB held, under 5 s a tier. No run under 1,640 MB on root.
