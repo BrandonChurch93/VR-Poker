@@ -4268,3 +4268,51 @@ in, two seconds after it sleeps the take, 2.5 seconds given). Six lines.
 in print (a) (right 18.5 mm to spare, left 12.6, both held). At 30 both are held and lie under 10 mm off.
 At 120 the rocket lies farther off than at 60 for both hands; the left is never held; the right is held
 with under 10 mm to spare.
+
+## 79. B6125 (4) as found: seed 1987 at 30, 60 and 120 ticks a second; and, by files, a player's ticks a second (2:35 AM MT)
+
+**The small print**, MEASURED: `npx tsx /tmp/fg/lv/cfg/starts2.mts`, exit 0, 4 seconds, 6 lines
+(/tmp/fg/lv/cfg/starts2.txt), outside the tree, trial's branch at 1c6baf8b, run once; words and forecast in
+section 78, pushed at 734044c4 before the run. All six slept at (0.180, 0.760, 0.150); pushWith names the
+rocket on the tick it first wakes in all six.
+
+| ticks a second | hand | take asked | first wakes | off its rest when the hold is first named, mm | hold first named | to spare, mm | held |
+|---|---|---|---|---|---|---|---|
+| 30 | right | 191 | 204 | 1.6 | 209 | 60.4 | 209 |
+| 30 | left | 191 | 207 | 19.7 | 213 | 42.3 | 213 |
+| 60 | right | 381 | 405 | 43.5 | 415 | 18.5 | 415 |
+| 60 | left | 381 | 411 | 49.4 | 423 | 12.6 | 423 |
+| 120 | right | 758 | 805 | 67.8 | 825 | -5.8 | NEVER |
+| 120 | left | 758 | 818 | 57.1 | 841 | 4.9 | 841 |
+
+**The forecast of section 78 against it**: the lines at 60 MET. At 30, "both held" MET; "both under 10 mm
+off" FELL for the left (19.7 mm). At 120, "farther off than at 60 for both" MET; "the left never held, the
+right held with under 10 mm to spare" FELL: it is the other way round.
+
+**By files alone, no run: what sets the page's ticks a second in a player's browser** (STATED, each line
+read at 1c6baf8b):
+
+- The one number: config/showcase.json line 640, clock.tickHz 60 (maxCatchUpTicks 4 at line 644).
+  src/core/config.ts line 3 imports that file into the page's build, and lines 13 and 14 make the clock's
+  numbers from it.
+- The page's clock: src/capture/api.ts line 166, `clockNumbers()` with nothing handed in. The page's night:
+  line 251, `startNight` with no config, so src/capture/worldtake.ts line 227 takes the same file.
+- The live step: src/capture/api.ts line 491 is the loop the renderer calls for each drawn frame (line
+  599); line 521 gives the engine the real milliseconds since the frame before; src/core/engine.ts line 103
+  and src/core/tick.ts lines 46 to 57 step the whole ticks owed at 1000 / tickHz milliseconds a tick, at
+  most 4 for one frame, the rest dropped.
+- The address: src/core/address.ts reads mode, tier, seed, preset, view, camera, cards, line, gag,
+  captions, stats, w and h (lines 121 to 175). None of them is a clock. src/ui/boot.ts reads mode and sw;
+  src/ui/page/page.ts reads mode, stats, tier and xr. No file found that changes clock.tickHz at run time
+  (`rg "tickHz\s*[:=]" src` outside the tests: only readings of it).
+
+**So, STATED**: a tick is always 1/60 of a second long in a player's page, whatever the screen. A screen
+that draws 120 frames a second steps a tick on every other frame; one that draws 30 steps two a frame; a
+slow machine steps fewer than 60 a second and never more. By these files a player's page cannot step at
+120 short of a change to config/showcase.json and a new build. The push's first speed goes with the
+tick's length (section 76), so the player's push is the one printed at 60.
+
+**UNKNOWN**: what the headset's own loop hands as milliseconds (no headset number is read from this
+machine); whether any path outside the files named above (a service worker, a built page older than this
+tree) holds another clock. src/capture/api.ts line 813 lets a caller of the page's own interface step n
+ticks at once; each is still 1/60 of a second long.
