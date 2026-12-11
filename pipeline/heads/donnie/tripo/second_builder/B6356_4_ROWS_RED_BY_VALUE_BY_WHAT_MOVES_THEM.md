@@ -1522,3 +1522,85 @@ jawOpen at 1 lowers 15 mm or more); the first builder's record on
 Tells: whether the gap of the lips at the hold is the list's
 weights on the head's own shapes. It does not read the mouth's
 piece: an unfitted file has none. Nothing is tried on the gap.
+
+### B6437 (2): the laugh's hold, weight by weight. RUN (12:53 PM MT)
+
+A READ OF HEAD FILES NOT FITTED: no step of the join's fit ran (no
+neck step, no mouth's piece). Not laid beside a fitted read.
+Reader: the first builder's lips_gap_by_parts.py, unchanged; by
+points of the skin, no draw. Record b6437/b6437_2_lips_gap_at_the_
+hold_weight_by_weight_not_fitted.json. MEASURED, the middle 16 mm,
+the gap's change from rest in mm, film ecafd11e / rough 0ede6f9a
+(rest gap 2.17 / 1.60):
+  the whole hold                  29.24 / 28.04
+  jawOpen 0.60 alone              21.10 / 19.76
+  the hold with jawOpen left out   8.49 /  8.40
+  mouthLowerDown pair 0.40         3.43 /  4.36
+  mouthUpperUp pair 0.22           3.15 /  3.10
+  mouthSmile pair 0.75             0.92 /  0.50
+  cheekSquint pair 0.50            0.32 /  0.31
+  the three brow weights           0.00 /  0.00
+jawOpen alone is 0.722 / 0.705 of the whole hold's change.
+FORECAST, three lines MISSED: the whole hold (I wrote 14 to 24),
+jawOpen alone (10 to 17), the mouthUpperUp pair (0.5 to 2). Held:
+jawOpen the most and over two thirds; mouthLowerDown; mouthSmile;
+cheekSquint; the brows.
+What it says: on the head files alone the lips stand 28 to 29 mm
+farther apart at the hold than at rest, and the list's jawOpen 0.60
+on the head's own shape jawOpen gives seven tenths of it. So the
+open mouth is the weights' laid on the head's shapes. What the
+mouth's piece shows inside that opening this read does not read.
+Nothing is tried on the lips' gap.
+
+### B6437 (3): reads 3, 4 and 5 (12:53 PM MT)
+
+Read 3, NOT RUN, named with its cost. It hands a head file to the
+page (his file laid in the head's frame, /tmp/tripo/his.inframe.glb,
+94,761,108 B, sha256 0e612e02, MEASURED; never in git) and takes
+two browser draws (time UNKNOWN, not measured). MISS, a wrong word
+in a pushed paper (the nineteenth): I wrote "the rows' own reader"
+would read it. lips_on_the_page.py picks the upper lip by the
+shape jawOpen, and his file carries no shapes (0 targets,
+MEASURED). So the read also wants a new reader. Not run.
+
+Read 4, RUN, no browser. The stills B3227 (2)'s rows read stand on
+this disk (/tmp/rr/s/film.laugh.png 1479d6d7, rough.laugh.png
+0197e858; the sha256 are those of the first builder's record).
+The first builder's line_px_by_part.py stopped on the head file
+not fitted (it names px by the fit's parts; the trace gives none).
+Not a red row; his file is not changed. A new reader of mine,
+line_px_by_draw_on_a_head_not_fitted.py (bfb101a83, committed
+before its run), names his own line's px by his trace
+(trace_box.py, unchanged, 18,500 px a tier).
+A READ OF HEAD FILES NOT FITTED. MEASURED:
+  film ecafd11e   13 columns, 34 dark px: the head's own lining
+                  14, the head file's draw gums 14, the skin that
+                  owns texels 6 (all 6 on rows above the lips'
+                  line)
+  rough 0ede6f9a  48 columns, 136 dark px: the head's own lining
+                  107, the skin that owns texels 19, the head
+                  file's draw mouth 10
+FORECAST MISSED on film: I wrote over half on the head's skin at
+the upper lip; it is 6 of 34. Held on rough: 19 of 136 on the skin.
+What it says: the dark line over the tooth tops is the head file's
+own lining first (film 14 of 34, rough 107 of 136), then its own
+mouth draws; the skin with paint is the least part on both tiers.
+
+Read 5, RUN as a print of two records, no browser and no dump:
+the first builder's chin_px_at_line_A6.79_{film,rough}.json are
+chin_px_by_part.py's own output with --line on the standing pair
+(headSha256 ecafd11e, 0ede6f9a). Reader
+chin_line_frames_px_by_the_bodys_draw.py (1c8d81ce9, committed
+before its run). MEASURED, added over the record's 16 poses:
+  film,  frame 171   4 px in 2 poses, all the jacket's rib
+  film,  frame 119   0 px
+  rough, frame 171  35 px in 6 poses, all the draw donnie_body
+  rough, frame 119   4 px in 2 poses, all the draw donnie_body
+Forecast held on film (the body's skin 0). On rough the record
+CANNOT SAY: the rough body is one draw and the record names no
+film draw for the line's frames. To say it wants the page's dumps
+of both tiers (not on this disk for the standing pair): one
+browser run, NOT RUN, time UNKNOWN.
+
+Disk / 2659 MB. Nothing built, named, offered, laid, turned or
+repainted.

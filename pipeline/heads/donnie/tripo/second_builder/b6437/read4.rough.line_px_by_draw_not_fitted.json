@@ -1,0 +1,34 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/line_px_by_draw_on_a_head_not_fitted.py",
+ "firstLine": "A READ OF A HEAD FILE NOT FITTED: no step of the join's fit ran (no neck step, no mouth's piece).",
+ "still": {
+  "file": "rough.laugh.png",
+  "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98"
+ },
+ "head": {
+  "file": "w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "tier": "rough"
+ },
+ "trianglesThatOwnTexels": 7241,
+ "box": "700,515,885,615",
+ "columnsWithAToothsTop": 167,
+ "darkPxOfTheLine": 136,
+ "columnsWithADarkPx": 48,
+ "pxByKind": {
+  "the head's draw, a row that owns no texels (lining)": 107,
+  "the head's draw, a row that owns texels (skin)": 19,
+  "the draw mouth": 10
+ },
+ "columnsByKind": {
+  "the head's draw, a row that owns texels (skin)": 12,
+  "the head's draw, a row that owns no texels (lining)": 36,
+  "the draw mouth": 3
+ },
+ "skinPxByItsRowsRestPlace": {
+  "allThreePointsAboveTheLipsLine": 6,
+  "allThreePointsUnderIt": 1,
+  "acrossIt": 12,
+  "lipsLineYmm": -90.7
+ }
+}

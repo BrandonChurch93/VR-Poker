@@ -1,0 +1,413 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/chin_line_frames_px_by_the_bodys_draw.py",
+ "tiers": {
+  "film": {
+   "record": "chin_px_at_line_A6.79_film.json",
+   "recordSha256": "8642613e16069019eae9881d0ef2844746a129167772b615ba0fc6865650faf4",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "laid": "the head file itself",
+   "filmDump": false,
+   "frames": {
+    "171": {
+     "posesWithAPx": 2,
+     "counted": 4,
+     "sums": {
+      "byDraw": {
+       "donnie_jacket_rib": 4
+      }
+     },
+     "poses": [
+      {
+       "pose": "widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 0
+      },
+      {
+       "pose": "widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 0
+      },
+      {
+       "pose": "laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "cards+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 0
+      },
+      {
+       "pose": "cards+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 0
+      },
+      {
+       "pose": "cards+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "cards+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "you+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 0
+      },
+      {
+       "pose": "you+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 0
+      },
+      {
+       "pose": "you+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "you+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "down+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 3,
+       "byDraw": {
+        "donnie_jacket_rib": 3
+       }
+      },
+      {
+       "pose": "down+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 1,
+       "byDraw": {
+        "donnie_jacket_rib": 1
+       }
+      },
+      {
+       "pose": "down+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "down+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      }
+     ]
+    },
+    "119": {
+     "posesWithAPx": 0,
+     "counted": 0,
+     "sums": {},
+     "poses": [
+      {
+       "pose": "widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 0
+      },
+      {
+       "pose": "widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 0
+      },
+      {
+       "pose": "laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "cards+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 0
+      },
+      {
+       "pose": "cards+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 0
+      },
+      {
+       "pose": "cards+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "cards+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "you+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 0
+      },
+      {
+       "pose": "you+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 0
+      },
+      {
+       "pose": "you+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "you+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "down+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 0
+      },
+      {
+       "pose": "down+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 0
+      },
+      {
+       "pose": "down+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "down+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      }
+     ]
+    }
+   }
+  },
+  "rough": {
+   "record": "chin_px_at_line_A6.79_rough.json",
+   "recordSha256": "b4bc5bde44315b244b4472bc5d5f748c8e80ca9607b16eb3dd0246c67144a2e3",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "laid": "the head file itself",
+   "filmDump": false,
+   "frames": {
+    "171": {
+     "posesWithAPx": 6,
+     "counted": 35,
+     "sums": {
+      "byDraw": {
+       "donnie_body": 35
+      }
+     },
+     "poses": [
+      {
+       "pose": "widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 6,
+       "byDraw": {
+        "donnie_body": 6
+       }
+      },
+      {
+       "pose": "widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 1,
+       "byDraw": {
+        "donnie_body": 1
+       }
+      },
+      {
+       "pose": "laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "cards+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 6,
+       "byDraw": {
+        "donnie_body": 6
+       }
+      },
+      {
+       "pose": "cards+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 1,
+       "byDraw": {
+        "donnie_body": 1
+       }
+      },
+      {
+       "pose": "cards+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "cards+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "you+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 0
+      },
+      {
+       "pose": "you+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 0
+      },
+      {
+       "pose": "you+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "you+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "down+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 18,
+       "byDraw": {
+        "donnie_body": 18
+       }
+      },
+      {
+       "pose": "down+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 3,
+       "byDraw": {
+        "donnie_body": 3
+       }
+      },
+      {
+       "pose": "down+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "down+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      }
+     ]
+    },
+    "119": {
+     "posesWithAPx": 2,
+     "counted": 4,
+     "sums": {
+      "byDraw": {
+       "donnie_body": 4
+      }
+     },
+     "poses": [
+      {
+       "pose": "widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 0
+      },
+      {
+       "pose": "widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 0
+      },
+      {
+       "pose": "laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "cards+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 0
+      },
+      {
+       "pose": "cards+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 0
+      },
+      {
+       "pose": "cards+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "cards+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "you+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 0
+      },
+      {
+       "pose": "you+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 0
+      },
+      {
+       "pose": "you+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "you+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      },
+      {
+       "pose": "down+widestSpeech",
+       "fovDeg": 26.3,
+       "counted": 3,
+       "byDraw": {
+        "donnie_body": 3
+       }
+      },
+      {
+       "pose": "down+widestSpeech",
+       "fovDeg": 70.0,
+       "counted": 1,
+       "byDraw": {
+        "donnie_body": 1
+       }
+      },
+      {
+       "pose": "down+laughPeak",
+       "fovDeg": 26.3,
+       "counted": null
+      },
+      {
+       "pose": "down+laughPeak",
+       "fovDeg": 70.0,
+       "counted": null
+      }
+     ]
+    }
+   }
+  }
+ }
+}
