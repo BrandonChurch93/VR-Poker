@@ -1,0 +1,39 @@
+five_gaps_note1.txt -- dated note beside five_gaps_words.txt (e3f364c8), by /root/vince_head_second; written after the clock read
+3:00:55 PM MT, Friday December 11. Each number below was read on the prints five_gaps.rough.print.txt (d1e4d19c) and
+five_gaps.film.print.txt (64a7db73) before this note was written. Tool d7c472d9, pushed before its run; one run a tier through the
+guard; exit 0, stderr 0 B both. Read only: no mend, no mark written, no file of a head changed. ON PAPER below means no make.
+
+THE FORECAST AGAINST THE READ (the words file's G1 to G6):
+G1 hair the nearest other part for at least 4 of the 5, within 10 mm: read brow the nearest for 5 of 5, at 18.7 to 24.0 mm; hair
+   62.8 to 86.3 mm. FELL.
+G2 browInnerUp the greatest share for at least 3 of the 5: read 3 of 5 (rough's pair; film's 684 and 14087; 11988 and 11990);
+   eyeLookInRight the greatest for the other 2. HELD.
+G3 each gap under 1.0 px at the seat at R, L and T: read the greatest 0.75 px (rows 684 and 14087 at T). At the close camera none
+   over 6.0 px and one or more over 1.0 px at L: read the greatest 4.53 px (at T); at L 1.97, 4.38, 3.63, 0.84, 0.74 px. HELD.
+G4 at R at least 3 of the 5 with a holding triangle front toward the eye: read 5 of 5 (8 of 8, 12 of 16, 7 of 8, 10 of 10, 10 of
+   14 triangles). HELD.
+G5 behind no gap is the nearest thing a part of the mouth: read hair's back 214 to 262 mm behind for 4; skin 0.7 to 1.1 mm behind
+   for rows 684 and 14087. HELD.
+G6 near and not equal at 0.010 mm, rough no more than 20 and film no more than 100: read 1 and 23. HELD. None over 0.05 mm further
+   apart at the pose: read rough 1 (2.156 mm), film 19 (the widest 2.570 mm). FELL.
+Cost: 158 MB and 415 MB held; 1.1 s and 11.5 s; the tool's own lines read root's free the same at start and end. HELD.
+
+LIMITS: the print lists the five widest of the near pairs alone; where the other 14 of film's 19 lie, and how many of the 19 are
+the two ends of one triangle side, are NOT READ. The eyeballs, the stick, the body and the room are in no sum; no px of a drawn
+page was read. T is a world by sum, 2.15 degrees from R; the world of tick 92 is not held.
+
+(5) ON PAPER, NO MAKE: THE SMALLEST MEND OF THE FIVE.
+What parts each pair is 12 shapes of the head's 68 (brow and eye shapes; the print names the widest); the two rows stand at one
+place at rest and have unlike stored moves in those 12. The mend with the fewest rows: in each of those 12 shapes, one row of the
+pair takes the other row's stored move. Rows it would turn: rough 1 (row 3500 after row 1058); film 4 (14087 after 684, 11990
+after 11988, 11568 after 1971, 12070 after 547). The follower named here is the higher row of each pair; on film row 14087 is the
+one whose point colour is 157, 52, 44 and whose picture place is 0.9941, 0.9941. Which row should follow is not ruled.
+What it changes at rest: nothing by its wording (no place at rest, picture place, normal, point colour or triangle is touched;
+the shapes' moves alone). At a pose the follower row moves with the other, by as much as the pair parts now (at the first
+mouth's builder's pose 0.792 mm on rough; 1.744, 1.398, 0.512, 0.279 mm on film), and the 4 to 8 skin triangles that hold the
+follower change with it. What that does to a px: UNKNOWN before a make.
+Bytes: by grep on the two files, a shape's entry names POSITION alone and the word sparse stands 67 times in each file's first
+600,000 bytes; whether each follower row already stands in each shape's sparse list is NOT READ. If it does not, a make adds bytes
+to film (the film file is 9,989,532 B against 10,000,000 B, spare 10,468 B); the count is UNKNOWN before that read.
+RECKONED, not read: the copied move is one the shape already stores, so it lies inside the shape's stored least and greatest (B6120 (3)).
+Not in this mend: the near and not equal pairs of (f); the rows no triangle holds; the open edges.
