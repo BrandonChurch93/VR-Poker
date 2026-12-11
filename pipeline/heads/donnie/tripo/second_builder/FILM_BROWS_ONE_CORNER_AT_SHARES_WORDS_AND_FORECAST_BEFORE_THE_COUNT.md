@@ -273,3 +273,47 @@ A MISS on a line above is said first. If no rule by place holds more room than 1
 has no further count of mine in memory and waits on the lead's word as it stands.
 Cost: UNKNOWN until it runs; my guess 600 to 1,400 s (about 150 counts; the rough's 42 took 240 s in job 1249, and the
 film's draw is larger); 0 MB on /; under 5 MB on /dev/shm.
+
+## 7:45 AM MT, Dec 11: THE COUNT BY PLACE IS READ (job 1262, 247 s; disk 2,705 MB before and after)
+MEASURED by count in memory from commit f99e8c833 with 0 files differing (film_brows_each_moved_place_at_0.job_1262.json;
+the job's log holds the count's whole print). A count is not a file: it calls nothing MET; no head file is written; no
+film byte changes; nothing is built, named, offered or placed.
+MISSES FIRST:
+- Places moved by the base: I wrote between 120 and 150. MEASURED 95 (150 rows): 55 at his left, 40 at his right.
+- The cost: I guessed 600 to 1,400 s; it took 247 s.
+HELD: standing and the base read as job 1235's (standing 533, 190; base N at 0.9 held to 3.24: cells 352, 60; bar 2: 1, 0;
+ours nearer 0; his nearer 248, 120; 964, 448; 150 points moved; greatest move 3.240000000 mm unrounded). No rule turns a
+triangle over in the seven states or splits a place (0 of 95). At least one place at 0 clears bar 2's cell: TWO do.
+THE 95 RULES "one place at 0, the rest as the base", by the bars red by the count: bar 2 alone 81; bars 2 and 3: 12;
+bar 3 alone 1 (place 7298 at 0: cells 452, 60); NO BAR RED: 1.
+THE ONE: place 7013 at 0 (rows 7013 and 8070; his left brow; at 38.0, 24.4, 20.3 mm; the base moves it 3.13 mm of a gap
+of 3.48 mm to his front; seen from the front), the rest as base N at 0.9 held to 3.24 mm:
+| line of b4's bars that a count reads | this rule | N at 0.8 (job 1236) | bar | standing |
+|---|---|---|---|---|
+| bar 3, cells where his front stands before ours by over 3 mm, his left, his right | 353, 60 | 356, 68 | 357, 70 | 533, 190 |
+| bar 2, cells where ours stands before his by over 3 mm | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| bar 6, px his nearer over 3 mm, 26.3; 13.3 | 248, 120; 964, 448 | 252, 106; 973, 397 | fewer than standing | 322, 187; 1,261, 718 |
+| bar 6, px ours nearer over 3 mm, 26.3; 13.3 | 0, 0; 0, 0 | 0, 0; 0, 0 | not more than standing | 0, 0; 0, 0 |
+| bar 4, greatest move, points moved, outside the boxes | 3.24 mm; 148; 0 | 3.24 mm; 152; 0 | 3.25 mm; -; 0 | |
+| bar 1, turned over in seven states; of area 0; places split | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 | |
+| bar 1, against normals per state, before > after | 1>1, 17>17, 11>11, 5>2, 4>3, 8>5, 1>1 | 1>1, 17>17, 11>11, 5>3, 4>3, 8>5, 1>1 | not more than before | |
+ROOM on bar 3 (my subtractions): 4 and 10 cells for this rule; 1 and 2 for N at 0.8.
+WHERE IT READS UNDER N at 0.8: at his right the seat px where his stands nearer by over 3 mm are 120 and 448 against 106
+and 397 (the bar is "fewer than standing", 187 and 718; it is met by count, and yet 14 and 51 px more than N at 0.8).
+RISKS, plainly:
+- One place left at 0 among neighbours moved by about 3 mm is a pit of about 3 mm at one point of the brow. No bar of
+  b4's reads a pit: bar 1's lines pass by count. What a drawing shows there is UNKNOWN.
+- The moves are float64; as float32 holds them: not counted for this rule. Bar 5, bar 7 and the px over 8: not read.
+- B6176 (4) stands: no build, no third trial on these counts. The film brows stay NOT MET by name.
+(The N at 0.8 column's against-normals line is from FILM_BROWS_RULE_N_AT_08_..., as float32: 1, 17, 11, 3, 3, 5, 1 after.)
+
+## 7:45 AM MT, Dec 11: the count by place, its second step: WORDS AND A FORECAST (job 1263), before it runs
+The same tool, not changed; the same base; no new kind of rule: the ONE place 7013 at the factors 0.9, 0.8, 0.7, 0.6, 0.5,
+0.4, 0.3, 0.2 and 0.1 of the base's move, the rest as the base. WHY: at 0 the place is left about 3 mm behind its
+neighbours; the count says whether a lesser cut clears bar 2's one cell, and what bar 3 reads then.
+FORECAST: bar 2's cell at his left is red at 0.9 and clears at some factor between 0.8 and 0.1; from that factor down
+every rule reads no bar red by the count; bar 3 at his left is 352 or 353 for each of the nine and 60 at his right; his
+nearer over 3 mm at his left 248 and 964 for each; no triangle turned over, no place split. WHICH factor is the greatest
+that clears: not forecast in a number; my guess 0.5 or under (at factor f the place stands 3.48 less 3.13 f mm behind
+his front: at 0.5, 1.9 mm).
+Cost: about 100 s (the base about 60 s, a rule about 3 s); 0 MB on /; under 2 MB on /dev/shm.
