@@ -1,0 +1,42 @@
+film left on (a): 213 columns along the hem's line, 6 lines each: 1278 samples in each read's count
+   AS IT STANDS: the zero on the grid +2.75 px, between the grid's lines +2.506; the five falls about the steepest step (steps of 255 for each 0.5 px): -2.6 -2.7 -2.7 -2.5 -1.9
+   FED:          the zero on the grid +2.75 px, between the grid's lines +2.501; the five falls about the steepest step: -2.6 -2.7 -2.7 -2.4 -1.9
+   the slides (before the zero), fed less as it stands, by column: -0.269 to +0.633 px, mean -0.022; columns that differ by over 0.05 px: 188 of 213
+   the zero, fed less as it stands: on the grid +0.00 px (the tool); between the lines -0.005 px (the one rule)
+   as it stands by the tool:           last 3 px 34.2 steps (six lines, from -3.0 to -0.5 px: 39.6 38.1 35.6 32.6 30.3 28.9); cuff 50.1; rim 56.2
+   as it stands by the one rule:       last 3 px 35.0 steps (40.0 38.8 37.0 33.9 31.3 29.2)
+   fed by the tool as it stands:                        last 3 px 34.0 steps (39.2 37.6 35.5 32.6 30.6 28.4); cuff 43.4; rim 56.8; less as it stands by the tool -0.2
+   fed by the kept lay:                                 last 3 px 34.2 steps (39.6 38.1 35.6 32.6 30.3 28.9); cuff 43.4; rim 56.2; less as it stands by the tool +0.0
+   fed by the one rule:                                 last 3 px 35.2 steps (40.6 38.9 36.6 34.1 31.6 29.6); cuff 43.6; rim 56.4; less as it stands by the tool +1.0
+   fed, the tool's own slides with the as-it-stands zero: last 3 px 34.0 steps (39.2 37.6 35.5 32.6 30.6 28.4); cuff 43.4; rim 56.8; less as it stands by the tool -0.2
+   fed, the as-it-stands slides with the tool's fed zero: last 3 px 34.2 steps (39.6 38.1 35.6 32.6 30.3 28.9); cuff 43.4; rim 56.2; less as it stands by the tool +0.0
+   the fed still's median across by the kept lay, from -5.0 to +2.0 px in 0.5 px steps: 47.3 45.2 42.6 41.6 39.6 38.1 35.6 32.6 30.3 28.9 25.4 21.2 18.4 16.1 15.3
+   so a zero moved by one grid step (0.5 px) takes one line off one end of the six and adds one at the other: the line at -3.5 px against the line at -0.5 px, or the line at -3.0 against +0.0
+film left on (a2): 212 columns along the hem's line, 6 lines each: 1272 samples in each read's count
+   AS IT STANDS: the zero on the grid +2.75 px, between the grid's lines +2.523; the five falls about the steepest step (steps of 255 for each 0.5 px): -2.5 -2.7 -2.7 -2.4 -1.8
+   FED:          the zero on the grid +2.75 px, between the grid's lines +2.568; the five falls about the steepest step: -2.5 -2.7 -2.7 -2.5 -1.8
+   the slides (before the zero), fed less as it stands, by column: -0.146 to +0.332 px, mean -0.020; columns that differ by over 0.05 px: 164 of 212
+   the zero, fed less as it stands: on the grid +0.00 px (the tool); between the lines +0.045 px (the one rule)
+   as it stands by the tool:           last 3 px 33.3 steps (six lines, from -3.0 to -0.5 px: 38.1 36.6 34.2 32.2 30.5 28.1); cuff 50.5; rim 56.8
+   as it stands by the one rule:       last 3 px 34.3 steps (38.8 37.5 35.4 32.9 31.4 29.5)
+   fed by the tool as it stands:                        last 3 px 33.4 steps (38.2 36.7 34.7 32.1 30.6 28.3); cuff 43.7; rim 57.1; less as it stands by the tool +0.2
+   fed by the kept lay:                                 last 3 px 33.3 steps (38.1 36.6 34.2 32.2 30.5 28.1); cuff 43.6; rim 56.8; less as it stands by the tool +0.0
+   fed by the one rule:                                 last 3 px 34.1 steps (38.8 37.5 35.1 32.7 31.4 29.3); cuff 43.7; rim 57.2; less as it stands by the tool +0.9
+   fed, the tool's own slides with the as-it-stands zero: last 3 px 33.4 steps (38.2 36.7 34.7 32.1 30.6 28.3); cuff 43.7; rim 57.1; less as it stands by the tool +0.2
+   fed, the as-it-stands slides with the tool's fed zero: last 3 px 33.3 steps (38.1 36.6 34.2 32.2 30.5 28.1); cuff 43.6; rim 56.8; less as it stands by the tool +0.0
+   the fed still's median across by the kept lay, from -5.0 to +2.0 px in 0.5 px steps: 46.5 44.4 42.2 40.3 38.1 36.6 34.2 32.2 30.5 28.1 24.0 20.0 17.3 15.8 15.0
+   so a zero moved by one grid step (0.5 px) takes one line off one end of the six and adds one at the other: the line at -3.5 px against the line at -0.5 px, or the line at -3.0 against +0.0
+rough left on (a): 213 columns along the hem's line, 6 lines each: 1278 samples in each read's count
+   AS IT STANDS: the zero on the grid +2.25 px, between the grid's lines +2.069; the five falls about the steepest step (steps of 255 for each 0.5 px): -2.9 -3.4 -3.5 -3.0 -2.1
+   FED:          the zero on the grid +2.25 px, between the grid's lines +2.196; the five falls about the steepest step: -2.8 -3.3 -3.5 -3.2 -2.4
+   the slides (before the zero), fed less as it stands, by column: -0.266 to +0.165 px, mean -0.143; columns that differ by over 0.05 px: 186 of 213
+   the zero, fed less as it stands: on the grid +0.00 px (the tool); between the lines +0.127 px (the one rule)
+   as it stands by the tool:           last 3 px 35.5 steps (six lines, from -3.0 to -0.5 px: 39.8 37.8 36.7 35.6 33.5 29.3); cuff 48.5; rim 58.6
+   as it stands by the one rule:       last 3 px 36.4 steps (40.8 38.8 36.9 35.4 34.6 31.9)
+   fed by the tool as it stands:                        last 3 px 36.2 steps (40.7 38.6 36.8 35.7 34.6 30.9); cuff 43.6; rim 58.1; less as it stands by the tool +0.8
+   fed by the kept lay:                                 last 3 px 35.5 steps (39.8 37.8 36.7 35.6 33.5 29.3); cuff 43.3; rim 58.6; less as it stands by the tool +0.0
+   fed by the one rule:                                 last 3 px 36.7 steps (40.5 39.1 37.3 36.3 35.3 31.6); cuff 43.4; rim 58.2; less as it stands by the tool +1.2
+   fed, the tool's own slides with the as-it-stands zero: last 3 px 36.2 steps (40.7 38.6 36.8 35.7 34.6 30.9); cuff 43.6; rim 58.1; less as it stands by the tool +0.8
+   fed, the as-it-stands slides with the tool's fed zero: last 3 px 35.5 steps (39.8 37.8 36.7 35.6 33.5 29.3); cuff 43.3; rim 58.6; less as it stands by the tool +0.0
+   the fed still's median across by the kept lay, from -5.0 to +2.0 px in 0.5 px steps: 46.0 44.0 43.4 40.9 39.8 37.8 36.7 35.6 33.5 29.3 25.2 19.6 16.4 14.8 14.6
+   so a zero moved by one grid step (0.5 px) takes one line off one end of the six and adds one at the other: the line at -3.5 px against the line at -0.5 px, or the line at -3.0 against +0.0

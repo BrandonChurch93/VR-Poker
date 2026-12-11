@@ -825,3 +825,38 @@ thing the dark sets; it differs by cuff, tier and draw, and by the hand line's p
 Forecast for the three cuffs lay_parts.py has not read (film left on both draws, rough left on the first), pushed before the
 read: by the record none of the three moved over 1 step by the tool under the whole dark, so on each the zero does not cross
 its line (it rises, or falls by less than 0.006, 0.023 and 0.069 px) and the three reads lie within 0.5 of each other.
+
+## 36. The eight cuffs of the two draws in one table, 01:54 MT (MEASURED, frame 400, lay_parts.py's copy of the tool's lay; prints t_lay_parts.txt and t_lay_parts_left3.txt; no draw; no bar called on it)
+
+The whole dark fed, against the as-it-stands still of the same draw. "Net" is the slides' mean plus the zero's step on the grid:
+what the tool's lay moves by; "net between" is the slides' mean plus the zero's move between the lines: what the one rule's moves by.
+
+| cuff, draw | standing zero above a line, px | the zero's move between the lines, px | crosses | the zero on the grid, px | slides, mean px | net, px | by the tool, steps | kept lay | net between, px | one rule, steps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| rough right, first | 0.008 | +0.492 | no | 0.00 | -0.465 | -0.465 | +1.8 | +0.0 | +0.027 | -0.1 |
+| film right, first | 0.047 | -0.226 | yes | -0.50 | +0.252 | -0.248 | +1.3 | +0.0 | +0.026 | -0.1 |
+| film right, second | 0.015 | -0.201 | yes | -0.50 | +0.105 | -0.395 | +1.6 | +0.0 | -0.096 | +0.4 |
+| rough left, second | 0.176 | -0.217 | yes | -0.50 | +0.229 | -0.271 | +1.1 | +0.0 | +0.012 | +0.0 |
+| rough left, first | 0.069 | +0.127 | no | 0.00 | -0.143 | -0.143 | +0.8 | +0.0 | -0.016 | +0.3 |
+| film left, first | 0.006 | -0.005 | no, by 0.001 px | 0.00 | -0.022 | -0.022 | -0.2 | +0.0 | -0.027 | +0.2 |
+| film left, second | 0.023 | +0.045 | no | 0.00 | -0.020 | -0.020 | +0.2 | +0.0 | +0.025 | -0.2 |
+| rough right, second | 0.235 | +0.003 | no | 0.00 | -0.017 | -0.017 | +0.0 | +0.0 | -0.014 | +0.0 |
+
+The one rule's column is the difference of the printed steps (to 0.1). The copy reads film right, second draw, +1.6 where the tool's own
+print reads +1.7 (the 0.1 between copy and tool on as-it-stands stills, why UNKNOWN, as said at 1:30 AM).
+
+Against section 35's forecast for the three left cuffs: no zero crosses: HELD on all three, film left on the first draw by 0.001 px
+(the zero stands 0.006 px above its line and the dark lowers it 0.005). The three reads within 0.5 of each other: HELD on film
+left (0.4 on both draws), MISSED on rough left, first draw (0.8: by the tool +0.8, kept lay +0.0, one rule +0.3).
+
+What the table shows (MEASURED): on all eight the slides' mean and the zero's move between the lines are of opposite sign and
+cancel to under 0.1 px (0.012 to 0.096); the slides and the zero trade the same shift between them. The tool takes the slides as
+they are and the zero to the nearest line of its 0.5 px grid, so what is left over is the slides' mean when the zero does not
+cross (rough right, first draw: -0.465 px, +1.8 steps; rough left, first draw: -0.143 px, +0.8) and the slides' mean less 0.50 px
+when it does (-0.248 to -0.395 px, +1.1 to +1.6). The four reads over 1 step by the tool are the four with a net of 0.248 px or
+more; the four inside have 0.143 px or less. No px inside the last 3 px differs on any of the five read for that at 1:30 AM; on
+these three it was not counted: UNKNOWN.
+
+I call the tool neither wrong nor right, and the row is judged by the tool as it stands and stays NOT MET by name. This is a
+finding on paper. UNKNOWN: frames 833 and 1500; what a tracked hand does; the standing tree's own four zeros on ad2d9f1e's stills
+(the as-it-stands stills here are the two draws', whose left cuffs are moved).
