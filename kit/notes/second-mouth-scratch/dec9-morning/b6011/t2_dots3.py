@@ -26,7 +26,7 @@ for tick in sorted(px_of):
     dots = [(x, y) for w, x, y in px_of[tick] if w == 'dot']; allq = []
     for x, y in dots:
         c = np.array([x + .5, y + .5]); q, t = dist(S, EPa, c); allq.append(q); i = int(q.argmin()); e = tuple(EPa[i]); ze = S[e[0], 2] + t[i] * (S[e[1], 2] - S[e[0], 2])
-        o = ns['nearest'](S, T, kind, (x, y, x, y), F['sign']); zs = o[2][0][0, 0] if 2 in o else 1e9
+        o = ns['ns']['nearest'](S, T, kind, (x, y, x, y), F['sign']); zs = o[2][0][0, 0] if 2 in o else 1e9
         qs, ts = dist(S, ESa, c); j = int(qs.argmin()); es = tuple(ESa[j])
         print('tick %d, dot px %d,%d: nearest edge of the piece %.2f px off: %d-%d, %.1f px long, of triangles %s, %.2f mm behind the facing skin at the px\'s middle; nearest edge of the skin %.2f px off: %d-%d, %.1f px long' % (tick, x, y, q[i], e[0], e[1], np.linalg.norm(S[e[0], :2] - S[e[1], :2]), ' '.join('%d (%s)' % (k, face(k)) for k in EP[e]), (ze - zs) * 1000, qs[j], es[0], es[1], np.linalg.norm(S[es[0], :2] - S[es[1], :2])))
     if len(dots) > 2:
