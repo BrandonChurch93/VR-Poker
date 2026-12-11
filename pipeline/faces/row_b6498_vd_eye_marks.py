@@ -65,19 +65,19 @@ def measure_boundary_span(arr, x, cy, iod, max_up_px=None, max_dn_px=None):
 
 
 def find_head_eye_centers(arr):
-    H, W, _ = arr.shape
+    """Locate pupil centres strictly inside the eye sockets (excluding sideburns/hair at frame edges)."""
     rb = arr[:, :, 0] - arr[:, :, 2]
     lum = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
     centers = {}
-    for side, (x0, x1) in (("R", (W // 8, W // 2 - 10)), ("L", (W // 2 + 10, W - W // 8))):
-        sub_rb = rb[H // 3 : 2 * H // 3, x0:x1]
-        sub_lum = lum[H // 3 : 2 * H // 3, x0:x1]
-        mask = (sub_rb < 18) & (sub_lum < 70)
+    for side, (x0, x1) in (("R", (78, 138)), ("L", (182, 242))):
+        sub_rb = rb[100:142, x0:x1]
+        sub_lum = lum[100:142, x0:x1]
+        mask = (sub_rb < 25) & (sub_lum < 45)
         ys, xs = np.where(mask)
         if len(xs) < 4:
-            mask = sub_lum < 85
+            mask = (sub_rb < 30) & (sub_lum < 75)
             ys, xs = np.where(mask)
-        centers[side] = (float(xs.mean() + x0), float(ys.mean() + H // 3))
+        centers[side] = (float(xs.mean() + x0), float(ys.mean() + 100))
     iod = float(np.hypot(centers["L"][0] - centers["R"][0], centers["L"][1] - centers["R"][1]))
     return centers, iod
 
