@@ -1,0 +1,135 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/skin_rows_with_dark_points_where_they_stand.py",
+ "head": {
+  "file": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "trianglesThatOwnTexels": 7241,
+ "rows": [
+  {
+   "row": 2918,
+   "points": [
+    2869,
+    6528,
+    6494
+   ],
+   "pointsOwnColour": [
+    0.015,
+    0.021,
+    0.019
+   ],
+   "pointsAtRestMm": [
+    [
+     34.4,
+     -90.9,
+     18.4
+    ],
+    [
+     29.7,
+     -90.2,
+     21.4
+    ],
+    [
+     30.9,
+     -90.3,
+     20.6
+    ]
+   ],
+   "areaMm2": 0.31
+  },
+  {
+   "row": 2919,
+   "points": [
+    6528,
+    2867,
+    6494
+   ],
+   "pointsOwnColour": [
+    0.021,
+    0.014,
+    0.019
+   ],
+   "pointsAtRestMm": [
+    [
+     29.7,
+     -90.2,
+     21.4
+    ],
+    [
+     24.9,
+     -89.4,
+     24.5
+    ],
+    [
+     30.9,
+     -90.3,
+     20.6
+    ]
+   ],
+   "areaMm2": 0.31
+  },
+  {
+   "row": 2920,
+   "points": [
+    6494,
+    2868,
+    2869
+   ],
+   "pointsOwnColour": [
+    0.019,
+    0.014,
+    0.015
+   ],
+   "pointsAtRestMm": [
+    [
+     30.9,
+     -90.3,
+     20.6
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     34.4,
+     -90.9,
+     18.4
+    ]
+   ],
+   "areaMm2": 0.61
+  }
+ ],
+ "traces": [
+  {
+   "trace": "read4.rough.trace.json",
+   "still": {
+    "file": "rough.laugh.png",
+    "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98"
+   },
+   "pxOfTheBoxTraced": 18500,
+   "pxDrawnByThoseRows": 128,
+   "theirMeanLum": 6.9,
+   "pxUnderLum40": 122,
+   "xFromTo": [
+    860,
+    881
+   ]
+  },
+  {
+   "trace": "read4.rough.ss.trace.json",
+   "still": {
+    "file": "rough.laugh.ss.png",
+    "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8"
+   },
+   "pxOfTheBoxTraced": 18500,
+   "pxDrawnByThoseRows": 128,
+   "theirMeanLum": 18.2,
+   "pxUnderLum40": 113,
+   "xFromTo": [
+    860,
+    881
+   ]
+  }
+ ]
+}

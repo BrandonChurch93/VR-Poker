@@ -84,6 +84,9 @@ points to a block at its foot. Nothing is built.
     rim: none). The twenty-third wrong word: "3 of 7,238" skin
     rows on rough; it is 3 of 7,241. Set right in 1 minute, in no
     mail.
+19. Added 1:36 PM MT: one forecast line missed on rough's three dark
+    skin rows: on ss 88.3 in 100 of their px read under Lum 40 (I
+    wrote over nine in ten).
 
 ## The 169 rows red by value on the standing folder
 
@@ -447,3 +450,9 @@ standing pair; three forecast lines, one for each lot of the 16.
   RED. The film reads 0.3. No paint is changed (B6411).
 - The near-black px: a found thing of the light (B6299 (2)).
 
+- Added 1:36 PM MT (by file, rough 0ede6f9a NOT FITTED): three thin skin
+  rows with texels (2918, 2919, 2920; 1.23 mm2 at rest) at the
+  picture's right corner of the mouth carry a points' own colour
+  of 0.014 to 0.021 and at the laugh draw 128 px of the box on
+  each drawer (122 and 113 of them under Lum 40). Film carries no
+  such skin row. Not mended, not offered.

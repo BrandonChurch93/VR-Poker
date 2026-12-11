@@ -2089,3 +2089,21 @@ Forecast, not sure: the 3 rows stand at a mouth's corner (x beyond
 20 mm from the middle, within 10 mm of the lips' line at -90.7 mm,
 the file's frame); they draw 30 px or more of each traced box, and
 over nine in ten of those px read under Lum 40.
+
+RUN (1:36 PM MT). MEASURED by file, rough 0ede6f9a NOT FITTED:
+rows 2918, 2919 and 2920 of the head's draw (they own texels).
+Their points' own colour reads 0.014 to 0.021. At rest they stand
+at x 24.9 to 36.8 mm, y -89.4 to -91.1 mm, z 16.7 to 24.5 mm (the
+file's frame): one corner of the mouth, on the lips' line. Their
+areas at rest: 0.31, 0.31 and 0.61 mm2 (1.23 mm2 together).
+In the traces of the laugh's stills (box 700,515 to 885,615) those
+three rows draw 128 px on gl (mean Lum 6.9; 122 under Lum 40) and
+128 px on ss (mean Lum 18.2; 113 under Lum 40), at x 860 to 881,
+the picture's right end of the mouth.
+Forecast held: at a corner; 30 px or more; on gl over nine in ten
+under Lum 40 (95.3 in 100). MISSED on ss: 88.3 in 100.
+Found, not mended: three thin skin rows of rough at the picture's
+right corner carry a near-black points' colour and at the laugh
+draw 128 px of the box. Film carries no such skin row (by file).
+It judges nothing; nothing is changed, built or offered.
+Record: b6437/skin_rows_with_dark_points_rough.json.
