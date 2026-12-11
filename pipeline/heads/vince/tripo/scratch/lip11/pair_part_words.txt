@@ -1,0 +1,33 @@
+pair_part_words.txt -- by /root/vince_head_second; written after the clock read 2:25:31 PM MT, Friday December 11, on the lead's
+B6497 (4). PUSHED BEFORE ANY TOOL OF IT EXISTS. Read only, by file: no mend, no mark, no paint, no head file, no draw, no test
+changed; one process at a time; nothing placed. It names no bar. The print says counts and mm alone.
+
+THE POSE. The lead's order names "the laugh's instant, tick 92's weights". I hold no file named so. What I hold is the page's own
+laugh still, /tmp/vh/pw/laugh.<tier>.json, written Dec 9 by pipeline/heads/vince/tripo/page_weights.mjs: "60 ticks into the laugh
+that starts at tick 1,200" (state tick 1260); its weights: jawOpen 0.36, mouthSmile 1 and 1, mouthStretch 0.45, mouthLowerDown 0.2,
+mouthUpperUp 0.14, browInnerUp 0.9, cheekSquint 0.5, eyeSquint 0.57, noseSneer 0.11, eyeBlink 0.05721, eyeLookDown 0.09575,
+eyeLookIn 0.13887 left and 0.03015 right; one and the same on the two tiers. Whether these are tick 92's weights is UNKNOWN; the
+tool takes a pose file as its second word, so a file of tick 92's weights can be read by one more run when I am given it. Each
+print names its pose file and prints its weights.
+
+THE READ: tool pair_part.py <rough|film> [pose file], pushed before its run, one run a tier through the guard. The head's rows,
+triangles, parts and shapes by the tree's own mouth_read.py (load, posed), as shade_sum.py takes them. It prints:
+ (a) rows 1058 and 3500: apart at rest, at the kept seat rest (the CONTROL: rough 0.130 mm, mesh_three's print), and at the pose.
+     On film, where they are no pair: the doubled skin rows nearest the rough pair's place at rest and how far they part.
+ (b) the rows no triangle holds (rough 68, film 76): how far they move from rest at the pose (least, greatest) and how far the
+     widest two of them stand apart at the pose.
+ (c) DOUBLED SKIN ROWS: skin rows standing at one and the same place at rest (the three stored numbers equal), every two of them a
+     pair; rows no triangle holds are left out of the pairs and counted beside. At the pose: how many pairs part by over 0.05 mm
+     (and over 0.2, 0.5, 1.0 mm), and the ten widest: their rows, how far each parts in mm, the place at rest in mm, how far that
+     place lies from the nearest of the node's skinBehindTheLips rows, and a word for where it lies, by this rule written now:
+     W = the width in x of the skinBehindTheLips rows at rest, xm, ym their middles; "lip" = no more than 6 mm from the nearest
+     such row and |x - xm| no more than 0.8 of W/2; "corner" = no more than 10 mm from the nearest and |x - xm| over 0.8 of W/2;
+     "cheek" = neither, |x - xm| over W/2, |y - ym| no more than 40 mm, and on the lips' side of the skin rows' middle z;
+     "else" = none of these (the mm are printed so the place can be judged).
+ FORECAST (Q1) the control: rough rows 1058 and 3500 at the kept seat rest 0.130 mm.
+ FORECAST (Q2) rough rows 1058 and 3500 at the pose: 0.5 to 1.2 mm; if the pose is tick 92's, 0.792 within 0.05.
+ FORECAST (Q3) the rows no triangle holds on rough: all 68 still at one place at the pose (the widest two 0.000 mm apart).
+ FORECAST (Q4) rough: 20 to 200 pairs part by over 0.05 mm; film: more pairs than rough.
+ FORECAST (Q5) the widest pair on rough parts by 0.5 to 3.0 mm.
+ FORECAST (Q6) of rough's ten widest, 5 or more are worded lip or corner.
+ COST FORECAST: root 0 MB (prints in /dev/shm alone); under 450 MB of memory and under 10 s a tier. No run is begun under 1,640 MB.
