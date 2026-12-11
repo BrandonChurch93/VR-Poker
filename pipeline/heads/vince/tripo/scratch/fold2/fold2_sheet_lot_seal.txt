@@ -1,0 +1,4 @@
+fold2_sheet_lot_seal.txt -- the seal of the lot of fold2_sheet_1 (fold2_sheet_words.txt). The lot was drawn by fold2_sheet_lot.py at 2:50:23 AM MT,
+Dec 11, 2026, before any still of the sheet exists. The lot's file is not pushed (B5156); it goes to /root alone with the key.
+the lot's file: 753 B, sha256 988d39daf32f161b000447930ebb939294c5847d11a288d08e02b84bab668098
+rows 8; draws of the lot 1
