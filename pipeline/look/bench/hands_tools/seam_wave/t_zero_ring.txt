@@ -1,0 +1,24 @@
+rough right: 205 columns; the tool laid its zero +0.3 to +4.2 px from lines400.txt's line (median +3.3), + toward the sleeve
+   first  ( 64 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -12.5; v 0.1880 -6.9; v 0.1920 -1.3; v 0.1960 +2.3; v 0.2039 +7.5 | the first row 21.7 px in = 0.096 W
+   middle ( 59 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -10.0; v 0.1880 -8.3; v 0.1920 -2.8; v 0.1960 +0.8; v 0.2039 +10.0 | the first row 19.7 px in = 0.088 W
+   last   ( 55 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -11.1; v 0.1880 -6.7; v 0.1920 -1.6; v 0.1960 +2.1; v 0.2039 +7.9 | the first row 19.8 px in = 0.088 W
+   all three stretches: the rows now 0.089 and 0.157 W in from the zero; seen at the copies' 0.050 to 0.069 W in: v 0.1786 to 0.1860 (0.927 to 0.967 of the cuff's length); at the copies' 0.116 to 0.145 W in: v 0.1494 to 0.1603 (0.769 to 0.828)
+   the first row's seen way from the tool's zero: first against the middle +0.0088 W, last against the middle +0.0005 W
+rough left: 215 columns; the tool laid its zero +0.1 to +4.2 px from lines400.txt's line (median +3.3), + toward the sleeve
+   first  ( 60 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -9.8; v 0.1880 -5.7; v 0.1920 -0.9; v 0.1960 +3.4; v 0.2039 +10.0 | the first row 18.1 px in = 0.081 W
+   middle ( 57 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -10.7; v 0.1880 -8.7; v 0.1920 -2.7; v 0.1960 +1.0; v 0.2039 +11.1 | the first row 21.0 px in = 0.093 W
+   last   ( 70 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -12.4; v 0.1880 -8.2; v 0.1920 -2.4; v 0.1960 +1.5; v 0.2039 +8.6 | the first row 21.9 px in = 0.097 W
+   all three stretches: the rows now 0.089 and 0.161 W in from the zero; seen at the copies' 0.050 to 0.069 W in: v 0.1780 to 0.1848 (0.924 to 0.961 of the cuff's length); at the copies' 0.116 to 0.145 W in: v 0.1509 to 0.1612 (0.777 to 0.833)
+   the first row's seen way from the tool's zero: first against the middle -0.0125 W, last against the middle +0.0043 W
+film right: 205 columns; the tool laid its zero +0.7 to +4.7 px from lines400.txt's line (median +3.8), + toward the sleeve
+   first  ( 64 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -13.4; v 0.1880 -7.4; v 0.1920 -1.9; v 0.1960 +1.8; v 0.2040 +6.7 | the first row 22.7 px in = 0.101 W
+   middle ( 59 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -10.8; v 0.1880 -9.1; v 0.1920 -3.5; v 0.1960 +0.1; v 0.2040 +9.6 | the first row 20.2 px in = 0.090 W
+   last   ( 55 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -11.5; v 0.1880 -7.1; v 0.1920 -2.0; v 0.1960 +1.6; v 0.2040 +7.2 | the first row 19.3 px in = 0.086 W
+   all three stretches: the rows now 0.091 and 0.158 W in from the zero; seen at the copies' 0.050 to 0.069 W in: v 0.1794 to 0.1862 (0.931 to 0.968 of the cuff's length); at the copies' 0.116 to 0.145 W in: v 0.1500 to 0.1612 (0.772 to 0.833)
+   the first row's seen way from the tool's zero: first against the middle +0.0109 W, last against the middle -0.0039 W
+film left: 215 columns; the tool laid its zero +2.6 to +6.0 px from lines400.txt's line (median +5.3), + toward the sleeve
+   first  ( 60 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -9.7; v 0.1880 -6.0; v 0.1920 -1.3; v 0.1960 +3.0; v 0.2040 +9.8 | the first row 17.3 px in = 0.077 W
+   middle ( 57 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -12.2; v 0.1880 -10.1; v 0.1920 -4.1; v 0.1960 -0.4; v 0.2040 +9.5 | the first row 22.5 px in = 0.100 W
+   last   ( 70 columns): the rings from the zero, px, + toward the sleeve: v 0.1860 -13.4; v 0.1880 -8.4; v 0.1920 -2.5; v 0.1960 +1.5; v 0.2040 +7.7 | the first row 22.2 px in = 0.099 W
+   all three stretches: the rows now 0.098 and 0.164 W in from the zero; seen at the copies' 0.050 to 0.069 W in: v 0.1813 to 0.1867 (0.942 to 0.971 of the cuff's length); at the copies' 0.116 to 0.145 W in: v 0.1527 to 0.1638 (0.786 to 0.847)
+   the first row's seen way from the tool's zero: first against the middle -0.0233 W, last against the middle -0.0012 W

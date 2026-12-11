@@ -179,3 +179,53 @@ line 9 paper ROWS_PLACE_BY_SUM.md on the words' scratch).
 - What would settle it (named, not made): the tool's own zero on each stretch of the two held stills, printed against the
   rings' seen places (arithmetic on held stills and corners, no draw; it reads recorded stills again, so on the lead's word,
   B5791 (5)); with it, read (a) of the mail of 3:53 AM MT for the build's corners.
+
+## 7. Added 04:07 MT: where the tool sets its zero, by file, and where its kept zero lies on the cloth, by sum
+
+No still was read: the lay is a held file (hem_rows_f.py's kept lay of the standing hem at rest, frame 400, on lines400.txt's
+whole lines, saved 23:11 MT Dec 10; that it is the standing hem's lay is STATED by my own notes of that hour, and I did not
+check it against a still again).
+
+BY FILE (hem_rows.py, the tool as it stands, on the words' scratch):
+- line 35: in each 1 px column along the hand's line, the steepest fall of light across, searched 16 px each way, 2 px blur;
+- line 38: a curve of the second order through those places along the stretch (four rounds, outliers left out);
+- lines 46 to 50: twice, each column slid up to 6 px to lie on the median of all, those slides smoothed by the same curve;
+- lines 51 and 52: the zero is then set at the steepest fall of the median across, searched 8 px each way, in half px steps;
+- line 60: the last 3 px is the mean of the 3 px in from that zero; line 55: the rim is the highest within 0.045 W in from it;
+- skew_read.py line 25 calls the tool once for each stretch of three points, so each stretch gets its own curve and its own
+  zero; skew_lag.py lines 16 and 17 then slide the rows' pattern of one stretch against another's, each from its own zero.
+So the zero is a place of light, set stretch by stretch. It is not a ring of the cloth, and nothing in the tool ties the
+zero of one stretch to the zero of the next.
+
+BY SUM (zero_ring.py, t_zero_ring.txt), the whole line's kept zero against the standing tree's rings as the seat sees them:
+
+| cuff | zero from lines400.txt's line, toward the sleeve | the lip's ring v 0.1920 from the zero (first; middle; last) | the foot's ring v 0.1960 from the zero | the widest ring v 0.1880 from the zero | first row from the zero, W in |
+|---|---|---|---|---|---|
+| rough right | +0.3 to +4.2 px | -1.3; -2.8; -1.6 px | +2.3; +0.8; +2.1 | -6.9; -8.3; -6.7 | 0.096; 0.088; 0.088 |
+| rough left | +0.1 to +4.2 | -0.9; -2.7; -2.4 | +3.4; +1.0; +1.5 | -5.7; -8.7; -8.2 | 0.081; 0.093; 0.097 |
+| film right | +0.7 to +4.7 | -1.9; -3.5; -2.0 | +1.8; +0.1; +1.6 | -7.4; -9.1; -7.1 | 0.101; 0.090; 0.086 |
+| film left | +2.6 to +6.0 | -1.3; -4.1; -2.5 | +3.0; -0.4; +1.5 | -6.0; -10.1; -8.4 | 0.077; 0.100; 0.099 |
+
+(- = the ring lies on the cuff's side of the zero, + = on the sleeve's side.)
+
+What it says:
+1. The kept zero lies on the face of the hem's step, between the lip's ring and the foot's ring: 0.9 to 4.1 px past the lip,
+   0.4 px past the foot to 3.4 px short of it. It is on neither ring. Sections 2 and 6 took a ring each; both were wrong grounds.
+2. Its place between lip and foot is not the same in the three stretches: against the foot it differs between stretches by
+   1.1 to 3.4 px on a cuff, 0.005 to 0.015 W. The bar of (SW2) is 0.002 W, 0.45 px. So on the whole line's lay the zero itself
+   wanders against the cloth by 2 to 7 times the bar. Whether that is the light on the step's face or the one stiff curve
+   laid over a hem that waves by up to 1.5 mm: UNKNOWN from this file; and the lays of the single stretches, which (SW2)
+   read, were not kept, so where THEIR zeros lie is UNKNOWN.
+3. From this zero the first row's seen way gives, first against the middle and last against the middle: rough right +0.009,
+   +0.001 W; film right +0.011, -0.004; rough left -0.013, +0.004; film left -0.023, -0.001. On the bar's four pairs:
+   +0.009, +0.011, +0.004, -0.001 against the standing read's +0.015/+0.013, +0.013/+0.014, +0.002/+0.004, +0.005/+0.005:
+   within 0.006 W on all four, the sign right on three. Nearer than either ring; still not a fit, and it is the whole line's
+   lay set against reads made stretch by stretch.
+4. For the hem's last 3 px, a fact by sum that the record held in words only: the 3 px in from this zero lie past the hem's
+   widest ring on every stretch (that ring is 5.7 to 10.1 px in), on the step's face and the last of the lip. The step's face
+   (v 0.1920 to 0.1960: 0.7 mm along the arm and 1.6 mm down, build_hands.py lines 1987 to 1989) is seen 3.5 to 4.1 px wide
+   from the seat. It names no road: the one-lip form is closed (B5943) and no other form of the hem's normals is opened.
+
+So for (SW2) the cause stays UNKNOWN, and one thing is now known by file that was not said before: the bar reads a slide
+between zeros that the tool sets by light, each stretch alone. A bar of 0.45 px on that needs the zeros' own repeat known
+first. That is a word about the measure, yours to rule; no bar moves and I call nothing by it.
