@@ -1,0 +1,36 @@
+box_reach_words.txt -- THE WORDS OF THE READ box_reach_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS.
+By /root/vince_head_second, Dec 10, 2026; a read on line 9's kept stills, close view, that follows addendum AC's word 6 ("whether the box lies
+where the lips of the placed pair are at rest: NOT read"). KNOWN BEFORE THESE WORDS: the export's src/world/lights.ts writes the mouth's box for
+vince as [0.0, -0.102, 0.010, 0.036, 0.012, 0.018] (line 155) and uses it twice with the edges 0.75 and 1.15: to keep the grade off (lines 1454,
+1460) and to keep the felt fill off (line 1504, hfMouthOut); its comment lines 29 to 32 STATE that lips and the mouth's inside are masked out
+of the grade; addendum Z read the grade WHOLE in every row from 84 px over the line to 78 px under it (the rows' middles of m_g 0.995 to 1.017 at
+the close view). NOT known before these words: any number of a rest place, of the placed pair's POSITION, or of the box's term on any px.
+A read by files alone (the placed pair's two glb files in my clone, read and not changed; the kept pose; text of the export): no picture is
+opened beyond what the earlier tool's own lines open, no make, no draw, no build, no test; it writes prints alone; it rules nothing, moves no
+bar, calls no row met.
+
+SAID AS AN ASSUMPTION, NOT READ: that the page's own `position` of the head (vHeadRestPos = position, line 1388) holds the glb's POSITION
+  numbers as the file holds them, with no scale, shift or re-centring between the file and the page's geometry. The loader's lines are not
+  read here. If the assumption does not hold, this read says nothing of the page. Printed beside it: the accessor's count and number kind, the
+  least and greatest x, y, z of the head's points, and the head node's own keys.
+TAKES IN: page_steps_read.py's own lines up to its part (b), close view, one tier a run, and inside them the earlier raster's own numbers: for
+  each of the 64 samples of a px its triangle and its weights on the triangle's three corners; the glb's POSITION by the same reader that
+  raster uses; each column's line px.
+THE SUM, per sample that shows the head (eyeballs aside): p = the weighted mix of its three corners' POSITION; d = the length of
+  (p - (0.0, -0.102, 0.010)) / (0.036, 0.012, 0.018), channel by channel; out = smoothstep(0.75, 1.15, d): the box's term, 0 inside the box and 1
+  outside it. Per px: the mean of out and of p over its head samples.
+GIVES OUT, no line cut:
+ (0) the accessor's and node's lines said above.
+ (1) BY ROW from each column's own line px, rows -30 to 30: the middle over the columns of p's y and z, of d, of out; beside it the middle of
+     m_g of the same row as addendum Z's output file gsr_close_<tier>.out holds it (copied from that file by this tool).
+ (2) Over ALL rows -84 to 78: px, px with out under 0.99, under 0.50; the rows whose middle of out is under 0.99 (count, first, last).
+ (3) THE LIPS' LINE: over the columns, the middle, least and greatest of p's y on the line's own px (row 0), beside the box's centre y -0.102
+     and its reach in y (0.012 x 1.15 = 0.0138 by the file's numbers).
+WHAT WOULD COUNT (no bar of the table, and it moves none), each tier:
+ B1: if no row from -84 to 78 has a middle of out under 0.99: BY THE FILE'S NUMBERS THE MOUTH'S BOX DOES NOT REACH THE PX OF THE COLUMNS' ROWS,
+     the lips' line among them; this agrees with addendum Z's whole grade there. Then, if the assumption holds, the box lies elsewhere than the
+     lips' line of the placed pair, and the grade and the felt fill are NOT kept off these lips, against what the comment lines 29 to 32 STATE.
+ B2: if a row has a middle of out under 0.90 while addendum Z's middle of m_g for that row is 0.95 or more: THE SUM AND ADDENDUM Z DO NOT AGREE;
+     the assumption or the model does not hold; which: UNKNOWN.
+ B3: any other outcome: said with its rows and numbers; UNKNOWN.
+No word is said on how a still reads to the eye. The files are not mine; I mend nothing, name nothing to their owners, and offer no bar.
