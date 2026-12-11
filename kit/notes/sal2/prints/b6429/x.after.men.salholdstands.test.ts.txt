@@ -1,0 +1,6 @@
+ ✓  unit  tests/men.salholdstands.test.ts (3 tests) 326343ms
+     ✓ night.first, seed 2, the list read, the rough files: on no such tick does his left hold go further than 5 mm; the 10 named ticks, seen failing with the mend out in memory, 0.5 mm at the most (B2848 (1))  78265ms
+     ✓ night.first, seed 1987, the list read, the rough files: on no such tick does his left hold go further than 5 mm  135541ms
+     ✓ night.first, seed 3, the list read, the rough files: on no such tick does his left hold go further than 5 mm  112535ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)

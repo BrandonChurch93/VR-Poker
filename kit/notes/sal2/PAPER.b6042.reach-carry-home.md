@@ -3614,6 +3614,199 @@ read it (tests/men.salholdstands, men.salglassbetween, men.lookhold, men.headtur
 table.twonights, shop.cap, shop.drawnhead, faces.card-eye-convergence, faces.sal-laugh-pitch-ease): with both changes inside the keys' lines,
 only on ticks of the keys' part. Whether any of them reads such a tick: UNKNOWN. The men's builder's trial on a man.ts: not read by me.
 
+## 51. B6429: THE COLLARS KEPT OVER THE KEYS' MEASURE, BUILT ON SCRATCH; SIX NIGHTS, MY ROWS, THE OTHERS' FILES (written Dec 11, 2026, 1:01 PM MT)
+
+One change, on scratch alone: d13ae142 on agent/sal2-collars-kept-keys-trial (parent 6a6963ec; src/scenes/sal/built/man.ts alone, +14 -1;
+serve.ts untouched). Bars and forecast pushed before the build (7d23c086). Not offered, not laid, named to no one but the lead. "The trial" =
+d13ae142 with keysend.ts of 7ed25e2f laid in the working tree; "today" = 6a6963ec with the same keysend.ts. Rough files. Row (i) is green on
+nights 3 and 7 alone on the branch of record; on the short nights it is green on today's join and on the trial only. No look is claimed.
+
+### 51.1 Misses first
+
+- BAR B1 NOT MET (forecast MET): the hold's step on the action's first tick is 6.8 (night 11), 32.3 (14), 9.0 (16), 32.8 (27) mm against 30.
+- BAR B2 NOT MET BY ITS LETTER (forecast MET): the measure still moves the hold inside its call (350.0, 353.3, 252.7, 264.5 mm on the first
+  tick; 162.5 to 325.5 mm at ages 4, 8, 12) and the put-back unmakes it (the same mm back, 0.0 mm apart, 16 of 16 ticks probed on the short
+  nights). I worded the bar for "no move" and built "kept and put back". The bar is not reworded.
+- Forecast 4 fell by 1.6 mm: the hold's step at age 4 on night 16 is 91.6 mm (forecast 20 to 90).
+- Forecast 5 fell in part: the elbow's step at age 4 is 61.8, 45.7, 40.8, 68.3 mm (forecast 100 to 300).
+- Forecast 8 fell: of the 12 files, 3 read a tick of the keys' part by file and a fourth cannot be ruled out by file (forecast 0 to 2, and
+  table.twonights the likeliest: it does not).
+- Forecast 9 fell in part: the rows took 40, 31, 134, 32 s on nights 11, 14, 16, 27 (forecast 60 to 120).
+- Of 9 forecast lines: 1, 2, 8 fell; 4, 5, 9 fell in part; 3, 6, 7 held.
+- Disk: before 1,576, every run's low 1,562, after 1,576 MB (floor 1,400).
+
+### 51.2 The change (MEASURED: `git show --stat d13ae142`; `npx tsc --noEmit` on it exit 0, 6 s)
+
+Beside `_kClipHold`: the two collars (`shoulder_L`, `shoulder_R`) are looked up once and two quaternions are made for them. At the keys'
+lines (1993 to 1994 on 6a6963ec; 1996 to 2007 on the trial): the collars' turns are copied before `serveRig.measureRestShoulders()`, put back
+after it with `updateMatrixWorld(true)`, and the measure's answer goes to `keysPlanAt` as before. No other line.
+
+### 51.3 Six nights by the same probes (MEASURED: RUNS="p.14.29472 p.11.39824 p.27.29700 p.21.41012 p.13.52752 p.16.133896" bash /dev/shm/b6262/b6429.m.sh; tables in prints/b6429/TABLE.six-nights.trial.md)
+
+| night | first tick: hold's step mm, trial (today) | elbow's, trial (today) | hold's step ages 4 / 8 / 12, trial | today | elbow's step ages 4 / 8 / 12, trial | today |
+|---|---|---|---|---|---|---|
+| 11 | 6.8 (356.2) | 6.9 (295.7) | 79.9 / 50.9 / 31.8 | 161.1 / 177.0 / 52.7 | 61.8 / 196.4 / 447.7 | 151.7 / 203.1 / 466.1 |
+| 14 | 32.3 (385.1) | 28.2 (317.7) | 74.5 / 57.5 / 32.0 | 140.9 / 152.9 / 49.2 | 45.7 / 169.3 / 392.3 | 149.0 / 170.4 / 410.4 |
+| 16 | 9.0 (261.4) | 9.0 (224.7) | 91.6 / 43.8 / 10.5 | 124.8 / 110.5 / 18.9 | 40.8 / 277.3 / 80.8 | 130.9 / 375.9 / 89.3 |
+| 27 | 32.8 (297.1) | 29.1 (259.3) | 82.4 / 47.7 / 15.1 | 120.7 / 118.7 / 15.9 | 68.3 / 279.6 / 40.8 | 172.2 / 410.1 / 40.6 |
+| 21 | 0.8 (0.8) | 0.8 (0.8) | 16.9 / 47.8 / 93.9 | 16.9 / 47.8 / 93.9 | 2.8 / 50.5 / 144.8 | 2.8 / 50.5 / 144.8 |
+| 13 | 0.5 (not probed) | 0.5 (not probed) | 9.7 / 76.0 / 102.6 | not probed | 59.8 / 89.4 / 138.2 | not probed |
+
+- B3 MET: night 21, the three prints against today's with the form's name, the stacks' line numbers and the events' counts set aside: 0 of
+  24 lines differ (test a, ages 16, 24, 28, 44, 56), 0 of 82 (test c), 0 of 18 (test d). Night 13: 0 of 24 lines differ (test a); tests c and
+  d were not run on night 13 today, so its start has no figure of today's to stand beside (MEASURED: `diff` of the prints after `sed`).
+- What is left of the first tick's step on nights 14 and 27 (MEASURED, test c; the cause UNKNOWN, not probed): the move made by the chest's
+  yaw on top (yawOnTop, called at man.ts 2355 on the trial) is 84.4 mm on the tick before and 57.9 mm on the first tick on night 14, 27.5 and
+  2.4 mm on night 27; on nights 11 and 16 that line moves the hold under 1 mm on both ticks. Today the same was under the collars' 353.3
+  and 264.5 mm. That line is not of the keys' part and I change none of it.
+- On a tick with a plan (ages 4, 8, 12) the rig then sets the collar itself (serve.ts 2215), so the put-back changes those ticks only by what
+  the plan is given before it; the steps at ages 4 and 8 are lower all the same (the table).
+- The elbow at ages 8 and 12 is as it was within 20 mm on nights 11 and 14 (196.4, 447.7; 169.3, 392.3) and lower by 98.6 and 130.5 mm at
+  age 8 on nights 16 and 27; row (h) stays red on all four (51.4).
+- At the touch (age 28) the lift is as it was within 0.7 mm: the tip of little_3_R 40.0, 40.3, 42.3, 42.2 mm under the felt's top + 2 mm on
+  nights 11, 14, 16, 27 (today 39.5, 39.6, 41.8, 41.7), 50.0, 50.3, 52.3, 52.2 mm under the hold, the hold 12.0 mm over the felt at END and
+  moved up after it by +38.5, +38.8, +40.9, +40.7 mm (today +38.0, +38.2, +40.4, +40.2). Nights 21 and 13: 29.8 and 29.8 under, +26.7 and
+  +28.2, as today. The collars' change does not mend the lift (forecast 7 held).
+
+### 51.4 My rows on the short nights (MEASURED: RUNS="r.14 r.11 r.27 r.16" bash /dev/shm/b6262/b6429.m.sh: the file of 6a6963ec with its two lists of nights set to the one seed, no other line changed, in the working tree only; prints/b6429/TABLE.rows.short-nights.md)
+
+| night | first test | (d) hold's largest step mm, trial (today) | (f), (g) | (j), point-ticks | (h), largest mm (age), trial (today) | (i) |
+|---|---|---|---|---|---|---|
+| 11 | red at (a), as today | 87.1 at age 44 (356.2 at age 0) | red, 4 bone-ticks, as today | red, 16, as today | red, 447.7 (12) (466.1 (12)) | green, as today |
+| 14 | red at (a), as today | 87.1 at age 44 (385.1 at age 0) | green, 0, as today | green, 0, as today | red, 392.3 (12) (410.4 (12)) | green, as today |
+| 16 | red at (a), as today | 91.6 at age 4 (261.4 at age 0) | red, 0 bone-ticks, as today | red, 4, as today | red, 279.5 (16) (375.9 (8)) | green, as today |
+| 27 | red at (a), as today | 87.0 at age 44 (297.1 at age 0) | red, 4 bone-ticks, as today | red, 16, as today | red, 279.6 (8) (410.1 (8)) | green, as today |
+
+- B4 MET: 0 rows green today are red on the trial; 0 rows red today are green on the trial. 5 tests a night: 2 failed, 3 passed on night 14;
+  4 failed, 1 passed on nights 11, 16, 27; the same as today on each.
+- Row (i) on these four nights: the row says "under the felt inside the table's edge (600 mm) on no tick" and prints no depth; whether that
+  green on the trial holds only by the edge's line, and by how many mm the joint lies lower than the felt's top, was not read by this run:
+  UNKNOWN; skin against the rail UNKNOWN.
+- (h): ticks over 60 mm: 4, 3, 4, 4 on nights 11, 14, 16, 27 (today 4, 4, 5, 4). (a) is the touch 17 ticks from the grab mark, as today.
+
+### 51.5 The five bars
+
+| bar | verdict | by |
+|---|---|---|
+| B1 first tick's hold step 30 mm or less on 11, 14, 16, 27 | NOT MET | 6.8, 32.3, 9.0, 32.8 mm |
+| B2 no move over 1 mm between the read of the hold and the measure's return | NOT MET by its letter | made and unmade: 0.0 mm apart after the put-back on 16 of 16 ticks |
+| B3 nights 21 and 13 within 0.1 mm of today's | MET | 0 lines differ of 124 (night 21) and of 24 (night 13) |
+| B4 no green row turns red | MET | 51.4 |
+| B5 the others' files: the same passes and fails | OPEN (the same passes on the 1 file of 4 run through; 3 files not through at this writing) | 51.6 |
+
+So the trial is NOT MET against its bars as pushed. It is not closed by me and not offered; the lead rules.
+
+### 51.6 The 12 test files not mine that read Sal's body
+
+By file (MEASURED: `git show 6a6963ec:tests/<file>` read for its nights, seeds and draws; night 3's "take the keys" begins at tick 101,164,
+section 22.2's line on tick 101,188 at age 24):
+
+| file | what it draws of Sal | reads a tick of the keys' part |
+|---|---|---|
+| men.salholdstands | night.first seeds 2, 1987, 3, every tick to the night's end | YES by file (night 3) |
+| men.salglassbetween | night.first seeds 2, 1987, 3, every tick to the night's end | YES by file (night 3) |
+| men.headturn | night.first seeds 2, 1987, 3, every puppet step to the night's end or tick 200,000 | YES by file (night 3) |
+| men.laughbuild | night.first seeds 2, 1987, 3, only ticks where a laugh may be laid over | NOT TOLD BY FILE; run with the three |
+| faces.sal-laugh-pitch-ease | night.first seed 3, ticks 76,532 to 76,640 | no (ends 24,524 ticks before) |
+| faces.card-eye-convergence | night.first seed 2, three named ticks to 4,904 | no (night 2 is not one of the twelve nights with a keys' part read) |
+| table.twonights | night.first seeds 2 and 5 through the hand-steps (`man.pose`), no `drawAt` | no |
+| shop.drawnhead | night.later seed 1987, the first few hundred ticks | no |
+| shop.cap | imports serve.ts alone, no man drawn by `drawAt` | no |
+| men.laughover, men.laughstop-headstep, men.lookhold | worlds made by the test, no night played to its keys | no |
+
+Whether seeds 2 and 1987 hold a keys' part at all: seed 2 is not among the twelve nights of seeds 1 to 30 read; seed 1987 UNKNOWN.
+
+Run whole, before (6a6963ec + keysend.ts) and after (the trial + keysend.ts), one process (MEASURED: RUNS="x.before.<file> x.after.<file>" bash
+/dev/shm/b6262/b6429.m.sh, then b6429.n.sh for the other three):
+
+| file | before | after |
+|---|---|---|
+| men.salholdstands | 3 passed of 3, exit 0, 331 s | 3 passed of 3, exit 0, 331 s |
+| men.salglassbetween | not through at this writing | not through at this writing |
+| men.headturn | not through at this writing | not through at this writing |
+| men.laughbuild | not through at this writing | not through at this writing |
+
+A run of one of these files takes about 5.5 minutes, so after the first pair the queue was stopped between two runs (tree at rest, status 0),
+B6442 (4)'s two reads were run (section 52), and the other six runs went on in their order; no run was cut.
+
+## 52. B6442 (4), (5): THE YAW ON TOP ABOUT THE KEYS' START; THE BAR FOR "KEPT AND PUT BACK", ON PAPER (written Dec 11, 2026, 1:01 PM MT)
+
+Read only, by print, on scratch; no src line changed; turns no row; nothing named, offered or laid. Tree: the trial d13ae142 with keysend.ts
+of 7ed25e2f, rough. Forecast pushed first (25db0ba7). No look is claimed.
+
+### 52.1 Misses first
+
+- Forecast 3 FELL: I said the step comes from the world (his action's change). It does not: the world alone gives 0.00 degree on both nights.
+- Forecast 4 FELL on both nights: night 14's yaw does not go on toward 0 (age 4: +0.01, age 8: +2.35 degrees, away from 0); night 27's stands
+  within 0.5 degree of 0 only to age 7 (age 8: 2.69).
+- Forecast 2 held in its number (the two steps 0.02 degree apart) but its reading ("a turn held to a most per step") is NOT SHOWN: the
+  neighbouring steps of the same grid are -1.58 and +2.35 degrees on night 14, -1.81 and +2.45 on night 27.
+- Forecasts 1, 5, 6 held. Of 6 lines: 2 fell, 1 held in part, 3 held. Runs 14 s each; root 1,576 MB at each start, each run's low 1,562.
+
+### 52.2 The yaw on top (MEASURED: zz.b6442.e on nights 14 and 27, run by /dev/shm/b6262/b6442.s.sh; prints/b6442/e.seed14.txt, e.seed27.txt)
+
+By file: the yaw laid on his chest on top is `face.shoulders.yaw + takeYaw` (man.ts 2355 on the trial); `takeYaw` is 0 outside the take-off
+plan (1953, 1989); `face` is the answer of `faceAt` (src/faces/face.ts 84), one call a drawing on these ticks, and its `shoulders` come from
+`lookAtTick(world, man, tick, config, seat, numbers, appliedLook)` (face.ts 168, 308) with `tick` laid on the face's grid (60 ticks a second,
+15 steps a second: a new step on every fourth tick).
+
+| night | shoulders' yaw as drawn, degrees: ages -8 to -5 | -4 to -1 | 0 to 3 | 4 to 7 | 8 | the step at age 0 | the hold's move by that line, tick before / first tick (section 51) |
+|---|---|---|---|---|---|---|---|
+| 14 | 8.41 | 6.83 | 4.70 | 4.71 | 7.06 | -2.13 | 84.4 / 57.9 mm |
+| 27 | 4.17 | 2.36 | 0.21 | 0.24 | 2.69 | -2.15 | 27.5 / 2.4 mm |
+
+- The two nights differ in where the yaw stands (4.70 against 0.21 degrees on the first tick: 57.9 against 2.4 mm at the hold), not in its
+  step: -2.13 and -2.15 degrees, which is the 26.5 and 25.1 mm by which that line's move fell (RECKONED from the two figures of section 51).
+- It steps on every fourth tick, before the action as well as in it: -1.58, -2.13, +0.01, +2.35 degrees at ages -4, 0, 4, 8 on night 14;
+  -1.81, -2.15, +0.03, +2.45 on night 27. The action's first tick is a tick of that grid on both nights (29,472 and 29,700 are whole fours).
+- FROM WHICH INPUT (the same function asked again with one input of the first tick laid into the tick before's inputs; asked again from the
+  written inputs it gives the yaw as drawn to 0.01 degree on all four ticks):
+
+| input laid in alone | night 14: the step it gives, degrees | night 27 |
+|---|---|---|
+| tick | -2.08 | -2.22 |
+| seat (his eyes' place, the posed head's forward) | -0.05 | +0.06 |
+| world (whole; and each part and each differing field of each man's slice, one at a time) | 0.00 | 0.00 |
+| body (the told numbers) | 0.00 | 0.00 |
+| performance, lastPerformance, stepped, head | the same on both ticks | the same on both ticks |
+| all (as drawn) | -2.13 | -2.15 |
+
+  So the yaw steps FROM THE TICK: a new step of the face's grid, with the world as it stood on the tick before. His action's change, taken
+  alone, moves it 0.00 degree (15 fields of his slice differ between the two ticks, among them action, actionSince, actionUntil, lookUntil,
+  queue; each alone 0.00).
+- What inside `lookAtTick` turns with the tick was not read: UNKNOWN. The like shape on the two nights, 228 ticks apart, by age (-1.6/-1.8,
+  -2.1/-2.2, 0.0, +2.4/+2.5): its cause UNKNOWN.
+- Nights 11 and 16 were not run by this read; there that line moved the hold under 1 mm on both ticks (section 51's probe c) and the first tick's step
+  is 6.8 and 9.0 mm: the yaw's step there UNKNOWN.
+- So what is left of the first tick's step on nights 14 and 27 (32.3, 32.8 mm) is the shoulders' own step of the face's grid, about 2.1
+  degrees at a hold about 0.7 m ahead of the chest (RECKONED: 57.9 mm over 4.70 degrees is 706 mm; 27.5 over 2.36 is 668 mm), falling on the
+  same tick as the action's start. It was there today under the collars' 353.3 and 264.5 mm. src/faces/face.ts and that line of man.ts are
+  not of the keys' part; found, not mended; I change no line and ask for none.
+
+### 52.3 The bar for "kept and put back", as I would word it (on paper; the lead rules its words)
+
+B2, worded again: "On every tick on which the keys' lines call the measure: (a) the hold's place read right after the put-back's last line
+(man.ts 2005 on d13ae142) is within 0.1 mm of its place read right before the call (man.ts 1996); (b) both collars' turns after the put-back
+equal their turns before the call; (c) between the measure's move (serve.ts 1251 to 1253) and the end of the put-back no line reads the place
+or the world matrix of the hold, the hand, the forearm or any bone below a collar, other than the measure's own two reads of the two upper
+arms (serve.ts 1254 and 1256), which are what it is called for; (d) by the probe: on each such tick exactly two moves of the hold over 1 mm
+lie between those lines, the same mm out and back, or none."
+
+Against that wording, what is known today:
+- (a) MEASURED on 16 of 16 ticks probed on the short nights (ages 0, 4, 8, 12 on nights 11, 14, 16, 27): 0.0 mm apart, printed to 0.1 mm. On
+  nights 21 and 13 (8 ticks probed with the action on) the probe shows no move over 1 mm at those lines either way; the places are not
+  printed to 0.1 mm there: within 1 mm MEASURED, within 0.1 mm UNKNOWN.
+- (b) not printed: UNKNOWN by print; by file the same two quaternions are copied out at man.ts 2000 and copied back at 2004.
+- (c) BY FILE (MEASURED: `git show d13ae142:src/scenes/sal/built/serve.ts` lines 1248 to 1259, one blob with the joined tip; man.ts 1996 to
+  2007): after the move, serve.ts 1254 reads the left upper arm's world place and 1256 the right's (the measure's answer, with the collars
+  at rest, as the measure is written to give it); 1255, 1257, 1258 build and return the answer; man.ts 2001 takes it; 2002 to 2006 is the
+  put-back (2004 the copy, 2005 `updateMatrixWorld(true)` on the collar). NO OTHER READER stands between. The hold itself is read at man.ts
+  1996, before the call, and next by nothing until the plan is laid (the plan is given the place read at 1996).
+- (d) MEASURED on the same 16 ticks: two moves, the same mm out and back (350.0, 353.3, 252.7, 264.5 on the first tick; 162.5 to 325.5 at
+  ages 4, 8, 12); on nights 21 and 13 none.
+- One thing the wording does not cover and I name: the plan is given the hold as posed (collars as posed) and the shoulders as measured
+  (collars at rest), on the trial as on today's join; whether that pair should be of one state is not mine to rule and was not read.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -3790,3 +3983,16 @@ and 162.5 to 325.5 mm on every tick probed of the run-in), and not on night 21 (
 probed at the touch (+26.7 to +40.4 mm). THE RECKONED 41.8 mm HOLDS ON NIGHTS 21 AND 13 AND NOT ON THE SHORT NIGHTS (51.5 to 53.8 mm there).
 man.ts is three different blobs on the joined tip, the scratch tip and my branch of record; serve.ts is one. The smallest change for each is
 written in 50.5, on paper only; none is forecast to turn a row green by itself.
+
+ADDED Dec 11 (section 51, B6429): THE COLLARS KEPT OVER THE KEYS' MEASURE, BUILT ON SCRATCH d13ae142 (agent/sal2-collars-kept-keys-trial; man.ts
+alone, +14 -1; not offered, not laid). The first tick's hold step falls from 261.4 to 385.1 mm to 6.8, 32.3, 9.0, 32.8 mm on nights 11, 14,
+16, 27. AGAINST ITS BARS AS PUSHED: B1 NOT MET (nights 14 and 27 over 30 mm), B2 NOT MET BY ITS LETTER (the move is made and unmade, 0.0 mm
+apart), B3 MET, B4 MET (no green row red, no red row green), B5 OPEN (the same passes on the 1 file of 4 run through; 3 files not through at this writing). Row (h) stays red on all four short nights (279.5 to 447.7 mm); the
+lift at the touch is not mended (40.0 to 42.3 mm under the felt's top + 2 mm). OPEN TRIAL BY NAME: d13ae142; the lead rules.
+ADDED Dec 11 (section 52, B6442 (4), (5)): what is left of the first tick's step on nights 14 and 27 is the shoulders' yaw of `faceAt`
+stepping about 2.1 degrees on a tick of the face's grid (every fourth tick), FROM THE TICK and not from his action's change (the world alone:
+0.00 degree); found, not mended. The bar for "kept and put back" is worded in 52.3 on paper for the lead's ruling; by file no reader stands
+between the measure's move and the put-back's end but the measure's own two reads of the upper arms.
+UNKNOWN BY NAME, added Dec 11 (sections 51, 52): what inside `lookAtTick` turns with the tick; the yaw's step on nights 11 and 16; whether row
+(i)'s green on the trial holds only by the edge's line and by how many mm; the collars' turns after the put-back by print; nights 3, 7, 12,
+26, 28, 29 on the trial; the film files and every browser file on the trial.

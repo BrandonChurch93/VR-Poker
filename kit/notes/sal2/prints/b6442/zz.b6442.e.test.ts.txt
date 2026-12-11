@@ -1,0 +1,115 @@
+import * as THREE from "three";
+import { it, vi } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+// B6442 (4), scratch, read only, no src line changed, turns no row: the yaw laid on his chest on top (man.ts `yawOnTop(chest, face.shoulders.yaw + takeYaw)`)
+// on the ticks about the start of "take the keys", and from which input of `faceAt` it steps. `faceAt` is wrapped by the test (vi.mock of
+// src/faces/face: the same function, its inputs and answer written down); afterwards the same function is asked again with one input of the
+// first tick laid into the inputs of the tick before, one at a time.
+const kept = vi.hoisted(() => ({ on: false, calls: [] as { tick: number; a: Record<string, unknown>; yaw: number; headYaw: number; keys: string[] }[], real: null as null | ((a: unknown) => { shoulders: { yaw: number }; head: { yaw: number } }), worldTick: -1 }));
+vi.mock("../src/faces/face", async (orig) => {
+  const o = (await orig()) as Record<string, unknown>;
+  const real = o.faceAt as (a: unknown) => { shoulders: { yaw: number }; head: { yaw: number } };
+  kept.real = real;
+  return {
+    ...o,
+    faceAt: (a: Record<string, unknown>) => {
+      const r = real(a);
+      if (kept.on && a.man === "Sal") {
+        let w: unknown;
+        try { w = structuredClone(a.world); } catch { w = JSON.parse(JSON.stringify(a.world)); }
+        kept.calls.push({ tick: kept.worldTick, a: { ...a, world: w, seat: JSON.parse(JSON.stringify(a.seat ?? null)), body: JSON.parse(JSON.stringify(a.body ?? null)) }, yaw: r.shoulders.yaw, headYaw: r.head.yaw, keys: Object.keys(r as object) });
+      }
+      return r;
+    },
+  };
+});
+const seed = Number(process.env.PL_SEED ?? 14);
+const tier = (process.env.PL_TIER ?? "rough") as "rough" | "film";
+const FORM = process.env.PL_FORM ?? "trial";
+const deg = (r: number) => ((r * 180) / Math.PI).toFixed(2);
+it.skipIf(!builtOnDisk(tier))(`the yaw on top about the start of take the keys, ${tier}, seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  const off = registerSalHandSteps(man, config);
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  const T = `Y ${tier} seed ${seed} form ${FORM}`;
+  const hold = man.body.holds.R;
+  const mm = (n: number) => (n * 1000).toFixed(1);
+  const rows: { tick: number; act: string; since: number; sal: Record<string, unknown>; shown: number; h: [number, number, number]; first: number; n: number }[] = [];
+  let since = -1, lost = false;
+  for (let i = 0; i < 400_000 && !world.game.over; i++) {
+    if (!lost) { if ((world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === "keys_lost")) lost = true; else { night.engine.step(1); continue; } }
+    const sal = world.men.Sal!;
+    if (since < 0 && sal.action === "take the keys") since = sal.actionSince;
+    kept.on = true; kept.worldTick = world.tick;
+    const first = kept.calls.length;
+    const s = man.drawAt(world, world.tick) as unknown as { face: { shoulders: { yaw: number } } | null };
+    kept.on = false;
+    man.root.updateMatrixWorld(true);
+    const p = hold.getWorldPosition(new THREE.Vector3());
+    rows.push({ tick: world.tick, act: String(sal.action), since: sal.actionSince, sal: JSON.parse(JSON.stringify(sal)), shown: s.face?.shoulders.yaw ?? NaN, h: [p.x, p.y, p.z], first, n: kept.calls.length - first });
+    if (since < 0 && rows.length > 12) { const gone = rows.shift()!; void gone; }
+    if (since >= 0 && world.tick >= since + 8) break;
+    night.engine.step(1);
+  }
+  off();
+  const at = (t: number) => rows.find((r) => r.tick === t);
+  console.log(`${T}: "take the keys" since ${since}; the face's answer holds ${kept.calls[0]?.keys.join(", ")}; clock tickHz ${config.clock.tickHz} faceStepHz ${(config.clock as unknown as { faceStepHz?: number }).faceStepHz} puppetStepHz ${config.clock.puppetStepHz}`);
+  for (const r of rows) {
+    if (r.tick < since - 8) continue;
+    const cs = kept.calls.slice(r.first, r.first + r.n);
+    const used = cs.findIndex((c) => Math.abs(c.yaw - r.shown) < 1e-12);
+    const seat = cs[0]?.a.seat as { eyes: number[]; forward: number[] } | null;
+    const fy = seat ? deg(Math.atan2(seat.forward[0]!, seat.forward[2]!)) : "-";
+    console.log(`${T}: tick ${r.tick} age ${r.tick - since} | action "${r.act}" since ${r.since} | shown shoulders yaw ${deg(r.shown)} deg | faceAt calls ${r.n}: ${cs.map((c, k) => `#${k} tick ${c.a.tick} yaw ${deg(c.yaw)} head ${deg(c.headYaw)}`).join("; ")} | the call the drawing used #${used} | seat eyes ${seat ? seat.eyes.map(mm).join(",") : "-"} forward yaw ${fy} deg | hold ${r.h.map(mm).join(",")}`);
+  }
+  // Sal's slice: what differs between the tick before and the first tick.
+  const A = at(since - 1), B = at(since);
+  if (A && B) {
+    const d: string[] = [];
+    for (const k of new Set([...Object.keys(A.sal), ...Object.keys(B.sal)])) { const x = JSON.stringify(A.sal[k]), y = JSON.stringify(B.sal[k]); if (x !== y) d.push(`${k}: ${String(x).slice(0, 60)} -> ${String(y).slice(0, 60)}`); }
+    console.log(`${T}: Sal's slice, tick ${A.tick} -> ${B.tick}, fields that differ ${d.length}: ${d.join(" | ")}`);
+    const ca = kept.calls.slice(A.first, A.first + A.n).find((c) => Math.abs(c.yaw - A.shown) < 1e-12) ?? kept.calls[A.first];
+    const cb = kept.calls.slice(B.first, B.first + B.n).find((c) => Math.abs(c.yaw - B.shown) < 1e-12) ?? kept.calls[B.first];
+    if (ca && cb && kept.real) {
+      const ask = (a: Record<string, unknown>) => kept.real!(a).shoulders.yaw;
+      const ya = ask(ca.a), yb = ask(cb.a);
+      console.log(`${T}: asked again from the written inputs: tick before ${deg(ya)} deg (as drawn ${deg(ca.yaw)}), first tick ${deg(yb)} deg (as drawn ${deg(cb.yaw)}); the step ${deg(yb - ya)} deg`);
+      const names = [...new Set([...Object.keys(ca.a), ...Object.keys(cb.a)])].filter((k) => k !== "man" && k !== "config");
+      for (const k of names) {
+        const same = JSON.stringify(ca.a[k]) === JSON.stringify(cb.a[k]);
+        const one = same ? ya : ask({ ...ca.a, [k]: cb.a[k] });
+        const but = same ? yb : ask({ ...cb.a, [k]: ca.a[k] });
+        console.log(`${T}: input "${k}" ${same ? "the same on both ticks" : "differs"}: the tick before with the first tick's ${k} alone ${deg(one)} deg (step ${deg(one - ya)}); the first tick with the tick before's ${k} alone ${deg(but)} deg (left of the step ${deg(but - ya)})`);
+      }
+      // the world's parts, one at a time, where the world differs
+      const wa = ca.a.world as Record<string, unknown>, wb = cb.a.world as Record<string, unknown>;
+      for (const k of new Set([...Object.keys(wa), ...Object.keys(wb)])) {
+        if (JSON.stringify(wa[k]) === JSON.stringify(wb[k])) continue;
+        const one = ask({ ...ca.a, world: { ...wa, [k]: wb[k] } });
+        console.log(`${T}: world part "${k}" differs: the tick before with the first tick's world.${k} alone ${deg(one)} deg (step ${deg(one - ya)})`);
+        if (k === "men") {
+          const ma = (wa.men as Record<string, Record<string, unknown>>), mb = (wb.men as Record<string, Record<string, unknown>>);
+          for (const who of Object.keys(mb)) {
+            if (JSON.stringify(ma[who]) === JSON.stringify(mb[who])) continue;
+            const o2 = ask({ ...ca.a, world: { ...wa, men: { ...ma, [who]: mb[who] } } });
+            console.log(`${T}: world.men.${who} differs: with the first tick's alone ${deg(o2)} deg (step ${deg(o2 - ya)})`);
+            for (const f of Object.keys(mb[who]!)) {
+              if (JSON.stringify(ma[who]![f]) === JSON.stringify(mb[who]![f])) continue;
+              const o3 = ask({ ...ca.a, world: { ...wa, men: { ...ma, [who]: { ...ma[who], [f]: mb[who]![f] } } } });
+              console.log(`${T}: world.men.${who}.${f} ${JSON.stringify(ma[who]![f])?.slice(0, 50)} -> ${JSON.stringify(mb[who]![f])?.slice(0, 50)}: with it alone ${deg(o3)} deg (step ${deg(o3 - ya)})`);
+            }
+          }
+        }
+      }
+    }
+  }
+}, 300_000);
