@@ -22,7 +22,14 @@ THE SLIT (B3954 (4): "The four dots on the lips' slit are the skin's own gap: br
 px the row's rule has left as dots), 8 x 8 points of the px are read, each at the middle of its cell. A point is a GAP POINT when the nearest of all triangles on
 the eye's line there (his skin whichever way it faces, the piece and the teeth where they face the eye) is the piece's or the teeth's, and the first skin triangle
 behind it has its back to the eye: the line has come in between his lips without meeting his skin and leaves the head behind the piece. "slit" gives, per dot px,
-how many of the 64 points are gap points. Judges no look."""
+how many of the 64 points are gap points. Judges no look.
+
+THE TWO COUNTS SIDE BY SIDE (B6035 (5), lead, Dec 10, 2026, 9:48 PM MT: "as a mend of the tool's own fault and not of the row ... then the tool prints both counts
+side by side, the old rule's and the new"): the old rule above takes "the nearest" from the triangles that FACE the eye. The page draws his skin either way round,
+so a skin triangle with its back to the eye that lies BEFORE the piece holds the px's middle in a draw, and the old rule still counts the px. Each counted px now
+says "backBefore": whether such a back lies before the piece's point on the px's middle line. "px", "outside", "inside" and "at" are the old rule's, as they were;
+"drawn" gives the count without the px that say backBefore, with its own outside and inside: the px where the piece is the nearest of all the page draws at the
+middle. Triangles with both skin points and piece points are read by neither rule, as before."""
 import sys, json, base64, numpy as np
 J = json.load(open(sys.argv[1])); eye, aim, fov, W, H = np.array(J['eye'], float), np.array(J['aim'], float), J['fov'], J['W'], J['H']
 f = aim - eye; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f); t = np.tan(np.radians(fov) / 2)
@@ -61,7 +68,7 @@ for m in [head] + [m for m in J['meshes'] if m['name'] in ('teeth_upper', 'teeth
         sl = (slice(ay0 - y0, ay1 - y0 + 1), slice(ax0 - x0, ax1 - x0 + 1)); better = inside & (zz < zb[name][sl])
         zb[name][sl] = np.where(better, zz, zb[name][sl]); tri[name][sl] = np.where(better, k, tri[name][sl])
 # B3954 (1): a skin triangle with its back to the eye between the piece's point and the skin's front, at the px's middle
-between = np.zeros((h, w), bool)
+between = np.zeros((h, w), bool); before = np.zeros((h, w), bool)
 for k in np.nonzero(H_ok_back)[0]:
     ax0, ay0 = max(H_lo[k, 0], x0), max(H_lo[k, 1], y0); ax1, ay1 = min(H_hi[k, 0], x1), min(H_hi[k, 1], y1)
     if ax1 < ax0 or ay1 < ay0: continue
@@ -71,11 +78,12 @@ for k in np.nonzero(H_ok_back)[0]:
     if not inside.any(): continue
     zz = 1 / (w0 / H_z[H_I[k, 0]] + w1 / H_z[H_I[k, 1]] + w2 / H_z[H_I[k, 2]]); sl = (slice(ay0 - y0, ay1 - y0 + 1), slice(ax0 - x0, ax1 - x0 + 1))
     between[sl] |= inside & (zz > zb['piece'][sl]) & (zz < zb['skin'][sl])
+    before[sl] |= inside & (zz < zb['piece'][sl])      # B6035 (5): this back lies BEFORE the piece at the px's middle: the page draws the skin there
 at = []; teeth = 0
 for x, y in px:
     i, j = y - y0, x - x0; zp, zt, zs = zb['piece'][i, j], zb['teeth'][i, j], zb['skin'][i, j]
     if zs >= INF: continue
-    if zp < zt and zp < zs: k = int(tri['piece'][i, j]); at.append({'x': int(x), 'y': int(y), 'triangle': k, 'parts': parts_of[k].tolist(), 'mm': round(1000 * (zs - zp), 2), 'back': bool(between[i, j]), 'skin': int(tri['skin'][i, j])})
+    if zp < zt and zp < zs: k = int(tri['piece'][i, j]); at.append({'x': int(x), 'y': int(y), 'triangle': k, 'parts': parts_of[k].tolist(), 'mm': round(1000 * (zs - zp), 2), 'back': bool(between[i, j]), 'skin': int(tri['skin'][i, j]), 'backBefore': bool(before[i, j])})
     elif zt < zp and zt < zs: teeth += 1
 # B3954 (4): the gap points of each dot px
 G = 8; slit = []
@@ -100,4 +108,5 @@ for x, y in np.array(J.get('dots', []), int).reshape(-1, 2):
         if behind and not behind[0][1]: gap += 1
     slit.append({'x': int(x), 'y': int(y), 'gap': gap, 'of': n})
 outside = sum(1 for p in at if not p['back'])
-print(json.dumps({'px': len(at), 'outside': outside, 'inside': len(at) - outside, 'at': at, 'teethBeside': teeth, 'read': int(len(px)), 'slit': slit}))
+drawn = [p for p in at if not p['backBefore']]; d_out = sum(1 for p in drawn if not p['back'])
+print(json.dumps({'px': len(at), 'outside': outside, 'inside': len(at) - outside, 'drawn': {'px': len(drawn), 'outside': d_out, 'inside': len(drawn) - d_out}, 'at': at, 'teethBeside': teeth, 'read': int(len(px)), 'slit': slit}))
