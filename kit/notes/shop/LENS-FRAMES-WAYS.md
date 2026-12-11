@@ -5949,3 +5949,27 @@ What such a tree would not mend, and would bring, STATED:
 The bar does not move on this forecast. Nothing named, offered or laid. No mend is opened.
 
 **Limits.** As section 125 said. The 93 are the base's starts; f0aca6de's 7 more were not read by stand93. The push's mark is read as new where its two numbers change. The forecast for both leans on two things not read, named above.
+
+## 127. In words, forecast first: what the bottle sent away does to Donnie's roll and glass on 1c6baf8b; whether the hand's push moves the bottle on f0aca6de and whether the thumb's number rises there (1:03 PM MT)
+
+Section 126 left three UNKNOWNs of mine that a read by print can settle: whether Donnie's roll or Donnie's glass is moved or tipped by the bottle sent away on 1c6baf8b; whether f0aca6de's 100 tipped bottles are the hand's push; whether the thumb's number rises for the lying bottle on f0aca6de. The last two are what my forecast of a tree holding both leans on. Named to the lead in Mail 438 before the run, as a default of mine and not an order of his (Mail 437 had asked his word for them; that was waiting on a ruling and is put right there). Read-only, no branch, each tree checked out detached, each once. It is a read and not a build: no merge, no tree holding both.
+
+The tool: `/tmp/fg/lv/cfg/after93.mts` (scratch, not in the tree, 111 lines, sha256 2cf2e3da8b6bfd74b73c78829e301fa9b3b10e500696b7118646e10dd991d020; parsed, not run). It reads its starts from bottle900's print on the tree it runs on (the starts with the bottle tipped on the tick before the phases' hold tick: 93 on 1c6baf8b, 100 on f0aca6de) and starts each as bottle900.mts does. To the tick before the hold tick it reads: the tick the bottle is first over 1 mm from its place; whether the push's mark on the bottle is new in that step; whether glass.You's own record of a hit is new in that step or the one before and names the bottle; whom the bottle's own record of a hit first names; the system's record of the thumb's number (moreOf's around), the most and on the tick before the hold tick; how far the world's wrist stands over the record's real wrist. Then it steps on to 3 s after the asking and reads, for roll.Donnie.0 and glass.Donnie: how far each lies from where it stood at the asking, its tipped mark and its "where", on the tick before the hold tick and at 3 s.
+
+THE CONTROL, each tree: the bottle tipped on the tick before the hold tick and first tipped on the tick that tree's bottle900 line says, in each start.
+
+1. `npx tsx /tmp/fg/lv/cfg/after93.mts base` on 1c6baf8b.
+2. `npx tsx /tmp/fg/lv/cfg/after93.mts fo` on f0aca6de.
+
+Forecasts.
+
+- G1, the control on 1c6baf8b (high trust): 93 of 93; and, as stand93 printed, the push's mark new in 86, the glass's record in 7, the bottle's own record first naming roll.Donnie.0 in 88 and glass.Donnie in 4.
+- G2 (low trust): roll.Donnie.0 lies over 1 mm from where it stood at 3 s in at least 60 of the 88 starts where the bottle's record names it.
+- G3 (low trust): glass.Donnie is tipped at 3 s in at least 1 of the 4 where the bottle's record names it.
+- G4 (medium trust): on 1c6baf8b the world's wrist stands over 5 mm above the record's real wrist on the tick before the hold tick in 2 of the 93 (flare seeds 54 and 60, which are among section 116's 42).
+- H1, the control on f0aca6de (high trust): 100 of 100.
+- H2 (medium trust): on f0aca6de the push's mark on the bottle is new in the step it first moves in at least 95 of the 100; glass.You's own record names the bottle there in 0.
+- H3 (medium trust): on f0aca6de the world's wrist stands over 5 mm above the record's real wrist on the tick before the hold tick in 0 of the 100. (Low trust: the record's around is over 0 on some tick in under 20 of the 100.)
+- H4 (medium trust): on f0aca6de the bottle's own record of a hit first names roll.Donnie.0 in at least 80 of the 100.
+
+**Limits.** The push's mark is read as new where its two numbers change from the tick before. "At 3 s" is 3 times the clock's ticks a second after the asking, past the hold; what the hand does after the hold is the script's and is not read. Donnie's things are read by distance and the tipped mark alone; nothing is said of a look. Nothing named, offered or laid. No mend is opened.
