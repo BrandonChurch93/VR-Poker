@@ -39,6 +39,13 @@ export const KEYS_HOLD_OVER_M = 0.008;
 /** How far the hold rises over the straight way at the middle of the carry, and of the ways in and home, metres. */
 export const KEYS_CARRY_RISE_M = 0.03;
 export const KEYS_WAY_RISE_M = 0.04;
+/**
+ * TRIAL, B6290 (5), way (A), scratch: the share of the reach's ticks in which the hold's flat way to the keys is
+ * done. On the way in the hold's place seen from above goes from rest to over the keys in this share of the ticks to
+ * the touch (20 of 28) and then stands over them; its height by age is `keysHoldAt`'s, unchanged. The touch, the
+ * carry, the let go and the way home are `keysHoldAt`'s, unchanged, and so is `keysHoldAt` itself.
+ */
+export const KEYS_REACH_FLAT_SHARE = 5 / 7;
 /** The ticks over which the arm comes in over the clip's pose and goes out again. */
 export const KEYS_BLEND_TICKS = 10;
 /** B5551 (1): turns of the arm alone after the wrist's guard has held, so the hold stands on the place again. */
@@ -108,6 +115,12 @@ export const keysPlanAt = (move: Readonly<KeysMove>, tick: number, restShoulder:
   const age = tick - move.since;
   if (!(age > 0) || age >= KEYS_TICKS.rest) return null;
   const target = keysHoldAt(move.from, move.to ?? move.from, restHold, age);
+  if (age < KEYS_TICKS.touch) {
+    // TRIAL, B6290 (5): the flat way sooner, the height by age as it was.
+    const e = smooth(age / (KEYS_TICKS.touch * KEYS_REACH_FLAT_SHARE));
+    target[0] = restHold[0] + (move.from[0] - restHold[0]) * e;
+    target[2] = restHold[2] + (move.from[2] - restHold[2]) * e;
+  }
   const sh = restShoulder.R;
   const d = Math.hypot(target[0] - sh[0], target[1] - sh[1], target[2] - sh[2]);
   // The take-off's own sum (./takeoff.ts, `leanForTarget`): none while the place is 140 mm inside his palm's reach, the most at the reach.
