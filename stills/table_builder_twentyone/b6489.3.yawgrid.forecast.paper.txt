@@ -1,0 +1,43 @@
+B6489 (3), FORECAST, pushed BEFORE the probe is run. One probe, once, on ab14c7dc, seed 2, one process.
+Written 2:10:59 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Headset: UNKNOWN.
+
+THE READ
+ Probe: /home/user/probes/zz_yawgrid.test.ts, sha256 7ca11eed858c62fd549d9924128269dc6adfc85b8816c7fedbe964bf07418ad8
+ (its text is beside this paper as b6489.3.zz_yawgrid.test.ts.txt). Untracked in tests/, taken out after, never
+ committed; NO SOURCE FILE CHANGED. night.first, seed 2, stepped to tick 31056; the three built men of the rough
+ tier drawn, the men alone, from 17 ticks before it.
+ HOW THE YAW IS ASKED AT THE TICK: in the test's own process src/faces/face.ts is read through a wrapper (vi.mock).
+ For Sal, faceAt gives back what it gives with ONE number changed, the shoulders' yaw: as it is; or the yaw the same
+ call gives with stepped: false (the tick itself, not the fourth tick before it); or held at a number. The rest of
+ his draw (src/scenes/sal/built/man.ts on ab14c7dc: faceAt at 1977, yawOnTop on the chest at 2240) runs as it is.
+ The yaw printed is what his draw gives back as laid (Shown.face.shoulders.yaw). The take-off's lean (takeYaw,
+ man.ts:1887) is added to it on the chest and is NOT read.
+ It prints: for the 16 ticks to the cut and the cut, Sal's left hold's step and that yaw, as it is and with the yaw
+ asked at the tick on every tick; then the cut's step posed six ways:
+   A as he is; D his slice of the tick before (what my print 20867cd1 called "both kept");
+   Ah, Dh the same two with the yaw HELD at what it was on the tick before (the step with no turn of the chest);
+   At, Dt the same two with the yaw asked at the tick on the cut AND on the tick before it.
+ Command, whole:
+   git checkout -q --detach ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1
+   /tmp/probe.sh zz_yawgrid /home/user/prints/b6489.3.yawgrid.joined.ab14c7dc.raw.txt ZZ_CUT=31056
+   git checkout -q twentyone/local-fan-fourth
+ Gates before it: free memory 1,500 MB or more, disk 2,000 MB or more, nothing else running.
+
+FORECAST
+ a. EXIT 0, 1 passed of 1, 8 to 40 s. The wrapper is reached (the yaw swapped on more than 0 calls).
+ b. Controls: the hold by drawAt is the hold by the scene's draw (under 0.001 mm); A is 26.53 mm (26.4 to 26.7)
+    and D 15.75 mm (15.6 to 15.9), as my print 20867cd1; drawn as he is again after the six, back at A.
+ c. As it is: the yaw on his chest changes on the ticks with tick mod 4 = 0 alone (31044, 31048, 31052, 31056)
+    and is the same on the three ticks after each; the hold's steps on 31048 and 31052 are 10.67 and 13.26 mm.
+ d. On the ticks with tick mod 4 = 0 the yaw asked at the tick is the yaw as it is (the same number).
+ e. THE GRID'S PART. Most of the 15.75 mm is the yaw's four ticks laid on one: Dh (the yaw held) under 3 mm, so
+    D from Dh 12.5 to 16 mm. The yaw's change on the cut for D: 0.8 to 2.0 degrees. For A: Ah 9 to 13 mm (the
+    deal's own first step, 11.68 mm in my print).
+ f. With the yaw asked at the tick: on the ticks between, the hold's step is no longer 0.00 but 2 to 6 mm; on the
+    cut Dt 2.5 to 7 mm and At 12 to 18 mm.
+ LOW CONFIDENCE on e and f: I have not read how the look turns the shoulders (src/faces), only that his hold
+ stepped 10.67, 13.26 and 15.75 mm on three fourth ticks while idle and looking at the pot.
+ NOT FORECAST: the sign of the yaw; whether the yaw is laid whole or eased by the draw after faceAt.
+ OUTSIDE THE FORECAST (mailed at once): the probe does not run or the wrapper is not reached (then the pose
+ "cannot be made in one run" and it stays NOT MEASURED by name); A or D not as in b; not back at A after the six.
+ A miss of c to f is a miss of my forecast, said first, not a red.

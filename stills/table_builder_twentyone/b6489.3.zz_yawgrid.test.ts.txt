@@ -1,0 +1,157 @@
+// zz_yawgrid (the lead's B6489 (3)): a probe, untracked, never committed, taken out again. No source file changed.
+// night.first, seed 2, the sound's list read first, the world stepped to the tick ZZ_CUT (Sal's "deal the draw" cut).
+// src/faces/face.ts is read through a wrapper IN THIS TEST'S PROCESS ALONE (vi.mock): for Sal, faceAt gives back what
+// it gives, with the shoulders' yaw (a) as it is, (b) asked at the tick itself (the same call with stepped: false),
+// or (c) held at a number. Nothing else of the face is changed. On each of the 16 ticks to the cut and on the cut it
+// prints Sal's left hold's step and the yaw laid on his chest (Shown.face.shoulders.yaw, what man.ts lays with
+// yawOnTop), as it is and with the yaw asked at the tick; then the cut's step posed six ways.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it, vi } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+
+const zz = vi.hoisted(() => ({ mode: "asis" as "asis" | "attick" | "held", held: 0, salCalls: 0, swapped: 0 }));
+vi.mock("../src/faces/face", async (importOriginal) => {
+  const m = await importOriginal<typeof import("../src/faces/face")>();
+  return {
+    ...m,
+    faceAt: (input: Parameters<typeof m.faceAt>[0]) => {
+      const out = m.faceAt(input);
+      if (input.man !== "Sal") return out;
+      zz.salCalls += 1;
+      if (zz.mode === "asis") return out;
+      zz.swapped += 1;
+      const yaw = zz.mode === "held" ? zz.held : m.faceAt({ ...input, stepped: false }).shoulders.yaw;
+      return { ...out, shoulders: { ...out.shoulders, yaw } };
+    },
+  };
+});
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+const SEED = Number(process.env.ZZ_SEED ?? "2");
+const CUT = Number(process.env.ZZ_CUT ?? "31056");
+const BACK = 16;
+
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  const frame = (world: World): FrameInfo => ({ tick: world.tick, shutter: 0, next: null, frame: 0, seed: SEED, tier: "rough", diagnostic: "none", captions: false });
+  return {
+    draw(world: World) {
+      const f = frame(world);
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+    },
+    drawSal(world: World) {
+      sal.draw(world, frame(world));
+    },
+  };
+};
+
+describe("zz_yawgrid", () => {
+  it(`seed ${SEED}, the cut at tick ${CUT}: Sal's left hold's step and the yaw on his chest for ${BACK} ticks to the cut, as it is and with the yaw asked at the tick`, async () => {
+    await readTheList();
+    const scene = await sceneOf();
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world: World = n.engine.world;
+    const man = builtSalState().man! as unknown as { stepped: boolean; body: { holds: { L: unknown } }; drawAt: (w: unknown, tick: number) => { face: { shoulders: { yaw: number } }; order: string[] } };
+    const holdL = (): THREE.Vector3 => (man.body.holds.L as THREE.Object3D).getWorldPosition(new THREE.Vector3());
+    const mm = (x: number): string => (x * 1000).toFixed(2);
+    const deg = (x: number): string => ((x * 180) / Math.PI).toFixed(3);
+    const vec = (a: THREE.Vector3, b: THREE.Vector3): string => `${mm(a.distanceTo(b))} mm (x ${mm(a.x - b.x)}, y ${mm(a.y - b.y)}, z ${mm(a.z - b.z)})`;
+    const draw = (w: unknown, mode: "asis" | "attick" | "held", held = 0): { p: THREE.Vector3; yaw: number } => {
+      zz.mode = mode;
+      zz.held = held;
+      const shown = man.drawAt(w, world.tick);
+      zz.mode = "asis";
+      return { p: holdL(), yaw: shown.face.shoulders.yaw };
+    };
+    const lines: string[] = [];
+    let was: { asis: { p: THREE.Vector3; yaw: number }; attick: { p: THREE.Vector3; yaw: number } } | null = null;
+    let salBefore: Record<string, unknown> | null = null;
+    let sceneOff = 0;
+    let gridOff = 0;
+    for (let i = 0; i < 400000 && world.tick < CUT && !world.game.over; i++) {
+      if (world.tick === CUT - 1) salBefore = structuredClone(world.men.Sal) as unknown as Record<string, unknown>;
+      n.engine.step(1);
+      if (world.tick < CUT - BACK - 1) continue;
+      scene.draw(world);
+      const byScene = holdL();
+      const attick = draw(world, "attick");
+      const asis = draw(world, "asis");
+      sceneOff = Math.max(sceneOff, asis.p.distanceTo(byScene));
+      if (world.tick % 4 === 0) gridOff = Math.max(gridOff, Math.abs(attick.yaw - asis.yaw));
+      if (was && world.tick >= CUT - BACK) {
+        const s = world.men.Sal as unknown as Record<string, unknown>;
+        lines.push(`YAWGRID tick ${world.tick} (cut${world.tick === CUT ? "" : ` - ${CUT - world.tick}`}, tick mod 4 = ${world.tick % 4}) "${String(s.action)}" look ${String(s.lookAt)}.${String(s.lookVariant)} since ${String(s.lookSince)}; AS IT IS: hold's step ${mm(asis.p.distanceTo(was.asis.p))} mm, yaw on his chest ${deg(asis.yaw)} deg (${deg(asis.yaw - was.asis.yaw)} from the tick before); YAW ASKED AT THE TICK: hold's step ${mm(attick.p.distanceTo(was.attick.p))} mm, yaw ${deg(attick.yaw)} deg (${deg(attick.yaw - was.attick.yaw)} from the tick before)`);
+      }
+      if (world.tick < CUT) was = { asis, attick };
+    }
+    expect(world.tick, "the world is at the cut").toBe(CUT);
+    expect(salBefore, "his slice of the tick before the cut").not.toBeNull();
+    const P0 = was!.asis;
+    const P0t = was!.attick;
+    const before = { ...world, men: { ...world.men, Sal: salBefore! } };
+    const A = draw(world, "asis");
+    const D = draw(before, "asis");
+    const At = draw(world, "attick");
+    const Dt = draw(before, "attick");
+    const Ah = draw(world, "held", P0.yaw);
+    const Dh = draw(before, "held", P0.yaw);
+    const back = draw(world, "asis");
+    console.info(`YAWGRID seed ${SEED}, the cut at tick ${CUT}; the man's stepped is ${String(man.stepped)}; faceAt called for Sal ${zz.salCalls} times, its yaw swapped on ${zz.swapped}`);
+    for (const l of lines) console.info(l);
+    console.info(`YAWGRID controls: the hold by drawAt from the hold by the scene's draw, the most on these ticks ${mm(sceneOff)} mm; on the ticks with tick mod 4 = 0 the yaw asked at the tick from the yaw as it is, the most ${deg(gridOff)} deg; drawn as he is again after the six: ${mm(back.p.distanceTo(A.p))} mm from A`);
+    console.info(`YAWGRID Sal's left hold's step on the cut (tick ${CUT}); the yaw on his chest on tick ${CUT - 1}: as it is ${deg(P0.yaw)} deg, asked at the tick ${deg(P0t.yaw)} deg`);
+    console.info(`YAWGRID   A  as he is, the yaw as it is:                 ${vec(A.p, P0.p)}; yaw ${deg(A.yaw)} deg (${deg(A.yaw - P0.yaw)} from the tick before)`);
+    console.info(`YAWGRID   D  his slice of the tick before, yaw as it is: ${vec(D.p, P0.p)}; yaw ${deg(D.yaw)} deg (${deg(D.yaw - P0.yaw)} from the tick before)`);
+    console.info(`YAWGRID   Ah as he is, the yaw held at the tick before's: ${vec(Ah.p, P0.p)}; yaw ${deg(Ah.yaw)} deg`);
+    console.info(`YAWGRID   Dh his slice before, the yaw held:              ${vec(Dh.p, P0.p)}; yaw ${deg(Dh.yaw)} deg`);
+    console.info(`YAWGRID   At as he is, the yaw asked at the tick on both ticks:  ${vec(At.p, P0t.p)}; yaw ${deg(At.yaw)} deg (${deg(At.yaw - P0t.yaw)} from the tick before)`);
+    console.info(`YAWGRID   Dt his slice before, the yaw asked at the tick on both: ${vec(Dt.p, P0t.p)}; yaw ${deg(Dt.yaw)} deg (${deg(Dt.yaw - P0t.yaw)} from the tick before)`);
+    console.info(`YAWGRID   the yaw's part of the cut's step: D from Dh ${vec(D.p, Dh.p)}; A from Ah ${vec(A.p, Ah.p)}; the hold on tick ${CUT - 1} with the yaw asked at the tick from the hold as it is ${vec(P0t.p, P0.p)}; At from A ${vec(At.p, A.p)}; Dt from D ${vec(Dt.p, D.p)}`);
+    expect(zz.swapped, "the wrapper was reached").toBeGreaterThan(0);
+    expect(back.p.distanceTo(A.p)).toBeLessThan(1e-6);
+  }, 600000);
+});
