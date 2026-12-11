@@ -959,12 +959,12 @@ By kind (MEASURED):
   rule -1.1, -1.8, -1.9, -1.6.
 - The hem's last 3 px truly changed by 1 step or less (15 copies): by the tool 9 read over 1 step (+1.5 to +2.6), among them the
   copy moved 0.30 px there and back with the hem where it was (+2.1) and the two whole-px moves in which no px value is changed
-  (+2.3, +1.7). The kept lay reads 5 over 1 step, every one a copy whose hem was moved by 0.29 px or more (it does not follow a
-  hem that moved; -4.9 to +3.9). The one rule reads none over 1 step (-0.3 to +0.5; at v +0.8 its file prints +1.0, the copy +1.02).
+  (+2.3, +1.7). The kept lay reads 5 over 1 step, every one a copy whose hem was moved by 0.28 px or more (it does not follow a
+  hem that moved; -4.9 to +3.9). The one rule reads none over 1 step by its file's print (-0.3 to +0.5 where the known answer is 0.0 or under; +1.0 at v +0.8, where the copy of its lay reads +1.02).
 - The rim by the tool lies within 0.4 steps of the known answer on all 19.
 - The lay's parts (t_known.txt): in the five value copies used the hem is not moved and no px is resampled; the slides' mean moves
   -0.069 to -0.304 px with the zero on its grid line (four) or +0.082 with the zero a line lower (v +0.8), and the zero between
-  the lines moves the other way (+0.020 to +0.326, -0.148): their sum stays within 0.07 px. What the tool's lay is left with after
+  the lines moves the other way (+0.020 to +0.326, -0.148): their sum stays within 0.10 px. What the tool's lay is left with after
   the grid: -0.07 to -0.42 px.
 
 What could not be done, as said beforehand, with its size now MEASURED: a move by part of a px changes 18,228 to 49,223 px of the
@@ -978,11 +978,11 @@ Against section 37's forecast, by name:
   taken the slides to stay; they do not.
 - d alone by the tool (+1.6, [+0.8], +1.6, +1.9, +0.1, +0.4, +1.2, +0.4): HELD within 0.4 at -0.10, -0.03, +0.10, +0.30; MISSED
   at -0.60 (+0.4), +0.03 (+2.0) and +0.60 (+2.5). I wrote 4 of 8 over the bar; 5 of the 7 used are, and the unused one.
-- d alone by the kept lay: HELD on 7 of 8 (missed -0.60 by 0.09). By the one rule within 0.4 of 0.0: MISSED at -0.10 (+0.5) and
-  +0.03 (+0.5), and the unused -0.30 (+0.4).
+- d alone by the kept lay: HELD on all 8 by its file's print (by the copy of the lay -0.60 is off 0.49). By the one rule within
+  0.4 of 0.0: MISSED at -0.10 (+0.5) and +0.03 (+0.5).
 - the whole-px moves by the tool, one near +1.8 and one near +0.2: MISSED (+2.3 and +1.7); kept lay and one rule HELD.
 - both by the tool (+1.4, -0.1, -0.4, -1.9): HELD on one (+0.2 against -0.1), MISSED on three (+0.0, +0.9, -0.1). Kept lay HELD;
-  the one rule MISSED on one (off 0.42).
+  the one rule HELD by its file's print (the copy of the lay is off 0.42 on one).
 - there and back, all three within 0.2: HELD for the kept lay, MISSED for the tool (+2.1) and the one rule (+0.4).
 
 What this print is and is not. It is one cuff of one still on one tier at frame 400, whose standing zero lies 0.015 px above a
