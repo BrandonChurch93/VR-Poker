@@ -1,0 +1,29 @@
+p1_rough_stick_words.txt -- words and forecast BEFORE any tool, written 1:49:18 AM MT, Friday December 11, by /root/vince_head_second.
+Row P1 on the ROUGH from the seat, in its kept still's pose, WITH THE TOOTHPICK LAID, and which of its 3 points over the rim lie
+under the px of the count. The rough's read of before (p1_seat_still.print) laid no stick and held no 64-place count.
+
+THE READS (by files and one kept still; no make, no draw, no test, no bar, no file of the tree written). Two tools, each the film's
+tool with the rough's paths and the tier word changed, the changes shown by diff in a note0 before any run:
+ (1) p1_rough_stick_read.py, from p1_film_stick_read.py: the placed rough (public/assets/men/vince-head.rough.glb), the kept still
+     /tmp/vh/foldnormal/draw/placed_rough/vince_rough_seat_laugh.png with its weights.jsonl, the pose record /tmp/vh/pw/laugh.rough.json,
+     the rough file's own node "toothpick" laid by the record's toothpick.world. The still's row holds no px of points (no foldRead,
+     read 1:48:53 AM MT), so the check of px against the page falls away; the check of toothpickMm against the record stays.
+ (2) p1_rough_points_read.py, from p1_film_points_read.py, carrying (1): the 64 places a px without the stick and with it, and for
+     each of the 3 points its px, whether that px holds a place, and the places on the triangles that hold the point.
+ Patterns A and B are 4 places a px (the game tree's config says rough 4; which the drawer's hardware took: UNKNOWN); the 64 are this
+ tool's own. Depth among the head's, the balls' and the stick's triangles; the body and the room NOT laid.
+ MEASURED before this (1:48:53 AM MT): the row's toothpickMm [24.01, -116.88, 32.47]; the record's local place the same to 0.01 mm;
+ the rough file holds the nodes eyeball_L, eyeball_R, toothpick, head, vince_head.
+
+FORECAST, before the tools exist.
+ V1 (control, tool 1): covered with no depth tested: middle 6, A 22, B 27, as p1_seat_still.print (its lines 22 to 24).
+ V2 (tool 1, with the stick): nearest places: middle 0 or 1 (1 before), A 3 to 6 (6 before), B 3 to 7 (7 before); the 64: 60 to 160
+     places in 6 to 16 px.
+ V3 (tool 2, control): without the stick A's and B's ground is the 64's: the 64 without the stick 70 to 170 places; with the stick
+     the number of tool 1's line.
+ V4 (tool 2): of the 3 points, 2 or 3 lie under the px of the 64-place count without the stick.
+ A red I would mail at once: V1 not held (the tool's carrying would be wrong); the toothpickMm check over 0.05 mm.
+
+DISK AND SIZE, said first: root 1,668 MB, /dev/shm 3,835 MB, memory 7,014 MB at 1:46:37 AM MT (MEASURED). No file written but two
+prints (forecast under 12 kB each) and about nine pushes. Memory: the film's reads peaked at 301 and 278 MB with 28,273 points;
+the rough holds 7,439: forecast 150 to 300 MB each under the cap of 3,000 MB. Time: forecast 10 to 40 s each (film 40.6 s and 57.3 s).
