@@ -1213,3 +1213,30 @@ THE GRANT WAS ONE PRESS; no second press is begun without the lead's word. What 
   page's thread alone and needs no other process; it gives the page's thread at work or idle in each stand and the functions' own time, and does NOT
   read the drawer's process: a stand with the page idle would be named "not the page's own work", the drawer's side by inference only.
 The tip back 3:28:23 PM: head 0743e0b4, status 0, 3,913 files, index 2ae10cca45f9e000, root 1,787 MB.
+
+==== B6547 (4): BY FILE, NO RUN: WHAT IS FIRST UPLOADED OR FIRST DRAWN AFTER THE PRESS. Written 3:31:09 PM MT Dec 11 (clock read in its own step) ====
+FIRST, WHAT THE TWELVE READINGS OF B6519 ALREADY HOLD (MEASURED, from a9's own counts, turns 1 to 6 after the press; no new run):
+  Uploads of pictures (texImage2D, texSubImage2D, texStorage2D): 6 calls on turn 1 in 12 of 12; 5 or 6 more on the next turn that draws; 4 more by turn
+    6 in 9 of 12. All of them together hold the page's thread 3.9 to 7.5 ms a press.
+  texStorage2D (a new picture's room): 1 a press on the tip (6 of 6), 0 on T2 (6 of 6).
+  Uploads of buffers (bufferData, bufferSubData): 30 to 40 calls a press, 0.0 to 0.4 ms together.
+  Draw calls: 80 on turn 1; no draw call of 50 ms or over after the press in 12 of 12 (a9 does not add up the shorter ones: their sum NOT READ).
+  Words drawn on a canvas (fillText): 18 calls on a 512x337 canvas on turn 1, 12 of 12 ("Buy it again", "Fun and games", "Bad ideas", "$10", "$15", ...).
+  So on the page's thread the uploads cost under 8 ms in six turns: where a stand is not inside getProgramParameter it is not inside an upload call.
+  THE SIZE OF EACH UPLOAD IS NOT IN THE READINGS: a9 notes each picture's width and height inside the page and does not hand them back. NOT READ.
+THE LIST BY FILE (the tip 0743e0b4; sizes worked from the files' own numbers, 4 bytes a pixel, MB of 1,000,000 bytes; STATED from reading, not measured):
+  1. The shop's house card face. src/shop/draw3d.ts lines 2027 to 2046: a canvas of 512x337 at rough, a CanvasTexture with mipmaps. 0.69 MB (0.92 MB
+     with its smaller copies). The 18 fillText calls on turn 1 are its words. It is redrawn when its key changes (line 1917: view, category, owned
+     counts). Whether the lobby holds all that key needs: UNKNOWN by me; the file is the shop builder's.
+  2. The rough words batch's unlit atlas. src/ui/roughbatch.ts line 217: 1024x1024 RGBA. 4.19 MB (5.59 MB with smaller copies, if it keeps them: not
+     read). Its mesh is hidden (line 271) until it holds words (line 384), so it is first drawn seated; its room is the tip's one texStorage2D after the
+     press. Its program is the one whose first ask holds turn 2. The trial T2 made the room and asked the program in the lobby. The caption's own
+     words (the first is script line E1.01) are laid into it when spoken; the room and the program need no words.
+  3. The rough lit batch's atlases. src/ui/roughbatch.ts lines 522 and 523: two of 256x256 RGBA, 0.26 MB each; meshes hidden at lines 645 and 694.
+     Whether they are first drawn in turns 1 to 6: NOT READ. The help card's atlas (line 758) is made at the first help, not at the press.
+  4. Two shadow-depth programs linked again on turn 1 (MeshDepthMaterial [USE_SHADOWMAP OPAQUE DOUBLE_SIDED] and [USE_SKINNING USE_SHADOWMAP OPAQUE
+     FLIP_SIDED]), 12 of 12: something first casts a shadow with them after the press. Which meshes: UNKNOWN. No picture's size goes with them.
+  5. Buffers first given on the drawing turn (bufferData, 4 calls on the tip's turn 2): the words batch's own (MAX_UNLIT_QUADS 24, line 209), under
+     0.01 MB by the file's numbers.
+  NOT ON THE LIST BECAUSE NOT READ: which pictures the 6 + 5 + 4 texSubImage2D calls carry beyond items 1 and 2, and their MB.
+WHAT WOULD MAKE THE LIST MEASURED (lines named, not run, not begun): a9 handing back the width, height and turn it already notes for each upload.

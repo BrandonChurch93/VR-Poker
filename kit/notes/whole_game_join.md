@@ -6792,3 +6792,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   asked, no red off the list.
 - One wait cell of mine was cut off at about 3:13 PM; state read after: the tip 0743e0b4 status 0, both tops as before, root 1,788 MB, no run alive.
 - T2 6c4b7847 stays scratch, offered and laid to no one. The tip held; nothing laid. Count 33 against 36 unchanged.
+
+### 3:31:09 PM MT Dec 11 (clock read in its own step): B6547, mail (1848), the one press with the profile
+- B6547 (3:22 PM): T2 closed as a mend, NOT MET by name, stays scratch. Asked: (3) one press on the tip with the browser's own profile beside a9;
+  (4) by file, what is first uploaded or drawn after the press, with MB; (5) no row written yet. Mail by 3:50 PM.
+- Forecast and lines pushed e125a5c1 3:26:58 PM. The press 3:27:37 to 3:28:22 PM: a9's reading whole (turn 2 5,252.7 ms, second stand 3,860.7 ms, inside
+  the twelve presses' spans); THE TRACE DID NOT COME BACK (0 bytes; Tracing.start answered after 10.195 s, Tracing.end not answered in 16 s). Profile
+  NOT READ. Mailed at once (1848) 3:30 PM, commit 82a7e414. No second press without the lead's word.
+- (4) written by file; the readings hold counts and ms of uploads (under 8 ms a press on the page's thread), not sizes.
+- The tip back 3:28:23 PM, status 0, 3,913 files, root 1,787 MB. Tip held; nothing laid.
