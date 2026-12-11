@@ -1,0 +1,14 @@
+c102shares3, WORDS AND FORECAST, written 5:31:58 AM MT Dec 11 (clock read), before the run. A read at rest of c102's kept print; nothing made
+or drawn; no file changed.
+MY MISS, said first: c102shares.py and c102shares2.py split each px among three flat colours only (tooth, skin, hollow). The test draws
+  eight in the parts' picture (mouthpage lines 422 to 430, read by sed -n): skin white, tongue red, gums green, hollow blue, upper teeth
+  yellow, lower teeth cyan, any other draw magenta, none of his head black. So "the fit is the split" was said on three colours where
+  eight could stand. Mails 437 and 438 carry that.
+THE ONE CHANGE: the split of 16 samples is sought among all eight colours; for each px the tool prints how many splits give the nearest
+  sum, so that a sum two splits can give is seen as such.
+THE CHECK, seen first: flat white through the grade prints 239 219 219 within 1; if not, nothing is printed.
+FORECAST: at all 33 px the nearest sum is given by one split only, the same as c102shares2.out printed (23 px skin 16; 3 px skin 15, 14,
+  14 with upper teeth 1, 2, 2; 7 px upper teeth and hollow only). The greatest miss 0.5 or less. And of the test's own line "by parts:
+  skin 33": 33 of 33 read as all channels over 127, 7 of them with no skin sample.
+WHAT IT CANNOT SAY: a colour between two parts on one face of the head (the marks are by point) is not one of the eight; a px of such
+  a face would show as a miss. It says nothing of why a px is dark. Row 1 stays RED.
