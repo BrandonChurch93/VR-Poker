@@ -492,3 +492,25 @@ skin in all 16". I did not read it before I wrote.
 Not mailed wrong: neither the 3:56 PM nor the 4:04 PM mail
 carried the line. Set right in the one page and the state.
 Forecasts in all: 114 cells, 40 not held, 2 not judged.
+
+## No. 13: FORECAST before a read by file (4:14 PM MT)
+
+No. 13 is my line "why no fitted point stands at point 2867's
+place: which of two causes UNKNOWN" (left out, or moved by the
+lips' closing). Sought first by name in his records and my own
+(ls | rg corner_point, 2867, by_uv, left_out, dropped): one
+record, my own corner_points_at_their_place_fitted_rough.json,
+which seeks by place alone. It shows the fitted file's point of
+number 2868 at the head file's 2868's place; by file the fit
+gives new numbers to the points it keeps (fit_mouth.py 954 to
+956), so a point left out before 2868 would shift that number.
+A new reader, by file, no draw, rough 0ede6f9a against the
+join's fitted rough 6d6ee6fb (a copy): it seeks point 2867 and
+the points at its place by NUMBER and by uv.
+- W1: the head file's point 2867 is used by 1 row or more.
+- W2: the fitted point of number 2867 has 2867's own uv.
+- W3: it stands over 0.01 mm from 2867's place; my guess 0.1 to
+  3 mm.
+- W4: every number from 0 to 2867 holds the same uv in both.
+- W5: so of the two causes: moved, not left out. Which step of
+  the fit moved it the reader does not say.
