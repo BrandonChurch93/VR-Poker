@@ -1,0 +1,91 @@
+1816
+== lights made (new THREE.*Light)
+0743e0b4:src/scenes/phase0/scene.ts:354:  const lamp = new THREE.SpotLight(new THREE.Color(L.lamp.colour), L.lamp.strength, 7, THREE.MathUtils.degToRad(L.lamp.angleDegrees), L.lamp.softness, 1.6);
+0743e0b4:src/scenes/phase0/scene.ts:368:  scene.add(new THREE.HemisphereLight(new THREE.Color(L.fill.sky), new THREE.Color(L.fill.ground), L.fill.strength));
+0743e0b4:src/scenes/phase0/scene.ts:369:  const neon = new THREE.PointLight(new THREE.Color(L.neon.colour), L.neon.strength, 5, 2);
+0743e0b4:src/world/lights.ts:906:  const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(cone.angleDegrees), cone.softness, 2);
+0743e0b4:src/world/lights.ts:916:  const wide = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, 0, THREE.MathUtils.degToRad(g.lamp.wide.angleDegrees), g.lamp.wide.softness, g.lamp.wide.decay);
+0743e0b4:src/world/lights.ts:925:    const s = new THREE.SpotLight(
+0743e0b4:src/world/lights.ts:962:  const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
+0743e0b4:src/world/lights.ts:965:  const flare = new THREE.PointLight(0xff3418, 0, 6, 2);
+0743e0b4:src/world/lights.ts:967:  const fill = new THREE.HemisphereLight(new THREE.Color(g.fill.sky), new THREE.Color(g.fill.ground), 0);
+0743e0b4:src/world/lights.ts:969:  const bounce = new THREE.HemisphereLight(new THREE.Color(g.lamp.bounce.sky), new THREE.Color(g.lamp.bounce.ground), 0);
+== lights.ts lines 720-740
+  flare?: { tip: readonly [number, number, number]; level: number } | null;
+}
+export interface SeatLights {
+  top: THREE.SpotLight;
+  fill: THREE.SpotLight;
+}
+export interface WorldLights {
+  group: THREE.Group;
+  lamp: THREE.SpotLight;
+  /** Legacy wide spot (strength 0 and omitted from `group` now that `men` replaces it). */
+  wide: THREE.SpotLight;
+  /** Per-seat non-shadow men's light rig (steep overhead crown `top` + back-set chest/chin `fill`). */
+  men: Record<SeatName, SeatLights>;
+  neon: THREE.PointLight;
+  /** Struck shop flare red PointLight (0xff3418, reach 6 m, strength 1.6 * level; B4894 (4)(b)). */
+  flare: THREE.PointLight;
+  /** Shared catchlight uniforms updated by `set()` (B532; zero extra lights or draws). */
+  eyePoint: EyePointUniforms;
+  set(now: LightsNow, frame: FrameInfo): void;
+}
+
+== lights.ts 955-1010
+      fill: makeMenSpot("world.light.man-fill-vince", initMen.fill),
+    },
+    donnie: {
+      top: makeMenSpot("world.light.man-top-donnie", initMen.top, true),
+      fill: makeMenSpot("world.light.man-fill-donnie", initMen.fill),
+    },
+  } satisfies Record<SeatName, SeatLights>;
+  const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
+  neon.name = "world.light.neon";
+  neon.position.set(neonAt[0], neonAt[1], neonAt[2]);
+  const flare = new THREE.PointLight(0xff3418, 0, 6, 2);
+  flare.name = "world.light.flare";
+  const fill = new THREE.HemisphereLight(new THREE.Color(g.fill.sky), new THREE.Color(g.fill.ground), 0);
+  fill.name = "world.light.fill";
+  const bounce = new THREE.HemisphereLight(new THREE.Color(g.lamp.bounce.sky), new THREE.Color(g.lamp.bounce.ground), 0);
+  bounce.name = "world.light.lamp-bounce";
+  group.add(lamp, lamp.target, neon, fill, bounce);
+  if (g.lamp.wide.strength > 0) group.add(wide, wide.target);
+  parent.add(group);
+  const down = new THREE.Vector3();
+  const side = new THREE.Vector3();
+  const other = new THREE.Vector3();
+  const placeMenSpot = (
+    spot: THREE.SpotLight,
+    spec: MenSpotSpec,
+    restX: number,
+    restY: number,
+    restZ: number,
+    ux: number,
+    uz: number,
+    scale: number,
+  ): void => {
+    spot.position.set(restX + ux * spec.dr, restY + spec.dy, restZ + uz * spec.dr);
+    spot.target.position.set(restX + ux * spec.tr, spec.ty, restZ + uz * spec.tr);
+    spot.angle = THREE.MathUtils.degToRad(spec.angleDegrees);
+    spot.penumbra = spec.softness;
+    spot.decay = spec.decay;
+    spot.distance = 0;
+    spot.intensity = spec.strength * scale;
+  };
+  // What each man's top light's shadow map holds (the lead's B2425 (2), Dec 7, 2026): his own head and body and
+  // the things on the table (`table`'s `every <kind>` shapes: his glass at his lips shades him), and nothing else.
+  // three walks every caster for every casting light and culls by the eye's layers, so the others are left out of
+  // a top map in the shape's own shadow hooks, as the far table's caster does it (src/scenes/table/farcast.ts):
+  // after the shape's own hook before, the range is set past its end when the shadow camera is another man's top
+  // light's (three then makes no draw), and put back before the shape's own hook after. The lamp's map and the
+  // eye's own culling are not touched. Only asked for while the top lights cast (film, the lamp on).
+  const topMapSeat = new Map<THREE.Camera, SeatName>(SEAT_NAMES.map((seat) => [men[seat].top.shadow.camera, seat]));
+  const topMapHook = new WeakMap<THREE.Object3D, THREE.Object3D["onBeforeShadow"]>();
+  const holdTopMaps = (): void => {
+    let rootObj: THREE.Object3D = parent;
+    while (rootObj.parent) rootObj = rootObj.parent;
+    rootObj.traverse((o) => {
+      if (!(o as THREE.Mesh).isMesh && !(o as THREE.Points).isPoints && !(o as THREE.Line).isLine) return;
+      if (!o.castShadow || topMapHook.get(o) === o.onBeforeShadow) return;
+      let own: SeatName | null = null;

@@ -1,0 +1,53 @@
+the grade's lines taken (sum_b6435.py lines 33 to 45):
+    def s2l(c): c=np.asarray(c,float)/255.0; return np.where(c<=0.04045,c/12.92,((c+0.055)/1.055)**2.4)
+    def l2s(c): c=np.clip(np.asarray(c,float),0,1); return np.where(c<0.0031308,c*12.92,1.055*c**(1/2.4)-0.055)
+    IN=np.array([[0.59719,0.35458,0.04823],[0.07600,0.90834,0.01566],[0.02840,0.13383,0.83777]])
+    OUT=np.array([[1.60475,-0.53108,-0.07367],[-0.10208,1.10813,-0.00605],[-0.00327,-0.07276,1.07602]])
+    GAIN=np.array([1.13,0.93,0.93]); LIFT=np.zeros(3); EXPO=1.0
+    def fit(v): return (v*(v+0.0245786)-0.000090537)/(v*(0.983729*v+0.4329510)+0.238081)
+    def shown(c):  # the sampler's grade pass, curve aces, then the screen's curve; returns floats 0..255
+        c=np.maximum(np.asarray(c,float),0)*EXPO/0.6; c=np.clip(OUT@fit(IN@c),0,1); c=np.clip(c*GAIN+LIFT,0,1); return l2s(c)*255
+    def px(c): return np.floor(shown(c)+0.5).astype(int).tolist()
+full paint (0, 1, 0) by the sum shows [155.8, 220.6, 85.7] | the stills' full paint reads about (156, 221, 86)
+  the stills' full paint back in linear: [0.0, 1.011, 0.0] left over 0.953309
+
+c2_seat_r20 (504, 545) lining: plain [103, 70, 57] -> linear [0.1227, 0.0784, 0.0584]; painted [117, 164, 70] -> linear [0.1205, 0.3262, 0.0577] (left over 3.5e-10)
+   D = painted - plain = [-0.0022, 0.2478, -0.0008]
+   if 1 of 4 points turned green: those points held [0.009, 0.009, 0.003] in the plain still (can be); the other 3 hold [0.161, 0.102, 0.077] -> would show [123, 85, 71]
+   if 2 of 4 points turned green: those points held [0.004, 0.504, 0.002] in the plain still (can be); the other 2 hold [0.241, -0.348, 0.115] -> would show [147, 0, 88]
+   if 3 of 4 points turned green: those points held [0.003, 0.67, 0.001] in the plain still (can be); the other 1 hold [0.482, -1.695, 0.231] -> would show [210, 0, 137]
+   if 4 of 4 points turned green: those points held [0.002, 0.752, 0.001] in the plain still (can be)
+   by screen values, (G-R of painted - G-R of plain) / (65 - G-R of plain): 0.816
+
+c3_seat_l20 (497, 527) lining: plain [70, 41, 33] -> linear [0.0741, 0.0415, 0.0316]; painted [85, 156, 45] -> linear [0.0717, 0.291, 0.03] (left over 1.3e-10)
+   D = painted - plain = [-0.0024, 0.2495, -0.0016]
+   if 1 of 4 points turned green: those points held [0.01, 0.002, 0.006] in the plain still (can be); the other 3 hold [0.096, 0.055, 0.04] -> would show [85, 52, 41]
+   if 2 of 4 points turned green: those points held [0.005, 0.501, 0.003] in the plain still (can be); the other 2 hold [0.143, -0.418, 0.06] -> would show [103, 0, 53]
+   if 3 of 4 points turned green: those points held [0.003, 0.667, 0.002] in the plain still (can be); the other 1 hold [0.287, -1.836, 0.12] -> would show [163, 0, 91]
+   if 4 of 4 points turned green: those points held [0.002, 0.75, 0.002] in the plain still (can be)
+   by screen values, (G-R of painted - G-R of plain) / (65 - G-R of plain): 1.064
+
+c3_seat_l20 (502, 562) lining: plain [113, 80, 67] -> linear [0.1401, 0.0935, 0.0717]; painted [125, 167, 80] -> linear [0.1353, 0.341, 0.0717] (left over 5.7e-10)
+   D = painted - plain = [-0.0048, 0.2475, -0.0]
+   if 1 of 4 points turned green: those points held [0.019, 0.01, 0.0] in the plain still (can be); the other 3 hold [0.18, 0.121, 0.096] -> would show [133, 96, 83]
+   if 2 of 4 points turned green: those points held [0.01, 0.505, 0.0] in the plain still (can be); the other 2 hold [0.271, -0.318, 0.143] -> would show [157, 0, 102]
+   if 3 of 4 points turned green: those points held [0.006, 0.67, 0.0] in the plain still (can be); the other 1 hold [0.541, -1.636, 0.287] -> would show [219, 0, 153]
+   if 4 of 4 points turned green: those points held [0.005, 0.752, 0.0] in the plain still (can be)
+   by screen values, (G-R of painted - G-R of plain) / (65 - G-R of plain): 0.765
+
+c3_seat_l20 (528, 556) lower teeth: plain [177, 135, 104] -> linear [0.3175, 0.2104, 0.1262]; painted [122, 165, 72] -> linear [0.1305, 0.331, 0.06] (left over 4.1e-10)
+   D = painted - plain = [-0.187, 0.1206, -0.0662]
+   if 1 of 4 points turned green: those points held [0.748, 0.518, 0.265] in the plain still (can be); the other 3 hold [0.174, 0.108, 0.08] -> would show [129, 89, 73]
+   if 2 of 4 points turned green: those points held [0.374, 0.759, 0.132] in the plain still (can be); the other 2 hold [0.261, -0.338, 0.12] -> would show [154, 0, 91]
+   if 3 of 4 points turned green: those points held [0.249, 0.839, 0.088] in the plain still (can be); the other 1 hold [0.522, -1.676, 0.24] -> would show [216, 0, 140]
+   if 4 of 4 points turned green: those points held [0.187, 0.879, 0.066] in the plain still (can be)
+   by screen values, (G-R of painted - G-R of plain) / (65 - G-R of plain): 0.794
+
+c4_draws_seat (540, 566) lower teeth: plain [157, 119, 90] -> linear [0.2453, 0.1687, 0.1028]; painted [109, 163, 66] -> linear [0.1053, 0.3216, 0.0527] (left over 3.0e-10)
+   D = painted - plain = [-0.14, 0.1528, -0.0501]
+   if 1 of 4 points turned green: those points held [0.56, 0.389, 0.2] in the plain still (can be); the other 3 hold [0.14, 0.095, 0.07] -> would show [113, 81, 66]
+   if 2 of 4 points turned green: those points held [0.28, 0.694, 0.1] in the plain still (can be); the other 2 hold [0.211, -0.357, 0.105] -> would show [135, 0, 82]
+   if 3 of 4 points turned green: those points held [0.187, 0.796, 0.067] in the plain still (can be); the other 1 hold [0.421, -1.714, 0.211] -> would show [198, 0, 130]
+   if 4 of 4 points turned green: those points held [0.14, 0.847, 0.05] in the plain still (can be)
+   by screen values, (G-R of painted - G-R of plain) / (65 - G-R of plain): 0.893
+exit 0

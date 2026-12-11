@@ -1,0 +1,12 @@
+== polygonOffset, depthWrite, depthFunc, depthTest, transparent, alphaTest, alphaHash, renderOrder, clearDepth, layers in src (no testing): files and counts
+0743e0b4:src/shop/draw3d.ts:3
+== polygonOffset lines (cut 260)
+0743e0b4:src/shop/draw3d.ts:2065:    polygonOffset: true,
+0743e0b4:src/shop/draw3d.ts:2066:    polygonOffsetFactor: -1,
+0743e0b4:src/shop/draw3d.ts:2067:    polygonOffsetUnits: -1,
+== crack.out lines 8-12
+==== c2_seat_r20 (504, 545) lining | plain [103, 70, 57], painted [117, 164, 70] | depth of the cover 1.131 m; 0.682 px a mm there
+   covering triangles at 8 x 8 cells: 3990 (skin, 58 cells, cosine to the eye +0.38), 3989 (skin, 6 cells, cosine to the eye +0.21)
+   at 64 x 64 cells in the px (4096 cells): skin 4096; in the 3 x 3 px round it: skin 36864
+   (a) edges of the covering triangles: joined 6, open 0, doubled 0, part way 0, joined by 3 or more 0 | (b) neighbours that look away from the eye: 0 | (c) the widest gap by the doubled or part-way edges: 0.0000 px
+   (d) from the px's middle: the nearest cell with lining as the nearest face 5.36 px away at (507.31, 540.94); the nearest cell with any face but skin 5.36 px away (lining) at (507.31, 540.94); the nearest other painted px of lining in the stills 5.66 px away

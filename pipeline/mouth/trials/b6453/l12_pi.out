@@ -1,0 +1,38 @@
+== BRDF_Lambert
+shaders/ShaderChunk/common.glsl.js:103:vec3 BRDF_Lambert( const in vec3 diffuseColor ) {
+shaders/ShaderChunk/lights_physical_pars_fragment.glsl.js:558:	reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseContribution );
+shaders/ShaderChunk/lights_physical_pars_fragment.glsl.js:563:	vec3 diffuse = irradiance * BRDF_Lambert( material.diffuseContribution );
+== hemisphere irradiance
+202:	vec3 getHemisphereLightIrradiance( const in HemisphereLight hemiLight, const in vec3 normal ) {
+203-
+204-		float dotNL = dot( normal, hemiLight.direction );
+205-		float hemiDiffuseWeight = 0.5 * dotNL + 0.5;
+206-
+207-		vec3 irradiance = mix( hemiLight.groundColor, hemiLight.skyColor, hemiDiffuseWeight );
+208-
+209-		return irradiance;
+210-
+== WebGLLights hemisphere
+403-				pointLength ++;
+404-
+405:			} else if ( light.isHemisphereLight ) {
+406-
+407-				const uniforms = cache.get( light );
+408-
+409-				uniforms.skyColor.copy( light.color ).multiplyScalar( intensity );
+410-				uniforms.groundColor.copy( light.groundColor ).multiplyScalar( intensity );
+411-
+412-				state.hemi[ hemiLength ] = uniforms;
+413-
+--
+558-				pointLength ++;
+559-
+560:			} else if ( light.isHemisphereLight ) {
+561-
+== lights_fragment_begin hemi
+188-		for ( int i = 0; i < NUM_HEMI_LIGHTS; i ++ ) {
+189-
+190:			irradiance += getHemisphereLightIrradiance( hemisphereLights[ i ], geometryNormal );
+191-
+192-		}
+193-		#pragma unroll_loop_end

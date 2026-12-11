@@ -1,0 +1,9 @@
+rows of the head that no triangle holds: 68; of the 70 parted doubled rows, held by no triangle: 68; held: [1058, 3500]
+open edges of skin triangles: 300; c1 px x 451..603, y 373..596; middle inside the mouth's box (470, 505, 610, 585): 47 (x 470.6..583.8, y 505.3..540.5; the opening in c1 by the paint x 497..580, y 529..554); of those 47: on a triangle drawn from c1's eye 8, on one that looks away 39
+   the other 253 open edges: y under 505: 183; y over 585: 67; beside the box: 3
+   those in the box lie 1.245..1.311 m along the eye's axis; the cover at the 5 px lies 1.089..1.131 m
+Traceback (most recent call last):
+  File "/dev/shm/mi/b6439/where3_b6439.py", line 15, in <module>
+    for key, x, y, p in PX:
+                        ^^
+NameError: name 'PX' is not defined. Did you mean: 'P'?

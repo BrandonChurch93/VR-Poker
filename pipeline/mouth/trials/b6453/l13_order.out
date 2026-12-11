@@ -1,0 +1,29 @@
+== line 1504: the order of the snippets after the felt line
+${crownSnippet} ${rimSnippet} ${salBrowSnippet} ${vinceBrowSnippet} ${donnieBrowSnippet} ${donnieLowerLidSnippet} ${donnieForeheadKneeSnippet} ${donnieLipKneeSnippet} ${donnieHairSnippet} ${vinceMouthSnippet} ${salUpperLipSnippet} 
+== BRDF_Lambert body
+vec3 BRDF_Lambert( const in vec3 diffuseColor ) {
+
+	return RECIPROCAL_PI * diffuseColor;
+
+} // validated
+== uHeadFeltLamp set
+844:  const uHeadFeltLamp = { value: new THREE.Vector3(0, 0, 0) };
+1367:            shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
+1400:                ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);
+1405:                ? `\n  {\n    float vbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float vbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\
+1410:                ? `\n  {\n    float dbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float dbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\
+1430:              "uniform vec3 uHeadFeltLamp;",
+1498:                ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.09
+1504:              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloo
+== lamp level: presets
+0743e0b4:config/look.json:8:    "lamp": {
+0743e0b4:config/look.json:138:      "lamp": 0.04,
+0743e0b4:config/look.json:204:    "lamp": {
+0743e0b4:src/capture/presets.ts
+0743e0b4:src/capture/testing/cigarscan.ts
+0743e0b4:src/capture/testing/draws.mjs
+0743e0b4:src/capture/testing/drawwait.ts
+0743e0b4:src/capture/testing/handseconds.ts
+0743e0b4:src/capture/testing/looktick.ts
+0743e0b4:src/capture/testing/owncuts.ts
+0743e0b4:src/capture/testing/sirens.ts

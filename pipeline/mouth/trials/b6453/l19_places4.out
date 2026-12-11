@@ -1,0 +1,29 @@
+== SEAT_DIRECTIONS
+0743e0b4:src/world/look.ts:69:export const SEAT_DIRECTIONS: Record<SeatName, readonly [number, number]> = {
+0743e0b4:src/world/look.ts-70-  sal: [0, -1],
+0743e0b4:src/world/look.ts-71-  vince: [-1, 0],
+0743e0b4:src/world/look.ts-72-  donnie: [1, 0],
+0743e0b4:src/world/look.ts-73-};
+0743e0b4:src/world/look.ts-74-
+== placeMenSpot
+977:  const placeMenSpot = (
+978-    spot: THREE.SpotLight,
+979-    spec: MenSpotSpec,
+980-    restX: number,
+981-    restY: number,
+982-    restZ: number,
+983-    ux: number,
+984-    uz: number,
+985-    scale: number,
+986-  ): void => {
+987-    spot.position.set(restX + ux * spec.dr, restY + spec.dy, restZ + uz * spec.dr);
+988-    spot.target.position.set(restX + ux * spec.tr, spec.ty, restZ + uz * spec.tr);
+989-    spot.angle = THREE.MathUtils.degToRad(spec.angleDegrees);
+== layout neon
+355:export const neon = {
+356-  at: [1.27, 1.83, shell.zBack - t - door.alcoveDepth + 0.03] as Vec3,
+357-  size: [0.62, 0.24, 0.03] as Vec3,
+358-  colour: 0xff4fa8,
+359-  read: "MEASURED on the copy of V1, second job, Dec 2, 2026, with the camera of views.V1: the tube's left end is at 0.61 of the picture's width and it runs right until the frame hides it at 0.68;
+== the room's json: neon at, lamp pivot
+0743e0b4:config/look.json:101:    "neon": {

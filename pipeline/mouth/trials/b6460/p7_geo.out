@@ -1,0 +1,26 @@
+== sheetdraw_b6374.mjs lines 75-99 (cut 520)
+  // the paints (hidden) and the aim
+  rec.setup = await page.evaluate(({ parts }) => {
+    const { head, root } = window.__b6374, g = head.geometry, key = Object.keys(g.attributes).find((k) => /^_?part$/i.test(k)); if (!key) return { error: "the page keeps no part attribute" };
+    const pa = g.attributes[key], pos = g.attributes.position, idx = g.index, cnt = idx ? idx.count : pos.count, part = new Int32Array(pa.count), rows = {};
+    for (let i = 0; i < pa.count; i++) { part[i] = Math.round(pa.getX(i)); rows[part[i]] = (rows[part[i]] || 0) + 1; }
+    const tri = {}, tris = {}; let all = 0, mixed = 0, mixedWithTheMouth = 0; for (const [k] of parts) tri[k] = [];
+    for (let t = 0; t + 2 < cnt; t += 3) { const a = idx ? idx.getX(t) : t, b = idx ? idx.getX(t + 1) : t + 1, c = idx ? idx.getX(t + 2) : t + 2; all += 1;
+      if (part[a] === part[b] && part[b] === part[c]) { tris[part[a]] = (tris[part[a]] || 0) + 1; if (tri[part[a]]) tri[part[a]].push(a, b, c); }
+      else { mixed += 1; if ([part[a], part[b], part[c]].some((p) => p >= 1 && p <= 5)) mixedWithTheMouth += 1; } }
+    let Basic = null; root.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m && m.isMeshBasicMaterial && !Basic) Basic = m.constructor; });
+    if (!Basic) return { error: "the page's scene holds no MeshBasicMaterial to take the class from" };
+    const hm = Array.isArray(head.material) ? head.material[0] : head.material, over = {};
+    for (const [k] of parts) { if (!tri[k].length) continue;
+      const mat = new Basic({ color: 0x00ff00 }); mat.toneMapped = false; mat.fog = false; mat.side = hm.side; mat.polygonOffset = false;
+      const geo = new g.constructor(); for (const [n, a] of Object.entries(g.attributes)) geo.setAttribute(n, a);
+      geo.morphAttributes = g.morphAttributes; geo.morphTargetsRelative = g.morphTargetsRelative; geo.setIndex(tri[k]);
+      const o = new head.constructor(geo, mat); o.name = `b6374_part_${k}_flat`; o.morphTargetInfluences = head.morphTargetInfluences; o.morphTargetDictionary = head.morphTargetDictionary;
+      o.renderOrder = head.renderOrder + 1; o.frustumCulled = false; if (head.isSkinnedMesh) o.bind(head.skeleton, head.bindMatrix); o.visible = false; head.add(o); over[k] = o; }
+    window.__b6374.over = over;
+    let sx = 0, sy = 0, sz = 0, n = 0; for (let i = 0; i < pos.count; i++) if (part[i] === 1 || part[i] === 2) { sx += pos.getX(i); sy += pos.getY(i); sz += pos.getZ(i); n += 1; }
+    if (!n) return { error: "no row of part 1 or 2" };
+    head.updateWorldMatrix(true, false);
+    const V3 = head.position.constructor, mid = [sx / n, sy / n, sz / n], v = (x, y, z) => head.localToWorld(new V3(x, y, z));
+    const aim = v(mid[0], mid[1], mid[2]), ahead = v(mid[0], mid[1], mid[2] + 1).sub(aim), scale = ahead.length(); ahead.normalize();
+    const r4 = (q) => [q.x, q.y, q.z].map((x) => Number(x.toFixed(4))), deg = (r) => Number(((r * 180) / Math.PI).toFixed(2));

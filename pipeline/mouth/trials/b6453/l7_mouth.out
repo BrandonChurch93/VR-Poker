@@ -1,0 +1,48 @@
+== lines with vMouthInside|vMouthTeeth|mouthBox|headHasOwnMouthShade|mouthInside in lights.ts
+51:  readonly mouthBox: readonly [number, number, number, number, number, number];
+139:    mouthBox: [0.0, -0.072, 0.048, 0.058, 0.032, 0.075],
+155:    mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
+168:    mouthBox: [0.0, -0.084, 0.010, 0.036, 0.012, 0.018],
+806: * B3284 (2): Agreed glTF extras field (`extras.mouthInside` -> `userData.mouthInside`)
+811:export const headHasOwnMouthShade = (head: THREE.Object3D): boolean =>
+812:  Boolean(head.userData?.mouthInside || head.parent?.userData?.mouthInside);
+1344:          const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
+1349:          // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
+1352:            !headHasOwnMouthShade(m) &&
+1381:              ...(vinceMouthOn ? ["attribute float _part;", "varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+1388:              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));${donnieHairMaskOn ? "\n  vHeadLocalPos = transformed;" : ""}${vinceMouthOn ? "\n  vMouthTeeth = (_part > 0.5 && _part < 2.5) ? 1.0 : 0.0;\n  vMouthInside = (_part > 2.5 && _part < 5.5) ? 1.0 : 0.0;" : ""}\n}`,
+1436:              ...(vinceMouthOn ? ["varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+1457:                        "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside)));",
+1494:              ? `\n  {\n    float vmScale = mix(1.0, 0.11, step(0.99, vMouthInside));\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n    reflectedLight.directSpecular *= vmScale;\n    reflectedLight.indirectSpecular *= vmScale;\n  }`
+== Vince's spec in MEN_SKIN_GRADE
+  vince: {
+    // B4680 (m364 Lot B): drop Vince cheek redness and match copy hue/sat/R/G/R/B on both tiers.
+    grade: [0.38, 0.84, 1.11],
+    roughMin: 0.95,
+    feltStrength: 0.419,
+    feltStrengthFilm: 0.533,
+    feltLo: -0.24,
+    feltHi: 0.52,
+    shadowHi: 0.36,
+    shadowLo: 0.02,
+    downCap: 0.42,
+    pitchFade: 0.85,
+    crownSoftCap: 0,
+    feltFloor: 0.55,
+    mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
+  },
+  donnie: {
+    grade: [1.92, 2.48, 2.28],
+    roughMin: 0.91,
+    feltStrength: 0.14,
+    feltLo: 0.20,
+    feltHi: 0.64,
+    shadowHi: 0.24,
+    shadowLo: 0.015,
+    downCap: 0.55,
+    pitchFade: 0.85,
+    crownSoftCap: 0,
+    mouthBox: [0.0, -0.084, 0.010, 0.036, 0.012, 0.018],
+  },
+};
+

@@ -1,0 +1,52 @@
+== lights.ts 900-923, 946-966
+  let salHandTaggedCount = 0;
+  let salHandScanCalls = 0;
+  const uSalHandTint = { value: 0 };
+  const group = new THREE.Group();
+  group.name = "world.lights";
+  const cone = liveLampCone(g.lamp);
+  const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(cone.angleDegrees), cone.softness, 2);
+  lamp.name = "world.light.lamp";
+  lamp.castShadow = true;
+  lamp.shadow.mapSize.set(g.lamp.shadowMapPx, g.lamp.shadowMapPx);
+  lamp.shadow.bias = g.lamp.shadowBias;
+  lamp.shadow.normalBias = g.lamp.shadowNormalBias;
+  lamp.shadow.focus = cone.shadowFocus;
+  lamp.shadow.radius = g.lamp.shadowRadius;
+  lamp.shadow.camera.near = 0.05;
+  lamp.shadow.camera.far = g.lamp.reachM;
+  const wide = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, 0, THREE.MathUtils.degToRad(g.lamp.wide.angleDegrees), g.lamp.wide.softness, g.lamp.wide.decay);
+  wide.name = "world.light.lamp-wide";
+  wide.castShadow = false;
+  const topShadowCfg = (
+    look.lightGroups.lamp.men.top as {
+      shadow?: { mapPx: number; bias: number; normalBias: number; radius: number; nearM: number; farM: number; intensity: number };
+    }
+  ).shadow;
+  };
+  const initMen = menRigConfig();
+  const men = {
+    sal: {
+      top: makeMenSpot("world.light.man-top-sal", initMen.top, true),
+      fill: makeMenSpot("world.light.man-fill-sal", initMen.fill),
+    },
+    vince: {
+      top: makeMenSpot("world.light.man-top-vince", initMen.top, true),
+      fill: makeMenSpot("world.light.man-fill-vince", initMen.fill),
+    },
+    donnie: {
+      top: makeMenSpot("world.light.man-top-donnie", initMen.top, true),
+      fill: makeMenSpot("world.light.man-fill-donnie", initMen.fill),
+    },
+  } satisfies Record<SeatName, SeatLights>;
+  const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
+  neon.name = "world.light.neon";
+  neon.position.set(neonAt[0], neonAt[1], neonAt[2]);
+  const flare = new THREE.PointLight(0xff3418, 0, 6, 2);
+  flare.name = "world.light.flare";
+== callers of buildLights
+0743e0b4:src/scenes/room/shapes.ts:378:  const lights = buildLights(stage.scene, [neon.at[0], neon.at[1], neon.at[2]]);
+0743e0b4:src/scenes/sal/built/bench.page.ts:41:const lights = buildLights(scene, neonAt);
+0743e0b4:src/world/HANDOVER.md:828:- `src/world/lights.ts`: `buildLights(parent, neonAt)`: the lamp (spot, one 2048 px shadow), the neon (point), the fill and a
+== neonReachLit, lamp place, seat places
+1078:    const neonReachLit = typeof (g.neon as { reachWhenLitM?: number }).reachWhenLitM === "number"

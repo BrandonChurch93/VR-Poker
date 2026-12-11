@@ -1,0 +1,19 @@
+== lights.ts 1040-1080 (positions)
+1:    const dz = now.bulb[2] - now.pivot[2];
+4:    // The bulb is a small ball, not a point: each sample of a frame lights from another spot of it, so the edge of
+10:    lamp.position.set(now.bulb[0], now.bulb[1], now.bulb[2]).addScaledVector(side, Math.cos(turn) * out).addScaledVector(other, Math.sin(turn) * out);
+11:    lamp.target.position.copy(lamp.position).add(down);
+22:    wide.position.copy(lamp.position);
+23:    wide.target.position.copy(lamp.target.position);
+30:    for (const seat of SEAT_NAMES) {
+31:      const [ux, uz] = SEAT_DIRECTIONS[seat];
+32:      const swingGain = menSwingGain(now.bulb, now.pivot, seat, menCfg.swing);
+== neon.at in shapes.ts
+136:export const LIGHT_MAP: { readonly lamp: number; readonly neon: number; readonly fill: number } = groupGains();
+302:    neonAt: { value: new THREE.Vector3(neon.at[0], neon.at[1], neon.at[2]) },
+375:  bakedUniforms.uTube.value.set(neon.at[0], neon.at[1], neon.at[2]);
+378:  const lights = buildLights(stage.scene, [neon.at[0], neon.at[1], neon.at[2]]);
+530:  // Pass 5 / M163 Point 5: Brushed-steel wall-phone cradle hooks & bottom cord grommet (baked lightmap UV blocks live neon at ?lamp=0).
+575:  const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]], builtCigarTip());
+== neon at / seats in config
+config/look.json config/showcase.json 

@@ -1,0 +1,18 @@
+== src files whose text moves a point in a shader: count of such lines a file
+0743e0b4:src/core/instances.ts:4
+0743e0b4:src/core/sampler.ts:1
+0743e0b4:src/faces/strand-tile.ts:1
+0743e0b4:src/scenes/phase0/scene.ts:1
+0743e0b4:src/scenes/room/fan.ts:5
+0743e0b4:src/scenes/room/lamp.ts:1
+0743e0b4:src/scenes/room/shapes.ts:4
+0743e0b4:src/scenes/room/surfaces.ts:5
+0743e0b4:src/scenes/table/draw.ts:6
+0743e0b4:src/shop/pieces3d.ts:1
+0743e0b4:src/shop/roughthing.ts:5
+0743e0b4:src/world/lights.ts:1
+0743e0b4:src/world/materials.ts:2
+0743e0b4:src/world/smoke.ts:2
+== those lines in src/world/lights.ts (cut 420)
+0743e0b4:src/world/lights.ts:1184:              vs = injectBlockOnce(vs, "#include <begin_vertex>", "world.lights:handFillV", "vHandPart = _part;");
+== who writes morphTargetInfluences (any write)

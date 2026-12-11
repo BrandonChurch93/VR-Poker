@@ -1,0 +1,9 @@
+route: official release build
+version: 5.3.0
+archive: blender-5.3.0-linux-x64.tar.xz
+from: https://mirrors.ocf.berkeley.edu/blender/release
+sha256: dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05 (pinned in install.sh)
+download bytes: 406944100
+unpacked bytes: 1292442515
+seconds: download 44.4, checksum 1.0, unpack 13.1, total 58.5
+missing system libraries (ldd): none

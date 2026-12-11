@@ -1,0 +1,9 @@
+doubled rows over 0.001 mm apart as posed: 70, all skin: True; places they share at rest: 2
+   place at rest [0.0563, 0.0271, 0.024] (head's file frame, m): rows 1058..3500 (2 rows); apart as posed 0.792 mm; c1 px x 583.3..583.3, y 446.5..447.0; triangles that hold one of them 8, wholly of them 0; of those 8: drawn from c1's eye 8, by part skin 8
+      those triangles' area at rest: sum 77.08 mm2, greatest 21.141; as posed: sum 90.29 mm2, greatest 23.607; with no area at rest (under 0.001 mm2) 2, of them with area as posed 2
+   place at rest [-0.002, -0.1926, -0.1072] (head's file frame, m): rows 6090..6157 (68 rows); apart as posed 4.194 mm; c1 px x 525.6..528.2, y 593.0..594.0; triangles that hold one of them 0, wholly of them 0; of those 0: drawn from c1's eye 0, by part 
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/usr/local/lib/python3.14/site-packages/numpy/_core/_methods.py", line 41, in _amax
+    return umr_maximum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation maximum which has no identity

@@ -1,0 +1,34 @@
+before: root 758 MB at 1:50 PM
+nothing runs from them: blender 0, chrom 0
+aptree against the manifest: 15 OK of 15 (a copy of references/approved, remade by cp)
+route: official release build
+version: 5.3.0
+archive: blender-5.3.0-linux-x64.tar.xz
+from: https://mirrors.ocf.berkeley.edu/blender/release
+sha256: dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05 (pinned in install.sh)
+download bytes: 406944100
+unpacked bytes: 1292442515
+seconds: download 44.4, checksum 1.0, unpack 13.1, total 58.5
+chromium-1255 chromium_headless_shell-1255 ffmpeg-1013 
+73:    "playwright-core": "1.65.2",
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R4 F1 - 2400x1792.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R4 V1 - 2720x1530.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R4 F2 - 2400x1792.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R4 V3 - 2720x1530.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R5 H3 - 2752x1536.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R5 H4 - 2752x1536.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/MANIFEST.sha256': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R4 V2 - 2720x1530.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R4 T - 2720x1530.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R4 P3 - 2400x1792.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R5 H5 - 2720x1530.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R4 L - 2400x1792.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R4 F3 - 2400x1792.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R4 P2 - 2400x1792.png': Permission denied
+rm: cannot remove '/tmp/aptree/references/approved/VR Poker - R4 P1 - 2400x1792.png': Permission denied
+freed /tmp/aptree: exit 1
+freed .tools/blender: exit 0
+freed chromium-1255: exit 0
+after: root 2426 MB
+approved untouched: status lines 0, 15 OK; tree lines 0

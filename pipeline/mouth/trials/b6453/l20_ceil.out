@@ -1,0 +1,11 @@
+men's top spot, swing gain 0.45    before 0.888  after the 0.11 0.0977  alone vs foot 0.072: over  vs 0.278 ([9,0,0]): under
+men's top spot, swing gain 1       before 1.974  after the 0.11 0.2171  alone vs foot 0.072: over  vs 0.278 ([9,0,0]): under
+men's top spot, swing gain 1.35    before 2.664  after the 0.11 0.2931  alone vs foot 0.072: over  vs 0.278 ([9,0,0]): over
+men's fill spot, swing gain 0.45   before 0.269  after the 0.11 0.0296  alone vs foot 0.072: under  vs 0.278 ([9,0,0]): under
+men's fill spot, swing gain 1      before 0.598  after the 0.11 0.0658  alone vs foot 0.072: under  vs 0.278 ([9,0,0]): under
+men's fill spot, swing gain 1.35   before 0.808  after the 0.11 0.0889  alone vs foot 0.072: over  vs 0.278 ([9,0,0]): under
+lamp's spot at 1.0 m               before 1.307  after the 0.11 0.1438  alone vs foot 0.072: over  vs 0.278 ([9,0,0]): under
+lamp's spot at 1.5 m               before 0.581  after the 0.11 0.0639  alone vs foot 0.072: under  vs 0.278 ([9,0,0]): under
+every light at once at full facing, swing 1.35, lamp's spot at 1 m, hemispheres at normal y +1 (cannot all hold at one face): before 5.223, after 0.5745
+top (swing 1) + fill (swing 1) + hemispheres at y -0.25: before 2.740, after 0.3014
+neon: at x 1.27, y 1.83 (src/scenes/room/layout.ts line 356); Vince's spots aim at x = rest - 0.88 (SEAT_DIRECTIONS vince [-1, 0], tr 0.88); if rest x is 0 the head is 2.15 m from the neon in x alone, over its lit reach 1.65 m -> its term is exactly 0 at lamp level 1 or more

@@ -1,0 +1,52 @@
+== api.ts: still and the frame's options (cut 260)
+22:import { lensForEyes } from "./focus";
+97:  /** B2523 (3): defaults to false so live animation-loop frames omit the 1 px gl.readPixels sync stall; capture and still() always keep it. */
+167:  // B767 (2): the flat-screen canvas only receives the final graded fullscreen quad (samples are paid for once
+168:  // inside Sampler's msaaSample target, never twice on the default framebuffer).
+279:  let last = { calls: 0, triangles: 0, points: 0, lines: 0, samples: 0, geometries: 0, textures: 0, programs: 0 };
+327:      g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions, wristsBefore: night.wristsBefore() });
+329:      sampler.setSize(width, height);
+332:        await sampler.compileAsync(g.scene, g.camera, tier === "rough" ? config.tiers.rough.samples : 0);
+345:  const count = (samples: number, sync = true) => {
+347:    // B2523 (3): omitted on live animation-loop frames alone; capture frames and still() keep it.
+350:    last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 };
+353:  /** Draws one frame of the game: every system's draw() for every sample, each at its place in the open shutter. */
+366:    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+367:    const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
+368:    const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
+374:    sampler.setSize(width, height);
+376:    sampler.render({
+379:      samples,
+380:      msaaSamples,
+382:      lens: named ? look.lens : lensForEyes(world, look.lens),
+383:      rotate: [valueAt(world.seed, 31, turn), valueAt(world.seed, 32, turn), valueAt(world.seed, 33, turn)],
+384:      beforeSample:
+385:        samples > 1
+386:          ? ({ shutter }) => {
+388:              g.draw(drawWorld, { ...info, shutter, wristsBefore: game.wristsBefore });
+398:    count(samples, sync);
+403:   * for the game's camera and sets them from the headset's pose in room space). One sample, no lens and no
+404:   * shutter: the tone curve, the exposure and the grade's gain, lift and saturation run at the end of every
+411:    g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions, wristsBefore: night?.wristsBefore() });
+417:    last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples: 1, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 };
+420:  /** Draws one frame: the men at the whole tick, everything else spread over the open shutter. */
+452:    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+453:    const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
+454:    const open = look.shutterFraction * ticksPerFrame(clock);
+456:    sampler.setSize(width, height);
+458:    sampler.render({
+461:      samples,
+462:      msaaSamples,
+464:      lens: look.lens,
+465:      rotate: [valueAt(useSeed, 31, frame), valueAt(useSeed, 32, frame), valueAt(useSeed, 33, frame)],
+== look.json: samples, lens, shutter, msaa by tier (cut 200)
+5:  "shutterFraction": 0.5,
+6:  "shutterNote": "The share of a drawn frame's time the film shutter is open (0.5 is the usual half-open film shutter). The tier's samples are spread over it for hands, loose things, smoke and light
+22:      "sourceRadiusM": 0.03,
+194:  "lens": {
+195:    "radiusM": 0.0015,
+196:    "focusM": 1.25,
+229:      "rough": 512,
+231:      "film": 1024
+891:    "ballRadiusM": 0.09,
+892:    "clothRadiusM": 0.055,

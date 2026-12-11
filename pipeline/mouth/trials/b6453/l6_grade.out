@@ -1,0 +1,134 @@
+== lights.ts 120-135 (MEN_SKIN_GRADE)
+  yLo: -0.020,
+  yHi: -0.011,
+  yTopLo: 0.005,
+  yTopHi: 0.012,
+  zLo: -0.012,
+  zHi: 0.008,
+  upLo: -0.05,
+  upHi: 0.28,
+} as const;
+
+/**
+ * B4326 (1) (m322 Lot A, k040_p15): forehead-gated soft highlight knee on Donnie's head.
+ * Strictly gated by vHeadRestPos.y in [0.022, 0.038] so cheeks, mouth, jaw, and lower face stay 0-px untouched.
+ */
+export const DONNIE_FOREHEAD_KNEE = {
+  yLo: 0.022,
+  yHi: 0.038,
+  knee: 0.40,
+  slope: 1.5,
+} as const;
+
+/** B1570 (4) / B1615 (4): RGB direct+indirect multiplier on Donnie's hair (film donnie_clay_hair & rough hair mask). */
+export const DONNIE_HAIR_HUE_SCALE: readonly [number, number, number] = [0.695, 1.5, 2.08];
+
+/** B1570 (5) / B1615 (5): lamp-scaled warm indirect fill on Donnie's shadowed upper neck (donnie_clay_skin). */
+export const DONNIE_NECK_FILL_STRENGTH = 0.4;
+
+export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkinGradeSpec>> = {
+  sal: {
+    grade: [1.56, 1.82, 1.72],
+    roughMin: 0.96,
+    feltStrength: 0.19,
+    feltLo: -0.24,
+    feltHi: 0.52,
+    shadowHi: 0.30,
+    shadowLo: 0.02,
+== lights.ts 1325-1420
+      uHandFillColor.value.set(0, 0, 0);
+      HELD_CARD_FILL_UNIFORM.value.set(0, 0, 0);
+      HELD_CARD_FILL_YOU_UNIFORM.value.set(0, 0, 0);
+    }
+    if (headFeltTaggedCount < 3 && (headFeltScanCalls < 4 || headFeltScanCalls % 30 === 0)) {
+      const t0 = typeof performance !== "undefined" ? performance.now() : 0;
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh || o.name !== "head") return;
+        const m = o as THREE.Mesh;
+        const manKey = manKeyOfHead(m);
+        const skinSpec = manKey ? MEN_SKIN_GRADE[manKey] : undefined;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || headFeltSeen.has(mat) || !skinSpec) continue;
+          headFeltSeen.add(mat);
+          headFeltTaggedCount++;
+          const [gr, gg, gb] = skinSpec.grade;
+          const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
+          const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
+          const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
+          const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
+          // B3284 (2): Vince's mouth-inside switch lands ON for the game's own mouth and stays OFF
+          // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
+          const vinceMouthOn =
+            manKey === "vince" &&
+            !headHasOwnMouthShade(m) &&
+            Boolean(m.geometry?.getAttribute("_part"));
+          // B4915 (1): rough-only dark lid-crease red clamp over placed pair be506651 (0 film change, 0 rough change outside lid box).
+          const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+          const skinGradeOn = !MEN_GRADE_OFF;
+          const headFeltStrength =
+            frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
+              ? skinSpec.feltStrengthFilm
+              : skinSpec.feltStrength;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () =>
+            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
+            if (salRimOn) shader.uniforms.uSalRimColor = uSalRimColor;
+            if (manKey === "sal") shader.uniforms.uSalBrowBandStrength = uSalBrowBandStrength;
+            if (manKey === "donnie") shader.uniforms.uDonnieLowerLidGain = uDonnieLowerLidGain;
+            if (wrapBase > 0) shader.uniforms.uHeadWrapScale = uHeadWrapScale;
+            if (donnieHairMaskOn) shader.uniforms.uDonnieHairGain = uDonnieHairGain;
+            const headVDecls = [
+              "varying vec3 vHeadFeltWorldPos;",
+              "varying vec3 vHeadFeltWorldNormal;",
+              "varying float vHeadFeltBackPitch;",
+              "varying float vHeadFeltObjNormalY;",
+              "varying float vHeadOriginWorldX;",
+              "varying vec3 vHeadRestPos;",
+              ...(donnieHairMaskOn ? ["varying vec3 vHeadLocalPos;"] : []),
+              ...(vinceMouthOn ? ["attribute float _part;", "varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+            ];
+            let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", headVDecls);
+            vs = injectBlockOnce(
+              vs,
+              "#include <worldpos_vertex>",
+              "world.lights:headSkinV",
+              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(mo
+            );
+            shader.vertexShader = vs;
+            const crownSnippet =
+              skinGradeOn && skinSpec.crownSoftCap > 0
+                ? `\n  {\n    float crUp = smoothstep(-0.08, 0.24, hfN.y);\n    vec3 crTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;\n    float crY = dot(crTot, vec3(0.2126, 0.7152, 0.0722));\n    if (crUp > 0.001 && crY > 0.30) {\n     
+                : "";
+            const rimSnippet = salRimOn
+              ? `\n  {\n    float srDir = smoothstep(0.42, 0.85, dot(hfN, normalize(vec3(0.95, 0.04, 0.22))));\n    float srFres = pow(1.0 - clamp(abs(normal.z), 0.0, 1.0), 3.5);\n    float srUp = smoothstep(-0.45, 0.10, hfN.y);\n    float srSide = smoothstep(
+              : "";
+            const salBrowSnippet =
+              manKey === "sal"
+                ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(0.068, 0.095, abs(vHeadRestPos
+                : "";
+            const [vtr, vtg, vtb] = VINCE_BROW_BAND_TINT;
+            const vinceBrowSnippet =
+              manKey === "vince"
+                ? `\n  {\n    float vbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float vbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float vbX = 1.0 - smoothstep(0.070, 0.102, abs(vHeadRestPos.
+                : "";
+            const [dtr, dtg, dtb] = DONNIE_BROW_BAND_TINT;
+            const donnieBrowSnippet =
+              manKey === "donnie"
+                ? `\n  {\n    float dbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float dbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float dbX = 1.0 - smoothstep(0.070, 0.102, abs(vHeadRestPos.
+                : "";
+            const dl = DONNIE_LOWER_LID_LAUGH_SHADE;
+            const donnieLowerLidSnippet =
+              manKey === "donnie"
+                ? `\n  if (uDonnieLowerLidGain > 0.0001) {\n    float dlX = smoothstep(${dl.xLo.toFixed(3)}, ${dl.xHi.toFixed(3)}, abs(vHeadRestPos.x)) * (1.0 - smoothstep(${dl.xOutLo.toFixed(3)}, ${dl.xOutHi.toFixed(3)}, abs(vHeadRestPos.x)));\n    float dlY 
+                : "";
+            const dfhk = DONNIE_FOREHEAD_KNEE;
+            const donnieForeheadKneeSnippet =
+              manKey === "donnie"
+                ? `\n  {\n    float dfhM = smoothstep(${dfhk.yLo.toFixed(3)}, ${dfhk.yHi.toFixed(3)}, vHeadRestPos.y);\n    vec3 dfhTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular;\n    float dfhPeak = max(df

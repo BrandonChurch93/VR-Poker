@@ -1,0 +1,36 @@
+== lights.ts 1500-1560 (cut 900)
+1:            fs = injectBlockOnce(
+3:              "#include <lights_fragment_end>",
+4:              "world.lights:headSkinLight",
+5:              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.toFixed(3)}, 1.0, smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt)))` : `smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt))`};\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.
+7:            if (wrapBase > 0 && !fs.includes("/* world.lights:headSkinWrap */")) {
+9:                "#include <lights_physical_pars_fragment>",
+12:                  "/* world.lights:headSkinWrap */\n\tfloat hw = HEAD_WRAP_W * uHeadWrapScale;\n\tfloat dotNLWrap = clamp( ( dot( geometryNormal, directLight.direction ) + hw ) / ( ( 1.0 + hw ) * ( 1.0 + hw ) ), 0.0, 1.0 );\n\treflectedLight.directDiffuse += ( hw > 0.0 ? ( dotNLWrap * directLight.color ) : irradiance ) * BRDF_Lambert( material.diffuseContribution );",
+60:            let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", [
+== makeMenSpot 924-946
+  const makeMenSpot = (name: string, spec: MenSpotSpec, withShadow = false): THREE.SpotLight => {
+    const s = new THREE.SpotLight(
+      new THREE.Color(g.lamp.colour),
+      0,
+      0,
+      THREE.MathUtils.degToRad(spec.angleDegrees),
+      spec.softness,
+      spec.decay,
+    );
+    s.name = name;
+    s.castShadow = false;
+    if (withShadow && topShadowCfg) {
+      s.shadow.mapSize.set(topShadowCfg.mapPx, topShadowCfg.mapPx);
+      s.shadow.bias = topShadowCfg.bias;
+      s.shadow.normalBias = topShadowCfg.normalBias;
+      s.shadow.radius = topShadowCfg.radius;
+      s.shadow.intensity = topShadowCfg.intensity;
+      s.shadow.camera.near = topShadowCfg.nearM;
+      s.shadow.camera.far = topShadowCfg.farM;
+    }
+    group.add(s, s.target);
+    return s;
+  };
+== neonAt, lamp level
+814:export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, number, number]): WorldLights => {
+964:  neon.position.set(neonAt[0], neonAt[1], neonAt[2]);

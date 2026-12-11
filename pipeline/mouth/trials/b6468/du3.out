@@ -1,0 +1,44 @@
+== /tmp/wt31v: HEAD b09bcdfe5, on a remote branch:   origin/agent/b3119-vince-mouth-trial   origin/agent/faces-b3829-sal-laugh , changed or untracked lines: 8532, ignored: 0
+ D "audio/music/source/Apero Hour.mp3"
+ D "audio/music/source/In Your Arms.mp3"
+ D "audio/music/source/Last Kiss Goodnight.mp3"
+ D "audio/music/source/Niles Blues.mp3"
+ D "audio/music/source/Two Finger Johnny.mp3"
+ D audio/sfx/cuts/ball.floor.piece1.wav
+lrwxrwxrwx 2 user user 42 Dec  6 19:32 /tmp/wt31v/node_modules -> /home/user/workspace/VR-Poker/node_modules
+== /tmp/wtfit: HEAD e07e39699, on a remote branch:   origin/agent/faces-b3829-sal-laugh   origin/agent/mouth-bake-no-hollow , changed or untracked lines: 17570, ignored: 1
+ D audio/FORMAT.json
+ D audio/LEDGER.csv
+ D "audio/music/source/Apero Hour.mp3"
+ D "audio/music/source/In Your Arms.mp3"
+ D "audio/music/source/Last Kiss Goodnight.mp3"
+ D "audio/music/source/Niles Blues.mp3"
+== /tmp/wtsr1: HEAD 7076a4db7, on a remote branch:   origin/agent/mouth-inside-fit-b3852 , changed or untracked lines: 1, ignored: 1
+?? node_modules
+!! pipeline/mouth/__pycache__/
+lrwxrwxrwx 1 user user 42 Dec  9 09:54 /tmp/wtsr1/node_modules -> /home/user/workspace/VR-Poker/node_modules
+== wt26 node_modules is: lrwxrwxrwx 2 user user 42 Dec  6 19:32 /tmp/wt26/node_modules -> /home/user/workspace/VR-Poker/node_modules
+== c79 three is: /dev/shm/c79/node_modules/three -> /home/user/workspace/VR-Poker/node_modules/three
+== /tmp/vinB: VT81.out VT82n VT90L VT90R VT90Rc bake78.done bake78.out bake78.sh blocks cornernow.vt78.txt cornerprobe.vt78.txt cornerzones.vt78.txt 
+== /tmp/salB: SR1 ctl ctl.out draw.SR1.txt draw.SR1flap.txt draw.done draw.out draw.sh draw2.done draw2.out draw2.sh fit.sh 
+== /tmp/mi: Achk.log Fchk.log H0.rough.done H1.rough.done H2.rough.done H3.rough.done K4L.txt P10.film.done P10.rough.done P11.film.done P11.rough.done P11a.rough.done 
+== /tmp/mouth-proof: b4787 b4829 grid.jpg grid2.jpg sal.log sal231 sal_c2df.done sal_c2df.log sal_c2df9bc86.jpg sal_f1533240d.jpg vin85 vparts 
+== /tmp/aptree: references 
+== how Blender and the browser are fetched, by the repo's own lines
+kit/PROGRESS.md
+pipeline/blender/README.md
+pipeline/blender/donnie/make_body.sh
+pipeline/blender/hands/make_hands.sh
+pipeline/blender/install.sh
+pipeline/blender/look/HANDOVER.md
+kit/PROGRESS.md:353:  - What failed there: `download.blender.org` answers 403 to the cloud machines, so the script falls back to the mirrors blender.org lists and pins a checksum that four mirrors agr
+kit/PROGRESS.md:2106:Dec 2, 2026, 9:56 AM MT, what came in since 9:33 (each STATED by its owner unless said). THE LEAD, MEASURED: join 29's checks on `1a4ac866` (B150): tsc, guardtone, mouthguard, thr
+pipeline/blender/README.md:65:| Route that worked | The official release build `blender-5.3.0-linux-x64.tar.xz`, fetched from a mirror blender.org lists, because download.blender.org itself answered 4
+pipeline/blender/README.md:205:1. download.blender.org refused this machine. `curl` got HTTP 403 and a "Just a moment..." page for the folder listing, the archive and the `.sha256` file, with curl's o
+pipeline/blender/install.sh:9:# Order of sources: download.blender.org first (the official site), then the
+pipeline/blender/install.sh:24:# (406,944,100 bytes) equals the size in download.blender.org's own listing.
+5.3
+INSTALLED.txt
+blender
+blender-launcher
+blender-symbolic.svg

@@ -1,0 +1,41 @@
+apart_b6428.py | head /dev/shm/mi/b6374/draw/vince_tip.rough.glb sha256 cf2fda54cd2315dc, 7,439 rows, 12,646 triangles; triangles a part by the drawer's rule: skin 6795, upper teeth 818, lower teeth 818, tongue 62, gums 525, lining 804, hair 2314, brow 59, seam 451 (the drawer printed painted {'1': 818, '2': 818, '3': 62, '4': 525, '5': 804})
+crack_b6439.py | head /dev/shm/mi/b6374/draw/vince_tip.rough.glb; rows 7,439; triangles 12,646; the lean +0.25 degrees as fitted by B6428
+(b) the material's own line in the head file: material 0 'clay_head': 'doubleSided' is not written (glTF: one side); alphaMode not written (opaque); the drawer printed headSide 0 (0 is the front side alone)
+(b) the lay of B6428 draws one side alone: apart_b6428.py line 25, 'if abs(den) < 1e-12 or den >= 0: continue'; so a face that looks away was never counted as cover
+rows that share a place at rest with another row (within 0.001 mm): 1,518 of 7,439; places 6,598
+for scale, over the whole head: edges of skin triangles 10,649; joined by rows 9,488; held by one triangle and doubled by place 861; held by one triangle and by no other place (open) 300
+   doubled rows, how far apart AS POSED: the greatest over the whole head 4.1942 mm; rows over 0.001 mm apart: 70
+==== c2_seat_r20 (504, 545) lining | plain [103, 70, 57], painted [117, 164, 70] | depth of the cover 1.131 m; 0.682 px a mm there
+   covering triangles at 8 x 8 cells: 3990 (skin, 58 cells, cosine to the eye +0.38), 3989 (skin, 6 cells, cosine to the eye +0.21)
+   at 64 x 64 cells in the px (4096 cells): skin 4096; in the 3 x 3 px round it: skin 36864
+   (a) edges of the covering triangles: joined 6, open 0, doubled 0, part way 0, joined by 3 or more 0 | (b) neighbours that look away from the eye: 0 | (c) the widest gap by the doubled or part-way edges: 0.0000 px
+   (d) from the px's middle: the nearest cell with lining as the nearest face 5.36 px away at (507.31, 540.94); the nearest cell with any face but skin 5.36 px away (lining) at (507.31, 540.94); the nearest other painted px of lining in the stills 5.66 px away
+==== c3_seat_l20 (497, 527) lining | plain [70, 41, 33], painted [85, 156, 45] | depth of the cover 1.123 m; 0.687 px a mm there
+   covering triangles at 8 x 8 cells: 1535 (skin, 38 cells, cosine to the eye +0.61), 3985 (skin, 25 cells, cosine to the eye +0.58), 4037 (skin, 1 cells, cosine to the eye +0.36)
+   at 64 x 64 cells in the px (4096 cells): skin 4096; in the 3 x 3 px round it: skin 36864
+   (a) edges of the covering triangles: joined 8, open 0, doubled 1, part way 0, joined by 3 or more 0 | (b) neighbours that look away from the eye: 2 | (c) the widest gap by the doubled or part-way edges: 0.0000 px
+      triangle 1535 edge rows 1712-1716: joined; neighbours: 1531 (skin, cosine -0.17, LOOKS AWAY, not drawn)
+      triangle 4037 edge rows 6782-6785: doubled; neighbours: 4044 (skin, cosine -0.10, LOOKS AWAY, not drawn); apart as posed 0.0000 mm = 0.0000 px at the most
+   (d) from the px's middle: the nearest cell with lining as the nearest face 2.55 px away at (498.81, 529.69); the nearest cell with any face but skin 2.55 px away (lining) at (498.81, 529.69); the nearest other painted px of lining in the stills 35.36 px away
+==== c3_seat_l20 (502, 562) lining | plain [113, 80, 67], painted [125, 167, 80] | depth of the cover 1.123 m; 0.686 px a mm there
+   covering triangles at 8 x 8 cells: 2556 (skin, 58 cells, cosine to the eye +0.74), 2496 (skin, 6 cells, cosine to the eye +0.76)
+   at 64 x 64 cells in the px (4096 cells): skin 4096; in the 3 x 3 px round it: skin 36864
+   (a) edges of the covering triangles: joined 6, open 0, doubled 0, part way 0, joined by 3 or more 0 | (b) neighbours that look away from the eye: 0 | (c) the widest gap by the doubled or part-way edges: 0.0000 px
+   (d) from the px's middle: the nearest cell with lining as the nearest face 32.88 px away at (498.94, 529.81); the nearest cell with any face but skin 24.40 px away (gums) at (513.44, 540.69); the nearest other painted px of lining in the stills 35.36 px away
+==== c3_seat_l20 (528, 556) lower teeth | plain [177, 135, 104], painted [122, 165, 72] | depth of the cover 1.098 m; 0.702 px a mm there
+   covering triangles at 8 x 8 cells: 1559 (skin, 64 cells, cosine to the eye +0.63)
+   at 64 x 64 cells in the px (4096 cells): skin 4096; in the 3 x 3 px round it: skin 36864
+   (a) edges of the covering triangles: joined 3, open 0, doubled 0, part way 0, joined by 3 or more 0 | (b) neighbours that look away from the eye: 0 | (c) the widest gap by the doubled or part-way edges: 0.0000 px
+   (d) from the px's middle: the nearest cell with lower teeth as the nearest face inf px away at None; the nearest cell with any face but skin 7.55 px away (seam) at (530.81, 549.31); the nearest other painted px of lower teeth in the stills inf px away
+==== c4_draws_seat (540, 566) lower teeth | plain [157, 119, 90], painted [109, 163, 66] | depth of the cover 1.089 m; 0.708 px a mm there
+   covering triangles at 8 x 8 cells: 1566 (skin, 36 cells, cosine to the eye +0.43), 4040 (skin, 22 cells, cosine to the eye +0.83), 4031 (skin, 6 cells, cosine to the eye +0.73)
+   at 64 x 64 cells in the px (4096 cells): skin 4096; in the 3 x 3 px round it: skin 36864
+   (a) edges of the covering triangles: joined 9, open 0, doubled 0, part way 0, joined by 3 or more 0 | (b) neighbours that look away from the eye: 0 | (c) the widest gap by the doubled or part-way edges: 0.0000 px
+   (d) from the px's middle: the nearest cell with lower teeth as the nearest face 10.88 px away at (539.31, 555.69); the nearest cell with any face but skin 10.88 px away (lower teeth) at (539.31, 555.69); the nearest other painted px of lower teeth in the stills inf px away
+==== against the forecast
+   (f-a) open edges 0; doubled at 2 or more px; part way 0; doubled apart under 0.01 mm: px with a doubled edge 1 of 5
+   (f-b) a face that looks away at 1 or more px: 1 of 5
+   (f-c) no gap over 0.2 px: the widest 0.0000 px
+   (f-d) the painted part nearest within 2.0 px at 3 or more px: 0 of 5
+the read's time 3 s; reds named: 0 []
+exit 0

@@ -1,0 +1,9 @@
+== the drawer file
+13545 15:40 /dev/shm/c79/pipeline/mouth/proofb29.mjs
+1f6c3531f12a462a
+178 /dev/shm/c79/pipeline/mouth/proofb29.mjs
+== the log's paint line in full
+  the paints and the aim: {"partsFrom":"the page's own attribute _part","rowsAPart":{"0":4203,"1":441,"2":441,"3":57,"4":322,"5":419,"6":1496,"7":60},"trianglesOfTheHead":12646,"trianglesAPart":{"0":6795,"1":818,"2":818,"3":62,"4":525,"5":804,"6":2314,"7":59},"trianglesOfMixedParts":451,"ofThoseWithARowOfParts1To5":165,"painted":{"1":818,"2":818,"3":62,"4":525,"5":804},"material":"a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped, no polygon offset, the head's own side","headSide":0,"depthTest":true,"middleOfParts1And2AtRestInTheHeadsFrame":[-0.001,-0.1071,0.00164],"aim":[-0.7625,1.225,0.072],"headScaleInTheRoom":1,"headForward":{"vector":[0.7972,-0.0277,0.6031],"turnDegrees":52.89,"pitchDegrees":-1.59}}
+== lines of the drawer that name paint
+25:// body painted one unlit green, so that the green pixels inside the lips are the body drawn inside the mouth).
+29:// as without it (a head with some of its points painted, to say what a thing in a still is made of).

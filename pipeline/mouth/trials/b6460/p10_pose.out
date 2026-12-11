@@ -1,0 +1,25 @@
+== morphTargetInfluences lines (cut 300)
+0743e0b4:src/capture/mouths.ts:17:  readonly morphTargetInfluences?: readonly number[];
+0743e0b4:src/capture/mouths.ts:38:    const value = at === undefined ? undefined : o.morphTargetInfluences?.[at];
+0743e0b4:src/faces/head.ts:73:    if (!mesh.isMesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return;
+0743e0b4:src/faces/head.ts:204:    const values = mesh.morphTargetInfluences!;
+0743e0b4:src/scenes/sal/built/man.ts:423:    if (dict && typeof dict.collarYield === "number" && mesh.morphTargetInfluences) {
+0743e0b4:src/scenes/sal/built/man.ts:425:      mesh.morphTargetInfluences[dict.collarYield] = 0;
+0743e0b4:src/scenes/sal/built/man.ts:427:    if ((mesh as THREE.SkinnedMesh).isSkinnedMesh || (mesh.morphTargetInfluences && mesh.morphTargetInfluences.length > 0)) {
+0743e0b4:src/scenes/sal/built/man.ts:2665:        entry.mesh.morphTargetInfluences![entry.index] = yieldW;
+== skinBehindTheLips, mountStepM, eyeTurnDegrees in src: files
+0743e0b4:pipeline/heads/vince/__pycache__/export_head.cpython-314.pyc:1
+0743e0b4:pipeline/heads/vince/export_head.py:3
+0743e0b4:pipeline/heads/vince/finish_head.py:1
+0743e0b4:pipeline/heads/vince/proofs.py:1
+0743e0b4:pipeline/heads/vince/tripo/aa_fold.py:1
+0743e0b4:pipeline/heads/vince/tripo/at_still.py:1
+0743e0b4:pipeline/heads/vince/tripo/behind_px.json:3
+0743e0b4:pipeline/heads/vince/tripo/built/vince-head.film.glb:1
+0743e0b4:pipeline/heads/vince/tripo/built/vince-head.rough.glb:1
+0743e0b4:pipeline/heads/vince/tripo/corner_ring.py:1
+0743e0b4:pipeline/heads/vince/tripo/corner_wall.py:2
+0743e0b4:pipeline/heads/vince/tripo/fit_head.py:1
+== writes to the head's position rows on the page (needsUpdate on position, setXYZ)
+0743e0b4:src/scenes/sal/built/places.tool.ts:94:    const moves = k === undefined ? undefined : skin.geometry.morphAttributes.position?.[k];
+0743e0b4:src/scenes/sal/built/sip.ts:701:        const mPos = skin.mesh.geometry.morphAttributes.position as THREE.BufferAttribute[] | undefined;

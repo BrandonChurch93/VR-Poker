@@ -1,0 +1,25 @@
+ab8b6267aca7082a
+147 sheetdraw_b6374.mjs
+== lines that name the paint, the pose, the weights, a second mesh
+9:// 70 degrees, and the draws' eye close (13.313 degrees). Six stills a cell: plain, then each of parts 1 to 5 painted flat at offset 0, 0 (b6338's
+10:// paint: the head's own geometry and weights, the triangles whose three rows are of that part). Lays nothing; writes in --out alone.
+49:    while (root.parent) root = root.parent;
+54:    return { mesh: head.name, headMeshesUnderTheMount: n, skinned: Boolean(head.isSkinnedMesh), shapes: Object.keys(head.morphTargetDictionary).length, points: head.geometry.attributes.position.count, holdsJawOpen: "jawOpen" in head.morphTargetDictionary, material: (Array.isArray(head.material) ? head.material[0] : head.mater
+61:    return { f, tick: w.tick, action: m?.action ?? null, variant: m?.variant ?? null, lineId: m?.lineId ?? null, jaw: Number(h.morphTargetInfluences[h.morphTargetDictionary.jawOpen].toFixed(5)) }; }, { f, man: MAN }));
+75:  // the paints (hidden) and the aim
+77:    const { head, root } = window.__b6374, g = head.geometry, key = Object.keys(g.attributes).find((k) => /^_?part$/i.test(k)); if (!key) return { error: "the page keeps no part attribute" };
+84:    let Basic = null; root.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m && m.isMeshBasicMaterial && !Basic) Basic = m.constructor; });
+85:    if (!Basic) return { error: "the page's scene holds no MeshBasicMaterial to take the class from" };
+86:    const hm = Array.isArray(head.material) ? head.material[0] : head.material, over = {};
+91:      const o = new head.constructor(geo, mat); o.name = `b6374_part_${k}_flat`; o.morphTargetInfluences = head.morphTargetInfluences; o.morphTargetDictionary = head.morphTargetDictionary;
+92:      o.renderOrder = head.renderOrder + 1; o.frustumCulled = false; if (head.isSkinnedMesh) o.bind(head.skeleton, head.bindMatrix); o.visible = false; head.add(o); over[k] = o; }
+96:    head.updateWorldMatrix(true, false);
+100:    return { partsFrom: `the page's own attribute ${key}`, rowsAPart: rows, trianglesOfTheHead: all, trianglesAPart: tris, trianglesOfMixedParts: mixed, ofThoseWithARowOfParts1To5: mixedWithTheMouth, painted: Object.fromEntries(Object.entries(tri).map(([k, t]) => [k, t.length / 3])),
+101:      material: "a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped, no polygon offset, the head's own side", headSide: hm.side, depthTest: true,
+105:  const still = (eye, fov, part) => page.evaluate(({ eye, aim, fov, part }) => { const k = window.__b6374; for (const o of Object.values(k.over)) o.visible = false; if (part && k.over[part]) k.over[part].visible = true;
+106:    window.vrPoker.setCamera(eye, aim, fov); const url = window.vrPoker.still("eyes"); for (const o of Object.values(k.over)) o.visible = false; return url; }, { eye, aim: rec.setup.aim, fov, part });
+107:  const readHead = () => page.evaluate(() => { const h = window.__b6374.head, w = {}; for (const [k, i] of Object.entries(h.morphTargetDictionary)) { const v = h.morphTargetInfluences[i]; if (Math.abs(v) > 1e-6) w[k] = Number(v.toFixed(4)); } return w; });
+120:    for (const [k, name] of PARTS) { if (!rec.setup.painted[k]) { parts[k] = { name, file: null, note: "no triangle of this part" }; continue; }
+123:    rec.cells.push({ key: C.key, view: C.view, what: C.what, eye: C.eye, metresToTheAim: dist(C.eye), fovDegrees: Number(C.fov.toFixed(3)), plain: `${base}.png`, plainSha256: sha256(a), parts, weightsAfterThePlain: wa, weightsAfterTheLastPaintTheSame: JSON.stringify(wa) === JSON.stringify(wb) });
+130:  paintLeftTheWeights: rec.cells.length > 0 && rec.cells.every((c) => c.weightsAfterTheLastPaintTheSame), soundAsks: sound.length, soundWithTheTipsBytes: sound.filter((s) => s.answered.startsWith("the tip's")).length, notesThatAreErrors: notes.filter((n) => n.startsWith("error")).length };
+140:console.log(`  the paints and the aim: ${JSON.stringify(rec.setup)}`);

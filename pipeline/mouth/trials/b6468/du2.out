@@ -1,0 +1,42 @@
+== worktrees
+/home/user/workspace/VR-Poker b2fff5fcb [agent/mouth-inside-trials]
+/dev/shm/wtsal                f29e4959a (detached HEAD)
+/tmp/wt231                    231c197cb (detached HEAD)
+/tmp/wt26                     b09bcdfe5 (detached HEAD)
+/tmp/wt31v                    b09bcdfe5 (detached HEAD)
+/tmp/wtL                      f214057cc (detached HEAD) prunable
+/tmp/wtfit                    e07e39699 (detached HEAD)
+/tmp/wtsr1                    7076a4db7 [agent/mouth-inside-fit-b3852]
+== vite pids cwd
+18698 /tmp/wt26 | npm exec vite --port 4607 --strictPort --bypass-lock                
+18985 /tmp/wt26 | sh -c vite --port 4607 --strictPort --bypass-lock 
+18990 /tmp/wt26 | node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock 
+== any process with a file open under the playwright cache or /tmp/wt*
+0
+18698 npm exec vite --port 4607 --strictPort --bypass-lock
+18985 sh -c vite --port 4607 --strictPort --bypass-lock
+18990 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock
+== /tmp dirs: time, MB
+327 MB 2026-12-08 09:22 /tmp/wt26 (.git: gitdir: /home/user/workspace/VR-Poker/.git/worktrees/wt26)
+85 MB 2026-12-09 11:00 /tmp/wtsr1 (.git: gitdir: /home/user/workspace/VR-Poker/.git/worktrees/wtsr1)
+303 MB 2026-12-08 09:18 /tmp/wt31v (.git: gitdir: /home/user/workspace/VR-Poker/.git/worktrees/wt31v)
+52 MB 2026-12-08 21:52 /tmp/wtfit (.git: gitdir: /home/user/workspace/VR-Poker/.git/worktrees/wtfit)
+87 MB 2026-12-09 18:13 /tmp/vinB 
+37 MB 2026-12-09 13:53 /tmp/salB 
+88 MB 2026-12-10 00:10 /tmp/mi 
+75 MB 2026-12-08 09:22 /tmp/aptree 
+26 MB 2026-12-09 10:16 /tmp/mouth-proof 
+== ignored or untracked in the clone, over 20 MB
+!! .tools/
+!! node_modules/
+!! out/work/
+!! pipeline/blender/look/__pycache__/
+!! pipeline/mouth/trials/__pycache__/
+1255	.tools/blender
+1255	.tools
+29	out
+12	out/faces_laugh
+10	out/tripo_heads
+5	out/work
+3	out/host
+1	out/talk

@@ -1,0 +1,65 @@
+== head.ts 68-78, 200-212 (cut 240)
+export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D): Head => {
+  const skins: Head["skins"] = [];
+  const names: string[] = [];
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return;
+    skins.push({ mesh, at: mesh.morphTargetDictionary });
+    for (const name of Object.keys(mesh.morphTargetDictionary)) if (!names.includes(name)) names.push(name);
+  });
+  // Donnie's rough hair strand tile (kind T15s8, B2200 (3)): wired only onto meshes carrying `_flow`.
+  applyStrandTile(root);
+
+/** Puts a Face on a Head: sets every shape the head carries and turns the two eyeballs. Changes nothing else. */
+export const applyFace = (head: Head, face: Face): void => {
+  for (const { mesh, at } of head.skins) {
+    const values = mesh.morphTargetInfluences!;
+    for (const name in at) values[at[name]!] = face.shapes[name] ?? 0;
+  }
+  if (head.missing.length === 0) {
+    for (const name in face.shapes) if (face.shapes[name]! > 0 && !head.names.includes(name) && !head.missing.includes(name)) head.missing.push(name);
+  }
+  // The own thing rides the lip by the head's own numbers. With none in the file it keeps its place.
+  if (head.own && head.own.heldBy === null) {
+    let basePos: readonly [number, number, number] = head.own.rest;
+== sampler.ts: targets, depth, samples, jitter, filter (cut 240)
+1:// The sampler (kit/05-ARCHITECTURE.md, Determinism; kit/04-LOOK.md). A drawn frame averages the samples
+2:// of its tier, jittered across pixel, lens and shutter, accumulated in linear light; the tone curve and
+27:  samples: number;
+29:  /** Thin lens: the radius of the opening in metres (0 is a pinhole) and the distance in focus. */
+30:  lens?: { radiusM: number; focusM: number };
+34:  msaaSamples?: number;
+35:  /** Called before each sample is drawn: put what blurs at its place in the shutter. */
+39:/** Hardware MSAA sample count for the sample target (B609): 0 when configured <= 1, clamped to maxSamples otherwise. */
+40:export const roughMsaaSamples = (configured: number, maxSamples: number): number => {
+43:  return Math.max(0, Math.min(n, Math.max(0, Math.floor(maxSamples))));
+110:  private sample: THREE.WebGLRenderTarget | null = null;
+111:  private msaaSample: THREE.WebGLRenderTarget | null = null;
+113:  private sum: THREE.WebGLRenderTarget | null = null;
+130:      depthTest: false,
+131:      depthWrite: false,
+150:      depthTest: false,
+151:      depthWrite: false,
+185:  private sampleTarget(requestedMsaa: number): THREE.WebGLRenderTarget {
+186:    const msaa = roughMsaaSamples(requestedMsaa, this.renderer.capabilities.maxSamples);
+190:      minFilter: THREE.NearestFilter,
+191:      magFilter: THREE.NearestFilter,
+195:      depthBuffer: true,
+204:        this.sample = new THREE.WebGLRenderTarget(w, h, baseOpts);
+216:      this.msaaSample = new THREE.WebGLRenderTarget(w, h, { ...baseOpts, samples: msaa });
+224:  private sumTarget(): THREE.WebGLRenderTarget {
+228:      this.sum = new THREE.WebGLRenderTarget(w, h, {
+229:        minFilter: THREE.NearestFilter,
+230:        magFilter: THREE.NearestFilter,
+234:        depthBuffer: false,
+243:  async compileAsync(scene: THREE.Scene, camera: THREE.PerspectiveCamera, msaaSamples = 0): Promise<void> {
+249:    const sampleTarget = this.sampleTarget(msaaSamples);
+274:  compileRest(scene: THREE.Scene, camera: THREE.PerspectiveCamera, msaaSamples = 0): void {
+277:    const sampleTarget = this.sampleTarget(msaaSamples);
+294:    const n = Math.max(1, Math.floor(o.samples));
+296:    const sampleTarget = this.sampleTarget(o.msaaSamples ?? 0);
+310:    const lensRadius = o.lens?.radiusM ?? 0;
+338:        if (lensRadius > 0) {
+341:          lx = lensRadius * r * Math.cos(a);
+342:          ly = lensRadius * r * Math.sin(a);

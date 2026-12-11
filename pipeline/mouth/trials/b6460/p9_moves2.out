@@ -1,0 +1,14 @@
+== sampler.ts, materials.ts: the lines (cut 360)
+0743e0b4:src/core/sampler.ts:62:  gl_Position = vec4(position.xy, 0.0, 1.0);
+0743e0b4:src/world/materials.ts:295:    shader.vertexShader = shader.vertexShader.replace("#include <common>", `#include <common>\n${PARS_VERTEX}`).replace("#include <begin_vertex>", `#include <begin_vertex>\n${AT_VERTEX}`);
+0743e0b4:src/world/materials.ts:325:    shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 wAt;").replace("#include <begin_vertex>", "#include <begin_vertex>\n  wAt = transformed;");
+== morphTargetInfluences in src: files and counts
+0743e0b4:src/capture/mouths.ts:2
+0743e0b4:src/faces/head.ts:2
+0743e0b4:src/scenes/phase0/scene.ts:2
+0743e0b4:src/scenes/sal/built/man.ts:4
+0743e0b4:src/scenes/sal/built/sip.ts:3
+== the head's vertex injects in lights.ts 1370-1392 and 1559-1575: the anchors only
+14:injectDeclsOnce(shader.vertexShader, "#include <common>"
+24:injectDeclsOnce(shader.vertexShader, "#include <common>"
+35:injectDeclsOnce(shader.fragmentShader, "#include <common>"

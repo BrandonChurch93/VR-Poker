@@ -1,0 +1,51 @@
+== chain_draw.out
+12:03:17 PM before the ONE draw of B6374 (6): root 760 MB (777260 KB), /dev/shm 2458 MB, load 0.43, memory 5257 MB
+the clone: HEAD 0743e0b4; the tip's blob for public/assets/men/vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc; the head /dev/shm/mi/b6374/draw/vince_tip.rough.glb, 3539896 B, sha256 cf2fda54cd2315dc
+the tip's voice json paths: 1270
+the draw: exit 0, 1313 s
+== the Vince drawer: 1313 s; cells 5; the head given by route {"file":"/dev/shm/mi/b6374/draw/vince_tip.rough.glb","bytes":3539896,"sha256":"cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"}
+  the take: {"sha256":"ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40","ticks":1200,"loaded":{"preset":"night.first","seed":1987,"ticks":1200,"frames":601}}
+  the head: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":68,"points":7439,"holdsJawOpen":true,"material":"MeshStandardMaterial"}
+  Vince by frame, a row where his action or line changes (frames 0 to 300): [{"fromFrame":0,"tick":0,"action":"idle","lineId":null},{"fromFrame":2,"tick":4,"action":"laugh","lineId":"C6.21"},{"fromFrame":52,"tick":104,"action":"idle","lineId":"C6.21"},{"fromFrame":118,"tick":236,"action":"idle","lin
+  the instant's rule: the action "laugh" (50 frames); the instant {"f":46,"tick":92,"action":"laugh","variant":1,"lineId":"C6.21","jaw":0.35537}; jawOpen over the rule's frames {"least":0,"greatest":0.35537,"framesAtTheGreatest":1,"firstFrameOfThePool":2,"lastFrameOfThePool":51}
+  frame given {"index":46,"tick":92}; at the frame: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C
+  at the end: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,
+  the paints and the aim: {"partsFrom":"the page's own attribute _part","rowsAPart":{"0":4203,"1":441,"2":441,"3":57,"4":322,"5":419,"6":1496,"7":60},"trianglesOfTheHead":12646,"trianglesAPart":{"0":6795,"1":818,"2":818,"3":62,"4":525,"5":804,"6":2314,"7":59},"trianglesOfMixedParts":451,"ofThoseWith
+  the weights at the instant (cell 1, after the plain still): {"eyeBlinkLeft":0.1374,"eyeLookOutLeft":0.7031,"eyeLookUpLeft":0.1559,"eyeSquintLeft":0.5674,"eyeBlinkRight":0.1374,"eyeLookInRight":0.63,"eyeLookUpRight":0.1559,"eyeSquintRight":0.5674,"jawOpen":0.3554,"mouthSmileLeft":1,"mouthSmileRight
+  checks: {"headAsks":1,"headSha256":"cf2fda54cd2315dc","weightsTheSameInEveryCell":true,"paintLeftTheWeights":true,"soundAsks":38,"soundWithTheTipsBytes":38,"notesThatAreErrors":0}
+  the eyes: [["c1_seat",[0,1.2,0.9],1.1259],["c2_seat_r20",[0.1471,1.2,0.7645],1.1435],["c3_seat_l20",[-0.1471,1.2,1.0355],1.1435],["c4_draws_seat",[0,1.25,0.898],1.1244],["c5_draws_close",[0,1.25,0.898],1.1244]]; the seat's right [0.7356,0,-0.6774]
+  sound asks not answered with the tip's bytes: []; of C6.21: [{"path":"/audio/opus/voice/C6.21.json","answered":"the tip's bytes, from the root clone's file"}]
+  the page's notes (0): []
+the print: /dev/shm/mi/b6374/draw/print.json
+files: 35, png 30, 43 MB
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]
+12:25:11 PM after the draw: root 760 MB (777276 KB), /dev/shm 2415 MB
+== chain_tip.out
+12:03:10 PM before the scratch clone to the tip: root 760 MB, /dev/shm 2458 MB, load 0.16, memory 5272 MB
+the clone: HEAD 0743e0b4; status [?? pipeline/mouth/proofb29.mjs ]
+   rough head 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54; film head 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351
+   files on disk under public/audio: 1, 3722206 B; the list's blob 48219cb8 (the tip's 48219cb8)
+12:03:10 PM the end of stage tip: root 760 MB, /dev/shm 2458 MB
+== chain_back.out
+the clone: HEAD d3a519d4; status [?? pipeline/mouth/proofb29.mjs ]
+   rough head 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54; film head 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351
+   files on disk under public/audio: 1, 3722206 B; the list's blob 48219cb8 (the tip's 48219cb8)
+12:25:18 PM the end of stage back: root 760 MB, /dev/shm 2415 MB
+== draw/log.txt head
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+== the Vince drawer: 1313 s; cells 5; the head given by route {"file":"/dev/shm/mi/b6374/draw/vince_tip.rough.glb","bytes":3539896,"sha256":"cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"}
+  the take: {"sha256":"ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40","ticks":1200,"loaded":{"preset":"night.first","seed":1987,"ticks":1200,"frames":601}}
+  the head: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":68,"points":7439,"holdsJawOpen":true,"material":"MeshStandardMaterial"}
+  Vince by frame, a row where his action or line changes (frames 0 to 300): [{"fromFrame":0,"tick":0,"action":"idle","lineId":null},{"fromFrame":2,"tick":4,"action":"laugh","lineId":"C6.21"},{"fromFrame":52,"tick":104,"action":"idle","lineId":"C6.21"},{"fromFr
+  the instant's rule: the action "laugh" (50 frames); the instant {"f":46,"tick":92,"action":"laugh","variant":1,"lineId":"C6.21","jaw":0.35537}; jawOpen over the rule's frames {"least":0,"greatest":0.35537,"framesAtTheGreatest":1,"firstFrameOfThePool":2,"last
+  frame given {"index":46,"tick":92}; at the frame: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","last
+  at the end: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":
+  the paints and the aim: {"partsFrom":"the page's own attribute _part","rowsAPart":{"0":4203,"1":441,"2":441,"3":57,"4":322,"5":419,"6":1496,"7":60},"trianglesOfTheHead":12646,"trianglesAPart":{"0":6795,"1":818,"2":818,"3":62,"4":525,"5":804,"6":2314,"7":59},
+  the weights at the instant (cell 1, after the plain still): {"eyeBlinkLeft":0.1374,"eyeLookOutLeft":0.7031,"eyeLookUpLeft":0.1559,"eyeSquintLeft":0.5674,"eyeBlinkRight":0.1374,"eyeLookInRight":0.63,"eyeLookUpRight":0.1559,"eyeSquintRight":0.5674,"jawOpen":0.
+  checks: {"headAsks":1,"headSha256":"cf2fda54cd2315dc","weightsTheSameInEveryCell":true,"paintLeftTheWeights":true,"soundAsks":38,"soundWithTheTipsBytes":38,"notesThatAreErrors":0}
+  the eyes: [["c1_seat",[0,1.2,0.9],1.1259],["c2_seat_r20",[0.1471,1.2,0.7645],1.1435],["c3_seat_l20",[-0.1471,1.2,1.0355],1.1435],["c4_draws_seat",[0,1.25,0.898],1.1244],["c5_draws_close",[0,1.25,0.898],1.1244]]; the seat's right [0.7356,0,-0.6774]
+  sound asks not answered with the tip's bytes: []; of C6.21: [{"path":"/audio/opus/voice/C6.21.json","answered":"the tip's bytes, from the root clone's file"}]
+  the page's notes (0): []
+the print: /dev/shm/mi/b6374/draw/print.json

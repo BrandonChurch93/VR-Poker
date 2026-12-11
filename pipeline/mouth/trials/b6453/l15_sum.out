@@ -1,0 +1,10 @@
+linear colours: fill sky [0.1441, 0.1022, 0.0685] ground [0.006, 0.0037, 0.0024] strength 1.5
+                bounce sky [1.0, 0.7913, 0.5395] ground [0.0, 0.0, 0.0] strength at lamp level 1: 1.176
+three 0.185.0: hemisphere irradiance = mix(ground, sky, 0.5*ny+0.5) * strength (lights_pars_begin 202-209, WebGLLights 409-410); given back as irradiance * colour / pi (common.glsl.js 103-105)
+unit: 1 = the lining gives back its whole stored colour. Foot of the curve by Report 390: under 0.072 shows [0,0,0] in red.
+normal y -1.00: fill [0.0029, 0.0018, 0.0012]  bounce [0.0, 0.0, 0.0]  both [0.0029, 0.0018, 0.0012]  | red after the 0.11: 0.0003  | red before/after vs 0.072: under / under
+normal y -0.25: fill [0.0276, 0.0194, 0.013]  bounce [0.1404, 0.1111, 0.0757]  both [0.168, 0.1305, 0.0887]  | red after the 0.11: 0.0185  | red before/after vs 0.072: over / under
+normal y +0.00: fill [0.0359, 0.0253, 0.0169]  bounce [0.1872, 0.1481, 0.101]  both [0.223, 0.1734, 0.1179]  | red after the 0.11: 0.0245  | red before/after vs 0.072: over / under
+normal y +1.00: fill [0.0688, 0.0488, 0.0327]  bounce [0.3743, 0.2962, 0.2019]  both [0.4431, 0.345, 0.2346]  | red after the 0.11: 0.0487  | red before/after vs 0.072: over / under
+light needed before the 0.11 to leave exact black: 0.655 ; for [9,0,0] (0.278 after): 2.527
+print.json bytes 51384 | has 'lamp': False | top keys: ['asked', 'cells', 'take', 'head', 'scan', 'scanChanges', 'instantRule', 'instant', 'jawOfThePool', 'frame', 'at', 'setup']

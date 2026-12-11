@@ -1,0 +1,51 @@
+== presets.ts night.first
+70:  "night.first": { what: "The first night, from sitting down: the house rules, then the first hand.", seconds: 20, autoplay: false },
+136:export const defaultGamePreset = "night.first";
+== lights.ts: uHeadFeltLamp.value set, now.lamp, level
+265: * scales with `now.lamp` and drops to 0 when the lamp is out.
+313: * scales with `now.lamp` and drops to 0 when the lamp is out.
+337: * scales with `now.lamp` and drops to 0 when the lamp is out.
+1071:      const swingGain = menSwingGain(now.bulb, now.pivot, seat, menCfg.swing);
+1072:      const seatScale = now.lamp * menCfg.seats[seat] * swingGain;
+1081:    neon.distance = THREE.MathUtils.lerp(g.neon.reachM, neonReachLit, Math.min(1, Math.max(0, now.lamp)));
+1102:    if (eyeCfg && now.lamp > 0) {
+1103:      const s = now.lamp * eyeCfg.strength;
+1105:      eyePoint.uEyeLamp.value = now.lamp;
+1313:    if (now.lamp > 0) {
+1314:      const hs = Math.min(1, now.lamp) * HAND_FILL_STRENGTH;
+1316:      const cs = now.lamp * g.lamp.men.fill.strength;
+1318:      const ys = Math.min(1, now.lamp);
+1525:    if (now.lamp > 0) {
+1526:      const fs = Math.min(1, now.lamp);
+1527:      uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
+1531:      uHeadFeltLamp.value.set(0, 0, 0);
+1692:    uSalHandTint.value = !SAL_HAND_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
+1730:    uDonnieHairGain.value = !DONNIE_HAIR_OFF && now.lamp > 0 ? Math.min(1, now.lamp) * DONNIE_HAIR_SCALE : 0;
+1765:    uMenHandsTint.value = !MEN_HANDS_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
+== look.json 130-142, 200-212
+      "acrossM": 1.35,
+      "density": 0.058,
+      "cellM": 0.9,
+      "driftMPerS": 0.012,
+      "turnPerS": 0.006,
+      "wisp": 0.52
+    },
+    "light": {
+      "lamp": 0.04,
+      "lampSoftM": 0.35,
+      "neon": 0.04,
+      "neonSoftM": 0.5,
+      "fill": 0.12
+    "note": "How the baked groups are drawn on the room's own shapes. `relight`: how much the fine surface detail turns the baked lamp and neon light (0 none, 1 full), with `relightSoft` keeping the r
+    "relight": 1.0,
+    "relightSoft": 0.3,
+    "shine": 0.35,
+    "lamp": {
+      "note": "How the lamp's group of the room's light map is baked and mixed (pipeline/blender/room/bake_light.py, mix_light.py; its README, The lamp's group in parts). The group is four parts: the 
+      "cone": 1.0,
+      "wide": 0.5,
+      "back": 0.5,
+      "fullToDegrees": 4,
+      "goneByDegrees": 24,
+      "evenAtM": 2.5,
+      "doorCover": 0.9,

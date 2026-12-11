@@ -1,0 +1,77 @@
+== lights.ts 1020-1095
+        const seat = topMapSeat.get(shadowCamera);
+        if (seat === undefined || seat === own) return;
+        kept = [geometry, geometry.drawRange.start, geometry.drawRange.count];
+        geometry.setDrawRange((geometry.index ? geometry.index.count : geometry.attributes.position.count) + 3, 0);
+      };
+      o.onBeforeShadow = hook;
+      o.onAfterShadow = function (this: THREE.Object3D, renderer, object, camera, shadowCamera, geometry, depthMaterial, group) {
+        if (kept) {
+          kept[0].setDrawRange(kept[1], kept[2]);
+          kept = null;
+        }
+        after.call(this, renderer, object, camera, shadowCamera, geometry, depthMaterial, group);
+      };
+      topMapHook.set(o, hook);
+    });
+  };
+  const set = (now: LightsNow, frame: FrameInfo): void => {
+    const live = liveStrengths(now);
+    const dx = now.bulb[0] - now.pivot[0];
+    const dy = now.bulb[1] - now.pivot[1];
+    const dz = now.bulb[2] - now.pivot[2];
+    const pendulumLen = Math.hypot(dx, dy, dz);
+    down.set(dx, dy, dz).normalize();
+    // The bulb is a small ball, not a point: each sample of a frame lights from another spot of it, so the edge of
+    // a shadow is soft once the samples are added. The spot is a function of where the sample sits in the shutter.
+    const turn = frame.shutter * Math.PI * 2 * 5;
+    const out = g.lamp.sourceRadiusM * Math.sqrt((frame.shutter * 7.31) % 1);
+    side.set(1, 0, 0).addScaledVector(down, -down.x).normalize();
+    other.crossVectors(down, side);
+    lamp.position.set(now.bulb[0], now.bulb[1], now.bulb[2]).addScaledVector(side, Math.cos(turn) * out).addScaledVector(other, Math.sin(turn) * out);
+    lamp.target.position.copy(lamp.position).add(down);
+    lamp.intensity = live.lamp;
+    lamp.castShadow = live.lamp > 0;
+    const lampShadowPx = frame.tier === "rough" ? 1024 : g.lamp.shadowMapPx;
+    if (lamp.shadow.mapSize.width !== lampShadowPx || lamp.shadow.mapSize.height !== lampShadowPx) {
+      lamp.shadow.mapSize.set(lampShadowPx, lampShadowPx);
+      if (lamp.shadow.map) {
+        lamp.shadow.map.dispose();
+        lamp.shadow.map = null;
+      }
+    }
+    wide.position.copy(lamp.position);
+    wide.target.position.copy(lamp.target.position);
+    wide.intensity = live.wide;
+    const restX = now.pivot[0];
+    const restY = now.pivot[1] - pendulumLen;
+    const restZ = now.pivot[2];
+    const menCfg = menRigConfig();
+    const menCast = Boolean(topShadowCfg) && frame.tier === "film" && live.lamp > 0;
+    for (const seat of SEAT_NAMES) {
+      const [ux, uz] = SEAT_DIRECTIONS[seat];
+      const swingGain = menSwingGain(now.bulb, now.pivot, seat, menCfg.swing);
+      const seatScale = now.lamp * menCfg.seats[seat] * swingGain;
+      placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, seatScale);
+      men[seat].top.castShadow = menCast;
+      placeMenSpot(men[seat].fill, menCfg.fill, restX, restY, restZ, ux, uz, seatScale);
+    }
+    if (menCast) holdTopMaps();
+    const neonReachLit = typeof (g.neon as { reachWhenLitM?: number }).reachWhenLitM === "number"
+      ? (g.neon as { reachWhenLitM: number }).reachWhenLitM
+      : g.neon.reachM;
+    neon.distance = THREE.MathUtils.lerp(g.neon.reachM, neonReachLit, Math.min(1, Math.max(0, now.lamp)));
+    neon.intensity = live.neon;
+    if (now.flare && now.flare.level > 0) {
+      flare.position.set(now.flare.tip[0], now.flare.tip[1], now.flare.tip[2]);
+      flare.intensity = 1.6 * now.flare.level;
+      if (flare.parent !== group) group.add(flare);
+    } else {
+      flare.intensity = 0;
+      if (flare.parent === group) group.remove(flare);
+    }
+    fill.intensity = live.fill;
+    bounce.intensity = live.bounce;
+    const eyeCfg = eyesPointConfig();
+    eyePoint.uEyeBulbPos.value.set(now.bulb[0], now.bulb[1], now.bulb[2]);
+    if (eyeCfg) {

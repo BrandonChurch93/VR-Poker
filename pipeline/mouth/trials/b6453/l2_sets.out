@@ -1,0 +1,42 @@
+== .intensity / .color sets in lights.ts
+524:    "      wEyeLight.visible = true;",
+908:  lamp.castShadow = true;
+918:  wide.castShadow = false;
+934:    s.castShadow = false;
+940:      s.shadow.intensity = topShadowCfg.intensity;
+993:    spot.intensity = spec.strength * scale;
+1009:      if (!o.castShadow || topMapHook.get(o) === o.onBeforeShadow) return;
+1051:    lamp.intensity = live.lamp;
+1052:    lamp.castShadow = live.lamp > 0;
+1063:    wide.intensity = live.wide;
+1074:      men[seat].top.castShadow = menCast;
+1082:    neon.intensity = live.neon;
+1085:      flare.intensity = 1.6 * now.flare.level;
+1088:      flare.intensity = 0;
+1091:    fill.intensity = live.fill;
+1092:    bounce.intensity = live.bounce;
+== MenSpotSpec, initMen, makeMenSpot
+19:  type MenSpotSpec,
+127:export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkinGradeSpec>> = {
+193:export const MEN_BODY_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenBodySkinGradeSpec>> = {
+226:export const MEN_BODY_SKIN_MATS: Readonly<Record<string, { man: "sal" | "vince" | "donnie"; painted: boolean }>> = {
+854:  const MEN_GRADE_OFF = trialQuery?.get("mengrade") === "0";
+867:  const MEN_HANDS_OFF = trialQuery?.get("menhands") === "0";
+868:  const MEN_HAND_SPECS: Record<string, { scale: string; mask: string | null }> = {
+924:  const makeMenSpot = (name: string, spec: MenSpotSpec, withShadow = false): THREE.SpotLight => {
+947:  const initMen = menRigConfig();
+950:      top: makeMenSpot("world.light.man-top-sal", initMen.top, true),
+951:      fill: makeMenSpot("world.light.man-fill-sal", initMen.fill),
+954:      top: makeMenSpot("world.light.man-top-vince", initMen.top, true),
+955:      fill: makeMenSpot("world.light.man-fill-vince", initMen.fill),
+958:      top: makeMenSpot("world.light.man-top-donnie", initMen.top, true),
+959:      fill: makeMenSpot("world.light.man-fill-donnie", initMen.fill),
+979:    spec: MenSpotSpec,
+1337:        const skinSpec = manKey ? MEN_SKIN_GRADE[manKey] : undefined;
+1356:          const skinGradeOn = !MEN_GRADE_OFF;
+1594:    if (!MEN_GRADE_OFF && salHandTaggedCount < 6 && (salHandScanCalls < 4 || salHandScanCalls % 30 === 0)) {
+1603:          const entry = MEN_BODY_SKIN_MATS[mat.name];
+1607:          const spec = MEN_BODY_SKIN_GRADE[entry.man];
+1731:    if (!MEN_HANDS_OFF && menHandsTaggedCount < 4 && (menHandsScanCalls < 4 || menHandsScanCalls % 30 === 0)) {
+1740:          const hspec = MEN_HAND_SPECS[mat.name];
+1765:    uMenHandsTint.value = !MEN_HANDS_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;

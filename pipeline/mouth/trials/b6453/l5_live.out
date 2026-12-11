@@ -1,0 +1,58 @@
+0743e0b4:src/world/look.ts:55:export const liveStrengths = (levels: GroupLevels): { lamp: number; wide: number; neon: number; fill: number; bounce: number } => {
+0743e0b4:src/world/look.ts:69:export const SEAT_DIRECTIONS: Record<SeatName, readonly [number, number]> = {
+0743e0b4:src/world/look.ts:97:export const menRigConfig = (): MenRigConfig => (look.lightGroups.lamp as unknown as { men: MenRigConfig }).men;
+0743e0b4:src/world/look.ts:141:export const menSwingGain = (
+file src/world/look.ts
+  lamp: number;
+  neon: number;
+}
+/** What brings each baked group to the screen: one number a group, the same number its live light is made from. */
+export const groupGains = (): { lamp: number; neon: number; fill: number } => ({
+  lamp: look.lightGroups.lamp.baked,
+  neon: look.lightGroups.neon.baked,
+  fill: look.lightGroups.fill.baked,
+});
+/**
+ * The sum of the three baked groups at one point, by group (kit/03-METHOD.md: the app adds the groups, so the lamp
+ * can dim and go out). `value` is the bake's light there; the lamp's and the neon's follow their levels, the fill stays.
+ */
+export const addGroups = (value: { lamp: number; neon: number; fill: number }, levels: GroupLevels, gains = groupGains()): { lamp: number; neon: number; fill: number } => ({
+  lamp: levels.lamp * gains.lamp * value.lamp,
+  neon: levels.neon * gains.neon * value.neon,
+  fill: gains.fill * value.fill,
+});
+/**
+ * How strong each live light is at these levels: candela for the lamp and the neon, plain strength for the fill, the
+ * bounce and the lamp's wide light (0 now that the men's light rig lives in `lightGroups.lamp.men`, Call 242 / M151).
+ */
+export const liveStrengths = (levels: GroupLevels): { lamp: number; wide: number; neon: number; fill: number; bounce: number } => {
+  const lampCfg = look.lightGroups.lamp as typeof look.lightGroups.lamp & { liveScale?: number };
+  return {
+    lamp: levels.lamp * lampCfg.baked * lampCfg.candelaPerBaked * (lampCfg.liveScale ?? 1),
+    wide: levels.lamp * lampCfg.wide.strength,
+    neon: levels.neon * look.lightGroups.neon.baked * look.lightGroups.neon.candelaPerBaked,
+    fill: look.lightGroups.fill.live,
+    bounce: levels.lamp * lampCfg.baked * lampCfg.bounce.strength,
+  };
+};
+
+export type SeatName = "sal" | "vince" | "donnie";
+export const SEAT_NAMES: readonly SeatName[] = ["sal", "vince", "donnie"];
+// Fixed unit compass axes from the table centre to the three seats' room-layout positions (room geometry, not look numbers).
+export const SEAT_DIRECTIONS: Record<SeatName, readonly [number, number]> = {
+  sal: [0, -1],
+  vince: [-1, 0],
+  donnie: [1, 0],
+};
+
+export interface MenSpotSpec {
+  dy: number;
+  dr: number;
+  ty: number;
+  tr: number;
+  angleDegrees: number;
+  softness: number;
+  decay: number;
+  strength: number;
+}
+
