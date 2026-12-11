@@ -1,0 +1,63 @@
+Line 4, the far dots, rough, wr2 89529eaa: the software GL's source and one read by files. Printed 8:32:23 PM MT Dec 10. Taken without a ruling (said in Mail 358).
+Words, source lines and bar first: b6018/dots9.words.txt and tool t2_dots9.py (bc3d9508).
+MEASURED: python3 t2_dots9.py /tmp/t2d/gl /tmp/l18/wr2.rough.glb /tmp/s113/base.rough.glb /tmp/l17/far_keep /tmp/l25/farlog.wr2.out /tmp/l25/dots2.out
+RED FIRST
+ THE BAR IS NOT MET (10 or more dots, 6 or fewer other px, each colour the same; written before, not moved):
+  samples y turned over: 9 of 13 dots foretold, each with the colour its needed colour points to; 11 px foretold where no dot was drawn.
+  samples as written:    1 of 13 dots foretold; 22 px foretold where no dot was drawn.
+ It misses by 1 dot and by 5 px. I do not call the guess held. What makes the dots stays UNKNOWN by my bar. Line 4 stays NOT MET.
+ Dots not foretold (y turned over): 504,404 506,413 508,422 (tick 40) and 502,454 (tick 100).
+ Px foretold where no dot was drawn (y turned over): tick 71: 446,356 447,355 451,350; tick 100: 442,353 445,356 533,458 705,357 706,355;
+  tick 125: 689,370 691,360 691,361. Tick 40: none.
+ Beside it, the same count by the two earlier guesses (y turned over): depth at the px's middle 4 dots and 20 px; corners on a grid 0 dots.
+WHAT WAS READ (STATED by the source, github.com/google/swiftshader master, lines in dots9.words.txt; my reading, not run):
+ the software GL takes a sample's cover at the px's middle plus the sample's offset, and reads that sample's depth with the offset's x
+ turned over (PixelRoutine.cpp 136 takes x MINUS the offset; QuadRasterizer.cpp 137 takes y PLUS it): .25 or .75 px to the side.
+WHAT THE FILES SHOW UNDER THE DOTS FORETOLD (MEASURED): hidden thin triangles that face the eye and cover one sample place:
+ lower-teeth triangles 224, 225 (tick 40; 40.8 to 43.0 mm behind the skin); piece triangle 11812, part 5 (tick 71; 5.2 mm behind);
+ piece triangles 11739, part 5 (tick 100; 9.8, 15.8 mm) and 11590, part 4 (ticks 100, 125; 33.8, 39.5 mm); 11837, part 5 (tick 125; 3.8 mm).
+UNKNOWN, and it matters to the lead's (5): which revision of that source the test's Chromium holds; whether a card's GL has that line.
+ If the line is the software GL's alone, these dots may be drawn by the test's GL and by no player's card. That is a guess, not a read.
+TRUST: (1) clauses (b), (c) of the far-dots file take 0, 4, 1, 2 px at ticks 40, 71, 100, 125 where the piece shows by the lips' line; the
+ rough log does not name them; some of the 11 px may be those. (2) A triangle 0.04 px high lies nearer a sample than I can show my laying
+ to be; the 4 dots not foretold may be the laying's miss. (3) A read by my files of what I read in a source is no draw.
+ No road is named. Nothing made, carried, placed or named. No bar moved.
+
+THE TOOL'S OWN PRINT
+tick 40: box x 428 to 693, y 305 to 465; triangles of the piece, of both parts and of the teeth that face the eye: 439; dots drawn 6
+   samples as written: plain skin px in the box 41179; foretold 0 px; of the 6 dots foretold 0, not foretold 6; foretold where no dot was drawn 0
+      dots not foretold: 503,400 504,404 505,409 506,413 507,418 508,422
+   samples y turned over: plain skin px in the box 41179; foretold 3 px; of the 6 dots foretold 3, not foretold 3; foretold where no dot was drawn 0
+      dot 503,400 foretold: teeth_lower triangle 225 (teeth_lower) at sample 0.875 0.625, 40.8 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 505,409 foretold: teeth_lower triangle 225 (teeth_lower) at sample 0.875 0.625, 42.4 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 507,418 foretold: teeth_lower triangle 224 (teeth_lower) at sample 0.875 0.625, 43.0 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dots not foretold: 504,404 506,413 508,422
+tick 71: box x 430 to 722, y 298 to 464; triangles of the piece, of both parts and of the teeth that face the eye: 442; dots drawn 1
+   samples as written: plain skin px in the box 42368; foretold 9 px; of the 1 dots foretold 0, not foretold 1; foretold where no dot was drawn 9
+      dots not foretold: 448,358
+      foretold where no dot was drawn (the first 24): 440,368 by head 11817 (part 5); 447,355 by head 11810 (part 5); 448,354 by head 11810 (part 5); 449,357 by head 11812 (part 5); 452,349 by head 11810 (part 5); 453,348 by head 11810 (part 5); 455,376 by head 11817 (part 5); 457,377 by head 11817 (part 5); 617,430 by head 11590 (part 4)
+   samples y turned over: plain skin px in the box 42365; foretold 4 px; of the 1 dots foretold 1, not foretold 0; foretold where no dot was drawn 3
+      dot 448,358 foretold: head triangle 11812 (part 5) at sample 0.875 0.625, 5.2 mm behind the skin there; the dot's needed colour points to part 5: the same
+      foretold where no dot was drawn (the first 24): 446,356 by head 11810 (part 5); 447,355 by head 11810 (part 5); 451,350 by head 11810 (part 5)
+tick 100: box x 428 to 724, y 297 to 461; triangles of the piece, of both parts and of the teeth that face the eye: 454; dots drawn 4
+   samples as written: plain skin px in the box 41537; foretold 8 px; of the 4 dots foretold 0, not foretold 4; foretold where no dot was drawn 8
+      dots not foretold: 618,424 502,454 511,455 520,456
+      foretold where no dot was drawn (the first 24): 443,352 by head 11810 (part 5); 445,355 by head 11811 (part 5); 445,356 by head 11812 (part 5); 500,454 by head 11739 (part 5); 509,455 by head 11739 (part 5); 535,458 by head 11739 (part 5); 705,357 by head 11836 (part 5); 706,355 by head 11837 (part 5)
+   samples y turned over: plain skin px in the box 41542; foretold 8 px; of the 4 dots foretold 3, not foretold 1; foretold where no dot was drawn 5
+      dot 618,424 foretold: head triangle 11590 (part 4) at sample 0.125 0.375, 33.8 mm behind the skin there; the dot's needed colour points to part 4: the same
+      dot 511,455 foretold: head triangle 11739 (part 5) at sample 0.875 0.625, 9.8 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dot 520,456 foretold: head triangle 11739 (part 5) at sample 0.875 0.625, 15.8 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dots not foretold: 502,454
+      foretold where no dot was drawn (the first 24): 442,353 by head 11810 (part 5); 445,356 by head 11812 (part 5); 533,458 by head 11739 (part 5); 705,357 by head 11836 (part 5); 706,355 by head 11837 (part 5)
+tick 125: box x 444 to 712, y 302 to 459; triangles of the piece, of both parts and of the teeth that face the eye: 429; dots drawn 2
+   samples as written: plain skin px in the box 42201; foretold 6 px; of the 2 dots foretold 1, not foretold 1; foretold where no dot was drawn 5
+      dot 690,365 foretold: head triangle 11837 (part 5) at sample 0.125 0.625, 3.4 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dots not foretold: 617,419
+      foretold where no dot was drawn (the first 24): 614,423 by head 11590 (part 4); 619,416 by head 11590 (part 4); 621,413 by head 11590 (part 4); 691,360 by head 11837 (part 5); 691,361 by head 11837 (part 5)
+   samples y turned over: plain skin px in the box 42204; foretold 5 px; of the 2 dots foretold 2, not foretold 0; foretold where no dot was drawn 3
+      dot 690,365 foretold: head triangle 11837 (part 5) at sample 0.125 0.375, 3.8 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dot 617,419 foretold: head triangle 11590 (part 4) at sample 0.125 0.375, 39.5 mm behind the skin there; the dot's needed colour points to part 4: the same
+      foretold where no dot was drawn (the first 24): 689,370 by head 11837 (part 5); 691,360 by head 11838 (part 5); 691,361 by head 11837 (part 5)
+== THE COUNTS
+samples as written: dots foretold 1 of 13 (with the colour pointed to 1); foretold where no dot was drawn 22 -> the bar (10 or more, 6 or fewer, each colour the same): NOT MET
+samples y turned over: dots foretold 9 of 13 (with the colour pointed to 9); foretold where no dot was drawn 11 -> the bar (10 or more, 6 or fewer, each colour the same): NOT MET
