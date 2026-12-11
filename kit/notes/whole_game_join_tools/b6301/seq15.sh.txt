@@ -1,0 +1,23 @@
+#!/bin/bash
+# B6381 (4): the tip built plain, the tip dist set aside; two rough reads (a7.mjs, the waits at the call; the waits by turn and by pass); then the tip dist back as it was.
+cd /home/user/workspace/VR-Poker
+L=/tmp/b6301/seq15.log
+[ "$(git rev-parse HEAD)" = "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5" ] || { echo "NOT BEGUN: head is not the tip" >> $L; exit 1; }
+cp dist.stamp.json /tmp/b6261/dist.stamp.tip.json && mv dist /tmp/b6261/dist_tip
+npm run build > /tmp/b6301/build15.log 2>&1; echo "build exit $?" >> $L
+echo "BUILT $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) still $(ls dist/lobby-still.* 2>/dev/null | wc -l) stamp $(tr -d '\n' < dist.stamp.json | cut -c1-200)" >> $L
+run() { # name, command...
+  n=$1; shift
+  free=$(df -m / | tail -1 | awk '{print $4}')
+  if [ "$free" -lt 1500 ]; then echo "NOT BEGUN $n (disk $free MB under 1,500) $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; return; fi
+  if [ -e /tmp/b6301/STOP ]; then echo "NOT BEGUN $n (stopped) $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; return; fi
+  sleep 10
+  echo "BEGIN $n $(TZ=America/Boise date '+%-I:%M:%S %p MT') disk $free MB head $(git rev-parse HEAD) status $(git status --short | wc -l)" >> $L
+  "$@" > /tmp/b6301/out_$n.txt 2>&1
+  echo "END $n exit $? $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L
+}
+cp dist/assets/index-*.js /tmp/b6301/bundle_0743e0b4.js
+run U1 node /tmp/b6301/a7.mjs rough 12 U1 site
+run U2 node /tmp/b6301/a7.mjs rough 12 U2 turns
+rm -rf dist && mv /tmp/b6261/dist_tip dist && cp /tmp/b6261/dist.stamp.tip.json dist.stamp.json
+echo "TIP BACK $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) index $(sha256sum dist/index.html | cut -c1-16) disk $(df -m / | tail -1 | awk '{print $4}') MB" >> $L

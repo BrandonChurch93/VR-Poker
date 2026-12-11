@@ -631,3 +631,60 @@ FORECAST, before the read:
       drawer working off that turn. Low trust; what the page waits on there is UNKNOWN.
   K4  No program first built after the press; the 2 MeshDepthMaterial programs linked again on turn 1 as before; no hook error; status 0 after.
   A red I do not forecast here: the page's state differing from T1's at the read's end, or a hook error: stop and mail.
+
+==== B6381 (4): THE SPLIT, RESULTS, written 12:12:52 PM MT Dec 11 (clock read in its own step; disk 1,826 MB free, floor 1,500, MEASURED) ====
+A MISS OF MINE IN THE RUN: the first start of the two reads at 12:02:55 PM did not start (the script had no leave to run); I saw it at 12:09 PM and
+  started it again. Six minutes lost; nothing was built or changed by the failed start.
+MEASURED on my machine (4 processors, SwiftShader), the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 built plain, reader a7.mjs (b6301/a7.mjs.txt),
+rough, 12 turns after the press, the page's files unchanged. Outputs: b6301/out_U1.txt, out_U2.txt. No hook error; no program first built after the
+press; the 2 MeshDepthMaterial programs linked again on turn 1 as before; status 0 after the build.
+U1, AT THE CALL (turn 2, the same program, MeshBasicMaterial [USE_MAP USE_COLOR USE_SHADOWMAP], linked two turns before the press):
+    the reader's finish 0.1 ms; the reader's getError 5,090.6 ms (gave 0); then the page's own getProgramParameter 2.2 ms.
+    Turn 2 in all 5,213.5 ms; no drawer call of the page of 50 ms or over after the press.
+    So: PART (a), the wait for the drawer, 5,090.7 ms; PART (b), the asking itself, 2.2 ms. gl.finish does not wait in this browser; getError does.
+U2, BY TURN AND BY PASS (36 points; turns begin 7.94, 8.27, 13.27, 16.79 s after the press):
+    turn 1: every point 7.2 ms or under, but one: 193.7 ms at the end of the pass of 73 draws on framebuffer 2. At the END of turn 1's callbacks:
+            1.3 ms. So when turn 1's callbacks end, the drawer has answered for all turn 1's draws.
+    turn 2: its FIRST point, at the end of a callback with 0 draws since turn 1's end: 4,844.4 ms. After it the page's first ask of the same
+            program: the reader's getError 63.0 ms, the page's call 0.6 ms; every other point 2.1 ms or under.
+    turn 3: its first point again, 0 draws since turn 2's end: 3,502.9 ms; every other point 1.8 ms or under.
+    No point at all falls between the press and turn 1: the page is given no turn there. At turn 1's first point the drawer answers in 7.2 ms.
+WHAT THE SPLIT SAYS:
+  1. The 4,667.9 ms is not the asking and not the program. It is the page's thread waiting for the drawer, at the first call of the turn that
+     must wait for an answer. On the tip that call is three's first ask of a program first drawn on turn 2. MEASURED.
+  2. What the drawer is held by is not turn 1's draws as the page hands them (all answered at turn 1's end, 1.3 ms) and not turn 2's (0 draws
+     before the 4,844.4 ms point). It begins after turn 1's callbacks end and comes again after turn 2's (3,502.9 ms). MEASURED.
+     STATED, my reading and no more: it is the drawer making and showing the turn's picture after the page has handed the turn over, once a
+     drawn turn, in software drawing. What inside the drawer's process takes the time: NOT READ; it cannot be seen from the page.
+  3. So the hold is not a thing of turn 2 alone: each drawn turn costs the drawer 3.5 to 4.8 s here after the page's callbacks; the page's
+     thread meets it only on a turn that makes a waiting call. On the tip, turn 2 makes one (the program's first ask). In T1 turns 3 to 6 made
+     none and the same seconds show as the gaps between the turns' starts (6.85 to 11.64 s, 11.66 to 15.46 s). MEASURED for the gaps.
+  On a graphics card and in a headset: UNKNOWN.
+FORECASTS AGAINST THE READ:
+  K1 HELD: (a) 5,090.7 ms (forecast 4,000 to 5,500), (b) 2.2 ms (under 50). Its words "the drawer working off the queue": MISSED by U2: no draw was
+     queued; see 2.
+  K2 MISSED: I said the wait would fall at the end of turn 1's callbacks (3,500 to 5,500 ms) and 60 to 90 % of it at turn 1's last pass. At turn
+     1's end the wait is 1.3 ms; all turn 1's waits together are about 0.2 s. The clause "the page's call on turn 2 under 300 ms" HELD (63.0 + 0.6).
+  K3 NOT READ as worded (no turn is given between the press and turn 1, so no point fell there). At turn 1's start the drawer is free (7.2 ms).
+     What the page waits on from seated to turn 1 stays UNKNOWN.
+  K4 HELD. No red I did not forecast.
+THE TIP BACK, 12:11:44 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, dist index sha256 2ae10cca45f9e000..., stamp lobbyStill false,
+  0 browser, disk 1,826 MB. No row run. Nothing named, offered or laid.
+
+==== B6381 (4): ON PAPER ONLY, ONE FORM, WITH ITS ms AND MEMORY FORECAST. Not built. ====
+I read "one form" as one form against the hold just split. If the lead meant the kept face made at the load, its numbers stand in the last lines.
+THE FORM: the rough words' program asked before the press. On the turn on which the lobby already pays its asks (the page's turn 49 in T1: 40 asks
+  of 50 ms or over, 4,720 ms), the rough words batch is drawn once with nothing to show, so three's first ask of its program falls there and not
+  on turn 2. One file of the words in the room (src/ui/roughbatch.ts or src/ui/words3d.ts); no picture moves; no card is made sooner or later.
+  ms FORECAST, rough, my machine: turn 2 on the page's thread from 4,783.5 and 5,213.5 ms to under 150 ms (the card 42 to 45 ms and the turn's
+    own work). The lobby's turn longer by under 100 ms. WHAT IT DOES NOT GAIN: the drawer's 3.5 to 4.8 s after turn 1 stays; turn 3 begins about
+    when it begins now (11.6 to 13.3 s after the press), so the first caption stands on the screen no sooner. The gain is a page's thread that is
+    free during those seconds, no more. If another waiting call falls on turn 2 that I have not seen, the hold moves to it: trust 6 in 10.
+  MEMORY FORECAST: nothing kept that is not kept today from turn 2 on (one program's table of uniforms, under 10 kB); 0 B of pictures.
+  On film: the plate there is a textured sheet and no such hold was read on the film reads; no forecast.
+IF THE FORM MEANT IS THE KEPT FACE MADE AT THE LOAD (the paper line of 11:23 AM): the plate's turn on film from 107.7 and 85.2 ms to 75 to 85 and
+  55 to 65 ms (makeRound, 26.0 and 23.1 ms, leaves the turn; layRound, 8.9 and 8.5 ms, stays); 70 to 80 ms move to the load, before the press;
+  memory as counted on T: 6,831,825 B film, 3,049,728 B rough. It needs the card's height before a line is said (one height in the night read).
+THIRD READER, his mail of 12:01:30 PM (STATED by him): turns 19, 20 on the tip: headset 8 of 8; B4478, B4561 green; rough reload green 4.56, 4.73 s;
+  film reload red by name 62.04, 63.67 s. Rough reload 26 readings = 22 green, 4 red. His two misses (a status command beside a file in each turn)
+  are his to say. No red off the list. Nothing asked.
