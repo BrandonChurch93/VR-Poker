@@ -11,7 +11,7 @@
 # the very points my kept prints name at those px.
 # Reads a file and a kept log. Writes no file, draws nothing, moves no number.
 # The print stops at the limit and says how many lines it left out.
-import sys, re, json, struct
+import sys, re, json, struct, importlib.util
 import numpy as np
 GLB, LAY, LOG = sys.argv[1:4]; LIM = int(sys.argv[4]) if len(sys.argv) > 4 else 40
 lines = []
@@ -34,7 +34,7 @@ def acc(i):
     return arr, a
 hn = [k for k, nd in enumerate(J['nodes']) if nd.get('name') == 'head' and 'mesh' in nd]
 _m0 = J['meshes'][J['nodes'][hn[0]]['mesh']] if hn else None
-out('THE FILE\'S WAYS OF PACKING: extensionsUsed %s; the head\'s first part\'s own: %s; accessors with no bufferView: %d of %d; pip holds DracoPy: %s' % (J.get('extensionsUsed', []), list((_m0['primitives'][0].get('extensions') or {}).keys()) if _m0 else '?', sum(1 for q in J['accessors'] if 'bufferView' not in q), len(J['accessors']), __import__('importlib').util.find_spec('DracoPy') is not None))
+out('THE FILE\'S WAYS OF PACKING: extensionsUsed %s; the head\'s first part\'s own: %s; accessors with no bufferView: %d of %d; pip holds DracoPy: %s' % (J.get('extensionsUsed', []), list((_m0['primitives'][0].get('extensions') or {}).keys()) if _m0 else '?', sum(1 for q in J['accessors'] if 'bufferView' not in q), len(J['accessors']), importlib.util.find_spec('DracoPy') is not None))
 if _m0 and 'bufferView' not in J['accessors'][_m0['primitives'][0]['attributes']['POSITION']]: out('The head\'s points are packed; this tool cannot read them as they stand. Nothing is counted.'); done()
 if not hn: out('no node named head with a draw in the file; nothing is counted'); done()
 mesh = J['meshes'][J['nodes'][hn[0]]['mesh']]; prims = mesh['primitives']
