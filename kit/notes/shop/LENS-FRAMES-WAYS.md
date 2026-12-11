@@ -3726,3 +3726,30 @@ alone (`bash /tmp/fg/lv/rk/chain.sh r4c ...`, 12:38:29 AM to 12:42:26 AM MT):
 **The lead's B6081, as taken.** 1c6baf8b stays; src/shop/system.ts is touched by that one line and by nothing
 else, and stays a commit of its own. Nothing is named or offered before this whole is read. The field, the
 sign and the cheaper asking stay on paper.
+
+## 73. A print with no bar: the three rows' night with a clock of another tick rate (1:39 AM MT)
+
+Outside the tree, no row, no bar (the lead's B6081 (4): whether a whole night runs at another tick rate was
+UNKNOWN). MEASURED: `npx tsx /tmp/fg/lv/cfg/night.mts` on the trial's branch at 1c6baf8b: the night of
+tests/shop.rocketlow.test.ts (night.later, seed 1987, the scripted hands made with the same changed config),
+the rocket bought half a second in, waited for up to forty seconds of the night's clock, then the lighter
+taken by the left hand and the rocket by the right with 2.5 seconds for each, then ten seconds more.
+
+| the clock | thrown | the rocket served and asleep | after the two takes: left, right | ten seconds on: left, right |
+|---|---|---|---|---|
+| 60 ticks a second | nothing | tick 261 (4.35 s) | lighter, bought.1 | lighter, bought.1 |
+| 120 ticks a second | nothing | tick 518 (4.32 s) | lighter, nothing | lighter, nothing |
+| 30 ticks a second | nothing | tick 131 (4.37 s) | lighter, bought.1 | lighter, bought.1 |
+
+- What it says: at all three clocks the night steps for about 21 seconds and throws nothing; the shop serves
+  the rocket at about the same second.
+- What it shows that I did not forecast: with a clock of 120 ticks a second the scripted right hand does not
+  come to hold the rocket, 2.5 seconds after the take is asked nor ten seconds later. Why is UNKNOWN; I have
+  read nothing of the hands for it. The scripted hands are the hands' owner's (src/hands/sources/scripted.ts),
+  not the shop's, and no caller in the tree gives another tick rate today (section 68).
+- So a launch from the hand in a whole night at 120 ticks a second cannot be staged by this script as it
+  stands; the two rows of tests/shop.rocketconfig.test.ts ask the shop's system on a world made by hand and
+  do not depend on it.
+- Still UNKNOWN: a whole night to its end at another rate; the men, the cards and the sound at another rate.
+  This print is 21 seconds of one night and asks nothing of them.
+- It is no row and no bar. It becomes a row only on the lead's word, and then it is the hands' owner's.
