@@ -1,0 +1,326 @@
+w2_read.sh | 10:15:04 PM MT | mem avail 7078 MB; root free 1674 MB; shm free 3869 MB
+the tools: w2_draw.sh 5de74901d1a393c16f30f13a9d6200248ea72952 | b4816_still.mjs edaf305dc883931eff518a63893948ffa4d40ee4 | w2_words.txt 77d97c65ba573427b1ff4b0961637c3ad126c2e4 | lips_line_rest.py 71ecce8b29147a66ce049500ffbce9c9e21adf8b | upper_lip_red_row.py 52f7f1824efe6805b52d17130f2cbf9bc0c14b9d | box_dark_read_w2.py 17084f1c70c2abe0ef9fc5f88fb42d00bcea77e8 | box_red_read_w2.py 8898c97ed409f6f8e50c1a845f9a5bc5f630830e
+######## 1. THE RUNS OF w2_draw.sh, their kept logs whole, in the order they were made
+===== draw.s00.rough.b4816.log (18 lines, 1820 B)
+w2_draw.sh s00 rough b4816 | 9:54:50 PM MT | root free 1682 MB (no draw under 1,640); shm free 3822 MB; mem avail 7012 MB
+B at the draw: rung s00: lines of the export's lights.ts that differ from the kept copy: 0 []
+the export's lights.ts at the draw: blob 100e9233f64047534d45888269ca2980d3b27735 (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B
+run exit 0 in 22 s
+b4816_still.mjs rough | head given /home/user/workspace/VR-Poker/public/assets/men/vince-head.rough.glb (3539896 B) | the row's code: 175 lines cut from the row's file (11037 chars), 5672 chars after esbuild
+the page: lights.ts served 1 time(s), the root mark found 8 time(s), the trial's box found in it 0 time(s); the head given 1 time(s); stills the row's code read: 2
+   B4816 rough rest: mouthRedPx 4 | no more than 20 | MET
+   B4816 rough rest: faceRedPx 168 | no more than 500 | MET
+   B4816 rough rest: lipsRG 1.3611 | no more than cheekRG + 0.15 = 1.5450 (cheekRG 1.3950) | MET
+   B4816 rough rest: lidMaxRG 2.3529 | no more than 2.7 | MET
+   B4816 rough f11: mouthRedPx 3 | no more than 20 | MET
+   B4816 rough f11: faceRedPx 107 | no more than 500 | MET
+   B4816 rough f11: lipsRG 1.3550 | no more than cheekRG + 0.15 = 1.5445 (cheekRG 1.3945) | MET
+   B4816 rough f11: lidMaxRG 2.1111 | no more than 2.7 | MET
+   B4816 rough: all eight MET
+   b4816_rough_f11.png 614040 B sha256 964dd5494448d2fe898e3fe308210834e2bc0a98903d3c1fc80d9b0f5a628a67
+   b4816_rough_rest.png 615712 B sha256 da7ee4dee61ce0baac7dbca9a1efae8a47d2c2ef73184ed7b55625dde4450a69
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3821 MB | 9:55:12 PM MT
+===== draw.s00.film.b4816.log (18 lines, 1807 B)
+w2_draw.sh s00 film b4816 | 9:55:19 PM MT | root free 1675 MB (no draw under 1,640); shm free 3821 MB; mem avail 7019 MB
+B at the draw: rung s00: lines of the export's lights.ts that differ from the kept copy: 0 []
+the export's lights.ts at the draw: blob 100e9233f64047534d45888269ca2980d3b27735 (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B
+run exit 0 in 115 s
+b4816_still.mjs film | head given /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb (9989532 B) | the row's code: 175 lines cut from the row's file (11037 chars), 5672 chars after esbuild
+the page: lights.ts served 1 time(s), the root mark found 8 time(s), the trial's box found in it 0 time(s); the head given 1 time(s); stills the row's code read: 2
+   B4816 film rest: mouthRedPx 7 | no more than 20 | MET
+   B4816 film rest: faceRedPx 169 | no more than 500 | MET
+   B4816 film rest: lipsRG 1.4290 | no more than cheekRG + 0.15 = 1.5451 (cheekRG 1.3951) | MET
+   B4816 film rest: lidMaxRG 2.4286 | no more than 2.7 | MET
+   B4816 film f11: mouthRedPx 6 | no more than 20 | MET
+   B4816 film f11: faceRedPx 136 | no more than 500 | MET
+   B4816 film f11: lipsRG 1.4609 | no more than cheekRG + 0.15 = 1.5529 (cheekRG 1.4029) | MET
+   B4816 film f11: lidMaxRG 2.5625 | no more than 2.7 | MET
+   B4816 film: all eight MET
+   b4816_film_f11.png 604893 B sha256 4d11a7d133d9406d69d3e6ec4f7d626dca313fd8a74984b403c57a428e89ec91
+   b4816_film_rest.png 609689 B sha256 17e91629efead23e7090471f781084e8677757781dfb3d9c60b41b74354b20b5
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3820 MB | 9:57:14 PM MT
+===== draw.s00.rough.lines.log (9 lines, 1160 B)
+w2_draw.sh s00 rough lines | 9:57:19 PM MT | root free 1675 MB (no draw under 1,640); shm free 3820 MB; mem avail 7032 MB
+B at the draw: rung s00: lines of the export's lights.ts that differ from the kept copy: 0 []
+the export's lights.ts at the draw: blob 100e9233f64047534d45888269ca2980d3b27735 (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B
+draw exit 0 in 24 s; the log's lines without WARN: 3
+   vince_rough_close_rest.png 981869 B sha256 1a11fbe763cdf5f7bd5f20e915e0bffa4417318eab77bac10cd16e461a4afc5b
+   vince_rough_seat_rest.png 1296585 B sha256 eccc71cf5d305415115694f23c095c4817e0eab0beb7d06738bc38ad7d6fd5a2
+   seat: px that differ from the kept asis still 0 of 921600; the greatest difference 0 levels | C: px that differ outside x 600..690, y 340..395: 0
+   close: px that differ from the kept asis still 0 of 921600; the greatest difference 0 levels
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3818 MB | 9:57:44 PM MT
+===== draw.s00.film.lines.log (9 lines, 1159 B)
+w2_draw.sh s00 film lines | 9:57:47 PM MT | root free 1675 MB (no draw under 1,640); shm free 3818 MB; mem avail 7025 MB
+B at the draw: rung s00: lines of the export's lights.ts that differ from the kept copy: 0 []
+the export's lights.ts at the draw: blob 100e9233f64047534d45888269ca2980d3b27735 (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B
+draw exit 0 in 109 s; the log's lines without WARN: 3
+   vince_film_close_rest.png 1026970 B sha256 8dfda98f085f1e3072be2a068427786e92203ba31e40e1e368d4c920e844f57b
+   vince_film_seat_rest.png 1246685 B sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd
+   seat: px that differ from the kept asis still 0 of 921600; the greatest difference 0 levels | C: px that differ outside x 600..690, y 340..395: 0
+   close: px that differ from the kept asis still 0 of 921600; the greatest difference 0 levels
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3816 MB | 9:59:37 PM MT
+===== draw.s05.rough.lines.log (10 lines, 1502 B)
+w2_draw.sh s05 rough lines | 9:59:44 PM MT | root free 1675 MB (no draw under 1,640); shm free 3816 MB; mem avail 7019 MB
+B at the draw: rung s05: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.0500 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob 286ad0b1419574af4905131e1c6e46af2ff97897 (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B
+draw exit 0 in 22 s; the log's lines without WARN: 3
+   vince_rough_close_rest.png 982145 B sha256 1a74da3df980d31a540892906dad4fb1d56946373a0b9390ad80374fc1360dfd
+   vince_rough_seat_rest.png 1296662 B sha256 5cf9ca54352c20bec801ff9fa65bca0e13346e126daad2efa94a2f509897f06a
+   seat: px that differ from the kept asis still 269 of 921600; the greatest difference 6 levels; they lie in x 627..659, y 359..368 | C: px that differ outside x 600..690, y 340..395: 0
+   close: px that differ from the kept asis still 9688 of 921600; the greatest difference 7 levels; they lie in x 499..701, y 425..490
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3813 MB | 10:00:08 PM MT
+===== draw.s05.rough.b4816.log (19 lines, 2086 B)
+w2_draw.sh s05 rough b4816 | 10:00:08 PM MT | root free 1675 MB (no draw under 1,640); shm free 3813 MB; mem avail 6992 MB
+B at the draw: rung s05: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.0500 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob 286ad0b1419574af4905131e1c6e46af2ff97897 (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B
+run exit 0 in 21 s
+b4816_still.mjs rough | head given /home/user/workspace/VR-Poker/public/assets/men/vince-head.rough.glb (3539896 B) | the row's code: 175 lines cut from the row's file (11037 chars), 5672 chars after esbuild
+the page: lights.ts served 1 time(s), the root mark found 8 time(s), the trial's box found in it 1 time(s); the head given 1 time(s); stills the row's code read: 2
+   B4816 rough rest: mouthRedPx 4 | no more than 20 | MET
+   B4816 rough rest: faceRedPx 168 | no more than 500 | MET
+   B4816 rough rest: lipsRG 1.3741 | no more than cheekRG + 0.15 = 1.5450 (cheekRG 1.3950) | MET
+   B4816 rough rest: lidMaxRG 2.3529 | no more than 2.7 | MET
+   B4816 rough f11: mouthRedPx 3 | no more than 20 | MET
+   B4816 rough f11: faceRedPx 110 | no more than 500 | MET
+   B4816 rough f11: lipsRG 1.3663 | no more than cheekRG + 0.15 = 1.5445 (cheekRG 1.3945) | MET
+   B4816 rough f11: lidMaxRG 2.1111 | no more than 2.7 | MET
+   B4816 rough: all eight MET
+   b4816_rough_f11.png 614225 B sha256 c64c7996f3f8169ff83fc3bb29fbcbf048f9578306b34e4344307699802be6d5
+   b4816_rough_rest.png 615604 B sha256 ba48d5e9e1ca7f3c44ad37014658b6b88ccaf147c4b679fdd0777e75e8f8bce0
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3812 MB | 10:00:30 PM MT
+===== draw.s05.film.lines.log (10 lines, 1502 B)
+w2_draw.sh s05 film lines | 10:00:55 PM MT | root free 1675 MB (no draw under 1,640); shm free 3812 MB; mem avail 6999 MB
+B at the draw: rung s05: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.0500 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob 286ad0b1419574af4905131e1c6e46af2ff97897 (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B
+draw exit 0 in 107 s; the log's lines without WARN: 3
+   vince_film_close_rest.png 1027028 B sha256 f872c060e266f747bc77e832843480f79a5e9742ab6cabf4577d15b6773bcbfc
+   vince_film_seat_rest.png 1246640 B sha256 3d18a531c0f367667a46bb507989199850591fe0e193f81a8c14e12f024d3a3b
+   seat: px that differ from the kept asis still 280 of 921600; the greatest difference 7 levels; they lie in x 626..659, y 358..369 | C: px that differ outside x 600..690, y 340..395: 0
+   close: px that differ from the kept asis still 9757 of 921600; the greatest difference 7 levels; they lie in x 499..702, y 424..491
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3810 MB | 10:02:42 PM MT
+===== draw.s05.film.b4816.log (19 lines, 2073 B)
+w2_draw.sh s05 film b4816 | 10:03:20 PM MT | root free 1675 MB (no draw under 1,640); shm free 3810 MB; mem avail 7029 MB
+B at the draw: rung s05: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.0500 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob 286ad0b1419574af4905131e1c6e46af2ff97897 (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B
+run exit 0 in 114 s
+b4816_still.mjs film | head given /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb (9989532 B) | the row's code: 175 lines cut from the row's file (11037 chars), 5672 chars after esbuild
+the page: lights.ts served 1 time(s), the root mark found 8 time(s), the trial's box found in it 1 time(s); the head given 1 time(s); stills the row's code read: 2
+   B4816 film rest: mouthRedPx 7 | no more than 20 | MET
+   B4816 film rest: faceRedPx 169 | no more than 500 | MET
+   B4816 film rest: lipsRG 1.4481 | no more than cheekRG + 0.15 = 1.5451 (cheekRG 1.3951) | MET
+   B4816 film rest: lidMaxRG 2.4286 | no more than 2.7 | MET
+   B4816 film f11: mouthRedPx 6 | no more than 20 | MET
+   B4816 film f11: faceRedPx 139 | no more than 500 | MET
+   B4816 film f11: lipsRG 1.4801 | no more than cheekRG + 0.15 = 1.5529 (cheekRG 1.4029) | MET
+   B4816 film f11: lidMaxRG 2.5625 | no more than 2.7 | MET
+   B4816 film: all eight MET
+   b4816_film_f11.png 604867 B sha256 2ca31315ffc025df77b5496cdb8e7a16d1f9fb3f1e4e7a8ac9c63e54d58b5082
+   b4816_film_rest.png 609768 B sha256 1dd297a86c1fdb8d5c71b57ed1fd38e910e18bcbdefb25cdd4992a1b966cf0db
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3809 MB | 10:05:16 PM MT
+===== draw.s10.rough.lines.log (10 lines, 1506 B)
+w2_draw.sh s10 rough lines | 10:05:16 PM MT | root free 1675 MB (no draw under 1,640); shm free 3809 MB; mem avail 7011 MB
+B at the draw: rung s10: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.1000 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob d420ee970ed1804babbd62d57bd1eb66d556c8ea (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B
+draw exit 0 in 23 s; the log's lines without WARN: 3
+   vince_rough_close_rest.png 982264 B sha256 475d098c9456604353c340035510a1ed6e957be185d600f12ddd718615cb649a
+   vince_rough_seat_rest.png 1296664 B sha256 fbf67c5957c112bd0945e0d519fbe5eb112496a84fc164b6a67723db359cbad6
+   seat: px that differ from the kept asis still 280 of 921600; the greatest difference 12 levels; they lie in x 627..659, y 358..368 | C: px that differ outside x 600..690, y 340..395: 0
+   close: px that differ from the kept asis still 10060 of 921600; the greatest difference 12 levels; they lie in x 499..701, y 425..490
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3807 MB | 10:05:39 PM MT
+===== draw.s10.rough.b4816.log (19 lines, 2086 B)
+w2_draw.sh s10 rough b4816 | 10:05:39 PM MT | root free 1675 MB (no draw under 1,640); shm free 3807 MB; mem avail 6993 MB
+B at the draw: rung s10: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.1000 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob d420ee970ed1804babbd62d57bd1eb66d556c8ea (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B
+run exit 0 in 22 s
+b4816_still.mjs rough | head given /home/user/workspace/VR-Poker/public/assets/men/vince-head.rough.glb (3539896 B) | the row's code: 175 lines cut from the row's file (11037 chars), 5672 chars after esbuild
+the page: lights.ts served 1 time(s), the root mark found 8 time(s), the trial's box found in it 1 time(s); the head given 1 time(s); stills the row's code read: 2
+   B4816 rough rest: mouthRedPx 4 | no more than 20 | MET
+   B4816 rough rest: faceRedPx 168 | no more than 500 | MET
+   B4816 rough rest: lipsRG 1.3864 | no more than cheekRG + 0.15 = 1.5450 (cheekRG 1.3950) | MET
+   B4816 rough rest: lidMaxRG 2.3529 | no more than 2.7 | MET
+   B4816 rough f11: mouthRedPx 3 | no more than 20 | MET
+   B4816 rough f11: faceRedPx 119 | no more than 500 | MET
+   B4816 rough f11: lipsRG 1.3771 | no more than cheekRG + 0.15 = 1.5445 (cheekRG 1.3945) | MET
+   B4816 rough f11: lidMaxRG 2.1111 | no more than 2.7 | MET
+   B4816 rough: all eight MET
+   b4816_rough_f11.png 614261 B sha256 20f78c64857bdf43d1fe932e2e86a10450d826e473ca9800e7af207963752e23
+   b4816_rough_rest.png 615725 B sha256 599c28814bc60e61491da0985002a1528f0c74c377d05c79be497fb0c3185d57
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3805 MB | 10:06:01 PM MT
+===== draw.s10.film.lines.log (10 lines, 1505 B)
+w2_draw.sh s10 film lines | 10:06:01 PM MT | root free 1675 MB (no draw under 1,640); shm free 3805 MB; mem avail 7006 MB
+B at the draw: rung s10: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.1000 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob d420ee970ed1804babbd62d57bd1eb66d556c8ea (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B
+draw exit 0 in 109 s; the log's lines without WARN: 3
+   vince_film_close_rest.png 1027035 B sha256 e7473f69e0b9f15558281b82632614d671bc971f3f25764398095d6dbf357117
+   vince_film_seat_rest.png 1246729 B sha256 cf6f42eac8ff14a290675cf87dc1891ae4afd6b8e74f7cf2fd87ab169df70f6b
+   seat: px that differ from the kept asis still 290 of 921600; the greatest difference 12 levels; they lie in x 626..659, y 358..369 | C: px that differ outside x 600..690, y 340..395: 0
+   close: px that differ from the kept asis still 10134 of 921600; the greatest difference 12 levels; they lie in x 499..702, y 424..491
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3803 MB | 10:07:50 PM MT
+===== draw.s10.film.b4816.log (19 lines, 2073 B)
+w2_draw.sh s10 film b4816 | 10:07:50 PM MT | root free 1675 MB (no draw under 1,640); shm free 3803 MB; mem avail 7005 MB
+B at the draw: rung s10: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.1000 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob d420ee970ed1804babbd62d57bd1eb66d556c8ea (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B
+run exit 0 in 116 s
+b4816_still.mjs film | head given /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb (9989532 B) | the row's code: 175 lines cut from the row's file (11037 chars), 5672 chars after esbuild
+the page: lights.ts served 1 time(s), the root mark found 8 time(s), the trial's box found in it 1 time(s); the head given 1 time(s); stills the row's code read: 2
+   B4816 film rest: mouthRedPx 7 | no more than 20 | MET
+   B4816 film rest: faceRedPx 169 | no more than 500 | MET
+   B4816 film rest: lipsRG 1.4646 | no more than cheekRG + 0.15 = 1.5451 (cheekRG 1.3951) | MET
+   B4816 film rest: lidMaxRG 2.4286 | no more than 2.7 | MET
+   B4816 film f11: mouthRedPx 6 | no more than 20 | MET
+   B4816 film f11: faceRedPx 144 | no more than 500 | MET
+   B4816 film f11: lipsRG 1.4964 | no more than cheekRG + 0.15 = 1.5529 (cheekRG 1.4029) | MET
+   B4816 film f11: lidMaxRG 2.5625 | no more than 2.7 | MET
+   B4816 film: all eight MET
+   b4816_film_f11.png 605130 B sha256 962f45005f62df03d1d264b96d1bb92881fcf3d4a3563c0b168e925242fda7ac
+   b4816_film_rest.png 609827 B sha256 6a88c004dae17ef3be1258e0960a6b79223ccfd819f9cc64d42e11ec19631995
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1674 MB; shm free 3802 MB | 10:09:46 PM MT
+===== draw.s20.rough.lines.log (10 lines, 1506 B)
+w2_draw.sh s20 rough lines | 10:09:53 PM MT | root free 1675 MB (no draw under 1,640); shm free 3802 MB; mem avail 7013 MB
+B at the draw: rung s20: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.2000 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob ac0f22a3af2493ac72b4be7e54c0e25c0120f66c (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B
+draw exit 0 in 23 s; the log's lines without WARN: 3
+   vince_rough_close_rest.png 982461 B sha256 f402c82e91aab834191f1ec793ad11badc436fd5a6afd30183d649db4bb8dae8
+   vince_rough_seat_rest.png 1296681 B sha256 7958e72e8ada1fbc89a797b3519f727d963be53171d7622c0d0983f67dc191a9
+   seat: px that differ from the kept asis still 285 of 921600; the greatest difference 22 levels; they lie in x 626..659, y 358..368 | C: px that differ outside x 600..690, y 340..395: 0
+   close: px that differ from the kept asis still 10273 of 921600; the greatest difference 23 levels; they lie in x 500..701, y 425..490
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3800 MB | 10:10:17 PM MT
+===== draw.s20.rough.b4816.log (19 lines, 2086 B)
+w2_draw.sh s20 rough b4816 | 10:10:17 PM MT | root free 1675 MB (no draw under 1,640); shm free 3800 MB; mem avail 6999 MB
+B at the draw: rung s20: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.2000 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob ac0f22a3af2493ac72b4be7e54c0e25c0120f66c (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 B
+run exit 0 in 21 s
+b4816_still.mjs rough | head given /home/user/workspace/VR-Poker/public/assets/men/vince-head.rough.glb (3539896 B) | the row's code: 175 lines cut from the row's file (11037 chars), 5672 chars after esbuild
+the page: lights.ts served 1 time(s), the root mark found 8 time(s), the trial's box found in it 1 time(s); the head given 1 time(s); stills the row's code read: 2
+   B4816 rough rest: mouthRedPx 4 | no more than 20 | MET
+   B4816 rough rest: faceRedPx 168 | no more than 500 | MET
+   B4816 rough rest: lipsRG 1.4074 | no more than cheekRG + 0.15 = 1.5450 (cheekRG 1.3950) | MET
+   B4816 rough rest: lidMaxRG 2.3529 | no more than 2.7 | MET
+   B4816 rough f11: mouthRedPx 3 | no more than 20 | MET
+   B4816 rough f11: faceRedPx 143 | no more than 500 | MET
+   B4816 rough f11: lipsRG 1.3960 | no more than cheekRG + 0.15 = 1.5445 (cheekRG 1.3945) | MET
+   B4816 rough f11: lidMaxRG 2.1111 | no more than 2.7 | MET
+   B4816 rough: all eight MET
+   b4816_rough_f11.png 614387 B sha256 67d22b6e544365103febec0feb3b323b69a5281920fdedf1067948eda3ae9960
+   b4816_rough_rest.png 615756 B sha256 d7c95660ad120701d59e83956b2a31042f6e02c3528b26b44b7eb3a276425498
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3799 MB | 10:10:38 PM MT
+===== draw.s20.film.lines.log (10 lines, 1505 B)
+w2_draw.sh s20 film lines | 10:10:38 PM MT | root free 1675 MB (no draw under 1,640); shm free 3799 MB; mem avail 6993 MB
+B at the draw: rung s20: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.2000 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob ac0f22a3af2493ac72b4be7e54c0e25c0120f66c (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B
+draw exit 0 in 109 s; the log's lines without WARN: 3
+   vince_film_close_rest.png 1027320 B sha256 d86da4152e1c6f6e1933bf04751c1a336cdeb98e7f53c8a49e650d1c16b372d0
+   vince_film_seat_rest.png 1246646 B sha256 a58054394754ba4efb6eb2d5299bdbab3f1a31469326b30e083c2ced106499c6
+   seat: px that differ from the kept asis still 302 of 921600; the greatest difference 23 levels; they lie in x 626..659, y 358..369 | C: px that differ outside x 600..690, y 340..395: 0
+   close: px that differ from the kept asis still 10382 of 921600; the greatest difference 23 levels; they lie in x 499..703, y 424..491
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3797 MB | 10:12:29 PM MT
+===== draw.s20.film.b4816.log (19 lines, 2073 B)
+w2_draw.sh s20 film b4816 | 10:12:29 PM MT | root free 1675 MB (no draw under 1,640); shm free 3797 MB; mem avail 6995 MB
+B at the draw: rung s20: lines of the export's lights.ts that differ from the kept copy: 1 [1457]
+    1457: "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside))); sgMouthKeep = max(sgMouthKeep, 0.2000 * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));",
+the export's lights.ts at the draw: blob ac0f22a3af2493ac72b4be7e54c0e25c0120f66c (kept copy 100e9233f64047534d45888269ca2980d3b27735) | head given 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 B
+run exit 0 in 116 s
+b4816_still.mjs film | head given /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb (9989532 B) | the row's code: 175 lines cut from the row's file (11037 chars), 5672 chars after esbuild
+the page: lights.ts served 1 time(s), the root mark found 8 time(s), the trial's box found in it 1 time(s); the head given 1 time(s); stills the row's code read: 2
+   B4816 film rest: mouthRedPx 7 | no more than 20 | MET
+   B4816 film rest: faceRedPx 169 | no more than 500 | MET
+   B4816 film rest: lipsRG 1.4949 | no more than cheekRG + 0.15 = 1.5451 (cheekRG 1.3951) | MET
+   B4816 film rest: lidMaxRG 2.4286 | no more than 2.7 | MET
+   B4816 film f11: mouthRedPx 6 | no more than 20 | MET
+   B4816 film f11: faceRedPx 159 | no more than 500 | MET
+   B4816 film f11: lipsRG 1.5258 | no more than cheekRG + 0.15 = 1.5529 (cheekRG 1.4029) | MET
+   B4816 film f11: lidMaxRG 2.5625 | no more than 2.7 | MET
+   B4816 film: all eight MET
+   b4816_film_f11.png 605131 B sha256 1a866c30103caeafe2547fe6fac170136990da1cebfadba6898d3eca612e2d09
+   b4816_film_rest.png 609990 B sha256 9ca0cacfc2ae09628bf4dc15fdbfd57a2299752544806479a1016523e4ecf75a
+B after: the export's lights.ts blob 100e9233f64047534d45888269ca2980d3b27735; the kept copy 100e9233f64047534d45888269ca2980d3b27735: MET | clone status lines 0 | exit 0 | root free 1675 MB; shm free 3795 MB | 10:14:25 PM MT
+######## 2. LINES 12 AND 11 BY THE TOOLS OF RECORD, seat stills, each rung (s00 is the page as it stands, drawn again tonight)
+===== rung s00: film /tmp/vh/joinrest/V_s00_film/vince_film_seat_rest.png | rough /tmp/vh/joinrest/V_s00_rough/vince_rough_seat_rest.png
+== LINE 12: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.434 against no less than 0.51 NOT MET | free of the stick 0.418 (no bar) | R2 12 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.467 against no less than 0.51 NOT MET | free of the stick 0.463 (no bar) | R2 18 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.5, greatest 9 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; film U4; rough U1; rough U2; rough U3; rough U4
+exit 1
+===== rung s05: film /tmp/vh/joinrest/V_s05_film/vince_film_seat_rest.png | rough /tmp/vh/joinrest/V_s05_rough/vince_rough_seat_rest.png
+== LINE 12: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.432 against no less than 0.51 NOT MET | free of the stick 0.412 (no bar) | R2 12 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.461 against no less than 0.51 NOT MET | free of the stick 0.461 (no bar) | R2 18 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 6.5, greatest 9 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 3.5, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; film U4; rough U1; rough U2; rough U3; rough U4
+exit 1
+===== rung s10: film /tmp/vh/joinrest/V_s10_film/vince_film_seat_rest.png | rough /tmp/vh/joinrest/V_s10_rough/vince_rough_seat_rest.png
+== LINE 12: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.426 against no less than 0.51 NOT MET | free of the stick 0.408 (no bar) | R2 12 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.460 against no less than 0.51 NOT MET | free of the stick 0.454 (no bar) | R2 18 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 18 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 7.0, greatest 8 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 22 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 10 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 8.0, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; film U4; rough U1; rough U2; rough U3; rough U4
+exit 1
+===== rung s20: film /tmp/vh/joinrest/V_s20_film/vince_film_seat_rest.png | rough /tmp/vh/joinrest/V_s20_rough/vince_rough_seat_rest.png
+== LINE 12: lips_line_rest.py
+lips_line_rest film row y 365 | R1 share 0.419 against no less than 0.51 NOT MET | free of the stick 0.402 (no bar) | R2 13 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.452 against no less than 0.51 NOT MET | free of the stick 0.445 (no bar) | R2 19 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+exit 1
+== LINE 11: upper_lip_red_row.py
+upper_lip_red_row film row y 365 | U1 columns with none 14 against no more than 4 NOT MET | U2 middle 1.0 against 2.0 to 4.0 NOT MET | U3 10 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 7.0, greatest 9 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 15 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 9 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 7.5, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U2; film U3; film U4; rough U1; rough U2; rough U3; rough U4
+exit 1
+######## 3. box_dark AND box_red BESIDE, NO BAR (asis is the kept still of part_fall; bar A reads the s00 stills against it)
+== box_dark_read_w2.py
+box_dark_read.py: px of the patch x 440..839, y 340..659 (128,000 px) with lum under 25, on the close rest stills of part_fall. The row's bars (not laid here): outside the mouth's inside no more than 2,411 rough, 2,196 film.
+   rough asis: total dark 28 | px of the patch that differ from asis 0 (none) | dark among those 0, dark among the others 28 | dark in asis at the px that differ 0 | least lum of the patch 19.5
+   rough s05: total dark 28 | px of the patch that differ from asis 9688 (x 499..701, y 425..490) | dark among those 0, dark among the others 28 | dark in asis at the px that differ 0 | least lum of the patch 19.5
+   rough s10: total dark 28 | px of the patch that differ from asis 10060 (x 499..701, y 425..490) | dark among those 0, dark among the others 28 | dark in asis at the px that differ 0 | least lum of the patch 19.5
+   rough s20: total dark 28 | px of the patch that differ from asis 10273 (x 500..701, y 425..490) | dark among those 0, dark among the others 28 | dark in asis at the px that differ 0 | least lum of the patch 19.5
+   film asis: total dark 0 | px of the patch that differ from asis 0 (none) | dark among those 0, dark among the others 0 | dark in asis at the px that differ 0 | least lum of the patch 28.2
+   film s05: total dark 0 | px of the patch that differ from asis 9757 (x 499..702, y 424..491) | dark among those 0, dark among the others 0 | dark in asis at the px that differ 0 | least lum of the patch 28.2
+   film s10: total dark 0 | px of the patch that differ from asis 10134 (x 499..702, y 424..491) | dark among those 0, dark among the others 0 | dark in asis at the px that differ 0 | least lum of the patch 28.2
+   film s20: total dark 0 | px of the patch that differ from asis 10382 (x 499..703, y 424..491) | dark among those 0, dark among the others 0 | dark in asis at the px that differ 0 | least lum of the patch 28.2
+ended
+exit 0
+== box_red_read_w2.py
+box_red_read.py: px with R over 40 and R / G over 2.0 (and over 2.2) in the close still's patch x 440..839, y 340..659 and the seat still's box x 600..690, y 340..395. The light's row's bars (another still; not laid here): mouthRedPx no more than 20, faceRedPx no more than 500.
+   close rough asis: px 128000 | R/G over 2.0: 60 (among the px that differ from asis 0) | over 2.2: 9 (among those that differ 0) | R no more than 40: 32 (among those that differ 0) | px that differ 0 | greatest R/G where R over 40: 2.53
+   close rough s05: px 128000 | R/G over 2.0: 60 (among the px that differ from asis 0) | over 2.2: 9 (among those that differ 0) | R no more than 40: 32 (among those that differ 0) | px that differ 9688 | greatest R/G where R over 40: 2.53
+   close rough s10: px 128000 | R/G over 2.0: 61 (among the px that differ from asis 1) | over 2.2: 9 (among those that differ 0) | R no more than 40: 32 (among those that differ 0) | px that differ 10060 | greatest R/G where R over 40: 2.53
+   close rough s20: px 128000 | R/G over 2.0: 87 (among the px that differ from asis 27) | over 2.2: 9 (among those that differ 0) | R no more than 40: 32 (among those that differ 0) | px that differ 10273 | greatest R/G where R over 40: 2.53
+   close film asis: px 128000 | R/G over 2.0: 36 (among the px that differ from asis 0) | over 2.2: 3 (among those that differ 0) | R no more than 40: 0 (among those that differ 0) | px that differ 0 | greatest R/G where R over 40: 2.27
+   close film s05: px 128000 | R/G over 2.0: 37 (among the px that differ from asis 1) | over 2.2: 3 (among those that differ 0) | R no more than 40: 0 (among those that differ 0) | px that differ 9757 | greatest R/G where R over 40: 2.27
+   close film s10: px 128000 | R/G over 2.0: 48 (among the px that differ from asis 12) | over 2.2: 3 (among those that differ 0) | R no more than 40: 0 (among those that differ 0) | px that differ 10134 | greatest R/G where R over 40: 2.27
+   close film s20: px 128000 | R/G over 2.0: 102 (among the px that differ from asis 66) | over 2.2: 3 (among those that differ 0) | R no more than 40: 0 (among those that differ 0) | px that differ 10382 | greatest R/G where R over 40: 2.27
+   seat rough asis: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 7 (among those that differ 0) | px that differ 0 | greatest R/G where R over 40: 1.88
+   seat rough s05: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 7 (among those that differ 0) | px that differ 269 | greatest R/G where R over 40: 1.88
+   seat rough s10: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 7 (among those that differ 0) | px that differ 280 | greatest R/G where R over 40: 1.88
+   seat rough s20: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 7 (among those that differ 0) | px that differ 285 | greatest R/G where R over 40: 1.92
+   seat film asis: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 0 (among those that differ 0) | px that differ 0 | greatest R/G where R over 40: 1.84
+   seat film s05: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 0 (among those that differ 0) | px that differ 280 | greatest R/G where R over 40: 1.84
+   seat film s10: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 0 (among those that differ 0) | px that differ 290 | greatest R/G where R over 40: 1.84
+   seat film s20: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 0 (among those that differ 0) | px that differ 302 | greatest R/G where R over 40: 1.95
+ended
+exit 0
+ended 10:15:09 PM MT | root free 1674 MB
