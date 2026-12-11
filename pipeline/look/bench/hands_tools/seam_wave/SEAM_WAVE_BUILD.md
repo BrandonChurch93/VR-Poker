@@ -69,3 +69,20 @@ and film, as the page stands on the scratch commit (no part fed from /tmp); no f
 time. UNKNOWN and said so: what a tracked hand does; frames 833 and 1500; a headset.
 
 On a red row of the hands' own that I did not forecast: I stop and mail.
+
+## Added 02:19 MT, still before the build: two things I had wrong or loose above
+
+1. (SW1) is not read "by file" alone. MEASURED now, by file, nothing run on a page: the page reshapes the cuff's corners when
+   it loads (film right 334 of 3,932 corners differ from the standing file's by over 0.01 mm, the greatest 2.08 mm; film left
+   890, the greatest 23.46 mm), and ring_thirds.py's standing numbers were read on the page's own corners (dump.mjs, preset
+   hand.whole, the hands unposed). Fed the standing files' corners instead, the tool prints other numbers (film right 0.005
+   to 0.012 against 0.003 to 0.011; film left 0.002 to 0.025 against 0.004 to 0.018), so the file is not the tool's ground.
+   (SW1) is therefore read on the page's corners of the build, by dump.mjs once a tier (a page opened, no still kept), and
+   beside it on the built files by file. The bar's numbers are as written. What the page's reshaping does to a hem without
+   the wave is UNKNOWN until the dump is read; my forecast of (SW1) stands as written and may miss on it.
+2. (SW6), "the tool that found the standing line": said exactly, the hem's line is found again on the standing still and on
+   the build's still by skew_read.py as it stands (the one tool of the 18:55 MT read of Dec 10), so both are read alike; these
+   are that tool's lines, not lines400.txt's, and the numbers are not the rows' recorded numbers. Each is said by the tool as
+   it stands and by the one rule.
+
+Named with the rest, before it is made: the two dumps (rough, film) after the 88 files and before the two stills.
