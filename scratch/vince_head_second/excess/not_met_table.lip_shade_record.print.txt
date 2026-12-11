@@ -1,0 +1,19 @@
+lip_shade_record.print -- the read of lip_shade_record_words.txt (pushed before the read). By /root/vince_head_second. Started 1:27:14 AM MT, Dec 11 | root free 1669 MB. My clone's files alone (85a2bb58), read only; rg, jq and git; no python. No line is cut.
+== (1) files under pipeline/heads/vince that hold the word pointsWhoseColourChanged:
+pipeline/heads/vince/tripo/lip_shade.py
+pipeline/heads/vince/tripo/scratch/b3009/lip_shade.py
+pipeline/heads/vince/tripo/scratch/b3009/lip_shade2.py
+pipeline/heads/vince/tripo/scratch/b3009/lip_shade3.py
+pipeline/heads/vince/tripo/scratch/fl/ls/lip_shade.py
+pipeline/heads/vince/tripo/scratch/fl/sh/x.ls.json
+== (2) each JSON among them, by jq (file | blob of the file | tier: changed, kept at the lower middle, the line's own kept, blob before, blob after):
+-- pipeline/heads/vince/tripo/scratch/fl/sh/x.ls.json | 9eb062223f5ed04efc019fec4119a9305b21a781
+   changed 422 | kept 197 | line 327 | skin behind 946 | before 748a6d7b5416d1c442e75c65ef794410f46c4ab5 | after 7063e0064db648435805ee206170cbf12f371c1e | bytes 9990576 9990576
+   changed 45 | kept 51 | line 48 | skin behind 144 | before a856b4c2133d6835663cffb46c92ff2514d7aea3 | after 97c9317e0d5235f107e2b8bc2fedad13a6089368 | bytes 3540812 3540812
+== (3) each blob named, whether my clone's object store holds it:
+   7063e0064db648435805ee206170cbf12f371c1e: not held
+   748a6d7b5416d1c442e75c65ef794410f46c4ab5: not held
+   97c9317e0d5235f107e2b8bc2fedad13a6089368: not held
+   a856b4c2133d6835663cffb46c92ff2514d7aea3: not held
+   beside: the placed film 4bcaaff2541e780a61e9c549424e8c0e0a355568 | the film before ce2108cbbc380eef25c1ad16bf692e433231bf95 | the film of 4a8d41e8 72111dd267045354bc5684d048816b2779a702a1 | the placed rough b8de1b3f95d5de4ba7b3567688b892013957f8fc
+ended 1:27:14 AM MT | root free 1669 MB | clone status lines 0
