@@ -839,3 +839,17 @@ opened.
   9 (jawOpen 0.6, the same pairs, the upperUp pair 0.25). Neither
   is his draw's face. His head draw's 12,499 points is the count
   my reads of the join's film and of 2da45963 printed too.
+
+## FORECAST: the lip's foot reader on the join's rough (3:03 PM MT)
+
+STATED, from no run, committed before the run. The reader:
+lip_foot_by_points.py unchanged, the same carried hold. The files:
+a copy of the join's own rough 6d6ee6fb (FITTED; the reader's
+header does not cover a fitted file) beside this folder's rough
+0ede6f9a (NOT FITTED).
+- R1. It runs on the fitted rough; both corner points (524, 475)
+  within 0.5 mm of their places.
+- R2. The fitted rough's peak foot reads within 0.1 mm of raw
+  0ede6f9a's at each of the five x (-77.41, -77.41, -80.25,
+  -77.75, -76.83), as the film's fit did (0.08 at most).
+- R3. The hold at x 0 on the fitted rough: within 0.2 of -3.51.
