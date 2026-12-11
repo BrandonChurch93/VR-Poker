@@ -260,3 +260,11 @@ at 26.3 and 13.3; turned over 0 in the seven states. So by count these lines mee
 and 6. My forecast (0 of 12 lines) is MISSED. NOT read: bar 5, px over 8, bar 7, the rows, the long suite. Not a file; not
 built; no film byte changes (B5784); the film's brows stay NOT MET by name (356 and 68 cells would stay against b3's 0).
 FILM_BROWS_ONE_CORNER_AT_SHARES_WORDS_AND_FORECAST_BEFORE_THE_COUNT.md.
+
+Added 5:04 AM MT, Dec 11 (item 2, the film's brows, more counts in memory; jobs 1237, 1238; nothing built). Rule N at 0.8 held to
+3.24 mm as float32 holds it: 152 points' z would change, 0 x or y, the list's least and greatest unchanged; px where a moved
+triangle is our front 3,975 (26.3) and 15,601 (13.3), 0 outside b4's boxes (an upper count, not px over 8); in both by-part
+readers 0 values of any part other than the brows differ. One value of no part differs: points of the draw head seen from the
+front 7,118 to 7,117 (row 6804, not moved, 0.24 mm over the brows' box, in no part's box; 0.555 mm behind its cell's front
+before, 1.002 mm after). My forecast of 0 values outside the brows is MISSED by that one. Whether bar 5 takes it is the
+lead's to say. NOT read: px over 8, bar 7, the rows, the long suite, a file's bytes. The film's brows stay NOT MET by name.

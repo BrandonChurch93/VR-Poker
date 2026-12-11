@@ -1129,3 +1129,16 @@ State at 12:29 PM MT, Dec 9:
   built: a count is not a file.
 - Do NOT build it without the lead's word: B5784 (no film byte changes), B6164 (6) (a paper or a count in memory, nothing
   built). Nothing is named, offered or placed.
+
+## 5:04 AM MT, Dec 11: the film's brows, rule N at 0.8: the other bars a count can read are read (jobs 1237, 1238); NOT built
+
+- New tools, both counts in memory, neither writes a head file: rule_n_at_a_share_other_bars_in_memory.py (bar 4's rows, an
+  upper count for bar 6's px, bar 5 by the two by-part readers) and
+  which_points_seen_from_the_front_change_under_rule_n_at_a_share.py (which points change between seen and not seen).
+- Read: bar 5 by count, 0 values of any other part differ; ONE value of no part differs (7,118 to 7,117 points of the draw
+  head seen from the front: row 6804, unmoved, 0.24 mm over the brows' box). Whether bar 5 takes that is the lead's to say.
+- What only a FILE can read: px over 8 at rest on gl and ss, bar 7, the rows on both drawers, the long suite, the bytes.
+- A build would be ONE scratch file by rule N at 0.8 held to 3.24 mm, z of 152 rows alone. It is the lead's word alone
+  (B5784). Do not build it, name it or offer it without that word. A tool that WRITES it does not exist and is not written.
+- The mails of 4:52, 4:55, 5:00 and 5:04 AM MT hold the numbers; the words, forecasts (held and missed) and tables are in
+  FILM_BROWS_ONE_CORNER_AT_SHARES_WORDS_AND_FORECAST_BEFORE_THE_COUNT.md.
