@@ -1,0 +1,27 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (../../../../tmp/placer_probe/vitest.rowcopy.config.ts:4:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | ../../../../tmp/placer_probe/placer.rowcopy.test.ts > B6105 (3) copy of the placer row: night.first seeds 2 and 1987, 3 runs each, collections inside the steps over 2.0 ms > prints the copy's reading
+COPY mode: AS THE ROW STANDS (the wrapper never taken off)
+COPY control loop worsts ms: 0.011, 0.036, 0.001
+COPY gc entries Node reported: 207 in the whole file, 206 begun inside the six runs (scavenge 206); their time together 153.3 ms; the six runs took 8675 ms
+COPY seed 2 run 0: wrapper depth 1; steps 7200; worst 1.961 ms at tick 0; steps over 2.0 ms 0; p50 0.009 p99 0.31 ms
+COPY seed 2 run 1: wrapper depth 2; steps 7200; worst 1.473 ms at tick 5326; steps over 2.0 ms 0; p50 0.009 p99 0.244 ms
+COPY seed 2 run 2: wrapper depth 3; steps 7200; worst 2.893 ms at tick 5456; steps over 2.0 ms 1; p50 0.009 p99 0.197 ms
+COPY seed 2 run 2 OVER 2.0: tick 5456: 2.893 ms; collection inside the step: none (the nearest collection began 5.0 ms after the step)
+COPY seed 1987 run 0: wrapper depth 4; steps 7200; worst 1.315 ms at tick 5895; steps over 2.0 ms 0; p50 0.009 p99 0.24 ms
+COPY seed 1987 run 1: wrapper depth 5; steps 7200; worst 1.234 ms at tick 2397; steps over 2.0 ms 0; p50 0.005 p99 0.213 ms
+COPY seed 1987 run 2: wrapper depth 6; steps 7200; worst 0.99 ms at tick 6452; steps over 2.0 ms 0; p50 0.006 p99 0.199 ms
+COPY SUM AS THE ROW STANDS: runs with a worst over 2.0 ms: 1 of 6; seed 2 worsts 1.961, 1.473, 2.893 (least 1.473); seed 1987 worsts 1.315, 1.234, 0.99 (least 0.99); steps over 2.0 ms: 1 of 43200; of them with a collection inside: 0
+
+ ✓ ../../../../tmp/placer_probe/placer.rowcopy.test.ts (1 test) 8966ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  08:40:49
+   Duration  12.16s (transform 2.37s, setup 0ms, import 3.02s, tests 8.97s, environment 0ms)
+
+exit 0

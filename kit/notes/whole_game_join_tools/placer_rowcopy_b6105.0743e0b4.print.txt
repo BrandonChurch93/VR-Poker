@@ -1,0 +1,41 @@
+THE COPY OF THE PLACER ROW, RUN TWICE (B6105 (3)), ON 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5.
+Written after a clock read of 1:41:25 AM MT, Dec 11, 2026. MEASURED by me unless marked. It is a read: no bar is called MET on it, no row is called red by it, the row's state does not change. The row stays red by turns, 1 of 27, cause UNKNOWN. No change in src; no file of the tree changed (git status --short 0 lines before and after); the standing test not touched; nothing mended.
+
+WHAT RAN (PR136, n27_prio.keep136), in the whole tree, one process after the other:
+ A. `PLACER_PUT_BACK=0 npx vitest run --config /tmp/placer_probe/vitest.rowcopy.config.ts` (1 file): as the row stands. 1:40:48 to 1:41:03 AM MT, exit 0, 12.16 s.
+ B. `PLACER_PUT_BACK=1` the same command: the step that stood before the run put back after each run. 1:41:03 to 1:41:15 AM MT, exit 0, 11.27 s.
+ The file and its config are kept beside this print (b6105_placer.rowcopy.test.ts.txt, b6105_vitest.rowcopy.config.ts.txt). Shape: the row's own (the list read, the control loop, seed 2 three times, seed 1987 three times, 7,200 ticks each, no pause between runs). Added: on a step over 2.0 ms only, the step's two clock readings and its tick are kept; Node's own gc entries are gathered and read after the six runs; each wrapper carries its depth. The copy's times are its own.
+ Load: 0.36 0.22 0.15 before A (my own push stood just before it), 0.69 before B, 1.12 after B. vitest alive before each: 0.
+DISK: forecast under 15 MB deep, lowest free over 1,150 MB. MEASURED: 1,173 MB before, lowest seen 1,161 MB in each (12 MB deep), 1,173 MB after.
+
+                         A. AS THE ROW STANDS                         B. THE STEP PUT BACK
+ run             depth  worst ms at tick   steps over 2.0      depth  worst ms at tick   steps over 2.0
+ seed 2, 1st       1    1.961  @ 0         0                     1    1.762  @ 0         0
+ seed 2, 2nd       2    1.473  @ 5326      0                     1    0.929  @ 5022      0
+ seed 2, 3rd       3    2.893  @ 5456      1                     1    0.958  @ 6501      0
+ seed 1987, 1st    4    1.315  @ 5895      0                     1    1.373  @ 5895      0
+ seed 1987, 2nd    5    1.234  @ 2397      0                     1    0.867  @ 375       0
+ seed 1987, 3rd    6    0.990  @ 6452      0                     1    0.848  @ 5609      0
+ RUNS WITH A WORST OVER 2.0:  A 1 of 6      B 0 of 6
+ STEPS OVER 2.0:              A 1 of 43,200 B 0 of 43,200
+ The least of the three worsts, as numbers only: A seed 2 1.473, seed 1987 0.990; B seed 2 0.929, seed 1987 0.848.
+ Control loop worsts ms: A 0.011, 0.036, 0.001; B 0.016, 0.027, 0.010.
+
+EVERY STEP OVER 2.0 MS, WITH THE COLLECTION INSIDE IT:
+ A, seed 2, 3rd run (depth 3), tick 5,456: 2.893 ms; collection inside the step: NONE. The nearest collection Node reported began 5.0 ms after the step ended.
+ B: there is no step over 2.0.
+ SHARE OF THE STEPS OVER 2.0 THAT HOLD A COLLECTION: A 0 of 1; B none to count.
+
+THE COLLECTIONS NODE REPORTED, whole: A 207 in the file, 206 begun inside the six runs, all scavenges, 153.3 ms together in 8,675 ms of runs; B 207 in the file, 205 inside the six runs, all scavenges, 142.1 ms together in 8,334 ms. (With no pause between runs the entries still came: 207 for six runs here against 115 for three in the first probe.)
+
+MY FORECAST (pushed first, 272d3847da975ffd7555437a9ce2574e4d9a4e72) AGAINST WHAT CAME:
+ 1. Depths 1 to 6 as the row stands, 1 six times put back: HELD.
+ 2. "As the row stands reads more runs over 2.0, or the two the same; apart by at most 1 of 6": HELD, 1 against 0. As said before the run: one reading of each cannot tell 1 run of 6 from chance. In the 27 kept readings of the row itself seed 2's third run was over 2.0 in 7 of 27 and its first in 20 of 27; here the first was under 2.0 in both (1.961 and 1.762).
+ 3. "Half or more of the steps over 2.0 hold a collection": WRONG in A (0 of 1). In B there was nothing to count. "Fewer than 6 steps over 2.0 in each": HELD (1 and 0).
+ 4. "No worst over 5 ms": HELD (the highest 2.893).
+
+WHAT THE TWO PROBES TOGETHER SHOW, and no more: two steps over 2.0 ms seen in 64,800 probed steps of seed 2 and 1987 (first probe: 1 of 21,600, tick 4,868, 2.730 ms, a scavenge of 1.646 ms inside; this copy: 1 of 43,200, tick 5,456, 2.893 ms, no collection inside). Both fell in seed 2's third run, at depth 3. Neither tick is one of the red reading's three (6,064, 6,504, 4,048). The two slow steps do not share a cause by these counts.
+UNKNOWN: the cause of the red reading of 3:01:53 PM Dec 10; whether the wrappers left on bear on it (one reading each: 1 of 6 against 0 of 6); what stood inside tick 5,456 (the copy keeps no count of the step's work there).
+NOT READ: how many steps under 2.0 hold a collection; the longest single scavenge; a second reading of A or of B.
+
+FILES BESIDE: b6105_placer_rowcopy.putback0.0743e0b4.log.txt, b6105_placer_rowcopy.putback1.0743e0b4.log.txt (the whole outputs); b6105_pr136.0743e0b4.chainlog.txt; n27_prio.keep136; the copy and its config.

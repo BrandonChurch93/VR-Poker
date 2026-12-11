@@ -6544,3 +6544,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   3. The share of steps over 2.0 that hold a collection: half or more, in both. Fewer than 6 steps over 2.0 in each.
   4. No run's worst over 5 ms on this quiet machine (load 0.02 at the last read).
 - It is a read: no bar is called MET on it, the row's state does not change by it; the row stays red by turns, 1 of 27, cause UNKNOWN.
+
+### B6105 (3): the copy of the placer row ran twice (clock read 1:41:25 AM MT, Dec 11; disk 1,173 MB free)
+- MEASURED: PR136, A 1:40:48 to 1:41:03 AM, B 1:41:03 to 1:41:15 AM, both exit 0; lowest free 1,161 MB; whole tree status 0 lines. Print: kit/notes/whole_game_join_tools/placer_rowcopy_b6105.0743e0b4.print.txt.
+- As the row stands (depths 1 to 6): 1 run of 6 with a worst over 2.0 (seed 2, third run, tick 5,456, 2.893 ms, no collection inside). Step put back (depth 1 six times): 0 of 6.
+- Forecast: depths held; "as it stands reads more or the same, apart by at most 1" held; "half or more of the slow steps hold a collection" was wrong (0 of 1).
+- A read only: no bar called MET, the row's state unchanged, cause UNKNOWN.

@@ -1,0 +1,6 @@
+01:40:48 PR136 begins: B6105 (3), the copy of the placer row (outside the tree, /tmp/placer_probe; no file of the tree changed), seeds 2 and 1987, 3 runs each, run twice: as the row stands, then with the step put back; HEAD 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; status lines 0; load 0.36 0.22 0.15; vitest alive 0; free 1173 MB
+01:40:48 the copy begins, PLACER_PUT_BACK=0; load 0.36 0.22 0.15; vitest alive 0; free 1173 MB
+01:41:03 the copy ended, PLACER_PUT_BACK=0: exit 0;  Test Files 1 passed (1); Tests 1 passed (1); Duration 12.16s (transform 2.37s, setup 0ms, import 3.02s, tests 8.97s, environment 0ms);; lowest free seen 1161 MB; free now 1173 MB; load 0.69 0.31 0.18; status lines 0
+01:41:03 the copy begins, PLACER_PUT_BACK=1; load 0.69 0.31 0.18; vitest alive 0; free 1173 MB
+01:41:15 the copy ended, PLACER_PUT_BACK=1: exit 0;  Test Files 1 passed (1); Tests 1 passed (1); Duration 11.27s (transform 1.96s, setup 0ms, import 2.49s, tests 8.60s, environment 0ms);; lowest free seen 1161 MB; free now 1173 MB; load 1.12 0.41 0.22; status lines 0
+01:41:15 PR136 ends
