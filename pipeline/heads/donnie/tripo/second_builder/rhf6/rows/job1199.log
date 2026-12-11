@@ -1,0 +1,8 @@
+start 9:23:17 PM free 2742 MB; drawer gl; tier film; page 3ee7ed37, 0 files differing
+mark the scratch film exit 0; marked copy c8d03b08 9:23:17 PM
+scratch_film_sixth_rule: head a4ed93f6 9:23:18 PM
+scratch_film_sixth_rule/cards.film.gl exit 0 9:25:04 PM
+scratch_film_sixth_rule film: pagerows exit 0, lamp reader exit 0 9:25:12 PM
+  pagerows.gl.json cells 142 ; differ 6 ; of them not a file name or sha256 0
+  cards.film.gl.lamp_left_out.json cells 135 ; differ 4 ; of them not a file name or sha256 0
+trees: j2 0 main-tracked 0 files differing; free 2742 MB; done 9:25:13 PM

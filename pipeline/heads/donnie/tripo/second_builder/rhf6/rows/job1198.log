@@ -1,0 +1,50 @@
+job 1198 start 9:23:00 PM free 2742 MB; main 3314df679
+j2 at 3ee7ed375, 0 files differing 9:23:00 PM
+standing: the dir shapes.test.mjs reads: 830 files, film ecafd11e 9:23:02 PM
+standing: laid rough 0ede6f9a film ecafd11e 9:23:02 PM
+standing: unit files exit 1 6 s 9:23:08 PM
+scratch: the dir shapes.test.mjs reads: 830 files, film a4ed93f6 9:23:11 PM
+scratch: laid rough 0ede6f9a film a4ed93f6 9:23:11 PM
+scratch: unit files exit 1 6 s 9:23:17 PM
+j2 after: differ 0 9:23:17 PM
+  standing pair {'rows': 378, 'passed': 164, 'failed': 214, 'skipped': 0}
+  with the scratch film {'rows': 378, 'passed': 89, 'failed': 289, 'skipped': 0}
+  rows whose word differs 86
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speec
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's doubled triangles that lie under the skin at rest stay under it at the laugh's peak (B2445 (3)) film, at the laugh's peak, 
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's eyes at rest on the file: neither eye stands further open than his painted eye, nor the left against the right further than
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) film, from the seat, rest 26.3 gl: each eye's dark p
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) film, from the seat, rest 26.3 ss: each eye's dark p
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B215
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B215
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B215
+    failed standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's far eye's dark at the look at his cards from the seat at 26.3 degrees (B2319 (3)) film: the dark px are no fewer than the f
+    passed standing None : heads/donnie/tripo/shapes.test.mjs :: Donnie's film head made from Brandon's file (/dev/shm/u7scratch/donnie-head.film.glb) in a blink no point of the socket's lining mov
+    failed standing None : heads/donnie/tripo/shapes.test.mjs :: Donnie's film head made from Brandon's file (/dev/shm/u7scratch/donnie-head.film.glb) is there, and it is the file its json names
+    passed standing None : heads/donnie/tripo/shapes.test.mjs :: Donnie's film head made from Brandon's file (/dev/shm/u7scratch/donnie-head.film.glb) no point of any shape moves more than 1.5 time
+    None standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's film head made from Brandon's file (/dev/shm/u7standing/donnie-head.film.glb) in a blink no point of the socket's lining mo
+    None standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's film head made from Brandon's file (/dev/shm/u7standing/donnie-head.film.glb) is there, and it is the file its json names
+    None standing passed : heads/donnie/tripo/shapes.test.mjs :: Donnie's film head made from Brandon's file (/dev/shm/u7standing/donnie-head.film.glb) no point of any shape moves more than 1.5 tim
+  rows not passed with the scratch film 289
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) carries its own step at its root and its own numbers on the head
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) carries the parts the page looks for, by name
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) lids close fully: with both blinks at the file's shut value no point
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries every shape name of the config and no other
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries its own step at its root and its own numbers on the head
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries the parts the page looks for, by name
+done 9:23:17 PM

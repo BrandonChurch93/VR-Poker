@@ -5108,3 +5108,20 @@ were drawn (exit 0) and both readers stopped: "the stills are not of the head fi
 readers hold the still to the head file its marked copy was made from). So no cell of the scratch film is read by 1197.
 Job 1198: the unit rows again, the dir holding every file of the tripo dir by link. Job 1199: a marked counting copy made
 from the scratch film as the standing's was, then the same draw and readers, beside job 1197's standing report.
+
+## 9:26 PM MT, Dec 10: jobs 1198 (17 s) and 1199 (116 s) READ: unit rows RED BY RECORD on the scratch film; page rows as the standing's
+
+Red first. Job 1198, MEASURED (rhf6/rows/unit2_rows_by_cause.json; job1198.log): the two unit files in /tmp/w/j2 read
+378 rows on each pair. Standing pair: 164 passed, 214 not. Standing rough with the scratch film a4ed93f6: 89 passed,
+289 not. 75 rows pass on the standing pair and do not with the scratch film (the job's own line says 86: it counted 11
+rows twice, whose names hold the dir's name); the first line of every one of the 75 says its record or fitted file is of
+another head file (62 "expected sha to be sha", 5 "the fitted file is made from this folder's film head", 8 "no reading /
+no still of this film head file (sha256 a4ed93f6)" and the like). So these 75 are RED BY RECORD: the records of the dir
+are the standing film's, and no value of the scratch film was read by them. UNKNOWN: how each would read by value with
+records drawn of a4ed93f6 (not drawn: a record set of a file that is named to no one is a build's work, not asked).
+214 rows are not passed on both alike (78 of them with a first line that differs, sha left out; not looked into here).
+Job 1199, MEASURED (job1199.log): a marked counting copy made from the scratch film (c8d03b08, /dev/shm alone); the
+cards look drawn on gl, film; both readers exit 0. Beside job 1197's report of the standing film: page rows 142 cells,
+6 differ, every one a file name or sha256; lamp-left-out reader 135 cells, 4 differ, every one a file name or sha256.
+Next: job 1200 fits the scratch film and the standing pair by the mouth of 0743e0b4; jobs 1201 and 1202 read the gate
+on 0743e0b4 with each, one process at a time, then the rows side by side.
