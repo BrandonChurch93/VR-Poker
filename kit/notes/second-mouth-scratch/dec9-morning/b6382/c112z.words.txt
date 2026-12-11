@@ -1,0 +1,9 @@
+c112z.words.txt -- words and forecast before the runs of c112z.py and c112y.sh. Written 12:09:36 PM MT Dec 11 (clock read). Two reads at rest for B6382 (4)'s paper, the NEXT of my Mail 474. No draw, nothing made, no bar, no src line changed. One process at a time: c112z.py first, then c112y.sh.
+WHAT I HAD READ BEFORE THESE WORDS: c112w.out and c112x.out whole. Not read: any ray with my piece left out; any src line that names a shadow.
+WHY: Mail 474 left two things UNKNOWN: whether the others' draws alone (the head's skin, the hair, the eyeballs) stand between his top lamp and the lip and the teeth; and whether the game lays his top lamp's shadow on my piece's draws and on the head's.
+FORECAST:
+A1. c112z.py: with my piece left out, the lip's box stands in shade by a ray on 0.95 or more of its px (the lip lies under the head's own hull as the lamp sees it).
+A2. c112z.py: with my piece left out, the seen teeth stand in shade by a ray on 0.95 or more of their px.
+Y1. c112y.sh: bcbbbe7c's src sets castShadow and receiveShadow on a man's head by one walk over its draws that leaves none of my piece's draws out.
+Y2. c112y.sh: the git read works without a fetch (rc 0). If it does not, the paper says the lines are unread and nothing more is tried.
+IF A1 and A2 hold, the top lamp is kept off the lip and the teeth by the others' draws alone, by a ray; the game's own shadow stays as c112y.sh's lines say and no further.
