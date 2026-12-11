@@ -6031,3 +6031,30 @@ Forecasts.
 - K6 (low trust): neither record in that step or the one before in under 10 of the 49.
 
 **Limits.** The nearest thing is read flat, middle to middle, among the things not asleep and the bottle and the roll; it is a nearness, not a touch. A record of a hit is written only over the table's own least closing speed and not again inside its cooldown for the same pair, so "no record" is not "no touch". Nothing named, offered or laid. No mend is opened.
+
+## 130. As found: the whiskey bottle strikes Donnie's glass in each of the 49 starts where that glass is tipped (1:18 PM MT)
+
+**Section 129's read as found.** Run after section 129 was pushed (86974fbe; units165 exit 0, 75 passed, 3 expected fail of 78, 187.81 s). 1c6baf8b checked out with no branch, read once; the tree's status 0 after; 111 local branches before and after; disk 5,780 MB before the run. Counts and ranges are the tool's own SUMD lines.
+
+**Misses first.**
+
+- K6 FELL by one: I forecast neither record of a hit in that step or the one before in under 10 of the 49. Found: 10.
+- K5 FELL in its second half: I forecast roll.Donnie.0 named in most of the rest. Found: the roll is named in none.
+
+MET: K1, K2, K3, K4, and K5 in its first half.
+
+MEASURED (`npx tsx /tmp/fg/lv/cfg/donnie49.mts` on 1c6baf8b, exit 0, 35 s, error file 0 bytes, 96 lines: 93 DON, 3 SUMD).
+
+- K1 MET, the control: 93 of 93.
+- K2 MET: glass.Donnie carries the tipped mark at the asking in 0 of 93. So section 128's limit is closed for the glass: the 49 are tipped after the asking. (For roll.Donnie.0 the mark at the asking is still not read.)
+- K3 MET: first tipped after the asking in 49, on ticks 29 to 43; not tipped and over 1 mm from where it stood at 3 s in 4; not tipped and within 1 mm in 40.
+- K4 MET: the whiskey bottle is tipped before glass.Donnie in 49 of 49 (the roll before it too in 45, not before in 4).
+- The rows of that step or the one before, in 49 of 49: "hit of whiskey_bottle on glass.Donnie", "tipped of glass.Donnie on felt", "spill of glass.Donnie on felt".
+- K5, first half MET: the whiskey bottle's own record of a hit is new and names the glass in 39 of the 49. In the other 10 no record names it at the step's end, though the row is there. STATED, not read: the bottle's record was written again for another thing inside the same step.
+- The glass's own record of a hit is not new in 49 of 49. The nearest thing not asleep before that step is the whiskey bottle in 49 of 49, 85.3 to 106.6 mm middle to middle, flat.
+
+**What it settles.** Section 128's UNKNOWN is closed: by the table's own rows the whiskey bottle strikes Donnie's glass in each of the 49 starts where that glass is tipped, the 45 as well as the 4. After93's "first names" read only the first thing the bottle met, which was the roll.
+
+**Where the bottle's fault stands on 1c6baf8b, by the reads of sections 118 to 130.** In the right hand's take of the quarters or the flare the bottle lies tipped in 93 of 900 starts: moved by the hand's push in 86, by the struck glass in 7. Sent away, it tips Donnie's roll in 89 and strikes and tips Donnie's glass in 49. Not mended. No row reads Donnie's things.
+
+**Limits.** As section 129 said. Whether roll.Donnie.0 carried the tipped mark at the asking is not read. "Tipped" is the table's mark alone; nothing is said of a look. Nothing named, offered or laid. No mend is opened.
