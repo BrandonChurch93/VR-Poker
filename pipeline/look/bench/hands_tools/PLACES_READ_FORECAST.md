@@ -34,3 +34,22 @@ forearm HELD to its own side (that branch is by file alone, not weighed against 
 - The words rest on a gate of 16.17 mm for a low thing and 3 mm across the line for a tall one, both taken at
   place 1 with the right hand; elsewhere they are a guess by rule and may fall.
 - The rough tier's cloth of the taking arm alone; the resting arm and the film tier are not read.
+
+## Added 4:35 PM MT, before batch 2: the lead's B6582 narrows the places
+
+- B6582 (1), (2): seven places are not clear by the game's own firstClear (the shop's print of 4:12 PM, STATED):
+  dice 18; darts 15; quarters 9, 11, 14, 15; flare 8. They are NOT RUN. Their lines in `unit_forecast.txt`
+  (13 units) are a forecast of nothing and are judged by nothing. `places.json` is now the lead's 24 places
+  (44 units); the list of B6577 is kept as `places.b6577.json`.
+- NONE OF THE SEVEN WAS READ. Batch 1 began 4:26 PM on the list of B6577, whose 11th entry is dice 18. I stopped
+  it by hand at 4:35:00 PM, on the print of the sum of dice 12 left, before any start of dice 13 or dice 18
+  (0 lines of either in the print). MISS OF MINE BY THAT STOP: the tool's last line (K1, K2, K3 of the batch)
+  was not printed, so K1 and K2 of batch 1 are NOT ON PRINT. K3 is on the sums' lines: laid in 180 of 180.
+- Batch 1 read: dice 2, 3, 5, 6, 7, 8, 9, 10, 12, both hands: 18 units, 180 starts, 0 counted out, 180 held.
+  Against the forecast (`compare.b1.txt`): INSIDE stands 10, falls 0; OUT stands 315, falls 0; OPEN 17.
+- Batch 2 begins at entry 9 (dice 13) of the new file. Forecast of it: the lines of `unit_forecast.txt` for
+  its units, unchanged; the part of the way before the wrist passes 560 mm is OPEN for every place (B6582 (4));
+  counted out 0 (these places are clear by the shop's print); K1 not found 0; K2 parting 0.
+- FOUND IN BATCH 1 AND NOT FORECAST (my sum has no thing that moves): at dice 6 with the left hand Vince's roll
+  (roll.Vince.0) moved before the hold in 10 of 10 starts, 12.63 to 52.68 mm, 10 to 18 ticks before the hold.
+  Forecast for batch 2 on things that move: NOT FORECAST; each is named as it comes.
