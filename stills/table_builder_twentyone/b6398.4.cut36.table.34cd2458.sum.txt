@@ -1,0 +1,205 @@
+CUTS READ 35: deal the draw, dealer draws, lean back, show his cards, sip
+BY ACTION 4 "sip", 25 "deal the draw", 3 "show his cards", 2 "dealer draws", 1 "lean back"
+
+PART 1, THE LINE AS READ. Per cut: tick, action; H the hold's step on the cut's tick; D0 the greatest step of a card of the fan AS DRAWN on that tick (the card);
+W0 that card's OWN step of the way on that tick (its whole way x the share of the way it took, by what Sal plays); H+W0 their SUM; D0 less the sum;
+D1, D2, D3 the greatest step as drawn of those cards (not on a path) on the three ticks after, with the hold's step on each in brackets. mm.
+  4888 sip.2              H   0.11  D0  36.28 (card.21, of 5)  W0  36.32 (way 435.89, share after 0.9167, played before 1.0000)  SUM  36.43  D0-SUM  -0.15  D1  12.11 [0.00]  D2  48.43 [0.00]  D3  48.43 [0.00]
+  5964 deal the draw.0    H  11.59  D0  46.58 (card.21, of 5)  W0  37.21 (way 446.57, share after 0.9167, played before 1.0000)  SUM  48.80  D0-SUM  -2.22  D1  12.40 [0.00]  D2  49.62 [0.00]  D3  49.62 [0.00]
+  6208 deal the draw.0    H  11.53  D0  44.71 (card.21, of 5)  W0  35.68 (way 428.15, share after 0.9167, played before 1.0000)  SUM  47.21  D0-SUM  -2.50  D1  11.89 [0.00]  D2  47.57 [0.00]  D3  47.57 [0.00]
+  6460 deal the draw.0    H  11.69  D0  44.56 (card.21, of 5)  W0  35.64 (way 427.63, share after 0.9167, played before 1.0000)  SUM  47.33  D0-SUM  -2.77  D1  11.88 [0.00]  D2  47.51 [0.00]  D3  47.51 [0.00]
+  8308 show his cards.0   H   0.77  D0   0.77 (card.3, of 5)  W0   0.00 (way 434.86, share after 1.0000, played before 1.0000)  SUM   0.77  D0-SUM  +0.00  D1  48.68 [0.00]  D2  48.68 [0.00]  D3  48.68 [0.00]
+ 11980 sip.0              H   0.20  D0  36.83 (card.43, of 5)  W0  36.75 (way 440.96, share after 0.9167, played before 1.0000)  SUM  36.95  D0-SUM  -0.12  D1  12.25 [0.00]  D2  49.00 [0.00]  D3  49.00 [0.00]
+ 12140 deal the draw.0    H  11.95  D0  44.54 (card.43, of 5)  W0  35.88 (way 430.51, share after 0.9167, played before 1.0000)  SUM  47.83  D0-SUM  -3.29  D1  11.96 [0.00]  D2  47.83 [0.00]  D3  47.83 [0.00]
+ 12560 deal the draw.0    H  11.89  D0  44.46 (card.43, of 5)  W0  35.71 (way 428.50, share after 0.9167, played before 1.0000)  SUM  47.60  D0-SUM  -3.14  D1  11.90 [0.00]  D2  47.61 [0.00]  D3  47.61 [0.00]
+ 12716 deal the draw.0    H   9.16  D0  38.05 (card.43, of 5)  W0  30.67 (way 368.00, share after 0.9167, played before 1.0000)  SUM  39.83  D0-SUM  -1.78  D1  10.22 [0.00]  D2  40.89 [0.00]  D3  40.89 [0.00]
+ 18716 deal the draw.0    H  11.71  D0  44.82 (card.50, of 5)  W0  36.09 (way 433.09, share after 0.9167, played before 1.0000)  SUM  47.80  D0-SUM  -2.98  D1  12.03 [0.00]  D2  48.12 [0.00]  D3  48.12 [0.00]
+ 20272 deal the draw.0    H  11.84  D0  44.70 (card.50, of 5)  W0  36.05 (way 432.60, share after 0.9167, played before 1.0000)  SUM  47.89  D0-SUM  -3.19  D1  12.02 [0.00]  D2  48.07 [0.00]  D3  48.07 [0.00]
+ 26244 deal the draw.0    H  11.59  D0  50.31 (card.17, of 5)  W0  40.75 (way 488.94, share after 0.9167, played before 1.0000)  SUM  52.34  D0-SUM  -2.03  D1  13.58 [0.00]  D2  54.33 [0.00]  D3  54.33 [0.00]
+ 26412 deal the draw.0    H  11.47  D0  44.92 (card.17, of 5)  W0  35.94 (way 431.27, share after 0.9167, played before 1.0000)  SUM  47.41  D0-SUM  -2.49  D1  11.98 [0.00]  D2  47.92 [0.00]  D3  47.92 [0.00]
+ 28312 show his cards.1   H   0.66  D0   0.66 (card.14, of 5)  W0   0.00 (way 429.98, share after 1.0000, played before 1.0000)  SUM   0.66  D0-SUM  +0.00  D1  48.51 [0.00]  D2  48.51 [0.00]  D3  48.51 [0.00]
+ 30968 deal the draw.0    H  12.12  D0  47.93 (card.39, of 5)  W0  39.37 (way 472.39, share after 0.9167, played before 1.0000)  SUM  51.49  D0-SUM  -3.56  D1  13.12 [0.00]  D2  52.49 [0.00]  D3  52.49 [0.00]
+ 31248 deal the draw.0    H  11.92  D0  44.50 (card.39, of 5)  W0  35.77 (way 429.25, share after 0.9167, played before 1.0000)  SUM  47.69  D0-SUM  -3.19  D1  11.92 [0.00]  D2  47.69 [0.00]  D3  47.69 [0.00]
+ 37192 deal the draw.0    H  11.55  D0  46.54 (card.27, of 5)  W0  37.48 (way 449.70, share after 0.9167, played before 1.0000)  SUM  49.03  D0-SUM  -2.49  D1  12.49 [0.00]  D2  49.97 [0.00]  D3  49.97 [0.00]
+ 37332 deal the draw.0    H  12.39  D0  44.55 (card.27, of 5)  W0  35.83 (way 430.01, share after 0.9167, played before 1.0000)  SUM  48.22  D0-SUM  -3.67  D1  11.94 [0.00]  D2  47.78 [0.00]  D3  47.78 [0.00]
+ 42004 deal the draw.0    H  11.80  D0  44.60 (card.5, of 5)  W0  35.64 (way 427.65, share after 0.9167, played before 1.0000)  SUM  47.44  D0-SUM  -2.84  D1  11.88 [0.00]  D2  47.52 [0.00]  D3  47.52 [0.00]
+ 42152 deal the draw.0    H  14.16  D0  49.39 (card.5, of 5)  W0  37.44 (way 449.29, share after 0.9167, played before 1.0000)  SUM  51.60  D0-SUM  -2.21  D1  12.48 [0.00]  D2  49.92 [0.00]  D3  49.92 [0.00]
+ 46032 deal the draw.0    H   9.28  D0  38.04 (card.49, of 5)  W0  30.58 (way 366.91, share after 0.9167, played before 1.0000)  SUM  39.86  D0-SUM  -1.82  D1  10.19 [0.00]  D2  40.77 [0.00]  D3  40.77 [0.00]
+ 46364 deal the draw.0    H  10.27  D0  38.06 (card.49, of 5)  W0  30.96 (way 371.55, share after 0.9167, played before 1.0000)  SUM  41.23  D0-SUM  -3.17  D1  10.32 [0.00]  D2  41.28 [0.00]  D3  41.28 [0.00]
+ 50876 deal the draw.0    H  10.63  D0  38.27 (card.34, of 5)  W0  31.02 (way 372.22, share after 0.9167, played before 1.0000)  SUM  41.65  D0-SUM  -3.38  D1  10.34 [0.00]  D2  41.36 [0.00]  D3  41.36 [0.00]
+ 51036 deal the draw.0    H   9.47  D0  37.63 (card.34, of 5)  W0  30.61 (way 367.26, share after 0.9167, played before 1.0000)  SUM  40.08  D0-SUM  -2.45  D1  10.20 [0.00]  D2  40.81 [0.00]  D3  40.81 [0.00]
+ 51216 dealer draws.0     H  11.57  D0  44.66 (card.34, of 5)  W0  35.65 (way 427.85, share after 0.9167, played before 1.0000)  SUM  47.22  D0-SUM  -2.56  D1  11.80 [0.00]  D2  47.19 [0.00]  D3  47.19 [0.00]
+ 53824 lean back.1        H   0.08  D0  36.78 (card.8, of 5)  W0  36.76 (way 441.06, share after 0.9167, played before 1.0000)  SUM  36.84  D0-SUM  -0.06  D1  12.25 [0.00]  D2  49.01 [0.00]  D3  49.01 [0.00]
+ 54844 sip.2              H   0.24  D0  36.25 (card.8, of 5)  W0  36.33 (way 436.00, share after 0.9167, played before 1.0000)  SUM  36.57  D0-SUM  -0.32  D1  12.11 [0.00]  D2  48.44 [0.00]  D3  48.44 [0.00]
+ 55064 deal the draw.0    H  11.72  D0  50.22 (card.8, of 5)  W0  40.74 (way 488.87, share after 0.9167, played before 1.0000)  SUM  52.46  D0-SUM  -2.24  D1  13.58 [0.00]  D2  54.32 [0.00]  D3  54.32 [0.00]
+ 55416 deal the draw.0    H  11.55  D0  44.92 (card.8, of 5)  W0  36.05 (way 432.56, share after 0.9167, played before 1.0000)  SUM  47.60  D0-SUM  -2.68  D1  12.02 [0.00]  D2  48.06 [0.00]  D3  48.06 [0.00]
+ 55568 dealer draws.0     H   9.65  D0  37.85 (card.8, of 5)  W0  30.83 (way 369.91, share after 0.9167, played before 1.0000)  SUM  40.48  D0-SUM  -2.63  D1  10.28 [0.00]  D2  41.10 [0.00]  D3  41.10 [0.00]
+ 66492 sip.0              H   0.71  D0  36.70 (card.31, of 5)  W0  36.44 (way 437.22, share after 0.9167, played before 1.0000)  SUM  37.15  D0-SUM  -0.45  D1  12.14 [0.00]  D2  48.58 [0.00]  D3  48.58 [0.00]
+ 66716 deal the draw.0    H  11.47  D0  44.81 (card.31, of 5)  W0  35.76 (way 429.12, share after 0.9167, played before 1.0000)  SUM  47.23  D0-SUM  -2.42  D1  11.92 [0.00]  D2  47.68 [0.00]  D3  47.68 [0.00]
+ 67092 deal the draw.0    H  11.71  D0  44.82 (card.31, of 5)  W0  36.09 (way 433.09, share after 0.9167, played before 1.0000)  SUM  47.80  D0-SUM  -2.98  D1  12.03 [0.00]  D2  48.12 [0.00]  D3  48.12 [0.00]
+ 67272 deal the draw.0    H   4.74  D0  41.50 (card.31, of 5)  W0  37.06 (way 444.75, share after 0.9167, played before 1.0000)  SUM  41.80  D0-SUM  -0.30  D1  12.35 [0.00]  D2  49.42 [0.00]  D3  49.42 [0.00]
+ 69500 show his cards.2   H   0.72  D0   0.72 (card.1, of 5)  W0   0.00 (way 427.03, share after 1.0000, played before 1.0000)  SUM   0.72  D0-SUM  +0.00  D1  48.62 [0.00]  D2  48.62 [0.00]  D3  48.62 [0.00]
+
+CUTS WITH THE HOLD'S STEP OVER 12.12 mm: 2 of 35: 37332 12.39, 42152 14.16
+THE HOLD'S STEP over the cuts: 0.08 to 14.16 mm; over 12 mm 3, over 8 mm 26, over 4 mm 27
+D0 AS DRAWN: 0.66 to 50.31 mm; over 60 mm on 0 cuts, over 50 mm on 2
+THE SUM H+W0: 0.66 to 52.46 mm; over 60 mm on 0 cuts, over 50 mm on 4
+D0 LESS THE SUM: -3.67 to +0.00 mm (what the plain sum puts on top of the drawn step)
+D1 AS DRAWN, the cut's +1: 10.19 to 48.68 mm; over 60 mm on 0, over 50 mm on 0; the hold's step on that tick 0.00 to 0.00 mm
+D2 AS DRAWN, the cut's +2: 40.77 to 54.33 mm; over 60 mm on 0, over 50 mm on 3; the hold's step on that tick 0.00 to 0.00 mm
+D3 AS DRAWN, the cut's +3: 40.77 to 54.33 mm; over 60 mm on 0, over 50 mm on 3; the hold's step on that tick 0.00 to 0.00 mm
+
+PART 2, THE FORECAST BY SUM (NOT MEASURED; nothing built, nothing drawn for it). The hold's step on the cut's tick held to CAP; what is over CAP spread on the
+ticks after at CAP a tick at the most. F0 = W0 + min(H, CAP). F1, F2, F3 = D1, D2, D3 of the line + the part of the hold's step spread onto that tick.
+
+NO CAP (the line by the same sum, for the count beside)
+  4888 sip.2              hold  0.11  0.00  0.00  0.00  F0  36.43  F1  12.11  F2  48.43  F3  48.43
+  5964 deal the draw.0    hold 11.59  0.00  0.00  0.00  F0  48.80  F1  12.40  F2  49.62  F3  49.62
+  6208 deal the draw.0    hold 11.53  0.00  0.00  0.00  F0  47.21  F1  11.89  F2  47.57  F3  47.57
+  6460 deal the draw.0    hold 11.69  0.00  0.00  0.00  F0  47.33  F1  11.88  F2  47.51  F3  47.51
+  8308 show his cards.0   hold  0.77  0.00  0.00  0.00  F0   0.77  F1  48.68  F2  48.68  F3  48.68
+ 11980 sip.0              hold  0.20  0.00  0.00  0.00  F0  36.95  F1  12.25  F2  49.00  F3  49.00
+ 12140 deal the draw.0    hold 11.95  0.00  0.00  0.00  F0  47.83  F1  11.96  F2  47.83  F3  47.83
+ 12560 deal the draw.0    hold 11.89  0.00  0.00  0.00  F0  47.60  F1  11.90  F2  47.61  F3  47.61
+ 12716 deal the draw.0    hold  9.16  0.00  0.00  0.00  F0  39.83  F1  10.22  F2  40.89  F3  40.89
+ 18716 deal the draw.0    hold 11.71  0.00  0.00  0.00  F0  47.80  F1  12.03  F2  48.12  F3  48.12
+ 20272 deal the draw.0    hold 11.84  0.00  0.00  0.00  F0  47.89  F1  12.02  F2  48.07  F3  48.07
+ 26244 deal the draw.0    hold 11.59  0.00  0.00  0.00  F0  52.34  F1  13.58  F2  54.33  F3  54.33  over 50
+ 26412 deal the draw.0    hold 11.47  0.00  0.00  0.00  F0  47.41  F1  11.98  F2  47.92  F3  47.92
+ 28312 show his cards.1   hold  0.66  0.00  0.00  0.00  F0   0.66  F1  48.51  F2  48.51  F3  48.51
+ 30968 deal the draw.0    hold 12.12  0.00  0.00  0.00  F0  51.49  F1  13.12  F2  52.49  F3  52.49  over 50
+ 31248 deal the draw.0    hold 11.92  0.00  0.00  0.00  F0  47.69  F1  11.92  F2  47.69  F3  47.69
+ 37192 deal the draw.0    hold 11.55  0.00  0.00  0.00  F0  49.03  F1  12.49  F2  49.97  F3  49.97
+ 37332 deal the draw.0    hold 12.39  0.00  0.00  0.00  F0  48.22  F1  11.94  F2  47.78  F3  47.78
+ 42004 deal the draw.0    hold 11.80  0.00  0.00  0.00  F0  47.44  F1  11.88  F2  47.52  F3  47.52
+ 42152 deal the draw.0    hold 14.16  0.00  0.00  0.00  F0  51.60  F1  12.48  F2  49.92  F3  49.92  over 50
+ 46032 deal the draw.0    hold  9.28  0.00  0.00  0.00  F0  39.86  F1  10.19  F2  40.77  F3  40.77
+ 46364 deal the draw.0    hold 10.27  0.00  0.00  0.00  F0  41.23  F1  10.32  F2  41.28  F3  41.28
+ 50876 deal the draw.0    hold 10.63  0.00  0.00  0.00  F0  41.65  F1  10.34  F2  41.36  F3  41.36
+ 51036 deal the draw.0    hold  9.47  0.00  0.00  0.00  F0  40.08  F1  10.20  F2  40.81  F3  40.81
+ 51216 dealer draws.0     hold 11.57  0.00  0.00  0.00  F0  47.22  F1  11.80  F2  47.19  F3  47.19
+ 53824 lean back.1        hold  0.08  0.00  0.00  0.00  F0  36.84  F1  12.25  F2  49.01  F3  49.01
+ 54844 sip.2              hold  0.24  0.00  0.00  0.00  F0  36.57  F1  12.11  F2  48.44  F3  48.44
+ 55064 deal the draw.0    hold 11.72  0.00  0.00  0.00  F0  52.46  F1  13.58  F2  54.32  F3  54.32  over 50
+ 55416 deal the draw.0    hold 11.55  0.00  0.00  0.00  F0  47.60  F1  12.02  F2  48.06  F3  48.06
+ 55568 dealer draws.0     hold  9.65  0.00  0.00  0.00  F0  40.48  F1  10.28  F2  41.10  F3  41.10
+ 66492 sip.0              hold  0.71  0.00  0.00  0.00  F0  37.15  F1  12.14  F2  48.58  F3  48.58
+ 66716 deal the draw.0    hold 11.47  0.00  0.00  0.00  F0  47.23  F1  11.92  F2  47.68  F3  47.68
+ 67092 deal the draw.0    hold 11.71  0.00  0.00  0.00  F0  47.80  F1  12.03  F2  48.12  F3  48.12
+ 67272 deal the draw.0    hold  4.74  0.00  0.00  0.00  F0  41.80  F1  12.35  F2  49.42  F3  49.42
+ 69500 show his cards.2   hold  0.72  0.00  0.00  0.00  F0   0.72  F1  48.62  F2  48.62  F3  48.62
+COUNT NO CAP (the line by the same sum, for the count beside): of 140 steps (36 cuts x 4 ticks) over 60 mm 0 on 0 cuts, over 50 mm 10 on 4 cuts; by tick (+0, +1, +2, +3) over 60: 0, 0, 0, 0; over 50: 4, 0, 3, 3; cuts with some of the hold's step left for +4 on: 0
+
+CAP 12 mm
+  4888 sip.2              hold  0.11  0.00  0.00  0.00  F0  36.43  F1  12.11  F2  48.43  F3  48.43
+  5964 deal the draw.0    hold 11.59  0.00  0.00  0.00  F0  48.80  F1  12.40  F2  49.62  F3  49.62
+  6208 deal the draw.0    hold 11.53  0.00  0.00  0.00  F0  47.21  F1  11.89  F2  47.57  F3  47.57
+  6460 deal the draw.0    hold 11.69  0.00  0.00  0.00  F0  47.33  F1  11.88  F2  47.51  F3  47.51
+  8308 show his cards.0   hold  0.77  0.00  0.00  0.00  F0   0.77  F1  48.68  F2  48.68  F3  48.68
+ 11980 sip.0              hold  0.20  0.00  0.00  0.00  F0  36.95  F1  12.25  F2  49.00  F3  49.00
+ 12140 deal the draw.0    hold 11.95  0.00  0.00  0.00  F0  47.83  F1  11.96  F2  47.83  F3  47.83
+ 12560 deal the draw.0    hold 11.89  0.00  0.00  0.00  F0  47.60  F1  11.90  F2  47.61  F3  47.61
+ 12716 deal the draw.0    hold  9.16  0.00  0.00  0.00  F0  39.83  F1  10.22  F2  40.89  F3  40.89
+ 18716 deal the draw.0    hold 11.71  0.00  0.00  0.00  F0  47.80  F1  12.03  F2  48.12  F3  48.12
+ 20272 deal the draw.0    hold 11.84  0.00  0.00  0.00  F0  47.89  F1  12.02  F2  48.07  F3  48.07
+ 26244 deal the draw.0    hold 11.59  0.00  0.00  0.00  F0  52.34  F1  13.58  F2  54.33  F3  54.33  over 50
+ 26412 deal the draw.0    hold 11.47  0.00  0.00  0.00  F0  47.41  F1  11.98  F2  47.92  F3  47.92
+ 28312 show his cards.1   hold  0.66  0.00  0.00  0.00  F0   0.66  F1  48.51  F2  48.51  F3  48.51
+ 30968 deal the draw.0    hold 12.00  0.12  0.00  0.00  F0  51.37  F1  13.24  F2  52.49  F3  52.49  over 50
+ 31248 deal the draw.0    hold 11.92  0.00  0.00  0.00  F0  47.69  F1  11.92  F2  47.69  F3  47.69
+ 37192 deal the draw.0    hold 11.55  0.00  0.00  0.00  F0  49.03  F1  12.49  F2  49.97  F3  49.97
+ 37332 deal the draw.0    hold 12.00  0.39  0.00  0.00  F0  47.83  F1  12.33  F2  47.78  F3  47.78
+ 42004 deal the draw.0    hold 11.80  0.00  0.00  0.00  F0  47.44  F1  11.88  F2  47.52  F3  47.52
+ 42152 deal the draw.0    hold 12.00  2.16  0.00  0.00  F0  49.44  F1  14.64  F2  49.92  F3  49.92
+ 46032 deal the draw.0    hold  9.28  0.00  0.00  0.00  F0  39.86  F1  10.19  F2  40.77  F3  40.77
+ 46364 deal the draw.0    hold 10.27  0.00  0.00  0.00  F0  41.23  F1  10.32  F2  41.28  F3  41.28
+ 50876 deal the draw.0    hold 10.63  0.00  0.00  0.00  F0  41.65  F1  10.34  F2  41.36  F3  41.36
+ 51036 deal the draw.0    hold  9.47  0.00  0.00  0.00  F0  40.08  F1  10.20  F2  40.81  F3  40.81
+ 51216 dealer draws.0     hold 11.57  0.00  0.00  0.00  F0  47.22  F1  11.80  F2  47.19  F3  47.19
+ 53824 lean back.1        hold  0.08  0.00  0.00  0.00  F0  36.84  F1  12.25  F2  49.01  F3  49.01
+ 54844 sip.2              hold  0.24  0.00  0.00  0.00  F0  36.57  F1  12.11  F2  48.44  F3  48.44
+ 55064 deal the draw.0    hold 11.72  0.00  0.00  0.00  F0  52.46  F1  13.58  F2  54.32  F3  54.32  over 50
+ 55416 deal the draw.0    hold 11.55  0.00  0.00  0.00  F0  47.60  F1  12.02  F2  48.06  F3  48.06
+ 55568 dealer draws.0     hold  9.65  0.00  0.00  0.00  F0  40.48  F1  10.28  F2  41.10  F3  41.10
+ 66492 sip.0              hold  0.71  0.00  0.00  0.00  F0  37.15  F1  12.14  F2  48.58  F3  48.58
+ 66716 deal the draw.0    hold 11.47  0.00  0.00  0.00  F0  47.23  F1  11.92  F2  47.68  F3  47.68
+ 67092 deal the draw.0    hold 11.71  0.00  0.00  0.00  F0  47.80  F1  12.03  F2  48.12  F3  48.12
+ 67272 deal the draw.0    hold  4.74  0.00  0.00  0.00  F0  41.80  F1  12.35  F2  49.42  F3  49.42
+ 69500 show his cards.2   hold  0.72  0.00  0.00  0.00  F0   0.72  F1  48.62  F2  48.62  F3  48.62
+COUNT CAP 12 mm: of 140 steps (36 cuts x 4 ticks) over 60 mm 0 on 0 cuts, over 50 mm 9 on 3 cuts; by tick (+0, +1, +2, +3) over 60: 0, 0, 0, 0; over 50: 3, 0, 3, 3; cuts with some of the hold's step left for +4 on: 0
+
+CAP 8 mm
+  4888 sip.2              hold  0.11  0.00  0.00  0.00  F0  36.43  F1  12.11  F2  48.43  F3  48.43
+  5964 deal the draw.0    hold  8.00  3.59  0.00  0.00  F0  45.21  F1  15.99  F2  49.62  F3  49.62
+  6208 deal the draw.0    hold  8.00  3.53  0.00  0.00  F0  43.68  F1  15.42  F2  47.57  F3  47.57
+  6460 deal the draw.0    hold  8.00  3.69  0.00  0.00  F0  43.64  F1  15.57  F2  47.51  F3  47.51
+  8308 show his cards.0   hold  0.77  0.00  0.00  0.00  F0   0.77  F1  48.68  F2  48.68  F3  48.68
+ 11980 sip.0              hold  0.20  0.00  0.00  0.00  F0  36.95  F1  12.25  F2  49.00  F3  49.00
+ 12140 deal the draw.0    hold  8.00  3.95  0.00  0.00  F0  43.88  F1  15.91  F2  47.83  F3  47.83
+ 12560 deal the draw.0    hold  8.00  3.89  0.00  0.00  F0  43.71  F1  15.79  F2  47.61  F3  47.61
+ 12716 deal the draw.0    hold  8.00  1.16  0.00  0.00  F0  38.67  F1  11.38  F2  40.89  F3  40.89
+ 18716 deal the draw.0    hold  8.00  3.71  0.00  0.00  F0  44.09  F1  15.74  F2  48.12  F3  48.12
+ 20272 deal the draw.0    hold  8.00  3.84  0.00  0.00  F0  44.05  F1  15.86  F2  48.07  F3  48.07
+ 26244 deal the draw.0    hold  8.00  3.59  0.00  0.00  F0  48.75  F1  17.17  F2  54.33  F3  54.33  over 50
+ 26412 deal the draw.0    hold  8.00  3.47  0.00  0.00  F0  43.94  F1  15.45  F2  47.92  F3  47.92
+ 28312 show his cards.1   hold  0.66  0.00  0.00  0.00  F0   0.66  F1  48.51  F2  48.51  F3  48.51
+ 30968 deal the draw.0    hold  8.00  4.12  0.00  0.00  F0  47.37  F1  17.24  F2  52.49  F3  52.49  over 50
+ 31248 deal the draw.0    hold  8.00  3.92  0.00  0.00  F0  43.77  F1  15.84  F2  47.69  F3  47.69
+ 37192 deal the draw.0    hold  8.00  3.55  0.00  0.00  F0  45.48  F1  16.04  F2  49.97  F3  49.97
+ 37332 deal the draw.0    hold  8.00  4.39  0.00  0.00  F0  43.83  F1  16.33  F2  47.78  F3  47.78
+ 42004 deal the draw.0    hold  8.00  3.80  0.00  0.00  F0  43.64  F1  15.68  F2  47.52  F3  47.52
+ 42152 deal the draw.0    hold  8.00  6.16  0.00  0.00  F0  45.44  F1  18.64  F2  49.92  F3  49.92
+ 46032 deal the draw.0    hold  8.00  1.28  0.00  0.00  F0  38.58  F1  11.47  F2  40.77  F3  40.77
+ 46364 deal the draw.0    hold  8.00  2.27  0.00  0.00  F0  38.96  F1  12.59  F2  41.28  F3  41.28
+ 50876 deal the draw.0    hold  8.00  2.63  0.00  0.00  F0  39.02  F1  12.97  F2  41.36  F3  41.36
+ 51036 deal the draw.0    hold  8.00  1.47  0.00  0.00  F0  38.61  F1  11.67  F2  40.81  F3  40.81
+ 51216 dealer draws.0     hold  8.00  3.57  0.00  0.00  F0  43.65  F1  15.37  F2  47.19  F3  47.19
+ 53824 lean back.1        hold  0.08  0.00  0.00  0.00  F0  36.84  F1  12.25  F2  49.01  F3  49.01
+ 54844 sip.2              hold  0.24  0.00  0.00  0.00  F0  36.57  F1  12.11  F2  48.44  F3  48.44
+ 55064 deal the draw.0    hold  8.00  3.72  0.00  0.00  F0  48.74  F1  17.30  F2  54.32  F3  54.32  over 50
+ 55416 deal the draw.0    hold  8.00  3.55  0.00  0.00  F0  44.05  F1  15.57  F2  48.06  F3  48.06
+ 55568 dealer draws.0     hold  8.00  1.65  0.00  0.00  F0  38.83  F1  11.93  F2  41.10  F3  41.10
+ 66492 sip.0              hold  0.71  0.00  0.00  0.00  F0  37.15  F1  12.14  F2  48.58  F3  48.58
+ 66716 deal the draw.0    hold  8.00  3.47  0.00  0.00  F0  43.76  F1  15.39  F2  47.68  F3  47.68
+ 67092 deal the draw.0    hold  8.00  3.71  0.00  0.00  F0  44.09  F1  15.74  F2  48.12  F3  48.12
+ 67272 deal the draw.0    hold  4.74  0.00  0.00  0.00  F0  41.80  F1  12.35  F2  49.42  F3  49.42
+ 69500 show his cards.2   hold  0.72  0.00  0.00  0.00  F0   0.72  F1  48.62  F2  48.62  F3  48.62
+COUNT CAP 8 mm: of 140 steps (36 cuts x 4 ticks) over 60 mm 0 on 0 cuts, over 50 mm 6 on 3 cuts; by tick (+0, +1, +2, +3) over 60: 0, 0, 0, 0; over 50: 0, 0, 3, 3; cuts with some of the hold's step left for +4 on: 0
+
+CAP 4 mm
+  4888 sip.2              hold  0.11  0.00  0.00  0.00  F0  36.43  F1  12.11  F2  48.43  F3  48.43
+  5964 deal the draw.0    hold  4.00  4.00  3.59  0.00  F0  41.21  F1  16.40  F2  53.21  F3  49.62  over 50
+  6208 deal the draw.0    hold  4.00  4.00  3.53  0.00  F0  39.68  F1  15.89  F2  51.10  F3  47.57  over 50
+  6460 deal the draw.0    hold  4.00  4.00  3.69  0.00  F0  39.64  F1  15.88  F2  51.20  F3  47.51  over 50
+  8308 show his cards.0   hold  0.77  0.00  0.00  0.00  F0   0.77  F1  48.68  F2  48.68  F3  48.68
+ 11980 sip.0              hold  0.20  0.00  0.00  0.00  F0  36.95  F1  12.25  F2  49.00  F3  49.00
+ 12140 deal the draw.0    hold  4.00  4.00  3.95  0.00  F0  39.88  F1  15.96  F2  51.78  F3  47.83  over 50
+ 12560 deal the draw.0    hold  4.00  4.00  3.89  0.00  F0  39.71  F1  15.90  F2  51.50  F3  47.61  over 50
+ 12716 deal the draw.0    hold  4.00  4.00  1.16  0.00  F0  34.67  F1  14.22  F2  42.05  F3  40.89
+ 18716 deal the draw.0    hold  4.00  4.00  3.71  0.00  F0  40.09  F1  16.03  F2  51.83  F3  48.12  over 50
+ 20272 deal the draw.0    hold  4.00  4.00  3.84  0.00  F0  40.05  F1  16.02  F2  51.91  F3  48.07  over 50
+ 26244 deal the draw.0    hold  4.00  4.00  3.59  0.00  F0  44.75  F1  17.58  F2  57.92  F3  54.33  over 50
+ 26412 deal the draw.0    hold  4.00  4.00  3.47  0.00  F0  39.94  F1  15.98  F2  51.39  F3  47.92  over 50
+ 28312 show his cards.1   hold  0.66  0.00  0.00  0.00  F0   0.66  F1  48.51  F2  48.51  F3  48.51
+ 30968 deal the draw.0    hold  4.00  4.00  4.00  0.12  F0  43.37  F1  17.12  F2  56.49  F3  52.61  over 50
+ 31248 deal the draw.0    hold  4.00  4.00  3.92  0.00  F0  39.77  F1  15.92  F2  51.61  F3  47.69  over 50
+ 37192 deal the draw.0    hold  4.00  4.00  3.55  0.00  F0  41.48  F1  16.49  F2  53.52  F3  49.97  over 50
+ 37332 deal the draw.0    hold  4.00  4.00  4.00  0.39  F0  39.83  F1  15.94  F2  51.78  F3  48.17  over 50
+ 42004 deal the draw.0    hold  4.00  4.00  3.80  0.00  F0  39.64  F1  15.88  F2  51.32  F3  47.52  over 50
+ 42152 deal the draw.0    hold  4.00  4.00  4.00  2.16  F0  41.44  F1  16.48  F2  53.92  F3  52.08  over 50
+ 46032 deal the draw.0    hold  4.00  4.00  1.28  0.00  F0  34.58  F1  14.19  F2  42.05  F3  40.77
+ 46364 deal the draw.0    hold  4.00  4.00  2.27  0.00  F0  34.96  F1  14.32  F2  43.55  F3  41.28
+ 50876 deal the draw.0    hold  4.00  4.00  2.63  0.00  F0  35.02  F1  14.34  F2  43.99  F3  41.36
+ 51036 deal the draw.0    hold  4.00  4.00  1.47  0.00  F0  34.61  F1  14.20  F2  42.28  F3  40.81
+ 51216 dealer draws.0     hold  4.00  4.00  3.57  0.00  F0  39.65  F1  15.80  F2  50.76  F3  47.19  over 50
+ 53824 lean back.1        hold  0.08  0.00  0.00  0.00  F0  36.84  F1  12.25  F2  49.01  F3  49.01
+ 54844 sip.2              hold  0.24  0.00  0.00  0.00  F0  36.57  F1  12.11  F2  48.44  F3  48.44
+ 55064 deal the draw.0    hold  4.00  4.00  3.72  0.00  F0  44.74  F1  17.58  F2  58.04  F3  54.32  over 50
+ 55416 deal the draw.0    hold  4.00  4.00  3.55  0.00  F0  40.05  F1  16.02  F2  51.61  F3  48.06  over 50
+ 55568 dealer draws.0     hold  4.00  4.00  1.65  0.00  F0  34.83  F1  14.28  F2  42.75  F3  41.10
+ 66492 sip.0              hold  0.71  0.00  0.00  0.00  F0  37.15  F1  12.14  F2  48.58  F3  48.58
+ 66716 deal the draw.0    hold  4.00  4.00  3.47  0.00  F0  39.76  F1  15.92  F2  51.15  F3  47.68  over 50
+ 67092 deal the draw.0    hold  4.00  4.00  3.71  0.00  F0  40.09  F1  16.03  F2  51.83  F3  48.12  over 50
+ 67272 deal the draw.0    hold  4.00  0.74  0.00  0.00  F0  41.06  F1  13.09  F2  49.42  F3  49.42
+ 69500 show his cards.2   hold  0.72  0.00  0.00  0.00  F0   0.72  F1  48.62  F2  48.62  F3  48.62
+COUNT CAP 4 mm: of 140 steps (36 cuts x 4 ticks) over 60 mm 0 on 0 cuts, over 50 mm 24 on 20 cuts; by tick (+0, +1, +2, +3) over 60: 0, 0, 0, 0; over 50: 0, 0, 20, 4; cuts with some of the hold's step left for +4 on: 0

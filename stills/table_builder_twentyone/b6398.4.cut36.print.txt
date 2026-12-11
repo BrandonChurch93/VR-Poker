@@ -1,0 +1,117 @@
+B6398 (4), THE FIRST READ, RUN ONCE: SAL'S CUTS ON THE POT TRIAL'S MENDED CODE BESIDE THE JOINED CODE'S, SEED 2
+Written 12:28:06 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone).
+Every number MEASURED by the run and the sum below, MINE, NOT CAST by the first table. Headset: UNKNOWN.
+Read-only: one process, nothing built, laid, named, offered or placed; no bar moved, no test changed.
+The forecast was pushed BEFORE the run: b6398.4.first-read.forecast.paper.txt at c222e6c8.
+
+THE RUN (MEASURED)
+Tree: 34cd2458c015fe6b85148fad5c8ae075420e8179 detached, 0 changes; the probe untracked beside, taken out after (changes 0, zz 0).
+Probe: /home/user/probes/zz_cut36.test.ts sha256 33490844d8014035ab0247ed472d1fb9e2019cbb4f34f48d4d08bed8c5d3d5d6, unchanged
+  (in this branch as b5469.3.zz_cut36.test.ts.txt).
+Command, whole: /tmp/probe.sh zz_cut36 /home/user/prints/b6398.4.cut36.table.34cd2458.raw.txt ZZ_OUT=/home/user/prints/b6398.4.cut36.table.34cd2458.ticks.txt PROBE_OUT=/home/user/prints/b6398.4.cut36.table.34cd2458.mencuts.txt
+  which ran: ZZ_OUT=... PROBE_OUT=... NO_COLOR=1 npx vitest run --project unit tests/zz_cut36.test.ts
+START 12:22:53 PM (free 4561 MB; disk 10,936 MB free), END 12:26:41 PM, Duration 227.31 s, EXIT 0.
+The sum: python3 /tmp/cut36_read.py /home/user/prints/b6398.4.cut36.table.34cd2458.ticks.txt (b5469.3.cut36_read.py.txt); its
+  first part is below. The joined code's side is my print b5469.3.cut36.print.txt (81b224a5, src = ab14c7dc's, Dec 9).
+
+AGAINST THE FORECAST
+ a. FORECAST certain: EXIT 0; list 762 items; 71,632 ticks; over 60 mm by the table 0; largest 58.6 mm at tick 16096,
+    stack.Vince.5.   MEASURED: EXIT 0; 762 items; 71,632 ticks; 0; 58.6 mm at tick 16096, stack.Vince.5.   HELD.
+ b. FORECAST: 195 to 235 s.   MEASURED: 227.31 s.   HELD.
+ c. FORECAST: 30 to 40 cuts.   MEASURED: 35 (25 "deal the draw", 2 "dealer draws", 3 "show his cards", 4 "sip", 1 "lean
+    back"); the joined code: 36 (24, 3, 2, 7 "sip").   HELD.
+ d. FORECAST: Sal's left hold 20 mm or more on NO cut; its largest 11 to 16 mm.   MEASURED: 0.08 to 14.16 mm; the largest
+    14.16 mm (cut 42152).   HELD.
+ e. FORECAST: D0 largest 44 to 56 mm, none over 60.   MEASURED: 0.66 to 50.31 mm; over 60 on 0 cuts; over 50 on 2.   HELD.
+ f. FORECAST: the first "deal the draw" cut with card.39 stands 20 ticks before to 140 ticks after 31056, H 9 to 15 mm,
+    D0 42 to 50 mm.   MEASURED: it stands at tick 30968, 88 ticks BEFORE 31056; H 12.12 mm; D0 47.93 mm.
+    THE WINDOW IS MISSED (H and D0 held). By my own paper "no such cut in that window" is a RED NOT FORECAST: it is told
+    at once in the mail that carries this print. The miss is of my forecast, not of a row: I took the joined night to run
+    EARLIER than this one after it (its whole night is 140 ticks shorter); its deals stand 88 ticks LATER.
+
+WHAT THE TWO PRINTS SAY SIDE BY SIDE (MEASURED; joined code first, this code second)
+ 1. The first 11 cuts are THE SAME on both codes, tick for tick and to the hundredth of a mm: 4888, 5964, 6208, 6460, 8308,
+    11980, 12140, 12560, 12716, 18716, 20272 (H, D0, W0, the way, the card: no difference in the two prints).
+ 2. From the 12th cut to tick 55656 the joined code's cuts of a deal stand 88 ticks later, 15 of them, each the same
+    action and card (paired by a script: joined tick less 88 is a cut here):
+    26332 / 26244 (card.17), 26500 / 26412, 31056 / 30968 (card.39), 31336 / 31248, 37280 / 37192 (card.27), 37420 / 37332,
+    42092 / 42004 (card.5), 46120 / 46032 (card.49), 46452 / 46364, 50964 / 50876 (card.34), 51124 / 51036, 51304 / 51216,
+    55152 / 55064 (card.8), 55504 / 55416, 55656 / 55568. So the two nights part between tick 20272 and tick 26244.
+    The last four (card.31, card.1) stand 52 ticks EARLIER on the joined code: 66664 / 66716, 67040 / 67092, 67220 / 67272,
+    69448 / 69500. Not paired at 88: joined 27888, 31596, 47056, 53836, 57080, 65476 (sips, one "dealer draws"); here 28312,
+    42152 (a "deal the draw", card.5, H 14.16), 53824, 54844, 66492.
+ 3. On the paired cuts after the parting the hold's step and the card's way are NOT the same:
+    31056 / 30968: H 26.53 / 12.12 mm; the way 438.37 / 472.39 mm; W0 36.53 / 39.37 mm; D0 60.52 / 47.93 mm.
+    31336 / 31248: H 9.88 / 11.92; the way 372.22 / 429.25; D0 38.35 / 44.50.
+    37280 / 37192: H 14.29 / 11.55; D0 49.08 / 46.54.     42092 / 42004: H 11.87 / 11.80; the way 492.96 / 427.65.
+    The mencuts lines of the two: joined 31056 "hold L on the cut 26.53 mm, the step before 13.26 mm, look Donnie.2 since
+    31056"; here 30968 "hold L on the cut 12.12 mm, the step before 0.40 mm, look Donnie.1 since 30852". So on the joined
+    code his hold was already going on the tick before the cut and a look began on the cut's own tick; here neither.
+ 4. The men's own acts between differ: joined has 7 "sip" cuts and no "lean back"; this code 4 "sip" and 1 "lean back".
+
+WHAT IT SAYS, and what it does NOT (my reading; the lines above are the measure)
+ SAYS: the 2 steps over 60 mm on the joined code are ONE cut whose hold steps 26.53 mm; on this code the same deal is cut
+ with a hold's step of 12.12 mm and no card goes over 50.31 mm on any cut. On the SAME night (the 11 cuts before the
+ parting) the two codes draw Sal's cuts alike to the hundredth.
+ TAKES BACK part of my forecast paper's "WOULD": I wrote there that if d, e and f held the cause "lies in the joined
+ line's Sal and men code (the 29 files)". Line 1 above does not carry that: where the nights are the same, the cuts are
+ the same. What differs is the NIGHT after it parts by 88 ticks (and the men's acts in it), so the deal at 31056 cuts
+ into an arm that is moving. WHAT parts the nights is NOT READ: the candidates I can name are the sound's list on disk
+ (772 items there, 762 here; 635 against 627 lines lasting their voice files' lengths) and the men's code (29 files);
+ I have read neither as the cause.
+ DOES NOT SAY: which joined commit brings it (B5178 names ab14c7dc: STATED); anything of the pot trial ON the joined
+ code; anything of seed 1987 or bar 8.
+
+THE NEXT READ, named, its forecast to be pushed before it runs; not run: on what tick and by what happening the two
+nights part between 20272 and 26244. First WITHOUT a run, from the two ticks files and the two raw prints on disk; if they
+do not hold it, one run of a probe that prints world.game.happenings and the men's lines' begins on both codes.
+
+THE SUM'S FIRST PART, whole (this code)
+CUTS READ 35: deal the draw, dealer draws, lean back, show his cards, sip
+BY ACTION 4 "sip", 25 "deal the draw", 3 "show his cards", 2 "dealer draws", 1 "lean back"
+
+PART 1, THE LINE AS READ. Per cut: tick, action; H the hold's step on the cut's tick; D0 the greatest step of a card of the fan AS DRAWN on that tick (the card);
+W0 that card's OWN step of the way on that tick (its whole way x the share of the way it took, by what Sal plays); H+W0 their SUM; D0 less the sum;
+D1, D2, D3 the greatest step as drawn of those cards (not on a path) on the three ticks after, with the hold's step on each in brackets. mm.
+  4888 sip.2              H   0.11  D0  36.28 (card.21, of 5)  W0  36.32 (way 435.89, share after 0.9167, played before 1.0000)  SUM  36.43  D0-SUM  -0.15  D1  12.11 [0.00]  D2  48.43 [0.00]  D3  48.43 [0.00]
+  5964 deal the draw.0    H  11.59  D0  46.58 (card.21, of 5)  W0  37.21 (way 446.57, share after 0.9167, played before 1.0000)  SUM  48.80  D0-SUM  -2.22  D1  12.40 [0.00]  D2  49.62 [0.00]  D3  49.62 [0.00]
+  6208 deal the draw.0    H  11.53  D0  44.71 (card.21, of 5)  W0  35.68 (way 428.15, share after 0.9167, played before 1.0000)  SUM  47.21  D0-SUM  -2.50  D1  11.89 [0.00]  D2  47.57 [0.00]  D3  47.57 [0.00]
+  6460 deal the draw.0    H  11.69  D0  44.56 (card.21, of 5)  W0  35.64 (way 427.63, share after 0.9167, played before 1.0000)  SUM  47.33  D0-SUM  -2.77  D1  11.88 [0.00]  D2  47.51 [0.00]  D3  47.51 [0.00]
+  8308 show his cards.0   H   0.77  D0   0.77 (card.3, of 5)  W0   0.00 (way 434.86, share after 1.0000, played before 1.0000)  SUM   0.77  D0-SUM  +0.00  D1  48.68 [0.00]  D2  48.68 [0.00]  D3  48.68 [0.00]
+ 11980 sip.0              H   0.20  D0  36.83 (card.43, of 5)  W0  36.75 (way 440.96, share after 0.9167, played before 1.0000)  SUM  36.95  D0-SUM  -0.12  D1  12.25 [0.00]  D2  49.00 [0.00]  D3  49.00 [0.00]
+ 12140 deal the draw.0    H  11.95  D0  44.54 (card.43, of 5)  W0  35.88 (way 430.51, share after 0.9167, played before 1.0000)  SUM  47.83  D0-SUM  -3.29  D1  11.96 [0.00]  D2  47.83 [0.00]  D3  47.83 [0.00]
+ 12560 deal the draw.0    H  11.89  D0  44.46 (card.43, of 5)  W0  35.71 (way 428.50, share after 0.9167, played before 1.0000)  SUM  47.60  D0-SUM  -3.14  D1  11.90 [0.00]  D2  47.61 [0.00]  D3  47.61 [0.00]
+ 12716 deal the draw.0    H   9.16  D0  38.05 (card.43, of 5)  W0  30.67 (way 368.00, share after 0.9167, played before 1.0000)  SUM  39.83  D0-SUM  -1.78  D1  10.22 [0.00]  D2  40.89 [0.00]  D3  40.89 [0.00]
+ 18716 deal the draw.0    H  11.71  D0  44.82 (card.50, of 5)  W0  36.09 (way 433.09, share after 0.9167, played before 1.0000)  SUM  47.80  D0-SUM  -2.98  D1  12.03 [0.00]  D2  48.12 [0.00]  D3  48.12 [0.00]
+ 20272 deal the draw.0    H  11.84  D0  44.70 (card.50, of 5)  W0  36.05 (way 432.60, share after 0.9167, played before 1.0000)  SUM  47.89  D0-SUM  -3.19  D1  12.02 [0.00]  D2  48.07 [0.00]  D3  48.07 [0.00]
+ 26244 deal the draw.0    H  11.59  D0  50.31 (card.17, of 5)  W0  40.75 (way 488.94, share after 0.9167, played before 1.0000)  SUM  52.34  D0-SUM  -2.03  D1  13.58 [0.00]  D2  54.33 [0.00]  D3  54.33 [0.00]
+ 26412 deal the draw.0    H  11.47  D0  44.92 (card.17, of 5)  W0  35.94 (way 431.27, share after 0.9167, played before 1.0000)  SUM  47.41  D0-SUM  -2.49  D1  11.98 [0.00]  D2  47.92 [0.00]  D3  47.92 [0.00]
+ 28312 show his cards.1   H   0.66  D0   0.66 (card.14, of 5)  W0   0.00 (way 429.98, share after 1.0000, played before 1.0000)  SUM   0.66  D0-SUM  +0.00  D1  48.51 [0.00]  D2  48.51 [0.00]  D3  48.51 [0.00]
+ 30968 deal the draw.0    H  12.12  D0  47.93 (card.39, of 5)  W0  39.37 (way 472.39, share after 0.9167, played before 1.0000)  SUM  51.49  D0-SUM  -3.56  D1  13.12 [0.00]  D2  52.49 [0.00]  D3  52.49 [0.00]
+ 31248 deal the draw.0    H  11.92  D0  44.50 (card.39, of 5)  W0  35.77 (way 429.25, share after 0.9167, played before 1.0000)  SUM  47.69  D0-SUM  -3.19  D1  11.92 [0.00]  D2  47.69 [0.00]  D3  47.69 [0.00]
+ 37192 deal the draw.0    H  11.55  D0  46.54 (card.27, of 5)  W0  37.48 (way 449.70, share after 0.9167, played before 1.0000)  SUM  49.03  D0-SUM  -2.49  D1  12.49 [0.00]  D2  49.97 [0.00]  D3  49.97 [0.00]
+ 37332 deal the draw.0    H  12.39  D0  44.55 (card.27, of 5)  W0  35.83 (way 430.01, share after 0.9167, played before 1.0000)  SUM  48.22  D0-SUM  -3.67  D1  11.94 [0.00]  D2  47.78 [0.00]  D3  47.78 [0.00]
+ 42004 deal the draw.0    H  11.80  D0  44.60 (card.5, of 5)  W0  35.64 (way 427.65, share after 0.9167, played before 1.0000)  SUM  47.44  D0-SUM  -2.84  D1  11.88 [0.00]  D2  47.52 [0.00]  D3  47.52 [0.00]
+ 42152 deal the draw.0    H  14.16  D0  49.39 (card.5, of 5)  W0  37.44 (way 449.29, share after 0.9167, played before 1.0000)  SUM  51.60  D0-SUM  -2.21  D1  12.48 [0.00]  D2  49.92 [0.00]  D3  49.92 [0.00]
+ 46032 deal the draw.0    H   9.28  D0  38.04 (card.49, of 5)  W0  30.58 (way 366.91, share after 0.9167, played before 1.0000)  SUM  39.86  D0-SUM  -1.82  D1  10.19 [0.00]  D2  40.77 [0.00]  D3  40.77 [0.00]
+ 46364 deal the draw.0    H  10.27  D0  38.06 (card.49, of 5)  W0  30.96 (way 371.55, share after 0.9167, played before 1.0000)  SUM  41.23  D0-SUM  -3.17  D1  10.32 [0.00]  D2  41.28 [0.00]  D3  41.28 [0.00]
+ 50876 deal the draw.0    H  10.63  D0  38.27 (card.34, of 5)  W0  31.02 (way 372.22, share after 0.9167, played before 1.0000)  SUM  41.65  D0-SUM  -3.38  D1  10.34 [0.00]  D2  41.36 [0.00]  D3  41.36 [0.00]
+ 51036 deal the draw.0    H   9.47  D0  37.63 (card.34, of 5)  W0  30.61 (way 367.26, share after 0.9167, played before 1.0000)  SUM  40.08  D0-SUM  -2.45  D1  10.20 [0.00]  D2  40.81 [0.00]  D3  40.81 [0.00]
+ 51216 dealer draws.0     H  11.57  D0  44.66 (card.34, of 5)  W0  35.65 (way 427.85, share after 0.9167, played before 1.0000)  SUM  47.22  D0-SUM  -2.56  D1  11.80 [0.00]  D2  47.19 [0.00]  D3  47.19 [0.00]
+ 53824 lean back.1        H   0.08  D0  36.78 (card.8, of 5)  W0  36.76 (way 441.06, share after 0.9167, played before 1.0000)  SUM  36.84  D0-SUM  -0.06  D1  12.25 [0.00]  D2  49.01 [0.00]  D3  49.01 [0.00]
+ 54844 sip.2              H   0.24  D0  36.25 (card.8, of 5)  W0  36.33 (way 436.00, share after 0.9167, played before 1.0000)  SUM  36.57  D0-SUM  -0.32  D1  12.11 [0.00]  D2  48.44 [0.00]  D3  48.44 [0.00]
+ 55064 deal the draw.0    H  11.72  D0  50.22 (card.8, of 5)  W0  40.74 (way 488.87, share after 0.9167, played before 1.0000)  SUM  52.46  D0-SUM  -2.24  D1  13.58 [0.00]  D2  54.32 [0.00]  D3  54.32 [0.00]
+ 55416 deal the draw.0    H  11.55  D0  44.92 (card.8, of 5)  W0  36.05 (way 432.56, share after 0.9167, played before 1.0000)  SUM  47.60  D0-SUM  -2.68  D1  12.02 [0.00]  D2  48.06 [0.00]  D3  48.06 [0.00]
+ 55568 dealer draws.0     H   9.65  D0  37.85 (card.8, of 5)  W0  30.83 (way 369.91, share after 0.9167, played before 1.0000)  SUM  40.48  D0-SUM  -2.63  D1  10.28 [0.00]  D2  41.10 [0.00]  D3  41.10 [0.00]
+ 66492 sip.0              H   0.71  D0  36.70 (card.31, of 5)  W0  36.44 (way 437.22, share after 0.9167, played before 1.0000)  SUM  37.15  D0-SUM  -0.45  D1  12.14 [0.00]  D2  48.58 [0.00]  D3  48.58 [0.00]
+ 66716 deal the draw.0    H  11.47  D0  44.81 (card.31, of 5)  W0  35.76 (way 429.12, share after 0.9167, played before 1.0000)  SUM  47.23  D0-SUM  -2.42  D1  11.92 [0.00]  D2  47.68 [0.00]  D3  47.68 [0.00]
+ 67092 deal the draw.0    H  11.71  D0  44.82 (card.31, of 5)  W0  36.09 (way 433.09, share after 0.9167, played before 1.0000)  SUM  47.80  D0-SUM  -2.98  D1  12.03 [0.00]  D2  48.12 [0.00]  D3  48.12 [0.00]
+ 67272 deal the draw.0    H   4.74  D0  41.50 (card.31, of 5)  W0  37.06 (way 444.75, share after 0.9167, played before 1.0000)  SUM  41.80  D0-SUM  -0.30  D1  12.35 [0.00]  D2  49.42 [0.00]  D3  49.42 [0.00]
+ 69500 show his cards.2   H   0.72  D0   0.72 (card.1, of 5)  W0   0.00 (way 427.03, share after 1.0000, played before 1.0000)  SUM   0.72  D0-SUM  +0.00  D1  48.62 [0.00]  D2  48.62 [0.00]  D3  48.62 [0.00]
+
+CUTS WITH THE HOLD'S STEP OVER 12.12 mm: 2 of 35: 37332 12.39, 42152 14.16
+THE HOLD'S STEP over the cuts: 0.08 to 14.16 mm; over 12 mm 3, over 8 mm 26, over 4 mm 27
+D0 AS DRAWN: 0.66 to 50.31 mm; over 60 mm on 0 cuts, over 50 mm on 2
+THE SUM H+W0: 0.66 to 52.46 mm; over 60 mm on 0 cuts, over 50 mm on 4
+D0 LESS THE SUM: -3.67 to +0.00 mm (what the plain sum puts on top of the drawn step)
+D1 AS DRAWN, the cut's +1: 10.19 to 48.68 mm; over 60 mm on 0, over 50 mm on 0; the hold's step on that tick 0.00 to 0.00 mm

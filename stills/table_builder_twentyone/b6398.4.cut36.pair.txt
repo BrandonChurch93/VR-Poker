@@ -1,0 +1,28 @@
+36 35
+first 11 same: True the 12th: (26332, 'deal the draw.0') (26244, 'deal the draw.0')
+26332 deal the draw.0 card.17 -> (26244, 'deal the draw.0', 'card.17')
+26500 deal the draw.0 card.17 -> (26412, 'deal the draw.0', 'card.17')
+27888 sip.2 card.48 -> None
+31056 deal the draw.0 card.39 -> (30968, 'deal the draw.0', 'card.39')
+31336 deal the draw.0 card.39 -> (31248, 'deal the draw.0', 'card.39')
+31596 dealer draws.0 card.39 -> None
+37280 deal the draw.0 card.27 -> (37192, 'deal the draw.0', 'card.27')
+37420 deal the draw.0 card.27 -> (37332, 'deal the draw.0', 'card.27')
+42092 deal the draw.0 card.5 -> (42004, 'deal the draw.0', 'card.5')
+46120 deal the draw.0 card.49 -> (46032, 'deal the draw.0', 'card.49')
+46452 deal the draw.0 card.49 -> (46364, 'deal the draw.0', 'card.49')
+47056 sip.0 card.49 -> None
+50964 deal the draw.0 card.34 -> (50876, 'deal the draw.0', 'card.34')
+51124 deal the draw.0 card.34 -> (51036, 'deal the draw.0', 'card.34')
+51304 dealer draws.0 card.34 -> (51216, 'dealer draws.0', 'card.34')
+53836 sip.1 card.8 -> None
+55152 deal the draw.0 card.8 -> (55064, 'deal the draw.0', 'card.8')
+55504 deal the draw.0 card.8 -> (55416, 'deal the draw.0', 'card.8')
+55656 dealer draws.0 card.8 -> (55568, 'dealer draws.0', 'card.8')
+57080 sip.2 card.8 -> None
+65476 sip.2 card.31 -> None
+66664 deal the draw.0 card.31 -> None
+67040 deal the draw.0 card.31 -> None
+67220 deal the draw.0 card.31 -> None
+69448 show his cards.1 card.1 -> None
+table cuts with no joined cut 88 later: [(28312, 'show his cards.1'), (42152, 'deal the draw.0'), (53824, 'lean back.1'), (54844, 'sip.2'), (66492, 'sip.0'), (66716, 'deal the draw.0'), (67092, 'deal the draw.0'), (67272, 'deal the draw.0'), (69500, 'show his cards.2')]
