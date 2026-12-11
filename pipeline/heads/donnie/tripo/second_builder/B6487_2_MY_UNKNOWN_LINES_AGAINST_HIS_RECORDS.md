@@ -206,3 +206,15 @@ The table above is left as it was pushed. Read it with these.
   the second builder's time. Nos. 13 and 18 name such files as
   his; their word holds.
 - In full: B6503_THE_FIVE_FAULTS_A_LINE_EACH_AND_THE_11_BY_MY_OWN_RECORDS.md
+
+## No. 17: the record's readings, FORECAST before they are opened (3:50 PM MT)
+
+Owed since 2:03 PM: No. 17's cell rests on the row's note and
+the record's first line alone. Next, by file, no run, no draw:
+his record chin_before_the_body_on_the_page.json opened by key.
+STATED, from no read:
+- F17a: it holds four pitches by two faces on each tier (16
+  cells); the red ones are on the rough alone.
+- F17b: the red cells lie at the pitches that tip the head down,
+  on both faces alike; so the pitch, not the face (the jaw's
+  drop), parts red from not red.
