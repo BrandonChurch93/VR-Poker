@@ -5491,3 +5491,37 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **Nothing mended.** The finding stands in my list as found, not called a fault of anyone's file; no bar speaks of it and no row is written.
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 113. As found: the thumb's tip under the top with the record's around, in 42 of 42 ticks. In words: which thing the around is for; asked2 on the hands' trial 1708c54c (11:20 AM MT)
+
+**Section 112's read as found.** Run after section 112 was pushed (ae7cb4b3; units147 exit 0, 75 passed, 3 expected fail of 78, 187.29 s), on 1c6baf8b checked out with no branch, the tree's status 0 after.
+
+MEASURED (`npx tsx /tmp/fg/lv/cfg/why9b.mts` on 1c6baf8b, exit 0, 2 s, error file 0 bytes, 102 lines: 49 WHY and 53 AROUND).
+
+- R1 MET, the control: the 49 WHY lines are byte for byte why9.mts's (diff 0).
+- R2 MET: on each of the 42 ticks on which keepOut with the record's around moves the wrist (darts seed 9 ticks 27 to 41, flare seed 9 ticks 28 to 40, bottle rocket seed 9 ticks 27 to 40) the record's around is over 0 (0.813 to 1.000) and keepOut with around 0 does not move it (0 of 53 lines say it does). The control start (darts seed 1987) prints no AROUND line: its around is 0 on every tick and keepOut moves nothing.
+- R3 MET: on those 42 ticks, and on all 53 lines, the lowest ball of the hand is tip 0, the thumb's tip; it reads 4.7 to 57.0 mm (darts), 5.0 to 39.2 mm (flare) and 1.0 to 43.2 mm (bottle rocket) under the table's top, and keepOut puts the wrist up by that same number on each tick.
+- The around is over 0 three to five ticks before the first rise (darts 9 from tick 24, flare 9 from tick 23, bottle rocket 9 from tick 24), the thumb's tip then still over the top (19.3, 27.4, 26.2 mm).
+
+**A MISS of mine, said first in the next mail.** Mail 424 said this print would also name the thing nearest the palm. why9b.mts does not print it. The print below does. The lead's B6367 (4) orders it.
+
+**B6367 taken (11:17 AM MT).** (4) the one print more on 1c6baf8b; (5) asked2, unchanged, on the hands' builder's scratch trial 1708c54c25a7176613a6c7ceb633f5e61b9fc1f5, read-only, no branch of mine, status 0 after, nothing asked of him.
+
+**The words of the print (4), before it runs.** `npx tsx /tmp/fg/lv/cfg/why9c.mts` on 1c6baf8b (scratch, not in the tree, 107 lines, sha256 873a674f2381b603706d78d83cdad4ce8132775fff4db8ca694c605cd52a3824): why9b.mts and one block more. In the same four starts, on each tick on which the record's around is over 0, or keepOut moves the wrist, or my copy below gives over 0, a NEAR line: the record's around; what MY COPY of the system's lines "the thumb gets ready" (src/hands/system.ts lines 523 to 535) gives on the record's real wrist after the step, and by which thing (its id, kind, tipped or not, how far from its place in the grip, how far its axis is from across the palm); the thing nearest the palm's point and the next one, by the port's own near(); the thing asked for; what the hand holds. The copy uses the exported gripFor, isWrapped, wrapAxis, palmPointLocal and the port's near, and my copies of three numbers the system does not export (WRAP_WITHIN, PRESHAPE_FROM, PRESHAPE_FULL: lines 241, 263, 264). It leaves out the system's check that the thing's place is finite and its rule that the around is set only on a tick the hand moved. No src line, no row, no bar.
+
+Forecast, before it runs:
+- S1, the control (good trust): the WHY and AROUND lines are byte for byte why9b.mts's (102 lines).
+- S2, the copy's control (medium trust): on every NEAR line on which the hand holds nothing my copy's number is the record's around to 0.001; the control start (darts seed 1987) prints no NEAR line.
+- S3 (medium trust): on every tick of the rise in the three starts of seed 9 the thing my copy names is glass.You, tipped.
+- S4 (low trust): on the first tick of the rise in each of the three the thing nearest the palm is glass.You.
+If S2 falls the copy is not the system's lines and S3 says nothing; I say so.
+
+**The words of the read (5), before it runs.** `npx tsx /tmp/fg/lv/cfg/asked2.mts` unchanged (129 lines, sha256 b36368b62e8e828b4a81cbc98baf51ebce7848362ff6dba8d91b0ed2aa8840ea) on 1708c54c checked out with no branch (fetched to FETCH_HEAD; the tip by ls-remote is that hash). MEASURED by `git diff --stat 1708c54c~1 1708c54c`: one file, src/hands/sources/scripted.ts, 48 lines added. MEASURED by `git diff --stat`: his trial's parent is ad2d9f1ee8b7127a2991735405909344eecc3fc0, not the joiner's tip and not my trial: against 1c6baf8b the trial's tree differs in 76 files under src, 27 of them under src/shop and src/scenes/table. So a count on 1708c54c set beside 42 "on the tip" compares two trees that differ in more than his one file.
+
+Forecast, before it runs:
+- T1 (good trust): my SUM all line reads his numbers: held 856, never 44, moved before the hold 441 of 856, neither 26, late 8.
+- T2 (low trust): the world's wrist over 5 mm above the source's at the end of the tick before the phases' hold tick in 42 starts, all the right hand (bottle rocket 5, darts 24, flare 13), as on 1c6baf8b. Why low: his reach comes from over and the glass is tipped during the reach; why not lower: his neither stays 26.
+
+**By default, said at once in the mail (B6311, 1): the same read on his trial's parent ad2d9f1e**, read-only, no branch, about two minutes, so that what his one file changes is read against its own parent and not against a tree 76 files away. Forecast T3 (medium trust): on ad2d9f1e the SUM all line reads 1c6baf8b's (held 848, never 52, moved 777 of 848, neither 26, late 9) and the wrist is over 5 mm up in 42. If it does not, the two trees differ in the take before his change and I say by how much.
+
+Nothing named, offered or laid. No branch of mine for his tree. The found faults stand by name, not mended.
