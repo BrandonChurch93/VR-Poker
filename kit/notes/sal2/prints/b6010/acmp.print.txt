@@ -1,0 +1,56 @@
+== k (f1974b82): k tsc exit 0 | 0 error lines 
+   world.sal.bodymask | Tests 4 passed (4) | THE SAME AS 0743e0b4 (4 lines read) | differs from the lay in 5 lines
+   scene.sal.body-wholestep | Tests 27 passed (27) | THE SAME AS 0743e0b4 (52 lines read) | differs from the lay in 91 lines
+== m (b38927f2): m tsc exit 1 | 1 error lines 
+     tsc: src/scenes/sal/built/man.ts(27,54): error TS2307: Cannot find module './keys' or its corresponding type declarations.
+   world.sal.bodymask | Tests 3 failed | 1 passed (4) | differs from 0743e0b4 in 9 lines | differs from the lay in 4 lines
+      RED: film Lab record matches current film assets and light settings
+      RED: keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest and hand skin within 1.0 Lab of baseline
+      RED: B1913 (2) / B1915 (3): rough skin grade leaves Sal's collar, tie, vest, and jacket within 1.0 CIELAB (grade on vs off) while grading his face
+   scene.sal.body-wholestep | Tests no tests | differs from 0743e0b4 in 52 lines | differs from the lay in 115 lines
+== h (e5f12150): h tsc exit 1 | 2 error lines 
+     tsc: src/scenes/sal/built/handsteps.ts(14,40): error TS2307: Cannot find module './keys' or its corresponding type declarations.
+     tsc: src/scenes/sal/built/handsteps.ts(190,9): error TS2367: This comparison appears to be unintentional because the types 'HandMoveKind' and '"keys"' have no overlap.
+   world.sal.bodymask | Tests 2 failed | 2 passed (4) | differs from 0743e0b4 in 6 lines | differs from the lay in 7 lines
+      RED: keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest and hand skin within 1.0 Lab of baseline
+      RED: B1913 (2) / B1915 (3): rough skin grade leaves Sal's collar, tie, vest, and jacket within 1.0 CIELAB (grade on vs off) while grading his face
+   scene.sal.body-wholestep | Tests no tests | differs from 0743e0b4 in 52 lines | differs from the lay in 115 lines
+== km (789142fb): km tsc exit 0 | 0 error lines 
+   world.sal.bodymask | Tests 1 failed | 3 passed (4) | differs from 0743e0b4 in 5 lines | THE SAME AS THE LAY 65ae1d7d
+      RED: film Lab record matches current film assets and light settings
+   scene.sal.body-wholestep | Tests 27 passed (27) | THE SAME AS 0743e0b4 (52 lines read) | differs from the lay in 91 lines
+== kh (6c3e779b): kh tsc exit 1 | 1 error lines 
+     tsc: src/scenes/sal/built/handsteps.ts(190,9): error TS2367: This comparison appears to be unintentional because the types 'HandMoveKind' and '"keys"' have no overlap.
+   world.sal.bodymask | Tests 4 passed (4) | THE SAME AS 0743e0b4 (4 lines read) | differs from the lay in 5 lines
+   scene.sal.body-wholestep | Tests 27 passed (27) | THE SAME AS 0743e0b4 (52 lines read) | differs from the lay in 91 lines
+== mh (afad8249): mh tsc exit 1 | 3 error lines 
+     tsc: src/scenes/sal/built/handsteps.ts(14,40): error TS2307: Cannot find module './keys' or its corresponding type declarations.
+     tsc: src/scenes/sal/built/handsteps.ts(190,9): error TS2367: This comparison appears to be unintentional because the types 'HandMoveKind' and '"keys"' have no overlap.
+     tsc: src/scenes/sal/built/man.ts(27,54): error TS2307: Cannot find module './keys' or its corresponding type declarations.
+   world.sal.bodymask | Tests 3 failed | 1 passed (4) | differs from 0743e0b4 in 9 lines | differs from the lay in 4 lines
+      RED: film Lab record matches current film assets and light settings
+      RED: keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest and hand skin within 1.0 Lab of baseline
+      RED: B1913 (2) / B1915 (3): rough skin grade leaves Sal's collar, tie, vest, and jacket within 1.0 CIELAB (grade on vs off) while grading his face
+   scene.sal.body-wholestep | Tests no tests | differs from 0743e0b4 in 52 lines | differs from the lay in 115 lines
+== kmh (855fb963): kmh tsc exit 1 | 1 error lines 
+     tsc: src/scenes/sal/built/handsteps.ts(190,9): error TS2367: This comparison appears to be unintentional because the types 'HandMoveKind' and '"keys"' have no overlap.
+   world.sal.bodymask | Tests 1 failed | 3 passed (4) | differs from 0743e0b4 in 5 lines | THE SAME AS THE LAY 65ae1d7d
+      RED: film Lab record matches current film assets and light settings
+   scene.sal.body-wholestep | Tests 27 passed (27) | THE SAME AS 0743e0b4 (52 lines read) | differs from the lay in 91 lines
+== kmt (e59ec842): kmt tsc exit 1 | 1 error lines 
+     tsc: src/scenes/table/keysend.ts(117,92): error TS2322: Type '"keys"' is not assignable to type 'HandMoveKind'.
+   world.sal.bodymask | Tests 1 failed | 3 passed (4) | differs from 0743e0b4 in 5 lines | THE SAME AS THE LAY 65ae1d7d
+      RED: film Lab record matches current film assets and light settings
+   scene.sal.body-wholestep | Tests 8 failed | 19 passed (27) | differs from 0743e0b4 in 91 lines | differs from the lay in 24 lines
+      RED: night.first seed 3: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the m
+      RED: night.first seed 3: his right hold's move in one off-step tick that is from the money (the clear and the lift) is no larger than 5 mm (B2905 (A))
+      RED: night.first seed 3: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack of his standing 
+      RED: night.first seed 3: on an off-step tick that is the money's his right elbow moves over 0.01 mm only on a tick where his right hold moves, and no furth
+      RED: night.first seed 3: his right elbow's move in one off-step tick that is the money's is no larger than 5 mm (the lead's B3224 (2): the hold's own bar; 
+      RED: night.first seed 3: his right elbow goes no further than 0.01 mm on every off-step tick that is not the money's (B2864: his body does not move between
+      RED: night.first seed 3: his right hold's move in one off-step tick that is the money's as the table DRAWS it (a thing of his money drawn moving, by his ha
+      RED: night.first seed 3: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack he has won (anot
+== t (3561d738): t tsc exit 1 | 1 error lines 
+     tsc: src/scenes/table/keysend.ts(117,92): error TS2322: Type '"keys"' is not assignable to type 'HandMoveKind'.
+   world.sal.bodymask | Tests 4 passed (4) | THE SAME AS 0743e0b4 (4 lines read) | differs from the lay in 5 lines
+   scene.sal.body-wholestep | Tests 27 passed (27) | differs from 0743e0b4 in 14 lines | differs from the lay in 89 lines

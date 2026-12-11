@@ -1,0 +1,27 @@
+k tsc exit 0 | 0 error lines | disk before 1671 after 1671 6:46:11 PM
+k tests/world.sal.bodymask.test.ts exit 0 | Tests 4 passed (4) | disk before 1671 after 1671 6:46:39 PM
+k tests/scene.sal.body-wholestep.test.ts exit 0 | Tests 27 passed (27) | disk before 1671 after 1671 6:53:15 PM
+m tsc exit 1 | 1 error lines | disk before 1671 after 1671 6:53:22 PM
+m tests/world.sal.bodymask.test.ts exit 1 | Tests 3 failed | 1 passed (4) | disk before 1671 after 1676 6:53:26 PM
+m tests/scene.sal.body-wholestep.test.ts exit 1 | Tests no tests | disk before 1676 after 1676 6:53:30 PM
+h tsc exit 1 | 2 error lines | disk before 1676 after 1676 6:53:37 PM
+h tests/world.sal.bodymask.test.ts exit 1 | Tests 2 failed | 2 passed (4) | disk before 1676 after 1676 6:53:41 PM
+h tests/scene.sal.body-wholestep.test.ts exit 1 | Tests no tests | disk before 1676 after 1676 6:53:45 PM
+km tsc exit 0 | 0 error lines | disk before 1676 after 1675 6:53:52 PM
+km tests/world.sal.bodymask.test.ts exit 1 | Tests 1 failed | 3 passed (4) | disk before 1675 after 1670 6:54:20 PM
+km tests/scene.sal.body-wholestep.test.ts exit 0 | Tests 27 passed (27) | disk before 1670 after 1670 7:01:00 PM
+kh tsc exit 1 | 1 error lines | disk before 1670 after 1670 7:01:08 PM
+kh tests/world.sal.bodymask.test.ts exit 0 | Tests 4 passed (4) | disk before 1670 after 1670 7:01:37 PM
+kh tests/scene.sal.body-wholestep.test.ts exit 0 | Tests 27 passed (27) | disk before 1670 after 1669 7:08:18 PM
+mh tsc exit 1 | 3 error lines | disk before 1669 after 1669 7:08:25 PM
+mh tests/world.sal.bodymask.test.ts exit 1 | Tests 3 failed | 1 passed (4) | disk before 1669 after 1674 7:08:28 PM
+mh tests/scene.sal.body-wholestep.test.ts exit 1 | Tests no tests | disk before 1674 after 1674 7:08:32 PM
+kmh tsc exit 1 | 1 error lines | disk before 1674 after 1674 7:08:38 PM
+kmh tests/world.sal.bodymask.test.ts exit 1 | Tests 1 failed | 3 passed (4) | disk before 1674 after 1669 7:09:05 PM
+kmh tests/scene.sal.body-wholestep.test.ts exit 0 | Tests 27 passed (27) | disk before 1669 after 1669 7:15:47 PM
+kmt tsc exit 1 | 1 error lines | disk before 1669 after 1668 7:15:56 PM
+kmt tests/world.sal.bodymask.test.ts exit 1 | Tests 1 failed | 3 passed (4) | disk before 1668 after 1668 7:16:23 PM
+kmt tests/scene.sal.body-wholestep.test.ts exit 1 | Tests 8 failed | 19 passed (27) | disk before 1668 after 1668 7:22:56 PM
+t tsc exit 1 | 1 error lines | disk before 1668 after 1668 7:23:03 PM
+t tests/world.sal.bodymask.test.ts exit 0 | Tests 4 passed (4) | disk before 1668 after 1668 7:23:35 PM
+t tests/scene.sal.body-wholestep.test.ts exit 0 | Tests 27 passed (27) | disk before 1668 after 1667 7:30:13 PM
