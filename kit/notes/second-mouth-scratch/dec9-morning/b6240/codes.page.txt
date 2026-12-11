@@ -1,0 +1,39 @@
+Written 7:33:40 AM MT Dec 11 (clock read).
+codes, THE PAGE. Sums on paper and a read of kept logs. No draw, no make, no change. No test file opened for writing.
+Not opened by a ruling: the default I named as NEXT in Mail 451 (rule 7). Nothing is offered for placing.
+Labels: MEASURED = I ran it (command given). STATED = someone said it. UNKNOWN = no print says.
+Commands: python3 /tmp/l99/codes.py /tmp/l99/c105read.out; bash /tmp/l99/keptparts.sh /tmp/l99/page_c103.film.log
+  /tmp/l99/page_c105.film.log.
+
+RED AND MISSES FIRST
+- Film rows 1, 5, 7, 8, 9, 12 left, 13 and 15 stay RED. Nothing is placeable. This paper moves no row.
+- No forecast of this paper missed (N1 to N5 held).
+- A second weakness of my test's parts' picture, by the sum: a px that is half one flat colour and half another is called
+  by a third name at 10 of the 28 pairs by the test's own cut. Among them: half hollow and half upper teeth reads
+  208, 191, 191 and is called skin. No way of reading I summed is free of it (9 of 28 each).
+- Row 15, how far the flaw of Mail 451 can reach (MEASURED, the kept line of c103's and c105's logs): in the right corner box
+  the px under Lum 40 are "hollow 38, skin 2"; in the left "hollow 27" and no other. So the right count of 38 could be 38
+  to 40 if the 2 dark px called skin are lower teeth or mixes; what they are is UNKNOWN. The left count of 27 is not
+  touched. Either way row 15 is RED.
+
+MEASURED, the three ways of reading a px of the parts' picture (the check, flat white as 239, 219, 219, holds):
+- (a) each channel cut at 127, the test's own: 6 of the 8 flat colours read as meant (gums read as upper teeth, lower teeth
+  as skin); names the draw on top at 20 of c105's 70 px (lower teeth 0 of 50, skin 20 of 20); 10 of 28 half mixes by a third name.
+- (b) R cut at 200, G and B left at 127: 8 of 8 as meant; 66 of 70 (lower teeth 46 of 50, skin 20 of 20); 9 of 28.
+- (c) the nearest of the eight read-back colours: 8 of 8 as meant; 66 of 70 (the same 4 px missed); 9 of 28.
+- the 4 px (b) and (c) miss are the two ends of the lower teeth's run in each row (R 208 and 213): px that hold both draws.
+WEAKNESSES: the 70 px hold the skin and the lower teeth only; nothing here measures gums, tongue, hollow or upper teeth as
+  drawn. The half mixes are a sum. This is not the cut at Lum 127 of rows 10 and 11 (B6207 (3)), which is not touched.
+
+WHAT THE PAPER SAYS AND DOES NOT
+- By the sum, moving one number of my test (the R cut of the parts' picture's code, 127 to 200, at lines 516, 520, 590, 668
+  and 1062) would give all eight colours the code the test means. It is not made. B6025 and B6155 stand.
+- What rows and side prints would then read is UNKNOWN without a draw. I ask for none.
+- No bar would move by it: the cut is how a px of the parts' picture is named, not a bar. But it is a change of a test
+  file, so it is the lead's to rule.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+  0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED;
+  trials w13, w11, wl14 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding;
+  bcbbbe7c not placeable; neither end MET.

@@ -1,0 +1,18 @@
+LOG /tmp/l99/page_c103.film.log (228 lines)
+  lines that say "parts' picture": 6
+      1 [mouthpage] film the dark over the tooth tops by parts, no bar (B3627 (4))
+  the hold's corner lines (what they hold of the parts' picture):
+the corner at the picture's left: loop point 1705 at px 762.1, 545.9, box x 759 to 768, y 545 to 550; px by the parts' picture: hollow 27, skin 33; under Lum 40: hollow 27; dark px of the mouth's piece 27 (mean Lum 25.6); the box's least Lum 15.6
+the corner at the picture's right: loop point 2342 at px 912.1, 540.5, box x 906 to 915, y 540 to 545; px by the parts' picture: hollow 38, skin 22; under Lum 40: hollow 38, skin 2; dark px of the mouth's piece 38 (mean Lum 21); the box's least Lum 7.5
+  px lists with a colour of the parts' picture ("parts r g b" or "code q: n px at r,g,b"):
+      1 code 7: 406 px at 239,219,219
+  lines "mouthpage SCRATCH": 4
+LOG /tmp/l99/page_c105.film.log (230 lines)
+  lines that say "parts' picture": 8
+      1 [mouthpage] film the dark over the tooth tops by parts, no bar (B3627 (4))
+  the hold's corner lines (what they hold of the parts' picture):
+the corner at the picture's left: loop point 1705 at px 762.1, 545.9, box x 759 to 768, y 545 to 550; px by the parts' picture: hollow 27, skin 33; under Lum 40: hollow 27; dark px of the mouth's piece 27 (mean Lum 25.6); the box's least Lum 15.6
+the corner at the picture's right: loop point 2342 at px 912.1, 540.5, box x 906 to 915, y 540 to 545; px by the parts' picture: hollow 38, skin 22; under Lum 40: hollow 38, skin 2; dark px of the mouth's piece 38 (mean Lum 21); the box's least Lum 7.5
+  px lists with a colour of the parts' picture ("parts r g b" or "code q: n px at r,g,b"):
+      1 code 7: 406 px at 239,219,219
+  lines "mouthpage SCRATCH": 6
