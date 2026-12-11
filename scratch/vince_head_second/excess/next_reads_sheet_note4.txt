@@ -1,0 +1,13 @@
+next_reads_sheet_note4.txt -- a dated note beside next_reads_sheet_note3.txt (not reworded), written after the clock read 1:26:28 AM MT,
+Friday December 11, by /root/vince_head_second. Note 3's last sentence says of lip_shade.py run again on the placed film: "what it
+would do to the 422 points it has already shaded: UNKNOWN". That is too little: it can be said from files I had already read, and I
+read them again before this note (lip_shade.py, blob ccb707f9..., its 57 lines whole; not_met_table.line16_rule.print.txt lines 15 to 19).
+ BY THE TOOL'S TEXT (its lines 43 to 45, MEASURED as text): the factor is laid on every point of the skin behind the lips that is
+ neither kept nor the line's own, and it multiplies the colour THE FILE HOLDS NOW; no line of the tool asks whether a point is shaded
+ already.
+ BY line16_rule.print (MEASURED, part (2)): the rule gives the factor to 423 points of the placed film; the factor would make
+ (13, 4, 4) into (1, 0, 0) at 393 points, (20, 20, 20) into (2, 2, 2) at 29 points, and (157, 52, 44) into (13, 4, 4) at one (5830).
+ SO, RECKONED from those two (the tool NOT run): lip_shade.py laid on the placed film as it stands would change 423 points, not one;
+ it is not the way to set point 5830 alone. The tool's own first lines say it is "made on a pair that is already built", that is, on
+ the pair BEFORE the shade; whether that pair is kept anywhere: UNKNOWN to me (not looked for).
+Nothing run, nothing made; line 16 stays NOT MET on film by name.
