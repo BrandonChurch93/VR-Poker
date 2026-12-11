@@ -1,0 +1,23 @@
+left mesh "left_hand" skinned true; 9636 points; index 44322; drawRange 0,30360; groups []; parts {"0":6649,"1":1854,"2":680,"3":172,"4":105,"5":176}; userData shadowHand,clayForearm,watchCase
+left cuff part at rest: z -3.2 to 520.0 mm
+left z about 0 mm: 404 points; x -43.9 to 45.2; y -33.8 to 35.0 mm
+left z about 40 mm: 466 points; x -45.7 to 45.1; y -35.1 to 36.4 mm
+left z about 80 mm: 116 points; x -47.9 to 48.0; y -33.8 to 31.6 mm
+left z about 120 mm: 174 points; x -46.2 to 47.8; y -40.0 to 36.2 mm
+left z about 160 mm: 116 points; x -56.7 to 53.4; y -38.9 to 34.7 mm
+left z about 200 mm: 174 points; x -55.6 to 53.4; y -45.8 to 40.6 mm
+left z about 240 mm: 116 points; x -56.4 to 50.3; y -47.7 to 43.4 mm
+left z about 280 mm: 174 points; x -58.0 to 63.8; y -40.5 to 39.3 mm
+left z about 520 mm: 114 points; x -55.7 to 55.7; y -43.7 to 39.7 mm
+left mesh "left_watch_dial" skinned true; 19 points; index 54; drawRange 0,Infinity; groups []; parts {}; userData clayForearm
+right mesh "right_hand" skinned true; 9429 points; index 42900; drawRange 0,28932; groups []; parts {"0":6723,"1":1854,"2":680,"3":172}; userData shadowHand,clayForearm,watchCase
+right cuff part at rest: z -2.4 to 520.0 mm
+right z about 0 mm: 406 points; x -43.9 to 45.1; y -33.8 to 30.2 mm
+right z about 40 mm: 464 points; x -45.7 to 45.1; y -35.1 to 31.3 mm
+right z about 80 mm: 116 points; x -47.9 to 48.0; y -33.9 to 31.6 mm
+right z about 120 mm: 174 points; x -46.2 to 47.8; y -39.1 to 36.2 mm
+right z about 160 mm: 116 points; x -56.7 to 53.4; y -39.7 to 34.6 mm
+right z about 200 mm: 174 points; x -55.6 to 53.4; y -46.6 to 40.5 mm
+right z about 240 mm: 116 points; x -56.4 to 50.3; y -47.1 to 43.4 mm
+right z about 280 mm: 174 points; x -57.9 to 63.7; y -40.7 to 39.3 mm
+right z about 520 mm: 114 points; x -55.7 to 55.7; y -43.7 to 39.7 mm
