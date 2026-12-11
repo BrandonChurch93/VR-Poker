@@ -1,0 +1,600 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_near_black_and_darker_or_lighter_in_a_box.py",
+ "says": "job 1261's stills: A the standing rough 0ede6f9a, B the x5 scratch rough a8b7eb27, at rest from the seat, unfitted; inside the box that holds the px that differ; a read on a scratch file",
+ "nearBlackIsEveryChannelNotOver": 8,
+ "differenceOver": 32,
+ "checkout": {
+  "commit": "7c6f3d32a9416c3ec0cb38630f0ceb14688b0eea",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "pairs": {
+  "rest26gl": {
+   "a": {
+    "file": "hair.standing.rest.gl.26.3.png",
+    "sha256": "01f72b903190870a2c5e22bce197ee3968a41e8e6aed4860b33cdf10358d8337"
+   },
+   "b": {
+    "file": "hair.x5.rest.gl.26.3.png",
+    "sha256": "734717e35b8a8cb866cec4bd9fb74cc445449b6b8ea13fb829294e8f57768b24"
+   },
+   "box": [
+    688,
+    150,
+    954,
+    313
+   ],
+   "pxInTheBox": 43358,
+   "pxThatDiffer": 6072,
+   "nearBlackInA": 4469,
+   "nearBlackInB": 4507,
+   "nearBlackInBAlone": 125,
+   "nearBlackInAAlone": 87,
+   "pxDifferingByOver": 229,
+   "ofThemDarkerInB": 144,
+   "ofThemLighterInB": 85,
+   "thePxOfGreatestDifference": [
+    {
+     "x": 933,
+     "y": 277,
+     "difference": 252,
+     "inA": [
+      255,
+      201,
+      174
+     ],
+     "inB": [
+      3,
+      0,
+      1
+     ]
+    },
+    {
+     "x": 936,
+     "y": 274,
+     "difference": 250,
+     "inA": [
+      252,
+      195,
+      165
+     ],
+     "inB": [
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "x": 933,
+     "y": 276,
+     "difference": 250,
+     "inA": [
+      253,
+      196,
+      169
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 934,
+     "y": 275,
+     "difference": 249,
+     "inA": [
+      252,
+      195,
+      167
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 935,
+     "y": 275,
+     "difference": 249,
+     "inA": [
+      253,
+      197,
+      168
+     ],
+     "inB": [
+      4,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 934,
+     "y": 276,
+     "difference": 248,
+     "inA": [
+      251,
+      194,
+      166
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 935,
+     "y": 274,
+     "difference": 242,
+     "inA": [
+      245,
+      182,
+      148
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 932,
+     "y": 277,
+     "difference": 242,
+     "inA": [
+      245,
+      181,
+      149
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "rest26ss": {
+   "a": {
+    "file": "hair.standing.rest.ss.26.3.png",
+    "sha256": "ac40ffbc6d9d4715c310690ee57e09f94ab179346158d4dda615b84d4dd4d78f"
+   },
+   "b": {
+    "file": "hair.x5.rest.ss.26.3.png",
+    "sha256": "b7342ffd71751d62bbeab10395cf9ec567927654827d7b6970b6ec29bbf321dd"
+   },
+   "box": [
+    688,
+    150,
+    954,
+    313
+   ],
+   "pxInTheBox": 43358,
+   "pxThatDiffer": 5841,
+   "nearBlackInA": 4531,
+   "nearBlackInB": 4571,
+   "nearBlackInBAlone": 129,
+   "nearBlackInAAlone": 89,
+   "pxDifferingByOver": 227,
+   "ofThemDarkerInB": 143,
+   "ofThemLighterInB": 84,
+   "thePxOfGreatestDifference": [
+    {
+     "x": 933,
+     "y": 277,
+     "difference": 252,
+     "inA": [
+      255,
+      201,
+      175
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 936,
+     "y": 274,
+     "difference": 250,
+     "inA": [
+      252,
+      195,
+      165
+     ],
+     "inB": [
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "x": 934,
+     "y": 275,
+     "difference": 250,
+     "inA": [
+      253,
+      195,
+      168
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 933,
+     "y": 276,
+     "difference": 250,
+     "inA": [
+      253,
+      196,
+      169
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 935,
+     "y": 275,
+     "difference": 249,
+     "inA": [
+      253,
+      197,
+      168
+     ],
+     "inB": [
+      4,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 934,
+     "y": 276,
+     "difference": 249,
+     "inA": [
+      252,
+      194,
+      166
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 935,
+     "y": 274,
+     "difference": 242,
+     "inA": [
+      245,
+      182,
+      148
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 932,
+     "y": 277,
+     "difference": 242,
+     "inA": [
+      245,
+      180,
+      148
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "rest13gl": {
+   "a": {
+    "file": "hair.standing.rest.gl.13.3.png",
+    "sha256": "5dfbca0a2a3345598b9d7e85f030d7cdf7d094317b6746e63299efda766fb01e"
+   },
+   "b": {
+    "file": "hair.x5.rest.gl.13.3.png",
+    "sha256": "288d3122b4eb71d3b1e1b836d6cf24df11a3ee9abf4a0ef55f4de2af52481641"
+   },
+   "box": [
+    576,
+    0,
+    1110,
+    176
+   ],
+   "pxInTheBox": 93984,
+   "pxThatDiffer": 11885,
+   "nearBlackInA": 9917,
+   "nearBlackInB": 10004,
+   "nearBlackInBAlone": 209,
+   "nearBlackInAAlone": 122,
+   "pxDifferingByOver": 763,
+   "ofThemDarkerInB": 405,
+   "ofThemLighterInB": 358,
+   "thePxOfGreatestDifference": [
+    {
+     "x": 1067,
+     "y": 105,
+     "difference": 252,
+     "inA": [
+      255,
+      211,
+      187
+     ],
+     "inB": [
+      3,
+      0,
+      1
+     ]
+    },
+    {
+     "x": 1073,
+     "y": 96,
+     "difference": 251,
+     "inA": [
+      252,
+      194,
+      164
+     ],
+     "inB": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "x": 1072,
+     "y": 97,
+     "difference": 251,
+     "inA": [
+      252,
+      196,
+      166
+     ],
+     "inB": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "x": 1073,
+     "y": 98,
+     "difference": 251,
+     "inA": [
+      252,
+      194,
+      164
+     ],
+     "inB": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "x": 1070,
+     "y": 100,
+     "difference": 251,
+     "inA": [
+      254,
+      197,
+      169
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 1073,
+     "y": 97,
+     "difference": 250,
+     "inA": [
+      251,
+      194,
+      163
+     ],
+     "inB": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "x": 1070,
+     "y": 99,
+     "difference": 250,
+     "inA": [
+      254,
+      198,
+      170
+     ],
+     "inB": [
+      4,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 1067,
+     "y": 104,
+     "difference": 250,
+     "inA": [
+      253,
+      197,
+      169
+     ],
+     "inB": [
+      3,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  "rest13ss": {
+   "a": {
+    "file": "hair.standing.rest.ss.13.3.png",
+    "sha256": "1f6122888a53cce8835a806e9016bc91498aeb09f97a1060a1e58daa4ea411fd"
+   },
+   "b": {
+    "file": "hair.x5.rest.ss.13.3.png",
+    "sha256": "3836dee6839d5771afa43193c79a4092ce962dbe99e637df61b10e91ca0b131f"
+   },
+   "box": [
+    576,
+    0,
+    1110,
+    176
+   ],
+   "pxInTheBox": 93984,
+   "pxThatDiffer": 11643,
+   "nearBlackInA": 9984,
+   "nearBlackInB": 10069,
+   "nearBlackInBAlone": 216,
+   "nearBlackInAAlone": 131,
+   "pxDifferingByOver": 763,
+   "ofThemDarkerInB": 402,
+   "ofThemLighterInB": 361,
+   "thePxOfGreatestDifference": [
+    {
+     "x": 1067,
+     "y": 105,
+     "difference": 252,
+     "inA": [
+      255,
+      211,
+      187
+     ],
+     "inB": [
+      3,
+      0,
+      1
+     ]
+    },
+    {
+     "x": 1073,
+     "y": 96,
+     "difference": 251,
+     "inA": [
+      252,
+      195,
+      164
+     ],
+     "inB": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "x": 1073,
+     "y": 97,
+     "difference": 251,
+     "inA": [
+      252,
+      194,
+      163
+     ],
+     "inB": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "x": 1073,
+     "y": 98,
+     "difference": 251,
+     "inA": [
+      252,
+      194,
+      163
+     ],
+     "inB": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "x": 1070,
+     "y": 100,
+     "difference": 251,
+     "inA": [
+      254,
+      197,
+      169
+     ],
+     "inB": [
+      3,
+      1,
+      1
+     ]
+    },
+    {
+     "x": 590,
+     "y": 108,
+     "difference": 251,
+     "inA": [
+      251,
+      194,
+      165
+     ],
+     "inB": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "x": 1072,
+     "y": 97,
+     "difference": 250,
+     "inA": [
+      252,
+      196,
+      166
+     ],
+     "inB": [
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "x": 1070,
+     "y": 99,
+     "difference": 250,
+     "inA": [
+      254,
+      198,
+      169
+     ],
+     "inB": [
+      4,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -805,3 +805,23 @@ alone 125, in standing alone 87; of the 229 over 32, darker in x5 144, lighter 8
 say so first.
 The count's bars cannot read this: they read where our front surface lies against his, not what colour a px takes at the
 fringe. Whether a reader sees it at 1x is UNKNOWN; a sheet is the lead's word (B6176 (7)).
+
+## 7:39 AM MT, Dec 11: the near-black px inside the box are read (the tool at 7c6f3d32a, 0 files differing; a light read)
+MEASURED (qh4/x5_rest_near_black_and_darker_or_lighter.json); the tool prints the numbers of my hand count; no miss.
+A is the standing rough, B the x5 scratch rough; at rest, unfitted (the neck step and the fit left out).
+| pair | near black in A, in B | in B alone, in A alone | px over 32: all, darker in B, lighter in B |
+|---|---|---|---|
+| 26.3, gl | 4,469; 4,507 | 125; 87 | 229; 144; 85 |
+| 26.3, ss | 4,531; 4,571 | 129; 89 | 227; 143; 84 |
+| 13.3, gl | 9,917; 10,004 | 209; 122 | 763; 405; 358 |
+| 13.3, ss | 9,984; 10,069 | 216; 131 | 763; 402; 361 |
+The px of greatest difference (252): at 933,277 (26.3) the standing is 255,201,174 and x5 is 3,0,1; at 1067,105 (13.3)
+the standing is 255,211,187 and x5 is 3,0,1: px near the lightest on the standing, near black on x5.
+IN WORDS: both heads hold some thousands of near-black px inside the box (the standing too: they are not made by x5). On
+x5 they lie elsewhere by about a hundred px each way at 26.3 and there are MORE of them: by 38 and 40 px at 26.3, by 87
+and 85 at 13.3 (my subtractions). Of the px that differ by over 32, more are darker on x5 than lighter. WHAT the
+near-black px are (a part of the head with no light on it, or a surface seen from behind) is UNKNOWN: I have not read it.
+A RISK NAMED, not a verdict: x5 meets its five bars and the line by count and by value on the file, and yet adds
+near-black px at the fringe in a drawing. Row (c) had no bar; it is read, not met. The rough hairline stays NOT MET by
+name. x5 stays on scratch, unplaced, offered to no one. Rows (d) and (e) (the folder's rows by value in a private copy,
+hours) are NOT begun: I do not spend them on x5 before the lead has this read.
