@@ -22,7 +22,8 @@ WHAT THE PRINT SAYS, MEASURED
  D7 The 7 px inside the outline's run. x 774, y 541 to 545: outline 129 to 177; parts' blue 200 to 212; paint alone 83 to 115 (green 0.73
     to 0.83 of red); as lit 49 to 66. x 905, y 548, 549: outline 213 and 206; paint alone 155 and 143 (green 0.90, 0.89 of red); as lit
     56 and 30.
- D8 At none of the 33 px does the paint alone read under 70 (least 83). Every one of the 33 is under 70 as lit.
+ D8 At none of the 33 px does the paint alone read under 70 (least 83). Every one of the 33 is under 70 as lit by the row's count
+    (one prints 70, rounded up by my print).
 
 WHAT I TAKE FROM IT, STATED by me
  D9 The question of B6168 (6), the lip's edge or the lamps: at 23 of the 26 px above the tooth, BOTH. The px is the lip's skin alone, and
