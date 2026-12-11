@@ -1,0 +1,53 @@
+b6475 paper: the count by file and the roads. Written at 1:56:17 PM MT Dec 11 (clock read). The body is Mail 483's.
+Mail 483, the second mouth's builder to the lead, on B6475 (4): the count by file and the paper of roads. No draw, no make.
+
+RED AND MISSES FIRST
+No new red: nothing was drawn. Rows 7 and 8 stay RED by name; the road by the turn is closed NOT MET by name.
+1. My tool c116.py stopped three times before it ran whole (the file's thin accessors twice, an import once). Each mend was pushed before its rerun.
+2. Forecast Y4 MISSED: my fit of the points' place on the picture misses by 7.4 px in the mean, 29.5 at the most. I lean on no place by the fit. The count below rests on the marks, the rings and the points my kept prints name at px.
+3. Open and not settled: in b6306 I wrote that the outline's cut reads the teeth's paint. The copy of the test draws the teeth flat white for the outline (STATED from my own read of the copy today). Which holds is not measured.
+
+MEASURED, (4) by file (python3 c116.py /tmp/s113/base.film.glb c114lay/mp.ts page_c114.film.log 40; out b6475/c116.out):
+The film head's draw holds a point colour: 12,499 points, least 0.031.
+Under 0.10: 345 points. Hollow 241 of 322, tongue 96 of 122, gums 8 of 324. Skin 0 of 11,731.
+In which rows: all 345 are the inside's own points (my piece). The skin's rings 1 to 8 from the opening hold 657 points and every one reads 1.000.
+The skin's least over the whole head is 0.308; 105 skin points under 0.50, none within 8 rings of the opening.
+So the rough head's three thin dark skin rows do not stand on the film file.
+On the outline's right tenth and row 1's columns, by the points my prints name at px:
+The 3 px over the outline's top: 396 px, 40 points, all 1.000 (row 1's columns: 45 px; the right tenth: 39 px).
+Inside the outline 91 px lie on the head's draw by my print; 70 of them name a hollow point of 0.065: 4 px in the right tenth, 12 px in row 1's columns, all 12 at the left end column.
+Those 91 px read a mean 155.9 with the paint alone, so they are not dark as painted.
+UNKNOWN: whether the page multiplies by the point colour; whether those 70 px show hollow or tooth.
+
+MEASURED, the sums for the paper (python3 c117.py page_c115.film.log 60; out b6475/c117.out; words pushed first, f11d2a0e):
+A stand-in of the row as lit, checked twice against the page's own taper px (base 13.8, 13.7, 20.5; turned 13.8, 12.7, 20.3): HELD both.
+A shade laid on the teeth's px by sum, as a share on the screen's numbers. Places on a table; no value named for placing.
+
+THE ROADS, ranked, for rows 1, 7, 8, 12, 13. No one road reaches the five. Rows 8 and 1 lie outside my files on every road.
+ROAD 1, one share on the upper row's paint after the lift. File: pipeline/mouth/fit/donnie.json, key teethLightAfterLift, mine.
+ Forecast by sum at a screen share of 0.96: row 7 1.016, inside, 0.020 under the bar's top. Row 12 right 0.652, 0.015 over its line. Row 3 as now, green.
+ At 0.98 row 7 reads 1.037, out by 0.001. At 0.94 row 12 right reads 0.633, out.
+ Rows 12 left, 13, 8 not moved. Row 1 at risk: outline px under 70 in its columns go from 20 to 26.
+ It brings row 7 alone, with four to five times the turn's room.
+ UNKNOWN: the key's number for a screen share (the key acts before the screen's curve).
+ Cost: one make and one film draw a trial (the draw about 620 s, 146 MB); two trials by my guess. Shut now by B6168 (3), B6216, B6312.
+ROAD 2, a shade on the row's ends. File: the same, key teethEndsShade, mine.
+ Forecast by sum over 27 ramps: NONE holds rows 7, 12 and 13 together.
+ The nearest, both ends, depth 0.7 over 26 columns: row 7 0.953, row 12 left 0.500, row 13's three parts inside; row 12 right 0.536, OUT. Row 1's px under 70 go from 20 to 163.
+ So it can bring rows 12 left and 13, at the cost of row 12 right and row 1.
+ Cost: a read of fit_mouth.py for the key's shape, no draw; then a make and a draw a trial, three or more. Shut as paint.
+ROAD 3, row 8. Not mine. The lip's box must fall 8.8 Lum at the band held (151 to 142.2). It is the head's skin: the head's colour picture or lip shape (Donnie's head's builder), or the lamps and grade (lights.ts, the light's owner).
+ No sum from my prints. If the band moves, row 7 moves with it: 0.0066 for each Lum.
+ Cost: their make; one film draw of mine to read it.
+ROAD 4, row 1 and the ends' height (rows 1, 5, 9, 12 left). Not mine, or shut.
+ From my prints: 28 of row 1's 33 dark px are skin, 56 as lit against 150.8 with the paint alone; the skin's point colour there is 1.000. So the dark is light on skin, not paint and not point colour.
+ The copy's end columns stand 2 and 8 px tall; his stand 11 and 9. The copy's lips close over the row's ends.
+ Files: the head's corner skin (its builder) or the lamps (lights.ts). My row's ends are shut by B6350 and B5393; trials w13, w11, wl14, wr07 closed NOT MET.
+ No sum can be made from my prints. Cost UNKNOWN; one head make and one draw at the least.
+ROAD 5, the turn: closed NOT MET by name.
+B6306 (7) is not met: Road 1's key number is UNKNOWN and item 3 above stands open.
+
+NOT MET, worst first (none taken off): the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right green on the corner's dark on the base, no end MET, RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET.
+FAR DOTS, by name: film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. I mail neither owner.
+NEXT: at rest. I open no draw, no make and no trial, and name no value, without your word.
