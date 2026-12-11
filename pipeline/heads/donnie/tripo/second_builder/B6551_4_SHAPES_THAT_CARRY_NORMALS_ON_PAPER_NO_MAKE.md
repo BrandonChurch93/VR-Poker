@@ -380,3 +380,21 @@ comment; no record of his in this folder names that fitted file).
 So the fit's lines 412 to 413 and 1387 to 1392 are what is left
 of that day: the fit still carries a shape's normal; the teeth
 step, made later, does not.
+
+## The smaller row: set right from my z1 record; FORECAST (3:41 PM MT)
+
+Above I wrote "a smaller row is UNKNOWN to me by file". My own z1
+record answers part of it (STATED from trial_z1_written_*.json,
+not run again): a row as sparse signed bytes is 5 B (3 of the
+value, 2 of the index; mouthSmileLeft 1,733 rows, 8,665 B); the
+file then REQUIRES KHR_mesh_quantization; the whole draw's new
+words cost 1,770 B beyond the rows (a tool's subtraction, 18,460
+less 3,338 x 5); the greatest error of a row not made shorter is
+0.34 degrees. z1 was never drawn on the page: the join's fit read
+its bytes as whole numbers and the teeth step stopped.
+
+FORECAST, from no read (the join's tree, three 0.185.0, by file):
+- Y17: GLTFLoader.js names KHR_mesh_quantization among the
+  extensions it takes; WebGLMorphtargets.js reads a shape's
+  normal through fromBufferAttribute, which honours "normalized".
+  So by file the page would take a signed-byte row.
