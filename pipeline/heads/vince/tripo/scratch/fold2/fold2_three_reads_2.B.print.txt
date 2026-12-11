@@ -1,0 +1,56 @@
+fold2_three_reads_2.py B | | root free at the start: 1683 MB (no run under 1,640 MB), /dev/shm 3802 MB | tip film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | trial film /dev/shm/fold2/vince-head.film.glb blob 4aa3ba627f3681091b2132a18834e73624c521a9 | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | the pose record /tmp/vh/pw/laugh.film.json blob 18b0ea1c21e54e2501fba5889d5bf20a709dd084 | camera 0,1.25,0.898,-0.827,1.26,0,13.3, 1280 x 720 | way2_forecast.py blob 256c11b2f5d1aaf2954c8cb30c8a3fbfa006f08a | line8_by_shape.py blob 1a061b3cba01512db40f7d5c5d19113422f3d150
+   the sheet's cell is the still's x 192..831, y 308..707; every x, y below is the CELL's. Boxes: box 1 x 310..330, y 232..242; box 2 x 410..428, y 215..230
+== 1. loaded: 28273 points of the head, 52072 triangles with the balls' | this tool's own projection of the tip's points against shade_sum.py's own X, Y, Z: apart by at most 0.00e+00 (px, m)
+   points that lie elsewhere in the trial at this pose: 98, lower along the still's up by 0.024 to 0.860 mm | 1 px is 0.362 mm at the lips (shade_sum.py's own number)
+   the tip  : box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 13 places in 3 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px
+   the trial: box 1: middle on lower teeth 6 px, on upper teeth 0, not skin 126; of the 64 places a px, on lower teeth 293 places in 15 px | box 2: middle on lower teeth 10 px, on upper teeth 0, not skin 154; of the 64 places a px, on lower teeth 660 places in 27 px
+== the carried sum: /tmp/vh/excess/way2_forecast.py up to its line 'def wf(face):'; its line 'THE FORM found again' against Dec 10's kept line: one and the same, character for character: True (49.0 s so far) | THE FORM found again: rounds 1; places that move 71 (not fold 0), points 98; greatest drop 0.86 mm; greatest step 0.28 mm; each of mouthStretchLeft and mouthStretchRight would carry up to 0.96 mm more down
+   the sum's points against shade_sum.py's: 28273 against 28273; the form's moved points are the 98 that lie elsewhere in the trial, one for one: True | the page's own peak holds mouthStretchLeft 0.45, mouthStretchRight 0.45
+== the 21 points of the words: 21 at 12 places; every moved point at those places: 21; one and the same set: True
+== line 8's port carried: THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (81, 16.7, 60, 25, 66.4), this tool (81, 16.7, 60, 25, 66.4): EQUAL | its points are the sum's points, one for one: True (49.9 s so far)
+== the placed film by git show of 85a2bb58: 9989532 B, blob by my own sum 4bcaaff2541e780a61e9c549424e8c0e0a355568, the commit's own word 4bcaaff2541e780a61e9c549424e8c0e0a355568, equal: True
+   mouthStretchLeft: 6091 rows; of the form's 98 points named in its rows: 98 | stored min y -0.0044587, max y 0.0027797 (m)
+   mouthStretchRight: 6348 rows; of the form's 98 points named in its rows: 98 | stored min y -0.0048273, max y 0.0027673 (m)
+== (1) THE HEIGHTS. All 21 at the tip's place: fold  13 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm | the trial as made: fold   0 of 134 over, highest  0.45 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+   points of the 21 that the sum's stands() does not read: none | over 0.5 mm at the tip's place: 13: 5883, 5884, 5887, 6010, 6011, 6454, 6468, 6469, 27815, 27839, 27904, 27906, 27907 | not over: 8: 5939, 5941, 5942, 6487, 27826, 27827, 27828, 27908 | a drop lowers a point by its own length: height at the tip's place less the trial's drop against the trial's read height, apart by at most 0.00001 mm
+   places where the least drop would be more than the trial's own, the trial's kept: none
+   point | place | mm over the rim at the tip's place | the trial's drop mm | the least drop mm (to stand 0.48 mm over, 0.02 mm under the bar's 0.5; a margin) | its share of the trial's drop | mm over the rim read with the least-drop form laid
+    5883 | 12351 | 0.5725 | 0.5741 | 0.0925 | 0.161 | 0.4800
+    5884 | 12372 | 0.6995 | 0.5741 | 0.2195 | 0.382 | 0.4800
+    5887 | 12376 | 0.7273 | 0.2773 | 0.2473 | 0.892 | 0.4800
+    5939 | 12621 | -0.8003 | 0.2870 | 0.0000 | 0.000 | -0.8003
+    5941 | 12632 | -0.6223 | 0.2156 | 0.0000 | 0.000 | -0.6223
+    5942 | 12624 | -0.3287 | 0.1849 | 0.0000 | 0.000 | -0.3287
+    6010 | 12082 | 1.0398 | 0.5898 | 0.5598 | 0.949 | 0.4800
+    6011 | 12107 | 1.3111 | 0.8611 | 0.8311 | 0.965 | 0.4800
+    6454 | 14550 | 0.5621 | 0.3115 | 0.0821 | 0.264 | 0.4800
+    6468 | 14948 | 0.9172 | 0.4672 | 0.4372 | 0.936 | 0.4800
+    6469 | 15002 | 0.6727 | 0.3115 | 0.1927 | 0.619 | 0.4800
+    6487 | 14063 | 0.1529 | 0.1557 | 0.0000 | 0.000 | 0.1529
+   27815 | 12351 | 0.5725 | 0.5741 | 0.0925 | 0.161 | 0.4800
+   27826 | 12621 | -0.8003 | 0.2870 | 0.0000 | 0.000 | -0.8003
+   27827 | 12632 | -0.6223 | 0.2156 | 0.0000 | 0.000 | -0.6223
+   27828 | 12624 | -0.3287 | 0.1849 | 0.0000 | 0.000 | -0.3287
+   27839 | 12082 | 1.0398 | 0.5898 | 0.5598 | 0.949 | 0.4800
+   27904 | 14550 | 0.5621 | 0.3115 | 0.0821 | 0.264 | 0.4800
+   27906 | 14948 | 0.9172 | 0.4672 | 0.4372 | 0.936 | 0.4800
+   27907 | 15002 | 0.6727 | 0.3115 | 0.1927 | 0.619 | 0.4800
+   27908 | 14063 | 0.1529 | 0.1557 | 0.0000 | 0.000 | 0.1529
+== the head's own up at the pose, from the 98 moved points: (0.01075, 0.99871, 0.04958), length 1.00000; a point's own up apart from the mean by at most 0.00000; against the close still's up: cos 0.99904
+   the least-drop form's 21 points laid by shares against the tip's place less the least drop along the head's own up: apart by at most 1.42e-11 m
+== B. THE LOWER ROW LOWERED, the least-drop form: lower-teeth triangles 2462, their points 1263; of them also a corner of a triangle of another kind 0; of them among the 98 moved points 0
+   lowered 0.0 mm: box 1: middle on lower teeth 4 px, on upper teeth 0, not skin 124; of the 64 places a px, on lower teeth 221 places in 15 px | box 2: middle on lower teeth 5 px, on upper teeth 0, not skin 144; of the 64 places a px, on lower teeth 313 places in 19 px
+      at the middle: box 1: lower teeth 4 px, upper teeth 0, gums 0, tongue 120, lining 0, not skin 124 | box 2: lower teeth 5 px, upper teeth 0, gums 47, tongue 92, lining 0, not skin 144
+   lowered 0.1 mm: box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 124; of the 64 places a px, on lower teeth 46 places in 8 px | box 2: middle on lower teeth 4 px, on upper teeth 0, not skin 144; of the 64 places a px, on lower teeth 162 places in 15 px
+      at the middle: box 1: lower teeth 0 px, upper teeth 0, gums 0, tongue 124, lining 0, not skin 124 | box 2: lower teeth 4 px, upper teeth 0, gums 48, tongue 92, lining 0, not skin 144
+   lowered 0.2 mm: box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 124; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 1 px, on upper teeth 0, not skin 144; of the 64 places a px, on lower teeth 57 places in 8 px
+      at the middle: box 1: lower teeth 0 px, upper teeth 0, gums 0, tongue 124, lining 0, not skin 124 | box 2: lower teeth 1 px, upper teeth 0, gums 50, tongue 93, lining 0, not skin 144
+   lowered 0.3 mm: box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 124; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 0 px, on upper teeth 0, not skin 144; of the 64 places a px, on lower teeth 9 places in 2 px
+      at the middle: box 1: lower teeth 0 px, upper teeth 0, gums 0, tongue 124, lining 0, not skin 124 | box 2: lower teeth 0 px, upper teeth 0, gums 51, tongue 93, lining 0, not skin 144
+   lowered 0.4 mm: box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 124; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 0 px, on upper teeth 0, not skin 144; of the 64 places a px, on lower teeth 0 places in 0 px
+      at the middle: box 1: lower teeth 0 px, upper teeth 0, gums 0, tongue 124, lining 0, not skin 124 | box 2: lower teeth 0 px, upper teeth 0, gums 51, tongue 93, lining 0, not skin 144
+   lowered 0.5 mm: box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 124; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 0 px, on upper teeth 0, not skin 144; of the 64 places a px, on lower teeth 0 places in 0 px
+      at the middle: box 1: lower teeth 0 px, upper teeth 0, gums 0, tongue 124, lining 0, not skin 124 | box 2: lower teeth 0 px, upper teeth 0, gums 51, tongue 93, lining 0, not skin 144
+   steps at which box 1 is not over 1 and box 2 not over 3: 0.2, 0.3, 0.4, 0.5 | the first: 0.2 mm | counts that RISE from a step to the next lower: 0 | box 1 alone first not over 1 at: 0.1 mm | box 2 alone first not over 3 at: 0.2 mm
+NOT READ: whether a lowered row stands in the flesh (teethTuck's own test); the gums, the tongue and the lining are NOT moved with the row; steps finer than 0.1 mm or past 0.5 mm; the seat; other ticks; the rough head; the toothpick, the body, the room, the light; how any of it reads to the eye. No file is written; the place of the teeth is not this builder's to move.
+ended; 61.3 s; peak memory 282 MB | root free at the end: 1683 MB, /dev/shm 3802 MB
