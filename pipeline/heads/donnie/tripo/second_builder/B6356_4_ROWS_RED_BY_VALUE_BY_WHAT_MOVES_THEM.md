@@ -1927,3 +1927,32 @@ draw, one process. HEAD FILES NOT FITTED; it calls nothing MET.
 Forecast, not sure: of the lining's px (251 the line's, 146 the
 band's, both drawers) over half show the front on each tier; the
 skin's px all show the front; the draws gums and mouth all front.
+
+RUN (1:30 PM MT), six prints, HEAD FILES NOT FITTED.
+MISS, mine, in the read's own design: I did not read his rule
+before I wrote the reader. held_px_trace.py (its header, STATED)
+names for a one-sided draw, the head's skin, the first triangle on
+the ray that shows its FRONT; a back side is never named there. So
+"front" on the head's draw is the rule's, not a finding, and my
+forecast (over half front) could not miss. Counted over the whole
+traces (MEASURED): film 18,498 front and 2 back of 18,500 px;
+rough 18,500 front.
+What the prints do say (MEASURED): every dark px named is a front
+side by that rule, and the lining's px are near black in the
+still:
+
+| Read | Lining px | Their mean Lum | Median "faces the camera" (1 square on) |
+|---|---|---|---|
+| Film's line, gl | 14 | 2.2 | 0.897 |
+| Film's line, ss | 13 | 4.2 | 0.899 |
+| Rough's line, gl | 107 | 0.4 | 0.544 |
+| Rough's line, ss | 117 | 0.6 | 0.544 |
+| Rough's band, gl | 78 | 0.5 | 0.573 |
+| Rough's band, ss | 68 | 0.5 | 0.572 |
+
+So at these px the lining is not seen from its back: by his rule
+its front is drawn there, and it is drawn near black. Whether a
+turn of the lining would change one px here: UNKNOWN, and by this
+read not likely the matter. It judges nothing; nothing is built.
+Records: b6437/side_shown.{line,band}.{film,rough}.{gl,ss}.not_fitted.json
+(six files).
