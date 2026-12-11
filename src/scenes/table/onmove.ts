@@ -10,9 +10,10 @@
 import { config } from "../../core/config";
 import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
+import { hyp3 } from "./hyp";
 import { qLying } from "./kinds";
 import type { ManName } from "../../game/events";
-import { aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
+import { aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, STEPS, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
 const fin = (v: unknown, fallback = 0): number => {
   const n = Number(v);
@@ -110,6 +111,27 @@ const withNamedTouch = (world: Readonly<World>, t: Thing, on: { move: HandMove; 
   return aloneFrom(move, named);
 };
 
+/**
+ * THE DRAWER SAYS HOW LONG A CARD'S WAY FROM A MAN'S HAND IS AS IT DRAWS IT (B5949 (2)): from the card in the
+ * built man's hand, as that hand was on the tick the card left it, to the start of the card's path, in metres;
+ * null for a card it does not draw from a built hand. One drawer at a time; the one who said it takes it back.
+ */
+let drawnWayFar: ((t: Readonly<Thing>) => number | null) | null = null;
+export const saysDrawnWayFar = (says: (t: Readonly<Thing>) => number | null): (() => void) => {
+  drawnWayFar = says;
+  return () => {
+    if (drawnWayFar === says) drawnWayFar = null;
+  };
+};
+
+/**
+ * In the wait for his action a card gives up no more than this of its way as it is drawn, a tick, in metres:
+ * twice the world's own 20 mm. MEASURED Dec 10, 2026, seed 10 with the men's own givers: on the tick a man's
+ * action changes, the place the drawer gives for his hand as it was when the card left it moves (16.7 mm,
+ * card.15, tick 44,720), and a wait of 50 mm as drawn stepped 65.2 mm there.
+ */
+const WAIT_DRAWN_STEP_M = 0.04;
+
 /** What `drawnOnMove` says: the place and the turn, what the thing is doing, and whether it is drawn at all. */
 export interface DrawnOnMove extends Pose {
   part: MovePart;
@@ -135,16 +157,47 @@ export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): Dra
   // action was written the share goes evenly to nothing at the touch, and is never more than the world's.
   // A move that goes alone (no steps of a hand: `aloneSteps`) has no touch: the world's share rides on it to
   // its end, whatever part of the move it is in.
+  //
+  // WHILE IT WAITS FOR HIS ACTION (B5949 (2)) the touch is not known, and the ticks of the wait are ticks the
+  // even share does not have: the card gives up more of its way a tick then (`paceOf`), and never less than
+  // the world's share. What the wait gave up is read off the stamp alone (`waited`), so a move whose
+  // action is written on its first tick is drawn as it was, to the last bit. A move that goes alone after a
+  // wait keeps the world's share, smaller by what the wait gave up, so it does not step back up.
+  // MEASURED on the joined tip 3d532969, made-up giver: cards written 3 ticks after the first with 5 left to
+  // the touch stepped 62.2 mm (seeds 10 and 11), 2 after with 10 left 64.1 and 61.4 mm (seed 15).
   let way = whole;
+  const of = whole > 0 ? Number(t.data.fanUp) / whole : 1;
+  // What the wait gives up a tick, as a share of the way: no more than `STEPS.goFirstStepM` of the world's
+  // way, and no more than `WAIT_DRAWN_STEP_M` of the way as it is drawn, where a drawer says how long that is
+  // (`saysDrawnWayFar`: it draws the card from the built man's hand, which is not where the world's hand is).
+  const paceOf = (): number => {
+    const worldFar = hyp3(ride[0], ride[1], ride[2]) / whole;
+    if (!(worldFar > 0)) return 0;
+    const said = drawnWayFar ? drawnWayFar(t) : null;
+    const drawn = typeof said === "number" && Number.isFinite(said) && said > 0 ? WAIT_DRAWN_STEP_M / said : Infinity;
+    return Math.min(STEPS.goFirstStepM / worldFar, drawn);
+  };
+  // The wait is counted from the move's first tick, or from the tick the card left the hand if that is later.
+  const first = Math.max(Number(t.data.mvFirst), Number.isFinite(Number(t.data.fanAt)) ? Number(t.data.fanAt) : -Infinity);
+  /** The share left on tick `at` of the wait: the world's then, less the wait's faster pace since the first tick. */
+  const waited = (at: number): number => {
+    const world = Math.min(1, whole + Math.max(0, tick - at) / Math.max(1, of));
+    if (!(at > first)) return world;
+    const atFirst = Math.min(1, whole + Math.max(0, tick - first) / Math.max(1, of));
+    return Math.min(world, Math.max(0, atFirst - (at - first) * paceOf()));
+  };
+  if (t.heldBy === null && waitingForHisAction(t)) way = Math.min(whole, waited(tick));
   const on = t.heldBy === null && !waitingForHisAction(t) ? stepsOnMove(world.things.list, t) : null;
   if (on && !on.alone && Number.isFinite(on.steps.touch) && on.steps.touch < Number.MAX_SAFE_INTEGER) {
     if (drawn.part !== "stands") way = 0;
     else {
       const known = Number.isFinite(Number(t.data.mvKnown)) ? Math.max(on.move.first, Number(t.data.mvKnown)) : on.move.first;
-      const of = whole > 0 ? Number(t.data.fanUp) / whole : 1;
-      const atKnown = Math.min(1, whole + Math.max(0, tick - known) / Math.max(1, of));
-      way = Math.min(whole, atKnown * Math.max(0, (on.steps.touch - tick) / Math.max(1, on.steps.touch - known)));
+      way = Math.min(whole, waited(known) * Math.max(0, (on.steps.touch - tick) / Math.max(1, on.steps.touch - known)));
     }
+  } else if (on && on.alone) {
+    const known = Number(t.data.mvKnown);
+    const world = Math.min(1, whole + Math.max(0, tick - known) / Math.max(1, of));
+    if (Number.isFinite(known) && known > first && world > 0) way = Math.min(whole, whole * (waited(known) / world));
   }
   const k = whole > 0 ? way / whole : 0;
   return { ...drawn, p: [drawn.p[0] + ride[0] * k, drawn.p[1] + ride[1] * k, drawn.p[2] + ride[2] * k], way };
