@@ -2123,3 +2123,35 @@ Forecast, not sure: over half of mark 5's points read under 0.1 on
 both tiers. Of mark 0's points: rough 5 or fewer under 0.1, film
 0 (the head's own dark lining does not come through the fit as
 mark 0).
+
+RUN (1:39 PM MT). A READ OF FITTED FILES: nothing MET. MEASURED by
+file, the head's draw, points by the fit's mark and how many read
+an own colour (COLOR_0) under 0.1:
+
+| Mark | Fitted rough 6d6ee6fb: points | under 0.1 | mean | Fitted film 2da45963: points | under 0.1 | mean |
+|---|---|---|---|---|---|---|
+| 0, the head's skin as handed to the fit | 4,955 | 0 | 0.987 | 11,731 | 0 | 0.987 |
+| 3, the fit's piece | 62 | 55 | 0.031 | 122 | 100 | 0.063 |
+| 4, the fit's piece | 104 | 36 | 0.140 | 324 | 68 | 0.151 |
+| 5, the fit's piece | 78 | 43 | 0.063 | 322 | 241 | 0.058 |
+| 6, hair (rough's head draw holds it) | 1,586 | 0 | 1.000 | none | | |
+| All | 6,785 | 134 | | 12,499 | 409 | |
+
+Rows whose three points are all mark 5: rough 119, film 561; not
+one of them has 0 points under 0.1 (rough 70 with all three, 14
+with two, 35 with one; film 432, 48, 81).
+Forecast held, each line: over half of mark 5's points under 0.1
+(rough 55.1 in 100, film 74.8 in 100); mark 0: rough 0, film 0.
+What it says for the 6 rows at the laugh's hold (179 dark px, all
+the fit's piece 5 by their record): that piece's points carry a
+near-black colour of their own in the fitted file, laid by the
+join's fit (pipeline/mouth/fit_mouth.py, not mine); no point of
+the head's skin as handed to the fit reads under 0.1 there. The
+head's own dark lining points (film 2,450, rough 136, not fitted)
+and rough's 5 dark skin points do not stand in the fitted file as
+mark 0 under 0.1.
+Whether the page multiplies by the points' colour: STATED of the
+format and three's loader, not measured on the page. Whose the
+mend is: not said by this read. Nothing is changed or offered.
+Records: b6437/points_own_colour_by_part.fitted_rough_6d6ee6fb.json
+and b6437/points_own_colour_by_part.fitted_film_2da45963.json.

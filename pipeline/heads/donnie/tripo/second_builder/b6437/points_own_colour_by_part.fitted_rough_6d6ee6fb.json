@@ -1,0 +1,84 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/points_own_colour_by_part_on_a_fitted_file.py",
+ "firstLine": "A READ OF A FITTED FILE: it calls nothing MET.",
+ "head": {
+  "file": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+ },
+ "pointsInAll": 6785,
+ "rowsInAll": 11840,
+ "pointsByMark": {
+  "0": {
+   "points": 4955,
+   "under0p1": 0,
+   "from0p1ToUnder0p9": 153,
+   "at0p9OrOver": 4802,
+   "mean": 0.987
+  },
+  "3": {
+   "points": 62,
+   "under0p1": 55,
+   "from0p1ToUnder0p9": 7,
+   "at0p9OrOver": 0,
+   "mean": 0.031
+  },
+  "4": {
+   "points": 104,
+   "under0p1": 36,
+   "from0p1ToUnder0p9": 68,
+   "at0p9OrOver": 0,
+   "mean": 0.14
+  },
+  "5": {
+   "points": 78,
+   "under0p1": 43,
+   "from0p1ToUnder0p9": 35,
+   "at0p9OrOver": 0,
+   "mean": 0.063
+  },
+  "6": {
+   "points": 1586,
+   "under0p1": 0,
+   "from0p1ToUnder0p9": 0,
+   "at0p9OrOver": 1586,
+   "mean": 1.0
+  }
+ },
+ "rowsByTheirPointsMarks": {
+  "0": {
+   "rows": 8721,
+   "with3Under0p1": 0,
+   "with2Under0p1": 0,
+   "with1Under0p1": 0,
+   "with0Under0p1": 8721
+  },
+  "3": {
+   "rows": 120,
+   "with3Under0p1": 93,
+   "with2Under0p1": 15,
+   "with1Under0p1": 6,
+   "with0Under0p1": 6
+  },
+  "4": {
+   "rows": 152,
+   "with3Under0p1": 36,
+   "with2Under0p1": 16,
+   "with1Under0p1": 16,
+   "with0Under0p1": 84
+  },
+  "5": {
+   "rows": 119,
+   "with3Under0p1": 70,
+   "with2Under0p1": 14,
+   "with1Under0p1": 35,
+   "with0Under0p1": 0
+  },
+  "6": {
+   "rows": 2728,
+   "with3Under0p1": 0,
+   "with2Under0p1": 0,
+   "with1Under0p1": 0,
+   "with0Under0p1": 2728
+  }
+ }
+}

@@ -357,6 +357,17 @@ read: named 38 (the second mouth 2), owner UNKNOWN 6, and the
 other sums as they were; 38 + 6 + 16 + 4 + 3 + 102 = 169 (added by
 tool).
 
+The 6 rows of the laugh's hold, by file (1:39 PM MT; A READ OF FITTED
+FILES, nothing MET, laid beside no read of a file not fitted): in
+the fitted files the fit's piece 5, which draws all 179 of their
+dark px, carries points whose own colour reads near 0 (mean 0.063
+on rough 6d6ee6fb, 0.058 on film 2da45963; 43 of 78 and 241 of 322
+points under 0.1; every row of mark 5 has at least one). No point
+of the head's skin as handed to the fit reads under 0.1 (0 of
+4,955; 0 of 11,731). The colour is laid by the join's fit
+(pipeline/mouth/fit_mouth.py), not by a file of mine. Owner still
+UNKNOWN: the read does not say whose the mend is.
+
 ### Whose, laid across the groups (12:40 PM MT)
 
 MEASURED by whose_by_the_notes_by_group.py (b1a7962c4, committed

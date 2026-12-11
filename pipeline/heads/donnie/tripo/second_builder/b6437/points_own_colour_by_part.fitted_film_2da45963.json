@@ -1,0 +1,70 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/points_own_colour_by_part_on_a_fitted_file.py",
+ "firstLine": "A READ OF A FITTED FILE: it calls nothing MET.",
+ "head": {
+  "file": "/dev/shm/f/w7.j3.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+ },
+ "pointsInAll": 12499,
+ "rowsInAll": 22333,
+ "pointsByMark": {
+  "0": {
+   "points": 11731,
+   "under0p1": 0,
+   "from0p1ToUnder0p9": 357,
+   "at0p9OrOver": 11374,
+   "mean": 0.987
+  },
+  "3": {
+   "points": 122,
+   "under0p1": 100,
+   "from0p1ToUnder0p9": 22,
+   "at0p9OrOver": 0,
+   "mean": 0.063
+  },
+  "4": {
+   "points": 324,
+   "under0p1": 68,
+   "from0p1ToUnder0p9": 256,
+   "at0p9OrOver": 0,
+   "mean": 0.151
+  },
+  "5": {
+   "points": 322,
+   "under0p1": 241,
+   "from0p1ToUnder0p9": 81,
+   "at0p9OrOver": 0,
+   "mean": 0.058
+  }
+ },
+ "rowsByTheirPointsMarks": {
+  "0": {
+   "rows": 20996,
+   "with3Under0p1": 0,
+   "with2Under0p1": 0,
+   "with1Under0p1": 0,
+   "with0Under0p1": 20996
+  },
+  "3": {
+   "rows": 240,
+   "with3Under0p1": 178,
+   "with2Under0p1": 20,
+   "with1Under0p1": 13,
+   "with0Under0p1": 29
+  },
+  "4": {
+   "rows": 536,
+   "with3Under0p1": 76,
+   "with2Under0p1": 28,
+   "with1Under0p1": 52,
+   "with0Under0p1": 380
+  },
+  "5": {
+   "rows": 561,
+   "with3Under0p1": 432,
+   "with2Under0p1": 48,
+   "with1Under0p1": 81,
+   "with0Under0p1": 0
+  }
+ }
+}
