@@ -821,3 +821,17 @@ What it says for (4), STATED by me, not tried:
   his row (wrong word 44 above).
 Nothing made, named, offered or laid. The normals road stays
 closed (B4600, B4605, B5546) until the lead's word.
+
+## FORECAST: rows kept to the lips' box and its ends, by sum (4:06 PM MT)
+
+A new reader, committed before it runs: shape_normal_rows_over_5_
+degrees_in_boxes_of_rest_places_for_named_shapes.py. The rule of
+af1c8c244, its lines word for word; new: rows counted by where
+the point rests. The laugh's 14. Heads NOT FITTED: film ecafd11e,
+rough 0ede6f9a. No make. STATED, from no read:
+- V0 (a check): all of the skin gives 16,302 (film) and 6,611
+  (rough), as af1c8c244 gave.
+- V1: film, the lips' box (x -45 to 45, y -110 to -70 mm): 3,000
+  to 6,000 rows; so under the spare 90,224 B at 14 B a row.
+- V2: film, the two ends together: 700 to 1,500 rows.
+- V3: rough, the lips' box: 1,200 to 2,600 rows.
