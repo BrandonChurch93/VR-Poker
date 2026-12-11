@@ -1,0 +1,14 @@
+stills of 1 MB or more: 164 files, 740 MB; distinct by bytes: 108; bytes held more than once: 309 MB in 56 files
+17 x 6.1 MB ebdc8f5b: look/letgo_film_400.png thr/st400e/whole_s1987_f0400_film_2720x1530.png thr2/of_film/as_it_stands.png thr2/ofr5_film/as_it_stands.png thr2/ofr6_film/after_all_back.png thr2/ofr6_film/as_it_stands.png thr2/ofr7_film/after_all_back.png thr2/ofr7_film/as_it_stands.png thr2/ofr8_film/after_all_back.png thr2/ofr8_film/as_it_stands.png thr2/og_film/as_it_stands.png thr2/oh_film/after_all_back.png thr2/oh_film/as_it_stands.png thr2/oh_film/null.png thr2/op_film/after.png thr2/op_film/before.png thr2/op_film/posed.png
+17 x 6.0 MB 724791e9: look/letgo_rough_400.png thr/st400e/whole_s1987_f0400_rough_2720x1530.png thr2/of_rough/as_it_stands.png thr2/ofr5_rough/as_it_stands.png thr2/ofr6_rough/after_all_back.png thr2/ofr6_rough/as_it_stands.png thr2/ofr7_rough/after_all_back.png thr2/ofr7_rough/as_it_stands.png thr2/ofr8_rough/after_all_back.png thr2/ofr8_rough/as_it_stands.png thr2/og_rough/as_it_stands.png thr2/oh_rough/after_all_back.png thr2/oh_rough/as_it_stands.png thr2/oh_rough/null.png thr2/op_rough/after.png thr2/op_rough/before.png thr2/op_rough/posed.png
+6 x 6.0 MB dd233def: st_833/whole_s1987_f0833_rough_2720x1530.png thr2/op_rough_833/after.png thr2/op_rough_833/before.png thr2/op_rough_833/posed.png thr2/ow_rough/after_all_back.png thr2/ow_rough/as_it_stands.png
+5 x 6.0 MB 5bd03ff1: plain/rough/draw_1.png plain/rough/draw_14.png st_null/whole_s1987_f0833_rough_2720x1530.png st_thr/whole_s1987_f0833_rough_2720x1530.png thr2/ow_rough/g1.png
+4 x 6.1 MB e2ec8c3c: st_833/whole_s1987_f0833_film_2720x1530.png st_833b/whole_s1987_f0833_film_2720x1530.png thr2/ow_film/after_all_back.png thr2/ow_film/as_it_stands.png
+3 x 6.1 MB 7d37ba91: thr2/op_rough_1500/after.png thr2/op_rough_1500/before.png thr2/op_rough_1500/posed.png
+2 x 6.2 MB 817a0662: rib/s14b/whole_s1987_f2500_rough_2720x1530.png rib/st/whole_s1987_f2500_rough_2720x1530.png
+2 x 6.1 MB c6fe6c43: rib/again/whole_s1987_f1677_rough_2720x1530.png rib/st/whole_s1987_f1677_rough_2720x1530.png
+2 x 6.1 MB 1cb7ee66: st_thr/whole_s1987_f0833_film_2720x1530.png thr2/ow_film/g1.png
+2 x 6.0 MB 4d82c9a8: l1/rough_f400.png st400/whole_s1987_f0400_rough_2720x1530.png
+5 x 1.1 MB d9944597: b1/f/null/denim_color.png hemr/cf/null/denim_color.png hemr/glb/film/01_denim_color.png thr2/tc/film_d035/denim_color.png thr2/tc/film_hnull/denim_color.png
+2 x 1.1 MB 1a5cf647: hemr/cf/shade0/denim_color.png thr2/tc/film_shade0/denim_color.png
+2 x 1.1 MB 6346e80b: b1/f/8_20/denim_color.png b1/f/8_20_k2/denim_color.png
