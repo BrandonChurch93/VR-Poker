@@ -1,0 +1,16 @@
+// B6098 (5): a probe OUTSIDE the tree. It takes the tree's own config (plugins, resolve, define) and
+// names one file of /tmp/placer_probe as the only file to run. No file of the tree is changed.
+import base from "/home/user/workspace/VR-Poker/vite.config.ts";
+
+const { test: _treeTests, ...rest } = base as Record<string, unknown> & { test?: unknown };
+export default {
+  ...rest,
+  root: "/home/user/workspace/VR-Poker",
+  test: {
+    dir: "/tmp/placer_probe",
+    include: ["placer.probe.test.ts"],
+    fileParallelism: false,
+    maxWorkers: 1,
+    testTimeout: 30_000,
+  },
+};

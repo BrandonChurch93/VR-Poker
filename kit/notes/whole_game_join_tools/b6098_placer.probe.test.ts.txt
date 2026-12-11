@@ -1,0 +1,140 @@
+// B6098 (5), THE PLACER PROBE (outside the tree; changes no file of it). It does what
+// tests/ui.placer-budget.test.ts does for seed 2 (the same night, the same wrapper round ui.step, the same
+// 7,200 ticks, three runs, the list read and the control loop first) and prints, beside the step's time, what
+// the code already counts: placeCaption calls (src/ui/placer.ts placeCaptionCalls), the captions of world.ui
+// before and after the step, world.talk's speaking and coming lines, and the collections of memory the
+// runtime itself reports (perf_hooks "gc" entries) that fall inside the step.
+import { beforeAll, describe, expect, it } from "vitest";
+import { performance, PerformanceObserver } from "node:perf_hooks";
+import { startNight } from "/home/user/workspace/VR-Poker/src/capture/worldtake";
+import { readTheList } from "/home/user/workspace/VR-Poker/src/sound/testing/listread";
+import { placeCaptionCalls } from "/home/user/workspace/VR-Poker/src/ui/placer";
+
+const BAR_MS = 2.0;
+const RUNS = 3;
+const TICKS = 7200;
+const WINDOWS: Array<[number, number]> = [[6060, 6068], [6500, 6508], [4044, 4052]];
+const inWindow = (t: number): boolean => WINDOWS.some(([a, b]) => t >= a && t <= b);
+
+interface Gc { start: number; dur: number; kind: number }
+const gcs: Gc[] = [];
+const obs = new PerformanceObserver((list) => {
+  for (const e of list.getEntries()) gcs.push({ start: e.startTime, dur: e.duration, kind: (e as unknown as { detail?: { kind?: number } }).detail?.kind ?? -1 });
+});
+obs.observe({ entryTypes: ["gc"] });
+const GC_KIND: Record<number, string> = { 1: "scavenge", 2: "minor mark-compact", 4: "mark-sweep-compact", 8: "incremental marking", 16: "weak callbacks", 15: "all" };
+
+function controlLoop(ticks = TICKS) {
+  const worsts: number[] = [];
+  let sink = 0;
+  for (let run = 0; run < RUNS; run++) {
+    let peak = 0;
+    for (let i = 0; i < ticks; i++) {
+      const t0 = performance.now();
+      sink = (sink + i) | 0;
+      const dt = performance.now() - t0;
+      if (dt > peak) peak = dt;
+    }
+    worsts.push(+peak.toFixed(3));
+  }
+  return { worstsMs: worsts, sink };
+}
+
+interface Row { tickAfter: number; tickArg: number; dt: number; t0: number; t1: number; calls: number; capBefore: string; capAfter: string; speaking: number; coming: number }
+
+function oneRun(seed: number, run: number) {
+  const night = startNight({ preset: "night.first", seed, captions: true, autoplay: true, mode: "capture" });
+  const { engine } = night;
+  const times: number[] = [];
+  const uiSys = (engine as unknown as { systems: Array<{ name: string; step: (...a: unknown[]) => void }> }).systems.find((s) => s.name === "ui");
+  if (!uiSys) throw new Error("ui system not found on engine");
+  const origStep = uiSys.step.bind(uiSys);
+  const rows: Row[] = [];
+  let peak = 0;
+  let peakTick = -1;
+  let over = 0;
+  let steps = 0;
+  type Cap = { lineId: string; text: string; place?: unknown };
+  const capWord = (caps: Cap[]): string => (caps.length === 0 ? "none" : caps.map((c) => `${c.lineId}[${c.text.length} letters${c.place ? "" : ", no place"}]`).join(" + "));
+  uiSys.step = (...args: unknown[]) => {
+    const w = engine.world as unknown as { tick: number; ui?: { captions: Cap[] }; talk?: { speaking?: unknown[]; coming?: unknown[] } };
+    const tickArg = typeof args[2] === "number" ? (args[2] as number) : -1;
+    // The window is named by the test's own tick (world.tick read after the step); one tick of slack each side before the step is known.
+    const near = inWindow(w.tick) || inWindow(w.tick + 1) || inWindow(w.tick - 1);
+    const before = near && w.ui ? capWord(w.ui.captions) : "";
+    const place0 = w.ui && w.ui.captions.length > 0 ? w.ui.captions[0]!.place : undefined;
+    const calls0 = placeCaptionCalls();
+    const t0 = performance.now();
+    origStep(...args);
+    const t1 = performance.now();
+    const dt = t1 - t0;
+    times.push(dt);
+    steps++;
+    if (dt > BAR_MS) over++;
+    if (dt > peak) {
+      peak = dt;
+      peakTick = engine.world.tick;
+    }
+    const tickAfter = engine.world.tick;
+    if (inWindow(tickAfter) || dt > BAR_MS) {
+      const place1 = w.ui && w.ui.captions.length > 0 ? w.ui.captions[0]!.place : undefined;
+      rows.push({
+        tickAfter,
+        tickArg,
+        dt,
+        t0,
+        t1,
+        calls: placeCaptionCalls() - calls0,
+        capBefore: before === "" ? "(not kept: outside the windows)" : before,
+        capAfter: (w.ui ? capWord(w.ui.captions) : "no ui") + (near && place0 !== place1 ? " (first caption's place object changed)" : ""),
+        speaking: w.talk?.speaking?.length ?? -1,
+        coming: w.talk?.coming?.length ?? -1,
+      });
+    }
+  };
+  const callsAtStart = placeCaptionCalls();
+  for (let i = 0; i < TICKS && !engine.world.game.over; i++) engine.step(1);
+  times.sort((a, b) => a - b);
+  const pct = (p: number) => (times.length === 0 ? 0 : times[Math.min(times.length - 1, Math.floor(times.length * p))]!);
+  return { run, steps, peakMs: +peak.toFixed(3), peakTick, over2ms: over, p50: +pct(0.5).toFixed(3), p99: +pct(0.99).toFixed(3), callsInRun: placeCaptionCalls() - callsAtStart, rows };
+}
+
+describe("B6098 (5) probe: ui.step on night.first seed 2, three runs, the three windows", () => {
+  let control: ReturnType<typeof controlLoop>;
+  const runs: Array<ReturnType<typeof oneRun>> = [];
+
+  beforeAll(async () => {
+    await readTheList();
+    control = controlLoop();
+    for (let run = 0; run < RUNS; run++) {
+      runs.push(oneRun(2, run));
+      await new Promise((r) => setTimeout(r, 50)); // lets the runtime hand over its gc entries; outside every timed step
+    }
+  }, 60000);
+
+  it("prints the windows", () => {
+    obs.disconnect();
+    const gcIn = (t0: number, t1: number): string => {
+      const hit = gcs.filter((g) => g.start < t1 && g.start + g.dur > t0);
+      return hit.length === 0 ? "none" : hit.map((g) => `${GC_KIND[g.kind] ?? `kind ${g.kind}`} ${g.dur.toFixed(3)} ms`).join(" + ");
+    };
+    console.log(`PROBE control loop worsts ms: ${control.worstsMs.join(", ")}; gc entries the runtime reported in the whole probe: ${gcs.length}`);
+    for (const r of runs) {
+      console.log(`PROBE run ${r.run}: steps ${r.steps}; worst ${r.peakMs} ms at tick ${r.peakTick}; ticks over 2 ms ${r.over2ms}; p50 ${r.p50} p99 ${r.p99} ms; placeCaption calls in the run ${r.callsInRun}`);
+      for (const [a, b] of WINDOWS) {
+        const win = r.rows.filter((x) => x.tickAfter >= a && x.tickAfter <= b);
+        const worst = win.reduce((m, x) => (x.dt > m.dt ? x : m), win[0]!);
+        console.log(`PROBE run ${r.run} window ${a} to ${b}: ${win.length} ticks; worst of the window ${worst.dt.toFixed(3)} ms at tick ${worst.tickAfter}`);
+        for (const x of win) {
+          console.log(`PROBE run ${r.run} tick ${x.tickAfter} (step's tick argument ${x.tickArg}): ${x.dt.toFixed(3)} ms; placeCaption calls ${x.calls}; captions before: ${x.capBefore}; after: ${x.capAfter}; talk speaking ${x.speaking}, coming ${x.coming}; gc inside the step: ${gcIn(x.t0, x.t1)}`);
+        }
+      }
+      const slow = r.rows.filter((x) => x.dt > BAR_MS);
+      console.log(`PROBE run ${r.run} every tick over 2 ms in the run (${slow.length}):`);
+      for (const x of slow) {
+        console.log(`PROBE run ${r.run} OVER tick ${x.tickAfter}: ${x.dt.toFixed(3)} ms; placeCaption calls ${x.calls}; captions after: ${x.capAfter}; talk speaking ${x.speaking}, coming ${x.coming}; gc inside the step: ${gcIn(x.t0, x.t1)}`);
+      }
+    }
+    expect(runs.length).toBe(RUNS);
+  });
+});

@@ -1,0 +1,14 @@
+fre() { df -m / | tail -1 | awk '{print $4}'; }
+stamp "PR135 begins: B6098 (5), the placer probe (outside the tree, /tmp/placer_probe; no file of the tree changed), seed 2, three runs, the three windows; HEAD $(git rev-parse HEAD); status lines $(git status --short | wc -l); load $(cut -d' ' -f1-3 /proc/loadavg); vitest alive $(pgrep -fc 'vitest'); free $(fre) MB"
+if [ "$(fre)" -lt 1030 ]; then stamp "STOP: free $(fre) MB; the probe is NOT BEGUN (it may take 30 MB; floor 1000)"; else
+( npx vitest run --config /tmp/placer_probe/vitest.probe.config.ts --reporter=default > /tmp/b6098_probe.log 2>&1; echo "exit $?" >> /tmp/b6098_probe.log ) &
+RPID=$!
+RLOW=$(fre)
+while kill -0 $RPID 2>/dev/null; do
+  RNOW=$(fre); if [ "$RNOW" -lt "$RLOW" ]; then RLOW=$RNOW; fi
+  if [ "$RNOW" -lt 1000 ]; then stamp "STOP: free $RNOW MB under 1000; the probe is stopped"; pkill -f "vitest.probe.config"; sleep 5; break; fi
+  sleep 2
+done
+stamp "the probe ended: $(tail -1 /tmp/b6098_probe.log | cut -c1-40); $(sed 's/\x1b\[[0-9;]*m//g' /tmp/b6098_probe.log | grep -E 'Test Files|^ +Tests |Duration' | sed 's/  */ /g' | tr '\n' ';' | cut -c1-300); lowest free seen $RLOW MB; free now $(fre) MB; load $(cut -d' ' -f1-3 /proc/loadavg); status lines $(git status --short | wc -l)"
+fi
+stamp "PR135 ends"
