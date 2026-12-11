@@ -1,0 +1,31 @@
+line16_cams_note0.txt -- before any run, written 2:11:32 AM MT, Friday December 11, by /root/vince_head_second: what line16_cams_read.py changes against line16_poses_read.py, by diff, whole lines (made by the diff command; no word of mine below but the heading). ast.parse: no error.
+
+=== diff line16_poses_read.py line16_cams_read.py
+1,4c1,4
+< # line16_poses_read.py -- the read of line16_poses_words.txt (pushed before this tool): whether point 5830 of the placed film shows from
+< # the CLOSE camera at three more poses: (d) the record of D2.r04; (e), (f) MIXED poses: the shapes of drawB's own rows of its close smile and
+< # close speech stills laid at the head's place of another record. line16_close_read.py with the poses changed; the lines changed are in
+< # line16_poses_note0.txt by diff. No make, no draw, no test, no bar; no file of the tree written; two records made in /dev/shm and removed.
+---
+> # line16_cams_read.py <camera> -- the read of line16_cams_words.txt (pushed before this tool): whether point 5830 of the placed film shows
+> # at three pose records (D2.r04, restj, restb of /tmp/vh/pw) from the camera named on the command line. line16_poses_read.py with the
+> # camera from the command line, the poses changed and its mixed poses and stills taken out; the lines changed are in line16_cams_note0.txt
+> # by diff. No make, no draw, no test, no bar; no file written; no still read.
+14,20c14,15
+< GLB = "public/assets/men/vince-head.film.glb"; CAM = "0,1.25,0.898,-0.827,1.26,0,13.3"; PT = 5830; MARGIN = 3
+< STILL = "/tmp/vh/lower4/drawB/vince_film_close_smile.png"; STILL_B = "/tmp/vh/lower4/drawB/vince_film_close_speak_t14.png"; TMP = []
+< def mixed(still, base, tag):
+<     rw = [r_ for r_ in (json.loads(l_) for l_ in open(os.path.dirname(still) + "/weights.jsonl")) if os.path.basename(r_.get("cell", "")) == os.path.basename(still)]; assert len(rw) == 1, (still, len(rw))
+<     d_ = json.load(open(base)); d_["shapes"] = rw[0]["shapes"]; d_["what"] = "MIXED by line16_poses_read.py: the shapes of the row of %s (lineId %s, tick %s since %s, action %s); the head's place and all else of %s" % (still, rw[0].get("lineId"), rw[0].get("tick"), rw[0].get("lineSince"), rw[0].get("action"), base)
+<     p_ = "/dev/shm/vh_l16_%s.film.json" % tag; json.dump(d_, open(p_, "w")); TMP.append(p_); return p_
+< POSES = [("(d) the line D2.r04, a record of Dec 9", "/tmp/vh/pw/d2r04.film.json", None), ("(e) MIXED: the smile's shapes of drawB's row at the head's place of the laugh's record", mixed(STILL, "/tmp/vh/pw/laugh.film.json", "e"), STILL), ("(f) MIXED: the speech C6.07 tick 14 shapes of drawB's row at the head's place of the kept rest record", mixed(STILL_B, "/tmp/vh/joinrest/V_asis_film/restb.film.json", "f"), STILL_B)]
+---
+> GLB = "public/assets/men/vince-head.film.glb"; CAM = sys.argv[1]; PT = 5830; MARGIN = 3
+> POSES = [("(d) the line D2.r04, a record of Dec 9", "/tmp/vh/pw/d2r04.film.json", None), ("(g) restj, the rest's still with the shapes its record holds", "/tmp/vh/pw/restj.film.json", None), ("(h) restb of /tmp/vh/pw, a rest record of Dec 9", "/tmp/vh/pw/restb.film.json", None)]
+25c20
+< print("line16_poses_read.py | the placed film %s blob %s | shade_sum.py blob %s | the kept stills %s blob %s and %s blob %s | point %d | camera %s, 1280 x 720" % (GLB, blob(GLB), blob("/tmp/vh/seam/shade_sum.py"), STILL, blob(STILL), STILL_B, blob(STILL_B), PT, CAM))
+---
+> print("line16_cams_read.py | the placed film %s blob %s | shade_sum.py blob %s | no still | point %d | camera %s, 1280 x 720" % (GLB, blob(GLB), blob("/tmp/vh/seam/shade_sum.py"), PT, CAM))
+86,87d80
+< for p_ in TMP: os.remove(p_)
+< print("removed: %s | left in /dev/shm of this tool: %s" % (", ".join(TMP), [f_ for f_ in os.listdir("/dev/shm") if f_.startswith("vh_l16_")]))
