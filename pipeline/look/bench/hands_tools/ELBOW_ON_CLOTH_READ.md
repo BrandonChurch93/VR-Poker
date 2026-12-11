@@ -1,6 +1,6 @@
 # The elbow's answer read on the cloth: the read
 
-Dec 11, 3:34 PM MT, the hands' builder. Run once at 3:31 to 3:32 PM (53 s, 7,533 poses), tree ad2d9f1e, 0
+Dec 11, 3:33 PM MT, the hands' builder. Run once at 3:31 to 3:32 PM (53 s, 7,533 poses), tree ad2d9f1e, 0
 changed, on B6538 (5) and B6545 (4). The forecast: `ELBOW_ON_CLOTH_FORECAST.md` (pushed first, 94e8e062).
 The print: `sleeve_line/elbowcloth.ad2d9f1e.txt`; the cloth against the sum by start: `sleeve_line/elbowcloth.against.py`.
 
