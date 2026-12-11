@@ -445,3 +445,24 @@ What the cells say, no more:
 Forecast cells of this paper in all, by python3: A 4, B 7, R 4,
 P 6, C 6 = 27; not held 6 (B6 on -x, R1 on +x, R2, R3, C1, C5);
 not judged 1 (C4).
+
+## Two things said more exactly (2:45 PM MT, by file, no run)
+
+- "The placed pair" in this paper is the join's own two files. If
+  the lead's "your placed pair" (B6512 (2)) means this folder's
+  pair (rough 0ede6f9a, film ecafd11e), the answer is the same and
+  is HIS record's: shape_normals_at_the_laugh_and_the_blink.json
+  writes shapesThatCarryANormal 0 of 57 and 0 of 67 for those two
+  sha256 (MEASURED by his tool; not run again by my reader).
+- The three film commits of the second builder's time, STATED from
+  their own messages (git log, read now): 52097c355 "By the lead's
+  B3884 (1), after sheet m255's two readers", lip_roll_tuck.py, its
+  fit 0b429b75; 92beef09e "By the lead's B3990, after sheet m269's
+  two readers", lip_front_down.py --down 3.5, its fit 14635c81;
+  47ee8bddd "By the lead's B4096, after sheet m283's two readers",
+  lip_edge_level.py, its fit 2da45963. Each changed this branch's
+  pipeline/heads/donnie/tripo/donnie-head.film.glb and
+  public/assets/men/donnie-head.film.glb. None of the three fits'
+  sha256 is the join's own film's db9ba1f1 (MEASURED today in the
+  join's tree at 0743e0b4e). Whether the join was meant to take
+  them: not mine to say; nothing is placed or offered here.
