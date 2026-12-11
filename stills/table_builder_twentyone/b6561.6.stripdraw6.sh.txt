@@ -1,0 +1,17 @@
+#!/bin/bash
+# /tmp/stripdraw6.sh <tree8> <cut> [<cut> ...]: for each cut ONE page that draws the takes of ticks cut-1 .. cut+3 of that tree one after the other, rough, from the seat; one cut after the other; nothing else may run.
+cd /home/user/workspace/VR-Poker || exit 9
+TREE=$1; shift
+D=/home/user/stills/b6528strip
+for CUT in "$@"; do
+L=$D/strip.c$CUT.$TREE.log
+[ "$(git rev-parse --short=8 HEAD)" = "$TREE" ] || { echo "WRONG HEAD" > $L; break; }
+[ "$(pgrep -af 'still-file|still-strip|flat-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS" > $L; break; }
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN" > $L; break; }
+FREE=$(free -m | awk 'NR==2{print $4}'); [ "$FREE" -ge 1500 ] || { echo "free $FREE MB: under 1,500" > $L; break; }
+DISK=$(df -m / | tail -1 | awk '{print $4}'); [ "$DISK" -ge 2000 ] || { echo "disk $DISK MB: under 2,000" > $L; break; }
+TAKES=$D/first.t$((CUT-1)).$TREE.take.json,$D/first.t$CUT.$TREE.take.json,$D/first.t$((CUT+1)).$TREE.take.json,$D/first.t$((CUT+2)).$TREE.take.json,$D/first.t$((CUT+3)).$TREE.take.json
+CMD="VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-strip.mjs --takes $TAKES --tier rough --format seatStill --outdir $D --tag c$CUT.$TREE"
+{ echo "COMMAND $CMD"; echo "PROBE /home/user/probes/still-strip.mjs sha256 $(sha256sum /home/user/probes/still-strip.mjs | cut -c1-64)"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') free $FREE MB disk $DISK MB"; ( time VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-strip.mjs --takes $TAKES --tier rough --format seatStill --outdir $D --tag c$CUT.$TREE ) 2>&1; echo "NODE EXIT $?"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p') free $(free -m | awk 'NR==2{print $4}') MB disk $(df -m / | tail -1 | awk '{print $4}') MB"; } > $L 2>&1
+done
+echo "ALL DRAWS DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/done.$TREE.txt

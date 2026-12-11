@@ -1,0 +1,19 @@
+#!/bin/bash
+# /tmp/striptake.sh <tree8> <ticks, comma list>: the takes of the strip of B6561 (6) on that tree (one state a take); nothing else may run.
+cd /home/user/workspace/VR-Poker || exit 9
+OUT=/home/user/prints/b6561.6.takes.$1.txt
+[ "$(git rev-parse --short=8 HEAD)" = "$1" ] || { echo "WRONG HEAD" > $OUT; echo STRIPTAKE DONE >> $OUT; exit 1; }
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN" > $OUT; echo STRIPTAKE DONE >> $OUT; exit 1; }
+[ "$(pgrep -af 'still-file|still-strip|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS" > $OUT; echo STRIPTAKE DONE >> $OUT; exit 1; }
+cp /home/user/probes/zz_firsttake.test.ts tests/
+{
+echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_firsttake.test.ts untracked beside, sha256 $(sha256sum tests/zz_firsttake.test.ts | cut -c1-64))"
+echo "COMMAND ZZ_TICKS=$2 ZZ_CUT=31056 ZZ_OUTDIR=/home/user/stills/b6528strip ZZ_TAG=$1 NO_COLOR=1 npx vitest run --project unit tests/zz_firsttake.test.ts   (the probe's (+n) is counted from 31056 on every line)"
+echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') MT; free $(free -m | awk 'NR==2{print $4}') MB; disk $(df -m / | tail -1 | awk '{print $4}') MB"
+ZZ_TICKS=$2 ZZ_CUT=31056 ZZ_OUTDIR=/home/user/stills/b6528strip ZZ_TAG=$1 NO_COLOR=1 npx vitest run --project unit tests/zz_firsttake.test.ts 2>&1 | grep -E "^ZZT|Error|rror:|Tests  |Duration|expected"
+echo "VITEST EXIT ${PIPESTATUS[0]}"
+echo "END $(TZ=America/Boise date '+%-I:%M:%S %p') MT; free $(free -m | awk 'NR==2{print $4}') MB; disk $(df -m / | tail -1 | awk '{print $4}') MB"
+echo "Headset: UNKNOWN"
+} > $OUT 2>&1
+rm tests/zz_firsttake.test.ts
+echo "after: status $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')" >> $OUT; echo STRIPTAKE DONE >> $OUT

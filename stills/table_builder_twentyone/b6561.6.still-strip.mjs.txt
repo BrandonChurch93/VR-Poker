@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+// Outside the tree, never committed (made from still-file.rows.mjs; NOTHING OF THE PICTURE IS CHANGED: the hook only
+// reads). THE STRIP'S DRAWS (the lead's B6528 (4)): ONE page, and in it the takes of one state each, of ticks that
+// follow one another, loaded and drawn ONE AFTER THE OTHER IN TIME, each from the player's eyes as tools/still.mjs
+// draws a still. So the page has drawn the tick before when it draws a tick, as the game has in play (the second
+// scratch of C keeps the hold as it was drawn on the tick before: a tick drawn alone would not be C).
+// Printed for every take: every row of the mesh "every card" that is a card of Sal's in the take, its place AS DRAWN
+// (mm), its step from its place as drawn in the take before, and where its middle falls in the picture (px).
+//   node still-strip.mjs --takes a.json,b.json,... --tier rough --format seatStill --outdir DIR --tag TAG
+import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { resolve } from "node:path";
+import { args, formatOf, openPage, pngOf, now, seconds } from "/home/user/workspace/VR-Poker/tools/lib/page.mjs";
+import { config, git } from "/home/user/workspace/VR-Poker/tools/lib/paths.mjs";
+const a = args();
+const cfg = config();
+const tier = a.flag("tier", "rough");
+const format = formatOf(a.flag("format", "seatStill"), cfg);
+const files = a.flag("takes").split(",").map((f) => resolve(f));
+const outdir = resolve(a.flag("outdir"));
+const tag = a.flag("tag");
+const texts = files.map((f) => readFileSync(f, "utf8"));
+const takes = texts.map((t) => JSON.parse(t));
+const sha = (t) => createHash("sha256").update(t).digest("hex");
+console.log(`HEAD ${git("rev-parse", "HEAD")} changes ${git("status", "--porcelain").split("\n").filter(Boolean).length}; tier ${tier}; ${format.width}x${format.height}; ${files.length} takes in this order`);
+const opened = now();
+const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed: takes[0].seed, query: { preset: takes[0].preset } });
+let code = 0;
+try {
+  console.log(`page loaded in ${seconds(opened).toFixed(1)} s`);
+  let before = null;
+  for (let n = 0; n < files.length; n++) {
+    const take = takes[n];
+    await page.evaluate(async (t) => window.vrPoker.loadTake(t), texts[n]);
+    const hooked = await page.evaluate(() => {
+      let top = window.vrPokerWorld?.lights?.group;
+      if (!top) return { top: null };
+      while (top.parent) top = top.parent;
+      if (window.__cardsTop !== top) {
+        window.__cardsTop = top;
+        window.__cardsHooks = (window.__cardsHooks ?? 0) + 1;
+        const state = (window.__cards = { renders: 0, found: 0, drawn: {}, view: null, proj: null });
+        const was = top.onBeforeRender;
+        top.onBeforeRender = function (...given) {
+          was.apply(top, given);
+          state.renders++;
+          const cam = given[2];
+          if (cam && cam.projectionMatrix && cam.projectionMatrix.elements[15] === 0) {
+            cam.updateMatrixWorld(true);
+            state.view = Array.from(cam.matrixWorldInverse.elements);
+            state.proj = Array.from(cam.projectionMatrix.elements);
+          }
+          const mesh = top.getObjectByName("every card");
+          if (!mesh) return;
+          state.found++;
+          const rows = mesh.userData.rows;
+          state.drawn = {};
+          for (let i = 0; i < mesh.count; i++) {
+            const m = mesh.userData.place(i);
+            if (rows[i]) state.drawn[rows[i]] = Array.from(m.elements ?? m);
+          }
+        };
+      }
+      window.__cards.renders = 0;
+      window.__cards.found = 0;
+      return { top: top.type, hooks: window.__cardsHooks };
+    });
+    if (!hooked.top) throw new Error("The page gave no scene to read.");
+    if (hooked.hooks !== 1) console.log(`NOTE take ${n}: the scene's top was hooked ${hooked.hooks} times in this page (over 1: the page made a new scene between two takes)`);
+    const started = now();
+    const dataUrl = await page.evaluate(() => window.vrPoker.still("eyes", 0));
+    const drawSeconds = seconds(started);
+    const out = `${outdir}/strip.t${take.startTick}.${tag}.${tier}.png`;
+    const png = pngOf(dataUrl);
+    writeFileSync(out, png);
+    const read = await page.evaluate(() => window.__cards);
+    if (!read.found || !read.view) throw new Error(`The cards were not read: renders ${read.renders}, found ${read.found}`);
+    const mul = (m, v) => [0, 1, 2, 3].map((r) => m[r] * v[0] + m[4 + r] * v[1] + m[8 + r] * v[2] + m[12 + r] * v[3]);
+    const px = (p) => {
+      const c = mul(read.proj, mul(read.view, [p[0], p[1], p[2], 1]));
+      return [(c[0] / c[3] * 0.5 + 0.5) * format.width, (0.5 - c[1] / c[3] * 0.5) * format.height];
+    };
+    const sal = take.slices.things[0][1].list.filter((t) => t && t.kind === "card" && t.data?.seat === "Sal" && t.where !== "away");
+    const now_ = {};
+    console.log(`TAKE ${n} tick ${take.startTick}: ${files[n]} sha256 ${sha(texts[n])}; renders ${read.renders}; drawn in ${drawSeconds.toFixed(2)} s -> ${out} ${png.length} bytes sha256 ${createHash("sha256").update(png).digest("hex")}`);
+    for (const t of sal) {
+      const m = read.drawn[t.id];
+      if (!m) { console.log(`  CARD ${t.id} tick ${take.startTick}: no row of "every card" (spot ${t.data?.spot})`); continue; }
+      const p = [m[12], m[13], m[14]];
+      now_[t.id] = p;
+      const b = before?.[t.id];
+      const step = b ? (Math.hypot(p[0] - b[0], p[1] - b[1], p[2] - b[2]) * 1000).toFixed(2) : "none";
+      const at = px(p);
+      console.log(`  CARD ${t.id} tick ${take.startTick} slot ${t.data.slot} spot ${t.data.spot}: drawn at (${p.map((v) => (v * 1000).toFixed(2)).join(", ")}) mm; step from the take before ${step} mm; in the picture at (${at[0].toFixed(1)}, ${at[1].toFixed(1)}) px`);
+    }
+    before = now_;
+  }
+} catch (e) {
+  code = 1;
+  console.error(`Strip draw failed: ${e.message}`);
+  for (const l of consoleLines.slice(-12)) console.error("  page " + l);
+} finally {
+  await close();
+}
+console.log("Headset: UNKNOWN");
+process.exit(code);

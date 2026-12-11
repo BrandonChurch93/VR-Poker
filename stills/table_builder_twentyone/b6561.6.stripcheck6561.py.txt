@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+# A READER, no draw: the page's own print of the strip's draws (still-strip.mjs: each of Sal's cards' step from its place
+# as drawn in the take before) against the unit probe's ticks print of the same tree (zz_cut36: the card's step as drawn).
+# Usage: stripcheck.py <dir of the draws> <tree8> <ticks print of that tree> [<tree8> <ticks print> ...]
+import re, sys
+d = sys.argv[1]; CUTS = [31056]
+def probe(path):
+    out = {}; cut = None
+    for l in open(path):
+        m = re.match(r"^CUT (\d+) ", l)
+        if m: cut = int(m.group(1)); continue
+        m = re.match(r"^  tick (\d+) \(\+(\d+)\) .*?salFanUp [\d.]+ \(was [\d.]+\); (.*)$", l)
+        if m and cut is not None and int(m.group(1)) - cut == int(m.group(2)):
+            for part in m.group(3).split(" | "):
+                c = re.match(r"^(card\.\d+) slot \d+ \w+(?: path)? step ([\d.]+)", part.strip())
+                if c: out[(int(m.group(1)), c.group(1))] = float(c.group(2))
+    return out
+for tree, path in zip(sys.argv[2::2], sys.argv[3::2]):
+    pr = probe(path); worst = (0.0, None); n = 0
+    for cut in CUTS:
+        for l in open(f"{d}/strip.c{cut}.{tree}.log"):
+            m = re.match(r"^  CARD (card\.\d+) tick (\d+) .*step from the take before ([\d.]+) mm", l)
+            if not m: continue
+            t = int(m.group(2)); k = (t, m.group(1))
+            if t < cut or t > cut + 3: continue
+            if k not in pr: print(f"  {tree} tick {t} {m.group(1)}: not in the probe's print"); continue
+            n += 1; page = float(m.group(3)); df = page - pr[k]
+            if abs(df) > abs(worst[0]): worst = (df, k)
+            print(f"{tree} cut {cut} tick {t} (+{t - cut}) {m.group(1)}: the page {page:.2f} mm; the probe {pr[k]:.2f} mm; page less probe {df:+.2f}")
+    print(f"ALL {tree}: {n} card steps on ticks +0..+3 of cut 31056; the page less the probe at the most {worst[0]:+.2f} mm ({worst[1]})")

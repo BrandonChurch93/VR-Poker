@@ -1,0 +1,24 @@
+B6561 (6), THE ONE STRIP: WORDS AND FORECAST, WRITTEN BEFORE ANY DRAW.
+Written 4:05 PM MT Dec 11, 2026, by the table's second builder. MINE, NOT CAST by the first table. Headset: UNKNOWN.
+
+WHAT IT IS. A trial picture and not a build. Cut 31056 of the night of seed 2 alone; ticks -1 to +3 (31055 to 31059);
+THE LINE ABOVE (ab14c7dc), THE RECKONED FORM AS PLAYED BELOW (the second scratch, b504a118, which keeps his hold as it
+was drawn on the tick before: so ONE page draws the five ticks in order, the tick before first, as the game has them
+in play; a tick of it drawn alone is NOT this picture, by the control: 14.43 mm apart at 31056). No cell stands for a
+build offered. No label, word or mark is drawn in the picture: what lies where is in the tool's print and in the
+file's name.
+HOW, one thing at a time, on each tree (the line first):
+  /tmp/striptake6561.sh <tree8> 31055,31056,31057,31058,31059     takes of one state each (probe zz_firsttake)
+  /tmp/stripdraw6.sh <tree8> 31056                                 one page, five takes in order, rough, seatStill
+  python3 /home/user/tools/stripcheck6561.py /home/user/stills/b6528strip <tree8> <ticks print> ...   page against probe
+  python3 /home/user/probes/strip6561.py /home/user/stills/b6528strip ab14c7dc b504a118 <out prefix>  the picture
+Each card's place as drawn is printed by the page for every tick before the picture is made (lines "CARD").
+
+FORECAST (card.39, slot 4; the probe's steps as drawn, prints b5469.3.cut36.line.81b224a5.ticks.txt, whose table
+files are the same as ab14c7dc's by git diff --stat, and b6528.3.cut36.scratch-c2.b504a118.ticks.txt):
+  the line:  +0 60.52 mm, +1 12.18, +2 48.71, +3 48.71
+  the form:  +0 38.40 mm, +1 35.16, +2 48.71, +3 48.71
+  The page's steps less the probe's: within 0.05 mm on every card of his on ticks +0 to +3, both trees.
+  The page makes no new scene between two takes (no NOTE line). If it does, or if the form's step on +0 reads as a
+  tick drawn alone would (not 38.40), the lower row is not "as played": I stop, make no picture and mail.
+  Seconds of a page: UNKNOWN.
