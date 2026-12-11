@@ -1,0 +1,19 @@
+fold2c_formR_note2.txt -- dated note beside fold2c_formR_words.txt and fold2c_formR_note1.txt (both stay as pushed), written
+after the clock read 11:03:55 AM MT, Friday December 11, by /root/vince_head_second, on the lead's B6348 (3). ONE PARAGRAPH, from
+the one run of the rule alone (fold2c_formR.print.txt, commit 4bdfc72a, its lines 45 to 92, read again before this note).
+Nothing is built on it. No word on any look.
+
+WHETHER IT FOLLOWS FROM THE BOUNDS, FROM THE MESH, OR IS UNKNOWN: UNKNOWN, and the run shows why it cannot say more. MEASURED
+by the print: with 5951 and 5982 held (each an end of a piece of the rim's row; that a rim end is not moved is the rule's own
+word, written by me, not a reading of the mesh), the rule moved three points. Along its path 5982 fell at every step (70.5917
+at step 1, 66.4486 from step 11) and 6009 ROSE at every step (20.2695 at step 1, 20.6975 from step 8); on form C, before any
+move, 6009 already read 20.0453 against its end 19.90. So on this path every state that brought 5982 nearer its end took 6009
+further from its own; the run holds no state in which both fell. Where it stood still, 5983 and 5950 were at their bounds
+(+0.3997 and +0.0454: each then stands 0.4800 mm over the rim by the sum, RECKONED BY HAND from the print's 0.0803 and 0.4346;
+that bound comes from the fold's own bar and the rim's place) and 5981 stood at -0.7948, 0.0052 mm inside its bound of 0.80
+(a bound I wrote; the mesh gives none nearer, by the print's "no further bound"). What the run does NOT show: (i) the rule is
+a damped search of 40 steps and 161 states, not a search of every state inside the bounds, so that NO state inside them
+reaches both ends is not shown; (ii) whether a wider bound on 5981 would bring 5982 to 66.33 is not read (5982 stood 0.1186
+over its end, by hand), and by the path's own run it would take 6009 further over; (iii) whether moving a rim end would reach
+both is not read; (iv) which triangles carry 6009's rise along the path is not read. So: that THIS rule on THESE bounds does
+not reach both ends is MEASURED; that it "cannot" by the mesh is UNKNOWN; that it is the bounds alone is UNKNOWN.
