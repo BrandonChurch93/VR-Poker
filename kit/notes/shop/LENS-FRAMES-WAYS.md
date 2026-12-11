@@ -2828,7 +2828,7 @@ the step of tick 778.
 this session (the lead's B6008 (4) names it as that line's NOT MET row). What the hands' owner reads of the
 second tick: not asked, nothing is named to anyone.
 
-## 56. The seam's file on the rocket's own branch 51a3cc41, before the merge (8:45 PM MT)
+## 56. The seam's file on the rocket's own branch 51a3cc41, before the merge (8:43 PM MT)
 
 Section 55 left this UNKNOWN. One run, a read only: `npx vitest run --project unit tests/shop.rocketseam.test.ts`
 on 51a3cc41 detached, 8:41:39 to 8:41:47 PM MT, exit 1, 2 failed and 15 passed of 17, 7.79 s (MEASURED; the print
