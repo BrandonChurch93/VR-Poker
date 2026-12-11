@@ -1,0 +1,76 @@
+ways2.print -- 11:11:05 PM MT | root free 1673 MB; shm free 3835 MB; mem avail 7040 MB | ways_table2.py 2aa39b3d3cff12f9ddeec5de0297e527199bdf25 | ways_table_words.txt ae55765bfad0ee3950747a68a5b3d0790efaef68 | by /root/vince_head_second
+ways_table2.py: lines 12 and 11 for the placed pair by the tools of record and the light's row B4816 by its own code, every way drawn tonight, from the kept records. No bar of its own.
+Bars of the tools, as they stand: R1 no less than 0.51; R2 no more than 20; U1 no more than 4; U2 2.0 to 4.0; U3 none no more than 2 and middle no less than 1.0; U4 middle 1.0 and greatest no more than 9.
+== film
+   film asis | still ad6abb69943d | R1 0.434 NOT MET | R2 12 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.5, greatest 9 NOT MET | the page as it stands (part_fall's draw; the row read again at W5's rung asis)
+   film cap0 | still 9299efc90bd5 | R1 0.212 NOT MET | R2 5 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 6.0, greatest 8 NOT MET | part_fall: downCap 0
+   film boxz | still 0f4d72d061e8 | R1 0.910 MET | R2 8 MET | U1 4 MET | U2 3.0 MET | U3 0 none, middle 5.0 MET | U4 middle 3.0, greatest 8 NOT MET | part_fall: the mouth's box at z 0.059
+   film both | still f01f530ff0e7 | R1 0.910 MET | R2 8 MET | U1 4 MET | U2 3.0 MET | U3 0 none, middle 5.0 MET | U4 middle 3.0, greatest 7 NOT MET | part_fall: cap 0 and the box
+   film s00  | still ad6abb69943d | R1 0.434 NOT MET | R2 12 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.5, greatest 9 NOT MET | W2 control: the page as it stands, drawn again
+   film s05  | still 3d18a531c0f3 | R1 0.432 NOT MET | R2 12 MET | U1 24 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 6.5, greatest 9 NOT MET | W2: the grade's keep over the lips, S 0.05
+   film s10  | still cf6f42eac8ff | R1 0.426 NOT MET | R2 12 MET | U1 18 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 7.0, greatest 8 NOT MET | W2: S 0.10
+   film s20  | still a58054394754 | R1 0.419 NOT MET | R2 13 MET | U1 14 NOT MET | U2 1.0 NOT MET | U3 10 none, middle 0.0 NOT MET | U4 middle 7.0, greatest 9 NOT MET | W2: S 0.20
+   film k00  | still ad6abb69943d | R1 0.434 NOT MET | R2 12 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.5, greatest 9 NOT MET | W5 control: the band's cap with K 0
+   film k15  | still 6113648dc981 | R1 0.493 NOT MET | R2 14 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.0, greatest 9 MET | W5: the band's cap on the fill, K 0.15
+   film k25  | still d3241f7e931f | R1 0.536 MET | R2 14 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.0, greatest 9 MET | W5: K 0.25
+   film k35  | still f174fe55b385 | R1 0.576 MET | R2 16 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.5, greatest 9 NOT MET | W5: K 0.35
+   film: asis and s00 hold the same still by sha256: yes
+   film: asis and k00 hold the same still by sha256: yes
+== rough
+   rough asis | still eccc71cf5d30 | R1 0.467 NOT MET | R2 18 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.0, greatest 10 NOT MET | the page as it stands (part_fall's draw; the row read again at W5's rung asis)
+   rough cap0 | still 2f21d8d5a2d9 | R1 0.244 NOT MET | R2 14 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 7.0, greatest 8 NOT MET | part_fall: downCap 0
+   rough boxz | still aa682470ee5b | R1 0.891 MET | R2 20 NOT MET | U1 4 MET | U2 3.0 MET | U3 0 none, middle 3.0 MET | U4 middle 2.0, greatest 8 NOT MET | part_fall: the mouth's box at z 0.059
+   rough both | still 9d7eaf10483c | R1 0.891 MET | R2 20 NOT MET | U1 4 MET | U2 3.0 MET | U3 0 none, middle 3.0 MET | U4 middle 2.0, greatest 6 NOT MET | part_fall: cap 0 and the box
+   rough s00  | still eccc71cf5d30 | R1 0.467 NOT MET | R2 18 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.0, greatest 10 NOT MET | W2 control: the page as it stands, drawn again
+   rough s05  | still 5cf9ca54352c | R1 0.461 NOT MET | R2 18 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 3.5, greatest 10 NOT MET | W2: the grade's keep over the lips, S 0.05
+   rough s10  | still fbf67c5957c1 | R1 0.460 NOT MET | R2 18 MET | U1 22 NOT MET | U2 0.0 NOT MET | U3 10 none, middle 0.0 NOT MET | U4 middle 8.0, greatest 10 NOT MET | W2: S 0.10
+   rough s20  | still 7958e72e8ada | R1 0.452 NOT MET | R2 19 MET | U1 15 NOT MET | U2 0.0 NOT MET | U3 9 none, middle 0.0 NOT MET | U4 middle 7.5, greatest 10 NOT MET | W2: S 0.20
+   rough k00  | still eccc71cf5d30 | R1 0.467 NOT MET | R2 18 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.0, greatest 10 NOT MET | W5 control: the band's cap with K 0
+   rough k15  | still 8f6949e1bb20 | R1 0.521 MET | R2 19 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.0, greatest 10 NOT MET | W5: the band's cap on the fill, K 0.15
+   rough k25  | still c30ac1d20390 | R1 0.554 MET | R2 20 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.0, greatest 10 NOT MET | W5: K 0.25
+   rough k35  | still 184bcceb1898 | R1 0.597 MET | R2 20 MET | U1 25 NOT MET | U2 0.0 NOT MET | U3 11 none, middle 0.0 NOT MET | U4 middle 1.0, greatest 10 NOT MET | W5: K 0.35
+   rough: asis and s00 hold the same still by sha256: yes
+   rough: asis and k00 hold the same still by sha256: yes
+== the light's row B4816 (world.vince.crease-seam) by its own code; limits: mouthRedPx no more than 20, faceRedPx no more than 500, lipsRG no more than cheekRG + 0.15, lidMaxRG no more than 2.7. The margin (limit less number; under 0 is NOT MET) is said beside each.
+   film asis | rest: mouthRedPx 7 (margin 13), faceRedPx 169 (margin 331), lipsRG 1.4290 against 1.5451 (margin 0.1162), lidMaxRG 2.4286 (margin 0.2714): all four MET | f11: mouthRedPx 6 (margin 14), faceRedPx 136 (margin 364), lipsRG 1.4609 against 1.5529 (margin 0.0920), lidMaxRG 2.5625 (margin 0.1375): all four MET
+   film cap0 | B4816 UNKNOWN (not read on this way)
+   film boxz | rest: mouthRedPx 7 (margin 13), faceRedPx 802 (margin -302), lipsRG 1.6560 against 1.5451 (margin -0.1109), lidMaxRG 2.4286 (margin 0.2714): NOT MET: faceRedPx, lipsRG | f11: mouthRedPx 6 (margin 14), faceRedPx 921 (margin -421), lipsRG 1.7019 against 1.5529 (margin -0.1490), lidMaxRG 2.5625 (margin 0.1375): NOT MET: faceRedPx, lipsRG
+   film both | rest: mouthRedPx 2 (margin 18), faceRedPx 707 (margin -207), lipsRG 1.6418 against 1.5417 (margin -0.1001), lidMaxRG 2.2188 (margin 0.4813): NOT MET: faceRedPx, lipsRG | f11: mouthRedPx 3 (margin 17), faceRedPx 852 (margin -352), lipsRG 1.6876 against 1.5493 (margin -0.1382), lidMaxRG 2.2500 (margin 0.4500): NOT MET: faceRedPx, lipsRG
+   film s00  | rest: mouthRedPx 7 (margin 13), faceRedPx 169 (margin 331), lipsRG 1.4290 against 1.5451 (margin 0.1162), lidMaxRG 2.4286 (margin 0.2714): all four MET | f11: mouthRedPx 6 (margin 14), faceRedPx 136 (margin 364), lipsRG 1.4609 against 1.5529 (margin 0.0920), lidMaxRG 2.5625 (margin 0.1375): all four MET
+   film s05  | rest: mouthRedPx 7 (margin 13), faceRedPx 169 (margin 331), lipsRG 1.4481 against 1.5451 (margin 0.0970), lidMaxRG 2.4286 (margin 0.2714): all four MET | f11: mouthRedPx 6 (margin 14), faceRedPx 139 (margin 361), lipsRG 1.4801 against 1.5529 (margin 0.0729), lidMaxRG 2.5625 (margin 0.1375): all four MET
+   film s10  | rest: mouthRedPx 7 (margin 13), faceRedPx 169 (margin 331), lipsRG 1.4646 against 1.5451 (margin 0.0806), lidMaxRG 2.4286 (margin 0.2714): all four MET | f11: mouthRedPx 6 (margin 14), faceRedPx 144 (margin 356), lipsRG 1.4964 against 1.5529 (margin 0.0566), lidMaxRG 2.5625 (margin 0.1375): all four MET
+   film s20  | rest: mouthRedPx 7 (margin 13), faceRedPx 169 (margin 331), lipsRG 1.4949 against 1.5451 (margin 0.0502), lidMaxRG 2.4286 (margin 0.2714): all four MET | f11: mouthRedPx 6 (margin 14), faceRedPx 159 (margin 341), lipsRG 1.5258 against 1.5529 (margin 0.0272), lidMaxRG 2.5625 (margin 0.1375): all four MET
+   film k00  | rest: mouthRedPx 7 (margin 13), faceRedPx 169 (margin 331), lipsRG 1.4290 against 1.5451 (margin 0.1162), lidMaxRG 2.4286 (margin 0.2714): all four MET | f11: mouthRedPx 6 (margin 14), faceRedPx 136 (margin 364), lipsRG 1.4609 against 1.5529 (margin 0.0920), lidMaxRG 2.5625 (margin 0.1375): all four MET
+   film k15  | rest: mouthRedPx 7 (margin 13), faceRedPx 169 (margin 331), lipsRG 1.4303 against 1.5451 (margin 0.1149), lidMaxRG 2.4286 (margin 0.2714): all four MET | f11: mouthRedPx 6 (margin 14), faceRedPx 137 (margin 363), lipsRG 1.4614 against 1.5529 (margin 0.0916), lidMaxRG 2.5625 (margin 0.1375): all four MET
+   film k25  | rest: mouthRedPx 7 (margin 13), faceRedPx 169 (margin 331), lipsRG 1.4309 against 1.5451 (margin 0.1143), lidMaxRG 2.4286 (margin 0.2714): all four MET | f11: mouthRedPx 6 (margin 14), faceRedPx 137 (margin 363), lipsRG 1.4616 against 1.5529 (margin 0.0913), lidMaxRG 2.5625 (margin 0.1375): all four MET
+   film k35  | rest: mouthRedPx 7 (margin 13), faceRedPx 169 (margin 331), lipsRG 1.4313 against 1.5451 (margin 0.1139), lidMaxRG 2.4286 (margin 0.2714): all four MET | f11: mouthRedPx 6 (margin 14), faceRedPx 139 (margin 361), lipsRG 1.4620 against 1.5529 (margin 0.0910), lidMaxRG 2.5625 (margin 0.1375): all four MET
+   rough asis | rest: mouthRedPx 4 (margin 16), faceRedPx 168 (margin 332), lipsRG 1.3611 against 1.5450 (margin 0.1839), lidMaxRG 2.3529 (margin 0.3471): all four MET | f11: mouthRedPx 3 (margin 17), faceRedPx 107 (margin 393), lipsRG 1.3550 against 1.5445 (margin 0.1895), lidMaxRG 2.1111 (margin 0.5889): all four MET
+   rough cap0 | B4816 UNKNOWN (not read on this way)
+   rough boxz | rest: mouthRedPx 4 (margin 16), faceRedPx 647 (margin -147), lipsRG 1.5427 against 1.5450 (margin 0.0023), lidMaxRG 2.3529 (margin 0.3471): NOT MET: faceRedPx | f11: mouthRedPx 3 (margin 17), faceRedPx 618 (margin -118), lipsRG 1.5272 against 1.5445 (margin 0.0173), lidMaxRG 2.1111 (margin 0.5889): NOT MET: faceRedPx
+   rough both | rest: mouthRedPx 3 (margin 17), faceRedPx 589 (margin -89), lipsRG 1.5389 against 1.5419 (margin 0.0030), lidMaxRG 2.1111 (margin 0.5889): NOT MET: faceRedPx | f11: mouthRedPx 1 (margin 19), faceRedPx 563 (margin -63), lipsRG 1.5246 against 1.5411 (margin 0.0165), lidMaxRG 1.9767 (margin 0.7233): NOT MET: faceRedPx
+   rough s00  | rest: mouthRedPx 4 (margin 16), faceRedPx 168 (margin 332), lipsRG 1.3611 against 1.5450 (margin 0.1839), lidMaxRG 2.3529 (margin 0.3471): all four MET | f11: mouthRedPx 3 (margin 17), faceRedPx 107 (margin 393), lipsRG 1.3550 against 1.5445 (margin 0.1895), lidMaxRG 2.1111 (margin 0.5889): all four MET
+   rough s05  | rest: mouthRedPx 4 (margin 16), faceRedPx 168 (margin 332), lipsRG 1.3741 against 1.5450 (margin 0.1710), lidMaxRG 2.3529 (margin 0.3471): all four MET | f11: mouthRedPx 3 (margin 17), faceRedPx 110 (margin 390), lipsRG 1.3663 against 1.5445 (margin 0.1782), lidMaxRG 2.1111 (margin 0.5889): all four MET
+   rough s10  | rest: mouthRedPx 4 (margin 16), faceRedPx 168 (margin 332), lipsRG 1.3864 against 1.5450 (margin 0.1586), lidMaxRG 2.3529 (margin 0.3471): all four MET | f11: mouthRedPx 3 (margin 17), faceRedPx 119 (margin 381), lipsRG 1.3771 against 1.5445 (margin 0.1674), lidMaxRG 2.1111 (margin 0.5889): all four MET
+   rough s20  | rest: mouthRedPx 4 (margin 16), faceRedPx 168 (margin 332), lipsRG 1.4074 against 1.5450 (margin 0.1376), lidMaxRG 2.3529 (margin 0.3471): all four MET | f11: mouthRedPx 3 (margin 17), faceRedPx 143 (margin 357), lipsRG 1.3960 against 1.5445 (margin 0.1485), lidMaxRG 2.1111 (margin 0.5889): all four MET
+   rough k00  | rest: mouthRedPx 4 (margin 16), faceRedPx 168 (margin 332), lipsRG 1.3611 against 1.5450 (margin 0.1839), lidMaxRG 2.3529 (margin 0.3471): all four MET | f11: mouthRedPx 3 (margin 17), faceRedPx 107 (margin 393), lipsRG 1.3550 against 1.5445 (margin 0.1895), lidMaxRG 2.1111 (margin 0.5889): all four MET
+   rough k15  | rest: mouthRedPx 4 (margin 16), faceRedPx 168 (margin 332), lipsRG 1.3613 against 1.5450 (margin 0.1837), lidMaxRG 2.3529 (margin 0.3471): all four MET | f11: mouthRedPx 3 (margin 17), faceRedPx 108 (margin 392), lipsRG 1.3550 against 1.5445 (margin 0.1895), lidMaxRG 2.1111 (margin 0.5889): all four MET
+   rough k25  | rest: mouthRedPx 4 (margin 16), faceRedPx 168 (margin 332), lipsRG 1.3614 against 1.5450 (margin 0.1836), lidMaxRG 2.3529 (margin 0.3471): all four MET | f11: mouthRedPx 3 (margin 17), faceRedPx 110 (margin 390), lipsRG 1.3550 against 1.5445 (margin 0.1895), lidMaxRG 2.1111 (margin 0.5889): all four MET
+   rough k35  | rest: mouthRedPx 4 (margin 16), faceRedPx 168 (margin 332), lipsRG 1.3615 against 1.5450 (margin 0.1836), lidMaxRG 2.3529 (margin 0.3471): all four MET | f11: mouthRedPx 3 (margin 17), faceRedPx 111 (margin 389), lipsRG 1.3550 against 1.5445 (margin 0.1895), lidMaxRG 2.1111 (margin 0.5889): all four MET
+== every way: inside lines 12 and 11 (R1, R2, U1 to U4) and inside the row (its eight), on both tiers
+   asis | lines 12 and 11: NOT INSIDE (film: R1, U1, U2, U3, U4; rough: R1, U1, U2, U3, U4) | the row B4816: INSIDE
+   cap0 | lines 12 and 11: NOT INSIDE (film: R1, U1, U2, U3, U4; rough: R1, U1, U2, U3, U4) | the row B4816: UNKNOWN
+   boxz | lines 12 and 11: NOT INSIDE (film: U4; rough: R2, U4) | the row B4816: NOT INSIDE (film: faceRedPx at rest, lipsRG at rest, faceRedPx at f11, lipsRG at f11; rough: faceRedPx at rest, faceRedPx at f11)
+   both | lines 12 and 11: NOT INSIDE (film: U4; rough: R2, U4) | the row B4816: NOT INSIDE (film: faceRedPx at rest, lipsRG at rest, faceRedPx at f11, lipsRG at f11; rough: faceRedPx at rest, faceRedPx at f11)
+   s00  | lines 12 and 11: NOT INSIDE (film: R1, U1, U2, U3, U4; rough: R1, U1, U2, U3, U4) | the row B4816: INSIDE
+   s05  | lines 12 and 11: NOT INSIDE (film: R1, U1, U2, U3, U4; rough: R1, U1, U2, U3, U4) | the row B4816: INSIDE
+   s10  | lines 12 and 11: NOT INSIDE (film: R1, U1, U2, U3, U4; rough: R1, U1, U2, U3, U4) | the row B4816: INSIDE
+   s20  | lines 12 and 11: NOT INSIDE (film: R1, U1, U2, U3, U4; rough: R1, U1, U2, U3, U4) | the row B4816: INSIDE
+   k00  | lines 12 and 11: NOT INSIDE (film: R1, U1, U2, U3, U4; rough: R1, U1, U2, U3, U4) | the row B4816: INSIDE
+   k15  | lines 12 and 11: NOT INSIDE (film: R1, U1, U2, U3; rough: U1, U2, U3, U4) | the row B4816: INSIDE
+   k25  | lines 12 and 11: NOT INSIDE (film: U1, U2, U3; rough: U1, U2, U3, U4) | the row B4816: INSIDE
+   k35  | lines 12 and 11: NOT INSIDE (film: U1, U2, U3, U4; rough: U1, U2, U3, U4) | the row B4816: INSIDE
+   ways that stand inside lines 12 and 11 AND inside the row on both tiers: 0 of 12
+== the sentence of Report 297 (10:46 PM MT, before the rungs of W5 were read), set here as it was written, by the lead's B6055 (2):
+   the way that carries line 12's R1 and line 11's U1 to U3 is the way that breaks the light's row; no way read tonight stands inside both.
+ended
+exit 0
