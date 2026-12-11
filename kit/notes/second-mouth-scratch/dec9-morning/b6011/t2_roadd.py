@@ -27,7 +27,7 @@ band = float(np.median(L0[k0 == 2])) if (k0 == 2).any() else float('nan'); print
 p_hold = None
 for st in steps:
     # the point's place in the room moves by the same rest step (the shapes' steps of the point are the same in both files)
-    S = f.S.copy(); P = np.c_[f.P0[6714] + st * d, 1.0]; P0h = np.c_[f.P0[6714], 1.0]
+    S = f.S.copy()
     import json; R = ns['R']; D = ns['glbio'].read_draw(*ns['glbio'].load(argv[2]), 'head') if p_hold is None else None
     if p_hold is None:
         p_hold = f.P0[6714].copy()
