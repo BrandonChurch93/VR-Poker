@@ -1,0 +1,26 @@
+line16_rule_note1.txt -- the forecast of line16_rule_words.txt against the read, written 1:12:20 AM MT, Friday December 11, by
+/root/vince_head_second. The print: not_met_table.line16_rule.print.txt (23 lines; 0.2 s, peak 64 MB, exit 0; root 1,670 MB before
+and after; clone status 0 lines after; the placed film's blob after the run 4bcaaff2..., as before). Every number MEASURED by that
+print. lip_shade.py was NOT run: 21 lines of its rule (its lines 24 to 44) were carried by text, none of which writes; no file was
+made. No draw, no test, no bar. No word on how anything reads to the eye.
+
+FORECAST AGAINST THE READ.
+ W1 (5830 in the skin behind the lips, _PART 0, and the rule gives it the factor): HELD.
+ W2 (not kept, because its jawOpen move in y is not under -4.0 thousandths; |x| within 26.0; the move between -4.0 and -2.0): the
+    move is -3.772, |x| 5.57. HELD. It stands 0.228 thousandths from the limit: a margin, said as a margin.
+ W3 (5830 not the line's own point; 27805 kept or the line's own): 5830 no; 27805 is the line's own point. HELD.
+ W4 (S, the points the rule gives the factor, 423 or more; 422 of them at (13, 4, 4) or (20, 20, 20)): S 423; 393 + 29 = 422; the one
+    other is 5830 at (157, 52, 44). HELD. No point at those two colours stands outside S (0).
+
+WHAT IT MEASURES. On the placed film as it is, the tool's rule and the file's colours agree in 28,272 of 28,273 points; they part in
+point 5830 alone. The rule shades it because, of the three reasons that keep a point of the skin behind the lips at its own colour,
+none holds: it is not the line's own point (its neighbour 27805, 0.49 mm away, is), and it is not kept at the lower middle, since
+its jawOpen move in y is -3.772 against a limit of -4.0 (its neighbour 5831, shaded, moves -3.142).
+RECKONED, not measured: the placed film's colour of 5830 was laid when 5830 was on the keeping side of one of those reasons (its
+jawOpen move under -4.0, or the line's own point), and a later step changed the move or the mesh and not the colour. Which step:
+UNKNOWN; my history is shallow and I read no other film file here. The film before (blob ce2108cb, in my game tree and export) can be
+read by the same tool, read only: named as a next read, not made here.
+
+WHAT FOLLOWS FOR LINE 16, said and not asked: the difference is 3 bytes of one point's colour; a film that the tool gives back would
+hold (13, 4, 4) at point 5830, at the same 9,989,532 B (no byte added). That is a make of the film file, and no make is ordered; the
+form at the lip and the placed pair are not changed tonight (B6024 (2)(a), B6083 (1)). Line 16 stays NOT MET on film by name.
