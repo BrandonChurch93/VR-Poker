@@ -42,3 +42,13 @@ UNKNOWN
 - What the seat sees.
 
 COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+ADDED after the clock read of 12:11:13 PM MT Dec 11: three more reads at rest (tools and words pushed first: c112z.py and c112y.sh at dbf7398d, c112y2.py at 1e32e77f; outs b6382/c112z.out, c112y.out, c112y2.out)
+- MEASURED (python3 c112z.py with c112w.py's six): with every triangle of my piece left out (1337 of the head's, 2904 of the two teeth draws), a ray to his top lamp meets the head's skin first on every px of the lip's box (1.00) and on 0.95 of the seen teeth (the eyeballs on the other 0.05). So by a ray the others' draws alone keep his top lamp off the lip and the teeth.
+- MEASURED (bash c112y.sh; python3 c112y2.py /tmp/s113/base.film.glb), lines of bcbbbe7c read by git, none touched, neither file mine:
+  src/scenes/donnie/built/load.ts line 64 sets each draw of the man to cast unless its node's extras say castShadow false; line 74 sets each to take a shadow.
+  The film file's six nodes with a draw (eyeball_L, eyeball_R, hair, head, teeth_upper, teeth_lower) carry no extras. So by those lines all six cast and take.
+  src/faces/headcast.ts lines 58 to 76 set the head and the eyeballs to cast none on the rough tier only.
+- STATED by headcast.ts's own lines 43 to 45: on film each man's top light casts and the heads' shadows are seen.
+- So the UNKNOWN of the first part narrows: by the loader's lines and by a ray, his top lamp is kept off the teeth and the lip, and what lights them is the sky lamps (and the fill on the lower lip). Then the turn of my key lays its 0.28 of sky share on the teeth and its cosine of 0.42 to the top lamp stays unlit.
+- STILL UNKNOWN: whether the page's own draw goes through that loader and a shadow pass (not read); the shadow's own numbers in the light's file (8 lines of src/world/lights.ts name a shadow; unread); c112y.sh's print stopped at 60 of 179 lines in 30 files.

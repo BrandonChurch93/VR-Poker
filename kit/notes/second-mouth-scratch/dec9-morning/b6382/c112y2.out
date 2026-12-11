@@ -1,0 +1,67 @@
+== src/faces/headcast.ts lines 34 to 76 (rc 0)
+34: // What stays: the thing a head's file carries for the mouth (Sal's `cigar`, Vince's `toothpick`) and Donnie's
+35: // `mouth` keep what their file and their loader say. Sal's cigar must cast: see the control above (and on the
+36: // join 62613079, hand.whole frame 260, 406 pixels of 1280 by 720 changed with the cigar out too, largest step
+37: // 88 of 255).
+38: //
+39: // How: the mark the men's loaders already read. Each of src/scenes/<man>/built/load.ts sets
+40: // `mesh.castShadow = mesh.userData.castShadow !== false`; this sets `userData.castShadow = false` (and
+41: // `castShadow = false`) on the shapes named below, in the head's own loaded scene, before it is hung on the body.
+42: //
+43: // The film tier is not touched: there each man's own top light casts too (src/world/lights.ts) and the heads'
+44: // shadows are seen (MEASURED on film on the join 62613079, hand.before-draw 33 at 1280 by 720: 53,922 pixels
+45: // change with them out).
+46: //
+47: // Back in for a measure: ?headsCast=1 on the page, or VITE_HEADS_CAST=1 when the page is built.
+48: import type * as THREE from "three";
+49: 
+50: const asked = (query: string, env: string): string | null => {
+51:   if (typeof window === "undefined") return null;
+52:   return new URLSearchParams(window.location?.search ?? "").get(query) ?? (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.[env] ?? null;
+53: };
+54: 
+55: /** True: the rough heads cast as their files say (for a measure). */
+56: export const HEADS_CAST = asked("headsCast", "VITE_HEADS_CAST") === "1";
+57: 
+58: /** The shapes of a head's file that leave the lamp's pass on rough: the head and the eyeballs (a file may cut an eyeball in parts: `eyeball_L_1`). */
+59: export const isHeadOrEye = (name: string): boolean => name === "head" || /^eyeball_[LR](_\d+)?$/.test(name);
+60: 
+61: /**
+62:  * Marks the head and the eyeballs of a head's loaded scene as casting nothing, for the rough tier; any other tier
+63:  * and `cast: true` change nothing. Gives the names it marked.
+64:  */
+65: export const roughHeadCastsNone = (headScene: THREE.Object3D, tier: string, cast: boolean = HEADS_CAST): string[] => {
+66:   const marked: string[] = [];
+67:   if (tier !== "rough" || cast) return marked;
+68:   headScene.traverse((o) => {
+69:     const mesh = o as THREE.Mesh;
+70:     if (!mesh.isMesh || !isHeadOrEye(mesh.name)) return;
+71:     mesh.castShadow = false;
+72:     mesh.userData.castShadow = false;
+73:     marked.push(mesh.name);
+74:   });
+75:   return marked;
+76: };
+== src/scenes/donnie/built/load.ts lines 58 to 76 (rc 0)
+58:   man.root.traverse((x) => {
+59:     const mesh = x as THREE.Mesh;
+60:     if (!mesh.isMesh) return;
+61:     // A mesh casts unless its file says it casts none: `extras.castShadow: false` on its node, which the loader
+62:     // puts in `userData` (the rough tier's share of the shadow pass, the lead's rulings B373 and B412). The
+63:     // rough glass says so too (props.ts). The same mark as Vince's loader reads.
+64:     mesh.castShadow = mesh.userData.castShadow !== false;
+65:     // A mesh whose file carries a shadow set after its own triangles (`extras.shadowDraw`, in indices) draws its
+66:     // own in the main pass and the set in the lamp's shadow pass: one draw in each, as the player's rough hand.
+67:     const set = mesh.userData.shadowDraw as { start: number; count: number } | undefined;
+68:     if (set && mesh.geometry.index && set.start + set.count <= mesh.geometry.index.count) {
+69:       const geometry = mesh.geometry;
+70:       geometry.setDrawRange(0, set.start);
+71:       mesh.onBeforeShadow = () => geometry.setDrawRange(set.start, set.count);
+72:       mesh.onAfterShadow = () => geometry.setDrawRange(0, set.start);
+73:     }
+74:     mesh.receiveShadow = true;
+75:     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
+76:   });
+== the film file's nodes with a draw: eyeball_L (extras none); eyeball_R (extras none); hair (extras none); head (extras none); teeth_upper (extras none); teeth_lower (extras none)
+== lines of src that name a shadow: 179 in 30 files (rc 0); of src/world: src/world/HANDOVER.md 2, src/world/bench.ts 3, src/world/bench/men.mjs 1, src/world/bench/trial.mjs 3, src/world/lights.ts 8, src/world/materials.ts 1
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
