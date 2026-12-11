@@ -1,0 +1,16 @@
+line9_formula_note1.txt -- a dated note beside line9_formula_words.txt and not_met_table.line9_formula.print.txt, written 12:26:05 AM MT, Friday
+December 11, by /root/vince_head_second. Nothing is reworded; this note stands beside. All numbers MEASURED by that print unless said.
+
+THE FORECAST AGAINST THE READ.
+ F1 (the pose's weights and the page's line's the same to 0.0001): HELD on the four stills read: weights not 0 6 and 6 (rest), 22 and 22
+    (laugh), none in one alone, the greatest difference of a shared weight 0.00005.
+ F2 (the formula's px = the page's printed px within 0.02 in all 32 numbers): HELD: 32 of 32; the greatest absolute difference 0.005 px
+    (the print holds two decimals; a rounding alone gives up to 0.005).
+ F3 (the print is not what stands off): as forecast. The page's printed px of the points 1689, 1767, 1776, 1870 are the camera's formula
+    on the head's posed points, so addendum O's moves (0.05 to 0.40 px, each still its own) are not an error of that print.
+ NOT READ: the two spoken stills (no pose record with the head's place).
+
+A CORRECTION OF MY OWN to line9_formula_words.txt, line 9. It says the only UNKNOWNs line 8's prints name were found "by grep of the word,
+tonight". That grep covered six prints of line 8 and NOT the three files /tmp/vh/normals/under_lip_normals.read.print.txt, .make.print.txt
+and .bars.txt. Read now by grep -c of the word UNKNOWN: 0, 0 and 0. So the sentence holds for those three as well, and the words file said
+more than its grep had covered when it was written.
