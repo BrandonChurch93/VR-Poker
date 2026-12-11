@@ -1,0 +1,20 @@
+TREE ad2d9f1e starts 100
+ right hand, way level: 50 starts; the line inside glass.You in 41 (-38.15 to -6.77 mm, 40 to 140 mm from the wrist; least before the hold in 19, at or after it in 18, never held 4); within 40 mm in 41; glass.You moved in 9 (inside before it moved in 0); neither inside nor moved in 0
+   whiskey bottle: inside in 0, within 40 mm in 0, least 55.87 mm, moved in 22; another thing: inside in 0, least 91.77 mm ({'dice.1': 30, 'lighter': 20})
+   by order (starts, inside, glass moved): {'bottle_rocket': [10, 9, 1], 'dice': [10, 10, 0], 'darts': [10, 9, 1], 'quarters': [10, 6, 4], 'flare': [10, 7, 3]}
+ left hand, way level: 50 starts; the line inside glass.You in 0; within 40 mm in 0; glass.You moved in 0 (inside before it moved in 0); neither inside nor moved in 50 (least 73.47 mm)
+   whiskey bottle: inside in 0, within 40 mm in 0, least 101.48 mm, moved in 0; another thing: inside in 0, least 28.1 mm ({'dice.0': 10, 'dice.1': 40})
+   by order (starts, inside, glass moved): {'bottle_rocket': [10, 0, 0], 'dice': [10, 0, 0], 'darts': [10, 0, 0], 'quarters': [10, 0, 0], 'flare': [10, 0, 0]}
+TREE 1708c54c starts 100
+ right hand, way from over: 10 starts; the line inside glass.You in 10 (-34.16 to -33.27 mm, 140 to 140 mm from the wrist; least before the hold in 8, at or after it in 2, never held 0); within 40 mm in 10; glass.You moved in 0 (inside before it moved in 0); neither inside nor moved in 0
+   whiskey bottle: inside in 0, within 40 mm in 0, least 62.02 mm, moved in 0; another thing: inside in 0, least 91.77 mm ({'dice.1': 10})
+   by order (starts, inside, glass moved): {'dice': [10, 10, 0]}
+ right hand, way level: 40 starts; the line inside glass.You in 31 (-38.15 to -6.77 mm, 40 to 95 mm from the wrist; least before the hold in 18, at or after it in 9, never held 4); within 40 mm in 31; glass.You moved in 9 (inside before it moved in 0); neither inside nor moved in 0
+   whiskey bottle: inside in 0, within 40 mm in 0, least 55.87 mm, moved in 22; another thing: inside in 0, least 120.93 mm ({'dice.1': 20, 'lighter': 20})
+   by order (starts, inside, glass moved): {'bottle_rocket': [10, 9, 1], 'darts': [10, 9, 1], 'quarters': [10, 6, 4], 'flare': [10, 7, 3]}
+ left hand, way from over: 29 starts; the line inside glass.You in 0; within 40 mm in 0; glass.You moved in 0 (inside before it moved in 0); neither inside nor moved in 29 (least 108.32 mm)
+   whiskey bottle: inside in 0, within 40 mm in 0, least 102.58 mm, moved in 0; another thing: inside in 0, least 58.56 mm ({'dice.0': 10, 'dice.1': 19})
+   by order (starts, inside, glass moved): {'bottle_rocket': [10, 0, 0], 'darts': [10, 0, 0], 'quarters': [9, 0, 0]}
+ left hand, way level: 21 starts; the line inside glass.You in 0; within 40 mm in 0; glass.You moved in 0 (inside before it moved in 0); neither inside nor moved in 21 (least 73.47 mm)
+   whiskey bottle: inside in 0, within 40 mm in 0, least 102.02 mm, moved in 0; another thing: inside in 0, least 28.1 mm ({'dice.1': 21})
+   by order (starts, inside, glass moved): {'dice': [10, 0, 0], 'quarters': [1, 0, 0], 'flare': [10, 0, 0]}
