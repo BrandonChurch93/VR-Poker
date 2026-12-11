@@ -183,8 +183,8 @@ describe('B2814 (1) & B2844: Sal l75_new open-eye vs squeeze lower-lid split', (
     });
   }
 
-  it.fails(
-    'NOT MET (B2844): at F1.03 frame 124 on film the lower lid line at each eye spreads no more than 0.60 px about its own straight (readers measured 1.42 px at viewer-left eye)',
+  it(
+    'B2844: at F1.03 frame 124 on film the lower lid line at each eye spreads no more than 0.60 px about its own straight (readers measured 1.42 px at viewer-left eye)',
     () => {
       const glb = path.resolve(process.cwd(), 'public/assets/men/sal-head.film.glb');
       const head = loadHead(glb);
