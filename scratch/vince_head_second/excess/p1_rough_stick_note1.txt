@@ -1,0 +1,34 @@
+p1_rough_stick_note1.txt -- the forecast of p1_rough_stick_words.txt against the two reads, written 1:51:46 AM MT, Friday December 11, by
+/root/vince_head_second, after reading both prints in a command before this one: not_met_table.p1_rough_stick.print.txt (40 lines,
+8,749 B; 9.9 s, peak memory 168 MB, exit 0) and not_met_table.p1_rough_points.print.txt (20 lines, 4,554 B; 12.9 s, peak 138 MB,
+exit 0). HOW READ: every line of both on screen at a cut of 640 characters, awk naming no line over 640 (so none was cut). Root
+1,668 MB before and after each run, 1,667 MB after the two prints' pushes (1:51:25 AM MT); clone status 0 lines.
+Every number MEASURED by those prints. No make, no draw, no test, no bar.
+
+THE READ (the placed rough b8de1b3f..., its kept seat still of the laugh, the laugh's pose record, the seat's camera).
+ The rough's own stick (60 points, 116 triangles) laid by the record; its box in the still x 643.78 to 668.41, y 371.42 to 386.54 px.
+ Check: the row's toothpickMm against the record's local place, 0.004 mm. The row holds no px of points: that check printed 0 points, nan.
+ 3 of 27 fold points over 0.5 mm over the rim (1874 and 7363 at 1.93 mm, at one place; 1873 at 0.99 mm); 10 of 77 fold triangles hold one.
+ Places whose NEAREST surface is such a triangle:
+                 without the stick                     | with the stick laid
+   the middle    1 in 1 px   (p1_seat_still.print)     | 1 in 1 px
+   pattern A     6 in 5 px   (p1_seat_still.print)     | 5 in 4 px
+   pattern B     7 in 5 px   (p1_seat_still.print)     | 6 in 4 px
+   the 64        116 in 18 px (p1_rough_points.print)  | 106 in 16 px = 1.66 px of area; the greatest 22 of 64 in one px; none with 32
+ Covered with no depth tested: 6, 22, 27 (the 64: 426 in 27 px). Of the covered places the stick is nearest at 3, 7, 6 and 114;
+ another fold triangle at 2, 8, 12 and 173.
+ THE 3 POINTS: all 3 lie under the px of the count, without the stick and with it (in 2 px: 645,375 and 646,374); each has places
+ on a triangle of its own: 1874: 91 without, 82 with; 7363: 21, 20; 1873: 7, 7. 5 of the 10 triangles hold a place.
+
+FORECAST AGAINST THE READ.
+ V1 (6, 22, 27): HELD.   V2 (middle 0 or 1; A 3 to 6; B 3 to 7; the 64 60 to 160 in 6 to 16 px): 1; 5; 6; 106 in 16. HELD.
+ V3 (the 64 without the stick 70 to 170; with it tool 1's number): 116; 106 and 106. HELD.   V4 (2 or 3 of the 3): 3. HELD.
+ Size: memory 150 to 300 MB each forecast; 168 and 138 MB read: the second WRONG, under by 12 MB. Time 10 to 40 s each forecast;
+ 9.9 s and 12.9 s read: the first WRONG, under by 0.1 s. Prints under 12 kB each: HELD.
+
+A WRONG WORD IN A PRINT, mine: line 18 of p1_rough_points.print ends its NOT READ with "the drawer's own 16 places". On rough the game
+tree's config says 4 (the same print's tool head says 4; the stick print's line 5 prints "rough 4, preview 4, film 16"). The word
+came over from the film's tool and I did not change it; the print is not reworded, this line stands beside it.
+Also plain: line 14 of that print says "(with the stick)" twice over; one phrase of my replacement doubled it. No number hangs on it.
+
+Row P1 stays NOT MET on both tiers by name (film 27 of 134, rough 3 of 27, bar 0). No toothpick row is read by this.
