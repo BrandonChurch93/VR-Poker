@@ -1,0 +1,30 @@
+a16 PAGE. Written 3:54:48 AM MT Dec 11 (clock read). Files alone; no draw, no make, no bar, no test, no paint key changed.
+MEASURED: python3 -B a16.py > a16.out (b6148/); words and forecast pushed first at e65fbd58. Sheet s96's row 1 (the tip's cell and bcbbbe7c's, the laugh,
+the seat's eye), rule P's own px; the key's gain by column as a13 reckons it. r is bcbbbe7c's column over its middle third, over the tip's the same.
+
+RED FIRST: film row 13 stays RED, mine. Two of three forecasts MISSED. q4stops' one power k does not hold inside the band (C3); its T5 is weakened (C5).
+
+C1 The check holds: over the 58 columns where the key lays over 0.98, mean r 1.000. But column by column r runs 0.882 to 1.270 there. That is the
+   scatter between the two heads' films where no key lies: about 0.1 either way, more at a few columns.
+C2 By groups of gain, mean r:              gain 0.45 to 0.60   0.60 to 0.70   0.70 to 0.80   0.80 to 0.90   0.90 to 0.98
+   the picture's left end (columns 4, 8, 7, 8, 7):   0.805          0.914          0.945          1.009          1.020
+   the picture's right end (15, 9, 4, 6, 4):         0.817          0.900          0.982          0.970          1.046
+   k from the means, left:                            0.38           0.21           0.20          -0.06          (not said)
+   k from the means, right:                           0.31           0.24           0.06           0.18          (not said)
+C3 So the power is not one number. Where the key is deepest (gain under 0.60) the row reads about 0.81 of the tip's; where the gain is 0.70 or more
+   the row reads 0.95 to 1.01 of the tip's, which is inside the scatter of C1. On these two cells the key shows over the scatter only where its
+   gain is under about 0.70: the outer 12 columns at the left and the outer 24 at the right.
+C4 q4stops' T2 stands by this read too: the 9 left top-row px lie at gains 0.55 to 0.67, where k reads 0.21 to 0.38; by those they would read 56 to 69
+   with no key, dark still. (A sum of mine from a16's k and a15's gains.)
+C5 q4stops' T4 and T5 are WEAKENED. They moved the left band's mean gain to 0.87 to 0.95 with one k of 0.26. At gains of 0.80 and more this read cannot
+   tell the key from the scatter. So what the page would read under such stops is known only as: between T5's 0.874 and the tip's 0.908 with no key.
+   RED under the old 0.84 at either end of that. The paper stays a paper.
+C6 A guess, not read: the picture's coding is flat near the top (the middle reads 181.9 of 255), so a little less paint moves a light px little and a
+   dark px more. Whether that is why: UNKNOWN.
+
+FORECASTS
+- The check, mean r 0.97 to 1.03: held (1.000).
+- Every group with gain under 0.90 at k 0.20 to 0.50: MISSED at three of eight (left -0.06; right 0.06 and 0.18).
+- k not running one way by more than 0.15: MISSED at the left (0.38 down to -0.06). At the right it does not run one way.
+
+UNKNOWN: why the answer is so small at gains over 0.70; k on bcbbbe7c's own film with no key; what a lamp or a graphics card does.

@@ -1,0 +1,14 @@
+Rule P's row on the cells: bcbbbe7c's cell x 128 to 258 (131 columns), middle third Lum 181.9; the tip's x 128 to 259 (132 columns), middle third 180.6.
+THE CHECK: 58 columns with gain over 0.98; mean r 1.000 (0.882 to 1.270): holds
+THE PICTURE'S LEFT END (columns without a facing triangle left out: 64 read):
+   gain 0.45 to 0.60: cell x 128 to 132 (4 columns); mean gain 0.562; mean r 0.805 (0.741 to 0.835); k from the means 0.38; k by column 0.32 to 0.47
+   gain 0.60 to 0.70: cell x 133 to 140 (8 columns); mean gain 0.649; mean r 0.914 (0.856 to 0.961); k from the means 0.21; k by column 0.11 to 0.31
+   gain 0.70 to 0.80: cell x 141 to 147 (7 columns); mean gain 0.753; mean r 0.945 (0.915 to 0.989); k from the means 0.20; k by column 0.04 to 0.27
+   gain 0.80 to 0.90: cell x 148 to 155 (8 columns); mean gain 0.851; mean r 1.009 (0.950 to 1.032); k from the means -0.06; k by column -0.25 to 0.24
+   gain 0.90 to 0.98: cell x 156 to 162 (7 columns); mean gain 0.937; mean r 1.020 (0.986 to 1.046); k from the means -0.30; k by column -0.80 to 0.16
+THE PICTURE'S RIGHT END (columns without a facing triangle left out: 66 read):
+   gain 0.45 to 0.60: cell x 244 to 258 (15 columns); mean gain 0.525; mean r 0.817 (0.591 to 0.987); k from the means 0.31; k by column 0.02 to 0.90
+   gain 0.60 to 0.70: cell x 235 to 243 (9 columns); mean gain 0.644; mean r 0.900 (0.771 to 1.036); k from the means 0.24; k by column -0.10 to 0.56
+   gain 0.70 to 0.80: cell x 231 to 234 (4 columns); mean gain 0.748; mean r 0.982 (0.936 to 1.032); k from the means 0.06; k by column -0.10 to 0.26
+   gain 0.80 to 0.90: cell x 225 to 230 (6 columns); mean gain 0.846; mean r 0.970 (0.855 to 1.224); k from the means 0.18; k by column -1.79 to 0.96
+   gain 0.90 to 0.98: cell x 221 to 224 (4 columns); mean gain 0.946; mean r 1.046 (1.023 to 1.113); k from the means -0.82; k by column -1.25 to -0.39

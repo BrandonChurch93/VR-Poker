@@ -32,3 +32,9 @@ most). The mean gain 0.87 to 0.95 by four rules, X out of reach: held. The page'
 
 UNKNOWN: k on bcbbbe7c's own film with no key; why k stands so far under 1 (the picture's coding, the lamps, the px a rule takes that are not tooth);
 the Lum of the end columns' px; what a lamp or a graphics card does.
+
+PUT RIGHT 3:54:48 AM MT Dec 11 (clock read), after a16 (b6148/a16.out, a16.page.txt).
+T8 T1's one power per band does not hold inside the band: by groups of columns k runs from 0.38 and 0.31 where the gain is under 0.60 to about 0 where
+   it is 0.80 to 0.90, and where the gain is 0.70 or more the key cannot be told from the scatter between the two films (about 0.1 either way).
+   T2 stands (the 9 px lie at gains 0.55 to 0.67). T4's mean gains and T5's 0.874 to 0.890 are WEAKENED: read T5 as "between 0.874 and the tip's 0.908",
+   RED under the old 0.84 either way. T6 stands.
