@@ -6824,3 +6824,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   no answer owed.
 - MEASURED 4:01:08 PM: root 1,783 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
   0 test runs of mine. Tip held; nothing laid; T2 stays scratch.
+
+### Heartbeat (written 4:18:06 PM MT Dec 11)
+- No word from the lead since mail (1850) of 3:44 PM. No mail from any reader since 4:00 PM.
+- MEASURED 4:18:06 PM: root 1,783 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
+  0 test runs of mine. Tip held; nothing laid; T2 stays scratch.
