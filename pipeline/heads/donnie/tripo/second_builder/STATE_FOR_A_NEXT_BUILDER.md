@@ -1046,3 +1046,6 @@ State at 12:29 PM MT, Dec 9:
   film ecafd11e; 883c6eb2 = join's fit of the SCRATCH film; the join tree's own film is db9ba1f1. Next: chains 5, 6, 7.
 - 12:54 AM MT Dec 11: heartbeat, this file alone, while job 1222 (chain 5, the eyes' stills, scratch film on the join's fit 883c6eb2)
   runs in the private copy since 12:36 AM; no other tracked file touched. Then chains 6 and 7.
+- 1:46 AM MT Dec 11: heartbeat, words alone, while job 1225 (chain 7's lids on the scratch film, six SwiftShader draws) runs since
+  1:29 AM; draw 1 of 6 said exit 0 at 1:45 AM. On paper meanwhile: rhf6/unit_by_value/WHAT_THE_UNREAD_ROWS_WANT.md (the copy's 31
+  unread rows and the four jobs, 1226 to 1229, that would read 25 of them; wrappers in /dev/shm/q/gen, not queued).
