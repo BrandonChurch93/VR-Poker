@@ -1,0 +1,20 @@
+B6035 (3): wr2's rough on Mesa's software GL, ONE draw, a read. Written at 9:49:56 PM MT Dec 10, before the draw. Disk 3517 MB.
+CLEARED FIRST, my own old scratch (sheets' work folders of Dec 7 to Dec 9, cited by no tool or list of mine): /tmp/s61 s65 s71 s73
+ s74 s77 s78 s80 s82 s84 s85 s86 s87, 321 MB by du; disk 3,202 MB before, 3,517 MB after. Kept: /tmp/s113, wt1's film, wr2's rough,
+ the kept records, the sheet's key.
+THE COST, said before: one rough far draw, 60 to 100 s; the run tree's checkout dips the disk by about 190 MB while it runs and the
+ records add about 5 MB. LOWEST DISK I FORECAST: about 3,320 MB. MY FLOOR: 3,000 MB; the wrapper opens no draw under 3,200 MB.
+THE DRAW: draw2.sh mesa_wr2 /tmp/l31/fardots.mesa.test.ts rough g /tmp/l18/wr2.rough.glb. The test copy is the one of B6025 (3)(a),
+ unchanged (its one change: --use-angle=gl). draw2.sh is draw.sh with ONE thing added, named: the head file 89529eaa is handed to
+ the test by its own DONNIE_FARDOTS_ROUGH. Tree bcbbbe7c, the four ticks. Nothing made, carried, placed or named. No bar moved.
+FIRST, which GL: the probe before and after must say Mesa's llvmpipe. If either does not, the draw is no read and I say so.
+WHAT I LOOK FOR, worded before the draw:
+ (1) THE DOTS. If the dots are the swiftshader's sampling alone, Mesa's draw of wr2 shows 0 of the 13 dot px in its list and the
+     four dots rows read 0. Any of the 13 it shows, or any dot at another px, weighs against the read and I say which.
+ (2) 445,362 AT TICK 71. It is NOT in Mesa's list, and the near-class row at tick 71 reads 0 px on wr2. If it is in the list, or
+     the row reads 1 or more, the px is not the swiftshader's alone and I say which px and triangle.
+ (3) The 7 px beside the dots: none in Mesa's list. The near-class rows at ticks 40, 100, 125: 0, as on the swiftshader.
+ NOT BLIND, by the kept draw of the base on Mesa's: there the same file found 14 and 8 near-class px and kept its lists.
+ A red row on none of my lists: mailed at once (B5929 (5)).
+WHAT IT WOULD NOT SAY: anything of a card's GL, which stays UNKNOWN. Line 4 and wr2's near-class row stay NOT MET by name on the
+ standing row whatever Mesa's draws; no bar moves; nothing comes off the list.
