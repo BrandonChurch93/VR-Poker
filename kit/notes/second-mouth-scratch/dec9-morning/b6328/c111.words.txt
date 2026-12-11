@@ -1,0 +1,15 @@
+c111.words.txt -- words and forecast before draw c111 (B6328 (2)). Written 10:33:27 AM MT Dec 11 (clock read).
+SAID FIRST, a wrong line in my ask of Mail 464: I wrote the hold's page "was never printed px by px at its corners". It was: the c106 print gives the two boxes px by px by the parts' picture's channels and Lum. What was never printed there is the triangle as drawn under each px. That is this draw.
+WHAT: one draw of the base film (/tmp/s113/base.film.glb, sha256 starts 1b847a62) on my scratch copy of the page's test. Read-only: no src line, nothing made, no bar, no fit key, no paint. ONE thing is added against c110's copy: on the hold's still (LAUGH_HOLD, the seat's eye), for each of the 60 px of row 15's two corner boxes, the nearest triangle as drawn and the next behind it, with a check line (the two corner points by the print's own sums against the row's own px). The sums are c109's own lines.
+KNOWN BEFORE (MEASURED, c110's log): right box x 906 to 915, y 540 to 545 at loop point 2342: by the parts' picture hollow 38, lower teeth 1, skin 21; under Lum 40: hollow 38, skin 2. Left box x 759 to 768, y 545 to 550 at loop point 1705: hollow 27, lower teeth 4, skin 29; under Lum 40: hollow 27.
+READ BY: c111read.py, c107read.py against c110's log, t16_cmp.py.
+FORECAST:
+P0. The check: each corner point by the print's sums stands at the row's own px to the tenth. If not, the print is NOT TO BE LEANED ON.
+P1. Each box holds two kinds only: the head's draw with marks 555 front and with marks 000 front. No px of teeth_upper, teeth_lower, hair or an eye. Right: 555 on 37 to 39 px. Left: 555 on 27 to 31 px.
+P2. The px under Lum 40: right at least 38 of 40 are 555 front; left 27 of 27.
+P3. The px the parts' picture names lower teeth (1 right, 4 left) are 555 front as drawn (edge mixes), none the teeth_lower draw.
+P4. Among the least points of the px drawn as 000, at least 2 of the 13 points printed at the peak show on each side.
+P5. Behind the px drawn as 000 the next triangle is the hollow (555 front) for at least 3 in 4 of them.
+P6. The dark 555 px stand 10 to 35 mm behind the corner point for at least 3 in 4 of them (the sum of b6321b.out at the hold: the nearest front triangle of the hollow 14.5 to 32.7 mm behind the 13 points).
+P7. 8 failed, 8 passed; the 16 rows keep state; every print line of c110 stands to the letter; one line is new.
+If a row red on none of my lists shows, I mail at once.

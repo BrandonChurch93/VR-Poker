@@ -1,0 +1,75 @@
+1417c1417,1486
+<         return { pitPxScratch, /* SCRATCH c106 */ linePxScratch, /* SCRATCH c103 */ loopPoints, shapesSet, pits, line: { box: [bx0, by0, bx1, by1], columns, columnsWithALine: withLine, px: linePx, by: lineBy } };
+---
+>         const pitTriScratch: string[] = []; // SCRATCH c111, print lines only, read by no row
+>         try {
+>             const NM9 = ["none", "hollow", "gums", "lower teeth", "tongue", "another draw", "upper teeth", "skin"];
+>             const WW = a.W, H9 = a.H, E9 = a.eye, fl9 = Math.hypot(a.aim[0]! - E9[0]!, a.aim[1]! - E9[1]!, a.aim[2]! - E9[2]!);
+>             const f9 = [(a.aim[0]! - E9[0]!) / fl9, (a.aim[1]! - E9[1]!) / fl9, (a.aim[2]! - E9[2]!) / fl9];
+>             const rl9 = Math.hypot(f9[2]!, f9[0]!), r9 = [-f9[2]! / rl9, 0, f9[0]! / rl9];
+>             const u9 = [r9[1]! * f9[2]! - r9[2]! * f9[1]!, r9[2]! * f9[0]! - r9[0]! * f9[2]!, r9[0]! * f9[1]! - r9[1]! * f9[0]!];
+>             const t9 = Math.tan((a.fov * Math.PI) / 360), v9 = new T.Vector3(), ms9: any[] = [], cs9: any[] = [];
+>             mount.traverse((o: any) => { if (o.isMesh && o.geometry?.attributes?.position) ms9.push(o); });
+>             for (const o of ms9) {
+>               o.updateWorldMatrix(true, false);
+>               const pos = o.geometry.attributes.position, ix = o.geometry.index, mp: any[] = o.geometry.morphAttributes?.position ?? [], rel = !!o.geometry.morphTargetsRelative, n = pos.count;
+>               const infl: number[] = new Array(mp.length).fill(0);
+>               if (o.morphTargetDictionary) for (const [k, i] of Object.entries(o.morphTargetDictionary as Record<string, number>)) infl[i] = k in a.shapes ? a.shapes[k]! : k.startsWith("eye") ? (o.morphTargetInfluences?.[i] ?? 0) : 0;
+>               const sx = new Float64Array(n), sy = new Float64Array(n), sz = new Float64Array(n);
+>               for (let i = 0; i < n; i++) {
+>                 let px = pos.getX(i), py = pos.getY(i), pz = pos.getZ(i);
+>                 for (let k = 0; k < mp.length; k++) { const wk = infl[k] ?? 0; if (!wk) continue; const q = mp[k]; px += wk * (rel ? q.getX(i) : q.getX(i) - pos.getX(i)); py += wk * (rel ? q.getY(i) : q.getY(i) - pos.getY(i)); pz += wk * (rel ? q.getZ(i) : q.getZ(i) - pos.getZ(i)); }
+>                 v9.set(px, py, pz).applyMatrix4(o.matrixWorld);
+>                 const dx = v9.x - E9[0]!, dy = v9.y - E9[1]!, dz = v9.z - E9[2]!, zz = dx * f9[0]! + dy * f9[1]! + dz * f9[2]!;
+>                 sx[i] = (((dx * r9[0]! + dy * r9[1]! + dz * r9[2]!) / zz / (t9 * WW / H9) + 1) / 2) * WW; sy[i] = ((1 - (dx * u9[0]! + dy * u9[1]! + dz * u9[2]!) / zz / t9) / 2) * H9; sz[i] = zz;
+>               }
+>               const mat9: any = Array.isArray(o.material) ? o.material[0] : o.material;
+>               const nm = `${String(o.name || "unnamed").replace(/\s+/g, "_")}${o.parent && o.parent !== mount ? "<" + String(o.parent.name || "unnamed").replace(/\s+/g, "_") : ""}`;
+>               cs9.push({ nm, side: mat9?.side ?? 0, flip: o.matrixWorld.determinant() < 0, sx, sy, sz, prt: o.name === "head" ? o.geometry.attributes._part : undefined, ix, tn: ix ? ix.count / 3 : n / 3, n });
+>             }
+>             pitTriScratch.push(`draws under the mount: ${cs9.map((c: any) => `${c.nm} (${c.tn} triangles, ${c.n} points, side ${c.side}${c.flip ? ", mirrored" : ""})`).join("; ")}`);
+>             const cull9 = (xa: number, xb: number, ya: number, yb: number): any[] => cs9.map((c: any) => {
+>               const tri: number[] = [];
+>               for (let t = 0; t < c.tn; t++) {
+>                 const i0 = c.ix ? c.ix.getX(3 * t) : 3 * t, i1 = c.ix ? c.ix.getX(3 * t + 1) : 3 * t + 1, i2 = c.ix ? c.ix.getX(3 * t + 2) : 3 * t + 2;
+>                 if (Math.min(c.sz[i0], c.sz[i1], c.sz[i2]) <= 0) continue;
+>                 if (Math.max(c.sx[i0], c.sx[i1], c.sx[i2]) < xa || Math.min(c.sx[i0], c.sx[i1], c.sx[i2]) > xb + 1 || Math.max(c.sy[i0], c.sy[i1], c.sy[i2]) < ya || Math.min(c.sy[i0], c.sy[i1], c.sy[i2]) > yb + 1) continue;
+>                 tri.push(i0, i1, i2);
+>               }
+>               return { nm: c.nm, side: c.side, flip: c.flip, sx: c.sx, sy: c.sy, sz: c.sz, prt: c.prt, tri };
+>             });
+>             const hit9 = (xx: number, yy: number, tl: any[]): { key: string; lab: string; next: string } => {
+>               const qx = xx + 0.5, qy = yy + 0.5, hd: [number, string, string][] = [];
+>               for (const c of tl) for (let k = 0; k < c.tri.length; k += 3) {
+>                 const i0 = c.tri[k], i1 = c.tri[k + 1], i2 = c.tri[k + 2];
+>                 const p0x = c.sx[i0], p0y = c.sy[i0], p1x = c.sx[i1], p1y = c.sy[i1], p2x = c.sx[i2], p2y = c.sy[i2];
+>                 const den = (p1y - p2y) * (p0x - p2x) + (p2x - p1x) * (p0y - p2y); if (Math.abs(den) < 1e-12) continue;
+>                 const w0 = ((p1y - p2y) * (qx - p2x) + (p2x - p1x) * (qy - p2y)) / den, w1 = ((p2y - p0y) * (qx - p2x) + (p0x - p2x) * (qy - p2y)) / den, w2 = 1 - w0 - w1;
+>                 if (w0 < -1e-6 || w1 < -1e-6 || w2 < -1e-6) continue;
+>                 const zq = w0 * c.sz[i0] + w1 * c.sz[i1] + w2 * c.sz[i2];
+>                 const front = (((p1x - p0x) * (p2y - p0y) - (p2x - p0x) * (p1y - p0y)) < 0) !== c.flip;
+>                 if (!(c.side === 2 || (c.side === 0 ? front : !front))) continue;
+>                 const key = `${c.nm}${c.prt ? ` ${Math.round(c.prt.getX(i0))}${Math.round(c.prt.getX(i1))}${Math.round(c.prt.getX(i2))}` : ""} ${front ? "front" : "back"}`;
+>                 hd.push([zq, key, `${key} ${(1000 * zq).toFixed(1)} mm, point ${Math.min(i0, i1, i2)}`]);
+>               }
+>               hd.sort((p, q) => p[0] - q[0]);
+>               const nx = hd.find((h) => h[1] !== hd[0]![1]);
+>               return { key: hd[0] ? hd[0][1] : "nothing", lab: hd[0] ? hd[0][2] : "nothing", next: nx ? nx[2] : "nothing" };
+>             };
+>             const tot9 = (m: Map<string, number[]>, h: { key: string; lab: string }): void => { const pt = +(h.lab.split("point ")[1] ?? -1), g = m.get(h.key) ?? [0, 1e9, -1]; g[0]!++; g[1] = Math.min(g[1]!, pt); g[2] = Math.max(g[2]!, pt); m.set(h.key, g); };
+>             const say9 = (m: Map<string, number[]>): string => [...m.entries()].sort((p, q) => q[1][0]! - p[1][0]!).map(([k, g]) => `${k}: ${g[0]} px (points ${g[1]} to ${g[2]})`).join(", ") || "none";
+>             const hd9 = cs9.find((c: any) => c.nm.startsWith("head"));
+>             pitTriScratch.push(`the check: ${pits.map((p) => `loop point ${p.point} by the print's own sums at px ${hd9 ? `${hd9.sx[p.point].toFixed(1)}, ${hd9.sy[p.point].toFixed(1)}, ${(1000 * hd9.sz[p.point]).toFixed(1)} mm from the eye` : "no head draw"}, by the row's at ${p.at.join(", ")}`).join("; ")}`);
+>             for (const p of pits) {
+>               const tl = cull9(p.box[0]!, p.box[2]!, p.box[1]!, p.box[3]!);
+>               const allBy = new Map<string, number[]>(), darkBy9 = new Map<string, number[]>(), px9: string[] = [];
+>               for (let y = p.box[1]!; y <= p.box[3]!; y++) for (let x = p.box[0]!; x <= p.box[2]!; x++) {
+>                 const h = hit9(x, y, tl), Lq = lum(x, y); tot9(allBy, h); if (Lq < a.dark) tot9(darkBy9, h);
+>                 px9.push(`${x},${y} (${NM9[partAt(x, y)]}, Lum ${Lq.toFixed(1)}${Lq < a.dark ? " dark" : ""}): as drawn ${h.lab}; next ${h.next}`);
+>               }
+>               pitTriScratch.push(`${p.side}, box x ${p.box[0]} to ${p.box[2]}, y ${p.box[1]} to ${p.box[3]}: the box's px as drawn: ${say9(allBy)} | ${p.side}, the px under Lum ${a.dark} as drawn: ${say9(darkBy9)} | ${p.side}, px by px: ${px9.join("; ")}`);
+>             }
+>         } catch (e) { pitTriScratch.push(`the print failed: ${String(e)}`); }
+>         return { pitTriScratch, /* SCRATCH c111 */ pitPxScratch, /* SCRATCH c106 */ linePxScratch, /* SCRATCH c103 */ loopPoints, shapesSet, pits, line: { box: [bx0, by0, bx1, by1], columns, columnsWithALine: withLine, px: linePx, by: lineBy } };
+1448a1518
+>       console.log(`[mouthhold SCRATCH c111] ${tier} the hold's two corner boxes by the nearest triangle as drawn, no bar: ${((h as unknown as { pitTriScratch?: string[] }).pitTriScratch ?? []).join(' || ')}`); // SCRATCH c111
