@@ -229,3 +229,11 @@ MEASURED, from commit fb483e381 with 0 files differing, on the standing raw film
 
 The forecast held. Beside job 1238 (rule N at 0.8 in memory, same row 6804, 0.555 to 1.002 mm): the same row in both.
 By B6096 (3) this read calls nothing MET and places nothing. No head file was written.
+
+## 6:15 AM MT, Dec 11: B6176 (3): the 0.24 mm of row 6804, said by hand, is counted by a tool: WORDS AND A FORECAST BEFORE THE COUNT
+a_rows_place_against_the_part_boxes_of_the_by_part_readers.py reads row 6804 of the draw head on the standing film
+(ecafd11e) and on the scratch b4 (d8bce9b8): its place unrounded, and for each part box of the two by-part readers whether
+it lies inside and by how much it stands outside. A light read of two files (no his file); no file written but the report;
+a read on a scratch film calls nothing MET and places nothing.
+Forecast: the same place on both files; inside NO part's box; over the brows' box in y by between 0.235 and 0.245 mm and
+on no other axis; under the hairline's box in y by between 35.755 and 35.765 mm.
