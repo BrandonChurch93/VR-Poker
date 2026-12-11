@@ -1,0 +1,6 @@
+THE FILM RELOAD ROW, SECOND READING AND THE M1 SCRATCH TRIAL, FOR B6261 (begun after my clock read of 7:50:59 AM MT, Dec 11; disk 1,928 MB free, MEASURED)
+Hash read: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5. The first print: film_reload_b6252.0743e0b4.print.txt.
+
+PART 1, B6261 (3), WORDS BEFORE THE SECOND RUN
+ One run, by the lead's word in B6261 (3): the same reader outside the repo, the same steps, the same floor (1,500 MB; 1,928 MB now), one node process, main checkout at the tip with status 0, the tip's dist. Its text: film_reload_b6261.reader2.mjs.txt (sha256 91b0e4cd9f828c7d). Against the first reader, 3 changes (diff 14 lines): each document says its address in its first line; the old page is the first document whose address holds tier=film, not the first document heard; every raw line, the server's asks and the node side's times are written to /tmp/b6252/probe2.lines.json before anything is printed.
+ Forecast: commit 59 to 69 s after the ask; the last frame of the old page before the ask 4,500 to 4,800 draw calls, over half into shadow maps, 16 passes of about 290. Seconds by pass stay UNKNOWN: the reader counts calls and triangles, it times no pass.
