@@ -1,0 +1,77 @@
+diff --git a/src/scenes/sal/built/keys.ts b/src/scenes/sal/built/keys.ts
+index 0c718ee2e3..b6542346ab 100644
+--- a/src/scenes/sal/built/keys.ts
++++ b/src/scenes/sal/built/keys.ts
+@@ -32,7 +32,8 @@ import type { ServePlan, ServeSide } from "./serve";
+ /** The puppet's action this part is for. */
+ export const KEYS_ACTION = "take the keys";
+ /** The part's ticks from the action's first (60 a second): the whole steps next under 0.4 and 0.8 of its 72, and 12 ticks home after it. */
+-export const KEYS_TICKS = { touch: 32, letGo: 60, end: 72, rest: 84 } as const;
++const TRY = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.KEYS_TRY;
++export const KEYS_TICKS = { touch: TRY === "ticks" ? 28 : 32, letGo: TRY === "ticks" ? 56 : 60, end: 72, rest: 84 } as const;
+ /** B6020 (3): the ticks of one whole step of his body (clock.tickHz / clock.puppetStepHz); the reach's first move is on age 0. */
+ export const KEYS_STEP_TICKS = 4;
+ /**
+@@ -49,7 +50,7 @@ export const KEYS_HOLD_OVER_M = 0.008;
+ export const KEYS_CARRY_RISE_M = 0.03;
+ export const KEYS_WAY_RISE_M = 0.04;
+ /** B6020 (3), the trial: no rise on the reach. Read on scratch before the commit, seed 3: with the 40 mm rise the hold's whole steps grew from 52.62 to 68.90 mm along the reach (the arc's share); the straight way is 9 even steps. */
+-export const KEYS_REACH_RISE_M = 0;
++export const KEYS_REACH_RISE_M = TRY === "rise" ? 0.04 : 0;
+ /** The ticks over which the arm comes in over the clip's pose and goes out again. */
+ export const KEYS_BLEND_TICKS = 10;
+ /** B5551 (1): turns of the arm alone after the wrist's guard has held, so the hold stands on the place again. */
+@@ -68,7 +69,7 @@ export interface KeysMove {
+ 
+ const way = (a: Vec3, b: Vec3, u: number, riseM: number): Vec3 => {
+   // B6020 (3): evenly along the way (no ease), so each whole step is the same share of it.
+-  const e = u <= 0 ? 0 : u >= 1 ? 1 : u;
++  const e = u <= 0 ? 0 : u >= 1 ? 1 : TRY === "ease" ? u * u * (3 - 2 * u) : u;
+   return [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e + Math.sin(Math.PI * e) * riseM, a[2] + (b[2] - a[2]) * e];
+ };
+ 
+@@ -145,7 +146,12 @@ export const keysPlanAt = (move: Readonly<KeysMove>, tick: number, restShoulder:
+     leanRad = needB * armWeight;
+   }
+   // B6020 (4): CARRYING from one whole step before the touch to the let go (the drawer's lift of the serving hand is left out).
+-  const carrying = age >= KEYS_TICKS.touch - KEYS_STEP_TICKS && age <= KEYS_TICKS.letGo;
++  let carrying = age >= KEYS_TICKS.touch - KEYS_STEP_TICKS && age <= KEYS_TICKS.letGo;
++  const sm = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
++  const oldW = Math.min(sm(age / KEYS_BLEND_TICKS), sm((KEYS_TICKS.rest - age) / KEYS_BLEND_TICKS));
++  if (TRY === "markoff") carrying = false;
++  if (TRY === "oldlean") leanRad = needAt(target[0], target[1], target[2]) * oldW;
++  if (TRY === "weight") armWeight = oldW;
+   return { phase: "sliding", side: "R", target, armWeight, leanRad, carrying, underTable: false };
+ };
+ 
+@@ -235,7 +241,7 @@ export const keysHandOver = (
+   // B6020 (3): THE ELBOW COMES IN BY THE WEIGHT. `clipElbow` is the clip's elbow from the clip's shoulder. The whole
+   // arm is turned about the line shoulder to wrist from the side the rig gave the elbow toward the clip's side, by
+   // (1 - weight) of the angle between them (the wrist stands on that line and does not move).
+-  if (clipElbow && weight < 1 - 1e-6) {
++  if (clipElbow && weight < 1 - 1e-6 && TRY !== "noswivel") {
+     upper.getWorldPosition(_hS);
+     fore.getWorldPosition(_hE);
+     hand.getWorldPosition(_hB);
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 76e302b26f..6d781b9c57 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -2379,12 +2379,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         const wx = servePlan.target[0] + (_kClipHold.x - _kLeanHold.x) * (1 - kw);
+         const wy = servePlan.target[1] + (_kClipHold.y - _kLeanHold.y) * (1 - kw);
+         const wz = servePlan.target[2] + (_kClipHold.z - _kLeanHold.z) * (1 - kw);
++        const TRYP = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.KEYS_TRY === "place";
++        const wx2 = TRYP ? _kClipHold.x + (servePlan.target[0] - _kClipHold.x) * kw : wx;
++        const wy2 = TRYP ? _kClipHold.y + (servePlan.target[1] - _kClipHold.y) * kw : wy;
++        const wz2 = TRYP ? _kClipHold.z + (servePlan.target[2] - _kClipHold.z) * kw : wz;
+         keysForeR.getWorldPosition(_kClipHold);
+         const clipElbow: [number, number, number] = [_kClipHold.x - _kSh.x, _kClipHold.y - _kSh.y, _kClipHold.z - _kSh.z];
+         serveRig.applyArm(servePlan, () => wristGuard.apply());
+         root.updateMatrixWorld(true);
+         // B5551 (1), scratch: the wrist's guard holds after the hand is levelled; the arm alone is turned after it.
+-        keysHandOver(keysUpperR, keysForeR, keysHandR, keysCupR, body.holds.R, wx, wy, wz, wx - _kSh.x, wz - _kSh.z, kw, () => wristGuard.apply(), clipElbow);
++        keysHandOver(keysUpperR, keysForeR, keysHandR, keysCupR, body.holds.R, wx2, wy2, wz2, wx2 - _kSh.x, wz2 - _kSh.z, kw, () => wristGuard.apply(), clipElbow);
+         root.updateMatrixWorld(true);
+       } else {
+         serveRig.applyArm(servePlan, () => wristGuard.apply());
