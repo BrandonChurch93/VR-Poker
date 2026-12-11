@@ -86,3 +86,17 @@ and does not in the trial's.
 - Time: the group about 12.5 minutes each, read one after the other, nothing beside.
 
 Set right before the build: the rows with no call are 24 (6, 7, 7 and 4), not 26 as first written here.
+
+## After the first print (E over, 30d66377), before the second run: what the first found, and the forecast for E under
+
+MEASURED on 30d66377 (group, clean, read alone): 4 failed, 1,056 passed, 1 expected fail of 1,061 (e6404835: 1 failed,
+1,059 passed). Red as forecast: the two first-place rows of tests/table.serve.places (dice, quarters). Red on the base
+too: tests/table.keysend WON seed 5 K2. RED NOT FORECAST: tests/table.takeoff "let go by a hand over each of the 17
+items Sal has touched ...", at "dice, keys: on a way after the lift" (the keys are still on the dice at the lift at the
+dice's new first place; on the base they are not). Cause NOT READ. The five files named above: 0 more.
+Bar 1 by its letter is NOT MET: 2 lines of src/scenes/table open src/hands on the base (index.ts and peanut.ts,
+handsTuning); the trial adds 0. Not reworded.
+
+Forecast for the group on E under: 5 failed (the four of E over and the flare's rule E row of
+tests/table.serve.places), 1,055 passed; at the most 8 failed, the flare's new first place being new to every row.
+The takeoff row red again at the dice; what it says of the quarters and the flare stays unread behind it.
