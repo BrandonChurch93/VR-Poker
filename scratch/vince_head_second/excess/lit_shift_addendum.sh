@@ -7,6 +7,7 @@ A=/tmp/vh/u1/lsc_rough.out; B=/tmp/vh/u1/lsc_film.out; bad=0
 chk () { f=$1; shift; for n in "$@"; do grep -qF -- "$n" $f || { echo "NOT FOUND in $f: $n"; bad=1; }; done; }
 chk $A "lit Lum  60.. 69:   137 px | lit q 17.8 | unlit q 18.3 | lit less unlit -0.7 |" "lit Lum 160..169:  2298 px | lit q 8.3 | unlit q 15.7 | lit less unlit -7.4 |" "OVER (rows 1 to 84 px over the line, px wholly showing skin of its own paint): 13499 px | the middle of: the lit q 10.7, the unlit q 16.2, the lit q less the unlit q -5.4, the lit Lum 131.9" "UNDER (rows 13 to 78 px under the line, px wholly showing skin of its own paint): 11220 px | the middle of: the lit q 12.5, the unlit q 15.8, the lit q less the unlit q -3.5, the lit Lum 98.8" "BEHIND (rows 12 over to 12 under, px with 33 or more samples of skin behind the lips, its own paint): 1287 px | the middle of: the lit q 16.4, the unlit q 18.8, the lit q less the unlit q -1.4, the lit Lum 74.1" "peak memory 1230 MB"
 chk $B "lit Lum  60.. 69:   173 px | lit q 16.8 | unlit q 17.7 | lit less unlit -0.9 |" "lit Lum 160..169:  1645 px | lit q 8.4 | unlit q 15.8 | lit less unlit -7.4 |" "OVER (rows 1 to 84 px over the line, px wholly showing skin of its own paint): 14134 px | the middle of: the lit q 10.9, the unlit q 16.2, the lit q less the unlit q -5.2, the lit Lum 129.1" "UNDER (rows 13 to 78 px under the line, px wholly showing skin of its own paint): 11220 px | the middle of: the lit q 12.4, the unlit q 15.7, the lit q less the unlit q -3.5, the lit Lum 97.6" "BEHIND (rows 12 over to 12 under, px with 33 or more samples of skin behind the lips, its own paint): 704 px | the middle of: the lit q 16.6, the unlit q 19.3, the lit q less the unlit q -3.0, the lit Lum 98.2" "peak memory 1334 MB"
+chk /tmp/vh/excess/not_met_table.line_kinds.print.txt "the lit still's Lum goes from 97.1 to 64.1 on rough and from 107.8 to 67.2 on film"
 [ $bad = 0 ] || exit 1
 tab () { awk -v T="$2" '
 /^===== / { s = ($0 ~ / OVER \(/) ? "OVER" : (($0 ~ / UNDER \(/) ? "UNDER" : "BEHIND") }
@@ -46,8 +47,9 @@ $(tab $B film)
 4. So, by the kept still and the head's file alone: how far the lit still's q stands under its own unlit q goes with the lit still's Lum, in the
    set over the line, in the set under it and on the skin behind the lips, by the numbers of the awk table. That stands beside addenda R, S and T:
    the red band the lit still carries over the line is not in the head's picture and not in the point colour, and lies in rows where the lit
-   still's Lum is low (addendum T's Lum row). WHY the page's drawing takes more q from a px of greater Lum is NOT read: the page's light and its
+   still's Lum, by addendum T's word 5, goes from 97.1 to 64.1 on rough and from 107.8 to 67.2 on film over the 12 rows over the line. WHY the page's drawing takes more q from a px of greater Lum is NOT read: the page's light and its
    last colour step are not opened by this read; UNKNOWN. That this is the cause of line 11's number is NOT read: line 11's reader of record reads
    the seat view by its own rule, and this read is of the close view. Line 11 stays NOT MET by name on placed film and placed rough. What follows
    is the lead's to rule; the ladder of the line's paint is closed (B5985 (1)).
+   (SECOND FORM of this writer: word 4's Lum given in numbers before any print of it was pushed; no number changed, nothing run again.)
 TXT
