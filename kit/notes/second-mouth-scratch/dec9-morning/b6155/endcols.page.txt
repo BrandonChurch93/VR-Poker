@@ -1,0 +1,24 @@
+endcols PAGE, written 4:45:37 AM MT Dec 11 (clock read). The 7 px of film row 1 that lie inside the outline's run, and the outline's two end
+columns (film row 13). Read from kept lines only: no tool run, nothing made, nothing drawn, no knob stepped, no test changed.
+
+RED FIRST: film rows 1 (33 px) and 13 (0.076, 0.096, 0.828) stay RED on bcbbbe7c. This page closes nothing and offers no mend.
+
+C1 MEASURED (sed -n 21p and 22p of /tmp/l99/page_c101.film.log; the test's copy lines 464, 516). The 7 px are page x 774, y 541 to 545, and
+   page x 905, y 548 and 549. Each is in the outline: tooth at half or more. Each is named skin by the parts' picture: skin and hollow
+   together at half or more. Both hold at once only where the tooth has about half the px and skin or hollow the other half.
+   So the 7 are px the tooth half covers: the row's own rim at its two end columns.
+C2 MEASURED before (a14 A3; r13out.out lines 4 and 37), by files: at x 774 the tooth holds 2, 2, 1, 0, 0 of 4 places at those 5 px, the rest
+   hollow; at x 905 the tooth holds 4 of 4 at y 548 and 0 of 4 at y 549, the rest hollow. My reader and the page part by 1 or 2 places of 4
+   at 4 of the 7 px: inside my reader's room of 1 px. Which the other half is on the page, hollow or skin: UNKNOWN; by files hollow.
+C3 STATED by me from C1: at these 7 px a tooth and what lies beside it share one px, and the px reads between the two. I reckon no Lum.
+   Whether a paint of mine adds to it there: UNKNOWN.
+C4 MEASURED (the kept log's lines 21, 59, 62). The outline runs page x 774 to 905; the row as lit runs 775 to 904. The end column x 774 is 11
+   px tall in the outline (y 535 to 545) with no px at Lum 90 or more; x 905 is 16 px tall (y 534 to 549) with none. The lit row's own end
+   columns, x 775 and 904, are 11 and 9 px.
+C5 By files (r13out.out lines 4, 37): at x 774 the tooth holds 19 of 52 places, the hollow 33; at x 905 the tooth holds 63 of 72, the hollow 8,
+   skin 1. So the left end column is mostly hollow by files and the right end column mostly tooth, yet neither is lit on the page.
+   Why the right one is not lit: UNKNOWN. My ends paint stands there (r1top T2 gives it 4 to 7 px further in, 0.24 to 0.25 with the top
+   paint); the lamps stand there too. I reckon no Lum from a paint and step no knob.
+C6 What this bears on. Row 13 asks a lit row at least 8.3 px narrower (Mail 428). The two end columns are 2 px of that already and are not
+   counted lit. Row 1 counts 7 px here that are the rim's half px. Neither is met by this; no trial is opened.
+UNKNOWN: the shares px by px on the page (the one read on b6155/toprow.paper.txt, Q5, would print them; it draws; not run); why x 905 is not lit.
