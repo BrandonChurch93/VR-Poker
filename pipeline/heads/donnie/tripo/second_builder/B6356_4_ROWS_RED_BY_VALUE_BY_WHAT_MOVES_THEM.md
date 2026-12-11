@@ -2061,7 +2061,7 @@ RUN (1:34 PM MT). MEASURED by file, the standing pair, the head's draw:
 | ... of points used by skin rows only | 0 of 10,115 | 5 of 3,761 |
 | ... of points used by both kinds | 0 of 783 | 0 of 585 |
 | Lining rows with all 3 points under 0.1 | 2,231 of 7,856 | 442 of 4,650 |
-| Skin rows (with texels) with all 3 under 0.1 | 0 of 18,675 | 3 of 7,238 |
+| Skin rows (with texels) with all 3 under 0.1 | 0 of 18,675 | 3 of 7,241 |
 
 FORECAST, two lines MISSED: I wrote over nine in ten of the
 lining's own points read under 0.1; it is 50.4 in 100 on film and
@@ -2073,3 +2073,9 @@ three points read under 0.1 (5 points); film carries none. Where
 they stand: not read yet.
 It does not say what the page draws. Nothing is changed.
 Records: b6437/points_own_colour_by_row_kind.{film,rough}.json.
+
+MISS, a wrong number in a pushed paper (the twenty-third, 1:35 PM MT):
+the table above said rough's skin rows "3 of 7,238". 7,238 is the
+count with no such point; the rows are 7,241 (3 + 7,238, added by
+tool; the file's trianglesThatOwnTexels). Set right in the table;
+it stood 1 minute and was in no mail.

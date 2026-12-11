@@ -78,6 +78,12 @@ points to a block at its foot. Nothing is built.
     to 57 (I wrote over 60). (c) Forecast missed on rough's skin:
     35 of its 51 dark px stand on points whose own colour reads
     under 0.1 (I wrote 0.9 or over).
+18. Added 1:35 PM MT: two forecast lines missed on the points'
+    colour by file (I wrote over nine in ten of the lining's own
+    points under 0.1: film 50.4 in 100, rough 5.8; and a split
+    rim: none). The twenty-third wrong word: "3 of 7,238" skin
+    rows on rough; it is 3 of 7,241. Set right in 1 minute, in no
+    mail.
 
 ## The 169 rows red by value on the standing folder
 
@@ -289,6 +295,9 @@ moved (B6402 (4)); the classes above stand as they were.
   of the band's 146. Whether the page's material multiplies by it
   is STATED of the format, not measured on the page. No points'
   colour is changed; nothing is offered as a trial.
+- By file (1:35 PM MT): points under 0.1: film 2,450 of 15,756,
+  all used by lining rows only; rough 141 of 6,677: 136 the
+  lining's own, 5 the skin's own, on 3 skin rows with texels.
 - Eyes' discs' hue 2 (rough): the file before commit 08250668e
   reads 0.3 deg from F3's, the file at it 60.5 (read 2).
 
