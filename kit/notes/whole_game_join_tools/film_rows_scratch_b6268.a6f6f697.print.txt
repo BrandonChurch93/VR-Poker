@@ -58,3 +58,23 @@ PART 2, B6268 (5), PAPER, NO RUN: WHAT A PLAYER SEES ON FILM WHILE THE TURNS GAT
    - px that differ between turns in play, where hands, smoke, the fan and the light move within the shutter (my read is at rest);
    - whether a headset's browser ever shows a live film page outside a session (the default is rough; a session is one sample by its own road);
    - whether the eye takes way 1's gathering as flicker at 3.75 a second: not a thing I measure.
+
+PART 3, B6280: THE STILL LAID INTO THE SCRATCH DIST, THEN ROW C AGAIN AND THE ROWS LEFT. WORDS AND FORECAST BEFORE THE BUILD (written after my clock read of 8:38:57 AM MT; disk 1,907 MB free, MEASURED; main checkout at 0743e0b4, status 0, 0 browser, 0 runner)
+ B6280 (3), BY FILE, NO RUN: does the page of row A or of row B ask for the still?
+   The plain page asks for ./lobby-still.json at its first load (src/ui/page/page.ts line 78, fetch(LOBBY_STILL_META)) and sets the picture ./lobby-still.png (src/ui/page/still.ts line 44). Both rows open the plain page, so both rows' pages ask for the still.
+   Row B (tests/page.b4797-uploads.test.ts) serves the folder dist (lines 130, 279 to 283: distForThisTree, then its own server over dist). On the dist without the still its page got 404 for both; the row does not judge failed asks. It is read again on the new dist.
+   Row A (tests/page.firstframe.test.ts) does NOT serve dist: it starts a Vite dev server over the source tree (lines 103 to 108, createServer of vite); the folder public holds assets, audio, baked, faces, models and no lobby-still file (ls public). So its page's ask for the still gets no file on any dist, the old one or the new one: STATED by file, not read. By the lead's word (the page asks: read again) it is read again, last; the new dist changes nothing it is served, by file.
+ B6280 (4), THE SECONDS SET SIDE BY SIDE IN PART 1, EACH WITH ITS MACHINE AND ITS DIST:
+   170.2 s (row A) and 44.0 s (row B): MY machine (4 processors, software drawing), the scratch a6f6f697, my dist of it built with VRP_SKIP_LOBBY_STILL=1 (row A by a dev server, no dist). 170.2 s is the whole file's time in tests with its setup; 44.0 s is the row's own time.
+   117.6 s and 322.3 s: the THIRD READER'S machine, the tip 0743e0b4, his dist (whether it holds the still: UNKNOWN to me), each the row's own time in his whole. STATED to me.
+   These are not a baseline for the trial: another machine and another dist. A tip number of MY OWN for row A, B, C, D, E, F or G: UNKNOWN (none read; not read without the lead's word). The one row with a tip number of my own is H, the film reload row: 64.57 and 64.53 s on the tip by my two readers, 5.33 to 6.19 s on the scratch.
+ THE BUILD: one build of the scratch a6f6f697 with the lobby still (npm run build, no VRP_SKIP_LOBBY_STILL), from the commit with status 0; the tip dist set aside in /tmp and moved back after, never built again.
+   Forecast: 60 to 150 s (the still is one capture frame under software drawing; my first build of the scratch with the still was not timed: UNKNOWN). Disk while the scratch dist stands: 1,620 to 1,660 MB (it was 1,658 MB with the still in at 7:57 AM MT), above the floor of 1,500 MB for a run and of 1,100 MB for a still. If it reads under 1,500 MB no row is begun.
+ THE ROWS, one process at a time, 10 s between, in this order, none begun if its cost would end after 9:05 AM MT:
+   C (cost: 61 s to its fall on my machine; whole UNKNOWN, taken as up to 191 s): forecast GREEN, weakly. Its own line before the fall gave first load and reload alike (54 asks, 125.09 MB, 138 picture decodes, 90 programs), but bars 3 to 5 were not reached.
+   D, E (cost on my machine UNKNOWN, taken as 207 s): forecast GREEN both.
+   F (the B4478 row, of the class red by turns; taken as 99 s): forecast GREEN more likely than not; a red would be the trial's (the thread holds about 0.35 s in a sample).
+   G (the B4561 row, of the class red by turns; taken as 229 s): forecast RED on film, likely, the trial's own (compileRest waits for the lobby's sixteenth sample).
+   B again (48 s on my machine): forecast GREEN.
+   A again (171 s on my machine): forecast GREEN.
+   A red in C, D, E, A or B stops the rows after it and is mailed at once. A red in F or G that I forecast (G) is written and the rows go on; a red in F is mailed at once.
