@@ -1,0 +1,45 @@
+commit f2d6ef892d44c563042466ac474ca5a211eb84b1, changes 0, START 1:25:55 AM
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/wt[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/table.carryfan.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 4658[2mms[22m[39m
+[31m     [31m×[31m rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own[39m[33m 1706[2mms[22m[39m
+[31m     [31m×[31m film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own[39m[33m 2951[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/table.carryfan.test.ts[2m > [22mthe table carries each man's fan of the game's cards in his left hand[2m > [22mrough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+[31m[1mAssertionError[22m: rough Vince fold.1@16: card.0 is 0.667 of its way from row to hand, mm: expected 20.312593360648588 to be less than 0.01[39m
+[36m [2m❯[22m tests/table.carryfan.test.ts:[2m126:135[22m[39m
+    [90m124|[39m                 [35mconst[39m inHand [33m=[39m [34mfanCardPose[39m(hold[33m,[39m i[33m,[39m cards[33m.[39mlength)[33m;[39m
+    [90m125|[39m                 const want = [0, 1, 2].map((a) => row.p[a]! + (inHand.…
+    [90m126|[39m                 expect(dist3(drawn(t.id).p, want) * 1000, `${label}: $…
+    [90m   |[39m                                                                                                                                       [31m^[39m
+    [90m127|[39m               })[33m;[39m
+    [90m128|[39m               [35mreturn[39m[33m;[39m
+[90m [2m❯[22m check tests/table.carryfan.test.ts:[2m122:21[22m[39m
+[90m [2m❯[22m tests/table.carryfan.test.ts:[2m155:95[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/table.carryfan.test.ts[2m > [22mthe table carries each man's fan of the game's cards in his left hand[2m > [22mfilm: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+[31m[1mAssertionError[22m: film Vince fold.1@16: card.0 is 0.667 of its way from row to hand, mm: expected 20.312593360648588 to be less than 0.01[39m
+[36m [2m❯[22m tests/table.carryfan.test.ts:[2m126:135[22m[39m
+    [90m124|[39m                 [35mconst[39m inHand [33m=[39m [34mfanCardPose[39m(hold[33m,[39m i[33m,[39m cards[33m.[39mlength)[33m;[39m
+    [90m125|[39m                 const want = [0, 1, 2].map((a) => row.p[a]! + (inHand.…
+    [90m126|[39m                 expect(dist3(drawn(t.id).p, want) * 1000, `${label}: $…
+    [90m   |[39m                                                                                                                                       [31m^[39m
+    [90m127|[39m               })[33m;[39m
+    [90m128|[39m               [35mreturn[39m[33m;[39m
+[90m [2m❯[22m check tests/table.carryfan.test.ts:[2m122:21[22m[39m
+[90m [2m❯[22m tests/table.carryfan.test.ts:[2m155:95[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m   Start at [22m 08:25:56
+[2m   Duration [22m 6.27s[2m (transform 1.66s, setup 0ms, import 1.44s, tests 4.66s, environment 0ms)[22m
+
+EXIT 1 END 1:26:03 AM

@@ -1,0 +1,13 @@
+commit 03769158e7b1f101f42233b287589b21fed1914e, changes 0, START 1:22:52 AM
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/wt[39m
+
+[90mstdout[2m | tests/table.keysask.test.ts[2m > [22m[2mthe taken keys' place is asked again through the dealer's "take the keys" (B6039 (5), way A)[2m > [22m[2mA-1, AS IF, night.first, seed 14, tick 6,000, his action 42 ticks after and 28 long: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot
+[22m[39mMEASURED seed 14, as if keys_lost on tick 6000: the way begins on tick 6052 to (-119.9, -450.1), 0.0 mm from the place kept on the asked tick; money 36.8 mm (roll.Sal.0); a card or the deck 27.3 mm; the felt's edge 5.7 mm
+
+[90mstdout[2m | tests/table.keysask.test.ts[2m > [22m[2mthe taken keys' place is asked again through the dealer's "take the keys" (B6039 (5), way A)[2m > [22m[2mA-2, AS IF, night.first, seed 1987, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot
+[22m[39mMEASURED seed 1987, to tick 122309, keys_lost never: 61 asks, 122 ways begun of 122, none begun 0; money under 60 mm on 0, the least 61.4 mm (tick 2000, his action 2 after and 72 long, roll.Sal.0); the place moved after the asked tick on 0, at the most 0.0 mm; no bar: a card or the deck at the least 8.4 mm, the felt's edge 4.8 mm
+
+Terminated                 npx vitest run --project unit --project nights tests/table.keysask.test.ts 2>&1
+EXIT 143 END 1:23:40 AM
+STOPPED by hand on reading B6097 (6), 1:23:42 AM; the run is not whole

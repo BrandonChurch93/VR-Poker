@@ -1,0 +1,43 @@
+commit f2d6ef892d44c563042466ac474ca5a211eb84b1, a probe: the file with its standing way line set aside
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/wt[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/zz_carrytwo.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 4916[2mms[22m[39m
+[31m     [31m×[31m rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own[39m[33m 2008[2mms[22m[39m
+[31m     [31m×[31m film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own[39m[33m 2906[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/zz_carrytwo.test.ts[2m > [22mthe table carries each man's fan of the game's cards in his left hand[2m > [22mrough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+[31m[1mAssertionError[22m: rough Vince fold.1@16, the laying tick: card.0 is at its place in his hand, mm: expected 19.64974507959213 to be less than 0.01[39m
+[36m [2m❯[22m tests/zz_carrytwo.test.ts:[2m175:162[22m[39m
+    [90m173|[39m                 const hold = fanHoldOf(who, holdPose(held.man.body.hol…
+    [90m174|[39m                 hand[33m.[39m[34mforEach[39m((t[33m,[39m i) [33m=>[39m {
+    [90m175|[39m                   expect(dist3(drawn(t.id).p, fanCardPose(hold, i, han…
+    [90m   |[39m                                                                                                                                                                  [31m^[39m
+    [90m176|[39m                 })[33m;[39m
+    [90m177|[39m                 [90m// The FAN_WAY_TICKS-th tick after the laying tick.[39m
+[90m [2m❯[22m tests/zz_carrytwo.test.ts:[2m174:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/zz_carrytwo.test.ts[2m > [22mthe table carries each man's fan of the game's cards in his left hand[2m > [22mfilm: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+[31m[1mAssertionError[22m: film Vince fold.1@16, the laying tick: card.0 is at its place in his hand, mm: expected 19.64974507959213 to be less than 0.01[39m
+[36m [2m❯[22m tests/zz_carrytwo.test.ts:[2m175:162[22m[39m
+    [90m173|[39m                 const hold = fanHoldOf(who, holdPose(held.man.body.hol…
+    [90m174|[39m                 hand[33m.[39m[34mforEach[39m((t[33m,[39m i) [33m=>[39m {
+    [90m175|[39m                   expect(dist3(drawn(t.id).p, fanCardPose(hold, i, han…
+    [90m   |[39m                                                                                                                                                                  [31m^[39m
+    [90m176|[39m                 })[33m;[39m
+    [90m177|[39m                 [90m// The FAN_WAY_TICKS-th tick after the laying tick.[39m
+[90m [2m❯[22m tests/zz_carrytwo.test.ts:[2m174:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m   Start at [22m 08:26:03
+[2m   Duration [22m 6.54s[2m (transform 1.69s, setup 0ms, import 1.42s, tests 4.92s, environment 0ms)[22m
+
+EXIT 1
