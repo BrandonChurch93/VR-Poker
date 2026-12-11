@@ -1,0 +1,94 @@
+CHECK 1, seen first: c105 prints 16 rows, 8 failed and 8 passed; rows whose mark differs from c104: 0. CHECK HOLDS.
+CHECK 2, seen first: c104's own line prints again in c105's log letter for letter: yes. CHECK HOLDS.
+lines of c105 in the log: 1 (the first is read)
+head line: draws under the mount: eyeball_L<donnie_head (864 triangles, 0 over the two rows, side 2); eyeball_R<donnie_head (864 triangles, 0 over the two rows, side 2); hair<donnie_head (20576 triangles, 34 over the two rows, side 2); head<donnie_head (22333 triangles, 64 over the two rows, side 0); teeth_upper<donnie_head (1452 triangles, 0 over the two rows, side 0); teeth_lower<donnie_head (1452 triangles, 116 over the two rows, side 0); rows y 598 and 599 of the picture, columns x 823 to 857
+px read: 70
+CHECK 3, seen first: px whose top as drawn is the head's all-skin triangle but whose face reads back: 0. CHECK HOLDS.
+ROW y 155 of the box (35 px):
+  on top as the card draws it:
+    teeth_lower<donnie_head: 32 px (x 183 to 214); face front; depth 1155.7 to 1158.4 mm; the parts' picture R 162/168/213 G 219/220/220 B 219/219/219 (least/mean/most), code 7 at 32, flat white (239 219 219 within 2) at 0, flat cyan (R under 20, G and B over 200) at 0; lit Lum 195.2; paint Lum 218.9; outline 0; the next as drawn: head<donnie_head 333 32, 18.4 to 20.8 mm behind
+    head<donnie_head 000: 3 px (x 181 to 215); face front; depth 1141.3 to 1141.5 mm; the parts' picture R 221/222/224 G 219/219/219 B 219/219/219 (least/mean/most), code 7 at 3, flat white (239 219 219 within 2) at 0, flat cyan (R under 20, G and B over 200) at 0; lit Lum 185.8; paint Lum 196.3; outline 0; the next as drawn: teeth_lower<donnie_head 3, 16.1 to 17.0 mm behind
+  nearest, either face:
+    teeth_lower<donnie_head: 32 px (x 183 to 214); face front; depth 1155.7 to 1158.4 mm; the parts' picture R 162/168/213 G 219/220/220 B 219/219/219 (least/mean/most), code 7 at 32, flat white (239 219 219 within 2) at 0, flat cyan (R under 20, G and B over 200) at 0; lit Lum 195.2; paint Lum 218.9; outline 0
+    head<donnie_head 000: 3 px (x 181 to 215); face front; depth 1141.3 to 1141.5 mm; the parts' picture R 221/222/224 G 219/219/219 B 219/219/219 (least/mean/most), code 7 at 3, flat white (239 219 219 within 2) at 0, flat cyan (R under 20, G and B over 200) at 0; lit Lum 185.8; paint Lum 196.3; outline 0
+  the row whole: lit Lum 194.4, paint Lum 217.0 (c104 printed the row's means by the same weights)
+ROW y 156 of the box (35 px):
+  on top as the card draws it:
+    teeth_lower<donnie_head: 18 px (x 190 to 207); face front; depth 1155.7 to 1157.3 mm; the parts' picture R 162/175/213 G 219/220/220 B 219/219/219 (least/mean/most), code 7 at 18, flat white (239 219 219 within 2) at 0, flat cyan (R under 20, G and B over 200) at 0; lit Lum 194.8; paint Lum 217.5; outline 0; the next as drawn: head<donnie_head 333 18, 19.2 to 20.9 mm behind
+    head<donnie_head 000: 17 px (x 181 to 215); face front; depth 1141.2 to 1141.6 mm; the parts' picture R 221/234/239 G 219/219/219 B 219/219/219 (least/mean/most), code 7 at 17, flat white (239 219 219 within 2) at 10, flat cyan (R under 20, G and B over 200) at 0; lit Lum 165.4; paint Lum 159.7; outline 0; the next as drawn: teeth_lower<donnie_head 17, 14.6 to 17.1 mm behind
+  nearest, either face:
+    teeth_lower<donnie_head: 18 px (x 190 to 207); face front; depth 1155.7 to 1157.3 mm; the parts' picture R 162/175/213 G 219/220/220 B 219/219/219 (least/mean/most), code 7 at 18, flat white (239 219 219 within 2) at 0, flat cyan (R under 20, G and B over 200) at 0; lit Lum 194.8; paint Lum 217.5; outline 0
+    head<donnie_head 000: 16 px (x 181 to 215); face front; depth 1141.2 to 1141.6 mm; the parts' picture R 221/235/239 G 219/219/219 B 219/219/219 (least/mean/most), code 7 at 16, flat white (239 219 219 within 2) at 10, flat cyan (R under 20, G and B over 200) at 0; lit Lum 163.9; paint Lum 157.3; outline 0
+    head<donnie_head 555: 1 px (x 189 to 189); face back; depth 1141.5 to 1141.5 mm; the parts' picture R 221/221/221 G 219/219/219 B 219/219/219 (least/mean/most), code 7 at 1, flat white (239 219 219 within 2) at 0, flat cyan (R under 20, G and B over 200) at 0; lit Lum 189.3; paint Lum 197.4; outline 0
+  the row whole: lit Lum 180.5, paint Lum 189.4 (c104 printed the row's means by the same weights)
+THE PX, one by one (x,y of the box: parts; lit; paint; as drawn; next):
+  181,155: 224 219 219; 238 176 149; 230 184 179; head<donnie_head 000 front 1141.5; teeth_lower<donnie_head 1157.9
+  182,155: 221 219 219; 238 181 154; 230 189 185; head<donnie_head 000 front 1141.5; teeth_lower<donnie_head 1157.6
+  183,155: 208 219 219; 235 189 164; 232 202 198; teeth_lower<donnie_head front 1157.4; head<donnie_head 333 1177.1
+  184,155: 182 220 219; 231 195 171; 235 213 209; teeth_lower<donnie_head front 1157.3; head<donnie_head 333 1177.0
+  185,155: 182 220 219; 226 188 162; 235 213 209; teeth_lower<donnie_head front 1157.3; head<donnie_head 333 1176.9
+  186,155: 162 220 219; 201 168 138; 237 216 213; teeth_lower<donnie_head front 1157.6; head<donnie_head 333 1176.8
+  187,155: 162 220 219; 203 170 141; 237 216 213; teeth_lower<donnie_head front 1158.4; head<donnie_head 333 1176.8
+  188,155: 162 220 219; 230 200 177; 237 216 213; teeth_lower<donnie_head front 1156.5; head<donnie_head 333 1176.8
+  189,155: 162 220 219; 233 203 182; 237 216 213; teeth_lower<donnie_head front 1156.2; head<donnie_head 333 1176.7
+  190,155: 162 220 219; 234 204 183; 237 216 213; teeth_lower<donnie_head front 1156.0; head<donnie_head 333 1176.7
+  191,155: 162 220 219; 234 204 182; 237 216 213; teeth_lower<donnie_head front 1155.9; head<donnie_head 333 1176.6
+  192,155: 162 220 219; 234 203 182; 237 216 213; teeth_lower<donnie_head front 1155.9; head<donnie_head 333 1176.6
+  193,155: 162 220 219; 233 203 182; 237 216 213; teeth_lower<donnie_head front 1155.8; head<donnie_head 333 1176.6
+  194,155: 162 220 219; 233 203 181; 237 216 213; teeth_lower<donnie_head front 1155.7; head<donnie_head 333 1176.5
+  195,155: 162 220 219; 228 197 173; 237 216 213; teeth_lower<donnie_head front 1155.8; head<donnie_head 333 1176.5
+  196,155: 162 220 219; 217 185 159; 237 216 213; teeth_lower<donnie_head front 1155.9; head<donnie_head 333 1176.4
+  197,155: 162 220 219; 183 150 120; 237 216 213; teeth_lower<donnie_head front 1156.5; head<donnie_head 333 1176.4
+  198,155: 162 220 219; 208 175 147; 236 216 213; teeth_lower<donnie_head front 1157.1; head<donnie_head 333 1176.4
+  199,155: 162 220 219; 227 195 171; 237 216 213; teeth_lower<donnie_head front 1156.3; head<donnie_head 333 1176.5
+  200,155: 162 220 219; 230 199 176; 237 216 213; teeth_lower<donnie_head front 1156.1; head<donnie_head 333 1176.6
+  201,155: 162 220 219; 230 199 176; 237 216 213; teeth_lower<donnie_head front 1156.0; head<donnie_head 333 1176.7
+  202,155: 162 220 219; 229 198 175; 237 216 213; teeth_lower<donnie_head front 1156.0; head<donnie_head 333 1176.7
+  203,155: 162 220 219; 228 197 174; 237 216 213; teeth_lower<donnie_head front 1156.1; head<donnie_head 333 1176.8
+  204,155: 162 220 219; 228 197 173; 237 216 213; teeth_lower<donnie_head front 1156.2; head<donnie_head 333 1176.8
+  205,155: 162 220 219; 227 196 172; 237 216 213; teeth_lower<donnie_head front 1156.3; head<donnie_head 333 1176.9
+  206,155: 162 220 219; 226 194 170; 237 216 213; teeth_lower<donnie_head front 1156.4; head<donnie_head 333 1176.9
+  207,155: 162 220 219; 216 183 156; 237 216 213; teeth_lower<donnie_head front 1156.7; head<donnie_head 333 1177.0
+  208,155: 162 220 219; 193 160 129; 237 216 213; teeth_lower<donnie_head front 1157.0; head<donnie_head 333 1177.0
+  209,155: 162 220 219; 210 177 149; 237 216 213; teeth_lower<donnie_head front 1158.1; head<donnie_head 333 1177.1
+  210,155: 162 220 219; 227 196 172; 237 216 213; teeth_lower<donnie_head front 1157.7; head<donnie_head 333 1177.1
+  211,155: 173 220 219; 228 195 171; 236 215 211; teeth_lower<donnie_head front 1157.6; head<donnie_head 333 1177.1
+  212,155: 182 220 219; 228 191 166; 236 213 209; teeth_lower<donnie_head front 1157.6; head<donnie_head 333 1177.2
+  213,155: 190 220 219; 227 186 160; 235 210 207; teeth_lower<donnie_head front 1157.8; head<donnie_head 333 1177.2
+  214,155: 213 219 219; 231 175 147; 232 199 194; teeth_lower<donnie_head front 1158.0; head<donnie_head 333 1177.3
+  215,155: 221 219 219; 233 167 139; 230 190 185; head<donnie_head 000 front 1141.3; teeth_lower<donnie_head 1158.3
+  181,156: 239 219 219; 243 137 108; 229 115 114; head<donnie_head 000 front 1141.4; teeth_lower<donnie_head 1157.8
+  182,156: 239 219 219; 244 138 109; 229 115 114; head<donnie_head 000 front 1141.5; teeth_lower<donnie_head 1157.5
+  183,156: 239 219 219; 244 138 110; 229 115 114; head<donnie_head 000 front 1141.5; teeth_lower<donnie_head 1157.4
+  184,156: 239 219 219; 244 139 110; 229 115 114; head<donnie_head 000 front 1141.5; teeth_lower<donnie_head 1157.3
+  185,156: 239 219 219; 244 139 111; 229 115 114; head<donnie_head 000 front 1141.5; teeth_lower<donnie_head 1157.3
+  186,156: 235 219 219; 240 143 115; 228 148 145; head<donnie_head 000 front 1141.6; teeth_lower<donnie_head 1157.6
+  187,156: 230 219 219; 235 147 119; 229 169 165; head<donnie_head 000 front 1141.6; teeth_lower<donnie_head 1158.4
+  188,156: 224 219 219; 237 172 144; 229 184 179; head<donnie_head 000 front 1141.6; teeth_lower<donnie_head 1156.5
+  189,156: 221 219 219; 237 179 151; 230 189 185; head<donnie_head 000 front 1141.5; teeth_lower<donnie_head 1156.1
+  190,156: 208 219 219; 235 189 164; 232 202 198; teeth_lower<donnie_head front 1155.9; head<donnie_head 333 1176.7
+  191,156: 190 220 219; 234 197 174; 235 210 207; teeth_lower<donnie_head front 1155.9; head<donnie_head 333 1176.7
+  192,156: 182 220 219; 233 199 176; 235 213 209; teeth_lower<donnie_head front 1155.8; head<donnie_head 333 1176.7
+  193,156: 173 220 219; 233 200 178; 236 215 211; teeth_lower<donnie_head front 1155.7; head<donnie_head 333 1176.6
+  194,156: 162 220 219; 232 202 179; 237 216 213; teeth_lower<donnie_head front 1155.7; head<donnie_head 333 1176.6
+  195,156: 162 220 219; 227 195 171; 237 216 213; teeth_lower<donnie_head front 1155.8; head<donnie_head 333 1176.5
+  196,156: 162 220 219; 214 182 155; 237 216 213; teeth_lower<donnie_head front 1155.9; head<donnie_head 333 1176.5
+  197,156: 162 220 219; 176 143 113; 237 216 213; teeth_lower<donnie_head front 1156.5; head<donnie_head 333 1176.5
+  198,156: 162 220 219; 207 175 146; 236 216 212; teeth_lower<donnie_head front 1157.3; head<donnie_head 333 1176.5
+  199,156: 162 220 219; 225 193 169; 237 216 213; teeth_lower<donnie_head front 1156.3; head<donnie_head 333 1176.6
+  200,156: 162 220 219; 229 198 175; 237 216 213; teeth_lower<donnie_head front 1156.1; head<donnie_head 333 1176.6
+  201,156: 162 220 219; 229 198 174; 237 216 213; teeth_lower<donnie_head front 1155.9; head<donnie_head 333 1176.7
+  202,156: 162 220 219; 228 197 174; 237 216 213; teeth_lower<donnie_head front 1155.9; head<donnie_head 333 1176.8
+  203,156: 173 220 219; 228 195 170; 236 215 211; teeth_lower<donnie_head front 1156.0; head<donnie_head 333 1176.9
+  204,156: 182 220 219; 228 192 167; 235 213 209; teeth_lower<donnie_head front 1156.1; head<donnie_head 333 1176.9
+  205,156: 182 220 219; 228 191 166; 235 213 209; teeth_lower<donnie_head front 1156.2; head<donnie_head 333 1177.0
+  206,156: 190 220 219; 228 188 162; 235 210 207; teeth_lower<donnie_head front 1156.3; head<donnie_head 333 1177.0
+  207,156: 213 219 219; 228 168 140; 232 198 194; teeth_lower<donnie_head front 1156.6; head<donnie_head 333 1177.1
+  208,156: 221 219 219; 227 148 120; 230 190 185; head<donnie_head 000 front 1141.2; teeth_lower<donnie_head 1157.0
+  209,156: 227 219 219; 237 162 133; 229 177 173; head<donnie_head 000 front 1141.2; teeth_lower<donnie_head 1158.2
+  210,156: 233 219 219; 240 158 129; 229 161 157; head<donnie_head 000 front 1141.2; teeth_lower<donnie_head 1157.8
+  211,156: 237 219 219; 243 148 120; 229 135 133; head<donnie_head 000 front 1141.2; teeth_lower<donnie_head 1157.5
+  212,156: 239 219 219; 245 141 114; 230 117 118; head<donnie_head 000 front 1141.2; teeth_lower<donnie_head 1157.6
+  213,156: 239 219 219; 245 141 113; 231 118 117; head<donnie_head 000 front 1141.2; teeth_lower<donnie_head 1157.7
+  214,156: 239 219 219; 244 140 111; 230 118 117; head<donnie_head 000 front 1141.2; teeth_lower<donnie_head 1158.0
+  215,156: 239 219 219; 244 139 111; 230 117 116; head<donnie_head 000 front 1141.2; teeth_lower<donnie_head 1158.3

@@ -1,0 +1,52 @@
+Written 7:21:38 AM MT Dec 11 (clock read).
+c105, THE PAGE. Opened by B6240 (2). One film draw, the same page and pose as c104. Nothing made, nothing placed, no test changed.
+Labels: MEASURED = I ran it (command given). STATED = someone said it. UNKNOWN = no print says.
+
+RED AND MISSES FIRST
+- Film rows 1, 5, 7, 8, 9, 12 left, 13 and 15 are RED in c105 as in c104 (MEASURED, check 1 below). Nothing is placeable.
+- No forecast of c105 missed (K1 to K5 below).
+- A weakness of my own test, new by this print (MEASURED): at all 50 px where the lower teeth's node is on top, the parts'
+  picture reads R 162 to 213, G 219 to 220, B 219. That is code 7 by the test's cut at 127, the code of skin. Flat cyan (the
+  lower teeth's own colour) stands at 0 of the 50. Why R stands at 162 and not under 20 there: UNKNOWN.
+  Which rows of the test count the lower teeth by their cyan code: UNKNOWN, not read. No test is changed (B6025, B6155).
+
+MEASURED (python3 /tmp/l99/c105read.py /tmp/l99/page_c105.film.log /tmp/l99/page_c104.film.log > /tmp/l99/c105read.out)
+CHECKS, seen first:
+- Check 1 HOLDS: c105 prints 16 rows, 8 failed and 8 passed; rows whose mark differs from c104: 0.
+- Check 2 HOLDS: c104's own line prints again in c105's log letter for letter.
+- Check 3 HOLDS: px whose top as drawn is an all-skin triangle of the head with its face reading back: 0.
+THE DRAWS under the head's mount: eyeball_L, eyeball_R, hair, head (22,333 triangles), teeth_upper (1,452), teeth_lower (1,452).
+  Over the two rows: head 64 triangles, teeth_lower 116, hair 34, teeth_upper 0, the eyeballs 0.
+ROW y 155 of the box, x 181 to 215 (35 px), on top as the card draws it:
+- the lower teeth's node at 32 px (x 183 to 214), face front, 1,155.7 to 1,158.4 mm from the eye; lit Lum 195.2, paint Lum 218.9.
+  Next behind it: the head's tongue part (3, 3, 3) at 32 px, 18.4 to 20.8 mm behind.
+- the head's skin (parts 0, 0, 0) at 3 px (x 181, 182, 215), face front, 1,141.3 to 1,141.5 mm; lit 185.8, paint 196.3.
+  Next behind it: the lower teeth's node, 16.1 to 17.0 mm behind.
+ROW y 156 of the box (35 px), on top as the card draws it:
+- the lower teeth's node at 18 px (x 190 to 207), face front, 1,155.7 to 1,157.3 mm; lit Lum 194.8, paint Lum 217.5.
+- the head's skin (0, 0, 0) at 17 px (the two sides), face front, 1,141.2 to 1,141.6 mm; lit 165.4, paint 159.7.
+  The parts' picture is flat white (239 219 219) at 10 of these 17 and R 221 or over, short of flat white, at the other 7.
+- nearest of either face differs from the top as drawn at 1 px (x 189): a back face of the head's hollow part (5, 5, 5).
+THE ROWS WHOLE: y 155 lit 194.4, paint 217.0; y 156 lit 180.5, paint 189.4. The same numbers as c104 printed.
+THE DRAW: 654 s (7:07:26 AM to 7:18:20 AM MT by the chain's clock reads); lowest free disk 3,184 MB at 7:10:40 AM.
+
+FORECAST AGAINST PRINT (words pushed 7:07:26 AM, before the run)
+- K1 the three checks hold: HELD.
+- K2 lower teeth's node on top at 28 or more of 35 at y 155, at 15 to 28 at y 156, the rest lip skin: HELD (32; 18; rest skin 3 and 17).
+- K3 paint over Lum 200 there, parts' picture not flat cyan, likely not flat white: HELD (218.9 and 217.5; cyan 0 of 50; white 0 of 50).
+- K4 (only if flat white there): not met with, the parts' picture is not flat white there.
+- K5 630 to 665 s, lowest disk 3,180 to 3,190 MB: HELD (654 s; 3,184 MB).
+
+WHAT THE PRINT ANSWERS
+- What is drawn at y 155 and 156 of the box in the band's columns: the lower teeth's node, front face, 14.6 to 17.1 mm behind
+  the lip's skin, at 32 and 18 of 35 px. The rest is the head's skin. No hair, no upper teeth, no eyeball.
+- rows155b's count by the file (34 and 23) stood 2 and 5 px over the draw's (32 and 18). rows155b's check B failed all the same.
+- The lip's top band (y 160 to 167) lies 4 rows and more under the lowest row with a lower tooth px (y 156).
+STILL UNKNOWN: why the parts' picture reads R 162 over the lower teeth's node; why the file's paint stands 12 to 13 under the
+  drawn paint; the mask's two colour shares as drawn.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+  0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED;
+  trials w13, w11, wl14 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding;
+  bcbbbe7c not placeable; neither end MET.

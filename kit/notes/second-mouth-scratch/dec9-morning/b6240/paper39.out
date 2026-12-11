@@ -1,0 +1,66 @@
+PART 1, the mask's two colour shares under a lift of the paint (gradeopen.py's own checks print first)
+CHECK 1: the loop holds 80 points; its ends by the test's rule are points 1705 (least x) and 2342 (most x); the log prints 1705 (left) and 2342 (right)
+THE LAYING, from the hold's two corners: 1664.7 px to a metre (1.665 px to a mm), roll 0.06 degrees
+samples: 4976716 on 6510 triangles of the head near the mouth; skin 3133242
+THE HOLD (row 15), the picture of the seat's eye:
+  CHECK 2, the right box x 906 to 915, y 540 to 545: my laying gives skin on top at 19 px, the piece at 41, nothing of the head at 0; the log's parts' picture: hollow 38, skin 22
+  the right corner box: 692 skin samples seen; shut (0) 0, part open 0, whole open (1) 692; mean open 1.000 (least 1.000, most 1.000); the paint's share of the mask, mean 0.999; the whole mask, mean 0.999
+  CHECK 2, the left box x 759 to 768, y 545 to 550: my laying gives skin on top at 29 px, the piece at 31, nothing of the head at 0; the log's parts' picture: hollow 27, skin 33
+  the left corner box: 866 skin samples seen; shut (0) 0, part open 0, whole open (1) 866; mean open 1.000 (least 1.000, most 1.000); the paint's share of the mask, mean 0.990; the whole mask, mean 0.990
+THE PEAK (rows 7 and 8), the picture of his face's front:
+  CHECK 3: the lip corners at the peak stand 161.8 px apart by my laying; the log's opening is 166 px wide
+  laid by: the middle of the two corners at x 841.0; the lower lip's highest seen skin in the 7 middle columns at y 601 (the log's lip's top, y 158 of the box)
+  CHECK 4, the 7 middle columns from the lip's top down 58 rows (406 px): my laying gives skin on top at 405 px, the piece at 1, nothing at 0; the log's parts' picture: all 406 skin
+  the lip's top band (4690 samples): as the file holds it: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 0.990); each channel up by 12.5 of 255: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000); each channel times 1.094: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000)
+  the lip's box (11225 samples): as the file holds it: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 0.998); each channel up by 12.5 of 255: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000); each channel times 1.094: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000)
+  row y 156 of the box in the band's columns (399 samples): as the file holds it: Lum share 0.978, red-less-blue share 1.000, both 0.978 (least 0.916); each channel up by 12.5 of 255: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000); each channel times 1.094: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000)
+  row y 157 of the box in the band's columns (860 samples): as the file holds it: Lum share 0.979, red-less-blue share 1.000, both 0.979 (least 0.941); each channel up by 12.5 of 255: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000); each channel times 1.094: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000)
+  row y 158 of the box in the band's columns (941 samples): as the file holds it: Lum share 0.977, red-less-blue share 1.000, both 0.977 (least 0.955); each channel up by 12.5 of 255: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000); each channel times 1.094: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000)
+  row y 159 of the box in the band's columns (765 samples): as the file holds it: Lum share 0.988, red-less-blue share 1.000, both 0.988 (least 0.955); each channel up by 12.5 of 255: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000); each channel times 1.094: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000)
+  row y 160 of the box in the band's columns (656 samples): as the file holds it: Lum share 0.998, red-less-blue share 1.000, both 0.998 (least 0.990); each channel up by 12.5 of 255: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000); each channel times 1.094: Lum share 1.000, red-less-blue share 1.000, both 1.000 (least 1.000)
+PART 2, the band over the box, from c104's kept rows
+  the band (y 160 to 167): readers 160.72, page's weights 153.09, paint alone 148.84; the box (y 161 to 178): readers 151.01, page's 143.68, paint alone 154.11
+  band over box: as lit (readers) 1.064 (row 8's number; its bar 1.18 within 0.05); the paint alone 0.966; as lit over the paint 1.102
+  a model, not measured (lit = paint times light): with the paint level from band to box the row would read 1.102; to read 1.13 the paint's band would have to stand 1.025 over its box
+  the paint alone falls short of the lit: band lit over paint 1.029, box lit over paint 0.932 (page's weights)
+  the band laid 1 row higher (y 159 to 166), a sum only: readers 161.69 (row 7 wants 164.1 to 181.6, the teeth held at 170.0)
+  the band laid 2 rows higher (y 158 to 165), a sum only: readers 162.64 (row 7 wants 164.1 to 181.6, the teeth held at 170.0)
+  the band laid 3 rows higher (y 157 to 164), a sum only: readers 163.91 (row 7 wants 164.1 to 181.6, the teeth held at 170.0)
+PART 3, row 1's dark px over the tooth tops: the light file's open at their rest place (rows155b.py's draws and fit print first)
+THE DRAWS, from the film file:
+  draw head: 12499 points, 22333 triangles, shapes 67 (of the peak's 12 named here: 12), two-sided False, its place against the head's: moved 0.0 mm
+  draw teeth_lower: 804 points, 1452 triangles, shapes 19 (of the peak's 12 named here: 3), two-sided False, its place against the head's: moved 0.0 mm
+  draw teeth_upper: 804 points, 1452 triangles, shapes 2 (of the peak's 12 named here: 2), two-sided False, its place against the head's: moved 0.0 mm
+  the loop: 80 points, ends 1705 and 2342; the middle of the two corners at x 0.6 mm of the head, set at column 841.0
+THE FIT (rows y 159 to 185 of the box, 247 reckonings): the eye tilted 1.63 degrees over the level, 1.149 m off, row offset 553.0; the sum of squares 0.44 mm2 over 27 rows
+  px in the kept list: 33; above the outline (the outline picture's Lum 127 or under): 26
+  CHECK P3, seen first: of the 26 px, by my laying the top as drawn is an all-skin triangle of the head at 26 (c102's print: skin 16 of 16 at 23 of 26); CHECK HOLDS (23 or more).
+  tops at the px's middle: skin 26
+  open at the middle of the 26 skin px: shut (0) 0, part open 0, whole open (1) 26; mean 1.000, least 1.000, most 1.000
+  px by px (x,y of the picture: Lum as lit, Lum of the paint alone; top; open at the middle; open least to most over the px and its 8 neighbours where skin; rest x, y, z in mm):
+   776,534: 50, 145; skin; 1.000; 1.000 to 1.000; -25.1, -88.6, 26.2
+   776,533: 59, 150; skin; 1.000; 1.000 to 1.000; -25.4, -88.0, 26.4
+   776,532: 67, 153; skin; 1.000; 1.000 to 1.000; -25.8, -87.4, 26.7
+   777,534: 50, 146; skin; 1.000; 1.000 to 1.000; -24.7, -88.5, 26.4
+   777,533: 59, 150; skin; 1.000; 1.000 to 1.000; -25.1, -88.0, 26.6
+   777,532: 67, 153; skin; 1.000; 1.000 to 1.000; -25.4, -87.1, 27.1
+   778,534: 50, 146; skin; 1.000; 1.000 to 1.000; -24.4, -88.5, 26.5
+   778,533: 60, 151; skin; 1.000; 1.000 to 1.000; -24.8, -87.7, 27.0
+   778,532: 66, 153; skin; 1.000; 1.000 to 1.000; -25.0, -86.8, 27.5
+   779,534: 51, 147; skin; 1.000; 1.000 to 1.000; -24.0, -88.4, 26.7
+   779,533: 60, 151; skin; 1.000; 1.000 to 1.000; -24.5, -87.3, 27.4
+   779,532: 70, 153; skin; 1.000; 1.000 to 1.000; -24.6, -86.5, 27.9
+   780,534: 51, 147; skin; 1.000; 1.000 to 1.000; -23.8, -87.9, 27.2
+   780,533: 62, 151; skin; 1.000; 1.000 to 1.000; -24.1, -87.0, 27.8
+   781,534: 53, 147; skin; 1.000; 1.000 to 1.000; -23.6, -87.5, 27.7
+   781,533: 66, 152; skin; 1.000; 1.000 to 1.000; -23.8, -86.5, 28.3
+   782,534: 54, 147; skin; 1.000; 1.000 to 1.000; -23.3, -86.7, 28.4
+   783,534: 57, 148; skin; 1.000; 1.000 to 1.000; -22.9, -85.9, 29.2
+   784,534: 59, 150; skin; 1.000; 1.000 to 1.000; -22.5, -85.3, 29.8
+   898,533: 66, 156; skin; 1.000; 1.000 to 1.000; 24.2, -86.7, 29.8
+   899,533: 54, 152; skin; 1.000; 1.000 to 1.000; 24.7, -87.5, 29.0
+   900,533: 47, 151; skin; 1.000; 1.000 to 1.000; 25.2, -87.7, 28.5
+   900,532: 63, 159; skin; 1.000; 1.000 to 1.000; 25.3, -86.6, 29.3
+   902,533: 40, 153; skin; 1.000; 1.000 to 1.000; 25.7, -89.0, 26.7
+   902,532: 44, 154; skin; 1.000; 1.000 to 1.000; 26.4, -86.8, 28.6
+   902,531: 62, 160; skin; 1.000; 1.000 to 1.000; 26.4, -85.9, 29.1

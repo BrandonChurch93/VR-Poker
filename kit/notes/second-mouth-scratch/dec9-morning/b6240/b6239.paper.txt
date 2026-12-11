@@ -1,0 +1,86 @@
+Written 7:21:38 AM MT Dec 11 (clock read).
+THE PAPER OF B6239 (3) AND B6240 (3). No draw and no make for this paper. Nothing passed to anyone; the lead rules from the page.
+For each film row still red: which of the paint, the light as lit, the grade's box or the shape its number hangs on, by my own
+prints, and whose file that is. Where no print says: UNKNOWN.
+Labels: MEASURED = I ran it (command given). STATED = someone said it. UNKNOWN = no print says.
+Prints leaned on: c104read.out, c105read.out (film draws); gradeopen.out, rows155b.out, paper39.out (reads at rest, no draw).
+  paper39: cd /tmp/l99 && python3 /tmp/l99/paper39.py /tmp/s113/base.film.glb /tmp/l99/page_c103.film.log
+  /tmp/l99/page_c104.film.log > /tmp/l99/paper39.out
+
+RED AND MISSES FIRST
+- Film rows 1, 5, 7, 8, 9, 12 left, 13 and 15 are RED. Nothing is placeable. bcbbbe7c is not placeable. Neither end is MET.
+- MISSED, paper39 P3: I forecast 15 or more of row 1's 26 skin px part shut by the grade's box (mean open 0.5 to 0.9).
+  The read gives all 26 whole open (1.000, the 8 neighbours too). By my own words the box is then not row 1's cause.
+- MISSED earlier this stretch and standing: rows155b's check B FAILED; its tilt forecast (2 to 7 degrees; read 1.63) and its
+  paint forecast at y 155 (185 to 225; read 241.5) both missed.
+- HELD: paper39 P1, P2 and check P3; c105's K1 to K5.
+- No row is brought nearer its bar by this paper. It moves nothing.
+
+THE ROWS, worst first
+
+ROW 1 (33 px against a bar of 0). 26 px lie on lip skin over the tooth tops, 7 in the end columns x 774 and 905.
+- The paint: NOT the paint for the 26. Paint alone Lum 145 to 160 there; as lit 40 to 70 (MEASURED, c102's list in c103's log).
+- The light as lit: YES for the 26. The lit stands at 0.26 to 0.46 of the paint. File: src lights.ts (the lamps and the grade).
+  Not mine; no builder today (STATED by the lead, B5287 bars me from every line of it).
+- The grade's box: NOT by the read at rest: all 26 whole open (MEASURED, paper39 part 3; rest places x 22 to 26 mm either side,
+  y -85 to -89, z 26 to 30 mm). WEAKNESS: that read leans on rows155b's fit, whose check B failed 68 rows lower, and it is no
+  print from the page. As drawn: UNKNOWN.
+- The shape: UNKNOWN. Whether the lip's edge stands in its own shade (the head's file, the head's builder) is in no print.
+  The 7 px of the end columns are tooth and hollow mixes: the shape of the upper teeth's ends against the lips' corners.
+  Files: the teeth's fit pipeline/mouth/fit/donnie.json and teeth_nodes.py (MINE); the head's file (the head's builder);
+  make_piece.py (not mine). Which of the three: UNKNOWN. B5393 opens no mend of the ends.
+
+ROW 13 (right 0.096, outside by 0.032; the row 0.828, outside by 0.053; it wants 9 to 17 px of the right end dark).
+- The light as lit on the upper teeth: YES by the columns' means (x 254 to 262: Lum 119, 136, 134, 126, 115, 104, 121, 113, 95
+  against the rule Lum over 100, px by px). File: lights.ts (not mine).
+- The paint of the teeth: UNKNOWN how much. Whose file the teeth's paint is: UNKNOWN, it is in none of mine.
+- The grade's box: UNKNOWN. No print reads the mask on the teeth.
+- The shape: the upper teeth's right end (files as under row 1; B5393). Px by px: UNKNOWN.
+
+ROW 12 LEFT (0.673 against 0.443 within 0.06), ROW 9 (0.712 and 0.805 against 0.39 and 0.64 within 0.06) and
+ROW 5 (0.756 and 0.805 against at most 0.61 and 0.76).
+- The shape: YES. The numbers are the heights of the upper teeth's seen ends. No one shortening serves all three (my earlier
+  print). Files: the teeth's fit and teeth_nodes.py (MINE) against the lips' corners (the head's file). B5393 opens no mend.
+- The paint, the light as lit, the grade's box: UNKNOWN. I have no print this stretch that says on which picture these three
+  rows count their heights, so I do not write "not".
+
+ROW 15 (hollow shows in both corner boxes: right hollow 38 px, mean Lum 21, least 7.5, skin 22; left hollow 27, mean 25.6,
+least 15.6, skin 33).
+- The shape: YES. The row is inside only if no hollow shows at the corners. Files: the head's lips at the corners (the head's
+  builder) and the piece's ends (make_piece.py, not mine). B5393.
+- The light as lit and the paint of the hollow: the row is also inside if the hollow reads 40 or more as lit. The hollow's
+  paint is paint_tone.py (MINE); a paint trial is shut (B6168 (3), B6216 (5)). The lamps are lights.ts (not mine).
+- The grade's box: NOT for the skin: every skin sample of both corner boxes whole open (692 of 692 and 866 of 866; MEASURED,
+  gradeopen.out and again paper39 part 1). For the hollow: UNKNOWN.
+
+ROW 8 (band over box 1.064 against 1.18 within 0.05) and ROW 7 (teeth over band 1.058 against 0.986 within 0.05;
+teeth 170.0, band 160.7, box 151.0; the band up by 17.7 to 20.9 would bring both in, a sum only).
+- The light as lit: YES. As lit the band stands 1.064 over the box; the paint alone 0.966; as lit over the paint 1.102
+  (MEASURED, paper39 part 2 from c104's rows). As lit the lip falls from its top to the crease (160.7 to 133.4).
+  File: lights.ts and the page's grade in config/look.json (neither mine).
+- The paint: YES, against the row. The paint rises down the lip (148.8 to 160.5). A model, not measured: with the paint level
+  from band to box row 8 would read 1.102; to read 1.13 the paint's band would have to stand 1.025 over its box.
+  File: the head's texture (the head's builder).
+- The grade's box: NOT. Band 280 of 280 and lip's top to crease 840 of 840 skin px whole open (MEASURED, the draw c104).
+- The shape: NOT by the band's place alone. c105 (MEASURED): at y 155 and 156 of the box the lower teeth's node is on top at
+  32 and 18 of 35 px, 14.6 to 17.1 mm behind the lip's skin; the band (y 160 to 167) is all lip skin and lies 4 rows under
+  the lowest tooth px. The band laid 1, 2 or 3 rows higher sums to 161.7, 162.6, 163.9; row 7 wants 164.1 to 181.6.
+  The lower teeth's place is my file (pipeline/mouth/fit/donnie.json); no print says a move of it would serve.
+- The teeth's 170.0 in row 7: the upper teeth as lit; the split between lamps and teeth paint is UNKNOWN.
+- Rows 7 and 8 at a cut of 194: UNKNOWN.
+
+THE ONE LINE OF B6240 (3)
+The 12 to 13 does not lower the shares in the read: with each channel of the file's paint up by 12.5 of 255, or times 1.094,
+every share I gave as 0.977 to 1.000 reads 1.000 (band, box and rows y 156 to 160; least sample 1.000). It is a model: how the
+12 to 13 lies on the three channels is a guess, and the shares as drawn stay UNKNOWN. (MEASURED as a read, paper39 part 1.)
+Besides: the read's rows y 156 and 157 are laid flat as skin; c105 shows y 156 is the lower teeth at 18 of 35 px.
+
+NEW BY c105, a weakness of my own test, not a red row: over the lower teeth's node the parts' picture reads R 162 to 213, so
+the cut at 127 codes those 50 px as skin. Why: UNKNOWN. Which rows count on the lower teeth's cyan code: UNKNOWN, not read.
+No test is changed.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+  0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED;
+  trials w13, w11, wl14 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding;
+  bcbbbe7c not placeable; neither end MET.
