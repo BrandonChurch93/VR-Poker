@@ -43,3 +43,16 @@ px: the change at rest is larger as seen than its words say, and I say so at onc
 the words "the left cuff's cloth" do not say, and I say so at once. (E7) not 0: red, at once.
 
 No blind read at rest exists. None is asked of a reader by me; no picture goes to anyone.
+
+## Addition, 04:43 MT, after the first print and before the second sum (the first print is t_read_e8_rest.txt; its misses are owned in the read's page)
+
+(E5) read 2,175 and 2,216 px, over my 900. Before I call that the outline I must own a fault of the line as I wrote it: the cuff's
+thread is not blue over red, so a stitch row that moves flips px inside the cloth and the count cannot tell the outline from the
+thread. The second sum, forecast here before it is made:
+- the silhouette: the blue-over-red px closed by a disc of 4 px radius, the largest joined piece that touches the box, its holes
+  filled; made the same way on each still.
+- (E5b) px inside one still's silhouette and outside the other's: 200 to 900 on each tier (the hem's edge, moved by up to 3.4 px
+  along some 200 px, and the sides). Over 900 and the outline moves by more than the words say; I say so at once.
+- (E5c) the flips of (E5) that lie inside both silhouettes (thread against cloth): 1,200 to 2,000 on each tier.
+- (E8) px that differ at all and lie outside both silhouettes (skin, table, shadow): 100 to 800 on each tier; the greatest step
+  among them under 40 of 255.
