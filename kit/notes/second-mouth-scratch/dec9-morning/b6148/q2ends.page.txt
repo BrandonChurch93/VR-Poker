@@ -1,0 +1,41 @@
+q2ends PAGE (B6148 (2)). Written 3:35:51 AM MT Dec 11, 2026 (clock read). Files alone. No draw, no make, no bar moved, no test changed. I call neither end MET or NOT MET here.
+
+MEASURED: python3 -B q2ends.py > q2ends.out; words and forecast pushed before it at 65564307.
+THE STILLS: cells of my own sheet s96 (m458), one file from sheets/mouth_builder_second at 3086f94e6, sha256 1bbd16fb the same as its record's. 320 x 218 px at
+  1 time, the page's cut, from the SEAT'S eye at 26.3 degrees (the page's row 3 reads from his face's front; these are not the page's row).
+  bcbbbe7c's cell against the still I hold whole: 0 px of 69,760 differ, in the laugh and in the hold. The tip's film is db9ba1f1, bcbbbe7c's 1b847a62 (the sheet's key).
+THE BOX: a sixth of the row's columns at each end over its middle third, mean Lum; the row found by the same colour rule on all three pictures.
+  On the copy every rule's piece is q1bar's own piece (same, four times) and the copy's numbers are q1bar's.
+
+THE LAUGH'S PEAK. Each cell: whole column | the rule's own px.
+  THE PICTURE'S RIGHT END (old bar 0.72)
+  rule   the copy          bcbbbe7c's film    the tip's film     bcbbbe7c's from the copy   the tip's from the copy
+  P      0.700 | 0.700     0.741 | 0.741      0.890 | 0.890      +0.041                     +0.190
+  C60    0.693 | 0.694     0.712 | 0.712      0.880 | 0.880      +0.019                     +0.187
+  C95    0.710 | 0.710     0.748 | 0.748      0.894 | 0.896      +0.038                     +0.184
+  X      0.747 | 0.748     0.730 | 0.731      0.894 | 0.894      -0.017                     +0.147
+  Z      0.709 | 0.709     0.714 | 0.714      0.881 | 0.881      +0.005                     +0.172
+  THE PICTURE'S LEFT END (old bar 0.84)
+  P      0.932 | 0.932     0.867 | 0.867      0.952 | 0.952      -0.065                     +0.020
+  C60    0.912 | 0.912     0.845 | 0.845      0.946 | 0.946      -0.067                     +0.034
+  C95    0.919 | 0.919     0.872 | 0.872      0.951 | 0.951      -0.047                     +0.032
+  X      0.978 | 0.978     0.873 | 0.873      0.948 | 0.948      -0.105                     -0.030
+  Z      0.931 | 0.931     0.848 | 0.848      0.947 | 0.947      -0.083                     +0.016
+  Lum of 255 by rule P, left, right, middle: the copy 157.5, 118.2, 168.9; bcbbbe7c's 157.7, 134.8, 181.9; the tip's 172.0, 160.7, 180.6.
+  Rule P's row: the copy 119 columns; bcbbbe7c's 131; the tip's 132.
+
+THE HOLD, for no bar (the copy is a laugh). Right: bcbbbe7c's 0.716 to 0.757, the tip's 0.881 to 0.894. Left: bcbbbe7c's 0.865 to 0.891, the tip's 0.954 to 0.960.
+
+WHAT THE NUMBERS SAY, like against like, the laugh, from the seat's eye:
+  The right end: bcbbbe7c's film stands within 0.041 of the copy by every rule (lighter by four rules, darker by one). The tip's stands 0.147 to 0.190 lighter.
+  The left end: the tip's film stands within 0.034 of the copy by every rule. bcbbbe7c's stands 0.047 to 0.105 DARKER than the copy by every rule.
+  So by these rules each film is near the copy at one end and far at the other. bcbbbe7c's left end is darker than the copy's left end.
+  By four rules of five bcbbbe7c's right end reads over the old 0.72 from the seat (0.712 to 0.748) where the page, from the front and by the outline, reads 0.701.
+  The copy's Lum stands lower than both films' in the middle (168.9 against 181.9 and 180.6): a share, not Lum, is what the box compares.
+The page's own outline from his face's front (its logs): bcbbbe7c's 0.827 and 0.701; the tip's 0.908 and 0.869.
+
+FORECASTS. The cell 0 px: held. bcbbbe7c's right 0.66 to 0.74 by P, C60, C95, Z: held for C60 and Z, MISSED for P (0.741) and C95 (0.748). The tip's right
+  0.84 to 0.90: held. Rule X 0.02 to 0.06 higher on each: MISSED (on bcbbbe7c's it reads between the others; on the tip's the same as P). The left ends: held.
+  Rule P's row 125 to 135 columns: held. The copy's pieces and numbers q1bar's: held.
+UNKNOWN: the same read from his face's front (I hold no still from there but what the page draws); what an outline would read on the copy; ka7's boxes;
+  why the copy's left reads lighter than ka7's 0.84; what a lamp or a graphics card does.
