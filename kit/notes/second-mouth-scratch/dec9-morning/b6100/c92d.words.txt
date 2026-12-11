@@ -1,0 +1,14 @@
+c92d, words before the run. Written 1:44:13 AM MT Dec 11, 2026 (clock read). B6100 (3). File reads only: no draw, no light, no bar, nothing made.
+WHAT c92c PRINTED (c92c.trial.out, MEASURED: python3 -B c92c.py "<label>" /tmp/l11/w13.film.glb): by each draw's own nearest triangles the facing
+  kept is -1 for the head, the upper teeth and the lower teeth; the reckoner kept +1 for all. So the reckoner t2_row13k.py and every tool of mine
+  cut from it (row13k, l7, l7r, c92, c92b) read the FAR sides of every draw. That is my slip, and the hollow c92b showed over the teeth was it.
+  With the near sides kept, skin stands right over the upper teeth in 124 of 126 columns, to the top of the read window: the tallest-run stand-in
+  of c92c tells nothing (55 px everywhere). c92c's forecast: the facing part came out as said; the "10 px or more at box x 240 or more" part is void.
+THE ONE THING CHANGED from c92c (B2983): the outline is the upper teeth's own, with no other draw hiding it, as the page's outline picture is
+  (its log: 2252 px in 126 columns on the trial, 2379 in 132 on the base), and the count per column is the skin px that stand INSIDE that
+  outline's own column run, from its top down to the first tooth px that shows. The page's log counts the dark px inside that run: 21 of 41 on the
+  trial, 7 of 33 on the base (page_w13.film.log line 8, page_read.film.log line 21).
+CHECK OF THE TOOL, said before the run: the outline's px within 30 of the page's on both files. If not, the print says so and names no column.
+FORECAST (a guess): on the trial one column holds 12 px or more of skin inside the outline's run, at his left end (box x 235 or more); the base's
+  same box x holds 5 or under. The sum over columns is 21 or more on the trial and 7 or more on the base (dark px are a part of the skin px).
+WHAT IT CANNOT PRINT: which px are dark; that is the light's. The column printed is where the lip's skin covers the most of the outline's own run.

@@ -1,0 +1,17 @@
+the trial w13, his left 1.07 (w13.film.glb). The facing kept, by each draw's own nearest triangles: head (skin) -1 (0.17 of them that way), upper teeth -1 (0.11), lower teeth -1 (0.00); the reckoner kept +1 for all.
+   the outline that shows: page x 774 to 899 (box x 132 to 257; box x = page x - 642), 126 columns, 2186 px (the page's log: 2252 px in 126). Rows are page y.
+   columns with a run of skin of 4 px or more right over an upper tooth px: 124; with any: 124; the sum of the tallest runs over all columns 6669 px
+   box x (page x): tallest skin run right over a tooth px, its rows | outline rows | skin px inside the outline's own column run | runs from 25 px over the outline's top down
+    190 ( 832): 55 px, y 482 to 536 | y 537 to 557 | 0 | S25 U21
+    191 ( 833): 55 px, y 482 to 536 | y 537 to 557 | 0 | S25 U21
+    192 ( 834): 55 px, y 482 to 536 | y 537 to 557 | 0 | S25 U21
+    193 ( 835): 55 px, y 482 to 536 | y 537 to 557 | 0 | S25 U21
+    194 ( 836): 55 px, y 482 to 536 | y 537 to 556 | 0 | S25 U20
+    195 ( 837): 55 px, y 482 to 536 | y 537 to 556 | 0 | S25 U20
+    196 ( 838): 55 px, y 482 to 536 | y 537 to 556 | 0 | S25 U20
+    197 ( 839): 55 px, y 482 to 536 | y 537 to 556 | 0 | S25 U20
+    198 ( 840): 55 px, y 482 to 536 | y 537 to 556 | 0 | S25 U20
+    199 ( 841): 55 px, y 482 to 536 | y 537 to 555 | 0 | S25 U19
+    200 ( 842): 55 px, y 482 to 536 | y 537 to 555 | 0 | S25 U19
+    201 ( 843): 55 px, y 482 to 536 | y 537 to 556 | 0 | S25 U20
+   THE COLUMN where skin stands tallest right over a tooth px: box x 213 (page x 855), 55 px, y 482 to 536. By files alone; which px are dark is the light's.
