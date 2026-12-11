@@ -1294,3 +1294,15 @@ are a forecast's guessed ends (lines 1062 to 1068 and 1120 to
 1122), 8 are bars, a test's lines or a tally, 25 are sums,
 differences or shares of mine. 12 + 8 + 25 = 45. The 11 and the
 26 are withdrawn; C1 and C2 stand as read. Not mailed.
+
+## The same check on this paper's lines 1 to 1024: FORECAST (4:44 PM MT)
+
+Tool at 700532846 unchanged; lines 1 to 1024 (the blocks of 3:22
+to 4:18 PM, of which lines 934 to 1005 a tool wrote) against all
+json records of b6437 (mine). Forecast:
+- H1: 60 to 85 in 100 of the numbers read are found in a record.
+- H2: of those found in none, read by eye, none is a count that
+  a record holds under another value. Numbers of his records
+  outside b6437 and of my older records (z1, z2) will be among
+  the not found; each such is sought in the record its line
+  names.
