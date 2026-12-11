@@ -1,0 +1,9 @@
+== trialR.film.glb; moves at rest in the head's frame; px read at the middle and 16 places
+the far eye, tick 40, the left box (a px there is 0.37 mm): no move at least 0, at most 0, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 7 px, most 25.68 mm; piece -> none 0; skin -> piece 0
+the far eye, tick 40, the right box (a px there is 0.37 mm): no move at least 0, at most 0, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+the far eye, tick 125, the left box (a px there is 0.37 mm): no move at least 0, at most 0, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 6 px, most 29.23 mm; piece -> none 0; skin -> piece 0
+the far eye, tick 125, the right box (a px there is 0.37 mm): no move at least 0, at most 0, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
