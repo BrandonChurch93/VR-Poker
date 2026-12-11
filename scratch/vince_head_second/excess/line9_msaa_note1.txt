@@ -1,0 +1,32 @@
+line9_msaa_note1.txt -- a dated note beside line9_msaa_words.txt and not_met_table.line9_msaa.print.txt, written 12:28:15 AM MT, Friday December 11,
+by /root/vince_head_second. Nothing is reworded; this note stands beside. Numbers MEASURED by that print unless said.
+
+THE FORECAST AGAINST THE READ.
+ G1 (for one pattern, on every still, every px that differs beside the four lies in RIM): HELD under pattern B: NOT in RIM 0, 0, 0, 0
+    (close rest 15 of 15 in RIM, seat rest 4 of 4, close laugh 14 of 14, seat laugh 2 of 2; 35 of 35). Under pattern A it does not hold:
+    1, 2, 2, 0 not in RIM (30 of 35 in RIM).
+ G2 (under that pattern more than half of RIM's px differ on each close still): HELD on the close rest (15 of 26), WRONG on the close laugh
+    (14 of 34). From the seat: 4 of 7 at rest, 2 of 2 at the laugh. So 35 of RIM's 69 px differ and 34 do not; of the 34, 25 hold 1 place
+    inside and 9 hold 2. WHY those 34 do not differ is not read (the same colour on both sides of the side is one way; UNKNOWN).
+ G3 (both patterns take in the close rest's row y 480, x 579 to 588, and part elsewhere): HELD; both take in x 579 to 589 and neither 578 or
+    590; they part on px 598,482 (close rest), 639,367 and 642,367 (seat rest), 511,547 and 539,563 (close laugh).
+ CONTROLS: the px that differ and beside the four read addendum O's numbers on all four stills: the same.
+
+WHAT IT SAYS, by its own words written before.
+ MEASURED: under pattern B every one of the 35 px that differ beside the four on the four stills read holds 1 or 2 of its 4 sample places
+ inside the four triangles while its middle lies outside. MEASURED by files (line9_changed_note1.txt): the tree that drew those stills sets
+ 4 samples a px on the rough tier.
+ UNKNOWN: that pattern B is the pattern of this machine's drawer (read in no file and from no machine; A is the one I stated from memory, B
+ is A upside down). So the "why" of addendum O and of A9 (c)'s own print ("WHY the 10 lie beside the triangles is UNKNOWN") is now RECKONED:
+ the 4 samples a px, the px "beside" being the rim px of the four triangles themselves; not an offset of the print (line9_formula) and not
+ a change of the make outside the four's two triangles (line9_changed).
+ RECKONED, not counted by this tool: A9 (c)'s 10 px (beside the four and darker by more than 3.0 Lum at the close rest) are among the 15
+ that differ beside the four there, so all 10 lie in RIM under pattern B.
+ NOT READ: the two spoken stills.
+
+WHAT IT DOES NOT CHANGE. A9 (c) of the unplaced make "rough fold point" stays NOT MET by name, 10 against 6, as its bar was written; no bar
+is reworded and no box moved. Line 9 on the placed pair stays NOT MET by name (rough: 1 side over 90 degrees, 167.0 between triangles 4022
+and 4023). Nothing is made, drawn, placed, named or laid by these three reads.
+ALSO TO BE SAID: my clone at agent/head-vince holds tiers.rough.samples 1 and the tree that draws (a47f466e, and the export) holds 4. Any
+sentence of mine that reasons from ONE sample a px on a drawn rough still was read in the wrong tree; the two I know of are
+fold_offset_read.py's WHY and addendum O's line 40. Whether other reads of mine lean on it is not searched yet.
