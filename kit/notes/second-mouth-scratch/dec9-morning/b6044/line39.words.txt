@@ -1,0 +1,5 @@
+line39, words before the run. The second mouth's builder, Dec 10, 2026. By files alone: no make, no draw.
+line39.py is line37.py with its count's print changed and nothing else: both counts by end (frame's right is x over 600), on the kept px list and on the list with its
+bounds widened 25 px (as box38). The old rule (the nearest of the triangles that face the eye) is the one that says what a draw of fronts alone shows.
+RUN: the control on the base film, then the forecasts sim:2, 4, 6, 8, 10, 12, 16, 20 (mouthSmileLeft's step straight back at rim rows 12455 to 12458, mm at weight 1).
+FORECAST of the control: lines as line35's; counts 71 and 78 on the list (old), 78 and 93 with the box (box38.film.out), 58 and 66 by the stills. Time under 2 minutes.

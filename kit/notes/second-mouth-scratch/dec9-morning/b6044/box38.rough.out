@@ -1,0 +1,19 @@
+== base rough 695d329a: /tmp/l17/far_keep, rough
+ tick 40: list 1655 px, box x 422..680 y 349..447 adds 23986 px
+   on the list:  old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   list and box: old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   old rule's near px OUTSIDE the kept list: 0 (right 0, left 0); of them with a skin's back before the piece 0; by triangle: none
+ tick 71: list 6580 px, box x 420..725 y 325..430 adds 25856 px
+   on the list:  old rule's near class 15 (right 0, left 15); by what the stills draw 13 (right 0, left 13)
+   list and box: old rule's near class 46 (right 0, left 46); by what the stills draw 13 (right 0, left 13)
+   old rule's near px OUTSIDE the kept list: 31 (right 0, left 31); of them with a skin's back before the piece 31; by triangle: 11811 x6, 11812 x1, 11813 x2, 11814 x5, 11815 x3, 11816 x7, 11817 x7
+   their px: 444,362 444,363 444,364 444,365 445,360 445,361 445,363 445,364 445,365 445,366 446,360 446,361 446,366 446,367 447,366 447,367 447,368 448,366 448,367 448,368 448,369 449,367 451,369 451,370 452,369 452,370 452,371 452,372 453,370 453,371 454,371
+ tick 100: list 7455 px, box x 417..727 y 328..481 adds 40439 px
+   on the list:  old rule's near class 7 (right 0, left 7); by what the stills draw 7 (right 0, left 7)
+   list and box: old rule's near class 32 (right 0, left 32); by what the stills draw 7 (right 0, left 7)
+   old rule's near px OUTSIDE the kept list: 25 (right 0, left 25); of them with a skin's back before the piece 25; by triangle: 11811 x12, 11812 x1, 11814 x2, 11815 x1, 11816 x6, 11817 x3
+   their px: 442,355 442,356 442,357 442,358 442,359 442,360 443,355 443,356 443,357 443,358 443,359 444,356 444,357 444,362 445,363 446,363 446,364 447,364 447,365 448,364 449,366 449,367 450,366 450,367 451,367
+ tick 125: list 304 px, box x 499..716 y 335..444 adds 23676 px
+   on the list:  old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   list and box: old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   old rule's near px OUTSIDE the kept list: 0 (right 0, left 0); of them with a skin's back before the piece 0; by triangle: none

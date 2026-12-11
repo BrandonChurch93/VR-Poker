@@ -1,0 +1,19 @@
+== wr2 rough 89529eaa: /tmp/l31/keep_sw_wr2, rough
+ tick 40: list 1655 px, box x 422..680 y 349..447 adds 23986 px
+   on the list:  old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   list and box: old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   old rule's near px OUTSIDE the kept list: 0 (right 0, left 0); of them with a skin's back before the piece 0; by triangle: none
+ tick 71: list 6561 px, box x 420..725 y 325..430 adds 25875 px
+   on the list:  old rule's near class 1 (right 0, left 1); by what the stills draw 0 (right 0, left 0)
+   list and box: old rule's near class 8 (right 0, left 8); by what the stills draw 0 (right 0, left 0)
+   old rule's near px OUTSIDE the kept list: 7 (right 0, left 7); of them with a skin's back before the piece 7; by triangle: 11811 x6, 11812 x1
+   their px: 444,362 444,363 444,364 445,360 445,361 446,360 446,361
+ tick 100: list 7447 px, box x 417..727 y 328..481 adds 40447 px
+   on the list:  old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   list and box: old rule's near class 13 (right 0, left 13); by what the stills draw 0 (right 0, left 0)
+   old rule's near px OUTSIDE the kept list: 13 (right 0, left 13); of them with a skin's back before the piece 13; by triangle: 11811 x12, 11812 x1
+   their px: 442,355 442,356 442,357 442,358 442,359 442,360 443,355 443,356 443,357 443,358 443,359 444,356 444,357
+ tick 125: list 304 px, box x 499..716 y 335..444 adds 23676 px
+   on the list:  old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   list and box: old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   old rule's near px OUTSIDE the kept list: 0 (right 0, left 0); of them with a skin's back before the piece 0; by triangle: none
