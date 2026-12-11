@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SCRATCH t2_notchpx.py <glbio dir> <base film glb> <mn1b film glb> <base film laugh record.json> <base still> <base still> film <piece npz> <mn1b_cols.out>
+"""SCRATCH t2_notchpx.py <glbio dir> <base film glb> <mn1b film glb> <base film laugh record.json> <base still> <base still> film <piece npz> <mn1b_cols.out> [<threshold> ...]
 B6011 (5c), NOT MET line 5 (the notch, film): words b6011/l5.words.txt, pushed first. By files and kept prints. No build, no make, no draw, no bar. Nothing is written.
 1. THE RULE. The draw teeth_upper of the two files: the points that differ. The knob's rule (mn1b.tool.patch): on each of the two front teeth the edge's
    points within w of the meeting side rise to  level_k + (top - level_k) x (1 - dist / w), top = the higher level + d, and no point sinks. Here the
@@ -10,9 +10,9 @@ B6011 (5c), NOT MET line 5 (the notch, film): words b6011/l5.words.txt, pushed f
    on that line, printed as cut y to 0.01 px. low(c) by a threshold t: the last row r with r + t at or over the edge... read as floor(edge - t).
    Check: against the kept lows of both files, for t = 0.5 (px middles) and for the t that agrees most.
 3. THE STEPS. (d, w) by the rule on the base's points; the lows by the change against the laid base (kept base low less the laid fall in whole
-   rows); then mn1_bars.py's own (i), (ii), (iii) on those columns (the lips' rows as kept), and the columns whose low changes."""
+   rows; the thresholds for this part are the command's last words, 0.5 if none); then mn1_bars.py's own (i), (ii), (iii) on those columns (the lips' rows as kept), and the columns whose low changes."""
 import sys, re, math, numpy as np
-argv = sys.argv[:]; colsf = argv[9]; sys.argv = argv[:9]
+argv = sys.argv[:]; colsf = argv[9]; TS = [float(v) for v in argv[10:]] or [0.5]; sys.argv = argv[:9]
 src = open('/tmp/l19/t2_pit.py').read(); cut = src.index('class File:'); ns = {'__name__': 'notchpx'}; exec(compile(src[:cut], 't2_pit.py', 'exec'), ns)
 px, Wm, R, glbio = (ns[k] for k in ('px', 'Wm', 'R', 'glbio'))
 def draw(path):
@@ -70,7 +70,7 @@ def step(d, w, t):
     en = edge(rule(d, w)); low = {c: kb[c] - (math.floor(eb[c] - t) - math.floor(en[c] - t)) for c in COLS}; r = bars(low); ch = [c for c in COLS if low[c] != kb[c]]; box = (r[2] - 3, r[3] + 3)
     outb = [c for c in ch if c < box[0] or c > box[1]]; ok = 3 <= r[0] <= 4 and r[1] <= 9 and r[4] <= 18 and all(abs(x - y) <= 1 for x, y in zip(r[6], d0[6])) and not outb
     return ok, 'd %.2f, w %.2f: (i) depth %d px, width %d (x %d to %d); (ii) %d px %s; (iii) %s; columns whose low changes %s to %s, outside the notch\'s box %d%s' % (d, w, r[0], r[1], r[2], r[3], r[4], r[5], r[6], min(ch) if ch else '-', max(ch) if ch else '-', len(outb), '   ALL OF (i), (ii), (iii) MET, none outside the box' if ok else '')
-for t in (0.5,):
+for t in TS:
     print('   by threshold %.2f:' % t); print('   check, the rule at mn1b\'s own numbers: ' + step(2.05, 2.0, t)[1]); met = []
     for d, w in [(d, 2.0) for d in (2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4)] + [(2.05, w) for w in (2.25, 2.5, 2.75, 3.0, 3.25)] + [(d, w) for d in (2.2, 2.4, 2.6, 2.8) for w in (2.25, 2.5, 2.75, 3.0)]:
         ok, s = step(d, w, t); print('   ' + s)
