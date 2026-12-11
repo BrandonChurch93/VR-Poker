@@ -1,0 +1,98 @@
+Line 4, the far dots, rough, the old base's own file 695d329a: every sample against every covering triangle; the read's list against the
+still's own list. Written at 8:52:40 PM MT Dec 10. Disk 3234 MB. No make, no draw, no bar moved. Nothing carried, placed or named. No road is named.
+RED FIRST
+1. Line 4 stays NOT MET: the dots are drawn, 6, 1, 4, 2, and the far-dots bar is 0. This read says what draws them; it takes none away.
+2. What weighs against this read, before its numbers: it is the FOURTH read against the old numbers 10 and 6, and not blind; the three
+   before it read NOT MET (9 of 13 and 11 px; 13 of 13 and 9 px, twice). What the 6 counts I worded anew before this run (every px at which
+   the two lists differ, on either side: the harder count), and I say so: that wording is mine, not the lead's. I read the source's signs
+   and did not run them. Only the head and the teeth are laid. The dots' needed colours are wr2's run's. A card's GL is UNKNOWN.
+3. THE BAR, as dots17.words.txt wrote it before any number (4604d38f): on samples y turned over it HOLDS ON THIS READ, and not near its edge.
+   MEASURED: python3 t2_dots17.py.
+   (1) the turned read's list holds 13 of the 13 dots, each taken at ONE sample by the part its needed colour points to (bar 10 or more);
+   (2) the turned read's list and the still's own list differ at 1 px over the four ticks (bar 6 or fewer): 15,995 px against 15,994,
+       15,994 in both. Ticks 40, 100 and 125 are the same px for px (1655, 7455, 304). Tick 71: 661,384 in the read alone; the true read
+       has that px too, so the turned x does not make it.
+   (3) the true read's list, beside it, holds 0 of the 13 dots (bar 3 or fewer); it differs from the still's at 22 px: the 13 dots,
+       7 more the still has and it has not (tick 71: 445,362 446,356 447,355 451,350; tick 100: 442,353; tick 125: 691,360 691,361),
+       and 2 it has alone (661,384 at tick 71; 451,367 at tick 100).
+   Samples as written: 1 of 13 dots; the lists differ at 107 px (turned) and 97 px (true): it does not hold that way up.
+4. IN WORDS: by this read the 13 dots, and 7 more px that the far-dots file counts under other clauses, are px where a triangle of the piece
+   or of the lower teeth, hidden behind the skin and near edge-on to the eye, covers one sample of four, and the software GL reads that
+   sample's depth at its place turned over in x, .25 or .75 px to the side, where the steep plane reads nearer than the skin. With the
+   depth read truly at the sample, none of the 20 is drawn.
+5. UNKNOWN: a card's GL (B6018 (5)); whether another GL has that line; which browser of build 1255 the run launches; what 661,384 is.
+   ON THE MACHINE, a listing and no draw: Mesa's software GL lies in /usr/lib/x86_64-linux-gnu/dri (swrast_dri.so, kms_swrast_dri.so).
+   My far-dots file launches the browser with --use-angle=swiftshader alone (line 145). A draw on Mesa's would be a second GL's word on
+   the same 13 px; it is a draw my file does not draw now, so it waits on the lead's word. Whether the browser runs on it is UNKNOWN.
+THE PRINT
+tick 40, samples as written: box x 428 to 692, y 305 to 464; triangles drawn on the grid 10122, of the piece 443; the still's list 1655 px, 0 of them outside the box; dots 6
+   THE TURNED READ: its list 1649 px; in both lists 1641; in the read alone 8; in the still alone 14; dots in the read's list 0 of 6 (the part the same at 0)
+      dots not in the read's list: 503,400 504,404 505,409 506,413 507,418 508,422
+      in the read alone (the first 40): 458,377 548,385 554,384 569,394 634,380 650,374 651,376 656,374
+      in the still alone (the first 40): 447,378 449,379 503,400 504,404 505,409 506,413 507,418 508,422 511,381 516,392 520,382 521,393 528,383 533,395
+   THE TRUE READ: its list 1649 px; in both lists 1641; in the read alone 8; in the still alone 14; dots in the read's list 0 of 6 (the part the same at 0)
+      dots not in the read's list: 503,400 504,404 505,409 506,413 507,418 508,422
+      in the read alone (the first 40): 458,377 548,385 554,384 569,394 634,380 650,374 651,376 656,374
+      in the still alone (the first 40): 447,378 449,379 503,400 504,404 505,409 506,413 507,418 508,422 511,381 516,392 520,382 521,393 528,383 533,395
+tick 40, samples y turned over: box x 428 to 692, y 305 to 464; triangles drawn on the grid 10122, of the piece 443; the still's list 1655 px, 0 of them outside the box; dots 6
+   THE TURNED READ: its list 1655 px; in both lists 1655; in the read alone 0; in the still alone 0; dots in the read's list 6 of 6 (the part the same at 6)
+      dots: 503,400 by teeth_lower at 1 sample (teeth_lower 225), needed teeth_lower: the same | 504,404 by teeth_lower at 1 sample (teeth_lower 224), needed teeth_lower: the same | 505,409 by teeth_lower at 1 sample (teeth_lower 225), needed teeth_lower: the same | 506,413 by teeth_lower at 1 sample (teeth_lower 224), needed teeth_lower: the same | 507,418 by teeth_lower at 1 sample (teeth_lower 225), needed teeth_lower: the same | 508,422 by teeth_lower at 1 sample (teeth_lower 224), needed teeth_lower: the same
+   THE TRUE READ: its list 1649 px; in both lists 1649; in the read alone 0; in the still alone 6; dots in the read's list 0 of 6 (the part the same at 0)
+      dots not in the read's list: 503,400 504,404 505,409 506,413 507,418 508,422
+      in the still alone (the first 40): 503,400 504,404 505,409 506,413 507,418 508,422
+tick 71, samples as written: box x 430 to 721, y 298 to 463; triangles drawn on the grid 10088, of the piece 447; the still's list 6580 px, 0 of them outside the box; dots 1
+   THE TURNED READ: its list 6581 px; in both lists 6562; in the read alone 19; in the still alone 18; dots in the read's list 0 of 1 (the part the same at 0)
+      dots not in the read's list: 448,358
+      in the read alone (the first 40): 443,365 446,361 448,354 452,349 453,348 460,364 469,363 582,370 618,399 627,365 637,393 647,389 649,363 661,384 664,361 668,382 673,380 676,360 698,364
+      in the still alone (the first 40): 445,362 446,356 448,358 451,350 454,365 455,375 457,376 459,377 465,379 469,380 473,381 477,382 481,383 508,392 539,401 540,368 543,402 549,403
+   THE TRUE READ: its list 6575 px; in both lists 6561; in the read alone 14; in the still alone 19; dots in the read's list 0 of 1 (the part the same at 0)
+      dots not in the read's list: 448,358
+      in the read alone (the first 40): 460,364 469,363 582,370 618,399 627,365 637,393 647,389 649,363 661,384 664,361 668,382 673,380 676,360 698,364
+      in the still alone (the first 40): 445,362 446,356 447,355 448,358 451,350 454,365 455,375 457,376 459,377 465,379 469,380 473,381 477,382 481,383 508,392 539,401 540,368 543,402 549,403
+tick 71, samples y turned over: box x 430 to 721, y 298 to 463; triangles drawn on the grid 10088, of the piece 447; the still's list 6580 px, 0 of them outside the box; dots 1
+   THE TURNED READ: its list 6581 px; in both lists 6580; in the read alone 1; in the still alone 0; dots in the read's list 1 of 1 (the part the same at 1)
+      dots: 448,358 by part 5 at 1 sample (head 11812), needed part 5: the same
+      in the read alone (the first 40): 661,384
+   THE TRUE READ: its list 6576 px; in both lists 6575; in the read alone 1; in the still alone 5; dots in the read's list 0 of 1 (the part the same at 0)
+      dots not in the read's list: 448,358
+      in the read alone (the first 40): 661,384
+      in the still alone (the first 40): 445,362 446,356 447,355 448,358 451,350
+tick 100, samples as written: box x 428 to 724, y 297 to 460; triangles drawn on the grid 10112, of the piece 460; the still's list 7455 px, 0 of them outside the box; dots 4
+   THE TURNED READ: its list 7460 px; in both lists 7441; in the read alone 19; in the still alone 14; dots in the read's list 0 of 4 (the part the same at 0)
+      dots not in the read's list: 618,424 502,454 511,455 520,456
+      in the read alone (the first 40): 441,355 443,352 535,458 571,403 595,402 599,401 603,400 607,399 614,398 615,428 619,360 629,359 629,394 644,388 662,381 665,355 665,380 678,375 685,372
+      in the still alone (the first 40): 442,353 460,375 490,383 491,357 497,358 502,454 503,388 511,455 513,360 516,393 520,456 524,361 618,424 687,354
+   THE TRUE READ: its list 7456 px; in both lists 7441; in the read alone 15; in the still alone 14; dots in the read's list 0 of 4 (the part the same at 0)
+      dots not in the read's list: 618,424 502,454 511,455 520,456
+      in the read alone (the first 40): 571,403 595,402 599,401 603,400 607,399 614,398 619,360 629,359 629,394 644,388 662,381 665,355 665,380 678,375 685,372
+      in the still alone (the first 40): 442,353 460,375 490,383 491,357 497,358 502,454 503,388 511,455 513,360 516,393 520,456 524,361 618,424 687,354
+tick 100, samples y turned over: box x 428 to 724, y 297 to 460; triangles drawn on the grid 10112, of the piece 460; the still's list 7455 px, 0 of them outside the box; dots 4
+   THE TURNED READ: its list 7455 px; in both lists 7455; in the read alone 0; in the still alone 0; dots in the read's list 4 of 4 (the part the same at 4)
+      dots: 618,424 by part 4 at 1 sample (head 11590), needed part 4: the same | 502,454 by part 5 at 1 sample (head 11739), needed part 5: the same | 511,455 by part 5 at 1 sample (head 11739), needed part 5: the same | 520,456 by part 5 at 1 sample (head 11739), needed part 5: the same
+   THE TRUE READ: its list 7451 px; in both lists 7450; in the read alone 1; in the still alone 5; dots in the read's list 0 of 4 (the part the same at 0)
+      dots not in the read's list: 618,424 502,454 511,455 520,456
+      in the read alone (the first 40): 451,367
+      in the still alone (the first 40): 442,353 502,454 511,455 520,456 618,424
+tick 125, samples as written: box x 444 to 711, y 302 to 458; triangles drawn on the grid 10096, of the piece 435; the still's list 304 px, 0 of them outside the box; dots 2
+   THE TURNED READ: its list 305 px; in both lists 297; in the read alone 8; in the still alone 7; dots in the read's list 1 of 2 (the part the same at 1)
+      dots: 690,365 by part 5 at 1 sample (head 11837), needed part 5: the same
+      dots not in the read's list: 617,419
+      in the read alone (the first 40): 605,389 607,380 614,423 619,416 623,377 624,374 635,373 689,369
+      in the still alone (the first 40): 524,376 532,378 548,378 555,382 564,380 617,419 691,361
+   THE TRUE READ: its list 299 px; in both lists 295; in the read alone 4; in the still alone 9; dots in the read's list 0 of 2 (the part the same at 0)
+      dots not in the read's list: 690,365 617,419
+      in the read alone (the first 40): 607,380 623,377 624,374 635,373
+      in the still alone (the first 40): 524,376 532,378 548,378 555,382 564,380 617,419 690,365 691,360 691,361
+tick 125, samples y turned over: box x 444 to 711, y 302 to 458; triangles drawn on the grid 10096, of the piece 435; the still's list 304 px, 0 of them outside the box; dots 2
+   THE TURNED READ: its list 304 px; in both lists 304; in the read alone 0; in the still alone 0; dots in the read's list 2 of 2 (the part the same at 2)
+      dots: 690,365 by part 5 at 1 sample (head 11837), needed part 5: the same | 617,419 by part 4 at 1 sample (head 11590), needed part 4: the same
+   THE TRUE READ: its list 300 px; in both lists 300; in the read alone 0; in the still alone 4; dots in the read's list 0 of 2 (the part the same at 0)
+      dots not in the read's list: 690,365 617,419
+      in the still alone (the first 40): 617,419 690,365 691,360 691,361
+== THE COUNTS, four ticks
+samples as written, the turned read: list 15995 px; in both 15941; in the read alone 54; in the still alone 53; the two lists differ at 107 px; dots in the list 1 of 13 (the part the same at 1)
+samples as written, the true read: list 15979 px; in both 15938; in the read alone 41; in the still alone 56; the two lists differ at 97 px; dots in the list 0 of 13 (the part the same at 0)
+samples y turned over, the turned read: list 15995 px; in both 15994; in the read alone 1; in the still alone 0; the two lists differ at 1 px; dots in the list 13 of 13 (the part the same at 13)
+samples y turned over, the true read: list 15976 px; in both 15974; in the read alone 2; in the still alone 20; the two lists differ at 22 px; dots in the list 0 of 13 (the part the same at 0)
+THE BAR, samples as written: (1) 10 or more dots, each part the same: NOT MET (1, 1); (2) the lists differ at 6 px or fewer: NOT MET (107); (3) the true read holds 3 dots or fewer: met (0) -> DOES NOT HOLD
+THE BAR, samples y turned over: (1) 10 or more dots, each part the same: met (13, 13); (2) the lists differ at 6 px or fewer: met (1); (3) the true read holds 3 dots or fewer: met (0) -> HOLDS ON THIS READ
