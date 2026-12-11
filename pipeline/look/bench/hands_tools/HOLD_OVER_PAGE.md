@@ -62,3 +62,13 @@ The scripted hands and the controllers give no joints: 0 files BY FILE.
   with its old and new value before the build is offered.
 - (HO7) the tracked night (hands.player with tracked hands): its moved ticks and places are counted and named.
 - (HO8) what a tracked hand in a headset does stays UNKNOWN by name; the 3 and the 2 are chosen on a made hand.
+
+## SET RIGHT, 06:49 MT (after the read by file, HOLD_OVER_FILES_READ.md). The lines above stand as written.
+- WRONG above: "No row reads a tracked toss today". tests/hands.gestures.test.ts lines 225 to 303 reads one, and
+  the plain form above (3 ticks open before every let-go) is FORECAST to turn its bar red. Not run.
+- WRONG above in six of twelve: the line of files by name. See the read's table.
+- The form now put first: wait the 3 ticks only while the palm goes under carryMetresPerSecond (0.4 m/s); a
+  faster hand lets go on the tick as today. The take keeps its one tick. Tracking lost lets go on that tick.
+- Bars changed for it: (HO1) is asked of the still cells and of the carried cells' ticks under 0.4 m/s; the
+  carried cells' fast ticks are counted and named apart. (HO2) for the take falls away: (TF2) stays red by name.
+  Added (HO9): the tracked toss of gestures leaves the hand on the same tick as today, printed.
