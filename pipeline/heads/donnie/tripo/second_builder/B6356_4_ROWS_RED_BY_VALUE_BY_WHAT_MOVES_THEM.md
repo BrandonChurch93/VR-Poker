@@ -416,3 +416,63 @@ at its own looks. What the first trial (the lids over the disc)
 read on these rows: its record holds one look and one ball; not
 counted here. The forecast stays 11 of 22, from no run; by these
 files it is the less sure. Nothing is built.
+
+### The shape's kinds of 3 rows or more: their trial files (11:47 AM MT)
+
+MEASURED by `trial_files_of_a_kind_and_the_commits_that_added_them.py`
+(committed at 6df8777ee before its run; record
+`b6356/trial_files_of_the_shape_kinds_and_their_commits.json`): 13
+kinds of the head's shape hold 3 rows or more; 44 files named trial
+or not_landed name their rulings or tools. Which commit added each
+file is read from git. What a commit's subject says is its
+builder's word (STATED). I have read through only the files named
+below as read.
+
+| Kind (rows) | Files, commits | One line |
+| --- | --- | --- |
+| Lower lids' edge (22) | 6, 4 | Three trials, none landed; read above. |
+| Lids at the laugh's peak (8) | 2, 2 | Rough trials w4 and w4m, read on the suite, not landed. Not read by me. |
+| Chin by reader ty8 (8) | 0, 0 | None found. 4 stay red by name; 4 may not be the head's (above). |
+| Lips' skin beside the corners (5) | 0, 0 | None found by name. The smallest change stays on paper (B6356 (2)). |
+| Skin under the lower lip (4) | 8, 5 | Read; see below. |
+| Eyes' forwards (4) | 5, 3 | Trials of the ball turned and of the disc's paint; the ball's points and the paint are closed now. |
+| Skin shaded by the moved normal (4) | 1, 1 | Stays red by name; the normals road is closed. |
+| Mouth corners on the page (4) | 22, 21 | Corner trials c, f, r, w by name, none landed. Not read by me. |
+| Open mouth: no skin inside (4) | 23, 22 | Mostly the same files. Not read by me. |
+| Eyes at the laugh: the dark's share (4) | 0, 0 | None found. |
+| Fold under the lower lip (3) | 8, 5 | Read; see below. |
+| Lids at 26.3 upright (3) | 1, 1 | The w4m suite read alone. Not read by me. |
+| Eyes at the copy's size (3) | 3, 3 | Disc paint trials A and B; no mend toward a black disc. |
+
+**The turned-over rows by part.** MEASURED on the standing pair by
+the first builder's reader `turned_under_the_lip_by_part.py`, run
+unchanged (record
+`b6356/turned_under_the_lip_by_part_standing_pair.json`). Each
+turned triangle stands under one part.
+
+| Tier, face | Turned | The head's own lining | The fold | The rest of the skin |
+| --- | --- | --- | --- | --- |
+| Film ecafd11e, jawOpen 0.678 | 93 | 66 | 10 | 17 |
+| Film, viseme_aa 1 with jawOpen 0.749 | 646 | 458 | 87 | 101 |
+| Rough 0ede6f9a, jawOpen 0.678 | 44 | 17 | 0 | 27 |
+| Rough, viseme_aa 1 with jawOpen 0.749 | 146 | 27 | 4 | 115 |
+
+So the table's worst value in the head's shape (646 against 0) is
+for the most part the head's own lining (458 of 646), where I may
+build nothing. Inside the box where the join's mouth fit takes the
+head's lining out (STATED by the reader's own words) stand 244 of
+the 458 and 69 of the 101. The four rows of the skin under the lip
+cannot read 0 while the lining is counted and is turned; the row's
+own note in shapes.test.mjs says the same of the lips' seam and the
+pocket's back corner.
+
+The three fold rows (film 10 and 87, rough 4) read the fold alone.
+STATED by the first builder's record
+`unturn_trial_film_fold_under_the_lower_lip_mm_10_not_landed.json`
+(commit a8f48729d, Dec 7; film 657a61c8, an older file): unturn.py
+with the fold's box took the fold from 10 and 87 to 0 and 0, and
+the whole skin from 198 and 705 to 188 and 632; it changed jawOpen
+at 270 points and viseme_aa at 266, by at most 4.94 mm. It was not
+landed; why, I have not found written (UNKNOWN). It is not mine,
+it changes film bytes of two shapes, and it is named here as a
+thing read, not as a trial put forward.

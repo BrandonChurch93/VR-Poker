@@ -1,0 +1,610 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/trial_files_of_a_kind_and_the_commits_that_added_them.py",
+ "index": "b6356/kinds_and_the_files_that_name_their_rulings.json",
+ "group": "the head's shape (its points at rest and the shapes' rows)",
+ "atLeastRows": 3,
+ "says": "a commit's subject is its builder's words (STATED); a file found is a place to read, not a finding",
+ "kinds": [
+  {
+   "kind": "lower lids' edge on the file with each ball at the ends of the looks",
+   "rows": 22,
+   "rulings": [
+    "B1971 (3)"
+   ],
+   "files": [
+    {
+     "file": "lid_edge_on_the_page_held_and_cards_named_film_and_trial_sha256_e7aa375f_not_landed.json",
+     "addedBy": "0c0120015",
+     "day": "Dec 7",
+     "subject": "Donnie head: the lid's edge read on the page, held look and cards look, the named film and the trial that is not landed (lid_edge.py; no head file)"
+    },
+    {
+     "file": "lid_looks_held_with_the_aims_patch_half_and_none_named_pair_and_film_trial_sha256_e7aa375f_not_landed.json",
+     "addedBy": "000ed37dd",
+     "day": "Dec 7",
+     "subject": "Donnie head: readings for the lower lid's step on film (readers of 39ce3127; no head file, the trial is not landed)"
+    },
+    {
+     "file": "lid_looks_on_the_trial_of_the_turn_sha256_1015a8a8_44082ac7.json",
+     "addedBy": "f379a9d3a",
+     "day": "Dec 7",
+     "subject": "Donnie head: a reader of the lids at the ends of the page's looks, and its readings"
+    },
+    {
+     "file": "lid_looks_on_the_trial_under_his_disc_sha256_6951dc97_2e909053.json",
+     "addedBy": "f379a9d3a",
+     "day": "Dec 7",
+     "subject": "Donnie head: a reader of the lids at the ends of the page's looks, and its readings"
+    },
+    {
+     "file": "lid_over_disc_trial_film_the_held_look_of_75eaf0d8_eyeball_R_lower_lid_sha256_e7aa375f_not_landed.json",
+     "addedBy": "000ed37dd",
+     "day": "Dec 7",
+     "subject": "Donnie head: readings for the lower lid's step on film (readers of 39ce3127; no head file, the trial is not landed)"
+    },
+    {
+     "file": "rough_trial_w4m_with_disc_B_suite_read_not_landed.json",
+     "addedBy": "0ae883b4d",
+     "day": "Dec 8",
+     "subject": "Donnie head: trial w4m with disc B on rough (B3185 (2), B3200) read on the whole suite; not landed, no head file"
+    }
+   ],
+   "commits": 4
+  },
+  {
+   "kind": "lids at his laugh's peak from the seat",
+   "rows": 8,
+   "rulings": [
+    "B2892 (2)",
+    "B2902 (1)"
+   ],
+   "files": [
+    {
+     "file": "rough_trial_w4_suite_32_rows_read_not_landed.json",
+     "addedBy": "70561c68b",
+     "day": "Dec 8",
+     "subject": "Donnie head: trial w4 of rough, the 32 rows read on it (B3158 (1)); not landed, no head file"
+    },
+    {
+     "file": "rough_trial_w4m_with_disc_B_suite_read_not_landed.json",
+     "addedBy": "0ae883b4d",
+     "day": "Dec 8",
+     "subject": "Donnie head: trial w4m with disc B on rough (B3185 (2), B3200) read on the whole suite; not landed, no head file"
+    }
+   ],
+   "commits": 2
+  },
+  {
+   "kind": "chin at his laugh's peak from the seat, by reader ty8",
+   "rows": 8,
+   "rulings": [],
+   "files": [],
+   "commits": 0
+  },
+  {
+   "kind": "lips' skin beside the mouth corners",
+   "rows": 5,
+   "rulings": [
+    "B4327 (4)"
+   ],
+   "files": [],
+   "commits": 0
+  },
+  {
+   "kind": "skin under the lower lip does not turn over",
+   "rows": 4,
+   "rulings": [
+    "B1731 (6)"
+   ],
+   "files": [
+    {
+     "file": "lip_trials_m0_m15_viseme_aa_not_landed.json",
+     "addedBy": "6a22e79b1",
+     "day": "Dec 8",
+     "subject": "Donnie head: the lip trials m0 and m15 by print (B3551 (2)): viseme_aa lifts the upper lip 0.54 and 2.04 mm within 14 mm of the middle; nothing landed"
+    },
+    {
+     "file": "turned_by_weight_pair_in_hand_and_trial_c9_not_landed.json",
+     "addedBy": "79dfedd2f",
+     "day": "Dec 8",
+     "subject": "Donnie head: turned_by_weight.py, the reader behind the 3:53 AM numbers (turned triangles at shares of three faces), with its reading of the pair in hand and of trial c9 (not landed)"
+    },
+    {
+     "file": "turned_px_from_the_seat_film_trial_c10_not_landed.json",
+     "addedBy": "47069dd7c",
+     "day": "Dec 8",
+     "subject": "Donnie head: a reader of the px a trial's newly turned triangles draw from the seat, and its print on trial c9 (not landed) (B3524 (a))"
+    },
+    {
+     "file": "turned_px_from_the_seat_film_trial_c9_not_landed.json",
+     "addedBy": "47069dd7c",
+     "day": "Dec 8",
+     "subject": "Donnie head: a reader of the px a trial's newly turned triangles draw from the seat, and its print on trial c9 (not landed) (B3524 (a))"
+    },
+    {
+     "file": "turned_px_from_the_seat_rough_trial_c10_not_landed.json",
+     "addedBy": "47069dd7c",
+     "day": "Dec 8",
+     "subject": "Donnie head: a reader of the px a trial's newly turned triangles draw from the seat, and its print on trial c9 (not landed) (B3524 (a))"
+    },
+    {
+     "file": "turned_px_from_the_seat_rough_trial_c9_not_landed.json",
+     "addedBy": "47069dd7c",
+     "day": "Dec 8",
+     "subject": "Donnie head: a reader of the px a trial's newly turned triangles draw from the seat, and its print on trial c9 (not landed) (B3524 (a))"
+    },
+    {
+     "file": "turned_under_the_lip_by_part_trial_c9_not_landed.json",
+     "addedBy": "4fc5267d5",
+     "day": "Dec 8",
+     "subject": "Donnie head: chin trial c9's print, not landed (B3503 (2)): jaw_side_less.py --y0 --y1; chin_px_by_part.py prints the counted triangles' box at rest; four frames of line A6.79 before and after on both tiers; turned triangles of the trial (turned_under_the_lip_by_part.py run on the trial files under the head files' names in a scratch folder)"
+    },
+    {
+     "file": "unturn_trial_film_fold_under_the_lower_lip_mm_10_not_landed.json",
+     "addedBy": "a8f48729d",
+     "day": "Dec 7",
+     "subject": "Donnie's head: readings (B2072 (a)): skin to the ball behind it along the ray and the depth step at the two px and the trial's eight, on both drawers; specks and the red px on both drawers at 70 and 13.3; a trial of the fold's mend on film, not landed"
+    }
+   ],
+   "commits": 5
+  },
+  {
+   "kind": "eyes' forwards, on the file",
+   "rows": 4,
+   "rulings": [
+    "B1919 (2)"
+   ],
+   "files": [
+    {
+     "file": "ball_disc_trials_A_B_not_landed_rows.json",
+     "addedBy": "7d60294f8",
+     "day": "Dec 8",
+     "subject": "Donnie head: disc paint trials A and B read at the laugh (not landed); the upper lip's inner face rows by parts with its reader (B3147 (3), (4))"
+    },
+    {
+     "file": "ball_turned_about_its_own_middle_trial_not_landed_eye_aim_at_the_held_look_26_3_film_sha256_44082ac7.json",
+     "addedBy": "7c76b94f7",
+     "day": "Dec 7",
+     "subject": "Donnie head: each eye's forward against its line to the seat at the held look, on the named pair and on the trial of the turn (B1945, B2150 (4))"
+    },
+    {
+     "file": "ball_turned_about_its_own_middle_trial_not_landed_eye_aim_at_the_held_look_26_3_rough_sha256_1015a8a8.json",
+     "addedBy": "7c76b94f7",
+     "day": "Dec 7",
+     "subject": "Donnie head: each eye's forward against its line to the seat at the held look, on the named pair and on the trial of the turn (B1945, B2150 (4))"
+    },
+    {
+     "file": "ball_turned_about_its_own_middle_trial_not_landed_eye_axis_film_sha256_44082ac7.json",
+     "addedBy": "14fe64f6d",
+     "day": "Dec 7",
+     "subject": "Donnie head: the nose corner's px traced to their triangles on the named pair, the film's two stills read, and the trial of the turn read against the three rows (B2150 (4), (5))"
+    },
+    {
+     "file": "ball_turned_about_its_own_middle_trial_not_landed_eye_axis_rough_sha256_1015a8a8.json",
+     "addedBy": "14fe64f6d",
+     "day": "Dec 7",
+     "subject": "Donnie head: the nose corner's px traced to their triangles on the named pair, the film's two stills read, and the trial of the turn read against the three rows (B2150 (4), (5))"
+    }
+   ],
+   "commits": 3
+  },
+  {
+   "kind": "skin is shaded by the moved surface's normal",
+   "rows": 4,
+   "rulings": [
+    "B2266 (5)"
+   ],
+   "files": [
+    {
+     "file": "rough_trial_w4m_with_disc_B_suite_read_not_landed.json",
+     "addedBy": "0ae883b4d",
+     "day": "Dec 8",
+     "subject": "Donnie head: trial w4m with disc B on rough (B3185 (2), B3200) read on the whole suite; not landed, no head file"
+    }
+   ],
+   "commits": 1
+  },
+  {
+   "kind": "mouth corners on the page: no row of the head file",
+   "rows": 4,
+   "rulings": [
+    "B2488 (3)"
+   ],
+   "files": [
+    {
+     "file": "candidate_rough_at_the_laugh_readings_not_landed.json",
+     "addedBy": "5c3baf6e4",
+     "day": "Dec 7",
+     "subject": "Donnie head: readings of the candidate for rough under /tmp (sha256 1e80142c: lids at the laugh on both drawers, px at 0,0,0 by owner, the laugh's box) and of trial f for film under /tmp (sha256 198d9f84: three boxes on both drawers); no head file changed, nothing named"
+    },
+    {
+     "file": "corner_trial_c1_with_normals_rough_not_landed_px_outside_the_opening.json",
+     "addedBy": "cb630132d",
+     "day": "Dec 7",
+     "subject": "Donnie head: B2571 (3), rough's trial pair c1 with the eight shapes' normal deltas, read on the corners' reader (not landed)"
+    },
+    {
+     "file": "corner_trials_film_not_landed_px_outside_the_opening.json",
+     "addedBy": "0b4fdb7e9",
+     "day": "Dec 7",
+     "subject": "Donnie head: film's corner trials read (not landed): row B 1,160 to 0 on one trial copy on llvmpipe; the reader prints row B's count"
+    },
+    {
+     "file": "corner_trials_rough_c5_c6_c7_not_landed_px_outside_the_opening.json",
+     "addedBy": "ee233ddec",
+     "day": "Dec 7",
+     "subject": "Donnie head: rough's corner trials c5, c6, c7 read (not landed): c7 reads 0 px outside the opening at both faces on both drawers"
+    },
+    {
+     "file": "corner_trials_rough_not_landed_px_outside_the_opening.json",
+     "addedBy": "0c4315cfb",
+     "day": "Dec 7",
+     "subject": "Donnie head: the reader behind the corners' counts outside and inside the opening, and the four rough trials' readings (B2529 (4)); nothing landed"
+    },
+    {
+     "file": "gap_mend_trial_rough_page_rows.json",
+     "addedBy": "e72d61b9b",
+     "day": "Dec 8",
+     "subject": "Donnie head: the gaps' trial read on the page's stills and on row B2488 (3), both drawers; no head file lands"
+    },
+    {
+     "file": "neck_mend_trial_rough_corner_rows.json",
+     "addedBy": "a29be40c1",
+     "day": "Dec 8",
+     "subject": "Donnie head: the neck trial read on the corner row B2488 (3) and on the eyes' rows; no head file lands"
+    },
+    {
+     "file": "normal_trial_eight_shapes_rough_not_landed_px_outside_the_opening.json",
+     "addedBy": "11743cd3a",
+     "day": "Dec 7",
+     "subject": "Donnie head: the eight shapes' normal trial read on rough's corners and on the near-black beside the opening (B2571 (3)); not landed"
+    },
+    {
+     "file": "rough_corner_trial_r11_not_landed_rows.json",
+     "addedBy": "ef5867d44",
+     "day": "Dec 8",
+     "subject": "B3083 (3): readings - trial r11 of rough's mouth corner at the laugh (under /tmp, not landed) and the three groups left, by row; lining_ring_stands_behind_the_loop.py takes --depth-only"
+    },
+    {
+     "file": "rough_corner_trial_r13_not_landed_rows.json",
+     "addedBy": "c42991d2a",
+     "day": "Dec 8",
+     "subject": "B3083 (3): readings - trial r13 of rough's mouth at the laugh, the widest speech and the open jaw (under /tmp, not landed): skin inside the opening by px, doubled pairs in front of the skin"
+    },
+    {
+     "file": "rough_corner_trial_r3_not_landed_rows.json",
+     "addedBy": "b2b7aaf4f",
+     "day": "Dec 8",
+     "subject": "B2966: readings - trial r3 of rough's mouth corner at the laugh (under /tmp, not landed): skin drawn inside the opening by px on three faces, the corner's trace, and the shared places' moves"
+    },
+    {
+     "file": "rough_corner_trial_r4_and_the_two_sheets_not_landed_rows.json",
+     "addedBy": "2a8d3c1ce",
+     "day": "Dec 8",
+     "subject": "B2966: points_ride_with_points.py (a trial tool on a copy of a tier) and the readings of trial r4 with the trace of the two skin sheets beside his right corner at the laugh (under /tmp, not landed)"
+    },
+    {
+     "file": "rough_corner_trial_r5_not_landed_rows.json",
+     "addedBy": "cff4fe2ec",
+     "day": "Dec 8",
+     "subject": "B2966: readings - trial r5 of rough's mouth corner (three loop points ride with the lip's front sheet; under /tmp, not landed) on three faces against trial r1"
+    },
+    {
+     "file": "rough_corner_trial_w3_not_landed_rows.json",
+     "addedBy": "f468751ee",
+     "day": "Dec 8",
+     "subject": "Rough corner: points_ride_with_points.py --added; trial w3 read on both drawers at the widest, not landed"
+    },
+    {
+     "file": "rough_corner_trial_w4_not_landed_rows.json",
+     "addedBy": "7082eb6df",
+     "day": "Dec 8",
+     "subject": "Donnie head: trial w4 of rough (not landed, not named): rows read on gl and ss"
+    },
+    {
+     "file": "rough_corner_trials_r14_w1_not_landed_rows.json",
+     "addedBy": "87c658980",
+     "day": "Dec 8",
+     "subject": "Rough corner: trials r14 and w1 read on both drawers, not landed; points_ride_with_points.py --into"
+    },
+    {
+     "file": "rough_corner_trials_r1_r2_not_landed_rows.json",
+     "addedBy": "2b31470ae",
+     "day": "Dec 8",
+     "subject": "Donnie head: the lower lid's edge against the copy of F3 as a reading row with no bar, each count printed MET or NOT MET (B3007 (1)); rows of two trials of rough's mouth corners at the laugh, not landed, nothing named"
+    },
+    {
+     "file": "rough_corner_trials_r6_r7_not_landed_rows.json",
+     "addedBy": "4a46af35b",
+     "day": "Dec 8",
+     "subject": "B3083 (3): readings - trials r6 and r7 of rough's mouth corner at the laugh (points of the sheet under the lip ride with the front sheet; under /tmp, not landed); the picture tool says what --blocks needs"
+    },
+    {
+     "file": "rough_corner_trials_r8_r9_r10_not_landed_rows.json",
+     "addedBy": "b153c1898",
+     "day": "Dec 8",
+     "subject": "B3083 (3): readings - trials r8, r9, r10 of rough's mouth corner (under /tmp, not landed): skin inside the opening by px and the doubled pairs in front of the skin at the laugh; points_ride_with_points.py takes --part"
+    },
+    {
+     "file": "skin_inside_the_opening_film_widest_trials_not_landed.json",
+     "addedBy": "dbf9bb72b",
+     "day": "Dec 7",
+     "subject": "Donnie head: readings of trials, none landed: film f15 and one in-memory trial at the widest speech; the rough dark twin tw1 (B2773 (1), (3))"
+    },
+    {
+     "file": "trial_f_film_mouth_boxes_readings_not_landed.json",
+     "addedBy": "5c3baf6e4",
+     "day": "Dec 7",
+     "subject": "Donnie head: readings of the candidate for rough under /tmp (sha256 1e80142c: lids at the laugh on both drawers, px at 0,0,0 by owner, the laugh's box) and of trial f for film under /tmp (sha256 198d9f84: three boxes on both drawers); no head file changed, nothing named"
+    },
+    {
+     "file": "trial_g_film_mouth_boxes_rows_readings_not_landed.json",
+     "addedBy": "5a43b64f1",
+     "day": "Dec 8",
+     "subject": "Donnie head: a reader for the level runs of the lower lid's edge by the reader ka7's rule (B2986), its readings on sheet m40's three rows and on a copy of F3; trial g of film read on the mouth's three boxes on gl; no head file changed, nothing named"
+    }
+   ],
+   "commits": 21
+  },
+  {
+   "kind": "open mouth on the page: no skin is drawn inside",
+   "rows": 4,
+   "rulings": [
+    "B2686 (3)"
+   ],
+   "files": [
+    {
+     "file": "candidate_rough_at_the_laugh_readings_not_landed.json",
+     "addedBy": "5c3baf6e4",
+     "day": "Dec 7",
+     "subject": "Donnie head: readings of the candidate for rough under /tmp (sha256 1e80142c: lids at the laugh on both drawers, px at 0,0,0 by owner, the laugh's box) and of trial f for film under /tmp (sha256 198d9f84: three boxes on both drawers); no head file changed, nothing named"
+    },
+    {
+     "file": "corner_trial_c1_with_normals_rough_not_landed_px_outside_the_opening.json",
+     "addedBy": "cb630132d",
+     "day": "Dec 7",
+     "subject": "Donnie head: B2571 (3), rough's trial pair c1 with the eight shapes' normal deltas, read on the corners' reader (not landed)"
+    },
+    {
+     "file": "corner_trial_film_f15_not_landed_passes.json",
+     "addedBy": "57c7d1b4c",
+     "day": "Dec 7",
+     "subject": "Trials' readings, none landed: the dots at rough's laugh (d1, d2), film's corners (f14 on the machine's GL; f15's passes)"
+    },
+    {
+     "file": "corner_trials_film_not_landed_px_outside_the_opening.json",
+     "addedBy": "0b4fdb7e9",
+     "day": "Dec 7",
+     "subject": "Donnie head: film's corner trials read (not landed): row B 1,160 to 0 on one trial copy on llvmpipe; the reader prints row B's count"
+    },
+    {
+     "file": "corner_trials_rough_c5_c6_c7_not_landed_px_outside_the_opening.json",
+     "addedBy": "ee233ddec",
+     "day": "Dec 7",
+     "subject": "Donnie head: rough's corner trials c5, c6, c7 read (not landed): c7 reads 0 px outside the opening at both faces on both drawers"
+    },
+    {
+     "file": "corner_trials_rough_not_landed_px_outside_the_opening.json",
+     "addedBy": "0c4315cfb",
+     "day": "Dec 7",
+     "subject": "Donnie head: the reader behind the corners' counts outside and inside the opening, and the four rough trials' readings (B2529 (4)); nothing landed"
+    },
+    {
+     "file": "neck_mend_trial_rough_corner_rows.json",
+     "addedBy": "a29be40c1",
+     "day": "Dec 8",
+     "subject": "Donnie head: the neck trial read on the corner row B2488 (3) and on the eyes' rows; no head file lands"
+    },
+    {
+     "file": "normal_trial_eight_shapes_rough_not_landed_px_outside_the_opening.json",
+     "addedBy": "11743cd3a",
+     "day": "Dec 7",
+     "subject": "Donnie head: the eight shapes' normal trial read on rough's corners and on the near-black beside the opening (B2571 (3)); not landed"
+    },
+    {
+     "file": "rough_corner_trial_r11_not_landed_rows.json",
+     "addedBy": "ef5867d44",
+     "day": "Dec 8",
+     "subject": "B3083 (3): readings - trial r11 of rough's mouth corner at the laugh (under /tmp, not landed) and the three groups left, by row; lining_ring_stands_behind_the_loop.py takes --depth-only"
+    },
+    {
+     "file": "rough_corner_trial_r13_not_landed_rows.json",
+     "addedBy": "c42991d2a",
+     "day": "Dec 8",
+     "subject": "B3083 (3): readings - trial r13 of rough's mouth at the laugh, the widest speech and the open jaw (under /tmp, not landed): skin inside the opening by px, doubled pairs in front of the skin"
+    },
+    {
+     "file": "rough_corner_trial_r3_not_landed_rows.json",
+     "addedBy": "b2b7aaf4f",
+     "day": "Dec 8",
+     "subject": "B2966: readings - trial r3 of rough's mouth corner at the laugh (under /tmp, not landed): skin drawn inside the opening by px on three faces, the corner's trace, and the shared places' moves"
+    },
+    {
+     "file": "rough_corner_trial_r4_and_the_two_sheets_not_landed_rows.json",
+     "addedBy": "2a8d3c1ce",
+     "day": "Dec 8",
+     "subject": "B2966: points_ride_with_points.py (a trial tool on a copy of a tier) and the readings of trial r4 with the trace of the two skin sheets beside his right corner at the laugh (under /tmp, not landed)"
+    },
+    {
+     "file": "rough_corner_trial_r5_not_landed_rows.json",
+     "addedBy": "cff4fe2ec",
+     "day": "Dec 8",
+     "subject": "B2966: readings - trial r5 of rough's mouth corner (three loop points ride with the lip's front sheet; under /tmp, not landed) on three faces against trial r1"
+    },
+    {
+     "file": "rough_corner_trial_w3_not_landed_rows.json",
+     "addedBy": "f468751ee",
+     "day": "Dec 8",
+     "subject": "Rough corner: points_ride_with_points.py --added; trial w3 read on both drawers at the widest, not landed"
+    },
+    {
+     "file": "rough_corner_trial_w4_not_landed_rows.json",
+     "addedBy": "7082eb6df",
+     "day": "Dec 8",
+     "subject": "Donnie head: trial w4 of rough (not landed, not named): rows read on gl and ss"
+    },
+    {
+     "file": "rough_corner_trials_r14_w1_not_landed_rows.json",
+     "addedBy": "87c658980",
+     "day": "Dec 8",
+     "subject": "Rough corner: trials r14 and w1 read on both drawers, not landed; points_ride_with_points.py --into"
+    },
+    {
+     "file": "rough_corner_trials_r1_r2_not_landed_rows.json",
+     "addedBy": "2b31470ae",
+     "day": "Dec 8",
+     "subject": "Donnie head: the lower lid's edge against the copy of F3 as a reading row with no bar, each count printed MET or NOT MET (B3007 (1)); rows of two trials of rough's mouth corners at the laugh, not landed, nothing named"
+    },
+    {
+     "file": "rough_corner_trials_r6_r7_not_landed_rows.json",
+     "addedBy": "4a46af35b",
+     "day": "Dec 8",
+     "subject": "B3083 (3): readings - trials r6 and r7 of rough's mouth corner at the laugh (points of the sheet under the lip ride with the front sheet; under /tmp, not landed); the picture tool says what --blocks needs"
+    },
+    {
+     "file": "rough_corner_trials_r8_r9_r10_not_landed_rows.json",
+     "addedBy": "b153c1898",
+     "day": "Dec 8",
+     "subject": "B3083 (3): readings - trials r8, r9, r10 of rough's mouth corner (under /tmp, not landed): skin inside the opening by px and the doubled pairs in front of the skin at the laugh; points_ride_with_points.py takes --part"
+    },
+    {
+     "file": "rough_trial_w4m_with_disc_B_suite_read_not_landed.json",
+     "addedBy": "0ae883b4d",
+     "day": "Dec 8",
+     "subject": "Donnie head: trial w4m with disc B on rough (B3185 (2), B3200) read on the whole suite; not landed, no head file"
+    },
+    {
+     "file": "skin_inside_the_opening_film_widest_trials_not_landed.json",
+     "addedBy": "dbf9bb72b",
+     "day": "Dec 7",
+     "subject": "Donnie head: readings of trials, none landed: film f15 and one in-memory trial at the widest speech; the rough dark twin tw1 (B2773 (1), (3))"
+    },
+    {
+     "file": "trial_f_film_mouth_boxes_readings_not_landed.json",
+     "addedBy": "5c3baf6e4",
+     "day": "Dec 7",
+     "subject": "Donnie head: readings of the candidate for rough under /tmp (sha256 1e80142c: lids at the laugh on both drawers, px at 0,0,0 by owner, the laugh's box) and of trial f for film under /tmp (sha256 198d9f84: three boxes on both drawers); no head file changed, nothing named"
+    },
+    {
+     "file": "trial_g_film_mouth_boxes_rows_readings_not_landed.json",
+     "addedBy": "5a43b64f1",
+     "day": "Dec 8",
+     "subject": "Donnie head: a reader for the level runs of the lower lid's edge by the reader ka7's rule (B2986), its readings on sheet m40's three rows and on a copy of F3; trial g of film read on the mouth's three boxes on gl; no head file changed, nothing named"
+    }
+   ],
+   "commits": 22
+  },
+  {
+   "kind": "eyes at the laugh: the dark's share of the opening",
+   "rows": 4,
+   "rulings": [
+    "B3297 (4)",
+    "B3311 (2)"
+   ],
+   "files": [],
+   "commits": 0
+  },
+  {
+   "kind": "fold under the lower lip does not turn over",
+   "rows": 3,
+   "rulings": [
+    "B1731 (6)"
+   ],
+   "files": [
+    {
+     "file": "lip_trials_m0_m15_viseme_aa_not_landed.json",
+     "addedBy": "6a22e79b1",
+     "day": "Dec 8",
+     "subject": "Donnie head: the lip trials m0 and m15 by print (B3551 (2)): viseme_aa lifts the upper lip 0.54 and 2.04 mm within 14 mm of the middle; nothing landed"
+    },
+    {
+     "file": "turned_by_weight_pair_in_hand_and_trial_c9_not_landed.json",
+     "addedBy": "79dfedd2f",
+     "day": "Dec 8",
+     "subject": "Donnie head: turned_by_weight.py, the reader behind the 3:53 AM numbers (turned triangles at shares of three faces), with its reading of the pair in hand and of trial c9 (not landed)"
+    },
+    {
+     "file": "turned_px_from_the_seat_film_trial_c10_not_landed.json",
+     "addedBy": "47069dd7c",
+     "day": "Dec 8",
+     "subject": "Donnie head: a reader of the px a trial's newly turned triangles draw from the seat, and its print on trial c9 (not landed) (B3524 (a))"
+    },
+    {
+     "file": "turned_px_from_the_seat_film_trial_c9_not_landed.json",
+     "addedBy": "47069dd7c",
+     "day": "Dec 8",
+     "subject": "Donnie head: a reader of the px a trial's newly turned triangles draw from the seat, and its print on trial c9 (not landed) (B3524 (a))"
+    },
+    {
+     "file": "turned_px_from_the_seat_rough_trial_c10_not_landed.json",
+     "addedBy": "47069dd7c",
+     "day": "Dec 8",
+     "subject": "Donnie head: a reader of the px a trial's newly turned triangles draw from the seat, and its print on trial c9 (not landed) (B3524 (a))"
+    },
+    {
+     "file": "turned_px_from_the_seat_rough_trial_c9_not_landed.json",
+     "addedBy": "47069dd7c",
+     "day": "Dec 8",
+     "subject": "Donnie head: a reader of the px a trial's newly turned triangles draw from the seat, and its print on trial c9 (not landed) (B3524 (a))"
+    },
+    {
+     "file": "turned_under_the_lip_by_part_trial_c9_not_landed.json",
+     "addedBy": "4fc5267d5",
+     "day": "Dec 8",
+     "subject": "Donnie head: chin trial c9's print, not landed (B3503 (2)): jaw_side_less.py --y0 --y1; chin_px_by_part.py prints the counted triangles' box at rest; four frames of line A6.79 before and after on both tiers; turned triangles of the trial (turned_under_the_lip_by_part.py run on the trial files under the head files' names in a scratch folder)"
+    },
+    {
+     "file": "unturn_trial_film_fold_under_the_lower_lip_mm_10_not_landed.json",
+     "addedBy": "a8f48729d",
+     "day": "Dec 7",
+     "subject": "Donnie's head: readings (B2072 (a)): skin to the ball behind it along the ray and the depth step at the two px and the trial's eight, on both drawers; specks and the red px on both drawers at 70 and 13.3; a trial of the fold's mend on film, not landed"
+    }
+   ],
+   "commits": 5
+  },
+  {
+   "kind": "lids from the seat at 26.3 degrees upright",
+   "rows": 3,
+   "rulings": [
+    "B1824 (1)"
+   ],
+   "files": [
+    {
+     "file": "rough_trial_w4m_with_disc_B_suite_read_not_landed.json",
+     "addedBy": "0ae883b4d",
+     "day": "Dec 8",
+     "subject": "Donnie head: trial w4m with disc B on rough (B3185 (2), B3200) read on the whole suite; not landed, no head file"
+    }
+   ],
+   "commits": 1
+  },
+  {
+   "kind": "eyes at the copy's size: the dark middle and the ring",
+   "rows": 3,
+   "rulings": [
+    "B3247 (3)"
+   ],
+   "files": [
+    {
+     "file": "ball_disc_trials_A_B_not_landed_rows.json",
+     "addedBy": "7d60294f8",
+     "day": "Dec 8",
+     "subject": "Donnie head: disc paint trials A and B read at the laugh (not landed); the upper lip's inner face rows by parts with its reader (B3147 (3), (4))"
+    },
+    {
+     "file": "ball_turned_about_its_own_middle_trial_not_landed_disc_against_his.json",
+     "addedBy": "5c62240df",
+     "day": "Dec 7",
+     "subject": "Donnie head: rows first for the turn (B2150 (4)): each disc on his painted disc, no near-black px at the nose corner"
+    },
+    {
+     "file": "rough_trial_w4m_with_disc_B_suite_read_not_landed.json",
+     "addedBy": "0ae883b4d",
+     "day": "Dec 8",
+     "subject": "Donnie head: trial w4m with disc B on rough (B3185 (2), B3200) read on the whole suite; not landed, no head file"
+    }
+   ],
+   "commits": 3
+  }
+ ]
+}
