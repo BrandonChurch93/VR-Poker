@@ -5889,3 +5889,63 @@ Forecasts.
 - E6 (low trust): none of the three records (the push's mark, a row, another thing's hit) in that step in under 5 of the 93.
 
 **Limits.** The 93 are the base's starts; on d6e4e1a5 the same seeds are read, whatever the bottle does there. The push's mark is read as new where its two numbers differ from the tick before; a hand that pushes twice from one place would read as not new the second time. "Inside" is the hands' solid against an upright round, not the table's push shape. Nothing here is a measure in ms and nothing is said of a look.
+
+## 126. As found: on d6e4e1a5 the bottle stands upright in its place in 87 of 93 and the hand passes through its outline in 93; on 1c6baf8b the hand's push moves it in 86 and the struck glass in 7. On paper: a tree that held f0aca6de and d6e4e1a5 (12:53 PM MT)
+
+**Section 125's two reads as found, then the lead's B6444 (5) on paper.** Run after section 125 was pushed (67fca05c; units160 exit 0, 75 passed, 3 expected fail of 78, 188.96 s). Each tree checked out with no branch, each read once; the tree's status 0 after each; `git branch -a | wc -l` 113 before and after; disk 5,781 MB before each run. Counts and ranges are printed by the tool or by a script over its prints.
+
+**Misses first.**
+
+- E5 FELL. I forecast the bottle's own record of a hit new on some tick in under 30 of the 93. Found: 92 of 93.
+- A limit I did not say in section 124 and Mail 436. "How deep" there (0.4 to 11.5 mm; tip 4 to 9.5, knuckle 3 to 11.5) stops at the ball's own radius: by the file the tip's ball is 9.5 mm and the knuckle's 11.5 mm (src/hands/skeleton.ts lines 47, 48). Where the print gives the radius, the ball's middle is inside the bottle's round and how far past is not read. So "the least on the tick it first moves -11.5 to -9.5 mm in the 86" says: the ball's middle is inside the round on that tick. No number there was wrong; the words were short of the limit.
+
+MET: D1, D2, D3, D4 (by one start), D5, E1, E2, E3, E4, E6.
+
+**1. `npx tsx /tmp/fg/lv/cfg/stand93.mts roadb` on d6e4e1a5** (MEASURED: exit 0, 13 s, error file 0 bytes, 97 lines: 93 STAND, 4 SUMS).
+
+- D1 MET, the control: 93 of 93.
+- D2 MET: on the tick before the hold tick the bottle is not tipped and within 1 mm of where it stood in 87 of 93; the push's mark on the bottle is new on no tick in 93 of 93.
+- D3 MET: it is over 1 mm from its place in 6, and those 6 are the 6 in which glass.You lies tipped (flare 60; quarters 13, 40, 46, 50, 54): 8.8 to 15.2 mm, first over 1 mm on ticks 19 to 23. In that step or the one before glass.You's own record of a hit is new and names the bottle in 6 of 6; a row "hit of glass.You on whiskey_bottle" is in that step in 4. No other start.
+- D5 MET: the bottle's own up reads 1.000 in 93; where: table 93. Its own record of a hit is new on no tick.
+- D4 MET: a ball of the hand is inside the bottle on some tick in 93 of 93, on 11 to 24 ticks a start (first on ticks 17 to 27). The deepest is by the wrist's ball in 47 (16.3 mm) and by knuckle 3 in 46 (11.5 mm, its own radius: the limit above). "Over the base's 11.5 mm in at least half": 47 of 93, MET by one start.
+
+So where the bottle stands on d6e4e1a5 is no longer UNKNOWN: upright, on the table, in its place in 87 and 8.8 to 15.2 mm off it in the 6 the glass strikes. And road (b)'s own fault is said in mm: the open hand passes through the standing bottle's outline in 93 of 93, the wrist's ball among the balls.
+
+**2. `npx tsx /tmp/fg/lv/cfg/stand93.mts base` on 1c6baf8b** (MEASURED: exit 0, 15 s, error file 0 bytes, 97 lines).
+
+- E1 MET, the control: 93 of 93.
+- E2 MET: in the step the bottle is first over 1 mm from its place the push's mark on the bottle is new in 86, none of them among the 7; in the 7 it is not new.
+- E3 MET: in 7 of 7 glass.You's own record of a hit is new in that step or the one before and names the bottle; a row "hit of glass.You on whiskey_bottle" is in that step in 5.
+- E4 MET: a row "tipped of whiskey_bottle on felt" is in that step in 70, all among the 86; a "spill" row with it in 70.
+- E6 MET: none of the three records in that step in 0.
+- E5 FELL: the bottle's own record of a hit is new on some tick in 92 of 93 (not in flare seed 77), first naming roll.Donnie.0 in 88 (quarters 48, flare 40) and glass.Donnie in 4 (quarters), on ticks 26 to 39: 6 to 16 ticks after the bottle first moves, 6 to 13 after it is first tipped.
+- More from the print: the push's mark is first new one tick before the bottle is over 1 mm in 63 and on that tick in 23; in the 7 it is first new 2 to 4 ticks after. It is new on 3 to 7 ticks a start. On the tick before the hold tick the bottle lies 184.6 to 443.7 mm from where it stood (table 54, air 39), its own up 0.000. A ball is inside the bottle before it is tipped on 2 to 3 ticks a start.
+
+So C2's why is no longer UNKNOWN. The field I read is where the table writes a hit. A hand's push writes none; the bottle's own hit comes 6 to 16 ticks later, when the bottle, sent away, meets Donnie's roll or Donnie's glass. By the table's own records: the hand's push moves the bottle in 86 of the 93, the struck glass in 7.
+
+**Found under the bottle's fault, no bar, no row of its own:** the bottle sent away meets roll.Donnie.0 in 88 and glass.Donnie in 4 of the 93. Whether Donnie's roll or glass is moved or tipped by it is UNKNOWN, not read. It stands on my list under the whiskey bottle; the four bottle rows on scratch are the rows of that fault.
+
+**B6444 (5), on paper alone. Nothing built, no merge tried.**
+
+MEASURED (`git merge-base`, `git diff --numstat 1c6baf8b <tree>`): f0aca6de and d6e4e1a5 both stand on 1c6baf8b. f0aca6de changes src/hands/sources/scripted.ts alone, 5 lines in, 1 out. d6e4e1a5 changes src/scenes/table/index.ts, 4 in, 1 out, and src/scenes/table/queries.ts, 4 in, 1 out. No file in common, so no line in common. The first is the hands' file, the other two the table's; none is mine.
+
+STATED: they meet at run time, not in the text. f0aca6de changes the way the source leads the wrist to five kinds; d6e4e1a5 changes which things the table's push passes by, and reads the pinch point of the hand as the source led it.
+
+My forecast of bottle900's print for a tree that held both, of 900. These are forecasts, not counts:
+
+- glass.You tipped: 0 (medium to high trust). Why: f0aca6de alone gives 0, and road (b) only takes pushes away.
+- the whiskey bottle tipped: 0, at most 10 (medium trust; low trust in the upper edge). Why: on d6e4e1a5 the push's mark on the bottle is new on no tick in the 93 (above), and road (b)'s line passes by the bottle while the pinch point is within 182 mm of its middle (STATED: its half height 140.0 mm and the hands' reach 42 mm). What I lean on and have not read: that f0aca6de's 100 are the hand's push and nothing else (stand93 was not run on f0aca6de: UNKNOWN), and that from over the pinch point stays inside those 182 mm wherever the hand's flat reaches the bottle.
+- both: 0.
+- never held: 0 (medium trust). Why: f0aca6de alone gives 0; road (b) alone gives rocket 4 and darts 17 with the glass tipped, and from over takes the tipped glass away.
+- the thing asked for moved before its hold: 0 (medium trust), as on f0aca6de.
+
+What such a tree would not mend, and would bring, STATED:
+
+- A ball of the hand inside the standing bottle's outline, forecast in at least 90 of f0aca6de's 100 starts: the hand passes through the bottle and the bottle stands (d6e4e1a5 shows it in 93 of 93). That turns a tipped bottle into a hand through a bottle; I say nothing of how either looks.
+- The table's two rows that road (b) turns to failed on d82ec8e5 (tests/table.hand-arrives.test.ts, tests/table.peanutreach.test.ts): forecast failed still; whether from over touches either is UNKNOWN.
+- f0aca6de's own two found faults (the dart start at -0.1 mm, the left hand's flare at -6.2 mm) and its one differing row of the hands' (hands.stroke-calls): forecast unchanged.
+- The rise by the thumb's number (section 125, A): with no tipped glass and no tipped bottle I forecast no wrapped thing lying across the palm, so no rise; low trust, not read.
+
+The bar does not move on this forecast. Nothing named, offered or laid. No mend is opened.
+
+**Limits.** As section 125 said. The 93 are the base's starts; f0aca6de's 7 more were not read by stand93. The push's mark is read as new where its two numbers change. The forecast for both leans on two things not read, named above.
