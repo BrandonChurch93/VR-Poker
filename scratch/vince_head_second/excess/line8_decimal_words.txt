@@ -1,0 +1,15 @@
+line8_decimal_words.txt -- ON PAPER UNTIL THE LEAD SAYS: a read offered in Report 312, NOT RUN without the lead's word.
+Written 2:35:19 AM MT, Friday December 11, 2026, by /root/vince_head_second. No make, no draw, no test, no file of the tree written.
+WHY: bar (b) of the fold 2 scratch trial reads row B's greatest on the made film as 75.0, a print of one decimal, AT the lead's
+limit ("over 75.0 the trial is closed NOT MET by name"). The number past its one decimal is NOT READ.
+WHAT THE TOOL DOES (line8_decimal_read.py, pushed before any run): it runs the pushed line8_by_shape.py whole, no line changed,
+with the word "film" (the port of row B that way2_forecast.py carried on Dec 10; it reads the placed film in the clone). It prints
+the port's five numbers as placed and the greatest to four decimals. Then it reads the two shapes mouthStretchLeft and
+mouthStretchRight out of the made film /dev/shm/fold2/vince-head.film.glb (its sha256 printed), lays them in the port's own moves
+and prints the five numbers and the greatest to four decimals again, with the band point at which it stands.
+WHAT IT IS NOT: the row's own code. The port matched the row's print at one decimal on the placed film (Dec 10: EQUAL). Past the
+decimal the port and the row may part; the read says "by the port".
+FORECASTS (no bars): as placed the five read 81; 16.7; 60; 25; 66.4. With the made moves 81; 16.5; 60; 25; 75.0, the greatest
+to four decimals somewhere from 74.9500 to 75.0500; on which side of 75.0: UNKNOWN, that is the read. If the five with the made
+moves are not the trial's row's print, the port is not the row there and I say so and name no side.
+SIZE, FORECAST: one process under ulimit -v 3000000; under 90 s; peak under 500 MB; root 0 MB (print to /dev/shm, then one push).
