@@ -3061,3 +3061,106 @@ choice; `usedUp` is not yet a field of ShopSlice (the engine's owner's file).
 the hands have not stepped between the shop's word and that reading. That it would be 1 is a forecast from the
 read above, not a measure: nothing of the hands was changed to try it. Whether the row's bar is restated for the
 launch's own step is the lead's to rule.
+
+## 63. The first row seen failing, and the same fault by a second way: the flight comes down through the table (9:25 PM MT)
+
+**The row of section 61, seen failing (MEASURED).** tests/shop.rocketlow.test.ts at 436258fb on
+scratch/shop_wire_builder-rocket, alone, exit 1, 1 failed of 1, 2,501 ms: the launch heard, the shop's word
+bought.1 since 878 until 1058 from (0.322, 0.240, 0.783), the top under that place the floor; 180 ticks of the
+flight read; 35 with a point of the solid under the top (ticks 894 to 928); the lowest 532.2 mm under, over the
+rail. The asks before the last one passed; it fails on "no tick under". B6031 (3): the row is left red by name,
+and the pose is made up, which stays said beside it.
+
+**More scratch nights, the same script with the left wrist led elsewhere (MEASURED on 4b354d37, outside the
+tree).** The table's own numbers: the felt's top 0.740 m, the rail's top 0.752 m, the table's edge between 0.60
+and 0.65 m from its middle by groundAt; the seat's middle at z 0.898; the rocket's box 0.28 by 0.04 by 0.04 m.
+
+| the left wrist led to | the flight starts from | ticks under, of 180 | the lowest |
+| --- | --- | --- | --- |
+| (0.60, 0.80, 0.75) | (0.522, 0.760, 0.633) | 9 (895 to 907) | 12.0 mm under, over the rail |
+| (0.40, 0.95, 1.00) | (0.322, 0.890, 0.883) | 0 | 117.8 mm over the rail on tick 899 |
+| (0.40, 0.95, 1.25) | (0.322, 0.890, 1.133) | 0 | 477.0 mm over the rail on tick 1024 |
+| (0.10, 0.95, 1.30) | (0.022, 0.890, 1.183) | 0 | 202.8 mm over the rail on tick 1033 |
+| (0.10, 0.95, 1.60) | (0.022, 0.890, 1.483) | 23 (1036 to 1058) | 842.6 mm under on tick 1057, over the rail |
+| (0.10, 0.95, 1.90) | (0.022, 0.890, 1.783) | 23 (1036 to 1058) | 830.6 mm under on tick 1057, over the felt |
+
+Two things are read in it (STATED):
+
+1. A start beside the table at about the rail's height is enough: from (0.522, 0.760, 0.633) the rod's skin is
+   12.0 mm under the rail's top as it crosses the rail.
+2. A start ABOVE the top can go under it too, at the other end of the flight. The path comes down to the floor
+   1.9 m along the floor from where it started (ROCKET_FLIGHT.runM, src/shop/rocket.ts). Started far enough
+   behind the seat, that place is under the table, and the rocket comes down through the top in its last 23
+   ticks. A rule that only asks where the launch starts does not stop this.
+
+The wrists are scripted in all of them. Whether a seated player's hands come to any of these places is UNKNOWN
+and is the headset's.
+
+**A second row in the same file, in words, before its first run.**
+
+"a rocket launched from the hand held above the table's top behind the seat: from the launch to the flight's end
+no point of the rocket's solid that is over the felt or the rail is under that top"
+
+- The night and the script of the first row, the left wrist led to (0.10, 0.95, 1.60).
+- The same asks first (the launch heard, the shop names the held thing, the flight read, the rocket over the
+  table on some tick), and the same bar: no tick under, 1e-6 m for the sums. No new number.
+- Forecast to fail at 23 of 180. Left red by name. The first row's words are not changed; the file's night takes
+  the place as its one argument so that both rows run the same script.
+
+## 64. On paper: the rules for a launch from the hand that would fly under the table's top (B6031 (4)) (9:25 PM MT)
+
+Asked: the rules I can see, what each needs in the shop's own files, whether any needs a file of the hands or the
+table, and which I would pick. No mend is made until the lead's word on this paper. All of it is STATED, my read
+of 436258fb, but for the numbers of sections 61 and 63.
+
+**What is the same under every rule.** The press's path keeps the guard of B4028 (1) as it is. No file of the
+hands or of the table changes under any of the four: src/shop/hears.ts already reads the table's layout by
+import, and src/shop/rocket.ts already reads the table's groundAt by import; an import is no change of the
+table's file, and src/scenes/table opens none from the shop (B5482 (2)).
+
+**Rule 1. The launch is not heard under the top, by a height.** In worksHeard's case for the bottle rocket
+(src/shop/hears.ts): the launch is heard only while no point of the held rocket's solid is under the table's top;
+over the felt or the rail that is the top there, beside the table it is the rail's top. A rocket not let is not
+remembered as lit, so raised into the flame above the top it launches then.
+- Needs: src/shop/hears.ts alone.
+- Turns: the first row (the start at 0.240 m) by my read; the start at 0.760 m too, since its skin is under the
+  rail's top.
+- Does not turn: the second row. A start above the top behind the seat still comes down through the table.
+- To the player: a rocket held in the flame under the top does nothing, with no sound and no word.
+
+**Rule 2. The launch is not heard unless the flight it would start stays over the top.** The measure of the
+rows, asked before the launch is heard: from the held rocket's pose, every tick of the flight the path would
+make, every point of the rod that is over the felt or the rail, none under that top. Asked in the same case of
+worksHeard; a rocket not let is not remembered as lit.
+- Needs: src/shop/rocket.ts (one function that walks the flight from a pose and says whether it stays over the
+  top; the path and the table's groundAt are there already) and src/shop/hears.ts (the ask). rocket.ts is a
+  fourth file of the shop's own, not one of the three B6023 (3) named.
+- Turns: both rows, and any other start, because the guard and the rows are one measure.
+- Costs: on each tick a rocket is held in the flame and not let, 180 poses of 281 points, a groundAt each. No
+  time in ms is given from this machine. Asked at fewer points it would be looser than the rows; not proposed.
+- To the player: as rule 1, in more places (also far behind the seat).
+
+**Rule 3. The launch is heard and the flight begins above the top by a lift.** Where the engine takes the
+launched thing's pose for its word (src/shop/engine.ts), a pose whose solid is under the top is raised until its
+skin is on it.
+- Needs: src/shop/engine.ts alone.
+- Turns: the first row by my read. Not the second (the end of the flight is not touched).
+- To the picture: the rocket leaves the hand by a jump in one tick, 0.5 m and more in the case of section 61. No
+  row of mine today asks that the flight starts where the hand held it (the seam's row of that name asks that
+  the launch is heard and its tick), so no row would catch the jump; one would have to be written.
+
+**Rule 4. The launch is heard and the path itself keeps over the top.** In src/shop/rocket.ts: from a start that
+is not over the felt the path has no run along a felt that is not under it, climbs from the hand until the rod
+is over the rail's top before it crosses the rail, and comes down where the floor is and not under the table.
+- Needs: src/shop/rocket.ts (placeAt, tailLast, and the end of the run).
+- Turns: both rows if the path is made so.
+- What it opens: a new shape of flight that no one has seen, and it needs rules for how steeply it climbs and
+  where it ends that nobody has given ("No new number"). The rows of the heads (0.15 m) and of the room (0.10 m)
+  are asked of the gag's take alone; a path from the hand has no row for either. How it looks is UNKNOWN.
+
+**Which I would pick: rule 2.** It is the only one of the four that turns both rows without a new path or a
+jump; it draws nothing that is not drawn today; it has no new number; and the guard cannot be looser than the
+rows since they are one measure. Against it, said plainly: the player's rocket does nothing where the flight
+would go under the top, and nothing tells him why (a sound or a word of Sal's for it would be the sound's or the
+talk's owner's, not the shop's); it adds sums on the ticks a rocket is held in the flame and not let; and it
+touches rocket.ts. If rule 2 is not wanted, rule 1 is the smaller change and leaves the second row red by name.
