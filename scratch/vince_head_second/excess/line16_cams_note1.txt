@@ -1,0 +1,31 @@
+line16_cams_note1.txt -- dated note, written 2:13:10 AM MT, Friday December 11, by /root/vince_head_second, after reading
+not_met_table.line16_cams.print.txt on screen in earlier commands (196 lines, 33,792 B: every pose's sum lines, and whole the
+lines of the two poses that read other than 0) and the three records' shapes by a capped python. Forecast against read. It rules
+nothing. Mailed at once to the lead at 2:12 AM MT as a reading I did not forecast.
+
+READ (MEASURED; the placed film; depth among the head and the two balls alone; no still beside these records, so camera and
+pose are checked by the control alone). Places whose NEAREST surface is a triangle of point 5830, by my 64 places a px:
+                      the seat (70)   D2.r04's own camera (20)   the close camera (13.3)
+ (d) D2.r04                 0                  0                       0   (covered 805 in 28 px)
+ (g) restj                  0                  0                       0   (covered 933 in 34 px)
+ (h) pw/restb               0                  6 in 1 px               15 in 4 px
+ (h) from the 20-degree camera: px 650,384; the middle 1, A 0, B 0; share 0.0029. From the close camera: px 596,471 (1), 597,471
+ (6), 596,472 (4), 597,472 (4); the middle 0, A 0, B 1; the greatest share in one px 0.0041, summed 0.0080 px.
+ Covered with no depth tested by the 64, from the seat: 23, 24, 21 places; from the 20-degree camera: 356, 407, 356.
+ What (h) is: /tmp/vh/pw/restb.film.json (dated Dec 9) holds 6 shapes, all of the eyes; restj and the kept rest still's own record
+ hold those 6 and mouthFrownLeft 0.25, mouthFrownRight 0.3, mouthPressLeft 0.3, mouthPressRight 0.3, vince_toothpickBite 0.5; the
+ head's place is the same in the three to 5 decimals. (h) is the head with no mouth shape laid.
+
+FORECAST AGAINST READ.
+ G1 (0 at all nine): NOT HELD at two of nine: (h) from the 20-degree camera (6) and from the close camera (15). HELD at seven,
+    and at all three from the seat. My own named red (over 20 places from the seat) did not trip.
+ G2 (the control, D2.r04 from the close camera: 805 in 28 px): HELD.
+ G3 (covered, from the seat 10 to 150; from the 20-degree camera 100 to 1,500): HELD.
+ Sizes: print 25 to 40 kB: 33,792 B, held. Memory 500 to 600 MB a run: 525, 525, 526, held. Time 1 to 5 s a run: 1.6, 1.1, 1.1 s,
+ held. Root 1,666 MB before, 1,665 MB after, by the print's own lines.
+
+WHAT STANDS. Line 16 stays NOT MET on film by name. From the seat point 5830 reads 0 places at six records (the kept rest
+still's, the laugh, the cards, D2.r04, restj, pw/restb). From the close camera: 0 at D2.r04, at the kept rest still's record and
+restj (the same shapes), at the laugh, the cards and two mixed poses; 15 of 64-places in 4 px at pw/restb. Whether the page lays
+a face with no mouth shape on any row today: UNKNOWN, not read. The words beside line 16 are the lead's (B6103 (3)); I reword none.
+NOT READ: every other pose; the drawer's own 16 places; the stick, the body and the room before those px; the rough.
