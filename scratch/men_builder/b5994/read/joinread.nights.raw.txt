@@ -1,0 +1,45 @@
+TREE 32f7f3ad with ?? tests/zz_b5994join.test.ts; copy 274b12997382
+START 5:13:02 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b5994join.test.ts > OTHER NIGHTS (a read, no bar) > seed 2: the ticks on which his body makes the join's read
+OTHER NIGHTS seed 2, Vince rough, joined smooth alone, the list read first: 71492 ticks drawn; the join's read is made by his body on 92 ticks in 1 runs: 38900 to 38991 ("laugh.1" since 38880, before it sip.2 since 38856)
+
+stdout | tests/zz_b5994join.test.ts > OTHER NIGHTS (a read, no bar) > seed 1: the ticks on which his body makes the join's read
+OTHER NIGHTS seed 1, Vince rough, joined smooth alone, the list read first: 101286 ticks drawn; the join's read is made by his body on 112 ticks in 1 runs: 59724 to 59835 ("idle.0" since 59704, before it sip.2 since 59552)
+
+stdout | tests/zz_b5994join.test.ts > OTHER NIGHTS (a read, no bar) > seed 4: the ticks on which his body makes the join's read
+OTHER NIGHTS seed 4, Vince rough, joined smooth alone, the list read first: 133336 ticks drawn; the join's read is made by his body on 0 ticks in 0 runs
+
+stdout | tests/zz_b5994join.test.ts > OTHER NIGHTS (a read, no bar) > seed 5: the ticks on which his body makes the join's read
+OTHER NIGHTS seed 5, Vince rough, joined smooth alone, the list read first: 97596 ticks drawn; the join's read is made by his body on 376 ticks in 3 runs: 3716 to 3843 ("idle.0" since 3712, before it sip.1 since 3704); 34308 to 34427 ("idle.0" since 34296, before it sip.0 since 34280); 38876 to 39003 ("idle.0" since 38872, before it sip.0 since 38704)
+
+stdout | tests/zz_b5994join.test.ts > OTHER NIGHTS (a read, no bar) > seed 7: the ticks on which his body makes the join's read
+OTHER NIGHTS seed 7, Vince rough, joined smooth alone, the list read first: 73166 ticks drawn; the join's read is made by his body on 124 ticks in 1 runs: 17104 to 17227 ("idle.0" since 17096, before it sip.1 since 17084)
+
+stdout | tests/zz_b5994join.test.ts > OTHER NIGHTS (a read, no bar) > seed 8: the ticks on which his body makes the join's read
+OTHER NIGHTS seed 8, Vince rough, joined smooth alone, the list read first: 109913 ticks drawn; the join's read is made by his body on 0 ticks in 0 runs
+
+stdout | tests/zz_b5994join.test.ts > OTHER NIGHTS (a read, no bar) > seed 9: the ticks on which his body makes the join's read
+OTHER NIGHTS seed 9, Vince rough, joined smooth alone, the list read first: 143852 ticks drawn; the join's read is made by his body on 0 ticks in 0 runs
+
+stdout | tests/zz_b5994join.test.ts > OTHER NIGHTS (a read, no bar) > seed 1988: the ticks on which his body makes the join's read
+OTHER NIGHTS seed 1988, Vince rough, joined smooth alone, the list read first: 93660 ticks drawn; the join's read is made by his body on 420 ticks in 5 runs: 12768 to 12795 ("idle.0" since 12724, before it sip.0 since 12676); 22688 to 22747 ("idle.0" since 22616, before it sip.0 since 22532); 56092 to 56215 ("idle.0" since 56084, before it sip.2 since 55920); 68804 to 68923 ("idle.0" since 68792, before it sip.0 since 68776); 92544 to 92631 ("lean back.0" since 92536, before it sip.2 since 92524)
+
+ ✓ |unit| tests/zz_b5994join.test.ts (12 tests | 4 skipped) 717385ms
+     ✓ seed 2: the ticks on which his body makes the join's read  64421ms
+     ✓ seed 1: the ticks on which his body makes the join's read  87271ms
+     ✓ seed 4: the ticks on which his body makes the join's read  117854ms
+     ✓ seed 5: the ticks on which his body makes the join's read  85416ms
+     ✓ seed 7: the ticks on which his body makes the join's read  60207ms
+     ✓ seed 8: the ticks on which his body makes the join's read  93845ms
+     ✓ seed 9: the ticks on which his body makes the join's read  127732ms
+     ✓ seed 1988: the ticks on which his body makes the join's read  80584ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed | 4 skipped (12)
+   Start at  00:13:03
+   Duration  720.42s (transform 2.23s, setup 0ms, import 2.85s, tests 717.39s, environment 0ms)
+
+EXIT 0 END 5:25:04 PM

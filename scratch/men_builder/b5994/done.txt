@@ -6,3 +6,5 @@ a c1c16b694_out END 5:07:56 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯�
  Tests 2 failed | 12 passed | 7 expected fail (21)
 the tree put back 5:07:56 PM: git status prints 0 lines
 back on scratch/men_builder-b5978-rows 32f7f3ad 5:07:59 PM: git status prints 0 lines, disk 1838 MB
+DISK before the nights' read (pacebefore's four rows): 1838 MB 5:11:32 PM
+DISK before the other nights' read (the join's read): 1838 MB 5:13:02 PM

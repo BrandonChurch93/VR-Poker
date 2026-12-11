@@ -1,0 +1,36 @@
+TREE 32f7f3ad with ?? tests/zz_b5994nights.test.ts; copy 775eb0b01da9
+START 5:11:32 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b5994nights.test.ts > THE NIGHTS' OWN RECORDS (a read, no bar) > seed 3: every start of Vince's and of Donnie's that cuts a sip
+NIGHTS seed 3 (night.first, the list read, 101814 ticks), Vince, nothing drawn: starts 365; of them cutting a sip 4; of those below the sip's grab 0; of those with steps to walk out (THE ROW'S OWN MATTER) 0. The first cuts at or after the grab (4): tick 34836: idle.0 cuts sip.1 of tick 34664 on its step 42 (vince.action.sip.2, grab on step 9, steps 43); tick 38776: idle.0 cuts sip.0 of tick 38604 on its step 42 (vince.action.sip.1, grab on step 9, steps 43); tick 59612: idle.0 cuts sip.1 of tick 59440 on its step 42 (vince.action.sip.2, grab on step 9, steps 43); tick 82092: idle.0 cuts sip.2 of tick 81920 on its step 42 (vince.action.sip.1, grab on step 9, steps 43)
+NIGHTS seed 3 (night.first, the list read, 101814 ticks), Donnie, nothing drawn: starts 623; of them cutting a sip 28; of those below the sip's grab 1; of those with steps to walk out (THE ROW'S OWN MATTER) 1: tick 4656: idle.0 cuts sip.0 of tick 4640 on its step 3 (donnie.action.sip.1, grab on step 6, steps 36). The first cuts at or after the grab (27): tick 5084: idle.0 cuts sip.2 of tick 4932 on its step 37 (donnie.action.sip.3, grab on step 6, steps 38); tick 10560: idle.0 cuts sip.1 of tick 10424 on its step 33 (donnie.action.sip.2, grab on step 5, steps 34); tick 11428: idle.0 cuts sip.2 of tick 11344 on its step 20 (donnie.action.sip.3, grab on step 6, steps 38); tick 13692: idle.0 cuts sip.0 of tick 13548 on its step 35 (donnie.action.sip.1, grab on step 6, steps 36)
+NIGHTS seed 3, Donnie on the row's tick 4656: idle.0 since 4656, before it sip.0 since 4640
+NIGHTS seed 3, Vince on the row's tick 81524: lean back.0 since 81488, before it idle.0 since 81360
+NIGHTS seed 3, the row "Vince, seed 3, tick 81524": its tick does not hold its matter
+NIGHTS seed 3, the row "Donnie, seed 3, tick 4656": ITS TICK HOLDS ITS MATTER
+
+stdout | tests/zz_b5994nights.test.ts > THE NIGHTS' OWN RECORDS (a read, no bar) > seed 2: every start of Vince's and of Donnie's that cuts a sip
+NIGHTS seed 2 (night.first, the list read, 71492 ticks), Vince, nothing drawn: starts 234; of them cutting a sip 8; of those below the sip's grab 1; of those with steps to walk out (THE ROW'S OWN MATTER) 1: tick 38880: laugh.1 cuts sip.2 of tick 38856 on its step 5 (vince.action.sip.1, grab on step 9, steps 43). The first cuts at or after the grab (7): tick 16356: idle.0 cuts sip.2 of tick 16184 on its step 42 (vince.action.sip.1, grab on step 9, steps 43); tick 19000: idle.0 cuts sip.0 of tick 18828 on its step 42 (vince.action.sip.1, grab on step 9, steps 43); tick 20068: idle.0 cuts sip.2 of tick 19896 on its step 42 (vince.action.sip.1, grab on step 9, steps 43); tick 28412: idle.0 cuts sip.0 of tick 28240 on its step 42 (vince.action.sip.1, grab on step 9, steps 43)
+NIGHTS seed 2 (night.first, the list read, 71492 ticks), Donnie, nothing drawn: starts 403; of them cutting a sip 19; of those below the sip's grab 0; of those with steps to walk out (THE ROW'S OWN MATTER) 0. The first cuts at or after the grab (19): tick 6644: idle.0 cuts sip.2 of tick 6492 on its step 37 (donnie.action.sip.3, grab on step 6, steps 38); tick 10760: idle.0 cuts sip.0 of tick 10616 on its step 35 (donnie.action.sip.1, grab on step 6, steps 36); tick 12424: idle.0 cuts sip.1 of tick 12288 on its step 33 (donnie.action.sip.2, grab on step 5, steps 34); tick 13340: idle.0 cuts sip.0 of tick 13196 on its step 35 (donnie.action.sip.1, grab on step 6, steps 36)
+NIGHTS seed 2, Donnie on the row's tick 14352: idle.0 since 14260, before it fix his hair.1 since 14176
+NIGHTS seed 2, the row "Donnie, seed 2, tick 14352": its tick does not hold its matter
+
+stdout | tests/zz_b5994nights.test.ts > THE NIGHTS' OWN RECORDS (a read, no bar) > seed 1987: every start of Vince's and of Donnie's that cuts a sip
+NIGHTS seed 1987 (night.first, the list read, 122309 ticks), Vince, nothing drawn: starts 405; of them cutting a sip 10; of those below the sip's grab 0; of those with steps to walk out (THE ROW'S OWN MATTER) 0. The first cuts at or after the grab (10): tick 8212: idle.0 cuts sip.1 of tick 8040 on its step 42 (vince.action.sip.2, grab on step 9, steps 43); tick 12412: idle.0 cuts sip.2 of tick 12240 on its step 42 (vince.action.sip.1, grab on step 9, steps 43); tick 25088: idle.0 cuts sip.0 of tick 24916 on its step 42 (vince.action.sip.1, grab on step 9, steps 43); tick 41388: idle.0 cuts sip.1 of tick 41216 on its step 42 (vince.action.sip.2, grab on step 9, steps 43)
+NIGHTS seed 1987 (night.first, the list read, 122309 ticks), Donnie, nothing drawn: starts 744; of them cutting a sip 27; of those below the sip's grab 1; of those with steps to walk out (THE ROW'S OWN MATTER) 1: tick 81112: idle.0 cuts sip.0 of tick 81100 on its step 2 (donnie.action.sip.1, grab on step 6, steps 36). The first cuts at or after the grab (26): tick 6212: idle.0 cuts sip.2 of tick 6060 on its step 37 (donnie.action.sip.3, grab on step 6, steps 38); tick 13356: idle.0 cuts sip.0 of tick 13212 on its step 35 (donnie.action.sip.1, grab on step 6, steps 36); tick 13748: idle.0 cuts sip.1 of tick 13612 on its step 33 (donnie.action.sip.2, grab on step 5, steps 34); tick 20532: idle.0 cuts sip.2 of tick 20380 on its step 37 (donnie.action.sip.3, grab on step 6, steps 38)
+NIGHTS seed 1987, Donnie on the row's tick 81112: idle.0 since 81112, before it sip.0 since 81100
+NIGHTS seed 1987, the row "Donnie, seed 1987, tick 81112": ITS TICK HOLDS ITS MATTER
+
+ ✓ |unit| tests/zz_b5994nights.test.ts (24 tests | 21 skipped) 70436ms
+     ✓ seed 3: every start of Vince's and of Donnie's that cuts a sip  25829ms
+     ✓ seed 2: every start of Vince's and of Donnie's that cuts a sip  14918ms
+     ✓ seed 1987: every start of Vince's and of Donnie's that cuts a sip  29685ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 21 skipped (24)
+   Start at  00:11:34
+   Duration  74.65s (transform 3.11s, setup 0ms, import 3.93s, tests 70.44s, environment 0ms)
+
+EXIT 0 END 5:12:48 PM
