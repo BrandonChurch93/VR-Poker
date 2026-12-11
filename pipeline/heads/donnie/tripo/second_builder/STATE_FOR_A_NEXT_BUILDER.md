@@ -1498,3 +1498,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   film red with rough passing, 94 red on both, 28 no twin; 20 of the
   lower lids' 22 are red on both tiers.
 - Nothing is built. Queue empty; next free job number 1288.
+
+## 12:04 PM MT Dec 11: the five unread, checked against their rows
+
+- Lines 1 to 3 of the paper's five stand as written.
+- Line 4 (step nc1, cell 1) was short: a true reading of any rough
+  after fa1c1f2c is red by value (8 base rows and 57 of 57 shapes
+  of the draw head differ from 205d9630). MEASURED read-only on
+  /dev/shm for 0ede6f9a and for the x5 scratch a8b7eb27.
+- Line 5 (cell 2): 17 px of the normal picture alone on both.
+- Nothing built, no record in the folder, queue empty (next 1288).

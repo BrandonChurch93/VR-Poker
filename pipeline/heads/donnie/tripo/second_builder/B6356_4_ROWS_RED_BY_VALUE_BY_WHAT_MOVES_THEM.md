@@ -753,3 +753,40 @@ folder and no row is run. The older roughs come out of git history
   fa1c1f2c; I do not know that, so the forecast is 17 px with that
   doubt said. The x5 scratch rough: the same count as the standing
   rough (x5 moves points alone).
+
+### Unread 4 and 5: the read-only scratch read, after the forecast (12:04 PM MT)
+
+MEASURED with the first builder's two tools, unchanged, on copies
+in /dev/shm. The x5 scratch rough is the copy WITH its neck step.
+No record is put in the folder; no row is run; nothing is called
+MET; nothing is placed. The older roughs are copies out of git
+history: 90406a6d at 3304148b5, 205d9630 at 6b59d6648.
+
+Cell 2 (`pictures_px_differ.py`, against 90406a6d):
+- standing rough 0ede6f9a: 17 px differ in all, picture 1 (the
+  normal picture) alone, box 274,750,297,751, greatest change 246
+  of 255; pictures 0 and 2 differ in 0 px.
+- x5 scratch rough a8b7eb27: the same numbers.
+Forecast 17 px: held. The doubt I wrote (a picture changed since
+fa1c1f2c) is gone: none did.
+
+Cell 1 (`glb_rows_diff.py`, against 205d9630), both roughs alike:
+- draw head: 8 rows not equal (COLOR_0, NORMAL, POSITION,
+  TEXCOORD_0, _FLOW, _FLOWG, _PART, indices); 57 of 57 shapes
+  differ. The cell's bar is 2 shapes (jawOpen, viseme_aa) at 42
+  points each and no row else.
+- both eyeballs: COLOR_0 not equal. Mouth: nothing differs.
+- nodes, skins, pictures, materials: equal.
+Forecast "red by value if read": held.
+
+What this says of the list: cell 1 is written for the one step to
+fa1c1f2c and cannot pass on any later rough by a reading of the
+file as it is. Whether the cell is to be worded anew is the lead's;
+I ask nothing built. The 5 unread stay unread and are no end MET
+(B6313 (2)).
+
+Lines 1, 2 and 3 above were read again against the rows' bodies
+(shapes.test.mjs lines 44, 843 to 851, 1329 to 1342) and stand.
+For 3: point_1457_rows_c_and_sp.json holds readings of the roughs
+cb12ef97, 5e9db3a0, 729b8e4f, 70f50376, fa1c1f2c and 22389dbb; none
+of 0ede6f9a or a8b7eb27.
