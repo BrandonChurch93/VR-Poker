@@ -24,7 +24,7 @@ ROWS 1 AND 2 ARE NOT REWRITTEN BY ME, and why. The file's own words above the pi
 tests/men.pacestep.test.ts): "VINCE, cutting sip.1 and sip.2: RED BY NAME, pushed so by the lead's order (B3598 (2));
 the counts stay at 64 and 63 and the rows fail until the faces' owner's mend in src/faces/live.ts (B3577) is read
 against them." My table of 9:35 PM did not carry that line: my miss, the second of its kind today. B6036 (5) rules
-from that table. Written at 27, the two rows would go green and B3598 (2)'s red would be gone. (Corrected 10:08 PM MT: the first
+from that table. Written at 27, the two rows would go green and B3598 (2)'s red would be gone. (Corrected 10:07 PM MT: the first
 push of this paper said "with the faces' 15 steps over still in the count". That was not read. The file STATES the
 15; whether they are among today's 27 is UNKNOWN.) They stay red by name until the lead rules with B3598 (2) in view.
 
@@ -38,7 +38,7 @@ men.sip alone, by git): men.pacestep rows 3, 4 red 9:50 PM (the scratch copy) an
 men.headturn in the whole read of 6:03 to 7:57 PM; men.lookbound and men.sip whole at 9:29 to 9:33 PM.
 GREEN AFTER: each file read whole after its change, one at a time, before its commit.
 
-ADDED 10:08 PM MT, after the change. The commits, one a file, on scratch: sip.ts note c891107c; men.siprelease
+ADDED 10:07 PM MT, after the change. The commits, one a file, on scratch: sip.ts note c891107c; men.siprelease
 19e41348; men.pacestep 6ab8da40; men.headcost 5670e1ab; men.headturn 2b224e0a; men.lookbound a66a0be2; men.sip
 dbdcbcae. GREEN AFTER, MEASURED 9:53 PM to 10:05 PM MT, each file whole: lookbound 8 passed; pacestep 2 failed (rows
 1 and 2) | 12 passed | 7 expected fail; headcost 4 passed | 2 expected fail; siprelease 11 passed; sip 5 passed;
