@@ -50,6 +50,23 @@ The clippers (1049) and the camera (three files) are fist kinds: taken from over
 - If way 1, 2 or 3 of SLEEVE_ROW_BY_FILE.md were ever built (none is offered), this row would tell a change only
   if the right hand no longer held the bottle rocket when led, or the event came twice or not at all.
 
+## The camera's three files (BY FILE; added 12:24 MT; not run on the trial)
+The camera is a fist kind, first place (210, 130) 0, taken from over today; BY FILE the trial's branch is not
+entered for it, so these rows are forecast unmoved on the trial. Not measured: none was run there.
+- tests/hands.camera-tips.test.ts (take at 320; SIDE right; night.later, seeds 1987, 2, 5, 9; buys on tick 30):
+  the take, a show of 2 s, put back where it stood, rest. It reads the five fingertips against the camera's own
+  shapes once the hand holds it with the grip whole, past 200 ticks. Held to the take: the hold and where the
+  fingertips sit on the camera. NOT held: the way in, the forearm, the sleeve's line, a standing thing moved.
+- tests/hands.camera-turn.test.ts (take at 109, by the side asked: right at 152, 153, 188 and 214, left at 204;
+  the same four seeds): expects nothing skipped, and reads the camera in the wrist's own frame on each held tick
+  (the lens against the hand's +x, the up's move, the turn of a second hold after a put and a take again at 219).
+  Held to the take: that it is not skipped, the hold, how the camera sits in the hand. NOT held: the way in, the
+  forearm, the sleeve's line. Its row at 213 carries its own timeout of 60,000 ms in the file: not mine, untouched.
+- tests/hands.hold-source.test.ts (take at 221; right; night.later, seed 1987): the take and a show of 3 s; within
+  1,500 ticks the right hand holds the camera with the grip whole, and keeps holding it through the pressed
+  ticks. Held to the take: the hold alone. NOT held: the way in, the forearm, the sleeve's line.
+None of the three reads glass.You, the whiskey bottle or any standing thing during the take.
+
 ## What stays UNKNOWN
 The wrist's path and the sleeve's middle line inside this row on either tree; the three camera files on the
 trial; a mouse's take and a tracked hand's take of any of these.
