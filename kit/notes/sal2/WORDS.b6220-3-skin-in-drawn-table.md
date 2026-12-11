@@ -41,3 +41,9 @@ points in the ring between the two heights are added.
 8. Each run exit 0; the lowest disk in a run over 1,600 MB.
 A red I did not forecast = any of 1 to 8 read outside its words; I mail at once on it.
 UNKNOWN before the run, by name: which mesh of the table is first (rail, felt or slab); which meshes of the man the points are in.
+
+## Added 6:40 AM MT, before the run
+The eye's lines are read at EVERY age with a point inside (not the worst age alone); the worst ages are picked from the prints.
+One line more is printed, beside: THE EDGE = the arm's skin points NOT inside that lie within 5 mm of a face of the three
+meshes (where the arm goes into the table), their count by age and what the eye meets first on the line to each. No forecast
+of it: UNKNOWN before the run. The old count (under the felt's top inside 600 mm) is printed beside as a check on the kept prints.
