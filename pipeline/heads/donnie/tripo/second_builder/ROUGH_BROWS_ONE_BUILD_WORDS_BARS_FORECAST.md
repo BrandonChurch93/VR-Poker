@@ -299,3 +299,21 @@ the neighbours at 0 as well the same px are taken off once, not twice; and held(
 Of this kind (rule N at share 1.0 held to 3.00 mm, named places at 0) 46 rules are counted: NONE meets the line on its four
 cells with no bar red by the count. The two nearest: r3 (the line met by 1 and 6 px; bar 3 red by 6 cells) and r2 (bar 3 met
 by 7 cells; the line over by 11 and 36 px). The rough's brows stay NOT MET by name; the ONE scratch build stays unspent.
+
+## 6:36 AM MT, Dec 11: THE LAST count on the rough brows: WORDS AND A FORECAST before job 1251 (in memory; NO build; no bar moved)
+One count more, and then no further count on the rough brows from me, whatever it reads. Three places of his right help the
+line and bar 3 BOTH by their move (at 0 alone: 2120: +24; +101 px and +26 cells. 2122: +11; +41 and +30. 2074: +4; +22 and +20).
+MEASURED in job 1249's report: each of the three stands AT its gap in the base (moves 0.4915, 0.9755, 0.7935 mm; gaps 0.492,
+0.975, 0.793). A factor over 1 there puts the POINT PAST HIS FRONT (at 1.5 by 0.25, 0.49, 0.40 mm; at 2 by 0.49, 0.98, 0.79 mm,
+my arithmetic) while its triangles' insides come nearer his. SAID PLAINLY: that is a rule of another kind than M, H and N,
+which stop a point at his front; whether a point past his front is "toward Brandon's file" (B970) is the lead's to say.
+Ten rules on base N at 1.0 held to 3.00 mm; Z3 is r3's places at 0, Z2 is r2's:
+s1 Z3 and the three at 1.5. s2 Z3 and the three at 2. s3 Z3 and 2120 at 2. s4 Z3 and 2122 at 2. s5 Z3 and 2074 at 2.
+s6 Z2 and the three at 1.5. s7 Z2 and the three at 2. s8 r1 and 2075, 2121 at 0. s9 r1 and 2112, 2121 at 0.
+s10 the base and the three at 1.5 (no place at 0).
+FORECAST (no sums; they missed):
+1. Bar 2 reads 0 and 0 on each of the ten (no point goes past his front by 3 mm).
+2. s1 and s2 read bar 3 right at 448 or under (r3 reads 454). The line on s1 and s2: NO forecast.
+3. s8 and s9: no forecast. If s9 prints r3's state, held() ties 2075 to the other two there, and I say so.
+Every rule here is fitted to its own line and bar 3 on the reads it was chosen on; one that meets is met BY COUNT on bars 1, 2,
+3, 4, 6's counted lines and the line, and no more; bars 5 and 7 and the px over 8 are not read; no build without the lead's word.
