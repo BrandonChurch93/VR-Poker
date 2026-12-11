@@ -1,0 +1,23 @@
+c99, words and forecast before the draw. Written 2:12:32 AM MT Dec 11, 2026 (clock read). B6109 (4), the second of two draws: "the one film page draw of the kept trial
+film 7a0e61ff that prints the column of row 1's 17 px run, which closes B6100 (3)." Disk 3374 MB, memory 7156 MB (df, free). Prints only. No bar is called met. No make.
+WHAT IS DRAWN: bash t16_chain.sh c99 /tmp/l11/w13.film.glb lay. ONE film page draw on bcbbbe7c of the kept trial film 7a0e61ff, as it was drawn at 1:2x AM (l89/page_w13.film.log).
+HOW THE COLUMN IS PRINTED, said plainly: the page's file prints row 1's sum, its columns and its tallest run, and no column's place. So for this ONE draw a copy of the
+  page's file with FOUR lines added (b6109/c99.copy.diff: 4 lines in, 0 out) is laid over tests/world.donnie.mouthpage.test.ts in the run tree /tmp/wtJ alone, and the
+  runner puts the tree back after (git checkout). The added lines keep, for each column that row 1 counts, its x, its px, the run's top and bottom y, the outline's own
+  run in that column, whether the outline's run holds a lit px, and the Lum of each counted px; and print them in one line marked SCRATCH c99. No rule, bar, limit, row
+  or title is changed. The standing test in the repo is not touched and the copy is carried nowhere. If you hold that this is a change of a test under B6025, say so and
+  the print is struck; I name it here before the draw so it is not found after.
+THE CHECK on the copy: the 16 rows and each number line of the draw must read as l89/page_w13.film.log read them (8 failed | 8 passed; row 1 41 px in 11 columns,
+  tallest 17). If one differs I say which, and the column print leans on nothing.
+WHAT I READ IN THE PAGE'S RULE (lines 508 to 512 of its file), STATED from my own read: in each column the count begins right above the outline's first LIT px
+  (Lum at or over the lit cut); if the outline's run in a column holds no lit px, the count begins at the outline's END and runs up through the whole run while dark.
+FORECAST, from b6100/c98.out's stand-in and that rule:
+  11 columns, 41 px. One column of 17 px at page x 899, the row's last at his left, y 531 to 547, "no lit px in the outline's run", the outline's run y 533 to 547.
+  The other 10 columns hold 24 px, each 5 px or fewer; 6 of the 24 inside their outline's runs.
+  The same column on the base film: not drawn here (one draw is opened). By files the base's outline at page x 899 is whole teeth, 0 px (c98.out); by the page UNKNOWN.
+  Rows: 8 failed | 8 passed, as before. No row is forecast to change; a film file drawn twice on one tree is forecast to read the same to the px, and I hold no two
+  such draws to say so, so that too is a forecast.
+DISK: now 3374 MB. The three film draws took 146, 144 and 146 MB at their peaks. Forecast lowest 3,220 MB or more, over the floor of 3,000 MB. About 610 s; cap 1,200 s.
+The draw before this one, t16 (the tip's film db9ba1f1 on bcbbbe7c's page), MEASURED by python3 -B t16_cmp.py: 11 failed | 5 passed against the base's 8 | 8 and my
+  forecast of 10 | 6 give or take 2. Three of my row forecasts MISSED: row 1's count (431 px in 118 columns, forecast 150 to 350); row 4 RED at 17 px against 14 (forecast
+  green); row 10 green (forecast RED). Disk's lowest 3,228 MB (forecast 3,215 or more). 608 s. Print b6109/t16.cmp.out.
