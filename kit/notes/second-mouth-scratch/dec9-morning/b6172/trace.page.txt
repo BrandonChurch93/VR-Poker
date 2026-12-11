@@ -45,3 +45,19 @@ STATED by me, a reckoning and no forecast of any row: a cut at half a px of toot
 ON PAPER ONLY, what a draw would have to print to settle N2: the outline's columns, band heights and band lights at the cut of 127 and
  at 194, side by side, no bar. My forecast before any such print: columns 132 at 127 and 130 at 194; each column 0 to 2 px shorter;
  the ends' heights over the middle move by under 0.03; rows 5 and 9 stay RED at either cut. Not opened.
+
+ADDED, 5:39:11 AM MT Dec 11 (clock read), reads at rest by sed -n on the test's copy and on bcbbbe7c's sampler and api (not mine, not touched)
+ N1 narrowed. Rows 12 and 13: lines 547 to 585 read whole. They read the picture as lit only; the outline gives one px, the middle
+    column's middle (551), from which the row as lit is grown by its sides; a column's height is its px of that row; the mouth's width
+    is the row plus the two gaps. What stands above for them holds.
+    Rows 7 and 8: lines 621 to 662 read whole, 663 to 700 in part. Row 7's teeth are a mean, by the readers' weights, over every px of
+    the outline (637), its rim of mixed px with it; the opening grows from those px over the lit dark under 50; the lip's top, crease
+    and box are found on the picture as lit under the opening. The test's own comment (624 to 625) says the copy's teeth are found by
+    another rule (hue 17 to 45, sat under 0.47, Lum 90 or over), for the copy holds no node. STATED by the test, not new.
+ ROUGH. Rough draws once into a target of 4 samples and the grade's quad follows (sampler 314 to 324; api 367, 453). Whether the 4
+    samples are joined in linear light before the grade: the target's kind is not read, UNKNOWN. If they are, the ladder's lines 4, 8,
+    12, 16 apply on rough: the outline takes a px from 1 of 4 samples of tooth (Lum 149.5) and the code reads skin from 1 of 4 (146.6).
+    Not measured on any rough print; I lean on it for nothing.
+ c103 stands on paper, not opened: b6172/c103.words.txt (words, checks, forecast), c103.build.py, c103.copy.diff (7 lines added, 1
+    swapped, against c102's laid copy), c103read.py. MEASURED: the laid copy passes esbuild's parse (rc 0, no line printed); c103read.py
+    run on c102's log prints "no c103 print in this log" after its check.
