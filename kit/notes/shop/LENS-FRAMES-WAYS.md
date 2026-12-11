@@ -7411,3 +7411,24 @@ WHAT IT SAYS, MEASURED: in the 9 takes never held here the thing asked for is fi
 LIMITS. As section 165's. With the dice and the darts the order's other things are not read. No bar.
 
 No mend; no place named; neither owner mailed.
+
+## 169. The die raised 42.0 mm, one start tick by tick: words and forecasts before the run (4:38 PM MT)
+
+A default of mine, named to the lead in Mail 462 ("say no and I stop"), on my own word by his B6562 (2): it opens the NOT READ of section 168, what lies under the die raised 42.0 mm.
+
+My notes searched first by word ("42.0", "raised"): section 162 gives 42.0 mm (to 48.0; 6.0 at the dice's 17) as the rise of set things at 13 places the game calls not clear, with no take asked; nothing reads this start tick by tick.
+
+THE TOOL: /tmp/fg/lv/cfg/die169.mts (scratch, not in the tree, 83 lines, sha256 2b691b8448872808aae8acce2ced553a3526c1c6ce22497987c093ba4e28bc04), parsed (esbuild, exit 0) and NOT RUN before this push. `npx tsx /tmp/fg/lv/cfg/die169.mts` on 1c6baf8b checked out detached, once, read only. No file of the hands' opened.
+
+WORDS. One start alone: the dice set at the list's place 11 by place66.mts's lines, the right hand, seed 1. Tick by tick from the asking to 3 s: the die asked for (how far flat and in height from where it lay, asleep, where, its tipped mark), the order's other die, the right hand's wrist, what the hand holds. Printed: every tick from the one before the die first lies over 1 mm from where it lay to 10 ticks after the hold tick, and the last tick. On the first tick the die lies over 1 mm up, and on the tick before: the five other things whose middles lie nearest it flat, each with its middle's height over the felt. THE CONTROL: the hold tick 43, the die 63.5 mm from where it lay on the tick before it, never held by 3 s, as place66's read print has this start.
+
+LIMITS, said before the run. One start, one seed. Middles, not outlines: the print says what lies nearest, not what the die rests on. A set thing.
+
+FORECASTS, each with its ground.
+- D0. The control met. Ground: the same start and lines. High.
+- D1. On the first tick the die lies up, the nearest other middle is one of Donnie's stack (a thing named stack.Donnie.*) and not the order's other die. Ground: why20's print gives stack.Donnie.5 as the nearest other middle to the set die at place 11 (96.2 mm). Weak in this: I do not know which way the hand's road runs there. Low.
+- D2. The rise comes whole between two ticks (42.0 mm from one tick to the next), not over many. Ground: the set things of section 162 read 42.0 mm to the tenth at place after place, which reads as a step the game makes and not a climb. Low to medium.
+- D3. At 3 s the die still lies up (over 1 mm). Ground: none but D2's reading. Low.
+- D4. Under a minute.
+
+A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
