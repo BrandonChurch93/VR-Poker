@@ -50,7 +50,7 @@ print('   beside, no bar: by the outline the end tenths %.1f and %.1f px over th
 okc = abs(c['n'] - 132) <= 1 and all(abs(a - b_) <= 0.5 for a, b_ in ((c['bl'], 15.5), (c['br'], 16.5), (c['m'], 20.5), (c['ol'], 14.6), (c['orr'], 16.5)))
 print('   THE CHECK %s' % ('PASSES: every count within 0.5 px, the columns within 1' if okc else 'FAILS: the tool rules nothing on rows 5 and 9; the steps below are printed as its own numbers alone'))
 print('   the end columns\' heights, the outermost 14 at each end, picture\'s left then right: %s | %s' % (' '.join(str(int(v)) for v in h[:14]), ' '.join(str(int(v)) for v in h[-14:])))
-left_is_his = 'right' if side.endswith('right') else 'left'
+left_is_his = 'left' if side.endswith('right') else 'right'
 def line(kl, kr):
     hh, a, b_, n_, _ = read(kl, kr); d = counts(hh); dl, dr = a - xa, xb - b_; lit = 130 - dl - dr; sl, sr, sw = (12 + dl) / 157, (15 + dr) / 157, lit / 157
     m13 = (abs(sl - 0.097) <= 0.04, abs(sr - 0.168) <= 0.04, abs(sw - 0.735) <= 0.04)
