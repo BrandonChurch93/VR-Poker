@@ -1,0 +1,26 @@
+fold2_p1_rest_words_VII.txt -- words and forecast on the lead's B6251 (3) and (4) (7:31 AM MT, Dec 11, 2026), by
+/root/vince_head_second; the clock read 7:31:48 AM MT before this was written. Written BEFORE I read stands()'s lines for the
+question of (3) and BEFORE I read any history of the head's make for (4). Paper and file reads alone: no run of a tool, no build,
+no draw, nothing under root. No bar is reworded; P1 stays NOT MET by name.
+
+WHAT CROSSED. B6251 (1) says the per-shape read ordered in B6244 falls and is not run. It WAS run, at 7:28:05 to 7:29:11 AM,
+  under B6244 (3), before B6251 reached me (read VI; words cb2ad5ce, tool fb9544aa, print 14a5dd78; Report 330 of 7:30 AM). It
+  cannot be unrun; its print stays as pushed.
+WHAT B6251 (3) ORDERS IS ALREADY HELD by that print's row (c), whose words and forecast were pushed before its run: the 27
+  points' own heights over the rim one by one, with no shape, at the rest record and at the peak. So (3)'s read is not run
+  twice. What is left of (3) is a question to stands()'s own lines, answered by reading them.
+
+FORECAST, before the reading:
+  (3) by its lines stands() reads one length: a fold point's height in the head's own up over the rim's edge at the point's own x.
+      It tests no depth and nothing that covers the point. So it means the same length at a closed mouth as at the laugh, and at
+      neither face does it say that the point shows; at a closed mouth what lies over the fold is not in it (3 to 1 for).
+  (4) which step put the 27 there: one of the "rest lips" steps of my own make on this branch (the film of 0db74d3a "rest lips
+      close" or a step after it that moved the lower lip's line at rest), 2 to 1 for; else the step that first built the skin
+      behind the lips. In the head before those steps the 27 stood under 0.5 mm over the rim at rest (less sure: even). I may not
+      be able to tell by commit messages and file names alone; if a read of an older film blob is needed to tell, I say so and
+      run nothing without a word.
+  (4) the cheapest mend at rest: the 27 points' own rest rows lowered until each stands 0.45 mm over the rim at the peak (the
+      older print's own numbers: 0.07 mm at the least, 0.29 in the mean, 0.86 at the most), head file +0 B. At the laugh it lays
+      them where the closed fold trial laid its points, so H1 is at risk (lower teeth uncovered). Lines it could touch: P1, H1
+      and H2, line 10 (its front margin is 0.003), line 8 (the normals of moved points), line 16 if point 5830 is near, the
+      toothpick's rows 1 to 5 by the lip's place; not line 9 (rough), not 11 or 12 (the light).
