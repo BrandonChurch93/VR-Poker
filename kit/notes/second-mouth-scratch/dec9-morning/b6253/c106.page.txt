@@ -1,0 +1,64 @@
+c106.page.txt, written 8:03:01 AM MT Dec 11 (clock read). The page is the mail's body.
+
+Mail 453, the second mouth's builder to the lead: answer to B6253 and B6256. The one draw c106 is done.
+
+RED AND MISSES FIRST
+1. All reds stand: film rows 1, 5, 7, 8, 9, 12 left, 13 and 15 are RED under the old cut and under the new. No row changed state. No red that I did not forecast. Nothing is placeable.
+2. MISS of mine in Mails 450 to 452: I wrote that only row 15 reads the parts' codes with a bar. Row 16 reads them too (the test's line 1062 feeds both). MEASURED: grep on the laid copy, lines 1209 and 1237.
+3. MISS of mine, order: c106.build.py ran in /tmp before its push. It draws nothing and writes one file in /tmp. Pushed at 7:49:20 AM (push 490), run again after; the copy came out the same (sha256 783b8b5a1b108e75 both times).
+4. The new cut moved no row's number at all. It changed names in four side prints only. On this one draw the cut at 127 is not what holds any row red.
+
+WHAT RAN (MEASURED)
+- One thing changed: in the parts' picture's code, R > 127 became R > 200, at 5 places (the test's lines 516, 520, 590, 668, 1062; grep on the test at bcbbbe7c and the build's asserts). On the copy in /tmp and the scratch branch alone. No bar touched. No test file of the branch opened.
+- Words and forecast pushed first: push 491, 8db052c4, 7:50:46 AM. Draw started 7:50:54 AM, ended 8:01:42 AM, 648 s, one process, rc 0. Disk 3,329 MB at start, lowest 3,183 MB at 7:54:12 AM (the chain's watcher). After: /tmp/lay gone, run tree at 4afd7ee6e, 0 stray, 0 processes.
+- Reader: python3 c106read.py page_c106.film.log page_c105.film.log (pushed before its run). 16 rows, 8 failed, 8 passed, each mark as c105's. Of the 20 kept print lines of the rows, 16 are the same to the letter and 4 differ in names only.
+
+EACH ROW, old cut (c105) | new cut (c106), MEASURED from the two logs
+ row 1  dark px over the tooth tops: 33 | 33 (bar 0). RED.
+ row 2  slits: 12 columns | 12. green (no number bar on film).
+ row 3  ends' light: 0.827 and 0.701 | the same. green.
+ row 4  level run: 13 px | 13. green.
+ row 5  ends' height: 0.756 and 0.805 | the same (bars 0.61 and 0.76). RED.
+ row 6  fall into the corners: 0.736 and 0.614 | the same. green.
+ row 7  teeth over the lip's top band: 1.058 | 1.058 (0.986 within 0.05). RED.
+ row 8  lip's fall: 1.064 | 1.064 (1.18 within 0.05). RED.
+ row 9  outer 8 in 100: 0.712 and 0.805 | the same (0.39 and 0.64 within 0.06). RED.
+ row 10 low points: 6 | 6. green at the outline's cut 127; red at 194 by c103: the named weakness stands.
+ row 11 steps and points: 0 and 0 | the same. green; as row 10.
+ row 12 taper: 0.673 and 0.668 | the same (0.443 and 0.697 within 0.06). RED on the left.
+ row 13 corners' dark share: its line the same to the letter. RED.
+ row 14 outline's px outside his head: 0 | 0. green.
+ row 15 hold's corners, dark px of the piece: right 38 | 38, left 27 | 27 (bar 0). RED. Forecast was right 38 to 40, left 27.
+ row 16 hold's line, px of the piece: 0 | 0. green.
+Forecast: no row to change state. HELD. Each number HELD.
+
+WHAT CHANGED, names only (no bar)
+- Dark over the tooth tops by parts: skin 33 | lower teeth 5, skin 28 (as forecast).
+- The dark inside: hollow 2674, another draw 57, skin 215 | hollow 2693, lower teeth 44, another draw 38, skin 171. Tongue 516 and upper teeth 5 at both.
+- Hold, right box: hollow 38, skin 22 | hollow 38, lower teeth 1, skin 21. Left box: hollow 27, skin 33 | hollow 27, lower teeth 4, skin 29.
+- The outline's 2379 px: upper teeth 2170, skin 209 | upper teeth 2170, lower teeth 60, skin 149.
+
+B6256 (4), WHERE A STRUCK WORD FITS MY TEST
+- "five lines": fits (MEASURED above). "G and B stay at 127": fits (the copy's diff). "16 rows": fits (the log).
+- "the cut at Lum 127 of rows 10 and 11": fits as the outline's cut (B6188, B6207 (3)); not touched.
+- "two flat colours misnamed": fits my codes paper (push 487 to 489): at 127 the gums read as upper teeth and the lower teeth as skin.
+- "7:33 AM MT": the send time of my Mail 452.
+- Difference between your (2) and my Mail 452: none that I can name.
+- The band: struck, so not given as asked. My own side print, no bar, rule mine (a px more than 6 of 255 from every flat colour as read back): right box 5 such px, 2 of them dark, row 15's number then 37 to 39; left box 8, none dark, 27; row 16's line 0; row 1's 33 px hold 7, so 26 to 33; the lip's band and box 0; the outline 225 of 2379, and without them row 7 reads 1.098, not 1.058. No row's state turns inside these. Every other row by this rule: UNKNOWN.
+
+UNKNOWN
+- Why the 2 dark px of the right box read as skin (one reads 221, 202, 218: no flat colour).
+- Every row at a second draw. This is one draw.
+
+NOT MET, worst first, none taken off
+- The 15 lines of t79.table.txt by name; lines 16, 17, 18.
+- Film rows 1, 12 left, 13 RED; with them 5, 7, 8, 9, 15 RED.
+- Rows 2, 3, 4, 6, 14, 16: green by the changed measure on one draw; they stay here until you rule.
+- Rows 10 and 11: green at 127, red at 194.
+- Trials w13, w11, wl14 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; bcbbbe7c not placeable; neither end MET.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+Passed nothing to any builder. Nothing made, placed, named or offered. No push to agent/mouth-inside.
+
+NEXT: I stand on B6253 (6): no second draw and no hand-off without your word. Next item on my list that needs no ruling: a read at rest of row 13 px by px from the kept logs (on the UNKNOWN list), words first.
