@@ -1,0 +1,24 @@
+THE DRAWS, from the film file:
+  draw head: 12499 points, 22333 triangles, shapes 67 (of the peak's 12 named here: 12), two-sided False, its place against the head's: moved 0.0 mm
+  draw teeth_lower: 804 points, 1452 triangles, shapes 19 (of the peak's 12 named here: 3), two-sided False, its place against the head's: moved 0.0 mm
+  draw teeth_upper: 804 points, 1452 triangles, shapes 2 (of the peak's 12 named here: 2), two-sided False, its place against the head's: moved 0.0 mm
+  the loop: 80 points, ends 1705 and 2342; the middle of the two corners at x 0.6 mm of the head, set at column 841.0
+THE FIT (rows y 159 to 185 of the box, 247 reckonings): the eye tilted 1.63 degrees over the level, 1.149 m off, row offset 553.0; the sum of squares 0.44 mm2 over 27 rows
+CHECK A (the fit's own rows): the worst gap of rest y or z on a row 0.18 mm; CHECK HOLDS (0.6 mm or under).
+CHECK B (rows kept out of the fit; the nearest all-skin triangle's mean rest y, z in mm): y 155: file -127.5, -177.3; draw -131.5, -165.8 | y 156: file -115.7, -109.7; draw -113.6, -79.3 | y 157: file -96.8, -4.7; draw -91.4, 26.3 | y 158: file -90.5, 32.8; draw -90.7, 32.9 | y 186: file -109.7, 25.9; draw -110.1, 25.6 | y 187: file -111.0, 25.2; draw -111.3, 25.1; CHECK FAILS
+  (bars of check B, set before the run: y 155 and 156 within 15 mm of y and 25 mm of z; y 157 within 3 and 8; the others within 1.5 and 1.5)
+ROWS, the band's columns x 181 to 215 of the box (35 px): what is nearest the eye at each px, by the file laid from the fitted eye:
+  y: counts by what is on top; of the head's own tops, px that read white on the parts' picture; the paint's Lum by the file of the tops
+     (mean); the rest y, z in mm of the head's own tops || c104's draw: skin px, paint, lit
+  y 150: the lower teeth's node 35; white 0; paint 244.8; rest y none, z none || not printed by c104
+  y 151: the lower teeth's node 35; white 0; paint 244.9; rest y none, z none || not printed by c104
+  y 152: the lower teeth's node 35; white 0; paint 244.9; rest y none, z none || not printed by c104
+  y 153: the lower teeth's node 35; white 0; paint 244.9; rest y none, z none || not printed by c104
+  y 154: the lower teeth's node 35; white 0; paint 244.9; rest y none, z none || not printed by c104
+  y 155: the lower teeth's node 34, skin 1; white 1; paint 241.5; rest y -89.4, z 32.4 || skin 35, paint 217.0, lit 194.4
+  y 156: the lower teeth's node 23, skin 12; white 12; paint 204.9; rest y -89.7, z 32.3 || skin 35, paint 189.4, lit 180.5
+  y 157: skin 29, the lower teeth's node 6; white 29; paint 148.2; rest y -89.9, z 32.5 || skin 35, paint 151.8, lit 162.4
+  y 158: skin 35; white 35; paint 128.5; rest y -90.5, z 32.8 || skin 35, paint 140.5, lit 158.5
+  y 159: skin 35; white 35; paint 129.7; rest y -91.2, z 33.1 || skin 35, paint 142.0, lit 157.6
+  y 160: skin 35; white 35; paint 130.9; rest y -91.9, z 33.4 || skin 35, paint 143.5, lit 156.3
+  y 161: skin 35; white 35; paint 132.2; rest y -92.6, z 33.7 || skin 35, paint 145.1, lit 155.1

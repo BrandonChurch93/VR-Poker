@@ -1,0 +1,34 @@
+c105, WORDS AND FORECAST, written 7:07:10 AM MT Dec 11 (clock read), before the run. OPENED BY THE LEAD'S WORD: B6240 (2), 7:04 AM MT:
+"Yes to the one print you name: from the page itself, px by px at y 155 and 156 of the box in the band's columns, the nearest
+triangle of any part of the head and of the two teeth nodes. Film tier, the same page and pose as your last draw. Words and forecast
+pushed first. One draw; no second without the lead's word." Gate (B6240 (4)): no draw under 3,100 MB.
+WHAT IT IS: the one film draw as c104: the base film /tmp/s113/base.film.glb on bcbbbe7c, the laid copy in /tmp/lay, one process,
+  once. The laid copy is c104's with 53 lines added and 1 swapped by c105.build.py (c105.copy.diff): one list, one field of the
+  page's answer and one console.log. No rule, bar, cut or count of the test changes. The test file is not opened for writing.
+  Nothing is made; no knob is stepped; nothing is placed. No picture more is drawn than the test draws already.
+WHAT IT PRINTS, for each of the 70 px (y 155 and 156 of the box, x 181 to 215):
+  - the three channels of the parts' picture, of the picture as lit and of the paint alone; the outline picture's Lum;
+  - every draw under his head's mount (the head, the two teeth nodes, any other) is posed with the peak's shapes it names and stood
+    on the picture the test's own way; the nearest triangle over the px's middle, either face: the draw, for the head its three
+    points' parts, its face, its depth; the nearest as the card draws it (by the material's side); the next as drawn that is of
+    another draw or of other parts, with its depth; the count of triangles as drawn over the px.
+  All of it stands in a try: if it throws, the line says "the print failed" and no row of the test is touched.
+WEAKNESSES, said first: the laying is mine, in the page, not the card's own depth test: a triangle is tried at the px's middle only,
+  while the card takes 16 samples a px. A px between two things can hold both; the print names one top and one next. Front and back
+  are reckoned from the picture's turn of the triangle; CHECK 3 tries it on the lip's skin. The runner is t17_chain.sh as it stands
+  (starts at 3,250 MB or over, stops under 3,050 MB), stricter than the gate.
+THE CHECKS, seen first (python3 /tmp/l99/c105read.py /tmp/l99/page_c105.film.log /tmp/l99/page_c104.film.log):
+  C1 the 16 rows print as c104's did: 8 failed, 8 passed, 0 differ.
+  C2 c104's own line prints again in c105's log letter for letter (the same pose and pictures).
+  C3 no px whose top as drawn is the head's all-skin triangle reads a back face.
+  If one fails I say so first and lean on nothing.
+FORECAST, before any print (rows155b.out, a file reckoning whose check B failed, is what I have to forecast from):
+  K1 C1, C2 and C3 hold.
+  K2 at y 155 the top as drawn is the lower teeth's node at 28 or more of the 35 px; at y 156 at 15 to 28 px, the rest the lip's skin.
+  K3 where the lower teeth's node is on top, the paint alone stands over Lum 200 and the parts' picture is NOT flat cyan (c104 printed
+     all 70 px as code 7). More likely than not it is not flat white there either (R under 237): a px of mixed samples.
+  K4 if the parts' picture is flat white where the lower teeth's node is on top by my laying, then either my laying or the parts'
+     picture's draw of that node is off, and I say which the print shows, or UNKNOWN.
+  K5 the draw takes 630 to 665 s; lowest free disk 3,180 to 3,190 MB.
+WHAT I DO WITH IT: the paper of B6239 (3) with this print's answer in it; one mail, misses first. I pass nothing to anyone. No row's
+  colour, bar or cut moves. All reds stand; bcbbbe7c is not placeable; neither end is met.
