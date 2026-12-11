@@ -1,0 +1,58 @@
+#!/bin/bash
+# B6467 (3): the rough reload row alone in its file (-t), turn about on T2 and on the tip, T2 first, pairs inside 20 minutes, no fewer than four.
+# B6467 (4): then the whole group once on T2, the browser files before the headset file. The tip back after.
+# The dist not in turn lies in /dev/shm/b6467 (memory), so root holds one dist at a time. No start under 1,600 MB of root.
+cd /home/user/workspace/VR-Poker
+L=/tmp/b6301/seq18.log; S=/dev/shm/b6467
+T2=6c4b78473303cad4475bb300fefeed8426a9af13; TIP=0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+now() { TZ=America/Boise date '+%-I:%M:%S %p MT'; }
+free_mb() { df -m / | tail -1 | awk '{print $4}'; }
+ok() { f=$(free_mb); if [ "$f" -lt 1600 ]; then echo "NOT BEGUN $1 (disk $f MB under 1,600) $(now)" >> $L; return 1; fi; [ -e /tmp/b6301/STOP ] && { echo "NOT BEGUN $1 (stopped)" >> $L; return 1; }; return 0; }
+[ "$(git rev-parse HEAD)" = "$TIP" ] || { echo "NOT BEGUN: head is not the tip" >> $L; exit 1; }
+[ "$(git status --short | wc -l)" = "0" ] || { echo "NOT BEGUN: status not 0" >> $L; exit 1; }
+ok build || exit 1
+side=TIP
+hash_of() { [ "$1" = "T2" ] && echo $T2 || echo $TIP; }
+swap_to() { [ "$side" = "$1" ] && return 0
+  cp dist.stamp.json $S/stamp_$side.json && mv dist $S/dist_$side || { echo "SWAP FAILED out $side $(now)" >> $L; return 1; }
+  git switch -q --detach $(hash_of $1) 2>/dev/null
+  mv $S/dist_$1 dist && cp $S/stamp_$1.json dist.stamp.json || { echo "SWAP FAILED in $1 $(now)" >> $L; return 1; }
+  side=$1; }
+# the tip's dist out to memory, T2 built
+cp dist.stamp.json /tmp/b6261/dist.stamp.tip.json; n0=$(find dist -type f | wc -l)
+cp dist.stamp.json $S/stamp_TIP.json && mv dist $S/dist_TIP
+[ "$(find $S/dist_TIP -type f | wc -l)" = "$n0" ] || { echo "TIP DIST COUNT WRONG in memory" >> $L; }
+git switch -q --detach $T2 2>/dev/null
+VRP_SKIP_LOBBY_STILL=1 npm run build > /tmp/b6301/build18.log 2>&1; echo "build T2 exit $?" >> $L
+side=T2
+echo "BUILT T2 $(now) head $(git rev-parse HEAD) status $(git status --short | wc -l) root $(free_mb) MB stamp $(tr -d '\n' < dist.stamp.json | cut -c1-120)" >> $L
+row() { s=$1; i=$2; swap_to $s || return 1; ok "pair $i $s" || return 1; sleep 10
+  b=$(now)
+  npx vitest run --project browser tests/page.b3635-reload.test.ts -t "rough: the reload of a seated page" --reporter=default --reporter=json --outputFile=/tmp/b6301/p18_${s}_$i.json > /tmp/b6301/out_p18_${s}_$i.txt 2>&1
+  x=$?
+  p=$(sed 's/\x1b\[[0-9;]*m//g' /tmp/b6301/out_p18_${s}_$i.txt | grep -o 'B3635 (4) rough: Sit offered [0-9.]* s after the address; reload of the seated page committed after [0-9.]* s' | head -1)
+  echo "PAIR $i $s exit $x begun $b ended $(now) head $(git rev-parse HEAD | cut -c1-8) status $(git status --short | wc -l) root $(free_mb) MB | $p" >> $L; }
+T0=$(date +%s); i=1; D=130
+while :; do
+  el=$(( $(date +%s) - T0 ))
+  if [ $i -gt 4 ] && [ $(( el + D )) -gt 1200 ]; then break; fi
+  p0=$(date +%s)
+  row T2 $i || break
+  row TIP $i || break
+  D=$(( $(date +%s) - p0 )); i=$((i+1))
+done
+echo "PAIRS DONE $(now) pairs $((i-1)) seconds $(( $(date +%s) - T0 ))" >> $L
+# the whole group once on T2, the browser files before the headset file
+swap_to T2
+run() { n=$1; shift; ok $n || return; sleep 10
+  echo "BEGIN $n $(now) root $(free_mb) MB head $(git rev-parse HEAD) status $(git status --short | wc -l)" >> $L
+  npx vitest run --project browser "$@" --reporter=default --reporter=json --outputFile=/tmp/b6301/g18_$n.json > /tmp/b6301/out_g18_$n.txt 2>&1
+  echo "END $n exit $? $(now)" >> $L; }
+run reload tests/page.b3635-reload.test.ts
+run portraits tests/page.b3198-portraits.test.ts
+run pass5 tests/ui.words.pass5.browser.test.ts
+run words3d tests/ui.words3d.test.ts
+run headset tests/engine.headset.test.ts
+swap_to TIP
+[ "$side" = "TIP" ] && rm -rf $S/dist_T2 $S/stamp_T2.json
+echo "TIP BACK $(now) head $(git rev-parse HEAD) status $(git status --short | wc -l) index $(sha256sum dist/index.html | cut -c1-16) files $(find dist -type f | wc -l) of $n0 root $(free_mb) MB" >> $L

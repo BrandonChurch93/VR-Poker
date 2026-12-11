@@ -929,3 +929,33 @@ FORECAST:
   P4  The group on T2: reload file B4837, B4478, B4561 green, film reload red by name 61 to 67 s, rough reload 4.4 to 6.4 s on either side of the bar;
       portraits 3 of 3, pass5 3 of 3, words3d 8 of 8, headset 8 of 8. No row changes state against the 12:52 to 1:10 PM read on T2 but, at most, the
       rough reload row (class red by turns). A red off the list: stop and mail at once.
+
+==== B6467 (3): THE ROUGH RELOAD ROW ALONE, TURN ABOUT, 16 PAIRS. RESULTS, written 2:10:00 PM MT Dec 11 (clock in its own step; root 1,803 to 1,805 MB at every start, line 1,600) ====
+MEASURED on my machine (software drawer), 1:50:31 to 2:09:52 PM, 1,171 s: 16 pairs, 32 runs, T2 first in each pair; vitest -t "rough: the reload of a seated
+page" on tests/page.b3635-reload.test.ts, one process; each side on its own dist and its own commit, status 0 at each run (b6301/seq18.pairs.log).
+The file's other four rows were skipped in these runs: NOT READ there.
+  pair            1     2     3     4     5     6     7     8     9    10    11    12    13    14    15    16
+  T2  print s   4.80  5.12  5.67  5.27  5.57  5.20  5.39  5.59  4.98  5.75  5.12  5.51  5.21  5.34  5.27  5.31
+  tip print s   5.42  5.47  5.18  5.55  5.39  5.21  5.79  5.29  5.37  5.54  5.45  5.53  5.43  5.42  5.77  5.42
+  T2 less tip  -0.62 -0.35 +0.49 -0.28 +0.18 -0.01 -0.40 +0.30 -0.39 +0.21 -0.33 -0.02 -0.22 -0.08 -0.50 -0.11
+  T2:  mean 5.319 s, median 5.290, least 4.80, most 5.75, spread (sd) 0.256; green 2 of 16 (pairs 1, 9), red 14.
+  tip: mean 5.452 s, median 5.425, least 5.18, most 5.79, spread (sd) 0.166; green 0 of 16, red 16.
+  T2 less tip, by pair: mean -0.133 s, spread (sd) 0.311, so the mean's own error about 0.08 s; T2 the lower in 12 pairs, the higher in 4.
+  Sit offered, mean: T2 9.00 s, tip 9.13 s after the address.
+WHAT IT SAYS, and no more: on my machine the row alone reads over the bar on both sides in most runs. T2 reads 0.13 s lower by the mean, about 1.7 times
+  that mean's own error; the two sides' prints overlap (T2 4.80 to 5.75, tip 5.18 to 5.79). So a small lean toward T2 is seen and is NOT parted from the
+  spread by 16 pairs. The row is not called MET on either side. Cause of the lean, if it is one: UNKNOWN; by the row's own way (0 turns given between the
+  press and the reload) the trial's freed turn is not reached.
+  These are row-alone readings on my machine; the third reader's are whole-file readings on his (34 = 28 green, 6 red, prints 4.19 to 5.38 s, STATED by him).
+  The two are not one list.
+FORECASTS: P1 HELD (all 32 prints 4.80 to 5.79). P2 HELD by its words (means 0.133 s apart, prints overlap); T2 was the lower in 12 of 16, not in every
+  pair. P3 HELD (red 14 of 16 and 16 of 16). The 30 reds are the rough reload row's, on the list (class red by turns). No red off the list.
+BESIDE THE RUN, said: my polls of the log (one a minute), three short greps of the tests' text in git at 1:50 to 1:52 PM, and one notes commit and push at
+  2:05 PM (the heartbeat). Nothing else of mine.
+WHICH STANDING ROW READS THE GAP BETWEEN TURNS: NONE THAT I FOUND. Searched the tip's tests by words (git grep, gap|between turns|frames given|frame time|
+  requestAnimationFrame): 12 files name frames; none judges the time from one turn's end to the next turn's start. The nearest by their titles, not opened
+  further: tests/page.b2821.test.ts, row "B2881 (2) ... cover whole wait without >1s stall" (a stall of the lobby's wait, bar 1,000 ms);
+  tests/page.test.ts, row "?stats=1 writes the frame time from the frames it is given" (writes it; whether it judges it NOT READ);
+  tests/page.firstframe.test.ts, row "B2806: frames of 11 ms for 600 frames give 0 fenceSync calls" (counts calls, not time). Whether any of them would feel
+  28 to 43 ms: NOT READ. The gap was read by my reader a8.mjs alone, outside the repo.
+(4) THE GROUP ONCE ON T2, the browser files before the headset file: begun after the pairs (about 2:10 PM), running; about 19 minutes. Results follow.

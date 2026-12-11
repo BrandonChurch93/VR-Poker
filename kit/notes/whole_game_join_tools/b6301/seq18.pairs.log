@@ -1,0 +1,35 @@
+build T2 exit 0
+BUILT T2 1:50:21 PM MT head 6c4b78473303cad4475bb300fefeed8426a9af13 status 0 root 1805 MB stamp {  "commit": "6c4b78473303cad4475bb300fefeed8426a9af13",  "changes": "",  "index": "284d17919a9e7a0bb1f8190a6a2e95a64e09
+PAIR 1 T2 exit 0 begun 1:50:31 PM MT ended 1:50:56 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 9.12 s after the address; reload of the seated page committed after 4.80 s
+PAIR 1 TIP exit 1 begun 1:51:09 PM MT ended 1:51:38 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 9.53 s after the address; reload of the seated page committed after 5.42 s
+PAIR 2 T2 exit 1 begun 1:51:50 PM MT ended 1:52:16 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 9.24 s after the address; reload of the seated page committed after 5.12 s
+PAIR 2 TIP exit 1 begun 1:52:28 PM MT ended 1:52:55 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 9.63 s after the address; reload of the seated page committed after 5.47 s
+PAIR 3 T2 exit 1 begun 1:53:07 PM MT ended 1:53:33 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 9.41 s after the address; reload of the seated page committed after 5.67 s
+PAIR 3 TIP exit 1 begun 1:53:45 PM MT ended 1:54:11 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 9.64 s after the address; reload of the seated page committed after 5.18 s
+PAIR 4 T2 exit 1 begun 1:54:23 PM MT ended 1:54:46 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.65 s after the address; reload of the seated page committed after 5.27 s
+PAIR 4 TIP exit 1 begun 1:54:58 PM MT ended 1:55:23 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.78 s after the address; reload of the seated page committed after 5.55 s
+PAIR 5 T2 exit 1 begun 1:55:35 PM MT ended 1:55:58 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.79 s after the address; reload of the seated page committed after 5.57 s
+PAIR 5 TIP exit 1 begun 1:56:11 PM MT ended 1:56:34 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.74 s after the address; reload of the seated page committed after 5.39 s
+PAIR 6 T2 exit 1 begun 1:56:46 PM MT ended 1:57:10 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 9.10 s after the address; reload of the seated page committed after 5.20 s
+PAIR 6 TIP exit 1 begun 1:57:22 PM MT ended 1:57:48 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 9.42 s after the address; reload of the seated page committed after 5.21 s
+PAIR 7 T2 exit 1 begun 1:58:00 PM MT ended 1:58:23 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.63 s after the address; reload of the seated page committed after 5.39 s
+PAIR 7 TIP exit 1 begun 1:58:35 PM MT ended 1:58:59 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.82 s after the address; reload of the seated page committed after 5.79 s
+PAIR 8 T2 exit 1 begun 1:59:11 PM MT ended 1:59:36 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 9.23 s after the address; reload of the seated page committed after 5.59 s
+PAIR 8 TIP exit 1 begun 1:59:48 PM MT ended 2:00:12 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.93 s after the address; reload of the seated page committed after 5.29 s
+PAIR 9 T2 exit 0 begun 2:00:24 PM MT ended 2:00:46 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.65 s after the address; reload of the seated page committed after 4.98 s
+PAIR 9 TIP exit 1 begun 2:00:58 PM MT ended 2:01:23 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.97 s after the address; reload of the seated page committed after 5.37 s
+PAIR 10 T2 exit 1 begun 2:01:35 PM MT ended 2:02:00 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.94 s after the address; reload of the seated page committed after 5.75 s
+PAIR 10 TIP exit 1 begun 2:02:11 PM MT ended 2:02:36 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 9.14 s after the address; reload of the seated page committed after 5.54 s
+PAIR 11 T2 exit 1 begun 2:02:48 PM MT ended 2:03:11 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.49 s after the address; reload of the seated page committed after 5.12 s
+PAIR 11 TIP exit 1 begun 2:03:22 PM MT ended 2:03:48 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 9.37 s after the address; reload of the seated page committed after 5.45 s
+PAIR 12 T2 exit 1 begun 2:04:00 PM MT ended 2:04:24 PM MT head 6c4b7847 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.83 s after the address; reload of the seated page committed after 5.51 s
+PAIR 12 TIP exit 1 begun 2:04:36 PM MT ended 2:05:00 PM MT head 0743e0b4 status 0 root 1805 MB | B3635 (4) rough: Sit offered 8.92 s after the address; reload of the seated page committed after 5.53 s
+PAIR 13 T2 exit 1 begun 2:05:12 PM MT ended 2:05:38 PM MT head 6c4b7847 status 0 root 1804 MB | B3635 (4) rough: Sit offered 9.33 s after the address; reload of the seated page committed after 5.21 s
+PAIR 13 TIP exit 1 begun 2:05:50 PM MT ended 2:06:14 PM MT head 0743e0b4 status 0 root 1804 MB | B3635 (4) rough: Sit offered 8.85 s after the address; reload of the seated page committed after 5.43 s
+PAIR 14 T2 exit 1 begun 2:06:26 PM MT ended 2:06:51 PM MT head 6c4b7847 status 0 root 1804 MB | B3635 (4) rough: Sit offered 9.62 s after the address; reload of the seated page committed after 5.34 s
+PAIR 14 TIP exit 1 begun 2:07:03 PM MT ended 2:07:29 PM MT head 0743e0b4 status 0 root 1804 MB | B3635 (4) rough: Sit offered 9.84 s after the address; reload of the seated page committed after 5.42 s
+PAIR 15 T2 exit 1 begun 2:07:41 PM MT ended 2:08:05 PM MT head 6c4b7847 status 0 root 1804 MB | B3635 (4) rough: Sit offered 9.25 s after the address; reload of the seated page committed after 5.27 s
+PAIR 15 TIP exit 1 begun 2:08:17 PM MT ended 2:08:41 PM MT head 0743e0b4 status 0 root 1804 MB | B3635 (4) rough: Sit offered 9.05 s after the address; reload of the seated page committed after 5.77 s
+PAIR 16 T2 exit 1 begun 2:08:53 PM MT ended 2:09:17 PM MT head 6c4b7847 status 0 root 1804 MB | B3635 (4) rough: Sit offered 8.69 s after the address; reload of the seated page committed after 5.31 s
+PAIR 16 TIP exit 1 begun 2:09:29 PM MT ended 2:09:52 PM MT head 0743e0b4 status 0 root 1804 MB | B3635 (4) rough: Sit offered 8.48 s after the address; reload of the seated page committed after 5.42 s
+PAIRS DONE 2:09:52 PM MT pairs 16 seconds 1171
