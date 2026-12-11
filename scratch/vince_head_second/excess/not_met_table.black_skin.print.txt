@@ -1,0 +1,74 @@
+ADDENDUM P TO THE NOT MET FILE -- written 6:35:50 PM MT by the clock, Dec 10, 2026, by /root/vince_head_second. Two reads by files and kept
+stills alone (black_skin_read.py, own_picture_read.py, each pushed before its run; their prints black_skin_read.print.txt and
+own_picture_read.print.txt, whole). No make, no draw, no build. NO BAR IS OFFERED. No row of the table is reworded; this stands beside the fifth
+make (CLOSED, NOT MET by name), rough U1 and line 11. No word is said on how a still reads to the eye. The range lines are copied from the prints
+by grep, not typed; every number in the words is checked by this file's writer to stand in them. All MEASURED unless marked.
+
+THE MASK, and what it is not: the reader's rule (lips_rest_outline.py's, 28 columns x 624..651, 28 rows) laid on THE HEAD'S OWN PICTURE, that is the
+head file's base colour at each px of the seat's view at the step's kept pose, with no point colour and no light; the line's px from the placed
+lit still. It is NOT the reader of record. The rule's "skin" over the lips is the 3 top rows of the 28 (12 to 14 px over the line's row).
+
+PART 1, on the lead's B6003 (2): THE FIFTH MAKE'S BLACK (Lum under 30) ON ROUGH, seven seat rests, least..greatest over the seven:
+   P LINE: black only in the make: 20..23
+   P LINE: px: 28..28
+   P LOWER LIP: black only in the make: 70..76
+   P LOWER LIP: px: 136..146
+   P NO LIP READ over: black only in the make: 49..69
+   P NO LIP READ over: px: 385..396
+   P SKIN OVER: black only in the make: 0..0
+   P SKIN OVER: px: 0..0
+   P SKIN UNDER: black only in the make: 4..15
+   P SKIN UNDER: px: 214..230
+   P UPPER LIP: black only in the make: 0..0
+   P UPPER LIP: px: 0..0
+   P all 784 px: black only in the make: 144..179
+   P lower lip, columns with none of 28: 0..1
+   P upper lip, columns with none of 28: 28..28
+   and with the line's px taken from the make's own still:
+   M LINE: black only in the make: 21..23
+   M LOWER LIP: black only in the make: 65..71
+   M NO LIP READ over: black only in the make: 54..72
+   M SKIN OVER: black only in the make: 0..2
+   M SKIN UNDER: black only in the make: 3..14
+   M UPPER LIP: black only in the make: 0..5
+   M upper lip, columns with none of 28: 26..28
+   In words: of the 144..179 black px a step in the 784, all black only in the make, 20..23 stand on the line's px, 70..76 on px the mask takes as
+   lower lip, 4..15 on px the mask takes as SKIN UNDER the lower lip, and 49..69 over the line, where the mask reads no upper lip in 28 of 28
+   columns at every step and so says neither lip nor skin. So by this mask the black ON SKIN is MEASURED under the lower lip alone, 4..15 px a
+   step; over the upper lip it stays UNKNOWN. Which of my marks count the black by rows from the line stands in addendum L and is not read again.
+
+PART 2, beside line 11 (U1) for THE PLACED PAIR: the same rule on the placed pair's own picture, six join's rests, least..greatest over the six:
+   rough, LIT STILL | 1 upper lip, columns with none of 28: 24..25 (over 6 steps)
+   rough, LIT STILL | 3 upper lip px high, the middle: 0..0 (over 6 steps)
+   rough, LIT STILL | 4 lower lip px high, the middle: 1..1 (over 6 steps)
+   rough, LIT STILL | 5 q, the skin over (middle of the 28 columns): 12.7..12.8 (over 6 steps)
+   rough, LIT STILL | 6 q, the peak over: 11.5..13 (over 6 steps)
+   rough, OWN PICTURE | 1 upper lip, columns with none of 28: 28..28 (over 6 steps)
+   rough, OWN PICTURE | 3 upper lip px high, the middle: 0..0 (over 6 steps)
+   rough, OWN PICTURE | 4 lower lip px high, the middle: 5..5 (over 6 steps)
+   rough, OWN PICTURE | 5 q, the skin over (middle of the 28 columns): 17.2..17.2 (over 6 steps)
+   rough, OWN PICTURE | 6 q, the peak over: 16.4..16.7 (over 6 steps)
+   film, LIT STILL | 1 upper lip, columns with none of 28: 24..25 (over 6 steps)
+   film, LIT STILL | 3 upper lip px high, the middle: 0..0 (over 6 steps)
+   film, LIT STILL | 4 lower lip px high, the middle: 1..1.5 (over 6 steps)
+   film, LIT STILL | 5 q, the skin over (middle of the 28 columns): 12.9..13 (over 6 steps)
+   film, LIT STILL | 6 q, the peak over: 11.4..12.1 (over 6 steps)
+   film, OWN PICTURE | 1 upper lip, columns with none of 28: 28..28 (over 6 steps)
+   film, OWN PICTURE | 3 upper lip px high, the middle: 0..0 (over 6 steps)
+   film, OWN PICTURE | 4 lower lip px high, the middle: 5..5 (over 6 steps)
+   film, OWN PICTURE | 5 q, the skin over (middle of the 28 columns): 17..17 (over 6 steps)
+   film, OWN PICTURE | 6 q, the peak over: 16.3..16.5 (over 6 steps)
+   and at the join's C rest, by row from the line's row (the print's own lines; first rough, then film):
+      q by row from the line's row, -14 to +13, the middle over the 28 columns: the own picture: 16.9 17.0 17.0 16.8 16.6 16.4 16.1 15.8 15.6 15.5 15.3 15.2 16.1 17.3 17.5 19.0 18.1 17.7 17.6 17.0 16.5 16.2 15.8 15.5 15.4 15.2 15.1 14.7
+      the same of the lit still: 13.7 12.9 12.0 11.4 11.3 11.1 10.8 10.4 9.9 9.4 9.0 9.8 12.1 15.2 17.6 12.7 12.3 13.2 13.5 13.6 14.2 13.4 12.9 12.1 11.9 10.8 9.9 9.0
+      q by row from the line's row, -14 to +13, the middle over the 28 columns: the own picture: 16.9 16.9 17.0 16.7 16.6 16.4 16.0 15.9 15.7 15.5 15.2 15.2 15.9 17.4 17.8 18.7 18.1 17.7 17.4 17.0 16.7 16.0 15.7 15.4 15.4 15.2 14.9 14.7
+      the same of the lit still: 13.5 12.9 12.1 11.6 11.4 11.1 10.7 10.5 10.1 9.7 9.5 9.6 11.3 14.4 16.8 14.4 12.6 13.2 14.0 14.3 14.4 13.6 12.5 12.0 11.5 10.9 10.0 9.2
+   In words: by this rule the placed pair's own picture carries no upper lip in 28 of 28 columns, on rough and on film, at each of the six steps:
+   the greatest redness 2 to 8 px over the line's px (16.4..16.7 on rough, 16.3..16.5 on film, the middle of the columns) stands under the redness
+   of the 3 top rows (17.2 on rough, 17.0 on film). On the lit stills the same function reads none in 24..25 of the 28 columns on both tiers.
+   Under the line the own picture reads a lower lip of 5 px by the middle on both tiers. This is a read of the head file's own picture as the seat
+   has it; it is beside line 11 and rules nothing; that it is the cause of line 11's number is NOT read (the lit still's rule takes its skin
+   and its peak from the lit still).
+
+WHAT STAYS: the fifth make CLOSED, NOT MET by name, with rough U1 beside it; lines 11 and 12 on placed film and placed rough NOT MET by name as
+the table and addendum H have them. The ladder of paint is closed (the lead's B5985 (1)). Nothing is proposed; nothing is placed, named or laid.
