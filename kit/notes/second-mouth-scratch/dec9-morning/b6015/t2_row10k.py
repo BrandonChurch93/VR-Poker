@@ -36,7 +36,7 @@ for nm in ('head', 'teeth_lower'):
 S0 = np.vstack(Ss); T0 = np.vstack(Ts)
 def edge(kl, f):
     # f places a px across (1 = the px themselves); the sample stands at each place's middle
-    sc = np.array([f, 1.0, 1.0]); bx = (box[0] * f, box[1], box[2] * f, box[3]); sh = np.array([(f - 1) / 2.0, 0, 0])
+    sc = np.array([f, 1.0, 1.0]); bx = (box[0] * f, box[1], box[2] * f, box[3]); sh = np.zeros(3)   # nearest() reads each place at its middle, so no shift
     z0 = nearest(S0 * sc + sh, T0, np.zeros(len(T0), int), bx, sgn)[0][0]; S = px(world(stepped(kl))) * sc + sh
     z1, t1 = nearest(S, TU, np.zeros(len(TU), int), bx, sgn)[0]; vis = (t1 >= 0) & (z1 < z0); c = np.flatnonzero(vis.any(0))
     ends = np.array([np.flatnonzero(vis[:, i]).max() for i in range(c[0], c[-1] + 1) if vis[:, i].any()]); return ends, c[0], c[-1], int(vis.sum()), len(c) == c[-1] - c[0] + 1
@@ -60,7 +60,7 @@ def tipw(kl):
     e8, a8, b8, _, _ = edge(kl, 8); l8, _ = lows(e8); n8 = len(e8)
     hi = [(a, c) for a, c, y in l8 if a > 0.7 * n8 and c < 0.92 * n8] if side == 'right' else [(a, c) for a, c, y in l8 if c < 0.3 * n8 and a > 0.08 * n8]
     lo = [(a, c) for a, c, y in l8 if c < 0.3 * n8 and a > 0.08 * n8] if side == 'right' else [(a, c) for a, c, y in l8 if a > 0.7 * n8 and c < 0.92 * n8]
-    return '; '.join('%.3f px (%.3f to %.3f)' % ((c - a + 1) / 8.0, (a + a8) / 8.0, (c + 1 + a8) / 8.0) for a, c in hi) or 'none found', '; '.join('%.3f px' % ((c - a + 1) / 8.0) for a, c in lo) or 'none found', [(c - a + 1) / 8.0 for a, c in hi]
+    return '; '.join('%.3f px (%.3f to %.3f px from the row\'s first column at 1.06)' % ((c - a + 1) / 8.0, (a + a8) / 8.0 - xa, (c + 1 + a8) / 8.0 - xa) for a, c in hi) or 'none found', '; '.join('%.3f px' % ((c - a + 1) / 8.0) for a, c in lo) or 'none found', [(c - a + 1) / 8.0 for a, c in hi]
 def line(kl):
     ee, a, b_, n_, wh = edge(kl, 1); l, lv = lows(ee); n = len(ee); outer = max(1, round(n * 0.08)); ins = [(p, q) for p, q, y in l if p >= outer and q <= n - 1 - outer]
     pts = [(p, q) for p, q in ins if q - p + 1 <= 4]; st = int((np.abs(np.diff(ee[outer: n - outer])) >= 3).sum()); d = (b_ - xb) if side == 'right' else (xa - a)
