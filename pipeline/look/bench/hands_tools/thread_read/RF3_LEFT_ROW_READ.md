@@ -506,3 +506,22 @@ hands.sleeve-rib-turn 4 of 4; hands.cuff-hem 3 of 3; hands.cuff-hem-edge 8 of 8;
 red by name on ad2d9f1e (STATED from the record; the file reads the built files, no hand is made ready in it). Tree 0 changed
 after each. The test's own prints: the readied lip round the arm, rough left -3.2 to 0.2 mm (3.3 against 5), right -2.4 to -0.4,
 film left -3.0 to 0.6 (3.6), right -1.8 to 0.1; the readied cloth's least place rough left -3.18 mm, film left -3.04.
+
+## 25. (a2): the forecast on (RF6) by all three reads, 01:14 MT (B6095 (4))
+
+Said plainly: the draw of (a2) (scratch tip 6d2c341f) was begun at 1:02 AM, before B6095 came at 1:12 AM; its film stills are still
+being drawn. This forecast is written before any hem tool, row tool or corner read has been run on any still of (a2). What I have
+seen of (a2): the run's own controls on the rough tier alone (the same draw twice 0 px; this tip's as it stands against the standing
+tree's kept still differs at 42,103 px, all inside x 877 to 1145, y 1063 to 1314, the left cuff's box; fed against as it stands
+15,879 px). So on rough the right cuff's px are the standing tree's (MEASURED by that box), as (a2) is written.
+
+FORECAST, (RF6), the hem's last 3 px, steps, as it stands to fed:
+- right cuff, rough: the seventh way's own numbers to the digit: the tool 38.2 to 38.2 (+0.0); kept lay 38.2 to 38.2; one rule 38.3
+  to 38.3. Inside 1 step by all three.
+- right cuff, film: the seventh way's own numbers: the tool 35.9 to 37.6 (+1.7), OVER the bar; kept lay 35.9 to 36.0; one rule 37.0
+  to 37.3. So I forecast (a2) reads (RF6) NOT MET by the tool on the film right cuff, as the seventh way did.
+- left cuff (the hem moved, its lines moved with the corners): the tool inside 1 step on both tiers, between -0.5 and +1.0 (on (a)
+  it read +0.7 rough, -0.2 film); kept lay within 0.2; one rule within 0.5. The rough left is the nearer to the bar.
+- rims: within 0.6 step by the tool on all four.
+The other lines as section 23 has them: left first row rough 8 or 9 px, film 7 or 8; twins rough left 16 px, film 15 or 16; rows'
+place left 0.090 and 0.162 W; the rise about 5 px less by the arithmetic, and by (a)'s miss (2.1 px read against 4) I now say 2 to 3.
