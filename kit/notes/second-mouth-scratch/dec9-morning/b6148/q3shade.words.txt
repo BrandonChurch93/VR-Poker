@@ -1,0 +1,20 @@
+q3shade WORDS BEFORE THE READ (after B6148; my own next item, files alone). No draw, no make, no build, no bar moved, no test changed, no paint key changed.
+
+WHY. q2ends found bcbbbe7c's LEFT end darker than the copy's by every rule (0.047 to 0.105), and the tip's near the copy's there. This read asks, by files,
+what of mine stands in that end band.
+
+WHAT IS READ.
+1. The key teethEndsShade.film in bcbbbe7c's fit, and whether the tip's fit (0743e0b4) holds it at all.
+2. On bcbbbe7c's film file, the upper row's own points: the piece's x in mm reckoned back from them, CHECKED against the built report's counts of shaded
+   points by side. If the check is off by more than 5 points on a side, no band number is taken from the reckoning and I say so.
+3. In the page's row 3 box at the seat's eye (the row as rule P finds it on the still: page x 770 to 900; a sixth = 22 columns): the mean gain my key lays
+   on the left end band, the middle third and the right end band, each triangle that faces the eye weighed by its px. What the lips hide is not taken off.
+
+WHAT IT IS NOT. It is no reading of light: the still's Lum does not go as the gain (the page's tone step stands between). No make follows from it.
+By B6089 (5) a make whose forecast turns a green reading red is put on paper and not made: the page's left reads 0.827 under the old bar 0.84 with this key,
+and a lighter left would turn it red while the old bar stands. So this is paper for the lead's setting of the bars and nothing else.
+
+FORECAST.
+- The tip's fit holds no teethEndsShade.film.
+- The check: my counts within 5 points of the report's 289 of 401 and 287 of 403.
+- The mean gain: left end band 0.62 to 0.75; right end band 0.50 to 0.62; middle third 1.00.
