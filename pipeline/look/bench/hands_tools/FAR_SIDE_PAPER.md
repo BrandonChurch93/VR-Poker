@@ -74,3 +74,24 @@ The forecast below was written after the file read and before any build; there i
   line, biggest first, each taken only if it is worth no more than what is still owed; if the small money does
   not make the count, the smallest thing that covers the rest. So the roll is taken only for a bet as big as
   the roll's worth, or as that cover. Line 144: the keys only on stake_keys. Which seeds reach either: UNKNOWN.
+
+## THE LEFT HAND'S GRIP POINT AGAINST THE LAYOUT'S PLACES, BY SUM AND BY FILE, 08:49 MT (B6284, "by file meanwhile")
+- The places, room metres flat (x, z): the bottle (0.328, 0.199) (layout.ts 202); the flare lengthwise at
+  (0.25, 0.16) (serve-list.ts 111, a comment): 87.2 mm from the bottle BY SUM, which is the shop's 87.2. The
+  quarters' place I do not hold: (0.25, 0.12) and (0.217, 0.199) both lie 111.0 mm off; I sum both.
+- The shoulders (sleeve.ts 115): (0.2, 0.9) right and (-0.2, 0.9) left, flat. The fingers point from the
+  shoulder to the thing (poses.ts 34-38). The grip point, as my page above: 36 mm to the little finger's side
+  and 26 mm back, each within 20 mm (the spans below take both to their ends).
+- BY SUM, the grip point's flat distance from the bottle's middle at the hold (the push's round is 91.0 mm):
+  flare, right hand 45.1 mm (span 25.6 to 70.1); the shop MEASURED 56.9. So my sum reads 12 mm near on it.
+  flare, LEFT hand 127.3 mm (span 103.8 to 152.5): outside the round by 12.8 mm at the span's least.
+  quarters, right hand 67.0 or 80.3 mm by the place (spans 38.7 to 106.7); the shop MEASURED 84.7.
+  quarters, LEFT hand 143.1 or 155.3 mm (spans 123.1 to 183.0): outside by 32 mm at the least.
+- So BY SUM the left hand's grasp is the far-side grasp for both things where they lie, and my word above,
+  "none of the three mends the flare by sum alone", was too wide: it holds for (FS2) and (FS3), not for (FS1).
+  SET RIGHT here; the line above is not deleted.
+- What the sum does not say: (i) the left hand's way crosses the table from the left; whether its grip point
+  passes another thing's round on that way is not summed. (ii) The left shoulder is 866 mm flat from the
+  flare against the right's 742 mm, and 300 mm over the felt: whether the arm as it is reckoned reaches that
+  far with the lean's and REACH flags off, UNKNOWN (not read). (iii) Who picks the hand: not the scripted
+  source. The shop's own left-hand starts say more than this sum; that count is asked of the lead.
