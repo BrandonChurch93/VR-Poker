@@ -1,0 +1,12 @@
+l8.out: NOT MET lines 8 to 14, read again by files (B6011 (5c), B6015 (4)). Written 8:05:14 PM MT, Dec 10. No build, no make, no draw. Words first: b6015/l8.words.txt (ea1ef650).
+RED FIRST: every line below stays NOT MET by name. No road of mine is opened on any of them.
+8. MOUTH-INSIDE, FILM, on the tip, 0.63 against 0.58. No new read. By the kept prints: the row passes on bcbbbe7c (11 px against 20, 0.55; mi.bcb.out) and my file reads 15 passed, 1 failed on wt1, the one red row A (rows.wt1.out; wt1's two px counts are not in that print, UNKNOWN to me now).
+   B5952 (3)'s two draws over the tip stand as they were: my two film knobs alone 0.46, the same over the head's newer file 0.55. The road is a carrying of what my film base holds, not a mend; it is the lead's to rule (B5862). Closed to my trials by name.
+9. SEVEN LOOP EDGES, a number, no bar. MEASURED now (python3 -B /tmp/l10/t2_open.py /tmp/t2d/gl piece.film.npz base.film=1b847a62=2.0 wt1.film=f616c3b4=2.0; print open.wt1.out): on wt1's film, my film base carried, 7 open loop edges, 6.45 mm in all (1.17 1.22 0.94 0.01 0.70 0.66 1.75), six copies 2.0 mm back in z, row for row as on the base. As I said beforehand.
+   THE FILE: pipeline/mouth/fit/donnie.json, edgeBack.film, mine. In the way: no trial on edgeBack.film (B5194, B5965). Not opened.
+10. THE HOLDS' LIPS ROW: lips.measured.json, the men's builder's (B4113). Not mine; no read.
+11. tests/faces.donnie-laugh-mouth.test.ts throws at load, on the trial 8261cbba alone: the faces' owner's file; my words for him lie at b5889/flm.words.txt (cb8a8eb3). Not mine; no read.
+12. scene.donnie.mouth-tone 0 of 4 by the old tool, on the trial 8261cbba alone: pipeline/mouth/paint_tone.py, mine; that trial is not carried. On wr2 and wp1 the file reads 4 of 4 (f.out). No read.
+13. pipeline.mouth.bytes, Donnie's 2 rows on the trial 8261cbba: my test's line 72 and the record bytes.json; no test is loosened to pass (B5905); the trial is not carried. On wr2 and wp1 Donnie's rough row is red by its pin (695d329a), none changed. No read.
+14. scene.men.holds (1), ui.portraits (1), join.portraits (2), men.headdrawn's head.json row (1): records of bytes, not mine. No read.
+SO: the list from 3 to 14 is read through by files. Lines 1 and 2 (the hold pits) stand closed by name with their makes (pr1, wk1; ps1). Nothing of mine is open. A make on any line only on the lead's word.

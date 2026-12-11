@@ -1,0 +1,4 @@
+base.film.1b847a62: with 2.0 mm in z given back, each off copy stands [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] mm from its own skin point
+base.film.1b847a62: loop copies 81 (rows 12418 to 12498); off the skin 6 (rows [12493, 12494, 12495, 12496, 12497, 12498]; [1.5, 1.72, 1.2, 1.2, 1.23, 1.08] mm off; z off [-2.0, -2.0, -2.0, -2.0, -2.0, -2.0] mm); open loop edges 7, along the skin's edge 6.45 mm in all (1.17 1.22 0.94 0.01 0.70 0.66 1.75)
+wt1.film.f616c3b4: with 2.0 mm in z given back, each off copy stands [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] mm from its own skin point
+wt1.film.f616c3b4: loop copies 81 (rows 12418 to 12498); off the skin 6 (rows [12493, 12494, 12495, 12496, 12497, 12498]; [1.5, 1.72, 1.2, 1.2, 1.23, 1.08] mm off; z off [-2.0, -2.0, -2.0, -2.0, -2.0, -2.0] mm); open loop edges 7, along the skin's edge 6.45 mm in all (1.17 1.22 0.94 0.01 0.70 0.66 1.75)
