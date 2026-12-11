@@ -1,0 +1,14 @@
+TREE ad2d9f1e: right hand, 50 starts; glass.You radius [39.0] mm, top [81.5, 85.0] mm over the felt; the line inside its outline and under its top in 41; glass.You moved in 9; both in 0; neither in 0
+  the most under the top 22.31 to 44.93 mm; over 10 mm in 41, over 30 mm in 40; at 50 to 115 mm from the wrist; the wrist then -49.42 to -28.84 mm over the top; on 4 to 248 ticks
+  bottle_rocket: inside in 9 of 10, on 131 to 248 ticks, most under the top 31.21 to 31.21 mm; glass.You moved in 1
+  dice: inside in 10 of 10, on 132 to 140 ticks, most under the top 38.88 to 38.88 mm; glass.You moved in 0
+  darts: inside in 9 of 10, on 131 to 141 ticks, most under the top 44.93 to 44.93 mm; glass.You moved in 1
+  quarters: inside in 6 of 10, on 4 to 8 ticks, most under the top 22.31 to 33.15 mm; glass.You moved in 4
+  flare: inside in 7 of 10, on 128 to 246 ticks, most under the top 31.28 to 31.28 mm; glass.You moved in 3
+TREE 1708c54c: right hand, 50 starts; glass.You radius [39.0] mm, top [81.5, 85.0] mm over the felt; the line inside its outline and under its top in 41; glass.You moved in 9; both in 0; neither in 0
+  the most under the top 22.31 to 44.93 mm; over 10 mm in 41, over 30 mm in 40; at 50 to 115 mm from the wrist; the wrist then -49.42 to -28.84 mm over the top; on 4 to 248 ticks
+  bottle_rocket: inside in 9 of 10, on 131 to 248 ticks, most under the top 31.21 to 31.21 mm; glass.You moved in 1
+  dice: inside in 10 of 10, on 52 to 59 ticks, most under the top 38.88 to 38.88 mm; glass.You moved in 0
+  darts: inside in 9 of 10, on 131 to 141 ticks, most under the top 44.93 to 44.93 mm; glass.You moved in 1
+  quarters: inside in 6 of 10, on 4 to 8 ticks, most under the top 22.31 to 33.15 mm; glass.You moved in 4
+  flare: inside in 7 of 10, on 128 to 246 ticks, most under the top 31.28 to 31.28 mm; glass.You moved in 3

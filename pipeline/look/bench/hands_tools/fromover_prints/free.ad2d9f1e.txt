@@ -1,0 +1,77 @@
+FREE flare 1 (250, 160) 90: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE flare 2 (200, 160) 105: free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE flare 3 (180, 150) 90: free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE flare 4 (170, 70) 90: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE flare 5 (170, 150) 90: free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE flare 6 (-320, 150) 150: NOT free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE flare 7 (360, 170) 60: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE flare 8 (220, 160) 30: NOT free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE flare 9 (-170, 150) 135: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE flare 10 (-360, 60) 165: NOT free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE flare 11 (140, 140) 45: NOT free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE SUM flare: 11 places, 5 free (1, 2, 3, 4, 5); the table's own choice as the night lies: place 1 at (250, 160); the first thing of the order lies at (250, 160); of the free places the sum calls clear in 9 of 9: right at 4; left at 2, 3, 5; neither hand at 1
+FREE quarters 1 (250, 120) 0: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR (clear in 6 of 9 draws)
+FREE quarters 2 (180, 100) 0: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE quarters 3 (260, 120) 0: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE quarters 4 (260, 110) 0: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR (clear in 6 of 9 draws)
+FREE quarters 5 (260, 100) 0: free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE quarters 6 (170, 90) 0: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE quarters 7 (-180, 70) 0: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE quarters 8 (170, 10) 0: free; the sum of 11:15: right CLEAR; left CLEAR
+FREE quarters 9 (-390, 120) 0: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE quarters 10 (400, 110) 0: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE quarters 11 (-260, 120) 0: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE quarters 12 (290, 120) 0: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE quarters 13 (190, 110) 0: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE quarters 14 (-180, 80) 0: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE quarters 15 (-460, 60) 0: NOT free; the sum of 11:15: right CLEAR; left CLEAR
+FREE quarters 16 (-380, 30) 0: NOT free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE quarters 17 (-170, 70) 0: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE SUM quarters: 17 places, 10 free (1, 2, 3, 4, 5, 6, 7, 8, 13, 17); the table's own choice as the night lies: place 1 at (250, 120); the first thing of the order lies at (250, 120); of the free places the sum calls clear in 9 of 9: right at 2, 6, 8, 13; left at 5, 8; neither hand at 1, 3, 4, 7, 17
+FREE darts 1 (220, 150) 0: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE darts 2 (190, 140) 0: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE darts 3 (250, 150) 165: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE darts 4 (240, 150) 0: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE darts 5 (170, 50) 0: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE darts 6 (160, 50) 0: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE darts 7 (160, 60) 165: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE darts 8 (-180, 40) 0: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE darts 9 (-350, 150) 45: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE darts 10 (360, 150) 135: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE darts 11 (-210, 150) 45: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE darts 12 (220, 140) 120: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE darts 13 (-420, 50) 120: NOT free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE darts 14 (420, 50) 60: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE darts 15 (-170, 40) 0: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE SUM darts: 15 places, 9 free (1, 2, 3, 4, 5, 6, 7, 8, 12); the table's own choice as the night lies: place 1 at (220, 150); the first thing of the order lies at (200, 150); of the free places the sum calls clear in 9 of 9: right at 5, 6, 7; left at none; neither hand at 1, 2, 3, 4, 8, 12
+FREE dice 1 (180, 90) 120: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE dice 2 (170, 90) 90: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE dice 3 (-170, 50) 90: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE dice 4 (250, 100) 30: free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE dice 5 (170, 10) 90: free; the sum of 11:15: right CLEAR; left CLEAR
+FREE dice 6 (-170, -10) 0: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE dice 7 (-220, 100) 75: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE dice 8 (220, 80) 30: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE dice 9 (190, 40) 90: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE dice 10 (190, -10) 90: free; the sum of 11:15: right NOT CLEAR (clear in 6 of 9 draws); left CLEAR
+FREE dice 11 (290, 90) 105: free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR (clear in 3 of 9 draws)
+FREE dice 12 (140, 80) 90: free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE dice 13 (140, 30) 90: free; the sum of 11:15: right CLEAR; left CLEAR
+FREE dice 14 (-400, 100) 120: NOT free; the sum of 11:15: right CLEAR; left NOT CLEAR
+FREE dice 15 (410, 90) 75: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE dice 16 (-430, 20) 15: NOT free; the sum of 11:15: right CLEAR; left CLEAR
+FREE dice 17 (-310, 110) 120: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE dice 18 (-230, 100) 150: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE dice 19 (400, 10) 165: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE dice 20 (330, 100) 15: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE SUM dice: 20 places, 13 free (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13); the table's own choice as the night lies: place 1 at (180, 90); the first thing of the order lies at (186, 100); of the free places the sum calls clear in 9 of 9: right at 1, 2, 5, 6, 9, 12, 13; left at 4, 5, 10, 13; neither hand at 3, 7, 8, 11
+FREE bottle_rocket 1 (180, 150) 90: free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE bottle_rocket 2 (200, 140) 105: free; the sum of 11:15: right NOT CLEAR (clear in 3 of 9 draws); left CLEAR
+FREE bottle_rocket 3 (170, 150) 90: free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE bottle_rocket 4 (170, 130) 90: free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE bottle_rocket 5 (-360, 150) 120: NOT free; the sum of 11:15: right CLEAR; left CLEAR
+FREE bottle_rocket 6 (360, 150) 60: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE bottle_rocket 7 (-200, 160) 150: NOT free; the sum of 11:15: right NOT CLEAR; left NOT CLEAR
+FREE bottle_rocket 8 (200, 160) 30: NOT free; the sum of 11:15: right NOT CLEAR; left CLEAR
+FREE SUM bottle_rocket: 8 places, 4 free (1, 2, 3, 4); the table's own choice as the night lies: place 1 at (180, 150); the first thing of the order lies at (180, 150); of the free places the sum calls clear in 9 of 9: right at none; left at 1, 2, 3, 4; neither hand at none
+FREE TOTAL: 71 places, 41 free; of the free, right clear at 15, left clear at 13, either hand at 25, neither at 16; places with no line in the print of 11:15: 0
