@@ -1,0 +1,86 @@
+B6398 (3): THE TWO MEASURES FOR A BAR ON THE POT UNDER A HAND, SIDE BY SIDE ON BOTH SEEDS, WITH WHAT EACH WOULD CALL TODAY
+Written 12:21:34 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). A PAPER: nothing run for it.
+Every number below was MEASURED by me in the four runs named, is MINE and is NOT CAST by the first table. The lines marked
+BY SUM are divisions of those numbers and not runs. Headset: UNKNOWN. Nothing built, named, offered, placed or laid.
+
+WHERE ALL FOUR RUNS STOOD: tree 81b224a50209800f7904fcb3a3b79527220c65d8 detached, 0 changes; its src is the joined line's code
+of Dec 9 (ab14c7dc), so the pot is laid as THAT code lays it. NOT the pot trial (aef3b018, 34cd2458): neither measure is read
+there. Night.first to its end by the made-up player, rough, the three men built and drawn before the table on every tick.
+"A hand over the pot": a tick with some point of a hand inside the pot's disc of 125 mm and under 300 mm above the felt.
+The eye point of both probes: (0, 1.2, 0.898) m. The men: only Sal's hand is ever over the disc (Vince 0 ticks, Donnie 0 ticks,
+both seeds).
+
+                                                              SEED 2                         SEED 1987
+The night                                                     71,492 ticks                   122,309 ticks
+Sal's hand over the disc                                      1,328 ticks, 31 visits         2,456 ticks, 54 visits
+  of those visits, with a put of his own on its way           5                              5
+
+MEASURE A: THE HAND'S OUTLINE IN cm2 (probe zz_handoutline, sha256 f78d9711...; one hand, no forearm; grid of 2 mm)
+  runs: seed 2, 5:46:03 to 5:49:32 PM Dec 9, 208.45 s, exit 0 (print e8d9dc9b); seed 1987, 6:18:00 to 6:24:18 PM Dec 9,
+  376.59 s, exit 0 (print f0e56d18)
+From above, the whole hand: least / middle / most             174.1 / 260.3 / 265.6          174.0 / 261.0 / 265.6
+  the most, of 100 of five stacks' 422.10 cm2                 62.9                           62.9
+From above, the part over the disc: middle / most             35.2 / 129.3                   35.2 / 144.1
+  the most, of 100 of five stacks' 422.10 cm2                 30.6                           34.1
+From the eyes, thrown on the felt, part over disc: mid / most 0.0 / 22.8                     0.0 / 5.6
+  the most, of 100 of five stacks' 422.10 cm2                 5.4                            1.3
+BY SUM, in whole stacks' outlines (84.42 cm2 each):
+  the whole hand from above, at the most                      3.15 stacks                    3.15 stacks
+  the part over the disc from above, at the most              1.53 stacks                    1.71 stacks
+  the part over the disc from the eyes, at the most           0.27 of one stack              0.07 of one stack
+From the eyes, the hand's WHOLE outline: UNKNOWN on both seeds (my grid cut it off; printed 532.0 and 528.4, not a measure).
+
+MEASURE B: THE POT'S STACKS AT REST HIDDEN BY HALF OR MORE OF THEIR TOP (probe zz_handcover, sha256 8f8793da...; hand AND
+  forearm; 45 points on each stack's top, at its own height)
+  runs: seed 2, 3:28:47 to 3:32:20 PM Dec 9, 212.50 s, exit 0 (b5416.handcover.print.txt); seed 1987, 12:12:18 to 12:18:43 PM
+  Dec 11, 383.19 s, exit 0 (b6398.1.handcover.s1987.print.txt, beside this paper)
+From the eyes, hidden at once, the most                       6 (of 34 at rest, tick 15152)  1 (of 36 at rest, tick 62396)
+From above, hidden at once, the most                          13 (of 34, tick 15148)         12 (of 33, tick 19736)
+Ticks with 5 or more stacks at rest in the pot                868                            1,824
+Ticks with 5 or more hidden from the eyes                     4                              0
+Visits with 5 or more at rest                                 12 of 31                       25 of 54
+Visits with 5 or more hidden from the eyes on some tick       1 of 31                        0 of 54
+Visits with 1 or more hidden from the eyes                    3 of 31                        1 of 54
+The most of ONE stack hidden from the eyes                    0.800 (stack.Donnie.7, 15148)  0.511 (stack.Sal.17, 62396)
+A roll standing at the disc's middle, hidden, the most        0.109 (tick 15152)             0.141 (tick 30028)
+A roll standing under the hand, hidden, the most              0.500 (tick 15152)             0.453 (tick 30028)
+  0.5 or more: ticks / visits / of the 5 visits with his put  4 / 1 of 31 / 0                0 / 0 of 54 / 0
+Ticks with 5 or more hidden FROM ABOVE: UNKNOWN on both seeds (the probe prints only the most at once from above).
+
+WHY THE TWO DO NOT SAY THE SAME THING (MEASURED numbers, my reading)
+ Measure A lays five stacks side by side (5 x 84.42 cm2). The pot does not lie so: 34 stacks' outlines are 2,870 cm2 and 36
+ are 3,039 cm2 (BY SUM) in and about a disc of 490.2 cm2, so they lie on one another. That is how 129.3 and 144.1 cm2 of arm
+ hide 13 and 12 stacks from above by measure B while measure A's same area is 1.53 and 1.71 stacks.
+ Measure A reads the hand; measure B reads the pieces. A bar about "the pieces that go" is about pieces.
+
+WHAT EACH WOULD CALL TODAY (on the joined line's code of Dec 9, Sal's hand as built; nothing is built for the fifties)
+ The bar meant: N3 as I wrote it at 6ee8abea, STRUCK as a bar by B5513 (3) and so nobody's bar: on the tick of a change every
+ stack that goes (five) and the roll that comes is behind the hand or its arm from the player's eyes by 0.5 or more.
+ 1. BY MEASURE A, FROM THE EYES: RED on every tick of both nights. The hand's part over the disc from the eyes is 22.8 and
+    5.6 cm2 at the most, 0.27 and 0.07 of ONE stack's outline. No tick could carry a change.
+ 2. BY MEASURE A, FROM ABOVE: RED on every tick of both nights if five stacks as they lie apart are meant (the whole hand is
+    62.9 of 100 of them at the most; the part over the disc 30.6 and 34.1 of 100). No tick could carry a change.
+ 3. BY MEASURE B, FROM THE EYES: seed 2: GREEN on 4 ticks of the night at the most, all in ONE visit of 31 (the visit that
+    holds ticks 15148 and 15152), and in that visit no stamped put of his own is on its way; on those ticks a roll under the hand is hidden 0.500
+    at the most, which is the bar's own edge. Seed 1987: RED on every tick; at the most one stack is hidden by half.
+    So with this measure and this hand a change could happen once in the night of seed 2 and never in the night of
+    seed 1987. N4 (stands, B5513 (3): after a change fewer than five stacks lie at rest) could then not be held on either
+    night: the pots go to 34 and 36 stacks at rest.
+ 4. BY MEASURE B, FROM ABOVE: 13 and 12 stacks are hidden by half at once at the most, so five hidden is reached on some
+    tick of both nights. On how many ticks and in how many visits: UNKNOWN (not printed). Straight above is not where a
+    player's eyes are; whether a bar may stand on it is the lead's to say.
+ 5. THE ROLL THAT COMES, either way from the eyes: a standing roll (54 mm) under the hand is hidden 0.500 (seed 2, 4 ticks)
+    and 0.453 (seed 1987) at the most; at the disc's middle 0.109 and 0.141. A roll hidden by MORE than half from the eyes
+    is on no tick of either night.
+
+WHAT NEITHER MEASURE READS (UNKNOWN, each by name)
+ - The player's own hand: not in the scene.
+ - The pot as the pot trial lays it (aef3b018, 34cd2458, merged 662fa3ac): both measures were read on the joined line's
+   code of Dec 9, where the trial is not laid.
+ - Any hand built to cover: Sal's hold over the pot is as the men's side has it today; its cap is CLOSED unbuilt (B5487).
+ - What a reader sees. The share 0.5 and the count of five are mine and have no reader behind them.
+ - More than two nights: seeds 2 and 1987 alone.
+ - Ticks with five or more hidden from above; the hand's whole outline from the eyes.
+
+IN ONE LINE FOR A RULING: by the hand's own size (A) the bar is red always; by the pieces (B) from the eyes it is green on
+4 ticks of one night and on none of the other; only from straight above (B) are five stacks under the arm on both nights.

@@ -1,0 +1,51 @@
+B6398 (4), THE FIRST READ: WHY THE TWO ROW FILES READ 2 STEPS OVER 60 mm ON THE JOINED LINE'S CODE AND 0 ON THE TABLE'S OWN
+LINE. THE READ AND ITS FORECAST, PUSHED BEFORE THE RUN. NOT RUN YET.
+Written 12:22:10 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Read-only: one process, nothing
+built, laid, named, offered or placed; no bar moved, no test changed. Headset: UNKNOWN.
+
+1. WHAT IS HELD (MEASURED by me, NOT CAST by the first table)
+   The row files tests/table.loosesteps.test.ts and tests/table.fansteps.test.ts are the same files on aef3b018, ab14c7dc and
+   3eaf5724 (git diff --quiet, Dec 11). On ab14c7dc's code: over 60 mm 2 against 0, both cards of ONE cut of Sal's fan, tick
+   31056 "deal the draw": card.39 60.52 mm, card.10 60.14 mm. On the pot trial (aef3b018 and 34cd2458): 0 over 60; largest
+   58.6 mm at tick 16096, stack.Vince.5; the fan's largest 55.7 mm at tick 26361, card.17.
+   git diff --stat aef3b018 ab14c7dc: under src/scenes/table only onmove.ts differs; under src/scenes/sal and src/scenes/men
+   29 files, 2,572 lines put in. The sound's list on disk: 772 items there, 762 here; seed 2's night 71,492 ticks there,
+   71,632 here.
+   The joined code's 36 cuts, read Dec 9 by my probe zz_cut36 on 81b224a5 (src = ab14c7dc's), print b5469.3.cut36.print.txt:
+   Sal's LEFT hold steps 26.53 mm on the tick of cut 31056 and 0.11 to 14.29 mm on the other 35; the card's own step of its
+   way on that tick is 36.53 mm; drawn 60.52 mm. So on the joined code the 2 are one cut with a hold's step twice the rest.
+
+2. THE READ
+   The same probe, UNCHANGED, on the pot trial's mended code, seed 2:
+   Tree: 34cd2458c015fe6b85148fad5c8ae075420e8179 detached, 0 changes (662fa3ac's src is this, file for file; it differs
+   from aef3b018 by src/scenes/table/handsteps.ts and money.ts alone).
+   Probe: /home/user/probes/zz_cut36.test.ts sha256 33490844d8014035ab0247ed472d1fb9e2019cbb4f34f48d4d08bed8c5d3d5d6 (in this
+   branch as b5469.3.zz_cut36.test.ts.txt), untracked beside the tree, taken out again.
+   Command, whole: /tmp/probe.sh zz_cut36 /home/user/prints/b6398.4.cut36.table.34cd2458.raw.txt ZZ_OUT=/home/user/prints/b6398.4.cut36.table.34cd2458.ticks.txt PROBE_OUT=/home/user/prints/b6398.4.cut36.table.34cd2458.mencuts.txt
+   which runs: ZZ_OUT=... PROBE_OUT=... NO_COLOR=1 npx vitest run --project unit tests/zz_cut36.test.ts
+   then the sum: python3 /tmp/cut36_read.py /home/user/prints/b6398.4.cut36.table.34cd2458.ticks.txt
+   Once. Free memory read first (not under 1,500 MB); disk not under 2,000 MB free.
+
+3. THE FORECAST (mine, STATED, written before the run)
+   a. Certain, because the row read them on this code: the probe keeps the row's own bar, so EXIT 0; the list 762 items;
+      71,632 ticks; over 60 mm by the table 0; largest 58.6 mm at tick 16096, stack.Vince.5.
+   b. The run 195 to 235 s (199.46 s on the joined code; the night is 140 ticks longer here).
+   c. Cuts read: 30 to 40 (36 there: 24 "deal the draw", 3 "dealer draws", 2 "show his cards", 7 "sip"). I hold no count of
+      cuts on this line; the range is wide for that reason.
+   d. Sal's left hold on the tick of a cut: 20 mm or more on NO cut; its largest 11 to 16 mm.
+   e. D0, the fan's greatest step as drawn on the tick of a cut: largest 44 to 56 mm, none over 60 mm.
+   f. A cut of "deal the draw" with card.39 the greatest, the first of them, stands 20 ticks before to 140 ticks after 31056,
+      with H 9 to 15 mm and D0 42 to 50 mm.
+   RED NOT FORECAST, mailed at once: the probe does not run or the exit is not 0; any D0 over 60 mm; a hold's step of 20 mm
+   or more on a cut; no "deal the draw" cut with card.39 in that window; the run over 15 minutes.
+
+4. WHAT IT WOULD AND WOULD NOT SAY
+   WOULD, if d, e and f hold: the 2 steps over 60 mm come with a step of Sal's left hold of 26.53 mm on one cut that this
+   line's Sal does not make; the cards' own way (about 36.5 mm on the tick) is the same kind on both. The cause then lies in
+   the joined line's Sal and men code (the 29 files), not in a table file and not in the row files.
+   WOULD NOT: say WHICH joined commit makes the 26.53 mm (B5178 names ab14c7dc: STATED, not read by me); say anything of the
+   pot trial ON the joined code (it is not laid there and I lay nothing); read seed 1987 or bar 8.
+   If d fails (a hold's step of 20 mm or more here too with no step over 60): the hold alone is not the cause and the next
+   read is the cut's own way and share on both codes.
+   THE READ AFTER THIS ONE, named and not run: the same probe on a97378a6 (ab14c7dc's parent) against ab14c7dc's print, to
+   say whether ab14c7dc itself brings the 26.53 mm. Its forecast will be pushed before it runs.
