@@ -198,8 +198,8 @@ def main():
             mid = 0.5 * (eLo + eRo)
             iod_m = float(np.linalg.norm(eLo - eRo))
             print(f"## {man} {tier} (`{glb.name}` sha256: `{sha}`)\n")
-            print("| Still | PNG sha256 (12) | Size | IOD | Eye | x | Ray (y) | Reader (y) | Diff | Pass (<=1 px) |")
-            print("|---|---|---|---:|---|---:|---|---|---:|---|")
+            print("| Still | PNG sha256 (12) | Size | IOD | View | Weights | Eye | x | Ray (y) | Reader (y) | Diff | Pass (<=1 px) |")
+            print("|---|---|---|---:|---|---|---|---:|---|---|---:|---|")
             for st in poses:
                 fn = f"{man}_{tier}_{st}.png"
                 p = DRAW / fn
@@ -223,7 +223,8 @@ def main():
                     ok = abs(diff) <= 1
                     total += 1
                     if not ok: fails += 1
-                    print(f"| {fn} | `{psha}` | {W}x{H} | {iod_px} | {side} | {img_res[0]} | {ray_n} ({ryt}..{ryb}) | {img_res[4]} ({img_res[2]}..{img_res[3]}) | {diff:+d} | {'PASS' if ok else 'FAIL'} |")
+                    w_str = ", ".join(f"{k}={v:.3g}" for k, v in info["weights"].items() if v != 0) or "all 0"
+                    print(f"| {fn} | `{psha}` | {W}x{H} | {iod_px} | FOV=13.3d 0.00d rel head | {w_str} | {side} | {img_res[0]} | {ray_n} ({ryt}..{ryb}) | {img_res[4]} ({img_res[2]}..{img_res[3]}) | {diff:+d} | {'PASS' if ok else 'FAIL'} |")
             print()
     print(f"\n**Control One summary (Vince & Donnie):** `{total - fails}/{total}` PASS, **`{fails}/{total}` FAIL**.")
     if fails > 0:

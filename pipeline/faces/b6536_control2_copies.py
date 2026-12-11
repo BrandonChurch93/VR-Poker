@@ -111,3 +111,69 @@ def main():
 
 if __name__ == "__main__":
     main()
+    read_sal_copy_size_laugh()
+
+def read_sal_copy_size_laugh():
+    import json
+    draw = Path("/dev/shm/b6527_copy_size_draw")
+    meta = json.load(open(draw / "meta.json"))
+    print("\n## Sal copy-size laugh stills (`sal_film_f103.png`, `sal_rough_f103.png`) beside F1_laugh (B6558 (3))\n")
+    print("| Still | sha256 (12) | Size | IOD | VL x | VL y | VL px | VL @94 | VR x | VR y | VR px | VR @94 | F1_laugh VL/VR (px; @94) |")
+    print("|---|---|---|---:|---:|---|---:|---:|---:|---|---:|---:|---|")
+    for tier in ("film", "rough"):
+        fn = f"sal_{tier}_f103.png"
+        p = draw / fn
+        sha = hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+        info = meta[tier][fn]
+        W, H = info["W"], info["H"]
+        arr = np.array(Image.open(p).convert("RGB"), dtype=np.float32)
+        res = []
+        for x0, x1 in ((int(W*0.22), int(W*0.42)), (int(W*0.58), int(W*0.78))):
+            roi = arr[int(H*0.38):int(H*0.62), x0:x1]
+            lum_roi = 0.299*roi[:,:,0] + 0.587*roi[:,:,1] + 0.114*roi[:,:,2]
+            flat = np.argsort(lum_roi.ravel())[:25]
+            ys, xs = np.unravel_index(flat, lum_roi.shape)
+            cx = int(round(np.median(xs))) + x0
+            cy = int(round(np.median(ys))) + int(H*0.38)
+            skin = arr[min(H-20, cy+25):min(H-4, cy+42), max(0, cx-15):min(W, cx+16)]
+            sr, sg, sb = np.median(skin[:,:,0]), np.median(skin[:,:,1]), np.median(skin[:,:,2])
+            slum = 0.299*sr + 0.587*sg + 0.114*sb; srb = sr - sb
+            def is_white(r, g, b):
+                l = 0.299*r + 0.587*g + 0.114*b
+                return ((r - b) < 0.50 * srb) and (l >= 0.42 * slum)
+            def is_skin(r, g, b):
+                l = 0.299*r + 0.587*g + 0.114*b
+                return (l >= 0.50 * slum) and ((r - b) >= 0.55 * srb)
+            def walk(step):
+                peak = 0.0; in_i = False; last_o = cy
+                for k in range(45):
+                    yy = cy + k * step
+                    if yy < 0 or yy >= H: break
+                    r, g, b = arr[yy, cx]
+                    l = 0.299*r + 0.587*g + 0.114*b
+                    rb = r - b; rg = r / max(g, 1.0)
+                    if is_white(r, g, b): last_o = yy; continue
+                    if is_skin(r, g, b): break
+                    if ((rb >= 0.58 * srb) and (l >= 0.22 * slum)) or ((rg >= 2.60) and (l >= 30.0) and (rb >= 0.42 * srb)):
+                        if any(is_skin(*arr[yy+a*step, cx]) for a in (1, 2) if 0 <= yy+a*step < H): break
+                    if l >= 20.0:
+                        in_i = True
+                        if l > peak: peak = l
+                    if in_i and (peak >= 25.0) and (peak - l >= 5.0) and (0 <= yy + step < H):
+                        rn, gn, bn = arr[yy + step, cx]
+                        ln = 0.299*rn + 0.587*gn + 0.114*bn
+                        if (not is_white(rn, gn, bn)) and (not is_skin(rn, gn, bn)) and (ln >= l + 4.0):
+                            has_s = False; has_w = False
+                            for a in (2, 3):
+                                if 0 <= yy + a*step < H:
+                                    ra, ga, ba = arr[yy + a*step, cx]
+                                    if is_white(ra, ga, ba): has_w = True; break
+                                    if is_skin(ra, ga, ba): has_s = True; break
+                            if has_s and not has_w: break
+                    last_o = yy
+                return last_o
+            yt = walk(-1); yb = walk(+1)
+            res.append((cx, yt, yb, yb - yt + 1, slum, srb))
+        iod = res[1][0] - res[0][0]
+        vl, vr = res[0], res[1]
+        print(f"| {fn} | `{sha}` | {W}x{H} | {iod} | {vl[0]} | {vl[1]}..{vl[2]} | {vl[3]} | {vl[3]*94.0/iod:.2f} | {vr[0]} | {vr[1]}..{vr[2]} | {vr[3]} | {vr[3]*94.0/iod:.2f} | 9 / 12 px (4.67 / 6.23 @94) |")
