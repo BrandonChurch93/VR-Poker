@@ -1,0 +1,11 @@
+B6035 (8), on paper, by files alone: words before the tool. Written at 10:07:57 PM MT Dec 10. No draw, no film draw, nothing made, carried, placed or named.
+WHAT IS READ: tri31.py reads (1) tonight's prints /tmp/l32/mid30.71.raw and mid30.100.raw (every triangle that covers the middle of each near-class px of the
+ old base's film, from the kept pose); (2) the kept pose /tmp/l31/keep_film/film.pose.on.71.json and .100.json for the rows of those triangles; (3) the two
+ film files as they lie, the old base's 1b847a62 and wt1's f616c3b4 (copies under /tmp), first primitive of the node head: points at rest, triangles, parts, shapes.
+WHAT IS LOOKED FOR, no bar:
+ (a) at the 58 and 66 px where the piece holds the middle: which triangle of the piece, how many px each, on which side of the frame, and what the page draws
+     next behind it (a skin's back or a skin's front) and how far, in mm along the eye's line in the room.
+ (b) the rows of those triangles, and whether they are few and neighbours, as the twin's 11816 and 11817 were on the rough.
+ (c) whether wt1's film differs from the old base's film at any row of those triangles, and by how much, in the file's own unit. If it does not, a draw of
+     wt1's film cannot change those px by shape; if it does, by files alone it stays UNKNOWN what a draw would show.
+THE COST of a read of wt1's film is given in the paper from tonight's measured film draw; it is not run.
