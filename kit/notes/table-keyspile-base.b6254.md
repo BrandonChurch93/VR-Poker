@@ -36,3 +36,35 @@ does with that man's money afterwards is the game's and is read, not ruled on.
 8. Each run about 11 to 15 s, exit 0, status 0 after. Disk 2,310 MB before, floor 700.
 
 A line that fails is mailed red first.
+
+## The read (forecast 9c21b8d97dc5ca9286f1cb54d5c3a83242b1c37f pushed first)
+
+Two runs, one at a time, Dec 11: on e6404835 7:45:00 to 7:45:11 AM MT, on d1710d18 7:45:20 to 7:45:30 AM MT;
+each exit 0, HEAD named in the log with 0 changes before the probe was laid, status 0 after. Disk 2,309 MB
+after. Headset: UNKNOWN. Logs, probe and runner: branch stills/table_builder_twenty, folder b6254/.
+
+MEASURED, the same on both trees (the 20 printed lines agree, 0 differ):
+1. Forecast 1 or more top stacks; read 4, all on a pile, all 4 mm high or more. Taken: stack.Donnie.31,
+   6.00 mm high, it lay at (387.09, 69.06) mm with its under side 24.00 mm over the felt. Set on the felt at
+   K (-82.98, -459.51). It is money.
+2. Forecast an ask afresh not K and over 8.00 mm from his point; read (2.69, -466.98) on each of ticks
+   29,476 to 29,481: 78.00 mm from his point, 86.00 mm from K. Second road, by sum from the printed places:
+   (77.69, -6.98) from his point = 78.00 mm; (85.67, -7.47) from K = 85.99 mm.
+3. Forecast 0 changes of the kept place and the way begun on 29,482 to K; read 0 and 29,482, 0.00 mm from K.
+4. Forecast the keys end on the stack; read: the way ends on world tick 29,520 (38 ticks), the keys' middle
+   0.00 mm from K, their under side 6.00 mm over the felt (the stack's height), where table, asleep true;
+   outline to outline 0.00 mm. On the way their under side reads 0.00 mm at 10 ticks, 3.31 mm at 20, 5.47 mm
+   at 30: they climb the stack over the second half. The stack 0.00 mm from where it was put.
+5. Forecast (a guess) the keys' largest step under 60 mm; read 20.68 mm, on world tick 29,483, the first
+   step. Second road, by sum: the way is 398.25 mm in 38 ticks, the first step of a slowing slide is
+   398.25 x (2/38 - 1/38^2) = 20.68 mm. The stack's largest step 0.00 mm.
+6. Forecast UNKNOWN; read: the night is over on world tick 30,116; at 250 and 500 ticks after the way began
+   the keys lie on the stack still, 6.00 mm up, and the stack has not moved.
+7. Forecast the two trees print the same; read 20 lines each, 0 differ.
+8. Forecast 11 to 15 s; read 11 s and 10 s.
+Misses: none.
+
+NOT READ by this probe: how far the fresh answer (2.69, -466.98) lies from the stack's outline and from the
+other money off the pot; a pile that is not money; a single card at rest at K (by file, letgo.ts 1208, what
+lies flat with its top under 4 mm, the ranking card and the house card do not bar a laid thing in the
+search, so a new answer may be K itself); how often a night puts a pile there (UNKNOWN by name).
