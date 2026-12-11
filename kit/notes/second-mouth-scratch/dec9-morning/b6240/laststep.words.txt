@@ -1,0 +1,25 @@
+Written 7:27:00 AM MT Dec 11 (clock read).
+laststep, WORDS AND FORECAST, before the read. Not opened by a ruling: the default I named as NEXT in Mail 450 (rule 7).
+A read at rest (B6168 (3)): it makes, draws, steps and changes nothing. No file of another builder is opened for writing.
+No test file is opened for writing. No draw (B6240 (2)).
+WHAT IT IS, two parts:
+  PART A (laststep.sh): from the game's files AT bcbbbe7c ITSELF (git show, never my clone's tree, which stands elsewhere),
+    the lines of the still's last step: where the picture of a still is graded, in what order, with what numbers.
+    Files read only, none mine: src/capture/api.ts, src/core (the grade's lines), src/world (gradeNumbers), config/look.json.
+  PART B (laststep.py, written after part A and pushed before its run): a sum on paper of what that step would make of
+    flat cyan (0, 255, 255), flat white (255, 255, 255) and of the file's paint at Lum 140 to 160, set against what the
+    page printed: cyan read back 162, 220, 219 (c105); white 239, 219, 219 (the test's own print); the drawn paint 12 to 13
+    over the file's paint (rows155).
+WEAKNESSES, said first: a sum from lines is a model of the card, not a print of it. If the lines read in more than one
+  way (order of steps, linear or not), I print each way and lean on none. If a blob of bcbbbe7c is not in my clone, I do
+  not fetch another builder's branch; I say UNKNOWN.
+THE CHECK, seen first (part B): the sum must give flat white as 239, 219, 219 within 3 on each channel. If it does not,
+  the sum is not leaned on for cyan or for the paint.
+FORECAST:
+  S1 the last step holds a tone curve at an exposure, then a gain by channel, a lift and a saturation (as api.ts's comment says).
+  S2 the saturation stands under 1.
+  S3 the check holds, and the sum gives cyan's R within 20 of 162. If so the step is the stated cause of the code-7 read.
+  S4 the sum lifts a paint of Lum 140 to 160 by 8 to 16. If so the step is the stated cause of the 12 to 13.
+  I hold S3 and S4 at about even odds: I have not read the lines.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+  0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
