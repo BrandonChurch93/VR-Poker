@@ -1,0 +1,113 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b6295_n.test.ts > B6295 > B6295 where the mm comes from
+B6295W from rest, begun 0 drawn steps after T0 (tick 4000) | drawing 0 tick 4000 | raise.3 step 0 PLAYS | - | breathM 3.258 mm, breathAct 0, sipOff 0.000, yaw -0.250, reached null
+B6295W from rest, begun 0 drawn steps after T0 (tick 4000) | drawing 1 tick 4004 | raise.3 step 1 PLAYS | R 60.16 mm (up -3.23, flat 60.07) | breathM 3.464 mm, breathAct 0, sipOff 0.000, yaw -0.500, reached null
+B6295W from rest, begun 0 drawn steps after T0 (tick 4000) | drawing 2 tick 4008 | raise.3 step 2 PLAYS | R 60.17 mm (up -3.26, flat 60.09) | breathM 3.639 mm, breathAct 0, sipOff 0.000, yaw -0.750, reached null
+B6295W from rest, begun 0 drawn steps after T0 (tick 4000) | drawing 3 tick 4012 | raise.3 step 3 PLAYS | R 26.85 mm (up -1.42, flat 26.82) | breathM 3.780 mm, breathAct 0, sipOff 0.000, yaw -1.000, reached null
+B6295W from rest, begun 0 drawn steps after T0 (tick 4000) | drawing 4 tick 4016 | raise.3 step 4 PLAYS | R 1.78 mm (up 0.11, flat 1.78) | breathM 3.887 mm, breathAct 0, sipOff 0.000, yaw -1.250, reached null
+B6295W from rest, begun 11 drawn steps after T0 (tick 4044) | drawing 0 tick 4044 | raise.3 step 0 PLAYS | - | breathM 3.639 mm, breathAct 0, sipOff 0.000, yaw -0.250, reached null
+B6295W from rest, begun 11 drawn steps after T0 (tick 4044) | drawing 1 tick 4048 | raise.3 step 1 PLAYS | R 60.18 mm (up -3.61, flat 60.07) | breathM 3.464 mm, breathAct 0, sipOff 0.000, yaw -0.500, reached null
+B6295W from rest, begun 11 drawn steps after T0 (tick 4044) | drawing 2 tick 4052 | raise.3 step 2 PLAYS | R 60.20 mm (up -3.64, flat 60.09) | breathM 3.258 mm, breathAct 0, sipOff 0.000, yaw -0.750, reached null
+B6295W from rest, begun 11 drawn steps after T0 (tick 4044) | drawing 3 tick 4056 | raise.3 step 3 PLAYS | R 26.88 mm (up -1.80, flat 26.82) | breathM 3.023 mm, breathAct 0, sipOff 0.000, yaw -1.000, reached null
+B6295W from rest, begun 11 drawn steps after T0 (tick 4044) | drawing 4 tick 4060 | raise.3 step 4 PLAYS | R 1.80 mm (up -0.26, flat 1.78) | breathM 2.760 mm, breathAct 0, sipOff 0.000, yaw -1.250, reached null
+B6295W from rest, begun 22 drawn steps after T0 (tick 4088) | drawing 0 tick 4088 | raise.3 step 0 PLAYS | - | breathM 0.380 mm, breathAct 0, sipOff 0.000, yaw -0.250, reached null
+B6295W from rest, begun 22 drawn steps after T0 (tick 4088) | drawing 1 tick 4092 | raise.3 step 1 PLAYS | R 60.19 mm (up -3.82, flat 60.07) | breathM 0.000 mm, breathAct 0, sipOff 0.000, yaw -0.500, reached null
+B6295W from rest, begun 22 drawn steps after T0 (tick 4088) | drawing 2 tick 4096 | raise.3 step 2 PLAYS | R 60.21 mm (up -3.82, flat 60.09) | breathM -0.380 mm, breathAct 0, sipOff 0.000, yaw -0.750, reached null
+B6295W from rest, begun 22 drawn steps after T0 (tick 4088) | drawing 3 tick 4100 | raise.3 step 3 PLAYS | R 26.89 mm (up -1.94, flat 26.82) | breathM -0.757 mm, breathAct 0, sipOff 0.000, yaw -1.000, reached null
+B6295W from rest, begun 22 drawn steps after T0 (tick 4088) | drawing 4 tick 4104 | raise.3 step 4 PLAYS | R 1.82 mm (up -0.37, flat 1.78) | breathM -1.127 mm, breathAct 0, sipOff 0.000, yaw -1.250, reached null
+B6295W from rest, begun 33 drawn steps after T0 (tick 4132) | drawing 0 tick 4132 | raise.3 step 0 PLAYS | - | breathM -3.258 mm, breathAct 0, sipOff 0.000, yaw -0.250, reached null
+B6295W from rest, begun 33 drawn steps after T0 (tick 4132) | drawing 1 tick 4136 | raise.3 step 1 PLAYS | R 60.18 mm (up -3.64, flat 60.07) | breathM -3.464 mm, breathAct 0, sipOff 0.000, yaw -0.500, reached null
+B6295W from rest, begun 33 drawn steps after T0 (tick 4132) | drawing 2 tick 4140 | raise.3 step 2 PLAYS | R 60.19 mm (up -3.61, flat 60.09) | breathM -3.639 mm, breathAct 0, sipOff 0.000, yaw -0.750, reached null
+B6295W from rest, begun 33 drawn steps after T0 (tick 4132) | drawing 3 tick 4144 | raise.3 step 3 PLAYS | R 26.87 mm (up -1.70, flat 26.82) | breathM -3.780 mm, breathAct 0, sipOff 0.000, yaw -1.000, reached null
+B6295W from rest, begun 33 drawn steps after T0 (tick 4132) | drawing 4 tick 4148 | raise.3 step 4 PLAYS | R 1.78 mm (up -0.11, flat 1.78) | breathM -3.887 mm, breathAct 0, sipOff 0.000, yaw -1.250, reached null
+B6295W from rest, begun 43 drawn steps after T0 (tick 4172) | drawing 0 tick 4172 | raise.3 step 0 PLAYS | - | breathM -3.780 mm, breathAct 0, sipOff 0.000, yaw -0.250, reached null
+B6295W from rest, begun 43 drawn steps after T0 (tick 4172) | drawing 1 tick 4176 | raise.3 step 1 PLAYS | R 60.16 mm (up -3.30, flat 60.07) | breathM -3.639 mm, breathAct 0, sipOff 0.000, yaw -0.500, reached null
+B6295W from rest, begun 43 drawn steps after T0 (tick 4172) | drawing 2 tick 4180 | raise.3 step 2 PLAYS | R 60.17 mm (up -3.26, flat 60.09) | breathM -3.464 mm, breathAct 0, sipOff 0.000, yaw -0.750, reached null
+B6295W from rest, begun 43 drawn steps after T0 (tick 4172) | drawing 3 tick 4184 | raise.3 step 3 PLAYS | R 26.85 mm (up -1.36, flat 26.82) | breathM -3.258 mm, breathAct 0, sipOff 0.000, yaw -1.000, reached null
+B6295W from rest, begun 43 drawn steps after T0 (tick 4172) | drawing 4 tick 4188 | raise.3 step 4 PLAYS | R 1.79 mm (up 0.24, flat 1.78) | breathM -3.023 mm, breathAct 0, sipOff 0.000, yaw -1.250, reached null
+B6295W from rest, begun 44 drawn steps after T0 (tick 4176) | drawing 0 tick 4176 | raise.3 step 0 PLAYS | - | breathM -3.639 mm, breathAct 0, sipOff 0.000, yaw -0.250, reached null
+B6295W from rest, begun 44 drawn steps after T0 (tick 4176) | drawing 1 tick 4180 | raise.3 step 1 PLAYS | R 60.16 mm (up -3.26, flat 60.07) | breathM -3.464 mm, breathAct 0, sipOff 0.000, yaw -0.500, reached null
+B6295W from rest, begun 44 drawn steps after T0 (tick 4176) | drawing 2 tick 4184 | raise.3 step 2 PLAYS | R 60.17 mm (up -3.23, flat 60.09) | breathM -3.258 mm, breathAct 0, sipOff 0.000, yaw -0.750, reached null
+B6295W from rest, begun 44 drawn steps after T0 (tick 4176) | drawing 3 tick 4188 | raise.3 step 3 PLAYS | R 26.85 mm (up -1.33, flat 26.82) | breathM -3.023 mm, breathAct 0, sipOff 0.000, yaw -1.000, reached null
+B6295W from rest, begun 44 drawn steps after T0 (tick 4176) | drawing 4 tick 4192 | raise.3 step 4 PLAYS | R 1.80 mm (up 0.26, flat 1.78) | breathM -2.760 mm, breathAct 0, sipOff 0.000, yaw -1.250, reached null
+B6295W from rest, begun 54 drawn steps after T0 (tick 4216) | drawing 0 tick 4216 | raise.3 step 0 PLAYS | - | breathM -0.757 mm, breathAct 0, sipOff 0.000, yaw -0.250, reached null
+B6295W from rest, begun 54 drawn steps after T0 (tick 4216) | drawing 1 tick 4220 | raise.3 step 1 PLAYS | R 60.15 mm (up -3.06, flat 60.07) | breathM -0.380 mm, breathAct 0, sipOff 0.000, yaw -0.500, reached null
+B6295W from rest, begun 54 drawn steps after T0 (tick 4216) | drawing 2 tick 4224 | raise.3 step 2 PLAYS | R 60.16 mm (up -3.06, flat 60.09) | breathM -0.000 mm, breathAct 0, sipOff 0.000, yaw -0.750, reached null
+B6295W from rest, begun 54 drawn steps after T0 (tick 4216) | drawing 3 tick 4228 | raise.3 step 3 PLAYS | R 26.84 mm (up -1.18, flat 26.82) | breathM 0.380 mm, breathAct 0, sipOff 0.000, yaw -1.000, reached null
+B6295W from rest, begun 54 drawn steps after T0 (tick 4216) | drawing 4 tick 4232 | raise.3 step 4 PLAYS | R 1.82 mm (up 0.38, flat 1.78) | breathM 0.757 mm, breathAct 0, sipOff 0.000, yaw -1.250, reached null
+B6295W from rest, begun 65 drawn steps after T0 (tick 4260) | drawing 0 tick 4260 | raise.3 step 0 PLAYS | - | breathM 3.023 mm, breathAct 0, sipOff 0.000, yaw -0.250, reached null
+B6295W from rest, begun 65 drawn steps after T0 (tick 4260) | drawing 1 tick 4264 | raise.3 step 1 PLAYS | R 60.16 mm (up -3.20, flat 60.07) | breathM 3.258 mm, breathAct 0, sipOff 0.000, yaw -0.500, reached null
+B6295W from rest, begun 65 drawn steps after T0 (tick 4260) | drawing 2 tick 4268 | raise.3 step 2 PLAYS | R 60.17 mm (up -3.23, flat 60.09) | breathM 3.464 mm, breathAct 0, sipOff 0.000, yaw -0.750, reached null
+B6295W from rest, begun 65 drawn steps after T0 (tick 4260) | drawing 3 tick 4272 | raise.3 step 3 PLAYS | R 26.85 mm (up -1.39, flat 26.82) | breathM 3.639 mm, breathAct 0, sipOff 0.000, yaw -1.000, reached null
+B6295W from rest, begun 65 drawn steps after T0 (tick 4260) | drawing 4 tick 4276 | raise.3 step 4 PLAYS | R 1.78 mm (up 0.14, flat 1.78) | breathM 3.780 mm, breathAct 0, sipOff 0.000, yaw -1.250, reached null
+B6295W cut after step 35 | the sip's step 35 tick 4140 | breathM -0.713 mm, breathAct 0, sipOff 0.804, yaw -1.732, reached null
+B6295W cut after step 35 | drawn step 1 tick 4144 | sip.1 step 36 PLAYS | R 53.48 mm (up 29.40, flat 44.67) | breathM -1.364 mm, breathAct 0, sipOff 0.639, yaw -2.892, reached null
+B6295W cut after step 35 | drawn step 2 tick 4148 | sip.1 step 37 PLAYS | R 53.63 mm (up 29.26, flat 44.95) | breathM -2.151 mm, breathAct 0, sipOff 0.447, yaw -4.295, reached null
+B6295W cut after step 35 | drawn step 3 tick 4152 | sip.1 step 38 PLAYS | R 53.81 mm (up 9.30, flat 53.00) | breathM -2.850 mm, breathAct 0, sipOff 0.280, yaw -5.409, reached null
+B6295W cut after step 35 | drawn step 4 tick 4156 | sip.1 step 39 PLAYS | R 53.81 mm (up -19.04, flat 50.33) | breathM -3.139 mm, breathAct 0, sipOff 0.214, yaw -5.707, reached null
+B6295W cut after step 35 | drawn step 5 tick 4160 | sip.1 step 40 PLAYS | R 53.60 mm (up -19.01, flat 50.11) | breathM -3.395 mm, breathAct 0, sipOff 0.150, yaw -5.959, reached null
+B6295W cut after step 35 | drawn step 6 tick 4164 | sip.1 step 41 PLAYS | R 53.83 mm (up -19.02, flat 50.36) | breathM -3.663 mm, breathAct 0, sipOff 0.075, yaw -6.257, reached null
+B6295W cut after step 35 | drawn step 7 tick 4168 | sip.1 step 42 PLAYS | R 53.63 mm (up -18.97, flat 50.16) | breathM -3.887 mm, breathAct 0, sipOff 0.000, yaw -6.513, reached null
+B6295W cut after step 35 | drawn step 8 tick 4172 | raise.3 step 0 PLAYS | R 28.85 mm (up -1.46, flat 28.82) | breathM -3.780 mm, breathAct 0, sipOff 0.000, yaw -6.263, reached null
+B6295W cut after step 35 | drawn step 9 tick 4176 | raise.3 step 1 PLAYS | R 62.24 mm (up -3.30, flat 62.15) | breathM -3.639 mm, breathAct 0, sipOff 0.000, yaw -6.013, reached null
+B6295W cut after step 35 | drawn step 10 tick 4180 | raise.3 step 2 PLAYS | R 62.21 mm (up -3.26, flat 62.13) | breathM -3.464 mm, breathAct 0, sipOff 0.000, yaw -5.763, reached null
+B6295W cut after step 35 | drawn step 11 tick 4184 | raise.3 step 3 PLAYS | R 28.83 mm (up -1.36, flat 28.80) | breathM -3.258 mm, breathAct 0, sipOff 0.000, yaw -5.513, reached null
+B6295W cut after step 35 | drawn step 12 tick 4188 | raise.3 step 4 PLAYS | R 1.79 mm (up 0.24, flat 1.78) | breathM -3.023 mm, breathAct 0, sipOff 0.000, yaw -5.263, reached null
+B6295W cut after step 35 | drawn step 13 tick 4192 | raise.3 step 5 PLAYS | R 1.80 mm (up 0.26, flat 1.78) | breathM -2.760 mm, breathAct 0, sipOff 0.000, yaw -5.013, reached null
+B6295W cut after step 35 | drawn step 14 tick 4196 | raise.3 step 6 PLAYS | R 19.36 mm (up -0.18, flat 19.36) | breathM -2.473 mm, breathAct 0, sipOff 0.000, yaw -4.763, reached null
+B6295W cut after step 39 | the sip's step 39 tick 4156 | breathM -3.139 mm, breathAct 0, sipOff 0.214, yaw -2.785, reached null
+B6295W cut after step 39 | drawn step 1 tick 4160 | sip.1 step 40 PLAYS | R 51.89 mm (up -19.01, flat 48.28) | breathM -3.395 mm, breathAct 0, sipOff 0.150, yaw -2.690, reached null
+B6295W cut after step 39 | drawn step 2 tick 4164 | sip.1 step 41 PLAYS | R 52.37 mm (up -19.02, flat 48.80) | breathM -3.663 mm, breathAct 0, sipOff 0.075, yaw -2.697, reached null
+B6295W cut after step 39 | drawn step 3 tick 4168 | sip.1 step 42 PLAYS | R 52.17 mm (up -18.97, flat 48.60) | breathM -3.887 mm, breathAct 0, sipOff 0.000, yaw -2.665, reached null
+B6295W cut after step 39 | drawn step 4 tick 4172 | raise.3 step 0 PLAYS | R 28.81 mm (up -1.46, flat 28.78) | breathM -3.780 mm, breathAct 0, sipOff 0.000, yaw -2.415, reached null
+B6295W cut after step 39 | drawn step 5 tick 4176 | raise.3 step 1 PLAYS | R 62.17 mm (up -3.30, flat 62.08) | breathM -3.639 mm, breathAct 0, sipOff 0.000, yaw -2.165, reached null
+B6295W cut after step 39 | drawn step 6 tick 4180 | raise.3 step 2 PLAYS | R 58.36 mm (up -3.26, flat 58.27) | breathM -3.464 mm, breathAct 0, sipOff 0.000, yaw -2.912, reached null
+B6295W cut after step 39 | drawn step 7 tick 4184 | raise.3 step 3 PLAYS | R 25.73 mm (up -1.36, flat 25.70) | breathM -3.258 mm, breathAct 0, sipOff 0.000, yaw -3.492, reached null
+B6295W cut after step 39 | drawn step 8 tick 4188 | raise.3 step 4 PLAYS | R 0.24 mm (up 0.24, flat 0.02) | breathM -3.023 mm, breathAct 0, sipOff 0.000, yaw -3.490, reached null
+B6295W cut after step 39 | drawn step 9 tick 4192 | raise.3 step 5 PLAYS | R 0.26 mm (up 0.26, flat 0.01) | breathM -2.760 mm, breathAct 0, sipOff 0.000, yaw -3.488, reached null
+B6295W cut after step 39 | drawn step 10 tick 4196 | raise.3 step 6 PLAYS | R 22.13 mm (up -0.18, flat 22.13) | breathM -2.473 mm, breathAct 0, sipOff 0.000, yaw -2.873, reached null
+B6295W cut after step 39 | drawn step 11 tick 4200 | raise.3 step 7 PLAYS | R 49.00 mm (up -0.72, flat 49.00) | breathM -2.163 mm, breathAct 0, sipOff 0.000, yaw -1.546, reached null
+B6295W cut after step 39 | drawn step 12 tick 4204 | raise.3 step 8 PLAYS | R 43.71 mm (up 8.08, flat 42.96) | breathM -1.833 mm, breathAct 0, sipOff 0.000, yaw -0.253, reached null
+B6295W cut after step 39 | drawn step 13 tick 4208 | raise.3 step 9 PLAYS | R 22.09 mm (up 7.98, flat 20.60) | breathM -1.487 mm, breathAct 0, sipOff 0.000, yaw 0.000, reached null
+B6295W cut after step 39 | drawn step 14 tick 4212 | raise.3 step 10 PLAYS | R 0.36 mm (up 0.36, flat 0.00) | breathM -1.127 mm, breathAct 0, sipOff 0.000, yaw 0.000, reached null
+B6295W cut after step 40 | the sip's step 40 tick 4160 | breathM -3.395 mm, breathAct 0, sipOff 0.150, yaw -1.962, reached null
+B6295W cut after step 40 | drawn step 1 tick 4164 | sip.1 step 41 PLAYS | R 51.69 mm (up -19.02, flat 48.06) | breathM -3.663 mm, breathAct 0, sipOff 0.075, yaw -1.829, reached null
+B6295W cut after step 40 | drawn step 2 tick 4168 | sip.1 step 42 PLAYS | R 51.81 mm (up -18.97, flat 48.21) | breathM -3.887 mm, breathAct 0, sipOff 0.000, yaw -1.727, reached null
+B6295W cut after step 40 | drawn step 3 tick 4172 | raise.3 step 0 PLAYS | R 28.80 mm (up -1.46, flat 28.76) | breathM -3.780 mm, breathAct 0, sipOff 0.000, yaw -1.477, reached null
+B6295W cut after step 40 | drawn step 4 tick 4176 | raise.3 step 1 PLAYS | R 60.47 mm (up -3.30, flat 60.38) | breathM -3.639 mm, breathAct 0, sipOff 0.000, yaw -1.654, reached null
+B6295W cut after step 40 | drawn step 5 tick 4180 | raise.3 step 2 PLAYS | R 58.09 mm (up -3.26, flat 58.00) | breathM -3.464 mm, breathAct 0, sipOff 0.000, yaw -2.477, reached null
+B6295W cut after step 40 | drawn step 6 tick 4184 | raise.3 step 3 PLAYS | R 26.85 mm (up -1.36, flat 26.82) | breathM -3.258 mm, breathAct 0, sipOff 0.000, yaw -2.727, reached null
+B6295W cut after step 40 | drawn step 7 tick 4188 | raise.3 step 4 PLAYS | R 1.79 mm (up 0.24, flat 1.78) | breathM -3.023 mm, breathAct 0, sipOff 0.000, yaw -2.977, reached null
+B6295W cut after step 40 | drawn step 8 tick 4192 | raise.3 step 5 PLAYS | R 1.80 mm (up 0.26, flat 1.78) | breathM -2.760 mm, breathAct 0, sipOff 0.000, yaw -3.227, reached null
+B6295W cut after step 40 | drawn step 9 tick 4196 | raise.3 step 6 PLAYS | R 20.31 mm (up -0.18, flat 20.31) | breathM -2.473 mm, breathAct 0, sipOff 0.000, yaw -2.873, reached null
+B6295W cut after step 40 | drawn step 10 tick 4200 | raise.3 step 7 PLAYS | R 49.00 mm (up -0.72, flat 49.00) | breathM -2.163 mm, breathAct 0, sipOff 0.000, yaw -1.546, reached null
+B6295W cut after step 40 | drawn step 11 tick 4204 | raise.3 step 8 PLAYS | R 43.71 mm (up 8.08, flat 42.96) | breathM -1.833 mm, breathAct 0, sipOff 0.000, yaw -0.253, reached null
+B6295W cut after step 40 | drawn step 12 tick 4208 | raise.3 step 9 PLAYS | R 22.09 mm (up 7.98, flat 20.60) | breathM -1.487 mm, breathAct 0, sipOff 0.000, yaw 0.000, reached null
+B6295W cut after step 40 | drawn step 13 tick 4212 | raise.3 step 10 PLAYS | R 0.36 mm (up 0.36, flat 0.00) | breathM -1.127 mm, breathAct 0, sipOff 0.000, yaw 0.000, reached null
+B6295W cut after step 40 | drawn step 14 tick 4216 | raise.3 step 11 PLAYS | R 0.37 mm (up 0.37, flat 0.00) | breathM -0.757 mm, breathAct 0, sipOff 0.000, yaw 0.000, reached null
+B6295W cut after step 41 | the sip's step 41 tick 4164 | breathM -3.663 mm, breathAct 0, sipOff 0.075, yaw -0.996, reached null
+B6295W cut after step 41 | drawn step 1 tick 4168 | sip.1 step 42 PLAYS | R 51.30 mm (up -18.97, flat 47.66) | breathM -3.887 mm, breathAct 0, sipOff 0.000, yaw -0.790, reached null
+B6295W cut after step 41 | drawn step 2 tick 4172 | raise.3 step 0 PLAYS | R 28.79 mm (up -1.46, flat 28.75) | breathM -3.780 mm, breathAct 0, sipOff 0.000, yaw -0.540, reached null
+B6295W cut after step 41 | drawn step 3 tick 4176 | raise.3 step 1 PLAYS | R 58.29 mm (up -3.30, flat 58.20) | breathM -3.639 mm, breathAct 0, sipOff 0.000, yaw -1.290, reached null
+B6295W cut after step 41 | drawn step 4 tick 4180 | raise.3 step 2 PLAYS | R 60.19 mm (up -3.26, flat 60.10) | breathM -3.464 mm, breathAct 0, sipOff 0.000, yaw -1.540, reached null
+B6295W cut after step 41 | drawn step 5 tick 4184 | raise.3 step 3 PLAYS | R 26.85 mm (up -1.36, flat 26.82) | breathM -3.258 mm, breathAct 0, sipOff 0.000, yaw -1.790, reached null
+B6295W cut after step 41 | drawn step 6 tick 4188 | raise.3 step 4 PLAYS | R 1.79 mm (up 0.24, flat 1.78) | breathM -3.023 mm, breathAct 0, sipOff 0.000, yaw -2.040, reached null
+B6295W cut after step 41 | drawn step 7 tick 4192 | raise.3 step 5 PLAYS | R 1.80 mm (up 0.26, flat 1.78) | breathM -2.760 mm, breathAct 0, sipOff 0.000, yaw -2.290, reached null
+B6295W cut after step 41 | drawn step 8 tick 4196 | raise.3 step 6 PLAYS | R 16.17 mm (up -0.18, flat 16.17) | breathM -2.473 mm, breathAct 0, sipOff 0.000, yaw -2.540, reached null
+B6295W cut after step 41 | drawn step 9 tick 4200 | raise.3 step 7 PLAYS | R 46.65 mm (up -0.72, flat 46.65) | breathM -2.163 mm, breathAct 0, sipOff 0.000, yaw -1.546, reached null
+B6295W cut after step 41 | drawn step 10 tick 4204 | raise.3 step 8 PLAYS | R 43.71 mm (up 8.08, flat 42.96) | breathM -1.833 mm, breathAct 0, sipOff 0.000, yaw -0.253, reached null
+B6295W cut after step 41 | drawn step 11 tick 4208 | raise.3 step 9 PLAYS | R 22.09 mm (up 7.98, flat 20.60) | breathM -1.487 mm, breathAct 0, sipOff 0.000, yaw 0.000, reached null
+B6295W cut after step 41 | drawn step 12 tick 4212 | raise.3 step 10 PLAYS | R 0.36 mm (up 0.36, flat 0.00) | breathM -1.127 mm, breathAct 0, sipOff 0.000, yaw 0.000, reached null
+B6295W cut after step 41 | drawn step 13 tick 4216 | raise.3 step 11 PLAYS | R 0.37 mm (up 0.37, flat 0.00) | breathM -0.757 mm, breathAct 0, sipOff 0.000, yaw 0.000, reached null
+B6295W cut after step 41 | drawn step 14 tick 4220 | raise.3 step 12 PLAYS | R 6.51 mm (up 4.39, flat 4.81) | breathM -0.380 mm, breathAct 0, sipOff 0.000, yaw 0.000, reached null
+
+ ✓ |unit| tests/zz_b6295_n.test.ts (34 tests | 33 skipped) 882ms
+     ✓ B6295 where the mm comes from  880ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 33 skipped (34)
+   Start at  16:04:15
+   Duration  3.93s (transform 2.19s, setup 0ms, import 2.80s, tests 882ms, environment 0ms)
+
