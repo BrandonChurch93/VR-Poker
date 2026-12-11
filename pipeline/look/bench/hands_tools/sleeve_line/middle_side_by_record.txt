@@ -1,0 +1,43 @@
+starts with a head line 41 with a TURNS line 41 directions in each [36]
+THING quarters: 6 starts (seeds 2, 3, 5, 6, 7, 8); list of 17 places; place 1 [0.25, 0.12]
+  at 80 deg: to out 174 to 176 mm, to 14 mm 196 to 199 mm
+  at 90 deg: to out 163 to 165 mm, to 14 mm 182 to 184 mm
+  at 100 deg: to out 151 to 153 mm, to 14 mm 168 to 170 mm
+  THE LEAST of 80, 90, 100 deg to out: 151 to 153 mm at 100 deg in 6 starts; the least any way on record 56 to 58 mm (so 93 to 97 mm more)
+    place 1 moved so lands at x 0.098 to 0.100, z 0.138 to 0.138; 169 to 170 mm from the table middle; from the layout dice 23 to 24 and 32 to 34 mm; from the bottle 236 to 238 mm
+    places of the list within 30 mm of the spot: NONE; the nearest place but place 1: place 6, 84.6 to 86.4 mm off
+  THE LEAST of 80, 90, 100 deg to 14 mm: 168 to 170 mm at 100 deg in 6 starts; the least any way on record 73 to 75 mm (so 93 to 97 mm more)
+    place 1 moved so lands at x 0.081 to 0.083, z 0.140 to 0.140; 162 to 162 mm from the table middle; from the layout dice 19 to 19 and 48 to 50 mm; from the bottle 252 to 254 mm
+    places of the list within 30 mm of the spot: NONE; the nearest place but place 1: place 6, 100.0 to 101.9 mm off
+THING flare: 7 starts (seeds 1, 2, 3, 5, 6, 7, 8); list of 11 places; place 1 [0.25, 0.16]
+  at 80 deg: to out 163 to 165 mm, to 14 mm 185 to 187 mm
+  at 90 deg: to out 146 to 148 mm, to 14 mm 164 to 166 mm
+  at 100 deg: to out 142 to 144 mm, to 14 mm 158 to 160 mm
+  THE LEAST of 80, 90, 100 deg to out: 142 to 144 mm at 100 deg in 7 starts; the least any way on record 56 mm (so 86 to 88 mm more)
+    place 1 moved so lands at x 0.107 to 0.109, z 0.175 to 0.175; 205 to 206 mm from the table middle; from the layout dice 25 to 27 and 37 to 38 mm; from the bottle 221 to 223 mm
+    places of the list within 30 mm of the spot: NONE; the nearest place but place 1: place 11, 46.6 to 48.1 mm off
+  THE LEAST of 80, 90, 100 deg to 14 mm: 158 to 160 mm at 100 deg in 7 starts; the least any way on record 72 mm (so 86 to 88 mm more)
+    place 1 moved so lands at x 0.091 to 0.093, z 0.176 to 0.176; 198 to 199 mm from the table middle; from the layout dice 19 to 19 and 49 to 51 mm; from the bottle 236 to 238 mm
+    places of the list within 30 mm of the spot: NONE; the nearest place but place 1: place 11, 59.5 to 61.2 mm off
+THING darts, the eight whose least lies to his right: 8 starts (seeds 1, 2, 4, 5, 6, 7, 8, 1987); list of 15 places; place 1 [0.22, 0.15]
+  at 80 deg: to out 102 to 103 mm, to 14 mm 119 to 121 mm
+  at 90 deg: to out 101 to 103 mm, to 14 mm 117 to 118 mm
+  at 100 deg: to out 102 to 104 mm, to 14 mm 118 to 120 mm
+  THE LEAST of 80, 90, 100 deg to out: 101 to 103 mm at 80, 90 deg in 8 starts; the least any way on record 99 mm (so 2 to 4 mm more)
+    place 1 moved so lands at x 0.117 to 0.121, z 0.154 to 0.171; 193 to 210 mm from the table middle; from the layout dice 29 to 36 and 16 to 28 mm; from the bottle 209 to 216 mm
+    places of the list within 30 mm of the spot: NONE; the nearest place but place 1: place 2, 73.2 to 76.5 mm off
+  THE LEAST of 80, 90, 100 deg to 14 mm: 117 to 118 mm at 90 deg in 8 starts; the least any way on record 115 mm (so 2 to 3 mm more)
+    place 1 moved so lands at x 0.105 to 0.106, z 0.174 to 0.175; 204 to 204 mm from the table middle; from the layout dice 24 to 24 and 39 to 40 mm; from the bottle 224 to 225 mm
+    places of the list within 30 mm of the spot: NONE; the nearest place but place 1: place 2, 91.2 to 92.2 mm off
+THING darts, the ninth (its least lies toward the middle already): 1 starts (seeds 3); list of 15 places; place 1 [0.22, 0.15]
+  at 80 deg: to out 101 mm, to 14 mm 119 mm
+  at 90 deg: to out 101 mm, to 14 mm 116 mm
+  at 100 deg: to out 102 mm, to 14 mm 118 mm
+  THE LEAST of 80, 90, 100 deg to out: 101 mm at 80 deg in 1 starts; the least any way on record 101 mm (so 0 mm more)
+    place 1 moved so lands at x 0.119, z 0.154; 194 mm from the table middle; from the layout dice 31 and 15 mm; from the bottle 214 mm
+    places of the list within 30 mm of the spot: NONE; the nearest place but place 1: place 2, 72.2 mm off
+  THE LEAST of 80, 90, 100 deg to 14 mm: 116 mm at 90 deg in 1 starts; the least any way on record 116 mm (so 0 mm more)
+    place 1 moved so lands at x 0.107, z 0.174; 204 mm from the table middle; from the layout dice 25 and 38 mm; from the bottle 223 mm
+    places of the list within 30 mm of the spot: NONE; the nearest place but place 1: place 2, 90.2 mm off
+NEARER DIE over 44 spots (22 starts, two bars): 14.7 to 28.4 mm from its middle as laid
+NEARER DIE over the six spots toward the middle of the 3:37 PM paper (as rounded there): 9.2 to 29.0 mm
