@@ -1354,3 +1354,13 @@ is one column (x 668, 5 px wide), on the light's tree b9706f05e.
 It is not the reading of the row "lower lip is redder" and moves
 no row of it; it stands here as what the record holds on the
 light's part at the mouth.
+
+The second mouth's rows 7 and 8 against the 169 (12:36 PM MT). STATED
+by his paper (b6382/rows78.c112.paper.txt at 1ad9181e, lines 6 to
+9): film, at rest, "Row 7: the upper teeth 170 over the lip's top
+band 160.7: 1.058 against the copy's 0.986 within 0.05. RED." and
+"Row 8: the band 160.7 over the lip's box 151: 1.064 against the
+copy's 1.18 within 0.05. RED." They are rows of his own list. By a
+search of the head's test for 0.986 and for 1.18 as a bar: none,
+so they are not among the 169 by that search. The one page's
+"UNKNOWN, not checked" is set to this. No paint is changed.

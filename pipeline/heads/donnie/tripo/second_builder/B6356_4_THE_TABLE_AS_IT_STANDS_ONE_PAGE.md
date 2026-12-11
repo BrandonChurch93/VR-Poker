@@ -71,7 +71,15 @@ Words beside the rows, as ruled:
   154.1 on the box, against the fall those rows ask for. STATED by
   his paper (its lines 23 and 47, read by me at that commit, not
   measured by me). No paint is changed. Whether his rows 7 and 8
-  are among these 169: UNKNOWN, not checked.
+  are among these 169: checked 12:36 PM MT: they are rows of his own
+  list (film, at rest: the upper teeth over the lip's top band,
+  1.058 against the copy's 0.986 within 0.05; the band over the
+  lip's box, 1.064 against the copy's 1.18 within 0.05; STATED by
+  his paper's lines 6 to 9). The head's test holds no row with
+  those numbers (a search of shapes.test.mjs for 0.986 and for
+  1.18 as a bar: none), so they are not among the 169 by that
+  search. Nearest row of the 169 by its words: the lower lip's
+  top rim (B2338 (8)), another measure with another bar.
 - The page's 24: 14 are rough's one-draw body (the jacket, rib,
   zipper and tee before the chin; the body's skin 0 on film at
   every pose); of the 10 at the spoken frames, 4 are the jacket's
