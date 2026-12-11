@@ -783,3 +783,12 @@ right cuffs a tenth of the dark carries the zero over that line and the tool's r
 the move by the tool is not ordered by the dark's depth. I call the tool neither wrong nor right. It is a paper mix (B5780 (2)); a dark at
 s under 1 is not built, (RF1) at that depth is not read, no bar is called on it and no row is moved by it. UNKNOWN: film left's
 standing zero (not read in this section); frames 833 and 1500; what a tracked hand does.
+
+## 34. The four cuffs' standing zeros against the tool's grid. Forecast, 01:51 MT, before the read (paper from the kept as-it-stands stills; no draw)
+
+To be read: on each kept as-it-stands still of the two draws, both tiers, both cuffs, where the hem's zero lies between the lines
+of the tool's 0.5 px grid, and how far above a line. Known already: film right +2.015 (0.015 above), rough right +2.008 (0.008),
+rough left on the second draw +2.676 (0.176).
+Forecast: film left on both draws lies 0.10 to 0.40 px above a line (the whole dark did not move film left's read over 1 step
+by the tool on either draw, so I take it to stand clear of a line); rough left on the first draw 0.10 to 0.40 as well; the right
+cuffs read the same on both draws to 0.005 px (the right cuff is not touched by either draw). UNKNOWN until read.
