@@ -1,0 +1,34 @@
+line9_formula.print -- the read of line9_formula_words.txt by line9_formula_read.py (both pushed before the run). By /root/vince_head_second. 12:21:26 AM MT | root free 1672 MB; shm free 3835 MB; mem avail 7039 MB | line9_formula_read.py 6f1514f225e5d4bf0e1b8be37a9e2b02b39d2f26 | line9_formula_words.txt 133aad4e6be5ab2dbd008c78b742307b8b016d86 | under ulimit -v 3000000, python3 -B, one process. Files alone: no draw, no test, no picture opened. No line is cut.
+line9_formula_read.py | head /tmp/vh/foldswap/pair/vince-head.rough.glb blob 08b19ebd161f181232426689871c787ab7d7d723, 3539896 B | the page's print /tmp/vh/foldswap/draw/make_rough_px/weights.jsonl blob 35fee318e0f9f09198b39112f2e3d57b72aac660 | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3
+   the page's print holds the stills: close_laugh, close_rest, close_speak_t14, seat_laugh, seat_rest, seat_speak_t14
+== pose rest: /tmp/vh/pw/rest.rough.json blob 42ab820f891ea858ac21ca64ec1b8030b7080014 | tick 1260, action idle, line None | weights not 0: 6 | skinned False | points 7439
+   close_rest | the page's line: tick 1260, action idle, line None, camera fov 13.3 at [0, 1.25, 0.898], mesh points 7439, skinned False | CONTROL: weights not 0 in the pose 6, in the page's line 6; in the pose alone []; in the page's line alone []; the greatest difference of a shared weight 0.00005
+      point 1689: the formula's px 599.589, 483.146 | the page's printed px 599.59, 483.15 | formula less printed: x -0.001, y -0.004
+      point 1767: the formula's px 578.734, 480.867 | the page's printed px 578.73, 480.87 | formula less printed: x +0.004, y -0.003
+      point 1776: the formula's px 588.606, 480.556 | the page's printed px 588.61, 480.56 | formula less printed: x -0.004, y -0.004
+      point 1870: the formula's px 601.905, 494.106 | the page's printed px 601.90, 494.11 | formula less printed: x +0.005, y -0.004
+      beside it, no test: addendum O's nearest move of the printed px toward the still for close_rest: dx -0.20, dy -0.35
+   seat_rest | the page's line: tick 1260, action idle, line None, camera fov 70 at [0, 1.25, 0.898], mesh points 7439, skinned False | CONTROL: weights not 0 in the pose 6, in the page's line 6; in the pose alone []; in the page's line alone []; the greatest difference of a shared weight 0.00005
+      point 1689: the formula's px 643.012, 368.008 | the page's printed px 643.01, 368.01 | formula less printed: x +0.002, y -0.002
+      point 1767: the formula's px 639.542, 367.627 | the page's printed px 639.54, 367.63 | formula less printed: x +0.002, y -0.003
+      point 1776: the formula's px 641.185, 367.576 | the page's printed px 641.18, 367.58 | formula less printed: x +0.005, y -0.004
+      point 1870: the formula's px 643.397, 369.830 | the page's printed px 643.40, 369.83 | formula less printed: x -0.003, y +0.000
+      beside it, no test: addendum O's nearest move of the printed px toward the still for seat_rest: dx -0.30, dy -0.25
+== pose laugh: /tmp/vh/pw/laugh.rough.json blob bdf31b283b55220f08238c8b8a49b1fbae11373b | tick 1260, action laugh, line C6.21 | weights not 0: 22 | skinned False | points 7439
+   close_laugh | the page's line: tick 1260, action laugh, line C6.21, camera fov 13.3 at [0, 1.25, 0.898], mesh points 7439, skinned False | CONTROL: weights not 0 in the pose 22, in the page's line 22; in the pose alone []; in the page's line alone []; the greatest difference of a shared weight 0.00005
+      point 1689: the formula's px 542.148, 543.865 | the page's printed px 542.15, 543.87 | formula less printed: x -0.002, y -0.005
+      point 1767: the formula's px 508.106, 545.183 | the page's printed px 508.11, 545.18 | formula less printed: x -0.004, y +0.003
+      point 1776: the formula's px 523.343, 546.590 | the page's printed px 523.34, 546.59 | formula less printed: x +0.003, y -0.000
+      point 1870: the formula's px 545.806, 566.751 | the page's printed px 545.81, 566.75 | formula less printed: x -0.004, y +0.001
+      beside it, no test: addendum O's nearest move of the printed px toward the still for close_laugh: dx -0.05, dy -0.35
+   seat_laugh | the page's line: tick 1260, action laugh, line C6.21, camera fov 70 at [0, 1.25, 0.898], mesh points 7439, skinned False | CONTROL: weights not 0 in the pose 22, in the page's line 22; in the pose alone []; in the page's line alone []; the greatest difference of a shared weight 0.00005
+      point 1689: the formula's px 633.463, 378.090 | the page's printed px 633.46, 378.09 | formula less printed: x +0.003, y -0.000
+      point 1767: the formula's px 627.808, 378.303 | the page's printed px 627.81, 378.30 | formula less printed: x -0.002, y +0.003
+      point 1776: the formula's px 630.339, 378.539 | the page's printed px 630.34, 378.54 | formula less printed: x -0.001, y -0.001
+      point 1870: the formula's px 634.073, 381.890 | the page's printed px 634.07, 381.89 | formula less printed: x +0.003, y +0.000
+      beside it, no test: addendum O's nearest move of the printed px toward the still for seat_laugh: dx -0.15, dy +0.15
+OVER THE 32 NUMBERS: the greatest absolute difference 0.005 px; within 0.02 px: 32; 0.10 px or more: 0 (the print holds two decimals: a rounding alone gives up to 0.005)
+NOT READ: the spoken stills (no pose record with the head's place).
+ended; 0.6 s; peak memory 192 MB
+exit 0
+root free after the run 1672 MB
