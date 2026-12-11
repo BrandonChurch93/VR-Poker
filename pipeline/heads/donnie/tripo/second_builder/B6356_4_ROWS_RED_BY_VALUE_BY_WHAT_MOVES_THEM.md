@@ -1751,3 +1751,15 @@ own traces (/tmp/rr/k60/*.ss.json; sha256 checked by the reader).
 Forecast: ss reads as gl. Film's picture right 34 px, none with a
 front of the skin behind; film's picture left 35 px, 4 to 6 with
 one; rough's picture left 21 px, none.
+
+### The 6 rows' dark px on the ss stills. RUN (1:03 PM MT)
+
+A READ OF FITTED FILES; calls nothing MET; no draw. Reader 07454e937
+(committed before its run); record b6437/corner_pit_dark_px_and_
+the_skin_behind_ss.json. MEASURED: film's picture right 34 px, a
+front of the skin behind 0; film's picture left 35 px, 5 with one
+(0.41 to 6.55 mm behind); rough's picture left 21 px, 0. The
+forecast held. Over all 6 red rows (gl and ss): 179 dark px of the
+hollow, 169 with no front side of the lips' skin behind, 10 with
+one (film's picture left, 5 on each drawer). Sums by tool.
+Disk / 2657 MB.

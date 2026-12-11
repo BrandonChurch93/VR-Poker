@@ -1614,3 +1614,20 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Owed by the lead: owner of the 6; whose the lining is to turn;
   whether "the eye rows" take in the 22. Next mail by 1:19 PM.
 - Disk / 2659 MB.
+
+### 1:03 PM MT, Dec 11: after the mail of 1:02 PM
+
+- Twentieth wrong word (mailed 1:02 PM): the hold's weights not 0
+  are 12, not 13. Count with a tool, never by hand.
+- The 6 rows at the laugh's hold, all from records and traces on
+  fitted files (calls nothing MET; readers 2114feedf, 8985f3f76,
+  3664a7511, 07454e937; records in second_builder/b6437/):
+  every dark px is the fitted mouth's hollow; 4 of the 6 read 0 and
+  2 read 8 at the hold with no jaw (same fitted files, other
+  shapes the same); 169 of their 179 dark px have no front side
+  of the lips' skin behind (seen through the open lips).
+- Owner of the 6: UNKNOWN (B6437 (1)). Nothing tried on the gap.
+- Not run, named with cost: read 3 (hands a head file to the page,
+  two draws, wants a new reader); read 5's rough by draw (one
+  browser run for the page's dumps); the sixth read (two draws).
+- Next mail by 1:27 PM. Disk / 2657 MB.
