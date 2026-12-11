@@ -145,3 +145,43 @@ rough stands nearer than his file by over 3 mm in 8 px at 26.3 and in 4 and 25 p
 
 Read as a whole: N is RED on bar 3 by 12 and 7; met by count, sums or rule on bars 1, 2, 4, 5 and the seat's lines of 6; UNKNOWN
 on bar 6's px over 8 and on bar 7. I build nothing; the ONE build is the lead's to rule.
+
+## Counted after, 4:20 AM MT, Dec 11: rule N at other shares of the gap (jobs 1231 to 1233; NO build; no bar moved; NOT offered)
+Of my own list, by the lead's B6151 (4) and B6157 (6). The question left UNKNOWN above: can a rule of this kind hold bar 3's cells
+and bar 6's seat line together. New copies of the sent reader (not changed): `brow_move_arithmetic_one_corner_at_other_shares_of_the_gap.py`
+(274864204) and `..._at_other_shares_as_float32_holds_them.py` (c4d96681a), each committed before it ran, each printing the sent
+reader's standing, H and N first (1,277, 696; 790, 448; 802, 455). "N at s": rule H with the share s of the gap in place of three
+quarters, each move held to a cap, then rule N's rounds. All MEASURED as counts in memory on the standing rough 0ede6f9a.
+| rule (cap) | bar 3 cells (790, 448) | bar 2 | bar 6 ours nearer over 3 mm, 26.3; 13.3 | bar 6 his nearer over 3 mm at 26.3 (under 986, 603) | greatest move | turned, seven states |
+|---|---|---|---|---|---|---|
+| N at 0.76 (2.99 mm) | 795, 453 RED | 0, 0 | 0, 0; 0, 0 | 602, 460 | 2.99 | 0 each |
+| N at 0.77 (2.99) | 792, 450 RED | 0, 0 | 0, 0; 0, 0 | 598, 462 | 2.99 | 0 each |
+| N at 0.78 (2.99) | 787, 448 (his right AT its bar) | 0, 0 | 0, 0; 0, 0 | 594, 460 | 2.99 | 0 each |
+| N at 0.79 (2.99) | 784, 447 | 0, 0 | 0, 0; 0, 0 | 590, 459 | 2.99 | 0 each |
+| N at 0.8 (2.99) | 780, 444 | 0, 0 | 0, 0; 0, 0 | 583, 457 | 2.99 | 0 each |
+| N at 0.8 (3.00) | 779, 444 | 0, 0 | 0, 0; 0, 0 | 583, 457 | 3.0, AT bar 4 | 0 each |
+| N at 0.85, 0.9, 0.95, 1.0 (3.00) | 764, 440; 749, 434; 723, 429; 705, 423 | 0, 0 each | 0 each | 573, 447; 552, 442; 539, 438; 525, 433 | 3.0 | 0 each |
+In each: 51 points moved, 0 outside the boxes; area under 1e-9 mm2 0 before and after; places split 0; against their points'
+normals 2>2 2>2 0>0 2>2 2>2 4>4 3>3 (not more). As float32 holds the moved places (job 1233; 0.78, 0.79, 0.8): every count the
+same; the greatest difference of a move under 0.000001 mm. Bars 5, 7 and bar 6's px over 8: UNKNOWN without a file.
+So BY THE COUNTED BARS a rule of this kind holds both from the share 0.78 up. A count is not a file.
+
+WHAT THE BARS DO NOT COUNT (B6157 (6); `brow_counts_over_1_mm_either_way_by_sums.py`, db8b81851, sums of the tools' numbers):
+the cells and seat px that stand over 1 mm from his file EITHER WAY (his before ours plus ours before his), his left, his right,
+and their difference from standing:
+| rule | cells | seat 26.3 | seat 13.3 | grew in |
+|---|---|---|---|---|
+| standing | 2,283, 1,936 | 1,750, 1,219 | 6,789, 4,771 | |
+| H | 2,309 (+26), 2,002 (+66) | 1,722 (-28), 1,314 (+95) | 6,847 (+58), 5,174 (+403) | 5 of 6 |
+| N | 2,364 (+81), 1,968 (+32) | 1,768 (+18), 1,273 (+54) | 7,029 (+240), 5,035 (+264) | 6 of 6 |
+| N at 0.78 (2.99) | 2,347 (+64), 1,973 (+37) | 1,759 (+9), 1,280 (+61) | 6,985 (+196), 5,058 (+287) | 6 of 6 |
+| N at 0.8 (2.99) | 2,337 (+54), 1,976 (+40) | 1,743 (-7), 1,288 (+69) | 6,932 (+143), 5,071 (+300) | 5 of 6 |
+| N at 1.0 (3.00) | 2,257 (-26), 1,981 (+45) | 1,694 (-56), 1,300 (+81) | 6,723 (-66), 5,118 (+347) | 3 of 6 |
+From the seat at 26.3 ours nearer over 1 mm: standing 161, 151; H 449, 331; N 448, 285; N at 0.8 457, 305.
+What this says: every rule counted here, H itself among them, takes px and cells out of "his before ours over 3 mm"; where a
+sum above grows, it puts more into "ours before his over 1 mm" than it takes out of "his before ours over 1 mm". At his right
+the sum over 1 mm either way grows in every rule and every read counted; at his left it grows in some and falls in others.
+The bars of b5 read at 3 mm alone and do not count it.
+STATED, my answer to the lead: it is a cost a bar should hold; no bar is worded or moved by me. What a reader would be shown:
+the rough's brows from the seat at 26.3 and 13.3, standing beside a built file, a copy of F3 at the left; that needs the ONE
+scratch build, which I do not ask for on this rule. NOT offered. Nothing is built.

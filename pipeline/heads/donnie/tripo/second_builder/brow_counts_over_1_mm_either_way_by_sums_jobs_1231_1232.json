@@ -1,0 +1,1232 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/brow_counts_over_1_mm_either_way_by_sums.py",
+ "says": "over 1 mm from his either way: cells and seat px, per rule, and the difference from standing; sums of the tools numbers",
+ "reports": {
+  "brow_move_arithmetic_one_corner_at_shares_076_to_08_held_to_299_standing_rough.json": {
+   "standing": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2283,
+      "over3EitherWay": 1277,
+      "over1EitherWayLessStanding": 0
+     },
+     "browHisRight": {
+      "over1EitherWay": 1936,
+      "over3EitherWay": 696,
+      "over1EitherWayLessStanding": 0
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1750,
+      "hisNearerOver1": 1589,
+      "oursNearerOver1": 161,
+      "over3EitherWay": 986,
+      "over1EitherWayLessStanding": 0
+     },
+     "browHisRight": {
+      "over1EitherWay": 1219,
+      "hisNearerOver1": 1068,
+      "oursNearerOver1": 151,
+      "over3EitherWay": 603,
+      "over1EitherWayLessStanding": 0
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6789,
+      "hisNearerOver1": 6150,
+      "oursNearerOver1": 639,
+      "over3EitherWay": 3892,
+      "over1EitherWayLessStanding": 0
+     },
+     "browHisRight": {
+      "over1EitherWay": 4771,
+      "hisNearerOver1": 4162,
+      "oursNearerOver1": 609,
+      "over3EitherWay": 2302,
+      "over1EitherWayLessStanding": 0
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 0
+   },
+   "H": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2309,
+      "over3EitherWay": 790,
+      "over1EitherWayLessStanding": 26
+     },
+     "browHisRight": {
+      "over1EitherWay": 2002,
+      "over3EitherWay": 448,
+      "over1EitherWayLessStanding": 66
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1722,
+      "hisNearerOver1": 1273,
+      "oursNearerOver1": 449,
+      "over3EitherWay": 592,
+      "over1EitherWayLessStanding": -28
+     },
+     "browHisRight": {
+      "over1EitherWay": 1314,
+      "hisNearerOver1": 983,
+      "oursNearerOver1": 331,
+      "over3EitherWay": 464,
+      "over1EitherWayLessStanding": 95
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6847,
+      "hisNearerOver1": 5014,
+      "oursNearerOver1": 1833,
+      "over3EitherWay": 2392,
+      "over1EitherWayLessStanding": 58
+     },
+     "browHisRight": {
+      "over1EitherWay": 5174,
+      "hisNearerOver1": 3830,
+      "oursNearerOver1": 1344,
+      "over3EitherWay": 1798,
+      "over1EitherWayLessStanding": 403
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 5
+   },
+   "N": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2364,
+      "over3EitherWay": 802,
+      "over1EitherWayLessStanding": 81
+     },
+     "browHisRight": {
+      "over1EitherWay": 1968,
+      "over3EitherWay": 455,
+      "over1EitherWayLessStanding": 32
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1768,
+      "hisNearerOver1": 1320,
+      "oursNearerOver1": 448,
+      "over3EitherWay": 604,
+      "over1EitherWayLessStanding": 18
+     },
+     "browHisRight": {
+      "over1EitherWay": 1273,
+      "hisNearerOver1": 988,
+      "oursNearerOver1": 285,
+      "over3EitherWay": 462,
+      "over1EitherWayLessStanding": 54
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 7029,
+      "hisNearerOver1": 5201,
+      "oursNearerOver1": 1828,
+      "over3EitherWay": 2466,
+      "over1EitherWayLessStanding": 240
+     },
+     "browHisRight": {
+      "over1EitherWay": 5035,
+      "hisNearerOver1": 3874,
+      "oursNearerOver1": 1161,
+      "over3EitherWay": 1800,
+      "over1EitherWayLessStanding": 264
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 6
+   },
+   "H at 0.76": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2300,
+      "over3EitherWay": 784,
+      "over1EitherWayLessStanding": 17
+     },
+     "browHisRight": {
+      "over1EitherWay": 2006,
+      "over3EitherWay": 446,
+      "over1EitherWayLessStanding": 70
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1715,
+      "hisNearerOver1": 1265,
+      "oursNearerOver1": 450,
+      "over3EitherWay": 588,
+      "over1EitherWayLessStanding": -35
+     },
+     "browHisRight": {
+      "over1EitherWay": 1316,
+      "hisNearerOver1": 981,
+      "oursNearerOver1": 335,
+      "over3EitherWay": 463,
+      "over1EitherWayLessStanding": 97
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6819,
+      "hisNearerOver1": 4981,
+      "oursNearerOver1": 1838,
+      "over3EitherWay": 2375,
+      "over1EitherWayLessStanding": 30
+     },
+     "browHisRight": {
+      "over1EitherWay": 5178,
+      "hisNearerOver1": 3824,
+      "oursNearerOver1": 1354,
+      "over3EitherWay": 1794,
+      "over1EitherWayLessStanding": 407
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 5
+   },
+   "N at 0.76": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2362,
+      "over3EitherWay": 795,
+      "over1EitherWayLessStanding": 79
+     },
+     "browHisRight": {
+      "over1EitherWay": 1968,
+      "over3EitherWay": 453,
+      "over1EitherWayLessStanding": 32
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1766,
+      "hisNearerOver1": 1317,
+      "oursNearerOver1": 449,
+      "over3EitherWay": 602,
+      "over1EitherWayLessStanding": 16
+     },
+     "browHisRight": {
+      "over1EitherWay": 1275,
+      "hisNearerOver1": 987,
+      "oursNearerOver1": 288,
+      "over3EitherWay": 460,
+      "over1EitherWayLessStanding": 56
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 7010,
+      "hisNearerOver1": 5177,
+      "oursNearerOver1": 1833,
+      "over3EitherWay": 2456,
+      "over1EitherWayLessStanding": 221
+     },
+     "browHisRight": {
+      "over1EitherWay": 5045,
+      "hisNearerOver1": 3868,
+      "oursNearerOver1": 1177,
+      "over3EitherWay": 1797,
+      "over1EitherWayLessStanding": 274
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 6
+   },
+   "H at 0.77": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2290,
+      "over3EitherWay": 780,
+      "over1EitherWayLessStanding": 7
+     },
+     "browHisRight": {
+      "over1EitherWay": 2011,
+      "over3EitherWay": 443,
+      "over1EitherWayLessStanding": 75
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1711,
+      "hisNearerOver1": 1259,
+      "oursNearerOver1": 452,
+      "over3EitherWay": 584,
+      "over1EitherWayLessStanding": -39
+     },
+     "browHisRight": {
+      "over1EitherWay": 1317,
+      "hisNearerOver1": 981,
+      "oursNearerOver1": 336,
+      "over3EitherWay": 464,
+      "over1EitherWayLessStanding": 98
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6794,
+      "hisNearerOver1": 4943,
+      "oursNearerOver1": 1851,
+      "over3EitherWay": 2356,
+      "over1EitherWayLessStanding": 5
+     },
+     "browHisRight": {
+      "over1EitherWay": 5182,
+      "hisNearerOver1": 3817,
+      "oursNearerOver1": 1365,
+      "over3EitherWay": 1789,
+      "over1EitherWayLessStanding": 411
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 5
+   },
+   "N at 0.77": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2350,
+      "over3EitherWay": 792,
+      "over1EitherWayLessStanding": 67
+     },
+     "browHisRight": {
+      "over1EitherWay": 1973,
+      "over3EitherWay": 450,
+      "over1EitherWayLessStanding": 37
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1761,
+      "hisNearerOver1": 1310,
+      "oursNearerOver1": 451,
+      "over3EitherWay": 598,
+      "over1EitherWayLessStanding": 11
+     },
+     "browHisRight": {
+      "over1EitherWay": 1275,
+      "hisNearerOver1": 987,
+      "oursNearerOver1": 288,
+      "over3EitherWay": 462,
+      "over1EitherWayLessStanding": 56
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 7001,
+      "hisNearerOver1": 5155,
+      "oursNearerOver1": 1846,
+      "over3EitherWay": 2432,
+      "over1EitherWayLessStanding": 212
+     },
+     "browHisRight": {
+      "over1EitherWay": 5044,
+      "hisNearerOver1": 3862,
+      "oursNearerOver1": 1182,
+      "over3EitherWay": 1794,
+      "over1EitherWayLessStanding": 273
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 6
+   },
+   "H at 0.78": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2280,
+      "over3EitherWay": 775,
+      "over1EitherWayLessStanding": -3
+     },
+     "browHisRight": {
+      "over1EitherWay": 2013,
+      "over3EitherWay": 440,
+      "over1EitherWayLessStanding": 77
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1701,
+      "hisNearerOver1": 1246,
+      "oursNearerOver1": 455,
+      "over3EitherWay": 578,
+      "over1EitherWayLessStanding": -49
+     },
+     "browHisRight": {
+      "over1EitherWay": 1321,
+      "hisNearerOver1": 980,
+      "oursNearerOver1": 341,
+      "over3EitherWay": 463,
+      "over1EitherWayLessStanding": 102
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6771,
+      "hisNearerOver1": 4914,
+      "oursNearerOver1": 1857,
+      "over3EitherWay": 2340,
+      "over1EitherWayLessStanding": -18
+     },
+     "browHisRight": {
+      "over1EitherWay": 5183,
+      "hisNearerOver1": 3806,
+      "oursNearerOver1": 1377,
+      "over3EitherWay": 1782,
+      "over1EitherWayLessStanding": 412
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 3
+   },
+   "N at 0.78": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2347,
+      "over3EitherWay": 787,
+      "over1EitherWayLessStanding": 64
+     },
+     "browHisRight": {
+      "over1EitherWay": 1973,
+      "over3EitherWay": 448,
+      "over1EitherWayLessStanding": 37
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1759,
+      "hisNearerOver1": 1305,
+      "oursNearerOver1": 454,
+      "over3EitherWay": 594,
+      "over1EitherWayLessStanding": 9
+     },
+     "browHisRight": {
+      "over1EitherWay": 1280,
+      "hisNearerOver1": 986,
+      "oursNearerOver1": 294,
+      "over3EitherWay": 460,
+      "over1EitherWayLessStanding": 61
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6985,
+      "hisNearerOver1": 5133,
+      "oursNearerOver1": 1852,
+      "over3EitherWay": 2417,
+      "over1EitherWayLessStanding": 196
+     },
+     "browHisRight": {
+      "over1EitherWay": 5058,
+      "hisNearerOver1": 3853,
+      "oursNearerOver1": 1205,
+      "over3EitherWay": 1788,
+      "over1EitherWayLessStanding": 287
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 6
+   },
+   "H at 0.79": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2275,
+      "over3EitherWay": 770,
+      "over1EitherWayLessStanding": -8
+     },
+     "browHisRight": {
+      "over1EitherWay": 2017,
+      "over3EitherWay": 438,
+      "over1EitherWayLessStanding": 81
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1699,
+      "hisNearerOver1": 1243,
+      "oursNearerOver1": 456,
+      "over3EitherWay": 574,
+      "over1EitherWayLessStanding": -51
+     },
+     "browHisRight": {
+      "over1EitherWay": 1319,
+      "hisNearerOver1": 979,
+      "oursNearerOver1": 340,
+      "over3EitherWay": 461,
+      "over1EitherWayLessStanding": 100
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6741,
+      "hisNearerOver1": 4881,
+      "oursNearerOver1": 1860,
+      "over3EitherWay": 2328,
+      "over1EitherWayLessStanding": -48
+     },
+     "browHisRight": {
+      "over1EitherWay": 5196,
+      "hisNearerOver1": 3802,
+      "oursNearerOver1": 1394,
+      "over3EitherWay": 1776,
+      "over1EitherWayLessStanding": 425
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 3
+   },
+   "N at 0.79": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2344,
+      "over3EitherWay": 784,
+      "over1EitherWayLessStanding": 61
+     },
+     "browHisRight": {
+      "over1EitherWay": 1977,
+      "over3EitherWay": 447,
+      "over1EitherWayLessStanding": 41
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1754,
+      "hisNearerOver1": 1299,
+      "oursNearerOver1": 455,
+      "over3EitherWay": 590,
+      "over1EitherWayLessStanding": 4
+     },
+     "browHisRight": {
+      "over1EitherWay": 1280,
+      "hisNearerOver1": 985,
+      "oursNearerOver1": 295,
+      "over3EitherWay": 459,
+      "over1EitherWayLessStanding": 61
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6956,
+      "hisNearerOver1": 5101,
+      "oursNearerOver1": 1855,
+      "over3EitherWay": 2400,
+      "over1EitherWayLessStanding": 167
+     },
+     "browHisRight": {
+      "over1EitherWay": 5063,
+      "hisNearerOver1": 3847,
+      "oursNearerOver1": 1216,
+      "over3EitherWay": 1782,
+      "over1EitherWayLessStanding": 292
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 6
+   },
+   "H at 0.8": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2265,
+      "over3EitherWay": 768,
+      "over1EitherWayLessStanding": -18
+     },
+     "browHisRight": {
+      "over1EitherWay": 2016,
+      "over3EitherWay": 437,
+      "over1EitherWayLessStanding": 80
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1694,
+      "hisNearerOver1": 1236,
+      "oursNearerOver1": 458,
+      "over3EitherWay": 568,
+      "over1EitherWayLessStanding": -56
+     },
+     "browHisRight": {
+      "over1EitherWay": 1326,
+      "hisNearerOver1": 975,
+      "oursNearerOver1": 351,
+      "over3EitherWay": 460,
+      "over1EitherWayLessStanding": 107
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6713,
+      "hisNearerOver1": 4843,
+      "oursNearerOver1": 1870,
+      "over3EitherWay": 2320,
+      "over1EitherWayLessStanding": -76
+     },
+     "browHisRight": {
+      "over1EitherWay": 5200,
+      "hisNearerOver1": 3791,
+      "oursNearerOver1": 1409,
+      "over3EitherWay": 1770,
+      "over1EitherWayLessStanding": 429
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 3
+   },
+   "N at 0.8": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2337,
+      "over3EitherWay": 780,
+      "over1EitherWayLessStanding": 54
+     },
+     "browHisRight": {
+      "over1EitherWay": 1976,
+      "over3EitherWay": 444,
+      "over1EitherWayLessStanding": 40
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1743,
+      "hisNearerOver1": 1286,
+      "oursNearerOver1": 457,
+      "over3EitherWay": 583,
+      "over1EitherWayLessStanding": -7
+     },
+     "browHisRight": {
+      "over1EitherWay": 1288,
+      "hisNearerOver1": 983,
+      "oursNearerOver1": 305,
+      "over3EitherWay": 457,
+      "over1EitherWayLessStanding": 69
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6932,
+      "hisNearerOver1": 5067,
+      "oursNearerOver1": 1865,
+      "over3EitherWay": 2388,
+      "over1EitherWayLessStanding": 143
+     },
+     "browHisRight": {
+      "over1EitherWay": 5071,
+      "hisNearerOver1": 3842,
+      "oursNearerOver1": 1229,
+      "over3EitherWay": 1775,
+      "over1EitherWayLessStanding": 300
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 5
+   }
+  },
+  "brow_move_arithmetic_one_corner_at_other_shares_of_the_gap_standing_rough.json": {
+   "standing": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2283,
+      "over3EitherWay": 1277,
+      "over1EitherWayLessStanding": 0
+     },
+     "browHisRight": {
+      "over1EitherWay": 1936,
+      "over3EitherWay": 696,
+      "over1EitherWayLessStanding": 0
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1750,
+      "hisNearerOver1": 1589,
+      "oursNearerOver1": 161,
+      "over3EitherWay": 986,
+      "over1EitherWayLessStanding": 0
+     },
+     "browHisRight": {
+      "over1EitherWay": 1219,
+      "hisNearerOver1": 1068,
+      "oursNearerOver1": 151,
+      "over3EitherWay": 603,
+      "over1EitherWayLessStanding": 0
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6789,
+      "hisNearerOver1": 6150,
+      "oursNearerOver1": 639,
+      "over3EitherWay": 3892,
+      "over1EitherWayLessStanding": 0
+     },
+     "browHisRight": {
+      "over1EitherWay": 4771,
+      "hisNearerOver1": 4162,
+      "oursNearerOver1": 609,
+      "over3EitherWay": 2302,
+      "over1EitherWayLessStanding": 0
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 0
+   },
+   "H": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2309,
+      "over3EitherWay": 790,
+      "over1EitherWayLessStanding": 26
+     },
+     "browHisRight": {
+      "over1EitherWay": 2002,
+      "over3EitherWay": 448,
+      "over1EitherWayLessStanding": 66
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1722,
+      "hisNearerOver1": 1273,
+      "oursNearerOver1": 449,
+      "over3EitherWay": 592,
+      "over1EitherWayLessStanding": -28
+     },
+     "browHisRight": {
+      "over1EitherWay": 1314,
+      "hisNearerOver1": 983,
+      "oursNearerOver1": 331,
+      "over3EitherWay": 464,
+      "over1EitherWayLessStanding": 95
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6847,
+      "hisNearerOver1": 5014,
+      "oursNearerOver1": 1833,
+      "over3EitherWay": 2392,
+      "over1EitherWayLessStanding": 58
+     },
+     "browHisRight": {
+      "over1EitherWay": 5174,
+      "hisNearerOver1": 3830,
+      "oursNearerOver1": 1344,
+      "over3EitherWay": 1798,
+      "over1EitherWayLessStanding": 403
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 5
+   },
+   "N": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2364,
+      "over3EitherWay": 802,
+      "over1EitherWayLessStanding": 81
+     },
+     "browHisRight": {
+      "over1EitherWay": 1968,
+      "over3EitherWay": 455,
+      "over1EitherWayLessStanding": 32
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1768,
+      "hisNearerOver1": 1320,
+      "oursNearerOver1": 448,
+      "over3EitherWay": 604,
+      "over1EitherWayLessStanding": 18
+     },
+     "browHisRight": {
+      "over1EitherWay": 1273,
+      "hisNearerOver1": 988,
+      "oursNearerOver1": 285,
+      "over3EitherWay": 462,
+      "over1EitherWayLessStanding": 54
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 7029,
+      "hisNearerOver1": 5201,
+      "oursNearerOver1": 1828,
+      "over3EitherWay": 2466,
+      "over1EitherWayLessStanding": 240
+     },
+     "browHisRight": {
+      "over1EitherWay": 5035,
+      "hisNearerOver1": 3874,
+      "oursNearerOver1": 1161,
+      "over3EitherWay": 1800,
+      "over1EitherWayLessStanding": 264
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 6
+   },
+   "H at 0.8": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2264,
+      "over3EitherWay": 767,
+      "over1EitherWayLessStanding": -19
+     },
+     "browHisRight": {
+      "over1EitherWay": 2016,
+      "over3EitherWay": 437,
+      "over1EitherWayLessStanding": 80
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1694,
+      "hisNearerOver1": 1236,
+      "oursNearerOver1": 458,
+      "over3EitherWay": 568,
+      "over1EitherWayLessStanding": -56
+     },
+     "browHisRight": {
+      "over1EitherWay": 1326,
+      "hisNearerOver1": 975,
+      "oursNearerOver1": 351,
+      "over3EitherWay": 460,
+      "over1EitherWayLessStanding": 107
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6712,
+      "hisNearerOver1": 4843,
+      "oursNearerOver1": 1869,
+      "over3EitherWay": 2319,
+      "over1EitherWayLessStanding": -77
+     },
+     "browHisRight": {
+      "over1EitherWay": 5200,
+      "hisNearerOver1": 3791,
+      "oursNearerOver1": 1409,
+      "over3EitherWay": 1770,
+      "over1EitherWayLessStanding": 429
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 3
+   },
+   "N at 0.8": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2336,
+      "over3EitherWay": 779,
+      "over1EitherWayLessStanding": 53
+     },
+     "browHisRight": {
+      "over1EitherWay": 1976,
+      "over3EitherWay": 444,
+      "over1EitherWayLessStanding": 40
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1743,
+      "hisNearerOver1": 1286,
+      "oursNearerOver1": 457,
+      "over3EitherWay": 583,
+      "over1EitherWayLessStanding": -7
+     },
+     "browHisRight": {
+      "over1EitherWay": 1288,
+      "hisNearerOver1": 983,
+      "oursNearerOver1": 305,
+      "over3EitherWay": 457,
+      "over1EitherWayLessStanding": 69
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6931,
+      "hisNearerOver1": 5067,
+      "oursNearerOver1": 1864,
+      "over3EitherWay": 2387,
+      "over1EitherWayLessStanding": 142
+     },
+     "browHisRight": {
+      "over1EitherWay": 5071,
+      "hisNearerOver1": 3842,
+      "oursNearerOver1": 1229,
+      "over3EitherWay": 1775,
+      "over1EitherWayLessStanding": 300
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 5
+   },
+   "H at 0.85": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2224,
+      "over3EitherWay": 750,
+      "over1EitherWayLessStanding": -59
+     },
+     "browHisRight": {
+      "over1EitherWay": 2028,
+      "over3EitherWay": 433,
+      "over1EitherWayLessStanding": 92
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1661,
+      "hisNearerOver1": 1190,
+      "oursNearerOver1": 471,
+      "over3EitherWay": 550,
+      "over1EitherWayLessStanding": -89
+     },
+     "browHisRight": {
+      "over1EitherWay": 1330,
+      "hisNearerOver1": 960,
+      "oursNearerOver1": 370,
+      "over3EitherWay": 449,
+      "over1EitherWayLessStanding": 111
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6627,
+      "hisNearerOver1": 4724,
+      "oursNearerOver1": 1903,
+      "over3EitherWay": 2246,
+      "over1EitherWayLessStanding": -162
+     },
+     "browHisRight": {
+      "over1EitherWay": 5209,
+      "hisNearerOver1": 3743,
+      "oursNearerOver1": 1466,
+      "over3EitherWay": 1753,
+      "over1EitherWayLessStanding": 438
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 3
+   },
+   "N at 0.85": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2309,
+      "over3EitherWay": 764,
+      "over1EitherWayLessStanding": 26
+     },
+     "browHisRight": {
+      "over1EitherWay": 1987,
+      "over3EitherWay": 440,
+      "over1EitherWayLessStanding": 51
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1729,
+      "hisNearerOver1": 1258,
+      "oursNearerOver1": 471,
+      "over3EitherWay": 573,
+      "over1EitherWayLessStanding": -21
+     },
+     "browHisRight": {
+      "over1EitherWay": 1302,
+      "hisNearerOver1": 974,
+      "oursNearerOver1": 328,
+      "over3EitherWay": 447,
+      "over1EitherWayLessStanding": 83
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6852,
+      "hisNearerOver1": 4954,
+      "oursNearerOver1": 1898,
+      "over3EitherWay": 2322,
+      "over1EitherWayLessStanding": 63
+     },
+     "browHisRight": {
+      "over1EitherWay": 5115,
+      "hisNearerOver1": 3809,
+      "oursNearerOver1": 1306,
+      "over3EitherWay": 1750,
+      "over1EitherWayLessStanding": 344
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 5
+   },
+   "H at 0.9": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2190,
+      "over3EitherWay": 732,
+      "over1EitherWayLessStanding": -93
+     },
+     "browHisRight": {
+      "over1EitherWay": 2040,
+      "over3EitherWay": 428,
+      "over1EitherWayLessStanding": 104
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1640,
+      "hisNearerOver1": 1158,
+      "oursNearerOver1": 482,
+      "over3EitherWay": 525,
+      "over1EitherWayLessStanding": -110
+     },
+     "browHisRight": {
+      "over1EitherWay": 1335,
+      "hisNearerOver1": 950,
+      "oursNearerOver1": 385,
+      "over3EitherWay": 442,
+      "over1EitherWayLessStanding": 116
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6518,
+      "hisNearerOver1": 4583,
+      "oursNearerOver1": 1935,
+      "over3EitherWay": 2159,
+      "over1EitherWayLessStanding": -271
+     },
+     "browHisRight": {
+      "over1EitherWay": 5272,
+      "hisNearerOver1": 3705,
+      "oursNearerOver1": 1567,
+      "over3EitherWay": 1735,
+      "over1EitherWayLessStanding": 501
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 3
+   },
+   "N at 0.9": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2284,
+      "over3EitherWay": 749,
+      "over1EitherWayLessStanding": 1
+     },
+     "browHisRight": {
+      "over1EitherWay": 1979,
+      "over3EitherWay": 434,
+      "over1EitherWayLessStanding": 43
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1717,
+      "hisNearerOver1": 1235,
+      "oursNearerOver1": 482,
+      "over3EitherWay": 552,
+      "over1EitherWayLessStanding": -33
+     },
+     "browHisRight": {
+      "over1EitherWay": 1289,
+      "hisNearerOver1": 968,
+      "oursNearerOver1": 321,
+      "over3EitherWay": 442,
+      "over1EitherWayLessStanding": 70
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6790,
+      "hisNearerOver1": 4860,
+      "oursNearerOver1": 1930,
+      "over3EitherWay": 2255,
+      "over1EitherWayLessStanding": 1
+     },
+     "browHisRight": {
+      "over1EitherWay": 5086,
+      "hisNearerOver1": 3780,
+      "oursNearerOver1": 1306,
+      "over3EitherWay": 1732,
+      "over1EitherWayLessStanding": 315
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 5
+   },
+   "H at 0.95": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2162,
+      "over3EitherWay": 710,
+      "over1EitherWayLessStanding": -121
+     },
+     "browHisRight": {
+      "over1EitherWay": 2042,
+      "over3EitherWay": 422,
+      "over1EitherWayLessStanding": 106
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1623,
+      "hisNearerOver1": 1131,
+      "oursNearerOver1": 492,
+      "over3EitherWay": 514,
+      "over1EitherWayLessStanding": -127
+     },
+     "browHisRight": {
+      "over1EitherWay": 1350,
+      "hisNearerOver1": 941,
+      "oursNearerOver1": 409,
+      "over3EitherWay": 440,
+      "over1EitherWayLessStanding": 131
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6466,
+      "hisNearerOver1": 4495,
+      "oursNearerOver1": 1971,
+      "over3EitherWay": 2094,
+      "over1EitherWayLessStanding": -323
+     },
+     "browHisRight": {
+      "over1EitherWay": 5302,
+      "hisNearerOver1": 3667,
+      "oursNearerOver1": 1635,
+      "over3EitherWay": 1712,
+      "over1EitherWayLessStanding": 531
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 3
+   },
+   "N at 0.95": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2260,
+      "over3EitherWay": 723,
+      "over1EitherWayLessStanding": -23
+     },
+     "browHisRight": {
+      "over1EitherWay": 1984,
+      "over3EitherWay": 429,
+      "over1EitherWayLessStanding": 48
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1705,
+      "hisNearerOver1": 1213,
+      "oursNearerOver1": 492,
+      "over3EitherWay": 539,
+      "over1EitherWayLessStanding": -45
+     },
+     "browHisRight": {
+      "over1EitherWay": 1306,
+      "hisNearerOver1": 960,
+      "oursNearerOver1": 346,
+      "over3EitherWay": 438,
+      "over1EitherWayLessStanding": 87
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6762,
+      "hisNearerOver1": 4796,
+      "oursNearerOver1": 1966,
+      "over3EitherWay": 2183,
+      "over1EitherWayLessStanding": -27
+     },
+     "browHisRight": {
+      "over1EitherWay": 5124,
+      "hisNearerOver1": 3750,
+      "oursNearerOver1": 1374,
+      "over3EitherWay": 1702,
+      "over1EitherWayLessStanding": 353
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 3
+   },
+   "H at 1.0": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2143,
+      "over3EitherWay": 696,
+      "over1EitherWayLessStanding": -140
+     },
+     "browHisRight": {
+      "over1EitherWay": 2054,
+      "over3EitherWay": 417,
+      "over1EitherWayLessStanding": 118
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1610,
+      "hisNearerOver1": 1109,
+      "oursNearerOver1": 501,
+      "over3EitherWay": 502,
+      "over1EitherWayLessStanding": -140
+     },
+     "browHisRight": {
+      "over1EitherWay": 1357,
+      "hisNearerOver1": 931,
+      "oursNearerOver1": 426,
+      "over3EitherWay": 432,
+      "over1EitherWayLessStanding": 138
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6410,
+      "hisNearerOver1": 4418,
+      "oursNearerOver1": 1992,
+      "over3EitherWay": 2041,
+      "over1EitherWayLessStanding": -379
+     },
+     "browHisRight": {
+      "over1EitherWay": 5328,
+      "hisNearerOver1": 3617,
+      "oursNearerOver1": 1711,
+      "over3EitherWay": 1682,
+      "over1EitherWayLessStanding": 557
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 3
+   },
+   "N at 1.0": {
+    "cells": {
+     "browHisLeft": {
+      "over1EitherWay": 2257,
+      "over3EitherWay": 705,
+      "over1EitherWayLessStanding": -26
+     },
+     "browHisRight": {
+      "over1EitherWay": 1981,
+      "over3EitherWay": 423,
+      "over1EitherWayLessStanding": 45
+     }
+    },
+    "seat 26.3": {
+     "browHisLeft": {
+      "over1EitherWay": 1694,
+      "hisNearerOver1": 1194,
+      "oursNearerOver1": 500,
+      "over3EitherWay": 525,
+      "over1EitherWayLessStanding": -56
+     },
+     "browHisRight": {
+      "over1EitherWay": 1300,
+      "hisNearerOver1": 953,
+      "oursNearerOver1": 347,
+      "over3EitherWay": 433,
+      "over1EitherWayLessStanding": 81
+     }
+    },
+    "seat 13.3": {
+     "browHisLeft": {
+      "over1EitherWay": 6723,
+      "hisNearerOver1": 4736,
+      "oursNearerOver1": 1987,
+      "over3EitherWay": 2122,
+      "over1EitherWayLessStanding": -66
+     },
+     "browHisRight": {
+      "over1EitherWay": 5118,
+      "hisNearerOver1": 3718,
+      "oursNearerOver1": 1400,
+      "over3EitherWay": 1674,
+      "over1EitherWayLessStanding": 347
+     }
+    },
+    "countsOfSixWhoseOver1EitherWayGrew": 3
+   }
+  }
+ }
+}

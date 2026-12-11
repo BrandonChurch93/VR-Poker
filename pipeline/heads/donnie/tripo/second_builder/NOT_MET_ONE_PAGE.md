@@ -17,6 +17,11 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    Counted since (6:38 AM MT, jobs 1081 and 1083; ROUGH_BROWS_ONE_BUILD_WORDS_BARS_FORECAST.md): rule N (as M, one corner made
    smaller in place of three) gives 802 and 455: red by 12 and 7; 0 px on the seat line; bars 1, 2, 4, 5 read met by count; the
    px over 8 and the rows are UNKNOWN without a file. Not built.
+   Counted since (4:20 AM MT, Dec 11, jobs 1231 to 1233; the same md, last section): rule N at the share 0.78 of the gap, each
+   move held to 2.99 mm, reads 787 and 448 (his right AT its bar); at 0.8, 780 and 444; ours nearer over 3 mm 0 at 26.3 and
+   13.3; as float32 holds the places the same. So by the counted bars a rule of this kind holds bars 3 and 6 together. NOT
+   IN ANY BAR: the px and cells over 1 mm from his either way grow against standing (N at 0.8: cells +54, +40; seat 26.3
+   -7, +69; seat 13.3 +143, +300, by sums). STATED: a cost a bar should hold. Not offered. Not built.
 2. FILM BROWS. MEASURED: 709 of his points over 3 mm; front cells 533 and 190; seat 26.3, 322 and 187 px (4:11 AM). b3 and b4
    are closed red. By the count rules K, L, M give 359, 358, 358 cells against b4's bar of 357 (red by 2, 1, 1); rule S (along
    the seat's sight) gives 347 and 97 against 357 and 70 (red on his right by 27) and 1 px and 3 and 7 px on the seat line.

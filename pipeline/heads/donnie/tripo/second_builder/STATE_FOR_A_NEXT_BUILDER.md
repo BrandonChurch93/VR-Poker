@@ -1071,3 +1071,15 @@ State at 12:29 PM MT, Dec 9:
 - Key /dev/shm/k/ear.sheet.KEY.json (sha256 1fae08a99d59), record /dev/shm/k/ear.sheet.record.json: NOT pushed.
 - STATED, my own look at a half-size copy for the lay-out alone: each row holds the left cut and two cells with the
   ear in them; no word is drawn. No word here on how either cell looks.
+
+## 4:20 AM MT, Dec 11: the ear sheet is WITH THE CLERK (B6157 (3)); the key is with the lead alone; nothing of the key is pushed
+
+- By the lead's word the sheet went as laid: branch sheets/donnie_head_second, commit aa2024eda (the PNG and its
+  questions, sha256 5d3026987280). My forecast was pushed first: rhf6/EAR_SHEET_FORECAST_BEFORE_IT_GOES.md (ee66239fc).
+- The key went to the lead by mail at 4:18 AM MT. Key and record stay on this machine alone
+  (/dev/shm/k/ear.sheet.KEY.json, sha256 1fae08a99d59; /dev/shm/k/ear.sheet.record.json; /dev/shm/g/earsheet/sheet_rows.json).
+- B6157 (4): NO line of the key, and none from which it can be worked out, goes into any pushed file, commit message or
+  mail to anyone but the lead until the clerk has written that BOTH readers have ended. Only then are the key and the
+  record committed beside the sheet.
+- B6157 (5): the read names nothing and places nothing; the film ears stay NOT MET by name.
+- Rough brows, counts alone (jobs 1231 to 1233): ROUGH_BROWS_ONE_BUILD_WORDS_BARS_FORECAST.md, last section. Not offered.
