@@ -1,0 +1,4 @@
+film right_denim_cuff: v 0.1880: 57 corners, slide -1.42 to 1.49 mm | v 0.1920: 57 corners, slide -1.43 to 1.48 mm | v 0.1960: 57 corners, slide -1.44 to 1.47 mm
+film left_denim_cuff: v 0.1880: 57 corners, slide -1.91 to 1.61 mm | v 0.1920: 57 corners, slide -1.72 to 1.68 mm | v 0.1960: 57 corners, slide -1.66 to 1.75 mm
+rough right_hand: v 0.1880: 58 corners, slide -1.37 to 1.36 mm | v 0.1920: 58 corners, slide -1.40 to 1.40 mm | v 0.1960: 58 corners, slide -1.41 to 1.41 mm
+rough left_hand: v 0.1880: 58 corners, slide -1.87 to 1.78 mm | v 0.1920: 58 corners, slide -1.71 to 1.96 mm | v 0.1960: 58 corners, slide -1.68 to 2.08 mm

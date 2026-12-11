@@ -1,0 +1,24 @@
+as_it_stands left, first: 60 px of edge, W 225; cuff lum 54.0, sleeve 47.9; rim 1.080 at -9.5 px; width 3.5 px = 0.016; last 3 px 0.703; shade 0.366 at +3.0 px, 5.5 px = 0.024; teeth 0.094
+   rows: 34.5 px = 0.153 W in, red less blue +70 (cloth +62), luma over the cuff 1.27; 36.5 px = 0.162 W in, red less blue +70 (cloth +62), luma over the cuff 0.99; 39.5 px = 0.176 W in, red less blue +70 (cloth +62), luma over the cuff 1.00; 42.5 px = 0.189 W in, red less blue +70 (cloth +62), luma over the cuff 0.97
+   rb -19 -25 -29 -30 -30 -29 -28 -28 -27 -27 -27 -27 -26 -24 -17 -6 8 19 23 27 52 62 65 66 67 68 68 69 69 70 70 70 70 70 70 70 70 70 70 69 69
+   lu 0.55 0.67 0.74 0.81 0.88 0.96 1.03 1.05 1.06 1.07 1.05 1.01 0.97 0.96 0.92 0.91 1.03 1.13 1.10 1.01 0.95 0.97 0.93 1.00 0.96 0.96 1.07 1.03 1.07 1.18 1.22 1.19 1.00 1.06 0.99 1.00 1.00 0.99 0.98 1.03 1.04
+as_it_stands left, middle: 59 px of edge, W 225; cuff lum 53.9, sleeve 42.2; rim 1.171 at -10.0 px; width 5.0 px = 0.022; last 3 px 0.631; shade 0.293 at +2.0 px, 6.0 px = 0.027; teeth 0.154
+   rows: 24.5 px = 0.109 W in, red less blue +19 (cloth -17), luma over the cuff 1.17; 36.5 px = 0.162 W in, red less blue +4 (cloth -17), luma over the cuff 1.10; 42.0 px = 0.187 W in, red less blue +17 (cloth -17), luma over the cuff 1.14
+   rb -18 -23 -28 -30 -30 -30 -29 -28 -27 -26 -26 -26 -26 -26 -25 -24 -22 -13 2 11 12 16 18 6 -11 -18 -19 -20 -20 -18 -13 -6 3 3 0 1 10 16 13 -4 -15
+   lu 0.44 0.59 0.67 0.76 0.86 0.94 1.02 1.12 1.10 1.16 1.13 1.09 1.07 1.00 0.97 0.98 0.98 0.94 1.04 1.04 1.10 1.11 1.17 1.01 0.98 0.99 0.96 0.93 0.97 0.95 0.97 0.99 1.05 1.07 1.03 0.99 1.08 1.11 1.11 0.97 0.93
+as_it_stands left, last: 63 px of edge, W 225; cuff lum 43.7, sleeve 43.4; rim 1.175 at -10.0 px; width 7.5 px = 0.033; last 3 px 0.692; shade 0.248 at +2.0 px, 5.5 px = 0.024; teeth 0.103
+   rows: 22.5 px = 0.100 W in, red less blue -2 (cloth -19), luma over the cuff 1.03; 25.5 px = 0.113 W in, red less blue +14 (cloth -19), luma over the cuff 1.12; 37.5 px = 0.167 W in, red less blue -5 (cloth -19), luma over the cuff 1.03; 42.5 px = 0.189 W in, red less blue +12 (cloth -19), luma over the cuff 1.08
+   rb -21 -26 -29 -30 -30 -30 -29 -28 -27 -27 -26 -26 -26 -27 -26 -25 -23 -19 -11 -3 -2 -1 9 13 1 -15 -19 -20 -19 -19 -18 -14 -8 -6 -6 -8 -7 4 12 2 -12
+   lu 0.50 0.66 0.73 0.80 0.86 0.95 1.05 1.10 1.15 1.18 1.17 1.14 1.12 1.10 1.06 0.99 0.96 0.94 1.01 1.05 1.03 1.06 1.14 1.11 1.05 0.90 0.90 0.88 0.87 0.86 0.89 0.95 1.03 1.04 1.02 0.98 0.96 1.03 1.06 1.02 0.96
+as_it_stands right, first: 61 px of edge, W 225; cuff lum 45.0, sleeve 49.2; rim 1.165 at -9.0 px; width 7.5 px = 0.033; last 3 px 0.785; shade 0.278 at +2.0 px, 5.0 px = 0.022; teeth 0.148
+   rows: 23.5 px = 0.104 W in, red less blue +14 (cloth -21), luma over the cuff 1.27; 39.5 px = 0.176 W in, red less blue +10 (cloth -21), luma over the cuff 1.17
+   rb -22 -27 -30 -30 -30 -29 -28 -28 -27 -27 -26 -26 -26 -26 -26 -25 -24 -21 -14 -4 7 13 5 -12 -20 -21 -21 -21 -21 -21 -18 -14 -9 -3 3 10 7 -7 -19 -22 -22
+   lu 0.58 0.72 0.84 0.89 0.97 1.03 1.10 1.16 1.16 1.14 1.13 1.12 1.13 1.07 1.02 1.01 1.00 0.99 0.99 1.03 1.18 1.25 1.07 0.99 0.92 0.95 0.91 0.90 0.98 0.98 0.99 0.98 0.97 1.04 1.10 1.16 1.09 0.98 0.91 0.92 0.94
+as_it_stands right, middle: 60 px of edge, W 225; cuff lum 54.6, sleeve 46.6; rim 1.162 at -9.0 px; width 3.5 px = 0.016; last 3 px 0.740; shade 0.277 at +2.0 px, 5.5 px = 0.024; teeth 0.148
+   rows: 19.0 px = 0.084 W in, red less blue +18 (cloth -21), luma over the cuff 1.14; 34.5 px = 0.153 W in, red less blue +14 (cloth -21), luma over the cuff 1.18; 39.0 px = 0.173 W in, red less blue +4 (cloth -21), luma over the cuff 1.06
+   rb -21 -28 -30 -30 -30 -29 -28 -27 -27 -27 -28 -28 -27 -27 -24 -13 8 17 12 6 3 -5 -13 -19 -21 -22 -22 -22 -20 -9 9 13 -1 -7 1 3 -4 -14 -20 -21 -21
+   lu 0.50 0.72 0.76 0.85 0.95 1.05 1.11 1.14 1.16 1.07 1.08 1.05 1.00 0.94 0.89 0.87 1.05 1.13 1.09 0.99 1.02 1.06 1.00 0.93 0.92 0.92 0.90 0.87 0.89 0.97 1.14 1.13 1.00 1.03 0.99 1.06 1.05 0.91 0.86 0.86 0.91
+as_it_stands right, last: 55 px of edge, W 225; cuff lum 52.6, sleeve 52.7; rim 1.124 at -10.0 px; width 6.0 px = 0.027; last 3 px 0.737; shade 0.317 at +1.5 px, 5.0 px = 0.022; teeth 0.118
+   rows: 33.5 px = 0.149 W in, red less blue +71 (cloth +11), luma over the cuff 1.15
+   rb -23 -28 -30 -31 -30 -30 -29 -28 -28 -27 -27 -27 -28 -26 -24 -18 -8 7 17 22 18 -1 -13 -11 2 24 50 67 70 71 71 70 66 50 25 14 13 14 14 13 13
+   lu 0.55 0.71 0.77 0.82 0.90 1.01 1.07 1.12 1.12 1.12 1.09 1.09 1.00 0.97 0.97 0.91 0.96 1.09 1.19 1.24 1.12 0.97 0.94 0.95 1.01 0.97 1.02 0.99 1.08 1.11 1.15 1.19 1.18 1.03 0.97 0.97 0.98 0.99 0.98 0.94 0.93

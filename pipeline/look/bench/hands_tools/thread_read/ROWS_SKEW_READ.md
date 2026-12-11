@@ -68,3 +68,68 @@ No build. The seam's wave is not taken out and the rows are not bent to it: eith
 and waits on the lead's word and on bars written first. No bar is moved. The row "ours' twin rows run askew of the
 hem's seen edge" stays red by name with no bar; its cause now reads: the model's wave at the seam, by file; the
 view's share UNKNOWN.
+
+## The page read, added 18:55 MT: the wave out, on a page fed from /tmp
+
+A read (B5780 (2)): no bar is called MET on it and no row is moved by it. Named to the lead at 6:40 PM before the
+draw. Frame 400, both tiers. On the page alone the seam's three rings (script v 0.188, 0.192, 0.196) are slid along
+the arm by what flat_make.py reads from the standing models (each corner's place less the ring at v 0.1860 at the
+nearest u, less the ring's mean): up to 1.41 mm (rough right), 2.08 (rough left), 1.50 (film right), 1.91 (film
+left). No model is built; the tree stood at ad2d9f1e with 0 changed before and after each tier. The cuff's picture
+and the rings' normals are as they stand. Tools: parts3.mjs, flt.sh, skew_read.py, skew_lag.py, skew_gap.py,
+skew_tab.py; prints t_flt_*.txt, t_skew_*.txt.
+
+Nulls (MEASURED, both tiers): the same draw twice 0 px; a slide of nothing against as it stands 0 px; this draw's
+"as it stands" against the hem parts read's 0 px. The page's corners against the file's, by place along the arm:
+within 0.005 mm (the order of corners is the same). The wave out against as it stands: 8,636 px differ on rough,
+8,458 on film, in a box about the two cuffs.
+
+The hem's line is found again on each still by one tool (the steepest fall of luma downward within 12 px of the old
+line, the median of 9 columns at each of the old line's x), then hem_rows.py --rows on the first, middle and last
+three points, W 225.
+
+1. How far the rows' pattern slides against the hem's edge between stretches (skew_lag.py: the red less blue
+   across the cuff from 0.040 to 0.200 W in, the first and the last stretch laid over the middle one; no picking of
+   tops; "likeness" 1 is the same shape):
+
+   | cuff | stretch against the middle | as it stands | the wave out |
+   |---|---|---|---|
+   | rough right | first | +0.015 W (likeness 0.89) | -0.002 W (0.90) |
+   | film right | first | +0.013 W (0.85) | -0.001 W (0.99) |
+   | rough left | last | +0.002 W (0.91) | -0.003 W (0.79) |
+   | film left | last | +0.005 W (0.98) | +0.000 W (0.97) |
+   | rough right | last (the cuff's outer side) | -0.007 W (0.35) | -0.016 W (0.45) |
+   | film right | last (the cuff's outer side) | +0.056 W (0.62) | -0.016 W (0.49) |
+   | rough left | first (the cuff's outer side) | +0.005 W (0.69) | -0.007 W (0.57) |
+   | film left | first (the cuff's outer side) | +0.011 W (0.67) | +0.006 W (0.50) |
+
+   The copies' four cuffs, by the same tool on this noon's prints: 0.000 to 0.002 W at a likeness of 0.89 to 0.99 on
+   all eight.
+2. By the tops the tool finds (skew_tab.py; the least top on each stretch), the two stretches of each cuff that are
+   not its outer side: as it stands 0.023, 0.020, 0.013, 0.009 W apart (rough right, film right, rough left, film
+   left); the wave out 0.002, 0.000, 0.011, 0.004 W apart.
+3. The outer stretch of each cuff (the right cuff's last, the left cuff's first) does not keep the pattern's shape
+   with the wave in or out: likeness 0.35 to 0.69 as it stands, 0.45 to 0.57 with the wave out. There the tops the
+   tool finds lie 0.009 to 0.037 W apart, or one alone is found; on the other stretches of the same stills the first
+   and the last top lie 0.064 to 0.098 W apart, and on the copies' twelve stretches 0.063 to 0.081 (skew_gap.py,
+   t_skew_gap.txt). Its least top reads 0.122 to 0.153 W in on all eight (as it stands and the wave out), against
+   0.084 to 0.109 on the other stretches.
+4. Also read on the same lines, as it stands beside the wave out (t_skew_tab.txt; the lines are this tool's, not
+   lines400.txt's, so these are not the rows' recorded numbers): the last 3 px rough 0.695 to 0.852 against 0.711
+   to 0.942, film 0.631 to 0.785 against 0.701 to 0.801 (moves -0.013 to +0.090 and -0.002 to +0.086); the rim
+   moves +0.003 to +0.043 on rough and -0.001 to +0.078 on film; the teeth read 0.095 to 0.182 and 0.088 to 0.183
+   with the wave out (moves -0.019 to +0.035), under the 0.273 of (H5n) on every stretch either way.
+
+## What the two reads say together
+
+- MEASURED: on the stretches that keep the pattern's shape (four pairs, both tiers), the rows' slide against the
+  hem's edge is 0.002 to 0.015 W as it stands and 0.000 to 0.003 W with the model's wave out; the copies read 0.000
+  to 0.002. The wave written on the seam's rings alone is that slide's cause.
+- MEASURED: on each cuff's outer stretch the pattern changes its shape, wave in or out: the tops crowd and lie
+  further in. The wave is not its cause. What is: UNKNOWN. By thought, not a read: the stretch runs onto the side
+  of the cuff as the seat sees it, which is the view (the reach and the camera's place are closed rows).
+- MEASURED: with the wave out the last 3 px and the rim move on some stretches by up to 0.090 and 0.078; every
+  stretch's last 3 px but one (rough right first, 0.942) still reads under 0.936. The wave is a lesser part of the
+  hem's red rows; (H1n) and (H3n) stand NOT MET on ad2d9f1e.
+- Not done: no build. Taking the wave out of the seam's rings, or writing it on the cuff's rings too so the rows
+  follow, is a change of the hem's form and waits on the lead's word and on bars written first.

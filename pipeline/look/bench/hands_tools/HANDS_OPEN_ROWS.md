@@ -357,3 +357,13 @@ measured again for this page.
   rings where the rows are painted carry none (0.5 to 1.2 mm on the right cuff). That wave alone gives a stretch to
   stretch spread of 0.001 to 0.031 of the ring's width over all halves of the ring (the stills read 0.007 to 0.023
   W); from a flat ring the same sum gives 0.000 to 0.008. The view's share stays UNKNOWN. No bar is moved.
+
+## Added 18:56 MT (no row above is taken away)
+
+- The row "ours' twin rows run askew of the hem's seen edge" stays red by name, with no bar. A page read at frame
+  400 on both tiers with the script's wave slid out of the seam's rings on the page alone (ROWS_SKEW_READ.md, its
+  second part; B5780 (2), no bar called MET): on the stretches that keep the pattern's shape the rows' slide against
+  the hem's edge reads 0.002 to 0.015 W as it stands and 0.000 to 0.003 W with the wave out (the copies 0.000 to
+  0.002). On each cuff's outer stretch the pattern changes its shape with the wave in or out (likeness 0.35 to
+  0.69, and 0.45 to 0.57); its cause is UNKNOWN (by thought, the view). With the wave out the last 3 px still reads
+  under 0.936 on 11 of 12 stretches. No build; no bar is moved.

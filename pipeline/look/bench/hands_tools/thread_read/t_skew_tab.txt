@@ -1,0 +1,14 @@
+rough left, first: first top 0.149 -> 0.136 W in | rim 1.099 -> 1.117 | last 3 px 0.703 -> 0.711 | teeth 0.091 -> 0.095
+rough left, middle: first top 0.091 -> 0.102 W in | rim 1.182 -> 1.220 | last 3 px 0.695 -> 0.719 | teeth 0.139 -> 0.170
+rough left, last: first top 0.104 -> 0.091 W in | rim 1.323 -> 1.330 | last 3 px 0.811 -> 0.798 | teeth 0.111 -> 0.122
+rough right, first: first top 0.107 -> 0.100 W in | rim 1.324 -> 1.342 | last 3 px 0.852 -> 0.942 | teeth 0.201 -> 0.182
+rough right, middle: first top 0.084 -> 0.098 W in | rim 1.226 -> 1.269 | last 3 px 0.795 -> 0.808 | teeth 0.158 -> 0.175
+rough right, last: first top 0.127 -> 0.122 W in | rim 1.110 -> 1.113 | last 3 px 0.740 -> 0.737 | teeth 0.135 -> 0.134
+rough: the moves: rim +0.003 to +0.043 | last 3 px -0.013 to +0.090 | teeth -0.019 to +0.031 | teeth with the wave out 0.095 to 0.182 | last 3 px as it stands 0.695 to 0.852, wave out 0.711 to 0.942
+film left, first: first top 0.153 -> 0.144 W in | rim 1.080 -> 1.089 | last 3 px 0.703 -> 0.701 | teeth 0.094 -> 0.088
+film left, middle: first top 0.109 -> 0.100 W in | rim 1.171 -> 1.205 | last 3 px 0.631 -> 0.717 | teeth 0.154 -> 0.155
+film left, last: first top 0.100 -> 0.104 W in | rim 1.175 -> 1.222 | last 3 px 0.692 -> 0.722 | teeth 0.103 -> 0.096
+film right, first: first top 0.104 -> 0.098 W in | rim 1.165 -> 1.198 | last 3 px 0.785 -> 0.798 | teeth 0.148 -> 0.132
+film right, middle: first top 0.084 -> 0.098 W in | rim 1.162 -> 1.240 | last 3 px 0.740 -> 0.801 | teeth 0.148 -> 0.183
+film right, last: first top 0.149 -> 0.129 W in | rim 1.124 -> 1.123 | last 3 px 0.737 -> 0.765 | teeth 0.118 -> 0.105
+film: the moves: rim -0.001 to +0.078 | last 3 px -0.002 to +0.086 | teeth -0.016 to +0.035 | teeth with the wave out 0.088 to 0.183 | last 3 px as it stands 0.631 to 0.785, wave out 0.701 to 0.801
