@@ -1,0 +1,15 @@
+capped: root 1672 MB, /dev/shm 3780 MB, memory 6993 MB free, 9:54:15 AM
+fold2c_close_picture.py | root free at the start: 1671 MB (no run under 1,640 MB), /dev/shm 3779 MB | base /dev/shm/fold2_sheet/tip | form C /dev/shm/fold2c/draw_laugh_formC | the cut x 320..719, y 400..599 at drawn size
+== close, tick 18 | px that differ 1142, of them outside the cut 0 | a step over 8: 209 px (darker in form C 169, lighter 40, equal sum 0) in 127 columns x 378..619, rows y 450..509 | columns in which they span 4 rows or fewer: 119 of 127; the greatest span 6 rows
+   the greatest step 120 of 255 at px (434, 497): base 184.120.102, form C 64.16.10
+   px over 8 at which the px is darker than BOTH the px above and the px below it by more than 8 (sum of channels) in form C and not in the base: 0 | in the base and not in form C: 6 | such px in the whole cut: base 531, form C 516
+== close, tick 60 | px that differ 1233, of them outside the cut 0 | a step over 8: 242 px (darker in form C 200, lighter 42, equal sum 0) in 133 columns x 423..663, rows y 483..550 | columns in which they span 4 rows or fewer: 124 of 133; the greatest span 6 rows
+   the greatest step 100 of 255 at px (474, 536): base 175.112.95, form C 75.26.19 | from 5982's place 6.7 px, from 6009's (form C) 20.2 px
+   px over 8 at which the px is darker than BOTH the px above and the px below it by more than 8 (sum of channels) in form C and not in the base: 1 | in the base and not in form C: 11 | such px in the whole cut: base 426, form C 412
+   the px that holds 5982 (479, 539): base 169.109.92, form C 143.87.72; the 3 x 3 px about it, greatest step of each, row by row: 98 96 84 / 20 26 59 / 1 2 9
+== close, tick 70 | px that differ 1194, of them outside the cut 0 | a step over 8: 238 px (darker in form C 196, lighter 42, equal sum 0) in 130 columns x 388..629, rows y 469..533 | columns in which they span 4 rows or fewer: 122 of 130; the greatest span 6 rows
+   the greatest step 116 of 255 at px (443, 520): base 183.119.102, form C 67.17.11
+   px over 8 at which the px is darker than BOTH the px above and the px below it by more than 8 (sum of channels) in form C and not in the base: 0 | in the base and not in form C: 11 | such px in the whole cut: base 557, form C 539
+== THE PNG: /dev/shm/fold2c/fold2c_laugh_close.png | 421709 B | sha256 02cda5167c2ed92bdddc2f6fe7fd8e59e09377eaa084395bef7a9f1426252e63 | 1320 x 754 px | cells one and two: no px of a still changed; cell three is a map
+== root free at the end: 1671 MB | this process's peak: 99 MB | 0.6 s
+capped: exit 0
