@@ -1,0 +1,39 @@
+fold2_line8_cause_words_V.txt -- the paper of the first of the three lines of fold2_draw_paper_and_page.txt (the lead's B6227 (5)):
+words and forecast of a read V that would place the CAUSE of line 8 on the placed film. Written by /root/vince_head_second from
+6:57 AM MT, Dec 11, 2026, BEFORE any tool of it exists. NOT RUN and not to be run before the lead's word. In memory alone: no
+file, no make, no draw; the closed make "under-lip normals" stays closed whatever V reads. No bar is reworded; line 8 stays NOT
+MET by name at 25 over 20.
+
+WHAT IS HELD (MEASURED, reads II to IV): at rest 0 of 81 stored normals stand over 20 degrees off the rest's own surface
+(greatest 1.10); at the laugh 25 of 81 do (5982 at 66.38, the other 24 between 20.16 and 29.04). So the stored normals are the
+rest's, and the 25 are where the surface turns.
+
+WHAT V WOULD READ, three parts:
+  V1, by bytes, the placed film (blob 4bcaaff2): for each part of the head, the names of the rows its shapes' targets hold
+      (POSITION alone, or NORMAL too), for all shapes and for mouthStretchLeft, mouthStretchRight and the laugh's 22 by name. If
+      NORMAL rows are there: the 25 points' normals as the laugh's weights would turn them, and line 8 read again with them.
+  V2, by the game's source in the clone at 85a2bb58 (read, not run): whether the page that lays the head asks for shape normals
+      or switches them off (the lines named by rg, with their file and number), and what the library does when a target holds
+      none. STATED by the source's own lines; nothing of it is run.
+  V3, in line 8's port: for each of the 25, the turn of its own surface between rest and the laugh (the tip), the least any ONE
+      stored normal can read at both faces (half of that turn), and the counts: how many turn over 40 (no one normal reads 20 or
+      under at both), how many between 20 and 40.
+  Offered beside, ONLY with the lead's word, one row more in memory: every one of the 25 turned half way along its own arc; line
+      8 at the laugh and at rest, rim and teeth untouched (normals move no point).
+
+FORECAST V, before any tool:
+  V1: the targets hold POSITION alone; 0 targets with NORMAL rows (less sure: 3 to 1 for). Ground: read I found the closed make's
+      229 bytes all in the head's one NORMAL row block.
+  V2: the source names no shape normals of its own; with no NORMAL rows in the targets the page draws the stored normal unturned
+      at every face (less sure: 2 to 1 for).
+  V3: 1 point turns over 40 degrees (5982, 66.4); 24 turn between 20 and 30; none of the 25 under 19. Each within 1.2 degrees of
+      its line 8 number at the laugh.
+  The offered row, if ordered: at the laugh 1 over 20 (5982 near 33.2), the other 24 between 10.0 and 14.6; at rest 1 over 20
+      (5982 near 33.2) and 25 over 10 where there were 0.
+  If V1 and V2 read as forecast, the cause is placed in these words: the film's shapes move the points and not the normals, so
+      under the lower lip the page shades the laugh's surface with the rest's normals; line 8 counts exactly that. A stored
+      normal can then only share the miss between the two faces; rows of normals for the two stretch shapes would be the other
+      way, and they add bytes to a film that has 10,468 B to spare. I forecast no size for them here; that is a later paper.
+  Cost forecast: 70 to 90 s, peak under 500 MB, root 0 MB, no file but the print in /dev/shm.
+
+NOT READ by V: the rough head; the seat; a still; the light; how any of it reads to the eye.
