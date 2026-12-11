@@ -49,6 +49,14 @@ The row would be red on every one of the three, on both nights.
   header of keysend.ts), so the keys would ride to the later let go; not read.
 - The grab mark is not touched by any of these.
 What I would take if asked: C (even, 9 steps, 8 ticks). It is the one with room if the place moves.
+PUT RIGHT 11:27 PM MT, Dec 10 (B6068 (1)): this table weighed one half of row (a). The row has two: the touch within 4 ticks of the grab
+mark AND the let go within 4 ticks of the release mark (tests/scene.sal.keys-part.test.ts 272, 273). The release mark stands at age 58.
+- C: let go at age 64, 6 ticks after it: BREAKS the row's second half while the release mark stands at age 58.
+- D: let go at age 64, 6 ticks after it: BREAKS the row's second half while the release mark stands at age 58.
+- E: let go at age 68, 10 ticks after it: BREAKS the row's second half while the release mark stands at age 58.
+- F: let go at age 72, 14 ticks after it: BREAKS the row's second half while the release mark stands at age 58.
+- A (let go at 56, 2 before) and B (60, 2 after) hold it.
+I take back C as my word. The miss is mine. The table on the four measured chords: PAPER.b6042.reach-carry-home.md, section 14.
 
 ## 4. What the hold's ways do not mend
 - The left hold: it needs the lean to change no more than about 3.7 deg a whole step (60 mm at 16 mm a degree). A way on paper: the

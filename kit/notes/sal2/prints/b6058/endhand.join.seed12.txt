@@ -1,0 +1,23 @@
+EH seed 12 keys_lost at tick 64885, the world's tick then 64886
+EH seed 12 +1: Sal idle -105 to -89, busyUntil null
+EH seed 12 +1: the game says pot_pushed (its tick +0)
+EH seed 12 +1: the game says keys_lost (its tick +0)
+EH seed 12 +3: Sal take the keys 3 to 75, busyUntil null
+EH seed 12 +3: speaking: Donnie sound F1.34 2 to 133
+EH seed 12 +4: the game says line_said (its tick +3)
+EH seed 12 +75: Sal idle 75 to 91, busyUntil null
+EH seed 12 +134: speaking: Sal line B12.15 133 to 453
+EH seed 12 +134: the game says line_said (its tick +133)
+EH seed 12 +454: speaking: nobody
+EH seed 12 +454: the game says tell_stops (its tick +453)
+EH seed 12 +454: the game says hand_ended (its tick +453)
+EH seed 12 +455: Sal gather the cards 455 to 563, busyUntil 563
+EH seed 12 +466: speaking: Donnie line B12.16 465 to 683
+EH seed 12 +466: the game says line_said (its tick +465)
+EH seed 12 +563: Sal idle 563 to 579, busyUntil null
+EH seed 12 +684: speaking: nobody
+EH seed 12 +694: the game says night_ended (its tick +693)
+EH seed 12 +694: the night is over
+EH seed 12 hand_ended said at +453; the read ended at +694, the night over true
+EH seed 12 from +120 until hand_ended, ticks by what holds: Sal busy 0, Sal saying a line 319, another man's line live 13, neither (the talk's own, not seen from the world) 2
+EH seed 12 the runs: otherLine +120 to +132; neither +133 to +133; salSpeaks +134 to +452; neither +453 to +452

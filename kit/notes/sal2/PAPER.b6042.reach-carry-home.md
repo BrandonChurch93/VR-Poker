@@ -89,6 +89,8 @@ Ways for the hold (RECKONED on the straight chords; a drawn way is never shorter
   114.7 mm. So inside the action's 72 ticks the three do NOT fit under 60 mm. Inside the part's own end, age 84 (the default of
   B6052 (2)): reach 36 + carry 28 + home 20 = 84, home in 5 steps of 39.2 to 45.9 mm (RECKONED). With the carry in 9 the home has
   12 ticks: 65.3 to 76.5 mm, over. With the reach held at 8 steps (row (a) kept) everything fits and the reach stays red.
+  PUT RIGHT 11:27 PM MT (B6068 (1)): "reach 36 + carry 28 + home 20" lets go at age 64, 6 ticks after the release mark (age 58). It
+  breaks row (a)'s second half as that mark stands. The fit above is a fit by ticks only. Section 14 has the table.
 - A hand at rest at age 84 is 12 ticks after the action ends, as now. UNKNOWN what his next action's arm does in those ticks.
 
 ## 5. THE TOUCH'S 30 mm (the row "keys moving with no hand"; B6045 (5), read 2)
@@ -324,6 +326,7 @@ All lines as on 6a6963ec.
 - WHAT THE NIGHTS SHOW (MEASURED, section 7.4): hand_ended does not come at + 120. Sal's gather begins 416 ticks after keys_lost
   on night 3, and on night 11 not within 421. Something holds end_hand about 296 ticks longer. By the files the only holder left
   is the talk's mayMove (a man saying a line). UNKNOWN BY NAME: that it is the talk, and that it would hold as long on every night.
+  READ 11:27 PM MT, section 15: on nights 3, 7, 11 and 12 hand_ended is said on the tick Sal's own line B12.15 ends. MEASURED.
 - One more by files: game.ts 912 and 926: after a lost keys' hand end_hand ends the night (finishNight "lost_keys_hand"). So no
   deal follows the take; his next must is the gather, then the night's end.
 - THE PAPER'S 7.4 PUT RIGHT: the "candidate cost" there (the table's gather waiting on a longer take) does not stand: a react
@@ -346,6 +349,85 @@ Prints: kit/notes/sal2/prints/b6058/rows.join.scene.sal.ended-pace.txt, rows.joi
 - No row was written: all three stood already. No row for the take's written length through the puppet exists in these files; the
   one I would write on scratch (a pull and a take asked on one step, the take's length read) I have not written, since B6058 (4)
   takes the mends to their owner and (6) asked the three.
+
+## 14. ADDED 11:27 PM MT (B6068 (3), (4)): BOTH MARKS, every reader, and one table of the ways. BY FILES and RECKONED; no build
+### 14.1 What sets the two marks (6a6963ec)
+src/scenes/sal/puppet/actions.ts 335 to 344: grab `at: 0.4` (line 341), release `at: 0.8` (line 342). src/scenes/sal/puppet/api.ts 141:
+tick = actionSince + Math.round(at x (actionUntil - actionSince)). The length is the action's own, as it plays.
+### 14.2 Every reader, both marks (the take only; section 11.2 has the lines for the grab mark)
+| reader | file and lines | whose | grab | release |
+|---|---|---|---|---|
+| marksOf, actionMarks, marksNow | src/scenes/sal/puppet/api.ts 137 to 146 | the puppet's | makes its tick | makes its tick |
+| the stand-in's pose and hold | puppet/pose.ts 308, 369 to 384, 596; draw.ts 155; system.ts 428 to 434 | the puppet's | reads `at` 0.4: hand at the pot, holds "keys" | reads `at` 0.8: hand at his money, holds nothing |
+| stepKeysTaken | src/scenes/table/keysend.ts 106 to 111 (119 to 124 on 7ed25e2f; LEAVES_AFTER_TICKS line 48, 52 there) | the table's | the world's keys leave the middle on its tick (their way begun 2 ticks before) | NOT READ by this file: line 108 (121) asks for "grab" alone; the let go it draws to is my steps' (its header, line 29; 33 on 7ed25e2f) |
+| the sound | src/sound/system.ts 251 to 264; MARK_SOUNDS 246 to 248 | the sound's | no row | no row |
+| my part | src/scenes/sal/built/keys.ts 28, 81 to 101 | mine | not read: touch is the written 28 | not read: let go is the written 56 |
+| row (a) | tests/scene.sal.keys-part.test.ts 183, 272 | mine | abs(touch - grab) no more than 4 | line 184, 273: abs(let go - release) no more than 4 |
+| the table's giver and K4 | tests/table.keysend.test.ts 174, 202, 209 to 211, 242, 245 | the table's | giver's touch IS the mark; K4: off the middle no later than its tick | 175, 203, 211, 243: giver's let go IS the mark; rides from grab to it; "a let-go mark" after the grab |
+| the pushes' rows | tests/men.test.ts 176; tests/men.squeeze.test.ts 36 | the puppet's | not read | read for PUSHES (ante, push a bet, call, raise, match the keys: men.test.ts 51) and for a push given by hand: NOT the take |
+| the nights' record | tests/men.test.ts 204 on | the puppet's | lists every started action; no line found that pins either mark of the take (not read to the end) | the same |
+### 14.3 The ways, one row each. Marks as they stand on a 72-tick take: grab age 29, release age 58
+M = MEASURED on the join (places read, prints at c901128a); R = RECKONED on the measured chords, even and straight unless said:
+a floor, since a drawn way with a rise or an ease is longer than its chord. Nights 3, 7, 11, 12. mm a whole step, the largest.
+Ways A to F are the carry's of f7cc25e0 (there on one chord of 398.2 mm; here on the four measured: 362.9, 391.5, 393.7, 391.3).
+They change the carry alone: the reach stays as it is drawn. The way home is given to the part's end at age 84, even.
+| way | touch | let go | (a) first half | (a) second half | reach | carry | way home to age 84 |
+|---|---|---|---|---|---|---|---|
+| as it is: ease, 7 + 7 + 7 steps | 28 | 56 | held (1 before) | held (2 before) | 108.8, 74.6, 178.3, 103.6 M | 85.0, 86.6, 87.1, 86.6 M | 51.8, 50.9, 52.6, 60.3 M |
+| A even, 7 steps | 28 | 56 | held | held | as it is M | 51.8, 55.9, 56.2, 55.9 R | as it is M |
+| B half steps at both ends, 8 steps | 28 | 60 | held | held (2 after) | as it is M | 51.8, 55.9, 56.2, 55.9 R | 6 steps: 33.0, 32.7, 33.3, 38.2 R |
+| C even, 9 steps | 28 | 64 | held | BROKEN (6 after) | as it is M | 40.3, 43.5, 43.7, 43.5 R | 5 steps: 39.5, 39.2, 40.0, 45.9 R |
+| D half steps at both ends, 9 steps | 28 | 64 | held | BROKEN (6 after) | as it is M | 45.4, 48.9, 49.2, 48.9 R | 5 steps: 39.5, 39.2, 40.0, 45.9 R |
+| E the ease kept, 10 steps | 28 | 68 | held | BROKEN (10 after) | as it is M | 53.7, 57.9, 58.3, 57.9 R (0.148 of the chord) | 4 steps: 49.4, 49.0, 50.0, 57.4 R |
+| F the ease kept, 11 steps | 28 | 72 | held | BROKEN (14 after) | as it is M | 49.4, 53.2, 53.5, 53.2 R (0.136 of the chord) | 3 steps: 65.9, 65.3, 66.6, 76.5 R, over |
+| G reach in 9, the grab mark alone moved to age 32 | 36 | 60 | held only with the mark moved (4 after 32); BROKEN as it stands (7 after 29) | held (2 after) | 57.2, 35.6, 59.7, 54.3 R | 6 steps: 60.5, 65.3, 65.6, 65.2 R, over | 6 steps: 33.0, 32.7, 33.3, 38.2 R |
+| H reach in 9, both marks moved (grab 32, release 60) | 36 | 64 | held only with the mark moved; BROKEN as it stands (7 after) | held only with the mark moved (4 after 60); BROKEN as it stands (6 after 58) | 57.2, 35.6, 59.7, 54.3 R | 7 steps: 51.8, 55.9, 56.2, 55.9 R | 5 steps: 39.5, 39.2, 40.0, 45.9 R |
+- Read across: no row has the reach, the carry and the way home all under 60 mm with both halves of row (a) held as the marks stand.
+  A and B hold the row and leave the reach red. C to F break the second half and leave the reach red. G holds neither the carry
+  nor the first half as it stands. H is under 60 mm on paper in all three and needs both marks moved; B6068 (2): not ruled, nothing moves.
+- In f7cc25e0 the way home kept its 28 ticks and moved with the let go: then its steps are as measured now (R, the same shape) and
+  the part ends at age 88 (B), 92 (C, D), 96 (E), 100 (F), past the 84 of B6052 (2). The column above holds the end at 84 instead.
+- Not in any row, UNKNOWN or red whatever the way: the shoulder and the elbow (section 2), the touch's 30 mm (section 5), the
+  elbow at age 84 (section 4), row (i).
+### 14.4 Which length each number stands on (B6068 (4))
+- Every M and every R of the table stands on my part's own written ages (touch 28, let go 56, at rest 84, counted from the move's
+  first tick; keys.ts line 28). The part does not read the action's length. So the hold's steps are the same whatever the take plays.
+- The held and broken columns stand on a take of 72 ticks: grab 29 (28.8), release 58 (57.6).
+- The take as it plays, MEASURED 11:27 PM MT with the built man seated (section 15's read, prints/b6058/endhand.join.seedN.txt):
+  night 3: 72 ticks (4 to 76 after keys_lost); night 7: 72 (2 to 74); night 12: 72 (3 to 75); night 11: 28 (44 to 72).
+  The 40 of my earlier mail is not the take's: it is "pull in the pot" on night 11 (4 to 44), which runs before the take.
+- So on nights 3, 7 and 12 the marks fall at ages 29 and 58 and the table's columns hold as written. On night 11 they fall at age 11
+  (11.2) and age 22 (22.4) of a take that is over at age 28. There the touch at 28 is 17 ticks after the grab mark and the let go
+  at 56 is 34 after the release mark: BOTH halves of row (a) broken on night 11 for every row of the table, A to H and as it is
+  (RECKONED from the marks' ticks). The world's keys leave the middle 17 ticks before my touch (B6041 (4)).
+- If the take played 40 ticks (no night read does): grab 16, release 32. RECKONED.
+
+## 15. ADDED 11:27 PM MT: what holds end_hand after the keys are lost (my default of the 11:23 PM mail). MEASURED
+Words first: e2fd5f56, kit/notes/sal2/WORDS.b6058-endhand.md. On the join in the working tree alone, rough, built man seated, one
+process: `EH_SEED=N npx vitest run tests/zz.b6058.endhand.test.ts --project unit`, N = 3, 11, then 7, 12; exit 0 four times;
+disk 1,637 MB before and after; ended 11:25:53 PM. Prints: kit/notes/sal2/prints/b6058/endhand.join.seedN.txt. Ticks after keys_lost:
+| night | pot_pushed, keys_lost | the take | Sal's line B12.15 | hand_ended | Sal's "gather the cards" | from +120 until hand_ended |
+|---|---|---|---|---|---|---|
+| 3 | +0 | 4 to 76 | 93 to 413 | +413 | 416 to 524 | Sal's own line on 293 ticks; Sal busy on 0 |
+| 7 | +0 | 2 to 74 | 91 to 411 | +411 | 414 to 522 | Sal's own line on 291; busy 0 |
+| 11 | +0 | 44 to 72 (pull 4 to 44) | 127 to 447 | +447 | 448 to 556 | Donnie's sound F1.31 (3 to 127) on 7; Sal's own line on 319; busy 0 |
+| 12 | +0 | 3 to 75 | 133 to 453 | +453 | 455 to 563 | Donnie's sound F1.34 (2 to 133) on 13; Sal's own line on 319; busy 0 |
+- hand_ended is said on the very tick Sal's line B12.15 ends, on all four nights (413, 411, 447, 453). That is the talk's mayMove,
+  its first rule: the seat asked is saying a line (src/talk/engine.ts line 1538, `liveVoices().some((v) => v.speaker === seat &&
+  !v.under)`). Sal is never busy in the span. My forecast held on both points.
+- The line is 320 ticks long on every night. So the table's gather, which begins on hand_ended (src/scenes/table/index.ts 126 to
+  128), stands 411 to 453 ticks after the keys are lost, not 120.
+- On nights 11 and 12 the first 7 and 13 ticks after +120 have Donnie's sound live and Sal silent. By the files another man's
+  voice holds Sal only at level 1. Whether F1.31 and F1.34 are of level 1, or the step is due later than +120 on those nights, is
+  UNKNOWN BY NAME: the level and the due tick are inside src/talk and src/game and are not in the world I read.
+- WHAT IT SAYS OF A LONGER TAKE: on these four nights a take of its written 72 ticks begun after a pull of 72 (night 11: 76 to
+  148) ends 299 ticks before hand_ended. The must "gather the cards" would not cut it there. RECKONED from the measured ticks. For a
+  night where B12.15 is not said, or is short: UNKNOWN; B12.15 was said on all four I read.
+- LIMITS OF THE READ, mine: (i) the world's tick stands one ahead of a happening's own tick, and I sum each tick BEFORE its step.
+  So each print has 1 tick of "neither" at the edge (the tick the line ends and hand_ended is said) and nights 11 and 12 one more
+  where Donnie's sound ends and Sal's line begins on the same step. They are the read's edges, not a gap in the hold. (ii) The
+  print's last run reads "+413 to +412" and the like: my sum's end is written one short. The counts are right; that line is not.
+  (iii) Four nights. (iv) Autoplay, capture mode, rough; no browser.
 
 ## 10. Lists by name, as they stand
 RED BY NAME: keys-part rows (h), the no-hand rows, (i) on night 7, (f)/(g)/(j) on nights 3, 7, 11, 12; the short action on night 11.
