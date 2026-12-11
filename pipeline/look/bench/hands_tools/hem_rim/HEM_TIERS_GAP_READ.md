@@ -480,3 +480,56 @@ What is MEASURED here:
 
 UNKNOWN: what holds the 0.047 to 0.094 left; what a tracked hand does. A read; no bar is written, no row moves,
 nothing is built.
+
+## Added 17:08 MT: the fall of the cuff's luma toward the hem's edge, the copies' eleven beside ours (`edge_fall.py`, `t_edge_fall.txt`)
+
+No draw: tables already printed (thr_place.py's for the copies; hem_rows.py --rows for ours as it stands at frames
+400, 833 and 1500, the stills of hw.sh and hz.sh). Luma over the tool's cuff at steps of 0.005 W from the edge
+inward (1.6 px a step on the copies at W near 316, 1.1 px on ours at W 225).
+
+| cuff | W px | luma over the cuff at 0.000, 0.005 ... 0.050 W in | first at 1.00 of the cuff | first at 1.10 | the most within 0.06 W |
+|---|---|---|---|---|---|
+| H3 third cuff (cards) | 319 | 0.73 1.12 1.26 1.31 1.33 1.27 1.25 1.08 0.94 0.77 0.92 | 0.0035 (1.1 px) | 0.0047 (1.5 px) | 1.33 at 0.020 W (6.4 px)|
+| H3 second cuff (ring) | 316 | 0.79 1.22 1.36 1.38 1.35 1.28 1.24 1.09 0.92 0.75 1.03 | 0.0024 (0.8 px) | 0.0036 (1.1 px) | 1.38 at 0.015 W (4.7 px)|
+| H4 third cuff (lighter) | 313 | 0.95 1.22 1.29 1.30 1.29 1.23 1.12 1.05 0.88 0.84 0.97 | 0.0009 (0.3 px) | 0.0028 (0.9 px) | 1.30 at 0.015 W (4.7 px)|
+| H5 right cuff | 290 | 0.66 0.94 1.03 1.18 1.18 1.24 1.26 1.21 1.16 1.18 1.10 | 0.0083 (2.4 px) | 0.0123 (3.6 px) | 1.26 at 0.030 W (8.7 px)|
+| H3 first cuff | 316 | 0.84 1.18 1.29 1.34 1.32 1.27 1.16 1.03 0.84 0.76 0.96 | 0.0024 (0.7 px) | 0.0038 (1.2 px) | 1.34 at 0.015 W (4.7 px)|
+| H3 fourth cuff | 316 | 0.84 1.16 1.26 1.30 1.36 1.24 1.17 1.05 0.89 0.78 0.92 | 0.0025 (0.8 px) | 0.0041 (1.3 px) | 1.36 at 0.020 W (6.3 px)|
+| H3 fifth cuff | 316 | 0.82 1.16 1.30 1.31 1.31 1.28 1.17 1.08 0.90 0.73 0.92 | 0.0026 (0.8 px) | 0.0041 (1.3 px) | 1.31 at 0.015 W (4.7 px)|
+| H4 second cuff | 316 | 0.91 1.28 1.37 1.36 1.35 1.33 1.26 1.13 0.99 0.80 0.95 | 0.0012 (0.4 px) | 0.0026 (0.8 px) | 1.37 at 0.010 W (3.2 px)|
+| H4 fourth cuff | 316 | 0.92 1.23 1.35 1.38 1.34 1.33 1.23 1.10 0.88 0.81 1.01 | 0.0013 (0.4 px) | 0.0029 (0.9 px) | 1.38 at 0.015 W (4.7 px)|
+| H4 fifth cuff | 316 | 0.98 1.29 1.36 1.34 1.32 1.31 1.19 1.13 0.90 0.88 1.06 | 0.0003 (0.1 px) | 0.0019 (0.6 px) | 1.36 at 0.010 W (3.2 px)|
+| H5 left cuff | 290 | 0.72 0.98 1.15 1.24 1.24 1.23 1.25 1.19 1.06 0.91 0.79 | 0.0056 (1.6 px) | 0.0085 (2.5 px) | 1.25 at 0.030 W (8.7 px)|
+| ours rough 400 right, mean of 3 lines | 225 | 0.58 0.74 0.82 0.89 0.95 1.05 1.14 1.20 1.23 1.20 1.16 | 0.0226 (5.1 px) | 0.0277 (6.2 px) | 1.23 at 0.040 W (9.0 px)|
+| ours film 400 right, mean of 3 lines | 225 | 0.55 0.67 0.77 0.85 0.92 1.03 1.10 1.13 1.15 1.15 1.11 | 0.0237 (5.3 px) | 0.0305 (6.9 px) | 1.15 at 0.040 W (9.0 px)|
+| ours rough 833 right, mean of 4 lines | 225 | 0.61 0.73 0.82 0.91 0.97 1.05 1.14 1.19 1.22 1.22 1.20 | 0.0218 (4.9 px) | 0.0276 (6.2 px) | 1.22 at 0.045 W (10.1 px)|
+| ours film 833 right, mean of 4 lines | 225 | 0.61 0.73 0.81 0.90 0.99 1.06 1.11 1.14 1.15 1.15 1.12 | 0.0210 (4.7 px) | 0.0292 (6.6 px) | 1.15 at 0.040 W (9.0 px)|
+| ours rough 1500 right, mean of 3 lines | 225 | 0.61 0.75 0.84 0.90 0.97 1.06 1.15 1.21 1.23 1.20 1.18 | 0.0215 (4.8 px) | 0.0272 (6.1 px) | 1.23 at 0.040 W (9.0 px)|
+| ours film 1500 right, mean of 3 lines | 225 | 0.54 0.67 0.77 0.85 0.93 1.02 1.09 1.13 1.14 1.14 1.10 | 0.0237 (5.3 px) | 0.0314 (7.1 px) | 1.14 at 0.040 W (9.0 px)|
+
+What is MEASURED here:
+
+- The copies' eleven stand at the cuff's own level (1.00) by 0.0003 to 0.0083 W in from the edge (0.1 to 2.4 px
+  of theirs) and at 1.10 by 0.0019 to 0.0123 W. Ours stands at 1.00 by 0.0210 to 0.0237 W (4.7 to 5.3 px) and at
+  1.10 by 0.0272 to 0.0314 W (6.1 to 7.1 px), on both tiers at all three frames.
+- Ours reads under the copies' least at every step from the edge to 0.025 W in on rough (by 0.05 to 0.29) and to
+  0.030 W in on film (by 0.01 to 0.33), at all three frames. The widest is at 0.015 W: 0.27 to 0.33 under.
+- The copies' most lies 0.010 to 0.020 W in on H3 and H4 (nine cuffs) and 0.030 W in on H5 (two); ours 0.040 to
+  0.045 W in.
+- This is the same difference the bars (H3n) and (H1n) name; it is printed here step by step. No bar is called
+  MET or NOT MET on this table; by the bar's tool (H3n) stands NOT MET as before.
+
+Beside the reads of today (each MEASURED where it was made):
+
+- By file (the 16:50 section) the painted lip has its most 3.63 mm (rough) and 3.86 mm (film) in from the edge
+  ring and falls toward the edge before any lamp: by linear means 1.10 and 1.09 at -3.5 mm, 1.02 and 1.01 at -1.5 mm, 0.95
+  and 1.00 at -1.0 mm, 0.79 and 0.89 at -0.5 mm, with a dark row at the foot (0.51 and 0.54 at 0.0 mm).
+- On the screen with no lamp (the 16:43 section) the picture reads 1.00 and 1.03 of the cuff at -3 px and 0.82 and
+  0.86 at -1 px; one plain material under the lamps reads 0.84 and 0.82 at -3 px and 0.83 and 0.81 at -1 px; as it
+  stands 0.88 and 0.87 at -3 px and 0.72 at -1 px.
+- So the fall has two parts that are both there on both tiers: the picture's own outer side of the lip, and the
+  lamps' fall on any material at the hem's foot. Read (b) of the morning parted the second (shade off, turn off;
+  all four off 1.062 and 1.054 for the last 3 px).
+
+UNKNOWN: what the copies' painter did at the edge (the copies are pictures; no mesh, no lamp to read); what a
+tracked hand does. A read; no bar is written, no row moves, nothing is built.

@@ -265,3 +265,12 @@ measured again for this page.
   the cloth alone the rough's rim reads 1.283, 1.250, 1.287 and the film's 1.222, 1.203, 1.193; the copies' eleven
   1.230 to 1.403. Over the tool's cuff both tiers stand outside (H1n) at all three frames. A read; no bar is
   written, no row moves.
+
+## Added 17:08 MT (no row above is taken away)
+
+- NOT MET, hem (H3n) and (H1n), printed step by step beside the copies' eleven (tables already printed, no draw):
+  the copies stand at the cuff's own level by 0.0003 to 0.0083 W in from the edge, ours by 0.0210 to 0.0237 W on
+  both tiers at frames 400, 833 and 1500; ours reads under the copies' least at every step from the edge to
+  0.025 W (rough) and 0.030 W (film), the widest 0.27 to 0.33 at 0.015 W. By file the painted lip has its most
+  3.63 and 3.86 mm in from the edge ring and falls toward the edge before any lamp. A read; no bar is written, no
+  row moves.
