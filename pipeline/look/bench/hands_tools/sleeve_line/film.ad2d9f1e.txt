@@ -1,0 +1,14 @@
+FILM cloth read: the mesh "left_denim_cuff" of left-hand.film.glb, 3932 points in 7446 faces; sampled every 4.00 mm at the most
+FILM seed 1987: ticks read 47 (spans 4127 to 4173); samples read 37200
+FILM seed 1987 left roll.You.0: 7 ticks in 1 runs (the longest 7); ticks 4147 4148 4149 4150 4151 4152 4153; the most samples inside 929 at tick 4148; the most under the top 9.21 mm at tick 4148, at 132.67 mm along the cloth at rest
+FILM seed 1987 left ashtray: 0 ticks
+FILM CONTROL seed 1987: planted on 24 ticks (the odd ones); found on 24; planted and not found 0; found and not planted 0
+FILM seed 2: ticks read 265 (spans 4332 to 4538, 4654 to 4711); samples read 44960
+FILM seed 2 left roll.You.0: 11 ticks in 2 runs (the longest 6); ticks 4352 4353 4354 4355 4356 4357 4514 4515 4516 4517 4518; the most samples inside 929 at tick 4353; the most under the top 9.21 mm at tick 4353, at 132.67 mm along the cloth at rest
+FILM seed 2 left ashtray: 18 ticks in 1 runs (the longest 18); ticks 4674 4675 4676 4677 4678 4679 4680 4681 4682 4683 4684 4685 4686 4687 4688 4689 4690 4691; the most samples inside 1340 at tick 4685; the most under the top 21.11 mm at tick 4685, at 24.62 mm along the cloth at rest
+FILM seed 5: ticks read 278 (spans 4680 to 4899, 5015 to 5072); samples read 44517
+FILM seed 5 left roll.You.0: 11 ticks in 2 runs (the longest 6); ticks 4700 4701 4702 4703 4704 4705 4875 4876 4877 4878 4879; the most samples inside 929 at tick 4701; the most under the top 9.21 mm at tick 4701, at 132.67 mm along the cloth at rest
+FILM seed 5 left ashtray: 18 ticks in 1 runs (the longest 18); ticks 5035 5036 5037 5038 5039 5040 5041 5042 5043 5044 5045 5046 5047 5048 5049 5050 5051 5052; the most samples inside 1340 at tick 5046; the most under the top 21.11 mm at tick 5046, at 24.62 mm along the cloth at rest
+FILM seed 9: ticks read 259 (spans 4640 to 4844, 4965 to 5018); samples read 41160
+FILM seed 9 left roll.You.0: 11 ticks in 2 runs (the longest 6); ticks 4660 4661 4662 4663 4664 4665 4820 4821 4822 4823 4824; the most samples inside 929 at tick 4661; the most under the top 9.21 mm at tick 4661, at 132.67 mm along the cloth at rest
+FILM seed 9 left ashtray: 14 ticks in 1 runs (the longest 14); ticks 4985 4986 4987 4988 4989 4990 4991 4992 4993 4994 4995 4996 4997 4998; the most samples inside 1340 at tick 4993; the most under the top 21.11 mm at tick 4993, at 24.62 mm along the cloth at rest
