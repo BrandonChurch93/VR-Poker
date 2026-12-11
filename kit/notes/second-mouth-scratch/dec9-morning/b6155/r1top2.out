@@ -1,0 +1,11 @@
+RUN began 4:28:00 AM MT Dec 11 (clock read); tool r1top2.py at 96491226
+THE RECORD of bcbbbe7c: texel.linear [0.9473, 0.9131, 0.8148]; teethBroughtDownBy [1.0, 1.0079, 1.2424]; teethLift (upper) 2.5.
+THE GAIN from the blue channel: 0.9999 (the teeth's palest blue in the piece 1.0124). ITS CHECK on the other two: brought down by 1.0079 (green; the record says 1.0079) and 1.0000 (red; the record says 1.0000).
+THE CHECK, point by point, the file's colour against the chain:
+   lift, top paint and ends paint:              within 0.02 on all three channels at 804 of 804 points; within 0.005 at 736; the greatest miss 0.007; the middle miss 0.0015
+   lift and ends paint, the top paint left out: within 0.02 on all three channels at 408 of 804 points; within 0.005 at 340; the greatest miss 0.656; the middle miss 0.0073
+   lift and top paint, the ends paint left out: within 0.02 on all three channels at 271 of 804 points; within 0.005 at 240; the greatest miss 0.484; the middle miss 0.0623
+   lift alone:                                  within 0.02 on all three channels at 116 of 804 points; within 0.005 at 113; the greatest miss 0.752; the middle miss 0.3846
+THE POINTS UNDER EACH PAINT: top paint under 1 at 396 of 804; ends paint under 1 at 573; both at 276.
+THE LIFTED COLOUR before the paints, mean of the three channels: least 0.254, a twentieth 0.501, middle 0.867, most 0.999.
+exit 0; RUN ended 4:28:00 AM MT

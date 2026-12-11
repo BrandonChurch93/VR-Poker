@@ -87,3 +87,7 @@ and 0.668 as lit. The tall end is the model's shape; my fit moves it by 0.007. R
 
 PUT RIGHT 4:26:27 AM MT Dec 11 (clock read), THE SUM: it called D 3a's read of the band (edgeBack.film stepped in memory) a read that no ruling bars.
 I take that back: a knob stepped is a reckoning of a trial, and B5194 shuts it. Not run; it waits on the lead's word. My fault.
+
+PUT ON 4:28:37 AM MT Dec 11 (clock read), line A: two reads by files are run (b6155/r1top.page.txt). MEASURED: the file's upper-teeth colours are the
+piece's, lifted, times my top paint times my ends paint (804 of 804 points within 0.02). At the 13 px the two together stand at 0.31 to 0.35 (left)
+and 0.24 to 0.25 (right), and 0.03 more one px under, where the page reads lit. Neither paint makes the step between the rows. Row 1 stays RED.

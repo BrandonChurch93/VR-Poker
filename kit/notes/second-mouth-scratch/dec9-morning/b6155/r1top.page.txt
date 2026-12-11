@@ -1,0 +1,31 @@
+r1top PAGE, written 4:28:37 AM MT Dec 11 (clock read). Film row 1, line A of the lines18 page: the 13 px of the tooth's top row. Reads by files at rest;
+no knob stepped, nothing made, nothing drawn, no test changed. Prints r1top.out (run 4:26:36 AM MT) and r1top2.out (run 4:28:00 AM MT); words
+and tools pushed before each run (0fd7de50, 96491226). The eye is the page's, his face's front; the film bcbbbe7c's (1b847a62).
+
+RED FIRST: film row 1 stays RED, 33 px against a bar of 0. This page closes nothing.
+PUT RIGHT FIRST: r1top.py's own check failed at 804 of 804 points. The check was wrongly built, my fault: it left out teethLift and the two steps
+before it. Built again from bcbbbe7c's own record with no number chosen by me (r1top2.py), it holds.
+
+T1 MEASURED (r1top2.out). The colour the film's file carries at each of the 804 upper-teeth points is the model's piece's colour, lifted, times my
+   top paint times my ends paint: within 0.02 on all three channels at 804 of 804 points, the greatest miss 0.007. With the top paint left out,
+   408 of 804; with the ends paint left out, 271. The gain read from the record's blue channel gives the record's green and red to four places.
+   So two paints of MY fit stand on the upper row: teethTopShade.film and teethEndsShade.film. a15 read the second alone.
+T2 MEASURED (r1top.out). At the 13 px of the dark top row:
+     left, page x 776 to 784:        top paint 0.53 to 0.56, ends paint 0.55 to 0.66, together 0.31 to 0.35
+     right, page x 898 to 902:       top paint 0.49 to 0.50, ends paint 0.48 to 0.52, together 0.24 to 0.25
+   One px under each, the column's first lit px by the page's draw:
+     left:  top 0.57 to 0.61, together 0.34 to 0.38.    right: top 0.54 to 0.56, together 0.27 to 0.28.
+   Three px under: left together 0.39 to 0.44; right 0.32 to 0.33.
+T3 MEASURED from T2 and the page's Lum (c101.out, a15 P2, P3). From the dark top row to the lit px under it my two paints step by 0.03, about a
+   tenth. The page's Lum steps from 50 to 59 (40 to 66 at the right) to 90 or more. So neither paint of mine makes the step between the two rows.
+   What does: UNKNOWN still; left on the list: how much of the px the lip's edge takes in the page's draw; the lamps.
+T4 MEASURED. At the row's middle (page x 839, y 540) the top paint stands at 0.47 with no ends paint, and row 1 names no tooth px there (a14: the
+   13 stand at the two ends). So the top paint alone, as deep as at the ends, does not set a top row dark at the middle.
+T5 WHAT THIS BEARS ON, the bars paper's F3 (the ends paint off at the left alone), NOT MADE: the 9 left px would carry the top paint alone, 0.53 to
+   0.56 in place of 0.31 to 0.35. I reckon no Lum from that. The forecast for row 1 stays "RED still, 26 to 33 px".
+T6 MY FORECASTS in the words, read against the prints: "the check holds at 9 points of 10": MISSED on the first build (0 of 804; my check's
+   fault), held on the second (804 of 804). "The top paint 0.45 to 0.75 on the 13 px and within 0.12 one px under": held (0.49 to 0.56; 0.05).
+   "With either paint left out, far fewer": held.
+T7 ON PAPER, not made, not offered: teethTopShade.film is a knob of my own that stands on these px, and it is not the ends key. Whether it is under
+   B6138 (4) ("the paint key not changed") I do not rule; I read it as barred with the rest and open no trial on it.
+NOT READ: a Lum; the lamps; the lip's edge on the px; the page's colour rule.
