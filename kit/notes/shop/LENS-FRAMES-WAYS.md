@@ -5041,3 +5041,46 @@ All of this is on scratch and in these notes. Nothing is named, offered or laid.
 **The second fault as a row, in words, before its first run.** A row of my own tests on a scratch branch off 1c6baf8b (scratch/shop_wire_builder-bottlerow), in no branch of record and named to no one until the lead says where it lives: `tests/shop.bottlestays.test.ts`, 4 starts (the quarters and the flare, the right hand, seeds 1987 and 2, night.later, the thing bought half a second in, the take asked 2 s after it lies asleep): from the asking to the hold, or to 4.5 s after the asking where there is no hold, the whiskey bottle lies no more than 1 mm flat from where it stood at the asking. No time limit set by me; it must end under 30,000 ms as every row of mine. FORECAST: RED, 4 of 4, on 1c6baf8b; and red 4 of 4 with the one line of f0aca6de laid over it. It is written to be seen failing; no mend follows from me, the mend's place being the table's or the hands'.
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers.
+
+## 97. As found: the push read, the small row red on both trees, the whole measure, the stacks' ante, the first reach's end; the prints laid on scratch (9:15 AM MT)
+
+All of this is on scratch and in these notes. Nothing is named, offered or laid. Found faults stand by name, not mended. I mailed neither owner; the lead carries.
+
+**Misses first.**
+
+- The count of the first reach's end (below) needed a run of its own. The lead's B6286 (3) said a second run was his to rule; I took his ask of B6297 (4) for the count as that word and ran it before his B6304 came, whose (4) names only the first half of the line. Said to him as a miss of mine if the ask was not that word (Mail 412).
+- Three forecasts fell on the reach-end print: the control on 1c6baf8b (839 of 848, forecast every held start); on f0aca6de the least at or before the first reach's end (271 of 271, forecast 60 to 181); the left hand's flare after the first reach's end (0 of 90, forecast 90 of 90).
+- My words of Mail 410 "the whiskey bottle and nothing else" fell (the lead's B6297, 1): on f0aca6de glass.Donnie (58), roll.Donnie.0 (99) and glass.Sal (10) leave their places in those same 180 starts.
+- The lead's B6304 (3) asked the hands' prints in the commit of (i); that commit was pushed already, so they lie in a commit of their own.
+
+**The push read of section 96 as found** (MEASURED: `npx tsx /tmp/fg/lv/cfg/push.mts` on both trees; the 180 right-hand starts of the quarters and the flare).
+
+- P1 MET: the table's pushWith on a copy names the bottle on the tick it first moves or the tick before in 180 of 180 on f0aca6de (119 on the tick, 61 the tick before) and in 151 of 180 on 1c6baf8b (103 and 48).
+- P2 MET: in the other 29 on 1c6baf8b (quarters 15, flare 14) the player's own glass already lay over 1 mm from its place, 29 of 29. How the bottle is moved in those 29 is UNKNOWN; that the tipped glass strikes it is STATED and not shown.
+
+**The small row** (`tests/shop.bottlestays.test.ts`, commit 4dca3421 on scratch/shop_wire_builder-bottlerow, words pushed before its first run): 4 failed of 4 on 1c6baf8b (the bottle 106.9, 139.6, 93.9 and 312.5 mm from where it stood) and 4 failed of 4 on f0aca6de (100.1, 139.6, 98.0 and 391.9 mm), as forecast. It stays red by name on scratch.
+
+**The fault's whole measure, a print and not a row** (`npx tsx tests/shop.takemoves.print.ts`, commits 0c965fce and 73273ec3; 900 starts: five orders, seeds 1987 and 1 to 89, each hand; from the asking to the hold). The lead's bar: 0 of 900.
+
+- 1c6baf8b: 465 of 900; held 848. By thing: whiskey_bottle in 209, another bought thing in 276, glass.You in 70, roll.Donnie.0 in 92, glass.Donnie in 42, dice.1 in 10, dice.0 in 4.
+- f0aca6de: 180 of 900; held 900. By thing: whiskey_bottle in 180, roll.Donnie.0 in 99, glass.Donnie in 58, glass.Sal in 10.
+- The left hand's starts of the quarters and the flare are 90 and 90 on each tree; in them nothing but stacks leaves its place before the hold: the bottle in 0 of 180 on each tree (asked for the hands' builder, whose forecast was 0 to 20).
+- The stacks: in 900 of 900 starts on each tree every stack lies on every tick where it lies on that tick with no take asked. Of the stacks that leave their place in a read (143 on 1c6baf8b, 140 on f0aca6de), every one has an ante_paid of its own seat 2 to 17 ticks before it first lies over 1 mm away; 0 have none. Forecast MET on both trees. "The game's bets and nothing else" stays STATED from it: the line reads the ante's tick and the place, not the code that moves the stack.
+
+**The hands' ms row under the stand-in** (asked, B6274 (4)(a) and B6287 (3)): tests/hands.stroke-calls.test.ts failed on 1c6baf8b (the port's all, the least of 3 reads 2.76; the hands' own step for stack to (0.44, 0), the least 2.97; the bar 2) and passed on f0aca6de (the hands' own step, the least of 3 reads 0.91, 1.07, 1.03, 0.77). One run on each tree. I say nothing of the bar from this machine. The prints are laid word for word (below).
+
+**The first reach's end** (the lead's B6297, 4; `npx tsx tests/shop.reachend.print.ts`, commit ed831f53, words and forecast in its message before the first run; the same 900 starts).
+
+- The START lines of the other print part the way out from the way down at the tick the wrist stands highest. The hands' builder means the source's own two phases of a from-over take. The wrist's highest tick lies before the tick the first reach ends in 900 of 900 on each tree.
+- f0aca6de (from over in 900 of 900): of the 271 starts whose least on the way down is under 0, the least lies before the tick the first reach ends in 181 (the right hand: quarters 90, flare 90, darts 1), on that tick in 90 (the left hand's flare), after it in 0. By tick: 3,482 under 0; 1,163 at or before the first reach's end, 2,319 after it (the left hand's flare 2,317, the right hand's flare 2). Starts with a tick under 0 after it: 92.
+- 1c6baf8b (one reach in 900 of 900): of 443 such starts, before the reach's end 329, on its last tick 94, after it 20. By tick: 3,416; 2,204 and 1,212.
+- The control: the hold's tick by the script's phases is the world's in 900 of 900 held on f0aca6de and in 839 of 848 on 1c6baf8b (darts right 8 starts later by 1 to 3 ticks, rocket left seed 66 by 16). Why is UNKNOWN.
+- The split before / on / after is counted from the print's REACH lines by a few lines of python in /tmp, not by the tool; the tool's SUM lines say "at or before".
+
+**Laid on scratch for the hands' builder to read** (scratch/shop_wire_builder-bottlerow, tip 4da45390, tests/shop.notes/): takemoves.1c6baf8b.txt, takemoves.f0aca6de.txt (0ad9d6df); g.hands.base.txt, g.hands.fo.txt (a608b579); reachend.1c6baf8b.txt, reachend.f0aca6de.txt (4da45390). Made files, copied as printed, not edited by hand.
+
+**Found faults by name, not mended:** the tipped glass on 1c6baf8b (58 of 900); the ball inside the bottle's outline at the quarters' grasp; the whiskey bottle sent away in the right hand's take of the bought quarters and flare (90 of 90 each, both trees); on f0aca6de one dart start at -0.1 mm against the glass and the left hand's flare at -6.2 mm against the bottle (the hands' list, carried by the lead).
+
+**UNKNOWN:** how the bottle is moved in the 29; the count on 0743e0b4; why the world's hold comes later than the script's in 9 starts on 1c6baf8b.
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
