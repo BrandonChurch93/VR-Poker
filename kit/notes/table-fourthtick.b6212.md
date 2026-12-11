@@ -1,0 +1,77 @@
+# The two reads owed on the stale stamp's names (seeds 22 and 19), and which line gives the larger step on ticks four apart (B6212 (3), (4))
+
+Dec 11, 2026, table_builder_twenty. Scratch only: named, offered and placed to no one. Headset: UNKNOWN.
+A finding, not a mend; nothing is built here.
+
+## The two reads (run on cebf7701ca02597cc7eae785a15936db7a01bcb4, clean, one after the other, nothing beside)
+
+Started 6:12:21 AM MT, before B6212 came; the forecast is in kit/notes/table-stalestamp-names.b6193.md.
+
+| point forecast | seed 22, card.28 | seed 19, card.5 and card.37 | held |
+|---|---|---|---|
+| the card is Donnie's, where man, spot fan | yes | yes, both | yes |
+| its stamp is Sal's "deal the draw", cut and not written again | first 12,165, cut 12,248 | first 60,804, cut 60,884, both | yes |
+| its place in the world steps 0.0 mm on the ticks read | 0.0 mm, ticks 13,176 to 13,196 | 0.0 mm, ticks 61,964 to 61,984 | yes |
+| the nearest hold is Donnie's | Donnie L, 66.5 mm | Donnie L, 66.5 and 68.0 mm | yes |
+| Donnie does "pull in the pot" | since 13,168 | since 61,956 | yes |
+| the step over 60 mm | 60.5 mm on tick 13,188 | 60.9 and 60.1 mm on tick 61,976 | as counted |
+
+So all 4 of the 35 steps the probe named "Sal doing idle, sent as deal" are cards of Donnie's fan, drawn in
+his hand, with a stale stamp of Sal's deal on them. No step of the 35 is a card of Sal's. MEASURED.
+Logs: stills/table_builder_twenty/b6193/s22card.oncebf7701.log and s19card.oncebf7701.log.
+
+## Which line gives the larger step on ticks four apart (by file and by the logs on file; no run)
+
+By file (line numbers on 3370f4c6 and cebf7701; on 0743e0b4 in brackets):
+
+- config/showcase.json, lines 640 and 642: tickHz 60, puppetStepHz 15. A man's built body takes a new pose on
+  one tick in four.
+- src/scenes/table/draw.ts, carryFan, line 1843 [1833]. Line 1904 [1886] places a card going down between its
+  place in the row and its place in his hand OF THIS TICK, at the share of the way left.
+- draw.ts line 1916 [1898]: the share gone is `fanWayShare(held.fanFlipTicks(...))`; src/scenes/table/cards.ts
+  line 926 [914]: `(ticks + 1) / 12`. One twelfth goes on every tick, and one twelfth is gone on the laying
+  tick itself.
+
+So on three ticks of four the card goes a twelfth of its way and no more. On the fourth the hand steps too,
+and the card takes the share of the hand's step that is left with its twelfth. He lays his fan down on a
+tick his body steps, so on that tick it takes eleven twelfths of the hand's step and a twelfth of the way.
+
+By the logs (MEASURED, the drawn step of the card, mm):
+
+| | in his hand, ticks four apart | three between | the laying tick | three after | fourth | three after | fourth |
+|---|---|---|---|---|---|---|---|
+| seed 4, card.47 | 0.6, 0.6, 43.7 | 0.0 | 60.3 (tick 111,364) | 26.9 each | 44.4 | 25.6 each | 30.8 |
+| seed 22, card.28 | 0.2, 0.2, 45.0 | 0.0 | 60.5 (tick 13,188) | 24.6 each | 43.6 | 23.1 each | 28.9 |
+| seed 19, card.5 | 0.4, 0.4, 45.2 | 0.0 | 60.9 (tick 61,976) | 24.2 each | 43.9 | 22.6 each | 28.7 |
+
+Does the man's drawn hand step on those ticks: yes. While the card is in his hand its distance to his left
+hold does not change (67.1, 66.5 and 66.5 mm) and it goes 43.7, 45.0 and 45.2 mm on the body's tick before
+the laying and 0.0 mm on the three ticks between: it goes with the hand, and the hand goes on one tick in
+four. A second reckoning of the laying tick: 11/12 of 45.0 mm is 41.3 mm; with a twelfth of 24.6 mm that is
+between 48.1 mm (at right angles) and 65.9 mm (in one line); 60.5 mm lies between. The hold's own step on the
+laying tick is not in these three logs; on seed 10 it was printed, 46.0 mm against a card's 61.1 mm
+(kit/notes/table-fandown-handstep.b5949.md on agent/blender-table-trial-fanlate).
+
+A correction of my 6:11 AM mail: I wrote the share's line as 1917; on that tree it is 1916 (1917 is its
+place on a159ce21).
+
+## What a159ce21 and 2a58bbd1 change in that drawing (from my notes and by diff)
+
+- a159ce21: 11 lines added and 3 taken out, in two files. cards.ts gets `fanWayShareDown(ticks) = ticks / 12`
+  (line 934): 0 on the laying tick. draw.ts, the share's line: the way down reads it, the way up keeps
+  `fanWayShare`. So on the laying tick the card goes with the hand alone and its way begins a tick later.
+  MEASURED on it: 0 steps over 60 mm on each of the nine nights that had them, the largest 58.6 mm
+  (58.9 mm on seed 10).
+- 2a58bbd1 changes no line of the drawing. Over a159ce21 it changes tests/table.carryfan.test.ts (43 lines
+  added, 3 taken out, in two commits) and adds three notes. The nine nights read on it are the same numbers.
+
+## Why neither stands on a tip
+
+- `fanWayShareDown` is on none of 0743e0b4, 9b6eac12, 94f55891, 3370f4c6 (MEASURED, 0 lines each).
+- a159ce21 turns tests/table.carryfan red, 2 of 2, with the words that file has on the joined line: its rows
+  read the twelfth on the laying tick. A test line is not changed and no bar moves without the lead's word.
+- The rows are reworded on scratch only (aefc6df97, 2a58bbd1), and the lead's ruling on them is that nothing
+  is named, offered or placed. The nine nights owed before any naming were read (cf0070a2). No word since
+  has named the trial (STATED, by my notes).
+- The trial was built over the fourth build (94f55891), which is on scratch too. The fan's change alone over
+  0743e0b4 is a tree that is not made and not read.
