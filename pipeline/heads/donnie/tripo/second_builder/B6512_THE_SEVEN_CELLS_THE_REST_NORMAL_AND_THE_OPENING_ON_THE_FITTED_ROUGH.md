@@ -559,3 +559,27 @@ the row itself is not run on it and nothing is judged MET or red.
   more than 0.5 mm from the row's pin.
 - L5. e5d84f06 at the hold, x 0: from -6.0 to -3.5 mm under the
   corner line (that is, over it), inside the row's 0.9.
+
+## READ: the lip's foot by points on e5d84f06 (2:51 PM MT)
+
+MEASURED, film tier, NOT FITTED (the raw head file of 675c7a583,
+sha256 e5d84f06; not the join's film db9ba1f1 itself), by
+lip_foot_by_points.py unchanged, run at 6dfca646a with 0 files
+differing. Record: b6437/b6512_lip_foot_by_points_on_e5d84f06_raw_
+beside_ecafd11e.json. Read against his records: the reader and the
+row are the second builder's, not his; not looked for in his.
+
+- e5d84f06, 15,723 points. The laugh's peak, the foot's y at face
+  x -30, -15, 0, 15, 30: -77.24, -80.15, -80.62, -79.76, -77.43.
+  Less the row's pin: [4.08, 0.9, 0.69, 1.43, 3.78] largest 4.08 smallest 0.69
+  mm. The row's cell allows 0.5.
+- e5d84f06, the hold, x 0: -2.73 mm under the corner line (over
+  it); the row's cell allows at most 0.9 under.
+- ecafd11e beside it reads as its record: peak -81.32, -81.05,
+  -81.31, -81.19, -81.21; hold x 0 -2.99.
+
+Forecasts: L1 held. L2 held. L3 MISSED (0.69 mm higher at x 0, not
+2 to 5; the 4 mm stand at x -30 and 30, by the corners). L4 held
+(each of the five over 0.5). L5 MISSED (-2.73, not -6.0 to -3.5).
+This is a read of points on a raw file. It calls nothing MET or
+red on the join's film; the row itself did not run on it.
