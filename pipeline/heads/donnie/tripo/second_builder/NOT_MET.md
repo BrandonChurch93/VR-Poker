@@ -3850,3 +3850,40 @@ whether at the temples (points 2125, 3905, 3909, 3894, 4568, 6391, 2195, 4548) o
 Should the lone px at standing be many, the cells of bars 4 and 5 at that seat were counted by the same reader on both
 sides (standing and forecast alike), so no cell is restated on this read; it would be a limit of the reader, said as such.
 No bar named or moved; no file written; nothing built.
+
+## 5:16 PM MT, Dec 10: job 1160 read (172 s): the px that change layer with QH4's places: MEASURED by count
+
+Record `qh4/hairline_qh4_px_layer_from_the_seat.json` (.log beside), on the standing rough 0ede6f9a, checkout e4946ed99, 0
+files differing. A count in memory; no head file written. Picture 1600 by 900.
+
+| seat read | px per mm at the head | lone px at standing / with the moves | px over 2 mm: all (nearer / farther) | over 5 mm | over 10 mm | over 20 mm |
+|---|---|---|---|---|---|---|
+| 26.3 | 1.654 | 0 / 0 | 182 (153 / 29) | 74 (65 / 9) | 16 (12 / 4) | 9 (5 / 4) |
+| 13.3 | 3.334 | 3 / 4 | 665 (637 / 28) | 312 (288 / 24) | 72 (60 / 12) | 36 (24 / 12) |
+| 26.3 mirrored | 1.654 | 0 / 0 | 131 (110 / 21) | 51 (43 / 8) | 13 (13 / 0) | 9 (9 / 0) |
+| 13.3 mirrored | 3.333 | 3 / 3 | 438 (420 / 18) | 166 (162 / 4) | 51 (51 / 0) | 39 (39 / 0) |
+
+Of the px over 5 mm:
+
+| seat read | box (columns; rows) | lone px | on a triangle with a moved corner: at standing / with the moves / in neither | groups / greatest group px | by the temples' points / by the other 28 | middle / greatest px to that point |
+|---|---|---|---|---|---|---|
+| 26.3 | 688 to 940; 257 to 299 | 0 | 58 / 68 / 0 | 14 / 51 | 68 / 6 | 5.8 / 15.1 |
+| 13.3 | 577 to 1082; 69 to 152 | 0 | 237 / 295 / 0 | 32 / 228 | 289 / 23 | 10.9 / 35.1 |
+| 26.3 mirrored | 692 to 947; 176 to 293 | 0 | 34 / 51 / 0 | 17 / 24 | 36 / 15 | 3.6 / 21.4 |
+| 13.3 mirrored | 582 to 1094; 65 to 139 | 0 | 105 / 166 / 0 | 18 / 101 | 153 / 13 | 6.3 / 37.5 |
+
+Moved points in the picture: 36, 23, 36, 24 (at 13.3 the picture cuts the head's top).
+
+Read of it, STATED:
+- Reading (b) is out: at standing with no move the lone px are 0 (26.3) and 3 (13.3), and none of the px over 5 mm is a
+  lone px. So the reader is not the cause; the layer in front truly changes at those px (reading (a)).
+- Every px over 5 mm lies on a triangle with a moved corner at standing or with the moves (in neither: 0).
+- They lie mostly by the temples' 8 points (68 of 74; 289 of 312; mirrored 36 of 51; 153 of 166) and mostly read NEARER
+  with the moves: the moved layer comes to lie over px where a layer over 5 mm behind was in front.
+- Size, by my division (px over px per mm squared): the greatest group is 51 px at 26.3 = 18.6 square mm of the picture's
+  plane at the head; 228 px at 13.3 = 20.5; mirrored 24 px = 8.8 and 101 px = 9.1.
+- So QH4 is not unseen in depth at the temples: a group of 51 px at the seat's own lens changes layer. What a reader sees
+  there (the two layers' paint and light) is UNKNOWN without a file. No bar of the five reads this; none is named for it.
+- UNKNOWN: whether at those px the place in front comes NEARER TO BRANDON'S FILE's or goes from it. The seats' setup holds
+  his depth in each px; a count of that is the next step (a new tool file).
+Nothing built; no bar named or moved; the ONE build stays unspent.

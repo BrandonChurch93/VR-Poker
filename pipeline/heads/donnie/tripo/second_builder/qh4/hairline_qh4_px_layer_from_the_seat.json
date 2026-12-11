@@ -1,0 +1,264 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_px_that_change_layer_from_the_seat_by_a_records_places.py",
+ "says": "the rough hairline: of the px QH4's places would change from the seat, those that change layer; a count in memory, no head file written",
+ "checkout": {
+  "commit": "e4946ed99e2083a6e954bc3a59c2dae96ae531dc",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "places": {
+  "file": "hairline_qh4_float32.json",
+  "sha256": "6c061e9f2cf23b313dc1bf6f9a7e890746369c84d793061318d6ef41339f1e02"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "pointsMoved": 36,
+ "greatestMoveMm": 1.489,
+ "temples": [
+  2125,
+  2195,
+  3894,
+  3905,
+  3909,
+  4548,
+  4568,
+  6391
+ ],
+ "picture": [
+  1600,
+  900
+ ],
+ "fromTheSeat": {
+  "o2S.film.open.png.record.json at 26.3": {
+   "pxPerMmAtTheHead": 1.654,
+   "middleDepthOfTheHeadsPxMm": 1164.7,
+   "pxOurDrawsCoverInBoth": 198690,
+   "movedPointsInThePicture": 36,
+   "lonePxOver5mmBehindTheirFourNeighbours": {
+    "atStandingWithNoMove": 0,
+    "withTheMoves": 0
+   },
+   "pxWhoseDepthChangesByOverMm": {
+    "2": {
+     "all": 182,
+     "nearerWithTheMoves": 153,
+     "fartherWithTheMoves": 29
+    },
+    "5": {
+     "all": 74,
+     "nearerWithTheMoves": 65,
+     "fartherWithTheMoves": 9
+    },
+    "10": {
+     "all": 16,
+     "nearerWithTheMoves": 12,
+     "fartherWithTheMoves": 4
+    },
+    "20": {
+     "all": 9,
+     "nearerWithTheMoves": 5,
+     "fartherWithTheMoves": 4
+    }
+   },
+   "ofThePxOver5mm": {
+    "box": {
+     "columns": [
+      688,
+      940
+     ],
+     "rows": [
+      257,
+      299
+     ]
+    },
+    "lonePxAtStandingOrWithTheMoves": 0,
+    "onATriangleWithAMovedCornerAtStanding": 58,
+    "onATriangleWithAMovedCornerWithTheMoves": 68,
+    "onSuchATriangleInNeither": 0,
+    "groups": 14,
+    "pxOfTheGreatestGroup": 51,
+    "pxByTheTemplesPoints": 68,
+    "pxByTheOtherPoints": 6,
+    "middlePxToThatPoint": 5.8,
+    "greatestPxToThatPoint": 15.1
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3": {
+   "pxPerMmAtTheHead": 3.334,
+   "middleDepthOfTheHeadsPxMm": 1157.7,
+   "pxOurDrawsCoverInBoth": 635668,
+   "movedPointsInThePicture": 23,
+   "lonePxOver5mmBehindTheirFourNeighbours": {
+    "atStandingWithNoMove": 3,
+    "withTheMoves": 4
+   },
+   "pxWhoseDepthChangesByOverMm": {
+    "2": {
+     "all": 665,
+     "nearerWithTheMoves": 637,
+     "fartherWithTheMoves": 28
+    },
+    "5": {
+     "all": 312,
+     "nearerWithTheMoves": 288,
+     "fartherWithTheMoves": 24
+    },
+    "10": {
+     "all": 72,
+     "nearerWithTheMoves": 60,
+     "fartherWithTheMoves": 12
+    },
+    "20": {
+     "all": 36,
+     "nearerWithTheMoves": 24,
+     "fartherWithTheMoves": 12
+    }
+   },
+   "ofThePxOver5mm": {
+    "box": {
+     "columns": [
+      577,
+      1082
+     ],
+     "rows": [
+      69,
+      152
+     ]
+    },
+    "lonePxAtStandingOrWithTheMoves": 0,
+    "onATriangleWithAMovedCornerAtStanding": 237,
+    "onATriangleWithAMovedCornerWithTheMoves": 295,
+    "onSuchATriangleInNeither": 0,
+    "groups": 32,
+    "pxOfTheGreatestGroup": 228,
+    "pxByTheTemplesPoints": 289,
+    "pxByTheOtherPoints": 23,
+    "middlePxToThatPoint": 10.9,
+    "greatestPxToThatPoint": 35.1
+   }
+  },
+  "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+   "pxPerMmAtTheHead": 1.654,
+   "middleDepthOfTheHeadsPxMm": 1164.8,
+   "pxOurDrawsCoverInBoth": 198939,
+   "movedPointsInThePicture": 36,
+   "lonePxOver5mmBehindTheirFourNeighbours": {
+    "atStandingWithNoMove": 0,
+    "withTheMoves": 0
+   },
+   "pxWhoseDepthChangesByOverMm": {
+    "2": {
+     "all": 131,
+     "nearerWithTheMoves": 110,
+     "fartherWithTheMoves": 21
+    },
+    "5": {
+     "all": 51,
+     "nearerWithTheMoves": 43,
+     "fartherWithTheMoves": 8
+    },
+    "10": {
+     "all": 13,
+     "nearerWithTheMoves": 13,
+     "fartherWithTheMoves": 0
+    },
+    "20": {
+     "all": 9,
+     "nearerWithTheMoves": 9,
+     "fartherWithTheMoves": 0
+    }
+   },
+   "ofThePxOver5mm": {
+    "box": {
+     "columns": [
+      692,
+      947
+     ],
+     "rows": [
+      176,
+      293
+     ]
+    },
+    "lonePxAtStandingOrWithTheMoves": 0,
+    "onATriangleWithAMovedCornerAtStanding": 34,
+    "onATriangleWithAMovedCornerWithTheMoves": 51,
+    "onSuchATriangleInNeither": 0,
+    "groups": 17,
+    "pxOfTheGreatestGroup": 24,
+    "pxByTheTemplesPoints": 36,
+    "pxByTheOtherPoints": 15,
+    "middlePxToThatPoint": 3.6,
+    "greatestPxToThatPoint": 21.4
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+   "pxPerMmAtTheHead": 3.333,
+   "middleDepthOfTheHeadsPxMm": 1158.0,
+   "pxOurDrawsCoverInBoth": 634656,
+   "movedPointsInThePicture": 24,
+   "lonePxOver5mmBehindTheirFourNeighbours": {
+    "atStandingWithNoMove": 3,
+    "withTheMoves": 3
+   },
+   "pxWhoseDepthChangesByOverMm": {
+    "2": {
+     "all": 438,
+     "nearerWithTheMoves": 420,
+     "fartherWithTheMoves": 18
+    },
+    "5": {
+     "all": 166,
+     "nearerWithTheMoves": 162,
+     "fartherWithTheMoves": 4
+    },
+    "10": {
+     "all": 51,
+     "nearerWithTheMoves": 51,
+     "fartherWithTheMoves": 0
+    },
+    "20": {
+     "all": 39,
+     "nearerWithTheMoves": 39,
+     "fartherWithTheMoves": 0
+    }
+   },
+   "ofThePxOver5mm": {
+    "box": {
+     "columns": [
+      582,
+      1094
+     ],
+     "rows": [
+      65,
+      139
+     ]
+    },
+    "lonePxAtStandingOrWithTheMoves": 0,
+    "onATriangleWithAMovedCornerAtStanding": 105,
+    "onATriangleWithAMovedCornerWithTheMoves": 166,
+    "onSuchATriangleInNeither": 0,
+    "groups": 18,
+    "pxOfTheGreatestGroup": 101,
+    "pxByTheTemplesPoints": 153,
+    "pxByTheOtherPoints": 13,
+    "middlePxToThatPoint": 6.3,
+    "greatestPxToThatPoint": 37.5
+   }
+  }
+ }
+}
