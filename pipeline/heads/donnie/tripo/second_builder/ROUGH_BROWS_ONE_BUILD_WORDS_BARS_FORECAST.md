@@ -347,3 +347,21 @@ places 2217, 2124, 2180, 1971, 2078, 2013, 2179, 2164, 2113, 2317, 2075, 2112, 2
 base move (0.98, 1.95, 1.59 mm, my arithmetic; past his front by 0.49, 0.98, 0.79 mm); his left as the base.
 As said before the job: NO FURTHER COUNT of rules on the rough brows from me. What stands open on s2 is not a rule: bar 5 by a
 count in memory and the moves as float32 holds them (both readable in memory, B6162 (6)); bar 7 and the px over 8 need a file.
+
+## 6:43 AM MT, Dec 11: s2's other bars in memory: WORDS AND A FORECAST before job 1253 (B6221 (5); NO build; no bar moved)
+Not a new rule: s2 as job 1251 counted it. The tool: brows_a_rule_by_places_other_bars_in_memory.py, a copy of the sent tool of
+job 1083 (not changed) that takes its moves from the place tool. It lays the moves as float32 holds them and counts the place
+tool's bars and line again with them; hands the moved rows to the two sent by-part readers (bar 5); counts the px where a
+moved triangle is drawn. A smoke of the draft (job 1252, 73 s, another rule) ran through its first three steps and stopped at
+a name of mine before step 4; that is mended in this file before its first commit; step 4 has not run.
+FORECAST:
+1. Step 1 prints s2 as job 1251: 34 rows moved; the line 1,694, 1,171; 6,723, 4,581; bar 3 705, 409; no bar red.
+2. Step 2: 34 rows whose z differs; 0 whose x or y differ; least or greatest of the list that would change: 0.
+3. Step 2b, as float32: each count within 1 of step 1's; no bar red; no line cell over; places whose rows hold unlike z: 0.
+   NOT foretold either way: whether a row's move as float32 reads a hair over 3.00 mm (the cap is AT bar 4; jobs 1232 and 1233
+   held shares to 2.99 for that). If one does, bar 4 is RED on s2 as a file would hold it, and I say it first.
+4. Step 4, bar 5: values that differ outside the brows 0, by each of the two readers. The reader of his points to our
+   triangles has the weakness named in B6221 (1): if a value differs in a part where no row moved, I say so and do not
+   read it as the file's until a reader stable under ties has read it.
+5. Step 3: px where a moved triangle is drawn outside b4's px box: more than 0 at both angles (no bar; it says only where a
+   px over 8 could be; the px over 8 need a still of a file).

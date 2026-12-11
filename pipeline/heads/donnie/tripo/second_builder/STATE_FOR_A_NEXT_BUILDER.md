@@ -1224,3 +1224,32 @@ State at 12:29 PM MT, Dec 9:
 - Row 6804 (film brows, bar 5's one point): MEASURED 0.2378 mm over the brows' box in y, in no part's box, the same place
   on the standing film and on b4 (FILM_BROWS_ONE_CORNER_AT_SHARES_...md, last section). B6176 (3)'s STATED is now counted.
 - Waiting on nothing to work; the lead picks from the three lines of the section above (B6186 (6)).
+
+## 6:43 AM MT, Dec 11: B6221 (the lead, 6:35 AM MT): what is ruled; the three lines most seen from the seat, each with count, step, cost, forecast
+B6221: (1) the by-part reader's weakness is taken as named; its pages stay with that written on them; a SECOND reader stable
+under ties may stand beside it as a small tool, words and forecast pushed first; no bar reworded, no written count replaced;
+the two printed side by side. (2) x5 stays a count; no build. (3) row 6804 taken as counted; bar 5 not reworded. (4) the rough
+brows' count by place stands as the next step (DONE: jobs 1249, 1250, 1251; ROUGH_BROWS_ONE_BUILD_WORDS_BARS_FORECAST.md, its
+last five sections). (5) this list, then begin the first step that is a read in memory. (6) one mail, misses first, by about
+7:20 AM MT; at once on a red not forecast. Also: restate the 6:04 AM mail (its misses and its question) in at most six lines.
+
+The three NOT MET lines with the most seat px over 3 mm at 26.3 on the standing pair (each by its own reader and box, so
+not one measure; MEASURED on standing, the rest BY COUNT in memory):
+1. ROUGH BROWS. Standing: his nearer over 3 mm 986 and 603 px. Held: rule s2 (job 1251) BY COUNT: 525 and 402 px; the line over
+   1 mm under standing by 56; 48 px at 26.3 and 66; 190 at 13.3; bar 3 705 and 409 (bars 790, 448); no bar red of 1, 2, 3, 4,
+   6's counted lines. It puts three points past his front by 0.49, 0.98, 0.79 mm, and it is fitted to its own line.
+   Cheapest next step, a read in memory: s2's moves as float32 holds them and bar 5 by the two by-part readers (job 1253).
+   Cost: about 210 s (job 1083 took 205 s); 0 MB on /; under 5 MB on /dev/shm. Forecast: in the section of the brows page.
+   After it only the lead's word is left: whether a point past his front is toward his file, and the ONE scratch build.
+2. ROUGH HAIRLINE. Standing: ours nearer over 3 mm 554 px, his nearer 1,187 px. Held: x5 (job 1245) BY COUNT meets the line on
+   its four reads (under standing by 231; 249; 142; 42) and the five bars, one cell of bar 5 AT its bar; on two further reads
+   it tells little (job 1247). Cheapest next step: the lead's word on x5; then ONE job: the scratch write, the five bars and
+   the line on the file. Cost: about 155 s (as job 1242); 0 MB on /; about 4 MB on /dev/shm. Forecast: the file reads as the
+   count (the count is made from the float32 record); the risk is the one cell at its bar and 42 px of room.
+   No read in memory is left on it.
+3. FILM BROWS. Standing: his nearer over 3 mm 322 and 187 px. Held: rule N at 0.8 BY COUNT 356 and 68 cells (bars 357, 70),
+   bar 5 as on b4 with row 6804 beside it (0.2378 mm over the box, counted). B6176 (4): no build, no third trial on those
+   counts. Cheapest next step, a read in memory: the count by place (the tool of job 1249 with --in the film) to say whether
+   any rule holds more room than 1 and 2 cells. Cost: UNKNOWN until its first run; my guess 300 to 500 s (the film's draw has
+   15,756 rows against 6,677); 0 MB on /. Forecast: none of which rule; no film byte changes for it (B5784) and no build
+   comes of it without the lead's word.
