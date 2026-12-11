@@ -1,0 +1,145 @@
+######## r23.wk1.out
+== R2, R3 as worded: wk1's hold still against 695d329a's kept still (bfcfbb06)
+corner points px: pictureRight 909.9,531.1 pictureLeft 759.0,547.0; trial file the same points 909.9,531.1 | 759.0,547.0
+px differing by more than Lum 8: 54 in the whole still; farther than 60 px from both corner points: 0
+   pictureRight: within 60 px 0; in the box 0 (of 60 px); outside the box 0; lighter 0, darker 0; largest rise 0.0, largest fall 0.0; farthest such px 0.0 px from the corner point
+   pictureLeft: within 60 px 54; in the box 22 (of 60 px); outside the box 32; lighter 52, darker 2; largest rise 35.3, largest fall -10.3; farthest such px 15.6 px from the corner point
+px differing by more than Lum 4: 288 in the whole still; farther than 60 px from both corner points: 0
+   pictureRight: within 60 px 0; in the box 0 (of 60 px); outside the box 0; lighter 0, darker 0; largest rise 0.0, largest fall 0.0; farthest such px 0.0 px from the corner point
+== beside, no bar: wk1's hold still against wr2's of the same run
+corner points px: pictureRight 909.9,531.1 pictureLeft 759.0,547.0; trial file the same points 909.9,531.1 | 759.0,547.0
+px differing by more than Lum 8: 48 in the whole still; farther than 60 px from both corner points: 0
+   pictureRight: within 60 px 0; in the box 0 (of 60 px); outside the box 0; lighter 0, darker 0; largest rise 0.0, largest fall 0.0; farthest such px 0.0 px from the corner point
+   pictureLeft: within 60 px 48; in the box 18 (of 60 px); outside the box 30; lighter 48, darker 0; largest rise 10.4, largest fall -0.9; farthest such px 15.6 px from the corner point
+px differing by more than Lum 4: 280 in the whole still; farther than 60 px from both corner points: 0
+   pictureRight: within 60 px 0; in the box 0 (of 60 px); outside the box 0; lighter 0, darker 0; largest rise 0.0, largest fall 0.0; farthest such px 0.0 px from the corner point
+######## r9.wk1.out
+== R9 as worded: wk1's hold still against 695d329a's kept still
+pictureRight: corner point px 909.9,531.1; box x 904 to 913, y 530 to 535
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1007 px, Lum least 19.5, median 27.0, most 38.6; level 27.0, margin 19.1, ceiling 46.1; wall px over the ceiling on this still: 0  GREEN
+pictureLeft: corner point px 759.0,547.0; box x 756 to 765, y 546 to 551
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1199 px, Lum least 18.3, median 28.2, most 39.9; level 28.2, margin 21.6, ceiling 49.9; wall px over the ceiling on this still: 0  GREEN
+R9: GREEN
+######## e.wk1.out
+wk1 against base, hold_seat26.3: px that differ 588; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 27
+twb against base, hold_seat26.3: px that differ 0; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 0
+wk1 against base, hold_seat70: px that differ 68; outside the box [660, 341, 980, 559]: 0; greatest step in a channel 25
+wk1 against base, laugh_seat26.3: px that differ 841; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 28
+wk1 against base, laugh_seat70: px that differ 101; outside the box [660, 341, 980, 559]: 0; greatest step in a channel 26
+wk1 against base, spoken_seat26.3: px that differ 197; outside the box [642, 443, 962, 661]: 0; greatest step in a channel 16
+######## f.out
+pipeline.mouth.bytes: base 1 passed, 3 failed of 4; trial 1 passed, 3 failed of 4; green on the base and red on the trial: 0; red on the base and green on the trial: 0
+   red on both, the message differs: json holds it donnie rough: built again from the head pair of 708fd212, the sha256 is the record's and the landed file's :: base AssertionError: what the tool writes for donnie rough: expected '89529eaad8773f2ff2d5c718315e97fdc1afe…' to be '695d329a66214251ee7bea1022577c12644bd…' // Object.is equality :: trial AssertionError: what the tool writes for donnie rough: expected '87
+scene.donnie.mouth-inside: base 15 passed, 1 failed of 16; trial 15 passed, 1 failed of 16; green on the base and red on the trial: 0; red on the base and green on the trial: 0
+scene.donnie.mouth-tone: base 4 passed, 0 failed of 4; trial 4 passed, 0 failed of 4; green on the base and red on the trial: 0; red on the base and green on the trial: 0
+bar (f): rows green on the base and red on the trial, in all: 0
+######## pg.out
+rows: wr2 15, wk1 15; names in the same order: True
+wr2 red [1, 2, 4, 5, 7, 8, 9, 10, 11, 14] green [3, 6, 12, 13, 15]
+wk1 red [1, 2, 4, 5, 7, 8, 9, 10, 11, 14] green [3, 6, 12, 13, 15]
+PG: green on wr2 and red on wk1: []
+######## far.wk1.out
+rough tick 40: dots 6 at 503,400 504,404 505,409 506,413 507,418 508,422
+rough tick 71: dots 1 at 448,358
+rough tick 100: dots 4 at 618,424 502,454 511,455 520,456
+rough tick 125: dots 2 at 690,365 617,419
+rough 879c485b, tick 40: before the skin's front 0 px, near class 0 px; px named in the line 0
+rough 879c485b, tick 71: before the skin's front 1 px, near class 1 px; px named in the line 1
+   triangle 11811 (a sliver of the band by t2_band.py): 1 px, x 445 to 445, y 362 to 362, the skin 1.15 to 1.15 mm behind
+rough 879c485b, tick 100: before the skin's front 0 px, near class 0 px; px named in the line 0
+rough 879c485b, tick 125: before the skin's front 0 px, near class 0 px; px named in the line 0
+######## g.wk1.out
+trial against the base: points that differ at rest: []; by (mm) ; the triangles' lists the same: True; the shapes' steps the same: True
+near, the spoken eye (A6.79frame171 at 26.3), by files, the box 642,443 to 962,661 at 64 places a px: A (skin on the base, not skin in the trial) 0 px, 0 places; B (not skin on the base, skin in the trial) 0 px
+   A px: none
+   B px: none
+far tick 40, by files: class px in the box: base 0, trial 0 (new against the base 0); of the row's own 0 class px my rule finds on the base 0, on the trial 0
+far tick 71, by files: class px in the box: base 46, trial 46 (new against the base 0); of the row's own 15 class px my rule finds on the base 15, on the trial 15
+far tick 100, by files: class px in the box: base 32, trial 32 (new against the base 0); of the row's own 7 class px my rule finds on the base 7, on the trial 7
+far tick 125, by files: class px in the box: base 0, trial 0 (new against the base 0); of the row's own 0 class px my rule finds on the base 0, on the trial 0
+the stills (1600, 900) px: px that differ 197; in the box 197: ON SKIN 0, on the rim 23, no skin 174; outside the box 0
+   788,560 rim (largest step 1); 789,560 rim (largest step 1); 787,561 rim (largest step 2); 788,561 rim (largest step 4); 789,561 no skin (largest step 2); 790,561 no skin (largest step 1); 786,562 rim (largest step 4); 787,562 no skin (largest step 6); 788,562 no skin (largest step 5); 789,562 no skin (largest step 4); 790,562 no skin (largest step 2); 791,562 no skin (largest step 1); 785,563 rim (largest step 6); 786,563 no skin (largest step 8); 787,563 no skin (largest step 6); 788,563 no skin (largest step 5); 789,563 no skin (largest step 3); 790,563 no skin (largest step 2); 791,563 no skin (largest step 1); 784,564 rim (largest step 4); 785,564 no skin (largest step 10); 786,564 no skin (largest step 8); 787,564 no skin (largest step 7); 788,564 no skin (largest step 5); 789,564 no skin (largest step 4); 790,564 no skin (largest step 2); 791,564 no skin (largest step 1); 784,565 rim (largest step 4); 785,565 no skin (largest step 10); 786,565 no skin (largest step 9); 787,565 no skin (largest step 7); 788,565 no skin (largest step 6); 789,565 no skin (largest step 4); 790,565 no skin (largest step 3); 791,565 no skin (largest step 2); 784,566 rim (largest step 7); 785,566
+BAR (g): MET (0 px that differ are ON SKIN)
+######## pit.wk1.out
+rough. the eye: laughHold_k60 at 26.3. second file against the first: points 6785 and 6785, triangles 11840 and 11840; points that differ at rest: []; the triangles' lists the same: True
+first file: the loop: 37 skin points with a copy in the piece (35 copies). the corners: the picture's right, point 2850 at px 909.9, 531.1; the picture's left, point 2808 at px 759.0, 547.0
+second file: the loop: 37 skin points with a copy in the piece (35 copies). the corners: the picture's right, point 2850 at px 909.9, 531.1; the picture's left, point 2808 at px 759.0, 547.0
+
+THE PICTURE'S RIGHT corner, rough: the box (from the first file's corner) x 904 to 913, y 530 to 535 (60 px)
+  first file: px by the head draw's nearest triangle at the px's middle: skin 60; under Lum 40: 8 px; of them on the piece: 0 (mean Lum 0.0); the box's least Lum 1.1
+     909,530 Lum 8.8: triangle 3907 (skin), 1.148 m from the eye; of 64 places: 3907: 58; 1187: 6
+     910,530 Lum 3.3: triangle 3907 (skin), 1.148 m from the eye; of 64 places: 3907: 34; 1187: 30
+     911,530 Lum 2.6: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 56; 3907: 8
+     912,530 Lum 1.3: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 64
+     913,530 Lum 1.1: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 64
+     911,531 Lum 39.2: triangle 3907 (skin), 1.150 m from the eye; of 64 places: 3907: 42; 1186: 22
+     912,531 Lum 10.4: triangle 3907 (skin), 1.150 m from the eye; of 64 places: 3907: 35; 1187: 18; 1186: 11
+     913,531 Lum 4.0: triangle 1187 (skin), 1.150 m from the eye; of 64 places: 1187: 43; 3907: 20; 1186: 1
+     triangle 3907: 4 dark px; points [596, 691, 690], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+     triangle 1187: 4 dark px; points [640, 691, 596], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+  second file: px by the head draw's nearest triangle at the px's middle: skin 60; under Lum 40: 8 px; of them on the piece: 0 (mean Lum 0.0); the box's least Lum 1.1
+     909,530 Lum 8.8: triangle 3907 (skin), 1.148 m from the eye; of 64 places: 3907: 58; 1187: 6
+     910,530 Lum 3.3: triangle 3907 (skin), 1.148 m from the eye; of 64 places: 3907: 34; 1187: 30
+     911,530 Lum 2.6: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 56; 3907: 8
+     912,530 Lum 1.3: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 64
+     913,530 Lum 1.1: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 64
+     911,531 Lum 39.2: triangle 3907 (skin), 1.150 m from the eye; of 64 places: 3907: 42; 1186: 22
+     912,531 Lum 10.4: triangle 3907 (skin), 1.150 m from the eye; of 64 places: 3907: 35; 1187: 18; 1186: 11
+     913,531 Lum 4.0: triangle 1187 (skin), 1.150 m from the eye; of 64 places: 1187: 43; 3907: 20; 1186: 1
+     triangle 3907: 4 dark px; points [596, 691, 690], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+     triangle 1187: 4 dark px; points [640, 691, 596], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+  the second file against the first, px by px in this box: 0 px change their triangle or their Lum
+
+THE PICTURE'S LEFT corner, rough: the box (from the first file's corner) x 756 to 765, y 546 to 551 (60 px)
+  first file: px by the head draw's nearest triangle at the px's middle: hollow 20, skin 40; under Lum 40: 19 px; of them on the piece: 19 (mean Lum 31.7); the box's least Lum 31.5
+     762,546 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.179 m from the eye; of 64 places: 11761: 64
+     763,546 Lum 31.8: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,546 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,546 Lum 31.5: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     762,547 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 63; 3769: 1
+     763,547 Lum 31.8: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,547 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,547 Lum 31.5: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     763,548 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,548 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,548 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     763,549 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,549 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,549 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     763,550 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 54; 5768: 10
+     764,550 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,550 Lum 31.5: triangle 11761 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 11761: 64
+     764,551 Lum 31.8: triangle 11764 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 11764: 40; 11761: 24
+     765,551 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 11761: 48; 11764: 16
+     triangle 11761: 18 dark px; points [6727, 6728, 6742], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+     triangle 11764: 1 dark px; points [6728, 6743, 6742], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+  second file: px by the head draw's nearest triangle at the px's middle: hollow 20, skin 40; under Lum 40: 2 px; of them on the piece: 2 (mean Lum 39.4); the box's least Lum 39.3
+     765,546 Lum 39.3: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,547 Lum 39.5: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     triangle 11761: 2 dark px; points [6727, 6728, 6742], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+  the second file against the first, px by px in this box: 23 px change their triangle or their Lum:
+     761,546: triangle 3769 (skin) to 3769 (skin), Lum 62.0 to 66.2
+     762,546: triangle 11761 (hollow) to 11761 (hollow), Lum 31.7 to 41.0, dark on the first alone
+     763,546: triangle 11761 (hollow) to 11761 (hollow), Lum 31.8 to 40.7, dark on the first alone
+     764,546: triangle 11761 (hollow) to 11761 (hollow), Lum 31.7 to 40.3, dark on the first alone
+     765,546: triangle 11761 (hollow) to 11761 (hollow), Lum 31.5 to 39.3
+     762,547: triangle 11761 (hollow) to 11761 (hollow), Lum 31.7 to 41.2, dark on the first alone
+     763,547: triangle 11761 (hollow) to 11761 (hollow), Lum 31.8 to 41.0, dark on the first alone
+     764,547: triangle 11761 (hollow) to 11761 (hollow), Lum 31.7 to 40.5, dark on the first alone
+     765,547: triangle 11761 (hollow) to 11761 (hollow), Lum 31.5 to 39.5
+     762,548: triangle 11761 (hollow) to 11761 (hollow), Lum 57.5 to 63.6
+     763,548: triangle 11761 (hollow) to 11761 (hollow), Lum 31.7 to 41.0, dark on the first alone
+     764,548: triangle 11761 (hollow) to 11761 (hollow), Lum 31.7 to 40.7, dark on the first alone
+     765,548: triangle 11761 (hollow) to 11761 (hollow), Lum 31.6 to 40.5, dark on the first alone
+     762,549: triangle 5768 (skin) to 5768 (skin), Lum 70.2 to 74.4
+     763,549: triangle 11761 (hollow) to 11761 (hollow), Lum 31.7 to 41.9, dark on the first alone
+     764,549: triangle 11761 (hollow) to 11761 (hollow), Lum 31.7 to 41.0, dark on the first alone
+     765,549: triangle 11761 (hollow) to 11761 (hollow), Lum 31.6 to 40.7, dark on the first alone
+     763,550: triangle 11761 (hollow) to 11761 (hollow), Lum 31.7 to 42.1, dark on the first alone
+     764,550: triangle 11761 (hollow) to 11761 (hollow), Lum 31.6 to 41.2, dark on the first alone
+     765,550: triangle 11761 (hollow) to 11761 (hollow), Lum 31.5 to 40.7, dark on the first alone
+     763,551: triangle 5768 (skin) to 5768 (skin), Lum 119.5 to 121.2
+     764,551: triangle 11764 (hollow) to 11764 (hollow), Lum 31.8 to 42.2, dark on the first alone
+     765,551: triangle 11761 (hollow) to 11761 (hollow), Lum 31.6 to 41.0, dark on the first alone
