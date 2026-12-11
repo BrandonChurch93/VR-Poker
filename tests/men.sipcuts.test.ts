@@ -244,7 +244,8 @@ describe("a sip cut by another action: how late the action is (the drawer walked
     // the scratch now: 22 for those cuts, and the 18-step row carries the NOT MET mark for Vince with 22 printed."
     // (His way of 22 thinned to 18 by strides of two clip steps drew right-wrist steps to 107.1 mm, MEASURED in
     // tests/men.moneyhand.)
-    (who.who === "Vince" ? it.fails : it)(`${who.who === "Vince" ? "NOT MET (B2906), 22 drawn steps: " : ""}${who.who}: the cutter's clip is first drawn at most ${LATE_MOST_STEPS} drawn steps after the cut (B2623 (1)(b))`, () => {
+    // THE MARK STRUCK (B5997 (3)(b), Dec 10, 2026: the mark is struck; the row read green three times alone, said in the commit): his row no longer reads over 18.
+    it(`${who.who}: the cutter's clip is first drawn at most ${LATE_MOST_STEPS} drawn steps after the cut (B2623 (1)(b))`, () => {
       const r = lateOf(who.played);
       expect(`${r.most} drawn steps (${r.mostAt})`).toBe(`${Math.min(r.most, LATE_MOST_STEPS)} drawn steps (${r.mostAt})`);
     });
