@@ -2,7 +2,7 @@
 
 SCRATCH trial, not a mend: named, offered and placed to no one; no bar moved, reworded or called MET.
 Trial 30f88308d6ec620951c1b4265496fe3120f8d5ed on agent/blender-table-trial-flare91, over the forecast
-7541883a, base e6404835. src/scenes/table/serve-list.ts (16 lines in, 4 changed) and serve-places.json remade
+7541883a, base e6404835. src/scenes/table/serve-list.ts (22 lines in, 6 out) and serve-places.json remade
 by it. All MEASURED, from the clean commit, one process at a time. Headset: UNKNOWN.
 
 | what | forecast | measured |
@@ -26,7 +26,8 @@ Of the 24 printed lines of those eight files, against e6404835's group log, 5 di
   on the felt both times.
 - tests/table.bought.spread, the most places a tick can look at: whiskey_bottle 9 (10), hairspray 19 (18),
   tonic 16 (17); the count allowed, 20, is not passed.
-- the worst tick of a serve, ms: a timing line, 0.52 to 0.76 ms both runs; read beside nothing.
+- the worst tick of a serve, ms: a timing line, 0.52 to 0.76 ms both runs; this run read beside my file work
+  (a note written and pushed).
 
 ## Not in this read
 
