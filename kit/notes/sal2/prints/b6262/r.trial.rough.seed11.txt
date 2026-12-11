@@ -1,0 +1,16 @@
+KEYS' PART AGAINST HIS MONEY rough, seed 11: keys_lost 39781, "take the keys" 39824 to 39852 as the world names it, its written length 72 ticks, 85 ticks read (ages 0 to 84); his money on the table at the most 27 pieces; (f) bone-ticks under the top of his money 0, no age; the least height of a bone over the top of the money at its place 74.2 mm (little_3_R at age 72); (g) the hand's drawn points 437 (sal_body 437); point-ticks inside a piece 0, no age, the deepest 0.0 mm (none)
+KEYS' PART AGAINST EVERY PILE rough, seed 11: keys_lost 39781, "take the keys" 39824 to 39852 as the world names it, its written length 72 ticks, 85 ticks read (ages 0 to 84); piles' pieces on the table at the most 92; (j) the hand's drawn points 437; point-ticks inside a piece 0, no age, the deepest 0.0 mm (none); PRINTED, no bar: by owner none; by piece none
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 11: keys_lost 39781, "take the keys" 39824 to 39852, 41 ticks read; the joint's largest step in a tick 466.1 mm (age 12); over 60 mm on 4 ticks (ages 4, 8, 12, 40)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 11: keys_lost 39781, "take the keys" 39824 to 39852, 41 ticks read; under the felt inside the table's edge (600 mm) on no tick
+ ❯  unit  tests/zz.b6262.rows.test.ts (40 tests | 1 failed | 36 skipped) 27498ms
+     ✓ rough: night.first, seed 11: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece of it  10447ms
+     ✓ rough: night.first, seed 11: (j) no point of the drawn hand inside a piece of any pile on the table, whoever's  8858ms
+     × rough: night.first, seed 11: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part 8191ms
+     ✓ rough: night.first, seed 11: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: (h) the joint's largest step in a tick: expected 0.4660651562128052 to be less than or equal to 0.060001
+ ❯ tests/zz.b6262.rows.test.ts:527:68
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 36 skipped (40)
+T rough seed 11 form trial: SUM pieces none || bone-ticks under the top of his money 0, no age
+T rough seed 11 form trial: ROWS keys_lost 39781, part 39824 to 39852 (+12) | (f) bone-ticks under the top of his money 0, no age | (g) point-ticks inside his own money 0, no age, deepest 0.0 | (j) point-ticks inside any pile 0, no age, deepest 0.0 | (h) the elbow's largest step in a tick 466.1 (age 12); over 60 mm on 4 ticks (ages 4, 8, 12, 40); largest after age 56 0.0 (age -1) | (i) under the felt inside the edge on 0 ticks (ages ); the joint's lowest inside the edge 54.9 (age 36)

@@ -2334,6 +2334,130 @@ NOT TOUCHED by w 1: the film's points inside the roll on the carry (ages 48 to 5
 UNKNOWN: row (i) under w 1; rows (f), (g), (j) as the tests would read them (this read prints, it runs no row); the ticks'
 sound and the keys' drop; other nights. NOT BUILT: W1-A in keys.ts, on any branch. No trial opened (B6194, B6211).
 
+## 41. B6262 (3), (4): W1-A AS A SCRATCH TRIAL IN keys.ts ALONE: the rows by their own tests, today beside the trial (written Dec 11, 2026)
+
+Nothing named, offered or laid; nothing to the joiner or the clerk; no bar moved or reworded. Row (h) is NOT MET by name whatever
+this prints. The other men's money at the touch and the film's points on the carry are listed, not mended. The arm's skin under
+the felt's top stays found and unmended by name.
+
+### 41.1 What stands where
+- Words and forecast first: debd1394 (kit/notes/sal2/WORDS.b6262-3-way-home-trial.md), pushed 7:58 AM MT, before any run.
+- MEASURED (`git log --format='%h %s' 6a6963ec -- src/scenes/sal/built/keys.ts`): keys.ts is mine by git log (added 6d94b5d7; then
+  8c675a58, d04e2bfe, 65ae1d7d, f1974b82, a484f8f5, each a sal2 commit by its subject).
+- DEFAULT TAKEN: my branch of record (agent/sal2-wrist-trial, ff16c96a) holds no keys.ts and none of rows (f) to (j) (MEASURED:
+  `git ls-tree ff16c96a src/scenes/sal/built/`), so the trial stands on 6a6963ec, where they stand, as the grip trial did.
+- Trial commit aa4aa584d973faf96d8478899c2ad6abeda3b64c, branch agent/sal2-way-home-trial (its own, read back SAME). One file:
+  src/scenes/sal/built/keys.ts, 11 lines added, 1 taken out, in `keysPlanAt` alone. `keysHoldAt` and every constant of today stand.
+- MEASURED: `npx tsc --noEmit` on aa4aa584 with keysend.ts of 7ed25e2f laid: exit 0 (7:59 AM MT).
+- Runner and scratch prints: 6017d295 (scratch/b6262/) on agent/sal2-scratch-b6135-print. The rows' own tests were read from a copy
+  of tests/scene.sal.keys-part.test.ts of 6a6963ec in the working tree alone, its two lists of nights set to 3, 7, 11, 12 and no
+  other line changed (rows (h), (i) stand on nights 3 and 7 alone), by
+  `npx vitest run tests/zz.b6262.rows.test.ts --project unit -t "<tier>: night.first, seed <n>: \((f|j|h|i)\)"`.
+
+### 41.2 MEASURED, twelve runs, one at a time, 7:58 to 8:13 AM MT; disk 1,599 MB before, low 1,585, 1,599 after; tree status 0 after each
+Every run's rows process exit 1 (row (h) is red on every run in both forms). The scratch sums' process exit 0 on every run.
+| run | form | (f) bone-ticks | (g) own money point-ticks (ages; deepest mm) | (j) every pile point-ticks (ages; deepest mm) | (f)+(g) | (j) | (h) by the row: ticks read; largest step mm (age); ticks over 60 | (h) | (i) by the row | (i) | scratch sums, ages 1 to 96: ticks over 60; largest step after 56 mm (age) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| rough 11 | today | 4 | 16 (ages 64 to 67 (4 ticks); 7.6) | 16 (ages 64 to 67 (4 ticks); 7.6) | RED | RED | 41; 466.1 (12); 4: 4, 8, 12, 40 | RED | no tick | green | 9; 121.8 (84) |
+| rough 11 | trial | 0 | 0 (no age; 0.0) | 0 (no age; 0.0) | green | green | 41; 466.1 (12); 4: 4, 8, 12, 40 | RED | no tick | green | 9; 130.9 (80) |
+| rough 12 | today | 0 | 8 (ages 64 to 67 (4 ticks); 6.2) | 82 (ages 24 to 67 (9 ticks); 6.2) | RED | RED | 85; 216.4 (84); 14: 4, 8, 12, 16, 20, 24, 36, 40, 44, 48, 72, 76, 80, 84 | RED | no tick | green | 14; 216.4 (84) |
+| rough 12 | trial | 0 | 0 (no age; 0.0) | 74 (ages 24 to 32 (5 ticks); 2.9) | green | RED | 85; 213.1 (84); 13: 4, 8, 12, 16, 20, 24, 36, 40, 44, 48, 76, 80, 84 | RED | no tick | green | 13; 213.1 (84) |
+| rough 3 | today | 0 | 0 (no age; 0.0) | 26 (ages 24 to 25 (2 ticks); 3.0) | green | RED | 85; 178.7 (12); 13: 4, 8, 12, 16, 20, 24, 36, 40, 44, 48, 76, 80, 84 | RED | no tick | green | 13; 113.5 (84) |
+| rough 3 | trial | 0 | 0 (no age; 0.0) | 26 (ages 24 to 25 (2 ticks); 3.0) | green | RED | 85; 178.7 (12); 13: 4, 8, 12, 16, 20, 24, 36, 40, 44, 48, 76, 80, 84 | RED | no tick | green | 13; 125.5 (80) |
+| rough 7 | today | 0 | 4 (ages 4 to 7 (4 ticks); 0.3) | 48 (ages 4 to 27 (8 ticks); 2.1) | RED | RED | 85; 218.5 (4); 10: 4, 8, 12, 16, 40, 44, 48, 76, 80, 84 | RED | no tick | green | 10; 104.9 (84) |
+| rough 7 | trial | 0 | 4 (ages 4 to 7 (4 ticks); 0.3) | 48 (ages 4 to 27 (8 ticks); 2.1) | RED | RED | 85; 218.5 (4); 10: 4, 8, 12, 16, 40, 44, 48, 76, 80, 84 | RED | no tick | green | 10; 120.2 (80) |
+| film 11 | today | 4 | 72 (ages 48 to 67 (8 ticks); 10.7) | 72 (ages 48 to 67 (8 ticks); 10.7) | RED | RED | 41; 466.1 (12); 4: 4, 8, 12, 40 | RED | no tick | green | 9; 121.8 (84) |
+| film 11 | trial | 0 | 12 (ages 48 to 51 (4 ticks); 3.1) | 12 (ages 48 to 51 (4 ticks); 3.1) | RED | RED | 41; 466.1 (12); 4: 4, 8, 12, 40 | RED | no tick | green | 9; 130.9 (80) |
+| film 12 | today | 0 | 56 (ages 48 to 67 (8 ticks); 6.6) | 197 (ages 24 to 67 (13 ticks); 6.6) | RED | RED | 85; 216.4 (84); 14: 4, 8, 12, 16, 20, 24, 36, 40, 44, 48, 72, 76, 80, 84 | RED | no tick | green | 14; 216.4 (84) |
+| film 12 | trial | 0 | 12 (ages 48 to 51 (4 ticks); 5.5) | 153 (ages 24 to 51 (9 ticks); 5.5) | RED | RED | 85; 213.1 (84); 13: 4, 8, 12, 16, 20, 24, 36, 40, 44, 48, 76, 80, 84 | RED | no tick | green | 13; 213.1 (84) |
+
+By the pieces (the rows' own print, no bar): rough 11 today roll.Sal.0 16; trial none. Rough 12 today stack.You.19 (Vince's) 12,
+stack.Vince.7 62, roll.Sal.0 8; trial the first two alone, 74. Rough 3 both forms stack.Donnie.3 26. Rough 7 both forms
+stack.You.5 (Sal's) 4 on ages 4 to 7, stack.You.3 (Donnie's) 4, stack.Sal.20 (Donnie's) 40. Film 11 today roll.Sal.0 72 (ages 48
+to 67); trial 12 (ages 48 to 51). Film 12 today stack.You.19 27, stack.Vince.7 114, roll.Sal.0 56; trial 27, 114, 12.
+
+What turned, by the tests' own marks:
+- (f)+(g): rough 11 and rough 12 RED today, green on the trial. Rough 3 green in both. Rough 7 RED in both (4 points, the way in,
+  0.3 mm). Film 11 and film 12 RED in both: 72 to 12 and 56 to 12 (the carry, ages 48 to 51, 3.1 and 5.5 mm).
+- (j): rough 11 RED today, green on the trial. The other five RED in both forms.
+- (h): RED on all twelve. NOT MET by name. On no run does the row's largest step change but night 12 (216.4 to 213.1, age 84).
+- (i): green on all twelve; no tick under the felt inside the table's edge.
+- No row turned from green to red.
+- The elbow's largest step after age 56 (scratch sums, by tick): night 11 121.8 to 130.9 (+9.1); night 12 216.4 to 213.1 (-3.3);
+  night 3 113.5 to 125.5 (+12.0); night 7 104.9 to 120.2 (+15.3). As B6262 (2) says and no further. Its ticks over 60 after age 56:
+  3 on every trial run; today 3, 4, 3, 3 (nights 11, 12, 3, 7).
+
+### 41.3 Misses against the forecast of debd1394
+1. Row (h) on night 11, both forms, rough and film: I forecast 9 ticks over 60; the row prints 4 (ages 4, 8, 12, 40) and "41 ticks
+   read". MEASURED: on night 11 the world names "take the keys" 39824 to 39852, 28 ticks, and rows (h) and (i) read to the world's
+   last tick + 12, so on that night they read ages 0 to 40 and NOT the way home. Rows (f), (g), (j) read 85 ticks by the written
+   length (B6042 (6)). So on night 11 rows (h), (i) cannot see this trial at all; on nights 12, 3, 7 they read 85 ticks.
+2. The four rough nights' ticks over 60 by the row: I forecast 46 and 45; the row prints 41 and 40 (the same cause). By the scratch
+   sums on ages 1 to 96 they are 46 and 45.
+3. Rough 7, the row's largest step: forecast 218.6, printed 218.5.
+4. My own slip: the scratch sums' first form stopped at the world's last tick + 12 too, so three runs (rough 11 both forms, rough 12
+   today) printed nothing after age 40 or 84; mended in the scratch file at 8:01 AM and those three read again at 8:13 AM (sums alone).
+5. Run times: rough 3 took 104 and 106 s; my forecast summed to 106 at the most.
+
+### 41.4 MEASURED: the scan for unread nights (engine alone, 6a6963ec + keysend.ts laid), 8:14:07 to 8:19:00 AM MT, exit 0, low 1,587
+`npx vitest run tests/zz.b6262.n.test.ts --project unit`: seeds 13 to 28 read; keys_lost with "take the keys" begun within 40 ticks
+on 13, 21, 26, 28 (keys_lost at ticks 50592, 37095, 23971, 33092). Seeds 14, 16, 27 show keys_lost (27940, 127781, 27738) and no
+"take the keys" within the 40 ticks my scan reads after it: whether he takes them later on those nights is UNKNOWN. Seeds 15, 17 to
+20, 22 to 25 end with no keys_lost. MISS: I forecast under 3 minutes; it took 4 minutes 53 s.
+
+### 41.5 MEASURED: four nights not read before (13, 21, 26, 28), rough, both forms, eight runs, 8:19 to 8:25 AM MT; disk 1,599 before, low 1,585, 1,599 after; tree status 0 after each
+The rows' own code with its two lists of nights set to 13, 21, 26, 28. Every rows process exit 1; every sums process exit 0.
+| run | form | (f) bone-ticks | (g) own money point-ticks (ages; deepest mm) | (j) every pile point-ticks (ages; deepest mm) | (f)+(g) | (j) | (h) by the row: ticks read; largest step mm (age); ticks over 60 | (h) | (i) by the row | (i) | scratch sums, ages 1 to 96: ticks over 60; largest step after 56 mm (age) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| rough 13 | today | 0 | 0 (no age; 0.0) | 70 (ages 20 to 27 (8 ticks); 2.0) | green | RED | 85; 210.1 (16); 8: 8, 12, 16, 20, 24, 40, 44, 48 | RED | no tick | green | 8; 53.9 (76) |
+| rough 13 | trial | 0 | 0 (no age; 0.0) | 70 (ages 20 to 27 (8 ticks); 2.0) | green | RED | 85; 210.1 (16); 10: 8, 12, 16, 20, 24, 40, 44, 48, 76, 80 | RED | no tick | green | 10; 81.7 (80) |
+| rough 21 | today | 0 | 0 (no age; 0.0) | 48 (ages 24 to 27 (4 ticks); 2.6) | green | RED | 85; 211.7 (16); 11: 12, 16, 20, 24, 36, 40, 44, 48, 76, 80, 84 | RED | 24 ticks (ages 12, 13, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39), the lowest 42.6 mm under at age 24 | RED | 11; 78.2 (84) |
+| rough 21 | trial | 0 | 0 (no age; 0.0) | 48 (ages 24 to 27 (4 ticks); 2.6) | green | RED | 85; 211.7 (16); 11: 12, 16, 20, 24, 36, 40, 44, 48, 76, 80, 84 | RED | 24 ticks (ages 12, 13, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39), the lowest 42.6 mm under at age 24 | RED | 11; 102.3 (80) |
+| rough 26 | today | 4 | 16 (ages 64 to 67 (4 ticks); 9.4) | 82 (ages 24 to 67 (9 ticks); 9.4) | RED | RED | 85; 154.6 (16); 12: 4, 8, 12, 16, 20, 24, 40, 44, 48, 76, 80, 84 | RED | 4 ticks (ages 12, 13, 14, 15), the lowest 12.5 mm under at age 12 | RED | 12; 91.2 (84) |
+| rough 26 | trial | 0 | 0 (no age; 0.0) | 66 (ages 24 to 32 (5 ticks); 2.6) | green | RED | 85; 154.6 (16); 12: 4, 8, 12, 16, 20, 24, 40, 44, 48, 76, 80, 84 | RED | 4 ticks (ages 12, 13, 14, 15), the lowest 12.5 mm under at age 12 | RED | 12; 108.6 (80) |
+| rough 28 | today | 0 | 0 (no age; 0.0) | 92 (ages 24 to 31 (8 ticks); 2.6) | green | RED | 85; 177.3 (12); 13: 4, 8, 12, 16, 20, 24, 36, 40, 44, 48, 76, 80, 84 | RED | 4 ticks (ages 12, 13, 14, 15), the lowest 4.0 mm under at age 12 | RED | 13; 84.3 (84) |
+| rough 28 | trial | 0 | 0 (no age; 0.0) | 92 (ages 24 to 31 (8 ticks); 2.6) | green | RED | 85; 177.3 (12); 13: 4, 8, 12, 16, 20, 24, 36, 40, 44, 48, 76, 80, 84 | RED | 4 ticks (ages 12, 13, 14, 15), the lowest 4.0 mm under at age 12 | RED | 13; 107.0 (80) |
+
+By the pieces: night 13 both forms stack.Donnie.42 12, stack.Donnie.41 52, stack.You.18 6 (all Vince's, ages 20 to 27). Night 21 both
+forms stack.You.1 (Vince's) 48. Night 26 today stack.Vince.9 12, stack.You.15 54 (Donnie's), roll.Sal.0 16; trial the first two
+alone. Night 28 both forms stack.You.17 (Donnie's) 92.
+
+MISSES against the forecast of debd1394, first:
+1. Row (i) is RED on nights 21, 26 and 28 in BOTH forms with the same numbers (I forecast 0 on all four): the joint of his right
+   elbow under the felt inside the table's edge on 24 ticks (ages 12 to 15, 20 to 39; lowest 42.6 mm under, age 24), on 4 ticks
+   (ages 12 to 15; 12.5 mm under) and on 4 ticks (ages 12 to 15; 4.0 mm under). All on the reach and the carry, ages under 56,
+   where the two forms are one sum: today's join has it; the trial neither makes nor mends it. Mailed at once, 8:24 AM. Row (i)
+   stands on nights 3 and 7 alone, where it is green. A found fault by name, unmended.
+2. The elbow's largest step after age 56 grows on all four (I forecast three up, one down, none past 15.3 mm): night 13 53.9 to
+   81.7 (+27.8); night 21 78.2 to 102.3 (+24.1); night 26 91.2 to 108.6 (+17.4); night 28 84.3 to 107.0 (+22.7). On night 13 the
+   row's ticks over 60 grow from 8 to 10 (ages 76, 80: today's way home has no step over 60 there; the trial makes two). Mailed
+   at once, 8:21 AM. On nights 21, 26, 28 the row's ticks over 60 are the same in both forms (11, 12, 13).
+3. (g): I forecast today over 0 on two nights and the trial over 0 on one; it is one (night 26) and none.
+4. (j): I forecast over 0 on three nights in each form; it is all four in both (other men's piles at the touch).
+As forecast: (f) today over 0 on one night (26: 4 bone-ticks), trial 0 on four; (g) and (j) on the trial never over today; night
+26 (f)+(g) RED today, green on the trial; (h) RED on all eight, NOT MET by name.
+
+### 41.6 B6262 (6), on paper alone: what read would split the sleeve from the jacket (no run for it before the lead's word)
+The 7:35 AM tool's miss was that "the sleeve's copy first" (338 and 577 px) fell far under the jacket's own mesh (3,122 and 5,100 px),
+cause UNKNOWN. The read that would split them: one more film page on the same tick (night 7, age 8, tick 72524), the same two eyes
+and the same tool, drawn three times in the one page: (a) as it is; (b) with the jacket's, shirt's and buttons' triangles of the
+right arm (by the arm bones' weights, the same list the arm-skin read uses) not drawn; (c) with those alone drawn. Per pixel of the
+cut: which of (a)'s first-seen pixels are the body's skin in (b) and cloth in (c). That says, for each of the 592 and 1,012 in-body
+pixels, whether the eye meets cloth or skin first, with no copy pulled and no depth target changed. Cost, by the last page's
+measure: one film page of about 5.5 minutes (330.6 s MEASURED for two stills; three draws of two stills, about 8 minutes at the
+most), a dip of about 7 MB of disk while it runs (1,611 to 1,604 MEASURED), and about 12 MB more if the pictures are pushed.
+One process, no other run beside it. It turns no row and mends nothing.
+
+### 41.7 What this trial is, in one place
+- For it, MEASURED: on the three nights where his hand's points stand in his own roll after the let go (11, 12, 26; rough), the trial
+  takes them to 0 and (f)+(g) turns green; on film 11 and 12 it leaves the carry's 12 point-ticks.
+- Against it, MEASURED: the elbow's largest step on the way home grows on seven of eight nights, by 9.1 to 27.8 mm, and falls on one
+  (night 12, 3.3 mm); on night 13 it makes two steps over 60 mm where today has none. Row (h) is RED on every run in both forms.
+- Not touched by it, MEASURED: (j) stays RED on seven of eight nights on the trial (today on all eight) by other men's piles at the
+  touch; (g) on night 7's way in; the film's points on the carry; row (i) on nights 21, 26, 28.
+- UNKNOWN: any other night; seeds 14, 16, 27; the film on nights 3, 7, 13, 21, 26, 28; the browser files; every scene.sal.* and
+  world.sal.* file on the trial (none was run: the trial is named to no one).
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -2421,3 +2545,10 @@ steps later (W1-A, in the test's own function), no point of his hand is inside h
 12, rough and film (today 16, 8, 60, 44 point-ticks at ages 64 to 67); the hold's largest step falls (night 12: 60.3 to 55.7);
 the elbow's largest step grows 9.1 to 15.3 mm on nights 3, 7, 11. NOT TOUCHED by it: the film's ages 48 to 51 on the carry; the
 other men's piles at the touch. NOT BUILT: W1-A in keys.ts. UNKNOWN: row (i) under it.
+
+ADDED Dec 11 (section 41): W1-A AS A SCRATCH TRIAL (B6262 (3), (4)): aa4aa584 on agent/sal2-way-home-trial, keys.ts alone, named,
+offered and laid nowhere. By the rows' own tests on eight nights: (f)+(g) turns green on rough 11, 12, 26; (h) RED on every run in
+both forms, NOT MET by name; the elbow's largest step after age 56 grows 9.1 to 27.8 mm on seven nights and falls 3.3 on one.
+FOUND, UNMENDED, BY NAME: row (i) RED on nights 21, 26, 28 in both forms (the elbow's joint under the felt inside the table's edge
+on the reach and the carry, up to 42.6 mm under); rows (h) and (i) read 41 ticks on night 11 and not the way home. LISTED, NOT
+MENDED: other men's money at the touch (row (j), seven nights of eight); the film's points on the carry; night 7's way in.

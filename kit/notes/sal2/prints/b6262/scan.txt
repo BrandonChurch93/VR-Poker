@@ -1,0 +1,18 @@
+N  v4.1.12 /home/user/workspace/vr
+N seed 13: keys_lost 50592, "take the keys" since 50592, over false, tick 50592
+N seed 14: keys_lost 27940, "take the keys" since -1, over false, tick 27980
+N seed 15: keys_lost -1, "take the keys" since -1, over true, tick 110975
+N seed 16: keys_lost 127781, "take the keys" since -1, over false, tick 127821
+N seed 17: keys_lost -1, "take the keys" since -1, over true, tick 130343
+N seed 18: keys_lost -1, "take the keys" since -1, over true, tick 123085
+N seed 19: keys_lost -1, "take the keys" since -1, over true, tick 119484
+N seed 20: keys_lost -1, "take the keys" since -1, over true, tick 125084
+N seed 21: keys_lost 37095, "take the keys" since 37096, over false, tick 37096
+N seed 22: keys_lost -1, "take the keys" since -1, over true, tick 86406
+N seed 23: keys_lost -1, "take the keys" since -1, over true, tick 84152
+N seed 24: keys_lost -1, "take the keys" since -1, over true, tick 114484
+N seed 25: keys_lost -1, "take the keys" since -1, over true, tick 98259
+N seed 26: keys_lost 23971, "take the keys" since 23972, over false, tick 23972
+N seed 27: keys_lost 27738, "take the keys" since -1, over false, tick 27778
+N seed 28: keys_lost 33092, "take the keys" since 33092, over false, tick 33092
+N FOUND 13 (keys_lost 50592, take 50592); 21 (keys_lost 37095, take 37096); 26 (keys_lost 23971, take 23972); 28 (keys_lost 33092, take 33092) | not: 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 27

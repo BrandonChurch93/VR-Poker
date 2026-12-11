@@ -1,0 +1,20 @@
+KEYS' PART AGAINST HIS MONEY film, seed 11: keys_lost 39781, "take the keys" 39824 to 39852 as the world names it, its written length 72 ticks, 85 ticks read (ages 0 to 84); his money on the table at the most 27 pieces; (f) bone-ticks under the top of his money 0, no age; the least height of a bone over the top of the money at its place 74.2 mm (little_3_R at age 72); (g) the hand's drawn points 1088 (sal_body 935, sal_ring 153); point-ticks inside a piece 12, ages 48 to 51 (4 ticks), the deepest 3.1 mm (roll.Sal.0 at age 48)
+KEYS' PART AGAINST EVERY PILE film, seed 11: keys_lost 39781, "take the keys" 39824 to 39852 as the world names it, its written length 72 ticks, 85 ticks read (ages 0 to 84); piles' pieces on the table at the most 92; (j) the hand's drawn points 1088; point-ticks inside a piece 12, ages 48 to 51 (4 ticks), the deepest 3.1 mm (roll.Sal.0 at age 48); PRINTED, no bar: by owner Sal 12; by piece roll.Sal.0 (Sal) 12, ages 48 to 51
+KEYS' PART, HIS RIGHT ELBOW (h) film, seed 11: keys_lost 39781, "take the keys" 39824 to 39852, 41 ticks read; the joint's largest step in a tick 466.1 mm (age 12); over 60 mm on 4 ticks (ages 4, 8, 12, 40)
+KEYS' PART, HIS RIGHT ELBOW (i) film, seed 11: keys_lost 39781, "take the keys" 39824 to 39852, 41 ticks read; under the felt inside the table's edge (600 mm) on no tick
+ ❯  unit  tests/zz.b6262.rows.test.ts (40 tests | 3 failed | 36 skipped) 28513ms
+     × film: night.first, seed 11: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece of it 11039ms
+     × film: night.first, seed 11: (j) no point of the drawn hand inside a piece of any pile on the table, whoever's 9097ms
+     × film: night.first, seed 11: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part 8373ms
+     ✓ film: night.first, seed 11: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: (g) no point of the drawn hand inside a piece of his money: expected 12 to be +0 // Object.is equality
+ ❯ tests/zz.b6262.rows.test.ts:373:84
+AssertionError: (j) no point of the drawn hand inside a piece of any pile on the table: expected 12 to be +0 // Object.is equality
+ ❯ tests/zz.b6262.rows.test.ts:459:96
+AssertionError: (h) the joint's largest step in a tick: expected 0.4660651562128052 to be less than or equal to 0.060001
+ ❯ tests/zz.b6262.rows.test.ts:527:68
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed | 36 skipped (40)
+T film seed 11 form trial: SUM pieces roll.Sal.0 (Sal) 12, ages 48 to 51 (4 ticks), deepest 3.1 || bone-ticks under the top of his money 0, no age
+T film seed 11 form trial: ROWS keys_lost 39781, part 39824 to 39852 (+12) | (f) bone-ticks under the top of his money 0, no age | (g) point-ticks inside his own money 12, ages 48 to 51 (4 ticks), deepest 3.1 | (j) point-ticks inside any pile 12, ages 48 to 51 (4 ticks), deepest 3.1 | (h) on ages 1 to 96 (the row reads to the world's last tick + 12), the elbow's largest step in a tick 466.1 (age 12); over 60 mm on 9 ticks (ages 4, 8, 12, 40, 44, 48, 76, 80, 84); largest after age 56 130.9 (age 80) | (i) under the felt inside the edge on 0 ticks (ages ); the joint's lowest inside the edge 54.9 (age 36)
