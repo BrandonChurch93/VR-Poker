@@ -1,0 +1,10 @@
+fold2c_build_words_note1.txt -- a dated note beside fold2c_build_words.txt (pushed at afb9275a; that file is not reworded, B6046 (2)).
+Written Dec 11, after the clock read 9:31:54 AM MT. By /root/vince_head_second.
+
+Line 39 of the words reads: "(MEASURED 2:53 and 2:59 AM: 266 s and 263 s, lows 4,260 and 4,213 MB)".
+The time "2:59 AM" was written without the print being read. Read now, by grep of the two kept prints:
+  draw.tip.print.txt   (the placed film's draw): line 1 reads 2:53:30 AM, line 29 reads 2:57:56 AM; "draw exit 0 in 266 s; memory's low while it ran: 4260 MB".
+  draw.trial.print.txt (the closed trial's draw): line 1 reads 2:58:07 AM, line 29 reads 3:02:30 AM; "draw exit 0 in 263 s; memory's low while it ran: 4213 MB".
+So the second draw began 2:58:07 AM and not 2:59 AM. The seconds and the lows in line 39 are as the prints have them.
+Line 42 of the words names the base's stills "of 2:53 AM today"; the print's first line reads 2:53:30 AM.
+Each of the two prints holds the line "fatal: not a git repository (or any of the parent directories): .git" once (grep -c gives 1 and 1).
