@@ -5031,3 +5031,37 @@ and not in the bar as worded: in the MIRRORED reads the px whose depth changes a
 The row before any head file: on the standing film ecafd11e bar 1 reads 12 and 8 of his seen points over 3 mm against 0
 (red; records at 7a4119935), and bar 6 at standing reads the left numbers above.
 Next, at once: job 1192, the write to /dev/shm/t/rhf6.film.glb.
+
+## 9:11 PM MT, Dec 10: B6022 (2), (4): THE ONE TRIAL BUILD of the sixth rule (RHF6) on the film ears WRITTEN to scratch (job 1192) and READ (job 1193, 295 s): every bar reads on the built file as the count foretold; no red
+
+The write (job 1192, tool at ee0b1c33c, 0 tracked files differing): /dev/shm/t/rhf6.film.glb, sha256
+a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b7539, from the standing film ecafd11e by the pushed writer
+and the record rhf6/ear_rhf6_float32.json (17b4b5fe). MEASURED on the written file's own bytes (cmp and the new reader):
+160 bytes differ; 0 of them outside the POSITION rows of the head draw; the JSON part byte for byte; 20 rows differ; all
+22 rows the record names are held bit for bit (2 of them, rows 14730 and 14789, at the standing place); greatest move
+0.9999027 mm; mean 0.733 mm. The film's own bars on the built file: 7 draws (bar 7); 29,044 points (bar 30,000);
+9,909,776 bytes (bar 10,000,000): met.
+The scratch branch: agent/head-donnie-second-scratch-film-ears-sixth-rule-NOT-TO-LAY, commit dbbbfa6ae, off ee0b1c33c;
+one file differs from the tip (public/assets/men/donnie-head.film.glb). My own branch's head files are not changed.
+
+The bars on the built file (job 1193: the count's readers on the record made from the built file's bytes, d83432b7; 20
+rows keep the file's float32 place bit for bit; reports rhf6/built/). MEASURED; his left, his right:
+| bar | the count foretold (jobs 1189, 1191) | the built file a4ed93f6 | reads |
+|---|---|---|---|
+| 1 his seen points over 3 mm | 0, 0 (standing 12, 8) | 0, 0 | met |
+| 1 over 2 mm; greatest mm | 37, 9; 2.41, 2.32 (standing 120, 66; 3.41, 3.32) | 37, 9; 2.41, 2.32 | met |
+| 2 turned over; newly against normals; area 0; split | 0; 0; 0; 0 | 0; 0; 0; 0 (73 triangles, 32 states) | met |
+| 3 outside the boxes; greatest move mm (cap 1.00) | 0; 0.999903 | 0; 0.999903 | met |
+| 4 seat 26.3 ours nearer over 3 mm; his nearer | 106, 0; 68, 2 (standing 110, 0; 68, 2) | 106, 0; 68, 2 | met |
+| 4 seat 13.3 ours nearer; his nearer | 448, 2; 276, 12 (standing 461, 2; 276, 12) | 448, 2; 276, 12 | met |
+| 5 mirrored 26.3 ours nearer; his nearer | 1, 80; 1, 104 (as standing) | 1, 80; 1, 104 | met |
+| 5 mirrored 13.3 ours nearer; his nearer | 4, 320; 10, 429 (as standing) | 4, 320; 10, 429 | met |
+| 6a middle mm to his, px changed over 0.25 mm, 26.3; 13.3 | 2.59 to 1.77; 2.88 to 2.14 | 2.59 to 1.77; 2.88 to 2.14 | met |
+| 6b px over 2 mm from his, every px, 26.3; 13.3 | 5,998 to 5,995; 23,107 to 23,090 | 5,998 to 5,995; 23,107 to 23,090 | met |
+The bar-6 reader's whole table on the built file is the count's, cell for cell (compared by a script, my own). Set
+beside as before: mirrored, 6b 5,862 to 5,862 and 22,578 to 22,578; the px changed at all there go from his more than
+toward it (31 against 20; 159 against 65; all but 0 and 3 by under 0.25 mm).
+NOT READ, so UNKNOWN: the gate's rows, the unit rows and the page's rows on both drawers with this file; whether any
+reader sees a difference at 1x (B3311); the light on the moved triangles (the readers read depth alone).
+Nothing placed, named or offered. The film ears stay NOT MET by name on the standing film ecafd11e. No bar moved.
+Next, at once: job 1194, four stills from the seat's camera.

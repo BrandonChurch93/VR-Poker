@@ -1,0 +1,5 @@
+start 9:04:59 PM film ecafd11e record 17b4b5fe
+rows named 22 ; rows whose bytes would differ 20 ; bytes that would differ 160 ; moves differ from the record by at most mm 0.0 ; move mm {'least': 0.0, 'greatest': 1.0, 'mean': 0.666} ; the accessor min and max stay
+WROTE /dev/shm/t/rhf6.film.glb a4ed93f6 bytes 9909776 {'theJsonPart': True, 'everyByteOutsideTheHeadsPositionRows': True, 'bytesTheSameCount': True}
+exit 0 9:04:59 PM
+written a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b7539 bytes 9909776 ; bytes that differ by cmp 160

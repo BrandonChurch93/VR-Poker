@@ -1,0 +1,17 @@
+bytesOfTheStanding 9909776
+bytesOfTheWritten 9909776
+bytesThatDiffer 160
+bytesThatDifferOutsideThePositionRowsOfTheHeadDraw 0
+theJsonPartIsByteForByteTheSame True
+rowsOfTheHeadDrawWhoseBytesDiffer 20
+rowsOfTheHeadDraw 15756
+greatestMoveMmUnrounded 0.9999026853414211
+meanMoveMmOfTheRowsThatDiffer 0.733
+headNodeTranslationMm [0.0, 0.0, 0.0]
+drawsOfTheWritten 7
+pointsOfTheWritten 29044
+drawsOfTheStanding 7
+pointsOfTheStanding 29044
+rows [14030, 14081, 14095, 14109, 14197, 14305, 14711, 14776, 14780, 14786, 14790, 14792, 14795, 15294, 15304, 15353, 15395, 15433, 15446, 15493]
+against {'file': 'ear_rhf6_float32.json', 'sha256': '17b4b5fe37db76556e017c4f28aaeeb04e70ee23b142f44894c6bae391f8bb67', 'theRecordsIn': 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e', 'theRecordsInIsTheStanding': True, 'rowsNamedInTheRecord': 22, 'ofThemHeldBitForBitInTheWrittenFile': 22, 'ofThemAtTheStandingPlaceInTheWrittenFile': [14730, 14789], 'rowsThatDifferInTheFileAndAreNotNamedInTheRecord': []}
+exit 0 9:05:00 PM

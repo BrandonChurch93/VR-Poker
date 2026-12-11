@@ -1,0 +1,38 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_places_of_a_record_into_a_scratch_copy_of_the_rough.py",
+ "says": "B6022 (2): the ONE build of RHF6 on the film ears, written to scratch; not placed, not named",
+ "places": {
+  "file": "ear_rhf6_float32.json",
+  "sha256": "17b4b5fe37db76556e017c4f28aaeeb04e70ee23b142f44894c6bae391f8bb67",
+  "tool": "pipeline/heads/donnie/tripo/second_builder/ear_a_float32_records_places_with_some_rows_moves_times_a_factor_against_the_five_bars.py"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776
+ },
+ "rowsNamedInTheRecord": 22,
+ "rowsWhoseBytesWouldDiffer": 20,
+ "bytesThatWouldDiffer": 160,
+ "movesDifferFromTheRecordByAtMostMm": 0.0,
+ "moveMm": {
+  "least": 0.0,
+  "greatest": 1.0,
+  "mean": 0.666
+ },
+ "accessorMinMaxSame": true,
+ "wrote": {
+  "path": "/dev/shm/t/rhf6.film.glb",
+  "sha256": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b7539",
+  "bytes": 9909776,
+  "byteSame": {
+   "theJsonPart": true,
+   "everyByteOutsideTheHeadsPositionRows": true,
+   "bytesTheSameCount": true
+  }
+ },
+ "checkout": {
+  "commit": "ee0b1c33cf4da886957e4e09e629e3903d919cd3",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
