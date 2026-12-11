@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """SCRATCH t2_sweep.py <glbio dir> <base glb> <part glb> <row> <record.json>...: by files and kept records alone, no build, no draw,
 nothing written, no trial. SECOND PART (after "--": name=x,y,z ...): the same count with the point laid 1, 2, 3 and 4 mm along each named
-line of the head's own axes (x to his left, y up, z to his front) in place of the part's move. FIRST PART: the part moves ONE point <row> of the head's draw from its place on the base. Here the base's draw is taken
+line of the head's own axes (x to his left, y up, z to his front) in place of the part's move. THIRD PART (a second line under every row, added after my first count proved too wide: "before the skin" there also counts px inside
+the open mouth where skin lies far behind): the px where SKIN is the nearest triangle at s 0 and a triangle of the point is the nearest
+at this s, and the px the other way. FIRST PART: the part moves ONE point <row> of the head's draw from its place on the base. Here the base's draw is taken
 and that one point is laid at shares s = 0, 1/8 ... 8/8 of the part's move (a straight line between the two files' places at rest; the
 shapes' steps of the point are the base's, and the tool prints first whether the two files' steps for the point are the same). For each
 kept still's record (camera and the head's place in the room as in t2_which.py, the record's face shapes laid) and each s it prints: how
@@ -33,7 +35,7 @@ for rp, (dn, mv, steps) in ((rp, d) for rp in args for d in dirs):
         if s8 == 0: cx, cy = int(S[row, 0]), int(S[row, 1])
         V = S[T]; lo = V[:, :, :2].min(1); hi = V[:, :, :2].max(1); near = (hi[:, 0] >= cx - 21) & (lo[:, 0] <= cx + 21) & (hi[:, 1] >= cy - 21) & (lo[:, 1] <= cy + 21)
         a, bb, c = V[near, 0], V[near, 1], V[near, 2]; o = own[near]; sk = skin[near]
-        det = (bb[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - bb[:, 0]) * (a[:, 1] - c[:, 1]); ok = det > 1e-9; dd = np.where(ok, det, 1); got = set()
+        det = (bb[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - bb[:, 0]) * (a[:, 1] - c[:, 1]); ok = det > 1e-9; dd = np.where(ok, det, 1); got = set(); mine_ = set(); skin_ = set()
         for y in range(cy - 20, cy + 21):
             for x in range(cx - 20, cx + 21):
                 l1 = ((bb[:, 1] - c[:, 1]) * (x + .5 - c[:, 0]) + (c[:, 0] - bb[:, 0]) * (y + .5 - c[:, 1])) / dd; l2 = ((c[:, 1] - a[:, 1]) * (x + .5 - c[:, 0]) + (a[:, 0] - c[:, 0]) * (y + .5 - c[:, 1])) / dd; l3 = 1 - l1 - l2
@@ -41,5 +43,8 @@ for rp, (dn, mv, steps) in ((rp, d) for rp in args for d in dirs):
                 if not m.any(): continue
                 zz = np.where(m, 1 / (l1 / a[:, 2] + l2 / bb[:, 2] + l3 / c[:, 2]), np.inf); k = int(zz.argmin()); ms = m & sk
                 if o[k] and ms.any() and (zz[ms].min() - zz[k]) * 1000 > 0.05: got.add((x, y))
-        if base is None: base = got
+                if o[k]: mine_.add((x, y))
+                if sk[k]: skin_.add((x, y))
+        if base is None: base = got; bskin = skin_; bmine = mine_
         print('  s %d/8 (%.1f mm): point at px %.1f, %.1f; px where its triangle is nearest and before the skin %3d; new against s 0: %3d; gone against s 0: %3d' % (s8, np.linalg.norm(mv) * 1000 * s8 / 8, S[row, 0], S[row, 1], len(got), len(got - base), len(base - got)))
+        print('      THIRD PART: px where skin is nearest at s 0 and a triangle of the point is nearest here: %d; px where a triangle of the point is nearest at s 0 and skin is nearest here: %d' % (len(mine_ & bskin), len(bmine & skin_)))
