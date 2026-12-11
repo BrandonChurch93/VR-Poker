@@ -1,0 +1,94 @@
+== api.ts: state
+31:import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, wristsBeforeAt, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
+149:    worldTake = null;
+156:    if (worldTake) return { world: worldAt(worldTake, Math.floor(tick)), sceneTick: worldTake.startTick + tick };
+282:      const next = worldTake && Math.floor(tick) + 1 <= worldTake.ticks ? worldAt(worldTake, Math.floor(tick) + 1) : null;
+328:  const currentTick = () => (take || worldTake ? tickOfFrame(clock, frameIndex) : night ? night.engine.world.tick : sim.tick);
+417:    contextHold: { state: () => contextHold.state(), fire: () => contextHold.fire() },
+510:        worldTake = parseWorldTake(JSON.stringify(given));
+516:      worldTake = null;
+565:      worldTake = null;
+569:      return sim.state();
+575:      worldTake = null;
+587:      return sim.state();
+590:    state: () => gameAt(currentTick())?.world ?? sim.state(),
+623:        if (headset && !headset.ended()) return api.headset.state();
+654:        return api.headset.state();
+659:        return api.headset.state();
+661:      state: () => ({
+694:        const text = worldTakeText(made);
+== worldtake.ts 186 to 216 and 308 to 330
+  version: 1;
+  preset: string;
+  seed: number;
+  mode: "capture";
+  /** The night's tick the take starts on; frame 0 shows the world at this tick. */
+  startTick: number;
+  /** How many ticks the take runs. It holds ticks + 1 states: before the first tick and after each. */
+  ticks: number;
+  clock: ClockNumbers;
+  autoplay: boolean;
+  cards: Card[] | null;
+  /** The row said at the take's start by the review menu's `line`, or null. */
+  line: string | null;
+  /** The gag of the shop played from the take's start, when one was named (the preset's own gag is not written: the preset says it). */
+  gag?: string;
+  captions: boolean;
+  /** Only in the take of a review piece (the preset review.hand): what the take says about itself. Its `head` is for the file's card. */
+  review?: unknown;
+  /** The inputs, by tick counted from the take's start. */
+  script: ScriptRow[];
+  /** For each part of the world: [ticks into the take, the part as it is from then on], written only when it changed. */
+  slices: Record<TakeSlice, [number, unknown][]>;
+  /** Every sound event of the night up to the take's end, in tick order (the night's ticks). */
+  sound: SoundEvent[];
+  /** [ticks into the take, how many of `sound` had been written by then], written only when it changed. */
+  soundCount: [number, number][];
+  /** Ticks into the take on which something was thrown, dropped, knocked or broken: where a still is wanted. */
+  disturbances: { tick: number; what: string }[];
+  /** The systems that were stand-ins when the take was made, by name. */
+  standIns: string[];
+}
+  return rows[low][1];
+};
+
+/** The world as it stood `t` ticks into the take, read from the take alone. */
+export const worldAt = (take: WorldTake, t: number): World => {
+  const at = Math.min(take.ticks, Math.max(0, Math.floor(t)));
+  const part = (s: TakeSlice) => latest(take.slices[s], at);
+  return {
+    version: 1,
+    tick: take.startTick + at,
+    seed: take.seed,
+    mode: take.mode,
+    preset: take.preset,
+    game: part("game"),
+    things: part("things"),
+    hands: part("hands"),
+    men: part("men"),
+    room: part("room"),
+    talk: part("talk"),
+    sound: { events: take.sound.slice(0, latest(take.soundCount, at)) },
+    ui: part("ui"),
+    shop: part("shop"),
+  } as World;
+== the tip's blob of api.ts held? presets at the tip
+api.ts held 46b5cf5597
+642:    contextHold: { state: () => contextHold.state(), fire: () => contextHold.fire() },
+750:    loadTake: async (t: Take | WorldTake | string) => {
+768:    frame: async (index: number) => {
+846:    state: () => gameAt(currentTick())?.world ?? sim.state(),
+920:      state: () => ({
+953:    makeTake: async (inputs?: Partial<TakeInputs> & Partial<TakeOptions>) => {
+0743e0b4:src/core/CONTRACT.md:158:- Presets of the game (`src/capture/presets.ts`, `gamePresets`): `night.first`, `night.later`, `night.later-after-bust`, `hand.ante`, `hand.deal`, `hand.before-draw`, `hand.draw`, `hand.
+0743e0b4:src/core/CONTRACT.md:159:- With no preset in the address: `capture` opens `phase0.throw` (the helper commands name it), every other mode opens `night.first`.
+0743e0b4:src/core/HANDOVER.md:442:main's night as it is today), preset night.first, autoplay, the made-up player, and `game.orderedRowsWhole`
+0743e0b4:src/core/HANDOVER.md:552:- `counts20.ts <from> <to> [--list]`: `startNight` of preset night.first with autoplay, stepped to the end,
+0743e0b4:src/core/HANDOVER.md:1780:const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+0743e0b4:src/core/HANDOVER.md:1826:const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+0743e0b4:src/core/HANDOVER.md:2135:repo. It steps `startNight({ preset: "night.first", seed, mode: "capture", autoplay: true })` to the night's
+0743e0b4:src/core/HANDOVER.md:2297:MEASURED ticks (60 a second). Seed 2 (night.first): deal_started 4066, deal_done 4067, Sal's deal 4068 to
+0743e0b4:src/core/HANDOVER.md:2404:night.first seed 2, 12 hands: no tell of a deal; the first tell is Sal's at 10425 in hand 2. Also MEASURED
+0743e0b4:src/core/HANDOVER.md:2500:The moments (seed 2): rest (night.first, tick 0); turn (hand.before-draw, tick 4607, the player's turn);
+0743e0b4:src/scenes/men/cigarnight.tool.ts:273:  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+0743e0b4:src/scenes/men/drawn.ts:90: * the wrist for Vince, MEASURED on night.first seed 2, that held the clip's first four steps back and then

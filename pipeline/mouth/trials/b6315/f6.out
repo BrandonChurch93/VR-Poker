@@ -1,0 +1,44 @@
+keys ['id', 'speaker', 'kind', 'piece', 'of', 'made', 'take', 'model', 'voice_id', 'text_sent', 'scene', 'seconds', 'words', 'characters', 'matched', 'note', 'noWord', 'pulses', 'pulsesBy', 'wordTimes', 'timing', 'bursts', 'level30', 'faceFieldsBy']
+id F1.03
+speaker Sal
+kind sound
+piece F1.03
+of rest9
+made one line alone
+take F1.03.take1
+model eleven_v4
+voice_id KYrdQDcRTyzpYpK3dMOX
+text_sent [a big wheezing laugh, ending in a smoker's cough] Hahahahahaha [wheezing] hahaha [coughs]
+scene {'file': 'audio/voice/source/F1.03.take1.wav', 'start': 0.02, 'end': 8.91}
+seconds 8.89
+words None
+characters len 4 first [{'c': ' ', 'start': 3.94, 'end': 4.06}, {'c': ' ', 'start': 5.58, 'end': 5.98}, {'c': ' ', 'start': 6.74, 'end': 6.94}, {'c': ' ', 'start': 7.66, 'end': 8.06}] last [{'c': ' ', 'start': 3.94, 'end': 4.06}, {'c': ' ', 'start': 5.58, 'end': 5.98}, {'c': ' ', 'start': 6.74, 'end': 6.94}, {'c': ' ', 'start': 7.66, 'end': 8.06}]
+matched letter for letter
+note Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.
+noWord {'rule': "the lead's mails B582 (1) and B591, Dec 5, 2026", 'stopStart': "the lead's mail B612 (2), Dec 5, 2026: the lead's own decision, a first sort and not a judgement of how a take sounds", 'bursts': {'count': 10, 'lengths': [1.1, 0.16, 0.14, 1.4, 1.47, 1.02, 0.58, 0.1, 0.18, 0.46], 'gaps': [0.18, 0.2, 0.19, 0.49, 0.25, 0.16, 0.18, 0.2, 0.15], 'widest': 0.49, 'stopStart': {'named': False, 'by': [], 'why': []}, 'apart': False}, 'seconds': 8.89, 'listenFirst': "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 8.89 s long; 10 bursts of 1.10, 0.16, 0.14, 1.40, 1.47, 1.02, 0.58, 0.10, 0.18, 0.46 s, gaps of 0.18, 0.20, 0.19, 0.49, 0.25, 0.16, 0.18, 0.20, 0.15 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"}
+pulses len 30 first [{'start': 0.08, 'peak': 0.23, 'end': 0.66, 'level': -14.9, 'underLoudest': 3.5}, {'start': 0.66, 'peak': 0.75, 'end': 1.02, 'level': -16.4, 'underLoudest': 5}, {'start': 1.02, 'peak': 1.11, 'end': 1.2, 'level': -15.9, 'underLoudest': 4.5}, {'start': 1.37, 'peak': 1.48, 'end': 1.54, 'level': -15.7, 'underLoudest': 4.3}, {'start': 1.72, 'peak': 1.84, 'end': 1.88, 'level': -16.2, 'underLoudest': 4.8}, {'start': 2.05, 'peak': 2.27, 'end': 2.31, 'level': -11.4, 'underLoudest': 0}] last [{'start': 8.23, 'peak': 8.26, 'end': 8.29, 'level': -14.5, 'underLoudest': 3.1}, {'start': 8.29, 'peak': 8.42, 'end': 8.49, 'level': -19.8, 'underLoudest': 8.4}, {'start': 8.49, 'peak': 8.58, 'end': 8.62, 'level': -16.7, 'underLoudest': 5.3}, {'start': 8.65, 'peak': 8.69, 'end': 8.71, 'level': -33.4, 'underLoudest': 22}]
+pulsesBy {'how': 'slices of 10 ms by RMS, evened over 3 slices; a slice sounds within 25 dB of the loudest; two tops are two pulses where the level between them falls 6 dB or more under the lower top (pipeline/sound/lib/laugh.mjs, laughPulses)', 'times': 'seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends', 'level': "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain", 'note': "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it."}
+wordTimes len 0 first [] last []
+timing {'passed': True, 'state': 'no words', 'by': 'nothing to time', 'why': 'the row has no spoken word', 'rule': 'kit/addenda/009, section 4 (M23)', 'toleranceSeconds': 0.1, 'tool': None, 'cut': 'f7c7de3661f2c697', 'sound': {'from': 0.03, 'to': 8.77}, 'firstWordAfterSound': None}
+bursts len 10 first [[0.09, 1.19], [1.37, 1.53], [1.73, 1.87], [2.06, 3.46], [3.95, 5.42], [5.67, 6.69]] last [[6.85, 7.43], [7.61, 7.71], [7.91, 8.09], [8.24, 8.7]]
+level30 len 267 first [-54.3, -46.3, -36.7, -23, -21.2, -19] last [-51.3, -56.4, -62.3, -75.2]
+faceFieldsBy {'rule': "the lead's mails B612 (5) and B622 (5), Dec 5, 2026", 'bursts': "[start, end] in seconds from the file's start; slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined: the stop-start check's own count", 'level30': 'number i is the mean level (RMS, dB against full scale) of the cut from i/30 s to (i+1)/30 s; pure silence reads -100', 'of': "the cut under audio/voice/cuts/, before the game's own gain for the row. MEASURED; UNKNOWN how it sounds"}
+tick 60 level30 index 30 [-28.1, -30.2, -34.7, -23.9, -16.9]
+tick 124 level30 index 62 [-58.1, -36.4, -29.2, -27, -25.3]
+tick 248 level30 index 124 [-20.8, -16.5, -14.6, -14.4, -14.8]
+== the line in script/lines.json
+12204:  "id": "F1.03",
+12205-  "part": "F",
+12206-  "block": "F1",
+12207-  "block_title": "Laughs, groans and everything in between",
+12208-  "when": "Sal",
+12209-  "speaker": "Sal",
+12210-  "kind": "sound",
+12211-  "text": "a big wheezing laugh that turns into a cough",
+12212-  "spoken": "",
+--
+14298:  "sound_id": "F1.03"
+14299- },
+14300- {
+14301-  "id": "G5.04",
+== how a said line sets the man's action (src/talk)

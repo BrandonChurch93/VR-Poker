@@ -1,0 +1,133 @@
+== the drawer, lines 81 to 172
+  if (!same) {
+    code = 3; print.drawn = false;
+    console.log(`THE DRAW'S PRESET IS NOT THE PAGE'S: asked ${PRESET}; the page's info says ${print.page.info.preset}; the world says ${print.page.world.preset}. Nothing drawn.`);
+  } else {
+    const drawStill = (camNow = cam) => page.evaluate(({ man, lineId, cam, expr, look, T }) => {
+      const w = window.vrPoker.state();
+      const baseTick = 1200;
+      w.tick = baseTick + (T ?? 60);
+      w.talk.speaking.length = 0;
+      const m = w.men[man];
+      m.lineId = null; m.lastLineId = null; m.lineSince = 0; m.lineUntil = 0;
+      m.action = "idle"; m.actionSince = 0; m.actionUntil = 0; m.temper = 0; m.tells = [];
+      const endTick = baseTick + 240;
+      if (expr === "laugh") {
+        w.talk.speaking.push({ lineId, speaker: man, what: "cue", startTick: baseTick, endTick, cutTick: null, momentId: null });
+        m.lineId = lineId; m.lastLineId = lineId; m.lineSince = baseTick; m.lineUntil = endTick;
+        m.action = "laugh"; m.variant = 0; m.actionSince = baseTick; m.actionUntil = endTick;
+      } else if (expr === "smile") {
+        m.action = "laugh"; m.variant = 0; m.actionSince = baseTick; m.actionUntil = endTick;
+      }
+      m.lookPoint = look; m.lookFromPoint = look; m.lookFromEyes = look; m.lookFromShoulders = look; m.lookFromStand = look;
+      m.lookSince = baseTick - 120;
+      window.vrPoker.setCamera(cam.from, cam.aim, cam.fov);
+      return window.vrPoker.still("eyes");
+    }, { man: MAN, lineId: LINE, cam: camNow, expr: "laugh", look: SEAT_EYE, T: null });
+    // Sal's head in the page (the road of tests/faces.sal-smile-teeth-band.test.ts): its shapes' weights as the last draw left them
+    const readHead = () => page.evaluate(() => {
+      let root = window.vrPokerWorld?.lights?.group; if (!root) return { error: "the page holds no vrPokerWorld.lights.group" };
+      while (root.parent) root = root.parent;
+      const mount = root.getObjectByName("sal_head_mount"); if (!mount) return { error: "no sal_head_mount in the scene" };
+      let head = null, heads = 0; mount.traverse((o) => { if (o.isMesh && o.morphTargetDictionary && Object.keys(o.morphTargetDictionary).length > 20 && !o.name.startsWith("b6294_")) { head = o; heads += 1; } });
+      if (!head) return { error: "no head mesh with shapes under sal_head_mount" };
+      const w = {}; for (const [k, i] of Object.entries(head.morphTargetDictionary)) { const v = head.morphTargetInfluences[i]; if (Math.abs(v) > 1e-6) w[k] = Number(v.toFixed(4)); }
+      const hm = Array.isArray(head.material) ? head.material[0] : head.material;
+      return { mesh: head.name, headMeshesUnderTheMount: heads, skinned: Boolean(head.isSkinnedMesh), shapes: Object.keys(head.morphTargetDictionary).length, points: head.geometry.attributes.position.count, indexCount: head.geometry.index ? head.geometry.index.count : null,
+        attributes: Object.keys(head.geometry.attributes), material: hm.type, children: head.children.map((c) => c.name), weightsNotZero: Object.keys(w).length, weights: w };
+    });
+    let camUsed = cam;
+    if (CASE === "control") {
+      await drawStill();   // thrown away: the head stands where the laugh at tick 60 puts it before the eye is reckoned
+      print.weightsBeforeTheHold = await readHead();
+      print.control = await page.evaluate(({ pose, D }) => {
+        let root = window.vrPokerWorld?.lights?.group; if (!root) return { error: "the page holds no vrPokerWorld.lights.group" };
+        while (root.parent) root = root.parent;
+        const mount = root.getObjectByName("sal_head_mount"); if (!mount) return { error: "no sal_head_mount in the scene" };
+        const held = []; let head = null;
+        mount.traverse((o) => { if (!o.isMesh || !o.morphTargetDictionary || !o.morphTargetInfluences) return;
+          const dict = o.morphTargetDictionary, n = Object.keys(dict).length; if (n > 20) head = o;
+          const was = o.onBeforeRender;
+          o.onBeforeRender = function (...a) { for (const [k, i] of Object.entries(dict)) this.morphTargetInfluences[i] = pose[k] ?? 0; return was ? was.apply(this, a) : undefined; };
+          held.push({ mesh: o.name, shapes: n, ofThePose: Object.keys(pose).filter((k) => k in dict).length }); });
+        if (!head) return { error: "no head mesh with shapes under sal_head_mount" };
+        const lacks = Object.keys(pose).filter((k) => !(k in head.morphTargetDictionary));
+        const g = head.geometry, key = Object.keys(g.attributes).find((k) => /^_?part$/i.test(k)); if (!key) return { error: "the page keeps no part attribute", held };
+        const P = g.attributes.position, pa = g.attributes[key], mp = g.morphAttributes.position || [], rel = g.morphTargetsRelative;
+        const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; let n2 = 0;
+        for (let i = 0; i < P.count; i++) { if (Math.round(pa.getX(i)) !== 2) continue; n2 += 1; const p = [P.getX(i), P.getY(i), P.getZ(i)];
+          for (const [k, w] of Object.entries(pose)) { const t = head.morphTargetDictionary[k]; if (t === undefined || !mp[t]) continue; const m = mp[t];
+            p[0] += w * (m.getX(i) - (rel ? 0 : P.getX(i))); p[1] += w * (m.getY(i) - (rel ? 0 : P.getY(i))); p[2] += w * (m.getZ(i) - (rel ? 0 : P.getZ(i))); }
+          for (let c = 0; c < 3; c++) { lo[c] = Math.min(lo[c], p[c]); hi[c] = Math.max(hi[c], p[c]); } }
+        const V3 = head.position.constructor, mid = [0, 1, 2].map((c) => (lo[c] + hi[c]) / 2);
+        head.updateWorldMatrix(true, false);
+        const aim = head.localToWorld(new V3(mid[0], mid[1], mid[2])), ahead = head.localToWorld(new V3(mid[0], mid[1], mid[2] + 1)).sub(aim).normalize(), eye = aim.clone().addScaledVector(ahead, D);
+        const r = (v) => [v.x, v.y, v.z].map((x) => Number(x.toFixed(4)));
+        return { held, shapesOfThePoseTheHeadLacks: lacks, pointsOfPart2: n2, lowerRowAtThePoseInTheHeadsOwnFrame: { least: lo.map((x) => Number(x.toFixed(5))), greatest: hi.map((x) => Number(x.toFixed(5))), relativeShapes: rel },
+          aim: r(aim), eye: r(eye), theHeadsForwardInTheRoom: r(ahead), distance: D };
+      }, { pose: READER_POSE, D: SEAT_DISTANCE });
+      if (print.control.error) { code = 5; console.log(`THE CONTROL'S HOLD FAILED: ${print.control.error}`); }
+      else camUsed = { from: print.control.eye, aim: print.control.aim, fov };
+    }
+    if (CASE === "row1") {
+      print.hold = await page.evaluate(() => {
+        let root = window.vrPokerWorld?.lights?.group; if (!root) return { error: "the page holds no vrPokerWorld.lights.group" };
+        while (root.parent) root = root.parent;
+        const mount = root.getObjectByName("sal_head_mount"); if (!mount) return { error: "no sal_head_mount in the scene" };
+        let head = null; mount.traverse((o) => { if (o.isMesh && o.morphTargetDictionary && Object.keys(o.morphTargetDictionary).length > 20) head = o; });
+        if (!head) return { error: "no head mesh with shapes under sal_head_mount" };
+        const at = head.morphTargetDictionary.sal_laughLowerRow; if (at === undefined) return { error: "the page's head holds no shape sal_laughLowerRow" };
+        const was = head.onBeforeRender;
+        head.onBeforeRender = function (...a) { this.morphTargetInfluences[at] = 1; return was ? was.apply(this, a) : undefined; };
+        return { mesh: head.name, shape: "sal_laughLowerRow", index: at, heldAt: 1, otherWeightsTouched: 0 };
+      });
+      if (print.hold.error) { code = 5; console.log(`THE HOLD FAILED: ${print.hold.error}`); }
+    }
+    const url = await drawStill(camUsed);
+    const png = pngOf(url); writeFileSync(file, png);
+    print.drawn = true; print.still = { file, bytes: png.length, sha256: createHash("sha256").update(png).digest("hex"), scale: "as drawn, not scaled" };
+    print.after = await page.evaluate((man) => { const i = window.vrPoker.info(), w = window.vrPoker.state(), m = w.men[man];
+      return { infoPreset: i.preset, worldPreset: w.preset, tick: w.tick, action: m.action, actionSince: m.actionSince, ticksIntoTheLaugh: w.tick - m.actionSince, lineId: m.lineId, format: i.format, tier: i.tier, sceneTier: i.sceneTier, assets: i.assets }; }, MAN);
+    print.weightsAtThePlainStill = await readHead();
+    print.paint = code ? { error: "not made: the hold failed" } : await page.evaluate(({ partFromFile, depthOff }) => {
+      let root = window.vrPokerWorld?.lights?.group; if (!root) return { error: "the page holds no vrPokerWorld.lights.group" };
+== api.ts: frame() and what it gives back (520 to 560)
+    /** Draws one clean frame of the loaded take and resolves when it is drawn. */
+    frame: async (index: number) => {
+      await ready;
+      const loaded = worldTake ?? take;
+      if (!loaded) throw new Error("No take is loaded: call loadTake first.");
+      const frames = framesOf(loaded.ticks);
+      let i = Math.floor(Number(index));
+      if (!Number.isFinite(i) || i < 0 || i >= frames) {
+        const fixed = Math.min(Math.max(Number.isFinite(i) ? i : 0, 0), frames - 1);
+        note(`frame ${String(index)} is outside the take (0 to ${frames - 1}); drew ${fixed}.`);
+        i = fixed;
+      }
+      frameIndex = i;
+      const tick = tickOfFrame(clock, i);
+      draw(tick, null);
+      return { index: i, tick };
+    },
+    /** Draws a fixed view at the current tick and returns it as a PNG data address. */
+    still: (viewName: string, index?: number) => {
+      const s = night || worldTake ? gameScene : stage;
+      const loaded = worldTake ?? take;
+      if (loaded && Number.isInteger(index)) frameIndex = Math.min(Math.max(index as number, 0), Math.floor(loaded.ticks / ticksPerFrame(clock)));
+      if (!s) throw new Error("The scene is not loaded yet: wait for vrPoker.ready.");
+      let name = viewName;
+      if (!s.views[name] && name !== "eyes") {
+        note(`view ${String(viewName)} does not exist; drew room.v1.`);
+        name = "room.v1";
+      }
+      view = name;
+      draw(currentTick(), name === "eyes" ? null : name);
+      return o.canvas.toDataURL("image/png");
+    },
+    /** The picture now on the canvas, as a PNG data address. */
+    png: () => o.canvas.toDataURL("image/png"),
+    /** The free camera of capture. With no place, the camera goes back to the player's eyes. */
+    setCamera: (place?: Vec3 | null, aim?: Vec3, fieldOfView?: number) => {
+      free = place && aim ? { place: [...place] as Vec3, aim: [...aim] as Vec3, fieldOfView: fieldOfView ?? eyesFovDegrees(config, o.canvas.width / Math.max(1, o.canvas.height)) } : null;
+      return free;
+    },

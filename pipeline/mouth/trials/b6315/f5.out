@@ -1,0 +1,24 @@
+== the tip's tree entries for F1.03's sound
+100644 blob a57cbff96fa0b106a55bdab6a6e845b6ff68b27e	public/audio/mp3/voice/F1.03.json
+100644 blob 58cfd1f0ae2cc71ae7a0da4324eae68c23dc1789	public/audio/mp3/voice/F1.03.mp3
+100644 blob a57cbff96fa0b106a55bdab6a6e845b6ff68b27e	public/audio/opus/voice/F1.03.json
+100644 blob 40f897b52afd624822108dfe01d22c38b2fa09bb	public/audio/opus/voice/F1.03.ogg
+== voice json blobs of the tip held in the scratch clone
+    144 blob
+   1126 missing
+== the scratch clone's tree on disk now (at d3a519d4)
+manifest.json
+true
+/*
+!/pipeline/look/
+!/audio/*/
+!/references/
+/references/approved/
+!/public/audio/mp3/
+!/public/audio/opus/
+/pipeline/look/bench/hands_tools/
+== the root clone
+public/audio/mp3/voice/F1.03.json on disk 9388 B, blob a57cbff96fa0b106a55bdab6a6e845b6ff68b27e
+  in HEAD's tree: a57cbff96fa0b106a55bdab6a6e845b6ff68b27e
+public/audio/opus/voice/F1.03.json on disk 9388 B, blob a57cbff96fa0b106a55bdab6a6e845b6ff68b27e
+  in HEAD's tree: a57cbff96fa0b106a55bdab6a6e845b6ff68b27e
