@@ -1,0 +1,36 @@
+p1_film_stick_note0.txt -- written 1:36:24 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the tool's run. What p1_film_stick_read.py changes against p1_film_still_read.py (pushed and run at 1:30 AM), by diff of the two files as they stand, whole (left: the still's form; right: the stick's form). Whole lines, none cut. The tool was checked by a capped ast.parse alone; it has not run.
+1,4c1,4
+< # p1_film_still_read.py -- the read of p1_film_still_words.txt (pushed before this tool): row P1 on the FILM from the seat, counted in a
+< # kept still. A film form of p1_seat_still_read.py (its lines from "import" on, with the film's paths, the tier word, a fourth pattern
+< # "the 64" and the last prints changed; the changes are named in p1_film_still_note0.txt). By files and one kept still alone: no make,
+< # no draw, no test, no bar; no file written. Run in the clone at agent/head-vince under ulimit -v 3000000, python3 -B. One process.
+---
+> # p1_film_stick_read.py -- the read of p1_film_stick_words.txt (pushed before this tool): row P1 on the FILM from the seat, counted in
+> # the kept still's pose WITH THE TOOTHPICK LAID among the surfaces. p1_film_still_read.py with the stick's mesh (the placed film's own
+> # node "toothpick") laid by the pose record's toothpick.world; the lines changed are in p1_film_stick_note0.txt by diff. By files and
+> # one kept still alone: no make, no draw, no test, no bar; no file written. Under ulimit -v 3000000, python3 -B. One process.
+7,8c7,8
+< # are the middles of an 8 x 8 grid a px, this tool's own. Depth is tested among the head's and the two balls' triangles alone
+< # (shade_sum.py's own set): the toothpick, the body and the room are NOT laid, so "nearest" here is nearest of the head's file.
+---
+> # are the middles of an 8 x 8 grid a px, this tool's own. Depth is tested among the head's, the two balls' and the stick's triangles:
+> # the body and the room are NOT laid.
+22c22
+< print("p1_film_still_read.py | the placed film %s blob %s | the still %s blob %s | its weights.jsonl blob %s | the pose record %s blob %s" % (GLB, blob(GLB), STILL, blob(STILL), blob(WJ), POSE, blob(POSE)))
+---
+> print("p1_film_stick_read.py | the placed film %s blob %s | the still %s blob %s | its weights.jsonl blob %s | the pose record %s blob %s" % (GLB, blob(GLB), STILL, blob(STILL), blob(WJ), POSE, blob(POSE)))
+46a47,52
+> jg = ns["j"]; tn = [n_ for n_ in jg["nodes"] if n_.get("name") == "toothpick"][0]; tpr = jg["meshes"][tn["mesh"]]["primitives"][0]; Ps = ns["g"]["acc"](tpr["attributes"]["POSITION"]).astype(float); Ts = ns["g"]["acc"](tpr["indices"]).reshape(-1, 3).astype(int)
+> Mt = np.array(d["toothpick"]["world"], float).reshape(4, 4).T; Pws = Ps @ Mt[:3, :3].T + Mt[:3, 3]; vs = Pws - np.asarray(ns["eye"], float); Zs = vs @ ns["f"]; Xs = ((vs @ ns["r"]) / Zs / (ns["t"] * ns["W"] / ns["H"]) + 1) / 2 * ns["W"] / S; Ys = (1 - (vs @ ns["u"]) / Zs / ns["t"]) / 2 * ns["H"] / S
+> nTB = len(T); nPB = len(X); X = np.r_[X, Xs]; Y = np.r_[Y, Ys]; Z = np.r_[Z, Zs]; T = np.vstack([T, Ts + nPB])
+> fp = seat[0]["foldRead"]["fourPx"]; dif = max(max(abs(X[int(k)] - v[0]), abs(Y[int(k)] - v[1])) for k, v in fp.items()); loc = d["toothpick"]["local"][12:15]; tm = seat[0]["toothpickMm"]
+> print("== the still's own row against this projection: its px of %d points (%s) against mine: the greatest difference %.3f px | its toothpickMm %s against the pose record's local place %s mm: the greatest difference %.3f mm" % (len(fp), ", ".join(sorted(fp)), dif, tm, [round(v * 1000, 2) for v in loc], max(abs(a - b * 1000) for a, b in zip(tm, loc))))
+> print("== the stick laid: node toothpick of the placed film, %d points, %d triangles, by the pose record's toothpick.world; in the still its box is x %.2f..%.2f, y %.2f..%.2f px; %.4f to %.4f m before the camera | the list now: %d triangles (head %d, balls %d, stick %d)" % (len(Ps), len(Ts), Xs.min(), Xs.max(), Ys.min(), Ys.max(), Zs.min(), Zs.max(), len(T), len(T0), nTB - len(T0), len(Ts)))
+62a69
+>     if ti >= nTB: return "the toothpick"
+97,98c104,105
+< print("F2 against the forecast (A and B: 12 to 40 places in 6 to 20 px; the 64: 250 to 700 places): pattern A %d px, %d places | pattern B %d px, %d places | the 64: %d places | beside, the sum of way2_forecast.print.txt (way2.film.out): 879 cells = 35.2 mm2 = 7.6 px by a scale of 0.465 px a mm" % (int((CNT["A"] > 0).sum()), int(CNT["A"].sum()), int((CNT["B"] > 0).sum()), int(CNT["B"].sum()), int(CNT["the 64"].sum())))
+< print("NOT READ: which tree and light's file drew the kept still (its log does not say). Whether the toothpick, the body or anything of the room stands before these px in the still (they are not laid here). The drawer's own places a px. No word on how the still reads to the eye. No bar; P1 stays as it reads.")
+---
+> print("S2, S3 against the forecast (S2: covered with no depth tested 12, 27, 34, 539 as without the stick; S3: the stick nearer at 20 to 200 of the 64's 527, at 1 to 12 under A and under B): the lines above give each pattern's nearest places WITH the stick laid and what is nearer by kind | nearest now: middle %d, A %d in %d px, B %d in %d px, the 64 %d | without the stick (p1_film_still.print): middle 12, A 25 in 16 px, B 34 in 27 px, the 64 527" % (int(CNT["middle"].sum()), int(CNT["A"].sum()), int((CNT["A"] > 0).sum()), int(CNT["B"].sum()), int((CNT["B"] > 0).sum()), int(CNT["the 64"].sum())))
+> print("NOT READ: the stick's visible flag in the page and its turn about its own line in the still (the record's of Dec 9 is laid; its place is checked above). The body and the room (not laid). The drawer's own places a px. No word on how the still reads to the eye. No bar; P1 stays as it reads; no toothpick row is read here.")
