@@ -1,0 +1,53 @@
+rim_b6510.py | the lay as it is (lean +0.25 degrees, 64-bit), head /dev/shm/mi/b6374/draw/vince_tip.rough.glb; the miss that stands (B6510 (1)): {'c2_seat_r20': 1.0, 'c3_seat_l20': 1.21, 'c4_draws_seat': 1.0}
+==== (a) (b) (c) the paint's opening against the lay's (seams not counted), in the mouth's box (470, 505, 610, 585)
+   c2_seat_r20: the paint's opening 908 px, the lay's 897 px; px of the paint's rim 172; the 95th of 100 1.00 px, the greatest 1.41 px (Report 397 printed 1.00 at the 95th); rim px over 1.5 px from the lay's rim: 0
+   (b) c2_seat_r20 (504, 545) lining: the nearest px of the paint's opening 5.66 px away at (508, 541), the paint has lining there; the nearest px of the paint's lining in that piece: 5.66 px away at (508, 541)
+   c3_seat_l20: the paint's opening 880 px, the lay's 877 px; px of the paint's rim 171; the 95th of 100 1.21 px, the greatest 5.39 px (Report 397 printed 1.21 at the 95th); rim px over 1.5 px from the lay's rim: 8
+      (563, 545): 5.39 px from the lay's rim; the paint has lining there; the lay by its 16 cells: lining 16; the px lies INSIDE the lay opening (the paint has an edge or a hole where the lay is whole)
+      (564, 545): 5.00 px from the lay's rim; the paint has lining there; the lay by its 16 cells: lining 16; the px lies INSIDE the lay opening (the paint has an edge or a hole where the lay is whole)
+      (562, 546): 5.00 px from the lay's rim; the paint has lining there; the lay by its 16 cells: lining 16; the px lies INSIDE the lay opening (the paint has an edge or a hole where the lay is whole)
+      (565, 545): 4.24 px from the lay's rim; the paint has lining there; the lay by its 16 cells: lining 16; the px lies INSIDE the lay opening (the paint has an edge or a hole where the lay is whole)
+      (563, 547): 3.61 px from the lay's rim; the paint has lining there; the lay by its 16 cells: lining 16; the px lies INSIDE the lay opening (the paint has an edge or a hole where the lay is whole)
+      (566, 546): 2.83 px from the lay's rim; the paint has lining there; the lay by its 16 cells: lining 16; the px lies INSIDE the lay opening (the paint has an edge or a hole where the lay is whole)
+      (567, 546): 2.24 px from the lay's rim; the paint has lining there; the lay by its 16 cells: lining 16; the px lies INSIDE the lay opening (the paint has an edge or a hole where the lay is whole)
+      (564, 548): 2.24 px from the lay's rim; the paint has lining there; the lay by its 16 cells: lining 16; the px lies INSIDE the lay opening (the paint has an edge or a hole where the lay is whole)
+   (b) c3_seat_l20 (497, 527) lining: the nearest px of the paint's opening 2.83 px away at (499, 529), the paint has gums there; the nearest px of the paint's lining in that piece: 61.13 px away at (556, 543)
+   (b) c3_seat_l20 (502, 562) lining: the nearest px of the paint's opening 24.60 px away at (513, 540), the paint has gums there; the nearest px of the paint's lining in that piece: 56.92 px away at (556, 544)
+   (b) c3_seat_l20 (528, 556) lower teeth: the nearest px of the paint's opening 10.77 px away at (532, 546), the paint has gums there; the nearest px of the paint's lower teeth in that piece: none of that part in the piece
+   (c) c3 (497, 527): the greatest rim miss (5.39 px) is at (563, 545), 68.41 px from it, inside the lay's opening; every rim px over 1.5 px: (563, 545) 5.39 px miss, 68.41 px from it; (564, 545) 5.00 px miss, 69.38 px from it; (562, 546) 5.00 px miss, 67.72 px from it; (565, 545) 4.24 px miss, 70.34 px from it; (563, 547) 3.61 px miss, 68.96 px from it; (566, 546) 2.83 px miss, 71.57 px from it; (567, 546) 2.24 px miss, 72.53 px from it; (564, 548) 2.24 px miss, 70.21 px from it
+   c4_draws_seat: the paint's opening 851 px, the lay's 843 px; px of the paint's rim 200; the 95th of 100 1.00 px, the greatest 2.00 px (Report 397 printed 1.00 at the 95th); rim px over 1.5 px from the lay's rim: 1
+      (565, 547): 2.00 px from the lay's rim; the paint has lining there; the lay by its 16 cells: gums 8, lining 8; the px lies INSIDE the lay opening (the paint has an edge or a hole where the lay is whole)
+   (b) c4_draws_seat (540, 566) lower teeth: the nearest px of the paint's opening 13.00 px away at (545, 554), the paint has tongue there; the nearest px of the paint's lower teeth in that piece: none of that part in the piece
+==== (d) his two rules in my sum: skin triangles 6,795; distinct sides by the rows' numbers 10,649; rule A (held by exactly one skin triangle, by the rows' numbers): 1,326 (his 1,326); rule B (rows with equal stored numbers at rest taken as one; 6,598 places of 7,439 rows): 492 (his 492) -> his rule is laid
+   my 300 open edges among his 492: 300; his that are not mine: 192; what closes each of those by my rule: a triangle of mixed parts: 192
+   of his 492, closed by no triangle of the whole head by my rule: 300
+==== (d) the nearest of his 492 to each of the 5 px, from the px's middle, in its own cell
+   c2_seat_r20 (504, 545) lining | the cover 1.131 m | the miss that stands 1.00 px
+      the nearest of his 492, of any depth: 1.43 px away at (505.9, 545.1), rows 2269-2268 of skin triangle 4548 (looks away), +160.9 mm against the cover; hidden in the lay: skin lies 166.2 mm before it; closed in the file by a triangle of mixed parts; not one of my 300  -> OUTSIDE THE MISS, NOT FAR
+      the nearest of his 492 within 5 mm of the cover's depth, of 22: 4.56 px away at (507.7, 542.3), rows 1702-1754 of skin triangle 9335 (looks away), -4.0 mm against the cover; hidden in the lay: skin lies 6.2 mm before it; closed in the file by a triangle of mixed parts; not one of my 300  -> FAR OUTSIDE THE MISS
+      of his 492 within 5 px: 4 (closed by no triangle: 0); within 15 px: 20 (closed by no triangle: 5); within the miss: 0 (closed by no triangle: 0)
+   c3_seat_l20 (497, 527) lining | the cover 1.123 m | the miss that stands 1.21 px
+      the nearest of his 492, of any depth: 1.01 px away at (497.5, 528.5), rows 1704-1916 of skin triangle 9418 (faces the eye), +4.7 mm against the cover; hidden in the lay: skin lies 3.0 mm before it; closed in the file by a triangle of mixed parts; not one of my 300  -> INSIDE THE MISS
+      the nearest of his 492 within 5 mm of the cover's depth, of 25: 1.01 px away at (497.5, 528.5), rows 1704-1916 of skin triangle 9418 (faces the eye), +4.7 mm against the cover; hidden in the lay: skin lies 3.0 mm before it; closed in the file by a triangle of mixed parts; not one of my 300  -> INSIDE THE MISS
+      of his 492 within 5 px: 4 (closed by no triangle: 0); within 15 px: 9 (closed by no triangle: 2); within the miss: 2 (closed by no triangle: 0)
+   c3_seat_l20 (502, 562) lining | the cover 1.123 m | the miss that stands 1.21 px
+      the nearest of his 492, of any depth: 15.74 px away at (492.6, 550.3), rows 2386-2403 of skin triangle 4687 (looks away), +155.9 mm against the cover; hidden in the lay: skin lies 149.9 mm before it; closed in the file by a triangle of mixed parts; not one of my 300  -> FAR OUTSIDE THE MISS
+      the nearest of his 492 within 5 mm of the cover's depth, of 26: 27.94 px away at (502.5, 534.6), rows 1754-1734 of skin triangle 8628 (faces the eye), -0.8 mm against the cover; hidden in the lay: skin lies 0.8 mm before it; closed in the file by a triangle of mixed parts; not one of my 300  -> FAR OUTSIDE THE MISS
+      of his 492 within 5 px: 0 (closed by no triangle: 0); within 15 px: 0 (closed by no triangle: 0); within the miss: 0 (closed by no triangle: 0)
+   c3_seat_l20 (528, 556) lower teeth | the cover 1.098 m | the miss that stands 1.21 px
+      the nearest of his 492, of any depth: 6.14 px away at (530.6, 550.7), rows 1778-1788 of skin triangle 8626 (looks away), +2.8 mm against the cover; hidden in the lay: skin lies 4.3 mm before it; closed in the file by a triangle of mixed parts; not one of my 300  -> FAR OUTSIDE THE MISS
+      the nearest of his 492 within 5 mm of the cover's depth, of 30: 6.14 px away at (530.6, 550.7), rows 1778-1788 of skin triangle 8626 (looks away), +2.8 mm against the cover; hidden in the lay: skin lies 4.3 mm before it; closed in the file by a triangle of mixed parts; not one of my 300  -> FAR OUTSIDE THE MISS
+      of his 492 within 5 px: 0 (closed by no triangle: 0); within 15 px: 9 (closed by no triangle: 0); within the miss: 0 (closed by no triangle: 0)
+   c4_draws_seat (540, 566) lower teeth | the cover 1.089 m | the miss that stands 1.00 px
+      the nearest of his 492, of any depth: 10.71 px away at (539.0, 555.9), rows 7331-1703 of skin triangle 9415 (looks away), -7.2 mm against the cover; hidden in the lay: skin lies 4.4 mm before it; closed in the file by a triangle of mixed parts; not one of my 300  -> FAR OUTSIDE THE MISS
+      the nearest of his 492 within 5 mm of the cover's depth, of 23: 15.73 px away at (552.3, 556.1), rows 2836-1924 of skin triangle 9370 (looks away), -3.5 mm against the cover; hidden in the lay: skin lies 4.5 mm before it; closed in the file by a triangle of mixed parts; not one of my 300  -> FAR OUTSIDE THE MISS
+      of his 492 within 5 px: 0 (closed by no triangle: 0); within 15 px: 4 (closed by no triangle: 0); within the miss: 0 (closed by no triangle: 0)
+==== the forecast, each line as it fell
+(s1) the 5.39 px rim miss over 10 px from c3 (497, 527) and inside the lay's opening -> HELD
+(s2) from the paint's opening: c2 (504, 545) 5.66 px, c3 (497, 527) 2.83 px, c3 (502, 562) 24.60 px, c3 (528, 556) 10.77 px, c4 (540, 566) 13.00 px -> HELD
+(s3) my sum gives 1,326 and 492: 1,326 and 492 -> HELD
+(s4) all of my 300 among his 492, and each other closed by a triangle of mixed parts or of another part -> HELD
+(s5) the nearest of his 492 within 5 mm of the cover's depth under 10 px at 3 or more of the 5 px: at 3 -> HELD; inside the miss that stands at none: ['outside the miss, not far', 'inside the miss', 'far outside the miss', 'far outside the miss', 'far outside the miss'] | ['far outside the miss', 'inside the miss', 'far outside the miss', 'far outside the miss', 'far outside the miss'] -> FELL
+(rs1) one of his 492, not of my 300, closed by no triangle by my rule: no | (rs2) one of his 492 that no triangle closes, inside the miss at a px: no | (rs3) the 5.39 px miss within 5.39 px of c3 (497, 527) and outside the lay's opening: no
+(s6) run time 4.0 s
+exit 0
