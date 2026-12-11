@@ -490,6 +490,28 @@ NOT yet forecast; a forecast is written and pushed before any run,
 and neither runs without the lead's word (B6402 (6)). Each is one
 browser at a time with the disk printed first (2,660 MB now).
 
+In his record already, on OLDER head files (1:55 PM MT; added on my own
+check of the "cannot say" rows against the first builder's
+records; no row moves). STATED by his
+lower_lip_top_band_with_the_lights_parts_off.json (B2419 (3);
+rough 90406a6d, film 657a61c8, not the standing pair; the lower
+lip's top BAND's 308 px, not the rim's rows' own px): the band's
+mean Lum with one part taken away for one draw:
+
+| Cell | As is | Donnie's own top lamp off | The lamp's bounce off | No shadows | The skin's normal picture off | No light at all |
+|---|---|---|---|---|---|---|
+| rough, rest | 208.4 | 123.4 | 200.0 | 208.4 | 204.4 | 6.2 |
+| rough, laugh | 213.2 | 142.7 | 206.4 | 213.2 | 208.6 | 8.2 |
+| film, rest | 196.0 | 123.9 | 180.5 | 207.7 | 193.1 | 9.0 |
+| film, laugh | 191.1 | 142.9 | 173.8 | 210.8 | 188.1 | 12.7 |
+
+Each one light's part that is not in this table moves it by 8.5
+or less (an inline count over his record's cells, not a committed
+tool; not mailed as a number). So on those
+files his own top lamp carries the largest one part of that
+band's Lum. What it says of the standing pair and of the rim's 2
+rows: UNKNOWN; the rows stay under "cannot say".
+
 The pale rim's 4 rows, their notes read whole (12:42 PM MT; STATED,
 shapes.test.mjs lines 2198 to 2211 and 2237 to 2248). "The row is
 the hair's builder's own, as it stands at his commit 757c94cdc042"
