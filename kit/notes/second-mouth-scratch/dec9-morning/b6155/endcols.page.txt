@@ -17,7 +17,7 @@ C4 MEASURED (the kept log's lines 21, 59, 62). The outline runs page x 774 to 90
    columns, x 775 and 904, are 11 and 9 px.
 C5 By files (r13out.out lines 4, 37): at x 774 the tooth holds 19 of 52 places, the hollow 33; at x 905 the tooth holds 63 of 72, the hollow 8,
    skin 1. So the left end column is mostly hollow by files and the right end column mostly tooth, yet neither is lit on the page.
-   Why the right one is not lit: UNKNOWN. My ends paint stands there (r1top T2 gives it 4 to 7 px further in, 0.24 to 0.25 with the top
+   Why the right one is not lit: UNKNOWN. My ends paint stands there (r1top T2 gives it 3 to 7 px further in, 0.24 to 0.25 with the top
    paint); the lamps stand there too. I reckon no Lum from a paint and step no knob.
 C6 What this bears on. Row 13 asks a lit row at least 8.3 px narrower (Mail 428). The two end columns are 2 px of that already and are not
    counted lit. Row 1 counts 7 px here that are the rim's half px. Neither is met by this; no trial is opened.
