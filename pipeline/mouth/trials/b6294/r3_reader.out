@@ -1,0 +1,30 @@
+pipeline/mouth/trials/lowstrip.py
+{"eyeLookDownLeft": 0.038, "eyeLookInLeft": 0.034, "eyeLookDownRight": 0.038, "eyeLookOutRight": 0.032, "jawOpen": 0.3, "mouthSmileLeft": 0.78, "mouthSmileRight": 0.78, "mouthFrownLeft": 0.4, "mouthFrownRight": 0.4, "mouthShrugLower": 0.6, "mouthLowerDownLeft": 0.08, "mouthLowerDownRight": 0.08, "mouthUpperUpLeft": 0.12, "mouthUpperUpRight": 0.12, "browInnerUp": 0.12, "browOuterUpLeft": 0.52, "browOuterUpRight": 0.11, "cheekSquintLeft": 0.6, "cheekSquintRight": 0.6, "noseSneerLeft": 0.14, "noseSneerRight": 0.14, "sal_cigarClench": 1.0, "sal_laughLowerRow": 1.0}
+['pose', 'seenFromMm', 'bars'] {'pose': "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)", 'seenFromMm': 0.2, 'bars': 'dict', 'tiers': 'dict'}
+== pipeline/mouth/trials/lowstrip.py
+3:across the mouth, seen level from before (or from --elev degrees over the level: v = y cos e - z sin e), what share of the upper row's seen width the
+22:def opt(name, d): return float(sys.argv[sys.argv.index(name) + 1]) if name in sys.argv else d
+23:def main():
+24:    src = sys.argv[1]; wts = {k: float(v) for k, v in (kv.split('=') for kv in sys.argv[2].split(','))}
+26:    R, P, part, F, jaw, miss = read(src, wts); e = np.radians(elev); ce, se = np.cos(e), np.sin(e)
+27:    if '--turn' in sys.argv:   # --turn pitchDeg,axisBehindFrontMm,rollDeg,rollAtXMm: the lower row turned as one stiff thing at the pose (the fit's lowerRowTurnIn), no fit
+28:        tv = [float(v) for v in sys.argv[sys.argv.index('--turn') + 1].split(',')]; tb, td, ta, tx = tv[:4]; tup = tv[4] if len(tv) > 4 else 0.0; lo_ = part == 2; row = P[lo_]; tb, ta = np.radians(tb), np.radians(ta)
+30:        q1 = np.stack([q[:, 0], q[:, 1] * np.cos(tb) + q[:, 2] * np.sin(tb), -q[:, 1] * np.sin(tb) + q[:, 2] * np.cos(tb)], 1)
+31:        P = P.copy(); P[lo_] = piv + np.stack([q1[:, 0] * np.cos(ta) + q1[:, 1] * np.sin(ta), -q1[:, 0] * np.sin(ta) + q1[:, 1] * np.cos(ta), q1[:, 2]], 1)
+33:    X = P[:, 0] * 1000; V = (P[:, 1] * ce - P[:, 2] * se) * 1000
+36:    def spans(tris):
+48:    def edge_line(tris, hi):
+50:    def tris_of(mask, k=3): return F[mask[F].sum(axis=1) >= k]
+53:    skinF = F[near[F].all(axis=1) & (np.abs(R[F, 1].mean(axis=1) - line) < 0.035)]; sk = spans(skinF)
+63:    if '--cut' in sys.argv:   # a thing of the room that hides the mouth beyond x (Sal's cigar: read off a picture, not in the head's file)
+65:    if '--lines' in sys.argv:
+66:        with open(sys.argv[sys.argv.index('--lines') + 1], 'w') as fh:
+70:    print(f"{src}: {len(R)} points; shapes the file lacks: {miss or 'none'}; view {elev:g} deg over the level; columns of {col:g} mm; a thing is seen from {h:g} mm")
+79:    def strip(raise_, drop):
+84:    RU, RL = R[up] * 1000, R[lo] * 1000
+85:    def approach(d):
+100:    if '--plot' in sys.argv:
+103:        def ln(arr, ok, **k): ax.plot(xc[w & ok], arr[w & ok], **k)
+106:        rs = [float(v) for v in sys.argv[sys.argv.index('--raises') + 1].split(',') if v] if '--raises' in sys.argv else [1.0, 2.0, 3.0]   # --raises a,b,c: the raised lines drawn ('' for none)
+109:        ax.set_title(f"{sys.argv[sys.argv.index('--title') + 1] if '--title' in sys.argv else os.path.basename(src)}: the laugh's peak from the file, view {elev:g} deg over the level; no draw", fontsize=10)
+110:        ax.grid(alpha=0.3); ax.legend(fontsize=8, loc='center', ncol=2, bbox_to_anchor=(0.45, 0.42)); fig.tight_layout(); fig.savefig(sys.argv[sys.argv.index('--plot') + 1]); print('  plot ' + sys.argv[sys.argv.index('--plot') + 1])

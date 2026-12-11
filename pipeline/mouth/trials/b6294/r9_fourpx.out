@@ -1,0 +1,9 @@
+the 4 px of 8:43 AM (depth test on) against the green of (b) (depth test off), the same eye, pose and tick:
+  (515, 630): plain (np.int64(226), np.int64(153), np.int64(121)), painted at 8:43 (np.int64(204), np.int64(173), np.int64(86)), in (b) (np.int64(156), np.int64(221), np.int64(86)) green in (b): True; the green of (b) in that column: y 630 to 696
+  (526, 630): plain (np.int64(240), np.int64(142), np.int64(108)), painted at 8:43 (np.int64(219), np.int64(180), np.int64(101)), in (b) (np.int64(199), np.int64(200), np.int64(96)) green in (b): False; the green of (b) in that column: y 631 to 691
+  (527, 630): plain (np.int64(241), np.int64(142), np.int64(109)), painted at 8:43 (np.int64(219), np.int64(180), np.int64(102)), in (b) (np.int64(200), np.int64(200), np.int64(96)) green in (b): False; the green of (b) in that column: y 631 to 691
+  (517, 634): plain (np.int64(224), np.int64(120), np.int64(89)), painted at 8:43 (np.int64(201), np.int64(173), np.int64(85)), in (b) (np.int64(156), np.int64(221), np.int64(86)) green in (b): True; the green of (b) in that column: y 631 to 696
+(b): px that differ and are not green 369; of them within 1 px of a green px 369, within 3 px 369; the farthest 1.4 px; their box x 406 to 686, y 626 to 700
+(a): px that differ and are not green 97; within 1 px of a green px 96, within 3 px 96; the farthest 42.4 px
+written: control.mouth_box2_3x_nearest.png, box x 330 to 700, y 420 to 540 at 3 times, nearest
+written: depthoff.mouth_chin_2x_nearest.png, box x 330 to 700, y 510 to 720 at 2 times, nearest

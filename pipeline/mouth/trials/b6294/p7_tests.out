@@ -1,0 +1,32 @@
+== tests of the tip whose name holds laugh, teeth, mouth or lower-row:
+tests/capture.mouths.test.ts tests/faces.donnie-laugh-mouth.test.ts tests/faces.laugh-bursts.test.ts tests/faces.laugh-floor.test.ts tests/faces.laugh-shapes.test.ts tests/faces.laugh-sound.test.ts tests/faces.laugh-squeeze.test.ts tests/faces.laugh.test.ts tests/faces.sal-cigar-mouth-hold.test.ts tests/faces.sal-laugh-cigar-lip-gap.browser.test.ts tests/faces.sal-laugh-eye-arch.test.ts tests/faces.sal-laugh-iris.test.ts tests/faces.sal-laugh-nights.test.ts tests/faces.sal-laugh-pitch-ease.test.ts tests/faces.sal-laugh-upper-lip-drawn.browser.test.ts tests/faces.sal-smile-teeth-band.test.ts tests/faces.vince-laugh-brow.test.ts tests/faces.vince-laugh-v1.test.ts tests/faces.vince-pick-teeth-slit.browser.test.ts tests/head.sal-b2889a-laugh-upper-lip.test.ts tests/head.sal-b2960c-laugh-undereye-patches.test.ts tests/head.sal-b4038-laugh-lower-row.test.ts tests/men.actlaugh.test.ts tests/men.laughbeats-draw.test.ts tests/men.laughbeats.test.ts tests/men.laughbuild.test.ts tests/men.laughcount.test.ts tests/men.laughover.test.ts tests/men.laughsaid.test.ts tests/men.laughstop-headstep.test.ts tests/mouth.bake.test.ts tests/pipeline.mouth.bytes.test.ts tests/scene.donnie.mouth-inside.test.ts tests/scene.donnie.mouth-neck.test.ts tests/scene.donnie.mouth-reach.test.ts tests/scene.donnie.mouth-rim.test.ts tests/scene.donnie.mouth-rows.test.ts tests/scene.donnie.mouth-tone.test.ts tests/scene.donnie.mouth-tongue-width.test.ts tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts tests/scene.sal.b2712-laugh-pupil-hidden.browser.test.ts tests/scene.sal.laugh-flap.browser.test.ts tests/scene.sal.laugh-line-at-start.test.ts tests/scene.sal.laugh-look.test.ts tests/scene.sal.laugh-stop-headstep.test.ts tests/scene.sal.mouth-drawn.test.ts tests/sound.laugh.test.ts tests/sound.laughpool.test.ts tests/sound.mouthsound.test.ts tests/talk.mouth-drawn.test.ts tests/talk.mouthtimes.test.ts tests/tools.clip-mouths.test.ts tests/world.donnie.laugh-lip-r255.browser.test.ts tests/world.donnie.mouthbox.test.ts tests/world.vince.mouth-inside.browser.test.ts tests/world.vince.mouth-switch.test.ts tests/world.vince.mouthbox.test.ts 
+== tests/head.sal-b4038-laugh-lower-row.test.ts at the tip: what it reads
+1:import { createHash } from "node:crypto";
+2:import { readFileSync } from "node:fs";
+3:import { resolve } from "node:path";
+4:import { describe, expect, it } from "vitest";
+10:// What this row reads: pipeline/mouth/built/sal.laughstrip.json, written by pipeline/mouth/laugh_strip.py from the pair
+11:// itself with no draw (lowstrip.py's columns of 0.5 mm: the upper lip's rim, the lower lip's crest, the upper row's tips,
+16:// RED, MEASURED on the fit as it stood at 5ad445c5e (no sal_laughLowerRow): film width 0.014 level / 0.093 from the
+19:// row, sal_laughLowerRow, a stiff turn of 9 degrees and nothing else, at the weight sal_laughUpperLip has at the peak.
+25:const RECORD = resolve(process.cwd(), "pipeline/mouth/built/sal.laughstrip.json");
+31:const record = JSON.parse(readFileSync(RECORD, "utf8")) as Rec;
+33:describe("B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw)", () => {
+34:  it("the bars in the record are B4002's: width 0.50 to 0.70, greatest height 0.25 to 0.40", () => {
+35:    expect(record.bars.widthShare).toEqual([0.5, 0.7]);
+36:    expect(record.bars.greatestShare).toEqual([0.25, 0.4]);
+40:    it(`${tier}: the record speaks of the pair that stands (sha256 of sal-head.${tier}.glb)`, () => {
+41:      const sha = createHash("sha256").update(readFileSync(resolve(HEAD_DIR, `sal-head.${tier}.glb`))).digest("hex");
+42:      expect(record.tiers[tier].sha256).toBe(sha);
+46:      it(`${tier}, ${view}: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth's within 0.25 to 0.40`, () => {
+51:        expect(v.widthShare, `${tier} ${view}: width share`).toBeGreaterThanOrEqual(0.5);
+52:        expect(v.widthShare, `${tier} ${view}: width share`).toBeLessThanOrEqual(0.7);
+53:        expect(v.greatestShare, `${tier} ${view}: greatest height share`).toBeGreaterThanOrEqual(0.25);
+54:        expect(v.greatestShare, `${tier} ${view}: greatest height share`).toBeLessThanOrEqual(0.4);
+== head.ts at the tip, applyFace:
+73:    if (!mesh.isMesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return;
+202:export const applyFace = (head: Head, face: Face): void => {
+204:    const values = mesh.morphTargetInfluences!;
+205:    for (const name in at) values[at[name]!] = face.shapes[name] ?? 0;
+208:    for (const name in face.shapes) if (face.shapes[name]! > 0 && !head.names.includes(name) && !head.missing.includes(name)) head.missing.push(name);
+228:      const at = rideOf(basePos, head.own.rideM, face.shapes);

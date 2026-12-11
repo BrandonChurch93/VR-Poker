@@ -1,0 +1,20 @@
+the clone: HEAD 0743e0b4; its own rough head b59581fc60e6c303; the make 3397200 B, sha256 11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3
+9:05:50 AM before (4) the page opened with preset=night.open, no still: root 775 MB, /dev/shm 2597 MB, load 0.73, memory 5410 MB
+stage preset: exit 1, 9 s
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+case preset
+file:///dev/shm/c79/pipeline/mouth/drawb6294.mjs:41
+if (print.control) console.log(`the control: ${JSON.stringify(print.control)}`);
+^
+
+ReferenceError: Cannot access 'print' before initialization
+    at file:///dev/shm/c79/pipeline/mouth/drawb6294.mjs:41:1
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+
+Node.js v20.20.2
+files: 100 .;300 ..;2 exit;462 log.txt;8177 preset_read.json;
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]; its rough head b59581fc60e6c303
+9:06:00 AM after stage preset: root 775 MB, /dev/shm 2597 MB
+exit 0

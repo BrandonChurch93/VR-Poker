@@ -1,0 +1,19 @@
+refs that hold 438d59f57: agent/mouth-inside-fit-b3852 agent/mouth-inside-fit-sr1 mi/fit5429 mi/fit5429b mi/fit5429r mi/fit5429s 
+files of 438d59f57 under src: src/faces/face.ts src/faces/live.ts 
+its lines adding the name:
+22:+            if (man === "Sal") v.sal_laughUpperLip = Math.max(v.sal_laughUpperLip ?? 0, kJaw);
+34:+      sal_laughUpperLip: 0.65,
+42:+      sal_laughUpperLip: 0.35,
+git blame at refs/heads/agent/mouth-inside-fit-b3852, face.ts line 88:
+438d59f57d (Brandon Church Dec 08 02:01 88)             if (man === "Sal") v.sal_laughUpperLip = Math.max(v.sal_laughUpperLip ?? 0, kJaw);
+the ruling's word in my own trial files on how the lower row was to be played:
+81:+    // TRIAL DRIVER (B4038, scratch tree only, not in git): sal_laughLowerRow takes the weight of sal_laughUpperLip. The take's face at F1.03 f124 carries
+85:+    for (const name in at) values[at[name]!] = name === "sal_laughLowerRow" ? lrW : (face.shapes[name] ?? 0);
+86:+    if (at.sal_laughLowerRow !== undefined) (globalThis as any).__lr = [at.sal_laughLowerRow, face.shapes.sal_laughUpperLip ?? -1, values[at.sal_laughLowerRow]];
+3:--- a/src/faces/head.ts
+4:+++ b/src/faces/head.ts
+5:@@ -2,13 +2,23 @@
+30:@@ -56,13 +66,20 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
+51:@@ -73,8 +90,8 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
+62:@@ -82,19 +99,25 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
+90:@@ -109,6 +132,14 @@ export const applyFace = (head: Head, face: Face): void => {

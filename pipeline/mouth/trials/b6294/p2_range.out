@@ -1,0 +1,36 @@
+== what the two trial commits changed (names holding live, face, src/, patch):
+d35907d47: 13 files; pipeline/mouth/trials/b4038/b4038_driver.patch pipeline/mouth/trials/b4038/laughLowerRow_fit_mouth_first.patch 
+4a051640f: 12 files; 
+== the scratch clone, trees only: commits of the joined line not in the root clone's main that touch src/faces/face.ts or live.ts
+shallow: false; holds 209e4958: commit; ancestor of the tip: yes
+3665
+1871251e Dec 10 05:38 Brandon Church | Join (upper line, unread, local): the faces' Sal cigar ease at its new tip 768131a5 laid on a merge of its own over the join's 5cbf
+9d1505de Dec 10 01:35 Brandon Church | faces: B5539 (4)(b) Sal cigar +13.5 deg at rest eased to +3.0 deg on laugh & inside mouth hold
+a54b7d86 Dec 10 01:16 Brandon Church | scratch(faces): B5533 (2) lay Vince presets.json faces.rest strictly between lines
+a7d83cd5 Dec 09 06:29 Brandon Church | Upper line (unread): the faces' 1c900686 laid on a merge of its own (one CODE commit over 2114c946: Sal's laugh A1 with mouthLowerD
+1c900686 Dec 09 06:10 Brandon Church | faces: B4661 (1) / B4689 (2) land Sal laugh A1 with mouthLowerDownLeft=0.22
+2235cea2 Dec 09 06:02 Brandon Church | faces: B4683 skip LAUGH_MIX_BY_MAN under breath rows when body.laugh is true
+597ff2d5 Dec 09 04:56 Brandon Church | Merge the faces' 1e44b260 (agent/faces-b4631-laughstop, B4631: the laugh's pitch cap eased out on an early laugh stop, src/faces/fa
+1e44b260 Dec 09 04:48 Brandon Church | faces: ease out laugh pitch cap on early laugh stop (B4631)
+b5fe4a0e Dec 09 03:46 Brandon Church | Merge the faces' f880f0de (agent/faces-b4530-donnie-bursts, one commit over 2d234794, which is laid as b0f2ddb8): src/faces/live.ts
+f880f0de Dec 09 03:44 Brandon Church | faces: drive holdMix.jawOpen by ls.jaw on wordless sound laughs (B4530 / B613)
+01b414f6 Dec 09 02:38 Brandon Church | Merge the faces' 06828cf4 (agent/faces-b4381-d2r04-nose-exhale, over 3cb578e8, which moves 0 files on the line): the nose exhale of
+b0f2ddb8 Dec 09 02:27 Brandon Church | Merge the faces' 2d234794 (agent/faces-b4405-donnie-hold, one commit over 6c54a09f): Donnie's laugh hold carries jawOpen 0.60 and m
+2d234794 Dec 09 02:26 Brandon Church | Lay Donnie laugh hold weights jawOpen 0.60 / mouthUpperUp 0.22 (B4383 (1) / B4405 (b))
+0e168cea Dec 09 02:20 Brandon Church | Ease down-head-pitch cap from stop when a laugh is cut early (B4405 (a))
+06828cf4 Dec 09 02:11 Brandon Church | faces: skip laughSoundActive and head shake on breath/exhale cues (B4334 (3) / B4381 (1))
+37b5f637 Dec 08 21:06 Brandon Church | faces: restore Sal laugh pulse mouthLowerDownLeft/Right to 0.08/0.08 (B4048)
+791aad6e Dec 08 19:08 Brandon Church | Faces: tilt Sal laugh pulse mouthLowerDownLeft 0.40 / Right 0.00 (B3894 (2) / B3950, m262 p9)
+dafddb6a Dec 08 17:30 Brandon Church | Faces: nudge Sal laugh pulse jawOpen 0.24->0.30 and mouthLowerDown 0.04->0.08 (B3829 (2))
+6138ab57 Dec 08 14:22 Brandon Church | Join (upper line): the faces' 408b49f9 (agent/faces-b3670-vince-upper; two commits over fbc3cc5d, the row red first at 89de7208; th
+408b49f9 Dec 08 14:21 Brandon Church | faces: land B3653 (1) / B3670 (2) Vince jawOpen 0.28 -> 0.36 on upper-line laugh
+9686c028 Dec 08 12:38 Brandon Church | Join (upper line): the faces' c7770f86 (the lead's B3577 (1), B3578 (1), named 5:35 AM; agent/faces-b3577-siprelease, one commit ov
+c7770f86 Dec 08 12:33 Brandon Church | Faces: ease You head-yaw share to 0.5 during sips so sip-release stays < 0.24 rad (B3577 (1))
+5944db96 Dec 08 10:53 Brandon Church | Join (upper line): the faces' 713cbe29 (B3302, the lead's B3443 (3): turnAt, a reader of the head's and shoulders' turn after its b
+713cbe29 Dec 08 09:25 Brandon Church | B3302: add turnAt post-bound head/shoulders helper
+33c957b1 Dec 08 08:39 Brandon Church | fix(faces): restore Sal EYE_LATERAL_TURN_BY_MAN to 30/32 over 8fddf2d6 (B3367 (a))
+712e1c03 Dec 08 08:03 Brandon Church | B3309 / B3327: restore Sal lateral eye bounds 30/32 for whole-blink and ease wide-look step under 0.24 rad
+2bad8517 Dec 08 07:02 Brandon Church | Faces: eliminate eye-disc asymmetry on You looks via smooth spatial head-yaw share (B3234 (3), B3278 (1))
+4c5e89b9 Dec 08 06:13 Brandon Church | B3234 (1) / m141: land Vince working laugh V1 with red-first row
+c1c16b69 Dec 08 05:58 Brandon Church | B3271 (2)(a): make headShare 0.80 / eyeComfortYaw 10 per-man (Donnie only)
+85958ff0 Dec 08 05:45 Brandon Church | B3212 (3): land Sal smile Kind A (m126) with upper-teeth band row

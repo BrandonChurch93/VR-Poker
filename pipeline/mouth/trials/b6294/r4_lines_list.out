@@ -1,0 +1,16 @@
+x rim crest upper_tips lower_tops
+-44.75 -83.44 -83.44 nan nan
+-44.25 -83.44 -83.44 nan nan
+-43.75 -83.44 -83.44 nan nan
+181 /dev/shm/mi/b6281/lines.made.0.txt
+    def strip(raise_, drop):
+        c2 = crest - drop; t2 = topL + raise_ * ce; win = np.where(hasU & (tipU < rim), np.maximum(tipU, c2), rim)
+        winok = hasC & hasR & (rim > c2); seen = hasL & winok & (np.minimum(t2, win) - c2 >= h)
+        hts = (np.minimum(t2, win) - c2)[seen]; return seen.sum() * col, (float(np.median(hts)) if seen.any() else 0.0), seen
+    # the rows' nearest approach at rest, lower row raised
+    if '--lines' in sys.argv:
+        with open(sys.argv[sys.argv.index('--lines') + 1], 'w') as fh:
+            fh.write('x rim crest upper_tips lower_tops\n')
+            for c in range(n): fh.write(f"{xc[c]:.2f} " + ' '.join(f"{v:.2f}" if abs(v) < 1e8 else 'nan' for v in (rim[c], crest[c], tipU[c], topL[c])) + '\n')
+    openc = hasC & hasR & (rim > crest); seenU = hasU & hasR & hasC & (rim - tipU >= h) & (rim > crest) & (rim - np.maximum(tipU, crest) >= h); WU = seenU.sum() * col
+== LIST

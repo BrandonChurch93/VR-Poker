@@ -1,0 +1,10 @@
+root clone, every local ref, git log -S over src:
+exit 0
+root clone, every local ref, over tests and pipeline/mouth/*.py|mjs (first 25):
+224ca693d Dec 11 16:03 Brandon Church | mouth trials b6294: the reads, the way, the tools, the bars and the forecast, before any draw
+c2008a208 Dec 11 14:51 Brandon Church | mouth trials b6255 (3) after b6258: the way of the one scratch make (a lay of the one number's shift), its tool and chain, before the make
+7e37f4c7b Dec 09 07:02 Brandon Church | Sal: B4038's two red rough rows: the print, the control fit (the same bytes again) and trial SR1's recipe with its bars said before the fit
+a9544e0a5 Dec 09 00:10 Brandon Church | mouth trials: B4089/B4171 tools and reads, B4213 Vince's one fit (VT59 reads, VT62, gumthrough.py, vopen.py)
+4a051640f Dec 08 21:56 Brandon Church | mouth fit, Sal: TRIAL sal_laughLowerRow (B4038), a stiff turn of the lower row of 9 degrees at the laugh, with its red row
+d35907d47 Dec 08 21:34 Brandon Church | mouth trials: B4038's trial shape sal_laughLowerRow (key, recipe, reads, red row), Vince's rowup.py, B4046's sheet tools
+refs in root: 235; commits reachable: 10644

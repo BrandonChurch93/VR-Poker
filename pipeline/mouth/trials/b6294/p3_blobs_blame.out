@@ -1,0 +1,14 @@
+== commits of 209e4958..0743e0b4 that touch face.ts or live.ts: 63; not merges: 53
+== those after Dec 8 9:34 PM MT (the trial shape's first commit d35907d47), the two files' blobs, held here or not, and the name's count where held:
+1871251e face.ts 13a74e0c held, LowerRow x 0, UpperLip x 1
+a7d83cd5 face.ts 4c268e7e held, LowerRow x 0, UpperLip x 1
+9d1505de face.ts 9f440e5b not held
+a54b7d86 face.ts c95251c0 not held
+2235cea2 live.ts 037300f5 not held
+597ff2d5 live.ts 0d16ea09 not held
+1871251e live.ts 69c900b9 held, LowerRow x 0, UpperLip x 2
+1e44b260 live.ts 6aefccd2 not held
+a54b7d86 live.ts 7e97ad2a held, LowerRow x 0, UpperLip x 2
+1c900686 live.ts c493154c not held
+== blame, the tip, face.ts 140 to 147 and live.ts 950 to 966 (one call):
+invalid character 'b' looking for beginning of value

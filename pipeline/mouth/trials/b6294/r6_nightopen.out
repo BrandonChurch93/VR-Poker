@@ -1,0 +1,22 @@
+C79
+tools/faces_head_measure.mjs:231:      const { page, close } = await openPage({ width: 640, height: 640, tier, seed: 1987, query: { preset: "night.open" } });
+WT231
+/tmp/wt231/tools/faces_head_measure.mjs:231:      const { page, close } = await openPage({ width: 640, height: 640, tier, seed: 1987, query: { preset: "night.open" } });
+UNKNOWN-PRESET
+/dev/shm/c79/src/capture/presets.ts:12:import { CARD_PLAYS, cardHands, presetOfCardPlay } from "../shop/cardhands";
+/dev/shm/c79/src/capture/presets.ts:13:import { presetOfGag, SHOP_GAGS } from "../shop/gags";
+/dev/shm/c79/src/capture/presets.ts:121:  gamePresets[presetOfGag(name)] = { what: `The shop: ${gag.what}`, seconds: gag.seconds, memory: { nightsPlayed: 3, lastNightBust: false, heard: [] }, autoplay: gag.autoplay === true, gag: name };
+/dev/shm/c79/src/capture/presets.ts:127:  gamePresets[presetOfCardPlay(name)] = {
+/dev/shm/c79/src/capture/worldtake.ts:90:  const name = o.preset && gamePresets[o.preset] ? o.preset : defaultGamePreset;
+/dev/shm/c79/src/capture/worldtake.ts:92:  const preset: GamePreset = gamePresets[name];
+/dev/shm/c79/src/capture/worldtake.ts:231:  const ticks = Math.max(0, Math.floor(o.ticks ?? gamePresets[night.preset].seconds * clock.tickHz));
+/dev/shm/c79/src/capture/worldtake.ts:272:    ...(gamePresets[night.preset].record ? { review: gamePresets[night.preset].record!() } : {}),
+/dev/shm/c79/src/capture/api.ts:825:        startGame(wanted, Number.isInteger(newSeed) || !gamePresets[wanted].seed || wanted === preset ? seed : null);
+/dev/shm/c79/src/shop/cardhands.ts:368:export const presetOfCardPlay = (name: string): string => `shop.card.${name}`;
+/dev/shm/c79/src/shop/gags.ts:298:export const presetOfGag = (name: string): string => (name.startsWith("buy.") && THING_IDS.includes(name.slice(4)) ? `shop.${name.slice(4)}` : `gag.${name}`);
+==
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b6270/WORDS_b6270_2.md:11:So for the 16 rows of my list (asked "night.open") the page's preset was the nearest name to "night.open" or
+== page.mjs
+1:// Opens the page in capture mode for a helper command: a built copy of the site, frozen for the run, on
+45:export const openPage = async ({ width = 1280, height = 720, tier = "rough", seed, query = {}, timeoutMs = 600000, from = root } = {}) => {
+47:  const opened = await openSite(site.dir, { width, height, tier, seed, query, timeoutMs, beside: [site.publicDir] });

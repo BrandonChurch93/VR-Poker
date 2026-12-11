@@ -1,0 +1,33 @@
+made.0 columns seen 86 sum of heights x 0.5 mm = 69.3 mm2 greatest 2.64 median 1.59 mm x -17.75 to 24.75 px at 2.634 px/mm: 481
+made.0.44 columns seen 88 sum of heights x 0.5 mm = 76.4 mm2 greatest 2.81 median 1.73 mm x -17.75 to 25.75 px at 2.634 px/mm: 530
+today.0 columns seen 73 sum of heights x 0.5 mm = 43.3 mm2 greatest 2.02 median 1.20 mm x -16.75 to 20.75 px at 2.634 px/mm: 300
+# B6255 (2): my claims and sheets that hang on the preset of miss 2 (Report 369)
+
+Written 7:46 AM Mountain Time, Dec 11. By file and by the kept logs; no draw, no run. Prints: /dev/shm/mi/b6255/l1 to l8.
+
+## Misses and limits first
+
+1. I have not opened every claim in the 16 folders. The rows below name each folder's stills and its heading; where
+   I did not read what was claimed or what rests on it, the cell says UNKNOWN. This list is the scripts' list, whole
+   (50 lines of search, every call of the drawer without --take), not a whole list of sentences.
+2. The times are each folder's last commit on this branch, turned to Mountain Time; they are not the draws' times.
+3. "night.open" is no preset of the game at all, by text: it stands in no file under src/ of the clone (d3a519d4).
+   src/capture/worldtake.ts 90 takes the default where the name is not a preset, and the default is "night.first"
+   (src/capture/presets.ts 136). So by the text the page opened on night.first. STATED for the tree /tmp/wt231, whose
+   src/ I did not read; that the page's own start takes the same road as worldtake.ts 90 is not read either.
+4. What the preset changes in a picture of the mouth is UNKNOWN to me. By presets.ts 85, hand.before-draw is the
+   betting before the draw (the hand dealt); night.first is the night from sitting down. The drawer lays the man's
+   own face, his look and the eye itself (lines 219 to 239); the room, the table and the other men are the preset's.
+
+## What the kept logs say
+
+Four logs of such draws are kept: /tmp/mouth-proof/vparts/vt90L, vt90Lw and vt90R (log.film.txt), and vt90Rp's
+(in git: b5244/draw.vt90Rp.log.film.txt, 274 B). None holds the word preset, night or before-draw. The drawer prints
+the preset only with --take (line 191). So for EVERY row below: the log says nothing; on which preset the page
+opened is UNKNOWN by log, and "the default, night.first" by text. All other logs are gone.
+Forecast L3 held. L4 held by text (proofb29.mjs line 107 hands --preset to the page). L5: proofT.mjs's calls in my
+scripts are with --take, or name no preset; not on this list.
+
+## The rows (all by proofP.mjs on /tmp/wt231 with "--preset hand.before-draw" and no --take)
+
+| folder (ruling) | last commit, MT | stills | what was claimed | a ruling or a reader's answer on it |
