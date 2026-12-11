@@ -1061,3 +1061,37 @@ and x5/unit_by_value/x5_kinds_read_by_chain_9.json. Cost 55 s (forecast about 49
   (B1838 (5)): 1 red by value, 1 passed; the picture-right corner at the carried hold, no thin pale line (B4516 (3), B4546): 1 red.
 | 1274, 5 rough, the eyes' stills (10:02 to 10:10 AM; a later line of the table CHAIN BY CHAIN) | 462 s (forecast about 459 s) | 150 | 161 | 51 | 18 by cut names (chain 8's) | NECK STEP LEFT OUT; stills alone, 20 in e; the count does not move, chain 6 reads them |
 | 1275, 6 page,page2,aim,shade rough (10:10 to 10:11 AM; a later line of the table CHAIN BY CHAIN) | 46 s (the scratch film's 6 took 38 s) | 161 | 178 | 23 | 18 by cut names (chain 8's) | NECK STEP LEFT OUT; every step exit 0; the step nose not run yet |
+
+## Chains 5 rough and 6 rough (jobs 1274, 1275) by whole names and by kind (10:13 AM MT, Dec 11); NECK STEP LEFT OUT
+
+A read on a scratch file: nothing MET, nothing placed. Records: x5/unit_by_value/x5_after6r_beside_the_standing_folder_by_whole_names_and_by_kind.json
+and x5/unit_by_value/x5_kinds_read_by_chains_5_and_6_rough.json. Cost 462 s and 46 s; every step exit 0; the step nose not run yet.
+
+MISS OF MY FORECAST, FOUND NOW BY THE UNREAD ROWS' OWN WORDS (x5.rows.after6r.vs_folder.json, failedWithNoReadingOfThisFile, 23 rows):
+F1 and F2 said the end state holds 4 unread rows. They were taken from the scratch FILM's copy, where the rough was the standing rough
+and its records were read from the copy as they lay. With a rough that DIFFERS, 11 more rows want a record that NO chain of my
+routine writes:
+- 7 rows, red by value on the standing folder, of the skin at the hair's front edge before the ear, AT THE VERY PLACE x5 MOVES: the
+  pale rim bar by bar (B2660 (1)) 3, pale_rim_line_by_line_26_3.json; the pale rim by the light alone (B2571 (6)) 1,
+  pale_rim_at_the_hairs_foot_26_3.json; the wedge and the dash (B2711 (2)) 3, wedge_and_dash_px_rough.json. F4 named these seven as
+  the rows nearest the moved places and forecast them red as there; I did not check that a chain reads them. None does.
+- 2 rows, passed there: the rough through the join's mouth fit, 0 px of the body inside the opening on the join's two neck rows
+  (neck_px_in_the_mouth_on_the_join.json): the neck step, left out (its tree 01cede1ac is gone from this machine).
+- 2 rows, passed there: the rough on the join at the laugh's peak, no px of the dark line above the tooth tops on the head's skin
+  (line_px_on_the_join_by_part.json, by line_px_by_part_row.py --tree JOIN_TREE): it wants a tree of the join too.
+WHAT I DO: a new chain for the seven rows of the rim, the wedge and the dash (their three tools stand in the folder), its words and
+forecast written and committed before it runs. The four rows of the join's tree stay UNREAD BY NAME; I read them on another tree of
+the join than the folder's record names only with the lead's word.
+- The other 12 unread: the 4 forecast (point 1457; the fold's texels, two; the rough is the file its json names); the nose corner
+  (B2150 (4)) 2, by the step nose after chain 5 on the film; the lids 6 (26.3 upright 2; counted px off the edge 3; lower lids at the
+  look at his cards 1), by chain 7's lids on the rough. My sum: 7 + 2 + 2 + 4 + 2 + 6 = 23.
+
+HELD: new by value: the 19 of chain 8, no other (0 now and not forecast). Red there and passed now: 0.
+- By whole names, of the 169 red by value on the standing folder: 159 red by value now, 10 unread now, 0 passed now. Of the 190 passed
+  there: 161 passed now, 19 red by value now (chain 8's), 10 unread now.
+- THE 28 ROWS THESE CHAINS READ, each as on the standing folder: lids at the laugh's peak from the seat (B2892 (2), B2902 (1)) 8 red
+  by value; lids from the seat at 26.3 upright (B1824) 3 red, 3 passed; the eyes' dark part one whole piece at rest (B2902 (1)) 1
+  red, 4 passed; the eyes' forwards on the file and at the held look (B1919 (2) (a)) 2 red; each eyeball's forward within 1 degree
+  (B1945, B2174 (2)) 1 red; the round black middle on the page (B1787 (3) (a)) 1 red, 1 passed; the shade under the temple end of the
+  picture-right lower lid's roll (B2957 (3)) 1 red; the iris ring by the light's reader (B1721) 1 passed; the iris ring parted
+  (B1844 (3)) 1 passed; the lids' edge across the ball at the held look (B1787 (3) (b)) 1 passed. My sums: 17 red, 11 passed.
