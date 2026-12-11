@@ -6242,3 +6242,21 @@ Forecasts: R1 MET (the row fails). R2 MET (the roll named, tipped, in the flare 
 **Red by name from now, on scratch only:** the Donnie row (tests/shop.donniestays.test.ts, 1 of 1), beside the four bottle rows (tests/shop.bottlestays.test.ts, 4 of 4). Not offered, not laid, named to no one but the lead. No mend follows from me.
 
 **Limits.** Six starts, not the 180: the row cannot say how many starts carry the fault; sections 128 and 130 hold those counts (89 and 49 of the 93, at 3 s). The row reads to 4.5 s after the asking; anything later is not read. It reads the two things the lead named and no other thing of Donnie's or of any other man.
+
+## 139. In words, forecast first with its ground: the distance read on 1c6baf8b, the trial of record (2:04 PM MT)
+
+Section 136's distances speak for f0aca6de's way of the hand alone. The trial of record is 1c6baf8b, where the hand does not come from over. The same read on it, named to the lead in Mail 443 as a default of mine ("say no and I stop"). Read-only, no branch, 1c6baf8b checked out detached, once. Nothing built. A measure for the lead's ruling; not a bar, not a number for any file.
+
+The tool: `/tmp/fg/lv/cfg/far180.mts`, changed in one thing: with the word "base" it reads which starts have the bottle tipped from bottle900's print on 1c6baf8b. Now 118 lines, sha256 54d431e9d58811b747c397550f9da3ff2912968d3b8f77020a9b55fc9da07106; parsed, not run. Everything else is as section 135 says.
+
+`npx tsx /tmp/fg/lv/cfg/far180.mts base` on 1c6baf8b.
+
+Forecasts, each with its ground.
+
+- Q1, control (1) (high trust): the quarters 111.0 mm in 90 of 90, the flare 87.2 mm in 90 of 90. Ground: section 96 read both trees.
+- Q2, control (2) (medium trust): met in at least 151 of the starts it is asked in; not met in at most 29. Ground: section 97, where the table's own pushWith on a copy names the bottle on the tick it first moves or the tick before in 151 of 180 on this tree, and in the other 29 the player's glass had moved first. Where the bottle has left its place before the push reaches it, my copy at the bottle's own place need not agree with the mark's tick. So on this tree the control is weaker than on f0aca6de, and I say so before the run.
+- Q3 (medium trust): at its own place a ball is inside on some tick before the hold tick in at least 86 of the 93 tipped by bottle900's line, and in at least 170 of the 180. Ground: section 124 (a ball inside the bottle before it moves in 86 of the 93); section 96 (at the hold the grip point is 84.7 mm and 56.9 mm flat from where the bottle stood, in every hold, the same on both trees).
+- Q4 (low to medium trust): (a) is clear within 600 mm in 180 of 180; and (a)'s distance is at or over f0aca6de's least for that thing (137.0 mm the quarters, 127.2 mm the flare) in at least 80 of 90 each. Ground: the pose at the grasp is the same on both trees (section 96), so the grasp sets a floor common to both; on this tree the hand goes along the felt and not from over, which can only sweep more of it. I have not read the bearing of the hand's rest place against the bottle's, so how much more I do not forecast.
+- Q5 (medium trust): (b) is clear from no farther out than (a) in at least 150 of the 180. Ground: 180 of 180 on f0aca6de (section 136); the push's circle is 45 mm at the grip point, inside the spread of the hand's balls.
+
+**What it can and cannot say.** As section 135: copies of mine; one bearing; the hand's way as this tree leads it with the bottle where it is; nothing of the felt's reach or of what else stands there; to the tick before the hold tick; the right hand's quarters and flare alone. On this tree 3 flare starts are never held (section 96); the read still ends at the tick before the phases' hold tick. The bar does not move on it. Nothing named, offered or laid. No mend is opened.
