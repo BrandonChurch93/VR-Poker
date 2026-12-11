@@ -1,0 +1,6 @@
+10:33 AM before the check H1 (no draw): root 764 MB, shm 2527 MB
+0cb2163417ebc41f
+hand | close | weight 0.5 | lower row px 368 | columns 155 | tallest column 4 | box (460, 500, 627, 519) | of them in the sheet's crop 368 | px that differ plain to painted 483
+hand | close | weight 1 | lower row px 3093 | columns 236 | tallest column 19 | box (429, 490, 664, 520) | of them in the sheet's crop 3093 | px that differ plain to painted 3250
+the sheet: /dev/shm/mi/b6326/h1_sheet.png, 1660 x 668, 274276 B
+exit 0

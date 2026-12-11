@@ -49,3 +49,7 @@ How the stills were drawn: pipeline/mouth/trials/b6320/sheetdraw_b6320.mjs on th
 | film, the tip's own a461f884 | seat | 0 | 31, 28, 2 | 83, 40, 3 |
 
 Not run down: at weight 0 the plain and painted stills differ in 6 to 16 px a cell while 0 px pass the rule; cause UNKNOWN.
+
+## Added 10:33 AM MT: the check of a print written by hand (bar H1 of WORDS_b6326.md) — MET, MEASURED
+
+The tool, unchanged (sha256 0cb21634), given hand_print.json (beside this note: two cells, weights 0.5 and 1, of the make, close) exited 0 and gave 368 px, 155 columns, tallest 4, and 3,093 px, 236 columns, tallest 19: the same as counts.txt of e7325a54. Its sheet came to 1660 x 668 px. The print is h1.out beside this note. So a print written by hand in the shape above is counted the same way.
