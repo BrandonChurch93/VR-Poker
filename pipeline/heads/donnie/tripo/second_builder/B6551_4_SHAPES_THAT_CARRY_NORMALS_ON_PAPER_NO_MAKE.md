@@ -1048,3 +1048,22 @@ is not counted; it is of a head NOT FITTED, and the fitted
 film's bytes stand under no limit I can name (owed by the lead).
 No file made.
 Forecasts in all: 123 cells, 40 not held, 2 not judged.
+
+## The other three groups by the lips' box: FORECAST (4:19 PM MT)
+
+B6551 (4) asks of four groups; my box read of 4:0x PM was of the
+laugh's 14 alone. The same committed reader (6a88dcff7,
+unchanged), heads NOT FITTED, film ecafd11e and rough 0ede6f9a.
+By the reader's own lines the smile's 4 and the blink's 2 are 6
+of the laugh's 14, so their rows stand in the laugh's records by
+shape; the speech's 41 and the four together (45 shapes) are new
+runs. Sought first by name (ls | rg lips_box): the two records of
+the laugh's 14, mine; none of his.
+- K1: the smile's 4, film, rows resting in the lips' box: 970 to
+  2,250 (of the laugh's 3,143).
+- K2: the speech's 41, film, the lips' box: 14,600 to 29,200
+  rows; at 14 B a row over the spare 90,224 B.
+- K3: the four together, film, the lips' box: K2's rows and under
+  3,143 more; over the spare at 14 B and at 5 B a row too.
+- K4: the speech's 41, rough, the lips' box: 6,000 to 12,000 rows.
+- K5: the blink's 2: 0 rows resting in the lips' box, both tiers.
