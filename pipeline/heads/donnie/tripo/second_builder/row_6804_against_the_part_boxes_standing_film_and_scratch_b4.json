@@ -1,0 +1,135 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/a_rows_place_against_the_part_boxes_of_the_by_part_readers.py",
+ "toolSha256": "3e48e9b3fff661162de3b3e7218c559782babe87e6fe3ac3f9924cdf05aefac5",
+ "says": "row 6804 against the part boxes; a read on a scratch film calls nothing MET and places nothing",
+ "heads": [
+  {
+   "name": "standing_film",
+   "file": "w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "rowsOfTheDrawHead": 15756,
+   "row": 6804,
+   "placeMm": [
+    -26.41529217362404,
+    34.2378206551075,
+    20.73630318045616
+   ],
+   "eyeballsXMm": [
+    42.787848039284285,
+    -44.093814186632166
+   ],
+   "parts": {
+    "brows": {
+     "inside": false,
+     "outsideByMm": {
+      "y over the box by": 0.23782065510749817
+     }
+    },
+    "lids": {
+     "inside": false,
+     "outsideByMm": {
+      "y over the box by": 22.237820655107498
+     }
+    },
+    "nose": {
+     "inside": false,
+     "outsideByMm": {
+      "|x| over the box by": 0.4152921736240387,
+      "y over the box by": 46.2378206551075
+     }
+    },
+    "lips": {
+     "inside": false,
+     "outsideByMm": {
+      "y over the box by": 110.2378206551075
+     }
+    },
+    "chin": {
+     "inside": false,
+     "outsideByMm": {
+      "y over the box by": 140.2378206551075
+     }
+    },
+    "ears": {
+     "inside": false,
+     "outsideByMm": {
+      "|x| under the box by": 68.58470782637596,
+      "y over the box by": 9.237820655107498,
+      "z over the box by": 98.73630318045616
+     }
+    },
+    "hairline": {
+     "inside": false,
+     "outsideByMm": {
+      "y under the box by": 35.7621793448925
+     }
+    }
+   },
+   "insideAPartsBox": []
+  },
+  {
+   "name": "scratch_b4",
+   "file": "b4.film.glb",
+   "sha256": "d8bce9b833dfb12ad1ccc7d5354cb4e9af75991f1a62b694c6e982c6eed042ac",
+   "rowsOfTheDrawHead": 15756,
+   "row": 6804,
+   "placeMm": [
+    -26.41529217362404,
+    34.2378206551075,
+    20.73630318045616
+   ],
+   "eyeballsXMm": [
+    42.787848039284285,
+    -44.093814186632166
+   ],
+   "parts": {
+    "brows": {
+     "inside": false,
+     "outsideByMm": {
+      "y over the box by": 0.23782065510749817
+     }
+    },
+    "lids": {
+     "inside": false,
+     "outsideByMm": {
+      "y over the box by": 22.237820655107498
+     }
+    },
+    "nose": {
+     "inside": false,
+     "outsideByMm": {
+      "|x| over the box by": 0.4152921736240387,
+      "y over the box by": 46.2378206551075
+     }
+    },
+    "lips": {
+     "inside": false,
+     "outsideByMm": {
+      "y over the box by": 110.2378206551075
+     }
+    },
+    "chin": {
+     "inside": false,
+     "outsideByMm": {
+      "y over the box by": 140.2378206551075
+     }
+    },
+    "ears": {
+     "inside": false,
+     "outsideByMm": {
+      "|x| under the box by": 68.58470782637596,
+      "y over the box by": 9.237820655107498,
+      "z over the box by": 98.73630318045616
+     }
+    },
+    "hairline": {
+     "inside": false,
+     "outsideByMm": {
+      "y under the box by": 35.7621793448925
+     }
+    }
+   },
+   "insideAPartsBox": []
+  }
+ ]
+}

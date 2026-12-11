@@ -1213,3 +1213,14 @@ State at 12:29 PM MT, Dec 9:
      of the tool for the brows' box and one or two jobs in memory; no build.
   3. film brows (his nearer 322 and 187 px; no build, B6176 (4)): the 0.24 mm of row 6804 counted by a tool in place of by
      hand (B6176 (3)): one job in memory; no film byte.
+
+## 6:16 AM MT, Dec 11: after B6186: the by-part reader's ties (job 1246) and row 6804 counted
+- READER_TIES_AT_THE_6TH_ROW_WORDS_AND_FORECAST.md: brandons_file_against_a_head_by_part.py takes the 6 nearest ROWS; where
+  rows stand twice at one place it does not hold which 6. MEASURED: standing rough 1,111 such rows; one his point in the
+  lids box reads otherwise between the standing film and the scratch film a4ed93f6 by the reader alone; on the rough the
+  rule also reads farther than a rule by places (hairline over 3 mm 317; 141). Read that reader's values BY ITS RULE; a
+  difference of a few points in a part where no row moved can be the reader's. The reader is NOT changed and no new one is
+  written; whether a reader by places stands beside b4's bar 5 is the lead's.
+- Row 6804 (film brows, bar 5's one point): MEASURED 0.2378 mm over the brows' box in y, in no part's box, the same place
+  on the standing film and on b4 (FILM_BROWS_ONE_CORNER_AT_SHARES_...md, last section). B6176 (3)'s STATED is now counted.
+- Waiting on nothing to work; the lead picks from the three lines of the section above (B6186 (6)).

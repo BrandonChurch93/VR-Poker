@@ -237,3 +237,10 @@ it lies inside and by how much it stands outside. A light read of two files (no 
 a read on a scratch film calls nothing MET and places nothing.
 Forecast: the same place on both files; inside NO part's box; over the brows' box in y by between 0.235 and 0.245 mm and
 on no other axis; under the hairline's box in y by between 35.755 and 35.765 mm.
+
+## 6:16 AM MT, Dec 11: row 6804 is counted: the forecast held on its four lines (tool at 26c0ebbef; a light read, under 1 s)
+MEASURED (row_6804_against_the_part_boxes_standing_film_and_scratch_b4.json): on the standing film (ecafd11e) and on the
+scratch b4 (d8bce9b8) row 6804 of the draw head stands at the same place, x -26.4153, y 34.2378, z 20.7363 mm. It lies
+inside NO part's box of the two by-part readers. It stands over the brows' box in y by 0.2378 mm (0.24 as said by hand)
+and on no other axis; under the hairline's box in y by 35.7622 mm. So the 0.24 mm is now MEASURED, not STATED. Bar 5 is not
+reworded: it reads as on b4, with this one point named beside it each time (B6176 (3)). Nothing built; no film byte changes.
