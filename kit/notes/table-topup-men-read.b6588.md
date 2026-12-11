@@ -65,12 +65,12 @@ As drawn (MEASURED, the print of this run; his 20 things move as before, forecas
 | 28,868 | "ante" begins, the cut | (−208.9, 869.4, −401.7) | not drawn |
 | 28,870 | the 19 first move | (−208.7, 871.8, −400.9) | 156.0 to 162.5 mm |
 | 28,873 / 28,874 | nearest | | 68.4 to 103.2 mm |
-| 28,878 | the stated touch | (−213.1, 876.6, −398.3) | 118.4 to 150.4 mm on the four read; 135.6 to 194.6 mm from where they land |
-| 28,896 | the stated let-go | (−224.0, 896.2, −346.6) | 150.8 to 177.1 mm on the four read |
+| 28,878 | the stated touch | (−213.1, 876.6, −398.3) | 118.4 to 150.4 mm; 135.6 to 194.6 mm from where they land |
+| 28,896 | the stated let-go | (−224.0, 896.2, −346.6) | 150.8 to 177.1 mm |
 
 His R hold moves 77.0 mm from 28,860 to 28,867, 6.1 mm from 28,864 to 28,867 and 19.1 mm from 28,867 to
 28,878. Forecast 8 (a guess) held: the hold is nearer the landing place on 28,867 than on 28,878 on 19 of 19,
-by about 8 mm. The 19 are first drawn at (−28 to −33, 916, −470 to −478), 197 to 202 mm from his hold.
+by about 8 mm. The 19 are first drawn on 28,869 at (−27.5 to −33.8, 916.1, −469.6 to −478.1), 196.4 to 199.1 mm from his hold.
 
 ## (c) On paper only: the ways the top-up could be set right. No way is named as mine.
 
@@ -85,7 +85,7 @@ vince, donnie, state stand-in, by rules_builder, files none. No row names `src/s
 | 2. As 1, and the drawn clip reaches its chips step inside the span | as 1, and `src/scenes/sal/built/played.ts` `stepTicksOf`; unit sal | as 1, and his hand is drawn at the chips step on the last puppet step | as 1; tests/scene.sal.ended-pace rows 1 and 2 red by their letter ("step 21") | whether the hold at step 24 is within 60 mm of the pile: NOT READ |
 | 3. The men's system gives a top-up its whole length before the next order | `src/scenes/sal/puppet/system.ts` lines 734 to 739; folder sal, owner UNKNOWN (B6397) | all 63 top-ups of seeds 1 to 24 (Sal 19, Donnie 30, Vince 14): the top-up lasts 54 ticks for Sal (84 and 104 as first written for Donnie and Vince), the order behind it begins 26 ticks or more later | tests/men.squeeze, tests/men.reach-aftertopup, and every check pinned to a tick after the first top-up of a night: UNKNOWN which, none read | whether the game waits for the man: NOT READ; the money's sound moves with it |
 | 4. The men's giver states a hand at Vince's and Donnie's top-ups | `src/scenes/men/reach.ts` lines 58 and 1053 to 1054; folder men, owner UNKNOWN by the list | their 44 top-ups: the stacks wait for a touch and ride a hold | tests/men.reach (4 red by name today), tests/men.moneyhand, tests/scene.men.holds: UNKNOWN | at 24 ticks the same squeeze as Sal's unless reckoned by the span given; whether their top-up clips hold a touch step: NOT READ |
-| 5. The table keeps a top-up stack waiting for the stated touch though the action is cut | `src/scenes/table/onmove.ts` lines 157 to 184; unit table | Sal's 19: the stacks appear at + 34 and ride the giver's track | none of the table's forecast to turn green by it | not a way that sets it right alone: from 28,868 his drawn arm plays the ante, and his hold stands 118 mm or more from them on 28,878 |
+| 5. The table keeps a top-up stack waiting for the stated touch though the action is cut | `src/scenes/table/onmove.ts` lines 157 to 184; unit table | Sal's 19: the stacks appear at + 34 and ride the giver's track | none of the table's forecast to turn green by it | not a way that sets it right alone: from 28,868 his drawn arm plays the ante, and his hold stands 118.4 mm or more from them as drawn on 28,878 |
 | 6. The ante beside a top-up waits for his "ante" | `src/scenes/table/landing.ts` (the stamp); unit table; no mend before the lead's word | the ante's stack (stamped under "top up", goes alone at + 2 with no hold within 267.6 mm) would go in his ante | this is the found "stamp taking an action not the kind's own"; the checks of the stamp trial, scratch only | Sal's ante's own giver at a 24-tick ante: NOT READ |
 
 Ways 1 and 4 touch one file each; way 3 touches every night's ticks. Which way: the lead's.
