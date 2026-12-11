@@ -1,0 +1,66 @@
+{
+ "tool": "shape_normal_accessors_of_a_file_their_kind_and_bytes.py",
+ "file": "rough.at.05706261d.glb",
+ "sha256": "25b800a6bf9d52aca40e151ea86d7cc8de17002f994c391ecbb16957ea580d03",
+ "bytes": 3581080,
+ "extensionsUsed": [
+  "KHR_materials_clearcoat"
+ ],
+ "extensionsRequired": [],
+ "draws": [
+  {
+   "mesh": "head",
+   "primitive": 0,
+   "targets": 57,
+   "restPoints": 6664,
+   "NORMAL": {
+    "targetsThatCarryIt": 57,
+    "byKind": {
+     "sparse, component 5126, index 5123, no bufferView": {
+      "accessors": 57,
+      "rows": 10592,
+      "bytesByMySum": 148288
+     }
+    },
+    "rows": 10592,
+    "bytesByMySum": 148288
+   },
+   "POSITION": {
+    "targetsThatCarryIt": 57,
+    "byKind": {
+     "sparse, component 5126, index 5123, no bufferView": {
+      "accessors": 57,
+      "rows": 112170,
+      "bytesByMySum": 1570380
+     }
+    },
+    "rows": 112170,
+    "bytesByMySum": 1570380
+   }
+  },
+  {
+   "mesh": "mouth",
+   "primitive": 0,
+   "targets": 15,
+   "restPoints": 868,
+   "NORMAL": {
+    "targetsThatCarryIt": 0,
+    "byKind": {},
+    "rows": 0,
+    "bytesByMySum": 0
+   },
+   "POSITION": {
+    "targetsThatCarryIt": 15,
+    "byKind": {
+     "sparse, component 5126, index 5123, no bufferView": {
+      "accessors": 15,
+      "rows": 4846,
+      "bytesByMySum": 67844
+     }
+    },
+    "rows": 4846,
+    "bytesByMySum": 67844
+   }
+  }
+ ]
+}

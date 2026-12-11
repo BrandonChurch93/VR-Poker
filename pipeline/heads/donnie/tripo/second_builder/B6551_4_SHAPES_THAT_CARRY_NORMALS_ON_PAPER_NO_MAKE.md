@@ -1121,3 +1121,48 @@ B to 3,417,624 B.
 - N3: their JSON words: 14,250 to 17,670 characters.
 - N4: N2's bytes and N3's characters together within 1,000 B of
   163,456 (3,581,080 less 3,417,624, the commit's own numbers).
+
+## B6580 (5): the read (4:23 PM MT). N1 to N4 held
+
+By file and by sum, no make, nothing fitted, no row touched.
+(a) Sal's shape normals' kind and bytes: above (70 sparse float
+accessors, 2,455 rows, 34,370 B; their JSON words 21,535
+characters, 307.64 a target). MEASURED by file on a copy of
+a461f884; not in his records.
+(b) The same sum for rough 0ede6f9a (3,550,244 B), NOT FITTED,
+the laugh's 14 over all of the skin (record of 4:0x PM, reader
+6a88dcff7): 6,611 rows; signed bytes 33,055 B; floats 92,554 B.
+The rough's spare, two numbers, each named:
+- against 10,000,000 B (the lead's film bar; no bar of the
+  rough's names it): 6,449,756 B. Floats take 1.44 % of it.
+- against his suite's MAX_BYTES 10,485,760 B (head.test.mjs 16
+  and 32, both tiers, the file in public/assets/men): 6,935,516
+  B. Floats take 1.33 % of it.
+The four together (45) over all of the skin at 14 B: 357,630 B,
+5.54 % and 5.16 % of the two. Bytes do not bind on rough by
+either number. What binds on rough is not bytes: his suite's row
+(shapes.test.mjs 241 to 257) holds its shapes to positions alone.
+(c) The cost at 9e58ce90f, by the commit's own numbers. READ
+AGAINST HIS RECORDS: the commit's message, its stat, and the key
+shapesPositionsAlone its donnie-head.rough.json gains:
+- in 25b800a6, 3,581,080 B; out 4bf0c123, 3,417,624 B: 163,456 B
+  less (tool's subtraction), 4.56 % of the file before.
+- 57 shapes carried a NORMAL, 0 after; lostByShape's points with
+  a normal addition sum to 10,573; 19 of the 57 shapes had 0.
+My committed readers on a copy of 25b800a6 (records b6437/
+b6580_shape_normal_accessors_kind_and_bytes_... and b6580_
+shape_normal_json_words_length_..._his_rough_25b800a6_at_
+05706261d.json), MEASURED by file:
+- 57 NORMAL accessors, sparse, floats, index 2 B. N1 held.
+- 10,592 rows = his 10,573 and 1 row for each of the 19 shapes
+  with none (tool). 148,288 B at 14 B. N2 held.
+- their JSON words 15,095 characters, 264.82 a target. N3 held.
+- together 163,383 B, 73 B short of 163,456 (padding, not
+  read). N4 held.
+So his dropped normals cost 163,456 B: 148,288 B of rows and
+about 15,168 B of words and padding. His rows were near the
+lips alone (his key shapeNormalsAfterLipSplit at that commit:
+box -52,-120,-25,52,-66,45, not shapes starting with eye or
+brow, 38 of 57 shapes turn a normal). Why they were dropped: the
+lead's to answer (B6580 (3)).
+Forecasts in all: 132 cells, 41 not held, 2 not judged.

@@ -335,6 +335,19 @@ points to a block at its foot. Nothing is built.
     closing at rest), not measured. Forecast W1 to W5 held; in
     all 119 cells, 40 not held, 2 not judged.
 
+69. Added 4:23 PM MT, B6580 (5), by file and by sum, no make: (a) Sal's
+    film's 70 shape normals are sparse floats, 2,455 rows, 34,370
+    B, words 21,535 characters. (b) Rough 0ede6f9a, the laugh's
+    14: signed 33,055 B, floats 92,554 B, against a spare of
+    6,449,756 B (10,000,000) or 6,935,516 B (his suite's MAX_BYTES
+    10,485,760, head.test.mjs 16); which is the rough's bar is
+    the lead's to say. (c) His dropped normals at 9e58ce90f cost
+    163,456 B by the commit's own numbers; my readers on a copy of
+    25b800a6 find 148,288 B of rows and 15,095 characters of
+    words, 73 B short. Four groups by the lips' box: K3 fell in
+    part (45 shapes at 5 B: 80,660 B, under the film's spare).
+    Forecasts 132 cells, 41 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

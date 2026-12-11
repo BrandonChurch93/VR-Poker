@@ -1,0 +1,17 @@
+{
+ "tool": "shape_normal_accessors_of_a_file_their_json_words_length.py",
+ "file": "rough.at.05706261d.glb",
+ "sha256": "25b800a6bf9d52aca40e151ea86d7cc8de17002f994c391ecbb16957ea580d03",
+ "bytes": 3581080,
+ "jsonChunkBytesAsItStands": 50972,
+ "wholeJsonWrittenAgainChars": 50972,
+ "targetsWithANormal": 57,
+ "normalAccessors": 57,
+ "normalAccessorsChars": 8568,
+ "bufferViewsTheyUse": 114,
+ "ofThemUsedByAnotherAccessorToo": 0,
+ "bufferViewsChars": 5795,
+ "normalWordsInTheTargetsChars": 732,
+ "allThreeChars": 15095,
+ "charsATargetWithANormal": 264.82
+}

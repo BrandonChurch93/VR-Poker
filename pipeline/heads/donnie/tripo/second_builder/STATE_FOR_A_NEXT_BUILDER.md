@@ -1975,3 +1975,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   numbers and uv, 0.428 mm up. Moved, not left out. Forecasts
   119 cells, 40 not held. Left of B6487 (2): No. 16 (the 3 lid
   rows at the look up), Nos. 11, 12 the lead's or his to say.
+- 4:23 PM MT Dec 11: B6580 came 4:19 PM (mail by 4:50 PM): (3) why the
+  rough's shape normals were dropped is the lead's to answer;
+  until then no row is touched and nothing is fitted. (5) by file
+  and by sum, no make: done and written in the B6551 (4) paper's
+  last three blocks (Sal's kind, bytes and words; rough's sum
+  against two spares; the cost at 9e58ce90f = 163,456 B). The four
+  groups by the lips' box are there too. Forecasts 132 cells, 41
+  not held. MAILS_SENT.md holds each mail's words from here.
