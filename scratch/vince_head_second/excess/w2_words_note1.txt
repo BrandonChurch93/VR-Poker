@@ -1,0 +1,8 @@
+w2_words_note1.txt -- note 1 beside w2_words.txt, written 10:39:54 PM MT, Dec 10, 2026, by /root/vince_head_second (the lead's B6046 (2)). w2_words.txt is
+not reworded; this note stands beside it as its correction.
+w2_words.txt says of the trial's one statement: "It is the GRADE's keep alone". As the export's src/world/lights.ts has it (lines 1446 to 1478, read
+10:21 PM MT), sgMouthKeep enters TWO masks: the grade's sgMask (line 1460) and lcMask (line 1474), the rough tier's lid crease. lcMask carries lcY,
+which the file bounds to y -0.026..0.034 of the head's rest frame; the trial's box ends at y -0.0882 at its outer edge (RECKONED BY HAND: -0.102 +
+1.15 x 0.012). So inside the trial's box lcMask is 0 by the file's own lines, and the statement moved the grade's keep alone there in effect.
+MEASURED beside it (not_met_table.w2.print.txt): the row B4816's lidMaxRG read the same on s00, s05, s10 and s20 (rough 2.3529 at rest, 2.1111 at f11;
+film 2.4286, 2.5625). No number of the trial changes by this note.
