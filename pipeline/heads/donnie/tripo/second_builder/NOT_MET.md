@@ -4986,3 +4986,21 @@ record; (3) the film written by the writer (--out) from rhf6/ear_rhf6_float32.js
 counted; committed on a scratch branch off my tip, the film file alone; (4) the five bars and bar 6 read on the built
 file, each beside the count; the film's own bars (points, bytes, draws); (5) four stills, one camera, the seat's 26.3 and
 13.3, before and after, from a clean commit, records beside. No sheet. Nothing named to anyone but the lead.
+
+## 9:02 PM MT, Dec 10: B6022: the readers and the four job files of the build, pushed before any of them runs; no head file yet
+
+- px_from_the_seat_toward_his_or_from_it_and_px_over_2_mm_from_his.py: the reader of bar 6 (the count's reader, its lines
+  kept, with the px over 2 mm from his added). It reads a record's places.
+- a_written_head_files_places_against_the_standing_as_a_record.py: reads a WRITTEN file's own bytes against the standing
+  and makes of them a record the count's readers read. So bars 1 to 5 and bar 6 "on the built file" are the count's
+  readers run on the places the built file holds (this is how the words of 8:57 PM are carried out: not a --trial
+  argument in the reader, but a record made from the file's bytes). Tried before this commit on the standing film against
+  itself, no --out: 0 bytes differ; 7 draws; 29,044 points; 9,909,776 bytes (the film's bars: 7; 30,000; 10,000,000).
+- two_stills_cropped_alike_at_1x.py: the px that differ between two stills, and one box cut from both px for px.
+- Jobs: 1191 (bar 6 on RHF6's record: the count, 6b for the first time); 1192 (THE WRITE to /dev/shm/t/rhf6.film.glb
+  and the read of its bytes); 1193 (the five bars and bar 6 on the built file); 1194 (four stills, the seat's camera, gl,
+  my tree's page /tmp/w/j2). Red first: bar 1 on the standing film reads 12 and 8 of his seen points over 3 mm against 0
+  (records pushed at 7a4119935); job 1191's read is committed before the head file.
+- The built film goes, alone, onto a scratch branch off my tip; my branch's own head files do not change, so nobody is
+  told of a head file (B4077 names the repo's standing head files; B6022 (2): nothing named).
+- My disk floor: no browser or gate read under 2,000 MB free on /; said at once under 1,500 MB. Now 2753 MB.
