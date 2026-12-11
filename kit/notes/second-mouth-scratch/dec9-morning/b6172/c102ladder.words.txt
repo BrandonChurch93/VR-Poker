@@ -1,0 +1,8 @@
+c102ladder, WORDS, written 5:27:41 AM MT Dec 11 (clock read), before this run. A read at rest: no picture is read, nothing is made or drawn.
+MY SLIP, said first: I ran these lines once already, typed into the shell and not pushed (after c102shares.out, before 5:27:24 AM MT),
+  for t 0 to 8. B6005 says each tool is pushed before its run. So what follows is NOT a forecast; I saw the numbers. I lean on the first
+  run for nothing; this pushed run is the one on record.
+WHAT IT DOES: lays the page's grade over a px that holds t of 16 samples of a flat part over black, t 0 to 16, and prints what the outline
+  picture and the parts' picture would read.
+WHAT I SAW in the unpushed run: the outline picture passes Lum 127 at 3 of 16 samples of tooth (Lum 129.5); 6 of 16 reads 178.7.
+WHAT IT CANNOT SAY: which rule is right; it lays nothing on any row and changes no test.
