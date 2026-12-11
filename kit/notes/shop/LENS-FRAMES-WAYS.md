@@ -6919,3 +6919,57 @@ Limits: the tick is counted from the asking; "first moves" is over 0.01 mm in bo
 The hands' paper (the lead's B6562 (4)): pipeline/look/bench/hands_tools/LINE_A_BY_PLACE.md at c74207c9, 42 lines, read once by the API into /tmp, nothing mailed to its writer. It says by file what section 157 says: serveSide is Sal's carrying hand. It gives, by a sum on balls and not by a cloth read, the right hand's forearm against glass.You at each list place: under 0 mm at 39 of the 47 to the player's right, 14 mm or more at 8 (bottle rocket 6; dice 15, 19, 20; darts 10, 14; quarters 10; flare 7), 137.1 mm or more at each of the 24 to his left. His, not mine; I lean on it in section 159's forecasts and say so there.
 
 No mend, no place named.
+
+## 159. The takes from the 66 places not read: the tool's words and forecasts, before any run (3:49 PM MT)
+
+The lead's B6566 (3), 3:45 PM MT: "YES to the tool by your way (i), the thing set in the run's world at the list's place and turn, and to one read of the takes with 10 starts a set, both hands, the 66 places, the bottle and glass.You where they stand. Control first: place 1 set by the tool against place 1 as bought, the same 10 starts, both hands: pushed, tipped, glass.You, held and never held equal, or the difference named; if it is not equal, stop and mail. Words and forecast pushed first; once; read only; on 1c6baf8b. Print for each place and hand: pushed, tipped, glass.You, held, never held, and which hand the game sends when no hand is asked, or NOT READ. Way (ii) is not run."
+
+THE TOOL: /tmp/fg/lv/cfg/place66.mts (scratch, not in the tree, 166 lines, sha256 ecf81edb515c6065160c712771f0c85e9cacf1bd2a1a2bd38b9d1ac5d5523b31), written from the files alone, parsed (esbuild, exit 0) and NOT RUN before this push. Two commands, each once, on 1c6baf8b checked out detached, read only: `npx tsx /tmp/fg/lv/cfg/place66.mts control`, then, if the control is met, `npx tsx /tmp/fg/lv/cfg/place66.mts read`.
+
+WORDS.
+- The starts: seeds 1987 and 1 to 9, each as bottle900.mts starts it: night.later, the order bought half a second in, stepped until its things lie asleep where the game itself lays them. Five things: bottle rocket, dice (2), darts (3), quarters, flare.
+- THE SET, in the run's own world and in no file: every thing of the order carried as one stiff piece from the list's place 1 to the list's place n: turned about the upright axis through place 1's middle by turn n less turn 1, moved by place n less place 1, its height kept, its own turn turned by the same, its speeds 0, its stepX and stepZ written as the game's own memberStep gives them in turn n, and woken as the table wakes a thing (asleep false, data.rest 0). The places and turns are the game's own (servePlacesOf). On place 1 the set moves nothing and only wakes. "As bought" sets nothing and wakes nothing. The whiskey bottle and glass.You are not touched.
+- Then 2 s to the asking, the take asked of the order's first thing, the game stepped as it is to 3 s after the asking.
+- COUNTED OUT by name, not read (a set start alone): at the asking a thing of the order tipped, not asleep, not on the table, or over 1 mm from where it was set; or another thing of the list over 1 mm from where it lies at the asking in the same seed's start as bought, or its tipped mark other.
+- Per start: the phases' hold tick; on the tick before it (where the phases name no hold, at 3 s): PUSHED, the whiskey bottle over 1 mm from where it stood at the asking; TIPPED, its tipped mark; glass.You's tipped mark; how far the thing asked for lies from where it lay; HELD, a hand holds the thing by 3 s; NEVER HELD, none does. And how far the thing lies at the asking from the list's place by the game's memberStep.
+- THE HAND NOT NAMED: the same take asked with no hand named; which hand holds the thing by 3 s, and where neither does, which wrist went farther (over 10 mm) from where it stood at the asking. If the source takes no such ask, the tool says so and the cells are NOT READ. I open no file of the hands' for it.
+- THE CONTROL (the lead's): for each of the five things and each hand, place 1 as bought against place 1 set, the same 10 seeds: counted out, pushed, tipped, glass.You and held equal seed by seed, 100 pairs. If it falls I stop and mail at once; the read is not run.
+- The read: places 2 to the last of each list (66), set; the right hand, the left hand, no hand named.
+
+LIMITS, said before the run.
+- A set thing is a stand-in for the serve: in the game place n is filled only when the places before it are not clear, so something else stands on them, in the hand's way or not; here nothing does. A count here is of the place alone on night.later's table.
+- 10 seeds a set. At place 1 those 10 seeds carry few of the 900's faults (the script's lines below: the darts' tipped glass 1 of 10 against 24 of 90). A 0 of 10 is not a 0 of 90.
+- To 3 s; never held is by 3 s (section 154's [A] read 4.5 s). The tick before the phases' hold tick, as turn3.
+- "The hand that went" where neither holds is read from the wrists' ways and is a reading of mine, not the source's word.
+- A measure; no bar; no place named for the game.
+
+FORECASTS, each with its ground. By record, `node /tmp/fg/lv/cfg/fore158.cjs` (a script over bottle900's print; exit 0):
+
+```
+FORE bottle_rocket right, of the 10 seeds, by bottle900's print: glass.You tipped 1 (seeds 9); the bottle tipped 0
+FORE bottle_rocket left, of the 10 seeds, by bottle900's print: glass.You tipped 0; the bottle tipped 0
+FORE dice right, of the 10 seeds, by bottle900's print: glass.You tipped 0; the bottle tipped 0
+FORE dice left, of the 10 seeds, by bottle900's print: glass.You tipped 0; the bottle tipped 0
+FORE darts right, of the 10 seeds, by bottle900's print: glass.You tipped 1 (seeds 9); the bottle tipped 0
+FORE darts left, of the 10 seeds, by bottle900's print: glass.You tipped 0; the bottle tipped 0
+FORE quarters right, of the 10 seeds, by bottle900's print: glass.You tipped 3 (seeds 1987 4 9); the bottle tipped 4 (seeds 1 5 6 7)
+FORE quarters left, of the 10 seeds, by bottle900's print: glass.You tipped 0; the bottle tipped 0
+FORE flare right, of the 10 seeds, by bottle900's print: glass.You tipped 3 (seeds 1987 4 9); the bottle tipped 3 (seeds 2 5 7)
+FORE flare left, of the 10 seeds, by bottle900's print: glass.You tipped 0; the bottle tipped 0
+FORE starts: control 250 (five things, 10 seeds, as bought and set for each hand, as bought with no hand named); read 2030 (66 places, three asks, 10 seeds, and 50 as bought); at turn3's time (152 s for 540 starts): control 70 s, read 571 s, 9.5 minutes
+```
+
+- K1. THE CONTROL met: equal in 100 of 100 pairs. Ground: on place 1 the set moves nothing; it wakes the thing and writes the same steps; 2 s follow. Weak in this: no print of mine holds a thing of the order woken before the take (turn3's turn 0 woke nothing); a woken thing may settle a hair off and the hand's way then differ. Medium trust.
+- K2. As bought, place 1, the counts are those of the lines above for the right and left hand (glass.You and the bottle tipped, seed for seed), and PUSHED is 10 of 10 for the right hand's quarters and flare, 0 for the left hand's five. Ground: bottle900's and takemoves' prints on this tree, the same starts. High trust; if it falls the tool is wrong and I stop.
+- K3. As bought the thing lies within 1 mm of the list's place 1 by memberStep, 100 of 100. Ground: section 156 (the quarters and the flare, 90 of 90) and section 100's one dart line. Medium trust; the dice and the bottle rocket have no print.
+- K4. No hand named: the source takes the ask and sends the right hand at place 1, 50 of 50. Ground: none by file, I have not read it; a guess from place 1 lying to the player's right. Low trust.
+- R1. The read: a start counted out at no more than 12 of the 66 places. Ground: the lists are made for "the felt with nothing loose on it" (the file's own words), with room 2.06 to 89.43 mm; night.later's table holds loose things, and the whiskey bottle stands at x 0.328, z 0.199 m near some places. Low trust.
+- R2. The right hand at the 24 places to the player's left: PUSHED 0 and glass.You 0 in every start read. Ground: the hands' paper (his sum 137.1 mm or more from glass.You at every one); the bottle and glass.You stand to the right. Medium trust.
+- R3. The right hand at the 8 places to the right his paper gives at 14 mm or more: glass.You tipped in 0 of the starts read. Ground: his sum on balls. Weak in this: the table's push is another shape than the balls (section 87 found the glass tipped with no ball touching it). Low to medium trust.
+- R4. The right hand at the other 34 places to the right (his sum under 0 mm): glass.You tipped in at least 1 start at 10 or more of them. Ground: his sum; and at place 1, also under 0 by his sum, the 10 seeds give 1, 0, 1, 3, 3. Low trust.
+- R5. The left hand: PUSHED 0 in every start read at the 24 places to the left; and PUSHED 0 at 30 or more of the 42 to the right. Ground: place 1, 0 of 90 on all five (bottle900, takemoves). Medium trust for the left places, low for the right: the left hand crosses to them and no print holds its way there.
+- R6. NEVER HELD in under 1 in 5 of the starts read, each hand. Ground: 52 of 900 at place 1. Weak in this: a hand asked across the table may not reach, and no print says. Low trust.
+- R7. For each of the five things at least one place to the right, with the right hand, reads PUSHED 0, TIPPED 0, glass.You 0 and HELD 10 of 10. Ground: R3's 8 places hold one for each thing. Weak in this: the bottle rocket's 6 and the darts' 10 lie at x 0.36, z 0.15, beside the bottle. Low trust.
+- R8. The read's time: 12 minutes or less. Ground: the script's last line (9.5 minutes at turn3's time).
+
+A forecast that falls is said as fallen, first in the mail. Nothing named, offered or laid; no mend; neither owner mailed.
