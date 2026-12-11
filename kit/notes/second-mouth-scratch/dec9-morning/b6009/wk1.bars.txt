@@ -1,0 +1,25 @@
+wk1: THE ONE MAKE on NOT MET line 1, the rough hold pit, by B6009 (5). Words alone, written 6:51:17 PM MT, Dec 10, before the make. No second make and no second k, whatever the bars read.
+
+THE BASE: wr2, commit b312d9757d2fc39e443bbadfc745f5fc5fae7faa on scratch, rough 89529eaa, film 1b847a62. Carried, not placed, not named.
+THE MAKE: road A of mail 344. One knob, wallColourTimes, for Donnie's rough alone in pipeline/mouth/fit/donnie.json, read by a few lines of pipeline/mouth/fit_mouth.py:
+the hollow's ring 2 at turn 0.50 (one point, 6728 of the head's draw) takes its colour times 2.1. No cut, no point moved, the triangles' lists the same. Film is not built.
+One thing changes against wr2: that colour. Branch: scratch/mouth_builder_second-trial-wk1, one commit over b312d975, named to no one.
+RECKONED before the make (b6009/roadk.out): pit px 0 of 19 left, at Lum 42.2 to 45.1; R2 RED at 216 px outside the box and 236 in all; R3 0; R9 (ii) 0 over 49.9.
+
+CONTROL, before the make: the changed fit_mouth.py with wr2's fit (no knob named) writes rough 89529eaa byte for byte (cmp). If it does not, there is no make.
+
+THE BARS. None is moved after the make. Each is read on the base first and printed beside.
+P.  The pit: the rough page's hold pit row (tests/world.donnie.mouthpage.test.ts, (13)), by the page's own draw with the file laid by DONNIE_MOUTHPAGE_ROUGH: the count of px at the picture's left, under the base's count (18 on 695d329a; wr2's read first). At the picture's right: 0 as on the base. Beside, by my tool on the kept stills: t2_pit.py.
+G.  (g) as pushed (b5995/t2_g.py): at the spoken still close, 0 px that differ from the base's still are ON SKIN.
+R2. As pushed (pr1.words.txt, 3dc899c8), read by ps1_read.py on the hold's close stills: px that differ by more than Lum 8, outside the box no more than 30, in all no more than 60. RECKONED RED, said in mail 344 before the make. It was worded for a make with cuts; whether it closes a make with no cut is the lead's to rule. I read it as it is.
+R3. As pushed: farther than 60 px from the corner point 0 px over Lum 8; at the picture's right corner 0 px differ at all.
+R9. As pushed (pr1.row9.txt, fba0158d), tool pr1_row9.py, against 695d329a's still as it is worded, ceilings 49.9 left and 46.1 right, floor Lum 25: (i) 0 and (ii) 0. wr2's own read printed beside as the base's number; the same read against wr2's still printed beside, no bar.
+A.  Far dots rough rows (DONNIE_FARDOTS_ROUGH): near class px at ticks 40, 71, 100, 125 no more than wr2's 0, 1, 0, 0; dots no more than 6, 1, 4, 2; the rows' counts no worse than 5 failed | 3 passed | 12 skipped, row against row.
+C.  By files: points at rest and triangles' lists the same as wr2's (so open edges and holes cannot change); the head draw's colours differ at point 6728 alone; film the same bytes by cmp.
+E.  The five stills against wr2's drawn in the same run: outside the sheet's boxes (642,443 to 962,661 at 26.3; 660,341 to 980,559 at 70) 0 px differ. wr2's hold drawn twice: 0 px. Printed beside, no bar: px that differ and the greatest Lum rise, frame by frame.
+F.  My unit rows with the make's fit, tool and rough laid on bcbbbe7c (pipeline.mouth.bytes, scene.donnie.mouth-inside, scene.donnie.mouth-tone): no row green on wr2 is red on the make; the donnie rough pin row is counted apart (B5970); mouth-inside 15 | 1 and mouth-tone 4 | 0 as on wr2.
+PG. The rough page's other rows (line 7 of my list): no row green on wr2's page is red on the make's. wr2's page drawn first.
+
+THE CLOSING, B6009 (5): a sheet goes to the clerk only if P's count is under the base's 18 and no other bar reads worse than on wr2. Otherwise the make closes NOT MET by name and is mailed. A second make only by the lead's word.
+FLOORS: memory 1,500 MB; disk 3,000 MB, printed before each draw; under 3,200 MB my own old scratch is cleared first; a chain ends at its first stop under the floor. Draws one at a time under 1,200 s; on a stall ONE print, then stop.
+NOT BLIND: the reckoning above was seen before these words.
