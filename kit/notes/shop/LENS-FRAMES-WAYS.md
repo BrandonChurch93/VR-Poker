@@ -6082,3 +6082,28 @@ Forecasts.
 - L4 (medium trust): roll.Donnie.0 carries the tipped mark at the asking in 0 of the 100.
 
 **What it can and cannot say.** If L2 and L3 are met, the second lean of section 126's forecast is carried by two copies of mine on f0aca6de, one with a control; it is still not a count on a tree holding both, and the forecast stays a forecast. It reads to the tick before the hold tick alone. It takes the hand's way as f0aca6de leads it with the bottle pushed; whether the source would lead the hand another way past a bottle that stayed is not read. The bar does not move on it. Nothing named, offered or laid. No mend is opened.
+
+## 132. As found: on f0aca6de's own ticks road (b)'s line would pass the bottle by, 100 of 100 (1:29 PM MT)
+
+`npx tsx /tmp/fg/lv/cfg/pinch100.mts` on f0aca6de, checked out detached, once, 19 s, exit 0, nothing on the error stream, 103 lines, `git status --short` empty after it. Print: /tmp/fg/lv/pinch100.fo.txt. Words and forecasts were pushed first (271a6085). All counts below are the script's own lines.
+
+MEASURED, of f0aca6de's 100 starts (quarters right 56, flare right 44):
+
+- The control of my copy of the reach: met in 100 of 100. On the first tick the push's mark on the bottle is new my copy says the flat reaches the bottle, and on no tick before it.
+- roll.Donnie.0 carries the tipped mark at the asking in 0 of the 100.
+- On the first tick the push's mark is new: road (b)'s line, by my copy, would pass the bottle by in 100 of 100. Its measure -39.5 to -16.5 mm, where at most 42.0 mm is passed by. The pinch point stands 140.9 to 180.0 mm under the bottle's top on that tick (the script prints it as -180.0 to -140.9 mm over the top).
+- To the tick before the hold tick, the bottle taken as standing in its place at the asking: the flat reaches it on some tick in 100 of 100 (2 to 8 ticks a start). Every such tick is passed by in 100 of 100; a tick not passed by in 0. The greatest measure on a reaching tick, -39.5 to -16.5 mm.
+
+Forecasts: L1 MET (100 of 100). L2 MET (100 of 100). L3 MET (100 of 100, forecast at least 95). L4 MET (0 of 100). None fell.
+
+**What this is.** The second lean of section 126's forecast (bottle 0 on a tree holding f0aca6de and d6e4e1a5) is now carried by two copies of mine on f0aca6de's own ticks, the first with a control met 100 of 100. The limit of section 130 (was Donnie's roll tipped at the asking) is closed for f0aca6de's 100: it was not.
+
+**What this is not.** It is not a count on a tree holding both; no such tree is made and the forecast stays a forecast. Limits:
+
+- The second copy (road (b)'s line) has no control of its own on this tree: f0aca6de does not carry the line, so nothing of the table's says "passed by" here to hold it against.
+- My copy of the reach leaves out three of pushWith's tests on the thing (free, not in the air, not in its seat). STATED: they hold of a bottle standing on the table; not read.
+- The hand's way is the one f0aca6de leads with the bottle pushed. Whether the source leads the hand another way past a bottle that stayed is not read.
+- It reads to the tick before the hold tick alone.
+- The pinch point stands under the bottle's top on the first such tick in every start. That goes with the forecast that a tree holding both brings the hand through the standing bottle; it is not a measure of it.
+
+The found faults stay found, not mended. The bar does not move. Nothing named, offered or laid. No mend is opened.
