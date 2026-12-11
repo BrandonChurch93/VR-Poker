@@ -1,0 +1,11 @@
+a4, words and forecast before the read. Written 2:55:52 AM MT Dec 11, 2026 (clock read). B6127 (5)(a), paper and files alone: python3 -B a4.py. No draw, no make.
+WHY: a3.out reads about half the skin points near the row's ends as the same on bcbbbe7c's film and the tip's, the rest up to 8 px apart. a2.out reads the
+  tip's skin at the corners 3 and 2.5 px further out. Whose the moved points are is UNKNOWN: my fit's, or the head's pair's.
+WHAT IS READ: three films, the head's draw only: bcbbbe7c's, the tip's, and the head's own film at 708fd2123 (bcbbbe7c's one parent, before the mouth; blob
+  fca90539, a copy in /tmp by git cat-file from my own clone). Posed and put to page px by one eye. For skin points within 40 px of each end: which differ
+  point for point, at rest or in the shapes, where they stand, which way the tip's stand from bcbbbe7c's, and whether the head's own film holds them where
+  bcbbbe7c's film does.
+WHAT IT CANNOT SAY: which head pair the tip's film stands on. That file is not read here.
+FORECAST, a guess: the two films hold the same count and parts in order. The points that differ lie around the lips, not out on the cheek. At rest few differ;
+  the difference is in the shapes. Of the points that differ, more than half stand under 0.01 mm from the head's own film on bcbbbe7c's side and fewer than
+  half on the tip's side. More of them stand further from the row's middle on the tip's than nearer.
