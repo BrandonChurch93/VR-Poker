@@ -1,0 +1,191 @@
+{
+ "notes": [],
+ "tableWorld": "the night's world (seed 2, night.first, its first drawn step)",
+ "stage": "vince.action.sip.1 | steps 43 grab 9 back 34 variant 0 | look deg 58 yaw 0.000 | T0 4000 K 4",
+ "view": "V3 (his right hand at rest from the frame's middle, in half-frames: V1: 0.80, V2: behind, V3: 0.39); fov 70 degrees; the camera 1.03 m from his right hand at rest",
+ "glass": "taken by its points: 712 of the glasses' 2848 points within 0.11 m across the table of the one nearest his right hand at rest (0.34 m from it)",
+ "glassNames": [
+  "every glass 1.04 m"
+ ],
+ "bodyNames": [
+  "head",
+  "neck",
+  "chest",
+  "shoulder_L",
+  "shoulder_R",
+  "upper_arm_L",
+  "upper_arm_R",
+  "forearm_R"
+ ],
+ "armPoints": 25,
+ "crop": [
+  1540,
+  72,
+  947,
+  953
+ ],
+ "yawBeforeCut": 0,
+ "cells": [
+  {
+   "step": 1,
+   "now": "vince.action.sip.1 step 35 PLAYS",
+   "mm": 42.885713343942186,
+   "px": 20.913475700562252,
+   "yaw": -1.6677402594078554,
+   "kept": false
+  },
+  {
+   "step": 2,
+   "now": "vince.action.sip.1 step 36 PLAYS",
+   "mm": 53.435784680492965,
+   "px": 80.64840546006315,
+   "yaw": -2.8017469480362176,
+   "kept": false
+  },
+  {
+   "step": 3,
+   "now": "vince.action.sip.1 step 37 PLAYS",
+   "mm": 53.55737915022278,
+   "px": 76.98081278145425,
+   "yaw": -4.157065929200442,
+   "kept": false
+  },
+  {
+   "step": 4,
+   "now": "vince.action.sip.1 step 38 PLAYS",
+   "mm": 53.723797402547525,
+   "px": 77.51436449176008,
+   "yaw": -5.228793773597321,
+   "kept": false
+  },
+  {
+   "step": 5,
+   "now": "vince.action.sip.1 step 39 PLAYS",
+   "mm": 53.72737462753548,
+   "px": 78.1916570946832,
+   "yaw": -5.510288804577601,
+   "kept": false
+  },
+  {
+   "step": 6,
+   "now": "vince.action.sip.1 step 40 PLAYS",
+   "mm": 53.51618106044969,
+   "px": 74.77382757088635,
+   "yaw": -5.746710035318299,
+   "kept": false
+  },
+  {
+   "step": 7,
+   "now": "vince.action.sip.1 step 41 PLAYS",
+   "mm": 53.73810631649582,
+   "px": 72.023893426902,
+   "yaw": -6.026033323145216,
+   "kept": false
+  },
+  {
+   "step": 8,
+   "now": "vince.action.sip.1 step 42 PLAYS",
+   "mm": 53.53756133039787,
+   "px": 68.81777611661656,
+   "yaw": -6.263222355323408,
+   "kept": false
+  },
+  {
+   "step": 9,
+   "now": "vince.action.push-a-bet.2 step 0 PLAYS mix 0.20",
+   "mm": 40.530872710860166,
+   "px": 50.382618876949785,
+   "yaw": -6.013222355323408,
+   "kept": true
+  },
+  {
+   "step": 10,
+   "now": "vince.action.push-a-bet.2 step 1 PLAYS mix 0.40",
+   "mm": 81.39424147508937,
+   "px": 108.564438422323,
+   "yaw": -6.263222355323408,
+   "kept": true
+  },
+  {
+   "step": 11,
+   "now": "vince.action.push-a-bet.2 step 2 PLAYS mix 0.60",
+   "mm": 74.24579829748548,
+   "px": 109.28412149775883,
+   "yaw": -6.513222355323408,
+   "kept": true
+  },
+  {
+   "step": 12,
+   "now": "vince.action.push-a-bet.2 step 3 PLAYS mix 0.80",
+   "mm": 17.500415424115037,
+   "px": 23.292677162897217,
+   "yaw": -6.263222355323408,
+   "kept": true
+  },
+  {
+   "step": 13,
+   "now": "vince.action.push-a-bet.2 step 4 PLAYS",
+   "mm": 2.133534539249234,
+   "px": 2.849537340308011,
+   "yaw": -6.013222355323408,
+   "kept": true
+  },
+  {
+   "step": 14,
+   "now": "vince.action.push-a-bet.2 step 5 PLAYS",
+   "mm": 1.7866460506717148,
+   "px": 2.2748000920865237,
+   "yaw": -5.763222355323407,
+   "kept": true
+  },
+  {
+   "step": 15,
+   "now": "vince.action.push-a-bet.2 step 6 PLAYS",
+   "mm": 13.324217853973744,
+   "px": 17.018566607578126,
+   "yaw": -5.513222355323408,
+   "kept": true
+  },
+  {
+   "step": 16,
+   "now": "vince.action.push-a-bet.2 step 7 PLAYS",
+   "mm": 28.67510308763581,
+   "px": 36.27094828672986,
+   "yaw": -5.263222355323408,
+   "kept": true
+  },
+  {
+   "step": 17,
+   "now": "vince.action.push-a-bet.2 step 8 PLAYS",
+   "mm": 30.440466130541456,
+   "px": 45.562497038802555,
+   "yaw": -3.763222355323408,
+   "kept": true
+  },
+  {
+   "step": 18,
+   "now": "vince.action.push-a-bet.2 step 9 PLAYS",
+   "mm": 16.95522145333548,
+   "px": 27.21339461681591,
+   "yaw": -2.263222355323408,
+   "kept": true
+  },
+  {
+   "step": 19,
+   "now": "vince.action.push-a-bet.2 step 10 PLAYS",
+   "mm": 11.240752973636253,
+   "px": 13.514101929907305,
+   "yaw": -0.7632223553234083,
+   "kept": true
+  },
+  {
+   "step": 20,
+   "now": "vince.action.push-a-bet.2 step 11 PLAYS",
+   "mm": 5.7286107099415755,
+   "px": 6.852483947951953,
+   "yaw": 0,
+   "kept": true
+  }
+ ],
+ "done": true
+}

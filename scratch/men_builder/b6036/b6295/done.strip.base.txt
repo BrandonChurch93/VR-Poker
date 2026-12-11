@@ -1,0 +1,2 @@
+BEGIN 9:54:51 AM on feff06f0c357b00aaceb4623856853e7650053dc, branch scratch/men_builder-b6235-road, git status 0 lines; disk 1878 MB
+END 9:56:36 AM: EXIT 0; 105 s; git status 0 lines; zz files 0; disk 1879 MB; lowest sampled 1878 MB

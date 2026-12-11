@@ -1,0 +1,30 @@
+server up 0.1 s
+B6307P stage | vince.action.sip.1 | steps 43 grab 9 back 34 variant 0 | look deg 58 yaw 0.000 | T0 4000 K 4
+B6307P view | V3 (his right hand at rest from the frame's middle, in half-frames: V1: 0.80, V2: behind, V3: 0.39); fov 70 degrees; the camera 1.03 m from his right hand at rest
+B6307P table drawn from | the night's world (seed 2, night.first, its first drawn step)
+B6307P glass | taken by its points: 712 of the glasses' 2848 points within 0.11 m across the table of the one nearest his right hand at rest (0.34 m from it)
+B6307P crop | 1540 72 947 953 | body points 25 | yaw before the cut 0.000
+B6307P drawn step 1 | vince.action.sip.1 step 35 PLAYS | R 42.89 mm | 20.91 px | yaw -1.668 | counted, not drawn
+B6307P drawn step 2 | vince.action.sip.1 step 36 PLAYS | R 53.44 mm | 80.65 px | yaw -2.802 | counted, not drawn
+B6307P drawn step 3 | vince.action.sip.1 step 37 PLAYS | R 53.56 mm | 76.98 px | yaw -4.157 | counted, not drawn
+B6307P drawn step 4 | vince.action.sip.1 step 38 PLAYS | R 53.72 mm | 77.51 px | yaw -5.229 | counted, not drawn
+B6307P drawn step 5 | vince.action.sip.1 step 39 PLAYS | R 53.73 mm | 78.19 px | yaw -5.510 | counted, not drawn
+B6307P drawn step 6 | vince.action.sip.1 step 40 PLAYS | R 53.52 mm | 74.77 px | yaw -5.747 | counted, not drawn
+B6307P drawn step 7 | vince.action.sip.1 step 41 PLAYS | R 53.74 mm | 72.02 px | yaw -6.026 | counted, not drawn
+B6307P drawn step 8 | vince.action.sip.1 step 42 PLAYS | R 53.54 mm | 68.82 px | yaw -6.263 | counted, not drawn
+B6307P drawn step 9 | vince.action.push-a-bet.2 step 0 PLAYS mix 0.20 | R 40.53 mm | 50.38 px | yaw -6.013 | drawn
+B6307P drawn step 10 | vince.action.push-a-bet.2 step 1 PLAYS mix 0.40 | R 82.67 mm | 110.49 px | yaw -6.013 | drawn
+B6307P drawn step 11 | vince.action.push-a-bet.2 step 2 PLAYS mix 0.60 | R 75.57 mm | 111.52 px | yaw -6.013 | drawn
+B6307P drawn step 12 | vince.action.push-a-bet.2 step 3 PLAYS mix 0.80 | R 17.52 mm | 23.27 px | yaw -5.763 | drawn
+B6307P drawn step 13 | vince.action.push-a-bet.2 step 4 PLAYS | R 2.14 mm | 2.84 px | yaw -5.513 | drawn
+B6307P drawn step 14 | vince.action.push-a-bet.2 step 5 PLAYS | R 1.79 mm | 2.26 px | yaw -5.263 | drawn
+B6307P drawn step 15 | vince.action.push-a-bet.2 step 6 PLAYS | R 13.32 mm | 17.08 px | yaw -5.013 | drawn
+B6307P drawn step 16 | vince.action.push-a-bet.2 step 7 PLAYS | R 28.68 mm | 36.38 px | yaw -4.763 | drawn
+B6307P drawn step 17 | vince.action.push-a-bet.2 step 8 PLAYS | R 30.44 mm | 45.63 px | yaw -3.263 | drawn
+B6307P drawn step 18 | vince.action.push-a-bet.2 step 9 PLAYS | R 16.96 mm | 27.19 px | yaw -1.763 | drawn
+B6307P drawn step 19 | vince.action.push-a-bet.2 step 10 PLAYS | R 11.24 mm | 13.38 px | yaw -0.263 | drawn
+B6307P drawn step 20 | vince.action.push-a-bet.2 step 11 PLAYS | R 2.01 mm | 2.54 px | yaw 0.000 | drawn
+  page error: Failed to load resource: the server responded with a status of 404 (Not Found)
+  page warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been deprecated. Using PCFShadowMap instead.
+  not found console error at http://127.0.0.1:5199/favicon.ico: Failed to load resource: the server responded with a status of 404 (Not Found)
+END 104.0 s, exit 0

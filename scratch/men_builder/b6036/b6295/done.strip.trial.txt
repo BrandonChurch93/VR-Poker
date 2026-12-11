@@ -1,0 +1,2 @@
+BEGIN 9:57:01 AM on c6abe35861f1828aea0798d6af7c6a4fe608f382, branch scratch/men_builder-b6295-yield, git status 0 lines; disk 1879 MB
+END 9:58:46 AM: EXIT 0; 105 s; git status 0 lines; zz files 0; disk 1879 MB; lowest sampled 1878 MB
