@@ -1,0 +1,61 @@
+HEAD b504a118e23de52616256be70796bf1e2846e814 changes 0 (the probe tests/zz_alone.test.ts untracked beside)
+PROBE /home/user/probes/zz_alone.test.ts sha256 38f6fe1e6fac572c1497479af3f0a76516c7fc4c3b155ce3eb823f2cb3799aeb
+COMMAND  NO_COLOR=1 npx vitest run --project unit tests/zz_alone.test.ts   (by /tmp/probe.sh zz_alone /home/user/prints/b6548.3.alone.scratch-c2.b504a118.raw.txt )
+START 3:29:01 PM free 4275 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_alone.test.ts > zz alone > the cut's tick played and drawn alone
+ZZA LINES TIMED: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/zz_alone.test.ts > zz alone > the cut's tick played and drawn alone
+ZZA PLAYED cut 31056: drawn at every tick from 30993 to 31056 (64 ticks); Sal doing "deal the draw".0 since 31056; salFanUp 0.9167 (the tick before 1.0000)
+ZZA PLAYED cut 37280: drawn at every tick from 37217 to 37280 (64 ticks); Sal doing "deal the draw".0 since 37280; salFanUp 0.9167 (the tick before 1.0000)
+ZZA PLAYED cut 50964: drawn at every tick from 50901 to 50964 (64 ticks); Sal doing "deal the draw".0 since 50964; salFanUp 0.9167 (the tick before 1.0000)
+ZZA PLAYED cut 53836: drawn at every tick from 53773 to 53836 (64 ticks); Sal doing "sip".1 since 53836; salFanUp 0.9167 (the tick before 1.0000)
+ZZA PLAYED cut 55152: drawn at every tick from 55089 to 55152 (64 ticks); Sal doing "deal the draw".0 since 55152; salFanUp 0.9167 (the tick before 1.0000)
+ZZA cut 31056 card.5: PLAYED at (296.44, 892.92, -507.19) mm, its step on the cut 37.12 mm; DRAWN ALONE at (285.96, 892.92, -497.27) mm; apart 14.43 mm
+ZZA cut 31056 card.10: PLAYED at (251.56, 897.30, -498.04) mm, its step on the cut 38.13 mm; DRAWN ALONE at (241.08, 897.30, -488.12) mm; apart 14.43 mm
+ZZA cut 31056 card.38: PLAYED at (266.90, 898.42, -500.29) mm, its step on the cut 37.85 mm; DRAWN ALONE at (256.42, 898.42, -490.37) mm; apart 14.43 mm
+ZZA cut 31056 card.39: PLAYED at (236.54, 893.63, -496.77) mm, its step on the cut 38.40 mm; DRAWN ALONE at (226.07, 893.63, -486.84) mm; apart 14.43 mm
+ZZA cut 31056 card.40: PLAYED at (282.03, 896.94, -503.38) mm, its step on the cut 37.53 mm; DRAWN ALONE at (271.56, 896.94, -493.46) mm; apart 14.43 mm
+ZZA CUT 31056: the 52 cards drawn alone against played: the farthest apart 14.43 mm (card.5); the largest difference of a matrix's number 0.010474205017089844
+ZZA cut 37280 card.0: PLAYED at (250.85, 888.38, -497.35) mm, its step on the cut 37.75 mm; DRAWN ALONE at (248.91, 888.38, -495.47) mm; apart 2.71 mm
+ZZA cut 37280 card.16: PLAYED at (266.19, 889.50, -499.60) mm, its step on the cut 37.47 mm; DRAWN ALONE at (264.25, 889.50, -497.71) mm; apart 2.71 mm
+ZZA cut 37280 card.27: PLAYED at (235.84, 884.71, -496.07) mm, its step on the cut 38.03 mm; DRAWN ALONE at (233.90, 884.71, -494.19) mm; apart 2.71 mm
+ZZA cut 37280 card.42: PLAYED at (281.33, 888.03, -502.69) mm, its step on the cut 37.14 mm; DRAWN ALONE at (279.39, 888.03, -500.81) mm; apart 2.71 mm
+ZZA cut 37280 card.51: PLAYED at (295.73, 884.01, -506.50) mm, its step on the cut 36.74 mm; DRAWN ALONE at (293.79, 884.01, -504.61) mm; apart 2.71 mm
+ZZA CUT 37280: the 52 cards drawn alone against played: the farthest apart 2.71 mm (card.42); the largest difference of a matrix's number 0.0019418001174926758
+ZZA cut 50964 card.14: PLAYED at (196.64, 895.94, -460.32) mm, its step on the cut 31.20 mm; DRAWN ALONE at (201.07, 895.58, -463.46) mm; apart 5.44 mm
+ZZA cut 50964 card.26: PLAYED at (226.18, 890.45, -467.23) mm, its step on the cut 30.51 mm; DRAWN ALONE at (230.61, 890.09, -470.37) mm; apart 5.44 mm
+ZZA cut 50964 card.34: PLAYED at (166.29, 891.15, -456.80) mm, its step on the cut 31.66 mm; DRAWN ALONE at (170.71, 890.80, -459.94) mm; apart 5.44 mm
+ZZA cut 50964 card.36: PLAYED at (181.30, 894.82, -458.08) mm, its step on the cut 31.44 mm; DRAWN ALONE at (185.73, 894.46, -461.22) mm; apart 5.44 mm
+ZZA cut 50964 card.46: PLAYED at (211.78, 894.47, -463.42) mm, its step on the cut 30.90 mm; DRAWN ALONE at (216.20, 894.11, -466.56) mm; apart 5.44 mm
+ZZA CUT 50964: the 52 cards drawn alone against played: the farthest apart 5.44 mm (card.14); the largest difference of a matrix's number 0.004424929618835449
+ZZA cut 53836 card.0: PLAYED at (303.76, 896.33, -514.60) mm, its step on the cut 38.11 mm; DRAWN ALONE at (303.76, 896.33, -514.60) mm; apart 0.00 mm
+ZZA cut 53836 card.4: PLAYED at (274.22, 901.83, -507.69) mm, its step on the cut 38.84 mm; DRAWN ALONE at (274.22, 901.83, -507.69) mm; apart 0.00 mm
+ZZA cut 53836 card.8: PLAYED at (243.87, 897.04, -504.17) mm, its step on the cut 39.39 mm; DRAWN ALONE at (243.87, 897.04, -504.17) mm; apart 0.00 mm
+ZZA cut 53836 card.12: PLAYED at (289.36, 900.35, -510.79) mm, its step on the cut 38.52 mm; DRAWN ALONE at (289.36, 900.35, -510.79) mm; apart 0.00 mm
+ZZA cut 53836 card.48: PLAYED at (258.88, 900.70, -505.45) mm, its step on the cut 39.12 mm; DRAWN ALONE at (258.88, 900.70, -505.45) mm; apart 0.00 mm
+ZZA CUT 53836: the 52 cards drawn alone against played: the farthest apart 0.00 mm; the largest difference of a matrix's number 0
+ZZA cut 55152 card.0: PLAYED at (323.32, 895.75, -536.54) mm, its step on the cut 40.57 mm; DRAWN ALONE at (323.32, 895.75, -536.54) mm; apart 0.00 mm
+ZZA cut 55152 card.4: PLAYED at (293.77, 901.25, -529.63) mm, its step on the cut 41.28 mm; DRAWN ALONE at (293.77, 901.25, -529.63) mm; apart 0.00 mm
+ZZA cut 55152 card.8: PLAYED at (263.42, 896.46, -526.11) mm, its step on the cut 41.84 mm; DRAWN ALONE at (263.42, 896.46, -526.11) mm; apart 0.00 mm
+ZZA cut 55152 card.12: PLAYED at (308.91, 899.77, -532.73) mm, its step on the cut 40.96 mm; DRAWN ALONE at (308.91, 899.77, -532.73) mm; apart 0.00 mm
+ZZA cut 55152 card.48: PLAYED at (278.43, 900.12, -527.39) mm, its step on the cut 41.56 mm; DRAWN ALONE at (278.43, 900.12, -527.39) mm; apart 0.00 mm
+ZZA CUT 55152: the 52 cards drawn alone against played: the farthest apart 0.00 mm; the largest difference of a matrix's number 0
+ZZA ALL 5 cuts: a card's place drawn alone against played, the farthest apart 14.43 mm; within 0.01 mm: NO
+
+ ✓ |unit| tests/zz_alone.test.ts (1 test) 25932ms
+     ✓ the cut's tick played and drawn alone  25931ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:29:02
+   Duration  28.57s (transform 2.08s, setup 0ms, import 2.46s, tests 25.93s, environment 0ms)
+
+EXIT 0
+END 3:29:31 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PROBE DONE
