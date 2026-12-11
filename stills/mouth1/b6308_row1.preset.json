@@ -1,0 +1,596 @@
+{
+ "case": "row1",
+ "asked": {
+  "preset": "hand.before-draw",
+  "tier": "rough",
+  "seed": 1987,
+  "width": 1080,
+  "height": 1080,
+  "head": {
+   "file": "/dev/shm/mi/b6255/made/sal-head.rough.glb",
+   "bytes": 3397200,
+   "sha256": "11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3"
+  },
+  "eye": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aim": [
+   0,
+   1.2,
+   -0.859
+  ],
+  "fovDegrees": 13.313,
+  "zoomOfTheSeats70": 6,
+  "line": "F1.03",
+  "face": "laugh, the peak (tick 60 after its start)"
+ },
+ "page": {
+  "address": "?mode=capture&tier=rough&w=1080&h=1080&preset=hand.before-draw&seed=1987",
+  "info": {
+   "preset": "hand.before-draw",
+   "seed": 1987,
+   "mode": "capture",
+   "page": "game-stand-ins",
+   "stub": null,
+   "tier": "rough",
+   "sceneTier": "rough",
+   "assets": "rough",
+   "game": {
+    "startTick": 4416,
+    "tick": 4476,
+    "autoplay": false,
+    "over": false,
+    "standInSystems": [
+     "moves"
+    ]
+   },
+   "take": null,
+   "format": {
+    "width": 1080,
+    "height": 1080
+   },
+   "captions": true,
+   "presetsKnown": 144
+  },
+  "world": {
+   "preset": "hand.before-draw",
+   "seed": 1987,
+   "mode": "capture",
+   "tick": 4476,
+   "version": 1
+  },
+  "game": {
+   "started": true,
+   "view": "{28 keys}",
+   "pending": "{2 keys}",
+   "happenings": [],
+   "happeningsBefore": 35,
+   "waitingSince": 4415,
+   "stepNumber": 10,
+   "over": false
+  },
+  "room": {
+   "lamp": "{13 keys}",
+   "fan": "{5 keys}",
+   "beads": "{4 keys}",
+   "neon": "{5 keys}",
+   "radio": "{2 keys}",
+   "radioQueue": "{5 keys}",
+   "marks": [],
+   "handsWas": "{2 keys}",
+   "soundLastAt": "{1 keys}"
+  },
+  "talk": {
+   "started": [],
+   "speaking": [],
+   "coming": [],
+   "said": 23,
+   "memory": "{3 keys}"
+  },
+  "things": {
+   "list": "[137 items]",
+   "made": "{28 keys}",
+   "happened": [],
+   "handWas": "{2 keys}",
+   "waitingDeal": null,
+   "shownEarly": "{3 keys}"
+  },
+  "men": {
+   "Donnie": {
+    "action": "idle",
+    "variant": 0,
+    "actionSince": 4392,
+    "busyUntil": null,
+    "lookAt": "cards",
+    "lineId": null,
+    "lineSince": 3520,
+    "temper": 0,
+    "tells": [],
+    "args": [],
+    "actionUntil": 4408,
+    "from": "[12 items]",
+    "carried": [],
+    "cut": false,
+    "cutOf": null,
+    "lineAtStart": "D4.05",
+    "lineSinceAtStart": 3520,
+    "before": "{6 keys}",
+    "befores": "[2 items]",
+    "beforesLong": "[2 items]",
+    "idlePick": 81102,
+    "cards": "held",
+    "lineUntil": 3663,
+    "lookPoint": [
+     0.497,
+     0.865,
+     0
+    ],
+    "lookFromPoint": [
+     0.08898240000000002,
+     1.0862471999999999,
+     -0.4147232
+    ],
+    "lookFromEyes": [
+     -0.0011999999999999789,
+     1.2689,
+     -0.5884
+    ],
+    "lookFromShoulders": [
+     0.23602222222222224,
+     0.788437037037037,
+     -0.1315481481481482
+    ],
+    "lookFromStand": [
+     -0.0012,
+     1.2689,
+     -0.5884
+    ],
+    "tellSince": "{0 keys}",
+    "tellUntil": "{0 keys}",
+    "lookSince": 4416,
+    "lookUntil": 4589,
+    "lookVariant": 0,
+    "lastVariant": "{3 keys}",
+    "nextBusinessAt": 4795,
+    "playerAt": "[9 items]",
+    "playerMovedAt": null,
+    "inbox": [],
+    "queue": [],
+    "awaits": [],
+    "startledAt": null,
+    "lastLineId": "D4.05",
+    "faceLineId": null,
+    "faceLineSince": 3520,
+    "faceLineUntil": 3663,
+    "head": [
+     0.8384,
+     1.287,
+     -0.0003
+    ],
+    "mouth": [
+     0.7261,
+     1.1263,
+     -0.0002
+    ],
+    "handL": [
+     0.497,
+     0.865,
+     0
+    ],
+    "handR": [
+     0.5496,
+     0.79,
+     -0.1711
+    ]
+   },
+   "Vince": {
+    "action": "idle",
+    "variant": 0,
+    "actionSince": 4396,
+    "busyUntil": null,
+    "lookAt": "Donnie",
+    "lineId": null,
+    "lineSince": 3708,
+    "temper": 0,
+    "tells": [],
+    "args": [],
+    "actionUntil": 4412,
+    "from": "[12 items]",
+    "carried": [],
+    "cut": false,
+    "cutOf": null,
+    "lineAtStart": "D4.03",
+    "lineSinceAtStart": 3708,
+    "before": "{6 keys}",
+    "befores": "[2 items]",
+    "beforesLong": "[2 items]",
+    "idlePick": 211910,
+    "cards": "held",
+    "lineUntil": 3796,
+    "lookPoint": [
+     0.8555,
+     1.2965,
+     -0.0018
+    ],
+    "lookFromPoint": [
+     -0.31850962962962964,
+     0.7725037037037037,
+     -0.11090014814814814
+    ],
+    "lookFromEyes": [
+     -0.39,
+     0.8,
+     -0.112
+    ],
+    "lookFromShoulders": [
+     -0.2631372250165117,
+     0.7512066250063506,
+     -0.11004826500025401
+    ],
+    "lookFromStand": [
+     -0.3939,
+     0.8015,
+     -0.1121
+    ],
+    "tellSince": "{0 keys}",
+    "tellUntil": "{0 keys}",
+    "lookSince": 4416,
+    "lookUntil": 4499,
+    "lookVariant": 0,
+    "lastVariant": "{3 keys}",
+    "nextBusinessAt": 4477,
+    "playerAt": "[9 items]",
+    "playerMovedAt": null,
+    "inbox": [],
+    "queue": [],
+    "awaits": [],
+    "startledAt": null,
+    "lastLineId": "D4.03",
+    "faceLineId": null,
+    "faceLineSince": 3708,
+    "faceLineUntil": 3796,
+    "head": [
+     -0.8573,
+     1.3425,
+     0.0052
+    ],
+    "mouth": [
+     -0.6678,
+     1.2521,
+     0.0044
+    ],
+    "handL": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "handR": [
+     -0.5504,
+     0.79,
+     0.1689
+    ]
+   },
+   "Sal": {
+    "action": "idle",
+    "variant": 0,
+    "actionSince": 4408,
+    "busyUntil": null,
+    "lookAt": "Donnie",
+    "lineId": null,
+    "lineSince": 3798,
+    "temper": 0,
+    "tells": [],
+    "args": [],
+    "actionUntil": 4424,
+    "from": "[12 items]",
+    "carried": [],
+    "cut": false,
+    "cutOf": null,
+    "lineAtStart": "A2.01",
+    "lineSinceAtStart": 3798,
+    "before": "{6 keys}",
+    "befores": "[1 items]",
+    "beforesLong": "[3 items]",
+    "idlePick": 461178,
+    "cards": "held",
+    "lineUntil": 3940,
+    "lookPoint": [
+     0.8555,
+     1.2965,
+     -0.0018
+    ],
+    "lookFromPoint": [
+     -0.037602427129326196,
+     0.7554191707073112,
+     -0.252678284224888
+    ],
+    "lookFromEyes": [
+     -0.8591,
+     1.341,
+     -0.0018000000000000238
+    ],
+    "lookFromShoulders": [
+     -0.03,
+     0.75,
+     -0.255
+    ],
+    "lookFromStand": [
+     -0.03,
+     0.75,
+     -0.255
+    ],
+    "tellSince": "{0 keys}",
+    "tellUntil": "{0 keys}",
+    "lookSince": 4416,
+    "lookUntil": 4488,
+    "lookVariant": 0,
+    "lastVariant": "{8 keys}",
+    "nextBusinessAt": 4714,
+    "playerAt": "[9 items]",
+    "playerMovedAt": null,
+    "inbox": [],
+    "queue": [],
+    "awaits": [],
+    "startledAt": null,
+    "lastLineId": "A2.01",
+    "faceLineId": null,
+    "faceLineSince": 3798,
+    "faceLineUntil": 3940,
+    "homing": null,
+    "head": [
+     -0.0019,
+     1.2832,
+     -0.8788
+    ],
+    "mouth": [
+     0.0871,
+     1.2273,
+     -0.7878
+    ],
+    "handL": [
+     0,
+     0.865,
+     -0.499
+    ],
+    "handR": [
+     -0.1711,
+     0.79,
+     -0.5496
+    ]
+   }
+  }
+ },
+ "pageNotes": [],
+ "presetIsThePages": true,
+ "hold": {
+  "mesh": "head",
+  "shape": "sal_laughLowerRow",
+  "index": 69,
+  "heldAt": 1,
+  "otherWeightsTouched": 0
+ },
+ "drawn": true,
+ "still": {
+  "file": "/dev/shm/mi/b6308/draw/sal_rough_seat6_laugh_lowerrow1.png",
+  "bytes": 1364843,
+  "sha256": "862ece55187e363df1670960187266c4d6174cfd22c9da7929d2fd88a931fe61",
+  "scale": "as drawn, not scaled"
+ },
+ "after": {
+  "infoPreset": "hand.before-draw",
+  "worldPreset": "hand.before-draw",
+  "tick": 1260,
+  "action": "laugh",
+  "actionSince": 1200,
+  "ticksIntoTheLaugh": 60,
+  "lineId": "F1.03",
+  "format": {
+   "width": 1080,
+   "height": 1080
+  },
+  "tier": "rough",
+  "sceneTier": "rough",
+  "assets": "rough"
+ },
+ "weightsAtThePlainStill": {
+  "mesh": "head",
+  "headMeshesUnderTheMount": 1,
+  "skinned": false,
+  "shapes": 70,
+  "points": 6525,
+  "indexCount": 35127,
+  "attributes": [
+   "_part",
+   "position",
+   "normal",
+   "uv",
+   "color"
+  ],
+  "material": "MeshStandardMaterial",
+  "children": [
+   "cigar",
+   "eyeball_L",
+   "eyeball_R",
+   "mouth"
+  ],
+  "weightsNotZero": 26,
+  "weights": {
+   "eyeBlinkLeft": 0.0892,
+   "eyeLookDownLeft": 0.0477,
+   "eyeLookInLeft": 0.0481,
+   "eyeBlinkRight": 0.0892,
+   "eyeLookDownRight": 0.0477,
+   "eyeLookInRight": 0.0974,
+   "jawOpen": 0.22,
+   "mouthSmileLeft": 0.78,
+   "mouthSmileRight": 0.78,
+   "mouthFrownLeft": 0.4,
+   "mouthFrownRight": 0.4,
+   "mouthShrugLower": 0.6,
+   "mouthLowerDownLeft": 0.22,
+   "mouthLowerDownRight": 0.25,
+   "mouthUpperUpLeft": 0.5,
+   "mouthUpperUpRight": 0.5,
+   "browInnerUp": 0.12,
+   "browOuterUpLeft": 0.52,
+   "browOuterUpRight": 0.11,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "noseSneerLeft": 0.14,
+   "noseSneerRight": 0.14,
+   "sal_cigarClench": 1,
+   "sal_laughUpperLip": 1,
+   "sal_laughLowerRow": 1
+  }
+ },
+ "paint": {
+  "partsFrom": "the page's own attribute _part",
+  "pointsOfPart2": 154,
+  "trianglesOfTheHead": 11709,
+  "trianglesPainted": 230,
+  "material": "a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped",
+  "polygonOffset": "-1, -1 (so the flat mesh wins over the row's own equal depth)",
+  "drawnAfterTheHead": true,
+  "depthTest": true,
+  "headMaterial": "MeshStandardMaterial",
+  "headSide": 0,
+  "headRenderOrder": 0
+ },
+ "paintedStill": {
+  "file": "/dev/shm/mi/b6308/draw/sal_rough_seat6_laugh_lowerrow1.lowerrow_flat.png",
+  "bytes": 1360902,
+  "sha256": "b9c126b8d2635710a4cbd99050d5030ace57f451c464324b6338da1a22099e85",
+  "scale": "as drawn, not scaled"
+ },
+ "weightsAtThePaintedStill": {
+  "mesh": "head",
+  "headMeshesUnderTheMount": 1,
+  "skinned": false,
+  "shapes": 70,
+  "points": 6525,
+  "indexCount": 35127,
+  "attributes": [
+   "_part",
+   "position",
+   "normal",
+   "uv",
+   "color"
+  ],
+  "material": "MeshStandardMaterial",
+  "children": [
+   "cigar",
+   "eyeball_L",
+   "eyeball_R",
+   "mouth",
+   "b6294_lower_row_flat"
+  ],
+  "weightsNotZero": 26,
+  "weights": {
+   "eyeBlinkLeft": 0.0892,
+   "eyeLookDownLeft": 0.0477,
+   "eyeLookInLeft": 0.0481,
+   "eyeBlinkRight": 0.0892,
+   "eyeLookDownRight": 0.0477,
+   "eyeLookInRight": 0.0974,
+   "jawOpen": 0.22,
+   "mouthSmileLeft": 0.78,
+   "mouthSmileRight": 0.78,
+   "mouthFrownLeft": 0.4,
+   "mouthFrownRight": 0.4,
+   "mouthShrugLower": 0.6,
+   "mouthLowerDownLeft": 0.22,
+   "mouthLowerDownRight": 0.25,
+   "mouthUpperUpLeft": 0.5,
+   "mouthUpperUpRight": 0.5,
+   "browInnerUp": 0.12,
+   "browOuterUpLeft": 0.52,
+   "browOuterUpRight": 0.11,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "noseSneerLeft": 0.14,
+   "noseSneerRight": 0.14,
+   "sal_cigarClench": 1,
+   "sal_laughUpperLip": 1,
+   "sal_laughLowerRow": 1
+  }
+ },
+ "depthOff": {
+  "depthTest": false
+ },
+ "depthOffStill": {
+  "file": "/dev/shm/mi/b6308/draw/sal_rough_seat6_laugh_lowerrow1.lowerrow_flat_depthoff.png",
+  "bytes": 1344197,
+  "sha256": "7a94d6e7c17c4eac81d23eadc5816c7d3703dfabe0f319f445448b8d97a85545",
+  "scale": "as drawn, not scaled"
+ },
+ "weightsAtTheDepthOffStill": {
+  "mesh": "head",
+  "headMeshesUnderTheMount": 1,
+  "skinned": false,
+  "shapes": 70,
+  "points": 6525,
+  "indexCount": 35127,
+  "attributes": [
+   "_part",
+   "position",
+   "normal",
+   "uv",
+   "color"
+  ],
+  "material": "MeshStandardMaterial",
+  "children": [
+   "cigar",
+   "eyeball_L",
+   "eyeball_R",
+   "mouth",
+   "b6294_lower_row_flat"
+  ],
+  "weightsNotZero": 26,
+  "weights": {
+   "eyeBlinkLeft": 0.0892,
+   "eyeLookDownLeft": 0.0477,
+   "eyeLookInLeft": 0.0481,
+   "eyeBlinkRight": 0.0892,
+   "eyeLookDownRight": 0.0477,
+   "eyeLookInRight": 0.0974,
+   "jawOpen": 0.22,
+   "mouthSmileLeft": 0.78,
+   "mouthSmileRight": 0.78,
+   "mouthFrownLeft": 0.4,
+   "mouthFrownRight": 0.4,
+   "mouthShrugLower": 0.6,
+   "mouthLowerDownLeft": 0.22,
+   "mouthLowerDownRight": 0.25,
+   "mouthUpperUpLeft": 0.5,
+   "mouthUpperUpRight": 0.5,
+   "browInnerUp": 0.12,
+   "browOuterUpLeft": 0.52,
+   "browOuterUpRight": 0.11,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "noseSneerLeft": 0.14,
+   "noseSneerRight": 0.14,
+   "sal_cigarClench": 1,
+   "sal_laughUpperLip": 1,
+   "sal_laughLowerRow": 1
+  }
+ },
+ "afterThePaintedStill": {
+  "infoPreset": "hand.before-draw",
+  "tick": 1260,
+  "action": "laugh",
+  "ticksIntoTheLaugh": 60,
+  "lineId": "F1.03"
+ },
+ "theDrawsOwnHand": "not from the preset: the world's tick set to 1260, Sal's line F1.03 and action laugh from tick 1200, his look to the eye, the camera, the head file on the one tier, the answer to voice/*.json",
+ "asks": {
+  "headFile": 1,
+  "headPaths": [
+   "/assets/men/sal-head.rough.glb"
+  ],
+  "givenSha256": "11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3",
+  "voiceJson": 38
+ }
+}
