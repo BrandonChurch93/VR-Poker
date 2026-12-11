@@ -2243,3 +2243,16 @@ line's rows are "read on this very head file", the head file of
 this folder, which is NOT FITTED. My counts by draw were on that
 same file, so they are of the rows' own tier of read. What those
 rows' boxes would read on a fitted head: UNKNOWN, no read of mine.
+
+Set right (1:45 PM MT), wrong word 26, mine: at 1:44 PM I wrote of the
+dark line on a fitted head "UNKNOWN, no read of mine" without
+looking in the first builder's records. For rough it is on his
+record. STATED by his file line_px_on_the_join_by_part.json (the
+row of B3406 (2); raw 0ede6f9a, fitted 6d6ee6fb, join's tree
+01402be4; A FITTED READ, nothing MET, not laid beside the counts
+not fitted): the line holds 178 dark px on gl in 72 of 167 columns
+and 179 on ss in 73 of 167: the mouth's piece 4 108 and 109, piece
+5 61 and 61, the head's skin 6 and 6, piece 3 3 and 3.
+What stays UNKNOWN: the dark line on a fitted film, and the band
+on either fitted tier (I found no record; I looked only for this
+one file's name).

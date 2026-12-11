@@ -103,6 +103,11 @@ points to a block at its foot. Nothing is built.
 22. Added 1:44 PM MT, wrong word 25 (long paper, 1:43 PM): "35 of
     141 at most, 24.8 in 100" for rough's lining. Its dark points
     are 136: at most 35 of 136, 25.7 in 100. Set right in 2 minutes.
+23. Added 1:45 PM MT, wrong word 26 (pushed 1:44 PM): "I hold no count
+    of those rows' boxes on a fitted head", written as UNKNOWN in
+    the long paper, without looking in the first builder's
+    records. His line_px_on_the_join_by_part.json holds the dark
+    line on the fitted rough 6d6ee6fb (see the bullet below).
 
 ## The 169 rows red by value on the standing folder
 
@@ -328,6 +333,12 @@ moved (B6402 (4)); the classes above stand as they were.
   The band's row and the dark line's rows are themselves "read on
   this very head file" (STATED by their notes, B3227 (1) and (2)):
   the same file NOT FITTED.
+- Added 1:45 PM MT, STATED by the first builder's record (A FITTED
+  READ, nothing MET, not laid beside the counts above): the dark
+  line on the fitted rough 6d6ee6fb holds 178 px on gl and 179 on
+  ss: the mouth's piece 4 108 and 109, piece 5 61 and 61, the
+  head's skin 6 and 6, piece 3 3 and 3. The dark line on a fitted
+  film and the band on a fitted tier: UNKNOWN, no record found.
 - Eyes' discs' hue 2 (rough): the file before commit 08250668e
   reads 0.3 deg from F3's, the file at it 60.5 (read 2).
 
