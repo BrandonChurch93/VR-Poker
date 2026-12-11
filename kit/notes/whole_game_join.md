@@ -6613,3 +6613,6 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### Third reader's second red off the list (clock read 4:48:40 AM MT, Dec 11; disk 1,164 MB free)
 - STATED by him (4:47 AM): tests/pipeline.mouth.bytes reading 1: donnie rough FAILED "not in this clone" (off the list), sal's two SKIPPED; three of four blob demands of his blobless clone failed in the row, why UNKNOWN. Reading 2 alone: donnie 2 passed, sal 2 failed on value.
 - MEASURED by me, file read: donnie rough is not on the named list and passed on my whole clone; sal's two are rows 10 and 11, landed values equal to my tree's files to the last letter. Mailed to the lead as (1806) by B4978 (2). Tip held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid.
+
+### Third reader's Donnie mouth-inside red (clock read 4:55:53 AM MT, Dec 11; disk 1,164 MB free)
+- STATED by him (4:54 AM): tests/scene.donnie.mouth-inside, 1 row red on value, 0.631578947368421 against 0.58. MEASURED by me, file read: on the named list, row 13, same number. Tip held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid.
