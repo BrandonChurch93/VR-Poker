@@ -1,0 +1,40 @@
+capped: root 1674 MB, /dev/shm 3792 MB, memory 6988 MB free, 9:11:18 AM
+fold2c_file_read.py | root free at the start: 1673 MB (no run under 1,640 MB), /dev/shm 3791 MB | placed film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | made film /dev/shm/fold2c/vince-head.film.glb blob fb14891a608324a3f59630c3269e1ab8516600ac, 9989532 B | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | the pose record /tmp/vh/pw/laugh.film.json blob 18b0ea1c21e54e2501fba5889d5bf20a709dd084 | fold2_three_reads_3.py blob 3df6e0f26779e9cf9ae5adacd50ba46f46091dda | read C's print blob 57b3c8f467f08ca82336ebb3936e9d620f45e633 | way2_forecast.py blob 256c11b2f5d1aaf2954c8cb30c8a3fbfa006f08a | line8_by_shape.py blob 1a061b3cba01512db40f7d5c5d19113422f3d150
+== loaded: 28273 points of the head, 52072 triangles with the balls' | this tool's projection of the placed film's points against shade_sum.py's own X, Y, Z: apart by at most 0.00e+00 (px, m) | 1 px is 0.362 mm at the lips at the close camera
+   points that lie elsewhere in the made file at this pose: 83 (forecast 83) | along the still's up: 77 lower, by 0.024 to 0.588 mm; 6 higher, by 0.082 to 0.830 mm | the list's six among them: 6 of 6; each one's rise along the still's up, mm: 5880 0.8303, 5938 0.2471, 6009 0.8303, 6455 0.0820, 6456 0.4368, 6470 0.4368 (the list: 5880 0.8311, 5938 0.2473, 6009 0.8311, 6455 0.0821, 6456 0.4372, 6470 0.4372)
+== (1) H1's BOXES AT THE CLOSE CAMERA, by the files (the sheet's cell is the still's x 192..831, y 308..707; boxes: box 1 x 310..330, y 232..242; box 2 x 410..428, y 215..230)
+   the placed film: box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 13 places in 3 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px
+   the made file  : box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 20 places in 4 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px
+   read C in memory: box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 20 places in 4 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px
+   the made file's line against read C's line, character for character: ONE AND THE SAME | px at the middle whose kind differs from the placed film's: box 1 38, box 2 11
+   H1 AS WORDED (box 1 at 1 or under and box 2 at 3 or under), on the written file: MET (box 1 1 against 1, box 2 3 against 3; the placed film reads 1 and 3)
+== (2) THE SEAT: camera 0,1.25,0.898,-0.859,1.23,0,70, 1280 x 720, the same record | this tool's projection against shade_sum.py's own X, Y, Z at the seat: apart by at most 0.00e+00 (px, m) | 1 px is 2.175 mm at the lips
+   the box: the placed film's lower-teeth triangles reach x 610.8..650.3, y 372.9..389.7 on the seat's screen; the box is x 606..655, y 368..394 of the 1280 x 720 still (1350 px)
+   the placed film: at the middle: lower teeth 1 px, upper teeth 66, gums 180, tongue 76, lining 3, not skin 326 | of the 64 places a px, on lower teeth 8 places in 3 px
+   the made file: at the middle: lower teeth 1 px, upper teeth 66, gums 181, tongue 78, lining 3, not skin 329 | of the 64 places a px, on lower teeth 9 places in 4 px
+   the made file against the placed film: px at the middle whose kind differs 12; lower teeth px +0; places of the 64 on lower teeth +1; px that hold a lower-teeth place in one and not in the other 1
+== (3) THE SIX RIM POINTS' PLACES, px of the 1280 x 720 still (x, y): point | seat, placed | seat, made | the made higher on the seat's still by px | close, placed | close, made | the made higher on the close still by px
+    5880 | 627.57, 378.87 | 627.56, 378.48 | 0.389 | 506.70, 548.57 | 506.64, 546.23 | 2.345
+    5938 | 630.24, 378.58 | 630.24, 378.46 | 0.116 | 522.74, 546.82 | 522.72, 546.12 | 0.698
+    6009 | 625.09, 378.77 | 625.08, 378.38 | 0.389 | 491.76, 547.99 | 491.70, 545.64 | 2.345
+    6455 | 645.29, 375.79 | 645.29, 375.75 | 0.038 | 613.30, 529.94 | 613.29, 529.71 | 0.230
+    6456 | 645.56, 376.15 | 645.55, 375.95 | 0.203 | 614.91, 532.13 | 614.87, 530.90 | 1.224
+    6470 | 647.34, 374.77 | 647.33, 374.57 | 0.203 | 625.61, 523.82 | 625.58, 522.60 | 1.221
+   on the seat's still the six, placed and made, reach x 625.08..647.34, y 374.57..378.87 | all 83 moved points on the seat's still reach x 614.42..653.26, y 369.52..378.87
+== (4) THE CARRIED SUM: /tmp/vh/excess/way2_forecast.py up to its line 'def wf(face):'; its line 'THE FORM found again' against Dec 10's kept line: one and the same, character for character: True (82.7 s so far)
+   the placed film's two shapes read out of the file are the carried sum's own moves, number for number, in both carried loads: True | the made file's against the placed film's: mouthStretchLeft 83 points differ, in y alone: True; mouthStretchRight 83 points differ, in y alone: True | bytes of the two files that differ: 604
+   the placed film, the page's own peak : fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+   THE MADE FILE, the page's own peak   : fold   0 of 134 over, highest  0.48 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.59 mm
+   read C in memory, the same row       : fold   0 of 134 over, highest  0.48 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.59 mm
+   the made file's row against read C's row, character for character: ONE AND THE SAME
+   the 13, mm over the rim, the made file: 5883 -0.2119, 5884 -0.0647, 5887 -0.0369, 6010 0.2087, 6011 0.4800, 6454 0.3681, 6468 0.4800, 6469 0.2355, 27815 -0.2119, 27839 0.2087, 27904 0.3681, 27906 0.4800, 27907 0.2355
+   the 13, mm over the rim, read C       : 5883 -0.2119, 5884 -0.0647, 5887 -0.0369, 6010 0.2087, 6011 0.4800, 6454 0.3681, 6468 0.4800, 6469 0.2355, 27815 -0.2119, 27839 0.2087, 27904 0.3681, 27906 0.4800, 27907 0.2355
+   character for character: ONE AND THE SAME; apart by at most 0.0000 mm | every point stands() reads, the made file: 134 points, over 0.5 mm: 0, the greatest 0.4800 mm at point 6468
+   THE MADE FILE, the row's face (jawOpen 0.50): fold   0 of 151 over, highest  0.47 mm | line 10 front 0.105 0.143 OUT OF BAND | seat 0.155 0.205 AT OR UNDER | toothpick -1.91 mm
+   H2 AS WORDED (the rim row 0 of 134 over 0.5 mm), on the written file: MET (0 of 134 over, highest 0.48 mm; a margin of 0.02 mm, not room) | P1 on this scratch file: 0 of 134 (bar 0); P1 stays NOT MET by name on the placed film
+== (5) LINE 8's PORT carried: THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (81, 16.7, 60, 25, 66.4), this tool (81, 16.7, 60, 25, 66.4): EQUAL | its points are the sum's points and its two shapes the placed file's, number for number: True (90.1 s so far)
+   row B (points, median, over 10, over 20, greatest): the placed film (81, 16.7, 60, 25, 66.4), greatest unrounded 66.3806 | THE MADE FILE (81, 16.5, 61, 26, 77.5), greatest unrounded 77.4666 | read C in memory (81, 16.5, 61, 26, 77.5) | the made file's against read C's, character for character: ONE AND THE SAME
+   of the band's 81 points, the angle changes by over 1 degree at 2, by over 0.1 at 12; the greatest change 11.09 degrees | line 8 stands NOT MET by name whatever this reads
+NOT READ: a still; other ticks and faces; the rough head; the drawer's own 16 places a px; how any of it reads to the eye.
+== root free at the end: 1673 MB | this process's peak: 285 MB | 90.1 s
+capped: exit 0
