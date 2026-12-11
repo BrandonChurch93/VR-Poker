@@ -6591,3 +6591,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### B6141 (2) read (clock read 3:24:28 AM MT, Dec 11; disk 1,168 MB free)
 - MEASURED by files alone: 1,532 of 3,245 tracked code files are reached from tests/; 16 hold a git line that reads history; in 2 of them a test row runs it (tests/head.sal-b3004-forehead-unchanged, tests/pipeline.mouth.bytes); in the other 14 no test starts that line (main-only, --keep, not --dry-dir, comments, notes scripts). Both test files are in the group unit; neither is in the browser list (83) or the nights list (30).
 - Print: kit/notes/whole_game_join_tools/old_commit_reads_b6141.0743e0b4.print.txt. Tip held, nothing laid.
+
+### Holding (clock read 3:38:05 AM MT, Dec 11; disk 1,167 MB free)
+- The tip reads 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote at 3:38:00 AM (MEASURED). Nothing laid, nothing fetched, no run.
+- Third reader's line of 3:37:18 AM (STATED): 248 of 728 unit files ended, 13 failed rows, the same thirteen; written in red_rows.0743e0b4.print.txt.
