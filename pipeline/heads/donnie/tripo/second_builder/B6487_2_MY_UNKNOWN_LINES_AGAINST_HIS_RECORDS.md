@@ -704,3 +704,35 @@ lid's skin and the edge read steps up), one by eyeLookUpLeft.
 Whose that is to turn stays the lead's (the 22's owner is owed).
 Nothing built; no eyeball point moved.
 Forecasts in all: 142 cells, 44 not held, 2 not judged.
+
+## The 21 as they stand, 4:30 PM MT (takes the place of no cell above;
+## each line points to its block in this paper)
+
+| No. | stands | by what |
+|---|---|---|
+| 1 | answered by a record or by file | known and by design (mouth_dark.py); unchanged |
+| 2 | answered by a record or by file | his record read by key 4:08 PM: rough alone, the widest speech; 416 black px in the corner's box, 39 on the three rows |
+| 3 | answered by a record or by file | his record read by key 3:53 PM, of the fitted rough 6d6ee6fb itself; film NOT READ (no record) |
+| 4 | answered in part | my own Dec 8 records hold it for an OLDER fitted film (2bce7072); the standing film's fit takes a draw, not made |
+| 5 | answered by a record or by file | his painted-parts record, 177 of 178 px; No. 3 seen a second way |
+| 6 | the lead's or his to say | red by value by my record; the six rows' owner is the lead's to say |
+| 7 | answered in part | by file at rest, a count of points; the lit rows with the ellipsoid off take a draw, not made |
+| 8 | answered in part | my Dec 9 print: four lights, film, gl alone; rough and the rim's 2 rows: none |
+| 9 | answered in part | STATED from the file at the join's tip, no draw |
+| 10 | answered in part | my side_shown records, NOT FITTED; a part answer |
+| 11 | the lead's or his to say | no record can hold it; his or the lead's to say |
+| 12 | the lead's or his to say | the lead's to say |
+| 13 | answered by a record or by file | read by file 4:14 PM: moved 0.428 mm up under its own number and uv, not left out; the step STATED from the fit's file |
+| 14 | answered by a record or by file | a thing of this disk, answered by my own runs |
+| 15 | answered in part | his record parts the eyes' dark px on OLDER heads (rough dcc8dfe6, film c79d6710); the standing heads NOT READ |
+| 16 | answered in part | read by key 4:28 and 4:29 PM: two by the ball's turn (a guess that fits the record, shown by no draw), one by eyeLookUpLeft |
+| 17 | answered in part | his record read by key: red on rough alone; on film the px are the jacket's; pitch against jaw on rough not parted |
+| 18 | answered by a record or by file | my read 1, his reader unchanged, FITTED; calls nothing MET |
+| 19 | takes a reader not made or a read not run | a reader could say; none is made |
+| 20 | not a thing a record could hold | a forecast for a lid trial not built, and a thing of this disk |
+| 21 | takes a reader not made or a read not run | read 3 not run; no reader without the lead's word (B6456 (4)) |
+
+Counted by tool: answered by a record or by file 7; answered in part 8; the lead's or his to say 3; takes a reader not made or a read not run 2; not a thing a record could hold 1; in all 21.
+Still UNKNOWN in whole or in part: 4, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 19, 21.
+Every "answered" here is a read of a record or a file; none is
+a draw of today, none calls a row MET, none places a thing.
