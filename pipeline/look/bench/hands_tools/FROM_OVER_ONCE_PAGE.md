@@ -93,3 +93,8 @@ His stand-in's commit by its full name, or its lines of scripted.ts; and the pri
 ## SET RIGHT, 08:04 MT (the lines above stand as written)
 - scripted.ts, why not the roll and the keys: the comment's lines are 391 to 393, not 390 to 393. The other line
   numbers of this page were read again after the push and hold.
+- Section 3, tests/hands.stroke-calls (08:05 MT): the page says "committed failing" and "stays red by my forecast".
+  MEASURED after the page, on ad2d9f1e, the row alone, twice: GREEN both times (B6264_READ.md, section 2). The
+  forecast for (W1) widened is therefore: its counted calls of the made-up player move; its state holds GREEN if
+  the made-up player still calls restOf and letGoAhead 0 times (the bar 0), since that player's step is not
+  timed (the header's line 24); RED if the read ahead of the new leg calls either. Which: not read.
