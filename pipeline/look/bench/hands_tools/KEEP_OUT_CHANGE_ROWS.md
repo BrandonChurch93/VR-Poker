@@ -1,6 +1,6 @@
 # The keep-out read, on paper: the rows that the thumb's change could move (BY FILE)
 
-The hands' builder, Dec 11, 2026, 11:48 AM MT. Read-only, BY FILE at the standing commit ad2d9f1e. No run, no
+The hands' builder, Dec 11, 2026, 11:47 AM MT. Read-only, BY FILE at the standing commit ad2d9f1e. No run, no
 src line changed, nothing mended. It follows KEEP_OUT_LIFT_READ.md (change (1): the thumb gets ready no further
 than keeps its own balls over the felt and the rail at the source's wrist).
 
