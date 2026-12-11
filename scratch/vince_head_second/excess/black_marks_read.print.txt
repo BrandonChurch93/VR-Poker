@@ -1,0 +1,101 @@
+black_marks_read.print.txt -- the print of black_marks_read.py (pushed before its run), whole, no line cut. A READ BY KEPT STILLS on B6003 (2); no bar; it rules nothing. Run: (ulimit -v 3000000; timeout 120 python3 -B /tmp/vh/u1/black_marks_read.py); exit 0 started 5:57:48 PM ended 5:57:51 PM; stderr 0 B. Every number below is MEASURED by that run unless it says STATED.
+black_marks_read.py: BLACK = Lum under 30; the seven seat rest stills of the fifth make's rough against the placed pair's rough; then bar (4)'s box on the other kept stills
+===== the join's rest, seat: the make /tmp/vh/linepaint5/J_C_rough/vince_rough_seat_rest.png | the placed /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png
+   black px in the make's still 53169, in the placed still 52962, black only in the make 207 (box x 625..666, y 361..370); px that differ at all 521
+   BAR (4): black-only px inside the mouth box x 606..680, y 350..396: 207; outside it: 0; px that differ outside it: 0
+   check against reader x2: black px of the make in still x 612..672, y 354..376: 207 (x2, in pieces of 4 px or more: 207)
+   the line's row by the reader: the make y 365, the placed y 365; the reader's 28 rows y 351..378
+   R1 (the 11 middle columns, 33 px): R1 reads 0.882 | the 11 line's px: black only in the make 11 (R1 takes them as the line) | the 11 px 2 rows over: 10, the 11 px 2 rows under: 5 (R1 takes them as the lips beside the line) | middle Lum of the line's px 3.8, of the lips beside 26.7
+   R2 (the 11 px of the line's row y 365, x 637..647): black only in the make 11
+   U1 to U4, the 28 columns x 624..651 in the reader's rows: black-only px 144: at the line's px 22 | OVER the line's px: counted as upper lip 39 (of them more than 4 rows over 0), not counted 15 (more than 4 rows over 2) | UNDER: counted as lower lip 27 (more than 9 rows under 0), not counted 41 (more than 9 rows under 0)
+      the px the reader counts as upper lip in the make: 47, of them black only in the make 39; as lower lip: 49, of them black only in the make 27 | with the placed still it counts as upper lip 6 px, as lower lip 98 px
+      the reader's own numbers on the make: U1 columns with none 7 | U2 middle 2.0 | U3 none 0, middle 2.0 | U4 middle 1.0, greatest 5 || on the placed: U1 25 | U2 0.0 | U3 11, 0.0 | U4 1.0, 10
+      q (redness) of the black-only px over the line: 54 px, least 10.0, middle 29.4, greatest 50.0 | under: 68 px, least -100.0, middle 27.0, greatest 42.1 | the make's skin q over the lips, middle of the 28 columns: 12.8, the threshold's middle 18.8; under: skin 10.0, threshold 20.1
+      by rows from the line's px (- over, + under): black-only px, of them counted as lip: -5: 2, 0; -4: 6, 2; -3: 11, 2; -2: 18, 18; -1: 17, 17; +1: 7, 7; +2: 14, 9; +3: 15, 6; +4: 23, 4; +5: 8, 1; +6: 1, 0
+   x1's band over the upper lip (still x 634..666, y 358..362): black-only px 23; of them counted as upper lip by my reader 11; in columns my reader does not read (x 664 and over) 0; not counted 12
+   x1's band under the lower lip (still x 625..662, y 369..371): black-only px 36; of them counted as lower lip by my reader 8; in columns my reader does not read (x 664 and over) 0; not counted 28
+===== the bare rest, seat: the make /tmp/vh/linepaint5/B_rough/vince_rough_seat_rest.png | the placed /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png
+   black px in the make's still 53173, in the placed still 52924, black only in the make 249 (box x 625..665, y 360..372); px that differ at all 597
+   BAR (4): black-only px inside the mouth box x 606..680, y 350..396: 249; outside it: 0; px that differ outside it: 0
+   check against reader x2: black px of the make in still x 612..672, y 354..376: 249 (x2, in pieces of 4 px or more: 249)
+   the line's row by the reader: the make y 365, the placed y 365; the reader's 28 rows y 351..378
+   R1 (the 11 middle columns, 33 px): R1 reads 0.912 | the 11 line's px: black only in the make 11 (R1 takes them as the line) | the 11 px 2 rows over: 11, the 11 px 2 rows under: 3 (R1 takes them as the lips beside the line) | middle Lum of the line's px 2.8, of the lips beside 31.5
+   R2 (the 11 px of the line's row y 365, x 637..647): black only in the make 11
+   U1 to U4, the 28 columns x 624..651 in the reader's rows: black-only px 179: at the line's px 23 | OVER the line's px: counted as upper lip 59 (of them more than 4 rows over 0), not counted 13 (more than 4 rows over 2) | UNDER: counted as lower lip 14 (more than 9 rows under 0), not counted 70 (more than 9 rows under 0)
+      the px the reader counts as upper lip in the make: 67, of them black only in the make 59; as lower lip: 35, of them black only in the make 14 | with the placed still it counts as upper lip 24 px, as lower lip 47 px
+      the reader's own numbers on the make: U1 columns with none 5 | U2 middle 3.0 | U3 none 0, middle 2.0 | U4 middle 1.0, greatest 5 || on the placed: U1 18 | U2 0.0 | U3 9, 0.0 | U4 1.0, 9
+      q (redness) of the black-only px over the line: 72 px, least -6.8, middle 33.3, greatest 50.0 | under: 84 px, least -66.7, middle 27.0, greatest 44.4 | the make's skin q over the lips, middle of the 28 columns: 12.5, the threshold's middle 21.8; under: skin 11.3, threshold 21.3
+      by rows from the line's px (- over, + under): black-only px, of them counted as lip: -5: 2, 0; -4: 11, 6; -3: 20, 14; -2: 20, 20; -1: 19, 19; +1: 7, 7; +2: 7, 2; +3: 16, 2; +4: 20, 2; +5: 24, 1; +6: 8, 0; +7: 2, 0
+===== the P10 rest, seat: the make /tmp/vh/linepaint5/J_P10_rough/vince_rough_seat_rest.png | the placed /tmp/vh/joinrest/L_P10_rough/vince_rough_seat_rest.png
+   black px in the make's still 53176, in the placed still 52961, black only in the make 215 (box x 625..667, y 361..371); px that differ at all 547
+   BAR (4): black-only px inside the mouth box x 606..680, y 350..396: 215; outside it: 0; px that differ outside it: 0
+   the line's row by the reader: the make y 365, the placed y 365; the reader's 28 rows y 351..378
+   R1 (the 11 middle columns, 33 px): R1 reads 0.934 | the 11 line's px: black only in the make 11 (R1 takes them as the line) | the 11 px 2 rows over: 11, the 11 px 2 rows under: 3 (R1 takes them as the lips beside the line) | middle Lum of the line's px 3.8, of the lips beside 44.6
+   R2 (the 11 px of the line's row y 365, x 637..647): black only in the make 11
+   U1 to U4, the 28 columns x 624..651 in the reader's rows: black-only px 154: at the line's px 22 | OVER the line's px: counted as upper lip 43 (of them more than 4 rows over 0), not counted 14 (more than 4 rows over 0) | UNDER: counted as lower lip 31 (more than 9 rows under 0), not counted 44 (more than 9 rows under 0)
+      the px the reader counts as upper lip in the make: 49, of them black only in the make 43; as lower lip: 50, of them black only in the make 31 | with the placed still it counts as upper lip 6 px, as lower lip 80 px
+      the reader's own numbers on the make: U1 columns with none 7 | U2 middle 2.0 | U3 none 0, middle 2.0 | U4 middle 1.0, greatest 4 || on the placed: U1 25 | U2 0.0 | U3 11, 0.0 | U4 1.0, 9
+      q (redness) of the black-only px over the line: 57 px, least -14.3, middle 29.6, greatest 50.0 | under: 75 px, least -50.0, middle 26.0, greatest 37.5 | the make's skin q over the lips, middle of the 28 columns: 12.7, the threshold's middle 19.3; under: skin 10.5, threshold 20.9
+      by rows from the line's px (- over, + under): black-only px, of them counted as lip: -4: 5, 0; -3: 16, 7; -2: 18, 18; -1: 18, 18; +1: 12, 12; +2: 9, 7; +3: 15, 8; +4: 21, 4; +5: 14, 0; +6: 3, 0; +7: 1, 0
+===== the P00 rest, seat: the make /tmp/vh/linepaint5/J_P00_rough/vince_rough_seat_rest.png | the placed /tmp/vh/joinrest/L_P00_rough/vince_rough_seat_rest.png
+   black px in the make's still 53185, in the placed still 52961, black only in the make 224 (box x 625..666, y 361..371); px that differ at all 558
+   BAR (4): black-only px inside the mouth box x 606..680, y 350..396: 224; outside it: 0; px that differ outside it: 0
+   the line's row by the reader: the make y 365, the placed y 365; the reader's 28 rows y 351..378
+   R1 (the 11 middle columns, 33 px): R1 reads 0.926 | the 11 line's px: black only in the make 11 (R1 takes them as the line) | the 11 px 2 rows over: 11, the 11 px 2 rows under: 2 (R1 takes them as the lips beside the line) | middle Lum of the line's px 3.1, of the lips beside 41.4
+   R2 (the 11 px of the line's row y 365, x 637..647): black only in the make 11
+   U1 to U4, the 28 columns x 624..651 in the reader's rows: black-only px 162: at the line's px 22 | OVER the line's px: counted as upper lip 49 (of them more than 4 rows over 0), not counted 15 (more than 4 rows over 1) | UNDER: counted as lower lip 23 (more than 9 rows under 0), not counted 53 (more than 9 rows under 0)
+      the px the reader counts as upper lip in the make: 58, of them black only in the make 49; as lower lip: 46, of them black only in the make 23 | with the placed still it counts as upper lip 8 px, as lower lip 73 px
+      the reader's own numbers on the make: U1 columns with none 5 | U2 middle 2.0 | U3 none 0, middle 2.0 | U4 middle 1.0, greatest 5 || on the placed: U1 24 | U2 0.0 | U3 11, 0.0 | U4 1.0, 9
+      q (redness) of the black-only px over the line: 64 px, least 3.2, middle 31.3, greatest 50.0 | under: 76 px, least -20.0, middle 28.6, greatest 38.9 | the make's skin q over the lips, middle of the 28 columns: 12.8, the threshold's middle 20.6; under: skin 10.7, threshold 20.9
+      by rows from the line's px (- over, + under): black-only px, of them counted as lip: -5: 1, 0; -4: 11, 3; -3: 15, 9; -2: 20, 20; -1: 17, 17; +1: 11, 11; +2: 8, 6; +3: 17, 4; +4: 21, 2; +5: 16, 0; +6: 3, 0
+===== the P20 rest, seat: the make /tmp/vh/linepaint5/J_P20_rough/vince_rough_seat_rest.png | the placed /tmp/vh/joinrest/L_P20_rough/vince_rough_seat_rest.png
+   black px in the make's still 53174, in the placed still 52962, black only in the make 212 (box x 625..667, y 361..370); px that differ at all 533
+   BAR (4): black-only px inside the mouth box x 606..680, y 350..396: 212; outside it: 0; px that differ outside it: 0
+   the line's row by the reader: the make y 365, the placed y 365; the reader's 28 rows y 351..378
+   R1 (the 11 middle columns, 33 px): R1 reads 0.932 | the 11 line's px: black only in the make 11 (R1 takes them as the line) | the 11 px 2 rows over: 11, the 11 px 2 rows under: 5 (R1 takes them as the lips beside the line) | middle Lum of the line's px 3.8, of the lips beside 32.2
+   R2 (the 11 px of the line's row y 365, x 637..647): black only in the make 11
+   U1 to U4, the 28 columns x 624..651 in the reader's rows: black-only px 151: at the line's px 22 | OVER the line's px: counted as upper lip 43 (of them more than 4 rows over 0), not counted 16 (more than 4 rows over 1) | UNDER: counted as lower lip 32 (more than 9 rows under 0), not counted 38 (more than 9 rows under 0)
+      the px the reader counts as upper lip in the make: 49, of them black only in the make 43; as lower lip: 56, of them black only in the make 32 | with the placed still it counts as upper lip 6 px, as lower lip 90 px
+      the reader's own numbers on the make: U1 columns with none 7 | U2 middle 2.0 | U3 none 0, middle 2.0 | U4 middle 1.0, greatest 5 || on the placed: U1 25 | U2 0.0 | U3 11, 0.0 | U4 1.0, 10
+      q (redness) of the black-only px over the line: 59 px, least -33.3, middle 27.3, greatest 50.0 | under: 70 px, least -57.1, middle 25.5, greatest 38.1 | the make's skin q over the lips, middle of the 28 columns: 12.8, the threshold's middle 19.0; under: skin 10.3, threshold 20.6
+      by rows from the line's px (- over, + under): black-only px, of them counted as lip: -5: 1, 0; -4: 7, 1; -3: 14, 6; -2: 20, 19; -1: 17, 17; +1: 8, 8; +2: 12, 9; +3: 17, 8; +4: 21, 5; +5: 11, 2; +6: 1, 0
+===== the B25 rest, seat: the make /tmp/vh/linepaint5/J_B25_rough/vince_rough_seat_rest.png | the placed /tmp/vh/joinrest/L_B25_rough/vince_rough_seat_rest.png
+   black px in the make's still 53178, in the placed still 52962, black only in the make 216 (box x 625..666, y 361..371); px that differ at all 541
+   BAR (4): black-only px inside the mouth box x 606..680, y 350..396: 216; outside it: 0; px that differ outside it: 0
+   the line's row by the reader: the make y 365, the placed y 365; the reader's 28 rows y 351..378
+   R1 (the 11 middle columns, 33 px): R1 reads 0.990 | the 11 line's px: black only in the make 11 (R1 takes them as the line) | the 11 px 2 rows over: 11, the 11 px 2 rows under: 5 (R1 takes them as the lips beside the line) | middle Lum of the line's px 0.1, of the lips beside 31.3
+   R2 (the 11 px of the line's row y 365, x 637..647): black only in the make 11
+   U1 to U4, the 28 columns x 624..651 in the reader's rows: black-only px 155: at the line's px 22 | OVER the line's px: counted as upper lip 45 (of them more than 4 rows over 0), not counted 16 (more than 4 rows over 2) | UNDER: counted as lower lip 24 (more than 9 rows under 0), not counted 48 (more than 9 rows under 0)
+      the px the reader counts as upper lip in the make: 52, of them black only in the make 45; as lower lip: 48, of them black only in the make 24 | with the placed still it counts as upper lip 6 px, as lower lip 86 px
+      the reader's own numbers on the make: U1 columns with none 7 | U2 middle 2.0 | U3 none 0, middle 2.0 | U4 middle 1.0, greatest 4 || on the placed: U1 25 | U2 0.0 | U3 11, 0.0 | U4 1.0, 10
+      q (redness) of the black-only px over the line: 61 px, least 0.0, middle 29.6, greatest 50.0 | under: 72 px, least -54.5, middle 27.4, greatest 36.0 | the make's skin q over the lips, middle of the 28 columns: 12.8, the threshold's middle 19.6; under: skin 10.5, threshold 20.9
+      by rows from the line's px (- over, + under): black-only px, of them counted as lip: -6: 1, 0; -5: 1, 0; -4: 8, 2; -3: 15, 7; -2: 20, 20; -1: 16, 16; +1: 8, 8; +2: 12, 7; +3: 18, 7; +4: 21, 2; +5: 9, 0; +6: 3, 0; +7: 1, 0
+===== the B00 rest, seat: the make /tmp/vh/linepaint5/J_B00_rough/vince_rough_seat_rest.png | the placed /tmp/vh/joinrest/L_B00_rough/vince_rough_seat_rest.png
+   black px in the make's still 53181, in the placed still 52962, black only in the make 219 (box x 625..665, y 361..371); px that differ at all 561
+   BAR (4): black-only px inside the mouth box x 606..680, y 350..396: 219; outside it: 0; px that differ outside it: 0
+   the line's row by the reader: the make y 365, the placed y 365; the reader's 28 rows y 351..378
+   R1 (the 11 middle columns, 33 px): R1 reads 0.929 | the 11 line's px: black only in the make 11 (R1 takes them as the line) | the 11 px 2 rows over: 11, the 11 px 2 rows under: 2 (R1 takes them as the lips beside the line) | middle Lum of the line's px 3.8, of the lips beside 43.1
+   R2 (the 11 px of the line's row y 365, x 637..647): black only in the make 11
+   U1 to U4, the 28 columns x 624..651 in the reader's rows: black-only px 157: at the line's px 21 | OVER the line's px: counted as upper lip 43 (of them more than 4 rows over 0), not counted 11 (more than 4 rows over 0) | UNDER: counted as lower lip 16 (more than 9 rows under 0), not counted 66 (more than 9 rows under 0)
+      the px the reader counts as upper lip in the make: 49, of them black only in the make 43; as lower lip: 37, of them black only in the make 16 | with the placed still it counts as upper lip 6 px, as lower lip 70 px
+      the reader's own numbers on the make: U1 columns with none 6 | U2 middle 2.0 | U3 none 0, middle 2.0 | U4 middle 1.0, greatest 4 || on the placed: U1 25 | U2 0.0 | U3 11, 0.0 | U4 1.0, 9
+      q (redness) of the black-only px over the line: 54 px, least 0.0, middle 29.3, greatest 50.0 | under: 82 px, least -100.0, middle 27.3, greatest 50.0 | the make's skin q over the lips, middle of the 28 columns: 12.8, the threshold's middle 19.3; under: skin 10.8, threshold 21.6
+      by rows from the line's px (- over, + under): black-only px, of them counted as lip: -4: 2, 1; -3: 13, 3; -2: 20, 20; -1: 19, 19; +1: 7, 7; +2: 8, 5; +3: 17, 3; +4: 24, 1; +5: 20, 0; +6: 6, 0
+===== BAR (4)'S BOX ON THE OTHER KEPT STILLS (the sheet's kinds): black px in the make, in the placed, black only in the make; of them inside the mouth box, outside it; px that differ outside the box
+   seat, the laugh's peak   | 51705, 51537, 168 | inside x 606..680, y 350..396: 168, outside: 0 | px that differ outside the box: 0 (inside 655)
+   seat, the spoken frame   | 53549, 53302, 247 | inside x 606..680, y 350..396: 247, outside: 0 | px that differ outside the box: 0 (inside 607)
+   seat, the smile          | 51552, 51343, 209 | inside x 606..680, y 350..396: 209, outside: 0 | px that differ outside the box: 0 (inside 617)
+   close, the join's rest   | 106187, 99914, 6273 | inside x 380..815, y 375..655: 6273, outside: 0 | px that differ outside the box: 0 (inside 17327)
+   close, the bare rest     | 107943, 99939, 8004 | inside x 380..815, y 375..655: 8004, outside: 0 | px that differ outside the box: 0 (inside 19945)
+   close, the laugh's peak  | 98278, 93449, 4829 | inside x 380..815, y 375..655: 4829, outside: 0 | px that differ outside the box: 0 (inside 20641)
+   close, the spoken frame  | 107990, 100534, 7456 | inside x 380..815, y 375..655: 7456, outside: 0 | px that differ outside the box: 0 (inside 19370)
+   close, the smile         | 97761, 90935, 6826 | inside x 380..815, y 375..655: 6826, outside: 0 | px that differ outside the box: 0 (inside 20611)
+===== SIDE BY SIDE, the seven seat rests (no bar): the rest | black-only px in the still; inside bar (4)'s box, outside | R1; of its 11 line's px black-only; of its 22 px beside | in the 28 columns: black-only px; at the line's px; over and counted as upper lip; over and not counted (more than 4 rows over); under and counted as lower lip; under and not counted (more than 9 rows under) | U1, U2 on the make | px counted as upper lip with the placed still
+   C     | 207; 207, 0 | 0.882; 11; 15 | 144; 22; 39; 15 (2); 27; 41 (0) | 7, 2.0 | 6
+   bare  | 249; 249, 0 | 0.912; 11; 14 | 179; 23; 59; 13 (2); 14; 70 (0) | 5, 3.0 | 24
+   P10   | 215; 215, 0 | 0.934; 11; 14 | 154; 22; 43; 14 (0); 31; 44 (0) | 7, 2.0 | 6
+   P00   | 224; 224, 0 | 0.926; 11; 13 | 162; 22; 49; 15 (1); 23; 53 (0) | 5, 2.0 | 8
+   P20   | 212; 212, 0 | 0.932; 11; 16 | 151; 22; 43; 16 (1); 32; 38 (0) | 7, 2.0 | 6
+   B25   | 216; 216, 0 | 0.990; 11; 16 | 155; 22; 45; 16 (2); 24; 48 (0) | 7, 2.0 | 6
+   B00   | 219; 219, 0 | 0.929; 11; 13 | 157; 21; 43; 11 (0); 16; 66 (0) | 6, 2.0 | 6
+ended; peak memory 191 MB
