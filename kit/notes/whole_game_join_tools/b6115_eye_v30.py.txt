@@ -1,0 +1,54 @@
+# B6115 (2): do my numbers show vertex 30 on each ball as what differs between W (b0abac8d) and F (68fc84b0)?
+# A read by git and arithmetic alone. No file is built, drawn or changed: every "what if" below is worked in
+# memory on the numbers of F and written nowhere but in this print. One blob on disk at a time.
+import sys,math
+src=open('/tmp/eye_hist/eye_two.py').read().split("W='b0abac8d")[0]
+exec(src)
+W='b0abac8d8ed690a2286b81c4edf4a96ce28a8315'; M='231c197cbf0e454683d67a226c237e959cc014f0'; Fc='68fc84b0af7b1a49ee55e5e7d6f9ace3fc2119c1'
+D={nm:balls(c)[2] for nm,c in (('W',W),('M',M),('F',Fc))}
+def fit(P):
+    # least-squares sphere: |p|^2 = 2 c.p + (R^2 - |c|^2); normal equations 4x4, solved by elimination
+    A=[[2*p[0],2*p[1],2*p[2],1.0] for p in P]; y=[dot(p,p) for p in P]
+    N=[[sum(a[i]*a[j] for a in A) for j in range(4)]+[sum(a[i]*yy for a,yy in zip(A,y))] for i in range(4)]
+    for i in range(4):
+        pv=max(range(i,4),key=lambda r:abs(N[r][i])); N[i],N[pv]=N[pv],N[i]
+        for r in range(4):
+            if r!=i:
+                f=N[r][i]/N[i][i]; N[r]=[N[r][k]-f*N[i][k] for k in range(5)]
+    x=[N[i][4]/N[i][i] for i in range(4)]; c=x[:3]; R=math.sqrt(x[3]+dot(c,c)); return c,R
+def facing(P,T,c):
+    out=[]
+    for a,b,cc in T:
+        n=cross(sub(P[b],P[a]),sub(P[cc],P[a])); cen=sub([(P[a][k]+P[b][k]+P[cc][k])/3 for k in range(3)],c); out.append(dot(n,cen)>0)
+    return out
+for ball in sorted(D['F']):
+    w,m,f=D['W'][ball],D['M'][ball],D['F'][ball]; P=f['P']; T=f['T']
+    c,R=fit(P); bm=mid(P)
+    res=[(math.dist(p,c)-R)*1000 for p in P]
+    order=sorted(range(len(P)),key=lambda i:res[i])
+    print('\n== %s, the file at 68fc84b0 (F)'%ball)
+    print('  sphere fitted to its 302 points by least squares: radius %.2f mm; its middle lies %.2f mm from the middle of the ball\'s box; the points\' distance off the sphere: most inward %.2f mm (point %d), most outward %+.2f mm, root mean square %.2f mm'%(R*1000,math.dist(c,bm)*1000,res[order[0]],order[0],max(res),math.sqrt(sum(r*r for r in res)/len(res))))
+    print('  the five most inward points of the 302: '+', '.join('point %d %.2f mm'%(i,res[i]) for i in order[:5]))
+    for i in (17,18,29,30):
+        print('  point %2d: off the sphere %+.2f mm, rank %d of 302 from the most inward | moved by 231c197c %.2f mm, by 68fc84b0 %.2f mm | off the sphere fitted to the file at 231c197c (M): %+.2f mm'%(i,res[i],order.index(i)+1,1000*math.dist(w['P'][i],m['P'][i]),1000*math.dist(m['P'][i],f['P'][i]),(math.dist(m['P'][i],fit(m['P'])[0])-fit(m['P'])[1])*1000))
+    print('  triangles that use point 30: '+', '.join('%d %s %s'%(t,tp,'out' if o else 'NOT OUT') for t,(tp,o) in enumerate(zip(T,facing(P,T,bm))) if 30 in tp))
+    print('  triangles that use point 29: '+', '.join('%d %s %s'%(t,tp,'out' if o else 'NOT OUT') for t,(tp,o) in enumerate(zip(T,facing(P,T,bm))) if 29 in tp))
+    print('  WHAT IF, in memory only, one point alone is set onto the fitted sphere along its own line from the sphere\'s middle (all other points as in F); facing counted as before, from the middle of the ball\'s box as it then is:')
+    for i in (30,29,17,18):
+        Q=[list(p) for p in P]; d=sub(P[i],c); L=math.sqrt(dot(d,d)); Q[i]=[c[k]+d[k]*R/L for k in range(3)]
+        same=[j for j in range(len(P)) if j!=i and P[j]==P[i]]
+        for j in same: Q[j]=list(Q[i])
+        o=facing(Q,T,mid(Q))
+        print('    point %2d alone%s (moved %.2f mm): facing out %d of 428; not out %s; triangle 22 %s, triangle 23 %s'%(i,(' with its twin '+str(same)) if same else '',1000*math.dist(P[i],Q[i]),sum(o),[t for t,x in enumerate(o) if not x],'out' if o[22] else 'NOT OUT','out' if o[23] else 'NOT OUT'))
+    print('  WHAT IF, in memory only, one point alone is set back to its place in another commit\'s file:')
+    for i,src_nm,srcP in ((30,'W (b0abac8d)',w['P']),(29,'W (b0abac8d)',w['P']),(17,'M (231c197c)',m['P']),(18,'M (231c197c)',m['P']),(17,'W (b0abac8d)',w['P']),(18,'W (b0abac8d)',w['P'])):
+        Q=[list(p) for p in P]; Q[i]=list(srcP[i])
+        for j in range(len(P)):
+            if j!=i and P[j]==P[i]: Q[j]=list(srcP[j])
+        o=facing(Q,T,mid(Q))
+        print('    point %2d as in %s: facing out %d of 428; not out %s'%(i,src_nm,sum(o),[t for t,x in enumerate(o) if not x]))
+    print('    points 17 and 18 (with 295, 296) both as in M (231c197c), point 19 kept: ',end='')
+    Q=[list(p) for p in P]
+    for j in (17,18,295,296): Q[j]=list(m['P'][j])
+    o=facing(Q,T,mid(Q)); print('facing out %d of 428; not out %s'%(sum(o),[t for t,x in enumerate(o) if not x]))
+print('\nblob left on disk:',os.path.exists(TMP))

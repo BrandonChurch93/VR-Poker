@@ -1,0 +1,48 @@
+
+== eyeball_L.001, the file at 68fc84b0 (F)
+  sphere fitted to its 302 points by least squares: radius 19.82 mm; its middle lies 1.75 mm from the middle of the ball's box; the points' distance off the sphere: most inward -6.81 mm (point 153), most outward +2.96 mm, root mean square 2.20 mm
+  the five most inward points of the 302: point 153 -6.81 mm, point 141 -6.76 mm, point 154 -6.58 mm, point 142 -6.44 mm, point 157 -5.83 mm
+  point 17: off the sphere +1.55 mm, rank 250 of 302 from the most inward | moved by 231c197c 6.80 mm, by 68fc84b0 6.86 mm | off the sphere fitted to the file at 231c197c (M): +0.03 mm
+  point 18: off the sphere +1.55 mm, rank 248 of 302 from the most inward | moved by 231c197c 7.10 mm, by 68fc84b0 6.86 mm | off the sphere fitted to the file at 231c197c (M): +0.03 mm
+  point 29: off the sphere +0.02 mm, rank 134 of 302 from the most inward | moved by 231c197c 13.03 mm, by 68fc84b0 0.00 mm | off the sphere fitted to the file at 231c197c (M): +0.10 mm
+  point 30: off the sphere -2.53 mm, rank 42 of 302 from the most inward | moved by 231c197c 10.49 mm, by 68fc84b0 0.00 mm | off the sphere fitted to the file at 231c197c (M): -2.44 mm
+  triangles that use point 30: 22 (17, 29, 30) NOT OUT, 23 (17, 30, 18) NOT OUT, 24 (18, 30, 19) out, 25 (19, 30, 20) out, 26 (20, 30, 31) out, 46 (29, 41, 30) out, 47 (30, 41, 42) out, 48 (30, 42, 43) out, 49 (30, 43, 31) out
+  triangles that use point 29: 18 (14, 28, 29) out, 19 (14, 29, 15) out, 20 (15, 29, 16) out, 21 (16, 29, 17) out, 22 (17, 29, 30) NOT OUT, 44 (28, 40, 29) out, 45 (29, 40, 41) out, 46 (29, 41, 30) out
+  WHAT IF, in memory only, one point alone is set onto the fitted sphere along its own line from the sphere's middle (all other points as in F); facing counted as before, from the middle of the ball's box as it then is:
+    point 30 alone (moved 2.53 mm): facing out 426 of 428; not out [22, 23]; triangle 22 NOT OUT, triangle 23 NOT OUT
+    point 29 alone (moved 0.02 mm): facing out 426 of 428; not out [22, 23]; triangle 22 NOT OUT, triangle 23 NOT OUT
+    point 17 alone with its twin [295] (moved 1.55 mm): facing out 426 of 428; not out [22, 23]; triangle 22 NOT OUT, triangle 23 NOT OUT
+    point 18 alone with its twin [296] (moved 1.55 mm): facing out 426 of 428; not out [22, 23]; triangle 22 NOT OUT, triangle 23 NOT OUT
+  WHAT IF, in memory only, one point alone is set back to its place in another commit's file:
+    point 30 as in W (b0abac8d): facing out 428 of 428; not out []
+    point 29 as in W (b0abac8d): facing out 427 of 428; not out [23]
+    point 17 as in M (231c197c): facing out 425 of 428; not out [21, 23, 424]
+    point 18 as in M (231c197c): facing out 422 of 428; not out [22, 24, 405, 406, 407, 408]
+    point 17 as in W (b0abac8d): facing out 426 of 428; not out [22, 23]
+    point 18 as in W (b0abac8d): facing out 426 of 428; not out [22, 23]
+    points 17 and 18 (with 295, 296) both as in M (231c197c), point 19 kept: facing out 421 of 428; not out [21, 24, 405, 406, 407, 408, 424]
+
+== eyeball_R.001, the file at 68fc84b0 (F)
+  sphere fitted to its 302 points by least squares: radius 19.04 mm; its middle lies 2.00 mm from the middle of the ball's box; the points' distance off the sphere: most inward -6.62 mm (point 146), most outward +4.20 mm, root mean square 2.57 mm
+  the five most inward points of the 302: point 146 -6.62 mm, point 158 -6.45 mm, point 157 -6.42 mm, point 181 -6.40 mm, point 180 -6.35 mm
+  point 17: off the sphere +1.26 mm, rank 250 of 302 from the most inward | moved by 231c197c 6.16 mm, by 68fc84b0 6.96 mm | off the sphere fitted to the file at 231c197c (M): -1.36 mm
+  point 18: off the sphere +1.27 mm, rank 254 of 302 from the most inward | moved by 231c197c 6.32 mm, by 68fc84b0 6.97 mm | off the sphere fitted to the file at 231c197c (M): -1.35 mm
+  point 29: off the sphere -1.89 mm, rank 64 of 302 from the most inward | moved by 231c197c 15.89 mm, by 68fc84b0 0.00 mm | off the sphere fitted to the file at 231c197c (M): -1.78 mm
+  point 30: off the sphere -0.80 mm, rank 100 of 302 from the most inward | moved by 231c197c 16.94 mm, by 68fc84b0 0.00 mm | off the sphere fitted to the file at 231c197c (M): -0.68 mm
+  triangles that use point 30: 22 (17, 29, 30) NOT OUT, 23 (17, 30, 18) NOT OUT, 24 (18, 30, 19) out, 25 (19, 30, 20) out, 26 (20, 30, 31) out, 46 (29, 41, 30) out, 47 (30, 41, 42) out, 48 (30, 42, 43) out, 49 (30, 43, 31) out
+  triangles that use point 29: 18 (14, 28, 29) out, 19 (14, 29, 15) out, 20 (15, 29, 16) out, 21 (16, 29, 17) out, 22 (17, 29, 30) NOT OUT, 44 (28, 40, 29) out, 45 (29, 40, 41) out, 46 (29, 41, 30) out
+  WHAT IF, in memory only, one point alone is set onto the fitted sphere along its own line from the sphere's middle (all other points as in F); facing counted as before, from the middle of the ball's box as it then is:
+    point 30 alone (moved 0.80 mm): facing out 426 of 428; not out [22, 23]; triangle 22 NOT OUT, triangle 23 NOT OUT
+    point 29 alone (moved 1.89 mm): facing out 426 of 428; not out [22, 23]; triangle 22 NOT OUT, triangle 23 NOT OUT
+    point 17 alone with its twin [295] (moved 1.26 mm): facing out 426 of 428; not out [22, 23]; triangle 22 NOT OUT, triangle 23 NOT OUT
+    point 18 alone with its twin [296] (moved 1.27 mm): facing out 426 of 428; not out [22, 23]; triangle 22 NOT OUT, triangle 23 NOT OUT
+  WHAT IF, in memory only, one point alone is set back to its place in another commit's file:
+    point 30 as in W (b0abac8d): facing out 426 of 428; not out [47, 48]
+    point 29 as in W (b0abac8d): facing out 427 of 428; not out [23]
+    point 17 as in M (231c197c): facing out 425 of 428; not out [21, 23, 424]
+    point 18 as in M (231c197c): facing out 422 of 428; not out [22, 24, 405, 406, 407, 408]
+    point 17 as in W (b0abac8d): facing out 426 of 428; not out [22, 23]
+    point 18 as in W (b0abac8d): facing out 426 of 428; not out [22, 23]
+    points 17 and 18 (with 295, 296) both as in M (231c197c), point 19 kept: facing out 421 of 428; not out [21, 24, 405, 406, 407, 408, 424]
+
+blob left on disk: False

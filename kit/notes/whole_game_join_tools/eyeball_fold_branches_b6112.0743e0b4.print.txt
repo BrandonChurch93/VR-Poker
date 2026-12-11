@@ -54,3 +54,17 @@ C. THE TWO FILES' BALLS BY NUMBERS (reader b6112_eye_two.py.txt; whole output b6
 D. BESIDE, by the line's own commits, not read further: three commits later on the same line, 6adc1e6082a9 (Dec 7 12:44 PM MT), "sal(test): add B2763 (3) eyeball sclera >20deg normal-vs-radial refusal and lower-sphere guard (3/3 pass)". What that row reads and why it passed over these two triangles: NOT READ.
 
 UNKNOWN: whether the fold shows from the seat (no draw has read it); which builder's hand made each commit (both author lines are Brandon Church). NOT READ: the 633 remote branch tips not on my disk; the object 0e7741db; the film head's history.
+
+E. ADDED FOR B6115 (2), after a clock read of 2:18:40 AM MT: DO MY NUMBERS SHOW VERTEX 30 ON EACH BALL AS WHAT DIFFERS BETWEEN b0abac8d AND 68fc84b0?
+ By git and arithmetic alone (reader b6115_eye_v30.py.txt, whole output b6115_eye_v30.0743e0b4.out.txt). Every "what if" is worked in memory on the file's numbers and written nowhere but here: no file built, drawn or changed. It is the second read beside the head's builder's; his own read is not read by me.
+ THE ONE LINE: IN PART. Vertex 30 does differ between the two files on each ball and it is a corner of both triangles 22 and 23, but it is not what 68fc84b0 changed and it is not alone: 231c197c moved it (10.49 mm left, 16.94 mm right), 68fc84b0 moved it by 0.00 mm and moved 17, 18, 19 (with 295, 296, 297) instead.
+ What speaks for vertex 30, MEASURED:
+  - Triangles 22 (17, 29, 30) and 23 (17, 30, 18) share the edge 17 to 30. Of the nine triangles on point 30, these two alone do not face out, on both balls.
+  - Left ball: against a sphere fitted to the ball's 302 points (radius 19.82 mm, root mean square off it 2.20 mm) point 30 lies 2.53 mm inside, point 29 on it (+0.02), points 17 and 18 1.55 mm outside. In the file at 231c197c it lay 2.44 mm inside already.
+  - Left ball, in memory: point 30 alone set back to its place in the file at b0abac8d: 428 of 428 face out.
+ What does not, MEASURED:
+  - Right ball: point 30 lies 0.80 mm inside the fitted sphere (radius 19.04 mm, root mean square 2.57 mm); point 29 lies further in, 1.89 mm.
+  - Right ball, in memory: point 30 alone set back to its place in the file at b0abac8d: 426 of 428, triangles 47 and 48 not out instead of 22 and 23.
+  - Both balls, in memory: point 30 alone set onto the fitted sphere along its own line (2.53 mm left, 0.80 mm right): still 426 of 428, triangles 22 and 23 not out. The same for 29, 17 or 18 alone. (The ball is not a sphere by 2.2 to 2.6 mm root mean square, so this what-if is a rough one.)
+  - Both balls, in memory: points 17 and 18 set back to where 231c197c had them: 421 of 428, the first turn's triangles not out again. So putting back 68fc84b0's own change does not make the ball whole either.
+ So by my numbers the fold stands on the pair of moves: 231c197c's place for 29 and 30 and 68fc84b0's place for 17 and 18. Which point is to move, and where, is the builder's and the lead's; I choose no value.
