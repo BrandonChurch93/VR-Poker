@@ -1023,6 +1023,85 @@ Y2 WRITTEN AGAIN, man.ts alone (on paper; not built):
 - Y2 does not touch the height: the 8 mm bar's reading and (k1) stay as they are with it. The reach stays NOT MET by name.
 My default: none of it built; no second trial; no row (k) written; no print beyond (k) without the lead's word.
 
+## 24. ADDED Dec 11, 2026 (B6159): the hand against the keys' DRAWN MESH at the touch (2), and what sets the hand that far off (3)
+### 24.1 B6159 (2). MEASURED, the same eight runs, no draw, nothing made, no source changed
+Command: `PL_SEED=<n> PL_TIER=<rough|film> npx vitest run tests/zz.b6159.m.test.ts --project unit` (scratch; on
+agent/sal2-scratch-b6135-print; in tests/ for the run alone), on 6a6963ec with keysend.ts of 7ed25e2f laid over. Eight runs, every
+one exit 0. Whole prints: prints/b6159/m.<tier>.seed<n>.txt. Words and forecast pushed before: WORDS.b6159-2-mesh-print.md.
+The mesh: public/models/table/table_props.<tier>.glb, node table.thing.car-keys (no move, turn or scale of its own), 668 triangles
+rough and 852 film; its own box x -30.3 to +50.4, y -3.8 (rough) or -4.0 (film) to +1.4, z -28.9 to +31.1 mm; drawn at the thing's
+place and turn (draw.ts 1981). At the touch the keys stand at (0, 744, -70), turned (0, 0.673, 0, 0.739): the metal lies 0.0 or
+0.2 to 5.4 mm over the felt; the kind's disc reaches 8.0. The distance is from each drawn point of his right hand to the nearest
+place on any triangle.
+
+| run | his action | fingers' skin to the MESH | any skin to the MESH | under 5.0 | fingers to the disc | any skin to the disc | mesh less disc (fingers; any) |
+|---|---|---|---|---|---|---|---|
+| rough 3 | "take the keys" | 37.3 (ring_1_R) | 28.6 (hand_R) | no | 30.0 | 23.2 | +7.3; +5.4 |
+| rough 7 | "take the keys" | 51.8 (ring_1_R) | 28.5 (hand_R) | no | 37.7 | 23.4 | +14.1; +5.1 |
+| rough 11 | "idle" | 59.5 (ring_1_R) | 37.3 (hand_R) | no | 46.3 | 32.3 | +13.2; +5.0 |
+| rough 12 | "take the keys" | 51.7 (ring_1_R) | 27.5 (hand_R) | no | 37.4 | 22.4 | +14.3; +5.1 |
+| film 3 | "take the keys" | 37.3 (ring_1_R) | 28.6 (hand_R) | no | 28.9 | 22.1 | +8.4; +6.5 |
+| film 7 | "take the keys" | 50.5 (ring_1_R) | 28.1 (hand_R) | no | 37.5 | 21.0 | +13.0; +7.1 |
+| film 11 | "idle" | 59.0 (ring_1_R) | 36.3 (hand_R) | no | 46.3 | 29.8 | +12.7; +6.5 |
+| film 12 | "take the keys" | 50.4 (ring_1_R) | 26.9 (hand_R) | no | 37.2 | 20.0 | +13.2; +6.9 |
+
+FORECAST AGAINST IT: HELD in all eight for any skin and for the fingers; HELD: no run under 5.0 mm; HELD: the disc's numbers the
+same as the (k) print's to 0.1 mm; HELD: the hold over its aim in height 29.2, 29.3, 38.0, 28.2; HELD: points under the felt in
+the shift read on all four, the lowest 19 to 25 mm under. MISSED: the lowest tip over the felt (I wrote 2.0 within 0.3; read 5.3,
+7.0, 8.5, 6.8). MISSED: the hold to the nearest drawn point "the same on all eight to 3 mm" (read 28.9 rough, 7.3 film). MISSED:
+the shift read's any skin "0.0 mm" (read 5.6 to 6.9 rough, 1.1 to 1.3 film). Disk 1,632 MB before each run and after.
+
+### 24.2 B6159 (3). THE PAGE: what sets the hand that far off. Each candidate with its one number. No mend made or proposed
+For the page, the same runs printed, at the touch (age 28):
+
+| run | hold less aim: height; flat; in all | lowest probe; lowest tip, over the felt | hold to nearest skin; to nearest finger skin | hold over the lowest drawn point | lowest drawn point over the felt | skin over the metal's box: points; lowest over its top | SHIFT (whole): fingers; any skin to the mesh; under the felt; lowest | SHIFT (height alone): fingers; any; under the felt; lowest |
+|---|---|---|---|---|---|---|---|---|
+| rough 3 | 29.2; 20.9; 35.9 | 28.8 (little_3_R); 5.3 (little_3_R) | 28.9 (hand_R); 53.4 (ring_1_R) | 33.6 | 7.6 (little_3_R) | 52; 42.7 | 26.2; 6.9; 68 of 437; -21.6 | 14.7; 7.0; 68; -21.6 |
+| rough 7 | 29.3; 10.1; 30.9 | 30.2 (little_3_R); 7.0 (little_3_R) | 28.9 (hand_R); 53.4 (ring_1_R) | 32.2 | 9.0 (little_3_R) | 22; 26.0 | 26.6; 6.3; 64 of 437; -20.2 | 35.1; 4.0; 64; -20.2 |
+| rough 11 | 38.0; 13.6; 40.4 | 36.0 (little_3_R); 8.5 (little_3_R) | 28.9 (hand_R); 51.9 (ring_1_R) | 37.0 | 13.1 (little_3_R) | 22; 34.9 | 25.7; 5.6; 82 of 437; -25.0 | 36.9; 3.5; 82; -25.0 |
+| rough 12 | 28.2; 10.5; 30.1 | 29.8 (little_3_R); 6.8 (little_3_R) | 28.9 (hand_R); 53.4 (ring_1_R) | 31.5 | 8.7 (little_3_R) | 22; 25.0 | 26.9; 5.7; 59 of 437; -19.5 | 35.7; 3.9; 59; -19.5 |
+| film 3 | 29.2; 20.9; 35.9 | 28.8 (little_3_R); 5.3 (little_3_R) | 7.3 (hand_R); 51.2 (thumb_1_R) | 33.6 | 7.6 (little_3_R) | 121; 28.3 | 25.5; 1.2; 141 of 1088; -21.6 | 13.5; 6.4; 141; -21.6 |
+| film 7 | 29.3; 10.1; 30.9 | 30.2 (little_3_R); 7.0 (little_3_R) | 7.3 (hand_R); 51.2 (thumb_1_R) | 32.2 | 9.0 (little_3_R) | 51; 26.0 | 25.8; 1.2; 133 of 1088; -20.2 | 34.4; 1.1; 133; -20.2 |
+| film 11 | 38.0; 13.6; 40.4 | 36.0 (little_3_R); 8.5 (little_3_R) | 7.3 (hand_R); 50.4 (ring_1_R) | 36.8 | 13.2 (little_3_R) | 54; 34.4 | 24.4; 1.1; 174 of 1088; -24.8 | 36.2; 0.2; 174; -24.8 |
+| film 12 | 28.2; 10.5; 30.1 | 29.8 (little_3_R); 6.8 (little_3_R) | 7.3 (hand_R); 51.2 (thumb_1_R) | 31.5 | 8.7 (little_3_R) | 52; 25.0 | 25.9; 1.3; 126 of 1088; -19.5 | 35.1; 1.3; 126; -19.5 |
+
+- rough 3: heights over the felt: hand_R 70.5, the hold 41.2, middle_1_R 74.5, middle_3_R 47.2, little_1_R 52.5, little_3_R 28.8; the keys' turn (0.000, 0.673, 0.000, 0.739)
+- rough 7: heights over the felt: hand_R 69.7, the hold 41.3, middle_1_R 75.0, middle_3_R 48.6, little_1_R 53.2, little_3_R 30.2; the keys' turn (0.000, 0.673, 0.000, 0.739)
+- rough 11: heights over the felt: hand_R 76.6, the hold 50.0, middle_1_R 84.9, middle_3_R 53.3, little_1_R 62.9, little_3_R 36.0; the keys' turn (0.000, 0.673, 0.000, 0.739)
+- rough 12: heights over the felt: hand_R 68.1, the hold 40.2, middle_1_R 74.3, middle_3_R 48.5, little_1_R 52.4, little_3_R 29.8; the keys' turn (0.000, 0.673, 0.000, 0.739)
+- film 3: heights over the felt: hand_R 70.5, the hold 41.2, middle_1_R 74.5, middle_3_R 47.2, little_1_R 52.5, little_3_R 28.8; the keys' turn (0.000, 0.673, 0.000, 0.739)
+- film 7: heights over the felt: hand_R 69.7, the hold 41.3, middle_1_R 75.0, middle_3_R 48.6, little_1_R 53.2, little_3_R 30.2; the keys' turn (0.000, 0.673, 0.000, 0.739)
+- film 11: heights over the felt: hand_R 76.6, the hold 50.0, middle_1_R 84.9, middle_3_R 53.3, little_1_R 62.9, little_3_R 36.0; the keys' turn (0.000, 0.673, 0.000, 0.739)
+- film 12: heights over the felt: hand_R 68.1, the hold 40.2, middle_1_R 74.3, middle_3_R 48.5, little_1_R 52.4, little_3_R 29.8; the keys' turn (0.000, 0.673, 0.000, 0.739)
+
+THE SUM FIRST: on every run the palm's distance from the metal is the hold's height over its aim, to 0.6 to 1.7 mm (28.6 and
+29.2; 28.5 or 28.1 and 29.3; 37.3 or 36.3 and 38.0; 27.5 or 26.9 and 28.2).
+| candidate | file and lines, whose | the one number | read (nights 3, 7, 11, 12) | what the number says |
+|---|---|---|---|---|
+| 1. WHERE THE REACH AIMS: the keys' place + 8 mm | keys.ts 38, 66, mine; the place is the middle of the kind's disc, the table's | any skin to the metal with the hold AT its aim, the pose kept (the shift read) | film 1.2, 1.2, 1.1, 1.3; rough 6.9, 6.3, 5.6, 5.7 | NOT the cause: at the aim the palm would stand 1.1 to 1.3 mm from the metal (film) |
+| 2. THE HOLD DOES NOT STAND ON ITS AIM | the order of man.ts 2359 to 2388, mine | the hold less the aim, in height | 29.2, 29.3, 38.0, 28.2 (both tiers) | THIS IS THE DISTANCE, to 1.7 mm |
+| 3. THE LIFT that raises the arm till the lowest probe or tip is 2 mm over the felt | man.ts 2387 and 570 to 634, mine; it serves both hands in all his actions | the lowest tip (35 mm along a last finger bone) over the felt | 5.3, 7.0, 8.5, 6.8 (the little finger's) | with the hold at its aim that tip would stand 23.9, 22.3, 29.5, 21.4 mm UNDER the felt; so the lift is asked for 25.9, 24.3, 31.5, 23.4 mm and the hold stands 29.2, 29.3, 38.0, 28.2 up: 3.3, 5.0, 6.5, 4.8 more than the margin asks. BY FILE line 628 turns the arm by 1.15 times the angle the dip asks; that this is the "more" is RECKONED |
+| 4. WHICH POINT OF THE HAND IS BROUGHT TO THE AIM, and what hangs under it | the hold is the node sal_hold_R of the body's file (not mine); the fingers' curl under "take the keys": which file writes it is UNKNOWN (section 21) | the hold over the hand's lowest drawn point, against the aim's 12.0 mm over the felt | 33.6, 32.2, 37.0 (36.8 film), 31.5 | the fingers hang 31.5 to 37.0 mm under the point that is aimed 12.0 mm over the felt: at the aim 126 to 174 of 1,088 points (film) lie under the felt, the lowest 19.5 to 24.8 mm under. THIS IS WHAT THE LIFT ANSWERS. The hold itself lies 7.3 mm from the palm's skin (film) |
+| 5. THE HEIGHT THE SOLID IS GIVEN | kinds.ts 51 (the disc, 8 mm), the table's; the made part | the metal's top under the disc's top | 2.6 mm; and mesh less disc, any skin: +5.0 to +7.1; the fingers: +7.3 to +14.3 | adds 5 to 7 mm to what the (k) print read; sets none of the 27 to 37 |
+| 6. THE FLAT MISS | night 3: the arm at full stretch (section 21) | any skin to the metal with the height alone closed, against the whole shift (film) | 6.4 against 1.2; 1.1 against 1.2; 0.2 against 1.1; 1.3 against 1.3 | costs night 3 5.2 mm; nothing on nights 7, 11, 12 (flat 20.9, 10.1, 13.6, 10.5) |
+| 7. NIGHT 11's SHORT ACTION | red by name (sections 7, 16) | his action at the touch; the hold over its aim | "idle"; 38.0 | 8.7 to 9.8 mm more than the other three nights |
+THE HAND'S SHAPE AT THE TOUCH, in heights over the felt (night 3; the others within 4 mm but night 11): the knuckle middle_1_R
+74.5, the wrist's bone 70.5, the hold 41.2, the little finger's last joint 28.8, its 35 mm tip 5.3, the lowest drawn point 7.6:
+the little finger's last joint hangs 45.7 mm under the knuckle. RECKONED: were the fingers level with the palm, nothing would hang
+under the hold, the lift would have nothing to answer, and the palm would stand about 1 mm from the metal (candidate 1's number).
+BY SIZE (film, nights 3, 7, 12; any skin 26.9 to 28.6 mm from the metal): the hold's height over its aim 28.2 to 29.3, of which
+23.4 to 25.9 is asked by the fingers hanging under the hold (4, through 3) and 3.3 to 5.0 is the lift's more (3); the flat miss
+up to 5.2 on night 3 (6); the solid's height does not enter the metal's number (5).
+LIMITS, mine: (a) the points are the skin's drawn POINTS, not its surface: rough has 437 of the hand, film 1,088, and the hold's
+nearest point is 28.9 mm off on rough and 7.3 on film; a point read on rough may overstate by about 5 mm (the shift read: 5.6
+to 6.9 against 1.1 to 1.3). (b) That the lift makes the whole 28 to 38 mm is RECKONED from the file's order and the tip's number;
+the hold's place before and after the lift at the touch is NOT read (it needs a line in man.ts on scratch): UNKNOWN by measure.
+(c) The shift reads move measured points and are no pose the build can make. (d) The lift reads the felt alone under these
+points (man.ts 579 to 582; the keys' solid is not in it). (e) Four nights; the touch alone, not the carry.
+NO MEND is made or proposed before the lead has read this page. Where each candidate lies, for his ruling: 3 is man.ts 614 (the
+35 mm), 600 (the 2 mm) and 628 (the 1.15), mine, each serving both hands in all his actions (B6135 (4): touched, every action is
+read); 4's curl is in a file UNKNOWN to me and the hold's node is the body's; 1 is keys.ts 38, mine; 5 is the table's.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -1057,3 +1136,6 @@ ANSWERED Dec 11 (section 23): body-wholestep's two reds are the trial's (MEASURE
 23.2: (k1) OVER 5.0 mm on all four nights); headdrawn.ts is not mine (23.3). STILL UNKNOWN BY NAME: which live builder holds
 headdrawn.ts; how far his skin stands from the made part's drawn points (the print read the kind's disc alone); how many mm
 headDrawn would stand off the drawn head under Y2; whether any row reads headDrawn in the keys' part.
+ADDED Dec 11 (section 24, B6159): the hand against the keys' drawn mesh at the touch MEASURED on eight runs: any skin 26.9 to 37.3 mm,
+the fingers 37.3 to 59.5 mm, no run under 5.0 mm. STILL UNKNOWN BY NAME: the hold's place before and after the lift at the touch;
+which file writes the fingers' curl under "take the keys". NOT BUILT: any mend of section 24.2's candidates.
