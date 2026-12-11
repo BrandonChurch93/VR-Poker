@@ -73,3 +73,9 @@ STATED to me by the lead. His tool I read by file at 0c965fce (tests/shop.takemo
   seed draws. BY FILE, not MEASURED.
 - And a hand that stands still pushes nothing (queries.ts 793): through the pause the push's first gate is
   shut as well as its third.
+
+## SET RIGHT, 09:12 MT (GRIP_POINT_BY_KIND_PAPER.md beside this page)
+- "+4.4 to +6.2 mm clear by my sum" above came of the pinch point taken by a rough estimate. Summed from the
+  model's own lines, the open left hand at the flare's grasp reads -6.2 mm, the thumb's tip, which is the
+  shop's number; the next ball is +29.1 mm clear. The left grip point stands 117.5 mm from the bottle's
+  middle, 26.5 mm outside the round, not 127.3 and 36. The ball is named BY SUM; the tick stays UNKNOWN.

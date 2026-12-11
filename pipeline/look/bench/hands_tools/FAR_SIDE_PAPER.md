@@ -107,3 +107,12 @@ The forecast below was written after the file read and before any build; there i
 - So both hands' grasps of the flare are past the arm's two bones already; the left twice as far past as the
   right. What the sleeve then shows on the page, with the lean's flag off: not read, not judged, UNKNOWN.
   This weighs against (FS1) as a picture, not as a push: the sum of the push above stands.
+
+## SET RIGHT, THIRD, 09:12 MT: THE PINCH POINT'S PLACE (GRIP_POINT_BY_KIND_PAPER.md beside this page)
+- The pinch point taken above as 36 mm and 23 to 26 mm from the grip point, each within 20 mm, is replaced by
+  a sum of the model's own lines: the grip point lies 29.6 mm to the little finger's side and 8.0 mm back of
+  a pinched thing's middle, 30.7 mm flat. That sum meets the shop's 84.7, 56.9, -6.2 and -16.3.
+- So above: flare, right 45.1 reads 56.9 and LEFT 127.3 reads 117.5; quarters, the place is (0.25, 0.12), right
+  67.0 reads 84.7 and LEFT 143.1 reads 138.3. (FS2) for the quarters, "about 10 degrees", is struck: 17
+  degrees, and the wrist is then 43.5 mm inside the bottle's outline. (FS3) for the quarters reads 119.8 mm,
+  on the away side, every ball clear; for the flare 93.8 mm with a knuckle 2.4 mm inside. Nothing deleted.
