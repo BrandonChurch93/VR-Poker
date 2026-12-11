@@ -1,0 +1,7 @@
+c112b.words.txt -- words and forecast before the run of c112b.py. Written 11:06:51 AM MT Dec 11 (clock read). A read at rest of c112's log; no draw, nothing made, no bar.
+WHY: c112read.out shows that of the ten lit lamps only two cones hold him: L4 (his top lamp, strength 6.2, casts shadow) and L5 (his fill, strength 1.88, cone 14 degrees, softness 0.45); 7 lit px at the right end stand outside L5's cone. So the fill's cone edge may cross his mouth. This read gives each group's cone share and flat cosine for L4 and L5 and the sky lamps' share.
+FORECAST:
+G1. L5's cone share falls from the picture's left to its right: B's mean over the middle's, the middle's over C's; C's mean under 0.30.
+G2. L4's cone share is 0.90 or more on every group.
+G3. C's flat cosine to L4 and to L5 is 0.05 or less in the mean (c112read.out: all 18 right px face away).
+G4. B's flat cosine to L5 is over the middle's (c112read.out: 25 against 55 degrees). So the flat normal and the cone do not tell why B stands under the middle; the paper will say UNKNOWN for B if so.
