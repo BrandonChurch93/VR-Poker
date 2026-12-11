@@ -7483,3 +7483,23 @@ WHAT IT SAYS, MEASURED, this one start: from tick 29 the die asked for and the o
 STATED, my reading: both dice were pushed up onto something that stands there. WHAT THEY REST ON IS NOT READ: the print gives middles, not outlines (section 171 opens it).
 
 No mend; no place named; neither owner mailed.
+
+## 171. What the two pushed dice rest on, by the table's own sizes: words and forecasts before the run (4:43 PM MT)
+
+A default of mine on my own word (the lead's B6562 (2)), to be named in the next mail ("say no and I stop"): it closes the NOT READ of section 170, what the two pushed dice rest on.
+
+My notes searched first by word ("rest on", "radiusOf"): nothing reads what lies under a pushed thing by the table's own sizes.
+
+THE TOOL: /tmp/fg/lv/cfg/die171.mts (scratch, not in the tree, 69 lines, sha256 b0167b9b5a48286f5b87e70371e5f8bb0b15ef89a56150d39555c8ae198bad66): die169.mts's start, its lines kept to the asking; parsed (esbuild, exit 0) and NOT RUN before this push. `npx tsx /tmp/fg/lv/cfg/die171.mts` on 1c6baf8b checked out detached, once, read only. It calls three things of the table's things.ts as they stand (radiusOf, halfOf, groundAt) and changes none; read at 1c6baf8b by `git show`. No file of the hands' opened.
+
+WORDS. The one start of section 169. On ticks 33 to 38 and on the last tick, for the die asked for: every other thing whose outline seen from above meets the die's (the flat distance of the two middles under the sum of the two radiusOf), with that thing's top and underside over the felt; the die's underside over the felt; the ground the table names under the die (groundAt). On the last tick: the things whose top lies within 1 mm of the die's underside and whose outline meets the die's. THE CONTROL: the die's height on those seven ticks as die169's print has it.
+
+LIMITS, said before the run. One start, one seed. radiusOf is the table's round for a thing, not its true outline; a die is not round. "Meets from above" is not "touches".
+
+FORECASTS, each with its ground.
+- E0. The control met, 7 of 7. Ground: the same start. High.
+- E1. On the last tick at least one other thing meets the die's outline from above with its top within 1 mm of the die's underside. Ground: the die sleeps 42.0 mm up and the world says table. Medium. Weak in this: on tick 34 Donnie's nearest middles lay 67 mm and more off. If nothing meets, the die sleeps over bare felt, and that is a second fault by name, mailed at once.
+- E2. That thing is one of Donnie's (a name with Donnie in it). Ground: section 169's nearest middles. Low to medium.
+- E3. The ground the table names under the die is the felt on all seven ticks. Ground: place 11 lies at x 0.29, z 0.09 m and the die goes 47.6 mm. Medium.
+
+A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
