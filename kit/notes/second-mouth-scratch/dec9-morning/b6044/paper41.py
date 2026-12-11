@@ -87,3 +87,30 @@ if mode.startswith('at:'):
     # added before its run: the whole line through a place given in px with its tenths (x,y;x,y), to set beside a line through a triangle's exact middle.
     for s in mode[3:].split(';'):
         x, y = map(float, s.split(',')); print(f' through {x},{y}: {say(line(pxdir(x, y)))}')
+if mode.startswith('sliver'):
+    # added before its run: THE PLACES INSIDE A PX. The three counts read a px by its middle alone. Here, in the two ends' boxes (x 430..475 and 690..725, y 345..385), 16 places
+    # inside each px (4 x 4); at each place, by FRONTS ALONE, the nearest triangle; the place is NEAR when that is a piece's face and a skin's face lies behind it within 50 mm
+    # (the old rule's near class, by my own line here, not by piece_before_skin.py). Printed: px whose middle is NEAR; px whose middle is not NEAR yet 1 or more of 16 places are
+    # (a strip narrower than a px); by end. A print, no bar; a forecast by files of nothing but where such strips lie.
+    pxs = np.array([[Wd / 2 + ((p - eye) @ r) / ((p - eye) @ f) / t * (Ht / 2), Ht / 2 - ((p - eye) @ u) / ((p - eye) @ f) / t * (Ht / 2)] for p in P]); tp = pxs[I]
+    for nm_, (x0, x1) in (('the frame\'s LEFT', (430, 475)), ('the frame\'s RIGHT', (690, 725))):
+        y0, y1 = 345, 385; sel = np.nonzero((tp[:, :, 0].max(1) > x0 - 2) & (tp[:, :, 0].min(1) < x1 + 3) & (tp[:, :, 1].max(1) > y0 - 2) & (tp[:, :, 1].min(1) < y1 + 3))[0]
+        As, Bs, Cs = A[sel], B[sel], C[sel]; sk = skin[sel]; pc = piece[sel]; N = np.cross(Bs - As, Cs - As)
+        def near(d):
+            hit, tt = cross(eye, d, As, Bs, Cs); 
+            if not len(hit): return 0
+            fr = hit[(N[hit] @ d) < 0]
+            if not len(fr): return 0
+            k = fr[np.argmin(tt[fr])]
+            if not pc[k]: return 0
+            beh = fr[sk[fr] & (tt[fr] > tt[k]) & (tt[fr] < tt[k] + .05)]; return int(sel[k]) if len(beh) else 0
+        mid = 0; strip = []; tri = {}
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                m_ = near(pxdir(x + .5, y + .5)); ks_ = [near(pxdir(x + (i + .5) / 4, y + (j + .5) / 4)) for i in range(4) for j in range(4)]; n_ = sum(1 for v in ks_ if v)
+                if m_: mid += 1
+                elif n_:
+                    strip.append((x, y, n_)); 
+                    for v in set(ks_) - {0}: tri[v] = tri.get(v, 0) + 1
+        print(f" {nm_} (x {x0}..{x1}, y {y0}..{y1}, {len(sel)} triangles): px whose middle is NEAR {mid}; px whose middle is not, with 1 or more of 16 places NEAR: {len(strip)} (4 or more of 16: {sum(1 for s in strip if s[2] >= 4)}); by the piece's triangle {dict(sorted(tri.items()))}")
+        print('   those of 4 or more of 16: ' + (' '.join(f'{x},{y}({n_})' for x, y, n_ in strip if n_ >= 4) or 'none'))
