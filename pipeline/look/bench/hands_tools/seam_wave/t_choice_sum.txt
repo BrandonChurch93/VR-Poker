@@ -1,0 +1,30 @@
+(SW1) by the line, the greatest spread, at shares of the wave out (bar beside):
+  film right: 0.00 out 0.0110, 0.73 out 0.0044, 0.80 out 0.0038, 0.86 out 0.0033, 1.00 out 0.0020 | bar 0.002
+  film left: 0.00 out 0.0180, 0.73 out 0.0107, 0.80 out 0.0100, 0.86 out 0.0094, 1.00 out 0.0080 | bar 0.005
+  rough right: 0.00 out 0.0160, 0.73 out 0.0065, 0.80 out 0.0056, 0.86 out 0.0048, 1.00 out 0.0030 | bar 0.002
+  rough left: 0.00 out 0.0240, 0.73 out 0.0130, 0.80 out 0.0120, 0.86 out 0.0111, 1.00 out 0.0090 | bar 0.007
+
+(SW2) by the line lay by lay (17 lays, the as-found first), inside the 0.002 W bar:
+  0.73 out, old tool: 49 of 68 (72 in 100) | of 17: rough right 9 (+0.0000 to +0.0028); rough left 14 (-0.0033 to +0.0002); film right 11 (+0.0006 to +0.0031); film left 15 (-0.0024 to +0.0002)
+  0.73 out, one rule: 59 of 68 (87 in 100) | of 17: rough right 11 (+0.0011 to +0.0023); rough left 16 (-0.0026 to -0.0004); film right 15 (+0.0013 to +0.0023); film left 17 (-0.0016 to -0.0001)
+  0.80 out, old tool: 55 of 68 (81 in 100) | of 17: rough right 17 (-0.0010 to +0.0018); rough left 11 (-0.0040 to -0.0002); film right 17 (-0.0006 to +0.0020); film left 10 (-0.0028 to -0.0002)
+  0.80 out, one rule: 60 of 68 (88 in 100) | of 17: rough right 17 (+0.0000 to +0.0012); rough left 10 (-0.0032 to -0.0008); film right 17 (+0.0000 to +0.0012); film left 16 (-0.0022 to -0.0006)
+  0.86 out, old tool: 47 of 68 (69 in 100) | of 17: rough right 17 (-0.0019 to +0.0010); rough left 7 (-0.0046 to -0.0004); film right 17 (-0.0016 to +0.0011); film left 6 (-0.0032 to -0.0004)
+  0.86 out, one rule: 45 of 68 (66 in 100) | of 17: rough right 17 (-0.0009 to +0.0002); rough left 4 (-0.0037 to -0.0012); film right 17 (-0.0012 to +0.0002); film left 7 (-0.0027 to -0.0010)
+  1.00 out, old tool: 21 of 68 (31 in 100) | of 17: rough right 8 (-0.0040 to -0.0010); rough left 5 (-0.0060 to -0.0010); film right 3 (-0.0040 to -0.0010); film left 5 (-0.0040 to -0.0010)
+  1.00 out, one rule: 16 of 68 (24 in 100) | of 17: rough right 9 (-0.0030 to -0.0020); rough left 1 (-0.0050 to -0.0020); film right 1 (-0.0040 to -0.0020); film left 5 (-0.0040 to -0.0020)
+
+(SW6): 48 moves (build less standing); lower at all 16; lower by over 0.02: 6
+  one rule, film left first, last 3 px: -0.035; by the line 0.02 lower at 0.57 of the wave out
+  one rule, rough right middle, rim: -0.034; by the line 0.02 lower at 0.59 of the wave out
+  old tool, film left first, last 3 px: -0.029; by the line 0.02 lower at 0.69 of the wave out
+  one rule, film left first, rim: -0.029; by the line 0.02 lower at 0.69 of the wave out
+  one rule, film left middle, rim: -0.024; by the line 0.02 lower at 0.83 of the wave out
+  old tool, film left middle, rim: -0.023; by the line 0.02 lower at 0.87 of the wave out
+  old tool, rough right last, last 3 px: -0.018; by the line 0.02 lower at no share of the wave out
+  one rule, film right last, rim: -0.011; by the line 0.02 lower at no share of the wave out
+  by the line at 0.57 out: lower by over 0.02 on 0 of 48
+  by the line at 0.73 out: lower by over 0.02 on 4 of 48
+  by the line at 0.80 out: lower by over 0.02 on 4 of 48
+  by the line at 0.86 out: lower by over 0.02 on 5 of 48
+  higher by over 0.02 at the build: 20 of 48; the greatest +0.082
