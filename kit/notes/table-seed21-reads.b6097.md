@@ -31,3 +31,11 @@ Forecast:
 - hand.whole, seeds 1 to 24: one move (seed 21's deal of three cards, written "puff his cigar"), three
   things, all three then cut.
 - night.first, seeds 1 to 24: I do not know. My guess is 5 to 50 moves, most of them then cut.
+
+## A forecast added before the run, 1:51 AM (the two ways a night's lines are timed)
+
+The first read of (a) showed that the three cards' ticks belong to the night with silent lengths (Node's old
+night, the row's own); with the sound's list read, as the page reads it (STATED by
+src/sound/testing/listread.ts), the game is at another point on those ticks. So (b) is read both ways.
+hand.whole with the list read was run at 1:47 AM before this forecast was written: it has none of its own.
+- night.first, seeds 1 to 24, the list read: I do not know. My guess is 0 to 30 moves.
