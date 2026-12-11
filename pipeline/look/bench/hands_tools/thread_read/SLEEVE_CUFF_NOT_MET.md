@@ -119,3 +119,8 @@ nothing, so a mean round the ring does not move with it. UNKNOWN: the browser ro
 were not read here); what the built files read with the wave out.
 So line 10's road costs a build of the four hand files and, by the files, crosses no row of these 16; that is a forecast, and
 the build is not made without the lead's word.
+
+## Line 10's cost, the browser rows. Forecast, 01:47 MT, before the list is read (no test run, no file edited)
+
+Forecast: of the hands' files in vite.config.ts's browser list, 2 to 5 read the cuff's hem or its rows on a picture from the seat
+and so could move with the seam rings' wave out; my marks are the hem's and the thread's files. UNKNOWN until read.
