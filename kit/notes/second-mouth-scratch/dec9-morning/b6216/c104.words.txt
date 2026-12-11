@@ -1,0 +1,39 @@
+c104, WORDS AND FORECAST, written 6:40:10 AM MT Dec 11 (clock read), before the run. OPENED BY THE LEAD'S WORD: B6216 (3), 6:30 AM MT:
+"Then one draw is opened, once, print lines alone and no bar, its words on paper first: the lip's rows y by y as in your part D, and
+beside each row the mean of (2) for the skin px in it if your print can carry it. Gates: no draw under 3,100 MB free before it; stop
+it if free disk reads under 2,900 MB; one process."
+WHAT IT IS: the one film draw as c103: the base film /tmp/s113/base.film.glb on bcbbbe7c, the laid copy in /tmp/lay, one process,
+  once. The laid copy is c103's with 54 lines added and 1 swapped by c104.build.py (c104.copy.diff): one list, one field of the
+  page's answer and one console.log. No rule, bar, cut or count of the test changes. The test file is not opened for writing.
+  Nothing is made; no knob is stepped; nothing is placed; no line of the light's file is touched (it is read only).
+WHAT IT PRINTS, for each row y from 3 over the lip's top to 6 under the crease, in the band's 35 columns (x 181 to 215 of the box):
+  - the mean Lum as lit by the page's weights and by the readers' weights, and the mean Lum of the paint alone (the pictures the test
+    has drawn already; no picture more is drawn, so the draw's time does not grow by a still);
+  - the px the parts' picture calls skin (its three channels over 127);
+  - for each such px: the nearest skin triangle of the head's draw that covers the px's middle, stood on the picture the test's own
+    way (its lines 1028 to 1039) with the peak's shapes; the rest place of the px on that triangle; the light file's "open" there:
+    smoothstep(0.75, 1.15, |(rest - centre) / radii|), centre 0, -0.084, 0.010 and radii 0.036, 0.012, 0.018, typed from
+    src/world/lights.ts at bcbbbe7c line 168 and its lines 1445 to 1462. Per row: px laid, mean and least open, counts shut, part
+    open and whole open, mean rest y and z in mm.
+  All of it stands in a try: if it throws, the line says "the print failed" and no row of the test is touched.
+WEAKNESSES, said first:
+  - "open" is the box's share alone. The light's mask has two shares more (the px's own Lum and its red less blue, lines 1447 to
+    1449); the page cannot read them from a picture already graded. gradeopen.out reckons them from the paint: 0.977 to 1.000.
+  - the rest place is from my laying of triangles in the page, not from the card's own draw. Its check: px laid against px the
+    parts' picture calls skin, row by row.
+  - the runner is t17_chain.sh as it stands: it starts only at 3,250 MB or over and stops under 3,050 MB. Both numbers are stricter
+    than B6216's 3,100 and 2,900; I change no line of the runner.
+THE CHECKS, seen first (python3 /tmp/l99/c104read.py /tmp/l99/page_c104.film.log /tmp/l99/page_c103.film.log):
+  C1 the 16 rows print as c103's did: 8 failed, 8 passed, 0 differ. If one differs I say so first and lean on nothing.
+  C2 the readers' means of the band's 8 rows give the log's own 160.7 within 0.15, and of the lip's box rows the log's 151 within 0.6.
+     If not, my rows are not the test's rows and nothing is leaned on.
+FORECAST, before any print:
+  F1 every skin px laid in rows y 158 to 185 of the box is whole open: mean open 1.000 on each row, shut 0, part open 0 (as
+     gradeopen.out reckons from the file alone).
+  F2 px laid = px called skin on each row, within 2 px; in the band's rows skin is 35 of 35.
+  F3 the rest place: the band's rows y -91.9 to -96.3 mm, z 33.4 to 34.5 mm, each within 1.0 mm of gradeopen.out's row.
+  F4 as lit the lip falls from the band's 8 rows (160.7) to the 8 rows over the crease by 15 to 40 Lum; the paint alone falls by
+     less than half as much. If the paint alone falls as much, the fall is the paint's and not the light's.
+  F5 the draw takes 630 to 665 s; lowest free disk 3,180 to 3,190 MB; free disk before it 3,331 MB.
+WHAT I DO WITH IT: one mail to the lead after the draw, misses first. I pass nothing to the head's builder or to the light's owner
+  (B6216 (4)). No row's colour, bar or cut moves. All reds stand; bcbbbe7c is not placeable; neither end is met.

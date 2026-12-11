@@ -1,0 +1,45 @@
+CHECK 1: the loop holds 80 points; its ends by the test's rule are points 1705 (least x) and 2342 (most x); the log prints 1705 (left) and 2342 (right)
+THE LAYING, from the hold's two corners: 1664.7 px to a metre (1.665 px to a mm), roll 0.06 degrees
+samples: 4976716 on 6510 triangles of the head near the mouth; skin 3133242
+THE HOLD (row 15), the picture of the seat's eye:
+  CHECK 2, the right box x 906 to 915, y 540 to 545: my laying gives skin on top at 19 px, the piece at 41, nothing of the head at 0; the log's parts' picture: hollow 38, skin 22
+  the right corner box: 692 skin samples seen; shut (0) 0, part open 0, whole open (1) 692; mean open 1.000 (least 1.000, most 1.000); the paint's share of the mask, mean 0.999; the whole mask, mean 0.999
+  CHECK 2, the left box x 759 to 768, y 545 to 550: my laying gives skin on top at 29 px, the piece at 31, nothing of the head at 0; the log's parts' picture: hollow 27, skin 33
+  the left corner box: 866 skin samples seen; shut (0) 0, part open 0, whole open (1) 866; mean open 1.000 (least 1.000, most 1.000); the paint's share of the mask, mean 0.990; the whole mask, mean 0.990
+THE PEAK (rows 7 and 8), the picture of his face's front:
+  CHECK 3: the lip corners at the peak stand 161.8 px apart by my laying; the log's opening is 166 px wide
+  laid by: the middle of the two corners at x 841.0; the lower lip's highest seen skin in the 7 middle columns at y 601 (the log's lip's top, y 158 of the box)
+  CHECK 4, the 7 middle columns from the lip's top down 58 rows (406 px): my laying gives skin on top at 405 px, the piece at 1, nothing at 0; the log's parts' picture: all 406 skin
+  the lip's top band (x 181 to 215, y 160 to 167 of the box): 4690 skin samples seen; shut (0) 0, part open 0, whole open (1) 4690; mean open 1.000 (least 1.000, most 1.000); the paint's share of the mask, mean 1.000; the whole mask, mean 1.000
+  the lip's box (x 181 to 215, y 161 to 178 of the box): 11225 skin samples seen; shut (0) 0, part open 0, whole open (1) 11225; mean open 1.000 (least 1.000, most 1.000); the paint's share of the mask, mean 1.000; the whole mask, mean 1.000
+  row by row in the band's columns (y of the box: skin samples seen, mean open, mean whole mask, mean rest y in mm, mean rest z in mm):
+   y 156: 399, 1.000, 0.978, -89.6, 32.3
+   y 157: 860, 1.000, 0.979, -89.9, 32.4
+   y 158: 941, 1.000, 0.977, -90.3, 32.7
+   y 159: 765, 1.000, 0.988, -91.1, 33.1
+   y 160: 656, 1.000, 0.998, -91.9, 33.4
+   y 161: 659, 1.000, 1.000, -92.6, 33.6
+   y 162: 637, 1.000, 1.000, -93.2, 33.9
+   y 163: 649, 1.000, 1.000, -93.8, 34.1
+   y 164: 552, 1.000, 1.000, -94.5, 34.3
+   y 165: 500, 1.000, 1.000, -95.1, 34.3
+   y 166: 511, 1.000, 1.000, -95.7, 34.4
+   y 167: 526, 1.000, 1.000, -96.3, 34.5
+   y 168: 552, 1.000, 1.000, -96.9, 34.5
+   y 169: 587, 1.000, 1.000, -97.4, 34.5
+   y 170: 667, 1.000, 1.000, -97.9, 34.5
+   y 171: 600, 1.000, 1.000, -98.6, 34.4
+   y 172: 595, 1.000, 1.000, -99.1, 34.2
+   y 173: 602, 1.000, 1.000, -99.7, 34.0
+   y 174: 628, 1.000, 1.000, -100.3, 33.9
+   y 175: 658, 1.000, 1.000, -100.9, 33.6
+   y 176: 740, 1.000, 1.000, -101.5, 33.3
+   y 177: 789, 1.000, 1.000, -102.0, 33.0
+   y 178: 773, 1.000, 1.000, -102.7, 32.4
+   y 179: 723, 1.000, 1.000, -103.4, 31.8
+   y 180: 626, 1.000, 1.000, -104.0, 31.3
+   y 181: 393, 1.000, 1.000, -104.8, 30.5
+   y 182: 442, 1.000, 1.000, -105.5, 29.6
+   y 183: 529, 1.000, 1.000, -106.3, 28.9
+   y 184: 530, 1.000, 1.000, -106.9, 28.2
+   y 185: 521, 1.000, 1.000, -107.5, 27.7
