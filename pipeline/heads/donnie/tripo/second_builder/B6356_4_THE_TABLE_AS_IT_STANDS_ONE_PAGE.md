@@ -123,6 +123,11 @@ points to a block at its foot. Nothing is built.
     light's skin grade (kept off inside the mouth's ellipsoid);
     neither counts near-black px with it on and off. Set right in
     2 minutes.
+26. Added 1:53 PM MT: four forecast cells missed on rough's 5 corner
+    points in the fitted rough: two places hold 4 head file points
+    (I wrote 2); one place holds 0 fitted points and one 4 (I wrote
+    2 each). Held: all 10 fitted points found are skin (mark 0) at
+    colour 1.0, each used by a row.
 
 ## The 169 rows red by value on the standing folder
 

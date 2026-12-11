@@ -2370,3 +2370,28 @@ Forecast, not sure:
   at 0.9 or over, each used by one row or more (the fit keeps the
   three rows and sets their colour off). If the fit dropped the
   rows the place would hold 1 point, or a point no row uses.
+
+RUN (1:53 PM MT). A READ THAT TAKES IN A FITTED FILE: nothing MET.
+MEASURED by file (rough 0ede6f9a in fitted 6d6ee6fb, within 0.01 mm):
+
+| Point | Its own colour | Head file points at its place | Fitted points at that place | Their marks | Their colour | Rows that use each |
+|---|---|---|---|---|---|---|
+| 2867 | 0.014 | 4 | 0 | | | |
+| 2868 | 0.014 | 2 | 2 | 0, 0 | 1.0, 1.0 | 7, 1 |
+| 2869 | 0.015 | 4 | 4 | 0, 0, 0, 0 | 1.0 each | 4, 3, 3, 2 |
+| 6494 | 0.019 | 2 | 2 | 0, 0 | 1.0, 1.0 | 2, 3 |
+| 6528 | 0.021 | 2 | 2 | 0, 0 | 1.0, 1.0 | 2, 2 |
+
+Misses first, four cells of my forecast:
+- "2 points of the head file at its place": 2867 and 2869 hold 4.
+- "2 fitted points at each place": 2867's place holds 0, 2869's 4.
+Held: all 5 read under 0.1 in the head file; all 10 fitted points
+found (counted by tool) are mark 0, read 1.0 and are used by one
+row or more; 3 of the 5 places hold exactly 2.
+What it says: at 4 of the 5 places the fitted rough holds skin
+points whose colour is 1.0, none dark; that agrees with the fit's
+oldInsideColourOff (STATED by its file). At 2867's place no fitted
+point stands within 0.01 mm; why, this read does not say (the fit
+moves some skin points; not read). A place holds no name, so it
+does not say which fitted point is which.
+Record: b6437/corner_points_at_their_place_fitted_rough.json.

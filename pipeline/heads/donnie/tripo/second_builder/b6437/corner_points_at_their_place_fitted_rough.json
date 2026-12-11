@@ -1,0 +1,109 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/named_points_of_a_head_file_at_their_place_in_its_fitted_file.py",
+ "firstLine": "A READ THAT TAKES IN A FITTED FILE: it calls nothing MET.",
+ "head": {
+  "file": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "fitted": {
+  "file": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+ },
+ "withinMm": 0.01,
+ "points": [
+  {
+   "point": 2867,
+   "ownColour": 0.014,
+   "pointsOfTheHeadFileAtThatPlace": 4,
+   "fittedPointsAtThatPlace": []
+  },
+  {
+   "point": 2868,
+   "ownColour": 0.014,
+   "pointsOfTheHeadFileAtThatPlace": 2,
+   "fittedPointsAtThatPlace": [
+    {
+     "point": 515,
+     "mark": 0,
+     "ownColour": 1.0,
+     "rowsThatUseIt": 7
+    },
+    {
+     "point": 2868,
+     "mark": 0,
+     "ownColour": 1.0,
+     "rowsThatUseIt": 1
+    }
+   ]
+  },
+  {
+   "point": 2869,
+   "ownColour": 0.015,
+   "pointsOfTheHeadFileAtThatPlace": 4,
+   "fittedPointsAtThatPlace": [
+    {
+     "point": 641,
+     "mark": 0,
+     "ownColour": 1.0,
+     "rowsThatUseIt": 4
+    },
+    {
+     "point": 2843,
+     "mark": 0,
+     "ownColour": 1.0,
+     "rowsThatUseIt": 3
+    },
+    {
+     "point": 2864,
+     "mark": 0,
+     "ownColour": 1.0,
+     "rowsThatUseIt": 3
+    },
+    {
+     "point": 2869,
+     "mark": 0,
+     "ownColour": 1.0,
+     "rowsThatUseIt": 2
+    }
+   ]
+  },
+  {
+   "point": 6494,
+   "ownColour": 0.019,
+   "pointsOfTheHeadFileAtThatPlace": 2,
+   "fittedPointsAtThatPlace": [
+    {
+     "point": 6361,
+     "mark": 0,
+     "ownColour": 1.0,
+     "rowsThatUseIt": 2
+    },
+    {
+     "point": 6362,
+     "mark": 0,
+     "ownColour": 1.0,
+     "rowsThatUseIt": 3
+    }
+   ]
+  },
+  {
+   "point": 6528,
+   "ownColour": 0.021,
+   "pointsOfTheHeadFileAtThatPlace": 2,
+   "fittedPointsAtThatPlace": [
+    {
+     "point": 6396,
+     "mark": 0,
+     "ownColour": 1.0,
+     "rowsThatUseIt": 2
+    },
+    {
+     "point": 6397,
+     "mark": 0,
+     "ownColour": 1.0,
+     "rowsThatUseIt": 2
+    }
+   ]
+  }
+ ]
+}
