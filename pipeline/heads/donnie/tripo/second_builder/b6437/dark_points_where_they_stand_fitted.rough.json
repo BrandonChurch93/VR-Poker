@@ -1,0 +1,36 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/dark_points_of_a_head_file_where_they_stand_in_its_fitted_file.py",
+ "firstLine": "A READ THAT TAKES IN A FITTED FILE: it calls nothing MET.",
+ "head": {
+  "file": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "points": 6677
+ },
+ "fitted": {
+  "file": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "points": 6785
+ },
+ "darkPointsOfTheHeadFile": 141,
+ "withAFittedPointWithin0p01Mm": 35,
+ "ofThoseByTheFittedPointsMark": {
+  "0": {
+   "points": 16,
+   "under0p1There": 0,
+   "from0p1ToUnder0p9There": 0,
+   "at0p9OrOverThere": 16
+  },
+  "5": {
+   "points": 19,
+   "under0p1There": 0,
+   "from0p1ToUnder0p9There": 19,
+   "at0p9OrOverThere": 0
+  }
+ },
+ "withNone": 106,
+ "theNearestFittedPointOfThoseWithNoneMm": {
+  "least": 0.02,
+  "median": 6.62,
+  "most": 17.24
+ }
+}

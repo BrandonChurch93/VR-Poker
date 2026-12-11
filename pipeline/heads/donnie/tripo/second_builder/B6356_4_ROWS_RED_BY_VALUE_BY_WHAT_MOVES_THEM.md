@@ -2199,3 +2199,35 @@ Forecast, not sure of any line:
 - rough: the 5 skin points are all there, mark 0, at 0.9 or over
   (the fit's oldInsideColourOff). Of the lining's 136, under half
   are there; none under 0.1.
+
+RUN (1:43 PM MT). A READ THAT TAKES IN FITTED FILES: nothing MET.
+MEASURED by file:
+
+| Standing head file | Its points under 0.1 | With a fitted point at the same rest place (0.01 mm) | Those, by the fitted point's mark and colour there | With none: nearest fitted point, mm (least, median, most) |
+|---|---|---|---|---|
+| film ecafd11e, in fitted 2da45963 | 2,450 | 0 | | 0.23, 5.71, 22.42 |
+| rough 0ede6f9a, in fitted 6d6ee6fb | 141 | 35 | mark 0: 16, all at 0.9 or over; mark 5: 19, all from 0.1 to under 0.9 | 0.02, 6.62, 17.24 |
+
+Misses first.
+- A design miss, mine: the reader's header says it splits the dark
+  points by lining and skin. Its code does not. The header stands
+  wrong in commit 45589c8fa; the tool is not changed behind its
+  numbers.
+- So my forecast line on rough's 5 skin points is NOT ANSWERED. A
+  match by place could not answer it in any case: those 5 points
+  stand at their partners' places (his record, "take their
+  partners' places"), so a fitted point there may be the partner.
+Forecast held: film under 1 in 10 (0 of 2,450); rough's lining
+under half (35 of 141 at most, 24.8 in 100); none under 0.1 at any
+matched place on either tier.
+What it says: not one of film's 2,450 near-black lining points
+stands at its rest place in the fitted film; on rough 106 of 141
+do not, and the 35 places that are held read 0.1 or over there. So
+the dark px I counted on the lining for the dark line's and the
+band's rows are px of the head file NOT FITTED: the join's fit
+takes that lining's near black out. A count on a fitted head is a
+different read and I have none for those rows' own boxes.
+One close call: rough's nearest miss stands 0.02 mm off against my
+0.01 mm rule.
+Records: b6437/dark_points_where_they_stand_fitted.film.json and
+b6437/dark_points_where_they_stand_fitted.rough.json.
