@@ -189,3 +189,24 @@ STATED, bar 5 for rule N at 0.8 by count: no value of any part other than the br
 that differs is a count over the whole draw (7,118 to 7,117), made by one unmoved point 0.24 mm over the brows' box that comes
 to stand 1.002 mm behind a moved triangle's front. Whether bar 5 as worded takes that as "as the standing film" is the lead's
 to say; I word nothing and move nothing. Nothing is built; no film byte changes; nothing is named, offered or placed.
+
+## 5:05 AM MT, Dec 11: a thing I did not look at before forecasting: b4's own bar 5 read holds the same 7,117 from 7,118
+
+NOT_MET.md, "b4: the bars read (3:14 AM MT, Dec 10)", MEASURED then on the BUILT scratch file b4 (rule H, job 1032): bar 5,
+"head against his file: 0 values of another part differ (the draw's points seen from the front 7,117 from 7,118)", read
+"met" by its bar. So the one value of jobs 1237 and 1238 is not new: it stood in b4's own read, was said there, and bar 5 was
+read met with it. STATED: my forecast of "0 values outside the brows" was written without reading that line; the miss is in
+my forecast, not a new find. Whether the point is the same row (6804) for b4: NOT counted.
+
+Where the count and the built file b4 can be laid side by side (both MEASURED; the count's line "H" in jobs 1038, 1235, 1236):
+| line | b4 as built (job 1032) | the count's H |
+|---|---|---|
+| cells, his before ours over 3 mm | 357 and 70 | 357, 70 |
+| cells, ours before his over 3 mm | 0 and 0 | 0, 0 |
+| seat px ours nearer over 3 mm, 26.3; 13.3 | 0 and 1; 5 and 3 | 0, 1; 5, 3 |
+| seat px his nearer over 3 mm, 26.3; 13.3 | 251 and 110; 976 and 414 | 251, 110; 976, 414 |
+| seat px ours nearer over 1 mm, 26.3; 13.3 | 109 and 37; 457 and 156 | 109, 37; 457, 156 |
+| points moved; greatest move | 152; 3.241 mm | 152; 3.241 |
+| against normals after, seven states | 1, 17, 11, 3, 3, 5, 1 | 1, 17, 11, 3, 3, 5, 1 |
+On these seven lines the count read as the file read. A count is still not a file: bar 6's px over 8 (b4: 358 inside the box
+at 26.3 on gl; 0 outside with no light casting a shadow), bar 7 and the rows were read on b4's file alone.
