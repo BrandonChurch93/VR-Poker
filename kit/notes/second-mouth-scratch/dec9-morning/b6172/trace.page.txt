@@ -83,3 +83,20 @@ ADDED 6:02:45 AM MT Dec 11 (clock read): rows 7 and 8 as c103's log printed them
  A second check of c103mean: the log's own "168.3 by the page's weights" against my 168.34 from the columns.
  By direction only, no number: row 7 stands over the copy's already; a higher teeth mean at 194 moves it away from the copy's, not toward.
  Row 7's number at 194 stays UNKNOWN. Row 8 reads no px of the outline's light; what a cut of 194 does to the opening's W: UNKNOWN.
+
+ADDED 6:04:49 AM MT Dec 11 (clock read): two reads at rest named as NEXT in Mail 443.
+ (a) THE ROUGH READING. MEASURED by reading only (grep -n and sed -n on /tmp/l99/sampler.bcbb.ts and /tmp/l99/api.bcbb.ts, the copies
+  of src/core/sampler.ts and the capture's api at bcbbbe7c; neither file is mine, neither is changed):
+  api lines 366, 367 and 452, 453: on rough, samples 1 and msaaSamples = config.tiers.rough.samples; on film, samples =
+  config.tiers.film.samples and msaaSamples 0. Sampler lines 185 to 222: the rough target is a half-float target in linear colour
+  space with "samples: msaa"; lines 318 to 327: with one sample the scene is drawn once into it and the grade reads its texture.
+  The test (lines 316 to 372, 401 to 446) reads both tiers by one code; only the address's tier and the head's file differ.
+  So what Mail 441 item 3 left UNKNOWN, the target's kind, is read: half-float, linear. The joining of the 4 samples of a px is the
+  graphics card's own (here the software one the test starts); how it weighs them is not in these files: UNKNOWN, STATED by no one.
+  Not measured on any rough print. Leaned on for nothing, as the lead ruled.
+ (b) ROW 2 (no bar on film). Lines 489, 503, 505, 710: a column's light is its mean Lum as lit by the page's weights over its run; the
+  slits are the columns more than 6 in from each end lit under 0.8 of the columns' median.
+  MEASURED (python3 /tmp/l99/c103slits.py /tmp/l99/page_c103.film.log; words pushed first; out b6172/c103slits.out):
+  check held: at 127 the tool gives the log's own 12 columns in the runs 143+1 219+1 233+1 243+4 252+5, 5 under 0.7, median 0.692.
+  At 194: 12 columns in the same runs; under 0.7: 3; median 0.704.
+  FORECAST: 10 to 12 columns held; median 0.695 to 0.705 held; under 0.7 MISSED (I wrote 4 or 5; it is 3).
