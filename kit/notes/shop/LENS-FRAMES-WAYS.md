@@ -5973,3 +5973,40 @@ Forecasts.
 - H4 (medium trust): on f0aca6de the bottle's own record of a hit first names roll.Donnie.0 in at least 80 of the 100.
 
 **Limits.** The push's mark is read as new where its two numbers change from the tick before. "At 3 s" is 3 times the clock's ticks a second after the asking, past the hold; what the hand does after the hold is the script's and is not read. Donnie's things are read by distance and the tipped mark alone; nothing is said of a look. Nothing named, offered or laid. No mend is opened.
+
+## 128. As found: the bottle sent away tips Donnie's roll in 89 of the 93 and Donnie's glass lies tipped in 49; on f0aca6de the 100 are the hand's push and the thumb's number is 0 at the hold (1:10 PM MT)
+
+**Section 127's two reads as found.** Run after section 127 was pushed (bc69ee26; units163 exit 0, 75 passed, 3 expected fail of 78, 178.87 s). Each tree checked out with no branch, each read once; the tree's status 0 after each; 111 local branches (`git branch | wc -l`) before and after; disk 5,780 MB before each run. Counts and ranges are printed by the tool or by a script over its prints. Mailed to the lead as Mail 439 (1:09 PM MT).
+
+**Misses first.**
+
+- H3's low-trust half FELL: I forecast the record's around over 0 on some tick in under 20 of f0aca6de's 100. Found: 100 of 100.
+- Found past my forecast: glass.Donnie lies tipped at 3 s in 49 of the 93 on 1c6baf8b, not only in the 4 the bottle's record first names. Mail 437 had named the 4 and the 88 alone.
+- A limit of the tool, not said in section 127: whether Donnie's roll or glass carried the tipped mark at the asking was not read. By script over the print, each one counted tipped at 3 s also lies over 1 mm from where it stood at the asking (tipped and within 1 mm: 0, on both trees).
+- Mail 437 asked the lead's word for these reads and held; that was waiting on a ruling. Put right in Mail 438, which named the run before it started.
+
+MET: G1, G2, G3, G4, H1, H2, H4, and H3 in its first half.
+
+**1. `npx tsx /tmp/fg/lv/cfg/after93.mts base` on 1c6baf8b** (MEASURED: exit 0, 34 s, error file 0 bytes, 98 lines).
+
+- G1 MET, the control: 93 of 93; the push's mark on the bottle new in the step it first moves in 86, glass.You's own record naming the bottle in 7, neither in 0; the bottle's own record of a hit first names roll.Donnie.0 in 88, glass.Donnie in 4, none in 1 (flare seed 77).
+- G2 MET: roll.Donnie.0 lies over 1 mm from where it stood at 3 s in 92 of 93 (11.0 to 977.9 mm), 88 of them the 88 the bottle's record names. It carries the tipped mark at 3 s in 89 (quarters 48, flare 41), 88 of them named. On the tick before the hold tick: over 1 mm in 91, tipped in 88. Where at 3 s: table 93.
+- G3 MET: glass.Donnie is tipped at 3 s in 4 of the 4 the bottle's record names. And past the forecast: tipped at 3 s in 49 of 93 (quarters 32, flare 17), over 1 mm from where it stood in 53 (10.8 to 755.6 mm). On the tick before the hold tick: over 1 mm in 37, tipped in 33. Where at 3 s: table 93. What tips it in the 45 the bottle's record does not first name is UNKNOWN, not read.
+- G4 MET: the world's wrist stands over 5 mm above the record's real wrist on the tick before the hold tick in 2 (flare seeds 54 and 60).
+- The record's around is over 0 on some tick in 93 of 93 (the most 0.481 to 1.000, 1 to 2 ticks after the bottle first moves) and over 0 on the tick before the hold tick in 16.
+
+**2. `npx tsx /tmp/fg/lv/cfg/after93.mts fo` on f0aca6de** (MEASURED: exit 0, 37 s, error file 0 bytes, 105 lines).
+
+- H1 MET, the control: 100 of 100.
+- H2 MET: the push's mark on the bottle is new in the step it first moves in 100 of 100; glass.You's own record names the bottle in 0. So f0aca6de's 100 are the hand's push.
+- H3: the world's wrist over 5 mm up on the tick before the hold tick in 0 of 100, MET. The record's around over 0 on some tick in 100 of 100 (the most 0.596 to 0.863, 1 to 3 ticks after the bottle first moves), FELL; it reads 0 on the tick before the hold tick in 100.
+- H4 MET: the bottle's own record first names roll.Donnie.0 in 97, glass.Donnie in 3.
+- roll.Donnie.0 at 3 s: over 1 mm from where it stood in 99 (5.7 to 978.0 mm), tipped in 96. glass.Donnie at 3 s: over 1 mm in 58 (10.9 to 755.4 mm), tipped in 54 (quarters 36, flare 18).
+
+**What it settles, and what it changes on paper, STATED.**
+
+- Section 126's UNKNOWN on Donnie's things is settled: they are moved and they carry the tipped mark. The bottle's fault is wider than the bottle: in the right hand's take of the quarters or the flare on 1c6baf8b the bottle sent away meets Donnie's roll, which is tipped in 89 of the 93, and Donnie's glass lies tipped in 49. On my list under the whiskey bottle, not mended. The four bottle rows on scratch read the bottle alone.
+- Section 126's first lean of the forecast for a tree holding both is now MEASURED (f0aca6de's 100 are the hand's push). The second (the pinch point within 182 mm of the bottle's middle wherever the hand's flat reaches it) stays STATED. The forecast's numbers stand as written; no trust is raised and no bar moves on it.
+- Section 125's added UNKNOWN on way 3 is closed: on f0aca6de the thumb's number rises near the bottle's move and is 0 at the hold; the hand is not up at the hold in any of the 100.
+
+**Limits.** As section 127 said, and the one above on the asking. "Tipped" is the table's mark alone. Nothing named, offered or laid. No mend is opened.
