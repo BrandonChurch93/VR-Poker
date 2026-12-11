@@ -1,0 +1,66 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/named_shapes_moves_in_a_box_of_rest_places.py",
+ "firstLine": "A READ OF A FILE BY ITS POINTS: it calls nothing MET. Rest places in the head's own frame; not what a seat draws.",
+ "head": {
+  "file": "w7.j3.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+  "points": 12499,
+  "fitted": true,
+  "shapes": 67
+ },
+ "boxMm": {
+  "x": [
+   -60.0,
+   60.0
+  ],
+  "y": [
+   -115.0,
+   -60.0
+  ]
+ },
+ "pointsAtRestInTheBox": 1797,
+ "shapes": {
+  "eyeBlinkLeft": {
+   "pointsMovedOver0_001Mm": 1468,
+   "ofThoseInTheBox": 0,
+   "largestMoveInTheBoxMm": 0.0,
+   "largestMoveMm": 12.18,
+   "lowestRestYOfAPointMovedOver0_01Mm": -22.1
+  },
+  "eyeLookDownLeft": {
+   "pointsMovedOver0_001Mm": 1373,
+   "ofThoseInTheBox": 0,
+   "largestMoveInTheBoxMm": 0.0,
+   "largestMoveMm": 12.07,
+   "lowestRestYOfAPointMovedOver0_01Mm": -26.0
+  },
+  "eyeLookOutLeft": {
+   "pointsMovedOver0_001Mm": 1263,
+   "ofThoseInTheBox": 0,
+   "largestMoveInTheBoxMm": 0.0,
+   "largestMoveMm": 4.496,
+   "lowestRestYOfAPointMovedOver0_01Mm": -27.5
+  },
+  "eyeBlinkRight": {
+   "pointsMovedOver0_001Mm": 1536,
+   "ofThoseInTheBox": 0,
+   "largestMoveInTheBoxMm": 0.0,
+   "largestMoveMm": 12.665,
+   "lowestRestYOfAPointMovedOver0_01Mm": -23.1
+  },
+  "eyeLookDownRight": {
+   "pointsMovedOver0_001Mm": 1439,
+   "ofThoseInTheBox": 0,
+   "largestMoveInTheBoxMm": 0.0,
+   "largestMoveMm": 10.143,
+   "lowestRestYOfAPointMovedOver0_01Mm": -29.3
+  },
+  "eyeLookInRight": {
+   "pointsMovedOver0_001Mm": 1300,
+   "ofThoseInTheBox": 0,
+   "largestMoveInTheBoxMm": 0.0,
+   "largestMoveMm": 4.335,
+   "lowestRestYOfAPointMovedOver0_01Mm": -32.3
+  }
+ }
+}

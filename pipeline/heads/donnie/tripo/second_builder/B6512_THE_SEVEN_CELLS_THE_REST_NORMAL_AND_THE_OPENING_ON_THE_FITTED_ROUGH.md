@@ -1232,3 +1232,31 @@ those six eye shapes, the same four files, the same box:
 - W2: the largest move in the box is under 0.5 mm in all 24.
 - W3: the tool's sum of largest move times the weight above, over
   the six, is under 0.2 mm on each file (4 cells).
+
+## The run: the six eye shapes move no point in the mouth's box (3:22 PM MT)
+
+A READ OF FILES BY THEIR POINTS, all four FITTED; nothing called
+MET; no row run. Reader at 93b75c832, unchanged. Not read against
+his records (the reader is mine; the six names are from his).
+Records: b6437/b6512_eye_shapes_moves_in_the_mouths_box_*.json
+(four). MEASURED, in the order eyeBlinkLeft, eyeLookDownLeft,
+eyeLookOutLeft, eyeBlinkRight, eyeLookDownRight, eyeLookInRight:
+
+| file | moved over 0.001 mm on the head | of those in the box | lowest rest y of a point moved over 0.01 mm |
+|---|---|---|---|
+| copy of the join's film db9ba1f1 | 1,468, 1,373, 1,263, 1,536, 1,439, 1,300 | 0, 0, 0, 0, 0, 0 | -22.1, -26.0, -27.5, -23.1, -29.3, -32.3 |
+| 2da45963 | the same six | 0 in each | the same six |
+| his base film 1b847a62 | the same six | 0 in each | the same six |
+| copy of the join's rough 6d6ee6fb | 700, 508, 448, 713, 535, 454 | 0, 0, 0, 0, 0, 0 | -21.0, -24.8, -29.7, -20.0, -30.6, -30.6 |
+
+Forecast against it: W1 MISSED in all 24 cells (I forecast moves
+in the box from the brows' miss; there are none). W2 HELD, W3
+HELD (0.0 in each). Sum of the paper's forecasts now, by a
+tool's adding: 53 cells, 18 not held, 1 not judged.
+
+So, IF his draw's other six weights are his record's six eye
+names (UNKNOWN), the ring's places at his draw's 18 weights stand
+within the brows' bound of my records' "the laugh's peak" face:
+0.349 mm on the films, 0.341 mm on the join's rough. A bound from
+whole-box largest moves, not a read of the ring's own points; it
+calls nothing MET and lays nothing beside his px.
