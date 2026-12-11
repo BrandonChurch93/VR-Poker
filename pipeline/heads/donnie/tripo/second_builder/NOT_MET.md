@@ -4642,7 +4642,7 @@ The three factors beside QH5 (all counts in memory; none red on a bar):
 | the 8 times 0.5 | 737; 2.81 | 538; 1,097; 2,147; 3,200 | 482; 1,210; 1,903; 3,337 | 1,593 / 1,050; 3,115 / 2,589; 1,488 / 1,070; 2,821 / 2,625 |
 | the 8 times 0.25 | 779; 2.99 | 544; 1,099; 2,164; 3,195 | 482; 1,208; 1,911; 3,321 | 1,574 / 808; 3,021 / 1,612; 1,449 / 804; 2,685 / 1,709 |
 
-Read of it: as the factor falls the px from his fall (at 13.3: 3,215; 2,589; 1,612) and the px toward his fall less
+Read of it: as the factor falls the px from his fall (at 13.3: 3,215; 2,589; 1,612) and the px toward his move little
 (3,074; 3,115; 3,021), while bar 1 loses room (over 2 mm 712; 737; 779; greatest 2.81; 2.81; 2.99 against 3.00) and
 the cells of ours nearer rise toward their bars (26.3: 531; 538; 544 against 554). At times 0.25 two bars stand with
 room 0.01 mm and 0 px. What a reader sees at 1x: UNKNOWN. No file written; nothing built; the ONE build unspent; no bar

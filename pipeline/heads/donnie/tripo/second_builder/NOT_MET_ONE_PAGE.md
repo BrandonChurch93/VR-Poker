@@ -87,6 +87,13 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    3894, 4222; QH4 7). Those 4 shortened again (6:56 PM, job 1174): times 0.25 RED on bar 5 (483 against 482); times
    0.75 and 0.5 meet the five bars by count but take cells toward the bars (13.3 ours 2,152 and 2,157 against 2,149)
    while px from his at 13.3 fall (2,381 and 2,132 against 2,569). No new rule worded; QH5 stands as worded.
+   A LIMIT said (7:05 PM): QH5's 7 points were a list by nearness in the picture, not by the corner that moves the px.
+   Rule QH6 WORDED beside QH5 (7:31 PM; jobs 1176 to 1180): QH4, then the 8 places that by the carrying corner take more px
+   from his in all four reads (2509, 2550, 3909, 4124, 4134, 4179, 4222, 4247) times 0.5. By the counts all five bars
+   are met (over 3 mm 0; over 2 mm 737; 2.81 mm; move 1.419 mm; cells 538; 1,097; 2,147; 3,200; mirrored 482 AT its
+   bar; 1,210; 1,903; 3,337); in the box at 13.3 px from his 2,589 and 2,625 (QH5 3,030 and 3,039). The writer without
+   --out: 297 bytes would differ. Its steps' job is written and NOT RUN. Which of QH5 and QH6, if either, is built is
+   the lead's. A count, not a file; what a reader sees: UNKNOWN. Nothing built; the ONE build unspent; no bar moved.
 5. FILM EARS. 12 and 8 of his points over 3 mm, greatest 3.41 mm. Rule R by the count: 1 turned over, 2 newly against normals,
    greatest move 1.502 against 1.00 mm, seat red at his left by 1 and 12 px (4:25 AM). A build: rule R on 24 points. Risk: film
    bytes change; a turned triangle.

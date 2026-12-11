@@ -206,3 +206,42 @@ for bit; the 7 are shortened from the float32 values; greatest move 1.419 mm, me
 number of the table above stands (job 1172). The scratch writer WITHOUT --out says: rows 36, bytes that would differ 298,
 the accessor's min and max stay; no file written. The job for steps 1 and 2 of QH5 is written and NOT RUN; it stops
 without the lead's word. (The counts of 6:13 and 6:21 PM stood on moves within 0.0000075 mm of these: NOT_MET.md, 6:23 PM.)
+
+## Added 7:31 PM MT, Dec 10: rule QH6 WORDED beside QH5 (its forecast by counts meets all five bars). No build before a ruling
+
+A LIMIT said first: QH5's 7 points were a list "by point" of a reader that gives a px to the moved point NEAREST IT IN
+THE PICTURE, not to the corner whose move changes the px. A new reader
+(`hairline_px_from_his_by_the_corner_that_carries_them.py`, job 1176) gives each changed px to the corner of its front
+triangle that changes its depth most. By it, two of QH5's 7 points (2578, 3905) carry 0 px, and four places QH5 did
+not shorten (2509, 3909, 4134, 4247) take more px from his than toward in all four seat reads.
+
+Rule QH6 (one pass; the list not counted again): QH4, then the moves of the 8 places that by the carrying corner take
+more px from his than toward in all four seat reads of QH4 (job 1177: 2509, 2550, 3909, 4124, 4134, 4179, 4222, 4247)
+times 0.5. Its record: `qh4/hairline_qh6_float32.json` (sha256 e1abe646…; byte for byte
+`qh4/hairline_qh4_the_8_carrying_places_times_0p5_float32.json`): 36 points, 28 keep QH4's float32 place bit for bit;
+greatest move 1.419 mm, mean 0.604 mm. The writer without --out: 36 rows, 297 bytes would differ, the accessor's min
+and max stay; no file written.
+
+MEASURED as counts in memory (job 1178; not a file), QH5 in brackets; seat reads 26.3; 13.3; 26.3 mirrored; 13.3
+mirrored:
+- Bar 1: over 3 mm 0 (0); over 2 mm 737 (714); greatest 2.81 mm (2.81). Bars 2 and 3: all 0; greatest move 1.419 mm.
+- Bar 4: 538; 1,097; 2,147; 3,200 (538; 1,092; 2,149; 3,179) against 554; 1,187; 2,209; 3,366.
+- Bar 5: 482; 1,210; 1,903; 3,337 (482; 1,197; 1,905; 3,287) against 482; 1,281; 1,921; 3,488.
+- In the box over 0.25 mm, toward / from his (two parts summed by me): 1,593 / 1,050; 3,115 / 2,589; 1,488 / 1,070;
+  2,821 / 2,625 (1,625 / 1,167; 3,217 / 3,030; 1,527 / 1,194; 2,925 / 3,039).
+- Above the brows over 0.25 mm: 1,230 / 1,067; 1,469 / 2,295; 1,151 / 1,022; 1,435 / 2,326 (1,258 / 1,144;
+  1,564 / 2,569; 1,186 / 1,135; 1,545 / 2,700).
+- Places with more px from his than toward in all four reads, by the carrying corner: 4 (2509, 2550, 4179, 4222); QH5: 8.
+
+Counted beside it (jobs 1179, 1180; none red on a bar): the 8 times 0.75 (over 2 mm 712; 2.81 mm; cells 531; 1,094;
+2,141; 3,192; mirrored 481; 1,213; 1,895; 3,345; in the box from his at 13.3 3,215 and 3,227) and times 0.25 (779;
+2.99 mm against 3.00; 544; 1,099; 2,164; 3,195; mirrored 482; 1,208; 1,911; 3,321; from his 1,612 and 1,709). As the
+factor falls the px from his fall, the px toward his move little (at 13.3: 3,074; 3,115; 3,021), and bar 1 and the
+cells of ours nearer lose room.
+
+What QH6 risks: the mirrored 26.3 cell stands AT its bar (482, room 0), as in QH5; his nearer cells stand higher than
+QH5's (under their bars); his points over 2 mm 737 against 714; above the brows at 13.3 the px from his still outnumber
+those toward (2,295 against 1,469); float32 and the page's fit can differ from a count by a px; what a reader sees at
+1x is UNKNOWN. QH5 and QH6 are both worded; which, if either, is built is the lead's. The steps' job for QH6 is written
+and NOT RUN (`job_hairline_qh6_steps_1_and_2_the_write_and_the_five_bars_NOT_RUN_WITHOUT_THE_LEADS_WORD.sh`; without
+its argument it stops with exit 2 and writes nothing: tried). Nothing built; the ONE build unspent; no bar moved.
