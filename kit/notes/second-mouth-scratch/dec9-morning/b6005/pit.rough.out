@@ -1,6 +1,6 @@
 rough. the eye: laughHold_k60 at 26.3. second file against the first: points 6785 and 6785, triangles 11840 and 11840; points that differ at rest: [6714]; the triangles' lists the same: True
-first file: the loop: 37 skin points with a copy in the piece (35 copies). the corners: the picture's right, point 2850 at px 909.9, 531.1; the picture's left, point 2808 at px 759.0, 547.0
-second file: the loop: 37 skin points with a copy in the piece (35 copies). the corners: the picture's right, point 2850 at px 909.9, 531.1; the picture's left, point 2808 at px 759.0, 547.0
+first file: the loop: 37 skin points with a copy in the piece (35 copies, of them 0 off the skin at rest, found by their place in the file after the piece's own 43 part-5 points). the corners: the picture's right, point 2850 at px 909.9, 531.1; the picture's left, point 2808 at px 759.0, 547.0
+second file: the loop: 37 skin points with a copy in the piece (35 copies, of them 0 off the skin at rest, found by their place in the file after the piece's own 43 part-5 points). the corners: the picture's right, point 2850 at px 909.9, 531.1; the picture's left, point 2808 at px 759.0, 547.0
 
 THE PICTURE'S RIGHT corner, rough: the box (from the first file's corner) x 904 to 913, y 530 to 535 (60 px)
   first file: px by the head draw's nearest triangle at the px's middle: skin 60; under Lum 40: 8 px; of them on the piece: 0 (mean Lum 0.0); the box's least Lum 1.1

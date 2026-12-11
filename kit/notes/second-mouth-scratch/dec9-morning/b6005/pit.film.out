@@ -1,0 +1,169 @@
+film. the eye: laughHold_k60 at 26.3. second file against the first: points 12499 and 12499, triangles 22333 and 22333; points that differ at rest: []; the triangles' lists the same: True
+first file: the loop: 80 skin points with a copy in the piece (81 copies, of them 6 off the skin at rest, found by their place in the file after the piece's own 241 part-5 points). the corners: the picture's right, point 2342 at px 912.1, 540.5; the picture's left, point 1705 at px 762.1, 545.9
+second file: the loop: 80 skin points with a copy in the piece (81 copies, of them 6 off the skin at rest, found by their place in the file after the piece's own 241 part-5 points). the corners: the picture's right, point 2342 at px 912.1, 540.5; the picture's left, point 1705 at px 762.1, 545.9
+
+THE PICTURE'S RIGHT corner, film: the box (from the first file's corner) x 906 to 915, y 540 to 545 (60 px)
+  first file: px by the head draw's nearest triangle at the px's middle: hollow 39, skin 21; under Lum 40: 40 px; of them on the piece: 38 (mean Lum 21.0); the box's least Lum 7.5
+     906,540 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     907,540 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     908,540 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     909,540 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.179 m from the eye; of 64 places: 21965: 64
+     910,540 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.179 m from the eye; of 64 places: 21965: 63; 22205: 1
+     911,540 Lum 12.3: triangle 22332 (hollow, the band (1 corner on a copy)), 1.157 m from the eye; of 64 places: 22332: 32; 22204: 14; 21965: 10; 22205: 5; 10281: 3
+     906,541 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     907,541 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     908,541 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     909,541 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     910,541 Lum 23.3: triangle 21965 (hollow, the piece's own), 1.179 m from the eye; of 64 places: 21965: 57; 22332: 7
+     911,541 Lum 9.1: triangle 22332 (hollow, the band (1 corner on a copy)), 1.156 m from the eye; of 64 places: 22332: 48; 22331: 16
+     912,541 Lum 28.8: triangle 10326 (skin), 1.155 m from the eye; of 64 places: 22330: 16; 10297: 11; 10326: 10; 22331: 10; 10325: 5; 10296: 4; 10298: 3; 10323: 3; 10324: 2
+     906,542 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     907,542 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     908,542 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     909,542 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     910,542 Lum 20.3: triangle 21965 (hollow, the piece's own), 1.179 m from the eye; of 64 places: 21965: 36; 22332: 28
+     911,542 Lum 7.5: triangle 22331 (hollow, the band (2 corners on a copy)), 1.156 m from the eye; of 64 places: 22331: 25; 22332: 22; 22330: 17
+     912,542 Lum 12.0: triangle 22330 (hollow, the band (2 corners on a copy)), 1.155 m from the eye; of 64 places: 22330: 63; 10323: 1
+     906,543 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.182 m from the eye; of 64 places: 21965: 64
+     907,543 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     908,543 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     909,543 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     910,543 Lum 15.9: triangle 22332 (hollow, the band (1 corner on a copy)), 1.157 m from the eye; of 64 places: 22332: 42; 21965: 17; 22331: 5
+     911,543 Lum 9.1: triangle 22330 (hollow, the band (2 corners on a copy)), 1.155 m from the eye; of 64 places: 22330: 44; 22331: 18; 22332: 2
+     912,543 Lum 18.7: triangle 22330 (hollow, the band (2 corners on a copy)), 1.155 m from the eye; of 64 places: 22330: 55; 22329: 9
+     906,544 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.182 m from the eye; of 64 places: 21965: 64
+     907,544 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     908,544 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 63; 22058: 1
+     909,544 Lum 23.5: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 35; 22058: 24; 22332: 5
+     910,544 Lum 10.9: triangle 22332 (hollow, the band (1 corner on a copy)), 1.157 m from the eye; of 64 places: 22332: 36; 22331: 19; 22330: 8; 21965: 1
+     911,544 Lum 14.6: triangle 22330 (hollow, the band (2 corners on a copy)), 1.155 m from the eye; of 64 places: 22330: 63; 22331: 1
+     906,545 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.182 m from the eye; of 64 places: 21965: 64
+     907,545 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 51; 22058: 13
+     908,545 Lum 24.3: triangle 22058 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 22058: 52; 21965: 12
+     909,545 Lum 21.3: triangle 22058 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 22058: 39; 22332: 25
+     910,545 Lum 10.9: triangle 22330 (hollow, the band (2 corners on a copy)), 1.156 m from the eye; of 64 places: 22330: 35; 22331: 18; 22332: 11
+     911,545 Lum 28.8: triangle 22330 (hollow, the band (2 corners on a copy)), 1.155 m from the eye; of 64 places: 22330: 46; 22329: 12; 10729: 4; 10727: 1; 10730: 1
+     913,545 Lum 33.5: triangle 10397 (skin), 1.157 m from the eye; of 64 places: 10397: 57; 10412: 7
+     triangle 21965: 25 dark px; points [12273, 12322, 12321], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+     triangle 22330: 6 dark px; points [12456, 12455, 12224], _PART [5, 5, 5], on a copy [1, 1, 0]; hollow, the band (2 corners on a copy); holds a point that differs: False
+     triangle 22332: 4 dark px; points [12454, 12177, 12224], _PART [5, 5, 5], on a copy [1, 0, 0]; hollow, the band (1 corner on a copy); holds a point that differs: False
+     triangle 22058: 2 dark px; points [12320, 12273, 12321], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+     triangle 10326: 1 dark px; points [2221, 2104, 2156], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+     triangle 22331: 1 dark px; points [12455, 12454, 12224], _PART [5, 5, 5], on a copy [1, 1, 0]; hollow, the band (2 corners on a copy); holds a point that differs: False
+     triangle 10397: 1 dark px; points [1900, 1833, 1976], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+  second file: px by the head draw's nearest triangle at the px's middle: hollow 39, skin 21; under Lum 40: 40 px; of them on the piece: 38 (mean Lum 21.0); the box's least Lum 7.5
+     906,540 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     907,540 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     908,540 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     909,540 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.179 m from the eye; of 64 places: 21965: 64
+     910,540 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.179 m from the eye; of 64 places: 21965: 63; 22205: 1
+     911,540 Lum 12.3: triangle 22332 (hollow, the band (1 corner on a copy)), 1.157 m from the eye; of 64 places: 22332: 32; 22204: 14; 21965: 10; 22205: 5; 10281: 3
+     906,541 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     907,541 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     908,541 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     909,541 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     910,541 Lum 23.3: triangle 21965 (hollow, the piece's own), 1.179 m from the eye; of 64 places: 21965: 57; 22332: 7
+     911,541 Lum 9.1: triangle 22332 (hollow, the band (1 corner on a copy)), 1.156 m from the eye; of 64 places: 22332: 48; 22331: 16
+     912,541 Lum 28.8: triangle 10326 (skin), 1.155 m from the eye; of 64 places: 22330: 16; 10297: 11; 10326: 10; 22331: 10; 10325: 5; 10296: 4; 10298: 3; 10323: 3; 10324: 2
+     906,542 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     907,542 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     908,542 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     909,542 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     910,542 Lum 20.3: triangle 21965 (hollow, the piece's own), 1.179 m from the eye; of 64 places: 21965: 36; 22332: 28
+     911,542 Lum 7.5: triangle 22331 (hollow, the band (2 corners on a copy)), 1.156 m from the eye; of 64 places: 22331: 25; 22332: 22; 22330: 17
+     912,542 Lum 12.0: triangle 22330 (hollow, the band (2 corners on a copy)), 1.155 m from the eye; of 64 places: 22330: 63; 10323: 1
+     906,543 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.182 m from the eye; of 64 places: 21965: 64
+     907,543 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     908,543 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     909,543 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 64
+     910,543 Lum 15.9: triangle 22332 (hollow, the band (1 corner on a copy)), 1.157 m from the eye; of 64 places: 22332: 42; 21965: 17; 22331: 5
+     911,543 Lum 9.1: triangle 22330 (hollow, the band (2 corners on a copy)), 1.155 m from the eye; of 64 places: 22330: 44; 22331: 18; 22332: 2
+     912,543 Lum 18.7: triangle 22330 (hollow, the band (2 corners on a copy)), 1.155 m from the eye; of 64 places: 22330: 55; 22329: 9
+     906,544 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.182 m from the eye; of 64 places: 21965: 64
+     907,544 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 64
+     908,544 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 63; 22058: 1
+     909,544 Lum 23.5: triangle 21965 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 21965: 35; 22058: 24; 22332: 5
+     910,544 Lum 10.9: triangle 22332 (hollow, the band (1 corner on a copy)), 1.157 m from the eye; of 64 places: 22332: 36; 22331: 19; 22330: 8; 21965: 1
+     911,544 Lum 14.6: triangle 22330 (hollow, the band (2 corners on a copy)), 1.155 m from the eye; of 64 places: 22330: 63; 22331: 1
+     906,545 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.182 m from the eye; of 64 places: 21965: 64
+     907,545 Lum 24.3: triangle 21965 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 21965: 51; 22058: 13
+     908,545 Lum 24.3: triangle 22058 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 22058: 52; 21965: 12
+     909,545 Lum 21.3: triangle 22058 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 22058: 39; 22332: 25
+     910,545 Lum 10.9: triangle 22330 (hollow, the band (2 corners on a copy)), 1.156 m from the eye; of 64 places: 22330: 35; 22331: 18; 22332: 11
+     911,545 Lum 28.8: triangle 22330 (hollow, the band (2 corners on a copy)), 1.155 m from the eye; of 64 places: 22330: 46; 22329: 12; 10729: 4; 10727: 1; 10730: 1
+     913,545 Lum 33.5: triangle 10397 (skin), 1.157 m from the eye; of 64 places: 10397: 57; 10412: 7
+     triangle 21965: 25 dark px; points [12273, 12322, 12321], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+     triangle 22330: 6 dark px; points [12456, 12455, 12224], _PART [5, 5, 5], on a copy [1, 1, 0]; hollow, the band (2 corners on a copy); holds a point that differs: False
+     triangle 22332: 4 dark px; points [12454, 12177, 12224], _PART [5, 5, 5], on a copy [1, 0, 0]; hollow, the band (1 corner on a copy); holds a point that differs: False
+     triangle 22058: 2 dark px; points [12320, 12273, 12321], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+     triangle 10326: 1 dark px; points [2221, 2104, 2156], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+     triangle 22331: 1 dark px; points [12455, 12454, 12224], _PART [5, 5, 5], on a copy [1, 1, 0]; hollow, the band (2 corners on a copy); holds a point that differs: False
+     triangle 10397: 1 dark px; points [1900, 1833, 1976], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+  the second file against the first, px by px in this box: 0 px change their triangle or their Lum
+
+THE PICTURE'S LEFT corner, film: the box (from the first file's corner) x 759 to 768, y 545 to 550 (60 px)
+  first file: px by the head draw's nearest triangle at the px's middle: hollow 30, skin 30; under Lum 40: 27 px; of them on the piece: 27 (mean Lum 25.6); the box's least Lum 15.6
+     762,545 Lum 15.6: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 60; 9893: 3; 10221: 1
+     763,545 Lum 21.6: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 64
+     764,545 Lum 24.6: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 64
+     765,545 Lum 24.9: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 38; 22010: 26
+     766,545 Lum 26.4: triangle 22010 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22010: 64
+     767,545 Lum 26.6: triangle 22011 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22011: 40; 22010: 24
+     768,545 Lum 26.4: triangle 22011 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22011: 64
+     763,546 Lum 22.8: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 64
+     764,546 Lum 25.1: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 64
+     765,546 Lum 25.6: triangle 22013 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22270: 29; 22010: 20; 22013: 15
+     766,546 Lum 26.6: triangle 22010 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22010: 60; 22013: 4
+     767,546 Lum 26.6: triangle 22010 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22010: 60; 22011: 4
+     768,546 Lum 26.6: triangle 22011 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22011: 57; 22010: 7
+     764,547 Lum 25.0: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 64
+     765,547 Lum 25.6: triangle 22013 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22013: 45; 22270: 19
+     766,547 Lum 26.6: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 60; 22010: 4
+     767,547 Lum 26.6: triangle 22010 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22010: 36; 22013: 28
+     768,547 Lum 26.6: triangle 22010 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22010: 44; 22011: 19; 22013: 1
+     765,548 Lum 26.6: triangle 22013 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22013: 55; 22270: 9
+     766,548 Lum 26.6: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 64
+     767,548 Lum 26.6: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 64
+     768,548 Lum 26.6: triangle 22013 (hollow, the piece's own), 1.188 m from the eye; of 64 places: 22013: 55; 22010: 9
+     766,549 Lum 26.7: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 64
+     767,549 Lum 26.7: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 64
+     768,549 Lum 26.7: triangle 22013 (hollow, the piece's own), 1.188 m from the eye; of 64 places: 22013: 64
+     767,550 Lum 26.7: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 64
+     768,550 Lum 26.7: triangle 22013 (hollow, the piece's own), 1.188 m from the eye; of 64 places: 22013: 64
+     triangle 22013: 12 dark px; points [12297, 12346, 12345], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+     triangle 22270: 7 dark px; points [12493, 12202, 12201], _PART [5, 5, 5], on a copy [1, 0, 0]; hollow, the band (1 corner on a copy); holds a point that differs: False
+     triangle 22010: 5 dark px; points [12296, 12297, 12345], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+     triangle 22011: 3 dark px; points [12296, 12345, 12344], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+  second file: px by the head draw's nearest triangle at the px's middle: hollow 30, skin 30; under Lum 40: 27 px; of them on the piece: 27 (mean Lum 25.6); the box's least Lum 15.6
+     762,545 Lum 15.6: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 60; 9893: 3; 10221: 1
+     763,545 Lum 21.6: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 64
+     764,545 Lum 24.6: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 64
+     765,545 Lum 24.9: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 38; 22010: 26
+     766,545 Lum 26.4: triangle 22010 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22010: 64
+     767,545 Lum 26.6: triangle 22011 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22011: 40; 22010: 24
+     768,545 Lum 26.4: triangle 22011 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22011: 64
+     763,546 Lum 22.8: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 64
+     764,546 Lum 25.1: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 64
+     765,546 Lum 25.6: triangle 22013 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22270: 29; 22010: 20; 22013: 15
+     766,546 Lum 26.6: triangle 22010 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22010: 60; 22013: 4
+     767,546 Lum 26.6: triangle 22010 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22010: 60; 22011: 4
+     768,546 Lum 26.6: triangle 22011 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22011: 57; 22010: 7
+     764,547 Lum 25.0: triangle 22270 (hollow, the band (1 corner on a copy)), 1.162 m from the eye; of 64 places: 22270: 64
+     765,547 Lum 25.6: triangle 22013 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22013: 45; 22270: 19
+     766,547 Lum 26.6: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 60; 22010: 4
+     767,547 Lum 26.6: triangle 22010 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22010: 36; 22013: 28
+     768,547 Lum 26.6: triangle 22010 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22010: 44; 22011: 19; 22013: 1
+     765,548 Lum 26.6: triangle 22013 (hollow, the piece's own), 1.186 m from the eye; of 64 places: 22013: 55; 22270: 9
+     766,548 Lum 26.6: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 64
+     767,548 Lum 26.6: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 64
+     768,548 Lum 26.6: triangle 22013 (hollow, the piece's own), 1.188 m from the eye; of 64 places: 22013: 55; 22010: 9
+     766,549 Lum 26.7: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 64
+     767,549 Lum 26.7: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 64
+     768,549 Lum 26.7: triangle 22013 (hollow, the piece's own), 1.188 m from the eye; of 64 places: 22013: 64
+     767,550 Lum 26.7: triangle 22013 (hollow, the piece's own), 1.187 m from the eye; of 64 places: 22013: 64
+     768,550 Lum 26.7: triangle 22013 (hollow, the piece's own), 1.188 m from the eye; of 64 places: 22013: 64
+     triangle 22013: 12 dark px; points [12297, 12346, 12345], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+     triangle 22270: 7 dark px; points [12493, 12202, 12201], _PART [5, 5, 5], on a copy [1, 0, 0]; hollow, the band (1 corner on a copy); holds a point that differs: False
+     triangle 22010: 5 dark px; points [12296, 12297, 12345], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+     triangle 22011: 3 dark px; points [12296, 12345, 12344], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+  the second file against the first, px by px in this box: 0 px change their triangle or their Lum
