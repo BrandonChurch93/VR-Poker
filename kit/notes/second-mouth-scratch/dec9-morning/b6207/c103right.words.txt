@@ -1,0 +1,8 @@
+c103right, WORDS AND FORECAST, written 6:19:48 AM MT Dec 11 (clock read), before the run. A read at rest of c103's kept print.
+MY SLIP, said first: the "y 115 of the box" in Mail 445 item 8 came from a few lines typed into the shell at about 6:18 AM, not
+ pushed before they ran. This tool prints the same number again from a pushed file; if it differs, Mail 445 item 8 is wrong.
+WHAT: the outline's columns at its two ends at the cut of 127: px tall and mean Lum as lit, column by column.
+WHY: the gap paper says row 13 wants 9 to 17 px of the row's right end turned dark, "which px: UNKNOWN". This says how far those
+ columns stand over the row's rule of Lum 100.
+FORECAST: the lowest px at y 115. The 9 outermost columns at the right stand at a mean Lum of 80 to 125 each; the middle at 175 to 190.
+WHAT IT CANNOT SAY: the row's own px (Lum over 100 and green over 0.7 of red, grown from a seed) are not in the print px by px.
