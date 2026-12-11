@@ -1,0 +1,23 @@
+line16_point_note1.txt -- the forecast of line16_point_words.txt against the read, written 1:10:19 AM MT, Friday December 11, by
+/root/vince_head_second. The print: not_met_table.line16_point.print.txt (25 lines; 0.1 s, peak 46 MB, exit 0; clone status 0 lines
+after). Every number MEASURED by that print on the placed film (blob 4bcaaff2..., 9,989,532 B), read only. No make, no run of
+lip_shade.py, no draw, no test; no bar. No word on how anything reads to the eye.
+
+FORECAST AGAINST THE READ.
+ T1 (the bytes 157, 52, 44): HELD.
+ T2 (COLOR_0 of the head's mesh; the index NOT 5830): COLOR_0 of mesh "head" (accessor 14, 28,273 points): yes; the index IS 5830.
+    WRONG. It is the same index the list named on the film before: "lower four" did not move this point's number.
+ T3 (a neighbour at (13, 4, 4)): HELD: of the 6 other points of its 6 triangles, 5 hold (13, 4, 4) (indices 5529, 5530, 5801, 5816,
+    5831) and 1 holds (157, 52, 44) (27805, at 0.49 mm).
+ T4 (422 points at (13, 4, 4)): 393. WRONG, and the error is in my forecast's reading of partD: partD's 422 is the count of points
+    lip_shade.py's colour change touches of BOTH kinds, 393 at (13, 4, 4) and 29 at (20, 20, 20) (its own line "set back ... 393 ...
+    29"); 393 is what the file holds, as partD has it.
+
+WHAT IT MEASURES. Line 16's one point on the placed film is point 5830 of the head's mesh, at -5.57, -105.89, +55.99 thousandths in
+the file's axes, alone at its place (no twin), colour (157, 52, 44): a point of the skin's own colour whose five of six neighbours are
+shaded (13, 4, 4), the nearest (5831) 0.52 mm away. Within 3.0 mm of it the mesh holds 15 points: 6 at (13, 4, 4), 2 at (10, 2, 2),
+1 at (20, 20, 20), 3 at (157, 52, 44), 3 at (255, 255, 255). partD's open word "which point it is today is not read here" is closed.
+
+WHAT IT DOES NOT SAY. Why the tree's lip_shade.py shades 5830 and the placed film does not (the tool's rule against the file's
+history; a read of lip_shade.py's text and of the commits that made the film: not made here). Whether the point shows from the seat:
+NOT read (no still counts it). The bar P2 is not moved: line 16 stays NOT MET on film by name, by one point; rough equal.
