@@ -1,0 +1,9 @@
+line9_msaa_note2.txt -- a dated correction beside line9_msaa_note1.txt, written 12:28:36 AM MT, Friday December 11, by /root/vince_head_second.
+Note 1 is not reworded; this stands beside it.
+
+A WRONG SUM OF MY OWN in note 1, under G2. It says of the 34 px of RIM that do not differ (pattern B): "25 hold 1 place inside and 9 hold
+2". Read again in the print's own lines (pattern B, "do NOT differ ... with 1 place, 2"): close rest 11 (7 and 4), seat rest 3 (3 and 0),
+close laugh 20 (11 and 9), seat laugh 0. The sums are 21 with 1 place and 13 with 2, not 25 and 9. The 34, the 35 and the 69 stand
+(26 + 7 + 34 + 2 = 69; 15 + 4 + 14 + 2 = 35; 11 + 3 + 20 + 0 = 34).
+Also under G3: the px named there are the px that differ beside the four on which the two patterns part; the two RIM sets part on other px
+too (RIM holds 24 and 26, 6 and 7, 31 and 34, 2 and 2 px under A and B), which note 1 does not say.
