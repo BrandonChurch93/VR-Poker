@@ -29,3 +29,12 @@ FORECAST, in numbers:
      from the missing rim or from the copies' making (13 of 22 controls), size UNKNOWN.
 WHAT WOULD SHOW ME WRONG: the zero stands still (under 0.01 px) on (C)'s value copies. Then the cause is not the
 zero, and I say NOT FOUND rather than name another by guess.
+
+## Added 05:59 MT, before two more reads of kept stills (no draw)
+Read so far: the tool's file, the kept prints, and one profile of (C) by hem_rows_g.py --prof as it is (control: last
+3 px 0.940, cuff 119.2, as the record has it). On (C) the fall is an even ramp: the blurred fall per half px is -4.99,
+-5.28, -5.33, -5.19, -4.80 over five lines, and the second difference the rule's curve divides by is 0.191.
+To say whether that is (C)'s alone I read the same profile on the two kept stills (A) film 400 left and (B) rough 833
+right, both read at 03:36 already, by the same file untouched, one process at a time.
+FORECAST: the second difference about the steepest line is over 0.5 on (A) and on (B) (over 2.6 times (C)'s), and
+the steepest line stands 0.3 or more per half px over the farther of its two neighbours on both.
