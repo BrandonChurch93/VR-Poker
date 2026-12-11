@@ -10,3 +10,6 @@ WHOSE, by the files' own lines (MEASURED by reading /tmp/l18/tool at wr2's commi
  make_piece.py lays the teeth (parts 1, 2), tongue (3), gums (4) and hollow (5): the first mouth's builder's (B5957 (5)).
  teeth_nodes.py takes the triangles all of part 1 or all of part 2 out of the head's draw into the draws teeth_upper, teeth_lower,
  shape unchanged: mine. fit_mouth.py lays the piece into the head by fit/donnie.json's knobs: mine.
+ADDED at 8:35:04 PM MT Dec 10, after dots10.raw, before any number of this part (t2_dots11.py; a print, no bar):
+ for the head's triangles named above, the same sides and least height in the head file at rest (no shape laid), in head-file mm
+ (the file's own unit times the scale printed), to say whether a triangle thin as posed is thin in the file or made thin by the pose.
