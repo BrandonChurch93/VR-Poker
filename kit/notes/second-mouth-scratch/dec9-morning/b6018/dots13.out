@@ -1,0 +1,88 @@
+Line 4, the far dots, rough, wr2 89529eaa: the read on the source's own grid, and the join. Written at 8:43:24 PM MT Dec 10. Disk 3235 MB.
+No make, no draw, no bar moved. Nothing carried, placed or named. No road is named.
+RED FIRST
+1. THE BAR IS NOT MET, by 3 px, on its second read: samples y turned over, 13 of 13 dots foretold, each with the colour its needed colour points
+   to, and 9 px foretold where no dot was drawn (the bar: 10 or more, 6 or fewer). I do not call it held. MEASURED: python3 t2_dots13.py.
+   dots9, the first read against the same bar: 9 of 13 and 11 px. Samples as written, this read: 1 of 13 and 20 px.
+2. THE JOIN, a print with no bar (python3 t2_dots14.py), samples y turned over: of the 9 px, 6 stand in the still's own list of px where the
+   piece shows (tick 71: 446,356 447,355 451,350; tick 100: 442,353; tick 125: 691,360 691,361): the piece was drawn there and my far-dots
+   file counted them under another clause than the dots. 3 do not (tick 100: 445,356 705,357 706,355): foretold, and nothing drawn over 8 in a channel.
+3. THE OTHER WAY ROUND, against the rule: the still's lists hold 56 px that my files call plain skin at all four samples; the rule foretells
+   19 of them (the 13 dots and the 6) and NOT 37. Of the 37, 19 lie in one patch at tick 71 (x 452 to 457, y 371 to 376) and 8 in one at
+   tick 100 (x 451 to 453, y 367 to 370), by his right corner; the others are single px. What draws those 37 is UNKNOWN to this read:
+   my laying of the opening's edge, or a thing the rule does not hold.
+4. What changed between dots9 and this read, ONE thing: the corners rounded to the source's 1/16 px grid (Chromium's build sets
+   SWIFTSHADER_LEGACY_PRECISION, BUILD.gn 62; VkConfig.hpp 101), with the source's own rule of cover on them. The four dots dots9 missed
+   (504,404 506,413 508,422 at tick 40 on lower teeth 224 at sample .625 .125; 502,454 at tick 100 on 11739) are foretold by it.
+5. UNKNOWN: whether I read the source's signs right (not run on that GL with the line changed); whether the far-dots run launches the chrome
+   whose revision I read or the headless shell beside it; a card's GL. If the depth's turned x is the software GL's alone, the 13 dots may be
+   the test GL's and no card's: a guess, not a read.
+6. TRUST: dots9's lines stand; the source rounds in 32-bit numbers, I in 64-bit; which skin triangle owns a sample stays to no grid;
+   a second read against a bar is weaker than a first; no road is called met on its number alone near a bar's edge (B6015 (5)).
+THE PRINT (t2_dots14.py; it holds t2_dots13.py's lines whole and the join's)
+tick 40: box x 428 to 693, y 305 to 465; triangles of the piece, of both parts and of the teeth, facing or not: 851; dots drawn 6
+      rounded: 0 of the 851 triangles have no area on the grid, 413 turn from the eye; skin planes of no area 0
+   samples as written: plain skin px in the box 41179; foretold 0 px; of the 6 dots foretold 0, not foretold 6; foretold where no dot was drawn 0
+      dots not foretold: 503,400 504,404 505,409 506,413 507,418 508,422
+      THE JOIN (a): of the 0 px foretold where no dot was drawn, IN the still's list of px where the piece shows 0: none; NOT in it 0: none
+      THE JOIN (b): the still's list holds 1655 px; 15 of them the files call plain skin at all four samples; foretold 0 of those; not foretold 15: 447,378 449,379 463,377 481,384 503,400 504,404 505,409 506,413 507,418 508,422 516,392 520,382 521,393 528,383 533,395
+      rounded: 0 of the 851 triangles have no area on the grid, 413 turn from the eye; skin planes of no area 0
+   samples y turned over: plain skin px in the box 41179; foretold 6 px; of the 6 dots foretold 6, not foretold 0; foretold where no dot was drawn 0
+      dot 503,400 foretold: teeth_lower triangle 225 (teeth_lower) at sample 0.875 0.625, 40.1 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 504,404 foretold: teeth_lower triangle 224 (teeth_lower) at sample 0.625 0.125, 37.6 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 505,409 foretold: teeth_lower triangle 225 (teeth_lower) at sample 0.875 0.625, 42.3 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 506,413 foretold: teeth_lower triangle 224 (teeth_lower) at sample 0.625 0.125, 38.1 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 507,418 foretold: teeth_lower triangle 225 (teeth_lower) at sample 0.875 0.625, 43.7 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 508,422 foretold: teeth_lower triangle 224 (teeth_lower) at sample 0.625 0.125, 37.4 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      THE JOIN (a): of the 0 px foretold where no dot was drawn, IN the still's list of px where the piece shows 0: none; NOT in it 0: none
+      THE JOIN (b): the still's list holds 1655 px; 9 of them the files call plain skin at all four samples; foretold 6 of those; not foretold 3: 459,377 463,377 643,378
+tick 71: box x 430 to 722, y 298 to 464; triangles of the piece, of both parts and of the teeth, facing or not: 851; dots drawn 1
+      rounded: 1 of the 851 triangles have no area on the grid, 407 turn from the eye; skin planes of no area 0
+   samples as written: plain skin px in the box 42368; foretold 8 px; of the 1 dots foretold 0, not foretold 1; foretold where no dot was drawn 8
+      dots not foretold: 448,358
+      foretold where no dot was drawn (the first 24): 440,368 by head 11817 (part 5); 443,365 by head 11812 (part 5); 447,355 by head 11810 (part 5); 448,354 by head 11810 (part 5); 452,349 by head 11810 (part 5); 453,348 by head 11810 (part 5); 455,376 by head 11817 (part 5); 457,377 by head 11817 (part 5)
+      THE JOIN (a): of the 8 px foretold where no dot was drawn, IN the still's list of px where the piece shows 1: 447,355; NOT in it 7: 440,368 443,365 448,354 452,349 453,348 455,376 457,377
+      THE JOIN (b): the still's list holds 6580 px; 39 of them the files call plain skin at all four samples; foretold 1 of those; not foretold 38: 446,356 448,358 451,350 452,373 453,372 453,373 454,365 454,372 454,373 454,374 455,371 455,372 455,373 455,374 455,375 456,372 456,373 456,374 456,375 457,373 457,374 457,375 457,376 459,377 461,378 465,379 469,380 473,381 477,382 481,383 508,392 516,395 520,366 530,367 539,401 540,368 543,402 549,403
+      rounded: 1 of the 851 triangles have no area on the grid, 407 turn from the eye; skin planes of no area 0
+   samples y turned over: plain skin px in the box 42365; foretold 4 px; of the 1 dots foretold 1, not foretold 0; foretold where no dot was drawn 3
+      dot 448,358 foretold: head triangle 11812 (part 5) at sample 0.875 0.625, 5.2 mm behind the skin there; the dot's needed colour points to part 5: the same
+      foretold where no dot was drawn (the first 24): 446,356 by head 11810 (part 5); 447,355 by head 11810 (part 5); 451,350 by head 11810 (part 5)
+      THE JOIN (a): of the 3 px foretold where no dot was drawn, IN the still's list of px where the piece shows 3: 446,356 447,355 451,350; NOT in it 0: none
+      THE JOIN (b): the still's list holds 6580 px; 26 of them the files call plain skin at all four samples; foretold 4 of those; not foretold 22: 452,373 453,372 453,373 454,372 454,373 454,374 455,371 455,372 455,373 455,374 455,375 456,372 456,373 456,374 456,375 457,373 457,374 457,375 457,376 549,403 588,369 680,377
+tick 100: box x 428 to 724, y 297 to 461; triangles of the piece, of both parts and of the teeth, facing or not: 851; dots drawn 4
+      rounded: 0 of the 851 triangles have no area on the grid, 396 turn from the eye; skin planes of no area 0
+   samples as written: plain skin px in the box 41537; foretold 7 px; of the 4 dots foretold 0, not foretold 4; foretold where no dot was drawn 7
+      dots not foretold: 618,424 502,454 511,455 520,456
+      foretold where no dot was drawn (the first 24): 443,352 by head 11810 (part 5); 445,355 by head 11811 (part 5); 445,356 by head 11812 (part 5); 535,458 by head 11739 (part 5); 615,428 by head 11590 (part 4); 705,357 by head 11836 (part 5); 706,355 by head 11837 (part 5)
+      THE JOIN (a): of the 7 px foretold where no dot was drawn, IN the still's list of px where the piece shows 0: none; NOT in it 7: 443,352 445,355 445,356 535,458 615,428 705,357 706,355
+      THE JOIN (b): the still's list holds 7455 px; 20 of them the files call plain skin at all four samples; foretold 0 of those; not foretold 20: 442,353 451,368 451,369 452,367 452,368 452,369 453,368 453,369 453,370 490,383 491,357 497,358 502,454 503,388 511,455 516,393 520,456 524,361 618,424 687,354
+      rounded: 0 of the 851 triangles have no area on the grid, 396 turn from the eye; skin planes of no area 0
+   samples y turned over: plain skin px in the box 41542; foretold 8 px; of the 4 dots foretold 4, not foretold 0; foretold where no dot was drawn 4
+      dot 618,424 foretold: head triangle 11590 (part 4) at sample 0.125 0.375, 33.3 mm behind the skin there; the dot's needed colour points to part 4: the same
+      dot 502,454 foretold: head triangle 11739 (part 5) at sample 0.875 0.625, 7.5 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dot 511,455 foretold: head triangle 11739 (part 5) at sample 0.875 0.625, 12.1 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dot 520,456 foretold: head triangle 11739 (part 5) at sample 0.875 0.625, 17.0 mm behind the skin there; the dot's needed colour points to part 5: the same
+      foretold where no dot was drawn (the first 24): 442,353 by head 11810 (part 5); 445,356 by head 11812 (part 5); 705,357 by head 11837 (part 5); 706,355 by head 11837 (part 5)
+      THE JOIN (a): of the 4 px foretold where no dot was drawn, IN the still's list of px where the piece shows 1: 442,353; NOT in it 3: 445,356 705,357 706,355
+      THE JOIN (b): the still's list holds 7455 px; 14 of them the files call plain skin at all four samples; foretold 5 of those; not foretold 9: 451,368 451,369 452,367 452,368 452,369 453,368 453,369 453,370 684,354
+tick 125: box x 444 to 712, y 302 to 459; triangles of the piece, of both parts and of the teeth, facing or not: 851; dots drawn 2
+      rounded: 0 of the 851 triangles have no area on the grid, 421 turn from the eye; skin planes of no area 0
+   samples as written: plain skin px in the box 42201; foretold 6 px; of the 2 dots foretold 1, not foretold 1; foretold where no dot was drawn 5
+      dot 690,365 foretold: head triangle 11837 (part 5) at sample 0.125 0.625, 3.4 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dots not foretold: 617,419
+      foretold where no dot was drawn (the first 24): 605,389 by teeth_upper 38 (teeth_upper); 614,423 by head 11590 (part 4); 619,416 by head 11590 (part 4); 689,369 by head 11837 (part 5); 691,360 by head 11837 (part 5)
+      THE JOIN (a): of the 5 px foretold where no dot was drawn, IN the still's list of px where the piece shows 1: 691,360; NOT in it 4: 605,389 614,423 619,416 689,369
+      THE JOIN (b): the still's list holds 304 px; 8 of them the files call plain skin at all four samples; foretold 2 of those; not foretold 6: 524,376 548,378 555,382 564,380 617,419 691,361
+      rounded: 0 of the 851 triangles have no area on the grid, 421 turn from the eye; skin planes of no area 0
+   samples y turned over: plain skin px in the box 42204; foretold 4 px; of the 2 dots foretold 2, not foretold 0; foretold where no dot was drawn 2
+      dot 690,365 foretold: head triangle 11837 (part 5) at sample 0.125 0.375, 3.8 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dot 617,419 foretold: head triangle 11590 (part 4) at sample 0.125 0.375, 40.4 mm behind the skin there; the dot's needed colour points to part 4: the same
+      foretold where no dot was drawn (the first 24): 691,360 by head 11838 (part 5); 691,361 by head 11837 (part 5)
+      THE JOIN (a): of the 2 px foretold where no dot was drawn, IN the still's list of px where the piece shows 2: 691,360 691,361; NOT in it 0: none
+      THE JOIN (b): the still's list holds 304 px; 7 of them the files call plain skin at all four samples; foretold 4 of those; not foretold 3: 524,376 564,380 609,376
+== THE COUNTS
+samples as written: dots foretold 1 of 13 (with the colour pointed to 1); foretold where no dot was drawn 20 -> the bar (10 or more, 6 or fewer, each colour the same): NOT MET
+samples y turned over: dots foretold 13 of 13 (with the colour pointed to 13); foretold where no dot was drawn 9 -> the bar (10 or more, 6 or fewer, each colour the same): NOT MET
+== THE JOIN, no bar
+samples as written: px foretold where no dot was drawn 20, of them in the still's list 2, not in it 18; the list's px on plain skin by the files 82, foretold 3, not foretold 79
+samples y turned over: px foretold where no dot was drawn 9, of them in the still's list 6, not in it 3; the list's px on plain skin by the files 56, foretold 19, not foretold 37
