@@ -228,3 +228,10 @@ hairline stays unspent, QH5 and QH6 worded and waiting on his choice; the film e
 by B6022 (a4ed93f6) and stays there, not placed, nothing MET by it (B6030 (3), B6151 (2)); the rim's push back is closed
 on paper and not made, the corner px NOT MET by name on the head's side (B6077 (3)); the rough ears stay as on 0ede6f9a,
 NOT MET by name, no rule worded (B5863 (1)). MEASURED now: the two head files on this branch read sha256 0ede6f9a and ecafd11e.
+
+Added 4:24 AM MT, Dec 11 (item 1, the rough's brows): the lead asked (B6162) for a line that holds what the 3 mm bars do not
+count; it is worded on paper at 8dc3a612c (seat px over 1 mm from his file either way not more than the standing rough reads:
+1,750 and 1,219 at 26.3; 6,789 and 4,771 at 13.3). MEASURED by a committed reader of the counts in memory: of the 12 and 12
+rule lines counted (H and N as first counted and at the shares 0.76 to 1.0) none meets bar 3, bar 4, bar 6's counted lines and that line together;
+no rule meets more than 2 of its 4 cells. By B6162 (5) the rule is CLOSED NOT MET ON PAPER; no build is made; the ONE scratch
+build stays unspent. The rough's brows stay NOT MET by name.

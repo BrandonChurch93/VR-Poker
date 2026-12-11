@@ -202,3 +202,34 @@ STATED plainly, so that no one reads more into the order than is there: these wo
 were counted and after I had summed them; I have seen what the shares read against these four numbers. The four numbers
 themselves are the standing file's and were not chosen from any trial's read. What comes next (B6162 (5)): a committed reader
 lays each share counted beside bar 3, bar 4, bar 6 and this line, MET or NOT MET, each with its number; I name no further share.
+
+## The shares beside bar 3, bar 4, bar 6 and the line over 1 mm: NO SHARE MEETS ALL FOUR; the rule closes NOT MET on paper (4:24 AM MT, Dec 11)
+By B6162 (5). MEASURED by `brow_shares_beside_bars_3_4_6_and_the_line_over_1_mm.py` (committed at 640c6f0ea before its numbers
+were sent; a reader of the reports of jobs 1231 and 1232; counts in memory on the standing rough; nothing built), report
+`brow_shares_beside_bars_3_4_6_and_the_line_over_1_mm_jobs_1231_1232.json`. Numbers are his left, his right. Bar 6 is read by
+its counted lines alone (his nearer over 3 mm at 26.3; ours nearer over 3 mm at 26.3; 13.3); its px over 8 are not read.
+The line: 26.3 not more than 1,750 and 1,219; 13.3 not more than 6,789 and 4,771.
+
+| rule N at share (cap) | bar 3 (790, 448) | bar 4 (0; 3.00 mm) | bar 6, 26.3 his nearer (986, 603); ours nearer | the line, 26.3; 13.3 | cells of the line met | all four |
+|---|---|---|---|---|---|---|
+| 0.77 (2.99) | 792, 450 NOT MET | 0; 2.99 MET | 598, 462; 0, 0; 0, 0 MET | 1,761, 1,275; 7,001, 5,044 NOT MET | 0 of 4 | NOT MET |
+| 0.78 (2.99) | 787, 448 MET | 0; 2.99 MET | 594, 460; 0, 0; 0, 0 MET | 1,759, 1,280; 6,985, 5,058 NOT MET | 0 of 4 | NOT MET |
+| 0.8 (2.99) | 780, 444 MET | 0; 2.99 MET | 583, 457; 0, 0; 0, 0 MET | 1,743, 1,288; 6,932, 5,071 NOT MET | 1 of 4 | NOT MET |
+| 0.8 (3.00) | 779, 444 MET | 0; 3.0 MET (AT it) | 583, 457; 0, 0; 0, 0 MET | 1,743, 1,288; 6,931, 5,071 NOT MET | 1 of 4 | NOT MET |
+| 1.0 (3.00) | 705, 423 MET | 0; 3.0 MET (AT it) | 525, 433; 0, 0; 0, 0 MET | 1,694, 1,300; 6,723, 5,118 NOT MET | 2 of 4 | NOT MET |
+
+Every rule in the two reports (H and N as first counted, and each at 0.76, 0.77, 0.78, 0.79, 0.8, 0.85, 0.9, 0.95, 1.0; 12 and
+12 lines): rules that meet all four 0 and 0. No rule meets more than 2 of the line's 4 cells. At his right no rule counted meets
+the line at either angle: the least it reads there is 1,273 at 26.3 (N; the line 1,219) and 5,035 at 13.3 (N; the line 4,771).
+H at every share is NOT MET on bar 6 as well (ours nearer over 3 mm: 8 to 11 px at 26.3 his right; 4 to 5 and 24 to 51 at 13.3).
+I named no further share and counted none.
+
+CLOSED NOT MET ON PAPER, by B6162 (5): no share counted meets bar 3, bar 4, bar 6 and the line over 1 mm together; no build is
+made. The rough's brows stay NOT MET by name; the ONE scratch build stays unspent. Where count and line part: each rule of this
+kind moves points toward his front along z; at his right, in every rule counted, the px where ours is nearer by over 1 mm
+rise by more than the px where his is nearer by over 1 mm fall (the sum either way reads over the standing file's). UNKNOWN: whether a rule of another kind could hold the line; none is worded and I word none here.
+
+Bars 5 and 7 and the px over 8 (B6162 (6)): bar 5 CAN be read by a count in memory (the by-part reader was run in memory on
+rule N before: the values that differed were the brows' own). Bar 7 cannot: its rows read a drawing of a file in the page.
+Bar 6's px over 8 cannot: they need a still; in memory only the px where a moved triangle is drawn can be counted (for N
+7,986 at 26.3 and 31,520 at 13.3), not how many of them would be over 8.

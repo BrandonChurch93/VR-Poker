@@ -1,0 +1,1646 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/brow_shares_beside_bars_3_4_6_and_the_line_over_1_mm.py",
+ "says": "counts in memory on the standing rough laid beside bars 3, 4, 6 (its counted lines) and the line over 1 mm; a reader of reports; nothing built",
+ "reports": {
+  "brow_move_arithmetic_one_corner_at_shares_076_to_08_held_to_299_standing_rough.json": {
+   "capMm": 2.99,
+   "rules": {
+    "H": {
+     "bar3": {
+      "cells": [
+       790,
+       448
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.986,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       592,
+       456
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        8
+       ],
+       "13.3": [
+        4,
+        25
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1722,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1314,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6847,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5174,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 1,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N": {
+     "bar3": {
+      "cells": [
+       802,
+       455
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "NOT MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.986,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       604,
+       462
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1768,
+        "notMoreThan": 1750,
+        "reads_": "NOT MET"
+       },
+       "26.3 his right": {
+        "reads": 1273,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 7029,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5035,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 0,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "H at 0.76": {
+     "bar3": {
+      "cells": [
+       784,
+       446
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.99,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       588,
+       455
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        8
+       ],
+       "13.3": [
+        4,
+        25
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1715,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1316,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6819,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5178,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 1,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N at 0.76": {
+     "bar3": {
+      "cells": [
+       795,
+       453
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "NOT MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.99,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       602,
+       460
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1766,
+        "notMoreThan": 1750,
+        "reads_": "NOT MET"
+       },
+       "26.3 his right": {
+        "reads": 1275,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 7010,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5045,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 0,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "H at 0.77": {
+     "bar3": {
+      "cells": [
+       780,
+       443
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.99,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       584,
+       456
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        8
+       ],
+       "13.3": [
+        4,
+        24
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1711,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1317,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6794,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5182,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 1,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N at 0.77": {
+     "bar3": {
+      "cells": [
+       792,
+       450
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "NOT MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.99,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       598,
+       462
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1761,
+        "notMoreThan": 1750,
+        "reads_": "NOT MET"
+       },
+       "26.3 his right": {
+        "reads": 1275,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 7001,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5044,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 0,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "H at 0.78": {
+     "bar3": {
+      "cells": [
+       775,
+       440
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.99,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       578,
+       454
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        9
+       ],
+       "13.3": [
+        4,
+        24
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1701,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1321,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6771,
+        "notMoreThan": 6789,
+        "reads_": "MET"
+       },
+       "13.3 his right": {
+        "reads": 5183,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 2,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N at 0.78": {
+     "bar3": {
+      "cells": [
+       787,
+       448
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.99,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       594,
+       460
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1759,
+        "notMoreThan": 1750,
+        "reads_": "NOT MET"
+       },
+       "26.3 his right": {
+        "reads": 1280,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6985,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5058,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 0,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "H at 0.79": {
+     "bar3": {
+      "cells": [
+       770,
+       438
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.99,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       574,
+       451
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        10
+       ],
+       "13.3": [
+        4,
+        25
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1699,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1319,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6741,
+        "notMoreThan": 6789,
+        "reads_": "MET"
+       },
+       "13.3 his right": {
+        "reads": 5196,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 2,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N at 0.79": {
+     "bar3": {
+      "cells": [
+       784,
+       447
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.99,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       590,
+       459
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1754,
+        "notMoreThan": 1750,
+        "reads_": "NOT MET"
+       },
+       "26.3 his right": {
+        "reads": 1280,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6956,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5063,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 0,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "H at 0.8": {
+     "bar3": {
+      "cells": [
+       768,
+       437
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.99,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       568,
+       450
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        10
+       ],
+       "13.3": [
+        4,
+        27
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1694,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1326,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6713,
+        "notMoreThan": 6789,
+        "reads_": "MET"
+       },
+       "13.3 his right": {
+        "reads": 5200,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 2,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N at 0.8": {
+     "bar3": {
+      "cells": [
+       780,
+       444
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.99,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       583,
+       457
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1743,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1288,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6932,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5071,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 1,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    }
+   },
+   "theLineOver1mmNotMoreThan": {
+    "26.3": [
+     1750,
+     1219
+    ],
+    "13.3": [
+     6789,
+     4771
+    ]
+   },
+   "rulesThatMeetAllFour": []
+  },
+  "brow_move_arithmetic_one_corner_at_other_shares_of_the_gap_standing_rough.json": {
+   "capMm": 3.0,
+   "rules": {
+    "H": {
+     "bar3": {
+      "cells": [
+       790,
+       448
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.986,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       592,
+       456
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        8
+       ],
+       "13.3": [
+        4,
+        25
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1722,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1314,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6847,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5174,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 1,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N": {
+     "bar3": {
+      "cells": [
+       802,
+       455
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "NOT MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 2.986,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       604,
+       462
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1768,
+        "notMoreThan": 1750,
+        "reads_": "NOT MET"
+       },
+       "26.3 his right": {
+        "reads": 1273,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 7029,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5035,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 0,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "H at 0.8": {
+     "bar3": {
+      "cells": [
+       767,
+       437
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 3.0,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       568,
+       450
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        10
+       ],
+       "13.3": [
+        4,
+        27
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1694,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1326,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6712,
+        "notMoreThan": 6789,
+        "reads_": "MET"
+       },
+       "13.3 his right": {
+        "reads": 5200,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 2,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N at 0.8": {
+     "bar3": {
+      "cells": [
+       779,
+       444
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 3.0,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       583,
+       457
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1743,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1288,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6931,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5071,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 1,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "H at 0.85": {
+     "bar3": {
+      "cells": [
+       750,
+       433
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 3.0,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       550,
+       439
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        10
+       ],
+       "13.3": [
+        5,
+        35
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1661,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1330,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6627,
+        "notMoreThan": 6789,
+        "reads_": "MET"
+       },
+       "13.3 his right": {
+        "reads": 5209,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 2,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N at 0.85": {
+     "bar3": {
+      "cells": [
+       764,
+       440
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 3.0,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       573,
+       447
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1729,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1302,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6852,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5115,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 1,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "H at 0.9": {
+     "bar3": {
+      "cells": [
+       732,
+       427
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 3.0,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       525,
+       432
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        10
+       ],
+       "13.3": [
+        5,
+        38
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1640,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1335,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6518,
+        "notMoreThan": 6789,
+        "reads_": "MET"
+       },
+       "13.3 his right": {
+        "reads": 5272,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 2,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N at 0.9": {
+     "bar3": {
+      "cells": [
+       749,
+       434
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 3.0,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       552,
+       442
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1717,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1289,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6790,
+        "notMoreThan": 6789,
+        "reads_": "NOT MET"
+       },
+       "13.3 his right": {
+        "reads": 5086,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 1,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "H at 0.95": {
+     "bar3": {
+      "cells": [
+       710,
+       421
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 3.0,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       514,
+       429
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        11
+       ],
+       "13.3": [
+        5,
+        46
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1623,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1350,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6466,
+        "notMoreThan": 6789,
+        "reads_": "MET"
+       },
+       "13.3 his right": {
+        "reads": 5302,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 2,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N at 0.95": {
+     "bar3": {
+      "cells": [
+       723,
+       429
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 3.0,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       539,
+       438
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1705,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1306,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6762,
+        "notMoreThan": 6789,
+        "reads_": "MET"
+       },
+       "13.3 his right": {
+        "reads": 5124,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 2,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "H at 1.0": {
+     "bar3": {
+      "cells": [
+       696,
+       412
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 3.0,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       502,
+       421
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        11
+       ],
+       "13.3": [
+        5,
+        51
+       ]
+      },
+      "reads": "NOT MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1610,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1357,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6410,
+        "notMoreThan": 6789,
+        "reads_": "MET"
+       },
+       "13.3 his right": {
+        "reads": 5328,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 2,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    },
+    "N at 1.0": {
+     "bar3": {
+      "cells": [
+       705,
+       423
+      ],
+      "notMoreThan": [
+       790,
+       448
+      ],
+      "reads": "MET"
+     },
+     "bar4": {
+      "pointsMovedOutsideTheBoxes": 0,
+      "greatestMoveMm": 3.0,
+      "notOverMm": 3.0,
+      "reads": "MET"
+     },
+     "bar6ByItsCountedLines": {
+      "seat263HisNearerOver3": [
+       525,
+       433
+      ],
+      "fewerThan": [
+       986,
+       603
+      ],
+      "oursNearerOver3": {
+       "26.3": [
+        0,
+        0
+       ],
+       "13.3": [
+        0,
+        0
+       ]
+      },
+      "reads": "MET"
+     },
+     "theLineOver1mm": {
+      "cells": {
+       "26.3 his left": {
+        "reads": 1694,
+        "notMoreThan": 1750,
+        "reads_": "MET"
+       },
+       "26.3 his right": {
+        "reads": 1300,
+        "notMoreThan": 1219,
+        "reads_": "NOT MET"
+       },
+       "13.3 his left": {
+        "reads": 6723,
+        "notMoreThan": 6789,
+        "reads_": "MET"
+       },
+       "13.3 his right": {
+        "reads": 5118,
+        "notMoreThan": 4771,
+        "reads_": "NOT MET"
+       }
+      },
+      "cellsMetOfFour": 2,
+      "reads": "NOT MET"
+     },
+     "allFour": "NOT MET"
+    }
+   },
+   "theLineOver1mmNotMoreThan": {
+    "26.3": [
+     1750,
+     1219
+    ],
+    "13.3": [
+     6789,
+     4771
+    ]
+   },
+   "rulesThatMeetAllFour": []
+  }
+ }
+}
