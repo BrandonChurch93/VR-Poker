@@ -1,0 +1,32 @@
+not_met_table.fifth_make_closed.print.txt -- Vince's head: ADDENDUM K to my NOT MET table (not_met_table.print.txt, its part D, not_met_table.linepaint.print.txt,
+addenda H and J). Written 5:46:42 PM MT, Dec 10, 2026, by /root/vince_head_second, on the lead's B6000 (3), 5:45 PM MT. A count of two readers' answers and
+the lead's word on it; no make, no draw, no build; nothing placed, named or laid; no bar made, moved or reworded; no row reworded.
+
+THE FIFTH MAKE OF THE LINE'S PAINT (the set K4, rough alone; branch agent/head-vince-line-paint-5 at a3debe531139ca666aa009c6ab5f45baa5273f01): CLOSED, NOT MET by name.
+ - By whose word: the lead's B6000 (3) (STATED by the lead): "if by the plan's own rule the readers tell the fifth make's cell from the placed pair's, the fifth
+   make is CLOSED, NOT MET by name, nothing of it is placed, the placed pair stays as it is, and the make's branch stays as the record, named to no one."
+ - The reading: sheet m520 (sheets/vince_head_second at d6a4dfd9642572906578e456919336cd9378d9cd, path sheets/vince_head_second/line_paint_5_sheet_1.png, 1,775,644 B, 1028 x 3756 px, twelve
+   rows: ten pairs, one null row, one row with its sides changed), out at 5:11 PM MT to two readers, x1 and x2 (STATED by the clerk); their answers reached me at
+   5:42 and 5:43 PM MT (x1_m520.txt 178,209 B, 497 lines; x2_m520.txt 188,754 B, 467 lines; MEASURED by me on the files as they came).
+ - The plan (line_paint_5.sheet.plan.txt on the make's branch, pushed before the picture) sets no bar of its own; it says what is counted. THE COUNT, MEASURED by me on
+   the two files against the key (the key itself stands in no commit; this file names no row's sides):
+     (1) the same picture or not: both readers, at 1 to 1 and enlarged, answer NOT THE SAME in 11 of the 11 rows that hold two builds, and THE SAME in the null row.
+     the null row: both readers call it the same, by eye and by their own px count (0 px).
+     the row with its sides changed: both readers name it as the earlier row's two pictures with the sides changed, and their answers to it name the other side;
+     their sizes by eye differ by some px between the two rows (x1 from memory of the earlier row).
+     what they name: in each of the 11 rows one cell has, in their words, "black and dark ragged places on and round the mouth" (x1), "black ... ragged patches at
+     the mouth" (x2), that the other cell has not; BY THE KEY THAT CELL IS THE FIFTH MAKE'S IN 11 OF 11 ROWS, WITH BOTH READERS.
+     (4) on the skin outside the mouth, in one picture and not in the other: enlarged, both readers answer "in that cell only" in 11 of 11 rows (the make's cell by the
+     key) and NOTHING in the null row; at 1 to 1, x1: in that cell only in the six close rows, CANNOT TELL in the five seat rows; x2: in that cell only in the six close
+     rows, in that cell only "with doubt" in two seat rows, CANNOT TELL in three seat rows.
+     the readers' px counts of the cells that differ are the tool's own in all twelve rows (521 to 20,641 px; 0 in the null row).
+   So by the count the readers tell the fifth make's cell from the placed pair's, and under B6000 (3) the make is closed with the reading.
+ - What follows (B6000 (3), B5985 (1)): nothing of the fifth make is placed; the placed pair 85a2bb58 stays as it is; the make's branch stays as the record and is
+   named to no one; no sixth make of paint follows.
+
+BESIDE IT, CARRIED BY NAME: rough U1 with the fifth make NOT MET at all seven rests (5 to 7 columns with none against no more than 4; the placed pair 18 to 25;
+u1_columns.print.txt). The make's other rows of record on rough (R1, R2, U2, U3, U4) read MET by my measure (Reports 270 to 272) and close with the make:
+line_height.print.txt, line_height_close.print.txt and line_dark_sum.print.txt say on what they stood (reads with no bar).
+
+WHAT STAYS NOT MET BY NAME AFTER THE CLOSING, unchanged: lines 11 and 12 (the lips' line at rest: R1, R2, U1 to U4) on the placed film and the placed rough as addendum
+H and u1_columns.print.txt read them; line 9 for the placed pair; every other line of the table as it stands.
