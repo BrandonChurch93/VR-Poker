@@ -57,7 +57,7 @@ the game; no cloth posed; no number read again.
    right. That the balls stood for the cloth to 3 mm across the line was read there, not here.
 3. The sum moves the thing with the grasp's turn KEPT. With the turn taken anew at the moved place (what the
    game would do at another place) the print holds the least over all directions alone: toward the middle NOT
-   READ. Where both are on record the turn anew asks 7 to 18 mm more.
+   READ. Over all directions, where both are on record (41 starts), the turn anew asks 7 to 14 mm more to out and 9 to 16 mm more to 14 mm.
 4. The sum has 80, 90 and 100 deg and nothing between: the least within 80 to 100 deg may be under these by a
    little; NOT READ.
 5. The layout's dice are given where the layout lays them, by file. Where they lie at the tick of a take, their
