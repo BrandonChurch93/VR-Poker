@@ -1,0 +1,16 @@
+1. THE RULE in the file. teeth_upper: 154 points; the still's face: {'jawOpen': 0.6, 'mouthSmileLeft': 1, 'mouthSmileRight': 1, 'cheekSquintLeft': 0.75, 'cheekSquintRight': 0.75, 'mouthLowerDownLeft': 1, 'mouthLowerDownRight': 1, 'mouthUpperUpLeft': 0.25, 'mouthUpperUpRight': 0.25, 'browOuterUpLeft': 0.34, 'browOuterUpRight': 0.38, 'browInnerUp': 0.36}
+   mouthSmileLeft: 77 points on its side; the step less (1.06 - 1) times x: at most 0.0318 mm in x on its side, 0.0000 mm in y and z
+   mouthSmileRight: 77 points on its side; the step less (1.15 - 1) times x: at most 0.0333 mm in x on its side, 0.0000 mm in y and z
+2. THE PAGE'S EYE. The seat's eye stands 2.85 degrees off his head's forward line as it lies, 2.85 laid level (the page says 2.8); taken: as it lies
+   his left stands at the picture's right; px a mm across the row 1.649; his left's smile weight at this face 1.000
+3. THE CHECK at 1.06 and 1.15, the picture as it lies. The page on wr2: 2266 px in 125 columns; its edge by column from the log.
+   rule 1 of 4, the places as written: 2277 px in 125 columns; level run 39; low points 24-29 46-84 101-105; columns whose height differs from the page's: 12. fails
+   rule 2 of 4, the places as written: 2207 px in 124 columns; level run 32; low points 23-26 46-77 101-103; columns whose height differs from the page's: not counted, the columns differ in number. fails
+   rule 1 of 4, the places turned over: 2274 px in 125 columns; level run 39; low points 24-28 46-84 101-105; columns whose height differs from the page's: 10. fails
+   rule 2 of 4, the places turned over: 2205 px in 124 columns; level run 19; low points 24-27 46-64 66-78 101-103; columns whose height differs from the page's: not counted, the columns differ in number. fails
+   beside, no ruling: the same at 8 places of the picture across a px, columns that differ from the page's (x = not the page's number of columns):
+      rule 1 of 4, the places as written: 12 x x x x 13 9 8
+      rule 2 of 4, the places as written: x x x x x x x x
+      rule 1 of 4, the places turned over: 10 x x x x 13 11 11
+      rule 2 of 4, the places turned over: x x x x x x x x
+   THE CHECK FAILS: no rule of the four gives back the page's edge column for column. The tool rules nothing on row 10. No steps are read.

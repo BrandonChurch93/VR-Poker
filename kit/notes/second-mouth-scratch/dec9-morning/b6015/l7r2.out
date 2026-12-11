@@ -1,0 +1,15 @@
+l7r2.out: NOT MET line 7, rough row 10, read (b): my tool's outline against the page's, each px read at the four usual sample places. Files alone (B6011 (5c)). Written 8:09:28 PM MT, Dec 10. No build, no make, no draw.
+Words first: b6015/l7r2.words.txt (bb86e877). Tool b6015/t2_row10s.py (011ea5b5), run once. Print: row10s.out.
+RED FIRST
+THE CHECK FAILS: none of the four rules named beforehand gives back the page's edge on wr2 column for column. The tool rules nothing on row 10. No steps were read. I stop on row 10 as I wrote.
+Rough 10 stays NOT MET by name. No road of mine.
+MEASURED (python3 -B t2_row10s.py /tmp/t2d/gl /tmp/l18/wr2.rough.glb /tmp/l21/page_wr2.rough.log <the record> x x rough), against the page's 2,266 px in 125 columns, level run 38, low points 24 to 28, 47 to 84, 101 to 104:
+ 1 of 4, the places as written:   2,277 px in 125 columns; level run 39; low points 24-29, 46-84, 101-105; 12 of 125 columns differ in height.
+ 1 of 4, the places turned over:  2,274 px in 125 columns; level run 39; low points 24-28, 46-84, 101-105; 10 of 125 columns differ.
+ 2 of 4, as written:              2,207 px in 124 columns; level run 32. 2 of 4, turned over: 2,205 px in 124 columns; level run 19.
+ The px' middles (t2_row10k.py):  2,161 px in 124 columns; level run 17.
+ Beside, no ruling: with the picture moved by eighths of a px across, 1 of 4 reads 8 to 13 columns off at four of the eight places and not the page's number of columns at the other four.
+WHAT THIS SAYS: the page's outline on rough is nearer "any one sample of four on the tooth" (8 to 11 px over the page's count, all 125 columns) than the px' middles (105 px short, one column short). So the four samples carry most of my reckoner's 1 px.
+WHAT IT DOES NOT SAY: 10 to 12 columns still stand 1 px off, the level run by 1, the tip at his left by 1 column (5 where the page counts 4). Which places the software GL reads, and how the page's Lum 127 cut falls on a px with one sample, is UNKNOWN to me.
+FOR B6015 (5), one line more: on rough my reckoner reads an outline's edge to 1 px and no closer, with the samples laid in or without; a row that hangs on one column (rough 10) is beyond it.
+ALSO PUT RIGHT: read (a) of Mail 354 was made already (b6011/l4.out, D1: skin at 64 of 64 places at all 13 dot px, no open edge through any). Not run again.
