@@ -1,0 +1,12 @@
+B6051 (3), way A, the read by files that term (b) needs. Words before the tool. Written at 10:48:48 PM MT Dec 10. Disk 3470 MB. No make and no draw in this step.
+THE NEED: term (b) asks a read at ticks 71 and 100 on each MADE file before any draw. The page's pose of a made file is written only in a draw.
+THE WAY: the kept poses of the base's film (tonight's draw) hold every point of the head as the page posed it. pose37.py reads from them, by least squares,
+ the weight of each of the head's 67 shapes at ticks 71 and 100 (the posed points taken back into the head's frame by the mesh's own matrix, less the points
+ at rest, against the shapes' steps). It prints the weights and what is LEFT OVER: over all points and on the 20 rows of the 11 triangles.
+ A made file of way A has the base's points and triangles and differs in the rim rows' steps in the named shape alone. So its pose at a tick is the base's
+ kept pose plus, at each point, the made file's change at rest and in each shape times that shape's weight, turned by the mesh's matrix.
+WHAT MUST HOLD or the way is not used and I say so: the left-over on the 20 rows is under 0.05 mm at both ticks. If it is larger, the page moves those
+ points by more than shapes (a bone), and the read is said with that error beside it or not made.
+THE CHECK ON EACH MADE FILE, by files: it differs from the base 1b847a62 in nothing but the shapes' steps at the rim rows named (and the bytes that follow).
+THEN: line37.py = line35.py with ONE thing changed, named: the points at the two ticks are taken for a named file by the way above. Run on the base itself
+ it must print line35's own lines for ticks 71 and 100; that is its control.
