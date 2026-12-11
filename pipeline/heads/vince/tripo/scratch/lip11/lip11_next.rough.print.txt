@@ -1,0 +1,47 @@
+capped: root 1667 MB, /dev/shm 3778 MB, memory 6972 MB free, 12:22:43 PM
+lip11_next.py rough | root free at the start: 1666 MB (no run under 1,640 MB), /dev/shm 3777 MB
+the files: /tmp/vh/u1/seat_kinds_read.py blob 97be61895fba61f75e4a6893b5fc5fa6acdc078c | /tmp/vh/seam/lips_rest_outline.py blob c2c76392566367925490f77f14b4dee4eb0ba3dc | /tmp/vh/seam/shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | the head public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B | the still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png sha256 eccc71cf5d305415115694f23c095c4817e0eab0beb7d06738bc38ad7d6fd5a2 | the pose /tmp/vh/joinrest/L_C_rough/restb.rough.json blob bea8a8765a435e4ecb0880581bf7845df76ea178
+######## (rough) SET A: 84 px, 39 triangles under its samples, 32 corner points, of them 32 hold 255 255 255 (the words: 32) | the line's row y 365; the reader's skin rows y 351..353
+######## (rough) THE FACTORS found again by lip11_paper.py's lines: 0.8903 0.7936 0.7080 (the words: 0.8903 0.7936 0.7080): THE SAME to 4 places | a byte would hold 227 202 181
+######## (rough) CONTROL at f = 1: the reckoned unlit colour is the unlit colour now, value for value: YES | this tool's recipe on the still against lips_rest_outline.py's own print (line's row y 365 against 365; UPPER LIP px [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2] against [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2]; LOWER LIP px [5, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 10, 2, 2, 8, 9, 9, 9, 9, 1, 1, 2, 1, 1, 1] against [5, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 10, 2, 2, 8, 9, 9, 9, 9, 1, 1, 2, 1, 1, 1]): THE SAME, column for column | the same through the reckoning's own lines at f = 1: THE SAME | unlit columns at 2.0 or over 0 of 28 (the words: 0): AS THE WORDS | lit columns with none 25 of 28 (the words: 25): AS THE WORDS | line 12's share 0.4672 (the words: 0.4672): AS THE WORDS
+######## (rough) f = 1, AS IT STANDS (f 1.0000)
+   (i) UNLIT, peak less skin per column:  -0.5  -0.8  -0.5  -0.5  -0.5  -0.6  -0.8  -1.0  -1.1  -0.7  -0.5  -0.8  -1.1  -1.1  -1.9  -1.4  -1.0  -1.0  -0.7  -0.8  -0.8  -0.7  -0.2  -0.3  -0.7   0.6   0.7   0.6 | middle -0.70, least -1.90, greatest 0.71 | columns at 2.0 or over: 0 of 28; of the 11 middle: 0
+       UNLIT, height by the recipe per column (px; no number of line 11): 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 | columns with none 28 of 28, the middle height 0.0; of the 11 middle 11 with none, their middle height 0.0
+   (ii) LIT RECKONING: the line's row y 365 (now 365); columns whose line px moved: 0 of 28; px of the box that changed by a level or more: 0, of them in set A 0 and beyond set A 0 (their rows y none)
+       peak less skin per column:   0.6   0.2  -0.0  -0.5  -1.2  -1.3  -0.9  -1.2  -1.8   0.3   0.7  -1.1  -1.1  -1.9  -2.9  -3.5  -4.5  -4.3  -4.3  -4.1  -3.7  -3.3  -3.1   0.1  -0.5   3.4   3.5   3.7 | middle -1.19
+       UPPER LIP px per column (no number of line 11): 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2 | columns with none 25 of 28; the middle height over the 28 0.0; where an upper lip is read (3 columns) the middle height 2.0 | of the 11 middle: 11 with none, their middle height 0.0
+       LOWER LIP px per column: 5 1 1 2 1 1 1 1 1 1 1 1 8 8 10 2 2 8 9 9 9 9 1 1 2 1 1 1 | over the 28: middle 1.0, greatest 10
+       line 12's share by lip11_paper's lines on the same px (no number of line 12): 0.4672 (now 0.4672; less by 0.0000)
+######## (rough) q + 2.0 (f 0.8903)
+   (i) UNLIT, peak less skin per column:   0.9   0.7   0.8   0.6   0.7   0.6   0.6   0.6   0.6   1.4   1.6   1.2   0.9   0.9   0.1   0.3   0.4   0.1   0.5   0.4   0.5   0.8   1.5   1.7   1.2   2.6   2.7   2.6 | middle 0.74, least 0.12, greatest 2.71 | columns at 2.0 or over: 3 of 28; of the 11 middle: 0
+       UNLIT, height by the recipe per column (px; no number of line 11): 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3 3 8 | columns with none 25 of 28, the middle height 0.0; of the 11 middle 11 with none, their middle height 0.0
+   (ii) LIT RECKONING: the line's row y 365 (now 365); columns whose line px moved: 0 of 28; px of the box that changed by a level or more: 333, of them in set A 84 and beyond set A 249 (their rows y 352..366)
+       peak less skin per column:   2.1   1.7   1.6   0.6  -0.1   0.1   0.8   0.9   0.2   2.4   2.8   0.8   0.8   0.1  -0.9  -1.3  -2.6  -3.6  -3.3  -2.9  -2.4  -1.9  -1.4   2.3   1.6   5.6   5.7   5.8 | middle 0.71
+       UPPER LIP px per column (no number of line 11): 2 0 0 0 0 0 0 0 0 2 2 0 0 0 0 0 0 0 0 0 0 0 0 2 0 3 2 2 | columns with none 21 of 28; the middle height over the 28 0.0; where an upper lip is read (7 columns) the middle height 2.0 | of the 11 middle: 10 with none, their middle height 0.0
+       LOWER LIP px per column: 5 1 1 2 1 1 1 1 1 1 1 1 8 8 10 2 2 8 9 9 9 9 1 1 2 1 1 1 | over the 28: middle 1.0, greatest 10
+       line 12's share by lip11_paper's lines on the same px (no number of line 12): 0.4693 (now 0.4672; less by -0.0020)
+######## (rough) q + 4.0 (f 0.7936)
+   (i) UNLIT, peak less skin per column:   2.6   2.4   2.3   2.2   2.4   2.4   2.4   2.5   2.6   3.4   3.6   3.2   3.0   2.9   2.1   2.3   2.4   2.1   2.4   2.3   2.4   2.8   3.4   3.7   3.2   4.6   4.7   4.7 | middle 2.54, least 2.14, greatest 4.71 | columns at 2.0 or over: 28 of 28; of the 11 middle: 11
+       UNLIT, height by the recipe per column (px; no number of line 11): 10 9 9 8 7 7 7 8 8 8 7 7 3 3 2 6 7 6 7 8 9 8 8 8 7 8 9 8 | columns with none 0 of 28, the middle height 8.0; of the 11 middle 0 with none, their middle height 7.0
+   (ii) LIT RECKONING: the line's row y 365 (now 365); columns whose line px moved: 0 of 28; px of the box that changed by a level or more: 342, of them in set A 84 and beyond set A 258 (their rows y 351..366)
+       peak less skin per column:   3.6   3.4   3.2   1.8   1.8   1.9   2.6   2.7   2.1   4.2   5.0   2.9   2.9   2.2   1.2   0.6  -0.6  -1.8  -1.4  -0.7  -0.7   0.1   0.6   4.2   3.5   7.5   7.6   7.7 | middle 2.37
+       UPPER LIP px per column (no number of line 11): 10 10 2 0 0 0 3 7 7 3 3 2 2 2 0 0 0 0 0 0 0 0 0 2 2 3 3 3 | columns with none 12 of 28; the middle height over the 28 2.0; where an upper lip is read (16 columns) the middle height 3.0 | of the 11 middle: 9 with none, their middle height 0.0
+       LOWER LIP px per column: 5 1 1 2 1 1 1 1 1 1 1 1 8 8 10 2 2 8 9 9 9 9 1 1 2 1 1 1 | over the 28: middle 1.0, greatest 10
+       line 12's share by lip11_paper's lines on the same px (no number of line 12): 0.4662 (now 0.4672; less by 0.0010)
+######## (rough) q + 6.0 (f 0.7080)
+   (i) UNLIT, peak less skin per column:   4.4   4.2   4.0   3.9   4.1   4.3   4.3   4.5   4.5   5.4   5.6   5.2   5.0   4.9   4.2   4.4   4.4   4.1   4.4   4.2   4.3   4.8   5.3   5.8   5.2   6.6   6.7   6.7 | middle 4.44, least 3.88, greatest 6.72 | columns at 2.0 or over: 28 of 28; of the 11 middle: 11
+       UNLIT, height by the recipe per column (px; no number of line 11): 9 9 9 8 7 7 7 8 8 9 8 7 6 5 5 6 7 6 7 8 8 8 8 8 7 9 9 8 | columns with none 0 of 28, the middle height 8.0; of the 11 middle 0 with none, their middle height 7.0
+   (ii) LIT RECKONING: the line's row y 365 (now 365); columns whose line px moved: 0 of 28; px of the box that changed by a level or more: 351, of them in set A 84 and beyond set A 267 (their rows y 351..366)
+       peak less skin per column:   5.2   5.2   5.1   3.4   3.3   3.8   4.5   4.6   4.3   6.5   6.9   5.0   5.0   4.0   3.1   2.6   1.6   0.4   0.5   1.1   1.4   1.9   2.6   6.2   5.6   9.6   9.6   9.7 | middle 4.41
+       UPPER LIP px per column (no number of line 11): 10 10 9 9 7 7 7 7 8 5 5 5 4 2 2 2 0 0 0 0 0 0 2 3 7 7 8 8 | columns with none 6 of 28; the middle height over the 28 5.0; where an upper lip is read (22 columns) the middle height 7.0 | of the 11 middle: 6 with none, their middle height 0.0
+       LOWER LIP px per column: 5 1 1 2 1 1 1 1 1 1 1 1 8 8 10 2 2 8 9 9 9 9 1 1 2 1 1 1 | over the 28: middle 1.0, greatest 10
+       line 12's share by lip11_paper's lines on the same px (no number of line 12): 0.4628 (now 0.4672; less by 0.0045)
+THE FORECAST AGAINST THE READ (rough), the three factors q + 2.0, 4.0, 6.0 in that order:
+   (N1) unlit columns at 2.0 or over of 28: 3, 28, 28 (forecast: no more than 6; 24 or more; 28): said of film alone
+   (N2) unlit columns at 2.0 or over at q + 4.0: 28 on rough (forecast: rough fewer than film): by the two prints together
+   (N3) lit reckoning, columns with no upper lip of 28: 21, 12, 6 (forecast: more than 4; more than 4; 3 to 6); of the 11 middle with none: 10, 9, 6 (forecast: more than 2 at each): said of film alone
+   (N4) lit reckoning, the middle height where an upper lip is read: 2.0, 3.0, 7.0 (forecast: 3 to 5 px): FELL
+   (N5) lit reckoning, line 12's share: 0.4693, 0.4662, 0.4628 against 0.4672 now; at q + 6.0 lower by 0.0045 (forecast: lower at every factor; at q + 6.0 by 0.010 to 0.040): FELL
+   (N6) lit reckoning, the lower lip's middle and greatest over the 28: 1.0 and 10; 1.0 and 10; 1.0 and 10 against 1.0 and 10 now (forecast: as now at every factor): said of film alone
+ended | 2.1 s | the greatest memory held 317 MB | root free 1666 MB, /dev/shm 3777 MB
+capped: exit 0
