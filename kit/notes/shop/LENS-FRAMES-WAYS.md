@@ -7219,3 +7219,62 @@ FORECASTS, each with its ground.
 - N3. The takes never held gather on few seeds (3 or fewer of the 10). Ground: none but a guess that a seed's table sets the hand's road. Low.
 
 A forecast that falls is said as fallen, first in the mail. LIMITS: this is how far the thing lay, not what moved it nor why the hold was missed; a set thing; 10 seeds; to 3 s. No mend; no place named; neither owner mailed.
+
+## 164. As found, by record: 23 takes never held at the clear places, each with the thing asked for farthest moved (4:17 PM MT)
+
+AS FOUND. Words and forecasts stood pushed first (section 163, 55ef5670). MEASURED: `node /tmp/fg/lv/cfg/nh163.cjs`, once, by record over two prints, no run of the game: exit 0, error stream 0 bytes, 36 lines (print /tmp/fg/lv/nh163.txt). No cell by hand.
+
+FELL, first.
+- N1 FELL: at the clear places the takes never held are not the right hand's bottle rocket and flare alone. There are 23 at the clear places: the right hand's bottle rocket 6, flare 10, dice 1 (the dice's 11), darts 2 (the darts' 2 and 3); the left hand's flare 4 (the flare's 3, 4, 5).
+- N2 FELL as I worded it: the least in a take never held is 23.9 mm (the darts' 3), and 232 of the 697 takes held lie as far or farther (forecast fewer than 1 in 10). Across things the distance does not part held from never held.
+- N3 FELL: the takes never held lie on 7 of the 10 seeds (forecast 3 or fewer); seed 1 has 10 of the 23.
+MET: N0 (the control, 920 lines, 460 a hand).
+
+THE PRINT, whole:
+
+```
+N lines matched: 920 (right 460, left 460); never held 44; places clear by firstClear 41
+N bottle_rocket, the right hand, the clear places read: starts 30; held 24: the thing 37.3 to 61.6 mm from where it lay, hold tick 29 to 45; never held 6: 62.3 to 72.3 mm, hold tick 33 to 40
+N dice, the right hand, the clear places read: starts 120; held 119: the thing 0.0 to 40.5 mm from where it lay, hold tick 31 to 62; never held 1: 63.5 to 63.5 mm, hold tick 43 to 43
+N darts, the right hand, the clear places read: starts 80; held 78: the thing 0.0 to 20.0 mm from where it lay, hold tick 29 to 59; never held 2: 23.9 to 77.6 mm, hold tick 36 to 41
+N quarters, the right hand, the clear places read: starts 90; held 90: the thing 0.0 to 39.3 mm from where it lay, hold tick 31 to 56; never held 0: none mm, hold tick none
+N flare, the right hand, the clear places read: starts 40; held 30: the thing 0.0 to 58.1 mm from where it lay, hold tick 29 to 50; never held 10: 63.9 to 73.2 mm, hold tick 28 to 43
+N bottle_rocket, the left hand, the clear places read: starts 30; held 30: the thing 28.4 to 62.0 mm from where it lay, hold tick 35 to 53; never held 0: none mm, hold tick none
+N dice, the left hand, the clear places read: starts 120; held 120: the thing 9.9 to 42.1 mm from where it lay, hold tick 31 to 61; never held 0: none mm, hold tick none
+N darts, the left hand, the clear places read: starts 80; held 80: the thing 6.3 to 22.7 mm from where it lay, hold tick 35 to 57; never held 0: none mm, hold tick none
+N quarters, the left hand, the clear places read: starts 90; held 90: the thing 11.8 to 40.4 mm from where it lay, hold tick 33 to 60; never held 0: none mm, hold tick none
+N flare, the left hand, the clear places read: starts 40; held 36: the thing 30.0 to 58.3 mm from where it lay, hold tick 35 to 56; never held 4: 61.9 to 66.9 mm, hold tick 43 to 48
+N all clear places read, both hands: held 697, never held 23; the least the thing lay from where it lay in a take never held: 23.9 mm; takes held with the thing as far or farther: 232; takes held with the thing nearer: 465
+N never held: bottle_rocket 2, the right hand, seed 1987: the thing 65.9 mm from where it lay, hold tick 35
+N never held: bottle_rocket 3, the right hand, seed 1: the thing 72.3 mm from where it lay, hold tick 38
+N never held: bottle_rocket 3, the right hand, seed 2: the thing 65.0 mm from where it lay, hold tick 40
+N never held: bottle_rocket 3, the right hand, seed 5: the thing 68.4 mm from where it lay, hold tick 33
+N never held: bottle_rocket 4, the right hand, seed 1987: the thing 66.6 mm from where it lay, hold tick 35
+N never held: bottle_rocket 4, the right hand, seed 1: the thing 62.3 mm from where it lay, hold tick 39
+N never held: dice 11, the right hand, seed 1: the thing 63.5 mm from where it lay, hold tick 43
+N never held: darts 2, the right hand, seed 9: the thing 77.6 mm from where it lay, hold tick 41
+N never held: darts 3, the right hand, seed 1987: the thing 23.9 mm from where it lay, hold tick 36
+N never held: flare 2, the right hand, seed 1: the thing 71.4 mm from where it lay, hold tick 38
+N never held: flare 2, the right hand, seed 3: the thing 67.5 mm from where it lay, hold tick 41
+N never held: flare 2, the right hand, seed 5: the thing 67.4 mm from where it lay, hold tick 33
+N never held: flare 2, the right hand, seed 7: the thing 67.4 mm from where it lay, hold tick 28
+N never held: flare 3, the right hand, seed 1: the thing 73.2 mm from where it lay, hold tick 38
+N never held: flare 3, the left hand, seed 1: the thing 64.0 mm from where it lay, hold tick 44
+N never held: flare 4, the right hand, seed 1: the thing 67.5 mm from where it lay, hold tick 43
+N never held: flare 4, the right hand, seed 5: the thing 63.9 mm from where it lay, hold tick 38
+N never held: flare 4, the right hand, seed 7: the thing 65.7 mm from where it lay, hold tick 33
+N never held: flare 4, the left hand, seed 1: the thing 66.9 mm from where it lay, hold tick 48
+N never held: flare 4, the left hand, seed 5: the thing 63.1 mm from where it lay, hold tick 43
+N never held: flare 5, the right hand, seed 1: the thing 72.1 mm from where it lay, hold tick 38
+N never held: flare 5, the right hand, seed 5: the thing 68.2 mm from where it lay, hold tick 33
+N never held: flare 5, the left hand, seed 1: the thing 61.9 mm from where it lay, hold tick 44
+N never held by seed: seed 1: 10; seed 2: 1; seed 3: 1; seed 5: 5; seed 7: 2; seed 9: 1; seed 1987: 3
+```
+
+WHAT IT SAYS, MEASURED, by the lines above: inside each thing and hand that has a take never held, every take never held has the thing asked for farther from where it lay, on the tick before the hold tick, than every take held of that thing and hand (the right hand's bottle rocket 62.3 and up against 61.6 and under; dice 63.5 against 40.5 and under; darts 23.9 and up against 20.0 and under; flare 63.9 and up against 58.1 and under; the left hand's flare 61.9 and up against 58.3 and under). STATED, my reading: this is the found fault of the 900 starts (the thing asked for moved before its hold, the take never held), and it stands at the list's clear places too; a move of the order to another clear place of today's lists does not take it away for the bottle rocket or the flare, by these 10 seeds.
+
+LIMITS. How far the thing lay, not what moved it nor why the hold missed; where the line lies between held and never held is the print's two numbers for each thing and hand, no bar. A set thing; 10 seeds; to 3 s. No cloth read.
+
+STILL NOT READ: what moves the thing asked for before the hold tick at these places (the hand, the sleeve's cloth, the thing carried); which hand the game sends when no hand is asked; the 30 cells of section 154; anything after 3 s.
+
+No mend; no place named; neither owner mailed.
