@@ -1,0 +1,12 @@
+l4p.out: NOT MET line 4, road P against the hold's bars, a read by files and kept stills (B6011 (5c)). Written 7:30:15 PM MT, Dec 10. No build, no make, no draw. Words first: b6011/l4p.words.txt (9a8400b6). Tool t2_roadp.py (9a8400b6). Print roadp.out.
+ROAD P: point 6713 of wr2's rough alone (the hollow's ring 1, turn 0.4286; MEASURED from piece.rough.npz beside the head's part-5 points; 6714 reads ring 1, turn 0.5000 by the same read).
+ As a knob it is one line of my fit and no line of my tool: wallsIn.rough gains {rings [1], turnFrom 0.42, turnTo 0.44, mm 2.0, along [-1, 0, 0]}. Ring 1 holds no other point between 0.42 and 0.44.
+MEASURED, wr2's file laid at each of wr2's five kept stills' own eyes, then with 6713 moved 2.0, 3.0, 4.0 mm to his right, or 4.0 mm up. U = every px (at its middle) whose nearest facing triangle changes or holds 6713:
+ hold from 26.3: U 1 px (band to the piece's own). Outside the mouth's box 0. Skin before 0. R2's ceiling 6 outside the box (bar 30), 10 in all (bar 60); wr2 reads 5 | 9. The box's 19 pit px in U: 0. R9: wall px in U 0.
+ hold from 70: U 0.   laugh's peak from 26.3: U 5 px (band to the piece's own 2 to 4), 0 outside the mouth's box, 0 skin.   laugh's peak from 70: U 1 px.   spoken from 26.3: U 0.
+ The four moves read the same U at each eye.
+SO, by files: road P leaves the hold's pit as it is (line 1 stays NOT MET, 18 px), holds R2 by its ceiling, lays 0 px outside the mouth's box (R3, (e)) and 0 px on skin at the spoken still ((g)).
+ With l4.out's N3: the 1 px of the near class at tick 71 leaves; 0 new class px at the four ticks; 0 px touched on skin at the five near eyes.
+UNKNOWN before a make: the dots (6, 1, 4, 2 on wr2; the dot of tick 71 lies by edge 6713-6783, which this road moves); bar (c), 0 holes in the shapes, read by files on a made file; the row's own draw at tick 71 (the reckoner over-reads its boxes).
+RED a make of road P would bring, said now: my unit rows that pin bytes. RED it would leave: the dots' four rows; the pit; every other line of the list.
+No make without the lead's word. Its bars would be wr2's (a) to (g) as pushed, read against wr2 as base, with the near class at 0 px at all four ticks and the hold's R2, R3, R9 as pushed; none moved.
