@@ -1,0 +1,12 @@
+p1_make_paper_note2.txt -- a dated note beside p1_make_paper_note1.txt (not reworded), written 1:45:23 AM MT, Friday December 11, by
+/root/vince_head_second, after a read of tests/faces.head.vince.test.ts in a command before this one (1:45:08 AM MT; grep -n and
+its lines 1110 to 1122 on screen at a cut of 300 characters).
+
+A WORD OF NOTE1 WRITTEN WITHOUT ITS CHECK (the fifth time tonight by my count): "the head's test row at about line 1016 is green on
+the placed pair ([H])". READ NOW: the row begins at line 1018 (grep -n), an it.skipIf(!there), not an it.fails; its name: "every
+shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))".
+Line 1016 is a comment over it. "Green on the placed pair" I did NOT read in a log: it is RECKONED from the table's own words
+(block A: the ten red rows of the head's test at 5:59 AM on Dec 10 are the ten toothpick rows). The log was not opened again.
+WHAT THE ROW'S NAME ADDS TO THE PAPER (MEASURED as a name; the forecast stays a forecast): the make of the paper moves points in two
+shapes otherwise than the pair before moved them; that is the very thing the row of B1855 (4)(a) holds, unless the mend names the
+two shapes. So the make needs the lead's ruling on that row's record, not only on the make.
