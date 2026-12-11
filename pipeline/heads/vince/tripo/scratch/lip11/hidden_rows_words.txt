@@ -1,0 +1,23 @@
+hidden_rows_words.txt -- the words of a read by file, by /root/vince_head_second, written before the tool hidden_rows.py
+exists; the lead's B6575 (2), 4:19 PM MT, Friday December 11. Read only: no make, no mend, no head file changed or pushed.
+
+WHAT IS COUNTED, on the placed pair (rough b8de1b3f, film 4bcaaff2), by file, through the guard, one run a tier:
+A hidden row is here a skin or hair row that carries the point colour 157, 52, 44 (fit_head.py line 2636 marks the skin
+and hair rows with no slot in the pictures; line 2638 gives them that colour). Read on the pushed print dfe1d0be: film 2,093
+skin rows of the colour; rough 598 (f22580a8). Hair rows of the colour: not counted before, counted here.
+(a) how many hidden rows stand in at least one shape's sparse list; the entries of hidden rows summed over the lists; the
+    bytes as entries times the bytes of one entry (14 B by the print dfe1d0be; padding and the count's words NOT counted);
+    the same parted by where the row lies (by an eye, behind the lips, neither) and by whether a triangle holds it; and how
+    many of the entries hold a move of 0.
+(c) the skin rows at the hidden rows' picture place that do NOT carry the colour (film 393 by dfe1d0be, rough 45 by
+    f22580a8): their colours, whether a triangle holds them, where they lie, whether a row of the colour or a white row
+    stands at the same place, and their row numbers' least and greatest against the hidden rows' least and greatest.
+
+THE FORECAST of (a), written before any count:
+F1 film: at least 1,800 of the 2,093 hidden skin rows stand in at least one list.
+F2 film: their entries sum to between 20,000 and 60,000 (280,000 to 840,000 B), of the lists' 481,777.
+F3 rough: at least 500 of the 598 stand in at least one list; entries between 5,000 and 18,000 (70,000 to 252,000 B).
+F4 hair rows of the colour: 0 entries on both tiers (fit_head.py line 1455 stills the hair's own shell).
+F5 of the entries of hidden rows, under 1 in 100 hold a move of 0.
+The forecast of (c), not asked, said so it can fall: at least 300 of film's 393 lie in the skin behind the lips.
+Cost forecast: under 450 MB and 15 s a tier; root's disk 0 MB (the prints go to /dev/shm).
