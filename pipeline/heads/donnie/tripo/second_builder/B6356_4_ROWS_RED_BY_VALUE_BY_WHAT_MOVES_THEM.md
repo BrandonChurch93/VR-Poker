@@ -1194,3 +1194,11 @@ kinds): the lower lids' 22, chin on the page 14, chin at frame 171
 8, chin by reader ty8 8, lids at his laugh's peak 8, eyes at rest
 4. None of the six names an owner of a mend beyond the words set
 down above. The other 58 rows' notes are read from cut sentences.
+
+EIGHTEENTH WRONG WORD (12:27 PM MT), in the block above this: "64
+rows" and "the other 58" are wrong. 4 of chin by reader ty8's 8
+rows are the fold's, which stand outside the 122. Of the 122 the
+whole notes read hold 60 rows (22 + 14 + 8 + 4 + 8 + 4, my sum)
+and 62 rows' notes are read from cut sentences. The commit
+3a26865ef's message carries the wrong 64 and 58 and is not
+rewritten (B6164 (4)).
