@@ -4624,3 +4624,64 @@ come 51 ticks late and the game waits on them is not in this print, and what its
 
 **Whose word carries what.** The mail on road (a) goes from me to the hands' builder (B6132 (6)); what I
 would mail the first table's builder on road (b) goes to the lead, for him to pass or not (B6179 (3)).
+
+## 86. The lead's B6191 (4), (5), (6): three reads in words, with their forecast, before their first run (5:50 AM MT)
+
+No bar, no build, no row. All tools outside the tree. First, a thing closed since section 85: on the scratch
+merge of 1c6baf8b with 0743e0b4 (never committed, taken back) the row "rough, the whole night of seed 2" of
+tests/table.fansteps.test.ts is green alone too (MEASURED, 1 passed, 5 skipped, 200 s).
+
+**Print P, a hand of cards after the take** (B6191 (4); `npx tsx /tmp/fg/lv/cfg/lines3.mts`), on 1c6baf8b
+and on road (a) (aa4fa84f). The six starts of print N (right hand seeds 1, 2, 9, 13 and 1987; left hand
+seed 66), but the night is played by the made-up player's own hands (startNight with byHands and autoplay
+on; a playerHands of the tool's own given to the engine, so that the tool can add lines to it). A bottle
+rocket is bought half a second in; 2 seconds after it lies asleep the tool adds two lines to the player's
+hands: take the rocket with the start's hand, then put it back where it slept. Then 5,400 ticks more. It
+prints: every step of the game as it comes up (the step's number, what, whose) with its tick; every move
+the player's hands set out on (the plans) with its tick; every line of the talk as it starts; the tick the
+rocket is held and the tick it is let go; the moves no script exists for; a sum over both wrists. The two
+prints are compared row by row and the difference of each row's tick is printed.
+What differs from print N, said before the run: here the player's hands may be busy with his own move when
+the take is asked, so the take begins later than tick 381 and from another place; whether road (a)'s second
+way begins in a given start is not known beforehand.
+
+Forecast (STATED, low trust): P1, seed 1987 right is the same byte for byte. P2, road (a)'s second way
+begins in at least 1 of the other 5 starts; where it does not, the two prints are the same. P3, where it
+does, the player's next move and the game's next step are later on road (a) by 0 to 51 ticks and by no
+more, 0 where his thinking time ends after the take's end on both trees; the talk's lines that follow his
+step move by the same count; no step and no line changes in kind or order. P4, on the four right-hand
+starts the hold is never given on 1c6baf8b and the put that follows has nothing to put; what the script
+does then I do not know.
+
+**Read H, the right hand and the player's glass** (B6191 (5); `npx tsx /tmp/fg/lv/cfg/glass2.mts` on
+1c6baf8b): for one start of each thing where the glass moved (rocket seed 58, darts seed 40, quarters seed
+13, flare seed 4; right hand), tick by tick from the asking to the hold: where glass.You stands at the
+start, where the thing slept and where the right wrist rests; on the tick the glass first moves, the wrist's
+place, the line of the script in play (doing()), whether pushWith names the glass on that tick, and every
+row of world.things.happened that names the glass; how far the glass has gone and where it is (table, air,
+floor) at the hold and 2 seconds after; whether it is upright then. By files: who places the glass, who
+places the bought thing, who makes the hand's way. Forecast: H1, the glass stands between the right hand's
+rest and the bought thing's place, within 80 mm of the straight line between them; H2, it is pushWith that
+moves it (the flat of the open hand on the way out), in all four; H3, the glass stays on the table and
+upright in the quarters' and flare's starts and goes over or off in the rocket's and darts'. H4, the bought
+thing's place is the shop's (my own file), so part of the cause is mine.
+
+**Read D, the 8 dart starts** (B6191 (5); `npx tsx /tmp/fg/lv/cfg/dart8.mts` on 1c6baf8b): right hand,
+seeds 11, 26, 40, 50, 54, 57, 79, 85. Already in the first print (starts3.txt): in all 8 the hold is given
+1 to 3 ticks after it is first named, and my "to spare" was read once, on the tick it is first named. The
+print gives, for each tick from the first naming to the hold, the reach as the hands' test reckons it
+(src/hands/system.ts line 464: the pinch point of the wrist as it stood the tick before, to the dart, less
+the larger of its radius and half height) against 42 mm, and how far the wrist and the dart moved in that
+tick. Forecast: D1, in all 8 the reach is over 42 mm on the first naming tick and at or under 42 mm on the
+tick before the hold: the hand is still coming to its closed place while the hold is named, and my
+reckoning read it too early. D2, it is the wrist that moves in those ticks, not the dart, in the 5 starts
+where the dart never woke.
+
+**Picture S, one strip for the owner** (B6191 (6)): seed 1, right hand, the bottle rocket, the start of my
+180 as it is (night.later, bought half a second in, the take asked at tick 381). Two rows: 1c6baf8b above
+(never held), road (a) below (held at tick 470). Eight whole frames in each row, from the seat (the view
+"eyes"), rough tier, at the same ticks in both rows: 381, 400, 410, 420, 435, 450, 465, 480; the tick
+written under each frame, the tree at the left of each row. Each row's take is made in Node on its own
+tree by a tool outside the tree (the world written as makeWorldTake writes it) and drawn by the page of
+1c6baf8b through window.vrPoker.loadTake and still. It goes to the lead alone, attached, as he asked by
+name. I say nothing of how it looks.
