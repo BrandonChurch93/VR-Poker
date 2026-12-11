@@ -29,7 +29,7 @@ The hands' builder, by the lead's B6358 (2). Paper only. The trial keeps the nam
   (line 118), and leadTo("left", ...) and leadAndWork("left", ...) lead that wrist. 40 such lines in the file
   name a hand. A take the source moved to the other hand would leave each of them reading or leading the
   empty hand: by file every row that takes one of the five kinds with a named hand and reads it after.
-- In scripted.ts: holding(side) and doing() (lines 141-143) answer by the hand the script named; a moved take
+- In scripted.ts: holding(side) (line 140) and doing() (line 142) answer by the hand the script named; a moved take
   would have them answer for the other hand, or the test's reads must be turned.
 
 ## The other hand at the first place (MEASURED on trial 1708c54c, 10 seeds; FROM_OVER_TRIAL_READ.md)
