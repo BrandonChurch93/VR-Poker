@@ -1,0 +1,12 @@
+gate job g6s start 9:36:31 PM free 2741 MB; main 201973bc3
+gate exit 0 9:43:47 PM
+j3 after: 0 files differing; free 2741 MB 9:43:47 PM
+   hands.playthrough.test.ts.json standing {'passed': 6} scratch film {'passed': 6} rows whose word differs 0
+   pipeline.mouth.bytes.test.ts.json standing {'failed': 3, 'passed': 1} scratch film {'failed': 3, 'passed': 1} rows whose word differs 0
+   rough_mouth_on_the_join.test.mjs.json standing {'passed': 1} scratch film {'passed': 1} rows whose word differs 0
+   scene.donnie.mouth-neck.test.ts.json standing {'passed': 6} scratch film {'passed': 6} rows whose word differs 0
+   scene.men.holds.test.ts.json standing {'failed': 1, 'passed': 14} scratch film {'failed': 1, 'passed': 14} rows whose word differs 0
+   shop.economy-stress.test.ts.json standing {'passed': 12} scratch film {'passed': 12} rows whose word differs 0
+   table.dealjoin.test.ts.json standing {'passed': 5} scratch film {'passed': 5} rows whose word differs 0
+   tsc exit: standing 0 ; scratch film 0
+done 9:43:48 PM

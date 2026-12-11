@@ -5142,3 +5142,19 @@ standing rough fitted, laid in the scratch tree j3 and the tree's own put back (
   shop.economy-stress 12 of 12; hands.playthrough 6 of 6.
 Whether these 4 rows read so with the standing pair fitted the same way is job 1202's read (running next); until it is
 read, no word here on by record or by value.
+
+## 9:44 PM MT, Dec 10: job 1202 (437 s) READ: the same gate with the standing pair: the same 4 rows not passed, RED BY RECORD on both
+
+MEASURED (rhf6/gate/gate_rows_scratch_film_beside_standing_on_0743e0b4.json; job_gate_g6s.log): on 0743e0b4 in j3, the
+standing pair fitted by that tip's mouth (rough 6d6ee6fb, film 2da45963) beside the scratch film fitted (883c6eb2) with
+the same rough: tsc exit 0 on both; seven test files, 49 rows (my sum of 1, 6, 15, 4, 5, 12, 6); rows whose word differs
+between the two: 0 in every file. Not passed on both alike, 4 rows, each by its first line RED BY RECORD:
+- mouth.bytes, donnie film: "donnie's landed film file is what his fit builds: expected db9ba1f1... to be 2da45963..."
+  (with the scratch film: "... to be 883c6eb2..."): the tip's record names its own film db9ba1f1, which neither is.
+- mouth.bytes, sal rough and sal film: sha256 of Sal's files against Sal's record; no file of mine.
+- men.holds, "Donnie: lips.measured.json is what is read from his head and body files now": "Donnie film: expected
+  {(6)} to deeply equal {(6)}" on both (the cells that part are not printed in the first line; not looked into).
+So the gate does not tell the scratch film from the standing film by any row's word. It does not say how the tip's own
+film db9ba1f1 reads (not asked; the tip's own pair was read by jobs 1166 to 1169).
+Next: jobs 1203 and 1204, the page's cards-look rows on the second drawer (swiftshader), film, the standing then the
+scratch film, on the same page, each with its own marked counting copy; then the cells side by side.

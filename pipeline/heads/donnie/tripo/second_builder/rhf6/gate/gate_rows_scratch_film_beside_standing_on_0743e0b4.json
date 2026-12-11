@@ -1,0 +1,74 @@
+{
+ "is_": "the gate on 0743e0b4 in /tmp/w/j3: the scratch film of the sixth rule fitted (g6t) beside the standing pair fitted (g6s); a read; it judges nothing",
+ "files": {
+  "hands.playthrough.test.ts.json": {
+   "standing": {
+    "passed": 6
+   },
+   "scratchFilm": {
+    "passed": 6
+   },
+   "rowsWhoseWordDiffers": []
+  },
+  "pipeline.mouth.bytes.test.ts.json": {
+   "standing": {
+    "failed": 3,
+    "passed": 1
+   },
+   "scratchFilm": {
+    "failed": 3,
+    "passed": 1
+   },
+   "rowsWhoseWordDiffers": []
+  },
+  "rough_mouth_on_the_join.test.mjs.json": {
+   "standing": {
+    "passed": 1
+   },
+   "scratchFilm": {
+    "passed": 1
+   },
+   "rowsWhoseWordDiffers": []
+  },
+  "scene.donnie.mouth-neck.test.ts.json": {
+   "standing": {
+    "passed": 6
+   },
+   "scratchFilm": {
+    "passed": 6
+   },
+   "rowsWhoseWordDiffers": []
+  },
+  "scene.men.holds.test.ts.json": {
+   "standing": {
+    "failed": 1,
+    "passed": 14
+   },
+   "scratchFilm": {
+    "failed": 1,
+    "passed": 14
+   },
+   "rowsWhoseWordDiffers": []
+  },
+  "shop.economy-stress.test.ts.json": {
+   "standing": {
+    "passed": 12
+   },
+   "scratchFilm": {
+    "passed": 12
+   },
+   "rowsWhoseWordDiffers": []
+  },
+  "table.dealjoin.test.ts.json": {
+   "standing": {
+    "passed": 5
+   },
+   "scratchFilm": {
+    "passed": 5
+   },
+   "rowsWhoseWordDiffers": []
+  }
+ },
+ "tsc_g6s": "0",
+ "tsc_g6t": "0"
+}
