@@ -1,0 +1,49 @@
+HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 changes 0 (the probe tests/zz_yawgrid.test.ts untracked beside)
+PROBE /home/user/probes/zz_yawgrid.test.ts sha256 7ca11eed858c62fd549d9924128269dc6adfc85b8816c7fedbe964bf07418ad8
+COMMAND ZZ_CUT=31056 NO_COLOR=1 npx vitest run --project unit tests/zz_yawgrid.test.ts   (by /tmp/probe.sh zz_yawgrid /home/user/prints/b6489.3.yawgrid.joined.ab14c7dc.raw.txt ZZ_CUT=31056)
+START 2:11:11 PM free 4333 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_yawgrid.test.ts > zz_yawgrid > seed 2, the cut at tick 31056: Sal's left hold's step and the yaw on his chest for 16 ticks to the cut, as it is and with the yaw asked at the tick
+YAWGRID seed 2, the cut at tick 31056; the man's stepped is false; faceAt called for Sal 806 times, its yaw swapped on 35
+YAWGRID tick 31040 (cut - 16, tick mod 4 = 0) "idle" look pot.1 since 31012; AS IT IS: hold's step 5.94 mm, yaw on his chest 7.575 deg (-0.809 from the tick before); YAW ASKED AT THE TICK: hold's step 5.94 mm, yaw 7.575 deg (-0.809 from the tick before)
+YAWGRID tick 31041 (cut - 15, tick mod 4 = 1) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 7.575 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 7.575 deg (0.000 from the tick before)
+YAWGRID tick 31042 (cut - 14, tick mod 4 = 2) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 7.575 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 7.575 deg (0.000 from the tick before)
+YAWGRID tick 31043 (cut - 13, tick mod 4 = 3) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 7.575 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 7.575 deg (0.000 from the tick before)
+YAWGRID tick 31044 (cut - 12, tick mod 4 = 0) "idle" look pot.1 since 31012; AS IT IS: hold's step 8.21 mm, yaw on his chest 6.453 deg (-1.122 from the tick before); YAW ASKED AT THE TICK: hold's step 8.21 mm, yaw 6.453 deg (-1.122 from the tick before)
+YAWGRID tick 31045 (cut - 11, tick mod 4 = 1) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 6.453 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 6.453 deg (0.000 from the tick before)
+YAWGRID tick 31046 (cut - 10, tick mod 4 = 2) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 6.453 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 6.453 deg (0.000 from the tick before)
+YAWGRID tick 31047 (cut - 9, tick mod 4 = 3) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 6.453 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 6.453 deg (0.000 from the tick before)
+YAWGRID tick 31048 (cut - 8, tick mod 4 = 0) "idle" look pot.1 since 31012; AS IT IS: hold's step 10.67 mm, yaw on his chest 4.992 deg (-1.461 from the tick before); YAW ASKED AT THE TICK: hold's step 10.67 mm, yaw 4.992 deg (-1.461 from the tick before)
+YAWGRID tick 31049 (cut - 7, tick mod 4 = 1) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 4.992 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 4.992 deg (0.000 from the tick before)
+YAWGRID tick 31050 (cut - 6, tick mod 4 = 2) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 4.992 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 4.992 deg (0.000 from the tick before)
+YAWGRID tick 31051 (cut - 5, tick mod 4 = 3) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 4.992 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 4.992 deg (0.000 from the tick before)
+YAWGRID tick 31052 (cut - 4, tick mod 4 = 0) "idle" look pot.1 since 31012; AS IT IS: hold's step 13.26 mm, yaw on his chest 3.173 deg (-1.819 from the tick before); YAW ASKED AT THE TICK: hold's step 13.26 mm, yaw 3.173 deg (-1.819 from the tick before)
+YAWGRID tick 31053 (cut - 3, tick mod 4 = 1) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 3.173 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 3.173 deg (0.000 from the tick before)
+YAWGRID tick 31054 (cut - 2, tick mod 4 = 2) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 3.173 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 3.173 deg (0.000 from the tick before)
+YAWGRID tick 31055 (cut - 1, tick mod 4 = 3) "idle" look pot.1 since 31012; AS IT IS: hold's step 0.00 mm, yaw on his chest 3.173 deg (0.000 from the tick before); YAW ASKED AT THE TICK: hold's step 0.00 mm, yaw 3.173 deg (0.000 from the tick before)
+YAWGRID tick 31056 (cut, tick mod 4 = 0) "deal the draw" look Donnie.2 since 31056; AS IT IS: hold's step 26.53 mm, yaw on his chest 1.011 deg (-2.162 from the tick before); YAW ASKED AT THE TICK: hold's step 26.53 mm, yaw 1.011 deg (-2.162 from the tick before)
+YAWGRID controls: the hold by drawAt from the hold by the scene's draw, the most on these ticks 0.00 mm; on the ticks with tick mod 4 = 0 the yaw asked at the tick from the yaw as it is, the most 0.000 deg; drawn as he is again after the six: 0.00 mm from A
+YAWGRID Sal's left hold's step on the cut (tick 31056); the yaw on his chest on tick 31055: as it is 3.173 deg, asked at the tick 3.173 deg
+YAWGRID   A  as he is, the yaw as it is:                 26.53 mm (x -21.96, y 4.42, z 14.22); yaw 1.011 deg (-2.162 from the tick before)
+YAWGRID   D  his slice of the tick before, yaw as it is: 15.75 mm (x -11.43, y 0.70, z 10.82); yaw 1.011 deg (-2.162 from the tick before)
+YAWGRID   Ah as he is, the yaw held at the tick before's: 11.92 mm (x -10.40, y 4.42, z 3.79); yaw 3.173 deg
+YAWGRID   Dh his slice before, the yaw held:              0.70 mm (x 0.00, y 0.70, z 0.00); yaw 3.173 deg
+YAWGRID   At as he is, the yaw asked at the tick on both ticks:  26.53 mm (x -21.96, y 4.42, z 14.22); yaw 1.011 deg (-2.162 from the tick before)
+YAWGRID   Dt his slice before, the yaw asked at the tick on both: 15.75 mm (x -11.43, y 0.70, z 10.82); yaw 1.011 deg (-2.162 from the tick before)
+YAWGRID   the yaw's part of the cut's step: D from Dh 15.74 mm (x -11.43, y 0.00, z 10.82); A from Ah 15.57 mm (x -11.56, y 0.00, z 10.43); the hold on tick 31055 with the yaw asked at the tick from the hold as it is 0.00 mm (x 0.00, y 0.00, z 0.00); At from A 0.00 mm (x 0.00, y 0.00, z 0.00); Dt from D 0.00 mm (x 0.00, y 0.00, z 0.00)
+
+ ✓ |unit| tests/zz_yawgrid.test.ts (1 test) 8080ms
+     ✓ seed 2, the cut at tick 31056: Sal's left hold's step and the yaw on his chest for 16 ticks to the cut, as it is and with the yaw asked at the tick  8078ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:11:12
+   Duration  11.00s (transform 2.17s, setup 0ms, import 2.73s, tests 8.08s, environment 0ms)
+
+EXIT 0
+END 2:11:23 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PROBE DONE
