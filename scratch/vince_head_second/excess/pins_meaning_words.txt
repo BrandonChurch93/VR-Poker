@@ -1,0 +1,20 @@
+pins_meaning_words.txt -- words and forecast BEFORE the read, written 1:58:08 AM MT, Friday December 11, by /root/vince_head_second.
+p1_make_paper.txt's part D names as NOT READ "the pins' meaning", and its line 25 says of the pin file's words "What those words
+are taken over: NOT READ tonight". This read is of that alone. It rules nothing and proposes nothing.
+
+THE READ (files of the clone at 85a2bb58, by grep, sed and one capped python that hashes nothing but what the pin's own tool
+names; no make, no draw, no test run, no bar, no file of the tree written): pipeline/heads/vince/tripo/shape_pins.py,
+shape_pins.json, shape_pins.points.json (their first lines and keys), and tests/faces.head.vince.test.ts from its line 1018 to
+its line 1146 (line numbers as grep -n printed them at 1:42 and 1:46 AM MT). If the pin's tool is short enough to follow, I hash
+the placed film's mouthStretchLeft and mouthStretchRight moves the way the tool says and set the two against the pin file's.
+
+FORECAST, before the read.
+ M1: a pin is the sha256 of ONE shape's float32 moves over every point of the head (not over a set of points): so a make that
+     moves any point's move in mouthStretchLeft and mouthStretchRight changes those two pins.
+ M2: the test at line 1018 hashes each shape of the placed film and holds every shape that theMendNames does not name to the
+     pin; theMendNames is [] in the file, so all shapes are held.
+ M3: the placed film's two shapes hash to the pin file's own values (the placed film is the pin's pair or moves as it): the same.
+ M4: a rough tier's pin: UNKNOWN to me whether the file holds one; forecast: film alone or both, I do not know.
+
+DISK AND SIZE, said first: root 1,666 MB (1:57:46 AM MT, MEASURED). No file of mine but this one, its print (forecast under 6 kB)
+and a note; four pushes. Memory of the hash: forecast under 200 MB; time under 5 s.
