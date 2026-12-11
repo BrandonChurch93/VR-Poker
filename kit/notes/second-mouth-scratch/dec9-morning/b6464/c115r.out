@@ -1,0 +1,28 @@
+THE ROWS' STATES (forecast: 7 failed, 9 passed; reds by place 1, 5, 8, 9, 12, 13, 15): c115 "Tests  7 failed | 9 passed | 15 skipped (31)"; rows read 16; red by place [1, 5, 8, 9, 12, 13, 15]; at the key's turn (c114) [1, 5, 7, 8, 9, 12, 13, 15]; rows whose state differs from c114's, by place: [7]; RED AGAINST THE FORECAST, by place: none; green against the forecast: none -> HELD
+A ROW FAILED BY TIME: 2 lines; the first: → Test timed out in 480000ms.
+X1 (forecast: the block takes the page's still a second and a third time; the head line is printed): the head line: the key's turn 40, the draw's turn 34.5; normals turned on 1 draws, 804 points (teeth_upper 804 Float32Array); the first still taken again after the normals were put back: 0 channel values of 5760000 differ from the first, the most by 0; the turned still against the first: 2437 px differ inside the row's box and 0 outside it, the most by 21 in a channel -> HELD
+X2 (forecast: the first still comes back px for px, 0 channel values differ): 0 of 5760000 channel values differ, the most by 0 -> HELD
+X3 (forecast: more than 2,000 px differ inside the row's box; outside it UNKNOWN): 2437 px inside, 0 px outside, the most by 21 in a channel -> HELD
+THE PX: c115 prints 2379 outline px; of c114's 2379 px on a triangle, 2379 stand in c115 at the same place
+THE FIRST STILL against c114's draw (the same film, the key's own turn), px by px in Lum by the readers' weights: apart 0.031 in the mean, 0.050 at the most (c114 prints one place) -> the same draw
+X4 (forecast: the outline's mean Lum with the normals turned 163.5 to 166.0): measured 163.75 over 2379 px (first still 169.97); on teeth_upper alone 166.84 over 2288 px (first still 173.11) -> HELD
+X5 L (the line), measured less carried, in Lum: all 2379 px: mean with sign -0.16, mean without sign 2.27, the largest 14.9; teeth_upper's 2288 px: +0.04, 2.16, 11.3; the px within 2 Lum: 0.542, within 5: 0.918
+X5 C (the curve of ten lots), measured less carried, in Lum: all 2379 px: mean with sign -1.86, mean without sign 5.43, the largest 14.9; teeth_upper's 2288 px: -1.73, 5.45, 14.7; the px within 2 Lum: 0.193, within 5: 0.496
+X5 G (the line before the screen's curve), measured less carried, in Lum: all 2379 px: mean with sign -1.13, mean without sign 2.32, the largest 36.1; teeth_upper's 2288 px: -0.97, 2.21, 36.1; the px within 2 Lum: 0.530, within 5: 0.923
+X5 (forecast: mean without sign under 3 Lum by each way, the largest under 20) -> MISSED. Beside, the change itself, measured turned less first: mean with sign -6.22, without sign 6.25, the largest 19.4; px on the head's draw (91): the largest change 15.0
+DOES A PX MOVE ALONG THE LINE: over teeth_upper's px, the measured change of lit over paint on the change of sky share (mean change of share -0.0340, from -0.0477 to +0.0132): slope through nothing 0.887; slope with a start 0.176, start -0.0256, r 0.12; the line L's slope across px at one turn is 0.918. Measured slope over L's: 0.97
+   by fifths of teeth_upper's px by share at the key's turn (share: measured change in Lum | carried by L, C, G): 0.57: -7.6 | -4.7, -4.8, -5.8 ; 0.71: -6.1 | -6.2, -12.3, -4.9 ; 0.74: -5.6 | -6.9, -7.4, -5.2 ; 0.77: -6.0 | -7.1, -0.9, -5.4 ; 0.80: -6.2 | -6.6, +2.7, -5.1
+THE READER'S STAND-INS on the measured px beside the carries L, C, G: row 7 1.019 | 1.020, 1.031, 1.026; row 3 left 0.823 | 0.829, 0.828, 0.823; row 3 right 0.688 | 0.702, 0.694, 0.693; row 6 left 0.741 | 0.752, 0.754, 0.749; row 6 right 0.600 | 0.615, 0.621, 0.599; outline px at Lum 100 or under in the right tenth 62 | 54, 58, 55
+THE ROWS BY THEIR OWN RULES, from the page's own lines; the key's turn (c114) -> the draw's turn 34.5 (c115):
+   row 7, teeth over lip (bar 0.936 to 1.036): the teeth's mean Lum, the ratio: 170, 1.058 [RED] -> 163.7, 1.019 [green]
+   row 8, lip's fall (1.18 within 0.05): band, box, ratio: 160.7, 151, 1.064 [RED] -> 160.7, 151, 1.064 [RED]
+   row 12, taper (left 0.443, right 0.697, within 0.06): left px, right px, middle px, left, right: 13.8, 13.7, 20.5, 0.673, 0.668 [RED] -> 13.8, 12.7, 20.3, 0.68, 0.626 [RED]
+   row 3, ends' light (no more than 0.84 left, 0.72 right): left, right: 0.827, 0.701 [green] -> 0.822, 0.687 [green]
+   row 6, fall into the corners (bars 0.78 and 0.75): left, right: 0.736, 0.614 [green] -> 0.726, 0.601 [green]
+   row 13, corners: the row as lit's px, its x from, to; dark px left, right, mouth px, left, right: 2220, 133, 262, 12, 15, 157, 0.076, 0.096 [RED] -> not in the log [RED]
+   row 1, dark over the tooth tops (bar 0): px, columns: 33, 15 [RED] -> 30, 13 [RED]
+X6 (forecast: row 7 reads 1.020 to 1.031 and turns green; row 12 right 0.642 to 0.657; row 3 green; row 6 keeps green; row 13 keeps RED; row 8 keeps RED): row 7 1.019 OUTSIDE the forecast, green; row 12 right 0.626 OUTSIDE the forecast; rows 3, 6, 13, 8: green, green, RED, RED -> MISSED
+X7 (forecast: 640 to 780 s; lowest disk 3,150 MB or more; memory over 6,000 MB): the chain's clock reads 1:25:24 PM to 1:37:44 PM; the page's own run 740 s; lowest disk 3163 MB at 1:27:03 PM; memory at the chain's reads [7171, 7139, 7139] -> HELD
+WHAT THIS IS NOT: one draw at one turn, with the normals turned in the page's memory by the reader's own sum. A make at that turn is not drawn; whether a made file's normals equal these is UNKNOWN. No value is named for placing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 27; limit 40)
