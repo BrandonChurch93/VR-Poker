@@ -1,0 +1,40 @@
+CHECK, seen first: flat white through the grade prints 238.9 219.2 219.2; the page printed 239 219 219. CHECK HOLDS.
+splits of 16 samples among 8 colours: 245157; what they can sum to (red, green, blue, upper teeth): 19533
+x,y where | the nearest sum, its miss (of 255), how many splits give that sum, the split | the next nearest sum's miss
+774,541 inside | miss 0.3; 1 split: hollow 10, upper 6 | next 4.8
+774,542 inside | miss 0.3; 1 split: hollow 10, upper 6 | next 4.8
+774,543 inside | miss 0.3; 1 split: hollow 10, upper 6 | next 4.8
+774,544 inside | miss 0.3; 1 split: hollow 11, upper 5 | next 4.1
+774,545 inside | miss 0.5; 1 split: hollow 13, upper 3 | next 3.8
+776,532 above  | miss 0.2; 1 split: skin 16 | next 1.7
+776,533 above  | miss 0.2; 1 split: skin 16 | next 1.7
+776,534 above  | miss 0.2; 1 split: skin 16 | next 1.7
+777,532 above  | miss 0.2; 1 split: skin 16 | next 1.7
+777,533 above  | miss 0.2; 1 split: skin 16 | next 1.7
+777,534 above  | miss 0.2; 1 split: skin 16 | next 1.7
+778,532 above  | miss 0.2; 1 split: skin 16 | next 1.7
+778,533 above  | miss 0.2; 1 split: skin 16 | next 1.7
+778,534 above  | miss 0.2; 1 split: skin 16 | next 1.7
+779,532 above  | miss 0.2; 1 split: skin 16 | next 1.7
+779,533 above  | miss 0.2; 1 split: skin 16 | next 1.7
+779,534 above  | miss 0.2; 1 split: skin 16 | next 1.7
+780,533 above  | miss 0.2; 1 split: skin 16 | next 1.7
+780,534 above  | miss 0.2; 1 split: skin 16 | next 1.7
+781,533 above  | miss 0.2; 1 split: skin 16 | next 1.7
+781,534 above  | miss 0.2; 1 split: skin 16 | next 1.7
+782,534 above  | miss 0.2; 1 split: skin 16 | next 1.7
+783,534 above  | miss 0.2; 1 split: skin 16 | next 1.7
+784,534 above  | miss 0.2; 1 split: skin 16 | next 1.7
+898,533 above  | miss 0.4; 1 split: skin 15, upper 1 | next 1.7
+899,533 above  | miss 0.4; 1 split: skin 14, upper 2 | next 1.8
+900,532 above  | miss 0.2; 1 split: skin 16 | next 1.7
+900,533 above  | miss 0.4; 1 split: skin 14, upper 2 | next 1.8
+902,531 above  | miss 0.2; 1 split: skin 16 | next 1.7
+902,532 above  | miss 0.2; 1 split: skin 16 | next 1.7
+902,533 above  | miss 0.2; 1 split: skin 16 | next 1.7
+905,548 inside | miss 0.3; 1 split: hollow 4, upper 12 | next 3.2
+905,549 inside | miss 0.5; 1 split: hollow 6, upper 10 | next 4.4
+all 33 px: the nearest sum has one split only at 33; the greatest miss 0.5; the least miss of a next nearest sum 1.7
+inside (7 px), samples in all: hollow 64, upper 48
+above (26 px), samples in all: skin 411, upper 5
+px whose nearest sum reads as all three channels over 127 (the test prints such a px as skin): 33 of 33; of them with no skin sample: 7

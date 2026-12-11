@@ -1,0 +1,31 @@
+THE PARTS' CODE, A PAGE, written 5:33:10 AM MT Dec 11 (clock read). Reads at rest of c102's kept print and of the test's copy (blob 732af8f1).
+Nothing made, drawn, stepped or changed. No test changed. No row's colour changed by me.
+
+MISSES AND DOUBTS FIRST
+ A1 MY TEST'S PRINT IS NOT SO AT 7 PX. Row 1's no-bar line prints "of the 33 px, by the parts' picture: skin 33". By the split of 16
+    samples among all eight colours, 7 of the 33 hold no skin sample: upper teeth 3 to 12 and hollow 4 to 13 of 16 (the 7 inside the
+    outline, x 774 and x 905). The test's code sets a bit for each channel over 127 and reads all three set as skin (mouthpage lines 516,
+    590, 668, 1062). A px of upper teeth (yellow) and hollow (blue) mixed reads 191 174 200 at 6 and 10 of 16: all three over 127.
+ A2 ROW 16's GREEN LEANS ON THAT CODE (the hold: "the line above the tops of his upper teeth holds no px of the mouth's piece", bar 0;
+    lines 1119 to 1124). On the base film it printed: 7 px of the line, "skin 7; of the mouth's piece 0". Whether those 7 hold samples
+    of the mouth's piece: UNKNOWN; no px of the hold is in any kept print. By the ladder (c102ladder2.out) a px reads as skin from 4 of
+    16 samples of skin over black. I do not call row 16 RED and I do not call its green shown by number.
+ A3 Row 15 (the pits, RED: 38 and 27 px) uses the same code; a mixed px there reads as skin and is not counted, so its count can only be
+    too low by it, not too high. Its prints "skin 22" and "skin 33" of the boxes may hold mixed px: UNKNOWN.
+ A4 My miss: c102shares.py and c102shares2.py split among three colours where eight stand. Run again among eight (c102shares3.py, words
+    and forecast pushed before the run).
+
+MEASURED (python3 /tmp/l99/c102shares3.py, out b6172/c102shares3.out; grep and sed -n on /tmp/l41/mouthpage.ts)
+ B1 The check holds (flat white 238.9 219.2 219.2). 245,157 splits of 16 samples among 8 colours give 19,533 sums.
+ B2 At all 33 px the nearest sum is given by one split only; the greatest miss 0.5 of 255; the next nearest sum stands 1.7 or more off.
+ B3 The 26 above: skin 411 samples, upper teeth 5, nothing else. The 7 inside: hollow 64, upper teeth 48, nothing else.
+ B4 33 of 33 read as all three channels over 127; 7 of them with no skin sample. The forecast held in each part.
+ B5 The rows that lean on the code by a bar: 15 and 16 only (expect lines 1117 and 1124). Row 1 leans on it for no bar (line 776 prints).
+ B6 Rough draws 4 samples a px in one pass (config/showcase.json tiers.rough). What the code reads there: UNKNOWN, not reckoned.
+
+ON PAPER ONLY, no draw asked: what a draw of the hold would have to print to settle A2: for each of the line's 7 px its three
+ channels on the parts' picture, split by c102shares3's rule. Forecast, before any such print: at least 1 of the 7 holds a sample
+ that is not skin. If all 7 are skin 16 of 16, the green stands by number. That draw is not opened; B6172 (6) gave one draw, used.
+
+WHAT THIS PAGE CANNOT SAY: a colour between two parts on one face of the head is not one of the eight and would show as a miss; none
+ of the 33 px shows one. It says nothing of why a px is dark.
