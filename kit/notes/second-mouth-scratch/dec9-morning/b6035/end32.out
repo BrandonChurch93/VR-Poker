@@ -1,0 +1,33 @@
+film: 12499 points, 22333 triangles, the piece's points (part not 0) 768; the mesh's own scale in the room [1.0, 1.0, 1.0] (1 = the file's unit is the room's metre; 0.001 of it = 1 mm)
+  at rest: piece points on the front's side of their nearest skin triangle by more than 0.1 mm: 4 of 768 (nearest place in a triangle's inside at 0 of them); the ten farthest: row 12286 part 5 +32.80 mm, row 11847 part 4 +14.62 mm, row 11835 part 4 +13.73 mm, row 11799 part 4 +11.35 mm, row 12447 part 5 +0.00 mm, row 12448 part 5 +0.00 mm, row 12446 part 5 +0.00 mm, row 12444 part 5 +0.00 mm, row 12453 part 5 +0.00 mm, row 12454 part 5 +0.00 mm
+  tick 71: piece points on the front's side of their nearest skin triangle by more than 0.1 mm: 19 of 768 (nearest place in a triangle's inside at 2 of them); the ten farthest: row 11877 part 4 +12.78 mm, row 11876 part 4 +12.28 mm, row 11756 part 4 +12.11 mm, row 11757 part 4 +12.09 mm, row 11870 part 4 +11.95 mm, row 11871 part 4 +11.56 mm, row 12197 part 5 +10.87 mm, row 11750 part 4 +10.73 mm, row 11751 part 4 +10.11 mm, row 12180 part 5 +8.81 mm
+  tick 100: piece points on the front's side of their nearest skin triangle by more than 0.1 mm: 20 of 768 (nearest place in a triangle's inside at 2 of them); the ten farthest: row 12377 part 5 +41.47 mm, row 12328 part 5 +34.53 mm, row 12327 part 5 +32.48 mm, row 11741 part 4 +31.66 mm, row 11746 part 4 +27.52 mm, row 11882 part 4 +15.16 mm, row 11877 part 4 +13.02 mm, row 11876 part 4 +12.34 mm, row 12197 part 5 +11.28 mm, row 11744 part 4 +11.09 mm
+  the named rows (mm at rest | tick 71 | tick 100; skin triangle of the nearest place at tick 71; "in" = the place lies in the triangle's inside, "edge" = on its edge or corner):
+    row 12224 part 5: -3.23 edge | -1.83 edge | -1.54 in; skin 10400
+    row 12201 part 5: -1.31 edge | -3.73 edge | -1.22 edge; skin 9907
+    row 12202 part 5: -2.80 in | -1.37 in | -1.77 in; skin 9907
+    row 12200 part 5: -2.55 edge | -2.40 edge | +0.78 in; skin 9892
+    row 12177 part 5: -1.25 edge | -1.63 in | -1.97 edge; skin 10412
+    row 12455 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 10296
+    row 12456 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 10323
+    row 12457 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 10346
+    row 12458 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 10371
+    row 12490 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 9869
+    row 12491 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 9868
+    row 12492 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 9866
+    row 12493 part 5: -1.24 edge | +1.39 edge | -1.65 edge; skin 10150
+    row 12494 part 5: -1.71 in | +1.84 edge | -1.63 edge; skin 9777
+    row 12495 part 5: -1.14 edge | -1.49 edge | -1.31 edge; skin 9844
+    row 12497 part 5: -1.05 edge | +1.33 in | +0.86 in; skin 10156
+rough: 6785 points, 11840 triangles, the piece's points (part not 0) 1830; the mesh's own scale in the room [1.0, 1.0, 1.0] (1 = the file's unit is the room's metre; 0.001 of it = 1 mm)
+  at rest: piece points on the front's side of their nearest skin triangle by more than 0.1 mm: 1627 of 1830 (nearest place in a triangle's inside at 939 of them); the ten farthest: row 4740 part 6 +67.30 mm, row 6274 part 6 +67.30 mm, row 4037 part 6 +66.69 mm, row 4005 part 6 +65.78 mm, row 4017 part 6 +65.42 mm, row 3985 part 6 +64.90 mm, row 4521 part 6 +64.62 mm, row 4075 part 6 +64.28 mm, row 3866 part 6 +64.24 mm, row 4189 part 6 +64.00 mm
+  tick 71: piece points on the front's side of their nearest skin triangle by more than 0.1 mm: 1621 of 1830 (nearest place in a triangle's inside at 969 of them); the ten farthest: row 6274 part 6 +67.30 mm, row 4740 part 6 +67.30 mm, row 4037 part 6 +66.69 mm, row 4005 part 6 +65.78 mm, row 4017 part 6 +65.42 mm, row 3985 part 6 +64.90 mm, row 4521 part 6 +64.62 mm, row 4075 part 6 +64.28 mm, row 3866 part 6 +64.24 mm, row 6216 part 6 +64.00 mm
+  tick 100: piece points on the front's side of their nearest skin triangle by more than 0.1 mm: 1626 of 1830 (nearest place in a triangle's inside at 971 of them); the ten farthest: row 4740 part 6 +67.30 mm, row 6274 part 6 +67.30 mm, row 4037 part 6 +66.69 mm, row 4005 part 6 +65.78 mm, row 4017 part 6 +65.42 mm, row 3985 part 6 +64.90 mm, row 4521 part 6 +64.62 mm, row 4075 part 6 +64.28 mm, row 3866 part 6 +64.24 mm, row 6216 part 6 +64.00 mm
+  the named rows (mm at rest | tick 71 | tick 100; skin triangle of the nearest place at tick 71; "in" = the place lies in the triangle's inside, "edge" = on its edge or corner):
+    row 6713 part 5: -14.88 edge | +10.92 edge | +10.79 edge; skin 3861
+    row 6714 part 5: +2.06 edge | -0.50 in | -0.51 edge; skin 6380
+    row 6778 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 1113
+    row 6779 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 3799
+    row 6780 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 1143
+    row 6783 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 1143
+    row 6784 part 5: +0.00 edge | +0.00 edge | +0.00 edge; skin 1089

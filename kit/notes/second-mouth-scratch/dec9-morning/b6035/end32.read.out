@@ -1,0 +1,18 @@
+end32 as it ran, by files. Written at 10:12:39 PM MT Dec 10. Disk 3502 MB. Words first: 23ebb3f7. No draw, no file changed. Nothing made, carried, placed or named. No bar.
+RED FIRST
+1. THE READ DOES NOT ANSWER ITS QUESTION. Why the film's piece stands before the skin at its two ends, and the rough's does not, stays UNKNOWN.
+   The sign I took (the nearest skin triangle's own front) does not tell inside the head from outside it: on the rough it puts 1,627 of 1,830 piece
+   points "on the front's side" at rest, the teeth's parts among them at +67 mm. I draw nothing from the signs.
+2. MY TOOL'S FAULT on its first run: a skin triangle with no area gave no distance and was taken as the nearest; six of the rough's rest rows printed
+   no number (b6035/end32.first.out). One thing changed, pushed before the second run (05c842a1). The film's lines are the same in both prints.
+3. MY SLIP: one check line used a shell form I had set aside; the machine stopped it after it had printed. No file was touched by it.
+MEASURED (python3 -B /tmp/l33/end32.py; print b6035/end32.out):
+ the head mesh's own scale in the room, film and rough: 1.0, 1.0, 1.0. So the room's mm in tonight's prints are the head file's mm. This takes
+   red line 3 of b6035/paper8.out: the 0.00 to 6.70 mm there are head-file mm, the piece's number 5.
+ film, the three fan points, distance to the nearest place on the skin (at rest | tick 71 | tick 100), sign not relied on:
+   row 12224: 3.23 | 1.83 | 1.54 mm.   row 12201: 1.31 | 3.73 | 1.22 mm.   row 12202: 2.80 | 1.37 | 1.77 mm.
+ film, the fans' rim rows 12455 to 12458 and 12490 to 12492: 0.00 mm at rest and at both ticks: they lie on the skin's own edge.
+ film, rim rows 12493, 12494, 12495, 12497: 1.05 to 1.71 mm from the skin at rest, 1.33 to 1.84 mm at tick 71: these four do NOT lie on the skin's edge.
+ rough, row 6714 (the twin's): 2.06 mm at rest, 0.50 and 0.51 mm in the two poses. Rows 6778 to 6784 (the rim there): 0.00 mm.
+IN WORDS: on the film, at the frame's left end, four rim rows of the fan stand 1 to 2 mm off the skin's edge, where the rims elsewhere lie on it.
+ Whether that is where the 29 and 24 px of the left fan come from is NOT read here.
