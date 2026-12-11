@@ -1,0 +1,36 @@
+B6398 (4), THE FOURTH READ: THE TWO ROW FILES AS THEY STAND, ON ab14c7dc'S PARENT. FORECAST, PUSHED BEFORE THE RUNS.
+Written 12:37:26 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Read-only: one process at a
+time, nothing built, laid, named, offered, placed or reverted; no test changed, no bar moved, no time limit touched.
+Headset: UNKNOWN.
+
+1. WHAT IS HELD (MEASURED by me, NOT CAST by the first table; print b6398.4c.laugh-commit.print.txt at 6d3ddd06)
+   ab14c7dc changes Donnie's laugh at tick 21485 of seed 2 (F1.32 before it, F1.33 after); its parent's night of seed 2 is
+   the same as 34cd2458's to the byte for the first 830 happenings, to tick 57391. The rows are red on ab14c7dc's code (2
+   steps over 60 mm at tick 31056) and green on 34cd2458 (0). On the parent itself they are NOT READ: the one link left.
+   git diff --quiet a97378a6 aef3b018 -- tests/table.loosesteps.test.ts tests/table.fansteps.test.ts: the same files.
+
+2. THE READ
+   Tree: a97378a6d2ebc40be872409cee0ad7c0faea5ad4 detached, 0 changes, no zz file.
+   Commands, whole, one after the other, never two at once:
+     /tmp/onetest2.sh tests/table.loosesteps.test.ts /home/user/prints/b6398.4d.loosesteps.parent.a97378a6.raw.txt
+     /tmp/onetest2.sh tests/table.fansteps.test.ts /home/user/prints/b6398.4d.fansteps.parent.a97378a6.raw.txt
+   each of which runs: NO_COLOR=1 timeout -k 5 900 npx vitest run --project unit --reporter=verbose <the file>
+   (the stop at 900 s is the lead's of B5534 (1), on the command and not in a test.)
+   Free memory read before each (not under 1,500 MB); disk not under 2,000 MB free.
+
+3. THE FORECAST (mine, STATED, written before the runs)
+   a. tests/table.loosesteps.test.ts: GREEN, 1 row of 1; the list 772 items; 71,492 ticks; over 60 mm by the table 0; the
+      largest step 58.6 mm at tick 16096, stack.Vince.5 (that tick stands before every difference read). 200 to 250 s.
+   b. tests/table.fansteps.test.ts: GREEN, 6 rows of 6; the table's steps over 60 mm 0; the largest step of a card 54 to
+      57 mm, at tick 26361, card.17 (55.7 mm there on 34cd2458). 290 to 340 s.
+   I hold a and b at about four in five, not higher: the parent's Sal and men code is the joined line's (29 files off the
+   table's own line), and I have not read his hold on the parent's deal at 30968.
+   RED NOT FORECAST, mailed at once: either file red; a step over 60 mm by the table; a run stopped at 900 s.
+
+4. WHAT IT WOULD AND WOULD NOT SAY
+   WOULD, if both are green with 0: the two row files go from 0 to 2 on seed 2 at ab14c7dc and at no commit before it on
+   that line, by the laugh it changes; the chain is then read end to end.
+   If either is red on the parent: the 2 are older than ab14c7dc, my reading of the third read is wrong in its last link,
+   and I say so at once.
+   WOULD NOT: say ab14c7dc is wrong or ask its revert (B5178); read another seed; read bar 8 or the pot trial on the
+   joined code.
