@@ -51,3 +51,8 @@ So the found fault is MEASURED and stays not mended: on the rough head at rest a
 - The other rows: no ring.
 
 Nothing named, offered or laid. No src line and no head file changed.
+
+## Correction, 10:58 AM MT (added under the text above; no row of it reworded)
+Where the text above speaks of the film head for the px under the lip: MEASURED on film (b6320) is only that no px outside the mouth's crop changes
+over the three weights. Inside the crop the lower row's px and the lip's were not told apart on film. Whether a px of the lower row shows under
+the lip at weight 0 on the film head is UNKNOWN, until read F of WORDS_b6338_5.md.
