@@ -1,0 +1,13 @@
+lip_shade_record_words.txt -- words and a forecast, written 1:27:12 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the read.
+After next_reads_sheet_note4 ("whether the pair before the shade is kept anywhere: UNKNOWN, not looked for"): I look, by files of my
+clone alone, read only, no python, root 0 MB:
+  (1) rg -l pointsWhoseColourChanged pipeline/heads/vince   (lip_shade.py's records: the files that hold its own word);
+  (2) in each, by jq: film's and rough's pointsWhoseColourChanged, keptAtTheLowerMiddle, theLinesOwnPointsKept, gitBlobBeforeAndAfter;
+  (3) for each blob so named: whether my clone's object store holds it (git cat-file -e), and whether it is the placed film
+      (4bcaaff2...), the film before (ce2108cb...) or the film of 4a8d41e8 (72111dd2...).
+No make, no draw, no test, no bar. It says where line 16's count of the tool's own record stands beside tonight's reads; it moves no row.
+FORECAST (written now; nothing read):
+ L1. At least one record is found; its film row says pointsWhoseColourChanged 422.
+ L2. No record names the placed film 4bcaaff2 as the shade's "after" (later steps followed the shade).
+ L3. No "before" blob of a record is held in my clone's object store (the clone is shallow and the pairs before the shade were
+     never placed).
