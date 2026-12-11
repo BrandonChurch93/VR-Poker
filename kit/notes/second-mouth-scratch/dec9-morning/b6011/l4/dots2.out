@@ -1,0 +1,41 @@
+edges one triangle alone holds, by number: skin 1117, the piece 517; the skin's open edges with shared places as one: 117 in 3 loops; the lips' line: 35 edges in 1 loops
+the far log, tick 40, the samples off: dots 0
+the far log, tick 71, the samples off: dots 0
+the far log, tick 100, the samples off: dots 0
+the far log, tick 125, the samples off: dots 0
+tick 40, dot px 503,400: nearest one-triangle edge of the skin 2.72 px off ((np.int64(2796), np.int64(2798))), of the piece 2.72 px off ((np.int64(6775), np.int64(6776))); the lips' line 2.72 px off; colours [196, 201, 178] against [208, 191, 191], one sample of four would be [160, 231, 139]
+     skin triangle 3818 (points 421 359 450): 64 places; longest side 19.9 px, least height 7.20 px
+tick 40, dot px 504,404: nearest one-triangle edge of the skin 3.69 px off ((np.int64(2796), np.int64(2798))), of the piece 3.69 px off ((np.int64(6775), np.int64(6776))); the lips' line 3.69 px off; colours [196, 201, 178] against [208, 191, 191], one sample of four would be [160, 231, 139]
+     skin triangle 6405 (points 359 421 358): 39 places; longest side 20.5 px, least height 9.16 px
+     skin triangle 3818 (points 421 359 450): 25 places; longest side 19.9 px, least height 7.20 px
+tick 40, dot px 505,409: nearest one-triangle edge of the skin 5.13 px off ((np.int64(2796), np.int64(2798))), of the piece 5.13 px off ((np.int64(6775), np.int64(6776))); the lips' line 5.13 px off; colours [196, 201, 178] against [208, 191, 191], one sample of four would be [160, 231, 139]
+     skin triangle 3806 (points 359 358 327): 64 places; longest side 20.5 px, least height 7.69 px
+tick 40, dot px 506,413: nearest one-triangle edge of the skin 6.10 px off ((np.int64(2796), np.int64(2798))), of the piece 6.10 px off ((np.int64(6775), np.int64(6776))); the lips' line 6.10 px off; colours [196, 201, 178] against [208, 191, 191], one sample of four would be [160, 231, 139]
+     skin triangle 3806 (points 359 358 327): 64 places; longest side 20.5 px, least height 7.69 px
+tick 40, dot px 507,418: nearest one-triangle edge of the skin 7.54 px off ((np.int64(2796), np.int64(2798))), of the piece 7.54 px off ((np.int64(6775), np.int64(6776))); the lips' line 7.54 px off; colours [196, 201, 178] against [208, 191, 191], one sample of four would be [160, 231, 139]
+     skin triangle 3817 (points 327 298 270): 47 places; longest side 20.8 px, least height 9.29 px
+     skin triangle 3820 (points 270 300 327): 17 places; longest side 21.3 px, least height 9.85 px
+tick 40, dot px 508,422: nearest one-triangle edge of the skin 8.99 px off ((np.int64(2796), np.int64(2798))), of the piece 8.99 px off ((np.int64(6775), np.int64(6776))); the lips' line 8.99 px off; colours [196, 201, 178] against [208, 191, 191], one sample of four would be [160, 231, 139]
+     skin triangle 3820 (points 270 300 327): 57 places; longest side 21.3 px, least height 9.85 px
+     skin triangle 3817 (points 327 298 270): 7 places; longest side 20.8 px, least height 9.29 px
+tick 40: the 6 dots against one straight line through them: at most 0.07 px off it; the line runs 22.6 px
+tick 71, dot px 448,358: nearest one-triangle edge of the skin 2.48 px off ((np.int64(2810), np.int64(2813))), of the piece 2.48 px off ((np.int64(6750), np.int64(6784))); the lips' line 2.48 px off; colours [220, 202, 202] against [208, 191, 191], one sample of four would be [256, 235, 235]
+     skin triangle 6367 (points 6374 523 607): 37 places; longest side 9.1 px, least height 4.58 px
+     skin triangle 3840 (points 6434 607 523): 27 places; longest side 8.2 px, least height 5.42 px
+tick 100, dot px 618,424: nearest one-triangle edge of the skin 7.14 px off ((np.int64(2787), np.int64(2792))), of the piece 7.14 px off ((np.int64(6771), np.int64(6772))); the lips' line 7.14 px off; colours [220, 176, 201] against [208, 191, 191], one sample of four would be [256, 131, 231]
+     skin triangle 3985 (points 328 272 329): 64 places; longest side 25.5 px, least height 9.12 px
+tick 100, dot px 502,454: nearest one-triangle edge of the skin 44.69 px off ((np.int64(2796), np.int64(2798))), of the piece 1.55 px off ((np.int64(6211), np.int64(6213))); the lips' line 44.69 px off; colours [220, 202, 202] against [208, 191, 191], one sample of four would be [256, 235, 235]
+     skin triangle 5913 (points 121 103 145): 64 places; longest side 30.5 px, least height 9.35 px
+tick 100, dot px 511,455: nearest one-triangle edge of the skin 40.05 px off ((np.int64(2796), np.int64(2798))), of the piece 2.58 px off ((np.int64(6211), np.int64(6213))); the lips' line 40.05 px off; colours [220, 202, 202] against [208, 191, 191], one sample of four would be [256, 235, 235]
+     skin triangle 5913 (points 121 103 145): 44 places; longest side 30.5 px, least height 9.35 px
+     skin triangle 3871 (points 103 168 145): 20 places; longest side 31.3 px, least height 10.21 px
+tick 100, dot px 520,456: nearest one-triangle edge of the skin 34.47 px off ((np.int64(1233), np.int64(1302))), of the piece 3.07 px off ((np.int64(6601), np.int64(6605))); the lips' line 37.08 px off; colours [220, 202, 202] against [208, 191, 191], one sample of four would be [256, 235, 235]
+     skin triangle 6425 (points 103 194 168): 34 places; longest side 31.3 px, least height 4.27 px
+     skin triangle 1152 (points 194 103 169): 30 places; longest side 14.7 px, least height 9.11 px
+tick 100: the 4 dots against one straight line through them: at most 3.58 px off it; the line runs 119.8 px
+tick 125, dot px 690,365: nearest one-triangle edge of the skin 0.89 px off ((np.int64(2864), np.int64(2866))), of the piece 4.15 px off ((np.int64(6765), np.int64(6766))); the lips' line 4.15 px off; colours [220, 202, 202] against [208, 191, 191], one sample of four would be [256, 235, 235]
+     skin triangle 3891 (points 598 554 642): 61 places; longest side 18.0 px, least height 2.31 px
+     skin triangle 1243 (points 598 6486 554): 3 places; longest side 9.8 px, least height 0.71 px
+tick 125, dot px 617,419: nearest one-triangle edge of the skin 20.11 px off ((np.int64(2787), np.int64(2792))), of the piece 12.21 px off ((np.int64(6641), np.int64(6644))); the lips' line 20.11 px off; colours [220, 176, 201] against [208, 191, 191], one sample of four would be [256, 131, 231]
+     skin triangle 4049 (points 272 246 218): 39 places; longest side 13.9 px, least height 7.44 px
+     skin triangle 6459 (points 272 218 245): 25 places; longest side 16.8 px, least height 7.44 px

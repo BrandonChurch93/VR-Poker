@@ -1,0 +1,31 @@
+l4.out: NOT MET line 4, the far dots on rough, a read by files and kept records (B6011 (5c)). Written 7:27:20 PM MT, Dec 10. No build, no make, no draw. Words first: b6011/l4.words.txt (b62063db).
+Read: wr2's rough 89529eaa, wr2's kept far log, the far eye's kept records (of 695d329a's draw; wr2's file differs from that file at rest at point 6714 alone, MEASURED by t2_dots.py).
+Tools, each pushed before its run: t2_dots.py (b8435d21), t2_dots2.py (a953f54f), t2_dots3.py (bfccec49), t2_dots4.py and t2_far4.py (fc690fbc). Prints: dots.out, dots2.out, dots3.out, dots4.out, far4.<point>.out.
+MY SLIPS: t2_dots.py's first push (b62063db) laid the records' own points, not wr2's; put right before the run that counts. t2_dots2.py and t2_dots3.py each stopped once on a name's line before any print.
+
+RED, as the kept far log reads (python3 -B farlog.py): dots 6, 1, 4, 2 at ticks 40, 71, 100, 125 (bar 0); near class 0, 1, 0, 0 px (bar 0). With the samples off the same log reads dots 0, 0, 0, 0.
+
+THE DOTS, MEASURED:
+ D1. At all 13 dot px the nearest triangle that faces the eye is skin at 64 of 64 places (8 x 8). No edge that one triangle alone holds runs through any of the 13 px. So by where the triangles lie, no dot is laid.
+ D2. Each dot's colour is the skin's 208,191,191 with one part in four of another colour: 6 dots of tick 40 give 160,231,139; 5 dots give 256,235,235; 2 dots give 256,131,231 (4 x with, less 3 x without).
+     The masks' own colours (maskhead.py, join_variants.py, read as they lie): lower teeth node 0,255,0; part 5 white; part 4 magenta. Which mask colour each is: STATED from the numbers' order, not measured through the page's colour.
+ D3. Tick 40: the 6 dots lie on one straight line, at most 0.07 px off it, 22.6 px long. Edges of the LOWER TEETH node 148-152, 149-153, 148-153 (27.5 to 29.4 px long) pass within 0.52, 0.31, 0.52 px of all six.
+     Their triangles stand all but edge-on to the far eye: depth slopes 139.4 and 158.0 mm a px. The edge stands 37 mm behind the skin.
+ D4. Tick 100, dots 502,454 511,455 520,456: on the piece's edge 6716-6731 (part 5), 0.04 to 0.05 px off; its triangle's depth slope 224.9 mm a px; 12.7 to 23.7 mm behind the skin.
+ D5. Tick 71, dot 448,358: 0.37 px off the piece's edge 6713-6783 (part 5); slope 12.0 mm a px; 4.92 mm behind the skin.
+     Tick 125, dot 690,365: 0.24 px off edge 6720-6765 (part 5); slope 5.6 mm a px; 2.79 mm behind the skin.
+ D6. Tick 100 dot 618,424 and tick 125 dot 617,419: 0.30 and 0.18 px off the piece's edge 6635-6636 (part 4); slopes 9.8 and 12.4 mm a px; 31.3 and 30.8 mm behind the skin.
+ D7. Reckoned: carried 1 px past its edge the steepest way, the triangle's plane stands BEFORE the skin at 11 of the 13 dots (by 120, 201 to 212, 7.1 and 2.8 mm) and stays 21.5 and 18.4 mm BEHIND it at the two dots of D6.
+ WHY A DOT SHOWS: UNKNOWN by files. The files say where: on edges of triangles that stand steep to the far eye, behind whole skin, one sample of four, none with the samples off. What the page's draw does at such an edge only a draw can say.
+ ROADS ON THE DOTS: none of mine reads 0 by files. Not a road by files: the edges are steep by the far eye's place, not by the file's shape alone; the lower teeth's edge (D3) is the teeth's draw, the rest the hollow's walls.
+ Shut besides: the samples and the page are not mine (B5929 (4): no build, no browser files); the dots' bar reads with the samples as shipped (B3828) and no bar moves.
+
+THE NEAR CLASS, 1 px at tick 71 at 445,362, MEASURED:
+ N1. 59 of 64 places are the piece's: band triangle 11811 (points 6784 6783 6713) 56 places, 0.91 to 1.39 mm before the facing skin (triangle 6379); triangle 11812 3 places.
+ N2. Points 6783, 6784, 6782 lie on skin points (0.000 mm off): loop copies. A move of one opens the seam; shut by wr2's bar (c), 0 holes. Point 6713 is the ring's (15.6 mm from the nearest skin point; 9 triangles; head-file mm -36.36, -76.76, 1.78).
+ N3. ROAD P, point 6713 moved alone, reckoned by t2_far4.py (b5995/t2_far.py as it lies, laid on wr2's file) at the far eye's four ticks and wr2's five near eyes:
+     to his right 2.0, 3.0 or 4.0 mm, or up 4.0 mm: px 445,362 leaves the class; new class px 0, 0, 0, 0; near eyes 0, 0, 0, 0, 0 px touched. To his right 0.5 and 1.0 mm, up 0.5 to 3.0 mm, back 0.5 to 4.0 mm: the px stays.
+ N4. THE RECKONER'S WEAK SIDE: over its boxes it reads 8 and 13 class px on wr2 at ticks 71 and 100 where the draw reads 1 and 0 (the row reads only px where the piece shows; the box reads all). It says a px leaves; it cannot say none comes that the draw would show.
+ N5. NOT YET RECKONED for road P: the hold still's bars (pit row, R2, R3, R9, (g)). 6713 holds triangle 11733 with 6714 and 6728, the pit's wall. The dot of D5 lies on edge 6713-6783, which road P moves. Unit rows pin bytes and turn red on any make.
+ So: road P reckons the near class to 0 by files; it does not reach the dots; its cost on the hold is next to reckon. No make without the lead's word.
+THE PEAK'S 7 px: not read here (B6009 (3)).
