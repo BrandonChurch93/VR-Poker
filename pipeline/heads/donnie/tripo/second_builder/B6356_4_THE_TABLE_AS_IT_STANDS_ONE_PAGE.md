@@ -33,13 +33,49 @@ which group a row stands in is my holding; "as corrected" is my sum.
 
 | What moves them | First holding | As corrected by the rows' notes | Worst value (first holding) |
 | --- | --- | --- | --- |
-| The head's shape | 99 | 95 | 646 skin triangles turned over against 0 |
+| The head's shape, less the lower lids' 22 | 77 | 73 | 646 skin triangles turned over against 0 |
+| The lower lids' 22, a line of their own (B6402 (1)) | 22 | 22 | counted neither in nor out of the eye rows red by name |
 | The paint | 19 | 9 | hue 60.5 degrees against 5 or less |
 | The lamps and the grade | 13 | 27 | 8 pieces against 1 |
 | The mouth's piece | 14 | 12 | 48 columns against 0 (not px; miss 6) |
 | The page | 24 | 24 | 1,177 px against 0 |
 | The head's skin, shape or light not told (B3406 (2)) | 0 | 2 | 6 px against 0 |
 | All | 169 | 169 | |
+
+Table set so at 12:18 PM MT, Dec 11, on B6402 (1) and B6411. Both
+sums, mine: the head's shape is 95 with the lower lids' 22 and 73
+without; the shape rows not open to a trial of mine are 27 without
+them and 49 with them. Nothing is built on the 22.
+
+Words beside the rows, as ruled:
+- The lamps' 27: 10 held there by a note (the paint's cells pass,
+  the page's cells are red); 4 by the chin's fold's own note; 1 "the
+  shape at the laugh under the page's light, not the paint"; 1 the
+  shape or the normal picture, CANNOT SAY which; 6 (the upper lip
+  lit) CANNOT SAY whether shape, lamps or grade; 5 (the eyes' dark
+  part 4, the round black middle 1) silent. None is moved on a
+  guess (B6402 (4)).
+- The mouth's 12: 2 the second mouth's by note (B3857 (1)); 6 at
+  the laugh's hold THE SECOND MOUTH'S FIRST, STEP UNKNOWN (B6411
+  (1); they read an open mouth since B4383 (1); nothing is tried on
+  the lips' gap); 4 silent (closed smile 1, band 1, dark line 2).
+  For the band and the dark line the stills are of the head file
+  not fitted, so the group's name is wrong for them (fifteenth
+  wrong word; long paper's foot).
+- Under paint, one line carried on the lead's word (B6411 (2)), the
+  second mouth's paper b6382/rows78.c112.paper.txt at 1ad9181e on
+  scratch/mouth_builder_second-tools, on the two rows he numbers 7
+  and 8 (the teeth over the band, the band over the box): by a ray
+  the head's skin alone keeps the top lamp off the lower lip and
+  the teeth, and the head's paint alone reads 148.8 on the band and
+  154.1 on the box, against the fall those rows ask for. STATED by
+  his paper (its lines 23 and 47, read by me at that commit, not
+  measured by me). No paint is changed. Whether his rows 7 and 8
+  are among these 169: UNKNOWN, not checked.
+- The page's 24: 14 are rough's one-draw body (the jacket, rib,
+  zipper and tee before the chin; the body's skin 0 on film at
+  every pose); 10 at the spoken frames, by which draw not in the
+  record.
 
 ## What the worst values are made of
 
@@ -94,3 +130,21 @@ rows of nc1. Each has its line there saying what would read it.
   the box the join's fit is said to clear; older fitted readings
   are in the first builder's record (646 to 248, 94 of them the
   fit's piece). Thirteenth wrong word: I had called that UNKNOWN.
+
+## Added 12:18 PM MT, Dec 11, on B6402 and B6411
+
+- Fourteenth wrong word: the fitted reading of the standing ROUGH
+  is in the first builder's record (6d6ee6fb: 175 turned = 136 the
+  head's skin, 39 the fit's piece). Film's fitted file 2da45963 is
+  not read there.
+- The lining, three lines (long paper's foot): first made by the
+  first builder's fit.py from the game head's own points; a turn of
+  the 214 would change the head file's jawOpen and viseme_aa rows
+  (or, with no head byte, the fit's box); the head file is the
+  head's builder's by the kit, under B5784 and "nothing built in
+  the mouth". Nothing is turned.
+- No second lid trial (B6402 (2)). Nothing is built on Donnie's
+  head until this page has no row whose owner the notes cannot say,
+  or the lead rules sooner.
+- Five reads, one a group, each with its forecast, pushed and NOT
+  RUN: the long paper's block "B6402 (6)".
