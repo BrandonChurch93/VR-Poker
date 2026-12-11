@@ -1,0 +1,17 @@
+fre() { df -m / | tail -1 | awk '{print $4}'; }
+stamp "PR136 begins: B6105 (3), the copy of the placer row (outside the tree, /tmp/placer_probe; no file of the tree changed), seeds 2 and 1987, 3 runs each, run twice: as the row stands, then with the step put back; HEAD $(git rev-parse HEAD); status lines $(git status --short | wc -l); load $(cut -d' ' -f1-3 /proc/loadavg); vitest alive $(pgrep -fc 'vitest'); free $(fre) MB"
+for MODEN in 0 1; do
+if [ "$(fre)" -lt 1030 ]; then stamp "STOP: free $(fre) MB; the copy (PLACER_PUT_BACK=$MODEN) is NOT BEGUN (it may take 30 MB; floor 1000)"; else
+stamp "the copy begins, PLACER_PUT_BACK=$MODEN; load $(cut -d' ' -f1-3 /proc/loadavg); vitest alive $(pgrep -fc 'vitest'); free $(fre) MB"
+( PLACER_PUT_BACK=$MODEN npx vitest run --config /tmp/placer_probe/vitest.rowcopy.config.ts --reporter=default > /tmp/b6105_copy.$MODEN.log 2>&1; echo "exit $?" >> /tmp/b6105_copy.$MODEN.log ) &
+RPID=$!
+RLOW=$(fre)
+while kill -0 $RPID 2>/dev/null; do
+  RNOW=$(fre); if [ "$RNOW" -lt "$RLOW" ]; then RLOW=$RNOW; fi
+  if [ "$RNOW" -lt 1000 ]; then stamp "STOP: free $RNOW MB under 1000; the copy is stopped"; pkill -f "vitest.rowcopy.config"; sleep 5; break; fi
+  sleep 2
+done
+stamp "the copy ended, PLACER_PUT_BACK=$MODEN: $(tail -1 /tmp/b6105_copy.$MODEN.log | cut -c1-40); $(sed 's/\x1b\[[0-9;]*m//g' /tmp/b6105_copy.$MODEN.log | grep -E 'Test Files|^ +Tests |Duration' | sed 's/  */ /g' | tr '\n' ';' | cut -c1-300); lowest free seen $RLOW MB; free now $(fre) MB; load $(cut -d' ' -f1-3 /proc/loadavg); status lines $(git status --short | wc -l)"
+fi
+done
+stamp "PR136 ends"

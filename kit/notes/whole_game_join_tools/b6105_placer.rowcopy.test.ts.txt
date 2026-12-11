@@ -1,0 +1,158 @@
+// B6105 (3): A COPY OF THE ROW, outside the tree (it changes no file of it; the standing test is not touched).
+// The shape is that of tests/ui.placer-budget.test.ts at 0743e0b4: the list read, the control loop, then
+// night.first seed 2 three times and seed 1987 three times, 7,200 ticks each, the step of system "ui" timed
+// by a wrapper. It is run twice, in two processes:
+//   PLACER_PUT_BACK=0  as the row stands: the wrapper is never taken off the one ui system object;
+//   PLACER_PUT_BACK=1  the step that stood before the run is put back after each run.
+// Added to the row's wrapper, and only on a step over 2.0 ms: the step's two clock readings and its tick are
+// kept. Added beside: Node's own "gc" entries (perf_hooks) are gathered, read after the six runs.
+// No await stands between the runs, as in the row. It is a read: it calls no bar MET and no row red.
+import { beforeAll, describe, expect, it } from "vitest";
+import { performance, PerformanceObserver } from "node:perf_hooks";
+import { startNight } from "/home/user/workspace/VR-Poker/src/capture/worldtake";
+import { readTheList } from "/home/user/workspace/VR-Poker/src/sound/testing/listread";
+
+const BAR_MS = 2.0;
+const RUNS = 3;
+const PUT_BACK = process.env.PLACER_PUT_BACK === "1";
+const MODE = PUT_BACK ? "PUT BACK (the step put back after each run)" : "AS THE ROW STANDS (the wrapper never taken off)";
+
+interface Gc { start: number; dur: number; kind: number }
+const gcs: Gc[] = [];
+const takeGc = (list: { getEntries(): Array<{ startTime: number; duration: number }> }): void => {
+  for (const e of list.getEntries()) gcs.push({ start: e.startTime, dur: e.duration, kind: (e as unknown as { detail?: { kind?: number } }).detail?.kind ?? -1 });
+};
+const obs = new PerformanceObserver(takeGc);
+obs.observe({ entryTypes: ["gc"] });
+const GC_KIND: Record<number, string> = { 1: "scavenge", 2: "minor mark-compact", 4: "mark-sweep-compact", 8: "incremental marking", 16: "weak callbacks", 15: "all" };
+
+interface Slow { runId: number; tick: number; dt: number; t0: number; t1: number }
+const slowSteps: Slow[] = [];
+let activeRun = -1;
+let runCounter = 0;
+
+function measureControlLoop(ticks = 7200) {
+  const worsts: number[] = [];
+  let sink = 0;
+  for (let run = 0; run < RUNS; run++) {
+    let peak = 0;
+    for (let i = 0; i < ticks; i++) {
+      const t0 = performance.now();
+      sink = (sink + i) | 0;
+      const dt = performance.now() - t0;
+      if (dt > peak) peak = dt;
+    }
+    worsts.push(+peak.toFixed(3));
+  }
+  return { ticks, runs: RUNS, worstsMs: worsts, leastWorstMs: Math.min(...worsts), sink };
+}
+
+type Stepper = ((...a: unknown[]) => void) & { __depth?: number };
+
+function measureUiStepOnce(seed: number, run: number, maxTicks = 7200) {
+  const night = startNight({ preset: "night.first", seed, captions: true, autoplay: true, mode: "capture" });
+  const { engine } = night;
+  const times: number[] = [];
+  let over2ms = 0;
+  let peak = 0;
+  let peakTick = -1;
+  const myRun = runCounter++;
+
+  const uiSys = (engine as unknown as { systems: Array<{ name: string; step: Stepper }> }).systems.find((s) => s.name === "ui");
+  if (!uiSys) throw new Error("ui system not found on engine");
+  const stood: Stepper = uiSys.step; // the step that stood on the object before this run
+  const depth = (stood.__depth ?? 0) + 1; // how many wrappers this run's step is timed through, read from the chain itself
+  const origStep = uiSys.step.bind(uiSys);
+  const wrapper: Stepper = (...args: unknown[]) => {
+    const t0 = performance.now();
+    origStep(...args);
+    const t1 = performance.now();
+    const dt = t1 - t0;
+    times.push(dt);
+    if (dt > BAR_MS) {
+      over2ms++;
+      if (activeRun === myRun) slowSteps.push({ runId: myRun, tick: engine.world.tick, dt, t0, t1 });
+    }
+    if (dt > peak) {
+      peak = dt;
+      peakTick = engine.world.tick;
+    }
+  };
+  wrapper.__depth = depth;
+  uiSys.step = wrapper;
+
+  activeRun = myRun;
+  for (let i = 0; i < maxTicks && !engine.world.game.over; i++) {
+    engine.step(1);
+  }
+  activeRun = -1;
+  const reading = { runId: myRun, seed, run, depth, ticks: times.length, peakMs: +peak.toFixed(3), peakTick, over2ms };
+  times.sort((a, b) => a - b);
+  const pct = (p: number) => (times.length === 0 ? 0 : times[Math.min(times.length - 1, Math.floor(times.length * p))]!);
+  const out = { ...reading, p50Ms: +pct(0.5).toFixed(3), p99Ms: +pct(0.99).toFixed(3) };
+  if (PUT_BACK) uiSys.step = stood;
+  return out;
+}
+
+function measureUiStep3x(seed: number, maxTicks = 7200) {
+  const runs: Array<ReturnType<typeof measureUiStepOnce>> = [];
+  for (let run = 0; run < RUNS; run++) runs.push(measureUiStepOnce(seed, run, maxTicks));
+  const worstsMs = runs.map((r) => r.peakMs);
+  return { seed, worstsMs, leastWorstMs: Math.min(...worstsMs), runs };
+}
+
+describe("B6105 (3) copy of the placer row: night.first seeds 2 and 1987, 3 runs each, collections inside the steps over 2.0 ms", () => {
+  let control: ReturnType<typeof measureControlLoop>;
+  let s2: ReturnType<typeof measureUiStep3x>;
+  let s1987: ReturnType<typeof measureUiStep3x>;
+  let tBegin = 0;
+  let tEnd = 0;
+
+  beforeAll(async () => {
+    await readTheList();
+    control = measureControlLoop(7200);
+    tBegin = performance.now();
+    s2 = measureUiStep3x(2);
+    s1987 = measureUiStep3x(1987);
+    tEnd = performance.now();
+  }, 60000);
+
+  it("prints the copy's reading", async () => {
+    await new Promise((r) => setTimeout(r, 200)); // after all six runs: lets the runtime hand over its gc entries
+    takeGc({ getEntries: () => obs.takeRecords() as unknown as Array<{ startTime: number; duration: number }> });
+    obs.disconnect();
+    const inRuns = gcs.filter((g) => g.start >= tBegin && g.start <= tEnd);
+    const kinds: Record<string, number> = {};
+    for (const g of inRuns) kinds[GC_KIND[g.kind] ?? `kind ${g.kind}`] = (kinds[GC_KIND[g.kind] ?? `kind ${g.kind}`] ?? 0) + 1;
+    const gcIn = (t0: number, t1: number): string => {
+      const hit = gcs.filter((g) => g.start < t1 && g.start + g.dur > t0);
+      if (hit.length > 0) return hit.map((g) => `${GC_KIND[g.kind] ?? `kind ${g.kind}`} ${g.dur.toFixed(3)} ms`).join(" + ");
+      let near = Infinity;
+      for (const g of gcs) {
+        const d = g.start + g.dur <= t0 ? t0 - (g.start + g.dur) : g.start - t1;
+        if (Math.abs(d) < Math.abs(near)) near = g.start + g.dur <= t0 ? -d : d;
+      }
+      return `none (the nearest collection ${Number.isFinite(near) ? `${near < 0 ? "ended " + (-near).toFixed(1) + " ms before" : "began " + near.toFixed(1) + " ms after"} the step` : "there is none at all"})`;
+    };
+    const all = [...s2.runs, ...s1987.runs];
+    console.log(`COPY mode: ${MODE}`);
+    console.log(`COPY control loop worsts ms: ${control.worstsMs.join(", ")}`);
+    console.log(`COPY gc entries Node reported: ${gcs.length} in the whole file, ${inRuns.length} begun inside the six runs (${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(", ") || "none"}); their time together ${inRuns.reduce((s, g) => s + g.dur, 0).toFixed(1)} ms; the six runs took ${(tEnd - tBegin).toFixed(0)} ms`);
+    let slowAll = 0;
+    let slowWithGc = 0;
+    for (const r of all) {
+      console.log(`COPY seed ${r.seed} run ${r.run}: wrapper depth ${r.depth}; steps ${r.ticks}; worst ${r.peakMs} ms at tick ${r.peakTick}; steps over 2.0 ms ${r.over2ms}; p50 ${r.p50Ms} p99 ${r.p99Ms} ms`);
+      const slow = slowSteps.filter((x) => x.runId === r.runId);
+      for (const x of slow) {
+        const g = gcIn(x.t0, x.t1);
+        slowAll++;
+        if (!g.startsWith("none")) slowWithGc++;
+        console.log(`COPY seed ${r.seed} run ${r.run} OVER 2.0: tick ${x.tick}: ${x.dt.toFixed(3)} ms; collection inside the step: ${g}`);
+      }
+      if (slow.length !== r.over2ms) console.log(`COPY seed ${r.seed} run ${r.run}: NOTE the kept steps (${slow.length}) and the run's own count (${r.over2ms}) differ`);
+    }
+    const runsOver = all.filter((r) => r.peakMs > BAR_MS).length;
+    console.log(`COPY SUM ${PUT_BACK ? "PUT BACK" : "AS THE ROW STANDS"}: runs with a worst over 2.0 ms: ${runsOver} of ${all.length}; seed 2 worsts ${s2.worstsMs.join(", ")} (least ${s2.leastWorstMs}); seed 1987 worsts ${s1987.worstsMs.join(", ")} (least ${s1987.leastWorstMs}); steps over 2.0 ms: ${slowAll} of ${all.reduce((s, r) => s + r.ticks, 0)}; of them with a collection inside: ${slowWithGc}`);
+    expect(all.length).toBe(2 * RUNS);
+  });
+});

@@ -6531,3 +6531,16 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED, 96 commits, 96 blobs, one on disk at a time, lowest free 1,166 MB. Print: kit/notes/whole_game_join_tools/eyeball_fold_history_b6101.0743e0b4.print.txt.
 - Newest commit with 428 of 428 on both balls: b0abac8d8ed690a2286b81c4edf4a96ce28a8315. The balls stop being whole at 231c197cbf0e454683d67a226c237e959cc014f0 (B2438 (2), 421 and 420 of 428, other triangles). The fold of triangles 22 and 23 comes at 68fc84b0af7b1a49ee55e5e7d6f9ace3fc2119c1 (B2726), and the balls are unchanged from there to the tip.
 - Forecast: the parent's 426 held; 68fc84b0 held for triangles 22 and 23; "one turn only" was wrong.
+
+### B6105 (3): the copy of the placer row, run twice; words and forecast BEFORE the run (clock read 1:40:10 AM MT, Dec 11; disk 1,173 MB free)
+- What it is: one file outside the tree, /tmp/placer_probe/placer.rowcopy.test.ts (kept as kit/notes/whole_game_join_tools/b6105_placer.rowcopy.test.ts.txt, its config as b6105_vitest.rowcopy.config.ts.txt). No change in src, no file of the tree changed, the standing test not touched. The row's own shape at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: the list read, the control loop, night.first seed 2 three times, seed 1987 three times, 7,200 ticks each, the ui system's step timed by the row's wrapper, no pause between the runs.
+- What is added to the row's shape, said plainly: (a) on a step over 2.0 ms only, the wrapper keeps the step's two clock readings and its tick; (b) Node's own gc entries are gathered by an observer, read after the six runs; (c) each wrapper carries its depth as a mark on the function, read from the chain itself. The copy's times are its own; it is not the row.
+- Run twice, two processes, one after the other (PR136, n27_prio.keep136): PLACER_PUT_BACK=0, as the row stands; PLACER_PUT_BACK=1, the step that stood before the run put back after each run.
+- It prints for each: the runs with a worst over 2.0 of the 6, each run's wrapper depth, and for each step over 2.0 the collection's kind and time inside it, or none with how far the nearest one lay.
+- DISK FORECAST: under 15 MB deep at any time (the first probe: 12 MB); lowest free over 1,150 MB. The chain's watch stops it under 1,000 MB.
+- FORECAST of the result:
+  1. Wrapper depths: as the row stands 1, 2, 3 (seed 2) and 4, 5, 6 (seed 1987); put back: 1 in all six.
+  2. Which reads more runs over 2.0: as the row stands, or the two the same; apart by at most 1 run of 6. One reading of each cannot tell 1 run of 6 from chance, and I say so before the run.
+  3. The share of steps over 2.0 that hold a collection: half or more, in both. Fewer than 6 steps over 2.0 in each.
+  4. No run's worst over 5 ms on this quiet machine (load 0.02 at the last read).
+- It is a read: no bar is called MET on it, the row's state does not change by it; the row stays red by turns, 1 of 27, cause UNKNOWN.

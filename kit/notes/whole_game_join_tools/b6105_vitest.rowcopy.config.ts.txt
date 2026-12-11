@@ -1,0 +1,17 @@
+// B6105 (3): the copy of the placer row, OUTSIDE the tree. It takes the tree's own config (plugins, resolve,
+// define) and names one file of /tmp/placer_probe as the only file to run. No file of the tree is changed.
+// testTimeout as the tree's unit project has it (30,000 ms); the copy's beforeAll keeps the row's 60,000 ms.
+import base from "/home/user/workspace/VR-Poker/vite.config.ts";
+
+const { test: _treeTests, ...rest } = base as Record<string, unknown> & { test?: unknown };
+export default {
+  ...rest,
+  root: "/home/user/workspace/VR-Poker",
+  test: {
+    dir: "/tmp/placer_probe",
+    include: ["placer.rowcopy.test.ts"],
+    fileParallelism: false,
+    maxWorkers: 1,
+    testTimeout: 30_000,
+  },
+};
