@@ -4206,3 +4206,14 @@ places left.
   seat's cell under its standing count. QH4 stands as it was offered, with the risk written at 5:20 and 5:36 PM.
 - UNKNOWN: whether a part of the 7 (fewer points, or shorter moves) meets all five bars. Not counted here.
 A count, not a measurement of a file. No file written; the ONE build unspent.
+
+## 5:47 PM MT, Dec 10: the joined line moved to 0743e0b4; Donnie's rows are read again on it (jobs 1166 to 1169)
+
+MEASURED (git ls-remote at 5:45 PM, then git log and git diff after a fetch of that one branch): the tip of
+`agent/whole-game-upper` is 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (was 3d532969). One first-parent commit ("Z132: merge
+the first table builder's b263872d"); one file differs: `src/scenes/table/cards.ts`, 9 lines in and 2 out, in
+`salFanUp` (Sal's fan at the tick he starts to lay it down). No file of Donnie's head, of the eyeball or of the light is
+in it. The read, words before the draws: the standing pair on my scratch page with src and config as at 0743e0b4, the
+cards look on gl (rough, film), rough on swiftshader with the held look and the blink, the unit files on the scratch tree
+moved to 0743e0b4, film on swiftshader; each beside the same read as at 3d532969 (reports in /dev/shm/g/b18, b21, b25).
+A read; no build; no page file mended; nothing committed to the tip; no bar moved.
