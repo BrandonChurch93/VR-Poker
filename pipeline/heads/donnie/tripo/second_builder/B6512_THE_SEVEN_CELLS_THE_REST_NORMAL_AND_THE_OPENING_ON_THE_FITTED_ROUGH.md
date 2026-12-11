@@ -1207,3 +1207,28 @@ which of the two: UNKNOWN, not read. A short seek of his records
 by word (file names with brow, stray, reach; .md lines with brow
 beside far, neck, chin, mouth) finds no record of it: not found
 is not the same as not there.
+
+## His record names 18 weights at the page's laugh (3:21 PM MT)
+
+Sought in his records after wrong word 38, and found: the first
+builder's teeth_room_at_the_laugh_rough_gl.json (first commit
+a1dee852a, Dec 7, before 2c1ff4ebe: his record; his tool
+teeth_room_at_the_laugh.py; the page's still from the seat
+0,1.25,0.898, on an OLDER rough 22389dbb). Its "shapesLaid" holds
+18 weights (a tool's count): LAUGH_PEAK's 12, and 6 of the eyes:
+eyeBlinkLeft 0.0101, eyeLookDownLeft 0.057, eyeLookOutLeft
+0.4317, eyeBlinkRight 0.0101, eyeLookDownRight 0.057,
+eyeLookInRight 0.5954. STATED from his record, not drawn by me.
+The count 18 is the second mouth's draw's count too. Whether his
+draw's other 6 are these six names: UNKNOWN (his log is not
+pushed); their values would differ if his draw's eye stands
+elsewhere (his: -0.043, 1.25, 0.856, made from setCamera's
+arguments).
+
+FORECAST, before the same reader (93b75c832, unchanged) is run on
+those six eye shapes, the same four files, the same box:
+- W1: each of the six moves more than 0 points in the box on each
+  file (24 cells). I forecast this from the brows' miss.
+- W2: the largest move in the box is under 0.5 mm in all 24.
+- W3: the tool's sum of largest move times the weight above, over
+  the six, is under 0.2 mm on each file (4 cells).
