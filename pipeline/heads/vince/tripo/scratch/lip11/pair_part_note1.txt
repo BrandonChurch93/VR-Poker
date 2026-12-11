@@ -1,0 +1,27 @@
+pair_part_note1.txt -- dated note beside pair_part_words.txt (66913b95), by /root/vince_head_second; written after the clock read
+2:30:31 PM MT, Friday December 11. Each number below was read on the prints pair_part.rough.print.txt (f8049c3b) and
+pair_part.film.print.txt (505e41fb) before this note was written. Read only: no mend, no mark written, no file of a head changed.
+The tool is 56862c02, pushed before its run; one run a tier through the guard; exit 0, stderr 0 B both.
+
+THE POSE READ IS NOT TICK 92'S. I hold no file of tick 92's weights. The read ran at the page's laugh still I hold
+(/tmp/vh/pw/laugh.<tier>.json, state tick 1260, jawOpen 0.36). At it rows 1058 and 3500 of rough stand 0.934 mm apart; the first
+mouth's builder's print (where2.out at 8d2cc6414) says 0.792 mm at tick 92's weights. So the two poses are not one pose, and every
+number of the prints is of the pose named in them. At tick 92's weights: rough STATED by his print alone, film UNKNOWN.
+
+THE FORECAST AGAINST THE READ (the words file's Q1 to Q6):
+Q1 the control, rough rows 1058 and 3500 at the kept seat rest 0.130 mm: read 0.130. HELD.
+Q2 that pair at the pose 0.5 to 1.2 mm: read 0.934. HELD. (0.792 within 0.05 if the pose is tick 92's: it is not that pose.)
+Q3 the rows no triangle holds still at one place, widest two 0.000 mm: read rough 62 places, widest two 4.218 mm apart; film 70
+   places. FELL.
+Q4 rough 20 to 200 pairs over 0.05 mm, film more than rough: read rough 1 of 687 pairs, film 4 of 2,309. First half FELL; second HELD.
+Q5 the widest rough pair 0.5 to 3.0 mm: read 0.934. HELD.
+Q6 five or more of rough's ten widest worded lip or corner: read 0; the one pair that parts is worded else. FELL.
+Cost: root 0 MB by df (2,195 MB before and after), 76 MB and 99 MB held, 0.6 s and 0.5 s. HELD.
+
+A LIMIT OF THE PRINTS' TEN LINES, said here and not by rewording a print: on rough one pair alone parts and on film four; the other
+nine and six lines under THE TEN WIDEST are pairs that print 0.000 mm, in the sort's own order, and say nothing of where.
+
+LIMITS OF THE READ, as the tool's head says: shapes alone in the head's own frame (no bone, no turn); doubled = the three stored
+numbers at rest equal, so two rows that stand near and not equal are not pairs here and are NOT READ; rows no triangle holds are
+left out of the pairs. The word else is my rule's; what lies at those places (their y is 121 to 134 mm over the lips' middle y)
+has no name in the rule and stays UNKNOWN by name.
