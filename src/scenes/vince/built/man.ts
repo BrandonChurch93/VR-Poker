@@ -14,7 +14,7 @@ import type { Face, Performance } from "../../../faces/types";
 import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
-import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, joinBandOf, lateOfStart, performanceAt, playedFor, type Now } from "./played";
+import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, joinBandOf, joinYieldOf, lateOfStart, performanceAt, playedFor, type Now } from "./played";
 import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "../../men/breathact";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
@@ -564,7 +564,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const heldJoinTick = man.stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
         const before = faceOf(heldJoinTick, 0, heldWalk, walkPace).shoulders.yaw;
         backToDrawn();
-        return { before, band: joinBandOf(st, k, names, entered, steps - entered.step, st === s ? s.actionUntil : undefined), sip };
+        const until = st === s ? s.actionUntil : undefined;
+        return { before: before + joinYieldOf(st, k, names, entered, steps - entered.step, until), band: joinBandOf(st, k, names, entered, steps - entered.step, until), sip };
       };
       let pace: Pace | null = null;
       if (!o.face && !o.play && o.paced !== false) {

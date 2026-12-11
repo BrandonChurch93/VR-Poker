@@ -11,7 +11,7 @@ import type { ManState } from "../../../core/world";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
-import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, joinBandOf, lateOfStart, performanceAt, playedFor, type Now } from "./played";
+import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, joinBandOf, joinYieldOf, lateOfStart, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
@@ -515,7 +515,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const heldJoinTick = man.stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
       const before = faceOf(heldJoinTick, 0, walkPace).shoulders.yaw;
       backToDrawn();
-      return { before, band: joinBandOf(st, k, names, entered, steps - entered.step, st === s ? s.actionUntil : undefined), sip };
+      const until = st === s ? s.actionUntil : undefined;
+        return { before: before + joinYieldOf(st, k, names, entered, steps - entered.step, until), band: joinBandOf(st, k, names, entered, steps - entered.step, until), sip };
     };
     let pace: Pace | null = null;
     if (!o.face && !o.play && o.paced !== false) {

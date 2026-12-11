@@ -2,7 +2,7 @@
 // No three.js here so Node tests can verify every mapping against src/scenes/donnie/parts.ts and the GLB.
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
-import { clipStepsOf, drawnAt, drawnCutOfStartAt, enteredAt, enteredBeforeAt, joinBandAt, lateOfStartAt, type Book, type Drawn } from "../../men/drawn";
+import { clipStepsOf, drawnAt, drawnCutOfStartAt, enteredAt, enteredBeforeAt, joinBandAt, joinYieldAt, lateOfStartAt, type Book, type Drawn } from "../../men/drawn";
 import { laughOnBeats } from "../../men/laughs";
 import { PUSH_STEPS } from "../../men/pushsteps";
 import type { SipRow } from "../../men/sip";
@@ -169,6 +169,8 @@ export const enteredOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<s
 
 /** The band of the pace of his clip joined after a cut sip's steps home, on the join's drawn step `n` (src/scenes/men/drawn.ts, `joinBandAt`: on scratch alone, B6235 (4)). */
 export const joinBandOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>, entered: Readonly<{ step: number; before: Drawn; from: Drawn }>, n: number, until?: number): number => joinBandAt(BOOK, s, k, names, entered, n, until);
+/** The yield of the shoulders on that join's held steps, up to its drawn step `n` (src/scenes/men/drawn.ts, `joinYieldAt`: on scratch alone, B6295 (6)). */
+export const joinYieldOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>, entered: Readonly<{ step: number; before: Drawn; from: Drawn }>, n: number, until?: number): number => joinYieldAt(BOOK, s, k, names, entered, n, until);
 
 /** How he came into the action before the one he is doing, where that action's pace was still on at the cut (src/scenes/men/drawn.ts, `enteredBeforeAt`; the lead's B2527 (2)). */
 export const enteredBeforeOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { since: number; band: number; before: Drawn; known: boolean } | null => enteredBeforeAt(BOOK, s, k, names);

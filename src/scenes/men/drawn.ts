@@ -499,7 +499,7 @@ const armsUnder = (book: Book, d: Readonly<Drawn>): readonly number[] | null => 
 };
 
 /** Where the two wrists stand under those turns, metres, in the frame of the arms' first bone's parent: [left x, y, z, right x, y, z]. */
-const wristsOf = (arms: Readonly<Arms>, turns: readonly number[]): number[] => {
+const wristsOf = (arms: Readonly<Arms>, turns: readonly number[], withChest = false): number[] => {
   const n = arms.parent.length;
   const world = new Array<number>(n * 4), place = new Array<number>(n * 3);
   const turn = (q: readonly number[], qi: number, v: readonly number[]): [number, number, number] => {
@@ -522,6 +522,14 @@ const wristsOf = (arms: Readonly<Arms>, turns: readonly number[]): number[] => {
   for (const h of arms.hands) {
     const at = turn(world, h.parent * 4, h.at);
     out.push(place[h.parent * 3]! + at[0], place[h.parent * 3 + 1]! + at[1], place[h.parent * 3 + 2]! + at[2]);
+  }
+  if (withChest) {
+    // The bone both wrists hang from (the chest: the look's turn of the shoulders is laid on it, `yawOnTop` in the men's man.ts): its place, after the six.
+    const up = new Set<number>();
+    for (let i = arms.hands[0]?.parent ?? -1; i >= 0; i = arms.parent[i]!) up.add(i);
+    let c = arms.hands[1]?.parent ?? -1;
+    while (c >= 0 && !up.has(c)) c = arms.parent[c]!;
+    if (c >= 0) out.push(place[c * 3]!, place[c * 3 + 1]!, place[c * 3 + 2]!);
   }
   return out;
 };
@@ -795,8 +803,9 @@ export const enteredAt = (book: Book, s0: Readonly<ManState>, k: number, names: 
  * NOT READ: a start on the clock's end of a clip drawn late that is also a cut sip, and a push whose touch the
  * reach draws later than the book has it.
  */
-export const joinBandAt = (book: Book, s0: Readonly<ManState>, k: number, names: ReadonlySet<string>, entered: Readonly<{ step: number; before: Drawn; from: Drawn }>, n: number, until?: number): number => {
-  const band = shouldersBandAt(n);
+const joinHeldAt = (book: Book, s0: Readonly<ManState>, k: number, names: ReadonlySet<string>, entered: Readonly<{ step: number; before: Drawn; from: Drawn }>, n: number, until?: number): { band: number; turn: number } => {
+  const open = shouldersBandAt(n);
+  const band = { band: open, turn: 0 };
   const arms = book.arms;
   if (n <= 0 || !arms || !book.armsOf || !(entered.step > 0)) return band;
   const s = seenBy(book, s0, k);
@@ -824,25 +833,67 @@ export const joinBandAt = (book: Book, s0: Readonly<ManState>, k: number, names:
   if (!withheld) {
     const lay = pacedLay(book, before, first, plainOf, way.side, lag);
     const was = armsOfDrawn(book, before);
-    let w0 = was ? wristsOf(arms, was) : null;
-    const made: number[] = [];
-    let sum = 0;
+    let w0 = was ? wristsOf(arms, was, true) : null;
+    const made: number[] = [], turned: number[] = [];
+    let sum = 0, turn = 0;
     for (let e = 0; e < OVER_MOST_STEPS; e++) {
       const mix = lay.mix[e]!;
       const now = plainOf(lay.clip[e]!);
       const d: Drawn = mix >= 1 ? now : { ...now, from: before, mix, over: { name: first.name, step: first.step, as: first.as }, ...(lay.ahead ? { ahead: lay.ahead } : {}) };
       const turns = armsOfDrawn(book, d);
-      const w1 = turns ? wristsOf(arms, turns) : null;
-      if (w0 && w1 && Math.max(Math.hypot(w1[0]! - w0[0]!, w1[1]! - w0[1]!, w1[2]! - w0[2]!), Math.hypot(w1[3]! - w0[3]!, w1[4]! - w0[4]!, w1[5]! - w0[5]!)) > WRIST_AIM_M) sum++;
+      const w1 = turns ? wristsOf(arms, turns, true) : null;
+      if (w0 && w1 && Math.max(Math.hypot(w1[0]! - w0[0]!, w1[1]! - w0[1]!, w1[2]! - w0[2]!), Math.hypot(w1[3]! - w0[3]!, w1[4]! - w0[4]!, w1[5]! - w0[5]!)) > WRIST_AIM_M) {
+        sum++;
+        turn += yieldWay(w0, w1);
+      }
       made.push(sum);
+      turned.push(turn);
       w0 = w1;
     }
-    withheld = made;
+    withheld = [...made, ...turned];
     if (!bands || bands.size >= LAID_MOST) JOIN_BANDS.set(arms, (bands = new Map()));
     bands.set(key, withheld);
   }
-  return band - withheld[Math.min(n, OVER_MOST_STEPS) - 1]! * SHOULDERS_PACE_RAD;
+  const at = Math.min(n, OVER_MOST_STEPS) - 1;
+  return { band: open - withheld[at]! * SHOULDERS_PACE_RAD, turn: withheld[OVER_MOST_STEPS + at]! * SHOULDERS_PACE_RAD };
 };
+/**
+ * The way a held step yields: +1 or -1 quarter of the shoulders' turn about his own up (the sign of the face's
+ * `shoulders.yaw`), or 0. `w0`, `w1`: the wrists and the chest's place on the step before and on this one (`wristsOf`
+ * with the chest). The quarter is laid on this step's wrists about the chest and the two steps are measured again:
+ * it is taken when every wrist that goes over WRIST_AIM_M by the arms alone goes less far with it and no wrist that
+ * was inside the aim goes over it. Both ways never pass; neither: he stands.
+ */
+const yieldWay = (w0: readonly number[], w1: readonly number[]): number => {
+  if (w1.length < 9) return 0;
+  const cx = w1[6]!, cz = w1[8]!;
+  const far = (h: number, q: number): number => {
+    const x = w1[h]! - cx, z = w1[h + 2]! - cz, c = Math.cos(q), s = Math.sin(q);
+    return Math.hypot(cx + x * c + z * s - w0[h]!, w1[h + 1]! - w0[h + 1]!, cz - x * s + z * c - w0[h + 2]!);
+  };
+  const stood = [far(0, 0), far(3, 0)];
+  let way = 0, least = Infinity;
+  for (const sign of [1, -1]) {
+    const went = [far(0, sign * SHOULDERS_PACE_RAD), far(3, sign * SHOULDERS_PACE_RAD)];
+    if (!stood.every((was, i) => (was > WRIST_AIM_M ? went[i]! < was : went[i]! <= WRIST_AIM_M))) continue;
+    const most = Math.max(went[0]!, went[1]!);
+    if (most < least) { least = most; way = sign; }
+  }
+  return way;
+};
+/**
+ * The band of the join's drawn step `n` (above), and beside it THE YIELD (ON SCRATCH ALONE: the lead's B6295 (6), Dec
+ * 11, 2026, Way 1 of scratch/men_builder/b6036/PAGE.B6295.md; named to no one). MEASURED on feff06f0, Vince, rough,
+ * the look at yaw 0, sip.1 and sip.2 cut after steps 34 to 39 by "raise" (raise.3): on raise.3's steps 1 and 2 the
+ * right wrist goes 60.2 mm from his rest, where the shoulders step a quarter of a degree with the arm, 61.2 with the
+ * shoulders standing (the hold above) and 62.2 with the quarter against it (f0ce806f); the bar is his own from rest
+ * and 1.0 mm, and standing left 12 cuts of 468 over it by 0.01 to 0.08 mm. So on a held step the centre of the pace
+ * moves one quarter the way that shortens the wrist that is over (`yieldWay`); the band still does not open and
+ * nothing is given back. `joinYieldAt` answers the sum of those quarters up to step `n`, radians, signed as the
+ * face's `shoulders.yaw`; the men's `joinedPaceOf` lays it on the pace's `before`.
+ */
+export const joinBandAt = (book: Book, s0: Readonly<ManState>, k: number, names: ReadonlySet<string>, entered: Readonly<{ step: number; before: Drawn; from: Drawn }>, n: number, until?: number): number => joinHeldAt(book, s0, k, names, entered, n, until).band;
+export const joinYieldAt = (book: Book, s0: Readonly<ManState>, k: number, names: ReadonlySet<string>, entered: Readonly<{ step: number; before: Drawn; from: Drawn }>, n: number, until?: number): number => joinHeldAt(book, s0, k, names, entered, n, until).turn;
 /** How many steps of a join's first OVER_MOST_STEPS the band stood on, up to each of them, by the arms they were read for. */
 const JOIN_BANDS = new WeakMap<object, Map<string, readonly number[]>>();
 
