@@ -1,0 +1,47 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_stills_cropped_alike_at_1x.py",
+ "says": "the standing rough 0ede6f9a and the scratch rough of rule x5 a8b7eb27 from the seat at 26.3, at rest, drawer ss: the px that differ; no cut; a read on a scratch file",
+ "checkout": {
+  "commit": "9da8cdccedb94dac6898f9975bc48e996d11fabd",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "file": "hair.standing.rest.ss.26.3.png",
+  "sha256": "ac40ffbc6d9d4715c310690ee57e09f94ab179346158d4dda615b84d4dd4d78f"
+ },
+ "b": {
+  "file": "hair.x5.rest.ss.26.3.png",
+  "sha256": "b7342ffd71751d62bbeab10395cf9ec567927654827d7b6970b6ec29bbf321dd"
+ },
+ "px": [
+  1600,
+  900
+ ],
+ "pxThatDiffer": 5841,
+ "theBoxThatHoldsThem": [
+  688,
+  150,
+  266,
+  163
+ ],
+ "greatestDifferenceOf255": 252,
+ "pxThatDifferByOver8Of255": 912,
+ "leftOfColumn800": {
+  "pxThatDiffer": 2294,
+  "box": [
+   688,
+   170,
+   112,
+   143
+  ]
+ },
+ "fromColumn800On": {
+  "pxThatDiffer": 3547,
+  "box": [
+   800,
+   150,
+   154,
+   156
+  ]
+ }
+}

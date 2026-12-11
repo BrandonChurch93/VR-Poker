@@ -1,0 +1,37 @@
+job 1261 start 7:34:31 AM free on / 2706 MB; main 9da8cdcce, 0 files differing
+j2 3ee7ed375 differs 0
+hair.standing.rest.gl.26.3 exit 0 7:34:44 AM
+hair.x5.rest.gl.26.3 exit 0 7:34:56 AM
+hair.standing.rest.ss.26.3 exit 0 7:35:18 AM
+hair.x5.rest.ss.26.3 exit 0 7:35:40 AM
+hair.standing.rest.gl.13.3 exit 0 7:35:51 AM
+hair.x5.rest.gl.13.3 exit 0 7:36:03 AM
+hair.standing.rest.ss.13.3 exit 0 7:36:21 AM
+hair.x5.rest.ss.13.3 exit 0 7:36:40 AM
+hair.again.rest.gl.13.3 exit 0 7:36:51 AM
+hair.again.rest.ss.13.3 exit 0 7:37:12 AM
+stills done
+stills 10; j2 differs 0
+== AGAIN gl 13.3: the standing rough drawn twice (free 2706 MB)
+{'px': [1600, 900], 'pxThatDiffer': 0, 'theBoxThatHoldsThem': None, 'greatestDifferenceOf255': 0, 'pxThatDifferByOver8Of255': 0, 'leftOfColumn800': {'pxThatDiffer': 0, 'box': None}, 'fromColumn800On': {'pxThatDiffer': 0, 'box': None}}
+== x5 gl 26.3 (free 2706 MB)
+{'px': [1600, 900], 'pxThatDiffer': 6072, 'theBoxThatHoldsThem': [688, 150, 266, 163], 'greatestDifferenceOf255': 252, 'pxThatDifferByOver8Of255': 895, 'leftOfColumn800': {'pxThatDiffer': 2390, 'box': [688, 170, 112, 143]}, 'fromColumn800On': {'pxThatDiffer': 3682, 'box': [800, 150, 154, 155]}}
+== x5 gl 13.3 (free 2706 MB)
+{'px': [1600, 900], 'pxThatDiffer': 11885, 'theBoxThatHoldsThem': [576, 0, 534, 176], 'greatestDifferenceOf255': 252, 'pxThatDifferByOver8Of255': 2023, 'leftOfColumn800': {'pxThatDiffer': 5808, 'box': [576, 0, 224, 176]}, 'fromColumn800On': {'pxThatDiffer': 6077, 'box': [800, 0, 310, 162]}}
+== AGAIN ss 13.3: the standing rough drawn twice (free 2706 MB)
+{'px': [1600, 900], 'pxThatDiffer': 0, 'theBoxThatHoldsThem': None, 'greatestDifferenceOf255': 0, 'pxThatDifferByOver8Of255': 0, 'leftOfColumn800': {'pxThatDiffer': 0, 'box': None}, 'fromColumn800On': {'pxThatDiffer': 0, 'box': None}}
+== x5 ss 26.3 (free 2706 MB)
+{'px': [1600, 900], 'pxThatDiffer': 5841, 'theBoxThatHoldsThem': [688, 150, 266, 163], 'greatestDifferenceOf255': 252, 'pxThatDifferByOver8Of255': 912, 'leftOfColumn800': {'pxThatDiffer': 2294, 'box': [688, 170, 112, 143]}, 'fromColumn800On': {'pxThatDiffer': 3547, 'box': [800, 150, 154, 156]}}
+== x5 ss 13.3 (free 2706 MB)
+{'px': [1600, 900], 'pxThatDiffer': 11643, 'theBoxThatHoldsThem': [576, 0, 534, 176], 'greatestDifferenceOf255': 252, 'pxThatDifferByOver8Of255': 2016, 'leftOfColumn800': {'pxThatDiffer': 5793, 'box': [576, 0, 224, 176]}, 'fromColumn800On': {'pxThatDiffer': 5850, 'box': [800, 0, 310, 161]}}
+5dfbca0a2a334559 hair.again.rest.gl.13.3.png head {'file': '/dev/shm/t/w7.rough.glb', 'sha256': '0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd', 'times
+1f6122888a53cce8 hair.again.rest.ss.13.3.png head {'file': '/dev/shm/t/w7.rough.glb', 'sha256': '0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd', 'times
+5dfbca0a2a334559 hair.standing.rest.gl.13.3.png head {'file': '/dev/shm/t/w7.rough.glb', 'sha256': '0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd', 'times
+01f72b903190870a hair.standing.rest.gl.26.3.png head {'file': '/dev/shm/t/w7.rough.glb', 'sha256': '0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd', 'times
+1f6122888a53cce8 hair.standing.rest.ss.13.3.png head {'file': '/dev/shm/t/w7.rough.glb', 'sha256': '0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd', 'times
+ac40ffbc6d9d4715 hair.standing.rest.ss.26.3.png head {'file': '/dev/shm/t/w7.rough.glb', 'sha256': '0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd', 'times
+288d3122b4eb71d3 hair.x5.rest.gl.13.3.png head {'file': '/dev/shm/t/x5.rough.glb', 'sha256': 'a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32884a', 'times
+734717e35b8a8cb8 hair.x5.rest.gl.26.3.png head {'file': '/dev/shm/t/x5.rough.glb', 'sha256': 'a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32884a', 'times
+3836dee6839d5771 hair.x5.rest.ss.13.3.png head {'file': '/dev/shm/t/x5.rough.glb', 'sha256': 'a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32884a', 'times
+b7342ffd71751d62 hair.x5.rest.ss.26.3.png head {'file': '/dev/shm/t/x5.rough.glb', 'sha256': 'a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32884a', 'times
+end 7:37:15 AM free on / 2706 MB

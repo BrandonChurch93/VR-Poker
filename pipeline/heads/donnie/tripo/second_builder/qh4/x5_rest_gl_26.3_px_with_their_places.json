@@ -1,0 +1,33 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_that_differ_with_their_places.py",
+ "says": "job 1261's stills: the standing rough and the x5 scratch rough, at rest, 26.3, gl: the px that differ with their places; a read on a scratch file",
+ "rows": [
+  {
+   "pair": "x5rest26gl",
+   "a": "/dev/shm/rr3/x5s/hair.standing.rest.gl.26.3.png",
+   "b": "/dev/shm/rr3/x5s/hair.x5.rest.gl.26.3.png",
+   "aSha256": "01f72b903190870a2c5e22bce197ee3968a41e8e6aed4860b33cdf10358d8337",
+   "bSha256": "734717e35b8a8cb866cec4bd9fb74cc445449b6b8ea13fb829294e8f57768b24",
+   "px": [
+    1600,
+    900
+   ],
+   "pxThatDiffer": 6072,
+   "over8": 895,
+   "over16": 513,
+   "over32": 229,
+   "greatest": 252,
+   "box": [
+    688,
+    150,
+    953,
+    312
+   ],
+   "splitAtColumn": 800,
+   "leftOfTheSplit": 2390,
+   "rightOfTheSplit": 3682,
+   "over8LeftOfTheSplit": 375,
+   "over8RightOfTheSplit": 520
+  }
+ ]
+}

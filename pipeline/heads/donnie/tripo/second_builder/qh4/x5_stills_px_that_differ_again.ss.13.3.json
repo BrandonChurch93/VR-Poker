@@ -1,0 +1,32 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_stills_cropped_alike_at_1x.py",
+ "says": "the standing rough 0ede6f9a drawn twice from the seat at 13.3, at rest, drawer ss: the px that differ; no cut",
+ "checkout": {
+  "commit": "9da8cdccedb94dac6898f9975bc48e996d11fabd",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "file": "hair.standing.rest.ss.13.3.png",
+  "sha256": "1f6122888a53cce8835a806e9016bc91498aeb09f97a1060a1e58daa4ea411fd"
+ },
+ "b": {
+  "file": "hair.again.rest.ss.13.3.png",
+  "sha256": "1f6122888a53cce8835a806e9016bc91498aeb09f97a1060a1e58daa4ea411fd"
+ },
+ "px": [
+  1600,
+  900
+ ],
+ "pxThatDiffer": 0,
+ "theBoxThatHoldsThem": null,
+ "greatestDifferenceOf255": 0,
+ "pxThatDifferByOver8Of255": 0,
+ "leftOfColumn800": {
+  "pxThatDiffer": 0,
+  "box": null
+ },
+ "fromColumn800On": {
+  "pxThatDiffer": 0,
+  "box": null
+ }
+}

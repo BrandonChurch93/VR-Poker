@@ -775,3 +775,33 @@ by over 8, in a box of 266 by 164 px from 688,150. From that one read, for the u
 4,000 and 8,000 px differ and between 600 and 1,300 by over 8, on each drawer; at 13.3 between 16,000 and 32,000 and
 between 2,400 and 5,200 (four times the px a place covers). Outside these: a miss, said first.
 Cost: between 150 and 900 s (ten stills; job 1260 drew a rough still in 12 to 24 s, job 1230 a film still in about 90 s); 0 MB on /; about 20 MB on /dev/shm, 20 MB freed first.
+
+## 7:39 AM MT, Dec 11: row (c) is READ (job 1261, 164 s; disk 2,706 MB before and after): the hairline in a drawing at rest
+THIS READ RAN WITH THE NECK STEP AND THE JOIN'S FIT LEFT OUT (the unfitted files); it is not laid beside a read that ran
+with them. MEASURED from commit 9da8cdcce with 0 files differing; records qh4/x5_stills_px_that_differ_*.json,
+qh4/x5_rest_gl_26.3_px_with_their_places.json, the job's log. Against no bar; it calls nothing MET and places nothing.
+MISSES FIRST: at 13.3 I wrote between 16,000 and 32,000 px and between 2,400 and 5,200 by over 8. MEASURED 11,885 (gl)
+and 11,643 (ss); 2,023 and 2,016: under my range on both. The box at 13.3 begins at row 0: the picture's top edge cuts
+the hairline at 13.3, so the px there are not four times those at 26.3. I did not look where the hairline lies at 13.3.
+| pair, at rest, from the seat | px that differ | by over 8 of 255 | greatest | the box that holds them (x, y, wide, high) |
+|---|---|---|---|---|
+| standing drawn twice, 13.3, gl | 0 | 0 | 0 | none |
+| standing drawn twice, 13.3, ss | 0 | 0 | 0 | none |
+| x5 against standing, 26.3, gl | 6,072 | 895 | 252 | 688, 150, 266, 163 |
+| x5 against standing, 26.3, ss | 5,841 | 912 | 252 | 688, 150, 266, 163 |
+| x5 against standing, 13.3, gl | 11,885 | 2,023 | 252 | 576, 0, 534, 176 |
+| x5 against standing, 13.3, ss | 11,643 | 2,016 | 252 | 576, 0, 534, 176 |
+At 26.3 on gl: 513 px differ by over 16 and 229 by over 32 (qh4/x5_rest_gl_26.3_px_with_their_places.json).
+HELD: the drawer draws one file twice px for px (0 on both drawers); at 26.3 the px are inside my range; ONE box, above
+row 330 at 26.3 and above row 210 at 13.3; none at the lids, the ears or the mouth.
+WHAT THIS IS, in words: 32 points moved by at most 1.419 mm change some thousands of px, some hundreds by over 8 and over
+two hundred by over 32, with a greatest difference near the whole range. That is far more than the film ear's read
+(135 px, 21 by over 8, job 1230). A px that differs by 252 is one near black in one still and near the lightest in the
+other. NEXT, a light read by a new tool (stills_px_near_black_and_darker_or_lighter_in_a_box.py, in this commit, not yet
+run): inside the box, the px that are near black in each still, in one alone, and of the px differing by over 32 how many
+are darker and how many lighter in x5. FORECAST for it, from a hand count I made on the stills before the tool was
+committed (not a tool's number; the tool's print replaces it): near-black px 26.3 gl standing 4,469, x5 4,507; in x5
+alone 125, in standing alone 87; of the 229 over 32, darker in x5 144, lighter 85. If the tool prints other numbers, I
+say so first.
+The count's bars cannot read this: they read where our front surface lies against his, not what colour a px takes at the
+fringe. Whether a reader sees it at 1x is UNKNOWN; a sheet is the lead's word (B6176 (7)).

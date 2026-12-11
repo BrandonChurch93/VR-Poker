@@ -244,3 +244,32 @@ scratch b4 (d8bce9b8) row 6804 of the draw head stands at the same place, x -26.
 inside NO part's box of the two by-part readers. It stands over the brows' box in y by 0.2378 mm (0.24 as said by hand)
 and on no other axis; under the hairline's box in y by 35.7622 mm. So the 0.24 mm is now MEASURED, not STATED. Bar 5 is not
 reworded: it reads as on b4, with this one point named beside it each time (B6176 (3)). Nothing built; no film byte changes.
+
+## 7:39 AM MT, Dec 11: B6233 (4): THE FILM BROWS' COUNT BY PLACE: WORDS AND A FORECAST BEFORE THE COUNT (job 1262)
+B6233 (1) to (3) were mailed at 7:15 AM. B6176 (4) stands: no scratch build by rule N at 0.8, no third trial on those
+counts; the film brows stay NOT MET by name. This is a count IN MEMORY: no head file is written, NO FILM BYTE changes
+(B5784), nothing is named, offered or placed, and no build comes of it without the lead's word.
+WHY: rule N at 0.8 by count holds 356 and 68 cells against bars of 357 and 70: 1 and 2 cells of room. Every rule counted so
+far gives ONE share to every brow point. N at 0.9 held to 3.25 mm reads 352 and 60 (job 1235), 5 and 10 cells under the
+bars, and is red on bar 2 by ONE cell at his left (our surface before his by over 3 mm). Which moved PLACE carries that one
+cell stood uncounted. If one place at 0 clears it at a small cost on bar 3, a rule by place holds more room than N at 0.8.
+WHAT IS COUNTED: a NEW tool, film_brow_a_factor_for_each_moved_place_against_b4s_counted_bars.py: a copy of the rough's
+tool of job 1249 with b4's bars in place of b5's (bar 3: 357 and 70; bar 4: greatest move not over 3.25 mm, read on the
+UNROUNDED move; bar 6's counted lines: his nearer over 3 mm fewer than standing in each brow at 26.3 AND at 13.3, ours
+nearer over 3 mm not more than standing; bars 1 and 2 as before); the px over 1 mm either way are printed and are in no
+verdict (no such line is worded for the film). On the standing film ecafd11e: base rule N at share 0.9, each move held to
+3.24 mm (as job 1236 held it, so that float32 cannot round a move over 3.25); then, for each place the base moves, the rule
+"that place at 0, the rest as the base". Bars 5 and 7 and the px over 8 are NOT read.
+FORECAST:
+- standing as job 1235's: cells 533, 190; ours before his 0, 0; his nearer 322, 187; 1,261, 718; ours nearer 0.
+- base N at 0.9 held to 3.24: as job 1235's N at 0.9 held to 3.25, or within 2 cells and 5 px of it: cells 352, 60; bar 2:
+  1, 0 (RED on bar 2); ours nearer 0, 0; 0, 0; his nearer 248, 120; 964, 448; points moved 150.
+- places moved by the base: between 120 and 150 (150 rows; how many share a place I have not counted).
+- at least ONE place at 0 clears bar 2's one cell at his left; every such rule has bar 3 at his left of 352 or more
+  (a place at 0 moves our surface back, never forward); whether any of them is under N at 0.8's 356 and 68 on both brows
+  with no bar red by the count: UNKNOWN; my guess: yes, at least one.
+- no rule turns a triangle over or splits a place (the held step holds them).
+A MISS on a line above is said first. If no rule by place holds more room than 1 and 2 cells, the line of the film brows
+has no further count of mine in memory and waits on the lead's word as it stands.
+Cost: UNKNOWN until it runs; my guess 600 to 1,400 s (about 150 counts; the rough's 42 took 240 s in job 1249, and the
+film's draw is larger); 0 MB on /; under 5 MB on /dev/shm.
