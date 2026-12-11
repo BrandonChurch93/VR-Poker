@@ -1,0 +1,8 @@
+c100, words and forecast before the read. Written 2:28:47 AM MT Dec 11, 2026 (clock read). A read by files alone, no draw, no make, no bar: python3 -B c100.py.
+WHY: the base film's row 1 holds 7 px inside the outline's own column runs (its kept log). The draw c99 showed on the trial film that such px lie in columns whose
+  outline holds no lit px, the row's two end columns. Which columns hold the base's 7 is UNKNOWN by the page: the base's log prints no column's place.
+WHAT IS READ: by c98.py's reader, on three films (bcbbbe7c's, the kept trial, the tip's), the outline's columns in which no px is covered whole by a tooth.
+WHAT IT IS: a stand-in. Which px are dark is the light's. On the trial the stand-in can be laid beside the page's own print (c99.out): the page counted inside the
+  outline at page x 774 and x 899 alone.
+FORECAST: the trial: two such columns, page x 774 and x 899. The base: two, page x 774 and x 905, the one at x 905 of 1 to 3 px. The tip: 0 to 2, at its ends.
+  The check on the outline met on all three.
