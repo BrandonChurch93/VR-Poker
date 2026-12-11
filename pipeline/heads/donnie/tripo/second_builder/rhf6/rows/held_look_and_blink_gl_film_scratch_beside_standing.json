@@ -1,0 +1,42 @@
+{
+ "held.film.26.gl.lid_edge.json": {
+  "cells": 154,
+  "cellsThatDiffer": 4,
+  "ofThemNotAFilesNameOrSha256": 0,
+  "theCells": [],
+  "theOtherCells": [
+   "/headSha256",
+   "/marked/sha256",
+   "/markedCopySha256",
+   "/named/sha256"
+  ]
+ },
+ "held.film.26.gl.lid_edge_lamp_left_out.json": {
+  "cells": 155,
+  "cellsThatDiffer": 4,
+  "ofThemNotAFilesNameOrSha256": 0,
+  "theCells": [],
+  "theOtherCells": [
+   "/headSha256",
+   "/marked/sha256",
+   "/markedCopySha256",
+   "/named/sha256"
+  ]
+ },
+ "pagerows.film.gl.json": {
+  "cells": 171,
+  "cellsThatDiffer": 8,
+  "ofThemNotAFilesNameOrSha256": 0,
+  "theCells": [],
+  "theOtherCells": [
+   "/tiers/film/blink/marked/sha256",
+   "/tiers/film/blink/named/sha256",
+   "/tiers/film/cards/headSha256",
+   "/tiers/film/cards/marked/sha256",
+   "/tiers/film/cards/markedCopySha256",
+   "/tiers/film/cards/named/sha256",
+   "/tiers/film/headSha256",
+   "/tiers/film/markedCopySha256"
+  ]
+ }
+}

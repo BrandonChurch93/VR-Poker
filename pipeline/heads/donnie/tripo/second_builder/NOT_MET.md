@@ -5169,3 +5169,21 @@ cell of these readers parts the two films on either drawer. What these readers r
 the cards; they do not read the ear.
 Next: jobs 1205 and 1206, the held look and the blink on gl, film, the standing then the scratch film (the lines of job
 1137, the head file and its marked copy named by env); then the cells side by side.
+
+## 10:04 PM MT, Dec 10: jobs 1205 (168 s) and 1206 (167 s) READ: the held look and the blink on gl, film: as the standing's
+
+MEASURED (rhf6/rows/held_look_and_blink_gl_film_scratch_beside_standing.json; the two logs): on my page (j2, 3ee7ed37),
+gl, film, each head with its own marked counting copy; every draw and every reader exit 0 on both. (The queue's line
+for job 1205 says exit 1: that is the last line of my job file, the test "is this the scratch film" answering no; my
+slip in the file's last line, no part of the read.) The scratch film a4ed93f6 beside the standing film: the held look,
+lid_edge 154 cells, 4 differ; lid_edge_lamp_left_out 155 cells, 4 differ; the blink's page rows 171 cells, 8 differ;
+every differing cell a file name or sha256. No cell of these readers parts the two films.
+WHAT STANDS READ ON THE SCRATCH FILM a4ed93f6 (B6030 (4)), all beside the standing film ecafd11e, like with like:
+- the five bars and bar 6 on the built file: as the count foretold (job 1193);
+- four stills, one camera (jobs 1194, 1195); px differing 137 at 26.3 and 516 at 13.3;
+- the gate on 0743e0b4: 0 rows whose word differs; 4 rows red by record on both (jobs 1201, 1202);
+- the unit rows: 75 rows red by record with the scratch film (records are the standing film's); by value UNKNOWN;
+- the page's rows: the cards look on gl and on swiftshader, the held look and the blink on gl: no cell differs but
+  file names and sha256 (jobs 1199, 1203 to 1206).
+NOT READ: the held look and the blink on swiftshader with the scratch film; the unit rows by value; any reader's eye.
+a4ed93f6 stays on scratch at dbbbfa6ae, named to no one, until the lead rules (B6030 (3)).
