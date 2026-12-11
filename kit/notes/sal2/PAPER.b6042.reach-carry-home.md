@@ -659,11 +659,75 @@ Words first at 42aad2fa; runner kit/notes/sal2/scratch/b6084.i.sh.
   reads the same once (17.1). Both carry the table owner's keysend.ts of 7ed25e2f. On the base without it (the rows' commit
   6a6963ec as it stands, kept print of B6042) the row read RED: under the felt on 4 ticks, ages 48 to 51. So the row is green
   where that file is laid and was red where it is not.
-## 10. Lists by name, as they stand
-RED BY NAME: keys-part rows (h), the no-hand rows, (f)/(g)/(j) on nights 3, 7, 11, 12; the short action on night 11
-(green on the NOT-TO-LAY trial c2ad106d alone, not laid; section 16); the reach NOT MET.
+## 19. B6117 (5). THE HAND'S DISTANCE FROM THE KEYS AT THE TOUCH (age 28), from kept numbers alone, no run
+What stood before: section 5 (lines 96 to 113; first pushed in 573d11eac8c78464ed921a3dc5ede0c4f665a4d2) holds the height, the
+flat distance and the cause of the height. It does not hold the split along and across, nor the three closers. This page adds them.
+Kept prints read (MEASURED by the places read of B6042 and B6070; reckoned from them now by a sum, no run):
+/tmp/k/b6070/places.join.seed{3,7,11,12}.txt (the mended join; nights 3, 7, 12 byte-same as the unmended join) and
+/tmp/k/b6042/places.join.seed11.txt (the unmended join). On this branch: kit/notes/sal2/prints/b6070/places.mended.seedN.txt.
+How the words are used: ALONG = on the flat line from Sal's right shoulder to the keys' place (minus = the hold short of the keys,
+on Sal's side; plus = past them). ACROSS = flat, square to that line. HEIGHT = the hold over the keys' place (744 mm; felt 740 mm).
+The keys lie at (0, 744, -70) at age 28 on every night. The part asks the hold 8 mm over the keys, 0 along, 0 across.
+
+| night | tree | along | across | height | flat | hold to keys | arm's stretch of 545.0 | shoulder to keys, flat | lowest skin over felt |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | both joins | -20.8 | +1.2 | 37.2 | 20.8 | 42.6 | 544.9 | 616.0 | 7.6 |
+| 7 | both joins | +10.0 | +1.4 | 37.3 | 10.1 | 38.6 | 464.1 | 505.1 | 9.0 |
+| 11 | unmended join | +13.5 | +1.7 | 46.0 | 13.6 | 48.0 | 463.5 | 501.1 | 13.1 |
+| 11 | mended join (c2ad106d, not laid) | +12.0 | +1.5 | 40.9 | 12.1 | 42.6 | 466.2 | 503.2 | 11.0 |
+| 12 | both joins | +10.4 | +1.3 | 36.2 | 10.5 | 37.7 | 468.7 | 505.1 | 8.7 |
+(all mm. Raw, hold minus keys, x / y / z: night 3 -13.0 / 37.2 / -16.3; night 7 +5.0 / 37.3 / +8.8; night 11 mended +6.1 / 40.9 /
++10.4; night 12 +5.3 / 36.2 / +9.1.)
+
+What the table says, in my words:
+- HEIGHT is the large part on every night (36.2 to 46.0 mm, where the part asks 8). Section 5's cause stands: the hand's own
+  lowest skin is 7.6 to 13.1 mm over the felt at the touch.
+- ACROSS is 1.2 to 1.7 mm on every night: nothing to close.
+- ALONG has two kinds. Night 3: the hold is 20.8 mm SHORT, and the arm is at its full stretch (544.9 of 545.0 mm) with the
+  shoulder 616.0 mm from the keys, 111 mm further than on the other nights (505 mm). Nights 7, 11, 12: the hold is 10.0 to
+  13.5 mm PAST the keys with the arm not stretched (464 to 469 of 545).
+- RECKONED, not measured: the 10 to 13.5 mm past on nights 7, 11, 12 is the same lift as the height. A turn of the arm about the
+  shoulder that raises the hold 29 mm at 505 mm out (0.058 rad) carries it outward by the shoulder's height over the hold
+  (about 190 mm) times that turn = about 11 mm. Which line does the lifting stays UNKNOWN (section 5).
+- With the flat distance as it stands, 30 mm from hold to keys needs the hold 15.6, 9.1, 19.3 (unmended; 13.4 mended) and 8.1 mm
+  lower; with the flat distance closed, 7.2, 7.3, 16.0 (10.9 mended) and 6.2 mm lower. The lowest skin stands 7.6, 9.0, 13.1
+  (11.0) and 8.7 mm over the felt: with the flat distance closed, 30 mm fits over the felt by 0.4, 1.7, -2.9 (0.1 mended) and
+  2.5 mm. RECKONED from the table; the skin would be at the felt within 3 mm, drawn by no run.
+
+THE THREE THINGS, what each could close and by how much:
+| thing | whose file | along | across | height |
+|---|---|---|---|---|
+| the keys' kept place, (0, 744, -70) | the table's (the keys' thing; keysend.ts carries it; which line sets the place is UNKNOWN, not read). Not mine; I change no table file (B5825, B6013) | night 3: up to the whole 20.8 mm if the place stood that much nearer Sal's shoulder, RECKONED (the arm is at full stretch). Nights 7, 11, 12: 0, RECKONED: the hold's aim follows the keys, and the 10 to 13.5 mm past is the lift's | 0 (1.2 to 1.7 mm stand) | 0 by the place itself: the keys lie on the felt and the hand's skin is at the felt. A place where the keys RIDE higher in the hand is section 5's T2, UNKNOWN by how much |
+| Sal's lean | mine: src/scenes/sal/built/keys.ts (keysPlanAt, 25 deg at the most) and built/man.ts. "The lean's change is not built" (B5845) | night 3: the whole 20.8 mm if the shoulder came 21 mm or more nearer, RECKONED; on the other nights it stands 111 mm nearer. Why night 3's shoulder stays at 616 mm is UNKNOWN from kept numbers. Nights 7, 11, 12: 0 to the first order, RECKONED | 0 | 0, RECKONED: the height is held by the skin at the felt, not by the shoulder. Whether a changed lean turns the hand flatter is UNKNOWN |
+| the take's length | src/scenes/sal/puppet/actions.ts line 337 (72 ticks), not changed on my branch of record (B6053 (2)); the touch's age 28 is mine, built/keys.ts line 28 | 0 by the length alone, RECKONED: the hold comes to its aim at age 28 whatever the action's length. With the touch moved later too (the tenth way, 17.3, not built): night 3's shoulder stands 616.0, 609, 599, 585 mm from the keys at ages 28, 32, 36, 40 (MEASURED in the kept print, the part as it is), 31 mm nearer in 12 ticks; whether that holds under a longer take is UNKNOWN | 0 | 0, MEASURED in kind: from age 24 to 60 the lowest skin stands 5.2 to 9.2 mm over the felt on every whole step (section 5); a later touch finds the same hand |
+
+So, by kept numbers: none of the three closes the HEIGHT, which is the large part on all four nights. The keys' place or the lean
+could close night 3's 20.8 mm along (RECKONED); the take's length alone closes nothing. What could close the height is none of
+the three: the hand's shape at the keys (T1, mine, UNKNOWN by how much), where the keys ride on the hand (T2, the table's), or the
+row's own measure (T3, a bar; no bar moves; I do not ask for it). Nothing here is built; the reach stays NOT MET by name.
+
+
+## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
+WHICH TREE EACH LINE SPEAKS FOR:
+- THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
+  tree (unmended), or the same with the one-line mend c2ad106d (mended; not laid, not named). Neither is a pushed tree.
+- THE BASE = the rows' commit 6a6963ec as it stands on a484f8f5, WITHOUT 7ed25e2f.
+- Lines that name no tree speak for both.
+
+Row (i) on night 7, two lines:
+- THE JOIN: STRUCK Dec 11, 2026 (B6084 (2), B6117 (2)) on three greens of three on the mended join. Reading 1: 12:09 to 12:16 AM
+  MT, in the whole file. Reading 2: 2:05 to 2:06 AM MT, alone. Reading 3: 2:06 AM MT, alone. Each: film and rough green, the
+  print "under the felt inside the table's edge (600 mm) on no tick" (section 18.2). The unmended join read the same once,
+  in the whole file, in the run of 11:59 PM Dec 10 to 12:18 AM MT (section 17.1). Struck for the join and for no other tree.
+- THE BASE: RED BY NAME, 62.6 mm under. His right elbow is under the felt inside the table's edge (600 mm) on 4 ticks (ages 48,
+  49, 50, 51), the lowest 62.6 mm under at age 48, film and rough alike (B6042's whole-file read, Dec 10; kept print
+  /tmp/k/b6042/whole.rows.txt, lines 26 and 28). The cause, in my words: the two trees differ in one file alone, the table
+  owner's keysend.ts, so the difference lies in where the keys are sent on the carry and with it where his arm goes after
+  them. Which line of that file makes it is UNKNOWN: I have not read the two files against each other.
+
+RED BY NAME (both trees): keys-part rows (h), the no-hand rows, (f)/(g)/(j) on nights 3, 7, 11, 12; the reach NOT MET.
+RED BY NAME (the base and the unmended join; green on the mended join alone, c2ad106d, not laid; section 16): the short action on
+night 11.
 CLOSED NOT MET: a484f8f5, 494f1fb5, 114765f1 (way (d)), and the earlier ones. NOT BUILT: every way of this paper (R1 to R6, A to F,
-W1 to W3, T1 to T3, S1 to S6), the lean's change. No bar moved; no row changed, reworded, skipped or loosened.
-STRUCK Dec 11, 2026 (B6084 (2)): "(i) on night 7" is taken off the red list on three greens of three on the mended join
-(readings of 12:09 to 12:16 AM, 2:05 to 2:06 AM and 2:06 AM MT, film and rough each; section 18.2). It was red on the base
-without the table owner's keysend.ts of 7ed25e2f. The tenth way (17.3) is NOT BUILT and stays on paper (B6084 (3)).
+W1 to W3, T1 to T3, S1 to S6), the lean's change, the tenth way (17.3; B6084 (3)). No bar moved; no row changed, reworded,
+skipped or loosened.
