@@ -24,6 +24,20 @@ points to a block at its foot. Nothing is built.
    value is 48 COLUMNS that hold a px under Lum 40 above a tooth's
    top (rough, B3227 (2)), not 48 px as the table and my 11:26 AM
    mail said. The row's own name says columns.
+7. Added 1:00 PM MT, on B6437. Five forecasts of today's reads
+   missed: read 1 (229 turned on the fitted film, not 248; the
+   fit's piece 75, not 94); read 2 (the older rough's hue 0.3
+   degrees, not over 5); read 4 on film (6 of 34 px on the skin,
+   not over half); three lines of B6437 (2) (the whole hold 29.24
+   / 28.04 mm, not 14 to 24; jawOpen alone 21.10 / 19.76, not 10
+   to 17; mouthUpperUp 3.15 / 3.10, not 0.5 to 2); the skin behind
+   the 6 rows' dark px on film (0 and 5 of 34, not over half).
+8. The nineteenth wrong word: read 3 as I pushed it named "the
+   rows' own reader" for a still of his file. That reader picks the
+   upper lip by the shape jawOpen and his file carries no shapes.
+   Read 3 is not run.
+9. The laugh's hold's 6 rows stood here as the second mouth's. His
+   step was not made (STATED by him, 12:34 PM); owner UNKNOWN.
 
 ## The 169 rows red by value on the standing folder
 
