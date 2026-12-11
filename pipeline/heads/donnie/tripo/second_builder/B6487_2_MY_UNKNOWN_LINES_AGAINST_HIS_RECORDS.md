@@ -381,3 +381,18 @@ By file, no run, no draw.
 - The lesson, added to the state: seek by NAME as well as by
   sha256, and my own older records in his folder as well as his.
 Forecasts in all: 96 cells, 37 not held, 2 not judged.
+
+## Nos. 7, 8, 19: FORECAST before a search by name (3:59 PM MT)
+
+The table "what my own records say" says "none" for Nos. 7, 8
+and 19. Next, by file, no run: every file name in his folder and
+mine with ellipsoid, lights_parts, without_the_light, lit_and_
+unlit, inside, cavity in it, and whose it is by first commit.
+STATED, from no read:
+- F7m: no file of mine holds the upper lip's lit rows with the
+  light's ellipsoid off.
+- F8m: no file of mine holds the lower lip's top band with the
+  light's parts off; but my dark_run records' "lit and unlit"
+  cells hold a like thing for the band over the teeth.
+- F19m: no file of mine or his reads Brandon's file for a
+  mouth's inside.
