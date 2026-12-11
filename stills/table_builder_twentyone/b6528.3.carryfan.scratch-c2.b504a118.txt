@@ -1,0 +1,29 @@
+HEAD b504a118e23de52616256be70796bf1e2846e814; changes 0; zz_ files 0
+free memory before: 4280 MB free
+COMMAND NO_COLOR=1 timeout -k 5 900 npx vitest run --project unit --reporter=verbose tests/table.carryfan.test.ts
+START 3:20:13 PM MT
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED rough Vince: the table's fan drawn at his left hold at 253 steps read, on their way at 1, laid in his row at 7 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.8 mm; no mesh of a fan of his own
+MEASURED rough Donnie: the table's fan drawn at his left hold at 222 steps read, on their way at 11, laid in his row at 33 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+ ✓ |unit| tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own 2428ms
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED film Vince: the table's fan drawn at his left hold at 253 steps read, on their way at 1, laid in his row at 7 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.8 mm; no mesh of a fan of his own
+MEASURED film Donnie: the table's fan drawn at his left hold at 222 steps read, on their way at 11, laid in his row at 33 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+ ✓ |unit| tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own 3341ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:20:14
+   Duration  7.35s (transform 1.68s, setup 0ms, import 1.34s, tests 5.77s, environment 0ms)
+
+VITEST EXIT 0 (124 would be: stopped at 900 s)
+SECONDS BY THE CLOCK 8
+END 3:20:21 PM MT
+after: changes 0
+Headset: UNKNOWN
+ONETEST DONE

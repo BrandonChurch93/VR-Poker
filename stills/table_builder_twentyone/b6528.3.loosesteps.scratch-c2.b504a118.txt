@@ -1,0 +1,25 @@
+HEAD b504a118e23de52616256be70796bf1e2846e814; changes 0; zz_ files 0
+free memory before: 4304 MB free
+COMMAND NO_COLOR=1 timeout -k 5 900 npx vitest run --project unit --reporter=verbose tests/table.loosesteps.test.ts
+START 3:11:14 PM MT
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 10567248 steps of drawn things (89933 on a path, 2429 of those a card with some of its way from a hand left): over 60 mm by the table 0, its largest step 58.6 mm at tick 16096, stack.Vince.5, Vince doing "ante"; with a man's hold that itself went over 60 mm 0; in the player's hands 0
+MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+MEASURED the same night, a man's glass drawn in his hand: steps over 60 mm 0
+
+ ✓ |unit| tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 200901ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:11:15
+   Duration  203.60s (transform 2.10s, setup 0ms, import 2.51s, tests 200.90s, environment 0ms)
+
+VITEST EXIT 0 (124 would be: stopped at 900 s)
+SECONDS BY THE CLOCK 204
+END 3:14:38 PM MT
+after: changes 0
+Headset: UNKNOWN
+ONETEST DONE

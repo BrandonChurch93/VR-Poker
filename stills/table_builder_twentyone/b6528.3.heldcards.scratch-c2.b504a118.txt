@@ -1,0 +1,26 @@
+HEAD b504a118e23de52616256be70796bf1e2846e814; changes 0; zz_ files 0
+free memory before: 4277 MB free
+COMMAND NO_COLOR=1 timeout -k 5 900 npx vitest run --project unit --reporter=verbose tests/table.heldcards.test.ts
+START 3:20:31 PM MT
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/table.heldcards.test.ts > B1236 (3): state-gated held-card lighting > sets cardHeldSeat strictly for men's held fans and 0 for You's fan, in-flight cards above y=0.85, and deck cards 1016ms
+stdout | tests/table.heldcards.test.ts > B1236 (3): state-gated held-card lighting > through every action of Vince and Donnie: a card reads his seat at the steps it is in his hand, and 0 on its way and in his row
+MEASURED rough Vince: his five cards read seat 2 at 252 steps read in his hand, 0 at 1 on their way and at 7 in his row
+MEASURED rough Donnie: his five cards read seat 3 at 221 steps read in his hand, 0 at 11 on their way and at 33 in his row
+
+ ✓ |unit| tests/table.heldcards.test.ts > B1236 (3): state-gated held-card lighting > through every action of Vince and Donnie: a card reads his seat at the steps it is in his hand, and 0 on its way and in his row 1314ms
+ ✓ |unit| tests/table.heldcards.test.ts > B1236 (3): state-gated held-card lighting > a card in the player's hand reads 4: each of his five in his fan and a single card he holds; let go into his row they read 0 again, and no other card reads 4 523ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  22:20:32
+   Duration  5.22s (transform 1.73s, setup 0ms, import 2.19s, tests 2.86s, environment 0ms)
+
+VITEST EXIT 0 (124 would be: stopped at 900 s)
+SECONDS BY THE CLOCK 7
+END 3:20:38 PM MT
+after: changes 0
+Headset: UNKNOWN
+ONETEST DONE
