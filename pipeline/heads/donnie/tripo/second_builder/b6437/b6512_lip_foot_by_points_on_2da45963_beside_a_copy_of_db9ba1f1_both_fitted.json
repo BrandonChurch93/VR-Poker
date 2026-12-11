@@ -1,0 +1,171 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lip_foot_by_points.py",
+ "says": "B6512: the lip's foot by points on 2da45963 (FITTED, the join's fit of this folder's film) beside a copy of the join's own film db9ba1f1; forecast N1 to N4 at e1ed2b6d7",
+ "faces": {
+  "hold": {
+   "mouthSmileLeft": 0.75,
+   "mouthSmileRight": 0.75,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "mouthLowerDownLeft": 0.4,
+   "mouthLowerDownRight": 0.4,
+   "jawOpen": 0.6,
+   "mouthUpperUpLeft": 0.22,
+   "mouthUpperUpRight": 0.22
+  },
+  "peak": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25
+  }
+ },
+ "faceXMm": [
+  -30,
+  -15,
+  0,
+  15,
+  30
+ ],
+ "checkout": {
+  "commit": "e1ed2b6d7799f45dfd2e58e748ddc970a12faa8e",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "heads": {
+  "folders_fit": {
+   "file": "w7.j3.n.film.glb",
+   "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "bytes": 7733064,
+   "tier": "film",
+   "cornerPoints": [
+    2111,
+    2342
+   ],
+   "points": 12499,
+   "hold": {
+    "-30": {
+     "point": 3070,
+     "footYMm": -81.59,
+     "mmUnderTheCornerLine": -4.34
+    },
+    "-15": {
+     "point": 4129,
+     "footYMm": -81.98,
+     "mmUnderTheCornerLine": -3.71
+    },
+    "0": {
+     "point": 4351,
+     "footYMm": -82.1,
+     "mmUnderTheCornerLine": -3.35
+    },
+    "15": {
+     "point": 4661,
+     "footYMm": -81.65,
+     "mmUnderTheCornerLine": -3.56
+    },
+    "30": {
+     "point": 3643,
+     "footYMm": -80.74,
+     "mmUnderTheCornerLine": -4.23
+    }
+   },
+   "peak": {
+    "-30": {
+     "point": 3150,
+     "footYMm": -81.24,
+     "mmUnderTheCornerLine": -0.57
+    },
+    "-15": {
+     "point": 3658,
+     "footYMm": -81.03,
+     "mmUnderTheCornerLine": -0.48
+    },
+    "0": {
+     "point": 3943,
+     "footYMm": -81.31,
+     "mmUnderTheCornerLine": 0.1
+    },
+    "15": {
+     "point": 4121,
+     "footYMm": -81.19,
+     "mmUnderTheCornerLine": 0.27
+    },
+    "30": {
+     "point": 3546,
+     "footYMm": -81.2,
+     "mmUnderTheCornerLine": 0.59
+    }
+   }
+  },
+  "joins_film": {
+   "file": "join.film.copy.glb",
+   "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+   "bytes": 7731296,
+   "tier": "film",
+   "cornerPoints": [
+    2111,
+    2342
+   ],
+   "points": 12499,
+   "hold": {
+    "-30": {
+     "point": 3070,
+     "footYMm": -79.71,
+     "mmUnderTheCornerLine": -6.22
+    },
+    "-15": {
+     "point": 4129,
+     "footYMm": -81.29,
+     "mmUnderTheCornerLine": -4.4
+    },
+    "0": {
+     "point": 4351,
+     "footYMm": -82.21,
+     "mmUnderTheCornerLine": -3.24
+    },
+    "15": {
+     "point": 4661,
+     "footYMm": -81.08,
+     "mmUnderTheCornerLine": -4.13
+    },
+    "30": {
+     "point": 3643,
+     "footYMm": -78.74,
+     "mmUnderTheCornerLine": -6.23
+    }
+   },
+   "peak": {
+    "-30": {
+     "point": 3384,
+     "footYMm": -76.45,
+     "mmUnderTheCornerLine": -5.36
+    },
+    "-15": {
+     "point": 4129,
+     "footYMm": -78.78,
+     "mmUnderTheCornerLine": -2.74
+    },
+    "0": {
+     "point": 4351,
+     "footYMm": -80.05,
+     "mmUnderTheCornerLine": -1.16
+    },
+    "15": {
+     "point": 4661,
+     "footYMm": -78.52,
+     "mmUnderTheCornerLine": -2.39
+    },
+    "30": {
+     "point": 3835,
+     "footYMm": -75.93,
+     "mmUnderTheCornerLine": -4.68
+    }
+   }
+  }
+ }
+}

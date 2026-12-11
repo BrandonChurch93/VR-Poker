@@ -696,3 +696,40 @@ file; named so wherever quoted.
 - N3. db9ba1f1's peak foot stands higher than 2da45963's by 3 to
   4.5 mm at x -30 and 30, and by under 1 mm at x 0.
 - N4. The hold at x 0 on 2da45963: from -3.6 to -3.0.
+
+## READ: the lip's foot reader, fitted beside fitted (2:58 PM MT)
+
+MEASURED, film, both FITTED: 2da45963 (the join's fit of this
+folder's film) beside a copy of the join's own film db9ba1f1, by
+lip_foot_by_points.py unchanged at e1ed2b6d7, 0 files differing.
+The reader's header does not cover a fitted file; named so
+wherever quoted. Record: b6437/b6512_lip_foot_by_points_on_
+2da45963_beside_a_copy_of_db9ba1f1_both_fitted.json. The sums as
+the tool printed them (face x -30, -15, 0, 15, 30; mm):
+
+    checkout 0 points 12499 12499
+    2da45963 peak [-81.24, -81.03, -81.31, -81.19, -81.2]
+    2da45963 less raw ecafd11e (= the pin) [0.08, 0.02, 0.0, 0.0, 0.01]
+    db9ba1f1 peak [-76.45, -78.78, -80.05, -78.52, -75.93]
+    db9ba1f1 less 2da45963 [4.79, 2.25, 1.26, 2.67, 5.27]
+    hold x0 -3.35 -3.24
+
+- The fit does not move this reader's numbers on this folder's
+  film: 2da45963 reads within 0.08 mm of raw ecafd11e at the peak.
+- Fitted beside fitted, the join's film's foot at the reader's
+  peak stands 4.79, 2.25, 1.26, 2.67, 5.27 mm higher than on
+  2da45963; row B4151 (2)'s peak cell allows 0.5 from its pin.
+- So the 0.57 to 1.50 mm between db9ba1f1 and the raw e5d84f06 is
+  not the fit's doing on this showing. Its cause: UNKNOWN (not
+  measured). One thing not ruled out: that db9ba1f1's head draw is
+  not the plain fit of the raw file of 675c7a583 (STATED so in
+  NOT_MET.md 403 from the second mouth's builder; not built again
+  by me).
+
+Forecasts: N1 held. N2 MISSED (0.00 to 0.08, not 0.5 to 1.5). N3
+MISSED (4.79 and 5.27 at the sides, not 3 to 4.5; 1.26 at x 0, not
+under 1). N4 held (-3.35). The paper's sum, by tool: 38 forecast
+cells, 12 not held, 1 not judged.
+This calls nothing MET or red: the row did not run on the join's
+film, and the reader's peak (jawOpen 0.6, 9 weights) is its own.
+Not read against his records (the reader and row are not his).
