@@ -1,0 +1,221 @@
+ADDENDUM AH TO THE NOT MET FILE -- written 8:46:18 PM MT by normal_terms_addendum.sh. The read normal_terms, close view, both tiers:
+the world normal's y of the placed pair (85a2bb58; the pose's world matrix of the kept stills on the glb's NORMAL) and the felt fill's two
+terms by the normal as line 1504 and lines 141 to 156 of the export's src/world/lights.ts write them, by row of the columns, beside k / k_s
+of band_dark (addendum AA). A read by files alone: no make, no draw, no build, no test. NO BAR IS MOVED AND NO ROW IS CALLED MET. No file
+of any tree is changed. No word is said on how a still reads to the eye. Numbers are MEASURED by the runs below; what a line of the
+export says is STATED by that file.
+
+PART 1. THE LINES IN WORDS, each number checked by this script to stand in the outputs below:
+1. N1 ON BOTH TIERS (the words' test, written before any number): over rows -30 to -1 the rank correlation of the normal's y with
+   k / k_s is 0.980 (rough) and 0.988 (film), 0.80 or more; the normal's y by the middle is -0.665 (rough) and -0.674 (film) over the
+   band's rows against -0.032 and 0.176 over rows -30 to -21: lower by 0.633 and 0.850, 0.15 or more. BY THE FILES' NUMBERS THE HEAD'S
+   OWN FORM TURNS DOWNWARD TOWARD THE LINE IN THE ROWS WHERE k FALLS. At 1 px over the line the normal's y is -0.732 (rough) and -0.800
+   (film); at 2 px under the line it is 0.741 (rough) and 0.535 (film).
+2. SET SIDE BY SIDE, WITHOUT A TEST OF ITS OWN: line 1504 writes hfDownCap = 1.0 - 0.42 * smoothstep(-0.10, -0.70, N.y) (downCap 0.42,
+   line 151), so its least value is 0.580. In rows -4 to -1 its row middle is 0.583, 0.581, 0.580, 0.580 (rough) and 0.584, 0.580,
+   0.580, 0.580 (film); k / k_s in the same rows is 0.580, 0.581, 0.590, 0.593 (rough) and 0.601, 0.610, 0.608, 0.586 (film). That the
+   two stand close in those rows is MEASURED; that the one gives the other is NOT shown: k is the share of all the light, the fill is one
+   part of it, and the lamps' own shade falls with the same normal: UNKNOWN.
+3. THE FILL'S TWO TERMS ALONE DO NOT GIVE THE WHOLE FALL BY THEIR RATIOS: F = hfFelt * hfDownCap at row -6 against row -30 is 0.639
+   (rough) and 0.739 (film); k / k_s at row -6 against row -30 is 0.488 and 0.528. The rank correlation of F with k / k_s is 0.937
+   (rough) and 0.618 (film). What the rest is (the lamps' own shade, hfShadow, hfPitchCap, the strength by rest y): not run: UNKNOWN.
+4. FOR B6014 (3), in one line: the fall of the light's share k over the line goes with the form of the lip (the normal) in the placed
+   pair's own files; k is read on px taken back through the colour step and the curve (addendum AA's words), so the fall stands before
+   those two steps, and the mouth's box does not give it (addendum AE). What the row's count makes of that fall once the curve is laid
+   on it is addenda X, AA and AB's and is not read again here. Whether the lamps' own shade or the fill's hfDownCap gives the greater
+   part of the fall: UNKNOWN.
+5. CHECKS PRINTED: the shape targets hold no NORMAL (68 targets, 0 with NORMAL), so their change of the normal, left out by the words, is
+   none in the files; the pose's world matrix has columns of length 1.0000; a second normal made by me from the posed world triangles is
+   printed beside the first in every row (at 1 px over the line -0.801 rough, -0.811 film).
+6. NOT READ: whether the form at the lip is as it should be. No approved picture is opened for it and no bar is offered. The form is the
+   placed pair's; the terms are the light's owner's file. I mend nothing and name nothing to an owner; the lead rules whose it is.
+
+PART 2. THE WORDS, whole: normal_terms_words.txt (39 lines, 3778 B; one form; pushed before its tool existed):
+normal_terms_words.txt -- the words of the read normal_terms, written before its tool exists and before any number of it is read.
+By /root/vince_head_second. A read by files and kept stills alone: the placed pair's two glb files in my clone (85a2bb58; read, not
+changed), the kept pose files of the stills (/tmp/vh/joinrest/L_C_<tier>/restb.<tier>.json: the head's world matrix and shape weights, as
+my kept tools already read them), the export's src/world/lights.ts (text), and my band_dark outputs. No make, no draw, no build, no test.
+NO BAR; no row is judged by it; nothing is mended.
+
+WHY: addenda AA and AB read that the light's share k / k_s falls over the lips' line (close rough: 1.169 at row -30 to 0.570 at row -6).
+Addendum AE: the mouth's box does not give it. Addendum AG: the upper-lip block is Sal's. What is left written in the export for Vince's
+skin are terms by the NORMAL of a point: the lamps' own shade (not run here: I hold no rule on one px for it), and in line 1504 the felt
+fill's hfFelt = mix(0.55, 1.0, smoothstep(-0.24, 0.52, dot(N, toFelt))) with toFelt = normalize((0.0, 0.72, 0.0) - world place), and
+hfDownCap = 1.0 - 0.42 * smoothstep(-0.10, -0.70, N.y) (the numbers of lines 141 to 156 for vince). The question: does the head's own
+form turn downward toward the line in the rows where k falls?
+
+WHAT IT TAKES IN: the glb's NORMAL and the pose's world matrix (N = the matrix's 3 x 3 part on the glb's NORMAL, made unit length, as line
+1388 writes vHeadFeltWorldNormal from objectNormal; the shape targets' own change of the normal, if the files hold any, is LEFT OUT and the
+tool says whether the targets hold NORMAL); the posed world places my kept raster already makes; the same PREP and joining of samples to
+the columns' rows as box_reach_read.py; close view; rough and film, one run each.
+
+WHAT IT GIVES OUT:
+(0) whether the glb holds NORMAL, whether the shape targets hold NORMAL, and lines 141 to 156 of the export whole.
+(1) by row from 30 px over the line to 12 px under it, the middle over the columns of: N's y; the y of a second normal made by me from the
+    posed world triangles (a check on the first, said as mine); dot(N, toFelt); hfFelt; hfDownCap; F = hfFelt * hfDownCap; and k / k_s from
+    band_dark where it holds the row.
+(2) over rows -30 to -1: the rank correlation (Spearman, by the rows' middles) of N's y with k / k_s, and of F with k / k_s; the middle of
+    N's y over the band's rows (8 rough, 7 film, counted up from the line) and over rows -30 to -21, and their difference; F at row -6
+    against F at row -30, beside k / k_s at row -6 against row -30.
+
+WHAT WOULD COUNT, written before any number:
+N1: the rank correlation of N's y with k / k_s over rows -30 to -1 is 0.80 or more AND N's y by the middle over the band's rows is lower
+    than over rows -30 to -21 by 0.15 or more. Then BY THE FILES' NUMBERS THE HEAD'S OWN FORM TURNS DOWNWARD TOWARD THE LINE IN THE ROWS
+    WHERE k FALLS: a fall of light there goes with the form of the lip and stands without the mouth's box and before the page's colour
+    steps. Which written term gives how much of it (the lamps' own shade is not run): UNKNOWN.
+N2: the rank correlation is under 0.50 OR the difference is under 0.05. Then the normal's y does not fall with k there by the files'
+    numbers; what gives k's fall: UNKNOWN.
+N3: between the two: said with its numbers: UNKNOWN.
+F's numbers are printed without a test of their own: the fill is one part of the light and its other terms (hfShadow, hfPitchCap, the
+strength by rest y) are left out.
+The assumption of addendum AE is not needed here except for the joining of samples to triangles, which is my kept raster's.
+The files are not mine; I name nothing to their owners; the lead rules whose it is.
+
+PART 3. THE LINES THAT SETTLE, by grep:
+normal_terms_read.py close rough | the glb public/assets/men/vince-head.rough.glb | (0) the glb holds NORMAL: yes, 7439 normals, number kind float32 | shape targets: 68, of them holding NORMAL: 0 (their change of the normal is LEFT OUT) | the pose's world matrix, lengths of its three columns: 1.0000 1.0000 1.0000; its place -0.7730 1.3272 0.0815 | the pose /tmp/vh/joinrest/L_C_rough/restb.rough.json
+(2) OVER ROWS -30 to -1, close rough: the rank correlation of N's y with k / k_s: 0.980 | of F with k / k_s: 0.937 | N's y by the middle over the band's 8 rows (rows -8 to -1): -0.665; over rows -30 to -21: -0.032; the upper less the band: 0.633 | F at row -6 against F at row -30: 0.639; k / k_s at row -6 against row -30: 0.488
+N close rough: N1: BY THE FILES' NUMBERS THE HEAD'S OWN FORM TURNS DOWNWARD TOWARD THE LINE IN THE ROWS WHERE k FALLS (rank correlation 0.980, 0.80 or more; N's y lower in the band by 0.633, 0.15 or more); which written term gives how much of the fall (the lamps' own shade is not run): UNKNOWN
+normal_terms_read.py close film | the glb public/assets/men/vince-head.film.glb | (0) the glb holds NORMAL: yes, 28273 normals, number kind float32 | shape targets: 68, of them holding NORMAL: 0 (their change of the normal is LEFT OUT) | the pose's world matrix, lengths of its three columns: 1.0000 1.0000 1.0000; its place -0.7730 1.3272 0.0815 | the pose /tmp/vh/joinrest/L_C_film/restb.film.json
+(2) OVER ROWS -30 to -1, close film: the rank correlation of N's y with k / k_s: 0.988 | of F with k / k_s: 0.618 | N's y by the middle over the band's 7 rows (rows -7 to -1): -0.674; over rows -30 to -21: 0.176; the upper less the band: 0.850 | F at row -6 against F at row -30: 0.739; k / k_s at row -6 against row -30: 0.528
+N close film: N1: BY THE FILES' NUMBERS THE HEAD'S OWN FORM TURNS DOWNWARD TOWARD THE LINE IN THE ROWS WHERE k FALLS (rank correlation 0.988, 0.80 or more; N's y lower in the band by 0.850, 0.15 or more); which written term gives how much of the fall (the lamps' own shade is not run): UNKNOWN
+
+PART 4. THE TWO OUTPUTS OF normal_terms_read.py, WHOLE, each with what its run wrote of disk, memory, exit and times (one run at a time,
+nothing beside it):
+##### ntr_close_rough.out: 67 lines, 6076 B | before the run: root 1702 MB free;memory available 7087 MB; | exit 0 started 8:44:23 PM ended 8:44:35 PM; stderr 0 B
+page_steps_read.py close rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_close_rest.png | 170 columns x 488..657 | the line's px y1: least 467, middle 470, greatest 474 | 1 px is 0.349 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 10.4 s
+(a) THE PX TAKEN BACK, close rough: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 10.8, middle 44.2, greatest 101.0; the lit still's Lum there: least 41.2, middle 122.0, greatest 179.8
+normal_terms_read.py close rough | the glb public/assets/men/vince-head.rough.glb | (0) the glb holds NORMAL: yes, 7439 normals, number kind float32 | shape targets: 68, of them holding NORMAL: 0 (their change of the normal is LEFT OUT) | the pose's world matrix, lengths of its three columns: 1.0000 1.0000 1.0000; its place -0.7730 1.3272 0.0815 | the pose /tmp/vh/joinrest/L_C_rough/restb.rough.json
+    lines 141 to 156 of the export's src/world/lights.ts, whole:
+    141:   vince: {
+    142:     // B4680 (m364 Lot B): drop Vince cheek redness and match copy hue/sat/R/G/R/B on both tiers.
+    143:     grade: [0.38, 0.84, 1.11],
+    144:     roughMin: 0.95,
+    145:     feltStrength: 0.419,
+    146:     feltStrengthFilm: 0.533,
+    147:     feltLo: -0.24,
+    148:     feltHi: 0.52,
+    149:     shadowHi: 0.36,
+    150:     shadowLo: 0.02,
+    151:     downCap: 0.42,
+    152:     pitchFade: 0.85,
+    153:     crownSoftCap: 0,
+    154:     feltFloor: 0.55,
+    155:     mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
+    156:   },
+(1) BY ROW from each column's own line px, close rough: row | N's y middle | the y of my own normal from the posed world triangles, middle | dot(N, toFelt) middle | hfFelt middle | hfDownCap middle | F = hfFelt * hfDownCap middle | k / k_s middle (band_dark; - where it holds no such row)
+    row  -30 |   0.047 |   0.058 |   0.304 | 0.912 | 1.000 | 0.912 | 1.169
+    row  -29 |   0.037 |   0.023 |   0.323 | 0.925 | 1.000 | 0.925 | 1.157
+    row  -28 |   0.029 |   0.005 |   0.342 | 0.937 | 1.000 | 0.937 | 1.150
+    row  -27 |   0.008 |  -0.005 |   0.361 | 0.949 | 1.000 | 0.949 | 1.128
+    row  -26 |  -0.020 |  -0.009 |   0.380 | 0.960 | 1.000 | 0.960 | 1.085
+    row  -25 |  -0.045 |  -0.009 |   0.398 | 0.969 | 1.000 | 0.968 | 1.073
+    row  -24 |  -0.069 |  -0.058 |   0.416 | 0.977 | 1.000 | 0.968 | 1.066
+    row  -23 |  -0.092 |  -0.058 |   0.433 | 0.983 | 1.000 | 0.959 | 1.054
+    row  -22 |  -0.119 |  -0.058 |   0.449 | 0.989 | 0.999 | 0.941 | 1.031
+    row  -21 |  -0.146 |  -0.061 |   0.465 | 0.993 | 0.993 | 0.921 | 1.024
+    row  -20 |  -0.170 |  -0.120 |   0.480 | 0.996 | 0.984 | 0.905 | 0.991
+    row  -19 |  -0.195 |  -0.122 |   0.494 | 0.998 | 0.971 | 0.886 | 0.951
+    row  -18 |  -0.216 |  -0.122 |   0.508 | 1.000 | 0.959 | 0.868 | 0.927
+    row  -17 |  -0.252 |  -0.218 |   0.522 | 1.000 | 0.933 | 0.847 | 0.881
+    row  -16 |  -0.284 |  -0.287 |   0.534 | 1.000 | 0.906 | 0.824 | 0.848
+    row  -15 |  -0.321 |  -0.287 |   0.545 | 1.000 | 0.871 | 0.798 | 0.827
+    row  -14 |  -0.356 |  -0.291 |   0.556 | 1.000 | 0.836 | 0.770 | 0.794
+    row  -13 |  -0.394 |  -0.341 |   0.566 | 1.000 | 0.797 | 0.741 | 0.750
+    row  -12 |  -0.428 |  -0.641 |   0.576 | 1.000 | 0.761 | 0.711 | 0.721
+    row  -11 |  -0.457 |  -0.651 |   0.585 | 1.000 | 0.730 | 0.680 | 0.687
+    row  -10 |  -0.482 |  -0.662 |   0.593 | 1.000 | 0.706 | 0.651 | 0.648
+    row   -9 |  -0.521 |  -0.663 |   0.601 | 1.000 | 0.670 | 0.629 | 0.626
+    row   -8 |  -0.559 |  -0.679 |   0.608 | 1.000 | 0.639 | 0.610 | 0.602
+    row   -7 |  -0.588 |  -0.686 |   0.615 | 1.000 | 0.619 | 0.592 | 0.583
+    row   -6 |  -0.622 |  -0.696 |   0.620 | 1.000 | 0.600 | 0.582 | 0.570
+    row   -5 |  -0.657 |  -0.703 |   0.625 | 1.000 | 0.586 | 0.580 | 0.573
+    row   -4 |  -0.673 |  -0.711 |   0.630 | 1.000 | 0.583 | 0.580 | 0.580
+    row   -3 |  -0.689 |  -0.724 |   0.636 | 1.000 | 0.581 | 0.580 | 0.581
+    row   -2 |  -0.713 |  -0.741 |   0.643 | 1.000 | 0.580 | 0.580 | 0.590
+    row   -1 |  -0.732 |  -0.801 |   0.644 | 1.000 | 0.580 | 0.580 | 0.593
+    row    0 |  -0.738 |  -0.763 |   0.615 | 1.000 | 0.580 | 0.580 | -
+    row    1 |   0.126 |   0.072 |   0.098 | 0.771 | 0.808 | 0.563 | -
+    row    2 |   0.741 |   0.773 |  -0.278 | 0.551 | 1.000 | 0.550 | -
+    row    3 |   0.590 |   0.673 |  -0.126 | 0.580 | 1.000 | 0.580 | -
+    row    4 |   0.457 |   0.606 |  -0.035 | 0.631 | 1.000 | 0.631 | -
+    row    5 |   0.280 |   0.422 |   0.089 | 0.730 | 1.000 | 0.730 | -
+    row    6 |   0.202 |   0.307 |   0.234 | 0.857 | 1.000 | 0.857 | -
+    row    7 |   0.172 |   0.149 |   0.307 | 0.910 | 1.000 | 0.910 | -
+    row    8 |   0.147 |   0.107 |   0.373 | 0.956 | 1.000 | 0.956 | -
+    row    9 |   0.107 |   0.068 |   0.392 | 0.966 | 1.000 | 0.966 | -
+    row   10 |   0.075 |   0.053 |   0.406 | 0.973 | 1.000 | 0.973 | -
+    row   11 |   0.049 |   0.068 |   0.422 | 0.979 | 1.000 | 0.979 | -
+    row   12 |   0.016 |   0.068 |   0.437 | 0.985 | 1.000 | 0.985 | -
+(2) OVER ROWS -30 to -1, close rough: the rank correlation of N's y with k / k_s: 0.980 | of F with k / k_s: 0.937 | N's y by the middle over the band's 8 rows (rows -8 to -1): -0.665; over rows -30 to -21: -0.032; the upper less the band: 0.633 | F at row -6 against F at row -30: 0.639; k / k_s at row -6 against row -30: 0.488
+N close rough: N1: BY THE FILES' NUMBERS THE HEAD'S OWN FORM TURNS DOWNWARD TOWARD THE LINE IN THE ROWS WHERE k FALLS (rank correlation 0.980, 0.80 or more; N's y lower in the band by 0.633, 0.15 or more); which written term gives how much of the fall (the lamps' own shade is not run): UNKNOWN
+ended; 11.6 s; peak memory 1562 MB
+
+##### ntr_close_film.out: 67 lines, 6063 B | before the run: root 1702 MB free;memory available 7082 MB; | exit 0 started 8:44:46 PM ended 8:44:57 PM; stderr 0 B
+page_steps_read.py close film: the still /tmp/vh/joinrest/L_C_film/vince_film_close_rest.png | 170 columns x 488..657 | the line's px y1: least 462, middle 470, greatest 472 | 1 px is 0.351 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.9 s
+(a) THE PX TAKEN BACK, close film: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 15.2, middle 42.9, greatest 86.5; the lit still's Lum there: least 56.0, middle 119.9, greatest 170.2
+normal_terms_read.py close film | the glb public/assets/men/vince-head.film.glb | (0) the glb holds NORMAL: yes, 28273 normals, number kind float32 | shape targets: 68, of them holding NORMAL: 0 (their change of the normal is LEFT OUT) | the pose's world matrix, lengths of its three columns: 1.0000 1.0000 1.0000; its place -0.7730 1.3272 0.0815 | the pose /tmp/vh/joinrest/L_C_film/restb.film.json
+    lines 141 to 156 of the export's src/world/lights.ts, whole:
+    141:   vince: {
+    142:     // B4680 (m364 Lot B): drop Vince cheek redness and match copy hue/sat/R/G/R/B on both tiers.
+    143:     grade: [0.38, 0.84, 1.11],
+    144:     roughMin: 0.95,
+    145:     feltStrength: 0.419,
+    146:     feltStrengthFilm: 0.533,
+    147:     feltLo: -0.24,
+    148:     feltHi: 0.52,
+    149:     shadowHi: 0.36,
+    150:     shadowLo: 0.02,
+    151:     downCap: 0.42,
+    152:     pitchFade: 0.85,
+    153:     crownSoftCap: 0,
+    154:     feltFloor: 0.55,
+    155:     mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
+    156:   },
+(1) BY ROW from each column's own line px, close film: row | N's y middle | the y of my own normal from the posed world triangles, middle | dot(N, toFelt) middle | hfFelt middle | hfDownCap middle | F = hfFelt * hfDownCap middle | k / k_s middle (band_dark; - where it holds no such row)
+    row  -30 |   0.213 |   0.126 |   0.152 | 0.785 | 1.000 | 0.785 | 1.122
+    row  -29 |   0.209 |   0.129 |   0.158 | 0.791 | 1.000 | 0.791 | 1.112
+    row  -28 |   0.206 |   0.106 |   0.166 | 0.798 | 1.000 | 0.798 | 1.099
+    row  -27 |   0.195 |   0.094 |   0.175 | 0.806 | 1.000 | 0.806 | 1.081
+    row  -26 |   0.184 |   0.094 |   0.187 | 0.816 | 1.000 | 0.816 | 1.071
+    row  -25 |   0.167 |   0.094 |   0.196 | 0.824 | 1.000 | 0.824 | 1.055
+    row  -24 |   0.152 |   0.094 |   0.206 | 0.833 | 1.000 | 0.833 | 1.030
+    row  -23 |   0.130 |   0.094 |   0.212 | 0.838 | 1.000 | 0.838 | 1.019
+    row  -22 |   0.115 |   0.087 |   0.221 | 0.846 | 1.000 | 0.846 | 1.018
+    row  -21 |   0.101 |   0.081 |   0.235 | 0.858 | 1.000 | 0.858 | 1.004
+    row  -20 |   0.080 |   0.081 |   0.250 | 0.870 | 1.000 | 0.870 | 0.989
+    row  -19 |   0.056 |   0.014 |   0.271 | 0.887 | 1.000 | 0.885 | 0.970
+    row  -18 |   0.020 |  -0.088 |   0.296 | 0.906 | 1.000 | 0.904 | 0.946
+    row  -17 |  -0.027 |  -0.147 |   0.322 | 0.925 | 1.000 | 0.919 | 0.904
+    row  -16 |  -0.084 |  -0.161 |   0.348 | 0.941 | 1.000 | 0.931 | 0.863
+    row  -15 |  -0.137 |  -0.210 |   0.363 | 0.950 | 0.995 | 0.917 | 0.831
+    row  -14 |  -0.192 |  -0.215 |   0.383 | 0.961 | 0.973 | 0.860 | 0.798
+    row  -13 |  -0.244 |  -0.240 |   0.407 | 0.973 | 0.938 | 0.793 | 0.759
+    row  -12 |  -0.299 |  -0.251 |   0.440 | 0.986 | 0.892 | 0.732 | 0.714
+    row  -11 |  -0.357 |  -0.384 |   0.467 | 0.994 | 0.834 | 0.673 | 0.694
+    row  -10 |  -0.421 |  -0.498 |   0.475 | 0.995 | 0.768 | 0.628 | 0.673
+    row   -9 |  -0.491 |  -0.535 |   0.479 | 0.996 | 0.698 | 0.600 | 0.649
+    row   -8 |  -0.569 |  -0.675 |   0.478 | 0.996 | 0.632 | 0.583 | 0.619
+    row   -7 |  -0.650 |  -0.680 |   0.478 | 0.996 | 0.589 | 0.580 | 0.602
+    row   -6 |  -0.674 |  -0.731 |   0.480 | 0.996 | 0.583 | 0.580 | 0.592
+    row   -5 |  -0.648 |  -0.738 |   0.486 | 0.997 | 0.589 | 0.580 | 0.595
+    row   -4 |  -0.671 |  -0.786 |   0.495 | 0.999 | 0.584 | 0.580 | 0.601
+    row   -3 |  -0.753 |  -0.825 |   0.502 | 0.999 | 0.580 | 0.580 | 0.610
+    row   -2 |  -0.796 |  -0.830 |   0.509 | 1.000 | 0.580 | 0.580 | 0.608
+    row   -1 |  -0.800 |  -0.811 |   0.516 | 1.000 | 0.580 | 0.580 | 0.586
+    row    0 |  -0.782 |  -0.724 |   0.520 | 1.000 | 0.580 | 0.580 | -
+    row    1 |  -0.550 |  -0.403 |   0.425 | 0.914 | 0.649 | 0.580 | -
+    row    2 |   0.535 |   0.588 |   0.031 | 0.689 | 0.994 | 0.580 | -
+    row    3 |   0.600 |   0.700 |   0.138 | 0.769 | 1.000 | 0.597 | -
+    row    4 |   0.554 |   0.676 |   0.129 | 0.782 | 1.000 | 0.587 | -
+    row    5 |   0.504 |   0.652 |   0.068 | 0.713 | 1.000 | 0.649 | -
+    row    6 |   0.475 |   0.630 |   0.032 | 0.682 | 1.000 | 0.673 | -
+    row    7 |   0.454 |   0.617 |   0.059 | 0.704 | 1.000 | 0.688 | -
+    row    8 |   0.423 |   0.585 |   0.086 | 0.727 | 1.000 | 0.713 | -
+    row    9 |   0.384 |   0.524 |   0.102 | 0.742 | 1.000 | 0.742 | -
+    row   10 |   0.335 |   0.430 |   0.139 | 0.774 | 1.000 | 0.774 | -
+    row   11 |   0.273 |   0.395 |   0.177 | 0.808 | 1.000 | 0.808 | -
+    row   12 |   0.226 |   0.387 |   0.222 | 0.847 | 1.000 | 0.847 | -
+(2) OVER ROWS -30 to -1, close film: the rank correlation of N's y with k / k_s: 0.988 | of F with k / k_s: 0.618 | N's y by the middle over the band's 7 rows (rows -7 to -1): -0.674; over rows -30 to -21: 0.176; the upper less the band: 0.850 | F at row -6 against F at row -30: 0.739; k / k_s at row -6 against row -30: 0.528
+N close film: N1: BY THE FILES' NUMBERS THE HEAD'S OWN FORM TURNS DOWNWARD TOWARD THE LINE IN THE ROWS WHERE k FALLS (rank correlation 0.988, 0.80 or more; N's y lower in the band by 0.850, 0.15 or more); which written term gives how much of the fall (the lamps' own shade is not run): UNKNOWN
+ended; 11.0 s; peak memory 1667 MB
+
