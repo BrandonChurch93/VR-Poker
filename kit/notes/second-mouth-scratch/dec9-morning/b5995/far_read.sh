@@ -1,5 +1,5 @@
 #!/bin/bash
-# SCRATCH far_read.sh (B5995 (4a)): ONE far draw of the base's rough alone, as a read, no file of the tree changed for good: my own far test
+# SCRATCH far_read.sh (B5995 (4a)): ONE far draw of the base's rough alone, as a read, no file of the tree changed to stay: my own far test
 # (tests/world.donnie.fardots.test.ts of bcbbbe7c) with two added lines (fardots.keep.test.ts beside this file) is laid in the run tree alone
 # by /tmp/lay, run once for the rough tier under cap.sh's wall cap, and the tree is put back by onec.sh. The added lines keep each tick's
 # record (the eye, the aim, the angle, every posed point in the room, the mesh's place in the room, the shapes' weights) under /tmp/l17/far_keep.
