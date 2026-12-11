@@ -1,0 +1,58 @@
+Written 7:25:53 AM MT Dec 11 (clock read).
+partsread, THE PAGE. A read at rest of lines and kept prints. No draw, no make, no step, no change. Not opened by a ruling:
+the default I named as NEXT in Mail 449 (rule 7). No test file is opened for writing.
+Labels: MEASURED = I ran it (command given). STATED = someone said it. UNKNOWN = no print says.
+Commands: bash /tmp/l99/partsread.sh /tmp/l41/mouthpage.ts; bash /tmp/l99/partsread2.sh /tmp/l41/mouthpage.ts
+  /home/user/workspace/vr-poker bcbbbe7c; bash /tmp/l99/partsread3.sh /tmp/l99/page_c105.film.log /tmp/l99/page_c103.film.log;
+  sed -n '396,404p;420,439p' /tmp/l41/mouthpage.ts; sed and grep on src/capture/api.ts of my clone's tree (at f0e620d0).
+
+RED AND MISSES FIRST
+- Film rows 1, 5, 7, 8, 9, 12 left, 13 and 15 stay RED. Nothing is placeable. This read moves no row.
+- MISSED, R2: I forecast a line of the test that mixes skin white into a teeth px (see-through or a mix of samples).
+  No such line stands on the parts' picture's material (line 434: a flat colour, no see-through, toneMapped false).
+- MISSED, the second half of R3: I forecast the row that counts on code 3 would be none of the red ones. It is row 15.
+- HELD: R1 (the lower teeth's node is given flat cyan, 0x00ffff, lines 427 and 434; the hold's page the same, line 1053).
+- A slip of mine: I read src/capture/api.ts in my clone's tree, which stands at f0e620d0, not bcbbbe7c. git says that
+  file differs between the two by 23 lines taken out. So the line numbers below are f0e620d0's.
+- A weakness in my earlier words: what I called "the paint alone" is a picture taken by the same still as the parts'
+  picture (lines 404 and 409). If the still's last step changes colours, my "paint alone" numbers are after that step too.
+
+WHAT THE LINES SAY
+Q1, how the parts' picture colours the teeth (MEASURED as a read of lines 422 to 437):
+- every draw under his head's mount gets a flat material: the head's points by their part (skin white, tongue red, gums green,
+  hollow blue, part 1 yellow, other cyan); the upper teeth's node yellow; the lower teeth's node cyan; any other magenta.
+- the picture is then taken by the page's own still, api.still("eyes"), line 437.
+Q2, what could put R 162 into a flat cyan px:
+- nothing in the test's own lines.
+- MEASURED from the test's own print in c103's and c105's logs: flat white reads back as 239, 219, 219 (406 px), not
+  255, 255, 255. So the still changes a colour after the material.
+- STATED by a comment in src/capture/api.ts (line 166 at f0e620d0, not my file): "the flat-screen canvas only receives the
+  final graded fullscreen quad"; lines 400 and 401 name the tone curve, the exposure and the grade's gain, lift and
+  saturation. Whether that step is what turns cyan's R from 0 to 162: UNKNOWN, not measured. The numbers of that grade
+  are read from src/world (gradeNumbers), not mine.
+- c105's print fits a step by channel: G and B read 219 to 220 over cyan as over white.
+- No line of src or config at bcbbbe7c holds the names halation, bloom, chromatic or aberration (MEASURED, git grep).
+- Kept prints hold the read-back colour of code 7 only. How red, green, blue, yellow and magenta read back: UNKNOWN.
+Q3, which rows read the parts' picture's codes (MEASURED as a read of lines 507 to 520, 588 to 606, 664 to 672, 1062 to 1069, 1117):
+- with a bar: only the hold's corner boxes, row 15. Its count takes a dark px as the mouth's piece when its code is
+  1, 2, 3, 4 or 6. A dark lower-teeth px that reads code 7 is left out of the count. So row 15's count can stand too LOW
+  by this weakness, never too high. Row 15 is RED as it is. By how many px: UNKNOWN (paper39's laying differs from the
+  log by 3 px in the right box and 4 in the left; what those px are is not in a print).
+- without a bar: the dark over the tooth tops by parts (row 1's side print), the inside print, the 7 columns under the
+  lip's top. These name parts only; no bar hangs on them.
+- the lip's top (rows 7 and 8) is found on the picture as lit by the teeth's colour, not by a code (lines 624 to 629).
+  So rows 7 and 8 do not hang on the cyan code.
+
+WHAT IT LEAVES
+- Why R reads 162 over the lower teeth: UNKNOWN; the still's last step is the one place the lines point to.
+- Why the file's paint stands 12 to 13 under the drawn paint: UNKNOWN; the same step is a place to look, since the
+  "paint alone" picture goes through the same still. Not measured.
+- Whether gums (green) or any other part reads back over the cut in a channel it should not: UNKNOWN.
+- What would measure all three: one print from the page of the read-back colour of each flat colour. That is a draw;
+  none is opened and I ask for none here.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+  0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED;
+  trials w13, w11, wl14 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding;
+  bcbbbe7c not placeable; neither end MET.

@@ -1,0 +1,15 @@
+LOG /tmp/l99/page_c105.film.log
+ the test's own 'code q: n px at r,g,b' prints (each once, with how often):
+      1 code 7: 406 px at 239,219,219
+ lines of the log that name a tone step:
+LOG /tmp/l99/page_c103.film.log
+ the test's own 'code q: n px at r,g,b' prints (each once, with how often):
+      1 code 7: 406 px at 239,219,219
+ lines of the log that name a tone step:
+THE TEST'S COPY, lines that name a tone step:
+404:            const bare = (mat: any): any => new T.MeshBasicMaterial({ map: mat.map ?? null, color: mat.color ? mat.color.clone() : 0xffffff, vertexColors: !!mat.vertexColors, side: mat.side, transparent: !!mat.transparent, opacity: mat.
+415:              const flat = (mat: any): any => new T.MeshBasicMaterial({ map: up ? null : (mat.map ?? null), color: up ? 0xffffff : 0x000000, side: mat.side, transparent: !!mat.transparent, opacity: mat.opacity ?? 1, alphaTest: mat.alpha
+434:              const flat = (mat: any): any => new T.MeshBasicMaterial({ color: marks ? 0xffffff : up ? 0xffff00 : low ? 0x00ffff : 0xff00ff, vertexColors: !!marks, side: mat.side, toneMapped: false });
+443:              const flat = (mat: any): any => new T.MeshBasicMaterial({ map: up ? null : (mat.map ?? null), color: 0x000000, side: mat.side, transparent: !!mat.transparent, opacity: mat.opacity ?? 1, alphaTest: mat.alphaTest ?? 0, toneM
+915:// (13) THE HOLD (B4443, lead, Dec 8, 2026, 7:35 PM MT: "The faces' owner set Donnie's hold (jawOpen 0.60, the upper lip's lift 0.22
+1053:            const flat = (mat: any): any => new T.MeshBasicMaterial({ color: marks ? 0xffffff : up ? 0xffff00 : low ? 0x00ffff : 0xff00ff, vertexColors: !!marks, side: mat.side, toneMapped: false });
