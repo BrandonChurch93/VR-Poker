@@ -1,0 +1,62 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shapes_that_carry_a_normal_in_a_file_by_draw.py",
+ "firstLine": "A READ OF A FILE'S LIST: it calls nothing MET. Which shapes list a NORMAL; not whether one is right.",
+ "file": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "bytes": 3489212
+ },
+ "draws": [
+  {
+   "mesh": "eyeball_L",
+   "primitive": 0,
+   "restListsANormal": true,
+   "shapes": 0,
+   "shapesThatListAPosition": 0,
+   "shapesThatListANormal": 0,
+   "shapesThatListATangent": 0
+  },
+  {
+   "mesh": "eyeball_R",
+   "primitive": 0,
+   "restListsANormal": true,
+   "shapes": 0,
+   "shapesThatListAPosition": 0,
+   "shapesThatListANormal": 0,
+   "shapesThatListATangent": 0
+  },
+  {
+   "mesh": "head",
+   "primitive": 0,
+   "restListsANormal": true,
+   "shapes": 57,
+   "shapesThatListAPosition": 57,
+   "shapesThatListANormal": 0,
+   "shapesThatListATangent": 0
+  },
+  {
+   "mesh": "teeth_upper",
+   "primitive": 0,
+   "restListsANormal": true,
+   "shapes": 2,
+   "shapesThatListAPosition": 2,
+   "shapesThatListANormal": 0,
+   "shapesThatListATangent": 0
+  },
+  {
+   "mesh": "teeth_lower",
+   "primitive": 0,
+   "restListsANormal": true,
+   "shapes": 16,
+   "shapesThatListAPosition": 16,
+   "shapesThatListANormal": 0,
+   "shapesThatListATangent": 0
+  }
+ ],
+ "inAllDraws": {
+  "shapes": 75,
+  "position": 75,
+  "normal": 0,
+  "tangent": 0
+ }
+}

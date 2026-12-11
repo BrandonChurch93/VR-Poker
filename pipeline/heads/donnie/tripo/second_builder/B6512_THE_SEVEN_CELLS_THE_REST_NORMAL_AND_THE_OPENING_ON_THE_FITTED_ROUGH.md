@@ -55,3 +55,143 @@ opening_as_a_loop_and_upper_row_by_the_corners_at_a_face_on_a_fitted_file.py
   sides (film 1.21 and 1.03).
 - B7. The sums tool on the film's record gives my hand sums of the
   B6492 paper within 0.05: 12.3, 13.4; 10.1, 9.9; 1.21, 1.03.
+
+## Misses first (added 2:36 PM MT, after the runs of 967db3c2e)
+
+1. Forecast MISSED, one cell of eleven: B6 on the rough's -x side.
+   I forecast 0.8 to 1.5 mm for each mm inward; it reads 1.87.
+2. My mail of 2:22 PM called the rest normal "a known fault" and
+   named no record. The record is named below.
+3. The read with no forecast (B6518 (2)) is named below with what
+   it printed.
+4. The opening on the PLACED film db9ba1f1 is NOT READ. The film
+   numbers laid beside the rough's here are of 2da45963, the fit of
+   this folder's film, which parts from the placed film in jawOpen
+   by up to 7.4 mm.
+5. Whether another point of the rough's ring stands farther out
+   than the carried rest corner at the laugh: NOT READ. The reader
+   takes the rest corners; its "1 mm inward" is from those.
+
+## B6512 (2): the rest normal
+
+- What it is: the page moves a skin point by its shapes and shades
+  it with the normal it has at rest (STATED in his row's note, from
+  the file's shapes listing POSITION alone; GLTFLoader.js line 2373
+  is quoted in my NOT_MET.md, B5546 (1)).
+- The record that names it, HIS (read against his records by file):
+  shape_normals_at_the_laugh_and_the_blink.json, tool
+  shape_normals.py, both first committed Dec 7; read again on film
+  ecafd11e on Dec 8 in the second builder's time, his tool
+  unchanged. The row: "Donnie's skin is shaded by the moved
+  surface's normal under a face (B2266 (5))", shapes.test.mjs line
+  1480; its bars are his own, "the lead has not ruled on them".
+- What the record holds, MEASURED by his tool, NOT FITTED (rough
+  0ede6f9a, film ecafd11e), the laugh's peak in the lips' band:
+  film, 799 points moved, mean 27.62 deg off against a bar of 5,
+  451 off by over 20 deg (56.4 in 100 against 5); rough, 444
+  moved, mean 28.45, 276 over 20 (62.2 in 100). It writes "shapes
+  that carry a NORMAL" 0 of 67 and 0 of 57.
+- Mine: NOT_MET.md 1069 to 1110 (B5546), the seven lip band points
+  by sum.
+- The placed pair, by file, MEASURED today (forecasts A1 to A4 all
+  HELD): NO shape carries a NORMAL.
+
+| File | Draw | Shapes | With a NORMAL | Rest lists a NORMAL |
+|---|---|---|---|---|
+| placed rough 6d6ee6fb | head | 57 | 0 | yes |
+| | teeth_upper | 2 | 0 | yes |
+| | teeth_lower | 16 | 0 | yes |
+| | eyeball_L, eyeball_R | 0 | 0 | yes |
+| | in all (the tool's sum) | 75 | 0 | |
+| placed film db9ba1f1 | head | 67 | 0 | yes |
+| | teeth_upper | 2 | 0 | yes |
+| | teeth_lower | 19 | 0 | yes |
+| | eyeball_L, eyeball_R, hair | 0 | 0 | yes |
+| | in all (the tool's sum) | 88 | 0 | |
+
+  Records: b6437/b6512_shapes_that_list_a_normal_the_joins_own_
+  rough_6d6ee6fb.json and ..._film_db9ba1f1.json. The reader reads
+  the file's list, not a point's number; it does not say what the
+  page shades with.
+- Is it one of the five faults of B6503: NO. None of my 21 UNKNOWN
+  lines was of it; it was never written UNKNOWN. It is a known
+  fault by his own red row, outside that paper's count (now 2, 4,
+  12, 3). On the placed pair: the row's numbers are NOT READ (his
+  record is of the pair NOT FITTED); that no placed shape lists a
+  NORMAL is MEASURED above.
+- Nothing follows for a make: "The normals road stays closed."
+
+## B6518 (2): the read that ran with no forecast, named
+
+two_fitted_files_heads_draws_point_by_point.py (fb8879472,
+unchanged), run at 2:22 PM MT on the join's own film db9ba1f1
+beside 2da45963 (the fit of this folder's film ecafd11e). A READ
+WITH NO FORECAST; film, FITTED both; not read against his records.
+What it printed (record b6437/b6503_two_fitted_films_the_joins_own_
+db9ba1f1_and_2da45963.json):
+
+- a: db9ba1f1, 7,731,296 B; b: 2da45963, 7,733,064 B.
+- Draws in both: eyeball_L 434, eyeball_R 434, hair 10,542, head
+  12,499, teeth_upper 804, teeth_lower 804 points. 67 shapes on the
+  head in both; none in one alone. The head's picture b0983c35 in
+  both.
+- Points whose mark differs 0; the rows' indices the same.
+- By mark (points 11,731; 122; 324; 322): place, own colour, UV
+  and normal each differ at 0 points; every largest difference 0.0.
+- Shapes on mark 0: 67 in both; 4 differ by over 0.001 mm; largest
+  12.1181 mm. Named: viseme_aa 12.1181, jawOpen 7.3618,
+  mouthLowerDownLeft 6.7833, mouthLowerDownRight 6.6403; the next
+  four it names read 0.0.
+
+Wherever this is quoted it is a read with no forecast.
+
+## B6512 (3): the opening on the fitted rough, head-on, by file
+
+MEASURED by file, rough, FITTED (6d6ee6fb, the placed rough); not
+read against his records. Straight from the front in the head's
+own frame: not what a seat or the page draws. It calls nothing MET.
+Records: b6437/b6512_opening_as_a_loop_by_the_corners_fitted_rough_
+6d6ee6fb.json; sums b6437/b6512_sums_of_the_opening_fitted_rough_
+6d6ee6fb.json and ..._fitted_film_2da45963.json.
+
+The loop is one simple ring of 35 welded points (arcs 20 and 17);
+film's is 81. The upper row carries mouthSmileLeft and
+mouthSmileRight on both.
+
+| Cell, the test's laugh | rough +x | rough -x | film +x | film -x |
+|---|---|---|---|---|
+| corner at rest, x and y mm | 37.9, -88.3 | -36.3, -90.3 | 37.4, -91.0 | -36.5, -91.2 |
+| corner at the laugh, x and y mm | 47.4, -73.8 | -49.8, -84.4 | 49.7, -80.6 | -49.9, -82.5 |
+| carried outward, mm | 9.5 | 13.5 | 12.3 | 13.4 |
+| the upper row's end, x mm | 35.8 | -39.5 | 39.6 | -40.0 |
+| corner outside the row's end, mm | 11.6 | 10.3 | 10.1 | 9.9 |
+| opening 1 mm inward, mm | 12.45 | 7.96 | 3.39 | 0.26 |
+| 2 mm inward | 13.92 | 10.99 | 4.30 | 1.06 |
+| 3 mm inward | 15.35 | 14.01 | 5.23 | 2.38 |
+| 4 mm inward | 16.92 | 15.55 | 7.66 | 3.50 |
+| 6 mm inward | 20.37 | 18.30 | 9.10 | 6.45 |
+| 8 mm inward | 22.53 | 21.05 | 11.86 | 7.49 |
+| mm for each mm inward (8 against 1) | 1.44 | 1.87 | 1.21 | 1.03 |
+| steps under 0 | 0 | 0 | 0 | 0 |
+
+At the laugh's peak, rough: corners (47.1, -73.4) and (-50.1,
+-85.3); outside the row's ends 11.3 and 10.6 mm; opening 15.01 to
+27.31 (+x) and 6.53 to 25.28 (-x); 1.76 and 2.68 mm for each mm.
+No point of the row stands at any of the six steps on either tier.
+
+Forecast: B1 HELD (35). B2 HELD (9.5, 13.5). B3 HELD (11.6, 10.3).
+B4 HELD. B5 HELD (2.93). B6 +x HELD (1.44), -x MISSED (1.87). B7
+HELD (the tool gives 12.3, 13.4; 10.1, 9.9; 1.21, 1.03).
+
+What the cells say, no more:
+- On rough as on film the laugh's corners stand about 10 to 12 mm
+  outside the upper row's ends, head-on.
+- On rough the opening 1 mm inward of the carried corner reads
+  12.45 and 7.96 mm where film reads 3.39 and 0.26. Why: UNKNOWN
+  (miss 5); the rough's ring is 35 points.
+- On rough the +x corner is carried 14.5 mm up and the -x corner
+  5.9 mm up (film 10.4 and 8.7; my sums by python3 of the cells
+  above): at the laugh the rough's +x corner stands 10.6 mm above
+  its -x corner, film's 1.9 mm.
+- These are the rough's own shapes; nothing here is a mend, and
+  the shapes are shut by B6402 (2).

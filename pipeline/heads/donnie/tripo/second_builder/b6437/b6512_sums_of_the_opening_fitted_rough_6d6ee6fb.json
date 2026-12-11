@@ -1,0 +1,189 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/sums_of_an_opening_as_a_loop_record.py",
+ "firstLine": "SUMS OF A READ OF A FITTED FILE: they call nothing MET. Straight from the front; not what a seat draws.",
+ "record": "open.rough.json",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+ },
+ "loopsPoints": 35,
+ "loopIsOneSimpleRing": true,
+ "arcsPoints": [
+  20,
+  17
+ ],
+ "upperRowsShapes": [
+  "mouthSmileLeft",
+  "mouthSmileRight"
+ ],
+ "faces": {
+  "the test's laugh": {
+   "upperRowsXFromTo": [
+    -39.5,
+    35.8
+   ],
+   "sides": {
+    "plusX": {
+     "cornerAtRestMm": [
+      37.9,
+      -88.3,
+      12.8
+     ],
+     "cornerAtThatFaceMm": [
+      47.4,
+      -73.8,
+      -2.2
+     ],
+     "carriedOutMm": 9.5,
+     "cornerOutsideRowsEndMm": 11.6,
+     "openingMm": {
+      "1 mm inward": 12.45,
+      "2 mm inward": 13.92,
+      "3 mm inward": 15.35,
+      "4 mm inward": 16.92,
+      "6 mm inward": 20.37,
+      "8 mm inward": 22.53
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 12.45,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 1.44
+    },
+    "minusX": {
+     "cornerAtRestMm": [
+      -36.3,
+      -90.3,
+      13.9
+     ],
+     "cornerAtThatFaceMm": [
+      -49.8,
+      -84.4,
+      -4.6
+     ],
+     "carriedOutMm": 13.5,
+     "cornerOutsideRowsEndMm": 10.3,
+     "openingMm": {
+      "1 mm inward": 7.96,
+      "2 mm inward": 10.99,
+      "3 mm inward": 14.01,
+      "4 mm inward": 15.55,
+      "6 mm inward": 18.3,
+      "8 mm inward": 21.05
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 7.96,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 1.87
+    }
+   },
+   "plusXLessMinusX": {
+    "1 mm inward": 4.49,
+    "2 mm inward": 2.93,
+    "3 mm inward": 1.34,
+    "4 mm inward": 1.37,
+    "6 mm inward": 2.07,
+    "8 mm inward": 1.48
+   }
+  },
+  "the laugh's peak": {
+   "upperRowsXFromTo": [
+    -39.5,
+    35.8
+   ],
+   "sides": {
+    "plusX": {
+     "cornerAtRestMm": [
+      37.9,
+      -88.3,
+      12.8
+     ],
+     "cornerAtThatFaceMm": [
+      47.1,
+      -73.4,
+      -3.3
+     ],
+     "carriedOutMm": 9.2,
+     "cornerOutsideRowsEndMm": 11.3,
+     "openingMm": {
+      "1 mm inward": 15.01,
+      "2 mm inward": 16.93,
+      "3 mm inward": 18.71,
+      "4 mm inward": 20.72,
+      "6 mm inward": 24.73,
+      "8 mm inward": 27.31
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 15.01,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 1.76
+    },
+    "minusX": {
+     "cornerAtRestMm": [
+      -36.3,
+      -90.3,
+      13.9
+     ],
+     "cornerAtThatFaceMm": [
+      -50.1,
+      -85.3,
+      -6.0
+     ],
+     "carriedOutMm": 13.8,
+     "cornerOutsideRowsEndMm": 10.6,
+     "openingMm": {
+      "1 mm inward": 6.53,
+      "2 mm inward": 13.36,
+      "3 mm inward": 17.44,
+      "4 mm inward": 19.05,
+      "6 mm inward": 22.17,
+      "8 mm inward": 25.28
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 6.53,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 2.68
+    }
+   },
+   "plusXLessMinusX": {
+    "1 mm inward": 8.48,
+    "2 mm inward": 3.57,
+    "3 mm inward": 1.27,
+    "4 mm inward": 1.67,
+    "6 mm inward": 2.56,
+    "8 mm inward": 2.03
+   }
+  }
+ }
+}

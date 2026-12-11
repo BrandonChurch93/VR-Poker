@@ -1,0 +1,286 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/opening_as_a_loop_and_upper_row_by_the_corners_at_a_face_on_a_fitted_file.py",
+ "firstLine": "A READ OF A FITTED FILE: it calls nothing MET. Straight from the front in the head's own frame; not what a seat draws.",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+ },
+ "skinsOpenRims": 3,
+ "loopsPoints": 35,
+ "loopWalked": 35,
+ "loopIsOneSimpleRing": true,
+ "loopsPointsNearPiece5": 35,
+ "pointsNearPiece5InAll": 35,
+ "cornersAtRest": {
+  "plusX": {
+   "point": 2850,
+   "mm": [
+    37.9,
+    -88.3,
+    12.8
+   ]
+  },
+  "minusX": {
+   "point": 2808,
+   "mm": [
+    -36.3,
+    -90.3,
+    13.9
+   ]
+  }
+ },
+ "arcsPoints": [
+  20,
+  17
+ ],
+ "upperRowsShapes": [
+  "mouthSmileLeft",
+  "mouthSmileRight"
+ ],
+ "faces": {
+  "the test's laugh": {
+   "weights": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75
+   },
+   "upperArcsMeanY": -75.61,
+   "lowerArcsMeanY": -98.31,
+   "upperRowsXFromTo": [
+    -39.5,
+    35.8
+   ],
+   "sides": {
+    "plusX": {
+     "cornerAtThatFaceMm": [
+      47.4,
+      -73.8,
+      -2.2
+     ],
+     "inward": {
+      "1 mm inward": {
+       "x": 46.4,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -73.24,
+       "lowerEdgeY": -85.69,
+       "openingMm": 12.45
+      },
+      "2 mm inward": {
+       "x": 45.4,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -73.38,
+       "lowerEdgeY": -87.3,
+       "openingMm": 13.92
+      },
+      "3 mm inward": {
+       "x": 44.4,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -73.56,
+       "lowerEdgeY": -88.91,
+       "openingMm": 15.35
+      },
+      "4 mm inward": {
+       "x": 43.4,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -73.61,
+       "lowerEdgeY": -90.53,
+       "openingMm": 16.92
+      },
+      "6 mm inward": {
+       "x": 41.4,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -73.25,
+       "lowerEdgeY": -93.63,
+       "openingMm": 20.37
+      },
+      "8 mm inward": {
+       "x": 39.4,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -72.9,
+       "lowerEdgeY": -95.43,
+       "openingMm": 22.53
+      }
+     }
+    },
+    "minusX": {
+     "cornerAtThatFaceMm": [
+      -49.8,
+      -84.4,
+      -4.6
+     ],
+     "inward": {
+      "1 mm inward": {
+       "x": -48.8,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -78.63,
+       "lowerEdgeY": -86.59,
+       "openingMm": 7.96
+      },
+      "2 mm inward": {
+       "x": -47.8,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -76.76,
+       "lowerEdgeY": -87.74,
+       "openingMm": 10.99
+      },
+      "3 mm inward": {
+       "x": -46.8,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -74.88,
+       "lowerEdgeY": -88.89,
+       "openingMm": 14.01
+      },
+      "4 mm inward": {
+       "x": -45.8,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -74.48,
+       "lowerEdgeY": -90.03,
+       "openingMm": 15.55
+      },
+      "6 mm inward": {
+       "x": -43.8,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -73.87,
+       "lowerEdgeY": -92.17,
+       "openingMm": 18.3
+      },
+      "8 mm inward": {
+       "x": -41.8,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -73.26,
+       "lowerEdgeY": -94.31,
+       "openingMm": 21.05
+      }
+     }
+    }
+   }
+  },
+  "the laugh's peak": {
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25
+   },
+   "upperArcsMeanY": -74.02,
+   "lowerArcsMeanY": -100.32,
+   "upperRowsXFromTo": [
+    -39.5,
+    35.8
+   ],
+   "sides": {
+    "plusX": {
+     "cornerAtThatFaceMm": [
+      47.1,
+      -73.4,
+      -3.3
+     ],
+     "inward": {
+      "1 mm inward": {
+       "x": 46.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -72.06,
+       "lowerEdgeY": -87.07,
+       "openingMm": 15.01
+      },
+      "2 mm inward": {
+       "x": 45.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -71.95,
+       "lowerEdgeY": -88.88,
+       "openingMm": 16.93
+      },
+      "3 mm inward": {
+       "x": 44.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -71.97,
+       "lowerEdgeY": -90.68,
+       "openingMm": 18.71
+      },
+      "4 mm inward": {
+       "x": 43.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -71.77,
+       "lowerEdgeY": -92.49,
+       "openingMm": 20.72
+      },
+      "6 mm inward": {
+       "x": 41.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -71.13,
+       "lowerEdgeY": -95.86,
+       "openingMm": 24.73
+      },
+      "8 mm inward": {
+       "x": 39.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -70.5,
+       "lowerEdgeY": -97.81,
+       "openingMm": 27.31
+      }
+     }
+    },
+    "minusX": {
+     "cornerAtThatFaceMm": [
+      -50.1,
+      -85.3,
+      -6.0
+     ],
+     "inward": {
+      "1 mm inward": {
+       "x": -49.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -81.32,
+       "lowerEdgeY": -87.85,
+       "openingMm": 6.53
+      },
+      "2 mm inward": {
+       "x": -48.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -75.7,
+       "lowerEdgeY": -89.06,
+       "openingMm": 13.36
+      },
+      "3 mm inward": {
+       "x": -47.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -72.83,
+       "lowerEdgeY": -90.27,
+       "openingMm": 17.44
+      },
+      "4 mm inward": {
+       "x": -46.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -72.43,
+       "lowerEdgeY": -91.48,
+       "openingMm": 19.05
+      },
+      "6 mm inward": {
+       "x": -44.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -71.63,
+       "lowerEdgeY": -93.8,
+       "openingMm": 22.17
+      },
+      "8 mm inward": {
+       "x": -42.1,
+       "rowsPointsAtThatX": 0,
+       "upperEdgeY": -70.84,
+       "lowerEdgeY": -96.11,
+       "openingMm": 25.28
+      }
+     }
+    }
+   }
+  }
+ }
+}

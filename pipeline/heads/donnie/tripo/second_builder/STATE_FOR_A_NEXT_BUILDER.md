@@ -1778,3 +1778,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   part in 4 shapes (viseme_aa 12.1 mm, jawOpen 7.4, lowerDown 6.8
   and 6.6). Why: UNKNOWN.
 - Nothing built, turned, recoloured, placed, named or offered.
+- 2:36 PM MT Dec 11: B6503 mailed 2:32 PM; B6518 took the count as 2, 4,
+  12, 3. B6512 on paper:
+  B6512_THE_SEVEN_CELLS_THE_REST_NORMAL_AND_THE_OPENING_ON_THE_FITTED_ROUGH.md.
+  New readers: shapes_that_carry_a_normal_in_a_file_by_draw.py,
+  sums_of_an_opening_as_a_loop_record.py (967db3c2e, forecasts
+  first). Placed pair: no shape lists a NORMAL (rough 0 of 75, film
+  0 of 88). The rest normal's record is HIS:
+  shape_normals_at_the_laugh_and_the_blink.json, row B2266 (5); it
+  is not one of the paper's faults. The read of db9ba1f1 beside
+  2da45963 is A READ WITH NO FORECAST wherever quoted (B6518 (2)).
+  Opening on the placed rough head-on: ring 35 points; corners 11.6
+  and 10.3 mm outside the row's ends; 12.45 and 7.96 mm open 1 mm
+  inward (film 3.39, 0.26); why UNKNOWN. Placed film's opening NOT
+  READ. Next: mail B6512; then hold to the lead's word.

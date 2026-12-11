@@ -1,0 +1,189 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/sums_of_an_opening_as_a_loop_record.py",
+ "firstLine": "SUMS OF A READ OF A FITTED FILE: they call nothing MET. Straight from the front; not what a seat draws.",
+ "record": "b6492_opening_as_a_loop_by_the_corners_fitted_film_2da45963.json",
+ "head": {
+  "file": "w7.j3.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+ },
+ "loopsPoints": 81,
+ "loopIsOneSimpleRing": true,
+ "arcsPoints": [
+  44,
+  39
+ ],
+ "upperRowsShapes": [
+  "mouthSmileLeft",
+  "mouthSmileRight"
+ ],
+ "faces": {
+  "the test's laugh": {
+   "upperRowsXFromTo": [
+    -40.0,
+    39.6
+   ],
+   "sides": {
+    "plusX": {
+     "cornerAtRestMm": [
+      37.4,
+      -91.0,
+      16.6
+     ],
+     "cornerAtThatFaceMm": [
+      49.7,
+      -80.6,
+      -0.3
+     ],
+     "carriedOutMm": 12.3,
+     "cornerOutsideRowsEndMm": 10.1,
+     "openingMm": {
+      "1 mm inward": 3.39,
+      "2 mm inward": 4.3,
+      "3 mm inward": 5.23,
+      "4 mm inward": 7.66,
+      "6 mm inward": 9.1,
+      "8 mm inward": 11.86
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 3.39,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 1.21
+    },
+    "minusX": {
+     "cornerAtRestMm": [
+      -36.5,
+      -91.2,
+      17.3
+     ],
+     "cornerAtThatFaceMm": [
+      -49.9,
+      -82.5,
+      0.3
+     ],
+     "carriedOutMm": 13.4,
+     "cornerOutsideRowsEndMm": 9.9,
+     "openingMm": {
+      "1 mm inward": 0.26,
+      "2 mm inward": 1.06,
+      "3 mm inward": 2.38,
+      "4 mm inward": 3.5,
+      "6 mm inward": 6.45,
+      "8 mm inward": 7.49
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 0.26,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 1.03
+    }
+   },
+   "plusXLessMinusX": {
+    "1 mm inward": 3.13,
+    "2 mm inward": 3.24,
+    "3 mm inward": 2.85,
+    "4 mm inward": 4.16,
+    "6 mm inward": 2.65,
+    "8 mm inward": 4.37
+   }
+  },
+  "the laugh's peak": {
+   "upperRowsXFromTo": [
+    -40.0,
+    39.6
+   ],
+   "sides": {
+    "plusX": {
+     "cornerAtRestMm": [
+      37.4,
+      -91.0,
+      16.6
+     ],
+     "cornerAtThatFaceMm": [
+      49.2,
+      -80.2,
+      -1.6
+     ],
+     "carriedOutMm": 11.8,
+     "cornerOutsideRowsEndMm": 9.6,
+     "openingMm": {
+      "1 mm inward": 5.86,
+      "2 mm inward": 7.2,
+      "3 mm inward": 8.78,
+      "4 mm inward": 11.87,
+      "6 mm inward": 13.96,
+      "8 mm inward": 16.73
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 5.86,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 1.55
+    },
+    "minusX": {
+     "cornerAtRestMm": [
+      -36.5,
+      -91.2,
+      17.3
+     ],
+     "cornerAtThatFaceMm": [
+      -49.4,
+      -82.2,
+      -1.1
+     ],
+     "carriedOutMm": 12.9,
+     "cornerOutsideRowsEndMm": 9.4,
+     "openingMm": {
+      "1 mm inward": 2.41,
+      "2 mm inward": 3.9,
+      "3 mm inward": 5.75,
+      "4 mm inward": 7.02,
+      "6 mm inward": 9.82,
+      "8 mm inward": 12.48
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 2.41,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 1.44
+    }
+   },
+   "plusXLessMinusX": {
+    "1 mm inward": 3.45,
+    "2 mm inward": 3.3,
+    "3 mm inward": 3.03,
+    "4 mm inward": 4.85,
+    "6 mm inward": 4.14,
+    "8 mm inward": 4.25
+   }
+  }
+ }
+}
