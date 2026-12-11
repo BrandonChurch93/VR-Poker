@@ -1,0 +1,13 @@
+B6044 (6), the one read by files before the ways. Words before the tool. Written at 10:34:53 PM MT Dec 10. Disk 3470 MB. No draw, no build, no file changed.
+WHY IT IS RUN: tonight's prints hold what covers the middle of each near-class PX at ticks 71 and 100 (b6025/mid30). They do not hold the eye's line through
+ the middle of each of the 11 TRIANGLES or through the three FAN POINTS, and they hold nothing at rest. B6044 (6) asks for those.
+WHAT IS READ: the old base's film 1b847a62 (the copy under /tmp) for the points at rest; the kept poses /tmp/l31/keep_film/film.pose.on.71.json and .100.json
+ for the eye, the mesh's own place in the room and the points as the page posed them, and the two teeth nodes at the two ticks.
+WHAT line35.py PRINTS, no bar: for each of the 11 triangles (its middle) and each of rows 12224, 12201, 12202, at rest and at ticks 71 and 100: the px the eye's
+ line passes through, and every triangle of the head the line crosses within 40 mm of the target, in order from the eye: skin's face, skin's back, piece's
+ face, piece's back (and a teeth node at the ticks), its number, and its distance behind the first crossing in mm (head-file mm: the mesh's scale is 1.0).
+ Crossings of one kind at one place (a fan's triangles at their shared point) are printed as one. "AT REST" is the file's points set in the room by the
+ mesh's own matrix of tick 71 and seen from tick 71's eye; the tool prints how far that placing lies from the posed points on the skin far from the mouth,
+ so that it is seen whether the mesh's matrix alone places the head.
+WHAT IS LOOKED FOR: at each target, whether the first thing the line meets that the page draws is the piece, what lies before it (nothing, or a skin's back)
+ and what behind (a skin's face or back) and how far; and whether that holds at rest or comes with the pose. The ways to mend are written from this.
