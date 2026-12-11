@@ -1,0 +1,11 @@
+columns 118 118 sum 1843
+tenth 12 heights left, middle, right: 7.67 16.75 12.33; over middle 0.458 0.736
+  middle from column 52 17.08
+  middle from column 54 16.50
+lower edge mean y: 68.2 75.8 70.2
+upper edge mean y (lower less count and 1; holds only where a column has no gap): 61.6 60.1 58.9
+left end: upper 1.5 px under the middle, lower 7.6 over; right end: upper -1.2 under, lower 5.6 over
+end columns 2 8
+27 UNSURE.
+lines 39
+[(16, 8), (17, 812), (18, 1317), (19, 307), (20, 322), (21, 316), (22, 1643), (23, 271), (24, 652), (25, 335), (26, 155), (27, 7), (28, 1324), (29, 436), (30, 221), (31, 168), (32, 528), (33, 425), (34, 9), (35, 129), (36, 108), (37, 131), (38, 97), (39, 0)]
