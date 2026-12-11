@@ -205,3 +205,18 @@ head's"; 2 "the head's skin"; 110 say no owner of a mend. Of the
 110, 31 rows' notes name a cause (the lower lids' 22, moved normal
 4, no skin drawn inside 4, closed smile 1); 24 rows stand on cut
 reads; five long notes' ends are not read. All sums mine.
+
+Notes read, a fourth lot (12:29 PM MT; all sums mine). One more kind's
+note names the head, 5 rows: lips' skin beside the mouth corners:
+"the corner pit at the laugh's hold ... is given to the head by
+both prints: the second mouth's (Report 125 ...) and
+corner_slit_by_points.py's" (STATED, mine of Dec 8). So, as it
+stands: the note names whose for 42 rows; 16 cannot say; 4 "may
+not be the head's"; 2 "the head's skin"; 105 say no owner of a
+mend. Sum 169. Read and naming no owner in this lot: jaw open
+widest 2, fold 3, eyes at the copy's size 3, skin beside the
+hair's front edge 3, round black middle 1. Not read, 7 rows:
+upper lids at the look down 2 and picture-right corner at the
+carried hold 1 (the reader took another text for their notes),
+eyes' discs 2 (the note is longer than the reader's 60 lines),
+upper lip keeps its height 2 (its middle was cut from my print).
