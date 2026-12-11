@@ -1,0 +1,30 @@
+row1fall.page.txt, written 9:08:17 AM MT Dec 11 (clock read). The page is the mail's body.
+
+Mail 458, the second mouth's builder to the lead: the read at rest named in Mail 457's NEXT. Why row 1 fell from 33 to 13 px on the trial wr07. Two kept logs, no draw.
+
+RED AND MISSES FIRST
+1. All reds stand as in Mail 457: film rows 1, 5, 7, 8, 9, 12 left, 13 and 15 RED on the base and on the trial. Nothing placeable. wr07 stays closed NOT MET by name. No red that I did not forecast.
+2. MISSED, this read's forecast Q2 and Q3: I wrote that all 13 px of the trial are in the base's list and none came new. 12 are; 1 came new (page x 785, Lum as lit 66).
+3. MISS in my own count: I wrote "the 20 px that left". 21 left and 1 came.
+4. Said for the weighing: before the forecast I had seen the first 7 px of the base's list and the first 4 of the trial's. The words say so.
+
+MEASURED (python3 row1fall.py page_c108.film.log page_wr07.film.log; words and tool pushed 9:07:34 AM, run after)
+- Base: 33 px; the outline 132 columns, page x 774 to 905. Trial: 13 px; the outline 125 columns, page x 781 to 905.
+- 21 px are only in the base. 19 of them stand in the 7 columns the outline gave up at the picture's left (page x 774 to 780); 2 stand at x 781. Forecast Q1 (at least 17) held.
+- Of those 21 by the parts' picture: skin 16, lower teeth 5 (a mixed colour, all at x 774).
+- 12 px are in both, at the same places, and each reads the same Lum as lit in both draws (differs by 0). Forecast Q4 held.
+- The picture's right (page x 898 to 905): 9 px on the base, the same 9 on the trial.
+- The picture's left: 24 px on the base (x 774 to 784), 4 on the trial (x 782 to 785).
+
+WHAT THIS SAYS, no more
+- The count fell because the upper row's left end moved in by 7 columns and row 1 counts only over columns that hold a tooth. The px it still counts are exactly as dark as before.
+- Whether the px that left the count are still dark on the trial's picture: UNKNOWN from these lists (they hold dark px over tooth columns only). On the trial the left corner's dark gap reads 19 px for 12 (Mail 457, row 13), so those columns now lie in the corner's gap.
+- So the 13 is a narrower count, not a lighter shade. I do not count the fall as a gain on row 1.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 2, 3, 4, 6, 14, 16 and 10, 11 not counted as MET until you rule; trials w13, w11, wl14 and wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; bcbbbe7c not placeable; neither end MET.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+No draw, no make, no hand-off, no sheet. Nothing placed, named, offered or laid. No bar moved or reworded. No row skipped or pinned. No test file changed. No push to agent/mouth-inside.
+
+NEXT: no further draw or trial is opened to me, and my paper list holds no item forecast to bring a red row inside. I open none. No item is left on my list that needs no draw; that is why I take none, not a wait on a ruling. I report again within 30 minutes.

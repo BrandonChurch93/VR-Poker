@@ -1,0 +1,29 @@
+base : 33 px listed; the outline 132 columns, page x 774 to 905
+trial: 13 px listed; the outline 125 columns, page x 781 to 905
+px in both lists 12; only in the base 21; only in the trial 1
+of the 21 only in the base: 19 stand in columns left of the trial's outline (page x under 781); 2 stand inside it
+  only in the base: 16 px, skin; above the outline; page x 776 to 781 in 6 columns; Lum as lit 50 to 70
+  only in the base: 5 px, lower teeth, a mix; in the outline's run; page x 774 to 774 in 1 columns; Lum as lit 49 to 66
+  in both: 7 px, skin; above the outline; page x 782 to 902 in 5 columns; Lum as lit 40 to 63
+  in both: 3 px, skin; in the outline's run; page x 898 to 900 in 3 columns; Lum as lit 47 to 66
+  in both: 2 px, skin, a mix; in the outline's run; page x 905 to 905 in 1 columns; Lum as lit 30 to 56
+  only in the trial: 1 px, skin; above the outline; page x 785 to 785 in 1 columns; Lum as lit 66 to 66
+the px in both: Lum as lit differs by at most 0 between the two draws
+by column, page x: base px | trial px
+  x 774: 5 | 0
+  x 776: 3 | 0
+  x 777: 3 | 0
+  x 778: 3 | 0
+  x 779: 3 | 0
+  x 780: 2 | 0
+  x 781: 2 | 0
+  x 782: 1 | 1
+  x 783: 1 | 1
+  x 784: 1 | 1
+  x 785: 0 | 1
+  x 898: 1 | 1
+  x 899: 1 | 1
+  x 900: 2 | 2
+  x 902: 3 | 3
+  x 905: 2 | 2
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
