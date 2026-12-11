@@ -1,0 +1,527 @@
+{
+ "asked": {
+  "preset": "night.first",
+  "line": "F1.03",
+  "frame": 124,
+  "tier": "rough",
+  "seed": 1987,
+  "width": 1080,
+  "height": 1080,
+  "head": {
+   "file": "/dev/shm/mi/b6255/made/sal-head.rough.glb",
+   "bytes": 3397200,
+   "sha256": "11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3"
+  },
+  "tipMapPaths": 1270
+ },
+ "pageBefore": {
+  "address": "?mode=capture&tier=rough&w=1080&h=1080&preset=night.first&seed=1987",
+  "infoPreset": "night.first",
+  "worldPreset": "night.first",
+  "seed": 1987,
+  "mode": "capture",
+  "tier": "rough",
+  "tick": 0,
+  "nightPresets": [
+   "night.first",
+   "night.later",
+   "night.later-after-bust"
+  ]
+ },
+ "notesBeforeTheTake": [
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "take": {
+  "sha256": "b312dc88e6f86cb3a32e7670fe41033b349c9210cfb8d0405aebb3dd211bdd55",
+  "ticks": 1200,
+  "bytes": 1812037,
+  "loaded": {
+   "preset": "night.first",
+   "seed": 1987,
+   "ticks": 1200,
+   "frames": 601
+  },
+  "keys": [
+   "format",
+   "version",
+   "preset",
+   "seed",
+   "mode",
+   "startTick",
+   "ticks",
+   "clock",
+   "autoplay",
+   "cards",
+   "line",
+   "captions",
+   "script",
+   "slices",
+   "sound",
+   "soundCount",
+   "disturbances",
+   "standIns"
+  ],
+  "preset": "night.first",
+  "seed": 1987,
+  "startTick": 0,
+  "line": "F1.03",
+  "autoplay": false,
+  "standIns": [
+   "moves"
+  ],
+  "sliceNames": [
+   "game",
+   "things",
+   "hands",
+   "men",
+   "room",
+   "talk",
+   "ui",
+   "shop"
+  ],
+  "salByFrameTick0to300": [
+   {
+    "fromTick": 0,
+    "frame": 0,
+    "action": "idle",
+    "actionSince": 0,
+    "actionUntil": 16,
+    "lineId": null,
+    "lineSince": 0,
+    "lineUntil": 0
+   },
+   {
+    "fromTick": 4,
+    "frame": 2,
+    "action": "idle",
+    "actionSince": 0,
+    "actionUntil": 16,
+    "lineId": "F1.03",
+    "lineSince": 0,
+    "lineUntil": 533
+   },
+   {
+    "fromTick": 12,
+    "frame": 6,
+    "action": "laugh",
+    "actionSince": 12,
+    "actionUntil": 108,
+    "lineId": "F1.03",
+    "lineSince": 0,
+    "lineUntil": 533
+   },
+   {
+    "fromTick": 108,
+    "frame": 54,
+    "action": "laugh",
+    "actionSince": 108,
+    "actionUntil": 204,
+    "lineId": "F1.03",
+    "lineSince": 0,
+    "lineUntil": 533
+   },
+   {
+    "fromTick": 204,
+    "frame": 102,
+    "action": "laugh",
+    "actionSince": 204,
+    "actionUntil": 300,
+    "lineId": "F1.03",
+    "lineSince": 0,
+    "lineUntil": 533
+   },
+   {
+    "fromTick": 300,
+    "frame": 150,
+    "action": "laugh",
+    "actionSince": 300,
+    "actionUntil": 396,
+    "lineId": "F1.03",
+    "lineSince": 0,
+    "lineUntil": 533
+   }
+  ],
+  "menRows": 163
+ },
+ "soundAsksBeforeTheFrame": 38,
+ "frameFirst": {
+  "index": 124,
+  "tick": 248
+ },
+ "readFirst": {
+  "infoPreset": "night.first",
+  "infoTake": {
+   "ticks": 1200,
+   "frames": 601,
+   "startTick": 0
+  },
+  "mode": "capture",
+  "worldPreset": "night.first",
+  "worldTick": 248,
+  "sal": {
+   "action": "laugh",
+   "variant": 2,
+   "actionSince": 204,
+   "actionUntil": 300,
+   "lineId": "F1.03",
+   "lastLineId": "F1.03",
+   "lineSince": 0,
+   "lineUntil": 533,
+   "temper": 0
+  },
+  "speaking": [
+   {
+    "lineId": "F1.03",
+    "speaker": "Sal",
+    "what": "sound",
+    "startTick": 0,
+    "endTick": 533,
+    "cutTick": null
+   }
+  ],
+  "head": {
+   "mesh": "head",
+   "headMeshesUnderTheMount": 1,
+   "shapes": 70,
+   "holdsLowerRowShape": true,
+   "holdsUpperLipShape": true,
+   "weightsNotZero": 25,
+   "weights": {
+    "eyeBlinkLeft": 0.0381,
+    "eyeLookDownLeft": 0.0847,
+    "eyeLookInLeft": 0.4767,
+    "eyeBlinkRight": 0.0402,
+    "eyeLookDownRight": 0.0847,
+    "eyeLookOutRight": 0.3088,
+    "jawOpen": 0.2168,
+    "mouthSmileLeft": 0.78,
+    "mouthSmileRight": 0.78,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6,
+    "mouthLowerDownLeft": 0.2168,
+    "mouthLowerDownRight": 0.2464,
+    "mouthUpperUpLeft": 0.4928,
+    "mouthUpperUpRight": 0.4928,
+    "browInnerUp": 0.12,
+    "browOuterUpLeft": 0.52,
+    "browOuterUpRight": 0.11,
+    "cheekSquintLeft": 0.6,
+    "cheekSquintRight": 0.6,
+    "noseSneerLeft": 0.14,
+    "noseSneerRight": 0.14,
+    "sal_cigarClench": 1,
+    "sal_laughUpperLip": 0.9949
+   }
+  }
+ },
+ "soundAsksBeforeTheSecondCall": 38,
+ "frameSecond": {
+  "index": 124,
+  "tick": 248
+ },
+ "readSecond": {
+  "infoPreset": "night.first",
+  "infoTake": {
+   "ticks": 1200,
+   "frames": 601,
+   "startTick": 0
+  },
+  "mode": "capture",
+  "worldPreset": "night.first",
+  "worldTick": 248,
+  "sal": {
+   "action": "laugh",
+   "variant": 2,
+   "actionSince": 204,
+   "actionUntil": 300,
+   "lineId": "F1.03",
+   "lastLineId": "F1.03",
+   "lineSince": 0,
+   "lineUntil": 533,
+   "temper": 0
+  },
+  "speaking": [
+   {
+    "lineId": "F1.03",
+    "speaker": "Sal",
+    "what": "sound",
+    "startTick": 0,
+    "endTick": 533,
+    "cutTick": null
+   }
+  ],
+  "head": {
+   "mesh": "head",
+   "headMeshesUnderTheMount": 1,
+   "shapes": 70,
+   "holdsLowerRowShape": true,
+   "holdsUpperLipShape": true,
+   "weightsNotZero": 25,
+   "weights": {
+    "eyeBlinkLeft": 0.0381,
+    "eyeLookDownLeft": 0.0847,
+    "eyeLookInLeft": 0.4767,
+    "eyeBlinkRight": 0.0402,
+    "eyeLookDownRight": 0.0847,
+    "eyeLookOutRight": 0.3088,
+    "jawOpen": 0.2168,
+    "mouthSmileLeft": 0.78,
+    "mouthSmileRight": 0.78,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6,
+    "mouthLowerDownLeft": 0.2168,
+    "mouthLowerDownRight": 0.2464,
+    "mouthUpperUpLeft": 0.4928,
+    "mouthUpperUpRight": 0.4928,
+    "browInnerUp": 0.12,
+    "browOuterUpLeft": 0.52,
+    "browOuterUpRight": 0.11,
+    "cheekSquintLeft": 0.6,
+    "cheekSquintRight": 0.6,
+    "noseSneerLeft": 0.14,
+    "noseSneerRight": 0.14,
+    "sal_cigarClench": 1,
+    "sal_laughUpperLip": 0.9949
+   }
+  }
+ },
+ "theTwoReadsTheSame": true,
+ "headAsks": 1,
+ "headPaths": [
+  "/assets/men/sal-head.rough.glb"
+ ],
+ "sound": [
+  {
+   "path": "/audio/opus/voice/B2.r01.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "e2883ef0",
+   "bytes": 4179
+  },
+  {
+   "path": "/audio/opus/voice/D1.r01.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "e9a06bcb",
+   "bytes": 1913
+  },
+  {
+   "path": "/audio/opus/voice/D1.r03.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "ee09d143",
+   "bytes": 2267
+  },
+  {
+   "path": "/audio/opus/voice/D2.r02.json",
+   "answered": "the page's own server (no such file in the root clone)"
+  },
+  {
+   "path": "/audio/opus/voice/D2.106.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "9a14c98b",
+   "bytes": 2533
+  },
+  {
+   "path": "/audio/opus/voice/F1.01.json",
+   "answered": "the page's own server (no such file in the root clone)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.02.json",
+   "answered": "the page's own server (no such file in the root clone)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.05.json",
+   "answered": "the page's own server (no such file in the root clone)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.06.json",
+   "answered": "the page's own server (no such file in the root clone)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.03.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "a57cbff9",
+   "bytes": 9388
+  },
+  {
+   "path": "/audio/opus/voice/F1.04.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "10a9c461",
+   "bytes": 5402
+  },
+  {
+   "path": "/audio/opus/voice/F1.08.json",
+   "answered": "the page's own server (no such file in the root clone)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.16.json",
+   "answered": "the page's own server (no such file in the root clone)"
+  },
+  {
+   "path": "/audio/opus/voice/G5.r01.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "822e96f9",
+   "bytes": 3269
+  },
+  {
+   "path": "/audio/opus/voice/C6.21.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "857c878d",
+   "bytes": 5987
+  },
+  {
+   "path": "/audio/opus/voice/C8.r01.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "54324a3d",
+   "bytes": 2504
+  },
+  {
+   "path": "/audio/opus/voice/D2.r01.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "3b7a37c9",
+   "bytes": 1997
+  },
+  {
+   "path": "/audio/opus/voice/D2.r04.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "6507f1e5",
+   "bytes": 1747
+  },
+  {
+   "path": "/audio/opus/voice/F1.18.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "27c4f4fe",
+   "bytes": 3530
+  },
+  {
+   "path": "/audio/opus/voice/F1.19.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "4f35106c",
+   "bytes": 3531
+  },
+  {
+   "path": "/audio/opus/voice/F1.20.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "4e5a063a",
+   "bytes": 3586
+  },
+  {
+   "path": "/audio/opus/voice/F1.22.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "6296ef8f",
+   "bytes": 5403
+  },
+  {
+   "path": "/audio/opus/voice/F1.23.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "346f2b01",
+   "bytes": 3497
+  },
+  {
+   "path": "/audio/opus/voice/F1.24.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "4e91a545",
+   "bytes": 3645
+  },
+  {
+   "path": "/audio/opus/voice/F1.25.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "d7fa829a",
+   "bytes": 5507
+  },
+  {
+   "path": "/audio/opus/voice/F1.26.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "6cdbd050",
+   "bytes": 3511
+  },
+  {
+   "path": "/audio/opus/voice/F1.27.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "cda94324",
+   "bytes": 5401
+  },
+  {
+   "path": "/audio/opus/voice/F1.29.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "bf77fa8d",
+   "bytes": 5435
+  },
+  {
+   "path": "/audio/opus/voice/G5.r02.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "2e08ab89",
+   "bytes": 2586
+  },
+  {
+   "path": "/audio/opus/voice/B6.r01.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "68254990",
+   "bytes": 2916
+  },
+  {
+   "path": "/audio/opus/voice/C10.r01.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "0692fcd4",
+   "bytes": 4749
+  },
+  {
+   "path": "/audio/opus/voice/D1.r02.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "73d310e6",
+   "bytes": 2592
+  },
+  {
+   "path": "/audio/opus/voice/F1.33.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "efa0301c",
+   "bytes": 8388
+  },
+  {
+   "path": "/audio/opus/voice/F1.31.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "6a982975",
+   "bytes": 4815
+  },
+  {
+   "path": "/audio/opus/voice/F1.32.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "16f6fa92",
+   "bytes": 6590
+  },
+  {
+   "path": "/audio/opus/voice/F1.34.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "d4fef3e0",
+   "bytes": 4570
+  },
+  {
+   "path": "/audio/opus/voice/F1.35.json",
+   "answered": "the root clone's file, the tip's blob",
+   "blob": "934307f8",
+   "bytes": 7496
+  },
+  {
+   "path": "/audio/opus/voice/F1.45.json",
+   "answered": "the page's own server (no such file in the root clone)"
+  }
+ ],
+ "notes": [
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "consoleOnThePreset": []
+}

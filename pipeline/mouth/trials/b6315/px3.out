@@ -1,0 +1,22 @@
+== green_px2.py: the lines on the span
+5:the green px on each, the green px within the 8:43 opening's span (between its highest and lowest dark px, column by column), and column by column
+11:box = tuple(int(v) for v in sys.argv[4].split(',')); inb = np.zeros(A.shape[:2], bool); inb[box[1]:box[3], box[0]:box[2]] = True
+15:print(f"green px (the flat colour): {int(green.sum())} in the whole still; {int((green & inb).sum())} in the box; {int((green & ~inb).sum())} outside it; green px in the plain still {int(isg(A).sum())}")
+19:span = np.zeros(A.shape[:2], bool)
+22:    if len(y): span[y.min():y.max() + 1, x] = True
+23:print(f"green px within the 8:43 opening's span (between its highest and lowest dark px, by column): {int((green & span).sum())}; green px on px that were lit and outside that span at 8:43 AM: {int((green & ~span).sum())}")
+37:e = np.abs(A - R).max(axis=2) > 0; print(f"this draw's plain still against the plain still of 8:43 AM: px that differ {int(e.sum())}, in the box {int((e & inb).sum())}; of the 8:43 dark opening's px, lit now (luminance 30 or more): {int((darkR & (LA >= 30)).sum())}")
+== the table's head
+x green_top green_bottom green_px own_opening_lowest_dark 843_opening_lowest_dark top_less_own top_less_843
+433 616 617 2 615 617 1 -1
+434 615 617 3 614 617 1 -2
+435 615 617 3 614 617 1 -2
+== from the kept table and the kept stills, no draw
+luminance 0.2126, 0.7152, 0.0722 (my added read) | box rows and columns to 630 and 700 inclusive : dark px 17583 ; green on dark 3093 ; green within the span 3093 ; green outside it 11 ; within the span and not dark []
+   outside: [(464, 619, 1, 65.9), (465, 619, 1, 65.9), (466, 619, 1, 65.9), (467, 619, 1, 64.9), (468, 619, 1, 64.9), (469, 619, 1, 64.9), (490, 619, 1, 59.8), (491, 619, 1, 58.9), (668, 613, 1, 63.6), (669, 613, 1, 62.8), (670, 613, 1, 62.8)]
+luminance 0.2126, 0.7152, 0.0722 (my added read) | box to 629 and 699 : dark px 17529 ; green on dark 3093 ; green within the span 3093 ; green outside it 11 ; within the span and not dark []
+   outside: [(464, 619, 1, 65.9), (465, 619, 1, 65.9), (466, 619, 1, 65.9), (467, 619, 1, 64.9), (468, 619, 1, 64.9), (469, 619, 1, 64.9), (490, 619, 1, 59.8), (491, 619, 1, 58.9), (668, 613, 1, 63.6), (669, 613, 1, 62.8), (670, 613, 1, 62.8)]
+luminance 0.299, 0.587, 0.114 | box rows and columns to 630 and 700 inclusive : dark px 17498 ; green on dark 3093 ; green within the span 3093 ; green outside it 11 ; within the span and not dark []
+   outside: [(464, 619, 1, 72.1), (465, 619, 1, 72.1), (466, 619, 1, 72.1), (467, 619, 1, 71.1), (468, 619, 1, 71.1), (469, 619, 1, 71.1), (490, 619, 1, 66.0), (491, 619, 1, 65.1), (668, 613, 1, 69.7), (669, 613, 1, 69.0), (670, 613, 1, 69.0)]
+luminance 0.299, 0.587, 0.114 | box to 629 and 699 : dark px 17445 ; green on dark 3093 ; green within the span 3093 ; green outside it 11 ; within the span and not dark []
+   outside: [(464, 619, 1, 72.1), (465, 619, 1, 72.1), (466, 619, 1, 72.1), (467, 619, 1, 71.1), (468, 619, 1, 71.1), (469, 619, 1, 71.1), (490, 619, 1, 66.0), (491, 619, 1, 65.1), (668, 613, 1, 69.7), (669, 613, 1, 69.0), (670, 613, 1, 69.0)]

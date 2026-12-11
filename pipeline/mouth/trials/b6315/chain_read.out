@@ -1,0 +1,33 @@
+9:35:28 AM before the ONE read of B6315 (2): root 766 MB, /dev/shm 2593 MB, load 0.14, memory 5418 MB
+the clone: HEAD 0743e0b4; its own rough head b59581fc60e6c303; the make 3397200 B, sha256 11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3
+the tip's voice json paths: 1270; F1.03: 2
+the read: exit 0, 30 s
+asked: preset night.first, line F1.03, frame 124, tier rough, seed 1987, 1080 x 1080; the head by route /dev/shm/mi/b6255/made/sal-head.rough.glb (3397200 B, sha256 11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3)
+the page before the take: {"address":"?mode=capture&tier=rough&w=1080&h=1080&preset=night.first&seed=1987","infoPreset":"night.first","worldPreset":"night.first","seed":1987,"mode":"capture","tier":"rough","tick":0,"nightPresets":["night.first","night.later","night.later-after-bust"]}
+the page's notes before the take (8): ["error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)"]
+the take: sha256 b312dc88e6f86cb3a32e7670fe41033b349c9210cfb8d0405aebb3dd211bdd55, ticks 1200, bytes 1812037, loaded {"preset":"night.first","seed":1987,"ticks":1200,"frames":601}; its text says preset night.first, seed 1987, startTick 0, line F1.03, autoplay false; stand-ins ["moves"]
+Sal by the take's own text, ticks 0 to 300 by twos, a row where he changes (6 rows of 163 men's rows):
+  {"fromTick":0,"frame":0,"action":"idle","actionSince":0,"actionUntil":16,"lineId":null,"lineSince":0,"lineUntil":0}
+  {"fromTick":4,"frame":2,"action":"idle","actionSince":0,"actionUntil":16,"lineId":"F1.03","lineSince":0,"lineUntil":533}
+  {"fromTick":12,"frame":6,"action":"laugh","actionSince":12,"actionUntil":108,"lineId":"F1.03","lineSince":0,"lineUntil":533}
+  {"fromTick":108,"frame":54,"action":"laugh","actionSince":108,"actionUntil":204,"lineId":"F1.03","lineSince":0,"lineUntil":533}
+  {"fromTick":204,"frame":102,"action":"laugh","actionSince":204,"actionUntil":300,"lineId":"F1.03","lineSince":0,"lineUntil":533}
+  {"fromTick":300,"frame":150,"action":"laugh","actionSince":300,"actionUntil":396,"lineId":"F1.03","lineSince":0,"lineUntil":533}
+frame 124, the first call: given {"index":124,"tick":248}; info preset night.first, world preset night.first, mode capture, world tick 248
+  Sal: {"action":"laugh","variant":2,"actionSince":204,"actionUntil":300,"lineId":"F1.03","lastLineId":"F1.03","lineSince":0,"lineUntil":533,"temper":0}
+  speaking: [{"lineId":"F1.03","speaker":"Sal","what":"sound","startTick":0,"endTick":533,"cutTick":null}]
+  the head: {"mesh":"head","headMeshesUnderTheMount":1,"shapes":70,"holdsLowerRowShape":true,"holdsUpperLipShape":true,"weightsNotZero":25,"weights":{"eyeBlinkLeft":0.0381,"eyeLookDownLeft":0.0847,"eyeLookInLeft":0.4767,"eyeBlinkRight":0.0402,"eyeLookDownRight":0.0847,"eyeLookOutRight":0.3088,"jawOpen":0.2168,"mouthSmileLeft":0.78,"mouthSmileRight":0.78,"mouthFrownLeft":0.4,"mouthFrownRight":0.4,"mouthShrugLower":0.6,"mouthLowerDownLeft":0.2168,"mouthLowerDownRight":0.2464,"mouthUpperUpLeft":0.4928,"mouthUpperUpRight":0.4928,"browInnerUp":0.12,"browOuterUpLeft":0.52,"browOuterUpRight":0.11,"cheekSquintLeft":0.6,"cheekSquintRight":0.6,"noseSneerLeft":0.14,"noseSneerRight":0.14,"sal_cigarClench":1,"sal_laughUpperLip":0.9949}}
+frame 124, the second call: given {"index":124,"tick":248}; info preset night.first, world preset night.first, mode capture, world tick 248
+  Sal: {"action":"laugh","variant":2,"actionSince":204,"actionUntil":300,"lineId":"F1.03","lastLineId":"F1.03","lineSince":0,"lineUntil":533,"temper":0}
+  speaking: [{"lineId":"F1.03","speaker":"Sal","what":"sound","startTick":0,"endTick":533,"cutTick":null}]
+  the head: {"mesh":"head","headMeshesUnderTheMount":1,"shapes":70,"holdsLowerRowShape":true,"holdsUpperLipShape":true,"weightsNotZero":25,"weights":{"eyeBlinkLeft":0.0381,"eyeLookDownLeft":0.0847,"eyeLookInLeft":0.4767,"eyeBlinkRight":0.0402,"eyeLookDownRight":0.0847,"eyeLookOutRight":0.3088,"jawOpen":0.2168,"mouthSmileLeft":0.78,"mouthSmileRight":0.78,"mouthFrownLeft":0.4,"mouthFrownRight":0.4,"mouthShrugLower":0.6,"mouthLowerDownLeft":0.2168,"mouthLowerDownRight":0.2464,"mouthUpperUpLeft":0.4928,"mouthUpperUpRight":0.4928,"browInnerUp":0.12,"browOuterUpLeft":0.52,"browOuterUpRight":0.11,"cheekSquintLeft":0.6,"cheekSquintRight":0.6,"noseSneerLeft":0.14,"noseSneerRight":0.14,"sal_cigarClench":1,"sal_laughUpperLip":0.9949}}
+the two reads the same: true; sound asks before the frame 38, before the second call 38, at the end 38
+sound asks by answer: {"the root clone's file, the tip's blob":30,"the page's own server (no such file in the root clone)":8}; of F1.03: [{"path":"/audio/opus/voice/F1.03.json","answered":"the root clone's file, the tip's blob","blob":"a57cbff9","bytes":9388}]
+asks: the head file 1 (/assets/men/sal-head.rough.glb)
+the page's notes (warnings and errors, 8): ["error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)","error: Failed to load resource: the server responded with a status of 404 (Not Found)"]
+the console's lines that hold "preset" or "not usable" (0): []
+the print: /dev/shm/mi/b6315/run/takeread.json
+files: 120 .;220 ..;2 exit;6049 log.txt;12767 takeread.json;96159 tipmap.txt;; png written: 0
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]; its rough head b59581fc60e6c303
+9:35:59 AM after the read: root 766 MB, /dev/shm 2593 MB
+exit 0

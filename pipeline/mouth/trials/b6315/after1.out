@@ -1,0 +1,6 @@
+the 8 asks that went to the page's own server: ['/audio/opus/voice/D2.r02.json', '/audio/opus/voice/F1.01.json', '/audio/opus/voice/F1.02.json', '/audio/opus/voice/F1.05.json', '/audio/opus/voice/F1.06.json', '/audio/opus/voice/F1.08.json', '/audio/opus/voice/F1.16.json', '/audio/opus/voice/F1.45.json']
+asks answered with the tip's blobs: ['B2.r01.json', 'B6.r01.json', 'C10.r01.json', 'C6.21.json', 'C8.r01.json', 'D1.r01.json', 'D1.r02.json', 'D1.r03.json', 'D2.106.json', 'D2.r01.json', 'D2.r04.json', 'F1.03.json', 'F1.04.json', 'F1.18.json', 'F1.19.json', 'F1.20.json', 'F1.22.json', 'F1.23.json', 'F1.24.json', 'F1.25.json', 'F1.26.json', 'F1.27.json', 'F1.29.json', 'F1.31.json', 'F1.32.json', 'F1.33.json', 'F1.34.json', 'F1.35.json', 'G5.r01.json', 'G5.r02.json']
+dirs asked: ['/audio/opus/voice']
+names in both 24 ; only at the take's frame ['eyeLookOutRight'] ; only at tick 60 of the drawer's laugh ['eyeLookInRight']
+greatest differences (name, take frame 124, drawer tick 60): [('eyeLookInLeft', 0.4767, 0.0481), ('eyeLookOutRight', 0.3088, 0), ('eyeLookInRight', 0, 0.0974), ('eyeBlinkLeft', 0.0381, 0.0892), ('eyeBlinkRight', 0.0402, 0.0892), ('eyeLookDownRight', 0.0847, 0.0477), ('eyeLookDownLeft', 0.0847, 0.0477), ('mouthUpperUpRight', 0.4928, 0.5)]
+not the eyes: greatest difference 0.0072 at mouthUpperUpRight ; count of names 19

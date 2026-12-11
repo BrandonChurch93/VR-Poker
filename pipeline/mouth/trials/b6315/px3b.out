@@ -1,0 +1,9 @@
+== green_px2.py: how a px is green
+3:(green = G over R and B by 40 or more in the painted still and not in the plain one) and, beside the dark opening of this draw's own plain still
+12:isg = lambda M: (M[..., 1] - M[..., 0] >= 40) & (M[..., 1] - M[..., 2] >= 40); lum = lambda M: 0.2126 * M[..., 0] + 0.7152 * M[..., 1] + 0.0722 * M[..., 2]
+13:d = np.abs(A - B).max(axis=2) > 0; green = isg(B) & ~isg(A); LA, LR = lum(A), lum(R); darkA = (LA < 30) & inb; darkR = (LR < 30) & inb
+15:print(f"green px (the flat colour): {int(green.sum())} in the whole still; {int((green & inb).sum())} in the box; {int((green & ~inb).sum())} outside it; green px in the plain still {int(isg(A).sum())}")
+green px by "more than 40": 3104 ; by "40 or more": 3107
+  px x 441 y 618 : painted still (172, 212, 88) , plain still (217, 174, 146) , 8:43 AM (133, 55, 37) , luminance at 8:43 AM 70.3 , under the 8:43 opening's lowest dark px by 1
+  px x 442 y 618 : painted still (172, 212, 88) , plain still (217, 174, 146) , 8:43 AM (132, 54, 37) , luminance at 8:43 AM 69.4 , under the 8:43 opening's lowest dark px by 1
+  px x 450 y 619 : painted still (172, 212, 88) , plain still (213, 168, 139) , 8:43 AM (133, 54, 37) , luminance at 8:43 AM 69.6 , under the 8:43 opening's lowest dark px by 1
