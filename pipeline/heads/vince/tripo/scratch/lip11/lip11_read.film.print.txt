@@ -1,0 +1,45 @@
+capped: root 1671 MB, /dev/shm 3778 MB, memory 6987 MB free, 11:11:33 AM
+lip11_read.py film | root free at the start: 1670 MB (no run under 1,640 MB), /dev/shm 3777 MB
+the files: /tmp/vh/u1/seat_kinds_read.py blob 97be61895fba61f75e4a6893b5fc5fa6acdc078c | /tmp/vh/seam/lips_rest_outline.py blob c2c76392566367925490f77f14b4dee4eb0ba3dc | /tmp/vh/seam/shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | the head public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B | the still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd | the pose /tmp/vh/joinrest/L_C_film/restb.film.json blob 94f065dc657c2d00650d3c5e9629014ceb29c5b1
+CONTROL: the reader of record on the same still: the line's row y 365 (this tool's 365); its UPPER LIP px over the 28 columns [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2]; this tool's recipe on the lit still [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2]: THE SAME, column for column
+######## PART 1 (film): the 28 columns x 624..651; the line's row y 365; the reader's skin rows y 351..353
+   column x             624    625    626    627    628    629    630    631    632    633    634    635    636    637    638    639    640    641    642    643    644    645    646    647    648    649    650    651
+   the line's px y      365    365    365    364    365    364    365    365    365    365    365    365    365    365    365    365    365    365    365    365    365    365    365    365    365    365    365    365
+   LIT   skin q         11.0   11.2   11.3   11.8   12.3   12.5   12.6   12.7   12.7   13.0   13.5   13.6   14.1   14.8   15.6   15.6   15.5   15.2   14.7   14.6   14.6   14.4   13.4   11.9   10.2    9.2    8.9    8.7
+   LIT   peak q         11.3   11.2   10.8   11.1   11.4   10.9   12.1   12.5   12.8   13.7   13.8   13.6   13.2   12.6   11.4   10.9   10.9   10.9   10.9   11.3   11.6   12.1   11.4   11.3   11.6   11.6   11.4   11.2
+   LIT   peak - skin     0.3    0.0   -0.6   -0.7   -0.9   -1.6   -0.4   -0.2    0.1    0.6    0.3   -0.0   -0.9   -2.3   -4.2   -4.8   -4.6   -4.3   -3.8   -3.3   -3.0   -2.3   -2.0   -0.6    1.4    2.4    2.5    2.5
+   LIT   peak's row, px over the line's px   8   8   8   8   2   8   2   2   2   2   2   2   2   2   2   8   8   8   8   8   8   8   7   2   2   2   2   2
+   LIT   height by the recipe (px; no number of line 11)  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  2  2  2
+   UNLIT skin q         16.5   16.6   16.7   16.8   16.7   16.8   17.0   17.1   17.2   17.3   17.5   17.5   17.9   18.2   18.4   18.0   17.4   17.2   17.1   16.9   17.0   17.1   16.9   16.7   16.7   16.4   16.2   16.1
+   UNLIT peak q         15.7   15.9   15.8   16.0   15.7   16.0   16.0   16.3   16.5   16.8   17.1   17.4   17.0   16.6   16.3   16.3   16.3   16.3   16.3   16.3   16.5   16.6   16.3   16.5   16.8   16.3   16.4   15.9
+   UNLIT peak - skin    -0.8   -0.7   -0.9   -0.8   -1.0   -0.9   -1.0   -0.8   -0.7   -0.5   -0.3   -0.1   -0.9   -1.5   -2.0   -1.7   -1.1   -0.9   -0.8   -0.6   -0.5   -0.5   -0.6   -0.2    0.1   -0.0    0.2   -0.2
+   UNLIT peak's row, px over the line's px   8   8   8   8   8   8   2   2   2   2   2   2   2   2   8   8   8   8   8   8   8   8   8   2   2   2   2   2
+   UNLIT height by the recipe (px; no number of line 11)  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+   LIT, as the still stands: peak less skin: middle -0.69, least -4.75, greatest 2.49; columns at 2.0 or over: 3 of 28 | by the recipe: columns with no upper lip read 25 of 28, the middle height 0.0; of the 11 middle columns 11 with none, their middle height 0.0
+   UNLIT, the head's own drawn colour (no number of line 11): peak less skin: middle -0.74, least -2.04, greatest 0.16; columns at 2.0 or over: 0 of 28 | by the recipe: columns with no upper lip read 28 of 28, the middle height 0.0; of the 11 middle columns 11 with none, their middle height 0.0
+######## PART 2 (film): the rest shape's place of what shows, less the same at the column's line px, in mm (the head's scale 1.0000; y up, z as the file has it)
+   the skin rows, y   27.4   27.8   27.8   25.1   27.6   25.0   27.4   27.1   27.0   26.9   26.8   26.7   26.5   26.4   26.3   26.2   26.1   26.1   26.1   26.1   26.0   26.0   26.1   26.1   26.2   26.3   26.4   26.7 | the 28: least 25.0, middle 26.3, greatest 27.8 | the 11 middle: least 26.0, middle 26.1, greatest 26.4
+   the skin rows, z   -3.7   -3.4   -2.8   -5.1   -2.4   -4.1   -1.6   -1.0   -0.4    0.3    0.9    1.2    1.3    2.7    7.1   11.4   14.4   15.8   17.1   17.9   17.9   17.1   14.9    9.9    2.8   -0.1   -0.0   -0.1 | the 28: least -5.1, middle 1.1, greatest 17.9 | the 11 middle: least 2.7, middle 14.9, greatest 17.9
+   the px 2 over, y    4.5    5.0    5.0    4.5    4.9    4.5    4.9    4.7    4.7    4.7    4.7    4.7    4.7    4.6    4.5    4.5    4.4    4.4    4.4    4.4    4.4    4.4    4.4    4.5    4.6    4.7    4.8    5.0 | the 28: least 4.4, middle 4.6, greatest 5.0 | the 11 middle: least 4.4, middle 4.4, greatest 4.6
+   the px 2 over, z    2.4    2.9    3.7    1.3    4.0    2.1    4.0    4.1    4.2    4.5    4.9    5.2    5.4    5.2    4.2    3.1    1.9    1.3    1.5    1.5    1.1    1.3    2.4    3.5    4.6    5.4    5.9    6.0 | the 28: least 1.1, middle 3.8, greatest 6.0 | the 11 middle: least 1.1, middle 1.9, greatest 5.2
+   the px 8 over, y   17.2   17.6   17.6   17.0   17.5   16.9   17.4   17.1   17.1   17.0   16.9   16.9   16.8   16.6   16.5   16.4   16.4   16.2   16.2   16.2   16.1   16.2   16.3   16.4   16.5   16.6   16.8   17.1 | the 28: least 16.1, middle 16.8, greatest 17.6 | the 11 middle: least 16.1, middle 16.3, greatest 16.6
+   the px 8 over, z   -0.6   -0.5    0.0   -2.7    0.6   -1.5    1.6    2.1    2.5    3.0    3.5    3.9    4.0    3.9    3.0    1.5   -0.1   -1.2   -1.1   -1.1   -1.3   -0.7    0.9    2.3    3.1    3.3    3.3    3.2 | the 28: least -2.7, middle 1.6, greatest 4.0 | the 11 middle: least -1.3, middle -0.1, greatest 3.9
+   the line px of the 11 middle columns, the rest shape's place by the middle: y -0.1037, z 0.0655 | the mean rest place of the skin behind the lips: -0.0013 -0.1075 0.0428 | the skin's point of greatest rest z: point 4553 at 0.0003 -0.0621 0.0947 = 41.5 mm over that line and 29.3 mm before it; the skin's rest z runs -0.1788 to 0.0947
+######## PART 3 (film): k rows over the line's px: the middle over the 11 middle columns of q there less the column's skin q
+   k  1: unlit  -0.78 | lit  -2.80
+   k  2: unlit  -1.85 | lit  -5.14
+   k  3: unlit  -1.95 | lit  -5.89
+   k  4: unlit  -1.70 | lit  -5.42
+   k  5: unlit  -1.41 | lit  -5.12
+   k  6: unlit  -1.32 | lit  -4.73
+   k  7: unlit  -1.06 | lit  -4.14
+   k  8: unlit  -0.81 | lit  -3.81
+   k  9: unlit  -0.64 | lit  -3.24
+   k 10: unlit  -0.49 | lit  -2.73
+   k 11: unlit  -0.26 | lit  -1.97
+   k 12: unlit  +0.45 | lit  +0.68
+   k 13: unlit  -0.06 | lit  +0.12
+   k 14: unlit  -0.51 | lit  -0.60
+THE FORECAST AGAINST THE READ (film): (L1) unlit columns at 2.0 or over 0 of 28, the middle -0.74: HELD | (L2) the 11 middle columns, the middle mm over the line: skin rows 26.1, 2 over 4.4, 8 over 16.3: HELD | (L3): HELD
+ended | 4.3 s | the greatest memory held 349 MB | root free 1670 MB, /dev/shm 3777 MB
+capped: exit 0
