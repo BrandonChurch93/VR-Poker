@@ -99,3 +99,54 @@ failed, in 3 files. Each is a row already red by name on my NOT MET list:
 - tests/hands.sleeve-folds.test.ts, 1 of 1: the fold row.
 (SW3)'s forecast, said by name now: on the build these 7 rows fail as they stand and the other 531 pass. The two groove rows
 read the cloth's normal picture, which this build does not make anew: 134 and 134.
+
+## The read, written 03:18 MT, Dec 11 (MEASURED by me unless a line says otherwise)
+
+The build: be0330db2840d68655c8f067e1b096dd7d145125 on scratch/hands_unit_twentyfive-seamwave (build_hands.py less the two
+lines; the four hand files). It is **a change of what is seen at rest: the hem's edge of both cuffs, by up to 1.50 mm along
+the arm**. Named, offered and placed nowhere. Nothing here is called MET by a read on scratch (B6087); what reads outside its
+bar is said NOT MET. **(SW1), (SW2) and (SW6) read NOT MET. The build stays on scratch; no second build without the lead's word.**
+
+On B6122 (2): hem_rows.py's lay is "the old tool" below. Its numbers are said with those words and beside the one rule's (a
+candidate and nothing more); no row is called MET by either.
+
+| bar | read | forecast | |
+|---|---|---|---|
+| (SW1) the spread of the way hem to first row, on the page's corners of the build (dump.mjs), of the ring's wide width; bar 0.002 right cuffs, 0.005 film left, 0.007 rough left | film right 0.000 to 0.002; film left 0.000 to 0.008; rough right 0.000 to 0.003; rough left 0.000 to 0.009 (standing 0.003 to 0.011, 0.004 to 0.018, 0.005 to 0.016, 0.001 to 0.024). By file, not the bar's ground: right cuffs 0.000 to 0.000, left cuffs 0.000 to 0.015 (their flat ring 0.000 to 0.011) | MET on four: **MISSED on three** | **NOT MET** on film left (over by 0.003), rough right (0.001), rough left (0.002); inside on film right |
+| (SW2) the rows' slide against the hem's edge from the seat at rest, frame 400, the four stretch pairs that keep the pattern's shape; bar 0.002 W in size | by the old tool: rough right -0.002, film right -0.003, rough left -0.003, film left -0.004 W (standing +0.015, +0.013, +0.002, +0.005); by the one rule: -0.003, -0.003, -0.003, -0.003 (standing +0.013, +0.014, +0.004, +0.005); likeness 0.79 to 0.99 | inside on three, rough left 0.003: rough left as forecast; **film right and film left MISSED** (film left 0.004 from the page read's +0.000) | **NOT MET**: outside on three of four by the old tool and on four of four by the one rule, by 0.001 to 0.002 W |
+| (SW3) the 88 files, each alone | 538 rows: 531 passed, 7 failed, the same 7 by name as on ad2d9f1e ((C18) to (C21); the two film groove rows, 134 against 136; the fold row); rows_build.txt is rows_base.txt line for line. The 49 lines the files print as MEASURED are the same to the digit, but for one row's time | as forecast | no row that passes went red |
+| (SW4) fold rows | 0, 0, 0, 0; the slants -0.58 to 0.39, -0.52 to 0.48, -1.03 to 1.05, -1.11 to 1.03 mm, as standing to the digit (film right 1 shorter, as standing) | as forecast | no lower (they stand at 0) |
+| (SW5) the cloth alone | swap_cloth.py did not refuse; 8,588,184; 8,187,292; 1,676,068; 1,633,352 bytes, as standing; film 171 of 3,932 cloth points moved a cuff (the farthest 1.50 mm), rough 87 of 927 (1.36 mm); counts as standing; 0 triangles laid the other way | as forecast | holds |
+| (SW6) no standing row of the hem read lower, by skew_read.py's own lines on both stills, three stretches a cuff | the moves, build less standing: by the old tool rim -0.008 to +0.039 rough, -0.023 to +0.075 film; last 3 px -0.018 to +0.082 rough, -0.029 to +0.049 film; by the one rule rim -0.034 to +0.038, -0.029 to +0.073; last 3 px -0.009 to +0.056, -0.035 to +0.052. Lower by over 0.02: film left first (last 3 px 0.703 to 0.674 old tool, 0.722 to 0.687 one rule; rim 1.099 to 1.070 one rule), film left middle (rim 1.171 to 1.148, 1.178 to 1.154), rough right middle (rim 1.241 to 1.207, one rule alone) | none lower by over 0.02: **MISSED on three stretches** | **NOT MET** on those stretches. On the build the last 3 px reads 0.643 to 0.934 (old tool), 0.648 to 0.925 (one rule), under the bar's 0.936 and 0.945 on all 12 stretches; the rim 1.071 to 1.344 and 1.070 to 1.333: the hem's rows stay NOT MET |
+
+Beside the bars:
+- The change in px from the seat. By sum: 1.50 mm is at most 3.4 px (W 225 px for a ring 91 mm wide, seen 24 degrees off edge
+  on). By the stills: 11,579 px differ on rough and 10,069 on film (3,549 and 3,383 by a step over 8 of 255; the greatest
+  step 96 and 97), all in the box x 915 to 1801, y 1161 to 1248 of 2720x1530; forecast 8,000 to 20,000 about the two cuffs,
+  held. The same draw twice: 0 px on both tiers. The hem's found line, the build less the standing still: right cuffs -2 to +3
+  px on both tiers; left cuffs -2 to +8 (rough), -3 to +7 (film), where the finder's own scatter on the standing still was -4
+  to +5 against the old line; the +6 to +8 at the left cuff's ends are the finder's and are not called the hem's move.
+- Against the page read's still of 18:55 MT Dec 10 (the rings slid on the page): 10,599 and 8,894 px differ, 899 and 586 by a
+  step over 8. The build is not that page: it makes the hem's normals anew.
+- The four outer stretches, in no bar: rough right last -0.007 to -0.015 W (likeness 0.35 to 0.44), film right last +0.056 to
+  -0.018 (0.62 to 0.52), rough left first +0.005 to -0.009 (0.69 to 0.60), film left first +0.011 to +0.001 (0.67 to 0.50), by
+  the old tool; the one rule within 0.001 of each.
+- The first row's least top on the two middle stretches of the right cuffs moved from 0.084 to 0.098 and 0.100 W in (the tool
+  finds one top where it found two); I forecast within 0.010: MISSED by 0.004 to 0.006 as the tool picks tops.
+- NOT READ, and I said I would print it: the hem's seen line (0.147 right, 0.183 left). UNKNOWN on the build.
+
+## What the read says and does not say
+
+- MEASURED: with the two lines out the right cuffs' hem lies flat against the rows in the files (0.000) and nearly so on the
+  page (0.002, 0.003); the left cuffs keep 0.008 and 0.009 on the page, over the standing flat ring's 0.005 and 0.007. The
+  left's remainder is not the seam's wave: by file it is the lip's draw back over the watch, which the script fades with the
+  place along the arm, and the page's own reshaping of the cuff at load.
+- MEASURED: from the seat the slide falls from +0.002 to +0.015 W to -0.002 to -0.004 W: it passes zero and stands the other
+  way at 0.003 W by the one rule on all four pairs. The copies read 0.000 to 0.002.
+- My forecast missed on (SW1) (three cuffs), (SW2) (two cuffs) and (SW6) (three stretches). I took the page read's numbers as
+  the build's; the page read slid the rings and kept the normals.
+- UNKNOWN: what a tracked hand does; frames 833 and 1500; a headset; the hem's seen line on the build; whether the 0.003 W the
+  other way is the view's share or the page's reshaping. No blind read at rest was made.
+- Free disk 5047 MB. Cleared: the two fresh builds in /tmp (their cloth is in the built files, read back by the tool); of_rough
+  and of_film's null.png and after_all_back.png (doubles of as_it_stands, 0 px apart, MEASURED 18:55 MT Dec 10); the build's
+  two after_all_back.png (0 px apart). Kept: os_rough and os_film as_it_stands.png (the build's stills), the two dumps.

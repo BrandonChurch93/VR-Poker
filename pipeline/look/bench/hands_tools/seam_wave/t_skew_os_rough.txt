@@ -1,0 +1,10 @@
+as_it_stands left: the found line less the old, px: -1.5 +3.0 +1.5 +5.5 +3.0 +2.5 +0.5 +4.0
+as_it_stands right: the found line less the old, px: +4.5 +1.5 +1.5 +5.5 +5.5 +2.5 +1.5 -1.0
+   as_it_stands left, first: rows 0.140, 0.167 W in | rim 1.091, last 3 px 0.702, teeth 0.115
+   as_it_stands left, middle: rows 0.107, 0.187 W in | rim 1.221, last 3 px 0.723, teeth 0.153
+   as_it_stands left, last: rows 0.096, 0.111, 0.160, 0.187 W in | rim 1.339, last 3 px 0.830, teeth 0.114
+   as_it_stands right, first: rows 0.098, 0.169 W in | rim 1.344, last 3 px 0.934, teeth 0.191
+   as_it_stands right, middle: rows 0.098, 0.164, 0.176 W in | rim 1.223, last 3 px 0.813, teeth 0.181
+   as_it_stands right, last: rows 0.124, 0.149 W in | rim 1.114, last 3 px 0.722, teeth 0.132
+as_it_stands left: first row 0.096 to 0.140 W in, spread 0.044 over 3 stretches | second row 0.111 to 0.187, spread 0.076 over 3 | both rows found on 3 of 3 stretches
+as_it_stands right: first row 0.098 to 0.124 W in, spread 0.026 over 3 stretches | second row 0.149 to 0.169, spread 0.020 over 3 | both rows found on 3 of 3 stretches

@@ -1,0 +1,3 @@
+the same draw twice: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+the build against the standing tree's kept still: 2720x1530 px: differ at all 10069; by a step over 8 of 255: 3383; their box: x 914 to 1801, y 1161 to 1248; the greatest step 97
+the build against the page read's still (the rings slid on the page, 18:55 MT Dec 10): 2720x1530 px: differ at all 8894; by a step over 8 of 255: 586; their box: x 914 to 1801, y 1166 to 1228; the greatest step 51

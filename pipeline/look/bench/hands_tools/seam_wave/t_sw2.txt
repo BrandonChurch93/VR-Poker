@@ -1,0 +1,24 @@
+rough standing, by the old tool:
+as_it_stands left                  first against the middle: slid +0.005 W (likeness 0.69) | last against the middle: slid +0.002 W (likeness 0.91)
+as_it_stands right                 first against the middle: slid +0.015 W (likeness 0.89) | last against the middle: slid -0.007 W (likeness 0.35)
+rough standing, by the one rule:
+as_it_stands left                  first against the middle: slid +0.005 W (likeness 0.68) | last against the middle: slid +0.004 W (likeness 0.89)
+as_it_stands right                 first against the middle: slid +0.013 W (likeness 0.89) | last against the middle: slid -0.008 W (likeness 0.35)
+rough build, by the old tool:
+as_it_stands left                  first against the middle: slid -0.009 W (likeness 0.60) | last against the middle: slid -0.003 W (likeness 0.79)
+as_it_stands right                 first against the middle: slid -0.002 W (likeness 0.92) | last against the middle: slid -0.015 W (likeness 0.44)
+rough build, by the one rule:
+as_it_stands left                  first against the middle: slid -0.009 W (likeness 0.60) | last against the middle: slid -0.003 W (likeness 0.79)
+as_it_stands right                 first against the middle: slid -0.003 W (likeness 0.92) | last against the middle: slid -0.016 W (likeness 0.45)
+film standing, by the old tool:
+as_it_stands left                  first against the middle: slid +0.011 W (likeness 0.67) | last against the middle: slid +0.005 W (likeness 0.98)
+as_it_stands right                 first against the middle: slid +0.013 W (likeness 0.85) | last against the middle: slid +0.056 W (likeness 0.62)
+film standing, by the one rule:
+as_it_stands left                  first against the middle: slid +0.011 W (likeness 0.67) | last against the middle: slid +0.005 W (likeness 0.98)
+as_it_stands right                 first against the middle: slid +0.014 W (likeness 0.84) | last against the middle: slid +0.055 W (likeness 0.61)
+film build, by the old tool:
+as_it_stands left                  first against the middle: slid +0.001 W (likeness 0.50) | last against the middle: slid -0.004 W (likeness 0.96)
+as_it_stands right                 first against the middle: slid -0.003 W (likeness 0.99) | last against the middle: slid -0.018 W (likeness 0.52)
+film build, by the one rule:
+as_it_stands left                  first against the middle: slid +0.002 W (likeness 0.51) | last against the middle: slid -0.003 W (likeness 0.96)
+as_it_stands right                 first against the middle: slid -0.003 W (likeness 0.99) | last against the middle: slid -0.017 W (likeness 0.52)

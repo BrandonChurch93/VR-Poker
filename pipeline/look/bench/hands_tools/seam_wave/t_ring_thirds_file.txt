@@ -1,0 +1,20 @@
+by file (the hand files' own corners, not the page's): the standing files, hem's edge v 0.1880
+film right_denim_cuff: the way hem to first row 4.40 to 7.32 mm (rings v 0.1718, 0.1577) | spread of three stretches over all halves: 0.47, 0.84, 1.08 mm (least, median, greatest) = 0.005 to 0.012 of the wide width, 0.007 to 0.016 of the narrow
+film left_denim_cuff: the way hem to first row 3.00 to 7.32 mm (rings v 0.1718, 0.1577) | spread of three stretches over all halves: 0.20, 0.91, 2.27 mm (least, median, greatest) = 0.002 to 0.025 of the wide width, 0.003 to 0.032 of the narrow
+rough right_hand: the way hem to first row 4.48 to 7.12 mm (rings v 0.1860, 0.1578) | spread of three stretches over all halves: 0.19, 0.85, 1.20 mm (least, median, greatest) = 0.002 to 0.013 of the wide width, 0.003 to 0.018 of the narrow
+rough left_hand: the way hem to first row 3.02 to 7.11 mm (rings v 0.1860, 0.1578) | spread of three stretches over all halves: 0.11, 1.02, 2.58 mm (least, median, greatest) = 0.001 to 0.028 of the wide width, 0.002 to 0.036 of the narrow
+by file: the standing files, the flat ring v 0.1860 (the null)
+film right_denim_cuff: the way hem to first row 4.02 to 4.02 mm (rings v 0.1718, 0.1577) | spread of three stretches over all halves: 0.00, 0.00, 0.00 mm (least, median, greatest) = 0.000 to 0.000 of the wide width, 0.000 to 0.000 of the narrow
+film left_denim_cuff: the way hem to first row 3.00 to 4.02 mm (rings v 0.1718, 0.1577) | spread of three stretches over all halves: 0.00, 0.72, 0.97 mm (least, median, greatest) = 0.000 to 0.011 of the wide width, 0.000 to 0.014 of the narrow
+rough right_hand: the way hem to first row 4.04 to 4.04 mm (rings v 0.1860, 0.1578) | spread of three stretches over all halves: 0.00, 0.00, 0.00 mm (least, median, greatest) = 0.000 to 0.000 of the wide width, 0.000 to 0.000 of the narrow
+rough left_hand: the way hem to first row 3.03 to 4.04 mm (rings v 0.1860, 0.1578) | spread of three stretches over all halves: 0.00, 0.72, 0.97 mm (least, median, greatest) = 0.000 to 0.011 of the wide width, 0.000 to 0.014 of the narrow
+by file: the built files, hem's edge v 0.1880
+film right_denim_cuff: the way hem to first row 5.82 to 5.82 mm (rings v 0.1718, 0.1577) | spread of three stretches over all halves: 0.00, 0.00, 0.00 mm (least, median, greatest) = 0.000 to 0.000 of the wide width, 0.000 to 0.000 of the narrow
+film left_denim_cuff: the way hem to first row 4.34 to 5.82 mm (rings v 0.1718, 0.1577) | spread of three stretches over all halves: 0.00, 1.05, 1.41 mm (least, median, greatest) = 0.000 to 0.015 of the wide width, 0.000 to 0.020 of the narrow
+rough right_hand: the way hem to first row 5.84 to 5.84 mm (rings v 0.1860, 0.1578) | spread of three stretches over all halves: 0.00, 0.00, 0.00 mm (least, median, greatest) = 0.000 to 0.000 of the wide width, 0.000 to 0.000 of the narrow
+rough left_hand: the way hem to first row 4.38 to 5.84 mm (rings v 0.1860, 0.1578) | spread of three stretches over all halves: 0.00, 1.04, 1.41 mm (least, median, greatest) = 0.000 to 0.015 of the wide width, 0.000 to 0.020 of the narrow
+by file: the built files, the flat ring v 0.1860
+film right_denim_cuff: the way hem to first row 4.02 to 4.02 mm (rings v 0.1718, 0.1577) | spread of three stretches over all halves: 0.00, 0.00, 0.00 mm (least, median, greatest) = 0.000 to 0.000 of the wide width, 0.000 to 0.000 of the narrow
+film left_denim_cuff: the way hem to first row 3.00 to 4.02 mm (rings v 0.1718, 0.1577) | spread of three stretches over all halves: 0.00, 0.72, 0.97 mm (least, median, greatest) = 0.000 to 0.011 of the wide width, 0.000 to 0.014 of the narrow
+rough right_hand: the way hem to first row 4.04 to 4.04 mm (rings v 0.1860, 0.1578) | spread of three stretches over all halves: 0.00, 0.00, 0.00 mm (least, median, greatest) = 0.000 to 0.000 of the wide width, 0.000 to 0.000 of the narrow
+rough left_hand: the way hem to first row 3.03 to 4.04 mm (rings v 0.1860, 0.1578) | spread of three stretches over all halves: 0.00, 0.72, 0.97 mm (least, median, greatest) = 0.000 to 0.011 of the wide width, 0.000 to 0.014 of the narrow

@@ -1,0 +1,32 @@
+rough left: the hem's found line, the build less the standing, px: -1.0 -1.0 -1.0 +2.0 -2.0 -2.0 +0.0 +8.0
+rough left, first, by the old tool: rows 0.149, 0.184 -> 0.140, 0.167 W in | rim 1.099 -> 1.091 | last 3 px 0.703 -> 0.702 | teeth 0.091 -> 0.115
+rough left, middle, by the old tool: rows 0.091, 0.113, 0.162, 0.189 -> 0.107, 0.187 W in | rim 1.182 -> 1.221 | last 3 px 0.695 -> 0.723 | teeth 0.139 -> 0.153
+rough left, last, by the old tool: rows 0.104, 0.118, 0.160, 0.198 -> 0.096, 0.111, 0.160, 0.187 W in | rim 1.323 -> 1.339 | last 3 px 0.811 -> 0.830 | teeth 0.111 -> 0.114
+rough right: the hem's found line, the build less the standing, px: +1.0 -2.0 -1.0 +2.0 +3.0 +0.0 -1.0 -1.0
+rough right, first, by the old tool: rows 0.107, 0.180 -> 0.098, 0.169 W in | rim 1.324 -> 1.344 | last 3 px 0.852 -> 0.934 | teeth 0.201 -> 0.191
+rough right, middle, by the old tool: rows 0.084, 0.098, 0.153, 0.173 -> 0.098, 0.164, 0.176 W in | rim 1.226 -> 1.223 | last 3 px 0.795 -> 0.813 | teeth 0.158 -> 0.181
+rough right, last, by the old tool: rows 0.127, 0.153 -> 0.124, 0.149 W in | rim 1.110 -> 1.114 | last 3 px 0.740 -> 0.722 | teeth 0.135 -> 0.132
+rough, by the old tool: the moves: rim -0.008 to +0.039 | last 3 px -0.018 to +0.082 | teeth -0.010 to +0.024 | on the build: rim 1.091 to 1.344, last 3 px 0.702 to 0.934, teeth 0.114 to 0.191
+rough left, first, by the one rule: rows 0.149, 0.184 -> 0.140, 0.167 W in | rim 1.096 -> 1.087 | last 3 px 0.720 -> 0.711 | teeth 0.086 -> 0.129
+rough left, middle, by the one rule: rows 0.089, 0.111, 0.162, 0.189 -> 0.107, 0.187 W in | rim 1.187 -> 1.222 | last 3 px 0.715 -> 0.722 | teeth 0.145 -> 0.152
+rough left, last, by the one rule: rows 0.104, 0.118, 0.162, 0.198 -> 0.096, 0.111, 0.160, 0.187 W in | rim 1.295 -> 1.333 | last 3 px 0.782 -> 0.827 | teeth 0.111 -> 0.114
+rough right, first, by the one rule: rows 0.107, 0.178 -> 0.098, 0.167 W in | rim 1.316 -> 1.326 | last 3 px 0.869 -> 0.925 | teeth 0.194 -> 0.193
+rough right, middle, by the one rule: rows 0.084, 0.098, 0.153, 0.173 -> 0.100, 0.164, 0.176 W in | rim 1.241 -> 1.207 | last 3 px 0.791 -> 0.783 | teeth 0.161 -> 0.175
+rough right, last, by the one rule: rows 0.127, 0.153 -> 0.122, 0.149 W in | rim 1.109 -> 1.131 | last 3 px 0.739 -> 0.752 | teeth 0.135 -> 0.127
+rough, by the one rule: the moves: rim -0.034 to +0.038 | last 3 px -0.009 to +0.056 | teeth -0.008 to +0.043 | on the build: rim 1.087 to 1.333, last 3 px 0.711 to 0.925, teeth 0.114 to 0.193
+film left: the hem's found line, the build less the standing, px: -3.0 +1.0 +6.0 +2.0 -2.0 -2.0 -2.0 +7.0
+film left, first, by the old tool: rows 0.153, 0.162, 0.176, 0.189 -> 0.149, 0.160 W in | rim 1.080 -> 1.071 | last 3 px 0.703 -> 0.674 | teeth 0.094 -> 0.118
+film left, middle, by the old tool: rows 0.109, 0.162, 0.187 -> 0.107, 0.173, 0.187 W in | rim 1.171 -> 1.148 | last 3 px 0.631 -> 0.643 | teeth 0.154 -> 0.150
+film left, last, by the old tool: rows 0.100, 0.113, 0.167, 0.189 -> 0.098, 0.107, 0.164, 0.182 W in | rim 1.175 -> 1.250 | last 3 px 0.692 -> 0.741 | teeth 0.103 -> 0.101
+film right: the hem's found line, the build less the standing, px: +0.0 -2.0 -2.0 +3.0 +3.0 +0.0 -1.0 +0.0
+film right, first, by the old tool: rows 0.104, 0.176 -> 0.098, 0.169 W in | rim 1.165 -> 1.210 | last 3 px 0.785 -> 0.797 | teeth 0.148 -> 0.132
+film right, middle, by the old tool: rows 0.084, 0.153, 0.173 -> 0.100, 0.167, 0.176 W in | rim 1.162 -> 1.205 | last 3 px 0.740 -> 0.763 | teeth 0.148 -> 0.185
+film right, last, by the old tool: rows 0.149 -> 0.129, 0.144 W in | rim 1.124 -> 1.131 | last 3 px 0.737 -> 0.764 | teeth 0.118 -> 0.103
+film, by the old tool: the moves: rim -0.023 to +0.075 | last 3 px -0.029 to +0.049 | teeth -0.016 to +0.037 | on the build: rim 1.071 to 1.250, last 3 px 0.643 to 0.797, teeth 0.101 to 0.185
+film left, first, by the one rule: rows 0.153, 0.160, 0.173, 0.178 -> 0.149, 0.160 W in | rim 1.099 -> 1.070 | last 3 px 0.722 -> 0.687 | teeth 0.086 -> 0.099
+film left, middle, by the one rule: rows 0.096, 0.109, 0.162, 0.187 -> 0.104, 0.171, 0.187 W in | rim 1.178 -> 1.154 | last 3 px 0.641 -> 0.648 | teeth 0.152 -> 0.146
+film left, last, by the one rule: rows 0.100, 0.113, 0.169, 0.189 -> 0.098, 0.107, 0.164, 0.182 W in | rim 1.179 -> 1.252 | last 3 px 0.691 -> 0.743 | teeth 0.103 -> 0.101
+film right, first, by the one rule: rows 0.104, 0.176 -> 0.098, 0.167 W in | rim 1.169 -> 1.207 | last 3 px 0.784 -> 0.803 | teeth 0.147 -> 0.132
+film right, middle, by the one rule: rows 0.084, 0.153, 0.173 -> 0.098, 0.167, 0.173 W in | rim 1.161 -> 1.182 | last 3 px 0.744 -> 0.773 | teeth 0.152 -> 0.186
+film right, last, by the one rule: rows 0.147 -> 0.129, 0.144 W in | rim 1.129 -> 1.118 | last 3 px 0.754 -> 0.750 | teeth 0.114 -> 0.104
+film, by the one rule: the moves: rim -0.029 to +0.073 | last 3 px -0.035 to +0.052 | teeth -0.015 to +0.034 | on the build: rim 1.070 to 1.252, last 3 px 0.648 to 0.803, teeth 0.099 to 0.186
