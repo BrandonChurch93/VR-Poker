@@ -1,0 +1,26 @@
+fold2c_formR_note1.txt -- dated note beside fold2c_formR_words.txt (which stays as pushed), written after the clock read
+10:58:11 AM MT, Friday December 11, by /root/vince_head_second. The forecast against the read. The print:
+fold2c_formR.print.txt (commit 4bdfc72a; 93 lines; one run, began 10:50:22 AM by the guard's line, exit 4, stderr 0 bytes; root
+free 1,671 MB before and after). Every number below is MEASURED by that print. It rules nothing; no word on any look.
+
+THE READ. THE RULE DID NOT REACH BOTH ENDS. It ran its 40 steps and 161 states. From step 9 the moves stood still at
+5981 -0.7948 mm, 5983 +0.3997, 5950 +0.0454, 5951 0, 5982 0; there 5982 reads 66.4486 (the end 66.33; the placed film 66.3806)
+and 6009 reads 20.6975 (the end 19.90; form C 20.0453; the placed film 19.3068). By the rule's (6) nothing was laid and no form
+was read. The one further form of the lead's B6325 (4) is spent. No make, no draw.
+THE BOUNDS AS THE TOOL FOUND THEM: 5951 and 5982 are each an end of a piece of the sum's rim row: not moved. 5983 (with 27835 at
+its place) stands 0.0803 mm over the rim on form C (placed 0.6544) and might rise 0.3997; 5950 (with 27831) stands 0.4346 on
+form C (placed 0.7216) and might rise 0.0454. 5981 had no closer bound than 0.80.
+
+FORECAST AGAINST READ.
+ (g1) reaches both ends in 12 steps and 80 states or fewer: FELL.
+ (g2) 5981 down 0.05 to 0.50: FELL (0.7948 where it stood). 5951 down: FELL (not moved, a rim end). 5982 down: FELL (not moved,
+      a rim end). 5983 and 5950 up if their bound lets them: they rose to their bounds. I had named the case "if both are held,
+      5981 stands at or near its bound and (g1) may fall"; what I did not forecast is that 5951 and 5982 could not move at all.
+ (g3) to (g7): NOT READ; there is no form.
+ (g8) cost: about 70 s by the clock reads around it (the tool's own last line was not printed, the run ended first); root 0 MB.
+BESIDE, from the same print's line 44: the sum's line() reads on the placed film "fold 27 of 134 over, highest 1.31 mm | line 10
+front 0.074 0.095 | seat 0.114 0.139 | toothpick -2.50 mm" and on form C "fold 0 of 134 over, highest 0.48 mm | line 10 front
+0.074 0.095 | seat 0.114 0.139 | toothpick -2.59 mm". The side-by-side block of the tool was not reached; H1's boxes for the
+placed film and form C were reckoned and not printed.
+WHAT STANDS. The fold stays NOT MET by name (P1: the placed film 27 of 134, highest 1.31 mm, bar 0). Form C stays closed, not
+placed (B6325 (1)). I build no second form and no hand-reckoned form without the lead's word (B6339 (1)).
