@@ -736,7 +736,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seconds = musts.map((r) => safeActionOf(r.action as string).seconds(r.args ?? []));
       const totalSeconds = seconds.reduce((a, b) => a + b, 0);
       const squeeze = totalSeconds > 0 ? runMostSeconds(seconds) / totalSeconds : 1;
-      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
+      // B6070: the squeeze is the game's pace, and the game waits on actions of kind "game" alone (`busyUntil`). A must
+      // of another kind in the run ("take the keys" behind "pull in the pot", when the dealer wins the keys' hand)
+      // keeps its own seconds, so it plays its written length and its marks fall where they are written. The
+      // actions of the game in the run are squeezed as before: same squeeze, same sum.
+      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(safeActionOf(r.action as string).kind === "game" ? seconds[i] * squeeze : seconds[i], ctx) }));
       // THE ROWS WHOLE: inside the built row of an action the game ordered, a new order does not cut it. It
       // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
       // And an order that waits there is never thrown away by a later one: what waited goes first.
