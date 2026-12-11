@@ -96,3 +96,8 @@ Nothing is pushed to agent/mouth-inside, placed, named or offered. bcbbbe7c cann
       the seat's px, on my reader's columns, which are from his face's front. Read again from the seat's eye (b6148/a13.out): in the laugh bcbbbe7c's lip
       edge stands 3 to 9 px lower than the tip's (8.0 in the middle) on all 31 columns of page x 882 to 912; skin's share of the box 0.84 against 0.29.
       Whether that is what z2 saw: UNKNOWN.
+   PUT ON 3:49:48 AM MT Dec 11 (clock read), by files (b6148/a14.out, a15.out, a15b.out; pages a14, a15). Line 16 stays RED, mine; nothing here closes a line.
+      The 26 dark px above the outline on bcbbbe7c's film: 13 are the lip's skin, 13 the tooth's top row, 1 px from the lip's edge. My ends paint lays
+      a gain of 0.476 to 0.665 on those 13; the lit px next under each carries the same gain, so the key does not tell the two rows apart.
+      The row's end columns, which hold no lit px: page x 774 is half tooth at most, gain 0.531; page x 905 is whole tooth at 15 px of 16, gain 0.450.
+      Whether the key alone keeps them unlit: UNKNOWN; no draw without it is granted. Lighter stops stay on paper: both end bars are the lead's.

@@ -1,0 +1,35 @@
+a15 PAGE. Written 3:49:32 AM MT Dec 11 (clock read). Files alone; no draw, no make, no bar, no test, no paint key changed.
+MEASURED: python3 -B a15.py > a15.out; python3 -B a15b.py > a15b.out (b6148/). Words, forecasts and tools pushed first (9a8df0bc, 686541d8, 8c072fee).
+The film is bcbbbe7c's; the key is teethEndsShade.film of bcbbbe7c's fit; the eye is his face's front, the page's; the laugh's peak.
+The Lum numbers are the page's own, from c101.out, the one granted draw. Its words in the test: dark is Lum under 70, lit is Lum 90 or more.
+
+RED FIRST: film row 13 stays RED, mine. This page closes nothing and makes nothing. One forecast MISSED by 0.005.
+
+P1 The check. At all 20 px the places my triangles cover are the places a14 counted as upper teeth (4, 2, 2, 1, 0, 0, 4, 0 of 4 and 4 at each of the 13).
+P2 The 13 tooth px next above the outline. The gain my key lays there:
+   left, page x 776 to 784: 0.551 rising to 0.665. The page's Lum at those px: 50, 50, 50, 51, 51, 53, 54, 57, 59.
+   right, page x 898, 899, 900, 902: 0.524 falling to 0.476. The page's Lum: 66, 54, 47, 40.
+   So at every one of the 13 my key takes a third to a half of the tooth's paint off. None reads 0.90 or more.
+P3 The key does not tell that row from the row under it. The gain hangs on the place along the row alone, so the px next under each of the 13, the
+   column's first lit px (Lum 90 or more by c101.out), carries the same gain. Something else sets the top row at about half the row under it. What: UNKNOWN.
+   The room of my check is 1 px, so the lip's edge may stand on those px in the page's draw.
+P4 A RECKONING, NOT MEASURED. If a px's Lum falls in step with the gain (not read: neither the paint's colour space nor the lamps), the 9 at the left
+   would read 84 to 90 with no key: not dark by the test's 70, and 8 of 9 not lit by its 90. The 4 at the right would read 127, 106, 94 and 84.
+   That is a forecast for a make that is not opened (P7).
+P5 The row's two end columns, down the outline's run (a15b). c101.out: neither holds a lit px.
+   page x 774, y 535 to 545: upper teeth at 2 of 4 places at 8 px, 1 of 4 at one, 0 at two; no px is whole tooth. Gain 0.531 to 0.532, the key's last left stop.
+   page x 905, y 534 to 549: upper teeth at all 4 places at 15 px of 16. Gain 0.450 to 0.454, the key's last right stop.
+   So at the right end a whole column of tooth stands under the key's deepest stop and no px of it is lit. At the left end half the px is tooth at most.
+P6 What this takes off the UNKNOWN list, and what it leaves. "What stands at the 26 px above the outline": 13 skin, 13 tooth's top row (a14).
+   "Why the row's end columns hold no lit px": by files my key's deepest stops stand on both, and the left is half tooth at most. Whether the key alone
+   carries it stays UNKNOWN: that asks a draw without the key, and I hold no grant for one. The tip's end columns were not printed: UNKNOWN.
+P7 NO MAKE. Lighter stops are the only thing of mine these numbers point at. Lighter left stops would turn the page's left reading (0.827) red under the
+   old 0.84; the page's right reading (0.701) stands 0.019 under the old 0.72, and lighter right stops lift it toward that bar and over. Both bars are the lead's. On paper.
+
+FORECASTS
+- a15, left 0.53 to 0.66: MISSED at the top by 0.005 (0.665). Rising toward the middle: held.
+- a15, right 0.45 to 0.56: held (0.476 to 0.524). x 774 0.53 to 0.56: held (0.532). x 905 0.45 to 0.48: held (0.450 to 0.453). None at 0.90 or more: held.
+- a15b, x 774 at 2 of 4 or fewer, gain 0.53 to 0.54: held. x 905 whole tooth at 13 px or more, gain 0.45 to 0.46: held (15).
+
+UNKNOWN: what sets the top row dark beside the row under it; whether the page drew tooth or lip there; whether the key alone keeps the end columns unlit;
+the tip's end columns; whether Lum falls in step with the gain; what a lamp or a graphics card does.
