@@ -1,0 +1,14 @@
+Line 4, the far dots, rough, the old base's own file 695d329a: the 10 px and the 3 px of dots15.out, sample by sample. Written at 8:47:36 PM MT Dec 10,
+before any number of it. A print with NO bar. No make, no draw, no bar moved. Nothing carried, placed or named. No road is named.
+WHAT IS READ (t2_dots16.py; samples y turned over alone; every corner on the source's 1/16 px grid, the source's rule of cover):
+ for each of the 10 px the still shows and the rule does not foretell, and each of the 3 px the rule foretells and the still does not show,
+ at each of its four samples:
+ (i) every triangle the flat-colour still draws that covers the sample on the grid: of the head (all-skin triangles on both faces, as
+     maskhead.py draws them; the others where they face the eye) and of the two rows of teeth;
+ (ii) which of them is nearest by the depth truly at the sample, and which by the depth read at the sample's place turned over in x;
+ (iii) whether no all-skin triangle covers the sample on the grid (then the sample is the opening's on the grid, and my files' "plain skin"
+     was wrong there by less than the grid's step).
+ The px is then told in one line: at how many of its four samples a triangle of the piece or of the teeth is nearest by the turned read,
+ against EVERY covering triangle and not the owning skin triangle alone (dots13's and dots15's rule read the owner alone).
+WHY: to say whether the 10 and the 3 are my laying's edge, or a second skin triangle over the sample, or neither.
+TRUST: the same as dots15's. A print; it moves no count of dots15.
