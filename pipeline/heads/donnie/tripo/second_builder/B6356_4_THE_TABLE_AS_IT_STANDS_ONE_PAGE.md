@@ -48,6 +48,15 @@ points to a block at its foot. Nothing is built.
     mailed "lining first". True of rough (107 of 136 dark px). On
     film the head's own lining and the head file's draw gums tie
     at 14 px each of 34; the skin with paint holds 6.
+12. Added 1:08 PM MT, on B6456 (5): the 6 rows' px by kind
+    was run at 12:55 PM with no forecast written, before the order
+    asked for one pushed first. None is written after the number.
+    The read is of a record on FITTED files and calls nothing MET.
+    Each row's dark px: film gl right 34, gl left 34, ss right 34,
+    ss left 35; rough gl left 21, ss left 21; sum 179, every one
+    the fitted mouth's piece 5, the head's skin 0.
+13. B6456 (2) takes "13 weights not 0" from my 12:54 PM mail. It is
+    12 (item 10).
 
 ## The 169 rows red by value on the standing folder
 
