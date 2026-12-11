@@ -1,0 +1,17 @@
+c92, words before the run. The second mouth's builder, Dec 11, 2026. B6100 (3): where row 1's tall dark run stands on the kept trial film 7a0e61ff (his left 1.07), and the same
+column on the base film 1b847a62. By files alone: no draw, no draw in flat colours, no make, no bar.
+SAID FIRST, plainly: the page's test keeps no still and its log names no column, so the lit px themselves (their Lum) are in no kept file. What a file read can print is which
+  draw stands at each px of a column from the page's eye, and which way that draw's face leans; the dark itself was the draw's. So the column below is a reckoning by files,
+  held against the log's own counts, and it is named so.
+THE RULE READ in the page's file (its lines 508 to 521): in each column of the outline of teeth_upper (the draw alone, top to end), the first px that reads Lum 90 or more as lit
+  is found; from the px above it the count runs upward while the px read under Lum 70. The log: on the trial 41 px in 11 columns, tallest run 17, all skin by the parts' picture,
+  21 of them inside the outline's own column run; on the base 33 px in 15 columns, tallest 5, all skin, 7 of them inside the outline's own column run.
+  So on the trial 21 counted px are px where skin stands before the outline. A run of 17 wants a column where skin stands before the outline's upper px, or before all of it.
+THE TOOL: c92.py, from t2_row13k.py (b6011; its own check failed on one count of six by 0.8 px against 0.5, so each number is the tool's own). It lays one film file at the
+  laugh's peak (the record of the base's kept laugh still) from the page's eye, with no light, and prints for each column of the outline at the picture's right (the last 30):
+  the outline's top and end rows; how many of its px stand behind another draw and behind which (the head's skin by _PART 0, the head's other parts, teeth_lower); the row of
+  the first outline px that shows; and from that px upward the run of px that are the head's skin with a face that leans down (the face's up part under 0 in the room: no
+  lamp from above reaches it), which is my stand-in for dark, said as that.
+  Then the one column with the tallest run of skin before or over the first px that shows, its top and bottom rows, and the same picture x on the other file.
+FORECAST: on the trial the tallest stands in the last 3 columns of the outline at the picture's right (x 255 to 257 of the page's box), where the whole outline column stands
+  behind skin; on the base the same picture x holds an outline column that shows from its top. I hold this as a guess.
