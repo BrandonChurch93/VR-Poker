@@ -132,8 +132,61 @@ alone, within 0.020 W of a row); its last two points, which set them beside the 
   not a part laid on the cuff. The row stays red by name: ours stand 0.06 to 0.12 over the copies by the tool.
 - The page read named at 9:04 PM (the normal sheet laid flat; the thread's colour laid at the cloth's) is not drawn:
   the sheets answer it without a draw.
-- A second slip, said here: the parts of each hem's line taken at 17:40 (the tool's F0 and F1) were kept in no file.
+- [MENDED 21:13 MT: the parts are found again, see the next section.] A second slip, said here: the parts of each hem's line taken at 17:40 (the tool's F0 and F1) were kept in no file.
   On the right cuff of rough the nearest part found, 0.60 to 0.85, gives 1,820 px and 1.028 where 1,816 px and 1.033
   are recorded. The 17:40 print therefore cannot be made again to the last px from a record.
 
 No trial is offered. No bar is moved.
+
+## The cloth by the rows with the thread left out, in the stills and on the copies, added 21:13 MT (cloth_rows.py; no draw)
+
+The stills are ours' frame 400 as it stands at ad2d9f1e (kept in /tmp) and /tmp copies of the approved pictures; the
+approved files are not opened. A read: no bar is called MET by it and none moves.
+
+Control first. The parts of the eight hem lines taken at 17:40 were found again (`cloth_rows.py find`, steps of
+0.01; `t_cr_find.txt`) and are now kept in `parts_taken.txt`. With them all eight recorded prints come back to the
+last px and the third place: box px, edge, rows, T1 by the box, and the span's cloth over the box's.
+
+A px is thread when its red less blue lies over the half way between the box's cloth and the box's thread; the
+cloth is the rest. Prints: `t_cloth_rows.txt` (line by line), `t_cr_sum.txt`.
+
+| cuff | the tool's measure (control = recorded) | the thread left out | the cloth between the rows, clear of both | thread's share, box and span |
+|---|---|---|---|---|
+| copy H3, cards | 0.921 | 0.903 | 1.030 | 0.096, 0.151 |
+| copy H3, ring | 0.935 | 0.920 | 1.029 | 0.096, 0.150 |
+| copy H4, lighter | 0.945 | 0.932 | 1.016 | 0.109, 0.171 |
+| copy H5, right | 0.961 | 0.952 | 0.977 | 0.152, 0.231 |
+| ours rough right | 1.033 | 0.998 | 1.002 | 0.096, 0.152 |
+| ours rough left | 1.025 | 0.992 | 0.998 | 0.088, 0.137 |
+| ours film right | 1.043 | 1.004 | 0.999 | 0.100, 0.158 |
+| ours film left | 1.045 | 1.000 | 0.984 | 0.097, 0.153 |
+
+Line by line, 1 px a line from the seen edge inward, the cloth over the box's cloth:
+
+| cuff | lowest line by the first row, by the second | where, from the row's line | lines in a run under 0.95, first and second row |
+|---|---|---|---|
+| copy H3, cards | 0.59, 0.70 | +1, -1 px | 11 and 10 px (0.034, 0.031 W) |
+| copy H3, ring | 0.69, 0.69 | -2, 0 px | 11 and 10 px (0.035, 0.032 W) |
+| copy H4, lighter | 0.75, 0.75 | 0, +1 px | 12 and 9 px (0.038, 0.029 W) |
+| copy H5, right | 0.72, 0.81 | -1, -1 px | 5 and 6 px (0.017, 0.021 W) |
+| ours rough right | 0.90, 0.94 | +3, +1 px | 1 and 3 px (0.004, 0.013 W) |
+| ours rough left | 0.90, 0.91 | +5, -1 px | 2 and 2 px (0.009, 0.009 W) |
+| ours film right | 0.91, 0.95 | +4, -2 px | 1 and 0 px |
+| ours film left | 0.93, 0.95 | +5, +5 px | 2 and 0 px |
+
+- Ours, in the stills as on the sheets: the cloth by the rows is level with the box's, 0.992 to 1.004 with the thread
+  left out. The 1.025 to 1.045 of the tool is its own lift (0.033 to 0.045 on these four). The cause that stood
+  UNKNOWN is the measure.
+- The copies' cloth in the span lies 0.903 to 0.952 of their box's with the thread left out, lower than the tool
+  reads it (0.921 to 0.961), by 0.009 to 0.018.
+- Where the copies' dark lies: not in the cloth between the rows (0.977 to 1.030 there), but in a run of lines
+  through each row, lowest within 2 px of the row's own line: 0.59 to 0.81, and under 0.95 over 0.017 to 0.038 W
+  (5 to 12 px; 1.2 to 2.6 mm as seen across the cuff at 69 mm a W).
+- Ours hold no such run: lowest 0.90 to 0.95, 1 to 5 px off the row, and under 0.95 over 0 to 3 px. On the row's own
+  line ours' cloth reads 0.93 to 1.16; the copies' 0.61 to 0.82 on H3 and H4 (H5 0.91 and 1.03, its dark lying 1 to
+  2 px to the hem's side of each row).
+- This lies with what is recorded of the trough and of the row's form (the darkest tenth along a row 0.87 to 1.19
+  against 0.53 to 0.81; by file nothing dark is laid in a gap between stitches, and the trough is laid outside the
+  thread's band). It adds the width and the place with the thread left out.
+
+No trial is offered. No bar is moved. (TR1) to (TR7) stay withdrawn.

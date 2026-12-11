@@ -1,0 +1,9 @@
+copy H3 third cuff (cards) (recorded: box 9147 px, tight over box 0.921): 0.08 to 0.72 gives 9147 px, 0.921; 0.10 to 0.74 gives 9145 px, 0.920; 0.11 to 0.75 gives 9143 px, 0.920; 0.09 to 0.73 gives 9150 px, 0.929
+copy H3 second cuff (ring) (recorded: box 9423 px, tight over box 0.935): 0.08 to 0.74 gives 9423 px, 0.935; 0.09 to 0.75 gives 9414 px, 0.937; 0.05 to 0.71 gives 9409 px, 0.937; 0.07 to 0.73 gives 9408 px, 0.937
+copy H4 third cuff (lighter) (recorded: box 10402 px, tight over box 0.945): 0.14 to 0.80 gives 10402 px, 0.945; 0.13 to 0.79 gives 10402 px, 0.953; 0.15 to 0.81 gives 10401 px, 0.953; 0.05 to 0.64 gives 10353 px, 0.937
+copy H5 right cuff (recorded: box 5367 px, tight over box 0.961): 0.45 to 0.95 gives 5367 px, 0.961; 0.43 to 0.93 gives 5366 px, 0.961; 0.46 to 0.96 gives 5368 px, 0.961; 0.44 to 0.94 gives 5367 px, 0.959
+ours rough right 400 (recorded: box 1816 px, tight over box 1.033): 0.61 to 0.86 gives 1816 px, 1.033; 0.60 to 0.85 gives 1820 px, 1.028; 0.66 to 0.87 gives 1844 px, 1.013; 0.67 to 0.87 gives 1769 px, 1.013
+ours rough left 400 (recorded: box 2827 px, tight over box 1.025): 0.60 to 0.85 gives 2827 px, 1.025; 0.59 to 0.84 gives 2827 px, 1.029; 0.61 to 0.86 gives 2827 px, 1.030; 0.62 to 0.87 gives 2827 px, 1.030
+ours film right 400 (recorded: box 1818 px, tight over box 1.043): 0.61 to 0.86 gives 1818 px, 1.043; 0.56 to 0.78 gives 1803 px, 1.043; 0.57 to 0.79 gives 1801 px, 1.043; 0.58 to 0.80 gives 1801 px, 1.043
+ours film left 400 (recorded: box 2705 px, tight over box 1.045): 0.60 to 0.85 gives 2705 px, 1.045; 0.58 to 0.83 gives 2704 px, 1.047; 0.63 to 0.88 gives 2703 px, 1.041; 0.61 to 0.86 gives 2704 px, 1.038
+done

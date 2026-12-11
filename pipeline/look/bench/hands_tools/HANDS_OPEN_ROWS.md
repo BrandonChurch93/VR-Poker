@@ -606,3 +606,12 @@ Four rows carried since the morning, by file read and the records alone (nothing
   inside the first. So "thread close by the rows" on ours is the measure's own lift, not a part laid on the cuff;
   the row stays red by name against the copies' 0.921 to 0.961. The parts of the hem lines taken at 17:40 were kept
   in no file (a second slip): the nearest found gives 1.028 where 1.033 is recorded.
+
+## Added 21:13 MT (no row above is taken away)
+
+- The parts of the eight hem lines taken at 17:40 are found again and kept (thread_read/parts_taken.txt); all eight
+  recorded prints come back to the last px. The slip named in the section before this one is mended.
+- Thread close by the rows, and the trough (both red by name), with the thread left out (cloth_rows.py; stills and
+  /tmp copies, no draw): ours' cloth in the span 0.992 to 1.004 of the box's, the copies' 0.903 to 0.952. The copies'
+  dark is a run of lines through each row, lowest 0.59 to 0.81 within 2 px of the row's line, under 0.95 over 0.017
+  to 0.038 W; ours' lowest 0.90 to 0.95, 1 to 5 px off the row, under 0.95 over 0 to 3 px (0 to 0.013 W).
