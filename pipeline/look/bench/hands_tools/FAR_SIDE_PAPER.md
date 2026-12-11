@@ -95,3 +95,15 @@ The forecast below was written after the file read and before any build; there i
   flare against the right's 742 mm, and 300 mm over the felt: whether the arm as it is reckoned reaches that
   far with the lean's and REACH flags off, UNKNOWN (not read). (iii) Who picks the hand: not the scripted
   source. The shop's own left-hand starts say more than this sum; that count is asked of the lead.
+
+## WHETHER THE ARM REACHES THE FLARE'S PLACE, BY FILE AND BY SUM, 08:53 MT (the UNKNOWN (ii) above)
+- sleeve.ts 24-25: the upper arm is 0.30 m and the forearm 0.26 m, 0.56 m from shoulder to wrist. sleeve.ts
+  218-220: a wrist at or past that from the shoulder is not held back; the elbow is then laid "by the seat"
+  (the page's words: the player leans). So BY FILE the arm's length stops no hand of the scripted source: it
+  changes only where the sleeve's elbow is laid.
+- BY SUM for the flare at (0.25, 0.16), the wrist taken 105 mm short of the thing along the fingers and 240 mm
+  under the shoulder (both rough, from the grip's numbers above): the RIGHT wrist stands about 680 mm from its
+  shoulder, 120 mm past the arm; the LEFT about 800 mm, 240 mm past it.
+- So both hands' grasps of the flare are past the arm's two bones already; the left twice as far past as the
+  right. What the sleeve then shows on the page, with the lean's flag off: not read, not judged, UNKNOWN.
+  This weighs against (FS1) as a picture, not as a push: the sum of the push above stands.
