@@ -1,0 +1,25 @@
+c103, WORDS AND FORECAST, written 5:37:54 AM MT Dec 11 (clock read). ON PAPER. NOT OPENED. This draw runs only at the lead's word; B6172 (6)
+gave one draw and c102 used it.
+WHAT IT WOULD BE: the one px-by-px film draw as c102 (the base film /tmp/s113/base.film.glb, the laid copy in /tmp/lay, one process,
+  about 630 to 659 s, about 146 MB of disk at its lowest; c102's lowest disk 3,187 MB). The laid copy is c102's with print lines added
+  by c103.build.py: lists, pushes, fields and console.logs only. No rule, bar, cut or count of the test changes. The test file is not
+  opened for writing. Nothing is made; no knob is stepped; nothing is placed.
+WHAT IT WOULD PRINT, no bar:
+  (i) the hold: for each px of row 16's line (7 on the base film) and each px of row 15's two boxes that the test's code reads as
+      skin (22 and 33 on the base film), the three channels of the parts' picture and Lum as lit.
+  (ii) the peak: the outline's columns, band heights and band lights at the cut of 127 and at 194 of the flat white picture
+      (194.3 is half a px of tooth by c102ladder2.out), side by side.
+HOW IT WOULD BE READ: python3 /tmp/l99/c103read.py <log>: the split of 16 samples among the eight flat colours nearest each px, with
+  how many splits give that sum and the least and most samples of skin and of the mouth's piece among them. With three channels and
+  no outline Lum a sum can be given by more than one split; the tool prints that as it is.
+THE CHECKS, seen first: (1) the 16 rows print as c102's did: 8 failed, 8 passed, 0 differ; if a row differs, I say so first and lean
+  on nothing. (2) flat white through the grade prints 239 219 219 within 1. (3) the line at cut 127 prints 132 columns, x 774 to 905,
+  2,379 px, as the base print did.
+FORECAST, before any print:
+  F1 the hold's line: 7 px; at least 1 of the 7 holds a sample that is not skin. If all 7 are skin 16 of 16, row 16's green stands by
+     number and my doubt of Mail 439 falls.
+  F2 the boxes' 55 px read as skin: at least 5 hold a sample of the mouth's piece in every split.
+  F3 the cuts: 132 columns at 127 and 130 at 194 (x 775 to 904); 150 to 320 px fewer at 194; each band's height 0.8 to 2.0 px lower;
+     the left and right sixths over the middle third move by under 0.03 from 0.756 and 0.805; each band's light 2 to 12 Lum higher.
+  F4 time 630 to 665 s; lowest disk 3,180 to 3,195 MB; memory peak under 200 MB.
+WHAT IT CANNOT SAY: which rule is right; what the copy would read by either cut; why any px is dark. It moves no row.
