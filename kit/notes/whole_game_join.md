@@ -6717,3 +6717,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - My misses: F3 (backing forecast as largest), F2 in read two, F4 in read one, F6 (rough under 30 ms).
 - Third reader, STATED by him: turns 13 to 16 on tip 0743e0b4: headset 8 of 8 each turn; B4478, B4561 green; rough reload green (4.87, 4.78, 4.78, 4.86 s); film reload red by name (62.92, 63.12, 64.47, 61.63 s). Rough reload 22 readings = 18 green, 4 red (turns 1, 6, 9, 10). No red off the list. None called MET.
 - The tip back 11:03:07 AM MT: head 0743e0b4, status 0, lobbyStill false; disk 1,889 MB. I hold the tip and lay nothing.
+
+### 11:55:25 AM MT Dec 11: B6359, the rough hold read on the tip; way 3 as a scratch trial; mails (1834) to (1837)
+- Clock read in its own step. Disk 1,821 MB, floor 1,500, MEASURED. Print: kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt (sections B6359).
+- B6359 (2), MEASURED on the tip 0743e0b4 built plain, rough once: the hold stands, turn 2 after the press 4,783.5 ms, 4,667.9 ms in one getProgramParameter call begun 6.95 s after the press; its program a MeshBasicMaterial (USE_MAP USE_COLOR USE_SHADOWMAP) linked before the press. My miss: (1833) named it "a program linked again"; it is not. The third reader's rough row: its window is about 2.0 s to 6.5-7.3 s after the press; cause of his 4 reds stays UNKNOWN.
+- B6359 (3), way 3: trial T e62c57801145d2cc9929d5d0af30f81d16bf11eb (scratch/whole-game-w3-round-face-kept; src/ui/cards.ts, src/ui/lettering/lettering.ts), read branch R ae7bd3c8dbd0bc06aa2a604fa8ed398c2d5284ed (scratch/whole-game-w3-read-on-m2). Both scratch, named and offered to no one.
+- MEASURED: tsc exit 0; byte test 678 of 678 cards equal on rough and on film (tip against tip first, 678 of 678); extra 276 of 276 a tier; the plate's turn on R 107.7 and 85.2 ms (base 109.8, 82.8), no change read; 24 files 151 rows 149 green, 2 red both on the list (film reload 63.232 s, rough reload 5.163 s); kept faces 6,831,825 B film, 3,049,728 B rough.
+- My misses: H6 (memory under-forecast), H4 (node gain 12 to 21 %, forecast 25 to 45 %), a clause of H3 on one read, a file named as my tip reading that I had not opened.
+- Third reader, STATED by him (11:31:02 AM): turns 17, 18 on the tip: headset 8 of 8; B4478, B4561 green; rough reload green 4.76, 4.72 s; film reload red by name 61.81, 62.97 s. Rough reload 24 readings = 20 green, 4 red. No red off the list.
+- The tip back 11:53:54 AM MT: head 0743e0b4, status 0, lobbyStill false. I hold the tip and lay nothing.
