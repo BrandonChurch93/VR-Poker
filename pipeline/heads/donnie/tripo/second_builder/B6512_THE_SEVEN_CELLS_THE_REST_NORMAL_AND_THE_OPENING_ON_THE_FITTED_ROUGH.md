@@ -733,3 +733,18 @@ cells, 12 not held, 1 not judged.
 This calls nothing MET or red: the row did not run on the join's
 film, and the reader's peak (jawOpen 0.6, 9 weights) is its own.
 Not read against his records (the reader and row are not his).
+
+## FORECAST: where the raw file's foot points stand in the join's film (2:58 PM MT)
+
+STATED, from no run; the reader (new, foot_points_of_one_file_
+sought_by_rest_place_in_another.py) and this forecast are
+committed before the run. Film; raw e5d84f06 (NOT FITTED) against
+a copy of the join's film db9ba1f1 (FITTED), and the other way.
+- Q1. Of raw e5d84f06's five foot points at the peak, 3 or more
+  have no point of db9ba1f1 within 0.01 mm at rest (points of the
+  head's own mouth, which the fit takes out).
+- Q2. Each of db9ba1f1's five foot points at the peak has a point
+  of raw e5d84f06 within 0.01 mm at rest, and the two stand within
+  0.01 mm of each other at the reader's peak (the same moves).
+(Beside the forecast, MEASURED by tool from the record: the
+reader's peak holds 9 weights, as the block above says.)
