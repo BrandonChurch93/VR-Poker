@@ -243,12 +243,16 @@ describe("each man's own ease on the plus side, pinned (the lead's B1786 (2))", 
     expect(moving((x) => sipShareAt(row, x))).toEqual([7, 8, 9, 10, 11, 12]);
     expect(moving((x) => sipSharePlusAt(row, x, SIP_EASE_PLUS.Vince))).toEqual([3, 4, 5, 6, 7, 8, 9, 10]);
     // His own ease on the minus side (the lead's B2120 (3)): 9 drawn steps ending on the grab; Donnie has none.
-    expect(SIP_EASE_MINUS.Vince).toEqual({ steps: 9, before: 0, rise: [0.03, 0.04, 0.04, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6] });
+    // THE LIST RE-PINNED (the lead's B6036 (5), Dec 10, 2026, scratch: "rewritten to the read now, since b6d9ada6 was made
+    // to write those lists"). THE OLD PIN: 0.03, 0.04, 0.04 and six of 0.89 / 6, the largest step 0.89 / 6 (0.1483),
+    // which stood till b6d9ada6 wrote this list for the clip of bb21df51 (B5762 (3)). The bar is not moved.
+    expect(SIP_EASE_MINUS.Vince).toEqual({ steps: 9, before: 0, rise: [0.0631, 0.0638, 0.0642, 0.0642, 0.146, 0.15, 0.1487, 0.15, 0.15] });
     expect(SIP_EASE_MINUS.Donnie).toBeUndefined();
     expect(moving((x) => sipSharePlusAt(row, x, SIP_EASE_MINUS.Vince))).toEqual([4, 5, 6, 7, 8, 9, 10, 11, 12]);
-    // The share's largest step on that side: 0.89 / 6 (0.1483), so that 20 degrees of the shoulders come off at under 3 a step.
+    // The share's largest step on that side: 0.15 (0.89 / 6, 0.1483, till b6d9ada6), so that 20 degrees of the shoulders come
+    // off at 3.0 a step: at the bar, with no room.
     const steps = Array.from({ length: 13 }, (_, x) => sipSharePlusAt(row, x, SIP_EASE_MINUS.Vince) - (x === 0 ? 0 : sipSharePlusAt(row, x - 1, SIP_EASE_MINUS.Vince)));
-    expect(Math.max(...steps)).toBeCloseTo(0.89 / 6, 12);
+    expect(Math.max(...steps)).toBeCloseTo(0.15, 12);
     // The bar stays 3.0 degrees (B2120 (3)). The line reads it with a room of 1e-9 degrees (the lead's B6029 (4), Dec 10,
     // 2026, scratch): a step is the difference of two running sums of the share, and a list entry of 0.15 exactly
     // reads 0.15000000000000002 so, times 20 3.0000000000000004 (MEASURED 8:33 PM MT on f4ddf42f).
