@@ -4574,3 +4574,53 @@ byte for byte. N2, on the other five the wrists' sum differs and the hold's tick
 have the same ids and the same start ticks on both trees, the talk going by the game and the shop's serve
 and not by the hands' script. N3, if a line does move, it is one that follows the hold, and it moves by
 the hold's lateness and no more.
+
+## 85. As found: the table's group on the three trees, road (b)'s fault, and print N (5:39 AM MT)
+
+**The table's group whole.** MEASURED (`npx vitest run tests/table.`, 89 files, 1,066 rows; json reports
+compared row by row):
+
+| tree | failed | passed | expected fail | seconds | rows that differ from 1c6baf8b |
+|---|---|---|---|---|---|
+| 1c6baf8b | 2 | 1063 | 1 | 1,062 | (itself) |
+| road (a), aa4fa84f | 2 | 1063 | 1 | 1,057 | 0 |
+| both roads, d82ec8e5 | 4 | 1061 | 1 | 1,051 | 2, both passed there and failed here |
+
+- The two red on every tree are the two of section 84 (fansteps and loosesteps, seed 2), whose cause is on
+  the joiner's side: on a scratch merge of 1c6baf8b with 0743e0b4, never committed and taken back,
+  tests/table.loosesteps.test.ts is green alone (207 s). tests/table.fansteps was not run on that merge.
+- The two that turn on both roads, and so by road (b), road (a) turning none:
+  1. tests/table.hand-arrives.test.ts, "nothing a hand meets leaves faster than HAND.pushMostSpeed: a hand
+     that chases the thing, and a hand that sweeps on": "expected 0.00011603814363479613 to be greater than
+     2.8" (line 190). The thing chased is not pushed.
+  2. tests/table.peanutreach.test.ts, "in its seat or not: the bowl set 3 mm from its place takes no push …;
+     set 50 mm and 80 mm from its place … it is pushed more than 20 mm, as any thing": "50 mm from its
+     place: moved by the hand: expected 0 to be greater than 0.02" (line 279). The bowl off its seat is not
+     pushed.
+- 0 failed is said of this group on no tree.
+
+**Road (b)'s fault, STATED.** The lead's words for road (b) are "the push leaves a thing alone while a hand
+is closing on it". My line in pushWith (queries.ts 847 on d6e4e1a5) passes by any thing that is not flat and
+lies within the hands' reach of the pinch point, closing or not. An open hand led into a thing then does not
+push it; the two rows above show it. A narrower road (b), one that asks whether the hand is closing, is not
+built and is not mine to build without the lead's word. Road (b) is on the scratch branch only.
+
+**Sums.** Road (a) alone: never held 0 of 900 starts; bars B1 to B4 met; 0 of 462 rows of the hands' group
+and 0 of 1,066 of the table's differ from 1c6baf8b; the lines' ticks of hand.whole the same byte for byte on
+four seeds. Road (b) alone: rocket 4 and darts 17 of 180 never held, B1 not met; the groups not run on it
+alone. Both: never held 0 of 900; 0 of 462 hands' rows differ; 2 of 1,066 table's rows turn red. Forecast
+R1 MET (2 rows, I said at least 1 and under 20; none in the hands' group), R5's first half MET, R6 MET.
+
+**Print N** (section 84's words; the lead's B6161 (3)). MEASURED (`npx tsx /tmp/fg/lv/cfg/lines2.mts` on
+1c6baf8b and on aa4fa84f): the 38 rows of the talk's lines (id, speaker, start tick) are the same in the
+two prints, line for line; 21 of them start after the asking at tick 381 (seed 1: 3; seed 2: 4; seed 9: 4;
+seed 13: 3; seed 66 left: 3; seed 1987: 4). The hold: seeds 1, 2, 9, 13 right, never held on 1c6baf8b, held
+at ticks 470, 472, 472, 467 on road (a); seed 66 left, held at tick 437 on 1c6baf8b and at 472 on road (a),
+35 ticks later; seed 1987 right, held at tick 415 on both, its rows the same byte for byte. The wrists' sum
+differs on the five and is the same on seed 1987. So in these six starts no line of the talk moves after
+such a take, by 0 ticks. N1 MET, N2 MET, N3 not called on. Its limit: the scripted hand here does nothing
+after the take but hold, and the made-up player plays no hand of cards; a night where his own later moves
+come 51 ticks late and the game waits on them is not in this print, and what its lines do is UNKNOWN.
+
+**Whose word carries what.** The mail on road (a) goes from me to the hands' builder (B6132 (6)); what I
+would mail the first table's builder on road (b) goes to the lead, for him to pass or not (B6179 (3)).
