@@ -125,6 +125,18 @@ const WAS: Record<number, string> = {
   2: "Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most",
   1987: "Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most",
 };
+/**
+ * THE PIN PARTED FROM THE NOT MET ROW'S STRING AND RE-PINNED (the lead's B6036 (5), (6), Dec 10, 2026; scratch):
+ * "rewritten to the read now"; "the old pin and its commit stay in the row's own words"; "no NOT MET line touched".
+ * The NOT MET row keeps `WAS`, which is what the line reads (the joined tip 0743e0b4 reads it, MEASURED Dec 10).
+ * The plain row beside it holds what this tree reads. THE MOVER: bb21df51, Vince's sips on an 18-step way home
+ * (B5749 (2)); the count was not what that commit was made for, and why it moved is NOT TRACED. Vince's whole asks
+ * a sum 4.65 -> 4.53 (seed 2) and 4.96 -> 4.75 (seed 1987); the most in one sum and Donnie's numbers the same.
+ */
+const NOW: Record<number, string> = {
+  2: "Vince 4.53 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most",
+  1987: "Vince 4.75 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most",
+};
 const said = (x: Read): string => MEN.map((who) => `${who} ${(x.whole[who]! / Math.max(1, x.sums[who]!)).toFixed(2)} a sum, ${x.most[who]} at the most`).join("; ");
 
 describe("B3525 (1), B3539 (1): what a sum of Vince's and of Donnie's drawn head asks of the face player, the game's own readers alone", () => {
@@ -135,9 +147,9 @@ describe("B3525 (1), B3539 (1): what a sum of Vince's and of Donnie's drawn head
       expect(x.sums.Donnie).toBeGreaterThan(100);
       expect(x.twice).toBe(0);
     }, 300000);
-    it(`night.first seed ${seed}, ${TICKS} ticks: the read is made, and its counts are the ones the row below says (${WAS[seed]})`, async () => {
+    it(`night.first seed ${seed}, ${TICKS} ticks: the read is made, and its counts are the ones pinned (${NOW[seed]}; re-pinned by B6036 (5) to the read after bb21df51; before bb21df51, and on the line as the row below says: ${WAS[seed]})`, async () => {
       const x = await readOf(seed);
-      expect(said(x)).toBe(WAS[seed]);
+      expect(said(x)).toBe(NOW[seed]);
     }, 300000);
     it.fails(`NOT MET (B3525 (1), B3539 (1)): night.first seed ${seed}: no sum of Vince's head asks the whole face and no sum of Donnie's asks it more than once (read on the line: ${WAS[seed]})`, async () => {
       const x = await readOf(seed);
