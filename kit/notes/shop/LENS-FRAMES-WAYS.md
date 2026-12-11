@@ -4296,7 +4296,9 @@ read at 1c6baf8b):
   src/core/config.ts line 3 imports that file into the page's build, and lines 13 and 14 make the clock's
   numbers from it.
 - The page's clock: src/capture/api.ts line 166, `clockNumbers()` with nothing handed in. The page's night:
-  line 251, `startNight` with no config, so src/capture/worldtake.ts line 227 takes the same file.
+  line 251, `startNight` with no config, so src/capture/worldtake.ts line 88 (startNight's own) takes the
+  same file. (Set right after the push of a44964b9: I had written line 227, which is makeWorldTake's, the
+  written take's; it reads the same way.)
 - The live step: src/capture/api.ts line 491 is the loop the renderer calls for each drawn frame (line
   599); line 521 gives the engine the real milliseconds since the frame before; src/core/engine.ts line 103
   and src/core/tick.ts lines 46 to 57 step the whole ticks owed at 1000 / tickHz milliseconds a tick, at
