@@ -1,0 +1,20 @@
+line_height_panel.print.txt: the print of line_height_panel.py: line_height.py's two numbers on the copy the bars name at its own px (F2's rest panel, not brought down; numbers alone, no px of it); it rules nothing, HAS NO BAR and moves none. No line of the tool's output is cut. No word is said on how a picture reads to the eye.
+written 5:17:46 PM MT, Dec 10, 2026, by /root/vince_head_second; tool and helper pushed to scratch before the run; the helper's own lines, whole, joined by ' | ':
+   / 1709 MB free | /dev/shm 3896 MB free | mem avail 7110 MB | cut exit 0 | copies left under /dev/shm/vh_f2u: 0 | copies outside the game's tree and the clone's own folder: 0 | 0 |      15 OK
+   the tool's done-file: exit 0 5:17:35 PM; stderr 0 B; lines of output 5
+BESIDE IT, from line_height.print.txt, its own lines whole:
+     the fifth make's rough  P10  | 4.5 | 4.5 ; 0.04
+     the fifth make's rough  P00  | 5.0 | 5.0 ; 0.03
+     the fifth make's rough  C    | 4.0 | 3.5 ; 0.04
+     the fifth make's rough  P20  | 4.0 | 4.0 ; 0.04
+     the fifth make's rough  B25  | 4.0 | 4.0 ; 0.03
+     the fifth make's rough  B00  | 4.5 | 4.5 ; 0.04
+     the fifth make's rough  bare | 5.0 | 5.0 ; 0.03
+     the copy                     | 2.0 | 1.0 ; 0.44
+WHAT THIS DOES NOT SAY: the two marks are no bars and were ruled by no one; the rows of record stand as mailed.
+===== THE TOOL'S OUTPUT, WHOLE
+line_height_panel.py: the panel 1200 x 896 px at its own px; 97 panel columns x 530..626; the line's row y 570 (seat row 14.6 of the 28)
+   L at the line's px as a share of the skin's: least 0.09, middle 0.32, greatest 0.42
+   MARK H (half way)      in panel px: middle 5.0, least 3, greatest 11 | the middle in seat px (by 3.450): 1.45; the greatest in seat px: 3.19; columns of height 0: 0 of 97
+   MARK S (half the skin) in panel px: middle 3.0, least 2, greatest 4 | the middle in seat px (by 3.450): 0.87; the greatest in seat px: 1.16; columns of height 0: 0 of 97
+ended; peak memory 93 MB
