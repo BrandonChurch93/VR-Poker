@@ -1,0 +1,70 @@
+line_paint_5.sheet.plan.txt -- the blind sheet of the trial "line paint 5" (the fifth and last make of the line's paint, the set K4, rough alone),
+ruled by the lead's B5993 (3) and (4), 5:01 PM MT, Dec 10, 2026: THE ROWS' LIST AND WHAT EACH ROW IS FOR, WITH NO SIDE IN IT, THE LOT'S RULE, THE
+SEED UNDER SEAL AND THE WORDS ASKED OF THE READERS. Written by /root/vince_head_second, clock read 5:05:13 PM MT, before the sheet's tool exists and
+before the sheet is made. Nothing is placed, named or laid; nothing is said to the faces' owner or the joiner.
+
+WHAT THE SHEET HOLDS (B5993 (3) (a) to (e)): ONE PNG. ROUGH ALONE (film's file is unchanged, so there is no film row). TWO cells a row, left and
+right, each 480 x 300 px cut at drawn size (no scaling anywhere) from a 1280 x 720 still: the placed pair's held still against the made pair's still
+of the same state and the same view, THE SAME BOX IN BOTH CELLS. No still is drawn for the sheet. No copy of an approved picture is in the PNG or
+in any commit, and none is read by the tool. On the sheet: the rows' numbers and nothing else.
+
+THE STILLS (all held; none left out for want of a still):
+   the placed pair (85a2bb58):  the join's rest /tmp/vh/joinrest/L_C_rough; the bare rest, the laugh's peak and the spoken frame
+                                /tmp/vh/normals/draw1_rough_placed; the smile /tmp/vh/linepaint4/S_rough_placed
+   the made pair (the fifth make): the join's rest /tmp/vh/linepaint5/J_C_rough; the bare rest, the laugh's peak and the spoken frame
+                                /tmp/vh/linepaint5/B_rough; the smile /tmp/vh/linepaint5/S_rough
+   files: vince_rough_<close|seat>_<rest|laugh|speak_t14|smile>.png. Close is the 13.3 degree view, seat is seat 1's eye (70 degrees).
+
+THE TEN PAIRS, in the tool's fixed order, and what each is for (the box is x0, y0, x1, y1 in the still, the far ends not counted):
+    1  close, the join's rest    box 340,327,820,627   the rest face as the joined tree lays it (the state of bar (1), R1 at 0.51), near
+    2  close, the bare rest      box 340,327,820,627   the rest face with the page's own rest weights, near
+    3  close, the laugh's peak   box 272,358,752,658   the line C6.21 at its peak, the mouth open, near
+    4  close, the smile          box 305,300,785,600   the drawer's smile, near
+    5  close, the spoken frame   box 342,348,822,648   the line C6.07 at tick 14, near
+    6  seat, the join's rest     box 400,216,880,516   as 1, from the seat: the size at which the game shows him (the lead's B5066)
+    7  seat, the bare rest       box 400,216,880,516   as 2, from the seat
+    8  seat, the laugh's peak    box 400,216,880,516   as 3, from the seat
+    9  seat, the smile           box 400,216,880,516   as 4, from the seat
+   10  seat, the spoken frame    box 400,216,880,516   as 5, from the seat
+   The boxes of 1, 2, 3, 5 and of all the seat rows are the boxes of my last sheet (under_lip_normals_sheet_2); the smile's close box is new: its
+   middle (545, 450) is the middle of the span of the px that differ there by lp_px.py (x 395..694, y 392..506), written before any cell is cut.
+   The tool stops if the two cells of any of the ten are px for px one picture (then that kind is no pair, and I mail the lead before any sheet).
+TWO CONTROL ROWS (B5993 (3) (d)), twelve rows in all:
+   the NULL row: one kind of the ten, one build, the same picture in both cells px for px. For: does a reader call two same pictures the same.
+   the CHANGED row: one pair of the ten shown again with its sides changed. For: does a reader's answer follow the picture and not the side.
+The ladder steps P10, P00, P20, B25 and B00 are bars' poses and are not on the sheet.
+
+THE SEED, UNDER SEAL: 32 hex characters from os.urandom, drawn ONCE, written outside the tree before this file and read by no one's eye.
+sha256 of the seed's text (32 ASCII characters, no line end): 3070f78b05506dd42ce7d561684cc189c601f3f058d498fac6af1188d1503609
+The seed is not pushed: the seed and the rule give the key, and a sheet's key is never pushed. It goes to /root alone with the key.
+The tool stops if the seed it is given does not have this sha256.
+
+THE LOT'S RULE (every lot from the seed alone; the lot is drawn ONCE and written to the key file BEFORE the sheet is laid; no lot is drawn again
+for any reason; it is the rule of my last sheet with "middle" read as "left"):
+ - The bytes: block i is sha256 of the text "<seed>:<i>" for i = 0, 1, 2, ...; the blocks' bytes are used in order, one at a time.
+ - A lot among n: take the next byte b; if b < 256 - (256 mod n) the lot is b mod n; else take the next byte.
+ - A shuffle of a list: for i from its last place down to 1: j = a lot among i + 1; places i and j change.
+ - 1. The pairs are the ten kinds in the fixed order above: P = 10.
+ - 2. The made pair stands LEFT in P / 2 = 5 of the pairs and RIGHT in 5 (P is even: no lot here).
+ - 3. A list of 5 "make" followed by 5 "placed" is shuffled; its entries are the left cell's build of the pairs in their fixed order; the right
+      cell holds the other build.
+ - 4. The changed row: the pair at a lot among P.
+ - 5. The null row: its kind at a lot among P; its build at a lot among 2 (0 the make, 1 the placed pair).
+ - 6. The rows' order: the P pairs, then the changed row, then the null row, shuffled.
+ - 7. If the changed row then stands before the row it shows again, those two rows change places. Nothing else is moved.
+
+ASKED OF THE READERS (through /root/sheet_clerk; the same words to every reader; no word names a side, a build or a state, and no reader is asked
+which cell is the better or the nearer to anything; B5993 (3) (f)):
+"The sheet has twelve rows, each with a number and two pictures, left and right. Answer row by row, by the row's number. Look at each row first at
+1 to 1 (one sheet px on one screen px) and answer; then look at it enlarged and answer again; give the two answers apart, marked '1 to 1' and
+'enlarged'. For each row:
+ (1) Are the left and the right picture the same picture, or not?
+ (2) If not: where do they differ, and by how many px if you can count?
+ (3) What stands between the lips in the left picture, and what in the right: is there a line, how long is it, is there a break or a step in it?
+ (4) Is there anything on the skin outside the mouth that is in one picture and not in the other? If so, what and where.
+If you cannot tell, write CANNOT TELL for that question."
+
+HOW I SHALL COUNT THE ANSWERS (no bar is set by me; the lead rules on the reading, B5993 (6)): for each reader, each row, each of the two looks:
+his answer to (1); for the null row whether he answers "the same"; for the changed row whether his answers to (1), (2) and (3) are those he gave
+to the row it shows again with left and right changed; and his words to (3) and (4) set beside the key's build of each cell, whole and uncut.
+Rough U1 (5 to 7 columns against no more than 4 at all seven rests) stays NOT MET by name and is carried beside every count of this make.
