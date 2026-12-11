@@ -635,3 +635,46 @@ writes it, before the join's fit").
   file. No number comes of it.
 - M2. If it does run: the peak's foot reads within 0.1 mm of the
   raw file's (-77.24, -80.15, -80.62, -79.76, -77.43).
+
+## READ: the same reader on a copy of the join's film (2:56 PM MT)
+
+MEASURED, film, FITTED (a copy in /dev/shm of the join's own film,
+sha256 db9ba1f1), by lip_foot_by_points.py unchanged at 77263ad20,
+0 files differing. The reader's header does not cover a fitted
+file; this read is named so wherever it is quoted. Record:
+b6437/b6512_lip_foot_by_points_on_a_copy_of_the_joins_film_
+db9ba1f1.json. The tool's sums, as printed:
+
+    points 12499 checkout 0
+    peak [-76.45, -78.78, -80.05, -78.52, -75.93]
+    less raw [0.79, 1.37, 0.57, 1.24, 1.5]
+    less pin [4.87, 2.27, 1.26, 2.67, 5.28]
+    hold x0 -3.24
+
+Forecasts: M1 MISSED (it ran; both corner points stand within 0.5
+mm of their places in the fitted file). M2 MISSED (the peak's foot
+is 0.57 to 1.50 mm off the raw file's, not within 0.1). Why the
+fitted file reads off its raw file: not measured (UNKNOWN); no
+like read of 2da45963 beside ecafd11e has been made, so this is
+not laid beside the row's pin as a judgment. Nothing is called MET
+or red. Not read against his records (the reader is not his).
+
+## B6535, the second mouth's builder's three lines (2:56 PM MT)
+
+Passed on by the lead; STATED by him, not measured by me but (3).
+- (1) "Row 8's box lies on the lower lip" (his, from the test's
+  lines 831, 832, 835). The B6492 paper's miss 5 took it as the
+  lower lip and wrote UNKNOWN; it is now STATED by him. The rows
+  named under (a) there stand as written.
+- (2) His draw c120 holds LAUGH_PEAK with 18 weights not 0 on the
+  head. MEASURED now in my record: my opening and ring reads ran
+  at a face of 7 weights (jawOpen 0.5, the smile pair 1, the
+  lowerDown pair 1, the cheekSquint pair 0.75). So my numbers on
+  (c) and on the opening are not at his draw's face. A miss of
+  mine: both papers call it "the test's laugh" without the count.
+- (3) His base film is sha256 1b847a62, 7,732,964 B. MEASURED now
+  (sha256sum, stat): that is the file I read at bcbbbe7c. So the
+  B6492 paper's line "whether the second mouth's draw used it:
+  UNKNOWN" is now STATED by him: it did. His base film holds the
+  skin and shapes of 2da45963 (0 of 11,731 points differing), not
+  those of the join's own film db9ba1f1.
