@@ -1,0 +1,34 @@
+part_fall_paper_note5.txt -- note 5 to part_fall_paper.txt, written 10:36:02 PM MT by /root/vince_head_second. On paper alone: no draw, no test, no make;
+no line of the light's file changed anywhere; nothing placed, named or laid; I choose no way; nothing of it goes to the joiner or the faces' owner.
+Numbers are MEASURED where a print is named, RECKONED BY HAND where said (not run), else UNKNOWN. No word on how a still reads to the eye.
+
+1. A CORRECTION OF NOTE 2 (where P1, the box at z 0.059, was withdrawn for "the pull between the two rows"). The pull was read from my own count
+   box_red on my close still, not from the row's mouthRedPx. MEASURED since (print b_box_place): at the row's own camera, with the placed heads,
+   the lips' box lies in rows y 388..421 at rest and 405..440 at f11; the row's mouth box ends at y 379 and holds 0 of its px. So what the box at
+   z 0.059 does to mouthRedPx is UNKNOWN; to lipsRG and faceRedPx it reaches by place, by how much UNKNOWN (the row's code never ran on boxz).
+   P1 stays withdrawn; this corrects its reason and no more. (light_rows_table_note4.txt carries the same for the table.)
+
+2. WHERE W5's BAND (note 4: y -0.1099 to -0.0957 at its outer edge, inside the lips' box y -0.1158 to -0.0882) WOULD LIE AGAINST THE LIGHT'S ROWS.
+   RECKONED BY HAND from the lips' box's rows in the B4816 still at rest (y 388..421 for 27.6 mm): the band's rows there are about y 397..414.
+   Row 2, world.vince.crease-seam: mouth box (y 300..379): not reached by place. lipsRG: reached (the band lies inside its region y -0.115 to
+     -0.075). Its room as the page stands, MEASURED tonight by the row's code: film 1.4290 against 1.5451 at rest, 1.4609 against 1.5529 at f11;
+     rough 1.3611 against 1.5450, 1.3550 against 1.5445. Which way a deeper cap moves it: UNKNOWN (at cap 0 my close count of R/G over 2.0 fell,
+     60 to 35 rough and 36 to 20 film, so more cap may raise it). faceRedPx: reached by place; 169 and 168 at rest against 500.
+   Row 1, world.vince.mouthbox (px under lum 25 in x 440..839, y 340..659 of the close still, bars 2,411 rough and 2,196 film): reached by place.
+     MEASURED on my close stills: 28 rough and 0 film as the page stands, none of them among the px of the lips' box; least lum of the patch 19.5
+     rough, 28.2 film; the count was the same at cap 0. How many px a deeper cap over the line takes under 25: UNKNOWN.
+   Row 3, world.vince.left-balance (19 degrees, look + 0.01): its "ulip" box is y 445..467. RECKONED BY HAND for that camera from the 20 degree
+     rows (scale 1.054 about the middle row 270, 5 mm more of look = about 6.6 px): the lips' box about y 401..436, W5's band about y 410..428.
+     So the band would end about 17 rows over the ulip box: not reached by place, if the reckoning holds; K3 of note 4 (0 px differ under the
+     lower lip) is the bar that would show it. Its 95th/5th of the face's lum (no more than 3.2) holds the mouth: reached by kind, UNKNOWN.
+   Row 4, world.vince.mouth-inside (the laugh; the inside's mean lum no more than 45): W5 is a factor no greater than 1 on the fill, so by kind
+     it cannot raise that mean; the count of inside px (over 1,000): UNKNOWN whether it reads light.
+   Row 5, world.vince.mouth-switch (the key's "|vm3"): a new string in Vince's shader text; whether the key must carry a mark for it: UNKNOWN,
+     to be read in the light's file before any trial.
+   Rows 6 and 7 (face-lift's midface box y 270..329 at 19 degrees; cheek-redness's boxes at 28 degrees): the midface box ends about 70 rows over
+     the lips' box as reckoned above: not reached by place. The chin's box of row 7: its place against the band is UNKNOWN (another camera).
+   Rows 8, 9, 11: not reached (eyes; pinned numbers; the rig). Row 10 (world.skin.grade): the words sgMouthKeep and hfMouthOut stay in the text;
+     its 12 forehead and cheek boxes: not reached by place.
+3. WHAT W2 ADDS TO W5's BARS, as a proposal for your ruling only: beside K4 and K5 (lines 12 and 11 by their tools), the row B4816 by
+   b4816_still.mjs on every rung and tier with its own limits, as in W2 (bar E there), and box_dark, box_red beside with no bar. The tool is on
+   scratch; its cost MEASURED on W2: 20 runs took 8 MB of root, 7 of them once for vite's cache.
