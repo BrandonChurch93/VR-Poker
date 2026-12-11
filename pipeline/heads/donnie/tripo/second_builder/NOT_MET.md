@@ -3938,3 +3938,26 @@ Read of it, STATED:
   subtraction from 14); no such rule is worded.
 - UNKNOWN: what a reader sees of either at 1x (B3311); that needs a file, and a file needs the lead's word.
 Nothing built; no bar named or moved; the ONE build stays unspent.
+
+## 5:21 PM MT, Dec 10: the 8 hair-edge rows: the same on my own tree's page, and what they read (names only; no new read)
+
+MEASURED before, from two records in hand: `/dev/shm/g/b8/unit.own.json` (my unit files on my own tree's page: 378 rows, 181
+failed) and job 1143's (the tip 3d532969: 378 rows, 204 failed). The 8 rows read FAILED in both with the same first lines:
+- B2129 (4): no reading of this rough head file (0ede6f9a) in point_1457_rows_c_and_sp.json.
+- B2571 (6): drawer ss 7.06 against 22.212 or more.
+- B2660 (1) (i): drawer ss, the rim's lum 1 px out, 52.72 against 90.054 or more; (ii): drawer ss 47.71 against 53.658 or
+  more; (iii): drawer ss, the lines that carry the pale line, 0.1351 against 0.75402 or more.
+- B2711 (2): the wedge, drawer ss, 0.7634 against 0.9 or more; the dash, drawer ss, 35 against 0; the texels 142 against 0.
+So the page does not bear on them: they do not draw. Each reads a record kept in T that is tied to the rough file's sha256:
+| row | record in T | written by (the first builder's tool in T) |
+|---|---|---|
+| B2571 (6) | pale_rim_at_the_hairs_foot_26_3.json (row asked: --box 1190,730,1280,790 --near 1,3 --far 4,8 --footWithin 3) | pale_rim_at_the_hairs_foot.py |
+| B2660 (1) | pale_rim_line_by_line_26_3.json | pale_rim_line_by_line.py |
+| B2711 (2) wedge, dash | wedge_and_dash_px_rough.json | wedge_and_dash_px.py |
+| B2711 (2) texels | texels_to_his_at_their_place_rough.json | texels_to_his_at_their_place.py |
+| B2129 (4) | point_1457_rows_c_and_sp.json | (the hair's builder's rows; no reading of the standing rough is in it) |
+STATED: a written rough has another sha256, so each of these rows fails on it at its first line (the stills are not of that
+file) until those four readers are run on stills of the written file, both drawers (ss, gl), from a clean commit. Those runs
+belong to a build's steps; they are added to the hairline page as step names. Their values are then set beside the
+standing rough's above (B4920).
+Nothing built; no reader run; no row reworded; no bar moved.

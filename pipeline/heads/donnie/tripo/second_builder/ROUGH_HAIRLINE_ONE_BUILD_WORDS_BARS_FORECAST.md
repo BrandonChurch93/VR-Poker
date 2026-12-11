@@ -120,3 +120,12 @@ Whole tables in NOT_MET.md (sections of 5:10 PM to 5:19 PM). In short, MEASURED 
 - The 8 unit rows at the hair's front edge before the ear stand FAILED on the standing rough on the tip's page (job 1143);
   a written file is read on them by value against the standing rough's (B4920).
 These name no bar and move none. They are risks a build would have to read on a file, both drawers.
+
+## Added 5:21 PM MT, Dec 10: four readers a written rough must be read by before its unit rows can be read (names only)
+
+The 8 unit rows at the hair's front edge before the ear read records in T tied to the rough file's sha256. On a written
+file each fails at its first line until these are run on stills of that file, both drawers, from a clean commit:
+`pale_rim_at_the_hairs_foot.py` (--box 1190,730,1280,790 --near 1,3 --far 4,8 --footWithin 3), `pale_rim_line_by_line.py`,
+`wedge_and_dash_px.py`, `texels_to_his_at_their_place.py`. The standing rough's values on them (all red on ss) are in
+NOT_MET.md, section of 5:21 PM. In a build these runs come after the file's own bars and before the page rows; on a
+scratch copy the records are written to /dev/shm, not into T, since a trial is laid nowhere.
