@@ -1166,3 +1166,22 @@ box -52,-120,-25,52,-66,45, not shapes starting with eye or
 brow, 38 of 57 shapes turn a normal). Why they were dropped: the
 lead's to answer (B6580 (3)).
 Forecasts in all: 132 cells, 41 not held, 2 not judged.
+
+## What the rough's shapes lost at 9e58ce90f, by his record: FORECAST (4:33 PM MT)
+
+Beside B6580 (5)'s bytes, for the lead's reading of B1646 (2):
+what his own record of that commit says the shapes lost, in
+points and degrees. His record (the commit's donnie-head.rough.
+json, key shapesPositionsAlone, lostByShape); a reader by key
+out of git, no head file read. STATED from his commits' words
+first: 9351f7214 (the same minute, Dec 6) is the suite's row,
+"the rough head's shapes carry positions alone", read on
+bc3363c1's pair "3 failed (... 57 shapes with a normal entry)":
+the row was written first and was red, then the file followed.
+Forecast:
+- L1: 38 shapes had a point or more with a normal addition, 19
+  none (his key shapeNormalsAfterLipSplit says 38 turn a normal).
+- L2: the shape with the most points is jawOpen.
+- L3: the largest turn among those shapes is over 30 degrees.
+- L4: the five shapes with the most points hold over half of
+  the 10,573.
