@@ -1,0 +1,174 @@
+tip_colour_read.sh, run 8:09:23 PM MT | the clone's HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 | root 1704 MB free
+(A) THE FILES, export against clone:
+   config/look.json: export 27770 B, blob 15a5ac9440b2c54cb020ee9eef2e06e6a6486257 | clone 26121 B, blob 529b9e848f6f6b52fa51a917d2aa854e7c46bddc | DIFFER
+   src/core/sampler.ts: export 15159 B, blob d5263df23a06e852c914c9fdb119c8d5cd609475 | clone 9134 B, blob 3d3a1f120414060a20a04531470953a7dae7ef8f | DIFFER
+   src/core/headsetgrade.ts: export 4796 B, blob 739e1da81dbfad9c31d54428f3523841eca0f5cb | clone 4796 B, blob 739e1da81dbfad9c31d54428f3523841eca0f5cb | ONE AND THE SAME
+   src/world/lights.ts: export 99584 B, blob 100e9233f64047534d45888269ca2980d3b27735 | clone 6647 B, blob 09827754e3098b3b1c5404e111325d9dfd1ce8d5 | DIFFER
+   src/world/materials.ts: export 17469 B, blob 2f0ed31153a0504d179dc6b5417fff82b0df0925 | clone 16482 B, blob a342681091055ee14c927b2bf9866481eb31650c | DIFFER
+   src/faces/head.ts: export 11907 B, blob 9988414b864f376d78dd75d822e1be9451526186 | clone 5999 B, blob 26961d8d84608dfd218d83e25dfc7ee4232673c9 | DIFFER
+   src/scenes/vince/built/wear.ts: export 4025 B, blob 25fa80c45e4ee7c63efedf92e45eff3da87cf631 | clone 3608 B, blob eaeb62bb84ce6d780299a2dd69644d0111b8ea03 | DIFFER
+   src/scenes/vince/built/load.ts: export 3898 B, blob 56376181be22fe57082702017a6e5f357bc3834a | clone 1557 B, blob 81155836a52e9e1ea8291e74353752a9d9723af2 | DIFFER
+   src/scenes/vince/built/man.ts: export 48009 B, blob 8e1f0f5dd60ff52bf976448e018bb18df0d31f04 | clone 8422 B, blob a000d1d0521cdb136bd61594bd30f32117155d30 | DIFFER
+(B) THE DIFFERING FILES' LINES (clone against export; < is the clone, > the export):
+   config/look.json: differing lines in all: 66
+      >         "note": "Catchlight mirror term on built eyeballs (`eyeball_L`, `eyeball_R`; B532/B539, per-man bias B1644, tight-spark B2737 g62 4/4 & g63 12/12). Runs only on built eyeball materials via `onBeforeCompile` in `src/world/lights.ts`, driven by the real bulb position (`uEyeBulbPos`) and lamp-scaled bulb colour (`uEyeBulbColor`, zero when lamp is off). Zero extra lights, zero extra draws."
+   src/core/sampler.ts: differing lines in all: 246
+   src/world/lights.ts: differing lines in all: 1671
+      > /** Player-hand mesh names that receive the warm lamp-linked fill (and `_part`-gated cuff lift on `rough`). */
+      > /** Player-hand skin mesh names (clay skin on `film`, or `_part === 0` on `rough`) that receive the B1332 (2) skin lift. */
+      > /** Player-hand denim cuff mesh names without `_part` (`film` tier) that receive the cuff lift directly. */
+      > /** Hand GLB meshes intentionally outside fill/lift (identical watch dial on both tiers; rough shadow-only proxies). */
+      >   const lampColour = new THREE.Color(g.lamp.colour);
+   src/world/materials.ts: differing lines in all: 32
+   src/faces/head.ts: differing lines in all: 155
+      >     /** Unlifted hand-carry rest place and turn when OWN_POSE carries `mouthHoldOnly: true` (B5520 (2)). */
+      >     /** B5539 (4): extra mouth-hold Z lift around `pivotLocalM` eased by laugh weight and clip hand-take ramp. */
+   src/scenes/vince/built/wear.ts: differing lines in all: 15
+      >   // buttons and shoes as one draw, each part's colour painted on its corners (COLOR_0). Kept as the file has it.
+   src/scenes/vince/built/load.ts: differing lines in all: 48
+   src/scenes/vince/built/man.ts: differing lines in all: 566
+      >   // How the bone `head` stands in the man's own axes at rest: the reader is told his head's turn against it.
+      >       // then put the step being drawn back and wrote every bone again. Every one of these reads takes the eyes' and
+      >         // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
+      >       // The look is still read on each step's pose; the clip's step is written again before anything is read.
+      >       // rough: 1.843 degrees on the cut's tick against 1.065 the most on the sip's way up, and the turn went
+      >         // over 60 mm, the longest 88.8 mm, against 26 and 75.8 mm without this mend.
+      >           // for the tick before it with a turn that tick never had. The step being drawn is written again after.
+      >           // of the turn again on the first step after the walk (tests/men.sipcuthome, the last row: his wrists
+      >     // The breath's rise lifts the arms and the head alike; through a sip it is eased off with the look's turn, so
+      <     // 3. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
+      >     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
+(C) THE EXPORT'S src: lines that set how colour is written out or that make a light:
+   src/scenes/phase0/scene.ts:354:  const lamp = new THREE.SpotLight(new THREE.Color(L.lamp.colour), L.lamp.strength, 7, THREE.MathUtils.degToRad(L.lamp.angleDegrees), L.lamp.softness, 1.6);
+   src/scenes/phase0/scene.ts:368:  scene.add(new THREE.HemisphereLight(new THREE.Color(L.fill.sky), new THREE.Color(L.fill.ground), L.fill.strength));
+   src/scenes/phase0/scene.ts:369:  const neon = new THREE.PointLight(new THREE.Color(L.neon.colour), L.neon.strength, 5, 2);
+   src/scenes/phase0/scene.ts:485:      scene.overrideMaterial = name === "standins" ? standInColour : name === "normals" ? normalMaterial : null;
+   src/scenes/donnie/built/bench.page.ts:21:renderer.outputColorSpace = THREE.SRGBColorSpace;
+   src/scenes/donnie/built/bench.page.ts:22:renderer.toneMapping = THREE.ACESFilmicToneMapping;
+   src/scenes/donnie/built/bench.page.ts:23:renderer.toneMappingExposure = gradeNumbers().exposure;
+   src/scenes/sal/built/bench.page.ts:28:renderer.outputColorSpace = THREE.SRGBColorSpace;
+   src/scenes/sal/built/bench.page.ts:34:  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+   src/scenes/sal/built/bench.page.ts:35:  renderer.toneMappingExposure = gradeNumbers().exposure;
+   src/faces/viewer.ts:83:  scene.add(new THREE.HemisphereLight(0xffffff, 0x404040, 1.6));
+   src/faces/viewer.ts:84:  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+   src/faces/viewer.page.ts:70:      m = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: THREE.DoubleSide });
+   src/faces/viewer.page.ts:74:      m = new THREE.MeshBasicMaterial({ color: own ? 0xffffff : 0x000000, toneMapped: false, side: THREE.DoubleSide });
+   src/ui/roughbatch.ts:265:      toneMapped: false,
+   src/ui/words3d.ts:185:      : new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.FrontSide });
+   src/ui/words3d.harness.ts:52:  scene.add(new THREE.AmbientLight(0xfff1dc, 0.7));
+   src/ui/words3d.harness.ts:53:  const key = new THREE.DirectionalLight(0xffe8c8, 1.4);
+   src/ui/words3d.harness.ts:67:  const boxMesh = (colour: number) => new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: colour, toneMapped: false }));
+   src/ui/words3d.harness.ts:80:  const rankingMesh = new THREE.Mesh(new THREE.PlaneGeometry(worn.widthM, worn.heightM), new THREE.MeshBasicMaterial({ map: worn.texture, transparent: true, toneMapped: false }));
+   src/core/sampler.ts:251:    const keepTone = renderer.toneMapping;
+   src/core/sampler.ts:252:    renderer.toneMapping = THREE.NoToneMapping;
+   src/core/sampler.ts:264:      renderer.toneMapping = keepTone;
+   src/core/sampler.ts:279:    const keepTone = renderer.toneMapping;
+   src/core/sampler.ts:280:    renderer.toneMapping = THREE.NoToneMapping;
+   src/core/sampler.ts:286:      renderer.toneMapping = keepTone;
+   src/core/sampler.ts:299:    const keepTone = renderer.toneMapping;
+   src/core/sampler.ts:300:    renderer.toneMapping = THREE.NoToneMapping;
+   src/core/sampler.ts:387:    renderer.toneMapping = keepTone;
+   src/core/headsetgrade.ts:39:/** The grade as the body of three.js's CustomToneMapping, in the Sampler's order. The exposure is the renderer's toneMappingExposure. */
+   src/core/headsetgrade.ts:43:    g.toneCurve === "none" ? "\tcolor = saturate( toneMappingExposure * color );" : "\tcolor = ACESFilmicToneMapping( color );",
+   src/core/headsetgrade.ts:65:export const useHeadsetGrade = (renderer: { toneMapping: THREE.ToneMapping; toneMappingExposure: number }, g: HeadsetGrade, chunks: Record<string, string> = THREE.ShaderChunk as unknown as Record<string, string>): THREE.ToneMapping => {
+   src/core/headsetgrade.ts:66:  renderer.toneMappingExposure = g.exposure;
+   src/core/headsetgrade.ts:68:    if (g.toneCurve === "aces") renderer.toneMapping = THREE.ACESFilmicToneMapping;
+   src/core/headsetgrade.ts:69:    return renderer.toneMapping;
+   src/core/headsetgrade.ts:79:  renderer.toneMapping = THREE.CustomToneMapping;
+   src/core/headsetgrade.ts:80:  return renderer.toneMapping;
+   src/world/lights.ts:906:  const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(cone.angleDegrees), cone.softness, 2);
+   src/world/lights.ts:916:  const wide = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, 0, THREE.MathUtils.degToRad(g.lamp.wide.angleDegrees), g.lamp.wide.softness, g.lamp.wide.decay);
+   src/world/lights.ts:925:    const s = new THREE.SpotLight(
+   src/world/lights.ts:962:  const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
+   src/world/lights.ts:965:  const flare = new THREE.PointLight(0xff3418, 0, 6, 2);
+   src/world/lights.ts:967:  const fill = new THREE.HemisphereLight(new THREE.Color(g.fill.sky), new THREE.Color(g.fill.ground), 0);
+   src/world/lights.ts:969:  const bounce = new THREE.HemisphereLight(new THREE.Color(g.lamp.bounce.sky), new THREE.Color(g.lamp.bounce.ground), 0);
+   src/capture/api.ts:178:  renderer.outputColorSpace = THREE.SRGBColorSpace;
+   src/capture/api.ts:882:        const tone = { mapping: renderer.toneMapping, exposure: renderer.toneMappingExposure };
+   src/capture/api.ts:890:            renderer.toneMapping = tone.mapping;
+   src/capture/api.ts:891:            renderer.toneMappingExposure = tone.exposure;
+   src/capture/gamescene.ts:118:        scene.overrideMaterial = normals;
+   src/capture/gamescene.ts:120:          scene.overrideMaterial = null;
+(D) THE EXPORT'S src/faces, src/scenes/vince, src/core, src/world/lights.ts: lines with .color, vertexColors, colorSpace, onBeforeCompile:
+   src/faces/strand-tile.ts:47:  tex.colorSpace = THREE.NoColorSpace;
+   src/faces/strand-tile.ts:60:  const prevCompile = mat.onBeforeCompile;
+   src/faces/strand-tile.ts:63:  mat.onBeforeCompile = (shader, renderer) => {
+   src/faces/viewer.ts:336:        if (s.name.style.color !== color) s.name.style.color = color;
+   src/faces/viewer.page.ts:70:      m = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: THREE.DoubleSide });
+   src/scenes/vince/puppet/props.ts:108:  t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+   src/scenes/vince/puppet/props.ts:212:    vertexColors: true,
+   src/core/instances.ts:49:  copy.onBeforeCompile = (shader) => {
+   src/core/sampler.ts:193:      colorSpace: THREE.LinearSRGBColorSpace,
+   src/core/sampler.ts:232:        colorSpace: THREE.LinearSRGBColorSpace,
+   src/world/lights.ts:523:    "      wEyeLight.color = uEyeBulbColor;",
+   src/world/lights.ts:632:    const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:646:    mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1170:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1174:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1361:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1365:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1511:                  "/* world.lights:headSkinWrap */\n\tfloat hw = HEAD_WRAP_W * uHeadWrapScale;\n\tfloat dotNLWrap = clamp( ( dot( geometryNormal, directLight.direction ) + hw ) / ( ( 1.0 + hw ) * ( 1.0 + hw ) ), 0.0, 1.0 );\n\treflectedLight.directDiffuse += ( hw > 0.0 ? ( dotNLWrap * directLight.color ) : irradiance ) * BRDF_Lambert( material.diffuseContribution );",
+   src/world/lights.ts:1553:          const prevC = mat.onBeforeCompile;
+   src/world/lights.ts:1556:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1614:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1618:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1704:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1707:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1744:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1747:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1777:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1780:          mat.onBeforeCompile = (shader, renderer) => {
+(E) THE EXPORT'S src/world/lights.ts, whole lines (SECOND FORM; the words' second form says why and when):
+   the comment over the interface, lines 28 to 34:
+      28: /**
+      29:  * Unified per-man skin grade and felt-bounce table (B1269 (2)/(3), B1281 (2), B1292 (1)/(2)).
+      30:  * Applied identically on both `rough` and `film` tiers so the two tiers match within a few counts;
+      31:  * dark brows/hair (low albedo luminance) and lips/mouth interior (rest-pose local mouth ellipsoid)
+      32:  * are masked out so they remain at their ungraded base.
+      33:  */
+      34: export interface MenSkinGradeSpec {
+   the table's line 127 and its block vince, lines 141 to 156:
+      127: export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkinGradeSpec>> = {
+      141:   vince: {
+      142:     // B4680 (m364 Lot B): drop Vince cheek redness and match copy hue/sat/R/G/R/B on both tiers.
+      143:     grade: [0.38, 0.84, 1.11],
+      144:     roughMin: 0.95,
+      145:     feltStrength: 0.419,
+      146:     feltStrengthFilm: 0.533,
+      147:     feltLo: -0.24,
+      148:     feltHi: 0.52,
+      149:     shadowHi: 0.36,
+      150:     shadowLo: 0.02,
+      151:     downCap: 0.42,
+      152:     pitchFade: 0.85,
+      153:     crownSoftCap: 0,
+      154:     feltFloor: 0.55,
+      155:     mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
+      156:   },
+   the lines that take grade and mouthBox from the table:
+      1337:        const skinSpec = manKey ? MEN_SKIN_GRADE[manKey] : undefined;
+      1343:          const [gr, gg, gb] = skinSpec.grade;
+      1344:          const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
+   the block world.lights:headSkinGrade, lines 1449 to 1465:
+      1449:                 "world.lights:headSkinGrade",
+      1450:                 [
+      1451:                   "{",
+      1452:                   "  float sgL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));",
+      1453:                   `  vec3 sgMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});`,
+      1454:                   "  float sgMouthKeep = 1.0 - smoothstep(0.75, 1.15, length(sgMouthD));",
+      1455:                   ...(vinceMouthOn
+      1456:                     ? [
+      1457:                         "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside)));",
+      1458:                         "  float sgOrigMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b);",
+      1459:                         "  float sgCreaseMask = smoothstep(0.004, 0.014, sgL) * smoothstep(0.04, 0.14, (diffuseColor.r - diffuseColor.b) / max(diffuseColor.r, 0.001));",
+      1460:                         "  float sgMask = max(sgOrigMask, sgCreaseMask) * (1.0 - sgMouthKeep);",
+      1461:                       ]
+      1462:                     : [
+      1463:                         "  float sgMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * (1.0 - sgMouthKeep);",
+      1464:                       ]),
+      1465:                   `  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}), sgMask);`,
+   my clone's src/world/lights.ts: lines that hold MEN_SKIN_GRADE or headSkinGrade: 0
+(F) THE SUM:
+   the lamp's colour in the export's config/look.json: #ffe6c2, made linear R 1.0000, G 0.7913, B 0.5395 | Vince's grade as (E) prints it: 0.38, 0.84, 1.11 | the product: R 0.3800, G 0.6647, B 0.5988; its G/R 1.749, B/R 1.576
+   addendum Y's 12 set lines: the ratio X / a's G/R from 1.743 to 1.757, B/R from 1.546 to 1.577 | the product's G/R inside that: YES | its B/R inside that: YES
+ended 8:09:24 PM MT
