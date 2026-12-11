@@ -1,0 +1,1319 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/brow_move_arithmetic_one_corner_at_other_shares_of_the_gap.py",
+ "says": "Dec 11: arithmetic alone on the standing rough 0ede6f9a; rules H and N at the shares 0.76 to 0.8 of the gap, each move held to 2.99 mm; beside standing, H and N; no head file written; no build",
+ "checkout": {
+  "commit": "357e851ec8253186abc5fbb5d87b0807b469e7f5",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "statesInOrder": [
+  "rest",
+  "browDownLeft at 1",
+  "browDownRight at 1",
+  "browInnerUp at 1",
+  "browOuterUpLeft at 1",
+  "browOuterUpRight at 1",
+  "the laugh's peak"
+ ],
+ "shares": [
+  0.76,
+  0.77,
+  0.78,
+  0.79,
+  0.8
+ ],
+ "capMm": 2.99,
+ "rules": {
+  "standing": {
+   "pointsMoved": 0,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 0.0,
+   "meanMoveMm": 0.0,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 0,
+      "after": 0
+     },
+     "browDownLeft at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browOuterUpLeft at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browOuterUpRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "the laugh's peak": {
+      "before": 0,
+      "after": 0
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 2058,
+     "hisBeforeOursOver3mm": 1277,
+     "oursBeforeHisOver1mm": 225,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1733,
+     "hisBeforeOursOver3mm": 696,
+     "oursBeforeHisOver1mm": 203,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1589,
+      "hisNearerOver3mm": 986,
+      "oursNearerOver1mm": 161,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 1068,
+      "hisNearerOver3mm": 603,
+      "oursNearerOver1mm": 151,
+      "oursNearerOver3mm": 0
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 6150,
+      "hisNearerOver3mm": 3892,
+      "oursNearerOver1mm": 639,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 4162,
+      "hisNearerOver3mm": 2302,
+      "oursNearerOver1mm": 609,
+      "oursNearerOver3mm": 0
+     }
+    }
+   },
+   "rounds": null,
+   "cornersStillNamedAtItsEnd": null,
+   "pointsMadeSmallerThanItsH": null
+  },
+  "H": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.986,
+   "meanMoveMm": 0.707,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1693,
+     "hisBeforeOursOver3mm": 790,
+     "oursBeforeHisOver1mm": 616,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1581,
+     "hisBeforeOursOver3mm": 448,
+     "oursBeforeHisOver1mm": 421,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1273,
+      "hisNearerOver3mm": 592,
+      "oursNearerOver1mm": 449,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 983,
+      "hisNearerOver3mm": 456,
+      "oursNearerOver1mm": 331,
+      "oursNearerOver3mm": 8
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 5014,
+      "hisNearerOver3mm": 2388,
+      "oursNearerOver1mm": 1833,
+      "oursNearerOver3mm": 4
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3830,
+      "hisNearerOver3mm": 1773,
+      "oursNearerOver1mm": 1344,
+      "oursNearerOver3mm": 25
+     }
+    }
+   },
+   "rounds": null,
+   "cornersStillNamedAtItsEnd": null,
+   "pointsMadeSmallerThanItsH": null
+  },
+  "N": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.986,
+   "meanMoveMm": 0.654,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1748,
+     "hisBeforeOursOver3mm": 802,
+     "oursBeforeHisOver1mm": 616,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1598,
+     "hisBeforeOursOver3mm": 455,
+     "oursBeforeHisOver1mm": 370,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1320,
+      "hisNearerOver3mm": 604,
+      "oursNearerOver1mm": 448,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 988,
+      "hisNearerOver3mm": 462,
+      "oursNearerOver1mm": 285,
+      "oursNearerOver3mm": 0
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 5201,
+      "hisNearerOver3mm": 2466,
+      "oursNearerOver1mm": 1828,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3874,
+      "hisNearerOver3mm": 1800,
+      "oursNearerOver1mm": 1161,
+      "oursNearerOver3mm": 0
+     }
+    }
+   },
+   "rounds": 20,
+   "cornersStillNamedAtItsEnd": 0,
+   "pointsMadeSmallerThanItsH": 9
+  },
+  "H at 0.76": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.99,
+   "meanMoveMm": 0.716,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1679,
+     "hisBeforeOursOver3mm": 784,
+     "oursBeforeHisOver1mm": 621,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1579,
+     "hisBeforeOursOver3mm": 446,
+     "oursBeforeHisOver1mm": 427,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1265,
+      "hisNearerOver3mm": 588,
+      "oursNearerOver1mm": 450,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 981,
+      "hisNearerOver3mm": 455,
+      "oursNearerOver1mm": 335,
+      "oursNearerOver3mm": 8
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 4981,
+      "hisNearerOver3mm": 2371,
+      "oursNearerOver1mm": 1838,
+      "oursNearerOver3mm": 4
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3824,
+      "hisNearerOver3mm": 1769,
+      "oursNearerOver1mm": 1354,
+      "oursNearerOver3mm": 25
+     }
+    }
+   },
+   "rounds": null,
+   "cornersStillNamedAtItsEnd": null,
+   "pointsMadeSmallerThanItsH": null
+  },
+  "N at 0.76": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.99,
+   "meanMoveMm": 0.661,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1741,
+     "hisBeforeOursOver3mm": 795,
+     "oursBeforeHisOver1mm": 621,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1595,
+     "hisBeforeOursOver3mm": 453,
+     "oursBeforeHisOver1mm": 373,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1317,
+      "hisNearerOver3mm": 602,
+      "oursNearerOver1mm": 449,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 987,
+      "hisNearerOver3mm": 460,
+      "oursNearerOver1mm": 288,
+      "oursNearerOver3mm": 0
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 5177,
+      "hisNearerOver3mm": 2456,
+      "oursNearerOver1mm": 1833,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3868,
+      "hisNearerOver3mm": 1797,
+      "oursNearerOver1mm": 1177,
+      "oursNearerOver3mm": 0
+     }
+    }
+   },
+   "rounds": 21,
+   "cornersStillNamedAtItsEnd": 0,
+   "pointsMadeSmallerThanItsH": 9
+  },
+  "H at 0.77": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.99,
+   "meanMoveMm": 0.725,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1670,
+     "hisBeforeOursOver3mm": 780,
+     "oursBeforeHisOver1mm": 620,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1577,
+     "hisBeforeOursOver3mm": 443,
+     "oursBeforeHisOver1mm": 434,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1259,
+      "hisNearerOver3mm": 584,
+      "oursNearerOver1mm": 452,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 981,
+      "hisNearerOver3mm": 456,
+      "oursNearerOver1mm": 336,
+      "oursNearerOver3mm": 8
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 4943,
+      "hisNearerOver3mm": 2352,
+      "oursNearerOver1mm": 1851,
+      "oursNearerOver3mm": 4
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3817,
+      "hisNearerOver3mm": 1765,
+      "oursNearerOver1mm": 1365,
+      "oursNearerOver3mm": 24
+     }
+    }
+   },
+   "rounds": null,
+   "cornersStillNamedAtItsEnd": null,
+   "pointsMadeSmallerThanItsH": null
+  },
+  "N at 0.77": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.99,
+   "meanMoveMm": 0.668,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1730,
+     "hisBeforeOursOver3mm": 792,
+     "oursBeforeHisOver1mm": 620,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1593,
+     "hisBeforeOursOver3mm": 450,
+     "oursBeforeHisOver1mm": 380,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1310,
+      "hisNearerOver3mm": 598,
+      "oursNearerOver1mm": 451,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 987,
+      "hisNearerOver3mm": 462,
+      "oursNearerOver1mm": 288,
+      "oursNearerOver3mm": 0
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 5155,
+      "hisNearerOver3mm": 2432,
+      "oursNearerOver1mm": 1846,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3862,
+      "hisNearerOver3mm": 1794,
+      "oursNearerOver1mm": 1182,
+      "oursNearerOver3mm": 0
+     }
+    }
+   },
+   "rounds": 21,
+   "cornersStillNamedAtItsEnd": 0,
+   "pointsMadeSmallerThanItsH": 9
+  },
+  "H at 0.78": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.99,
+   "meanMoveMm": 0.733,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1658,
+     "hisBeforeOursOver3mm": 775,
+     "oursBeforeHisOver1mm": 622,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1573,
+     "hisBeforeOursOver3mm": 440,
+     "oursBeforeHisOver1mm": 440,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1246,
+      "hisNearerOver3mm": 578,
+      "oursNearerOver1mm": 455,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 980,
+      "hisNearerOver3mm": 454,
+      "oursNearerOver1mm": 341,
+      "oursNearerOver3mm": 9
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 4914,
+      "hisNearerOver3mm": 2336,
+      "oursNearerOver1mm": 1857,
+      "oursNearerOver3mm": 4
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3806,
+      "hisNearerOver3mm": 1758,
+      "oursNearerOver1mm": 1377,
+      "oursNearerOver3mm": 24
+     }
+    }
+   },
+   "rounds": null,
+   "cornersStillNamedAtItsEnd": null,
+   "pointsMadeSmallerThanItsH": null
+  },
+  "N at 0.78": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.99,
+   "meanMoveMm": 0.677,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1725,
+     "hisBeforeOursOver3mm": 787,
+     "oursBeforeHisOver1mm": 622,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1587,
+     "hisBeforeOursOver3mm": 448,
+     "oursBeforeHisOver1mm": 386,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1305,
+      "hisNearerOver3mm": 594,
+      "oursNearerOver1mm": 454,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 986,
+      "hisNearerOver3mm": 460,
+      "oursNearerOver1mm": 294,
+      "oursNearerOver3mm": 0
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 5133,
+      "hisNearerOver3mm": 2417,
+      "oursNearerOver1mm": 1852,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3853,
+      "hisNearerOver3mm": 1788,
+      "oursNearerOver1mm": 1205,
+      "oursNearerOver3mm": 0
+     }
+    }
+   },
+   "rounds": 22,
+   "cornersStillNamedAtItsEnd": 0,
+   "pointsMadeSmallerThanItsH": 9
+  },
+  "H at 0.79": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.99,
+   "meanMoveMm": 0.742,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1648,
+     "hisBeforeOursOver3mm": 770,
+     "oursBeforeHisOver1mm": 627,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1570,
+     "hisBeforeOursOver3mm": 438,
+     "oursBeforeHisOver1mm": 447,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1243,
+      "hisNearerOver3mm": 574,
+      "oursNearerOver1mm": 456,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 979,
+      "hisNearerOver3mm": 451,
+      "oursNearerOver1mm": 340,
+      "oursNearerOver3mm": 10
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 4881,
+      "hisNearerOver3mm": 2324,
+      "oursNearerOver1mm": 1860,
+      "oursNearerOver3mm": 4
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3802,
+      "hisNearerOver3mm": 1751,
+      "oursNearerOver1mm": 1394,
+      "oursNearerOver3mm": 25
+     }
+    }
+   },
+   "rounds": null,
+   "cornersStillNamedAtItsEnd": null,
+   "pointsMadeSmallerThanItsH": null
+  },
+  "N at 0.79": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.99,
+   "meanMoveMm": 0.683,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1717,
+     "hisBeforeOursOver3mm": 784,
+     "oursBeforeHisOver1mm": 627,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1585,
+     "hisBeforeOursOver3mm": 447,
+     "oursBeforeHisOver1mm": 392,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1299,
+      "hisNearerOver3mm": 590,
+      "oursNearerOver1mm": 455,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 985,
+      "hisNearerOver3mm": 459,
+      "oursNearerOver1mm": 295,
+      "oursNearerOver3mm": 0
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 5101,
+      "hisNearerOver3mm": 2400,
+      "oursNearerOver1mm": 1855,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3847,
+      "hisNearerOver3mm": 1782,
+      "oursNearerOver1mm": 1216,
+      "oursNearerOver3mm": 0
+     }
+    }
+   },
+   "rounds": 22,
+   "cornersStillNamedAtItsEnd": 0,
+   "pointsMadeSmallerThanItsH": 9
+  },
+  "H at 0.8": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.99,
+   "meanMoveMm": 0.751,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1637,
+     "hisBeforeOursOver3mm": 768,
+     "oursBeforeHisOver1mm": 628,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1566,
+     "hisBeforeOursOver3mm": 437,
+     "oursBeforeHisOver1mm": 450,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1236,
+      "hisNearerOver3mm": 568,
+      "oursNearerOver1mm": 458,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 975,
+      "hisNearerOver3mm": 450,
+      "oursNearerOver1mm": 351,
+      "oursNearerOver3mm": 10
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 4843,
+      "hisNearerOver3mm": 2316,
+      "oursNearerOver1mm": 1870,
+      "oursNearerOver3mm": 4
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3791,
+      "hisNearerOver3mm": 1743,
+      "oursNearerOver1mm": 1409,
+      "oursNearerOver3mm": 27
+     }
+    }
+   },
+   "rounds": null,
+   "cornersStillNamedAtItsEnd": null,
+   "pointsMadeSmallerThanItsH": null
+  },
+  "N at 0.8": {
+   "pointsMoved": 51,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 2.99,
+   "meanMoveMm": 0.691,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 137,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browDownRight at 1": {
+      "before": 0,
+      "after": 0
+     },
+     "browInnerUp at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpLeft at 1": {
+      "before": 2,
+      "after": 2
+     },
+     "browOuterUpRight at 1": {
+      "before": 4,
+      "after": 4
+     },
+     "the laugh's peak": {
+      "before": 3,
+      "after": 3
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 1709,
+     "hisBeforeOursOver3mm": 780,
+     "oursBeforeHisOver1mm": 628,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 1582,
+     "hisBeforeOursOver3mm": 444,
+     "oursBeforeHisOver1mm": 394,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 1286,
+      "hisNearerOver3mm": 583,
+      "oursNearerOver1mm": 457,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 983,
+      "hisNearerOver3mm": 457,
+      "oursNearerOver1mm": 305,
+      "oursNearerOver3mm": 0
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 5067,
+      "hisNearerOver3mm": 2388,
+      "oursNearerOver1mm": 1865,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 3842,
+      "hisNearerOver3mm": 1775,
+      "oursNearerOver1mm": 1229,
+      "oursNearerOver3mm": 0
+     }
+    }
+   },
+   "rounds": 22,
+   "cornersStillNamedAtItsEnd": 0,
+   "pointsMadeSmallerThanItsH": 9
+  }
+ }
+}
