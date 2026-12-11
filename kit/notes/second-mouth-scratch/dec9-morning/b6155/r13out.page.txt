@@ -1,0 +1,27 @@
+r13out PAGE, written 4:31:17 AM MT Dec 11 (clock read). Film row 13, line C of the lines18 page. A read by files at rest; no knob stepped, nothing made,
+nothing drawn, no test changed. Words and tool pushed first (31dda8a0, 4:30:35 AM MT); the run 4:30:35 AM MT; print r13out.out.
+The eye is the page's, his face's front; the film bcbbbe7c's (1b847a62). My reader gives parts, not Lum.
+
+RED FIRST: film row 13 stays RED: 0.076, 0.096, row 0.828; asked 0.057 to 0.137, 0.128 to 0.208, 0.695 to 0.775. This page closes nothing.
+
+U1 MEASURED. Outward of the outline's end column, over the end column's own rows:
+     picture's left (his right), from page x 774: the hollow of my piece alone for 8 px (x 773 to 766); hollow and skin together from 9 to 17 px
+       out; the skin holds most places from 13 px out (x 761) and all of them from 18 px out.
+     picture's right (his left), from page x 905: the hollow alone for 10 px (x 906 to 915, 1 place of skin at x 914); hollow and skin together
+       from 11 to 19 px out; the skin holds most from 15 px out (x 920) and all from 20 px out.
+   No tooth, gum or tongue stands outward of either end column in those rows.
+U2 MEASURED against the page's log (line 62). The page's dark runs 12 px out of the lit row's left end (page x 774 to 763) and 15 px out of its
+   right end (x 905 to 919). The skin first holds most places at x 761 and at x 920. So at each end the dark is my piece's hollow, seen between
+   the row's end and the lip's corner; its outer end is where the head's skin begins (within 2 px at the left, 1 px at the right); its inner end
+   is the row's lit end. One column of each gap is the outline's own end column, tooth that the page does not read lit.
+U3 ARITHMETIC from the test's bars at the page's mouth of 157 px: the right dark is asked at 20.1 to 32.7 px and stands 15; the row at 109.1 to
+   121.7 px and stands 130; the left dark at 8.9 to 21.5 px and stands 12. With the lip's corners where the head has them, the row as lit would
+   have to end at least 5.1 px further in at the picture's right (his left) and be at least 8.3 px narrower in all.
+U4 STATED by me, a reckoning. Two things can move a lit end in: the row's own width (upperRowWideIn.film, mine; drawn twice, w13 and w11, closed
+   NOT MET) or a paint that takes the last columns under the row's Lum (my ends paint; against the bars paper's right line, which asks the end's
+   light no less than 0.691). One thing can move the dark's outer end out: the lip's corner, the head's (B5684).
+U5 The copy's right dark hangs on the cut (the test's own words: 0 px at 60, 27 at 70, 30.5 at 80). bcbbbe7c's does not: 15 px at 60, 70 and 80.
+   So the copy's right dark is a grey of Lum 60 to 70 and mine is the hollow, far under 60. What the copy's is made of: UNKNOWN.
+U6 MY FORECAST in the words, against the print: "hollow for about 10 px (left) and 13 px (right)": the hollow alone 8 and 10, most places 12 and
+   14; held as "about". "The skin holds within 2 px of where the page's dark ends": held (x 761 against 763; x 920 against 919).
+NOT READ: a Lum; which px the page reads dark (the log gives the two counts alone); the copy.
