@@ -598,3 +598,36 @@ WHAT THE TRIAL DOES NOT SHOW: a gain on the page. The only page turn read is the
 THE TIP BACK, 11:53:54 AM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, dist index sha256 2ae10cca45f9e000..., stamp lobbyStill false,
   0 browser, the chain alive, disk 1,821 MB (61 MB under the morning's 1,882: /tmp/w3tree, /tmp/w3base and this hour's outputs in /tmp/b6301).
   agent/whole-game-upper on origin: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5. Nothing named, offered or laid. No row, bar, pin or limit changed.
+
+==== B6381 (4): THE ONE 4,667.9 ms CALL, NAMED BY FILE AND LINE; THE SPLIT, WORDS AND FORECAST BEFORE THE READ, written 12:01:29 PM MT Dec 11 ====
+(clock read in its own step; disk 1,820 MB free, floor 1,500, MEASURED. The five browser files ended 11:53:53 AM; the tip back 11:53:54 AM; mail (1837).)
+THE CALL, BY FILE AND LINE (MEASURED from the stack of the kept profile a6_T1.profile.json, 4,667.5 ms sampled on one node; the names tied to three's
+source by reading it, STATED):
+  node_modules/three (0.185.0) src/renderers/webgl/WebGLUniforms.js line 1114:  const n = gl.getProgramParameter( program, gl.ACTIVE_UNIFORMS );
+  (build/three.module.js line 6241), the first line of the WebGLUniforms constructor. Its callers, outward: WebGLProgram.js line 999
+  (cachedUniforms = new WebGLUniforms( gl, program ), in onFirstUse) <- WebGLProgram.getUniforms (line 1008, "if cachedUniforms === undefined") <-
+  WebGLRenderer's setProgram <- renderBufferDirect <- renderObject <- renderObjects <- renderScene <- WebGLRenderer.render <- the page's own render
+  and loop (src/capture/api.ts). It is not a line of the page: it is three asking, at the first DRAW of a program, how many uniforms it has.
+  The program's material: MeshBasicMaterial, marks USE_MAP USE_COLOR USE_SHADOWMAP, linked before the press. src/ui/roughbatch.ts line 215
+  (RoughUnlitWordsBatch) holds such a material; that it is this one: STATED, the mesh NOT READ (19 files of src make a MeshBasicMaterial).
+THE SPLIT, read-only: the page's files unchanged, the tip built plain, rough, two reads, one process at a time, 10 s between, the tip back after.
+  The call is one call of the drawer; its parts cannot be seen from inside it. They can be parted from outside by where the wait falls:
+  U1 "at the call": the reader's hook, just before the page's first ACTIVE_UNIFORMS ask of each program after the press, itself calls gl.finish()
+     and then gl.getError(), each timed, and then lets the page's call through, timed. finish and getError wait for the drawer to work off all that
+     was handed to it before; so: part (a) the wait for what was queued before the call; part (b) the call's own answer.
+  U2 "by turn and by pass": the same, and also a timed finish + getError at each bindFramebuffer and at the end of the page's callbacks, on the
+     press's own turn and turns 1 to 3 after it, with the draws counted since the last. So part (a) is parted again: which turn's draws, and in a
+     turn which pass (the framebuffer bound), the drawer was still working off.
+  What the read changes, said before: it adds calls that wait; the waits then fall at my calls and not where they fell; a turn's length moves with
+  them. gl.getError also clears an error the page might later ask for (three does not ask in a plain build; if one comes back not 0 I write it).
+FORECAST, before the read:
+  K1  U1: the hold stands at the same program on turn 2. Part (a), finish + getError before the call: 4,000 to 5,500 ms. Part (b), the call after
+      them: under 50 ms. So the hold is the drawer working off the queue, met at the first call that must wait for an answer, and not the asking.
+      My trust in this: about 6 in 10. If (b) stays long and (a) is short, the cost is in the program itself (its link finished at the first ask).
+  K2  U2: the finish at the end of turn 1's callbacks 3,500 to 5,500 ms; then the page's call on turn 2 under 300 ms and turn 2 under 600 ms in all.
+      Inside turn 1, 60 to 90 % of the wait falls at the pass that draws the room to the picture (the last and largest pass), the rest at the
+      shadow passes.
+  K3  U2: the finish at the end of the press's own turn under 500 ms: the 6.2 s the page's thread idles between seated and turn 1 is not the
+      drawer working off that turn. Low trust; what the page waits on there is UNKNOWN.
+  K4  No program first built after the press; the 2 MeshDepthMaterial programs linked again on turn 1 as before; no hook error; status 0 after.
+  A red I do not forecast here: the page's state differing from T1's at the read's end, or a hook error: stop and mail.
