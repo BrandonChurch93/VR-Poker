@@ -1,0 +1,12 @@
+c113.words.txt -- words and forecast for a draw that is NOT opened. Written 12:14:30 PM MT Dec 11 (clock read). It waits on the lead's word (my one ask of Mail 476, for B6306 (7)). Nothing is run and no copy of the test is made before that word.
+WHAT THE DRAW WOULD BE: the base film /tmp/s113/base.film.glb, the lay of c112 with one print added, read by no row: for each px of the teeth_upper outline, Lum as lit, Lum with the paint alone, the nearest triangle as drawn (draw, least point), its stored normal's angle with straight up, and whether his top lamp's cone holds it. No src line, no number moved, no bar.
+WHY: rows78.c112.paper.txt names my key normalsUp.film."1" (40) as bearing on row 7 and has no forecast. With the teeth's own px the paper can lay their line of light on sky share and carry each px to another turn by sum, for rows 7, 3, 6, 12 right and 13, or say it cannot.
+FORECAST, written before any such draw:
+D1. 8 failed, 8 passed; every row keeps its state; the eight film reds stand (1, 5, 7, 8, 9, 12 left, 13, 15); no red row is new.
+D2. c112's 40 print lines come back to the letter; the new lines are the print's own.
+D3. The outline's px number 2379 in 132 columns, and 0.95 or more of them lie on a triangle of the teeth_upper draw.
+D4. Over those px, Lum as lit over the paint alone follows the stored normal's sky share with r of 0.60 or more.
+D5. The mean Lum as lit over those px is 170 within 1.
+D6. Lowest disk in the draw 3,150 MB or more; memory over 6,000 MB.
+IF D4 misses, the teeth's light is not told by the sky share and no forecast for row 7 is written from the key.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
