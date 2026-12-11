@@ -1,0 +1,8 @@
+seam_open_note1.txt -- dated note beside seam_open_words.txt (c5b0c785), by /root/vince_head_second, written after the first
+runs of seam_open.py (53f865ba) were read on screen and before the tool seam_open2.py exists.
+WHY A SECOND TOOL: on each tier one place holds the rows that no triangle holds (rough 68 rows at one place, film 75), and their
+pairs fill the first tool's tables and its list of the 30 that open the most. The first tool's lines already count, of the opened
+pairs, those of which a triangle holds both rows (at T92, pairs at one place, skin with skin: film 14, rough 1), and do not list
+them. seam_open2.py is seam_open.py with two more tables, the same tables for the pairs of which a triangle holds both rows, and
+one line for each pair BY THE LIPS. No forecast is added: the counts it parts were read before it was written. The forecast of
+seam_open_words.txt stands as worded and is told against the first tool's prints: G1's and G4's counts of opened pairs FELL.
