@@ -881,3 +881,16 @@ within 0.1). R3 held (-3.60 beside -3.51). The paper's sum, by
 tool: 43 forecast cells, 14 not held, 1 not judged.
 Nothing is called MET or red; the row did not run on the join's
 files. Not read against his records (reader and row are not his).
+
+## FORECAST: which fitted film the test's records name (3:04 PM MT)
+
+STATED, from no run; the reader (new, records_a_test_file_opens_
+by_which_fitted_film_they_name.py) and this forecast are committed
+before the run. It reads words in files: shapes.test.mjs and the
+records it names; no test is run and no row judged. A record that
+names a sha256 may not read that file; the count is of names.
+- T1. Of the records found, 20 to 80 hold 2da45963 (the fit of
+  this folder's film, not on the join).
+- T2. 0 to 5 hold db9ba1f1 (the join's own film).
+- T3. 10 to 40 describe blocks open a record that holds 2da45963.
+- T4. Under 30 names are not found or not followed.
