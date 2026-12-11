@@ -398,3 +398,40 @@ FORECAST, from no read (the join's tree, three 0.185.0, by file):
   extensions it takes; WebGLMorphtargets.js reads a shape's
   normal through fromBufferAttribute, which honours "normalized".
   So by file the page would take a signed-byte row.
+
+## The read (3:42 PM MT): a signed-byte row, by file
+
+MEASURED by file (the join's tree at 0743e0b4e, three 0.185.0),
+nothing drawn; not a matter his records speak of:
+- GLTFLoader.js names KHR_mesh_quantization among the extensions
+  it takes (lines 97, 528, 644, 2062).
+- WebGLMorphtargets.js line 83 reads a shape's normal with
+  morph.fromBufferAttribute(morphNormal, j); Vector3's
+  fromBufferAttribute calls getX, getY, getZ; BufferAttribute's
+  getX denormalizes where "normalized" is set.
+Y17 HELD by file. Not proved by a draw: z1 never reached the page.
+Sum of the forecasts by a tool's adding: 75 cells, 28 not held, 2
+not judged.
+
+BY SUM on paper (rows of the 5 degree rule above times 5 B; the
+accessors' words NOT summed, z1's were 1,770 B for two shapes
+with rows), film ecafd11e, spare 90,224 B:
+
+| group | rows | at 5 B a row | spare after |
+|---|---|---|---|
+| laugh (F1.33's 14) | 16,302 | 81,510 B | +8,714 |
+| smile | 6,444 | 32,220 B | +58,004 |
+| blink | 853 | 4,265 B | +85,959 |
+| speech (41 names) | 58,444 | 292,220 B | -201,996 |
+| the four together | 61,516 | 307,580 B | -217,356 |
+| all of the file | 84,392 | 421,960 B | -331,736 |
+
+So as signed bytes the laugh's 14 alone, or the smile's and the
+blink's, would go under the film's limit by the rows; the speech
+names would not. Against it, MEASURED on z1 (STATED from its
+records): the join's fit reads a signed byte as a whole number
+and writes floats back (14 B a row again on the fitted file), and
+the join's teeth step stops. Both files are their owners'. And the
+page adds each shape's row (his record), so the laugh's shapes
+laid together still would not bring the normal onto the moved
+surface. A sum, not a make; nothing is offered.
