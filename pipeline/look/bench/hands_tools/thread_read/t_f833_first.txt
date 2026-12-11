@@ -1,0 +1,8 @@
+frame 833: the hem's 8 points moved by 107.2 to 127.1 px from their place at 400
+ours rough 833 right, first (cuff luma nan as recorded)
+  own line at v 0.1708, as laid       41 px | top 1.50, red less blue +18 | hem side least 1.02 at 0.010 W off | far side least 1.08 at 0.020 W off | by columns:  -7, +19, +24; the cloth -27
+  own line at v 0.1708, slid          41 px | top 1.50, red less blue +18 | hem side least 1.01 at 0.010 W off | far side least 1.12 at 0.020 W off | by columns:  -7, +18, +24; the cloth -27
+     the still's top lies -1.5 px off the geometry's line on the median (to the hem's side is +); column by column it wanders 0.2 px (standard) about its smoothed way, which itself runs 0.0 px end to end
+  own line at v 0.1451, as laid       58 px | top 1.44, red less blue +16 | hem side least 1.01 at 0.010 W off | far side least 1.08 at 0.010 W off | by columns:  -3, +14, +21; the cloth -24
+  own line at v 0.1451, slid          58 px | top 1.45, red less blue +16 | hem side least 0.99 at 0.010 W off | far side least 1.10 at 0.010 W off | by columns:  -4, +13, +20; the cloth -24
+     the still's top lies -1.5 px off the geometry's line on the median (to the hem's side is +); column by column it wanders 0.3 px (standard) about its smoothed way, which itself runs 0.2 px end to end

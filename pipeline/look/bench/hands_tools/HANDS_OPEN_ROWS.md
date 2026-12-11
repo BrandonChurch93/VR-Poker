@@ -458,3 +458,10 @@ measured again for this page.
   7:42 PM); bar (T1)'s way of reading, which by form picks the px in most light (on the rows' dumps 1.07 times the
   same columns' own on the copies, H5 1.18; 1.00 on ours); the places and the numbers across a row stand; the hem's
   bars' own numbers UNKNOWN, not read again. No bar moved; nothing measured again.
+
+## Added 19:49 MT (no row above is taken away)
+
+- The right cuff's rows on rough at frames 833 and 1500, by column (THREAD_OWN_LINE_READ.md): as at 400. The
+  darkest tenth along a row 0.92 to 1.06 over the three frames against the copies' 0.53 to 0.81; the median 1.21 to
+  1.35 against 0.91 to 1.29; the dark 0.009 to 0.029 W off the top against 0.005 to 0.014 W. Red by name; no bar; no
+  build.

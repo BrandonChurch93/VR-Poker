@@ -69,18 +69,26 @@ for l in open('/tmp/wp/hem2/hem_places.txt'):
     if l.startswith('#') or l.startswith('ours') or '|' not in l: continue
     name, _, w, pts = l.strip().split('|'); jobs.append((src[name[:2]], name + ', ' + STRETCH, middle(pts.split(';')), float(w.split()[1]), None, None))
 Rr = '1603,1228.0;1630,1207.0;1657,1195.0;1684,1181.0;1712,1177.0;1739,1178.0;1766,1178.0;1793,1186.5'; Lh = '923,1188.0;950,1173.5;978,1167.0;1005,1169.0;1033,1179.5;1060,1188.0;1088,1204.0;1115,1229.5'
-for tier in ('rough', 'film'):
+FRAME = os.environ.get('ROW_OWN_FRAME')   # 400, 833 or 1500: the right cuff on rough alone, on prjf.sh's still and corners of that frame; the hem's points are
+OPD = lambda tier: '%s/op_%s%s' % (T, tier, '' if FRAME in (None, '400') else '_' + FRAME)   # frame 400's, each moved as the hem ring's nearest corner moves
+if FRAME:
+    C4 = json.load(open(T + '/op_rough/corners.json'))['meshes']; CF = json.load(open(OPD('rough') + '/corners.json'))['meshes']; kk = [k for k in C4 if 'right' in k][0]; a4, aF = np.array(C4[kk]['rows']), np.array(CF[kk]['rows'])
+    hr = np.where(np.abs(((0.9798 - a4[:, 2]) / 0.67).round(4) - 0.1920) < 0.00015)[0]; pts = np.array([[float(v) for v in q.split(',')] for q in Rr.split(';')])
+    near = [hr[np.argmin(np.hypot(a4[hr, 3] - q[0], a4[hr, 4] - q[1]))] for q in pts]; pts = pts + aF[near, 3:5] - a4[near, 3:5]; pts = pts[np.argsort(pts[:, 0])]
+    print('frame %s: the hem\'s 8 points moved by %.1f to %.1f px from their place at 400' % (FRAME, np.hypot(*(aF[near, 3:5] - a4[near, 3:5]).T).min(), np.hypot(*(aF[near, 3:5] - a4[near, 3:5]).T).max()))
+    jobs = [(OPD('rough') + '/before.png', 'ours rough %s right, %s' % (FRAME, STRETCH), middle(['%r,%r' % (float(q[0]), float(q[1])) for q in pts]), 225.0, 'rough', 'right')]
+for tier in (() if FRAME else ('rough', 'film')):
     for sd, p in (('left', Lh), ('right', Rr)): jobs.append(((sys.argv[1] % tier) if len(sys.argv) > 1 else '%s/of_%s/as_it_stands.png' % (T, tier), 'ours %s 400 %s, %s' % (tier, sd, STRETCH), middle(p.split(';')), 225.0, tier, sd))
 for f, name, P, W, tier, sd in jobs:
-    n0 = len(DUMP); L, RB = load(f); cuff = cuffs[name]; print('%s (cuff luma %.1f as recorded)' % (name, cuff)); t, mk = hem_walk(L, P, W); SL, SR = mk(L), mk(RB)
-    for r in rec[name]:
+    n0 = len(DUMP); L, RB = load(f); cuff = cuffs.get(name, float('nan')); print('%s (cuff luma %.1f as recorded)' % (name, cuff)); t, mk = hem_walk(L, P, W); SL, SR = mk(L), mk(RB)
+    for r in rec.get(name, []):
         say('control at the recorded %.3f W' % r, t, SL, SR, -r * W, W, cuff, +1, True); tp = say('the same at its top to 0.5 px', t, SL, SR, -r * W, W, cuff, +1)
         print('     the top lies %.1f px from the recorded step' % abs(tp + r * W))
-    for d in DUMP[n0:]: d['name'] = name; d['gap_px'] = abs(rec[name][-1] - rec[name][0]) * W if len(rec[name]) > 1 else float('nan')
+    for d in DUMP[n0:]: d['name'] = name; d['gap_px'] = abs(rec[name][-1] - rec[name][0]) * W if len(rec.get(name, [])) > 1 else float('nan')
     if tier is None: continue
     n1 = len(DUMP); mids = []
     cuff = float(np.median(np.median(SL, axis=1)[(t <= -0.06 * W) & (t >= -0.18 * W)]))   # ours: the cuff's luma of the still read (the recorded one for the control above)
-    C = json.load(open('%s/op_%s/corners.json' % (T, tier)))['meshes']; D = json.load(open('/tmp/wp/hemr/dump_%s.json' % tier)); key = [k for k in C if sd in k][0]
+    C = json.load(open(OPD(tier) + '/corners.json'))['meshes']; D = json.load(open('/tmp/wp/hemr/dump_%s.json' % tier)); key = [k for k in C if sd in k][0]
     R = np.array(C[key]['rows']); m = D[key]; s = np.ones(len(R), bool) if not m.get('part') else np.array(m['part']['v']).round() == 1
     U = R[:, 1]; vs = (1 - R[:, 2]) if tier == 'film' else (0.9798 - R[:, 2]) / 0.67; vr = vs.round(4); xy = R[:, 3:5]; fac = R[:, 6]
     def ring(v):

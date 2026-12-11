@@ -347,3 +347,34 @@ What the (T1) line means, as far as read: read (T1)'s way on the rows' own lines
 row whose own cloth is covered) and 1.09 to 1.89 (median 1.43). The best-lit thread of ours and of the copies stands
 alike over its cloth, as (T1) found; it is the row's usual column that differs (the median along, 1.22 to 1.47
 against 0.91 to 1.29), since the copies' rows hold dark columns and ours' hardly do.
+
+## The right cuff's rows at frames 833 and 1500, rough, on the mended measures, added 19:49 MT (row_own.py with ROW_OWN_FRAME, row_frames.py)
+
+No draw: the stills and corners of prjf.sh at frames 833 and 1500 (this evening's, on the standing tree; the frame's
+"before" picture; at 400 that picture differs from the still of 6:33 PM by 0 px). The hem's 8 points are frame 400's,
+each moved as the hem ring's nearest corner moves (107.2 to 127.1 px at 833, 19.2 to 23.1 px at 1500).
+Controls: with ROW_OWN_FRAME=400 the tool's own-line lines for the right cuff on rough are the recorded ones again
+on all three thirds (0 lines differ), and the three recorded prints come back with 0 lines differing after the
+change; row_frames.py's frame 400 lines hold row_lit.py's numbers (medians 1.23, 1.26, 1.32, 1.24; red 1.030, 1.092,
+1.126, 1.077). Prints: `t_f833_*.txt`, `t_f1500_*.txt`, `t_row_frames.txt`.
+
+At all three frames the last third turns from the eye (1 ring point faces it by 0.60 or more) and holds no row
+read; the first and the middle third hold two rows each: four rows a frame.
+
+| by column, four rows a frame | frame 400 | frame 833 | frame 1500 | the copies' 24 rows |
+|---|---|---|---|---|
+| along: the median | 1.23 to 1.32 | 1.25 to 1.31 | 1.21 to 1.35 | 0.91 to 1.29 |
+| along: the darkest tenth | 0.94 to 1.00 | 0.95 to 1.06 | 0.92 to 1.04 | 0.53 to 0.81 |
+| that tenth over the median | 0.73 to 0.79 | 0.75 to 0.84 | 0.68 to 0.85 | 0.50 to 0.73 |
+| columns under 0.85 of the median | 0.19 to 0.23 | 0.14 to 0.26 | 0.11 to 0.21 | 0.21 to 0.40 |
+| across: the darker flank | 0.81 to 0.88 | 0.81 to 0.90 | 0.85 to 0.90 | 0.55 to 0.93 |
+| where it lies off the top, W | 0.011 to 0.024 | 0.009 to 0.027 | 0.016 to 0.029 | 0.005 to 0.014 |
+| that flank over the top | 0.65 to 0.70 | 0.64 to 0.69 | 0.63 to 0.74 | 0.48 to 0.90 |
+
+- The right cuff's rows read alike at the three frames. What differs from the copies at 400 differs at 833 and 1500
+  by the same measure: the darkest tenth along a row (0.92 to 1.06 over the three frames against 0.53 to 0.81) and
+  where the dark beside the row lies.
+- The still's top lies 1.0 to 1.5 px off the geometry's line at 833 and 1500, as at 400 (1.0 px).
+
+UNKNOWN: film at 833 and 1500 (no still of film at those frames is kept); the left cuff there (seen from 56.0 and
+50.9 degrees; its hem's points are not known at those frames).
