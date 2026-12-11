@@ -354,3 +354,44 @@ Forecast: the left's bow as it stands 1.5 to 3.5 mm toward the hand; as built 4 
 within 1.5 mm of nothing; the right's within 1.5 mm of nothing under every change. In the still 1 mm is 2.37 px, 0.011 of the
 left hem's seen length (214 px): so the left's bow as it stands is forecast to hold 0.017 to 0.039 of the hem's seen line's rise
 (0.147 and 0.183 recorded, against the copies' 0.008 to 0.034), and (a) or (a2) to take that part off and no more.
+
+## 20. The read of section 19, 00:31 MT (MEASURED: page_bow.py, t_page_bow_rough.txt, t_page_bow_film.txt; arithmetic on the files' corners, no draw)
+
+(i) The rows' place from the hem's ring, median over the seen third, in mm and (at 2.37 px to the mm, W 225) in W:
+| rough | hem to first row | hem to second row |
+|---|---|---|
+| left, the page as it stands | 9.69 mm, 0.102 W | 17.38 mm, 0.183 W |
+| left, as BUILT | 6.88, 0.072 | 12.39, 0.131 |
+| left, (a) | 8.80, 0.093 | 15.77, 0.166 |
+| left, (a2) | 8.52, 0.090 | 15.35, 0.162 |
+| right, the page as it stands | 8.44, 0.089 | 15.28, 0.161 |
+The recorded rows are 0.091 to 0.113 and 0.158 to 0.191 W ours, 0.050 to 0.069 and 0.116 to 0.145 the copies'. So the page's draw
+forward holds 1.2 mm (0.012 W) of the left's first row's place and 2.0 mm (0.021 W) of its second row's, and nothing of the
+right's; under (a2) the left would stand as the right, and both would still stand 0.020 W or more past the copies' greatest on the
+first row and 0.016 W or more on the second. That remainder is the sheet's rows (STITCH_ROWS_V in build_hands.py, held by
+tests/hands.cuff-stitch.test.ts) and the hem's own make: not the page's step. Film's left: 9.13 and 16.73 mm as it stands, 8.02
+and 14.68 under (a2); film's right 8.13 and 14.95.
+Against the forecast: the left's second row 17.4 to 17.6 as it stands: 17.38, under by 0.02 (MISSED by that); (a2) 15.2 to 15.6:
+held (15.35); the right's 15.2 to 15.4: held (15.28); the share held by the draw forward 0.020 to 0.025 W: held (0.021).
+
+(ii) The hem's ring's bow along the arm over the seen third (+ toward the hand): the greatest, and at the middle corner:
+| | rough left | rough right | film left | film right |
+|---|---|---|---|---|
+| the page as it stands | +4.70, +2.57 mm | +1.82, +1.73 | +5.07, +3.83 | +2.23, +2.23 |
+| as BUILT | -3.72, -3.21 | +1.90, +1.90 | -1.98, -1.02 | +2.24, +2.24 |
+| (a) | +3.08, +1.15 | +2.11, +1.49 | +3.53, +2.33 | +2.69, +2.24 |
+| (a2) | +2.53, +0.59 | +2.07, +2.07 | +3.07, +1.90 | +2.24, +2.24 |
+| blendM 0.14 | +7.44, +6.35 | | +6.97, +5.94 | |
+The hem's own wave is about 2 mm on both cuffs with no draw forward at all. On the left the page's draw forward adds 2.0 to 2.2 mm
+to it (4.70 less 2.53; 2.57 less 0.59): 4.7 to 5.1 px in the still, 0.024 to 0.026 of the left hem's recorded length (196 px,
+rise 35.9 px, 0.183). So of the left's rise about 5 px of 35.9 is the page's step, if the bow lies wholly across the seen line
+(not read on a picture); (a2) would take that off and leave about 0.157 to 0.159 against the copies' 0.008 to 0.034. A longer
+blendM would ADD to it (0.14: +2.7 to +3.8 mm more).
+Against the forecast: the left's bow as it stands 1.5 to 3.5 mm: held at the middle (2.57), MISSED on the greatest (4.70); as
+built 4 to 8 mm away from the hand: MISSED (3.2 to 3.7); (a) and (a2) within 1.5 mm of nothing: held at the middle on rough (1.15,
+0.59), MISSED on the greatest (3.08, 2.53) and on film; the right's within 1.5 mm of nothing: MISSED (1.7 to 2.2: the hem's own
+wave, which I left out). The share of the rise, 0.017 to 0.039: held (0.024 to 0.026).
+
+So one step of the page holds a part of three red lines on the LEFT cuff, all MEASURED in the mesh: (RF3)'s first row (the cloth
+1.13 times as long), the rows' place from the hem (0.012 and 0.021 W), and the hem's seen line's rise (about 5 px of 35.9). It
+holds none of the right cuff's, and on no line is it the whole of the difference from the copies.

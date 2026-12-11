@@ -1,0 +1,14 @@
+rough left: change | hem corners read | hem to first row, mm: least to greatest, median | hem to second row, mm | the bow, mm (+ toward the hand): the greatest | at the middle corner | the hem's spread along the arm over the part read, mm
+   the page as it stands (blendM 0.07)              | 9 | 6.78 to 10.50, 9.69 | 14.43 to 18.26, 17.38 | +4.70 | +2.57 | 4.8
+   as BUILT (no draw forward)                       | 9 | 4.52 to 7.96, 6.88 | 9.64 to 13.88, 12.39 | -3.72 | -3.21 | 4.6
+   smooth step kept, blendM 0.10                    | 9 | 5.98 to 9.75, 8.76 | 12.67 to 16.82, 15.74 | +6.54 | +5.04 | 7.6
+   smooth step kept, blendM 0.14                    | 9 | 5.39 to 9.07, 8.04 | 11.42 to 15.64, 14.37 | +7.44 | +6.35 | 9.2
+   (a) the fall even                                | 9 | 6.13 to 9.66, 8.80 | 13.07 to 16.74, 15.77 | +3.08 | +1.15 | 3.1
+   (a2) the arch undone evenly, the 3 mm over 25 mm | 9 | 5.92 to 9.44, 8.52 | 12.63 to 16.37, 15.35 | +2.53 | +0.59 | 2.7
+rough right: change | hem corners read | hem to first row, mm: least to greatest, median | hem to second row, mm | the bow, mm (+ toward the hand): the greatest | at the middle corner | the hem's spread along the arm over the part read, mm
+   the page as it stands (blendM 0.07)              | 9 | 6.49 to 9.10, 8.44 | 13.33 to 15.94, 15.28 | +1.82 | +1.73 | 2.6
+   as BUILT (no draw forward)                       | 9 | 6.50 to 9.10, 8.39 | 13.33 to 15.93, 15.22 | +1.90 | +1.90 | 2.6
+   smooth step kept, blendM 0.10                    | 9 | 6.50 to 9.10, 8.44 | 13.33 to 15.93, 15.28 | +2.22 | +1.40 | 3.3
+   smooth step kept, blendM 0.14                    | 9 | 6.50 to 9.10, 8.44 | 13.33 to 15.93, 15.28 | +2.50 | +1.17 | 3.7
+   (a) the fall even                                | 9 | 6.50 to 9.10, 8.44 | 13.33 to 15.93, 15.28 | +2.11 | +1.49 | 3.1
+   (a2) the arch undone evenly, the 3 mm over 25 mm | 9 | 6.50 to 9.10, 8.30 | 13.33 to 15.93, 15.07 | +2.07 | +2.07 | 2.6
