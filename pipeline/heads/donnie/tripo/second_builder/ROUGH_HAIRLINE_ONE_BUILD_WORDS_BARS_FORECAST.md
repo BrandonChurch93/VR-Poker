@@ -1048,3 +1048,4 @@ and x5/unit_by_value/x5_kinds_read_by_chain_4_rough.json. Cost 103 s (I named th
 - THE 32 ROWS THIS CHAIN READ, each as on the standing folder: the chin on the page (the body before no px of the chin's skin): 14
   red by value, 2 passed; the chin at a spoken frame (line A6.79's frame 171): 6 red by value, 2 passed; the chin at the spoken frame
   with the jaw open widest (frame 119): 2 red by value, 6 passed.
+| 1273, 9 corner,paleline (10:00 to 10:01 AM; a later line of the table CHAIN BY CHAIN) | 55 s (forecast about 49 s) | 150 | 161 | 51 | 18 by cut names (chain 8's) | NECK STEP LEFT OUT |

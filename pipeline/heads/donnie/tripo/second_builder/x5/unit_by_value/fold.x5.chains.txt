@@ -16,3 +16,5 @@ chain trial_chain_8_the_fitted_pair.sh sha256 0613f921dfe68aa7 on x5 start 9:37:
 chain trial_chain_8_the_fitted_pair.sh exit 0 end 9:57:09 AM MT; clone differs 0
 chain trial_chain_4_the_chin.sh sha256 1a516a558aac7d17 on x5 start 9:58:18 AM MT
 chain trial_chain_4_the_chin.sh exit 0 end 9:59:52 AM MT; clone differs 0
+chain trial_chain_9_the_left_corners_bag_and_the_right_corners_pale_line.sh sha256 8e9d99d0e998e03a on x5 start 10:00:40 AM MT
+chain trial_chain_9_the_left_corners_bag_and_the_right_corners_pale_line.sh exit 0 end 10:01:26 AM MT; clone differs 0
