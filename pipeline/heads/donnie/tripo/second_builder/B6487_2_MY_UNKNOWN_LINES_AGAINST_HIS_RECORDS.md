@@ -568,3 +568,36 @@ Read against the notes before I wrote a word on it: NOT_MET.md
 400 to 403 (STATED there by the second mouth's builder, Dec 9)
 says the join's fit writes db9ba1f1 from e5d84f06 "the same
 bytes as on 657a61c8". So no find; nothing new.
+
+## No. 16: sought first, then FORECAST before a read by key (4:26 PM MT)
+
+No. 16 is my line "what holds 3 of the lower lids' 22 red at the
+look up: UNKNOWN". Sought by name first (ls | rg lid_looks,
+lower_lid), his records and mine.
+MISS, the fifth of its kind today: my own paper of 11:36 AM
+(B6356_4_ROWS_RED_BY_VALUE..., "The rows put to the lids at rest
+too", record b6356/lower_lid_rows_red_with_the_lids_at_rest_too_
+standing_pair.json) had answered part of it before I wrote
+"UNKNOWN" and "NO" in B6487 (2)'s table: of the three, two are
+red with the ball turned and no shape laid (film eyeball_R,
+rough eyeball_R); one is brought by its own shape (film
+eyeball_L, eyeLookUpLeft: step 0.7 mm with the shapes, 0.2
+without). The table's cell for No. 16 was wrong to say no record
+of mine holds more than his steps.
+Whose the record is: lid_looks_on_the_file.json was first
+committed by him (f379a9d3a, Dec 7) and written again by my own
+re-reads after 2c1ff4ebe (51e69acb9, beb01d10c, f53c8bed1, Dec
+8), on film ecafd11e and rough 0ede6f9a. So its cells are MINE
+by his tool lid_looks.py, not his record.
+What is still not read: the same columns at the file's REST (no
+ball turned). A new reader of that one record, by key, no run of
+lid_looks.py, no draw: lower_lid_rows_at_one_look_beside_the_
+files_rest.py. Forecast:
+- R1: film eyeball_R at the file's rest fails the row's lines
+  (the step 0.5 mm or more, or the column +5.0 at 0.5 or more).
+- R2: rough eyeball_R at the file's rest fails (1 or 2 columns
+  at 0.5 mm or more, by the outer corner).
+- R3: film eyeball_L at the file's rest holds all three lines.
+- R4: rough eyeball_L holds at all three readings.
+- R5: so two of the three are red at the file's rest, before any
+  look: the edge's own place on the file, not the look's doing.
