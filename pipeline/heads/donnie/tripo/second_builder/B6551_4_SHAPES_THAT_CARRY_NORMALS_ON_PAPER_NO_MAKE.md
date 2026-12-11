@@ -835,3 +835,38 @@ rough 0ede6f9a. No make. STATED, from no read:
   to 6,000 rows; so under the spare 90,224 B at 14 B a row.
 - V2: film, the two ends together: 700 to 1,500 rows.
 - V3: rough, the lips' box: 1,200 to 2,600 rows.
+
+## READ: rows kept to the lips' box and its ends, by sum (4:07 PM MT)
+
+MEASURED by sum (reader 6a88dcff7), the laugh's 14 shapes, heads
+NOT FITTED, no file made. Not in his records (a sum of today; the
+rule is his normals_into_shapes.py's as its words say it).
+| | film ecafd11e | rough 0ede6f9a |
+|---|---|---|
+| skin points resting in the lips' box | 849 | 468 |
+| rows, all of the skin | 16,302 | 6,611 |
+| rows, the lips' box | 3,143 | 1,842 |
+| rows, the -x end; the +x end | 790; 717 | 591; 559 |
+| rows, the two ends together (tool's adding) | 1,507 | 1,150 |
+| bytes at 14 a row: lips' box; the two ends | 44,002; 21,098 | 25,788; 16,100 |
+| bytes at 5 a row: lips' box; the two ends | 15,715; 7,535 | 9,210; 5,750 |
+- V0 HELD (16,302 and 6,611). V1 HELD (3,143; 44,002 B is 46,222
+  B under the film's spare 90,224 B, rows alone). V3 HELD
+  (1,842). V2 MISSED by 7: 1,507, I said 700 to 1,500.
+- Forecasts in all: 109 cells, 40 not held, 2 not judged.
+What the sums leave out, STATED:
+- the JSON words. By a line of my own, NOT a committed reader:
+  Sal's 70 NORMAL accessors take 13,605 characters of his file's
+  words written close (about 194 each), with 2 bufferViews each
+  whose words I did not sum. For Donnie's 67: about 13,000 B of
+  accessors and the bufferViews' words more. So the lips' box on
+  film at 14 B a row is about 57,000 B and the views' words,
+  against 90,224 B spare: UNKNOWN to the byte until a file is
+  made; none is.
+- the box's edge: a point outside the box that the face moves
+  keeps its rest normal; whether a step of shade shows at the
+  edge is UNKNOWN (it takes a draw; none made).
+- the fit: of heads NOT FITTED; the fit takes points out (z2).
+- rough: his row holds the rough to positions alone (wrong word
+  44); the rough's rows here are a sum, no more.
+Nothing made, named, offered or laid.
