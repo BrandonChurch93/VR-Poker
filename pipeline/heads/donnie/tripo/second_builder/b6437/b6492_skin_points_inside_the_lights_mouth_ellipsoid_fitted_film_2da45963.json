@@ -1,0 +1,89 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/skin_points_of_a_fitted_file_inside_the_lights_mouth_ellipsoid.py",
+ "firstLine": "A READ OF A FITTED FILE: it calls nothing MET. The rule and the box are typed by hand from the light's file.",
+ "head": {
+  "file": "w7.j3.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+ },
+ "boxAsTyped": [
+  0.0,
+  -0.084,
+  0.01,
+  0.036,
+  0.012,
+  0.018
+ ],
+ "skinPoints": 11731,
+ "skin": {
+  "whollyOffUnder0p75": 0,
+  "inPart0p75To1p15": 7,
+  "onOver1p15": 11724
+ },
+ "skinByAbsX": {
+  "0 to 12 mm": {
+   "whollyOffUnder0p75": 0,
+   "inPart0p75To1p15": 0,
+   "onOver1p15": 909
+  },
+  "12 to 24 mm": {
+   "whollyOffUnder0p75": 0,
+   "inPart0p75To1p15": 1,
+   "onOver1p15": 1363
+  },
+  "24 to 36 mm": {
+   "whollyOffUnder0p75": 0,
+   "inPart0p75To1p15": 6,
+   "onOver1p15": 1967
+  },
+  "36 to 48 mm": {
+   "whollyOffUnder0p75": 0,
+   "inPart0p75To1p15": 0,
+   "onOver1p15": 1037
+  },
+  "48 mm and over": {
+   "whollyOffUnder0p75": 0,
+   "inPart0p75To1p15": 0,
+   "onOver1p15": 6448
+  }
+ },
+ "skinsEdgeAtTheOpening": {
+  "points": 92,
+  "whollyOffUnder0p75": 0,
+  "inPart0p75To1p15": 7,
+  "onOver1p15": 85
+ },
+ "edgesEnds": {
+  "largestPlusX": {
+   "point": 2342,
+   "restPlaceMm": [
+    37.4,
+    -91.0,
+    16.6
+   ],
+   "d": 1.245
+  },
+  "largestMinusX": {
+   "point": 2111,
+   "restPlaceMm": [
+    -36.5,
+    -91.2,
+    17.3
+   ],
+   "d": 1.246
+  }
+ },
+ "ownColour": {
+  "whollyOffUnder0p75": {
+   "under0p5": 0,
+   "under0p9": 0
+  },
+  "inPart0p75To1p15": {
+   "under0p5": 0,
+   "under0p9": 0
+  },
+  "onOver1p15": {
+   "under0p5": 109,
+   "under0p9": 357
+  }
+ }
+}
