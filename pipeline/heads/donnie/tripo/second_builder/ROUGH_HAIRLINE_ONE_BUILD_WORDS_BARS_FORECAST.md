@@ -881,3 +881,55 @@ WHAT IS KNOWN NOW AND WHAT IS NOT: the near-black px are on the head draw, at th
 not the room behind, not the mouth's or the eyes' draws). Why those px of the dark paint are near black and the other
 25,821 are not: the light's; UNKNOWN to this tool. x5's 38 more near-black px at 26.3 gl (my subtraction) lie where its
 32 moved rows are met. Whether a reader sees it at 1x stays UNKNOWN. The rough hairline stays NOT MET by name.
+
+## 8:40 AM MT, Dec 11: B6272 (1): THE LONG ROWS on the x5 scratch rough: WORDS AND A FORECAST BEFORE THE FIRST RUN (jobs 1268 and after)
+EVERY COUNT OF THESE JOBS IS READ WITH THE NECK STEP LEFT OUT (B6077 (5)); none is laid beside a read that ran with it.
+B6272 (1), the lead, 8:24 AM MT: "The scratch rough at f99e8c833 goes on, as scratch alone, to your long rows: one process
+at a time, forecast written before the first run, row by row with its count and its cost; stop and mail at once on a red
+you did not forecast." (3): "Nothing placed, named, offered or laid; no bar moved or reworded; no row skipped or pinned; no
+sheet to the clerk before my word; your disk floor as ruled." This section is pushed before the first job is queued.
+
+WHAT RUNS (row (d) of this page: the folder's rows BY VALUE). The routine of the scratch film's read (jobs 1209 to 1229):
+a private copy of the folder, /dev/shm/x/fold.x5, holding the x5 scratch rough a8b7eb27 beside the standing film ecafd11e;
+ONE chain of the folder's own readers a queue file, by job 1268's file (job 1218's file with the pair, the copy's name
+and the fitted files changed, and the words NECK STEP LEFT OUT put before its line of counts; nothing else changed). The
+fitted files are the join's fits (0743e0b4): the x5 rough's of job 1258 (1a3f4fea) and the standing film's (2da45963).
+After each chain suite_rows.py reads all 362 rows of shapes.test.mjs in the copy beside the standing folder's rows
+(rhf6/unit_by_value/standing_folder.rows.json: 190 passed, 169 red by value, 3 unread) and one line says the count; the
+chain's cost stands beside it; the record is committed between jobs, never while one runs.
+THE ORDER, the rough's chains first, since the rough is the file that differs: 1 (the files alone; makes the copy); 2
+rough; 3 page,comp rough; 8 points,stills,read; 4 rough; 9; 5 rough; 6; 7 lids rough. Then the chains the standing film
+wants in a copy (2, 3, 4, 5, 6, 7 far eye and lids for film), as far as the tool unread_rows_by_the_chain_that_reads_them
+names rows still unread. No row is skipped: a row no chain has yet read stands as UNREAD in each count, not red, not green.
+Row (e) (the page's rows on both drawers) is the part of these chains that draws on gl and on ss; it has no job of its own.
+
+FORECAST, from the scratch film's read (which ended 170 passed, 188 red by value, 4 unread) and from u1's and h2's reads:
+- F1, the end state: rows 362; passed 170; red by value 188; unread 4.
+- F2, the unread 4: the three unread on the standing folder (the rough's point 1457; the hair's fold's texels, two rows)
+  and "Donnie's rough head made from Brandon's file ... is the file its json names" (a scratch rough is in no json).
+- F3, red by value in the copy and not on the standing folder: the rows of chain 8's read with the neck step left out,
+  19 by whole names, 18 by the tool's line, the SAME names as on the scratch film's copy. They are red in every copy of
+  mine that ran chain 8 so (the standing rough's included); the lead withdrew that read in B6077 (1). They stand as a read
+  withdrawn, not as reds of x5 and not as greens.
+- F4: NO OTHER row red by value now and not there. Why I forecast it: the 32 rows that moved lie at the hairline (29
+  places, the greatest move 1.419 mm, none outside the box); the rows read the mouth, the lips, the eyes, the lids, the
+  nose, the chin, the corners. The rows I name as nearest to the moved places, each forecast to read as on the standing
+  folder: "points that share a place at rest stay on one place" (713 sets; passes: bar 2 read 0 places split); "the
+  rough head carries the hair's bind T15s8 and the lower lids' rim" (two rows; pass); "the pale rim at the hair's front
+  edge, bar by bar" (three), "the pale rim ... before the ear, by the light alone" (one), "the skin beside the hair's
+  front edge before the ear: the wedge and the dash" (three): red by value on the standing folder, forecast red here too;
+  whether their VALUES differ: UNKNOWN, no number forecast.
+- F5: rows red by value there and not now: 0. One would be said as a miss of this forecast and is called nothing else.
+- F6, after chain 1 alone (the first run): passed between 95 and 115, unread between 115 and 135 (the scratch film's copy
+  read 105 passed, 131 red by value and 126 unread after chains 1, 2 and 3a; I hold no count after chain 1 alone, so the
+  range is wide); red by value now and not there: 0.
+A RED I DID NOT FORECAST, at which I stop and mail at once: any row red by value in the copy that is neither red by value
+on the standing folder nor one of chain 8's 19 names; a chain that exits other than 0; a count line that cannot be read.
+COST, by the scratch film's chains: chain 1 about 35 s; 2 rough 223 s; 3 page,comp rough 173 s; 8 1,180 s; 4 about 665 s;
+9 49 s; 5 rough 459 s; 6 about 40 s; 7 lids about 1,030 s a draw on ss, six draws, about 6,000 s. The film's chains: 2
+about 1,180 s; 3 about 810 s and 1,217 s; 4 665 s; 5 2,120 s; 6 38 s; 7 far eye 730 s; the film's lids 5,977 s.
+My sums: the rough's chains without its lids about 2,800 s; with its lids about 8,800 s; the film's without its lids
+about 6,800 s more; all of it about 21,600 s (6 hours). Chain 4 on the rough: I hold no cost (the film's is written).
+Disk: 0 MB on /; about 490 MB on /dev/shm (the scratch film's set); printed before each browser run; one browser at a
+time; no run under 2,000 MB free on /.
+A read on a scratch file: it calls nothing MET and places nothing. x5 is named to no one and offered to no one.

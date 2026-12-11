@@ -146,3 +146,19 @@ FORECAST:
    lips 0, chin 0; hairline at least 1. If a value of the lids or the ears differs by this rule, the 15 are not ties
    alone and I say so first.
 5. Cost 660 to 700 s; 0 MB on /; under 1 MB on /dev/shm.
+
+## 8:46 AM MT, Dec 11: job 1266 READ: the second reader on the x5 scratch rough, and beside the standing rough (662 s; disk 2,703 MB before, 2,704 MB after)
+MEASURED from commit b229ffee3 with 0 files differing; records reader_ties/*.job_1266.json and the job's log. A read on a
+scratch file: it calls nothing MET and places nothing; x5 (a8b7eb27) is named to no one and offered to no one. No bar is
+reworded and no count already written is replaced; the two rules are printed side by side (B6221 (1)).
+MISSES FIRST: none. Each line of the forecast written before the job read as written; the cost (660 to 700 s) too.
+- x5 alone: by sixRows against the sent reader's report of x5: 0 values differ. The file's order against a shuffled
+  order: sixRows 17 values differ (lids 8, hairline 3, ears 2, left ear 2, right ear 2); placesWithTies 0.
+- x5 beside the standing rough, by sixRows (the sent reader's rule): 20 values differ: hairline 5, lids 7, ears 3, left
+  ear 2, right ear 3; brows, nose, lips, chin 0. By part and by each value printed in job 1257 they are its 20.
+- x5 beside the standing rough, by placesWithTies: 6 values differ, ALL of the hairline: over 1 mm 15,512 -> 14,980; over
+  3 mm 141 -> 133; p95 1.48 -> 1.43 mm (2.52 -> 2.44 px); median 0.85 -> 0.84 px. Lids 0; ears 0 on both sides and both;
+  brows, nose, lips, chin 0.
+SO, as far as these two counts say it: the lids' and the ears' values that differed between the two roughs under the sent
+reader's rule do not differ under the rule that is stable under ties; no row of x5 moved there. The hairline's values
+differ under both rules, and under both in the same direction. The sent reader's numbers stand as sent.

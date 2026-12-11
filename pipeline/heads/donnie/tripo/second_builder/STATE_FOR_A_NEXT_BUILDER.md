@@ -1303,3 +1303,20 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   SECOND_READER_STABLE_UNDER_TIES_WORDS_AND_FORECAST.md; what they read is appended there.
 - STATED by my hand, counted by no tool: the rough's base-colour picture (the same bytes in x5 and standing) holds no
   near-black texel; in my 2x crops the near-black px lie on the dark sides of the hair's spikes in both heads.
+
+## 8:46 AM MT, Dec 11: B6272: the x5 scratch rough goes on to the long rows; the picture for the lead; the second reader on x5
+- B6272 (the lead, 8:24 AM): (1) x5 (/dev/shm/t/x5.rough.glb a8b7eb27, scratch, named to no one) goes to the long rows,
+  one process at a time, forecast first, row by row with count and cost; stop and mail at once on a red not forecast.
+  (2) one plain picture of the hairline box, both roughs. (3) nothing placed, named, offered or laid; no sheet.
+- (2) is DONE: branch agent/head-donnie-second-prints, commit e1627e828871cadf858d52f5d55b346909bacb29, file
+  prints/donnie_head_second/hairline_box_26.3_gl_rest_left_standing_rough_right_scratch_rough_as_drawn_and_4x.png and
+  its .record.json (job 1261's gl stills at 26.3, box 688,150,954,313; neck step and fit left out; left standing).
+- Jobs 1265 to 1267 are read (SECOND_READER page; ROUGH_HAIRLINE page, 8:34 AM). Job 1266 (above page, last section):
+  by the rule stable under ties the two roughs differ in 6 values, all of the hairline.
+- THE LONG ROWS: words and forecast in ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md (last section). Job file
+  job_1268_x5_scratch_rough_a_chain_in_the_private_copy_on_the_joins_fits.sh (env TAG, CHAIN, ARGS); wrappers in
+  /dev/shm/q/gen/1268 to 1274 (chains 1, 2 rough, 3 page,comp rough, 8, 4 rough, 9, 5 rough); copy ONE into
+  /dev/shm/q/todo/, commit between jobs, never while one runs. Reports: /dev/shm/g/b68/log.txt and x5.rows.afterTAG.json.
+  EVERY COUNT THERE IS WITH THE NECK STEP LEFT OUT: say so first, lay it beside no read that ran with it.
+- Old scratch cleared at 8:35 AM: /dev/shm/x/rr.rhf6 and rr3.rhf6 (the scratch film's chains' stills; their records are
+  in rhf6/). Next free job number: 1275.

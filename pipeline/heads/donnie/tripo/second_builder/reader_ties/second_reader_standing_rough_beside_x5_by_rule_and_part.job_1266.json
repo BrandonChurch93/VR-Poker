@@ -1,0 +1,262 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/second_reader_two_heads_values_that_differ_by_rule_and_part.py",
+ "toolSha256": "5a652679eaebd1b55dca0e1f2a9c4f32fb721050b288a86048b5362fa3932344",
+ "reports": [
+  {
+   "file": "second_reader_stable_under_ties_standing_rough.job_1265.json",
+   "sha256": "ab86e68f52a7cc4d5670f8821f02e28c60c978c390d2addeaba6a97741e6edf0",
+   "head": "standing_rough",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "madeFromCommit": {
+    "commit": "b0d0888d4499884762c91d8ed781e76ef277f13c",
+    "filesThatDifferFromTheCommit": 0
+   }
+  },
+  {
+   "file": "second_reader_stable_under_ties_x5_scratch_rough.json",
+   "sha256": "befa159008597856853476d586d8a205e7f06e2db75ae5f61dbaa6a4133f09bc",
+   "head": "x5_scratch_rough",
+   "headSha256": "a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32884a",
+   "madeFromCommit": {
+    "commit": "b229ffee32591185a64f731819d0e1f0475d53c8",
+    "filesThatDifferFromTheCommit": 0
+   }
+  }
+ ],
+ "rules": {
+  "sixRows": "the sent reader's rule: the triangles touching the 6 nearest rows of the head file",
+  "placesWithTies": "every place not farther than the 6th nearest place (rows at one place are one place) and the triangles touching any row at those places; least distance; of draws at that one distance the first in the file's list"
+ },
+ "byRuleAndPart": {
+  "sixRows": {
+   "brows": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "lids": {
+    "valuesRead": 20,
+    "valuesThatDiffer": 7,
+    "differing": [
+     {
+      "at": "/median/mm",
+      "a": 0.27,
+      "b": 0.28
+     },
+     {
+      "at": "/nearestOnDraw/eyeball_L",
+      "a": 1301,
+      "b": 1299
+     },
+     {
+      "at": "/nearestOnDraw/eyeball_R",
+      "a": 1245,
+      "b": 1246
+     },
+     {
+      "at": "/nearestOnDraw/head",
+      "a": 9553,
+      "b": 9554
+     },
+     {
+      "at": "/over1mmOnDraw/eyeball_L",
+      "a": 149,
+      "b": 148
+     },
+     {
+      "at": "/over1mmOnDraw/eyeball_R",
+      "a": 15,
+      "b": 16
+     },
+     {
+      "at": "/over3mm",
+      "a": 17,
+      "b": 16
+     }
+    ]
+   },
+   "nose": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "lips": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "chin": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "ears": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 3,
+    "differing": [
+     {
+      "at": "/over1mm",
+      "a": 21064,
+      "b": 21057
+     },
+     {
+      "at": "/over1mmOnDraw/head",
+      "a": 21064,
+      "b": 21057
+     },
+     {
+      "at": "/over3mm",
+      "a": 6138,
+      "b": 6142
+     }
+    ]
+   },
+   "earHisLeft": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 2,
+    "differing": [
+     {
+      "at": "/over1mm",
+      "a": 10539,
+      "b": 10540
+     },
+     {
+      "at": "/over1mmOnDraw/head",
+      "a": 10539,
+      "b": 10540
+     }
+    ]
+   },
+   "earHisRight": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 3,
+    "differing": [
+     {
+      "at": "/over1mm",
+      "a": 10525,
+      "b": 10517
+     },
+     {
+      "at": "/over1mmOnDraw/head",
+      "a": 10525,
+      "b": 10517
+     },
+     {
+      "at": "/over3mm",
+      "a": 3358,
+      "b": 3362
+     }
+    ]
+   },
+   "hairline": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 5,
+    "differing": [
+     {
+      "at": "/over1mm",
+      "a": 15807,
+      "b": 15313
+     },
+     {
+      "at": "/over1mmOnDraw/head",
+      "a": 15807,
+      "b": 15313
+     },
+     {
+      "at": "/over3mm",
+      "a": 317,
+      "b": 305
+     },
+     {
+      "at": "/p95/mm",
+      "a": 1.51,
+      "b": 1.46
+     },
+     {
+      "at": "/p95/px",
+      "a": 2.58,
+      "b": 2.49
+     }
+    ]
+   }
+  },
+  "placesWithTies": {
+   "brows": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "lids": {
+    "valuesRead": 20,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "nose": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "lips": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "chin": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "ears": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "earHisLeft": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "earHisRight": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 0,
+    "differing": []
+   },
+   "hairline": {
+    "valuesRead": 16,
+    "valuesThatDiffer": 6,
+    "differing": [
+     {
+      "at": "/median/px",
+      "a": 0.85,
+      "b": 0.84
+     },
+     {
+      "at": "/over1mm",
+      "a": 15512,
+      "b": 14980
+     },
+     {
+      "at": "/over1mmOnDraw/head",
+      "a": 15512,
+      "b": 14980
+     },
+     {
+      "at": "/over3mm",
+      "a": 141,
+      "b": 133
+     },
+     {
+      "at": "/p95/mm",
+      "a": 1.48,
+      "b": 1.43
+     },
+     {
+      "at": "/p95/px",
+      "a": 2.52,
+      "b": 2.44
+     }
+    ]
+   }
+  }
+ }
+}
