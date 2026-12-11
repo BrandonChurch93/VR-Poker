@@ -1,3 +1,4 @@
+// B6317 (3) (b): with "hold" the reader keeps back the page's turns from just before the row's ask for the drawer's name, so no sample is sent after it. The page is not changed.
 // B6301 (5): the reader of B6261 (film_reload_b6261.reader2.mjs) again, on the scratch dist, with one part more after the commit when asked ("after").
 // B6252 (4): a reader OUTSIDE the repo. The film reload row's own launch, server and steps (tests/page.b3635-reload.test.ts,
 // function read, lines 340 to 369 on 0743e0b4), film only, once. No file of the repo is changed. Added from outside: an init
@@ -73,6 +74,7 @@ const init = () => {
   }
   const raf = window.requestAnimationFrame.bind(window);
   window.requestAnimationFrame = (cb) => raf((ts) => {
+    if (P.hold) { (P.queue = P.queue || []).push(cb); P.held = (P.held || 0) + 1; return; }
     const n = ++P.n; const t0 = performance.now();
     P.cur = { calls: 0, tris: 0, clears: 0, blits: 0, links: 0, targets: {} };
     try { return cb(ts); } finally {
@@ -106,6 +108,7 @@ try {
   await page.waitForFunction(() => window.vrPoker.seated(), null, { timeout: 60_000 });
   T.seated = Date.now();
   await new Promise((r) => setTimeout(r, 2000));
+  if (process.argv[3] === "hold") { await page.evaluate(() => { window.__probe.hold = true; }); out("THE READER HOLDS THE PAGE'S TURNS from here (requestAnimationFrame callbacks kept back, as row B's watcher does): no sample can be sent after this point"); }
   T.nameAsk = Date.now();
   const machine = await page.evaluate(() => String(window.vrPoker.info().renderer ?? "unknown"));
   T.nameAnswered = Date.now();
