@@ -3583,3 +3583,53 @@ rows' ends before this was written.
   is over 30,000 ms. The same row was 27,463 ms on ee40bab0. A row that prints no ms: UNKNOWN by row.
 - Free disk before each file: 5,975 MB at the first, 5,974 MB at the last.
 - The browser files ran inside the group, each alone, as on ee40bab0 (the lead's B6048).
+
+## 70. The config: a search that finds starts where another tick rate is let differently, and two rows in words before their first run (12:15 AM MT)
+
+**The search (a print, no bar; outside the tree).** MEASURED: `npx tsx /tmp/fg/lv/cfg/search.mts` on the trial's
+branch at d276f59e, 41.3 s: the map's 8,881 starts inside the arm (section 67's grid and level turn), the guard
+`flightStaysOverTheTop` asked for flights of 90, 180, 216, 270 and 360 ticks (three seconds at 30, 60, 72, 90 and
+120 ticks a second).
+- 360 ticks: not let at 3 starts where 180 is let: (0.05, 0.75, 1.05), (0.10, 0.70, 1.05), (0.25, 0.75, 1.00).
+- 270 ticks: not let at 1 start where 180 is let: (0.10, 0.70, 1.05).
+- 216 ticks: not let at 2 starts where 180 is let: (0.05, 0.75, 1.05), (0.25, 0.75, 1.00).
+- 90 ticks: let at 4 starts where 180 is not: (-0.25, 0.70, 1.05), (0.05, 0.70, 1.05), (0.25, 0.70, 1.00),
+  (0.45, 0.70, 0.90).
+- These are seven starts, all at 0.70 or 0.75 m and at z 0.90 to 1.05 (the rail reaches to 0.600 m). STATED:
+  that is where the climb passes the rail's outer edge. No other start of the 8,881 differs for any of the
+  four lengths.
+
+**The fault, by a scratch ask of the shop's own system (MEASURED: `npx tsx /tmp/fg/lv/cfg/try.mts`, outside the
+tree).** A world made by hand (`emptyWorld`), the shop's system made and begun with a config whose clock is
+changed, a lighter in the left hand and a rocket in the right, the lighter said lit before each step, one step:
+- 120 ticks a second, the rocket at (0.05, 0.75, 1.05): the system notes `bottle_rocket.launch` by the hands'
+  work. The guard's own answer for 360 ticks from there is false. The guard asked 180.
+- 30 ticks a second, the rocket at (-0.25, 0.70, 1.05): nothing is noted. The guard's answer for 90 ticks from
+  there is true.
+- 60 ticks a second: a launch at the first start, none at the second.
+No caller in the tree gives a config of another tick rate today (section 68). Whether a whole night runs at
+another rate is UNKNOWN; the rows below ask the shop's system alone, on a world made by hand, and say so.
+
+**The two rows, in words, before their first run (tests/shop.rocketconfig.test.ts, mine). Each says both
+halves. The bar is the three rows' own: the measure of tests/shop.rocketflight.test.ts (groundAt, the rod at 281
+places less its half thickness, 1e-6 m). No new number is in a bar; the starts and the two clocks are the
+rows' staging.**
+1. "the shop's system with a clock of 120 ticks a second: a rocket held in the lit lighter's flame where the
+   flight of that clock's length (360 ticks) goes under the table's top is not heard as a launch on any step of
+   a second; moved, still in the flame, to where the flight of 360 ticks stays over the top, it is heard on
+   that step." Staged at (0.05, 0.75, 1.05) and then (0.05, 0.90, 1.05). The row itself measures, by the rows'
+   measure and not by the guard, that the flight of 360 ticks from the first start has a tick under and that
+   of 180 ticks has none, and that the flight of 360 ticks from the second has none.
+2. "the shop's system with a clock of 30 ticks a second: a rocket held in the lit lighter's flame where the
+   flight of that clock's length (90 ticks) goes under the table's top is not heard as a launch on any step of
+   a second; moved, still in the flame, to where the flight of 90 ticks stays over the top, it is heard on
+   that step." Staged at (0.40, 0.30, 0.90), the first of the three rows' places, and then (-0.25, 0.70, 1.05).
+   The row itself measures that the flight of 90 ticks from the first start has a tick under, that from the
+   second it has none, and that the flight of 180 ticks from the second has a tick under.
+- What I expect on the first run (a forecast, not a claim): row 1 red in its first half (a launch heard at the
+  first start); row 2 red in its second half (no launch heard at the second start).
+- The mend proposed, not made until the red rows are mailed: `worksHeard` takes the config and reckons the
+  flight's length by it (src/shop/hears.ts); src/shop/system.ts hands it the engine's config where it calls
+  `worksHeard`, as it hands `throwsHeard` and `grabsHeard` the engine's tick rate in the calls above it.
+  src/shop/system.ts is the shop's file and is not one of the two files of B6040 (2); it waits on no ruling and
+  is its own commit, so it can be taken out alone.
