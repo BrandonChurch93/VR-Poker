@@ -168,6 +168,41 @@ const grabHoldCache = new WeakMap<object, Map<string, Pose>>();
 const thenHoldCache = new WeakMap<object, Map<string, Pose>>();
 const THEN_HOLDS_MOST = 48;
 
+type ThenStart = { action: string; variant: number; since: number; line?: unknown; lineSince?: unknown };
+type ThenSlice = {
+  action: string;
+  variant: number;
+  actionSince: number;
+  actionUntil?: number;
+  before?: ThenStart | null;
+  befores?: ThenStart[];
+  lookAt?: unknown;
+  lookSince?: number;
+  lookUntil?: number;
+  lookVariant?: number;
+  lookBefore?: Record<string, unknown> | null;
+};
+/**
+ * A man's slice as `holdLThen` poses him for a tick gone by. His action is read back to the start he was in on
+ * that tick (`before`, `befores`), as before.
+ * SCRATCH TRIAL (road W, the lead's B6589 (3), Dec 11, 2026; not offered, not laid): on a tick before the look
+ * he is in began, the nine fields of the look before it (`lookBefore`, written by his own system where a look
+ * begins) are laid on the slice too. ONE LOOK BACK AND NO MORE: a tick before the look before began is posed in
+ * the look before all the same. Null or left out (a slice of the old kind): the look he is in, as before.
+ */
+export const sliceThen = (now: unknown, tick: number): ThenSlice => {
+  let slice = now as ThenSlice;
+  for (let n = 0; n < 12 && tick < slice.actionSince; n++) {
+    const before = slice.befores && slice.befores.length > 0 ? slice.befores[0] : slice.before;
+    if (!before) break;
+    const rest = (slice.befores ?? []).slice(1);
+    slice = { ...slice, action: before.action, variant: before.variant, actionSince: before.since, actionUntil: slice.actionSince, before: rest[0] ?? null, befores: rest };
+  }
+  const was = slice.lookBefore;
+  if (was && typeof slice.lookSince === "number" && tick < slice.lookSince) slice = { ...slice, ...was };
+  return slice;
+};
+
 /** Teardown handle for the currently mounted table scene, if any. */
 let activeDispose: (() => void) | null = null;
 
@@ -1807,17 +1842,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     // out of Vince's fan, stepped 60.5 mm at tick 45264, 43.0 mm of it the world's and the rest 11/17 of his
     // left hold's step of 31.6 mm with what the built hand is away from the world's coming off.
     const holdLThen = (name: "Sal" | "Vince" | "Donnie", man: HeldBody, tick: number): Pose => {
-      type Start = { action: string; variant: number; since: number; line?: unknown; lineSince?: unknown };
-      type Slice = { action: string; variant: number; actionSince: number; actionUntil?: number; before?: Start | null; befores?: Start[] };
-      let slice = world.men[name] as unknown as Slice;
-      for (let n = 0; n < 12 && tick < slice.actionSince; n++) {
-        const before = slice.befores && slice.befores.length > 0 ? slice.befores[0] : slice.before;
-        if (!before) break;
-        const rest = (slice.befores ?? []).slice(1);
-        slice = { ...slice, action: before.action, variant: before.variant, actionSince: before.since, actionUntil: slice.actionSince, before: rest[0] ?? null, befores: rest };
-      }
+      const slice = sliceThen(world.men[name], tick);
       const starts = (slice.befores && slice.befores.length > 0 ? slice.befores : slice.before ? [slice.before] : []).map((b) => `${b.action}.${b.variant}.${b.since}`).join(",");
-      const key = `${tick}|${slice.action}.${slice.variant}.${slice.actionSince}.${slice.actionUntil ?? ""}|${starts}`;
+      // SCRATCH TRIAL (road W, B6589): the look he is posed in is part of the question, so it is part of the key.
+      const key = `${tick}|${slice.action}.${slice.variant}.${slice.actionSince}.${slice.actionUntil ?? ""}|${starts}|${String(slice.lookAt)}.${slice.lookSince}.${slice.lookUntil}.${slice.lookVariant}`;
       let kept = thenHoldCache.get(man);
       if (!kept) thenHoldCache.set(man, (kept = new Map()));
       const had = kept.get(key);

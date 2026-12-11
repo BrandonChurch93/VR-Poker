@@ -337,6 +337,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
     const safeHold = Number.isFinite(holdTicks) ? Math.max(0, Math.min(1e9, holdTicks)) : 0;
     const ahead = aheadOf(ch, ctx.config);
+    // SCRATCH TRIAL (road W, B6589): `lookUntil` as it stands before this call moves it, for `lookBefore` below.
+    const untilWas = s.lookUntil;
     const rawPoint = lookPointOf(target, ch, s, world, ctx);
     const point: Vec3 = isFiniteV3(rawPoint) ? rawPoint : ahead;
     const same = isFiniteV3(s.lookPoint) && s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
@@ -358,6 +360,23 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // largest turn in one tick has less room than that (tests/faces.look.night.test.ts). `lookFromNow` is plus,
     // minus, times and one division on doubles, so the numbers are the same on every machine. `lookPoint`
     // stays as it was.
+    // SCRATCH TRIAL (road W, the lead's B6589 (3), Dec 11, 2026; not offered, not laid). The look he is in, whole,
+    // before a line of the new look is written: the table's drawer poses him in it on a tick before the new
+    // look began (draw.ts, `holdLThen`). Not written twice on one tick: a second look begun on the tick of the
+    // first keeps the look that stood before the tick.
+    const c3 = (v: Vec3 | null): Vec3 | null => (v ? [v[0], v[1], v[2]] : null);
+    if (s.lookSince !== T || !s.lookBefore)
+      s.lookBefore = {
+        lookAt: s.lookAt,
+        lookPoint: c3(s.lookPoint)!,
+        lookFromPoint: c3(s.lookFromPoint)!,
+        lookFromEyes: c3(s.lookFromEyes),
+        lookFromShoulders: c3(s.lookFromShoulders),
+        lookFromStand: c3(s.lookFromStand),
+        lookSince: s.lookSince,
+        lookUntil: untilWas,
+        lookVariant: s.lookVariant,
+      };
     s.lookFromEyes = isFiniteV3(from.eyes) ? [from.eyes[0], from.eyes[1], from.eyes[2]] : [ahead[0], ahead[1], ahead[2]];
     s.lookFromPoint = isFiniteV3(from.head) ? [from.head[0], from.head[1], from.head[2]] : [ahead[0], ahead[1], ahead[2]];
     s.lookFromShoulders = isFiniteV3(from.shoulders) ? [from.shoulders[0], from.shoulders[1], from.shoulders[2]] : [ahead[0], ahead[1], ahead[2]];
