@@ -3783,3 +3783,21 @@ file reads any of these rows red is UNKNOWN: it needs the file and its stills. T
 on first, on both drawers; a row red there and not on the standing rough stops the trial (B4920). The hair's rows are the
 hair's builder's (B2129): a red there would be said to the lead, not mended by me.
 Nothing built; no bar named or moved; the ONE build stays unspent.
+
+## 5:06 PM MT, Dec 10: the same rows on the standing rough, from a record in hand (no new read; no build)
+
+MEASURED before, job 1143 (my unit files on 3d532969, shapes.test.mjs reading my folder; /dev/shm/g/b25/unit.tip_3d532969.json;
+378 rows, 204 failed, as on bfa3d3fa): the 8 rows named at 5:06 PM read FAILED there on the standing rough 0ede6f9a:
+- B2129 (4), rows C and SP at point 1457: "no reading of this rough head file (sha256 0ede6f9a)".
+- B2571 (6), the pale rim by the light alone: drawer ss 7.06 against 22.212 or more.
+- B2660 (1) (i): drawer ss, the rim's lum 1 px out, 52.72, under its bar; (ii): drawer ss 47.71 against 53.658 or more;
+  (iii): drawer ss, the lines that carry the pale line, 0.1351, under its bar.
+- B2711 (2): the wedge, drawer ss, 0.7634 against 0.9 or more; the dash, drawer ss, 35 px against 0; the texels 142
+  against 0.
+So these rows stand red on the standing rough by record. A written file is read on them BY VALUE against these numbers,
+both drawers; a value that reads under the standing rough's stops the trial (B4920). The first words of each failure are
+copied; the bars that the copy cuts short are not restated here.
+STATED by arithmetic on the standing read (4:12 AM): 14 of the 29 points over 3 mm lie at the two temple places (11 at
+78.7, 72.3, -27.9; 3 at -82.1, 74.5, -31.9). A rule that leaves the temples' points unmoved cannot bring bar 1 to 0; so
+no forecast without the temples is worded.
+Nothing built; no bar named or moved; the ONE build stays unspent.
