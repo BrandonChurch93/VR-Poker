@@ -741,3 +741,45 @@ Forecast, taking the lay's move as even with s (that it is even: UNKNOWN):
 - rough right, first draw: the zero does not cross; the slides carry it: about 1.8 x s: s 0.25 at +0.3 to +0.6, s 0.5 at +0.7
   to +1.1, s 0.75 at +1.2 to +1.5.
 - the kept lay +0.0 at every s on all three.
+
+## 33. The shallower dark read, 01:50 MT (MEASURED on paper mixes of the kept stills, frame 400; print t_mix_s.txt; no draw, no build; no bar called MET or NOT MET on it)
+
+The move of the hem's last 3 px against the as-it-stands still of the same commit, in steps; s is the fed still's share.
+
+| cuff | s | by the tool as it stands | kept lay | one rule | the zero on the grid, px | the zero between the lines, px | slides, mean px |
+|---|---|---|---|---|---|---|---|
+| film right, second draw | 0.10 | +1.9 | +0.0 | +0.1 | -0.50 | -0.072 | +0.042 |
+| | 0.25 | +1.8 | +0.0 | +0.2 | -0.50 | -0.105 | +0.060 |
+| | 0.50 | +1.8 | +0.0 | +0.2 | -0.50 | -0.107 | +0.060 |
+| | 0.75 | +1.6 | +0.0 | +0.2 | -0.50 | -0.152 | +0.100 |
+| | 1 | +1.6 | +0.0 | +0.4 | -0.50 | -0.201 | +0.105 |
+| rough right, first draw | 0.10 | +1.9 | +0.0 | +0.0 | -0.50 | -0.010 | +0.000 |
+| | 0.25 | +0.1 | +0.0 | +0.0 | 0.00 | -0.001 | -0.013 |
+| | 0.50 | +0.6 | +0.0 | +0.1 | 0.00 | +0.093 | -0.114 |
+| | 0.75 | +1.8 | +0.0 | +0.0 | 0.00 | +0.470 | -0.442 |
+| | 1 | +1.8 | +0.0 | -0.1 | 0.00 | +0.492 | -0.465 |
+| rough left, second draw | 0.10 | -0.0 | +0.0 | +0.1 | 0.00 | -0.015 | +0.016 |
+| | 0.25 | -0.1 | +0.0 | +0.1 | 0.00 | -0.043 | +0.041 |
+| | 0.50 | -0.4 | +0.0 | +0.1 | 0.00 | -0.102 | +0.102 |
+| | 0.75 | -0.7 | +0.0 | -0.0 | 0.00 | -0.171 | +0.189 |
+| | 1 | +1.1 | +0.0 | +0.0 | -0.50 | -0.217 | +0.229 |
+
+The standing zeros between the lines: film right +2.015 px, rough right +2.008 px, rough left +2.676 px; the grid's lines lie
+0.5 px apart (at +2.000 and +2.500 here), so they stand 0.015, 0.008 and 0.176 px above a line.
+
+Against section 32's forecast, by name:
+- film right: HELD. s 0.1 +1.9 (forecast +1.9 to +2.2), s 0.5 +1.8 (+1.7 to +2.0), s 1 +1.6. The zero crosses its line at every s read.
+- rough left: HELD. s 0.1 to 0.75 read -0.0, -0.1, -0.4, -0.7 (forecast -0.8 to +0.2); the zero crosses between 0.75 and 1 (I wrote near 0.81).
+- the kept lay +0.0 at every s on all three: HELD.
+- rough right: MISSED at every s under 1, and one reading over 1 step that I did not forecast. I wrote the zero does not cross and the
+  move goes as 1.8 x s. Read: at s 0.10 the zero between the lines falls 0.010 px, the standing zero lies 0.008 px above its line,
+  it crosses, and the tool reads +1.9; at s 0.25 it falls 0.001 px, does not cross, +0.1 (forecast +0.3 to +0.6); s 0.5 +0.6
+  (forecast +0.7 to +1.1); s 0.75 +1.8 (forecast +1.2 to +1.5). The slides do not move evenly with s: -0.013, -0.114, -0.442, -0.465.
+  My assumption that the lay moves evenly with the dark's depth was wrong on this cuff.
+
+What it says and does not say: the three standing zeros lie 0.015, 0.008 and 0.176 px above a line of the tool's grid; on the two
+right cuffs a tenth of the dark carries the zero over that line and the tool's read moves 1.9 steps, while no px inside the last
+3 px differs and the kept lay and the one rule read 0.0 to 0.2. On rough right a quarter of the dark does not cross and reads +0.1:
+the move by the tool is not ordered by the dark's depth. I call the tool neither wrong nor right. It is a paper mix (B5780 (2)); a dark at
+s under 1 is not built, (RF1) at that depth is not read, no bar is called on it and no row is moved by it. UNKNOWN: film left's
+standing zero (not read in this section); frames 833 and 1500; what a tracked hand does.
