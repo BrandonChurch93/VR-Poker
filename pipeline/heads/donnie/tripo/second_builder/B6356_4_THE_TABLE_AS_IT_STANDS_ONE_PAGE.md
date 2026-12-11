@@ -281,6 +281,15 @@ points to a block at its foot. Nothing is built.
     px above it on the head's skin. On the fit of the standing film:
     UNKNOWN still. Forecasts 96 cells, 37 not held, 2 not judged.
 
+60. Added 4:00 PM MT, WRONG WORD 43, mine: I wrote that no record of mine
+    holds the lower lip's top band with the light's parts off. My
+    own print of Dec 9 (lip_rows_lum_no_shadow_lights_off_standing_
+    film_laugh and _rest, film ecafd11e fitted 2da45963, gl) holds it
+    with four lights off one each: at the laugh the band over the
+    box reads 1.102 lit, 1.193 with no man-fill-donnie, 1.125 with
+    no lamp-bounce. On rough: none. Forecasts 99 cells, 38 not held,
+    2 not judged. In B6487_2's paper.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

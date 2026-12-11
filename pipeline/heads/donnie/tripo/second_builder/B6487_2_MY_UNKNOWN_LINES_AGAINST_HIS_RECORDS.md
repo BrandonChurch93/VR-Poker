@@ -396,3 +396,38 @@ STATED, from no read:
   cells hold a like thing for the band over the teeth.
 - F19m: no file of mine or his reads Brandon's file for a
   mouth's inside.
+
+## Nos. 7, 8, 19 sought by name (4:00 PM MT). Wrong word 43, mine
+
+By file, no run, no draw. 21 names hold one of the words; by
+first commit (tool) 8 his, 13 mine.
+- F7m HELD: no file of mine holds the upper lip's lit rows with
+  the light's ellipsoid off. (One file of mine names the
+  ellipsoid since 2:16 PM: b6437/b6492_skin_points_inside_the_
+  lights_mouth_ellipsoid_fitted_film_2da45963.json, a count of
+  points, no draw. The table's "stands in no json of mine" was
+  written at 2:07 PM and is stale by that one file.)
+- F8m FELL. WRONG WORD 43, mine: the table says for No. 8 "none
+  on the light's parts taken off". My own record of Dec 9
+  (c4f28f9b9), lip_rows_lum_no_shadow_lights_off_standing_film_
+  laugh_gl_26.3_a_print.json and _rest_, holds the LOWER lip's
+  top band on the standing film (ecafd11e, FITTED 2da45963), gl,
+  26.3 from the seat, with four lights held not seen, one each:
+  | still | laugh: band, box, band over box | rest: band, box, band over box |
+  |---|---|---|
+  | lit | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |
+  | no man-fill-donnie | 165.9, 139.0, 1.193 | 190.8, 157.1, 1.215 |
+  | no neon | 180.4, 163.7, 1.102 | 192.1, 162.5, 1.182 |
+  | no fill | 177.0, 160.0, 1.106 | 189.5, 158.2, 1.198 |
+  | no lamp-bounce | 155.9, 138.6, 1.125 | 173.0, 132.5, 1.305 |
+  (Lum; STATED from my record, not run again.) His record
+  lower_lip_top_band_with_the_lights_parts_off.json takes away
+  more: each light's strength, all lights, the shadows, and the
+  skin material's pictures one by one, on rough 90406a6d and
+  film 657a61c8. Mine holds four lights only, film only, gl
+  only. On rough and on the rim's 2 rows: none of mine.
+  A print, a fitted read: nothing MET, nothing placed.
+- F19m HELD by name: the names with inside are of the built
+  head's opening and of the join's row; none reads Brandon's
+  file for a mouth's inside. A search by name, no more.
+Forecasts in all: 99 cells, 38 not held, 2 not judged.
