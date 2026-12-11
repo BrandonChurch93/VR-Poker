@@ -4748,3 +4748,54 @@ start: whether world.things.happened carries "tipped" or "spill" for glass.You o
 start to the end, and whether it already did before the take was asked. Forecast (STATED): T1, either word
 in 60 to 70 of 900 (the glass moved over 1 mm before the hold in 70). T2, 0 with the left hand and 0 with
 the dice. T3, "spill" in every start that has "tipped". T4, 0 before the take is asked.
+
+## 88. As found: the count of the tipped glass, the joined line by file, and the page of three ways (6:17 AM MT)
+
+No bar, no build, no row, no mend. Tools outside the tree.
+
+**The count as found** (the lead's B6204 (2); MEASURED, `npx tsx /tmp/fg/lv/cfg/tipped.mts` on 1c6baf8b, once).
+To the found fault by name, "on 1c6baf8b the scripted right hand's take tips the player's own glass": over my
+900 starts world.things.happened carries "tipped" for glass.You in 58, and "spill" in the same 58. All with
+the right hand: rocket 5 of 90 (seeds 9, 14, 46, 54, 58), darts 24, quarters 15, flare 14, dice 0; left hand
+0 of 450; 0 before the take is asked. The bought thing is held all the same in 42 of the 58. The house seed
+1987 is among them for the quarters and the flare. T1 FELL (forecast 60 to 70; 58: of the 70 starts where
+the glass moved over 1 mm, 12 are moved and not tipped). T2, T3, T4 met.
+
+**The joined line, by file, no run** (MEASURED, `git diff --numstat 1c6baf8b 0743e0b4`): 0 lines differ in
+src/hands/sources/scripted.ts, system.ts, poses.ts, reach.ts, grips.ts, tuning.ts, player-script.ts, and in
+src/scenes/table/layout.ts (the glass at (0.238, 0.328), line 197), queries.ts, things.ts, setup.ts.
+serve-places.json differs in the camera's line alone; bought.ts and kinds.ts in the camera and its print
+alone (STATED). By file the fault lies on the joined line too; as a count there it is UNKNOWN (not run).
+
+**The page as mailed** (the lead's B6200 (6); Mail 397), word for word:
+
+> THE PAGE (B6200 (6)): three ways for a take whose thing the open hand has pushed. On paper; nothing built.
+> 
+> What stands on 1c6baf8b, MEASURED: never held 52 of 900 (rocket 35, darts 12, flare 5; dice 0, quarters 0). In those 52, as the close begins, the thing lies 49.8 to 114.8 mm from where it slept and 42.0 to 107.7 mm from the pinch point less its size (the hold is given at 42); it is under 0.01 m/s in 39 of 52 and goes on by itself 42 mm or less in the close's 6 ticks in 51 of 52 (`npx tsx /tmp/fg/lv/cfg/close.mts`). On the four nights (hand.whole, seeds 1987, 2, 5, 9, 9,300 ticks) the 39 holds begun are all of flat things by the one reach (stack, fan, card); none is of a thing not flat (`npx tsx /tmp/fg/lv/cfg/ways.mts`).
+> 
+> WAY 1, the second way as built (aa4fa84f, a trial, not offered).
+> - Never held: 0 of 900, MEASURED, not a forecast; least to spare 0.7 mm; the second way begins in 53 starts.
+> - His ten lines: it answers none by its build. MEASURED beside them: (H) on the four nights the lines' ticks and the wrists' sum are byte for byte the same; on a night with a buy the hand's own next lines are 51 ticks later, the game's rows 0 ticks later in 5 of 6 starts and 1 tick in 1 (seed 9, UNKNOWN by name), the talk's 38 rows the same. It keeps (A), (B), (C), (D), (E), (F), (G), (I), (J).
+> - Ticks: four nights 0 (MEASURED). A night with a buy: +51 on the hand's lines after a take that makes the second way (MEASURED); a game step that waits on his hand in that window up to +51 (STATED, not in any print).
+> - Cost: 45 lines in and 4 out of the hands' file; it does not lay on the standing file (his measure, 3 of 4 hunks); the reads of his section 4 are still to do, save the four nights' line ticks (his 8), which stand MEASURED. 0 of 462 hands' rows and 0 of 1,066 table's rows differ from 1c6baf8b (MEASURED).
+> 
+> WAY 2, the aim alone (the close goes with the thing as it begins; no new leg).
+> - Never held, forecast: 30 of 900, anywhere from 10 to 52, low trust. For it: the thing lies still or nearly so in 51 of 52, so an aim taken once is not outrun. Against it: the hand slides 49.8 to 114.8 mm in the close's 6 ticks at the grasp's height toward a thing that lies where the hand's round left it, and the table's push (src/scenes/table/queries.ts lines 829 to 855) gives a thing within 45 mm plus its radius, ahead of the hand's way, the hand's own speed for as long as the hold is not given. Which comes first, the hold or the push, I cannot say by file.
+> - His ten lines: it answers (A) and (H). It keeps (B), (D), (E), (F), (G), (I), (J). On (C) I hold his reading wrong, below.
+> - Ticks: 0 on the four nights and 0 on a night with a buy (STATED by file: no phase added, no draw). But the wrists' places are UNKNOWN on the four nights: see (C) below.
+> - Cost: about 10 lines in the hands' file (STATED); then the same 900 starts and both groups again.
+> 
+> WAY 3, from over, for the bought things that are pinched and not flat (rocket, darts, dice, quarters, flare: 5 of the shop's 18 orders, MEASURED by grips.mts; the other 13 come from over already).
+> - By file it is one line: the test `gripFor(hand, shape).name === "fist"` of fromOver (scripted.ts lines 322 and 323 on 1c6baf8b; the same words at lines 396 and 397 of the standing ad2d9f1e) widened to these things. How it is widened (by kind, by a word of the table's, by size) is the hands' builder's to say.
+> - Never held, forecast: 0 to 5 of 900, low trust. For it: the same up, across and down at the same height (2 half heights plus 40 mm) held 53 of 53 on the trial; the table's push takes nothing when the hand does not move on the felt (queries.ts line 835), and over the thing the palm's 25 mm stands clear of a thing 6 to 20 mm high (STATED, by sum). It is the one way of the three that mends the cause: the thing is not pushed first.
+> - His ten lines: it answers (C), (D), (E), (F), (G), (I), (J): no second test, no chase, no slide, nothing in the stepper, no new saved field. (A): the way out is a reach() passed through overWhatStands; the way down is not, as in every take from over today. (B) as it stands today. (H) it does NOT answer, it makes it wider: see ticks.
+> - Ticks: 0 on the four nights (STATED from the measure above: no take of a thing not flat is in them). On a night with a buy every such take is longer by one reach (17 ticks or more, line 125) and draws 6 more numbers from the hands' stream (two more reach(), three each: lines 125, 338, 345), so every drawn time of the hands after it in that night moves, by no bound I can give; the file says the same of the roll and the keys at lines 316 to 319. Dice and quarters, which are held 180 of 180 today, would move too.
+> - Cost: 1 line; then every row of the hands' and the table's groups that takes one of these five things, the 900 starts, and the glass count again (the hand's way out ends 52 to 80 mm higher; whether the glass is still tipped is UNKNOWN).
+> 
+> WHERE I HOLD HIS READING WRONG, by file and line.
+> 1. (A), "every reach to a grip in this file is ... passed through overWhatStands": only phases[1] is (aa4fa84f line 150, 1c6baf8b line 142). In a take from over, the reach down to the grasp (line 338) and the lift (line 345) are not passed. So the trial's down leg stands as the standing from-over's does; its up and across legs are the new ones with no keep-off. Narrower than his line, not against it.
+> 2. Section 5, "the aim alone keeps (C)": the second block (aa4fa84f lines 653 to 660) reckons no reach at all; it reads the thing's step alone. So (C) falls away. In its place stands a thing his page does not say: with the close marked as it is, the block would move the close on every one-reach take whose thing has moved more than 1e-6 m, flat things too, and all 39 holds of the four nights are of those. No tick moves; the wrists' places may. A threshold would bring a reach test, and (C), back.
+> 3. (H), "a night with a thing bought: UNKNOWN": it is MEASURED since his page (prints N and P, above).
+> The rest I hold right by file: (B), (D) (lines 634 and 654 ask no "where"), (E), (F), (G) (line 355), (I), (J), and his section 5 that neither way 1 nor way 2 mends the cause.
+> 
+> MY OWN ORDER, for the lead to weigh, not a ruling asked: way 3 if the hands' builder can take the moved ticks on nights with a buy; way 1 only with the reads of his section 4 done; way 2 not before one scratch measure of its 900 starts, since its forecast is the least sure of the three.
