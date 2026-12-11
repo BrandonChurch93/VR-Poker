@@ -696,3 +696,23 @@ take, in one place"). Every line names its file. No make.
    B5548, B5572 (3)).
 
 Nothing is made, tried, named, offered or laid.
+
+## A limit of line 6: the sums are of heads NOT FITTED (3:50 PM MT)
+
+STATED from my z2 record (trial_z2_normals_after_the_fit_film.
+json, Dec 9; not run again): through the join's fit the film
+head has 12,499 points, 768 of them the fit's own new points,
+and does not hold 4,025 of the raw head's points. Of the smile's
+pair's 1,733 and 1,605 rows, 1,492 and 1,356 were kept, none
+changed, none lost to zero; 241 and 249 raw points with a row
+(13.9 and 15.5 in 100) are not in the fitted head; 65 and 66 of
+the fit's own points took a row (the lip loop's copies), the
+rest of its points have none. The fitted trial was 7,796,188 B,
+63,124 B over the standing fitted film, 2,203,812 B under
+10,000,000.
+
+So line 6's counts are of the head before the fit. On the page's
+head the rows at points the fit takes out do not arrive, and the
+fit's own piece by the lips carries none but the loop's copies.
+What the page's head would then show by the lips: UNKNOWN; it
+takes a fitted trial, which is a make, not made.
