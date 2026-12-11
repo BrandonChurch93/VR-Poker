@@ -88,3 +88,8 @@ PUT RIGHT 4:39:11 AM MT Dec 11 (clock read), N1 and N2, by b6155/cpedge.page.txt
  against the middle, not "about 6 px" and not "17 px hidden". The upper edge of the seen row is the lip's, the head's (B5684).
  THE FIFTH RULE, by B6168 (2), one line: rule X is the px whose red less green is under 0.235 of red, with Lum over 50, hanging with the seed
  (q1bar.py line 37); on the copy it reads 0.747 at the right end (0.748 by its own px) and 0.978 at the left. Neither end is called MET.
+
+PUT ON 4:57:23 AM MT Dec 11 (clock read), by b6168/two.page.txt: two readers measured the copy's ends by the recipe of B6168 (5).
+ The LEFT band's floor of 0.910 DOES NOT HOLD: their twelve rules read 0.892 to 0.949, the two first rules 0.908 and 0.922.
+ The RIGHT band's ceiling of 0.750 DOES NOT HOLD three of the twelve: 0.696 to 0.768, the two first rules 0.698 and 0.719.
+ Both bands stay written above as they were and are marked here as not holding. No new band is written by me. Neither end is MET.
