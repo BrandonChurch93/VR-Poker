@@ -1,0 +1,69 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md",
+ "fromLine": 261,
+ "toLine": 384,
+ "records": 131,
+ "leaves": 3791,
+ "least": 100.0,
+ "numbersRead": 65,
+ "foundInARecord": 54,
+ "foundInNone": 11,
+ "notFound": [
+  {
+   "line": 271,
+   "number": "666",
+   "text": "c79d6710): the skin stands before 380 of 666, 366 of 711, 451 of"
+  },
+  {
+   "line": 271,
+   "number": "366",
+   "text": "c79d6710): the skin stands before 380 of 666, 366 of 711, 451 of"
+  },
+  {
+   "line": 289,
+   "number": "1.102",
+   "text": "box reads 1.102 lit, 1.193 with no man-fill-donnie, 1.125 with"
+  },
+  {
+   "line": 289,
+   "number": "1.193",
+   "text": "box reads 1.102 lit, 1.193 with no man-fill-donnie, 1.125 with"
+  },
+  {
+   "line": 289,
+   "number": "1.125",
+   "text": "box reads 1.102 lit, 1.193 with no man-fill-donnie, 1.125 with"
+  },
+  {
+   "line": 310,
+   "number": "1,507",
+   "text": "the two ends together 1,507 and 1,150. The JSON words are not"
+  },
+  {
+   "line": 310,
+   "number": "1,150",
+   "text": "the two ends together 1,507 and 1,150. The JSON words are not"
+  },
+  {
+   "line": 342,
+   "number": "10,000,000",
+   "text": "6,449,756 B (10,000,000) or 6,935,516 B (his suite's MAX_BYTES"
+  },
+  {
+   "line": 342,
+   "number": "6,935,516",
+   "text": "6,449,756 B (10,000,000) or 6,935,516 B (his suite's MAX_BYTES"
+  },
+  {
+   "line": 343,
+   "number": "10,485,760",
+   "text": "10,485,760, head.test.mjs 16); which is the rough's bar is"
+  },
+  {
+   "line": 345,
+   "number": "163,456",
+   "text": "163,456 B by the commit's own numbers; my readers on a copy of"
+  }
+ ]
+}

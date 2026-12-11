@@ -921,3 +921,26 @@ on_the_file.json. Forecast:
   a record holds under another value.
 With so many records a number may be found by chance; the check
 is weaker here than on the two papers, and says so.
+
+## The check on the one page's items 56 to 72: the read (4:44 PM MT). G1, G2 held
+
+Tool at 700532846 unchanged; record b6437/b6487_check_of_the_
+one_pages_lines_261_to_384_against_129_records_and_two_of_his.
+json.
+- numbers read 65; found in a record 54 (83.1 in 100); found in
+  none 11. G1 held.
+- the 11: item 57's 666 and 366 and item 60's 1.102, 1.193 and
+  1.125 stand in records outside b6437 that the items name; a
+  second run on lines 267 to 291 against those two (his eye_
+  dark_px_of_the_box_by_part.json, his before 2c1ff4ebe and not
+  changed since; my lip_rows_lum_no_shadow_lights_off_standing_
+  film_laugh_gl_26.3_a_print.json) finds all five (record
+  b6437/b6487_check_of_the_one_pages_lines_267_to_291_against_
+  the_two_records_they_name.json). Item 64's 1,507 and 1,150 are
+  sums of the two ends (790 + 717; 591 + 559, added again by a
+  line of my own). The other 4 are bars and differences of item
+  69, added again in the (4) paper's check.
+- G2 held: none is a count a record holds under another value.
+With 129 records a number can be found by chance; this check is
+the weakest of the three.
+Forecasts in all: 161 cells, 49 not held, 2 not judged.

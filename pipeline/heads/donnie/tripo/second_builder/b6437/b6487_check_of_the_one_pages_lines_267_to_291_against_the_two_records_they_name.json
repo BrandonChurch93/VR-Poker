@@ -1,0 +1,24 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md",
+ "fromLine": 267,
+ "toLine": 291,
+ "records": 2,
+ "leaves": 454,
+ "least": 100.0,
+ "numbersRead": 14,
+ "foundInARecord": 12,
+ "foundInNone": 2,
+ "notFound": [
+  {
+   "line": 280,
+   "number": "449",
+   "text": "c79d6710: the band 135 px on the fit's pieces, 449 and 444 dark"
+  },
+  {
+   "line": 280,
+   "number": "444",
+   "text": "c79d6710: the band 135 px on the fit's pieces, 449 and 444 dark"
+  }
+ ]
+}
