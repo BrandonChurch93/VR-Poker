@@ -110,3 +110,76 @@ tools/loose.sh.
 By sums for the first way (the way down begins one tick later): on the laying tick the card goes with
 the hand, 46.0 mm; then 24.3 mm a tick; on the hand's next step 8/12 of 45.8 mm with 24.3 mm, 54.8 mm at
 the most; then 4/12 of 45.7 mm with 24.3 mm, 39.5 mm at the most. The way down takes 13 ticks, not 12.
+
+## The trial of the first way (the way down begins one tick later), read whole (MEASURED, Dec 10 to 11)
+
+Scratch only, named, offered and laid to no one: branch agent/blender-table-trial-fanlate, the red row
+181fea47cbe044065b8a81243da78f63f49e49ea, the build a159ce212340e6561fc65a566093e1d84ee0c63c over the
+fourth build 94f5589136f458af1160a9560f833efccb30f82c. Headset: UNKNOWN.
+
+RED, first: tests/table.carryfan is red on a159ce21, 2 of 2, by the build (its line 105 reckons that tick
+the first for both ways; "Vince fold.1@16: card.0 is 0.583 of its way", 20.3 mm against 0.01). NOT MET by
+name. By bar 6: numbers only, no further build. The lead rules the words or the trial's close
+(kit/notes/table-carryfan-words.b6061.md).
+
+- Bar 1: the red row tests/table.fandown seen failing on 181fea47 (5 steps over 60 mm on tick 14,772, the
+  largest 61.0 mm, card.24, Donnie "pull in the pot"); on a159ce21 it passes, 0 over 60 mm, the largest
+  57.7 mm (tick 12,232, stack.Vince.7).
+- Bars 2 and 3: the whole night of every seed from 1 to 24, the men's own givers, every thing as drawn, one
+  night at a time, before (94f55891) and now (a159ce21):
+
+| seed | before, on 94f55891: steps over 60 mm, largest | now, on a159ce21: steps over 60 mm, largest |
+| --- | --- | --- |
+| 1 | 0, 58.6 mm | 0, 58.6 mm, tick 8,144, stack.Vince.11, Vince "ante" |
+| 2 | 0, 58.6 mm | 0, 58.6 mm (by tests/table.loosesteps, the group's own row for this night) |
+| 3 | 0, 59.7 mm | 0, 59.7 mm, tick 53,912, card.49, Sal "lean back" |
+| 4 | 2, 60.8 mm | 0, 58.6 mm, tick 18,644, stack.Vince.5, Vince "ante" |
+| 5 | 0, 58.6 mm | 0, 58.6 mm, tick 27,144, stack.Sal.12, Vince "ante" |
+| 6 | 3, 61.0 mm | 0, 58.6 mm, tick 45,024, stack.Donnie.19, Vince "ante" |
+| 7 | 0, 58.6 mm | 0, 58.6 mm, tick 27,192, stack.Vince.11, Vince "ante" |
+| 8 | 0, 58.6 mm | 0, 58.6 mm, tick 68,944, stack.Sal.14, Vince "ante" |
+| 9 | 0, 58.6 mm | 0, 58.6 mm, tick 42,476, stack.Vince.8, Vince "ante" |
+| 10 | 3, 61.1 mm | 0, 58.9 mm, tick 55,304, card.13, Sal "laugh" |
+| 11 | 0, 57.7 mm | 0, 57.7 mm, tick 7,752, stack.Vince.7, Vince "call" |
+| 12 | 0, 58.6 mm | 0, 58.6 mm, tick 13,592, stack.Vince.13, Vince "ante" |
+| 13 | 0, 57.7 mm | 0, 57.7 mm, tick 9,380, stack.Vince.11, Vince "call" |
+| 14 | 0, 56.1 mm | 0, 56.1 mm, tick 15,912, stack.You.4, Vince "raise" |
+| 15 | 0, 57.7 mm | 0, 57.7 mm, tick 15,868, stack.Vince.13, Vince "ante" |
+| 16 | 7, 61.0 mm | 0, 58.6 mm, tick 21,424, stack.Vince.1, Vince "ante" |
+| 17 | 4, 60.7 mm | 0, 58.6 mm, tick 27,040, stack.Vince.1, Vince "ante" |
+| 18 | 4, 61.2 mm | 0, 58.6 mm, tick 15,288, stack.Vince.13, Vince "ante" |
+| 19 | 6, 60.9 mm | 0, 58.6 mm, tick 25,208, stack.Vince.9, Vince "ante" |
+| 20 | 0, 58.6 mm | 0, 58.6 mm, tick 31,620, stack.Vince.1, Vince "ante" |
+| 21 | 0, 57.7 mm | 0, 57.7 mm, tick 7,800, stack.Vince.11, Vince "call" |
+| 22 | 2, 60.5 mm | 0, 58.6 mm, tick 54,736, stack.Donnie.7, Vince "ante" |
+| 23 | 0, 59.8 mm | 0, 59.8 mm, tick 22,284, card.28, Sal "fold" |
+| 24 | 4, 60.8 mm | 0, 59.1 mm, tick 26,712, card.27, Sal "lean back" |
+
+Sums over the nights both read: before 35, now 0. Nights where the largest step is higher now: none.
+
+  All nine nights that had steps over 60 mm read 0; on no night is the largest step higher. Seed 3's 59.7 mm
+  (card.49, tick 53,912) and seed 23's 59.8 mm (card.28, tick 22,284) are the same steps as before: nothing
+  is changed for them.
+- Seed 19's six before, by name (the 94f55891 log): tick 18,896: card.1 60.1, card.32 60.9, card.33 60.5 mm;
+  tick 61,976: card.5 60.9, card.26 60.5, card.37 60.1 mm.
+- Seed 22, card.28, 60.5 mm at tick 13,188 before: the card is Donnie's, in his fan (slot 4), in no hand of
+  the world; Donnie does "pull in the pot" since tick 13,168: the fan's way down. Now 45.3 mm on that tick
+  and 47.0 mm the largest on that way down (tick 13,192).
+- Not the table's and not touched: seed 24 holds five steps over 60 mm of cards that went with Vince's left
+  hold in "pull in the pot" (the largest 67.6 mm, card.31, tick 107,780; his hold went 74.1 mm). The row
+  counts them as the hand's; the line is the same letter for letter before and now.
+- Bar 4: tests/table.handsteps 16 of 16 and tests/table.handsteps.moreseeds 3 of 3 pass; their 11 printed
+  lines are the same letter for letter as on 94f55891.
+- Bar 5: the group on a159ce21: 88 files (87 pass, 1 failed), 1,055 rows: 1,052 pass, 2 red (carryfan), 1
+  expected fail. On 94f55891: 87 files, 1,054 rows, 1,053 pass, 1 expected fail. 1,054 + 1 = 1,055;
+  1,053 + 1 - 2 = 1,052. The two logs differ in timings, carryfan's two rows and the new fandown line.
+  NOT MET by carryfan alone. tsc 0; `new WeakMap` in src/scenes/table 4; no import from src/shop.
+- Before any of it is named or offered (B6057 (5)): the nine nights (4, 6, 10, 16, 17, 18, 19, 22, 24) are
+  read once on the joiner's tip as it then stands. Not done.
+
+Not read: seeds past 24; the four files outside the table's group that name the fan's way; browser files;
+the headset; seed 4 card.47's hand by name.
+
+The logs: branch stills/table_builder_twenty, folder stills/table_builder_twenty/b6039/:
+loose.a159ce21.s1.log to .s24.log (no .s2), group.a159ce21.log, rows.ona159ce21.log,
+fandown.row.on181fea47.log, who.a159ce21.s22.card28.log.
