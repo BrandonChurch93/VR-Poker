@@ -1,0 +1,49 @@
+fold2_p1_older_words_VIII.txt -- Vince's head, FILM: WORDS AND FORECAST for the lead's B6265 (2) and (3), pushed BEFORE the tool
+exists and before any read or call. By /root/vince_head_second, clock read 7:55:18 AM MT, Dec 11, 2026. No build, no draw, no
+make, nothing placed, named or laid; no file under root. B6265 crossed my Report 332 of 7:52 AM (three notes beside the paper:
+the file of the step is fit_head.py by its own lines; the commit UNKNOWN); what the notes say is the forecast's ground below.
+
+READ VIII (B6265 (2)): ONE capped read of the older film blob 72111dd2 (pair n's film), once.
+ What lands where: the "about 290 MB" of my ask is the process's MEMORY at its peak, not disk. On disk the read costs ONE copy of
+   the blob, 9,989,532 B (10 MB), written by `git cat-file blob` from the clone's own objects to /dev/shm/fold2_older/, and a
+   print of a few KB under /dev/shm/fold2_sheet/. Root: 0 MB. The copy is taken away when the read is done; shared memory's
+   free MB is said before the copy, after the read and after the copy is gone.
+ The tool: fold2_p1_older_read.py, new and short, pushed before its run. It loads a film with the tree's own mouth_read.py and
+   takes fold, rim and the height from jaw050_rows_faces.py lines 25, 26 and own_peak_fold_eased.py lines 40 to 46, line for
+   line, with NO shape laid (the head as the file has it).
+ ITS OWN CONTROL, in the same process, no row of the read: the same sum on the placed film of the tree (blob 4bcaaff2) must give
+   read VI's column "height over the rim with no shape" for all 27 points to 0.001 mm and VI's "87 of 212, highest 1.99 mm".
+   If not, the tool STOPS and the older blob is not read.
+ Rows on blob 72111dd2: (a) points, triangles, parts and the points named behind the lips against the placed film's: the same
+   or not; (b) the fold's count over 0.5 mm with no shape and the highest; (c) the 27 one by one: height with no shape in
+   72111dd2, in the placed film, and how far the point's own rest place differs between the two (mm, and y alone); (d) how many
+   rim points and how many fold points lie elsewhere at rest in the two films, the greatest distance, and their numbers;
+   (e) the 27 points' rest rows of 72111dd2 written to /dev/shm/fold2_sheet/ as a small reference for (3) (27 rows of 3 numbers).
+ No bar. NOT read: the peak, the rough head, blob ce2108cb, the seat, any still.
+ FORECAST VIII: 5 to 30 s, memory peak under 300 MB, root 0 MB, /dev/shm 10 MB while it runs and under 0.1 MB after.
+   (a) the same. (c) 22 of the 27 at the very same rest place in both films (0.0000 mm); 5 differ: 5883 and 27815 by 0.181 mm,
+   5884 by 0.334, 5886 by 0.481, 5887 by 0.493, all in y. Their heights in 72111dd2 between 0.80 and 1.35 mm, all five over
+   0.5 mm (Report 331 reckoned 0.864, 1.170, 1.192, 1.272, 0.864 with the rim taken as not moved). (b) between 80 and 87 of
+   208 to 212 over. (d) rim points that lie elsewhere: 0 to 6; fold points that lie elsewhere: 5 to 14.
+
+READ IX (B6265 (3)): the older history of the one path public/assets/men/vince-head.film.glb, through GitHub's API. No fetch, no
+ deepening, nothing added to the clone.
+ Calls, in this order, each written under /dev/shm/fold2_older/ and read there: (i) the list of commits of agent/head-vince that
+   touch the path (repos/.../commits?path=...&sha=85a2bb58..., 100 a page); (ii) for a commit that is needed, the file's blob
+   hash by the contents listing of public/assets/men at that commit; (iii) a blob by its hash, raw, ONE at a time, 10 MB each,
+   read capped by the tool's second mode and removed before the next.
+ The tool's second mode ("rows"): a film file -> its git blob hash, bytes, the head's count of points, and for the 27 points
+   how far each rest row lies from the reference of VIII (e); if the count of points is not 28,273 it says "another mesh" and
+   reads no row.
+ The walk: from pair n's film back, halving the list each time, to find the youngest commit whose film has any of the 22 (the
+   27 less 5883, 5884, 5886, 5887, 27815) at another rest place or is another mesh. That commit's own message and the files it
+   changed name the step. At most 9 blobs; if it takes more I stop and say where the walk stands.
+ FORECAST IX: the list holds 80 to 400 commits (1 to 4 pages, under 3 MB in all). Each blob 5 to 20 s to bring and 2 to 8 s to
+   read, under 250 MB of memory, 10 MB of /dev/shm at a time, root 0 MB. WHICH STEP I EXPECT MOVED THE 22: none by places. I
+   expect them at the same rest place in every film back to the last whole make by fit_head.py (the file whose record says
+   9,990,576 B, or a make before it of the same mesh), and before that make another mesh; so the step would be the make itself:
+   fit_head.py's carry (lines 821 to 827 and 1008 to 1013). I hold this 3 to 1; the other case is a step by places before pair
+   n that moved rest rows behind the lips (I know of none by name).
+ If the API gives no list or no blob: said as a miss, and the step stays UNKNOWN by name.
+Limits as they stand: stop at 1,600 MB of root, no run under 1,640 MB; one process at a time; every python capped (ulimit -v
+3000000). agent/head-vince stays at 85a2bb58.
