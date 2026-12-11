@@ -131,6 +131,30 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    the ear). The mirrored count says more of the px changed at all there go from his than toward (31 / 20; 159 / 65),
    their middle up 0.01 mm; it does not say 6b moves (5,862 and 22,578 before and after) nor what a reader sees.
    NOT READ: the held look and blink on swiftshader; the unit rows by value; a reader at 1x.
+   BROUGHT TO NOW (4:01 AM MT, Dec 11; every number copied from NOT_MET.md, none read anew; a read on the scratch film calls
+   nothing MET and places nothing, B6096 (3)):
+   - The held look and the blink on swiftshader, film (job 1208, 10:25 PM Dec 10): no cell parts the two films but file
+     names and sha256 (rhf6/rows/held_look_and_blink_ss_film_scratch_beside_standing.json).
+   - The unit rows by value, in a private copy WITH ITS NECK STEP LEFT OUT (B6077 (5); jobs 1218 to 1229; closed as a read
+     3:29 AM): records beside the folder's leaf by leaf, every number as on ecafd11e but ONE (shape normals at widestSpeech
+     over 10 degrees, 2,555 beside 2,554; point 14707, off 19.0079 beside 7.1584 degrees; no row reads it). The copy's rows:
+     170 passed, 188 red by value, 4 unread; 19 of the reds are chain 8's read, withdrawn by B6077 (1)
+     (rhf6/unit_by_value/; shape_normals_widestSpeech_points_that_part_a4ed93f6_beside_ecafd11e.json). These counts ran
+     with the neck step left out and are not laid beside the folder's own.
+   - Point 14707 from the seat, by files (3:53 AM): its three triangles (11191, 11828, 11830) cover 2 to 15 px middles
+     (26.3, 13.3; rest, widestSpeech; both files); in 0 of them is one of the three nearest the seat
+     (rhf6/stills2/point_14707_px_from_the_seat_*.json).
+   - Stills from the seat, standing beside scratch (jobs 1194 and 1230; 16 stills by my sum): px that differ (26.3; 13.3): rest gl
+     137; 516; rest ss 135; 504; widestSpeech gl 138; 503; widestSpeech ss 137; 496; greatest 72 to 100 of 255; 0 px left
+     of column 800. My forecast F3 (widestSpeech inside the rest's boxes) MISSED in all four pairs by 17, 15, 46, 48 px,
+     none over 8 of 255; F2 missed at 26.3 by 1 px (rhf6/stills2/stills_px_that_differ_*.json,
+     px_outside_the_forecasts_box_*.json).
+   - Why (3:55 AM, by files): each of those px lies in, or within 0.29 px of, one of the 73 triangles on the 20 moved
+     points at the place the face carries it to (rhf6/stills2/px_outside_against_moved_points_*.json).
+   - A blind sheet of the ear (3:59 AM): LAID on scratch from those 16 stills, 972 x 3786 px, 12 rows, sha256
+     5d3026987280; NOT sent; key and record unpushed (STATE_FOR_A_NEXT_BUILDER.md). It goes nowhere without the lead's word.
+   STILL NOT READ: a reader at 1x (two readers, by the sheet, on the lead's word alone); the light on the moved triangles
+   as a count of its own. By B6151 (2): a4ed93f6 stays on scratch, not placed, nothing MET by it.
 6. THE FOUR ROUGH LIDS ROWS (B2892 (2), B2902 (1)). The eye at the picture's left shows on rough 1.163, 1.180, 1.155, 1.147 of
    film's ball px; the bar is 0.9 to 1.1. B5258: film moves toward the copy, rough is not moved toward film; the ONE trial is
    spent (e1). A build: the film's lower lid toward the copy. Risk: film bytes; the rows' other eye (1.016 to 1.065, inside).
@@ -189,3 +213,9 @@ reports on gl (19 by my sum) and the ear and rough laugh reports on swiftshader 
 ## What stands by the lead's word
 
 The ONE scratch build (B5784 (3)) is unspent. No normal is changed. No film byte changes. Nothing is named or laid.
+
+Added 4:01 AM MT, Dec 11, by the lead's later words (STATED from his mails): the ONE earlier scratch build of the rough's brows or
+hairline stays unspent, QH5 and QH6 worded and waiting on his choice; the film ears' sixth rule was built ONCE on scratch
+by B6022 (a4ed93f6) and stays there, not placed, nothing MET by it (B6030 (3), B6151 (2)); the rim's push back is closed
+on paper and not made, the corner px NOT MET by name on the head's side (B6077 (3)); the rough ears stay as on 0ede6f9a,
+NOT MET by name, no rule worded (B5863 (1)). MEASURED now: the two head files on this branch read sha256 0ede6f9a and ecafd11e.
