@@ -1,0 +1,19 @@
+| sleeve | W px | tool: way, rms %, one-wayed | 0.07 W* | 0.12 W | 0.19 W | 0.31 W | 0.51 W | 0.83 W* | one wave across its bands; along them |
+|---|---|---|---|---|---|---|---|---|---|
+| copy H3 | 313 | 63.8, 11.2, 0.59 | 2.1 %, 26.6, 0.58 | 2.6 %, 46.6, 0.53 | 3.4 %, 68.5, 0.63 | 3.7 %, 68.1, 0.66 | 3.0 %, 57.4, 0.64 | 2.4 %, 45.2, 0.34 | 0.27 W; 0.53 W |
+| copy H4 | 328 | 57.9, 9.0, 0.58 | 1.8 %, 25.0, 0.61 | 2.2 %, 42.0, 0.53 | 2.7 %, 62.7, 0.62 | 2.9 %, 61.7, 0.65 | 2.4 %, 60.5, 0.62 | 1.9 %, 56.0, 0.27 | 0.24 W; 0.42 W |
+| copy H5 right | 292 | 51.9, 12.2, 0.33 | 2.1 %, 39.7, 0.20 | 2.2 %, 46.9, 0.25 | 3.0 %, 52.8, 0.43 | 4.1 %, 48.8, 0.53 | 4.6 %, 38.5, 0.61 | 5.7 %, 14.9, 0.62 | 0.41 W; 0.59 W |
+| copy H5 left (W set 280) | 280 | 86.5, 11.8, 0.54 | 1.7 %, 26.0, 0.12 | 2.1 %, 81.7, 0.34 | 3.1 %, 89.4, 0.57 | 4.0 %, 81.7, 0.61 | 3.8 %, 74.5, 0.54 | 3.6 %, 43.8, 0.28 | 0.35 W; 0.58 W |
+| ours rough right | 211 | 6.2, 9.4, 0.50 | 1.9 %, 39.7, 0.15 | 1.4 %, 21.9, 0.23 | 1.9 %, 6.1, 0.57 | 3.0 %, 10.4, 0.74 | 4.1 %, 11.8, 0.66 | 5.6 %, 16.3, 0.48 | 0.45 W; 0.70 W |
+| ours rough left | 182 | 35.3, 8.7, 0.30 | 1.4 %, 50.1, 0.15 | 1.2 %, 44.4, 0.18 | 1.9 %, 36.8, 0.27 | 2.9 %, 31.2, 0.39 | 3.5 %, 33.3, 0.39 | 4.4 %, 26.9, 0.32 | 0.42 W; 0.67 W |
+| ours film right | 211 | 11.9, 10.2, 0.48 | 1.5 %, 36.0, 0.18 | 1.2 %, 12.9, 0.20 | 1.9 %, 9.0, 0.57 | 3.2 %, 13.3, 0.63 | 4.7 %, 19.3, 0.52 | 6.1 %, 27.2, 0.44 | 0.50 W; 0.72 W |
+| ours film left | 182 | 53.3, 8.6, 0.20 | 0.9 %, 43.1, 0.16 | 1.0 %, 49.2, 0.19 | 1.8 %, 53.4, 0.27 | 2.9 %, 43.0, 0.20 | 3.6 %, 39.1, 0.12 | 4.4 %, 75.5, 0.04 | 0.56 W; 0.74 W |
+
+0.07* W: rms copies 1.7 to 2.1, ours 0.9 to 1.9 (ours over the copies' least 0.53 to 1.12) | one-wayed copies 0.12 to 0.61, ours right 0.15 and 0.18, ours left 0.15 and 0.16
+0.12 W: rms copies 2.1 to 2.6, ours 1.0 to 1.4 (ours over the copies' least 0.48 to 0.67) | one-wayed copies 0.25 to 0.53, ours right 0.23 and 0.20, ours left 0.18 and 0.19
+0.19 W: rms copies 2.7 to 3.4, ours 1.8 to 1.9 (ours over the copies' least 0.67 to 0.70) | one-wayed copies 0.43 to 0.63, ours right 0.57 and 0.57, ours left 0.27 and 0.27
+0.31 W: rms copies 2.9 to 4.1, ours 2.9 to 3.2 (ours over the copies' least 1.00 to 1.10) | one-wayed copies 0.53 to 0.66, ours right 0.74 and 0.63, ours left 0.39 and 0.20
+0.51 W: rms copies 2.4 to 4.6, ours 3.5 to 4.7 (ours over the copies' least 1.46 to 1.96) | one-wayed copies 0.54 to 0.64, ours right 0.66 and 0.52, ours left 0.39 and 0.12
+0.83* W: rms copies 1.9 to 5.7, ours 4.4 to 6.1 (ours over the copies' least 2.32 to 3.21) | one-wayed copies 0.27 to 0.62, ours right 0.48 and 0.44, ours left 0.32 and 0.04
+one wave across the bands: copies 0.24 to 0.41 W, ours 0.42 to 0.56 W; along: copies 0.42 to 0.59, ours 0.67 to 0.74
+tool one-wayed: copies 0.33 to 0.59; ours 0.50, 0.30, 0.48, 0.20

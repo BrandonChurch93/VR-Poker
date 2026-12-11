@@ -1,0 +1,72 @@
+copy H3: W 313 px | control, the tool itself: 63.8 deg, 11.2 % rms, share along 0.68 | how one-wayed its slopes are (the tool sums it, its line does not print it): 0.59
+   W/81.7  less W/50.0  keeps most at 0.07 W |  2.1 % rms (0.08 of the bands' squares) | bands 26.6 deg off the axis, one-wayed 0.58, share along 0.33 | its slopes' squares 0.35 of the tool's field's   [outside the tool's rule]
+   W/50.0  less W/30.6  keeps most at 0.12 W |  2.6 % rms (0.13 of the bands' squares) | bands 46.6 deg off the axis, one-wayed 0.53, share along 0.51 | its slopes' squares 0.18 of the tool's field's
+   W/30.6  less W/18.7  keeps most at 0.19 W |  3.4 % rms (0.23 of the bands' squares) | bands 68.5 deg off the axis, one-wayed 0.63, share along 0.73 | its slopes' squares 0.12 of the tool's field's
+   W/18.7  less W/11.4  keeps most at 0.31 W |  3.7 % rms (0.27 of the bands' squares) | bands 68.1 deg off the axis, one-wayed 0.66, share along 0.74 | its slopes' squares 0.08 of the tool's field's
+   W/11.4  less W/7.0   keeps most at 0.51 W |  3.0 % rms (0.17 of the bands' squares) | bands 57.4 deg off the axis, one-wayed 0.64, share along 0.63 | its slopes' squares 0.02 of the tool's field's
+   W/7.0   less W/4.3   keeps most at 0.83 W |  2.4 % rms (0.11 of the bands' squares) | bands 45.2 deg off the axis, one-wayed 0.34, share along 0.50 | its slopes' squares 0.01 of the tool's field's   [outside the tool's rule]
+   (the four bands inside the rule, summed, less the tool's own field: 0.000000 at the most)
+   the tool's own field: one whole wave across its bands 84 px = 0.27 W; along its bands 165 px = 0.53 W; across the arm 0.39 W; along the arm 0.30 W
+copy H4: W 328 px | control, the tool itself: 57.9 deg, 9.0 % rms, share along 0.63 | how one-wayed its slopes are (the tool sums it, its line does not print it): 0.58
+   W/81.7  less W/50.0  keeps most at 0.07 W |  1.8 % rms (0.10 of the bands' squares) | bands 25.0 deg off the axis, one-wayed 0.61, share along 0.30 | its slopes' squares 0.40 of the tool's field's   [outside the tool's rule]
+   W/50.0  less W/30.6  keeps most at 0.12 W |  2.2 % rms (0.14 of the bands' squares) | bands 42.0 deg off the axis, one-wayed 0.53, share along 0.47 | its slopes' squares 0.20 of the tool's field's
+   W/30.6  less W/18.7  keeps most at 0.19 W |  2.7 % rms (0.22 of the bands' squares) | bands 62.7 deg off the axis, one-wayed 0.62, share along 0.68 | its slopes' squares 0.12 of the tool's field's
+   W/18.7  less W/11.4  keeps most at 0.31 W |  2.9 % rms (0.25 of the bands' squares) | bands 61.7 deg off the axis, one-wayed 0.65, share along 0.68 | its slopes' squares 0.07 of the tool's field's
+   W/11.4  less W/7.0   keeps most at 0.51 W |  2.4 % rms (0.18 of the bands' squares) | bands 60.5 deg off the axis, one-wayed 0.62, share along 0.66 | its slopes' squares 0.02 of the tool's field's
+   W/7.0   less W/4.3   keeps most at 0.83 W |  1.9 % rms (0.11 of the bands' squares) | bands 56.0 deg off the axis, one-wayed 0.27, share along 0.55 | its slopes' squares 0.00 of the tool's field's   [outside the tool's rule]
+   (the four bands inside the rule, summed, less the tool's own field: 0.000000 at the most)
+   the tool's own field: one whole wave across its bands 79 px = 0.24 W; along its bands 137 px = 0.42 W; across the arm 0.29 W; along the arm 0.31 W
+copy H5 right: W 292 px | control, the tool itself: 51.9 deg, 12.2 % rms, share along 0.54 | how one-wayed its slopes are (the tool sums it, its line does not print it): 0.33
+   W/81.7  less W/50.0  keeps most at 0.07 W |  2.1 % rms (0.05 of the bands' squares) | bands 39.7 deg off the axis, one-wayed 0.20, share along 0.48 | its slopes' squares 0.53 of the tool's field's   [outside the tool's rule]
+   W/50.0  less W/30.6  keeps most at 0.12 W |  2.2 % rms (0.05 of the bands' squares) | bands 46.9 deg off the axis, one-wayed 0.25, share along 0.51 | its slopes' squares 0.19 of the tool's field's
+   W/30.6  less W/18.7  keeps most at 0.19 W |  3.0 % rms (0.10 of the bands' squares) | bands 52.8 deg off the axis, one-wayed 0.43, share along 0.56 | its slopes' squares 0.09 of the tool's field's
+   W/18.7  less W/11.4  keeps most at 0.31 W |  4.1 % rms (0.19 of the bands' squares) | bands 48.8 deg off the axis, one-wayed 0.53, share along 0.53 | its slopes' squares 0.09 of the tool's field's
+   W/11.4  less W/7.0   keeps most at 0.51 W |  4.6 % rms (0.23 of the bands' squares) | bands 38.5 deg off the axis, one-wayed 0.61, share along 0.43 | its slopes' squares 0.05 of the tool's field's
+   W/7.0   less W/4.3   keeps most at 0.83 W |  5.7 % rms (0.37 of the bands' squares) | bands 14.9 deg off the axis, one-wayed 0.62, share along 0.23 | its slopes' squares 0.03 of the tool's field's   [outside the tool's rule]
+   (the four bands inside the rule, summed, less the tool's own field: 0.000000 at the most)
+   the tool's own field: one whole wave across its bands 121 px = 0.41 W; along its bands 172 px = 0.59 W; across the arm 0.52 W; along the arm 0.45 W
+copy H5 left (W set 280): W 280 px | control, the tool itself: 86.5 deg, 11.8 % rms, share along 0.77 | how one-wayed its slopes are (the tool sums it, its line does not print it): 0.54
+   W/81.7  less W/50.0  keeps most at 0.07 W |  1.7 % rms (0.05 of the bands' squares) | bands 26.0 deg off the axis, one-wayed 0.12, share along 0.46 | its slopes' squares 0.38 of the tool's field's   [outside the tool's rule]
+   W/50.0  less W/30.6  keeps most at 0.12 W |  2.1 % rms (0.07 of the bands' squares) | bands 81.7 deg off the axis, one-wayed 0.34, share along 0.66 | its slopes' squares 0.12 of the tool's field's
+   W/30.6  less W/18.7  keeps most at 0.19 W |  3.1 % rms (0.16 of the bands' squares) | bands 89.4 deg off the axis, one-wayed 0.57, share along 0.79 | its slopes' squares 0.11 of the tool's field's
+   W/18.7  less W/11.4  keeps most at 0.31 W |  4.0 % rms (0.26 of the bands' squares) | bands 81.7 deg off the axis, one-wayed 0.61, share along 0.79 | its slopes' squares 0.09 of the tool's field's
+   W/11.4  less W/7.0   keeps most at 0.51 W |  3.8 % rms (0.24 of the bands' squares) | bands 74.5 deg off the axis, one-wayed 0.54, share along 0.73 | its slopes' squares 0.04 of the tool's field's
+   W/7.0   less W/4.3   keeps most at 0.83 W |  3.6 % rms (0.22 of the bands' squares) | bands 43.8 deg off the axis, one-wayed 0.28, share along 0.49 | its slopes' squares 0.02 of the tool's field's   [outside the tool's rule]
+   (the four bands inside the rule, summed, less the tool's own field: 0.000000 at the most)
+   the tool's own field: one whole wave across its bands 98 px = 0.35 W; along its bands 162 px = 0.58 W; across the arm 0.62 W; along the arm 0.35 W
+ours rough right: W 211 px | control, the tool itself: 6.2 deg, 9.4 % rms, share along 0.26 | how one-wayed its slopes are (the tool sums it, its line does not print it): 0.50
+   W/81.7  less W/50.0  keeps most at 0.07 W |  1.9 % rms (0.05 of the bands' squares) | bands 39.7 deg off the axis, one-wayed 0.15, share along 0.49 | its slopes' squares 1.39 of the tool's field's   [outside the tool's rule]
+   W/50.0  less W/30.6  keeps most at 0.12 W |  1.4 % rms (0.03 of the bands' squares) | bands 21.9 deg off the axis, one-wayed 0.23, share along 0.42 | its slopes' squares 0.22 of the tool's field's
+   W/30.6  less W/18.7  keeps most at 0.19 W |  1.9 % rms (0.05 of the bands' squares) | bands  6.1 deg off the axis, one-wayed 0.57, share along 0.22 | its slopes' squares 0.07 of the tool's field's
+   W/18.7  less W/11.4  keeps most at 0.31 W |  3.0 % rms (0.14 of the bands' squares) | bands 10.4 deg off the axis, one-wayed 0.74, share along 0.16 | its slopes' squares 0.08 of the tool's field's
+   W/11.4  less W/7.0   keeps most at 0.51 W |  4.1 % rms (0.25 of the bands' squares) | bands 11.8 deg off the axis, one-wayed 0.66, share along 0.20 | its slopes' squares 0.09 of the tool's field's
+   W/7.0   less W/4.3   keeps most at 0.83 W |  5.6 % rms (0.47 of the bands' squares) | bands 16.3 deg off the axis, one-wayed 0.48, share along 0.30 | its slopes' squares 0.07 of the tool's field's   [outside the tool's rule]
+   (the four bands inside the rule, summed, less the tool's own field: 0.000000 at the most)
+   the tool's own field: one whole wave across its bands 94 px = 0.45 W; along its bands 149 px = 0.70 W; across the arm 0.43 W; along the arm 0.70 W
+ours rough left: W 182 px | control, the tool itself: 35.3 deg, 8.7 % rms, share along 0.45 | how one-wayed its slopes are (the tool sums it, its line does not print it): 0.30
+   W/81.7  less W/50.0  keeps most at 0.07 W |  1.4 % rms (0.04 of the bands' squares) | bands 50.1 deg off the axis, one-wayed 0.15, share along 0.51 | its slopes' squares 0.89 of the tool's field's   [outside the tool's rule]
+   W/50.0  less W/30.6  keeps most at 0.12 W |  1.2 % rms (0.03 of the bands' squares) | bands 44.4 deg off the axis, one-wayed 0.18, share along 0.50 | its slopes' squares 0.16 of the tool's field's
+   W/30.6  less W/18.7  keeps most at 0.19 W |  1.9 % rms (0.07 of the bands' squares) | bands 36.8 deg off the axis, one-wayed 0.27, share along 0.46 | its slopes' squares 0.07 of the tool's field's
+   W/18.7  less W/11.4  keeps most at 0.31 W |  2.9 % rms (0.18 of the bands' squares) | bands 31.2 deg off the axis, one-wayed 0.39, share along 0.41 | its slopes' squares 0.09 of the tool's field's
+   W/11.4  less W/7.0   keeps most at 0.51 W |  3.5 % rms (0.26 of the bands' squares) | bands 33.3 deg off the axis, one-wayed 0.39, share along 0.42 | its slopes' squares 0.08 of the tool's field's
+   W/7.0   less W/4.3   keeps most at 0.83 W |  4.4 % rms (0.41 of the bands' squares) | bands 26.9 deg off the axis, one-wayed 0.32, share along 0.40 | its slopes' squares 0.04 of the tool's field's   [outside the tool's rule]
+   (the four bands inside the rule, summed, less the tool's own field: 0.000000 at the most)
+   the tool's own field: one whole wave across its bands 76 px = 0.42 W; along its bands 121 px = 0.67 W; across the arm 0.49 W; along the arm 0.57 W
+ours film right: W 211 px | control, the tool itself: 11.9 deg, 10.2 % rms, share along 0.28 | how one-wayed its slopes are (the tool sums it, its line does not print it): 0.48
+   W/81.7  less W/50.0  keeps most at 0.07 W |  1.5 % rms (0.03 of the bands' squares) | bands 36.0 deg off the axis, one-wayed 0.18, share along 0.47 | its slopes' squares 1.01 of the tool's field's   [outside the tool's rule]
+   W/50.0  less W/30.6  keeps most at 0.12 W |  1.2 % rms (0.02 of the bands' squares) | bands 12.9 deg off the axis, one-wayed 0.20, share along 0.41 | its slopes' squares 0.15 of the tool's field's
+   W/30.6  less W/18.7  keeps most at 0.19 W |  1.9 % rms (0.05 of the bands' squares) | bands  9.0 deg off the axis, one-wayed 0.57, share along 0.23 | its slopes' squares 0.07 of the tool's field's
+   W/18.7  less W/11.4  keeps most at 0.31 W |  3.2 % rms (0.14 of the bands' squares) | bands 13.3 deg off the axis, one-wayed 0.63, share along 0.22 | its slopes' squares 0.09 of the tool's field's
+   W/11.4  less W/7.0   keeps most at 0.51 W |  4.7 % rms (0.29 of the bands' squares) | bands 19.3 deg off the axis, one-wayed 0.52, share along 0.30 | its slopes' squares 0.12 of the tool's field's
+   W/7.0   less W/4.3   keeps most at 0.83 W |  6.1 % rms (0.48 of the bands' squares) | bands 27.2 deg off the axis, one-wayed 0.44, share along 0.37 | its slopes' squares 0.09 of the tool's field's   [outside the tool's rule]
+   (the four bands inside the rule, summed, less the tool's own field: 0.000000 at the most)
+   the tool's own field: one whole wave across its bands 106 px = 0.50 W; along its bands 152 px = 0.72 W; across the arm 0.50 W; along the arm 0.73 W
+ours film left: W 182 px | control, the tool itself: 53.3 deg, 8.6 % rms, share along 0.53 | how one-wayed its slopes are (the tool sums it, its line does not print it): 0.20
+   W/81.7  less W/50.0  keeps most at 0.07 W |  0.9 % rms (0.02 of the bands' squares) | bands 43.1 deg off the axis, one-wayed 0.16, share along 0.49 | its slopes' squares 0.47 of the tool's field's   [outside the tool's rule]
+   W/50.0  less W/30.6  keeps most at 0.12 W |  1.0 % rms (0.02 of the bands' squares) | bands 49.2 deg off the axis, one-wayed 0.19, share along 0.51 | its slopes' squares 0.09 of the tool's field's
+   W/30.6  less W/18.7  keeps most at 0.19 W |  1.8 % rms (0.07 of the bands' squares) | bands 53.4 deg off the axis, one-wayed 0.27, share along 0.54 | its slopes' squares 0.07 of the tool's field's
+   W/18.7  less W/11.4  keeps most at 0.31 W |  2.9 % rms (0.19 of the bands' squares) | bands 43.0 deg off the axis, one-wayed 0.20, share along 0.49 | its slopes' squares 0.11 of the tool's field's
+   W/11.4  less W/7.0   keeps most at 0.51 W |  3.6 % rms (0.28 of the bands' squares) | bands 39.1 deg off the axis, one-wayed 0.12, share along 0.49 | its slopes' squares 0.11 of the tool's field's
+   W/7.0   less W/4.3   keeps most at 0.83 W |  4.4 % rms (0.42 of the bands' squares) | bands 75.5 deg off the axis, one-wayed 0.04, share along 0.52 | its slopes' squares 0.05 of the tool's field's   [outside the tool's rule]
+   (the four bands inside the rule, summed, less the tool's own field: 0.000000 at the most)
+   the tool's own field: one whole wave across its bands 101 px = 0.56 W; along its bands 134 px = 0.74 W; across the arm 0.64 W; along the arm 0.61 W

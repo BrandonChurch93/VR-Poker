@@ -508,3 +508,10 @@ measured again for this page.
   the arm (bands along the arm) is about 0.34 W and is kept 0.90; the mesh's two folds near the bar's way (51.5 and
   48.7 degrees on the cloth) are 0.83 and 1.18 W across and are kept 0.43 and 0.25. The row stays NOT MET by name;
   no bar is moved.
+
+## Added 20:18 MT (no row above is taken away)
+
+- F1 to F4 by widths (FOLD_WIDTH_READ.md in band_seeds/; the copies and the two kept stills of frame 833): at 0.12
+  and 0.19 W ours holds 0.48 to 0.70 of the least copy's light and shade; from 0.19 to 0.51 W the copies' bands lie
+  at 38.5 to 89.4 degrees (one-wayed 0.43 to 0.66), ours on the right at 6.1 to 19.3 (one-wayed 0.52 to 0.74), ours
+  on the left one-wayed 0.12 to 0.39. The rows stay NOT MET by name; no bar is moved.
