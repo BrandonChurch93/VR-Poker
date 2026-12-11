@@ -4860,3 +4860,12 @@ mirrored seat almost no px changes (0 and 3 over 0.25 mm).
 So RHF5 is NOT offered for a build by me: a trial that reads under the standing head on a read does not place (B4920),
 and this read, though it is no row, reads the changed px farther from his. The film ears stay NOT MET by name on ecafd11e,
 not mended. No bar moved; no film byte changed. UNKNOWN: what a reader sees at 1x (161 px change by over 0.25 mm at 26.3).
+
+## 8:23 PM MT, Dec 10: words pushed BEFORE the count: the film ears: RHF5's px by the corner that carries them (job 1186); NO build
+
+Why: job 1185 read that of the px RHF5 changes more go from his than toward. Which places carry them is not known. The
+hairline's reader by the carrying corner, unchanged, on the film ecafd11e and RHF5's float32 record: for each moved place,
+in each seat read, the px (over 0.25 mm, where his file has a place) that its move carries, toward his and from it. The
+reader's list "in all the seat reads" will not be quoted for the ears (each ear is seen from one side); the rows by seat
+are. It names no bar and words no rule; if a list of places comes of it, a rule is worded only with its bars and counted
+before anything else. Counts in memory; the film read, not written; no film byte changes.
