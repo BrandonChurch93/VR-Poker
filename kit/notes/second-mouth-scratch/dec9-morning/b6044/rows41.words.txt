@@ -1,0 +1,10 @@
+rows41, words before the run. The second mouth's builder, Dec 11, 2026. B6071 (6)(c), by files, no make, no draw, no bar. A PLAN ON PAPER; the copy is a trial on which nothing is built.
+THE MOVES READ (from table41's prints, the least that give AT MOST 0 at both far ticks, all at rest in the head's frame, all three together):
+  his right corner (the frame's left): rim rows 12492..12496 inward 0.75 mm; rim rows 12418, 12498 inward 1.00 mm. His left corner (the frame's right): rows 12454, 12177 inward 0.25 mm.
+WHAT IS PRINTED, before and after the moves, the same near rule and the HOLE count (a line that meets no face of the head's draw; teeth are other draws and are not in it):
+  (i) the far eye at ticks 40, 71, 100, 125 (the kept pose, weights w4.json), the two ends' boxes of table41.
+  (ii) FROM HIS FACE'S FRONT (the eye 600 mm before the corner on the head's +z, a box of 14 mm round each corner, px of 0.25 mm; my own eye, NOT a row's camera), at five poses made
+       by files: rest (no shape); the smile (mouthSmileLeft and Right 1.0); the laugh's peak and the laugh's hold (the weights written in tests/world.donnie.mouthpage.test.ts,
+       LAUGH_PEAK and LAUGH_HOLD); the widest speech shape (the viseme_ shape that moves the rim rows most, at weight 1, named in the print).
+WHAT IT IS NOT: no Lum, no colour, no row's own px. For a row that reads light or a picture the print says only whether the moved rows lie in what it reads.
+FORECAST: I do not know. I guess the front eye shows HOLES at the laugh where the far eye shows none.
