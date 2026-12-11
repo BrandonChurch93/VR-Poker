@@ -26,7 +26,8 @@ The made-up player's own four nights (hand.whole; seeds 1987, 2, 5, 9; 9,300 tic
 Pairs of arm and true thing: 0. A sample inside a thing the net did not call near: 0 (BY SUM: no sample was inside
 any true thing).
 THE CONTROL (seed 1987, right arm): planted on 111 ticks, found on 111, planted and not found 0, found and not
-planted 0; 419 samples inside at the most; the 94,317 samples of 1987 are for the most part the control's.
+planted 0; 419 samples inside at the most. Whose the 94,317 samples of 1987 are was not counted apart: UNKNOWN
+(the other three nights, with nothing planted, took 867, 426 and 768).
 
 So, both reads together, for the film tier on these four nights: the cloth is inside a true thing's outline on
 the LEFT arm alone, on 7, 29, 29, 25 ticks, all on the discard's put, in his roll and in the ashtray's outline.
