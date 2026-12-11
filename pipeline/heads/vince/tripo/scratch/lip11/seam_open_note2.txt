@@ -1,0 +1,47 @@
+seam_open_note2.txt -- dated note beside seam_open_words.txt (c5b0c785), by /root/vince_head_second; written after the clock
+read 4:45:59 PM MT, Friday December 11. Each number was read on the four prints before this note was written: seam_open.py's
+(53f865ba) rough b3a31590 and film 7f45fdee; seam_open2.py's (fab02d13) rough b2a94188 and film b8cbfc63. Each tool pushed
+before its run; one run a tier; exit 0, stderr 0 B, four times. No make, no mend, no head file changed.
+
+THE FORECAST AGAINST THE READ (told against the first tool's prints, as worded):
+G1 film, skin with skin, pairs at one place at least 2,000: read 5,094. HELD.
+   Opened at T92 at least 4 and no more than 40: read 2,768. FELL. The largest 1.744 mm (rows 684 and 14087): read 4.153 mm
+   (rows 18768 and 18787). FELL. MEASURED beside it: one place holds 75 rows; of the 2,768 a triangle holds
+   both rows of 14. Of those 14 the largest is 2.570 mm (rows 1492 and 1847), so the forecast falls there too.
+G2 film, pairs at one place opened at LAUGH, T92 or SMILE, none BY THE LIPS: read 0, 0, 0. HELD.
+G3 film, near pairs, skin with skin, opened at T92 at least 19 and no more than 400: read 20. HELD. The largest 2.571 mm (rows
+   1492 and 1847): read 2.394 mm (rows 3087 and 4048); rows 1492 and 1847 are here a pair at one place. FELL.
+   BY THE LIPS no more than 20: read 1. HELD.
+G4 rough, pairs at one place opened at T92 at least 1 and no more than 10: read 2,258. FELL (one place holds 68 rows;
+   triangle holds; a triangle holds both rows of 1 of the 2,258: rows 1058 and 3500, 0.792 mm). Near pairs opened at least
+   1 and no more than 100: read 2. HELD.
+G5 no opened pair at one place reads as a SEAM'S copy or a NO-ROOM copy: read 0 and 0 on both tiers. HELD.
+G6 no triangle holds a hidden row and a row in the pictures: read 0 of 4,380 on film, 0 of 1,085 on rough. HELD.
+Cost: 187 MB and 1.5 s at the most on film, 102 MB and 0.6 s on rough; root's free the same at start and end by each tool's
+lines. HELD.
+
+THE PAIRS OF WHICH A TRIANGLE HOLDS BOTH ROWS, skin with skin, MEASURED (seam_open2.py):
+Film, at one place: 2,319 pairs; the two moves equal in every list for 2,305; they differ for 14 and all 14 open at LAUGH, T92
+and SMILE: 10 ELSEWHERE (y -181.4 to -186.6 mm; 1.028 to 2.570 mm at T92; jawOpen the shape of the largest difference) and 4
+BY AN EYE (0.279 to 1.744 mm at T92); BY THE LIPS 0. The two ends of one triangle side: 4 of the 14.
+Film, near: 18 pairs, all 18 open: 10 ELSEWHERE (y -169.1 to -187.3 mm), 7 BY AN EYE (0.026 to 0.402 mm at T92), 1 BY THE
+LIPS: rows 6022 and 6023, 0.0490 mm apart at rest, the two ends of one triangle side, both in extras.skinBehindTheLips, both
+parked, 6 triangles each, the other corners 8 skin rows; opens 0.215 mm at LAUGH, 0.352 at T92, 0.194 at SMILE.
+Rough, at one place: 687 pairs, equal for 686; 1 opens, BY AN EYE (rows 1058 and 3500). Near: 2 pairs, both open, ELSEWHERE
+(y -182.3 and -176.0 mm), both a triangle's side. BY THE LIPS: 0.
+By the rule of the words every opened pair reads as TWO POINTS OF THEIR OWN; none as a copy. The file's extras name four keys
+(blinkShutAt, eyeTurnDegrees, partNumbers, skinBehindTheLips): the net's count and the source rows are not in them.
+SPEECH: the viseme alone at 1 that opens the most pairs a triangle holds: film viseme_aa, 10 at one place (the largest 4.173
+mm) and 11 near (4.005 mm), all ELSEWHERE but rows 6022 and 6023 (0.015 mm). The page's own speech weights: NOT READ.
+
+(3) ON PAPER, MEASURED: hidden rows (skin at the parked picture place) film 2,486, entries 48,206 = 674,884 B; rough 643,
+9,955 = 139,370 B (padding and the count's words NOT counted). Triangles that hold a hidden row: film 4,380, rough 1,085; of
+them with a row in the pictures 0 and 0; with a parked row of another part 87 (film) and 64 (rough), all of the lining.
+Hidden rows no triangle holds: film 76, 1,396 entries = 19,544 B; rough 68, 1,288 = 18,032 B.
+
+NOT COUNTED: a row that lies on another triangle's side with no row there; open sides with no row within 0.05 mm; any pose but
+the four; whether a hidden triangle is seen at a pose (the lining's 87 and 64 triangles tie hidden skin to a drawn part).
+
+A CORRECTION OF seam_open_note1.txt (9d9f8b9c), which stays as pushed: it says that one place holds "the rows that no triangle
+holds". That was not read. Read is: one place of 68 rows on rough and one of 75 on film; and, by hidden_rows.py's prints, 68
+and 76 rows that no triangle holds. Whether the rows at that place are those rows: NOT COUNTED.
