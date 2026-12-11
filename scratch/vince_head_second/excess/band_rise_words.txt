@@ -1,0 +1,23 @@
+band_rise_words.txt -- THE WORDS OF THE READ band_rise_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS.
+By /root/vince_head_second, Dec 10, 2026; a read on line 9's kept stills that follows addendum AA (scratch
+excess/not_met_table.band_dark.print.txt). Why: addendum AA's test counts px by the rule's edge of 2.0, and the two tiers parted on it (BETWEEN at
+rough, D4 at film) while the q of the px next over the line on the made pictures PAINT and LIGHT stands 3.1 and 2.4 (rough), 1.8 and 2.2 (film)
+over the skin q (band_dark_rise.print.txt). KNOWN BEFORE THESE WORDS, said plainly: those numbers of the row next over the line, and BOTH's 5.6
+and 3.9 there; so this read is not blind at row -1. NOT known before these words: any such number of rows -2 and further. A read by files and
+kept stills alone: no make, no draw, no build, no test; it writes prints alone; it rules nothing, moves no bar, calls no row met.
+
+TAKES IN: band_dark_read.py's own lines up to its count of the band (the lit still's q and the three made pictures BOTH, PAINT, LIGHT, as
+  band_dark_words.txt says them), one view and one tier a run.
+GIVES OUT, no line cut:
+ (1) BY ROW from the line (close: -30 to -1; seat: all rows over the line): the middle over the columns of the RISE, which is the px's q less
+     its column's skin q on the same picture: on the lit still, on BOTH, on PAINT, on LIGHT; and PAINT's rise plus LIGHT's rise beside BOTH's.
+ (2) OVER THE ROWS -H to -1, H being the middle height of the lit still's band as band_dark_read.py counts it, rounded up to a whole px (close
+     view alone): the mean of the rows' middles of the rise on BOTH, PAINT, LIGHT; and PAINT's share = PAINT / (PAINT + LIGHT).
+WHAT WOULD COUNT (no bar of the table, and it moves none), close view, each tier, on (2):
+ R0: if PAINT's mean rise plus LIGHT's stands further than 1.5 from BOTH's: the two parts do not add up to the whole under this split; the
+     share is printed and NOT read: UNKNOWN.
+ R1: PAINT's share 0.67 or more: THE PAINT'S OWN DARKNESS AND COLOUR IS THE LARGER PART of the rise of q in the band's rows, by this model.
+ R2: PAINT's share 0.33 or less: THE LIGHT'S FALL IS THE LARGER PART of it, by this model.
+ R3: between 0.33 and 0.67: BOTH ARE PARTS OF IT, neither under a third.
+ At the seat view (2) is not read. A share is a number of a model's split, through the page's curve as the files write it; it is no proof of
+ what the page does on each sample. No word is said on how a still reads to the eye. I mend nothing and offer no bar.
