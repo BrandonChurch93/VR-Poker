@@ -24,3 +24,8 @@ Added now, not on the 08:03 page:
 - The tests' state: I forecast (TM18) and (TM19) RED, (TM16), (TM17), (TM20) green or red by the bands above;
   24 tests become 39 (5 kinds; (TM17) and (TM19) one test a length): 13 + 0 to 3 pass.
 - The cells that stand: 403 lines the same, 11 fail and 13 pass among the 24 as before.
+
+## SET RIGHT, 08:22 MT, before the run (the lines above stand as written)
+- The tests' state line contradicts the bands: (TM18) is green if 0 of 6 lengths take the card, and (TM17) and
+  (TM19) are 6 tests each. It should read: 15 new tests, 39 in all; (TM19)'s 6 red; (TM18) red if any length
+  takes the card; (TM16), (TM17)'s 6 and (TM20) by the bands: of the 15 new, 0 to 9 pass.
