@@ -49,10 +49,10 @@ What it says:
    nearer the hem" is shut by a standing row and I do not hold it open any longer.** Line 9 stays as it is: no bar written,
    outside the copies' range, by name.
 4. So two measures of the same copies pull apart on our cuff: the shares of the cuff's length (the test: ours inside) and the
-   W in from the hem's found edge from the seat (line 9: ours outside by 0.022 to 0.063 W). One part of why is BY FILE: the
+   W in from the hem's found edge from the seat (line 9: ours outside the copies' range by 0.013 to 0.046 W). One part of why is BY FILE: the
    hem's turn takes more of the arm than its share of the picture. The rings v 0.1860, 0.1880, 0.1920, 0.1960 lie at 48.0,
    49.8, 51.8 and 52.5 mm down the cuff (build_hands.py lines 1949 and 1987 to 1989), 4.5 mm for 0.010 of v, where the band
-   takes 2.65 mm: 1.85 mm more, about 4 px or 0.018 W at this seat's scale of 2.2 px a mm. The other part, 0.004 to 0.045 W,
+   takes 2.65 mm: 1.85 mm more, about 4 px or 0.018 W at this seat's scale of 2.2 px a mm. The rest, up to 0.028 W,
    is UNKNOWN: which edge of the copies' hem the two measures took, and how the copies' cuffs are turned to the eye.
 
 Where my forecast missed, by name: (1) held as to the size (8.8 to 9.6 px against 8 to 11) and the ring v 0.1960; it is not
