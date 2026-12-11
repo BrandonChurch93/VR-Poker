@@ -245,3 +245,26 @@ those toward (2,295 against 1,469); float32 and the page's fit can differ from a
 1x is UNKNOWN. QH5 and QH6 are both worded; which, if either, is built is the lead's. The steps' job for QH6 is written
 and NOT RUN (`job_hairline_qh6_steps_1_and_2_the_write_and_the_five_bars_NOT_RUN_WITHOUT_THE_LEADS_WORD.sh`; without
 its argument it stops with exit 2 and writes nothing: tried). Nothing built; the ONE build unspent; no bar moved.
+
+## 4:29 AM MT, Dec 11: the cost the brows showed, asked of the hairline's rules: WORDS AND A FORECAST BEFORE THE COUNT (job 1234)
+Of my own list (B6151 (4), B6162). On the rough brows the lead had me word a line for a cost the bars at 3 mm do not count:
+seat px over 1 mm from his file either way (8dc3a612c), and no share of the brows' rule met it (013f298c9). The hairline's five
+bars read the seat's cells at 3 mm alone too (bars 4 and 5). So the same is asked of QH4, QH5 and QH6 before the lead chooses:
+does the sum over 1 mm either way in the hairline box rise against the standing rough.
+
+What is counted (in memory, on each rule's own float32 record; no file written; nothing built; no bar moved, none worded):
+by `hairline_a_records_places_seat_px_over_1_mm_either_way_beside_the_five_bars.py`, a copy of the five bars tool that prints
+the over 1 mm cells too; the bars are read as before. A check on itself: its five bars must read as each record's own.
+
+The standing rough reads, by the file reader of job 1158 (qh4/hairline_bars_on_the_standing_rough.json; sums are mine):
+| seat read | his nearer over 1 mm | ours nearer over 1 mm | either way (my sum) |
+|---|---|---|---|
+| 26.3 | 8,811 | 2,106 | 10,917 |
+| 13.3 | 19,805 | 6,500 | 26,305 |
+| 26.3 mirrored | 8,248 | 1,949 | 10,197 |
+| 13.3 mirrored | 19,445 | 5,857 | 25,302 |
+
+FORECAST (STATED, before the count): for QH4, QH5 and QH6 each of the four sums reads not more than standing. Why I say so:
+each rule's 3 mm cells read at or under standing, and his seen points over 1 mm fall (15,223 to 14,978 with QH6). The brows'
+rule missed this very forecast in kind, so it may be missed here; if it is, it is written as missed.
+This is a count, not a bar: I word no line for the hairline; whether one is to stand is the lead's.
