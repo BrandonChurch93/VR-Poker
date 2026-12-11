@@ -160,3 +160,14 @@ MEASURED (the tool's print, job_1237_...log):
 By count, then, for rule N at 0.8 on the film: no value of ANY OTHER PART differs in either reader; one value of no part
 differs by 1 point. Still NOT read: px over 8, bar 7, the rows on both drawers, the long suite, the bytes of a file.
 Nothing is built; no film byte changes; nothing is named, offered or placed. The film's brows stay NOT MET by name.
+
+## 5:02 AM MT, Dec 11: which point is no longer seen from the front (job 1238 worded; forecast BEFORE the count)
+
+The reader's rule (head_against_brandons_file_by_part.py): a point is seen from the front if it stands within 0.75 mm of the
+frontmost z of its cell of 0.5 mm, over every draw. Job 1238 uses that reader's own zbuffer and seen from its memory, once with
+the file's rows and once with rule N at 0.8's rows, and lists the points whose "seen" differs. It stops if its count for the
+file is not the reader's own.
+Forecast, less sure than the others: 1 point goes from seen to not seen and 0 the other way; it is not inside the brows' box
+(the brows' own count of points did not differ in job 1237); it stands under 5 mm from that box's edge and behind a moved
+triangle's front by over 0.75 mm after the move. The count with the moved rows reads 7,117 as job 1237.
+Whatever it reads: nothing is built, no film byte changes, nothing is named, offered or placed.
