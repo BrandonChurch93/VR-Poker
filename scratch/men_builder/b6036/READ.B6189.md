@@ -68,8 +68,9 @@ WHAT THEY SHOW, and what they do not: one tip's own three reads differ by 11 to 
 means differ by 5.7 to 29.0 us, two lines lower on the new tip, two higher, the whole lower by 4.8 us. The six
 reads do not show the new tip slower. They do not show it the same either: three reads a tip are too few to tell
 a difference of under about 80 us from the machine, and the one red is made by the stricter rule and one read.
-Whether the tip costs more time a sum: UNKNOWN still. All six reads are slower than the earlier single reads
-(437 to 491 us on e9fbd4a3 at 4:09 AM): the machine, not the tip, moved between those reads.
+Whether the tip costs more time a sum: UNKNOWN still. e9fbd4a3's own four lines read 437, 566, 441, 460 us at
+4:09 AM and 446 to 518, 603 to 684, 468 to 479, 491 to 503 us now: the same tip reads up to 118 us apart across the
+morning, so the machine moves by more than the 9 to 31 us that bar 4's letter fell on.
 The pair is of e9fbd4a3 and 3912e8d9, whose JavaScript is 353e348f's (bar (b)); 353e348f itself was not read in it.
 
 ## Disk
