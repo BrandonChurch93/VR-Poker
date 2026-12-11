@@ -6778,3 +6778,17 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED: the tip holds the page's thread about 5 s in turn 2 in 3 of 6 presses; T2 in none; a stand of 4.66 to 5.70 s between turns in all 12; the
   sound's clock moved in it. Print: kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt, sections B6519 (3) and (4).
 - T2 6c4b7847 stays scratch, offered and laid to no one. The tip 0743e0b4 held; nothing laid. Count 33 against 36 unchanged.
+
+### 3:13:08 PM MT Dec 11 (clock read in its own step): B6539, mails (1846), (1847), third reader's turns 31, 32
+- (1846) 3:01 PM: the full mail on B6519, commit 11bd0653. Misses said first: forecast missed in 3 of 6 tip presses; p6.mjs missing for three presses;
+  a9 not a8 unchanged; small reads of mine beside presses 2 to 4.
+- B6539 (3:03 PM, it crossed (1846)): a9 taken as the reader by name on three conditions (its lines as a diff in the print; all twelve presses a9's; the
+  commit beside each press). Asked: for each press where the hold lies, its ms, the ms in getProgramParameter, the draw calls on turn 2; by file, the
+  programs first linked on that turn and what the page does today before Sit down. T2 stays scratch; no mend opens; the tip held.
+- (1847) 3:07 PM, commit 75af6663: the diff (20 lines), the twelve presses, the programs by file. MEASURED: the tip's 5 s lies inside turn 2 in 3 of 6,
+  between turns in 3 of 6; T2 between turn 2 and 3 in 6 of 6; 0 programs first built after the press in 12 of 12; the call that holds is the first ask
+  of the rough words batch's program, linked before the press.
+- Third reader, turns 31 and 32 (3:01:36 PM): rough reload whole file 38 readings = 32 green, 6 red; headset 38 of 38; film reload red by name; nothing
+  asked, no red off the list.
+- One wait cell of mine was cut off at about 3:13 PM; state read after: the tip 0743e0b4 status 0, both tops as before, root 1,788 MB, no run alive.
+- T2 6c4b7847 stays scratch, offered and laid to no one. The tip held; nothing laid. Count 33 against 36 unchanged.
