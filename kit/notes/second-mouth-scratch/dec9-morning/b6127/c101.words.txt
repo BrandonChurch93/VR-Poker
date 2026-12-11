@@ -1,0 +1,12 @@
+c101, WORDS AND FORECAST ONLY. NOT OPENED. It waits for the lead's word (B6118: any other copy over a test needs it before the draw).
+Written 3:06:54 AM MT Dec 11, 2026 (clock read). For B6127 (5)(c), whose the 7 px are.
+WHAT IT WOULD BE: one film page draw of bcbbbe7c's own film 1b847a62 on bcbbbe7c, with the same four SCRATCH print lines laid in the run tree only that
+  c99 laid (b6109/c99.copy.diff), by the same runner (t16_chain.sh c101 /tmp/s113/base.film.glb lay). A print, no bar read otherwise, nothing carried.
+WHAT IT WOULD READ: the page's own columns of the 33 dark px over the tooth tops on the base: which column, which rows, inside the outline's run or above it.
+FORECAST, a guess from a2.out and c99.out:
+  rows: 8 failed, 8 passed, the same rows as the base's kept draw; 0 rows differ.
+  33 px in 15 columns, the tallest run 5 px (the kept log's numbers).
+  page x 774: 5 px, inside the outline's run, the same rows as w13's print (y 541 to 545), where files read half tooth and half hollow.
+  page x 776 to 784: 19 px above the outline, as on w13 (the left end is px for px the same by files).
+  the other 9 px in 5 columns at the picture's right end: 2 inside the outline, 7 above it.
+  about 605 s; disk low about 3197 MB from 3343 MB now (df -m), over the floor of 3,000 MB.
