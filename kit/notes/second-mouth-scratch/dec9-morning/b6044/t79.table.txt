@@ -1,0 +1,43 @@
+t79.table, the second mouth's builder, written 12:37:42 AM MT Dec 11, 2026, by B6079 (5). My NOT MET list from the worst: whose files hold each cause, and how I know.
+Words and kept files alone; nothing made, nothing drawn. MEASURED and STATED name the reads in b5889/notmet.files.txt; nothing here was read anew but line 7's rough row 1.
+
+ 1 Rough hold pit, 18 px on wr2. MINE (pipeline/mouth/fit_mouth.py: the hollow's wall at rings 2 and 3, point 6728, its colour). MEASURED (pit.rough.out, roads2.out).
+   Barred: B5813 "no second build"; B6011 (R2 binds any make at the pit; no make by road A). No road of mine reckons the pit, R2, R3 and R9 all met.
+ 2 Film hold pits, 38 | 27. MINE (fit_mouth.py: the wall 27 + 20 px, my band 11 + 7 px). MEASURED (pit.film.out).
+   Barred: ps1 closed by name; B5368 (normals); B5194 (edgeBack.film). No road of mine reckons B1, B2, B3 and F9 met.
+ 3 Far dots, film. 3a the near class: MINE (the band my fit sews; fit/donnie.json edgeBack.film). MEASURED. Barred: B5194; B6079 (2), no move of the rim.
+   3b the slit 22: UNKNOWN between mine (fit_mouth.py's move of the skin) and the head's own gap at rest. 3c clause (b) 9 and 2: THE HEAD'S (jawOpen's step), MEASURED on 94 of 121
+   points, 9 points UNKNOWN. By B6079 (3) neither side alone clears the corners on paper.
+ 4 Far dots, rough, dots 6, 1, 4, 2. UNKNOWN: by the old rule with the box wr2 reads 0, 8, 13, 0, on the list 0, 1, 0, 0, by what the stills draw 0, 0, 0, 0. Whether the dots are
+   the tests' library's draw alone is UNKNOWN (a graphics card's draw is the lead's). Barred: B6025 "No make on the dots."
+ 5 The notch, 19 against 18. MINE (fit_mouth.py, the knob of mn1b) with the corners the head's skin. Cause STATED, mine (the bar reads the opening's middle, 2 columns beside
+   the notch's lowest column). Barred: closed by name; B5368.
+ 6 Rough row A, 16 columns. THE FIRST MOUTH'S BUILDER'S (pipeline/mouth/make_piece.py, the model). MEASURED in the model; whose STATED by the lead (B5957 (5)).
+ 7 The page's rows.
+   Rough 1, 137 px: THE HEAD'S 130 (the lip's under side), STATED by the page's log. The 7 teeth px: PUT RIGHT TODAY: not my paint. By the log they read 41.5 as lit and 145.4
+     with the paint alone against a limit of 70; with no shade at all they reckon to about 64. So between the teeth's normals (mine; barred, B5368) and lights.ts: UNKNOWN.
+   Rough 2: as line 6. Rough 4, level run: MINE (upperRow.edgeByTier names film alone), barred, closed by name (B5368, B5485 (1)).
+   Rough 9, low points: THE MODEL'S (make_piece.py), MEASURED on the model before any fit. Barred: B5640.
+   Rough 10, one low point of 4 columns: UNKNOWN between my knob upperRowWideIn.rough, the model and the eye (it turns with the eye, MEASURED). No step reckons it met;
+     my reckoner's check failed, so it rules nothing. No ruling bars the knob. I forecast red.
+   Rough 5, 8, 11: THE MODEL'S, STATED from mails 258, 259. Barred: B5640, B5393. Rough 7, the row's light: lights.ts by B5952 (2), MEASURED light by light.
+   Film 1, 33 px: THE HEAD'S, STATED by the log (all skin). Film 5, 9, 12: THE MODEL'S. Barred: B5640, B5393.
+   Film 7: UNKNOWN between my fit (teethLift, teethTopShade), the head's lip and lights.ts. wt1 read it met by 0.048 of 0.05; barred: "no second k is opened" (B5982).
+   Film 8: THE HEAD'S colour picture and lights.ts, MEASURED (lipfall.out): my fit none.
+   Film 13: MINE (upperRowWideIn.film is the whole of the widening), MEASURED. Barred: B5393. Reckoned: met at his left 1.07, and row 12's right end then turns red.
+ 8 Mouth-inside film, 0.63 against 0.58 on the tip. MINE for the lower row (two film knobs), the head's and mine for the upper. MEASURED: 0.55 on bcbbbe7c.
+   No trial is wanted: the road is a carrying, the lead's.
+ 9 Seven loop edges, 6.45 mm. MINE (edgeBack.film). MEASURED (open.all.out; open41.out tonight). Barred: B5194.
+10 The holds' lips row. THE MEN'S BUILDER'S record lips.measured.json. STATED (B4113).
+11 tests/faces.donnie-laugh-mouth throws at load. THE FACES' OWNER'S. STATED from my read of the file; my words for him at cb8a8eb3.
+12 Mouth-tone, 0 of 4 by the old tool. MINE (paint_tone.py). MEASURED: 4 of 4 on bcbbbe7c. No trial is wanted: a carrying, the lead's.
+13 pipeline.mouth.bytes, 2 rows. MINE (the test's line 72 and the record bytes.json). MEASURED. Barred: no standing test touched (B6079 (5)); B5905.
+14 scene.men.holds, ui.portraits, join.portraits, men.headdrawn's head.json. THE MEN'S BUILDER'S; portraits.json's owner UNKNOWN to me by name.
+15 piece_before_skin.py's fault. MINE. MEASURED; the mend stands on scratch (e0c48f1b, both counts printed). Whether the new count takes the old one's place is the lead's (B6035 (6)).
+
+THE SUM. Cause in my own files: 1, 2, 3a, 5, 7 (rough 4, film 13), 8, 9, 12, 13, 15. Each is barred by a ruling named above, or its mend already stands on scratch and waits on a
+carrying (8, 12, 15). The one part that no ruling bars is rough 10's knob, and its cause is UNKNOWN and I forecast red. So I take no trial: by B6079 (6) this table is the mail.
+WHAT WOULD OPEN A TRIAL, each by one ruling of the lead's, with my forecast:
+  a) rough 10: one draw of upperRowWideIn.rough at his left 1.06 -> 1.14 (row 13 reckons to hold to 1.14). Forecast red (the tip 4 columns still). It would turn an UNKNOWN to MEASURED.
+  b) film 13 (B5393): upperRowWideIn.film at his left 1.19 -> 1.07. Forecast: row 13 met, row 12's right end red.
+  c) 8, 12, 15: no trial; a ruling on the carrying or on the count.
