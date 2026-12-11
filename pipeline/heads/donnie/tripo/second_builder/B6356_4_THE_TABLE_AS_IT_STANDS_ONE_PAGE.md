@@ -252,3 +252,17 @@ the page 1); the third lids' row from the seat: its name not read.
 The sums stand: named 44; cannot say 16; "may not be the head's"
 4; "the head's skin" 3; no owner of a mend 102. No note is left
 unread to its end by me, by prints cut where I have said.
+
+Rows red by name among the 169 (12:32 PM MT). MEASURED by
+red_rows_whose_title_says_red_by_name.py (d44a1255c, committed
+before its run; record b6356/
+red_rows_whose_title_says_red_by_name_standing_folder.json): 3 of
+the 169 rows red by value carry "red by name on software drawing"
+in their own title, all rough: lids from the seat at 26.3, the
+look at his cards (it reads 2 px there) and eyeBlink 1 (1 and 0
+px); lids on the page, the look at his cards (7 px). STATED by
+their notes: B3884 (4) made them cases of the software drawer
+alone, "No bar is moved and no row is dropped." So of the 102 with
+no owner of a mend, 3 stand red by name already and 99 do not (my
+sum). The third red row of lids from the seat carries no such
+words.

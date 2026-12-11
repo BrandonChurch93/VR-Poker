@@ -1,0 +1,24 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/red_rows_whose_title_says_red_by_name.py",
+ "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "redByValue": 169,
+ "titlesWithRedByName": 3,
+ "rows": [
+  {
+   "start": "Donnie's lids from the seat at 26.3 degrees upright: the edg",
+   "words": "red by name on software drawing: it reads 2 px there",
+   "tier": "rough"
+  },
+  {
+   "start": "Donnie's lids from the seat at 26.3 degrees upright: the edg",
+   "words": "red by name on software drawing: it reads 1 and 0 px there",
+   "tier": "rough"
+  },
+  {
+   "start": "Donnie's lids on the page: no counted px that touches no px ",
+   "words": "red by name on software drawing: it reads 7 px there",
+   "tier": "rough"
+  }
+ ]
+}
