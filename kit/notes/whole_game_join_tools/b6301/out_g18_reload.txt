@@ -1,0 +1,48 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)
+B3635 (4) film: Sit offered 15.68 s after the address; reload of the seated page committed after 63.17 s (bar 5 s); drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)
+B4478 (2) film: frames given before the press 68, between the press and the reload 0; after the reload was asked: beforeunload began 0.006 s, ended 0.006 s; pagehide began 0.014 s, ended 0.014 s (bar 0.25 s each); committed after 63.87 s (not judged here)
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)
+B4478 (2) rough: frames given before the press 51, between the press and the reload 0; after the reload was asked: beforeunload began 0.005 s, ended 0.005 s; pagehide began 0.012 s, ended 0.012 s (bar 0.25 s each); committed after 6.34 s (not judged here)
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)
+B4561 (2) film: 110 programs linked before the press (76 frames given), 6 frames given after it when read; first built after the press: 0
+  linked again after the press from sources linked before it (not judged): 0
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)
+B4561 (2) rough: 67 programs linked before the press (59 frames given), 7 frames given after it when read; first built after the press: 0
+  linked again after the press from sources linked before it (not judged): 2
+    MeshDepthMaterial "(none)" [USE_SHADOWMAP OPAQUE DOUBLE_SIDED] after frame 1, 6.78 s after the press, the thread stood 0.001 s in its asks
+    MeshDepthMaterial "(none)" [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED] after frame 1, 6.78 s after the press, the thread stood 0.003 s in its asks
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)
+B3635 (4) rough: Sit offered 8.64 s after the address; reload of the seated page committed after 4.85 s (bar 5 s); drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+
+ ❯  browser  tests/page.b3635-reload.test.ts (5 tests | 1 failed) 497904ms
+     ✓ B4837: the dist these rows read was built from the tree they run on (its commit and its uncommitted changes, by the stamp beside dist) 106ms
+     × film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head) 145195ms
+     ✓ film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)  99900ms
+     ✓ film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)  228323ms
+     ✓ rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)  23888ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   browser  tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)
+AssertionError: expected 63.167 to be less than or equal to 5
+ ❯ tests/page.b3635-reload.test.ts:379:32
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  21:10:05
+   Duration  498.56s (transform 76ms, setup 0ms, import 483ms, tests 497.90s, environment 0ms)
+
+JSON report written to /tmp/b6301/g18_reload.json

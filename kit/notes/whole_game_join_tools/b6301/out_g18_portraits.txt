@@ -1,0 +1,22 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/page.b3198-portraits.test.ts > B3198 (2): defer the three UI portraits past firstDrawEnd with no empty caption portrait > no portrait is asked for before firstDrawEnd
+B3198 (2) row 1 MEASURED: firstDrawEnd=9079.2ms sitEnabled=9629.6ms portraits=portrait-sal.png@9090.5->9138.0ms, portrait-vince.png@9091.0->9139.5ms, portrait-donnie.png@9091.2->9141.4ms beforeFirstDraw=0
+
+stdout | tests/page.b3198-portraits.test.ts > B3198 (2): defer the three UI portraits past firstDrawEnd with no empty caption portrait > no caption plate is ever drawn with an empty portrait (the first caption of each man on night.first, seeds 2 and 1987)
+B3198 (2) row 2 MEASURED seed=2: decodedPortraits=0 (rgbSpans=) firstCaptions={"Donnie":{"tick":8,"lineId":"E1.01","text":"There he is!","hasPlace":true},"Sal":{"tick":254,"lineId":"E1.02","text":"The one with the money?","hasPlace":true},"Vince":{"tick":1014,"lineId":"E1.06","text":"Pal.","hasPlace":true}}
+
+stdout | tests/page.b3198-portraits.test.ts > B3198 (2): defer the three UI portraits past firstDrawEnd with no empty caption portrait > no caption plate is ever drawn with an empty portrait (the first caption of each man on night.first, seeds 2 and 1987)
+B3198 (2) row 2 MEASURED seed=1987: decodedPortraits=0 (rgbSpans=) firstCaptions={"Donnie":{"tick":7,"lineId":"E1.01","text":"There he is!","hasPlace":true},"Sal":{"tick":254,"lineId":"E1.02","text":"The one with the money?","hasPlace":true},"Vince":{"tick":1014,"lineId":"E1.06","text":"Pal.","hasPlace":true}}
+
+ ✓  browser  tests/page.b3198-portraits.test.ts (3 tests) 74375ms
+     ✓ no portrait is asked for before firstDrawEnd  17561ms
+     ✓ no caption plate is ever drawn with an empty portrait (the first caption of each man on night.first, seeds 2 and 1987)  56611ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  21:18:34
+   Duration  75.10s (transform 80ms, setup 0ms, import 506ms, tests 74.37s, environment 0ms)
+
+JSON report written to /tmp/b6301/g18_portraits.json

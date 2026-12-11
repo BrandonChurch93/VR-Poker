@@ -6756,3 +6756,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Pairs 1 to 9, prints in s, T2 | tip, MEASURED: 4.80 | 5.42, 5.12 | 5.47, 5.67 | 5.18, 5.27 | 5.55, 5.57 | 5.39, 5.20 | 5.21, 5.39 | 5.79, 5.59 | 5.29, 4.98 | 5.37.
 - Third reader, STATED by him (2:01:46 PM): turns 27, 28 on the tip: headset 8 of 8; B4478, B4561 green; rough reload green 4.19, 4.70 s; film reload red by name 62.50, 63.10 s. Rough reload 34 whole-file readings = 28 green, 6 red. No red off the list. Nothing asked.
 - T2 stays scratch. I hold the tip and lay nothing.
+
+### 2:28:02 PM MT Dec 11: B6467: the rough reload row turn about, 16 pairs; the group once on T2; mails (1842), (1843)
+- Clock read in its own step. Root 1,795 MB, the lead's line for a start 1,600, MEASURED. Print: kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt (sections B6467).
+- (3), MEASURED, the row alone (-t), T2 first: T2 mean 5.319 s, green 2 of 16; tip mean 5.452 s, green 0 of 16; T2 less tip -0.133 s by pair, the mean's own error about 0.08 s; prints overlap. A lean, not parted. Not called MET.
+- (4), MEASURED on T2: 5 browser files, 27 rows, 26 green, 1 red by name (film reload 63.17 s); rough reload green 4.85 s in the whole file; headset 8 of 8. No row changes state against the earlier T2 read.
+- No standing row found that reads the gap between turns.
+- The dist not in turn lay in /dev/shm so root held one dist at a time; the tip's dist came back whole (3,913 files, index 2ae10cca45f9e000).
+- My misses: "the file alone" read as the row alone; the /dev/shm way not asked; things beside the run (polls, three greps, one push); no whole-file reading of the tip on my machine to set beside T2's two.
+- The tip back 2:27:32 PM MT: head 0743e0b4, status 0, lobbyStill false. T2 6c4b7847 stays scratch. I hold the tip and lay nothing.
