@@ -1285,3 +1285,12 @@ What it does not show: that a found number stands by the right
 words (the 799 of 4:38 PM was such a case: right number, a word
 dropped). Not read by eye here.
 Forecasts in all: 157 cells, 49 not held, 2 not judged.
+
+### Wrong word 46, mine (4:40 PM MT): the kinds of the 45, counted by hand
+
+In the block above I wrote the 45 as 11 guessed ends, 8 bars and
+26 sums. I counted by hand. By tool from the record's lines: 12
+are a forecast's guessed ends (lines 1062 to 1068 and 1120 to
+1122), 8 are bars, a test's lines or a tally, 25 are sums,
+differences or shares of mine. 12 + 8 + 25 = 45. The 11 and the
+26 are withdrawn; C1 and C2 stand as read. Not mailed.
