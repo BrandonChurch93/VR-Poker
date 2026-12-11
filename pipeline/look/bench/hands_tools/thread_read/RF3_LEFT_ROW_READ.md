@@ -337,3 +337,20 @@ The least change, then, by name: (a2) or (a), in src/hands/clay-pose.ts line 630
 the ride touched; size: the left's cloth between 10 and 75 mm up the arm moved by at most 4.3 mm (a2) or 2.6 mm (a), the hem by
 at most 1.4 mm, the lip by 0.13 mm or under; forecast on (RF3)'s left first row: film 7 or 8 px, rough 8 or 9 px. Whether rough
 reads 8 can only be said by a draw fed from /tmp (B5780 (2): a read, no bar MET on it). No draw is made without the lead's word.
+
+## 19. Two rows red by name on the same cloth: forecast, 00:30 MT, before the read (the same arithmetic, no draw, no number measured again)
+
+(i) The twin rows' place from the hem's seen edge (ours 0.091 to 0.113 and 0.158 to 0.191 W, the copies' 0.050 to 0.069 and 0.116
+to 0.145; recorded). From section 17's own column (hem to first row, median over the seen third): the left 9.69 mm as it stands,
+8.52 under (a2), 8.80 under (a); the right 8.44. At 2.37 px to the mm and W 225 that is 0.102 W, 0.090, 0.093; 0.089. So, by
+arithmetic already made: the page's draw forward holds 1.2 mm, 0.012 W, of the left's first row's place and nothing of the right's;
+what is left, 0.089 to 0.090 W, is 0.020 W or more over the copies' greatest and is the sheet's and the hem's own make.
+The new read: the same for the second row (hem to second row, mm, over the seen third), each change.
+Forecast: the left's second row 17.4 to 17.6 mm as it stands (0.183 to 0.186 W); 15.2 to 15.6 under (a2) (0.160 to 0.165 W); the
+right's 15.2 to 15.4 (0.160 to 0.162 W). So the draw forward holds 0.020 to 0.025 W of the left's second row's place.
+(ii) The hem's ring along the arm (its spread 5.1 mm on the left, 2.8 on the right; section 11), over the seen third: how far its
+middle stands toward the hand from the straight way between its two ends (the cloth's own bow, in mm), each change.
+Forecast: the left's bow as it stands 1.5 to 3.5 mm toward the hand; as built 4 to 8 mm AWAY from the hand; under (a) and (a2)
+within 1.5 mm of nothing; the right's within 1.5 mm of nothing under every change. In the still 1 mm is 2.37 px, 0.011 of the
+left hem's seen length (214 px): so the left's bow as it stands is forecast to hold 0.017 to 0.039 of the hem's seen line's rise
+(0.147 and 0.183 recorded, against the copies' 0.008 to 0.034), and (a) or (a2) to take that part off and no more.
