@@ -1,0 +1,30 @@
+normal_seat_words.txt -- the words of the read normal_seat, written before its tool exists and before any number of the normal at the seat
+view is read. By /root/vince_head_second. The same read as normal_terms (addendum AH; its words stand and are not reworded), made at the SEAT
+view, which decides (B5066: seat1 at 1280 x 720): the placed pair's two glb files (85a2bb58; read, not changed), the kept pose files of the
+stills, the export's src/world/lights.ts (text), my band_dark outputs at the seat view. No make, no draw, no build, no test. NO BAR; no row
+is judged by it; nothing is mended.
+
+SAID FIRST: I AM NOT BLIND TO k AT THE SEAT VIEW. I have read band_dark's rows there (seat rough: k / k_s 0.724 at row -1, 0.919 at row -2,
+between 0.968 and 1.224 in rows -14 to -3; seat film is in the same file of mine and I have seen its rows on my screen now). I am blind to
+the normal at the seat view: no number of it is read. So the test below is written on the normal and the fill's term alone, not on a rank
+correlation with k (k's rows are not in one order above row -2; a rank test written now, after reading them, would be a test fitted to
+numbers I have seen). The rank correlation is printed without a test.
+
+WHAT IT TAKES IN: as normal_terms, through the same PREP at the seat view (seat_kinds_read.py's joining of samples to the 28 columns x
+624..651, rows from 14 px over each column's own line px to 13 px under it).
+
+WHAT IT GIVES OUT:
+(0) as normal_terms (0), without the export's lines 141 to 156 (they are whole in addendum AH); the tool checks the same lines by assert.
+(1) by row from 14 px over the line to 13 px under it, the middle over the 28 columns of: N's y; the y of my own normal from the posed world
+    triangles; dot(N, toFelt); hfFelt; hfDownCap; F = hfFelt * hfDownCap; k / k_s from band_dark where it holds the row.
+(2) N's y at row -1 and at row -2; its middle over rows -14 to -5; the difference (the upper rows less row -1); hfDownCap at rows -1 and -2;
+    k / k_s at rows -1 and -2; the rank correlation of N's y with k / k_s over rows -14 to -1 (no test).
+
+WHAT WOULD COUNT, written before any number of the normal at the seat view:
+S1: N's y by the middle at row -1 is lower than its middle over rows -14 to -5 by 0.15 or more AND hfDownCap's middle at row -1 is under
+    0.95. Then BY THE FILES' NUMBERS, AT THE SEAT VIEW TOO, THE HEAD'S OWN FORM TURNS DOWNWARD IN THE ROW JUST OVER THE LINE, the row where k
+    stands lowest over the line. Which written term gives how much of k's fall: UNKNOWN, as in addendum AH.
+S2: the difference is under 0.05. Then the normal's y does not fall toward the line at the seat view by the files' numbers: UNKNOWN what
+    gives k's fall there.
+S3: other, said with its numbers: UNKNOWN.
+The files are not mine; I name nothing to their owners; the lead rules whose it is.
