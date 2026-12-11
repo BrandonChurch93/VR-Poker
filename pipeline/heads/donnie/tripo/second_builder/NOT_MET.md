@@ -3961,3 +3961,15 @@ file) until those four readers are run on stills of the written file, both drawe
 belong to a build's steps; they are added to the hairline page as step names. Their values are then set beside the
 standing rough's above (B4920).
 Nothing built; no reader run; no row reworded; no bar moved.
+
+## 5:24 PM MT, Dec 10: words pushed BEFORE the arithmetic: do QH4's points lie in the reach of the hair-edge rows' box at all?
+
+The pale rim's rows read the box 1190,730 to 1280,790 of a 1920 by 1080 still (camera x3, 26.3, rest); the wedge and the
+dash read smaller boxes inside it. The box lies at the sideburn's foot (skin point 1457; the foot's line reads y 774 on
+this file). QH4's temple points lie at about y 73 to 77 mm in the head file. Tool
+`hairline_how_far_a_records_points_lie_from_point_1457.py`: point 1457's place; px per mm at the head in that still; how far
+the box reaches above the foot's line in mm; how far above point 1457 each moved point of that side lies; how many lie in
+the box's reach. Arithmetic along the head file's up, as if the head stood upright in the still: its tilt is not in it,
+so a count near the reach's edge would say nothing; a count far from it says the rows' box does not hold the moved points.
+A light read of files (no drawer, no queue); the still's record is the standing rough's x3 rest record on ss in my scratch
+(/dev/shm/rr3/t8/ear.ss.lit). No bar named or moved; nothing built.
