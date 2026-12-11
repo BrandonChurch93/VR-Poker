@@ -1,0 +1,121 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯  unit  tests/blender.sal.test.ts (17 tests | 4 failed | 10 skipped) 119ms
+     ✓ the skin has one number: body.json names the head's key of config/look.json and keeps no colour of its own 3ms
+     × public/assets/men/sal-body.film.glb: 8 materials, each named, none with a picture, each mesh wearing its own 67ms
+     × public/assets/men/sal-body.film.glb: every baseColorFactor is body.json's colour turned to linear light, to 0.002 14ms
+     × public/assets/men/sal-body.rough.glb: 8 materials, each named, none with a picture, each mesh wearing its own 18ms
+     × public/assets/men/sal-body.rough.glb: every baseColorFactor is body.json's colour turned to linear light, to 0.002 12ms
+     ↓ every performance of the record is an animation of the film file, by name
+     ↓ `cigar` is in the four performances that take it out, with the hand-over's steps, and in no other
+     ↓ `shows` is in every row, in the game's own words; three different puffs, one squaring of the deck, the tell not among them
+     ↓ every row says what of his face a hand covers from the eye; the hand at the cigar stays under a quarter of it
+     ↓ the node's scale in both built files is body.json headMount.scale, and the drawn head over the shoulder corners is the one rule's share
+     ✓ body.json laughBeat: a turn of the two shoulder bones, and the rise it says is that turn at the bone's length 1ms
+     ↓ both records carry `laughBeat` as a top-level key, and it is body.json's: bones, degrees at beat 1, rise, turn
+     ✓ every laughing row holds one shrug through all its laugh poses: no shoulder pulse of its own (the slap's lift is the arm's) 1ms
+     ↓ `cardLeaves[].to`: a pose to his left names Donnie, to his right Vince, to the player You, his own Sal
+     ↓ each piece says what it is, chains pose-to-pose with no lead step after take-up, and has zero counts
+     ↓ `sal.answer.hands.head.sal`: the mount goes down, never up or back first
+     ↓ neither record has the top-level key `seconds`; same.json, when it names the records, names one sha256
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/blender.sal.test.ts > Sal's built body: the colours of its 8 materials are body.json's, in linear light > public/assets/men/sal-body.film.glb: 8 materials, each named, none with a picture, each mesh wearing its own
+AssertionError: expected [ 'sal_button', 'sal_clay_skin', …(7) ] to deeply equal [ 'sal_button', 'sal_clay_skin', …(6) ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,9 @@
+    "sal_clay_skin",
+    "sal_cloth_pinstripe",
+    "sal_cloth_shirt",
+    "sal_cloth_square",
+    "sal_cloth_tie",
++   "sal_cloth_waistcoat",
+    "sal_leather_shoe",
+    "sal_metal_ring",
+  ]
+
+ ❯ tests/blender.sal.test.ts:111:63
+    109|     it.skipIf(!there)(`${file}: 8 materials, each named, none with a p…
+    110|       const doc = docOf(file);
+    111|       expect((doc.materials ?? []).map((m) => m.name).sort()).toEqual(…
+       |                                                               ^
+    112|       expect(doc.textures ?? []).toEqual([]);
+    113|       for (const [slot, meshes] of Object.entries(NAMES)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL   unit  tests/blender.sal.test.ts > Sal's built body: the colours of its 8 materials are body.json's, in linear light > public/assets/men/sal-body.film.glb: every baseColorFactor is body.json's colour turned to linear light, to 0.002
+AssertionError: sal_cloth_shirt, number 0: the file 1, body.json 0.86 as linear light 0.7106: expected 0.2894335097755779 to be less than or equal to 0.002
+ ❯ tests/blender.sal.test.ts:133:173
+    131|         expect(material.pbrMetallicRoughness?.baseColorTexture, `${slo…
+    132|         screenOf(entry[2]).forEach((screen, k) => {
+    133|           expect(Math.abs(factor[k] - toLinear(screen)), `${slot}, num…
+       |                                                                                                                                                                             ^
+    134|         });
+    135|         expect(factor[3]).toBe(1);
+ ❯ tests/blender.sal.test.ts:132:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL   unit  tests/blender.sal.test.ts > Sal's built body: the colours of its 8 materials are body.json's, in linear light > public/assets/men/sal-body.rough.glb: 8 materials, each named, none with a picture, each mesh wearing its own
+AssertionError: expected [ 'sal_clay_skin', …(1) ] to deeply equal [ 'sal_button', 'sal_clay_skin', …(6) ]
+
+- Expected
++ Received
+
+  [
+-   "sal_button",
+    "sal_clay_skin",
+    "sal_cloth_pinstripe",
+-   "sal_cloth_shirt",
+-   "sal_cloth_square",
+-   "sal_cloth_tie",
+-   "sal_leather_shoe",
+-   "sal_metal_ring",
+  ]
+
+ ❯ tests/blender.sal.test.ts:111:63
+    109|     it.skipIf(!there)(`${file}: 8 materials, each named, none with a p…
+    110|       const doc = docOf(file);
+    111|       expect((doc.materials ?? []).map((m) => m.name).sort()).toEqual(…
+       |                                                               ^
+    112|       expect(doc.textures ?? []).toEqual([]);
+    113|       for (const [slot, meshes] of Object.entries(NAMES)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL   unit  tests/blender.sal.test.ts > Sal's built body: the colours of its 8 materials are body.json's, in linear light > public/assets/men/sal-body.rough.glb: every baseColorFactor is body.json's colour turned to linear light, to 0.002
+AssertionError: sal_clay_skin has no picture: expected { index: +0, texCoord: +0 } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "index": 0,
+  "texCoord": 0,
+}
+
+ ❯ tests/blender.sal.test.ts:131:91
+    129|         // glTF: with no baseColorFactor in the file the factor is 1, …
+    130|         const factor = material.pbrMetallicRoughness?.baseColorFactor …
+    131|         expect(material.pbrMetallicRoughness?.baseColorTexture, `${slo…
+       |                                                                                           ^
+    132|         screenOf(entry[2]).forEach((screen, k) => {
+    133|           expect(Math.abs(factor[k] - toLinear(screen)), `${slot}, num…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed | 10 skipped (17)
+   Start at  08:09:55
+   Duration  472ms (transform 145ms, setup 0ms, import 172ms, tests 119ms, environment 0ms)
+
+JSON report written to /tmp/b6091_skipC_blendersal.json
+exit 1

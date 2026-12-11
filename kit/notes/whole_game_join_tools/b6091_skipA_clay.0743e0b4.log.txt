@@ -1,0 +1,43 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯  unit  tests/look.clay.test.ts (2 tests | 2 failed) 39ms
+     × the colour most skin points carry is config/look.json materials.clay.colourA (#d9a08e) 24ms
+     × the colour most skin points carry is config/look.json materials.clay.colourA (#d9a08e) 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/look.clay.test.ts > look: the skin of Sal's film head carries the look's clay colour (public/assets/men/sal-head.film.glb) > the colour most skin points carry is config/look.json materials.clay.colourA (#d9a08e)
+Error: look: no partNumbers.skin on the head's node
+ ❯ skinColours tests/look.clay.test.ts:55:39
+     53|   const node = (json.nodes as any[]).find((n) => n.mesh === mi);
+     54|   const skin = (node?.extras?.partNumbers ?? {}).skin;
+     55|   if (typeof skin !== "number") throw new Error("look: no partNumbers.…
+       |                                       ^
+     56|   const toHex = (linear: number): string => {
+     57|     const s = linear <= 0.0031308 ? linear * 12.92 : 1.055 * Math.pow(…
+ ❯ tests/look.clay.test.ts:83:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/look.clay.test.ts > look: the skin of Sal's rough head carries the look's clay colour (public/assets/men/sal-head.rough.glb) > the colour most skin points carry is config/look.json materials.clay.colourA (#d9a08e)
+Error: look: no mesh named head
+ ❯ skinColours tests/look.clay.test.ts:52:21
+     50|   };
+     51|   const mi = (json.meshes as any[]).findIndex((m) => m.name === "head"…
+     52|   if (mi < 0) throw new Error("look: no mesh named head");
+       |                     ^
+     53|   const node = (json.nodes as any[]).find((n) => n.mesh === mi);
+     54|   const skin = (node?.extras?.partNumbers ?? {}).skin;
+ ❯ tests/look.clay.test.ts:83:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  08:09:31
+   Duration  272ms (transform 35ms, setup 0ms, import 47ms, tests 39ms, environment 0ms)
+
+JSON report written to /tmp/b6091_skipA_clay.json
+exit 1

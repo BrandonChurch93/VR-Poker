@@ -1,0 +1,73 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/look.winding.test.ts > look: which way the eyeballs and the teeth of Sal's film head face (public/assets/men/sal-head.film.glb) > each eyeball: every triangle and every point normal faces away from its middle
+look.winding: film eyeball_L: triangles facing out 768 of 768; point normals facing out 456 of 456
+look.winding: film eyeball_R: triangles facing out 768 of 768; point normals facing out 456 of 456
+
+stdout | tests/look.winding.test.ts > look: which way the eyeballs and the teeth of Sal's rough head face (public/assets/men/sal-head.rough.glb) > each eyeball: every triangle and every point normal faces away from its middle
+look.winding: rough eyeball_L.001: triangles facing out 426 of 428; point normals facing out 274 of 274
+
+ ❯  unit  tests/look.winding.test.ts (4 tests | 3 failed) 89ms
+     ✓ each eyeball: every triangle and every point normal faces away from its middle 31ms
+     × each of the 28 teeth: every triangle and every point normal faces away from the tooth's middle 27ms
+     × each eyeball: every triangle and every point normal faces away from its middle 18ms
+     × each of the 28 teeth: every triangle and every point normal faces away from the tooth's middle 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/look.winding.test.ts > look: which way the eyeballs and the teeth of Sal's film head face (public/assets/men/sal-head.film.glb) > each of the 28 teeth: every triangle and every point normal faces away from the tooth's middle
+AssertionError: partNumbers.teeth_upper on the head's node: expected undefined to be type of 'number'
+
+Expected: "number"
+Received: "undefined"
+
+ ❯ tests/look.winding.test.ts:189:71
+    187|       expect(pr!.N, "the head carries point normals").not.toBeNull();
+    188|       for (const row of ["teeth_upper", "teeth_lower"] as const) {
+    189|         expect(numbers[row], `partNumbers.${row} on the head's node`).…
+       |                                                                       ^
+    190|         const tris: number[] = [];
+    191|         for (let t = 0; t < pr!.T.length / 3; t++) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   unit  tests/look.winding.test.ts > look: which way the eyeballs and the teeth of Sal's rough head face (public/assets/men/sal-head.rough.glb) > each eyeball: every triangle and every point normal faces away from its middle
+AssertionError: eyeball_L.001: triangles facing out: expected 426 to be 428 // Object.is equality
+
+- Expected
++ Received
+
+- 428
++ 426
+
+ ❯ tests/look.winding.test.ts:175:67
+    173|         console.log(`look.winding: ${tier} ${m.name}: triangles facing…
+    174|         expect(c.triangles).toBeGreaterThan(0);
+    175|         expect(c.trianglesOut, `${m.name}: triangles facing out`).toBe…
+       |                                                                   ^
+    176|         expect(c.normalsOut, `${m.name}: point normals facing out`).to…
+    177|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   unit  tests/look.winding.test.ts > look: which way the eyeballs and the teeth of Sal's rough head face (public/assets/men/sal-head.rough.glb) > each of the 28 teeth: every triangle and every point normal faces away from the tooth's middle
+AssertionError: a mesh named head: expected undefined to be defined
+ ❯ tests/look.winding.test.ts:183:41
+    181|       const meshes = readMeshes(new Uint8Array(readFileSync(file)));
+    182|       const head = meshes.find((m) => m.name === "head");
+    183|       expect(head, "a mesh named head").toBeDefined();
+       |                                         ^
+    184|       const numbers = (head!.extras.partNumbers ?? {}) as Record<strin…
+    185|       const pr = head!.prims.find((p) => p.part !== null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  08:09:43
+   Duration  332ms (transform 40ms, setup 0ms, import 51ms, tests 89ms, environment 0ms)
+
+JSON report written to /tmp/b6091_skipB_winding.json
+exit 1

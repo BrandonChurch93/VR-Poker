@@ -1,0 +1,44 @@
+THE NO-DOWNLOAD RUN: 10 OF THE 27 SKIPPED ROWS READ ON THE LANDED FILES, ON 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (B6091 (3)).
+Written after a clock read of 1:10:15 AM MT, Dec 11, 2026. MEASURED by me unless marked. No bar moved, no mark touched, nothing mended, no file of the repo touched, no row called MET.
+
+RED FIRST: 10 rows read, 1 green, 9 RED. None of the 9 is on the list of 33. Each is a row the tree's own run SKIPS (the file it asks for by default is not on a machine with no Blender build); here it was pointed by an env word at the landed file of public/assets/men, a file its title did not name before.
+
+THE RUN (PR134, n27_prio.keep134): whole tree at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, git status --short 0 lines before and after each; one process at a time, 10 s between; disk read each 2 s, floor 1,000 MB.
+ A. `LOOK_HEAD_DIR=public/assets/men npx vitest run --project unit --no-file-parallelism --maxWorkers=1 tests/look.clay.test.ts` (1 file): 1:09:30 to 1:09:32 AM, exit 1, 2 rows, 2 failed. 272 ms.
+ B. `LOOK_HEAD_DIR=public/assets/men npx vitest run --project unit --no-file-parallelism --maxWorkers=1 tests/look.winding.test.ts` (1 file): 1:09:42 to 1:09:44 AM, exit 1, 4 rows, 1 passed, 3 failed. 332 ms.
+ C. `SAL_BODY_DIR=public/assets/men npx vitest run --project unit --no-file-parallelism --maxWorkers=1 tests/blender.sal.test.ts` (1 file): 1:09:54 to 1:09:56 AM, exit 1, 17 rows: 3 passed (the 3 that run in the tree's own run too), 4 failed (the 4 newly read), 10 skipped (no record in that folder).
+DISK: forecast before it (pushed at fa6f8fa46481b8ab46c150c48c4245e66530eb32): under 30 MB deep, lowest free over 1,150 MB. MEASURED: 1,185 MB before, lowest seen 1,185 MB, 1,185 MB after.
+
+THE 10 ROWS, EACH WITH WHAT IT PRINTED:
+tests/look.clay.test.ts
+ 1. RED. look: the skin of Sal's film head carries the look's clay colour (public/assets/men/sal-head.film.glb) > the colour most skin points carry is config/look.json materials.clay.colourA (#d9a08e)
+    "Error: look: no partNumbers.skin on the head's node" (tests/look.clay.test.ts:55). The row did not get to a colour.
+ 2. RED. look: the skin of Sal's rough head carries the look's clay colour (public/assets/men/sal-head.rough.glb) > (same title)
+    "Error: look: no mesh named head" (tests/look.clay.test.ts:52). The row did not get to a colour.
+tests/look.winding.test.ts
+ 3. GREEN. ...Sal's film head face (public/assets/men/sal-head.film.glb) > each eyeball: every triangle and every point normal faces away from its middle
+    printed: eyeball_L triangles facing out 768 of 768, point normals 456 of 456; eyeball_R 768 of 768, 456 of 456.
+ 4. RED. ...film head... > each of the 28 teeth: every triangle and every point normal faces away from the tooth's middle
+    "AssertionError: partNumbers.teeth_upper on the head's node: expected undefined to be type of 'number'" (line 189). The row did not get to a tooth.
+ 5. RED. ...Sal's rough head face (public/assets/men/sal-head.rough.glb) > each eyeball: ...
+    "AssertionError: eyeball_L.001: triangles facing out: expected 426 to be 428" (line 175). Printed before it: rough eyeball_L.001 triangles facing out 426 of 428; point normals facing out 274 of 274. The row stopped at the first eyeball; the other was not read.
+ 6. RED. ...rough head... > each of the 28 teeth: ...
+    "AssertionError: a mesh named head: expected undefined to be defined" (line 183). The row did not get to a tooth.
+tests/blender.sal.test.ts > Sal's built body: the colours of its 8 materials are body.json's, in linear light
+ 7. RED. public/assets/men/sal-body.film.glb: 8 materials, each named, none with a picture, each mesh wearing its own
+    "expected [ 'sal_button', 'sal_clay_skin', ...(7) ] to deeply equal [ ...(6) ]": the file holds 9 materials, the 8 asked and one more, sal_cloth_waistcoat (line 111).
+ 8. RED. public/assets/men/sal-body.film.glb: every baseColorFactor is body.json's colour turned to linear light, to 0.002
+    "sal_cloth_shirt, number 0: the file 1, body.json 0.86 as linear light 0.7106: expected 0.2894335097755779 to be less than or equal to 0.002" (line 133). The row stopped at the first number that differed.
+ 9. RED. public/assets/men/sal-body.rough.glb: 8 materials, each named, none with a picture, each mesh wearing its own
+    the file holds 2 materials, sal_clay_skin and sal_cloth_pinstripe; 8 asked (line 111).
+10. RED. public/assets/men/sal-body.rough.glb: every baseColorFactor is body.json's colour turned to linear light, to 0.002
+    "AssertionError: sal_clay_skin has no picture: expected { index: +0, texCoord: +0 } to be undefined" (line 131): the skin's material carries a picture.
+
+WHAT IS MEASURED AND WHAT IS NOT:
+ MEASURED: the landed files do not hold what these 9 rows ask of a file. 8 of the 9 stopped on the file's make (a name, a part number, a count of materials, a picture, a colour factor); 1 stopped on a measure of the shape (row 5: 2 of 428 triangles of the rough head's left eyeball face in).
+ MEASURED by git log: the three test files were last changed Dec 2 and Dec 3 (look.clay 8e208cf9ef20c9baea4df849b021b86ef3d7283c, look.winding 1317fa204442bc46544adb01dcbc70be57498313, blender.sal 036ce1d1444b82bd0214d648416b1abc82914b2b); the four landed files Dec 7 to Dec 9 (sal-head.film.glb 023fffa224f4b92a8fa4f8780f717ed4c2088a86, sal-head.rough.glb a09de37706935bf84f875fe39db1acb01dfda758, sal-body.film.glb d46700ef65c74c316ec27412a01e3f56bb3beca6, sal-body.rough.glb 7fe0150844637ee2b224e876fc7482a4bc80bd3e).
+ UNKNOWN: whether these rows are owed by the landed files at all, or were written for the plain build in out/work only and have fallen behind the files as later built (a picture on the skin, a waistcoat, a rough body of 2 materials, a head whose mesh is not named head). I do not rule on it and I name no cause.
+ UNKNOWN: what a fresh build in out/work would give these rows. That was not read: no Blender build on this machine (B6001).
+ The env word was my own offer (1791) with the lead's yes (B6091 (3)); the tree's own run on this hash never reads these rows. So the count on the tip by the tree's own run does not change: 33 against 36. I add no row to the list and move nothing.
+
+FILES BESIDE THIS PRINT: b6091_skipA_clay.0743e0b4.log.txt, b6091_skipB_winding.0743e0b4.log.txt, b6091_skipC_blendersal.0743e0b4.log.txt (vitest's whole output of each); b6091_pr133_pr134.0743e0b4.chainlog.txt; n27_prio.keep134.

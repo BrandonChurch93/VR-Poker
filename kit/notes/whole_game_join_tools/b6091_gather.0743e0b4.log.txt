@@ -1,0 +1,34 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ↓  unit  tests/faces.head.vince.test.ts (47 tests | 47 skipped)
+ ↓  unit  tests/men.pacestep.test.ts (21 tests | 21 skipped)
+ ↓  unit  tests/men.headdrawn.test.ts (14 tests | 14 skipped)
+ ↓  unit  tests/scene.sal.body-wholestep.test.ts (27 tests | 27 skipped)
+ ↓  unit  tests/scene.donnie.body-wholestep.test.ts (9 tests | 9 skipped)
+ ↓  unit  tests/men.emptyhold.test.ts (73 tests | 73 skipped)
+ ↓  unit  tests/scene.vince.body-wholestep.test.ts (9 tests | 9 skipped)
+ ↓  unit  tests/men.sipcuts.test.ts (42 tests | 42 skipped)
+ ↓  unit  tests/scene.sal.walkhome-cutters.test.ts (34 tests | 34 skipped)
+ ↓  unit  tests/men.moneyfar.test.ts (33 tests | 33 skipped)
+ ↓  unit  tests/men.cutclock.test.ts (9 tests | 9 skipped)
+ ↓  unit  tests/shop.by-hands.test.ts (92 tests | 92 skipped)
+ ↓  unit  tests/table.throwman.test.ts (37 tests | 37 skipped)
+ ↓  unit  tests/men.facereads.test.ts (10 tests | 10 skipped)
+ ↓  unit  tests/men.headcost.test.ts (6 tests | 6 skipped)
+ ↓  unit  tests/hands.sleeve-frame.test.ts (1 test | 1 skipped)
+ ↓  unit  tests/faces.laugh-shapes.test.ts (10 tests | 10 skipped)
+ ↓  unit  tests/shop.drawnhead-asks.test.ts (11 tests | 11 skipped)
+ ↓  unit  tests/scene.sal.plainchange.test.ts (4 tests | 4 skipped)
+ ↓  unit  tests/faces.laugh-squeeze.test.ts (3 tests | 3 skipped)
+ ↓  unit  tests/faces.sal-laugh-iris.test.ts (1 test | 1 skipped)
+ ↓  unit  tests/head.sal-b2814-l75-lid-split.test.ts (5 tests | 5 skipped)
+ ↓  unit  tests/shop.print.test.ts (38 tests | 38 skipped)
+ ↓  unit  tests/scene.sal.steptalk.test.ts (9 tests | 9 skipped)
+
+ Test Files  24 skipped (24)
+      Tests  545 skipped (545)
+   Start at  08:07:59
+   Duration  17.95s (transform 3.46s, setup 0ms, import 13.88s, tests 0ms, environment 2ms)
+
+exit 0

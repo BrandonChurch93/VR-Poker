@@ -1,0 +1,14 @@
+01:07:57 PR133 begins: B6091 (2), the gather of the 24 unit files that hold .fails on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, no row run (a name filter that matches no row), my reporter /tmp/fails_reporter.mjs; HEAD 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; status lines 0; vitest alive 0; free 1186 MB
+01:08:18 the gather ended: exit 0;  Test Files 24 skipped (24); Tests 545 skipped (545); Duration 17.95s (transform 3.46s, setup 0ms, import 13.88s, tests 0ms, environment 2ms);; lowest free seen 1168 MB (read each 2 s); free now 1186 MB; status lines 0
+01:08:18 PR133 ends
+01:08:18 prio end
+01:09:30 prio begin (/tmp/n27_prio.run.1796976570)
+01:09:30 PR134 begins: B6091 (3), the no-download run on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: 10 of the 27 skipped rows read on the LANDED files of public/assets/men by an env word, three files, one process at a time; HEAD 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; status lines 0; free 1185 MB
+01:09:30 before skipA_clay: load 0.15 0.09 0.40; vitest alive 0; free 1185 MB
+01:09:32 skipA_clay [LOOK_HEAD_DIR=public/assets/men tests/look.clay.test.ts] ended: exit 1;  Test Files 1 failed (1); Tests 2 failed (2); Duration 272ms (transform 35ms, setup 0ms, import 47ms, tests 39ms, environment 0ms);; lowest free seen 1185 MB; free now 1185 MB; status lines 0
+01:09:42 before skipB_winding: load 0.13 0.08 0.39; vitest alive 0; free 1185 MB
+01:09:44 skipB_winding [LOOK_HEAD_DIR=public/assets/men tests/look.winding.test.ts] ended: exit 1;  Test Files 1 failed (1); Tests 3 failed | 1 passed (4); Duration 332ms (transform 40ms, setup 0ms, import 51ms, tests 89ms, environment 0ms);; lowest free seen 1185 MB; free now 1185 MB; status lines 0
+01:09:54 before skipC_blendersal: load 0.11 0.08 0.39; vitest alive 0; free 1185 MB
+01:09:56 skipC_blendersal [SAL_BODY_DIR=public/assets/men tests/blender.sal.test.ts] ended: exit 1;  Test Files 1 failed (1); Tests 4 failed | 3 passed | 10 skipped (17); Duration 472ms (transform 145ms, setup 0ms, import 172ms, tests 119ms, environment 0ms);; lowest free seen 1185 MB; free now 1185 MB; status lines 0
+01:09:56 PR134 ends
+01:09:56 prio end

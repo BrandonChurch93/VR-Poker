@@ -6488,3 +6488,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   `SAL_BODY_DIR=public/assets/men npx vitest run --project unit --no-file-parallelism --maxWorkers=1 tests/blender.sal.test.ts` (rows 1 to 4 of the 14 skipped there; the other 10 stay skipped: no record in that folder).
   The rows read the LANDED files public/assets/men/sal-head.{film,rough}.glb and sal-body.{film,rough}.glb, not a fresh build; their titles carry the folder's name, so each is the same row on another file. The rows only read files (no write found by grep of the three test files for writeFileSync, mkdtemp, exec, spawn: 0 lines).
 - FORECAST OF ITS DISK (STATED): under 30 MB deep in each run, 0 left after (the gather of 24 files went 18 MB deep). Lowest free forecast over 1,150 MB; the floor is 1,000 MB; the chain reads the disk each 2 s and stops a run under it. So it fits; it is run here.
+
+### B6091 (2) print and (3) read: 9 RED of 10 (clock read 1:10:15 AM MT, Dec 11; disk 1,185 MB free)
+- (2) print: kit/notes/whole_game_join_tools/b6091_expected_failures56.0743e0b4.print.txt (the 56 by name, 21 files).
+- (3) MEASURED: PR134 ran 1:09:30 to 1:09:56 AM, three runs (3 files), lowest free 1,185 MB. 10 skipped rows read on the landed files of public/assets/men: 1 green, 9 RED (look.clay 2 of 2, look.winding 3 of 4, blender.sal 4 of 4). Print: b6091_noDownload_skipped10.0743e0b4.print.txt. Whether the landed files owe these rows is UNKNOWN; the tree's own run skips them; the count 33 against 36 does not change; nothing mended, nothing moved.
+- Still owed on B6091: the 17 rows not read, each with what it needs; (4) the placer's seed 2 from kept logs.
