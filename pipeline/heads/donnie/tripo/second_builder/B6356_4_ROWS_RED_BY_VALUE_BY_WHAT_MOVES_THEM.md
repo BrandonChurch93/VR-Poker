@@ -26,6 +26,13 @@ sums); a like lid trial was made before me and did not land
 (B1971 (4), B2319 (3)); NOT_MET.md lines 822 to 827 name rows that
 stay red by name, read by me only after I named the trial.
 
+Added 11:54 AM MT: 10 of the paint's 19 rows are the light's by the
+rows' own notes (shape 95, paint 9, lamps and grade 27, mouth's
+piece 14, page 24; my sums). Film's 646 turned triangles are for
+the most part the head's own lining (458). By my holding 27 rows
+of the head's shape are not open to a trial of mine as the rules
+stand.
+
 ## How it is counted (MEASURED by the tool)
 
 Tool `rows_red_by_value_grouped_by_what_moves_them.py`, committed

@@ -1467,3 +1467,16 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - The trial at the lower lids is NOT BUILT; forecast 11 of 22, the
   less sure by these files; the lead's word first. Queue empty;
   next free job number 1288.
+
+## 11:54 AM MT, Dec 11: the table's groups as the rows' own notes give them
+
+- Ninth wrong word: 10 of the paint's 19 rows (lower lip 4, its
+  rim 2, the mustache's colour 4) are red on the page with the
+  paint passing or out of the row; their notes give them to the
+  light (23b06903e, c17de72c2). My sums: shape 95, paint 9, lamps
+  and grade 27, mouth's piece 14, page 24.
+- By my holding 27 rows of the head's shape are not open to a trial
+  of mine as the rules stand (the paper's foot names them).
+- READ THE ROW'S NOTE in shapes.test.mjs before grouping a row by
+  its name: a row can hold a paint cell and a page cell.
+- Nothing is built. Queue empty; next free job number 1288.
