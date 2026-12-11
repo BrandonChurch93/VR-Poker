@@ -986,3 +986,21 @@ After chains 1, 2 rough, 3 rough (the compose steps not yet) and 2 film, of 362 
 - The 97 red on both (35 kinds): the film's 66 read the standing film's own records in the copy; the rough's 31 are read
   on x5. Whether a VALUE of those 31 differs from the standing rough's: not yet laid side by side; UNKNOWN till then.
 | 1280, 3 page,comp film | 481 s (about 480 s by the film's page step; no forecast written) | 145 | 109 | 108 | 0 | page compose and composites each said exit 0 now (both tiers' stills stand in the copy's scratch); no miss |
+
+## 9:29 AM MT, Dec 11: by whole names after chain 3 page,comp film (B6313 (2): the kinds each chain reads)
+NECK STEP LEFT OUT in the copy's counts. MEASURED by the reader by whole names at b6091cbe0, 0 files differing; record
+x5/unit_by_value/x5_after3f_beside_the_standing_folder_by_whole_names_and_by_kind.json.
+A WORD OF MINE TO MEND FIRST: in the section before this I wrote that the job's 0 "reads 0 by whole names too (checked for
+each chain so far by this reader's print)". The reader by whole names had read the reports after chain 3's rough steps
+(before it was committed) and after chain 2 film; not those after chains 1, 2 rough and 3 page,comp rough.
+- Of 169 red by value on the standing folder: 109 red by value now (film 66, rough 43); 60 unread now (rough 55, both
+  5); passed now 0. Of 190 passed there: 145 passed now; 45 unread now; red by value now 0. Unread there and now: 3.
+- READ BY THIS CHAIN (the compose steps), 12 of the 72, EACH RED BY VALUE NOW AS THERE: the lower lip is redder than the
+  skin under it 2; the lower lip's top rim 1; the mustache's colour 2; the mustache's ends and thickness 1; the skin shaded
+  by the moved surface's normal 2; the upper lip lit at the mouth's middle 2 and beside it 2. And 11 rows passed there
+  that were unread now pass (my subtraction: 56 less 45).
+- STATED, a limit of "red by value" as suite_rows.py sorts it: four rough rows (the chin at the laugh's peak by reader
+  ty8's rules) are red there by their bars (0.613 against 0.552; 0.235 against 0.52) and red in the copy at an earlier
+  line of the row, "expected 27 to be +0": the reading made inside the copy's view says 27 files differ from the commit.
+  That is red by the record's own words, not by a value of the head. The values of every record of the copy are laid
+  beside the folder's leaf by leaf (records_of_a_copy_beside_the_folders.py) when the chains are whole.
