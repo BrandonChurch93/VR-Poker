@@ -6460,3 +6460,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED: tiers.rough.samples = 4 on 0743e0b4 and on 6a7c040e; last changed on both by e439688c933a2452024de983eee503a1115c14c4 (Dec 5, 4:15 AM MT; 1 to 4). a47f466e2f4d11cdef65c575f29c4b79b0c02634 (tip of scratch/vince_head_second-game-tree) holds 4, the same blob as 0743e0b4's (1 gh api call).
 - MEASURED by file reads: of the 27 skipped rows none is readable as a row by files alone; of the 56 expected failures 14 are named by files alone, 42 are not. Set out in kit/notes/whole_game_join_tools/b6086_samples_and_unread.0743e0b4.print.txt.
 - STATED by the third reader (12:39:30 AM): his fourth whole ended by him at 12:37:21 AM, a PART reading (2 of 83 files); written into the red rows' print.
+
+### The third reader's alone headset reading (B6085 (3)) written into the red rows' print (clock read 12:44:44 AM MT, Dec 11)
+- STATED by the third reader (12:45:40 AM by his clock): tests/engine.headset alone once on 0743e0b4, 8 of 8 (row A 136.9 s, row B 123.1 s); 7 readings of each of the two files on this hash, all green. He begins the tests/tools.media clip row alone. No count changed, no row called MET.
+- A difference to watch: he STATES 37 rows in tests/tools.media by his file read; my readings MEASURED 32 rows.
+- My machine: nothing of mine runs; the tip is held; nothing laid.
