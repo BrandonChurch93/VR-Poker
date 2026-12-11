@@ -987,3 +987,33 @@ THE TIP BACK, 2:27:32 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, stat
   No row, bar, pin or limit changed. T2 stays scratch: not named, not offered, not laid.
 THIRD READER, his mail of 2:01:46 PM (STATED by him): turns 27, 28 on the tip: headset 8 of 8; B4478, B4561 green; rough reload green 4.19, 4.70 s; film red by
   name 62.50, 63.10 s. Rough reload 34 whole-file readings = 28 green, 6 red. No red off the list.
+
+==== B6505 (3), (4): THE THREE ROWS OPENED BY FILE; T2 IN THREE LINES. No run. Written 2:33:37 PM MT Dec 11 (clock in its own step; root 1,794 MB, line 1,600) ====
+B6505 (2), STATED by the lead: no more readings of the rough reload row for T2; by the 16 pairs it does not part the trees. T2 stays scratch, neither laid nor closed.
+(3) THE THREE ROWS, read on the tip 0743e0b4 by file, MEASURED by reading; none run. All three files are in the browser list (vite.config.ts lines 136, 146, 152).
+  1. tests/page.b2821.test.ts line 362, "B2881 (2) + B2907 (2a-c): loading label & brass bar cover whole wait without >1s stall ...".
+     JUDGES: during the load, before Sit down is ready, the longest time the loading label's per cent stands still (and from its last change to ready),
+     with the time the page's frames stood more than 500 ms apart TAKEN OUT (lines 458 to 460, 513 to 520); bar 1,000 ms (line 567). Also the label's and
+     the bar's showing. WOULD IT FEEL 28 TO 43 ms: NO. It reads the label's progress, not the time between turns; a gap between turns over 500 ms is the
+     very thing it takes out; and 28 to 43 ms against a bar of 1,000 ms is felt only if a reading already lies within that of the bar: its print NOT READ.
+  2. tests/page.test.ts line 411, "?stats=1 writes the frame time from the frames it is given, and is not there without it".
+     JUDGES: the test itself gives the page frames of 12.5 ms by the page's pump (line 414) and judges that the stats line then reads "12.5", "12.5", "80.0",
+     "rough" (line 415), and that the line is absent without ?stats=1. WOULD IT FEEL 28 TO 43 ms: NO. The frame time is handed in by the test; no time of
+     the drawer's or of the real turns comes into it.
+  3. tests/page.firstframe.test.ts line 303, "B2806: frames of 11 ms for 600 frames give 0 fenceSync calls".
+     JUDGES: under a clock the test sets itself (performance.now and requestAnimationFrame replaced, the draw calls stubbed while it runs, lines 312 to 341),
+     the count of fenceSync calls in 600 frames of 11 ms: 0. WOULD IT FEEL 28 TO 43 ms: NO. It counts calls under a made clock; no real time is read.
+  SO: no standing row reads the gap between turns, and none of the three would feel 28 to 43 ms. The gap stands on my reader a8.mjs alone, two reads a side.
+(4) T2 IN THREE LINES:
+  WHAT IT CHANGES: on the rough tier alone, the words batch's mesh is shown once with nothing in it at the scene's first real render, so the drawer's
+     program for it is first asked on the lobby turn before the press and not on turn 2 after it (src/ui/roughbatch.ts +17, src/ui/words3d.ts +10).
+  WHAT IT WAS TO BUY (my words of 12:14 PM, before it was built): turn 2 after the press on the page's thread from about 4.8 to 5.2 s to under 150 ms on
+     rough: "a page's thread that is free during those seconds, no more". It was NOT to buy the first caption sooner, nor a reload row.
+  WHICH READING OF RECORD SHOWS IT BOUGHT IT: NO STANDING ROW DOES. The one reading that shows it is my own reader's, outside the repo (a8.mjs, kept as
+     b6301/a8.mjs.txt), two reads a side on my machine's software drawer, 12:26 to 12:30 PM: turn 2 on the page's thread 4,979.5 and 5,222.6 ms on the
+     tip, 145.1 and 94.1 ms on T2 (print section "B6414 (2): THE TRIAL AND THE ROUGH READS", commit 6da7b8db; outputs b6301/out_S1, S2, R1, R2.txt). No row
+     of the repo turned by it: 16 files 85 rows read the same states but the rough reload row, which 16 pairs do not part (5.319 against 5.452 s). The first
+     caption is with the drawer no sooner (11.59, 12.57 against 11.93, 12.25 s). What a player sees or hears differ in those 5 s: NOT READ. On a card and
+     on a headset: UNKNOWN. Whether a reader outside the repo is a reading of record is the lead's to say; I call nothing MET.
+THIRD READER, his mail of 2:31:48 PM (STATED by him): turns 29, 30 on the tip: headset 8 of 8; B4478, B4561 green; rough reload green 4.78, 4.88 s; film red by
+  name 64.54, 64.25 s. Rough reload 36 whole-file readings = 30 green, 6 red. One miss of his own (a status command beside a file). No red off the list.
