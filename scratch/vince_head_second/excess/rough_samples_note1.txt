@@ -1,0 +1,19 @@
+rough_samples_note1.txt -- a dated note, written 12:33:00 AM MT, Friday December 11, by /root/vince_head_second, as said in Report 304 (a): which
+reads of mine test a px of a drawn ROUGH still by its middle alone. Found by word search (rg) in my tools under /tmp/vh, not by reading
+each tool whole. Nothing is reworded; no bar is moved; no count is made again.
+
+THE FILES (MEASURED by reading them): config/showcase.json, the tiers' samples, rough / preview / film: my clone at agent/head-vince 1, 4,
+16; the tree that draws (a47f466e, /tmp/vh/game) 4, 4, 16. On the rough tier that tree's 4 are hardware samples in one pass (its own
+words). So a px of a drawn rough still is a mean of 4 places in the px, and a px of a film still of 16 draws.
+
+TOOLS WHOSE OWN WORDS SAY "a px is in a triangle when its middle is", on rough stills:
+ foldnormal/rough_fold_normal_px.py (way (a)'s counts and A9's: "beside the four" 27 and 10), a9c/a9c_where.py, wedge/wedge_read.py,
+ u1/fold_seat_read.py, u1/fold_offset_read.py (addendum O). Their counts stand as counts BY THE MIDDLE, which is what their words say; what
+ was wrong is my sentence, in fold_offset_read.py's WHY and addendum O's line 40, that a px whose middle lies outside a triangle is not
+ drawn from it.
+TOOLS THAT NAME "the nearest triangle at the px's middle": lower4/rest_lips_lower_four_inside.py and _beside.py (film files by their own
+ head lines), spot/line12_spot_close.py (both tiers), band/rough_pale_band.py, band/lips_gap_mm.py and brest/between_rest_shape.py (the
+ px's middle across, 8 samples a px down). Whether a conclusion of theirs turns on a px within 0.4 px of a side: NOT SEARCHED, UNKNOWN.
+READS THROUGH seam/shade_sum.py's raster (tonight's skin_rows, line9 reads and the others that exec its first part): that raster stands
+ at 8 x 8 places a px (S = 8), not at the middle alone.
+WHAT I DO WITH IT: from now a read of mine on a drawn rough still that sets px beside a triangle's side says the 4 samples in its words.
