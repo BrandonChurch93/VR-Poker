@@ -1,0 +1,91 @@
+p1_rough_stick_note0.txt -- before any run, written 1:50:31 AM MT, Friday December 11, by /root/vince_head_second: what the rough's two tools change against the film's, by diff, whole lines (made by the diff command; no word of mine below but the two headings). Both tools: ast.parse no error (1:50 AM MT).
+
+=== diff p1_film_stick_read.py p1_rough_stick_read.py
+1,6c1,5
+< # p1_film_stick_read.py -- the read of p1_film_stick_words.txt (pushed before this tool): row P1 on the FILM from the seat, counted in
+< # the kept still's pose WITH THE TOOTHPICK LAID among the surfaces. p1_film_still_read.py with the stick's mesh (the placed film's own
+< # node "toothpick") laid by the pose record's toothpick.world; the lines changed are in p1_film_stick_note0.txt by diff. By files and
+< # one kept still alone: no make, no draw, no test, no bar; no file written. Under ulimit -v 3000000, python3 -B. One process.
+< # No line is cut but the pose record's word "what", of which the first 200 characters are printed (said in that line).
+< # The film tier's places a px are the drawer's hardware's: UNKNOWN; A and B are 4-place patterns as line9_msaa_read.py took them; the 64
+---
+> # p1_rough_stick_read.py -- the read (1) of p1_rough_stick_words.txt (pushed before this tool): row P1 on the ROUGH from the seat, counted
+> # in the kept still's pose WITH THE TOOTHPICK LAID. p1_film_stick_read.py with the rough's paths and tier word; the lines changed are in
+> # p1_rough_stick_note0.txt by diff. By files and one kept still alone: no make, no draw, no test, no bar; no file written. Under
+> # ulimit -v 3000000, python3 -B. One process. No line is cut but the pose record's word "what" (its first 200 characters, said in that line).
+> # The rough tier's places a px are the drawer's hardware's: UNKNOWN; A and B are 4-place patterns as line9_msaa_read.py took them; the 64
+8c7
+< # the body and the room are NOT laid.
+---
+> # the body and the room are NOT laid. The rough still's row holds no px of points: that check prints 0 points and nan.
+14,15c13,14
+< GLB = "public/assets/men/vince-head.film.glb"; SD = "/tmp/vh/lower4/drawB"; STILL = SD + "/vince_film_seat_laugh.png"; WJ = SD + "/weights.jsonl"
+< POSE = "/tmp/vh/pw/laugh.film.json"; CAM = "0,1.25,0.898,-0.859,1.23,0,70"; E = "/tmp/vh/excess/"; NAMES = "/tmp/vh/game/src/faces/names.ts"
+---
+> GLB = "public/assets/men/vince-head.rough.glb"; SD = "/tmp/vh/foldnormal/draw/placed_rough"; STILL = SD + "/vince_rough_seat_laugh.png"; WJ = SD + "/weights.jsonl"
+> POSE = "/tmp/vh/pw/laugh.rough.json"; CAM = "0,1.25,0.898,-0.859,1.23,0,70"; E = "/tmp/vh/excess/"; NAMES = "/tmp/vh/game/src/faces/names.ts"
+22c21
+< print("p1_film_stick_read.py | the placed film %s blob %s | the still %s blob %s | its weights.jsonl blob %s | the pose record %s blob %s" % (GLB, blob(GLB), STILL, blob(STILL), blob(WJ), POSE, blob(POSE)))
+---
+> print("p1_rough_stick_read.py | the placed rough %s blob %s | the still %s blob %s | its weights.jsonl blob %s | the pose record %s blob %s" % (GLB, blob(GLB), STILL, blob(STILL), blob(WJ), POSE, blob(POSE)))
+28c27
+< A, oa = carry(E + "jaw050_rows_faces.py", ["x", "film", E + "line10_rim_more.py", E + "line10_rim_sum.py", E + "line10_rims.py", WJ, NAMES])
+---
+> A, oa = carry(E + "jaw050_rows_faces.py", ["x", "rough", E + "line10_rim_more.py", E + "line10_rim_sum.py", E + "line10_rims.py", WJ, NAMES])
+50c49
+< fp = seat[0]["foldRead"]["fourPx"]; dif = max(max(abs(X[int(k)] - v[0]), abs(Y[int(k)] - v[1])) for k, v in fp.items()); loc = d["toothpick"]["local"][12:15]; tm = seat[0]["toothpickMm"]
+---
+> fp = (seat[0].get("foldRead") or {}).get("fourPx") or {}; dif = max([max(abs(X[int(k)] - v[0]), abs(Y[int(k)] - v[1])) for k, v in fp.items()] or [float("nan")]); loc = d["toothpick"]["local"][12:15]; tm = seat[0]["toothpickMm"]
+52c51
+< print("== the stick laid: node toothpick of the placed film, %d points, %d triangles, by the pose record's toothpick.world; in the still its box is x %.2f..%.2f, y %.2f..%.2f px; %.4f to %.4f m before the camera | the list now: %d triangles (head %d, balls %d, stick %d)" % (len(Ps), len(Ts), Xs.min(), Xs.max(), Ys.min(), Ys.max(), Zs.min(), Zs.max(), len(T), len(T0), nTB - len(T0), len(Ts)))
+---
+> print("== the stick laid: node toothpick of the placed rough, %d points, %d triangles, by the pose record's toothpick.world; in the still its box is x %.2f..%.2f, y %.2f..%.2f px; %.4f to %.4f m before the camera | the list now: %d triangles (head %d, balls %d, stick %d)" % (len(Ps), len(Ts), Xs.min(), Xs.max(), Ys.min(), Ys.max(), Zs.min(), Zs.max(), len(T), len(T0), nTB - len(T0), len(Ts)))
+104c103
+< print("S2, S3 against the forecast (S2: covered with no depth tested 12, 27, 34, 539 as without the stick; S3: the stick nearer at 20 to 200 of the 64's 527, at 1 to 12 under A and under B): the lines above give each pattern's nearest places WITH the stick laid and what is nearer by kind | nearest now: middle %d, A %d in %d px, B %d in %d px, the 64 %d | without the stick (p1_film_still.print): middle 12, A 25 in 16 px, B 34 in 27 px, the 64 527" % (int(CNT["middle"].sum()), int(CNT["A"].sum()), int((CNT["A"] > 0).sum()), int(CNT["B"].sum()), int((CNT["B"] > 0).sum()), int(CNT["the 64"].sum())))
+---
+> print("V1, V2 against the forecast (V1: covered with no depth tested 6, 22, 27 as p1_seat_still.print; V2: nearest with the stick: middle 0 or 1, A 3 to 6, B 3 to 7, the 64 60 to 160 places in 6 to 16 px): nearest now: middle %d, A %d in %d px, B %d in %d px, the 64 %d in %d px | without the stick (p1_seat_still.print): middle 1, A 6 in 5 px, B 7 in 5 px, no 64-place count" % (int(CNT["middle"].sum()), int(CNT["A"].sum()), int((CNT["A"] > 0).sum()), int(CNT["B"].sum()), int((CNT["B"] > 0).sum()), int(CNT["the 64"].sum()), int((CNT["the 64"] > 0).sum())))
+
+=== diff p1_film_points_read.py p1_rough_points_read.py
+1,6c1,5
+< # p1_film_points_read.py -- the read of p1_film_points_words.txt (pushed before this tool), for the lead's B6103 (4): which of the 27
+< # film fold points over 0.5 mm over the rim lie under the 41 px of the 64-place count. p1_film_stick_read.py (pushed, run once) is
+< # carried from its first line up to the line that opens the still; its own printed lines are held and four of them printed again whole.
+< # By files alone: no make, no draw, no test, no bar; no file written; the still's colours are not read. Under ulimit -v 3000000,
+< # python3 -B. One process. No line is cut. The 64 places a px are this tool's own (the middles of an 8 x 8 grid); the drawer's own 16
+< # places: UNKNOWN. Depth is tested among the head's, the balls' and (second count) the stick's triangles: the body and the room are NOT laid.
+---
+> # p1_rough_points_read.py -- the read (2) of p1_rough_stick_words.txt (pushed before this tool): which of the rough's fold points over
+> # 0.5 mm over the rim lie under the px of the 64-place count. p1_film_points_read.py carrying p1_rough_stick_read.py in place of the
+> # film's; the lines changed are in p1_rough_stick_note0.txt by diff. By files alone: no make, no draw, no test, no bar; no file written;
+> # the still's colours are not read. Under ulimit -v 3000000, python3 -B. One process. No line is cut. The 64 places a px are this tool's
+> # own; the drawer's own 4 places: UNKNOWN. Depth among the head's, the balls' and (second count) the stick's triangles; body and room NOT laid.
+10c9
+< t1 = time.time(); SP = "/tmp/vh/u2/p1_film_stick_read.py"; SRC = open(SP).read(); CUT = "IMG = np.asarray(Image.open(STILL)"; assert SRC.count(CUT) == 1
+---
+> t1 = time.time(); SP = "/tmp/vh/u2/p1_rough_stick_read.py"; SRC = open(SP).read(); CUT = "IMG = np.asarray(Image.open(STILL)"; assert SRC.count(CUT) == 1
+14c13
+< print("p1_film_points_read.py | carried: %s blob %s, up to its line that begins '%s' (%d of its %d lines); it printed %d lines, of which these four again, whole:" % (SP, ns["blob"](SP), CUT, SRC[:SRC.index(CUT)].count("\n"), SRC.count("\n"), len(held)))
+---
+> print("p1_rough_points_read.py | carried: %s blob %s, up to its line that begins '%s' (%d of its %d lines); it printed %d lines, of which these four again, whole:" % (SP, ns["blob"](SP), CUT, SRC[:SRC.index(CUT)].count("\n"), SRC.count("\n"), len(held)))
+16c15
+<     if l.startswith(("p1_film_stick_read.py |", "== the two loads", "== the stick laid", "== Q3.")): print("   | " + l)
+---
+>     if l.startswith(("p1_rough_stick_read.py |", "== the two loads", "== the stick laid", "== Q3.")): print("   | " + l)
+25c24
+< print("== the %d points, each: mm over the rim | the px its place falls in (floor) | of that px's 64 places such places, without the stick and with | under the 41 px, under the 36 px | triangles of the %d that hold it | places nearest on those triangles, without and with" % (len(pts), len(hi)))
+---
+> print("== the %d points, each: mm over the rim | the px its place falls in (floor) | of that px's 64 places such places, without the stick and with | under the px of the count without the stick, under the px of the count with the stick | triangles of the %d that hold it | places nearest on those triangles, without and with" % (len(pts), len(hi)))
+33c32
+<     print("   point %d: %.2f mm over | px %d,%d (its place %.2f, %.2f) | %d of 64 without, %d with | under the 41 px: %s, under the 36 px: %s | triangles %d | places on them %d without, %d with" % (i, stP[i] * 1000, x, y, X[i], Y[i], a[0], a[1], "YES" if a[0] else "NO", "YES" if a[1] else "NO", len(tri_of[i]), b[0], b[1]))
+---
+>     print("   point %d: %.2f mm over | px %d,%d (its place %.2f, %.2f) | %d of 64 without, %d with | under the px of the count without the stick: %s, under the px of the count with the stick: %s | triangles %d | places on them %d without, %d with" % (i, stP[i] * 1000, x, y, X[i], Y[i], a[0], a[1], "YES" if a[0] else "NO", "YES" if a[1] else "NO", len(tri_of[i]), b[0], b[1]))
+35,36c34,35
+< print("== sums: of the %d points, under the 41 px: %d (%s) | not under them: %d (%s)" % (len(pts), len(u41), ", ".join(map(str, sorted(u41))), len(pts) - len(u41), ", ".join(map(str, sorted(set(pts) - set(u41)))) or "none"))
+< print("   under the 36 px (with the stick): %d | not: %d (%s)" % (len(u36), len(pts) - len(u36), ", ".join(map(str, sorted(set(pts) - set(u36)))) or "none"))
+---
+> print("== sums: of the %d points, under the px of the count without the stick: %d (%s) | not under them: %d (%s)" % (len(pts), len(u41), ", ".join(map(str, sorted(u41))), len(pts) - len(u41), ", ".join(map(str, sorted(set(pts) - set(u41)))) or "none"))
+> print("   under the px of the count with the stick (with the stick): %d | not: %d (%s)" % (len(u36), len(pts) - len(u36), ", ".join(map(str, sorted(set(pts) - set(u36)))) or "none"))
+39c38
+< print("T1 to T3 against the forecast (T1: 527 in 41 px without, 460 in 36 with; T2: 15 to 27 of the 27 under the 41 px; T3: 20 to 27 with a place on a triangle of their own, with the stick 1 to 6 fewer): the lines above give each.")
+---
+> print("V3, V4 against the forecast (V3: the 64 without the stick 70 to 170 places, with the stick the number of p1_rough_stick.print; V4: of the 3 points 2 or 3 lie in a px of the count without the stick): the lines above give each.")
