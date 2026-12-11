@@ -1,0 +1,93 @@
+capped: root 1671 MB, /dev/shm 3780 MB, memory 6985 MB free, 10:50:22 AM
+fold2c_formR.py | root free at the start: 1670 MB (no run under 1,640 MB), /dev/shm 3779 MB | carried: /dev/shm/fold2_sheet/fold2_three_reads_3.py, 31345 B | the moves: by the rule of fold2c_formR_words.txt alone
+fold2_three_reads_3.py C | | root free at the start: 1670 MB (no run under 1,640 MB), /dev/shm 3779 MB | tip film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | trial film /dev/shm/fold2/vince-head.film.glb blob 4aa3ba627f3681091b2132a18834e73624c521a9 | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | the pose record /tmp/vh/pw/laugh.film.json blob 18b0ea1c21e54e2501fba5889d5bf20a709dd084 | camera 0,1.25,0.898,-0.827,1.26,0,13.3, 1280 x 720 | way2_forecast.py blob 256c11b2f5d1aaf2954c8cb30c8a3fbfa006f08a | line8_by_shape.py blob 1a061b3cba01512db40f7d5c5d19113422f3d150
+   the sheet's cell is the still's x 192..831, y 308..707; every x, y below is the CELL's. Boxes: box 1 x 310..330, y 232..242; box 2 x 410..428, y 215..230
+== 1. loaded: 28273 points of the head, 52072 triangles with the balls' | this tool's own projection of the tip's points against shade_sum.py's own X, Y, Z: apart by at most 0.00e+00 (px, m)
+   points that lie elsewhere in the trial at this pose: 98, lower along the still's up by 0.024 to 0.860 mm | 1 px is 0.362 mm at the lips (shade_sum.py's own number)
+   the tip  : box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 13 places in 3 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px
+   the trial: box 1: middle on lower teeth 6 px, on upper teeth 0, not skin 126; of the 64 places a px, on lower teeth 293 places in 15 px | box 2: middle on lower teeth 10 px, on upper teeth 0, not skin 154; of the 64 places a px, on lower teeth 660 places in 27 px
+== the carried sum: /tmp/vh/excess/way2_forecast.py up to its line 'def wf(face):'; its line 'THE FORM found again' against Dec 10's kept line: one and the same, character for character: True (50.3 s so far) | THE FORM found again: rounds 1; places that move 71 (not fold 0), points 98; greatest drop 0.86 mm; greatest step 0.28 mm; each of mouthStretchLeft and mouthStretchRight would carry up to 0.96 mm more down
+   the sum's points against shade_sum.py's: 28273 against 28273; the form's moved points are the 98 that lie elsewhere in the trial, one for one: True | the page's own peak holds mouthStretchLeft 0.45, mouthStretchRight 0.45
+== the 21 points of the words: 21 at 12 places; every moved point at those places: 21; one and the same set: True
+== line 8's port carried: THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (81, 16.7, 60, 25, 66.4), this tool (81, 16.7, 60, 25, 66.4): EQUAL | its points are the sum's points, one for one: True (51.2 s so far)
+== the placed film by git show of 85a2bb58: 9989532 B, blob by my own sum 4bcaaff2541e780a61e9c549424e8c0e0a355568, the commit's own word 4bcaaff2541e780a61e9c549424e8c0e0a355568, equal: True
+   mouthStretchLeft: 6091 rows; of the form's 98 points named in its rows: 98 | stored min y -0.0044587, max y 0.0027797 (m)
+   mouthStretchRight: 6348 rows; of the form's 98 points named in its rows: 98 | stored min y -0.0048273, max y 0.0027673 (m)
+== (1) THE HEIGHTS. All 21 at the tip's place: fold  13 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm | the trial as made: fold   0 of 134 over, highest  0.45 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+   points of the 21 that the sum's stands() does not read: none | over 0.5 mm at the tip's place: 13: 5883, 5884, 5887, 6010, 6011, 6454, 6468, 6469, 27815, 27839, 27904, 27906, 27907 | not over: 8: 5939, 5941, 5942, 6487, 27826, 27827, 27828, 27908 | a drop lowers a point by its own length: height at the tip's place less the trial's drop against the trial's read height, apart by at most 0.00001 mm
+   places where the least drop would be more than the trial's own, the trial's kept: none
+   point | place | mm over the rim at the tip's place | the trial's drop mm | the least drop mm (to stand 0.48 mm over, 0.02 mm under the bar's 0.5; a margin) | its share of the trial's drop | mm over the rim read with the least-drop form laid
+    5883 | 12351 | 0.5725 | 0.5741 | 0.0925 | 0.161 | 0.4800
+    5884 | 12372 | 0.6995 | 0.5741 | 0.2195 | 0.382 | 0.4800
+    5887 | 12376 | 0.7273 | 0.2773 | 0.2473 | 0.892 | 0.4800
+    5939 | 12621 | -0.8003 | 0.2870 | 0.0000 | 0.000 | -0.8003
+    5941 | 12632 | -0.6223 | 0.2156 | 0.0000 | 0.000 | -0.6223
+    5942 | 12624 | -0.3287 | 0.1849 | 0.0000 | 0.000 | -0.3287
+    6010 | 12082 | 1.0398 | 0.5898 | 0.5598 | 0.949 | 0.4800
+    6011 | 12107 | 1.3111 | 0.8611 | 0.8311 | 0.965 | 0.4800
+    6454 | 14550 | 0.5621 | 0.3115 | 0.0821 | 0.264 | 0.4800
+    6468 | 14948 | 0.9172 | 0.4672 | 0.4372 | 0.936 | 0.4800
+    6469 | 15002 | 0.6727 | 0.3115 | 0.1927 | 0.619 | 0.4800
+    6487 | 14063 | 0.1529 | 0.1557 | 0.0000 | 0.000 | 0.1529
+   27815 | 12351 | 0.5725 | 0.5741 | 0.0925 | 0.161 | 0.4800
+   27826 | 12621 | -0.8003 | 0.2870 | 0.0000 | 0.000 | -0.8003
+   27827 | 12632 | -0.6223 | 0.2156 | 0.0000 | 0.000 | -0.6223
+   27828 | 12624 | -0.3287 | 0.1849 | 0.0000 | 0.000 | -0.3287
+   27839 | 12082 | 1.0398 | 0.5898 | 0.5598 | 0.949 | 0.4800
+   27904 | 14550 | 0.5621 | 0.3115 | 0.0821 | 0.264 | 0.4800
+   27906 | 14948 | 0.9172 | 0.4672 | 0.4372 | 0.936 | 0.4800
+   27907 | 15002 | 0.6727 | 0.3115 | 0.1927 | 0.619 | 0.4800
+   27908 | 14063 | 0.1529 | 0.1557 | 0.0000 | 0.000 | 0.1529
+== the head's own up at the pose, from the 98 moved points: (0.01075, 0.99871, 0.04958), length 1.00000; a point's own up apart from the mean by at most 0.00000; against the close still's up: cos 0.99904
+   the least-drop form's 21 points laid by shares against the tip's place less the least drop along the head's own up: apart by at most 1.42e-11 m
+== C. THE RIM'S OWN LINE RAISED. The pushed list /dev/shm/fold2_sheet/fold2_three_reads_C_list.txt (blob 4f6665b05c83dde98bce79c9d7961d831435437e): 6 points; this tool's own list: 6 points; one and the same, point for point and rise for rise: True
+== THE RULE (fold2c_formR_words.txt). Before it: the placed film: fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm | form C: fold   0 of 134 over, highest  0.48 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.59 mm
+   5982 reads 66.3806 placed, 77.4665 on form C; 6009 reads 19.3068 placed, 20.0453 on form C | the ends: 5982 at 66.33 or under, 6009 at 19.90 or under, each to 0.005 | at most 40 steps, damping 0.8, slopes by 0.01 mm
+   MAY MOVE: point 5981: between -0.8000 and +0.8000 mm | points at its place by the sum [5981], by line 8's port [5981] | its drop in form C 0.0000 mm | in line 8's band: no | among the carried form's 98: False | no further bound
+   MAY MOVE: point 5951: between +0.0000 and +0.0000 mm | points at its place by the sum [5951], by line 8's port [5951] | its drop in form C 0.0000 mm | in line 8's band: no | among the carried form's 98: False | an end of a piece of the rim's row: NOT MOVED
+   MAY MOVE: point 5982: between +0.0000 and +0.0000 mm | points at its place by the sum [5982], by line 8's port [5982] | its drop in form C 0.0000 mm | in line 8's band: yes, 66.3806 placed, 77.4665 form C | among the carried form's 98: False | an end of a piece of the rim's row: NOT MOVED
+   MAY MOVE: point 5983: between +0.0000 and +0.3997 mm | points at its place by the sum [5983, 27835], by line 8's port [5983, 27835] | its drop in form C 0.5741 mm | in line 8's band: no | among the carried form's 98: True | up alone, at most its drop in form C, 0.5741 mm; read by the sum's stands(): 0.0803 mm over the rim on form C (placed 0.6544, 0.6544); not raised over 0.48 mm
+   MAY MOVE: point 5950: between +0.0000 and +0.0454 mm | points at its place by the sum [5950, 27831], by line 8's port [5950, 27831] | its drop in form C 0.2870 mm | in line 8's band: no | among the carried form's 98: True | up alone, at most its drop in form C, 0.2870 mm; read by the sum's stands(): 0.4346 mm over the rim on form C (placed 0.7216, 0.7216); not raised over 0.48 mm
+   step  1: moves mm 5981 -0.2745, 5951 +0.0000, 5982 +0.0000, 5983 +0.3198, 5950 +0.0363 | 5982 reads 70.5917, 6009 reads 20.2695 | states so far 5
+   step  2: moves mm 5981 -0.6040, 5951 +0.0000, 5982 +0.0000, 5983 +0.3837, 5950 +0.0436 | 5982 reads 67.6805, 6009 reads 20.5403 | states so far 9
+   step  3: moves mm 5981 -0.7475, 5951 +0.0000, 5982 +0.0000, 5983 +0.3965, 5950 +0.0451 | 5982 reads 66.7339, 6009 reads 20.6586 | states so far 13
+   step  4: moves mm 5981 -0.7851, 5951 +0.0000, 5982 +0.0000, 5983 +0.3991, 5950 +0.0453 | 5982 reads 66.5063, 6009 reads 20.6895 | states so far 17
+   step  5: moves mm 5981 -0.7929, 5951 +0.0000, 5982 +0.0000, 5983 +0.3996, 5950 +0.0454 | 5982 reads 66.4598, 6009 reads 20.6959 | states so far 21
+   step  6: moves mm 5981 -0.7944, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4508, 6009 reads 20.6972 | states so far 25
+   step  7: moves mm 5981 -0.7947, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4491, 6009 reads 20.6974 | states so far 29
+   step  8: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4487, 6009 reads 20.6975 | states so far 33
+   step  9: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4487, 6009 reads 20.6975 | states so far 37
+   step 10: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4487, 6009 reads 20.6975 | states so far 41
+   step 11: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 45
+   step 12: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 49
+   step 13: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 53
+   step 14: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 57
+   step 15: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 61
+   step 16: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 65
+   step 17: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 69
+   step 18: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 73
+   step 19: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 77
+   step 20: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 81
+   step 21: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 85
+   step 22: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 89
+   step 23: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 93
+   step 24: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 97
+   step 25: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 101
+   step 26: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 105
+   step 27: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 109
+   step 28: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 113
+   step 29: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 117
+   step 30: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 121
+   step 31: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 125
+   step 32: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 129
+   step 33: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 133
+   step 34: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 137
+   step 35: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 141
+   step 36: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 145
+   step 37: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 149
+   step 38: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 153
+   step 39: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 157
+   step 40: moves mm 5981 -0.7948, 5951 +0.0000, 5982 +0.0000, 5983 +0.3997, 5950 +0.0454 | 5982 reads 66.4486, 6009 reads 20.6975 | states so far 161
+== THE RULE ENDED: both ends reached: False | steps 40 of at most 40 | states reckoned through (each a call of the port's own()): 161 | 5982 reads 66.4486 against the end 66.33, 6009 reads 20.6975 against the end 19.90
+THE RULE DOES NOT REACH BOTH ENDS. Nothing is laid, no form is read; the one form of B6325 (4) is spent.
+capped: exit 4
