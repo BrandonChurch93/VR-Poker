@@ -1,0 +1,84 @@
+import * as THREE from "three";
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+// B6380 (3) second read, its second pass (B6173 (6)): every move of the hold over 1 mm inside ONE drawing, on two named ticks, with the stacks.
+// B6380 (2), (3), scratch read, no src line changed, turns no row: on chosen ages of the keys' part, where the right hold stands (by the
+// bones' own turns, no matrix written) at every entry and exit of updateMatrixWorld / updateWorldMatrix during ONE drawing, so each move of
+// the hold after keysHandOver is bracketed by two call stacks; and at keysHandOver's end the lowest of the lift's own points.
+const seed = Number(process.env.PL_SEED ?? 21);
+const tier = (process.env.PL_TIER ?? "rough") as "rough" | "film";
+const FORM = process.env.PL_FORM ?? "today";
+const AGES = (process.env.PL_AGES ?? "16,24,28,44,56").split(",").map(Number);
+it.skipIf(!builtOnDisk(tier))(`where the hold is moved after keysHandOver, ${tier}, seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  const off = registerSalHandSteps(man, config);
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  const hs = () => world.game.happenings as unknown as { kind: string }[];
+  for (let i = 0; i < 400_000 && !world.game.over; i++) { night.engine.step(1); if (hs().some((h) => h.kind === "keys_lost")) break; }
+  // every tick from keys_lost on is drawn, as the rows draw them
+  const T = `P ${tier} seed ${seed} form ${FORM}`;
+  const hold = man.body.holds.R;
+  const get = (n: string) => man.root.getObjectByName(n)!;
+  const handR = get("hand_R"), mid1 = get("middle_1_R");
+  const probes = [hold, ...man.bones.filter((b) => /^(?:hand|index_[23]|middle_[23]|ring_[23]|little_[23]|thumb_3)_R$/.test(b.name))];
+  const tips = man.bones.filter((b) => /^(?:index|middle|ring|little|thumb)_3_R$/.test(b.name));
+  const tableR = config.seat.tableDiameterM / 2, feltR = tableR - 0.083, feltY = config.seat.tableHeightM, railY = feltY + 0.012;
+  const _l = new THREE.Matrix4();
+  const wm = (o: THREE.Object3D): THREE.Matrix4 => { const m = new THREE.Matrix4().compose(o.position, o.quaternion, o.scale); for (let p = o.parent; p; p = p.parent) m.premultiply(_l.compose(p.position, p.quaternion, p.scale)); return m; };
+  const wp = (o: THREE.Object3D) => new THREE.Vector3().setFromMatrixPosition(wm(o));
+  const mm = (n: number) => (n * 1000).toFixed(1);
+  const sg = (n: number) => `${n >= 0 ? "+" : ""}${(n * 1000).toFixed(1)}`;
+  const lowAt = (): string => {
+    const H = wp(hold), W = wp(handR), K = wp(mid1);
+    const f = new THREE.Vector3(K.x - W.x, 0, K.z - W.z).normalize(), side = new THREE.Vector3(f.z, 0, -f.x);
+    const pts: { n: string; p: THREE.Vector3 }[] = probes.map((b) => ({ n: b === hold ? "hold" : b.name, p: wp(b) }));
+    for (const t of tips) pts.push({ n: `tip of ${t.name}`, p: new THREE.Vector3(0, 0.035, 0).applyMatrix4(wm(t)) });
+    const dips = pts.map((q) => { const r = Math.hypot(q.p.x, q.p.z); return { ...q, r, dip: r > tableR ? -Infinity : (r <= feltR ? feltY : railY) + 0.002 - q.p.y }; }).sort((a, b) => b.dip - a.dip);
+    const w = dips[0]!;
+    const d = w.p.clone().sub(H);
+    return `hold ${mm(H.y - feltY)} over felt | worst ${w.n} ${mm(w.dip)} under top + 2 mm (${mm(w.p.y - feltY)} over felt, ${mm(w.r)} out), from the hold: ahead ${sg(d.dot(f))} aside ${sg(d.dot(side))} up ${sg(d.y)} | all under: ${dips.filter((q) => q.dip > 1e-4).map((q) => `${q.n} ${mm(q.dip)}`).join(", ") || "none"}`;
+  };
+  const proto = THREE.Object3D.prototype as unknown as Record<string, (...a: unknown[]) => unknown>;
+  const o1 = proto.updateMatrixWorld!, o2 = proto.updateWorldMatrix!;
+  let rec: { p: THREE.Vector3; e: Error; low?: string }[] | null = null; let depth = 0;
+  let wantIdx = -1, lowStr = "";
+  const note = () => { if (rec) { if (rec.length === wantIdx) lowStr = lowAt(); rec.push({ p: wp(hold), e: new Error() }); } };
+  const wrap = (orig: (...a: unknown[]) => unknown) => function (this: unknown, ...a: unknown[]) { if (depth++ === 0) note(); try { return orig.apply(this, a); } finally { if (--depth === 0) note(); } };
+  const frames = (e: Error) => (e.stack ?? "").split("\n").filter((l) => l.includes("/src/scenes/")).map((l) => { const m = /at (?:(.*?) \()?.*\/src\/scenes\/(.*?):(\d+):\d+\)?/.exec(l); return m ? `${m[1] && !/^Object\.|<anonymous>/.test(m[1]) ? m[1] + " " : ""}${m[2]}:${m[3]}` : l.trim(); }).slice(0, 4).join(" < ");
+  const TICKS = (process.env.PL_TICKS ?? "29471,29472").split(",").map(Number);
+  const last = Math.max(...TICKS);
+  for (let i = 0; i < 400 && world.tick <= last; i++) {
+    const sal = world.men.Sal!;
+    if (TICKS.includes(world.tick)) {
+      Error.stackTraceLimit = 30;
+      proto.updateMatrixWorld = wrap(o1); proto.updateWorldMatrix = wrap(o2);
+      rec = [];
+      const shown = man.drawAt(world, world.tick);
+      const R = rec; rec = null; proto.updateMatrixWorld = o1; proto.updateWorldMatrix = o2;
+      man.root.updateMatrixWorld(true);
+      const drawn = hold.getWorldPosition(new THREE.Vector3());
+      const names = (re: RegExp) => R.map((r, q) => (re.test(r.e.stack ?? "") ? q : -1)).filter((q) => q >= 0);
+      const sv = names(/built\/serve\.ts/), ky = names(/built\/keys\.ts/);
+      console.log(`${T}: tick ${world.tick} action "${sal.action}" ${sal.actionSince} | order ${shown.order.join(", ")} | events ${R.length}; naming serve.ts ${sv.length} (${sv[0] ?? "-"} to ${sv[sv.length - 1] ?? "-"}), naming keys.ts ${ky.length} (${ky[0] ?? "-"} to ${ky[ky.length - 1] ?? "-"}) | DRAWN ${mm(drawn.x)},${mm(drawn.y)},${mm(drawn.z)}; the probe's check ${mm(wp(hold).distanceTo(drawn))} mm`);
+      let n = 0;
+      for (let q = 1; q < R.length; q++) {
+        const d = R[q]!.p.clone().sub(R[q - 1]!.p);
+        if (d.length() > 1e-3) { n++; if (n <= 40) console.log(`${T}: tick ${world.tick} MOVE ${n} at event ${q}: ${mm(d.length())} mm to ${mm(R[q]!.p.x)},${mm(R[q]!.p.y)},${mm(R[q]!.p.z)} | before: ${frames(R[q - 1]!.e)} | after: ${frames(R[q]!.e)}`); }
+      }
+      console.log(`${T}: tick ${world.tick} MOVES over 1 mm ${n}; after the last event to the drawing's end ${mm(drawn.distanceTo(R[R.length - 1]!.p))} mm`);
+    } else {
+      man.drawAt(world, world.tick);
+    }
+    night.engine.step(1);
+  }
+  off();
+}, 300_000);
