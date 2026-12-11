@@ -1061,3 +1061,28 @@ words rough and film in each body; 1 names both, 2 neither).
 So his records hold no height of the rough's opening at its ends
 that I can find by key; whether a value of his under another
 name is that height: UNKNOWN.
+
+## The same record, the roughs beside the films (3:14 PM MT)
+
+STATED from the first builder's upper_lip_by_parts.json (first
+commit e3a601b7c, before 2c1ff4ebe: his record), read again now
+by an inline subtraction of its own yMm cells at laughPeakA62f,
+NOT a committed tool. Six 8 mm bands from x -24 to 24, then "the
+middle 16 mm"; upper lip's band, a file less film ecafd11e, mm
+(plus = higher):
+
+| file | -24..-16 | -16..-8 | -8..0 | 0..8 | 8..16 | 16..24 | middle 16 |
+|---|---|---|---|---|---|---|---|
+| rough 0ede6f9a | 3.93 | 3.05 | 1.20 | 1.06 | 3.56 | 4.16 | 1.06 |
+| join's rough 6d6ee6fb | 3.99 | 3.10 | 1.24 | 1.15 | 3.62 | 4.20 | 1.15 |
+| join's film db9ba1f1 | 4.87 | 3.72 | 1.26 | 1.63 | 2.79 | 5.28 | 1.26 |
+
+So in his record it is film ecafd11e that stands apart: both
+roughs and the join's film stand within 1.12 mm of each other in
+every band (join's film less rough 0ede6f9a: 0.94, 0.67, 0.06,
+0.57, -0.77, 1.12, 0.20), and ecafd11e stands 1.06 to 5.28 mm
+under all three. That agrees with the three Dec 8 film commits
+named above, which moved this folder's FILM lip and no rough.
+Whether any row or ruling asks the two tiers' upper lips to
+stand alike at the laugh: UNKNOWN, not sought yet. Nothing is
+called a fault here and nothing is called MET.
