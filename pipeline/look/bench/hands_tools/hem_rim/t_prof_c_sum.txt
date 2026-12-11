@@ -1,0 +1,17 @@
+t px    :   -8.0   -7.5   -7.0   -6.5   -6.0   -5.5   -5.0   -4.5   -4.0   -3.5   -3.0   -2.5   -2.0   -1.5   -1.0   -0.5    0.0    0.5    1.0    1.5    2.0    2.5    3.0    3.5    4.0    4.5    5.0    5.5    6.0    6.5    7.0    7.5    8.0
+luma    :  114.5  116.4  116.6  116.7  114.1  108.5  106.4  109.6  114.5  116.9  118.2  119.1  115.7  112.8  105.1  100.8   95.2   88.4   85.5   78.4   71.6   70.0   67.9   68.8   68.7   70.8   72.1   74.4   78.3   82.3   90.1   99.0  103.0
+fall/0.5:  -0.05  -0.34  -0.85  -1.22  -1.08  -0.34   0.66   1.36   1.38   0.67  -0.56  -1.99  -3.33  -4.36  -4.99  -5.28  -5.33  -5.19  -4.80  -4.07  -3.01  -1.79  -0.63   0.36   1.21   2.02   2.89   3.83   4.69   5.18   5.06   4.33   3.23
+steepest line at t +0.25, fall -5.33 steps per 0.5 px = -10.7 steps per px; its neighbours -5.28 and -5.19
+second differences about it: 0.191 (the curve of the second order divides by this)
+cuff 119.2, least outside within 0.045 W 67.9, fall 51.3 steps; rim (highest in 0.045 W in) 119.1
+last 3 px at the zero: 112.0
+  zero moved -0.50 px: last 3 px +2.68 steps
+  zero moved -0.30 px: last 3 px +1.61 steps
+  zero moved -0.20 px: last 3 px +1.07 steps
+  zero moved -0.10 px: last 3 px +0.54 steps
+  zero moved -0.05 px: last 3 px +0.27 steps
+  zero moved +0.05 px: last 3 px -0.38 steps
+  zero moved +0.10 px: last 3 px -0.77 steps
+  zero moved +0.20 px: last 3 px -1.53 steps
+  zero moved +0.30 px: last 3 px -2.30 steps
+  zero moved +0.50 px: last 3 px -3.83 steps
