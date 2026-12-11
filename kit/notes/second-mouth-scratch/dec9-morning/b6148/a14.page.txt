@@ -1,0 +1,25 @@
+a14 PAGE. Written 3:45:48 AM MT Dec 11 (clock read). After B6148 (1): "the 26 above the outline are not read". Files alone; no draw, no make, no bar, no test.
+MEASURED: python3 -B a14.py > a14.out (b6148/a14.out); words and forecast pushed first at 9a7b3a33. The film is bcbbbe7c's (/tmp/s113/base.film.glb, 1b847a62).
+
+RED FIRST: film row 13 stays RED, mine. This page closes nothing. Three of its four forecasts MISSED.
+
+A1 The eye. c101's columns are the page's own, from his face's front; my reader draws from there. By files the upper teeth hold whole px on page x 775 to 905;
+   the page's outline runs x 774 to 905. 1 px apart at the left, 0 at the right: the check holds by the rule written first.
+A2 The 26 px above the outline's run (page x 776 to 784 and 898 to 902), 104 places: skin 52, upper teeth 52. Hollow 0, gum 0, none 0.
+   Px by px: 13 px are skin at all four places. 13 px are upper teeth at all four places, and each of these 13 is the ONE row next above the outline's run
+   in its column (y 534 at the left, y 533 at the right) with skin, or nothing named, above it.
+A3 The 7 px inside the outline's run, 28 places: hollow 19, upper teeth 9. Page x 774, y 541 to 545: upper teeth 2, 2, 1, 0, 0 of 4, the rest hollow.
+   Page x 905: y 548 upper teeth 4, y 549 hollow 4.
+A4 What this says. Of the 33 dark px, 13 are the lip's skin by files; the lips' shade is not mine. 13 are the tooth's own top row by files, 1 px from the lip's
+   edge; the check's own room is 1 px, so by files alone it cannot be said whether the page drew tooth or lip at those 13. 7 are in the row's end columns:
+   5 px at the left end where the tooth holds half the px or less, and 2 at the right end's foot, one tooth and one hollow.
+   Not one of the 33 holds gum. Hollow stands only at the two end columns.
+A5 What it cannot say: why any px is dark. That is the light's and the paint's. No look of mine.
+
+FORECASTS
+- The check holds: held (I wrote 774 to 905; by whole px it is 775 to 905).
+- The 7 inside, x 774 "upper teeth 2 and hollow 2 at each of its 5 px": MISSED (2, 2, 1, 0, 0). x 905 "upper teeth 4 at each of its 2 px": MISSED (4, then hollow 4).
+- The 26 above, "hollow 0.50 to 0.85": MISSED (0). "upper teeth under 0.10": MISSED (0.50). "skin 0.15 to 0.50": held at its edge (0.50). "no gum": held.
+  I took the dark above the outline for the hollow showing over the tooth. It is not there by files.
+
+UNKNOWN: whether the page drew tooth or lip at the 13 top-row px; why they are dark; why the row's end columns hold no lit px; what a lamp or a graphics card does.

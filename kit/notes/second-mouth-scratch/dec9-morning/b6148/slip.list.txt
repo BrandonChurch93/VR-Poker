@@ -1,0 +1,23 @@
+THE EYE SLIP, EVERY LINE READ AGAIN. Written 3:45:48 AM MT Dec 11 (clock read). Files alone.
+MEASURED: grep -nE "z2|x2|sheet's px|his px|cell|seat" over my 9 pages in /tmp/l99; grep -c of c98.py in a4, a4r, a7 to a12 (3 each: all draw by the one reader).
+The reader's eye: t2_row13k.py line 28 sets it on his head's forward line from the aim, at the seat's distance. That is the page's eye, his face's front.
+The sheets' cells, the readers' px, q2ends' stills and the copy of the approved picture are from the SEAT'S eye.
+
+LINES THAT LAID ONE EYE ON THE OTHER (each struck or put right):
+ 1 q1.page Q26, and Mail 416 (iii): z2's box on a10.out's columns. STRUCK; Q27, Q28 (a13.out).
+ 2 q3shade.page S3 (and its px counts 1,771 and 909): STRUCK; S6 (a13.out: from the seat 1,418 px at the right and 1,453 at the left).
+ 3 The lists' line on line 18's lump (t79.table, notmet.files): STRUCK there, 3:42 AM.
+ 4 q1.page Q1: "The readers' 0.66 to 0.70 is what that bar asks for at the right." x2's numbers are the sheet's, from the seat; the bar's 0.72 and the 0.701
+   are the page's, from the front. Not like against like. Put right by q2ends: from the seat bcbbbe7c's right reads 0.712 to 0.748 by five rules.
+
+WORDS THAT COULD MISLEAD (numbers stand):
+ 5 q1.page Q0 and a7's print say "at the page's seat" of my reader's window. It is his face's front. The px lengths of Q0, Q7 to Q9 and Q13 (11.5, 16.74,
+   3.57 px) and the columns of Q15, Q16, Q18, Q21 to Q23 are the front's px, not the sheet's.
+ 6 The line above Q6, "my own kept stills at the page's seat": true of the stills; only their poses are taken, and a pose holds no eye.
+
+LINES THAT STAND: Q18 and Q24 say "no map"; q2ends reads the sheets' cells alone and names the eye in its line 5; q1bar reads the copy alone; c101.page and
+ a5.page are the page's own px; a14 is front on front. Mail 414's numbers say "page's eye" and are that.
+
+ONE THING FOR THE BARS, already in q2ends' lines 33 to 40 and said again here: the page reads its bars from the front by its outline; the copy and q2ends are
+ from the seat by colour rules. The same film reads lighter in q2ends' rule P than in the page's log: bcbbbe7c's by 0.040 left and 0.040 right, the tip's by
+ 0.044 and 0.021. Whether the eye or the rule carries that: UNKNOWN. What the copy would read from the front: UNKNOWN; no such picture is held.

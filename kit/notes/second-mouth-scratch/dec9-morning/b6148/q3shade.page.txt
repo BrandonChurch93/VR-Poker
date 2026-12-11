@@ -28,3 +28,4 @@ S6 The slip. S3 said "at the seat's eye" and took the seat still's columns (x 77
    the seat's eye (row x 770 to 900):                   left end band 0.712 (0.530 to 0.837), middle third 1.000, right end band 0.580 (0.462 to 0.671).
    S3's 0.667 and 0.621 were off by 0.045 and 0.041. S1, S2, S4's still numbers and S5 stand; in S4 read 0.712 for 0.667 and 0.580 for 0.621.
    Forecasts: the front 0.60 to 0.72 and 0.52 to 0.64, held; the seat within 0.05 of S3's, held.
+S7 3:45:48 AM MT (clock read). S3's px counts (1,771 and 909) are struck with it: from the seat the right band holds 1,418 px and the left 1,453 (a13.out).

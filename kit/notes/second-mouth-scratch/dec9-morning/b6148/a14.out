@@ -1,0 +1,19 @@
+CHECK of the eye: upper teeth hold whole px on page x 775 to 905 by files; the page's outline runs x 774 to 905 (c101.out).
+15 columns, 33 px in c101.out.
+   page x 774, INSIDE the outline's run (y 535 to 545): y 541: upper teeth 2, hollow 2; y 542: upper teeth 2, hollow 2; y 543: upper teeth 1, hollow 3; y 544: hollow 4; y 545: hollow 4
+   page x 776, ABOVE the outline's run (y 535 to 549): y 532: skin 4; y 533: skin 4; y 534: upper teeth 4
+   page x 777, ABOVE the outline's run (y 535 to 549): y 532: skin 4; y 533: skin 4; y 534: upper teeth 4
+   page x 778, ABOVE the outline's run (y 535 to 549): y 532: skin 4; y 533: skin 4; y 534: upper teeth 4
+   page x 779, ABOVE the outline's run (y 535 to 549): y 532: skin 4; y 533: skin 4; y 534: upper teeth 4
+   page x 780, ABOVE the outline's run (y 535 to 549): y 533: skin 4; y 534: upper teeth 4
+   page x 781, ABOVE the outline's run (y 535 to 549): y 533: skin 4; y 534: upper teeth 4
+   page x 782, ABOVE the outline's run (y 535 to 549): y 534: upper teeth 4
+   page x 783, ABOVE the outline's run (y 535 to 549): y 534: upper teeth 4
+   page x 784, ABOVE the outline's run (y 535 to 549): y 534: upper teeth 4
+   page x 898, ABOVE the outline's run (y 534 to 550): y 533: upper teeth 4
+   page x 899, ABOVE the outline's run (y 534 to 550): y 533: upper teeth 4
+   page x 900, ABOVE the outline's run (y 534 to 549): y 532: skin 4; y 533: upper teeth 4
+   page x 902, ABOVE the outline's run (y 534 to 549): y 531: skin 4; y 532: skin 4; y 533: upper teeth 4
+   page x 905, INSIDE the outline's run (y 534 to 549): y 548: upper teeth 4; y 549: hollow 4
+THE 26 PX ABOVE THE OUTLINE, 104 places: upper teeth 52 (0.50), skin 52 (0.50); none of these 0.
+THE 7 PX INSIDE THE OUTLINE, 28 places: upper teeth 9 (0.32), hollow 19 (0.68); none of these 0.
