@@ -61,7 +61,7 @@ it.skipIf(!builtOnDisk(tier))(`the rows' sums on every tick, ${tier}, seed ${see
     man.drawAt(world, world.tick);
     man.root.updateMatrixWorld(true);
     fore.getWorldPosition(eAt);
-    if (since >= 0 && world.tick <= until + 12) {
+    if (since >= 0 && world.tick <= since + 96) {
       const age = world.tick - since;
       if (age >= 1) { const st = eAt.distanceTo(eWas); if (st > stepMost) { stepMost = st; stepAt = age; } if (st > 0.06 + 0.000001) over.push(age); if (age > 56 && st > homeMost) { homeMost = st; homeAt = age; } }
       const up = eAt.y - TABLE.feltY;
@@ -114,12 +114,12 @@ it.skipIf(!builtOnDisk(tier))(`the rows' sums on every tick, ${tier}, seed ${see
             `armskin underfelt ${nUnder} low ${lowIn === Infinity ? "none" : mm(lowIn - TABLE.feltY)} | elbow ${mm(E.y - TABLE.feltY)} over ${mm(Math.hypot(E.x, E.z))} out | keys ${keys ? `${mm(keys.p[0])},${mm(keys.p[1])},${mm(keys.p[2])} ${keys.where} held ${String(keys.heldBy)}` : "none"} | roll ${rollT ? `${mm(rollT.p[0])},${mm(rollT.p[1])},${mm(rollT.p[2])} q ${rollT.q.map((x) => x.toFixed(3)).join(",")}` : "none"}`,
         );
       }
-      if (world.tick >= until + 12) break;
+      if (world.tick >= since + 96) break;
     }
     night.engine.step(1);
   }
   const span = (a: number[]) => (a.length ? `ages ${a[0]} to ${a[a.length - 1]} (${a.length} ticks)` : "no age");
   console.log(`${T}: SUM pieces ${Object.entries(tot).map(([k, t]) => `${k} ${t.n}, ${span(t.ages)}, deepest ${mm(t.deep)}`).join(" | ") || "none"} || bone-ticks under the top of his money ${boneUnder}, ${span(boneAges)}`);
-  console.log(`${T}: ROWS keys_lost ${lostTick}, part ${since} to ${until} (+12) | (f) bone-ticks under the top of his money ${boneUnder}, ${span(boneAges)} | (g) point-ticks inside his own money ${ownPt}, ${span(ownAges)}, deepest ${mm(ownDeep)} | (j) point-ticks inside any pile ${allPt}, ${span(allAges)}, deepest ${mm(allDeep)} | (h) the elbow's largest step in a tick ${mm(stepMost)} (age ${stepAt}); over 60 mm on ${over.length} ticks (ages ${over.join(", ")}); largest after age 56 ${mm(homeMost)} (age ${homeAt}) | (i) under the felt inside the edge on ${underE.length} ticks (ages ${underE.join(", ")}); the joint's lowest inside the edge ${lowE === Infinity ? "none" : mm(lowE)} (age ${lowEAt})`);
+  console.log(`${T}: ROWS keys_lost ${lostTick}, part ${since} to ${until} (+12) | (f) bone-ticks under the top of his money ${boneUnder}, ${span(boneAges)} | (g) point-ticks inside his own money ${ownPt}, ${span(ownAges)}, deepest ${mm(ownDeep)} | (j) point-ticks inside any pile ${allPt}, ${span(allAges)}, deepest ${mm(allDeep)} | (h) on ages 1 to 96 (the row reads to the world's last tick + 12), the elbow's largest step in a tick ${mm(stepMost)} (age ${stepAt}); over 60 mm on ${over.length} ticks (ages ${over.join(", ")}); largest after age 56 ${mm(homeMost)} (age ${homeAt}) | (i) under the felt inside the edge on ${underE.length} ticks (ages ${underE.join(", ")}); the joint's lowest inside the edge ${lowE === Infinity ? "none" : mm(lowE)} (age ${lowEAt})`);
   off();
 }, 300_000);
