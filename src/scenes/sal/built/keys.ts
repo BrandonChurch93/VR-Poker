@@ -21,6 +21,7 @@
 import * as THREE from "three";
 import type { Thing, Vec3 } from "../../../core/world";
 import type { ServePlan, ServeSide } from "./serve";
+import { TABLE } from "../../table/layout";
 
 /** The puppet's action this part is for. */
 export const KEYS_ACTION = "take the keys";
@@ -43,6 +44,16 @@ export const KEYS_WAY_RISE_M = 0.04;
 export const KEYS_BLEND_TICKS = 10;
 /** B5551 (1): turns of the arm alone after the wrist's guard has held, so the hold stands on the place again. */
 export const KEYS_ARM_ALONE_TURNS = 2;
+/**
+ * TRIAL, B6324 (4), scratch: THE FLOOR UNDER THE ELBOW'S JOINT, after the last turn of `keysHandOver`. Inside the table's
+ * edge the joint is not drawn lower than this over the felt's top; outside the edge the floor falls in a straight line
+ * over KEYS_ELBOW_FLOOR_OUT_M to KEYS_ELBOW_FLOOR_FALL_M under the felt's top and ends there.
+ */
+export const KEYS_ELBOW_FLOOR_M = 0.055;
+export const KEYS_ELBOW_FLOOR_OUT_M = 0.12;
+export const KEYS_ELBOW_FLOOR_FALL_M = 0.03;
+/** How many times the floor is laid and the hold brought back onto its place. */
+export const KEYS_ELBOW_FLOOR_PASSES = 3;
 /** How far beyond the hold the knuckle `middle_1_R` stands with the hand level (measured 53.8 mm on the built body). */
 export const KEYS_KNUCKLE_M = 0.055;
 /** The most he leans for it (the take-off's own most for a carry, ./takeoff.ts). */
@@ -245,4 +256,42 @@ export const keysHandOver = (
     return;
   }
   for (let more = 0; more < KEYS_ARM_ALONE_TURNS; more++) if (!armToPlace()) return;
+  // TRIAL, B6324 (4), scratch: the floor under the elbow's joint. Where the joint stands lower than the floor (by
+  // `weight`), the whole arm is turned about the line from shoulder to wrist, the shorter way round, until the joint
+  // stands on it (or at the top of its circle where that is lower); the wrist's place is not changed by that turn and
+  // the hand rides on it as the guard left it. Then the hand is levelled, the guard clamps and the arm's two bones
+  // bring the hold onto the place again, as above.
+  const floorElbow = (): boolean => {
+    upper.getWorldPosition(_hS);
+    fore.getWorldPosition(_hE);
+    hand.getWorldPosition(_hB);
+    const out = (Math.hypot(_hE.x, _hE.z) - TABLE.radius) / KEYS_ELBOW_FLOOR_OUT_M;
+    if (out >= 1) return false;
+    const floorY = TABLE.feltY + KEYS_ELBOW_FLOOR_M - (KEYS_ELBOW_FLOOR_M + KEYS_ELBOW_FLOOR_FALL_M) * Math.max(0, out);
+    const wantY = _hE.y + (floorY - _hE.y) * Math.min(1, weight);
+    if (!(wantY > _hE.y + 1e-5)) return false;
+    _hAx.subVectors(_hB, _hS);
+    if (_hAx.lengthSq() < 1e-10) return false;
+    _hAx.normalize();
+    _hU.subVectors(_hE, _hS);
+    _hU.addScaledVector(_hAx, -_hU.dot(_hAx));
+    if (_hU.lengthSq() < 1e-10) return false;
+    _hV.crossVectors(_hAx, _hU);
+    const R = Math.hypot(_hU.y, _hV.y);
+    if (R < 1e-9) return false;
+    const t = (wantY - (_hE.y - _hU.y)) / R;
+    const phi = Math.atan2(_hV.y, _hU.y);
+    const th = t >= 1 ? phi : phi - Math.sign(phi) * Math.acos(Math.max(-1, t));
+    if (!(Math.abs(th) > 1e-6)) return false;
+    _hQ.setFromAxisAngle(_hAx, th);
+    turnInRoom(upper, _hQ);
+    return true;
+  };
+  for (let pass = 0; pass < KEYS_ELBOW_FLOOR_PASSES; pass++) {
+    if (!floorElbow()) return;
+    levelHand(hand, cup, hold, headX, headZ, weight);
+    guard();
+    upper.updateMatrixWorld(true);
+    for (let more = 0; more <= KEYS_ARM_ALONE_TURNS; more++) if (!armToPlace()) return;
+  }
 };
