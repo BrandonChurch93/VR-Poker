@@ -1,0 +1,12 @@
+the clone: HEAD 0743e0b4; status [ M public/assets/men/sal-head.film.glb ?? pipeline/mouth/proofb29.mjs ]
+   rough head 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54; film head 5378748 B, sha256 6890be1a1ab7a009a12c2f06dfb4380b537849c9f290b550a76076806fda5223
+   files on disk under public/audio: 5, 3888332 B; the list's blob 48219cb8 (the tip's 48219cb8)
+7:01:47 AM before the ONE reading of faces.sal-smile-teeth-band with the scratch refit laid: root 779 MB, /dev/shm 2620 MB, load 0.81, memory 5393 MB
+faces.sal-smile-teeth-band (the refit laid): exit 0, 107 s
+   the file ran 7:01:49 AM to 7:03:34 AM MT; rows 1
+   passed: B3212 (3) / m126: Sal smile Kind A upper-teeth band & opening share (640x480 @ 13.3 deg, both tiers) keeps upper-teeth band >= 0.071 of pupils' distance and >= 0.275 of mouth opening on rough and film
+the film file put back
+the clone: HEAD 0743e0b4; status [?? pipeline/mouth/proofb29.mjs ]
+   rough head 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54; film head 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351
+   files on disk under public/audio: 5, 3888332 B; the list's blob 48219cb8 (the tip's 48219cb8)
+7:03:35 AM the end of stage built: root 779 MB, /dev/shm 2619 MB
