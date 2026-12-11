@@ -1,0 +1,40 @@
+B6398 (4), THE THIRD READ: DOES ab14c7dc ITSELF CHANGE DONNIE'S LAUGH AT TICK 21485 OF SEED 2. FORECAST, PUSHED BEFORE THE RUN.
+Written 12:34:36 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Read-only: one process, the
+world alone, nothing built, laid, named, offered or placed; no bar moved, no test changed; nothing reverted. Headset: UNKNOWN.
+
+1. WHAT IS HELD (MEASURED by me, NOT CAST by the first table; print b6398.4b.nights-part.print.txt at 250f0f99)
+   Seed 2's game is the same on the joined code (ab14c7dc's src) and on 34cd2458, 611 of 611 happenings; the first thing
+   that differs is Donnie's laugh at world tick 21485: F1.33 on the joined code, F1.32 on 34cd2458; every later tick is
+   shifted by it, and on the shifted night Sal's deal at 31056 makes the rows' 2 steps over 60 mm.
+   git diff --stat a97378a6 ab14c7dc: src/scenes/sal/puppet/system.ts alone, 26 lines in, 3 out. a97378a6 is ab14c7dc's
+   parent ("men TEST: tests/men.laughcount ... RED here, 4 of 25"); ab14c7dc is "men CODE: a laugh said in a moment is his
+   last row and counts".
+
+2. THE READ
+   The same probe, unchanged (zz_fanhap, sha256 cc3a7e3a0efb45540061f4b716d032e65c1996e85885d7d175b94d5c0b233399), seed 2, on
+   a97378a6d2e detached (its whole hash is printed by the run), 0 changes; the probe untracked beside, taken out again.
+   Command, whole: /tmp/probe.sh zz_fanhap /home/user/prints/b6398.4c.fanhap.parent.a97378a6.raw.txt ZZ_SEEDS=2 ZZ_OUT=/home/user/prints/b6398.4c.fanhap.parent.a97378a6
+   then, no run of the game:
+     python3 /tmp/hapdiff.py /home/user/prints/fanhap.line.e08ada24.s2.txt /home/user/prints/b6398.4c.fanhap.parent.a97378a6.s2.txt
+     python3 /tmp/hapdiff.py /home/user/prints/b6398.4c.fanhap.parent.a97378a6.s2.txt /home/user/prints/b6398.4b.fanhap.table.34cd2458.s2.txt
+   (in the first the script's word JOINED is ab14c7dc's list and TABLE is the parent's; in the second JOINED is the
+   parent's and TABLE is 34cd2458's.) Once. Free memory and disk read first.
+
+3. THE FORECAST (mine, STATED, written before the run)
+   a. EXIT 0; 15 to 45 s.
+   b. The parent's list is NOT ab14c7dc's: its first 276 happenings are the same to the byte and the 277th, at world tick
+      21485, is Donnie's F1.32 "(a big open laugh)", as on 34cd2458. I hold this at about three in four; the other case
+      (the parent's list is ab14c7dc's own, sha256 9d61d5df..., and an older joined commit changes the laugh) is one in four.
+   c. The game without the lines said: the same 611 happenings as both.
+   d. The parent's night: 71,400 to 71,700 ticks; 1,005 to 1,012 happenings.
+   e. Against 34cd2458's list: the same line ids said in the same order through the whole night (398); the ticks NOT the
+      same everywhere (the sound's list is 772 items on the joined line and 762 here). Held less surely than b.
+   RED NOT FORECAST, mailed at once: the run not exit 0; the game itself differing; a first difference from ab14c7dc's
+   list at any tick other than 21485.
+
+4. WHAT IT WOULD AND WOULD NOT SAY
+   WOULD, if b holds: ab14c7dc, by counting a laugh said in a moment as his last row, gives Donnie another laugh at tick
+   21485 of seed 2; that is the one commit after which the two row files read 2 on seed 2. It would NOT say the commit is
+   wrong: the rows read 0 before it only by where that night's ticks fell.
+   WOULD NOT: read the rows themselves on a97378a6 (a drawn run; named only if the lead wants it); read any other seed;
+   say what should be done. B5178 stands: no revert of ab14c7dc without the lead's word, and none is proposed.
