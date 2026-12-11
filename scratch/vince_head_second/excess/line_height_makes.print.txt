@@ -1,0 +1,99 @@
+line_height_makes.print.txt: the print of line_height_makes.py: line_height.py's read on the held seat rest stills of the earlier makes of line paint on rough (folders linepaint = the first make, linepaint2, linepaint3, linepaint4, and linepaint5 again); a read by files; it rules nothing, HAS NO BAR, opens no make again. No line of the tool's output is cut. No word is said on how a still reads to the eye.
+written 5:18:48 PM MT, Dec 10, 2026, by /root/vince_head_second; the tool pushed to scratch before its run; run from the clone under ulimit -v 3000000; the done-file: exit 0 5:18:25 PM; stderr 0 B; lines of output 94
+BESIDE IT (line_height.print.txt and line_height_panel.print.txt): the copy brought to the seat's px: 2.0 | 1.0 ; 0.44; the copy at its own px: MARK H 1.45 seat px, MARK S 0.87 seat px, the line's px 0.32 of the skin's; the placed pair's rough: 2.0 | 0.0 ; 0.56 to 0.61.
+WHAT THIS DOES NOT SAY: every make named here stands closed or ruled as the lead ruled it (the first make CLOSED NOT MET by B5964 (2) on R2 and U2, G1 of my table); the marks are no bars.
+===== THE TOOL'S OUTPUT, WHOLE
+===== /tmp/vh/linepaint
+   /tmp/vh/linepaint/B_rough/vince_rough_seat_rest.png | sha256 68a0fe7696f6 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.42, greatest 0.59
+        MARK H (half way)     : middle 3.0, least 2, greatest 6 | the 28 columns: 2 2 2 2 2 2 2 2 3 3 2 2 2 4 5 6 2 6 3 3 4 5 6 6 3 4 4 3
+        MARK S (half the skin): middle 1.5, least 0, greatest 6 | the 28 columns: 1 1 1 0 0 1 1 1 1 0 0 0 0 0 2 2 2 6 3 3 4 5 6 6 3 4 4 2
+   /tmp/vh/linepaint/J_C_rough/vince_rough_seat_rest.png | sha256 a91935bf84b0 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.01, middle 0.43, greatest 0.62
+        MARK H (half way)     : middle 2.0, least 1, greatest 5 | the 28 columns: 2 2 2 2 2 2 1 2 3 2 2 2 2 3 2 3 5 4 2 3 3 4 5 4 2 3 3 3
+        MARK S (half the skin): middle 1.5, least 0, greatest 5 | the 28 columns: 0 0 1 0 0 0 0 0 0 0 0 0 0 0 2 3 4 4 2 3 3 4 5 4 2 3 3 2
+   /tmp/vh/linepaint/J_P00_rough/vince_rough_seat_rest.png | sha256 e2b062c108b5 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.39, greatest 0.59
+        MARK H (half way)     : middle 3.0, least 2, greatest 6 | the 28 columns: 3 3 2 2 2 2 2 2 2 2 2 2 2 3 3 3 5 4 3 3 5 4 6 4 3 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 6 | the 28 columns: 1 0 1 1 1 1 1 1 0 0 0 0 0 0 1 3 5 4 3 3 5 4 6 4 3 3 3 2
+   /tmp/vh/linepaint/J_P10_rough/vince_rough_seat_rest.png | sha256 835d298d2153 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.40, greatest 0.59
+        MARK H (half way)     : middle 3.0, least 2, greatest 5 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 3 2 3 5 4 3 4 4 5 5 4 3 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 5 | the 28 columns: 0 0 1 1 1 1 1 1 0 0 0 0 0 0 1 3 5 4 1 4 4 5 5 4 3 3 3 2
+   /tmp/vh/linepaint/J_P20_rough/vince_rough_seat_rest.png | sha256 0a850a055448 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.41, greatest 0.62
+        MARK H (half way)     : middle 2.5, least 1, greatest 5 | the 28 columns: 3 2 2 2 2 1 2 2 2 2 2 2 2 3 2 3 4 4 2 3 4 4 5 4 3 3 3 3
+        MARK S (half the skin): middle 1.5, least 0, greatest 5 | the 28 columns: 0 0 1 1 0 0 0 1 1 0 0 0 0 0 2 3 4 4 2 3 4 4 5 4 3 3 3 2
+===== /tmp/vh/linepaint2
+   /tmp/vh/linepaint2/J_C_rough/vince_rough_seat_rest.png | sha256 b0f5b1751c4d | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.03, greatest 0.29
+        MARK H (half way)     : middle 3.0, least 1, greatest 6 | the 28 columns: 6 5 4 4 3 3 5 4 3 3 3 3 3 3 3 4 3 3 2 1 2 2 2 2 1 4 3 3
+        MARK S (half the skin): middle 3.0, least 1, greatest 6 | the 28 columns: 6 5 4 3 3 3 4 4 3 3 3 3 3 3 2 3 3 3 2 1 2 2 2 2 1 4 3 3
+===== /tmp/vh/linepaint3
+   /tmp/vh/linepaint3/B_rough/vince_rough_seat_rest.png | sha256 713befb6384e | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.02, greatest 0.04
+        MARK H (half way)     : middle 10.0, least 5, greatest 13 | the 28 columns: 8 9 9 10 9 10 10 9 9 10 11 11 10 10 10 11 11 13 8 6 13 11 11 11 6 10 10 5
+        MARK S (half the skin): middle 10.0, least 5, greatest 13 | the 28 columns: 8 9 9 10 9 10 10 9 9 10 11 11 10 10 10 10 11 13 8 6 13 11 11 11 6 10 10 5
+   /tmp/vh/linepaint3/J_C_rough/vince_rough_seat_rest.png | sha256 f5a8400203f7 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.03, greatest 0.06
+        MARK H (half way)     : middle 8.0, least 2, greatest 10 | the 28 columns: 8 9 9 9 8 8 8 7 8 8 8 9 8 8 8 9 9 10 7 6 10 10 10 9 2 8 8 8
+        MARK S (half the skin): middle 8.0, least 2, greatest 10 | the 28 columns: 8 9 9 8 8 8 8 7 8 8 8 8 8 8 8 9 9 10 7 5 10 10 10 9 2 8 7 8
+===== /tmp/vh/linepaint4
+   /tmp/vh/linepaint4/B_rough/vince_rough_seat_rest.png | sha256 978a53d8c401 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.02, middle 0.03, greatest 0.52
+        MARK H (half way)     : middle 10.0, least 2, greatest 13 | the 28 columns: 2 2 2 2 6 8 9 9 9 10 11 11 10 10 10 11 11 13 8 6 13 11 11 11 6 10 10 5
+        MARK S (half the skin): middle 10.0, least 0, greatest 13 | the 28 columns: 1 1 1 0 5 8 9 9 9 10 11 11 10 10 10 10 11 13 8 6 13 11 11 11 6 10 10 5
+   /tmp/vh/linepaint4/J_B00_rough/vince_rough_seat_rest.png | sha256 bd451c760ad9 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.01, middle 0.04, greatest 0.57
+        MARK H (half way)     : middle 9.0, least 2, greatest 13 | the 28 columns: 3 2 2 9 7 8 9 8 9 9 9 9 9 8 8 10 11 11 7 13 11 11 11 10 3 9 9 9
+        MARK S (half the skin): middle 9.0, least 0, greatest 13 | the 28 columns: 0 1 1 0 5 7 8 8 9 9 9 9 8 8 8 10 11 11 1 13 11 11 11 10 3 9 9 9
+   /tmp/vh/linepaint4/J_B25_rough/vince_rough_seat_rest.png | sha256 ae99222bb62f | the line's row y 365 | L at the line's px as a share of the skin's: least 0.01, middle 0.04, greatest 0.53
+        MARK H (half way)     : middle 9.0, least 2, greatest 11 | the 28 columns: 3 2 2 9 6 7 9 9 8 9 9 9 8 8 8 9 10 11 7 6 11 10 10 9 3 8 9 9
+        MARK S (half the skin): middle 8.0, least 0, greatest 11 | the 28 columns: 0 1 1 0 5 7 8 8 8 9 9 9 8 8 8 9 10 11 7 6 11 10 10 9 2 8 9 9
+   /tmp/vh/linepaint4/J_C_rough/vince_rough_seat_rest.png | sha256 6c6096207aa6 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.01, middle 0.04, greatest 0.52
+        MARK H (half way)     : middle 8.0, least 2, greatest 10 | the 28 columns: 3 2 2 9 6 7 8 9 8 8 8 9 8 8 8 9 9 10 7 6 10 10 10 9 2 8 8 8
+        MARK S (half the skin): middle 8.0, least 0, greatest 10 | the 28 columns: 0 1 1 4 5 7 7 7 8 8 8 8 8 8 8 9 9 10 7 5 10 10 10 9 2 8 7 8
+   /tmp/vh/linepaint4/J_P00_rough/vince_rough_seat_rest.png | sha256 eba0a629cea9 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.02, middle 0.03, greatest 0.46
+        MARK H (half way)     : middle 9.0, least 2, greatest 11 | the 28 columns: 3 3 2 2 5 8 9 8 9 10 10 9 9 9 8 9 11 11 7 6 11 11 10 9 3 8 9 9
+        MARK S (half the skin): middle 9.0, least 1, greatest 11 | the 28 columns: 1 1 1 1 4 8 9 8 9 10 9 9 9 9 8 9 11 11 7 6 11 10 10 9 3 8 9 9
+   /tmp/vh/linepaint4/J_P10_rough/vince_rough_seat_rest.png | sha256 686fb960a923 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.01, middle 0.04, greatest 0.53
+        MARK H (half way)     : middle 9.0, least 2, greatest 11 | the 28 columns: 3 2 2 2 7 8 9 8 9 9 9 9 9 8 8 9 10 11 7 6 11 10 10 9 3 8 9 9
+        MARK S (half the skin): middle 8.5, least 0, greatest 11 | the 28 columns: 0 1 1 1 4 7 9 8 9 9 9 9 9 8 8 9 10 11 1 6 11 10 10 9 3 8 9 8
+   /tmp/vh/linepaint4/J_P20_rough/vince_rough_seat_rest.png | sha256 144d9644022a | the line's row y 365 | L at the line's px as a share of the skin's: least 0.02, middle 0.04, greatest 0.52
+        MARK H (half way)     : middle 8.0, least 2, greatest 11 | the 28 columns: 3 2 2 2 7 7 9 8 8 8 9 9 9 8 8 9 10 10 7 6 11 10 10 9 3 8 9 8
+        MARK S (half the skin): middle 8.0, least 0, greatest 10 | the 28 columns: 0 1 1 1 5 7 7 8 8 8 9 9 8 8 8 9 10 10 7 6 10 10 10 9 3 8 9 8
+===== /tmp/vh/linepaint5
+   /tmp/vh/linepaint5/B_rough/vince_rough_seat_rest.png | sha256 d5d712624ad0 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.03, greatest 0.52
+        MARK H (half way)     : middle 5.0, least 1, greatest 11 | the 28 columns: 2 2 2 2 3 2 4 9 4 6 6 6 5 5 10 11 11 7 3 6 7 6 6 6 1 5 5 5
+        MARK S (half the skin): middle 5.0, least 0, greatest 11 | the 28 columns: 1 1 1 0 1 2 4 9 4 6 6 6 5 5 10 10 11 7 3 6 7 6 6 6 1 5 5 5
+   /tmp/vh/linepaint5/J_B00_rough/vince_rough_seat_rest.png | sha256 b5c8ef04125e | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.04, greatest 0.57
+        MARK H (half way)     : middle 4.5, least 2, greatest 11 | the 28 columns: 3 2 2 2 2 3 9 3 4 4 5 5 4 4 8 10 11 6 2 7 6 6 6 5 6 9 4 4
+        MARK S (half the skin): middle 4.5, least 0, greatest 11 | the 28 columns: 0 1 1 0 0 2 8 3 4 4 5 5 4 4 8 10 11 6 1 7 6 6 6 5 6 9 4 4
+   /tmp/vh/linepaint5/J_B25_rough/vince_rough_seat_rest.png | sha256 0ce5a5cabd77 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.03, greatest 0.58
+        MARK H (half way)     : middle 4.0, least 2, greatest 11 | the 28 columns: 3 2 2 2 2 3 9 4 4 4 4 9 8 8 8 9 10 11 2 6 11 6 6 5 3 4 4 4
+        MARK S (half the skin): middle 4.0, least 0, greatest 11 | the 28 columns: 0 1 1 0 0 2 8 4 4 4 4 9 8 8 8 9 6 11 2 6 11 6 6 5 2 4 4 4
+   /tmp/vh/linepaint5/J_C_rough/vince_rough_seat_rest.png | sha256 7fe69310f8bb | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.04, greatest 0.58
+        MARK H (half way)     : middle 4.0, least 2, greatest 10 | the 28 columns: 3 2 2 2 2 3 4 5 3 4 4 4 4 3 3 9 9 5 2 6 10 6 6 4 2 3 4 4
+        MARK S (half the skin): middle 3.5, least 0, greatest 10 | the 28 columns: 0 1 1 0 0 2 4 3 3 4 4 4 4 3 3 9 9 5 2 5 10 6 5 4 2 3 3 4
+   /tmp/vh/linepaint5/J_P00_rough/vince_rough_seat_rest.png | sha256 c64ba1cf292e | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.03, greatest 0.46
+        MARK H (half way)     : middle 5.0, least 2, greatest 9 | the 28 columns: 3 3 2 2 3 4 9 8 4 6 5 5 5 5 8 9 6 6 2 6 6 6 6 6 5 8 4 4
+        MARK S (half the skin): middle 5.0, least 1, greatest 9 | the 28 columns: 1 1 1 1 1 3 9 8 4 6 5 5 5 5 8 9 6 6 2 6 6 6 6 6 5 8 4 4
+   /tmp/vh/linepaint5/J_P10_rough/vince_rough_seat_rest.png | sha256 996ee8d1eb88 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.04, greatest 0.53
+        MARK H (half way)     : middle 4.5, least 2, greatest 10 | the 28 columns: 3 2 2 2 2 3 9 3 4 4 5 9 9 8 8 9 10 6 2 6 6 6 6 5 3 4 4 4
+        MARK S (half the skin): middle 4.5, least 0, greatest 10 | the 28 columns: 0 1 1 1 1 2 9 3 4 4 5 9 9 8 8 9 10 6 1 6 6 6 6 5 3 4 4 4
+   /tmp/vh/linepaint5/J_P20_rough/vince_rough_seat_rest.png | sha256 4a2fb0ecdc68 | the line's row y 365 | L at the line's px as a share of the skin's: least 0.00, middle 0.04, greatest 0.52
+        MARK H (half way)     : middle 4.0, least 2, greatest 11 | the 28 columns: 3 2 2 2 2 3 9 4 4 4 4 9 8 8 8 9 10 6 2 6 11 6 6 4 3 3 4 4
+        MARK S (half the skin): middle 4.0, least 0, greatest 10 | the 28 columns: 0 1 1 1 0 2 7 4 4 4 4 9 8 8 8 9 10 6 2 6 10 6 6 4 3 3 4 4
+===== SIDE BY SIDE (no bar): the middle of the 28 heights by MARK H | by MARK S ; the middle of L at the line's px as a share of the skin's
+   linepaint/B_rough                                              | 3.0 | 1.5 ; 0.42
+   linepaint/J_C_rough                                            | 2.0 | 1.5 ; 0.43
+   linepaint/J_P00_rough                                          | 3.0 | 1.0 ; 0.39
+   linepaint/J_P10_rough                                          | 3.0 | 1.0 ; 0.40
+   linepaint/J_P20_rough                                          | 2.5 | 1.5 ; 0.41
+   linepaint2/J_C_rough                                           | 3.0 | 3.0 ; 0.03
+   linepaint3/B_rough                                             | 10.0 | 10.0 ; 0.02
+   linepaint3/J_C_rough                                           | 8.0 | 8.0 ; 0.03
+   linepaint4/B_rough                                             | 10.0 | 10.0 ; 0.03
+   linepaint4/J_B00_rough                                         | 9.0 | 9.0 ; 0.04
+   linepaint4/J_B25_rough                                         | 9.0 | 8.0 ; 0.04
+   linepaint4/J_C_rough                                           | 8.0 | 8.0 ; 0.04
+   linepaint4/J_P00_rough                                         | 9.0 | 9.0 ; 0.03
+   linepaint4/J_P10_rough                                         | 9.0 | 8.5 ; 0.04
+   linepaint4/J_P20_rough                                         | 8.0 | 8.0 ; 0.04
+   linepaint5/B_rough                                             | 5.0 | 5.0 ; 0.03
+   linepaint5/J_B00_rough                                         | 4.5 | 4.5 ; 0.04
+   linepaint5/J_B25_rough                                         | 4.0 | 4.0 ; 0.03
+   linepaint5/J_C_rough                                           | 4.0 | 3.5 ; 0.04
+   linepaint5/J_P00_rough                                         | 5.0 | 5.0 ; 0.03
+   linepaint5/J_P10_rough                                         | 4.5 | 4.5 ; 0.04
+   linepaint5/J_P20_rough                                         | 4.0 | 4.0 ; 0.04
