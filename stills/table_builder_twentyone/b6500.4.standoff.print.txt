@@ -1,0 +1,71 @@
+B6500 (4), A SUM, NO RUN: HOW FAR card.39 STANDS OFF ITS PLACE IN SAL'S HAND ON TICKS +0 TO +3 OF THE CUT AT 31056,
+SEED 2, UNDER THE LINE AS IT STANDS AND UNDER WAY C (THE HAND'S STEP LEFT OUT OF THE CARD'S FIRST STEP, NEVER BUILT).
+Written 2:27:47 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Headset: UNKNOWN.
+Every number is MINE and NOT CAST by the first table. No run was made for this paper. Nothing built.
+
+MISSES FIRST
+ 1. My papers c4100dd8 and 116007a8 say of C: "for one tick the card stands off his hand by 11/12 of the hand's
+    step (24.3 mm here)". That is loosely said. 24.32 mm is how far C's card stands from WHERE THE LINE DRAWS IT on
+    the cut's tick. Off his hand it stands 20.90 mm by the sum below, which is LESS than the line's 36.53.
+ 2. The same papers give C's first step as 35.28 to 36.53 mm and the tick after as "at most 35.76". By the sum
+    below, for card.39: 38.40 mm and 35.16 mm. (The papers did say the first could be 2.2 mm more.)
+ 3. All of C's numbers are RECKONED. C has never been posed or drawn by me.
+
+WHAT "STANDS OFF HIS HOLD" IS TAKEN TO MEAN HERE: from the card as drawn on a tick to the card's own place in his
+hand on that tick (the place that rides his left hold; src/scenes/table/draw.ts:1876 on ab14c7dc).
+
+WHAT IS MEASURED (DEC 9, my print b5469.3.cut36.line.81b224a5.ticks.txt, on 81b224a5, the same src as ab14c7dc; not
+run again today), cut 31056, card.39:
+   tick                                             +0      +1      +2      +3      +4
+   his left hold's step                             26.53   0.00    0.00    0.00    33.15
+   the card's step                                  60.52   12.18   48.71   48.71   22.10
+   share of the way                                 0.9167  0.8889  0.7778  0.6667  0.6667
+   the whole way, row to hand                       438.37  438.37  438.37  438.37  415.46
+   "toHand": from where the card was drawn the
+   tick before to where his hand has it this tick   26.53   36.53   48.71   97.42   124.75
+ Since his hold does not step on +1, +2, +3, "toHand" of +1, +2, +3 is how far the card stood off his hand as drawn
+ on +0, +1, +2.
+
+1. THE LINE AS IT STANDS (ab14c7dc): card.39 off its place in his hand, as drawn
+   +0  36.53 mm   MEASURED DEC 9 (way / 12)
+   +1  48.71 mm   MEASURED DEC 9 (way / 9)
+   +2  97.42 mm   MEASURED DEC 9 (2/9 of the way)
+   +3 146.12 mm   RECKONED (way x (1 - 0.6667); the +4 reading has the hand's next step in it)
+
+2. UNDER C, RECKONED, by the rule of cosines from three MEASURED lengths (26.53, 60.52, 438.37):
+   The line's step on the cut is the hand's step d less a twelfth of the way w (row to hand): 60.52 = |d - w/12|,
+   with |d| = 26.53 and |w/12| = 36.53. So d . (w/12) = (26.53^2 + 36.53^2 - 60.52^2) / 2 = -812.16 mm^2: the hand's
+   step lies at a cosine of -0.838 to the way, that is, his hand is going mostly TOWARD the row.
+   Under C on the cut the card goes a twelfth of the way from its place in the hand of the tick before; on +1 it
+   is drawn as the line draws it (C is of the cut's tick alone; salFanUp untouched).
+   tick   the card's step            off its place in his hand
+   +0     38.40 mm  (|w - d| / 12)   20.90 mm  (|11/12 d + w/12|)
+   +1     35.16 mm  (|11/12 d - w/36|)   48.71 mm  (as the line)
+   +2     48.71 mm  (as the line)    97.42 mm  (as the line)
+   +3     48.71 mm  (as the line)   146.12 mm  (as the line)
+   Check of the rule on the line itself: |d - w/12| comes back 60.52.
+   WHY 20.90 IS LESS THAN 36.53: by these three lengths his hand and the card both go toward the row on the cut;
+   the card under C goes 38.40 mm and the hand 26.53 mm, mostly the same way.
+   On another cut where the hand goes AWAY from the row the same sum would give more than way / 12, up to
+   way / 12 + 11/12 of the hand's step. Which way the hand goes on the other cuts: NOT READ here.
+
+3. SIDE BY SIDE, card.39, mm
+                 off his hand            the card's step
+   tick          line      C             line      C
+   +0            36.53 M   20.90 R       60.52 M   38.40 R
+   +1            48.71 M   48.71 R       12.18 M   35.16 R
+   +2            97.42 M   97.42 R       48.71 M   48.71 R
+   +3           146.12 R  146.12 R       48.71 M   48.71 R
+   M = MEASURED DEC 9, R = RECKONED today, no run.
+
+4. WHAT THIS DOES NOT SAY
+ That C is to be built; how either reads to an eye (no picture drawn); the card's turn (only its place is summed);
+ any card but card.39, any cut but 31056, any seed but 2; that the bar, either code or a ruling is wrong.
+ The way is taken as straight from row to hand by share (src/scenes/table/cards.ts:995-1002 on ab14c7dc), which the
+ measured steps of +1 and +2 bear out (way / 36 = 12.18, way / 9 = 48.71).
+
+THE SUM AS RUN (python3, no test, no source read by it):
+a = way/12 = 36.53; d.(w/12) = -812.16 mm2; cosine of the hand's step to the way (row to hand) = -0.838
+line: off the hand +0 36.53, +1 48.71, +2 97.42, +3 146.12
+C: off the hand +0 20.90; the card's step +0 38.40, +1 35.16; off the line's place on +0 24.32
+check: the line's step by the same rule 60.52 (given 60.52)
