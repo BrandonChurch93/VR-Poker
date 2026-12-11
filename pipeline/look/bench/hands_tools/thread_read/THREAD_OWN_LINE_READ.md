@@ -374,7 +374,8 @@ read; the first and the middle third hold two rows each: four rows a frame.
 - The right cuff's rows read alike at the three frames. What differs from the copies at 400 differs at 833 and 1500
   by the same measure: the darkest tenth along a row (0.92 to 1.06 over the three frames against 0.53 to 0.81) and
   where the dark beside the row lies.
-- The still's top lies 1.0 to 1.5 px off the geometry's line at 833 and 1500, as at 400 (1.0 px).
+- The still's top lies 1.0 to 1.5 px off the geometry's line at 833 and 1500 (away from the hem), as on the same four
+  rows at 400 (1.0 px on one, 1.5 px on three).
 
 UNKNOWN: film at 833 and 1500 (no still of film at those frames is kept); the left cuff there (seen from 56.0 and
 50.9 degrees; its hem's points are not known at those frames).
