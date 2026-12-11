@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ↓ |unit| tests/men.moneyfar.test.ts (33 tests | 33 skipped)
+
+ Test Files  1 skipped (1)
+      Tests  33 skipped (33)
+   Start at  14:28:19
+   Duration  2.86s (transform 2.09s, setup 0ms, import 2.68s, tests 0ms, environment 0ms)
+

@@ -1,0 +1,33 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.secondturn.test.ts > the look's turn of the shoulders at a second start (the man as the page draws him, rough; the lead's B3137 (3)) > Vince, sip.1 cut by "call" then "raise": the turn steps no more than 1.50 degrees onto the second start's clip, and on the other 7 of its first 8 drawn steps no more than 0.25 degrees and the look's own turn on that step
+MEASURED Vince, sip.1 cut by "call" then "raise": 16.7 s, 1416 second starts, the clip first drawn inside 10 drawn steps in 1304; (a) THE JOIN over 1.50 degrees in 0, the most 0.25 degrees (sip.1 cut after step 28 by call.1, then raise.1 24 drawn steps later, its drawn step 1 (raise.1 step 0): the turn -5.39 -> -5.64 degrees); (b) THE CLIP'S FIRST STEPS: 8372 read, over the pace and the look's own in 0, by 0.00 degrees at the most (sip.1 cut after step 1 by call.1, then raise.1 10 drawn steps later, its drawn step 6 (raise.1 step 5): the turn -4.36 -> -4.11 degrees, the look's own turn on that step 0.00)
+
+stdout | tests/men.secondturn.test.ts > the look's turn of the shoulders at a second start (the man as the page draws him, rough; the lead's B3137 (3)) > Vince, sip.2 cut by "call" then "raise": the turn steps no more than 1.50 degrees onto the second start's clip, and on the other 7 of its first 8 drawn steps no more than 0.25 degrees and the look's own turn on that step
+MEASURED Vince, sip.2 cut by "call" then "raise": 15.8 s, 1416 second starts, the clip first drawn inside 10 drawn steps in 1304; (a) THE JOIN over 1.50 degrees in 0, the most 0.25 degrees (sip.2 cut after step 28 by call.1, then raise.1 24 drawn steps later, its drawn step 1 (raise.1 step 0): the turn -5.39 -> -5.64 degrees); (b) THE CLIP'S FIRST STEPS: 8372 read, over the pace and the look's own in 0, by 0.00 degrees at the most (sip.2 cut after step 1 by call.1, then raise.1 10 drawn steps later, its drawn step 6 (raise.1 step 5): the turn -4.36 -> -4.11 degrees, the look's own turn on that step 0.00)
+
+stdout | tests/men.secondturn.test.ts > the look's turn of the shoulders at a second start (the man as the page draws him, rough; the lead's B3137 (3)) > Donnie, sip.1 cut by "call" then "raise": the turn steps no more than 1.50 degrees onto the second start's clip, and on the other 7 of its first 8 drawn steps no more than 0.25 degrees and the look's own turn on that step
+MEASURED Donnie, sip.1 cut by "call" then "raise": 15.3 s, 1082 second starts, the clip first drawn inside 10 drawn steps in 1032; (a) THE JOIN over 1.50 degrees in 0, the most 0.25 degrees (sip.1 cut after step 1 by call.1, then raise.1 9 drawn steps later, its drawn step 1 (raise.1 step 0): the turn 3.89 -> 4.14 degrees); (b) THE CLIP'S FIRST STEPS: 6664 read, over the pace and the look's own in 0, by 0.00 degrees at the most ()
+
+stdout | tests/men.secondturn.test.ts > the look's turn of the shoulders at a second start (the man as the page draws him, rough; the lead's B3137 (3)) > Donnie, sip.2 cut by "call" then "raise": the turn steps no more than 1.50 degrees onto the second start's clip, and on the other 7 of its first 8 drawn steps no more than 0.25 degrees and the look's own turn on that step
+MEASURED Donnie, sip.2 cut by "call" then "raise": 14.3 s, 1002 second starts, the clip first drawn inside 10 drawn steps in 966; (a) THE JOIN over 1.50 degrees in 0, the most 0.25 degrees (sip.2 cut after step 1 by call.1, then raise.1 9 drawn steps later, its drawn step 1 (raise.1 step 0): the turn 3.89 -> 4.14 degrees); (b) THE CLIP'S FIRST STEPS: 6258 read, over the pace and the look's own in 0, by 0.00 degrees at the most ()
+
+stdout | tests/men.secondturn.test.ts > the look's turn of the shoulders at a second start (the man as the page draws him, rough; the lead's B3137 (3)) > Donnie, sip.3 cut by "call" then "raise": the turn steps no more than 1.50 degrees onto the second start's clip, and on the other 7 of its first 8 drawn steps no more than 0.25 degrees and the look's own turn on that step
+MEASURED Donnie, sip.3 cut by "call" then "raise": 15.9 s, 1158 second starts, the clip first drawn inside 10 drawn steps in 1098; (a) THE JOIN over 1.50 degrees in 0, the most 0.25 degrees (sip.3 cut after step 1 by call.1, then raise.1 9 drawn steps later, its drawn step 1 (raise.1 step 0): the turn 3.89 -> 4.14 degrees); (b) THE CLIP'S FIRST STEPS: 7070 read, over the pace and the look's own in 0, by 0.00 degrees at the most ()
+
+stdout | tests/men.secondturn.test.ts > the look's turn of the shoulders at a second start (the man as the page draws him, rough; the lead's B3137 (3)) > the page and the night never pass `paced: false`: no file under src/ nor index.html writes it, and the option is named in the two men's man.ts alone, twice each (declared, read)
+MEASURED 369 files read under src/ and index.html; writing `paced: false`: 0 (); naming the option: src/scenes/donnie/built/man.ts x2, src/scenes/vince/built/man.ts x2
+
+ ✓ |unit| tests/men.secondturn.test.ts (6 tests) 78129ms
+     ✓ Vince, sip.1 cut by "call" then "raise": the turn steps no more than 1.50 degrees onto the second start's clip, and on the other 7 of its first 8 drawn steps no more than 0.25 degrees and the look's own turn on that step  16753ms
+     ✓ Vince, sip.2 cut by "call" then "raise": the turn steps no more than 1.50 degrees onto the second start's clip, and on the other 7 of its first 8 drawn steps no more than 0.25 degrees and the look's own turn on that step  15811ms
+     ✓ Donnie, sip.1 cut by "call" then "raise": the turn steps no more than 1.50 degrees onto the second start's clip, and on the other 7 of its first 8 drawn steps no more than 0.25 degrees and the look's own turn on that step  15290ms
+     ✓ Donnie, sip.2 cut by "call" then "raise": the turn steps no more than 1.50 degrees onto the second start's clip, and on the other 7 of its first 8 drawn steps no more than 0.25 degrees and the look's own turn on that step  14273ms
+     ✓ Donnie, sip.3 cut by "call" then "raise": the turn steps no more than 1.50 degrees onto the second start's clip, and on the other 7 of its first 8 drawn steps no more than 0.25 degrees and the look's own turn on that step  15882ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  14:41:22
+   Duration  80.99s (transform 2.12s, setup 0ms, import 2.68s, tests 78.13s, environment 0ms)
+

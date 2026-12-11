@@ -1,0 +1,10 @@
+road men.moneyfar on feff06f0: 7:28:18 AM to 7:28:22 AM, 4 s; EXIT 0; Tests  33 skipped (33); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road men.moneyfar on feff06f0: 7:28:32 AM to 7:28:53 AM, 21 s; EXIT 0; Tests  2 expected fail | 31 skipped (33); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base men.moneyfar on f0ce806f: 7:29:10 AM to 7:29:29 AM, 19 s; EXIT 0; Tests  2 expected fail | 31 skipped (33); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road men.pacestep on feff06f0: 7:29:45 AM to 7:29:57 AM, 12 s; EXIT 1; Tests  5 failed | 9 passed | 7 expected fail (21); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base men.pacestep on f0ce806f: 7:29:57 AM to 7:30:12 AM, 15 s; EXIT 1; Tests  2 failed | 12 passed | 7 expected fail (21); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road men.pacebefore on feff06f0: 7:30:13 AM to 7:35:16 AM, 303 s; EXIT 0; Tests  23 passed (23); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base men.pacebefore on f0ce806f: 7:35:17 AM to 7:40:17 AM, 300 s; EXIT 0; Tests  23 passed (23); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road men.pacejoin on feff06f0: 7:40:18 AM to 7:41:21 AM, 63 s; EXIT 0; Tests  3 passed (3); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road men.secondturn on feff06f0: 7:41:21 AM to 7:42:44 AM, 83 s; EXIT 0; Tests  6 passed (6); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road men.sipcuts on feff06f0: 7:42:44 AM to 7:46:41 AM, 237 s; EXIT 0; Tests  42 passed (42); git status 0 lines; disk 1876 MB, lowest sampled 1876

@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.pacejoin.test.ts > the turn an action begins from is the turn that was drawn, joined in steps or smooth > on the night with no list read, both joins of each man draw the same shoulders' yaw on every tick
+PACEJOIN no list read, seed 3, Donnie: 4001 ticks drawn (60000 to 64000); the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks; the head's yaw on the body's step ticks on 0 (no bar)
+PACEJOIN no list read, seed 3, Vince: 4001 ticks drawn (60000 to 64000); the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks; the head's yaw on the body's step ticks on 0 (no bar)
+
+stdout | tests/men.pacejoin.test.ts > the turn an action begins from is the turn that was drawn, joined in steps or smooth > on the night with the sound's list read first, both joins of each man draw the same shoulders' yaw on every tick
+PACEJOIN the list read first, seed 3, Donnie: 4001 ticks drawn (60000 to 64000); the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks; the head's yaw on the body's step ticks on 0 (no bar)
+PACEJOIN the list read first, seed 3, Vince: 4001 ticks drawn (60000 to 64000); the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks; the head's yaw on the body's step ticks on 0 (no bar)
+
+stdout | tests/men.pacejoin.test.ts > the turn an action begins from is the turn that was drawn, joined in steps or smooth > the guard row, never seen red (B4799 (3)): on seed 1987's night with the list read first, ticks 56300 to 56800, both joins of each man draw the same shoulders' yaw on every tick
+PACEJOIN the list read first, seed 1987, Donnie: 501 ticks drawn (56300 to 56800); the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks; the head's yaw on the body's step ticks on 0 (no bar)
+PACEJOIN the list read first, seed 1987, Vince: 501 ticks drawn (56300 to 56800); the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks; the head's yaw on the body's step ticks on 0 (no bar)
+
+ ✓ |unit| tests/men.pacejoin.test.ts (3 tests) 59860ms
+     ✓ on the night with no list read, both joins of each man draw the same shoulders' yaw on every tick  24417ms
+     ✓ on the night with the sound's list read first, both joins of each man draw the same shoulders' yaw on every tick  22980ms
+     ✓ the guard row, never seen red (B4799 (3)): on seed 1987's night with the list read first, ticks 56300 to 56800, both joins of each man draw the same shoulders' yaw on every tick  12461ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:40:19
+   Duration  62.55s (transform 1.93s, setup 0ms, import 2.47s, tests 59.86s, environment 0ms)
+

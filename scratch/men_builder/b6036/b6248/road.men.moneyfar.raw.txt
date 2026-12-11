@@ -1,0 +1,18 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.moneyfar.test.ts > a money move that cuts a sip with the glass not in his hand: the wrists' steps (the lead's B3155 (3)) > NOT MET (B3155 (3)): Vince, rough, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+MEASURED Vince rough, the shoulders' yaw at rest 0.0, every sip: 468 money cuts with the glass not in his hand, 24 drawn steps read after each; cuts with a right-wrist step over the bar 12, with a left-wrist step over 0. Right wrist: on the sip's own steps 0 of 2106 steps over, the longest 54.1 mm (sip.2 cut after step 35 by ante.0, drawn step 4 after the cut (sip.2 step 39)); in the going-over 0 of 1728 steps over, the longest 60.0 mm against 59.9 mm from rest (sip.1 cut after step 9 by call.2, drawn step 11 after the cut (call.3 step 1, mix 0.40)); in the clip itself 22 of 7398 steps over, the longest 61.2 mm against 60.2 mm from rest (sip.1 cut after step 35 by raise.2, drawn step 9 after the cut (raise.3 step 1)). Left wrist: the longest 51.1 mm. 13.9 s, 29.6 ms a cut.
+
+stdout | tests/men.moneyfar.test.ts > a money move that cuts a sip with the glass not in his hand: the wrists' steps (the lead's B3155 (3)) > NOT MET (B3155 (3)): Vince, film, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+MEASURED Vince film, the shoulders' yaw at rest 0.0, every sip: 468 money cuts with the glass not in his hand, 24 drawn steps read after each; cuts with a right-wrist step over the bar 12, with a left-wrist step over 0. Right wrist: on the sip's own steps 0 of 2106 steps over, the longest 54.1 mm (sip.2 cut after step 35 by ante.0, drawn step 4 after the cut (sip.2 step 39)); in the going-over 0 of 1728 steps over, the longest 60.0 mm against 59.9 mm from rest (sip.1 cut after step 9 by call.2, drawn step 11 after the cut (call.3 step 1, mix 0.40)); in the clip itself 22 of 7398 steps over, the longest 61.2 mm against 60.2 mm from rest (sip.1 cut after step 35 by raise.2, drawn step 9 after the cut (raise.3 step 1)). Left wrist: the longest 51.1 mm. 12.5 s, 26.6 ms a cut.
+
+ ✓ |unit| tests/men.moneyfar.test.ts (33 tests | 31 skipped) 16807ms
+     ✓ NOT MET (B3155 (3)): Vince, rough, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))  8842ms
+     ✓ NOT MET (B3155 (3)): Vince, film, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))  7963ms
+
+ Test Files  1 passed (1)
+      Tests  2 expected fail | 31 skipped (33)
+   Start at  14:28:33
+   Duration  19.45s (transform 1.94s, setup 0ms, import 2.47s, tests 16.81s, environment 0ms)
+
