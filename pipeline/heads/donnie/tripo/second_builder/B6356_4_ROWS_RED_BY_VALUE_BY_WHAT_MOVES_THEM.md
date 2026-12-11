@@ -1664,3 +1664,38 @@ two; by today's points read the jaw gives 21.10 / 19.76 mm of gap
 and the lift 3.15 / 3.10. Whose the mend is the records do not
 say. The owner stays UNKNOWN (B6437 (1)). Nothing is tried.
 Disk / 2658 MB.
+
+### B6437 (2), by band, from the same record (12:58 PM MT)
+
+A READ OF HEAD FILES NOT FITTED (the record of the block above;
+a print of it, no new run). The gap's change from rest in mm, by
+band of x, film ecafd11e then rough 0ede6f9a:
+  band          whole hold       jawOpen 0.60 alone   hold less jaw
+  -24 to -16    18.11 / 19.95    15.31 / 15.00        2.78 / 5.19
+  -16 to -8     24.71 / 25.08    18.28 / 17.91        5.52 / 6.96
+  -8 to 0       28.82 / 28.25    20.79 / 19.95        8.07 / 8.41
+  0 to 8        29.52 / 27.85    21.26 / 19.57        8.59 / 8.23
+  8 to 16       25.60 / 27.16    18.90 / 18.82        6.66 / 8.14
+  16 to 24      17.87 / 21.66    14.58 / 15.54        2.77 / 6.09
+In every band of both tiers jawOpen alone gives the most. The
+mouthUpperUp pair 0.22 gives 2.79 to 3.20 mm in every band.
+
+### In a record already: the opening on the fitted files by the hold's jaw (12:58 PM MT)
+
+A READ OF FITTED FILES (film 2da45963, rough 6d6ee6fb); calls
+nothing MET; not laid beside the read above. My own record of Dec
+9, hold_opening_by_points_jaw_0.30_0.45_0.60_with_lift.json (B4327
+(2); by points at face x 0, no draw). The opening under the upper
+teeth (the upper teeth's foot down to the lower lip's top), mm,
+film / rough:
+  the hold with no jaw (the join's tip then, 01cede1a)  -1.46 / -0.17
+  jaw 0.30, lift 0.18                                   10.24 / 10.41
+  jaw 0.45, lift 0.20                                   13.35 / 13.33
+  jaw 0.60, lift 0.22 (the list's now)                  16.47 / 16.24
+  the peak                                              22.54 / 23.18
+So the hold's open mouth was laid by weight (B4383 (1), B4405 (b),
+STATED in live.ts's own note), and by the three records of the
+corners the dark px of the mouth's piece came with it. Which of
+the three would take them away (the list's weights, the head's
+lips at the corners, or the fit's hollow) no record says.
+Disk / 2658 MB.
