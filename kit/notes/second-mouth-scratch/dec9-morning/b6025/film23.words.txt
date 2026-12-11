@@ -1,0 +1,15 @@
+B6025 (3)(c), line 3, the film: the read with ONE sample at the px' middle. Written at 9:19:32 PM MT Dec 10, before any number of it.
+A PRINT, NO BAR. Nothing made, carried, placed or named. No bar moved.
+WHAT THE DRAW AND THE UNCHANGED TOOL SAID (bash draw.sh film ...; 693 s; python3 t2_dots17.py on the film's records):
+ the film's log says at all four ticks "the page asked GL for no multisample store": the film is drawn with ONE sample a px, not four.
+ So t2_dots17.py's four samples are the wrong laying for the film, and its lists say so: they differ from the still's at 267 px (turned)
+ and 173 px (true) of about 17,500. I did not know the film asks for no samples when I wrote film.words.txt: my miss.
+ With one sample at the px' middle there is no side to turn to: the turned place IS the middle. So the cause read under line 4 cannot
+ reach the film's rows. That much follows from the log's line alone.
+THE READ: t2_film23.py = t2_dots17.py with one thing changed, named: one sample at the px' middle in place of four. On the film's
+ records (the base's film 1b847a62), at each tick: the read's list against the still's own list of px where the piece shows.
+WHAT IT MAY SAY, written before: if my laying holds for the film, the two lists differ at a handful of px (the rough's did at 1 of
+ 15,995 on four samples); then line 3's px are on the files, truly seen, and no GL's sampling is in them. If they differ at many px,
+ my laying does not hold for the film and I say so; nothing is then said of line 3.
+ The tool prints a "turned" and a "true" read; here they are one and the same read. Its "part the same" counts and its last "THE BAR"
+ lines are dots17's and say nothing here.
