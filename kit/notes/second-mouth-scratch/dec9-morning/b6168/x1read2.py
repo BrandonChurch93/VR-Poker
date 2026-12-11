@@ -11,7 +11,7 @@ for part in body.split(' | '):
     rows.append((g, y, int(x0), int(x1), float(l) / float(mi), float(r) / float(mi)))
     print('G over R %s, Y %s: row x %s to %s; left sixth over middle third %.3f; right sixth over middle third %.3f' % (g, y, x0, x1, float(l) / float(mi), float(r) / float(mi)))
 print('rules read', len(rows))
-print('left: least %.3f greatest %.3f; right: least %.3f greatest %.3f' % (min(r[4] for r in rows), max(r[4] for r in rows), min(r[5] for r in rows), max(r[5] for r in rows))
+print('left: least %.3f greatest %.3f; right: least %.3f greatest %.3f' % (min(r[4] for r in rows), max(r[4] for r in rows), min(r[5] for r in rows), max(r[5] for r in rows)))
 same = [r for r in rows if r[2] == 96 and r[3] in (213, 214)]
 print('the rules whose row keeps its ends at x 96 and x 213 or 214: %d; left %.3f to %.3f; right %.3f to %.3f' % (len(same), min(r[4] for r in same), max(r[4] for r in same), min(r[5] for r in same), max(r[5] for r in same)))
 print('my bars paper: left no less than 0.910 and no more than 0.980; right no less than 0.691 and no more than 0.750 (0.712 by four rules)')
