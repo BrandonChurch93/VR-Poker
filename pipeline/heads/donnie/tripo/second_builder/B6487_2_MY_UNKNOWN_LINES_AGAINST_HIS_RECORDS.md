@@ -352,3 +352,32 @@ STATED, from no read:
   film that is not 2da45963, of a raw film that is not ecafd11e.
 - F4b: each counts a dark run over the tooth tops that is not 0.
 If F4b holds, No. 4's cell is a wrong word of mine (42).
+
+## No. 4: the records opened by key (3:59 PM MT). Wrong word 42, mine
+
+By file, no run, no draw.
+- F4a FELL: the two dark_run_over_the_teeth_fitted_pair_film_
+  laugh records are not his. Each has 2 commits, both after
+  2c1ff4ebe (966da21ff, c42552d1e, Dec 8): they are MY OWN, kept
+  in his folder. Of the 40 names with join or fitted in them, by
+  first commit (tool): 11 his, 29 mine.
+- F4b HELD, but on my own record: fitted film 2bce7072 (the
+  join's fit of film c79d6710, STATED by my FINDS_ON_THE_PAIR.md
+  of Dec 8), the laugh's peak from the seat, 128 columns over the
+  upper teeth: the band 135 px (125 on the mouth's piece 4, 10 on
+  piece 5); dark px above the band, on the head's skin, 449 (gl)
+  and 444 (ss). FITTED; the film is c79d6710, NOT the standing
+  ecafd11e. Nothing MET, nothing placed.
+- No. 4's cell on HIS records holds for film: his 11 names hold
+  line records of the fitted ROUGH and of rough trials only
+  (line_px_on_the_join_by_part, _painted_parts, line_above_the_
+  tooth_tops_trial_c10, upper_row_under_the_lip_trials_m0_m15).
+- WRONG WORD 42, mine: the table "what my own records say", No.
+  4, says "every line and band record of mine is of a head NOT
+  FITTED". My own two records above are of a fitted film. The
+  same miss a third time today: I did not seek my own records.
+  What stays UNKNOWN: the band and the run on the fit of the
+  STANDING film (2da45963); it takes a draw, not made.
+- The lesson, added to the state: seek by NAME as well as by
+  sha256, and my own older records in his folder as well as his.
+Forecasts in all: 96 cells, 37 not held, 2 not judged.

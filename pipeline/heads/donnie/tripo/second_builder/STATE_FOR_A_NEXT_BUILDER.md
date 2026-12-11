@@ -1932,3 +1932,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   The dark line's 6 px on the head's skin (fitted rough 6d6ee6fb)
   are dark by the light, by his record. Forecasts 94 cells, 36
   not held. Nothing built, named, offered or laid.
+- 3:59 PM MT Dec 11: mail sent 3:56 PM (148 words). After it, wrong word
+  42: my own Dec 8 records in HIS folder hold the band (135 px)
+  and the dark run (449, 444 px on the skin) on fitted film
+  2bce7072 (fit of c79d6710); I had written none of mine was of a
+  fitted head. LESSON: seek records by NAME as well as by sha256
+  (a record of an older file is not found by the standing file's
+  sha), and my own older records in his folder (files first
+  committed after 2c1ff4ebe are mine: 29 of the 40 names with
+  join or fitted). Forecasts 96 cells, 37 not held. Next mail
+  about 4:21 PM. Nothing built, named, offered or laid.

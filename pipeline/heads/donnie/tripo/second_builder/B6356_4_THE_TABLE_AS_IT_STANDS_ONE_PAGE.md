@@ -273,6 +273,14 @@ points to a block at its foot. Nothing is built.
     READ. In B6487_2's paper.
 58. Added 3:55 PM MT: forecasts in all 94 cells, 36 not held, 2 not judged.
 
+59. Added 3:59 PM MT, WRONG WORD 42, mine: I wrote that every line and
+    band record of mine is of a head NOT FITTED. My own records of
+    Dec 8 in his folder (dark_run_over_the_teeth_fitted_pair_film_
+    laugh_gl and _ss) are of fitted film 2bce7072, the fit of
+    c79d6710: the band 135 px on the fit's pieces, 449 and 444 dark
+    px above it on the head's skin. On the fit of the standing film:
+    UNKNOWN still. Forecasts 96 cells, 37 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
