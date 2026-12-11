@@ -285,3 +285,19 @@ for the 6 px on my skin: the light, not the colour. Which lamp,
 and whether a shape's normal is in it: not in the record.
 The pieces are not mine. Nothing mended, nothing moved.
 Forecasts in all: 91 cells, 35 not held, 2 not judged.
+
+## No. 15: FORECAST before the eyes' record is opened by key (3:54 PM MT)
+
+Next, by file, no run, no draw: his
+eye_ring_and_middle_at_the_copys_size.json (rows B3247 (3), (4))
+opened by key; whose cells they are checked by git log and
+against the file at 2c1ff4ebe.
+STATED, from no read:
+- F15a: the eye's dark size (darkPxOfTheBox) reads under the
+  copy's count less the band in all 8 cells (2 tiers, 2 drawers,
+  2 eyes): under 459 for the picture's left eye, under 465 for
+  the right.
+- F15b: the record holds no count that parts the ball's px from
+  a lid's.
+- F15c: the film cells bear my re-read's head name ecafd11e; the
+  rough cells are his, unchanged.
