@@ -14,3 +14,5 @@ chain trial_chain_3_the_mouth_on_the_page.sh sha256 6eba62c7ef8a6cd8 on x5 start
 chain trial_chain_3_the_mouth_on_the_page.sh exit 0 end 9:35:53 AM MT; clone differs 0
 chain trial_chain_8_the_fitted_pair.sh sha256 0613f921dfe68aa7 on x5 start 9:37:32 AM MT
 chain trial_chain_8_the_fitted_pair.sh exit 0 end 9:57:09 AM MT; clone differs 0
+chain trial_chain_4_the_chin.sh sha256 1a516a558aac7d17 on x5 start 9:58:18 AM MT
+chain trial_chain_4_the_chin.sh exit 0 end 9:59:52 AM MT; clone differs 0

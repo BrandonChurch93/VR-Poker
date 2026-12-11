@@ -1036,3 +1036,4 @@ and x5/unit_by_value/x5_kinds_read_by_chain_8.json. Cost 1,186 s (forecast about
   both 5), 0 passed now. Of the 190 passed there: 139 passed now, 19 red by value now (the 19 above), 32 unread now.
 - THE 4 ROWS, RED THERE, THAT THIS CHAIN READ, each red by value as there: the lips' skin beside the mouth corners at the hold stands
   open by no more than 0.6 mm (B4327 (4)) 2; mouth corners at the laugh's hold, no dark px of the mouth's piece (B4220 (5)) 2.
+| 1272, 4 rough, the chin (9:58 to 10:00 AM; a later line of the table CHAIN BY CHAIN) | 103 s (the film's took 665 s) | 149 | 159 | 54 | 18 by cut names (chain 8's) | NECK STEP LEFT OUT |
