@@ -1,0 +1,12 @@
+Line 4, the far dots, rough, wr2 89529eaa: the thin triangles under the dots, on paper. Written at 8:33:33 PM MT Dec 10, before any number of it.
+A print with no bar. No make, no draw. Nothing carried, placed or named. No road is named.
+WHAT IS READ (t2_dots10.py, t2_dots.py's laying): for each triangle that dots9.out names under a dot or under a px foretold
+(lower teeth 224, 225 at tick 40; piece 11810, 11812 at tick 71; 11739, 11590 at tick 100; 11837, 11838, 11590 at tick 125):
+ its sides and least height in the world as posed (mm); its sides and least height on the page (px); how far its face stands from
+ edge-on to the eye (degrees: 0 = edge-on, 90 = full face); its part.
+WHY: a triangle thin on the page may be thin in the file (a sliver, a thing of the file's make) or a full triangle seen edge-on
+(any closed shape shows some faces edge-on to any eye; no make takes that away). The print says which.
+WHOSE, by the files' own lines (MEASURED by reading /tmp/l18/tool at wr2's commit b312d975):
+ make_piece.py lays the teeth (parts 1, 2), tongue (3), gums (4) and hollow (5): the first mouth's builder's (B5957 (5)).
+ teeth_nodes.py takes the triangles all of part 1 or all of part 2 out of the head's draw into the draws teeth_upper, teeth_lower,
+ shape unchanged: mine. fit_mouth.py lays the piece into the head by fit/donnie.json's knobs: mine.
