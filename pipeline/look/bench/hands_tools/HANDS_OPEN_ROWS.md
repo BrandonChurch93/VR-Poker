@@ -434,3 +434,12 @@ measured again for this page.
   row read; on the inner ends ours reads as on the middles (top 1.20 to 1.41 of the cloth beside the row, gaps 1.00
   to 1.31, 18 of 18 rows), the copies' 24 rows top 0.91 to 1.32 and gaps 0.68 to 1.23 (3 of 24 at 1.00 or more).
   Red by name under "the row as the median along a stretch"; no bar; no build.
+
+## Added 19:41 MT (no row above is taken away)
+
+- A MEND (THREAD_OWN_LINE_READ.md): the split of a row into thread and gap by red less blue falls with the light,
+  and the copies' cuffs' light changes 0.32 to 0.75 along a stretch (ours 0.55 to 0.98). The copies' "gaps 0.72 to
+  0.89" (7:31 PM) and "0.68 to 1.23", "thread's share 0.35 to 0.69", "thread over its gaps 1.08 to 2.26" are
+  withdrawn. Column by column over the cloth beside it: the darkest tenth of a row's columns is 0.53 to 0.81 on all
+  24 of the copies' rows and 0.87 to 1.19 on all 18 of ours; the median 0.91 to 1.29 against 1.22 to 1.47. Red by
+  name under "the row as the median along a stretch"; no bar; no build.

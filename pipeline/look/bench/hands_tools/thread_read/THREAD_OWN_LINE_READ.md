@@ -246,3 +246,52 @@ sides), since the recorded cuff luma of an end third is taken partly in shade (t
 - The copies' rows are read as walked from the hem, for no geometry of theirs is known: where a row of theirs runs
   askew of the hem on an end third, the walk mixes thread and cloth, and the spread above holds that too. UNKNOWN by
   how much.
+
+## A MEND of the split along a row: the light taken out column by column, added 19:41 MT (row_runs.py, row_lit.py)
+
+**What was wrong.** row_along.py (7:31 PM) and row_ends.py (the section above) call a column of a row "thread" where
+its red less blue lies over the middle of the row's 10th and 90th percentiles, and "gap" elsewhere. Red less blue is
+a difference: it falls with the light. Read by runs (`row_runs.py`, print `t_row_runs.txt`), the copies' "gaps" by
+that split lie in a few long unbroken stretches (to 50 px, where ours' are 2 to 3 px at a beat of 6.5 to 9 px): the
+part of the cuff in less light, not the spaces between stitches.
+
+The light along a stretch (the cloth's luma beside the row, column by column, 9 px mean, least over greatest):
+the copies 0.32 to 0.75; ours 0.55 to 0.98.
+
+**So these numbers are WITHDRAWN for the copies** (ours' stand as measures of that split, the light on ours being
+nearer even): "in the gaps 0.72 to 0.89" and "pale on 0.30 to 0.43 of the length" (7:31 PM); "luma in the gaps 0.68 to
+1.23", "the thread's share 0.35 to 0.69" and "the thread over its gaps 1.08 to 2.26" (the section above). The words
+"the copies hold dark between their stitches" do not follow from them.
+
+**The mended measure** (`row_lit.py`, print `t_row_lit.txt`; row_own.py's dump now holds, column by column, the cloth
+beside the row on the side away from the hem, since on the hem's side that band reaches the copies' pale rim; its
+three prints are the recorded ones again, 0 lines differ). Each column of a row over the cloth IN THE SAME COLUMN:
+
+| luma along the row's top line | the copies, 24 rows | ours, 18 rows |
+|---|---|---|
+| the median | 0.91 to 1.29; 1 of 24 at 1.22 or more | 1.22 to 1.47 (rough 1.22 to 1.32, film 1.31 to 1.47); 5 of 18 at 1.29 or less |
+| the darkest tenth of the columns | 0.53 to 0.81 | 0.87 to 1.19 |
+| that tenth over the median | 0.50 to 0.73; 22 of 24 under 0.69 | 0.69 to 0.88; 15 of 18 over 0.73 |
+| columns under 0.85 of the median | 0.21 to 0.40 of the length, in dips of 1.0 to 5.5 px | 0.00 to 0.34, in dips of 1.0 to 3.0 px |
+
+- Thread by colour with the light out (the row's reddest less the cloth's, over the cloth's luma, more than half its
+  own 90th percentile): the copies 0.47 to 1.00 of the length, 3 rows of 24 with no gap inside and 11 with four or
+  more; ours 0.66 to 0.92, 15 of 18 with four gaps or more, thread runs 5 to 8 px and gaps 1 to 3 px. The two splits
+  agree on 0.36 to 0.87 of the columns on the copies and 0.67 to 0.95 on ours.
+- The beat along the row (the first peak of the luma's likeness to itself, 0.30 or more): found on 6 of the copies'
+  24 rows (five of H5's six at 6 to 7 px = 0.0207 to 0.0241 W; one of H3's at 4 px = 0.0127 W; none on H4) and on 6
+  of ours' 18 (6 to 10 px = 0.0267 to 0.0444 W).
+
+**What stands and what does not.**
+- Stands, on the mended measure: the copies' rows hold dark columns along them and ours' hardly do: the darkest
+  tenth lies at 0.53 to 0.81 of the cloth beside it on every one of the copies' 24 rows and at 0.87 to 1.19 on every
+  one of ours' 18. No row of the one set lies inside the other.
+- Stands nearly: the top's median (0.91 to 1.29 by column; it was 0.91 to 1.32 over the stretch's cloth). Ours'
+  film rows lie wholly over the copies' (1.31 against 1.29), ours' rough rows partly inside.
+- Does not stand: that those dark columns are "gaps where the thread is not" on the copies. With the light out the
+  colour stays the thread's over most of each of the copies' rows; the dark columns are dark thread as well as cloth.
+- H4's two rows read as cloth for 5 to 40 px at a stretch's ends on the mended split too. UNKNOWN whether the row is
+  covered there or the hem's walked line leaves it.
+
+UNKNOWN: a stitch's length on H3 and H4 (no beat found but on one row); whether the copies' dark columns are the
+thread dipping into the cloth, shade from a fold, or paint; frames 833 and 1500; a tracked hand.
