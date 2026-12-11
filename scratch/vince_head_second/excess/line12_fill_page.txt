@@ -1,0 +1,67 @@
+line12_fill_page.txt -- ONE PAGE ON PAPER (the lead's B6065 (7)), written 11:22:10 PM MT, Thursday December 10, by /root/vince_head_second.
+Line 12 carried by the fill alone at K 0.25, with every bar it leaves NOT MET named beside it, and what a placing of it would cost.
+No make, no draw, no test and no placing was made for this page; every number is from the kept records of the trial W5 (print
+not_met_table.w5.print.txt and the json records beside it) and is MEASURED there unless said RECKONED or UNKNOWN. I choose no way and offer none.
+No word on how a still reads to the eye. Nothing of it goes to the joiner or the faces' owner.
+
+1. WHAT IT IS. One factor more on the fill of Vince's head alone, in line 1504 of the light's file src/world/lights.ts (the product
+   hfShadow x hfFelt x hfDownCap x hfPitchCap x hfMouthOut), by a string that is empty for Sal and Donnie:
+     x (1.0 - 0.25 x smoothstep(-0.10, -0.70, hfN.y) x (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - c) / r))))
+     c = (0.0, -0.1028, 0.0580), r = (0.0340, 0.0062, 0.0160): the band over the lips' line, in the head's rest frame (note 4 to part_fall_paper).
+   downCap 0.42, the mouth's box and the grade's keep stay as they are. No head file changes: the placed pair stays 85a2bb58.
+
+2. WHAT IT READ (rung k25 of W5; the placed heads given to the page; preset hand.before-draw; seat 1; 1280 x 720 for the lines, 960 x 540 for the row).
+   LINE 12, MET on both tiers:   film  R1 0.536 against no less than 0.51 (margin 0.026); R2 14.5 against no more than 20 (margin 5.5)
+                                 rough R1 0.554 (margin 0.044); R2 19.6 against no more than 20 (margin 0.4)
+      (as the page stands: film R1 0.434, rough R1 0.467, NOT MET). The tool of record prints R2 as a whole number (14 and 20); the
+      record beside it holds 14.5 and 19.6. Report 299 said "R2 20, margin 0" on rough from the print: the margin is 0.4 by the record.
+      The ladder beside it: K 0.15 film R1 0.493 NOT MET, rough 0.521; K 0.35 film 0.576, R2 16.4; rough 0.597, R2 19.6.
+   THE LIGHT'S ROW B4816 (its own code and limits), all eight MET on both tiers: faceRedPx at rest 168 rough, 169 film (as the page stands);
+      at f11 110 rough, 137 film (107 and 136 as the page stands); lipsRG film 1.4309 against 1.5451 (margin 0.1142) and 1.4616 against
+      1.5529 (margin 0.0913); rough 1.3614 against 1.5450 and 1.3550 against 1.5445; mouthRedPx and lidMaxRG as the page stands.
+   CONTROLS: with K 0 every still 0 px from the kept stills; one shader text differs on each tier and it is Vince's (of 111 rough, 158 film);
+      0 px differ outside the seat box; 0 px differ in the close still's rows y 382..437 and y 486..613.
+   WHERE THE PX MOVE: seat still 107 px rough (x 627..658, y 362..366) and 103 px film (x 627..658, y 363..366), greatest difference 18 levels;
+      close still 3,567 px rough (x 503..698, y 449..474) and 3,117 px film (x 502..699, y 450..474), greatest 19 levels.
+   MY TWO COUNTS on the close still stay where the page stands, each with a margin of 0: box_dark 28 rough, 0 film; box_red 60 rough, 36 film.
+
+3. EVERY BAR IT LEAVES NOT MET, BY NAME (rung k25, both tiers unless said):
+   LINE 11: U1 25 columns with no upper lip, against no more than 4.            NOT MET (exactly as the page stands)
+            U2 0.0 against 2.0 to 4.0.                                           NOT MET (as the page stands)
+            U3 11 columns of the middle 11 with none, middle 0.0.                NOT MET (as the page stands)
+            U4 rough: middle 1.0, greatest 10 against no more than 9.            NOT MET (as the page stands)
+            U4 film: middle 1.0, greatest 9: MET at this rung, the greatest with a margin of 0 (the page as it stands reads middle 1.5, NOT MET).
+   So line 11 stays NOT MET for the placed pair; what would change is line 12 alone, and it would hold under THIS light's file with the
+   new factor in it, not by the head.
+   AND EVERY ROW THE FILL DOES NOT TOUCH stays as the table has it: line 9 for the placed pair (a side of the band over 90 degrees at the
+   laugh; a head's mesh, no rung changes it); lines 1 to 5, 7, 8, 10, 13, 14, 16, 19 to 25; P2; E3; G1 to G4; A9 (c).
+   What stands between line 11 and the row's limit is the lead's to rule (B6065 (6)); this page says nothing on it and moves neither.
+
+4. WHAT A PLACING WOULD COST.
+   a. A LINE OF THE LIGHT'S FILE. The file is the light's (it was /root/world_light_m193's, STATED by the lead's brief); the light has no
+      builder at work tonight (STATED by the lead, B6024 (2)) and no line of it changes on any branch without a ruling (B6037 (5)). In the
+      trial the change is one string in line 1504 (the line grows from 1,525 to 1,724 characters); in the form of note 4 it is that string
+      built from two new fields in Vince's entry (lines 141 to 156), so also the entry's type: which line holds that type is UNKNOWN (not read).
+   b. THE CACHE KEY. Line 1364 builds the key of Vince's shader from his name and marks ("|vb1", "|vm3" and others); the new factor's
+      numbers would stand in the text and not in the key. RECKONED from reading that line: as a fixed factor it needs no new mark; if it is
+      to be switched at run time as his mouth's box is, it needs a mark of its own, and world.vince.mouth-switch reads the key's "|vm3".
+   c. THE LIGHT'S OWN TESTS: NOT RUN, by name (K7, B6065 (4)): world.vince.mouthbox, world.vince.crease-seam as a test, world.vince.left-balance,
+      world.vince.mouth-inside, world.vince.mouth-switch, world.skin.grade. Whether each holds with the factor is UNKNOWN. The row B4816 was
+      read by its own code with the placed heads (2. above), not as the test runs it: on film the export's own head is another blob than
+      the placed one, and the row's numbers with THAT head and the factor are UNKNOWN. In the export 30 test files name lights.ts and 21
+      test files carry "vince" in their name (MEASURED by a count of names; none opened for this page beyond the three that hold the words
+      hfMouthOut, hfDownCap or "|vm3"); which of them read px in the band that moves is UNKNOWN. The disk and time of a whole run: UNKNOWN.
+   d. WHAT WAS NOT READ AT ALL: any face but rest (the lines) and rest with D2.r04 f11 (the row); the laugh (the band rides the head's rest
+      frame, so the factor stays on the upper lip's downward faces when the mouth opens: its px there UNKNOWN); any preset but
+      hand.before-draw; any seat or camera but seat 1's two; any tier but rough and film; the frame's time with one more factor in Vince's
+      shader (his text grows from 85,820 to 85,988 characters on rough); K over 0.35.
+   e. NO READING BY EYE. No gate of mine and no blind sheet was made of the rung's stills. One sheet costs one PNG through the clerk.
+   f. THE THIN MARGIN. Rough R2 19.6 against 20 (margin 0.4) at K 0.25 and at K 0.35; 18.6 at K 0.15 and 18.2 as the page stands. Film R1
+      crosses its bar between K 0.15 (0.493) and K 0.25 (0.536). So the room for K is bounded on both sides by what was read: no rung under
+      0.25 carries film, and rough R2 has 0.4 left.
+   g. BYTES AND DISK. No head file: the film file stays 9,989,532 B against 10,000,000 B (spare 10,468 B), and no byte goes to
+      public/assets/men. The light's file grows by about 200 B in the trial's form (99,584 B now in the export). Root now 1,673 MB.
+   h. WHO IS TOLD. Nothing of it has gone to the joiner or the faces' owner (B5959 (5), B6024 (2)). A placing would be the lead's to name.
+
+5. WHAT IT BUYS, in one line: of the two lines that stand NOT MET by name for the placed pair under this light (W1), line 12 would read
+   inside its bars on both tiers and line 11 would stand exactly as it does, with the light's row untouched.
