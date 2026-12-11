@@ -1,0 +1,32 @@
+line9_msaa_words.txt -- words and a forecast, written 12:26:46 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the tool exists and
+before any of its numbers is read. The third read on line 9 under B6074 (9). By files and kept stills alone: no make, no draw, no test, no
+bar. It rules nothing and rewords nothing; line 9, A9 (c) and addendum O stand as written.
+
+WHAT IS KNOWN BEFORE IT (line9_changed_note1.txt): the make "rough fold point" changes no triangle but the four's two; the px that differ
+beside the four (15, 14, 4, 2 on close rest, close laugh, seat rest, seat laugh) lie 0.01 to 0.38 px outside them; and the tree that drew
+the stills (a47f466e) sets 4 samples a px on the rough tier ("4x hardware MSAA"), not one as I had written.
+
+THE QUESTION. Are the px beside the four the px whose MIDDLE lies outside the four triangles while one or more of their 4 sample places
+lie inside?
+
+THE SAMPLE PLACES are the hardware's and stand in no file of the tree: which pattern this machine's drawer used is UNKNOWN and stays so.
+Two patterns are tested, offsets from the px's middle in the picture (x to the right, y down):
+ pattern A: (-0.125, -0.375), (+0.375, -0.125), (-0.375, +0.125), (+0.125, +0.375)  -- the common rotated grid of 4, STATED by me from
+            memory and read in no file here;
+ pattern B: A turned upside down: (-0.125, +0.375), (+0.375, +0.125), (-0.375, -0.125), (+0.125, -0.375).
+
+THE READ (one tool, line9_msaa_read.py, one process under the cap): the placed rough, the poses, the cameras, the stills and "in the four"
+exactly as in line9_changed_read.py (the placed file's px by the formula; addendum O's four triangles). For each of the four stills and each
+pattern: the px with 4, 3, 2, 1 and 0 sample places inside the four; RIM = the px whose middle lies outside the four and that hold 1 or
+more places inside; of the px that differ beside the four: in RIM and not in RIM (each of those listed with its px); of RIM: the px that do
+not differ, by their count of places inside. The control: px that differ and beside the four as addendum O has them.
+
+FORECAST (written now):
+ G1. For at least one of the two patterns, on every one of the four stills, every px that differs beside the four lies in RIM (0 not in RIM).
+ G2. Under that pattern, of RIM's px on each close still more than half differ. (A px of RIM may hold the same colour in both stills and
+     so not differ; I forecast that to be the smaller part.)
+ G3. Both patterns take in the row y 480, x 579 to 588 of the close rest (both hold a place 0.375 under the middle); they part on other px.
+ WHAT IT WOULD SAY: if G1 holds, the px beside the four hold sample places inside the four under that pattern, MEASURED; that this pattern
+ is the drawer's own stays UNKNOWN (not read from the machine); addendum O's "why" would then be RECKONED as the 4 samples a px, and the
+ moves it found as the mean lean of those places, not an offset of the print or of the picture. If G1 fails on both patterns, the UNKNOWN
+ stands and I say so.
