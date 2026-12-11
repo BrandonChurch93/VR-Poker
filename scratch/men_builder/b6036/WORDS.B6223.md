@@ -51,3 +51,24 @@ the sheet is kept but named NOT THE READ'S START, and I draw no second without t
   found by name (then the crop is of the arm alone, widened, and the sheet says so).
 
 No build, no mend, nothing named or offered; no bar reworded, no pin set; f0ce806f clean after.
+
+## The first drawing as read, and ONE second drawing: its words before it (added 6:48 AM MT)
+
+The first drawing ended 6:46:40 AM MT (Node 5 s, the page 175 s; disk 1,882 MB throughout). MEASURED:
+- SAMENESS MET: the right wrist's move is the same to 0.01 mm on all 20 drawn steps, Node and page; Node's own
+  number for drawn step 3 after the cut is 61.19 mm (the read's 61.2).
+- MISSES OF THE SHEET, mine: (a) the crop cut his glass at its right edge: the table draws every glass as one thing
+  named "every glass", so no glass of his was found by name (a red I forecast) and the crop was of the arm alone;
+  (b) the row with no cut calls his rest "sip step 43" to "49": sip.2 has 43 steps, 0 to 42, so the cut my read
+  names is one step before the sip's own last, and the seven drawings after are his rest, not the sip;
+  (c) the sheet is 8942 x 2174, 14.7 MB against my forecast of under 6 MB; (d) one file the page asked for came
+  back 404 and the run did not say which.
+- The first sheet is NOT kept: it lies in /dev/shm and is written over.
+THE SECOND DRAWING, one, and no third without the lead's word: the SAME sequence (seq.ts.txt is not touched),
+so the 20 numbers must come out the same to 0.01 mm or I say so. Changed, the sheet alone: his glass taken by its
+points (the glasses' point nearest his right hand at rest and every point within 0.11 m of it across the table);
+the crop's margin 30 px; the whole frames under the crops at 0.6 of the width; the row with no cut draws its
+three last steps and one drawing of his rest, and writes the six after as numbers; the labels say "after the
+sip's last step"; the run names the file that came back 404.
+FORECAST: the 20 numbers the same; the glass whole inside the crop; the sheet 9 to 13 MB (so my 6 MB stays a
+miss); 120 to 160 s; lowest free disk 1,865 MB or over once the sheet's blob is in .git.

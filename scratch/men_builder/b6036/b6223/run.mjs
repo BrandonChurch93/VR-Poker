@@ -13,6 +13,8 @@ console.log(`server up ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 const { page, consoleLines, close } = await launch({ width: 2720, height: 1530 });
 const bad = [];
 page.on("response", (r) => { if (r.status() >= 400) bad.push(`${r.status()} ${r.url()}`); });
+page.on("console", (m) => { if (m.type() === "error") bad.push(`console error at ${m.location().url}: ${m.text().slice(0, 120)}`); });
+page.on("requestfailed", (r) => bad.push(`failed ${r.url()}`));
 let code = 0;
 try {
   await page.goto("http://127.0.0.1:5199/src/scenes/vince/built/zz_b6223.html", { timeout: 120000 });
@@ -28,7 +30,7 @@ try {
     console.log(`B6223P table drawn from | ${r.tableWorld}`);
     console.log(`B6223P glass | ${r.glass} | names: ${r.glassNames.join("; ")}`);
     console.log(`B6223P crop | ${r.crop} | arm points ${r.armPoints} | sheet ${r.sheetSize}, ${(Buffer.from(got.sheet.split(",")[1], "base64").length / 1e6).toFixed(2)} MB`);
-    for (const f of r.rows) console.log(`B6223P ${f.row} | ${f.tag} | ${f.now} | R ${f.mm === null ? "-" : f.mm.toFixed(2)} mm | ${f.px === null ? "-" : f.px.toFixed(2)} px | at ${f.at[0].toFixed(1)} ${f.at[1].toFixed(1)} | ${f.kept ? "kept" : "ref"}`);
+    for (const f of r.rows) console.log(`B6223P ${f.row} | ${f.tag} | ${f.now} | R ${f.mm === null ? "-" : f.mm.toFixed(2)} mm | ${f.px === null ? "-" : f.px.toFixed(2)} px | at ${f.at[0].toFixed(1)} ${f.at[1].toFixed(1)} | ${f.kept ? (f.drawn ? "drawn" : "counted, not drawn") : "ref"}`);
   }
 } catch (e) { code = 1; console.log(`RUN ERROR ${e.message}`); }
 for (const l of consoleLines.filter((l) => /^(error|pageerror|warning)/.test(l)).slice(0, 25)) console.log(`  page ${l.slice(0, 300)}`);

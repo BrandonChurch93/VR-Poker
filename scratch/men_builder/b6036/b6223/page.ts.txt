@@ -123,8 +123,26 @@ const run = async (): Promise<void> => {
     for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) seen = false;
     glasses.push({ name: o.name, o, d: o.getWorldPosition(new THREE.Vector3()).distanceTo(restR), seen });
   });
-  const mine = glasses.filter((g) => g.seen && /vince/i.test(g.name)).sort((a, b) => a.d - b.d)[0] ?? glasses.filter((g) => g.seen && g.d < 0.7).sort((a, b) => a.d - b.d)[0] ?? null;
-  out.glass = mine ? `${mine.name}, ${mine.d.toFixed(2)} m from his right hand at rest` : "NOT FOUND by name";
+  // B6223, second drawing: the table draws every glass as one thing, so his is taken by its points: the glasses' point
+  // nearest his right hand at rest, and every point of theirs within 0.11 m of it across the table.
+  const pts: THREE.Vector3[] = [];
+  const mI = new THREE.Matrix4();
+  for (const gl of glasses) if (gl.seen) gl.o.traverse((o) => {
+    const mesh = o as THREE.InstancedMesh;
+    const pos = (mesh as any).isMesh ? mesh.geometry?.getAttribute("position") : null;
+    if (!pos) return;
+    const n = (mesh as any).isInstancedMesh ? mesh.count : 1;
+    for (let i = 0; i < n; i++) {
+      const m = mesh.matrixWorld.clone();
+      if ((mesh as any).isInstancedMesh) { mesh.getMatrixAt(i, mI); m.multiply(mI); }
+      for (let k = 0; k < pos.count; k++) pts.push(new THREE.Vector3().fromBufferAttribute(pos as THREE.BufferAttribute, k).applyMatrix4(m));
+    }
+  });
+  let near: THREE.Vector3 | null = null;
+  for (const p of pts) if (!near || p.distanceTo(restR) < near.distanceTo(restR)) near = p;
+  const glassPts = near ? pts.filter((p) => Math.hypot(p.x - near!.x, p.z - near!.z) < 0.11) : [];
+  const mine = glassPts.length > 0;
+  out.glass = near ? `taken by its points: ${glassPts.length} of the glasses' ${pts.length} points within 0.11 m across the table of the one nearest his right hand at rest (${near.distanceTo(restR).toFixed(2)} m from it)` : "NOT FOUND: the glasses hold no points";
   out.glassNames = glasses.slice(0, 14).map((g) => `${g.name}${g.seen ? "" : " (not shown)"} ${g.d.toFixed(2)} m`);
 
   const arm: THREE.Object3D[] = [];
@@ -144,29 +162,31 @@ const run = async (): Promise<void> => {
     const p = px(cur.R);
     const was = prev[r];
     let canvas: HTMLCanvasElement | null = null;
-    if (kept) {
+    const drawnHere = kept && !(r === "whole" && frames.filter((f) => f.row === "whole" && f.kept).length >= 4);
+    if (drawnHere) {
       renderer.render(scene, camera);
       canvas = document.createElement("canvas");
       canvas.width = W; canvas.height = H;
       canvas.getContext("2d")!.drawImage(renderer.domElement, 0, 0);
       for (const o of arm) grow(px(o.getWorldPosition(new THREE.Vector3())));
-      if (mine) { const b3 = new THREE.Box3().setFromObject(mine.o); for (const x of [b3.min.x, b3.max.x]) for (const y of [b3.min.y, b3.max.y]) for (const z of [b3.min.z, b3.max.z]) grow(px(new THREE.Vector3(x, y, z))); }
+      if (mine) for (const p of glassPts) grow(px(p));
     }
     frames.push({ row: r, tag, now: `${n.name} step ${n.step} ${n.as}${n.mix !== undefined && n.mix < 1 ? ` mix ${Number(n.mix).toFixed(2)}` : ""}`, mm: was ? was.w.distanceTo(cur.R) * 1000 : null, px: was ? Math.hypot(p[0] - was.p[0], p[1] - was.p[1]) : null, at: p, canvas, kept });
     prev[r] = { w: cur.R.clone(), p };
   });
 
   // the sheet
-  const PADC = 50;
+  const PADC = 30;
   const cx0 = Math.max(0, Math.floor(box.x0 - PADC)), cy0 = Math.max(0, Math.floor(box.y0 - PADC));
   const cw = Math.min(W, Math.ceil(box.x1 + PADC)) - cx0, ch = Math.min(H, Math.ceil(box.y1 + PADC)) - cy0;
   out.crop = `x ${cx0} y ${cy0}, ${cw} x ${ch} px of ${W} x ${H}`;
   const cellW = Math.max(cw, 420), GAP = 16, PAD = 24, LAB = 30, TITLE = 44;
-  const wholeH = Math.round((cellW * H) / W);
+  const wholeW = Math.round(cellW * 0.6);
+  const wholeH = Math.round((wholeW * H) / W);
   const cols = 10;
   const titleLines = [
     `Vince, rough, from the seat (view ${best}, ${W} x ${H}), tree f0ce806f: ${name.split(".").slice(-2).join(".")} cut after its step ${LAST} by call.2 (the clip call.3), the shoulders' yaw at rest 0.`,
-    `Row 1: the cut, his right arm and glass at drawn size (1 px of the frame = 1 px here). Row 2: each one's whole frame, scaled, the crop outlined. Row 3: the same sip with no cut.`,
+    `Row 1: the cut, his right arm and glass at drawn size (1 px of the frame = 1 px here). Row 2: each one's whole frame, scaled, the crop outlined. Row 3: the same sip with no cut: its three last steps, then his rest.`,
     `Beside each: the right wrist's move (bone hand_R) from the drawn step before, in mm and in px of the frame. A scratch bench in software: the room, the table and Vince alone.`,
     `NOT the game's own frame (no Sal, no Donnie, no hands, no words). The emulator, NOT a headset. Nothing here says how it looks.`,
   ];
@@ -180,21 +200,34 @@ const run = async (): Promise<void> => {
   g.fillStyle = "#f0e6d8"; g.font = '30px "DejaVu Sans", Arial, sans-serif';
   titleLines.forEach((t, i) => g.fillText(t, PAD, PAD + i * TITLE));
   const drawRow = (r: string, y: number, withWhole: boolean): void => {
-    const list = frames.filter((f) => f.row === r && f.kept);
+    const all = frames.filter((f) => f.row === r && f.kept);
+    const list = all.filter((f) => f.canvas);
+    const sayTag = (f: Kept): string => { const m = /^sip step (\d+), no cut$/.exec(f.tag); return m && Number(m[1]) > row.steps - 1 ? `${Number(m[1]) - (row.steps - 1)} after the sip's last step (${row.steps - 1}), no cut` : f.tag; };
+    const rest = all.filter((f) => !f.canvas);
+    if (rest.length) {
+      const x = PAD + list.length * (cellW + GAP);
+      g.fillStyle = "#f0e6d8"; g.font = '26px "DejaVu Sans", Arial, sans-serif';
+      g.fillText(`The six drawn steps after, NOT DRAWN here (his rest, the hold): the right wrist's move in each`, x, y + 20);
+      rest.forEach((f, i) => { g.fillStyle = "#ffd27a"; g.fillText(`${sayTag(f)}: ${f.mm!.toFixed(1)} mm, ${f.px!.toFixed(1)} px`, x, y + 70 + i * 40); });
+      const cutMost = frames.filter((f) => f.row === "cut" && f.kept).reduce((a, f) => (f.mm! > a.mm! ? f : a));
+      const wholeMost = all.reduce((a, f) => (f.mm! > a.mm! ? f : a));
+      g.fillStyle = "#f0e6d8";
+      g.fillText(`The longest of the ten: with the cut ${cutMost.mm!.toFixed(1)} mm, ${cutMost.px!.toFixed(1)} px (${cutMost.tag}); with no cut ${wholeMost.mm!.toFixed(1)} mm, ${wholeMost.px!.toFixed(1)} px (${sayTag(wholeMost)}).`, x, y + 70 + rest.length * 40 + 30);
+    }
     list.forEach((f, i) => {
       const x = PAD + i * (cellW + GAP);
       g.drawImage(f.canvas!, cx0, cy0, cw, ch, x, y, cw, ch);
       g.fillStyle = "#f0e6d8"; g.font = '22px "DejaVu Sans", Arial, sans-serif';
-      g.fillText(f.tag, x, y + ch + 6);
+      g.fillText(sayTag(f), x, y + ch + 6);
       g.fillStyle = "#b8ac9c";
       g.fillText(f.now.replace(/^vince\.action\./, ""), x, y + ch + 6 + LAB);
       g.fillStyle = "#ffd27a"; g.font = 'bold 24px "DejaVu Sans", Arial, sans-serif';
       g.fillText(`R wrist ${f.mm!.toFixed(1)} mm, ${f.px!.toFixed(1)} px`, x, y + ch + 6 + 2 * LAB);
       if (withWhole) {
         const yy = y + rowH;
-        g.drawImage(f.canvas!, 0, 0, W, H, x, yy, cellW, wholeH);
+        g.drawImage(f.canvas!, 0, 0, W, H, x, yy, wholeW, wholeH);
         g.strokeStyle = "#ffd27a"; g.lineWidth = 2;
-        g.strokeRect(x + (cx0 * cellW) / W, yy + (cy0 * wholeH) / H, (cw * cellW) / W, (ch * wholeH) / H);
+        g.strokeRect(x + (cx0 * wholeW) / W, yy + (cy0 * wholeH) / H, (cw * wholeW) / W, (ch * wholeH) / H);
       }
     });
   };
@@ -202,7 +235,7 @@ const run = async (): Promise<void> => {
   drawRow("cut", y1, true);
   drawRow("whole", y1 + rowH + wholeH + 20, false);
   out.sheetSize = `${sheet.width} x ${sheet.height}`;
-  out.rows = frames.map((f) => ({ row: f.row, tag: f.tag, now: f.now, mm: f.mm, px: f.px, at: f.at, kept: f.kept }));
+  out.rows = frames.map((f) => ({ row: f.row, tag: f.tag, now: f.now, mm: f.mm, px: f.px, at: f.at, kept: f.kept, drawn: Boolean(f.canvas) }));
   out.sheet = sheet.toDataURL("image/png");
   out.done = true;
 };
