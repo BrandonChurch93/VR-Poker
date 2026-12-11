@@ -402,3 +402,20 @@ Forecast: 4 to 8 test files under tests/ name the draw forward or its numbers (C
 "drawn forward", cuffLip) or read the left cuff's cloth after the page has made the hand ready. At least one holds a number on the
 lip's place over the watch. None holds the distance between the cloth's rings behind the lip, or the twins' distance in the mesh.
 tests/hands.cuff-stitch.test.ts reads the sheet alone and not the mesh.
+
+## 22. The tests, by file, 00:34 MT (STATED by the files; no test run, none edited)
+
+Two test files name the draw forward or its numbers:
+- tests/hands.cuff.test.ts: "the cuff's lip does not dip" (round the arm the readied lip's place differs by no more than 5 mm, each
+  side and tier); "the cuff covers the watch at rest and through the night" (no point of the case, the face or the strap seen from
+  the eyes, at rest and at every 20th tick of hand.whole seed 1987); "the band rides back only when the watch is turned to the
+  eyes"; in the reading pose the face and 2 mm of the case clear of the cuff; from rest to the reading pose no skin under the band
+  outside the cloth.
+- tests/hands.cuff-button.test.ts: the button on the cloth 20 to 30 mm behind the cuff's edge and on the left 3 mm or more from the
+  watch's case; on the readied hand the button's top 2 mm or more over the cloth under it and its underside not floating; no point
+  of the readied cloth farther toward the fingers than CUFF.lipRestM and 2 mm.
+Six more make a hand ready and read places (forearm, sleeve-end, one-watch, upper-arm, camera-tips, web); 15 in all make a hand
+ready and name the cuff or the sleeve. tests/hands.cuff-stitch.test.ts, cuff-hem and sleeve-folds do not make a hand ready.
+Against the forecast: "4 to 8 files": 2 name the numbers (MISSED by the narrow count), 8 read places on a readied hand (held by the
+wide one). A number on the lip's place over the watch: held (5 mm round the arm; lipRestM less 2 mm). None holds the rings'
+distance behind the lip or the twins' in the mesh: held by the words searched in the two files; not read line by line in the rest.
