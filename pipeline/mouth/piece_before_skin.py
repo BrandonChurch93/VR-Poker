@@ -25,11 +25,16 @@ behind it has its back to the eye: the line has come in between his lips without
 how many of the 64 points are gap points. Judges no look.
 
 THE TWO COUNTS SIDE BY SIDE (B6035 (5), lead, Dec 10, 2026, 9:48 PM MT: "as a mend of the tool's own fault and not of the row ... then the tool prints both counts
-side by side, the old rule's and the new"): the old rule above takes "the nearest" from the triangles that FACE the eye. The page draws his skin either way round,
-so a skin triangle with its back to the eye that lies BEFORE the piece holds the px's middle in a draw, and the old rule still counts the px. Each counted px now
+side by side, the old rule's and the new"): the old rule above takes "the nearest" from the triangles that FACE the eye. The row's flat STILLS draw his skin either way round
+(maskhead.py lays a turned copy of the skin, head_2, in them), so in the stills a skin triangle with its back to the eye that lies BEFORE the piece holds the px's middle,
+and the old rule still counts the px. SET RIGHT Dec 10, 2026, 11:16 PM MT (B6059 (1), (5), words alone, no rule changed): this header said "the page draws his skin either way
+round". That holds for the stills alone. By files the GAME draws his skin's fronts alone (the head's material says doubleSided false; three's GLTFLoader sets two sides only
+where a file says true); by a draw that is UNKNOWN until the settling draw of B6059 (4) is read. If so, the old rule is the one that says what the seat is shown.
+ALSO: both counts read the px of the list alone (the px where the piece shows by the stills). A px where a skin's back hides the piece in the stills is not in the list;
+the old rule read past the list (box38.py, the list's bounds widened 25 px) counts more: film 0, 78, 93, 0 where the list gives 0, 71, 78, 0. Each counted px now
 says "backBefore": whether such a back lies before the piece's point on the px's middle line. "px", "outside", "inside" and "at" are the old rule's, as they were;
-"drawn" gives the count without the px that say backBefore, with its own outside and inside: the px where the piece is the nearest of all the page draws at the
-middle. Triangles with both skin points and piece points are read by neither rule, as before."""
+"drawn" gives the count without the px that say backBefore, with its own outside and inside: the px where the piece is the nearest of all the STILLS draw at the
+middle (its name in every print and mail from B6059 (2): "by what the stills draw"). Triangles with both skin points and piece points are read by neither rule, as before."""
 import sys, json, base64, numpy as np
 J = json.load(open(sys.argv[1])); eye, aim, fov, W, H = np.array(J['eye'], float), np.array(J['aim'], float), J['fov'], J['W'], J['H']
 f = aim - eye; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f); t = np.tan(np.radians(fov) / 2)
