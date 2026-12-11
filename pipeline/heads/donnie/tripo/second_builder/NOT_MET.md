@@ -4260,3 +4260,27 @@ With jobs 1166 to 1168: every row of Donnie's read on 3d532969 by these four job
 stand by value; no new red. While job 1169 ran, this file of the main tree stood differing (its log: "main-tracked 1
 files differing"); the stills' records read the page's commit, as said at 5:54 PM.
 No page file mended; nothing committed to the tip; no build; no bar moved.
+
+## 6:13 PM MT, Dec 10: job 1170 read (233 s): the 7 points' moves times 0.75, 0.5, 0.25: all five bars met by the counts
+
+MEASURED by count in memory on the standing rough 0ede6f9a against his file 0e612e02 (records
+`qh4/hairline_qh4_the_7_points_times_0p75.json`, `_0p5.json`, `_0p25.json`, from commit 84486cd9e, 0 files differing).
+The check on the tool: the record WHOLE gives QH4's own numbers, each one. 36 points at 33 places stay moved in each.
+
+| bar | the bar (standing) | QH4 | times 0.75 | times 0.5 | times 0.25 | times 0 (job 1165) |
+|---|---|---|---|---|---|---|
+| 1 his seen points over 3 mm | 0 (29) | 0 | 0 | 0 | 0 | 4 RED |
+| 1 over 2 mm | at most 1,231 | 817 | 707 | 714 | 731 | 751 |
+| 1 greatest | at most 3.00 mm (3.44) | 2.81 | 2.81 | 2.81 | 2.99 | 3.24 RED |
+| 2 turned over; newly against; area 0; split | 0; 0; 0; 0 | 0; 0; 0; 0 | 0; 0; 0; 0 | 0; 0; 0; 0 | 0; 0; 0; 0 | 0; 0; 0; 0 |
+| 3 outside the box; greatest move | 0; at most 1.50 mm | 0; 1.489 | 0; 1.419 | 0; 1.419 | 0; 1.419 | 0; 1.419 |
+| 4 seat 26.3: ours nearer; his nearer | 554; 1,187 | 529; 1,095 | 531; 1,093 | 538; 1,092 | 544; 1,092 | 547; 1,091 |
+| 4 seat 13.3 | 2,209; 3,366 | 2,132; 3,187 | 2,142; 3,183 | 2,149; 3,179 | 2,166; 3,171 | 2,176; 3,170 |
+| 5 mirrored 26.3 | 482; 1,281 | 477; 1,214 | 481; 1,205 | 482; 1,197 | 482; 1,190 | 485 RED; 1,186 |
+| 5 mirrored 13.3 | 1,921; 3,488 | 1,886; 3,362 | 1,895; 3,325 | 1,905; 3,287 | 1,912; 3,253 | 1,921; 3,231 |
+
+- By the counts all five bars are met at 0.75, at 0.5 and at 0.25; none is red. Room: at 0.5 and 0.25 the mirrored 26.3
+  cell stands AT its bar (482 against 482, room 0); at 0.25 the greatest of bar 1 is 2.99 mm against 3.00.
+- No rule is worded yet. By the words of 5:55 PM (pushed 6:09 PM) the px toward his and from his are counted next on these three
+  (job 1171, job 1162's tool unchanged): a factor is of use only if fewer px above the brows go from his than with QH4.
+A count, not a measurement of a file. No file written; nothing built; the ONE build unspent; no bar moved.
