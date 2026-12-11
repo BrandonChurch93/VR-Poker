@@ -1320,3 +1320,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   EVERY COUNT THERE IS WITH THE NECK STEP LEFT OUT: say so first, lay it beside no read that ran with it.
 - Old scratch cleared at 8:35 AM: /dev/shm/x/rr.rhf6 and rr3.rhf6 (the scratch film's chains' stills; their records are
   in rhf6/). Next free job number: 1275.
+- 9:18 AM MT Dec 11: heartbeat, this file alone, while job 1279 (chain 2 film: the standing film's mouth stills in the copy
+  fold.x5, 13 stills, 12 drawn) runs since 8:59 AM. B6299 (the lead, 8:57 AM): go on with the chains in the order named;
+  (2) the near-black px go on my list as a found thing of the light, not mine to mend; one line is asked when the chains
+  are whole, by file and no run: which light and which line of whose file I hold it to be; (4) say in the next mail how
+  many rows are red on the standing folder and not red now, by the kind of row. Mail by 9:30 AM, misses first.
+  THE ORDER NOW (after my set-up miss at chain 3: page compose and composites want the film's stills): 1277 done; 1279
+  runs; then 1280 (3 page,comp film), 1278 (3 box rough), 1271 (8), 1272 (4 rough), 1273 (9), 1274 (5 rough), 1275
+  (6 rough), 1276 (7 lids rough). A tool for (4) is drafted in /dev/shm/k (rows_of_a_copy_beside_...by_kind.py); it is
+  committed before its numbers are sent. Next free job number: 1281.
