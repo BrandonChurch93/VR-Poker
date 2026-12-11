@@ -1,0 +1,31 @@
+Written 8:43:29 AM MT Dec 11 (clock read). Disk free 3328 MB, memory free 7144 MB (df -m, free -m). The copy's diff against c107's: 35 lines added and 1 changed (the return that carries the print).
+c108, WORDS AND FORECAST, pushed before the draw (B6285 (2)). The second mouth's builder.
+
+MISSES FIRST
+M1. All reds stand on two draws: film rows 1, 5, 7, 8, 9, 12 left, 13 and 15. Nothing is placeable.
+M2. This print names a draw by the parts' picture's code. By my own codes paper a px that mixes two draws can be called by
+    a third name, and two of the head's own parts share a flat colour with a tooth node (yellow and cyan). So a name here is
+    "by the parts' picture", not a proof of which mesh.
+
+WHAT IT IS: a third film draw on the same tree: the base film /tmp/s113/base.film.glb on bcbbbe7c, the laid copy in /tmp/lay,
+one process, t17_chain.sh as pushed. ONE THING ADDED to c107's copy: a parts print for row 13: for each dark px of both
+gaps, and for the px from the right gap's dark end out to 33 px from the row's end column (the bar takes 20.1 to 32.7 px),
+which draw stands there. The walk is the row's own. A print, not a mend: read by no row, in a try of its own.
+No rule, bar, cut or word of a row is changed. The copy is taken out of /tmp/lay after the draw.
+
+FORECAST, c108 against c107
+ P1. All 16 rows keep their state; no number differs; all 29 print lines of c107 stand in c108 to the letter; one line only
+     in the new draw.
+ P2. The dark px counted: 153 at the picture's left and 157 at the picture's right, as c107's print.
+ P3. By the code at the new cut, of the 310 dark px: hollow the most, at least 200. Skin the next. Lower teeth, tongue, gums,
+     upper teeth and another draw together at most 20.
+ P4. Beyond the right gap's dark end, out to 33 px: skin at 9 px in 10 or more. No upper teeth there.
+ P5. The 1 lit px skipped before the dark at the picture's right (x 263): upper teeth or skin by the code.
+ P6. Px more than 6 from every flat colour: at most 60 of the 310.
+Ground: thin. The hold's corner boxes (another frame) read hollow 38 and 27 px with skin beside; the dark inside at this frame
+reads hollow 2693, tongue 516, skin 171, lower teeth 44, another draw 38, upper teeth 5 (c106's own line). No print of
+these px by parts exists yet, so P3 to P6 are guesses with numbers on them.
+A row that does not keep its state is mailed at once.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
