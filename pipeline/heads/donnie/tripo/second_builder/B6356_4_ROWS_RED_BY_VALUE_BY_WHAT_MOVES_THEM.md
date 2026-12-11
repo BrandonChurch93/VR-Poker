@@ -1587,6 +1587,10 @@ the upper lip; it is 6 of 34. Held on rough: 19 of 136 on the skin.
 What it says: the dark line over the tooth tops is the head file's
 own lining first (film 14 of 34, rough 107 of 136), then its own
 mouth draws; the skin with paint is the least part on both tiers.
+Set right 1:03 PM MT, the twenty-first wrong word: "lining first" is
+true of rough only. On film the lining and the head file's draw
+gums tie at 14 px each of 34. My 12:54 PM mail said "lining first"
+of read 4 without the tier.
 
 Read 5, RUN as a print of two records, no browser and no dump:
 the first builder's chin_px_at_line_A6.79_{film,rough}.json are

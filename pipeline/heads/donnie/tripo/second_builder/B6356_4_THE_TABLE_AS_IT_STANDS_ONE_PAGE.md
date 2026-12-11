@@ -44,6 +44,10 @@ points to a block at its foot. Nothing is built.
     live.ts at the join's tip 0743e0b4e: 18 names in Donnie's hold,
     12 not 0, 6 at 0. No measured number changes: the read laid
     the right 12.
+11. The twenty-first wrong word (1:03 PM MT): of read 4 I wrote and
+    mailed "lining first". True of rough (107 of 136 dark px). On
+    film the head's own lining and the head file's draw gums tie
+    at 14 px each of 34; the skin with paint holds 6.
 
 ## The 169 rows red by value on the standing folder
 
@@ -85,6 +89,12 @@ Words beside the rows, as ruled:
   For the band and the dark line the stills are of the head file
   not fitted, so the group's name is wrong for them (fifteenth
   wrong word; long paper's foot).
+  Read 4 (1:03 PM MT; head files not fitted; MEASURED): the dark
+  line's px are, on film (13 columns, 34 px), the head's own lining
+  14, the head file's draw gums 14, the skin with paint 6; on rough
+  (48 columns, 136 px) the lining 107, the skin with paint 19, the
+  head file's draw mouth 10. The 2 rows are not moved to another
+  group without the lead's word (B6402 (4)).
 - Under paint, one line carried on the lead's word (B6411 (2)), the
   second mouth's paper b6382/rows78.c112.paper.txt at 1ad9181e on
   scratch/mouth_builder_second-tools, on the two rows he numbers 7
