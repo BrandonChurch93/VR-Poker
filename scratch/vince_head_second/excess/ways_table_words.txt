@@ -1,0 +1,12 @@
+ways_table_words.txt -- words of ONE gathering, written 10:19:26 PM MT by /root/vince_head_second BEFORE its tool exists. No draw, no page, no picture
+read, no bar of its own: it lays side by side the records the tools of record already wrote for every way drawn tonight against the table's lines
+11 and 12 for the placed pair (85a2bb58), so that the lead has them in one place. No word on how a still reads to the eye. I choose no way.
+
+THE WAYS, all drawn in the export outside every branch, the light's file put back after each: asis (the page as it stands); cap0, boxz, both (the
+trial part_fall: downCap 0; the mouth's box at z 0.059; both); s05, s10, s20 (the trial W2: the grade's keep over the lips' box, S 0.05, 0.10, 0.20).
+WHAT IS PRINTED, per way and tier, from the kept json records alone (/tmp/vh/u2/lips_line_rest.<way>.json, upper_lip_red_row.<way>.json and the
+same under /tmp/vh/u2/w2/ for the rungs): the seat still's sha256 as the record holds it (the first 12 characters, said here as a cut), R1 and R2
+with the tool's own MET or NOT MET, U1, U2, U3 (none and middle), U4 (middle and greatest) with the tool's own MET or NOT MET; and for the ways
+s00 to s20 the light's row B4816 from /dev/shm/vh_w2/B_<rung>_<tier>/b4816_<tier>.json (its four numbers at rest and f11 and the limit of lipsRG).
+For cap0, boxz and both the row B4816 was not read: the table prints UNKNOWN there. The tool states for asis and s00 whether the two records hold the
+same still (by sha256). It reckons nothing beyond lipsRG's limit (cheekRG + 0.15, the row's own sum). The print cuts no line besides the sha256.
