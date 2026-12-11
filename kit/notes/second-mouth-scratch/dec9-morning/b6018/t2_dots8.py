@@ -26,7 +26,7 @@ for tick in sorted(px_of):
     cand = []
     for lab, Sx, I, kd in sets:
         A, B, C = Sx[I[:, 0]], Sx[I[:, 1]], Sx[I[:, 2]]; ar = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (B[:, 1] - A[:, 1]) * (C[:, 0] - A[:, 0])
-        for k in np.flatnonzero((((part[I] >= 1) & (part[I] <= 5)).any(1) if lab == 'head' else np.ones(len(I), bool)) & (ar * F['sign'] > 1e-12)):  # SECOND RUN: what the second still takes away cand.append((lab, int(k), A[k], B[k], C[k], ar[k], ('part %d' % max(int(part[q]) for q in I[k])) if lab == 'head' else lab))
+        for k in np.flatnonzero((((part[I] >= 1) & (part[I] <= 5)).any(1) if lab == 'head' else np.ones(len(I), bool)) & (ar * F['sign'] > 1e-12)): cand.append((lab, int(k), A[k], B[k], C[k], ar[k], ('part %d' % max(int(part[q]) for q in I[k])) if lab == 'head' else lab))
     allc = np.array([c[i][:2] for c in cand for i in (2, 3, 4)]); x0, y0 = np.floor(allc.min(0)).astype(int) - 2; x1, y1 = np.ceil(allc.max(0)).astype(int) + 2; box = (max(int(x0), 0), max(int(y0), 0), min(int(x1), 1279), min(int(y1), 719))  # SECOND RUN: the page alone
     o = nearest(S, T, kind, box, F['sign'], 4); zs = o[2][0]; zn = np.full_like(zs, 1e9)
     for kk in (0, -1):
