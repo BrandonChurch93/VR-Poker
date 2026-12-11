@@ -494,3 +494,26 @@ BECAUSE the slit stayed is my holding from those words; no file I
 found says so outright (UNKNOWN). So by the files the fold's three
 rows, turned to 0, did not move the black line they were written
 for.
+
+### Rows of the head's shape that a standing rule keeps from me (11:50 AM MT)
+
+My holding, kind by kind, from the row's own note in
+shapes.test.mjs and the rule as I hold it; the counts are the
+table's (MEASURED there). A kind not named here was not read for
+this; it is not said to be open.
+
+| Kind | Red rows | What the row reads (STATED by its note) | The rule that stands |
+| --- | --- | --- | --- |
+| Skin under the lower lip | 4 | Turned triangles in a box that takes in the head's own lining (458 of film's 646, MEASURED above) | Build nothing in the mouth |
+| Skin shaded by the moved normal (B2266 (5)) | 4 | The stored rest normal against the moved surface | The normals road stays closed; red by name |
+| Chin by ty8, the depth | 4 | The depth under the lip against the copy's | The chin rows stay red by name (B3731) |
+| Eyes' forwards (B1919 (2)) | 4 | Each ball's forward, its middle through its pupil's points | No eyeball point moved |
+| Eyes held on the player (B1945) | 2 | Each ball's forward against its line to the seat | No eyeball point moved; the aim is the page's |
+| Lips' skin beside the corners | 5 | The corner skin | The smallest change stays on paper (B6356 (2)) |
+
+My sum: 23 of the 99 rows of the head's shape (95 by the second
+holding) stand so. With the 4 fold rows of the chin held with the
+lamps, 27 of the 99 are not open to a trial of mine as the rules
+stand. The lower lids' 22 are the largest kind left; whether "the
+eye rows" of NOT_MET.md lines 822 to 827 take them in is UNKNOWN
+and has been put to the lead.
