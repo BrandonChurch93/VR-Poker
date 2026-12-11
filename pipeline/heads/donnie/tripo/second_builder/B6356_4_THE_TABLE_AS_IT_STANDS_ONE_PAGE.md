@@ -202,6 +202,16 @@ points to a block at its foot. Nothing is built.
     by fit.py. And a forecast fell in all 12 cells: the three brow
     shapes do move points in the mouth's box (up to 0.44 mm).
 
+43. Added 3:32 PM MT, wrong word 40: I called the cells of
+    upper_lip_by_parts.json "his record". The file is his, but the
+    cell naming film ecafd11e is my own re-read (caab99a72).
+44. Added 3:32 PM MT: six more forecasts (B6551 (4), Y1 to Y6), 3 not
+    held: shapes of the laugh that move skin by the eyes 12 not 7;
+    of the smile 4 not 2; speech names 41 not 20 to 30. Sum now 64
+    cells, 25 not held, 1 not judged.
+45. Added 3:32 PM MT: my copy of the ref agent/mouth-second-pair-fs1
+    was old (c72fe573a); on the remote its tip is d7e813f84.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

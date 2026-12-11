@@ -1881,3 +1881,16 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - His 7 records naming db9ba1f1: all 7 opened; 2 are of the upper
   lip (upper_lip_by_parts.json, upper_row_under_the_lip.json).
 - His 24 corner records' bodies: NOT READ beyond 170 chars.
+- 3:32 PM MT Dec 11: B6551 (3:22 PM). (2): 2da45963 is in no commit
+  (scratch, the join's fit of ecafd11e at 47ee8bddd); the three
+  lip commits landed on my branch by B3884 (1), B3990, B4096,
+  never laid, not in the join's line; copy of db9ba1f1 less
+  2da45963 at F1.33's weights in the lips' box: 4 shapes on the
+  skin differ, upper side up to 6.78 mm, lower 4.42 mm (reader
+  741d71802). LAUGH_PEAK's 12 weights stand in the second mouth's
+  test (wrong word 38); the brow shapes are the fit's (39);
+  upper_lip_by_parts.json's ecafd11e cell is mine (40).
+  (4) on paper, no make: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_
+  PAPER_NO_MAKE.md (his records first; reader f87897756; three
+  0.185.0 takes a shape's NORMAL by file). Forecasts 64 cells, 25
+  not held. Nothing built, named, offered or laid.

@@ -1325,3 +1325,46 @@ not under 1.0). Sum of the paper's forecasts by a tool's adding:
 The box is of rest places, not the lips' painted edge; the
 largest numbers may be at the corners' skin. It lays nothing
 beside a px and offers nothing.
+
+## B6551 (2), first and second lines (3:32 PM MT)
+
+Every number here is named with its file. Nothing is offered.
+
+FIRST LINE: which commit and branch hold 2da45963.
+- No commit holds 2da45963's bytes that I can find. MEASURED: its
+  git blob 3a870a5d is not in my store (git cat-file -e). It is a
+  scratch file, /dev/shm/f/w7.j3.n.film.glb, 7,733,064 B: the
+  join's fit of this folder's film ecafd11e.
+- The raw film ecafd11e is at 47ee8bddd on agent/head-donnie-
+  second (MEASURED, git branch -r --contains).
+- The same skin and shapes stand in the second mouth's film
+  1b847a62 (0 of 11,731 points differing, MEASURED 2:5x PM above),
+  at d7e813f84, the tip of agent/mouth-second-pair-fs1 on the
+  remote (MEASURED now by one git ls-remote; my own copy of that
+  ref was old, at c72fe573a). d7e813f84 has no parent and is not
+  in the join's line.
+- None of the three lip commits (52097c355, 92beef09e, 47ee8bddd)
+  is in the join's line at 0743e0b4e (MEASURED, git merge-base
+  --is-ancestor, three times).
+
+SECOND LINE: named, offered or laid, and by which ruling.
+- Shown to the blind readers on sheets m255, m269, m283 (two
+  readers each). Landed on MY branch by the lead's B3884 (1),
+  B3990 and B4096 (STATED, the three commits' own messages).
+- Named to the joiner: not by me. 47ee8bddd says "Not named to
+  the joiner"; 6a0af1241 says "Nothing is merged and nothing is
+  named to the joiner (B4142)" (STATED, the messages).
+- Their moves were named to the joiner inside the second mouth's
+  pair fs1e (film 1b847a62) by the lead's B5260 at 12:21 PM
+  (STATED: his mail, as written in my STATE paper's line 22; I
+  hold no copy of B5260 itself).
+- Laid: never. MEASURED: the join's film at 0743e0b4e is db9ba1f1.
+
+WRONG WORD 40 (mine). In the 3:11 PM block I called the cells of
+upper_lip_by_parts.json "his record". The file is his (e3a601b7c,
+film c79d6710 then), but the cell that names film ecafd11e is my
+own re-read (5575ace48, bcc44e1f3, caab99a72). His are the cells
+of the join's film and the join's rough.
+
+Sum of the forecasts by a tool's adding, with the six of the
+B6551 (4) paper: 64 cells, 25 not held, 1 not judged.
