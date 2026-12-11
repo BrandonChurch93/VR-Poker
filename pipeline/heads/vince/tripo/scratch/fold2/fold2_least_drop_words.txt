@@ -1,0 +1,51 @@
+fold2_least_drop_words.txt -- PAPER ONLY: the next step on the teeth after NONE, asked by the lead's B6174 (5) (5:17 AM MT, Dec 11,
+2026). Written 5:22 AM MT, Dec 11, by /root/vince_head_second, BEFORE any tool of it exists. It is a proposal: the read below is NOT
+RUN before the lead's word, because it lays SHARES of a drop, which no order has named. No make, no draw, no film file, no pin.
+Labels: MEASURED = run and read by me (the file named); STATED = named; FORECAST; UNKNOWN. The fold trial is closed NOT MET
+(B6154 (1), B6167 (1), B6174 (1)); this step mends nothing and offers nothing.
+
+WHERE THE TEETH STAND (MEASURED, fold2_points_back_read.print.txt and fold2_teeth_read.print.txt on this branch): the tip 1 and 3 px,
+rim row 27 of 134; the trial 6 and 10 px, rim row 0 of 134; all 21 points back 1 and 3 px, rim row 13 of 134; half the trial's drop
+at the 21: 2 and 6 px, rim row 8 of 134; of the sets of the 21 put back WHOLE none holds both bars (256 sets of the 8 read; each of
+the 13 stands over the rim alone). What whole points cannot say: whether a SMALLER drop of the 13 holds both.
+
+THE STEP, name N1 "the least drop": ONE read on paper and in memory, the same tool family (shade_sum.py's first part for the two
+films at the laugh's record and the close camera; the carried sum of way2_forecast.py; line 8's port), under the cap, one process.
+THE POINTS: the same 21 and no other: 5883, 5884, 5887, 5939, 5941, 5942, 6010, 6011, 6454, 6468, 6469, 6487, 27815, 27826, 27827,
+27828, 27839, 27904, 27906, 27907, 27908. They are every moved point at 12 places of the sum (MEASURED, fold2_teeth_read.print.txt
+line 22), so a drop laid by place parts no point from its twin. The other 77 moved points stay as the trial has them. The tool stops
+before any number if it would move any other point.
+WHAT IT READS:
+ (1) By point, for each of the 13 that stand over the rim when put back: its height over the rim at the tip's place (unrounded) and
+     its LEAST DROP: the drop that leaves it 0.48 mm over the rim (0.02 mm under the bar's 0.5 mm; a margin, said as a margin). The
+     least drop is never more than the trial's own drop at that point; if it would be, the trial's drop is kept and the point named.
+ (2) THE LEAST-DROP FORM: the 13 at their least drop, the 8 others at the tip's place (they do not stand over the rim there):
+     teeth px at the middle in the two boxes and the 64 places beside; P1's rim row by the sum's own line(); line 8 by the port;
+     every y of the two shapes against the stored min and max of the placed film (a move that would leave them is not made, the
+     point and the distance are printed instead, B6120 (3)).
+ (3) THE LADDERS: for each of the 7 places that hold a point whose put-back changed a count (5884; 5887; 5942 with 27828; 6454 with 27904;
+     6468 with 27906; 6469 with 27907; 6487 with 27908), that place alone at 0, 1/4, 1/2, 3/4 and 1 of the trial's drop, the rest as
+     the trial: teeth px at the middle in the two boxes. It reads whether a count ever FALLS when a place drops further.
+BARS (the two of fold2_points_back_words.txt, not reworded; the third new and written here first):
+  H1 teeth px at the middle: box 1 not over 1 and box 2 not over 3.
+  H2 the rim row 0 of 134 over 0.5 mm.
+  H3 every ladder: no count falls from one step to the next deeper step (35 reads; MET when 0 falls).
+WHAT WOULD CLOSE IT:
+  If the least-drop form reads H2 MET and H1 NOT MET, and H3 is MET: then NO DROP of these 21 points, whole or in shares, holds
+    both bars: less drop at any of the 13 breaks H2, more drop uncovers no fewer teeth px. The question of the 21 by a drop is then
+    closed with numbers, and nothing further of mine follows on these points. What then remains lies outside my hand and is only
+    named: the bars themselves, the rim's own line, the place of the teeth. I move none of them and propose on none without a word.
+  If H1 and H2 are both MET at the least drop: the numbers are mailed with line 8 and the min and max beside; no make without the
+    lead's word (B6111 (6), B6154 (6)).
+  If H3 is NOT MET: said by ladder; the closing sentence above is NOT said, and the shares are NOT ALL READ.
+FORECAST, before any number: least drops in mm (from the 2-decimal heights of the print, so to 0.01 either way): 5883 and 27815
+  0.09; 5884 0.22; 5887 0.25; 6010 and 27839 0.56; 6011 0.83; 6454 and 27904 0.08; 6468 and 27906 0.44; 6469 and 27907 0.19. None is
+  more than the trial's drop. The least-drop form: rim row 0 of 134, highest 0.48 mm: H2 MET; box 1 between 3 and 5 px (5887 keeps
+  nine tenths of its drop), box 2 between 3 and 6 px: H1 NOT MET; line 8 between 73.0 and 75.0, not over 75.0; inside the stored min
+  and max at every point. The ladders: 0 falls: H3 MET. So the forecast is the first closing: NO DROP OF THE 21 HOLDS BOTH.
+  Time under 240 s; peak memory under 800 MB; nothing written to root; the print to /dev/shm; ROOT'S FORECAST LOW: the free MB read
+  at its start, less 1 MB at most. Not run under 1,640 MB.
+NOT READ BY N1: points outside the 21; a turn or a move forward in place of a drop; the toothpick, the body, the room, the light;
+  ticks 18 and 70; the seat; the rough head; the drawer's own places a px; the head's tests; how any of it reads to the eye.
+STANDING: line 8 NOT MET by name on both pairs; P1 NOT MET by name on the placed pair (film 27 of 134); the placed pair at 85a2bb58
+  untouched. Nothing is made, mended, placed, named or offered by this paper.
