@@ -1,0 +1,29 @@
+as it stands, last 3 px in steps: by the old tool 111.8, kept lay 111.8, one rule 112.0; rim by the old tool 119.1
+copy | kind | d, px | mean move along the normals, px | v = KNOWN ANSWER, steps | control | used | BY THE OLD TOOL (its file; the copy of its lay) | rim by the old tool | KEPT LAY (file; copy) | ONE RULE (file; copy) | gives the known answer within 0.3 (old tool, kept, rule) | side of the 1 step bar: known; old tool, kept, rule
+ 0 | value | +0.00 | +0.000 | -0.5 | -0.41 | yes | +0.0; +0.04 | -0.2 | -0.5; -0.41 | +0.7; +0.75 | no, yes, no | in; in, in, in
+ 1 | value | +0.00 | +0.000 | -0.8 | -0.90 | yes | +2.6; +2.72 | -0.8 | -1.0; -0.90 | +1.0; +1.09 | no, yes, no | in; OUT, in, in
+ 2 | value | +0.00 | +0.000 | -1.2 | -1.17 | yes | -1.8; -1.66 | -1.6 | -1.2; -1.17 | -0.4; -0.39 | no, yes, no | OUT; OUT, OUT, in
+ 3 | value | +0.00 | +0.000 | -2.0 | -1.96 | yes | +1.3; +1.41 | -1.6 | -2.0; -1.96 | +0.3; +0.32 | no, yes, no | OUT; OUT, OUT, in
+ 4 | value | +0.00 | +0.000 | -3.0 | -2.88 | yes | +0.4; +0.39 | -2.7 | -3.0; -2.88 | +0.0; +0.01 | no, yes, no | OUT; in, OUT, in
+ 5 | value | +0.00 | +0.000 | +0.8 | +0.88 | yes | +0.8; +0.88 | +0.4 | +0.9; +0.88 | +1.3; +1.39 | yes, yes, no | in; in, in, OUT
+ 6 | value | +0.00 | +0.000 | +2.0 | +1.96 | yes | +2.0; +2.10 | +2.1 | +2.0; +1.96 | +2.8; +2.82 | yes, yes, no | OUT; OUT, OUT, OUT
+ 7 | move | -0.60 | -0.497 | +0.0 | -0.66 | NO | -4.5; -4.39 | +0.2 | -4.7; -4.61 | -2.6; -2.47 | no, no, no | in; OUT, OUT, OUT
+ 8 | move | -0.30 | -0.248 | +0.0 | -0.19 | yes | +3.2; +3.24 | +0.5 | -2.4; -2.32 | +3.0; +3.03 | no, no, no | in; OUT, OUT, OUT
+ 9 | move | -0.10 | -0.083 | +0.0 | +0.10 | yes | +3.0; +2.98 | +0.0 | -1.0; -0.89 | +2.3; +2.35 | no, no, no | in; OUT, in, OUT
+10 | move | -0.03 | -0.025 | +0.0 | +0.11 | yes | -0.2; -0.12 | +0.0 | -0.1; -0.06 | +1.2; +1.19 | yes, yes, no | in; in, in, OUT
+11 | move | +0.03 | +0.025 | +0.0 | -0.28 | NO | -0.2; -0.15 | -0.3 | +0.0; +0.04 | -0.2; -0.18 | yes, yes, yes | in; in, in, in
+12 | move | +0.10 | +0.083 | +0.0 | -0.23 | NO | -0.6; -0.49 | -0.2 | +0.6; +0.62 | +0.5; +0.42 | no, no, no | in; in, in, in
+13 | move | +0.30 | +0.248 | +0.0 | +0.21 | NO | +0.0; +0.14 | +0.4 | +2.4; +2.42 | +1.0; +1.06 | yes, no, no | in; in, OUT, in
+14 | move | +0.60 | +0.497 | +0.0 | +0.32 | NO | +3.7; +3.73 | +0.2 | +3.7; +3.72 | +2.8; +2.84 | no, no, no | in; OUT, OUT, OUT
+15 | whole px | +0.00 | +0.762 | +0.0 | +0.39 | NO | +0.8; +0.84 | +1.6 | +4.9; +4.96 | +0.8; +0.85 | no, no, no | in; in, OUT, in
+16 | whole px | +0.00 | -0.762 | +0.0 | +0.95 | NO | -0.3; -0.29 | +0.4 | -7.2; -7.13 | -2.2; -2.24 | yes, no, no | in; in, OUT, OUT
+17 | both | -0.03 | -0.025 | -0.5 | -0.36 | yes | +3.0; +3.03 | -0.2 | -0.7; -0.67 | +1.6; +1.63 | no, yes, no | in; OUT, in, OUT
+18 | both | -0.03 | -0.025 | -2.0 | -1.65 | NO | +1.5; +1.55 | -1.8 | -2.0; -1.90 | +0.4; +0.44 | no, yes, no | OUT; OUT, OUT, in
+19 | both | +0.03 | +0.025 | -0.5 | -0.45 | yes | -1.0; -0.89 | -1.0 | -0.3; -0.22 | +0.0; +0.06 | no, yes, no | in; in, in, in
+20 | both | +0.03 | +0.025 | -2.0 | -1.91 | yes | +1.4; +1.39 | -2.1 | -1.8; -1.72 | -0.1; -0.09 | no, yes, no | OUT; OUT, OUT, in
+21 | there and back | +0.00 | +0.000 | +0.0 | -0.22 | NO | +3.0; +2.98 | +0.5 | -0.3; -0.22 | +1.8; +1.88 | no, yes, no | in; OUT, in, OUT
+copies used (control within 0.2): 13 of 22
+the old tool: gives the known answer within 0.3 on 3 of 13; on the known answer's side of the 1 step bar on 8 of 13; farthest from the known answer 3.5 steps
+the kept lay: gives the known answer within 0.3 on 11 of 13; on the known answer's side of the 1 step bar on 12 of 13; farthest from the known answer 2.4 steps
+the one rule: gives the known answer within 0.3 on 0 of 13; on the known answer's side of the 1 step bar on 4 of 13; farthest from the known answer 3.0 steps
+the one rule off the bar's side on used copies: copy 2 (value, d +0.00, v -1.2): the rule reads -0.4; copy 3 (value, d +0.00, v -2.0): the rule reads +0.3; copy 4 (value, d +0.00, v -3.0): the rule reads +0.0; copy 5 (value, d +0.00, v +0.8): the rule reads +1.3; copy 8 (move, d -0.30, v +0.0): the rule reads +3.0; copy 9 (move, d -0.10, v +0.0): the rule reads +2.3; copy 10 (move, d -0.03, v +0.0): the rule reads +1.2; copy 17 (both, d -0.03, v -0.5): the rule reads +1.6; copy 20 (both, d +0.03, v -2.0): the rule reads -0.1

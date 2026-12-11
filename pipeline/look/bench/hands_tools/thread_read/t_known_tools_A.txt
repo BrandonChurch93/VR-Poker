@@ -1,0 +1,88 @@
+KEPT /tmp/wp/thr2/known/c0.png | value | d +0.00 | v -0.5
+  tool: film copy0 left            cuff 49.5 | sleeve 45.3 | cuff over sleeve 1.093 | rim 1.132 = 56.0 | last 3 px 0.704 = 34.8 | least by the rows 47.0 | greatest 55.4
+  kept: film copy0 left            cuff 49.5 | sleeve 45.3 | cuff over sleeve 1.093 | rim 1.131 = 56.0 | last 3 px 0.700 = 34.6 | least by the rows 47.0 | greatest 55.9
+  rule: film copy0 left            cuff 49.5 | sleeve 45.3 | cuff over sleeve 1.093 | rim 1.132 = 56.0 | last 3 px 0.704 = 34.8 | least by the rows 47.0 | greatest 55.4
+KEPT /tmp/wp/thr2/known/c1.png | value | d +0.00 | v -0.8
+  tool: film copy1 left            cuff 49.3 | sleeve 45.4 | cuff over sleeve 1.086 | rim 1.129 = 55.7 | last 3 px 0.706 = 34.8 | least by the rows 46.8 | greatest 55.2
+  kept: film copy1 left            cuff 49.4 | sleeve 45.3 | cuff over sleeve 1.091 | rim 1.129 = 55.8 | last 3 px 0.700 = 34.6 | least by the rows 46.9 | greatest 55.8
+  rule: film copy1 left            cuff 49.3 | sleeve 45.3 | cuff over sleeve 1.088 | rim 1.126 = 55.5 | last 3 px 0.711 = 35.1 | least by the rows 47.3 | greatest 55.2
+KEPT /tmp/wp/thr2/known/c2.png | value | d +0.00 | v -1.2
+  tool: film copy2 left            cuff 49.4 | sleeve 45.3 | cuff over sleeve 1.091 | rim 1.115 = 55.1 | last 3 px 0.699 = 34.5 | least by the rows 47.4 | greatest 55.3
+  kept: film copy2 left            cuff 49.3 | sleeve 45.3 | cuff over sleeve 1.088 | rim 1.125 = 55.5 | last 3 px 0.691 = 34.1 | least by the rows 46.3 | greatest 55.7
+  rule: film copy2 left            cuff 49.2 | sleeve 45.3 | cuff over sleeve 1.086 | rim 1.119 = 55.1 | last 3 px 0.700 = 34.4 | least by the rows 46.7 | greatest 55.1
+KEPT /tmp/wp/thr2/known/c3.png | value | d +0.00 | v -2.0
+  tool: film copy3 left            cuff 49.0 | sleeve 45.5 | cuff over sleeve 1.077 | rim 1.110 = 54.4 | last 3 px 0.686 = 33.6 | least by the rows 46.5 | greatest 55.4
+  kept: film copy3 left            cuff 49.1 | sleeve 45.3 | cuff over sleeve 1.084 | rim 1.110 = 54.5 | last 3 px 0.678 = 33.3 | least by the rows 46.2 | greatest 55.5
+  rule: film copy3 left            cuff 49.1 | sleeve 45.4 | cuff over sleeve 1.081 | rim 1.109 = 54.5 | last 3 px 0.684 = 33.6 | least by the rows 46.6 | greatest 55.5
+KEPT /tmp/wp/thr2/known/c4.png | value | d +0.00 | v -3.0
+  tool: film copy4 left            cuff 48.8 | sleeve 45.3 | cuff over sleeve 1.077 | rim 1.097 = 53.5 | last 3 px 0.673 = 32.8 | least by the rows 45.9 | greatest 55.1
+  kept: film copy4 left            cuff 48.6 | sleeve 45.3 | cuff over sleeve 1.073 | rim 1.101 = 53.5 | last 3 px 0.666 = 32.4 | least by the rows 45.7 | greatest 55.4
+  rule: film copy4 left            cuff 48.9 | sleeve 45.3 | cuff over sleeve 1.079 | rim 1.091 = 53.3 | last 3 px 0.677 = 33.1 | least by the rows 46.0 | greatest 55.3
+KEPT /tmp/wp/thr2/known/c5.png | value | d +0.00 | v +0.8
+  tool: film copy5 left            cuff 49.9 | sleeve 45.3 | cuff over sleeve 1.102 | rim 1.141 = 56.9 | last 3 px 0.704 = 35.1 | least by the rows 47.9 | greatest 56.4
+  kept: film copy5 left            cuff 50.0 | sleeve 45.3 | cuff over sleeve 1.104 | rim 1.145 = 57.2 | last 3 px 0.722 = 36.1 | least by the rows 47.5 | greatest 56.5
+  rule: film copy5 left            cuff 50.0 | sleeve 45.3 | cuff over sleeve 1.104 | rim 1.144 = 57.2 | last 3 px 0.722 = 36.1 | least by the rows 47.5 | greatest 57.0
+KEPT /tmp/wp/thr2/known/c6.png | value | d +0.00 | v +2.0
+  tool: film copy6 left            cuff 50.3 | sleeve 45.1 | cuff over sleeve 1.115 | rim 1.160 = 58.3 | last 3 px 0.760 = 38.2 | least by the rows 48.3 | greatest 57.8
+  kept: film copy6 left            cuff 50.2 | sleeve 45.3 | cuff over sleeve 1.108 | rim 1.166 = 58.5 | last 3 px 0.741 = 37.2 | least by the rows 47.7 | greatest 58.2
+  rule: film copy6 left            cuff 50.1 | sleeve 45.5 | cuff over sleeve 1.101 | rim 1.168 = 58.5 | last 3 px 0.745 = 37.3 | least by the rows 47.6 | greatest 58.1
+KEPT /tmp/wp/thr2/known/c7.png | move | d -0.60 | v +0.0
+  tool: film copy7 left            cuff 49.7 | sleeve 45.4 | cuff over sleeve 1.095 | rim 1.135 = 56.4 | last 3 px 0.686 = 34.1 | least by the rows 47.7 | greatest 56.7
+  kept: film copy7 left            cuff 49.9 | sleeve 45.4 | cuff over sleeve 1.099 | rim 1.130 = 56.4 | last 3 px 0.657 = 32.8 | least by the rows 47.9 | greatest 55.9
+  rule: film copy7 left            cuff 49.9 | sleeve 45.2 | cuff over sleeve 1.104 | rim 1.132 = 56.5 | last 3 px 0.700 = 34.9 | least by the rows 47.9 | greatest 56.9
+KEPT /tmp/wp/thr2/known/c8.png | move | d -0.30 | v +0.0
+  tool: film copy8 left            cuff 49.7 | sleeve 45.5 | cuff over sleeve 1.092 | rim 1.133 = 56.3 | last 3 px 0.687 = 34.1 | least by the rows 47.7 | greatest 56.2
+  kept: film copy8 left            cuff 49.7 | sleeve 45.3 | cuff over sleeve 1.097 | rim 1.132 = 56.3 | last 3 px 0.687 = 34.1 | least by the rows 47.7 | greatest 56.2
+  rule: film copy8 left            cuff 49.7 | sleeve 45.5 | cuff over sleeve 1.092 | rim 1.139 = 56.6 | last 3 px 0.707 = 35.1 | least by the rows 47.7 | greatest 56.7
+KEPT /tmp/wp/thr2/known/c9.png | move | d -0.10 | v +0.0
+  tool: film copy9 left            cuff 49.6 | sleeve 45.4 | cuff over sleeve 1.093 | rim 1.136 = 56.3 | last 3 px 0.696 = 34.5 | least by the rows 48.1 | greatest 56.0
+  kept: film copy9 left            cuff 49.6 | sleeve 45.3 | cuff over sleeve 1.095 | rim 1.135 = 56.3 | last 3 px 0.702 = 34.8 | least by the rows 47.6 | greatest 56.5
+  rule: film copy9 left            cuff 49.6 | sleeve 45.5 | cuff over sleeve 1.090 | rim 1.139 = 56.5 | last 3 px 0.712 = 35.3 | least by the rows 47.6 | greatest 56.0
+KEPT /tmp/wp/thr2/known/c10.png | move | d -0.03 | v +0.0
+  tool: film copy10 left           cuff 49.6 | sleeve 45.3 | cuff over sleeve 1.095 | rim 1.135 = 56.3 | last 3 px 0.712 = 35.3 | least by the rows 47.6 | greatest 56.5
+  kept: film copy10 left           cuff 49.7 | sleeve 45.2 | cuff over sleeve 1.100 | rim 1.138 = 56.6 | last 3 px 0.705 = 35.0 | least by the rows 47.2 | greatest 56.2
+  rule: film copy10 left           cuff 49.6 | sleeve 45.3 | cuff over sleeve 1.095 | rim 1.136 = 56.3 | last 3 px 0.714 = 35.4 | least by the rows 47.6 | greatest 56.5
+KEPT /tmp/wp/thr2/known/c11.png | move | d +0.03 | v +0.0
+  tool: film copy11 left           cuff 49.6 | sleeve 45.3 | cuff over sleeve 1.095 | rim 1.143 = 56.7 | last 3 px 0.711 = 35.3 | least by the rows 47.1 | greatest 56.0
+  kept: film copy11 left           cuff 49.6 | sleeve 45.3 | cuff over sleeve 1.095 | rim 1.143 = 56.7 | last 3 px 0.712 = 35.3 | least by the rows 47.6 | greatest 56.0
+  rule: film copy11 left           cuff 49.6 | sleeve 45.3 | cuff over sleeve 1.095 | rim 1.143 = 56.7 | last 3 px 0.712 = 35.3 | least by the rows 47.6 | greatest 56.0
+KEPT /tmp/wp/thr2/known/c12.png | move | d +0.10 | v +0.0
+  tool: film copy12 left           cuff 49.7 | sleeve 45.4 | cuff over sleeve 1.095 | rim 1.133 = 56.3 | last 3 px 0.708 = 35.2 | least by the rows 47.7 | greatest 56.2
+  kept: film copy12 left           cuff 49.6 | sleeve 45.4 | cuff over sleeve 1.093 | rim 1.139 = 56.5 | last 3 px 0.720 = 35.7 | least by the rows 47.6 | greatest 56.0
+  rule: film copy12 left           cuff 49.8 | sleeve 45.4 | cuff over sleeve 1.097 | rim 1.133 = 56.4 | last 3 px 0.708 = 35.3 | least by the rows 47.8 | greatest 56.3
+KEPT /tmp/wp/thr2/known/c13.png | move | d +0.30 | v +0.0
+  tool: film copy13 left           cuff 49.8 | sleeve 45.2 | cuff over sleeve 1.102 | rim 1.131 = 56.3 | last 3 px 0.703 = 35.0 | least by the rows 47.8 | greatest 56.3
+  kept: film copy13 left           cuff 49.8 | sleeve 45.2 | cuff over sleeve 1.102 | rim 1.134 = 56.5 | last 3 px 0.730 = 36.4 | least by the rows 47.8 | greatest 56.3
+  rule: film copy13 left           cuff 49.6 | sleeve 45.2 | cuff over sleeve 1.097 | rim 1.136 = 56.3 | last 3 px 0.710 = 35.2 | least by the rows 47.6 | greatest 56.5
+KEPT /tmp/wp/thr2/known/c14.png | move | d +0.60 | v +0.0
+  tool: film copy14 left           cuff 49.9 | sleeve 45.3 | cuff over sleeve 1.102 | rim 1.130 = 56.4 | last 3 px 0.729 = 36.4 | least by the rows 47.9 | greatest 55.9
+  kept: film copy14 left           cuff 49.8 | sleeve 45.4 | cuff over sleeve 1.097 | rim 1.127 = 56.1 | last 3 px 0.755 = 37.6 | least by the rows 48.3 | greatest 55.8
+  rule: film copy14 left           cuff 49.9 | sleeve 45.4 | cuff over sleeve 1.099 | rim 1.129 = 56.3 | last 3 px 0.722 = 36.0 | least by the rows 47.4 | greatest 56.4
+KEPT /tmp/wp/thr2/known/c15.png | whole px | d +0.00 | v +0.0
+  tool: film copy15 left           cuff 49.7 | sleeve 44.9 | cuff over sleeve 1.107 | rim 1.133 = 56.3 | last 3 px 0.709 = 35.2 | least by the rows 47.7 | greatest 56.7
+  kept: film copy15 left           cuff 49.7 | sleeve 45.3 | cuff over sleeve 1.097 | rim 1.130 = 56.2 | last 3 px 0.777 = 38.6 | least by the rows 47.2 | greatest 56.7
+  rule: film copy15 left           cuff 49.7 | sleeve 45.0 | cuff over sleeve 1.104 | rim 1.131 = 56.2 | last 3 px 0.703 = 34.9 | least by the rows 47.2 | greatest 56.2
+KEPT /tmp/wp/thr2/known/c16.png | whole px | d +0.00 | v +0.0
+  tool: film copy16 left           cuff 49.5 | sleeve 45.3 | cuff over sleeve 1.093 | rim 1.137 = 56.3 | last 3 px 0.696 = 34.5 | least by the rows 47.5 | greatest 56.4
+  kept: film copy16 left           cuff 49.7 | sleeve 45.1 | cuff over sleeve 1.102 | rim 1.123 = 55.8 | last 3 px 0.625 = 31.1 | least by the rows 48.2 | greatest 56.7
+  rule: film copy16 left           cuff 49.5 | sleeve 45.3 | cuff over sleeve 1.093 | rim 1.134 = 56.1 | last 3 px 0.715 = 35.4 | least by the rows 48.0 | greatest 56.4
+KEPT /tmp/wp/thr2/known/c17.png | both | d -0.03 | v -0.5
+  tool: film copy17 left           cuff 49.4 | sleeve 45.4 | cuff over sleeve 1.088 | rim 1.135 = 56.1 | last 3 px 0.712 = 35.2 | least by the rows 47.9 | greatest 55.3
+  kept: film copy17 left           cuff 49.6 | sleeve 45.3 | cuff over sleeve 1.095 | rim 1.130 = 56.0 | last 3 px 0.700 = 34.7 | least by the rows 47.1 | greatest 55.6
+  rule: film copy17 left           cuff 49.4 | sleeve 45.4 | cuff over sleeve 1.088 | rim 1.134 = 56.0 | last 3 px 0.708 = 35.0 | least by the rows 47.9 | greatest 55.8
+KEPT /tmp/wp/thr2/known/c18.png | both | d -0.03 | v -2.0
+  tool: film copy18 left           cuff 48.9 | sleeve 45.3 | cuff over sleeve 1.079 | rim 1.116 = 54.6 | last 3 px 0.681 = 33.3 | least by the rows 46.5 | greatest 55.3
+  kept: film copy18 left           cuff 49.0 | sleeve 45.3 | cuff over sleeve 1.082 | rim 1.114 = 54.6 | last 3 px 0.677 = 33.2 | least by the rows 46.5 | greatest 55.4
+  rule: film copy18 left           cuff 48.9 | sleeve 45.4 | cuff over sleeve 1.077 | rim 1.115 = 54.5 | last 3 px 0.680 = 33.3 | least by the rows 46.5 | greatest 55.3
+KEPT /tmp/wp/thr2/known/c19.png | both | d +0.03 | v -0.5
+  tool: film copy19 left           cuff 49.4 | sleeve 45.3 | cuff over sleeve 1.091 | rim 1.132 = 55.9 | last 3 px 0.704 = 34.8 | least by the rows 46.9 | greatest 55.8
+  kept: film copy19 left           cuff 49.4 | sleeve 45.3 | cuff over sleeve 1.091 | rim 1.132 = 55.9 | last 3 px 0.704 = 34.8 | least by the rows 46.9 | greatest 55.8
+  rule: film copy19 left           cuff 49.5 | sleeve 45.4 | cuff over sleeve 1.090 | rim 1.130 = 55.9 | last 3 px 0.703 = 34.8 | least by the rows 47.0 | greatest 55.9
+KEPT /tmp/wp/thr2/known/c20.png | both | d +0.03 | v -2.0
+  tool: film copy20 left           cuff 49.2 | sleeve 45.4 | cuff over sleeve 1.084 | rim 1.105 = 54.4 | last 3 px 0.675 = 33.2 | least by the rows 46.2 | greatest 55.1
+  kept: film copy20 left           cuff 49.1 | sleeve 45.4 | cuff over sleeve 1.081 | rim 1.109 = 54.5 | last 3 px 0.679 = 33.3 | least by the rows 46.2 | greatest 55.5
+  rule: film copy20 left           cuff 49.1 | sleeve 45.2 | cuff over sleeve 1.086 | rim 1.108 = 54.4 | last 3 px 0.671 = 32.9 | least by the rows 46.6 | greatest 55.0
+KEPT /tmp/wp/thr2/known/c21.png | there and back | d +0.00 | v +0.0
+  tool: film copy21 left           cuff 49.9 | sleeve 45.4 | cuff over sleeve 1.099 | rim 1.134 = 56.6 | last 3 px 0.702 = 35.0 | least by the rows 47.4 | greatest 55.9
+  kept: film copy21 left           cuff 49.9 | sleeve 45.5 | cuff over sleeve 1.097 | rim 1.133 = 56.5 | last 3 px 0.709 = 35.4 | least by the rows 47.4 | greatest 55.9
+  rule: film copy21 left           cuff 49.9 | sleeve 45.5 | cuff over sleeve 1.097 | rim 1.134 = 56.6 | last 3 px 0.710 = 35.4 | least by the rows 47.4 | greatest 56.4

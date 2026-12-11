@@ -1020,3 +1020,52 @@ FORECAST (mine, before any copy):
   So my forecast is that the rule does NOT fall on the right side on every copy of each: (C) is where I expect the miss.
 - if a tool cannot lay on a still at all (no edge found within its search), that print is said as not made, by name.
 A miss is mailed as a miss and the rule stays a candidate. Nothing is named, offered or placed by this print.
+
+## 40. B6122 (3), the known answer read on the other cuff and on two more kept stills, 03:36 MT (MEASURED; three kept stills; no bar called on it; nothing built or drawn)
+
+Tools known_run.sh, known_all.sh, known_sum2.py (known_tools.sh and known_sum.py made general; known.py untouched). Prints
+t_known_as_{A,B,C}.txt (each still as it stands by the three files), t_known_{A,B,C}.txt (known.py's own, the controls),
+t_known_tools_{A,B,C}.txt (the three files on each copy), t_known_sum_{A,B,C}.txt (the tables). 22 copies of each still, made
+and removed one at a time; one process at a time; 03:27:49 to 03:35:57 MT. "The old tool" is hem_rows.py (B6122 (2): it calls
+nothing).
+
+| print | still | as it stands, last 3 px, steps (old tool; one rule) | used of 22 | old tool: known answer; bar's side; farthest | kept lay | ONE RULE |
+|---|---|---|---|---|---|---|
+| first (section 38) | film 400 right, second draw | 35.9; 37.0 | 19 | 1; 6; 2.5 | 12; 14; 4.9 | 12; 19 of 19; 0.5 |
+| (A) | film 400 LEFT, W 225 | 35.2; 35.4 | 19 | 8; 16; 1.1 | 14; 16; 4.1 | 15; 18 of 19; 0.7 |
+| (B) | rough 833 right, W 214 | 38.5; 38.0 | 19 | 6; 14; 1.2 | 14; 17; 4.9 | 18; 19 of 19; 0.4 |
+| (C) | rough 1500 LEFT, W 165 | 111.8; 112.0 | 13 | 3; 8; 3.5 | 11; 12; 2.4 | 0; 4 of 13; 3.0 |
+
+THE ONE RULE DOES NOT FALL ON THE RIGHT SIDE ON EVERY COPY OF EACH. It stays a candidate.
+- (A): one miss of 19. Copy 2, value alone, v -1.2 (control -1.24): the rule's file reads -1.0 (the copy of its lay -0.96), which
+  is within 0.3 of the known answer and lies on the bar's own line, counted inside; the known answer is outside. On this cuff the
+  rule reads a value put in short: -0.3 for -0.8, -1.0 for -1.2, -1.8 for -2.0, -2.3 for -3.0.
+- (B): none of 19; farthest 0.4.
+- (C): nine misses of 13, the known answer on none. The rule does not see a value put in: +0.7, +1.0, -0.4, +0.3, +0.0 for
+  -0.5, -0.8, -1.2, -2.0, -3.0, and +1.3 and +2.8 for +0.8 and +2.0. A move of the still reads as a change of up to 3.0 steps
+  (+3.0 at d -0.30, +2.3 at -0.10, +1.2 at -0.03). The kept lay reads the seven values within 0.2 (-0.5, -1.0, -1.2, -2.0, -3.0,
+  +0.9, +2.0). On this still the cuff shows no lit rim (rim 0.999 to 1.000 of the cuff by the three files, as it stands; (A)
+  1.137 to 1.141, (B) 1.250 to 1.252) and its last 3 px read 0.938 to 0.940 of the cuff, where (A) reads 0.709 to 0.715 and (B)
+  0.782 to 0.793. These are the print's own as-it-stands numbers, at frames 833 and 1500 among them: they are not reads of the
+  row and no bar is called on them (B6072 (7), B6087). Only 13 of 22 controls
+  held, 3 of the 8 moves among them (d -0.30, -0.10, -0.03) and neither whole-px move: the as-it-stands lay moved by the amount put in does not give
+  the known answer on most moves of this still, so the print itself is weak here. Cause of the rule's fall on (C): NOT READ,
+  UNKNOWN (no guess is written as a finding).
+
+THE FORECAST OF SECTION 39 AGAINST THIS, by name:
+- copies used 17 to 21: HELD on (A) 19 and (B) 19; MISSED on (C), 13.
+- old tool, known answer on 4 or fewer: MISSED on (A) 8 and (B) 6; held on (C) 3. Bar's side on 10 or fewer: MISSED on (A) 16
+  and (B) 14; held on (C) 8. The old tool does better on these three stills than on the first; it still calls nothing.
+- kept lay, known answer on 9 to 14: HELD on all three (14, 14, 11). Bar's side 12 to 16: held on (A) 16 and (C) 12; MISSED on
+  (B), 17. Farthest 3 to 6: held on (A) 4.1 and (B) 4.9; MISSED on (C), 2.4.
+- one rule, known answer on 9 to 14: MISSED on all three (15, 18, 0). (A) on every used copy: MISSED, 18 of 19 (farthest 0.7,
+  inside my 0.8). (B) every used copy or all but one, farthest 1.0 or under: HELD (19 of 19, 0.4). (C) misses on 1 to 3,
+  farthest up to 1.5: MISSED widely, nine misses, farthest 3.0. That the rule would not hold on every copy of each, with (C)
+  the place: held in kind, missed in size, and (A)'s miss I did not forecast.
+
+What this is and is not. Four cuffs' prints now: two film at frame 400 (right, left), one rough at 833 (right), one rough at 1500
+(left). None of the three reads gives the known answer on every used copy of any still. By the bar's side alone: the one rule
+19 of 19, 18 of 19, 19 of 19, 4 of 13; the kept lay 14 of 19, 16 of 19, 17 of 19, 12 of 13; the old tool 6, 16, 14 of 19 and 8
+of 13. Held and not read: rough 833 left, rough 1500 right, the rough tier at frame 400, film at any frame but 400. UNKNOWN:
+why the rule falls on (C); whether (C)'s pose is one the row is ever read at (the row is read at frame 400); what a tracked hand
+does. The row stays NOT MET by name; no bar moves; no pin is written.

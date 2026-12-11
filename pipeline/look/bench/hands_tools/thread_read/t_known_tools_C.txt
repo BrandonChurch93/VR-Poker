@@ -1,0 +1,88 @@
+KEPT /tmp/wp/thr2/known/c0.png | value | d +0.00 | v -0.5
+  tool: rough1500 copy0 left       cuff 118.9 | sleeve 104.5 | cuff over sleeve 1.138 | rim 1.000 = 118.9 | last 3 px 0.940 = 111.8 | least by the rows 123.7 | greatest 140.3
+  kept: rough1500 copy0 left       cuff 118.8 | sleeve 104.6 | cuff over sleeve 1.136 | rim 1.001 = 118.9 | last 3 px 0.937 = 111.3 | least by the rows 123.6 | greatest 137.8
+  rule: rough1500 copy0 left       cuff 118.9 | sleeve 104.6 | cuff over sleeve 1.137 | rim 0.998 = 118.7 | last 3 px 0.948 = 112.7 | least by the rows 123.7 | greatest 139.1
+KEPT /tmp/wp/thr2/known/c1.png | value | d +0.00 | v -0.8
+  tool: rough1500 copy1 left       cuff 118.7 | sleeve 104.6 | cuff over sleeve 1.135 | rim 0.997 = 118.3 | last 3 px 0.964 = 114.4 | least by the rows 122.3 | greatest 142.4
+  kept: rough1500 copy1 left       cuff 118.4 | sleeve 104.6 | cuff over sleeve 1.132 | rim 0.997 = 118.0 | last 3 px 0.936 = 110.8 | least by the rows 123.1 | greatest 138.5
+  rule: rough1500 copy1 left       cuff 118.7 | sleeve 104.4 | cuff over sleeve 1.137 | rim 0.997 = 118.3 | last 3 px 0.952 = 113.0 | least by the rows 122.3 | greatest 140.1
+KEPT /tmp/wp/thr2/known/c2.png | value | d +0.00 | v -1.2
+  tool: rough1500 copy2 left       cuff 118.3 | sleeve 104.7 | cuff over sleeve 1.130 | rim 0.993 = 117.5 | last 3 px 0.930 = 110.0 | least by the rows 123.0 | greatest 138.4
+  kept: rough1500 copy2 left       cuff 118.3 | sleeve 104.6 | cuff over sleeve 1.131 | rim 0.994 = 117.6 | last 3 px 0.935 = 110.6 | least by the rows 123.0 | greatest 138.4
+  rule: rough1500 copy2 left       cuff 118.7 | sleeve 104.6 | cuff over sleeve 1.135 | rim 0.989 = 117.4 | last 3 px 0.940 = 111.6 | least by the rows 123.4 | greatest 138.9
+KEPT /tmp/wp/thr2/known/c3.png | value | d +0.00 | v -2.0
+  tool: rough1500 copy3 left       cuff 118.1 | sleeve 104.6 | cuff over sleeve 1.129 | rim 0.995 = 117.5 | last 3 px 0.958 = 113.1 | least by the rows 121.6 | greatest 140.5
+  kept: rough1500 copy3 left       cuff 117.9 | sleeve 104.6 | cuff over sleeve 1.127 | rim 0.992 = 117.0 | last 3 px 0.931 = 109.8 | least by the rows 122.6 | greatest 137.9
+  rule: rough1500 copy3 left       cuff 118.2 | sleeve 104.7 | cuff over sleeve 1.129 | rim 0.987 = 116.7 | last 3 px 0.950 = 112.3 | least by the rows 121.7 | greatest 137.1
+KEPT /tmp/wp/thr2/known/c4.png | value | d +0.00 | v -3.0
+  tool: rough1500 copy4 left       cuff 117.5 | sleeve 104.3 | cuff over sleeve 1.127 | rim 0.991 = 116.4 | last 3 px 0.955 = 112.2 | least by the rows 121.0 | greatest 138.7
+  kept: rough1500 copy4 left       cuff 117.4 | sleeve 104.6 | cuff over sleeve 1.122 | rim 0.988 = 116.0 | last 3 px 0.927 = 108.8 | least by the rows 122.1 | greatest 137.4
+  rule: rough1500 copy4 left       cuff 117.5 | sleeve 104.3 | cuff over sleeve 1.127 | rim 0.989 = 116.2 | last 3 px 0.953 = 112.0 | least by the rows 121.0 | greatest 137.5
+KEPT /tmp/wp/thr2/known/c5.png | value | d +0.00 | v +0.8
+  tool: rough1500 copy5 left       cuff 119.9 | sleeve 104.6 | cuff over sleeve 1.146 | rim 0.997 = 119.5 | last 3 px 0.939 = 112.6 | least by the rows 123.5 | greatest 139.1
+  kept: rough1500 copy5 left       cuff 119.6 | sleeve 104.6 | cuff over sleeve 1.143 | rim 1.000 = 119.6 | last 3 px 0.942 = 112.7 | least by the rows 124.4 | greatest 138.7
+  rule: rough1500 copy5 left       cuff 119.8 | sleeve 104.2 | cuff over sleeve 1.150 | rim 0.999 = 119.7 | last 3 px 0.946 = 113.3 | least by the rows 123.4 | greatest 141.4
+KEPT /tmp/wp/thr2/known/c6.png | value | d +0.00 | v +2.0
+  tool: rough1500 copy6 left       cuff 120.4 | sleeve 104.6 | cuff over sleeve 1.151 | rim 1.007 = 121.2 | last 3 px 0.945 = 113.8 | least by the rows 124.0 | greatest 139.7
+  kept: rough1500 copy6 left       cuff 120.5 | sleeve 104.6 | cuff over sleeve 1.152 | rim 1.004 = 121.0 | last 3 px 0.944 = 113.8 | least by the rows 125.3 | greatest 138.6
+  rule: rough1500 copy6 left       cuff 120.8 | sleeve 104.4 | cuff over sleeve 1.157 | rim 0.999 = 120.7 | last 3 px 0.950 = 114.8 | least by the rows 124.4 | greatest 141.3
+KEPT /tmp/wp/thr2/known/c7.png | move | d -0.60 | v +0.0
+  tool: rough1500 copy7 left       cuff 119.1 | sleeve 104.8 | cuff over sleeve 1.136 | rim 1.002 = 119.3 | last 3 px 0.901 = 107.3 | least by the rows 123.9 | greatest 141.7
+  kept: rough1500 copy7 left       cuff 119.3 | sleeve 104.8 | cuff over sleeve 1.138 | rim 0.997 = 118.9 | last 3 px 0.898 = 107.1 | least by the rows 122.9 | greatest 147.9
+  rule: rough1500 copy7 left       cuff 118.8 | sleeve 104.9 | cuff over sleeve 1.133 | rim 1.000 = 118.8 | last 3 px 0.921 = 109.4 | least by the rows 124.7 | greatest 156.8
+KEPT /tmp/wp/thr2/known/c8.png | move | d -0.30 | v +0.0
+  tool: rough1500 copy8 left       cuff 119.4 | sleeve 104.6 | cuff over sleeve 1.141 | rim 1.002 = 119.6 | last 3 px 0.963 = 115.0 | least by the rows 123.0 | greatest 142.1
+  kept: rough1500 copy8 left       cuff 119.0 | sleeve 105.3 | cuff over sleeve 1.130 | rim 0.996 = 118.5 | last 3 px 0.919 = 109.4 | least by the rows 122.6 | greatest 133.3
+  rule: rough1500 copy8 left       cuff 119.3 | sleeve 104.8 | cuff over sleeve 1.138 | rim 1.003 = 119.7 | last 3 px 0.964 = 115.0 | least by the rows 124.1 | greatest 143.2
+KEPT /tmp/wp/thr2/known/c9.png | move | d -0.10 | v +0.0
+  tool: rough1500 copy9 left       cuff 119.3 | sleeve 104.6 | cuff over sleeve 1.141 | rim 0.998 = 119.1 | last 3 px 0.962 = 114.8 | least by the rows 122.9 | greatest 142.0
+  kept: rough1500 copy9 left       cuff 119.0 | sleeve 104.4 | cuff over sleeve 1.140 | rim 1.000 = 119.0 | last 3 px 0.931 = 110.8 | least by the rows 122.6 | greatest 136.8
+  rule: rough1500 copy9 left       cuff 119.4 | sleeve 104.3 | cuff over sleeve 1.145 | rim 0.997 = 119.0 | last 3 px 0.957 = 114.3 | least by the rows 121.8 | greatest 152.8
+KEPT /tmp/wp/thr2/known/c10.png | move | d -0.03 | v +0.0
+  tool: rough1500 copy10 left      cuff 119.1 | sleeve 104.7 | cuff over sleeve 1.138 | rim 1.000 = 119.1 | last 3 px 0.937 = 111.6 | least by the rows 123.9 | greatest 138.2
+  kept: rough1500 copy10 left      cuff 119.0 | sleeve 104.7 | cuff over sleeve 1.137 | rim 1.002 = 119.2 | last 3 px 0.939 = 111.7 | least by the rows 123.8 | greatest 138.0
+  rule: rough1500 copy10 left      cuff 119.4 | sleeve 105.1 | cuff over sleeve 1.136 | rim 0.998 = 119.2 | last 3 px 0.948 = 113.2 | least by the rows 123.0 | greatest 139.7
+KEPT /tmp/wp/thr2/known/c11.png | move | d +0.03 | v +0.0
+  tool: rough1500 copy11 left      cuff 118.8 | sleeve 104.0 | cuff over sleeve 1.142 | rim 1.000 = 118.8 | last 3 px 0.939 = 111.6 | least by the rows 123.6 | greatest 139.0
+  kept: rough1500 copy11 left      cuff 119.2 | sleeve 104.1 | cuff over sleeve 1.145 | rim 0.995 = 118.6 | last 3 px 0.938 = 111.8 | least by the rows 122.8 | greatest 138.3
+  rule: rough1500 copy11 left      cuff 118.8 | sleeve 104.0 | cuff over sleeve 1.142 | rim 0.999 = 118.7 | last 3 px 0.941 = 111.8 | least by the rows 123.6 | greatest 139.0
+KEPT /tmp/wp/thr2/known/c12.png | move | d +0.10 | v +0.0
+  tool: rough1500 copy12 left      cuff 119.1 | sleeve 104.4 | cuff over sleeve 1.141 | rim 0.998 = 118.9 | last 3 px 0.934 = 111.2 | least by the rows 123.9 | greatest 138.2
+  kept: rough1500 copy12 left      cuff 119.3 | sleeve 104.3 | cuff over sleeve 1.144 | rim 0.992 = 118.3 | last 3 px 0.942 = 112.4 | least by the rows 124.1 | greatest 140.8
+  rule: rough1500 copy12 left      cuff 119.0 | sleeve 104.4 | cuff over sleeve 1.140 | rim 1.000 = 119.0 | last 3 px 0.945 = 112.5 | least by the rows 123.8 | greatest 140.4
+KEPT /tmp/wp/thr2/known/c13.png | move | d +0.30 | v +0.0
+  tool: rough1500 copy13 left      cuff 119.1 | sleeve 104.4 | cuff over sleeve 1.141 | rim 1.003 = 119.5 | last 3 px 0.939 = 111.8 | least by the rows 125.1 | greatest 135.8
+  kept: rough1500 copy13 left      cuff 119.3 | sleeve 104.6 | cuff over sleeve 1.141 | rim 0.996 = 118.8 | last 3 px 0.957 = 114.2 | least by the rows 126.5 | greatest 147.9
+  rule: rough1500 copy13 left      cuff 118.9 | sleeve 104.8 | cuff over sleeve 1.135 | rim 1.004 = 119.4 | last 3 px 0.950 = 113.0 | least by the rows 124.8 | greatest 135.5
+KEPT /tmp/wp/thr2/known/c14.png | move | d +0.60 | v +0.0
+  tool: rough1500 copy14 left      cuff 119.2 | sleeve 105.3 | cuff over sleeve 1.132 | rim 1.001 = 119.3 | last 3 px 0.969 = 115.5 | least by the rows 125.2 | greatest 139.5
+  kept: rough1500 copy14 left      cuff 119.4 | sleeve 105.2 | cuff over sleeve 1.135 | rim 0.996 = 118.9 | last 3 px 0.967 = 115.5 | least by the rows 124.2 | greatest 139.7
+  rule: rough1500 copy14 left      cuff 119.6 | sleeve 105.3 | cuff over sleeve 1.136 | rim 1.002 = 119.8 | last 3 px 0.960 = 114.8 | least by the rows 125.6 | greatest 151.9
+KEPT /tmp/wp/thr2/known/c15.png | whole px | d +0.00 | v +0.0
+  tool: rough1500 copy15 left      cuff 119.2 | sleeve 104.8 | cuff over sleeve 1.137 | rim 1.013 = 120.7 | last 3 px 0.945 = 112.6 | least by the rows 124.0 | greatest 150.2
+  kept: rough1500 copy15 left      cuff 120.2 | sleeve 104.7 | cuff over sleeve 1.148 | rim 0.994 = 119.5 | last 3 px 0.971 = 116.7 | least by the rows 123.8 | greatest 144.2
+  rule: rough1500 copy15 left      cuff 119.1 | sleeve 104.4 | cuff over sleeve 1.141 | rim 1.015 = 120.9 | last 3 px 0.947 = 112.8 | least by the rows 123.9 | greatest 148.9
+KEPT /tmp/wp/thr2/known/c16.png | whole px | d +0.00 | v +0.0
+  tool: rough1500 copy16 left      cuff 119.5 | sleeve 104.6 | cuff over sleeve 1.142 | rim 1.000 = 119.5 | last 3 px 0.933 = 111.5 | least by the rows 123.1 | greatest 155.3
+  kept: rough1500 copy16 left      cuff 119.7 | sleeve 104.5 | cuff over sleeve 1.145 | rim 0.995 = 119.1 | last 3 px 0.874 = 104.6 | least by the rows 123.3 | greatest 148.4
+  rule: rough1500 copy16 left      cuff 118.7 | sleeve 104.5 | cuff over sleeve 1.136 | rim 1.007 = 119.5 | last 3 px 0.925 = 109.8 | least by the rows 125.8 | greatest 155.5
+KEPT /tmp/wp/thr2/known/c17.png | both | d -0.03 | v -0.5
+  tool: rough1500 copy17 left      cuff 118.8 | sleeve 104.5 | cuff over sleeve 1.137 | rim 1.001 = 118.9 | last 3 px 0.966 = 114.8 | least by the rows 122.4 | greatest 142.6
+  kept: rough1500 copy17 left      cuff 118.8 | sleeve 104.6 | cuff over sleeve 1.136 | rim 0.997 = 118.4 | last 3 px 0.935 = 111.1 | least by the rows 123.6 | greatest 137.8
+  rule: rough1500 copy17 left      cuff 118.6 | sleeve 104.4 | cuff over sleeve 1.136 | rim 1.001 = 118.7 | last 3 px 0.958 = 113.6 | least by the rows 122.2 | greatest 147.1
+KEPT /tmp/wp/thr2/known/c18.png | both | d -0.03 | v -2.0
+  tool: rough1500 copy18 left      cuff 118.0 | sleeve 104.4 | cuff over sleeve 1.130 | rim 0.994 = 117.3 | last 3 px 0.960 = 113.3 | least by the rows 121.5 | greatest 141.6
+  kept: rough1500 copy18 left      cuff 117.9 | sleeve 104.6 | cuff over sleeve 1.127 | rim 0.995 = 117.3 | last 3 px 0.931 = 109.8 | least by the rows 122.6 | greatest 136.8
+  rule: rough1500 copy18 left      cuff 117.7 | sleeve 104.2 | cuff over sleeve 1.130 | rim 0.993 = 116.9 | last 3 px 0.955 = 112.4 | least by the rows 121.2 | greatest 137.7
+KEPT /tmp/wp/thr2/known/c19.png | both | d +0.03 | v -0.5
+  tool: rough1500 copy19 left      cuff 118.8 | sleeve 104.2 | cuff over sleeve 1.140 | rim 0.994 = 118.1 | last 3 px 0.933 = 110.8 | least by the rows 122.4 | greatest 139.0
+  kept: rough1500 copy19 left      cuff 119.0 | sleeve 104.3 | cuff over sleeve 1.141 | rim 0.996 = 118.5 | last 3 px 0.937 = 111.5 | least by the rows 123.8 | greatest 139.2
+  rule: rough1500 copy19 left      cuff 118.6 | sleeve 104.6 | cuff over sleeve 1.134 | rim 0.999 = 118.5 | last 3 px 0.944 = 112.0 | least by the rows 123.3 | greatest 139.9
+KEPT /tmp/wp/thr2/known/c20.png | both | d +0.03 | v -2.0
+  tool: rough1500 copy20 left      cuff 118.4 | sleeve 104.3 | cuff over sleeve 1.135 | rim 0.988 = 117.0 | last 3 px 0.956 = 113.2 | least by the rows 122.0 | greatest 140.9
+  kept: rough1500 copy20 left      cuff 118.3 | sleeve 104.3 | cuff over sleeve 1.134 | rim 0.987 = 116.8 | last 3 px 0.930 = 110.0 | least by the rows 123.0 | greatest 138.4
+  rule: rough1500 copy20 left      cuff 117.9 | sleeve 104.1 | cuff over sleeve 1.133 | rim 0.992 = 117.0 | last 3 px 0.949 = 111.9 | least by the rows 121.4 | greatest 136.8
+KEPT /tmp/wp/thr2/known/c21.png | there and back | d +0.00 | v +0.0
+  tool: rough1500 copy21 left      cuff 119.1 | sleeve 104.3 | cuff over sleeve 1.142 | rim 1.004 = 119.6 | last 3 px 0.964 = 114.8 | least by the rows 122.7 | greatest 144.1
+  kept: rough1500 copy21 left      cuff 119.3 | sleeve 104.6 | cuff over sleeve 1.141 | rim 0.997 = 118.9 | last 3 px 0.935 = 111.5 | least by the rows 124.1 | greatest 146.7
+  rule: rough1500 copy21 left      cuff 118.9 | sleeve 104.5 | cuff over sleeve 1.138 | rim 1.003 = 119.3 | last 3 px 0.957 = 113.8 | least by the rows 122.5 | greatest 140.3
