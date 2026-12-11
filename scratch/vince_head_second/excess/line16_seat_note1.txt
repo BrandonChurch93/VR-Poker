@@ -1,0 +1,28 @@
+line16_seat_note1.txt -- the forecast of line16_seat_words.txt against the read, written 1:23:07 AM MT, Friday December 11, by
+/root/vince_head_second, after reading not_met_table.line16_seat.print.txt whole (62 lines; 1.5 s; exit 0; root 1,670 MB before and
+after; clone status 0 lines). Every number MEASURED by that print. No make, no draw, no test, no bar. No word on how a still reads.
+MY OWN SIZING WAS LOW: the words say "peak 296 MB" by another tool's head line; this run's peak was 524 MB (three loads kept one after
+another in one process). Under the cap of 3,000,000 kB; said so the next sizing carries 524.
+
+THE READ, placed film 4bcaaff2, the seat's camera, 1280 x 720, point 5830 and its 6 triangles (all "skin behind the lips, its own
+paint" by shade_sum.py's kinds; the head material's doubleSided: absent in the file):
+ pose record                          | 5830 at px      | the 6 triangles' area, nothing before | facing the camera | places NEAREST: middle, A, B, the 64 | covered but something nearer, of the 64
+ (a) rest, the kept still's own       | 640.83, 366.02  | 0.459 px                              | 5 of 6 (0.317 px) | 0, 0, 0, 0                           | 24: showing skin 7, skin behind the lips 17
+ (b) laugh, a record of Dec 9         | 630.00, 365.58  | 1.472 px                              | 0 of 6            | 0, 0, 0, 0                           | 94: showing skin 94
+ (c) cards, a record of Dec 9         | 647.40, 376.04  | 0.325 px                              | 3 of 6 (0.121 px) | 0, 0, 0, 0                           | 21: showing skin 10, skin behind the lips 11
+ The share of point 5830 in any px by the 64: 0.0000 at all three. The kept still's colour at the px of the point's own place at
+ the rest (640,366) is printed in the print with its four neighbours; by the sum that px's nearest surface is not a triangle of 5830.
+
+FORECAST AGAINST THE READ.
+ Z1 (6 triangles; material not doubleSided): 6; absent. HELD.
+ Z2 (rest: no place): 0 under the middle, A, B and the 64. HELD.
+ Z3 (laugh: at least one place of the 64, in 1 to 6 px, share under 0.20): 0 places; every one of the 6 faces away and the showing
+    skin stands before all 94 covered places. WRONG.
+ Z4 (cards: no place): 0. HELD.
+
+WHAT IT MEASURES AND WHAT IT DOES NOT. By this sum, at these three pose records from the seat, no place of the 73 a px has a
+triangle of point 5830 as its nearest surface: its unshaded colour takes no share of any px there. NOT measured: any other pose or
+tick (a wider jaw, a line's mouth shapes; the laugh's jawOpen here is 0.36); the close camera; the drawer's own 16 places; the
+toothpick, body and room (they could only stand before, not uncover). The pose records (b) and (c) are of Dec 9 (weights as the page
+laid them on an older film); (a) is the kept still's own.
+Line 16 is a count of the file's points and stays NOT MET on film by name (one point, 5830); this read changes no row and no bar.
