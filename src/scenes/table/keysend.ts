@@ -116,11 +116,17 @@ export const keysLost = (things: ThingsSlice, dealer: ManName): void => {
 export const stepKeysTaken = (things: ThingsSlice, sal: Readonly<ManState>, dealer: ManName, tick: number, clock: ClockNumbers): void => {
   const t = keysIn(things);
   if (!t || t.owner !== dealer || typeof t.data.takeX !== "number" || typeof t.data.takeZ !== "number" || !liesAsStaked(t)) return;
-  // Asked again (the lead's B6039 (5), way A): the place found on keys_lost may have been found on a tick when
-  // something on its way lay at the usual place, so the search stepped aside toward his money. On each tick of
-  // his "take the keys" until the way begins the search is asked once more, the keys read as nobody's as on
-  // keys_lost, and the answer nearer his point is kept. What this does not cure: a pile that stands at the
-  // place when the way begins.
+  const marks = marksOf(sal, dealer);
+  let grab = -1;
+  for (const m of marks) if (m.mark === "grab") grab = m.tick;
+  // MEASURED: a way begun on the table's tick T is first off its place when the world's tick reads T + 2 (the
+  // table steps tick T as the world goes to T + 1, and the way's first step is on the step after).
+  if (grab < 0 || tick < grab - LEAVES_AFTER_TICKS) return;
+  // Asked again, once (the lead's B6039 (5) and B6219 (4)): the place found on keys_lost may have been found
+  // on a tick when something on its way lay at the usual place, so the search stepped aside toward his money.
+  // On the one tick the way begins the search is asked once more, the keys read as nobody's as on keys_lost,
+  // and the answer nearer his point is kept. What this does not cure: a pile that stands at the place on
+  // that tick.
   const point = takenPoint(dealer);
   t.owner = null;
   const again = freePlaceNear(things, t.id, point, REST_CLEAR_M);
@@ -129,12 +135,6 @@ export const stepKeysTaken = (things: ThingsSlice, sal: Readonly<ManState>, deal
     t.data.takeX = again[0];
     t.data.takeZ = again[1];
   }
-  const marks = marksOf(sal, dealer);
-  let grab = -1;
-  for (const m of marks) if (m.mark === "grab") grab = m.tick;
-  // MEASURED: a way begun on the table's tick T is first off its place when the world's tick reads T + 2 (the
-  // table steps tick T as the world goes to T + 1, and the way's first step is on the step after).
-  if (grab < 0 || tick < grab - LEAVES_AFTER_TICKS) return;
   const to: [number, number] = [t.data.takeX, t.data.takeZ];
   delete t.data.takeX;
   delete t.data.takeZ;
