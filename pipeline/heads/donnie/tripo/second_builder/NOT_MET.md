@@ -4672,3 +4672,29 @@ MEASURED by the tools' prints, QH5 in brackets; seat reads 26.3; 13.3; 26.3 mirr
   0.99 to 0.78.
 They name no bar and word no rule. What a reader sees at 1x: UNKNOWN. No file written; nothing built; the ONE build
 unspent; no bar moved. Records: `qh4/hairline_qh6_px_*.json` and logs.
+
+## 7:43 PM MT, Dec 10: the film ears: a read and ONE forecast by counts (rule RHF4), words pushed BEFORE the count (job 1182); NO build, no film byte changes
+
+Why: at 3:26 PM it stood UNKNOWN which move brings the 7 px and the 1 px that hold rule RHF3 red on bars 4 and 5 ("the
+head triangle in front has no moved corner"). The hairline taught at 7:05 PM that the giving of a px to a point is a limit of
+a reader. RHF3 gave a px that came to the triangle in front NOW; a px can come because a moved triangle that stood in front
+AT STANDING has gone from it.
+
+THE READ (before the first pass; it changes no count): for each px that came into a cell over standing: the px, the depth
+of ours at standing and with the moves and of his, and the head triangle in front now and at standing with its corners'
+places and their moves.
+
+THE FORECAST, rule RHF4, in words (in memory alone; the film ecafd11e alone; no head file written): rule RHF3 as worded at
+3:12 PM with ONE change: a px that came is given to the moved places that are corners of the head triangle in front in
+that px now AND to those of the head triangle that stood in front in it at standing. At most 10 passes. Nothing else
+would move: no shape, no normal, no paint, no index, no other draw.
+
+THE BARS: the five of 4:20 AM for the film ears, word for word, not moved (as written at 1:22 PM above).
+Not read by a count (they need a file): the film's bars on points, bytes and draws; the rows.
+If a bar reads red: I write which and by how much; nothing is built. If every bar reads met: I mail the count; nothing is
+built without the lead's word (a build on the film would change a film byte, which B5784 forbids for the ONE build as it
+stands).
+STATED beforehand: whether RHF4 meets all five is UNKNOWN before the count. A check of the tool on itself: its standing
+cells and its cells before the first pass must read as jobs 1140 and 1152 (283 against 276; 430 against 429).
+Tool: `ear_held_move_held_from_the_seats_px_given_also_to_the_triangle_in_front_at_standing.py` (RHF3's tool, copied, the
+one change and the one print more).
