@@ -853,3 +853,31 @@ header does not cover a fitted file) beside this folder's rough
   0ede6f9a's at each of the five x (-77.41, -77.41, -80.25,
   -77.75, -76.83), as the film's fit did (0.08 at most).
 - R3. The hold at x 0 on the fitted rough: within 0.2 of -3.51.
+
+## READ: the lip's foot reader on the join's rough (3:03 PM MT)
+
+MEASURED, rough; a copy of the join's own rough 6d6ee6fb (FITTED;
+the reader's header does not cover a fitted file, named so
+wherever quoted) beside this folder's rough 0ede6f9a (NOT FITTED),
+by lip_foot_by_points.py unchanged at d4a4b369b, 0 files
+differing. Record: b6437/b6512_lip_foot_by_points_on_a_copy_of_
+the_joins_rough_6d6ee6fb_beside_0ede6f9a.json. As printed (mm):
+
+    checkout 0 points 6785 6677
+    6d6ee6fb peak [-77.33, -77.29, -80.16, -77.69, -76.77]
+    0ede6f9a peak [-77.41, -77.41, -80.25, -77.75, -76.83]
+    6d6ee6fb less 0ede6f9a [0.08, 0.12, 0.09, 0.06, 0.06]
+    hold x0 -3.6 -3.51
+
+- The join's rough reads 0.06 to 0.12 mm from this folder's rough
+  at the reader's peak; row B4151 (2)'s rough pin is this
+  folder's rough's own reading and its cell allows 0.5.
+- Beside it, same reader: the join's film reads 1.26 to 5.27 mm
+  from 2da45963 (above). The two tiers on the join do not stand
+  alike against this folder's pair by this reader.
+
+Forecasts: R1 held. R2 MISSED at one x of five (0.12 at x -15, not
+within 0.1). R3 held (-3.60 beside -3.51). The paper's sum, by
+tool: 43 forecast cells, 14 not held, 1 not judged.
+Nothing is called MET or red; the row did not run on the join's
+files. Not read against his records (reader and row are not his).

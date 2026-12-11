@@ -1,0 +1,171 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lip_foot_by_points.py",
+ "says": "B6512: the lip's foot by points on a copy of the join's own rough 6d6ee6fb (FITTED) beside this folder's rough; forecast R1 to R3",
+ "faces": {
+  "hold": {
+   "mouthSmileLeft": 0.75,
+   "mouthSmileRight": 0.75,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "mouthLowerDownLeft": 0.4,
+   "mouthLowerDownRight": 0.4,
+   "jawOpen": 0.6,
+   "mouthUpperUpLeft": 0.22,
+   "mouthUpperUpRight": 0.22
+  },
+  "peak": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25
+  }
+ },
+ "faceXMm": [
+  -30,
+  -15,
+  0,
+  15,
+  30
+ ],
+ "checkout": {
+  "commit": "d4a4b369b79006e0fd653c19106e34e8e8d812fd",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "heads": {
+  "joins_rough": {
+   "file": "join.rough.copy.glb",
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "bytes": 3489212,
+   "tier": "rough",
+   "cornerPoints": [
+    524,
+    475
+   ],
+   "points": 6785,
+   "hold": {
+    "-30": {
+     "point": 6514,
+     "footYMm": -80.02,
+     "mmUnderTheCornerLine": -6.1
+    },
+    "-15": {
+     "point": 801,
+     "footYMm": -80.77,
+     "mmUnderTheCornerLine": -5.27
+    },
+    "0": {
+     "point": 979,
+     "footYMm": -82.36,
+     "mmUnderTheCornerLine": -3.6
+    },
+    "15": {
+     "point": 2834,
+     "footYMm": -80.4,
+     "mmUnderTheCornerLine": -5.48
+    },
+    "30": {
+     "point": 6512,
+     "footYMm": -80.21,
+     "mmUnderTheCornerLine": -5.59
+    }
+   },
+   "peak": {
+    "-30": {
+     "point": 744,
+     "footYMm": -77.33,
+     "mmUnderTheCornerLine": -4.69
+    },
+    "-15": {
+     "point": 3161,
+     "footYMm": -77.29,
+     "mmUnderTheCornerLine": -4.58
+    },
+    "0": {
+     "point": 979,
+     "footYMm": -80.16,
+     "mmUnderTheCornerLine": -1.56
+    },
+    "15": {
+     "point": 6343,
+     "footYMm": -77.69,
+     "mmUnderTheCornerLine": -3.89
+    },
+    "30": {
+     "point": 6511,
+     "footYMm": -76.77,
+     "mmUnderTheCornerLine": -4.66
+    }
+   }
+  },
+  "folder": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "bytes": 3550244,
+   "tier": "rough",
+   "cornerPoints": [
+    524,
+    475
+   ],
+   "points": 6677,
+   "hold": {
+    "-30": {
+     "point": 6650,
+     "footYMm": -80.1,
+     "mmUnderTheCornerLine": -6.02
+    },
+    "-15": {
+     "point": 801,
+     "footYMm": -80.82,
+     "mmUnderTheCornerLine": -5.22
+    },
+    "0": {
+     "point": 979,
+     "footYMm": -82.45,
+     "mmUnderTheCornerLine": -3.51
+    },
+    "15": {
+     "point": 2834,
+     "footYMm": -80.45,
+     "mmUnderTheCornerLine": -5.43
+    },
+    "30": {
+     "point": 6648,
+     "footYMm": -80.28,
+     "mmUnderTheCornerLine": -5.52
+    }
+   },
+   "peak": {
+    "-30": {
+     "point": 6550,
+     "footYMm": -77.41,
+     "mmUnderTheCornerLine": -4.62
+    },
+    "-15": {
+     "point": 3161,
+     "footYMm": -77.41,
+     "mmUnderTheCornerLine": -4.46
+    },
+    "0": {
+     "point": 979,
+     "footYMm": -80.25,
+     "mmUnderTheCornerLine": -1.47
+    },
+    "15": {
+     "point": 6475,
+     "footYMm": -77.75,
+     "mmUnderTheCornerLine": -3.82
+    },
+    "30": {
+     "point": 6647,
+     "footYMm": -76.83,
+     "mmUnderTheCornerLine": -4.59
+    }
+   }
+  }
+ }
+}
