@@ -1,0 +1,68 @@
+base : Tests  10 failed | 5 passed | 16 skipped (31); rough rows read 15: green 5, RED 10
+trial: Tests  12 failed | 3 passed | 16 skipped (31); rough rows read 15: green 3, RED 12
+  row  1 RED     -> RED      rough: no dark px stands between his lip's edge and the tops of his upper teeth (the copy 
+  row  2 RED     -> RED      rough: no column inside his upper row (the 6 at each end left out) is lit under 0.8 of the
+  row  3 green   -> RED      DIFFERS  rough: the end bands of his upper row are no lighter against its middle third than the cop
+  row  4 RED     -> RED      rough: the lower edge of his upper row runs level for no more px than the copy's (14 px; r
+  row  5 RED     -> RED      rough: the end bands of his upper row stand no taller against its middle third than the co
+  row  6 green   -> green    rough: over the last 20 px into each corner the light of his upper row falls as far as the
+  row  7 RED     -> RED      rough: his upper row as lit stands at the copy's light, no lighter and not far darker (a m
+  row  8 RED     -> RED      rough: the outermost 8 in 100 of his upper row's columns at each end stand within 0.06 of 
+  row  9 RED     -> RED      rough: the lower edge of his upper row has 6 to 8 low points, a tooth's tip between two no
+  row 10 RED     -> RED      rough: inside his upper row (the outermost 8 in 100 of its columns at each end left out) i
+  row 11 RED     -> RED      rough: his upper row as lit thins toward its ends as the copy's does: the mean height of a
+  row 12 green   -> RED      DIFFERS  rough: the dark between each end of his upper row and his mouth's corner, as a share of th
+  row 13 green   -> green    rough: no px the outline of his upper row takes stands outside his head's draws (a px the 
+  row 14 RED     -> RED      rough, the hold: no px under Lum 40 of the mouth's piece stands in the box at either corne
+  row 15 green   -> green    rough, the hold: the line above the tops of his upper teeth holds no px of the mouth's pie
+rows 1
+   base : upper row 125 columns, x 775 to 899, outline 2266 px (5 meshes drawn with paint alone, 17 shapes set); the dark over the tooth tops 137 px in 69 columns, the tallest run 18 px
+   trial: upper row 129 columns, x 775 to 903, outline 2348 px (5 meshes drawn with paint alone, 17 shapes set); the dark over the tooth tops 153 px in 75 columns, the tallest run 19 px
+rows 3
+   base : light, lum of 255, left 163.4, right 145.2, middle 203.9: 0.801 and 0.712 of the middle (bars 0.84 and 0.72
+   trial: light, lum of 255, left 164.7, right 147.5, middle 203.4: 0.81 and 0.725 of the middle (bars 0.84 and 0.72
+rows 4
+   base : longest level run 38 px (x 180 to 217, y 109), 3 low points, 125 columns
+   trial: longest level run 40 px (x 180 to 219, y 109), 3 low points, 129 columns
+rows 5 and 8
+   base : left 15.9 px, right 17.8 px, middle 19.4 px: 0.82 and 0.918 of the middle
+   trial: left 15.9 px, right 18 px, middle 19.3 px: 0.824 and 0.933 of the middle
+rows 6
+   base : light, lum of 255, left 106.4 over 197.5, right 87.5 over 202.5: 0.539 and 0.432 (bars 0.78 and 0.75)
+   trial: light, lum of 255, left 106.4 over 197.5, right 93.5 over 199.8: 0.539 and 0.468 (bars 0.78 and 0.75)
+rows teeth over lip, no bar on rough
+   base : [mouthpage] rough teeth over lip on the tree's own head, no bar on this tier (the row of B3747 (2) is film's): 1.206 (teeth 188.6, lip 156.4; the lip's top at y 155, under a run of teeth-coloured px in 7 of the 7 middle columns; the crease at y 180; the parts'
+   trial: [mouthpage] rough teeth over lip on the trial head /tmp/l11/wl14.rough.glb, no bar on this tier (the row of B3747 (2) is film's): 1.209 (teeth 189, lip 156.4; the lip's top at y 155, under a run of teeth-coloured px in 7 of the 7 middle columns; the crease at 
+rows 9 and 10
+   base : inside the row (the outermost 10 columns at each end left out) 0 steps of 3 px or more; 1 low points of 4 columns or fewer
+   trial: inside the row (the outermost 10 columns at each end left out) 0 steps of 3 px or more; 1 low points of 4 columns or fewer
+rows 12
+   base : the row as lit (Lum over 100, green over 0.7 of red, 2074 px) stands on x 135 to 255, 121 px (the node's outline on x 133 to 257); the dark (Lum under 70) outward of its ends 15 and 26 px of a mouth of 162 px: 0.093 and 0.16 (bars 0.097 and 0.168, each within 0.04; the copy 15.5 and 27 px of 160.5);
+   trial: the row as lit (Lum over 100, green over 0.7 of red, 2174 px) stands on x 135 to 260, 126 px (the node's outline on x 133 to 261); the dark (Lum under 70) outward of its ends 15 and 21 px of a mouth of 162 px: 0.093 and 0.13 (bars 0.097 and 0.168, each within 0.04; the copy 15.5 and 27 px of 160.5);
+rows 13
+   base : 0 px in 0 columns, of an outline of 2266 px in 125 columns on x 133 to 257
+   trial: 0 px in 0 columns, of an outline of 2348 px in 129 columns on x 133 to 261
+the failed rows' own lines, base:
+   AssertionError: dark px over the tooth tops in 69 of 125 columns, the tallest run 18 px: expected 137 to be less than or equal to 0
+   AssertionError: columns lit under 0.8 of the row's median: 143+2 199+1 230+1 241+3 247+3: expected 10 to be less than or equal to 0
+   AssertionError: the lower edge runs level for 38 px from x 180 at y 109, with 3 low points along the row: expected 38 to be less than or equal to 14
+   AssertionError: the end bands stand 0.82 (left) and 0.918 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+   AssertionError: the upper row as lit stands at a mean Lum of 186.9 (its paint alone 196.3): expected { lit: 186.9, notLighter: false, …(1) } to deeply equal { lit: 186.9, notLighter: true, …(1) }
+   AssertionError: the outermost 8 in 100 stand 0.737 (left) and 0.881 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+   AssertionError: the lower edge has 3 low points: x 157 to 161 at y 105; x 180 to 217 at y 109; x 234 to 237 at y 105: expected { lowPoints: 3, enough: false, …(1) } to deeply equal { lowPoints: 3, enough: true, …(1) }
+   AssertionError: steps: none; points: x 234 to 237 at y 105: expected { steps: +0, points: 1 } to deeply equal { steps: +0, points: +0 }
+   AssertionError: the end tenths stand 0.821 (left) and 0.771 (right) of the middle tenth's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+   AssertionError: dark px of the mouth's piece in the boxes at the picture's right and left corners (none; hollow 18): expected [ +0, 18 ] to deeply equal [ +0, +0 ]
+the failed rows' own lines, trial:
+   AssertionError: dark px over the tooth tops in 75 of 129 columns, the tallest run 19 px: expected 153 to be less than or equal to 0
+   AssertionError: columns lit under 0.8 of the row's median: 143+2 233+1 244+4 251+3: expected 10 to be less than or equal to 0
+   AssertionError: the end bands stand at 0.81 (left) and 0.725 (right) of the middle's light: expected { left: true, right: false } to deeply equal { left: true, right: true }
+   AssertionError: the lower edge runs level for 40 px from x 180 at y 109, with 3 low points along the row: expected 40 to be less than or equal to 14
+   AssertionError: the end bands stand 0.824 (left) and 0.933 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+   AssertionError: the upper row as lit stands at a mean Lum of 187.4 (its paint alone 197.1): expected { lit: 187.4, notLighter: false, …(1) } to deeply equal { lit: 187.4, notLighter: true, …(1) }
+   AssertionError: the outermost 8 in 100 stand 0.741 (left) and 0.891 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+   AssertionError: the lower edge has 3 low points: x 157 to 161 at y 105; x 180 to 219 at y 109; x 237 to 240 at y 105: expected { lowPoints: 3, enough: false, …(1) } to deeply equal { lowPoints: 3, enough: true, …(1) }
+   AssertionError: steps: none; points: x 237 to 240 at y 105: expected { steps: +0, points: 1 } to deeply equal { steps: +0, points: +0 }
+   AssertionError: the end tenths stand 0.831 (left) and 0.798 (right) of the middle tenth's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+   AssertionError: the dark at the corners stands 0.093 (left) and 0.13 (right) of the mouth's width, the row 0.778 of it: expected { left: true, right: true, row: false } to deeply equal { left: true, right: true, row: true }
+   AssertionError: dark px of the mouth's piece in the boxes at the picture's right and left corners (none; hollow 18): expected [ +0, 18 ] to deeply equal [ +0, +0 ]

@@ -1,0 +1,5 @@
+before the make 1:53:33 AM memory 7164 disk 3378
+after the make: wl14 rough 406b8e06 3489228 B; disk 3371 1:53:40 AM; lowest so far 3374 MB at 1:53:40 AM 1:53:40 AM memory 7166 disk 3374
+before the rough page draw, trial 406b8e06 1:53:41 AM memory 7166 disk 3374
+page rough: CAP ended after 99 s; wtJ 4afd7ee6e stray 0 1:55:20 AM   1:55:21 AM memory 7151 disk 3374
+the watcher: lowest free disk 3233 MB at 1:53:54 AM, 105 reads 1:55:21 AM memory 7151 disk 3374
