@@ -120,3 +120,9 @@ mine red, and none says it does not. I would hold it only if it comes as a trial
 words; bars and forecast pushed first; one change, on scratch in shared memory; my rows above read on that file from both eyes, his
 two boxes read by him; then two readers and the lead's word before anything is placed. A whole row moved as one is not a bend
 (B4003 stands untouched by it). Until then the teeth's place on Vince stays as it is and I change nothing.
+
+## Added 6:48 AM MT, after B6230 (no line above is changed)
+The check's steps 4 to 6 are tests. My scratch clone is a sparse checkout (pipeline/trials/b6230/RESULT_b6230.md is its record: see
+pipeline/mouth/trials/b6230/RESULT_b6230.md). So after the lay those steps are read either on a whole tree of the line the file is
+laid on, or on the sparse clone and then named as a side-by-side in that clone and no more. Steps 1 to 3 read the file's own bytes and
+do not depend on the tree.
