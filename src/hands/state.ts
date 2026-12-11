@@ -50,6 +50,12 @@ export interface HandMore {
   sentTo?: { id: string; at: [number, number]; tick: number };
   /** The fingers' curls at the tick the stroke in reverse gave the hold: they close from these as the thing comes (the lead's B1366, 4). */
   curlFrom?: FiveFingers;
+  /**
+   * THE HOLD-OVER (a scratch build, the lead's B6238 (5)): how many ticks running a hand given by its joints, holding
+   * a thing with no hold named by its source, has read open. Absent on every other tick, and always for a hand with
+   * no joints (a scripted hand, a controller).
+   */
+  openRun?: number;
   /** The tick the fingers last closed (a pinch or a fist began), -1 before any. */
   closedAt: number;
   /** 0 empty or settled into the grip; 1 the first stage of a flat thing (fingertips slide it up off the felt); 2 closing into the grip. */

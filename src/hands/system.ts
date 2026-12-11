@@ -197,6 +197,14 @@ export interface HandsSystem extends System {
 const MAX_VALID_TICK = 1e9;
 const MAX_HAND_SPEED = 50;
 const TELEPORT_STEP_M = 2.0;
+/**
+ * THE HOLD-OVER (a scratch build, the lead's B6238 (5); HOLD_OVER_BUILD.md, pushed before it). A hand given by its
+ * joints that holds a thing lets go by reading open only once it has read open on this many ticks running, WHILE its
+ * palm goes under carryMetresPerSecond (the whole speed, x, y and z). A palm at that speed or faster (a toss) lets go
+ * on the tick, as before; so does a hand whose tracking is lost. The take keeps its one tick. A hand with no joints
+ * (a scripted hand, a controller) and a source that names its hold are not asked.
+ */
+const HOLD_OVER_TICKS = 3;
 
 const finiteBounded3 = (v: Vec3 | undefined): v is Vec3 =>
   Array.isArray(v) &&
@@ -293,6 +301,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     m.twoStage = false;
     if (m.byStroke !== undefined) delete m.byStroke;
     if (m.curlFrom !== undefined) delete m.curlFrom;
+    if (m.openRun !== undefined) delete m.openRun;
   };
 
   /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
@@ -414,7 +423,15 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     let letGo = false;
     if (st.holds !== null) {
       const existing = port.shape(world, st.holds);
-      if (input.holds === null || (input.holds === undefined && isOpen({ pinch: inPinch, curl: inCurl })) || (typeof input.holds === "string" && input.holds !== st.holds)) letGo = true;
+      let readsOpen = input.holds === undefined && isOpen({ pinch: inPinch, curl: inCurl });
+      if (input.holds === undefined && input.joints !== null && input.joints !== undefined) {
+        if (readsOpen) {
+          m.openRun = (m.openRun ?? 0) + 1;
+          const slow = !teleported && dist(palmNow, palmWas) * hz < T.carryMetresPerSecond;
+          if (slow && m.openRun < HOLD_OVER_TICKS) readsOpen = false;
+        } else if (m.openRun !== undefined) delete m.openRun;
+      }
+      if (input.holds === null || readsOpen || (typeof input.holds === "string" && input.holds !== st.holds)) letGo = true;
       else if (!existing || !finiteBounded3(existing.p) || !Number.isFinite(existing.radius) || !Number.isFinite(existing.halfHeight)) letGo = true;
     }
     if (letGo) releaseHold(st, m, tick);
