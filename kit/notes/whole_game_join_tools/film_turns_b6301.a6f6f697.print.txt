@@ -1114,3 +1114,60 @@ WHAT IS UNKNOWN: a card (the T4 reads of the reload row are STATED in that file'
   headset; what a player sees or hears in the stand (the reader cannot see the screen's own pictures).
 ALSO SEEN, NOT ASKED: from the press to turn 1's start no callback is given for 7.24 to 9.36 s on both trees, and a second stand of 3.83 to 4.25 s falls by turn 6 in all 12 presses; the six-turn row would not
   read the first span unless its words name it.
+
+==== B6539, read 3:05:43 PM MT Dec 11 (clock read in its own step). (1) a9's added lines as a diff against a8; (4) the twelve presses; by file, the programs ====
+(1) THE DIFF, a9.mjs against a8.mjs (diff a8.mjs a9.mjs, each line cut at 330 characters; whole in b6301/q19/a9_against_a8.diff.txt). All twelve presses are
+    a9's; none of a8's is among them. The commit each press ran from is in the table below and in q19.record.json.
+139a140,150
+> // B6519 (3): a8.mjs as it ran, and these added lines alone: a second init script (init2) that keeps each AudioContext the page makes and, at the start ("a")
+> // and the end ("b") of every animation callback after the press, writes down the time, the turn, each sound context's state and clock, the page's own
+> // marks of what it shows (body data-page, data-picture, #still and #view hidden or not) and a8's own running count of draw calls. One more read at the end.
+> const init2 = () => {
+>   const st = { acs: [], samp: [], err: null }; window.__b6519 = st;
+>   try { for (const k of ["AudioContext", "webkitAudioContext"]) { const A0 = window[k]; if (!A0) continue; window[k] = class extends A0 { constructor(...a) { super(...a); st.acs.push(this); } }; } } catch (e) { st.err = "ac: " + String(e).slice(0, 120); }
+>   const hid = (id) => { const e = document.getElementById(id); return e ? (e.hidden || e.style.display === "none" ? "hidden" : "not hidden") : "none"; };
+>   const samp = (at) => { try { const s = window.__b4561; if (!s || s.press < 0 || st.samp.length >= 600) return; st.samp.push({ at, t: performance.now() - s.press, turn: s.frames - s.framesAtPress, ac: st.acs.map((c) => [c.state, c.currentTime]), page: document.body.dataset.page || null, picture: document.body.dataset.picture 
+>   const raf1 = window.requestAnimationFrame.bind(window);
+>   window.requestAnimationFrame = (cb) => raf1((ts) => { samp("a"); try { return cb(ts); } finally { samp("b"); } });
+> };
+147a159
+>   await context.addInitScript(init2); // B6519 (3)
+179a192
+>   try { globalThis.__b6519got = await page.evaluate(() => { const st = window.__b6519; return st ? { samp: st.samp, acs: st.acs.length, err: st.err || null } : null; }); } catch (e) { globalThis.__b6519got = { readError: String(e).slice(0, 200) }; } // B6519 (3)
+204c217
+<   try { const { writeFileSync } = await import("node:fs"); const tag = process.argv[4] || `${tier}_${Date.now()}`; writeFileSync(`/tmp/b6301/a8_${tag}.got.json`, JSON.stringify({ got, clock, T })); if (profile) writeFileSync(`/tmp/b6301/a8_${tag}.profile.json`, JSON.stringify(profile)); const { report } = await import("./p6.mj
+---
+>   try { const { writeFileSync } = await import("node:fs"); const tag = process.argv[4] || `${tier}_${Date.now()}`; writeFileSync(`/tmp/b6301/a9_${tag}.got.json`, JSON.stringify({ got, clock, T, b6519: globalThis.__b6519got || null })); if (profile) writeFileSync(`/tmp/b6301/a8_${tag}.profile.json`, JSON.stringify(profile)); co
+(4) THE TWELVE PRESSES, from what a9 wrote down, no new line run (MEASURED; "between" = from one turn's start to the next, no callback running in it;
+    whether the page's thread is free then is NOT READ):
+press: where the 5 s lies | its ms | ms in getProgramParameter (where a call of 50 ms or over was printed; its turn) | draw calls on turn 2 | commit the reader ran from
+TIP 1: between turn 2's start and turn 3's (no callback running; turn 2 itself 15.0 ms) | 5106.1 ms | 67.4 ms on turn 3 | 0 | 63cfc1a7
+TIP 2: inside turn 2 (on the page's thread) | 5694.3 ms | 5572.5 ms on turn 2 | 81 | 63cfc1a7
+TIP 3: inside turn 2 (on the page's thread) | 5121.4 ms | 5013.4 ms on turn 2 | 81 | 4c4d402e
+TIP 4: between turn 3's start and turn 4's (no callback running; turn 2 16.9 ms, turn 3 2.1 ms) | 5365.1 ms | 67.3 ms on turn 4 | 0 | 4c4d402e
+TIP 5: between turn 3's start and turn 4's (no callback running; turn 2 20.1 ms, turn 3 0.1 ms) | 5679.0 ms | 67.9 ms on turn 4 | 0 | 4c4d402e
+TIP 6: inside turn 2 (on the page's thread) | 5005.7 ms | 4872.7 ms on turn 2 | 81 | 4c4d402e
+T2 1: between turn 2's start and turn 3's (no callback running; turn 2 itself 100.0 ms) | 5516.1 ms | none printed | 81 | 63cfc1a7
+T2 2: between turn 2's start and turn 3's (no callback running; turn 2 itself 25.8 ms) | 5145.6 ms | none printed | 0 | 4c4d402e
+T2 3: between turn 2's start and turn 3's (no callback running; turn 2 itself 83.1 ms) | 4656.4 ms | none printed | 81 | 4c4d402e
+T2 4: between turn 2's start and turn 3's (no callback running; turn 2 itself 98.4 ms) | 5135.5 ms | none printed | 81 | 4c4d402e
+T2 5: between turn 2's start and turn 3's (no callback running; turn 2 itself 111.4 ms) | 5185.3 ms | none printed | 81 | 4c4d402e
+T2 6: between turn 2's start and turn 3's (no callback running; turn 2 itself 141.0 ms) | 5360.1 ms | none printed | 81 | 4c4d402e
+    Counts: the tip, inside turn 2 in 3 of 6 (presses 2, 3, 6), between turn 2 and 3 in 1 (press 1), between turn 3 and 4 in 2 (presses 4, 5). T2, between
+    turn 2 and 3 in 6 of 6. Where the tip's 5 s is not inside a turn, the same getProgramParameter call is printed at 67 to 68 ms on the turn after it.
+BY FILE AND FROM THE SAME READINGS, NOT RUN: WHICH PROGRAMS ARE FIRST LINKED ON THAT TURN
+    None. In 12 of 12 presses 0 programs were first built after the press. On turn 1 two MeshDepthMaterial programs are linked AGAIN from sources linked
+    before the press ([USE_SHADOWMAP OPAQUE DOUBLE_SIDED] and [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED]), 12 of 12; printed, not judged, by B4561 (2).
+    The call that holds is not a link: it is the FIRST ASK of a program already linked before the press: MeshBasicMaterial [USE_MAP USE_COLOR
+    USE_SHADOWMAP], sources 17790.2ab11d76/13489.233d507b, linked 2 turns before the press, first asked (getProgramParameter 35718, ACTIVE_UNIFORMS) on
+    the tip's turn 2 (presses 2, 3, 6), turn 3 (press 1) or turn 4 (presses 4, 5). On T2 it is not asked after the press in any of 6 (T2 asks it before).
+    By file it is the program of the rough tier's words batch (src/ui/roughbatch.ts, mesh ui.words.rough.unlit), hidden in the lobby, first drawn seated.
+WHAT THE PAGE DOES TODAY TO MAKE PROGRAMS READY BEFORE SIT DOWN (by file, the tip 0743e0b4; both files the lead's, B794):
+    a. src/capture/api.ts lines 322 to 337 (B2523 (2)): during the load screen it draws the scene once unseen and awaits sampler.compileAsync.
+       src/core/sampler.ts lines 243 to 262: that returns at once where the drawer lacks KHR_parallel_shader_compile (line 248), as software drawing does.
+    b. src/capture/api.ts lines 575 to 582 (B4561 (2), a trial): once the lobby's frame is drawn, sampler.compileRest, once a scene.
+       src/core/sampler.ts lines 269 to 288: on a drawer without that extension it calls renderer.compile(scene, camera): hidden meshes' programs are
+       LINKED; by its own words "No program's result is asked for here."
+    So today the words batch's program is linked before the press and its result is first asked when the batch is first drawn, after the press. T2's
+    trial (src/ui/roughbatch.ts askAtRender, src/ui/words3d.ts) asks it in the lobby. By these readings the ask moved; the 5 s stand did not shorten.
+    What the drawer does in the 5 s: NOT READ.

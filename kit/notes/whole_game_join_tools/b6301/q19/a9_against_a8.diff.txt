@@ -1,0 +1,20 @@
+139a140,150
+> // B6519 (3): a8.mjs as it ran, and these added lines alone: a second init script (init2) that keeps each AudioContext the page makes and, at the start ("a")
+> // and the end ("b") of every animation callback after the press, writes down the time, the turn, each sound context's state and clock, the page's own
+> // marks of what it shows (body data-page, data-picture, #still and #view hidden or not) and a8's own running count of draw calls. One more read at the end.
+> const init2 = () => {
+>   const st = { acs: [], samp: [], err: null }; window.__b6519 = st;
+>   try { for (const k of ["AudioContext", "webkitAudioContext"]) { const A0 = window[k]; if (!A0) continue; window[k] = class extends A0 { constructor(...a) { super(...a); st.acs.push(this); } }; } } catch (e) { st.err = "ac: " + String(e).slice(0, 120); }
+>   const hid = (id) => { const e = document.getElementById(id); return e ? (e.hidden || e.style.display === "none" ? "hidden" : "not hidden") : "none"; };
+>   const samp = (at) => { try { const s = window.__b4561; if (!s || s.press < 0 || st.samp.length >= 600) return; st.samp.push({ at, t: performance.now() - s.press, turn: s.frames - s.framesAtPress, ac: st.acs.map((c) => [c.state, c.currentTime]), page: document.body.dataset.page || null, picture: document.body.dataset.picture 
+>   const raf1 = window.requestAnimationFrame.bind(window);
+>   window.requestAnimationFrame = (cb) => raf1((ts) => { samp("a"); try { return cb(ts); } finally { samp("b"); } });
+> };
+147a159
+>   await context.addInitScript(init2); // B6519 (3)
+179a192
+>   try { globalThis.__b6519got = await page.evaluate(() => { const st = window.__b6519; return st ? { samp: st.samp, acs: st.acs.length, err: st.err || null } : null; }); } catch (e) { globalThis.__b6519got = { readError: String(e).slice(0, 200) }; } // B6519 (3)
+204c217
+<   try { const { writeFileSync } = await import("node:fs"); const tag = process.argv[4] || `${tier}_${Date.now()}`; writeFileSync(`/tmp/b6301/a8_${tag}.got.json`, JSON.stringify({ got, clock, T })); if (profile) writeFileSync(`/tmp/b6301/a8_${tag}.profile.json`, JSON.stringify(profile)); const { report } = await import("./p6.mj
+---
+>   try { const { writeFileSync } = await import("node:fs"); const tag = process.argv[4] || `${tier}_${Date.now()}`; writeFileSync(`/tmp/b6301/a9_${tag}.got.json`, JSON.stringify({ got, clock, T, b6519: globalThis.__b6519got || null })); if (profile) writeFileSync(`/tmp/b6301/a8_${tag}.profile.json`, JSON.stringify(profile)); co

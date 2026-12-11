@@ -1,0 +1,13 @@
+press: where the 5 s lies | its ms | ms in getProgramParameter (where a call of 50 ms or over was printed; its turn) | draw calls on turn 2 | commit the reader ran from
+TIP 1: between turn 2's start and turn 3's (no callback running; turn 2 itself 15.0 ms) | 5106.1 ms | 67.4 ms on turn 3 | 0 | 63cfc1a7
+TIP 2: inside turn 2 (on the page's thread) | 5694.3 ms | 5572.5 ms on turn 2 | 81 | 63cfc1a7
+TIP 3: inside turn 2 (on the page's thread) | 5121.4 ms | 5013.4 ms on turn 2 | 81 | 4c4d402e
+TIP 4: between turn 3's start and turn 4's (no callback running; turn 2 16.9 ms, turn 3 2.1 ms) | 5365.1 ms | 67.3 ms on turn 4 | 0 | 4c4d402e
+TIP 5: between turn 3's start and turn 4's (no callback running; turn 2 20.1 ms, turn 3 0.1 ms) | 5679.0 ms | 67.9 ms on turn 4 | 0 | 4c4d402e
+TIP 6: inside turn 2 (on the page's thread) | 5005.7 ms | 4872.7 ms on turn 2 | 81 | 4c4d402e
+T2 1: between turn 2's start and turn 3's (no callback running; turn 2 itself 100.0 ms) | 5516.1 ms | none printed | 81 | 63cfc1a7
+T2 2: between turn 2's start and turn 3's (no callback running; turn 2 itself 25.8 ms) | 5145.6 ms | none printed | 0 | 4c4d402e
+T2 3: between turn 2's start and turn 3's (no callback running; turn 2 itself 83.1 ms) | 4656.4 ms | none printed | 81 | 4c4d402e
+T2 4: between turn 2's start and turn 3's (no callback running; turn 2 itself 98.4 ms) | 5135.5 ms | none printed | 81 | 4c4d402e
+T2 5: between turn 2's start and turn 3's (no callback running; turn 2 itself 111.4 ms) | 5185.3 ms | none printed | 81 | 4c4d402e
+T2 6: between turn 2's start and turn 3's (no callback running; turn 2 itself 141.0 ms) | 5360.1 ms | none printed | 81 | 4c4d402e
