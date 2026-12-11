@@ -1,0 +1,27 @@
+THE READERS' FOUR THINGS (list line 18), what files say of whose each is. No draw, no look of mine. Written 3:04:21 AM MT Dec 11, 2026 (clock read).
+The readers' words are STATED by x2 and z2 (sheet m458; my Mail 180). Every number below is MEASURED by the print named, or marked.
+
+Q0 Where my making touches the lips' skin at all (b6133/a7.out; python3 -B a7.py). The laugh at the page's seat, a window over the whole mouth:
+   bcbbbe7c's film against the head's own film at 708fd2123: 1,084 skin points; 923 under 0.01 mm; 134 at 0.05 mm or more, the most 0.20 mm.
+   the tip's film against the head's own film at dbbcddf7:    1,084 skin points; 923 under 0.01 mm; 134 at 0.05 mm or more, the most 0.20 mm.
+   By quarter the 134 are the same on both: upper left 38, upper right 47, lower left 22, lower right 27.
+   So my making moves the same skin points by the same little on both films. A thing of the lips' shape that stands in bcbbbe7c's cell alone is not a point
+   my making moved there and not on the tip. The head's two films differ at the corners by up to 11.5 px in three shapes (a4.out).
+   Not read: the hold and the spoken shape; shading; the normals. UNKNOWN.
+
+Q1 "the right end of the row much darker" (x2, film rows 1, 2, 3: 0.66 to 0.70 of the middle; the tip 0.87 to 0.88).
+   Mine: the paint key teethEndsShade.film, in bcbbbe7c's fit only (b6118/r36.out: the end sixths' paint 0.621 and 0.521 of the middle, the tip 0.909 and 0.922).
+   The page asks for it: film row 3's bars are at most 0.84 and 0.72 of the middle; bcbbbe7c reads 0.827 and 0.701, green; the tip 0.908 and 0.869, red
+   (b6109/t16.cmp.out). The readers' 0.66 to 0.70 is what that bar asks for at the right.
+   So here the page's bar and the readers' word pull opposite ways. That is not mine to rule.
+Q2 "saw-toothed lip edges at the corners" (x2, film row 4, the spoken shape).
+   The lips' skin. By Q0 not a point of mine that the tip lacks, in the laugh. One of the three shapes that differ between the head's two films is viseme_aa,
+   a speech shape. Whether the edge seen is the head's film of 47ee8bdd, or shading: UNKNOWN; the spoken shape is not read.
+Q3 "a lump on the upper lip's rim at the right" (z2, film rows 1 and 3).
+   Upper right quarter: my making moves 47 skin points by up to 0.20 mm, on both films alike. The head's films differ there in the laugh.
+   Whether the lump is the head's film, the cut's edge, or shading: UNKNOWN.
+Q4 "slits at the picture's right end only" (z2, rough rows 5, 6, 7).
+   Mine alone. On rough the head is one file under both mouths and not one skin point near the ends differs (b6133/r1.page.txt, R1 to R5).
+   It stands with list lines 4 and 6.
+Q5 a7's forecast: held (all within 0.20 mm; 134 under 150; the quarters alike). Where the head's own points that the film no longer holds stand was not read
+   closely enough to say "in the opening": by quarter 951, 938, 247, 222 of 2,358.
