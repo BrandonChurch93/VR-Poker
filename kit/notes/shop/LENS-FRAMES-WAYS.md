@@ -5215,3 +5215,22 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **UNKNOWN, mine:** why the world's hold comes later than the script's in 9 starts on 1c6baf8b.
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 103. In words, forecast first: why the hold comes later than the script says in 9 starts (read-only, 1c6baf8b) (10:03 AM MT)
+
+**Why.** The last UNKNOWN of mine: in 9 held starts on 1c6baf8b the world's hand holds the thing later than the script's phases say (darts right seeds 11, 26, 40, 50, 54, 57, 79, 85 by 1 to 3 ticks; bottle rocket left seed 66 by 16; the control of tests/shop.reachend.print.ts, 839 of 848).
+
+**STATED from the file, 1c6baf8b.** The script only names the thing (`holds` on a phase, src/hands/sources/scripted.ts); the hold is given by the hands' system (src/hands/system.ts lines 421 to 501): on a tick the source names a thing and the hand holds nothing, the thing is taken if the grip point (the pinch point, or the palm's point when the thing's grip is "fist"), set in the wrist's frame as the wrist stood at the end of the tick before, lies within T.grabReachM (0.042 m, src/hands/tuning.ts) of the thing's surface as the system reckons it (flat: across its face and off it; else the distance to its middle less the greater of its radius and half height). Out of reach, no hold on that tick, and the next tick asks again. A reading, not a count.
+
+**The read, read-only, on 1c6baf8b:** `npx tsx /tmp/fg/lv/cfg/hold9.mts`: the 180 starts of the darts in the right hand and the bottle rocket in the left (they hold all 9). Each tick from the asking to the world's hold: a copy of that reach read, with the thing as it lay at the end of the tick before and as it lies after the tick; the thing's distance from where it lay at the asking; its speed; whether the script names it. Tick by tick for the starts whose hold is later. No src line; the tree's status 0 after.
+
+**Forecast.**
+
+- H1, THE CONTROL OF THE TOOL, medium trust: in the held starts whose hold is on the phases' tick, the copy's first tick in reach from the phases' tick on is the world's hold tick in at least 140 of 151, with one of the two reads of the thing. If under, the copy is not the system's read and the rest is in doubt; said at once.
+- H2, good trust: 9 starts later and 151 the same, as reachend printed (darts right 70 of 78 held the same, rocket left 81 of 82).
+- H3, medium trust: in the 9, on the phases' hold tick the thing is out of reach by the copy in at least 8.
+- H4, low trust: in the 9 the thing lies over 1 mm from where it lay at the asking by the phases' hold tick in at least 7 (the hand has pushed it); in the 151, in under 20.
+
+**Limits.** gripOf is not exported, so the grip's point is chosen by the grip's name the hand has after the hold. The system's other gates (a man's own thing, the other hand's hold, the bowl's opening, the slide) are not copied; none is asked for here as I read the file.
+
+**Nothing mended.** Whatever this names stands in the notes as found; the hands' files are not mine.
