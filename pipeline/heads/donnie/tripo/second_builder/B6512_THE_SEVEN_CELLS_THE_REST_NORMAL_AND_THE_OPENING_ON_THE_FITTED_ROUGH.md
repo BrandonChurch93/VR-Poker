@@ -988,3 +988,24 @@ is in the papers since Dec 9, and its upper lip at the laugh's
 peak is in his record since before that. Nothing of it is new
 today but the like-for-like opening numbers (2 to 5 mm more open
 by the corners at 7 weights, by file) and the count of names.
+
+## His upper_row_under_the_lip.json, the join's film's entry (3:08 PM MT)
+
+Opened now (MEASURED by print of the record; HIS record and tool,
+first committed c75792bd2, read again Dec 8 at caab99a72). At
+laughPeakA62f (12 weights), the middle 20 mm (halfWidthMm 10), mm:
+
+| file | lip's edge y | moved from rest | row's tips y | row's top y | row hangs below the edge |
+|---|---|---|---|---|---|
+| film ecafd11e | -81.31 | 7.58 | -92.86 | -75.80 | 11.55 |
+| join's film db9ba1f1 | -80.05 | 9.60 | -91.67 | -69.36 | 11.62 |
+| rough 0ede6f9a | -80.25 | 8.97 | none | none | none |
+| join's rough 6d6ee6fb | -80.16 | 9.50 | -90.79 | -76.07 | 10.63 |
+
+His numbers, carried as STATED from his record; nothing of mine is
+laid beside them and nothing is judged. The lip's edge at the
+middle agrees with upper_lip_by_parts.json (-80.05 on the join's
+film; 1.26 mm over ecafd11e's). The other four of his records
+that name db9ba1f1 hold no "what" line but one (mouth_inside_row_
+on_two_join_commits.json, B3548, a unit test run on two join
+commits); their bodies are NOT READ.
