@@ -2580,3 +2580,44 @@ walls' rows were not run.
 (the rocket), two red rows written and left (the three darts; the shop's draws with its things out together), one
 green row left off (the prints at rest), and trials their own commits name as not for the line. Why each was
 left: UNKNOWN to me; the rulings named in their messages are not in what I carry.
+
+## 51. The joiner's new tip read against 9a228d22: the units and rule 4's three files (5:51 PM MT)
+
+A read. Nothing built, nothing named; no src, test, bar, pin or limit changed.
+
+**The tip (MEASURED, `git ls-remote origin agent/whole-game-upper`, 5:42 PM MT).** 0743e0b4, moved from 3d532969
+by two commits (`git log 3d532969..0743e0b4`): b263872d, the first table builder's, "Sal's fan's way stands on the
+tick he starts to lay it down", and the joiner's merge of it, Z132. One file differs between the two tips,
+src/scenes/table/cards.ts, 9 lines in and 2 out (`git diff --stat`). It is not a file of the shop's.
+
+**The merge (MEASURED).** `git merge --no-ff 0743e0b4` on 9a228d22, on a local branch tmp/rule4-litcarry-2, pushed
+nowhere (B3599): exit 0, no conflict; git's one line was "Auto-merging vite.config.ts". The merge commit is
+fcdb1c5c. Against the afternoon's local merge fcab55c7 (9a228d22 with 3d532969) it differs in that one file alone.
+
+**The runs on fcdb1c5c (MEASURED; each alone, in the foreground, one at a time; free disk before each).**
+
+| run | disk before | start to end, MT | read |
+| --- | --- | --- | --- |
+| `npx tsc --noEmit` | 6,027 MB | 5:43 PM | exit 0 |
+| units: `npx vitest run --project unit tests/shop.print.test.ts tests/shop.cap.test.ts` | 6,027 MB | 5:43:28 to 5:46:31 PM | exit 0; 2 files; 75 passed, 3 expected fail, of 78; 182.03 s |
+| `npx vitest run --project unit tests/table.dealjoin.test.ts` | 6,027 MB | 5:46:38 to 5:47:56 PM | exit 0; 5 passed of 5; 76.31 s |
+| `npx vitest run --project unit tests/shop.economy-stress.test.ts` | 6,027 MB | 5:48:00 to 5:49:26 PM | exit 0; 12 passed of 12; 84.39 s |
+| `npx vitest run --project unit tests/hands.playthrough.test.ts` | 6,027 MB | 5:49:31 to 5:50:42 PM | exit 0; 6 passed of 6; 70.89 s |
+
+Each print was read to its end. No row failed; no row was skipped; the three expected fails are the units' own,
+as on every read before.
+
+**Two rows of other owners that run longer than 30,000 ms under their own limits (MEASURED in these prints).**
+tests/table.dealjoin.test.ts, "no man's look at his cards ends after the round opens, in every hand of the three
+kept nights (B161)": 60,982 ms, its own limit in the file 300,000. tests/hands.playthrough.test.ts, "produces
+bit-exact identical poses …": 33,705 ms, under the file's `LONG = 180_000`. In the afternoon's read on fcab55c7
+the same two rows read 65,410 ms and 35,611 ms. Neither file is the shop's; both were last changed on Dec 6
+(`git log -1 -- <file>`, c30863e42); I changed no line of either. Rule 4 of my task names these files to be run
+whole, so I ran them. B5850 (4)'s "No row runs past 30,000 ms" I read as said of rows I write and of my search
+(STATED); if it was meant of every row I run, these two are over it and have been on every rule 4 read.
+
+**Not run.** The shop's whole group of 89 files (3,385 s by section 33's read) and every browser row: nothing is
+being named, and the group is run whole before any naming. So the six red rows the group carried on fcab55c7 by
+section 33 (P15 on the rough tier and on the film tier; flareglow (c); the three rows of
+tests/shop.overframe.browser.test.ts) are not read on fcdb1c5c: UNKNOWN there. Whether any of those rows' files
+reads the one file that differs I have not looked into.
