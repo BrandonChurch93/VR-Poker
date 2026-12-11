@@ -3832,3 +3832,21 @@ Read of it, STATED:
   one's numbers are written.
 - This is depth, not light: it does not say what a reader sees at 1x (B3311 stays unread without a file).
 Nothing built; no bar named or moved; the ONE build stays unspent.
+
+## 5:12 PM MT, Dec 10: words pushed BEFORE the count: the px that change layer, and how far the reader is to be trusted (job 1160)
+
+Job 1159 left UNKNOWN how many px change by more than a point moves. Two readings are open, and the count is worded to tell
+them apart:
+(a) the layer in front truly changes at an inner edge (a moved edge passes over a px, and the next layer of our draws lies
+    about 3 cm behind);
+(b) the reader itself: it lays places every 0.25 mm or closer on each triangle and keeps the nearest in each px; where a px
+    is about as small as that step a px may get no place from the layer in front and read the layer behind; with the moves
+    the places fall elsewhere, so such px would differ with no true change.
+Tool `hairline_px_that_change_layer_from_the_seat_by_a_records_places.py` (setup and readers of job 1159's tool letter for
+letter). It prints, per seat read: px per mm at the head; AT STANDING, with no move, the px lying over 5 mm behind each of
+their four neighbours (reading (b) would show here); the px changing by over 2, 5, 10, 20 mm, nearer and farther apart; of
+the px over 5 mm: box, lone px, px on a triangle with a moved corner, groups, greatest group, and by the nearest moved point
+whether at the temples (points 2125, 3905, 3909, 3894, 4568, 6391, 2195, 4548) or by the other 28.
+Should the lone px at standing be many, the cells of bars 4 and 5 at that seat were counted by the same reader on both
+sides (standing and forecast alike), so no cell is restated on this read; it would be a limit of the reader, said as such.
+No bar named or moved; no file written; nothing built.
