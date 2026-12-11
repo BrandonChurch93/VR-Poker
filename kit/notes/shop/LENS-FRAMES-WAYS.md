@@ -6173,3 +6173,28 @@ Forecasts.
 - N5 (low trust): (b) is clear from no farther out than (a) in at least 150 of the 180.
 
 **What it can and cannot say.** It takes the hand's way as f0aca6de leads it with the bottle where it is today; the source may lead the hand another way with the bottle elsewhere, and that is not read. It asks one bearing, the bottle's own from the thing asked for; another bearing may clear nearer or farther. It asks nothing of whether the felt reaches as far as d or of what else stands there. The ball measure has no control of its own. It reads to the tick before the hold tick alone. It is the right hand's quarters and flare alone. The bar does not move on it. Nothing named, offered or laid. No mend is opened.
+
+## 136. As found: on f0aca6de's way the bottle would be out of the hand from 153.0 mm (the quarters) and 131.2 mm (the flare) on, along its own bearing (1:51 PM MT)
+
+`npx tsx /tmp/fg/lv/cfg/far180.mts` on f0aca6de, checked out detached, once, 35 s, exit 0, nothing on the error stream, 184 lines, `git status --short` empty after it. Print: /tmp/fg/lv/far180.fo.txt. Words and forecasts were pushed first (7e247157). The counts are the script's own lines; the two counts under "Forecasts" are an awk over the print's 180 FAR lines.
+
+**Misses first.**
+
+- N4's second half FELL: I forecast (a) clear from between 150 and 350 mm on in at least 150 of the 180. It is so in 6 (quarters 6, flare 0). The distances are nearer than I forecast.
+- Before the push of section 135 I found my first form of the tool read its starts from bottle900's print, which carries a line for the tipped starts alone (100, not 180). I set it right before the push: the seeds are bottle900.mts's own (1987 and 1 to 89), and the print says only which are tipped. The pushed words carry the right form and sha256.
+- The lead's B6478 (1:47 PM MT) came while this ran. It rules on Mails 440 and 441; this read was named in Mail 442 as a default and is not yet ruled on.
+
+MEASURED, the 180 right-hand starts of the quarters and the flare on f0aca6de:
+
+- Control (1): the thing asked for lies flat from the bottle's middle at the asking 111.0 mm (quarters) in 90 of 90 and 87.2 mm (flare) in 90 of 90, as section 96 read.
+- Control (2), my copy of the reach at the bottle's own place: asked in 180, met in 180.
+- At the bottle's own place a ball of the hand is inside its outline on some tick before the hold tick in 180 of 180; of the 100 tipped by bottle900's line, in 100.
+- The bottle set out along its own bearing from the thing asked for, in steps of 1 mm to 600 mm:
+  - the quarters: (a) no ball inside from 137.0 to 153.0 mm on, in 90 of 90; (b) the flat does not reach from 120.0 to 145.0 mm on, in 90 of 90; both clear from 137.0 to 153.0 mm on. Not within 600 mm in 0.
+  - the flare: (a) no ball inside from 127.2 to 131.2 mm on, in 90 of 90; (b) the flat does not reach from 122.2 to 124.2 mm on, in 90 of 90; both clear from 127.2 to 131.2 mm on. Not within 600 mm in 0.
+
+Forecasts: N1 MET. N2 MET (180 of 180). N3 MET (100 of 100; 180 of 180). N4 first half MET (clear within 600 mm in 180 of 180); **second half FELL** (6 of 180). N5 MET ((b) clear from no farther out than (a) in 180 of 180).
+
+**What this is, STATED.** On f0aca6de's way of the hand, and along the one bearing the bottle has today, the bottle stands 111.0 mm from the quarters and would be out of the hand's balls and the flat's reach from 153.0 mm on in every start; it stands 87.2 mm from the flare and would be so from 131.2 mm on. The difference of each pair I do not write: the script did not print it.
+
+**What this is not.** Not a bar and not a number for any file. The source may lead the hand another way with the bottle elsewhere; not read. One bearing alone. Nothing asked of whether the felt reaches that far or of what else stands there. The ball measure has no control of its own. To the tick before the hold tick alone. f0aca6de alone: on 1c6baf8b, where the hand does not come from over, it is not read. The place is the table's (landing.ts, bought.ts); I open nothing and mail neither owner.
