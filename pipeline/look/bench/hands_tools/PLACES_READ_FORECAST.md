@@ -53,3 +53,20 @@ forearm HELD to its own side (that branch is by file alone, not weighed against 
 - FOUND IN BATCH 1 AND NOT FORECAST (my sum has no thing that moves): at dice 6 with the left hand Vince's roll
   (roll.Vince.0) moved before the hold in 10 of 10 starts, 12.63 to 52.68 mm, 10 to 18 ticks before the hold.
   Forecast for batch 2 on things that move: NOT FORECAST; each is named as it comes.
+
+## Added at 4:48 PM MT, before batch 3 (the last entry: the flare's place 2, the left hand)
+
+- Batch 2 ended at 4:46 PM by its own 12 minutes: entries 9 to 22 read (25 units, 250 starts), the next entry
+  is 23. Its print is `placescloth.ad2d9f1e.b2.txt`; the compare over batches 1 and 2 together is
+  `compare.b2.txt` (its counts are cumulative: 430 starts).
+- MY FORECAST FOR BATCH 2 THAT FELL: "K2 parting 0". The print says the two methods part on 2 thing-ticks.
+  By `k2scan.py` over the print both are at glass.You, right hand, one tick before the first tick the samples
+  find the cloth inside: darts 5 seed 9 (the least way 0.00 mm at tick 29, inside from tick 30, held on 48) and
+  quarters 2 seed 3 (0.00 mm at tick 24, inside from tick 25, held on 45). The scan sees a start's first tick
+  and no tick in its middle; that it finds 2 where the tool counted 2 is the reason I say these are the two.
+- FOUND IN BATCH 2 AND NOT FORECAST: at darts 8 with the left hand Vince's roll (roll.Vince.0) moved before the
+  hold in 10 of 10 starts, 3.95 to 14.69 mm from its place at the last tick read, 8 to 16 ticks before the hold.
+- FORECAST FOR BATCH 3 (flare 2, left hand, 10 starts), unchanged from `unit_forecast.txt`: glass.You OUT,
+  whiskey_bottle OUT, the other 17 things OUT; the part of the way before 560 mm OPEN; counted out 0; K1 not
+  found 0. K2: I forecast 0 again (no thing is forecast inside, so no first tick of a thing); on things that
+  move: NOT FORECAST.
