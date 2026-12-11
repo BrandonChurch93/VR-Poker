@@ -1305,7 +1305,7 @@ THE STAND OF TURN 2 (turn 2's start to turn 3's start, 5,289.1 ms), MEASURED:
    So 5,111.5 of the 5,291.5 ms at work is own time of the one browser call; all else on the page's thread in that stand sums to 180.0 ms.
    THE CHAIN INTO getProgramParameter, from the call up (5,107.5 ms of own time in the one node):
      getProgramParameter              the browser's own
-     p.<computed>, p.<computed>       no file: a8's and a9's wrappers of the call (the reader's, not the page's)
+     p.<computed>, p.<computed>       no file: two wrappers of the call in a9.mjs, among its lines 63, 91, 127 (the reader's, not the page's; which two: not read)
      Yc             4068:2423         three 0.185.0 WebGLUniforms, the constructor; the ask is src/renderers/webgl/WebGLUniforms.js line 1114:
                                         const n = gl.getProgramParameter( program, gl.ACTIVE_UNIFORMS );
      w               360:295          three WebGLProgram.js onFirstUse (line 909); it makes the uniforms at line 999: new WebGLUniforms( gl, program )
