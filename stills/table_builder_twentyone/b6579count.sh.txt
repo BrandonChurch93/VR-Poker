@@ -1,0 +1,31 @@
+#!/bin/bash
+# B6579 (4): counts by file on ab14c7dc; no run of the game, no test, no draw.
+cd /home/user/workspace/VR-Poker
+T=ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1
+NS="':!*.ts' ':!*.tsx' ':!*.mjs' ':!*.js' ':!*.py' ':!*.md' ':!*.sh' ':!*.txt'"
+run() { echo; echo "\$ $*"; eval "$*"; }
+echo "tree: $T"; echo "files in the tree:"; run "git ls-tree -r --name-only $T | wc -l"
+echo; echo "--- 1. world takes kept in the tree (the format mark)"
+run "git grep -l -e '\"vr-poker-world-take\"' $T -- $NS | sed 's/^[^:]*://'"
+echo; echo "--- 2. takes of the other kind kept in the tree (src/capture/take.ts)"
+run "git grep -l -e '\"vr-poker-take\"' $T -- $NS | sed 's/^[^:]*://' | wc -l"
+echo; echo "--- 3. kept files that hold any part of a man's slice (\"actionSince\"), by folder"
+run "git grep -l -e '\"actionSince\"' $T -- $NS | sed 's/^[^:]*://' | xargs -n1 dirname | sort | uniq -c"
+echo; echo "--- 4. kept files that hold a look's field (\"lookSince\"), by folder"
+run "git grep -l -e '\"lookSince\"' $T -- $NS | sed 's/^[^:]*://' | xargs -n1 dirname | sort | uniq -c"
+echo; echo "--- 5. kept files that hold the look's two late fields (a whole slice of today)"
+run "git grep -l -e '\"lookFromShoulders\"' $T -- $NS | sed 's/^[^:]*://'"
+echo; echo "--- 6. tracked files under out/ and any take among them"
+run "git ls-tree -r --name-only $T -- out | wc -l"
+run "git ls-tree -r --name-only $T -- out | grep -i -c -e take -e world -e state"
+echo; echo "--- 7. the version mark, by line"
+run "git grep -n -e 'version: 1' -e 'version !== 1' -e 'format ===' $T -- src/capture/worldtake.ts src/capture/take.ts | cut -c1-230"
+run "git grep -n -e 'isWorldTake(given)' -e 'parseWorldTake(JSON' $T -- src/capture/api.ts | cut -c1-200"
+echo; echo "--- 8. whole ManState written by hand (typecheck)"
+run "git grep -n -e '): ManState => ({' $T -- src tests tools | cut -c1-150"
+run "git grep -n -e 'beforesLong: \[\]' $T -- src tests tools | cut -c1-150"
+run "git grep -n -e '\"typecheck\"' $T -- package.json"
+echo; echo "--- 9. tests that name a kept folder of section 1, 3 or 5"
+run "git grep -n -e 'vince_head_tripo' -e 'b775_reach' -e 'at-his-cards.json' -e 'mend/b4566' $T -- tests | cut -c1-170"
+echo; echo "--- 10. the two kept world takes: their slices (read of the blob, no run)"
+for f in own join; do run "git show $T:pipeline/sound/scratch/look/mend/b4566/$f.night.first.s2.take.json | python3 -c \"import sys,json; t=json.load(sys.stdin); print(t['format'], t['version'], sorted(t.get('slices',[])), 'rows with a men key:', sum(1 for r in t.get('rows',t.get('frames',[])) if isinstance(r,dict) and 'men' in r), 'the word lookSince in the text:', json.dumps(t).count('lookSince'))\""; done

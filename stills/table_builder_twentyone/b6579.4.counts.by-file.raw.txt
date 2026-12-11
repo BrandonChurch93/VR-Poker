@@ -1,0 +1,114 @@
+tree: ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1
+files in the tree:
+
+$ git ls-tree -r --name-only ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 | wc -l
+21259
+
+--- 1. world takes kept in the tree (the format mark)
+
+$ git grep -l -e '"vr-poker-world-take"' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- ':!*.ts' ':!*.tsx' ':!*.mjs' ':!*.js' ':!*.py' ':!*.md' ':!*.sh' ':!*.txt' | sed 's/^[^:]*://'
+pipeline/sound/scratch/look/mend/b4566/join.night.first.s2.take.json
+pipeline/sound/scratch/look/mend/b4566/own.night.first.s2.take.json
+
+--- 2. takes of the other kind kept in the tree (src/capture/take.ts)
+
+$ git grep -l -e '"vr-poker-take"' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- ':!*.ts' ':!*.tsx' ':!*.mjs' ':!*.js' ':!*.py' ':!*.md' ':!*.sh' ':!*.txt' | sed 's/^[^:]*://' | wc -l
+0
+
+--- 3. kept files that hold any part of a man's slice ("actionSince"), by folder
+
+$ git grep -l -e '"actionSince"' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- ':!*.ts' ':!*.tsx' ':!*.mjs' ':!*.js' ':!*.py' ':!*.md' ':!*.sh' ':!*.txt' | sed 's/^[^:]*://' | xargs -n1 dirname | sort | uniq -c
+      1 pipeline/heads/vince/tripo/scratch/fl/ff
+      2 pipeline/look/bench/men_pace/proofs/b775_reach
+     36 pipeline/look/bench/vince_head_tripo
+      1 pipeline/mouth/fit
+
+--- 4. kept files that hold a look's field ("lookSince"), by folder
+
+$ git grep -l -e '"lookSince"' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- ':!*.ts' ':!*.tsx' ':!*.mjs' ':!*.js' ':!*.py' ':!*.md' ':!*.sh' ':!*.txt' | sed 's/^[^:]*://' | xargs -n1 dirname | sort | uniq -c
+     10 pipeline/look/bench/vince_head_tripo
+      1 pipeline/mouth/fit
+
+--- 5. kept files that hold the look's two late fields (a whole slice of today)
+
+$ git grep -l -e '"lookFromShoulders"' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- ':!*.ts' ':!*.tsx' ':!*.mjs' ':!*.js' ':!*.py' ':!*.md' ':!*.sh' ':!*.txt' | sed 's/^[^:]*://'
+pipeline/mouth/fit/donnie.at-his-cards.json
+
+--- 6. tracked files under out/ and any take among them
+
+$ git ls-tree -r --name-only ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- out | wc -l
+81
+
+$ git ls-tree -r --name-only ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- out | grep -i -c -e take -e world -e state
+0
+
+--- 7. the version mark, by line
+
+$ git grep -n -e 'version: 1' -e 'version !== 1' -e 'format ===' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- src/capture/worldtake.ts src/capture/take.ts | cut -c1-230
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:src/capture/take.ts:40:  version: 1;
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:src/capture/take.ts:59:  if (take.format !== "vr-poker-take" || take.version !== 1) throw new Error("Not a take this build can read (format or version).");
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:src/capture/worldtake.ts:186:  version: 1;
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:src/capture/worldtake.ts:260:    version: 1,
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:src/capture/worldtake.ts:298:  if (take.format !== "vr-poker-world-take" || take.version !== 1) throw new Error("This file is not a take of the game (format vr-poker-world-take, version 1).
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:src/capture/worldtake.ts:301:export const isWorldTake = (v: unknown): v is WorldTake => typeof v === "object" && v !== null && (v as { format?: unknown }).format === "vr-poker-world-take";
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:src/capture/worldtake.ts:320:    version: 1,
+
+$ git grep -n -e 'isWorldTake(given)' -e 'parseWorldTake(JSON' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- src/capture/api.ts | cut -c1-200
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:src/capture/api.ts:750:      if (isWorldTake(given)) {
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:src/capture/api.ts:752:        worldTake = parseWorldTake(JSON.stringify(given));
+
+--- 8. whole ManState written by hand (typecheck)
+
+$ git grep -n -e '): ManState => ({' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- src tests tools | cut -c1-150
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:src/core/world.ts:966:const stillMan = (): ManState => ({
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:tests/men.test.ts:349:const emptyMan = (): ManState => ({
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:tests/scene.men.holds.test.ts:231:        const doing = (action: string, variant: number): ManState => ({ ...
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:tests/scene.sal.steptalk.test.ts:27:const body = (lineId: string | null, lastLineId: string | null, lineSince
+
+$ git grep -n -e 'beforesLong: \[\]' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- src tests tools | cut -c1-150
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:src/core/world.ts:986:  beforesLong: [],
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:tests/men.test.ts:369:  beforesLong: [],
+
+$ git grep -n -e '"typecheck"' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- package.json
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:package.json:69:    "typecheck": "tsc --noEmit"
+
+--- 9. tests that name a kept folder of section 1, 3 or 5
+
+$ git grep -n -e 'vince_head_tripo' -e 'b775_reach' -e 'at-his-cards.json' -e 'mend/b4566' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- tests | cut -c1-170
+ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:tests/livesound.listread.test.ts:117:  // The sound's owner's print (6edb5d32, pipeline/sound/scratch/look/mend/b4566): the 37 ro
+
+--- 10. the two kept world takes: their slices (read of the blob, no run)
+
+$ git show ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:pipeline/sound/scratch/look/mend/b4566/own.night.first.s2.take.json | python3 -c "import sys,json; t=json.load(sys.stdin); print(t['format'], t['version'], sorted(t.get('slices',[])), 'rows with a men key:', sum(1 for r in t.get('rows',t.get('frames',[])) if isinstance(r,dict) and 'men' in r), 'the word lookSince in the text:', json.dumps(t).count('lookSince'))"
+vr-poker-world-take 1 ['hands', 'things'] rows with a men key: 0 the word lookSince in the text: 0
+
+$ git show ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:pipeline/sound/scratch/look/mend/b4566/join.night.first.s2.take.json | python3 -c "import sys,json; t=json.load(sys.stdin); print(t['format'], t['version'], sorted(t.get('slices',[])), 'rows with a men key:', sum(1 for r in t.get('rows',t.get('frames',[])) if isinstance(r,dict) and 'men' in r), 'the word lookSince in the text:', json.dumps(t).count('lookSince'))"
+vr-poker-world-take 1 ['hands', 'things'] rows with a men key: 0 the word lookSince in the text: 0
+
+--- 11. whole slices of a man copied by hand into a test's own text
+
+$ git grep -l -e '"lookFromShoulders"' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- tests | sed 's/^[^:]*://'
+tests/scene.donnie.mouth-inside.test.ts
+tests/scene.donnie.mouth-neck.test.ts
+tests/scene.donnie.mouth-reach.test.ts
+tests/scene.donnie.mouth-rim.test.ts
+tests/scene.donnie.mouth-rows.test.ts
+tests/scene.donnie.mouth-tongue-width.test.ts
+
+$ git grep -c -e 'JSON.parse(JSON.stringify(DONNIE_AT_THE_STILL))' ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 -- tests | sed 's/^[^:]*://'
+tests/scene.donnie.mouth-inside.test.ts:1
+tests/scene.donnie.mouth-neck.test.ts:1
+tests/scene.donnie.mouth-reach.test.ts:1
+tests/scene.donnie.mouth-rim.test.ts:1
+tests/scene.donnie.mouth-rows.test.ts:1
+tests/scene.donnie.mouth-tongue-width.test.ts:1
+
+--- 12. the files of section 3: how whole each kept slice is
+
+$ python3 /home/user/tools/b6579slices.py
+files: 40
+pipeline/heads/vince/tripo/scratch/fl/ff: 1 files; dicts holding actionSince 1; keys in such a dict 15 to 15; dicts with lookSince 0; dicts with lookFromShoulders 0
+pipeline/look/bench/men_pace/proofs/b775_reach: 2 files; dicts holding actionSince 2; keys in such a dict 7 to 7; dicts with lookSince 0; dicts with lookFromShoulders 0
+pipeline/look/bench/vince_head_tripo: 36 files; dicts holding actionSince 39; keys in such a dict 7 to 15; dicts with lookSince 2; dicts with lookFromShoulders 0
+pipeline/mouth/fit: 1 files; dicts holding actionSince 1; keys in such a dict 45 to 45; dicts with lookSince 1; dicts with lookFromShoulders 1
+    ('pipeline/mouth/fit/donnie.at-his-cards.json', 1, 45, 45, 1, 1)

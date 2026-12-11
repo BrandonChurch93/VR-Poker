@@ -1,0 +1,152 @@
+B6579 (4): ROAD W BEFORE IT IS RULED. KEPT TAKES AND WORLD PRINTS, THE ROWS
+FORECAST RED, THE VERSION MARK. BY FILE; NO RUN.
+Written 4:28:50 PM MT, Dec 11 2026, by the table's second builder.
+Every line here is MINE and NOT CAST by the first table.
+Read on the tree of ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1, by git grep and
+by reading blobs. No game, no test, no typecheck and no draw was run for it.
+Every count is MEASURED by the print beside this paper
+(b6579.4.counts.by-file.raw.txt; its commands stand whole in it; the tools are
+b6579count.sh.txt and b6579slices.py.txt). Every forecast is a reckoning by
+file and is marked FORECAST. Every ms and every second: UNKNOWN.
+Headset: UNKNOWN. Road W is not ruled and not opened; nothing here is built.
+
+What I took road W to be, for the forecasts (STATED, mine): one new field in a
+man's slice, "lookBefore" (the look he was in before the look he is in now, or
+null), written by the man's own system on the tick a look begins, null in
+stillMan, and read by the table's draw for Sal's left hold only.
+
+MISSES, FIRST
+ 1. My roads paper (b6561.3.two-roads.paper.txt) said the two kept takes of
+    b4566 "are of the old kind and would have no such key". The reason I gave
+    was not the reason. They carry no men's slice at all (slices: hands and
+    things only; 0 rows with a men key; the word lookSince 0 times in either).
+    So W changes no byte of them even if they are made again.
+ 2. The first run of my counting script had a fault of mine in its excludes
+    (a shell array written as a string), so source files were counted with the
+    kept files (13 files for 2, 11 for 0). I threw that print away and ran it
+    again; the print beside this paper is the second run only.
+ 3. Not found by me before 4:26 PM: six tests carry a whole slice of Donnie
+    copied by hand into their own text (section (a) 5). They are in (b) now.
+
+(a) EVERY KEPT TAKE AND WORLD PRINT WHOSE BYTES CHANGE UNDER W
+Answer: of the files kept in the tree, NONE changes by itself (W writes no
+kept file), and exactly ONE would change if it were made again.
+Tree: 21,259 files. Counted by folder:
+
+ 1. World takes (format mark "vr-poker-world-take"): 2 files, one folder.
+      pipeline/sound/scratch/look/mend/b4566/own.night.first.s2.take.json
+      pipeline/sound/scratch/look/mend/b4566/join.night.first.s2.take.json
+    Version 1, slices hands and things, no men's slice. Bytes under W: no
+    change, made again or not. Made by: the sound's owner, with
+    src/sound/testing/nightguard.mjs (STATED by the commit 6edb5d32 and by the
+    comment at tests/livesound.listread.test.ts line 117). No test reads the
+    two files; that test reads out/work/takes, made fresh.
+ 2. Takes of the other kind (format mark "vr-poker-take", src/capture/take.ts):
+    0 files kept. take.ts line 4: "Takes are written to out/work/takes/ and
+    never committed."
+ 3. Tracked files under out/: 81; with take, world or state in the name: 0.
+ 4. No file, tool or test in src, tools, tests or kit is named a "world
+    print". I took it as any kept file that holds a man's slice or part of
+    one (the mark "actionSince"): 40 files, four folders.
+      36  pipeline/look/bench/vince_head_tripo
+           39 parts of a slice, 7 to 15 keys each, picked by hand by the tool
+           that wrote them; 2 hold lookSince, none holds the late look fields.
+           Made by pipeline/heads/vince/tripo/far_frame.mjs and its kin (the
+           builder of Vince's head). Bytes under W: no change even if made
+           again, unless that builder adds the key to his pick. FORECAST.
+       2  pipeline/look/bench/men_pace/proofs/b775_reach
+           7 keys each, no look field. The men's pace records of B775. Bytes
+           under W: no change even if made again. FORECAST.
+       1  pipeline/heads/vince/tripo/scratch/fl/ff/dry.json
+           15 keys, no look field. Scratch of Vince's head. No change.
+       1  pipeline/mouth/fit/donnie.at-his-cards.json
+           THE ONE. A whole slice: 45 keys, all the look's fields.
+           "world.men.Donnie as the page holds it at the preset
+           hand.before-draw, seed 1987, frame 33" (its own words), tick 4482.
+           Commit 3022cca1 of Dec 7, from agent/mouth-inside. Read by
+           pipeline/mouth/seat_dump.tool.ts and seat_parts.tool.ts; no test
+           reads the file. Left as it is: not one byte changes; it is then a
+           slice of the old kind (the key left out). Made again (the page's
+           window.vrPoker.state() after still('room.v1', 33), by the mouth's
+           builder): it gains the one key, 46 keys.
+ 5. The same slice of Donnie, copied by hand into the text of six tests
+    (DONNIE_AT_THE_STILL; not a file of its own, so not in the 40):
+      tests/scene.donnie.mouth-inside, -neck, -reach, -rim, -rows,
+      -tongue-width (.test.ts). Each lays it into world.men.Donnie through
+      JSON.parse(JSON.stringify(...)), untyped. Bytes under W: none, unless
+      the mouth's builder copies the slice again.
+ 6. Takes and prints made at run time (out/work/takes and the take texts
+    that 25 test files make and parse; the count of 25 is from my reading at
+    4:20 PM, its command not kept in a print: STATED, mine): made fresh each
+    run, never kept. Under W every men's row of them gains the key for three
+    men. Nothing to make again by anyone.
+
+(b) ROWS FORECAST RED ON THE FIRST RUN AFTER W (all FORECAST, by file)
+ R1. npm run typecheck (tsc --noEmit; package.json line 69). RED if the field
+     is required: tests/men.test.ts line 349, emptyMan, is a whole ManState
+     written by hand (the only one beside stillMan, src/core/world.ts 966;
+     both hold beforesLong: []). "Property 'lookBefore' is missing".
+     A RE-RECORDING, not a fault: one line, lookBefore: null, in the men's
+     test file, which is not mine. GREEN if the field is written optional.
+     The unit row itself runs either way; vitest does not typecheck.
+     Not red: scene.sal.steptalk line 27 (cast through unknown),
+     scene.men.holds line 231 and the other spreads onto a living man.
+ R2. tests/scene.sal.slice-keys.test.ts (Sal's keys, their order and text,
+     with and without places). GREEN if the null stands in stillMan from tick
+     0. RED if the key is first written when a look begins: the key then
+     comes late into the order. That would be A FAULT of the writer, not a
+     re-recording.
+ R3. The six mouth tests of (a) 5 and any take of the old kind: GREEN only if
+     both the writer and the reader take "left out" as null. RED (a throw on
+     a field of undefined) if either reads lookBefore.since straight. A FAULT
+     if red, not a re-recording. The reader is mine and reads Sal only.
+ R4. The table's own rows that read cards drawn from Sal's left hold at an
+     older tick (table.loosesteps, table.carryfan, table.heldcards,
+     table.fansteps): they may move. Numbers UNKNOWN; I do not forecast a
+     colour. If one moves it is to be read row by row before it is called
+     either thing.
+ R5. The two rows red by name today (60.52 and 60.14 mm at cut 31056) stay
+     RED after W: W mends the reading, not the form. tests/table.cutalone
+     (the control, on my scratch only): GREEN, 0.00 mm.
+ Forecast GREEN, with the ground:
+   - No 64-hex pin in tests is of a man's slice or of a take
+     (game.night pins the happenings; the others pin sound, faces config,
+     lettering, a strand tile). No inline snapshot is of a slice.
+   - No test holds a count of a man's keys (Object.keys of world.men or
+     w.men: 0 lines by one grep; the keys' ORDER is R2's row).
+   - men.test "jsonSafe" and men.headdrawn "the bytes of his row after the
+     read" compare a slice with itself in one run.
+   - No size bar on a take's bytes was found by grep.
+ UNKNOWN: every ms bar (one small object more per look begun, three men);
+ the size of a whole night's take in bytes.
+
+(c) DOES A TAKE CARRY A VERSION MARK THAT LETS AN OLD TAKE LOAD WITH
+    lookBefore EMPTY?
+It carries a mark, and the mark does not tell old from new.
+ - src/capture/worldtake.ts 185-186: format "vr-poker-world-take", version 1;
+   written at 260; worldAt builds its world with version 1 (320).
+ - parseWorldTake (298) throws unless the format is that and version === 1.
+   The page's loadTake (src/capture/api.ts 750-752) goes through it.
+ - Version has been 1 for every take ever written, so it says nothing of
+   whether the men's slice has the key.
+ So, two ways, both the build team's and the lead's to choose, not mine:
+   W-keep-1: leave version 1. An old take loads as it does today, the key
+     simply left out of each man's row; the reader takes "left out" as null,
+     as the face already does for lookFromEyes ("null or left out on a slice
+     of the old kind", src/faces/CONTRACT.md 53; src/core/CONTRACT.md 207).
+     No line of worldtake.ts changes. An old take then draws as the line
+     draws today at a cut inside a look (15.739 and 24.011 mm farthest on my
+     two nights), never worse.
+   W-raise-2: write version 2. Every old take then THROWS at line 298 unless
+     that line is taught to take both 1 and 2 and to fill null for 1. It buys
+     one thing: a reader can tell "old take, look before unknown" from "new
+     take, no look before".
+ My default if asked: W-keep-1, the null in stillMan, "left out" read as
+ null. It is a default, not a ruling.
+
+WHAT W WOULD TOUCH THAT IS NOT MINE (so the lead can count it)
+ src/core/world.ts (the field, the null in stillMan), src/core/CONTRACT.md
+ (its row), the men's writer where a look begins (src/scenes/sal/puppet/
+ system.ts look(), 361-364, by my reading earlier this stretch),
+ tests/men.test.ts (R1). Mine: the reader in
+ src/scenes/table/draw.ts only. I have written no line of any of them.

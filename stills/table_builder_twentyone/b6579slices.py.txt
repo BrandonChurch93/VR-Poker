@@ -1,0 +1,26 @@
+# B6579 (4)(a): every kept file with "actionSince": how many keys the dict that holds it has. Blobs read, no run.
+import json, subprocess, sys, collections
+T = "ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1"
+ex = [":!*.ts", ":!*.tsx", ":!*.mjs", ":!*.js", ":!*.py", ":!*.md", ":!*.sh", ":!*.txt"]
+files = [l.split(":", 1)[1] for l in subprocess.run(["git", "grep", "-l", "-e", '"actionSince"', T, "--"] + ex, capture_output=True, text=True).stdout.split("\n") if l]
+by = collections.defaultdict(list)
+def walk(v, out):
+    if isinstance(v, dict):
+        if "actionSince" in v: out.append(v)
+        for x in v.values(): walk(x, out)
+    elif isinstance(v, list):
+        for x in v: walk(x, out)
+for f in files:
+    txt = subprocess.run(["git", "show", f"{T}:{f}"], capture_output=True, text=True).stdout
+    try: d = json.loads(txt)
+    except Exception as e:
+        by[f.rsplit("/", 1)[0]].append((f, "not one JSON value", 0, 0, 0)); continue
+    out = []; walk(d, out)
+    n = [len(o) for o in out]
+    by[f.rsplit("/", 1)[0]].append((f, len(out), min(n), max(n), sum(1 for o in out if "lookFromShoulders" in o), sum(1 for o in out if "lookSince" in o)))
+print(f"files: {len(files)}")
+for folder in sorted(by):
+    rows = by[folder]
+    print(f"{folder}: {len(rows)} files; dicts holding actionSince {sum(r[1] for r in rows if isinstance(r[1], int))}; keys in such a dict {min(r[2] for r in rows)} to {max(r[3] for r in rows)}; dicts with lookSince {sum(r[5] for r in rows if len(r) > 5)}; dicts with lookFromShoulders {sum(r[4] for r in rows)}")
+    for r in rows:
+        if r[3] >= 30 or r[1] == "not one JSON value": print("   ", r)
