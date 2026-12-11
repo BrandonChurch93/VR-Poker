@@ -4319,3 +4319,21 @@ mirrored; 13.3 mirrored.
   QH5 in ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md. No build before a ruling.
 A count, not a measurement of a file. What a reader sees: UNKNOWN without a file. No file written; nothing built; the ONE
 build unspent; no bar moved.
+
+## 6:23 PM MT, Dec 10: a found thing in my own counts: the record's moves are rounded to 1e-6 mm; the QH5 record is made anew
+
+MEASURED: `hairline_a_records_moves_into_the_writers_shape.py` (pushed c1521d9ee) STOPPED on its own check and wrote
+nothing: made from job 1170's record of moves, 16 points that QH5 does not change came out not bit for bit as the QH4
+forecast's record holds them (2509, 2579, 2606, 4134, 4140, 4215, 4223, 4227, 4233, 4238, 4247, 4262, 4391, 4438, 4447,
+6360). STATED, the cause as I read the tools: the QH4 record writes each move in mm rounded to 6 places, and the hairline
+readers since job 1159 take the moves from there; job 1170's tool then rounded places to float32 again, and where a
+coordinate lies near 0 a float32 step is smaller than that rounding. So the counts of jobs 1159 to 1171 stand on moves
+within the rounding of QH4's own (how far: UNKNOWN until the next tool prints it), and job 1170's three records are not
+QH4's places bit for bit at the points they do not shorten. Job 1165's and job 1170's checks gave QH4's own numbers on
+those moves.
+What I do: a NEW tool, `hairline_a_float32_records_places_with_some_points_moves_times_a_factor.py`: each point not named
+keeps QH4's float32 place bit for bit; each of the 7 gets the float32 nearest to its standing place plus 0.5 of QH4's
+move, reckoned from the float32 values; the moves are written unrounded; it prints the greatest difference from job
+1170's moves. Then the five bars and the px toward his are counted AGAIN on that record (job 1172) before QH5's forecast
+is taken as standing; until then QH5's numbers of 6:21 PM are counts on moves within that rounding. The first tool is
+left as pushed, not used. No head file written; nothing built; no bar moved.
