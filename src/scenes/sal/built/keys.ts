@@ -20,7 +20,8 @@
 // for the right arm), so the keys ride where the hand is drawn.
 import * as THREE from "three";
 import type { Thing, Vec3 } from "../../../core/world";
-import type { ServePlan, ServeSide } from "./serve";
+import type { ServeGrip, ServePlan, ServeSide } from "./serve";
+import { kindOf } from "../../table/kinds";
 
 /** The puppet's action this part is for. */
 export const KEYS_ACTION = "take the keys";
@@ -45,6 +46,12 @@ export const KEYS_BLEND_TICKS = 10;
 export const KEYS_ARM_ALONE_TURNS = 2;
 /** How far beyond the hold the knuckle `middle_1_R` stands with the hand level (measured 53.8 mm on the built body). */
 export const KEYS_KNUCKLE_M = 0.055;
+/**
+ * B6166 (4), TRIAL: the grip the plan carries from the touch to the let go, coming in and going out over
+ * KEYS_BLEND_TICKS on either side: the rig's own "flat" family (./serve.ts, a flat hand resting on the thing), the
+ * plan still `carrying: false`, so the rig lays its base curls on the fingers and solves nothing against the thing.
+ */
+export const KEYS_GRIP_FAMILY: ServeGrip["family"] = "flat";
 /** The most he leans for it (the take-off's own most for a carry, ./takeoff.ts). */
 export const KEYS_LEAN_MOST_RAD = (25 * Math.PI) / 180;
 
@@ -114,7 +121,14 @@ export const keysPlanAt = (move: Readonly<KeysMove>, tick: number, restShoulder:
   // The place is the hold's; the knuckle the arm's rig reaches with stands KEYS_KNUCKLE_M further out (./man.ts).
   const need = target[2] <= sh[2] ? 0 : Math.max(0, Math.min(1, (d + KEYS_KNUCKLE_M - (palmReachM - 0.14)) / 0.14)) * KEYS_LEAN_MOST_RAD;
   const armWeight = Math.min(smooth(age / KEYS_BLEND_TICKS), smooth((KEYS_TICKS.rest - age) / KEYS_BLEND_TICKS));
-  return { phase: "sliding", side: "R", target, armWeight, leanRad: need * armWeight, carrying: false, underTable: false };
+  const plan: ServePlan = { phase: "sliding", side: "R", target, armWeight, leanRad: need * armWeight, carrying: false, underTable: false };
+  const gripWeight = Math.min(smooth((age - (KEYS_TICKS.touch - KEYS_BLEND_TICKS)) / KEYS_BLEND_TICKS), smooth((KEYS_TICKS.letGo + KEYS_BLEND_TICKS - age) / KEYS_BLEND_TICKS));
+  if (gripWeight > 1e-4) {
+    const kind = kindOf("keys");
+    // The keys ride under the hold (KEYS_HOLD_OVER_M under it), lying level.
+    plan.grip = { family: KEYS_GRIP_FAMILY, thingKind: "keys", weight: gripWeight, thingCenter: [target[0], target[1] - KEYS_HOLD_OVER_M, target[2]], thingQuat: [0, 0, 0, 1], thingShape: kind.shape, thingSize: kind.size, palm: [0, 0, 0] };
+  }
+  return plan;
 };
 
 const _hB = new THREE.Vector3();
