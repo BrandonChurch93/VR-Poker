@@ -1,0 +1,5 @@
+lip_band_words_note1.txt -- note 1 to lip_band_words.txt, written 9:42:58 PM MT by /root/vince_head_second, AFTER the first run was read (9:42:36 PM).
+A fault of my read's part (2), mine: I set no bound on z, so the bands took in points of the head's back and of the neck (mean z as low as
+-152.66 mm on rough, -25.49 on film). The first form's numbers stand as printed and are kept whole in the print (form 1); its part (1), the line's
+own points, is not touched by the fault. FORM 2 changes one thing alone, said here before it runs: part (2) counts only points with z no less
+than 20 mm (the line's own points lie at z 23.3 to 62.3 on film, 29.0 to 61.2 on rough, as form 1 printed). No bar is offered in either form.
