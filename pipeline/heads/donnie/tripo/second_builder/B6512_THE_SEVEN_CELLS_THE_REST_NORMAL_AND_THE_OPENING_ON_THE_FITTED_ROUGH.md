@@ -894,3 +894,36 @@ names a sha256 may not read that file; the count is of names.
 - T2. 0 to 5 hold db9ba1f1 (the join's own film).
 - T3. 10 to 40 describe blocks open a record that holds 2da45963.
 - T4. Under 30 names are not found or not followed.
+
+## READ: which film the test's records name (3:05 PM MT)
+
+MEASURED by the new reader at 8047bcf54, 0 files differing; words
+in files only (shapes.test.mjs and the records it names). Record:
+b6437/b6512_records_shapes_test_names_by_which_fitted_film_they_
+hold.json. As printed:
+
+- records found 75; names not found 14; names not followed 2;
+  describe blocks that open a found record 67 (of the file's 80
+  describe lines, counted earlier by rg).
+- records that hold the sha256's first eight: ecafd11e (this
+  folder's film, NOT FITTED) 47, of them 36 hold it alone of the
+  four asked; 2da45963 (its fit, not on the join) 11; db9ba1f1
+  (the join's own film) 2, neither alone; 6d6ee6fb (the join's
+  rough) 11.
+- describe blocks that open such a record: ecafd11e 60; 2da45963
+  10; db9ba1f1 2; 6d6ee6fb 13.
+
+What it says and does not: by the names in its records, this
+folder's test reads this folder's film (60 of 67 blocks open a
+record that names it) and 2 blocks open a record that names the
+join's own film. It does NOT say a row reads the file a record
+names, nor that any row would be red on the join's film: NOT READ.
+Forecasts: T1 MISSED (11, not 20 to 80). T2 held (2). T3 held
+(10). T4 held (16). The paper's sum, by tool: 47 forecast cells,
+15 not held, 1 not judged.
+Read against his records: not a question of his records; the
+test file and most of its records were his first and are changed
+since by the second builder (not parted here by whose).
+The two records that hold db9ba1f1: upper_lip_by_parts.json and
+upper_row_under_the_lip.json (each holds ecafd11e and 6d6ee6fb
+too).

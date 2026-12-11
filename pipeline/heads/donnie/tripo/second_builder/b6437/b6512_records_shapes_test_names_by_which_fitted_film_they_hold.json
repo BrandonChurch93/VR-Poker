@@ -1,0 +1,215 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/records_a_test_file_opens_by_which_fitted_film_they_name.py",
+ "test": "shapes.test.mjs",
+ "names": {
+  "fit_of_this_folders_film": "2da45963",
+  "joins_film": "db9ba1f1",
+  "this_folders_film": "ecafd11e",
+  "joins_rough": "6d6ee6fb"
+ },
+ "recordsFound": 75,
+ "namesNotFound": 14,
+ "namesNotFollowed": 2,
+ "describeBlocks": 67,
+ "recordsHolding": {
+  "fit_of_this_folders_film": 11,
+  "joins_film": 2,
+  "this_folders_film": 47,
+  "joins_rough": 11
+ },
+ "recordsHoldingThatOneAlone": {
+  "fit_of_this_folders_film": 1,
+  "joins_film": 0,
+  "this_folders_film": 36,
+  "joins_rough": 3
+ },
+ "describeBlocksOpeningARecordHolding": {
+  "fit_of_this_folders_film": 10,
+  "joins_film": 2,
+  "this_folders_film": 60,
+  "joins_rough": 13
+ },
+ "describeBlocksOpeningARecordHoldingThatOneAlone": {
+  "fit_of_this_folders_film": 1,
+  "joins_film": 0,
+  "this_folders_film": 49,
+  "joins_rough": 5
+ },
+ "records": {
+  "band_over_the_tooth_tops_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "box_px_what_film_laugh_ss.json": [
+   "this_folders_film"
+  ],
+  "chin_before_the_body_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "corner_pit_at_the_hold_fitted.json": [
+   "fit_of_this_folders_film",
+   "joins_rough",
+   "this_folders_film"
+  ],
+  "dark_part_of_each_eye_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "disc_against_his_on_the_file.json": [
+   "this_folders_film"
+  ],
+  "doubled_pairs_in_front_of_the_skin_at_the_laugh.json": [
+   "this_folders_film"
+  ],
+  "eye_aim_at_the_held_look_row.json": [
+   "this_folders_film"
+  ],
+  "eye_aim_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "eye_dark_over_the_opening_at_the_laugh.json": [
+   "this_folders_film"
+  ],
+  "eye_disc_width_over_the_opening_at_13_3.json": [
+   "this_folders_film"
+  ],
+  "eye_opening_on_the_file.json": [
+   "this_folders_film"
+  ],
+  "eye_ring_and_middle_at_the_copys_size.json": [
+   "this_folders_film"
+  ],
+  "eye_ring_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "far_eye_dark_at_the_cards_look_26_3.json": [
+   "this_folders_film"
+  ],
+  "fitted_by_the_joins_fit_film.json": [
+   "fit_of_this_folders_film",
+   "this_folders_film"
+  ],
+  "fitted_by_the_joins_fit_rough.json": [
+   "joins_rough"
+  ],
+  "gap_at_one_rest_place_jaw_open.json": [
+   "this_folders_film"
+  ],
+  "hold_opening_by_points_fitted.json": [
+   "fit_of_this_folders_film",
+   "joins_rough",
+   "this_folders_film"
+  ],
+  "lid_counted_px_off_the_edge_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "lid_edge_at_the_laugh_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "lid_edge_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "lid_edge_on_the_page_26_3.json": [
+   "this_folders_film"
+  ],
+  "lid_looks_on_the_file.json": [
+   "this_folders_film"
+  ],
+  "lid_paint_line_on_the_file.json": [
+   "this_folders_film"
+  ],
+  "lid_teeth_on_the_file.json": [
+   "this_folders_film"
+  ],
+  "line_above_the_tooth_tops_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "line_px_on_the_join_by_part.json": [
+   "joins_rough"
+  ],
+  "lip_edge_bow_at_sound_f132_frame_23_fitted.json": [
+   "fit_of_this_folders_film",
+   "joins_rough",
+   "this_folders_film"
+  ],
+  "lip_point_off_middle_at_the_laugh_fitted_film.json": [
+   "fit_of_this_folders_film",
+   "this_folders_film"
+  ],
+  "lips_bands_along_the_skin.json": [
+   "this_folders_film"
+  ],
+  "lips_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "lower_lip_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "lower_lip_top_band_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "mustache_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "mustache_seen_at_the_laugh.json": [
+   "this_folders_film"
+  ],
+  "neck_px_in_the_mouth_on_the_join.json": [
+   "joins_rough"
+  ],
+  "nose_corner_near_black_px_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "points_that_share_a_place.json": [
+   "this_folders_film"
+  ],
+  "pupil_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "ring_parted_on_the_page_26_3.json": [
+   "this_folders_film"
+  ],
+  "second_builder/corner_pit_at_the_carried_hold_fitted.json": [
+   "fit_of_this_folders_film",
+   "joins_rough",
+   "this_folders_film"
+  ],
+  "second_builder/corner_pit_at_the_pages_closed_smile_fitted_film_gl.json": [
+   "fit_of_this_folders_film",
+   "this_folders_film"
+  ],
+  "second_builder/corner_slit_by_points_fitted.json": [
+   "fit_of_this_folders_film",
+   "joins_rough",
+   "this_folders_film"
+  ],
+  "second_builder/lining_px_at_the_lower_lips_left_corner_at_the_carried_hold_film_gl_box_at_the_corner.json": [
+   "fit_of_this_folders_film"
+  ],
+  "second_builder/lip_edge_bow_at_sound_f132_frame_23_of_trials.json": [
+   "fit_of_this_folders_film",
+   "joins_rough"
+  ],
+  "second_builder/lip_edge_bow_at_the_carried_hold_fitted_film.json": [
+   "fit_of_this_folders_film",
+   "this_folders_film"
+  ],
+  "second_builder/lip_foot_at_the_carried_hold_by_points.json": [
+   "this_folders_film"
+  ],
+  "shade_under_the_roll_at_the_laugh_on_the_page.json": [
+   "this_folders_film"
+  ],
+  "shape_normals_at_the_laugh_and_the_blink.json": [
+   "this_folders_film"
+  ],
+  "upper_lip_by_parts.json": [
+   "joins_film",
+   "joins_rough",
+   "this_folders_film"
+  ],
+  "upper_row_under_the_lip.json": [
+   "joins_film",
+   "joins_rough",
+   "this_folders_film"
+  ]
+ }
+}
