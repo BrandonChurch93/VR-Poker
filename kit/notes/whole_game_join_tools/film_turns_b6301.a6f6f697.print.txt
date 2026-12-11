@@ -1486,3 +1486,25 @@ FORECAST: none of the three moves out of its span over the 14 by more than its s
   X3  Second long wait inside 3,791.8 to 4,245.6 ms. Trust 6 in 10 (the span is narrow; the second press lay on its edge).
   X4  Counts as in (b) for the tip. Trust 8 in 10.
 THE LIMIT: one press. A stand that stays inside its span says the profiler was not seen to move it in one press, and no more.
+
+==== B6593 (2)(a): THE PRESS WITH a9's OWN PROFILER LEFT OUT, READ. Written 4:47:28 PM MT Dec 11 (clock read in its own step) ====
+Record b6301/q23/q23.record.json: lines' commit c6f3beca4e7cee86718131eb4e9698e0bc0974ff, zero changes; tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, zero
+changes, plain build; 4:46:44 to 4:47:25 PM MT; a11 exit 0; no profiler, no profile file, no second process. Root 1,777 MB before the press, 1,779 MB after.
+MISSES FIRST:
+  Y1  Forecast X3 MISSED as I wrote it: the second long wait was 3,732.2 ms, 59.6 ms under the low edge of the 14 (3,791.8 ms). That is less than the
+      spread (453.8 ms), so by the lead's question it did not move by more than its spread.
+  Y2  Two more numbers of this press lie under the low edge of what was read before: the lobby's long turn 5,210 ms (15 presses: 5,243 to 6,762 ms), and the
+      waits between later drawn frames 3.42 and 3.48 s (21 waits in 14 presses: 3.48 to 4.12 s). a9's profiler began only after the press, so it cannot be
+      what made the lobby's turn shorter here. One press: whether leaving the profiler out shortens the later waits by some 0.05 to 0.1 s is UNKNOWN.
+THE PRESS, MEASURED (ms on the page's thread | ms to the next turn; draw calls/fences laid):
+  Lobby's long turn 2,760 to 7,970 ms after the address (5,210 ms); pressed at 8,501 ms, 531 ms after its end. Turn 1 began 7.15 s after the press.
+  1: 89.7|92.0 (80/0)  2: 5,093.4|5,106.3 (81/1)  3: 10.4|11.2 (0/0)  4: 0.2|3,732.2 (0/0)  5: 18.0|18.6 (81/1)  6: 0.1|2.1  7: 0.9|3,396.3  8: 15.2|15.8 (81/1)
+  The one call of 50 ms or over after the press: getProgramParameter 4,986.5 ms on turn 2. Drawn frames at 7.15, 7.24, 16.09, 19.51, 22.98 s.
+  Counts, turns 1 to 6: programs linked 2,0,0,0,0,0; pictures given storage 0,1,0,0,0,0; bufferData 0,4,0,0,0,0; first built after the press 0.
+AGAINST THE SPANS OF THE 14:           this press     span of the 14            spread     moved out by
+  press to turn 1                       7.15 s         6.79 to 9.36 s            2.57 s     inside
+  first long wait                       5,106.3 ms     4,656.4 to 5,700.3 ms     1,043.9    inside
+  second long wait                      3,732.2 ms     3,791.8 to 4,245.6 ms     453.8      59.6 ms under
+NONE OF THE THREE MOVED BY MORE THAN ITS SPREAD. Forecast: X1 MET, X2 MET, X3 MISSED by 59.6 ms (Y1), X4 MET.
+THE LIMIT: one press. The profiler was not seen to make any of the three stands in one press, and no more. Software drawing, this machine.
+The tip back 4:47:26 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, 3,913 of 3,913 files, root 1,779 MB.

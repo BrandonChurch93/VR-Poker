@@ -1,0 +1,1 @@
+N1     turns that sent draw calls (turn:calls@s after the press): 1:80@7.15 2:81@7.24 5:81@16.09 8:81@19.51 11:81@22.98 | s between them: 0.09 8.85 3.42 3.48 | turns read 13

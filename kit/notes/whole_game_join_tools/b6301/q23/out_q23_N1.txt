@@ -1,0 +1,44 @@
+dist stamp: commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, changes "", lobbyStill true
+G-PRINT rough: Sit offered 8.51 s after the address; press to seated 0.03 s; 12 turns after the press took 23.12 s; drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+G-PRINT rough: 67 programs linked before the press (54 turns given), 13 turns given after it when read; first built after the press (two sources no link before had): 0; linked again from sources linked before: 2
+   THE PLATE (the first draw of 6 indices with the 5,622,032 B pixel map bound; its map laid on turn none): NOT SEEN
+   TURNS 46 to 50 (turn: page-thread ms in the page's own callbacks | ms to the next turn's start | world tick | captions): 
+   the world first read at tick 6 or over on turn 3 (tick 8); ui.captions first holds a caption on turn 3 (tick 8)
+   ALL TURNS (turn:thread ms|ms to next|tick|captions): 1:89.7|92|0|0 2:5093.4|5106.3|4|0 3:10.4|11.2|8|1 4:0.2|3732.2|12|1 5:18|18.6|12|1 6:0.1|2.1|16|1 7:0.9|3396.3|16|1 8:15.2|15.8|17|1 9:0.1|4.5|21|1 10:1.4|3455.5|21|1 11:19.8|20.3|22|1 12:0|13.3|26|1 13:2|null|26|1
+   words the page drew on canvases after the press (fillText), 18 calls; by turn: 1
+      turn 1, 7.22 s: "Buy it again" on a 512x337 canvas
+      turn 1, 7.22 s: "Fun and games" on a 512x337 canvas
+      turn 1, 7.22 s: "Bad ideas" on a 512x337 canvas
+      turn 1, 7.22 s: "$10" on a 512x337 canvas
+      turn 1, 7.22 s: "0" on a 512x337 canvas
+      turn 1, 7.22 s: "$15" on a 512x337 canvas
+      turn 1, 7.22 s: "$2" on a 512x337 canvas
+      turn 1, 7.22 s: "$8" on a 512x337 canvas
+      turn 1, 7.22 s: "$" on a 512x337 canvas
+      turn 1, 7.22 s: "1" on a 512x337 canvas
+   THE WORLD on turn 2: events 6; last [{"tick":0,"action":"play","id":"bed.room_tone","kind":"sound","at":null,"source":"room","gain":0.501187,"take":0,"rate":1,"loop":true,"key":"bed.room_tone","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.fan_motor","kind":"sound","at":[-0.797,1.916,-0.9],"source":"fan","gain":0.707946,"take":0,"rate":1,"loop":true,"key":"bed.fan_motor","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.neon","kind":"sound","at":[1.27,1.83,-2.7700000000000005],"source":"neon","gain":0.424768,"take":0,"rate":1,"loop":true,"key":"bed.neo
+   THE TALK on turn 2: tick 4; captions on true; speaking [{"lineId":"E1.01","speaker":"Donnie","what":"line","startTick":0,"endTick":239,"cutTick":null,"momentId":"E1.m01"}]; captions []; refusal null
+B6381 (4) THE WAITS (mode plain): 0 points; finish + getError, then the page's own call where there is one
+   linked again, by turn after the press (turn:count): 1:2
+   the turns' own times, s after the press (turn 1, 6, 16, 17, 32, 48, 64, 80, 96): 7.15, 16.11, NaN, NaN, NaN, NaN, NaN, NaN, NaN
+B6340 (i) THE 2D CANVAS WORK after the press, by turn (name ms, name# calls); turns with none are left out:
+      turn 1: getContext(2d) 0.1, getContext(2d)# 2, fillRect 1.0, fillRect# 170, stroke 0.0, stroke# 28, fill 0.1, fill# 40, strokeText 0.6, strokeText# 13, fillText 0.1, fillText# 18, measureText 0.4, measureText# 19
+   2D canvas work on turn 2 (the turn the card is made on): none; fonts' status/loads open at its start: loaded/0
+   a font's load: 2 calls in all, 0 after the press; before the press: FontFace.load("Shop Typewriter") 5459.0 ms; FontFace.load("Shop Pen") 5458.2 ms; open at the read's end: 0
+B6340 (ii) THE KEPT-CARD MAP, keys that begin "caption|": 1 asked and not held (the card is then made), 1 set; asked and held on 3 turns (first on turn 5)
+   CARD ASKED on turn 2: key "caption|Donnie|f|100|There he is!|222"; the turn's callbacks begin -> the ask 20.2 ms; the ask -> the card set (captionCard + textureOf) 38.2 ms (1551x401, texture false); the set -> the callbacks' end 5035.1 ms; callbacks begin -> end 5093.5 ms; page-thread ms of the turn 5093.4
+      0.1 ms after the ask: new Uint8ClampedArray from a length, 2487804 B, took 0.0 ms
+      0.2 ms after the ask: set() into Uint8ClampedArray, 2487804 B, source length 2487804, took 1.2 ms
+      38.7 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      38.7 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      38.8 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      38.8 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      38.8 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      38.8 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      38.8 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      38.8 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      38.8 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      38.8 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      38.8 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      38.8 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+B6340 (iii) NO PROFILE

@@ -1,0 +1,12 @@
+{
+ "what": "B6593 (2)(a): one press on the tip with a9's own CPU profiler left out (a11.mjs), nothing else beside it",
+ "day": "Dec 11, America/Boise", "begun": "4:46:44 PM MT", "ended": "4:47:25 PM MT",
+ "lines_commit": "c6f3beca4e7cee86718131eb4e9698e0bc0974ff", "lines_changes": "",
+ "lines": ["kit/notes/whole_game_join_tools/b6301/a11.mjs"],
+ "command": "node a11.mjs rough 12 N1 plain",
+ "tree": {"commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5", "changes": "", "build": "npm run build", "index": "2ae10cca45f9e0000f42ebfe971408ee10b2b335e0716df0fd54cfdaf2df612a"},
+ "exits": {"a11": 0}, "root_free_mb_at_start": 1777, "root_free_mb_after": 1779,
+ "reading": "q23/a9_N1.got.json", "reading_sha256": "0c0e246dac2dd2ed24f85409d71eb9dba812e127e39e2881b655b2aea6f1075a",
+ "profile": "none: no profiler was started; no profile file was written",
+ "tip_back": "4:47:26 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 files 3913 of 3913 root 1779 MB"
+}

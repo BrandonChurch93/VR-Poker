@@ -6843,3 +6843,16 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Misses: a9's own 200 us profiler after every press never named by me (N1); the recurring 3.5 to 4.1 s wait not said before (V1); sample spacings under
   900 us and 3 under 0 (cause UNKNOWN); source lines STATED by reading.
 - The tip back 4:28:58 PM, status 0, 3,913 files, root 1,781 MB. Tip held; nothing laid; T2 stays scratch. Mail (1851) follows this commit.
+
+### B6593: counts by turn, the lobby against the address, and one press without a9's own profiler (written 4:47:28 PM MT Dec 11)
+- Mail (1851) sent 4:30 PM (commit 692ebc0c). B6593 (4:44 PM), STATED by the lead: all six forecasts met; N1 taken; the engine's owner builds a scratch
+  trial, I press nothing on it before the lead names its tip; next (a) one press with a9's profiler left out, (b) counts by turn by record, (c) the lobby's
+  long turn against the address by record. Third reader (4:30 PM, low): turns 37, 38 on the tip, rough reload green; 44 readings = 38 green, 6 red; film
+  reload red by name; no red off the list; nothing asked.
+- (b), (c) and the forecast pushed c6f3beca 4:46 PM. The press (a11.mjs alone) 4:46:44 to 4:47:25 PM, exit 0.
+- MEASURED: without the profiler turn 1 at 7.15 s, first long wait 5,106.3 ms (4,986.5 in getProgramParameter), second 3,732.2 ms: none moved out of the
+  14's span by more than its spread; the second lies 59.6 ms under the low edge (my forecast X3 missed by that).
+  Counts in 15 presses: 2 programs linked on turn 1 (again), 0 after; tip 1 texStorage2D and 4 bufferData on the second drawn turn, T2 none.
+  Lobby's long turn ends 8,144 to 10,041 ms after the address; nobody pressing (P3) redraw callbacks come again 15,955 ms after the address.
+- Misses: a9's own profiles written to root in every press (26.2 MB in 23 files), not named before; X3; counts are of the reader's timed calls only.
+- The tip back 4:47:26 PM, status 0, 3,913 files, root 1,779 MB. Tip held; nothing laid; T2 stays scratch. Mail (1852) follows this commit.
