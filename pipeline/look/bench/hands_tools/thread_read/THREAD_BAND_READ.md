@@ -1,0 +1,69 @@
+# The thread over its cloth, ours and the copies, taken at one named place; written 17:40 MT, Dec 10
+
+Hands' builder (hands_unit_twentyfive). On ad2d9f1ee8b7127a2991735405909344eecc3fc0, 0 changed. No draw: ours are this
+noon's two stills of frame 400 (st400e.sh, seed 1987, 2720 x 1530), the copies are /tmp copies of H3, H4 and H5.
+A read. Nothing is built, no bar is moved, no row is moved, no bar is called MET. Scripted hands alone; a tracked
+hand UNKNOWN. No picture is pushed.
+
+## Why
+
+My 5:35 PM read showed T1 (the thread's luma over its cloth's) moving by 0.06 to 0.10 on one still with where the box
+is laid, and bar (T1) names no place for the box. So the measure is laid here at one place named the same way on
+every cuff: from the cuff's own twin stitch rows, counted in the cuff's W (thread_band.py).
+
+- box: from 0.031 W on the hem's side of the first row to 0.070 W past the second. This is the place of ours' right
+  box at frame 400, said in rows.
+- tight: 0.020 W either side of the two rows.
+- the box moved 0.018 W toward the hem, and 0.018 W away (4 px on ours).
+
+The part of each hem's line taken is set by eye to hold rows and cloth alone; each band was looked at by me on a
+picture of what it took (no button, placket or skin in the eight; 1 px of felt in one). The copies' four cuffs are
+those whose hem lines are kept in hem_places.txt. The same print made twice: the same.
+
+## Red first
+
+1. The boxes of 9 December on the copies are not kept: thread_hue_print.txt holds their px counts (7,200, 8,000 and
+   9,750) and no corners. Bar (T1), 1.37 to 1.61, cannot be laid again from a record. MEASURED by the box band here the
+   four copies' cuffs span 1.368 to 1.517. H4's 1.61 of 9 December is not met again by any band read here on the
+   one H4 cuff taken (1.425 box, 1.511 tight). No bar moves by this; it is for the lead's ruling.
+2. MEASURED: close by the rows ours stands under every copy. By the tight band ours read 1.373, 1.406, 1.386 and
+   1.471; the copies 1.481 to 1.687. All four of ours lie under the copies' least, by 0.108, 0.075, 0.095 and 0.010.
+3. MEASURED, where that comes from in the measure: on the copies the cloth within 0.020 W of the rows is darker than
+   the box's cloth (0.921 to 0.961 of it); on ours it is paler (1.025 to 1.045). The thread's own luma differs little
+   between the two bands (1.002 to 1.040 on the copies, 1.003 to 1.020 on ours). So the copies' rows sit in darker
+   cloth and ours in paler cloth. What makes ours paler by the rows: UNKNOWN, not read.
+4. MEASURED by the box band: ours read 1.394 (rough right), 1.413 (rough left), 1.442 (film right) and 1.530 (film
+   left). Three lie inside the copies' 1.368 to 1.517; film left is over by 0.013. Against the written bar, 1.37 to
+   1.61, all four are inside. With the box moved toward the hem rough right reads 1.337, under the copies' least
+   (1.345) by 0.008; film left 1.480, over their most (1.467) by 0.013.
+5. MEASURED: T1 also moves with the part of the line taken. On ours' left cuff, taking the line to 0.93 of its length
+   instead of 0.85 reads 1.492 on rough and 1.580 on film (the far end holds the cuff's turn away, darker cloth).
+6. MEASURED by this band the copies H3 read outside (T2)'s own bars, which were written from them by the boxes of
+   9 December: hue 22.0 and 21.5 against 21, saturation 0.446 and 0.453 against 0.44, red over green 1.410 against
+   1.40 on one, green over blue 1.296 and 1.298 against 1.27. Ours' four are inside (T2) on all four cuffs.
+7. The rows' place, as already red by name: ours 0.089 to 0.111 and 0.151 to 0.191 W in; these four copies 0.051 to
+   0.066 and 0.117 to 0.141.
+
+## The read (t_thread_band.txt): MEASURED
+
+| cuff | rows, W in | T1 box | tight | toward the hem | away | tight band's cloth over the box's | hue | saturation | red over green | green over blue | thread's / cloth's luma (box) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| copy H3 third cuff (cards) | 0.053, 0.119 | 1.445 | 1.605 | 1.412 | 1.456 | 0.921 | 22.0 | 0.446 | 1.394 | 1.296 | 135.5 / 93.8 |
+| copy H3 second cuff (ring) | 0.051, 0.117 | 1.517 | 1.687 | 1.467 | 1.539 | 0.935 | 21.5 | 0.453 | 1.410 | 1.298 | 130.6 / 86.1 |
+| copy H4 third cuff (lighter) | 0.054, 0.121 | 1.425 | 1.511 | 1.407 | 1.425 | 0.945 | 20.3 | 0.413 | 1.376 | 1.238 | 133.3 / 93.5 |
+| copy H5 right cuff | 0.066, 0.141 | 1.368 | 1.481 | 1.345 | 1.367 | 0.961 | 3.2 | 0.279 | 1.360 | 1.020 | 107.5 / 78.6 |
+| ours rough right 400 | 0.098, 0.160 | 1.394 | 1.373 | 1.337 | 1.394 | 1.033 | 4.6 | 0.302 | 1.387 | 1.033 | 67.0 / 48.0 |
+| ours rough left 400 | 0.111, 0.191 | 1.413 | 1.406 | 1.380 | 1.443 | 1.025 | 2.7 | 0.283 | 1.371 | 1.018 | 62.5 / 44.2 |
+| ours film right 400 | 0.089, 0.151 | 1.442 | 1.386 | 1.395 | 1.438 | 1.043 | 4.4 | 0.287 | 1.362 | 1.030 | 74.2 / 51.4 |
+| ours film left 400 | 0.111, 0.187 | 1.530 | 1.471 | 1.480 | 1.510 | 1.045 | 4.6 | 0.289 | 1.364 | 1.031 | 71.0 / 46.4 |
+
+Control on the measure: ours' right cuff by the box band reads 1.394 on rough and 1.442 on film; the box set by hand
+this noon read 1.392 and 1.442.
+
+## What this does and does not say
+
+- It says the thread's colour, taken at one named place, lies with the copies by the box and under them close by the
+  rows, and that the difference close by the rows is in the cloth beside the thread and not in the thread.
+- It does not say which band the bar should name. It moves no bar and offers no mend.
+- Seven of the copies' eleven cuffs are not read here (their hem lines for this tool are not laid); frames 833 and
+  1500 are not read by this band.

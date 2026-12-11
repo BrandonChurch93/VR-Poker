@@ -301,3 +301,14 @@ measured again for this page.
 - T1 moves by 0.06 to 0.10 with where on the cuff the box is laid, on one still: on the left cuff at frame 400 the
   band at the right box's distance from the hem reads 1.367 on rough (under 1.37 by 0.003) and 1.457 on film, where
   this noon's box read 1.427 and 1.554. The bar names no place for the box. Red by name; no bar is moved.
+
+## Added 17:40 MT (no row above is taken away)
+
+- The thread over its cloth at one named place, ours beside four of the copies' cuffs (THREAD_BAND_READ.md in
+  thread_read/; no draw): by a band named from the twin rows in the place of ours' right box, ours read 1.394,
+  1.413, 1.442 and 1.530 and the copies 1.368 to 1.517; against bar (T1), 1.37 to 1.61, ours are inside.
+- Red by name, a new line with no bar: close by the rows (0.020 W either side) ours read 1.373 to 1.471 and the
+  copies 1.481 to 1.687, all four of ours under the copies' least by 0.010 to 0.108. The copies' cloth by the rows
+  is darker than the box's cloth (0.921 to 0.961); ours is paler (1.025 to 1.045). Its cause on ours: UNKNOWN.
+- The boxes of 9 December on the copies are not kept (px counts alone), so bar (T1) cannot be laid again from a
+  record. No bar is moved; the lead rules.
