@@ -28,5 +28,5 @@ Build step: No build step in the tree makes or regenerates `public/assets/men/sa
   7. `tests/scene.sal.rough-lid-dots-and-crease.test.ts` -> `B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contrast >= 28 lum, min >= 45 lum)`
   8. `tests/world.sal.bodymask.test.ts` -> `film Lab record matches current film assets and light settings`
   9. `tests/world.sal.bodymask.test.ts` -> `keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest and hand skin within 1.0 Lab of baseline`
-- **Differing pixels from the seat (`70°`)**: `0 px` across all 6 poses (vertex `30` sits on the lower sclera behind the lower lid, below the `v17–v18` ring).
+- **Differing pixels from the seat (`70°`)**: `0 px` across all 6 poses (vertex `30` sits on the lower sclera behind the lower lid, below the `v17–v18` ring). **FALLEN (B6126 (1))**: measured `rest` `65 px`, `blink_half` `46 px`, `smile` `25 px`, `laugh_peak` `21 px`, `cards` `3 px`, `blink_full` `0 px`.
 - **Lowest free disk**: `/` `>= 1,320 MB` free (stop floor `1,300 MB`; currently `1,332 MB` free; git objects `< 5 MB`); `/dev/shm >= 2,100 MB` free (currently `2,237 MB` free; all stills, logs, and scratch stay on `/dev/shm`).
