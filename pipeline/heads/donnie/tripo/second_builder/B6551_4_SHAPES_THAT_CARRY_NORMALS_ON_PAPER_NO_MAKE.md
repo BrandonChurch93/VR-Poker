@@ -1522,3 +1522,34 @@ laughs_14_rough_0ede6f9a_beside_a_copy_of_6d6ee6fb.json. Rough
 His row holds the rough's shapes to positions alone; nothing of
 that is touched. Nothing made, fitted, named, offered or laid.
 Forecasts in all: 179 cells, 55 not held, 2 not judged.
+
+### Which step takes the 566 out: sought now, by file (4:55 PM MT)
+
+Above I wrote "which step of the fit takes them out: UNKNOWN to
+me, not sought". Sought now, in the join's fit_mouth.py at
+0743e0b4e (my copy of the join's tree, only read) and in the
+fit's own reports, read by key by a line of my own, NOT a
+committed reader:
+- STATED by the code: its step 1, "out with the old inside"
+  (lines 437 to 441, split_and_loop at line 117): the lining by
+  the named rows inside the mouth's box goes, and "small shells
+  of part 0 that hang on the old inside go with it"; the draws
+  of teeth and gums go before (drop_nodes).
+- the fit's report of my scratch fit of film ecafd11e (w7.j3.
+  fit.film.json in /dev/shm/f, in no commit; key before):
+  26,531 triangles, 15,756 points, trianglesTakenOut 5,535, of
+  which the lining by rows in the box 2,598 (key liningByRows.
+  triangles); 5,535 - 2,598 = 2,937 more by that step. The
+  join's own report for his film 657a61c8 (built/donnie.film.
+  json) says the same two counts.
+- for rough 0ede6f9a (the join's built/donnie.rough.json):
+  11,891 triangles, 6,677 points, trianglesTakenOut 442, the
+  lining by rows 194; 248 more.
+- the film head's skin by my reader is its first 18,675
+  triangles (donnie-head.film.json, trianglesThatOwnTexels);
+  the lining's rows begin at 18,675. So the 566 skin points
+  stand on triangles that own texels and yet go with the old
+  inside at step 1. How many such triangles: NOT READ; it
+  would take a reader of the fit's "removed" list, not made.
+So the line stands corrected: the step is the fit's step 1, by
+its code and its report; what the 566 are by name is not read.
