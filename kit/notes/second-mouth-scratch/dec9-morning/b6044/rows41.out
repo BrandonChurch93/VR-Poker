@@ -1,0 +1,12 @@
+== trialR.film.glb; the moves, at rest in the head's frame, all together: rows [12492, 12493, 12494, 12495, 12496] by 0.75 mm along [1, 0, 0]; rows [12418, 12498] by 1.0 mm along [1, 0, 0]; rows [12454, 12177] by 0.25 mm along [-1, 0, 0]
+(i) THE FAR EYE, the kept pose, the ends' boxes (left x 438..470, y 350..380; right x 695..722, y 350..378): no move -> with the moves
+ tick 40: left: at least 0, at most 0, HOLES 0 -> at least 0, at most 0, HOLES 0; right: at least 0, at most 0, HOLES 0 -> at least 0, at most 0, HOLES 0
+ tick 71: left: at least 12, at most 18, HOLES 0 -> at least 0, at most 0, HOLES 0; right: at least 1, at most 2, HOLES 0 -> at least 0, at most 0, HOLES 0
+ tick 100: left: at least 8, at most 16, HOLES 0 -> at least 0, at most 0, HOLES 0; right: at least 0, at most 1, HOLES 0 -> at least 0, at most 0, HOLES 0
+ tick 125: left: at least 0, at most 0, HOLES 0 -> at least 0, at most 0, HOLES 0; right: at least 0, at most 0, HOLES 0 -> at least 0, at most 0, HOLES 0
+(ii) FROM HIS FACE'S FRONT, my own eye (600 mm before each corner, a box of 14 mm, px of 0.25 mm): no move -> with the moves
+ rest: his right corner: at least 0, at most 0, HOLES 0 -> at least 0, at most 0, HOLES 0; his left corner: at least 1, at most 1, HOLES 0 -> at least 1, at most 1, HOLES 0
+ the smile: his right corner: at least 1, at most 4, HOLES 0 -> at least 0, at most 0, HOLES 0; his left corner: at least 6, at most 7, HOLES 0 -> at least 7, at most 7, HOLES 0
+ the laugh's peak: his right corner: at least 33, at most 44, HOLES 0 -> at least 8, at most 12, HOLES 0; his left corner: at least 15, at most 24, HOLES 0 -> at least 15, at most 24, HOLES 0
+ the laugh's hold: his right corner: at least 6, at most 11, HOLES 0 -> at least 0, at most 0, HOLES 0; his left corner: at least 0, at most 1, HOLES 0 -> at least 0, at most 1, HOLES 0
+ the widest speech shape (viseme_aa 1.0): his right corner: at least 0, at most 0, HOLES 0 -> at least 0, at most 0, HOLES 0; his left corner: at least 1, at most 5, HOLES 0 -> at least 3, at most 5, HOLES 0

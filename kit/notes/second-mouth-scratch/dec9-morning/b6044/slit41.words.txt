@@ -1,0 +1,11 @@
+slit41, words before the run. The second mouth's builder, Dec 11, 2026. B6071 (6)(b),(c), by files, no make, no draw, no bar. A PLAN ON PAPER; the copy is a trial on which nothing is built.
+WHY: rows41 printed HOLES 0 at every pose, and my forecast there (holes at the laugh) was wrong. But the HOLE count sees only a line that meets no face at all. By files the piece
+  hangs on no skin point (0 triangles hold both), and three of the moved rim rows lie ON a skin point of the lip's edge at 0.000 mm (12492 on 1705, 12418 on 2343, 12454 on 2342).
+  A move takes them off that edge, and a line may then pass between the edge and the rim and meet the bag further in. The HOLE count does not see that.
+WHAT IS PRINTED, each px read at its middle and 16 places, by the first face the line meets without the moves -> with them:
+  piece -> skin (the piece drew back and the skin shows); piece -> a piece face 1 mm or more further back (a SLIT into the bag), with the most mm; piece -> none; skin -> piece.
+  Beside them the two prints (at least, at most) and the HOLE count. At the far eye ticks 71 and 100 (the size of a px there in mm is printed) and from his face's front at the five
+  poses of rows41 (px of 0.25 mm, my own eye, not a row's camera).
+TWO SETS: V1 all nine rim rows moved as rows41 (12492..12496 inward 0.75 mm; 12418, 12498 inward 1.00 mm; 12454, 12177 inward 0.25 mm);
+  V2 the same with the three rows that lie on a skin point NOT moved (12492, 12418, 12454 stay).
+FORECAST: V1 shows SLIT px from the front at his right corner at every pose, 1 to 4 px wide of 0.25 mm; at the far eye under 1 px wide, so few or none. V2: I do not know whether its counts reach 0.
