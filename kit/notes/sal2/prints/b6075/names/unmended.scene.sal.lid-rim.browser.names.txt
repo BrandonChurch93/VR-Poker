@@ -1,0 +1,1 @@
+ ×  browser  tests/scene.sal.lid-rim.browser.test.ts > B1867 (4): Sal lower-lid rim lightest px on rough <= film + 15 from the seat (13.3 deg) > at rest, look at his cards, and blink half, rough lower-lid rim lightest px is at most 15 levels above film on both eyes

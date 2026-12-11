@@ -1,0 +1,4 @@
+ ✓  browser  tests/world.sal.bodymask.test.ts > B1515 (3) Sal rough body in-shader skin mask > gates sal_clay_skin with a vertex-color skin mask on rough while keeping film unmasked
+ ×  browser  tests/world.sal.bodymask.test.ts > B1515 (3) Sal rough body in-shader skin mask > film Lab record matches current film assets and light settings
+ ✓  browser  tests/world.sal.bodymask.test.ts > B1515 (3) Sal rough body in-shader skin mask > keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest and hand skin within 1.0 Lab of baseline
+ ✓  browser  tests/world.sal.bodymask.test.ts > B1515 (3) Sal rough body in-shader skin mask > B1913 (2) / B1915 (3): rough skin grade leaves Sal's collar, tie, vest, and jacket within 1.0 CIELAB (grade on vs off) while grading his face

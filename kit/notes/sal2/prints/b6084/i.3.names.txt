@@ -1,0 +1,2 @@
+ ✓  unit  tests/scene.sal.keys-part.test.ts > B5688 (1): the keys' part, the joint of the dealer's right elbow > film: night.first, seed 7: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge
+ ✓  unit  tests/scene.sal.keys-part.test.ts > B5688 (1): the keys' part, the joint of the dealer's right elbow > rough: night.first, seed 7: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge

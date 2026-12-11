@@ -1,0 +1,2 @@
+ ×  browser  tests/scene.sal.b2701-iris-lower-arc.browser.test.ts > sal rest-pose iris lower arc (B2701) > film: rest-pose iris lower edge is one arc with no upward notch (<= 1px) on both eyes
+ ×  browser  tests/scene.sal.b2701-iris-lower-arc.browser.test.ts > sal rest-pose iris lower arc (B2701) > rough: rest-pose iris lower edge is one arc with no upward notch (<= 1px) on both eyes

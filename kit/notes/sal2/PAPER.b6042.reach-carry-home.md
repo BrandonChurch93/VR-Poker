@@ -616,8 +616,54 @@ Even steps; nights 3, 7, 11, 12; mm a whole step.
 - Not in the table, red or UNKNOWN whatever the way: the elbow and the shoulder (largest steps on night 11: 466.1 and 160.6 mm
   in the reach as drawn), the touch's 30 mm, the money rows (f), (g), (j).
 - Nothing of this is built. The reach stays NOT MET by name.
+## 18. ADDED 2:07 AM MT Dec 11 (B6075 (4)(c), B6084 (2)): every other scene.sal.* and world.sal.* file on the mended join; row (i) three times
+### 18.1 B6075 (4)(c). MEASURED, each file alone, one process and one page at a time; 12:19 to 2:04 AM MT; disk 1,635 MB before, 1,634 after
+Words and forecast first at d3f7abec; runner kit/notes/sal2/scratch/b6075.c.sh. Mended join: c2ad106d with keysend.ts of 7ed25e2f
+laid over in the working tree alone. `npx vitest run tests/<file> --reporter=verbose`: 85 files in the project unit, 19 in the
+project browser (vite.config.ts, BROWSER_TESTS). The keys-part file is in 17.1 and not in these 104.
+- 104 files read: 97 exit 0, 7 exit 1. Rows: 467 green, 12 red, 12 expected fail (the marks that stand in the files:
+  steptalk 3, collar-fold-dark.browser 1, collar.browser 1, eye-glint.browser 2, world.sal.sockets 5), 491 in all. No file was
+  stopped by the runner's guard; none is NOT READ.
+- RED FIRST, the 7 files, each then read alone on the unmended join (6a6963ec with the same lay-over) in the same run:
+| file | project | mended join | unmended join | by name |
+|---|---|---|---|---|
+| tests/scene.sal.idle-sipcut.test.ts | unit | 4 red, 2 green of 6 | 4 red, 2 green | the same rows: row 1, four parts (right wrist, left wrist, right hold, left hold) |
+| tests/scene.sal.lip-rim.test.ts | unit | 1 red, 5 green of 6 | 1 red, 5 green | the same row |
+| tests/scene.sal.rough-lid-dots-and-crease.test.ts | unit | 2 red, 1 green of 3 | 2 red, 1 green | the same rows |
+| tests/scene.sal.b2701-iris-lower-arc.browser.test.ts | browser | 2 red of 2 | 2 red | the same rows |
+| tests/scene.sal.lid-rim.browser.test.ts | browser | 1 red of 1 | 1 red | the same row |
+| tests/scene.sal.lower-lip-step.browser.test.ts | browser | 1 red of 1 | 1 red | the same row |
+| tests/world.sal.bodymask.test.ts | browser | 1 red, 3 green of 4 | 1 red, 3 green | the same row: "film Lab record matches current film assets and light settings" (the pin; the record's sha for src/scenes/sal/built/man.ts) |
+- Every red row on the mended join is red by the same name on the unmended join (`diff` of the rows' names and marks, times
+  taken out: nothing, 7 files of 7). The mend turned none of them. All 7 are on the lists: idle-sipcut row 1 (mine), the seven
+  reds under Sal's head's builder (lip-rim 1, rough-lid-dots-and-crease 2, b2701 2, lid-rim.browser 1, lower-lip-step.browser 1),
+  the film Lab record row. None is a red I did not forecast by file; the counts I did not forecast.
+- THE LIMIT OF THIS READ, in my words: the 97 files that read exit 0 on the mended join were NOT read on the unmended join. So
+  a row the mend turned from red to green would not show here; whether there is one is UNKNOWN by this read. Of the files read
+  on both joins (men.test.ts, the keys-part file, these 7) none turned either way. tests/scene.sal.body-wholestep reads 27 of 27
+  and tests/world.sal.bodymask.whole 2 of 2 on the mended join; on the unmended join they are not read tonight.
+- tests/scene.sal.draw-cost, which judges milliseconds measured on this machine, read green (5 of 5); one reading.
+- Prints: kit/notes/sal2/prints/b6075/ (mended.rows.txt, unmended.rows.txt, the two red lists, the rows' names of the 7 on both).
+### 18.2 B6084 (2). Row (i) on night 7, three readings on the mended join. MEASURED
+Words first at 42aad2fa; runner kit/notes/sal2/scratch/b6084.i.sh.
+| reading | when (MT, Dec 11) | command | exit | film | rough |
+|---|---|---|---|---|---|
+| 1 | 12:09 to 12:16 AM | the whole file (17.1) | 1 (the file's other reds) | green | green |
+| 2 | 2:05 to 2:06 AM | `npx vitest run tests/scene.sal.keys-part.test.ts --project unit --reporter=verbose -t "seed 7: \(i\)"` | 0 | green | green |
+| 3 | 2:06 AM | the same | 0 | green | green |
+- The row's two prints are byte for byte the same in all three (`cmp`): keys_lost 72515, "take the keys" 72516 to 72588, 85
+  ticks read; under the felt inside the table's edge (600 mm) on no tick. Readings 2 and 3: 2 passed, 26 skipped by the filter.
+- THREE GREENS OF THREE: by the lead's rule the list's line "(i) on night 7" is struck in section 10 below, with the date and
+  the three readings beside it.
+- SAID WITH IT, so the strike is not read wider than it is: the three readings are on the mended join, and the unmended join
+  reads the same once (17.1). Both carry the table owner's keysend.ts of 7ed25e2f. On the base without it (the rows' commit
+  6a6963ec as it stands, kept print of B6042) the row read RED: under the felt on 4 ticks, ages 48 to 51. So the row is green
+  where that file is laid and was red where it is not.
 ## 10. Lists by name, as they stand
-RED BY NAME: keys-part rows (h), the no-hand rows, (i) on night 7, (f)/(g)/(j) on nights 3, 7, 11, 12; the short action on night 11
+RED BY NAME: keys-part rows (h), the no-hand rows, (f)/(g)/(j) on nights 3, 7, 11, 12; the short action on night 11
 (green on the NOT-TO-LAY trial c2ad106d alone, not laid; section 16); the reach NOT MET.
 CLOSED NOT MET: a484f8f5, 494f1fb5, 114765f1 (way (d)), and the earlier ones. NOT BUILT: every way of this paper (R1 to R6, A to F,
 W1 to W3, T1 to T3, S1 to S6), the lean's change. No bar moved; no row changed, reworded, skipped or loosened.
+STRUCK Dec 11, 2026 (B6084 (2)): "(i) on night 7" is taken off the red list on three greens of three on the mended join
+(readings of 12:09 to 12:16 AM, 2:05 to 2:06 AM and 2:06 AM MT, film and rough each; section 18.2). It was red on the base
+without the table owner's keysend.ts of 7ed25e2f. The tenth way (17.3) is NOT BUILT and stays on paper (B6084 (3)).

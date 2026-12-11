@@ -1,0 +1,7 @@
+tests/scene.sal.idle-sipcut.test.ts | unit | exit 1 |  Tests 4 failed | 2 passed (6) | 63 s | disk 1634 to 1634 | 1:57:11 AM
+tests/scene.sal.lip-rim.test.ts | unit | exit 1 |  Tests 1 failed | 5 passed (6) | 2 s | disk 1634 to 1634 | 1:57:13 AM
+tests/scene.sal.rough-lid-dots-and-crease.test.ts | unit | exit 1 |  Tests 2 failed | 1 passed (3) | 2 s | disk 1634 to 1634 | 1:57:15 AM
+tests/scene.sal.b2701-iris-lower-arc.browser.test.ts | browser | exit 1 |  Tests 2 failed (2) | 90 s | disk 1634 to 1634 | 1:58:45 AM
+tests/scene.sal.lid-rim.browser.test.ts | browser | exit 1 |  Tests 1 failed (1) | 172 s | disk 1634 to 1634 | 2:01:37 AM
+tests/scene.sal.lower-lip-step.browser.test.ts | browser | exit 1 |  Tests 1 failed (1) | 148 s | disk 1634 to 1634 | 2:04:05 AM
+tests/world.sal.bodymask.test.ts | browser | exit 1 |  Tests 1 failed | 3 passed (4) | 33 s | disk 1634 to 1634 | 2:04:38 AM

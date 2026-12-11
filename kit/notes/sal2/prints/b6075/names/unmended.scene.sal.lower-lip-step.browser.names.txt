@@ -1,0 +1,1 @@
+ ×  browser  tests/scene.sal.lower-lip-step.browser.test.ts > B3181 (3): Sal lower-lip upper edge step & curve at laugh peak (both tiers, dart=0) > steepest 8-column fall and RMS off best 2nd-degree curve stay within scaled copy bars (6 px / 0.9 px at 134 px span)
