@@ -1,0 +1,5 @@
+P rough seed 16 form today: age 28 events 922, the last that names keys.ts 767; the hold by the bones' turns 0.0 mm from the hold as drawn (the probe's own check)
+P rough seed 16 form today: age 28 END -0.0,752.0,-70.0 DRAWN 6.6,792.4,-58.7 DRAWN less END +6.6, +40.4, +11.3 = 42.5 mm | first event after keys.ts: sal/built/man.ts:2378
+P rough seed 16 form today: age 28 MOVE 1 at event 884: +6.6, +40.4, +11.3 = 42.5 mm | before: liftBlendClearance sal/built/man.ts:628 < sal/built/man.ts:2387 | after: liftBlendClearance sal/built/man.ts:631 < sal/built/man.ts:2387
+P rough seed 16 form today: age 28 LOW at END (second drawing of the tick: events 922, END 0.0 mm from the first's): hold 12.0 over felt | worst tip of little_3_R 41.8 under top + 2 mm (-39.8 over felt, 50.0 out), from the hold: ahead +102.1 aside -62.5 up -51.8 | all under: tip of little_3_R 41.8, tip of ring_3_R 35.2, tip of middle_3_R 26.2, little_3_R 12.4, tip of index_3_R 10.1, ring_3_R 6.4
+P rough seed 16 form today: age 28 MOVES 1; after the last event to the drawing's end 0.0 mm
