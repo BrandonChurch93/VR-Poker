@@ -110,3 +110,29 @@ What follows, by sum:
   Whether his hand was in the idle hover, whether that glass stands on the felt, and why the rise was not
   whole there: NOT READ (his notes and base are not read by me). I do not chase it.
 - Not read still: a hand in a line of its own (a reach, a press) and the scripted hand.
+
+## F. Why the rise is not there at 50 to 79 mm from the axis: by file and sum, no run
+
+Read only, src of e6404835 (src/hands and src/shop are not mine; no line touched).
+
+1. The mouse hand's rise, by file (src/hands/sources/mouse.ts, `hoverOver` 634 to 678, `offStep` 690 to
+   699). `near` is how near the hand, wrist to fingers' ends, comes to the thing's axis; the grip point lies
+   on that length, so `near` is never more than the grip point's own distance. Within 104 mm the share is
+   1 and the wrist is asked 129.8 mm over the felt for an 85 mm glass: the grip point 37 mm over its top.
+2. The ease-in is reckoned from the FELT, not from the hover's height: the wrist asked is 129.8 mm x share,
+   and the hover's own wrist is 109.6 mm, so nothing rises until the share passes 0.844. By sum (the curve
+   is 6u^5 - 15u^4 + 10u^3): the whole 20.2 mm of rise comes in over the last 35.3 mm of the 120 mm, from
+   139.3 to 104 mm from the axis.
+3. A tick's top step is 36.67 mm (2.2 m/s at 60 a second). `offStep` gives the rise first: 20.2 mm is
+   under the top step, so the height is whole in one tick and 30.6 mm of the step is left across the felt.
+4. So by file a mouse hand in the idle hover, the hover's flag on, is never 16.7 to 25.0 mm over the top
+   at 50.2 to 79.0 mm from the axis: it is 37 mm over it. His 58 passes were not made under `hoverOver`.
+5. What has no such line, by count on my tree: `hoverOver` and `standsTall` stand 17 times in mouse.ts
+   and 0 times in src/hands/sources/scripted.ts, controllers.ts, tracked.ts and in all of src/shop. The
+   shop has a hand source of its own, named "scripted" (src/shop/cardhands.ts line 293: rest, tap, take the
+   card), with no line that keeps an empty hand over a standing thing. The hover's flag off
+   (VRPOKER_HANDS_HOVER=0, or HOVER.onArm false in a test) gives the same: the hover's own 101.8 mm.
+6. Which of these made his 58: NOT READ (his base 1c6baf8b and his notes are not read by me). His lowest
+   pass at the hover's own height to 0.1 mm fits a hand at that height with no rise; it proves nothing.
+7. For the lead's stand-in on the hands' side, on paper only: the rule that keeps a hand over a glass is
+   already written once, in mouse.ts, and is private to that file. Nothing is mended or built by me.
