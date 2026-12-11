@@ -56,3 +56,18 @@ red came with the lay or with a build of mine.
 2. Ticks with his hold over 30 mm from the moving keys: 9 to 13.
 3. If it is green on the lay, the red came with a build of mine, and I read the three one by one.
 4. About 30 s.
+
+## Read 3, MEASURED, 11:01:00 to 11:01:27 AM MT, 27 s (forecast about 30 s)
+
+The same one test by name on the lay 65ae1d7d97f42647d200b986abe008945fcfcf78: 1 failed, 15 skipped by the name.
+Red at (c), as forecast: ticks the drawn keys moved 29, with his hold over 30 mm from them 10 (forecast 9 to 13),
+the furthest 41.8 mm on tick 101,194; at the touch 42.7 mm from where they lie (forecast 42.7), 37.2 mm over them;
+riding 30 of 30; the keys' end there (-153.6, -363.0).
+
+So the red came with the lay, before any build of mine: Sal's builder's eight files on the joined tip 0743e0b4.
+My three builds change the count by one tick (10 to 11) and no other number of the row read here.
+Whose: the row and the part are Sal's builder's. Whether his row is green on his own tree: NOT READ, not chased.
+Which line has the hold 37.2 mm over the keys where keys.ts asks 8 mm: UNKNOWN, not chased.
+No bar of his is called MET or NOT MET by me; the numbers go to the lead.
+
+Not read: seed 7; film; the other rows of his file; his own tree.
