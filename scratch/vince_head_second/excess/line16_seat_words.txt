@@ -1,0 +1,31 @@
+line16_seat_words.txt -- words and a forecast, written 1:21:43 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the tool exists.
+No. 3 of next_reads_sheet.txt: whether point 5830 of the placed film (the one point by which line 16 is NOT MET) shows from the seat.
+By files and one kept still alone: no make, no draw, no test, no bar; no file written. Line 16 stays as it reads whatever comes.
+
+THE READ (tool line16_seat_read.py, to be pushed before its run; under ulimit -v 3000000, python3 -B, one process, in the clone).
+ The placed film (blob 4bcaaff2...) is loaded by shade_sum.py's own head (as p1_seat_still_read.py carries it) at the seat's camera
+ 0,1.25,0.898,-0.859,1.23,0,70, 1280 x 720, once for each pose record:
+   (a) /tmp/vh/joinrest/V_asis_film/restb.film.json, the pose record of the KEPT still vince_film_seat_rest.png (drawn 9:07 PM Dec 10
+       with the placed film given: part_fall.print line 48 says head given 4bcaaff2, read by me at 1:20 AM);
+   (b) /tmp/vh/pw/laugh.film.json and (c) /tmp/vh/pw/cards.film.json: pose records of Dec 9 (shape weights and the head's place as the
+       page laid them then, on an older film; the POINTS are the placed film's). NO still of the placed film is kept at these two:
+       for them the read is the sum alone. d2r04 is not taken (its camera is not the seat's 70 degrees).
+ For each pose: the px place of point 5830; its triangles (those with 5830 as a corner), each one's area in px with nothing before it
+ and whether it faces the camera; the head material's doubleSided as the file has it; then, in a box 3 px about those triangles, at
+ the px's middle, at the 4 places of patterns A and B (as line9_msaa_read.py took them) and at the 64 middles of an 8 x 8 grid a px:
+ the places whose NEAREST surface is one of those triangles, the px that hold such a place, and the greatest share of 5830 in one px
+ (the sum over the 64 of 5830's own weight in the triangle, / 64). Places covered by such a triangle but with something nearer: by
+ what kind (shade_sum.py's kinds). For (a) the kept still's colour at each px that holds a place, and its four neighbours.
+ SAID BEFORE: the film tier draws with samples 16 (the export's showcase.json, read 1:19 AM); which 16 places the drawer's hardware
+ takes is UNKNOWN; the 64 are a grid of mine, not the drawer's. Depth is tested among the head's and the two balls' triangles alone:
+ the toothpick, the body and the room are NOT laid. Triangles facing away are NOT dropped here (said with the file's doubleSided).
+ SIZED: three loads by shade_sum.py's head (8 such loads ran in 1.6 s, peak 296 MB by line9_changed_read.py's own head line); the
+ raster is over a few thousand triangles and 73 places in a box of some 12 x 12 px. Root 0 MB.
+
+FORECAST (written now; nothing read):
+ Z1. 5830 has 6 triangles; the file's head material is not doubleSided (absent or false).
+ Z2. At the rest (a): NO place has one of them nearest (0 px under the middle, A, B and the 64): the lips are shut before it.
+ Z3. At the laugh (b): at least one place of the 64 has one of them nearest, in 1 to 6 px; the greatest share of 5830 in one px is
+     under 0.20.
+ Z4. At the cards (c): as the rest, no place.
+ If Z2 fails, the kept still's px are printed and nothing is said of how they read.
