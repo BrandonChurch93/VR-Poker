@@ -1,0 +1,24 @@
+B6443 (3), FORECAST, written BEFORE the diff of ab14c7dc is opened. By file alone; no run.
+Written 12:51:21 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone).
+
+WHAT I KNOW BEFORE (MEASURED by git and by my reads of today; NOT CAST by the first table)
+ ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 touches src/scenes/sal/puppet/system.ts alone, 26 lines in, 3 out; its subject
+ is "men CODE: a laugh said in a moment is his last row and counts (B4826 (3), B4842 (2))".
+ On seed 2 the happenings are the same to the byte for 276; the 277th, tick 21485, is Donnie F1.33 on ab14c7dc and
+ F1.32 on its parent a97378a6.
+
+THE READ, by file alone
+ git show ab14c7dc -- src/scenes/sal/puppet/system.ts, then the lines of that file and of what it calls that choose
+ which laugh row a man gives; git grep for the chooser. Nothing run, nothing changed.
+
+FORECAST (the lead's three, one chosen)
+ a. A COUNT, not a shared stream of lots and not a read of Sal's state: the laugh a man gives is chosen from his rows by
+    what he said last (his last row, or how many he has said), and ab14c7dc makes a laugh said inside a "moment" be
+    written as his last row and counted, where the parent did not. So at 21485 the chooser on ab14c7dc sees one more
+    laugh behind Donnie (or a different last row) and steps to the next row, F1.33 for F1.32.
+ b. The line is in src/scenes/sal/puppet/system.ts itself, among the 26 lines in: a write to a per-man "last row" or
+    count where a moment's laugh is said. The chooser that reads it I forecast in the same file or one file it imports.
+ c. NOT FORECAST: the line numbers; whether the file, though under scenes/sal, is the men's shared puppet system.
+ OUTSIDE THE FORECAST (I say so first in the mail): the change goes by a draw from a shared stream of lots; or by a
+ read of Sal's state; or it cannot be told by file alone (then UNKNOWN, and I name the one read that would tell it,
+ not run without the lead's word).
