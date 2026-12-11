@@ -5264,3 +5264,30 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **Nothing mended.** The hands' and the table's files are not mine.
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 105. As found: the hand's push moves the thing asked for before its hold (A1 to A4 met). In words: the same read on f0aca6de (10:17 AM MT)
+
+**The read of section 104 as found.** MEASURED (`npx tsx /tmp/fg/lv/cfg/asked.mts` on 1c6baf8b checked out with no branch, exit 0, 130 s, error file 0 bytes, 911 lines, the tree's status 0 after; run after section 104 was pushed, b57374d4; python over the 900 ASKED lines, all matched).
+
+- A1 MET, the tool's control: held 848 of 900; held later than the phases' tick 9 (darts right 8, rocket left 1); over 1 mm on the phases' hold tick 82 of 82 (rocket left) and 50 of 78 (darts right).
+- A2 MET: of the 831 starts in which the thing asked for moves before its hold (or moves and is never held), the table's push on a copy names it on the tick it first moves or the tick before in 805; in 26 neither the push names it nor is the game's record of a hit new on the thing itself.
+- A3 MET: the thing asked for lies over 1 mm from where it lay at the asking, at the end of the tick before its hold, in 777 of 848 held (the most 62.9 mm); it first moves 6 to 30 ticks before the hold.
+- By kind and hand, held and over 1 mm, with the range over all held: rocket right 62 of 63 (0.0 to 58.0 mm); rocket left 82 of 82 (26.0 to 62.9); dice right 90 of 90 (6.6 to 27.3); dice left 90 of 90 (11.3 to 39.5); darts right 50 of 78 (0.0 to 21.3); darts left 90 of 90 (5.9 to 23.3); quarters right 72 of 90 (0.0 to 29.5); quarters left 90 of 90 (11.8 to 36.5); flare right 63 of 87 (0.0 to 60.6); flare left 88 of 88 (24.1 to 60.3).
+- THE NEVER HELD, 52 of 900: the thing asked for over 1 mm from its place in 52 of 52 (49.8 to 140.4 mm at the read's end); on the phases' hold tick the pinch point 49.8 to 105.5 mm flat from it; the push names it at its first move in 36, not in 16 (darts right 12, rocket right 4).
+- The 26 (darts right 15, flare right 7, rocket right 4) are all among the starts of that kind and hand with "tipped" for the player's own glass (15 of 15, 7 of 7, 4 of 4).
+- A4 MET: darts right, the pinch point at the reach's end 48.3 to 56.8 mm up from the dart in the 8 late starts, at most 47.4 mm in the 70 others.
+- The left hand, every kind: the pinch point at the reach's end 0.0 mm up from the thing and 5.9 to 62.9 mm flat from it, the same range per kind as the thing's distance from where it lay.
+
+**What it says.** MEASURED: the hand's push names the thing asked for on the tick it first moves in 805 of 900 starts, before any hold; no never-held start has the thing still in its place. STATED: the never-held 52 are starts in which the thing was sent out of the system's reach before the hand closed (the system's reach was not printed for them). Found; not called a fault; no bar set; no row written.
+
+**UNKNOWN, mine:** what moves the thing asked for in the 26; why the reach ends higher in the 8 late darts; these counts on f0aca6de and on 0743e0b4.
+
+**The same tool, unchanged, once on f0aca6de (the from-over way), in words before it runs.** `npx tsx /tmp/fg/lv/cfg/asked.mts` with the tree at f0aca6ded38da429abd25462a03814f3ac69dd76, read-only, the tree's status 0 after.
+
+- F1, THE CONTROL, good trust: held 900 of 900 and held later than the phases' tick 0, as the two tool prints of f0aca6de say (held 900; the hold's tick by the phases the world's in 900 of 900).
+- F2, low trust: the thing asked for lies over 1 mm from where it lay at the asking, at the end of the tick before its hold, in under 200 of 900 (777 of 848 on 1c6baf8b): a hand that comes down from over sweeps less of the felt.
+- F3, low trust: where it moves, the table's push names it at its first move in at least 9 of 10.
+
+**Nothing mended.**
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
