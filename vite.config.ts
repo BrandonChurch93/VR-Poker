@@ -199,6 +199,8 @@ const BROWSER_TESTS = [
   // as the lead's B2389 (1) rules for tests/world.donnie.mouthbox.
   "tests/world.vince.mouthbox.test.ts",
   "tests/hands.normal-sign.test.ts",
+  // tests/hands.cuff-stitch-page opens a page and draws frame 400 on both tiers (the hands' rows (RF1) to (RF4), B6038 (4)).
+  "tests/hands.cuff-stitch-page.test.ts",
 ];
 
 // Whole-night files and the rows that have fallen on their TIME, not on their value, when they ran beside
