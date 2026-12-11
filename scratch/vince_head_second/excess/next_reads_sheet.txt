@@ -1,0 +1,70 @@
+next_reads_sheet.txt -- on the lead's B6094 (4), written 1:14:51 AM MT, Friday December 11, by /root/vince_head_second. Two parts: (I) the
+rows that needs_sheet_note1.txt lacks or has wrong, beside it (not reworded); (II) ONE LIST of the next reads, cheapest first, each as
+a whole command ON PAPER with its disk forecast. Nothing of part II is run by this file; it orders nothing. Root free now 1,670 MB
+(MEASURED 1:11 AM): 30 MB over the level under which I run nothing (1,640); the stop is 1,600. /dev/shm 3,835 MB free.
+Labels: MEASURED (I ran it and read it; the print named), STATED (by the file or person named), RECKONED (my sum, no measure), UNKNOWN.
+
+(I) ROWS OF THE SHEET, added or set right (the others stand as needs_sheet_note1 has them)
+ line     | what was read                                        | what stays UNKNOWN                    | its next read needs
+ 17 (a)   | on my list by B6094 (2): 1 cell, rough, cards tick   | on the placed pair; whether it was    | list no. 2 (a record of its close, by
+          | 4980, right eye, 0.811 against 0.90, older pair      | closed after                          | files); else no. 6 (its own drawers)
+          | (STATED by a078412c.rows.json)                       |                                       |
+ 17 (b)   | 11 cells NOT MET on the older pair (STATED, same     | on the placed pair                    | no. 6. Its readers need a source file
+          | file); the readers' text read (line17_size.print)    |                                       | that is not on this machine.
+ 7        | reworded by B6094 (3) (not_met_note_b6094.txt): red  | on the placed pair, until read at the | no. 4 (the test row in a tree of
+          | in a47f466e; at 0743e0b4 the record names 29570caa   | joined tip                            | 0743e0b4; not mine to fetch)
+ 16       | SET RIGHT (needs_sheet_note2): read on the placed    | which step left 5830 unshaded; whether| no. 1 (the film before, by the same
+          | pair Dec 10 (partD): film differs in 3 bytes, rough  | it shows from the seat                | tool, read only)
+          | equal. Tonight (MEASURED, line16_point, line16_rule):|                                       |
+          | the bytes are point 5830 of the head's COLOR_0; the  |                                       |
+          | tool's rule and the file part in that point alone    |                                       |
+          | (jawOpen's move -3.772 against the limit -4.0).      |                                       |
+ 13       | SET RIGHT: read on the placed pair Dec 10 (partD):   | nothing further named                 | RULING (a toothpick row, parked)
+          | NOT MET in 247 readings (film 122, rough 125)        |                                       |
+ P1 film  | not read (no kept still of the film's laugh, seat)   | the count in a still                  | no. 5 (one page run)
+ 11, 12   | both tiers on the placed pair (part_fall.print 3.);  | which term gives the level on those px| RULING on the light's file, then no. 7
+          | 12's left-over parted by stage (skin_rows_curve)     |                                       |
+
+(II) THE NEXT READS, CHEAPEST FIRST. Each command is whole as it would be typed in the clone; none is run here.
+ 1. LINE 16, the film before (blob ce2108cb, in my game tree). By files, read only. A second form of line16_rule_read.py that takes
+    the film's path as its one word (to be pushed before its run), then:
+      (ulimit -v 3000000; python3 -B /tmp/vh/u2/line16_rule_read.py /tmp/vh/game/public/assets/men/vince-head.film.glb)
+    DISK: 0 MB on root but the print (3 kB). MEASURED on the placed film: 0.2 s, 64 MB of memory, root 1,670 before and after.
+    GIVES: point 5830's jawOpen move and the rule's verdict on the film before; whether "lower four" moved it.
+ 2. LINE 17 row (a), a record of its close. By GitHub's contents record, no fetch (as line 7's record was read):
+      gh api "repos/BrandonChurch93/VR-Poker/contents/pipeline/look/bench/vince_head_tripo?ref=0743e0b4e5e8990add0835022de9bcdd1b7c9ec5" --jq '.[].name' | grep -c lid_fold_drawn
+    and the same with --jq '.[] | select(.name | test("lid_fold_drawn")) | .name + " " + .sha' ; then each rows file not among my three
+    read whole by its contents record. DISK: 0 MB on root (text to /dev/shm, deleted after). FORECAST of disk MEASURED on line 7's
+    read: root unchanged. GIVES: whether a later rows file holds row (a) with met true. It reads a folder's list at the joined tip;
+    if that is not mine to read, it waits on your word.
+ 3. LINE 16, whether point 5830 shows from the seat: by the kept film seat rest still and shade_sum.py's head (as p1_seat_still_read.py
+    does on the rough), a tool to be written, words first. DISK: 0 MB but the print. Memory: the film load within 296 MB (STATED by
+    line9_changed.print for eight such loads). GIVES: the px (if any) where point 5830's triangles are the nearest surface at rest.
+ 4. LINE 7 at the joined tip. A test; it needs a tree of 0743e0b4 with its modules, which I do not hold and do not fetch:
+      git checkout 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 && npx vitest run tests/scene.men.holds.test.ts -t "Vince: lips.measured.json is what is read from his head and body files now"
+    DISK: UNKNOWN for the test. On this machine a tree of that tip is RECKONED at about the present export's 407 MB (MEASURED for
+    bfa3d3fa), so only in place of it. The test's own name and file are MEASURED in my game tree (tests/scene.men.holds.test.ts 54).
+    Better run where the joined tree stands.
+ 5. P1 ON FILM. ONE page run in my game tree (a47f466e), eight stills of 1280 x 720, the placed film given by path:
+      bash /tmp/vh/normals/under_lip_normals_draw.sh film /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb /dev/shm/vh_p1film
+    then a film form of p1_seat_still_read.py (pushed before its run) on /dev/shm/vh_p1film's seat laugh still with
+    /tmp/vh/pw/laugh.film.json. DISK: the stills go to /dev/shm (8 to 10 MB RECKONED from my two kept film stills, 1,026,970 B and
+    1,246,685 B: MEASURED). On root: RECKONED 0 to 3 MB (MEASURED for eight draws of two stills each WITH their stills on root:
+    2 to 3 MB a draw, part_fall.print). SAID: the script's own python line runs without the cap, and it draws in the tree that
+    holds 4 samples a px. A DRAW: not run under B6094 (4).
+ 6. LINE 17, rows (a) and (b), on the placed pair. Its own drawers, as their first lines give the words (ticks 4868 on the player and
+    4980 at his cards: STATED by a078412c.rows.json):
+      bash pipeline/heads/vince/tripo/no_look.sh /tmp/vh/game <vince_head_tripo_e754451b.glb> public/assets/men /dev/shm/vh_l17/no_look.rows.json 4868 4980
+      bash pipeline/heads/vince/tripo/fold_plain.sh /tmp/vh/game <vince_head_tripo_e754451b.glb> public/assets/men <the work folder no_look.sh drew into> /dev/shm/vh_l17/lid_fold_drawn.rows.json 4868 4980 <sheet's name> <key file outside the tree>
+    NOT RUNNABLE HERE: the source file is not on this machine (MEASURED: 0 by name); they start two draws at once (rule (f)); they
+    copy the pair and cards_cells.mjs into the game's tree; their python is not under the cap. 14 stills of 1920 px. DISK: UNKNOWN.
+    For a machine with more room and the file, or for whoever holds these scripts.
+ 7. LINES 11 AND 12 after a change in the light's file (only on a ruling; B6024 (2)): one draw a tier by the trial's own tool,
+      bash /tmp/vh/u2/w5_draw.sh <rung> rough lines ; bash /tmp/vh/u2/w5_draw.sh <rung> film lines
+    then lips_line_rest.py and upper_lip_red_row.py on the seat stills. DISK: stills to /dev/shm; on root MEASURED 2 to 3 MB a draw
+    when the stills lay on root (part_fall.print); w5's own BEFORE and AFTER lines are in w5.print, not read into this sheet.
+ 8. K7, the light's six rows as tests on the export (world.vince.mouthbox, crease-seam, left-balance, mouth-inside, mouth-switch,
+    world.skin.grade; part_fall_paper_note4): NOT RUN by name, not ordered (B6065 (4)). Their files' names and their disk: NOT read
+    into this sheet; UNKNOWN.
+ NOT ON THE LIST, with the reason: lines 1 to 5, 13, 14, P2 (toothpick rows, parked); 8 (make closed); 9 and A9 (c), 10 (a make, none
+ ordered); 19 to 25 (read on the placed pair Dec 10; the faces' owner's); E3; G1 to G4 (closed).
