@@ -42,8 +42,17 @@ $(rows $B film)
 3. Under the line: the own picture's band is by the middle 0.0 px on both tiers (columns with 0: 153 on rough, 100 on film; greatest 33 and 23 px);
    the lit still's is 3.0 px (1.05 thousandths) on rough and 7.5 px (2.63 thousandths) on film.
 4. 1 close px is 0.349 thousandths (rough) and 0.351 (film) at the lips; the head's picture is 1024 x 1024 texels on rough and 2048 x 2048 on film.
-5. So, by this rule and these files: the red band the lit still carries over the line is not carried by the head's own picture, whose redness
-   within 48 px over the line does not reach 2.0 over its own skin rows on either tier. WHERE the lit still's band comes from (the point colour, the
+5. So, by this rule and these files, by the middle of the 170 columns: the red band the lit still carries over the line is not carried by the
+   head's own picture, whose greatest q within 48 px over the line stands 17.7 against its skin's 17.3 on rough and 17.9 against 17.2 on film,
+   that is under 2.0 over its own skin rows by the middle on both tiers; in single columns it is reached (13 of 170 on rough, 9 of 170 on film
+   have a band over 0, by the counts of word 1). WHERE the lit still's band comes from (the point colour, the
    light, or both) is NOT read here and is UNKNOWN. That this is the cause of line 11's number is NOT read. It stands beside line 11, which stays
    NOT MET by name on placed film and placed rough. What follows from it is the lead's to rule; the ladder of the line's paint is closed (B5985 (1)).
+6. A FLAW OF THIS READ'S OWN RULE, found on its numbers and said here (SECOND FORM of this file; the first had word 5 without "by the middle" and had
+   no word 6; no number changed, no rule changed, nothing run again): the band is counted from the px next to the line's px, and a px with no
+   showing skin sample has q 0.0 in the own picture, so there the count is 0 at once. By the awk rows above, the own picture's rows whose middle
+   is 0.0 run on rough from 4 px over the line's px to 2 px under it, and on film from 1 to 3 px under it. So on rough the own picture's band count
+   OVER the line (word 1), and on both tiers its band count UNDER the line (word 3), may be 0 for that reason alone and say no more than that. What
+   stands free of it is word 5's greatest q within 48 px against the skin's q, and the rows printed whole above. The lit still has no such px
+   (rows whose middle is 0.0: 0 on both tiers).
 TXT
