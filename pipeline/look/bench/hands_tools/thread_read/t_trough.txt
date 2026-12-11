@@ -1,0 +1,17 @@
+H3 third cuff (cards)        rows 0.051, 0.118 W in | least 0.74 | greatest 1.08 | least over greatest 0.685 | least between the rows 0.81
+H3 second cuff (ring)        rows 0.051, 0.116 W in | least 0.75 | greatest 1.09 | least over greatest 0.688 | least between the rows 0.85
+H4 third cuff (lighter)      rows 0.050, 0.122 W in | least 0.84 | greatest 1.12 | least over greatest 0.750 | least between the rows 0.86
+H5 right cuff                rows 0.069, 0.145 W in | least 0.84 | greatest 1.19 | least over greatest 0.706 | least between the rows 0.93
+H3 first cuff                rows 0.050, 0.118 W in | least 0.75 | greatest 1.16 | least over greatest 0.647 | least between the rows 0.75
+H3 fourth cuff               rows 0.050, 0.119 W in | least 0.77 | greatest 1.17 | least over greatest 0.658 | least between the rows 0.77
+H3 fifth cuff                rows 0.050, 0.118 W in | least 0.73 | greatest 1.17 | least over greatest 0.624 | least between the rows 0.75
+H4 second cuff               rows 0.053, 0.121 W in | least 0.80 | greatest 1.13 | least over greatest 0.708 | least between the rows 0.86
+H4 fourth cuff               rows 0.051, 0.119 W in | least 0.81 | greatest 1.10 | least over greatest 0.736 | least between the rows 0.88
+H4 fifth cuff                rows 0.050, 0.122 W in | least 0.85 | greatest 1.19 | least over greatest 0.714 | least between the rows 0.85
+H5 left cuff                 rows 0.060, 0.138 W in | least 0.73 | greatest 1.07 | least over greatest 0.682 | least between the rows 0.84
+ours rough 400 left          rows 0.091, 0.191 W in | least 0.94 | greatest 1.10 | least over greatest 0.855 | least between the rows 0.94
+ours rough 400 right         rows 0.091, 0.178 W in | least 0.91 | greatest 1.09 | least over greatest 0.835 | least between the rows 0.93
+ours film 400 left           rows 0.111, 0.189 W in | least 0.96 | greatest 1.13 | least over greatest 0.850 | least between the rows 0.96
+ours film 400 right          rows 0.093, 0.176 W in | least 0.93 | greatest 1.15 | least over greatest 0.809 | least between the rows 0.93
+the copies (11 cuffs): least 0.73 to 0.85; greatest 1.07 to 1.19; least over greatest 0.624 to 0.750; least between the rows 0.75 to 0.93
+ours (4 cuffs): least 0.91 to 0.96; greatest 1.09 to 1.15; least over greatest 0.809 to 0.855; least between the rows 0.93 to 0.96

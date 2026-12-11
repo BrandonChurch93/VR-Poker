@@ -312,3 +312,12 @@ measured again for this page.
   is darker than the box's cloth (0.921 to 0.961); ours is paler (1.025 to 1.045). Its cause on ours: UNKNOWN.
 - The boxes of 9 December on the copies are not kept (px counts alone), so bar (T1) cannot be laid again from a
   record. No bar is moved; the lead rules.
+
+## Added 17:44 MT (no row above is taken away)
+
+- A new row, red by name, with no bar yet: the needle's trough beside the twin rows (THREAD_TROUGH_READ.md in
+  thread_read/; from this noon's print, no draw). The least luma by the rows over the cuff's body reads 0.73 to
+  0.85 on the copies' eleven cuffs and 0.91 to 0.96 on ours' four at frame 400; ours lie over the copies' most by
+  0.06 to 0.11. The thread's own luma there is inside the copies' (1.09 to 1.15 against 1.07 to 1.19).
+- By file: the script's trough multiplies the colour by 0.8075 at its deepest (0.907 in the picture's steps).
+- Trial bars (TR1) to (TR7) are written in that file for the lead's ruling. Nothing is built before it.
