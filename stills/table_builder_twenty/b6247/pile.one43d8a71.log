@@ -1,0 +1,20 @@
+HEAD e43d8a71bd42b99edb20cd85273f3552c2ca2042 changes before the probe was laid: 0
+START 7:34:00 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_pile.test.ts > zz pile > seed 14: a made-up stack at the keys' kept place before the way begins
+ZZP world tick 29476: K (-82.98, -459.51), 8.00 mm from his point; stacks lying on the felt 6, alone 0
+ZZP the way seen begun on world tick 29482: to (-82.98, -459.51), 0.00 mm from K; the kept place changed on 0 ticks
+ZZP ended on world tick 29882, the way begun 29482, a pile none. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_pile.test.ts (1 test) 7221ms
+     ✓ seed 14: a made-up stack at the keys' kept place before the way begins  7219ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:34:01
+   Duration  9.55s (transform 1.70s, setup 0ms, import 2.16s, tests 7.22s, environment 0ms)
+
+EXIT 0 END 7:34:11 AM disk 2310 MB
+after: status 0
