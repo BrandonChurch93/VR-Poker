@@ -1,0 +1,23 @@
+line10_more2_note1.txt -- a dated note beside line10_more2_words.txt and not_met_table.line10_more2.print.txt, written 12:36:06 AM MT, Friday
+December 11, by /root/vince_head_second. Nothing is reworded. Numbers MEASURED by that print unless said.
+
+THE FORECAST AGAINST THE READ.
+ H1 (the control finds every old-form row): HELD: 9 of 9 on film, 9 of 9 on rough; the three faces' own lines found as text on both tiers.
+    A weakness of the control, said: it looks for a row's text anywhere in the old print, not in its own tier's part alone.
+ H2 (at least 5 of 6 corrected rows a tier read the same text): HELD, and more: 6 of 6 on film and 6 of 6 on rough read the SAME text as the
+    old form's rows, at A 3.0 and 4.5, in all three faces (jawOpen alone at 1.0; C6.07 at tick 14; the laugh's peak at tick 60).
+ H3 (no least opening of 0.0 mm with the corrected shares): HELD: 0 rows. The least read: film 0.2 mm (C6.07, A 4.5), rough 0.4 mm.
+ The runs: film 21.1 s, peak 126 MB; rough 6.2 s, peak 97 MB; root 1,672 MB before and after.
+
+A WRONG REASON OF MY OWN in the words. The forecast H2 gave as its reason that the points left out "stand within about 6 mm of a corner
+with shares under 0.1, by line10_rim_sum2's own list". I had read the head of that list only. Read whole now (awk over the list's lines in
+line10_rim_more.print.txt): 16 points on film and 6 on rough, the greatest share 1.00 and up to 17.1 mm inside a corner, on both tiers. The
+forecast held; its reason was not what the list says.
+
+WHAT IT SAYS. The UNKNOWN named in line10_rim_more.print.txt, line 2, for its (2) is now read: with the corrected shares (2)'s rows are
+the same to their printed decimals as with the old. Its (3), the toothpick, is NOT READ again (parked); RECKONED as the words say (the
+corrected form's points are among the old form's, of which 0 lay within twice the stick's radius).
+WHAT IT DOES NOT CHANGE. Line 10 stays NOT MET by name on the placed pair (film 0.105 and 0.143, rough 0.112 and 0.152 against bands of
+0.045 to 0.085 and 0.092 to 0.132). The form summed is a sum of my own (B5870 (4)); it is not made, not offered and not placed.
+STILL UNKNOWN on line 10, by name: the seat's row and corner_px under that form; any look; whether laugh_corner_out's search counts hold
+on the placed film (a search of 66 candidates, not sized, not run).
