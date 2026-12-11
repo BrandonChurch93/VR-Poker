@@ -748,3 +748,50 @@ a copy of the join's film db9ba1f1 (FITTED), and the other way.
   0.01 mm of each other at the reader's peak (the same moves).
 (Beside the forecast, MEASURED by tool from the record: the
 reader's peak holds 9 weights, as the block above says.)
+
+## READ: the foot points sought by rest place, both ways (2:59 PM MT)
+
+MEASURED, film; raw e5d84f06 (NOT FITTED) and a copy of the join's
+film db9ba1f1 (FITTED), by the new reader at 7591d2578, 0 files
+differing. Records: b6437/b6512_foot_points_of_raw_e5d84f06_sought_
+in_a_copy_of_db9ba1f1.json and b6437/b6512_foot_points_of_a_copy_
+of_db9ba1f1_sought_in_raw_e5d84f06.json. The sums as printed (mm;
+face x -30, -15, 0, 15, 30):
+
+    raw e5d84f06 foot points sought in db9ba1f1 (points 15723 and 12499 )
+      peak at rest [1.109, 1.104, 1.867, 1.341, 0.824]
+      peak at the face [33.351, 1.4, 40.553, 1.527, 33.319]
+      peak under 0.01 at rest: 0 of 5
+      hold at rest [0.298, 1.104, 1.153, 1.053, 0.364]
+      hold at the face [25.434, 1.161, 33.052, 32.143, 25.746]
+      hold under 0.01 at rest: 0 of 5
+    db9ba1f1 foot points sought in raw e5d84f06 (points 12499 and 15723 )
+      peak at rest [1.0, 1.0, 1.0, 1.0, 1.0]
+      peak at the face [0.2, 0.2, 0.2, 0.2, 0.2]
+      peak under 0.01 at rest: 0 of 5
+      hold at rest [0.675, 1.0, 1.0, 1.0, 1.0]
+      hold at the face [0.135, 0.2, 0.2, 0.2, 0.2]
+      hold under 0.01 at rest: 0 of 5
+
+- None of the raw file's five foot points at the peak has a point
+  of the join's film within 0.01 mm at rest (nearest 0.82 to 1.87
+  mm): the points the reader takes as the foot in the raw file
+  are not in the join's film.
+- Each of the join's film's five foot points at the peak stands
+  1.000 mm from the nearest raw point at rest and 0.200 mm from it
+  at the reader's peak: they are not the raw file's own points
+  either. What they are (points the join's fit makes, by those
+  round numbers): STATED as a guess, UNKNOWN; the fit is not mine
+  and its code was not opened for this.
+- So on a fitted file this reader's foot is read on points the
+  raw file does not hold. The fitted-beside-fitted numbers above
+  (db9ba1f1 1.26 to 5.27 mm higher than 2da45963) are like for
+  like, but they are of those points; whether a px shows it is
+  NOT READ.
+
+Forecasts: Q1 held (5 of 5). Q2 MISSED (1.000 at rest and 0.200 at
+the face, not within 0.01). The paper's sum, by tool: 40 forecast
+cells, 13 not held, 1 not judged.
+Nothing is called MET or red. Not read against his records: the
+fit's own records (fitted_by_the_joins_fit_film.json and the like)
+were not opened for what the fit adds; that is the next read.

@@ -1,0 +1,109 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/foot_points_of_one_file_sought_by_rest_place_in_another.py",
+ "record": "foot3.json",
+ "name": "joins_film",
+ "a": {
+  "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+  "points": 12499
+ },
+ "b": {
+  "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+  "points": 15723
+ },
+ "faces": {
+  "peak": {
+   "-30": {
+    "pointInA": 3384,
+    "restYMmInA": -89.26,
+    "nearestInB": 3384,
+    "mmApartAtRest": 1.0,
+    "mmApartAtTheFace": 0.2,
+    "yAtTheFaceInA": -76.45,
+    "yAtTheFaceInB": -76.65
+   },
+   "-15": {
+    "pointInA": 4129,
+    "restYMmInA": -89.48,
+    "nearestInB": 4129,
+    "mmApartAtRest": 1.0,
+    "mmApartAtTheFace": 0.2,
+    "yAtTheFaceInA": -78.78,
+    "yAtTheFaceInB": -78.98
+   },
+   "0": {
+    "pointInA": 4351,
+    "restYMmInA": -89.58,
+    "nearestInB": 4351,
+    "mmApartAtRest": 1.0,
+    "mmApartAtTheFace": 0.2,
+    "yAtTheFaceInA": -80.05,
+    "yAtTheFaceInB": -80.25
+   },
+   "15": {
+    "pointInA": 4661,
+    "restYMmInA": -89.4,
+    "nearestInB": 4661,
+    "mmApartAtRest": 1.0,
+    "mmApartAtTheFace": 0.2,
+    "yAtTheFaceInA": -78.52,
+    "yAtTheFaceInB": -78.72
+   },
+   "30": {
+    "pointInA": 3835,
+    "restYMmInA": -88.66,
+    "nearestInB": 3835,
+    "mmApartAtRest": 1.0,
+    "mmApartAtTheFace": 0.2,
+    "yAtTheFaceInA": -75.93,
+    "yAtTheFaceInB": -76.13
+   }
+  },
+  "hold": {
+   "-30": {
+    "pointInA": 3070,
+    "restYMmInA": -89.5,
+    "nearestInB": 3070,
+    "mmApartAtRest": 0.675,
+    "mmApartAtTheFace": 0.135,
+    "yAtTheFaceInA": -79.71,
+    "yAtTheFaceInB": -79.85
+   },
+   "-15": {
+    "pointInA": 4129,
+    "restYMmInA": -89.48,
+    "nearestInB": 4129,
+    "mmApartAtRest": 1.0,
+    "mmApartAtTheFace": 0.2,
+    "yAtTheFaceInA": -81.29,
+    "yAtTheFaceInB": -81.49
+   },
+   "0": {
+    "pointInA": 4351,
+    "restYMmInA": -89.58,
+    "nearestInB": 4351,
+    "mmApartAtRest": 1.0,
+    "mmApartAtTheFace": 0.2,
+    "yAtTheFaceInA": -82.21,
+    "yAtTheFaceInB": -82.41
+   },
+   "15": {
+    "pointInA": 4661,
+    "restYMmInA": -89.4,
+    "nearestInB": 4661,
+    "mmApartAtRest": 1.0,
+    "mmApartAtTheFace": 0.2,
+    "yAtTheFaceInA": -81.08,
+    "yAtTheFaceInB": -81.28
+   },
+   "30": {
+    "pointInA": 3643,
+    "restYMmInA": -88.87,
+    "nearestInB": 3643,
+    "mmApartAtRest": 1.0,
+    "mmApartAtTheFace": 0.2,
+    "yAtTheFaceInA": -78.74,
+    "yAtTheFaceInB": -78.94
+   }
+  }
+ }
+}
