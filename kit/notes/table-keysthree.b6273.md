@@ -58,3 +58,64 @@ FORECAST
 - Time: about 2 to 4 minutes in all (365 thousand ticks at about 0.24 ms, and the line's own reading), exit 0.
 
 A line that fails is said first, with numbers. No bar is called MET by a print.
+
+## The reads (forecasts f1dd0d3f6f5ed9f62927ebf46e6ee9944355770b pushed before the first run)
+
+All on e6404835, detached, 0 changes before, status 0 after, one at a time, Dec 11: run 1 8:27:13 to
+8:27:24 AM MT, run 2 8:27:35 to 8:27:45, run 3 8:27:53 to 8:30:22 AM MT; each exit 0. Disk 2,309 MB.
+Logs, probes and runners: branch stills/table_builder_twenty, folder b6273/. Headset: UNKNOWN.
+
+MISSES, first:
+1. Run 1: I forecast the nearest other money at the kept place 61.4 mm (roll.Sal.0). Read: 115.57 mm
+   (stack.Sal.4). The 61.4 mm is the least over tests/table.keysask's 562 made-up ways, not this tick.
+2. Run 3: I forecast thin things at rest under 8 mm of the place on every night, as if. Read: 0 ticks on 6
+   of 6 nights.
+
+Run 1, MEASURED (the stack set down is stack.Donnie.31, 6.00 mm high; the base print's 20 lines again):
+| the keys' outline laid at | to the stack set down | to the nearest other money off the pot | to the nearest card | to the felt's edge |
+|---|---|---|---|---|
+| the ask afresh (2.69, -466.98) | 8.57 mm (forecast 8.0 to 9.0) | 191.36 mm, stack.Sal.4 (forecast UNKNOWN, a guess over 60) | 9.60 mm, card.0 | 4.13 mm |
+| the kept place (-82.98, -459.51) | 0.00 mm | 115.57 mm, stack.Sal.4 (forecast 61.4: a miss) | 8.38 mm, card.0 (forecast 8.4) | 4.84 mm |
+The same on ticks 29,476 and 29,481.
+
+Run 2, MEASURED, as forecast: 30 cards at rest off the deck, 17 of them on the felt with nothing over them;
+taken card.44 (0.30 mm thick; it lay at (148.00, 418.00), in the player's row). Set at the kept place, the
+ask afresh answers the kept place itself, 0.00 mm from it, on ticks 29,476 to 29,481. The kept place
+changes on 0 ticks; the way begins on 29,482 to it. The keys end ON the card on tick 29,520: under side
+0.30 mm over the felt, middle 0.00 mm from the place, outline to outline 0.00 mm; largest step 20.68 mm. The
+card moves 0.00 mm on the way. After (forecast UNKNOWN): by 500 ticks after the way began the card is gone
+to (-27.00, -367.00), 6.90 mm up (gathered; its largest step 13.94 mm), and the keys' under side reads
+0.00 mm.
+
+Run 3, MEASURED, six whole lost nights (seeds 14, 11, 13, 12, 7, 3; nights over on ticks 30,116; 40,468;
+53,788; 65,579; 73,166; 101,814):
+- A place kept at (-82.98, -459.51) on 51, 52, 30, 29, 28 and 30 ticks, changed on 0 ticks; the keys end
+  there with their under side 0.00 mm over the felt, 6 of 6 (as forecast). Second road for the kept ticks:
+  keys_lost + 1 to the tick before the way begins, by the ticks printed: 51, 52, 30, 29, 28, 30.
+- WHILE KEPT: standing 0, thin 0, going 0 ticks under 8 mm of the keys' outline at the place, 6 of 6 (as
+  forecast).
+- ALL TICKS READ, as if at the usual place (29,435 to 101,145 ticks a night): standing 15, 29, 38, 53, 62
+  and 79 ticks; every one a CARD lying 4 mm or more up (12 to 40 cards a night, 1 to 12 ticks each), 0
+  stacks, 0 rolls, 0 of any other kind. Thin 0 ticks. Going 155, 186, 261, 325, 477 and 482 ticks (cards,
+  stacks and rolls on their ways).
+- Time 2 min 29 s (forecast 2 to 4).
+
+So, on these six nights: no pile of money and no standing thing comes to rest at the place while it is
+kept, nor on any other tick as if; cards lying high come within 8 mm on 15 to 79 single ticks a night, none
+while the place is kept. How often OTHER nights do: UNKNOWN by name. No bar is called MET by a print.
+
+## Row 8, the one row the three runs give, in words before the build (B6273 (2))
+
+One line where B6273 (2) misreads my state: the seven bars stand in kit/notes/table-keysm1-bars.b6254.md
+(efeeda5f); kit/notes/table-keysonce-pile.b6247.md holds M1's words. The build is under those seven.
+
+8. THE MONEY ON THE PILE ROW. On the made-up pile row (bar 1's: stack.Donnie.31 set on the felt at the kept
+   place on world tick 29,476), at the way's end every piece of money lying off the pot, the stack set down
+   among them, is 60 mm or more from the keys' outline (tests/table.keysask's own measure, unchanged).
+   FORECAST: NOT MET on M1, by name: 8.57 mm against 60 (the stack set down); the nearest other money
+   191.36 mm. It is written to stand red, not to be fitted: M1 moves the keys off the pile and leaves the
+   60 mm to way C.
+
+Beside it, no bar, a print after the build: run 2 again on the build (a single card at rest at the place).
+FORECAST: as today, the keys end on the card, 0.30 mm up. NOT MET by the letter of "the keys end on no
+thing at rest"; M1 does not read a thin flat thing and the search answers the place itself.
