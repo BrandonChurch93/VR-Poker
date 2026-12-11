@@ -1,0 +1,67 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_head_files_shapes_point_by_point_in_the_files_own_order.py",
+ "firstLine": "A READ OF TWO FILES' NUMBERS: it calls nothing MET. Points in the files' own order; not how a face looks.",
+ "a": {
+  "file": "raw.6027d941a.glb",
+  "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+  "bytes": 9906040,
+  "points": 15756,
+  "rows": 26531,
+  "shapes": 67
+ },
+ "b": {
+  "file": "raw.52097c355.glb",
+  "sha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+  "bytes": 9909072,
+  "points": 15756,
+  "rows": 26531,
+  "shapes": 67
+ },
+ "sameCountOfPoints": true,
+ "shapesInAOnly": [],
+ "shapesInBOnly": [],
+ "rest": {
+  "largestMm": 0.0,
+  "pointsOver0p001Mm": 0
+ },
+ "shapesInBoth": 67,
+ "shapesThatDiffer": 2,
+ "byShapeThatDiffers": {
+  "mouthLowerDownLeft": {
+   "largestMm": 4.0371,
+   "pointsOver0p001Mm": 172,
+   "restBoxOfThosePointsInAMm": {
+    "x": [
+     -5.9,
+     25.5
+    ],
+    "y": [
+     -88.9,
+     -82.0
+    ],
+    "z": [
+     24.5,
+     35.5
+    ]
+   }
+  },
+  "mouthLowerDownRight": {
+   "largestMm": 4.6669,
+   "pointsOver0p001Mm": 143,
+   "restBoxOfThosePointsInAMm": {
+    "x": [
+     -24.5,
+     5.8
+    ],
+    "y": [
+     -88.9,
+     -82.0
+    ],
+    "z": [
+     25.0,
+     35.3
+    ]
+   }
+  }
+ }
+}

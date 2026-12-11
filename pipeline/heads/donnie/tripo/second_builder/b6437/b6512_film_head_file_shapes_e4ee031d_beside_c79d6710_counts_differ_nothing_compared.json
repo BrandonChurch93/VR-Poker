@@ -1,0 +1,23 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_head_files_shapes_point_by_point_in_the_files_own_order.py",
+ "firstLine": "A READ OF TWO FILES' NUMBERS: it calls nothing MET. Points in the files' own order; not how a face looks.",
+ "a": {
+  "file": "raw.3e1e7bad7.glb",
+  "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+  "bytes": 9884168,
+  "points": 15723,
+  "rows": 26531,
+  "shapes": 67
+ },
+ "b": {
+  "file": "raw.6027d941a.glb",
+  "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+  "bytes": 9906040,
+  "points": 15756,
+  "rows": 26531,
+  "shapes": 67
+ },
+ "sameCountOfPoints": false,
+ "shapesInAOnly": [],
+ "shapesInBOnly": []
+}

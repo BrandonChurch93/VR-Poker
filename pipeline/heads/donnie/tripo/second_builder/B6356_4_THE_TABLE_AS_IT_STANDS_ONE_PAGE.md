@@ -161,6 +161,11 @@ points to a block at its foot. Nothing is built.
     at the laugh: "about 10 mm outside the row's ends" is 11.0 and
     10.2 mm on film from the farthest point. A line on the rough's
     two corners' heights said nothing of the two ends; set right.
+34. Added 2:44 PM MT (B6512): my film numbers on the opening are of
+    2da45963 (the fit of this folder's film), not of the placed
+    film db9ba1f1, which reads 2.4 to 5.2 mm more open beside the
+    corners. Of 27 forecast cells of the B6512 paper 6 did not
+    hold and 1 could not be judged.
 
 ## The 169 rows red by value on the standing folder
 

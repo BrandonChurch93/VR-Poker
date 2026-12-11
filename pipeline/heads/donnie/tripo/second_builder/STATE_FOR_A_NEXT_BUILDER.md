@@ -1808,3 +1808,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   second_builder began, three after). So no film number of mine on
   2da45963 or on the film at bcbbbe7c is of the placed film.
   Next: mail B6512 (due 3:05 PM); then hold to the lead's word.
+- 2:44 PM MT Dec 11: by file (two_head_files_shapes_point_by_point_in_
+  the_files_own_order.py, 8d2452082): the film head file's commits
+  after e5d84f06: 3e1e7bad7 changes jawOpen and viseme_aa; 6027d941a
+  adds 33 points (not compared); 52097c355, 92beef09e, 47ee8bddd
+  (the upper lip at the laugh, the second builder's time) change
+  the mouthLowerDown pair alone. The placed film db9ba1f1 parts
+  from the fit of this folder's film in exactly those four shapes:
+  it holds none of those moves. Raw blobs: /dev/shm/m/raw.*.glb.

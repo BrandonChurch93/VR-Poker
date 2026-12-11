@@ -398,3 +398,50 @@ ecafd11e.
 - C6. Over the five steps together no shape outside the four
   (viseme_aa, jawOpen, mouthLowerDownLeft, mouthLowerDownRight)
   differs at any step.
+
+### Read (2:44 PM MT, after 8d2452082): MEASURED by file, film, NOT FITTED
+
+Six blobs of git, each by its own sha256 (sha256sum). The whole
+draw head, points in the files' own order, no mark read. Not read
+against his records beyond the commits' own messages. Records:
+b6437/b6512_film_head_file_shapes_*.json (five).
+
+Forecast: C1 MISSED (the count of points is 15,723 in e5d84f06 and
+e4ee031d and 15,756 from c79d6710 on: 33 more; 67 shapes in all
+six, none in one alone). C2 HELD at the four steps compared; NOT
+JUDGED at the second. C3 HELD. C4 NOT JUDGED (the counts differ, so
+the reader compared nothing there). C5 MISSED: none of the three
+changes jawOpen. C6 HELD at the four steps compared; NOT JUDGED at
+the second. Of six cells: 2 missed, 1 not judged, 3 held (two of
+them at four steps of five).
+
+| Step | Commit, its message's words | Rest | Shapes that differ (largest mm; points over 0.001 mm) |
+|---|---|---|---|
+| e5d84f06 to e4ee031d | 3e1e7bad7, "the mouth corners' moves at the widest speech"; before second_builder | 0 points | jawOpen 41.33; 1,166. viseme_aa 34.55; 1,303 |
+| e4ee031d to c79d6710 | 6027d941a, "the lining's band over the tooth tops at the laugh"; before second_builder | NOT COMPARED: 15,723 against 15,756 points | NOT COMPARED |
+| c79d6710 to 96e49972 | 52097c355, "the upper lip's under side at the laugh"; the second builder's time | 0 points | mouthLowerDownLeft 4.04; 172. mouthLowerDownRight 4.67; 143 |
+| 96e49972 to 33b25fd1 | 92beef09e, "the upper lip's front at the laugh"; the second builder's time | 0 points | mouthLowerDownLeft 3.50; 245. mouthLowerDownRight 3.47; 200 |
+| 33b25fd1 to ecafd11e | 47ee8bddd, "the upper lip's edge toward the corners"; the second builder's time | 0 points | mouthLowerDownLeft 4.86; 306. mouthLowerDownRight 4.66; 284 |
+
+The points the last three move stand at rest in x -37.7 to 36.9,
+y -90.8 to -76.7, z 15.5 to 38.1 mm (the records' boxes).
+
+What the cells say, no more:
+- The four shapes that part the placed film db9ba1f1 from the fit
+  of this folder's film (the read with no forecast) are the two
+  the step of 3e1e7bad7 changes and the two the three later steps
+  change. So, by file, the placed film holds none of those four
+  commits' moves in its shapes. That fits NOT_MET.md 403 (the
+  placed film is the join's fit of e5d84f06); it does not prove it.
+- The three film changes of the second builder's time (the upper
+  lip at the laugh, Dec 8) are laid in the mouthLowerDown pair
+  alone. They are NOT in the placed film.
+- The largest numbers of the first step (41 and 35 mm) are over
+  the whole draw, lining and all; the skin alone on the fitted
+  files parts by 7.36 and 12.12 mm.
+- Whether a row that passes on this folder's film leans on those
+  moves: NOT READ here.
+
+Forecast cells of this paper in all, by python3: A 4, B 7, R 4,
+P 6, C 6 = 27; not held 6 (B6 on -x, R1 on +x, R2, R3, C1, C5);
+not judged 1 (C4).
