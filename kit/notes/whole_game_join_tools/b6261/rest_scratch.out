@@ -1,0 +1,6 @@
+rest of /home/user/workspace/VR-Poker/dist: turns that drew 16 (8 s after turn 16); draw calls of each: 291 291 291 291 291 291 291 291 291 291 291 291 291 291 291 291; each turn's end, ms after the document began: {"1":17769,"2":28254,"3":33383,"4":38768,"5":42439,"6":45972,"7":49575,"8":53157,"9":56890,"10":60481,"11":64087,"12":67772,"13":71376,"14":74971,"15":78508,"16":82215}; turn 16 reached 86.24 s after the address; Sit offered then: true
+turn 1 against turn 16: {"width":1280,"height":720,"px":921600,"differ":533747,"over8":59653,"over32":20808,"most":241,"meanOfDiffering":7.934969189522377}
+turn 2 against turn 16: {"width":1280,"height":720,"px":921600,"differ":471925,"over8":41841,"over32":14738,"most":232,"meanOfDiffering":7.406183185887588}
+turn 4 against turn 16: {"width":1280,"height":720,"px":921600,"differ":451422,"over8":28748,"over32":11558,"most":205,"meanOfDiffering":3.2937229465998556}
+turn 8 against turn 16: {"width":1280,"height":720,"px":921600,"differ":307685,"over8":14516,"over32":326,"most":125,"meanOfDiffering":1.9591952808879212}
+exit 0

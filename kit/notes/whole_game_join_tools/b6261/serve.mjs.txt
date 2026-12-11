@@ -1,0 +1,30 @@
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { createServer } from "node:http";
+import { extname, normalize, resolve } from "node:path";
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".glb": "model/gltf-binary", ".ogg": "audio/ogg", ".bin": "application/octet-stream" };
+export const serve = async (distDir) => {
+  const server = createServer((req, res) => {
+    const p = decodeURIComponent((req.url || "/").split("?")[0]);
+    const file = resolve(distDir, `.${normalize(p.endsWith("/") ? `${p}index.html` : p)}`);
+    if (!file.startsWith(distDir) || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404, { "cache-control": "no-store" }); res.end("not found"); return; }
+    const body = readFileSync(file);
+    res.writeHead(200, { "content-type": MIME[extname(file).toLowerCase()] || "application/octet-stream", "content-length": body.length, "cache-control": "no-store" });
+    res.end(body);
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", () => r()));
+  return { url: `http://127.0.0.1:${server.address().port}`, close: () => new Promise((r) => server.close(() => r())) };
+};
+// px that differ between two PNG data URLs, counted in a page (no decoder in node here)
+export const diffInPage = (page, a, b) => page.evaluate(async ({ a, b }) => {
+  const load = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("image")); i.src = u; });
+  const [ia, ib] = [await load(a), await load(b)];
+  const px = (i) => { const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height).data; };
+  const [da, db] = [px(ia), px(ib)];
+  if (da.length !== db.length) return { sizes: [ia.width, ia.height, ib.width, ib.height], differ: -1 };
+  let differ = 0, over8 = 0, over32 = 0, most = 0, sum = 0;
+  for (let i = 0; i < da.length; i += 4) {
+    const d = Math.max(Math.abs(da[i] - db[i]), Math.abs(da[i + 1] - db[i + 1]), Math.abs(da[i + 2] - db[i + 2]));
+    if (d > 0) { differ++; sum += d; if (d > 8) over8++; if (d > 32) over32++; if (d > most) most = d; }
+  }
+  return { width: ia.width, height: ia.height, px: da.length / 4, differ, over8, over32, most, meanOfDiffering: differ ? sum / differ : 0 };
+}, { a, b });

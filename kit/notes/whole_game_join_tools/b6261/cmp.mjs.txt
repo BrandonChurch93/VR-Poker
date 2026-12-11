@@ -1,0 +1,8 @@
+// px that differ between two PNG files, counted in a blank page. node cmp.mjs a.png b.png
+import { readFileSync } from "node:fs";
+import { launch } from "/home/user/workspace/VR-Poker/tools/lib/browser.mjs";
+import { diffInPage } from "/tmp/b6261/serve.mjs";
+const [a, b] = process.argv.slice(2).map((f) => "data:image/png;base64," + readFileSync(f).toString("base64"));
+const { browser, page } = await launch({ width: 640, height: 360 });
+console.log(`${process.argv[2]} against ${process.argv[3]}: ${JSON.stringify(await diffInPage(page, a, b))}`);
+await browser.close();

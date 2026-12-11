@@ -1,0 +1,2 @@
+still of /tmp/b6261/dist_tip: 1606494 B, sha256 e79cd9a18948648e8428253a4150e1216f0c6a1332b95dfc73fda92b15cd6c07; ready 5.91 s, drawn 78.33 s; {"samples":16,"tier":"film","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","stats":{"calls":4641,"triangles":27437250,"samples":16}}; page errors 0
+exit 0

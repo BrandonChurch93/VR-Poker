@@ -34,3 +34,22 @@ PART 3, B6261 (4), THE SCRATCH TRIAL OF THE FIRST MEND: WORDS AND FORECAST BEFOR
    live film page at rest, the first turn's frame against the frame with all sixteen in: px differ in the tens of thousands of 921,600 (edges, where one sample is not smoothed; and the out-of-focus parts if the lens is open), 0 px over the flat parts.
    the page's other rows are NOT read in this trial: rows that photograph a live film page right after a turn may see a part picture. Said before, not found after.
  Floor 1,500 MB; disk now 1,928 MB; the scratch's dist is forecast 276 MB (the tip's is 276 MB by du), so about 1,650 MB while both stand.
+
+PART 4, B6261 (4) and (5), THE SCRATCH TRIAL AS READ (written after my clock read of 8:09:13 AM MT; more follows below when the last reads end)
+ THE SCRATCH: commit a6f6f69793876ba083fc989fb476906756a49786, branch scratch/whole-game-m1-live-sample-a-turn, parent 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; 2 files, 52 lines in, 16 out (git diff --stat before the commit); tsc --noEmit printed nothing. Not named, not offered, not laid. Its dist: built from that commit, stamp changes "".
+ MY MISS IN THE BUILD: I built the scratch's dist with npm run build as it stands, which makes a lobby still (stamp lobbyStill true, dist/lobby-still.png 1,590.1 KB); the tip's dist on my machine was built with VRP_SKIP_LOBBY_STILL=1 (stamp lobbyStill false). So the six row reads below ran on a dist that differs from the tip's by more than the two files. They are given, and read again on a scratch dist built as the tip's was (below).
+ THE ROWS ON THE SCRATCH, first build (each its own vitest process, one at a time, 10 s between; 7:57:36 to 8:02:47 AM MT; disk 1,658 MB; status 0; all six ended red on value):
+   film reload:  6.082 s, 5.817 s, 5.469 s against 5 (Sit offered 23.02, 19.17, 20.55 s after the address). On the tip: 64.57 and 64.53 s in my two readings of today, 62.72 to 67.28 s in the third reader's.
+   rough reload: 5.043 s, 5.475 s, 5.550 s against 5 (Sit offered 12.74, 14.77, 13.15 s).
+   Against my forecast: film 3.5 to 6.0 s: two inside, one 0.08 s over the top; "one on each side likely": MISSED, all three red. Rough 4.2 to 5.6 s: inside, but all three red, where the third reader's eleven readings of the tip hold ten green.
+ ONE FILM CAPTURE STILL (capture mode, preset night.first, view eyes, seed 7, 1280x720, 16 samples, 4,641 calls): tip's dist and scratch's dist give the same PNG, 1,606,494 B, sha256 e79cd9a18948648e8428253a4150e1216f0c6a1332b95dfc73fda92b15cd6c07; 0 px differ of 921,600 (forecast 0: held). Drawn in 78.33 s (tip) and 79.00 s (scratch).
+ AT REST ON THE LIVE FILM PAGE OF THE SCRATCH (the lobby's frame, not seated, seed 7; the canvas read in the turn's own task):
+   16 turns drew, 291 draw calls each; no seventeenth in the 8 s after. The turns ended 17.77, 28.25, 33.38, 38.77, 42.44 s after the document began and then every 3.5 to 3.7 s, the sixteenth at 82.22 s. Sit was offered by then.
+   px that differ from the sixteenth turn's frame, of 921,600 (any channel by 1 or more; by more than 8; by more than 32; the most):
+     turn 1:  533,747 (57.9 %);  59,653 (6.5 %);  20,808 (2.3 %);  241
+     turn 2:  471,925 (51.2 %);  41,841 (4.5 %);  14,738 (1.6 %);  232
+     turn 4:  451,422 (49.0 %);  28,748 (3.1 %);  11,558 (1.3 %);  205
+     turn 8:  307,685 (33.4 %);  14,516 (1.6 %);     326 (0.04 %); 125
+   Against my forecast (tens of thousands): MISSED for the plain count, over half the picture differs by at least 1; it holds only for the px that differ by more than 8. Where in the picture they lie I did not read. The two frames are beside this print: b6261/rest_scratch.turn1.png and b6261/rest_scratch.turn16.png. I say nothing of how they look.
+   So a player on this machine would see a first picture 17.8 s after the document began in place of none until the whole frame is drawn, and it changes fifteen times over the next 64 s.
+ No film pin was read moved: the still is the same to the byte. No pin row was run.

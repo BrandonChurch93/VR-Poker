@@ -1,0 +1,27 @@
+// B6261 (5): one film capture still, the steps of tools/lobby-still.mjs (capture mode, preset night.first, view eyes), film tier, seed 7.
+// node still.mjs <distDir> <out.png>
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { launch } from "/home/user/workspace/VR-Poker/tools/lib/browser.mjs";
+import { serve } from "/tmp/b6261/serve.mjs";
+const [distDir, out] = process.argv.slice(2);
+const srv = await serve(distDir);
+const { browser, page } = await launch({ width: 1280, height: 720, frameLimit: false });
+let rc = 0;
+try {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+  const q = new URLSearchParams({ mode: "capture", tier: "film", seed: "7", preset: "night.first", view: "eyes", w: "1280", h: "720" });
+  const t0 = Date.now();
+  await page.goto(`${srv.url}/?${q}`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => Boolean(window.vrPoker?.ready), null, { timeout: 180_000 });
+  await page.evaluate(async () => { await window.vrPoker.ready; });
+  const t1 = Date.now();
+  const dataUrl = await page.evaluate(() => window.vrPoker.still("eyes"));
+  const t2 = Date.now();
+  const info = await page.evaluate(() => { const i = window.vrPoker.info(); const s = window.vrPoker.stats ? window.vrPoker.stats() : null; return { samples: i.samples, tier: i.tier, renderer: i.renderer, stats: s && { calls: s.calls, triangles: s.triangles, samples: s.samples } }; });
+  const png = Buffer.from(dataUrl.split(",")[1], "base64");
+  writeFileSync(out, png);
+  console.log(`still of ${distDir}: ${png.length} B, sha256 ${createHash("sha256").update(png).digest("hex")}; ready ${((t1 - t0) / 1000).toFixed(2)} s, drawn ${((t2 - t1) / 1000).toFixed(2)} s; ${JSON.stringify(info)}; page errors ${errors.length}${errors.length ? ": " + errors.slice(0, 2).join(" | ").slice(0, 300) : ""}`);
+} catch (e) { rc = 1; console.log(`STILL ERROR: ${String(e && e.stack || e).slice(0, 800)}`); }
+await browser.close(); await srv.close(); process.exit(rc);

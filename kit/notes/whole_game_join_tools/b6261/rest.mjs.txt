@@ -1,0 +1,55 @@
+// B6261 (5): at rest on the live film page (the lobby's still frame, not seated), the canvas after the turns 1, 2, 4, 8 and 16
+// that draw, read from the canvas in the same task as the draw (toDataURL), and the px that differ against turn 16.
+// node rest.mjs <distDir> <outPrefix>
+import { writeFileSync } from "node:fs";
+import { launch } from "/home/user/workspace/VR-Poker/tools/lib/browser.mjs";
+import { serve, diffInPage } from "/tmp/b6261/serve.mjs";
+const [distDir, outPrefix] = process.argv.slice(2);
+const srv = await serve(distDir);
+const init = () => {
+  const P = (window.__probe = { turns: 0, draws: 0, shots: {}, at: {}, calls: [], canvas: null, t0: performance.now() });
+  for (const C of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) {
+    if (!C) continue;
+    for (const name of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced", "drawRangeElements"]) {
+      const o = C.prototype[name]; if (typeof o !== "function") continue;
+      C.prototype[name] = function (...a) { P.draws++; P.canvas = this.canvas; return o.apply(this, a); };
+    }
+  }
+  const raf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (cb) => raf((ts) => {
+    const before = P.draws;
+    try { return cb(ts); } finally {
+      const n = P.draws - before;
+      if (n > 0) {
+        P.turns++; P.calls.push(n); P.at[P.turns] = Math.round(performance.now() - P.t0);
+        if ([1, 2, 4, 8, 16, 17, 32].includes(P.turns) && P.canvas && P.canvas.toDataURL) { try { P.shots[P.turns] = P.canvas.toDataURL("image/png"); } catch (e) { P.shots[P.turns] = "error " + e; } }
+      }
+    }
+  });
+};
+const launched = await launch({ width: 1280, height: 720, frameLimit: true });
+const browser = launched.browser; await launched.page.close();
+let rc = 0;
+try {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  await context.addInitScript(init);
+  const page = await context.newPage();
+  const t0 = Date.now();
+  await page.goto(`${srv.url}/?tier=film&seed=7&sw=0`, { waitUntil: "commit", timeout: 120_000 });
+  const want = Number(process.argv[4] || 16);
+  await page.waitForFunction((w) => window.__probe && window.__probe.turns >= w, want, { timeout: 400_000, polling: 500 });
+  const tAll = Date.now();
+  await new Promise((r) => setTimeout(r, 8000));   // does a further turn draw at rest?
+  const got = await page.evaluate(() => ({ turns: window.__probe.turns, calls: window.__probe.calls, at: window.__probe.at, shots: window.__probe.shots, sit: (() => { const b = document.querySelector("#sit"); return b ? !b.disabled : null; })() }));
+  console.log(`rest of ${distDir}: turns that drew ${got.turns} (8 s after turn ${want}); draw calls of each: ${got.calls.join(" ")}; each turn's end, ms after the document began: ${JSON.stringify(got.at)}; turn ${want} reached ${((tAll - t0) / 1000).toFixed(2)} s after the address; Sit offered then: ${got.sit}`);
+  for (const [k, v] of Object.entries(got.shots)) if (String(v).startsWith("data:image/png")) writeFileSync(`${outPrefix}.turn${k}.png`, Buffer.from(v.split(",")[1], "base64"));
+  const blank = await context.newPage();
+  const last = got.shots[want];
+  for (const k of Object.keys(got.shots)) {
+    if (Number(k) === want || !String(got.shots[k]).startsWith("data:")) continue;
+    const d = await diffInPage(blank, got.shots[k], last);
+    console.log(`turn ${k} against turn ${want}: ${JSON.stringify(d)}`);
+  }
+  await context.close();
+} catch (e) { rc = 1; console.log(`REST ERROR: ${String(e && e.stack || e).slice(0, 800)}`); }
+await browser.close(); await srv.close(); process.exit(rc);

@@ -1,0 +1,11 @@
+#!/bin/bash
+cd /home/user/workspace/VR-Poker
+for i in 1 2 3; do
+  for t in film rough; do
+    echo "BEGIN $t $i $(TZ=America/Boise date '+%-I:%M:%S %p MT') disk $(df -m / | tail -1 | awk '{print $4}') MB head $(git rev-parse HEAD) status $(git status --short | wc -l)" >> /tmp/b6261/rows.log
+    npx vitest run --project browser tests/page.b3635-reload.test.ts -t "$t: the reload of a seated page" --reporter=default --reporter=json --outputFile=/tmp/b6261/row_${t}_$i.json >> /tmp/b6261/row_${t}_$i.log 2>&1
+    echo "END $t $i exit $? $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> /tmp/b6261/rows.log
+    sleep 10
+  done
+done
+echo "ALL DONE $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> /tmp/b6261/rows.log
