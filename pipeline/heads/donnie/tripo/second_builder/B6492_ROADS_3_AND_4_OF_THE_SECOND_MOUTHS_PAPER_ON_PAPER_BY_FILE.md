@@ -176,3 +176,56 @@ corners_at_a_face_on_a_fitted_file.py: the opening's rim walked as
 a loop, parted at its two rest corners. The same forecast stands
 for it, with one more line: the loop is one simple ring (if not,
 no number of it is taken either).
+
+### The new reader's run (2:19 PM MT): MEASURED by file, film, FITTED
+
+Reader at 8d46a71a3, one run, fitted film 2da45963. Straight from
+the front in the head's own frame: NOT a seat's read, not laid
+beside his px. Not a thing the first builder's records hold for
+this file (rg of 2da45963 over his files: 7, none of the opening).
+The loop is one simple ring of 81 welded points.
+
+| At the test's laugh | +x side | -x side |
+|---|---|---|
+| Corner at rest, mm | 37.4, -91.0, 16.6 | -36.5, -91.2, 17.3 |
+| Corner at the laugh, mm | 49.7, -80.6, -0.3 | -49.9, -82.5, 0.3 |
+| The upper row's own end in x, mm | 39.6 | -40.0 |
+| Opening's height 1 mm inward of the corner | 3.39 | 0.26 |
+| 2 mm inward | 4.30 | 1.06 |
+| 3 mm inward | 5.23 | 2.38 |
+| 4 mm inward | 7.66 | 3.50 |
+| 6 mm inward | 9.10 | 6.45 |
+| 8 mm inward | 11.86 | 7.49 |
+
+At the laugh's peak the same six read 5.86 to 16.73 (+x) and 2.41
+to 12.48 (-x).
+
+Forecast: the loop is one ring HELD. "3 mm or more 2 mm inward on
+both sides": +x HELD (4.30), -x NOT HELD (1.06; over my miss line
+of 1). "The row's span 2 mm or more there": MISSED, no point of the
+row stands there: the row's ends lie 10.1 and 9.9 mm INSIDE the
+corners (my sums), and the reader's steps stop at 8. "The sides
+differ by under 2 mm": MISSED (3.24 at 2 mm inward, 4.37 at 8).
+
+What it says for (c), BY MY SUM, head-on only:
+- At the laugh the smile pair and the rest carry each corner 12.3
+  and 13.4 mm outward of its rest place, past the row's ends by
+  about 10 mm. Where the row ends the lips stand 7.5 to 11.9 mm
+  apart or more. So the row's ends stand in the open; the lips do
+  not close over them.
+- The opening grows by 1.21 (+x) and 1.03 (-x) mm for each mm
+  inward. So a corner carried 1 mm less outward lowers the opening
+  over a fixed column by about 1 to 1.2 mm: 1.8 to 2.1 px at 1.70
+  px a mm. His 9 px would take about 4.4 to 5.1 mm less carry on
+  that side; his 1 px about 0.5 to 0.6 mm. Which of his ends is +x:
+  UNKNOWN (his seat's turn is not in this read).
+- The two sides are not alike by file: +x stands 3 to 4 mm more
+  open at the same step.
+- The shape that carries the corner is the smile pair's; it is the
+  head's. The row's own width is the fit's (teeth_upper carries
+  mouthSmileLeft and mouthSmileRight), not mine.
+- Else it moves: the smile's width at every laugh on film; the six
+  laugh's-hold rows, the corner's pit, the upper lip's height row;
+  rough has its own shapes. SHUT now by B6402 (2) and B5784.
+Record: b6437/b6492_opening_as_a_loop_by_the_corners_fitted_film_
+2da45963.json.
