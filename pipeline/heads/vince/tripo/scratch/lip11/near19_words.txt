@@ -1,0 +1,35 @@
+near19_words.txt -- words and forecast of THE READ ordered by the lead's B6552 (3), by /root/vince_head_second, written after the
+clock read 3:28:00 PM MT, Friday December 11, before any tool or number of it exists. Read only, by file and by sum, on the placed
+pair at 85a2bb58 (rough blob b8de1b3f, film blob 4bcaaff2): no mend, no make, no mark, no head file, no paint, no test changed.
+The pose is the first mouth's builder's file (blob 8351d0ab; tick 92's by his word); R, L, T and the two cameras are as
+five_gaps_words.txt (e3f364c8) names them. The tool is five_gaps.py's lines down to its ray sum, taken by sed, with new lines after.
+
+(i) THE SPARSE LISTS. For each of the five pairs and each of the 12 shapes that part it (over 0.001 mm at weight 1): does each row
+    of the pair stand in that shape's sparse list, and is its stored move there 0. From that, for the mend as five_gaps_note1.txt
+    words it (the higher row takes the lower row's move) and for the other way round: entries a make would add (the taker not in
+    the list and the giver's move not 0) and entries it could leave out (the taker in the list and the giver's move 0), with the
+    bytes of one entry (the index's bytes and the three numbers' bytes) by the file's own types. Not counted: padding to four
+    bytes and a longer count in the file's words; said as a bound beside.
+(ii) THE NEAR PAIRS THAT SPREAD: two skin rows that a triangle holds, stored places at rest not equal and no more than 0.010 mm
+    apart, standing at the pose over 0.05 mm further apart than at rest (Report 359: rough 1, film 19). For EVERY one: rows; mm
+    apart at rest, at R's shapes, at the pose's; place at rest; the nearest other part and the skin behind the lips, mm; whether
+    the two are the ends of one triangle side and how many triangles hold both; the pose's shape with the greatest share; px
+    apart from the seat and from the close camera at R, L and T; fronts toward the eye; what lies in front and behind along the
+    eye's line through their middle. The eyeballs, the stick, the body and the room are in no sum.
+(iii) ROW 14087 OF FILM, by file. By grep in fit_head.py (read before this file was written): line 2638 gives "a hidden point with
+    no place in the pictures" his skin's middle colour, and line 2329 gives a copied point its source's facing. The tool reads on
+    film: how many skin rows carry that colour and how many of them stand at row 14087's picture place; where they lie; and for
+    each row of the five pairs the angle between its stored normal and the facing of its own triangles.
+
+THE FORECAST, written before any number of it:
+S1 of the 60 cases (5 pairs, 12 shapes) the higher row stands in the list in at least 54; the mend as worded adds under 400 B to
+   film, and the other way round also under 400 B.
+S2 of film's 19 at least 15 lie under y -170 mm; none within 10 mm of the skin behind the lips.
+S3 at least 10 of the 19 are not the two ends of a triangle side.
+S4 none of the 19, nor rough's 1, reaches 1.0 px at the seat at R, L or T; at the close camera at least 5 of the 19 exceed 1.0 px
+   at L.
+S5 jawOpen carries the greatest share for at least 15 of the 19.
+S6 behind none of them is the nearest thing a part of the mouth.
+S7 on film every skin row of the colour 157, 52, 44 stands at row 14087's picture place, and row 14087's stored normal lies within
+   30 degrees of the facing of its own triangles.
+Cost: root 0 MB; under 700 MB held; under 60 s a tier. One process at a time, through the guard. No run under 1,640 MB on root.
