@@ -207,3 +207,64 @@ up the arm from the wrist's line, in place of the smooth step over 70 mm from th
 - the run by the twins' share: 9 px to 7.9, so 8 px, with 0.1 px to spare.
 A lesser change is read beside it, in no offer: CUFF.blendM alone, 0.07 to 0.10, 0.14 and 0.20, with the smooth step kept. Forecast:
 none of the three brings the twins under 7.3 mm over the whole seen third; 0.20 comes nearest.
+
+## 14. The read of section 13, 00:24 MT (MEASURED: page_rule.py, t_page_rule_rough.txt, t_page_rule_film.txt; no draw, no file written)
+
+The control: the page's rule, laid in arithmetic on the corners of the four standing hand files, gives the page's mesh at rest back
+within 0.005 mm at every cloth corner: 0 of 1,854 part by over 0.01 mm on rough's left and on rough's right, 0 of 3,932 on film's
+left and on film's right (the dump is written to 0.01 mm). The page moves the cloth along the arm alone (across: 0.005 mm at most):
+on the left by up to 23.4 mm (630 of 1,854 corners on rough, 852 of 3,932 on film), on the right by up to 2.1 mm.
+So the cause is MEASURED: the left cuff's greater length between rings is the builder's arch back and the page's draw forward
+together, and nothing else moves the cloth.
+
+| the left cuff, the twins' distance in mm | rough, over u 0.295 to 0.580: least to greatest, median | rough, gaps between rings along the arm, whole ring | film, whole ring: least, median, greatest | film, gaps |
+|---|---|---|---|---|
+| as BUILT (the file, before the page's step) | 5.12 to 6.20, 5.51 | 5.62 to 7.50 | 5.09, 6.81, 6.82 | 5.60 to 7.50 |
+| the page's mesh as it stands (CUFF.blendM 0.07) | 7.42 to 7.90, 7.76 | 7.44 to 8.70 | 6.76, 6.88, 7.75 | 7.43 to 8.55 |
+| smooth step kept, blendM 0.10 | 6.69 to 7.13, 6.94 | 7.05 to 7.89 | 6.65, 6.81, 6.93 | 7.03 to 7.67 |
+| smooth step kept, blendM 0.14 | 6.03 to 6.69, 6.34 | 6.42 to 7.58 | 6.00, 6.81, 6.86 | 6.40 to 7.55 |
+| smooth step kept, blendM 0.20 | 5.61 to 6.47, 5.95 | 6.03 to 7.55 | 5.57, 6.81, 6.84 | 6.02 to 7.53 |
+| (a) the fall even, to nothing where the arch is nothing | 6.95 to 7.20, 7.09 | 7.35 to 7.90 | 6.62, 6.82, 7.03 | 7.27 to 7.74 |
+| (a) with the lip brought to the wrist's line, not 3 mm past it | 6.71 to 7.02, 6.88 | 7.33 to 7.71 | 6.59, 6.81, 6.87 | 7.24 to 7.56 |
+The right cuff reads 6.84 mm as built (7.50 between rings at every u), 6.84 to 7.14 on the page as it stands, and 6.84 to 7.05,
+6.97, 6.91 at blendM 0.10, 0.14, 0.20.
+
+Against the forecast:
+- The control within 0.01 mm: held, on both tiers and both cuffs.
+- As built the left's gaps under 7.5 mm down to 5.6 to 6.5: held (5.62 rough, 5.60 film); the right's 7.50 at every u: held.
+- (a): the twins 6.8 to 7.2 mm at every u: held on the seen third (6.95 to 7.20) and MISSED on the whole ring's least (6.70 rough,
+  6.62 film). The gaps 7.5 to 7.6: MISSED (7.35 to 7.90 rough, 7.27 to 7.74 film): the 3 mm past the wrist's line (CUFF.lipRestM)
+  leaves a stretch of its own that I left out. The lip moved by 0.0 mm: MISSED by 0.13 mm (the left's corners within 0.5 mm of
+  the lip). The cloth behind the lip moved back by at most 6.5 mm: held on the size (2.59 rough, 2.61 film) and MISSED on the
+  place (the greatest at 15 mm up the arm, where I said 20 to 45); and not forecast at all: some cloth moves toward the hand, by
+  at most 1.75 mm (rough) and 1.92 mm (film).
+- "None of the three blendM brings the twins under 7.3 mm over the whole seen third; 0.20 comes nearest": MISSED outright. All
+  three do (greatest 7.13, 6.69, 6.47); 0.10 comes nearest the right's 6.84 (median 6.94); 0.14 and 0.20 go UNDER the right's,
+  the builder's arch showing through (the left's twins closer than the right's).
+
+## 15. The least change by name and size, and what the arithmetic can and cannot forecast (nothing drawn, offered or built)
+
+The run now is 9 whole lines; its bar is 8.55 px. By the twins' share alone (the sheet's dark and rough's weave line both lie on the
+same cloth and shorten with it), on rough's left:
+| change | twins' median, mm | share of now | the run, 9 px times the share | the twins, 18 px times the share |
+|---|---|---|---|---|
+| CUFF.blendM 0.07 to 0.10, smooth step kept | 6.94 | 0.894 | 8.0 | 16.1 |
+| (a) the fall even | 7.09 | 0.914 | 8.2 | 16.4 |
+| (a) with the lip to the wrist's line | 6.88 | 0.887 | 8.0 | 16.0 |
+| CUFF.blendM 0.14 | 6.34 | 0.817 | 7.4 | 14.7 |
+| CUFF.blendM 0.20 | 5.95 | 0.767 | 6.9 | 13.8 |
+The row counts whole lines, and how much of a tenth line the 9 hold I cannot say from the prints: a forecast by share is good to
+about 1 px, not better. So 0.10 and both forms of (a) land at the bar's edge and I do NOT forecast them MET; 0.14 lands 1.1 px
+under and is the least of those read that I forecast under 0.038 W on the left's first row (7 or 8 px, 0.031 to 0.036 W), with the
+left's twins then nearer the right's in px (14.7 against 14) and CLOSER in mm than the right's (6.34 against 6.84).
+What goes with it, by the files:
+- With the smooth step kept, the lip's corners do not move (the share is whole at the lip at any blendM): by arithmetic the lip, and
+  so what of the watch lies under it, stays. NOT read on a picture: the cover's number (0.167 and 0.166 against 0.104) by it is
+  UNKNOWN.
+- CUFF.blendM is also the fall of the band's ride (clay-pose.ts line 636, the cuff riding back when the watch is turned to the
+  eyes). To leave the ride as it is, the draw forward would take a number of its own: one new line in src/hands/sleeve.ts and one
+  word changed on line 630 of clay-pose.ts.
+- It moves the left cuff's cloth at rest on every frame, between the lip and 70 to 140 mm up the arm: the hem's place, the band, the
+  creases and (RF1), (RF2), (RF4) on the left all read it. None of those is forecast here: UNKNOWN until drawn.
+- tests/hands.cuff-button.test.ts and the sleeve's tests read the cloth as the page seats it: what they give by it is UNKNOWN.
+- B3142 (5) and B5865 stand on the rest pose; whether the cloth's lay at rest falls under them is the lead's to say.
