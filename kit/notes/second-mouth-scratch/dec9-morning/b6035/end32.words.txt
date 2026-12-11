@@ -1,0 +1,11 @@
+end32: where the piece's end points stand against the skin beside them, film and rough, by files. Words before the tool. Written at 10:10:33 PM MT Dec 10.
+No draw, no file changed, nothing made, carried, placed or named. No bar. Taken as the next item with B6035's list done (rule 7), a read of files as they lie.
+WHAT IS READ: the old base's film 1b847a62 and rough 695d329a (copies under /tmp), the head's points at rest; and the kept poses of ticks 71 and 100
+ (/tmp/l31/keep_film, /tmp/l17/far_keep), the head's points as the page posed them.
+WHAT IS PRINTED, per tier, at rest and at each tick: for each point of the piece (part not 0), the nearest place on the skin's triangles and how far the
+ point stands from it, signed by that triangle's own front (plus: on the front's side, outside the skin; minus: behind it). At rest in the file's own unit;
+ in the pose in room mm and, by the mesh's own scale, in the file's unit. Then: how many piece points stand on the front's side by more than 0.1 room mm,
+ the ten that stand farthest, and the rows named tonight (film 12224, 12201, 12202 and their rims; rough 6714 and the rows of 11811, 11816, 11817).
+WHAT IS LOOKED FOR, no bar: whether the film's three fan points stand outside the skin's front at rest or only in the pose, and by how much; and the same
+ for the rough's rows, to say on paper how the two tiers differ at the ends. A sign taken at the skin's open edge can be wrong; the print says, for each
+ named row, whether its nearest place lies on a triangle's inside or on its edge.
