@@ -4217,3 +4217,46 @@ in it. The read, words before the draws: the standing pair on my scratch page wi
 cards look on gl (rough, film), rough on swiftshader with the held look and the blink, the unit files on the scratch tree
 moved to 0743e0b4, film on swiftshader; each beside the same read as at 3d532969 (reports in /dev/shm/g/b18, b21, b25).
 A read; no build; no page file mended; nothing committed to the tip; no bar moved.
+
+## 5:53 PM MT, Dec 10: on 0743e0b4, jobs 1166 to 1168 read: Donnie's rows as on 3d532969
+
+MEASURED, the standing pair (rough 0ede6f9a, film ecafd11e) on my scratch page with src and config as at 0743e0b4, each
+beside the same read as at 3d532969 (names tip_0743* beside new_tip* in /dev/shm/g/b18 and b21; the name taken out before
+the comparison):
+- job 1166 (136 s), gl, the cards look, rough and film: 7 report files of 7 read the same line for line (the page rows'
+  json and its two txt; the lamp reader's json and txt of each tier); the stills' sha256 stand in the lamp reports and are
+  the same. Rough far eye's ball 127 px; film 119; the lamp's highlight px on film 57: NOT MET by value as on 3d532969.
+- job 1167 (174 s), rough on swiftshader, the cards look, the held look, the blink: 7 report files of 7 the same line for
+  line (lamp 33; blink 2, 1).
+- job 1168 (6 s), my two unit files on /tmp/w/j3 moved to 0743e0b4 (0 files differing before and after): 378 rows, 174
+  passed, 204 failed; 0 rows whose word differs from 3d532969's.
+Said of myself: while job 1167 ran I wrote into two documents of the main tree (the one page, the state file); its log's
+last line reads "main-tracked 2 files differing". The stills' records read the page's commit (3ee7ed37, 149 files
+differing, the tip's src and config), not the main tree; no tool, reader or head file was among the 2.
+Not drawn again on 0743e0b4: the whole-tree reads of jobs 1146 to 1149 (the laugh's lids, the pale rim, wedge and dash on
+the tip's own tree): the one file that differs is Sal's fan. UNKNOWN by measurement, STATED as a reason.
+No new red. No page file mended; nothing committed to the tip; no build; no bar moved.
+
+## 5:55 PM MT, Dec 10: words pushed BEFORE the count: the 7 points' moves shortened, against the five bars (job 1170)
+
+Job 1165 left UNKNOWN whether a part of the 7 points' moves meets all five bars. The count: QH4's own moves with the moves
+of the 7 points (2550, 2578, 3894, 3905, 4124, 4179, 4222) multiplied by 0.75, by 0.5 and by 0.25, one count a factor; all
+other moves as QH4 has them; the places then held as a float32 file holds them (the rounding of the QH4 forecast's tool).
+Against the five bars of 4:12 AM AS THEY STAND, written at 5:41 PM above; the tool says which bars are red by the counts.
+The tool counts the record WHOLE first as a check on itself (QH4's own numbers, or the count is not used).
+A factor that leaves a bar red is written as red and no rule is worded on it (B5863 (1)). For a factor that meets all
+five, the px toward his and from his are counted next by job 1162's tool, by part, before any word of a rule: it is of use
+only if fewer px above the brows go from his than with QH4 (1,334 at 26.3; 3,321 at 13.3; mirrored 1,305; 3,428).
+Tool `hairline_a_records_places_with_some_points_moves_shortened_against_the_five_bars.py`; job 1170.
+No file written; nothing built; the ONE build unspent; no bar moved.
+
+## 6:08 PM MT, Dec 10: on 0743e0b4, job 1169 read (899 s): film on swiftshader as on 3d532969
+
+MEASURED, the standing film ecafd11e on my scratch page with src and config as at 0743e0b4, swiftshader, beside the same
+read as at 3d532969 (tip_0743_film_ss beside new_tip_film_ss; the name taken out before the comparison): the cards look
+4 report files of 4 and the held look and the blink 6 of 6 read the same line for line. Cards: far eye's ball 119 px; the
+lamp's highlight 57 px; held look (lamp left out): ball 444 and 470 px, lamp 40 px; blink 0, 0.
+With jobs 1166 to 1168: every row of Donnie's read on 3d532969 by these four jobs reads the same on 0743e0b4; the reds
+stand by value; no new red. While job 1169 ran, this file of the main tree stood differing (its log: "main-tracked 1
+files differing"); the stills' records read the page's commit, as said at 5:54 PM.
+No page file mended; nothing committed to the tip; no build; no bar moved.
