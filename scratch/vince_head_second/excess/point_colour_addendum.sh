@@ -45,7 +45,7 @@ $(pc $B film)
 1. The tool's check on itself: the OWN PICTURE by count A gives addendum R's numbers again on both tiers (rough: columns with 0 over the line 157 of
    170, greatest 5; film: 161 of 170, greatest 2; the skin over 17.3 and 17.2; the greatest within 48 px over 17.7 and 17.9).
 2. The POINT COLOUR over the showing skin: by the middle of the 170 columns its q is 0.0 in every one of the 163 rows and the mean of its three
-   numbers is 255 in every row that has a showing-skin sample by the middle (the awk lines above give the rows).
+   numbers is 255 in every row that has a showing-skin sample by the middle (the awk lines above give the rows; a row with none gives 0.0 and 0).
 3. The UNLIT DRAWN COLOUR gives, over the line, the own picture's band numbers by both counts: by count A columns with 0: 157 of 170 (rough) and
    161 of 170 (film); by count B 143 of 170 and 156 of 170; the middle 0.0 px in all four.
 4. Count B's start px over the line: on rough the columns start at 1: 13, 2: 15, 3: 27, 4: 20, 5: 21, 6: 54, 7: 14, 8: 5 px over the line's px and
@@ -56,8 +56,8 @@ $(pc $B film)
    the lit still's 2.0 px (0.70 thousandths) and 5.0 px (1.75 thousandths).
 7. So, by these files and by the middle of the 170 columns: the red band the lit still carries over the line stands neither in the head's own
    picture nor in the unlit drawn colour, and the point colour over the showing skin has no redness of its own there. What is left is NOT read
-   apart and stays UNKNOWN: the light, and what the px show that have no showing-skin sample (on rough the 1 to 8 px next over the line's px in
-   most columns, by word 4; which kinds of the head they show is not read here). That any of this is the cause of line 11's number is NOT read.
+   apart and stays UNKNOWN: the light, and what the px show that have no showing-skin sample (on rough, in every column whose start in word 4 is 2
+   or more, the px between the line's px and that start; which kinds of the head they show is not read here). That any of this is the cause of line 11's number is NOT read.
    Line 11 stays NOT MET by name on placed film and placed rough. What follows is the lead's to rule; the ladder of the line's paint is closed
    (B5985 (1)).
 TXT
