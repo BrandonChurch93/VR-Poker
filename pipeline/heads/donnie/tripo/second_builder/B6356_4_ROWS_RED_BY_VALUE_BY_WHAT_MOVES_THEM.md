@@ -2155,3 +2155,27 @@ format and three's loader, not measured on the page. Whose the
 mend is: not said by this read. Nothing is changed or offered.
 Records: b6437/points_own_colour_by_part.fitted_rough_6d6ee6fb.json
 and b6437/points_own_colour_by_part.fitted_film_2da45963.json.
+
+### Set right, 1:41 PM MT: rough's rows 2918 to 2920 are not a find
+
+Wrong word 24, mine. Above (1:36 PM) I wrote these three rows as a
+found thing. I had not looked in the first builder's records.
+STATED by file:
+- donnie-head.rough.json, farCornerRowsDrawnAgain: corner_shade.py
+  laid a near-black colour (0.011 to 0.024) on the 5 points 2867,
+  2868, 2869, 6494, 6528 of rows 2918, 2919, 2920 on purpose (rest
+  areas 0.31, 0.31, 0.61 mm2: my 1.23 is their sum).
+- pipeline/mouth/fit_mouth.py (join) names them "the far corner's
+  sliver" and pipeline/mouth/fit/donnie.json carries
+  oldInsideColourOff under 0.05 for rough, named there to B2823 (3).
+MEASURED by file on the fitted rough 6d6ee6fb (the read above):
+0 points of mark 0 under 0.1. So the 128 px these rows draw dark
+on the rough NOT FITTED are a thing known before me and set off by
+the fit. My px counts stand as counts of the file not fitted.
+
+Whether the page draws by the points' colour, STATED by file, not
+measured on the page: the page tree's src/scenes/donnie/built/
+wear.ts lists donnie_clay_face under KEPT ("kept as the file has
+them"), and both fitted files' head draw wears donnie_clay_face;
+three's loader sets the points' colour on when the draw carries
+COLOR_0.

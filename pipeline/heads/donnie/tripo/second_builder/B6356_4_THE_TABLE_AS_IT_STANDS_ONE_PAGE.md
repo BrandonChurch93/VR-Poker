@@ -87,6 +87,15 @@ points to a block at its foot. Nothing is built.
 19. Added 1:36 PM MT: one forecast line missed on rough's three dark
     skin rows: on ss 88.3 in 100 of their px read under Lum 40 (I
     wrote over nine in ten).
+20. Added 1:41 PM MT, wrong word 24, mine, not mailed before the
+    1:41 PM block: at 1:36 PM I wrote rough's rows 2918, 2919, 2920
+    under "Found, not mended" without looking in the first
+    builder's records. They are not a find. STATED by file:
+    donnie-head.rough.json, farCornerRowsDrawnAgain (corner_shade.py)
+    laid that colour (0.011 to 0.024) on their 5 points on purpose,
+    and the join's fit sets it off on rough (pipeline/mouth/fit/
+    donnie.json, oldInsideColourOff under 0.05, named there to
+    B2823 (3)). My numbers stand; the word "found" does not.
 
 ## The 169 rows red by value on the standing folder
 
@@ -467,3 +476,9 @@ standing pair; three forecast lines, one for each lot of the 16.
   of 0.014 to 0.021 and at the laugh draw 128 px of the box on
   each drawer (122 and 113 of them under Lum 40). Film carries no
   such skin row. Not mended, not offered.
+  SET RIGHT 1:41 PM MT: this is NOT a find (Misses first, 20). The
+  colour is the first builder's own, laid on purpose and on his
+  record; the join's fit sets it off. MEASURED by file on the
+  fitted rough 6d6ee6fb: 0 of 4,955 points of the head's skin as
+  handed to the fit read under 0.1. It stands here only as a read
+  of the head file NOT FITTED.
