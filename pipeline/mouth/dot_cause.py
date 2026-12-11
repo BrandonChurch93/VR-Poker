@@ -47,7 +47,7 @@ for x, y in px:
             said.append(f'{nm} {mesh_of[k]}:{int(num[k])}'); held += int(kind[k] in (1, 2))
             if kind[k] not in (1, 2) and gap is not None: gaps.append(gap)
     on += held > 0; kinds = {}
-    for s in said: kinds[s.split(' ')[0]] = kinds.get(s.split(' ')[0], 0) + 1
+    for s in said: kinds[s.rsplit(' ', 1)[0]] = kinds.get(s.rsplit(' ', 1)[0], 0) + 1   # the kind's whole name ("skin's back"), without the triangle
     tail = ', '.join(f'{k} {v}' for k, v in sorted(kinds.items()))
     if held: print(f'{x},{y}: on the files (the piece or the teeth nearest at {held} of 8 places; nearest by kind: {tail})')
     else: print(f'{x},{y}: the software GL\'s sampling, not on the files (nearest at the 8 places: {tail}; the piece or the teeth lie {min(gaps):.2f} to {max(gaps):.2f} mm behind it' + (')' if gaps else ' at no place)') if gaps else f'{x},{y}: the software GL\'s sampling, not on the files (nearest at the 8 places: {tail}; no piece or teeth behind)')
