@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+# A READER, no draw, no source read: from the "ticks" print of the untracked probe zz_cut36 (one whole night, seed 2,
+# every cut on which Sal's standing fan starts down from his left hold), for every card of every such cut:
+#   MEASURED by the print: the hold's step, the card's step on the cut (+0) and on the tick after (+1), its share of
+#     the way on both, the whole way row to hand, and d = from where the card was drawn the tick before to where his
+#     hand has it on the cut;
+#   RECKONED here, the same sum as my print b6500.4.standoff.print.txt (the rule of cosines):
+#     a = (1 - s0) x way; d.w = (d^2 + a^2 - step0^2) / (2 (1 - s0))
+#     C's step on +0 = (1 - s0) x |w - d|;  C's step on +1 = |s0 d - (s0 - s1) w|;  C off his hand on +0 = |s0 d + (1 - s0) w|
+#   CHECKS: salFanUp was 1 before the cut; the hold's step on +1 is 0.00; the shares are whole 36ths; the line's
+#     step on +1 is (s0 - s1) x way to 0.02 mm.
+# Usage: cuts_c_sum.py <ticks print>
+import re, sys
+from math import sqrt
+BAR = 60.0
+cuts = []; cur = None
+for line in open(sys.argv[1]):
+    m = re.match(r"^CUT (\d+) (.*?)\.(\d+); before it", line)
+    if m:
+        cur = {"tick": int(m.group(1)), "action": m.group(2), "t": {}}; cuts.append(cur); continue
+    m = re.match(r"^  tick (\d+) \(\+(\d+)\) body step (yes|no); hold L step ([\d.]+) mm; salFanUp ([\d.]+) \(was ([\d.]+)\); (.*)$", line)
+    if m and cur is not None:
+        k = int(m.group(2))
+        if k > 1 or int(m.group(1)) - cur["tick"] != k: continue
+        cards = {}
+        for part in m.group(7).split(" | "):
+            c = re.match(r"^(card\.\d+) slot \d+ (\w+)( path)? step ([\d.]+) fanUp (\S+) share ([\d.]+) way (\S+) toHand (\S+)", part.strip())
+            if c: cards[c.group(1)] = {"spot": c.group(2), "path": bool(c.group(3)), "step": float(c.group(4)), "share": float(c.group(6)), "way": float(c.group(7)), "d": float(c.group(8))}
+        cur["t"][k] = {"hold": float(m.group(4)), "was": float(m.group(6)), "cards": cards}
+snap = lambda s: round(s * 36) / 36
+rows = []; left = []
+for c in cuts:
+    t0, t1 = c["t"].get(0), c["t"].get(1)
+    if not t0 or not t1: left.append((c["tick"], c["action"], "no +0 or +1 line")); continue
+    if abs(t0["was"] - 1) > 1e-9: left.append((c["tick"], c["action"], f"salFanUp was {t0['was']} before the cut")); continue
+    per = []
+    for cid, a0 in t0["cards"].items():
+        a1 = t1["cards"].get(cid)
+        if a1 is None or a0["path"] or a1["path"]: continue
+        s0, s1 = snap(a0["share"]), snap(a1["share"])
+        if abs(s0 - a0["share"]) > 1e-4 or abs(s1 - a1["share"]) > 1e-4: left.append((c["tick"], c["action"], f"{cid} share not a 36th")); continue
+        if s0 >= 1: continue  # the card took no step of the way on the cut: C and the line are the same
+        w, d, st0 = a0["way"], a0["d"], a0["step"]
+        a = (1 - s0) * w
+        dw = (d * d + a * a - st0 * st0) / (2 * (1 - s0))
+        c0 = (1 - s0) * sqrt(max(0.0, w * w + d * d - 2 * dw))
+        c1 = sqrt(max(0.0, s0 * s0 * d * d + (s0 - s1) ** 2 * w * w - 2 * s0 * (s0 - s1) * dw))
+        off = sqrt(max(0.0, s0 * s0 * d * d + a * a + 2 * s0 * (1 - s0) * dw))
+        cos = dw / (d * w) if d > 0.005 else float("nan")
+        per.append({"id": cid, "l0": st0, "l1": a1["step"], "c0": c0, "c1": c1, "off": off, "lineoff": a, "cos": cos, "chk1": abs(a1["step"] - (s0 - s1) * w), "d": d, "way": w})
+    if not per: left.append((c["tick"], c["action"], "no card took a step of the way on the cut")); continue
+    rows.append({"tick": c["tick"], "action": c["action"], "hold": t0["hold"], "hold1": t1["hold"], "per": per})
+print(f"READ {sys.argv[1].split('/')[-1]}: {len(cuts)} cuts in the print; {len(rows)} summed; {len(left)} left out" + ("".join(f"\n  left out: cut {t} {a}: {why}" for t, a, why in left)))
+print("cut tick | action | hold's step +0 | cards | LINE card's step +0 (greatest, card) | LINE +1 (greatest) | C +0 (greatest) | C +1 (greatest) | C off his hand +0 (greatest; the line's) | cosine of the hand's step to the way | hold's step +1 | check +1")
+mx = lambda r, k: max(r["per"], key=lambda p: p[k])
+for r in rows:
+    a, b, c0, c1, o = mx(r, "l0"), mx(r, "l1"), mx(r, "c0"), mx(r, "c1"), mx(r, "off")
+    print(f"{r['tick']} | {r['action']} | {r['hold']:.2f} | {len(r['per'])} | {a['l0']:.2f} ({a['id']}) | {b['l1']:.2f} | {c0['c0']:.2f} | {c1['c1']:.2f} | {o['off']:.2f}; {o['lineoff']:.2f} | {a['cos']:.3f} | {r['hold1']:.2f} | {max(p['chk1'] for p in r['per']):.2f}")
+def tally(name, sel):
+    rs = [r for r in rows if sel(r)]
+    if not rs: print(f"{name}: 0 cuts"); return
+    allp = [(r, p) for r in rs for p in r["per"]]
+    def over(k): return sum(1 for _, p in allp if p[k] > BAR), len({r["tick"] for r, p in allp if p[k] > BAR})
+    def most(k):
+        r, p = max(allp, key=lambda x: x[1][k]); return f"{p[k]:.2f} mm (cut {r['tick']}, {p['id']}, hold's step {r['hold']:.2f})"
+    print(f"{name}: {len(rs)} cuts, {len(allp)} cards; hold's step on the cut {min(r['hold'] for r in rs):.2f} to {max(r['hold'] for r in rs):.2f} mm; hold's step on +1 at most {max(r['hold1'] for r in rs):.2f} mm; check of +1 at most {max(p['chk1'] for _, p in allp):.2f} mm")
+    for k, label in (("l0", "LINE, the cut (+0), MEASURED"), ("l1", "LINE, the tick after (+1), MEASURED"), ("c0", "C, the cut (+0), RECKONED"), ("c1", "C, the tick after (+1), RECKONED")):
+        n, nc = over(k)
+        print(f"  {label}: over {BAR:.0f} mm on {n} card steps of {nc} cuts; over 50 mm on {sum(1 for _, p in allp if p[k] > 50)} of {len({r['tick'] for r, p in allp if p[k] > 50})} cuts; the greatest {most(k)}")
+    print(f"  C off his hand on the cut, RECKONED: {min(p['off'] for _, p in allp):.2f} to {max(p['off'] for _, p in allp):.2f} mm (the line's: {min(p['lineoff'] for _, p in allp):.2f} to {max(p['lineoff'] for _, p in allp):.2f}); the cosine of the hand's step to the way {min(p['cos'] for _, p in allp if p['cos']==p['cos']):.3f} to {max(p['cos'] for _, p in allp if p['cos']==p['cos']):.3f}")
+DEALS = ("deal the draw", "dealer draws")
+tally("ALL CUTS SUMMED", lambda r: True)
+tally("THE DEALS ALONE (deal the draw, dealer draws)", lambda r: r["action"] in DEALS)
+tally("THE OTHERS", lambda r: r["action"] not in DEALS)
