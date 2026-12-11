@@ -1,4 +1,4 @@
-"""page_steps_read.py -- the sum the lead asked in B6014 (2). ITS WORDS ARE page_steps_words.txt, pushed before this tool existed: what it takes in,
+"""page_steps_read.py -- the sum the lead asked in B6014 (2). SECOND FORM: (d) added (the words' second form says why and when); no other sum changed. ITS WORDS ARE page_steps_words.txt, pushed before this tool existed: what it takes in,
 what it gives out, what is not run backward, and what would count as explaining (E1, E2). A read by files and kept stills alone; it writes nothing;
 it rules nothing, moves no bar, calls no row met. Usage: page_steps_read.py close|seat rough|film   (one view and one tier a run).
 No line is cut. No word is said on how a still reads to the eye."""
@@ -77,6 +77,7 @@ for sname, rows, test in SETS:
     ys = np.array([r[0] for r in R]); xs = np.array([r[1] for r in R]); lit = A[ys, XA + xs]; un = U[ys - YA_, xs]; Ll = lum(lit); ql = qof(lit); qu = qof(un); al = lin255(un); D = {}; OKM = {}
     for ln, Wc in LIGHTS:
         for vn, uc, ug in VARS: o, okm = model(al, Wc, uc, ug, Ll); D[ln, vn] = qof(o) - qu; OKM[ln, vn] = okm
+    dG = qof(PG[ys, XA + xs]) - qu; dGC = qof(PGC[ys, XA + xs]) - qu          # (d), second form
     print("(c) %s %s, set %s: %d px | px whose k could not be found (left out of that variant's middles): %s" % (view, tier, sname, len(R), "; ".join("%s %s %d" % (ln, vn, int((~OKM[ln, vn]).sum())) for ln, _ in LIGHTS for vn, _, _ in VARS)))
     steps = []
     for b0 in range(0, 256, 10):
@@ -84,8 +85,10 @@ for sname, rows, test in SETS:
         if not m.any(): continue
         meas = med((ql - qu)[m]); row = {"n": int(m.sum()), "meas": meas}
         for key in D: mk = m & OKM[key]; row[key] = med(D[key][mk]) if mk.any() else float("nan")
+        row["dG"] = med(dG[m]); row["dGC"] = med(dGC[m])
         steps.append((b0, row))
         print("   lit Lum %3d..%3d: %5d px | MEASURED lit q less unlit q %.1f | the model's q less the unlit q: %s" % (b0, min(b0 + 9, 255), row["n"], meas, " | ".join("%s: %s" % (ln, ", ".join("%s %.1f" % (vn, row[ln, vn]) for vn, _, _ in VARS)) for ln, _ in LIGHTS)))
+        print("      (d) the same step, taken back: G's q less the unlit q %.1f | GC's q less the unlit q %.1f" % (row["dG"], row["dGC"]))
     if sname == "OVER": E1["steps"] = [s for s in steps if s[1]["n"] >= 20]
 # ---- E1 and E2, by the words pushed before this tool
 st = E1.get("steps", [])
@@ -96,6 +99,8 @@ if len(st) >= 2:
         for vn, _, _ in VARS:
             f = r_hi[ln, vn] - r_lo[ln, vn]; far = max(abs(r[ln, vn] - r["meas"]) for _, r in st); gives = (mf < 0 and f <= mf / 2) or (mf > 0 and f >= mf / 2)
             print("   E1 %s %s, light %s, %s: its fall %.1f (from %.1f to %.1f): %s the fall | its greatest distance from the measured over those steps %.1f%s" % (view, tier, ln, vn, f, r_lo[ln, vn], r_hi[ln, vn], "GIVES" if gives else "does not give", far, (": within 1.0 in every step, EXPLAINS THE READ by E1's words" if far <= 1.0 else ": not within 1.0 in every step") if vn == "FULL" else ""))
+    fg = r_hi["dG"] - r_lo["dG"]; fgc = r_hi["dGC"] - r_lo["dGC"]; half = abs(fgc) >= abs(mf) / 2 and fgc * mf > 0; halfg = abs(fg) >= abs(mf) / 2 and fg * mf > 0
+    print("(d) %s %s, set OVER, the same two steps: the fall of the MEASURED lit q less unlit q %.1f (from %.1f to %.1f) | of G's q less the unlit q %.1f (from %.1f to %.1f) | of GC's q less the unlit q %.1f (from %.1f to %.1f) | by (d)'s words: %s; %s" % (view, tier, mf, r_lo["meas"], r_hi["meas"], fg, r_lo["dG"], r_hi["dG"], fgc, r_lo["dGC"], r_hi["dGC"], "GC's fall is at least half the measured: at least half the fall stands before the two steps" if half else "GC's fall is under half the measured: the two steps together carry at least half the fall", "G's fall is at least half the measured" if halfg else "G's fall is under half the measured"))
 else: print("E1 %s %s: fewer than two steps of 20 px or more in set OVER; E1 is not read here: UNKNOWN" % (view, tier))
 bl, bg, bgc = BAND["lit"], BAND["G"], BAND["GC"]
 if bl <= 0: print("E2 %s %s: the lit still's own band has a middle of %.1f px by this rule; E2 is not read here: UNKNOWN" % (view, tier, bl))
