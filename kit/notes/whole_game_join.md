@@ -6582,3 +6582,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - STATED by him: tests/head.sal-b3004-forehead-unchanged's one row fell at 2:52:48 AM on his shallow clone ("invalid object name '73f2fef20'"), green at 2:54:20 AM after he made the clone whole. MEASURED by me, file read: not on the named list; green on my whole clone in my unit whole of this hash. Mailed to the lead as (1803) by B4978 (2). The two laugh-lower-row rows are rows 11 and 12 of the list, same numbers.
 - His two mails came at 2:53 and 2:54 AM; I read them at 3:05:08 AM (I was waiting in a cell). Said in the mail.
 - The tip is held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid.
+
+### B6141 taken (clock read 3:21:19 AM MT, Dec 11; disk 1,168 MB free)
+- (1) Ruled by the lead: the one red on the third reader's shallow clone (tests/head.sal-b3004-forehead-unchanged) does not count against the tip; written beside the tip by name as a fault of the read's setup. Count unchanged: 33 against 36.
+- (2) In hand, by files alone, no run: the scripts that tests start which read an old commit by git, beside the two test files; then, for each of the reader's earlier wholes on the shallow clone, whether a row of that list was in it and what it read. Disk forecast: 0 MB (files read in place; the 183 code files of pipeline/look/bench that my sparse tree does not hold are read by git in memory).
+- The tip is held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid.
