@@ -7125,3 +7125,75 @@ FORECASTS, each with its ground.
 - V4. Under 5 minutes. Ground: place66's read took 314 s with more starts and a take in each.
 
 A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
+
+## 162. As found: the 20 places counted out are not clear by the game's own firstClear; 41 of the 71 places are clear (4:08 PM MT)
+
+AS FOUND. Words and forecasts stood pushed first (section 161, 64f1950d). MEASURED: `npx tsx /tmp/fg/lv/cfg/why20.mts` on 1c6baf8b checked out detached, once: exit 0, 58 s, error stream 0 bytes, 143 lines (print /tmp/fg/lv/why20.base.txt); `git status --short` empty after; disk 5,738 MB before; 0 other processes. No take asked. Then `node /tmp/fg/lv/cfg/cross161.cjs` (scratch, 34 lines, sha256 5cceea23088f869062c22fab9d8152a2ac6eb7199501172fc4cbf64813de625d), a script over that print and table7's; exit 0, 36 lines (print /tmp/fg/lv/cross161.txt). No cell by hand.
+
+FELL, first.
+- V1's second half FELL: of the 46 places the takes read, the game's firstClear calls 36 clear in 10 of 10 (forecast 40 or more) and 10 not clear in 10 of 10: dice 18, 20; darts 10, 15; quarters 9, 11, 12, 14, 15; flare 8. At those ten the set thing did not move, yet the game would not lay there on this table; section 160's cells for them are of a thing set where the game does not put it.
+- V3 FELL: of the 20 counted out the set thing moved flat at 8 (forecast 15 or more) and in height at 13 (one place both).
+MET: V0 (the control, 50 of 50), V1's first half (not clear at 20 of the 20), V2 (the same 20 places, 10 of 10; the other 46, 0 of 10), V4 (58 s).
+
+THE CONTROL, whole:
+
+```
+SUMA bottle_rocket: of its whole list the game's firstClear takes: place 1 10
+SUMA dice: of its whole list the game's firstClear takes: place 1 10
+SUMA darts: of its whole list the game's firstClear takes: place 1 10
+SUMA quarters: of its whole list the game's firstClear takes: place 1 10
+SUMA flare: of its whole list the game's firstClear takes: place 1 10
+CTRL: THE CONTROL MET: place 1 clear by the game's firstClear and the place it takes of the whole list in 50 of 50; 57 s
+```
+
+THE CROSS, whole (R to the player's right, L to his left):
+
+```
+X places: firstClear lines 71, set lines 66, table7 lines 66; counted out by table7 20, read 46
+X V2: the set moved over 1 mm in 10 of 10 at 20 places, in 0 at 46, between at 0; the places moved in 10 of 10 and the places table7 counts out are the same places
+X V1: of the 20 counted out, firstClear says not clear in 10 of 10 at 20, clear in 10 of 10 at 0; of the 46 read, clear in 10 of 10 at 36, not clear in 10 of 10 at 10, between at 0
+X read by the takes but not clear by firstClear: dice 18; dice 20; darts 10; darts 15; quarters 9; quarters 11; quarters 12; quarters 14; quarters 15; flare 8
+X V3: of the 20 counted out, moved over 1 mm flat at 8 (bottle_rocket 6; bottle_rocket 7; bottle_rocket 8; darts 9; darts 11; flare 7; flare 9; flare 11); over 1 mm in height at 13 (bottle_rocket 5; dice 14; dice 15; dice 16; dice 17; dice 19; darts 9; darts 13; darts 14; quarters 10; quarters 16; flare 6; flare 10); both at 1
+X out bottle_rocket 5 (x -0.36, z 0.15 m, turn 120 degrees, to the player's left): flat 0 to 0 mm, in height 42 to 42 mm; at the set the nearest other middle keys at 58.3 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out bottle_rocket 6 (x 0.36, z 0.15 m, turn 60 degrees, to the player's right): flat 7.4 to 7.4 mm, in height 0 to 0 mm; at the set the nearest other middle whiskey_bottle at 58.5 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out bottle_rocket 7 (x -0.20, z 0.16 m, turn 150 degrees, to the player's left): flat 40 to 40 mm, in height 0 to 0 mm; at the set the nearest other middle ashtray at 52.8 mm; another thing moved in 10 (ashtray 10); firstClear clear in 0 of 10
+X out bottle_rocket 8 (x 0.20, z 0.16 m, turn 30 degrees, to the player's right): flat 24.9 to 24.9 mm, in height 0 to 0 mm; at the set the nearest other middle dice.1 at 70.6 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out dice 14 (x -0.40, z 0.10 m, turn 120 degrees, to the player's left): flat 0 to 0 mm, in height 42 to 48 mm; at the set the nearest other middle stack.Vince.5 at 45.3 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out dice 15 (x 0.41, z 0.09 m, turn 75 degrees, to the player's right): flat 0 to 0 mm, in height 42 to 42 mm; at the set the nearest other middle stack.Donnie.1 at 33.9 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out dice 16 (x -0.43, z 0.02 m, turn 15 degrees, to the player's left): flat 0 to 0 mm, in height 42 to 48 mm; at the set the nearest other middle stack.Vince.12 at 43 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out dice 17 (x -0.31, z 0.11 m, turn 120 degrees, to the player's left): flat 0 to 0 mm, in height 6 to 6 mm; at the set the nearest other middle stack.Vince.1 at 53.9 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out dice 19 (x 0.40, z 0.01 m, turn 165 degrees, to the player's right): flat 0 to 0 mm, in height 42 to 42 mm; at the set the nearest other middle roll.Donnie.0 at 56.3 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out darts 9 (x -0.35, z 0.15 m, turn 45 degrees, to the player's left): flat 5 to 5 mm, in height 42 to 42 mm; at the set the nearest other middle keys at 44.2 mm; another thing moved in 10 (keys 10); firstClear clear in 0 of 10
+X out darts 11 (x -0.21, z 0.15 m, turn 45 degrees, to the player's left): flat 10.4 to 10.4 mm, in height 0 to 0 mm; at the set the nearest other middle ashtray at 74.3 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out darts 13 (x -0.42, z 0.05 m, turn 120 degrees, to the player's left): flat 0 to 0 mm, in height 42 to 48 mm; at the set the nearest other middle stack.Vince.0 at 40.9 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out darts 14 (x 0.42, z 0.05 m, turn 60 degrees, to the player's right): flat 0 to 0 mm, in height 42 to 42 mm; at the set the nearest other middle stack.Donnie.9 at 21.1 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out quarters 10 (x 0.40, z 0.11 m, turn 0 degrees, to the player's right): flat 0 to 0 mm, in height 42 to 42 mm; at the set the nearest other middle stack.Donnie.1 at 38.7 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out quarters 16 (x -0.38, z 0.03 m, turn 0 degrees, to the player's left): flat 0 to 0 mm, in height 42 to 48 mm; at the set the nearest other middle stack.Vince.2 at 11.5 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out flare 6 (x -0.32, z 0.15 m, turn 150 degrees, to the player's left): flat 0 to 0 mm, in height 42 to 42 mm; at the set the nearest other middle stack.Vince.1 at 65.9 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out flare 7 (x 0.36, z 0.17 m, turn 60 degrees, to the player's right): flat 18.7 to 18.7 mm, in height 0 to 0 mm; at the set the nearest other middle whiskey_bottle at 43.2 mm; another thing moved in 10 (whiskey_bottle 10); firstClear clear in 0 of 10
+X out flare 9 (x -0.17, z 0.15 m, turn 135 degrees, to the player's left): flat 35.5 to 35.5 mm, in height 0 to 0 mm; at the set the nearest other middle ashtray at 36.7 mm; another thing moved in 10 (ashtray 10); firstClear clear in 0 of 10
+X out flare 10 (x -0.36, z 0.06 m, turn 165 degrees, to the player's left): flat 0 to 0 mm, in height 42 to 42 mm; at the set the nearest other middle stack.Vince.3 at 25 mm; another thing moved in 0 ; firstClear clear in 0 of 10
+X out flare 11 (x 0.14, z 0.14 m, turn 45 degrees, to the player's right): flat 22.2 to 22.2 mm, in height 0 to 0 mm; at the set the nearest other middle dice.1 at 10.3 mm; another thing moved in 10 (dice.1 10); firstClear clear in 0 of 10
+X firstClear over the 71 places: clear in 10 of 10 at 41 (place 1 of each list 5 of 5), not clear in 10 of 10 at 30, between at 0
+X bottle_rocket: places 2 on, clear by firstClear in 10 of 10 and read: 3 (2R 3R 4R); of them both hands pushed 0, tipped 0, glass.You 0, held 10 of 10: none; the right hand so: none; the right hand pushed 0, tipped 0, glass.You 0 with a take never held: 2R (never held 1) 3R (never held 3) 4R (never held 2)
+X bottle_rocket: the first place in the list's own order that is clear by firstClear and keeps all for both hands: none; the places before it in the list: -
+X dice: places 2 on, clear by firstClear in 10 of 10 and read: 12 (2R 3L 4R 5R 6L 7L 8R 9R 10R 11R 12R 13R); of them both hands pushed 0, tipped 0, glass.You 0, held 10 of 10: 2R 3L 5R 6L 7L 8R 9R 10R 12R 13R; the right hand so: 2R 3L 5R 6L 7L 8R 9R 10R 12R 13R; the right hand pushed 0, tipped 0, glass.You 0 with a take never held: none
+X dice: the first place in the list's own order that is clear by firstClear and keeps all for both hands: 2; the places before it in the list: 1 clear
+X darts: places 2 on, clear by firstClear in 10 of 10 and read: 8 (2R 3R 4R 5R 6R 7R 8L 12R); of them both hands pushed 0, tipped 0, glass.You 0, held 10 of 10: 5R 6R 7R 8L; the right hand so: 5R 6R 7R 8L; the right hand pushed 0, tipped 0, glass.You 0 with a take never held: none
+X darts: the first place in the list's own order that is clear by firstClear and keeps all for both hands: 5; the places before it in the list: 1 clear, 2 clear, 3 clear, 4 clear
+X quarters: places 2 on, clear by firstClear in 10 of 10 and read: 9 (2R 3R 4R 5R 6R 7L 8R 13R 17L); of them both hands pushed 0, tipped 0, glass.You 0, held 10 of 10: 2R 6R 7L 8R 13R 17L; the right hand so: 2R 6R 7L 8R 13R 17L; the right hand pushed 0, tipped 0, glass.You 0 with a take never held: none
+X quarters: the first place in the list's own order that is clear by firstClear and keeps all for both hands: 2; the places before it in the list: 1 clear
+X flare: places 2 on, clear by firstClear in 10 of 10 and read: 4 (2R 3R 4R 5R); of them both hands pushed 0, tipped 0, glass.You 0, held 10 of 10: none; the right hand so: none; the right hand pushed 0, tipped 0, glass.You 0 with a take never held: 4R (never held 3) 5R (never held 2)
+X flare: the first place in the list's own order that is clear by firstClear and keeps all for both hands: none; the places before it in the list: -
+```
+
+WHAT IT SAYS.
+- WHY THE 20 ARE COUNTED OUT, MEASURED: at each of them the game's own firstClear says not clear in 10 of 10 on this table, and in the 2 s after the set, with no take asked, the set thing is moved: up at 13 places, flat at 8 (the "X out" lines, each place with its mm). At 5 of them another thing is moved as well (the ashtray twice, the keys, the whiskey bottle, dice.1). STATED, my reading: the thing was set into something that stands there. The tool does not say what pushed; "nearest" is by middles, not outlines.
+- THE GAME'S CLEAR PLACES ON THIS TABLE, MEASURED: 41 of the 71 (place 1 of each list and 36 more); 30 not clear; none between, the 10 seeds.
+- OF THE CLEAR PLACES, BY THE TAKES OF SECTION 160: the dice, the darts and the quarters each have clear places where both hands read pushed 0, tipped 0, glass.You 0 and held 10 of 10 (10, 4 and 6 places; the first in the list's own order is the dice's 2, the darts' 5, the quarters' 2). The bottle rocket and the flare have none: at their clear places 2, 3, 4 and 4, 5 the right hand reads pushed 0, tipped 0, glass.You 0 with takes never held (1, 3, 2 and 3, 2 of 10).
+
+LIMITS. firstClear is asked on the world as it lies when the order sleeps at place 1, the order's own things left out; not on the tick the serve began. The takes of section 160 are of a set thing, a stand-in for the serve. 10 seeds. To 3 s. No cloth read. No bar. I name no place for the game.
+
+STILL NOT READ: which hand the game sends when no hand is asked; why the right hand's takes are never held at the bottle rocket's and the flare's clear places; the 30 cells of section 154; anything after 3 s.
+
+No mend; nothing named, offered or laid; neither owner mailed.
