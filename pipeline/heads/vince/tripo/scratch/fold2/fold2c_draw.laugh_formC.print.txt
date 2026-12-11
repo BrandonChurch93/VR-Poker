@@ -1,0 +1,30 @@
+fold2c_draw.sh laugh formC | 9:17:45 AM MT | root free 1673 MB (no draw under 1,640); shm free 3718 MB; mem avail 6920 MB | the drawer's words for the face: --faces laugh --line C6.21 --ticks 18,60,70
+head given: /dev/shm/fold2c/vince-head.film.glb blob fb14891a608324a3f59630c3269e1ab8516600ac 9989532 B (as the pushed word names it) | the export's lights.ts before: 100e9233f64047534d45888269ca2980d3b27735 | the drawer: blob 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 284 s; memory's low while it ran: 4330 MB; the log's lines without WARN: 7 (all of them follow, each cut at 220 chars)
+fatal: not a git repository (or any of the parent directories): .git
+/dev/shm/fold2c/draw_laugh_formC/vince_film_close_laugh_t18.png
+/dev/shm/fold2c/draw_laugh_formC/vince_film_close_laugh_t60.png
+/dev/shm/fold2c/draw_laugh_formC/vince_film_close_laugh_t70.png
+/dev/shm/fold2c/draw_laugh_formC/vince_film_seat_laugh_t18.png
+/dev/shm/fold2c/draw_laugh_formC/vince_film_seat_laugh_t60.png
+/dev/shm/fold2c/draw_laugh_formC/vince_film_seat_laugh_t70.png
+   vince_film_close_laugh_t18.png 999097 B sha256 5ac5f106c471c3d30efd44ef62196f50d13d214317d482fb5f979e3a7076daaa
+   vince_film_close_laugh_t60.png 997547 B sha256 d866c2961122d6cf5b7aa69a684e377d3a3c2be1b565ed1bbb202368847a09e8
+   vince_film_close_laugh_t70.png 993949 B sha256 c60565528e566d03df28587db12605aed467e0bbece13e8d722543cd79f3cd00
+   vince_film_seat_laugh_t18.png 1254817 B sha256 342f20b1fd9a5b0e75d793c74d2fd65c428883bb1d5594654cf1f0b530b954d5
+   vince_film_seat_laugh_t60.png 1248734 B sha256 d3da7a80dfbf97b534f3c0a2911ef035653ef4dcd67ee50bf9e7e5cd6de570c5
+   vince_film_seat_laugh_t70.png 1252392 B sha256 e5bd48d0812552b48269cd4f7566963f78b413f57735abda2421bf9d4687216f
+   the laid weights by grep of weights.jsonl (cell | tick | line | mouthStretchLeft | mouthStretchRight | jawOpen; a name that is not there has no weight):
+   vince_film_close_laugh_t18.png | "tick":1218 | "lineId":"C6.21" | "mouthStretchLeft":0.45 | "mouthStretchRight":0.45 | "jawOpen":0.36
+   vince_film_close_laugh_t60.png | "tick":1260 | "lineId":"C6.21" | "mouthStretchLeft":0.45 | "mouthStretchRight":0.45 | "jawOpen":0.36
+   vince_film_close_laugh_t70.png | "tick":1270 | "lineId":"C6.21" | "mouthStretchLeft":0.45 | "mouthStretchRight":0.45 | "jawOpen":0.36
+   vince_film_seat_laugh_t18.png | "tick":1218 | "lineId":"C6.21" | "mouthStretchLeft":0.45 | "mouthStretchRight":0.45 | "jawOpen":0.36
+   vince_film_seat_laugh_t60.png | "tick":1260 | "lineId":"C6.21" | "mouthStretchLeft":0.45 | "mouthStretchRight":0.45 | "jawOpen":0.36
+   vince_film_seat_laugh_t70.png | "tick":1270 | "lineId":"C6.21" | "mouthStretchLeft":0.45 | "mouthStretchRight":0.45 | "jawOpen":0.36
+   tick: {"cell":"vince_film_close_laugh_t18.png","askedTick":18,"readBackTick":18,"action":"laugh"}
+   tick: {"cell":"vince_film_close_laugh_t60.png","askedTick":60,"readBackTick":60,"action":"laugh"}
+   tick: {"cell":"vince_film_close_laugh_t70.png","askedTick":70,"readBackTick":70,"action":"laugh"}
+   tick: {"cell":"vince_film_seat_laugh_t18.png","askedTick":18,"readBackTick":18,"action":"laugh"}
+   tick: {"cell":"vince_film_seat_laugh_t60.png","askedTick":60,"readBackTick":60,"action":"laugh"}
+   tick: {"cell":"vince_film_seat_laugh_t70.png","askedTick":70,"readBackTick":70,"action":"laugh"}
+after: the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735: the same blob as before | clone status lines 0 | exit 0 | root free 1673 MB; shm free 3712 MB; mem avail 6918 MB | 9:22:29 AM MT
