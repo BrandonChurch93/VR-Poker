@@ -107,3 +107,26 @@ STATED, where this leaves the film's brows:
 - A build would be: rule N at 0.8 on the film's 152 brow points, z alone, on scratch. It risks: film bytes change (B5784);
   a third brow trial after two closed red; a bar the count does not read turning red in the file (as b4's bar 6 did).
 - I build nothing and ask for nothing. No film byte changes without the lead's word. Nothing is named, offered or placed.
+
+## 4:57 AM MT, Dec 11: which of bar 5, px over 8 and bar 7 a count in memory can read on the film; job 1237 worded, forecast BEFORE it
+
+On paper first (as for the rough's brows, B6162 (6)):
+- Bar 5 (the parts other than the brows by part, both ways, as the standing film): a count in memory CAN read it. The two sent
+  by-part readers run in one process with the moved rows handed to them in place of the file's (as job 1083 did for the rough).
+- Bar 4's last line (29,044 points, 7 draws, 9,909,776 B; the rest byte for byte): a count can read how many rows' z would
+  change and whether the list's least and greatest would change; the bytes themselves are a file's.
+- Bar 6's px over 8: a count CANNOT read them (colour needs a drawing of a file). It can read an UPPER count: the px where a
+  triangle with a moved corner is our front before or after, inside and outside b4's px boxes.
+- Bar 7, the rows on both drawers, the long suite: CANNOT; they read a drawing of a file in the page.
+
+Job 1237: rule_n_at_a_share_other_bars_in_memory.py (a new file; rule_n_other_bars_in_memory.py is not changed), on the standing
+raw film, rule N at 0.8 held to 3.24 mm as float32 holds it. The tool stops if its float32 moves are not job 1236's line to the
+last bit.
+
+Forecast, before the count:
+- STEP 2: 152 points' z differ from rest; 0 points' x or y; the list's least and greatest that would change: 0.
+- STEP 3: px where a moved triangle is our front, outside b4's boxes: 0 at 26.3 and 0 at 13.3. (Less sure: the boxes were
+  laid for rule H's triangles at three quarters.)
+- STEP 4: values that differ outside the brows: 0 in both readers; the moved rows handed 1 time in each.
+If any of these reads otherwise I say it red first. Whatever it reads: nothing is built, no film byte changes, nothing is
+named, offered or placed.
