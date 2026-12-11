@@ -3219,6 +3219,165 @@ FORECAST if built so (nothing run; every line RECKONED):
 
 Built: nothing (B6352 (5): nothing on this until the second form is read; and there is no second form).
 
+## 47. B6365: THE HOLD AT keysHandOver's END BESIDE THE HOLD AS DRAWN (THE MOVE IS MADE AFTER keysHandOver); FORMS (i) AND (ii) ON PAPER, NEITHER BUILT (written Dec 11, 2026)
+
+Scratch. Nothing here is named, offered or laid; no bar is moved or reworded; no row is skipped or pinned; no form is built. man.ts is not touched.
+The second form by turns is CLOSED NOT MET with nothing built (STATED, the lead's B6365 (1)).
+
+### 47.1 The read (B6365 (3)). Words and forecast first: c1fecd89, kit/notes/sal2/WORDS.b6365-3-print-read.md, stamped 11:19 AM MT
+
+On 6a6963ec with keysend.ts of 7ed25e2f and trial 3e8aa419's keys.ts with a print (keysHandOver wrapped; 30 lines, print-in-keys.diff) laid in the
+working tree alone; the scratch sums' test with 6 lines more; rough; one run a night. MEASURED, 11:19 AM MT, 17 s and 20 s, disk 1,582 MB before,
+low 1,568, 1,582 after; the print taken out by the checkout, the tree at rest on ff16c96a with status 0.
+
+| night | age | weight | passes | BASE from AIM, mm | END from AIM, mm | DRAWN less END: x, y (up), z mm | DRAWN from END, mm | DRAWN over the AIM (y), mm |
+|---|---|---|---|---|---|---|---|---|
+| 21 | 0 | no call of keysHandOver | | | | | | |
+| 21 | 4 | 0.3520 | 0 | 0.0 | 0.0 | +0.0, +0.0, +0.0 | 0.0 | +0.0 |
+| 21 | 8 | 0.8960 | 0 | 0.1 | 0.1 | +0.0, +0.0, +0.0 | 0.0 | -0.0 |
+| 21 | 12 | 1.0000 | 1 | 0.2 | 0.9 | +0.0, +0.0, +0.0 | 0.0 | -0.1 |
+| 21 | 16 | 1.0000 | 0 | 0.1 | 0.1 | +0.0, +0.0, +0.0 | 0.0 | -0.0 |
+| 21 | 20 | 1.0000 | 1 | 0.1 | 0.4 | +0.0, +0.0, +0.0 | 0.0 | -0.1 |
+| 21 | 24 | 1.0000 | 1 | 0.0 | 0.6 | +5.4, +29.2, +12.7 | 32.3 | +29.1 |
+| 21 | 28 | 1.0000 | 1 | 0.0 | 0.4 | +7.5, +40.5, +16.7 | 44.4 | +40.4 |
+| 21 | 32 | 1.0000 | 1 | 0.0 | 0.5 | +7.0, +35.8, +15.0 | 39.5 | +35.8 |
+| 21 | 36 | 1.0000 | 1 | 0.0 | 0.5 | +5.6, +24.0, +10.4 | 26.7 | +23.9 |
+| 21 | 40 | 1.0000 | 1 | 0.0 | 0.1 | +2.8, +10.9, +4.4 | 12.1 | +10.9 |
+| 21 | 44 | 1.0000 | 1 | 0.1 | 0.5 | +4.0, +14.3, +5.6 | 15.9 | +14.2 |
+| 21 | 48 | 1.0000 | 0 | 0.0 | 0.0 | +4.2, +10.8, +5.0 | 12.6 | +10.8 |
+| 21 | 52 | 1.0000 | 0 | 0.0 | 0.0 | +9.4, +21.3, +11.9 | 26.2 | +21.3 |
+| 21 | 56 | 1.0000 | 0 | 0.0 | 0.0 | +11.9, +25.8, +15.2 | 32.3 | +25.8 |
+| 21 | 60 | 1.0000 | 0 | 0.0 | 0.0 | +5.9, +13.8, +8.3 | 17.2 | +13.8 |
+| 21 | 64 | 1.0000 | 0 | 0.0 | 0.0 | +0.0, +0.0, +0.0 | 0.0 | +0.0 |
+| 21 | 68 | 1.0000 | 0 | 0.0 | 0.0 | +0.0, +0.0, +0.0 | 0.0 | +0.0 |
+| 21 | 72 | 1.0000 | 0 | 0.0 | 0.0 | +0.0, +0.0, +0.0 | 0.0 | +0.0 |
+| 21 | 76 | 0.8960 | 0 | 0.1 | 0.1 | +0.0, +0.0, +0.0 | 0.0 | -0.0 |
+| 21 | 80 | 0.3520 | 0 | 0.1 | 0.1 | +0.0, +0.0, +0.0 | 0.0 | -0.1 |
+| 21 | 84 | no call of keysHandOver | | | | | | |
+| 13 | 0 | no call of keysHandOver | | | | | | |
+| 13 | 4 | 0.3520 | 0 | 0.1 | 0.1 | +0.0, +0.0, +0.0 | 0.0 | -0.0 |
+| 13 | 8 | 0.8960 | 0 | 0.0 | 0.0 | +0.0, +0.0, +0.0 | 0.0 | -0.0 |
+| 13 | 12 | 1.0000 | 1 | 0.0 | 0.3 | +0.0, +0.0, +0.0 | 0.0 | -0.0 |
+| 13 | 16 | 1.0000 | 0 | 0.0 | 0.0 | +0.0, +0.0, +0.0 | 0.0 | +0.0 |
+| 13 | 20 | 1.0000 | 1 | 0.0 | 0.0 | +0.0, +0.0, +0.0 | 0.0 | +0.0 |
+| 13 | 24 | 1.0000 | 1 | 0.0 | 0.0 | +3.3, +18.7, +5.9 | 19.9 | +18.7 |
+| 13 | 28 | 1.0000 | 3 | 0.0 | 0.0 | +5.0, +28.2, +8.7 | 29.9 | +28.2 |
+| 13 | 32 | 1.0000 | 1 | 0.0 | 0.0 | +4.6, +24.7, +7.8 | 26.3 | +24.7 |
+| 13 | 36 | 1.0000 | 1 | 0.0 | 0.0 | +3.3, +15.9, +5.3 | 17.1 | +15.9 |
+| 13 | 40 | 1.0000 | 1 | 0.0 | 0.0 | +1.9, +7.6, +2.8 | 8.3 | +7.6 |
+| 13 | 44 | 1.0000 | 1 | 0.0 | 0.4 | +3.0, +11.2, +4.0 | 12.3 | +11.1 |
+| 13 | 48 | 1.0000 | 0 | 0.0 | 0.0 | +4.0, +10.7, +4.8 | 12.4 | +10.7 |
+| 13 | 52 | 1.0000 | 0 | 0.0 | 0.0 | +9.2, +21.3, +11.7 | 26.0 | +21.3 |
+| 13 | 56 | 1.0000 | 0 | 0.0 | 0.0 | +11.7, +25.8, +15.1 | 32.1 | +25.8 |
+| 13 | 60 | 1.0000 | 0 | 0.0 | 0.0 | +6.5, +15.3, +9.2 | 19.0 | +15.3 |
+| 13 | 64 | 1.0000 | 0 | 0.0 | 0.0 | +0.0, +0.0, +0.0 | 0.0 | +0.0 |
+| 13 | 68 | 1.0000 | 0 | 0.0 | 0.0 | +0.0, +0.0, +0.0 | 0.0 | +0.0 |
+| 13 | 72 | 1.0000 | 0 | 0.0 | 0.0 | +0.0, +0.0, +0.0 | 0.0 | +0.0 |
+| 13 | 76 | 0.8960 | 0 | 0.0 | 0.0 | +0.0, +0.0, +0.0 | 0.0 | -0.0 |
+| 13 | 80 | 0.3520 | 0 | 0.1 | 0.1 | +0.0, +0.0, +0.0 | 0.0 | -0.0 |
+| 13 | 84 | no call of keysHandOver | | | | | | |
+
+- MEASURED: when keysHandOver is done the hold stands on its aim: within 0.9 mm on every fourth age of both nights (0.9 at age 12 and 0.6 at
+  age 24 on night 21; 0.5 or less on all others). Before the floor's passes it stands within 0.2 mm.
+- MEASURED: the hold as drawn stands above that by up to 44.4 mm (night 21, the touch: +40.5 up, +16.7 in z, +7.5 in x) and 32.1 mm (night 13,
+  age 56). On every age it is up, toward +z and +x together. On ages 4 to 20 and 64 to 80 it is 0.0.
+- So THE MOVE IS MADE AFTER keysHandOver, between man.ts line 2378 and the drawing's end. That it is `liftBlendClearance(servePlan.side)` at
+  line 2387 stays a reading BY FILES: it is the one call on the right arm between keysHandOver and the serve's end; calls of the same lift and of
+  the wrist's guard stand further down (2482 to 2635) in branches I have not read. Which line: UNKNOWN without a print in man.ts.
+- Forecast 1 (END within 0.5 mm of the AIM on ages 12 to 72) FELL on night 21 at two ages (0.9, 0.6 mm). Forecast 2 (BASE within 0.5) HELD.
+  Forecast 3: the touch on night 21 +40.5 mm up (39 to 42: HELD for the height; "nearly all of it up" FELL: 16.7 mm of it is in z); age 24
+  +29.2 mm (41 to 44: FELL; I took the aim at age 24 as 8 mm over the keys, and it is on the way in, higher). Forecast 4: night 13's touch +28.2
+  (27 to 29.5: HELD); the gap at age 44 larger than at age 40 by 3.6 mm (6 to 9: FELL). Forecast 5 (passes 1 or more where the hold moved)
+  HELD. Forecast 6 (the other case) did not come. Runs 17 and 20 s (17 to 25); low 1,568.
+
+### 47.2 The lift after keysHandOver, today beside the floor
+
+| night | age | today: DRAWN over the AIM, mm | floor: DRAWN over the AIM, mm | floor less today | today: joint over felt, mm (out, mm) | floor: joint over felt | today: wrist side bend, deg | floor | today: wrist flex, deg | floor |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 21 | 12 | -0.2 | -0.1 | +0.1 | -34.1 (581.8) | 67.9 | 10.85 | -15.00 | 45.00 | 37.53 |
+| 21 | 16 | -0.0 | -0.0 | +0.0 | 78.2 (524.6) | 78.2 | -15.00 | -15.00 | 29.15 | 29.15 |
+| 21 | 20 | +0.0 | -0.1 | -0.1 | -4.8 (443.2) | 61.7 | -15.00 | -15.00 | 34.26 | 23.26 |
+| 21 | 24 | +14.1 | +29.1 | +15.1 | -42.6 (374.9) | 73.9 | -7.63 | -15.00 | 31.29 | 15.28 |
+| 21 | 28 | +26.7 | +40.4 | +13.7 | -30.9 (352.9) | 76.4 | -7.92 | -15.00 | 25.75 | 11.22 |
+| 21 | 32 | +21.9 | +35.8 | +13.9 | -27.2 (376.9) | 74.8 | -11.18 | -15.00 | 26.74 | 12.58 |
+| 21 | 36 | +13.2 | +23.9 | +10.7 | -10.4 (439.3) | 69.0 | -15.00 | -15.00 | 27.70 | 15.89 |
+| 21 | 40 | +8.8 | +10.9 | +2.1 | 37.9 (528.3) | 59.4 | -15.00 | -15.00 | 21.88 | 18.28 |
+| 21 | 44 | +5.1 | +14.2 | +9.1 | -9.7 (601.3) | 63.0 | -15.00 | -15.00 | 30.89 | 19.72 |
+| 21 | 48 | +10.8 | +10.8 | +0.0 | -4.1 (680.2) | -4.1 | -15.00 | -15.00 | 24.33 | 24.33 |
+| 21 | 52 | +21.3 | +21.3 | +0.0 | 3.3 (734.1) | 3.3 | -8.76 | -8.76 | 17.41 | 17.41 |
+| 21 | 56 | +25.8 | +25.8 | +0.0 | 5.1 (753.2) | 5.1 | -7.35 | -7.35 | 15.18 | 15.18 |
+| 21 | 60 | +13.8 | +13.8 | +0.0 | 3.9 (763.8) | 3.9 | -4.66 | -4.66 | 17.78 | 17.78 |
+| 21 | 64 | +0.0 | +0.0 | +0.0 | 0.9 (774.1) | 0.9 | 3.14 | 3.14 | 24.36 | 24.36 |
+| 13 | 12 | +0.0 | -0.0 | -0.0 | -26.5 (608.9) | 53.8 | 12.03 | -15.00 | 42.47 | 33.29 |
+| 13 | 16 | +0.0 | +0.0 | +0.0 | 94.2 (542.7) | 94.2 | -15.00 | -15.00 | 20.30 | 20.30 |
+| 13 | 20 | +0.0 | +0.0 | +0.0 | 53.8 (464.7) | 55.1 | -15.00 | -15.00 | 18.98 | 18.78 |
+| 13 | 24 | +18.0 | +18.7 | +0.7 | 57.8 (402.1) | 62.5 | -15.00 | -15.00 | 9.88 | 9.27 |
+| 13 | 28 | +28.2 | +28.2 | -0.0 | 66.1 (375.3) | 66.4 | -14.27 | -14.70 | 5.01 | 5.05 |
+| 13 | 32 | +23.8 | +24.7 | +0.9 | 59.1 (397.8) | 64.9 | -15.00 | -15.00 | 8.08 | 7.30 |
+| 13 | 36 | +14.8 | +15.9 | +1.1 | 52.3 (455.1) | 61.0 | -15.00 | -15.00 | 13.53 | 12.22 |
+| 13 | 40 | +7.5 | +7.6 | +0.0 | 56.5 (533.1) | 57.0 | -15.00 | -15.00 | 16.46 | 16.35 |
+| 13 | 44 | +3.5 | +11.1 | +7.6 | -2.7 (606.3) | 58.0 | -15.00 | -15.00 | 27.83 | 18.53 |
+| 13 | 48 | +10.7 | +10.7 | +0.0 | -4.6 (681.0) | -4.6 | -14.44 | -14.44 | 24.17 | 24.17 |
+| 13 | 52 | +21.3 | +21.3 | +0.0 | 0.9 (733.8) | 0.9 | -8.96 | -8.96 | 18.10 | 18.10 |
+| 13 | 56 | +25.8 | +25.8 | +0.0 | 3.0 (753.1) | 3.0 | -7.48 | -7.48 | 15.78 | 15.78 |
+| 13 | 60 | +15.3 | +15.3 | +0.0 | 2.0 (763.3) | 2.0 | -4.78 | -4.78 | 17.88 | 17.88 |
+| 13 | 64 | +0.0 | +0.0 | +0.0 | -1.4 (778.3) | -1.4 | 2.95 | 2.95 | 23.38 | 23.38 |
+
+- The lift is there TODAY: +26.7 mm at night 21's touch and +28.2 mm at night 13's, and +10.7 to +25.8 mm on the carry and the let go (ages 48
+  to 60) on both nights, where the floor does not run (0 passes). The floor adds to it where it runs: +13.7 mm at night 21's touch, +15.1 at age
+  24, +9.1 at age 44; +7.6 at night 13's age 44; 0.0 to +1.1 on night 13's ages 24 to 40.
+- Today's joint on night 21 stands under the felt on ages 20 to 36 (-4.8, -42.6, -30.9, -27.2, -10.4 mm; 353 to 443 mm out) and at age 12
+  (-34.1 at 581.8 out). The wrist's side bend is at its stop (-15.0 deg, toward the thumb: WRIST_LIMITS.radialMaxDeg 15, built/wrist.ts 25) today
+  already on ages 16, 20 and 36 to 48 of night 21 and on ages 16 to 44 of night 13 (-14.3 at its touch; -14.4 at age 48).
+- The hand's lowest skin today on ages 24 to 40: 6.8 to 8.6 mm over the felt (night 21), 6.9 to 8.7 (night 13). The arm's lowest skin inside the
+  edge on night 13, ages 20 to 40: 2.9 to 8.0 mm OVER the felt today (0 points under); on night 21 today 48.3 to 82.8 mm under on ages 24 to 36
+  (30 to 91 points), on the floor 19.7 to 25.9 mm over (0 points).
+
+### 47.3 B6365 (4): forms (i) and (ii), ON PAPER ONLY, each with its bars in words and its forecast. NEITHER IS BUILT. Every line below is RECKONED
+
+The bars, as the lead set them for a second form (B6352 (4)), all on the 12 nights, rough: row (i) green on 12; skin 0 on ages 0 to 47 on 12; the
+hold within 0.5 mm of today's on every tick and the touch within 0.5 mm of today's on every night; row (h)'s largest step no greater than
+today's on each night; no test green today red on the form; tsc exit 0. Skin on ages 48 to 63 written beside as today's fault.
+
+FORM (i): the floor's swivel made smaller on the ages where the wrist stands at its stop. In `floorElbow` of the trial (keys.ts alone): the
+swivel is cut so far that the hand, levelled again, asks no more side bend than the guard gives; where the wrist is at its stop already, no swivel.
+- The hold: within 1.0 mm of today's on every fourth age on all twelve nights (0.5 mm not forecast: a part-swivel that ends on the stop may tip
+  the fingers by a little). The touch within 0.5 mm of today's on every night.
+- Row (i): RED on night 21. Today's wrist is at its stop on ages 20 and 36 there, so no swivel and the joint stays -4.8 and -10.4 mm under;
+  on ages 24 to 32 the wrist has 3.8 to 7.4 deg of room where the floor used all of it and more, so the joint rises a share of the 100 mm and
+  stays under. About 20 ticks red on night 21 (24 today). Nights 26 and 28 (red at age 12 alone today): UNKNOWN; at age 12 the wrist has room
+  on nights 21 and 13 (+10.9 and +12.0 deg today), so likely green.
+- The elbow's largest step (row (h)): over today's on 5 to 8 nights, by up to 89 mm. The trial's largest step is at age 12 on night 13 and at age 4 on night 7 (section 45; the
+  other nights' ages are in its table), where the floor comes in between two whole steps and the wrist has room, so the cut does not touch it.
+- Skin on ages 0 to 47: under the felt on night 21 on ages 24 to 36, as today (30 to 91 points, 48 to 83 mm under), because the joint stays low.
+- Skin on the way home, ages 48 to 63: as today, 34.4 to 37.7 mm under; the floor does not run there.
+- The hold down toward 8 mm over the keys: NO. It can take off only what the floor added.
+- By its own forecast it fails three bars (row (i), row (h), skin on ages 0 to 47). I do not ask to build it.
+
+FORM (ii): after the floor the hand is levelled by the points the lift looks at (the fingers' tips 35 mm along the last bones, the hand's and
+fingers' bones) and not by the knuckles: the hand is turned about the hold, inside the guard's limits, until each of those points stands 2 mm
+over the felt with the hold on its aim; then the arm's two bones bring the hold onto the aim. The lift after it then finds nothing to lift.
+keys.ts alone (the points are the hand's own children).
+- The hold: NOT within 0.5 mm of today's, by its purpose: where it works the hold comes DOWN by today's lift, 26.7 and 28.2 mm at the touch on
+  nights 21 and 13. So the bar "within 0.5 mm of today's" cannot be laid on it; its bar would be row (c)'s own 30 mm at the touch.
+- Whether it works at all is UNKNOWN: the wrist's side bend is at its stop on the ages in question, so the only turn left to the wrist is its
+  flex (5.0 to 34.3 deg used of 45 today). If the lowest point lies ahead of the hold, flex can raise it (about 20 deg for 32 mm at 95 mm); if
+  it lies to the side, flex cannot. Which point is lowest and where it lies from the hold: NOT READ.
+- The skin: with the hold 27 mm lower the hand's lowest skin (6.8 to 8.7 mm over the felt today) and on night 13 the arm's (2.9 to 8.0 mm over)
+  come to the felt or under it unless the turn carries them up: forecast 0 to 20 mm under on ages 24 to 36, on both nights. So "skin 0 on ages
+  0 to 47" is not forecast MET. This is section 5's sum again: the hold stands about 32 mm over the hand's lowest skin; at the 12 mm over the
+  felt keys.ts asks, skin would stand about 20 mm under.
+- The hold down toward 8 mm over the keys: (ii) is the only one of the two that moves it that way, and I forecast 5 to 15 mm of the 27, not
+  the whole: to 20 to 30 mm over the keys, with skin at the felt. To 8 mm: NO, not with the hand's skin over the felt.
+- Row (i): green on 12, as the trial (the floor is unchanged). The elbow's largest step: as the trial, over today's on eight nights by 23 to 89
+  mm: that bar NOT MET by forecast. Skin on ages 48 to 63: as today.
+- By its own forecast it fails the bar of row (h), cannot be laid on the bar of the hold, and its skin is unsure. I do not ask to build it.
+
+WHAT I WOULD READ NEXT, before any form (not run; it needs words and a forecast first): at keysHandOver's end, on nights 21 and 13, today's
+keys.ts and the floor's, the lowest of the lift's own points: its name, how far under felt + 2 mm it stands, and where it lies from the hold
+(ahead or aside). That says which turn of the hand could clear it and whether (ii) can work; a print in keys.ts alone, two runs a night.
+And one thing no form of mine reaches: row (h)'s step at age 12, which comes with ANY floor that begins between two whole steps.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -3366,3 +3525,11 @@ lift after keysHandOver (liftBlendClearance, man.ts 2387), not measured, man.ts 
 (6a6963ec as it stands, rough: 3 ticks over 30 mm, the furthest 37.8 mm, 42.7 mm at the touch); TAKING THE TOUCH AND THE LET GO FROM THE ACTION'S
 OWN MARKS IS NOT keys.ts ALONE: keys.ts and lines 191, 192, 194 of src/scenes/sal/built/handsteps.ts; on paper, forecast written, not built.
 Row (i) is green on nights 3 and 7 alone on the branch of record. UNKNOWN: which line lifts the hold; film; seeds after 30.
+
+ADDED Dec 11 (section 47, B6365): THE READ OF THE HOLD AT keysHandOver's END (a print laid in the working tree alone, nights 21 and 13, rough):
+THE HOLD STANDS ON ITS AIM WHEN keysHandOver IS DONE (within 0.9 mm) AND IS DRAWN UP TO 44.4 mm FROM THERE (night 21, the touch: +40.5 mm up),
+so THE MOVE IS MADE AFTER keysHandOver; that it is the lift at man.ts 2387 is by files, which line UNKNOWN. THE LIFT IS TODAY'S TOO (+26.7 and
++28.2 mm at the touch on nights 21 and 13); the floor adds up to 15.1 mm on night 21. Four of my forecasts' lines fell. FORMS (i) AND (ii) ON
+PAPER, NEITHER BUILT: (i), the swivel cut where the wrist is at its stop, is forecast to leave row (i) RED on night 21 and row (h) over today's;
+(ii), the hand levelled by the lift's own points, moves the hold down on purpose (so "within 0.5 mm of today's" cannot be laid on it), is the
+only one that goes toward the 8 mm keys.ts asks, by a forecast 5 to 15 mm of 27, and not to 8 mm with skin over the felt. Next read named, not run.
