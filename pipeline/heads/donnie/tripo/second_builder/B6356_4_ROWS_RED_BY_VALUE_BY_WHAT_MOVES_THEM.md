@@ -582,3 +582,36 @@ by the first holding. Of the 9 left: the rough's two discs (film
 passes; the rough's ball's point colours), the mustache's one tip
 (rough, at the laugh), and 6 rows at the rough's hair's front edge
 (the rough hairline is NOT MET; x5 stands on scratch).
+
+### The page's 24 rows, by the row's note and its record (11:56 AM MT)
+
+The group stands as first held. Why the rough holds 14 red rows of
+"the body is drawn before no px of the chin's skin" (B2103 (4))
+and film none: STATED by the row's note (shapes.test.mjs lines 1102
+to 1114), "On film the bar is on the body's skin (its own draw,
+donnie_skin) and the count against every draw of the body is
+printed beside it; on rough the body is one draw and the bar is on
+it."
+
+STATED by the first builder's record
+`chin_before_the_body_on_the_page.json` of the standing pair, read
+by hand (film on the page's tree 3ee7ed375, rough on b08c75562):
+
+| Pose, 26.3 handed to the camera | Film, the body's skin (the bar) | Film, every draw of the body (no bar) | Rough, the one draw (the bar) |
+| --- | --- | --- | --- |
+| The frame's own pitch, widest speech | 0 | 771 | 821 |
+| The look at his cards, widest speech | 0 | 757 | 806 |
+| Held on the player, widest speech | 0 | 789 | 800 |
+| The largest downward pitch, widest speech | 0 | 1,139 | 1,177 |
+| The largest downward pitch, the laugh | 0 | 68 | 34 |
+
+On film those px are the jacket's body, its rib, the zipper and the
+tee by draw. So the two tiers read alike against every draw of the
+body; the rough's rows are red because its bar takes in the
+clothes. Whether the px are the head's pitch, the jaw's drop or the
+jacket's place is not told by this record (UNKNOWN). The page's
+files are not mine to mend.
+
+The mouth's piece's 14 rows: not read past their names and the
+first lines of their notes; 7 of the 14 name "the mouth's piece" in
+the row's own name. Their group is left as first held.
