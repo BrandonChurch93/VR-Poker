@@ -2281,6 +2281,59 @@ UNKNOWN: an eye from which the hand does not stand before the elbow at this tick
 | src/scenes/sal/built/serve.ts | `git log 6a6963ec -- <file>`: 17 commits, every one authored Brandon Church (the one author of every commit by the rules); added by f53e69ba, Dec 05, "Sal: WIP serve (taking_payment, reaching_under, sliding) + 5 B368 tests"; last 2b803ae4, Dec 08, "Sal: he leans up to 27 degrees to reach the thing at a take-off's touch (B3765 (i), B3795 (1))". Subjects: "Sal" 5, "Sal's take-off" 4, "Sal's serve" 3, "sal serve" 2, "sal" 2, "sal(serve)" 1. So by subject it is Sal's scene's file, the serve's and the take-off's | which builder's hand wrote which commit: UNKNOWN from git (one author). STATED by rulings: not mine to change (B6021, B6210 (6)) |
 | src/scenes/table/draw.ts, line 1439: `kindShape = (kindName) => "every " + kindName`, "the one shape that draws every thing of a kind"; the root "the game" is named at src/capture/gamescene.ts 55 | `git grep` finds the drawn names "every stack" and "every roll" made here alone; `git log 6a6963ec -- src/scenes/table/draw.ts`: 83 commits; added by 7a928df2, Dec 02, "Table unit: money, what the hands and the game ask of the table, setting the table, the system"; subjects begin "Table" or "table" on 49 of 83. So the stacks and rolls are drawn by the table's file, under src/scenes/table/ | which builder by name: UNKNOWN from git. STATED: I touch no table file (B6013/B6017) |
 
+## 40. B6245 (5): THE ROLL'S READ, TAKEN UP: the hand against his own money on the way home, today and with W1-A (written 7:45 AM MT Dec 11). Scratch; no row written or turned, nothing named, no trial opened
+
+Words and forecast pushed before the first run: 838a3ee2 (kit/notes/sal2/WORDS.b6245-5-roll-way-home-read.md).
+MEASURED: twelve runs of `PL_W=<0|1> PL_SEED=<n> PL_TIER=<tier> npx vitest run tests/zz.b6194.w.test.ts --project unit` by the
+runner scratch/b6194/b6194.w.sh, one process at a time, 7:39:01 to 7:43:21 AM, on the join as it stands (6a6963ec + keysend.ts
+of 7ed25e2f) with one hook laid in man.ts in the working tree alone (man.hooks.w.py), all put back; twelve exits 0, 1 test
+passed each; disk 1,599 MB before, 1,600 after, low 1,585 on every run. Prints: kit/notes/sal2/prints/b6245/w/w.w<0|1>.<tier>.seed<n>.txt;
+table rollsum.md (rollsum.py).
+w 0 = today. w 1 = W1-A of section 6.3: after the let go (ages 57 to 83) the hold's flat share of its way home begins two
+whole steps later; its height by age is today's; the lean summed again on the new place. In the test's own function alone.
+
+### 40.0 Misses first
+1. Line 10 ("the hand's points inside another man's money: 0"): MISSED, and by my own slip: section 6.1 has them since Dec 10
+   and I forecast as if it did not. Read again, the same numbers: night 12 stack.Vince.7 62 point-ticks (ages 24 to 32, deepest
+   2.9 mm) and stack.You.19 12 (24 to 26); night 3 stack.Donnie.3 26 (24 to 25, 3.0); night 7 stack.Sal.20 40 and stack.You.3 4
+   (24 to 27, 2.1 and 1.0). Film 12: 114 and 27. They are the pot at the touch, not the way home; w 1 does not change them.
+2. Line 6 (film, w 1: "after 56 still inside to an age of 58 to 66"): MISSED. After age 56 no point is inside on film 11 or 12.
+   I had the hand standing in the roll from age 48 to 67; it is inside at ages 48 to 51 and again at 64 to 67 (8 ticks), not
+   between.
+3. Line 4 (bone-ticks under the top of his own money, w 0, more than 0 on rough 11 and 12): MISSED on night 12 (0; night 11: 4).
+4. Line 11 (time): MISSED. Film runs took 17 to 23 s (forecast 60 to 240), rough 15 to 31 s (forecast 25 to 70).
+5. Line 3 held only by the letter: night 7's own stack.You.5 (4 point-ticks, ages 4 to 7, 0.3 mm) is on the way in; on the
+   way home nights 3 and 7 have no point in his own money in either form.
+Lines 1, 2, 5, 7, 8, 9 held.
+
+### 40.1 The read
+| run | form | his own money: point-ticks, ages, deepest | bone-ticks under its top | hold's largest whole step 56 to 84 | elbow's whole steps over 60, 56 to 84 (largest) | least room to his own money at the printed ages 60 to 72 |
+|---|---|---|---|---|---|---|
+| rough 11 | w 0 | roll.Sal.0 16, ages 64 to 67, 7.6 mm | 4 | 52.6 | 3 (121.8) | inside 7.6 at 64 |
+| rough 11 | w 1 | none | 0 | 50.2 | 3 (130.9) | 7.8 mm at 60 |
+| rough 12 | w 0 | roll.Sal.0 8, ages 64 to 67, 6.2 | 0 | 60.3 | 4 (216.4) | inside 6.2 at 64 |
+| rough 12 | w 1 | none | 0 | 55.7 | 3 (213.1) | 9.4 at 60 |
+| film 11 | w 0 | roll.Sal.0 72, ages 48 to 51 and 64 to 67, 10.7 | 4 | 52.6 | 3 (121.8) | inside 10.7 at 64 |
+| film 11 | w 1 | roll.Sal.0 12, ages 48 to 51, 3.1 | 0 | 50.2 | 3 (130.9) | 7.1 at 60 |
+| film 12 | w 0 | roll.Sal.0 56, ages 48 to 51 and 64 to 67, 6.6 | 0 | 60.3 | 4 (216.4) | inside 6.6 at 64 |
+| film 12 | w 1 | roll.Sal.0 12, ages 48 to 51, 5.5 | 0 | 55.7 | 3 (213.1) | 7.8 at 60 |
+| rough 3 | w 0 / w 1 | none / none (way home) | 0 / 0 | 51.8 / 49.9 | 3 (113.5) / 3 (125.5) | 21.6 at 68 / 33.9 at 72 |
+| rough 7 | w 0 / w 1 | stack.You.5 4, ages 4 to 7, 0.3 (way in), both forms | 0 / 0 | 50.9 / 49.7 | 3 (104.9) / 3 (120.2) | 22.8 at 68 / 36.2 at 72 |
+The steps are read from H and E at every fourth age. Ages 0 to 56 are the same in both forms on all six runs (H, E and the
+money at every fourth age, to the print's last figure). The arm's skin under the felt at age 60: 51, 50, 110, 106, 51, 53
+today; 49, 48, 104, 100, 49, 51 under w 1; none from age 64 on in either form.
+
+### 40.2 What it says, and what it does not
+MEASURED, on scratch: with the flat share of the way home begun two whole steps later, no drawn point of his hand is inside
+his own money after the let go on nights 11 and 12, rough and film (today 16 and 8 point-ticks rough, 60 and 44 film, at ages
+64 to 67), and no bone is under its top. The hold's largest whole step falls on every run (night 12: 60.3 today, over the 60
+mm rule's figure, to 55.7). The elbow's steps over 60 are 3 on every run (today 3, 4, 3, 4, 3, 3); its largest step grows on
+nights 3, 7 and 11 by 9.1 to 15.3 mm and falls 3.3 on night 12. Row (h) stays NOT MET either way.
+NOT TOUCHED by w 1: the film's points inside the roll on the carry (ages 48 to 51: 12 point-ticks on film 11 and 12, 3.1 and
+5.5 mm), as section 6.3 said; the other men's piles at the touch (6.1); night 7's own stack on the way in.
+UNKNOWN: row (i) under w 1; rows (f), (g), (j) as the tests would read them (this read prints, it runs no row); the ticks'
+sound and the keys' drop; other nights. NOT BUILT: W1-A in keys.ts, on any branch. No trial opened (B6194, B6211).
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -2362,3 +2415,9 @@ ADDED Dec 11 (section 39): TWO PLAIN FILM STILLS OF THE WAY IN (night 7 age 8; t
 own right hand stands before the elbow in both. Three forecast lines of the second still missed. BY GIT LOG: serve.ts is Sal's
 scene's (serve and take-off; the builder's hand UNKNOWN); the stacks and rolls are drawn by src/scenes/table/draw.ts (the
 table's). NOT DRAWN: any other eye, age or night.
+
+ADDED Dec 11 (section 40): THE ROLL'S READ, TAKEN UP ON SCRATCH (B6245 (5)): with the way home's flat share begun two whole
+steps later (W1-A, in the test's own function), no point of his hand is inside his own money after the let go on nights 11 and
+12, rough and film (today 16, 8, 60, 44 point-ticks at ages 64 to 67); the hold's largest step falls (night 12: 60.3 to 55.7);
+the elbow's largest step grows 9.1 to 15.3 mm on nights 3, 7, 11. NOT TOUCHED by it: the film's ages 48 to 51 on the carry; the
+other men's piles at the touch. NOT BUILT: W1-A in keys.ts. UNKNOWN: row (i) under it.
