@@ -63,3 +63,26 @@ C. B6207 (6)
 D. WHAT ONE PRINT WOULD TELL (on paper only; no draw is opened or asked)
  The lip's rows y by y in the band's 35 columns: Lum as lit, the paint alone, the parts' code. That says whether the light lies
  in the top rows or the lower ones, and whether the px are all skin.
+
+PUT RIGHT AND ADDED, 6:20:24 AM MT Dec 11 (clock read), by reads at rest (sed -n '1040,1075p' of the test; grep on the log;
+python3 /tmp/l99/c103right.py /tmp/l99/page_c103.film.log, words pushed first, out b6207/c103right.out).
+ MY MISSES, first:
+ M3. Row 15 above is wrong where it says "no sum can be made". The log's own lines hold the count, the mean and the least Lum of
+     each box; I had not read them again before I wrote. Put right below.
+ M4. The "y 115" of Mail 445 item 8 came from lines typed into the shell, not pushed first. The pushed tool prints the same 115.
+ M5. Forecast of c103right missed at 4 of 9 columns: I wrote 80 to 125 for each of the 9 outermost at the right; they stand at
+     73, 95, 113, 121, 104, 115, 126, 134, 136 (x 263 down to 255 of the box). The lowest px (115) and the middle (179.5) held.
+ ROW 15, by the log's own two lines:
+  right corner, box x 906 to 915, y 540 to 545 of the picture (60 px): hollow 38, skin 22. Under Lum 40: hollow 38 (all), skin 2.
+   The 38 at a mean Lum of 21; the box's least 7.5.
+  left corner, box x 759 to 768, y 545 to 550 (60 px): hollow 27, skin 33. Under Lum 40: hollow 27 (all). Mean 25.6; least 15.6.
+  The row counts a px when it is of the mouth's piece on the parts' picture and under Lum 40 as lit (lines 1062 to 1070).
+  So row 15 is inside only if (a) no hollow shows in the boxes: 38 and 27 px now show; or (b) every hollow px there is lit to 40 or
+  over: the means up by at least 19.0 and 14.4, the darkest px by as much as 32.5 and 24.4 if those are hollow (which part the
+  least px is: not printed, UNKNOWN). (a) is the lips' shape at the corners or the piece's ends: the head's, and B5393. (b) is a
+  paint or a lamp on the hollow: a paint trial is shut by B6168 (3), and lamps are not mine. Nothing in my files by sum.
+ ROW 13, narrowed: the row as lit stands on x 133 to 262 of the box; the outline on x 132 to 263. The 9 columns the sum wants
+  turned dark at the right are x 254 to 262: each 16 or 17 px tall, at a mean Lum of 119, 136, 134, 126, 115, 104, 121, 113, 95.
+  The row's rule is Lum over 100 px by px: so those columns stand 0 to 36 Lum over it on their means, x 262 under it already.
+  Px by px is not in the print: UNKNOWN. These px are upper teeth as lit: their light is the lamps' and the teeth's paint, and
+  their place is the ends' shape. Not in my files but for the ends, which B5393 keeps shut.
