@@ -258,7 +258,8 @@ Checks (MEASURED): at frames 833 and 1500 the still with the reading on and the 
    eye square carry both.
 5. The eight end stretches have 38 to 53 of 55 or 56 px facing by 0.60 or more; their last 3 px are 0.661 to 0.873
    and their rims 1.054 to 1.375. The two highest rims (1.375 rough left last, 1.327 rough right first) are the
-   inner ends, where the cuff's own median is lowest (38.6 and near 39 against 49 to 58 elsewhere): the rim is read
+   inner ends, where the cuff's own median is lowest (38.6 and 40.5 against 52.6 to 58.0 on the other four rough
+   stretches): the rim is read
    over the cuff's median, so a dark cuff raises it.
 
 UNKNOWN: frames other than 400, 833 and 1500; the film tier at 833 and 1500 (the bones and the camera are the
