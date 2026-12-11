@@ -100,3 +100,16 @@ BY SUM, from the rest pose (poses.ts 57-62), open hand, balls as the source's, b
 NOT SUMMED: the solid's lag behind the asked way (4 mm allowed for, scripted.ts 700); a hand that does not
 start from rest.
 - SET RIGHT of a line number above: the way kept as drawn where no lift clears is scripted.ts 720, not 721.
+
+## THE WAY IN FOR THE QUARTERS AND THE THREE DARTS, FIRST PLACES, 09:38 MT. BY SUM; NO RUN
+From the rest pose, open hand, 26 ticks, the bow and the lift at their ends and their middle. Least ball
+against the bottle on the first reach (least to most over the draws) | on the reach down:
+- quarters (250, 120), left pinch, way 465 mm: +12.8 to +14.8 (thumb's tip) | +14.8.
+- quarters, right pinch: the wrist in the outline at the end of both.
+- dart at 200, left pinch, way 408 mm: +43.7 | +43.7.   right pinch, 294 mm: +5.0 to +9.5 | +9.5.
+- dart at 220, left pinch: +24.7 | +24.7.   right pinch: a knuckle in the outline.
+- dart at 240, left pinch: +6.0 | +6.0.   right pinch: a knuckle in the outline.
+Controls: the ends agree with the grasp pose's numbers of 9:12 and 9:22 (14.8, 43.7, 24.7, 6.0, 9.5).
+The left hand's way in comes from the side away from the bottle, so its least is at or near its end.
+Where a first reach ends under 14 mm (the left pinch at the dart at 240 and at the flare; the quarters by the
+draw) the read ahead finds no lift that clears and keeps the way as drawn (scripted.ts 718-720).
