@@ -284,3 +284,9 @@ RED BY TURNS, THE ROUGH RELOAD ROW FELL ON THIS HASH (written after my clock rea
  tests/engine.headset in the same turn: 8 of 8, rows A 137.2 s and B 124.7 s green.
  MINE TO SAY: the rough reload row is one of the six rows of the class red by turns that the lead named (B5973 (2), B5983 (2)): not on the list of 33, not a new red off the list, cause UNKNOWN, none called MET. This is its first red reading on 0743e0b4 known to me; on 3d532969 it read red by value on my machine too (above). By B5973 (2) the class holds any lay to main and the third review stop until the lead rules again.
  Count unchanged: 33 against 36, the six of the class beside it.
+ Added after my clock read of 7:26:12 AM MT, STATED by the third reader (high, his clock 7:24:33 AM), his turn 2 on this hash, each file alone, the waiter only beside it:
+  tests/engine.headset 7:08:48 to 7:15:36 AM: 8 of 8; row A 140.1 s, row B 126.2 s.
+  tests/page.b3635-reload 7:15:37 to 7:24:07 AM: 5 rows, 4 passed, 1 failed: B4478 green, B4561 green, ROUGH RELOAD GREEN 4.67 s against 5; the film row red by name, 62.72 s (row 29).
+  The rough reload row on this hash, 9 readings of his: 8 green (4.74, 4.82, 4.80, 4.76, 4.87, 4.75, 4.56, 4.67), 1 red (5.248, turn 1). Headset rows A and B: 9 readings, 9 green. B4478 and B4561: 9 readings, 9 green. None called MET. Why turn 1 read slower: UNKNOWN.
+  His correction: his END's "clock read 7:10 AM" was written, not read; his clock read 7:09:58 AM just after. Turn 3 began 7:24:33 AM.
+ MINE TO SAY: the row stays in the class red by turns, by name; one red and eight green on this hash is a count of readings, not a cause.

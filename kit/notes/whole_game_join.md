@@ -6675,3 +6675,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - STATED by him: 728 files each alone, 6,329 rows; by the standing readings 6,218 passed, 24 failed, 56 expected failures, 31 skipped; the 24 all on the named list.
 - MEASURED by me, file read of his unit_rows.txt against my json: 6,325 rows in both by name; 9 differ in state as first read, each explained by name (2 setup, 2 skipped by that setup, 4 Vince rows not on his machine, the clip row of my disk); failed rows equal by the standing readings, 24 and 24. Print: whole_game_join_tools/third_reader_unit_end.0743e0b4.print.txt.
 - Count 33 against 36. Held.
+
+### Heartbeat, holding (clock read 7:26:12 AM MT, Dec 11; disk 1,929 MB free, MEASURED)
+- STATED by the third reader, 7:24 AM: turn 2, the rough reload row green at 4.67 s; on this hash 8 green and 1 red (5.248 s) in his 9 readings; headset 8 of 8; the film reload row red by name. The row stays in the class red by turns.
+- Tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote (MEASURED). Nothing laid. Count 33 against 36.
