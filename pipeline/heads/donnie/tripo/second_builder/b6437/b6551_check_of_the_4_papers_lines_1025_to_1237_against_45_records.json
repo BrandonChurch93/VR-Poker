@@ -1,0 +1,239 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 1025,
+ "toLine": 1237,
+ "records": 45,
+ "leaves": 986,
+ "least": 100.0,
+ "numbersRead": 159,
+ "foundInARecord": 114,
+ "foundInNone": 45,
+ "notFound": [
+  {
+   "line": 1040,
+   "number": "4,307",
+   "text": "- by sum (tool), at Sal's mean, 14 such targets: 4,307 characters."
+  },
+  {
+   "line": 1042,
+   "number": "48,309",
+   "text": "film ecafd11e: 48,309 B, against the spare 90,224 B:"
+  },
+  {
+   "line": 1043,
+   "number": "41,915",
+   "text": "41,915 B left. J4 held."
+  },
+  {
+   "line": 1062,
+   "number": "970",
+   "text": "- K1: the smile's 4, film, rows resting in the lips' box: 970 to"
+  },
+  {
+   "line": 1063,
+   "number": "2,250",
+   "text": "2,250 (of the laugh's 3,143)."
+  },
+  {
+   "line": 1064,
+   "number": "14,600",
+   "text": "- K2: the speech's 41, film, the lips' box: 14,600 to 29,200"
+  },
+  {
+   "line": 1064,
+   "number": "29,200",
+   "text": "- K2: the speech's 41, film, the lips' box: 14,600 to 29,200"
+  },
+  {
+   "line": 1068,
+   "number": "6,000",
+   "text": "- K4: the speech's 41, rough, the lips' box: 6,000 to 12,000 rows."
+  },
+  {
+   "line": 1068,
+   "number": "12,000",
+   "text": "- K4: the speech's 41, rough, the lips' box: 6,000 to 12,000 rows."
+  },
+  {
+   "line": 1084,
+   "number": "1,165",
+   "text": "| smile's 4 | 6,444; 1,165; 16,310; 5,825 | 2,808; 698; 9,772; 3,490 |"
+  },
+  {
+   "line": 1084,
+   "number": "16,310",
+   "text": "| smile's 4 | 6,444; 1,165; 16,310; 5,825 | 2,808; 698; 9,772; 3,490 |"
+  },
+  {
+   "line": 1084,
+   "number": "5,825",
+   "text": "| smile's 4 | 6,444; 1,165; 16,310; 5,825 | 2,808; 698; 9,772; 3,490 |"
+  },
+  {
+   "line": 1084,
+   "number": "698",
+   "text": "| smile's 4 | 6,444; 1,165; 16,310; 5,825 | 2,808; 698; 9,772; 3,490 |"
+  },
+  {
+   "line": 1084,
+   "number": "9,772",
+   "text": "| smile's 4 | 6,444; 1,165; 16,310; 5,825 | 2,808; 698; 9,772; 3,490 |"
+  },
+  {
+   "line": 1089,
+   "number": "1,165",
+   "text": "Forecast: K1 HELD (1,165). K2 HELD (14,887; 208,418 B over the"
+  },
+  {
+   "line": 1092,
+   "number": "1,245",
+   "text": "over; at 14 B 225,848, over, as forecast; 1,245 rows more than"
+  },
+  {
+   "line": 1095,
+   "number": "13,844",
+   "text": "at Sal's mean, above: 45 targets about 13,844 by a line of"
+  },
+  {
+   "line": 1106,
+   "number": "1024",
+   "text": "1024 * 1024 = 10,485,760 B, held at line 32 for BOTH tiers on"
+  },
+  {
+   "line": 1106,
+   "number": "1024",
+   "text": "1024 * 1024 = 10,485,760 B, held at line 32 for BOTH tiers on"
+  },
+  {
+   "line": 1106,
+   "number": "10,485,760",
+   "text": "1024 * 1024 = 10,485,760 B, held at line 32 for BOTH tiers on"
+  },
+  {
+   "line": 1109,
+   "number": "10,000,000",
+   "text": "10,000,000 B for FILM alone and none for rough. So the rough's"
+  },
+  {
+   "line": 1120,
+   "number": "10,700",
+   "text": "- N2: their rows: 10,573 to 10,700; at 14 B 148,022 to 149,800."
+  },
+  {
+   "line": 1120,
+   "number": "148,022",
+   "text": "- N2: their rows: 10,573 to 10,700; at 14 B 148,022 to 149,800."
+  },
+  {
+   "line": 1120,
+   "number": "149,800",
+   "text": "- N2: their rows: 10,573 to 10,700; at 14 B 148,022 to 149,800."
+  },
+  {
+   "line": 1121,
+   "number": "14,250",
+   "text": "- N3: their JSON words: 14,250 to 17,670 characters."
+  },
+  {
+   "line": 1121,
+   "number": "17,670",
+   "text": "- N3: their JSON words: 14,250 to 17,670 characters."
+  },
+  {
+   "line": 1122,
+   "number": "1,000",
+   "text": "- N4: N2's bytes and N3's characters together within 1,000 B of"
+  },
+  {
+   "line": 1123,
+   "number": "163,456",
+   "text": "163,456 (3,581,080 less 3,417,624, the commit's own numbers)."
+  },
+  {
+   "line": 1136,
+   "number": "10,000,000",
+   "text": "- against 10,000,000 B (the lead's film bar; no bar of the"
+  },
+  {
+   "line": 1137,
+   "number": "1.44",
+   "text": "rough's names it): 6,449,756 B. Floats take 1.44 % of it."
+  },
+  {
+   "line": 1138,
+   "number": "10,485,760",
+   "text": "- against his suite's MAX_BYTES 10,485,760 B (head.test.mjs 16"
+  },
+  {
+   "line": 1139,
+   "number": "6,935,516",
+   "text": "and 32, both tiers, the file in public/assets/men): 6,935,516"
+  },
+  {
+   "line": 1140,
+   "number": "1.33",
+   "text": "B. Floats take 1.33 % of it."
+  },
+  {
+   "line": 1142,
+   "number": "5.54",
+   "text": "5.54 % and 5.16 % of the two. Bytes do not bind on rough by"
+  },
+  {
+   "line": 1142,
+   "number": "5.16",
+   "text": "5.54 % and 5.16 % of the two. Bytes do not bind on rough by"
+  },
+  {
+   "line": 1144,
+   "number": "241",
+   "text": "(shapes.test.mjs 241 to 257) holds its shapes to positions alone."
+  },
+  {
+   "line": 1148,
+   "number": "163,456",
+   "text": "- in 25b800a6, 3,581,080 B; out 4bf0c123, 3,417,624 B: 163,456 B"
+  },
+  {
+   "line": 1149,
+   "number": "4.56",
+   "text": "less (tool's subtraction), 4.56 % of the file before."
+  },
+  {
+   "line": 1160,
+   "number": "163,383",
+   "text": "- together 163,383 B, 73 B short of 163,456 (padding, not"
+  },
+  {
+   "line": 1160,
+   "number": "163,456",
+   "text": "- together 163,383 B, 73 B short of 163,456 (padding, not"
+  },
+  {
+   "line": 1162,
+   "number": "163,456",
+   "text": "So his dropped normals cost 163,456 B: 148,288 B of rows and"
+  },
+  {
+   "line": 1163,
+   "number": "15,168",
+   "text": "about 15,168 B of words and padding. His rows were near the"
+  },
+  {
+   "line": 1168,
+   "number": "132",
+   "text": "Forecasts in all: 132 cells, 41 not held, 2 not judged."
+  },
+  {
+   "line": 1208,
+   "number": "1,874",
+   "text": "- the five hold 1,874 of the 10,573 (17.7 %). L4 FELL: under half;"
+  },
+  {
+   "line": 1208,
+   "number": "17.7",
+   "text": "- the five hold 1,874 of the 10,573 (17.7 %). L4 FELL: under half;"
+  }
+ ]
+}

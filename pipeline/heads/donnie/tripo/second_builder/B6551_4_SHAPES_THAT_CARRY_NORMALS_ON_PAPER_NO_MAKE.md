@@ -1254,3 +1254,34 @@ is it a leaf of one of my b6437 records named b6551_ or b6580_
   from git or from his record outside b6437.
 The tool cannot say whether a found number stands by the right
 words; that stays a reading by eye, not made here.
+
+## The check of this paper's numbers: the read (4:40 PM MT). C1 FELL, C2 held
+
+Tool at 700532846, committed before its run; record b6437/
+b6551_check_of_the_4_papers_lines_1025_to_1237_against_45_
+records.json. Lines 1025 to 1237 of this paper against 45 of my
+records (b6551_, b6580_). Mine alone; no record of his in it.
+- numbers read 159; found in a record 114 (71.7 in 100); found
+  in none 45. C1 FELL: I forecast over 80 in 100.
+- the 45 read by eye, each kind:
+  - 11 are a forecast's own guessed ends (K1, K2, K4, N2, N3,
+    N4), not reads.
+  - 8 are bars or a test's lines or a tally (10,000,000 twice;
+    10,485,760 twice; 1024 twice; line 241; the tally 132).
+  - 26 are sums, differences or shares of mine. Added again now
+    by a line of my own, NOT a committed reader: 44,002 + 4,307
+    = 48,309; 90,224 - 48,309 = 41,915; the smile's 4 (the two
+    mouthSmile and the two cheekSquint shapes) from the laugh's
+    two records by shape: film 1,165 rows by the lips' box,
+    16,310 and 5,825 B; rough 698, 9,772 and 3,490; 16,132 -
+    14,887 = 1,245; 307.64 * 45 = 13,844; 3,581,080 - 3,417,624
+    = 163,456; 148,288 + 15,095 = 163,383; 163,456 - 148,288 =
+    15,168; the shares 1.44, 1.33, 5.54, 5.16, 4.56 %; 377 + 376
+    + 375 + 375 + 371 = 1,874, 17.7 % of 10,573. Each agrees
+    with what the paper writes.
+- C2 held: no number found in none is a count that a record
+  holds under another value.
+What it does not show: that a found number stands by the right
+words (the 799 of 4:38 PM was such a case: right number, a word
+dropped). Not read by eye here.
+Forecasts in all: 157 cells, 49 not held, 2 not judged.
