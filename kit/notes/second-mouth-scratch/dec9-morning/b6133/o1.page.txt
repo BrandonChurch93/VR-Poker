@@ -1,0 +1,12 @@
+THE ROWS OUTSIDE THE PAGE (list line 17), what each reads, by the test's own lines in my run tree at rest (4afd7ee6e). No run. Written 2:57:59 AM MT Dec 11 (clock read).
+O1 scene.men.holds, "lips.measured.json is what is read from his head and body files now" (tests/scene.men.holds.test.ts, lines 51 to 60). MEASURED by reading:
+   it measures the lips from the head file now, asks the record on disk to equal that, and asks the head's sha256 to equal the one in the men's measured file.
+   Its own words: "a new head or a new pose fails here until npm run men:holds is run again". So any new film or rough turns it red until that record is
+   made again. The record and that run are the men's builder's; I do not run men:holds (B2446 (4)).
+O2 ui.portraits, "lists every source file drawn from (head and body) with matching sha256 in portraits.json" (tests/ui.portraits.test.ts, line 93), and
+   join.portraits, "a portrait's sha256 is that of the film head file under public/assets/men/" (tests/join.portraits.test.ts, line 47). MEASURED by reading
+   the rows' names only. Not run on this pair: UNKNOWN until read. A forecast by their names: red on any new film until the portraits are drawn again.
+O3 scene.donnie.mouth-inside's rough row A: mine, list line 6. RED on bcbbbe7c, 16 columns. No mend of it is open.
+O4 So O1 and O2 are not rows a mend of the mouth can close. They read the head file's own sha256 against a record. They close only when their owners make
+   the records again on the pair that is laid, which is after a laying and not before it. B6133 (3) waits for the outside rows to close before a sheet:
+   as they read, O1 and O2 cannot close first. That is yours to rule.

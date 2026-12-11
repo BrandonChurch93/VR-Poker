@@ -52,3 +52,20 @@ C1 By the laid print on w13 (c99.out): 5 px at page x 774 inside the outline's r
 C2 If so, those 5 are the mouth's and not the head's skin: the tooth's edge is my fit's and the hollow is the mouth's piece. No skin stands in that column.
 C3 The other 2 of 7: UNKNOWN. A guess: page x 905, y 533, where files read upper teeth at 3 places and skin at 1.
 C4 To read C1 and C3 on the base itself takes one draw with the four print lines laid, which needs your word (B6118). Not opened.
+
+PUT ON 2:57:59 AM MT Dec 11 (clock read): A3's "whose that skin is: UNKNOWN" is read now. MEASURED by files (b6127/a4.out, a4b.out; python3 -B a4.py, and the same
+with the head's own film at dbbcddf7 named).
+D1 bcbbbe7c's film and the tip's hold the same 12,499 points of the head's draw, the same part at each, in order. At rest 0 skin points near the ends differ.
+D2 Posed for the laugh, 174 of 322 at the picture's left end and 147 of 327 at its right differ by 0.05 px or more: the middle 2.08 and 2.67 px, the most 11.26
+   and 11.52 px. The steps that differ are three shapes of 67 at each end: viseme_aa, jawOpen, and mouthLowerDownRight or Left.
+D3 Of those points, as bcbbbe7c's film holds them: 121 and 91 stand under 0.01 mm from a point of the head's own film at 708fd2123 (its parent, before the
+   mouth), the rest within 0.20 mm; 0 stand so near the head's own film at dbbcddf7 (the most 4.41 and 5.53 mm).
+   As the tip's film holds them it is the other way round: 121 and 91 under 0.01 mm from dbbcddf7's, the rest within 0.20 mm; 0 from 708fd2123's (the most 4.11 mm).
+D4 Which head the tip stands on, MEASURED (gh api commits on the film's path at 0743e0b4): the mouth at 3022cca1 over the head's two files at dbbcddf7, Dec 7.
+D5 So the skin at the corners differs between the two films because the two stand on two head pairs, dbbcddf7's and 47ee8bdd's, whose shapes for the jaw and the
+   lower lip differ. My making moves 53 and 56 of those points by up to 0.20 mm, on both films alike. The 3 and 2.5 px of mouth width are the head's pair's
+   and not my fit's. I mend nothing of the head's (B5684).
+D6 What is left to my fit for row 13 is the row's ends alone (A4, A5). The page under 47ee8bdd's pair asks more of the row than it did under dbbcddf7's.
+D7 a4's forecast: held but one. I said more of the tip's points stand further from the row's middle: MISSED, 47 and 17 further against 69 and 65 nearer;
+   they stand a mean 0.87 and 2.13 px higher on the tip's. a4b's forecast: held (121 and 91 of 174 and 147; 0 on bcbbbe7c's side).
+D8 UNKNOWN still: how the higher points make the opening 3 px longer row by row; the same on rough; which of the three shapes carries most of it in the laugh.
