@@ -1,0 +1,30 @@
+lip11_note2.txt -- dated note beside lip11_three_words.txt (which stays as pushed), written after the clock read 11:40:52 AM MT, Friday
+December 11, by /root/vince_head_second. The forecasts of the three reads against what was read, and two corrections. The prints:
+lip11_sets.rough/film.print.txt (7ee382de, 0d7dc237), lip11_place.rough/film.print.txt (8af93ebc, 873a1c3f), lip11_cost.rough/film.
+print.txt (6268a360, 8d947332); six runs through the guard, 11:33:27 to 11:38:34 AM by the guard's lines, each exit 0, stderr 0 bytes.
+Every number is MEASURED by those prints unless it says RECKONED. It rules nothing. No make, no draw, no paint, no test.
+
+READ ONE (the row B4816's sets against set A)
+ (S1) HELD both tiers: set A's corner points in lips_seam's set 0 of 88 film, 0 of 32 rough; inside its box 86 and 29.
+ (S2) HELD both tiers: entering at the three factors 0, 0, 0 film; 0, 0, 2 rough.
+ (S3) FELL on film: lips_seam's points sharing a triangle with a set A corner point 0 of 141; HELD on rough: 4 of 33.
+ (S4) FELL both tiers: inside faceRedPx's box 88 of 88 and 32 of 32; inside mouthRedPx's box 0 and 0 (the row's frame RECKONED).
+ (S5) HELD both tiers: set A's 84 seat px over R / G 2.0 now 0; with green lowered by the q + 6.0 colour's ratio 0.
+READ TWO (the place of the reader's skin rows)
+ (P1) FELL on rough (the tool's corner reads the step from 10 mm over; forecast 12 to 24); HELD on film (12).
+ (P2) HELD both tiers: the skin rows 26.1 mm over the line film, 26.4 rough, between the tool's corner and the foremost point.
+ (P3) HELD both tiers: the facing's y part, the middle of the 11 middle columns: skin rows -0.73 film, -0.72 rough; set A 0.18, -0.06.
+READ THREE (what each road costs before any paint)
+ (C1) HELD both tiers: beyond set A in the seat's frame 203 px film (forecast 40 to 250), 397 px rough (80 to 600); rough's the greater.
+ (C2) HELD both tiers: the close frame 8,949 px film and 15,704 rough against the seat's 287 and 481.
+ (C3) HELD both tiers: film w1 366,752 B, w2 357,625 B, now 365,762 B; rough 115,743 B, 113,238 B, now 113,215 B.
+ (C4) FELL (film): the file after w1 RECKONED 9,990,520 B, after w2 9,981,396 B; neither over 10,000,000 B.
+ (C5) FELL on film: texels that differ 9.7 of 100, the greatest difference 14 levels (forecast no more than 12); HELD on rough: 11.0, 8.
+
+CORRECTION 1. lip11_place.py's "corner" (the profile's step of least z between 5 mm over the line and the foremost point's step) does not
+find a corner: on film the profile is level from the step at 8 mm to the step at 22 mm over (-0.4 to 1.2 mm before the line), so the least
+z falls where it happens to. Its lines "OVER the corner" / "under the corner" in the per-k table carry no more than that. The turn is read
+from the table's own columns: on film k 11 stands 22.1 mm over and 0.2 mm before with the facing's y part +0.03; k 12 24.1, 3.0, -0.60;
+k 13 26.1, 19.0, -0.86. On rough k 11 22.3, 3.0, -0.09; k 12 24.3, 3.9, -0.49; k 13 26.3, 18.3, -0.77. Rough's profile holds 140 points
+and most of its steps are empty.
+CORRECTION 2. My standing word "1 seat px is 2.100 mm at the lips" is rough's alone; lip11_sets.film.print.txt reads 2.108 mm for film.
