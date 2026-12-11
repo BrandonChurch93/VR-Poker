@@ -209,3 +209,39 @@ lays the cuff's band. Print: `t_sheet_row.txt`.
 UNKNOWN: whether the copies' dark between stitches is the needle's hole in shade or paint; what a longer gap or a
 dark one does to the test's first row (three rows, 12 over the cloth's with the gaps in) and to the row's width:
 not run, no sheet made for it.
+
+## The rows on the end thirds of each cuff, frame 400, added 19:36 MT (row_own.py with ROW_OWN_STRETCH, row_ends.py)
+
+No draw: the stills of 6:33 PM (as it stands) and the copies. `row_own.py` takes the third of each hem line by name
+(first, middle, last, as thr_seg.py cuts them). Controls: the middle third's print is the recorded one again, 0 lines
+differ; on the end thirds the tool gives back the recorded luma and red less blue at each recorded step (read on H5
+right cuff first, 1.06 and 1.36 with +17 and +20, and on ours film right first, 1.26 and 1.08 with +13 and +8).
+Prints: `t_row_own_first.txt`, `t_row_own_last.txt`, `t_row_ends.txt`.
+
+Ours' cuffs turn from the eye at their OUTER ends: the left cuff's first third and the right cuff's last third hold
+0 or 1 ring points that face the eye by 0.60 or more on rough (film: 12 and 17 px of the hem-side row, the far row
+not read). What the hem's walk records as rows there (red less blue +70 to +74 on the upper quartile) is not thread
+on the own line; those two thirds hold no row read. The inner ends (left last, right first) are read: 5 own lines on
+each side of the middle, 18 of ours in all with the middles' 8, against the copies' 24 (8 cuffs' thirds, two rows each).
+
+Each number is over the CLOTH BESIDE THE ROW ITSELF (the across profile's median 0.030 to 0.050 W off the top, both
+sides), since the recorded cuff luma of an end third is taken partly in shade (the cloth beside the row is 0.91 to
+1.21 of it on ours, 0.98 to 1.18 on the copies). The flank here is the least within 0.005 to 0.020 W of the top at
+0.5 px steps: another measure than the 7:25 PM one (0.005 W steps, over the cuff), not a mend of it.
+
+| | the copies, 24 rows | ours, 18 rows |
+|---|---|---|
+| the top, median along | 0.91 to 1.32 (middles 0.94 to 1.07); 4 of 24 at 1.20 or more | 1.20 to 1.41; 18 of 18 at 1.20 or more |
+| the darker flank | 0.48 to 0.94 (middles 0.63 to 0.84); 12 of 24 under 0.74 | 0.74 to 0.98; 0 of 18 under 0.74 |
+| the thread's share of the length | 0.35 to 0.69; 9 of 24 at 0.58 or more | 0.58 to 0.77 |
+| luma on the thread | 1.00 to 1.67 | 1.20 to 1.50 |
+| luma in the gaps | 0.68 to 1.23; 3 of 24 at 1.00 or more | 1.00 to 1.31; 18 of 18 at 1.00 or more |
+| the thread over its gaps | 1.08 to 2.26 | 0.95 to 1.32 |
+
+- Ours reads alike on the inner ends and the middles: top 1.20 to 1.41 on both, gaps 1.00 to 1.22 on the ends and
+  1.04 to 1.31 on the middles, flank 0.79 to 0.94 and 0.74 to 0.98. The row's form does not change along the seen cuff.
+- The copies spread wider on their end thirds than on their middles (gaps 0.74 to 1.23 against 0.68 to 0.88; top to
+  1.32). Their three gaps at 1.00 or more are all on H3's second cuff (first third 1.23, last third 1.00 and 1.15).
+- The copies' rows are read as walked from the hem, for no geometry of theirs is known: where a row of theirs runs
+  askew of the hem on an end third, the walk mixes thread and cloth, and the spread above holds that too. UNKNOWN by
+  how much.

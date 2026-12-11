@@ -51,26 +51,28 @@ def say(tag, t, SL, SR, at, W, cuff, side, fixed=False):
     print('  %-34s %3d px | top %.2f, red less blue %+3.0f | hem side least %.2f at %.3f W off | far side least %.2f at %.3f W off | by columns: %+3.0f, %+3.0f, %+3.0f; the cloth %+3.0f' % (tag, SL.shape[1], lu(0) / cuff, np.interp(top, t, pr), lu(side * hs) / cuff, hs * 0.005, lu(-side * fs) / cuff, fs * 0.005, q[0], q[1], q[2], cl))
     DUMP.append(dict(tag=tag.strip(), W=W, cuff=cuff, side=side, t=[round(float(v), 2) for v in (t - top) * side], lu=[round(float(v), 4) for v in pl / cuff], rb=[round(float(v), 2) for v in pr], cloth=float(cl), px=int(SL.shape[1]), alu=[round(float(np.interp(top, t, SL[:, i])) / cuff, 3) for i in range(SL.shape[1])], arb=[round(float(np.interp(top, t, SR[:, i])), 1) for i in range(SR.shape[1])], amx=[round(float(v) / cuff, 3) for v in SL[near].max(axis=0)]))
     return top
+import os
+STRETCH = os.environ.get('ROW_OWN_STRETCH', 'middle')   # which third of each hem line, as thr_seg.py cuts it: first, middle or last
 DUMP = []; rec = {}; cuffs = {}; seg = open(T + '/t_thr_seg_rows.txt').read().splitlines()
 for i, l in enumerate(seg):
-    if 'px of edge' in l and ', middle' in l:
+    if 'px of edge' in l and ', ' + STRETCH + ':' in l:
         name = l.split(':')[0]; cuffs[name] = float(re.search(r'cuff lum ([\d.]+)', l).group(1)); w = sorted(set(float(x) for x in re.findall(r'= ([\d.]+) W in', seg[i + 1]))); rb = [float(x) for x in seg[i + 2].split()[1:]]
-        rec[name] = [max(range(max(0, round(r / 0.005) - 1), min(len(rb), round(r / 0.005) + 2)), key=lambda j: rb[j]) * 0.005 for r in (min(w), max(w))]
+        rec[name] = sorted(set(max(range(max(0, round(r / 0.005) - 1), min(len(rb), round(r / 0.005) + 2)), key=lambda j: rb[j]) * 0.005 for r in ((min(w), max(w)) if w else ())))
 def middle(p):
-    k = len(p); m = max(3, (k + 2) // 3); return np.array([[float(v) for v in q.split(',')] for q in p[(k - m) // 2:(k - m) // 2 + m]])
+    k = len(p); m = max(3, (k + 2) // 3); a = {'first': 0, 'middle': (k - m) // 2, 'last': k - m}[STRETCH]; return np.array([[float(v) for v in q.split(',')] for q in p[a:a + m]])
 jobs = []; src = {'H3': '/tmp/appr/H3.png', 'H4': '/tmp/appr/H4.png', 'H5': '/tmp/appr/H5.png'}
 for l in open('/tmp/wp/hem2/hem_places.txt'):
     if l.startswith('#') or l.startswith('ours') or '|' not in l: continue
-    name, _, w, pts = l.strip().split('|'); jobs.append((src[name[:2]], name + ', middle', middle(pts.split(';')), float(w.split()[1]), None, None))
+    name, _, w, pts = l.strip().split('|'); jobs.append((src[name[:2]], name + ', ' + STRETCH, middle(pts.split(';')), float(w.split()[1]), None, None))
 Rr = '1603,1228.0;1630,1207.0;1657,1195.0;1684,1181.0;1712,1177.0;1739,1178.0;1766,1178.0;1793,1186.5'; Lh = '923,1188.0;950,1173.5;978,1167.0;1005,1169.0;1033,1179.5;1060,1188.0;1088,1204.0;1115,1229.5'
 for tier in ('rough', 'film'):
-    for sd, p in (('left', Lh), ('right', Rr)): jobs.append(((sys.argv[1] % tier) if len(sys.argv) > 1 else '%s/of_%s/as_it_stands.png' % (T, tier), 'ours %s 400 %s, middle' % (tier, sd), middle(p.split(';')), 225.0, tier, sd))
+    for sd, p in (('left', Lh), ('right', Rr)): jobs.append(((sys.argv[1] % tier) if len(sys.argv) > 1 else '%s/of_%s/as_it_stands.png' % (T, tier), 'ours %s 400 %s, %s' % (tier, sd, STRETCH), middle(p.split(';')), 225.0, tier, sd))
 for f, name, P, W, tier, sd in jobs:
     n0 = len(DUMP); L, RB = load(f); cuff = cuffs[name]; print('%s (cuff luma %.1f as recorded)' % (name, cuff)); t, mk = hem_walk(L, P, W); SL, SR = mk(L), mk(RB)
     for r in rec[name]:
         say('control at the recorded %.3f W' % r, t, SL, SR, -r * W, W, cuff, +1, True); tp = say('the same at its top to 0.5 px', t, SL, SR, -r * W, W, cuff, +1)
         print('     the top lies %.1f px from the recorded step' % abs(tp + r * W))
-    for d in DUMP[n0:]: d['name'] = name; d['gap_px'] = abs(rec[name][1] - rec[name][0]) * W
+    for d in DUMP[n0:]: d['name'] = name; d['gap_px'] = abs(rec[name][-1] - rec[name][0]) * W if len(rec[name]) > 1 else float('nan')
     if tier is None: continue
     n1 = len(DUMP); mids = []
     cuff = float(np.median(np.median(SL, axis=1)[(t <= -0.06 * W) & (t >= -0.18 * W)]))   # ours: the cuff's luma of the still read (the recorded one for the control above)
@@ -83,14 +85,16 @@ for f, name, P, W, tier, sd in jobs:
     for v in (0.1708, 0.1451):
         va = min(x for x in vv if x >= v and x <= 0.1861); vb = max(x for x in vv if x < v); qa, qb = ring(va), ring(vb); a = (va - v) / (va - vb)
         ln = np.array([(1 - a) * xy[i] + a * xy[qb[np.argmin(np.abs(U[qb] - U[i]))]] for i in qa if fac[i] >= 0.60]); ln = ln[np.argsort(ln[:, 0])]
-        ln = ln[(ln[:, 0] >= P[0, 0] - 14) & (ln[:, 0] <= P[-1, 0] + 14)]; x, y, nx, ny = path(ln); keep = (x >= P[0, 0]) & (x <= P[-1, 0]); x, y, nx, ny = x[keep], y[keep], nx[keep], ny[keep]
+        ln = ln[(ln[:, 0] >= P[0, 0] - 14) & (ln[:, 0] <= P[-1, 0] + 14)] if len(ln) else ln
+        if len(ln) < 2 or np.linalg.norm(np.diff(ln, axis=0), axis=1).sum() < 4: print('  own line at v %.4f: %d ring points under this stretch face the eye by 0.60 or more: not read' % (v, len(ln))); continue
+        x, y, nx, ny = path(ln); keep = (x >= P[0, 0]) & (x <= P[-1, 0]); x, y, nx, ny = x[keep], y[keep], nx[keep], ny[keep]
+        if len(x) < 12: print('  own line at v %.4f: %d px under this stretch face the eye by 0.60 or more: not read' % (v, len(x))); continue
         mid = len(x) // 2; mids.append((x[mid], y[mid], x, y)); h = hem[np.argmin(np.hypot(hem[:, 0] - x[mid], hem[:, 1] - y[mid]))]; side = 1 if (h[0] - x[mid]) * nx[mid] + (h[1] - y[mid]) * ny[mid] > 0 else -1
         t2 = np.arange(-0.08 * W, 0.08 * W + 0.25, 0.5); strip = lambda M: ndi.map_coordinates(M, [y[None, :] + t2[:, None] * ny[None, :], x[None, :] + t2[:, None] * nx[None, :]], order=1, mode='nearest')
         SL2, SR2 = strip(L), strip(RB); top = say('own line at v %.4f, as laid' % v, t2, SL2, SR2, 0.0, W, cuff, side)
         G = ndi.gaussian_filter1d(SR2, 1.0, axis=0); w = np.abs(t2 - top) <= 0.020 * W; raw = t2[np.where(w)[0][np.argmax(G[w], axis=0)]]; fit = smooth(raw)
         say('own line at v %.4f, slid' % v, t2, slid(SL2, t2, fit), slid(SR2, t2, fit), 0.0, W, cuff, side)
         print('     the still\'s top lies %+.1f px off the geometry\'s line on the median (to the hem\'s side is +); column by column it wanders %.1f px (standard) about its smoothed way, which itself runs %.1f px end to end' % (side * top, np.std(raw - fit), abs(fit[-1] - fit[0])))
-    g = float(np.hypot(mids[1][2] - mids[0][0], mids[1][3] - mids[0][1]).min())
+    g = float(np.hypot(mids[1][2] - mids[0][0], mids[1][3] - mids[0][1]).min()) if len(mids) > 1 else float('nan')
     for d in DUMP[n1:]: d['name'] = name; d['gap_px'] = g
-import os
 if os.environ.get('ROW_OWN_DUMP'): json.dump(DUMP, open(os.environ['ROW_OWN_DUMP'], 'w'))

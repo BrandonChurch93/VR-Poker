@@ -1,0 +1,74 @@
+H3 third cuff (cards), first (cuff luma 81.5 as recorded)
+  control at the recorded 0.050 W     81 px | top 1.05, red less blue +51 | hem side least 0.59 at 0.005 W off | far side least 0.56 at 0.010 W off | by columns: +37, +50, +67; the cloth -31
+  the same at its top to 0.5 px       81 px | top 1.02, red less blue +51 | hem side least 0.56 at 0.005 W off | far side least 0.54 at 0.010 W off | by columns: +37, +50, +67; the cloth -30
+     the top lies 0.1 px from the recorded step
+  control at the recorded 0.115 W     81 px | top 1.07, red less blue +54 | hem side least 0.73 at 0.005 W off | far side least 0.84 at 0.015 W off | by columns: +40, +59, +77; the cloth -34
+  the same at its top to 0.5 px       81 px | top 1.22, red less blue +62 | hem side least 0.78 at 0.010 W off | far side least 0.85 at 0.010 W off | by columns: +41, +59, +77; the cloth -34
+     the top lies 0.6 px from the recorded step
+H3 second cuff (ring), first (cuff luma 74.3 as recorded)
+  control at the recorded 0.050 W     81 px | top 1.03, red less blue +46 | hem side least 0.58 at 0.005 W off | far side least 0.56 at 0.010 W off | by columns: +35, +50, +67; the cloth -30
+  the same at its top to 0.5 px       81 px | top 1.12, red less blue +50 | hem side least 0.61 at 0.005 W off | far side least 0.59 at 0.010 W off | by columns: +35, +50, +67; the cloth -31
+     the top lies 0.4 px from the recorded step
+  control at the recorded 0.120 W     81 px | top 1.30, red less blue +61 | hem side least 0.71 at 0.010 W off | far side least 0.77 at 0.005 W off | by columns: +40, +63, +79; the cloth -34
+  the same at its top to 0.5 px       81 px | top 1.34, red less blue +63 | hem side least 0.72 at 0.010 W off | far side least 0.84 at 0.005 W off | by columns: +40, +63, +79; the cloth -34
+     the top lies 0.2 px from the recorded step
+H4 third cuff (lighter), first (cuff luma 79.9 as recorded)
+  control at the recorded 0.050 W    101 px | top 1.02, red less blue +36 | hem side least 0.87 at 0.005 W off | far side least 0.87 at 0.020 W off | by columns: -25, +32, +56; the cloth -30
+  the same at its top to 0.5 px      101 px | top 1.02, red less blue +36 | hem side least 0.87 at 0.005 W off | far side least 0.86 at 0.020 W off | by columns: -25, +32, +56; the cloth -30
+     the top lies 0.1 px from the recorded step
+  control at the recorded 0.125 W    101 px | top 0.98, red less blue +24 | hem side least 0.93 at 0.015 W off | far side least 0.96 at 0.010 W off | by columns: -25, +52, +69; the cloth -35
+  the same at its top to 0.5 px      101 px | top 1.07, red less blue +43 | hem side least 0.95 at 0.010 W off | far side least 0.98 at 0.015 W off | by columns: -31, +24, +68; the cloth -35
+     the top lies 2.0 px from the recorded step
+H5 right cuff, first (cuff luma 32.9 as recorded)
+  control at the recorded 0.065 W    101 px | top 1.06, red less blue +17 | hem side least 0.88 at 0.005 W off | far side least 0.74 at 0.010 W off | by columns: +14, +17, +21; the cloth -13
+  the same at its top to 0.5 px      101 px | top 1.08, red less blue +17 | hem side least 0.87 at 0.010 W off | far side least 0.73 at 0.010 W off | by columns: +14, +17, +21; the cloth -13
+     the top lies 0.1 px from the recorded step
+  control at the recorded 0.145 W    101 px | top 1.36, red less blue +20 | hem side least 0.88 at 0.010 W off | far side least 0.92 at 0.010 W off | by columns: +15, +20, +24; the cloth -15
+  the same at its top to 0.5 px      101 px | top 1.37, red less blue +20 | hem side least 0.83 at 0.005 W off | far side least 0.94 at 0.010 W off | by columns: +15, +20, +24; the cloth -15
+     the top lies 0.5 px from the recorded step
+ours rough 400 left, first (cuff luma 58.0 as recorded)
+  control at the recorded 0.140 W     60 px | top 1.21, red less blue +70 | hem side least 0.93 at 0.020 W off | far side least 1.00 at 0.010 W off | by columns: -21, +12, +71; the cloth  +9
+  the same at its top to 0.5 px       60 px | top 1.07, red less blue +70 | hem side least 1.00 at 0.020 W off | far side least 1.00 at 0.005 W off | by columns: -17, +17, +72; the cloth  -0
+     the top lies 1.0 px from the recorded step
+  control at the recorded 0.180 W     60 px | top 0.94, red less blue +70 | hem side least 1.00 at 0.005 W off | far side least 0.96 at 0.005 W off | by columns: -23, +14, +71; the cloth +13
+  the same at its top to 0.5 px       60 px | top 1.00, red less blue +70 | hem side least 0.96 at 0.005 W off | far side least 0.95 at 0.005 W off | by columns: -23, +14, +71; the cloth +13
+     the top lies 1.5 px from the recorded step
+  own line at v 0.1708: 0 ring points under this stretch face the eye by 0.60 or more: not read
+  own line at v 0.1451: 1 ring points under this stretch face the eye by 0.60 or more: not read
+ours rough 400 right, first (cuff luma 40.5 as recorded)
+  control at the recorded 0.105 W     64 px | top 1.18, red less blue +11 | hem side least 0.93 at 0.015 W off | far side least 0.95 at 0.015 W off | by columns: -14, +13, +23; the cloth -25
+  the same at its top to 0.5 px       64 px | top 1.19, red less blue +11 | hem side least 0.94 at 0.015 W off | far side least 0.95 at 0.015 W off | by columns: -14, +13, +23; the cloth -25
+     the top lies 0.1 px from the recorded step
+  control at the recorded 0.170 W     64 px | top 0.97, red less blue  +4 | hem side least 0.90 at 0.015 W off | far side least 0.91 at 0.015 W off | by columns: -17,  +3, +15; the cloth -22
+  the same at its top to 0.5 px       64 px | top 1.04, red less blue  +4 | hem side least 0.89 at 0.020 W off | far side least 0.91 at 0.015 W off | by columns: -15,  +5, +19; the cloth -22
+     the top lies 0.8 px from the recorded step
+  own line at v 0.1708, as laid       42 px | top 1.52, red less blue +19 | hem side least 1.02 at 0.010 W off | far side least 1.12 at 0.010 W off | by columns:  -5, +19, +23; the cloth -27
+  own line at v 0.1708, slid          42 px | top 1.52, red less blue +19 | hem side least 1.02 at 0.010 W off | far side least 1.12 at 0.010 W off | by columns:  -5, +19, +23; the cloth -26
+     the still's top lies -1.5 px off the geometry's line on the median (to the hem's side is +); column by column it wanders 0.3 px (standard) about its smoothed way, which itself runs 0.0 px end to end
+  own line at v 0.1451, as laid       61 px | top 1.40, red less blue +17 | hem side least 0.95 at 0.010 W off | far side least 1.00 at 0.015 W off | by columns:  -5, +16, +22; the cloth -24
+  own line at v 0.1451, slid          61 px | top 1.39, red less blue +17 | hem side least 0.96 at 0.010 W off | far side least 1.00 at 0.015 W off | by columns:  -5, +15, +22; the cloth -24
+     the still's top lies -1.5 px off the geometry's line on the median (to the hem's side is +); column by column it wanders 0.3 px (standard) about its smoothed way, which itself runs 0.1 px end to end
+ours film 400 left, first (cuff luma 55.2 as recorded)
+  control at the recorded 0.155 W     60 px | top 1.23, red less blue +70 | hem side least 1.00 at 0.020 W off | far side least 0.97 at 0.015 W off | by columns:  -8, +22, +71; the cloth -21
+  the same at its top to 0.5 px       60 px | top 1.06, red less blue +70 | hem side least 1.11 at 0.005 W off | far side least 0.97 at 0.005 W off | by columns: -22, +11, +71; the cloth  -4
+     the top lies 2.1 px from the recorded step
+  control at the recorded 0.190 W     60 px | top 1.00, red less blue +70 | hem side least 0.97 at 0.020 W off | far side least 0.98 at 0.005 W off | by columns: -24, +13, +71; the cloth +12
+  the same at its top to 0.5 px       60 px | top 0.99, red less blue +70 | hem side least 0.98 at 0.010 W off | far side least 0.99 at 0.010 W off | by columns: -24, +13, +71; the cloth +12
+     the top lies 1.2 px from the recorded step
+  own line at v 0.1708, as laid       12 px | top 1.26, red less blue +20 | hem side least 0.86 at 0.015 W off | far side least 0.91 at 0.010 W off | by columns:  +3, +18, +27; the cloth -25
+  own line at v 0.1708, slid          12 px | top 1.25, red less blue +20 | hem side least 0.89 at 0.015 W off | far side least 0.90 at 0.010 W off | by columns:  +2, +17, +25; the cloth -25
+     the still's top lies -1.0 px off the geometry's line on the median (to the hem's side is +); column by column it wanders 0.2 px (standard) about its smoothed way, which itself runs 0.2 px end to end
+  own line at v 0.1451: 8 px under this stretch face the eye by 0.60 or more: not read
+ours film 400 right, first (cuff luma 44.1 as recorded)
+  control at the recorded 0.105 W     64 px | top 1.26, red less blue +13 | hem side least 0.98 at 0.020 W off | far side least 0.94 at 0.015 W off | by columns: -13, +12, +24; the cloth -25
+  the same at its top to 0.5 px       64 px | top 1.23, red less blue +14 | hem side least 1.00 at 0.020 W off | far side least 0.92 at 0.020 W off | by columns: -13, +12, +23; the cloth -24
+     the top lies 0.4 px from the recorded step
+  control at the recorded 0.180 W     64 px | top 1.08, red less blue  +8 | hem side least 0.97 at 0.020 W off | far side least 0.90 at 0.010 W off | by columns: -20,  +3, +22; the cloth -22
+  the same at its top to 0.5 px       64 px | top 1.14, red less blue  +9 | hem side least 0.94 at 0.020 W off | far side least 0.91 at 0.015 W off | by columns: -17,  +3, +22; the cloth -22
+     the top lies 0.5 px from the recorded step
+  own line at v 0.1708, as laid       61 px | top 1.47, red less blue +20 | hem side least 1.03 at 0.015 W off | far side least 1.00 at 0.010 W off | by columns:  -2, +18, +26; the cloth -26
+  own line at v 0.1708, slid          61 px | top 1.47, red less blue +20 | hem side least 1.02 at 0.015 W off | far side least 1.02 at 0.010 W off | by columns:  -2, +17, +26; the cloth -26
+     the still's top lies -1.0 px off the geometry's line on the median (to the hem's side is +); column by column it wanders 0.2 px (standard) about its smoothed way, which itself runs 0.1 px end to end
+  own line at v 0.1451, as laid       59 px | top 1.49, red less blue +19 | hem side least 1.00 at 0.015 W off | far side least 1.02 at 0.015 W off | by columns:  -5, +16, +25; the cloth -24
+  own line at v 0.1451, slid          59 px | top 1.48, red less blue +19 | hem side least 1.00 at 0.015 W off | far side least 1.03 at 0.015 W off | by columns:  -5, +16, +24; the cloth -24
+     the still's top lies -1.0 px off the geometry's line on the median (to the hem's side is +); column by column it wanders 0.3 px (standard) about its smoothed way, which itself runs 0.1 px end to end

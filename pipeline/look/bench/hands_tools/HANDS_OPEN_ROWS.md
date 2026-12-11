@@ -427,3 +427,10 @@ measured again for this page.
   (the gap 2.6) and 6.58 on rough (the gap 1.32); the gaps hold the cloth's luma (0.92 to 1.07), nothing dark. In
   the stills they read 1.03 to 1.30 of the cuff; the copies' 0.72 to 0.89. Red by name under "the row as the median
   along a stretch"; no bar; no build.
+
+## Added 19:36 MT (no row above is taken away)
+
+- The rows on the end thirds, frame 400 (THREAD_OWN_LINE_READ.md): ours' outer ends turn from the eye and hold no
+  row read; on the inner ends ours reads as on the middles (top 1.20 to 1.41 of the cloth beside the row, gaps 1.00
+  to 1.31, 18 of 18 rows), the copies' 24 rows top 0.91 to 1.32 and gaps 0.68 to 1.23 (3 of 24 at 1.00 or more).
+  Red by name under "the row as the median along a stretch"; no bar; no build.
