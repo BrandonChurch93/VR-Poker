@@ -716,3 +716,31 @@ head the rows at points the fit takes out do not arrive, and the
 fit's own piece by the lips carries none but the loop's copies.
 What the page's head would then show by the lips: UNKNOWN; it
 takes a fitted trial, which is a make, not made.
+
+## WRONG WORD 44, mine: a standing row does name a shape's normal (4:02 PM MT)
+
+I wrote above: "No test row in either tree names a shape's
+normal (rg over tests and src of this tree and the join's:
+none)". Wrong twice. My rg did not take in this folder's own
+suite, nor the join's tests by the word NORMAL.
+- This tree, by file, HIS row (read against his records: it is
+  his own suite): shapes.test.mjs lines 241 to 257, "Donnie's
+  rough head's shapes (B1605 (4), B1646 (2)) carry positions
+  alone: no shape of any draw has a normal entry"; it reads
+  donnie-head.rough.glb and expects the list of shapes with a
+  NORMAL to be empty. So a rough whose shapes carry normals
+  turns a standing row red; the row is not mine to move. It
+  reads the rough alone; no row of the suite asks it of film.
+- The join's tree 0743e0b4e, by file (not in his records; not my
+  file): tests/head.sal-b3384-undereye-ridges.test.ts, "B3384
+  (2): Sal film under-eye ridges & NORMAL morph targets at
+  D2.10": its words say the row "enforces that mouthSmileL/R and
+  cheekSquintL/R carry NORMAL morph targets". So on the join one
+  man's film head is asked to carry shape normals.
+
+FORECAST before a read by file of copies of the join's other men's
+head files (my committed reader af1c8c244, its ALWAYS part: draws,
+targets, targets that carry a NORMAL; no make):
+- W1: Sal's film: a NORMAL in 4 shapes of the head's draw, the
+  row's four; in none of any other draw.
+- W2: Sal's rough: 0. Vince's film and rough: 0 and 0.
