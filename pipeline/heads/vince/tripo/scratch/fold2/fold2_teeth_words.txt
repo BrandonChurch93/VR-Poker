@@ -1,0 +1,37 @@
+fold2_teeth_words.txt -- words for one read on paper, ordered by the lead's B6154 (5) (4:14 AM MT): "go, once, as drafted and nothing
+beyond it". /root/vince_head_second. Drafted outside the tree with the clock read 3:51 AM MT, Dec 11, 2026; pushed with the clock read
+4:14 AM MT, before any tool of it exists. From the line "Labels" to the line "NOT IN IT" the text is the draft's, byte for byte; the
+lines after "ADDED AT THE PUSH" are new. The trial itself is closed NOT MET by B6154 (1); this read mends nothing.
+Labels: MEASURED = run and read by me; STATED = named; UNKNOWN.
+
+WHY. fold2_pale_read.print.txt (MEASURED, this folder): in the close still of tick 60, 28 px of two boxes go from skin behind the lips
+in the tip to lower teeth, tongue or gums in the trial; the moved points nearest those px are 5883, 5884, 5942, 6452, 6453, 6454, 6467,
+6488 (drops there 0.037 to 0.574 mm). The trial's words set no bar on teeth that the lowered fold uncovers.
+
+WHAT IT WOULD RUN, once, if ordered: one read under ulimit -v 3000000, python3 -B, no draw, no build, no film written anywhere (points
+held in memory alone), no file of the tree written, the print to /dev/shm, root 0 MB.
+ 1. Which of the trial's 98 moved points are a corner of a triangle that, in the tip, stands nearest the camera at the middle of one of
+    the 28 px (the set S), each with its drop at this pose and at the two shapes' weight 1.
+ 2. On paper, three ways of the 98 points, in memory: (i) the trial as made; (ii) the points of S at the tip's place, the other points
+    as the trial has them; (iii) the points of S at half the trial's drop. For each way: the px of the two boxes whose middle shows
+    lower teeth; P1's rim row by the pushed row tool's own rule (how many of 134 over 0.5 mm, the highest); line 8's number by the
+    pushed tool's own rule, if that rule can be carried without a film file; if it cannot, line 8 is NOT READ and the print says so.
+ 3. The stored min and max of the two shapes (B6120 (3)): for each way, whether every moved value stays inside them.
+
+BARS, written before any number, for a way to be offered at all (none is a mend by itself; the lead rules):
+ T1. px of box 1 whose middle shows lower teeth: not more than the tip's 1. px of box 2: not more than the tip's 3.
+ T2. P1's rim row on film: 0 of 134 over 0.5 mm.
+ T3. line 8's number not over 75.0; the line stays NOT MET by name whatever it reads.
+ T4. every moved value inside the stored min and max; 0 bytes added to the film (9,989,532 B, spare 10,468 B).
+
+FORECAST, before any number: S holds 6 to 20 of the 98 points. Way (ii): T1 MET; T2 UNKNOWN (whether the points of S are among the
+rim row's 134 is not read; if they are, T2 is NOT MET for way (ii)). Way (iii): T1 NOT MET in box 1 or box 2. Time under 180 s; peak
+memory under 800 MB; root 0 MB.
+
+NOT IN IT: any draw, any sheet, any make, any pin, any file of the game; the toothpick, the body, the room, the light; ticks 18 and 70;
+the seat; the rough head.
+
+ADDED AT THE PUSH (B6154 (5)): ROOT'S FORECAST LOW: 1,649 MB (1,647 to 1,649), read 1,649 MB at 4:14:09 AM; the read draws no still
+and writes its print to /dev/shm alone; under 1,640 MB it is not run. /dev/shm's forecast low: 3,800 MB or more (read 3,810 MB).
+Whatever it reads, line 8 stays NOT MET by name on both pairs and nothing is placed, named or offered; no film written, no make, no
+mend, no pin, no film commit (B6154 (5)).
