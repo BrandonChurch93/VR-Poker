@@ -1,0 +1,9 @@
+fold2_draw_paper_note1.txt -- a dated note beside fold2_draw_paper_and_page.txt and fold2_line8_cause_words_V.txt (neither is
+reworded), by /root/vince_head_second; the clock read 6:57:06 AM MT, Dec 11, 2026 before this note was written.
+1. Both files carry a time in their first lines that I wrote BEFORE reading the clock in the same command: the paper says
+   "written from 6:55 AM" and the clock then printed 6:55:55 AM; the words say "from 6:57 AM" and the clock then printed
+   6:56:53 AM. Rule (c) says the clock is read before a time is written. A miss of mine, twice; the times printed by the clock
+   are the ones that hold.
+2. The paper's part 2 (1) says the other 24 points lie "between 20.2 and 29.0 (read II)"; read by awk over the read II print at
+   6:56:14 AM, the tip's column holds 25 rows over 20, the least 20.1616 and the greatest under 60 29.0411. The words V carry the
+   two-decimal numbers.
