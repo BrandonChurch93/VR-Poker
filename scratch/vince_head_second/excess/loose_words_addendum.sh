@@ -4,6 +4,7 @@
 # taken by awk (mawk) from the two whole per-still prints black_lip_read.print.txt and black_close_read.print.txt. No python, no still opened, no
 # make, no draw, no build. No number of M or N is changed and neither print is written again. No bar. No line is cut.
 # SECOND FORM: the first form, pushed, had a quote mark inside an awk text and bash would not read it (bash -n said so after the push; it was never run); the mark is now written \047. Nothing else changed.
+# FOURTH FORM: word 9 added (addendum J's "the few px so counted", from upper_floor.print.txt by awk) and placed before word 8; word 8 names J too. No other number changed.
 # THIRD FORM: the head line said "Reports 277 to 279"; my notes hold only that M and N went in one of Reports 276 to 279; the line now says so. No number changed; the second form's print was not pushed.
 L=/tmp/vh/u1/black_lip_read.print.txt; C=/tmp/vh/u1/black_close_read.print.txt; M=/tmp/vh/excess/not_met_table.black_lip.print.txt; N=/tmp/vh/excess/not_met_table.black_close.print.txt
 for f in $L $C $M $N; do [ -s $f ] || { echo "MISSING $f"; exit 1; }; done
@@ -73,6 +74,13 @@ echo "6. Addendum N, \"nearly all are black\" (the px the brought recipe counts 
 echo "   the $c4; the least share is $c9 of $c10 = $c11 in 100."
 echo "7. Addendum N, \"the close stills read as the seat's did (addendum M)\": that sentence names no number and none stands for it here. It is to be read"
 echo "   as no more than this: parts 1 and 2 above, side by side. Whether the two views agree in any measure is not summed: UNKNOWN."
-echo "8. Nothing else of M or N is touched. The fifth make stays CLOSED, NOT MET by name; rough U1 stays NOT MET by name on the placed rough; nothing"
+J=/tmp/vh/excess/not_met_table.line_dark.print.txt; UF=/tmp/vh/u1/upper_floor.print.txt
+chk $J "The placed pair's stills: the few px so counted stand at 0.45 to 0.80. [upper_floor.print.txt]"; [ $bad = 0 ] || exit 1
+fw () { awk -v T="$1" 'index($0, "     the placed pair\047s " T) == 1 { x = $0; while ((i = index(x, " of ")) > 0) x = substr(x, i + 4); v = x + 0; n++; l = l (l ? ", " : "") v; if (lo == "" || v < lo) lo = v; if (v > hi) hi = v }
+  END { printf "%d stills, the px counted on each in the print\047s order %s, so %d to %d", n, l, lo, hi }' $UF; }
+echo "9. Addendum J, word J2, \"The placed pair's stills: the few px so counted stand at 0.45 to 0.80\" (seat view; the px the reader counts as upper lip"
+echo "   by its test, the 28 columns; from upper_floor.print.txt's side by side lines, $(wc -l < $UF) lines, $(wc -c < $UF) B, blob $(git -C /home/user/workspace/VR-Poker hash-object $UF)):"
+echo "   rough $(fw rough); film $(fw film). The word \"few\" is to be read as these."
+echo "8. Nothing else of M, N or J is touched. The fifth make stays CLOSED, NOT MET by name; rough U1 stays NOT MET by name on the placed rough; nothing"
 echo "   is placed, named or laid; no bar is offered."
 rm -f /tmp/vh/u1/lw_seat.tmp /tmp/vh/u1/lw_close.tmp
