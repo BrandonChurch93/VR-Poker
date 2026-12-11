@@ -359,6 +359,18 @@ points to a block at its foot. Nothing is built.
     alone moves the edge there: UNKNOWN. Forecast R1, R2, R5
     fell; in all 137 cells, 44 not held, 2 not judged.
 
+71. Added 4:31 PM MT: No. 16's part left, by key: at the file's rest the
+    disc shows through the skin under the ball's middle at
+    eyeball_R on both tiers (32 and 58 places) and is gone on the
+    turn up; a guess that fits the record, shown by no draw. No.
+    17 by pose, his record: rough's 4,090 px are 4,009 at the
+    widest speech, at every pitch (800 px with the head near
+    level, 1,177 at 30 degrees down), every px the body drawn
+    first. P3 and P5 fell. The 21 UNKNOWN lines stand in one
+    table in the B6487 (2) paper: 7 answered, 8 in part, 3 the
+    lead's or his, 2 take a read not made, 1 no record could
+    hold. Forecasts 147 cells, 46 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

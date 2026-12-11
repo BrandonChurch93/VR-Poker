@@ -760,3 +760,44 @@ reader by key, no page, no draw. Forecast:
 - P4: at each pose the row at 70 counts fewer px than at 26.3.
 - P5: the rough's px are of both parts: the body drawn first
   and the skin first with the body under 2 mm behind.
+
+## No. 17: the read by pose (4:31 PM MT). P1, P2, P4 held; P3, P5 FELL
+
+MEASURED from the record alone (rough: his cells, of 0ede6f9a,
+NOT FITTED, on the page's tree b08c7556; film: his numbers read
+again by me on ecafd11e). Reader chin_rows_of_the_record_by_
+pose.py at 029f67141, committed before its run; record b6437/
+b6487_no17_chin_rows_of_the_record_by_pose.json. No page, no draw.
+Rough, the widest speech at 26.3 (the laugh's rows and the rows
+at 70 are in the record):
+
+| look | head below level, deg | px of the chin's box seen | the row's count | share |
+|---|---|---|---|---|
+| the frame's own pitch | 24.56 | 4,388 | 821 | 18.7 % |
+| cards | 24.56 | 4,393 | 806 | 18.3 % |
+| you | -0.78 | 8,915 | 800 | 9.0 % |
+| down | 30.0 | 3,592 | 1,177 | 32.8 % |
+
+Sums by tool, rough: the widest speech 4,009, the laugh's peak 81; by look:
+the frame's own pitch 916, his cards 898, held on the player 929,
+the largest downward pitch 1,347. Body drawn first 4,090; skin first
+with the body under 2 mm behind 0.
+- P1 held: the two rows at 0 are laughPeak and cards+laughPeak, both at 70.
+- P2 held: the largest row is down+widestSpeech at 26.3, 1,177 px.
+- P3 FELL: the look held on the player (the head -0.78 deg below
+  level) is not the least by px: 929 against 916 and 898. By SHARE of
+  the box seen it is the least (table above).
+- P4 held: in 8 of 8 poses the row at 70 counts fewer px.
+- P5 FELL: every one of the 4,090 px is the body drawn FIRST; none
+  is skin first with the body close behind.
+So No. 17 on rough, by his record: the px come with the widest
+speech (98.0 % of them), at every pitch, 800 px even with the head
+near level; a steeper pitch adds to them (1,177 at 30.0 deg). The laugh's
+peak gives 81 in all. So of my three: the widest speech's face
+first (which of its shapes, the jaw's drop or another, the
+record does not part), the pitch second. The jacket's place: on rough the body is one
+draw and the record cannot part it; on film the px counted
+against every draw are 3,845 at the widest speech and 90 at
+the laugh, all of the jacket's draws (the body's skin 0).
+Whose that is to turn (the body is not mine) stays the lead's.
+Forecasts in all: 147 cells, 46 not held, 2 not judged.

@@ -1,0 +1,377 @@
+{
+ "tool": "chin_rows_of_the_record_by_pose.py",
+ "record": {
+  "file": "../chin_before_the_body_on_the_page.json",
+  "sha256": "2b5e1389ac5966f1cd3ba2342fd779b23f6e747db2cc3d209f3c25b147798876"
+ },
+ "tiers": {
+  "rough": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "checkoutCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "leastMm": 2.0,
+   "rows": [
+    {
+     "pose": "widestSpeech",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 4388,
+     "theRowsCount": 821,
+     "bodyDrawnFirst": 821,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 821
+    },
+    {
+     "pose": "widestSpeech",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 489,
+     "theRowsCount": 93,
+     "bodyDrawnFirst": 93,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 93
+    },
+    {
+     "pose": "laughPeak",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 6326,
+     "theRowsCount": 2,
+     "bodyDrawnFirst": 2,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 2
+    },
+    {
+     "pose": "laughPeak",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 704,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 0,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 0
+    },
+    {
+     "pose": "cards+widestSpeech",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 4393,
+     "theRowsCount": 806,
+     "bodyDrawnFirst": 806,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 806
+    },
+    {
+     "pose": "cards+widestSpeech",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 488,
+     "theRowsCount": 90,
+     "bodyDrawnFirst": 90,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 90
+    },
+    {
+     "pose": "cards+laughPeak",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 6313,
+     "theRowsCount": 2,
+     "bodyDrawnFirst": 2,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 2
+    },
+    {
+     "pose": "cards+laughPeak",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 699,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 0,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 0
+    },
+    {
+     "pose": "you+widestSpeech",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": -0.78,
+     "pxOfTheChinsBoxSeen": 8915,
+     "theRowsCount": 800,
+     "bodyDrawnFirst": 800,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 800
+    },
+    {
+     "pose": "you+widestSpeech",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": -0.78,
+     "pxOfTheChinsBoxSeen": 985,
+     "theRowsCount": 89,
+     "bodyDrawnFirst": 89,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 89
+    },
+    {
+     "pose": "you+laughPeak",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": -0.78,
+     "pxOfTheChinsBoxSeen": 11340,
+     "theRowsCount": 35,
+     "bodyDrawnFirst": 35,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 35
+    },
+    {
+     "pose": "you+laughPeak",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": -0.78,
+     "pxOfTheChinsBoxSeen": 1264,
+     "theRowsCount": 5,
+     "bodyDrawnFirst": 5,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 5
+    },
+    {
+     "pose": "down+widestSpeech",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 30.0,
+     "pxOfTheChinsBoxSeen": 3592,
+     "theRowsCount": 1177,
+     "bodyDrawnFirst": 1177,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 1177
+    },
+    {
+     "pose": "down+widestSpeech",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 30.0,
+     "pxOfTheChinsBoxSeen": 396,
+     "theRowsCount": 133,
+     "bodyDrawnFirst": 133,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 133
+    },
+    {
+     "pose": "down+laughPeak",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 30.0,
+     "pxOfTheChinsBoxSeen": 5831,
+     "theRowsCount": 34,
+     "bodyDrawnFirst": 34,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 34
+    },
+    {
+     "pose": "down+laughPeak",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 30.0,
+     "pxOfTheChinsBoxSeen": 648,
+     "theRowsCount": 3,
+     "bodyDrawnFirst": 3,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 3
+    }
+   ],
+   "sumOfTheRowsCount": 4090,
+   "sumBy": {
+    "face": {
+     "widestSpeech": 4009,
+     "laughPeak": 81
+    },
+    "look": {
+     "the frame's own pitch": 916,
+     "cards": 898,
+     "you": 929,
+     "down": 1347
+    },
+    "fov": {
+     "26.3": 3677,
+     "70.0": 413
+    }
+   }
+  },
+  "film": {
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "checkoutCommit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "leastMm": 2.0,
+   "rows": [
+    {
+     "pose": "widestSpeech",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 4984,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 771,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 771
+    },
+    {
+     "pose": "widestSpeech",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 557,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 87,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 87
+    },
+    {
+     "pose": "laughPeak",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 6487,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 0,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 0
+    },
+    {
+     "pose": "laughPeak",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 722,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 0,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 0
+    },
+    {
+     "pose": "cards+widestSpeech",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 4974,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 757,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 757
+    },
+    {
+     "pose": "cards+widestSpeech",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 557,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 87,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 87
+    },
+    {
+     "pose": "cards+laughPeak",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 6475,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 0,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 0
+    },
+    {
+     "pose": "cards+laughPeak",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 24.56,
+     "pxOfTheChinsBoxSeen": 717,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 0,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 0
+    },
+    {
+     "pose": "you+widestSpeech",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": -0.78,
+     "pxOfTheChinsBoxSeen": 12317,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 789,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 789
+    },
+    {
+     "pose": "you+widestSpeech",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": -0.78,
+     "pxOfTheChinsBoxSeen": 1368,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 88,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 88
+    },
+    {
+     "pose": "you+laughPeak",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": -0.78,
+     "pxOfTheChinsBoxSeen": 11598,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 12,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 12
+    },
+    {
+     "pose": "you+laughPeak",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": -0.78,
+     "pxOfTheChinsBoxSeen": 1295,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 2,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 2
+    },
+    {
+     "pose": "down+widestSpeech",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 30.0,
+     "pxOfTheChinsBoxSeen": 3887,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 1139,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 1139
+    },
+    {
+     "pose": "down+widestSpeech",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 30.0,
+     "pxOfTheChinsBoxSeen": 431,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 127,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 127
+    },
+    {
+     "pose": "down+laughPeak",
+     "fovDeg": 26.3,
+     "headDegBelowLevel": 30.0,
+     "pxOfTheChinsBoxSeen": 5891,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 68,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 68
+    },
+    {
+     "pose": "down+laughPeak",
+     "fovDeg": 70.0,
+     "headDegBelowLevel": 30.0,
+     "pxOfTheChinsBoxSeen": 652,
+     "theRowsCount": 0,
+     "bodyDrawnFirst": 8,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "countedAgainstEveryDraw": 8
+    }
+   ],
+   "sumOfTheRowsCount": 0,
+   "sumBy": {
+    "face": {
+     "widestSpeech": 0,
+     "laughPeak": 0
+    },
+    "look": {
+     "the frame's own pitch": 0,
+     "cards": 0,
+     "you": 0,
+     "down": 0
+    },
+    "fov": {
+     "26.3": 0,
+     "70.0": 0
+    }
+   }
+  }
+ }
+}

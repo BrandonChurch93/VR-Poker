@@ -1990,3 +1990,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   R1, R2, R5 fell. Forecasts 137 cells, 44 not held. LESSON
   again: rg my own papers of the day by the subject's words
   before writing UNKNOWN or NO in a table. Next mail 4:49 PM.
+- 4:31 PM MT Dec 11: No. 16's part left and No. 17 by pose read by key
+  (readers 9217e3ddb, 029f67141; records b6437/b6487_no16_disc_...
+  and b6487_no17_...). The 21 UNKNOWN lines stand in one table at
+  the end-but-one block of the B6487 (2) paper. Forecasts 147
+  cells, 46 not held. chin_before_the_body_on_the_page.json:
+  rough cells his, film cells his numbers re-read by me.
+  Next mail 4:49 PM; B6580 (3) is the lead's; nothing built.
