@@ -21,3 +21,40 @@ WHICH ROWS, AND BY WHAT COMMAND. B6268 (4) says "the film pin rows". My paper us
    D, E: green.
    F: green more likely than not; the page's thread now holds about 0.35 s in each sample it sends, so a leave event that falls in one can come later than 0.25 s. A red here would be the trial's.
    G: RED on film likely, and the trial's own: in the trial the linking of what the scene holds hidden (compileRest) waits for the lobby's sixteenth sample, about 64 s after the first; the row presses Sit as soon as it is offered (about 20 s), so programs would be first built after the press. Put last for that reason. If it comes red I stop there and mail at once, as B6268 (4) says; it is the last row anyway.
+
+PART 1, THE ROWS AS READ (written after my clock read of 8:30:32 AM MT; the runs 8:24:31 to 8:30:02 AM MT; scratch a6f6f69793876ba083fc989fb476906756a49786, status 0, dist built with VRP_SKIP_LOBBY_STILL=1, stamp lobbyStill false; software drawing, 4 processors; one process at a time, 10 s between; disk before each 1,636, 1,629, 1,628, 1,628 MB)
+ A. MEASURED green: 1 passed, 8 skipped (NOT READ), the file 170.2 s in tests (tip 117.6 s, the third reader's machine). Forecast green: held.
+ B. MEASURED green: 1 passed, 1 skipped (NOT READ); 44.0 s in the row (tip 322.3 s). Forecast green weakly: held. What the row read: three turns of the live page, each of one sample on the scratch, where on the tip each is a whole frame.
+ C. MEASURED RED, at 61.0 s: "AssertionError: bar 2: no ask of the first load failed: expected [ '404 /lobby-still.json', '404 /lobby-still.png' ] to deeply equal []" (tests/page.b4045-reloadparts.test.ts:361). 3 rows skipped (NOT READ). No lost browser, no time limit. The row's own line before it fell: first load 54 asks, 125.09 MB, 138 picture decodes, 90 programs; reload: the document asked for after 0.04 s, 0 other asks before the commit, commit after 5.97 s.
+    What I read after: the dist holds no lobby-still.json and no lobby-still.png (ls: none), as my tip dist holds none; the files that ask for them are src/ui/page/still.ts and src/ui/boot.ts, not in the trial's 2 files (git diff --stat tip scratch: 2 files, +52, -16).
+    UNKNOWN: whether the row is red on the tip with my tip dist (NOT READ) and whether it is green on the scratch with the still built in (NOT READ). The cause is my build, STATED, not read both ways.
+    Forecast green: MISSED. My miss: I did not look at what the dist I built lacked against what the row asks of it.
+    The row is not in the class red by turns and not on the lead's list: a red off the list. By B6268 (4) I stopped: seq4.sh killed at 8:30 AM MT, the D, E process cut off about 13 s after it began (NOT READ), mail (1824) sent.
+ D, E. NOT READ (begun 8:29:49 AM MT, cut off by me).
+ F. NOT READ (not begun).
+ G. NOT READ (not begun).
+ The tip back by hand, 8:30:26 AM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, dist index sha256 2ae10cca45f9e000..., disk 1,907 MB, 0 browser, 0 runner.
+ The lines kept: b6261/seq4.sh.txt, b6261/seq4.log, b6261/s4_A.log, s4_B.log, s4_C.log (the D, E log holds the runner's first lines only).
+
+PART 2, B6268 (5), PAPER, NO RUN: WHAT A PLAYER SEES ON FILM WHILE THE TURNS GATHER, BOTH WAYS
+ What is read, and where: only my one reading at rest (the lobby's frame, not seated, seed 7, 1280x720, software drawing, the scratch a6f6f697): turn 1 against turn 16, 533,747 px of 921,600 differ by 1 or more (57.9 %), 59,653 by more than 8 (6.5 %), 20,808 by more than 32 (2.3 %), the most 241 of 255; turn 8 against turn 16: 307,685; 14,516; 326; 125. Where in the picture they lie was not read. All else below is by file or forecast, and says so.
+ By file (MEASURED by reading): the live page's tier is rough unless the address says otherwise (src/main.ts line 79, defaults tier "rough"); how else a player comes to a live film page I did not read. A headset session draws by its own road, one sample, no lens, no shutter (drawHeadset in src/capture/api.ts), and the trial leaves a session alone (one part). The sample pattern in the pixel is the same every picture ("so edges do not shimmer from frame to frame", src/core/sampler.ts); the lens and shutter patterns turn with the world's tick.
+ WAY 1, each turn shows the samples in so far (what the trial does):
+   - First picture: after the first sample. Here 17.8 s after the document began, where the whole frame came at 82.2 s. (MEASURED, software.)
+   - While they gather the picture changes fifteen times. Turn 1 is one sample: no smoothing of edges, and what the lens and shutter spread is at one place. By the numbers above 2.3 % of the picture stands more than 32 levels from where it ends, 6.5 % more than 8, and by turn 8 that is 0.04 % and 1.6 %.
+   - Every new picture begins again at one sample. So at rest, with nothing moving, the picture would go from the whole one back to turn 1's and gather again, without end: the same 533,747 px (20,808 by more than 32) change at each new picture. In the lobby this does not happen (its frame is drawn once and held); seated it would, each picture. Not read seated: forecast.
+   - Under a software drawer a picture's sixteen turns take about 58 to 64 s (3.6 s each here), so the change is slow: a new stage every 3.6 s. On a drawer that keeps the screen's rate the sixteen turns take 16 screen frames (0.27 s at 60 a second), so the going back to one sample would come about 3.75 times a second. What that is to the eye: UNKNOWN, not read, and I say nothing of how it looks.
+ WAY 2, the last whole picture is held until the sixteen are in (not built; one line less in the trial: the grade to the canvas only on the last turn):
+   - First picture: when all sixteen are in: here about 82 s after the document began, as on the tip today. Before it the canvas holds nothing drawn.
+   - While they gather: 0 px change. At rest the picture never changes after the first. No going back to one sample.
+   - The reload row would read as in the trial by paper (the same one sample with the drawer; one grade call less a turn). Not read.
+ BOTH WAYS ALIKE:
+   - The world is drawn at one tick for the sixteen turns, so a picture of the game is new once in sixteen turns: under software about once a minute as today; on a drawer at the screen's rate 3.75 pictures a second at 60 turns a second, where today a whole film frame goes out each turn the drawer can keep up with. That is the cost on a card, both ways; in px or seconds it is UNKNOWN.
+   - The capture path, stills and clips, is untouched: one still read, the same to the byte.
+ UNKNOWN ON A HEADSET'S OR A DESKTOP'S OWN DRAWER, each by name:
+   - seconds for one film sample and for a whole film frame (no card on my machine; the file's head holds only reload times on a Tesla T4, 0.08 to 0.45 s, of older folders);
+   - whether such a drawer gives the page a turn every screen frame with the fence set after each part, or fewer;
+   - the film reload row's seconds on the tip and on the scratch there (the head: on a card today UNKNOWN);
+   - px that differ between turns in play, where hands, smoke, the fan and the light move within the shutter (my read is at rest);
+   - whether a headset's browser ever shows a live film page outside a session (the default is rough; a session is one sample by its own road);
+   - whether the eye takes way 1's gathering as flicker at 3.75 a second: not a thing I measure.

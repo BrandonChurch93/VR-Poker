@@ -1,0 +1,4 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.

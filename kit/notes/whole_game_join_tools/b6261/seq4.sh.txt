@@ -1,0 +1,24 @@
+#!/bin/bash
+cd /home/user/workspace/VR-Poker
+L=/tmp/b6261/seq4.log
+git switch -q scratch/whole-game-m1-live-sample-a-turn 2>/dev/null
+cp dist.stamp.json /tmp/b6261/dist.stamp.tip.json && mv dist /tmp/b6261/dist_tip
+VRP_SKIP_LOBBY_STILL=1 npm run build > /tmp/b6261/build3.log 2>&1; echo "exit $?" >> /tmp/b6261/build3.log
+echo "BUILT $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) stamp $(tr -d '\n' < dist.stamp.json | cut -c1-200)" >> $L
+run() { # name file pattern cost_s
+  now=$(date +%s); end=$(TZ=America/Boise date -d '08:47:00' +%s)
+  if [ $((now + $4)) -gt $end ]; then echo "NOT BEGUN $1 (cost $4 s would end after 8:47) $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; return; fi
+  sleep 10
+  echo "BEGIN $1 $(TZ=America/Boise date '+%-I:%M:%S %p MT') disk $(df -m / | tail -1 | awk '{print $4}') MB head $(git rev-parse HEAD) status $(git status --short | wc -l)" >> $L
+  npx vitest run --project browser "$2" -t "$3" --reporter=default --reporter=json --outputFile=/tmp/b6261/s4_$1.json >> /tmp/b6261/s4_$1.log 2>&1
+  echo "END $1 exit $? $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L
+}
+run A tests/page.firstframe.test.ts "live-path changes .film" 118
+run B tests/page.b4797-uploads.test.ts "film: in each of three seated frames" 323
+run C tests/page.b4045-reloadparts.test.ts "film, no worker" 191
+run DE tests/join.shaderconsole.test.ts "the plain page, film" 207
+run F tests/page.b3635-reload.test.ts "film and rough, no ask of the drawer" 99
+run G tests/page.b3635-reload.test.ts "film and rough: no shader program" 229
+git switch -q --detach 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 2>/dev/null
+rm -rf dist && mv /tmp/b6261/dist_tip dist && cp /tmp/b6261/dist.stamp.tip.json dist.stamp.json
+echo "TIP BACK $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) index $(sha256sum dist/index.html | cut -c1-16) disk $(df -m / | tail -1 | awk '{print $4}') MB" >> $L

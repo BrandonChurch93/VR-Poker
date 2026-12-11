@@ -1,0 +1,10 @@
+BUILT 8:24:21 AM MT head a6f6f69793876ba083fc989fb476906756a49786 status 0 stamp {  "commit": "a6f6f69793876ba083fc989fb476906756a49786",  "changes": "",  "index": "a5491c8523e8d1d245a2f45813be6999e87105289fecbbc8f1adfa0eaf681d0b",  "lobbyStill": false,  "made": "Dec 11, 2026, 8:2
+BEGIN A 8:24:31 AM MT disk 1636 MB head a6f6f69793876ba083fc989fb476906756a49786 status 0
+END A exit 0 8:27:24 AM MT
+BEGIN B 8:27:34 AM MT disk 1629 MB head a6f6f69793876ba083fc989fb476906756a49786 status 0
+END B exit 0 8:28:25 AM MT
+BEGIN C 8:28:35 AM MT disk 1628 MB head a6f6f69793876ba083fc989fb476906756a49786 status 0
+END C exit 1 8:29:39 AM MT
+BEGIN DE 8:29:49 AM MT disk 1628 MB head a6f6f69793876ba083fc989fb476906756a49786 status 0
+STOPPED BY HAND at red of C, DE cut off unread 8:30:15 AM MT
+TIP BACK BY HAND 8:30:26 AM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 disk 1907 MB
