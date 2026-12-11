@@ -1,0 +1,14 @@
+B6035 (4), second part: wr2's rough on Mesa's with 8 samples given, ONE draw of the game's page. Written at 9:54:43 PM MT Dec 10, before the draw.
+THE DRAW WITH 2 IS NOT MADE: by the blank page (b6035/glslope2.out) a store asked for 2 holds 4 on Mesa's; it would be a draw with 4.
+THE COST: one rough far draw, 50 to 100 s; disk 3511 MB now; LOWEST FORECAST about 3,350 MB (the first draw dipped 162 MB); FLOOR 3,000 MB.
+THE DRAW: draw2.sh give8 /tmp/l33/fardots.knob.mesa.test.ts rough g "/tmp/l18/wr2.rough.glb DONNIE_FARDOTS_GIVE=8". The test copy is
+ b6018/fardots.samples.knob.ts (its "samples off" pass gives the number named in place of 0, and notes the store's own number) with
+ ONE thing changed, named: --use-angle=gl. It keeps no records; the log is read. Nothing made, carried, placed or named.
+FIRST: the probe before and after must say Mesa's llvmpipe; and the log's "asks" list must say 10808 in the given pass (the GL's
+ most 8, the store holds 8). If either fails, the draw says nothing of 8 and I say so.
+WHAT I LOOK FOR, worded before the draw:
+ (1) the shipped pass (4 samples) of the same run: dots 0, 0, 0, 0 and near class 0, as B6035 (3)'s draw read.
+ (2) the pass given 8: dots 0, 0, 0, 0; the piece in one piece at each tick.
+ If the pass given 8 shows a dot, it is a dot on a GL that turns no depth: I say which px, and mail it at once as a thing on no list.
+WHAT IT WOULD SAY: on Mesa's the dots do not rise with the sample count from 0 to 4 to 8. Nothing of a card's GL; nothing of the
+ swiftshader past 4. Line 4 stays NOT MET whatever it prints.

@@ -1,0 +1,28 @@
+B6035 (4), the blank page at 2, 4 and 8 samples. Written at 9:54:43 PM MT Dec 10. Disk 3511 MB (no dip: no checkout). Words first: fc909d6c.
+RED FIRST
+1. Line 4 stays NOT MET. Nothing here takes a dot away. A card's GL UNKNOWN.
+2. 2 SAMPLES CANNOT BE READ on either software GL: a store asked for 2 holds 4, on the swiftshader and on Mesa's alike. So bar (2)
+   is NOT READ at 2; the "2" lines below are draws with 4.
+MEASURED (node glslope2.mjs <way> <samples> [front]; px of 32 on which each strip shows; held = samples of a px that hold strip A, C):
+                                   asked held-by-store    A   B   C   D   E   F    held A, C
+ the swiftshader, behind              4      4           32   0  32   0   0   0     2, 2     bar (1): MET, the new strips see the turn
+ the swiftshader, before              4      4           32   0  32   0  32  32     2, 2     bar (1): MET
+ the swiftshader, behind              2      4           32   0  32   0   0   0     2, 2     (3) a print: asked 2, the store holds 4
+ Mesa's, behind                       2      4            0   0   0   0   0   0     0, 0     not read at 2 (holds 4)
+ Mesa's, before                       2      4           32  32  32  32  32  32     2, 2     not read at 2 (holds 4)
+ Mesa's, behind                       4      4            0   0   0   0   0   0     0, 0     bar (2): MET
+ Mesa's, before                       4      4           32  32  32  32  32  32     2, 2     bar (2): MET, not blind
+ Mesa's, behind                       8      8            0   0   0   0   0   0     0, 0     bar (2): MET
+ Mesa's, before                       8      8           32  32  32  32  32  32     4, 4     bar (2): MET, not blind
+IN WORDS: Mesa's llvmpipe turns no sample's depth at 4 or at 8 samples; at 2 neither GL gives a store of 2. The swiftshader's
+ most is 4. So "whether the dots follow the sample count" can be read at 0, 4 and 8 on Mesa's and at 0 and 4 on the swiftshader.
+THE PRINTS
+[glslope2] way s, samples asked 4, strips at 0.1, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","asked":4,"given":4,"complete":true,"err":0,"sheet":[128,128,128],"A":32,"B":0,"C":32,"D":0,"E":0,"F":0,"of":32,"allOff":64,"sampleA":[192,64,64],"sampleC":[192,64,64],"heldA":2,"heldC":2,"maxSamples":4}
+[glslope2] way s, samples asked 4, strips at -0.1, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","asked":4,"given":4,"complete":true,"err":0,"sheet":[128,128,128],"A":32,"B":0,"C":32,"D":0,"E":32,"F":32,"of":32,"allOff":128,"sampleA":[192,64,64],"sampleC":[192,64,64],"heldA":2,"heldC":2,"maxSamples":4}
+[glslope2] way s, samples asked 2, strips at 0.1, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","asked":2,"given":4,"complete":true,"err":0,"sheet":[128,128,128],"A":32,"B":0,"C":32,"D":0,"E":0,"F":0,"of":32,"allOff":64,"sampleA":[192,64,64],"sampleC":[192,64,64],"heldA":2,"heldC":2,"maxSamples":4}
+[glslope2] way g, samples asked 2, strips at 0.1, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","asked":2,"given":4,"complete":true,"err":0,"sheet":[128,128,128],"A":0,"B":0,"C":0,"D":0,"E":0,"F":0,"of":32,"allOff":0,"sampleA":[128,128,128],"sampleC":[128,128,128],"heldA":0,"heldC":0,"maxSamples":8}
+[glslope2] way g, samples asked 2, strips at -0.1, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","asked":2,"given":4,"complete":true,"err":0,"sheet":[128,128,128],"A":32,"B":32,"C":32,"D":32,"E":32,"F":32,"of":32,"allOff":192,"sampleA":[192,64,64],"sampleC":[192,64,64],"heldA":2,"heldC":2,"maxSamples":8}
+[glslope2] way g, samples asked 4, strips at 0.1, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","asked":4,"given":4,"complete":true,"err":0,"sheet":[128,128,128],"A":0,"B":0,"C":0,"D":0,"E":0,"F":0,"of":32,"allOff":0,"sampleA":[128,128,128],"sampleC":[128,128,128],"heldA":0,"heldC":0,"maxSamples":8}
+[glslope2] way g, samples asked 4, strips at -0.1, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","asked":4,"given":4,"complete":true,"err":0,"sheet":[128,128,128],"A":32,"B":32,"C":32,"D":32,"E":32,"F":32,"of":32,"allOff":192,"sampleA":[192,64,64],"sampleC":[192,64,64],"heldA":2,"heldC":2,"maxSamples":8}
+[glslope2] way g, samples asked 8, strips at 0.1, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","asked":8,"given":8,"complete":true,"err":0,"sheet":[128,128,128],"A":0,"B":0,"C":0,"D":0,"E":0,"F":0,"of":32,"allOff":0,"sampleA":[128,128,128],"sampleC":[128,128,128],"heldA":0,"heldC":0,"maxSamples":8}
+[glslope2] way g, samples asked 8, strips at -0.1, browser 159.0.8154.6: {"webgl2":true,"renderer":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","asked":8,"given":8,"complete":true,"err":0,"sheet":[128,128,128],"A":32,"B":32,"C":32,"D":32,"E":32,"F":32,"of":32,"allOff":192,"sampleA":[192,64,64],"sampleC":[192,64,64],"heldA":4,"heldC":4,"maxSamples":8}
