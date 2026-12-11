@@ -6666,3 +6666,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - STATED by him: tests/scene.sal.mouth-drawn.test.ts lost its worker at 5:17 AM before any row ran; 4 rows NOT READ on his machine; cause UNKNOWN; he reads it again. His unit group ended 6:51:59 AM.
 - MEASURED by me, file read: not on the list; in my unit whole the file's 4 rows passed and no file was without a row.
 - A miss of mine: in (1817) I wrote "ls-remote at 6:47 AM"; the clock I had read was 6:46:31 AM and the ls-remote came right after it; 6:47 was not read from the clock.
+
+### Heartbeat, holding (clock read 7:07:01 AM MT, Dec 11; disk 1,932 MB free, MEASURED)
+- STATED by the third reader, 7:05 AM: unit 728 of 728 ended 6:51:59 AM, 24 failed, all named; the mouth-drawn file read again alone, 4 of 4 passed; headset 8 of 8 in his turn 1; the film reload row red by name (row 29). His END is to come.
+- Tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote (MEASURED). Nothing laid. Offer 476df052 waits. The teeth-band row: UNKNOWN between two readings (B6231 (2)). Count 33 against 36.
