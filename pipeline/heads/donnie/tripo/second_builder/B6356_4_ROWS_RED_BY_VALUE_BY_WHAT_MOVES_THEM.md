@@ -1699,3 +1699,22 @@ corners the dark px of the mouth's piece came with it. Which of
 the three would take them away (the list's weights, the head's
 lips at the corners, or the fit's hollow) no record says.
 Disk / 2658 MB.
+
+### The 6 rows: what stands behind their dark px. FORECAST, before any run (12:59 PM MT)
+
+A READ OF FITTED FILES; calls nothing MET; no draw. The traces the
+record read stand on this disk (/tmp/rr/k60/k60.tr.{film,rough}.
+{right,left}.json; their sha256 are the record's own, MEASURED).
+Reader: corner_pit_dark_px_and_the_skin_behind_them.py, mine, new.
+For each dark px of the mouth's piece (gl) it says whether the
+trace holds a front side of the head's skin behind it, and how
+near. From the record's own lists (a print): on film most of
+these px lie in columns where the lips' loop by points reads not
+open (picture right 24 of 34, picture left 33 of 34); on rough's
+picture left 7 of 21.
+Forecast, the less sure: on film over half of the px have a front
+side of the head's skin no more than 15 mm behind them (the hollow
+stands before the skin there); on rough's picture left under half.
+Tells: a px of the hollow with the lips' skin close behind it is
+the piece drawn before the skin; one with no skin behind is seen
+through the open lips. It does not say whose the mend is.
