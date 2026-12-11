@@ -440,3 +440,36 @@ t_frw7_rough_hem.txt, t_frw7_rough_frozen_hem.txt, t_frw7_rough_hem_near.txt, t_
   copies +15.5 to +41.6); blue's fall over red's 0.95, 1.08.
 - The sheet's method on the page (no bar): right 0.0367, 0.0382; left 0.0328, 0.0350 (as it stands 0.0346, 0.0351;
   0.0307, 0.0321; the copies 0.0254 to 0.0392).
+
+## Added 23:35 MT: the sixth way on the page at frame 400, film (MEASURED; a read only; drawn after the forecast's push of 23:25 MT)
+
+Files: t_frw7_film.txt, t_frw7_tab_film.txt, t_frw7_t2_film.txt, t_frw7_film_hem.txt, t_frw7_film_frozen_hem.txt,
+t_frw7_film_hem_near.txt, t_frw7_hue_film.txt, t_frw7_width_film.txt, t_frw7_dips_c008.txt, t_strip_sides_film7.txt,
+t_strip_near_film7.txt, t_lay_steps_film7.txt, t_lay_rule_zsub_film7.txt.
+
+- Controls: the same draw twice 0 px; as it stands against the kept still of the thread's run 0 px; the sixth against
+  as it stands 17,031 px differ, 8,525 by more than 8 of 255. The tree after: ad2d9f1e, 0 changed.
+- (RF5), THE RED I FORECAST: r/g of the thread by the bar's own tool right 1.414, left 1.421 against 1.40: OUTSIDE on
+  both of film's cuffs (forecast 1.40 to 1.42: the left is 0.001 over its top). With rough (1.400 on the edge, 1.379):
+  two cuffs of four outside, not the three or four I forecast. (T1) right 1.392, left 1.503: inside (forecast 1.39 to
+  1.41 on the right: held). THE WAY FALLS ON (T2) ON FILM AND IS NOT OFFERED.
+- (RF1): right 0.71, 0.72; left 0.69, 0.72 (inside; forecast held). (RF2): right +0, -1; left -2, -2 px (inside).
+- (RF3): right 0.036, 0.031 W; left 0.040, 0.031 W: the left's first row OUTSIDE by 0.002, as forecast.
+- (RF4): right 0.933, left 0.927 (inside; forecast held).
+- (RF6), said twice. By the tool as it stands: last 3 px right 35.9 to 37.5 (+1.6: over the bar's 1 step), left 35.2 to
+  34.6; rim right 58.6 to 58.8, left 56.5 to 56.4. By the kept lay: last 3 px right 35.9 to 35.9, left 35.2 to 35.3; rim
+  right 58.6 to 58.7, left 56.5 to 56.4. Px that differ within 6 px of the hem's line by hem_near.py: 1 and 1 (nearest
+  5.1 and 5.9 px); by the tool's own strips 26 and 20 samples, all on the cuff's side, none within 3 px; inside the last
+  3 px as the kept lay places it 0 of 1,290 and 0 of 1,230 samples. The zero stepped one line of its grid on the right
+  cuff again (2.25 to 1.75 px). So the +1.6 is said as the TOOL's and not the picture's. With the zero taken between the
+  grid's lines (HEM_LAY_READ.md): right 37.0 to 37.4, left 35.4 to 35.2.
+- The cuff's median by the hem tool (no bar): right 50.8 to 43.0, left 49.7 to 43.5.
+- The row's own columns (no bar), dark columns' medians: thread by colour 0.97 (0.65 to 1.00), colour kept 0.80, luma
+  over the cloth beside 0.70 (0.58 to 0.80), under the cloth's 1.00. Rough: 0.87, 0.72, 0.66 (0.54 to 0.69), 1.00.
+  As it stands: film 0.44, 0.57, 1.05, 0.38; rough 0.45, 0.67, 0.95, 0.62. The copies' three pictures' medians: thread
+  0.61, 0.67, 0.99; kept 0.77, 0.81, 0.84; luma 0.71, 0.70, 0.76; under 1.00. MY FORECAST MISSED on film's luma: I said
+  0.9 to 1.0; it read 0.70.
+- The cloth's hue by the first row, thread left out: red less blue steps +11.5 (right), +10.1 (left) from the box's (the
+  copies +15.5 to +41.6).
+- The sheet's method on the page (no bar): right 0.0338, 0.0373; left 0.0297, 0.0338 (as it stands 0.0310, 0.0348;
+  0.0268, 0.0300).

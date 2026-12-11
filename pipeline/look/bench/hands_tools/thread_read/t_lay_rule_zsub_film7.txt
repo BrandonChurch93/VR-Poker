@@ -1,0 +1,2 @@
+film c008 left             cuff 43.3 | sleeve 45.2 | cuff over sleeve 0.958 | rim 1.301 = 56.3 | last 3 px 0.814 = 35.2 | least by the 
+film c008 right            cuff 43.0 | sleeve 50.4 | cuff over sleeve 0.853 | rim 1.367 = 58.8 | last 3 px 0.870 = 37.4 | least by the 
