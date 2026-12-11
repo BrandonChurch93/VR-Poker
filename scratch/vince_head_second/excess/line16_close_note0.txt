@@ -1,0 +1,35 @@
+line16_close_note0.txt -- before any run, written 1:53:56 AM MT, Friday December 11, by /root/vince_head_second: what line16_close_read.py changes against line16_seat_read.py, by diff, whole lines (made by the diff command; no word of mine below but the heading). ast.parse: no error.
+
+=== diff line16_seat_read.py line16_close_read.py
+1,4c1,4
+< # line16_seat_read.py -- the read of line16_seat_words.txt (pushed before this tool): whether point 5830 of the placed film shows from
+< # the seat. By files and one kept still alone: no make, no draw, no test, no bar; no file written. Run in the clone at agent/head-vince
+< # under ulimit -v 3000000, python3 -B. One process. No line is cut but each pose record's word "what", of which the first 110
+< # characters are printed (said in that line).
+---
+> # line16_close_read.py -- the read of line16_close_words.txt (pushed before this tool): whether point 5830 of the placed film shows from
+> # the CLOSE camera (the seat's eye, 13.3 degrees). line16_seat_read.py with the camera, the stills and one added check changed; the lines
+> # changed are in line16_close_note0.txt by diff. By files and two kept stills alone: no make, no draw, no test, no bar; no file written.
+> # Under ulimit -v 3000000, python3 -B. One process. No line is cut but each pose record's word "what" (its first 110 characters, said there).
+13,15c13,15
+< GLB = "public/assets/men/vince-head.film.glb"; CAM = "0,1.25,0.898,-0.859,1.23,0,70"; PT = 5830; MARGIN = 3
+< STILL = "/tmp/vh/joinrest/V_asis_film/vince_film_seat_rest.png"
+< POSES = [("(a) the rest, the kept still's own record", "/tmp/vh/joinrest/V_asis_film/restb.film.json", STILL), ("(b) the laugh, a record of Dec 9", "/tmp/vh/pw/laugh.film.json", None), ("(c) the cards, a record of Dec 9", "/tmp/vh/pw/cards.film.json", None)]
+---
+> GLB = "public/assets/men/vince-head.film.glb"; CAM = "0,1.25,0.898,-0.827,1.26,0,13.3"; PT = 5830; MARGIN = 3
+> STILL = "/tmp/vh/joinrest/V_asis_film/vince_film_close_rest.png"; STILL_B = "/tmp/vh/lower4/drawB/vince_film_close_laugh.png"
+> POSES = [("(a) the rest, the kept still's own record", "/tmp/vh/joinrest/V_asis_film/restb.film.json", STILL), ("(b) the laugh, a record of Dec 9", "/tmp/vh/pw/laugh.film.json", STILL_B), ("(c) the cards, a record of Dec 9", "/tmp/vh/pw/cards.film.json", None)]
+20c20
+< print("line16_seat_read.py | the placed film %s blob %s | shade_sum.py blob %s | the kept still %s blob %s | point %d | camera %s, 1280 x 720" % (GLB, blob(GLB), blob("/tmp/vh/seam/shade_sum.py"), STILL, blob(STILL), PT, CAM))
+---
+> print("line16_close_read.py | the placed film %s blob %s | shade_sum.py blob %s | the kept stills %s blob %s and %s blob %s | point %d | camera %s, 1280 x 720" % (GLB, blob(GLB), blob("/tmp/vh/seam/shade_sum.py"), STILL, blob(STILL), STILL_B, blob(STILL_B), PT, CAM))
+33a34,38
+>     if still:
+>         wj = os.path.dirname(still) + "/weights.jsonl"; rws = [json.loads(l_) for l_ in open(wj)] if os.path.exists(wj) else []; rw = [r_ for r_ in rws if os.path.basename(r_.get("cell", "")) == os.path.basename(still)]; fp = ((rw[0].get("foldRead") or {}).get("fourPx") or {}) if rw else {}
+>         if fp: print("   the still's own row (%s) against this projection: its px of %d points (%s): the greatest difference %.3f px" % (wj, len(fp), ", ".join(sorted(fp)), max(max(abs(X[int(k_)] - v_[0]), abs(Y[int(k_)] - v_[1])) for k_, v_ in fp.items())))
+>         else: print("   the still's own row: %s: no px of points to check the camera and the pose by" % ("%d row(s) of that name in %s, none with foldRead.fourPx" % (len(rw), wj) if rws else "no weights.jsonl beside the still"))
+>     else: print("   no still at this pose: no check of the camera and the pose")
+67c72
+<     print("   the px that hold at least one such place: %d%s" % (len(yy), "" if not len(yy) else ". Each: x, y | places under the middle, A, B, the 64 | the share of %d by the 64%s" % (PT, " | the kept still's colour there | left | right | over | under" if still else " | no still of the placed film is kept at this pose")))
+---
+>     print("   the px that hold at least one such place: %d%s" % (len(yy), "" if not len(yy) else ". Each: x, y | places under the middle, A, B, the 64 | the share of %d by the 64%s" % (PT, " | the kept still's colour there | left | right | over | under" if still else " | no still is read at this pose")))
