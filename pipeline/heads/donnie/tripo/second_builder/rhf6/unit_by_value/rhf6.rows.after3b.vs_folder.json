@@ -8,12 +8,12 @@
  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
  "film": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b7539",
  "rows": 362,
- "failed": 257,
- "passed": 105,
+ "failed": 252,
+ "passed": 110,
  "other": 0,
  "failedByWhy": {
-  "the reading in the folder is of another head file, or there is none": 126,
-  "by value": 131
+  "the reading in the folder is of another head file, or there is none": 117,
+  "by value": 135
  },
  "failedByValue": [
   {
@@ -361,6 +361,14 @@
    "says": "AssertionError: expected 0.0207 to be greater than or equal to 0.025"
   },
   {
+   "name": "Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 px by a pair's row, a row under the skin at rest, or the head's lining outside the opening, read on this head file",
+   "says": "AssertionError: expected 33 to be +0 // Object.is equality"
+  },
+  {
+   "name": "Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 px by a pair's row, a row under the skin at rest, or the head's lining outside the opening, read on this head file",
+   "says": "AssertionError: expected 2 to be +0 // Object.is equality"
+  },
+  {
    "name": "Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px by a pair's row, a row under the skin at rest, or the head's lining outside the opening, read on this head file",
    "says": "AssertionError: expected 14 to be +0 // Object.is equality"
   },
@@ -371,6 +379,14 @@
   {
    "name": "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) rough, jawOpen 1, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
    "says": "AssertionError: expected 18 to be +0 // Object.is equality"
+  },
+  {
+   "name": "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+   "says": "AssertionError: expected 45 to be +0 // Object.is equality"
+  },
+  {
+   "name": "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+   "says": "AssertionError: expected 24 to be +0 // Object.is equality"
   },
   {
    "name": "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
@@ -903,42 +919,6 @@
    "says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'a4ed93f6a86663b651150880d795190724573\u2026' // Object.is equality"
   },
   {
-   "name": "Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 px by a pair's row, a row under the skin at rest, or the head's lining outside the opening, read on this head file",
-   "says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'a4ed93f6a86663b651150880d795190724573\u2026' // Object.is equality"
-  },
-  {
-   "name": "Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 px by a pair's row, a row under the skin at rest, or the head's lining outside the opening, read on this head file",
-   "says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'a4ed93f6a86663b651150880d795190724573\u2026' // Object.is equality"
-  },
-  {
-   "name": "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
-   "says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'a4ed93f6a86663b651150880d795190724573\u2026' // Object.is equality"
-  },
-  {
-   "name": "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
-   "says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'a4ed93f6a86663b651150880d795190724573\u2026' // Object.is equality"
-  },
-  {
-   "name": "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
-   "says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'a4ed93f6a86663b651150880d795190724573\u2026' // Object.is equality"
-  },
-  {
-   "name": "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
-   "says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'a4ed93f6a86663b651150880d795190724573\u2026' // Object.is equality"
-  },
-  {
-   "name": "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
-   "says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'a4ed93f6a86663b651150880d795190724573\u2026' // Object.is equality"
-  },
-  {
-   "name": "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
-   "says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'a4ed93f6a86663b651150880d795190724573\u2026' // Object.is equality"
-  },
-  {
-   "name": "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
-   "says": "AssertionError: expected 'ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd\u2026' to be 'a4ed93f6a86663b651150880d795190724573\u2026' // Object.is equality"
-  },
-  {
    "name": "Donnie's rough head carries the hair's fold's texels step nc1 and differs from the rough before it in 17 px of the normal picture alone (B2529 (1)) rough: a chain of two readings. Sha256 205d9630 against the rough before it (sha256 90406a6d): the draws, the materials' numbers, the nodes and the skins are the same and of the pictures the normal one alone differs. This folder's rough against sha256 205d9630: the shapes jawOpen and viseme_aa of the draw head differ at 42 points each and nothing else does",
    "says": "AssertionError: the second reading is of this folder's rough file: expected 'fa1c1f2c5abc52069f68d5b3562e21c9ded51\u2026' to be '0ede6f9a04447d4eb7fdc6c39264f5620a3a1\u2026' // Object.is equality"
   },
@@ -1228,13 +1208,8 @@
   "Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 px by a pair's row, a row under the skin at rest, or the head's lining outside the opening, read on this head file",
   "Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px by a pair's row, a row under the skin at rest, or the head's lining outside the opening, read on this head file",
   "Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3)) rough, jawOpen 1, 26.3 from the seat, both drawers: 0 px by a pair's row, a row under the skin at rest, or the head's lining outside the opening, read on this head file",
-  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
-  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
-  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
-  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
   "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) rough, jawOpen 1, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
   "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
-  "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
   "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
   "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
   "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) rough, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
@@ -1388,9 +1363,14 @@
   "Donnie's lower lip's top band on rough reads as film's on the same view (B2419 (3)) rough, at rest, on the page from the seat at 26.3 degrees upright: the band's lum and the part of it with red at 255 are no more than film's on the same view, read on these head files",
   "Donnie's lower lip's top band on rough reads as film's on the same view (B2419 (3)) rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the band's lum and the part of it with red at 255 are no more than film's on the same view, read on these head files",
   "Donnie's doubled triangles that lie under the skin at rest stay under it at the laugh's peak (B2445 (3)) rough, at the laugh's peak, as the seat's camera sees the head: 0 doubled pairs that lie under the skin at rest stand just in front of it, read on this head file",
+  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
+  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
+  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
+  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
   "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
   "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) rough, the page's widest speech, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
   "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) rough, jawOpen 1, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
+  "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
   "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) rough, jawOpen 1, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
   "Donnie's laugh on the page: no px of the head file stands as an island enclosed by the black of the open mouth (B2791 (1)) rough, the laugh's widest face, 26.3 from the seat, both drawers: 0 px of the HEAD FILE in islands enclosed by the opening's black in two draws of three, read on this head file",
   "Donnie's lower lid's edge at his laugh's peak against the copy of F3: a reading, no bar (B3007 (1)) the readings are there for both tiers and both drawers and are printed with a MET or NOT MET mark",
@@ -1489,11 +1469,6 @@
    "Donnie's lower lip's top band on rough reads as film's on the same view (B2419 (3)) rough, at rest: in the head's own paint, with no light, the band's lum is no more than 2 of 255 over film's on the same view, read on these head files",
    "Donnie's lower lip's top band on rough reads as film's on the same view (B2419 (3)) rough, at the laugh's peak: in the head's own paint, with no light, the band's lum is no more than 2 of 255 over film's on the same view, read on these head files",
    "Donnie's doubled triangles that lie under the skin at rest stay under it at the laugh's peak (B2445 (3)) film, at the laugh's peak, as the seat's camera sees the head: 0 doubled pairs that lie under the skin at rest stand just in front of it, read on this head file",
-   "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
-   "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, the page's widest speech, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
-   "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
-   "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
-   "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) film, jawOpen 1, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
    "Donnie's upper lip's edge does not hang under the line between the mouth's corners at the laugh's hold (B4096 (1)) film, the laugh's hold, 26.3 handed to setCamera, drawer gl: the lip's edge at the mouth's middle stands at most 0.01 W under the line between the mouth's corners, read on this head file's fitted file",
    "Donnie's upper lip's edge does not hang under the line between the mouth's corners at the laugh's hold (B4096 (1)) film, the laugh's hold, 26.3 handed to setCamera, drawer ss: the lip's edge at the mouth's middle stands at most 0.01 W under the line between the mouth's corners, read on this head file's fitted file",
    "Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4)) film, sound F1.32 frame 23, 26.3 handed to setCamera, drawer gl: the lip's edge at the mouth's middle stands within 0.01 W of where it stood on the pair ecafd11e and 0ede6f9a, read on this head file's fitted file",

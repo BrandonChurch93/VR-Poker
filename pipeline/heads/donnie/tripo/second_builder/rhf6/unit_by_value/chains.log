@@ -15,3 +15,8 @@ chain 3a exit 0 812 s 11:03:14 PM
 rows 3a exit 0 11:03:20 PM
   rows 362 ; passed 105 (standing folder 190 ); not passed by value 131 ( 169 ); for no reading of this file 126 ( 3 ); red now, not there ["Donnie's film head made from Brandon's file (/dev/shm/x/fold.rhf6/donnie-head.film.glb) is there, and it is the file its json names", "Donnie's iris ring on the page, by the light's reader (B1721) film: the ring's L is within 14.2 to 24.7 on the light's close
 after: main 3 files differing; free 2739 MB; done 11:03:20 PM
+chain 3b start (trial_chain_3_the_mouth_on_the_page.sh box film), free 2738 MB; main 6bd124a53 11:04:08 PM
+chain 3b exit 0 1217 s 11:24:25 PM
+rows 3b exit 0 11:24:31 PM
+  rows 362 ; passed 110 (standing folder 190 ); not passed by value 135 ( 169 ); for no reading of this file 117 ( 3 ); red now, not there 78 ; red there, not now 0 ; by value now, not by value there 0 ; by value there, not by value now 33
+after: main 0 files differing; free 2738 MB; done 11:24:31 PM

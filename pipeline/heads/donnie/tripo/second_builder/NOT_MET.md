@@ -5349,3 +5349,13 @@ report). So on paper a mend by shapes' rows would not end at
 three shapes: the rim there turns under most of the mouth's
 shapes. Weight 1 alone is not a weight read from play: UNKNOWN
 which of the 35 play reaches. Nothing is built on this.
+
+## The by-value read of the scratch film: after chain 3b (11:25 PM)
+
+MEASURED (job 1212, chain 3b, 1,223 s with the rows; the job's own
+line): 362 rows; 110 passed; 135 not passed by value; 117 for no
+reading of this file. Red now and not red on the standing folder
+78; red there and not now 0; red by value now and not by value
+there 0; by value there and not by value now 33.
+B6064 (the lead, 11:17 PM): the read is taken as it stands; a
+trial mend of the rim on scratch in the gap before chain 8.
