@@ -1,0 +1,24 @@
+B6443 (3), ADDENDUM to b6443.3.laugh-line.print.txt (at ae19af6e): two of its UNKNOWNs, read by file. Nothing run.
+Written 12:55:00 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT CAST by the first table. Headset: UNKNOWN.
+
+MISS FIRST: my mail to the first table builder headed "12:54 PM" was headed without a clock read just before it; the
+clock read 12:53:43 PM before it and 12:54:15 PM after it.
+
+1. WHICH OF DONNIE'S ROWS SHIP (the print said UNKNOWN by file). MEASURED by
+     git show ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1:public/audio/manifest.json   (read by a python one-liner)
+   the list holds 772 items; F1.31, F1.32, F1.33, F1.34 and F1.35 are each kind "line" with a file, so by
+   src/sound/manifest.ts:198-201 (lineSecondsFrom) and src/talk/system.ts:174 (hasLineFile) all five are in his pool
+   where a world's talk is joined to that list. The list is the same blob on ab14c7dc and on its parent a97378a6
+   (git rev-parse <commit>:public/audio/manifest.json gives 48219cb8271a on both). D1.r02 is in the list too (a file of
+   its own, 0.88 s) but is not one of REACTIVE_LAUGH_ROWS.Donnie (system.ts:42-48), so the pool does not hold its id.
+   So, on that list: parent draws int(5) over F1.31..F1.35 and gets F1.32; ab14c7dc draws int(4) over F1.32..F1.35 and
+   gets F1.33. One lot between 0.25 and 0.4 gives both. The lot's own value: still UNKNOWN (it would take a run).
+   That my lists of today were made on a world joined to that very list: STATED from the probes' own print of 772 items.
+
+2. WHY THE NIGHT THEN RUNS 87 TICKS LATER (the print said NOT READ). By the same list: F1.32 lasts 6.48 s, F1.33 7.93 s;
+   7.93 - 6.48 = 1.45 s; at "tickHz": 60 (config/showcase.json:640) that is 87 ticks.
+   From my two lists (MEASURED today): the line after the laugh at tick 21484 starts at tick 21959 on the joined code
+   (475 ticks after) and at 21872 on the parent (388 ticks after): 87 apart. 7.93 s is 475.8 ticks, 6.48 s is 388.8.
+   So the 87 is the longer laugh's own length. Where the 88th tick comes from: NOT READ.
+
+WHAT THIS DOES NOT SAY: that either laugh is the right one; that ab14c7dc is wrong; anything about a seed other than 2.
