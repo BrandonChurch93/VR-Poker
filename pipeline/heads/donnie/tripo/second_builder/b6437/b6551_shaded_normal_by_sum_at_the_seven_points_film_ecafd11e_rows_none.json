@@ -1,0 +1,135 @@
+{
+ "tool": "shaded_normal_at_named_points_under_a_face_if_named_shapes_carried_rows_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "face": "F1.33's peak",
+ "shapes": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "eyeBlinkLeft": 0.067,
+  "eyeBlinkRight": 0.067
+ },
+ "shapesGivenARowInMemory": {},
+ "rowsGiven": 0,
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "allOfTheHead": {
+  "pointsTheFaceMoves": 9650,
+  "offOver5Deg": 5569,
+  "offOver10Deg": 4144,
+  "offOver20Deg": 2386,
+  "offOver30Deg": 1348,
+  "largestOffDeg": 168.1,
+  "meanOffDeg": 14.53
+ },
+ "inTheBox": {
+  "pointsTheFaceMoves": 799,
+  "offOver5Deg": 772,
+  "offOver10Deg": 715,
+  "offOver20Deg": 501,
+  "offOver30Deg": 244,
+  "largestOffDeg": 110.6,
+  "meanOffDeg": 28.0
+ },
+ "points": [
+  {
+   "point": 3068,
+   "restMm": [
+    30.81,
+    -89.33,
+    22.95
+   ],
+   "skin": true,
+   "movedMm": 21.54,
+   "turnDeg": 31.9,
+   "offDeg": 31.9
+  },
+  {
+   "point": 2996,
+   "restMm": [
+    33.1,
+    -89.88,
+    20.86
+   ],
+   "skin": true,
+   "movedMm": 22.59,
+   "turnDeg": 34.8,
+   "offDeg": 34.6
+  },
+  {
+   "point": 2918,
+   "restMm": [
+    34.44,
+    -90.26,
+    19.5
+   ],
+   "skin": true,
+   "movedMm": 23.71,
+   "turnDeg": 35.2,
+   "offDeg": 34.9
+  },
+  {
+   "point": 2995,
+   "restMm": [
+    31.35,
+    -88.83,
+    23.44
+   ],
+   "skin": true,
+   "movedMm": 21.51,
+   "turnDeg": 30.2,
+   "offDeg": 30.2
+  },
+  {
+   "point": 2852,
+   "restMm": [
+    33.81,
+    -89.35,
+    21.21
+   ],
+   "skin": true,
+   "movedMm": 22.9,
+   "turnDeg": 31.3,
+   "offDeg": 31.3
+  },
+  {
+   "point": 3149,
+   "restMm": [
+    28.42,
+    -89.0,
+    24.62
+   ],
+   "skin": true,
+   "movedMm": 20.29,
+   "turnDeg": 34.5,
+   "offDeg": 34.5
+  },
+  {
+   "point": 3215,
+   "restMm": [
+    27.79,
+    -89.32,
+    24.11
+   ],
+   "skin": true,
+   "movedMm": 19.84,
+   "turnDeg": 47.7,
+   "offDeg": 47.7
+  }
+ ]
+}

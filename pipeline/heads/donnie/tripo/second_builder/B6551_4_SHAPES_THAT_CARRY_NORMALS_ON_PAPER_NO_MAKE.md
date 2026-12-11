@@ -616,3 +616,32 @@ run:
 - Z10: with no rows, 5 or more of the 7 are over 30 degrees off.
 - Z11: with rows in all 14, 4 or more of the 7 stay over 10
   degrees off.
+
+## The sum at the seven points (3:48 PM MT), film ecafd11e
+
+A SUM IN MEMORY, head NOT FITTED, no file made, no draw; it says
+nothing of a px or of light. Reader at 8d66f630b, unchanged;
+F1.33's peak. Beside my own B5546 (2) record; his records do not
+hold these points. Records: b6437/b6551_shaded_normal_by_sum_at_
+the_seven_points_film_ecafd11e_rows_*.json (two).
+
+The seven are skin of the +x end (rest x 27.8 to 34.4, y -88.8 to
+-90.3 mm); the peak moves them 19.8 to 23.7 mm.
+
+| point | the surface turns, deg | off as the file stands, deg | off with rows in all 14, deg |
+|---|---|---|---|
+| 3068 | 31.9 | 31.9 | 4.7 |
+| 2996 | 34.8 | 34.6 | 4.3 |
+| 2918 | 35.2 | 34.9 | 18.8 |
+| 2995 | 30.2 | 30.2 | 6.0 |
+| 2852 | 31.3 | 31.3 | 14.8 |
+| 3149 | 34.5 | 34.5 | 10.0 |
+| 3215 | 47.7 | 47.7 | 5.0 |
+
+Z10 HELD (7 of 7 over 30 degrees as the file stands). Z11 MISSED:
+with rows, 2 of the 7 are over 10 degrees off (2918, 2852; 3149
+reads 10.0), not 4 or more. So at these seven the rows would do
+most of the turn (30 to 48 degrees off down to 4 to 19), more
+than I forecast, though over the +x end's box as a whole 116 of
+165 points stay over 10 degrees off. Sum by a tool's adding: 86
+cells, 31 not held, 2 not judged.
