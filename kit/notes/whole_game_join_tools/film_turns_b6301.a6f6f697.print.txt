@@ -822,3 +822,55 @@ FORECAST:
       likely red than green (my four readings of it today, tip and T: all red). B4561 prints 0 programs first built after the press.
   M3  page.b3198-portraits 3 of 3, ui.words.pass5.browser 3 of 3, ui.words3d 8 of 8 green.
   M4  No row changes state against the readings named. A red off the list: stop and mail at once.
+
+==== B6445 (3) / B6449: THE RUN BEGUN, THE HEADSET FILE; THE PAPER, written 12:59:50 PM MT Dec 11 (clock in its own step; disk 1,522 MB while a second dist stands, floor 1,500) ====
+A MISS OF MINE, FIRST: the lead's B6449 (12:52 PM) asks the 4 browser files of the set BEFORE the whole group. My run was begun at 12:52:17 PM, before
+  that mail reached me, in the order headset, reload, portraits, pass5, words3d. All 4 files are in it, each alone, forecast pushed first (e277ce48),
+  but the headset file went ahead of them. I did not stop the run to turn the order; the reads are separate processes on one build.
+DISK, said at once (B6317 (4)): 1,517 to 1,531 MB free while the trial's dist stands beside the tip's. The script begins no file under 1,500.
+HEADSET FILE ON T2, MEASURED 12:52:38 to 12:59:22 PM, tests/engine.headset.test.ts alone: 8 rows, 8 green. Row A (starts a session from Sit down)
+  137.4 s; row B (M45, a lost context) 125.3 s; the 1280x720 row 72.1 s; the delayed-pictures row 33.7 s. Forecast M1 HELD.
+  Against the tip: the third reader's 28 turns, 8 of 8, row A about 137 s, row B about 125 s (STATED by him). My own reading on the tip today: none,
+  UNKNOWN. No row changes state.
+
+ON PAPER (a): WHAT THE LOBBY TURN PAYS MORE WITH THE ASK MOVED THERE. From the four rough reads kept (a8_S1, S2 = the tip; a8_R1, R2 = T2). MEASURED.
+                                                               the tip  S1 | S2          T2  R1 | R2
+  the lobby turn that holds the first asks, on the page's thread   5,646.1 | 5,519.9 ms     5,927.5 | 5,505.5 ms
+  drawer calls of 50 ms or over on it (all getProgramParameter)   42, 4,775.2 | 40, 4,528.2 ms   42, 5,026.0 | 39, 4,447.7 ms
+  from that turn's end to the next turn's start                       44.4 | 35.1 ms           78.1 | 72.0 ms
+  Sit offered, after the address                                      9.26 | 8.90 s            9.53 | 9.21 s
+  from that turn's end to the press                                  582.5 | 602.9 ms         554.9 | 767.9 ms
+  the batch's own ask on that turn                                   (not there)              under 50 ms: it is NOT among the calls of 50 ms or over
+  - On the page's thread the lobby turn reads -14.4 to +407.6 ms against the tip's reads; the two T2 reads lie one under both tip reads and one over
+    both, 422 ms apart themselves. So what the ask adds there CANNOT BE PARTED from the reads' own spread with two reads a side. The ask itself: under
+    50 ms; its own ms NOT READ (the reader writes down only calls of 50 ms or over; the turn's sums begin at the press).
+  - The one thing both T2 reads show over both tip reads: the gap from that turn's end to the next turn's start, 28 to 43 ms more. Cause not parted:
+    the one draw of 0 indices and the atlas's storage go to the drawer on that turn (on T2 turn 2 holds 0 texStorage2D calls where the tip holds 1,
+    MEASURED; so the 1024x1024 storage is laid before the press. On which lobby turn: NOT READ).
+  - Sit offered reads 0.29 s later by the means; the reads overlap (9.21 under 9.26). Not parted; two reads a side.
+  - Against that: turn 2 after the press holds the page's thread 4,834 to 5,129 ms less (4,979.5, 5,222.6 -> 145.1, 94.1).
+  - WHY SO LITTLE THERE AND SO MUCH ON TURN 2 (STATED, from B6381's split): the 4.7 to 5.1 s is not the ask's work; it is the drawer still held by
+    the drawn turn before, and the ask is the first call that waits on it. On the lobby turn the asks come one after another on a drawer that is
+    already being waited on, so one more waits for little.
+ON PAPER (b): COULD THE SAME EARLY ASK BE MADE FOR THE FIRST CAPTION'S CARD. Nothing made.
+  WHAT STANDS ON THE CAPTION'S TURN TODAY, MEASURED:
+    rough, T2: turn 2 on the page's thread 145.1 | 94.1 ms; of it the card's making (card asked -> card kept) 52 | 24 ms (tip: 57 | 26 ms); 5 texSubImage2D
+      calls, 0.5 to 4.8 ms together. No program asked there any more.
+    film, tip and T2: the caption's turn 330.8 | 225.3 | (not ended) | 262.1 ms; the card's making 80 | 50 | 50 | 60 ms; the plate's program
+      (MeshPhysicalMaterial [USE_MAP USE_SHADOWMAP], linked 2 turns before the press) FIRST ASKED on that turn: 2 getProgramParameter calls 2.1 to
+      2.5 ms, 103 getUniformLocation calls 0 to 0.3 ms; 1 texStorage2D. No call of 50 ms or over. So on film the ask does not wait.
+  THE PROGRAM, film: YES, the same form would carry it: the plate shown once with nothing to draw at the first real render. It would move about 2.5 ms
+    and 103 small calls off the caption's turn. FORECAST: no change a read of two a side could part (under 5 ms in a turn of 225 to 331 ms).
+  THE CARD ITSELF: its key is made in src/ui/words3d.ts (the caption branch) of the speaker, whether his face picture is loaded, the lamp's dim
+    (100), the text, and the plate's width over its height from the placer (222). In my 8 reads today the key was the same every time:
+    caption|Donnie|f|100|There he is!|222 (the script's E1.01, "The first time you sit down", script/VR Poker - Script.md line 1132). So on a first
+    night from this seat the card could be made before the press and kept. NOT READ: another night, another seed, another seat or stature (the 222
+    comes from where the placer hangs the plate), the lamp out, a face picture not yet loaded; a card made early under another key is made for nothing.
+    WHAT IT WOULD SAVE: at most the card's making, 24 to 57 ms on rough, 50 to 80 ms on film, off the caption's turn; on rough also the 5 small texture
+      calls only if the atlas were filled early too, which shows no picture but lays the words' pixels before they are due.
+    WHAT IT WOULD NOT MOVE: the press to the next turn's start (rough 11.6 to 12.6 s, film 127 to 129 s). That follows the drawer's hold after a drawn
+      turn, not the page's thread: the caption's picture would be with the drawer no sooner. FORECAST for a read: the card asked at the same second,
+      the turn 24 to 80 ms shorter on the page's thread, nothing else.
+    WHOSE: the same two files I am named for on this trial (words3d.ts), and src/ui/cards.ts if the making moves; the placer (src/ui/placer.ts) only
+      read. And it is Way 2 by another door: the card made at the load. B6359 (3) kept Way 2 on paper; B6414 (3) left the kept face made at the load
+      on paper. So I make nothing and say only what a read would show.
