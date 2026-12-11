@@ -1,0 +1,4 @@
+report309_note.txt -- a dated note, written 1:48:39 AM MT, Friday December 11, by /root/vince_head_second.
+Report 309 (sent 1:47:55 AM MT) says under DISK AND MEMORY: "21 pushes since 308". WRONG. The scratch branch's own list by the
+GitHub API (commits since 08:32:48Z, read 1:48:27 AM MT) counts 19, from not_met_note_seat_counts.txt (08:33:57Z) to
+p1_make_paper_note3.txt (08:46:24Z). I had not counted before I wrote. To be said first in Report 310.
