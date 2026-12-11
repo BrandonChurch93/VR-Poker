@@ -48,3 +48,16 @@ Today's from-over on the glass comes down 125 mm in 17 ticks: 0.44 mean, 0.83 m/
 - So the widening of the scripted rule to the roll and the keys is not free either way. The function alone
   ((W1) with each source's own test and height) still changes 0 rows by my forecast.
 - UNKNOWN: d on the nights; the knock question above; what the shop's stand-in did about either.
+
+## ADDED 08:10 MT: the knock, BY SUM (the lines above stand)
+- system.ts lines 393 to 398 and 659: a knock is read when the empty hand's lowest point is at or under the felt
+  (less the tip's round) on this tick, was over it on the tick before, and the wrist carried that point down at
+  0.3 m/s or more in the one tick.
+- A leg straight down of 94 mm on the quintic ease drops in its LAST tick: 19.7 mm in a leg of 3 ticks (1.18
+  m/s), 9.7 mm of 4 (0.58), 5.4 mm of 5 (0.33), 3.3 mm of 6 (0.20), 2.2 mm of 7 (0.13), 0.5 mm of 12 (0.03).
+  Today's from-over on the glass, 125 mm in 17 ticks: 0.23 mm, 0.014 m/s.
+- So a leg down of 5 ticks or fewer reads as a knock IF a fingertip of the grasp stands at the felt at the leg's
+  end; of 6 ticks or more it does not. The shared-tick split gives the leg 4 to 7 ticks by my table; the
+  hold-before-grab form gives it 3 to 12.
+- Whether a fingertip of the roll's or the keys' grasp stands at the felt (the keys lie low): still NOT read.
+  A strike that lands on a thing is not the player's check (line 662) but is still set down as a knock.
