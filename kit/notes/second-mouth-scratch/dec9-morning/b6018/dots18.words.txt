@@ -1,0 +1,14 @@
+Line 4, the far dots, rough: dots17's read on wr2's own file 89529eaa. Written at 8:53:21 PM MT Dec 10, before any number of it.
+No make, no draw, no bar moved. Nothing carried, placed or named. No road is named. Not a blind read.
+THE READ: python3 t2_dots17.py (4604d38f, not changed) with ONE thing changed in its call, named: the file laid is /tmp/l18/wr2.rough.glb.
+ The pose is the base's records' (wr2 was drawn in the same pose); the 13 dot px are the same in both runs (MEASURED before).
+WHAT CAN BE READ AND WHAT CANNOT: wr2's own lists were not kept, so clause (2) of dots17's bar (the lists px for px) CANNOT be read on wr2;
+ the tool will lay wr2's read against the BASE's lists and its count of px that differ is no bar here.
+ In its place, a print with no bar: the turned read's list sizes at the four ticks beside the counts wr2's own run printed
+ (/tmp/l18/far_wr2.rough.log: the piece shows at 1655, 6561, 7447, 304 px), and the px in the base's list alone beside the 19 and the 8
+ that the base shows and wr2 does not.
+THE BAR on what can be read, dots17's clauses (1) and (3), the numbers not moved: on samples y turned over the turned read's list holds
+ 10 or more of the 13 dots, each taken by the part its needed colour points to (the colours ARE wr2's run's here), and the true read's
+ list holds 3 or fewer. Else it does not hold on wr2, and I say so. The tool's own last line reads clause (2) against the base's lists:
+ that line is not this read's bar.
+TRUST: dots17's lines stand.
