@@ -151,3 +151,10 @@ MEASURED by count (table in NOT_MET.md, section of 5:32 PM): the temples' 8 poin
 his file than toward (1,228 toward, 1,334 from at 26.3; 1,424 and 3,321 at 13.3; mirrored 1,169 and 1,305; 1,423 and
 3,428), though bar 1 is met there by the count. No bar reads this; none is named or moved. It is a risk to weigh before
 the ONE build is spent on QH4.
+
+## Added 5:36 PM MT, Dec 10: which way QH4's px go against his file (job 1163; a count in memory, no file)
+
+MEASURED by count (tables in NOT_MET.md, section of 5:36 PM): above the brows the largest way from his file is in under
+his: our place stood behind his and goes farther back (854 px at 26.3; 1,806 at 13.3; mirrored 871; 2,012); at the temples
+the px stood behind his and come nearer. 7 moved points take more px from his than toward in all four seat reads: 2550,
+2578, 3894, 3905, 4124, 4179, 4222. A list, not a rule.

@@ -4076,3 +4076,45 @@ nearest it, toward his, from his; the points whose px go from his in more px tha
 `hairline_px_from_his_by_way_and_by_point.py`; job 1163. It words no rule and names no bar; a list of points is a list,
 not a plan to leave them out (each such rule would have to meet the five bars by its own count, and none is worded here).
 No file written; nothing built.
+
+## 5:36 PM MT, Dec 10: job 1163 read (110 s): which way QH4's px go against his file, and by which point: MEASURED by count
+
+Record `qh4/hairline_qh4_px_by_way_and_point.json` (.log beside; every moved point's row is in it), on the standing rough
+0ede6f9a, checkout 1784c420e, 0 files differing. A count in memory; no head file written. Px that change by over 0.25 mm.
+
+| seat read | part | px | stood before his, comes nearer (out past his) | stood before his, goes back | stood behind his, comes nearer | stood behind his, goes farther back (in under his) | toward / from |
+|---|---|---|---|---|---|---|---|
+| 26.3 | temples | 957 | 27 | 5 | 850 | 75 | 815 / 142 |
+| 26.3 | the other 28 | 2,562 | 239 | 608 | 861 | 854 | 1,228 / 1,334 |
+| 13.3 | temples | 3,956 | 125 | 17 | 3,533 | 281 | 3,403 / 553 |
+| 13.3 | the other 28 | 4,745 | 862 | 1,474 | 603 | 1,806 | 1,424 / 3,321 |
+| 26.3 mirrored | temples | 994 | 13 | 28 | 924 | 29 | 871 / 123 |
+| 26.3 mirrored | the other 28 | 2,474 | 221 | 568 | 814 | 871 | 1,169 / 1,305 |
+| 13.3 mirrored | temples | 4,054 | 68 | 103 | 3,784 | 99 | 3,544 / 510 |
+| 13.3 mirrored | the other 28 | 4,851 | 767 | 1,496 | 576 | 2,012 | 1,423 / 3,428 |
+
+By the tool's sums of the two "back" cells and the two "nearer" cells, the other 28: back 1,462, nearer 1,100 (26.3);
+3,280 and 1,465 (13.3); mirrored 1,439 and 1,035; 3,508 and 1,343.
+
+Points whose px go from his in more px than toward: 16, 10, 17, 13 of the points in the picture (36, 23, 36, 24); 23 points
+in at least one seat read; 7 in all four:
+| point | part | place mm | move mm | toward / from at 26.3; 13.3; mirrored 26.3; 13.3 |
+|---|---|---|---|---|
+| 2550 | above the brows | 9.5, 85.8, 5.5 | 1.348 | 4 / 119; 16 / 519; 5 / 59; 25 / 242 |
+| 2578 | above the brows | -20.4, 95.0, 0.1 | 1.411 | 26 / 125; 128 / 525; 1 / 55; 14 / 276 |
+| 3894 | his right temple | -83.2, 77.8, -30.4 | 0.782 | 0 / 37; 4 / 171; 33 / 39; 122 / 148 |
+| 3905 | his right temple | -78.5, 77.2, -30.9 | 1.050 | 0 / 29; 23 / 81; 9 / 11; 28 / 51 |
+| 4124 | above the brows | -23.7, 79.6, 14.5 | 0.439 | 27 / 57; 100 / 264; 25 / 77; 98 / 328 |
+| 4179 | above the brows | -17.6, 88.2, 13.5 | 1.489 | 48 / 84; 231 / 337; 60 / 142; 303 / 566 |
+| 4222 | above the brows | -7.0, 99.7, 7.6 | 1.411 | 21 / 160; 150 / 615; 25 / 189; 162 / 764 |
+
+Read of it, STATED:
+- My guess of 5:31 PM (the points drawn out past his) is NOT the larger cause. Above the brows the largest way from his is
+  IN UNDER HIS: our place stood behind his and goes farther back (854; 1,806; mirrored 871; 2,012), against out past his
+  (239; 862; 221; 767). Above the brows QH4 moves more px back than nearer from every seat read.
+- At the temples the px stood behind his and come nearer (850 of 957; 3,533 of 3,956; mirrored 924 of 994; 3,784 of 4,054).
+- So bar 1 is met above the brows by moves that, from the seat, mostly set our surface back where it already stood behind
+  his file's. Bar 1 measures his seen points to our surface in space, not along the seat's line; the two do not go together
+  there. Why the moves run so (the hold from the seats, the cap, the points' own directions) is UNKNOWN, not counted.
+- The 7 points are a list, not a rule. The point with the greatest move of all (4179, 1.489 mm) is among them.
+Nothing built; no bar named or moved; the ONE build stays unspent.
