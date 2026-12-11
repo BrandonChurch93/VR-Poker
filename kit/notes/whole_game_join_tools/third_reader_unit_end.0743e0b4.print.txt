@@ -1,0 +1,41 @@
+THE THIRD READER'S END OF THE UNIT GROUP ON 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, SET ROW BY ROW AGAINST MY UNIT WHOLE (written after my clock read of 7:10:37 AM MT, Dec 11; disk 1,930 MB free, MEASURED)
+
+HIS END (STATED by the third reader, high mail, his clock 7:10 AM): 728 files, each alone, 2:13:09 to 6:51:59 AM. As first read: 6,329 rows; 6,212 passed; 24 failed; 56 expected failures; 33 skipped; 4 with no state (one file, a lost worker). By the standing readings (three files read again alone): 6,218 passed; 24 failed; 56 expected failures; 31 skipped. The 24 failed are in 8 files, every one on my named list, none off it. Apart by name: (a) the forehead row, setup; (b) donnie rough of tests/pipeline.mouth.bytes, setup; (c) tests/scene.sal.mouth-drawn, a lost worker at 5:17 AM, 4 of 4 passed alone at 6:59 AM, "not ruled by anyone yet", cause UNKNOWN. Skipped: 30 rows because built files or tools are not on his machine, 1 by the tree's own switch, 2 by his clone's setup. The clip row of tests/tools.media passed there. Nights and unit together by the standing readings: 758 files, 6,544 rows, 6,433 passed, 24 failed, 56 expected failures, 31 skipped. His tree: HEAD the tip, status nothing, approved 15 OK.
+
+MY COMPARE (MEASURED by file read, no run): his attached unit_rows.txt (7,179 lines; its rows by name from line 126, the group as first read) against my unit whole's json (/tmp/b6001_unit.json, 5:53:28 to 10:01:00 PM Dec 10, one file at a time). A row is one file name and one whole row name. The script's own print:
+  HIS unit_rows.txt, rows by name from line 126 : 6325 rows in 727 files; states {'passed': 6212, 'SKIPPED': 33, 'FAILED': 24, 'EXPECTED FAILURE': 56} ; lines not parsed 0 ; names twice 0
+  MINE /tmp/b6001_unit.json: 6329 rows in 728 files; states {'passed': 6277, 'skipped': 27, 'failed': 25} ; names twice 0
+  rows only in his: 0 ; rows only in mine: 4
+    only mine: tests/scene.sal.mouth-drawn.test.ts | B3051: the grab's aim at Sal's cigar stands at the drawn cigar's near end (night.later, ticks 0 to 3,000) > rough, seed 1987: within 10 mm a | passed
+    only mine: tests/scene.sal.mouth-drawn.test.ts | B3051: the grab's aim at Sal's cigar stands at the drawn cigar's near end (night.later, ticks 0 to 3,000) > rough, seed 2: within 10 mm at r | passed
+    only mine: tests/scene.sal.mouth-drawn.test.ts | B3051: the grab's aim at Sal's cigar stands at the drawn cigar's near end (night.later, ticks 0 to 3,000) > film, seed 1987: within 10 mm at | passed
+    only mine: tests/scene.sal.mouth-drawn.test.ts | B3051: the grab's aim at Sal's cigar stands at the drawn cigar's near end (night.later, ticks 0 to 3,000) > film, seed 2: within 10 mm at re | passed
+  rows in both: 6325 ; rows whose state differs (his expected failures taken as my json writes them, passed): 9
+    DIFF tests/head.sal-b3004-forehead-unchanged.test.ts | B3004 (2): Sal forehead albedo unchanged vs 73f2fef20 > film and rough: 0 forehead vertices differ by > 4 RGB levels from 73f2fef20 | his: FAILED | mine: passed
+    DIFF tests/pipeline.mouth.bytes.test.ts | the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > donnie rough: built again from the head pair of 9d | his: FAILED | mine: passed
+    DIFF tests/pipeline.mouth.bytes.test.ts | the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal rough: built again from the head pair of 7396d | his: SKIPPED | mine: failed
+    DIFF tests/pipeline.mouth.bytes.test.ts | the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal film: built again from the head pair of 7396dd | his: SKIPPED | mine: failed
+    DIFF tests/scene.vince.actions.test.ts | Vince built GLB in-seat 15 Hz STEP playback (film + rough tiers) > loads both film and rough tiers with 33 STEP clips, clay stand-in head only, and ze | his: SKIPPED | mine: passed
+    DIFF tests/scene.vince.actions.test.ts | Vince built GLB in-seat 15 Hz STEP playback (film + rough tiers) > plays all 33 actions deterministically at 15 Hz STEP and attaches props cleanly in  | his: SKIPPED | mine: passed
+    DIFF tests/scene.vince.body.test.ts | vince built body: GLB budgets, structure, winding, actions, determinism & disposal > both film and rough GLBs meet budgets, have all 33 STEP anims, he | his: SKIPPED | mine: passed
+    DIFF tests/scene.vince.body.test.ts | vince built body: GLB budgets, structure, winding, actions, determinism & disposal > joins film GLB, swaps world materials cleanly, seats at SEATS.Vin | his: SKIPPED | mine: passed
+    DIFF tests/tools.media.test.ts | clip > draws a short clip in two runs: the first stops after one chunk, the second uses it again; H.264 in MP4 with AAC, every frame there, the frames | his: passed | mine: failed
+  failed in his: 24 ; failed in mine: 25 ; in both: 22
+    failed in mine only: tests/pipeline.mouth.bytes.test.ts | the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal film: built again from the head pair of 7396dda5, the sha256 is th
+    failed in mine only: tests/pipeline.mouth.bytes.test.ts | the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal rough: built again from the head pair of 7396dda5, the sha256 is t
+    failed in mine only: tests/tools.media.test.ts | clip > draws a short clip in two runs: the first stops after one chunk, the second uses it again; H.264 in MP4 with AAC, every frame there, the frames deleted
+    failed in his only: tests/head.sal-b3004-forehead-unchanged.test.ts | B3004 (2): Sal forehead albedo unchanged vs 73f2fef20 > film and rough: 0 forehead vertices differ by > 4 RGB levels from 73f2fef20
+    failed in his only: tests/pipeline.mouth.bytes.test.ts | the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > donnie rough: built again from the head pair of 9deed3b5, the sha256 i
+
+WHAT THE COMPARE SAYS, in plain words:
+ - Same rows: his 6,325 rows are all among my 6,329, by name; the 4 only in mine are the 4 rows of tests/scene.sal.mouth-drawn that gave no state in his group (4 of 4 passed in mine; 4 of 4 passed in his alone reading, STATED).
+ - Of the 6,325 rows in both, 9 differ in state between his group as first read and my whole. Each is explained by name:
+     2 setup rows of his clone, failed there, passed in mine: the forehead row; donnie rough of tests/pipeline.mouth.bytes (ruled setup, B6141 (1), B6182 (1)).
+     2 rows skipped in his first reading by the same setup, failed in mine: sal rough and sal film of tests/pipeline.mouth.bytes (rows 10, 11 of the list); in his alone reading both failed on value (STATED), so they agree by the standing readings.
+     4 rows skipped on his machine, passed in mine: tests/scene.vince.actions 2 and tests/scene.vince.body 2 (STATED by him: out/work/vince is not on his machine). On his machine these 4 are NOT READ.
+     1 row passed there, failed in mine: tests/tools.media's clip row (in my whole it fell on its disk ask, written in this list before; green twice on his machine, STATED).
+ - Failed rows: his 24 by the standing readings are my 24 named unit rows, the same 8 files (22 by the compare of the first reading plus the 2 sal rows of his alone reading). My whole's 25th is the clip row.
+ - Skipped: his 31 by the standing readings against my 27; the 4 between are the 4 Vince rows above.
+ - So no row is red in his read that is not red in mine, and no row is red in mine that is not red in his, but the clip row, which is of my disk and not of the list.
+COUNT: unchanged, 33 against 36 by value (24 unit rows now MEASURED by me and by the third reader, STATED by the back reader; 9 browser rows STATED). Beside it the six of the class red by turns, and the teeth-band row UNKNOWN between two readings (B6231 (2)).
+NOT RULED YET, the lead's: (c) the lost worker of tests/scene.sal.mouth-drawn.

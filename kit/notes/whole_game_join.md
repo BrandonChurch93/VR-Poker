@@ -6670,3 +6670,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### Heartbeat, holding (clock read 7:07:01 AM MT, Dec 11; disk 1,932 MB free, MEASURED)
 - STATED by the third reader, 7:05 AM: unit 728 of 728 ended 6:51:59 AM, 24 failed, all named; the mouth-drawn file read again alone, 4 of 4 passed; headset 8 of 8 in his turn 1; the film reload row red by name (row 29). His END is to come.
 - Tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote (MEASURED). Nothing laid. Offer 476df052 waits. The teeth-band row: UNKNOWN between two readings (B6231 (2)). Count 33 against 36.
+
+### The third reader's END of the unit group, set against my whole row by row (clock read 7:10:37 AM MT, Dec 11; disk 1,930 MB free)
+- STATED by him: 728 files each alone, 6,329 rows; by the standing readings 6,218 passed, 24 failed, 56 expected failures, 31 skipped; the 24 all on the named list.
+- MEASURED by me, file read of his unit_rows.txt against my json: 6,325 rows in both by name; 9 differ in state as first read, each explained by name (2 setup, 2 skipped by that setup, 4 Vince rows not on his machine, the clip row of my disk); failed rows equal by the standing readings, 24 and 24. Print: whole_game_join_tools/third_reader_unit_end.0743e0b4.print.txt.
+- Count 33 against 36. Held.
