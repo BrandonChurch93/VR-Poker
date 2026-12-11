@@ -1,0 +1,10 @@
+pins_readers_note1.txt -- dated note, written 2:01:14 AM MT, Friday December 11, by /root/vince_head_second, after reading
+not_met_table.pins_readers.print.txt whole on screen in an earlier command (17 lines, 1,422 B). It rules nothing.
+READ (MEASURED, git grep over the tracked files of the clone at 85a2bb58): 13 tracked files name shape_pins: the two tools, the
+two json, tests/faces.head.vince.test.ts (15 lines), two scripts under pipeline/heads/vince/tripo/scratch/rr_dec8b, three files
+under pipeline/heads/vince/tripo/trials/rest_lips_close (two of them a trial's own copies of the json), and three kept prints
+under pipeline/look/bench/vince_head_tripo. Under src/: 0. Under pipeline/mouth/: 0. Under .github/ or package.json: 0.
+FORECAST AGAINST READ. R1 (4 to 8 files): 13, MISSED: I did not think of the trial's copies, the scratch scripts and the kept
+prints. R2 (none under src/): HELD. Sizes: print under 3 kB: 1,422 B, held.
+NOT READ: what the 8 files beside the tools, the json and the test do with the name; any branch but 85a2bb58 (the mouth's
+builder's own tree: UNKNOWN to me, and I fetch no tree of another's).
