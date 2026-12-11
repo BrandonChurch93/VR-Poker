@@ -22,8 +22,10 @@ $(sed -n '/^===== SIDE BY SIDE/,/^ended/p' $P | grep -v '^ended')
 
 3. DO THE PRINTED PX STAND WHERE THE STILLS HAVE THE TRIANGLES (fold_offset_read.py, the four points moved together, 41 x 41 moves):
 $(grep -E '^(close_|seat_|   close_rest, A9|ALL SIX|the sum over the six stills of)' $Q | sed 's/^/   /')
-   In words, by those lines: with the four points moved up by about a third of a px the px beside the four fall on the close stills (15 to 3, 14 to
-   6, 13 to 4) and A9 (c)'s 10 fall to 0; no one move is the least on all six stills. WHY the printed px stand lower than the stills have the
+   In words, by those lines (SECOND FORM of this sentence, 6:23 PM: the first left out the move to the left and that each still has its own move):
+   on the close stills the px beside the four fall, each still at its own nearest move, 15 to 3 at dx -0.20, dy -0.35; 14 to 6 at dx -0.05,
+   dy -0.35; 13 to 4 at dx -0.40, dy -0.30 (dy under 0 is up, dx under 0 is left), and A9 (c)'s 10 fall to 0 at the first of them; from the seat
+   4 to 1, 2 to 0, 1 to 0, the laugh's at dy over 0. No one move is the least on all six stills. WHY the printed px stand lower than the stills have the
    triangles is UNKNOWN. Read in the tree's files and the kept page log, with no draw: the print's px rule and my tool's agree (px i covers i to
    i + 1); the sampler shifts nothing at one sample a px (src/core/sampler.ts); src/world/materials.ts moves no point in the vertex program; the
    kept weights.jsonl of that page run has the still's own tick and camera and a mesh that is not skinned. Not read: whether the page drew again
