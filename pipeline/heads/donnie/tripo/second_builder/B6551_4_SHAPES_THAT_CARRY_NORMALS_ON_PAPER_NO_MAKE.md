@@ -1002,3 +1002,22 @@ Nothing made, named, offered or laid. The lead's to rule, not
 mine: whether the road opens, and for film alone; whether the
 rough's row stands; whose the teeth step's stop is to mend.
 
+
+## The JSON words of a shape's normal: FORECAST before a read (4:18 PM MT)
+
+The block above says of the laugh's 14 on film "the JSON words of
+the accessors are not summed". A new reader by file, the JSON
+words alone, on the copy of the join's Sal film a461f884 (the one
+file at the join whose shapes carry a NORMAL). Sought first by
+name in his records and mine (ls | rg accessors, json_words): my
+own reader of 4:0x PM gives kinds, rows and bytes of the rows, no
+length of the words. None of his.
+- J1: Sal's 70 NORMAL accessors written without spaces take
+  13,000 to 14,200 characters (my line of 4:0x PM, not a
+  committed reader, said about 13,605).
+- J2: they use 140 bufferViews, none used by another accessor.
+- J3: those bufferViews take 6,000 to 9,500 characters.
+- J4: so a target with a NORMAL takes 280 to 350 characters in
+  all; 14 of them 3,900 to 4,900. With the 44,002 B of the
+  laugh's 14's rows by the lips' box on film ecafd11e: under
+  50,000 B, under the spare 90,224 B. A sum, NOT FITTED, no make.
