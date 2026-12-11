@@ -1,7 +1,7 @@
 {
   "about": "FOR ONE SCRATCH TRIAL ALONE (the lead's B6421, 2); not a standing file, named and offered to no one. The hands' builder's calls, copied by hand as numbers from his pushed papers FREE_PLACES_READ.md and ASKED_DART_READ.md under pipeline/look/bench/hands_tools on scratch/hands_unit_twentyfive-wrap at d9d4f206, read by GitHub's API. No line of src/hands is imported. For each of five orders, each row of its list the papers speak of: [x, z, turn in degrees, right, left], where right and left are 1 when the paper calls the place clear for that hand in 9 of 9 draws and 0 when it does not (3 or 6 of 9 count as 0, as he counts them). A row of a list that is not here has no call. The papers hold: one night (night.later seed 1987, nothing bought before), sums and no played take, no mm, no word on which thing stood in the way, nothing on the other 12 orders. ruleE: 'over' puts rule E's first place first again after the order; 'under' lets the order go over it.",
   "from": "d9d4f206",
-  "ruleE": "over",
+  "ruleE": "under",
   "calls": {
     "flare": [[0.25, 0.16, 90, 0, 0], [0.2, 0.16, 105, 0, 1], [0.18, 0.15, 90, 0, 1], [0.17, 0.07, 90, 1, 0], [0.17, 0.15, 90, 0, 1]],
     "quarters": [[0.25, 0.12, 0, 0, 0], [0.18, 0.1, 0, 1, 0], [0.26, 0.12, 0, 0, 0], [0.26, 0.11, 0, 0, 0], [0.26, 0.1, 0, 0, 1], [0.17, 0.09, 0, 1, 0], [-0.18, 0.07, 0, 0, 0], [0.17, 0.01, 0, 1, 1], [0.19, 0.11, 0, 1, 0], [-0.17, 0.07, 0, 0, 0]],
