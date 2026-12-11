@@ -33,9 +33,9 @@
 // D, with the fans laid down by `layFanDown`). It does not depend on the world of any tick.
 import { config } from "../../core/config";
 import { emptyWorld, type Thing } from "../../core/world";
-import { BOUGHT } from "./kinds";
+import { BOUGHT, type Kind } from "./kinds";
 import type { Flat } from "./layout";
-import { landingFor, roomAt, shapeAt, type Landing } from "./landing";
+import { landingFor, roomAt, shapeAt, type Carry, type Landing } from "./landing";
 import { orderKind, serveCarry, serveSide, serveStart } from "./bought";
 import { layFanDown } from "./cards";
 import { SEAT_NAMES } from "./layout";
@@ -54,12 +54,28 @@ export type PlaceRow = [number, number, number, number];
 
 const round = (v: number, digits: number): number => Number(v.toFixed(digits));
 
+/**
+ * SCRATCH TRIAL (the lead's B6302 (5) (a)); not a mend. An order named here is laid with its middle this far
+ * or more, flat, from the middle of each whiskey bottle that stands on the table the search is asked of, in
+ * metres: 46 mm of the bottle and the 45 mm the flat of a hand pushes within (queries.ts, `pushWith`).
+ */
+export const OFF_BOTTLE: Readonly<Record<string, number>> = { flare: 0.091 };
+const OFF_TIE_M = 1e-9;
+/** The carry of one order on one table: Sal's own (`serveCarry`), and for an order named in `OFF_BOTTLE` the ask above. */
+const carryOf = (item: string, kind: Kind, list: readonly Thing[]): Carry => {
+  const carry = serveCarry(kind);
+  const off = OFF_BOTTLE[item];
+  const bottles = off === undefined ? [] : list.filter((t) => t && t.kind === "whiskey_bottle");
+  if (off === undefined || bottles.length === 0) return carry;
+  return { from: carry.from, reaches: (at, down, yaw) => (!carry.reaches || carry.reaches(at, down, yaw)) && bottles.every((b) => Math.hypot(at[0] - b.p[0], at[1] - b.p[2]) >= off - OFF_TIE_M) };
+};
+
 /** The place the search finds for an order on T's table (kept: every list asks for every other order's). */
 const firsts = new Map<string, Landing | null>();
 const firstOnT = (item: string, onT: readonly Thing[]): Landing | null => {
   if (!firsts.has(item)) {
     const kind = orderKind(item);
-    firsts.set(item, kind ? landingFor(onT, kind, serveCarry(kind)) : null);
+    firsts.set(item, kind ? landingFor(onT, kind, carryOf(item, kind, onT)) : null);
   }
   return firsts.get(item)!;
 };
@@ -71,7 +87,7 @@ interface Found { at: Flat; yaw: number; roomT: number }
  */
 const onTableList = (item: string, onT: readonly Thing[], firsts: (other: string) => readonly { at: Flat; yaw: number }[]): { out: Found[]; add: (l: Landing) => boolean } => {
   const kind = orderKind(item)!;
-  const carry = serveCarry(kind);
+  const carry = carryOf(item, kind, onT);
   const out: Found[] = [];
   const add = (l: Landing): boolean => {
     if (l.on !== "felt") return false;
@@ -128,7 +144,7 @@ const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number
     if (kind && named) {
       for (const p of onTableList(item, onT, searchFirsts(onT)).out) {
         const here = [shapeAt(kind, p.at[0], p.at[1], p.yaw)];
-        if (named.every((other) => { const k = orderKind(other); return !k || landingFor(onT, k, serveCarry(k), here).on === "felt"; })) {
+        if (named.every((other) => { const k = orderKind(other); return !k || landingFor(onT, k, carryOf(other, k, onT), here).on === "felt"; })) {
           first = p;
           break;
         }
@@ -172,7 +188,7 @@ export const makeServePlaces = (item: string): PlaceRow[] => {
   for (const seat of SEAT_NAMES) layFanDown(play.things, seat, false);
   standing = [];
   for (let n = 0; n < LIST.onRows; n++) {
-    const l = landingFor(play.things.list, kind, carry, standing);
+    const l = landingFor(play.things.list, kind, carryOf(item, kind, play.things.list), standing);
     if (!add(l)) break;
     standing.push(shapeAt(kind, l.at[0], l.at[1], l.yaw));
   }
