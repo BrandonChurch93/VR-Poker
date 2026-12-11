@@ -1,0 +1,17 @@
+line17_record_words.txt -- words and a forecast, written 12:47:57 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the read. On the
+lead's B6083 (5) and B6074 (9), down the table: LINE 17 (lid_fold_drawn.json row (b); my list's line 84: "an expected failure (lead's
+B2710 (1)(b)), said NOT MET by name in the file, the light's ..."; my table: "the light's builder's by the file's own words; not read by
+me"). A read by files I hold: no fetch, no make, no draw, no test, no bar; I change no file; I mend nothing of it and say nothing of it
+to the light's builder, the joiner or the faces' owner.
+
+THE READ, a few lines of shell and no tool: pipeline/heads/vince/tripo/lid_fold_drawn.json in my clone (85a2bb58), in my game tree
+(a47f466e) and in my export (bfa3d3fa): its blob in each; its row (b) whole: the words, the bar, the number, and which head file (by
+hash) the row says it was drawn on; beside it the placed pair's hashes. And by rg: which test or script reads the file and whether a row
+of tests/faces.head.vince.test.ts stands on row (b).
+
+FORECAST (written now; I have not opened the file tonight):
+ K1. The file is one and the same blob in the three trees.
+ K2. Row (b) holds a number and a bar and by the file's own words reads NOT MET (an expected failure).
+ K3. The head the row names is NOT the placed film or rough of 85a2bb58 (sha256 29570caa..., cf2fda54...; blobs 4bcaaff2, b8de1b3f):
+     the row was drawn on an older head and has not been drawn again; so what row (b) reads on the placed pair is UNKNOWN by files.
+ If K3 is wrong and the row names a placed head, I say its number as the file states it (STATED by the file, not MEASURED by me).
