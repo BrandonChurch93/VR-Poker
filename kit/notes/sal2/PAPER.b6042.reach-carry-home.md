@@ -4211,6 +4211,104 @@ It turns no row and names nothing; forecast first (B6173 (6)). What it cannot sa
 Root 1,572 MB before and after every run; each run's low 1,558 MB; no start under 1,500. 17 runs of the probe (1 + 12 + 2 + 2), 12 to 36 s
 each, 2:58:46 to 3:05:53 PM. The tree rests on ff16c96a, status 0, between runs. Logs and prints under /dev/shm.
 
+## 56. B6550: THE ROOM'S READ (STEPPED FALSE) ON TWELVE NIGHTS WITH E BESIDE; B2b ON FILM; B1 WORD FOR WORD AND E'S SENTENCE; NIGHT 16'S TICKS BETWEEN (written Dec 11, 2026, 3:40 PM MT)
+
+All on d13ae142 + keysend.ts of 7ed25e2f in the working tree alone, scratch test /dev/shm/b6380/t/zz.b6550.h.test.ts, runner
+/dev/shm/b6262/b6550.h.sh, one process, tree back at ff16c96a status 0 after each run. Root 1,572 MB before each run, low 1,558, 1,572 after
+(MEASURED, df, the state lines). Forecasts pushed first: 13c45649 and 02ac0fde. No src line; nothing named, offered or laid.
+
+### 56.0 Misses first
+
+1. MY SLIP. The first four runs called "room" and "roomnoE" (nights 14, 27, 3:24 to 3:25 PM) went without STP=false: their prints say "the man
+   is built stepped true (asked true)". They are the stepped draw again, not the room. The prints h.room.seed14/27 and h.roomnoE.seed14/27 are
+   kept under those wrong names and are the STEPPED draw. The room was then run as h.smooth.* and h.smoothnoE.* (each print: "built stepped false
+   (asked false)"). The slip cost four runs (about 80 s) and nothing else.
+2. FORECAST LINE 3 OF 13c45649 FALLS ON NIGHT 16. I wrote "ticks between 0.0 to 3.0 mm; over 3 mm on a tick between would be new". MEASURED in
+   the room's draw on night 16: 4.8 mm on tick 133890 (the second tick after the whole step of age -8, in "pull in the pot") and 4.3 mm on tick
+   133902 (the second tick after age 4, inside the keys' part). Then MEASURED in the stepped draw on night 16 (forecast 02ac0fde first): the
+   same 4.8 and 4.3 mm on the same ticks; the nine whole-step lines differ from the room's on 0 lines. So they are not the room's own; they
+   stand in both draws on d13ae142 and were unseen because nights 11 and 16 had no whole-step print before. Whether they stand on the branch of
+   record or on today's join is UNKNOWN (not read). What moves the hold on those two ticks is UNKNOWN.
+3. THE FILM READ RAN 321 s, 21 s OVER THE 5 MINUTES. I had written that I could not say it was under 5 and took a default: no night started
+   once 300 s were used. Night 3, the twelfth, started at 285 s (RECKONED, the sum of the eleven before) and ran 36 s.
+4. The stepped ten-night loop of my first queue was killed with the slip and was not run again, but for nights 16 and 11 (56.3).
+
+### 56.1 The rulings of B6550, as they stand (STATED, the lead)
+
+P is closed as a reading (on the short nights it is the mix against no mix, 343 to 361 mm). Q and R are his body's mm and read nothing of the
+keys' way. The 32.3 and 32.8 mm on the keys' first tick on nights 14 and 27 are his body's own going at that tick, the pot's pull and then
+the look's turn of the chest, not the keys' way's. B2's first sentence stays on the list, NOT MET by its letter, and is closed as a bar. B2b
+(the second sentence) is the bar: MET by print on twelve nights on rough. B1 as pushed stays NOT MET by its letter on nights 14 and 27; no row
+is reworded meanwhile. Night 7's 15.1 mm stays UNKNOWN by name, not chased.
+
+### 56.2 B2b on film (MEASURED, TIER=film, twelve nights, 321 s)
+
+| night | ticks of the keys' part drawn | with the measure called | caller | hold after from before, most | between the two |
+|---|---|---|---|---|---|
+| 14, 27, 11, 16 | 28 | 28 | man.ts:2001 alone | 0.000 mm | serve.ts:1253, 1254, 1256, man.ts:2005 |
+| 26, 21, 28, 13, 29, 12, 7, 3 | 72 | 72 | man.ts:2001 alone | 0.000 mm | serve.ts:1253, 1254, 1256, man.ts:2005 |
+
+B2b: MET by print on film on twelve nights. Seconds a night, in the order run (14, 27, 11, 16, 26, 21, 28, 13, 29, 12, 7, 3): 22, 19, 24, 56,
+18, 21, 20, 24, 21, 27, 33, 36.
+
+### 56.3 The room's draw (stepped false, rough), E beside (MEASURED)
+
+The keys' first tick, right hold's step, the room's | E's step (keys' thing left out) | A from E on that tick | A from E at age 4:
+
+| night | room's step | E's step | A from E, first tick | A from E, age 4 | most on a tick between (nine whole steps) |
+|---|---|---|---|---|---|
+| 14 | 32.3 | 32.3 | 0.0 | 75.9 | 1.6 |
+| 27 | 32.8 | 32.8 | 0.0 | 79.1 | 2.8 |
+| 11 | 6.8 | 6.8 | 0.0 | 83.9 | 2.5 |
+| 16 | 9.0 | 9.0 | 0.0 | 84.3 | 4.8 |
+| 7 | 9.4 | 9.4 | 0.0 | 41.1 | 0.0 |
+| 3 | 0.4 | 0.4 | 0.0 | 33.0 | 0.0 |
+| 12 | 0.3 | 0.3 | 0.0 | 9.8 | 0.0 |
+| 13 | 0.5 | 0.5 | 0.0 | 9.6 | 0.0 |
+| 21 | 0.8 | 0.8 | 0.0 | 16.9 | 0.0 |
+| 26 | 0.5 | 0.5 | 0.0 | 9.1 | 0.0 |
+| 28 | 0.2 | 0.2 | 0.0 | 32.8 | 0.0 |
+| 29 | 0.6 | 0.6 | 0.0 | 33.0 | 0.0 |
+
+The room's step on the first tick is the stepped print's to the decimal on all twelve (32.3, 32.8, 6.8, 9.0, 9.4, 0.4, 0.3, 0.5, 0.8, 0.5, 0.2,
+0.6). Chest alone on the first tick, nights 14 and 27: 26.6 and 26.6 mm, as stepped.
+
+The nine whole-step lines (ages -16 to 16: step, chest, rest, yaw, the three ticks between), room against stepped: 0 lines differ on each of
+the twelve nights (14, 27 against the slip's stepped prints h.room.*; 16, 11 against h.stepped.*; the other eight against the prints g of
+section 54). The only lines that differ between the two draws are three: "built stepped", and the two that say which ticks faceAt was given
+(room: 29468 and 29472 on night 14, the whole steps, stepped false; stepped: 29471 and 29472, stepped true). So in the room the yaw on top is
+held to the whole steps by the man's own hold (man.ts 2226 to 2242), and the hold reads the same mm either way.
+
+With E not drawn (h.smoothnoE, nights 14, 27): 0 other lines differ. B2b in the room's draw: 28 of 28 (short nights) and 72 of 72 (long), 0.000
+mm, between only the same four lines.
+
+Night 16's whole steps, both draws alike (age: step | ticks between): -16: 31.1 | 0.0, 0.0, 0.7; -12: 29.6 | 0, 0, 0; -8: 28.8 | 0.6, 4.8, 0.0;
+-4: 7.3 | 0.0, 0.0, 0.4; 0: 9.0 | 0, 0, 0; 4: 91.6 | 0.2, 4.3, 0.0; 8: 43.8 | 0, 0, 0; 12: 10.5 | 0, 0, 0; 16: 54.6 | 2.1, 0.0, 0.0.
+Night 11: 37.6, 33.2, 20.3, 7.0 | 6.8 | 79.9, 50.9, 31.8, 51.4; ticks between 2.5 at the most (age 4), 2.4 on the first tick's second.
+
+The forecast's lines: 1 holds (32.3, 32.8; chest 26.6, 26.6); 2 holds (0 lines); 3 FALLS on night 16 (56.0, 2); 4 holds (0.0 on twelve; 75.9,
+79.1); 5 holds; 6 holds (0.0 apart); 7: MET on twelve, all twelve started inside 300 s, the whole 321 s. Of 02ac0fde: 1 and 2 hold.
+
+So the room's mm at the hold over the keys' part, UNKNOWN till now, is MEASURED on rough on twelve nights and is the stepped draw's own. The
+film tier of the whole steps stays UNKNOWN (film was read for B2b alone).
+
+### 56.4 B1 word for word, what set it, what it guarded, and E's sentence (B6550 (4); the lead rules; nothing is reworded meanwhile)
+
+B1 as pushed (7d23c086, kit/notes/sal2/WORDS.b6429-collars-kept-bars-and-forecast.md line 18): "B1. On the action's first tick on nights
+11, 14, 16, 27 the hold's step is 30 mm or less (today 356.2, 385.1, 261.4, 297.1 mm)."
+What set it: I wrote it as a bar in words before the build of the collars-kept trial, under B6429 (2), (3) (YES, I the one builder named) and
+B6173 (7) (bars in words pushed before a trial build). The number 30 is the upper edge of my own forecast in paper 50.5 ("to 5 to 30 mm"); no
+ruling of the lead set the number.
+What it guarded: fault 2, the collars: the keys' measure, setting the collars to rest, moved the hold 356.2, 385.1, 261.4, 297.1 mm on the
+action's first tick on 6a6963ec.
+Its readings on d13ae142 (MEASURED, both draws): 6.8 (11), 32.3 (14), 9.0 (16), 32.8 (27): NOT MET by its letter on 14 and 27.
+The sentence E would make as a row (a proposal; none is a row or a bar now): "On the keys' first tick, on each of the twelve readable nights,
+his right hold as drawn stands within 1.0 mm of his right hold drawn on the same tick with the keys' thing left out of the things for that
+one drawing (his slice, the tick, the men and all other things as they are); and at age 4 on nights 14 and 27 the two stand 30 mm or more
+apart (the control that the drawing does take the keys' way out)." MEASURED today, both draws, rough: 0.0 mm on twelve; 75.9 and 79.1 mm.
+What E's sentence does not read: his body's own going on that tick (32.3, 32.8 mm), which B1's letter does read.
+
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -4429,3 +4527,12 @@ lead's ruling; none is a row or a bar. B2: two sentences stand side by side (55.
 is the bar is the lead's ruling. ON PAPER, NOT RUN: the room's read (55.5). UNKNOWN: the room's (smooth face) mm at the hold over the keys'
 part; the film tier of every read here; what makes night 7's 15.1 mm; whether another action begun on that tick would draw the same step;
 row (i)'s depth on d13ae142; skin against the rail. Row (i) is green on nights 3 and 7 alone on the branch of record.
+
+ADDED Dec 11 (section 56, B6550): the room's draw read on twelve nights and is the stepped draw's own to the decimal; E 0.0 mm on twelve in both draws; B2b MET by print on film on twelve (321 s); misses: my STP slip, forecast line 3 falls on night 16 (4.8 and 4.3 mm on ticks between, in both draws, cause UNKNOWN), the film read 21 s over 5 minutes; B1 word for word and E's sentence in 56.4, the lead rules.
+The lists after B6550 (STATED, the lead, where a ruling; MEASURED where a reading): reading P CLOSED as a reading; Q and R read nothing of the
+keys' way. B2's first sentence stays on the list, NOT MET by its letter, CLOSED as a bar. B2b is the bar: MET by print on twelve nights on
+rough and on film. B1 as pushed stays NOT MET by its letter on nights 14 and 27; E's sentence (56.4) is a proposal, not a row, not a bar.
+OPEN trial by name: d13ae142 alone, not offered, not laid. No longer UNKNOWN: the room's mm at the hold over the keys' part on rough (56.3).
+UNKNOWN: the film tier of the whole steps; night 7's 15.1 mm (by name, not chased); what moves the hold 4.8 and 4.3 mm on night 16's two
+ticks between, and whether they stand on the branch of record or on today's join; row (i)'s depth on d13ae142 (row (i) is green on nights
+3 and 7 alone on the branch of record); skin against the rail; why the yaw rises at age 8.

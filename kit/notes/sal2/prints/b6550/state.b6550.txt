@@ -1,0 +1,40 @@
+B6550-h room.14 (rough, stepped true, E 1) on d13ae142 EXIT 0, 22 s, lines 54, disk before 1572 low 1558 | status 0 disk 1572 3:24:19 PM
+B6550-h room.27 (rough, stepped true, E 1) on d13ae142 EXIT 0, 19 s, lines 55, disk before 1572 low 1558 | status 0 disk 1572 3:24:38 PM
+B6550-h room DONE, 41 s, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1572 3:24:38 PM
+B6550-h roomnoE.14 (rough, stepped true, E 0) on d13ae142 EXIT 0, 21 s, lines 52, disk before 1572 low 1558 | status 0 disk 1572 3:25:01 PM
+B6550-h roomnoE.27 (rough, stepped true, E 0) on d13ae142 EXIT 0, 18 s, lines 53, disk before 1572 low 1558 | status 0 disk 1572 3:25:19 PM
+B6550-h roomnoE DONE, 39 s, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1572 3:25:19 PM
+B6550-h film.14 (film, stepped true, E 0) on d13ae142 EXIT 0, 22 s, lines 52, disk before 1572 low 1558 | status 0 disk 1572 3:25:42 PM
+B6550-h film.27 (film, stepped true, E 0) on d13ae142 EXIT 0, 19 s, lines 53, disk before 1572 low 1558 | status 0 disk 1572 3:26:02 PM
+B6550-h film.11 (film, stepped true, E 0) on d13ae142 EXIT 0, 24 s, lines 52, disk before 1572 low 1558 | status 0 disk 1572 3:26:26 PM
+B6550-h film.16 (film, stepped true, E 0) on d13ae142 EXIT 0, 56 s, lines 53, disk before 1572 low 1558 | status 0 disk 1572 3:27:22 PM
+B6550-h film.26 (film, stepped true, E 0) on d13ae142 EXIT 0, 18 s, lines 53, disk before 1572 low 1558 | status 0 disk 1572 3:27:40 PM
+B6550-h film.21 (film, stepped true, E 0) on d13ae142 EXIT 0, 21 s, lines 54, disk before 1572 low 1558 | status 0 disk 1572 3:28:01 PM
+B6550-h film.28 (film, stepped true, E 0) on d13ae142 EXIT 0, 20 s, lines 54, disk before 1572 low 1558 | status 0 disk 1572 3:28:21 PM
+B6550-h film.13 (film, stepped true, E 0) on d13ae142 EXIT 0, 24 s, lines 54, disk before 1572 low 1558 | status 0 disk 1572 3:28:45 PM
+B6550-h film.29 (film, stepped true, E 0) on d13ae142 EXIT 0, 21 s, lines 53, disk before 1572 low 1558 | status 0 disk 1572 3:29:07 PM
+B6550-h film.12 (film, stepped true, E 0) on d13ae142 EXIT 0, 27 s, lines 53, disk before 1572 low 1558 | status 0 disk 1572 3:29:34 PM
+B6550-h film.7 (film, stepped true, E 0) on d13ae142 EXIT 0, 33 s, lines 53, disk before 1572 low 1558 | status 0 disk 1572 3:30:07 PM
+B6550-h film.3 (film, stepped true, E 0) on d13ae142 EXIT 0, 36 s, lines 54, disk before 1572 low 1558 | status 0 disk 1572 3:30:43 PM
+B6550-h film DONE, 321 s, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1572 3:30:44 PM
+B6550-h smooth.14 (rough, stepped false, E 1) on d13ae142 EXIT 0, 22 s, lines 54, disk before 1572 low 1558 | status 0 disk 1572 3:31:07 PM
+B6550-h smooth.27 (rough, stepped false, E 1) on d13ae142 EXIT 0, 18 s, lines 55, disk before 1572 low 1558 | status 0 disk 1572 3:31:26 PM
+B6550-h smooth DONE, 40 s, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1572 3:31:26 PM
+B6550-h smoothnoE.14 (rough, stepped false, E 0) on d13ae142 EXIT 0, 22 s, lines 52, disk before 1572 low 1558 | status 0 disk 1572 3:31:48 PM
+B6550-h smoothnoE.27 (rough, stepped false, E 0) on d13ae142 EXIT 0, 19 s, lines 53, disk before 1572 low 1558 | status 0 disk 1572 3:32:07 PM
+B6550-h smoothnoE DONE, 41 s, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1572 3:32:08 PM
+B6550-h smooth.11 (rough, stepped false, E 1) on d13ae142 EXIT 0, 24 s, lines 54, disk before 1572 low 1558 | status 0 disk 1572 3:32:32 PM
+B6550-h smooth.16 (rough, stepped false, E 1) on d13ae142 EXIT 0, 53 s, lines 55, disk before 1572 low 1558 | status 0 disk 1572 3:33:26 PM
+B6550-h smooth.7 (rough, stepped false, E 1) on d13ae142 EXIT 0, 33 s, lines 55, disk before 1572 low 1558 | status 0 disk 1572 3:33:59 PM
+B6550-h smooth.3 (rough, stepped false, E 1) on d13ae142 EXIT 0, 35 s, lines 56, disk before 1572 low 1558 | status 0 disk 1572 3:34:35 PM
+B6550-h smooth.12 (rough, stepped false, E 1) on d13ae142 EXIT 0, 27 s, lines 55, disk before 1572 low 1558 | status 0 disk 1572 3:35:02 PM
+B6550-h smooth.13 (rough, stepped false, E 1) on d13ae142 EXIT 0, 24 s, lines 56, disk before 1572 low 1558 | status 0 disk 1572 3:35:27 PM
+B6550-h smooth.21 (rough, stepped false, E 1) on d13ae142 EXIT 0, 21 s, lines 56, disk before 1572 low 1558 | status 0 disk 1572 3:35:48 PM
+B6550-h smooth.26 (rough, stepped false, E 1) on d13ae142 EXIT 0, 17 s, lines 55, disk before 1572 low 1558 | status 0 disk 1572 3:36:06 PM
+B6550-h smooth.28 (rough, stepped false, E 1) on d13ae142 EXIT 0, 19 s, lines 56, disk before 1572 low 1558 | status 0 disk 1572 3:36:25 PM
+B6550-h smooth.29 (rough, stepped false, E 1) on d13ae142 EXIT 0, 22 s, lines 55, disk before 1572 low 1558 | status 0 disk 1572 3:36:47 PM
+B6550-h smooth DONE, 275 s, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1572 3:36:47 PM
+B6550-q2 ALL DONE 3:36:47 PM
+B6550-h stepped.16 (rough, stepped true, E 1) on d13ae142 EXIT 0, 54 s, lines 55, disk before 1572 low 1558 | status 0 disk 1572 3:39:11 PM
+B6550-h stepped.11 (rough, stepped true, E 1) on d13ae142 EXIT 0, 24 s, lines 54, disk before 1572 low 1558 | status 0 disk 1572 3:39:36 PM
+B6550-h stepped DONE, 78 s, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1572 3:39:36 PM
