@@ -6,7 +6,9 @@ Reads two film files and two records; writes nothing. No light, no draw, no bar.
 import io, contextlib, numpy as np
 BASE, TIP = '/tmp/s113/base.film.glb', '/tmp/s113/tip/donnie-head.film.glb'
 LAUGH = '/tmp/l16/str/base_film_laugh_seat26.3.png.record.json'
+import sys
 POSES = [('THE HOLD', '/tmp/l16/str/base_film_hold_seat26.3.png.record.json'), ('THE LAUGH', LAUGH)]
+if len(sys.argv) > 1 and sys.argv[1] == 'spoken': POSES = [('THE SPOKEN SHAPE', '/tmp/l16/str/base_film_spoken_seat26.3.png.record.json')]   # a12b
 src0 = open('/tmp/l98/c98.py').read(); cut = src0.index('R = [(lab, read(glb), pg, pc)')
 a, b = 'bx = (box[0] - 2, box[1] - 30, box[2] + 2, box[3] + 2)', 'return dict(nU=nU, skin=skin, bx=bx, sg=sg)'
 assert src0.count(a) == 1 and src0.count(b) == 1 and src0.count(LAUGH) == 1

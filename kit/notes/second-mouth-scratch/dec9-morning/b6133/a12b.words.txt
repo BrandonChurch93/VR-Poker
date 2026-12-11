@@ -1,0 +1,10 @@
+a12b, words and forecast before the read. Written 3:11:49 AM MT Dec 11, 2026 (clock read). Files alone: python3 -B a12.py spoken. No draw, no make.
+a12.out, MEASURED: at the upper lip's seen edge on bcbbbe7c's film, 59 of 63, 58 of 61 and 49 of 54 skin points differ between the two films in the hold
+  (right 40 columns, left 40, between), the tip's the higher by a mean 1.61, 0.98 and 2.53 px; in the laugh 64 of 71, 73 of 76 and 52 of 58, the tip's the
+  higher by 3.23, 1.86 and 6.52 px, the most 11.52 px. So the rim's skin differs between the head's two films at 9 points in 10. Q17 falls whole.
+  a12's forecast: more than half differ, held; the sizes MISSED (I said 2 to 4 px at the ends in the hold and under 1.5 between; 5 to 9 in the laugh).
+WHY a12b: Mail 413 and Q7 say that in the spoken shape "the upper half" holds 0 moved points and "the upper lip is the tip's point for point". That half was
+  cut at y 520, the same way as the one that misled me. So the spoken shape is read again at the seen edge itself. a12.py takes the word "spoken" now;
+  nothing else in it changed.
+FORECAST, a guess: I do not know which side of y 520 the rim stands in the spoken shape. If under 1 in 10 of the points at the edge differ, Q7's words stand;
+  if more, they are put right in the page and the mail.
