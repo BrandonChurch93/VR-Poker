@@ -1,0 +1,21 @@
+needs_sheet_words.txt -- words and a forecast, written 1:04:05 AM MT, Friday December 11, by /root/vince_head_second, BEFORE any tool of it
+exists. Named to the lead in Report 306 (7). A sheet BESIDE the NOT MET table (not_met_table.print.txt stays as written; no row of it
+is reworded, no bar made or moved). By files alone: no make, no draw, no build, no test, no fetch. It rules nothing and orders nothing.
+
+WHAT THE SHEET WILL HOLD, one row for each line that stands NOT MET by name (the table's own order: 1, 2, 3, 4, 5, 8, 9, 10, 7, 19 to
+25, 11 to 14, 16, 17, P1, P2; then E3, G1 to G4, A9 (c), K7, which are no lines of the placed pair's table but stand in my mails):
+  (i)   which parts of the NOT MET file name the line, COUNTED by a few lines of shell (needs_sheet_count.sh, pushed before its run):
+        for each of the 52 parts of the index's 33rd form, the number of its text lines that hold "line N" (either case, N whole), or
+        "P1"/"P2" as whole words. A count of text lines, nothing more: a part can name a line without reading it. Said so in the print.
+  (ii)  what the next read of the line NEEDS, one word from: KEPT (a kept still or file of mine can still be read further), DRAW (n
+        draws, of what), MAKE, TEST, RULING (the line is parked, closed or another's by a ruling named), with the ruling named.
+        This column is RECKONED by me from the table's own words and tonight's notes; it is no measure.
+  (iii) the disk a draw took where I have it MEASURED: from part_fall.print's own BEFORE and AFTER lines (root free), as that print
+        holds them; UNKNOWN for a make or a test. No draw is asked by this sheet; B6083 (3) and (1) stand.
+ The sheet's part (i) goes into the print; parts (ii) and (iii) go into a dated note beside it.
+
+FORECAST (written now; nothing counted):
+ N1. Lines 11 and 12 are each named on more text lines, over the 52 parts, than any other line of the table.
+ N2. Lines 13, 14 and 16 are each named in no more than 4 of the 52 parts.
+ N3. Of parts 2 to 52, at least 40 name one of the table's lines (by "line N", "P1" or "P2").
+ N4. part_fall.print holds at least 3 pairs of BEFORE and AFTER lines, and no draw of them took more than 3 MB of root.
