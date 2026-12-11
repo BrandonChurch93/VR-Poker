@@ -4381,3 +4381,76 @@ and the flare, and has nothing to say of the dice and the quarters (0 and 0). H6
 
 **So, MEASURED over these starts**: of the five pinched orders, three have starts never held at 60: the
 bottle rocket 35, the darts 12, the flare 5; 52 of 900 in all. The dice and the quarters have none.
+
+## 82. The lead's B6132 (5): one scratch trial, in words, with its bars and its forecast, before any build (3:04 AM MT)
+
+**Where**: a branch of its own, scratch/shop_wire_builder-reach, cut from the trial's tip 1c6baf8b, named to
+no one. On it three files that are not mine may change, by the lead's word for this trial alone:
+src/hands/sources/scripted.ts (the hands'), src/scenes/table/queries.ts and src/scenes/table/index.ts (the
+first table's). Nothing else of the hands, the table or src/core changes. On the branch of record
+(scratch/shop_wire_builder-rocket) none of them changes. Each road is one commit, each tried alone from
+1c6baf8b, then both together.
+
+**Who meets the fault, by files** (STATED; the lead's B6132 (3) says "a player meets"): the one reach of
+scripted.ts line 338 is the SCRIPTED hand's. `scriptedHands` is made in src/hands/player-script.ts line 250
+(the made-up player, who plays every written take and the way to a preset) and `scriptedSource` in
+src/capture/worldtake.ts lines 127 and 162 and src/capture/api.ts line 845. A hand a person moves (the
+mouse, the headset) names no hold (src/core/world.ts lines 50 to 56): the hands unit gives it the hold from
+its pinch, its curl and its reach. Whether a person's own open hand shoves a pinched thing away as it comes
+is NOT what my 180 starts print, and is UNKNOWN here.
+
+**Road (a), the hands' file alone** (scripted.ts, stepOnce at 606 to 640 and take at 325 to 348): when the
+phase that names a hold begins, for a take made by the one reach, the script asks the table's port where
+the thing lies NOW. If the hands' own test would not give the hold from the pose the hand stands at (the
+pinch point's way to the thing, less the greater of its radius and half height, over grabReachM, tuning.ts
+line 13), the hand comes to the thing again before it closes: straight up by the height the from-over way
+already uses (twice the half height and TAKE_OVER_CLEAR_M), across at that height, straight down to the
+same grasp moved to where the thing lies, each aimed anew as it begins; then the close, and the phases
+after it moved by the same step. Once for a take, not twice. Nothing is drawn from the hands' stream (their
+note at 306 to 320: a second reach that draws moves every later line of a night); the three ways take the
+least time any reach takes (the 0.28 s of line 124). **No new number**: every number is one the hands' files
+already hold.
+
+**Road (b), the table's files alone** (queries.ts pushWith 829; index.ts 402): the table is handed no sign
+that a hand is closing on a thing before the hold is named (HandInput holds a wrist, a pinch, a curl,
+joints, holds and sentTo; world.ts 39 to 62), and the print of section 76 has the push over (ticks 551 to
+555) ten ticks before the hold is named (565). So read narrowly, "while a hand is closing on it", the road
+has nothing to act on. The reading I try, with what the table is handed today: the flat of an open hand
+that holds nothing does not push a thing that lies within the hands' own reach of that hand's pinch point
+(grabReachM and the greater of its radius and half height: the thing the hand would be given if it closed
+now). pushWith is handed the pinch point by index.ts and passes such a thing by. No new number.
+
+**Bars** (the lead's, B6132 (5), written here before the build; none is mine to move):
+
+- B1. At 60 ticks a second the bottle rocket is never held in 0 of my own 180 starts
+  (`npx tsx /tmp/fg/lv/cfg/starts.mts` on the trial's branch).
+- B2. The seam row's own start is still held (`npx tsx /tmp/fg/lv/cfg/night3.mts`, the line at 60: the
+  lighter taken by the left hand first, then the right hand takes the rocket).
+- B3. No other row of my units turns: 75 passed and 3 expected fail of 78
+  (`npx vitest run --project unit tests/shop.print.test.ts tests/shop.cap.test.ts`).
+- B4. `npx tsc --noEmit` exit 0.
+
+**Lines printed beside the bars, not bars** (my default, said in Mail 383): on each road the darts' and the
+flare's never held of 180 and the dice's and quarters' (`starts3.mts`); seed 1987 at 30 and 120
+(`starts2.mts`); the seam's row itself, tests/shop.rocketseam.test.ts, which stays red by name whatever it
+prints (its count said as found, not reworded); and for the road or roads that meet B1 to B4, the hands' own
+group (tests/hands.*, 80 files) and the table's own group (tests/table.*, 91 files) whole, once on 1c6baf8b
+and once on the road, the rows that turn named one by one. One process at a time.
+
+**Forecast** (STATED, low trust: five of my last eleven lines fell), red first:
+
+- R1. Road (b) alone turns rows that are not mine: rows of the table's and the hands' groups that have an
+  open hand push a small thing with its fingers' end. How many is UNKNOWN; I forecast at least 1 and under
+  20. It is the dearer road: it changes what a person's hand does at the table, on both tiers.
+- R2. Road (b) alone does NOT meet B1: it brings the rocket's never held under 35 and not to 0 (the flat's
+  circle, 45 mm and the thing's radius about the grip point, is wider than the pinch's reach on the far
+  side of the hand).
+- R3. Road (a) alone meets B1 (0 of 180), B2, B3 and B4. It is the road I expect to carry.
+- R4. Road (a) alone leaves the darts above 0: the 8 dart starts where my reckoning and the hands' test
+  part say the dart's shape is not read by me as the hands read it. Flare 0.
+- R5. Road (a) turns no row of the hands' or the table's groups, but it MAY move ticks in any night where
+  the made-up player takes a pinched thing that was pushed past its spare: such a take is longer by three
+  ways of 0.28 s. The seam's row prints as before (its own start has 6.0 mm to spare and does not reach
+  again).
+- R6. Both together: as road (a), with road (b)'s turned rows.
+- R7. At 120 (not a player's rate) road (a) has the right hand held for seed 1987.
