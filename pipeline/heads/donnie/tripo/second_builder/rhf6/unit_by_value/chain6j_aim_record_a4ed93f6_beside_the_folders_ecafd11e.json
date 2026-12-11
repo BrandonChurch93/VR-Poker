@@ -1,0 +1,61 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/records_of_a_copy_beside_the_folders.py",
+ "copy": "/dev/shm/k/aimA",
+ "folder": "/dev/shm/k/aimB",
+ "keysCountedApart": [
+  "at",
+  "checkout",
+  "commit",
+  "drawnFrom",
+  "file",
+  "fitReport",
+  "fitted",
+  "from",
+  "glb",
+  "in",
+  "jobs",
+  "json",
+  "made",
+  "name",
+  "out",
+  "path",
+  "picture",
+  "raw",
+  "record",
+  "report",
+  "says",
+  "sha256",
+  "still",
+  "stills",
+  "tool",
+  "toolSha256",
+  "trace",
+  "when"
+ ],
+ "records": {
+  "aim.json": {
+   "leavesInBoth": 93,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 2,
+   "theFirstFour": [
+    {
+     "path": "/onThePage/stillSha256",
+     "copy": "f2ef7a24957b6b42bc760547ee76a9370453c66a85d4995e22564f910a10",
+     "folder": "90b05b0e078ebe962cdcec8d39eb92f804aa074fe647621b144c5f5406ae"
+    },
+    {
+     "path": "/readAgain",
+     "copy": "read again on a trial pair in a private copy of the folder, ",
+     "folder": "Film read again on ecafd11e (the landed w7) with the gl stil"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 1,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    0
+   ]
+  }
+ }
+}

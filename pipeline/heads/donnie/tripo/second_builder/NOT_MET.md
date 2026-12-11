@@ -5557,3 +5557,13 @@ A read on the scratch film calls nothing MET and places nothing.
 - The copy's rows: 154 passed, 179 red by value, 29 unread. No row red by value that was not after the far eye.
 - No still was looked at; no look is stated.
 - Next, by rhf6/unit_by_value/WHAT_THE_UNREAD_ROWS_WANT.md: jobs 1226 to 1229.
+
+## The by-value read of the scratch film: chain 2 on the rough; the aim's named record (3:14 AM, Dec 11)
+
+- MEASURED: job 1226 (chain 2 on the standing rough 0ede6f9a in the copy, 230 s, exit 0): 26 stills stand in the
+  copy's scratch (the film's of 10:29 PM and the rough's), tree /tmp/w/j2 0 files differing. It writes stills
+  alone, for chain 3's composing readers. NECK STEP LEFT OUT in this copy.
+- The aim's named record of chain 6, which has no fellow by name: the copy's
+  eye_aim_at_the_held_look_26_3_llvmpipe_named_film_sha256_a4ed93f6_on_3ee7ed37.json beside the folder's
+  ..._ecafd11e_on_3ee7ed37.json, leaf by leaf, 93 leaves: 0 numbers part; 2 words part (the still's sha256 and
+  the readAgain line) (`rhf6/unit_by_value/chain6j_aim_record_a4ed93f6_beside_the_folders_ecafd11e.json`).
