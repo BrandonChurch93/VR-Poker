@@ -69,6 +69,31 @@
 // age 3 on 5eede4bd, film and rough the same; on 5eede4bd also 76.8 mm at age 9, 96.9 mm at age 47 and 115.7 mm at
 // age 82. (i) 4 ticks on 5eede4bd, rough, the lowest 61.8 mm under. Seed 3, and (i) on film, were NOT read before
 // these words. No mend and no new pose come with these rows; no limit of this file is changed.
+// THE MONEY ROWS' TWO MENDS AS ROWS (the lead's B6042 (6), Dec 10, 2026, 10:23 PM MT: "Two rows of yours do not read
+// what they should; both are yours to mend as rows, words first, each seen red before anything else moves. The money
+// rows' window ends at age 40: widen it to the action's end. And your row reads no other man's money: write one that
+// reads every pile on the table, whoever's"). THESE WORDS ARE PUSHED BEFORE THE ROWS. No build answers them; no bar of
+// this file is moved; rows (a) to (e), (h) and (i) and the line NIGHTS are not changed.
+//   THE WINDOW OF (f) AND (g): the rows read to 12 ticks after the tick the WORLD names as the action's last
+//       (actionUntil). On night 11 the world names the action 28 ticks long (39824 to 39852, cause UNKNOWN) and his
+//       hand goes on under "idle", so the rows read 41 ticks (ages 0 to 40) and never saw the carry. Mended: the part
+//       is the action's own WRITTEN length, read from the puppet's list (actionOf("take the keys").seconds, 1.2 s, 72
+//       ticks at the clock's tickHz), from the first tick the world names the action, and 12 ticks after: ages 0 to 84
+//       on every night, whatever the world names as its last tick. On nights where the world names all 72 ticks the
+//       rows read the same ticks as before.
+//   (j) EVERY PILE ON THE TABLE: every thing of kind "stack" or "roll" the world holds on the table (where "table"),
+//       whoever owns it. By the drawn skin as (g) reads it (the same points of the hand, the same room of 0.1 mm for
+//       the sum): on every tick of that window, ages 0 to 84, the count of point-ticks inside a piece is 0. Printed
+//       beside it, no bar: the count by owner and by piece, and the ages.
+//   THE NIGHTS OF (f), (g) AND (j): MONEY_NIGHTS, [3, 7, 11, 12], the four seeds of 1 to 12 that show keys_lost (the
+//       default I take and name to the lead: the two faults were found on 11 and 12, and a row that does not read
+//       those nights cannot be seen red on them). NIGHTS stays [3, 7] for every other row.
+// WHAT WAS MEASURED BEFORE THESE WORDS (scratch reads on the join, a484f8f5 with the first table's keysend.ts of
+// 7ed25e2f laid over in the working tree; prints at 299f41aa, kit/notes/sal2/prints/b6041/): night 11, rough: 16
+// point-ticks inside roll.Sal.0 at ages 64 to 67, the deepest 7.6 mm, where (g) as it stood read "no age"; night 12,
+// rough: 8 point-ticks inside roll.Sal.0 (age 64 to 67), 62 inside stack.Vince.7 and 12 inside stack.You.19 (both
+// Vince's, ages 24 to 35, the deepest 2.9 mm). Film on those nights, and (j) on nights 3 and 7, were NOT read before
+// these words. Both rows stay RED BY NAME; no test's limit is lengthened; none is marked expected to fail.
 // Printed, no bar: the lowest right-hand bone over the felt; how far the hold is from where it rested, at the end.
 import * as THREE from "three";
 import { afterEach, describe, expect, it } from "vitest";
