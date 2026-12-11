@@ -1,0 +1,137 @@
+ADDENDUM U TO THE NOT MET FILE -- written 6:53:28 PM MT by the clock, Dec 10, 2026, by /root/vince_head_second. Beside line 11 (U1) and addendum T,
+whose word 5 left UNKNOWN why the lit still's q rises over the rows above the lips' line as its Lum falls. A read by files and kept stills alone
+(lit_shift_close.py, pushed to scratch before its first run): at the CLOSE view of the join's C rest of the placed pair, the lit still's q less
+its own unlit q, by steps of 10 of the lit still's Lum, in three sets of px: OVER the line (rows 1 to 84 px over, px wholly showing skin of its
+own paint), UNDER it (rows 13 to 78 px under, the same), and BEHIND (rows 12 over to 12 under, px with 33 or more of 64 samples of skin behind the
+lips, its own paint). It does not open the page's light. The rule stands whole in the tool's head; it was written before any number of this read
+and after those of addenda R, S and T, as its head says. The runs, by the files they wrote: rough exit 0 started 6:51:53 PM ended 6:52:03 PM MT
+(before it: / 1706 MB free;/dev/shm 3896 MB free;mem avail 7099 MB;), which was the size of film's; film exit 0 started 6:52:12 PM ended 6:52:22 PM MT (before it: / 1706 MB free;/dev/shm 3896 MB free;mem avail 7099 MB;);
+each under ulimit -v 3000000, python3 -B; stderr rough 0 B, film 0 B; nothing ran beside them. No make, no draw, no build; no approved picture
+opened; nothing placed, named or laid. NO BAR IS OFFERED and this read rules nothing. No row is reworded. No word is said on how a still reads to
+the eye. The outputs are whole, no line cut: rough 42 lines, 4739 B; film 38 lines, 4339 B.
+----- the tool's output, rough, whole -----
+lit_shift_close.py rough: public/assets/men/vince-head.rough.glb, 3539896 bytes | the still /tmp/vh/joinrest/L_C_rough/vince_rough_close_rest.png | the pose /tmp/vh/joinrest/L_C_rough/restb.rough.json | the head's picture 1024 x 1024 texels | 1 close px is 0.349 thousandths at the lips | the line's px y1 over the 170 columns: least 467, middle 470, greatest 474 | raster and pictures 9.7 s
+===== rough, OVER (rows 1 to 84 px over the line, px wholly showing skin of its own paint): 13499 px | the middle of: the lit q 10.7, the unlit q 16.2, the lit q less the unlit q -5.4, the lit Lum 131.9, the unlit Lum 160.6
+   lit Lum  50.. 59:     6 px | lit q 19.3 | unlit q 19.1 | lit less unlit 0.3 | unlit Lum 131.3
+   lit Lum  60.. 69:   137 px | lit q 17.8 | unlit q 18.3 | lit less unlit -0.7 | unlit Lum 141.7
+   lit Lum  70.. 79:   724 px | lit q 16.1 | unlit q 17.6 | lit less unlit -1.6 | unlit Lum 145.4
+   lit Lum  80.. 89:   462 px | lit q 15.1 | unlit q 17.4 | lit less unlit -2.3 | unlit Lum 147.2
+   lit Lum  90.. 99:   441 px | lit q 14.4 | unlit q 17.4 | lit less unlit -3.0 | unlit Lum 148.7
+   lit Lum 100..109:   482 px | lit q 13.5 | unlit q 17.1 | lit less unlit -3.7 | unlit Lum 152.2
+   lit Lum 110..119:   986 px | lit q 12.1 | unlit q 16.5 | lit less unlit -4.4 | unlit Lum 157.2
+   lit Lum 120..129:  2715 px | lit q 11.5 | unlit q 16.5 | lit less unlit -5.0 | unlit Lum 157.2
+   lit Lum 130..139:  3562 px | lit q 10.4 | unlit q 15.9 | lit less unlit -5.5 | unlit Lum 161.3
+   lit Lum 140..149:   854 px | lit q 9.7 | unlit q 15.7 | lit less unlit -6.1 | unlit Lum 160.7
+   lit Lum 150..159:   674 px | lit q 8.9 | unlit q 15.5 | lit less unlit -6.7 | unlit Lum 162.6
+   lit Lum 160..169:  2298 px | lit q 8.3 | unlit q 15.7 | lit less unlit -7.4 | unlit Lum 165.6
+   lit Lum 170..179:   158 px | lit q 7.8 | unlit q 15.5 | lit less unlit -7.6 | unlit Lum 169.6
+===== rough, UNDER (rows 13 to 78 px under the line, px wholly showing skin of its own paint): 11220 px | the middle of: the lit q 12.5, the unlit q 15.8, the lit q less the unlit q -3.5, the lit Lum 98.8, the unlit Lum 151.7
+   lit Lum  70.. 79:   620 px | lit q 14.5 | unlit q 16.7 | lit less unlit -2.1 | unlit Lum 146.3
+   lit Lum  80.. 89:  3029 px | lit q 13.4 | unlit q 16.0 | lit less unlit -2.8 | unlit Lum 150.2
+   lit Lum  90.. 99:  2165 px | lit q 12.5 | unlit q 15.8 | lit less unlit -3.3 | unlit Lum 152.3
+   lit Lum 100..109:  1371 px | lit q 11.9 | unlit q 15.7 | lit less unlit -3.8 | unlit Lum 152.1
+   lit Lum 110..119:  1729 px | lit q 10.9 | unlit q 15.3 | lit less unlit -4.4 | unlit Lum 155.3
+   lit Lum 120..129:  1067 px | lit q 10.3 | unlit q 15.3 | lit less unlit -4.9 | unlit Lum 157.0
+   lit Lum 130..139:   952 px | lit q 9.1 | unlit q 14.7 | lit less unlit -5.6 | unlit Lum 161.3
+   lit Lum 140..149:   225 px | lit q 11.0 | unlit q 17.4 | lit less unlit -6.0 | unlit Lum 153.1
+   lit Lum 150..159:    45 px | lit q 10.8 | unlit q 17.7 | lit less unlit -7.1 | unlit Lum 151.3
+   lit Lum 160..169:    17 px | lit q 10.0 | unlit q 17.7 | lit less unlit -7.9 | unlit Lum 151.5
+===== rough, BEHIND (rows 12 over to 12 under, px with 33 or more samples of skin behind the lips, its own paint): 1287 px | the middle of: the lit q 16.4, the unlit q 18.8, the lit q less the unlit q -1.4, the lit Lum 74.1, the unlit Lum 138.6
+   lit Lum  40.. 49:    22 px | lit q 24.0 | unlit q 22.4 | lit less unlit 2.2 | unlit Lum 110.9
+   lit Lum  50.. 59:    79 px | lit q 20.8 | unlit q 20.0 | lit less unlit 0.6 | unlit Lum 124.3
+   lit Lum  60.. 69:   293 px | lit q 18.3 | unlit q 18.7 | lit less unlit -0.4 | unlit Lum 137.4
+   lit Lum  70.. 79:   438 px | lit q 16.4 | unlit q 17.7 | lit less unlit -1.4 | unlit Lum 143.5
+   lit Lum  80.. 89:    43 px | lit q 15.3 | unlit q 17.6 | lit less unlit -2.2 | unlit Lum 144.2
+   lit Lum  90.. 99:    18 px | lit q 18.6 | unlit q 20.2 | lit less unlit -1.7 | unlit Lum 125.8
+   lit Lum 100..109:    21 px | lit q 16.8 | unlit q 20.0 | lit less unlit -3.2 | unlit Lum 134.6
+   lit Lum 110..119:    22 px | lit q 15.6 | unlit q 19.9 | lit less unlit -4.7 | unlit Lum 132.3
+   lit Lum 120..129:    25 px | lit q 16.7 | unlit q 21.0 | lit less unlit -4.9 | unlit Lum 126.4
+   lit Lum 130..139:    64 px | lit q 15.0 | unlit q 21.9 | lit less unlit -6.8 | unlit Lum 124.2
+   lit Lum 140..149:   103 px | lit q 14.3 | unlit q 22.1 | lit less unlit -7.6 | unlit Lum 123.6
+   lit Lum 150..159:    96 px | lit q 13.0 | unlit q 21.6 | lit less unlit -8.5 | unlit Lum 127.5
+   lit Lum 160..169:    62 px | lit q 11.1 | unlit q 19.8 | lit less unlit -8.7 | unlit Lum 140.2
+   lit Lum 170..179:     1 px | lit q 9.6 | unlit q 19.8 | lit less unlit -10.2 | unlit Lum 135.4
+ended; 9.7 s; peak memory 1230 MB
+----- the tool's output, film, whole -----
+lit_shift_close.py film: public/assets/men/vince-head.film.glb, 9989532 bytes | the still /tmp/vh/joinrest/L_C_film/vince_film_close_rest.png | the pose /tmp/vh/joinrest/L_C_film/restb.film.json | the head's picture 2048 x 2048 texels | 1 close px is 0.351 thousandths at the lips | the line's px y1 over the 170 columns: least 462, middle 470, greatest 472 | raster and pictures 9.4 s
+===== film, OVER (rows 1 to 84 px over the line, px wholly showing skin of its own paint): 14134 px | the middle of: the lit q 10.9, the unlit q 16.2, the lit q less the unlit q -5.2, the lit Lum 129.1, the unlit Lum 160.5
+   lit Lum  60.. 69:   173 px | lit q 16.8 | unlit q 17.7 | lit less unlit -0.9 | unlit Lum 143.3
+   lit Lum  70.. 79:  1135 px | lit q 16.0 | unlit q 17.5 | lit less unlit -1.5 | unlit Lum 146.2
+   lit Lum  80.. 89:   460 px | lit q 14.9 | unlit q 17.2 | lit less unlit -2.3 | unlit Lum 150.7
+   lit Lum  90.. 99:   406 px | lit q 14.5 | unlit q 17.4 | lit less unlit -3.0 | unlit Lum 149.1
+   lit Lum 100..109:   548 px | lit q 13.3 | unlit q 16.9 | lit less unlit -3.7 | unlit Lum 152.8
+   lit Lum 110..119:  1461 px | lit q 12.1 | unlit q 16.5 | lit less unlit -4.4 | unlit Lum 156.2
+   lit Lum 120..129:  3298 px | lit q 11.3 | unlit q 16.4 | lit less unlit -5.0 | unlit Lum 158.6
+   lit Lum 130..139:  3347 px | lit q 10.4 | unlit q 15.8 | lit less unlit -5.5 | unlit Lum 161.4
+   lit Lum 140..149:   803 px | lit q 9.4 | unlit q 15.4 | lit less unlit -6.1 | unlit Lum 162.7
+   lit Lum 150..159:   856 px | lit q 8.7 | unlit q 15.2 | lit less unlit -6.7 | unlit Lum 164.8
+   lit Lum 160..169:  1645 px | lit q 8.4 | unlit q 15.8 | lit less unlit -7.4 | unlit Lum 166.6
+   lit Lum 170..179:     2 px | lit q 7.8 | unlit q 15.5 | lit less unlit -7.7 | unlit Lum 169.4
+===== film, UNDER (rows 13 to 78 px under the line, px wholly showing skin of its own paint): 11220 px | the middle of: the lit q 12.4, the unlit q 15.7, the lit q less the unlit q -3.5, the lit Lum 97.6, the unlit Lum 151.8
+   lit Lum  70.. 79:  1333 px | lit q 14.5 | unlit q 16.7 | lit less unlit -2.1 | unlit Lum 147.3
+   lit Lum  80.. 89:  2601 px | lit q 13.3 | unlit q 16.0 | lit less unlit -2.7 | unlit Lum 150.4
+   lit Lum  90.. 99:  2061 px | lit q 12.5 | unlit q 15.8 | lit less unlit -3.3 | unlit Lum 151.9
+   lit Lum 100..109:  1577 px | lit q 11.5 | unlit q 15.4 | lit less unlit -3.9 | unlit Lum 153.2
+   lit Lum 110..119:  1417 px | lit q 10.8 | unlit q 15.2 | lit less unlit -4.4 | unlit Lum 155.8
+   lit Lum 120..129:  1122 px | lit q 10.1 | unlit q 15.0 | lit less unlit -5.0 | unlit Lum 157.6
+   lit Lum 130..139:   945 px | lit q 9.1 | unlit q 14.6 | lit less unlit -5.5 | unlit Lum 161.4
+   lit Lum 140..149:    85 px | lit q 11.4 | unlit q 17.6 | lit less unlit -6.3 | unlit Lum 151.9
+   lit Lum 150..159:    64 px | lit q 10.5 | unlit q 17.6 | lit less unlit -7.1 | unlit Lum 152.1
+   lit Lum 160..169:    15 px | lit q 9.6 | unlit q 17.4 | lit less unlit -7.7 | unlit Lum 153.1
+===== film, BEHIND (rows 12 over to 12 under, px with 33 or more samples of skin behind the lips, its own paint): 704 px | the middle of: the lit q 16.6, the unlit q 19.3, the lit q less the unlit q -3.0, the lit Lum 98.2, the unlit Lum 138.9
+   lit Lum  60.. 69:   149 px | lit q 17.6 | unlit q 18.1 | lit less unlit -0.7 | unlit Lum 140.5
+   lit Lum  70.. 79:   141 px | lit q 16.9 | unlit q 18.0 | lit less unlit -1.1 | unlit Lum 140.8
+   lit Lum  80.. 89:    36 px | lit q 18.7 | unlit q 20.5 | lit less unlit -1.6 | unlit Lum 125.2
+   lit Lum  90.. 99:    37 px | lit q 18.5 | unlit q 21.2 | lit less unlit -2.8 | unlit Lum 123.6
+   lit Lum 100..109:    27 px | lit q 18.8 | unlit q 22.2 | lit less unlit -3.3 | unlit Lum 123.8
+   lit Lum 110..119:    76 px | lit q 16.5 | unlit q 21.1 | lit less unlit -4.4 | unlit Lum 130.0
+   lit Lum 120..129:    83 px | lit q 15.3 | unlit q 20.4 | lit less unlit -5.2 | unlit Lum 133.8
+   lit Lum 130..139:    66 px | lit q 13.4 | unlit q 19.6 | lit less unlit -6.2 | unlit Lum 140.3
+   lit Lum 140..149:    67 px | lit q 12.8 | unlit q 19.3 | lit less unlit -6.6 | unlit Lum 143.0
+   lit Lum 150..159:    13 px | lit q 11.7 | unlit q 19.4 | lit less unlit -7.6 | unlit Lum 141.9
+   lit Lum 160..169:     9 px | lit q 11.0 | unlit q 19.2 | lit less unlit -8.2 | unlit Lum 142.8
+ended; 9.5 s; peak memory 1334 MB
+----- the three sets side by side in each step of the lit Lum, made by awk from the lines above -----
+   rough, lit Lum  40.. 49: the lit q less the unlit q | OVER none | UNDER none | BEHIND 2.2 (22 px) | spread of the sets here: one set alone
+   rough, lit Lum  50.. 59: the lit q less the unlit q | OVER 0.3 (6 px) | UNDER none | BEHIND 0.6 (79 px) | spread of the sets here: 0.3
+   rough, lit Lum  60.. 69: the lit q less the unlit q | OVER -0.7 (137 px) | UNDER none | BEHIND -0.4 (293 px) | spread of the sets here: 0.3
+   rough, lit Lum  70.. 79: the lit q less the unlit q | OVER -1.6 (724 px) | UNDER -2.1 (620 px) | BEHIND -1.4 (438 px) | spread of the sets here: 0.7
+   rough, lit Lum  80.. 89: the lit q less the unlit q | OVER -2.3 (462 px) | UNDER -2.8 (3029 px) | BEHIND -2.2 (43 px) | spread of the sets here: 0.6
+   rough, lit Lum  90.. 99: the lit q less the unlit q | OVER -3.0 (441 px) | UNDER -3.3 (2165 px) | BEHIND -1.7 (18 px) | spread of the sets here: 1.6
+   rough, lit Lum 100..109: the lit q less the unlit q | OVER -3.7 (482 px) | UNDER -3.8 (1371 px) | BEHIND -3.2 (21 px) | spread of the sets here: 0.6
+   rough, lit Lum 110..119: the lit q less the unlit q | OVER -4.4 (986 px) | UNDER -4.4 (1729 px) | BEHIND -4.7 (22 px) | spread of the sets here: 0.3
+   rough, lit Lum 120..129: the lit q less the unlit q | OVER -5.0 (2715 px) | UNDER -4.9 (1067 px) | BEHIND -4.9 (25 px) | spread of the sets here: 0.1
+   rough, lit Lum 130..139: the lit q less the unlit q | OVER -5.5 (3562 px) | UNDER -5.6 (952 px) | BEHIND -6.8 (64 px) | spread of the sets here: 1.3
+   rough, lit Lum 140..149: the lit q less the unlit q | OVER -6.1 (854 px) | UNDER -6.0 (225 px) | BEHIND -7.6 (103 px) | spread of the sets here: 1.6
+   rough, lit Lum 150..159: the lit q less the unlit q | OVER -6.7 (674 px) | UNDER -7.1 (45 px) | BEHIND -8.5 (96 px) | spread of the sets here: 1.8
+   rough, lit Lum 160..169: the lit q less the unlit q | OVER -7.4 (2298 px) | UNDER -7.9 (17 px) | BEHIND -8.7 (62 px) | spread of the sets here: 1.3
+   rough, lit Lum 170..179: the lit q less the unlit q | OVER -7.6 (158 px) | UNDER none | BEHIND -10.2 (1 px) | spread of the sets here: 2.6
+   rough: the greatest spread of any step that holds two or three sets: 2.6, at the step from 170; counting only sets with 30 px or more in the step: 1.8, at the step from 150
+   film, lit Lum  60.. 69: the lit q less the unlit q | OVER -0.9 (173 px) | UNDER none | BEHIND -0.7 (149 px) | spread of the sets here: 0.2
+   film, lit Lum  70.. 79: the lit q less the unlit q | OVER -1.5 (1135 px) | UNDER -2.1 (1333 px) | BEHIND -1.1 (141 px) | spread of the sets here: 1.0
+   film, lit Lum  80.. 89: the lit q less the unlit q | OVER -2.3 (460 px) | UNDER -2.7 (2601 px) | BEHIND -1.6 (36 px) | spread of the sets here: 1.1
+   film, lit Lum  90.. 99: the lit q less the unlit q | OVER -3.0 (406 px) | UNDER -3.3 (2061 px) | BEHIND -2.8 (37 px) | spread of the sets here: 0.5
+   film, lit Lum 100..109: the lit q less the unlit q | OVER -3.7 (548 px) | UNDER -3.9 (1577 px) | BEHIND -3.3 (27 px) | spread of the sets here: 0.6
+   film, lit Lum 110..119: the lit q less the unlit q | OVER -4.4 (1461 px) | UNDER -4.4 (1417 px) | BEHIND -4.4 (76 px) | spread of the sets here: 0.0
+   film, lit Lum 120..129: the lit q less the unlit q | OVER -5.0 (3298 px) | UNDER -5.0 (1122 px) | BEHIND -5.2 (83 px) | spread of the sets here: 0.2
+   film, lit Lum 130..139: the lit q less the unlit q | OVER -5.5 (3347 px) | UNDER -5.5 (945 px) | BEHIND -6.2 (66 px) | spread of the sets here: 0.7
+   film, lit Lum 140..149: the lit q less the unlit q | OVER -6.1 (803 px) | UNDER -6.3 (85 px) | BEHIND -6.6 (67 px) | spread of the sets here: 0.5
+   film, lit Lum 150..159: the lit q less the unlit q | OVER -6.7 (856 px) | UNDER -7.1 (64 px) | BEHIND -7.6 (13 px) | spread of the sets here: 0.9
+   film, lit Lum 160..169: the lit q less the unlit q | OVER -7.4 (1645 px) | UNDER -7.7 (15 px) | BEHIND -8.2 (9 px) | spread of the sets here: 0.8
+   film, lit Lum 170..179: the lit q less the unlit q | OVER -7.7 (2 px) | UNDER none | BEHIND none | spread of the sets here: one set alone
+   film: the greatest spread of any step that holds two or three sets: 1.1, at the step from 80; counting only sets with 30 px or more in the step: 1.1, at the step from 80
+----- in words (each number checked by this file's writer to stand in the tool's lines above; the spreads are the awk lines') -----
+1. In the set OVER the line the lit q less the unlit q goes, by the middle, from -0.7 in the step of lit Lum 60..69 to -7.4 in the step 160..169 on
+   rough, and from -0.9 to -7.4 on film: every step between is printed above.
+2. The sets together, by the middle: OVER the lit q less the unlit q is -5.4 at a lit Lum of 131.9 on rough and -5.2 at 129.1 on film; UNDER -3.5
+   at 98.8 and -3.5 at 97.6; BEHIND -1.4 at 74.1 and -3.0 at 98.2.
+3. The awk table sets the three sets side by side in each step of the lit Lum and gives their spread in each step and the greatest spread of each
+   tier; those numbers stand in the awk lines and are not written again here.
+4. So, by the kept still and the head's file alone: how far the lit still's q stands under its own unlit q goes with the lit still's Lum, in the
+   set over the line, in the set under it and on the skin behind the lips, by the numbers of the awk table. That stands beside addenda R, S and T:
+   the red band the lit still carries over the line is not in the head's picture and not in the point colour, and lies in rows where the lit
+   still's Lum, by addendum T's word 5, goes from 97.1 to 64.1 on rough and from 107.8 to 67.2 on film over the 12 rows over the line. WHY the page's drawing takes more q from a px of greater Lum is NOT read: the page's light and its
+   last colour step are not opened by this read; UNKNOWN. That this is the cause of line 11's number is NOT read: line 11's reader of record reads
+   the seat view by its own rule, and this read is of the close view. Line 11 stays NOT MET by name on placed film and placed rough. What follows
+   is the lead's to rule; the ladder of the line's paint is closed (B5985 (1)).
+   (SECOND FORM of this writer: word 4's Lum given in numbers before any print of it was pushed; no number changed, nothing run again.)
