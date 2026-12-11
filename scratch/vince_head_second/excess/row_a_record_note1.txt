@@ -1,0 +1,19 @@
+row_a_record_note1.txt -- written 1:24:33 AM MT, Friday December 11, by /root/vince_head_second, after reading
+not_met_table.row_a_record.print.txt whole (14 lines), and BEFORE a second read.
+THE FIRST READ IS CUT, and its print does not say so in its own text (B5955 (1)); said here, beside it. GitHub's contents record gave
+1000 entries for the folder at the tip; my clone's commit holds 1154 in the same folder. 1000 is that record's own upper count for a
+folder (STATED by GitHub's own page on that record, as I know it; not read tonight), so the tip's list may hold entries the print did
+not see. What the print does MEASURE: among the 1000 entries given, three names hold lid_fold_drawn, and they are my clone's three by
+name, blob and bytes; lid_fold_drawn.json is one blob (dd275bf8..., 5,599 B) at the tip and in my clone: R2 HELD. R1 is NOT judged yet.
+Root fell 1,670 to 1,669 MB across the pushes and prints of this quarter hour (no run of mine writes there but prints and git's own
+objects of the scratch pushes).
+
+THE SECOND READ (words before it; nothing read): the folder's own tree record, which lists every entry and says in a word of its own
+whether it is cut:
+  S=$(gh api "repos/BrandonChurch93/VR-Poker/contents/pipeline/look/bench?ref=<tip>" --jq '.[] | select(.name == "vince_head_tripo") | .sha')
+  gh api "repos/BrandonChurch93/VR-Poker/git/trees/$S" --jq '(.tree | length), .truncated, (.tree[] | select(.path | test("lid_fold")) | .path + " " + .sha + " " + (.size|tostring))'
+and, beside it, my clone's tree of the same folder (git rev-parse HEAD:pipeline/look/bench/vince_head_tripo) and its count, and the
+count of entries whose name holds lid_fold (wider than lid_fold_drawn, so a record under a near name is seen). Also the names at the
+tip that my clone's folder does not hold, counted, and those among them whose name holds lid or fold, printed whole.
+The list goes to /dev/shm/vh_rowa (text, no picture) and is deleted after. No fetch into a tree; no python; root 0 MB.
+FORECAST: R1 as before (no lid_fold file more at the tip); R3: the tip's folder holds 1154 entries or more, "truncated" false.
