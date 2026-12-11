@@ -7,23 +7,23 @@ or UNKNOWN. BY FILE is not MEASURED.
 
 ## 1. What the source does today
 
-- The rule (lines 694-701, B1658 (4)): an empty hand's way to rest or to a grip is read ahead tick by tick; where
+- The rule (lines 690-697, B1658 (4)): an empty hand's way to rest or to a grip is read ahead tick by tick; where
   its solid comes nearer than KEEP_OFF_M + REST_OVER_MORE_M = 10 + 4 = 14 mm to a standing thing it does not reach
-  for, the arc is raised by the least of 10, 20, 30, 45, 60, 80 mm that clears (lines 702-704).
-- Where none of the six clears: `return ph` (line 724). The way is handed back as it was, not raised at all, not
+  for, the arc is raised by the least of 10, 20, 30, 45, 60, 80 mm that clears (line 698; read at 705-716).
+- Where none of the six clears: `return ph` (line 720). The way is handed back as it was, not raised at all, not
   even by the raise that came nearest. Nothing is said: no skip, no line in `skipped`, no wait.
-- THE RAISE IS NOTHING AT BOTH ENDS. It is `lift * arc`, arc = sin(pi * e) (lines 713, 716): 0 at the first and
-  the last tick, full only midway. The end tick is among the ticks read (i runs to ph.ticks, line 711). So a way
+- THE RAISE IS NOTHING AT BOTH ENDS. It is `lift * arc`, arc = sin(pi * e) (lines 710, 712): 0 at the first and
+  the last tick, full only midway. The end tick is among the ticks read (i runs to ph.ticks, line 707). So a way
   whose END pose is itself under 14 mm of a standing thing can be cleared by NO raise, however high; the same for
-  a blocker that stands by the START. At a tenth of the way the 80 mm raise gives about 25 mm, at a fifth about 47.
+  a blocker that stands by the START. At a tenth of the eased way the 80 mm raise gives about 25 mm, at a fifth about 47.
 - Only two legs are ever read: phases[1] of a take (line 195) and the way to rest (line 357).
   - A take from over (line 396: a standing thing held in a fist, not a roll, not keys) has phases[1] = the reach to
     the place OVER the thing; the leg down onto the grasp (line 471, lift 2 mm) is not read.
   - A straight take (a roll, keys, a flat thing, a pinch) has phases[1] = the reach to the grasp itself: its end
     pose is the grasp.
-  - A hand that holds is never read (line 706, `s[hand].holds !== null`): the way back with the bought thing in
+  - A hand that holds is never read (line 703, `s[hand].holds !== null`): the way back with the bought thing in
     the hand, the settle and the lift are not read. Puts, pulls and letGo's legs are not read by this rule
-    (keptOff, lines 613 on, reads a put's own three poses).
+    (keptOff, lines 612 on, reads a put's own three poses).
 - The grasp pose is turned off a standing thing only for a stack (takenOff, line 667: `shape.kind !== "stack"`
   returns the pose as asked). A bought thing's grasp is never turned.
 - The right hand's rest (poses.ts line 58): wrist 0.14 m to the right, 85 mm over the felt, z 0.52. A glass is
@@ -35,10 +35,10 @@ or UNKNOWN. BY FILE is not MEASURED.
 ## 2. How this meets the three carried findings (STATED, the shop's builder, his scratch 1c6baf8b, 23 starts)
 
 - (b) "in 16 of 23 no raise of 10 to 80 mm reaches the 14 mm ... the source hands the way back not raised": this
-  is line 724 as written. BY FILE the likeliest cause is a blocker at an end of the way, not in its middle; which
+  is line 720 as written. BY FILE the likeliest cause is a blocker at an end of the way, not in its middle; which
   end: UNKNOWN, his prints say it, mine do not.
 - (b) "a ball 4.3 to 26.0 mm inside the glass's outline at the lift in use": a way not raised goes at its own arc
-  (line 180: 20 mm + 0.10 to 0.18 of the way's length), which is under a glass's 85 mm on most of a short way.
+  (line 178: 20 mm + 0.10 to 0.18 of the way's length), which is under a glass's 85 mm on most of a short way.
 - (c) "at the grasp of the bought quarters a ball of the hand is read 16.3 mm inside the whiskey bottle's outline,
   3 of 3": if the quarters are a roll or keys the take is straight, the grasp is the END pose, the raise there is
   0 and the grasp is not turned (not a stack). No raise can clear it. The quarters' kind: UNKNOWN to me.
@@ -58,7 +58,7 @@ without his prints and say so.
     (B1319 2 c) and the arm's rows where the wrist goes 180 mm and more up; the stills of a night change only
     where a way is today handed back not raised (how many on the standing nights: UNKNOWN, not counted).
 - (B) Up first, then across, then down: the way cut in three legs that share the phase's own ticks, as letGo
-  already does (lines 726-728, B1692 3), the middle leg at a height over the blocker's top.
+  already does (lines 735-737, B1692 3), the middle leg at a height over the blocker's top.
   - Clears a blocker at the start or midway. Forecast: 8 to 14 of his 16; (c) 0 of 3 (the end pose is not moved).
   - Rows touched: line ticks the same if the ticks are shared and no number is drawn; the phases' count changes,
     so `phases[1]` (line 195) must be re-read; the hand goes farther in the same ticks, so rows on the hand's
@@ -78,7 +78,7 @@ without his prints and say so.
 - (E) Not mine, named for completeness: the place. Where the glass stands beside the right hand's rest, or the
   quarters lie inside the bottle's keep-off, no pose of mine is clear (line 579). The places are the shop's and
   the table's; I change none and mail neither.
-- Worst first by my reading: (c) is certain by file (an end pose, never turned); (b) is line 724 as written; (a)
+- Worst first by my reading: (c) is certain by file (an end pose, never turned); (b) is line 720 as written; (a)
   cannot be placed without the leg.
 
 ## 4. What the page needs of his prints (asked of the lead, not of him)
@@ -102,3 +102,9 @@ With these (A) to (D) can be told apart on paper; without them the forecasts abo
   122 mm. If his 101.8 was read with the hand at the glass, that would be a fault of hoverOver, found, not mended.
   Where it was read: UNKNOWN to me.
 - This is the mouse's hand. The scripted hand has no such rule; its only one is section 1.
+
+## SET RIGHT (same page, minutes later)
+
+The first push of this page (11065b4f) named ten line numbers of scripted.ts four lines too high (720 as 724,
+698 as 702-704, 710 and 712 as 713 and 716, 707 as 711, 703 as 706, 612 as 613, 178 as 180, 735-737 as 726-728,
+690-697 as 694-701). They are set right above. No finding changes.
