@@ -185,3 +185,53 @@ for side in ('right','left'):
         w,bs=balls(side,out[side][0],places['f2'],c)
         res=sorted([(round((boxd(cc,places['f2'],0.019,0.019,0.1)-r/1000)*1000,1),n) for n,cc,r in bs])
         print(side,nm,res[:4])
+print('--- B6316 next: the way out from rest to over the flare at (240,160), then straight down; least ball, 3D as solidClear')
+from scipy.spatial.transform import Rotation as Rot, Slerp
+REST=[0.25,0.3,0.32,0.34,0.36]
+def Rp(side,target,pitch):
+    global p
+    old=p; p=pitch; R=R3(side,target); p=old; return R
+def ballsAt(side,w,R,curls):
+    t=out[side][0]
+    bs=[('wrist',w,26.0),('palm',w+R@np.array([0,-0.012,-0.05]),12.0),('thumb tip',w+R@thumb(t,curls[0]),9.5)]
+    names=['index','middle','ring','little']
+    for f in range(1,5):
+        bs.append((names[f-1]+' tip',w+R@finger(t,f,curls[f]),9.5)); bs.append((names[f-1]+' knuckle',w+R@np.array([t*knX[f-1],0,-0.072]),11.5))
+    if side=='left': bs+= [('watch a',w+R@np.array([0,0.018,0.035]),6.0),('watch b',w+R@np.array([0,0.016,0.0125]),8.0)]
+    return bs
+# heights are over the felt here
+THINGS={'bottle':((0.328,0.199),0.046,0.280),'glass.You (STATED place)':((0.238,0.328),0.039,0.085)}
+def clear3(bs,th):
+    (x,z),rad,top=THINGS[th]; m=(9e9,'')
+    for n,c,r in bs:
+        ac=max(0.0,math.hypot(c[0]-x,c[2]-z)-rad); v=math.hypot(ac,max(0.0,c[1]-top))*1000-r
+        if v<m[0]: m=(v,n)
+    return m
+def way(side,P,tl,hh,liftk,bowk,more=0.0,N=60):
+    sx=1 if side=='right' else -1
+    Ro=R3(side,P); pp=out[side][1] if tl is None else tl
+    wg=np.array([P[0],hh,P[1]])-Ro@pp; wo=wg+np.array([0,2*hh+0.04,0])
+    wr=np.array([sx*0.14,0.085,0.52]); Rr=Rp(side,(sx*0.12,0.0),0.1)
+    d=float(np.linalg.norm(wo-wr)); sd=np.cross(wo-wr,[0,1,0]); sd/=np.linalg.norm(sd)
+    lift=0.02+d*liftk+more; bow=sd*d*bowk
+    sl=Slerp([0,1],Rot.from_matrix(np.array([Rr,Ro])))
+    res={k:(9e9,'',0) for k in THINGS}
+    for i in range(1,N+1):
+        u=i/N; e=ss(u); arc=math.sin(math.pi*e); f=ss(min(1,1.5*u))
+        w=wr+(wo-wr)*e+np.array([0,lift*arc,0])+bow*arc; R=sl([e]).as_matrix()[0]
+        cu=[REST[k]+(OPEN[k]-REST[k])*f for k in range(5)]
+        for k in THINGS:
+            v,n=clear3(ballsAt(side,w,R,cu),k)
+            if v<res[k][0]: res[k]=(round(v,1),n,i)
+    dn={k:(9e9,'',0) for k in THINGS}
+    for i in range(0,N+1):
+        w=wo+(wg-wo)*ss(i/N)
+        for k in THINGS:
+            v,n=clear3(ballsAt(side,w,Ro,OPEN),k)
+            if v<dn[k][0]: dn[k]=(round(v,1),n,i)
+    return round(d*1000),res,dn
+F2=(0.240,0.160)
+for side,nm,tl in (('right','whole',np.array([-1*-0.003,-0.028-0.55*0.019,-0.068])),('left','pinch',None),('right','pinch',None)):
+    for lk,bk in ((0.1,-0.08),(0.1,0.0),(0.1,0.08),(0.18,-0.08),(0.18,0.0),(0.18,0.08)):
+        d,res,dn=way(side,F2,tl,0.019,lk,bk)
+        print(side,nm,'lift',lk,'bow',bk,'d',d,'OUT',res['bottle'],res['glass.You (STATED place)'],'DOWN',dn['bottle'],dn['glass.You (STATED place)'])

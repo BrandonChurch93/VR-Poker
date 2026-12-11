@@ -74,3 +74,28 @@ Side read, same sheet, the hand's balls against the flare's own box (38 x 38 x 2
 turn 90): right whole hand, wrist's ball -17.1 and palm's -7.5 open; ring tip -20.4, middle tip -13.1 at the
 fist's curls. Limits: fixed curls, not the curls grips.ts stops on the thing; the hand reckons the flare as
 a ball of 19 mm (grips.ts 176), as it does the roll.
+
+## THE WAY IN TO THE FLARE AT (240, 160), 09:36 MT. BY FILE AND BY SUM; NO RUN
+BY FILE, how the source goes to a thing taken from over (scripted.ts):
+- 462-471: two reaches, the first from where the hand is to the point over the thing (twice the half
+  height + 40 mm up: 78 mm for the flare), the second straight down with the same turn.
+- 193-195: the first reach alone is read ahead against what stands (701-721). Where the solid comes
+  nearer than 14 mm the arc is raised by the least of 10, 20, 30, 45, 60, 80 mm that clears (698, 718-719);
+  where none clears, the way is kept as drawn (721). The reach down is not read ahead.
+- 592-610: the read is ball against a round with a top; a ball's middle inside the outline reads minus
+  its radius, not its depth (606-607). My flat numbers for a middle inside the outline are depths.
+- 173-178: the first reach draws its ticks (17 to 26 for 305 mm), its lift (20 mm + 0.10 to 0.18 of the
+  way's length) and a bow sideways of up to 0.08 of the way's length to either side.
+BY SUM, from the rest pose (poses.ts 57-62), open hand, balls as the source's, bottle 280 mm tall:
+- the reach down: every ball stays under the bottle's top, so the least is the grasp pose's throughout:
+  right whole hand +5.9, left pinch +3.4, right pinch a knuckle inside the outline.
+- the first reach, right whole hand, way 305 mm, least against the bottle by the bow drawn:
+  bow 0.08 away from the bottle +5.9; none +4.2; 0.04 toward the bottle +1.7; 0.06 +0.2; 0.08 -1.5
+  (the little finger's knuckle, 3 to 5 ticks before the reach ends; same at 17 and at 26 ticks).
+  No lift mends it: with 80 mm more it reads -1.5 again, the bottle standing over the hand's whole way,
+  and the reach's own end is +5.9, under the 14 mm asked. So the read ahead keeps the way as drawn.
+- the first reach, left pinch, way 431 mm: +3.4 at its end for every bow and lift; nothing nearer before.
+- against a glass at (238, 328), the place the shop states for his dart start: right whole hand 18.4 or
+  more, left pinch 57.2 or more.
+NOT SUMMED: the solid's lag behind the asked way (4 mm allowed for, scripted.ts 700); a hand that does not
+start from rest.
