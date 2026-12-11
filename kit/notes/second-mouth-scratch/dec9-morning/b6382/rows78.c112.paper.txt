@@ -1,0 +1,44 @@
+rows78.c112.paper.txt -- film rows 7 and 8 at rest with the lamp's print of draw c112. For B6382 (4). Read only: no draw, no trial, no make, no bar, no src line. Written after the clock read of 12:07:19 PM MT Dec 11.
+Tools and their words, pushed before each run: b6382/c112w.py (ea2d39a7), b6382/c112x.py (5b82092a). Outs: b6382/c112w.out, b6382/c112x.out.
+Commands: python3 c112w.py /tmp/s113/base.film.glb mp.base.ts page_c112.film.log lights.base.ts c112g.py ; python3 c112x.py (the same five) c112w.py donnie.fit.base.json
+
+THE ROWS, from c112's log (MEASURED by the draw)
+- Row 7: the upper teeth 170 over the lip's top band 160.7: 1.058 against the copy's 0.986 within 0.05. RED.
+  By arithmetic, the band standing: inside with the teeth at 150.4 to 166.5.
+- Row 8: the band 160.7 over the lip's box 151: 1.064 against the copy's 1.18 within 0.05. RED.
+  By arithmetic, the band standing: inside with the box at 130.7 to 142.2. The copy: 159.4 over 135.1.
+
+THE LAMPS (c112's line)
+- 10 lit. Two cones hold him: his top lamp (6.2, nearly straight over him, casts shadow) and his fill (1.88, casts none).
+- Two sky lamps (1.5 and 1.176).
+
+THE LOWER LIP (MEASURED at rest: 21 rows, 735 px on 45 skin triangles; a px's triangle stands 0.95 mm off its row's printed rest place in the mean)
+- His top lamp: the cone holds the lip whole. By a ray at rest every px stands in shade.
+  First in the way: my upper row on 0.84 of the box, the head's skin on 0.16. With the two teeth draws left out: my gums 0.84, the head's skin 0.16.
+- His fill: the cone's share is 0.41 on the top band and 0.48 under it; the cosine 0.70 and 0.62.
+  This corrects my Mails 468 and 469: "0.00 to 0.04 at his mouth" was read at the upper lip's line only.
+- The sky lamps' share by the stored normals: 0.61 on the band, 0.35 under it (flat: 0.70, 0.46).
+- Lum as lit over the paint alone (c104's rows): 1.03 on the band, 0.93 on the box, 0.88 under the band.
+  Over the 21 rows it follows the sky share by the stored normals with r 0.98 (0.671 + 0.589 x the share, left over 0.012).
+- The paint alone reads 148.8 on the band and 154.1 on the box: the paint by itself runs against the fall.
+
+THE UPPER TEETH (MEASURED at rest; the selection does NOT match the page: 245 seen triangles, 1692 px against the outline's 2379, 0.71; 111 of 132 columns. Their means carry no weight as the page's.)
+- The stored normals stand 34.1 degrees from the flat ones. One turn of 39.5 degrees about the ear-to-ear axis lays them on the flat ones (left over 5.9).
+- That turn is my own fit file's key normalsUp.film."1", which holds 40 (all 1452 triangles: best turn 40.0 degrees).
+- Sky lamps' share on the seen teeth: 0.72 as stored, 0.44 with the turn taken off.
+- Cosine to his top lamp: 0.42 as stored, 0.00 with the turn taken off. By a ray every seen triangle stands in shade (my own row and my gums in the way).
+- His fill's cone share at the teeth: 0.03.
+
+WHAT IT SAYS
+- Row 8: the lip's px are the head's skin. Its fall follows the sky lamps on the head's stored normals; the fill lays a nearly level share over the whole box; the paint runs against the fall. Whose: the head's paint and normals, and the light. No number of my own file is shown to move row 8.
+- Row 7: the teeth are mine. A key of my own file bears on their light: the turn of 40 degrees lays 0.28 more of the sky lamps' share on the seen teeth.
+- I name no new value. B6306 (7)'s ask is not met: this read gives no forecast for row 7 (the selection missed; the teeth's paint, their material and the game's shadow are not read; rows 3, 6, 12 right and 13 read the teeth as lit and could move).
+
+UNKNOWN
+- Whether the game's shadow from his top lamp falls on the teeth and on the lip, and whether my piece casts it. If it does not, the lamp reaches the teeth at a cosine of 0.42.
+- Whether the head's skin alone stands between the lip and the lamp (the ray names only the first draw it meets).
+- The teeth's paint alone and their material on the page.
+- By how much a smaller turn would darken the teeth on the page.
+- What the seat sees.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
