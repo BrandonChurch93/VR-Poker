@@ -2315,3 +2315,14 @@ corner_shade.py, record farCornerRowsDrawnAgain, colourAfter
 channels). The lining's 0.014 to 0.031: his mouth_dark.py, record
 mouthDark, first at commit 3d07821d5 (Dec 6). My build carried
 both unchanged.
+
+The same read at the join's tip (1:50 PM MT), tree /tmp/w/j3 at
+0743e0b4e (the join's tip by ls-remote, 1:50 PM), by file, no
+draw: there src/faces/head.ts line 190 loads the head by
+`loadGlb(...)` of src/core/prefetch.ts (line 67), which hands the
+bytes to three's GLTFLoader; neither file holds the word material
+or vertexColors. GLTFLoader.js lines 3445 and 3504, wear.ts lines
+28 and 72 to 74, and load.ts line 57 read the same as in the page
+tree; three is 0.185.0 in both; no line under src sets vertexColors
+to false. So the path holds on both trees; the line numbers in
+head.ts differ (102 at 3ee7ed375, 190 at 0743e0b4e).
