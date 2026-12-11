@@ -1380,3 +1380,30 @@ with the older records left. Forecast:
   of the format, a forecast's guessed end, a bar, a number of
   NOT_MET.md, a blob's name, or one of the 18 named above; save
   line 766's two, which are sought in their own record after.
+
+## The 81 left: the read (4:49 PM MT). S1 FELL, S2 FELL in its wording
+
+Second tool at 93894815f unchanged; record b6437/b6551_the_81_
+left_sought_as_sums_products_shares_and_in_other_records.json.
+- of the 81: a product 24; a sum or difference 9; "other" 13;
+  none 35. S1 FELL: 48 are "other" or "none"; I forecast under
+  45.
+- the 35 "none" are 35 of the 40 read above; no new one.
+- the 13 "other", by eye: 7 are a forecast's guessed ends (lines
+  244, 834, 836, 855, 1016, 1019), found in a record by chance;
+  4 are subtractions or a sum of mine (1,656; 1,770 twice;
+  3,338), added again now by a line of my own: 48,388 - (1,733 +
+  1,605) x 14 = 1,656; 1,733 + 1,605 = 3,338; 18,460 - 3,338 x
+  5 = 1,770; 1 is an "about" (13,000); 1 is line 766's 3,000.
+  S2 FELL as I worded it: the 4 and the "about" are kinds I did
+  not list.
+- line 766's 775 and 3,000: the paper names them STATED by the
+  join's row's own comment, its builder's. Sought now in the
+  join's file by rg (tests/head.sal-b3384-undereye-ridges.
+  test.ts in my copy of the join's tree 0743e0b4e): its lines 3
+  and 4 read "D2.10 <75 = 775/3000 (FAIL)" and "D2.10 <75 =
+  242/3000, 0 px moved at rest (PASS)". The paper's words agree
+  with the comment. STATED by its builder; not read by a draw
+  of mine.
+No number met is a count a record holds under another value.
+Forecasts in all: 167 cells, 53 not held, 2 not judged.
