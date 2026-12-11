@@ -111,3 +111,25 @@ By sum, on a later fourth tick of the way down the card takes eight twelfths or 
 
 So: one cause for all 35 by the second road; the laying tick itself is read on 5 ticks of 13 and is NOT READ
 on the other 8.
+
+## B6247 (2): one night, one seed, for the laying tick. Words and forecast, pushed before the run
+
+Dec 11, 2026, 7:30 AM MT. The lead's word is for ONE night of ONE seed. The 8 ticks no log holds lie on six
+seeds (6: 85,744; 16: 59,440; 17: 61,452 and 78,864; 18: 24,076; 19: 61,976; 24: 111,568 and 114,108), so
+one night reads 2 of the 8 at the most. The night read is seed 17 (two ticks, the earlier pair). The other 6
+ticks on 5 seeds stay NOT READ.
+
+The read: on 94f55891 (the tree of the 35 steps), detached, 0 changes, one process, nothing beside; the
+probe is tests/table.loosesteps of bfa3d3fa as zz_s4card had it, with prints in two windows (ticks 61,425
+to 61,457 and 78,837 to 78,869) for card.4, card.11, card.8 and card.15, and a line of its own that stops
+the night at tick 78,870. No src line is touched; the probe is copied in, run and taken out; status 0 after.
+
+FORECAST
+- The four steps print again as on the log of Dec 10: tick 61,452 card.4 60.3 mm and card.11 60.7 mm; tick
+  78,864 card.8 60.6 mm and card.15 60.1 mm, each "Donnie doing pull in the pot".
+- On both ticks Donnie's "pull in the pot" began 20 ticks before (61,432 and 78,844), as on the 5 ticks read.
+- On both ticks the world's own step of each of the four cards is 0.0 mm, and the card is in Donnie's fan
+  (fanSeat Donnie) on the tick before: the step is the fan's laying, as drawn.
+- The probe's own row goes red by my stop line (the night is not played to its end): a print, no bar.
+  Exit 1. About 4.5 minutes (3 to 6). Headset: UNKNOWN.
+- A miss on any of these is said first, with numbers. No bar is called MET by this read.
