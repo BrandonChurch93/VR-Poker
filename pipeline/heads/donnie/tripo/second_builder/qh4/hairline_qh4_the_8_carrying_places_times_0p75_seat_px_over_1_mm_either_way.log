@@ -1,0 +1,19 @@
+start 5:17:19 AM rough 0ede6f9a his 0e612e02 record 721c3ee3
+points moved 36 ; greatest move mm 1.419 ; mean 0.668
+points named 1 ; points whose move is shortened (with those that share a place) 1 [2550]
+standing bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.45, 'greatestMm': 3.44, 'over1mm': 15223, 'over2mm': 1231, 'over3mm': 29}
+the record WHOLE bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.43, 'greatestMm': 2.81, 'over1mm': 15151, 'over2mm': 712, 'over3mm': 0}
+the record WHOLE bars 2 and 3 {'pointsMoved': 36, 'placesMoved': 33, 'outsideTheBox': 0, 'greatestMoveMm': 1.419, 'movesOver1p5Mm': 0, 'trianglesWithAMovedCorner': 154, 'statesRead': 13, 'placesSplit': 0, 'turnedOver': 0, 'newlyAgainstTheirPointsNormals': 0, 'ofArea0': 0, 'ofArea0Standing': 0}
+the record WHOLE seat 26.3 [('oursNearerOver3mm', 531, 'standing', 554), ('hisNearerOver3mm', 1094, 'standing', 1187), ('oursNearerOver1mm', 2092, 'standing', 2106), ('hisNearerOver1mm', 8766, 'standing', 8811), ('over1mmEitherWay', 10858, 'standing', 10917)]
+the record WHOLE seat 13.3 [('oursNearerOver3mm', 2141, 'standing', 2209), ('hisNearerOver3mm', 3192, 'standing', 3366), ('oursNearerOver1mm', 6716, 'standing', 6500), ('hisNearerOver1mm', 20054, 'standing', 19805), ('over1mmEitherWay', 26770, 'standing', 26305)]
+the record WHOLE seat 26.3 MIRRORED [('oursNearerOver3mm', 481, 'standing', 482), ('hisNearerOver3mm', 1213, 'standing', 1281), ('oursNearerOver1mm', 1935, 'standing', 1949), ('hisNearerOver1mm', 8298, 'standing', 8248), ('over1mmEitherWay', 10233, 'standing', 10197)]
+the record WHOLE seat 13.3 MIRRORED [('oursNearerOver3mm', 1895, 'standing', 1921), ('hisNearerOver3mm', 3345, 'standing', 3488), ('oursNearerOver1mm', 6027, 'standing', 5857), ('hisNearerOver1mm', 19955, 'standing', 19445), ('over1mmEitherWay', 25982, 'standing', 25302)]
+the record WHOLE bars red by the counts: []
+the named points times 1.0 bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.43, 'greatestMm': 2.81, 'over1mm': 15151, 'over2mm': 712, 'over3mm': 0}
+the named points times 1.0 bars 2 and 3 {'pointsMoved': 36, 'placesMoved': 33, 'outsideTheBox': 0, 'greatestMoveMm': 1.419, 'movesOver1p5Mm': 0, 'trianglesWithAMovedCorner': 154, 'statesRead': 13, 'placesSplit': 0, 'turnedOver': 0, 'newlyAgainstTheirPointsNormals': 0, 'ofArea0': 0, 'ofArea0Standing': 0}
+the named points times 1.0 seat 26.3 [('oursNearerOver3mm', 531, 'standing', 554), ('hisNearerOver3mm', 1094, 'standing', 1187), ('oursNearerOver1mm', 2092, 'standing', 2106), ('hisNearerOver1mm', 8766, 'standing', 8811), ('over1mmEitherWay', 10858, 'standing', 10917)]
+the named points times 1.0 seat 13.3 [('oursNearerOver3mm', 2141, 'standing', 2209), ('hisNearerOver3mm', 3192, 'standing', 3366), ('oursNearerOver1mm', 6716, 'standing', 6500), ('hisNearerOver1mm', 20054, 'standing', 19805), ('over1mmEitherWay', 26770, 'standing', 26305)]
+the named points times 1.0 seat 26.3 MIRRORED [('oursNearerOver3mm', 481, 'standing', 482), ('hisNearerOver3mm', 1213, 'standing', 1281), ('oursNearerOver1mm', 1935, 'standing', 1949), ('hisNearerOver1mm', 8298, 'standing', 8248), ('over1mmEitherWay', 10233, 'standing', 10197)]
+the named points times 1.0 seat 13.3 MIRRORED [('oursNearerOver3mm', 1895, 'standing', 1921), ('hisNearerOver3mm', 3345, 'standing', 3488), ('oursNearerOver1mm', 6027, 'standing', 5857), ('hisNearerOver1mm', 19955, 'standing', 19445), ('over1mmEitherWay', 25982, 'standing', 25302)]
+the named points times 1.0 bars red by the counts: []
+exit 0 5:20:00 AM

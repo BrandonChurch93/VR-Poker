@@ -304,3 +304,31 @@ FORECAST (STATED, before the count; by a straight line through QH4's and QH6's s
   than QH6's 393 (near 25,376 against 25,302).
 - both: at 26.3, seat and mirrored, not over standing; the five bars read as each record's own, none red.
 If any of these is missed it is written as missed.
+
+## 5:23 AM MT, Dec 11: the count is read for the 8 places times 0.75 and 0.25: ONE FORECAST MISSED (job 1241, 327 s, disk low 2,713 MB free)
+MEASURED as counts in memory from commit efc140cda with 0 files differing (reports
+qh4/hairline_qh4_the_8_carrying_places_times_0p75_ and _0p25_seat_px_over_1_mm_either_way.times_1p0.json). The tool's check on
+itself held: no bar red by the counts for either record. Seat px in the hairline box over 1 mm from his file EITHER WAY; in
+brackets ours nearer, his nearer. The columns times 1 (QH4) and times 0.5 (QH6) are copied from job 1234's table above.
+
+| seat read | standing | times 1 (QH4) | times 0.75 | times 0.5 (QH6) | times 0.25 |
+|---|---|---|---|---|---|
+| 26.3 | 10,917 | 10,932 OVER | 10,858 (2,092; 8,766) | 10,756 | 10,692 (2,061; 8,631) |
+| 13.3 | 26,305 | 27,125 OVER | 26,770 (6,716; 20,054) OVER | 26,414 OVER | 26,126 (6,575; 19,551) |
+| 26.3 mirrored | 10,197 | 10,320 OVER | 10,233 (1,935; 8,298) OVER | 10,164 | 10,075 (1,913; 8,162) |
+| 13.3 mirrored | 25,302 | 26,333 OVER | 25,982 (6,027; 19,955) OVER | 25,695 OVER | 25,384 (5,901; 19,483) OVER |
+
+His seen points over 1 mm from our triangles: standing 15,223; times 0.75 15,151; times 0.25 14,788 (QH6 14,978).
+
+My forecast, line by line:
+- times 0.75 over standing at 13.3, seat and mirrored (near 26,770 and 26,014): HELD (26,770 and 25,982).
+- times 0.25 at 13.3 from the seat not over standing (near 26,059): HELD (26,126, under by 179, my subtraction); at 13.3
+  mirrored over by less than 393 (near 25,376): HELD (25,384, over by 82, my subtraction).
+- both at 26.3, seat and mirrored, not over standing: MISSED for times 0.75 at 26.3 mirrored (10,233, over by 36, my
+  subtraction); held for the other three.
+- the five bars as each record's own, none red: HELD.
+
+What this says and does not: of the four factors counted, none reads at or under standing in all four sums; times 0.25
+reads over in one (13.3 mirrored, by 82). The record at 0.25 is NOT a worded rule; jobs 1179 and 1180 read it with bar 1's
+greatest at 2.99 mm against 3.00 (QH6: 2.81 mm). A count is not a file. This count came back after B6176 (5) named QH6 the
+one candidate from the page as it then stood; it is said to the lead at once. Nothing built; the ONE build unspent.
