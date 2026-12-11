@@ -1,0 +1,4 @@
+11:19:33 AM before stage prep : root 763 MB, /dev/shm 2467 MB, load 0.19, memory 5277 MB
+the tip's blob for public/assets/men/vince-head.rough.glb: b8de1b3f95d5de4ba7b3567688b892013957f8fc
+the head: /dev/shm/mi/b6338k/vince_tip.rough.glb, 3539896 B, sha256 cf2fda54cd2315dc
+11:19:33 AM after: root 763 MB, /dev/shm 2464 MB

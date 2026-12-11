@@ -1,0 +1,8 @@
+11:20:10 AM before stage d 35: root 763 MB, /dev/shm 2462 MB, load 0.70, memory 5278 MB
+b6338k_r35 before: root 763 MB, /dev/shm 2462 MB, load 0.70, mem 5290 MB, 11:20:10 AM; head cf2fda54cd23
+guard ok load 0.70 mem 5289 18:20:10
+b6338k_r35: 23 s; /dev/shm/mi/lit/b6338k_r35/vince_rough_cam_laugh.png 
+b6338k_r35 after: root 763 MB, /dev/shm 2461 MB, 11:20:34 AM
+the still: /dev/shm/mi/lit/b6338k_r35/vince_rough_cam_laugh.png, 1110331 B, sha256 25849aeefdce41b5
+FAILED lines in the log: 0; the clone's status [?? pipeline/mouth/proofb29.mjs ]
+11:20:34 AM after: root 763 MB, /dev/shm 2461 MB
