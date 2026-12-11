@@ -1,0 +1,33 @@
+PT seed 7 keys_lost shown 72515; the table's events: [{"kind":"pot_pushed","to":["Donnie"],"tick":72514,"hand":13},{"kind":"keys_lost","tick":72514,"hand":13}]
+PT seed 7 "take the keys" 72516 to 72588 as the world names it; the hand's drawn points 437; pieces hit at ages 0 to 84: 3
+PT seed 7 PIECE stack.You.5 (Sal): point-ticks inside by the world's place 4, by the drawn place 4 (of them while its drawn place moved 0, while it stood 4); ages 4 to 7 (4 ticks); the table's stamp when hit: mvSeat undefined mvKind undefined mvFirst undefined mvSince undefined from (-, -, -) to (-, -, -) heldBy null
+PT seed 7 PIECE stack.You.5 drawn place by whole step (age, * = moved since the tick before): 0 (-230.7, 803.0, -256.9) | 4 (-230.7, 803.0, -256.9) | 8 (-230.7, 803.0, -256.9) | 12 (-230.7, 803.0, -256.9) | 16 (-230.7, 803.0, -256.9) | 20 (-230.7, 803.0, -256.9) | 24 (-230.7, 803.0, -256.9) | 28 (-230.7, 803.0, -256.9) | 32 (-230.7, 803.0, -256.9) | 36 (-230.7, 803.0, -256.9) | 40 (-230.7, 803.0, -256.9) | 44 (-230.7, 803.0, -256.9) | 48 (-230.7, 803.0, -256.9) | 52 (-230.7, 803.0, -256.9) | 56 (-230.7, 803.0, -256.9) | 60 (-230.7, 803.0, -256.9) | 64 (-230.7, 803.0, -256.9) | 68 (-230.7, 803.0, -256.9) | 72 (-230.7, 803.0, -256.9) | 76 (-230.7, 803.0, -256.9) | 80 (-230.7, 803.0, -256.9) | 84 (-230.7, 803.0, -256.9) | 88 (-230.7, 803.0, -256.9)
+PT seed 7 PIECE stack.You.3 (Donnie): point-ticks inside by the world's place 4, by the drawn place 4 (of them while its drawn place moved 0, while it stood 4); ages 24 to 27 (4 ticks); the table's stamp when hit: mvSeat Donnie mvKind pot mvFirst 72515 mvSince 72516 from (-84.4, 755.0, 2.2) to (-92.5, 785.0, 13.7) heldBy null
+PT seed 7 PIECE stack.You.3 drawn place by whole step (age, * = moved since the tick before): 0 (-84.4, 755.0, 2.2) | 4 (-84.4, 755.0, 2.2) | 8 (-84.4, 755.0, 2.2) | 12 (-84.4, 755.0, 2.2) | 16 (-84.4, 755.0, 2.2) | 20 (-84.4, 755.0, 2.2) | 24 (-84.4, 755.0, 2.2) | 60 (345.2, 893.0, 4.7) | 64 (345.2, 893.0, 4.7) | 68 (345.2, 893.0, 4.7) | 72 (345.2, 893.0, 4.7) | 76 (345.2, 893.0, 4.7) | 80 (345.2, 893.0, 4.7) | 84 (345.2, 893.0, 4.7) | 88 (345.2, 893.0, 4.7)
+PT seed 7 PIECE stack.Sal.20 (Donnie): point-ticks inside by the world's place 40, by the drawn place 40 (of them while its drawn place moved 0, while it stood 40); ages 24 to 27 (4 ticks); the table's stamp when hit: mvSeat Donnie mvKind pot mvFirst 72515 mvSince 72516 from (-54.0, 749.0, -1.7) to (-92.5, 785.0, 13.7) heldBy null
+PT seed 7 PIECE stack.Sal.20 drawn place by whole step (age, * = moved since the tick before): 0 (-54.0, 749.0, -1.7) | 4 (-54.0, 749.0, -1.7) | 8 (-54.0, 749.0, -1.7) | 12 (-54.0, 749.0, -1.7) | 16 (-54.0, 749.0, -1.7) | 20 (-54.0, 749.0, -1.7) | 24 (-54.0, 749.0, -1.7) | 28 (-54.0, 749.0, -1.7) | 60* (346.9, 899.0, 5.8) | 64 (346.9, 899.0, 5.8) | 68 (346.9, 899.0, 5.8) | 72 (346.9, 899.0, 5.8) | 76 (346.9, 899.0, 5.8) | 80 (346.9, 899.0, 5.8) | 84 (346.9, 899.0, 5.8) | 88 (346.9, 899.0, 5.8)
+PT seed 7 LATER BY 0 ticks (RECKONED): point-ticks inside another man's piece 44, inside Sal's 4; ages 4 to 27 (8 ticks); stack.You.5 (Sal) 4, stack.You.3 (Donnie) 4, stack.Sal.20 (Donnie) 40
+PT seed 7 LATER BY 4 ticks (RECKONED): point-ticks inside another man's piece 30, inside Sal's 4; ages 4 to 26 (7 ticks); stack.You.5 (Sal) 4, stack.Sal.20 (Donnie) 30
+PT seed 7 LATER BY 8 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 12 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 16 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 20 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 24 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 28 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 32 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 36 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 40 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 44 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 48 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 52 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 56 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 60 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 64 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 68 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 72 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 76 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 80 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 84 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 88 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 92 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4
+PT seed 7 LATER BY 96 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 4; ages 4 to 7 (4 ticks); stack.You.5 (Sal) 4

@@ -1,0 +1,225 @@
+# B6042 (4), B6045 (5), B6052 (3)(4)(5): THE REACH, THE CARRY AND THE WAY HOME, ON PAPER
+sal2, written 10:54 PM MT, Dec 10, 2026. No build of any way. No bar moved. No test line added. Nothing named, offered or laid.
+The carry's part is the paper at f7cc25e0 (kit/notes/sal2/PAPER.b6041.carry.md); it stands, and section 3 here only adds to it.
+Labels: MEASURED (I ran it; the command is given), RECKONED (arithmetic on measured numbers; not drawn), STATED, UNKNOWN.
+
+## 0. The short result
+1. THE REACH: by the read no way inside my part brings the hold under 60 mm a whole step on both nights while the touch stays where
+   row (a) lets it stand. Straight and even, 8 whole steps (the most row (a) allows): 64.3, 40.0, 67.2, 61.1 mm (nights 3, 7, 11, 12).
+   Under 60 mm needs 9 steps on nights 3, 11 and 12: the touch at age 36, 7.2 ticks after the grab mark. So by B6042 (4) no way of
+   the reach is built. Three words cannot all hold: 60 mm, the grab mark where it is, the touch within 4 ticks of it.
+2. THE SHOULDER steps 121.6, 119.0, 160.6, 116.6 mm in one whole step of the reach: the lean comes on in two or three steps. The
+   elbow cannot be under 60 mm while the shoulder is not. The mend is the lean's own (keysPlanAt, mine), which B5845 (2) keeps unbuilt.
+3. THE CARRY: as f7cc25e0. Even steps in 7 are 51.8 to 56.2 mm on the measured chords; in 9, 40.3 to 43.7 mm.
+4. THE WAY HOME: the hold is under 60 mm on three nights and 60.3 mm once (night 12, age 68). Its red is the elbow at age 84
+   (113.5, 105.0, 121.8, 216.5 mm), which way (d) was built for and did not mend. No further way passes a read tonight.
+5. THE ACTION'S LENGTH does not hold it: reach 9 steps + carry 7 steps = 64 ticks, 8 ticks left of 72. Inside ages 0 to 84 (the
+   part's own end) it holds with a way home of 5 steps (39.2 to 45.9 mm even), and only with the carry in 7.
+6. THE TOUCH'S 30 mm is height, and no way of timing changes it: the hand's lowest drawn point is 5.2 to 9.2 mm over the felt from
+   age 24 to 60 and the hold stands about 33.6 mm above that point. 8 mm lower puts the skin at or in the felt.
+7. THE OTHER MEN'S MONEY (B6052 (4)), MEASURED: the piles are the pot by the table's own stamp, but they are NOT on their way. They
+   STAND at the pot's place and it is the hand that goes into them, 26 of 26, 44 of 44 and 74 of 74 point-ticks while they stood.
+   My word of 10:36 PM ("the pot on its way") was wrong in that. A take 4, 8 and 12 ticks later (nights 3, 7, 12) reads none: RECKONED.
+8. THE SHORT ACTION (B6052 (3)): four files, three of them the puppet's. Each mend in words is in section 7 with its cost.
+
+## 1. What in my part sets the reach's 7 whole steps and the touch at age 28
+- src/scenes/sal/built/keys.ts (mine): KEYS_TICKS = touch 28, letGo 56, end 72, rest 84. 28 ticks / 4 = 7 whole steps (ages 4 to 28).
+- Why 28: the puppet's grab mark stands at 0.4 of the action's written 72 ticks = age 28.8 (src/scenes/sal/puppet/actions.ts, the
+  action "take the keys", line 335 on; not mine; B6017: the grab mark stays). Row (a) of tests/scene.sal.keys-part.test.ts asks the
+  touch within 4 ticks of that mark, so the touch can stand at age 32 at the latest: 8 whole steps.
+- The way: way() eases by u*u*(3 - 2u) and lifts by sin(pi*e) * KEYS_WAY_RISE_M (40 mm). The place it goes to is the keys' own,
+  (0, 744, -70) with KEYS_HOLD_OVER_M 8 mm over; the place it starts from is the clip's hold at that tick, which is not mine to choose.
+- The lean: keysPlanAt gives 25 deg over 140 mm of the place's distance from his rest shoulder, times the arm's weight
+  (KEYS_BLEND_TICKS 10). It is at its full 25 deg within three whole steps, and the shoulder goes with it.
+
+## 2. THE REACH: the read, and each way against it
+MEASURED (on the join in the working tree alone: rows' commit 6a6963ec + keysend.ts of 7ed25e2f, rough;
+`PL_SEED=N npx vitest run tests/zz.b6042.places.test.ts --project unit`, exit 0 four times; prints at c901128a,
+kit/notes/sal2/prints/b6042/places.join.seedN.txt and places.join.sums.txt):
+| night | hold, age 0 to 28, straight | largest step now: hold / elbow / shoulder (age) | shoulder's chord | stretch at the touch |
+|---|---|---|---|---|
+| 3 | 514.6 mm | 108.8 (8) / 178.7 (12) / 121.6 (12) | 304.8 mm | 1.000 (544.9 of 545.0 mm), ages 24 to 32 |
+| 7 | 320.2 mm | 74.6 (20) / 218.6 (4) / 119.0 (8) | 351.3 mm | 0.852 |
+| 11 | 537.7 mm | 178.3 (8) / 466.1 (12) / 160.6 (8) | 325.7 mm | 0.850 |
+| 12 | 488.7 mm | 103.6 (16) / 208.3 (4) / 116.6 (16) | 351.3 mm | 0.860 |
+Ways for the hold (RECKONED on the straight chords; a drawn way is never shorter than its chord, so each number is a floor):
+| way | touch at age | nights 3, 7, 11, 12, mm a whole step | ticks | row (a) | by the read |
+|---|---|---|---|---|---|
+| R0 as it is: ease, 7 steps | 28 | 108.8, 74.6, 178.3, 103.6 (MEASURED) | 0 | holds | red |
+| R1 even, no ease, 7 steps | 28 | 73.5, 45.7, 76.8, 69.8 | 0 | holds | cannot: not built |
+| R2 even, 8 steps | 32 | 64.3, 40.0, 67.2, 61.1 | 4 | holds, at its edge | cannot: not built |
+| R3 even, 9 steps | 36 | 57.2, 35.6, 59.7, 54.3 | 8 | breaks (7.2 ticks after the mark) | under 60 by 0.3 mm on night 11; needs a ruling on row (a) or the mark |
+| R4 even, 10 steps | 40 | 51.5, 32.0, 53.8, 48.9 | 12 | breaks (11.2 ticks) | under 60 with 6 mm of room; same ruling |
+| R5 the keys lie nearer him | 28 or 32 | needs a chord of 480 mm (8 steps): 34.6, 57.7, 8.7 mm nearer on nights 3, 11, 12; or 420 mm (7 steps): 94.6, 117.7, 68.7 mm nearer | 0 or 4 | holds | the table's file, not mine (B5503); not read |
+| R6 the mark later in the action | 36 | as R3 | 8 | holds if the mark is at 0.5 | the puppet's actions.ts, not mine; B6017 keeps the mark |
+- R1 and R2 are the only ways that are mine alone and inside every standing word. Neither can come under 60 mm on nights 3, 11
+  and 12, so by B6042 (4) neither is built. I propose no build of the reach.
+- What each does to the touch's 30 mm: nothing (section 5). To the elbow's place over the felt (row (i)): UNKNOWN for all; (i) is
+  green on night 3 and red on night 7 as it stands and no way here was drawn. To the hand's room over the money: R3 and R4 put the
+  hand over the keys 8 and 12 ticks later, which is where section 6 reckons the other men's piles empty on nights 3, 7 and 12.
+- The shoulder: even over 7 steps its chord is 43.5 to 50.2 mm a step, over 9 steps 33.9 to 39.0 mm (RECKONED). So the lean spread
+  evenly over the whole reach brings the shoulder under 60 mm without a tick. That is the lean's change, kept unbuilt by B5845 (2);
+  I name it and build nothing. With it unbuilt, no way of the hold brings the elbow under 60 mm: the elbow hangs from the shoulder.
+- The elbow itself under even steps of hold and shoulder: UNKNOWN. I have no read that draws it without a build.
+- Night 3 is at full stretch at the keys (1.000 from age 24 to 32). Going into and out of the stretch the elbow steps 127.5 and
+  134.0 mm whatever its side (MEASURED, prints/b6041/elbowside.read1.seed3.txt). Only R5, or more lean than 25 deg, takes it out.
+
+## 3. THE CARRY: what the places read adds to f7cc25e0
+- MEASURED chords of the hold, age 28 to 56: 362.9, 391.5, 393.7, 391.3 mm (the earlier paper reckoned on 398.2 mm).
+- Largest whole steps now, hold / elbow / shoulder: 85.0 / 134.0 (age 36) / 66.7 (48); 86.6 / 113.1 (44) / 74.2 (44);
+  87.1 / 109.6 / 73.4; 86.6 / 108.7 / 71.7 mm. The shoulder is over 60 mm on the carry too: the lean going off (section 8, read 1).
+- Even in 7 steps (way A, no tick): 51.8, 55.9, 56.2, 55.9 mm flat. Even in 9 (way C, 8 ticks): 40.3, 43.5, 43.7, 43.5 mm.
+- Row (i) and the room over the money under A or C: UNKNOWN, not drawn. The touch's 30 mm: not changed by either.
+- The way I would take is still C, and it still waits on the first table's place (B6041 (5), B6045 (5)). With the reach in 9
+  steps as well, C does not fit before age 84 (section 4); A does, with 3.8 to 8.2 mm of room under the bar.
+
+## 4. THE WAY HOME, and whether the action's length holds all three
+- MEASURED chords of the hold, age 56 to 84: 197.7, 195.9, 199.9, 229.4 mm. Largest whole steps now, hold / elbow / shoulder:
+  51.8 / 113.5 (84) / 39.5; 50.9 / 105.0 (84) / 38.4; 52.6 / 121.8 / 39.4; 60.3 (68) / 216.5 (84) / 40.9 mm.
+- The hold: even in 7 steps is 28.0 to 32.8 mm; even in 5, 39.2 to 45.9 mm; even in 4, 49.0 to 57.4 mm. Under 60 mm either way.
+  Night 12's 60.3 mm at age 68 is the ease's middle and goes with the ease.
+- The elbow at age 84 is where the arm's weight goes out (KEYS_BLEND_TICKS: 0.896, 0.352, none) and the rig's elbow at a low
+  weight does not stand near the clip's. Way (d) (114765f1) was built for it and closed NOT MET: (h) 124.6 / 126.0 mm.
+  I have no other way for it that I have read. UNKNOWN; none proposed.
+- The length. Reach 9 steps (36 ticks) + carry 7 (28) ends at age 64; 8 ticks are left of the written 72: two steps of 98.0 to
+  114.7 mm. So inside the action's 72 ticks the three do NOT fit under 60 mm. Inside the part's own end, age 84 (the default of
+  B6052 (2)): reach 36 + carry 28 + home 20 = 84, home in 5 steps of 39.2 to 45.9 mm (RECKONED). With the carry in 9 the home has
+  12 ticks: 65.3 to 76.5 mm, over. With the reach held at 8 steps (row (a) kept) everything fits and the reach stays red.
+- A hand at rest at age 84 is 12 ticks after the action ends, as now. UNKNOWN what his next action's arm does in those ticks.
+
+## 5. THE TOUCH'S 30 mm (the row "keys moving with no hand"; B6045 (5), read 2)
+- MEASURED (the places read): the hold over the felt at the touch 41.2, 41.3, 50.0, 40.2 mm = 37.2, 37.3, 46.0, 36.2 mm over the
+  keys in height; flat distance hold to keys 20.8, 10.1, 13.6, 10.5 mm. The part asks 8 mm over the keys = 12 mm over the felt.
+- MEASURED: from age 24 to 60, on all four nights and on every whole step, the lowest bone (little_3_R) stands 26.5 to 30 mm and
+  the lowest drawn point of the hand 5.2 to 9.2 mm over the felt. The hold is about 33.6 mm over that lowest point.
+- So the cause I carried as UNKNOWN is this: the hand cannot come lower, because its own lowest skin is at the felt. At the
+  part's 12 mm the skin would stand about 21 mm under the felt.
+- By files, WHAT keeps it there (RECKONED, a candidate, not measured): after keysHandOver in src/scenes/sal/built/man.ts (mine,
+  lines 2377 to 2388 on a484f8f5) liftBlendClearance(servePlan.side) runs because the keys' plan has carrying: false. It turns the
+  arm about the shoulder (0.35 rad a round at the most, 5 rounds) until every probe and tip stands 0.002 + 0.03 * weight over the
+  felt. Which line does the lifting is UNKNOWN; a print inside man.ts would say, and I add none without the lead's word.
+- What follows for the row (RECKONED): with the flat distance as it stands, 30 mm from hold to keys needs the hold 15.6, 9.1,
+  19.3 and 8.1 mm lower (nights 3, 7, 11, 12). The lowest drawn point, 5.2 to 9.2 mm over the felt now, would then stand between
+  about 14 mm under the felt and 1 mm over it. By the read a lower hold alone cannot be drawn with the skin clear of the felt on
+  both nights: not built.
+- Ways that are not timing, none read: T1 the hand's own shape at the keys (flatter fingers, so the hold is less than 33.6 mm over
+  its lowest skin; mine, Sal's built hand shapes; UNKNOWN by how much). T2 where on the hand the keys ride (the table's keysend.ts;
+  not mine). T3 the row measuring from the hand's skin and not from the hold (a bar; no bar moves; I do not ask for it).
+
+## 6. THE MONEY: the roll at ages 64 to 67 (B6042 (6)) and the other men's piles (B6052 (4))
+### 6.1 The other men's piles, MEASURED
+Words pushed first at 4f877226 (kit/notes/sal2/WORDS.b6052-4.md). Then, disk 1,638 MB before and after:
+`PT_SEED=N npx vitest run tests/zz.b6052.pot.test.ts --project unit` for N = 3, 7, 12, exit 0 three times, ended 10:49:38 PM, on
+the join in the working tree alone, rough. Prints: kit/notes/sal2/prints/b6052/pot.join.seedN.txt (this commit).
+| night | the table's events (one tick) | the take | piece (whose now) | point-ticks: world / drawn | while it moved / stood | ages |
+|---|---|---|---|---|---|---|
+| 3 | pot_pushed to Donnie, keys_lost: 101160 | 101164 to 101236 | stack.Donnie.3 (Donnie) | 26 / 26 | 0 / 26 | 24 to 25 |
+| 7 | pot_pushed to Donnie, keys_lost: 72514 | 72516 to 72588 | stack.Sal.20 (Donnie) | 40 / 40 | 0 / 40 | 24 to 27 |
+| 7 | | | stack.You.3 (Donnie) | 4 / 4 | 0 / 4 | 24 to 27 |
+| 7 | | | stack.You.5 (Sal's own, no stamp) | 4 / 4 | 0 / 4 | 4 to 7 |
+| 12 | pot_pushed to Vince, keys_lost: 64885 | 64888 to 64960 | stack.Vince.7 (Vince) | 62 / 62 | 0 / 62 | 24 to 32 |
+| 12 | | | stack.You.19 (Vince) | 12 / 12 | 0 / 12 | 24 to 26 |
+| 12 | | | roll.Sal.0 (Sal's own, no stamp) | 8 / 8 | 0 / 8 | 64 to 67 |
+- The table's own stamp on every other man's piece when hit: mvKind pot, mvSeat the winner, mvFirst the tick after pot_pushed,
+  mvSince the very tick the take begins, from the pot's place (-54.0, 749.0, -1.7) (and (-84.4, 755.0, 2.2), (83.1, 755.0, 42.8)).
+  So: they ARE the pot, and the winner's pull of it begins on the same tick as Sal's take.
+- They are NOT on their way when hit. Each stands at its place in the pot at every whole step from age 0 until it leaves the
+  table's list: gone by age 28 (night 3; night 7's stack.You.3; night 12's stack.You.19), by age 32 (night 7's stack.Sal.20), by
+  age 36 (night 12's stack.Vince.7). They are on the list again at the winner's seat from age 56, 60 and 64. Where a piece is
+  between (in the winner's hand, I take it) was not read: UNKNOWN.
+- WHICH PATH CROSSES: the hand's. The pot stands; the hand, over the keys from age 24, reaches into it. The keys lie at
+  (0, 744, -70) and the pot's first pile at (-54.0, 749.0, -1.7): 87.1 mm between their middles, and a banded stack is 134 by 63 mm.
+- The world's place and the drawn place give the same counts on all three nights: row (j) reads what is drawn.
+- MY SLIP: at 10:36 PM I reckoned these as "the pot on its way to its winner". The stamp is the pot's; the "on its way" was
+  wrong. Nothing was built on it.
+### 6.2 A take that begins after the pot has gone (RECKONED: the hand's drawn points kept as they were, set against the drawn
+piles D ticks later; the hand is not redrawn from a later rest and the keys are not moved)
+| night | D = 0 | D = 4 | D = 8 | D = 12 and every D to 96 |
+|---|---|---|---|---|
+| 3 | 26 | 0 | 0 | 0 |
+| 7 | 44 | 30 | 0 | 0 |
+| 12 | 74 | 52 | 13 | 0 |
+- So: yes. A take that begins 4 ticks later (night 3), 8 (night 7) and 12 (night 12) reads no point of his hand in another man's
+  pile at any age 0 to 84; 12 ticks, three whole steps, empties that part of row (j) on all three nights.
+- It does NOT empty row (j): Sal's own money stays in it, 4 point-ticks at ages 4 to 7 on night 7 (stack.You.5) and 8 at ages
+  64 to 67 on night 12 (roll.Sal.0), at every D. And night 11 is not in this read.
+- The same is reached without waiting by a touch that is later in the take (R3, R4: 8 and 12 ticks). Night 12 needs the whole 12.
+- Who would make a take begin later: the game (keys_lost a pace after pot_pushed) or the puppet (the take waiting on another
+  man's pull). Neither file is mine. In my part alone only the touch's age moves, and that is section 2's ruling.
+### 6.3 The roll at ages 64 to 67
+- MEASURED (10:35 PM money rows; places read): roll.Sal.0 lies at (-155.0, 767.0, -340.0), 66 by 54 by 54 mm, its top 54 mm over
+  the felt, 100.4 mm from the kept place (-83.0, 744.0, -459.5) to its side, on the little finger's side of the hand.
+- At age 64 the hold is 64.9 mm over the felt and 28.3 mm flat from the kept place; the hand's lowest drawn point is 28.1 mm over
+  the felt, under the roll's top. At age 68: 108.6 and 71.8 mm. Rough: 7.6 mm inside (night 11) and 6.2 mm (night 12) at ages 64
+  to 67. Film: inside from age 48, 10.7 and 6.6 mm. Least room on the carry, rough: 1.7 / 2.5 mm at age 48.
+- So the hand leaves the kept place sideways before it is over the roll's top, and on film it comes in beside it too low as well.
+- Ways, none drawn (RECKONED): W1 up first: the way home rises before it goes across, so the lowest point is over 54 mm at age
+  64: the hold about 93 mm over the felt, 52 mm more than at let go in two whole steps, 26 mm a step beside 14 mm flat: under
+  60 mm. Costs no tick. It does nothing for the film's ages 48 to 56 on the carry, which need the same on the way in: the carry's
+  lift (KEYS_CARRY_RISE_M 30 mm at the middle, none at its end) held to the end and let down at the place.
+  W2 the kept place further from the roll: the table's file. W3 the hand turned so its little finger's side is not toward the
+  roll: UNKNOWN, a hand shape, not read.
+- UNKNOWN: whether W1 puts the keys' own drop over the 60 mm rule in height, and what row (i) reads under it.
+
+## 7. THE SHORT ACTION (B6052 (3), B6053)
+### 7.1 The limits of my scratch read, in my words
+`SH_SEED=N npx vitest run tests/zz.b6042.short.test.ts --project unit`, nights 11 and 3, exit 0 (prints/b6042/short.seed11.txt,
+short.seed3.txt at 04bce8e1). It ran the night's engine alone: no built man was seated and the talk list was not read. So its
+tick numbers are that run's and not the rows' (night 3's take begins at 95852 there and at 101164 with the built man seated and
+the list read). What it MEASURED: on night 11 pot_pushed to Sal and keys_lost on one tick (36566); "pull in the pot" 36568 to
+36608 (40 ticks) with "take the keys" waiting; "take the keys" 36608 to 36636 (28 ticks). On night 3 (pot to Donnie) the take is
+72 ticks. NOT measured: the two lengths with the built man seated. The rows on the join read 85 ticks of a window there, which
+does not say the action's length. The cause below is BY FILES.
+### 7.2 The lines (as on 6a6963ec)
+- src/game/game.ts (the game's; not mine), line 897: `this.emit({ kind: "pot_pushed", to: result.winners })`; line 905, in the
+  same call: `this.emit({ kind: "keys_lost" })`. One tick.
+- src/scenes/sal/puppet/respond.ts (the puppet's; STATED the engine's owner, B191, kit/PROGRESS.md line 810), line 95:
+  pot_pushed gives the winner `{ action: "pull in the pot", must: true }`; line 104: keys_lost gives the dealer
+  `{ action: "take the keys", must: true }`. When Sal is both, two musts on one step, the pull first.
+- src/scenes/sal/puppet/system.ts, lines 736 to 739: the seconds of each must; `squeeze = runMostSeconds(seconds) / totalSeconds`;
+  each gets `ticksOf(seconds[i] * squeeze)`. Lines 746 to 751: the first starts, the rest wait in his queue.
+- src/scenes/sal/puppet/actions.ts, lines 76 to 82: runMostSeconds is the seconds of the LAST, "because the game's pace runs on
+  from the last thing it asked and gives no more time for the ones before".
+- The sum (RECKONED): 1.8 s + 1.2 s squeezed into 1.2 s: 0.72 s and 0.48 s = 43.2 and 28.8 ticks, floored to whole puppet steps:
+  40 and 28. The same as measured.
+- In my part: keys.ts holds fixed ages (28, 56, 72, 84). In a take of 28 ticks the grab mark falls at age 11.2 and the keys
+  leave 17 ticks before my touch.
+### 7.3 Mends in words, with what each costs
+| mend | whose file | the take's length | what it costs | by the read |
+|---|---|---|---|---|
+| S1 each must keeps its own seconds (no squeeze) | system.ts | 72, after a pull of 108 | every run of two for every man grows (top up then call or raise): the game's pace gives no more time, so the next thing the game asks arrives inside the run; and by lines 746 to 751, with orderedRowsWhole false, a new must REPLACES the queue: the waiting take can be thrown away | UNKNOWN when the next must comes on night 11 |
+| S2 the squeeze kept for all runs but this pair; the take waits its turn at its own 72 | system.ts or respond.ts | 72, begins 40 or 108 ticks after keys_lost | as S1 but for this pair alone; the keys lie on the felt that long after they are lost; Sal deals next, and that must can replace the waiting take | UNKNOWN, the same |
+| S3 the take first, the pull after | respond.ts | 40 (0.72 s) | still short: the pull's 1.8 s is then the last, squeeze 0.6 | cannot: 40 is not 72 |
+| S4 keys_lost a pace after pot_pushed | game.ts | 72 | the night's ticks change on every night with a keys' hand after that hand: every row that pins a tick of such a night | UNKNOWN which rows |
+| S5 my part scales its ages to the action's real length | keys.ts (mine) | 28 | touch at age 11, let go at 22: a reach of 537.7 mm in 2 or 3 whole steps, 179 to 269 mm a step | cannot come under 60 mm: not built |
+| S6 on such a night Sal pulls the pot and the take is not a must (it waits as a may until he is free) | respond.ts | 72 if it starts | a may can be dropped; the keys could lie unclaimed | UNKNOWN |
+- The puppet's other rows a change of the squeeze touches, by name (read by files, none run): tests/scene.sal.ended-pace.test.ts
+  (row 1 pins the squeezed top up of 24 ticks at step 21); tests/men.squeeze.test.ts (B752: a push squeezed to 28 ticks, the
+  table PUSH_LEAST_TICKS and pushVariantFor); tests/scene.sal.plainchange.test.ts (its header names a squeezed call).
+- The row I reckon would be seen red first under S1: tests/scene.sal.ended-pace.test.ts, row 1, because it reads the 24 ticks
+  themselves. RECKONED, not run. Under S2 with the pair alone excepted: none of the three by their words; UNKNOWN beyond them.
+- With nothing mended, the rows red first are mine: (f), (g) and (j) on night 11 in tests/scene.sal.keys-part.test.ts, as read.
+- My word, if asked: S2, in the puppet's owner's hands, and only after a read of when Sal's next must arrives on night 11.
+
+## 8. The two reads by files of B6045 (5)
+1. THE LEAN'S FALL of 6.8 and 7.4 deg in one whole step (the left hold's red on the carry). File: src/scenes/sal/built/keys.ts,
+   keysPlanAt, lines 104 to 118 on a484f8f5. MINE. `need = clamp((d + 0.055 - (palmReachM - 0.14)) / 0.14, 0, 1) * 25 deg`, d the
+   distance from his rest shoulder to the hold's place, times the arm's weight; man.ts line 2002 applies it (serveRig.applyLean).
+   25 deg over 140 mm is 0.179 deg a mm: 6.8 and 7.4 deg are 38 and 41 mm of d in one whole step. The sum is the take-off's own
+   (takeoff.ts, leanForTarget), carried into the keys' part. The same sum sets the shoulder's 117 to 161 mm on the reach.
+2. THE HOLD'S 37.2 AND 37.3 mm OVER THE KEYS: section 5. MEASURED that the hand's lowest drawn point is at 5.2 to 9.2 mm over the
+   felt; BY FILES the candidate is liftBlendClearance in src/scenes/sal/built/man.ts (MINE); which line lifts is UNKNOWN.
+
+## 9. UNKNOWN, in one place
+- The elbow under any even way (no read draws it without a build). Row (i) under any way.
+- Which line holds the hand up (section 5). What flatter fingers would give (T1).
+- Where the pot's piles are between leaving the table's list and lying at the winner's seat.
+- When Sal's next must arrives on night 11, and so whether a waiting take would be thrown away.
+- The two lengths (40, 28) with the built man seated.
+- Whether B5845 (2) would let the lean be spread; I treat it as kept unbuilt.
+- What his next action's arm does in the 12 ticks after the action's end.
+
+## 10. Lists by name, as they stand
+RED BY NAME: keys-part rows (h), the no-hand rows, (i) on night 7, (f)/(g)/(j) on nights 3, 7, 11, 12; the short action on night 11.
+CLOSED NOT MET: a484f8f5, 494f1fb5, 114765f1 (way (d)), and the earlier ones. NOT BUILT: every way of this paper (R1 to R6, A to F,
+W1 to W3, T1 to T3, S1 to S6), the lean's change. No bar moved; no row changed, reworded, skipped or loosened.

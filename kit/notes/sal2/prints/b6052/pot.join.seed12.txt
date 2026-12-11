@@ -1,0 +1,33 @@
+PT seed 12 keys_lost shown 64886; the table's events: [{"kind":"pot_pushed","to":["Vince"],"tick":64885,"hand":12},{"kind":"keys_lost","tick":64885,"hand":12}]
+PT seed 12 "take the keys" 64888 to 64960 as the world names it; the hand's drawn points 437; pieces hit at ages 0 to 84: 3
+PT seed 12 PIECE stack.You.19 (Vince): point-ticks inside by the world's place 12, by the drawn place 12 (of them while its drawn place moved 0, while it stood 12); ages 24 to 26 (3 ticks); the table's stamp when hit: mvSeat Vince mvKind pot mvFirst 64886 mvSince 64888 from (83.1, 755.0, 42.8) to (-92.5, 791.0, 13.7) heldBy null
+PT seed 12 PIECE stack.You.19 drawn place by whole step (age, * = moved since the tick before): 0 (83.1, 755.0, 42.8) | 4 (83.1, 755.0, 42.8) | 8 (83.1, 755.0, 42.8) | 12 (83.1, 755.0, 42.8) | 16 (83.1, 755.0, 42.8) | 20 (83.1, 755.0, 42.8) | 24 (83.1, 755.0, 42.8) | 56* (-351.2, 887.0, 85.8) | 60 (-351.2, 887.0, 85.8) | 64 (-351.2, 887.0, 85.8) | 68 (-351.2, 887.0, 85.8) | 72 (-351.2, 887.0, 85.8) | 76 (-351.2, 887.0, 85.8) | 80 (-351.2, 887.0, 85.8) | 84 (-351.2, 887.0, 85.8) | 88 (-351.2, 887.0, 85.8)
+PT seed 12 PIECE stack.Vince.7 (Vince): point-ticks inside by the world's place 62, by the drawn place 62 (of them while its drawn place moved 0, while it stood 62); ages 24 to 32 (5 ticks); the table's stamp when hit: mvSeat Vince mvKind pot mvFirst 64886 mvSince 64888 from (-54.0, 749.0, -1.7) to (-92.5, 791.0, 13.7) heldBy null
+PT seed 12 PIECE stack.Vince.7 drawn place by whole step (age, * = moved since the tick before): 0 (-54.0, 749.0, -1.7) | 4 (-54.0, 749.0, -1.7) | 8 (-54.0, 749.0, -1.7) | 12 (-54.0, 749.0, -1.7) | 16 (-54.0, 749.0, -1.7) | 20 (-54.0, 749.0, -1.7) | 24 (-54.0, 749.0, -1.7) | 28 (-54.0, 749.0, -1.7) | 32 (-54.0, 749.0, -1.7) | 64 (-349.4, 893.0, 91.5) | 68 (-349.4, 893.0, 91.5) | 72 (-349.4, 893.0, 91.5) | 76 (-349.4, 893.0, 91.5) | 80 (-349.4, 893.0, 91.5) | 84 (-349.4, 893.0, 91.5) | 88 (-349.4, 893.0, 91.5)
+PT seed 12 PIECE roll.Sal.0 (Sal): point-ticks inside by the world's place 8, by the drawn place 8 (of them while its drawn place moved 0, while it stood 8); ages 64 to 67 (4 ticks); the table's stamp when hit: mvSeat undefined mvKind undefined mvFirst undefined mvSince undefined from (-, -, -) to (-, -, -) heldBy null
+PT seed 12 PIECE roll.Sal.0 drawn place by whole step (age, * = moved since the tick before): 0 (-155.0, 767.0, -340.0) | 4 (-155.0, 767.0, -340.0) | 8 (-155.0, 767.0, -340.0) | 12 (-155.0, 767.0, -340.0) | 16 (-155.0, 767.0, -340.0) | 20 (-155.0, 767.0, -340.0) | 24 (-155.0, 767.0, -340.0) | 28 (-155.0, 767.0, -340.0) | 32 (-155.0, 767.0, -340.0) | 36 (-155.0, 767.0, -340.0) | 40 (-155.0, 767.0, -340.0) | 44 (-155.0, 767.0, -340.0) | 48 (-155.0, 767.0, -340.0) | 52 (-155.0, 767.0, -340.0) | 56 (-155.0, 767.0, -340.0) | 60 (-155.0, 767.0, -340.0) | 64 (-155.0, 767.0, -340.0) | 68 (-155.0, 767.0, -340.0) | 72 (-155.0, 767.0, -340.0) | 76 (-155.0, 767.0, -340.0) | 80 (-155.0, 767.0, -340.0) | 84 (-155.0, 767.0, -340.0) | 88 (-155.0, 767.0, -340.0)
+PT seed 12 LATER BY 0 ticks (RECKONED): point-ticks inside another man's piece 74, inside Sal's 8; ages 24 to 67 (9 ticks); stack.You.19 (Vince) 12, stack.Vince.7 (Vince) 62, roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 4 ticks (RECKONED): point-ticks inside another man's piece 52, inside Sal's 8; ages 24 to 67 (8 ticks); stack.Vince.7 (Vince) 52, roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 8 ticks (RECKONED): point-ticks inside another man's piece 13, inside Sal's 8; ages 24 to 67 (5 ticks); stack.Vince.7 (Vince) 13, roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 12 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 16 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 20 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 24 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 28 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 32 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 36 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 40 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 44 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 48 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 52 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 56 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 60 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 64 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 68 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 72 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 76 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 80 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 84 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 88 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 92 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8
+PT seed 12 LATER BY 96 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 8; ages 64 to 67 (4 ticks); roll.Sal.0 (Sal) 8

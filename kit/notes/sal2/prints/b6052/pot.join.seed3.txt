@@ -1,0 +1,29 @@
+PT seed 3 keys_lost shown 101161; the table's events: [{"kind":"pot_pushed","to":["Donnie"],"tick":101160,"hand":18},{"kind":"keys_lost","tick":101160,"hand":18}]
+PT seed 3 "take the keys" 101164 to 101236 as the world names it; the hand's drawn points 437; pieces hit at ages 0 to 84: 1
+PT seed 3 PIECE stack.Donnie.3 (Donnie): point-ticks inside by the world's place 26, by the drawn place 26 (of them while its drawn place moved 0, while it stood 26); ages 24 to 25 (2 ticks); the table's stamp when hit: mvSeat Donnie mvKind pot mvFirst 101161 mvSince 101164 from (-54.0, 749.0, -1.7) to (-92.5, 791.0, 13.7) heldBy null
+PT seed 3 PIECE stack.Donnie.3 drawn place by whole step (age, * = moved since the tick before): 0 (-54.0, 749.0, -1.7) | 4 (-54.0, 749.0, -1.7) | 8 (-54.0, 749.0, -1.7) | 12 (-54.0, 749.0, -1.7) | 16 (-54.0, 749.0, -1.7) | 20 (-54.0, 749.0, -1.7) | 24 (-54.0, 749.0, -1.7) | 56 (384.8, 917.0, 70.3) | 60 (384.8, 917.0, 70.3) | 64 (384.8, 917.0, 70.3) | 68 (384.8, 917.0, 70.3) | 72 (384.8, 917.0, 70.3) | 76 (384.8, 917.0, 70.3) | 80 (384.8, 917.0, 70.3) | 84 (384.8, 917.0, 70.3) | 88 (384.8, 917.0, 70.3)
+PT seed 3 LATER BY 0 ticks (RECKONED): point-ticks inside another man's piece 26, inside Sal's 0; ages 24 to 25 (2 ticks); stack.Donnie.3 (Donnie) 26
+PT seed 3 LATER BY 4 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 8 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 12 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 16 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 20 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 24 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 28 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 32 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 36 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 40 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 44 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 48 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 52 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 56 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 60 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 64 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 68 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 72 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 76 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 80 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 84 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 88 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 92 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
+PT seed 3 LATER BY 96 ticks (RECKONED): point-ticks inside another man's piece 0, inside Sal's 0; ages none; none
