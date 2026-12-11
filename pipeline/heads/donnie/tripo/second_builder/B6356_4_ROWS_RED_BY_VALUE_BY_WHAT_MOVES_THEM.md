@@ -1767,3 +1767,17 @@ forecast held. Over all 6 red rows (gl and ss): 179 dark px of the
 hollow, 169 with no front side of the lips' skin behind, 10 with
 one (film's picture left, 5 on each drawer). Sums by tool.
 Disk / 2657 MB.
+
+### Read 5, rough by the film body's draw: its cost found, and run (1:06 PM MT)
+
+Cost, from my own queue's log (MEASURED Dec 9, job 0836): the
+film's drawn dump of the page's eight poses took 500 s. The
+rough's: UNKNOWN. Each is a draw of under 10 minutes by that one
+measure, read only, of the standing pair in the folder, with no
+head file made and no src line, so under B6437 (3) it runs: the
+first builder's neck_probe.mjs and chin_px_by_part.py, unchanged,
+one process at a time, rough then film, scratch on /dev/shm.
+The forecast stands as pushed at 12:17 PM: every counted px of
+rough at frames 171 and 119 is the jacket's, its rib's, the
+zipper's or the tee's; the body's skin 0.
+Disk / 2657 MB before the first browser run.
