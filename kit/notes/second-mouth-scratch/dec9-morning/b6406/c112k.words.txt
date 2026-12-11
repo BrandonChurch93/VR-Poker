@@ -1,0 +1,8 @@
+c112k.words.txt -- words and forecast before the runs of c112k.py and c112m.sh. Written 12:18:07 PM MT Dec 11 (clock read). For B6406 (1)(b), (3) and (4). Reads at rest: no draw, no fetch, no test run, no line changed. One process at a time: c112k.py, then c112m.sh.
+WHAT I HAD READ BEFORE THESE WORDS: B6406. For its (3) I looked through my own sent mails in /tmp/r69 by grep for the words "open mouth", "men:holds" and "lips.measured": I found my step of Dec 9 on the men's holds (B5228 (3): lips.measured.json and holds.measured.json made again in /tmp/s92 alone, in no commit) and nothing that names 6 rows at the laugh's hold with 34 and 21 px against 0. I do not yet know which 6 rows the head's builder means.
+FORECAST:
+K1. c112k.py: every kept log of the film page whose head file is still kept stands at one turn, 40.0 degrees. No kept draw differs from the base in the turn.
+K2. c112k.py: more than 10 logs are kept, and more than half of their head files are still kept.
+M1. c112m.sh: the rows that name the laugh's hold at bcbbbe7c lie in my own page test (2 rows) and in at most 4 other test files; none of them is a set of 4 film and 2 rough rows with a bar of 0 px of open mouth.
+M2. c112m.sh: none of my sent mails names such 6 rows.
+IF M1 and M2 hold, my line to the lead on (3) is: I do not find those 6 rows in what my clone holds at bcbbbe7c nor an order that makes them mine first; no step of mine on them is made; I ask which file and rows they are.
