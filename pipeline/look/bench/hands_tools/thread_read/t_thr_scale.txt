@@ -1,0 +1,8 @@
+H3 third cuff (cards), own size rows 0.051, 0.118 W in | least 0.74 | greatest 1.08 | least over greatest 0.685 | least between the rows 0.81
+H3 third cuff (cards), at W 225 rows 0.051, 0.118 W in | least 0.71 | greatest 1.05 | least over greatest 0.676 | least between the rows 0.87
+H3 second cuff (ring), own size rows 0.051, 0.116 W in | least 0.75 | greatest 1.09 | least over greatest 0.688 | least between the rows 0.85
+H3 second cuff (ring), at W 225 rows 0.049, 0.116 W in | least 0.78 | greatest 1.18 | least over greatest 0.661 | least between the rows 0.83
+H4 third cuff (lighter), own size rows 0.050, 0.122 W in | least 0.84 | greatest 1.12 | least over greatest 0.750 | least between the rows 0.86
+H4 third cuff (lighter), at W 225 rows 0.051, 0.122 W in | least 0.86 | greatest 1.04 | least over greatest 0.827 | least between the rows 0.87
+H5 right cuff, own size    rows 0.069, 0.145 W in | least 0.84 | greatest 1.19 | least over greatest 0.706 | least between the rows 0.93
+H5 right cuff, at W 225    rows 0.064, 0.142 W in | least 0.79 | greatest 1.13 | least over greatest 0.699 | least between the rows 0.91

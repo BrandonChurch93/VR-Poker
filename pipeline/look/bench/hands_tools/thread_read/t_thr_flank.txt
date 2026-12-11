@@ -1,0 +1,16 @@
+H3 third cuff (cards), middle      row at 0.050 W: top 1.00, red less blue +62 | hem side least 0.74 at 0.005 W off | far side least 0.70 at 0.010 W off
+H3 third cuff (cards), middle      row at 0.120 W: top 1.03, red less blue +64 | hem side least 0.76 at 0.010 W off | far side least 0.88 at 0.010 W off
+H3 second cuff (ring), middle      row at 0.045 W: top 1.02, red less blue +58 | hem side least 0.75 at 0.005 W off | far side least 0.79 at 0.010 W off
+H3 second cuff (ring), middle      row at 0.115 W: top 1.00, red less blue +51 | hem side least 0.78 at 0.010 W off | far side least 0.81 at 0.005 W off
+H4 third cuff (lighter), middle    row at 0.050 W: top 0.99, red less blue +53 | hem side least 0.74 at 0.010 W off | far side least 0.78 at 0.005 W off
+H4 third cuff (lighter), middle    row at 0.120 W: top 0.99, red less blue +59 | hem side least 0.76 at 0.005 W off | far side least 0.91 at 0.010 W off
+H5 right cuff, middle              row at 0.065 W: top 1.00, red less blue +29 | hem side least 0.78 at 0.005 W off | far side least 0.78 at 0.005 W off
+H5 right cuff, middle              row at 0.140 W: top 0.98, red less blue +29 | hem side least 0.90 at 0.005 W off | far side least 1.01 at 0.010 W off
+ours rough 400 left, middle        row at 0.090 W: top 1.09, red less blue +8 | hem side least 0.94 at 0.010 W off | far side least 0.99 at 0.010 W off
+ours rough 400 left, middle        row at 0.185 W: top 1.06, red less blue +11 | hem side least 0.92 at 0.010 W off | far side least 0.98 at 0.015 W off
+ours rough 400 right, middle       row at 0.085 W: top 1.21, red less blue +16 | hem side least 0.88 at 0.010 W off | far side least 0.99 at 0.010 W off
+ours rough 400 right, middle       row at 0.175 W: top 1.01, red less blue +4 | hem side least 0.97 at 0.005 W off | far side least 0.88 at 0.015 W off
+ours film 400 left, middle         row at 0.095 W: top 1.08, red less blue +6 | hem side least 0.91 at 0.015 W off | far side least 1.01 at 0.010 W off
+ours film 400 left, middle         row at 0.185 W: top 1.07, red less blue +10 | hem side least 0.96 at 0.010 W off | far side least 0.93 at 0.015 W off
+ours film 400 right, middle        row at 0.085 W: top 1.12, red less blue +19 | hem side least 0.88 at 0.015 W off | far side least 0.99 at 0.015 W off
+ours film 400 right, middle        row at 0.175 W: top 1.02, red less blue +2 | hem side least 1.00 at 0.015 W off | far side least 0.88 at 0.020 W off

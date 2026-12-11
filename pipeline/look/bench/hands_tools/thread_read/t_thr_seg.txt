@@ -1,0 +1,24 @@
+H3 third cuff (cards), first rows 0.050, 0.117 W in | least 0.56 | greatest 1.14 | least over greatest 0.491 | least between the rows 0.62
+H3 third cuff (cards), middle rows 0.051, 0.118 W in | least 0.70 | greatest 1.08 | least over greatest 0.648 | least between the rows 0.84
+H3 third cuff (cards), last rows 0.051, 0.114 W in | least 0.77 | greatest 1.17 | least over greatest 0.658 | least between the rows 0.92
+H3 second cuff (ring), first rows 0.051, 0.119 W in | least 0.56 | greatest 1.30 | least over greatest 0.431 | least between the rows 0.74
+H3 second cuff (ring), middle rows 0.047, 0.122 W in | least 0.75 | greatest 1.09 | least over greatest 0.688 | least between the rows 0.78
+H3 second cuff (ring), last rows 0.051, 0.116 W in | least 0.76 | greatest 1.22 | least over greatest 0.623 | least between the rows 0.94
+H4 third cuff (lighter), first rows 0.050, 0.131 W in | least 0.87 | greatest 1.12 | least over greatest 0.777 | least between the rows 0.87
+H4 third cuff (lighter), middle rows 0.048, 0.122 W in | least 0.74 | greatest 1.06 | least over greatest 0.698 | least between the rows 0.87
+H4 third cuff (lighter), last rows 0.051, 0.131 W in | least 0.87 | greatest 1.10 | least over greatest 0.791 | least between the rows 0.93
+H5 right cuff, first       rows 0.066, 0.143 W in | least 0.74 | greatest 1.36 | least over greatest 0.544 | least between the rows 0.82
+H5 right cuff, middle      rows 0.064, 0.141 W in | least 0.78 | greatest 1.12 | least over greatest 0.696 | least between the rows 0.85
+H5 right cuff, last        rows 0.066, 0.141 W in | least 0.90 | greatest 1.13 | least over greatest 0.796 | least between the rows 0.95
+ours rough 400 left, first rows 0.144, 0.187 W in | least 0.94 | greatest 1.21 | least over greatest 0.777 | least between the rows 1.00
+ours rough 400 left, middle rows 0.089, 0.187 W in | least 0.92 | greatest 1.18 | least over greatest 0.780 | least between the rows 0.94
+ours rough 400 left, last  rows 0.098, 0.196 W in | least 0.90 | greatest 1.12 | least over greatest 0.804 | least between the rows 0.90
+ours rough 400 right, first rows 0.104, 0.173 W in | least 0.90 | greatest 1.18 | least over greatest 0.763 | least between the rows 0.90
+ours rough 400 right, middle rows 0.087, 0.176 W in | least 0.88 | greatest 1.21 | least over greatest 0.727 | least between the rows 0.91
+ours rough 400 right, last rows 0.124, 0.124 W in | least 0.85 | greatest 1.16 | least over greatest 0.733 | least between the rows nan
+ours film 400 left, first  rows 0.158, 0.196 W in | least 0.97 | greatest 1.23 | least over greatest 0.789 | least between the rows 1.01
+ours film 400 left, middle rows 0.093, 0.187 W in | least 0.89 | greatest 1.08 | least over greatest 0.824 | least between the rows 0.89
+ours film 400 left, last   rows 0.100, 0.189 W in | least 0.88 | greatest 1.09 | least over greatest 0.807 | least between the rows 0.88
+ours film 400 right, first rows 0.107, 0.178 W in | least 0.90 | greatest 1.26 | least over greatest 0.714 | least between the rows 0.90
+ours film 400 right, middle rows 0.084, 0.173 W in | least 0.87 | greatest 1.16 | least over greatest 0.750 | least between the rows 0.87
+ours film 400 right, last  rows 0.124, 0.162 W in | least 0.90 | greatest 1.19 | least over greatest 0.756 | least between the rows 1.08

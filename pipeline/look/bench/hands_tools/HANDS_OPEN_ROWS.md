@@ -321,3 +321,19 @@ measured again for this page.
   0.06 to 0.11. The thread's own luma there is inside the copies' (1.09 to 1.15 against 1.07 to 1.19).
 - By file: the script's trough multiplies the colour by 0.8075 at its deepest (0.907 in the picture's steps).
 - Trial bars (TR1) to (TR7) are written in that file for the lead's ruling. Nothing is built before it.
+
+## Added 18:08 MT (no row above is taken away)
+
+- The needle's trough stays red, with its numbers mended (THREAD_TROUGH_PAGE_READ.md in thread_read/): this noon's
+  0.91 to 0.96 on whole hem lines held a smear of the read. On the middle stretch of each line ours read 0.87 to 0.92
+  against the copies' 0.70 to 0.78. The trough's depth alone (0.35, 0.60, 0.90, 1.20 on a page fed from /tmp, both
+  tiers) does not bring the whole-line number down (0.91 to 0.97 at every depth) and at 1.20 on short stretches of the
+  rough right cuff reads 0.85 to 0.86. The trial bars (TR1) to (TR7) are withdrawn by the builder; no build.
+- A new row, red by name, with no bar: ours' twin rows run askew of the hem's seen edge. Between two stretches of one
+  cuff the first row's place moves 0.007 to 0.023 W; on the copies 0.004 at most. Cause UNKNOWN.
+- A new row, red by name, with no bar: the row as the median along a stretch. The copies' reads 0.98 to 1.03 of the
+  cuff's luma and +29 to +64 red less blue; ours' 1.01 to 1.21 and +2 to +19. How much is smear: UNKNOWN.
+- The hem, by stretches (no bar moved): the last 3 px of every one of ours' twelve stretches (0.661 to 0.873) lies
+  under the least of the copies' twelve (0.910). The copies' own rim runs 1.136 to 1.511 over their stretches.
+- A caution written down: the rim's number and the last 3 px are over the cuff's median at 0.06 to 0.18 W in; a
+  darker band there raises both with no change at the rim.

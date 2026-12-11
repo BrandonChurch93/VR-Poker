@@ -1,0 +1,12 @@
+the same draw twice: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest s
+the standing depth fed against as it stands: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest s
+film as_it_stands left     rows 0.111, 0.189 W in | least 0.96 | greatest 1.13 | least over greatest 0.850 | least between the rows 0.96
+film as_it_stands right    rows 0.093, 0.176 W in | least 0.93 | greatest 1.15 | least over greatest 0.809 | least between the rows 0.93
+film d035 left             rows 0.111, 0.189 W in | least 0.96 | greatest 1.13 | least over greatest 0.850 | least between the rows 0.96
+film d035 right            rows 0.093, 0.176 W in | least 0.93 | greatest 1.15 | least over greatest 0.809 | least between the rows 0.93
+film d060 left             rows 0.113, 0.189 W in | least 0.96 | greatest 1.13 | least over greatest 0.850 | least between the rows 0.96
+film d060 right            rows 0.091, 0.173 W in | least 0.93 | greatest 1.16 | least over greatest 0.802 | least between the rows 0.94
+film d090 left             rows 0.113, 0.189 W in | least 0.97 | greatest 1.15 | least over greatest 0.843 | least between the rows 0.97
+film d090 right            rows 0.091, 0.173 W in | least 0.92 | greatest 1.15 | least over greatest 0.800 | least between the rows 0.93
+film d120 left             rows 0.113, 0.189 W in | least 0.95 | greatest 1.14 | least over greatest 0.833 | least between the rows 0.97
+film d120 right            rows 0.091, 0.173 W in | least 0.92 | greatest 1.15 | least over greatest 0.800 | least between the rows 0.94

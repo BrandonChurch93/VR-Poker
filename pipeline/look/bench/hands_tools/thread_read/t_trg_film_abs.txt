@@ -1,0 +1,10 @@
+film as_it_stands left     cuff 49.7 | sleeve 45.3 | cuff over sleeve 1.097 | rim 1.137 = 56.5 | last 3 px 0.709 = 35.2 | least by the rows 47.7 | greatest 56.2
+film as_it_stands right    cuff 50.8 | sleeve 50.5 | cuff over sleeve 1.006 | rim 1.154 = 58.6 | last 3 px 0.707 = 35.9 | least by the rows 47.2 | greatest 58.4
+film d035 left             cuff 49.7 | sleeve 45.3 | cuff over sleeve 1.097 | rim 1.137 = 56.5 | last 3 px 0.709 = 35.2 | least by the rows 47.7 | greatest 56.2
+film d035 right            cuff 50.8 | sleeve 50.5 | cuff over sleeve 1.006 | rim 1.154 = 58.6 | last 3 px 0.707 = 35.9 | least by the rows 47.2 | greatest 58.4
+film d060 left             cuff 48.8 | sleeve 45.2 | cuff over sleeve 1.080 | rim 1.155 = 56.4 | last 3 px 0.711 = 34.7 | least by the rows 46.8 | greatest 55.1
+film d060 right            cuff 49.9 | sleeve 50.4 | cuff over sleeve 0.990 | rim 1.181 = 58.9 | last 3 px 0.759 = 37.9 | least by the rows 46.4 | greatest 57.9
+film d090 left             cuff 47.7 | sleeve 45.3 | cuff over sleeve 1.053 | rim 1.184 = 56.5 | last 3 px 0.732 = 34.9 | least by the rows 46.3 | greatest 54.9
+film d090 right            cuff 49.2 | sleeve 50.4 | cuff over sleeve 0.976 | rim 1.198 = 58.9 | last 3 px 0.770 = 37.9 | least by the rows 45.3 | greatest 56.6
+film d120 left             cuff 46.9 | sleeve 45.2 | cuff over sleeve 1.038 | rim 1.207 = 56.6 | last 3 px 0.748 = 35.1 | least by the rows 44.6 | greatest 53.5
+film d120 right            cuff 47.9 | sleeve 50.4 | cuff over sleeve 0.950 | rim 1.229 = 58.9 | last 3 px 0.790 = 37.8 | least by the rows 44.1 | greatest 55.1

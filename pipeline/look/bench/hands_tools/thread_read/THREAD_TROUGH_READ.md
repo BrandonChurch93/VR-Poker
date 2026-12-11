@@ -1,5 +1,10 @@
 # The needle's trough beside the twin rows, ours beside the copies' eleven; written 17:43 MT, Dec 10
 
+> MENDED at 6:08 PM MT, 10 December (see THREAD_TROUGH_PAGE_READ.md): the sum below that puts the trough at 0.8075 in
+> linear light, 0.907 in the picture's steps, is wrong; it is 0.886 and 0.940. The forecast at the foot falls with it.
+> The least by the rows read here on whole hem lines (ours 0.91 to 0.96) holds a smear of the read. The trial bars
+> (TR1) to (TR7) are withdrawn by the builder until the cause is read. The words below stand as they were written.
+
 Hands' builder (hands_unit_twentyfive). On ad2d9f1ee8b7127a2991735405909344eecc3fc0, 0 changed. No draw and no
 picture opened for the table: it is made from the print of this noon (t_thr_place.txt: hem_rows.py --rows on the
 copies' eleven cuffs and on ours at frame 400, both cuffs, both tiers; the luma across the cuff over the cuff's

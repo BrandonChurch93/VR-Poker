@@ -1,0 +1,4 @@
+745c745
+<     denim_lin *= (1.0 - 0.35 * stitch_trough[..., None])
+---
+>     denim_lin *= (1.0 - float(os.environ.get("HANDS_STITCH_TROUGH", "0.35")) * stitch_trough[..., None])   # reads only: the trough's depth in the colour

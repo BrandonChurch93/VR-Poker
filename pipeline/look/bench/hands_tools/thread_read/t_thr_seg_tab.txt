@@ -1,0 +1,12 @@
+H3 third cuff (cards)      first row 0.050 to 0.051 W in | rim 1.231 to 1.455 | last 3 px 0.976 to 1.204 | least by the rows 0.560 to 0.770 | cuff 81.5 to 112.0 | rim in steps of 255 109.3 to 152.0
+H3 second cuff (ring)      first row 0.047 to 0.051 W in | rim 1.275 to 1.477 | last 3 px 1.130 to 1.287 | least by the rows 0.560 to 0.760 | cuff 74.3 to 102.1 | rim in steps of 255 101.7 to 146.2
+H4 third cuff (lighter)    first row 0.048 to 0.051 W in | rim 1.136 to 1.511 | last 3 px 0.960 to 1.313 | least by the rows 0.740 to 0.870 | cuff 79.9 to 106.2 | rim in steps of 255 90.8 to 157.4
+H5 right cuff              first row 0.064 to 0.066 W in | rim 1.217 to 1.400 | last 3 px 0.910 to 1.134 | least by the rows 0.740 to 0.900 | cuff 32.9 to 82.1 | rim in steps of 255 46.1 to 113.1
+ours rough 400 left        first row 0.089 to 0.144 W in | rim 1.071 to 1.375 | last 3 px 0.679 to 0.801 | least by the rows 0.900 to 0.940 | cuff 38.6 to 58.0 | rim in steps of 255 53.1 to 64.4
+ours rough 400 right       first row 0.087 to 0.124 W in | rim 1.074 to 1.327 | last 3 px 0.712 to 0.873 | least by the rows 0.850 to 0.900 | cuff 40.5 to 56.6 | rim in steps of 255 53.7 to 64.1
+ours film 400 left         first row 0.093 to 0.158 W in | rim 1.059 to 1.236 | last 3 px 0.661 to 0.724 | least by the rows 0.880 to 0.970 | cuff 42.0 to 55.7 | rim in steps of 255 51.9 to 64.2
+ours film 400 right        first row 0.084 to 0.124 W in | rim 1.054 to 1.189 | last 3 px 0.712 to 0.788 | least by the rows 0.870 to 0.900 | cuff 44.1 to 56.7 | rim in steps of 255 52.4 to 63.0
+the copies, 12 stretches   rim 1.136 to 1.511 | last 3 px 0.910 to 1.313 | least by the rows 0.560 to 0.900
+   the middles alone       rim 1.198 to 1.275 | last 3 px 0.910 to 1.130 | least by the rows 0.700 to 0.780
+ours, 12 stretches         rim 1.054 to 1.375 | last 3 px 0.661 to 0.873 | least by the rows 0.850 to 0.970
+   the middles alone       rim 1.152 to 1.218 | last 3 px 0.673 to 0.782 | least by the rows 0.870 to 0.920

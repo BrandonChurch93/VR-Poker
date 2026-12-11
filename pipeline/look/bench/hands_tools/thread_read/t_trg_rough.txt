@@ -1,0 +1,12 @@
+the same draw twice: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest s
+the standing depth fed against as it stands: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest s
+rough as_it_stands left    rows 0.091, 0.191 W in | least 0.94 | greatest 1.10 | least over greatest 0.855 | least between the rows 0.94
+rough as_it_stands right   rows 0.091, 0.178 W in | least 0.91 | greatest 1.09 | least over greatest 0.835 | least between the rows 0.93
+rough d035 left            rows 0.091, 0.191 W in | least 0.94 | greatest 1.10 | least over greatest 0.855 | least between the rows 0.94
+rough d035 right           rows 0.091, 0.178 W in | least 0.91 | greatest 1.09 | least over greatest 0.835 | least between the rows 0.93
+rough d060 left            rows 0.091, 0.191 W in | least 0.94 | greatest 1.11 | least over greatest 0.847 | least between the rows 0.94
+rough d060 right           rows 0.091, 0.178 W in | least 0.93 | greatest 1.11 | least over greatest 0.838 | least between the rows 0.94
+rough d090 left            rows 0.091, 0.191 W in | least 0.93 | greatest 1.10 | least over greatest 0.845 | least between the rows 0.94
+rough d090 right           rows 0.091, 0.178 W in | least 0.92 | greatest 1.11 | least over greatest 0.829 | least between the rows 0.97
+rough d120 left            rows 0.091, 0.191 W in | least 0.93 | greatest 1.09 | least over greatest 0.853 | least between the rows 0.93
+rough d120 right           rows 0.091, 0.176 W in | least 0.93 | greatest 1.10 | least over greatest 0.845 | least between the rows 0.96

@@ -1,0 +1,8 @@
+rough as_it_stands right whole line rows 0.091, 0.178 W in | least 0.91 | greatest 1.09 | least over greatest 0.835 | least between the rows 0.93
+rough as_it_stands right 82 px rows 0.087, 0.153 W in | least 0.88 | greatest 1.19 | least over greatest 0.739 | least between the rows 0.91
+rough as_it_stands right 54 px rows 0.096, 0.160 W in | least 0.90 | greatest 1.26 | least over greatest 0.714 | least between the rows 0.90
+rough as_it_stands right 54 px, toward rows 0.109, 0.180 W in | least 0.91 | greatest 1.19 | least over greatest 0.765 | least between the rows 0.91
+rough d120 right whole line rows 0.091, 0.176 W in | least 0.93 | greatest 1.10 | least over greatest 0.845 | least between the rows 0.96
+rough d120 right 82 px     rows 0.087, 0.156 W in | least 0.85 | greatest 1.13 | least over greatest 0.752 | least between the rows 0.91
+rough d120 right 54 px     rows 0.098, 0.162 W in | least 0.86 | greatest 1.22 | least over greatest 0.705 | least between the rows 0.86
+rough d120 right 54 px, toward rows 0.109, 0.180 W in | least 0.85 | greatest 1.24 | least over greatest 0.685 | least between the rows 0.95

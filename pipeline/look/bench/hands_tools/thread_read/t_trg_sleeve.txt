@@ -1,0 +1,17 @@
+H3 third cuff (cards)          over the sleeve: cuff 1.078 | rim 1.459 | last 3 px 1.167 | least by the rows 0.797 | greatest 1.164
+H3 second cuff (ring)          over the sleeve: cuff 1.016 | rim 1.425 | last 3 px 1.182 | least by the rows 0.762 | greatest 1.107
+H4 third cuff (lighter)        over the sleeve: cuff 1.117 | rim 1.460 | last 3 px 1.305 | least by the rows 0.938 | greatest 1.251
+H5 right cuff                  over the sleeve: cuff 0.921 | rim 1.177 | last 3 px 0.862 | least by the rows 0.773 | greatest 1.095
+H3 first cuff                  over the sleeve: cuff 1.069 | rim 1.433 | last 3 px 1.220 | least by the rows 0.802 | greatest 1.241
+H3 fourth cuff                 over the sleeve: cuff 0.979 | rim 1.337 | last 3 px 1.084 | least by the rows 0.754 | greatest 1.146
+H3 fifth cuff                  over the sleeve: cuff 1.077 | rim 1.430 | last 3 px 1.216 | least by the rows 0.786 | greatest 1.260
+H4 second cuff                 over the sleeve: cuff 1.009 | rim 1.405 | last 3 px 1.224 | least by the rows 0.807 | greatest 1.140
+H4 fourth cuff                 over the sleeve: cuff 0.994 | rim 1.381 | last 3 px 1.171 | least by the rows 0.805 | greatest 1.093
+H4 fifth cuff                  over the sleeve: cuff 0.999 | rim 1.363 | last 3 px 1.243 | least by the rows 0.849 | greatest 1.189
+H5 left cuff                   over the sleeve: cuff 0.989 | rim 1.253 | last 3 px 0.990 | least by the rows 0.722 | greatest 1.058
+ours rough 400 left            over the sleeve: cuff 1.017 | rim 1.231 | last 3 px 0.770 | least by the rows 0.956 | greatest 1.118
+ours rough 400 right           over the sleeve: cuff 0.948 | rim 1.168 | last 3 px 0.737 | least by the rows 0.863 | greatest 1.033
+ours film 400 left             over the sleeve: cuff 1.097 | rim 1.247 | last 3 px 0.778 | least by the rows 1.053 | greatest 1.240
+ours film 400 right            over the sleeve: cuff 1.006 | rim 1.161 | last 3 px 0.711 | least by the rows 0.936 | greatest 1.157
+the copies                     over the sleeve: cuff 0.921 to 1.117 | rim 1.177 to 1.460 | last 3 px 0.862 to 1.305 | least by the rows 0.722 to 0.938 | greatest 1.058 to 1.260 (11 cuffs)
+ours                           over the sleeve: cuff 0.948 to 1.097 | rim 1.161 to 1.247 | last 3 px 0.711 to 0.778 | least by the rows 0.863 to 1.053 | greatest 1.033 to 1.240 (4 cuffs)
