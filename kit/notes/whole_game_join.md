@@ -6409,3 +6409,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### Heartbeat: the unit whole of B6001 (3)(b) runs (clock read 8:18:11 PM MT, Dec 10; disk 1,184 MB free)
 - MEASURED: 39 files, 8548 s summed, of 728, printed at 8:18 PM (begun 5:53:28 PM); files with failed rows 9, failed rows 25, none new since 6:01 PM. Last three printed: ✓ unit tests/livesound.heldlines.test.ts (9 tests) 126285ms; ✓ unit tests/hands.mouse-reach.test.ts (6 tests) 120576ms; ✓ unit tests/table.rideover.test.ts (9 tests) 115628ms;
 - STATED by the third reader (8:11:16 PM): second browser whole on 0743e0b4: 27 of 83 files ended, failed 9 = the named nine, none off the list.
+
+### Heartbeat: the unit whole of B6001 (3)(b) runs (clock read 8:35:57 PM MT, Dec 10; disk 1,182 MB free)
+- MEASURED: 51 files, 9677 s summed, of 728, printed at 8:35 PM (begun 5:53:28 PM); files with failed rows 9, failed rows 25, none new since 6:01 PM. Last three printed: ✓ unit tests/men.secondturn.test.ts (6 tests) 84844ms; ✓ unit tests/shop.economy-stress.test.ts (12 tests) 85066ms; ✓ unit tests/men.moneyfar.test.ts (33 tests) 79036ms;
+- My session was cut and taken up again near 8:27 PM; the chain (pid 26565) and the whole were alive after it, no line lost.
