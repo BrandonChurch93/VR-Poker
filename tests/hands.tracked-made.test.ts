@@ -9,6 +9,9 @@
 // SECOND BUILD (the lead's B6218 (2)): the take's tick printed truly, a hand shut in one tick, a hand carried while
 // shut, and an error that drifts beside the white one (TRACKED_MADE_HAND_ROW_2.md, pushed before it). The first
 // build's cells, draws and bars stand as they were.
+// THIRD BUILD (the lead's B6238 (2)): three GROWN lengths (every bone x 1.17, x 1.24, x 1.33) and a whole fist at
+// the card with the bar "takes none" (TRACKED_MADE_HAND_ROW_3.md, pushed before it). The first two builds' cells,
+// draws and bars stand as they were.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { FiveFingers, HandInput, Inputs, Pose, Quat, Vec3 } from "../src/core/world";
@@ -47,6 +50,15 @@ const DRIFTS: Noise[] = [
   { name: "D2 drift 3 mm, 3 deg", m: 0.003, deg: 3, tau: DRIFT_TAU_S },
   { name: "D3 drift 11 mm, 9.6 deg", m: 0.011, deg: 9.6, tau: DRIFT_TAU_S },
 ];
+// The third build's lengths. The sizes are from a survey STATED for grown hands over the model's 145.3 mm BY SUM
+// (wrist joint to the middle finger's end joint): x 1.24 a woman's middle hand, x 1.33 a man's; x 1.17 is the
+// builder's choice. They are apart from LENGTHS so that no bar of the first two builds reads them.
+const GROWN: Lengths[] = [
+  { name: "L4 every bone x 1.17", palm: 1.17, thumb: 1.17, finger: 1.17 },
+  { name: "L5 every bone x 1.24", palm: 1.24, thumb: 1.24, finger: 1.24 },
+  { name: "L6 every bone x 1.33", palm: 1.33, thumb: 1.33, finger: 1.33 },
+];
+const ALL_LENGTHS: Lengths[] = [...LENGTHS, ...GROWN];
 const SEEDS = [1987, 2, 5, 9];
 /** The mean length of a draw of three even axes is this many times one axis's sd. */
 const MEAN_OF_3 = Math.sqrt(8 / Math.PI);
@@ -116,6 +128,8 @@ interface Grip {
   shut: { pinch: number; curl: FiveFingers };
   /** The wrist asked, and the thing laid for a made hand of these lengths (its own finger ends or palm on it). */
   lay: (L: Lengths) => { wrist: Pose; thing: ThingShape };
+  /** The bar of this grip is that the thing is held on NO tick (its one fall is F5). */
+  takesNone?: boolean;
 }
 const AIR: Vec3 = [0.2, config.seat.tableHeightM + 0.3, 0.45];
 const PINCH_SHUT = { pinch: 1, curl: [0.3, 0.3, 0.1, 0.1, 0.1] as FiveFingers };
@@ -143,6 +157,14 @@ const GRIPS: Grip[] = [
     },
   },
 ];
+// The third build's grip: the pose of G2 at the place of G1. Apart from GRIPS so that no earlier bar reads it.
+const FIST_AT_CARD: Grip = {
+  name: "G3 whole fist, at the card out of the fan",
+  shut: { pinch: 0, curl: CURLS.fist },
+  lay: (L) => GRIPS[0]!.lay(L),
+  takesNone: true,
+};
+const gripNo = (G: Grip) => (G === FIST_AT_CARD ? 2 : GRIPS.indexOf(G));
 
 const OPEN_TICKS = 90, SHUT_OVER = 6, SHUT_TICKS = 240, GRACE = 12, AFTER = 60;
 // the carry: from CARRY_FROM ticks after the shut, CARRY_M sideways in CARRY_TICKS, stands CARRY_TICKS, back in CARRY_TICKS
@@ -151,7 +173,7 @@ const easeBoth = (u: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.
 /** How far along the carry the asked wrist is, 0 to 1, `n` ticks after the hand is whole shut. */
 const carried = (n: number): number => (n <= CARRY_FROM ? 0 : n <= CARRY_FROM + CARRY_TICKS ? easeBoth((n - CARRY_FROM) / CARRY_TICKS) : n <= CARRY_FROM + 2 * CARRY_TICKS ? 1 : 1 - easeBoth((n - CARRY_FROM - 2 * CARRY_TICKS) / CARRY_TICKS));
 interface How { shutOver?: number; carry?: boolean }
-interface Run { falls: string[]; tookAt: number; letAt: number; longest: number; pinchOpen: [number, number]; pinchShut: [number, number]; fistOpen: [number, number]; fistShut: [number, number]; indexOut: number; dropped: number; takenOpen: number }
+interface Run { falls: string[]; tookAt: number; letAt: number; longest: number; pinchOpen: [number, number]; pinchShut: [number, number]; fistOpen: [number, number]; fistShut: [number, number]; indexOut: number; dropped: number; takenOpen: number; held: [number, number, number] }
 const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run => {
   const shutOver = how.shutOver ?? SHUT_OVER;
   const bench = handsBench({ seed: 6208 });
@@ -167,7 +189,8 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run
   const left = restPose("left", config);
   const laid = G.lay(L);
   // (the first build's cells draw as they did; a drift, a one-tick shut and a carry each draw apart)
-  const g = rng(seed * 7919 + LENGTHS.indexOf(L) * 101 + (N.tau ? 4 + DRIFTS.indexOf(N) : NOISES.indexOf(N)) * 11 + GRIPS.indexOf(G) + (how.shutOver !== undefined ? 1000003 : 0) + (how.carry ? 2000003 : 0));
+  // (the third build's cells, a grown length or the fist at the card, draw apart again)
+  const g = rng(seed * 7919 + ALL_LENGTHS.indexOf(L) * 101 + (N.tau ? 4 + DRIFTS.indexOf(N) : NOISES.indexOf(N)) * 11 + gripNo(G) + (how.shutOver !== undefined ? 1000003 : 0) + (how.carry ? 2000003 : 0) + (GROWN.includes(L) || G === FIST_AT_CARD ? 3000017 : 0));
   const noisy = noiseOf(N, g, bench.engine.ctx.clock.tickHz);
   let along = 0;
   const wristNow = (): Pose => ({ p: [laid.wrist.p[0] + along * CARRY_M, laid.wrist.p[1], laid.wrist.p[2]], q: laid.wrist.q });
@@ -180,7 +203,7 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run
   const held = () => bench.world.hands.right.holds === THING_ID;
   const span = (): [number, number] => [Infinity, -Infinity];
   const see = (s: [number, number], v: number) => { s[0] = Math.min(s[0], v); s[1] = Math.max(s[1], v); };
-  const r: Run = { falls: [], tookAt: -1, letAt: -1, longest: 0, pinchOpen: span(), pinchShut: span(), fistOpen: span(), fistShut: span(), indexOut: NaN, dropped: 0, takenOpen: 0 };
+  const r: Run = { falls: [], tookAt: -1, letAt: -1, longest: 0, pinchOpen: span(), pinchShut: span(), fistOpen: span(), fistShut: span(), indexOut: NaN, dropped: 0, takenOpen: 0, held: [0, 0, 0] };
   let tick = 0;
   for (; tick < 40; tick++) hands.step?.(bench.world, inputs(tick, 0), tick, bench.engine.ctx);
   thing = laid.thing;
@@ -188,7 +211,7 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run
   for (let i = 0; i < OPEN_TICKS; i++, tick++) {
     hands.step?.(bench.world, inputs(tick, 0), tick, bench.engine.ctx);
     see(r.pinchOpen, last.pinch); see(r.fistOpen, fistOf(last.curl));
-    if (held()) r.takenOpen++;
+    if (held()) { r.takenOpen++; r.held[0]++; }
   }
   // shut over `shutOver` ticks, then shut; `tookAt` is the tick of the closing on which the thing is first held
   let stretch = 0;
@@ -205,6 +228,7 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run
       r.indexOut = Math.hypot(tip[0] - palm[0], tip[1] - palm[1], tip[2] - palm[2]);
     }
     if (r.tookAt < 0 && held()) r.tookAt = i;
+    if (held()) r.held[1]++;
     if (r.tookAt >= 0 && i > shutOver && !held()) { r.dropped++; stretch++; r.longest = Math.max(r.longest, stretch); } else stretch = 0;
   }
   along = 0;
@@ -215,8 +239,14 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run
     hands.step?.(bench.world, inputs(tick, 1 - Math.min(1, i / SHUT_OVER)), tick, bench.engine.ctx);
     if (heldAtOpening && r.letAt < 0 && !held()) r.letAt = i - SHUT_OVER;
     if (i > SHUT_OVER + GRACE && held()) r.takenOpen++;
+    if (held()) r.held[2]++;
   }
   hands.dispose();
+  if (G.takesNone) {
+    // F5: the thing is held on any tick (the three stretches named apart: open before, from the shut, on and after the opening)
+    if (r.held[0] + r.held[1] + r.held[2] > 0) r.falls.push(`F5 the card held: ${r.held[0]} ticks open before, ${r.held[1]} of ${shutOver + SHUT_TICKS} ticks from the shut${r.tookAt >= 0 ? ` (first on tick ${r.tookAt} of the closing)` : ""}, ${r.held[2]} ticks on and after the opening`);
+    return r;
+  }
   if (r.tookAt < 0 || r.tookAt > shutOver + GRACE) r.falls.push(r.tookAt < 0 ? "F1 not taken" : `F1 taken late, tick ${r.tookAt - shutOver} after shut`);
   if (r.dropped > 0) r.falls.push(`F2 dropped, ${r.dropped} of ${SHUT_TICKS} ticks, longest stretch ${r.longest}`);
   if (r.takenOpen > 0) r.falls.push(`F3 taken open, ${r.takenOpen} ticks`);
@@ -238,6 +268,7 @@ const cell = (L: Lengths, N: Noise, G: Grip, how: How = {}): string[] => {
 };
 const over = (Ls: Lengths[], Ns: Noise[], how: How = {}, Gs: Grip[] = GRIPS): string[] => Ls.flatMap((L) => Ns.flatMap((N) => Gs.flatMap((G) => cell(L, N, G, how))));
 const [L0, L1, L2, L3] = LENGTHS as [Lengths, Lengths, Lengths, Lengths];
+const [L4, L5, L6] = GROWN as [Lengths, Lengths, Lengths];
 const [N0, N1, N2, N3] = NOISES as [Noise, Noise, Noise, Noise];
 const [D1, D2, D3] = DRIFTS as [Noise, Noise, Noise];
 
@@ -275,5 +306,23 @@ describe("a tracked hand that is not the model's hand: other bone lengths, and n
   });
   it("(TM10) an error that drifts at the figures STATED for a headset, 11 mm and 9.6 degrees, the hand still", () => {
     expect(over(LENGTHS, [D3])).toEqual([]);
+  });
+  // ---- the third build ----
+  it("(TM11) grown lengths alone, every bone x 1.17, x 1.24, x 1.33, no noise: both grips, shut over 6 ticks", () => {
+    expect(over(GROWN, [N0])).toEqual([]);
+  });
+  for (const L of [L4, L5, L6])
+    it(`(TM12) grown lengths with noise, ${L.name}: 1 mm and 1 degree, 3 mm and 3 degrees, four seeds`, () => {
+      expect(over([L], [N1, N2])).toEqual([]);
+    });
+  it("(TM13) a WHOLE FIST at the card out of the fan, shut in ONE tick, no noise, the seven lengths: the card is taken on no tick", () => {
+    expect(over(ALL_LENGTHS, [N0], { shutOver: 1 }, [FIST_AT_CARD])).toEqual([]);
+  });
+  for (const L of [L4, L5, L6])
+    it(`(TM14) the figures STATED for a headset laid on white, 11 mm and 9.6 degrees, ${L.name}, four seeds`, () => {
+      expect(over([L], [N3])).toEqual([]);
+    });
+  it("(TM15) grown lengths shut in ONE tick, no noise: both grips", () => {
+    expect(over(GROWN, [N0], { shutOver: 1 })).toEqual([]);
   });
 });
