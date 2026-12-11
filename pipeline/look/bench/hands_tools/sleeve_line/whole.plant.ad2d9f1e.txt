@@ -1,0 +1,5 @@
+CONTROL seed 1987: 9300 ticks; things read (not flat, on the table, in neither hand): 20: ashtray, beer_case, bottle_opener, cigar_box, cigar_cutter, dice.0, dice.1, glass.Donnie, glass.Sal, glass.Vince, glass.You, keys, lighter, peanut_bowl, planted.control, roll.Donnie.0, roll.Sal.0, roll.Vince.0, roll.You.0, whiskey_bottle
+CONTROL planted: planted.control on the right arm's line, 100.00 mm from the wrist, radius 10.00 mm, top 20.00 mm over the line's point; laid on 111 ticks: 1000 to 1099, 4000 to 4009, 7777
+CONTROL right planted.control: the line inside its outline under its top on 111 ticks in 3 runs (ticks 1000 to 7777, the longest run 100 ticks); under the top 22.12 mm at the least, 23.01 mm at the most (tick 4007); found on: 1000 to 1099, 4000 to 4009, 7777
+CONTROL FOUND AGAINST PLANTED (right arm): planted 111 ticks, found 111; planted and not found 0: none; found and not planted 0: none
+CONTROL OTHER PAIRS with the line inside on any tick: 0
