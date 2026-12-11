@@ -1,0 +1,23 @@
+C. the fit: hollowFloor.film [0.062, 0.018, 0.025]; hollowGain 0.3; colourGain 1.0; texel (linear) [0.9473, 0.9131, 0.8148] from the report's pick
+C. the report: hollowGain 0.3; hollowFloor {"linear": [0.062, 0.018, 0.025], "pointsRaised": 241}
+C. the floor as a point colour (floor times colourGain over the texel): [0.0654, 0.0197, 0.0307]
+A. hollow points 322; at the floor on all three channels 159; on one or two 82; on none 81; under the floor on any channel by more than the rounding: 0
+A. the floor as drawn before any light (point colour times the texel, linear): [0.062, 0.018, 0.025]; as sRGB codes [70, 36, 44]; Lum 44.2
+A. least point 12177: part 5; 4 px, 4 dark; lit Lum 9.1 to 15.9 (middle 12.3); 0.8 to 1.7 mm behind the corner; colour over the floor by channel [1.0, 1.0, 1.0]; at the floor on 3 of 3 channels; its normal to oneLight's way 0 degrees
+A. least point 12224: part 5; 8 px, 7 dark; lit Lum 7.5 to 42.5 (middle 14.6); -1.0 to 0.5 mm behind the corner; colour over the floor by channel [1.0, 1.0, 1.0]; at the floor on 3 of 3 channels; its normal to oneLight's way 0 degrees
+A. least point 12273: part 5; 27 px, 27 dark; lit Lum 20.3 to 24.5 (middle 24.3); 23.3 to 26.6 mm behind the corner; colour over the floor by channel [1.0, 1.0, 1.0]; at the floor on 3 of 3 channels; its normal to oneLight's way 0 degrees
+A. least point 12201: part 5; 8 px, 7 dark; lit Lum 15.6 to 88.2 (middle 24.9); 3.5 to 4.3 mm behind the corner; colour over the floor by channel [1.0, 1.0, 1.0]; at the floor on 3 of 3 channels; its normal to oneLight's way 0 degrees
+A. least point 12296: part 5; 8 px, 8 dark; lit Lum 26.4 to 26.6 (middle 26.6); 27.6 to 29.1 mm behind the corner; colour over the floor by channel [1.0, 1.0, 1.0]; at the floor on 3 of 3 channels; its normal to oneLight's way 0 degrees
+A. least point 12297: part 5; 14 px, 12 dark; lit Lum 25.6 to 101.8 (middle 26.7); 27.7 to 29.4 mm behind the corner; colour over the floor by channel [1.0, 1.0, 1.0]; at the floor on 3 of 3 channels; its normal to oneLight's way 0 degrees
+A. dark px in the six groups: 65 (row 15 prints 38 and 27, 65)
+B. the peak's dark inside, c112's print: median as lit [57, 19, 17], Lum 26.9; the readers' number on the copy's inside [56, 18, 17], Lum 26.0
+B. ESTIMATE by a plain sRGB curve, grey for grey; the tone grade is not read:
+B.   the box's least px, Lum 7.5: to reach 40 its colour takes a factor 9.32; the floor would stand [0.578, 0.168, 0.233]; the peak's median would read [166, 70, 65], Lum 89.8 (the dark cut is 70)
+B.   the near wall, right, middle, Lum 12.3: to reach 40 its colour takes a factor 5.61; the floor would stand [0.348, 0.101, 0.14]; the peak's median would read [132, 54, 50], Lum 70.0 (the dark cut is 70)
+B.   the near wall, left, least, Lum 15.6: to reach 40 its colour takes a factor 4.23; the floor would stand [0.262, 0.076, 0.106]; the peak's median would read [115, 46, 43], Lum 60.7 (the dark cut is 70)
+B.   the far wall, least, Lum 20.3: to reach 40 its colour takes a factor 2.97; the floor would stand [0.184, 0.053, 0.074]; the peak's median would read [98, 38, 35], Lum 50.4 (the dark cut is 70)
+B.   the far wall, middle, Lum 24.3: to reach 40 its colour takes a factor 2.28; the floor would stand [0.141, 0.041, 0.057]; the peak's median would read [86, 33, 30], Lum 43.7 (the dark cut is 70)
+B.   the far wall, most of the dark, Lum 26.7: to reach 40 its colour takes a factor 1.97; the floor would stand [0.122, 0.035, 0.049]; the peak's median would read [80, 30, 27], Lum 40.3 (the dark cut is 70)
+B. ESTIMATE: the peak's median stays under the dark cut of 70 up to a factor of 5.61; a hold px must read Lum 12.3 or more now to reach 40 by that factor
+C. hollowGain multiplies a hollow point's own colour before the floor is laid; a point at the floor moves with the gain only once its own colour times the new gain stands over the floor. The own colours under the floor are not in the built file.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

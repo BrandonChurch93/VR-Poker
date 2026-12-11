@@ -1,0 +1,15 @@
+c112s: words and forecast, written before the run. A read at rest for B6362 (5), no draw, no trial, no src line.
+c112r read: all six least points of row 15's 65 dark px stand at the floor's colour on all three channels and hold a
+normal straight along oneLight's way; yet the near wall's px read Lum 7.5 to 16 and the far wall's 20 to 27. This
+read asks whether the other points of those px' triangles tell it: their part, their colour over the floor, and the
+angle of their normal with oneLight's way.
+Result of c112r against its forecast: R1, R2, R4, R5, R6, R7 held; R3 MISSED (159 points at the floor on all three
+channels, I said 200 to 260; 241 on any channel, as the report says).
+FORECAST
+S1. Each of the near wall's three least points has in its triangles at least one point whose normal stands over 30
+    degrees off oneLight's way.
+S2. The far wall's triangles hold no point over 5 degrees off.
+S3. Of all the points of these triangles at least 8 in 10 stand at the floor on all three channels.
+What the read cannot say: the top lamp's shadow, the head's normal picture on these px, the lit Lum under any change.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the
+box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
