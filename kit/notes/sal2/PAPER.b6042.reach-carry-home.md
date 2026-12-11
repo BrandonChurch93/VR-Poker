@@ -1862,6 +1862,208 @@ UNKNOWN by name: the same on film (the floors are from rough; film night 7 read 
 32); other nights; whether any row reads the wrist's or the shoulder's whole step in the keys' part (not looked for here); what the
 mended join reads.
 
+## 35. B6220 (3): THE ARM'S SKIN AGAINST THE TABLE'S DRAWN RAIL AND SLAB, AND THE SEAT'S EYE. Read on scratch in memory (written 6:45 AM MT Dec 11). Nothing drawn, no pose changed, no row written or turned, nothing named
+
+Words and forecast pushed before the run: be9edd34 and b418f3f7 (kit/notes/sal2/WORDS.b6220-3-skin-in-drawn-table.md).
+MEASURED: `PL_SEED=<n> PL_TIER=<tier> npx vitest run tests/zz.b6220.s.test.ts --project unit` on the join as it stands
+(6a6963ec + keysend.ts of 7ed25e2f in the working tree alone, put back), 5 runs, one at a time, each exit 0, 1 test passed;
+disk 1,627 MB before and after each, each run's low 1,613. The test, logs and prints stood in /dev/shm; the tables of this
+section (about 20 KB) in /tmp. Prints: kit/notes/sal2/prints/b6220/s/.
+
+### 35.0 MISSES FIRST (my forecast against the read)
+1. THE EYE (forecast 7). I said "table first" for 60 to 100 per cent of the inside points at the second span's worst age.
+   READ: 13 of 99, 14 of 98, 13 of 96, 13 of 99 on rough nights 3, 7, 11, 12 and 21 of 235 on film night 7 (9 to 14 per cent).
+   The eye meets HIS OWN RIGHT HAND first on 79 to 82 of them on rough and 208 on film. On the way in I said 50 to 100 per
+   cent: night 7 has 0 of 6 and film 6 of 124 (his fingers first); nights 3 and 12 have 4 of 4 and 6 of 6 (the table first).
+2. THE EYE, "the point itself for none": true at every worst age; but film night 7 at age 48 has 1 inside point bare to the eye.
+3. COUNTS (forecast 1). I said no fewer inside than my old count under the felt's top. READ at ages 44 and 48: 25 and 50
+   (old 26, 53) on night 3; 21, 52 (23, 54) on night 7; 11, 37 (12, 42) on night 11; 25, 51 (26, 54) on night 12; film age 48:
+   163 (168). The points left out stand under the felt's height but outside the slab, under the rail's lip.
+4. FILM'S WORST AGE (forecast 2). I said age 44 with 220 to 500. READ: age 56 with 235; age 44 has 210.
+5. THE WAY IN (forecast 4): night 3 has 1 point inside at age 16 (5.5 mm), an age I did not name.
+INSIDE THEIR WORDS: the old counts reproduce on every age of every run; ages 44 to 60 have points inside on all five runs, the
+rough worst age 56 with 96 to 99; ages 36 and 40: 0 to 2 rough, 2 and 9 film; ages 20 to 32, 64, 68: 0 on every run; night 11's
+way in: 0; the deepest points (35.2); 5 exits 0; lows 1,613.
+
+### 35.1 What was read as "the table's rail and slab as the scene holds them"
+In a browser the table is the file public/models/table/table.<tier>.glb, added to the room with no turn or shift (draw.ts
+1018 to 1022 and 1186 at 6a6963ec: STATED by those lines; the tape alone is lifted, and the tape is not one of the three).
+MEASURED from the file as parsed: "tablerail" 599.3 to 600.0 mm out, 700.0 to 752.0 high (rough 1,536 faces, film 6,144);
+"tabletable" (the slab) to 593.0 out, 0 to 732.0 high; "tablefelt" to 520.0 out, 738.8 to 740.0 high; each drawn on both
+sides. None is a closed body by itself (open edges: rail 128/256, slab 208/384, felt 64/128, rough/film), so INSIDE = a face
+of the three straight above the point AND a face of the three straight outward from the table's middle.
+The eye: seatEyes(config) = (0, 1200, 900) mm. The eye's first thing is read among all 8 meshes of the table's file and the
+man's own meshes as posed, each with the sides its own material draws (rough: 7 meshes, front alone; film: 17, the
+body's ten both sides, the head's seven front alone). NOT IN THE READ: the other men, the things on the table (the
+keys in his hand among them), light.
+
+### 35.2 Each span's worst age (the most points inside), by run
+| run | span | worst age | inside | deepest mm | EYE first: table | his right hand | his right arm | other of him | the point bare | EDGE n | edge: table / hand / arm / other / bare |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| rough 3 | way in | 12 | 4 | 13.1 (span's deepest 13.1 at age 12) | 4 | 0 | 0 | 0 | 0 | 2 | 0 / 2 / 0 / 0 / 0 |
+| rough 3 | 36 to 60 | 56 | 99 | 20.9 (span's deepest 22.4 at age 52) | 13 | 82 | 4 | 0 | 0 | 19 | 0 / 15 / 4 / 0 / 0 |
+| rough 7 | way in | 8 | 6 | 16.3 (span's deepest 22.1 at age 4) | 0 | 6 | 0 | 0 | 0 | 0 | 0 / 0 / 0 / 0 / 0 |
+| rough 7 | 36 to 60 | 56 | 98 | 22.5 (span's deepest 22.5 at age 56) | 14 | 81 | 3 | 0 | 0 | 21 | 0 / 17 / 4 / 0 / 0 |
+| rough 11 | way in | none | 0 | - | - | - | - | - | - | - | - |
+| rough 11 | 36 to 60 | 56 | 96 | 20.7 (span's deepest 22.8 at age 52) | 13 | 79 | 4 | 0 | 0 | 19 | 0 / 15 / 4 / 0 / 0 |
+| rough 12 | way in | 12 | 6 | 21.4 (span's deepest 21.4 at age 12) | 6 | 0 | 0 | 0 | 0 | 0 | 0 / 0 / 0 / 0 / 0 |
+| rough 12 | 36 to 60 | 56 | 99 | 21.1 (span's deepest 22.1 at age 52) | 13 | 82 | 4 | 0 | 0 | 19 | 0 / 15 / 4 / 0 / 0 |
+| film 7 | way in | 8 | 124 | 22.6 (span's deepest 22.7 at age 4) | 6 | 112 | 6 | 0 | 0 | 23 | 0 / 21 / 1 / 0 / 1 |
+| film 7 | 36 to 60 | 56 | 235 | 23.4 (span's deepest 25.7 at age 44) | 21 | 208 | 6 | 0 | 0 | 48 | 2 / 41 / 3 / 0 / 2 |
+
+Whole span, every age summed (point-ages):
+
+| run | span | inside | table first | hand first | arm first | other of him | bare | edge: table / hand / arm / other / bare |
+|---|---|---|---|---|---|---|---|---|
+| rough 3 | way in | 5 | 4 | 1 | 0 | 0 | 0 | 0 / 3 / 0 / 0 / 0 |
+| rough 3 | 36 to 60 | 347 | 19 | 318 | 9 | 1 | 0 | 0 / 88 / 9 / 1 / 0 |
+| rough 7 | way in | 10 | 0 | 10 | 0 | 0 | 0 | 0 / 2 / 0 / 0 / 0 |
+| rough 7 | 36 to 60 | 342 | 17 | 312 | 13 | 0 | 0 | 2 / 100 / 4 / 0 / 0 |
+| rough 11 | 36 to 60 | 311 | 20 | 281 | 9 | 1 | 0 | 1 / 85 / 8 / 0 / 0 |
+| rough 12 | way in | 6 | 6 | 0 | 0 | 0 | 0 | 0 / 0 / 0 / 0 / 0 |
+| rough 12 | 36 to 60 | 347 | 19 | 318 | 9 | 1 | 0 | 1 / 88 / 8 / 1 / 0 |
+| film 7 | way in | 200 | 13 | 180 | 7 | 0 | 0 | 1 / 47 / 3 / 0 / 1 |
+| film 7 | 36 to 60 | 1024 | 83 | 861 | 60 | 19 | 1 | 18 / 299 / 10 / 10 / 11 |
+
+"his right hand" = a face of sal_body whose bone is hand_R or a finger of the right hand; "his right arm" = forearm_R or
+upper_arm_R (the sleeve, the shirt); "other of him" = the jacket's chest or spine. EDGE = arm skin NOT inside, within 5 mm of
+a face of the three (where the arm goes in): no forecast was made of it.
+The deepest point by the nearest face: 22.4, 22.5, 22.8, 22.1 mm on rough (ages 52, 56, 52, 52), 25.7 on film (age 44); on the
+way in 13.1, 22.1, none, 21.4 and 22.7. Under the face above it: to 36.8, 34.4, 36.6, 33.2 mm rough and 48.4 film.
+The deepest points of ages 44 to 60 stand 491 to 576 mm out (the way in's: 551 to 585): the rail's ring and the slab's rim
+under it. On film the sleeve's cuff buttons are among them: 127 of their 162 points inside at age 52, all 162 at ages 56 and 60.
+
+### 35.3 The answer to B6220 (3), as read
+- Count over 0: YES, on all five runs at ages 44 to 60 (rough 11 to 99 by age, film 163 to 235), and on the way in on nights 3,
+  7, 12 (4 to 6 points) and film (66, 124, 10 at ages 4, 8, 16); night 11's way in has none.
+- "The rail before those points or the arm before the rail": NEITHER as I had it. At ages 36 to 60 the eye's line to the points
+  meets his own right HAND first (the hand reaches toward the seat and stands between): 281 to 318 of 311 to 347 point-ages on
+  rough (90 to 92 per cent), 861 of 1,024 on film (84 per cent); the table first on 17 to 20 (rough) and 83 (film); his arm
+  first on 9 to 13 and 60. One point-age of film (age 48) is bare.
+- On the way in the eye has the table first on nights 3 and 12 (age 12: every point) and his fingers first on night 7 and film.
+- THE EDGE (where the arm goes into the table): 11 to 28 points by age on rough at ages 44 to 60, 47 to 69 on film; the hand is
+  first before all but 0 to 4 of them on rough; on film 11 point-ages of the edge are bare to the eye (ages 44 to 60: 1, 2, 4,
+  2, 2) and 18 have the table first.
+UNKNOWN: what the eye SEES (this read draws nothing; a line that meets the hand first says the POINT is behind the hand, not
+that the place where the arm goes in is hidden at every pixel); the keys and the other men on the eye's lines; other nights.
+
+### 35.4 Per age, every run
+
+### rough night 3
+
+| age | inside | old count | deepest mm (from) | out mm | most under face above | by mesh | EYE first, inside points | EDGE n | EYE first, edge points |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 4 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 8 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 12 | 4 | 4 | 13.1 (tablerail) | 585.4 | 36.8 | sal_jacket 4 | TABLE tablerail 2; TABLE tablefelt 2 [48.1-87.9 mm before] | 2 | sal_body/ring_3_R 1; sal_body/little_3_R 1 [361.6-419.1 mm before] |
+| 16 | 1 | 0 | 5.5 (tablerail) | 554.8 | 5.5 | sal_jacket 1 | sal_body/ring_1_R 1 [403.8-403.8 mm before] | 1 | sal_body/ring_1_R 1 [372.3-372.3 mm before] |
+| 20 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 24 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 28 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 32 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 36 | 0 | 0 | - | - | 0.0 | none | none | 1 | sal_jacket/forearm_R 1 [140.6-140.6 mm before] |
+| 40 | 2 | 0 | 0.2 (tablerail) | 530.1 | 0.2 | sal_jacket 2 | sal_body/hand_R 2 [253.0-286.0 mm before] | 1 | sal_body/hand_R 1 [274.7-274.7 mm before] |
+| 44 | 25 | 26 | 13.2 (tabletable) | 523.7 | 31.0 | sal_jacket 7 sal_body 18 | sal_body/hand_R 24; sal_jacket/chest 1 [86.3-313.4 mm before] | 19 | sal_body/hand_R 18; sal_jacket/chest 1 [87.6-215.3 mm before] |
+| 48 | 50 | 53 | 17.6 (tabletable) | 558.6 | 31.1 | sal_jacket 3 sal_body 47 | sal_body/hand_R 50 [170.8-261.7 mm before] | 25 | sal_body/hand_R 25 [153.9-292.5 mm before] |
+| 52 | 80 | 60 | 22.4 (tabletable) | 563.2 | 24.0 | sal_jacket 2 sal_body 78 | sal_body/hand_R 71; TABLE tablerail 6; sal_jacket/forearm_R 3 [41.4-210.4 mm before] | 19 | sal_body/hand_R 16; sal_body/forearm_R 3 [49.8-193.8 mm before] |
+| 56 | 99 | 78 | 20.9 (tablerail) | 573.0 | 21.7 | sal_jacket 4 sal_body 95 | sal_body/hand_R 82; TABLE tablerail 13; sal_jacket/forearm_R 4 [36.6-210.4 mm before] | 19 | sal_body/hand_R 15; sal_jacket/forearm_R 4 [7.2-195.7 mm before] |
+| 60 | 91 | 51 | 14.9 (tablerail) | 571.2 | 16.1 | sal_jacket 2 sal_body 89 | sal_body/hand_R 89; sal_jacket/forearm_R 2 [46.4-210.8 mm before] | 14 | sal_body/hand_R 13; sal_jacket/forearm_R 1 [51.3-199.9 mm before] |
+| 64 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 68 | 0 | 0 | - | - | - | - | - | 0 | - |
+
+### rough night 7
+
+| age | inside | old count | deepest mm (from) | out mm | most under face above | by mesh | EYE first, inside points | EDGE n | EYE first, edge points |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 4 | 4 | 4 | 22.1 (tablerail) | 561.1 | 26.1 | sal_jacket 4 | sal_body/ring_3_R 3; sal_body/little_2_R 1 [303.5-364.3 mm before] | 0 | none |
+| 8 | 6 | 4 | 16.3 (tabletable) | 550.6 | 33.9 | sal_jacket 6 | sal_body/ring_3_R 3; sal_body/ring_2_R 1; sal_body/middle_2_R 1; sal_body/middle_3_R 1 [374.5-418.6 mm before] | 0 | none |
+| 12 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 16 | 0 | 0 | - | - | 0.0 | none | none | 2 | sal_body/ring_1_R 2 [353.3-377.1 mm before] |
+| 20 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 24 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 28 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 32 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 36 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 40 | 0 | 0 | - | - | 0.0 | none | none | 2 | sal_body/hand_R 2 [296.3-312.7 mm before] |
+| 44 | 21 | 23 | 21.1 (tabletable) | 515.7 | 27.3 | sal_jacket 7 sal_body 14 | sal_body/hand_R 20; sal_jacket/forearm_R 1 [201.6-312.5 mm before] | 17 | sal_body/hand_R 16; TABLE tablefelt 1 [110.1-213.0 mm before] |
+| 48 | 52 | 54 | 13.0 (tabletable) | 554.5 | 34.4 | sal_jacket 3 sal_body 49 | sal_body/hand_R 52 [169.3-260.8 mm before] | 26 | sal_body/hand_R 25; TABLE tablefelt 1 [124.7-295.2 mm before] |
+| 52 | 79 | 72 | 22.0 (tablerail) | 563.5 | 25.8 | sal_jacket 2 sal_body 77 | sal_body/hand_R 70; sal_jacket/forearm_R 6; TABLE tablerail 3 [41.7-210.1 mm before] | 23 | sal_body/hand_R 23 [142.0-196.3 mm before] |
+| 56 | 98 | 78 | 22.5 (tablerail) | 571.9 | 23.7 | sal_jacket 3 sal_body 95 | sal_body/hand_R 81; TABLE tablerail 14; sal_jacket/forearm_R 3 [36.6-210.2 mm before] | 21 | sal_body/hand_R 17; sal_jacket/forearm_R 4 [6.5-198.2 mm before] |
+| 60 | 92 | 53 | 16.2 (tablerail) | 569.9 | 18.0 | sal_jacket 2 sal_body 90 | sal_body/hand_R 89; sal_jacket/forearm_R 3 [43.5-209.6 mm before] | 17 | sal_body/hand_R 17 [108.8-200.1 mm before] |
+| 64 | 0 | 0 | - | - | 0.0 | none | none | 6 | sal_body/little_2_R 3; sal_body/little_1_R 3 [195.1-202.9 mm before] |
+| 68 | 0 | 0 | - | - | - | - | - | 0 | - |
+
+### rough night 11
+
+| age | inside | old count | deepest mm (from) | out mm | most under face above | by mesh | EYE first, inside points | EDGE n | EYE first, edge points |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 4 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 8 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 12 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 16 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 20 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 24 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 28 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 32 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 36 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 40 | 0 | 0 | - | - | 0.0 | none | none | 1 | sal_body/hand_R 1 [318.6-318.6 mm before] |
+| 44 | 11 | 12 | 19.4 (tabletable) | 514.0 | 36.6 | sal_jacket 8 sal_body 3 | sal_body/hand_R 9; TABLE tablefelt 1; sal_jacket/chest 1 [98.8-314.6 mm before] | 20 | sal_body/hand_R 20 [203.2-214.3 mm before] |
+| 48 | 37 | 42 | 17.0 (tabletable) | 555.1 | 30.1 | sal_jacket 2 sal_body 35 | sal_body/hand_R 37 [168.8-261.0 mm before] | 21 | sal_body/hand_R 20; TABLE tablefelt 1 [110.6-291.2 mm before] |
+| 52 | 76 | 51 | 22.8 (tabletable) | 561.8 | 22.9 | sal_jacket 2 sal_body 74 | sal_body/hand_R 67; TABLE tablerail 6; sal_jacket/forearm_R 3 [39.5-210.8 mm before] | 22 | sal_body/hand_R 19; sal_body/forearm_R 3 [49.1-195.3 mm before] |
+| 56 | 96 | 70 | 20.7 (tablerail) | 575.9 | 21.5 | sal_jacket 2 sal_body 94 | sal_body/hand_R 79; TABLE tablerail 13; sal_jacket/forearm_R 4 [35.6-210.6 mm before] | 19 | sal_body/hand_R 15; sal_jacket/forearm_R 4 [7.1-196.6 mm before] |
+| 60 | 91 | 51 | 14.8 (tablerail) | 571.0 | 16.1 | sal_jacket 2 sal_body 89 | sal_body/hand_R 89; sal_jacket/forearm_R 2 [46.0-210.7 mm before] | 11 | sal_body/hand_R 10; sal_jacket/forearm_R 1 [51.3-199.9 mm before] |
+| 64 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 68 | 0 | 0 | - | - | - | - | - | 0 | - |
+
+### rough night 12
+
+| age | inside | old count | deepest mm (from) | out mm | most under face above | by mesh | EYE first, inside points | EDGE n | EYE first, edge points |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 4 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 8 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 12 | 6 | 5 | 21.4 (tablerail) | 561.7 | 33.2 | sal_jacket 6 | TABLE tablerail 4; TABLE tablefelt 2 [25.0-71.7 mm before] | 0 | none |
+| 16 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 20 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 24 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 28 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 32 | 0 | 0 | - | - | 0.0 | none | none | 1 | sal_body/hand_R 1 [243.3-243.3 mm before] |
+| 36 | 0 | 0 | - | - | 0.0 | none | none | 1 | sal_body/hand_R 1 [276.1-276.1 mm before] |
+| 40 | 1 | 0 | 0.8 (tablerail) | 548.2 | 0.8 | sal_jacket 1 | sal_body/hand_R 1 [289.8-289.8 mm before] | 1 | sal_body/hand_R 1 [307.8-307.8 mm before] |
+| 44 | 25 | 26 | 19.6 (tabletable) | 517.3 | 23.3 | sal_jacket 7 sal_body 18 | sal_body/hand_R 24; sal_jacket/chest 1 [102.0-313.5 mm before] | 19 | sal_body/hand_R 18; sal_jacket/chest 1 [101.2-213.1 mm before] |
+| 48 | 51 | 54 | 15.4 (tabletable) | 556.6 | 32.5 | sal_jacket 3 sal_body 48 | sal_body/hand_R 51 [166.5-260.4 mm before] | 28 | sal_body/hand_R 27; TABLE tablefelt 1 [114.2-289.6 mm before] |
+| 52 | 80 | 60 | 22.1 (tabletable) | 563.1 | 24.2 | sal_jacket 2 sal_body 78 | sal_body/hand_R 71; TABLE tablerail 6; sal_jacket/forearm_R 3 [41.5-210.4 mm before] | 19 | sal_body/hand_R 16; sal_body/forearm_R 3 [49.6-194.2 mm before] |
+| 56 | 99 | 78 | 21.1 (tablerail) | 572.8 | 22.1 | sal_jacket 4 sal_body 95 | sal_body/hand_R 82; TABLE tablerail 13; sal_jacket/forearm_R 4 [36.6-210.3 mm before] | 19 | sal_body/hand_R 15; sal_jacket/forearm_R 4 [7.0-196.2 mm before] |
+| 60 | 91 | 50 | 14.2 (tablerail) | 571.7 | 15.5 | sal_jacket 2 sal_body 89 | sal_body/hand_R 89; sal_jacket/forearm_R 2 [45.7-210.2 mm before] | 11 | sal_body/hand_R 10; sal_jacket/forearm_R 1 [51.2-199.4 mm before] |
+| 64 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 68 | 0 | 0 | - | - | - | - | - | 0 | - |
+
+### film night 7
+
+| age | inside | old count | deepest mm (from) | out mm | most under face above | by mesh | EYE first, inside points | EDGE n | EYE first, edge points |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 4 | 66 | 48 | 22.7 (tablerail) | 563.1 | 36.6 | sal_jacket 66 | sal_body/ring_3_R 29; sal_body/little_2_R 15; sal_body/middle_3_R 8; TABLE tablerail 5; sal_body/little_3_R 3; sal_body/little_1_R 3; TABLE tablefelt 2; sal_body/hand_R 1 [6.0-405.4 mm before] | 6 | sal_body/middle_3_R 3; TABLE tablerail 1; sal_body/hand_R 1; sal_body/little_2_R 1 [38.0-414.0 mm before] |
+| 8 | 124 | 102 | 22.6 (tabletable) | 563.4 | 39.2 | sal_jacket 124 | sal_body/ring_3_R 71; sal_body/middle_3_R 21; sal_body/ring_2_R 17; sal_jacket/forearm_R 6; TABLE tablefelt 6; sal_body/hand_R 1; sal_ring/ring_1_R 1; sal_body/middle_2_R 1 [15.8-429.3 mm before] | 23 | sal_body/ring_2_R 9; sal_body/middle_3_R 5; sal_body/middle_2_R 3; sal_body/little_2_R 2; sal_body/ring_3_R 2; sal_jacket/forearm_R 1; the point itself 1 [103.9-428.4 mm before] |
+| 12 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 16 | 10 | 10 | 2.3 (tablefelt) | 454.9 | 2.3 | sal_jacket 10 | sal_body/middle_2_R 8; sal_body/hand_R 1; sal_jacket/forearm_R 1 [57.6-382.9 mm before] | 23 | sal_body/ring_2_R 10; sal_body/middle_2_R 8; sal_jacket/forearm_R 2; sal_body/ring_1_R 1; sal_body/middle_1_R 1; sal_ring/ring_1_R 1 [27.5-388.3 mm before] |
+| 20 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 24 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 28 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 32 | 0 | 0 | - | - | - | - | - | 0 | - |
+| 36 | 2 | 2 | 0.3 (tablefelt) | 425.7 | 0.3 | sal_jacket 2 | sal_body/hand_R 2 [308.3-313.9 mm before] | 29 | sal_body/hand_R 29 [273.8-319.5 mm before] |
+| 40 | 9 | 0 | 3.8 (tablerail) | 534.9 | 3.8 | sal_jacket 9 | sal_body/hand_R 9 [323.4-336.8 mm before] | 19 | sal_body/hand_R 19 [298.0-334.8 mm before] |
+| 44 | 210 | 203 | 25.7 (tabletable) | 491.4 | 48.4 | sal_buttons 26 sal_jacket 184 | sal_body/hand_R 123; sal_jacket/forearm_R 40; TABLE tablefelt 24; sal_jacket/chest 18; sal_shirt/forearm_R 5 [7.3-364.4 mm before] | 69 | sal_body/hand_R 52; sal_jacket/chest 9; TABLE tablefelt 3; sal_shirt/forearm_R 2; sal_jacket/forearm_R 2; the point itself 1 [1.6-372.3 mm before] |
+| 48 | 163 | 168 | 23.3 (tabletable) | 571.9 | 43.2 | sal_buttons 99 sal_jacket 64 | sal_body/hand_R 141; TABLE tablefelt 11; TABLE tablerail 9; sal_jacket/spine_2 1; the point itself 1 [10.7-302.8 mm before] | 67 | sal_body/hand_R 58; TABLE tablefelt 4; TABLE tablerail 2; the point itself 2; sal_jacket/spine_2 1 [1.8-302.6 mm before] |
+| 52 | 198 | 168 | 22.3 (tablerail) | 560.2 | 27.8 | sal_body 12 sal_buttons 127 sal_jacket 41 sal_shirt 18 | sal_body/hand_R 178; TABLE tablerail 13; sal_jacket/forearm_R 6; sal_body/little_1_R 1 [9.6-239.2 mm before] | 69 | sal_body/hand_R 55; TABLE tablerail 6; sal_body/little_1_R 4; the point itself 4 [58.1-256.0 mm before] |
+| 56 | 235 | 181 | 23.4 (tablerail) | 572.9 | 24.3 | sal_body 9 sal_buttons 162 sal_jacket 39 sal_shirt 25 | sal_body/hand_R 202; TABLE tablerail 21; sal_body/little_1_R 6; sal_jacket/forearm_R 6 [6.3-227.5 mm before] | 48 | sal_body/hand_R 36; sal_body/little_1_R 5; sal_shirt/forearm_R 3; TABLE tablerail 2; the point itself 2 [55.7-237.0 mm before] |
+| 60 | 207 | 116 | 16.6 (tablerail) | 570.2 | 18.1 | sal_buttons 162 sal_jacket 27 sal_shirt 18 | sal_body/hand_R 167; sal_body/little_1_R 32; TABLE tablerail 5; sal_jacket/forearm_R 3 [16.9-216.0 mm before] | 47 | sal_body/hand_R 35; sal_body/little_1_R 6; sal_jacket/forearm_R 3; the point itself 2; TABLE tablerail 1 [15.5-217.0 mm before] |
+| 64 | 0 | 0 | - | - | 0.0 | none | none | 12 | sal_body/little_2_R 6; sal_body/little_1_R 6 [199.8-211.6 mm before] |
+| 68 | 0 | 0 | - | - | - | - | - | 0 | - |
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -1917,3 +2119,8 @@ ADDED Dec 11 (section 34): ROW (h) WHOLE RESTS NOT MET BY NAME: of its 46 steps 
 the way home. RECKONED from measured places: on nights 3 and 11 no way of the elbow between today's ends has every step of the way
 in at 60 or under (floors 66.1 and 77.6); the carry's floor is 55.2 to 57.3 by a straight even way alone. NOT BUILT: PAPER 5 (the
 carry at an even pace; no road, 10 of 14 would stand).
+
+ADDED Dec 11 (section 35): THE ARM'S SKIN UNDER THE FELT'S TOP (found fault, unmended, B6220 (2)) READ AGAINST THE TABLE'S DRAWN
+MESHES: points inside the rail, slab and felt at ages 44 to 60 on all five runs (rough to 99 at age 56, film to 235), deepest
+22.8 mm rough and 25.7 film, and on the way in on nights 3, 7, 12 and film. The seat's eye meets his own right hand first on 84
+to 92 per cent of them at ages 36 to 60. UNKNOWN: what the eye sees (nothing drawn in that read).

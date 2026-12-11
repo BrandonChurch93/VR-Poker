@@ -1,0 +1,29 @@
+S rough seed 11: tablemesh "tablechairs" tris 624 side 2 visible true min -1069.0,0.0,-1069.0 max 1067.0,896.0,1108.0
+S rough seed 11: tablemesh "tablefelt" tris 1216 side 2 visible true min -520.0,738.8,-520.0 max 520.0,740.0,520.0
+S rough seed 11: tablemesh "tablerail" tris 1536 side 2 visible true min -599.3,700.0,-599.5 max 600.0,752.0,599.8
+S rough seed 11: tablemesh "tablerailtape" tris 360 side 2 visible true min -593.4,700.1,-203.1 max -338.1,752.8,474.5
+S rough seed 11: tablemesh "tableside-crate" tris 372 side 2 visible true min -966.0,0.0,617.0 max -432.0,462.0,1014.0
+S rough seed 11: tablemesh "tableside-table" tris 192 side 2 visible true min 469.0,0.0,584.0 max 925.0,740.0,1029.0
+S rough seed 11: tablemesh "tabletable" tris 2440 side 2 visible true min -593.0,0.0,-593.0 max 593.0,732.0,593.0
+S rough seed 11: tablemesh "tablethe-line" tris 2304 side 2 visible true min -162.2,739.9,-162.2 max 162.2,742.1,162.2
+S rough seed 11: manmeshes "head" tris 11709 side 0 vis true | "cigar" tris 520 side 0 vis true | "cigar_3" tris 224 side 0 vis true | "eyeball_L" tris 428 side 0 vis true | "eyeball_R" tris 428 side 0 vis true | "sal_jacket" tris 3071 side 0 vis true | "sal_body" tris 2646 side 0 vis true
+S rough seed 11: armskin "sal_jacket" 151 | "sal_body" 229
+S rough seed 11: eye 0.0,1200.0,900.0 felt 0.74 rail 0.752
+S rough seed 11: age 0 "take the keys" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
+S rough seed 11: age 4 "take the keys" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
+S rough seed 11: age 8 "take the keys" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
+S rough seed 11: age 12 "take the keys" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
+S rough seed 11: age 16 "take the keys" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
+S rough seed 11: age 20 "take the keys" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
+S rough seed 11: age 24 "take the keys" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
+S rough seed 11: age 28 "idle" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
+S rough seed 11: age 32 "idle" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
+S rough seed 11: age 36 "idle" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
+S rough seed 11: age 40 "idle" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none || EYE inside: none || EDGE (not inside, within 5 mm of a face) 1: man:sal_body/hand_R 1 (first thing 318.6 to 318.6 mm before the point)
+S rough seed 11: age 44 "idle" inside 11 underfelt600 12 | deepest 19.4 mm from "tabletable" at -116.0,707.2,-500.8 out 514.0 in "sal_jacket" v2325 | most under the face above 36.6 | by mesh sal_jacket 8 sal_body 3 || EYE inside: man:sal_body/hand_R 9; table:tablefelt 1; man:sal_jacket/chest 1 (first thing 98.8 to 314.6 mm before the point) || EDGE (not inside, within 5 mm of a face) 20: man:sal_body/hand_R 20 (first thing 203.2 to 214.3 mm before the point)
+S rough seed 11: age 48 "idle" inside 37 underfelt600 42 | deepest 17.0 mm from "tabletable" at -107.8,726.3,-544.5 out 555.1 in "sal_jacket" v2504 | most under the face above 30.1 | by mesh sal_jacket 2 sal_body 35 || EYE inside: man:sal_body/hand_R 37 (first thing 168.8 to 261.0 mm before the point) || EDGE (not inside, within 5 mm of a face) 21: man:sal_body/hand_R 20; table:tablefelt 1 (first thing 110.6 to 291.2 mm before the point)
+S rough seed 11: age 52 "idle" inside 76 underfelt600 51 | deepest 22.8 mm from "tabletable" at -134.7,728.8,-545.5 out 561.8 in "sal_body" v1289 | most under the face above 22.9 | by mesh sal_jacket 2 sal_body 74 || EYE inside: man:sal_body/hand_R 67; table:tablerail 6; man:sal_jacket/forearm_R 3 (first thing 39.5 to 210.8 mm before the point) || EDGE (not inside, within 5 mm of a face) 22: man:sal_body/hand_R 19; man:sal_body/forearm_R 3 (first thing 49.1 to 195.3 mm before the point)
+S rough seed 11: age 56 "idle" inside 96 underfelt600 70 | deepest 20.7 mm from "tablerail" at -145.8,728.4,-557.1 out 575.9 in "sal_body" v1285 | most under the face above 21.5 | by mesh sal_jacket 2 sal_body 94 || EYE inside: man:sal_body/hand_R 79; table:tablerail 13; man:sal_jacket/forearm_R 4 (first thing 35.6 to 210.6 mm before the point) || EDGE (not inside, within 5 mm of a face) 19: man:sal_body/hand_R 15; man:sal_jacket/forearm_R 4 (first thing 7.1 to 196.6 mm before the point)
+S rough seed 11: age 60 "idle" inside 91 underfelt600 51 | deepest 14.8 mm from "tablerail" at -145.5,735.6,-552.1 out 571.0 in "sal_body" v1235 | most under the face above 16.1 | by mesh sal_jacket 2 sal_body 89 || EYE inside: man:sal_body/hand_R 89; man:sal_jacket/forearm_R 2 (first thing 46.0 to 210.7 mm before the point) || EDGE (not inside, within 5 mm of a face) 11: man:sal_body/hand_R 10; man:sal_jacket/forearm_R 1 (first thing 51.3 to 199.9 mm before the point)
+S rough seed 11: age 64 "idle" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
+S rough seed 11: age 68 "idle" inside 0 underfelt600 0 | deepest none | most under the face above 0.0 | by mesh none
