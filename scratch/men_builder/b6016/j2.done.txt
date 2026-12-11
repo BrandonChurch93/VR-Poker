@@ -1,0 +1,2 @@
+DISK before men.joinread whole with the four rows: 1835 MB 8:50:21 PM
+whole END 9:06:50 PM:  Tests 8 passed (8); git status 1 lines, disk 1835 MB
