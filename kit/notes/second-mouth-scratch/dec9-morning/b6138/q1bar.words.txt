@@ -1,0 +1,17 @@
+q1bar WORDS BEFORE THE READ (B6138 (4)). Files alone: no draw, no make, no build, no test changed. One short python read of a copy in /tmp.
+
+WHAT. Where the bar's 0.72 at the picture's right came from, and what the copy of F3 that my sheets hold reads in the page's row 3 box.
+The copy: /tmp/don/f3copy.png, its sha256 printed beside the manifest's line for F3. The cut: 1640,440 to 1960,658, the one every sheet of mine holds.
+The approved folder is not opened; only its manifest's line is read by grep.
+
+THE RULE BEFORE THE READ. The page finds the row by the teeth's own outline. The copy holds no outline, so a colour rule finds its row. Five rules are
+read, each named in the tool's head: P the page's own colour rule; C60 and C95 the rule the test's head names; X reader x2's; Z reader z2's.
+Each gives two means: over every px from a column's top to its end (as the page does), and over the rule's own px alone. Ten readings in all.
+- If all ten read at or under 0.72 at the right: "the copy reads at or under the bar".
+- If all ten read over 0.72: "the copy reads over the bar".
+- Otherwise: "it hangs on the rule", with the ten numbers, and I call neither. A reading within 0.02 of the bar is named as at the bar's edge.
+
+FORECAST. The right end: 0.72 to 0.80 over the ten, at least one over 0.72 and at least one within 0.02 of it. So I expect "it hangs on the rule" or
+"over". The left end: 0.80 to 0.90. The row's width on the copy: 150 to 200 columns.
+
+NOT DONE HERE. No word on the bar. No change of the paint key. No look.
