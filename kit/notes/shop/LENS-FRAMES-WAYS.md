@@ -6546,3 +6546,35 @@ FORECASTS, each with its ground:
 - Z6. On the flare's turn 195, of the 14 with the roll tipped: the table's row "hit of whiskey_bottle on roll.Donnie.0" in the step it is tipped or the one before in at least 10; the bottle first tipped before the roll in at least 10; the push's mark on the roll new on or before that tick in 0. Ground: in the 93 it is the bottle in 89 of 89 (section 145); the 14 are just the starts with glass.You tipped, and sections of these notes read a tipped glass.You's own record naming the bottle (the read of glass.You and the bottle: 6 of 6 and 7 of 7). So I forecast glass.You, then the bottle, then the roll. Weak: nothing reads where the set bottle stands from Donnie's things; if the row names glass.You or the thing asked for on the roll, Z6 falls and I say so.
 
 Limits, said before the run. The things on the list alone: the rail, the men's arms and the table's edge are not in Part A. Flat distances; a thing lower or higher than the bottle counts the same. Three turns. To the asking in Part A, to 3 s in Part B.
+
+## 149. What stands near the set bottle, and what tips Donnie's things on the flare's turn 195, as found (3:00 PM MT)
+
+AS FOUND, the fallen forecast first. MEASURED: `npx tsx /tmp/fg/lv/cfg/near195.mts` on 1c6baf8b checked out detached, once, 65 s, exit 0, error stream empty, 564 lines (print /tmp/fg/lv/near195.base.txt), `git status --short` empty after. Words and forecasts stood pushed first (section 148, bf5accd0).
+
+FELL: Z6. I forecast the bottle onto the roll. It is glass.You itself: "hit of glass.You on roll.Donnie.0" in 14 of 14; the bottle never tipped to 3 s in 14 of 14. (Its last third, the push's mark on the roll 0, stood.)
+MET: Z1, Z2 (both controls), Z3, Z4, Z5.
+
+The script's own sums, whole:
+
+```
+SUMN quarters turn 0: 90 starts; at the asking the set bottle: stands asleep where it was set 90; out by turn3's rule in 0; the nearest thing: lighter 90 (50.6 to 50.6 mm outline to outline, flat); starts with a thing under 0 mm: 0 (none); things not as on turn 0, by start: not asked
+SUMN quarters turn 180: 90 starts; at the asking the set bottle: stands asleep where it was set 90; out by turn3's rule in 0; the nearest thing: the thing asked for 90 (52.9 to 52.9 mm outline to outline, flat); starts with a thing under 0 mm: 0 (none); things not as on turn 0, by start: none (none mm)
+SUMN quarters turn 195: 90 starts; at the asking the set bottle: stands asleep where it was set 90; out by turn3's rule in 0; the nearest thing: the thing asked for 90 (52.9 to 52.9 mm outline to outline, flat); starts with a thing under 0 mm: 0 (none); things not as on turn 0, by start: none (none mm)
+SUMN flare turn 0: 90 starts; at the asking the set bottle: stands asleep where it was set 90; out by turn3's rule in 0; the nearest thing: the thing asked for 90 (22.2 to 22.2 mm outline to outline, flat); starts with a thing under 0 mm: 0 (none); things not as on turn 0, by start: not asked
+SUMN flare turn 180: 90 starts; at the asking the set bottle: stands asleep where it was set 90; out by turn3's rule in 90; the nearest thing: dice.N 90 (0.0 to 0.0 mm outline to outline, flat); starts with a thing under 0 mm: 0 (none); things not as on turn 0, by start: dice.N 90 (6.5 to 6.5 mm)
+SUMN flare turn 195: 90 starts; at the asking the set bottle: stands asleep where it was set 90; out by turn3's rule in 0; the nearest thing: dice.N 90 (14.7 to 14.7 mm outline to outline, flat); starts with a thing under 0 mm: 0 (none); things not as on turn 0, by start: none (none mm)
+SUMN flare turn 195, PART B: 90 read; THE CONTROL (B), the roll and the glass first tipped by 3 s in just turn3's seeds: met in 90
+SUMN flare turn 195, roll.Donnie.0: first tipped by 3 s in 14 (ticks 29 to 39); the push's mark on it new on or before that tick in 0; in that step or the one before: the rows that name it: tipped of roll.Donnie.0 on felt 14; hit of glass.You on roll.Donnie.0 14; its own record of a hit: not new 14; another thing's record new and naming it: glass.You 14
+SUMN flare turn 195, glass.Donnie: first tipped by 3 s in 7 (ticks 32 to 44); the push's mark on it new on or before that tick in 0; in that step or the one before: the rows that name it: tipped of glass.Donnie on felt 7; spill of glass.Donnie on felt 7; hit of glass.You on glass.Donnie 7; its own record of a hit: not new 7; another thing's record new and naming it: glass.You 7
+SUMN flare turn 195, where the roll is tipped, which was tipped first: glass.You before the roll, the bottle never 14
+```
+
+From the lines, by `rg`, `sed` and `uniq -c`: as set, before a step, the bottle's round overlaps in the flat: nothing in 90 of 90 on the quarters' three turns and on the flare's turns 0 and 195; a die (dice.N) in 90 of 90 on the flare's turn 180. In the line for seed 1987 that die is dice.1, 6.5 mm from where it lies on turn 0.
+
+What it says.
+- The flare's turn 180 was counted out because the bottle was set into a die and pushed it 6.5 mm. It is not a turn the game was read on.
+- On the flare's turn 195, with the bottle standing, the player's own tipped glass goes into Donnie's roll in 14 and on into his glass in 7, by the table's own rows. Donnie's things have two ways over: the falling bottle (as the game stands, section 145) and the player's tipped glass (the bottle set away).
+- STATED, my reading: as the game stands the bottle stands in the tipped glass's way. Set away, that way is open.
+- NOT READ: what tips glass.You on the flare's turn 195.
+
+No mend, no place. A measure for the lead's ruling.
