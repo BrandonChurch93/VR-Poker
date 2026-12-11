@@ -1,0 +1,2 @@
+DISK before the count of seeds 1, 5, 7, 1988: 1835 MB 8:39:48 PM
+count END 8:49:01 PM:  Tests 5 passed (5); git status 0 lines, HEAD f4ddf42fef7b52a6c8c1ebabd187ef4a0e1f59d1, disk 1835 MB
