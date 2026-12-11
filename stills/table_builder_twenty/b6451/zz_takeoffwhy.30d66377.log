@@ -1,0 +1,149 @@
+HEAD 30d66377acbbd4879fa663bc9d8d7c038e6f0fb4 tracked changes: 0; probe sha256 8a9f890d2501be2a
+START 1:07:53 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_takeoffwhy.test.ts > what is still on the thing when Sal lifts it comes down by a fall and rests clear (B4290) > ZZWHY the row's own run with no ask: all 68 pairs, and the ticks of the keys over the dice and the quarters
+ZZWHY lighter, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY lighter, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (200.0, 70.0) table; least 51.43 mm from dice.1
+ZZWHY lighter, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY lighter, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY whiskey_bottle, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY whiskey_bottle, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (200.0, 30.0) table; least 83.10 mm from dice.1
+ZZWHY whiskey_bottle, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY whiskey_bottle, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY glass, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY glass, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (250.0, 40.0) table; least 90.56 mm from whiskey_bottle
+ZZWHY glass, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY glass, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY beer, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY beer, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (170.0, 60.0) table; least 42.44 mm from dice.1
+ZZWHY beer, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY beer, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY dice, keys: on it at the lift YES; first tick on a way since + 79; a way after the lift true; free ticks 2; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray  <-- the row's ask fails here
+ZZTICK dice, keys: item bought.1 kind die at (170.0, 22.0) top 756.0; item's outline x 162.0 to 178.0, z 14.0 to 30.0, 4 corners; keys' outline at the let-go x 124.1 to 215.9, z -23.9 to 67.9, 16 corners; let go at since + 50; keys' data ["rest","on","place","homeX","homeZ","homeYaw","path","tip","letGo","letGoTries"]
+ZZTICK age 50: keys air, no way at (170.0, 790.0, 22.0) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 30.0 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 51: keys air, no way at (170.0, 788.0, 22.0) vy -0.164; its outline from the item's 0.0 mm; underside over the item's top 28.0 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK   nearest outlines to the keys' at age 51: bought.1 table 0.0 mm (top 756.0); bought.1.2 table 0.0 mm (top 756.0); dice.1 table 72.3 mm (top 756.0); ranking_card table 84.4 mm (top 740.8)
+ZZTICK age 52: keys air, no way at (170.0, 783.2, 22.0) vy -0.327; its outline from the item's 0.0 mm; underside over the item's top 23.2 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 53: keys air, no way at (170.0, 775.7, 22.0) vy -0.490; its outline from the item's 0.0 mm; underside over the item's top 15.7 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 54: keys air, no way at (170.0, 765.5, 22.0) vy -0.654; its outline from the item's 0.0 mm; underside over the item's top 5.5 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 55: keys air, no way, on an edge at (172.5, 760.0, 22.0) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 0.0 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 56: keys air, no way, on an edge at (177.5, 760.0, 22.0) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 0.0 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 57: keys air, no way, on an edge at (182.5, 760.0, 22.0) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 0.0 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 58: keys air, no way, on an edge at (187.5, 760.0, 22.0) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 0.0 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 59: keys air, no way, on an edge at (192.5, 760.0, 22.0) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 0.0 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 60: keys air, no way, on an edge at (197.5, 760.0, 22.0) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 0.0 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK   nearest outlines to the keys' at age 60: bought.1 table 0.0 mm (top 756.0); bought.1.2 table 0.0 mm (top 756.0); stack.Donnie.14 table 64.0 mm (top 788.0); stack.Donnie.12 table 65.1 mm (top 782.0)
+ZZTICK age 61: keys air, no way, on an edge at (202.5, 760.0, 22.0) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 0.0 mm; item table at (170.0, 748.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 62: keys air, no way at (208.2, 758.0, 22.5) vy -0.164; its outline from the item's 0.0 mm; underside over the item's top -2.0 mm; item air at (170.0, 749.2, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 63: keys air, no way at (213.2, 753.2, 22.5) vy -0.327; its outline from the item's 0.0 mm; underside over the item's top -6.8 mm; item air at (170.0, 752.5, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 64: keys air, no way at (218.2, 745.7, 22.5) vy -0.490; its outline from the item's 0.0 mm; underside over the item's top -14.3 mm; item air at (170.0, 757.7, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 65: keys air, no way at (222.7, 744.0, 22.5) vy 0.004; its outline from the item's 0.0 mm; underside over the item's top -16.0 mm; item air at (170.0, 764.4, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 66: keys table, no way at (226.3, 744.0, 22.5) vy 0.000; its outline from the item's 2.4 mm; underside over the item's top -16.0 mm; item air at (170.0, 772.4, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 67: keys table, no way at (228.4, 744.0, 22.5) vy 0.000; its outline from the item's 4.5 mm; underside over the item's top -16.0 mm; item air at (170.0, 781.2, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 68: keys table, no way at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.0, 790.7, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 69: keys table, no way at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.0, 800.5, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 70: keys table, no way at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.0, 810.3, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 71: keys table, no way at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.0, 819.8, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 72: keys table, no way at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.0, 828.6, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 73: keys table, no way, asleep at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.0, 836.6, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 74: keys table, no way, asleep at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.0, 843.3, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 75: keys table, no way, asleep at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.0, 848.5, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 76: keys table, no way, asleep at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.0, 851.8, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 77: keys table, no way, asleep at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.0, 853.0, 22.0); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 78: keys table, no way, asleep at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.0, 853.0, 21.5); letGo true tries 0 rule null owed null lifted null
+ZZTICK age 79: keys air, on a way at (229.0, 744.0, 22.5) vy 0.000; its outline from the item's 5.1 mm; underside over the item's top -16.0 mm; item air at (170.1, 853.0, 20.2); letGo true tries 1 rule "it may not stay where it lay: it lies 0.0 mm from Donnie's card place 4, under 10 mm" owed null lifted 1
+ZZTICK   nearest outlines to the keys' at age 79: bought.1 air 5.1 mm (top 861.0); bought.1.2 table 17.2 mm (top 756.0); stack.Donnie.14 table 32.5 mm (top 788.0); stack.Donnie.12 table 33.7 mm (top 782.0)
+ZZTICK age 80: keys air, on a way at (229.0, 748.4, 22.5) vy 0.000; its outline from the item's 5.0 mm; underside over the item's top -11.6 mm; item air at (170.2, 853.0, 18.0); letGo true tries 1 rule "it may not stay where it lay: it lies 0.0 mm from Donnie's card place 4, under 10 mm" owed null lifted 1
+ZZTICK age 81: keys air, on a way at (229.0, 760.9, 22.5) vy 0.000; its outline from the item's 4.9 mm; underside over the item's top 0.9 mm; item air at (170.3, 853.0, 15.0); letGo true tries 1 rule "it may not stay where it lay: it lies 0.0 mm from Donnie's card place 4, under 10 mm" owed null lifted 1
+ZZWHY dice, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (220.0, 60.0) table; least 28.65 mm from bought.1.2
+ZZWHY dice, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY dice, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY peanuts, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY peanuts, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (210.0, 250.0) table; least 41.89 mm from whiskey_bottle
+ZZWHY peanuts, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY peanuts, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY darts, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY darts, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (160.0, 260.0) table; least 27.44 mm from bought.1.2
+ZZWHY darts, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY darts, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY ball, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY ball, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (170.0, 70.0) table; least 33.47 mm from dice.1
+ZZWHY ball, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY ball, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY quarters, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZTICK quarters, keys: item bought.1 kind quarters at (170.0, 10.0) top 764.3; item's outline x 134.3 to 205.7, z -25.7 to 45.7, 16 corners; keys' outline at the let-go x 124.1 to 215.9, z -35.9 to 55.9, 16 corners; let go at since + 50; keys' data ["rest","on","place","homeX","homeZ","homeYaw","path","tip","letGo","letGoTries","letGoRule","goN","goK","goPts","goLens","goTurn","goQx","goQy","goQz","goQw","goTx","goTy","goTz","goTw","pathT0","pathFly","pathSlide","fromX","fromY","fromZ","toX","toZ","landX","landZ","arc","fromYaw","toYaw","toFaceUp","turns","pathThen"]
+ZZTICK age 50: keys air, on a way at (170.0, 798.3, 10.0) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 51: keys air, on a way at (165.6, 798.3, 11.5) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK   nearest outlines to the keys' at age 51: bought.1 table 0.0 mm (top 764.3); dice.1 table 81.7 mm (top 756.0); ranking_card table 88.4 mm (top 740.8); stack.Donnie.14 table 96.3 mm (top 788.0)
+ZZTICK age 52: keys air, on a way at (152.9, 798.3, 15.8) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 53: keys air, on a way at (132.9, 798.3, 22.6) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 54: keys air, on a way at (106.4, 798.3, 31.6) vy 0.000; its outline from the item's 0.0 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 55: keys air, on a way at (74.5, 798.3, 42.4) vy 0.000; its outline from the item's 20.0 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 56: keys air, on a way at (37.9, 798.3, 54.8) vy 0.000; its outline from the item's 58.3 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 57: keys air, on a way at (-2.3, 798.3, 68.4) vy 0.000; its outline from the item's 100.7 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 58: keys air, on a way at (-45.2, 798.3, 83.0) vy 0.000; its outline from the item's 146.0 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 59: keys air, on a way at (-90.0, 798.3, 98.2) vy 0.000; its outline from the item's 193.2 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 60: keys air, on a way at (-135.7, 798.3, 113.7) vy 0.000; its outline from the item's 241.5 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK   nearest outlines to the keys' at age 60: ashtray table 0.0 mm (top 770.0); ranking_card table 17.1 mm (top 740.8); house_card table 73.0 mm (top 741.0); roll.Vince.0 table 96.6 mm (top 794.0)
+ZZTICK age 61: keys air, on a way at (-181.4, 798.3, 129.2) vy 0.000; its outline from the item's 289.7 mm; underside over the item's top 30.0 mm; item table at (170.0, 752.1, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 62: keys air, on a way at (-226.2, 798.3, 144.4) vy 0.000; its outline from the item's 337.0 mm; underside over the item's top 30.0 mm; item air at (170.0, 753.3, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 63: keys air, on a way at (-269.2, 798.3, 159.0) vy 0.000; its outline from the item's 382.4 mm; underside over the item's top 30.0 mm; item air at (170.0, 756.7, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 64: keys air, on a way at (-309.4, 798.3, 172.6) vy 0.000; its outline from the item's 424.8 mm; underside over the item's top 30.0 mm; item air at (170.0, 761.8, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 65: keys air, on a way at (-345.9, 798.3, 185.0) vy 0.000; its outline from the item's 463.4 mm; underside over the item's top 30.0 mm; item air at (170.0, 768.6, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 66: keys air, on a way at (-377.8, 798.3, 195.9) vy 0.000; its outline from the item's 497.1 mm; underside over the item's top 30.0 mm; item air at (170.0, 776.5, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 67: keys air, on a way at (-390.0, 783.2, 200.0) vy 0.000; its outline from the item's 510.0 mm; underside over the item's top 14.9 mm; item air at (170.0, 785.4, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZTICK age 68: keys air, on a way at (-390.0, 762.1, 200.0) vy 0.000; its outline from the item's 510.0 mm; underside over the item's top -6.2 mm; item air at (170.0, 794.9, 10.0); letGo true tries 0 rule "no fall is let: let go with no speed, its circle would come within 2 mm of bought.1, which stands" owed null lifted null
+ZZWHY quarters, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (250.0, 50.0) table; least 81.78 mm from whiskey_bottle
+ZZWHY quarters, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY quarters, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY camera, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY camera, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (430.0, 190.0) table; least 16.06 mm from whiskey_bottle
+ZZWHY camera, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY camera, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY boombox, keys: not asked
+ZZWHY boombox, glass: not asked
+ZZWHY boombox, roll: not asked
+ZZWHY boombox, house_card: not asked
+ZZWHY hairspray, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY hairspray, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (250.0, 50.0) table; least 81.78 mm from whiskey_bottle
+ZZWHY hairspray, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY hairspray, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY flare, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY flare, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (180.0, 180.0) table; least 9.37 mm from dice.1
+ZZWHY flare, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY flare, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY firecrackers, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY firecrackers, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (430.0, 190.0) table; least 16.06 mm from whiskey_bottle
+ZZWHY firecrackers, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY firecrackers, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY bottle_rocket, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY bottle_rocket, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (260.0, 120.0) table; least 17.81 mm from whiskey_bottle
+ZZWHY bottle_rocket, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY bottle_rocket, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY extinguisher, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY extinguisher, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (200.0, 250.0) table; least 51.13 mm from whiskey_bottle
+ZZWHY extinguisher, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY extinguisher, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY clippers, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY clippers, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (160.0, 290.0) table; least 99.15 mm from dice.1
+ZZWHY clippers, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY clippers, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY tonic, keys: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-390.0, 200.0) table; least 122.73 mm from ashtray
+ZZWHY tonic, glass: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (180.0, 220.0) table; least 40.44 mm from dice.1
+ZZWHY tonic, roll: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (-172.0, 292.0) table; least 9.14 mm from ashtray
+ZZWHY tonic, house_card: on it at the lift no; first tick on a way since + 51; a way after the lift false; free ticks 0; at rest (5.0, 286.0) table; least 5.61 mm from ashtray
+ZZWHY pairs where the row's ask "on a way after the lift" fails: 1 of 68
+
+ ✓ |unit| tests/zz_takeoffwhy.test.ts (72 tests | 71 skipped) 2287ms
+     ✓ ZZWHY the row's own run with no ask: all 68 pairs, and the ticks of the keys over the dice and the quarters  2286ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 71 skipped (72)
+   Start at  20:07:54
+   Duration  3.39s (transform 673ms, setup 0ms, import 858ms, tests 2.29s, environment 0ms)
+
+EXIT 0
+END 1:07:57 PM status 0 disk 2133 MB
+Headset: UNKNOWN

@@ -1,0 +1,34 @@
+HEAD e6404835724c1bbcf7d33484a4afe7405f978216 tracked changes: 0; probe sha256 1b8c0fc11154b1ce
+START 1:08:50 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_floorcam.test.ts > zz floorask > counts
+ZZF tables 60; orders 18; kinds on the first table: glass 4, whiskey_bottle 1, keys 1, ashtray 1, lighter 1, die 2, cigar_box 1, cigar_cutter 1, matchbook 1, peanut_bowl 1, beer_case 1, bottle_opener 1, cap 3, house_card 1, ranking_card 1, card 52, stack 60, roll 4
+ZZCAM the camera goes by the floor on seed 4, tick 3600; its list has 4 rows; orderChoice tried 4
+ZZCAM   row 1 (210, 130) turn 0: firstClear takes it no; nearest outlines: dice.1 (die, at 131, 145) 8.7 mm; whiskey_bottle (whiskey_bottle, at 328, 199) 11.3 mm; stack.Donnie.0 (stack, at 340, 9) 39.6 mm; stack.Donnie.4 (stack, at 343, 5) 39.9 mm
+ZZCAM   row 2 (-310, 170) turn 75: firstClear takes it no; nearest outlines: keys (keys, at -390, 200) 0.0 mm; stack.Vince.1 (stack, at -349, 91) 0.0 mm; stack.Vince.3 (stack, at -353, 84) 0.0 mm; stack.Vince.5 (stack, at -353, 91) 0.0 mm
+ZZCAM   row 3 (320, 170) turn 105: firstClear takes it no; nearest outlines: whiskey_bottle (whiskey_bottle, at 328, 199) 0.0 mm; stack.Donnie.1 (stack, at 389, 73) 0.0 mm; stack.Donnie.3 (stack, at 385, 66) 0.0 mm; stack.Donnie.5 (stack, at 385, 73) 0.0 mm
+ZZCAM   row 4 (210, 150) turn 0: firstClear takes it no; nearest outlines: dice.1 (die, at 131, 145) 8.7 mm; whiskey_bottle (whiskey_bottle, at 328, 199) 11.1 mm; stack.Donnie.0 (stack, at 340, 9) 40.3 mm; stack.Donnie.4 (stack, at 343, 5) 41.7 mm
+ZZF TODAY (orderChoice): by the floor 61 of 1080 (boombox 60, camera 1); the probe's one-place road gives the same choice on 1080 of 1080
+ZZF ASK 0 mm: by the floor 61 of 1080 (boombox 60, camera 1); on the felt but at another place than today 0 (none); today's place short of the ask 0, nearest thing: none
+ZZF ASK 2 mm: by the floor 61 of 1080 (boombox 60, camera 1); on the felt but at another place than today 0 (none); today's place short of the ask 0, nearest thing: none
+ZZF ASK 10 mm: by the floor 154 of 1080 (camera 60, boombox 60, peanuts 17, extinguisher 17); on the felt but at another place than today 1 (clippers 1); today's place short of the ask 94, nearest thing: dice 70, whiskey_bottle 24
+ZZF ASK 14 mm: by the floor 214 of 1080 (camera 60, boombox 60, bottle_rocket 60, peanuts 17, extinguisher 17); on the felt but at another place than today 44 (flare 43, clippers 1); today's place short of the ask 197, nearest thing: dice 70, whiskey_bottle 67, glass 60
+ZZF ASK 24 mm: by the floor 307 of 1080 (peanuts 60, camera 60, boombox 60, bottle_rocket 60, extinguisher 60, firecrackers 7); on the felt but at another place than today 44 (flare 43, clippers 1); today's place short of the ask 290, nearest thing: dice 156, whiskey_bottle 74, glass 60
+ZZF ASK 33 mm: by the floor 513 of 1080 (peanuts 60, camera 60, boombox 60, flare 60, firecrackers 60, bottle_rocket 60, extinguisher 60, clippers 60, quarters 33); on the felt but at another place than today 27 (quarters 27); today's place short of the ask 479, nearest thing: dice 215, whiskey_bottle 187, glass 77
+ZZF ASK 38 mm: by the floor 633 of 1080 (whiskey_bottle 60, peanuts 60, darts 60, camera 60, boombox 60, flare 60, firecrackers 60, bottle_rocket 60, extinguisher 60, clippers 60, quarters 33); on the felt but at another place than today 27 (quarters 27); today's place short of the ask 599, nearest thing: dice 275, whiskey_bottle 247, glass 77
+ZZF ASK 50 mm: by the floor 759 of 1080 (whiskey_bottle 60, glass 60, peanuts 60, darts 60, camera 60, boombox 60, flare 60, firecrackers 60, bottle_rocket 60, extinguisher 60, clippers 60, ball 33, quarters 33, tonic 33); on the felt but at another place than today 81 (ball 27, quarters 27, tonic 27); today's place short of the ask 779, nearest thing: whiskey_bottle 367, dice 335, glass 77
+ZZF nights built in 8598 ms, counted in 2866 ms. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_floorcam.test.ts (1 test) 2863ms
+     ✓ counts  2861ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:08:50
+   Duration  14.25s (transform 2.07s, setup 0ms, import 11.22s, tests 2.86s, environment 0ms)
+
+EXIT 0
+END 1:09:05 PM status 0 disk 2133 MB
+Headset: UNKNOWN

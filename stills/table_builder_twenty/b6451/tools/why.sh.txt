@@ -1,0 +1,12 @@
+#!/bin/bash
+# why.sh <hash> <probe file> <vitest -t pattern or ""> : one probe copy on one clean commit, taken out after.
+cd /home/user/wt || exit 9
+H=$1; P=$2; T=$3; S=$(git rev-parse --short=8 $H); N=$(basename $P .test.ts); L=/home/user/see/b6451/$N.$S.log; mkdir -p /home/user/see/b6451
+[ -z "$(git status --short)" ] || { echo "TREE NOT CLEAN" > $L; exit 1; }
+[ "$(pgrep -af 'still-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS" > $L; exit 1; }
+git checkout -q --detach $H || { echo "NO CHECKOUT" > $L; exit 1; }
+cp $P tests/$N.test.ts
+{ echo "HEAD $(git rev-parse HEAD) tracked changes: $(git status --short -uno | wc -l); probe sha256 $(sha256sum tests/$N.test.ts | cut -c1-16)"; echo "START $(TZ=America/Denver date '+%-I:%M:%S %p')"; } > $L
+if [ -n "$T" ]; then NO_COLOR=1 npx vitest run --project unit tests/$N.test.ts -t "$T" >> $L 2>&1; else NO_COLOR=1 npx vitest run --project unit tests/$N.test.ts >> $L 2>&1; fi
+E=$?; rm -f tests/$N.test.ts
+{ echo "EXIT $E"; echo "END $(TZ=America/Denver date '+%-I:%M:%S %p') status $(git status --short | wc -l) disk $(df -m /home/user | tail -1 | awk '{print $4}') MB"; echo "Headset: UNKNOWN"; } >> $L
