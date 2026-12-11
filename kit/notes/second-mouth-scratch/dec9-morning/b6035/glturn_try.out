@@ -1,0 +1,2 @@
+[glturn_try] way s: behind {"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","given":4,"turned":32,"control":0}; before {"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","given":4,"turned":32,"control":0}
+[glturn_try] way g: behind {"renderer":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","given":4,"turned":0,"control":0}; before {"renderer":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","given":4,"turned":32,"control":32}
