@@ -536,7 +536,16 @@ export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face =
  * of action: src/scenes/men/drawn.ts, `shouldersBandAt`), and the head's yaw with what the shoulders leave: the
  * sum of the two is the reader's. The same object where the shoulders stand inside the band.
  */
-export const lookPaced = (face: Face, before: number, band: number): Face => {
+export const lookPaced = (face: Face, before: number, band: number, was?: number, step?: number): Face => {
+  // A TRIAL (the lead's B6106 (2), (4), Dec 11, 2026: "the pace made a pace on the step"). Given the paced turn of
+  // the step before (`was`) and what the band widens on this step (`step`), the turn moves from `was` toward the
+  // look's own by no more than `step`: the band is the sum of the steps, so it holds as it stood. Without them (the
+  // first step of a pace, a sip's steps home below the grab): the band about `before`, as before.
+  if (was !== undefined && step !== undefined) {
+    if (Math.abs(face.shoulders.yaw - was) <= step) return face;
+    const on = was + Math.max(-step, Math.min(step, face.shoulders.yaw - was));
+    return { ...face, head: { ...face.head, yaw: face.head.yaw + face.shoulders.yaw - on }, shoulders: { yaw: on } };
+  }
   // Inside the band the face handed in is handed back, the same object (a caller tells by it that nothing was changed).
   if (Math.abs(face.shoulders.yaw - before) <= band) return face;
   const to = before + Math.max(-band, Math.min(band, face.shoulders.yaw - before));

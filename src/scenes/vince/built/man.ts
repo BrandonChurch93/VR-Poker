@@ -310,9 +310,16 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const kept = yawKeptIn(f.head.yaw, f.shoulders.yaw, held);
         return { ...f, head: { ...f.head, yaw: kept.head }, shoulders: { yaw: kept.shoulders } };
       };
-      type Pace = { before: number; band: number; sip: boolean };
-      const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
-        !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
+      // `was`, `step`: the paced turn of the step before and what the band widens on this step (a trial, B6106 (4): `lookPaced`).
+      type Pace = { before: number; band: number; sip: boolean; was?: number; step?: number };
+      // The paced turn the last paced read laid, before a sip's taking-off (a trial, B6106 (4)): what the walk (`pacedTo`) hands on.
+      let pacedTurn = 0;
+      const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face => {
+        if (!pace) return lookEased(f, offNow);
+        const paced = lookPaced(pace.sip ? f : lookEased(f, offNow), pace.before, pace.band, pace.was, pace.step);
+        pacedTurn = paced.shoulders.yaw;
+        return pace.sip ? lookEased(paced, offNow) : paced;
+      };
       // THE READS OF ONE DRAWING SETTLE ONCE (the lead's B2995 (1), the ms a second start; Dec 7, 2026). The pace of a
       // drawing reads the look on other steps' poses (`paceBeforeOf`, `walkOutPaceOf`, `joinedPaceOf`). Each read
       // posed its step and wrote every bone's place in the room, the look's reader did it twice more, and each read
@@ -456,10 +463,9 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
               const stPrev = { ...st, action: prev.action, variant: prev.variant, actionSince: prev.since, lineAtStart: prev.line, lineSinceAtStart: prev.lineSince, before: under[0]!, befores: under, beforesLong: long ? long.slice(1) : st.beforesLong } as Readonly<ManState>;
               const enteredPrev = enteredOf(stPrev, k, names);
               if (enteredPrev) {
-                const out = walkOutPaceOf(stPrev, enteredPrev, was);
                 // (the action before on its own clip after a way: as it was drawn, `joinedPaceOf`)
                 const stepsPrev = Math.floor((st.actionSince - 1 - prev.since) / k) + 1;
-                paceWas = out !== undefined ? out : (joinedPaceOf(stPrev, enteredPrev, stepsPrev, wasSip, deep - 1) ?? { before: paceBeforeOf(stPrev, enteredPrev, wasSip, heldWas, deep - 1), band: cameIn.band, sip: wasSip });
+                paceWas = pacedTo(stPrev, enteredPrev, stepsPrev, deep - 1, { d: was, sip: wasSip, held: heldWas });
                 exact = true;
               }
             }
@@ -553,7 +559,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const heldWalk = sipWas && d.step > 0 ? boundOn(d.name) : null;
         const bandWalk = shouldersBandAt(entered.step);
         const out = walkOutPaceOf(st, entered, d);
-        const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, heldWalk, deep), band: bandWalk, sip: sipWas } : null;
+        const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? pacedTo(st, entered, entered.step, deep, { d, sip: sipWas, held: heldWalk }) : null;
         poseDrawn(d);
         settle();
         // The turn before the join's step is read as it was drawn too, as his sum reads it (the lead's B4834, Dec 9,
@@ -566,6 +572,55 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         backToDrawn();
         return { before, band: shouldersBandAt(steps - entered.step), sip };
       };
+      // THE PACE MADE A PACE ON THE STEP (a trial; the lead's B6106 (2), (4), Dec 11, 2026). The pace of step `upTo` of
+      // `st`'s action, as the three above give it, and with it the paced turn of the step before and what the band
+      // widens on the step (`lookPaced`). A drawing keeps no memory, so the turn of the step before is walked: from the
+      // first step of the pace (the action's first; the join's first after a way) each step is posed and read on its
+      // own pose, tick, bound and taking-off with its own pace, and the paced turn handed to the next. Nothing is kept
+      // when this returns. The turn before of the pace is read once for each kind of step in the walk (`befores`, a
+      // local). A sip's steps home below the grab keep the walk-out's pace as it was (the band narrows there). `last`:
+      // step `upTo` as the caller has it. Leaves the bones on `drawn` (inside the pace's read they are posed only).
+      function pacedTo(st: Readonly<ManState>, entered: { step: number; before: Now; from: Now }, upTo: number, deep: number, last: { d: Readonly<Now>; sip: boolean; held: { lo: number; hi: number; weight: number } | null }): Pace | null {
+        const outLast = walkOutPaceOf(st, entered, last.d);
+        if (outLast !== undefined) return outLast;
+        const first = entered.step > 0 && upTo > entered.step ? entered.step + 1 : 1;
+        const befores = new Map<string, number>();
+        let was: number | undefined;
+        for (let m = first; ; m++) {
+          const end = m >= upTo;
+          const t = st.actionSince + (m - 1) * k;
+          const d = end ? last.d : performanceAt(st, t, k, names);
+          const sip = end ? last.sip : d.as === "PLAYS" && sips.has(d.name);
+          const held = end ? last.held : sips.has(d.name) && d.step > 0 ? boundOn(d.name) : null;
+          const out = end ? undefined : walkOutPaceOf(st, entered, d);
+          let p: Pace | null;
+          if (out !== undefined) p = out;
+          else {
+            const joined = entered.step > 0 && m > entered.step;
+            const n = joined ? m - entered.step : m;
+            const key = `${joined ? "j" : "p"}${sip ? 1 : 0}${held ? d.name : ""}`;
+            let before = befores.get(key);
+            if (before === undefined) {
+              before = joined ? joinedPaceOf(st, entered, m, sip, deep)!.before : paceBeforeOf(st, entered, sip, held, deep);
+              befores.set(key, before);
+            }
+            const band = shouldersBandAt(n);
+            p = was !== undefined && n > 1 && band < SHOULDERS_BAND_MOST_RAD ? { before, band, sip, was, step: band - shouldersBandAt(n - 1) } : { before, band, sip };
+          }
+          if (end) {
+            backToDrawn();
+            return p;
+          }
+          if (!p) {
+            was = undefined;
+            continue;
+          }
+          poseDrawn(man.reach ? man.reach.drawnOf(world, st, d, (of) => enteredOf(of ?? st, k, names)) : d);
+          settle();
+          faceOf(t, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), held, p);
+          was = pacedTurn;
+        }
+      }
       let pace: Pace | null = null;
       if (!o.face && !o.play && o.paced !== false) {
         const steps = Math.floor((tick - s.actionSince) / k) + 1;
@@ -591,8 +646,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           // 62.3 and 66.4 mm at -20.0 degrees, sip.1 cut after step 39, drawn step 12 of the way).
           reading++;
           try {
-            const out = walkOutPaceOf(s, entered, now);
-            pace = out !== undefined ? out : (joinedPaceOf(s, entered, steps, sip) ?? { before: paceBeforeOf(s, entered, sip, held), band, sip });
+            pace = pacedTo(s, entered, steps, 1, { d: now, sip, held });
           } finally {
             reading--;
             backToDrawn(false);
@@ -628,7 +682,17 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             const heldWalk = sipWas && d.step > 0 ? boundOn(d.name) : null;
             // (the walk's last step below the grab: as it was drawn, by the sip's own pace, B2978 (1))
             const out = walkOutPaceOf(cameOf, walked, d);
-            const walkPace: Pace | null = out !== undefined ? out : band < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(cameOf, walked, sipWas, heldWalk), band, sip: sipWas } : null;
+            let walkPace: Pace | null = out !== undefined ? out : null;
+            if (out === undefined && band < SHOULDERS_BAND_MOST_RAD) {
+              // (with the paced turn of the walk's step before, walked: a trial, B6106 (4), `pacedTo`; the bones are posed only, and `d` is posed just below)
+              reading++;
+              try {
+                walkPace = pacedTo(cameOf, walked, walked.step, 1, { d, sip: sipWas, held: heldWalk });
+              } finally {
+                reading--;
+                offDrawn = false;
+              }
+            }
             poseDrawn(d);
             root.updateMatrixWorld(true);
             return faceOf(walkTick, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldWalk, walkPace).shoulders.yaw;
