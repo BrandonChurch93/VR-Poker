@@ -466,3 +466,54 @@ STATED, from no run:
 - Z5: the blink's pair at weight 1, rows in both, all of the
   head: over 10 degrees at under 20 points (one shape alone, the
   row is exact but for points under 5 degrees).
+
+## The sum (3:44 PM MT): rows in the laugh's shapes, film ecafd11e
+
+A SUM IN MEMORY on a head NOT FITTED; no head file made; no draw;
+it calls nothing MET and says nothing of a px. Reader at
+45b5fd76c, unchanged. Read against his record: the first row
+equals shape_normals_at_the_laugh_and_the_blink.json to the
+digit, and the second lies by my z2 record (466, 178, 101;
+16.49). Records: b6437/b6551_shaded_normal_by_sum_*.json (six).
+
+"Off" = the angle between the normal the page would shade a skin
+point with and the moved surface's own (his reader's words). The
+lips' box is x -45 to 45, y -110 to -70 mm at rest: 799 skin
+points moved by either peak.
+
+| face | shapes given rows (in memory) | box: off over 10 / 20 / 30 deg; mean | all of the head: moved; over 10 / 20 / 30; mean |
+|---|---|---|---|
+| his laugh's peak (jaw 0.5) | none, as the file stands | 717 / 451 / 239; 27.62 | 9,637; 3,898 / 2,117 / 1,160; 13.31 |
+| his laugh's peak | the smile's pair (3,344 rows) | 469 / 181 / 98; 16.55 | 9,637; 3,002 / 1,414 / 814; 10.48 |
+| F1.33's peak (14 shapes) | none, as the file stands | 715 / 501 / 244; 28.00 | 9,650; 4,144 / 2,386 / 1,348; 14.53 |
+| F1.33's peak | all 14 (16,302 rows) | 342 / 140 / 83; 13.73 | 9,650; 976 / 356 / 190; 4.87 |
+| the blink's pair at weight 1 | none | no point of the box moves | 1,408; 720 / 541 / 377; 21.14 |
+| the blink's pair at weight 1 | both (853 rows) | no point of the box moves | 1,408; 0 / 0 / 0; 0.35 |
+
+- At F1.33's peak, rows in all 14 of the laugh's shapes would
+  take the lips' box from 715 to 342 points off by over 10
+  degrees (of 799), the mean from 28.00 to 13.73 degrees. So 342
+  points by the lips would still be shaded over 10 degrees off
+  the surface, 83 of them over 30: the page adds each shape's
+  row, and the laugh lays 14 together. This is the first
+  builder's line ("under the laugh's twelve laid together they
+  do not"), now by number on today's film.
+- Over the whole head it would go from 4,144 to 976 points.
+- The blink alone would go from 720 points to 0.
+- My sum gives the smile's pair 3,344 rows where z2's file held
+  3,338 (6 apart; z2's rows were bytes made floats): not chased.
+
+Forecast: Z1, Z2, Z3, Z4, Z5 all HELD. Sum by a tool's adding: 80
+cells, 28 not held, 2 not judged.
+
+## FORECAST for the two corners by the same sum (3:44 PM MT)
+
+The same reader unchanged, F1.33's peak, with --box at each end
+of the lips: -x end x -40 to -20, +x end x 20 to 40, both y -100
+to -78 mm at rest (boxes of rest places, mine, not the second
+mouth's px box). STATED, from no run:
+- Z6: with no rows, over 10 degrees at 85 of 100 moved points or
+  more in each end's box.
+- Z7: with rows in all 14, over half of each end's moved points
+  stay over 10 degrees off (the ends are where the most shapes
+  lie together).
