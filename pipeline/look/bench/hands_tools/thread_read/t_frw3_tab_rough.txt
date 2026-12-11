@@ -1,0 +1,17 @@
+| share of the thread | cuff | span over box, thread left out | lowest line by the first, second row | where, px off the row | under 0.95 over, W | on the row's line | hem's side, 2 and 3 px off | far side |
+|---|---|---|---|---|---|---|---|---|
+| no dark (stands, this run) | right | 0.998 | 0.90, 0.94 | +3, +1 | 0.004, 0.013 | 1.04, 0.94 | 0.94, 0.96 | 0.96, 1.06 |
+| no dark (stands, this run) | left | 0.992 | 0.90, 0.91 | +5, -1 | 0.009, 0.009 | 1.08, 0.93 | 1.00, 0.99 | 1.03, 1.02 |
+| share 0.15 | right | 0.942 | 0.71, 0.69 | -2, +0 | 0.031, 0.027 | 0.78, 0.69 | 0.77, 0.86 | 0.88, 0.96 |
+| share 0.15 | left | 0.938 | 0.67, 0.75 | -1, -1 | 0.040, 0.036 | 0.76, 0.81 | 0.85, 0.84 | 0.88, 0.94 |
+| share 0.25 | right | 0.940 | 0.70, 0.70 | -2, -1 | 0.031, 0.027 | 0.78, 0.70 | 0.77, 0.86 | 0.88, 0.95 |
+| share 0.25 | left | 0.936 | 0.66, 0.75 | -1, -1 | 0.040, 0.036 | 0.75, 0.80 | 0.84, 0.84 | 0.87, 0.94 |
+
+| share of the thread | cuff | the tool's span over box (thread and all) | (T1)'s own measure by the box | thread over cloth, thread left out: box, span | the cuff's median, steps of 255 | rim over the cuff = steps | last 3 px over the cuff = steps |
+|---|---|---|---|---|---|---|---|
+| no dark (stands, this run) | right | 1.033 | 1.394 | 1.476, 1.489 | 49.1 | 1.232 = 60.5 | 0.777 = 38.2 |
+| no dark (stands, this run) | left | 1.025 | 1.413 | 1.505, 1.530 | 48.8 | 1.211 = 59.1 | 0.757 = 36.9 |
+| share 0.15 | right | 0.981 | 1.424 | 1.471, 1.597 | 42.9 | 1.412 = 60.6 | 0.892 = 38.3 |
+| share 0.15 | left | 0.956 | 1.430 | 1.483, 1.640 | 43.3 | 1.358 = 58.8 | 0.843 = 36.5 |
+| share 0.25 | right | 0.975 | 1.358 | 1.395, 1.521 | 42.3 | 1.432 = 60.6 | 0.908 = 38.4 |
+| share 0.25 | left | 0.974 | 1.365 | 1.380, 1.580 | 42.8 | 1.361 = 58.3 | 0.845 = 36.2 |

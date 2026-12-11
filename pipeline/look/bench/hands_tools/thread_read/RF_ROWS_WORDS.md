@@ -58,3 +58,25 @@ rows of the standing browser files I counted already use; rough's is 180,000 ms,
 
 So all four rows are red on the page as it stands, on both tiers, and they stay red by name until a build the lead
 rules on. What the new file prints when it is run is added below this line, with its exit and its time.
+
+## Added 22:16 MT: the new file run (MEASURED)
+
+The carry first, outside the tree: the file's measure run on 10 stills kept in /tmp (20 cuffs: both tiers as they
+stand and at five depths of the dark) gives cloth_rows.py and cr_sum.py back on every one: the seen edge, the rows'
+places, the box's px count, the span to three places, the lowest line to two, its place and its run (t_rf_port.txt).
+
+The run: the file and the one line in vite.config.ts are one commit on a scratch branch of mine, named to no one;
+the tree was set clean at that commit, the file run alone (npx vitest run --project browser
+tests/hands.cuff-stitch-page.test.ts), and the tree set back at ad2d9f1e, 0 changed (rf_run.sh, print t_rf_run.txt).
+Exit 1; 8 failed of 8; 230.05 s. Rough's draw 28,682 ms of its 180,000; film's 200,665 ms of its 240,000, 39 s to
+spare. What it printed is the table above to the figure:
+
+```
+ough, right: edge -4, box 1816 px, span over box 0.998; row at 22 px: lowest 0.896 at +3 px, under 0.95 over 0.004 W; row at 36 px: lowest 0.936 at +1 px, under 0.95 over 0.013 W
+ough, left: edge -3, box 2827 px, span over box 0.992; row at 25 px: lowest 0.903 at +5 px, under 0.95 over 0.009 W; row at 43 px: lowest 0.914 at -1 px, under 0.95 over 0.009 W
+ilm, right: edge -3, box 1818 px, span over box 1.004; row at 20 px: lowest 0.905 at +4 px, under 0.95 over 0.004 W; row at 34 px: lowest 0.952 at -2 px, under 0.95 over 0.000 W
+ilm, left: edge -6, box 2705 px, span over box 1.000; row at 25 px: lowest 0.932 at +5 px, under 0.95 over 0.009 W; row at 42 px: lowest 0.950 at +5 px, under 0.95 over 0.000 W
+```
+
+So (RF1) to (RF4) are red by name on both tiers on the page as it stands, as the Python tool said. Each row stops
+at its first ask that fails; the print above carries every cuff. No standing row or limit was touched; no build.

@@ -1,0 +1,18 @@
+at 1e13907a8d94ded5ff2cf34a802f028e3cef7d62 changed 0 free 5157 start 05:11:52
+[the dark through the rows' line] rough, right: edge -4, box 1816 px, span over box 0.998; row at 22 px: lowest 0.896 at +3 px, under 0.95 over 0.004 W; row at 36 px: lowest 0.936 at +1 px, under 0.95 over 0.013 W
+[the dark through the rows' line] rough, left: edge -3, box 2827 px, span over box 0.992; row at 25 px: lowest 0.903 at +5 px, under 0.95 over 0.009 W; row at 43 px: lowest 0.914 at -1 px, under 0.95 over 0.009 W
+[the dark through the rows' line] film, right: edge -3, box 1818 px, span over box 1.004; row at 20 px: lowest 0.905 at +4 px, under 0.95 over 0.004 W; row at 34 px: lowest 0.952 at -2 px, under 0.95 over 0.000 W
+[the dark through the rows' line] film, left: edge -6, box 2705 px, span over box 1.000; row at 25 px: lowest 0.932 at +5 px, under 0.95 over 0.009 W; row at 42 px: lowest 0.950 at +5 px, under 0.95 over 0.000 W
+     × (RF1) rough: by each twin row the lowest line of cloth reads 0.59 to 0.81 of the box's cloth 28682ms
+     × (RF2) rough: that lowest line lies within 2 px of the row's own line 1ms
+     × (RF3) rough: the run of lines through it under 0.95 is 0.017 to 0.038 of the sleeve's width long 0ms
+     × (RF4) rough: the cloth of the span about the two rows reads 0.903 to 0.952 of the box's 0ms
+     × (RF1) film: by each twin row the lowest line of cloth reads 0.59 to 0.81 of the box's cloth 200665ms
+     × (RF2) film: that lowest line lies within 2 px of the row's own line 0ms
+     × (RF3) film: the run of lines through it under 0.95 is 0.017 to 0.038 of the sleeve's width long 0ms
+     × (RF4) film: the cloth of the span about the two rows reads 0.903 to 0.952 of the box's 0ms
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Duration  230.05s (transform 88ms, setup 0ms, import 516ms, tests 229.35s, environment 0ms)
+exit 1 changed 0 free 5153 end 05:15:44
+back at ad2d9f1e changed 0

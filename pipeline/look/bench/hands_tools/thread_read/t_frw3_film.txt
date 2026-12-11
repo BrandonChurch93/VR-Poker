@@ -1,0 +1,7 @@
+control, share 0 against frw_build.py's picture at the same depth (tc/film_f080): texels that differ: 0 of 1048576; greatest step 0; rows y -
+texels changed, t015 against share 0: texels that differ: 19678 of 1048576; greatest step 9; rows y 845..1007
+texels changed, t025 against share 0: texels that differ: 20493 of 1048576; greatest step 15; rows y 845..1007
+the same draw twice (as it stands against after_all_back.png): 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+this run's as it stands against the first run's: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+px changed, t015 against as it stands: 2720x1530 px: differ at all 16867; by a step over 8 of 255: 7865; their box: x 925 to 1789, y 1065 to 1217; th
+px changed, t025 against as it stands: 2720x1530 px: differ at all 16958; by a step over 8 of 255: 8467; their box: x 925 to 1790, y 1065 to 1217; th

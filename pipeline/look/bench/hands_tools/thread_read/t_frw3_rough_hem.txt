@@ -1,0 +1,6 @@
+rough as_it_stands left    cuff 48.8 | sleeve 48.0 | cuff over sleeve 1.017 | rim 1.211 = 59.1 | last 3 px 0.757 = 36.9 | least by the rows 45.9 | greatest 53.7
+rough as_it_stands right   cuff 49.1 | sleeve 51.8 | cuff over sleeve 0.948 | rim 1.232 = 60.5 | last 3 px 0.777 = 38.2 | least by the rows 44.7 | greatest 53.5
+rough t015 left            cuff 43.3 | sleeve 48.1 | cuff over sleeve 0.900 | rim 1.358 = 58.8 | last 3 px 0.843 = 36.5 | least by the rows 38.1 | greatest 47.2
+rough t015 right           cuff 42.9 | sleeve 51.7 | cuff over sleeve 0.830 | rim 1.412 = 60.6 | last 3 px 0.892 = 38.3 | least by the rows 39.5 | greatest 46.3
+rough t025 left            cuff 42.8 | sleeve 48.1 | cuff over sleeve 0.890 | rim 1.361 = 58.3 | last 3 px 0.845 = 36.2 | least by the rows 37.2 | greatest 46.7
+rough t025 right           cuff 42.3 | sleeve 51.8 | cuff over sleeve 0.817 | rim 1.432 = 60.6 | last 3 px 0.908 = 38.4 | least by the rows 38.1 | greatest 46.5

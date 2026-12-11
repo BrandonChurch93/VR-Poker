@@ -641,3 +641,21 @@ Four rows carried since the morning, by file read and the records alone (nothing
   0.77 (the copies 0.59 to 0.81; ours as it stands 0.90 to 0.94); film's 0.89 to 0.92, 0.86 to 0.88, 0.80 to 0.83.
   Red first: the cuff's median falls 8 to 11 in 100 at 0.65, so the hem's rim and last 3 px rise as numbers while
   standing still in steps of 255: not a mend of the hem. (T1) by its own measure stays inside its bar at every depth.
+
+## Added 22:03 MT, on the lead's B6038 (no row above is taken away)
+
+- (RF1) to (RF7), the dark through the twin rows' own line: the lead's B6038 (3) rules them the row's bars as written,
+  both tiers, both cuffs, frame 400; frames 833 and 1500 are read before any build on them is called anything.
+  (RF1) to (RF4) on the page as it stands (ad2d9f1e): NOT MET on both tiers, red by name (thread_read/
+  RF_ROWS_WORDS.md has the table). They are written as rows of a new browser test on scratch alone.
+- Film's two further depths (thread_read/FURROW_PAGE_READ.md): at 0.80 film reads inside (RF1), (RF2) and (RF4) on
+  both cuffs and inside (RF3) on three rows of four, and (T1) by the bar's own tool is OUTSIDE on the left cuff,
+  1.657 against 1.61. The 9:44 PM numbers named (T1) were the band tool's control, not the bar's tool: mended 9:47 PM.
+- The hem's bars (H1n) to (H5n): B6038 (6) lets them stand as written from the copies until the lead rules otherwise;
+  (HT1) to (HT5) stand where they only read or count and build nothing. Beside them: no hem line is called MET by a
+  number that rose because its divisor fell.
+- The left rows of B1 and of F1 to F4: B6038 (7) rules them read on the sleeve's body from its hem, over the span the
+  copy shows; the far piece is printed apart beside them and holds no bar. The read is still to be made.
+- The cover's run of 8:54 PM from /tmp: B6038 (8), it stands as a control and rules nothing by itself.
+- (L3): a name with no bar behind it. By B6038 (9) it leaves the red line from here on. It is NOT called MET: no bar
+  was ever found for it in the records, so there is nothing it could be read against.
