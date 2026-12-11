@@ -1,0 +1,40 @@
+bcbbbe7c 1.19: 132 columns, x 132 to 263; low points by the rule 6
+   y from x 132: 102 106 106 106 106 106 106 106 106 106 106 108 108 108 108 108 108 108 108 108 108 108 110 110 111 111 111 111 111 111 111 110 110 109 109 110 110 110 110 111 111 111 111 111 111 111 110 112 113 113 114 114 114 115 115 115 115 115 115 115 115 115 115 115 115 115 114 113 114 114 115 115 115 115 115 115 115 115 115 115 115 114 114 114 114 113 113 112 110 111 111 111 111 111 111 111 110 110 110 109 109 109 109 110 111 111 111 111 111 111 110 110 110 109 109 109 109 109 108 108 108 108 107 107 107 107 106 106 106 106 106 106
+   level runs from x 132 (from-to at y): 132-132 at 102; 133-142 at 106; 143-153 at 108; 154-155 at 110; 156-162 at 111; 163-164 at 110; 165-166 at 109; 167-170 at 110; 171-177 at 111; 178-178 at 110; 179-179 at 112; 180-181 at 113; 182-184 at 114; 185-197 at 115; 198-198 at 114; 199-199 at 113; 200-201 at 114; 202-212 at 115; 213-216 at 114; 217-218 at 113; 219-219 at 112; 220-220 at 110; 221-227 at 111; 228-230 at 110; 231-234 at 109; 235-235 at 110; 236-241 at 111; 242-244 at 110; 245-249 at 109; 250-253 at 108; 254-257 at 107; 258-263 at 106
+   low point x 156 to 162 at y 111: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 171 to 177 at y 111: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 185 to 197 at y 115: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 202 to 212 at y 115: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 221 to 227 at y 111: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 236 to 241 at y 111: over its left neighbour by 1 px, over its right neighbour by 1 px
+   level runs from x 132 that fail the rule by standing level with a neighbour of a different run: none
+w11 1.11: 128 columns, x 132 to 259; low points by the rule 5
+   y from x 132: 102 106 106 106 106 106 106 106 106 106 106 108 108 108 108 108 108 108 108 108 108 108 110 110 111 111 111 111 111 111 111 110 110 109 109 110 110 110 110 111 111 111 111 111 111 111 110 112 113 113 114 114 114 115 115 115 115 115 115 115 115 115 115 115 115 115 114 113 114 114 115 115 115 115 115 115 115 115 115 115 114 114 114 114 113 112 111 111 111 111 111 111 111 111 110 110 110 109 109 109 110 110 111 111 111 111 111 110 110 110 109 109 109 109 109 108 108 108 107 107 107 107 106 106 106 106 106 106
+   level runs from x 132 (from-to at y): 132-132 at 102; 133-142 at 106; 143-153 at 108; 154-155 at 110; 156-162 at 111; 163-164 at 110; 165-166 at 109; 167-170 at 110; 171-177 at 111; 178-178 at 110; 179-179 at 112; 180-181 at 113; 182-184 at 114; 185-197 at 115; 198-198 at 114; 199-199 at 113; 200-201 at 114; 202-211 at 115; 212-215 at 114; 216-216 at 113; 217-217 at 112; 218-225 at 111; 226-228 at 110; 229-231 at 109; 232-233 at 110; 234-238 at 111; 239-241 at 110; 242-246 at 109; 247-249 at 108; 250-253 at 107; 254-259 at 106
+   low point x 156 to 162 at y 111: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 171 to 177 at y 111: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 185 to 197 at y 115: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 202 to 211 at y 115: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 234 to 238 at y 111: over its left neighbour by 1 px, over its right neighbour by 1 px
+   level runs from x 132 that fail the rule by standing level with a neighbour of a different run: none
+w13 1.07: 126 columns, x 132 to 257; low points by the rule 6
+   y from x 132: 102 106 106 106 106 106 106 106 106 106 106 108 108 108 108 108 108 108 108 108 108 108 110 110 111 111 111 111 111 111 111 110 110 109 109 110 110 110 110 111 111 111 111 111 111 111 110 112 113 113 114 114 114 115 115 115 115 115 115 115 115 115 115 115 115 115 114 113 114 114 115 115 115 115 115 115 115 115 115 114 114 114 114 113 113 112 110 111 111 111 111 111 111 110 110 110 109 109 109 110 111 111 111 111 111 111 110 110 109 109 109 109 109 108 108 108 108 107 107 107 106 106 106 106 106 106
+   level runs from x 132 (from-to at y): 132-132 at 102; 133-142 at 106; 143-153 at 108; 154-155 at 110; 156-162 at 111; 163-164 at 110; 165-166 at 109; 167-170 at 110; 171-177 at 111; 178-178 at 110; 179-179 at 112; 180-181 at 113; 182-184 at 114; 185-197 at 115; 198-198 at 114; 199-199 at 113; 200-201 at 114; 202-210 at 115; 211-214 at 114; 215-216 at 113; 217-217 at 112; 218-218 at 110; 219-224 at 111; 225-227 at 110; 228-230 at 109; 231-231 at 110; 232-237 at 111; 238-239 at 110; 240-244 at 109; 245-248 at 108; 249-251 at 107; 252-257 at 106
+   low point x 156 to 162 at y 111: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 171 to 177 at y 111: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 185 to 197 at y 115: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 202 to 210 at y 115: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 219 to 224 at y 111: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 232 to 237 at y 111: over its left neighbour by 1 px, over its right neighbour by 1 px
+   level runs from x 132 that fail the rule by standing level with a neighbour of a different run: none
+the tip's film: 132 columns, x 132 to 263; low points by the rule 7
+   y from x 132: 100 104 104 105 105 105 105 105 105 105 105 106 106 107 107 107 107 107 107 107 107 107 106 107 108 109 109 109 109 109 108 107 107 107 107 107 107 108 108 108 108 108 108 108 107 107 107 108 109 110 110 110 110 110 110 110 110 110 110 110 110 110 110 110 110 110 109 108 109 110 110 110 110 110 110 110 110 110 110 110 110 110 110 110 110 110 109 108 107 108 108 108 108 108 108 108 108 108 107 107 107 106 107 107 108 109 109 109 109 109 108 107 107 107 107 107 107 107 107 107 107 107 105 105 105 105 105 105 105 105 105 105
+   level runs from x 132 (from-to at y): 132-132 at 100; 133-134 at 104; 135-142 at 105; 143-144 at 106; 145-153 at 107; 154-154 at 106; 155-155 at 107; 156-156 at 108; 157-161 at 109; 162-162 at 108; 163-168 at 107; 169-175 at 108; 176-178 at 107; 179-179 at 108; 180-180 at 109; 181-197 at 110; 198-198 at 109; 199-199 at 108; 200-200 at 109; 201-217 at 110; 218-218 at 109; 219-219 at 108; 220-220 at 107; 221-229 at 108; 230-232 at 107; 233-233 at 106; 234-235 at 107; 236-236 at 108; 237-241 at 109; 242-242 at 108; 243-253 at 107; 254-263 at 105
+   low point x 145 to 153 at y 107: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 157 to 161 at y 109: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 169 to 175 at y 108: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 181 to 197 at y 110: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 201 to 217 at y 110: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 221 to 229 at y 108: over its left neighbour by 1 px, over its right neighbour by 1 px
+   low point x 237 to 241 at y 109: over its left neighbour by 1 px, over its right neighbour by 1 px
+   level runs from x 132 that fail the rule by standing level with a neighbour of a different run: none

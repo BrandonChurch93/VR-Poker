@@ -1,0 +1,26 @@
+ROUGH'S SKIN AT THE CORNERS, AND ROW 10'S LOW POINTS. Files and kept logs alone, no draw. Written 3:00:22 AM MT Dec 11, 2026 (clock read).
+Prints: b6133/a4r.708.out, a4r.dbb.out (python3 -B a4r.py <the head's own rough> "<name>"), e92.out (python3 -B e92.py). Words before: b6133/a4r.words.txt.
+
+R. ROUGH. MEASURED unless marked.
+R1 bcbbbe7c's rough and the tip's rough hold the same 6,785 points of the head's draw, the same part at each, in order (4,955 skin and used).
+R2 Within 40 px of the film row's ends, 209 and 206 skin points: 0 differ at rest and 0 differ posed for the laugh. Not one point.
+R3 As both hold them, 125 and 144 stand under 0.01 mm from a point of the head's own rough at 708fd2123, the rest within 0.11 mm. From the head's rough at
+   dbbcddf7 they stand up to 5.79 and 7.54 mm.
+R4 Why: the tip's rough does not stand on dbbcddf7's rough. MEASURED by gh api commits on the rough's path at 0743e0b4: its last commit is 34b2992a (Dec 8),
+   whose words name "rough 0ede6f9a" (STATED by that commit's message). The head's rough at 708fd2123 is sha256 0ede6f9a (MEASURED, sha256sum of blob 33455638).
+   So under both mouths the head's rough is the one file. On film the two stand on two head files (a4.out, a4b.out).
+R5 So on rough no part of the gap between the two is the head's. What differs on rough between bcbbbe7c and the tip is mine alone.
+R6 A slip in the print: the last line of each end in a4r's prints says "the head's own film" where the head's own rough is meant. The numbers are rough's.
+R7 The eye, the pose and the row's ends in a4r are the film's. Rough's own page is not read here: UNKNOWN.
+R8 Forecast: I said as on film. MISSED: no point differs.
+
+L. ROW 10'S LOW POINTS over the whole row (the page's box x; page x is box x and 642). MEASURED from four kept page logs.
+L1 bcbbbe7c, 6 low points: x 156 to 162, 171 to 177, 185 to 197, 202 to 212, 221 to 227, 236 to 241. Each stands over each neighbour by 1 px. Not one by 2.
+L2 w11 (his left 1.11), 5: the three on the picture's left half px for px as bcbbbe7c's; then 202 to 211, and one at 234 to 238. The one at 221 to 227 is lost.
+L3 w13 (his left 1.07), 6: the left three px for px as bcbbbe7c's; then 202 to 210, 219 to 224, 232 to 237.
+L4 The tip's film, 7: x 145 to 153, 157 to 161, 169 to 175, 181 to 197, 201 to 217, 221 to 229, 237 to 241. Each over each neighbour by 1 px. Its two
+   middle runs are 17 px each: that is its row 4, red.
+L5 bcbbbe7c's low point at x 185 to 197 IS its longest level run, 13 px, row 4's reading. So a step of his right moves row 4's own run and one of row 10's
+   six points at once, each with 1 px of room.
+L6 So for K3 (b6127/a5.page.txt, A4): row 10's room is 0 of its count and 1 px in height at every one of the six; row 4's room is 1 px. K3 stays on paper.
+L7 Forecast: the left three each over a neighbour by 1 px only: held.
