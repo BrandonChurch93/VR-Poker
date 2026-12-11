@@ -757,3 +757,17 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
   Donnie's things in the left hand's 8 (STATED, the bottle); the hand's balls against Donnie's two things; anything
   after 3 s.
 - FALLEN FORECASTS since mail 452: none; nothing was forecast, nothing run.
+
+## Brought up to mail 456 (written 3:38 PM MT, Dec 11, 2026, by the clock)
+
+- "TURN 195" IS TWO PLACES (sections 155, 156): as my tools set the bottle, x 195.1, z 23.5 mm for the quarters and
+  x 184.8, z 102.1 mm for the flare, 79.3 mm apart in 90 of 90. Section 154's turn-195 cells are not of one place.
+- NO to the 24 turns (the lead's B6557 (2)): not started, not mapped. The bottle's move is the road taken last.
+- THE FIVE LISTS (B6557 (3); section 157), by file and prints, nothing run: 71 places; my 900 starts read the first
+  of each and no other (MEASURED for the quarters and the flare; one start's print for the darts; another tool's
+  print for the bottle rocket; the dice by file only). Not read: 66. One read of them, both hands, 90 starts each:
+  56 minutes at turn3's time, and a tool to write first. Said, not started.
+- STILL NOT READ: the 66 places; the 30 cells of section 154; why glass.You stands on the quarters' turn 195; what
+  tips Donnie's things in the left hand's 8 (STATED, the bottle); the hand's balls against Donnie's two things;
+  anything after 3 s.
+- FALLEN FORECASTS since mail 454: none (P1 to P3 met, section 156).
