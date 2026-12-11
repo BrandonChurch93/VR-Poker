@@ -1,0 +1,5 @@
+NM seed 3 keys_lost at tick 101160, shown 101161; pot_pushed: [{"kind":"pot_pushed","to":["Donnie"],"tick":101160,"hand":18}]
+NM seed 3 tick 101161 (+1): Sal idle [rest] 101044 to 101060 (16 ticks; begins -116 after keys_lost), queue []
+NM seed 3 tick 101164 (+4): Sal take the keys [react] 101164 to 101236 (72 ticks; begins 4 after keys_lost), queue []
+NM seed 3 tick 101236 (+76): Sal idle [rest] 101236 to 101252 (16 ticks; begins 76 after keys_lost), queue []
+NM seed 3 tick 101576 (+416): Sal gather the cards [game] 101576 to 101684 (108 ticks; begins 416 after keys_lost), queue []

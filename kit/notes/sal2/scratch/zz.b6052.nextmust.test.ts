@@ -31,5 +31,7 @@ it.skipIf(!builtOnDisk("rough"))(`Sal's next must, seed ${seed}`, async () => {
     for (; seen < h.length; seen++) console.log(`NM seed ${seed} tick ${world.tick} (+${world.tick - from}): the game: ${JSON.stringify(h[seen]).slice(0, 160)}`);
     night.engine.step(1);
   }
+  // Added 10:58 PM MT after the first run printed no end: the read's last tick, whether the night was over, and how many happenings the list held.
+  console.log(`NM seed ${seed} THE READ ENDED at tick ${world.tick} (+${world.tick - from}); the night over: ${String(world.game.over)}; happenings in the list at the end ${hs().length}, the last: ${JSON.stringify(hs().slice(-3)).slice(0, 300)}`);
   off();
 }, 300_000);
