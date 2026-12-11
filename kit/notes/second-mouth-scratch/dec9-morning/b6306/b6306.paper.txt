@@ -1,0 +1,109 @@
+b6306.paper.txt, written 9:19:05 AM MT Dec 11 (clock read).
+
+PAPER FOR B6306 (5), (6), (7). The second mouth's builder. By file and by the kept logs. No draw, no make, no read run for it.
+Files read: tests/world.donnie.mouthpage.test.ts, pipeline/mouth/fit/donnie.json, pipeline/mouth/fit_mouth.py and
+pipeline/mouth/built/donnie.film.json, each by git show bcbbbe7c:<path>; the kept logs page_c108.film.log (the base) and
+page_wr07.film.log; my pushed prints c107read.out and c108read.out. Every number below is MEASURED from those unless marked.
+
+MISSES FIRST
+ M1. In b6285.paper.txt I wrote for row 7 "Item: none. The band is the head's skin, the lamps and the page's grade." That
+     named the wrong side. By the test's own copy numbers his band stands 1.3 Lum from the copy's and his teeth 12.9 Lum
+     over the copy's (below). The teeth's paint is set in my own fit file.
+ M2. I wrote "none" for rows 7 and 15 without reading my own fit file's keys against them. Keys of mine that set what those
+     rows read are named below. None of them was on my list.
+ M3. In Mails 456 and 457 I wrote "why both gaps narrow downward: UNKNOWN" whole. Half of it was already in my pushed print
+     c107read.out and I did not draw it out: see (6)(b).
+ M4. No number of mine meets (7). See the end.
+
+(5) ROWS 7, 8, 15
+
+ROW 7, "his upper teeth as lit stand over the top band of his lower lip": 1.058, bar 0.986 within 0.05 (0.936 to 1.036).
+ What it reads: the mean Lum of the teeth_upper node's outline, 170.0 over 2379 px, over the mean Lum of the lip's top band
+   (page x 823 to 857, y 603 to 610, 280 px), 160.7.
+ Against the copy (the test's lines 211 to 213): the copy's teeth 157.1, its band 159.4. His band is 1.3 over; his teeth are
+   12.9 over. To stand inside at his band the teeth must read 166.5 or less: 3.5 Lum down.
+ Meshes: the teeth = the teeth_upper node (my piece). The band = the head's skin (0 of its 280 px hold two draws, c106;
+   the 7 middle columns under the lip's top are flat skin colour).
+ Numbers that set the teeth's light, in MY file pipeline/mouth/fit/donnie.json: teethLift.film."1" = 2.5 (the upper row's
+   lift; by the code it may not go under 1), teethTopShade.film (gain 0.3), teethEndsShade.film, normalsUp.film."1" = 40,
+   and teethLightAfterLift (absent now = 1; fit_mouth.py line 1408: a number within 0 to 1 times a row's colour after the lift).
+   On top of them: the lamps (src/world/lights.ts, the light's owner) and the page's grade (not mine).
+ Numbers that set the band: the head's colour picture and lip shape (the head's builder), the lamps and the skin grade
+   (lights.ts, the light's owner).
+ Can it be moved from my own file: YES by the code's words, for the teeth. How far and at what risk: under (7).
+
+ROW 8, "his lower lip's light falls from its top band to its box": 1.064, bar 1.18 within 0.05 (1.13 to 1.23).
+ What it reads: the band's mean Lum 160.7 over the lip's box (page x 823 to 857, y 604 to 621, 630 px) at 151.0.
+ Against the copy: band 159.4 over box 135.1. His band is 1.3 over the copy's; his box is 15.9 over. To stand inside at his
+   band the box must read 142.2 or less: 8.8 Lum down.
+ Mesh: the head's skin alone. Band and box hold 0 px of two draws (c106); the 7 middle columns from the lip's top down are
+   406 px of flat skin colour (the base's row print).
+ Numbers: the lower lip's paint (the head's colour picture) and the lip's shape, how it turns from the lamps down to the
+   crease: the head's builder's file. The lamps and the skin grade with its mouth box: lights.ts, the light's owner's.
+   Which of the two holds the 8.8 Lum: UNKNOWN; no kept print holds the box's paint alone.
+ Can it be moved from my own file: NO. No key of my fit touches the head's skin. The row's own head note says so too (the
+   test's line 226, B4788 (4): "it goes to Donnie's head by name; you change nothing for it"). TO CARRY: the head's builder,
+   or the light's owner if the paint alone reads a fall and the lamps flatten it.
+
+ROW 15, "the hold: no px under Lum 40 of the mouth's piece stands in the box at either corner": 38 and 27 px, bar 0.
+ What it reads: at the hold's shapes (the test's own LAUGH_HOLD, line 932), a box of 10 x 6 px at the lip loop's corner
+   point (points 2342 at the picture's right, 1705 at its left); px of the piece under Lum 40.
+ The print: right box: hollow 38, lower teeth 1, skin 21; under Lum 40: hollow 38 (mean Lum 21), skin 2. Left box: hollow
+   27, lower teeth 4, skin 29; under Lum 40: hollow 27 (mean Lum 25.6).
+ Mesh: the hollow of the mouth's piece, seen between the head's lips at the corner.
+ Numbers, three kinds:
+   (a) how far the head's lips stand open at the corner point at the hold: the head's shapes (the head's builder) and the
+       weights of the hold (the test's own; the faces' owner's in the game).
+   (b) the hollow's light, in MY file: hollowFloor.film = [0.062, 0.018, 0.025], hollowGain = 0.3, oneLight.
+   (c) where the piece's corner stands behind the lips, in MY file: rings (cornerTurns 0.1, backMm 2.0, inMm 0.5,
+       cornerLining points 8, share 0.8); and the piece's ends as made by make_piece.py (not mine).
+ Can it be moved from my own file: by (b) only as a paint trial, shut by B6168 (3) and B6216, and with no forecast: the
+   hollow's px would have to rise from 21 and 25.6 to 40 and over, while row 13 counts the same hollow as dark at cuts of
+   Lum 60, 70 and 80 at the laugh. Whether one floor serves both: UNKNOWN. By (c): UNKNOWN, in no draw. B5393 opens no mend of the
+   ends. TO CARRY: (a) to the head's builder, if the lips are to close the corner over the hollow.
+
+ROWS 5, 9, 12 LEFT, one line each
+ Row 5, 0.756 and 0.805 (at most 0.61 and 0.76): the height of the outline's end bands over its middle third. Mesh: the
+   teeth_upper node as the upper lip leaves it seen. The knob moved it 0.013 and 0.004. From my file, not by the knob.
+ Row 9, 0.712 and 0.805 (0.39 and 0.64 within 0.06): the same for the outermost 8 in 100 columns. The knob: 0.003, 0.009.
+ Row 12 left, 0.673 (0.443 within 0.06): the outer tenth's height over the middle tenth's. The knob: 0.011.
+ For all three: the number is the end teeth's seen height. In MY file the key made for it is
+   upperRow.rootsByTier.film.across (fromMm 5, toMm 15, upMm 1.5) and its second ramp across.ends (upMm, backMm; absent
+   now; fit_mouth.py line 638: "the end teeth show shorter under the lip"). In the head's builder's file: how low the upper
+   lip's edge stands over the end teeth at the laugh. Forecast for my key: UNKNOWN; it is in no kept log on this tree, and
+   it moves the ends, which B5393 shuts. Rows at risk by the code's words: 4, 10, 11, 1 and 13.
+
+(6) ROW 13
+ (a) Whose skin ends the right gap. The parts' picture cannot say: the piece is kept in the head's draw (my fit: keepInHead,
+     oneSheet) and its lip-loop copies are not the hollow's colour.
+     THE READ I NAME: the nearest triangle as drawn under each px, by draw and by triangle row, as print c105 does for the
+     band; over the px between the right gap's dark end and 33 px from the row's end (195 px), over the 4 and 1 px named
+     skin inside the gaps, and over the 7 and 4 named lower teeth. That print gives the draw and the head's three part
+     marks for each px. Which mark is the piece's laid part I take, before the draw, from my fit's film.liningRows (point
+     rows 18675 to 18945 and 19251 to 26531) and its liningNote.
+     Cost: one draw of the base film with one print more on the scratch copy; no make, no bar. NOT RUN.
+ (b) Why the gaps narrow downward. Already in my pushed print c107read.out (MEASURED, not said in my mails): on both sides
+     the tooth side of the dark stands still and the corner side comes in about 1 px for each row of px down. Left: the dark
+     runs x 116 to 132 at y 93 and x 125 to 132 at y 105. Right: x 264 to 281 at y 94 and x 264 to 274 at y 104.
+     So the gap narrows because what bounds it at the corner side slants in toward the row; the teeth's end does not move.
+     Which mesh that slanting edge is (the head's lower lip rising to the corner, or the piece's corner lining): UNKNOWN.
+     THE READ I NAME: the same triangle print as (a), on the first lit px beyond the dark in each of the 13 and 11 rows of
+     px. The same one draw. NOT RUN.
+     A second read, at rest and with no draw, would only say over again from c107's kept list what stands above. NOT RUN.
+
+(7) ONE NUMBER IN MY OWN FILE: NONE MEETS YOUR WORDS. The nearest, written out so that you can weigh it:
+ teethLightAfterLift = {"film": {"1": 0.90}} in pipeline/mouth/fit/donnie.json (the upper row on film alone, after the lift).
+ FORECAST for row 7, a RECKONING: the test's head note (lines 221 to 225) holds one read of the same kind: the teeth_upper
+   colours times 0.85 took that row from 0.938 to 0.884 over a band of 178, the teeth from about 167.0 to 157.4 Lum, on
+   another tree, Dec 9. By that slope 0.90 takes his teeth
+   from 170.0 to about 163.7 and row 7 from 1.058 to about 1.02, inside 0.936 to 1.036. Rows 8 and 15: not touched.
+ WHY IT DOES NOT MEET (7): (i) it is a paint trial, shut by B6168 (3) and B6216. (ii) I cannot write that it takes no green
+   row out. The outline is cut at Lum 127 of a picture that draws the teeth with their paint. A row darker by that share
+   reads as the base cut at about 132. Rows 10 and 11 are green at 127 and red at 194; where between they turn is in no
+   kept log. Row 10's room is 0. Rows 2, 4, 13, 14 and row 1's count read the same outline. (iii) the slope is from another
+   tree and another head file.
+ What would turn (ii) from UNKNOWN to a number: one draw of the base film, nothing made, with a side print of rows 2, 4,
+   10, 11, 13 and the outline at cuts 130, 132 and 134. NOT RUN.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
