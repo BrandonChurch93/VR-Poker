@@ -1,0 +1,33 @@
+fre() { df -m / | tail -1 | awk '{print $4}'; }
+pvals() { sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_$1.log | grep -E 'seed:|worstsMs|leastWorstMs' | tr -s ' ' | tr '\n' ' ' | cut -c1-500; }
+wlast() { sed 's/\x1b\[[0-9;]*m//g' /tmp/b6001_unit.log 2>/dev/null | grep -E '^ *(✓|❯|×|↓) +unit +' | tail -1 | tr -s ' ' | cut -c1-110; }
+wfiles() { sed 's/\x1b\[[0-9;]*m//g' /tmp/b6001_unit.log 2>/dev/null | grep -cE '^ *(✓|❯|×|↓) +unit +[^ ]+\.test\.'; }
+stamp "PR131 begins: B6001 (3) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: set A the placer alone five times; then the unit whole one file at a time with set B the placer five times beside it; HEAD $(git rev-parse HEAD); status lines $(git status --short | wc -l); free $(fre) MB"
+sleep 30
+for K in 1 2 3 4 5; do
+  stamp "before A$K: load $(cut -d' ' -f1-3 /proc/loadavg); vitest alive $(pgrep -fc 'vitest'); free $(fre) MB"
+  step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t95_placerA_$K nights tests/ui.placer-budget
+  stamp "A$K values: $(pvals l_t95_placerA_$K)"
+  sleep 10
+done
+if [ "$(fre)" -lt 1000 ]; then stamp "STOP: free $(fre) MB under 1000; the unit whole NOT BEGUN"; else
+stamp "the unit whole begins (one file at a time): npx vitest run --project unit --no-file-parallelism --maxWorkers=1; free $(fre) MB"
+( npx vitest run --project unit --no-file-parallelism --maxWorkers=1 --reporter=default --reporter=json --outputFile=/tmp/b6001_unit.json > /tmp/b6001_unit.log 2>&1; echo "exit $?" >> /tmp/b6001_unit.log ) &
+WPID=$!
+sleep 60
+for K in 1 2 3 4 5; do
+  stamp "before B$K: load $(cut -d' ' -f1-3 /proc/loadavg); the whole alive $(kill -0 $WPID 2>/dev/null && echo yes || echo NO); node processes $(pgrep -fc 'node'); the whole's files printed $(wfiles); its last line: $(wlast); free $(fre) MB"
+  step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t95_placerB_$K nights tests/ui.placer-budget
+  stamp "B$K values: $(pvals l_t95_placerB_$K) | the whole alive after $(kill -0 $WPID 2>/dev/null && echo yes || echo NO); load $(cut -d' ' -f1-3 /proc/loadavg)"
+  sleep 10
+done
+stamp "set B ended; the whole runs on alone; files printed $(wfiles); free $(fre) MB"
+TICK=0
+while kill -0 $WPID 2>/dev/null; do
+  if [ "$(fre)" -lt 1000 ]; then stamp "STOP: free $(fre) MB under 1000; the unit whole is stopped at $(wfiles) files printed"; pkill -f "b6001_unit.json"; sleep 5; break; fi
+  TICK=$((TICK+1)); if [ $((TICK % 60)) -eq 0 ]; then stamp "the whole runs: files printed $(wfiles); free $(fre) MB; load $(cut -d' ' -f1-3 /proc/loadavg)"; fi
+  sleep 10
+done
+stamp "the unit whole ended: $(tail -1 /tmp/b6001_unit.log | cut -c1-40); $(sed 's/\x1b\[[0-9;]*m//g' /tmp/b6001_unit.log | grep -E 'Test Files|^ +Tests |Duration' | sed 's/  */ /g' | tr '\n' ';' | cut -c1-300); status lines $(git status --short | wc -l); free $(fre) MB"
+fi
+stamp "PR131 ends"
