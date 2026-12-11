@@ -148,3 +148,16 @@ As far as a file can say:
 
 Nothing built, turned, repainted or recoloured. No row moved. The
 normals road, the paint, the lips' gap, film bytes: shut as ruled.
+
+## (c) again: a reader by file, forecast before its run (2:17 PM MT)
+
+To fill miss 3 in part. The reader opening_and_upper_row_by_the_
+corners_at_a_face_on_a_fitted_file.py is committed with this line,
+then run once on the fitted film 2da45963: one process, no draw.
+It reads straight from the front in the head's own frame, not from
+a seat, and says so in its first line; it is not laid beside his
+px. FORECAST (STATED, from no run), at the test's laugh: 2 mm
+inward of each corner the opening stands 3 mm high or more on both
+sides (under 1 mm on either is a miss); the upper row's span
+between the edges there is 2 mm or more on both sides; the two
+sides differ by under 2 mm. It calls nothing MET.
