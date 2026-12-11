@@ -1,0 +1,22 @@
+q3shade PAGE (after B6148; my own next item). Written 3:40:05 AM MT Dec 11, 2026 (clock read). Files alone. No draw, no make, no bar moved, no paint key changed.
+MEASURED: python3 -B q3shade.py > q3shade.out; words and forecast pushed before it at 909c87ff.
+
+S1 The key. bcbbbe7c's fit holds teethEndsShade.film: left stops [11.0, 1.0], [17.5, 0.83], [26.7, 0.53]; right [11.0, 1.0], [17.7, 0.66], [26.5, 0.45]
+   (the piece's mm from its middle line; gain on the upper row's own colours). The tip's fit at 0743e0b4 holds no such key at all (null).
+   So the tip's film has no paint of mine at the row's ends, and bcbbbe7c's has it at both.
+S2 The check of my reckoning (the piece's x back from the film's points, scale 1.25): it shades 285 of 398 points at the left and 288 of 406 at the right;
+   the built report says 289 of 401 and 287 of 403. Within 5 points; the least gains are the report's (0.53, 0.45). The reckoning is taken, as near and not exact.
+S3 The page's row 3 box at the seat's eye in the laugh (the row as rule P finds it: page x 770 to 900). The mean gain my key lays there, by px:
+   the picture's left end band (page x 770 to 791, the piece's x -26.7 to -19.7 mm): 0.667 (0.530 to 0.758)
+   the middle third: 1.000
+   the picture's right end band (page x 879 to 900, the piece's x 15.3 to 24.2 mm): 0.621 (0.504 to 0.781)
+   What the lips hide is not taken off. From the seat the right band holds 1,771 px of the row and the left 909.
+S4 Beside the stills (q2ends.out, rule P): left, the copy 0.932, bcbbbe7c's 0.867, the tip's 0.952; right 0.700, 0.741, 0.890.
+   So where my key lays 0.667 at the left the still reads 0.867 against the tip's 0.952 with no key; where it lays 0.621 at the right, 0.741 against 0.890.
+   The still's share does not go as the gain, and the tip is another fit on another film of the head: a rough guide and no rule.
+S5 What that says, on paper alone: the copy's left (0.912 to 0.978 by the five rules) stands between bcbbbe7c's with the left stops (0.845 to 0.873) and
+   the tip's with none (0.946 to 0.952); by four rules of five nearer the tip's. The left stops were set to the old left bar of 0.84.
+   NO MAKE: the page's left reads 0.827 under the old bar with this key; lighter left stops would turn that reading red while the old bar stands
+   (B6089 (5): on paper and not made). The two bars are the lead's to set.
+FORECASTS. The tip's fit holds no key: held. The check within 5 points: held. Left 0.62 to 0.75: held. Middle 1.00: held. Right 0.50 to 0.62: MISSED by 0.001 (0.621).
+UNKNOWN: what the left would read with other stops (no make, no draw); the same from his face's front; how the still's Lum goes with the gain.

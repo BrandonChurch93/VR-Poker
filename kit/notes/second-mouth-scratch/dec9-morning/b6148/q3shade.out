@@ -1,0 +1,10 @@
+bcbbbe7c's fit, teethEndsShade.film: left [[11.0, 1.0], [17.5, 0.83], [26.7, 0.53]]; right [[11.0, 1.0], [17.7, 0.66], [26.5, 0.45]]. The tip's fit (0743e0b4) holds: null.
+bcbbbe7c's built report: {'left': {'upperTeethPointsShaded': 289, 'ofUpperTeethPointsAtThatSide': 401, 'leastGain': 0.53}, 'right': {'upperTeethPointsShaded': 287, 'ofUpperTeethPointsAtThatSide': 403, 'leastGain': 0.45}}
+teeth_upper: 804 points, 1452 triangles; the piece's x reckoned back: -26.78 to 26.78 mm (scale 1.25).
+   CHECK left: my reckoning shades 285 of 398 points, least gain 0.5300; the built report says 289 of 401, least gain 0.53.
+   CHECK right: my reckoning shades 288 of 406 points, least gain 0.4500; the built report says 287 of 403, least gain 0.45.
+THE LAUGH'S PEAK from the seat's eye. Triangles of the upper row that face the eye: 790 of 1452. Each band: the mean gain of my paint, each triangle weighed by its px (not by what the lips hide).
+   the picture's left end band (page x 770 to 791): 93 triangles, 909 px; the piece's x -26.7 to -19.7 mm; gain: mean 0.667, least 0.530, most 0.758.
+   the middle third (page x 814 to 856): 158 triangles, 1628 px; the piece's x -10.7 to 6.3 mm; gain: mean 1.000, least 0.990, most 1.000.
+   the picture's right end band (page x 879 to 900): 179 triangles, 1771 px; the piece's x 15.3 to 24.2 mm; gain: mean 0.621, least 0.504, most 0.781.
+Beside, q2ends.out, rule P, the laugh from the seat: left the copy 0.932, bcbbbe7c's 0.867, the tip's 0.952; right 0.700, 0.741, 0.890.
