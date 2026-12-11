@@ -1,0 +1,28 @@
+lip11_note3.txt -- dated note beside lip11_next_words.txt (fe6a223b) and lip11_next.py (ebe0d9b7), by /root/vince_head_second; written
+after the clock read 12:24:26 PM MT, Friday December 11. The read was ordered by the lead's B6407 (1). Each number below was read on
+the two prints lip11_next.rough.print.txt (f103e6b1) and lip11_next.film.print.txt (b5b0c06c) before this note was written. No paint
+was made, no head file, no draw, no test. These are no numbers of line 11 or of line 12.
+
+THE CONTROL at factor 1, both tiers: the reckoned unlit colour is the unlit colour now, value for value: YES; the recipe on the still
+is lips_rest_outline.py's own UPPER LIP px and LOWER LIP px, column for column, and its line's row (y 365); unlit 0 of 28 at 2.0 or
+over; lit 25 of 28 with none; line 12's share 0.4344 film, 0.4672 rough: each AS THE WORDS.
+
+THE FORECAST AGAINST THE READ (the three factors q + 2.0, 4.0, 6.0 in that order):
+ (N1) film, unlit columns at 2.0 or over of 28: 2, 25, 28 (forecast: no more than 6; 24 or more; 28): HELD. Rough reads 3, 28, 28.
+ (N2) unlit at q + 4.0: rough 28, film 25 (forecast: rough fewer than film): FELL.
+ (N3) film, lit reckoning, columns with no upper lip of 28: 21, 14, 8 (forecast: more than 4; more than 4; 3 to 6); of the 11
+      middle with none: 11, 10, 8 (forecast: more than 2 at each): FELL, by the third number of the 28 (8 against 3 to 6).
+      Rough reads 21, 12, 6 and of the 11 middle 10, 9, 6.
+ (N4) lit reckoning, the middle height where an upper lip is read: film 2.0, 3.0, 5.0; rough 2.0, 3.0, 7.0 (forecast: 3 to 5 px
+      on both tiers): FELL on both.
+ (N5) lit reckoning, line 12's share: film 0.4273, 0.4158, 0.4092 against 0.4344 now (at q + 6.0 lower by 0.0252): HELD on film.
+      Rough 0.4693, 0.4662, 0.4628 against 0.4672 now (at q + 2.0 it is not lower; at q + 6.0 lower by 0.0045): FELL on rough.
+ (N6) film, lit reckoning, the lower lip's middle and greatest over the 28: 1.0 and 9; 1.0 and 9; 1.5 and 9 against 1.5 and 9 now
+      (forecast: as now at every factor): FELL. Rough reads 1.0 and 10 at every factor and now.
+ COST FORECAST (root 0 MB; under 400 MB of memory and under 10 s a tier): rough 2.1 s and 317 MB; film 4.5 s and 420 MB: the
+      memory FELL on film. Root's free by the tool's own lines: 1,666 MB at each run's start and end (the guard's line: 1,667).
+
+BESIDE, read on the same prints: in the lit reckoning the line's row stays y 365 at every factor on both tiers; the columns whose
+line px moved: film 2, 6, 8 of 28; rough 0, 0, 0. The px of the box (x 624..651, y 340..400) that changed by a level or more
+beyond set A's 84: film 116, 124, 128 (rows y 357..365, 356..365, 356..365); rough 249, 258, 267 (rows y 352..366, 351..366,
+351..366). The lit reckoning lays the page's light as one multiplier a px on the base colour; whether it is so is NOT read.
