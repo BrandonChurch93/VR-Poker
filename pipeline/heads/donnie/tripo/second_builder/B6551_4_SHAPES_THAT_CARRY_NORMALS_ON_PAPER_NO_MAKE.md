@@ -176,3 +176,73 @@ STATED, from no read, committed before the read:
   them.
 - Y9: the fitted film 2da45963 and the join's own film db9ba1f1
   carry no NORMAL in any target of any draw (0 of all targets).
+
+## MISS (3:37 PM MT): my OWN records were not sought; Y7 fell
+
+I sought the first builder's records and not my own. My own hold
+this very ground, of Dec 8 and 9, and I wrote Y7 against them.
+
+Y7 MISSED. MEASURED by file (the join's tree at 0743e0b4e):
+- pipeline/mouth/fit_mouth.py lines 412 to 413 read a shape's
+  NORMAL where the head's targets are POSITION and NORMAL; lines
+  1387 to 1392 write it back as floats (kept points keep theirs,
+  the lip loop's copies take their loop point's, the fit's own
+  new points get zeros). Its comment: "a head whose shapes carry
+  steps of the normals too (Donnie's rough, 900b8e93 on)".
+- pipeline/mouth/teeth_nodes.py line 40 STOPS on such a head:
+  assert every target is POSITION alone, "a head whose shapes
+  carry more than POSITION is not handled".
+- So my mail's line of 3:33 PM "by file the page takes a shape's
+  normal" is true of the loader and the material and NOT of the
+  join's build: the fit carries it, the teeth step stops. The
+  teeth step's file is its owner's, not mine.
+
+My own records (second builder's, Dec 8 and 9; STATED from them,
+not run again):
+- B5546 (1), NOT_MET.md 1075 to 1085, by the 5 degree rule on
+  TODAY's files (reader e99e2e6e8): no shape carries a NORMAL
+  (film 0 of 67, rough 0 of 57). Film ecafd11e, spare 90,224 B:
+  the laugh's 10 shapes 13,088 rows, 183,232 B; the blink's 853
+  rows, 11,942 B; all 67 shapes 84,392 rows, 1,181,488 B. Rough
+  0ede6f9a: the laugh 5,134 rows, 71,876 B; the blink 3,948 B;
+  all 390,488 B. These, not my "rows by move" above, are the
+  bytes by the first builder's rule on today's files.
+- Trial z1 (B4600, B4605; not landed): the smile's pair as sparse
+  signed bytes: film +18,460 B (1,733 and 1,605 rows), rough
+  +9,660 B; it needs KHR_mesh_quantization; the join's fit reads
+  a signed byte as a whole number (trial_z1_written_*.json;
+  shape_normal_rows_as_floats.py's header).
+- Trial z2 (not landed): the same rows as floats: film +48,388 B
+  (9,958,164 B), rough +24,108 B. Through the join's fit and a
+  copy of the teeth step changed in memory (teeth_nodes_carrying_
+  normals.py): rough 772 rows kept, 0 lost; film 1,733 rows, 1,492
+  kept, 241 raw points with a row the fitted file does not hold
+  (trial_z2_normals_after_the_fit_*.json).
+- z2's stills against the standing fitted pair, the lead's bar
+  B4605 (4) (0 px differing over 8 outside the corner's box):
+  rest 0 and 0; the hold 22,188 px film and 22,577 rough; the
+  smile 22,730 and 21,155: not within the bar (trial_z2_px_
+  differing_outside_the_corners_box_gl.json). The road was then
+  closed (B5546, B5548, B5572 (3)).
+
+Y8: NOT JUDGED. His records in this folder name no fitted file of
+a head whose shapes carry normals (rg: none of his three fit
+records holds the word). But the fit's own comment says a rough
+of his "900b8e93 on" did; which rough: UNKNOWN, not read.
+
+## FORECAST for the reader of the 5 degree rule by group (3:37 PM MT)
+
+Reader: shape_normal_rows_over_5_degrees_by_group_and_targets_
+that_carry_a_normal.py, committed with this block, not yet run.
+Heads NOT FITTED for the rows (film ecafd11e, rough 0ede6f9a);
+the targets' count also on 2da45963, on copies of db9ba1f1 and
+6d6ee6fb, and on 1b847a62. STATED, from no run:
+- Y9 (as above): 0 targets carry a NORMAL in all six files.
+- Y10: film, the laugh's 14: 13,900 to 15,500 rows; over the
+  spare. Rough: 5,400 to 6,000 rows.
+- Y11: film, the smile's 4: 3,900 to 4,900 rows, 54,600 to
+  68,600 B, UNDER the spare of 90,224 B. Rough: 2,000 to 2,400.
+- Y12: film, the blink's 2: 853 rows, 11,942 B. Rough 282 rows.
+- Y13: film, the speech's 41: 55,000 to 70,000 rows.
+- Y14: film, the four together (45 shapes): 58,000 to 73,000
+  rows, 9 to 11 times the spare. All of the file: 84,392 rows.
