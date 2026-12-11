@@ -1,0 +1,728 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/kinds_and_the_files_that_name_their_rulings.py",
+ "says": "a file found is a place to read, not a finding; text matched as written",
+ "folder": "pipeline/heads/donnie/tripo",
+ "table": {
+  "file": "b6356/rows_red_by_value_grouped_by_what_moves_them.json",
+  "sha256": "9a390a9d8c8ff21b3b625bc040069df9c112868244dc30c51793c103451eec01"
+ },
+ "pyFilesRead": 333,
+ "trialOrNotLandedFilesRead": 173,
+ "groups": {
+  "the head's shape (its points at rest and the shapes' rows)": {
+   "upper lids at the look down": {
+    "rows": 2,
+    "rulings": [],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "skin under the lower lip does not turn over": {
+    "rows": 4,
+    "rulings": [
+     "B1731 (6)"
+    ],
+    "pyFilesThatNameThem": [
+     "turned_by_weight.py",
+     "turned_px_from_the_seat.py",
+     "turned_under_the_lip_by_part.py",
+     "unturn.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "lip_trials_m0_m15_viseme_aa_not_landed.json",
+     "turned_by_weight_pair_in_hand_and_trial_c9_not_landed.json",
+     "turned_px_from_the_seat_film_trial_c10_not_landed.json",
+     "turned_px_from_the_seat_film_trial_c9_not_landed.json",
+     "turned_px_from_the_seat_rough_trial_c10_not_landed.json",
+     "turned_px_from_the_seat_rough_trial_c9_not_landed.json",
+     "turned_under_the_lip_by_part_trial_c9_not_landed.json",
+     "unturn_trial_film_fold_under_the_lower_lip_mm_10_not_landed.json"
+    ]
+   },
+   "fold under the lower lip does not turn over": {
+    "rows": 3,
+    "rulings": [
+     "B1731 (6)"
+    ],
+    "pyFilesThatNameThem": [
+     "turned_by_weight.py",
+     "turned_px_from_the_seat.py",
+     "turned_under_the_lip_by_part.py",
+     "unturn.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "lip_trials_m0_m15_viseme_aa_not_landed.json",
+     "turned_by_weight_pair_in_hand_and_trial_c9_not_landed.json",
+     "turned_px_from_the_seat_film_trial_c10_not_landed.json",
+     "turned_px_from_the_seat_film_trial_c9_not_landed.json",
+     "turned_px_from_the_seat_rough_trial_c10_not_landed.json",
+     "turned_px_from_the_seat_rough_trial_c9_not_landed.json",
+     "turned_under_the_lip_by_part_trial_c9_not_landed.json",
+     "unturn_trial_film_fold_under_the_lower_lip_mm_10_not_landed.json"
+    ]
+   },
+   "lids at his laugh's peak from the seat": {
+    "rows": 8,
+    "rulings": [
+     "B2892 (2)",
+     "B2902 (1)"
+    ],
+    "pyFilesThatNameThem": [
+     "dark_part_of_each_eye.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rough_trial_w4_suite_32_rows_read_not_landed.json",
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "lids from the seat at 26.3 degrees upright": {
+    "rows": 3,
+    "rulings": [
+     "B1824 (1)"
+    ],
+    "pyFilesThatNameThem": [
+     "ball_px_alone.py",
+     "eye_turned.py",
+     "lid_paint_line.py",
+     "lid_teeth_row.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "lower lids' edge on the file with each ball at the ends of the looks": {
+    "rows": 22,
+    "rulings": [
+     "B1971 (3)"
+    ],
+    "pyFilesThatNameThem": [
+     "lid_looks.py",
+     "lid_over_disc.py",
+     "lid_specks_page.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "lid_edge_on_the_page_held_and_cards_named_film_and_trial_sha256_e7aa375f_not_landed.json",
+     "lid_looks_held_with_the_aims_patch_half_and_none_named_pair_and_film_trial_sha256_e7aa375f_not_landed.json",
+     "lid_looks_on_the_trial_of_the_turn_sha256_1015a8a8_44082ac7.json",
+     "lid_looks_on_the_trial_under_his_disc_sha256_6951dc97_2e909053.json",
+     "lid_over_disc_trial_film_the_held_look_of_75eaf0d8_eyeball_R_lower_lid_sha256_e7aa375f_not_landed.json",
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "lids on the page: no counted px": {
+    "rows": 1,
+    "rulings": [
+     "B2013 (2)"
+    ],
+    "pyFilesThatNameThem": [
+     "lid_counted_px_row.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "lid_counted_px_off_the_edge_on_a_second_drawer_llvmpipe_the_three_trials.json"
+    ]
+   },
+   "left mouth corner at the widest speech": {
+    "rows": 1,
+    "rulings": [
+     "B1838 (5)"
+    ],
+    "pyFilesThatNameThem": [
+     "bag_doubles.py",
+     "corner_black.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "eyes' forwards, on the file": {
+    "rows": 4,
+    "rulings": [
+     "B1919 (2)"
+    ],
+    "pyFilesThatNameThem": [
+     "eye_aim.py",
+     "eye_axis.py",
+     "ring_lab.py",
+     "white_parts.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "ball_disc_trials_A_B_not_landed_rows.json",
+     "ball_turned_about_its_own_middle_trial_not_landed_eye_aim_at_the_held_look_26_3_film_sha256_44082ac7.json",
+     "ball_turned_about_its_own_middle_trial_not_landed_eye_aim_at_the_held_look_26_3_rough_sha256_1015a8a8.json",
+     "ball_turned_about_its_own_middle_trial_not_landed_eye_axis_film_sha256_44082ac7.json",
+     "ball_turned_about_its_own_middle_trial_not_landed_eye_axis_rough_sha256_1015a8a8.json"
+    ]
+   },
+   "mouth pocket does not come out": {
+    "rows": 1,
+    "rulings": [
+     "B2072"
+    ],
+    "pyFilesThatNameThem": [
+     "balls_one_sided.py",
+     "eye_back.py",
+     "eye_opening.py",
+     "first_drawn_by_draw.py",
+     "pocket_back.py",
+     "pocket_through.py",
+     "slit_cause.py",
+     "white_sides.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "ball_turned_about_its_own_middle_trial_not_landed_eye_opening.json",
+     "balls_one_sided_trial_copy_of_the_file_rough_sha256_729b8e4f.json",
+     "balls_one_sided_trial_copy_of_the_trial_under_his_disc_rough_sha256_6951dc97.json",
+     "eye_back_trial_under_his_disc_film_sha256_7dbad588_not_landed.json",
+     "eye_back_trial_under_his_disc_rough_sha256_dd3d51cd_not_landed.json",
+     "fleck_under_the_lower_lip_at_the_laugh_trial_film_sha256_e5d84f06_beside_file_sha256_657a61c8_not_landed.json",
+     "pocket_back_trial_film_margin_2_mm_not_landed.json",
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json",
+     "whites_by_side_on_the_page_rough_held_on_the_player_13_3_and_26_3_llvmpipe_named_sha256_729b8e4f_trial_under_his_disc_sha256_6951dc97_and_that_trial_with_the_balls_back_sha256_dd3d51cd.json"
+    ]
+   },
+   "upper lip in the spoken frame": {
+    "rows": 2,
+    "rulings": [
+     "B3542 (3)",
+     "B3551 (1)"
+    ],
+    "pyFilesThatNameThem": [
+     "upper_row_under_the_lip.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "upper_row_under_the_lip_trial_f1_frown_hold_not_landed.json",
+     "upper_row_under_the_lip_trials_f2_f2_m15_raw_not_landed.json",
+     "upper_row_under_the_lip_trials_m0_m15_fitted_not_landed.json"
+    ]
+   },
+   "eyes: held on the player": {
+    "rows": 2,
+    "rulings": [
+     "B1945",
+     "B2174 (2)"
+    ],
+    "pyFilesThatNameThem": [
+     "lid_looks.py",
+     "reread_eye_aim.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "lid_looks_held_with_the_aims_patch_half_and_none_named_pair_and_film_trial_sha256_e7aa375f_not_landed.json",
+     "lid_looks_on_the_trial_of_the_turn_sha256_1015a8a8_44082ac7.json",
+     "lid_looks_on_the_trial_under_his_disc_sha256_6951dc97_2e909053.json"
+    ]
+   },
+   "skin is shaded by the moved surface's normal": {
+    "rows": 4,
+    "rulings": [
+     "B2266 (5)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "upper lip keeps its height": {
+    "rows": 2,
+    "rulings": [
+     "B2312 (6)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "mouth corners on the page: no row of the head file": {
+    "rows": 4,
+    "rulings": [
+     "B2488 (3)"
+    ],
+    "pyFilesThatNameThem": [
+     "box_px_outside_the_opening.py",
+     "box_px_what.py",
+     "box_px_what_rows.py",
+     "skin_inside_the_opening_on_the_fitted.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "candidate_rough_at_the_laugh_readings_not_landed.json",
+     "corner_trial_c1_with_normals_rough_not_landed_px_outside_the_opening.json",
+     "corner_trials_film_not_landed_px_outside_the_opening.json",
+     "corner_trials_rough_c5_c6_c7_not_landed_px_outside_the_opening.json",
+     "corner_trials_rough_not_landed_px_outside_the_opening.json",
+     "gap_mend_trial_rough_page_rows.json",
+     "neck_mend_trial_rough_corner_rows.json",
+     "normal_trial_eight_shapes_rough_not_landed_px_outside_the_opening.json",
+     "rough_corner_trial_r11_not_landed_rows.json",
+     "rough_corner_trial_r13_not_landed_rows.json",
+     "rough_corner_trial_r3_not_landed_rows.json",
+     "rough_corner_trial_r4_and_the_two_sheets_not_landed_rows.json",
+     "rough_corner_trial_r5_not_landed_rows.json",
+     "rough_corner_trial_w3_not_landed_rows.json",
+     "rough_corner_trial_w4_not_landed_rows.json",
+     "rough_corner_trials_r14_w1_not_landed_rows.json",
+     "rough_corner_trials_r1_r2_not_landed_rows.json",
+     "rough_corner_trials_r6_r7_not_landed_rows.json",
+     "rough_corner_trials_r8_r9_r10_not_landed_rows.json",
+     "skin_inside_the_opening_film_widest_trials_not_landed.json",
+     "trial_f_film_mouth_boxes_readings_not_landed.json",
+     "trial_g_film_mouth_boxes_rows_readings_not_landed.json"
+    ]
+   },
+   "open mouth on the page: no black piece": {
+    "rows": 1,
+    "rulings": [
+     "B2512 (3)"
+    ],
+    "pyFilesThatNameThem": [
+     "box_px_outside_the_opening.py",
+     "box_px_what.py",
+     "box_px_what_rows.py",
+     "deep_points_with_the_skin.py",
+     "doubled_rows_cover.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "candidate_rough_at_the_laugh_readings_not_landed.json",
+     "corner_trial_c1_with_normals_rough_not_landed_px_outside_the_opening.json",
+     "corner_trials_film_not_landed_px_outside_the_opening.json",
+     "corner_trials_rough_c5_c6_c7_not_landed_px_outside_the_opening.json",
+     "corner_trials_rough_not_landed_px_outside_the_opening.json",
+     "fleck_at_the_mouths_corner_at_the_laugh_two_trials_rough_sha256_8b223fac_and_a682d9fc_beside_file_sha256_90406a6d_not_landed.json",
+     "fleck_under_the_lower_lip_at_the_laugh_trial_film_sha256_e5d84f06_beside_file_sha256_657a61c8_not_landed.json",
+     "neck_mend_trial_rough_corner_rows.json",
+     "normal_trial_eight_shapes_rough_not_landed_px_outside_the_opening.json",
+     "rough_corner_trial_r11_not_landed_rows.json",
+     "rough_corner_trial_r13_not_landed_rows.json",
+     "rough_corner_trial_r3_not_landed_rows.json",
+     "rough_corner_trial_r4_and_the_two_sheets_not_landed_rows.json",
+     "rough_corner_trial_r5_not_landed_rows.json",
+     "rough_corner_trial_w3_not_landed_rows.json",
+     "rough_corner_trial_w4_not_landed_rows.json",
+     "rough_corner_trials_r14_w1_not_landed_rows.json",
+     "rough_corner_trials_r1_r2_not_landed_rows.json",
+     "rough_corner_trials_r6_r7_not_landed_rows.json",
+     "rough_corner_trials_r8_r9_r10_not_landed_rows.json",
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json",
+     "skin_inside_the_opening_film_widest_trials_not_landed.json",
+     "trial_f_film_mouth_boxes_readings_not_landed.json",
+     "trial_g_film_mouth_boxes_rows_readings_not_landed.json"
+    ]
+   },
+   "open mouth on the page: no skin is drawn inside": {
+    "rows": 4,
+    "rulings": [
+     "B2686 (3)"
+    ],
+    "pyFilesThatNameThem": [
+     "box_px_outside_the_opening.py",
+     "box_px_what.py",
+     "box_px_what_rows.py",
+     "skin_inside_the_opening_in_memory.py",
+     "skin_inside_the_opening_on_the_fitted.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "candidate_rough_at_the_laugh_readings_not_landed.json",
+     "corner_trial_c1_with_normals_rough_not_landed_px_outside_the_opening.json",
+     "corner_trial_film_f15_not_landed_passes.json",
+     "corner_trials_film_not_landed_px_outside_the_opening.json",
+     "corner_trials_rough_c5_c6_c7_not_landed_px_outside_the_opening.json",
+     "corner_trials_rough_not_landed_px_outside_the_opening.json",
+     "neck_mend_trial_rough_corner_rows.json",
+     "normal_trial_eight_shapes_rough_not_landed_px_outside_the_opening.json",
+     "rough_corner_trial_r11_not_landed_rows.json",
+     "rough_corner_trial_r13_not_landed_rows.json",
+     "rough_corner_trial_r3_not_landed_rows.json",
+     "rough_corner_trial_r4_and_the_two_sheets_not_landed_rows.json",
+     "rough_corner_trial_r5_not_landed_rows.json",
+     "rough_corner_trial_w3_not_landed_rows.json",
+     "rough_corner_trial_w4_not_landed_rows.json",
+     "rough_corner_trials_r14_w1_not_landed_rows.json",
+     "rough_corner_trials_r1_r2_not_landed_rows.json",
+     "rough_corner_trials_r6_r7_not_landed_rows.json",
+     "rough_corner_trials_r8_r9_r10_not_landed_rows.json",
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json",
+     "skin_inside_the_opening_film_widest_trials_not_landed.json",
+     "trial_f_film_mouth_boxes_readings_not_landed.json",
+     "trial_g_film_mouth_boxes_rows_readings_not_landed.json"
+    ]
+   },
+   "laugh on the page: no lit px": {
+    "rows": 1,
+    "rulings": [
+     "B2686 (2)",
+     "B2757 (2)"
+    ],
+    "pyFilesThatNameThem": [
+     "lit_px_by_owner.py",
+     "lit_px_in_the_black.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "dark_twin_trial_rough_tw1_not_landed.json",
+     "laugh_corner_dots_trials_not_landed.json",
+     "rough_trial_w4_suite_32_rows_read_not_landed.json",
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json",
+     "trial_f_film_laugh_four_rows_readings_not_landed.json"
+    ]
+   },
+   "laugh on the page: no pale px of the head file": {
+    "rows": 1,
+    "rulings": [
+     "B2791 (2)"
+    ],
+    "pyFilesThatNameThem": [
+     "pale_px_edging_the_black.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "trial_f_film_laugh_four_rows_readings_not_landed.json"
+    ]
+   },
+   "laugh on the page: none of the head file's own": {
+    "rows": 2,
+    "rulings": [
+     "B2834 (3)"
+    ],
+    "pyFilesThatNameThem": [
+     "lip_inner_face_band.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "trial_f_film_laugh_four_rows_readings_not_landed.json"
+    ]
+   },
+   "eyes at the copy's size: the dark middle and the ring": {
+    "rows": 3,
+    "rulings": [
+     "B3247 (3)"
+    ],
+    "pyFilesThatNameThem": [
+     "disc_against_his.py",
+     "ring_and_middle_at_the_copys_size.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "ball_disc_trials_A_B_not_landed_rows.json",
+     "ball_turned_about_its_own_middle_trial_not_landed_disc_against_his.json",
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "eyes at the copy's size: each eye's dark part": {
+    "rows": 2,
+    "rulings": [
+     "B3247 (4)"
+    ],
+    "pyFilesThatNameThem": [
+     "ball_bulge_rings_take_the_discs_colour.py",
+     "cheek_squint_lids_to_a_part_of_rest.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "eyes at the laugh: the dark's share of the opening": {
+    "rows": 4,
+    "rulings": [
+     "B3297 (4)",
+     "B3311 (2)"
+    ],
+    "pyFilesThatNameThem": [
+     "dark_over_the_opening.py",
+     "dark_over_the_opening_row.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "eyes at the laugh, 13.3 from the seat": {
+    "rows": 2,
+    "rulings": [
+     "B3325 (3)"
+    ],
+    "pyFilesThatNameThem": [
+     "disc_width_over_the_opening_row.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "chin at his laugh's peak from the seat, by reader ty8": {
+    "rows": 8,
+    "rulings": [],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "upper lip's point under the mustache": {
+    "rows": 2,
+    "rulings": [
+     "B4088"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "lips' skin beside the mouth corners": {
+    "rows": 5,
+    "rulings": [
+     "B4327 (4)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "picture-right mouth corner at the carried hold": {
+    "rows": 1,
+    "rulings": [
+     "B4516 (3)",
+     "B4546"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   }
+  },
+  "the paint (Brandon's pictures, and the pictures at the hair's edge)": {
+   "eyes' discs: F3's hue": {
+    "rows": 2,
+    "rulings": [
+     "B1646 (5)",
+     "B1748 (1)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "lower lip is redder": {
+    "rows": 4,
+    "rulings": [
+     "B2338 (8)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "lower lip's top rim": {
+    "rows": 2,
+    "rulings": [
+     "B2338 (8)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "mustache's colour": {
+    "rows": 4,
+    "rulings": [
+     "B2338 (9)",
+     "B2488 (4)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "mustache's ends and thickness": {
+    "rows": 1,
+    "rulings": [
+     "B2338 (9)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "pale rim at the hair's front edge, bar by bar": {
+    "rows": 3,
+    "rulings": [
+     "B2660 (1)"
+    ],
+    "pyFilesThatNameThem": [
+     "far_skin_cause.py",
+     "pale_rim_line_by_line.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rim_mend_trials_rough_rm2b_rm3_rm4_not_landed.json"
+    ]
+   },
+   "skin beside the hair's front edge before the ear: the wedge and the dash": {
+    "rows": 3,
+    "rulings": [
+     "B2711 (2)",
+     "B2807"
+    ],
+    "pyFilesThatNameThem": [
+     "normal_rebase.py",
+     "teeth_px_in_a_picture.py",
+     "texels_against_his.py",
+     "texels_to_his_at_their_place.py",
+     "wedge_and_dash_px.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rim_mend_trials_rough_rm2b_rm3_rm4_not_landed.json",
+     "rough_trial_w4_suite_32_rows_read_not_landed.json"
+    ]
+   }
+  },
+  "the lamps and the grade": {
+   "round black middle on the page": {
+    "rows": 1,
+    "rulings": [
+     "B1787 (3)",
+     "B1803 (4)"
+    ],
+    "pyFilesThatNameThem": [
+     "lid_page_rows.py",
+     "pupil_row.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "ball_disc_trials_A_B_not_landed_rows.json",
+     "lid_page_rows_26_3_named_film_and_trial_sha256_e7aa375f_not_landed.json",
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "eyes at rest: the dark part of each eye is one whole piece": {
+    "rows": 4,
+    "rulings": [
+     "B2902 (1)"
+    ],
+    "pyFilesThatNameThem": [
+     "dark_part_of_each_eye.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rough_trial_w4_suite_32_rows_read_not_landed.json",
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "upper lip is lit at the mouth's middle": {
+    "rows": 3,
+    "rulings": [
+     "B2266 (5)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "upper lip is lit beside the mouth's middle": {
+    "rows": 3,
+    "rulings": [
+     "B2312 (6)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "pale rim on the skin at the hair's front edge before the ear, by the light alone": {
+    "rows": 1,
+    "rulings": [
+     "B2571 (6)"
+    ],
+    "pyFilesThatNameThem": [
+     "his_rim_normals.py",
+     "pale_rim_at_the_hairs_foot.py",
+     "rim_texels_trial.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "pale_rim_trials_not_landed_26_3.json",
+     "rim_mend_trials_rough_rm2b_rm3_rm4_not_landed.json"
+    ]
+   },
+   "shade under the temple end": {
+    "rows": 1,
+    "rulings": [
+     "B2957 (3)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   }
+  },
+  "the mouth's piece (and how it sits behind the lips)": {
+   "laugh on the page: no band under Lum 40": {
+    "rows": 1,
+    "rulings": [
+     "B3227 (1)",
+     "B3247 (1)",
+     "B3263"
+    ],
+    "pyFilesThatNameThem": [
+     "band_over_the_tooth_tops_row.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "laugh on the page: no dark line under Lum 40": {
+    "rows": 2,
+    "rulings": [
+     "B3227 (2)"
+    ],
+    "pyFilesThatNameThem": [
+     "line_above_the_tooth_tops.py",
+     "line_above_the_tooth_tops_row.py",
+     "lining_first_ring_behind_the_edge_at_a_mix.py",
+     "upper_lip_edge_height_at_a_mix_as_the_other_tiers.py",
+     "upper_lip_strip_behind_the_front_at_a_mix.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "line_above_the_tooth_tops_trial_c10_fitted_not_landed.json",
+     "line_above_the_tooth_tops_trial_c10_m0_fitted_not_landed.json",
+     "line_above_the_tooth_tops_trial_f1_fitted_not_landed.json"
+    ]
+   },
+   "rough head on the join at the laugh's peak: no px of the dark line above the tooth tops": {
+    "rows": 2,
+    "rulings": [
+     "B3406 (2)"
+    ],
+    "pyFilesThatNameThem": [
+     "line_px_by_part.py",
+     "line_px_by_part_row.py",
+     "parts_painted_trial.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "lower lip's left corner at the hold": {
+    "rows": 2,
+    "rulings": [
+     "B3843 (1)",
+     "B3857 (1)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "mouth corners at the laugh's hold show no dark px of the mouth's piece": {
+    "rows": 6,
+    "rulings": [
+     "B4220 (5)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "mouth corners at the page's closed smile show no dark px of the mouth's piece": {
+    "rows": 1,
+    "rulings": [
+     "B4220 (5)",
+     "B4383 (1)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   }
+  },
+  "the page (the body under the head and the head's pitch)": {
+   "chin on the page: the body is drawn before no px": {
+    "rows": 14,
+    "rulings": [
+     "B2103 (4)"
+    ],
+    "pyFilesThatNameThem": [
+     "chin_before_neck.py",
+     "chin_px_by_part.py"
+    ],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": [
+     "chin_before_the_body_pocket_back_trial_film_sha256_d80d9721_not_landed.json",
+     "chin_px_at_line_A6.79_film_trial_c10_not_landed.json",
+     "chin_px_at_line_A6.79_film_trial_c9_not_landed.json",
+     "chin_px_at_line_A6.79_rough_trial_c10_not_landed.json",
+     "chin_px_at_line_A6.79_rough_trial_c9_not_landed.json",
+     "rough_trial_w4m_with_disc_B_suite_read_not_landed.json"
+    ]
+   },
+   "chin at a spoken frame: at line A6.79's frame 171": {
+    "rows": 8,
+    "rulings": [
+     "B3503 (2)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   },
+   "chin at the spoken frame with the jaw open widest": {
+    "rows": 2,
+    "rulings": [
+     "B3542 (1)"
+    ],
+    "pyFilesThatNameThem": [],
+    "trialOrNotLandedFilesThatNameThemOrThoseTools": []
+   }
+  }
+ }
+}
