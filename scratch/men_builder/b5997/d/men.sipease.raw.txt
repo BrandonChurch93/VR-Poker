@@ -1,0 +1,13 @@
+TREE f4ddf42f with what git status shows:  men.sipease ad5a7a171bc2
+START 6:38:45 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/men.sipease.test.ts (10 tests) 23ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  01:38:45
+   Duration  254ms (transform 47ms, setup 0ms, import 61ms, tests 23ms, environment 0ms)
+
+EXIT 0 END 6:38:46 PM

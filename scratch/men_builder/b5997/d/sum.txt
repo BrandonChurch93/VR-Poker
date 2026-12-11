@@ -1,0 +1,11 @@
+files read 78 of 78 ; sum now {'passed': 589, 'expected fail': 19, 'failed': 12} rows 620
+sum on bc9d55e3 (all 78) {'failed': 21, 'passed': 577, 'expected fail': 19} rows 617
+files with at least one failed: ['men.pacestep', 'men.facereads', 'men.headcost', 'men.headturn', 'men.lookbound', 'men.sip', 'men.siprelease']
+DIFFER FROM bc9d55e3:
+  men.cutclock: now 9 passed (9) (exit 0); on bc9d55e3 1 failed | 8 passed (9)
+  men.sipcuts: now 42 passed (42) (exit 0); on bc9d55e3 1 failed | 41 passed (42)
+  men.emptyhold: now 73 passed (73) (exit 0); on bc9d55e3 2 failed | 71 passed (73)
+  men.moneyfar: now 31 passed | 2 expected fail (33) (exit 0); on bc9d55e3 2 failed | 29 passed | 2 expected fail (33)
+  men.joinread: now 4 passed (4) (exit 0); on bc9d55e3 1 failed | 2 passed (3)
+  men.pacebefore: now 23 passed (23) (exit 0); on bc9d55e3 2 failed | 19 passed (21)
+NOT READ: []

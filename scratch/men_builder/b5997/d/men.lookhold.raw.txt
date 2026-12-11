@@ -1,0 +1,29 @@
+TREE f4ddf42f with what git status shows:  men.lookhold 590a4f346b2f
+START 6:38:58 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.lookhold.test.ts > Sal (rough): a look begun shortly before a sip > the shoulders' yaw does not leave the first step's on the hold's way, on any of his sips
+MEASURED Sal rough, a look from the seat to Donnie begun before a sip, the sip's steps from its first to its grab, degrees:
+  sip.1, the look begun 56 ticks before: the shoulders' yaw 3.41 on the tick before the sip, then 5.40 5.32 5.06 4.64 4.08 3.42 2.70 1.98 1.32 0.76 0.34 0.00; the holds' largest move in one tick 52.4 mm (tick 4 of the sip; with the look arrived long before 52.1 mm); the look's whole yaw on the left eye 46.3 to 28.8
+  sip.1, the look begun 40 ticks before: the shoulders' yaw 0.00 on the tick before the sip, then 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00; the holds' largest move in one tick 53.0 mm (tick 4 of the sip; with the look arrived long before 52.1 mm); the look's whole yaw on the left eye 48.9 to 28.8
+  sip.1, the look begun 20 ticks before: the shoulders' yaw 0.00 on the tick before the sip, then 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00; the holds' largest move in one tick 53.0 mm (tick 4 of the sip; with the look arrived long before 52.1 mm); the look's whole yaw on the left eye 39.7 to 28.8
+  sip.1, the look begun 0 ticks before: the shoulders' yaw 0.00 on the tick before the sip, then 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00; the holds' largest move in one tick 53.0 mm (tick 4 of the sip; with the look arrived long before 52.1 mm); the look's whole yaw on the left eye -3.6 to 28.8
+  sip.2, the look begun 56 ticks before: the shoulders' yaw 3.41 on the tick before the sip, then 5.40 5.40 5.35 5.21 4.91 4.41 3.73 2.94 2.16 1.50 0.98 0.56 0.25 0.00; the holds' largest move in one tick 60.9 mm (tick 32 of the sip; with the look arrived long before 58.7 mm); the look's whole yaw on the left eye 46.3 to 28.8
+  sip.2, the look begun 40 ticks before: the shoulders' yaw 0.00 on the tick before the sip, then 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00; the holds' largest move in one tick 64.4 mm (tick 32 of the sip; with the look arrived long before 58.7 mm); the look's whole yaw on the left eye 48.9 to 28.8
+  sip.2, the look begun 20 ticks before: the shoulders' yaw 0.00 on the tick before the sip, then 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00; the holds' largest move in one tick 64.4 mm (tick 32 of the sip; with the look arrived long before 58.7 mm); the look's whole yaw on the left eye 39.7 to 28.8
+  sip.2, the look begun 0 ticks before: the shoulders' yaw 0.00 on the tick before the sip, then 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00; the holds' largest move in one tick 64.4 mm (tick 32 of the sip; with the look arrived long before 58.7 mm); the look's whole yaw on the left eye -3.6 to 28.8
+  sip.3, the look begun 56 ticks before: the shoulders' yaw 3.41 on the tick before the sip, then 5.40 5.33 5.11 4.75 4.27 3.68 3.04 2.37 1.72 1.13 0.65 0.29 0.00; the holds' largest move in one tick 58.4 mm (tick 4 of the sip; with the look arrived long before 58.1 mm); the look's whole yaw on the left eye 46.3 to 28.8
+  sip.3, the look begun 40 ticks before: the shoulders' yaw 0.00 on the tick before the sip, then 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00; the holds' largest move in one tick 58.9 mm (tick 4 of the sip; with the look arrived long before 58.1 mm); the look's whole yaw on the left eye 48.9 to 28.8
+  sip.3, the look begun 20 ticks before: the shoulders' yaw 0.00 on the tick before the sip, then 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00; the holds' largest move in one tick 58.9 mm (tick 4 of the sip; with the look arrived long before 58.1 mm); the look's whole yaw on the left eye 39.7 to 28.8
+  sip.3, the look begun 0 ticks before: the shoulders' yaw 0.00 on the tick before the sip, then 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00; the holds' largest move in one tick 58.9 mm (tick 4 of the sip; with the look arrived long before 58.1 mm); the look's whole yaw on the left eye -3.6 to 28.8
+
+ ✓ |unit| tests/men.lookhold.test.ts (4 tests) 799ms
+     ✓ the shoulders' yaw does not leave the first step's on the hold's way, on any of his sips  794ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  01:38:59
+   Duration  1.98s (transform 814ms, setup 0ms, import 1.02s, tests 799ms, environment 0ms)
+
+EXIT 0 END 6:39:01 PM

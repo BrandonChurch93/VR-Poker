@@ -1,0 +1,158 @@
+BEGIN 6:03:01 PM on f4ddf42fef7b52a6c8c1ebabd187ef4a0e1f59d1, git status 0 lines
+DISK before men.cutclock: 1837 MB 6:03:01 PM
+men.cutclock END 6:04:18 PM:  Tests 9 passed (9); EXIT 0
+DISK before men.sipcuts: 1837 MB 6:04:18 PM
+men.sipcuts END 6:08:17 PM:  Tests 42 passed (42); EXIT 0
+DISK before men.emptyhold: 1837 MB 6:08:17 PM
+men.emptyhold END 6:12:17 PM:  Tests 73 passed (73); EXIT 0
+DISK before men.moneyfar: 1837 MB 6:12:17 PM
+men.moneyfar END 6:13:32 PM:  Tests 31 passed | 2 expected fail (33); EXIT 0
+DISK before men.pacestep: 1837 MB 6:13:32 PM
+men.pacestep END 6:13:45 PM:  Tests 4 failed | 10 passed | 7 expected fail (21); EXIT 1
+DISK before men.facereads: 1837 MB 6:13:45 PM
+men.facereads END 6:14:21 PM:  Tests 2 failed | 3 passed | 5 expected fail (10); EXIT 1
+DISK before men.headcost: 1837 MB 6:14:21 PM
+men.headcost END 6:14:42 PM:  Tests 2 failed | 2 passed | 2 expected fail (6); EXIT 1
+DISK before men.headturn: 1837 MB 6:14:42 PM
+men.headturn END 6:18:11 PM:  Tests 1 failed | 1 passed (2); EXIT 1
+DISK before men.lookbound: 1837 MB 6:18:11 PM
+men.lookbound END 6:18:18 PM:  Tests 1 failed | 7 passed (8); EXIT 1
+DISK before men.sip: 1836 MB 6:18:18 PM
+men.sip END 6:22:14 PM:  Tests 1 failed | 4 passed (5); EXIT 1
+DISK before men.siprelease: 1836 MB 6:22:14 PM
+men.siprelease END 6:25:34 PM:  Tests 1 failed | 9 passed (10); EXIT 1
+DISK before men.joinread: 1836 MB 6:25:34 PM
+men.joinread END 6:33:04 PM:  Tests 4 passed (4); EXIT 0
+DISK before men.pacebefore: 1836 MB 6:33:04 PM
+men.pacebefore END 6:38:13 PM:  Tests 23 passed (23); EXIT 0
+DISK before men.lipsplace: 1836 MB 6:38:13 PM
+men.lipsplace END 6:38:16 PM:  Tests 6 passed (6); EXIT 0
+DISK before men.sipaim: 1836 MB 6:38:16 PM
+men.sipaim END 6:38:19 PM:  Tests 8 passed (8); EXIT 0
+DISK before men.followhand: 1836 MB 6:38:19 PM
+men.followhand END 6:38:26 PM:  Tests 5 passed (5); EXIT 0
+DISK before men.lean: 1836 MB 6:38:26 PM
+men.lean END 6:38:29 PM:  Tests 5 passed (5); EXIT 0
+DISK before men.resthands: 1836 MB 6:38:29 PM
+men.resthands END 6:38:32 PM:  Tests 4 passed (4); EXIT 0
+DISK before men.wriststeps: 1836 MB 6:38:32 PM
+men.wriststeps END 6:38:35 PM:  Tests 6 passed (6); EXIT 0
+DISK before men.sipway: 1836 MB 6:38:35 PM
+men.sipway END 6:38:38 PM:  Tests 4 passed (4); EXIT 0
+DISK before men.sipfan: 1836 MB 6:38:38 PM
+men.sipfan END 6:38:40 PM:  Tests 4 passed (4); EXIT 0
+DISK before men.farwrists: 1836 MB 6:38:40 PM
+men.farwrists END 6:38:42 PM:  Tests 4 passed (4); EXIT 0
+DISK before men.keptin: 1836 MB 6:38:42 PM
+men.keptin END 6:38:43 PM:  Tests 3 passed (3); EXIT 0
+DISK before men.mix: 1836 MB 6:38:43 PM
+men.mix END 6:38:44 PM:  Tests 4 passed (4); EXIT 0
+DISK before men.sipease: 1836 MB 6:38:44 PM
+men.sipease END 6:38:46 PM:  Tests 10 passed (10); EXIT 0
+DISK before men.squeeze: 1836 MB 6:38:46 PM
+men.squeeze END 6:38:47 PM:  Tests 3 passed (3); EXIT 0
+DISK before men.collarband: 1836 MB 6:38:47 PM
+men.collarband END 6:38:50 PM:  Tests 5 passed (5); EXIT 0
+DISK before men.collargap: 1836 MB 6:38:50 PM
+men.collargap END 6:38:53 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.fold: 1836 MB 6:38:53 PM
+men.fold END 6:38:56 PM:  Tests 4 passed (4); EXIT 0
+DISK before men.limit: 1836 MB 6:38:56 PM
+men.limit END 6:38:58 PM:  Tests 6 passed (6); EXIT 0
+DISK before men.lookhold: 1836 MB 6:38:58 PM
+men.lookhold END 6:39:01 PM:  Tests 4 passed (4); EXIT 0
+DISK before men.restglass: 1836 MB 6:39:01 PM
+men.restglass END 6:39:05 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.asked: 1836 MB 6:39:05 PM
+men.asked END 6:39:08 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.beforeshead: 1836 MB 6:39:08 PM
+men.beforeshead END 6:39:13 PM:  Tests 1 passed (1); EXIT 0
+DISK before men.laughbeats: 1836 MB 6:39:13 PM
+men.laughbeats END 6:39:19 PM:  Tests 3 passed (3); EXIT 0
+DISK before men.rowact: 1836 MB 6:39:19 PM
+men.rowact END 6:39:24 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.tells: 1836 MB 6:39:24 PM
+men.tells END 6:39:29 PM:  Tests 3 passed (3); EXIT 0
+DISK before men.breathrow: 1836 MB 6:39:29 PM
+men.breathrow END 6:39:36 PM:  Tests 1 passed (1); EXIT 0
+DISK before men.breathcorners: 1836 MB 6:39:36 PM
+men.breathcorners END 6:39:45 PM:  Tests 4 passed (4); EXIT 0
+DISK before men.neckseen: 1836 MB 6:39:45 PM
+men.neckseen END 6:39:53 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.seconds: 1836 MB 6:39:53 PM
+men.seconds END 6:40:02 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.rest: 1836 MB 6:40:02 PM
+men.rest END 6:40:12 PM:  Tests 5 passed (5); EXIT 0
+DISK before men.rowlook: 1836 MB 6:40:12 PM
+men.rowlook END 6:40:21 PM:  Tests 11 passed (11); EXIT 0
+DISK before men.sipcut: 1836 MB 6:40:21 PM
+men.sipcut END 6:40:31 PM:  Tests 1 passed (1); EXIT 0
+DISK before men.laughover: 1836 MB 6:40:31 PM
+men.laughover END 6:40:43 PM:  Tests 9 passed (9); EXIT 0
+DISK before men.wayin: 1836 MB 6:40:43 PM
+men.wayin END 6:40:54 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.pacedmix: 1836 MB 6:40:54 PM
+men.pacedmix END 6:41:06 PM:  Tests 11 passed (11); EXIT 0
+DISK before men.sipcuthome: 1836 MB 6:41:06 PM
+men.sipcuthome END 6:41:20 PM:  Tests 5 passed (5); EXIT 0
+DISK before men.reachlook: 1836 MB 6:41:20 PM
+men.reachlook END 6:41:36 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.rowseconds: 1836 MB 6:41:36 PM
+men.rowseconds END 6:41:53 PM:  Tests 6 passed (6); EXIT 0
+DISK before men.clips: 1836 MB 6:41:53 PM
+men.clips END 6:42:11 PM:  Tests 3 passed (3); EXIT 0
+DISK before men.idle: 1836 MB 6:42:11 PM
+men.idle END 6:42:34 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.reachjoins: 1836 MB 6:42:34 PM
+men.reachjoins END 6:43:02 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.startcost: 1836 MB 6:43:02 PM
+men.startcost END 6:43:38 PM:  Tests 5 passed (5); EXIT 0
+DISK before men.walk: 1836 MB 6:43:38 PM
+men.walk END 6:44:30 PM:  Tests 5 passed (5); EXIT 0
+DISK before men.laughsaid: 1836 MB 6:44:30 PM
+men.laughsaid END 6:45:39 PM:  Tests 12 passed (12); EXIT 0
+DISK before men.pacejoin: 1836 MB 6:45:39 PM
+men.pacejoin END 6:46:44 PM:  Tests 3 passed (3); EXIT 0
+DISK before men.breathact: 1836 MB 6:46:44 PM
+men.breathact END 6:47:58 PM:  Tests 6 passed (6); EXIT 0
+DISK before men.actlaugh: 1836 MB 6:47:58 PM
+men.actlaugh END 6:49:15 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.secondturn: 1836 MB 6:49:15 PM
+men.secondturn END 6:50:39 PM:  Tests 6 passed (6); EXIT 0
+DISK before men.linewait: 1836 MB 6:50:39 PM
+men.linewait END 6:52:04 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.laughcount: 1836 MB 6:52:04 PM
+men.laughcount END 6:53:37 PM:  Tests 25 passed (25); EXIT 0
+DISK before men.lookstand: 1836 MB 6:53:37 PM
+men.lookstand END 6:55:11 PM:  Tests 3 passed (3); EXIT 0
+DISK before men.outsidesip: 1836 MB 6:55:11 PM
+men.outsidesip END 6:57:14 PM:  Tests 2 passed (2); EXIT 0
+DISK before men.laughbuild: 1836 MB 6:57:14 PM
+men.laughbuild END 6:59:35 PM:  Tests 30 passed (30); EXIT 0
+DISK before men.rowswhole: 1836 MB 6:59:35 PM
+men.rowswhole END 7:02:13 PM:  Tests 3 passed (3); EXIT 0
+DISK before men.cuts: 1836 MB 7:02:13 PM
+men.cuts END 7:05:12 PM:  Tests 5 passed (5); EXIT 0
+DISK before men.salholdstands: 1836 MB 7:05:12 PM
+men.salholdstands END 7:10:38 PM:  Tests 3 passed (3); EXIT 0
+DISK before men.reach: 1836 MB 7:10:38 PM
+men.reach END 7:16:15 PM:  Tests 10 passed (10); EXIT 0
+DISK before men.salglassbetween: 1836 MB 7:16:15 PM
+men.salglassbetween END 7:22:57 PM:  Tests 3 passed (3); EXIT 0
+DISK before men.wrists60: 1836 MB 7:22:57 PM
+men.wrists60 END 7:29:51 PM:  Tests 6 passed (6); EXIT 0
+DISK before men.moneyhand: 1836 MB 7:29:51 PM
+men.moneyhand END 7:37:54 PM:  Tests 15 passed (15); EXIT 0
+DISK before men.headdrawn: 1836 MB 7:37:54 PM
+men.headdrawn END 7:53:36 PM:  Tests 11 passed | 3 expected fail (14); EXIT 0
+DISK before men: 1836 MB 7:53:36 PM
+men END 7:56:40 PM:  Tests 27 passed (27); EXIT 0
+DISK before men.laughbeats-draw: 1836 MB 7:56:40 PM
+men.laughbeats-draw END 7:56:46 PM:  Tests 1 passed (1); EXIT 0
+DISK before men.laughstop-headstep: 1836 MB 7:56:46 PM
+men.laughstop-headstep END 7:56:53 PM:  Tests 1 passed (1); EXIT 0
+DISK before men.reach-aftertopup: 1836 MB 7:56:53 PM
+men.reach-aftertopup END 7:56:58 PM:  Tests 2 passed (2); EXIT 0
+DISK before scene.men.holds: 1836 MB 7:56:58 PM
+scene.men.holds END 7:57:07 PM:  Tests 15 passed (15); EXIT 0
+END 7:57:07 PM, disk 1836 MB, git status 0 lines, HEAD f4ddf42fef7b52a6c8c1ebabd187ef4a0e1f59d1

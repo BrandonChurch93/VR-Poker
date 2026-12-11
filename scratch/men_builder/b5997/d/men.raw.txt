@@ -1,0 +1,32 @@
+TREE f4ddf42f with what git status shows:  men 496c6390d8d7
+START 7:53:36 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.test.ts > the men: stepped like a puppet, and never still > a man's state changes only on a puppet step, on every tick of the three nights
+MEASURED night 1987, 114162 ticks, the three men: changes of state between two puppet steps, his inbox and his face's row left out, 0; changes of his face's row between two puppet steps 507
+MEASURED night 2, 67300 ticks, the three men: changes of state between two puppet steps, his inbox and his face's row left out, 0; changes of his face's row between two puppet steps 292
+MEASURED night 3, 96654 ticks, the three men: changes of state between two puppet steps, his inbox and his face's row left out, 0; changes of his face's row between two puppet steps 383
+
+stdout | tests/men.test.ts > the men: what they do > a line whose act is an action of the table (laughing, leaning in, a small nod) has the man do it on the step read: the step he begins the line on; for a laugh whose line is a row of the table of beats, the first step at or after the line's first tick + the row's startAt
+ACT NOT DONE seed 2, tick 55544, Donnie, line D2.78, act "laugh": the game has him at look at his cards, an action of the game, ticks 55532 to 55612
+ACT NOT DONE seed 3, tick 55520, Sal, line D2.10, act "laugh": the game has him at shuffle, an action of the game, ticks 55372 to 55600
+ACT NOT DONE seed 3, tick 78420, Sal, line D2.38, act "laugh": the game has him at shuffle, an action of the game, ticks 78416 to 78644
+ACT READ ON ITS ROW'S STEP seed 3, Sal, line D2.10, act "laugh": read on tick 55520, 12 ticks after the step the line was first seen on; done false
+ACT READ ON ITS ROW'S STEP seed 3, Sal, line D2.38, act "laugh": read on tick 78420, 4 ticks after the step the line was first seen on; done false
+MEASURED (seeds 1987, 2, 3, silent lengths): 10 lines with an act begun, the act done on the step it is read on (the line's first; a laugh on a row of the table of beats, the row's own first step) in 7, not done in 3, of them with no action of the game on that step 0.
+
+stdout | tests/men.test.ts > the men: what they do > the men look at the player more when his hand moves than when he sits still
+MEASURED looks at the seat on puppet steps in 40 s, the hand still / moving: 572 / 807 over all steps, 261 / 496 outside his own rows
+
+ ✓ |unit| tests/men.test.ts (27 tests) 180404ms
+     ✓ the same seed gives the same poses at every puppet step, and another seed gives others  6708ms
+     ✓ the men look at the player more when his hand moves than when he sits still  515ms
+     ✓ put into the engine's own list of systems in place of the stand-in men, they do not move one happening of a night by a tick  142876ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  02:53:37
+   Duration  183.10s (transform 2.02s, setup 0ms, import 2.52s, tests 180.40s, environment 0ms)
+
+EXIT 0 END 7:56:40 PM

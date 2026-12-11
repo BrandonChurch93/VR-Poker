@@ -1,0 +1,25 @@
+TREE f4ddf42f with what git status shows:  men.sipfan 287e459756c9
+START 6:38:38 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.sipfan.test.ts > the fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3)) > Vince, rough: every step of every sip of his file, fans of 1 to 5 cards
+MEASURED Vince rough (the files' own steps; no night, no look, no breath): 86 steps of 2 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 92.1 degrees (vince.action.sip.1 step 0), at step 0 92.1; steps under 90: 0 (asserted); steps under step 0's by more than 0.05: 0
+
+stdout | tests/men.sipfan.test.ts > the fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3)) > Vince, film: every step of every sip of his file, fans of 1 to 5 cards
+MEASURED Vince film (the files' own steps; no night, no look, no breath): 86 steps of 2 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 92.1 degrees (vince.action.sip.1 step 0), at step 0 92.1; steps under 90: 0 (asserted); steps under step 0's by more than 0.05: 0
+
+stdout | tests/men.sipfan.test.ts > the fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3)) > Donnie, rough: every step of every sip of his file, fans of 1 to 5 cards
+MEASURED Donnie rough (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 102.2 degrees (donnie.action.sip.1 step 15), at step 0 105.7; steps under 90: 0 (asserted); steps under step 0's by more than 0.05: not held
+
+stdout | tests/men.sipfan.test.ts > the fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3)) > Donnie, film: every step of every sip of his file, fans of 1 to 5 cards
+MEASURED Donnie film (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 102.2 degrees (donnie.action.sip.1 step 15), at step 0 105.7; steps under 90: 0 (asserted); steps under step 0's by more than 0.05: not held
+
+ ✓ |unit| tests/men.sipfan.test.ts (4 tests) 252ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  01:38:39
+   Duration  1.50s (transform 840ms, setup 0ms, import 1.08s, tests 252ms, environment 0ms)
+
+EXIT 0 END 6:38:40 PM

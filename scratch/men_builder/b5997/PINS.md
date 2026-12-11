@@ -118,5 +118,17 @@ and sipyaw.rows.json). e21adde7 between them changes words only (STATED by its t
 - men.pacestep, 6:13 PM: 4 failed | 10 passed | 7 expected fail (21): rows 1 to 4, the same numbers as above.
 - men.facereads, 6:14 PM: 2 failed | 3 passed | 5 expected fail (10): rows 5, 6, the same numbers.
 - men.headcost, 6:14 PM: 2 failed | 2 passed | 2 expected fail (6): rows 7, 8, the same numbers.
-- men.headturn, men.lookbound, men.sip, men.siprelease: NOT YET READ on f4ddf42f as this is written; their numbers
-  above are bc9d55e3's.
+- (Struck 7:58 PM MT, Dec 10: the line that stood here said men.headturn, men.lookbound, men.sip and men.siprelease
+  were NOT YET READ on f4ddf42f as of 6:15 PM. They are read now, below.)
+
+## What (d) read of the other four on f4ddf42f (MEASURED; (d) ended 7:57:07 PM MT, 78 of 78 files, disk 1,836 MB)
+
+- men.headturn, 6:18 PM: 1 failed | 1 passed (2): row 9, "seed 1987 Vince: 0.2241 rad at tick 19984, pinned 0.2597".
+- men.lookbound, 6:18 PM: 1 failed | 7 passed (8): row 10, the same list as on bc9d55e3 (the failure's lines compared,
+  no difference): 0.0631, 0.0638, 0.0642, 0.0642, 0.146, 0.15, 0.1487, 0.15, 0.15 against the pin's 0.03, 0.04, 0.04
+  and six of 0.14833.
+- men.sip, 6:22 PM: 1 failed | 4 passed (5): row 11, the same list (the failure's lines compared, no difference).
+- men.siprelease, 6:25 PM: 1 failed | 9 passed (10): row 12, 8 against 6; the 0.24 rad rows beside it pass: 0 steps
+  not under 0.24, Vince's largest 0.2137 (seed 2), 0.2091 (seed 1987), 0.2105 (seed 3).
+- The whole read's sum: 589 passed | 12 failed | 19 expected fail (620 rows); the twelve failed are these twelve and no other.
+- No pin was rewritten.

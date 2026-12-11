@@ -1,0 +1,28 @@
+TREE f4ddf42f with what git status shows:  men.joinread d74633cbf189
+START 6:25:34 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 3, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+JOINREAD seed 3, Vince, the list read first: 101814 ticks drawn; his face asked for 488882 times by his body (smooth) and 488882 by his sum; no ask seen on 0 ticks; the ticks his body asks for and the ticks his sum asks for differ on 0 ticks; the join's read is made by his body on 0 ticks (joined in steps on 0, no bar), and on 0 of them his body and his sum ask for different ticks; the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks
+
+stdout | tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 2, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+JOINREAD seed 2, Vince, the list read first: 71492 ticks drawn; his face asked for 334558 times by his body (smooth) and 334558 by his sum; no ask seen on 0 ticks; the ticks his body asks for and the ticks his sum asks for differ on 0 ticks; the join's read is made by his body on 92 ticks (joined in steps on 92, no bar), and on 0 of them his body and his sum ask for different ticks; the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks
+
+stdout | tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 1987, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+JOINREAD seed 1987, Vince, the list read first: 122309 ticks drawn; his face asked for 573588 times by his body (smooth) and 573588 by his sum; no ask seen on 0 ticks; the ticks his body asks for and the ticks his sum asks for differ on 0 ticks; the join's read is made by his body on 0 ticks (joined in steps on 0, no bar), and on 0 of them his body and his sum ask for different ticks; the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks
+
+stdout | tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seeds 3, 2, 1987 together: his body makes the join's read on at least one tick of the three nights (with none the rows above read no join and show nothing)
+JOINREAD the three nights together: the join's read is made by his body on 92 ticks (seed 3: 0; seed 2: 92; seed 1987: 0)
+
+ ✓ |unit| tests/men.joinread.test.ts (4 tests) 446246ms
+     ✓ seed 3, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw  158025ms
+     ✓ seed 2, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw  104873ms
+     ✓ seed 1987, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw  183298ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  01:25:35
+   Duration  449.10s (transform 2.08s, setup 0ms, import 2.65s, tests 446.25s, environment 0ms)
+
+EXIT 0 END 6:33:04 PM

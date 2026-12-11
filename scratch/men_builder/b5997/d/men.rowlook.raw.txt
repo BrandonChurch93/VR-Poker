@@ -1,0 +1,40 @@
+TREE f4ddf42f with what git status shows:  men.rowlook f7019be43d67
+START 6:40:12 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.rowlook.test.ts > the table's round and the glance, by the rule alone > B1524 (3)(c): on a row said to the table longer than 120 ticks he looks at the seat and at another man, 30 ticks or more each, and at no thing
+MEASURED the table's round: 43200 cases (3 men x who spoke before x 2 first ticks x rows of 121 to 720 ticks x 4 places of the step), 0 off the bar; the shortest stay on one before a change 68 ticks
+
+stdout | tests/men.rowlook.test.ts > the table's round and the glance, by the rule alone > B1524 (3)(d): under an action of the hands, one unbroken glance of 30 ticks or more inside the row's first 120 ticks, whatever the age of the look before
+MEASURED the glance: 8676 cases, 0 off the bar; the shortest longest-glance inside the first 120 ticks 30 ticks (the glance is 40); the latest first glance begins on tick 43
+
+stdout | tests/men.rowlook.test.ts > in the puppet, a night that waits for the player's move > (b) a row said to you with the body idle: the look is on the seat in at least 60 percent of its ticks, and a happening of the game does not take it
+MEASURED (b): 12 rows said to you (A1.10, A1.11, A3.01, A3.02, B3.07, B5.04, B6.06, B7.01, B2.04, B3.01, B3.09, B5.07), 0 off the bar of 60%; the least share on the seat 100%
+
+stdout | tests/men.rowlook.test.ts > in the puppet, a night that waits for the player's move > (c) a row said to the table with the body idle, longer than 120 ticks: the look visits the seat and another man, a thing in at most 40 percent of its ticks
+MEASURED (c): 12 rows said to the table (A1.06, A2.01, A2.07, A4.09, A9.16, A10.39, B7.16, B12.14, A6.11, A6.27, A6.43, A6.56), 0 off the bar; the largest share on a thing 0%
+
+stdout | tests/men.rowlook.test.ts > in the puppet, a night that waits for the player's move > (d) a row said to you or to a man while he shuffles: one glance of at least 30 ticks at that one inside the row's first 120 ticks
+MEASURED (d): 6 rows of Sal's begun inside a shuffle (A1.10 to you, A1.11 to you, A3.01 to you, A4.03 to Donnie, B2.12 to Donnie, C2.05 to Vince), 0 off the bar of 30 ticks; the shortest longest-glance 40 ticks
+
+stdout | tests/men.rowlook.test.ts > in the puppet, a night that waits for the player's move > B1520 (4): on every laugh row the tree can play, said after his own line to the table and another man's line, the speaking man's look stands on that man (D2.106: on Vince) from the first step to the last
+MEASURED B1520 (4): 19 laugh rows said (F1.01 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh; F1.02 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh; F1.03 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh; F1.04 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh; F1.05 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh; F1.31 Donnie to Sal (59 ticks after A1.01 began): Sal/idle Sal/laugh; F1.32 Donnie to Sal (59 ticks after A1.01 began): Sal/idle Sal/laugh; F1.33 Donnie to Sal (59 ticks after A1.01 began): Sal/idle Sal/laugh; F1.34 Donnie to Sal (59 ticks after A1.01 began): Sal/laugh Sal/idle; F1.35 Donnie to Sal (59 ticks after A1.01 began): Sal/idle Sal/laugh; D2.106 Sal to Vince (40 ticks after A6.08 began): Vince/laugh; B2.r01 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh; D1.r01 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh; D2.r02 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh; D1.r03 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh; G5.r01 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh; B6.r01 Donnie to Sal (59 ticks after A1.01 began): Sal/idle Sal/laugh; D1.r02 Donnie to Sal (59 ticks after A1.01 began): Sal/laugh Sal/idle; C10.r01 Donnie to Sal (59 ticks after A1.01 began): Sal/idle Sal/laugh), 0 off
+
+stdout | tests/men.rowlook.test.ts > in the puppet, a night that waits for the player's move > B1520 (4): nine beginnings of one laugh row: after his own line to you, to each other man, to the table with and without a man speaking before it
+MEASURED B1520 (4), nine beginnings of F1.33 (Donnie): after B2.04 to you: You, You/idle You/laugh; after B2.04 to you and Sal's A1.01: You, You/idle You/laugh; after A5.14 to Sal: Sal, Sal/idle Sal/laugh; after A5.14 to Sal and Sal's A1.01: Sal, Sal/idle Sal/laugh; after D1.126 to Vince: Vince, Vince/idle Vince/laugh; after D1.126 to Vince and Sal's A1.01: Vince, Vince/idle Vince/laugh; after A6.08 to the table: You, You/idle You/laugh; after A6.08 to the table and Sal's A1.01: Sal, Sal/idle Sal/laugh; after A6.08 to the table and Sal's A1.01: Sal, Sal/idle Sal/laugh; 0 off
+
+ ✓ |unit| tests/men.rowlook.test.ts (11 tests) 5708ms
+     ✓ B1524 (3)(c): on a row said to the table longer than 120 ticks he looks at the seat and at another man, 30 ticks or more each, and at no thing  807ms
+     ✓ (b) a row said to you with the body idle: the look is on the seat in at least 60 percent of its ticks, and a happening of the game does not take it  1428ms
+     ✓ (c) a row said to the table with the body idle, longer than 120 ticks: the look visits the seat and another man, a thing in at most 40 percent of its ticks  579ms
+     ✓ (d) a row said to you or to a man while he shuffles: one glance of at least 30 ticks at that one inside the row's first 120 ticks  346ms
+     ✓ B1520 (4): on every laugh row the tree can play, said after his own line to the table and another man's line, the speaking man's look stands on that man (D2.106: on Vince) from the first step to the last  1558ms
+     ✓ B1520 (4): nine beginnings of one laugh row: after his own line to you, to each other man, to the table with and without a man speaking before it  961ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  01:40:13
+   Duration  8.62s (transform 1.83s, setup 0ms, import 2.74s, tests 5.71s, environment 0ms)
+
+EXIT 0 END 6:40:21 PM
