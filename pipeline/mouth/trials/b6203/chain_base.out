@@ -1,0 +1,35 @@
+base: HEAD 0743e0b4; status [?? pipeline/mouth/proofb29.mjs ]; the film file 5451236 B, sha256 a461f884fc73ff3e
+6:14:54 AM before the test scene.sal.lip-rim (base): root 780 MB, /dev/shm 2604 MB, load 0.73, memory 5410 MB
+base: scene.sal.lip-rim: exit 1, 1 s
+6:14:55 AM before the test scene.sal.mouth-drawn (base): root 780 MB, /dev/shm 2604 MB, load 0.75, memory 5412 MB
+base: scene.sal.mouth-drawn: exit 0, 26 s
+6:15:21 AM before the test pipeline.mouth.bytes (base): root 780 MB, /dev/shm 2604 MB, load 1.06, memory 5417 MB
+base: pipeline.mouth.bytes: exit 1, 181 s
+6:18:22 AM before the test head.sal-b4038-laugh-lower-row (base): root 780 MB, /dev/shm 2604 MB, load 1.16, memory 5395 MB
+base: head.sal-b4038-laugh-lower-row: exit 1, 1 s
+6:18:23 AM before the test faces.sal-smile-teeth-band (base): root 780 MB, /dev/shm 2604 MB, load 1.16, memory 5413 MB
+base: faces.sal-smile-teeth-band: exit 1, 111 s
+6:20:14 AM before the test talk.mouth-drawn (base): root 780 MB, /dev/shm 2600 MB, load 3.34, memory 5422 MB
+base: talk.mouth-drawn: exit 0, 43 s
+6:20:57 AM before the test mouth.bake (base): root 780 MB, /dev/shm 2600 MB, load 2.64, memory 5410 MB
+base: mouth.bake: exit 0, 2 s
+6:20:59 AM before the test scene.sal.jaw-open-parity (base): root 780 MB, /dev/shm 2599 MB, load 2.58, memory 5405 MB
+base: scene.sal.jaw-open-parity: exit 0, 2 s
+6:21:01 AM before the test scene.sal.lip-seam-parity (base): root 780 MB, /dev/shm 2599 MB, load 2.58, memory 5414 MB
+base: scene.sal.lip-seam-parity: exit 0, 2 s
+   scene.sal.lip-rim: rows 6; passed 5; failed 1; other 0
+      failed: B1705 (3)(a): Sal lower lip jawOpen continuity (no square step; F1 laughing lip curve bar <= 3.0 mm per edge) film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 334 of 767 with
+   scene.sal.mouth-drawn: rows 4; passed 4; failed 0; other 0
+   pipeline.mouth.bytes: rows 4; passed 2; failed 2; other 0
+      failed: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+      failed: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+   head.sal-b4038-laugh-lower-row: rows 7; passed 5; failed 2; other 0
+      failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, level: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth'
+      failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, seat: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth's
+   faces.sal-smile-teeth-band: rows 1; passed 0; failed 1; other 0
+      failed: B3212 (3) / m126: Sal smile Kind A upper-teeth band & opening share (640x480 @ 13.3 deg, both tiers) keeps upper-teeth band >= 0.071 of pupils' distance and >= 0.275 of mouth opening on rough and film
+   talk.mouth-drawn: rows 2; passed 2; failed 0; other 0
+   mouth.bake: rows 1; passed 1; failed 0; other 0
+   scene.sal.jaw-open-parity: rows 3; passed 3; failed 0; other 0
+   scene.sal.lip-seam-parity: rows 2; passed 2; failed 0; other 0
+6:21:03 AM the end of stage base: root 780 MB, /dev/shm 2599 MB

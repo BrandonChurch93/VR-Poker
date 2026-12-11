@@ -1,0 +1,12 @@
+control: HEAD 0743e0b4; status [ M public/assets/men/sal-head.film.glb ?? pipeline/mouth/proofb29.mjs ]; the film file 5378748 B, sha256 120129b402d5b89f
+6:27:31 AM before the test head.sal-b4038-laugh-lower-row (control): root 780 MB, /dev/shm 2599 MB, load 1.56, memory 5409 MB
+control: head.sal-b4038-laugh-lower-row: exit 1, 2 s
+   head.sal-b4038-laugh-lower-row: rows 7; passed 4; failed 3; other 0
+      failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) film: the record speaks of the pair that stands (sha256 of sal-head.film.glb)
+      failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, level: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth'
+      failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, seat: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth's
+the film file put back: sha256 a461f884fc73ff3e; status [?? pipeline/mouth/proofb29.mjs ]
+side by side, head.sal-b4038-laugh-lower-row: rows on the tip 7 (red 2), with the control file laid 7 (red 3); rows whose state differs 1; red there and not on the tip 1
+      passed -> failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) film: the record speaks of the pair that stands (sha256 of sal-head.film.glb)
+rows red with the control file laid that are not red on the tip, these files together: 1
+6:27:33 AM the end of stage control: root 780 MB, /dev/shm 2599 MB

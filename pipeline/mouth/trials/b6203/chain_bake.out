@@ -1,0 +1,15 @@
+6:27:41 AM before the bake of aaWidest into the control file (a tool of the proof, in /dev/shm): root 780 MB, /dev/shm 2599 MB, load 1.32, memory 5417 MB
+control: baked 2955016 B, sha256 ca423505e65a31d8; the tool's last line: {"face": "aaWidest", "mix": {"viseme_aa": 1.0, "jawOpen": 0.749}, "shapesNotInTheHead": [], "ownThingMovedTo": {"cigar": [0.02174, -0.09334, 0.01618]}, "hollowTriangles": 551, "bytes": 2955016}
+6:27:41 AM before the bake of aaWidest into the built file (a tool of the proof, in /dev/shm): root 780 MB, /dev/shm 2596 MB, load 1.32, memory 5420 MB
+built: baked 2955016 B, sha256 852df0f8791b9c9c; the tool's last line: {"face": "aaWidest", "mix": {"viseme_aa": 1.0, "jawOpen": 0.749}, "shapesNotInTheHead": [], "ownThingMovedTo": {"cigar": [0.02174, -0.09334, 0.01618]}, "hollowTriangles": 551, "bytes": 2955016}
+==== cmp: the control, aaWidest baked: 2,955,016 B, sha256 ca423505e65a31d8 | the refit, aaWidest baked: 2,955,016 B, sha256 852df0f8791b9c9c (+0 B)
+   meshes: 4 | 4;   materials: 6 | 6;   nodes: 6 | 6;   textures: 7 | 7;   images: 7 | 7;   accessors: 38 | 38;   bufferViews: 46 | 46;   skins: 0 | 0;   animations: 0 | 0;
+   draws: 7 | 7
+   images whose bytes differ: []
+   the head's draw: rows 26,221 | 26,221; shapes 70 | 70; shapes in one alone: []
+   attribute POSITION: 2 rows differ (0 in the test's box; by part {4: 2}); first [25694, 25706]
+   the index list: the same (49,288 | 49,288 triangles)
+   attributes that differ: 1; shapes' lists that differ: 0 of 70
+   json fields that differ: 0
+   the bin: the same length, 17 bytes differ
+6:27:42 AM the end of stage bake: root 780 MB, /dev/shm 2594 MB

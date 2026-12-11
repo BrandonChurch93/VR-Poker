@@ -1,0 +1,3 @@
+6:14:47 AM before the scratch clone to the tip (its changed files asked for by name; into /dev/shm): root 780 MB, /dev/shm 2614 MB, load 0.79, memory 5440 MB
+the scratch clone: HEAD 0743e0b4; status [?? pipeline/mouth/proofb29.mjs ]; the film file sha256 a461f884fc73ff3e
+6:14:49 AM the end of stage tip: root 780 MB, /dev/shm 2604 MB

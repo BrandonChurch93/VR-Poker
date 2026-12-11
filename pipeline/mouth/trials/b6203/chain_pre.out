@@ -1,0 +1,67 @@
+6:12:53 AM before the scratch tool: root 780 MB, /dev/shm 2640 MB, load 0.12, memory 5454 MB
+the tip's pipeline/mouth laid in /dev/shm/mi/b6203/tool: 86 files, 2 MB; fit_mouth_first.py git blob 35ff9ff0; make_piece.py git blob 01a0c0df (not changed, not run)
+the block laid before the shapes are written: 20 lines; the same text as in this branch's fit_mouth.py: True
+the recipe's one key more, under film: [{"row": 1839, "toward": 1832, "toMm": 2.75}, {"row": 1851, "toward": 1844, "toMm": 2.75}]; tool named by the recipe: fit_mouth_first.py; pieceOptions: []
+lines of the tool that differ from the tip's: 20 (all added: 20)
+the tool compiles
+(K0) the fit's in: 9426848 B, sha256 d8ca9014976f53408dfd19e462cf0fc80789f165d39059f50c7575bd9d47224c (asked d8ca9014976f53408dfd19e462cf0fc80789f165d39059f50c7575bd9d47224c)
+(K0) the control: 5378748 B, sha256 120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c (asked 120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c)
+(K0) the landed: 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351 (asked a461f884fc73ff3e...)
+==== rim, the control (the fit's own file, 120129b4): /dev/shm/mi/b6203/control.film.glb: 5,378,748 B, sha256 120129b402d5b89f; 26,221 rows, 49,288 triangles, 70 shapes; the piece's rows 23855..26220 (4231 triangles, 2366 points by the file's record)
+   rows in the box 585; edges 1466; the longest 3.195 mm; over 3.0 mm: 2; over 2.5 mm: 16
+   skin to skin: 271 edges, the longest 2.762 mm, over 3.0 mm: 0
+   lower teeth to lower teeth: 1130 edges, the longest 0.241 mm, over 3.0 mm: 0
+   tongue to tongue: 24 edges, the longest 0.161 mm, over 3.0 mm: 0
+   gums to gums: 28 edges, the longest 3.195 mm, over 3.0 mm: 2
+   the hollow to the hollow: 13 edges, the longest 2.308 mm, over 3.0 mm: 0
+   rows 25699 to 25706 (marks 4, 4): 3.1950 mm  OVER 3.0
+   rows 25687 to 25694 (marks 4, 4): 3.1782 mm  OVER 3.0
+   rows 6342 to 6350 (marks 0, 0): 2.7618 mm
+   rows 25711 to 25718 (marks 4, 4): 2.7560 mm
+   rows 6325 to 6341 (marks 0, 0): 2.7500 mm
+   rows 6309 to 6327 (marks 0, 0): 2.7500 mm
+   named: rows 25687 to 25694: 3.1782 mm; steps [1.7657, -21.3609, -10.9507] and [0.6498, -22.9167, -8.4139] mm; marks 4, 4
+   named: rows 25699 to 25706: 3.1950 mm; steps [0.6019, -21.5893, -11.0787] and [0.2175, -23.0737, -8.2757] mm; marks 4, 4
+   named: rows 25711 to 25718: 2.7560 mm; steps [-0.5209, -21.4075, -11.0986] and [-0.2402, -22.4382, -8.558] mm; marks 4, 4
+==== rim, the landed (a461f884): /dev/shm/mi/b6203/landed.film.glb: 5,451,236 B, sha256 a461f884fc73ff3e; 26,221 rows, 49,288 triangles, 70 shapes; the piece's rows 23855..26220 (4231 triangles, 2366 points by the file's record)
+   rows in the box 585; edges 1466; the longest 3.195 mm; over 3.0 mm: 2; over 2.5 mm: 16
+   skin to skin: 271 edges, the longest 2.762 mm, over 3.0 mm: 0
+   lower teeth to lower teeth: 1130 edges, the longest 0.241 mm, over 3.0 mm: 0
+   tongue to tongue: 24 edges, the longest 0.161 mm, over 3.0 mm: 0
+   gums to gums: 28 edges, the longest 3.195 mm, over 3.0 mm: 2
+   the hollow to the hollow: 13 edges, the longest 2.308 mm, over 3.0 mm: 0
+   rows 25699 to 25706 (marks 4, 4): 3.1950 mm  OVER 3.0
+   rows 25687 to 25694 (marks 4, 4): 3.1782 mm  OVER 3.0
+   rows 6342 to 6350 (marks 0, 0): 2.7618 mm
+   rows 25711 to 25718 (marks 4, 4): 2.7560 mm
+   rows 6325 to 6341 (marks 0, 0): 2.7500 mm
+   rows 6309 to 6327 (marks 0, 0): 2.7500 mm
+   named: rows 25687 to 25694: 3.1782 mm; steps [1.7657, -21.3609, -10.9507] and [0.6498, -22.9167, -8.4139] mm; marks 4, 4
+   named: rows 25699 to 25706: 3.1950 mm; steps [0.6019, -21.5893, -11.0787] and [0.2175, -23.0737, -8.2757] mm; marks 4, 4
+   named: rows 25711 to 25718: 2.7560 mm; steps [-0.5209, -21.4075, -11.0986] and [-0.2402, -22.4382, -8.558] mm; marks 4, 4
+==== cmp: the control: 5,378,748 B, sha256 120129b402d5b89f | the landed: 5,451,236 B, sha256 a461f884fc73ff3e (+72,488 B)
+   meshes: 4 | 4;   materials: 6 | 6;   nodes: 6 | 6;   textures: 7 | 7;   images: 7 | 7;   accessors: 177 | 177;   bufferViews: 324 | 324;   skins: 0 | 0;   animations: 0 | 0;
+   draws: 7 | 7
+   images whose bytes differ: [(4, 'sal_mended_albedo_film', 562790, 562753), (5, 'sal_normal_film', 208522, 281009)]
+   the head's draw: rows 26,221 | 26,221; shapes 70 | 70; shapes in one alone: []
+   the index list: the same (49,288 | 49,288 triangles)
+   shape mouthSmileLeft POSITION: 107 rows differ (0 in the test's box; by part {0: 107}); the greatest difference 0.1577 mm; rows [2784, 2813, 2814, 2815, 2816, 2817, 2818, 2819, 2820, 2821] ...
+   shape mouthSmileRight POSITION: 109 rows differ (0 in the test's box; by part {0: 109}); the greatest difference 0.5692 mm; rows [543, 572, 573, 574, 575, 576, 577, 578, 579, 580] ...
+   attributes that differ: 0; shapes' lists that differ: 2 of 70
+   json fields that differ: 290
+      /bufferViews/100/byteOffset: 3846612 | 3919100
+      /bufferViews/101/byteOffset: 3849360 | 3921848
+      /bufferViews/102/byteOffset: 3865848 | 3938336
+      /bufferViews/103/byteOffset: 3869916 | 3942404
+      /bufferViews/104/byteOffset: 3894312 | 3966800
+      /bufferViews/105/byteOffset: 3898100 | 3970588
+      /bufferViews/106/byteOffset: 3920828 | 3993316
+      /bufferViews/107/byteOffset: 3923404 | 3995892
+      /bufferViews/108/byteOffset: 3938860 | 4011348
+      /bufferViews/109/byteOffset: 3941956 | 4014444
+      /bufferViews/110/byteOffset: 3960532 | 4033020
+      /bufferViews/111/byteOffset: 3961832 | 4034320
+      /bufferViews/112/byteOffset: 3969632 | 4042120
+      /bufferViews/113/byteOffset: 3972376 | 4044864
+   the bin: another length
+6:12:57 AM the end of stage pre: root 780 MB, /dev/shm 2619 MB
