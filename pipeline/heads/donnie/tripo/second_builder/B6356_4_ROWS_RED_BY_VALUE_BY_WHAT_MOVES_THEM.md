@@ -645,3 +645,47 @@ the table's 9 and 8; "nine other kinds" stood here for one commit
 and was wrong). The page's 20 are the body's one draw on rough
 (above): the bar's reach, not the head. Of the lower lids' 22, two
 have a passing twin (one each way); 20 are red on both tiers.
+
+### B6385 (5): why the fold's trial did not land, by its commits (11:59 AM MT)
+
+Read-only; nothing is put forward. The commits are the first
+builder's, in git's own order (its clock is UTC; Dec 6 to 7).
+What each says is his word (STATED); that they stand so in history
+is read from git.
+
+| Commit | What its message says |
+| --- | --- |
+| 7cd81a251 | unturn.py, a tool; "No head file is changed by this commit; the row stays failing on the named pair." |
+| d4385658c | The fold's own row, "before its mend": film 10 and 87, rough 0 and 4; "The black line of the still ... stands on the fold under the lower lip." |
+| a8f48729d | "a trial of the fold's mend on film, not landed" (film 657a61c8 to trial 5a92f41f; fold 0 and 0). |
+| b5c15fd94 | "the dark px under the lower lip on film on both drawers, the file beside the unturn trial" (his records: 128 px on the file, 128 on the trial). |
+| 8febc165c | A new row, "the mouth pocket coming out through the skin under the lower lip" (B2072 (b)), failing on film: 112 and 217 of 554 points. |
+| 71bce5375 | slit_cause.py, on the file and on the unturn trial: "206 dark px, 205 with a head triangle seen from its back in front ... first drawn 48 triangles of draw head from the pocket's floor." |
+| 8a0866887 | pocket_back.py and its trial on film, not landed: the next trial is at the pocket, not the fold. |
+
+So by its commits: the fold's trial turned its own row to 0 and 0,
+the black line it was written for stayed at 128 px, the cause was
+then read as the skin's own mouth pocket seen from its back, and
+the work went to the pocket. No commit says outright "not landed
+because"; that reason is my reading of the order above (a holding).
+No later commit lands unturn.py's change: the fold's rows read 10,
+87 and 4 on the standing pair today.
+
+### The mouth's piece's 14 rows, by their notes (11:59 AM MT)
+
+STATED by the rows' notes in shapes.test.mjs, read by hand.
+
+| Kind | Red rows | What the note says of whose it is |
+| --- | --- | --- |
+| Mouth corners at the laugh's hold: no dark px of the mouth's piece (B4220 (5)) | 6 | "The lead's order of mends: the second mouth draws his piece's corner back first; if that leaves it, the gap of the head's lips is the second builder's." |
+| The same at the page's closed smile (B4383 (1)) | 1 | The pit's own bar on that face; whose is not said in the lines I read. |
+| Lower lip's left corner at the hold (B3843 (1), B3857 (1)) | 2 | "The mend is the second mouth's, not the head's: no head file is changed for this row." |
+| Rough on the join: the dark line above the tooth tops (B3406 (2)) | 2 | Counted are "the line's px that lie on the head's skin"; the px on the mouth's piece "are not this row's". |
+| Laugh on the page: no band under Lum 40 (B3227 (1)) | 1 | Reads the page's still; whose is not said. |
+| Laugh on the page: no dark line under Lum 40 (B3227 (2)) | 2 | Reads the page's still; whose is not said. |
+
+A wrong grouping of mine, the tenth wrong word: the 2 rows of
+B3406 (2) count px on the head's skin, so by their own note they
+are not the mouth's piece's. Whether they are the shape's or the
+light's is not said there (UNKNOWN). The other 12 stand as held or
+are not told by their notes.
