@@ -1435,3 +1435,54 @@ WHAT THE THREE PRESSES AND THE RECORD SHOW TOGETHER, MEASURED, software drawing,
 THE LIMIT: none of this reads the drawer's process. Where the page is idle the stand is named not the page's own work, and no more. What the drawer does in
   the 7.66 s, the 5 s and the 3.5 to 4.1 s: UNKNOWN. With a card or a headset: UNKNOWN. The third press is one press.
 The tip back 4:28:58 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, 3,913 of 3,913 files, root 1,781 MB.
+
+==== B6593 (2)(b)(c): BY RECORD, NO PRESS. Written 4:45:28 PM MT Dec 11 (clock read in its own step). Script b6301/p17.py; print b6301/q23/p17_15presses.out.txt ====
+B6593 (4:44 PM), STATED by the lead: (1851) read, the six forecasts met; N1 taken. The lead's reading: the first stand is the lobby's unfinished work met by
+  an early press, the second is first-use work after the press, the third is this machine drawing with no card. The engine's owner builds a scratch trial
+  on the first two, judged by counts; I press nothing on it before the lead names its tip. Next: (a) one press with a9's own profiler left out;
+  (b) counts by turn; (c) the lobby's long turn against the address. Tip held, nothing laid, no row, no mend, T2 stays scratch. Mail by 5:15 PM.
+MISSES FIRST:
+  W1  a9 WROTE ITS OWN 200 us PROFILE TO ROOT in every press, the second and third among them (/tmp/b6301/a8_P2.profile.json 808,889 bytes;
+      a8_P3.profile.json 337,113 bytes), while your line for those presses was /dev/shm. 23 such files stand on root, 26.2 MB in all. Not named by me before.
+  W2  The reader counts the calls of its timed list. "Buffers made" is read as bufferData calls (a buffer given its store) and "pictures given storage" as
+      texStorage2D + texImage2D calls; createBuffer and createTexture are not counted. No hook is added.
+(b) COUNTS BY TURN, turns 1 to 6 after the press, MEASURED, 15 presses (twelve, P1, P2, P3):
+    Programs linked: 2 on turn 1 and 0 on turns 2 to 6, in all 15 (4 shaders compiled on turn 1; both are links again from sources linked before the
+       press; first built after the press: 0 in all 15).
+    Pictures given storage: tip, 9 presses: 1 (texStorage2D), on the second turn that sends draw calls (turn 2 in 6 presses, turn 3 in TIP 1, turn 4 in
+       TIP 4 and TIP 5); 0 on every other turn. T2, 6 presses: 0 on every turn.
+    Buffers given a store (bufferData): tip: 4, on that same turn; 0 elsewhere. T2: 0 on every turn.
+    Beside them: texSubImage2D 6 on turn 1, 5 on the second drawn turn, 4 on the third drawn turn where it lies inside turn 6, all 15; bufferSubData 21 on
+       turn 1, then 6 (tip) or 9 (T2), then 9.
+(c) THE LOBBY'S LONG TURN AGAINST THE ADDRESS, MEASURED, ms after the address by the page's clock (its zero lies within 30 ms of the reader's wall clock at
+    the address in all 15):
+    The long turn begins 2,811 to 3,280 ms after the address and ends 8,144 to 10,041 ms after it (5,243 to 6,762 ms long), 15 presses.
+    The reader read Sit down as offered 8,912 to 10,781 ms after the address: 535 to 878 ms after the long turn's end.
+    NOBODY PRESSING (the third press, the one reading of this): redraw callbacks on 2 turns in the first 149 ms after the long turn's end, then none for
+       7,663 ms; they come again 15,955 ms after the address, 7,812 ms after the long turn's end. Sit down had been read as offered at 8,912 ms.
+    PRESSED (14): turn 1 came 16,475 to 19,327 ms after the address, 7,348 to 10,231 ms after the long turn's end.
+    So on this machine, by the one reading, a button held back until the redraw callbacks come again would have been offered about 16.0 s after the address,
+    where the reader found it offered at 8.9 s. One press; software drawing; with a card or a headset UNKNOWN.
+
+==== B6593 (2)(a): ONE PRESS ON THE TIP WITH a9's OWN PROFILER LEFT OUT. WORDS AND FORECAST BEFORE THE RUN, written 4:45:28 PM MT Dec 11 ====
+THE LINES (committed with these words): a11.mjs = a9.mjs with its Profiler.enable, Profiler.setSamplingInterval 200, Profiler.start and Profiler.stop left
+  out, and nothing else changed (Performance.enable and the reader's own session stay); diff b6301/q23/a11_against_a9.diff.txt and here:
+    169c169
+    <   await cdp.send("Performance.enable"); await cdp.send("Profiler.enable"); await cdp.send("Profiler.setSamplingInterval", { interval: 200 }); await cdp.send("Profiler.start");
+    ---
+    >   await cdp.send("Performance.enable"); // B6593 (2)(a): a9's own CPU profiler (Profiler.enable, setSamplingInterval 200, Profiler.start) is left out here
+    178c178
+    <     profile = (await cdp.send("Profiler.stop")).profile;
+    ---
+    >     // B6593 (2)(a): no Profiler.stop: no profiler was started
+  seq23.sh.txt: a11.mjs alone, as the twelve presses of B6519 ran a9.mjs: no debug port, no second process, pressed as soon as Sit down is offered; the tip
+  built plain; no press under 1,720 MB free, killed at 1,600; the tip's dist back after. No profile of any kind is written.
+THE SPANS OVER THE 14 (twelve, P1, P2; the third press is left out, its lobby stood 60 s), MEASURED:
+  press to turn 1: 6.79 to 9.36 s (spread 2.57 s). First long wait (the long turn or the wait after it): 4,656.4 to 5,700.3 ms (spread 1,043.9 ms).
+  Second long wait: 3,791.8 to 4,245.6 ms (spread 453.8 ms). Over the 8 on the tip alone: 6.79 to 8.79 s; 5,008.3 to 5,700.3 ms; 3,791.8 to 4,159.4 ms.
+FORECAST: none of the three moves out of its span over the 14 by more than its spread.
+  X1  Press to turn 1 inside 6.79 to 9.36 s. Trust 7 in 10.
+  X2  First long wait inside 4,656.4 to 5,700.3 ms. Trust 7 in 10.
+  X3  Second long wait inside 3,791.8 to 4,245.6 ms. Trust 6 in 10 (the span is narrow; the second press lay on its edge).
+  X4  Counts as in (b) for the tip. Trust 8 in 10.
+THE LIMIT: one press. A stand that stays inside its span says the profiler was not seen to move it in one press, and no more.

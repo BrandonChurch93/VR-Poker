@@ -1,0 +1,8 @@
+169c169
+<   await cdp.send("Performance.enable"); await cdp.send("Profiler.enable"); await cdp.send("Profiler.setSamplingInterval", { interval: 200 }); await cdp.send("Profiler.start");
+---
+>   await cdp.send("Performance.enable"); // B6593 (2)(a): a9's own CPU profiler (Profiler.enable, setSamplingInterval 200, Profiler.start) is left out here
+178c178
+<     profile = (await cdp.send("Profiler.stop")).profile;
+---
+>     // B6593 (2)(a): no Profiler.stop: no profiler was started

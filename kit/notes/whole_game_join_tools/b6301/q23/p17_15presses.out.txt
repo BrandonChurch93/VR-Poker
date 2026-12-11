@@ -1,0 +1,33 @@
+(b) turns 1..6 after the press, counts of the reader's timed calls: L = linkProgram; C = compileShader; S = texStorage2D + texImage2D (a picture given storage);
+    U = texSubImage2D (pixels laid into a picture that stands); B = bufferData (a buffer given its store); b = bufferSubData. createBuffer and createTexture are not counted by the reader.
+   TIP_1  L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,0,1,0,0,0 | U 6,0,5,0,0,4 | B 0,0,4,0,0,0 | b 21,0,6,0,0,9 | first built after the press 0, linked again 2
+   TIP_2  L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,1,0,0,0,0 | U 6,5,0,0,4,0 | B 0,4,0,0,0,0 | b 21,6,0,0,9,0 | first built after the press 0, linked again 2
+   TIP_3  L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,1,0,0,0,0 | U 6,5,0,0,0,4 | B 0,4,0,0,0,0 | b 21,6,0,0,0,9 | first built after the press 0, linked again 2
+   TIP_4  L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,0,0,1,0,0 | U 6,0,0,5,0,0 | B 0,0,0,4,0,0 | b 21,0,0,6,0,0 | first built after the press 0, linked again 2
+   TIP_5  L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,0,0,1,0,0 | U 6,0,0,5,0,0 | B 0,0,0,4,0,0 | b 21,0,0,6,0,0 | first built after the press 0, linked again 2
+   TIP_6  L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,1,0,0,0,0 | U 6,5,0,0,4,0 | B 0,4,0,0,0,0 | b 21,6,0,0,9,0 | first built after the press 0, linked again 2
+   T2_1   L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,0,0,0,0,0 | U 6,5,0,0,4,0 | B 0,0,0,0,0,0 | b 21,9,0,0,9,0 | first built after the press 0, linked again 2
+   T2_2   L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,0,0,0,0,0 | U 6,0,5,0,0,0 | B 0,0,0,0,0,0 | b 21,0,9,0,0,0 | first built after the press 0, linked again 2
+   T2_3   L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,0,0,0,0,0 | U 6,5,0,0,4,0 | B 0,0,0,0,0,0 | b 21,9,0,0,9,0 | first built after the press 0, linked again 2
+   T2_4   L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,0,0,0,0,0 | U 6,5,0,0,4,0 | B 0,0,0,0,0,0 | b 21,9,0,0,9,0 | first built after the press 0, linked again 2
+   T2_5   L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,0,0,0,0,0 | U 6,5,0,0,4,0 | B 0,0,0,0,0,0 | b 21,9,0,0,9,0 | first built after the press 0, linked again 2
+   T2_6   L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,0,0,0,0,0 | U 6,5,0,0,4,0 | B 0,0,0,0,0,0 | b 21,9,0,0,9,0 | first built after the press 0, linked again 2
+   P1     L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,1,0,0,0,0 | U 6,5,0,0,4,0 | B 0,4,0,0,0,0 | b 21,6,0,0,9,0 | first built after the press 0, linked again 2
+   P2     L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,1,0,0,0,0 | U 6,5,0,0,4,0 | B 0,4,0,0,0,0 | b 21,6,0,0,9,0 | first built after the press 0, linked again 2
+   P3     L 2,0,0,0,0,0 | C 4,0,0,0,0,0 | S 0,1,0,0,0,0 | U 6,5,0,0,4,0 | B 0,4,0,0,0,0 | b 21,6,0,0,9,0 | first built after the press 0, linked again 2
+(c) ms after the address (the page's clock; its zero against the reader's wall clock at the address is given as 'skew'):
+   TIP_1  long turn 2944 to 8812 (5868 ms); Sit down read as offered at 9616 by the reader's wall clock (skew -30); pressed at 9646 (834 ms after the end; lobby callbacks on 2 turns between); turn 1 at 18434, 9622 ms after the long turn's end
+   TIP_2  long turn 2931 to 9202 (6271 ms); Sit down read as offered at 9746 by the reader's wall clock (skew +9); pressed at 9737 (535 ms after the end; lobby callbacks on 2 turns between); turn 1 at 17017, 7815 ms after the long turn's end
+   TIP_3  long turn 3055 to 9350 (6295 ms); Sit down read as offered at 9974 by the reader's wall clock (skew +5); pressed at 9969 (619 ms after the end; lobby callbacks on 2 turns between); turn 1 at 17214, 7864 ms after the long turn's end
+   TIP_4  long turn 3020 to 9385 (6365 ms); Sit down read as offered at 10095 by the reader's wall clock (skew +8); pressed at 10087 (702 ms after the end; lobby callbacks on 2 turns between); turn 1 at 17377, 7992 ms after the long turn's end
+   TIP_5  long turn 3280 to 10041 (6762 ms); Sit down read as offered at 10781 by the reader's wall clock (skew +14); pressed at 10768 (726 ms after the end; lobby callbacks on 2 turns between); turn 1 at 18468, 8427 ms after the long turn's end
+   TIP_6  long turn 2811 to 8795 (5984 ms); Sit down read as offered at 9449 by the reader's wall clock (skew -4); pressed at 9454 (658 ms after the end; lobby callbacks on 2 turns between); turn 1 at 17854, 9059 ms after the long turn's end
+   T2_1   long turn 3143 to 9482 (6339 ms); Sit down read as offered at 10099 by the reader's wall clock (skew +3); pressed at 10096 (613 ms after the end; lobby callbacks on 2 turns between); turn 1 at 17636, 8154 ms after the long turn's end
+   T2_2   long turn 3066 to 8960 (5894 ms); Sit down read as offered at 9778 by the reader's wall clock (skew -2); pressed at 9780 (820 ms after the end; lobby callbacks on 1 turns between); turn 1 at 18655, 9695 ms after the long turn's end
+   T2_3   long turn 2936 to 8860 (5924 ms); Sit down read as offered at 9514 by the reader's wall clock (skew +4); pressed at 9510 (649 ms after the end; lobby callbacks on 2 turns between); turn 1 at 18357, 9497 ms after the long turn's end
+   T2_4   long turn 2945 to 9096 (6151 ms); Sit down read as offered at 9969 by the reader's wall clock (skew +6); pressed at 9963 (867 ms after the end; lobby callbacks on 1 turns between); turn 1 at 19327, 10231 ms after the long turn's end
+   T2_5   long turn 3079 to 9268 (6188 ms); Sit down read as offered at 9811 by the reader's wall clock (skew +8); pressed at 9803 (535 ms after the end; lobby callbacks on 2 turns between); turn 1 at 17507, 8239 ms after the long turn's end
+   T2_6   long turn 2991 to 9451 (6460 ms); Sit down read as offered at 10001 by the reader's wall clock (skew -10); pressed at 10011 (560 ms after the end; lobby callbacks on 2 turns between); turn 1 at 17802, 8351 ms after the long turn's end
+   P1     long turn 2986 to 8483 (5498 ms); Sit down read as offered at 9367 by the reader's wall clock (skew +5); pressed at 9362 (878 ms after the end; lobby callbacks on 2 turns between); turn 1 at 17254, 8770 ms after the long turn's end
+   P2     long turn 3198 to 9127 (5929 ms); Sit down read as offered at 9682 by the reader's wall clock (skew -1); pressed at 9683 (556 ms after the end; lobby callbacks on 2 turns between); turn 1 at 16475, 7348 ms after the long turn's end
+   P3     long turn 2900 to 8144 (5243 ms); Sit down read as offered at 8912 by the reader's wall clock (skew +0); nobody pressing: callbacks on 2 turns in the first 149 ms, then none for 7663 ms; redraw callbacks come again 15955 ms after the address, 7812 ms after the long turn's end; pressed at 68912
