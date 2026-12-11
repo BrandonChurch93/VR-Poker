@@ -133,6 +133,9 @@ function flatPair(HEAD: string): { mask: Buffer; nomask: Buffer; dir: string } {
   const f = (n: string): string => path.join(dir, n);
   py("maskhead.py", HEAD, f("m0.glb")); py("join_variants.py", f("m0.glb"), f("mask.glb"), "teethflat");
   py("join_variants.py", HEAD, f("np.glb"), "nopiece"); py("maskhead.py", f("np.glb"), f("n0.glb")); py("join_variants.py", f("n0.glb"), f("nomask.glb"), "teethflat");
+  // SCRATCH READ (B6044 (4)): where DONNIE_FARDOTS_ONEFLAT names a tool, the still with the piece is drawn from mask.glb with every point of the piece given ONE flat
+  // colour by that tool. The dots' counts of such a draw are not the rows': the teeth rule reads the parts' own colours. Without the knob nothing changes.
+  if (process.env.DONNIE_FARDOTS_ONEFLAT) { execFileSync("python3", ["-B", process.env.DONNIE_FARDOTS_ONEFLAT, f("mask.glb"), f("mask1.glb")], { stdio: ["ignore", "ignore", "inherit"] }); fs.renameSync(f("mask1.glb"), f("mask.glb")); }
   return { mask: fs.readFileSync(f("mask.glb")), nomask: fs.readFileSync(f("nomask.glb")), dir };
 }
 
@@ -308,6 +311,24 @@ async function readTier(tier: Tier): Promise<Read> {
             for (let i = 0; i < N; i++) { if (op[i]) opening++; else if (flat[i]) dots.push({ x: i % Wd, y: Math.floor(i / Wd), with: [A[i * 4]!, A[i * 4 + 1]!, A[i * 4 + 2]!], without: [B[i * 4]!, B[i * 4 + 1]!, B[i * 4 + 2]!], piece: lab[i]!, gap: 0 }); }
             return { showsAt, shows, pieces: sizes.slice(1).sort((p, q) => q - p).slice(0, 8), opening, first, byTeeth, byLine, byLineAt, bySlit: [] as number[], dots };
           }, { a: a.url, b: b.url, W, H, rim: a.rim, linePx: LINE_PX });
+          // SCRATCH PRINT (B6044 (4)), no bar: the colour of each px named by DONNIE_FARDOTS_PX in the still with the piece and in the still without it; and, where
+          // DONNIE_FARDOTS_KEEP names a folder, both stills' colours in a window of 30 px about the named px, for a read by files.
+          if (process.env.DONNIE_FARDOTS_PX) {
+            const at = process.env.DONNIE_FARDOTS_PX.trim().split(/[;\s]+/).map((q) => q.split(",").map(Number));
+            const x0 = Math.max(0, Math.min(...at.map((q) => q[0]!)) - 30), y0 = Math.max(0, Math.min(...at.map((q) => q[1]!)) - 30), x1 = Math.min(W - 1, Math.max(...at.map((q) => q[0]!)) + 30), y1 = Math.min(H - 1, Math.max(...at.map((q) => q[1]!)) + 30);
+            const win = await bench.evaluate(async (u: { a: string; b: string; x0: number; y0: number; w: number; h: number }) => {
+              const cut = async (url: string): Promise<number[]> => {
+                const img = new Image();
+                await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(new Error("the still did not load")); img.src = url; });
+                const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d")!; g.drawImage(img, 0, 0);
+                return Array.from(g.getImageData(u.x0, u.y0, u.w, u.h).data);
+              };
+              return { with: await cut(u.a), without: await cut(u.b) };
+            }, { a: a.url, b: b.url, x0, y0, w: x1 - x0 + 1, h: y1 - y0 + 1 });
+            const col = (v: number[], x: number, y: number): string => { const k = ((y - y0) * (x1 - x0 + 1) + (x - x0)) * 4; return `${v[k]},${v[k + 1]},${v[k + 2]}`; };
+            console.log(`[fardots px] ${tier}, tick ${a.tick}, the samples ${way}: ${at.map((q) => `${q[0]},${q[1]} with the piece ${col(win.with, q[0]!, q[1]!)}, without it ${col(win.without, q[0]!, q[1]!)}`).join("; ")} (a print, no bar)`);
+            if (process.env.DONNIE_FARDOTS_KEEP) fs.writeFileSync(path.join(process.env.DONNIE_FARDOTS_KEEP, `${tier}.win.${way}.${a.tick}.json`), JSON.stringify({ x0, y0, w: x1 - x0 + 1, h: y1 - y0 + 1, with: win.with, without: win.without }));
+          }
           // B3880 (2): the px where the piece shows, read at their middles from the head as the page poses it
           const poseFile = path.join(pair.dir, `pose.${way}.${a.tick}.json`); const pxs: number[][] = [];
           for (let k = 0; k + 1 < d.showsAt.length; k += 2) pxs.push([d.showsAt[k]!, d.showsAt[k + 1]!]);
