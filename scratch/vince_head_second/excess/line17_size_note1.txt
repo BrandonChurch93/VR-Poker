@@ -1,0 +1,33 @@
+line17_size_note1.txt -- the forecast of line17_size_words.txt against the read, written 1:07:42 AM MT, Friday December 11, by
+/root/vince_head_second. The print: not_met_table.line17_size.print.txt (213 lines; shell alone; three parts ADDED before its push, each
+with its time; root 1,671 MB throughout). No script was run. What the scripts hold is STATED by their text (MEASURED by me that the
+text holds it); what a run would take is RECKONED from that text and is no measure. I ask nothing and order nothing.
+
+BEYOND THE WORDS, said: the words named grep lines alone. I also printed no_look.sh whole (45 lines) and fold_plain.sh's lines 23 to
+33, read tripo.json's lines that name the source file, and looked by name for that file on this machine (find).
+
+FORECAST AGAINST THE READ.
+ S1 (fold_plain.sh starts a page; no sum on kept stills alone): HELD. Its line 25 runs node src/world/bench/cards_cells.mjs in the
+    game's tree, once a tier and a look.
+ S2 (12 stills or more): HELD by the text: no_look.sh's own line 4 says "Draws ten stills" (look and no look, 2 tiers, 2 ticks: 8;
+    his file, rough, 2 ticks: 2); fold_plain.sh draws 4 more (plain material, 2 tiers, 2 ticks). 14 stills, each 1920 px
+    (lid_cards_px.json) at 13.3 degrees.
+ S3 (a script writes into pipeline/look/bench): HELD in part. Both scripts write a sheet and its record there ONLY when a sheet's
+    name is given (no_look.sh 6, 14 to 18; fold_plain.sh 8, 32 runs fold_plain_sheet.py with it); the rows json goes where its
+    argument says. Whether fold_plain_sheet.py writes with an empty sheet's name: NOT read.
+
+WHAT A READ OF LINE 17 ON THE PLACED PAIR WOULD TAKE, by the scripts' text (the four files are one blob each in my clone and my game tree):
+ a. THE SOURCE FILE. Both scripts need "Brandon's file, outside this tree" as an argument (no_look.sh 3, 11, 40; fold_plain.sh 2).
+    tripo.json line 3 names it vince_head_tripo_e754451b.glb. On this machine by that name: 0 files (MEASURED). So line 17's own
+    readers CANNOT be run here as they stand: the file is not in my hands. Who holds it: UNKNOWN to me.
+ b. TWO DRAWS SIDE BY SIDE. no_look.sh 34 and 40 and fold_plain.sh 25 start two draws at once ("&", then wait; "at most two at a
+    time" by no_look.sh's own line 4). Rule (f) says one draw at a time. As they stand they are not mine to run; I change no script.
+ c. THEY WRITE IN THE GAME'S TREE. Each copies cards_cells.mjs into <game tree>/src/world/bench/ and the pair into
+    <game tree>/public/assets/men/, and sets the two head files back by git checkout at the end (no_look.sh 26 to 29, 43;
+    fold_plain.sh 19 to 22, 28). cards_cells.mjs is not set back by them.
+ d. THE CAP. They run python3 without ulimit (no_look.sh 21 to 24, 45; fold_plain.sh 17, 30, 32).
+ e. DISK. 14 stills of 1920 px: their weight is UNKNOWN (not sized; my own draws' 2 to 3 MB each are of 1280 x 720 pairs and are
+    another drawer's). The work folder defaults to out/work/vince_tripo/ in the clone (no_look.sh 19).
+ So line 17 on the placed pair: NOT READABLE by me as things stand, for (a) first; UNKNOWN both rows; it stays NOT MET by name.
+ needs_sheet_note1's row for line 17 said "DRAW ... how many draws: UNKNOWN (not sized)": by this read, 14 stills by scripts that I
+ cannot run here. That row is not reworded; this note stands beside it.
