@@ -1,0 +1,19 @@
+next_reads_sheet_note5.txt -- a dated note beside next_reads_sheet.txt and needs_sheet_note1.txt (neither reworded), written 1:29:03 AM MT,
+Friday December 11, by /root/vince_head_second. A WRONG WORD OF MINE in both sheets, found by me at 1:28 AM while looking for a kept
+record of the laugh on film.
+THE SHEETS SAY: next_reads_sheet.txt (I), row "P1 film": "not read (no kept still of the film's laugh, seat)", its next read "no. 5
+(one page run)"; (II) no. 5 orders that page run on paper; needs_sheet_note1.txt line 44 says "Film: DRAW"; and
+p1_seat_still_read.py's last line says "NOT READ: the film (no kept still)".
+MEASURED NOW (ls, the draw's own log, git hash-object; read before this note):
+ /tmp/vh/lower4/drawB/vince_film_seat_laugh.png exists: 1,248,732 B, blob bf04a420136d664ebe59742a5616e1659a8327db, with the draw's
+ own weights.jsonl (6,134 B) beside it. /tmp/vh/lower4/drawB.out line 3: "BEFORE 4:32:47 AM: mem avail 7183 MB; root free 2523M; shm
+ free 3979M; head 4bcaaff2"; line 4: "exit 0 in 347 s". rest_lips_lower_four.make.print.txt line 74 names it "Draw B (made film,
+ blob 4bcaaff2): 4:32:47 to 4:38:35 AM" (Dec 10). 4bcaaff2 is the placed film's blob. So a kept still of the placed film's laugh
+ from the seat DOES stand on this machine, drawn by me on Dec 10. "No kept still" was WRONG; I had not looked beyond the folders I
+ used last night.
+ NOT measured yet: in which tree and with which light's file that draw was made (its log's four lines do not say); the still's px.
+WHAT FOLLOWS. P1 on film needs NO draw for a count in a still: a film form of p1_seat_still_read.py on that kept still, by files
+alone, root 0 MB. No. 5 of the list is withdrawn as a draw and becomes a read by files; I take it next, words and forecast first,
+the tool pushed before its run, its memory sized before the run (the film is the larger tier; the cap stands).
+Other kept film seat laugh stills seen in the same look (which film each shows: NOT read): /tmp/vh/lower4/drawA2, /tmp/vh/sheetT/
+placed_film (these two are one blob, 5fb04a94...), /tmp/vh/linepaint/B_film, /tmp/vh/normals/draw3_film_made.
