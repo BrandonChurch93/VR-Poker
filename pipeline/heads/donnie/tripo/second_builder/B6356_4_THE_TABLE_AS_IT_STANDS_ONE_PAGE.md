@@ -306,3 +306,7 @@ rough head's skin; whose the cause is the notes cannot say (the
 shape's, the normal picture's, a cast shadow's or the lamp's).
 They stay under "cannot say"; no row moves. Rough only: "Film is
 not read".
+
+A sixth read is forecast on the long paper's foot (12:42 PM MT) and
+NOT RUN: light_parts_still.mjs with the skin's parts on the
+standing pair; three forecast lines, one for each lot of the 16.

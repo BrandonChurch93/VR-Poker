@@ -1429,3 +1429,32 @@ rough head's skin; whose the cause is the notes cannot say (the
 shape's, the normal picture's, a cast shadow's or the lamp's).
 They stay under "cannot say"; no row moves. Rough only: "Film is
 not read".
+
+### A sixth read, forecast written, NOT RUN (12:42 PM MT)
+
+The read: the first builder's light_parts_still.mjs with
+--skin-parts, the standing pair (rough 0ede6f9a, film ecafd11e),
+at rest and at the laugh's peak, 26.3 handed to the camera, drawer
+gl; read by light_parts_read.py at the rows' own px. One browser
+at a time, the disk printed first; no file of a checkout or a head
+is written (its header: "served copy only"). It is not run without
+the lead's word. FORECAST, written before any run, each less sure:
+
+1. Pale rim's 4 rows (rough, rest): the draw with the skin's
+   normal picture taken away moves rim less far by more than the
+   draw with no shadows or any one lamp taken away. Ground: his
+   record his_rim_normals_by_mm_out_rough.json (older rough
+   205d9630; STATED): within 0.5 to 1.25 mm of our hair's edge the
+   normals our picture draws stand a mean of 26.0 to 78.2 degrees
+   from his (6, 3 and 1 texels).
+2. Upper lip lit, 6 rows: the draw with no shadows adds no more
+   than 1 lit row on the middle column, and no draw reads 0.060 of
+   the mustache's width. Ground: his note, the lip's band "faces
+   33 to 40 degrees down by his own shape".
+3. Lower lip redder and its top rim, 6 rows: the draw with his top
+   lamp taken away moves the lower lip's px by under 5 Lum; the
+   draw with no shadows moves them by more. Ground: the second
+   mouth's paper, "By a ray at rest every px stands in shade".
+
+A forecast missed is mailed as a miss. The normals road stays
+closed whatever line 1 reads; no row moves on a forecast.
