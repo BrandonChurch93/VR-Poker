@@ -1,0 +1,42 @@
+ADDENDUM O TO THE NOT MET FILE -- LINE 9 (row A: on rough one side of the band over 90 degrees at the laugh, 167.0 between triangles 4022 and 4023;
+film green), READ BY KEPT STILLS on the lead's B6000 (4). The table's line 9 stands as written and is not reworded; this stands beside it.
+Reads by kept stills and kept prints (fold_seat_read.py, fold_offset_read.py, each pushed before its run; their prints fold_seat_read.print.txt,
+fold_seat_read.other_makes.print.txt, fold_offset_read.print.txt, whole). No make, no draw, no build. NO BAR IS OFFERED. No word is said on how a
+still reads to the eye. The lines below are copied from those prints by sed and grep, not typed. All MEASURED unless marked.
+The stills: the placed rough's six and the six of the unplaced make "rough fold point" (closed on its own bar A9 (c)); the four points' px are
+STATED by rough_fold_swap.px.print.txt (the page's own mesh and camera).
+
+1. THE FOLD ON THE PLACED ROUGH, SIX STILLS (the print's own table):
+===== SIDE BY SIDE (no bar): the still | 1776 over (+) or under (-) the side 1689 - 1767, px | px in 4022, 4023, both, the four | mean Lum in the placed still: both, the four's rest, the surround | px that differ placed against the make; beside the four; of them within 0.71 px of a side, within 1.0; the greatest distance | beside and darker by over 3.0 Lum; within 0.71; within 1.0
+   close_rest       | +1.38 | 12, 112, 0, 124 | nan, 145.1, 143.3 | 116; 15; 15, 15; 0.38 | 10; 10; 10
+   close_laugh      | -1.99 | 33, 392, 33, 392 | 136.1, 146.4, 140.2 | 305; 14; 14, 14; 0.36 | 0; 0; 0
+   close_speak_t14  | -3.05 | 31, 168, 31, 168 | 139.1, 148.7, 116.3 | 156; 13; 13, 13; 0.36 | 2; 2; 2
+   seat_rest        | +0.23 | 0, 2, 0, 2 | nan, 132.7, 113.8 | 6; 4; 4, 4; 0.38 | 2; 2; 2
+   seat_laugh       | -0.33 | 1, 13, 1, 13 | 138.7, 142.3, 100.4 | 13; 2; 2, 2; 0.20 | 0; 0; 0
+   seat_speak_t14   | -0.52 | 2, 6, 2, 6 | 107.2, 129.1, 94.3 | 5; 1; 1, 1; 0.14 | 0; 0; 0
+   In words, by that table: where 1776 stands UNDER the side 1689 - 1767 the two triangles lie over one another; the px in both are, close: 0 at
+   rest, 33 at the laugh, 31 at the spoken frame; from the seat: 0 at rest, 1 at the laugh, 2 at the spoken frame.
+
+2. AGAINST THE UNPLACED MAKE "ROUGH FOLD POINT": the px that differ beside the four triangles stand, on all six stills, within half a px of a
+   triangle's side (the table's last columns; the greatest distance 0.38 px). A9 (c) of that make's bars (10 px against no more than 6 beside the
+   four at the close rest) stays NOT MET as it was read; no bar is reworded.
+
+3. DO THE PRINTED PX STAND WHERE THE STILLS HAVE THE TRIANGLES (fold_offset_read.py, the four points moved together, 41 x 41 moves):
+   close_rest: the window x 575..605 y 477..498, px that differ outside it 0 | px that differ 116 | beside the four with no move: 15 (in the four 124 px, of them differ 101) | the least over the moves: 3, reached at 29 of 1,681 moves, dx -0.70..-0.15, dy -0.65..-0.35; the nearest of them to no move: dx -0.20, dy -0.35 (in the four 132 px, of them differ 113)
+      close_rest, A9 (c)'s set (beside the four and darker in the make by more than 3.0 Lum): with no move 10; at dx -0.20, dy -0.35: 0; the least over the moves 0
+   close_laugh: the window x 505..549 y 540..570, px that differ outside it 0 | px that differ 305 | beside the four with no move: 14 (in the four 392 px, of them differ 291) | the least over the moves: 6, reached at 16 of 1,681 moves, dx -0.15..+0.20, dy -0.55..-0.35; the nearest of them to no move: dx -0.05, dy -0.35 (in the four 390 px, of them differ 299)
+   close_speak_t14: the window x 576..606 y 516..538, px that differ outside it 0 | px that differ 156 | beside the four with no move: 13 (in the four 168 px, of them differ 143) | the least over the moves: 4, reached at 8 of 1,681 moves, dx -0.60..-0.40, dy -0.35..-0.30; the nearest of them to no move: dx -0.40, dy -0.30 (in the four 166 px, of them differ 152)
+   seat_rest: the window x 636..647 y 364..373, px that differ outside it 0 | px that differ 6 | beside the four with no move: 4 (in the four 2 px, of them differ 2) | the least over the moves: 1, reached at 22 of 1,681 moves, dx -0.70..-0.30, dy -0.50..-0.25; the nearest of them to no move: dx -0.30, dy -0.25 (in the four 5 px, of them differ 5)
+   seat_laugh: the window x 624..638 y 375..385, px that differ outside it 0 | px that differ 13 | beside the four with no move: 2 (in the four 13 px, of them differ 11) | the least over the moves: 0, reached at 6 of 1,681 moves, dx -0.15..+0.00, dy +0.15..+0.25; the nearest of them to no move: dx -0.15, dy +0.15 (in the four 14 px, of them differ 13)
+   seat_speak_t14: the window x 636..647 y 371..380, px that differ outside it 0 | px that differ 5 | beside the four with no move: 1 (in the four 6 px, of them differ 4) | the least over the moves: 0, reached at 76 of 1,681 moves, dx +0.10..+0.80, dy -0.50..-0.05; the nearest of them to no move: dx +0.15, dy -0.05 (in the four 5 px, of them differ 5)
+   ALL SIX STILLS TOGETHER: moves at which the count beside the four is the least on every still at once: 0
+   the sum over the six stills of the px beside the four: with no move 49 (15, 14, 13, 4, 2, 1); the least 22, at 1 moves, the nearest to no move dx -0.55, dy -0.35, where the six read 5, 7, 4, 1, 4, 1; A9 (c)'s set at the close rest there: 1
+   In words, by those lines: with the four points moved up by about a third of a px the px beside the four fall on the close stills (15 to 3, 14 to
+   6, 13 to 4) and A9 (c)'s 10 fall to 0; no one move is the least on all six stills. WHY the printed px stand lower than the stills have the
+   triangles is UNKNOWN. Read in the tree's files and the kept page log, with no draw: the print's px rule and my tool's agree (px i covers i to
+   i + 1); the sampler shifts nothing at one sample a px (src/core/sampler.ts); src/world/materials.ts moves no point in the vertex program; the
+   kept weights.jsonl of that page run has the still's own tick and camera and a mesh that is not skinned. Not read: whether the page drew again
+   between the still and the print. Learning it would take a draw; none is asked and none is made.
+
+WHAT STAYS: line 9 for the placed pair NOT MET by name as the table has it (rough: 1 side, 167.0; bar: none). A9 (c) of the unplaced make NOT MET.
+Nothing is proposed; nothing is placed, named or laid.
