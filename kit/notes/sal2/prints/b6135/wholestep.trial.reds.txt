@@ -1,0 +1,7 @@
+     × night.first seed 3: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack of his standing on the table (B1344 (3), the second half of the money rows; the deepest printed) 11ms
+     × night.first seed 3: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack he has won (another man's id), drawn standing in his stacks' place as the table draws it 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: ticks with a point deeper than 2 mm inside a standing stack's box; the deepest: 2.87 mm in stack.Sal.8 at tick 101188, "take the keys" since 101164, line none, 0 after his step: expected 5 to be +0 // Object.is equality
+AssertionError: ticks with a point deeper than 2 mm inside the drawn box of a stack he has won; the deepest: 2.60 mm in stack.You.12 at tick 101188, "take the keys" since 101164, line none, 0 after his step; the first: 2.60 mm in stack.You.12 at tick 101188, "take the keys" since 101164, line none, 0 after his step | 2.60 mm in stack.You.12 at tick 101189, "take the keys" since 101164, line none, 1 after his step | 2.60 mm in stack.You.12 at tick 101190, "take the keys" since 101164, line none, 2 after his step | 2.60 mm in stack.You.12 at tick 101191, "take the keys" since 101164, line none, 3 after his step: expected 4 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 25 passed (27)

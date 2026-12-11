@@ -1,0 +1,67 @@
+tests/scene.sal.keys-part.test.ts, the first failing line of each red row: before the trial (unmended join, 6a6963ec) and on the trial 5cad8157 (same join)
+film seed 3 row (h)
+  BEFORE: (h) the joint's largest step in a tick: expected 0.17867764390225638 to be less than or equal to 0.060001
+  TRIAL:  (h) the joint's largest step in a tick: expected 0.17867764390225638 to be less than or equal to 0.060001
+rough seed 3 row (h)
+  BEFORE: (h) the joint's largest step in a tick: expected 0.17867764390225638 to be less than or equal to 0.060001
+  TRIAL:  (h) the joint's largest step in a tick: expected 0.17867764390225638 to be less than or equal to 0.060001
+film seed 3 row (j)
+  BEFORE: (j) no point of the drawn hand inside a piece of any pile on the table: expected 48 to be +0 // Object.is equality
+  TRIAL:  (j) no point of the drawn hand inside a piece of any pile on the table: expected 552 to be +0 // Object.is equality
+rough seed 3 row (j)
+  BEFORE: (j) no point of the drawn hand inside a piece of any pile on the table: expected 26 to be +0 // Object.is equality
+  TRIAL:  (j) no point of the drawn hand inside a piece of any pile on the table: expected 305 to be +0 // Object.is equality
+film seed 3 row no tick
+  BEFORE: (c) no tick shows the keys moving with no hand at them: expected [ …(3) ] to deeply equal []
+  TRIAL:  (c) at the touch his hold is at the keys: expected 0.0325664166135686 to be less than or equal to 0.030001
+rough seed 3 row no tick
+  BEFORE: (c) no tick shows the keys moving with no hand at them: expected [ …(3) ] to deeply equal []
+  TRIAL:  (c) at the touch his hold is at the keys: expected 0.0325664166135686 to be less than or equal to 0.030001
+film seed 7 row (f)
+  BEFORE: (g) no point of the drawn hand inside a piece of his money: expected 4 to be +0 // Object.is equality
+  TRIAL:  (g) no point of the drawn hand inside a piece of his money: expected 4 to be +0 // Object.is equality
+rough seed 7 row (f)
+  BEFORE: (g) no point of the drawn hand inside a piece of his money: expected 4 to be +0 // Object.is equality
+  TRIAL:  (g) no point of the drawn hand inside a piece of his money: expected 4 to be +0 // Object.is equality
+film seed 7 row (h)
+  BEFORE: (h) the joint's largest step in a tick: expected 0.2185486750765382 to be less than or equal to 0.060001
+  TRIAL:  (h) the joint's largest step in a tick: expected 0.2185486750765382 to be less than or equal to 0.060001
+rough seed 7 row (h)
+  BEFORE: (h) the joint's largest step in a tick: expected 0.2185486750765382 to be less than or equal to 0.060001
+  TRIAL:  (h) the joint's largest step in a tick: expected 0.2185486750765382 to be less than or equal to 0.060001
+film seed 7 row (j)
+  BEFORE: (j) no point of the drawn hand inside a piece of any pile on the table: expected 110 to be +0 // Object.is equality
+  TRIAL:  (j) no point of the drawn hand inside a piece of any pile on the table: expected 714 to be +0 // Object.is equality
+rough seed 7 row (j)
+  BEFORE: (j) no point of the drawn hand inside a piece of any pile on the table: expected 48 to be +0 // Object.is equality
+  TRIAL:  (j) no point of the drawn hand inside a piece of any pile on the table: expected 364 to be +0 // Object.is equality
+film seed 7 row no tick
+  BEFORE: (c) no tick shows the keys moving with no hand at them: expected [ …(3) ] to deeply equal []
+  TRIAL:  (d) his hold's largest step in a tick: expected 0.08478050618564295 to be less than or equal to 0.060001
+rough seed 7 row no tick
+  BEFORE: (c) no tick shows the keys moving with no hand at them: expected [ …(3) ] to deeply equal []
+  TRIAL:  (d) his hold's largest step in a tick: expected 0.08478050618564295 to be less than or equal to 0.060001
+film seed 11 row (f)
+  BEFORE: (f) no bone of his right hand under the top of his money: expected 4 to be +0 // Object.is equality
+  TRIAL:  (g) no point of the drawn hand inside a piece of his money: expected 44 to be +0 // Object.is equality
+rough seed 11 row (f)
+  BEFORE: (f) no bone of his right hand under the top of his money: expected 4 to be +0 // Object.is equality
+  TRIAL:  (g) no point of the drawn hand inside a piece of his money: expected 12 to be +0 // Object.is equality
+film seed 11 row (j)
+  BEFORE: (j) no point of the drawn hand inside a piece of any pile on the table: expected 72 to be +0 // Object.is equality
+  TRIAL:  (j) no point of the drawn hand inside a piece of any pile on the table: expected 44 to be +0 // Object.is equality
+rough seed 11 row (j)
+  BEFORE: (j) no point of the drawn hand inside a piece of any pile on the table: expected 16 to be +0 // Object.is equality
+  TRIAL:  (j) no point of the drawn hand inside a piece of any pile on the table: expected 12 to be +0 // Object.is equality
+film seed 12 row (f)
+  BEFORE: (g) no point of the drawn hand inside a piece of his money: expected 56 to be +0 // Object.is equality
+  TRIAL:  (g) no point of the drawn hand inside a piece of his money: expected 32 to be +0 // Object.is equality
+rough seed 12 row (f)
+  BEFORE: (g) no point of the drawn hand inside a piece of his money: expected 8 to be +0 // Object.is equality
+  TRIAL:  (g) no point of the drawn hand inside a piece of his money: expected 4 to be +0 // Object.is equality
+film seed 12 row (j)
+  BEFORE: (j) no point of the drawn hand inside a piece of any pile on the table: expected 197 to be +0 // Object.is equality
+  TRIAL:  (j) no point of the drawn hand inside a piece of any pile on the table: expected 596 to be +0 // Object.is equality
+rough seed 12 row (j)
+  BEFORE: (j) no point of the drawn hand inside a piece of any pile on the table: expected 82 to be +0 // Object.is equality
+  TRIAL:  (j) no point of the drawn hand inside a piece of any pile on the table: expected 319 to be +0 // Object.is equality

@@ -801,6 +801,138 @@ The first three are the ones in my own files or in what my part reads; which of 
 UNKNOWN from files and kept numbers. One print would say it: the chest's yaw, the lean in degrees and the rest shoulder at ages
 0 and 28 on nights 3 and 7. I make it only with the lead's word, since it writes a scratch test file and vitest's cache.
 
+## 22. ADDED Dec 11, 2026 (B6135, B6139): the print, the fingers' trial 5cad8157 CLOSED NOT MET, what the 8 mm bar measures, a bar proposed, night 3's yaw on paper
+### 22.1 The print (B6135 (2)). MEASURED; whole in kit/notes/sal2/READ.b6135-print.md and prints/b6135/print.seed{3,7}.txt
+At age 28, nights 3 / 7: the five tips over the felt 40.8, 25.1, 14.4, 5.3, 71.4 / 42.4, 26.8, 16.1, 7.0, 71.8 mm (index, middle, ring,
+little, thumb); the hold 41.2 / 41.3; the lift at the keys' call one round of 2.02 / 3.31 deg, driven by the little finger's tip
+alone, which stood 19.3 / 28.8 mm UNDER the felt before it; the lean 25.00 deg asked and applied on both; the rest shoulder the
+same on both; the look's shoulders' yaw -17.45 deg on night 3 (-9.36 at age 0, -18.69 at age 20), 0.00 on night 7.
+CORRECTION beside section 21: "the 35 mm tip reaches 5.6 to 11.1 mm under the drawn skin" was WRONG. MEASURED: 2.3 and 2.0 mm.
+
+### 22.2 The fingers' trial 5cad8157 (B6135 (3)): CLOSED NOT MET BY NAME (B6139 (1)); not mended in place; named and offered to no one
+Branch agent/sal2-keys-fingers-trial, on 6a6963ec. My two files alone: built/keys.ts (`keysFingersLevel`, `KEYS_TIP_M` 0.035,
+`KEYS_FINGERS_TURN_MOST_RAD` 0.9) and built/man.ts (three finger bones named, one call after `keysHandOver`, before the lift).
+Bars and forecast pushed first (4b8d0b4b, WORDS.b6135-3-fingers-trial.md). Read on the join (keysend.ts of 7ed25e2f laid over in the
+working tree, put back after). One process at a time, 3:04:13 to 3:23:47 AM MT; disk 1,633 MB before each, 1,619 at the lowest.
+MEASURED: `PL_SEED=<n> npx vitest run tests/zz.b6042.places.test.ts --project unit`, exit 0 on each. At age 28, nights 3, 7, 11, 12:
+| | night 3 | night 7 | night 11 | night 12 |
+|---|---|---|---|---|
+| the hold over the keys' place (height) | 19.0 | 19.5 | 29.2 | 18.1 |
+| lower than kept (37.2, 37.3, 46.0, 36.2) by | 18.2 | 17.8 | 16.8 | 18.1 |
+| along (under 0 is short) | -26.5 | +4.1 | +7.9 | +4.0 |
+| the hold to the keys' place, straight | 32.6 | 19.9 | 30.3 | 18.5 |
+| the hold over the felt | 23.0 | 23.5 | 33.2 | 22.1 |
+| the lowest drawn skin over the felt, age 28 | -0.1 | 1.2 | 5.8 | 0.8 |
+| the least of it on the whole steps of ages 24 to 60 | -0.1 (age 28) | 0.4 (age 52) | 1.6 (age 52) | 0.4 (age 32) |
+THE BARS:
+- 1 (height 8.5 mm or less on all four): NOT MET, as forecast; the forecast's 12 to 16 mm was missed high (18.1 to 29.2).
+- 1b (lower than kept by 15 mm or more): MET on all four.
+- 2 (the lowest drawn skin 2.0 mm or more over the felt on every whole step of ages 24 to 60): NOT MET on all four. NOT FORECAST.
+  On night 3 the skin is 0.1 mm UNDER the felt at age 28.
+- 3 (tests/scene.sal.keys-part.test.ts whole): 22 red, 6 green of 28; the same 22 names red and the same 6 green as before the
+  trial: MET BY NAMES. `npx vitest run tests/scene.sal.keys-part.test.ts --project unit --reporter=verbose`, exit 1, 393 s.
+  BUT B6135 (3) asked "the rows red by name unchanged or better", and inside the red rows the prints are WORSE on these:
+  - (j), points of the drawn hand inside a piece of a pile, film / rough: night 3, 48 / 26 before, 552 / 305 in the trial;
+    night 7, 110 / 48 to 714 / 364; night 12, 197 / 82 to 596 / 319. Night 11 is better: 72 / 16 to 44 / 12. NOT FORECAST.
+  - (h) on night 7: over 60 mm on 11 ticks, 10 before (age 52 is added); the largest step the same, 218.5 mm. Night 3 the same
+    (178.7 mm, 13 ticks). NOT FORECAST.
+  - The no-hand rows now stop at a later line: line 278 "(c) no tick shows the keys moving with no hand at them" holds on nights
+    3 and 7 in the trial (3 ticks before). Night 3 then stops at line 280: the hold 32.6 mm from the keys at the touch (42.7
+    before; 30 allowed). Night 7 holds line 280 (19.9 mm; 38.6 before) and stops at line 281 (d): the hold's largest step
+    84.8 mm at tick 72560 (86.5 before, printed but behind line 278). Night 3's largest step is 108.8 mm in both. At the let go
+    the hold is 18.7 mm from the keys' place on both nights (38.8 and 38.5 before).
+  - (f)/(g) film / rough: night 7 the same (4 / 4 points); night 12, 56 / 8 before, 32 / 4 in the trial; night 11 stopped at (f)
+    before (4 bone-ticks, ages 64 to 67) and stops at (g) in the trial (44 / 12 points); whether (f) holds there in the trial
+    is read from the order of the lines alone, not from a print of its own.
+- 4: tests/men.test.ts 27 of 27 green (`npx vitest run tests/men.test.ts --project unit`, exit 0);
+  tests/scene.sal.body-wholestep.test.ts 25 green, 2 RED of 27 (`npx vitest run
+  tests/scene.sal.body-wholestep.test.ts --project unit`, exit 1, 399 s). NOT FORECAST. Both on night 3, both at tick 101188 (age 24
+  of "take the keys"): "no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack of his
+  standing on the table": 2.87 mm in stack.Sal.8, on 5 ticks; and the same of "a stack he has won": 2.60 mm in stack.You.12
+  (ticks 101188 and 101189 the first). MY SLIP in the bar: the 27 of 27 I wrote as the before was read on the MENDED join
+  (section 18.1); the trial was read on the UNMENDED join, where this file was not read (B6117 (3)). So whether the trial made
+  these two reds or the unmended join has them without it is UNKNOWN BY MEASURE. RECKONED only: night 3's take is 72 ticks on
+  both joins and the mend's one line changes night 11's run alone (section 20), and in the trial the hold stands 18 mm lower
+  at the touch; so I take them as the trial's until a read says otherwise; tests/world.sal.bodymask.whole.test.ts 2 of 2 green (`npx vitest run tests/world.sal.bodymask.whole.test.ts --project unit`, exit 0).
+- 5: `npx tsc --noEmit` exit 0.
+Bars 1, 2 and 4 do not hold and the red rows are worse on (j) and (h): the trial is CLOSED NOT MET by name (B6139 (1)). The other 100 or so
+scene.sal.* and world.sal.* files were not read on it.
+
+### 22.3 B6139 (3). WHAT THE 8 mm BAR MEASURES, point by point. BY FILES (6a6963ec) and the four readings; no run
+- THE KEYS' PLACE: the one point the table keeps for the keys, (0, 744.0, -70.0) on all four nights as they lie staked (the table's
+  keysend.ts `keysStaked`, his lines 75 to 87, STATED by its owner); the felt is at 740.0, so the point is 4.0 mm over the felt.
+  What of the keys' drawn shape that point is (its middle, its underside, its ring) is UNKNOWN to me: not my file, not read.
+- THE HOLD: the node `sal_hold_R` of the body's own file. It hangs under the bone `hand_R`, 0.07 m from the wrist along the
+  fingers and 0.03 m out of the palm (pipeline/blender/sal/README.md 80; HANDOVER.md 1903; STATED there, not measured by me in
+  this step). It is the place where a held thing sits: a point in the AIR under the palm, not a point of his skin. MEASURED on
+  the trial, night 3, age 28: the wrist stands at 794.4, the hold at 763.0: the hold is 31.4 mm under the wrist's joint.
+- THE 8 mm: keys.ts 38 `KEYS_HOLD_OVER_M`, added to the height of the keys' place at keys.ts 66 and 67. The plan asks that the HOLD
+  stand 8 mm over the KEYS' PLACE at the touch and at the let go: at 752.0, 12.0 mm over the felt. My bar 1 read the same two
+  points: the hold's height less the place's height at age 28.
+- THE TABLE'S 30 mm (src/scenes/table/handsteps.ts 95 `touchMostM`; row (c), tests/scene.sal.keys-part.test.ts 224 and 280): the
+  straight distance from the same hold to the same place at the touch, all three ways together. Neither number reads his skin.
+- WHY IT CANNOT COME UNDER ABOUT 20 mm WITH THE SKIN 2 mm CLEAR, as his hand is shaped in the trial. MEASURED at age 28: the lowest
+  drawn skin of his right hand hangs under the hold by 23.1, 22.3, 27.4, 21.3 mm (the hold over the felt less the skin over the
+  felt: 23.0 + 0.1, 23.5 - 1.2, 33.2 - 5.8, 22.1 - 0.8). Before the trial it hung 33.6, 32.3, 36.9, 31.5 mm under it (41.2 - 7.6,
+  41.3 - 9.0, 50.0 - 13.1, 40.2 - 8.7): the trial took about 10 mm off. RECKONED: for the skin to stand 2.0 mm over the felt the
+  hold must stand 23.3 to 29.4 mm over the felt, which is 19.3 to 25.4 mm over the keys' place. For 8 mm the skin could hang no
+  more than 10.0 mm under the hold (12.0 - 2.0).
+- THE LIMIT OF THAT RECKONING, in my words: it holds for the hand as the trial shapes it and for no other shape. WHICH skin is
+  the lowest is UNKNOWN (my places read prints its height, not its name; the lowest BONE in the keys-part print is `little_3_R`,
+  20.4 and 20.8 mm over the felt on nights 3 and 7, so the lowest skin is about 20 mm under the lowest joint, and what skin
+  that is I have not read). If it is the ends of fingers still bent down, a flatter hand lowers it; if it is the ring or the
+  heel of the hand it does not. One print (the name of the bone that carries the lowest skin point, at ages 24 to 60) would say.
+  It is not made without the lead's word.
+
+### 22.4 B6139 (3). A BAR THE SEAT'S EYE CAN CHECK, proposed; the lead rules. No limit here is set after a read: none is read yet
+What the seat sees is skin and keys, not the hold. Proposed, in my words, as row (k) of tests/scene.sal.keys-part.test.ts, on nights
+3, 7, 11, 12, film and rough, read in the unit project with no page, on the points rows (g) and (j) already read (the right hand's
+drawn points: 1088 film, 437 rough) and the keys' drawn points as the table draws them on the tick (`drawnOnMove`):
+- (k1) AT THE TOUCH and on every tick the keys ride: the least distance between a drawn point of his FINGERS (the points carried
+  by the bones thumb, index, middle, ring, little of his right hand) and a drawn point of the keys is 5.0 mm or less.
+- (k2) on every tick of the part no drawn point of his right hand is under the felt, and from the touch to the let go no drawn
+  point of his hand is inside the keys' drawn shape.
+- (k3) at the touch the keys' place lies, seen from above, inside the outline of his hand's drawn points (the hand is over the
+  keys and not beside them).
+The 5.0 mm is a number I name before any read, by this alone: it is under the 8 mm the plan asks of the hold. If the lead wants
+it from the seat's eye in pixels instead, the same three can be read on a page at the seat's camera; that is a browser row and
+costs a page each night.
+WHAT IT READS TODAY: UNKNOWN on all four nights, before the trial and on it. My kept prints hold the lowest skin's height over the
+felt and the hold's distances; they do not hold the distance from the fingers' skin to the keys' drawn points, nor the keys'
+drawn points at all. What they do give: before the trial the lowest skin stood 7.6, 9.0, 13.1, 8.7 mm over the felt at the touch,
+3.6 to 9.1 mm over the height of the keys' place; where that skin stood from the keys flat is UNKNOWN.
+With (k) ruled, the 8 mm of keys.ts 38 would be a number of the plan and no longer a bar. Until the lead rules the 8 mm bar
+stands as it is and THE REACH STAYS NOT MET BY NAME.
+
+### 22.5 B6135 (4), B6139 (4). NIGHT 3's YAW, on paper. BY FILES (6a6963ec) and the print; no build
+THE CAUSE, by the print: the lean (25.00 deg) and the rest shoulder are the same on nights 3 and 7; the take-off's yaw is 0 on
+both. What differs is the look's shoulders' yaw: -17.45 deg on night 3, 0.00 on night 7, and the flat line of his shoulders
+differs by the same 17.45 deg. It carries his right shoulder 101 mm back and 50 mm out (616.0 mm from the keys, flat, against
+505.1). So of my three, THE POSE HE BEGINS FROM AND THE LEAN ARE NOT THE CAUSE; the trunk's turn is. Whom he looks at then: UNKNOWN.
+WHERE THE YAW IS LAID: man.ts 2342 and 2353, `yawOnTop(chest, face.shoulders.yaw + takeYaw)`. `face.shoulders.yaw` comes from the
+face's sum (not mine) and is weighted in man.ts at 2291 by `shoulderLook`, which `shoulderLookOf` (2252) gives: under 1 only
+through a sip (B798, B1129). `takeYaw` (1950) is set at 1986 for a take-off's plan alone (built/takeoff.ts 51, 4 deg at the most).
+The same two are summed again for his head as summed in built/headdrawn.ts (445, 642 to 651, 1007; 377 for the take-off's turn),
+"so his head as drawn and as summed are one" (takeoff.ts 44 to 46).
+| way | lines | what it does | by how much, RECKONED from the print (111 mm for 17.45 deg, 6.4 mm a degree, taken as even) | what it costs |
+|---|---|---|---|---|
+| Y1: the look's shoulders' yaw eased out for the keys' part | man.ts 2252 to 2262 and 2291; headdrawn.ts 445 and 642 to 651 | `shoulderLook` goes from 1 to 0 toward the touch and back after the let go, as it does through a sip | all 17.45 deg gives night 7's shoulder: 111 mm nearer, flat. 3.3 deg at the least for the 20.8 mm (the trial's 26.5 mm: 4.2 deg) | his chest turns away from whom he looks at by up to 17.45 deg while his head's own yaw stays; the elbow's path changes on every whole step of the part, so rows (h) and (i) and body-wholestep must be read again; two files |
+| Y2: a turn of the keys' own, as the take-off has | man.ts 1986; headdrawn.ts 377; a number in keys.ts | `takeYaw` set for the keys' plan, his right shoulder forward, rising with the lean | the take-off's 4 deg gives about 25 mm: over the 20.8 mm by 4 mm, UNDER the trial's 26.5 mm | it turns him on every night, also where he stands square (nights 7, 11, 12: +10.0 to +13.5 mm along already); two files |
+| Y3: both: the look's yaw eased only as far as the reach needs | as Y1, the weight a sum of the aim's distance | no turn where the keys are inside his reach | UNKNOWN before a build | the most lines; the same reads as Y1 |
+Whose file headdrawn.ts is, is UNKNOWN to me by my notes: it lies in src/scenes/sal/built/ beside mine. I take it as NOT mine
+until the lead says, and build none of the three. The whole-step rule: whether the chest's yaw in the keys' part moves on
+whole steps or on every tick I have not read to the end (man.ts 2223 to 2229 hold it at the body's last step in one case; 2336
+and 2348 call it "the live one" in another): UNKNOWN. Whether the elbow then stays under 60 mm a step is UNKNOWN before a build.
+
+### 22.6 The keys' place, the table owner's answer (STATED, his, 3:03 AM MT, by files on his 7ed25e2f) and the road kept on paper (B6139 (2))
+- The staked keys' place is set in src/scenes/table/keysend.ts `keysStaked`, lines 75 to 87: 70 mm from the pot's middle toward the
+  dealer's seat (line 78; line 50 `STAKE_NEARER_DEALER_M = 0.07`, the lead's B5503); `freePlaceNear` 3 mm clear (line 85). Called
+  from src/scenes/table/index.ts 178. `liesAsStaked` (71 to 72, within 45 mm) gates the ways on keys_won, keys_lost and the take.
+- THE ROAD, NOT BUILT: 96.0 mm in place of 70 (26.0 more along the seat's line) would bring the place 21 mm nearer his shoulder on
+  night 3. It would move the lead's 70 mm and turn two rows red: tests/table.keysend.test.ts lines 123 and 241. Whether the new
+  place is free and whether the way home rests in its 42 ticks: NOT READ (his words).
+- RULED B6139 (2): his 70 mm stays; no place and no number of his moves now.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -822,6 +954,12 @@ Row (i) on night 7, two lines:
 RED BY NAME (both trees): keys-part rows (h), the no-hand rows, (f)/(g)/(j) on nights 3, 7, 11, 12; the reach NOT MET.
 RED BY NAME (the base and the unmended join; green on the mended join alone, c2ad106d, not laid; section 16): the short action on
 night 11.
-CLOSED NOT MET: a484f8f5, 494f1fb5, 114765f1 (way (d)), and the earlier ones. NOT BUILT: every way of this paper (R1 to R6, A to F,
-W1 to W3, T1 to T3, S1 to S6), the lean's change, the tenth way (17.3; B6084 (3)). No bar moved; no row changed, reworded,
+CLOSED NOT MET: a484f8f5, 494f1fb5, 114765f1 (way (d)), 5cad8157 (the fingers' trial, section 22.2; B6139 (1); not mended in
+place), and the earlier ones. NOT BUILT: every way of this paper (R1 to R6, A to F,
+W1 to W3, T1 to T3, S1 to S6), the lean's change, the tenth way (17.3; B6084 (3)), Y1 to Y3 (22.5), the 96.0 mm road (22.6), row (k)
+(22.4; proposed, not written). No bar moved; no row changed, reworded,
 skipped or loosened.
+THE REACH: NOT MET BY NAME on all four nights (B6139 (3)); the 8 mm bar stands as it is until the lead rules on section 22.4.
+UNKNOWN BY NAME, added Dec 11 (section 22): which skin of his right hand is the lowest in the trial; what of the keys' drawn shape
+the keys' place is; whom Sal looks at on night 3; whether body-wholestep's two reds of night 3 stand on the unmended join without
+the trial; what row (k) reads today; whose file built/headdrawn.ts is.
