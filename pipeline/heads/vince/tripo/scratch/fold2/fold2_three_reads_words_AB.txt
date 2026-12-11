@@ -1,0 +1,34 @@
+fold2_three_reads_words_AB.txt -- words and forecast for the first two of the three reads in memory ordered by the lead's B6190 (3)
+(5:46 AM MT, Dec 11, 2026). Written by /root/vince_head_second BEFORE the tool fold2_three_reads.py is pushed or run. The words for the
+third read (C, the rim's own line) come in a file of their own with its list of points, before C runs.
+
+WHAT STANDS. No bar is reworded by these reads: H1 and H2 are the lead's and stand as worded (B6190 (4)). Nothing is made, drawn,
+placed, named or laid; no file goes to root; no point is written to any file. One process at a time under ulimit -v 3000000,
+python3 -B; root 1,640 MB or over before each, or the read is not run.
+
+READ A, THE SEAT COUNT FOR H1.
+  What is read: lower-teeth px (the triangle nearest the eye at a px's middle is a lower-teeth triangle; beside it the 64 places a px)
+  from the seat, camera 0,1.25,0.898,-0.859,1.23,0,70 at 1280 x 720 (STATED by the CAMS line of my line_edge_read.py; shade_sum.py
+  lays it), the laugh's record /tmp/vh/pw/laugh.film.json as in N1, in the two forms: the trial as made and the least-drop form of
+  N1. The placed tip is read beside them. The box is the tip's own lower-teeth triangles' reach on the seat's screen and 4 px around.
+  Depth is tested among the head file's and the two balls' triangles alone; the toothpick, the body and the room are NOT laid.
+  Beside, moving nothing: the list for C is printed (the rim's points whose pieces reach the x of one of the 13, each with its rise).
+  FORECAST A, written before the run: 1 px at the seat is about 2.2 mm at the lips (about six times the close camera's 0.362 mm).
+  Lower-teeth px at the middle: the placed tip 0 or 1; the trial as made 0 to 2; the least-drop form 0 to 2. The trial against the
+  tip: at most 2 px more; the least-drop form against the tip: at most 1 px more. Of the 64 places: the tip 0 to 15 places, the
+  trial 5 to 50, the least-drop form 0 to 35. If the tip's lower-teeth triangles do not reach the screen the read stops and says so.
+  Cost forecast: 60 to 80 s, peak memory under 400 MB, root moves by no more than 2 MB, no file but the print in /dev/shm.
+
+READ B, THE LADDER FOR THE PLACE OF THE TEETH.
+  What is read: the least-drop form of N1 with the lower row lowered in steps of 0.1 mm from 0 to 0.5 mm; at each step the teeth px
+  in the two boxes of H1 at the close camera (0,1.25,0.898,-0.827,1.26,0,13.3, the same record), at the middle and at the 64 places.
+  "The lower row" is every point of a lower-teeth triangle; "lowered" is along the head's own down at the pose (the direction in
+  which the trial's drop moved its points, made of length 1), printed with its cos to the still's up. The tool prints how many of
+  the row's points are also a corner of a triangle of another kind. The gums, the tongue and the lining are not moved. In memory
+  alone; the place of the teeth is not mine to move and no file is written.
+  FORECAST B, written before the run: step 0 gives N1's 4 and 5 again. No count rises from a step to the next lower. Box 2 is at 3
+  or under from 0.2 or 0.3 mm on; box 1 is at 1 or under from 0.3 or 0.4 mm on; both hold first at 0.3 or 0.4 mm. Less sure than
+  the rest: that both hold within the six steps at all.
+  Cost forecast: 60 to 90 s, peak memory under 400 MB, root moves by no more than 2 MB, no file but the print in /dev/shm.
+
+NOT READ by A or B, and said so in each print: other ticks, the rough head, a still, the light, how any of it reads to the eye.
