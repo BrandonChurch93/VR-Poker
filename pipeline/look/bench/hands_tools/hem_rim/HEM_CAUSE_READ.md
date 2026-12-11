@@ -278,7 +278,7 @@ and foot (v 0.1930 to 0.2020, u 0.60 to 0.95). Print: `t_hem_sheets.txt`.
 - Still not parted (UNKNOWN which holds it): the film's own material's shine (level 0.22 at IOR 1.35, where rough
   takes its shine from a small picture); the three men's top lights, which cast a shadow on film alone; the 16
   samples a frame against 4; the hand's own form in the lamp's shadow pass.
-- Its size beside the bar: (H3n) wants 0.936 to 1.168 and film stands 0.707 to 0.807 as built; the two parts that
+- Its size beside the bar: (H3n) wants 0.936 to 1.168 and film reads 0.773 as it stands in the table above; the two parts that
   hold the dark (the step's face turned from the lamp, the shade under the hem) give 1.054 back with the four off.
   The 0.034 is 15 in 100 of the dark. No draw is named for it.
 
