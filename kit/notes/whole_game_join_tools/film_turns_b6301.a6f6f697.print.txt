@@ -427,3 +427,34 @@ ON PAPER, BEFORE THE READ, the third reader's rough reload row (tests/page.b3635
   lies over; that stretch is read here by the profile (and from the kept P3 profile, for 5a50d7fc). This is paper until the read; the cause of his
   4 reds of 22 stays UNKNOWN.
 A red I did not forecast: the page erring under the hooks; the tree's status not 0 after the build; the tip dist not back as it was.
+
+==== B6359 (2): RESULT, the tip rough once (T1), written 11:19:34 AM MT Dec 11 (clock read in its own step) ====
+MEASURED on my machine (4 processors, SwiftShader), the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 built plain (stamp: that commit, changes "", lobbyStill
+true), reader a6.mjs rough, 30 turns after the press (44.61 s), one process, no row run, nothing changed. Output in full: b6301/out_T1.txt.
+ 1. THE HOLD STANDS ON THE TIP. Turn 2 after the press held the page's thread 4,783.5 ms; 4,667.9 ms of it inside ONE call,
+    getProgramParameter(ACTIVE_UNIFORMS, 0x8b86), begun 6.95 s after the press. It is the only drawer call of 50 ms or over after the press.
+ 2. WHICH PROGRAM: a MeshBasicMaterial with no name of its own (SHADER_NAME none), marks USE_MAP USE_COLOR USE_SHADOWMAP. It was linked BEFORE the press,
+    on the page's turn 49 (the press came after the page's turn 51); its two sources were linked once in all. So it is NOT one of the programs "linked
+    again" after the press: my words of (1833) and my forecast G2 named the wrong program. The 2 linked again on turn 1 (6.83 s after the press) are two
+    MeshDepthMaterial programs (one DOUBLE_SIDED, one USE_SKINNING FLIP_SIDED), 2 links each in all; neither held a call 50 ms.
+    STATED, by its marks and its turn, not read by a handle: an unlit material with a map and vertex colours first drawn on the turn the first caption
+    stands is what rough's words batch would be (src/ui/words3d.ts, the rough batch). Which mesh wears it: NOT READ.
+ 3. WHICH TURN: turn 2, the turn the first caption's card is asked on (13.6 ms after its callbacks begin; ask -> set 42.4 ms; the caption arrow 73.6 ms).
+    The turns' callbacks begin 6.72, 6.85, 11.64, 11.66, 15.46, 15.49 s after the press (turns 1 to 6).
+ 4. BEFORE THE PRESS, same page: on the page's turn 49, 40 getProgramParameter calls of 50 ms or over, 4,720 ms in all, the longest 1,281.1 ms
+    (room.stand-in.baked). Not asked for; written because the reader saw it.
+ 5. FROM SEATED TO TURN 1: 6,663.4 ms; of 6,380.3 ms sampled the page's thread was idle 6,157.5 ms. What the page waits on there is not on its own
+    thread: NOT READ (the drawer's process is my guess, STATED).
+FORECASTS AGAINST THE READ: G1 the hold on the tip, 3,000 to 7,000 ms, 90 % in getProgramParameter: HELD (4,783.5 ms, 97.6 %); its clause "a program
+  linked again on turn 1": MISSED. G2 turn 2: HELD; "one of the 2 linked again": MISSED. G3 turn 1 begins 6 to 8 s after the press: HELD (6.72 s).
+  No red I did not forecast: no hook error, status 0 after the build, the tip dist back as it was.
+ON PAPER, THE THIRD READER'S ROUGH RELOAD ROW (tests/page.b3635-reload.test.ts lines 340-366, SEATED_FOR_MS = 2000 at line 281):
+  the row's clock runs from about 2.0 s after the press (seated() came 0.03 s after it here) to the new document's commit; his 22 readings are 4.5 to
+  5.25 s, so his window is about 2.0 s to 6.5-7.3 s after the press. On the tip, in a page that is NOT reloaded, turn 1 begins 6.72 s and the hold begins
+  6.95 s after the press. So: the hold does not lie inside the row's window in his shorter readings; in his longer ones (5.0 s and over, the 4 reds) the
+  window's last tenths reach the time at which the hold begins here. Whether the row's own page, with a reload already asked, gives turn 1 and turn 2 at
+  all before it commits: NOT READ. What the window lies over for certain is the stretch from the press to turn 1, where the page's thread is idle.
+  STATED, a guess the numbers allow and no more: the reload commits about when that stretch ends (2.0 + 4.5 to 5.25 = 6.5 to 7.3 s; the stretch ends at
+  6.72 s here), so the row may be timing that stretch and not the hold. The cause of his 4 reds of 22 stays UNKNOWN.
+THE TIP BACK, 11:18:03 AM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, dist index sha256 2ae10cca45f9e000..., stamp lobbyStill false as it
+  was, 0 browser, the chain alive, disk 1,882 MB.
