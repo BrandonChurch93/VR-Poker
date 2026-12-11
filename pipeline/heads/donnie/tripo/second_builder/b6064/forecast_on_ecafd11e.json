@@ -1,0 +1,106 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rim_rides_with_the_skin_behind_it.py",
+ "toolSha256": "5402878d856a551b172c66321b0a1f7a12a52bd84fb1e2a58b8985beec16f06d",
+ "in": {
+  "name": "w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776
+ },
+ "given": {
+  "name": "given_by_the_second_mouth_far_frame_ticks_71_and_100.json",
+  "sha256": "567b45206420e4838fa436e7eba03221c7944410cd69674c70240e36708acfaa"
+ },
+ "headDraw": {
+  "points": 15756,
+  "triangles": 26531,
+  "shapes": 67,
+  "skinPointsUnder": 8527,
+  "skinPointsOfPart": null,
+  "skinTriangles": 14844
+ },
+ "rim": {
+  "boxMm": [
+   -48.0,
+   -110.0,
+   -5.0,
+   48.0,
+   -75.0,
+   1000.0
+  ],
+  "borderPoints": 81,
+  "rimRows": 322
+ },
+ "before": {
+  "rest": {
+   "rimRowsBackToTheEye": 3
+  },
+  "71": {
+   "rimRowsBackToTheEye": 38,
+   "ofThemFacingItAtRest": 38,
+   "ofThoseAtRestXUnderMinus28Mm": 23,
+   "ofThoseAtRestXOver28Mm": 15,
+   "shapesOfTheTickNotInTheFile": []
+  },
+  "100": {
+   "rimRowsBackToTheEye": 40,
+   "ofThemFacingItAtRest": 40,
+   "ofThoseAtRestXUnderMinus28Mm": 25,
+   "ofThoseAtRestXOver28Mm": 15,
+   "shapesOfTheTickNotInTheFile": []
+  }
+ },
+ "rule": {
+  "shapes": [
+   "viseme_E",
+   "viseme_I",
+   "viseme_SS"
+  ],
+  "edges": 2,
+  "endsFromMm": 28.0,
+  "passes": 300,
+  "rimPointsMovedAsOne": 105,
+  "rowsOfTheDrawTheyAre": 132,
+  "byShape": {
+   "viseme_E": {
+    "rowsChanged": 132,
+    "greatestMoveMmAtWeight1": 7.016,
+    "atRow": 7688
+   },
+   "viseme_I": {
+    "rowsChanged": 132,
+    "greatestMoveMmAtWeight1": 8.142,
+    "atRow": 7688
+   },
+   "viseme_SS": {
+    "rowsChanged": 132,
+    "greatestMoveMmAtWeight1": 6.255,
+    "atRow": 7688
+   }
+  },
+  "greatestMoveOfAnyRowMmAtWeight1": 8.142,
+  "greatestMoveOfAnyRowMmLaidAtTheTicksWeights": {
+   "71": 4.994,
+   "100": 5.351
+  },
+  "rowsChangedOutsideTheNamedShapes": 0
+ },
+ "forecastAfter": {
+  "rest": {
+   "rimRowsBackToTheEye": 3
+  },
+  "71": {
+   "rimRowsBackToTheEye": 29,
+   "ofThemFacingItAtRest": 29,
+   "ofThoseAtRestXUnderMinus28Mm": 20,
+   "ofThoseAtRestXOver28Mm": 9,
+   "shapesOfTheTickNotInTheFile": []
+  },
+  "100": {
+   "rimRowsBackToTheEye": 21,
+   "ofThemFacingItAtRest": 21,
+   "ofThoseAtRestXUnderMinus28Mm": 18,
+   "ofThoseAtRestXOver28Mm": 3,
+   "shapesOfTheTickNotInTheFile": []
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rim_rides_with_the_skin_behind_it.py",
+ "toolSha256": "5402878d856a551b172c66321b0a1f7a12a52bd84fb1e2a58b8985beec16f06d",
+ "in": {
+  "name": "w7.fs1.n.rough.glb",
+  "sha256": "695d329a66214251ee7bea1022577c12644bd7ce55bb0608359d02f200631653",
+  "bytes": 3489212
+ },
+ "given": {
+  "name": "given_by_the_second_mouth_far_frame_ticks_71_and_100.json",
+  "sha256": "567b45206420e4838fa436e7eba03221c7944410cd69674c70240e36708acfaa"
+ },
+ "headDraw": {
+  "points": 6785,
+  "triangles": 11840,
+  "shapes": 57,
+  "skinPointsUnder": null,
+  "skinPointsOfPart": 0,
+  "skinTriangles": 8721
+ },
+ "rim": {
+  "boxMm": [
+   -48.0,
+   -110.0,
+   -5.0,
+   48.0,
+   -75.0,
+   1000.0
+  ],
+  "borderPoints": 35,
+  "rimRows": 180
+ },
+ "before": {
+  "rest": {
+   "rimRowsBackToTheEye": 164
+  },
+  "71": {
+   "rimRowsBackToTheEye": 156,
+   "ofThemFacingItAtRest": 6,
+   "ofThoseAtRestXUnderMinus28Mm": 4,
+   "ofThoseAtRestXOver28Mm": 2,
+   "shapesOfTheTickNotInTheFile": []
+  },
+  "100": {
+   "rimRowsBackToTheEye": 152,
+   "ofThemFacingItAtRest": 2,
+   "ofThoseAtRestXUnderMinus28Mm": 0,
+   "ofThoseAtRestXOver28Mm": 2,
+   "shapesOfTheTickNotInTheFile": []
+  }
+ }
+}
