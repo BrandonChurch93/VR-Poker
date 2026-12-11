@@ -6973,3 +6973,130 @@ FORE starts: control 250 (five things, 10 seeds, as bought and set for each hand
 - R8. The read's time: 12 minutes or less. Ground: the script's last line (9.5 minutes at turn3's time).
 
 A forecast that falls is said as fallen, first in the mail. Nothing named, offered or laid; no mend; neither owner mailed.
+
+## 160. As found: the takes from the list places not read; the control met; 46 places read, 20 counted out (4:02 PM MT)
+
+AS FOUND. Words and forecasts stood pushed first (section 159, 274acee6, 3:52 PM MT). Both commands on 1c6baf8b checked out detached, once each, `git status --short` empty after each; disk 5,740 and 5,739 MB before them; 0 other processes.
+
+FELL, first.
+- R1 FELL: a start counted out at 20 of the 66 places (forecast no more than 12), every start of each, both hands: "a thing of the order over 1 mm from where it was set", and at the flare's 11 "another thing not where it lies" as well. WHY IS NOT READ here (section 161 opens that read). The read holds 46 places.
+- K4 FELL: the source takes no take with no hand named: "Cannot read properties of undefined (reading '0')" in 60 of 60 starts asked so (50 in the control, 10 in the read; the other 65 sets not asked). WHICH HAND THE GAME SENDS WHEN NO HAND IS ASKED: NOT READ; by this source there is no such ask. No file of the hands' opened.
+- R3 FELL: at the 8 places the hands' paper gives at 14 mm or more, 6 counted out; dice 20 glass.You 3 of 10; darts 10 glass.You 4 of 10 (forecast 0).
+- R7 FELL: no place to the right keeps all for the right hand's bottle rocket or flare.
+MET: K1, K2, K3, R2 (in the 12 places to the left that were read), R4 (13 places), R5 (the left hand pushed 0 at the 12 left places read and at 33 of the 42 to the right), R6 (never held 30 and 14 of 460), R8 (314 s).
+
+THE CONTROL. MEASURED: `npx tsx /tmp/fg/lv/cfg/place66.mts control`: exit 0, 66 s, error stream 0 bytes, 286 lines (print /tmp/fg/lv/place66.control.txt). Its CTRL lines, whole:
+
+```
+CTRL bottle_rocket, the right hand: pushed, tipped, glass.You, held equal seed by seed in 10 of 10; the hold tick equal in 10; the tick held equal in 10
+CTRL bottle_rocket, the left hand: pushed, tipped, glass.You, held equal seed by seed in 10 of 10; the hold tick equal in 10; the tick held equal in 10
+CTRL dice, the right hand: pushed, tipped, glass.You, held equal seed by seed in 10 of 10; the hold tick equal in 10; the tick held equal in 10
+CTRL dice, the left hand: pushed, tipped, glass.You, held equal seed by seed in 10 of 10; the hold tick equal in 10; the tick held equal in 10
+CTRL darts, the right hand: pushed, tipped, glass.You, held equal seed by seed in 10 of 10; the hold tick equal in 10; the tick held equal in 10
+CTRL darts, the left hand: pushed, tipped, glass.You, held equal seed by seed in 10 of 10; the hold tick equal in 10; the tick held equal in 10
+CTRL quarters, the right hand: pushed, tipped, glass.You, held equal seed by seed in 10 of 10; the hold tick equal in 10; the tick held equal in 10
+CTRL quarters, the left hand: pushed, tipped, glass.You, held equal seed by seed in 10 of 10; the hold tick equal in 10; the tick held equal in 10
+CTRL flare, the right hand: pushed, tipped, glass.You, held equal seed by seed in 10 of 10; the hold tick equal in 10; the tick held equal in 10
+CTRL flare, the left hand: pushed, tipped, glass.You, held equal seed by seed in 10 of 10; the hold tick equal in 10; the tick held equal in 10
+CTRL ALL: THE CONTROL MET: equal in 100 of 100 pairs of starts; 64 s
+K2 seed for seed: the control's as-bought lines against bottle900's print, the bottle tipped and glass.You tipped: the same in 100 of 100
+```
+
+As bought the thing lies 0.0 to 0.0 mm from the list's place 1 in each of the ten sets (the SUMC lines). The last line is `node /tmp/fg/lv/cfg/ctl159.cjs`, a script over the control's print and bottle900's.
+
+THE READ. MEASURED: `npx tsx /tmp/fg/lv/cfg/place66.mts read`: exit 0, 314 s, error stream 0 bytes, 1,529 lines (print /tmp/fg/lv/place66.read.txt). Then `node /tmp/fg/lv/cfg/table7.cjs` (scratch, 48 lines, sha256 48e8668ae4725cb83f5f13a96b59f4ceca7dfcf907b9c1c49146dc067f8ad55c), a script over that print; exit 0. No cell by hand. In each line: the thing, the place's number in its list, (x, z in m, turn in degrees; R to the player's right, L to his left); 10 starts a place and hand; pushed, tipped and glass.You on the tick before the phases' hold tick; held and never held by 3 s. Its lines, whole:
+
+```
+T7 lines read: 198 (right 66, left 66, no hand named 66, of them NOT READ 65)
+T7 bottle_rocket 2 (0.20, 0.14, 105; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 9, never held 1 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 bottle_rocket 3 (0.17, 0.15, 90; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 7, never held 3 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 bottle_rocket 4 (0.17, 0.13, 90; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 8, never held 2 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 bottle_rocket 5 (-0.36, 0.15, 120; L) | right hand: counted out 10 | left hand: counted out 10
+T7 bottle_rocket 6 (0.36, 0.15, 60; R) | right hand: counted out 10 | left hand: counted out 10
+T7 bottle_rocket 7 (-0.20, 0.16, 150; L) | right hand: counted out 10 | left hand: counted out 10
+T7 bottle_rocket 8 (0.20, 0.16, 30; R) | right hand: counted out 10 | left hand: counted out 10
+T7 dice 2 (0.17, 0.09, 90; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 3 (-0.17, 0.05, 90; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 4 (0.25, 0.10, 30; R) | right hand: read 10: pushed 3, tipped 1, glass.You 2, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 5 (0.17, 0.01, 90; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 6 (-0.17, -0.01, 0; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 7 (-0.22, 0.10, 75; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 8 (0.22, 0.08, 30; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 9 (0.19, 0.04, 90; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 10 (0.19, -0.01, 90; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 11 (0.29, 0.09, 105; R) | right hand: read 10: pushed 10, tipped 10, glass.You 3, held 9, never held 1 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 12 (0.14, 0.08, 90; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 13 (0.14, 0.03, 90; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 14 (-0.40, 0.10, 120; L) | right hand: counted out 10 | left hand: counted out 10
+T7 dice 15 (0.41, 0.09, 75; R) | right hand: counted out 10 | left hand: counted out 10
+T7 dice 16 (-0.43, 0.02, 15; L) | right hand: counted out 10 | left hand: counted out 10
+T7 dice 17 (-0.31, 0.11, 120; L) | right hand: counted out 10 | left hand: counted out 10
+T7 dice 18 (-0.23, 0.10, 150; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 dice 19 (0.40, 0.01, 165; R) | right hand: counted out 10 | left hand: counted out 10
+T7 dice 20 (0.33, 0.10, 15; R) | right hand: read 10: pushed 10, tipped 10, glass.You 3, held 9, never held 1 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 darts 2 (0.19, 0.14, 0; R) | right hand: read 10: pushed 1, tipped 0, glass.You 1, held 9, never held 1 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 darts 3 (0.25, 0.15, 165; R) | right hand: read 10: pushed 10, tipped 6, glass.You 4, held 9, never held 1 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 darts 4 (0.24, 0.15, 0; R) | right hand: read 10: pushed 10, tipped 0, glass.You 2, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 darts 5 (0.17, 0.05, 0; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 darts 6 (0.16, 0.05, 0; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 darts 7 (0.16, 0.06, 165; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 darts 8 (-0.18, 0.04, 0; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 darts 9 (-0.35, 0.15, 45; L) | right hand: counted out 10 | left hand: counted out 10
+T7 darts 10 (0.36, 0.15, 135; R) | right hand: read 10: pushed 10, tipped 10, glass.You 4, held 0, never held 10 | left hand: read 10: pushed 10, tipped 6, glass.You 0, held 0, never held 10
+T7 darts 11 (-0.21, 0.15, 45; L) | right hand: counted out 10 | left hand: counted out 10
+T7 darts 12 (0.22, 0.14, 120; R) | right hand: read 10: pushed 10, tipped 0, glass.You 3, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 darts 13 (-0.42, 0.05, 120; L) | right hand: counted out 10 | left hand: counted out 10
+T7 darts 14 (0.42, 0.05, 60; R) | right hand: counted out 10 | left hand: counted out 10
+T7 darts 15 (-0.17, 0.04, 0; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 2 (0.18, 0.10, 0; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 3 (0.26, 0.12, 0; R) | right hand: read 10: pushed 10, tipped 7, glass.You 2, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 4 (0.26, 0.11, 0; R) | right hand: read 10: pushed 10, tipped 6, glass.You 3, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 5 (0.26, 0.10, 0; R) | right hand: read 10: pushed 10, tipped 7, glass.You 3, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 6 (0.17, 0.09, 0; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 7 (-0.18, 0.07, 0; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 8 (0.17, 0.01, 0; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 9 (-0.39, 0.12, 0; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 10 (0.40, 0.11, 0; R) | right hand: counted out 10 | left hand: counted out 10
+T7 quarters 11 (-0.26, 0.12, 0; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 12 (0.29, 0.12, 0; R) | right hand: read 10: pushed 10, tipped 10, glass.You 3, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 13 (0.19, 0.11, 0; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 14 (-0.18, 0.08, 0; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 15 (-0.46, 0.06, 0; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 quarters 16 (-0.38, 0.03, 0; L) | right hand: counted out 10 | left hand: counted out 10
+T7 quarters 17 (-0.17, 0.07, 0; L) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 flare 2 (0.20, 0.16, 105; R) | right hand: read 10: pushed 1, tipped 0, glass.You 1, held 6, never held 4 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 flare 3 (0.18, 0.15, 90; R) | right hand: read 10: pushed 1, tipped 0, glass.You 1, held 9, never held 1 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 9, never held 1
+T7 flare 4 (0.17, 0.07, 90; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 7, never held 3 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 8, never held 2
+T7 flare 5 (0.17, 0.15, 90; R) | right hand: read 10: pushed 0, tipped 0, glass.You 0, held 8, never held 2 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 9, never held 1
+T7 flare 6 (-0.32, 0.15, 150; L) | right hand: counted out 10 | left hand: counted out 10
+T7 flare 7 (0.36, 0.17, 60; R) | right hand: counted out 10 | left hand: counted out 10
+T7 flare 8 (0.22, 0.16, 30; R) | right hand: read 10: pushed 10, tipped 0, glass.You 4, held 10, never held 0 | left hand: read 10: pushed 0, tipped 0, glass.You 0, held 10, never held 0
+T7 flare 9 (-0.17, 0.15, 135; L) | right hand: counted out 10 | left hand: counted out 10
+T7 flare 10 (-0.36, 0.06, 165; L) | right hand: counted out 10 | left hand: counted out 10
+T7 flare 11 (0.14, 0.14, 45; R) | right hand: counted out 10 | left hand: counted out 10
+T7S the right hand, 66 places: starts 660; counted out 200; read 460; pushed 116; tipped 67; glass.You 39; the thing moved 429; held 430; never held 30; no hold tick named 0
+T7S the right hand, the 42 places to the player's right: read 340; counted out 80; pushed 116 (at 15 places); tipped 67 (at 9); glass.You 39 (at 15); never held 30 (at 12); places with pushed 0 in every start read and some read: 19
+T7S the right hand, the 24 places to the player's left: read 120; counted out 120; pushed 0 (at 0 places); tipped 0 (at 0); glass.You 0 (at 0); never held 0 (at 0); places with pushed 0 in every start read and some read: 12
+T7S the left hand, 66 places: starts 660; counted out 200; read 460; pushed 10; tipped 6; glass.You 0; the thing moved 460; held 446; never held 14; no hold tick named 0
+T7S the left hand, the 42 places to the player's right: read 340; counted out 80; pushed 10 (at 1 places); tipped 6 (at 1); glass.You 0 (at 0); never held 14 (at 4); places with pushed 0 in every start read and some read: 33
+T7S the left hand, the 24 places to the player's left: read 120; counted out 120; pushed 0 (at 0 places); tipped 0 (at 0); glass.You 0 (at 0); never held 0 (at 0); places with pushed 0 in every start read and some read: 12
+T7R1 places with a start counted out: 20 of 66 (bottle_rocket 5, bottle_rocket 6, bottle_rocket 7, bottle_rocket 8, dice 14, dice 15, dice 16, dice 17, dice 19, darts 9, darts 11, darts 13, darts 14, quarters 10, quarters 16, flare 6, flare 7, flare 9, flare 10, flare 11); with every start counted out: 20 (bottle_rocket 5, bottle_rocket 6, bottle_rocket 7, bottle_rocket 8, dice 14, dice 15, dice 16, dice 17, dice 19, darts 9, darts 11, darts 13, darts 14, quarters 10, quarters 16, flare 6, flare 7, flare 9, flare 10, flare 11); the reasons by set: a thing of the order over 1 mm from where it was set 10: 30 sets | a thing of the order over 1 mm from where it was set; another thing not where it lies at the asking as bought, or its tipped mark other 10: 10 sets
+T7R3 the right hand at the 8 places the hands' paper gives at 14 mm or more: bottle_rocket 6: counted out 10 || dice 15: counted out 10 || dice 19: counted out 10 || dice 20: read 10: pushed 10, tipped 10, glass.You 3, held 9, never held 1 || darts 10: read 10: pushed 10, tipped 10, glass.You 4, held 0, never held 10 || darts 14: counted out 10 || quarters 10: counted out 10 || flare 7: counted out 10
+T7R4 the right hand at the other 34 places to the right: glass.You tipped in at least 1 start at 13 (dice 4: 2 of 10, dice 11: 3 of 10, darts 2: 1 of 10, darts 3: 4 of 10, darts 4: 2 of 10, darts 12: 3 of 10, quarters 3: 2 of 10, quarters 4: 3 of 10, quarters 5: 3 of 10, quarters 12: 3 of 10, flare 2: 1 of 10, flare 3: 1 of 10, flare 8: 4 of 10)
+T7K bottle_rocket: pushed 0, tipped 0, glass.You 0 and held 10 of 10 read: the right hand at places none; the left hand at places 2R 3R 4R; both hands at places none
+T7K dice: pushed 0, tipped 0, glass.You 0 and held 10 of 10 read: the right hand at places 2R 3L 5R 6L 7L 8R 9R 10R 12R 13R 18L; the left hand at places 2R 3L 4R 5R 6L 7L 8R 9R 10R 11R 12R 13R 18L 20R; both hands at places 2R 3L 5R 6L 7L 8R 9R 10R 12R 13R 18L
+T7K darts: pushed 0, tipped 0, glass.You 0 and held 10 of 10 read: the right hand at places 5R 6R 7R 8L 15L; the left hand at places 2R 3R 4R 5R 6R 7R 8L 12R 15L; both hands at places 5R 6R 7R 8L 15L
+T7K quarters: pushed 0, tipped 0, glass.You 0 and held 10 of 10 read: the right hand at places 2R 6R 7L 8R 9L 11L 13R 14L 15L 17L; the left hand at places 2R 3R 4R 5R 6R 7L 8R 9L 11L 12R 13R 14L 15L 17L; both hands at places 2R 6R 7L 8R 9L 11L 13R 14L 15L 17L
+T7K flare: pushed 0, tipped 0, glass.You 0 and held 10 of 10 read: the right hand at places none; the left hand at places 2R 8R; both hands at places none
+T7N never held by 3 s, by place and hand: bottle_rocket 2R right 1 of 10; bottle_rocket 3R right 3 of 10; bottle_rocket 4R right 2 of 10; dice 11R right 1 of 10; dice 20R right 1 of 10; darts 2R right 1 of 10; darts 3R right 1 of 10; darts 10R right 10 of 10; darts 10R left 10 of 10; flare 2R right 4 of 10; flare 3R right 1 of 10; flare 3R left 1 of 10; flare 4R right 3 of 10; flare 4R left 2 of 10; flare 5R right 2 of 10; flare 5R left 1 of 10
+```
+
+What it says, MEASURED, of the 46 places read, a set thing and 10 seeds:
+- The dice, the darts and the quarters each have places where both hands read pushed 0, tipped 0, glass.You 0 and held 10 of 10 (the T7K lines: 11, 5 and 10 places).
+- The bottle rocket and the flare have none for the right hand. At the bottle rocket's 2, 3 and 4 and the flare's 4 and 5 the right hand reads pushed 0, tipped 0, glass.You 0, with never held 1, 3, 2 and 3, 2 of 10; as bought at place 1 the control reads never held 3 of 10 (bottle rocket) and 2 of 10 (flare).
+- The left hand pushes the bottle at one place alone, the darts' 10, where neither hand holds the dart.
+- The right hand at the places to the player's left that were read (12): pushed 0, tipped 0, glass.You 0, never held 0.
+
+LIMITS. A set thing is a stand-in for the serve: the game fills place n only when the places before it are not clear, and here nothing stands on them. 10 seeds: a 0 of 10 is not a 0 of 90. To 3 s. The 20 places counted out are not read at all. No cloth read; nothing here says how a thing looks. No bar. The cells are the print's; I name no place for the game.
+
+No mend; nothing named, offered or laid.
