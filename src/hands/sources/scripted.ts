@@ -319,8 +319,12 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
    * a flat thing: those are pinched.
    */
   const TAKE_OVER_CLEAR_M = 0.04;
+  // A STAND-IN ON A SCRATCH BRANCH, NOT OFFERED (the lead's B6217, 4): the five bought kinds that are pinched and not
+  // flat (the shop's orders bottle_rocket, dice, darts, quarters, flare) are come to from over too. Widened by kind,
+  // my choice for the measure alone; how it is widened is the hands' builder's to say.
+  const OVER_PINCHED_KINDS = new Set(["bottle_rocket", "die", "dart", "quarters", "flare"]);
   const fromOver = (hand: HandSide, shape: ThingShape): Vec3 | undefined =>
-    !shape.flat && shape.kind !== "roll" && shape.kind !== "keys" && gripFor(hand, shape).name === "fist" ? [0, 2 * shape.halfHeight + TAKE_OVER_CLEAR_M, 0] : undefined;
+    !shape.flat && shape.kind !== "roll" && shape.kind !== "keys" && (gripFor(hand, shape).name === "fist" || OVER_PINCHED_KINDS.has(shape.kind)) ? [0, 2 * shape.halfHeight + TAKE_OVER_CLEAR_M, 0] : undefined;
   const skip = (step: ScriptStep): Phase[] => {
     skipped.push(`${s.tick}: ${JSON.stringify(step)}`);
     return [];
