@@ -1353,6 +1353,25 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         solveEl(baseY);
       }
     }
+    // TRIAL, B6314 (3), way (B), scratch: a floor under the joint. Where the joint as solved stands inside the
+    // table's edge and lower than 10 mm over the felt's top, it is turned about the line from shoulder to wrist,
+    // the shorter way round, until it stands at that height (or at the top of its circle where that is lower).
+    // The wrist's place asked of this solve is not changed by it.
+    if (!underTable && Math.hypot(_wantEl.x, _wantEl.z) < TABLE.radius && _wantEl.y < TABLE.feltY + 0.01) {
+      const h = L1 * sinA;
+      _curVec.crossVectors(_dir, _bend);
+      const R = Math.hypot(_bend.y, _curVec.y);
+      if (h > 1e-6 && R > 1e-9) {
+        const t = (TABLE.feltY + 0.01 - (_sh.y + _dir.y * L1 * cosA)) / h;
+        const phi = Math.atan2(_curVec.y, _bend.y);
+        const th = t >= R ? phi : phi - Math.sign(phi) * Math.acos(clamp(t / R, -1, 1));
+        _bend.multiplyScalar(Math.cos(th)).addScaledVector(_curVec, Math.sin(th)).normalize();
+        _wantEl
+          .copy(_sh)
+          .addScaledVector(_dir, L1 * cosA)
+          .addScaledVector(_bend, L1 * sinA);
+      }
+    }
 
     // 1. Aim upper_arm -> forearm toward _wantEl.
     _curVec.subVectors(_el, _sh).normalize();
