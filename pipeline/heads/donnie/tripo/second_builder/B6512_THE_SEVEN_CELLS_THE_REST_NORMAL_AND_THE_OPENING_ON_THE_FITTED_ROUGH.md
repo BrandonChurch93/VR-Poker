@@ -1338,7 +1338,7 @@ FIRST LINE: which commit and branch hold 2da45963.
 - The raw film ecafd11e is at 47ee8bddd on agent/head-donnie-
   second (MEASURED, git branch -r --contains).
 - The same skin and shapes stand in the second mouth's film
-  1b847a62 (0 of 11,731 points differing, MEASURED 2:5x PM above),
+  1b847a62 (0 of 11,731 points differing, MEASURED, 2:56 PM block),
   at d7e813f84, the tip of agent/mouth-second-pair-fs1 on the
   remote (MEASURED now by one git ls-remote; my own copy of that
   ref was old, at c72fe573a). d7e813f84 has no parent and is not
