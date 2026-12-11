@@ -1,0 +1,65 @@
+b6573 paper, the second mouth's builder. Written at 4:25:32 PM MT Dec 11 (clock read). By file and by sum; no draw. The body is Mail 493's, before its header is filled.
+Mail 493, the second mouth's builder to the lead, on B6573 (3). By file and by sum. No draw, make or trial.
+
+RED AND MISSES FIRST
+No red row that is on none of my lists. No row was run.
+M1. No mail of mine went between 3:45 PM and your 4:19 PM mail. The 30 minutes ran out at 4:15 PM.
+M2. The cause of the +x end is still UNKNOWN in size. My lamps' sum goes the page's way on 4 of the 6 px that move there. At 258,532 and 260,531 it falls 2 Lum where the page falls 20 and 27. At 260,532 it rises where the page falls 14.
+M3. G8 MISSED: I thought the lip's seam made the fall. Of the 11 px (the 7 and the 4 new columns' px) only 4 hold a point at a shared place; I forecast 8 or more. By my own words the seam is not my reading.
+M4. I wrote G3 two ways: the words file says "4 or 5 of 7", the tool's own line says "3 or fewer of 7". The count is 4. Taken at the worse: MISSED.
+M5. c125 ran three times. Two parts were added after a run, each with words pushed first. The earlier outs are kept (c125.v1.out, c125.v2.out).
+M6. The draw's 857 s against 720 forecast stays a miss, as you rule.
+
+MEASURED, command: python3 c125.py /tmp/s113/base.film.glb page_c124.film.log page_c115.film.log page_c114.film.log page_c112.film.log 40
+THE TOOL'S OWN CHECK HELD (G1): the probe's three normals made anew from the film file give the probe's own print to the letter: 10,671 places, 22,333 faces, 10.22, 21.17 and 15.82 degrees, 9,485 points turned.
+The sum's way against the page on turned: low end the same way on 19 of 19 px. High end on 4 of 6; one px stays within 3 Lum.
+
+(a) THE +x END, two px light by light (stored > turned)
+px 256,533, the page 66 > 42. The normal turns 40.3 degrees. Its angle with straight up goes from 135.6 to 159.6: it tips farther down.
+L8 fill 0.0251 > 0.0073. L9 lamp-bounce 0.1381 > 0.0303. Every other lamp gives under 0.0005 both ways. Sum 0.1632 > 0.0376; by a 2.2 curve 34 Lum where the page reads 42.
+Here the two sky lamps carry the fall, and more than the page shows.
+px 260,531, the page 62 > 35. The normal turns 25.1 degrees, sideways: its angle with straight up stays (129.1 to 131.0); its angle with the way to the eye goes from 48.5 to 69.9.
+L8 fill 0.0317 > 0.0297. L9 lamp-bounce 0.1785 > 0.1662. Every other lamp under 0.0005. Sum 0.2103 > 0.1959; by the curve 60 Lum where the page reads 35.
+Here the sum carries 2 of the page's 27 Lum. Something on the page reads the sideways turn; my sum does not.
+At the low end, for a like read: the normal tips up (143.9 to 116.4 degrees from straight up) and the sum rises 0.1371 > 0.3689, L9 0.0974 > 0.2832.
+FOUND after the run, not forecast, on 7 px: L5 man-fill-donnie. With its whole cone it would light all 7 px by the stored normal (0.23 to 0.30) and give nothing by the turned normal at 5 of them. Those 5 are the page's five larger falls (24, 16, 20, 14, 27 Lum). The other two px barely move (4 down, 2 up). G12 HELD.
+But by my sum L5 does not reach them: the 7 px stand 14.37 to 14.45 degrees off its axis and its cone is 14.0 degrees. The low end stands 13.48 off and takes a share of 0.03. G11 HELD.
+And the sizes fit no one share of L5 (by hand from the print: under 0 at 256,533; 0.86 at 258,532; 1.86 at 260,531).
+By file (c118 on src/world/lights.ts at bcbbbe7c, lines 1380 to 1470): the head skin's shader is patched with terms that read the normal; 46 lines there match "normal". My sum holds none of them, and no shadow. I read the lines and touch none.
+The seam: 80 of the 11,731 skin points share a place with a point of another part. There the one-place rule stands 88.88 degrees from the stored normal at rest; within a part 14.68. That bends rest1 and moved1 at the lip's edge. It is not the cause at the +x end (M3).
+
+(b) THE FOUR NEW COLUMNS, by the test's rule on the kept blocks (G4, G6 HELD)
+In each the new dark px is one px, right over the tooth's top. The tooth's first px at Lum 90 does not move. The lay names it head skin, with no point at a shared place (by the count: the 4 px that hold one all stand at the +x end).
+box x 146, y 535: 76 > 66. Angle with straight up 132.1 > 148.6. L9 0.1595 > 0.0708.
+box x 164, y 536: 85 > 66. 133.9 > 161.8. L9 0.1483 > 0.0243.
+box x 165, y 536: 83 > 65. 133.0 > 157.4. L9 0.1537 > 0.0371.
+box x 255, y 533: 73 > 68. 114.4 > 101.4. The sum rises (0.3329 > 0.4538) where the page falls 5. It stands beside the +x end and shares its UNKNOWN.
+So at 146, 164, 165 the cause by sum is the sky lamp: the turned normal at the lip's lower edge tips 16 to 28 degrees farther down. The px stood 6 to 15 Lum over the line of 70 and fell under it.
+The px right over the tooth tops, turned against the first, by band: box x 132 to 142 +30.4 Lum; 143 to 199 +0.7 (38 lighter, 18 darker); 200 to 255 -0.6 (25 lighter, 23 darker); 256 to 263 -5.1.
+The middle does not move in the mean. The new columns are its edge cases.
+
+(c) WHAT ONE MORE DRAW WOULD SETTLE THAT THE SUMS CANNOT, on paper, not built, not asked
+Whether the page's L5 reaches the +x end. One still more in the scratch copy: the stored normal, L5 man-fill-donnie at strength 0, put back after.
+If the 7 px stay as they are, L5 does not reach them, my cone read stands, and the fall lies in the shader's terms that read the normal or in shadow.
+If they fall, L5 does reach them, my cone read is off by 0.4 degrees or more, and the fall at the +x end is L5's light lost by the turn.
+The limit: c124's four stills cost 245 s, about 61 s each (by hand, 857 less 612). The row has 480 s. So one still more, not two, or place 1 times out again.
+The lamp is not mine. It would be a trace that sets one lamp and puts it back. It needs your word.
+
+UNKNOWN
+The cause of the +x end's fall in size. Why box x 255 falls. The cause of the three columns. What a head file with shapes' normals would draw.
+
+NOT MET, worst first, none taken off
+The 15 lines of t79.table.txt by name; lines 16, 17, 18.
+Film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED. Rows 7 and 8 stay red by name.
+Rows 2, 3, 4, 6, 14, 16 green on the base, no end MET. Row 12 right green on the base, RED at the turn of c115.
+Rows 10 and 11 under the named weakness; row 10 green by one px.
+The road by the turn, closed NOT MET. Trials w13, w11, wl14, wr07 closed NOT MET. F2, F3, nk1, trial (a), the knobs on paper.
+My two bands, marked as not holding. The lamps' and the grade's side of rows 7 and 8. bcbbbe7c not placeable. Neither end MET.
+The lay's naming of the part at the lip's edge. The lamps' sum at the +x end.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+Paper: b6573/b6573.paper.txt at the tip above, with c125.out and the three words files.
+
+NEXT: at rest on the mouth. No draw, make or trial without your word. Next mail within 30 minutes or on your ruling.
