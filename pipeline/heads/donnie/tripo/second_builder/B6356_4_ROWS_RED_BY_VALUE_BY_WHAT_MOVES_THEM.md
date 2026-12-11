@@ -847,3 +847,30 @@ What it says, no more: on those files the fit took the count from
 The row reads this folder's file, not a fitted one, so the row's
 number is not moved by it. A fitted reading of the standing pair:
 not run by me.
+
+### The lamps' group: what each row's own note says of the cause (12:08 PM MT)
+
+Read in shapes.test.mjs, the notes above the six kinds the tool put
+under "the lamps and the grade" (13 rows; lines 521 to 531, 638 to
+645, 1556 to 1568, 1590 to 1597, 2198 to 2211, 2374 to 2383). The
+group's name is MY holding. By the notes (STATED there):
+
+| Kind | Rows | The note on the cause |
+|---|---|---|
+| Shade under the temple end, B2957 (3) | 1 | "it is the shape at the laugh under the page's light, not the paint" |
+| Pale rim by the light alone, B2571 (6) | 1 | cannot say "whether the lum is the shape's or the normal picture's" |
+| Upper lip lit at the middle, B2266 (5) | 3 | cannot say whether "his shape at rest (B970), the page's lamps or the light's grade" |
+| Upper lip lit beside the middle, B2312 (6) | 3 | the same, and "the shapes of the laugh" |
+| Dark part of each eye one piece, B2902 (1) | 4 | says nothing of the cause |
+| Round black middle, B1787 (3) (a) | 1 | says nothing of the cause |
+
+So of the 13: no note names the lamps or the grade as the cause
+alone. 1 names the shape at the laugh; 1 names the shape or the
+normal picture (colour pictures are one mid grey in that read); 6
+leave it open between shape, lamps and grade; 5 are silent.
+
+The sums on the one page are not changed by this block: a row moved
+on a note that says "cannot say" would be one more guess of mine.
+What changes is the group's weight: of its 27 (my sum), 10 are held
+there by a note that the paint cells pass while the page cells are
+red, 4 by the chin's fold's own note, and 13 by my holding alone.
