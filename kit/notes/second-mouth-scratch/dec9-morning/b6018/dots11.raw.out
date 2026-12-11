@@ -1,0 +1,10 @@
+head file at rest: extent 0.2560 0.3970 0.3142 in the file's unit; points 6785, triangles 11840
+tick 40: the head's world matrix scales a file unit by 1.00000 1.00000 1.00000
+tick 125: the head's world matrix scales a file unit by 1.00000 1.00000 1.00000
+unit taken: 1 file unit = 1000 mm
+head triangle 11810 (part 5 5 5): at rest sides 4.92 18.35 19.41 head-file mm, least height 4.63 mm
+head triangle 11812 (part 5 5 5): at rest sides 1.51 18.18 18.89 head-file mm, least height 1.31 mm
+head triangle 11739 (part 5 5 5): at rest sides 19.40 28.18 33.40 head-file mm, least height 16.35 mm
+head triangle 11590 (part 4 4 4): at rest sides 10.06 12.92 15.56 head-file mm, least height 8.31 mm
+head triangle 11837 (part 5 5 5): at rest sides 0.89 18.98 19.14 head-file mm, least height 0.87 mm
+head triangle 11838 (part 5 5 5): at rest sides 3.15 18.09 18.98 head-file mm, least height 2.94 mm

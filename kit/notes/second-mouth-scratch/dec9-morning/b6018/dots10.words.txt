@@ -13,3 +13,10 @@ WHOSE, by the files' own lines (MEASURED by reading /tmp/l18/tool at wr2's commi
 ADDED at 8:35:04 PM MT Dec 10, after dots10.raw, before any number of this part (t2_dots11.py; a print, no bar):
  for the head's triangles named above, the same sides and least height in the head file at rest (no shape laid), in head-file mm
  (the file's own unit times the scale printed), to say whether a triangle thin as posed is thin in the file or made thin by the pose.
+ADDED at 8:36:08 PM MT Dec 10, after dots11.raw, before any number of this part (t2_dots12.py; a print, no bar):
+ WHOSE, read closer. fit_mouth.py line 1058 writes the head's triangles in this order: the skin kept, the piece's own triangles
+ (make_piece.py's), then the band (fit_mouth.py lines 1009 to 1024: from the piece's copies of the lip loop's points, loop_new,
+ line 892, to the hollow's first ring). A band triangle holds one or two copies of a lip-loop point; a piece triangle holds none.
+ The read: in wr2's head at rest, a point of part 5 that lies on a skin point (0 mm apart) is a copy of a loop point; each named
+ triangle is then called BAND (laid by fit_mouth.py, mine) or PIECE (laid by make_piece.py, the first mouth's builder's), with
+ the count of each among part 5's triangles and the numbers the band runs over.
