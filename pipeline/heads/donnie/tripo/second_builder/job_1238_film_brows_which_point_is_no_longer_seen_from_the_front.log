@@ -1,0 +1,4 @@
+STEP 1 N at 0.8 as float32 holds it, held to 3.24 mm: points moved 152 ; cells his before ours over 3 mm [356, 68]
+STEP 2 points of the draw head seen from the front: the file 7118 (the reader printed 7118 ); with the moved rows 7117 ; job 1237 printed 7117 ; the same True
+STEP 3 {"row": 6804, "restMm": [-26.42, 34.24, 20.74], "moveMm": 0.0, "seenBefore": true, "seenAfter": false, "insideTheBrowsBox": false, "frontmostZOfItsCellBeforeMm": 21.292, "frontmostZOfItsCellAfterMm": 21.739, "behindTheFrontmostBeforeMm": 0.555, "behindTheFrontmostAfterMm": 1.002}
+STEP 3 in sum: {"seenToNotSeen": 1, "notSeenToSeen": 0, "ofThoseMoved": 0, "ofThoseInsideTheBrowsBox": 0, "seenInsideTheBrowsBoxBefore": 344, "seenInsideTheBrowsBoxAfter": 344, "cellsWhoseFrontmostZDiffers": 5584}

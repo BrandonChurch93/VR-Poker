@@ -1,0 +1,61 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/which_points_seen_from_the_front_change_under_rule_n_at_a_share.py",
+ "says": "Dec 11: which points of the draw head change between seen and not seen from the front under rule N at 0.8 (held to 3.24 mm, as float32 holds it) on the standing raw film ecafd11e; no head file written; no build; no film byte changes",
+ "share": 0.8,
+ "capMm": 3.24,
+ "ruleName": "N at 0.8, as float32 holds it",
+ "checkout": {
+  "commit": "9c4028035485dce3fc3164ca31c5d276651c1662",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "toolsRunInside": {
+  "brow_move_arithmetic_one_corner_at_other_shares_as_float32_holds_them.py": "a03b806d81c995070a232e032f643a5baa2c974835b4f4d72ad3919cda95df4d",
+  "head_against_brandons_file_by_part.py": "e805ea229c820aff4fec473bce670f7f35f5209191a4d0f2223448a12563fa7b"
+ },
+ "pointsMoved": 152,
+ "cellsHisBeforeOursOver3mm": [
+  356,
+  68
+ ],
+ "pointsOfTheDrawHeadSeenFromTheFront": {
+  "theFile": 7118,
+  "theReadersOwn": 7118,
+  "withTheMovedRows": 7117,
+  "job1237Printed": 7117
+ },
+ "pointsWhoseSeenDiffers": [
+  {
+   "row": 6804,
+   "restMm": [
+    -26.42,
+    34.24,
+    20.74
+   ],
+   "moveMm": 0.0,
+   "seenBefore": true,
+   "seenAfter": false,
+   "insideTheBrowsBox": false,
+   "frontmostZOfItsCellBeforeMm": 21.292,
+   "frontmostZOfItsCellAfterMm": 21.739,
+   "behindTheFrontmostBeforeMm": 0.555,
+   "behindTheFrontmostAfterMm": 1.002
+  }
+ ],
+ "inSum": {
+  "seenToNotSeen": 1,
+  "notSeenToSeen": 0,
+  "ofThoseMoved": 0,
+  "ofThoseInsideTheBrowsBox": 0,
+  "seenInsideTheBrowsBoxBefore": 344,
+  "seenInsideTheBrowsBoxAfter": 344,
+  "cellsWhoseFrontmostZDiffers": 5584
+ }
+}

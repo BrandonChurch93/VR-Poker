@@ -171,3 +171,21 @@ Forecast, less sure than the others: 1 point goes from seen to not seen and 0 th
 (the brows' own count of points did not differ in job 1237); it stands under 5 mm from that box's edge and behind a moved
 triangle's front by over 0.75 mm after the move. The count with the moved rows reads 7,117 as job 1237.
 Whatever it reads: nothing is built, no film byte changes, nothing is named, offered or placed.
+
+## 5:04 AM MT, Dec 11: job 1238 READ (84 s, disk low 2,715 MB): the one point
+
+From 9c4028035 with 0 files differing. MEASURED (the tool's print, job_1238_...log):
+- The tool's count for the file is the reader's own (7,118; 7,118); with the moved rows 7,117, as job 1237 printed.
+- ONE point of the draw head goes from seen to not seen; 0 the other way. Row 6804; at rest x -26.42, y 34.24, z 20.74 mm
+  (his right side). It is NOT moved (0.0 mm) and stands NOT inside the brows' box. Before, it stands 0.555 mm behind the
+  frontmost z of its cell (21.292 mm); after, 1.002 mm behind (21.739 mm); the reader's line is 0.75 mm.
+- Points seen inside the brows' box: 344 before, 344 after. Cells whose frontmost z differs: 5,584.
+- By hand against the reader's boxes: y 34.24 stands 0.24 mm over the brows' box's top (y 34) and under the hairline's
+  (y 70); |x| 26.42. So the point is in NO part's box of that reader, before or after; no part's value reads it.
+- NOT counted: which draw's triangle makes the frontmost z of that cell before and after.
+My forecast of this job held on its four lines.
+
+STATED, bar 5 for rule N at 0.8 by count: no value of any part other than the brows differs in either reader; the one value
+that differs is a count over the whole draw (7,118 to 7,117), made by one unmoved point 0.24 mm over the brows' box that comes
+to stand 1.002 mm behind a moved triangle's front. Whether bar 5 as worded takes that as "as the standing film" is the lead's
+to say; I word nothing and move nothing. Nothing is built; no film byte changes; nothing is named, offered or placed.
