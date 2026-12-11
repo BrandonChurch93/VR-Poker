@@ -1,0 +1,74 @@
+near_b6488.py | the lay as it is (lean +0.25 degrees, 64-bit), head /dev/shm/mi/b6374/draw/vince_tip.rough.glb; open skin edges 300; rows no triangle holds 68; the parted doubled rows a triangle holds [1058, 3500], held by 8 triangles
+==== the lay's own miss against the stills, in the mouth's box (470, 505, 610, 585)
+(M0) as B6428's apart.out printed it (shares, not px):
+   c2_seat_r20 | (L2) the lay's upper teeth against the paint's: overlap 0.895 (MET against 0.80); tongue 0.222, gums 0.874, lining 0.867; px by the lay (32 cells or more) against the paint: upper teeth 407 / 455, lower teeth 0 / 0, tongue 3 / 8, gums 331 / 321, lining 155 / 153
+   c3_seat_l20 | (L2) the lay's upper teeth against the paint's: overlap 0.890 (MET against 0.80); tongue 0.556, gums 0.869, lining 0.860; px by the lay (32 cells or more) against the paint: upper teeth 445 / 500, lower teeth 0 / 1, tongue 5 / 9, gums 245 / 254, lining 174 / 159
+   c4_draws_seat | (L2) the lay's upper teeth against the paint's: overlap 0.891 (MET against 0.80); tongue 0.676, gums 0.840, lining 0.897; px by the lay (32 cells or more) against the paint: upper teeth 421 / 468, lower teeth 0 / 1, tongue 26 / 31, gums 247 / 248, lining 141 / 136
+   c2_seat_r20: (M1) the lay's upper teeth meet the paint's best when moved +0.25 px right and +0.25 px down (0.35 px); overlap 0.910 unmoved, 0.923 moved; upper teeth px by the lay 414, by the paint 455
+      (M2) the opening's rim (the paint's largest piece, 908 px, x 498..581, y 529..548; the lay's parts 1 to 5 and seams, 1146 px): 172 px of the paint's rim; the middle one 0.00 px, the 95th of 100 6.84 px, the greatest 7.28 px  <- THE MISS of this cell, as worded before the run: 6.84 px
+      (M2, added after the words were pushed) the same with the lay's seams NOT counted as opening (897 px; the drawer paints no seam triangle): 172 px of the paint's rim; the middle one 0.00 px, the 95th of 100 1.00 px, the greatest 1.41 px
+      (M2) the upper teeth's rim: 145 px of the paint's rim; the middle one 0.00 px, the 95th of 100 1.00 px, the greatest 1.00 px
+   c3_seat_l20: (M1) the lay's upper teeth meet the paint's best when moved +0.00 px right and +0.25 px down (0.25 px); overlap 0.900 unmoved, 0.913 moved; upper teeth px by the lay 450, by the paint 500
+      (M2) the opening's rim (the paint's largest piece, 880 px, x 499..575, y 529..552; the lay's parts 1 to 5 and seams, 1060 px): 171 px of the paint's rim; the middle one 0.00 px, the 95th of 100 5.61 px, the greatest 8.00 px  <- THE MISS of this cell, as worded before the run: 5.61 px
+      (M2, added after the words were pushed) the same with the lay's seams NOT counted as opening (877 px; the drawer paints no seam triangle): 171 px of the paint's rim; the middle one 0.00 px, the 95th of 100 1.21 px, the greatest 5.39 px
+      (M2) the upper teeth's rim: 145 px of the paint's rim; the middle one 0.00 px, the 95th of 100 1.00 px, the greatest 1.00 px
+   c4_draws_seat: (M1) the lay's upper teeth meet the paint's best when moved +0.25 px right and +0.25 px down (0.35 px); overlap 0.898 unmoved, 0.919 moved; upper teeth px by the lay 426, by the paint 468
+      (M2) the opening's rim (the paint's largest piece, 851 px, x 497..579, y 529..555; the lay's parts 1 to 5 and seams, 1139 px): 200 px of the paint's rim; the middle one 0.00 px, the 95th of 100 7.08 px, the greatest 8.25 px  <- THE MISS of this cell, as worded before the run: 7.08 px
+      (M2, added after the words were pushed) the same with the lay's seams NOT counted as opening (843 px; the drawer paints no seam triangle): 200 px of the paint's rim; the middle one 0.00 px, the 95th of 100 1.00 px, the greatest 2.00 px
+      (M2) the upper teeth's rim: 146 px of the paint's rim; the middle one 0.00 px, the 95th of 100 1.00 px, the greatest 1.00 px
+==== the 5 px: distances in px from the px's middle, in its own cell
+   c2_seat_r20 (504, 545) lining | the cover 1.131 m along the axis | THE MISS of this cell 6.84 px
+      (1) the nearest open edge of any depth: 7.28 px away at (503.7, 538.3), rows 2251-2269 of triangle 4549 (looks away), 1.298 m along the axis = +167.2 mm against the cover; hidden in the lay: skin lies 166.2 mm before it
+          open edges within 5 px: 0; within 15 px: 5, lying +161.1 to +174.2 mm against the cover, facing the eye 0; within the miss (6.84 px): 0  -> by px alone, of any depth: OUTSIDE THE MISS, NOT FAR
+      (2) the nearest open edge of the cover (within 5 mm of its depth), of 8: 159.95 px away at (528.2, 387.3), rows 2067-2068 of triangle 4275 (faces the eye), 1.126 m along the axis = -5.0 mm against the cover; outside the 81 px box
+          -> an open edge of the cover: FAR OUTSIDE THE MISS
+      (added after the words were pushed) open edges within 40 px whose triangle faces the eye and whose nearest point nothing of the lay hides: 0
+      (3) the nearest row no triangle holds: row 6090, 57.53 px away at (537.7, 592.5), +120.8 mm against the cover; the 68 lie x 537.7..540.3, y 592.2..593.1; within the miss: 0
+      (4) the doubled pair: row 1058 124.16 px away at (580.6, 447.4), row 3500 124.47 px away at (580.5, 446.9), -10.5 mm against the cover; the nearest edge of the 8 triangles that hold them 122.12 px away
+      (5) by crack.out: the nearest cell where the lay has lining as the nearest face: 5.36 px away; the miss is 6.84 px, so the lay's miss COULD by itself put the part at this px
+   c3_seat_l20 (497, 527) lining | the cover 1.123 m along the axis | THE MISS of this cell 5.61 px
+      (1) the nearest open edge of any depth: 12.40 px away at (496.1, 539.8), rows 2396-2404 of triangle 4677 (looks away), 1.301 m along the axis = +178.5 mm against the cover; hidden in the lay: skin lies 173.3 mm before it
+          open edges within 5 px: 0; within 15 px: 2, lying +178.5 to +182.9 mm against the cover, facing the eye 0; within the miss (5.61 px): 0  -> by px alone, of any depth: OUTSIDE THE MISS, NOT FAR
+      (2) the nearest open edge of the cover (within 5 mm of its depth), of 5: 145.55 px away at (534.1, 386.6), rows 2067-2068 of triangle 4275 (faces the eye), 1.122 m along the axis = -1.2 mm against the cover; outside the 81 px box
+          -> an open edge of the cover: FAR OUTSIDE THE MISS
+      (added after the words were pushed) open edges within 40 px whose triangle faces the eye and whose nearest point nothing of the lay hides: 0
+      (3) the nearest row no triangle holds: row 6138, 67.26 px away at (514.9, 592.5), +122.2 mm against the cover; the 68 lie x 514.3..516.7, y 592.4..593.4; within the miss: 0
+      (4) the doubled pair: row 1058 116.00 px away at (583.4, 449.5), row 3500 116.30 px away at (583.3, 449.0), +19.8 mm against the cover; the nearest edge of the 8 triangles that hold them 114.51 px away
+      (5) by crack.out: the nearest cell where the lay has lining as the nearest face: 2.55 px away; the miss is 5.61 px, so the lay's miss COULD by itself put the part at this px
+   c3_seat_l20 (502, 562) lining | the cover 1.123 m along the axis | THE MISS of this cell 5.61 px
+      (1) the nearest open edge of any depth: 21.81 px away at (504.1, 540.7), rows 2396-2404 of triangle 4677 (looks away), 1.306 m along the axis = +182.4 mm against the cover; hidden in the lay: skin lies 186.0 mm before it
+          open edges within 5 px: 0; within 15 px: 0; within the miss (5.61 px): 0  -> by px alone, of any depth: FAR OUTSIDE THE MISS
+      (2) the nearest open edge of the cover (within 5 mm of its depth), of 6: 178.69 px away at (534.1, 386.6), rows 2067-2068 of triangle 4275 (faces the eye), 1.122 m along the axis = -1.7 mm against the cover; outside the 81 px box
+          -> an open edge of the cover: FAR OUTSIDE THE MISS
+      (added after the words were pushed) open edges within 40 px whose triangle faces the eye and whose nearest point nothing of the lay hides: 12; the nearest: 30.00 px away at (497.5, 592.1), rows 2261-2276 of triangle 4523 (faces the eye), 1.191 m along the axis = +67.7 mm against the cover; nothing of the lay in front of it there (the lay's nearest face there: no face, -999999998808.8 mm before it)
+      (3) the nearest row no triangle holds: row 6090, 32.40 px away at (514.3, 592.7), +120.6 mm against the cover; the 68 lie x 514.3..516.7, y 592.4..593.4; within the miss: 0
+      (4) the doubled pair: row 1058 138.95 px away at (583.4, 449.5), row 3500 139.33 px away at (583.3, 449.0), +19.2 mm against the cover; the nearest edge of the 8 triangles that hold them 137.76 px away
+      (5) by crack.out: the nearest cell where the lay has lining as the nearest face: 32.88 px away; the miss is 5.61 px, so the lay's miss does not reach it
+   c3_seat_l20 (528, 556) lower teeth | the cover 1.098 m along the axis | THE MISS of this cell 5.61 px
+      (1) the nearest open edge of any depth: 21.97 px away at (538.0, 536.7), rows 2420-2445 of triangle 4730 (looks away), 1.315 m along the axis = +217.5 mm against the cover; hidden in the lay: upper teeth lies 218.8 mm before it
+          open edges within 5 px: 0; within 15 px: 0; within the miss (5.61 px): 0  -> by px alone, of any depth: FAR OUTSIDE THE MISS
+      (2) no open edge of the whole head lies within 5 mm of the cover's depth at its nearest point to this px
+          -> an open edge of the cover: FAR OUTSIDE THE MISS
+      (added after the words were pushed) open edges within 40 px whose triangle faces the eye and whose nearest point nothing of the lay hides: 0
+      (3) the nearest row no triangle holds: row 6124, 38.04 px away at (516.7, 592.7), +147.5 mm against the cover; the 68 lie x 514.3..516.7, y 592.4..593.4; within the miss: 0
+      (4) the doubled pair: row 1058 120.24 px away at (583.4, 449.5), row 3500 120.66 px away at (583.3, 449.0), +44.8 mm against the cover; the nearest edge of the 8 triangles that hold them 119.29 px away
+      (5) crack.out's (d) line not found for this px
+   c4_draws_seat (540, 566) lower teeth | the cover 1.089 m along the axis | THE MISS of this cell 7.08 px
+      (1) the nearest open edge of any depth: 19.62 px away at (543.6, 585.9), rows 2573-2575 of triangle 4893 (looks away), 1.297 m along the axis = +208.0 mm against the cover; hidden in the lay: skin lies 207.1 mm before it
+          open edges within 5 px: 0; within 15 px: 0; within the miss (7.08 px): 0  -> by px alone, of any depth: OUTSIDE THE MISS, NOT FAR
+      (2) the nearest open edge of the cover (within 5 mm of its depth), of 2: 182.41 px away at (540.1, 384.1), rows 2068-2069 of triangle 4276 (faces the eye), 1.092 m along the axis = +3.2 mm against the cover; outside the 81 px box
+          -> an open edge of the cover: FAR OUTSIDE THE MISS
+      (added after the words were pushed) open edges within 40 px whose triangle faces the eye and whose nearest point nothing of the lay hides: 0
+      (3) the nearest row no triangle holds: row 6124, 26.66 px away at (528.2, 590.2), +145.7 mm against the cover; the 68 lie x 525.7..528.3, y 589.9..590.9; within the miss: 0
+      (4) the doubled pair: row 1058 127.21 px away at (583.6, 446.8), row 3500 127.64 px away at (583.5, 446.3), +17.2 mm against the cover; the nearest edge of the 8 triangles that hold them 126.08 px away
+      (5) by crack.out: the nearest cell where the lay has lower teeth as the nearest face: 10.88 px away; the miss is 7.08 px, so the lay's miss does not reach it
+==== the forecast, each line as it fell
+(n1) open edge of any depth under 15 px at 2 or more of the 5 px: at 2 of 5 -> HELD
+(n2) every open edge within 15 px lies over 50 mm behind the cover, and no open edge of the cover within 15 px -> HELD
+(n3) the nearest row no triangle holds over 20 px from each -> HELD
+(n4) rows 1058 and 3500 over 60 px from each -> HELD
+(n5) (M1) 1.0 px or under in each cell: the greatest 0.35 px -> HELD; (M2) the opening's 95th 3.0 px or under: the greatest 7.08 px -> FELL (the middle ones are printed above)
+(n6) an open edge of the cover far outside the miss at all 5: ['far outside the miss', 'far outside the miss', 'far outside the miss', 'far outside the miss', 'far outside the miss'] -> HELD; an open edge of any depth inside the miss at none: ['outside the miss, not far', 'outside the miss, not far', 'far outside the miss', 'far outside the miss', 'outside the miss, not far'] -> HELD
+(rn1) an open edge of the cover inside the miss at any px: no | (rn2) counts other than 300, 68, the pair: no | (rn3) the miss as great as the distance to the lay's nearest cell of the part: YES, AT ONCE
+(n7) run time 4.5 s
+exit 0
