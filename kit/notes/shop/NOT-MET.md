@@ -542,3 +542,35 @@ clock read 9:55:59 PM before it was written and 9:56:42 PM after.
   own points are written anew (the page's words, the flare's pieces, the smoke's threads; 33,900 B as a sum).
   CORRECTION carried here too: my line in THIRD that the tool keeps none of the instances' own numbers was wrong;
   it has kept them since its first run.
+
+## Brought up to mail 432 (written 12:03 PM MT, Dec 11, 2026, by the clock)
+
+This file lay unchanged from Dec 10, 5:30 AM MT. What was found between then and this line stands in the numbered
+sections of LENS-FRAMES-WAYS.md; this part lists only what is open at mail 432, by name, with the sections that hold
+the prints (the section numbers by a script over that file's words). Nothing here is mended, named, offered or laid.
+Which mend is opened, and in whose file, is the lead's to rule (B6311 (6)).
+
+- FOUND FAULT, NOT MENDED: THE TIPPED GLASS. glass.You lies tipped on the tick before the hold in 58 of 900 starts
+  on 1c6baf8b, all the right hand (bottle rocket 5, darts 24, quarters 15, flare 14); the prints on the joiner's
+  0743e0b4 are byte for byte the same. Sections 88 to 91, 100, 112, 118.
+- FOUND FAULT, NOT MENDED: THE WHISKEY BOTTLE SENT AWAY in the right hand's take of the quarters and the flare
+  (90 of 90 each; by the hand's push in 151, by the struck glass in 29). It lies tipped on the tick before the hold
+  in 93 of those 180 (quarters 52, flare 41); a thing lies tipped in 115 of the 180. Sections 95 to 99, 102, 118, 119.
+- FOUND FAULT, NOT MENDED: THE BALL INSIDE THE BOTTLE'S OUTLINE at the quarters' grasp. Sections 95, 97.
+- FOUND FAULTS, NOT MENDED, on the scratch way f0aca6de only: the dart start at -0.1 mm (the wrist's ball) and the
+  left hand's flare at -6.2 mm (the thumb's tip). Sections 97, 100, 110, 111.
+- FOUND, NO BAR, NO ROW: the thing asked for is moved before its hold on 1c6baf8b and 0743e0b4, and not on
+  f0aca6de. Sections 104 to 108.
+- FOUND, NO BAR, NO ROW: the world's hand is put up by the table in 57 of the 58 tipped-glass starts and is still
+  up at the hold in 42. Sections 107, 110 to 116.
+- FOUND, A READING IN ITS LAST STEP: the record's around on those ticks is for the tipped glass, by my copy meeting
+  its control; the system's record has no word for which thing. To be read from the system itself it needs a src
+  line in the hands' file, which is not mine. Sections 113 to 117.
+- RED BY NAME, UNCHANGED, NOT REWORDED: the seam row at 2 of 180; the three overframe rows; flareglow (c); P15 on
+  both tiers. On scratch only (scratch/shop_wire_builder-bottlerow): the four bottle rows.
+- WHERE THINGS ARE: the trial of record scratch/shop_wire_builder-rocket 1c6baf8b (named to no one); the from-over
+  way scratch/shop_wire_builder-fromover f0aca6de (scratch); the bottle rows scratch/shop_wire_builder-bottlerow
+  9531dee0 (scratch); these notes on notes/shop_wire_builder.
+- UNKNOWN TO ME FROM THE RE-READ OF kit/PROGRESS.md ON MAIN (962190e2): whether its Open items of Dec 4 that name
+  the shop (the pass 33 flare pictures to be drawn again; 120 lines not voiced; the rough tier over by 2 draws)
+  are closed since. None is opened without the lead's word.
