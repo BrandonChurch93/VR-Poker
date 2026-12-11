@@ -53,3 +53,17 @@ PART 4, B6261 (4) and (5), THE SCRATCH TRIAL AS READ (written after my clock rea
    Against my forecast (tens of thousands): MISSED for the plain count, over half the picture differs by at least 1; it holds only for the px that differ by more than 8. Where in the picture they lie I did not read. The two frames are beside this print: b6261/rest_scratch.turn1.png and b6261/rest_scratch.turn16.png. I say nothing of how they look.
    So a player on this machine would see a first picture 17.8 s after the document began in place of none until the whole frame is drawn, and it changes fifteen times over the next 64 s.
  No film pin was read moved: the still is the same to the byte. No pin row was run.
+
+PART 5, THE ROWS READ AGAIN ON A SCRATCH DIST BUILT AS THE TIP'S WAS, AND ROUGH ON THE TIP THE SAME HOUR (written after my clock read of 8:16:01 AM MT; disk 1,913 MB)
+ Why: my miss in the build (part 4), and all three rough reads on the scratch had come red. Both are answered here by reads, each its own vitest process, one at a time, 10 s between.
+ ROUGH RELOAD ON THE TIP 0743e0b4, my machine, 8:08:45 to 8:10:48 AM MT (the tip's own dist, stamp of Dec 10, 9:46 PM MT): 5.568 s, 6.237 s, 5.518 s against 5: 3 readings, 3 red on value. (The third reader's machine holds 11 readings of this row on this hash, 10 green and 1 red; mine this hour holds 3 red. The row is of the class red by turns, B5973 (2), B6252 (2); cause UNKNOWN; none called MET. Not a red off the list.)
+ THE SCRATCH a6f6f69793876ba083fc989fb476906756a49786, dist built again with VRP_SKIP_LOBBY_STILL=1 (stamp: that commit, changes "", lobbyStill false, made 8:11 AM MT), 8:11:18 to 8:15:45 AM MT:
+   film reload:  6.037 s, 5.332 s, 6.191 s against 5: 3 red on value.
+   rough reload: 5.470 s, 5.731 s, 5.520 s against 5: 3 red on value.
+ ALL READS OF THE TRIAL TOGETHER:
+   film reload, scratch: 6.082, 5.817, 5.469, 6.037, 5.332, 6.191 s (6 readings, 6 red; 5.33 to 6.19 s). Tip: 64.57, 64.53 s (my readers, today), 62.72 to 67.28 s (third reader's turns).
+   rough reload, scratch: 5.043, 5.475, 5.550, 5.470, 5.731, 5.520 s (6 readings, 6 red; 5.04 to 5.73 s). Tip, same machine, same hour: 5.568, 6.237, 5.518 s (3 red; 5.52 to 6.24 s).
+   So: the film row falls from over 60 s to 5.3 to 6.2 s and stays RED against the bar of 5 in every reading. The rough row reads no higher on the scratch than on the tip in this hour (no cost to rough read); it reads red on both on my machine now. With the trial the film row and the rough row read alike (film 5.33 to 6.19, rough 5.04 to 5.73).
+   The lobby still in the dist made no difference that these reads show (film 5.47 to 6.08 with, 5.33 to 6.19 without).
+ WHAT IS NOT READ: any other row on the scratch (none was run but these two); the scratch on a card; a seated film picture in play (the at-rest read is the lobby's); why both tiers stand 1.5 to 2.5 s over one frame's worth of the drawer (3.6 s a sample on film here, 3.4 to 3.9 s a frame on rough by the head): UNKNOWN.
+ AFTER: main checkout back at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, detached, status 0 lines; the tip's own dist back in place unbuilt (index sha256 2ae10cca45f9e000 as its stamp says); 0 chrome, 0 vitest; disk 1,913 MB (1,928 MB before the trial; the reads' logs and pictures lie in /tmp/b6261 and /tmp/b6252). The scratch's dist is removed. The tip agent/whole-game-upper is not moved; nothing is laid.

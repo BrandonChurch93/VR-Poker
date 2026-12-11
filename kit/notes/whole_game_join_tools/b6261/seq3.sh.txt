@@ -1,0 +1,14 @@
+#!/bin/bash
+# after the tip's rough reads: the scratch built again as the tip's dist was built (VRP_SKIP_LOBBY_STILL=1), read again, the tip put back
+cd /home/user/workspace/VR-Poker
+while ! grep -q '^ALL DONE' /tmp/b6261/rows_tip.log 2>/dev/null; do sleep 2; done
+git switch -q scratch/whole-game-m1-live-sample-a-turn 2>/dev/null
+cp dist.stamp.json /tmp/b6261/dist.stamp.tip.json && mv dist /tmp/b6261/dist_tip
+VRP_SKIP_LOBBY_STILL=1 npm run build > /tmp/b6261/build2.log 2>&1; echo "exit $?" >> /tmp/b6261/build2.log
+echo "BUILT $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) stamp $(tr -d '\n' < dist.stamp.json | cut -c1-200)" >> /tmp/b6261/seq3.log
+sleep 10
+/tmp/b6261/rows2.sh
+cp dist.stamp.json /tmp/b6261/dist.stamp.scratch2.json
+git switch -q --detach 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 2>/dev/null
+rm -rf dist && mv /tmp/b6261/dist_tip dist && cp /tmp/b6261/dist.stamp.tip.json dist.stamp.json
+echo "TIP BACK $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) index $(sha256sum dist/index.html | cut -c1-16) disk $(df -m / | tail -1 | awk '{print $4}') MB" >> /tmp/b6261/seq3.log

@@ -1,0 +1,7 @@
+BEGIN rough-on-tip 1 8:08:45 AM MT disk 1924 MB head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0
+END rough-on-tip 1 exit 1 8:09:15 AM MT
+BEGIN rough-on-tip 2 8:09:25 AM MT disk 1924 MB head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0
+END rough-on-tip 2 exit 1 8:09:58 AM MT
+BEGIN rough-on-tip 3 8:10:08 AM MT disk 1913 MB head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0
+END rough-on-tip 3 exit 1 8:10:38 AM MT
+ALL DONE 8:10:48 AM MT
