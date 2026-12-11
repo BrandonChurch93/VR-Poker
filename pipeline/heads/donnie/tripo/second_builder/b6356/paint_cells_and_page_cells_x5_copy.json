@@ -1,0 +1,157 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/paint_cells_and_page_cells_of_a_kind.py",
+ "rows": "x5/unit_by_value/x5.rows.after7d.vs_folder.json",
+ "rowsSha256": "7ec27d86804e40c1f7e8a5ff233aa9188d482ed20cd0c5e3dab671b01ee432ae",
+ "rough": "a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32884a",
+ "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "says": "names counted; no picture and no head file read",
+ "kinds": {
+  "lower lip is redder": {
+   "paint": {
+    "passed": 4,
+    "redByValue": 0,
+    "red": []
+   },
+   "page": {
+    "passed": 0,
+    "redByValue": 4,
+    "red": [
+     {
+      "tier": "film",
+      "says": "AssertionError: expected 0.042 to be greater than or equal to 0.095"
+     },
+     {
+      "tier": "film",
+      "says": "AssertionError: expected 0.017 to be greater than or equal to 0.095"
+     },
+     {
+      "tier": "rough",
+      "says": "AssertionError: expected 0.047 to be greater than or equal to 0.095"
+     },
+     {
+      "tier": "rough",
+      "says": "AssertionError: expected 0.06 to be greater than or equal to 0.095"
+     }
+    ]
+   },
+   "other": {
+    "passed": 0,
+    "redByValue": 0,
+    "red": []
+   },
+   "unread": 0
+  },
+  "lower lip's top rim": {
+   "paint": {
+    "passed": 4,
+    "redByValue": 0,
+    "red": []
+   },
+   "page": {
+    "passed": 2,
+    "redByValue": 2,
+    "red": [
+     {
+      "tier": "film",
+      "says": "AssertionError: expected 1.297 to be less than or equal to 1.29"
+     },
+     {
+      "tier": "rough",
+      "says": "AssertionError: expected 1.454 to be less than or equal to 1.29"
+     }
+    ]
+   },
+   "other": {
+    "passed": 0,
+    "redByValue": 0,
+    "red": []
+   },
+   "unread": 0
+  },
+  "mustache's colour": {
+   "paint": {
+    "passed": 0,
+    "redByValue": 0,
+    "red": []
+   },
+   "page": {
+    "passed": 0,
+    "redByValue": 4,
+    "red": [
+     {
+      "tier": "film",
+      "says": "AssertionError: expected 32.6 to be greater than or equal to 72.4"
+     },
+     {
+      "tier": "film",
+      "says": "AssertionError: expected 35.1 to be greater than or equal to 62"
+     },
+     {
+      "tier": "rough",
+      "says": "AssertionError: expected 32.7 to be greater than or equal to 72.4"
+     },
+     {
+      "tier": "rough",
+      "says": "AssertionError: expected 37 to be greater than or equal to 62"
+     }
+    ]
+   },
+   "other": {
+    "passed": 0,
+    "redByValue": 0,
+    "red": []
+   },
+   "unread": 0
+  },
+  "mustache's ends and thickness": {
+   "paint": {
+    "passed": 0,
+    "redByValue": 0,
+    "red": []
+   },
+   "page": {
+    "passed": 3,
+    "redByValue": 1,
+    "red": [
+     {
+      "tier": "rough",
+      "says": "AssertionError: expected 0.0207 to be greater than or equal to 0.025"
+     }
+    ]
+   },
+   "other": {
+    "passed": 0,
+    "redByValue": 0,
+    "red": []
+   },
+   "unread": 0
+  },
+  "eyes' discs: F3's hue": {
+   "paint": {
+    "passed": 0,
+    "redByValue": 0,
+    "red": []
+   },
+   "page": {
+    "passed": 0,
+    "redByValue": 0,
+    "red": []
+   },
+   "other": {
+    "passed": 2,
+    "redByValue": 2,
+    "red": [
+     {
+      "tier": "rough",
+      "says": "AssertionError: hue, degrees from F3's: expected 60.522291701752046 to be less than or equal to 5"
+     },
+     {
+      "tier": "rough",
+      "says": "AssertionError: hue, degrees from F3's: expected 60.522291701752046 to be less than or equal to 5"
+     }
+    ]
+   },
+   "unread": 0
+  }
+ }
+}

@@ -534,3 +534,44 @@ rough's lids at the laugh. So for the 8 rows of the lids at the
 laugh's peak and the 3 at 26.3 upright (all rough) I have found no
 trial of their own in the folder by name. The rough they were read
 on (22389dbb) is not the standing rough.
+
+### The paint's 19 rows: 10 are the light's by the rows' own words (11:54 AM MT)
+
+A wrong grouping of mine in the table, the ninth wrong word. I put
+19 rows under the paint by their names. Three of those kinds hold
+two sorts of cell, and the rows' own notes say whose the red is.
+
+MEASURED by `paint_cells_and_page_cells_of_a_kind.py` (committed
+at 23b06903e before its run; records
+`b6356/paint_cells_and_page_cells_standing_folder.json` and
+`..._x5_copy.json`; the two read alike). It counts names; it reads
+no picture.
+
+| Kind | Paint cells (no light) | Page cells (the still) | Other cells |
+| --- | --- | --- | --- |
+| Lower lip is redder | 4 passed, 0 red | 0 passed, 4 red | none |
+| Lower lip's top rim | 4 passed, 0 red | 2 passed, 2 red | none |
+| Mustache's colour | none in the row | 0 passed, 4 red | none |
+| Mustache's ends and thickness | none | 3 passed, 1 red | none |
+| Eyes' discs: F3's hue | none | none | 2 passed (film), 2 red (rough) |
+
+STATED by the rows' notes in shapes.test.mjs. The lower lip (lines
+1692 to 1704): "Where the first passes and the second fails, the
+red is in the paint and is not on the page." The mustache (lines
+1777 to 1793): the paint is Brandon's, "no repaint" (B970, B2295
+(7)), and "The page's cells are the light's by the same ruling"
+(B2512 (1)). STATED by the first builder's record
+`mustache_on_the_page.json`, of the standing pair, read by hand:
+the mustache's own paint has lum 57.3 to 57.6, itself under the
+bars 72.4 and 62.0, and the page draws it at 0.568 to 0.644 of
+that.
+
+So by the rows' own words 10 of the 19 (lower lip 4, rim 2,
+mustache's colour 4) are red on the page with the paint passing or
+out of the row: the light's, not the paint's. My sums by that
+holding: the head's shape 95, the paint 9, the lamps and grade 27,
+the mouth's piece 14, the page 24 (169). The tool's record stands
+by the first holding. Of the 9 left: the rough's two discs (film
+passes; the rough's ball's point colours), the mustache's one tip
+(rough, at the laugh), and 6 rows at the rough's hair's front edge
+(the rough hairline is NOT MET; x5 stands on scratch).
