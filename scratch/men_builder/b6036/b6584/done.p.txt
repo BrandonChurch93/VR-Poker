@@ -1,0 +1,3 @@
+BEGIN 4:33:19 PM on c080ba3b6e8ec40692be019a0c06fee711f6b241, branch scratch/men_builder-b6344-turn, git status 0 lines; disk 1858 MB
+tsc prints nothing with the copy 4:33:25 PM
+END p on c080ba3b: 4:33:25 PM to 4:49:53 PM, 988 s; EXIT 0; Tests  7 passed (7); git status 0 lines; zz files 0; disk 1859 MB, lowest sampled 1858

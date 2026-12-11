@@ -1,0 +1,53 @@
+seed 3: 197 pushes; swaps 0; on one tick under S1 and not today 0; on one tick today 0; least gap today 30, under S1 2
+   by seat (count, least, most later; of the touched: least, most): {'Sal': (43, 0, 0, None, None), 'Vince': (49, 0, 40, 13, 40), 'Donnie': (62, 0, 28, 17, 28), 'You': (43, 0, 0, None, None)}
+   how: [(('Donnie', 'NEVER'), 1), (('Donnie', 'touch'), 61), (('Sal', 'no steps'), 43), (('Vince', 'NEVER'), 1), (('Vince', 'touch'), 48), (('You', 'no stack stamped'), 43)]
+   close under S1: 2 ticks: push 56 Donnie ante (h 28592, S1 28620) then push 57 Vince ante (h 28622, S1 28622); today 30 apart
+   close under S1: 6 ticks: push 45 Vince ante (h 23492, S1 23516) then push 46 Sal ante (h 23522, S1 23522); today 30 apart
+   close under S1: 7 ticks: push 154 Vince ante (h 75069, S1 75092) then push 155 Sal ante (h 75099, S1 75099); today 30 apart
+   NEVER: push 57 Vince ante 1 stack(s), h 28622, first 28623, since 28624
+   NEVER: push 180 Donnie raise 4 stack(s), h 85897, first 85898, since 85900
+seed 2: 132 pushes; swaps 0; on one tick under S1 and not today 0; on one tick today 0; least gap today 30, under S1 11
+   by seat (count, least, most later; of the touched: least, most): {'Sal': (30, 0, 0, None, None), 'Vince': (27, 13, 24, 13, 24), 'Donnie': (40, 0, 28, 17, 28), 'You': (35, 0, 0, None, None)}
+   how: [(('Donnie', 'NEVER'), 1), (('Donnie', 'touch'), 39), (('Sal', 'no steps'), 30), (('Vince', 'touch'), 27), (('You', 'no stack stamped'), 35)]
+   close under S1: 11 ticks: push 87 Vince ante (h 48873, S1 48892) then push 88 Sal ante (h 48903, S1 48903); today 30 apart
+   close under S1: 12 ticks: push 66 Vince ante (h 39774, S1 39792) then push 67 Sal ante (h 39804, S1 39804); today 30 apart
+   close under S1: 12 ticks: push 110 Vince ante (h 58038, S1 58056) then push 111 Sal ante (h 58068, S1 58068); today 30 apart
+   NEVER: push 85 Donnie call 2 stack(s), h 47383, first 47384, since -1
+seed 1987: 244 pushes; swaps 0; on one tick under S1 and not today 0; on one tick today 0; least gap today 30, under S1 7
+   by seat (count, least, most later; of the touched: least, most): {'Sal': (54, 0, 0, None, None), 'Vince': (54, 0, 39, 13, 39), 'Donnie': (74, 0, 28, 17, 28), 'You': (62, 0, 0, None, None)}
+   how: [(('Donnie', 'NEVER'), 1), (('Donnie', 'touch'), 73), (('Sal', 'no steps'), 54), (('Vince', 'NEVER'), 2), (('Vince', 'touch'), 52), (('You', 'no stack stamped'), 62)]
+   close under S1: 7 ticks: push 125 Vince ante (h 63101, S1 63124) then push 126 Sal ante (h 63131, S1 63131); today 30 apart
+   close under S1: 7 ticks: push 137 Donnie ante (h 68281, S1 68304) then push 138 Vince ante (h 68311, S1 68311); today 30 apart
+   close under S1: 10 ticks: push 34 Vince ante (h 20288, S1 20308) then push 35 Sal ante (h 20318, S1 20318); today 30 apart
+   NEVER: push 72 Donnie call 4 stack(s), h 38867, first 38868, since -1
+   NEVER: push 138 Vince ante 1 stack(s), h 68311, first 68312, since -1
+   NEVER: push 190 Vince call 2 stack(s), h 93678, first 93679, since 93680
+seed 1: 194 pushes; swaps 0; on one tick under S1 and not today 0; on one tick today 0; least gap today 30, under S1 6
+   by seat (count, least, most later; of the touched: least, most): {'Sal': (46, 0, 0, None, None), 'Vince': (49, 0, 40, 13, 40), 'Donnie': (51, 0, 28, 17, 28), 'You': (48, 0, 0, None, None)}
+   how: [(('Donnie', 'NEVER'), 1), (('Donnie', 'touch'), 50), (('Sal', 'no steps'), 46), (('Vince', 'NEVER'), 1), (('Vince', 'touch'), 48), (('You', 'no stack stamped'), 48)]
+   close under S1: 6 ticks: push 50 Vince ante (h 30524, S1 30548) then push 51 Sal ante (h 30554, S1 30554); today 30 apart
+   close under S1: 7 ticks: push 59 Vince ante (h 34597, S1 34620) then push 60 Sal ante (h 34627, S1 34627); today 30 apart
+   close under S1: 8 ticks: push 151 Vince ante (h 78118, S1 78140) then push 152 Sal ante (h 78148, S1 78148); today 30 apart
+   NEVER: push 46 Vince raise 4 stack(s), h 28097, first 28098, since 28100
+   NEVER: push 56 Donnie raise 4 stack(s), h 33399, first 33400, since -1
+seed 5: 193 pushes; swaps 0; on one tick under S1 and not today 0; on one tick today 0; least gap today 30, under S1 8
+   by seat (count, least, most later; of the touched: least, most): {'Sal': (44, 0, 0, None, None), 'Vince': (44, 13, 39, 13, 39), 'Donnie': (59, 17, 28, 17, 28), 'You': (46, 0, 0, None, None)}
+   how: [(('Donnie', 'touch'), 59), (('Sal', 'no steps'), 44), (('Vince', 'touch'), 44), (('You', 'no stack stamped'), 46)]
+   close under S1: 8 ticks: push 170 Vince ante (h 82818, S1 82840) then push 171 Sal ante (h 82848, S1 82848); today 30 apart
+   close under S1: 8 ticks: push 190 Vince ante (h 92210, S1 92232) then push 191 Sal ante (h 92240, S1 92240); today 30 apart
+   close under S1: 11 ticks: push 181 Vince ante (h 88265, S1 88284) then push 182 Sal ante (h 88295, S1 88295); today 30 apart
+seed 7: 127 pushes; swaps 0; on one tick under S1 and not today 0; on one tick today 0; least gap today 30, under S1 8
+   by seat (count, least, most later; of the touched: least, most): {'Sal': (30, 0, 0, None, None), 'Vince': (22, 13, 37, 13, 37), 'Donnie': (38, 17, 28, 17, 28), 'You': (37, 0, 0, None, None)}
+   how: [(('Donnie', 'touch'), 38), (('Sal', 'no steps'), 30), (('Vince', 'touch'), 22), (('You', 'no stack stamped'), 37)]
+   close under S1: 8 ticks: push 94 Vince ante (h 54662, S1 54684) then push 95 Sal ante (h 54692, S1 54692); today 30 apart
+   close under S1: 13 ticks: push 117 Vince ante (h 64995, S1 65012) then push 118 Sal ante (h 65025, S1 65025); today 30 apart
+   close under S1: 14 ticks: push 29 Vince ante (h 21196, S1 21212) then push 30 Sal ante (h 21226, S1 21226); today 30 apart
+seed 1988: 181 pushes; swaps 0; on one tick under S1 and not today 0; on one tick today 0; least gap today 30, under S1 7
+   by seat (count, least, most later; of the touched: least, most): {'Sal': (43, 0, 0, None, None), 'Vince': (44, 0, 38, 13, 38), 'Donnie': (52, 0, 28, 17, 28), 'You': (42, 0, 0, None, None)}
+   how: [(('Donnie', 'NEVER'), 1), (('Donnie', 'touch'), 51), (('Sal', 'no steps'), 43), (('Vince', 'NEVER'), 1), (('Vince', 'touch'), 43), (('You', 'no stack stamped'), 42)]
+   close under S1: 7 ticks: push 105 Vince ante (h 55593, S1 55616) then push 106 Sal ante (h 55623, S1 55623); today 30 apart
+   close under S1: 7 ticks: push 154 Vince ante (h 81809, S1 81832) then push 155 Sal ante (h 81839, S1 81839); today 30 apart
+   close under S1: 8 ticks: push 134 Vince ante (h 72058, S1 72080) then push 135 Sal ante (h 72088, S1 72088); today 30 apart
+   NEVER: push 50 Vince call 2 stack(s), h 26904, first 26905, since 26908
+   NEVER: push 161 Donnie raise 2 stack(s), h 83686, first 83687, since 83688
+all nights: 1268 pushes on 7 nights
