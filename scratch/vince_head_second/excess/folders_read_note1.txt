@@ -1,0 +1,44 @@
+folders_read_note1.txt -- the read of the lead's B6083 (4), written 12:39:21 AM MT, Friday December 11, by /root/vince_head_second. By files
+alone (rg over the trees' code and my own scripts, du, ls); no run of a make, draw or test. I clear nothing. Each line MEASURED by rg at
+the file and line named unless said. "None found" is of a word search, not of every line read by eye.
+
+WHERE THE TWO FOLDERS LIE (du). The 4,189 MB of pipeline/look/bench (8,553 tracked files) and the 637 MB of audio/ (3,650 tracked files)
+are in my GAME TREE /tmp/vh/game (a worktree of my clone, at a47f466e). My clone itself (the head's tree, agent/head-vince) holds the same
+two folders smaller: bench 925 MB (2,170 files), audio 313 MB (1,087 files). (public/audio, 99 MB, is another folder and is not asked.)
+
+MY RUNS, read back from my own scripts under /tmp/vh (rg for vitest, tsc, npm): makes (pipeline/heads/vince code, in the CLONE);
+draws (the drawers proofb29.mjs, page_weights.mjs and those under /tmp/vh, on the game tree and tonight on the export); tests (vitest on
+tests/faces.head.vince.test.ts, tests/faces.laugh-shapes, laugh-squeeze, eye-disc-drawn with -t Vince, the pick's browser test, my own
+zz_ tests; npx tsc --noEmit); tools (mine under /tmp/vh).
+
+A. pipeline/look/bench IN THE GAME TREE.
+ draws: none found. My two drawers in the tree (pipeline/mouth/proofb29.mjs, page_weights.mjs) and my scripts under /tmp/vh name the
+   folder on no line that reads it (the only lines are joinrest/tip_bench_code.sh 2, 3, 11 and joinrest/tip_prepare.sh 13, which made the
+   export). The page's own src names it on 12 lines of 9 files, each a comment, but src/scenes/donnie/built/bench.shots.mjs 19 (a bench
+   tool's out folder; not a run of mine). No import of it in src.
+ tsc: READS IT. tsconfig.json 14 includes "tests", and six import lines read pipeline/look/bench/hands_tools/card_fit and hold_fit:
+   tests/hands.house-card.test.ts 22 and 27, tests/hands.fan-spots.test.ts 17, tests/hands.fan-thumb.test.ts 25, tests/hands.size.test.ts
+   13, tests/hands.fan-hold.test.ts 12. (STATED by my tip_bench_code.sh's own head: with the folder left out tsc gave exit 1, 13 lines.)
+ tests of mine: the five faces' test files I ran name the folder on 0 lines. Other tests of the tree do name it (113 code files in all
+   name it); I ran none of those by my scripts' own lines; whether my zz_ tests did: they are mine and name it on 0 lines (rg over /tmp/vh).
+ tools: none found beside the two export scripts above.
+ BESIDE IT, as proof by use: my export /tmp/vh/tip was made with pipeline/look/bench left out but for its .ts and .mts files (15 entries
+   in the folder against 298 in the game tree, by ls) and tonight's draws, tsc and tests ran there (STATED by my earlier prints).
+
+B. audio/ IN THE GAME TREE.
+ draws: ONE FILE is read: src/sound/index.ts 21, "import format from ../../audio/FORMAT.json" (the page's own code, so every page I
+   draw). Nothing else of audio/ found: my drawers' lines proofb29.mjs 109 and page_weights.mjs 31 route the URL **/audio/*/voice/*.json
+   and answer it themselves; tests/faces.eye-disc-drawn.test.ts 100 does the same.
+ tsc and tests of mine: none found beside that one import. (tests/sound.*.test.ts read audio/FORMAT.json and more; they are not runs
+   of mine.)
+ tools: eyew/eye_white_draw.sh 15 and joinrest/tip_prepare.sh copy audio/FORMAT.json alone.
+ BESIDE IT, by use: the export holds of audio/ the one file FORMAT.json (ls) and tonight's draws ran there.
+
+C. THE SAME TWO FOLDERS IN MY CLONE (not the ones asked by size, said so that nothing is lost).
+ makes: the head's proof scripts WRITE their sheets and prints into pipeline/look/bench/vince_head_tripo and its like: 66 lines of
+   pipeline/heads/vince code name the folder, e.g. tripo/no_look.sh 13, tripo/fold_plain.sh 12, tripo/rest_proof.sh 14, make_head.sh 3
+   and 28, face_pair.sh 25, mix_pair.sh 9. Which of those a make of the pair itself runs: not read here, UNKNOWN.
+ tests: tests/faces.head.vince.test.ts names neither folder (0 lines). src/sound/index.ts 21 imports audio/FORMAT.json there too.
+
+WHAT I DID NOT READ: how git's sparse checkout behaves on a worktree of a shallow clone on this machine; whether node_modules or vite
+reads either folder at start (the export's use says not for the draws made there). UNKNOWN both.
