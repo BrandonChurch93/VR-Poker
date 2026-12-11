@@ -857,6 +857,8 @@ const joinHeldAt = (book: Book, s0: Readonly<ManState>, k: number, names: Readon
   const at = Math.min(n, OVER_MOST_STEPS) - 1;
   return { band: open - withheld[at]! * SHOULDERS_PACE_RAD, turn: withheld[OVER_MOST_STEPS + at]! * SHOULDERS_PACE_RAD };
 };
+/** The far row's bar and its room over a step from rest (tests/men.moneyfar, B2756 (C): 60 mm; 1.0 mm), metres. */
+const WRIST_FAR_M = 0.06, WRIST_FAR_ROOM_M = 0.001;
 /**
  * The way a held step yields: +1 or -1 quarter of the shoulders' turn about his own up (the sign of the face's
  * `shoulders.yaw`), or 0. `w0`, `w1`: the wrists and the chest's place on the step before and on this one (`wristsOf`
@@ -872,10 +874,13 @@ const yieldWay = (w0: readonly number[], w1: readonly number[]): number => {
     return Math.hypot(cx + x * c + z * s - w0[h]!, w1[h + 1]! - w0[h + 1]!, cz - x * s + z * c - w0[h + 2]!);
   };
   const stood = [far(0, 0), far(3, 0)];
+  // NARROWED (ON SCRATCH ALONE: the lead's B6323 (3), Dec 11, 2026; scratch/men_builder/b6036/WORDS.B6323.md): only
+  // where a wrist stands over the far row's 60 mm and the quarter brings it back within that and the row's 1.0 mm.
+  if (!(stood[0]! > WRIST_FAR_M || stood[1]! > WRIST_FAR_M)) return 0;
   let way = 0, least = Infinity;
   for (const sign of [1, -1]) {
     const went = [far(0, sign * SHOULDERS_PACE_RAD), far(3, sign * SHOULDERS_PACE_RAD)];
-    if (!stood.every((was, i) => (was > WRIST_AIM_M ? went[i]! < was : went[i]! <= WRIST_AIM_M))) continue;
+    if (!stood.every((was, i) => (was > WRIST_FAR_M ? went[i]! < was && went[i]! <= WRIST_FAR_M + WRIST_FAR_ROOM_M : was > WRIST_AIM_M ? went[i]! <= WRIST_FAR_M : went[i]! <= WRIST_AIM_M))) continue;
     const most = Math.max(went[0]!, went[1]!);
     if (most < least) { least = most; way = sign; }
   }
