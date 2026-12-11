@@ -86,3 +86,16 @@ Q23 So, of Q3: in the laugh and in the hold the upper lip's rim itself differs b
    "point for point" read as "but for 5 points".
 Q24 Forecasts. a11: 200 places or more apart, MISSED (28 and 47). a12: more than half differ, held; the sizes MISSED (I said 2 to 4 px at the ends in the
    hold and under 1.5 px between; 5 to 9 px in the laugh). a12b: I gave no number; under 1 in 10 differ (5 of 76).
+
+PUT ON 3:36:21 AM MT Dec 11 (clock read).
+Q25 Which of my lines leaned on the half cut, read again line by line (rg on my pages and mails of this stretch for the halves' names): Q7, Q8, Q9, Q11, Q13
+   and Q17, and Mail 413's two lines on Q2 and Q3. Q8, Q9 and Q13's counts stand as counts of the window's halves and say nothing of the rim. Q7's
+   "in the upper half 0" stands as counted; at the rim itself 5 points of 76 differ (Q21). Q0's quarters do not lean on it: they are the same on both films
+   whichever way the window is cut. No other page of mine (a5, o1, r1, carry, c101, q1bar, q2ends) names a half.
+Q26 z2's lump on a map, by files alone. His words (STATED, Mail 180): film rows 1 and 3, "row 1 x 240 to 270, y 80 to 92". Sheet m458 is my s96; its record
+   (s96.record.json at 3086f94e6) says row 1 is film, the laugh's peak, close, the cut 642,443 to 962,661 at 1 time; row 3 the hold, the same cut.
+   IF his px are his cell's own (a guess; x 240 to 270 of a 646 px sheet would lie in the left cell, the tip's in row 1, and he names the other), his box is
+   page x 882 to 912, y 523 to 535. By a10.out (the edge row by column, x 885 to 924) on the 28 columns x 885 to 912: bcbbbe7c's lip edge stands at y 536
+   down to 530, the tip's at y 527 to 524 and 526: bcbbbe7c's the lower by 4 to 10 px on every one. So in that box a band of lip skin stands on
+   bcbbbe7c's film where the tip's shows what is under the lip. The rim's points there differ between the head's two films (Q21); my making moves the same
+   points by the same 0.20 mm at most on both (Q0). Whether what z2 saw is that band: UNKNOWN. No look of mine; his px may be counted otherwise.
