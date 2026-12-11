@@ -1,0 +1,34 @@
+(v)'s cost on the base, by files. A print; no bar; no draw. Written at 9:37:08 PM MT Dec 10. Words first: b5ec9c53.
+RED FIRST: line 4 and its near-class rows stay NOT MET by name; no bar moves; no file changed. "Drawn by the page" is my reading.
+MEASURED (python3 -B t2_mid29.py on /tmp/l17/far_keep/rough.pose.on.71.json and .100.json, the px of the base's own near class):
+ tick 71, 15 px: the nearest the page draws at the middle is the piece at 13 (11817 at 11, 11816 at 2); a skin's back at 2
+  (445,362 by skin 1091; 453,372 by skin 3772).
+ tick 100, 7 px: the piece at all 7 (11817 at 4, 11816 at 3).
+BESIDE IT, the file's own count on the list with the samples off (its log): 13 and 7.
+IN WORDS: on the base (v) would read 13 and 7, the numbers the file prints with the samples off already; (v) and (vi) give the same
+ counts there. On wr2 (vi) reads 0 and 0 by its log; (v) on wr2 is not read (no record kept), 445,362 alone is read, on the base's record.
+THE PRINT: the last line of each px
+tick 71
+px 445,362, its middle: 7 triangles cover it	   the nearest that the page draws: head 1091, skin, its back
+px 453,372, its middle: 7 triangles cover it	   the nearest that the page draws: head 3772, skin, its back
+px 454,372, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 455,372, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 453,373, its middle: 7 triangles cover it	   the nearest that the page draws: head 11816, piece
+px 454,373, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 455,373, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 456,373, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 457,373, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 454,374, its middle: 7 triangles cover it	   the nearest that the page draws: head 11816, piece
+px 455,374, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 456,374, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 457,374, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 456,375, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 457,375, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+tick 100
+px 452,367, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 451,368, its middle: 7 triangles cover it	   the nearest that the page draws: head 11816, piece
+px 452,368, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 453,368, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 452,369, its middle: 7 triangles cover it	   the nearest that the page draws: head 11816, piece
+px 453,369, its middle: 7 triangles cover it	   the nearest that the page draws: head 11817, piece
+px 453,370, its middle: 7 triangles cover it	   the nearest that the page draws: head 11816, piece
