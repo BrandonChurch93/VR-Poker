@@ -1,0 +1,35 @@
+line17_record_note1.txt -- the forecast of line17_record_words.txt against the read, written 12:49:16 AM MT, Friday December 11, by
+/root/vince_head_second. The print: not_met_table.line17_record.print.txt (115 lines). Every number below is STATED by the files named
+(I read them; I drew and measured nothing). No fetch, make, draw or test; no file changed; nothing of it said to the light's builder,
+the joiner or the faces' owner.
+
+BEYOND THE WORDS, said: the words file named "a few lines of shell and no tool" on lid_fold_drawn.json. The record holds no number, so I
+also read three rows files of pipeline/look/bench/vince_head_tripo/ in my clone by a capped one-line python (json.load alone), added to
+the print before its push with its time.
+
+FORECAST AGAINST THE READ.
+ K1 (one blob in the three trees): HELD (dd275bf8... in my clone, game tree and export).
+ K2 (row (b) holds a number and a bar and reads NOT MET by the file's words): HALF. The record holds the bar (0.9, both tiers, the line
+    and the fold) and the words ("an EXPECTED FAILURE ... is said NOT MET by name"); it holds NO number. WRONG in that.
+ K3 (the head the row names is not the placed pair): the record names no head at all. The three rows files each name the pair
+    film blob 72dc667b..., rough blob 698bcd8c... (the heads' commit 06199b4e, stills drawn at f1f2fde5); the placed pair of 85a2bb58
+    is 4bcaaff2... and b8de1b3f.... HELD as to the rows files. No rows file of lid_fold_drawn under /tmp/vh outside the trees: 0.
+
+WHAT THE ROWS FILES STATE (on the pair 72dc667b / 698bcd8c, not the placed pair).
+ lid_fold_drawn.a078412c.rows.json (the one of the three that holds the two rows (a) and (b); RECKONED the latest by that, the files'
+ order in time NOT read: my history is shallow and gives all three one commit, 4a8d41e8):
+   row (b), expected failures NOT MET by name: 11 cells. Film 6: player left line 0.708, fold 0.674; player right line 0.852, fold
+     0.755; cards right line 0.626, fold 0.653. Rough 5: player left line 0.881, fold 0.684; player right fold 0.750; cards right line
+     0.454, fold 0.700. Bar 0.90 each. theExpectedFailureRowNowMeets: false.
+   row (a), THE HEAD BUILDER'S ROW by the record's own words (plain material): notMet 1 cell: rough, cards (tick 4980), his right eye,
+     the dark line along the upper lid's edge: 0.811 (0.540 against 0.665), bar 0.90. met: false.
+ The other two files (3cf57d29, eeeacfdf) hold one row form, the same 11 cells NOT MET, the same numbers.
+
+SAID AT ONCE OF MY OWN TABLE: row (a)'s one cell (0.811 against 0.90, rough) is NOT a line of my list or of my table; they name row (b)
+alone (list line 84, table line 71). By the record's words row (a) is the head builder's. Whether it was closed or ruled on after
+a078412c: NOT read by me, UNKNOWN. I add no row and reword none; it goes to the lead in the next mail, red first.
+
+WHAT LINE 17 IS ON THE PLACED PAIR: UNKNOWN by files, both rows. No still of no_look.sh's or fold_plain.sh's on the placed pair is
+kept by me (0 rows files outside the trees); a read needs their draws (no draw tonight; disk). rg: no test of tests/ names
+lid_fold_drawn (0 lines in tests/faces.head.vince.test.ts and in tests, src, package.json); it is read by fold_plain.sh 30,
+his_drawers.py 34 and lid_top_drawn.py 17, 18. Line 17 stays NOT MET by name.
