@@ -303,6 +303,16 @@ points to a block at its foot. Nothing is built.
 63. Added 4:05 PM MT: forecasts in all 105 cells, 39 not held, 2 not
     judged.
 
+64. Added 4:07 PM MT, by sum (reader 6a88dcff7), heads NOT FITTED, no file
+    made: the laugh's 14 shapes' rows by the 5 degree rule that rest
+    in the lips' box: film ecafd11e 3,143 (44,002 B at 14 B a row,
+    under the spare 90,224 B by rows alone), rough 0ede6f9a 1,842;
+    the two ends together 1,507 and 1,150. The JSON words are not
+    summed. Forecasts 109 cells, 40 not held, 2 not judged.
+65. Added 4:07 PM MT, by file, a read with no forecast: the page's hooks
+    (the light's files) leave three's own morph-normal step in and
+    read objectNormal after it; one skin table for the three men.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

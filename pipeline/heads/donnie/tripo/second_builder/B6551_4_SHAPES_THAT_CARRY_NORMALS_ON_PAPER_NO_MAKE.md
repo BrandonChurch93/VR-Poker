@@ -870,3 +870,26 @@ What the sums leave out, STATED:
 - rough: his row holds the rough to positions alone (wrong word
   44); the rough's rows here are a sum, no more.
 Nothing made, named, offered or laid.
+
+## By file, the page's hooks and a shape's normal (4:07 PM MT). A read with no forecast
+
+Named so: I wrote no forecast before this read. By file at the
+join's tip 0743e0b4e (rg, the light's files, not mine; not in his
+records):
+- No line of src/world/lights.ts or src/world/materials.ts names
+  beginnormal_vertex, morphnormal_vertex or defaultnormal_vertex:
+  the hooks do not take out three's own step that adds a shape's
+  normal.
+- The hooks that read a normal in the vertex step read
+  objectNormal (lights.ts 1567 for Sal's jaw, 1792; materials.ts
+  96), which in three 0.185.0 is the normal after that step.
+- MEN_SKIN_GRADE (lights.ts 127) is one table for sal, vince and
+  donnie.
+So, by file, the page takes a shape's normal on Donnie's skin as
+it takes it on Sal's. STATED from the files; no draw.
+
+A sum that follows from the reader's own rule (no new read): a
+row changes the shaded normal at its own point only. So rows kept
+to the lips' box give, inside the box, the counts of rows in all
+14: 342 of 799 points over 10 degrees off (715 as the file
+stands); at the ends 115 of 182 and 116 of 165.

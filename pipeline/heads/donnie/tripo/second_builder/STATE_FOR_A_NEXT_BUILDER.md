@@ -1953,3 +1953,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   names teethNodes. Wrong word 43: my Dec 9 print holds the
   lower lip's band with four lights off. Forecasts 105 cells, 39
   not held. Next mail about 4:29 PM. Nothing built or laid.
+- 4:07 PM MT Dec 11: by sum (reader 6a88dcff7, NOT FITTED, no file
+  made): the laugh's 14's rows resting in the lips' box: film
+  3,143 (44,002 B at 14 B), rough 1,842; the two ends 1,507 and
+  1,150. By file (no forecast, named so): the page's hooks leave
+  three's morph-normal step in. Forecasts 109 cells, 40 not
+  held. Next mail about 4:29 PM. Nothing built, offered or laid.
