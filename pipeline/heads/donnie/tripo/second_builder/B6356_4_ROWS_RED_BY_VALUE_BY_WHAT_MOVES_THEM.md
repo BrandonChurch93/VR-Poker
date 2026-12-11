@@ -1493,7 +1493,9 @@ Nothing is repainted (B6411: change no paint).
 The tip: the join's branch agent/whole-game-upper stands at
 0743e0b4e (MEASURED by git ls-remote, 12:47 PM), the tree /tmp/w/j3.
 By file (src/faces/live.ts, LAUGH_MIX_BY_MAN.Donnie.hold, read not
-changed) the weights not 0 are 13 names:
+changed) the weights not 0 are 12 names (I first wrote 13, a
+miscount by hand: the twentieth wrong word, set right 1:01 PM MT,
+counted by a tool: 18 names in the hold, 12 not 0, 6 at 0):
   jawOpen 0.60
   mouthSmileLeft, mouthSmileRight 0.75
   cheekSquintLeft, cheekSquintRight 0.50

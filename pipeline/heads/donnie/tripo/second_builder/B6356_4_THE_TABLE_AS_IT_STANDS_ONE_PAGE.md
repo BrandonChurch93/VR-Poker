@@ -38,6 +38,12 @@ points to a block at its foot. Nothing is built.
    Read 3 is not run.
 9. The laugh's hold's 6 rows stood here as the second mouth's. His
    step was not made (STATED by him, 12:34 PM); owner UNKNOWN.
+10. The twentieth wrong word (1:01 PM MT): the hold's weights not 0
+    are 12 names, not 13 as my paper, the message of commit
+    e75c7e8d2 and my 12:54 PM mail said. Counted by a tool on
+    live.ts at the join's tip 0743e0b4e: 18 names in Donnie's hold,
+    12 not 0, 6 at 0. No measured number changes: the read laid
+    the right 12.
 
 ## The 169 rows red by value on the standing folder
 
