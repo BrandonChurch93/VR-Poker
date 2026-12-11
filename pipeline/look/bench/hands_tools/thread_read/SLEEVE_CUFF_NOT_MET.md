@@ -32,3 +32,10 @@ skin's grain rows. They stand NOT MET as the digest has them.
 What I can say of parking, as numbers and not as a ruling: lines 1, 3, 6, 7, 11 and 12 have no road of mine with a forecast
 inside; lines 2, 5 and 9 have a road whose forecast is still outside or UNKNOWN; line 8 is held by one bar's read and the fold
 file; line 10 has a road with a read inside the copies' range and no bar; lines 4 and 13 are another's or a read alone.
+
+## Line 10's road: which standing tests read the seam rings' wave. Forecast, 01:42 MT, before the files are read (no test run, no file edited)
+
+Forecast: of the tests/hands.*.test.ts files, 1 to 3 name the wave or a number that moves with it (my last forecast of this
+kind, 4 to 8 files, missed: 2 did); the hem's edge tests (cuff-hem-edge, cuff-stitch) are my marks. Whether the wave is in the
+page's code (src/hands) or in the model's builder alone (build_hands.py): my mark is the builder alone, so the tests read it
+through the built .glb files. UNKNOWN until read.
