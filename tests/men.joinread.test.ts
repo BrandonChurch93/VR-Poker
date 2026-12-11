@@ -10,8 +10,9 @@
 // and his body for the tick itself.
 //
 // THE ROWS. The nights of night.first at seeds 3, 2 and 1987 in capture with autoplay, the sound's list read
-// first (as the page plays it), Vince rough, EVERY tick of the whole night. `faceAt` (src/faces/face.ts) is
-// wrapped for this file alone and passes through: the wrap writes down the tick of every ask for his face.
+// first (as the page plays it), Vince rough, EVERY tick of the whole night. `faceAt` and `turnAt`
+// (src/faces/face.ts) are wrapped for this file alone and pass through: the wrap writes down the tick of every ask
+// for his face or for his turn alone.
 //   1. On every tick the ticks his body's draw (joined smooth) asks his face for and the ticks his sum
 //      (`headDrawnAt`, smooth) asks for are the same ticks. A night on which the wrap saw no ask on some tick, by
 //      his body or by his sum, fails by saying so; and nights with no tick on which his body makes the
@@ -77,7 +78,7 @@ import { headDrawnAt } from "../src/scenes/vince/built/headdrawn";
 import { joinVince, seatVince } from "../src/scenes/vince/built/man";
 import { readTheList } from "../src/sound/testing/listread";
 
-/** The ticks his face is asked for, written down while a list stands here; the ask itself passes through. */
+/** The ticks his face or his turn alone is asked for, written down while a list stands here; the ask itself passes through. */
 const spied = globalThis as { __joinreadAsked?: number[] | null; __joinreadLook?: { since: number; joins: number } | null };
 vi.mock("../src/faces/face", async (orig) => {
   const real = await orig<typeof import("../src/faces/face")>();
@@ -86,6 +87,10 @@ vi.mock("../src/faces/face", async (orig) => {
     faceAt: (a: Parameters<typeof real.faceAt>[0]) => {
       if (a.man === "Vince") (globalThis as { __joinreadAsked?: number[] | null }).__joinreadAsked?.push(a.tick);
       return real.faceAt(a);
+    },
+    turnAt: (a: Parameters<typeof real.turnAt>[0]) => {
+      if (a.man === "Vince") (globalThis as { __joinreadAsked?: number[] | null }).__joinreadAsked?.push(a.tick);
+      return real.turnAt(a);
     },
   };
 });
