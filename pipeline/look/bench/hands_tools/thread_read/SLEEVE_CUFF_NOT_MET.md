@@ -61,3 +61,31 @@ STATED from the same file, not measured: on the sheet ours' far twin stands 0.11
 H5's 0.121 to 0.131, so by the cuff's own length the rows already stand where the copy's do; they stand further in only by W from
 the SEEN edge. So line 9 has no road of its own: it hangs on line 5, how far off edge on the hem's ring is seen (23.9 and 24.2
 degrees against the 1.2 to 5.5 the copies want by sums).
+
+## Line 2 mended and filled from the records, 01:45 MT (words alone; nothing run or measured; STATED from BODY_FROM_HEM_READ.md and FOLD_WIDTH_READ.md, frame 833)
+
+A slip of mine in line 2 above, carried from the digest's wording: F2 and F4 were set out as "rough" and "film" where the records
+have them by side. As the records have them, the row as it stood (the old outline):
+| | F1, 51.9 to 63.8 | F3, 9.0 to 12.2 | F2, 0.54 to 0.68 | F4, 0.37 to 0.48 | B1, 2.3 or less |
+|---|---|---|---|---|---|
+| right, rough | 6.2 | 9.4 | 0.26 | 0.30 | 5.8 |
+| right, film | 11.9 | 10.2 | 0.28 | 0.26 | 5.8 |
+| left, rough, the old outline | 35.3 | 8.7 | 0.45 | 0.31 | 3.5 |
+| left, film, the old outline | 53.3 | 8.6 | 0.53 | 0.28 | 2.4 |
+| left, rough, the body from its hem over 1.32 W (B6038 (7)) | 24.0 | 9.6 | 0.42 | 0.32 | 4.2 |
+| left, film, the body from its hem over 1.32 W | 33.5 | 10.5 | 0.48 | 0.30 | 4.0 |
+Which outline the left rows are read by is not ruled (B6066 (4)); both are said. By the body's outline the left reads further out
+on F1 (24.0 and 33.5) and B1 (4.2 and 4.0) and inside on F3; by the old outline film's left F1 is inside (53.3) and its B1 2.4.
+Inside by either outline: F3 on the right (9.4, 10.2). Outside by either: F2 and F4 on every sleeve and tier; F1 and B1 on the
+right.
+
+The one road of line 2, the broad colour field out, as its page read stands (no bar is called on a page read):
+| | F1 the way | F3 light and shade |
+|---|---|---|
+| right, rough | 24.9 (outside) | 3.7 (under 9.0) |
+| left, rough | 50.8 (outside by 1.1) | 2.8 (under) |
+| right, film | 65.3 (outside by 1.5) | 5.3 (under) |
+| left, film | 69.0 (outside by 5.2) | 6.2 (under) |
+So that road moves F1 toward its bar on three of the four and takes F3 from inside or near to 2.8 to 6.2 against 9.0: its forecast
+is NOT MET on F1 on all four and NOT MET on F3 on all four. F2, F4 and B1 with the field out: not in that read, UNKNOWN. Line 2
+then has no road of mine with a forecast inside, and joins lines 1, 3, 6, 7, 9, 11, 12.
