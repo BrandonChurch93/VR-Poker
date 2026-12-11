@@ -1703,3 +1703,23 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   the lead since B6456 (1:05 PM). Disk / 2653 MB.
 - Next: the points' own colour by part on the fitted rough, by
   file, forecast first.
+
+## 1:44 PM MT, Dec 11: by file, the fitted files' points' colour
+
+- No word from the lead since B6456 (1:05 PM). Last mail 1:37 PM;
+  the next is due by 2:02 PM.
+- Run since, by file only, no browser, no head file changed:
+  points_own_colour_by_part_on_a_fitted_file.py (0c02dfd80) and
+  dark_points_of_a_head_file_where_they_stand_in_its_fitted_file.py
+  (45589c8fa; its header names a split its code does not make).
+- MEASURED (fitted files, nothing MET): the fit's piece 5 carries
+  points of near-black own colour (rough 43 of 78, film 241 of 322
+  under 0.1); mark 0 none. Film's 2,450 dark lining points: 0 at
+  their place in the fitted film; rough 35 of 141 places held, none
+  under 0.1 there.
+- Wrong words 24 (rows 2918 to 2920 are the first builder's shade,
+  corner_shade.py, not a find) and 25 (136, not 141) are on the
+  one page, Misses 20 to 22. To be mailed at 2:02 PM.
+- Lesson again: before writing "found", rg the row or point number
+  over the first builder's jsons and the join's fit.
+- Nothing built, turned, recoloured, placed, named or offered.

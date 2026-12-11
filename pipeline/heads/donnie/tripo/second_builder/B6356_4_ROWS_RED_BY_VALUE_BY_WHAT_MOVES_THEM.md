@@ -2231,3 +2231,15 @@ One close call: rough's nearest miss stands 0.02 mm off against my
 0.01 mm rule.
 Records: b6437/dark_points_where_they_stand_fitted.film.json and
 b6437/dark_points_where_they_stand_fitted.rough.json.
+
+Set right (1:44 PM MT), wrong word 25, mine: above I wrote "rough's
+lining under half (35 of 141 at most, 24.8 in 100)". The lining's
+dark points are 136, not 141: at most 35 of 136, 25.7 in 100. The
+forecast line holds on either base.
+
+Which file the three rows read, STATED by file (shapes.test.mjs,
+the notes of B3227 (1) and B3227 (2)): the band's row and the dark
+line's rows are "read on this very head file", the head file of
+this folder, which is NOT FITTED. My counts by draw were on that
+same file, so they are of the rows' own tier of read. What those
+rows' boxes would read on a fitted head: UNKNOWN, no read of mine.

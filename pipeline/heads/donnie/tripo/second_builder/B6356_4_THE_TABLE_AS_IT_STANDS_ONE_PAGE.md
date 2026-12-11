@@ -100,6 +100,9 @@ points to a block at its foot. Nothing is built.
     dark_points_of_a_head_file_where_they_stand_in_its_fitted_file.py
     (45589c8fa) says it splits by lining and skin; its code does
     not. One forecast line (rough's 5 skin points) is NOT ANSWERED.
+22. Added 1:44 PM MT, wrong word 25 (long paper, 1:43 PM): "35 of
+    141 at most, 24.8 in 100" for rough's lining. Its dark points
+    are 136: at most 35 of 136, 25.7 in 100. Set right in 2 minutes.
 
 ## The 169 rows red by value on the standing folder
 
@@ -322,6 +325,9 @@ moved (B6402 (4)); the classes above stand as they were.
   held in fitted 6d6ee6fb and none reads under 0.1 there. So these
   bullets' causes are of the head file NOT FITTED only; I hold no
   count of those rows' boxes on a fitted head.
+  The band's row and the dark line's rows are themselves "read on
+  this very head file" (STATED by their notes, B3227 (1) and (2)):
+  the same file NOT FITTED.
 - Eyes' discs' hue 2 (rough): the file before commit 08250668e
   reads 0.3 deg from F3's, the file at it 60.5 (read 2).
 
