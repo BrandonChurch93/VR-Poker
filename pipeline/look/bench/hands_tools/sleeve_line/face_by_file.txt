@@ -1,0 +1,37 @@
+starts with both records 41 of 41 41 ; the wrist off graspPose turn on record 0.000 to 0.027 deg
+THE HAND at the grasp (reachTurn, palm down, pitch 0.15 rad): its x from level 0.00 to 0.00 deg; its y from upright 8.59 to 8.59 deg
+THE SLEEVE: the bend from the hand own line to the elbow line 12.90 to 13.61 deg; the wide axis (x) from level 0.23 to 0.28 deg (its right end up positive); the deep axis (y) from upright 3.08 to 3.80 deg
+  bottle_rocket, 9 starts: bend 12.90 to 12.90 deg; wide axis from level 0.27 to 0.27 deg; deep axis from upright 3.08 to 3.08 deg; glass.You middle lies 14.9 to 14.9 mm from the sleeve line in plan (his right positive), 91.3 to 91.3 mm along it from the wrist
+  dice, 10 starts: bend 13.20 to 13.20 deg; wide axis from level 0.23 to 0.23 deg; deep axis from upright 3.55 to 3.55 deg; glass.You middle lies 5.7 to 5.7 mm from the sleeve line in plan (his right positive), 139.5 to 139.5 mm along it from the wrist
+  darts, 9 starts: bend 13.61 to 13.61 deg; wide axis from level 0.24 to 0.24 deg; deep axis from upright 3.80 to 3.80 deg; glass.You middle lies -0.3 to -0.3 mm from the sleeve line in plan (his right positive), 88.3 to 88.3 mm along it from the wrist
+  quarters, 6 starts: bend 13.43 to 13.43 deg; wide axis from level 0.25 to 0.25 deg; deep axis from upright 3.59 to 3.59 deg; glass.You middle lies -39.9 to -39.9 mm from the sleeve line in plan (his right positive), 114.9 to 114.9 mm along it from the wrist
+  flare, 7 starts: bend 13.27 to 13.27 deg; wide axis from level 0.28 to 0.28 deg; deep axis from upright 3.24 to 3.24 deg; glass.You middle lies -38.4 to -38.4 mm from the sleeve line in plan (his right positive), 74.7 to 74.7 mm along it from the wrist
+THE CLOTH REACH from the sleeve line, ring by ring, over the 41 starts, beside the balls round body (mm; body less cloth)
+| ring | mm along | body | cloth toward his right | toward the middle | upward | downward | body less: right | middle | up | down |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2.0 | 26.50 | 45.14 to 45.14 | 42.44 to 42.44 | 29.82 to 29.82 | 33.49 to 33.49 | -18.64 to -18.64 | -15.95 to -15.94 | -3.33 to -3.32 | -7.00 to -6.99 |
+| 2 | 11.5 | 36.55 | 44.37 to 44.37 | 43.03 to 43.04 | 29.67 to 29.67 | 32.99 to 33.00 | -7.82 to -7.82 | -6.48 to -6.48 | +6.88 to +6.89 | +3.56 to +3.56 |
+| 3 | 17.5 | 40.52 | 44.82 to 44.82 | 43.86 to 43.86 | 30.19 to 30.19 | 33.79 to 33.80 | -4.30 to -4.30 | -3.34 to -3.34 | +10.33 to +10.34 | +6.72 to +6.73 |
+| 4 | 26.5 | 44.34 | 45.06 to 45.06 | 44.49 to 44.49 | 30.55 to 30.56 | 34.36 to 34.36 | -0.72 to -0.72 | -0.15 to -0.15 | +13.78 to +13.79 | +9.98 to +9.98 |
+| 5 | 34.0 | 45.96 | 45.05 to 45.05 | 44.88 to 44.88 | 30.74 to 30.74 | 34.65 to 34.65 | +0.91 to +0.91 | +1.08 to +1.08 | +15.22 to +15.22 | +11.31 to +11.31 |
+| 6 | 41.5 | 46.33 | 44.86 to 44.86 | 45.08 to 45.08 | 30.79 to 30.79 | 34.71 to 34.71 | +1.47 to +1.47 | +1.24 to +1.25 | +15.53 to +15.54 | +11.61 to +11.62 |
+| 7 | 52.5 | 44.63 | 44.98 to 44.99 | 45.65 to 45.65 | 31.27 to 31.28 | 35.07 to 35.08 | -0.36 to -0.35 | -1.02 to -1.02 | +13.35 to +13.36 | +9.55 to +9.56 |
+| 8 | 72.8 | 48.40 | 48.03 to 48.03 | 47.91 to 47.91 | 27.87 to 27.88 | 32.25 to 32.25 | +0.37 to +0.37 | +0.49 to +0.49 | +20.52 to +20.53 | +16.15 to +16.15 |
+| 9 | 89.1 | 48.07 | 46.11 to 46.11 | 47.84 to 47.84 | 31.57 to 31.58 | 33.83 to 33.84 | +1.96 to +1.96 | +0.22 to +0.23 | +16.49 to +16.50 | +14.23 to +14.24 |
+| 10 | 105.5 | 45.64 | 47.55 to 47.56 | 45.50 to 45.50 | 33.59 to 33.59 | 35.14 to 35.15 | -1.92 to -1.91 | +0.14 to +0.14 | +12.05 to +12.05 | +10.50 to +10.50 |
+| 11 | 121.8 | 47.87 | 47.78 to 47.78 | 46.21 to 46.21 | 34.59 to 34.60 | 36.79 to 36.80 | +0.08 to +0.09 | +1.65 to +1.66 | +13.27 to +13.28 | +11.07 to +11.07 |
+| 12 | 138.1 | 48.25 | 46.83 to 46.83 | 45.53 to 45.53 | 36.18 to 36.19 | 39.14 to 39.15 | +1.41 to +1.41 | +2.72 to +2.72 | +12.06 to +12.06 | +9.10 to +9.10 |
+| 13 | 154.4 | 52.69 | 51.85 to 51.85 | 47.88 to 47.89 | 34.71 to 34.73 | 39.69 to 39.70 | +0.84 to +0.84 | +4.80 to +4.81 | +17.96 to +17.97 | +12.99 to +12.99 |
+| 14 | 170.8 | 51.88 | 53.43 to 53.43 | 56.68 to 56.69 | 31.13 to 31.14 | 35.71 to 35.71 | -1.55 to -1.55 | -4.81 to -4.81 | +20.74 to +20.75 | +16.16 to +16.17 |
+| 15 | 187.1 | 51.56 | 53.06 to 53.07 | 55.57 to 55.57 | 35.52 to 35.53 | 36.23 to 36.24 | -1.51 to -1.50 | -4.01 to -4.01 | +16.04 to +16.04 | +15.32 to +15.33 |
+| 16 | 203.4 | 53.05 | 53.41 to 53.42 | 48.26 to 48.27 | 40.50 to 40.50 | 39.26 to 39.27 | -0.37 to -0.36 | +4.79 to +4.80 | +12.55 to +12.56 | +13.78 to +13.79 |
+| 17 | 219.7 | 50.15 | 53.34 to 53.34 | 48.56 to 48.56 | 37.22 to 37.23 | 46.62 to 46.62 | -3.19 to -3.19 | +1.59 to +1.59 | +12.93 to +12.93 | +3.53 to +3.54 |
+| 18 | 236.0 | 53.95 | 48.66 to 48.66 | 53.87 to 53.87 | 38.78 to 38.79 | 47.03 to 47.04 | +5.29 to +5.30 | +0.09 to +0.09 | +15.17 to +15.17 | +6.92 to +6.92 |
+| 19 | 252.4 | 52.67 | 50.25 to 50.25 | 56.37 to 56.38 | 43.44 to 43.45 | 41.27 to 41.27 | +2.42 to +2.42 | -3.71 to -3.70 | +9.22 to +9.23 | +11.40 to +11.40 |
+| 20 | 268.7 | 45.87 | 59.85 to 59.86 | 57.68 to 57.69 | 39.34 to 39.34 | 40.58 to 40.59 | -13.98 to -13.98 | -11.82 to -11.81 | +6.53 to +6.54 | +5.28 to +5.30 |
+| 21 | 285.0 | 30.03 | 63.77 to 63.78 | 57.96 to 57.96 | 36.58 to 36.60 | 40.77 to 40.79 | -33.75 to -33.74 | -27.93 to -27.93 | -6.57 to -6.55 | -10.76 to -10.74 |
+| 22 | 520.0 | NO BALL | 55.66 to 55.67 | 55.64 to 55.65 | 39.75 to 39.76 | 43.75 to 43.76 | - | - | - | - |
+RINGS 4 TO 19 (26.5 to 252.4 mm), body less cloth: toward his right -3.19 to +5.30; toward the middle -4.81 to +4.81; upward +9.22 to +20.75; downward +3.53 to +16.17 mm
+CHECK 1, BY RECORD: glass.You middle along the line (this sum) less where the cloth read of 3:27 PM has its deepest point along the sleeve: -1.3 to +2.2 mm in 41 starts (the cloth rings stand 16.3 mm apart there)
+CHECK 2, BY RECORD: the side of the line on which glass.You middle lies (this sum) against the side of the least step on record (the thing moves away from the glass): agree in 40 of 41; not in: [(('darts', '3'), -0.31, 80)]
+COUNT: glass.You middle within 15 mm of the line in plan in 28 of 41; within its radius of 39.0 mm (on record) in 35; the others 39.89 to 39.89 mm
