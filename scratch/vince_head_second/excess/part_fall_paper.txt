@@ -1,0 +1,67 @@
+part_fall_paper.txt -- the paper of the lead's B6024 (5), second form, written 9:22:51 PM MT by /root/vince_head_second. For the lead's ruling.
+It proposes; it changes nothing. No line of the light's file is changed on any branch, nothing is said of it to the joiner or the faces' owner,
+nothing is placed, named or laid. MEASURED = read by me in the export /tmp/vh/tip (the joiner's tip as exported; src/world/lights.ts blob
+100e9233f64047534d45888269ca2980d3b27735) or in my prints part_fall and box_dark on scratch. The clone's lights.ts has none of these terms.
+
+WHAT THE DRAW SAID (MEASURED, prints part_fall and box_dark):
+ a. hfDownCap at 0 takes away 0.543 (rough) and 0.694 (film) of the close fall and 0.696 (rough) and 0.966 (film) of the seat fall. It moves line
+    12's R1 AWAY from its bar (film 0.434 to 0.212, rough 0.467 to 0.244; bar no less than 0.51) and leaves U1, U2, U3 as they read.
+ b. The mouth's box at z 0.059 moves lines 11 and 12 on both tiers: on the trial stills the tools of record print U1 4 (bar no more than 4),
+    U2 3.0, U3 0 with none, R1 0.910 film and 0.891 rough; rough R2 reads 20.1 (bar no more than 20); U4 stays NOT MET on every way.
+ c. With the box moved, px of the light's own patch (x 440..839, y 340..659 of the close still) under lum 25: rough 28 to 2,008, film 0 to
+    1,753; all of the new ones lie where the still differs from asis (x 499..702, y 425..491 rough); the patch's least lum 19.5 to 1.3 rough,
+    28.2 to 1.5 film. The light's own row holds that count, outside the mouth's inside, to 2,411 rough and 2,196 film; my count is the total on
+    MY rest still and is not laid against that bar (box_dark_words.txt says why); the laugh is UNKNOWN.
+ d. The box's six numbers serve two things at once (line 1344 -> lines 1453-1454 and line 1504): the grade's keep (grade off inside the box) and
+    the fill's hfMouthOut (fill put out inside the box). The way boxz moved both. Which of the two moved lines 11 and 12, and which made the px of
+    (c) dark, is UNKNOWN: the draw of B6024 (3) does not part them. No word is said here on how any still reads to the eye.
+
+TERM 1: mouthBox.
+ File and line: src/world/lights.ts, line 155 (inside "vince: {", lines 141 to 156).
+ Value now:      mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],   (centre x, y, z; half x, y, z; the head's rest frame)
+ Value tried:    mouthBox: [0.0, -0.102, 0.059, 0.036, 0.012, 0.018],   (the lead's; the placed pair's lips at rest lie at z 0.0590 rough, 0.0586 film)
+ Whose: Vince's alone as the table stands. Sal's box is line 139, Donnie's line 168, each its own entry; line 155 is read by no other man
+    (line 1344 takes skinSpec.mouthBox of the man being dressed).
+ What I can and cannot propose on the numbers the draw gave:
+   - I do NOT propose line 155 at z 0.059 as it was tried: (c) reads 2,008 and 1,753 px under lum 25 at rest against bars of 2,411 and 2,196
+     that must hold at the laugh as well, and rough R2 reads 20.1 against 20.
+   - What the numbers point to is a parting of the two uses, which is a change of the shader's text and not of the table alone:
+     P1 "keep alone": the grade's keep (lines 1453-1454) takes z 0.059 for Vince; the fill's hfMouthOut (line 1504) keeps z 0.010.
+     P2 "out alone":  the reverse (drawn only to part the two; not a candidate by itself).
+     In the file this is one new entry for Vince beside mouthBox (say mouthKeepBox, absent for Sal and Donnie, falling back to mouthBox) read at
+     line 1344 and used in line 1453 alone. It can be made Vince's alone; Sal's and Donnie's shader text would be byte for byte what it is.
+   - Whether P1 moves lines 11 and 12 is UNKNOWN until drawn.
+ Rows of the light's own that it would have to hold (MEASURED by rg and by reading; none run tonight):
+   tests/world.vince.mouthbox.test.ts      Vince, close camera 13.3 degrees, rest and laugh C6.21, both tiers: dark px outside the mouth's inside
+                                           no more than 2,411 rough, 2,196 film.
+   tests/world.vince.mouth-inside.browser.test.ts   Vince's mouth inside (named by the row above as holding the inside).
+   tests/world.vince.mouth-switch.test.ts, world.vince.crease-seam.browser.test.ts, world.vince.cheek-redness.browser.test.ts,
+   world.vince.face-lift.browser.test.ts, world.vince.left-balance.browser.test.ts   Vince's other rows that read lights.ts (by rg).
+   tests/world.skin.grade.test.ts          all men: the shader text holds sgMouthKeep and hfMouthOut (lines 102-103).
+   tests/world.lights.test.ts              the light's general rows.
+   tests/world.donnie.mouthbox.test.ts, scene.donnie.mouth-tone.test.ts, world.donnie.neckstep.test.ts, the scene.sal.* and world.sal.* rows
+                                           Sal and Donnie: must read as before (their entries are not touched).
+ Bars I propose for a trial (yours to rule; none is a bar until you say so; no standing bar is moved or reworded):
+   B1 control: the asis draw of the trial against the kept stills, 0 px, close and seat, both tiers.
+   B2 Sal and Donnie: their close and seat rest stills 0 px from asis, both tiers (or, if no draw of them is wanted: the shader text built for
+      Sal and for Donnie byte for byte the same as before, read from the page).
+   B3 lines 11 and 12 by the tools of record as they stand, both tiers, their own bars as written.
+   B4 the light's patch count (box_dark's count) at rest on the trial's close still: no more than asis + a number you set.
+   B5 the laugh: one draw of Vince at the laugh's peak (C6.21) asis and P1, both tiers; the px of the mouth's inside and of the patch
+      against asis, with a number you set. (The draw tool for the laugh stands: lp_draw5.sh's b line draws it in the game tree.)
+   B6 only if B1 to B5 hold: the light's own tests named above, run as they stand, no timeout lengthened; then my gate and a blind sheet
+      through the clerk before any placing; the faces' owner and the mouth's builder told before placing, by your rule (i).
+ Cost of the P1/P2 draw as measured tonight: 8 draws gave 19 MB on root and ran 9 min 20 s (9:05:49 to 9:15:09 PM); P1 and P2 on two tiers are 4
+ draws beside the kept asis ones, about 10 MB and 5 minutes; the laugh's draws are more (not measured in this trial).
+
+TERM 2: downCap (hfDownCap).
+ File and line: src/world/lights.ts, line 151 (Vince's entry; Sal's is line 136, 0.42; Donnie's line 165, 0.55); used at line 1504 as
+    hfDownCap = 1.0 - downCap * smoothstep(-0.10, -0.70, hfN.y).
+ Value now: 0.42. Value tried: 0. Vince's alone as the table stands.
+ I propose NO value: at 0 it gives back most of the light's fall over the lip line (a) and moves R1 the wrong way for its bar; no line is carried
+ over a bar by it. What it would do between 0.42 and 0 is UNKNOWN (two points drawn). If you want it read, the trial is a ladder of two more
+ values (say 0.28 and 0.14) on the same tool, bars B1 and B3 above, and the rows of the light's own that would have to hold are those that read
+ the fill on Vince's downward faces: world.vince.left-balance, world.vince.face-lift, world.vince.cheek-redness, world.head.forehead-collateral
+ (by name, from rg; what each holds I have not read whole tonight: UNKNOWN).
+
+LINE 9 is not the light's: it counts the head's own triangles at the laugh; no way of this draw touches it. It stays with the form (B6024 (2)(a)).
