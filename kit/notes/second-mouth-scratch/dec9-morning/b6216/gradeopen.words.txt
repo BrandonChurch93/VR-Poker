@@ -1,0 +1,17 @@
+gradeopen, WORDS AND FORECAST, written 6:34:34 AM MT Dec 11 (clock read), before the run. B6216 (2): a read in memory, no draw.
+WHAT: by the light file's own formula (src/world/lights.ts at bcbbbe7c, read, no line changed), how far Donnie's skin grade is let
+ through at the rest place of the skin in: the lip's top band and the lip's box of rows 7 and 8 (the peak's picture), and row 15's
+ two corner boxes (the hold's picture). Counts at shut, part open, whole open, and the mean. Head file: /tmp/s113/base.film.glb.
+ HOW I READ B6216 (2): "the upper lip's top band" I take as the lip's top band of rows 7 and 8, which lies on the lower lip.
+THE MODEL, which is mine and not measured: the head has 12,499 points, too few to stand one in each px, so its triangles are sampled
+ finer than a px; the samples are posed by the test's own shapes and seen flat from the front with no perspective; they are laid on
+ the picture by the two lip corners the hold's own lines print (scale, roll, place); for the peak, by the middle of the corners and
+ the lip's top the log prints. A sample counts as seen if it is within 0.6 mm of the nearest in its px.
+THE CHECKS, seen first: (1) the loop's two ends by the test's own rule are the points the log names, 1705 and 2342, or nothing is
+ said. (2) in each corner box my laying's count of skin px against the log's 22 and 33 of 60. (3) the corners at the peak against the
+ opening's 166 px. (4) the 7 middle columns from the lip's top down: the log says all 406 px skin.
+FORECAST: check 2 within 8 px each; check 3 within 8 in 100; check 4 at least 380 of 406.
+ The band: most samples part open, mean open 0.2 to 0.6. The box: its mean higher than the band's by 0.1 to 0.4.
+ The corner boxes: mean open 0.6 to 1.0.
+IF a check misses its forecast, the laying is not to be leaned on for that picture, and that is said first.
+NO BAR. Nothing made, drawn or changed. The draw of B6216 (3) prints the same by px and is the judge of this model.
