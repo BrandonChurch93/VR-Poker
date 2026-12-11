@@ -132,3 +132,49 @@ the arm's lane are stand-ins; whether a hand at (-75, -460) clears his money is 
 
 The paper shows a place that meets the bars on every seed read, so the one build B6019 (3) allows is made:
 line 95's point alone, on scratch off this branch, the table's tests whole before and after, red first.
+
+## The one build (B6019 (3)), read Dec 10, 2026, 8:50 to 9:12 PM MT. Named, offered and laid to no one.
+
+All numbers MEASURED on this machine unless marked. Headset: UNKNOWN against every one.
+
+- The row, red first: tests/table.keysplace.test.ts, commit b80a37eda3561632253bf41764e2031665ba4fc0, a file of
+  its own, seeds 3 and 7. On the lay it is red, 2 of 2, on K-A: 8.1 mm (seed 3) and 8.4 mm (seed 7) against 60.
+  One slip of mine in the row before it was committed: it looked for the kept place on the tick keys_lost is
+  shown; the table reads a happening on the step after, so the place is kept one tick later (101,162 and 72,516).
+  The row's K-F now says "no later than the tick after". No bar's number was changed.
+- The build: 7ed25e2f6b31c9922c2bebc44bd0feb8e4982fbb, src/scenes/table/keysend.ts alone (17 lines in, 4 out):
+  line 95's point is now 399 mm before the dealer's seat's middle and 75 mm to his right ((-75, -460) for Sal);
+  the search and its 3 mm of room are as they were.
+- tsc 0. `new WeakMap` in src/scenes/table 4. Imports from src/shop 0.
+- The row on the build: 2 of 2 pass. The place kept is (-83.0, -459.5) on both seeds, 408.0 mm from his seat,
+  83.0 mm to his right: the search answers 8.0 mm off the point. Why it steps off a point that reads clear by
+  5.6 mm or more: UNKNOWN, not read. Every tick from the kept tick to the night's end (653 and 651 ticks):
+  money 114.8 and 113.9 mm; the line to his seat 160.3 and 159.5 mm; glass, ashtray or pot 227.7 mm (Sal's
+  glass); any other lying thing 8.4 mm (the deck); the felt's edge 4.8 mm; the keys lie on the place, Sal's, at
+  the night's end.
+- tests/table.keysend on the build: 2 of 3 pass (K3, K4, K9 hold); WON seed 5 K2 is red as on the lay
+  (53,613 against 53,609), the lay's own.
+- The table's group, before on bafb9403 (8:38:38 to 8:50:17 PM): 86 files, 1,050 rows, 1,048 pass, 1 expected
+  fail, 1 red (tests/table.keysend WON seed 5 K2). After on 7ed25e2f (8:54:50 to 9:06:39 PM, read beside light
+  file reads): 87 files, 1,052 rows, 1,050 pass, 1 expected fail, 1 red, the same one. The one file and two
+  rows more are the new row's.
+- A probe of the new rule on eight seeds (1987, 2, 3, 7, 11, 12, 13, 14), the keys read as nobody's, asked at
+  keys_lost and every 2,000 ticks: 281 asks, an answer on every one. 280 answer (-83.0, -459.5). At keys_lost
+  on the six lost nights the keys' outline is clear of money by 114.8 (3), 113.9 (7), 61.4 (11), 61.4 (12),
+  118.1 (13) and 121.7 mm (14); the nearest on 11 and 12 is roll.Sal.0. The place by two roads on seeds 3 and
+  7 (the row reads what the build kept; the probe asks the search itself): the same. The distances are one
+  reckoning, the table's own, read twice.
+- NOT MET, numbers only: 1 ask of 281, seed 14, tick 6,000, an as-if ask (the keys are lost there at tick
+  29,430): the answer is (-119.9, -450.1), 46.0 mm off the point, 36.8 mm from roll.Sal.0 against 60, the line
+  to his seat 82.1 mm. On that tick card.10 and card.19, on their way to the discards, lie 0.0 mm from the keys'
+  outline at the usual answer and card.39 2.0 mm; ten ticks before and after the answer is the usual one.
+- Thin, by name: the felt's edge 4.8 mm and the deck 8.4 mm (bars 3 mm); money 61.4 mm on seeds 11 and 12
+  (bar 60).
+- What stands in the way of a rule that holds on every ask: the usual answer lies in the way the gathered
+  cards take before the dealer, and the table's search has one room for every kind of thing (3 mm), so when a
+  card passes it steps to the nearest free place whatever money stands by. No second build is made: B6019 (3)
+  allows one.
+- NOT READ: every tick of the lost nights 11, 12, 13 and 14 (the row names 3 and 7); whether a thing on a way
+  crosses the keys once they lie there (the row reads lying things); the dealer's own giver's "take the keys"
+  to the new place beyond tests/table.keysend's seed 3; the browser files; whether a hand at the new place
+  stands clear of his money, which is Sal's scene's rows' to say.
