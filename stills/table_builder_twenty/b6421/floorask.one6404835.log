@@ -1,0 +1,29 @@
+HEAD e6404835724c1bbcf7d33484a4afe7405f978216 changes before the probe was laid: 0
+START 12:28:04 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_floorask.test.ts > zz floorask > counts
+ZZF tables 60; orders 18; kinds on the first table: glass 4, whiskey_bottle 1, keys 1, ashtray 1, lighter 1, die 2, cigar_box 1, cigar_cutter 1, matchbook 1, peanut_bowl 1, beer_case 1, bottle_opener 1, cap 3, house_card 1, ranking_card 1, card 52, stack 60, roll 4
+ZZF TODAY (orderChoice): by the floor 61 of 1080 (boombox 60, camera 1); the probe's one-place road gives the same choice on 1080 of 1080
+ZZF ASK 0 mm: by the floor 61 of 1080 (boombox 60, camera 1); on the felt but at another place than today 0 (none); today's place short of the ask 0, nearest thing: none
+ZZF ASK 2 mm: by the floor 61 of 1080 (boombox 60, camera 1); on the felt but at another place than today 0 (none); today's place short of the ask 0, nearest thing: none
+ZZF ASK 10 mm: by the floor 154 of 1080 (camera 60, boombox 60, peanuts 17, extinguisher 17); on the felt but at another place than today 1 (clippers 1); today's place short of the ask 94, nearest thing: dice 70, whiskey_bottle 24
+ZZF ASK 14 mm: by the floor 214 of 1080 (camera 60, boombox 60, bottle_rocket 60, peanuts 17, extinguisher 17); on the felt but at another place than today 44 (flare 43, clippers 1); today's place short of the ask 197, nearest thing: dice 70, whiskey_bottle 67, glass 60
+ZZF ASK 24 mm: by the floor 307 of 1080 (peanuts 60, camera 60, boombox 60, bottle_rocket 60, extinguisher 60, firecrackers 7); on the felt but at another place than today 44 (flare 43, clippers 1); today's place short of the ask 290, nearest thing: dice 156, whiskey_bottle 74, glass 60
+ZZF ASK 33 mm: by the floor 513 of 1080 (peanuts 60, camera 60, boombox 60, flare 60, firecrackers 60, bottle_rocket 60, extinguisher 60, clippers 60, quarters 33); on the felt but at another place than today 27 (quarters 27); today's place short of the ask 479, nearest thing: dice 215, whiskey_bottle 187, glass 77
+ZZF ASK 38 mm: by the floor 633 of 1080 (whiskey_bottle 60, peanuts 60, darts 60, camera 60, boombox 60, flare 60, firecrackers 60, bottle_rocket 60, extinguisher 60, clippers 60, quarters 33); on the felt but at another place than today 27 (quarters 27); today's place short of the ask 599, nearest thing: dice 275, whiskey_bottle 247, glass 77
+ZZF ASK 50 mm: by the floor 759 of 1080 (whiskey_bottle 60, glass 60, peanuts 60, darts 60, camera 60, boombox 60, flare 60, firecrackers 60, bottle_rocket 60, extinguisher 60, clippers 60, ball 33, quarters 33, tonic 33); on the felt but at another place than today 81 (ball 27, quarters 27, tonic 27); today's place short of the ask 779, nearest thing: whiskey_bottle 367, dice 335, glass 77
+ZZF nights built in 8835 ms, counted in 2999 ms. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_floorask.test.ts (1 test) 2994ms
+     ✓ counts  2991ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:28:05
+   Duration  14.85s (transform 2.21s, setup 0ms, import 11.67s, tests 2.99s, environment 0ms)
+
+EXIT 0 END 12:28:20 PM disk 2138 MB
+Headset: UNKNOWN
+after: status 0

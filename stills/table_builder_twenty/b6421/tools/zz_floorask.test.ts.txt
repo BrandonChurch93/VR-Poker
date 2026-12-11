@@ -1,0 +1,78 @@
+// zz_floorask (table_builder_twenty; the lead's B6421 (3); forecast pushed first). A READ: copied into tests/, run
+// once, deleted. landing.ts and bought.ts are not changed; no src line is. It counts the orders that would go by the
+// floor if a listed place were passed over when a hand has no room at it on that tick, over the kept played nights
+// (tests/table.helpers.ts PLAYED_NIGHTS: night.later, seeds 1 to 10, six ticks each: 60 tables).
+// THE ASK HERE IS MADE UP FOR THE COUNT: a place passes if `firstClear` takes it today AND the thing's outline at
+// rest is G mm or more from the outline of every thing on the table that is not a card. G is tried at several
+// numbers; which G a hand needs is the hands' builder's to say, not read here. It calls no bar MET.
+import { describe, expect, it } from "vitest";
+import type { Thing } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+import { BOUGHT, TABLE, firstClear, footprintOf, gapBetween, hasKind, orderChoice, orderKind, servePlacesOf, serveSide, serveStart, shapeAt, type Flat } from "../src/scenes/table";
+import { PLAYED_NIGHTS } from "./table.helpers";
+
+const ITEMS = Object.keys(BOUGHT);
+const GS = [0, 2, 10, 14, 24, 33, 38, 50];
+const started = performance.now();
+const tables: { name: string; list: Thing[] }[] = [];
+for (const seed of PLAYED_NIGHTS.seeds) {
+  const night = startNight({ preset: PLAYED_NIGHTS.preset, seed, autoplay: PLAYED_NIGHTS.autoplay, script: [] });
+  let at = 0;
+  for (const tick of PLAYED_NIGHTS.looks) {
+    night.engine.step(tick - at);
+    at = tick;
+    tables.push({ name: `seed ${seed}, tick ${tick}`, list: structuredClone(night.engine.world.things.list) });
+  }
+}
+const built = performance.now();
+
+describe("zz floorask", () => {
+  it("counts", { timeout: 29_000 }, () => {
+    const kinds: Record<string, number> = {};
+    for (const t of tables[0].list) if (t) kinds[t.kind] = (kinds[t.kind] ?? 0) + 1;
+    console.log(`ZZF tables ${tables.length}; orders ${ITEMS.length}; kinds on the first table: ${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(", ")}`);
+    const floor: Record<number, Record<string, number>> = {};
+    const down: Record<number, Record<string, number>> = {};
+    const leastBlock: Record<number, Record<string, number>> = {};
+    for (const g of GS) { floor[g] = {}; down[g] = {}; leastBlock[g] = {}; }
+    let todayFloor = 0, sameAsToday = 0, cells = 0;
+    const todayByItem: Record<string, number> = {};
+    for (const { list } of tables) {
+      const others = list.filter((t) => t && hasKind(t.kind) && t.kind !== "card" && t.where === "table" && t.heldBy === null && Math.sqrt(t.p[0] * t.p[0] + t.p[2] * t.p[2]) <= TABLE.radius + 0.2).map((t) => ({ id: t.id, poly: footprintOf(t) }));
+      for (const item of ITEMS) {
+        const kind = orderKind(item);
+        if (!kind) continue;
+        cells++;
+        const from = (at: Flat) => serveStart(kind, serveSide(at[0]));
+        const places = servePlacesOf(item);
+        const today = orderChoice(list, item)!;
+        const felt = today.landing.on === "felt";
+        if (!felt) { todayFloor++; todayByItem[item] = (todayByItem[item] ?? 0) + 1; }
+        const rows = places.map((p) => {
+          const one = firstClear(list, kind, [p], from).landing;
+          if (!one) return { pass: false, gap: -1, by: "" };
+          const shape = shapeAt(kind, p.at[0], p.at[1], p.yaw);
+          let gap = Infinity, by = "nothing";
+          for (const o of others) { const d = gapBetween(shape, o.poly); if (d < gap) { gap = d; by = o.id; } }
+          return { pass: true, gap: gap * 1000, by };
+        });
+        const firstToday = rows.findIndex((r) => r.pass);
+        if ((firstToday >= 0) === felt && (firstToday < 0 || firstToday + 1 === today.tried)) sameAsToday++;
+        for (const g of GS) {
+          const i = rows.findIndex((r) => r.pass && r.gap >= g);
+          if (i < 0) floor[g][item] = (floor[g][item] ?? 0) + 1;
+          else if (i !== firstToday) down[g][item] = (down[g][item] ?? 0) + 1;
+          if (firstToday >= 0 && rows[firstToday].gap < g) { const name = rows[firstToday].by.replace(/\.\d+$/, "").replace(/\.(You|Sal|Vince|Donnie)$/, ""); leastBlock[g][name] = (leastBlock[g][name] ?? 0) + 1; }
+        }
+      }
+    }
+    const sum = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);
+    const show = (r: Record<string, number>) => Object.entries(r).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(", ") || "none";
+    console.log(`ZZF TODAY (orderChoice): by the floor ${todayFloor} of ${cells} (${show(todayByItem)}); the probe's one-place road gives the same choice on ${sameAsToday} of ${cells}`);
+    for (const g of GS) {
+      console.log(`ZZF ASK ${g} mm: by the floor ${sum(floor[g])} of ${cells} (${show(floor[g])}); on the felt but at another place than today ${sum(down[g])} (${show(down[g])}); today's place short of the ask ${sum(leastBlock[g])}, nearest thing: ${show(leastBlock[g])}`);
+    }
+    console.log(`ZZF nights built in ${Math.round(built - started)} ms, counted in ${Math.round(performance.now() - built)} ms. Headset: UNKNOWN.`);
+    expect(tables.length).toBe(60);
+  });
+});
