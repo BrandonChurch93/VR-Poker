@@ -823,3 +823,44 @@ mouth built. Forecast:
 - M4: so, as far as a count along z can say, his file holds no
   second pair of surfaces behind the lips: no inside of its own.
 What the count cannot say is written in the reader's header.
+
+## No. 19: the read (4:35 PM MT), MEASURED by file. M1 to M4 held
+
+Reader his_file_surfaces_crossed_along_z_in_boxes.py at
+db231654e, committed before its run; record b6437/b6487_no19_
+his_file_surfaces_crossed_along_z_the_lips_box_and_a_box_above_
+the_eyes.json. Brandon's file dbde8338 (2,547,792 points,
+4,995,584 triangles), only read, placed by his_surface.py and
+cut.json unchanged; lines along z every 1 mm. Not read against
+his records: none of his counts it (sought by name).
+
+| box (mm, head's frame) | lines | cross twice | cross 4 times | other counts |
+|---|---|---|---|---|
+| the lips' box (-45,-110 to 45,-70) | 3,600 | 3,589 (99.69 %) | 11 (0.31 %) | 0 |
+| a box above the eyes (-30,25 to 30,55) | 1,800 | 1,772 (98.44 %) | 28 (1.56 %) | 0 |
+
+- M1 held (99.69 %). M2 held (0.31 %). M3 held (98.44 %).
+- the 11 lines of the lips' box that cross 4 times: their second
+  crossing lies 254.31 to 267.25 mm BEHIND the foremost (the
+  median 257.32): at the file's back, not behind the lips.
+- above the eyes the 28 lines' second crossing lies 0.79 mm to
+  272.02 mm behind the foremost, the median 2.78: a thin layer at
+  the front there. What it is the count cannot say.
+- M4 held, and more narrowly than forecast: on no line of the
+  lips' box does his file hold a second surface within 254 mm
+  behind the foremost. By this count Brandon's file holds no
+  mouth's inside of its own behind the lips.
+Limits: lines along z alone, every 1 mm; a surface thinner than
+the step, or one seen only from another side, the count misses;
+his lips are closed in the file as placed (STATED by his fit's
+steps, which build the opening). It moves no rule: "build
+nothing in the mouth" stands; nothing is built or offered.
+No. 19's cell changes from "UNKNOWN; a reader could say, none
+is made" to: answered by file by a count along z.
+SET RIGHT in the table of the 21 above (4:30 PM): No. 19 now
+stands "answered by a record or by file"; No. 17 stays "in
+part" (the widest speech's face first, the pitch second; which
+shape of that face is not parted). By tool the counts become:
+answered 8; in part 8; the lead's or his 3; a read not run 1
+(No. 21); no record could hold 1; in all 21.
+Forecasts in all: 155 cells, 48 not held, 2 not judged.

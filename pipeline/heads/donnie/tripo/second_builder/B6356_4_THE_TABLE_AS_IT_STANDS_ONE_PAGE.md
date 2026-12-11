@@ -371,6 +371,17 @@ points to a block at its foot. Nothing is built.
     lead's or his, 2 take a read not made, 1 no record could
     hold. Forecasts 147 cells, 46 not held, 2 not judged.
 
+72. Added 4:35 PM MT: (a) what the rough's shapes lost at 9e58ce90f, his
+    own record read by key: 38 shapes with a point or more,
+    10,573 points, the most 377 (mouthFunnel), mean turns of the
+    five largest 29 to 41 degrees; L2 and L4 fell. No reason is
+    drawn from it; why is the lead's (B6580 (3)). (b) No. 19 by
+    file: Brandon's file, only read, lines along z every 1 mm:
+    3,589 of 3,600 lines of the lips' box cross his surface
+    twice; the other 11 cross a second time 254 mm or more
+    behind: no inside of its own behind the lips, by that count.
+    Forecasts 155 cells, 48 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

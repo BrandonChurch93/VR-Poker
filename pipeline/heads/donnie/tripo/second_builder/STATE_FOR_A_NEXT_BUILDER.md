@@ -1997,3 +1997,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   cells, 46 not held. chin_before_the_body_on_the_page.json:
   rough cells his, film cells his numbers re-read by me.
   Next mail 4:49 PM; B6580 (3) is the lead's; nothing built.
+- 4:35 PM MT Dec 11: read by key, his record at 9e58ce90f (reader
+  69836fdd6): what the rough's shapes lost. No. 19 read by file
+  (reader db231654e): Brandon's file holds no second surface
+  within 254 mm behind the lips' foremost, by a count along z.
+  Of the 21 UNKNOWN lines: 8 answered, 8 in part, 3 the lead's
+  or his, 1 a read not run (21), 1 no record could hold.
+  Forecasts 155 cells, 48 not held. Next mail 4:49 PM.

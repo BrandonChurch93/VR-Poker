@@ -1,0 +1,105 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/his_file_surfaces_crossed_along_z_in_boxes.py",
+ "his": {
+  "file": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "points": 2547792,
+  "triangles": 4995584,
+  "placedBy": {
+   "mmAUnit": 529.262,
+   "rollDeg": -0.089,
+   "yawDeg": -0.041,
+   "originInTheFilesUnits": [
+    -0.0012,
+    0.51888,
+    0.2155
+   ],
+   "irisFrontMm": 6.0
+  }
+ },
+ "stepMm": 1.0,
+ "hisBoundsMm": [
+  [
+   -263.5,
+   -274.7,
+   -274.1
+  ],
+  [
+   265.8,
+   176.7,
+   57.9
+  ]
+ ],
+ "boxes": {
+  "the lips box": {
+   "boxMm": [
+    -45.0,
+    -110.0,
+    45.0,
+    -70.0
+   ],
+   "lines": 3600,
+   "trianglesNearTheBox": 87058,
+   "linesByCrossings": {
+    "0": 0,
+    "1": 0,
+    "2": 3589,
+    "3": 0,
+    "4": 11,
+    "5 or more": 0
+   },
+   "shareCrossedTwice": 0.9969,
+   "linesWith4OrMore": 11,
+   "share4OrMore": 0.0031,
+   "mmBehindTheForemostOfTheSecondCrossingQuartiles": [
+    254.31,
+    257.2,
+    257.32,
+    259.69,
+    267.25
+   ],
+   "mmBehindTheForemostOfTheThirdCrossingQuartiles": [
+    255.33,
+    258.07,
+    258.29,
+    260.36,
+    267.6
+   ]
+  },
+  "a box above the eyes": {
+   "boxMm": [
+    -30.0,
+    25.0,
+    30.0,
+    55.0
+   ],
+   "lines": 1800,
+   "trianglesNearTheBox": 34176,
+   "linesByCrossings": {
+    "0": 0,
+    "1": 0,
+    "2": 1772,
+    "3": 0,
+    "4": 28,
+    "5 or more": 0
+   },
+   "shareCrossedTwice": 0.9844,
+   "linesWith4OrMore": 28,
+   "share4OrMore": 0.0156,
+   "mmBehindTheForemostOfTheSecondCrossingQuartiles": [
+    0.79,
+    1.89,
+    2.78,
+    4.38,
+    272.02
+   ],
+   "mmBehindTheForemostOfTheThirdCrossingQuartiles": [
+    2.32,
+    3.78,
+    4.51,
+    5.09,
+    273.07
+   ]
+  }
+ }
+}
