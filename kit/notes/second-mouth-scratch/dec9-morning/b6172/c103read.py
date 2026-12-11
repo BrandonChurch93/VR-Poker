@@ -33,7 +33,7 @@ cuts = [x for x in log if x.startswith('[mouthpage SCRATCH c103] film')]
 if not hold or not cuts:
     print('no c103 print in this log: hold lines %d, cut lines %d' % (len(hold), len(cuts))); sys.exit(0)
 print(cuts[0])
-line_part, box_part = hold[0].split(' || ')
+parts_of_line = hold[0].split(' || '); line_part = parts_of_line[0]; box_part = parts_of_line[1] if len(parts_of_line) > 1 else ''
 def read(part, name):
     px = re.findall(r'(?:(right|left) )?(\d+),(\d+): parts (\d+) (\d+) (\d+); lit (\d+)', part)
     print('%s: %d px. x,y | parts | lit | the nearest sum\'s miss; splits that give it; skin samples least to most; samples of the mouth\'s piece least to most; one such split | the next nearest sum\'s miss' % (name, len(px)))
@@ -49,4 +49,5 @@ def read(part, name):
             ', '.join('%s %d' % (NAMES[j], e[5][j]) for j in range(8) if e[5][j]), best[1][0]))
     print('%s: skin 16 of 16 at %d of %d px; at least one sample of the mouth\'s piece in every split at %d' % (name, whole, len(px), some))
 read(line_part, "the hold's line")
-read(box_part, "the corner boxes' px read as skin")
+if box_part: read(box_part, "the corner boxes' px read as skin")
+else: print("the corner boxes' px are not in this print (B6188 (3) names the line's px only)")

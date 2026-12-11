@@ -1,25 +1,38 @@
-c103, WORDS AND FORECAST, written 5:37:54 AM MT Dec 11 (clock read). ON PAPER. NOT OPENED. This draw runs only at the lead's word; B6172 (6)
-gave one draw and c102 used it.
-WHAT IT WOULD BE: the one px-by-px film draw as c102 (the base film /tmp/s113/base.film.glb, the laid copy in /tmp/lay, one process,
-  about 630 to 659 s, about 146 MB of disk at its lowest; c102's lowest disk 3,187 MB). The laid copy is c102's with print lines added
-  by c103.build.py: lists, pushes, fields and console.logs only. No rule, bar, cut or count of the test changes. The test file is not
-  opened for writing. Nothing is made; no knob is stepped; nothing is placed.
-WHAT IT WOULD PRINT, no bar:
-  (i) the hold: for each px of row 16's line (7 on the base film) and each px of row 15's two boxes that the test's code reads as
-      skin (22 and 33 on the base film), the three channels of the parts' picture and Lum as lit.
-  (ii) the peak: the outline's columns, band heights and band lights at the cut of 127 and at 194 of the flat white picture
-      (194.3 is half a px of tooth by c102ladder2.out), side by side.
-HOW IT WOULD BE READ: python3 /tmp/l99/c103read.py <log>: the split of 16 samples among the eight flat colours nearest each px, with
-  how many splits give that sum and the least and most samples of skin and of the mouth's piece among them. With three channels and
-  no outline Lum a sum can be given by more than one split; the tool prints that as it is.
-THE CHECKS, seen first: (1) the 16 rows print as c102's did: 8 failed, 8 passed, 0 differ; if a row differs, I say so first and lean
-  on nothing. (2) flat white through the grade prints 239 219 219 within 1. (3) the line at cut 127 prints 132 columns, x 774 to 905,
-  2,379 px, as the base print did.
+c103, WORDS AND FORECAST, written anew 5:47:51 AM MT Dec 11 (clock read), before the run. OPENED BY THE LEAD'S WORD: B6188 (3), 5:44 AM MT:
+"the one draw may run once, printing both things ... with no bar ... One process. It starts only if free disk reads 3,250 MB or over,
+and you stop it if free disk reads under 3,050 MB. No test is changed and no row's colour is changed by it."
+CHANGED SINCE THE FIRST WORDS (pushed 5:37:57 AM MT), said first:
+  - the corner boxes' px are NOT printed: B6188 (3) names the line's px only. My forecast F2 on them falls away, not tried.
+  - the outline at the two cuts is printed column by column too (x, top, end, the sum of Lum as lit, dark px over the top, px outside
+    his head's draws, px over the cut), so that B6188 (4)'s page can be reckoned at rest for each of the nine rows.
+  - the runner is t17_chain.sh: t16_chain.sh with two numbers changed, start at 3,250 MB or over, stop under 3,050 MB.
+WHAT IT IS: the one px-by-px film draw as c102: the base film /tmp/s113/base.film.glb on bcbbbe7c, the laid copy in /tmp/lay, one
+  process. The laid copy is c102's with 6 lines added and 1 swapped by c103.build.py (c103.copy.diff): lists, pushes, fields and
+  console.logs only. No rule, bar, cut or count of the test changes. The test file is not opened for writing. Nothing is made; no knob
+  is stepped; nothing is placed.
+AT 194, WHAT A COLUMN IS: the px of the test's own column run (the row's piece at 127) that stand over Lum 194 of the flat white
+  picture, from the first of them down while they hang together. The piece is not sought anew at 194. 194.3 is half a px of tooth.
+HOW IT IS READ, at rest: python3 /tmp/l99/c103read.py <log> (the hold's line px, split among the eight flat colours);
+  python3 /tmp/l99/c103rows.py <log> (the nine rows at each cut by the test's own sums).
+THE CHECKS, seen first:
+  C1 the 16 rows print as c102's did: 8 failed, 8 passed, 0 differ. If one differs I say so first and lean on nothing.
+  C2 flat white through the grade prints 239 219 219 within 1.
+  C3 c103rows.py at the cut of 127 must give, from the columns, the very numbers the log's own rows printed, for all nine rows. If one
+     differs, the 194 numbers are not leaned on. MEASURED before the run: its sums for the edge give c102's own print from c102's
+     own line of columns (python3 /tmp/l99/c103rows.py /tmp/l99/page_c102.film.log edge: EDGE CHECK HOLDS).
 FORECAST, before any print:
   F1 the hold's line: 7 px; at least 1 of the 7 holds a sample that is not skin. If all 7 are skin 16 of 16, row 16's green stands by
-     number and my doubt of Mail 439 falls.
-  F2 the boxes' 55 px read as skin: at least 5 hold a sample of the mouth's piece in every split.
-  F3 the cuts: 132 columns at 127 and 130 at 194 (x 775 to 904); 150 to 320 px fewer at 194; each band's height 0.8 to 2.0 px lower;
-     the left and right sixths over the middle third move by under 0.03 from 0.756 and 0.805; each band's light 2 to 12 Lum higher.
+     number and my doubt falls.
+  F3 the outline: 132 columns at 127 and 130 at 194 (x 775 to 904); 150 to 320 px fewer at 194; each band 0.8 to 2.0 px lower.
+  F5 the nine rows at 194:
+     row 1: 5 to 30 px, under the 33 of 127; fails its bar at either cut: keeps.
+     row 3: left 0.83 to 0.87, right 0.70 to 0.75. More likely than not it does NOT keep: one side over its bar (0.84, 0.72).
+     row 4: level run 10 to 16 px. Keeps (14 or under).
+     row 5: within 0.03 of 0.756 and 0.805. Fails at either cut: keeps.
+     row 6: left 0.74 to 0.80, right 0.61 to 0.70. Keeps.
+     row 9: within 0.04 of 0.712 and 0.805. Fails at either cut: keeps.
+     row 10: 5 to 8 low points. Keeps.
+     row 11: 0 steps and 0 points. Keeps.
+     row 14: 0 px. Keeps.
   F4 time 630 to 665 s; lowest disk 3,180 to 3,195 MB; memory peak under 200 MB.
-WHAT IT CANNOT SAY: which rule is right; what the copy would read by either cut; why any px is dark. It moves no row.
+WHAT IT CANNOT SAY: which cut is right; what the copy would read by either cut; why any px is dark. It moves no row and no bar.
