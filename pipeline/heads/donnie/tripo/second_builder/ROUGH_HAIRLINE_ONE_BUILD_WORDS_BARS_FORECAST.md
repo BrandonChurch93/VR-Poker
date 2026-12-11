@@ -850,3 +850,34 @@ f. Cost under 300 s; 0 MB on /; under 1 MB on /dev/shm.
 WHAT IT WOULD MEAN, said before the read: if a. to d. hold, the near-black px are the hair's dark paint drawn dark, and
 the px that x5 adds are where its moved rows carry that paint over lighter paint. That is a line of the files; whether a
 reader sees it at 1x stays UNKNOWN. The rough hairline stays NOT MET by name; x5 stays on scratch, offered to no one.
+
+## 8:34 AM MT, Dec 11: job 1267 READ: what the near-black px are, as far as the files say it (910 s; disk 2,704 MB before and after)
+THIS READ RAN WITH ITS NECK STEP AND THE JOIN'S FIT LEFT OUT. MEASURED from commit 07eff382c with 0 files differing
+(qh4/x5_rest_near_black_by_the_heads_triangles.{gl,ss}.{26.3,13.3}.json; the job's log holds the tool's whole print). A read on
+a scratch file: it calls nothing MET and places nothing. It does not draw; it reads no cone, strength, shadow map or tone curve.
+MISSES FIRST:
+- f. COST: 910 s; I wrote under 300 s (145 s a read at 26.3, about 310 s a read at 13.3).
+- b. "The px that are not near black and meet the head: paint of mean Lum over 100": MISSED at 26.3 (82.2 and 82.1 on gl,
+  82.2 and 82.2 on ss); held at 13.3 (111.5; 111.4; 111.5; 111.5). At 26.3 gl the paint of Lum under 64 lies at 25,821 px
+  of the standing still that are NOT near black, beside the 4,466 that are. SO MY "WHAT IT WOULD MEAN" DOES NOT HOLD AS
+  WRITTEN: dark paint alone does not make a px near black; the light on the place does, and this tool cannot read the light.
+HELD:
+- a. Every near-black px meets the head draw (no line without a triangle: 0 of them); paint of Lum under 64 at 4,466 of
+  4,469 (standing) and 4,504 of 4,507 (x5) at 26.3 gl; 4,529 of 4,531 and 4,569 of 4,571 on ss; 9,892 of 9,917 and 9,979
+  of 10,004 at 13.3 gl; 9,960 of 9,984 and 10,045 of 10,069 on ss. Paint near black itself: 0 in every read. Mean Lum of
+  the paint there 44.4 (26.3) and 43.7 (13.3) on both heads.
+- c. Of the px that differ, those that meet a triangle with a moved corner in one file or the other: 5,963 of 6,072;
+  5,732 of 5,841; 11,745 of 11,885; 11,506 of 11,643 (over 98% each, my divisions). NOT explained by this read: 109; 109;
+  140; 137 px that differ and meet no moved triangle (of them over 8: 18; 20; 43; 48).
+- d. The px near black on x5 alone: 125; 129; 209; 216, each at paint of Lum under 64 on x5 (all of them). The same px on
+  the standing rough: Lum under 64 at 112; 115; 129; 134, mean Lum 55.9; 55.8; 83.3; 82.9 against 44.4; 44.3; 43.0; 43.2.
+  So at 13; 14; 80; 82 of them (my subtractions) x5 carries dark paint where the standing rough shows lighter paint; at
+  the others both files meet dark paint and the px is near black on x5 alone.
+- e. Rows whose place differs between the two files: 32.
+BESIDE, counted and not forecast: the head stands between the place met and the lamp (the one shadow-casting light of the
+record) at 1,806 of 4,469 near-black px and at 6,585 of 37,487 other px of the head (26.3 gl, standing): 40% and 18% by
+my divisions. A line of the file's shape, not of the px's colour.
+WHAT IS KNOWN NOW AND WHAT IS NOT: the near-black px are on the head draw, at the hair's dark paint (not at black paint,
+not the room behind, not the mouth's or the eyes' draws). Why those px of the dark paint are near black and the other
+25,821 are not: the light's; UNKNOWN to this tool. x5's 38 more near-black px at 26.3 gl (my subtraction) lie where its
+32 moved rows are met. Whether a reader sees it at 1x stays UNKNOWN. The rough hairline stays NOT MET by name.

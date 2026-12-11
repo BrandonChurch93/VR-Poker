@@ -1,0 +1,380 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/near_black_px_of_a_still_by_the_heads_triangles.py",
+ "toolSha256": "bc523b4ec2c4c17acde8e3bfa97748f0ef7628edd133b7dc0e7327a617445f8f",
+ "says": "Dec 11, job 1267: job 1261's stills at rest from the seat, 26.3, ss: A the standing rough 0ede6f9a, B the x5 scratch rough a8b7eb27, UNFITTED (the neck step and the fit left out); inside the box of job 1261's near-black read; a read on a scratch file",
+ "box": [
+  688,
+  150,
+  954,
+  313
+ ],
+ "nearBlackIsEveryChannelNotOver": 8,
+ "whatItIsNot": "it does not draw; no cone, strength, shadow map or tone curve; the shapes the page had set at the still are left out (the head at rest)",
+ "checkout": {
+  "commit": "07eff382ca1cdac2d9d0e079597df235b6c9a5b1",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "stills": {
+  "standing": {
+   "still": {
+    "file": "hair.standing.rest.ss.26.3.png",
+    "sha256": "ac40ffbc6d9d4715c310690ee57e09f94ab179346158d4dda615b84d4dd4d78f"
+   },
+   "record": {
+    "file": "hair.standing.rest.ss.26.3.png.record.json",
+    "sha256": "4e8c310a516816f03013ecf51e0978f8c342c753d1bb76da06781e6bb3806697"
+   },
+   "head": {
+    "path": "/dev/shm/t/w7.rough.glb",
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+   },
+   "draws": [
+    {
+     "name": "eyeball_L",
+     "drawnFromBothSides": true
+    },
+    {
+     "name": "eyeball_R",
+     "drawnFromBothSides": true
+    },
+    {
+     "name": "head",
+     "drawnFromBothSides": false
+    },
+    {
+     "name": "mouth",
+     "drawnFromBothSides": true
+    }
+   ],
+   "lightsWithAPlace": [
+    "world.light.man-top-sal",
+    "world.light.man-fill-sal",
+    "world.light.man-top-vince",
+    "world.light.man-fill-vince",
+    "world.light.man-top-donnie",
+    "world.light.man-fill-donnie",
+    "world.light.lamp",
+    "world.light.neon"
+   ],
+   "shadowCastingLights": [
+    "world.light.lamp"
+   ],
+   "trianglesNearTheBox": 1963,
+   "pxInTheBox": 43358,
+   "nearBlack": {
+    "px": 4531,
+    "noTriangleOfTheHeadFileOnTheLine": 0,
+    "meetTheHeadFile": 4531,
+    "byDraw": {
+     "head": 4531
+    },
+    "placeMetYUnder70mm": 27,
+    "placeMetY70To130mm": 4383,
+    "placeMetYOver130mm": 121,
+    "paintNearBlackItself": 0,
+    "paintMeanLum": 44.4,
+    "paintLumUnder32": 18,
+    "paintLumUnder64": 4529,
+    "normalTurnedFromTheCamera": 17,
+    "turnedFromEachLight": {
+     "world.light.man-top-sal": 3736,
+     "world.light.man-fill-sal": 61,
+     "world.light.man-top-vince": 1483,
+     "world.light.man-fill-vince": 1252,
+     "world.light.man-top-donnie": 2728,
+     "world.light.man-fill-donnie": 999,
+     "world.light.lamp": 1358,
+     "world.light.neon": 4435
+    },
+    "turnedFromAllTheLightsWithAPlace": 46,
+    "theHeadStandsBetweenThePlaceAndTheLight": {
+     "world.light.lamp": 1827
+    },
+    "turnedFromOrHiddenFromEveryShadowCastingLight": 2384
+   },
+   "notNearBlack": {
+    "px": 38827,
+    "noTriangleOfTheHeadFileOnTheLine": 1402,
+    "meetTheHeadFile": 37425,
+    "byDraw": {
+     "head": 37425
+    },
+    "placeMetYUnder70mm": 8499,
+    "placeMetY70To130mm": 21383,
+    "placeMetYOver130mm": 7543,
+    "paintNearBlackItself": 0,
+    "paintMeanLum": 82.2,
+    "paintLumUnder32": 2,
+    "paintLumUnder64": 25758,
+    "normalTurnedFromTheCamera": 88,
+    "turnedFromEachLight": {
+     "world.light.man-top-sal": 9581,
+     "world.light.man-fill-sal": 585,
+     "world.light.man-top-vince": 548,
+     "world.light.man-fill-vince": 4997,
+     "world.light.man-top-donnie": 6234,
+     "world.light.man-fill-donnie": 3713,
+     "world.light.lamp": 2574,
+     "world.light.neon": 34882
+    },
+    "turnedFromAllTheLightsWithAPlace": 36,
+    "theHeadStandsBetweenThePlaceAndTheLight": {
+     "world.light.lamp": 6564
+    },
+    "turnedFromOrHiddenFromEveryShadowCastingLight": 7007
+   }
+  },
+  "x5": {
+   "still": {
+    "file": "hair.x5.rest.ss.26.3.png",
+    "sha256": "b7342ffd71751d62bbeab10395cf9ec567927654827d7b6970b6ec29bbf321dd"
+   },
+   "record": {
+    "file": "hair.x5.rest.ss.26.3.png.record.json",
+    "sha256": "44952771652a29df1b3ce8a4fa4947dd808052172aa0f0ea23735201918c0cd8"
+   },
+   "head": {
+    "path": "/dev/shm/t/x5.rough.glb",
+    "sha256": "a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32884a"
+   },
+   "draws": [
+    {
+     "name": "eyeball_L",
+     "drawnFromBothSides": true
+    },
+    {
+     "name": "eyeball_R",
+     "drawnFromBothSides": true
+    },
+    {
+     "name": "head",
+     "drawnFromBothSides": false
+    },
+    {
+     "name": "mouth",
+     "drawnFromBothSides": true
+    }
+   ],
+   "lightsWithAPlace": [
+    "world.light.man-top-sal",
+    "world.light.man-fill-sal",
+    "world.light.man-top-vince",
+    "world.light.man-fill-vince",
+    "world.light.man-top-donnie",
+    "world.light.man-fill-donnie",
+    "world.light.lamp",
+    "world.light.neon"
+   ],
+   "shadowCastingLights": [
+    "world.light.lamp"
+   ],
+   "trianglesNearTheBox": 1963,
+   "pxInTheBox": 43358,
+   "nearBlack": {
+    "px": 4571,
+    "noTriangleOfTheHeadFileOnTheLine": 0,
+    "meetTheHeadFile": 4571,
+    "byDraw": {
+     "head": 4571
+    },
+    "placeMetYUnder70mm": 27,
+    "placeMetY70To130mm": 4432,
+    "placeMetYOver130mm": 112,
+    "paintNearBlackItself": 0,
+    "paintMeanLum": 44.4,
+    "paintLumUnder32": 18,
+    "paintLumUnder64": 4569,
+    "normalTurnedFromTheCamera": 16,
+    "turnedFromEachLight": {
+     "world.light.man-top-sal": 3766,
+     "world.light.man-fill-sal": 59,
+     "world.light.man-top-vince": 1498,
+     "world.light.man-fill-vince": 1254,
+     "world.light.man-top-donnie": 2765,
+     "world.light.man-fill-donnie": 1003,
+     "world.light.lamp": 1365,
+     "world.light.neon": 4475
+    },
+    "turnedFromAllTheLightsWithAPlace": 45,
+    "theHeadStandsBetweenThePlaceAndTheLight": {
+     "world.light.lamp": 1859
+    },
+    "turnedFromOrHiddenFromEveryShadowCastingLight": 2418
+   },
+   "notNearBlack": {
+    "px": 38787,
+    "noTriangleOfTheHeadFileOnTheLine": 1402,
+    "meetTheHeadFile": 37385,
+    "byDraw": {
+     "head": 37385
+    },
+    "placeMetYUnder70mm": 8508,
+    "placeMetY70To130mm": 21325,
+    "placeMetYOver130mm": 7552,
+    "paintNearBlackItself": 0,
+    "paintMeanLum": 82.2,
+    "paintLumUnder32": 2,
+    "paintLumUnder64": 25743,
+    "normalTurnedFromTheCamera": 90,
+    "turnedFromEachLight": {
+     "world.light.man-top-sal": 9562,
+     "world.light.man-fill-sal": 587,
+     "world.light.man-top-vince": 543,
+     "world.light.man-fill-vince": 4981,
+     "world.light.man-top-donnie": 6220,
+     "world.light.man-fill-donnie": 3695,
+     "world.light.lamp": 2560,
+     "world.light.neon": 34847
+    },
+    "turnedFromAllTheLightsWithAPlace": 35,
+    "theHeadStandsBetweenThePlaceAndTheLight": {
+     "world.light.lamp": 6563
+    },
+    "turnedFromOrHiddenFromEveryShadowCastingLight": 7007
+   }
+  }
+ },
+ "pairs": {
+  "rest": {
+   "a": "standing",
+   "b": "x5",
+   "rowsWhosePlaceDiffersBetweenTheFiles": 32,
+   "trianglesWithSuchACorner": 142,
+   "pxThatDiffer": 5841,
+   "ofThemMeetingATriangleWithAMovedCornerInAOrInB": 5732,
+   "ofThemNot": 109,
+   "pxThatDifferByOver8": 912,
+   "ofThemMeetingATriangleWithAMovedCorner": 892,
+   "ofThemNotMeetingOne": 20,
+   "pxMeetingATriangleWithAMovedCornerThatDoNotDiffer": 4083,
+   "nearBlackInBAlone": {
+    "asBReadsThem": {
+     "px": 129,
+     "noTriangleOfTheHeadFileOnTheLine": 0,
+     "meetTheHeadFile": 129,
+     "byDraw": {
+      "head": 129
+     },
+     "placeMetYUnder70mm": 0,
+     "placeMetY70To130mm": 122,
+     "placeMetYOver130mm": 7,
+     "paintNearBlackItself": 0,
+     "paintMeanLum": 44.3,
+     "paintLumUnder32": 0,
+     "paintLumUnder64": 129,
+     "normalTurnedFromTheCamera": 0,
+     "turnedFromEachLight": {
+      "world.light.man-top-sal": 78,
+      "world.light.man-fill-sal": 0,
+      "world.light.man-top-vince": 33,
+      "world.light.man-fill-vince": 6,
+      "world.light.man-top-donnie": 75,
+      "world.light.man-fill-donnie": 2,
+      "world.light.lamp": 15,
+      "world.light.neon": 127
+     },
+     "turnedFromAllTheLightsWithAPlace": 0,
+     "theHeadStandsBetweenThePlaceAndTheLight": {
+      "world.light.lamp": 79
+     },
+     "turnedFromOrHiddenFromEveryShadowCastingLight": 79
+    },
+    "asAReadsThem": {
+     "px": 129,
+     "noTriangleOfTheHeadFileOnTheLine": 0,
+     "meetTheHeadFile": 129,
+     "byDraw": {
+      "head": 129
+     },
+     "placeMetYUnder70mm": 0,
+     "placeMetY70To130mm": 122,
+     "placeMetYOver130mm": 7,
+     "paintNearBlackItself": 0,
+     "paintMeanLum": 55.8,
+     "paintLumUnder32": 0,
+     "paintLumUnder64": 115,
+     "normalTurnedFromTheCamera": 0,
+     "turnedFromEachLight": {
+      "world.light.man-top-sal": 75,
+      "world.light.man-fill-sal": 0,
+      "world.light.man-top-vince": 19,
+      "world.light.man-fill-vince": 20,
+      "world.light.man-top-donnie": 56,
+      "world.light.man-fill-donnie": 17,
+      "world.light.lamp": 22,
+      "world.light.neon": 127
+     },
+     "turnedFromAllTheLightsWithAPlace": 0,
+     "theHeadStandsBetweenThePlaceAndTheLight": {
+      "world.light.lamp": 76
+     },
+     "turnedFromOrHiddenFromEveryShadowCastingLight": 76
+    }
+   },
+   "nearBlackInAAlone": {
+    "asAReadsThem": {
+     "px": 89,
+     "noTriangleOfTheHeadFileOnTheLine": 0,
+     "meetTheHeadFile": 89,
+     "byDraw": {
+      "head": 89
+     },
+     "placeMetYUnder70mm": 0,
+     "placeMetY70To130mm": 72,
+     "placeMetYOver130mm": 17,
+     "paintNearBlackItself": 0,
+     "paintMeanLum": 45.9,
+     "paintLumUnder32": 0,
+     "paintLumUnder64": 89,
+     "normalTurnedFromTheCamera": 2,
+     "turnedFromEachLight": {
+      "world.light.man-top-sal": 48,
+      "world.light.man-fill-sal": 1,
+      "world.light.man-top-vince": 6,
+      "world.light.man-fill-vince": 4,
+      "world.light.man-top-donnie": 42,
+      "world.light.man-fill-donnie": 0,
+      "world.light.lamp": 1,
+      "world.light.neon": 87
+     },
+     "turnedFromAllTheLightsWithAPlace": 0,
+     "theHeadStandsBetweenThePlaceAndTheLight": {
+      "world.light.lamp": 51
+     },
+     "turnedFromOrHiddenFromEveryShadowCastingLight": 51
+    },
+    "asBReadsThem": {
+     "px": 89,
+     "noTriangleOfTheHeadFileOnTheLine": 0,
+     "meetTheHeadFile": 89,
+     "byDraw": {
+      "head": 89
+     },
+     "placeMetYUnder70mm": 0,
+     "placeMetY70To130mm": 72,
+     "placeMetYOver130mm": 17,
+     "paintNearBlackItself": 0,
+     "paintMeanLum": 45.9,
+     "paintLumUnder32": 0,
+     "paintLumUnder64": 89,
+     "normalTurnedFromTheCamera": 2,
+     "turnedFromEachLight": {
+      "world.light.man-top-sal": 48,
+      "world.light.man-fill-sal": 1,
+      "world.light.man-top-vince": 4,
+      "world.light.man-fill-vince": 3,
+      "world.light.man-top-donnie": 42,
+      "world.light.man-fill-donnie": 0,
+      "world.light.lamp": 2,
+      "world.light.neon": 87
+     },
+     "turnedFromAllTheLightsWithAPlace": 0,
+     "theHeadStandsBetweenThePlaceAndTheLight": {
+      "world.light.lamp": 52
+     },
+     "turnedFromOrHiddenFromEveryShadowCastingLight": 53
+    }
+   }
+  }
+ }
+}
