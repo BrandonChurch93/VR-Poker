@@ -226,3 +226,14 @@ The lines above are left as written; this block corrects them.
 - It is still the one trial of my own I forecast to turn the most
   rows; the next kind of my own with an open lever that I hold is
   smaller. Nothing of it is built.
+
+### The count above, by a committed tool (11:32 AM MT)
+
+MEASURED by `lower_lid_rows_which_bar_fails.py` (committed at
+f76bf8851 before its run; record
+`b6356/lower_lid_rows_which_bar_fails_standing_pair.json`), on
+the record of film ecafd11e and rough 0ede6f9a: rows 24; step and
+columns 17, columns alone 5, step alone 0, neither 2. Red by look:
+the three looks of one shape at 0.9, 11; the three mixes, 11.
+Furthest from his painted line 3.0 mm (film, held, eyeball_R), 20
+of 49 columns. The scratch line's count holds.
