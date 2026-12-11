@@ -1,0 +1,8 @@
+506a507
+>         const darkColsScratch: string[] = []; // SCRATCH c99, one print added, no rule changed
+521a523
+>           if (n) darkColsScratch.push(`x ${c.x}: ${n} px, y ${from - n} to ${from - 1}; the outline's run y ${c.top} to ${c.end}; ${from > c.end ? "no lit px in the outline's run" : `first lit px y ${from}`}; Lum top down ${Array.from({ length: n }, (_, k) => Math.round(lum(lamps, c.x, from - n + k))).join(" ")}`); // SCRATCH c99
+708a711
+>           darkColsScratch, // SCRATCH c99
+775a779
+>       console.log(`[mouthpage SCRATCH c99] ${tier} the dark over the tooth tops, column by column (${((r as unknown as { darkColsScratch?: string[] }).darkColsScratch ?? []).length} columns): ${((r as unknown as { darkColsScratch?: string[] }).darkColsScratch ?? []).join(" | ")}`);
