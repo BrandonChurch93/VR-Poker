@@ -24,3 +24,9 @@ Forecast for E:
    27, 11, 16 at the least); where the keys cut an action still going, or he idles, D's step 0 to 15 mm.
 6. Order of the drawings on the first tick: E, D, D2, A, A again; on nights 14 and 27 once more with A first. 15 runs, 13 to 40 s each;
    root 1,572 MB at the start; lows 1,555 or more.
+
+ADDED 3:05 PM MT, before one more run: a CONTROL of the drawing E. MEASURED on all twelve nights: A from E is 0.0 mm on the first tick. That is
+only worth its print if leaving the keys' thing out does take the keys' way out of the drawing. Control, nights 14 and 27, one run each
+(PL_CTRL=4): the men drawn on to the second whole step of the part (age 4), there E, then A, then A again. Forecast: at age 4 A stands 30 mm
+or more from E (A's step there is 74.5 and 82.4 mm, the reach begun); A again 0.000 mm from A. If A from E is 0.0 mm there too, E does not
+take the keys' way out and its 0.0 mm on the first tick says nothing; I say so.
