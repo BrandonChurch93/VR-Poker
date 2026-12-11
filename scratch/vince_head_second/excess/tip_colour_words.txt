@@ -29,3 +29,22 @@ WHAT WOULD COUNT (written before any line is read; no bar of the table, and it m
      read by this: UNKNOWN.
  Neither: said so; what gives the triple stays UNKNOWN.
  No word is said on how a still reads to the eye. The files are not mine; I mend nothing.
+
+SECOND FORM OF THESE WORDS, ADDED AFTER THE FIRST RUN WAS READ (8:07 PM MT), and said so: nothing above is changed. The first run's (A) says all
+ the files but src/core/headsetgrade.ts DIFFER; its (B) shows no differing line of the grade's numbers or the curve's (T1: NOT so, by the first
+ form's own lines). Then, by grep and sed on the export's src/world/lights.ts (text, outside the tool, and said here), I read a table
+ MEN_SKIN_GRADE with a line `grade: [0.38, 0.84, 1.11]` under `vince`, and a block named world.lights:headSkinGrade that multiplies the head's
+ own colour by that triple under a mask. By hand, BEFORE these words: 0.84 x 0.7913 / 0.38 = 1.749 and 1.11 x 0.5395 / 0.38 = 1.576 (the lamp's
+ colour made linear), beside addendum Y's 1.743 to 1.757 and 1.546 to 1.577. So what follows is no test written before its number; it puts the
+ lines and the sum into a print by a pushed tool:
+ (E) the export's src/world/lights.ts, whole lines with their numbers: the comment over the interface MenSkinGradeSpec; the block `vince: {` of
+     MEN_SKIN_GRADE to its closing line; the lines that take grade and mouthBox from the table; the block world.lights:headSkinGrade from its
+     name to the line that writes diffuseColor.rgb = mix(. And whether my clone's src/world/lights.ts holds the words MEN_SKIN_GRADE or
+     headSkinGrade (a count of lines).
+ (F) the sum, by awk: the lamp's colour (the first "colour" of the export's config/look.json lines 7 to 10) made linear; Vince's grade triple
+     as (E) prints it; the product's G/R and B/R; and beside them the least and greatest of the 12 set lines of addendum Y's four outputs
+     (their ratio X / a's G/R and B/R, taken by the same grep as addendum Y's writer). YES or NO: the product's G/R inside that least-to-greatest,
+     and its B/R likewise.
+ WHAT IT SAYS AND DOES NOT: a YES says the triple of addendum Y's word 3 can be written as that grade times the lamp's colour. It does not say
+ which px the mask lets the grade reach, nor that the red band over the lips' line comes of the mask: NOT READ, UNKNOWN. The file is the
+ light's owner's and the tree is the joiner's tip; I mend nothing and name nothing to them.
