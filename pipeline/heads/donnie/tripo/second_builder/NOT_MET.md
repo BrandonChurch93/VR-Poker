@@ -4656,3 +4656,19 @@ So that QH6 stands with the same reads as QH4 (jobs 1159 to 1163) and QH5 (job 1
 said at 7:05 PM stands for that fourth read). QH5's numbers to set beside: outline 0 / 0; px over 0.25 mm 3,357; 8,083;
 3,285; 8,191; over 5 mm 71; 298; 48; 158; lone px 0/0; 3/4; 0/0; 3/3. They name no bar and word no rule. No file
 written; nothing built; the ONE build unspent; no bar moved.
+
+## 7:40 PM MT, Dec 10: job 1181 READ: QH6 the four ways by depth from the seat (489 s; counts in memory, no file)
+
+MEASURED by the tools' prints, QH5 in brackets; seat reads 26.3; 13.3; 26.3 mirrored; 13.3 mirrored:
+- Outline px that came / went: 0 / 0 in all four (0 / 0).
+- Px whose depth changes by over 0.25 mm: 3,208; 7,540; 3,122; 7,673 (3,357; 8,083; 3,285; 8,191).
+- Px over 5 mm: 71; 299; 49; 150 (71; 298; 48; 158). Lone px over 5 mm behind their four neighbours, standing / with
+  the moves: 0/0; 3/4; 0/0; 3/3 (the same).
+- In the box over 0.25 mm, toward / from his, by the tool (the sums I made at 7:30 PM read the same): 1,593 / 1,050;
+  3,115 / 2,589; 1,488 / 1,070; 2,821 / 2,625 (1,625 / 1,167; 3,217 / 3,030; 1,527 / 1,194; 2,925 / 3,039).
+- In the box over 1 mm, toward / from his: 178 / 58; 596 / 56; 223 / 64; 760 / 153 (197 / 60; 635 / 51; 250 / 67;
+  824 / 168).
+- The middle mm from ours to his over those px, standing then with the moves: 1.03 to 0.87; 0.90 to 0.76; 1.17 to 0.90;
+  0.99 to 0.78.
+They name no bar and word no rule. What a reader sees at 1x: UNKNOWN. No file written; nothing built; the ONE build
+unspent; no bar moved. Records: `qh4/hairline_qh6_px_*.json` and logs.

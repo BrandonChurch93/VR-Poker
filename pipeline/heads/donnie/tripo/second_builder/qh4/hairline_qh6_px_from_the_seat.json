@@ -1,0 +1,138 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_px_that_change_from_the_seat_by_a_records_places.py",
+ "says": "rule QH6 on its own float32 record, as the like read of QH4; a count in memory, no head file written",
+ "checkout": {
+  "commit": "e12d70e14c90ca33103dc5487c43845de2d05970",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "places": {
+  "file": "hairline_qh6_float32.json",
+  "sha256": "e1abe646b0d0bb25bfdba0c28ff2b3f50c2e6b244e6cd6a2211cb3de4a3ef10d"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "pointsMoved": 36,
+ "greatestMoveMm": 1.419,
+ "picture": [
+  1600,
+  900
+ ],
+ "fromTheSeat": {
+  "o2S.film.open.png.record.json at 26.3": {
+   "pxOurDrawsCoverStanding": 198690,
+   "pxOurDrawsCoverWithTheMoves": 198690,
+   "outlinePxThatCame": 0,
+   "outlinePxThatWent": 0,
+   "boxOfTheOutlinePxThatChanged": null,
+   "pxWhoseDepthChangesByOverMm": {
+    "0.1": 5328,
+    "0.25": 3208,
+    "0.5": 1696,
+    "1.0": 318
+   },
+   "pxWhoseDepthChangesAtAll": 10504,
+   "greatestChangeMm": 34.859,
+   "boxOfThePxOver0p25Mm": {
+    "columns": [
+     688,
+     952
+    ],
+    "rows": [
+     161,
+     312
+    ]
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3": {
+   "pxOurDrawsCoverStanding": 635668,
+   "pxOurDrawsCoverWithTheMoves": 635668,
+   "outlinePxThatCame": 0,
+   "outlinePxThatWent": 0,
+   "boxOfTheOutlinePxThatChanged": null,
+   "pxWhoseDepthChangesByOverMm": {
+    "0.1": 11267,
+    "0.25": 7540,
+    "0.5": 4414,
+    "1.0": 987
+   },
+   "pxWhoseDepthChangesAtAll": 20731,
+   "greatestChangeMm": 35.315,
+   "boxOfThePxOver0p25Mm": {
+    "columns": [
+     576,
+     1105
+    ],
+    "rows": [
+     0,
+     174
+    ]
+   }
+  },
+  "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+   "pxOurDrawsCoverStanding": 198939,
+   "pxOurDrawsCoverWithTheMoves": 198939,
+   "outlinePxThatCame": 0,
+   "outlinePxThatWent": 0,
+   "boxOfTheOutlinePxThatChanged": null,
+   "pxWhoseDepthChangesByOverMm": {
+    "0.1": 4915,
+    "0.25": 3122,
+    "0.5": 1841,
+    "1.0": 469
+   },
+   "pxWhoseDepthChangesAtAll": 9950,
+   "greatestChangeMm": 32.315,
+   "boxOfThePxOver0p25Mm": {
+    "columns": [
+     692,
+     956
+    ],
+    "rows": [
+     159,
+     308
+    ]
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+   "pxOurDrawsCoverStanding": 634656,
+   "pxOurDrawsCoverWithTheMoves": 634656,
+   "outlinePxThatCame": 0,
+   "outlinePxThatWent": 0,
+   "boxOfTheOutlinePxThatChanged": null,
+   "pxWhoseDepthChangesByOverMm": {
+    "0.1": 11683,
+    "0.25": 7673,
+    "0.5": 4905,
+    "1.0": 1606
+   },
+   "pxWhoseDepthChangesAtAll": 20282,
+   "greatestChangeMm": 33.923,
+   "boxOfThePxOver0p25Mm": {
+    "columns": [
+     582,
+     1113
+    ],
+    "rows": [
+     0,
+     169
+    ]
+   }
+  }
+ }
+}

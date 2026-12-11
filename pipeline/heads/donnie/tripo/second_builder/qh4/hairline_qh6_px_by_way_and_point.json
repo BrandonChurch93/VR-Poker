@@ -1,0 +1,1742 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_px_from_his_by_way_and_by_point.py",
+ "says": "rule QH6 on its own float32 record, as the like read of QH4; a count in memory, no head file written",
+ "checkout": {
+  "commit": "e12d70e14c90ca33103dc5487c43845de2d05970",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "places": {
+  "file": "hairline_qh6_float32.json",
+  "sha256": "e1abe646b0d0bb25bfdba0c28ff2b3f50c2e6b244e6cd6a2211cb3de4a3ef10d"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "pointsMoved": 36,
+ "temples": [
+  2125,
+  2195,
+  3894,
+  3905,
+  3909,
+  4548,
+  4568,
+  6391
+ ],
+ "picture": [
+  1600,
+  900
+ ],
+ "stepMm": 0.25,
+ "fromTheSeat": {
+  "o2S.film.open.png.record.json at 26.3": {
+   "movedPointsInThePicture": 36,
+   "byTheTemplesPoints": {
+    "px": 911,
+    "stoodBeforeHisAndComesNearer_outPastHis": 27,
+    "stoodBeforeHisAndGoesBack": 5,
+    "stoodBehindHisAndComesNearer": 845,
+    "stoodBehindHisAndGoesFartherBack_inUnderHis": 34,
+    "towardHis": 810,
+    "fromHis": 101
+   },
+   "byTheOtherPoints": {
+    "px": 2297,
+    "stoodBeforeHisAndComesNearer_outPastHis": 182,
+    "stoodBeforeHisAndGoesBack": 576,
+    "stoodBehindHisAndComesNearer": 826,
+    "stoodBehindHisAndGoesFartherBack_inUnderHis": 713,
+    "towardHis": 1230,
+    "fromHis": 1067
+   },
+   "byPoint": [
+    {
+     "point": 2125,
+     "temple": true,
+     "placeMm": [
+      -78.0,
+      77.1,
+      -32.8
+     ],
+     "moveMm": 1.419,
+     "px": 31,
+     "towardHis": 31,
+     "fromHis": 0
+    },
+    {
+     "point": 2195,
+     "temple": true,
+     "placeMm": [
+      76.4,
+      78.1,
+      -35.7
+     ],
+     "moveMm": 0.844,
+     "px": 42,
+     "towardHis": 41,
+     "fromHis": 1
+    },
+    {
+     "point": 2509,
+     "temple": false,
+     "placeMm": [
+      -6.9,
+      80.2,
+      9.9
+     ],
+     "moveMm": 0.7,
+     "px": 3,
+     "towardHis": 2,
+     "fromHis": 1
+    },
+    {
+     "point": 2550,
+     "temple": false,
+     "placeMm": [
+      9.5,
+      85.8,
+      5.5
+     ],
+     "moveMm": 0.674,
+     "px": 86,
+     "towardHis": 5,
+     "fromHis": 81
+    },
+    {
+     "point": 2578,
+     "temple": false,
+     "placeMm": [
+      -20.4,
+      95.0,
+      0.1
+     ],
+     "moveMm": 1.411,
+     "px": 119,
+     "towardHis": 30,
+     "fromHis": 89
+    },
+    {
+     "point": 2579,
+     "temple": false,
+     "placeMm": [
+      -7.6,
+      106.8,
+      -2.1
+     ],
+     "moveMm": 1.392,
+     "px": 61,
+     "towardHis": 56,
+     "fromHis": 5
+    },
+    {
+     "point": 2606,
+     "temple": false,
+     "placeMm": [
+      6.5,
+      108.4,
+      -2.7
+     ],
+     "moveMm": 1.324,
+     "px": 229,
+     "towardHis": 196,
+     "fromHis": 33
+    },
+    {
+     "point": 3894,
+     "temple": true,
+     "placeMm": [
+      -83.2,
+      77.8,
+      -30.4
+     ],
+     "moveMm": 0.782,
+     "px": 29,
+     "towardHis": 0,
+     "fromHis": 29
+    },
+    {
+     "point": 3905,
+     "temple": true,
+     "placeMm": [
+      -78.5,
+      77.2,
+      -30.9
+     ],
+     "moveMm": 1.05,
+     "px": 2,
+     "towardHis": 0,
+     "fromHis": 2
+    },
+    {
+     "point": 3909,
+     "temple": true,
+     "placeMm": [
+      -81.2,
+      73.0,
+      -26.7
+     ],
+     "moveMm": 0.393,
+     "px": 126,
+     "towardHis": 120,
+     "fromHis": 6
+    },
+    {
+     "point": 4124,
+     "temple": false,
+     "placeMm": [
+      -23.7,
+      79.6,
+      14.5
+     ],
+     "moveMm": 0.22,
+     "px": 39,
+     "towardHis": 26,
+     "fromHis": 13
+    },
+    {
+     "point": 4134,
+     "temple": false,
+     "placeMm": [
+      -19.5,
+      105.8,
+      -3.3
+     ],
+     "moveMm": 0.68,
+     "px": 28,
+     "towardHis": 13,
+     "fromHis": 15
+    },
+    {
+     "point": 4140,
+     "temple": false,
+     "placeMm": [
+      -22.9,
+      111.8,
+      1.1
+     ],
+     "moveMm": 0.297,
+     "px": 7,
+     "towardHis": 1,
+     "fromHis": 6
+    },
+    {
+     "point": 4154,
+     "temple": false,
+     "placeMm": [
+      -17.4,
+      114.8,
+      6.6
+     ],
+     "moveMm": 0.086,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 4179,
+     "temple": false,
+     "placeMm": [
+      -17.6,
+      88.2,
+      13.5
+     ],
+     "moveMm": 0.745,
+     "px": 120,
+     "towardHis": 59,
+     "fromHis": 61
+    },
+    {
+     "point": 4203,
+     "temple": false,
+     "placeMm": [
+      -10.6,
+      83.5,
+      13.6
+     ],
+     "moveMm": 0.601,
+     "px": 166,
+     "towardHis": 95,
+     "fromHis": 71
+    },
+    {
+     "point": 4215,
+     "temple": false,
+     "placeMm": [
+      -6.0,
+      113.8,
+      10.6
+     ],
+     "moveMm": 0.024,
+     "px": 49,
+     "towardHis": 49,
+     "fromHis": 0
+    },
+    {
+     "point": 4222,
+     "temple": false,
+     "placeMm": [
+      -7.0,
+      99.7,
+      7.6
+     ],
+     "moveMm": 0.706,
+     "px": 164,
+     "towardHis": 37,
+     "fromHis": 127
+    },
+    {
+     "point": 4223,
+     "temple": false,
+     "placeMm": [
+      -2.7,
+      78.9,
+      19.5
+     ],
+     "moveMm": 0.188,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 4227,
+     "temple": false,
+     "placeMm": [
+      -4.1,
+      104.3,
+      3.2
+     ],
+     "moveMm": 0.421,
+     "px": 36,
+     "towardHis": 11,
+     "fromHis": 25
+    },
+    {
+     "point": 4233,
+     "temple": false,
+     "placeMm": [
+      -5.7,
+      117.2,
+      7.2
+     ],
+     "moveMm": 0.057,
+     "px": 361,
+     "towardHis": 353,
+     "fromHis": 8
+    },
+    {
+     "point": 4238,
+     "temple": false,
+     "placeMm": [
+      0.0,
+      102.7,
+      4.0
+     ],
+     "moveMm": 1.031,
+     "px": 120,
+     "towardHis": 59,
+     "fromHis": 61
+    },
+    {
+     "point": 4247,
+     "temple": false,
+     "placeMm": [
+      2.8,
+      91.7,
+      14.8
+     ],
+     "moveMm": 0.49,
+     "px": 40,
+     "towardHis": 26,
+     "fromHis": 14
+    },
+    {
+     "point": 4262,
+     "temple": false,
+     "placeMm": [
+      7.0,
+      105.0,
+      2.6
+     ],
+     "moveMm": 0.95,
+     "px": 46,
+     "towardHis": 27,
+     "fromHis": 19
+    },
+    {
+     "point": 4270,
+     "temple": false,
+     "placeMm": [
+      9.8,
+      98.2,
+      7.4
+     ],
+     "moveMm": 0.077,
+     "px": 14,
+     "towardHis": 12,
+     "fromHis": 2
+    },
+    {
+     "point": 4287,
+     "temple": false,
+     "placeMm": [
+      12.0,
+      86.5,
+      9.7
+     ],
+     "moveMm": 0.079,
+     "px": 3,
+     "towardHis": 1,
+     "fromHis": 2
+    },
+    {
+     "point": 4391,
+     "temple": false,
+     "placeMm": [
+      32.6,
+      103.2,
+      -3.8
+     ],
+     "moveMm": 0.133,
+     "px": 46,
+     "towardHis": 0,
+     "fromHis": 46
+    },
+    {
+     "point": 4410,
+     "temple": false,
+     "placeMm": [
+      40.0,
+      102.8,
+      -6.7
+     ],
+     "moveMm": 0.024,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 4427,
+     "temple": false,
+     "placeMm": [
+      46.5,
+      121.4,
+      -5.7
+     ],
+     "moveMm": 0.474,
+     "px": 91,
+     "towardHis": 54,
+     "fromHis": 37
+    },
+    {
+     "point": 4438,
+     "temple": false,
+     "placeMm": [
+      37.8,
+      122.3,
+      -2.1
+     ],
+     "moveMm": 1.25,
+     "px": 369,
+     "towardHis": 106,
+     "fromHis": 263
+    },
+    {
+     "point": 4447,
+     "temple": false,
+     "placeMm": [
+      53.0,
+      124.5,
+      -5.8
+     ],
+     "moveMm": 0.178,
+     "px": 60,
+     "towardHis": 9,
+     "fromHis": 51
+    },
+    {
+     "point": 4548,
+     "temple": true,
+     "placeMm": [
+      80.5,
+      77.5,
+      -27.6
+     ],
+     "moveMm": 0.046,
+     "px": 106,
+     "towardHis": 93,
+     "fromHis": 13
+    },
+    {
+     "point": 4568,
+     "temple": true,
+     "placeMm": [
+      74.9,
+      73.1,
+      -26.3
+     ],
+     "moveMm": 1.369,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 6360,
+     "temple": false,
+     "placeMm": [
+      -2.7,
+      78.9,
+      19.5
+     ],
+     "moveMm": 0.188,
+     "px": 40,
+     "towardHis": 3,
+     "fromHis": 37
+    },
+    {
+     "point": 6361,
+     "temple": false,
+     "placeMm": [
+      12.0,
+      86.5,
+      9.7
+     ],
+     "moveMm": 0.079,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 6391,
+     "temple": true,
+     "placeMm": [
+      74.9,
+      73.1,
+      -26.3
+     ],
+     "moveMm": 1.369,
+     "px": 575,
+     "towardHis": 525,
+     "fromHis": 50
+    }
+   ],
+   "pointsWhosePxGoFromHisInMorePxThanToward": [
+    2550,
+    2578,
+    3894,
+    3905,
+    4134,
+    4140,
+    4179,
+    4222,
+    4227,
+    4238,
+    4287,
+    4391,
+    4438,
+    4447,
+    6360
+   ]
+  },
+  "o2S.film.open.13.png.record.json at 13.3": {
+   "movedPointsInThePicture": 23,
+   "byTheTemplesPoints": {
+    "px": 3776,
+    "stoodBeforeHisAndComesNearer_outPastHis": 122,
+    "stoodBeforeHisAndGoesBack": 15,
+    "stoodBehindHisAndComesNearer": 3529,
+    "stoodBehindHisAndGoesFartherBack_inUnderHis": 110,
+    "towardHis": 3397,
+    "fromHis": 379
+   },
+   "byTheOtherPoints": {
+    "px": 3764,
+    "stoodBeforeHisAndComesNearer_outPastHis": 646,
+    "stoodBeforeHisAndGoesBack": 1346,
+    "stoodBehindHisAndComesNearer": 484,
+    "stoodBehindHisAndGoesFartherBack_inUnderHis": 1288,
+    "towardHis": 1469,
+    "fromHis": 2295
+   },
+   "byPoint": [
+    {
+     "point": 2125,
+     "temple": true,
+     "placeMm": [
+      -78.0,
+      77.1,
+      -32.8
+     ],
+     "moveMm": 1.419,
+     "px": 114,
+     "towardHis": 113,
+     "fromHis": 1
+    },
+    {
+     "point": 2195,
+     "temple": true,
+     "placeMm": [
+      76.4,
+      78.1,
+      -35.7
+     ],
+     "moveMm": 0.844,
+     "px": 196,
+     "towardHis": 188,
+     "fromHis": 8
+    },
+    {
+     "point": 2509,
+     "temple": false,
+     "placeMm": [
+      -6.9,
+      80.2,
+      9.9
+     ],
+     "moveMm": 0.7,
+     "px": 17,
+     "towardHis": 10,
+     "fromHis": 7
+    },
+    {
+     "point": 2550,
+     "temple": false,
+     "placeMm": [
+      9.5,
+      85.8,
+      5.5
+     ],
+     "moveMm": 0.674,
+     "px": 408,
+     "towardHis": 14,
+     "fromHis": 394
+    },
+    {
+     "point": 2578,
+     "temple": false,
+     "placeMm": [
+      -20.4,
+      95.0,
+      0.1
+     ],
+     "moveMm": 1.411,
+     "px": 472,
+     "towardHis": 152,
+     "fromHis": 320
+    },
+    {
+     "point": 3894,
+     "temple": true,
+     "placeMm": [
+      -83.2,
+      77.8,
+      -30.4
+     ],
+     "moveMm": 0.782,
+     "px": 104,
+     "towardHis": 4,
+     "fromHis": 100
+    },
+    {
+     "point": 3905,
+     "temple": true,
+     "placeMm": [
+      -78.5,
+      77.2,
+      -30.9
+     ],
+     "moveMm": 1.05,
+     "px": 23,
+     "towardHis": 23,
+     "fromHis": 0
+    },
+    {
+     "point": 3909,
+     "temple": true,
+     "placeMm": [
+      -81.2,
+      73.0,
+      -26.7
+     ],
+     "moveMm": 0.393,
+     "px": 514,
+     "towardHis": 486,
+     "fromHis": 28
+    },
+    {
+     "point": 4124,
+     "temple": false,
+     "placeMm": [
+      -23.7,
+      79.6,
+      14.5
+     ],
+     "moveMm": 0.22,
+     "px": 162,
+     "towardHis": 101,
+     "fromHis": 61
+    },
+    {
+     "point": 4179,
+     "temple": false,
+     "placeMm": [
+      -17.6,
+      88.2,
+      13.5
+     ],
+     "moveMm": 0.745,
+     "px": 517,
+     "towardHis": 275,
+     "fromHis": 242
+    },
+    {
+     "point": 4203,
+     "temple": false,
+     "placeMm": [
+      -10.6,
+      83.5,
+      13.6
+     ],
+     "moveMm": 0.601,
+     "px": 682,
+     "towardHis": 385,
+     "fromHis": 297
+    },
+    {
+     "point": 4222,
+     "temple": false,
+     "placeMm": [
+      -7.0,
+      99.7,
+      7.6
+     ],
+     "moveMm": 0.706,
+     "px": 682,
+     "towardHis": 207,
+     "fromHis": 475
+    },
+    {
+     "point": 4223,
+     "temple": false,
+     "placeMm": [
+      -2.7,
+      78.9,
+      19.5
+     ],
+     "moveMm": 0.188,
+     "px": 199,
+     "towardHis": 11,
+     "fromHis": 188
+    },
+    {
+     "point": 4238,
+     "temple": false,
+     "placeMm": [
+      0.0,
+      102.7,
+      4.0
+     ],
+     "moveMm": 1.031,
+     "px": 265,
+     "towardHis": 130,
+     "fromHis": 135
+    },
+    {
+     "point": 4247,
+     "temple": false,
+     "placeMm": [
+      2.8,
+      91.7,
+      14.8
+     ],
+     "moveMm": 0.49,
+     "px": 211,
+     "towardHis": 110,
+     "fromHis": 101
+    },
+    {
+     "point": 4270,
+     "temple": false,
+     "placeMm": [
+      9.8,
+      98.2,
+      7.4
+     ],
+     "moveMm": 0.077,
+     "px": 130,
+     "towardHis": 68,
+     "fromHis": 62
+    },
+    {
+     "point": 4287,
+     "temple": false,
+     "placeMm": [
+      12.0,
+      86.5,
+      9.7
+     ],
+     "moveMm": 0.079,
+     "px": 18,
+     "towardHis": 5,
+     "fromHis": 13
+    },
+    {
+     "point": 4410,
+     "temple": false,
+     "placeMm": [
+      40.0,
+      102.8,
+      -6.7
+     ],
+     "moveMm": 0.024,
+     "px": 1,
+     "towardHis": 1,
+     "fromHis": 0
+    },
+    {
+     "point": 4548,
+     "temple": true,
+     "placeMm": [
+      80.5,
+      77.5,
+      -27.6
+     ],
+     "moveMm": 0.046,
+     "px": 352,
+     "towardHis": 308,
+     "fromHis": 44
+    },
+    {
+     "point": 4568,
+     "temple": true,
+     "placeMm": [
+      74.9,
+      73.1,
+      -26.3
+     ],
+     "moveMm": 1.369,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 6360,
+     "temple": false,
+     "placeMm": [
+      -2.7,
+      78.9,
+      19.5
+     ],
+     "moveMm": 0.188,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 6361,
+     "temple": false,
+     "placeMm": [
+      12.0,
+      86.5,
+      9.7
+     ],
+     "moveMm": 0.079,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 6391,
+     "temple": true,
+     "placeMm": [
+      74.9,
+      73.1,
+      -26.3
+     ],
+     "moveMm": 1.369,
+     "px": 2473,
+     "towardHis": 2275,
+     "fromHis": 198
+    }
+   ],
+   "pointsWhosePxGoFromHisInMorePxThanToward": [
+    2550,
+    2578,
+    3894,
+    4222,
+    4223,
+    4238,
+    4287
+   ]
+  },
+  "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+   "movedPointsInThePicture": 36,
+   "byTheTemplesPoints": {
+    "px": 949,
+    "stoodBeforeHisAndComesNearer_outPastHis": 13,
+    "stoodBeforeHisAndGoesBack": 9,
+    "stoodBehindHisAndComesNearer": 921,
+    "stoodBehindHisAndGoesFartherBack_inUnderHis": 6,
+    "towardHis": 851,
+    "fromHis": 98
+   },
+   "byTheOtherPoints": {
+    "px": 2173,
+    "stoodBeforeHisAndComesNearer_outPastHis": 178,
+    "stoodBeforeHisAndGoesBack": 523,
+    "stoodBehindHisAndComesNearer": 781,
+    "stoodBehindHisAndGoesFartherBack_inUnderHis": 691,
+    "towardHis": 1151,
+    "fromHis": 1022
+   },
+   "byPoint": [
+    {
+     "point": 2125,
+     "temple": true,
+     "placeMm": [
+      -78.0,
+      77.1,
+      -32.8
+     ],
+     "moveMm": 1.419,
+     "px": 72,
+     "towardHis": 72,
+     "fromHis": 0
+    },
+    {
+     "point": 2195,
+     "temple": true,
+     "placeMm": [
+      76.4,
+      78.1,
+      -35.7
+     ],
+     "moveMm": 0.844,
+     "px": 61,
+     "towardHis": 61,
+     "fromHis": 0
+    },
+    {
+     "point": 2509,
+     "temple": false,
+     "placeMm": [
+      -6.9,
+      80.2,
+      9.9
+     ],
+     "moveMm": 0.7,
+     "px": 15,
+     "towardHis": 7,
+     "fromHis": 8
+    },
+    {
+     "point": 2550,
+     "temple": false,
+     "placeMm": [
+      9.5,
+      85.8,
+      5.5
+     ],
+     "moveMm": 0.674,
+     "px": 47,
+     "towardHis": 5,
+     "fromHis": 42
+    },
+    {
+     "point": 2578,
+     "temple": false,
+     "placeMm": [
+      -20.4,
+      95.0,
+      0.1
+     ],
+     "moveMm": 1.411,
+     "px": 8,
+     "towardHis": 0,
+     "fromHis": 8
+    },
+    {
+     "point": 2579,
+     "temple": false,
+     "placeMm": [
+      -7.6,
+      106.8,
+      -2.1
+     ],
+     "moveMm": 1.392,
+     "px": 17,
+     "towardHis": 5,
+     "fromHis": 12
+    },
+    {
+     "point": 2606,
+     "temple": false,
+     "placeMm": [
+      6.5,
+      108.4,
+      -2.7
+     ],
+     "moveMm": 1.324,
+     "px": 291,
+     "towardHis": 208,
+     "fromHis": 83
+    },
+    {
+     "point": 3894,
+     "temple": true,
+     "placeMm": [
+      -83.2,
+      77.8,
+      -30.4
+     ],
+     "moveMm": 0.782,
+     "px": 61,
+     "towardHis": 26,
+     "fromHis": 35
+    },
+    {
+     "point": 3905,
+     "temple": true,
+     "placeMm": [
+      -78.5,
+      77.2,
+      -30.9
+     ],
+     "moveMm": 1.05,
+     "px": 11,
+     "towardHis": 7,
+     "fromHis": 4
+    },
+    {
+     "point": 3909,
+     "temple": true,
+     "placeMm": [
+      -81.2,
+      73.0,
+      -26.7
+     ],
+     "moveMm": 0.393,
+     "px": 538,
+     "towardHis": 496,
+     "fromHis": 42
+    },
+    {
+     "point": 4124,
+     "temple": false,
+     "placeMm": [
+      -23.7,
+      79.6,
+      14.5
+     ],
+     "moveMm": 0.22,
+     "px": 42,
+     "towardHis": 24,
+     "fromHis": 18
+    },
+    {
+     "point": 4134,
+     "temple": false,
+     "placeMm": [
+      -19.5,
+      105.8,
+      -3.3
+     ],
+     "moveMm": 0.68,
+     "px": 43,
+     "towardHis": 19,
+     "fromHis": 24
+    },
+    {
+     "point": 4140,
+     "temple": false,
+     "placeMm": [
+      -22.9,
+      111.8,
+      1.1
+     ],
+     "moveMm": 0.297,
+     "px": 7,
+     "towardHis": 2,
+     "fromHis": 5
+    },
+    {
+     "point": 4154,
+     "temple": false,
+     "placeMm": [
+      -17.4,
+      114.8,
+      6.6
+     ],
+     "moveMm": 0.086,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 4179,
+     "temple": false,
+     "placeMm": [
+      -17.6,
+      88.2,
+      13.5
+     ],
+     "moveMm": 0.745,
+     "px": 191,
+     "towardHis": 68,
+     "fromHis": 123
+    },
+    {
+     "point": 4203,
+     "temple": false,
+     "placeMm": [
+      -10.6,
+      83.5,
+      13.6
+     ],
+     "moveMm": 0.601,
+     "px": 201,
+     "towardHis": 98,
+     "fromHis": 103
+    },
+    {
+     "point": 4215,
+     "temple": false,
+     "placeMm": [
+      -6.0,
+      113.8,
+      10.6
+     ],
+     "moveMm": 0.024,
+     "px": 168,
+     "towardHis": 163,
+     "fromHis": 5
+    },
+    {
+     "point": 4222,
+     "temple": false,
+     "placeMm": [
+      -7.0,
+      99.7,
+      7.6
+     ],
+     "moveMm": 0.706,
+     "px": 205,
+     "towardHis": 44,
+     "fromHis": 161
+    },
+    {
+     "point": 4223,
+     "temple": false,
+     "placeMm": [
+      -2.7,
+      78.9,
+      19.5
+     ],
+     "moveMm": 0.188,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 4227,
+     "temple": false,
+     "placeMm": [
+      -4.1,
+      104.3,
+      3.2
+     ],
+     "moveMm": 0.421,
+     "px": 51,
+     "towardHis": 27,
+     "fromHis": 24
+    },
+    {
+     "point": 4233,
+     "temple": false,
+     "placeMm": [
+      -5.7,
+      117.2,
+      7.2
+     ],
+     "moveMm": 0.057,
+     "px": 290,
+     "towardHis": 268,
+     "fromHis": 22
+    },
+    {
+     "point": 4238,
+     "temple": false,
+     "placeMm": [
+      0.0,
+      102.7,
+      4.0
+     ],
+     "moveMm": 1.031,
+     "px": 93,
+     "towardHis": 34,
+     "fromHis": 59
+    },
+    {
+     "point": 4247,
+     "temple": false,
+     "placeMm": [
+      2.8,
+      91.7,
+      14.8
+     ],
+     "moveMm": 0.49,
+     "px": 20,
+     "towardHis": 20,
+     "fromHis": 0
+    },
+    {
+     "point": 4262,
+     "temple": false,
+     "placeMm": [
+      7.0,
+      105.0,
+      2.6
+     ],
+     "moveMm": 0.95,
+     "px": 50,
+     "towardHis": 26,
+     "fromHis": 24
+    },
+    {
+     "point": 4270,
+     "temple": false,
+     "placeMm": [
+      9.8,
+      98.2,
+      7.4
+     ],
+     "moveMm": 0.077,
+     "px": 10,
+     "towardHis": 6,
+     "fromHis": 4
+    },
+    {
+     "point": 4287,
+     "temple": false,
+     "placeMm": [
+      12.0,
+      86.5,
+      9.7
+     ],
+     "moveMm": 0.079,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 4391,
+     "temple": false,
+     "placeMm": [
+      32.6,
+      103.2,
+      -3.8
+     ],
+     "moveMm": 0.133,
+     "px": 50,
+     "towardHis": 0,
+     "fromHis": 50
+    },
+    {
+     "point": 4410,
+     "temple": false,
+     "placeMm": [
+      40.0,
+      102.8,
+      -6.7
+     ],
+     "moveMm": 0.024,
+     "px": 1,
+     "towardHis": 0,
+     "fromHis": 1
+    },
+    {
+     "point": 4427,
+     "temple": false,
+     "placeMm": [
+      46.5,
+      121.4,
+      -5.7
+     ],
+     "moveMm": 0.474,
+     "px": 55,
+     "towardHis": 41,
+     "fromHis": 14
+    },
+    {
+     "point": 4438,
+     "temple": false,
+     "placeMm": [
+      37.8,
+      122.3,
+      -2.1
+     ],
+     "moveMm": 1.25,
+     "px": 251,
+     "towardHis": 73,
+     "fromHis": 178
+    },
+    {
+     "point": 4447,
+     "temple": false,
+     "placeMm": [
+      53.0,
+      124.5,
+      -5.8
+     ],
+     "moveMm": 0.178,
+     "px": 3,
+     "towardHis": 2,
+     "fromHis": 1
+    },
+    {
+     "point": 4548,
+     "temple": true,
+     "placeMm": [
+      80.5,
+      77.5,
+      -27.6
+     ],
+     "moveMm": 0.046,
+     "px": 28,
+     "towardHis": 28,
+     "fromHis": 0
+    },
+    {
+     "point": 4568,
+     "temple": true,
+     "placeMm": [
+      74.9,
+      73.1,
+      -26.3
+     ],
+     "moveMm": 1.369,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 6360,
+     "temple": false,
+     "placeMm": [
+      -2.7,
+      78.9,
+      19.5
+     ],
+     "moveMm": 0.188,
+     "px": 45,
+     "towardHis": 1,
+     "fromHis": 44
+    },
+    {
+     "point": 6361,
+     "temple": false,
+     "placeMm": [
+      12.0,
+      86.5,
+      9.7
+     ],
+     "moveMm": 0.079,
+     "px": 19,
+     "towardHis": 10,
+     "fromHis": 9
+    },
+    {
+     "point": 6391,
+     "temple": true,
+     "placeMm": [
+      74.9,
+      73.1,
+      -26.3
+     ],
+     "moveMm": 1.369,
+     "px": 178,
+     "towardHis": 161,
+     "fromHis": 17
+    }
+   ],
+   "pointsWhosePxGoFromHisInMorePxThanToward": [
+    2509,
+    2550,
+    2578,
+    2579,
+    3894,
+    4134,
+    4140,
+    4179,
+    4203,
+    4222,
+    4238,
+    4391,
+    4410,
+    4438,
+    6360
+   ]
+  },
+  "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+   "movedPointsInThePicture": 24,
+   "byTheTemplesPoints": {
+    "px": 3912,
+    "stoodBeforeHisAndComesNearer_outPastHis": 68,
+    "stoodBeforeHisAndGoesBack": 44,
+    "stoodBehindHisAndComesNearer": 3780,
+    "stoodBehindHisAndGoesFartherBack_inUnderHis": 20,
+    "towardHis": 3487,
+    "fromHis": 425
+   },
+   "byTheOtherPoints": {
+    "px": 3761,
+    "stoodBeforeHisAndComesNearer_outPastHis": 570,
+    "stoodBeforeHisAndGoesBack": 1377,
+    "stoodBehindHisAndComesNearer": 423,
+    "stoodBehindHisAndGoesFartherBack_inUnderHis": 1391,
+    "towardHis": 1435,
+    "fromHis": 2326
+   },
+   "byPoint": [
+    {
+     "point": 2125,
+     "temple": true,
+     "placeMm": [
+      -78.0,
+      77.1,
+      -32.8
+     ],
+     "moveMm": 1.419,
+     "px": 262,
+     "towardHis": 246,
+     "fromHis": 16
+    },
+    {
+     "point": 2195,
+     "temple": true,
+     "placeMm": [
+      76.4,
+      78.1,
+      -35.7
+     ],
+     "moveMm": 0.844,
+     "px": 284,
+     "towardHis": 280,
+     "fromHis": 4
+    },
+    {
+     "point": 2509,
+     "temple": false,
+     "placeMm": [
+      -6.9,
+      80.2,
+      9.9
+     ],
+     "moveMm": 0.7,
+     "px": 54,
+     "towardHis": 29,
+     "fromHis": 25
+    },
+    {
+     "point": 2550,
+     "temple": false,
+     "placeMm": [
+      9.5,
+      85.8,
+      5.5
+     ],
+     "moveMm": 0.674,
+     "px": 198,
+     "towardHis": 27,
+     "fromHis": 171
+    },
+    {
+     "point": 2578,
+     "temple": false,
+     "placeMm": [
+      -20.4,
+      95.0,
+      0.1
+     ],
+     "moveMm": 1.411,
+     "px": 109,
+     "towardHis": 0,
+     "fromHis": 109
+    },
+    {
+     "point": 3894,
+     "temple": true,
+     "placeMm": [
+      -83.2,
+      77.8,
+      -30.4
+     ],
+     "moveMm": 0.782,
+     "px": 244,
+     "towardHis": 104,
+     "fromHis": 140
+    },
+    {
+     "point": 3905,
+     "temple": true,
+     "placeMm": [
+      -78.5,
+      77.2,
+      -30.9
+     ],
+     "moveMm": 1.05,
+     "px": 39,
+     "towardHis": 22,
+     "fromHis": 17
+    },
+    {
+     "point": 3909,
+     "temple": true,
+     "placeMm": [
+      -81.2,
+      73.0,
+      -26.7
+     ],
+     "moveMm": 0.393,
+     "px": 2241,
+     "towardHis": 2055,
+     "fromHis": 186
+    },
+    {
+     "point": 4124,
+     "temple": false,
+     "placeMm": [
+      -23.7,
+      79.6,
+      14.5
+     ],
+     "moveMm": 0.22,
+     "px": 167,
+     "towardHis": 97,
+     "fromHis": 70
+    },
+    {
+     "point": 4179,
+     "temple": false,
+     "placeMm": [
+      -17.6,
+      88.2,
+      13.5
+     ],
+     "moveMm": 0.745,
+     "px": 820,
+     "towardHis": 357,
+     "fromHis": 463
+    },
+    {
+     "point": 4203,
+     "temple": false,
+     "placeMm": [
+      -10.6,
+      83.5,
+      13.6
+     ],
+     "moveMm": 0.601,
+     "px": 799,
+     "towardHis": 372,
+     "fromHis": 427
+    },
+    {
+     "point": 4222,
+     "temple": false,
+     "placeMm": [
+      -7.0,
+      99.7,
+      7.6
+     ],
+     "moveMm": 0.706,
+     "px": 861,
+     "towardHis": 253,
+     "fromHis": 608
+    },
+    {
+     "point": 4223,
+     "temple": false,
+     "placeMm": [
+      -2.7,
+      78.9,
+      19.5
+     ],
+     "moveMm": 0.188,
+     "px": 229,
+     "towardHis": 7,
+     "fromHis": 222
+    },
+    {
+     "point": 4238,
+     "temple": false,
+     "placeMm": [
+      0.0,
+      102.7,
+      4.0
+     ],
+     "moveMm": 1.031,
+     "px": 267,
+     "towardHis": 120,
+     "fromHis": 147
+    },
+    {
+     "point": 4247,
+     "temple": false,
+     "placeMm": [
+      2.8,
+      91.7,
+      14.8
+     ],
+     "moveMm": 0.49,
+     "px": 75,
+     "towardHis": 71,
+     "fromHis": 4
+    },
+    {
+     "point": 4270,
+     "temple": false,
+     "placeMm": [
+      9.8,
+      98.2,
+      7.4
+     ],
+     "moveMm": 0.077,
+     "px": 104,
+     "towardHis": 72,
+     "fromHis": 32
+    },
+    {
+     "point": 4287,
+     "temple": false,
+     "placeMm": [
+      12.0,
+      86.5,
+      9.7
+     ],
+     "moveMm": 0.079,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 4391,
+     "temple": false,
+     "placeMm": [
+      32.6,
+      103.2,
+      -3.8
+     ],
+     "moveMm": 0.133,
+     "px": 1,
+     "towardHis": 0,
+     "fromHis": 1
+    },
+    {
+     "point": 4410,
+     "temple": false,
+     "placeMm": [
+      40.0,
+      102.8,
+      -6.7
+     ],
+     "moveMm": 0.024,
+     "px": 4,
+     "towardHis": 3,
+     "fromHis": 1
+    },
+    {
+     "point": 4548,
+     "temple": true,
+     "placeMm": [
+      80.5,
+      77.5,
+      -27.6
+     ],
+     "moveMm": 0.046,
+     "px": 92,
+     "towardHis": 92,
+     "fromHis": 0
+    },
+    {
+     "point": 4568,
+     "temple": true,
+     "placeMm": [
+      74.9,
+      73.1,
+      -26.3
+     ],
+     "moveMm": 1.369,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 6360,
+     "temple": false,
+     "placeMm": [
+      -2.7,
+      78.9,
+      19.5
+     ],
+     "moveMm": 0.188,
+     "px": 0,
+     "towardHis": 0,
+     "fromHis": 0
+    },
+    {
+     "point": 6361,
+     "temple": false,
+     "placeMm": [
+      12.0,
+      86.5,
+      9.7
+     ],
+     "moveMm": 0.079,
+     "px": 73,
+     "towardHis": 27,
+     "fromHis": 46
+    },
+    {
+     "point": 6391,
+     "temple": true,
+     "placeMm": [
+      74.9,
+      73.1,
+      -26.3
+     ],
+     "moveMm": 1.369,
+     "px": 750,
+     "towardHis": 688,
+     "fromHis": 62
+    }
+   ],
+   "pointsWhosePxGoFromHisInMorePxThanToward": [
+    2550,
+    2578,
+    3894,
+    4179,
+    4203,
+    4222,
+    4223,
+    4238,
+    4391,
+    6361
+   ]
+  }
+ }
+}
