@@ -4832,3 +4832,11 @@ STATED: the count moves 22 POSITION rows alone; no normal, paint, index, target 
 Rule RHF5 is worded in FILM_EARS_RULE_RHF5_WORDS_BARS_FORECAST.md. Nothing is built: a build would change film bytes,
 which the ONE build as it stands may not (B5784); it is the lead's to rule. The film ears stay NOT MET by name on
 ecafd11e, not mended. No bar moved.
+
+## 8:17 PM MT, Dec 10: words pushed BEFORE the counts: the film ears: the px RHF5 changes from the seat (job 1185); NO build
+
+Why: RHF5's bars count px over 3 mm alone; B3311 asks what a reader could see at 1x. Two of the hairline's seat readers,
+each unchanged, on the film ecafd11e and RHF5's float32 record (rhf5/ear_rhf5_float32.json): the px whose depth changes
+(over 0.1, 0.25, 0.5, 1.0 mm) and the outline's px that come or go; the px toward his or from it. Those readers' box is
+the hairline's box, so their "in the box" numbers say nothing of the ears and are not quoted; their numbers over the whole
+picture are. They name no bar and word no rule. Counts in memory; the film read, not written; no film byte changes.

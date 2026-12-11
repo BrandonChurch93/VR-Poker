@@ -35,8 +35,9 @@ The writer without --out: 22 rows, 176 bytes would differ; the accessor's min an
 
 ## What it risks, what is UNKNOWN
 - 14 of the 16 seat cells stand AT their bars (room 0); two fall. A drawer's fill is not this reader's places every 0.25 mm.
-- By the count the seat's px in the ears' boxes barely change: whether any reader sees a difference at 1x is UNKNOWN
-  (B3311: a difference no reader sees at 1x is not a step).
+- 14 of the 16 cells of px over 3 mm read as standing. How many px change by less was not counted when this was written
+  (job 1185 counts it); whether any reader sees a difference at 1x is UNKNOWN (B3311: a difference no reader sees at 1x
+  is not a step).
 - The film's bars on points, bytes and draws, the unit rows and the page's rows on both drawers are not read by a count.
 - The mouth's builder and the faces' owner would have to be told of a film head file (B4077; ONE PATH) if one is laid.
 
