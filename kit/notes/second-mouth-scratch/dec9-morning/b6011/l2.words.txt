@@ -1,0 +1,24 @@
+l2.words.txt: NOT MET line 2, the film hold pits 38 | 27. A read by files, by B6011 (5c). Words alone, written 7:14:21 PM MT, Dec 10, before the read. No build, no make, no draw.
+A make on this line only on the lead's word. Nothing is placed, named or laid. No bar below is new and none is moved; each stands as it was pushed.
+
+THE BASE: the film base carried on scratch, wt1 at 56ac3ceb, film f616c3b4. The still: wt1's kept hold still at 26.3 (sha 1954c481) with its record. The piece's npz 85ce9740.
+KNOWN ALREADY (b6005/pit.film.out, mail 341): 38 px at the picture's right (27 the hollow's wall, 11 my band), 27 at the left (20 the wall, 7 the band); mean Lum 21.0 | 25.6.
+CLOSED ALREADY, by name: cf1 (the colour lifted with no cut: pits 0 | 0, a patch of about 410 | 430 px); ps1 (cuts and the colour: both readers named a flat patch, F9 red on 24 | 1 px).
+SHUT BY RULINGS: the band's normals (B5368); the knob edgeBack.film (B5194); the head's shape (not mine).
+
+THE BARS a road on this line is reckoned against, together, as pushed (b5768 ps1.bars.txt; F9 in film.row9.txt, fba0158d):
+B1. The film page's hold pit row: 0 | 0 px of the piece under Lum 40 in the corners' boxes (today 38 | 27).
+B2. px that differ from the base's hold still by more than Lum 8: outside the two boxes no more than 30 at each corner; in all no more than 90 at each corner.
+B3. Farther than 60 px from both corner points: 0 px differ by more than Lum 8.
+F9. (i) 0 px in reach, outside the boxes, newly under the side's floor (12.9 left, 7.5 right). (ii) 0 wall px over the side's ceiling (54.4 left, 57.6 right).
+(F9's numbers were read on 1b847a62's still; wt1's own wall is printed beside by the tool, and no bar is made of it.)
+
+THE READ, in this order, each tool pushed before its run:
+1. t2_film.py, both corners, on wt1's file at its own kept still: every pit px with its triangle, its points and their weights, each point's ring, turn and colour; the Lum each px lacks to 40;
+   the px outside the box on the same triangles and their Lum (is the film's wall a strip at one Lum, as rough's is, or not).
+2. The colour road with no cut, reckoned against B1, B2, B3 and F9 (ii) together. The rule: a px's Lum goes as (its colour over its old colour) to the power 0.51.
+   0.51 is MEASURED on rough alone (wk1 against wr2: Lum 31.6 to 40.7 at a colour 1.64 times); taking it for film is my assumption and the reckoning's weak side, said here before the read.
+   Roads walked: every single point of the pit's triangles times k; all of them times k; and a least road: the points' times raised step by step, the shortest pit px first, until each wall pit px stands at 40.
+   A colour cannot pass 1.0; a px that would need more is printed as out of the colour's reach.
+3. The roads named in one list with each one's cost and what shuts it. If none reckons B1, B2, B3 and F9 met, one line says so.
+WHAT IS NOT BLIND: cf1's patch and ps1's readers were seen long before these words; I expect the colour road to read red on B2.
