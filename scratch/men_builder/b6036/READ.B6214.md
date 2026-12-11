@@ -45,3 +45,21 @@ cutting each sip; Donnie's in 8 of 8 from his rest and in 32 of 32 cutting each 
 ## Disk
 
 Floor 1,800 MB. 1,882 MB before and after; lowest sampled 1,882 MB; the raw to /dev/shm.
+
+## The record as B6214 rules it (added 6:35 AM MT; no run)
+
+- Bar (b) of WORDS.B6189.md, its words as pushed: the emit of the four source files with comments off is the same
+  byte for byte, four of four, by the compiler's own emit with the same options on both sides; NOT READ by the
+  function the bar names (this tree's TypeScript holds no function of that name). Not MET by its letter. It is
+  what holds 3912e8d9 to 353e348f, and it carries the ten files, which are not read again on the new tip.
+- Miss 4 of the 6:21 AM mail, the print that set two empty prints side by side: no reading. It stays by name.
+- The red by name stands: Donnie's head, seed 1987, 18.0 us over the stricter rule pushed before the read, made
+  by one read of three. Nothing was run again to turn it; nothing is.
+- Whether the tip costs time a sum: UNKNOWN by name on this machine; no further timed pair in Node. The count
+  beside it, a count and no more: the same faces a sum on three lines and 0.02 fewer on one.
+- Bars 4 and 6 NOT MET by their letters on 353e348f; the order MET on 3912e8d9 alone. The trial rests on scratch.
+- A SLIP NOT SAID IN THE 6:21 AM MAIL: at about 6:14 AM MT, for the read of bar (b), I laid a file zz_strip.cjs at
+  the tree's top, outside my folders, for a few seconds; removed, never committed, git status 0 lines after.
+  The time is from my notes, not from a clock read at the laying.
+- Checked after the push of this paper, by file: line 2's "5 of 9, 15 of 36; 8 of 8, 32 of 32" and the page's
+  "30 of 100, 42 of 100" (0.834 of 2.754 ms; 1.295 of 3.100 ms on 6604b2ff) are each in the kept prints.
