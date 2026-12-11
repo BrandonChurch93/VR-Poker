@@ -51,3 +51,55 @@ The forecast's last line is what came: NO STACK LAY ALONE. MEASURED on world tic
 
 So: by file it falls (above); what becomes of the keys and of a pile at K is NOT READ. The lead's word was
 for one run; I make no second one without his word (it would lift the top stack of a pile and set it at K).
+
+## The mend, on paper (B6247 (4)); nothing built, nothing run
+
+What is known and what is not. No way read has a pile at the kept place: 0 of the 562 made-up ways and 0 of
+the 6 lost nights (the kept place changed on 0 ticks). How often a night puts one there: UNKNOWN. What the
+slide does today when its end is under a pile: NOT READ.
+
+By file, three things a mend has to keep apart on the tick the way begins:
+1. the kept place K is free: keep the nearer of K and the new answer (today's rule; the new answer is then
+   on K's ring or nearer);
+2. K is barred by a thing ON ITS WAY (a gathered card passing): keep K. This is what way A was made for
+   (seed 14 as if from tick 6,000: cards on a path bar the usual place for ticks, and the search steps
+   toward his money, 36.8 mm from it);
+3. K is barred by a thing AT REST (the pile): take the new answer, though it is farther.
+The search cannot tell 2 from 3: it answers a place, not what barred the asked one.
+
+M1, in keysend.ts alone (about 10 lines, no other file): on that one tick, before the comparison, K is read
+against the things at rest only (where table, no path, not held; flat with its top 4 mm or more over the
+felt, or not flat), by the outlines the table already keeps (landing.ts, footprintOf and gapBetween), the
+keys' outline laid at K. Under 8 mm (5 + 3, the search's own clearance with room) from one of them: the new
+answer is taken whatever its distance. Else today's rule.
+- Cost: one outline and one gap for each thing near K on one tick of a take. NOT READ.
+- Rows: none of the standing rows by their words. A new row would be needed with a made-up pile (the top
+  stack of a pile set down at K), which is a bar of mine: words to you first.
+- What it does not cure: if the pile is MONEY, the new answer lies 8 mm clear of it, and the row that asks
+  60 mm from every piece of money off the pot (tests/table.keysask A-2, landing.ts's own gap) is not met at
+  that place. One file cannot give that.
+
+M2, in keysend.ts alone (2 lines): drop the comparison, the new answer always. By file it is the same as M1
+in forms 1 and 3 (K free: the answer is on K's ring or nearer; K barred: the nearest free). In form 2 it
+moves the place aside for a card passing on that very tick: the fault way A was made for comes back on one
+tick of the take instead of one tick of keys_lost. Not taken.
+
+C (my paper of Dec 10, kit/notes/table-keysplace.b6019.md): room by kind in the search, 60 mm for money,
+0 by default so every call of today answers as today. queries.ts and letgo.ts. Rows at risk:
+tests/table.steady-alloc, tests/table.freeplace, tests/table.sameplace. With M1 it cures a money pile at K:
+the new answer is then 60 mm from it. How far from his point that lies: NOT READ.
+
+Which I would take, if you rule a build: M1 alone first, its bars as words first: the seven of the one-ask
+build as they stand, a made-up pile row (a stack at rest at K: the way ends 8 mm or more clear of it; a card
+on a path at K: the way ends at K), and the tick's cost. C only when a night shows money standing at K.
+Until then the row stays NOT MET by file, scratch only.
+
+## Beside it, by the logs only (no run): the group on e6404835 against its base's print
+
+B6247 (4) hung on (3) holding; it did not, so no group was run for it. The two prints I already hold, read
+side by side: the table's group on d1710d18 (way A, the base of e6404835) and on e6404835 (6:47:53 to
+7:00:13 AM today). MEASURED from the logs: the 88 file lines agree in name, row count and mark, 0 differ;
+both read 1,061 rows, 1 red, 1,059 pass, 1 expected fail; the one red is the same row by name in both
+(tests/table.keysend, "WON, night.first, seed 5", K2, 53,613 against 53,609). Of the rows the runner prints
+by name (347 and 342; it prints the slow ones), 0 change their mark; 9 are printed in one log only, each a
+pass. No row is pinned again.
