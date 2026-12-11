@@ -1044,3 +1044,5 @@ State at 12:29 PM MT, Dec 9:
   8, 4, 9 read, each record leaf by leaf beside the folder's: 0 values part. NECK STEP LEFT OUT of chain 8 (tree /tmp/w/jn gone): say
   so first in any line on the copy's row counts and lay no such count beside the folder's. 2da45963 = join's fit of the STANDING
   film ecafd11e; 883c6eb2 = join's fit of the SCRATCH film; the join tree's own film is db9ba1f1. Next: chains 5, 6, 7.
+- 12:54 AM MT Dec 11: heartbeat, this file alone, while job 1222 (chain 5, the eyes' stills, scratch film on the join's fit 883c6eb2)
+  runs in the private copy since 12:36 AM; no other tracked file touched. Then chains 6 and 7.
