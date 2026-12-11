@@ -13,7 +13,7 @@ MISSES FIRST
     file on ab14c7dc: the man the probe builds has stepped FALSE (printed; src/scenes/sal/built/index.ts:46
     "let stepped = false", 96 "man.stepped = stepped"), so faceAt is ALREADY asked at the tick, and what holds
     the yaw to every fourth tick is the draw itself: src/scenes/sal/built/man.ts:2143-2147, under its own words at
-    2130-2142, "HIS BODY READS HIS FACE AT ITS OWN WHOLE STEP (the lead's B2864, Dec 7, 2026 ...)": on a tick
+    2133-2142 (first pushed as 2130: set right), "HIS BODY READS HIS FACE AT ITS OWN WHOLE STEP (the lead's B2864, Dec 7, 2026 ...)": on a tick
     between two steps of his body the shoulders are held (withShouldersHeld) at the yaw of his face as it stood
     on his body's last step (stepFaceAt, man.ts:2086). I had not read those lines before I forecast.
     So "the cut's step with that yaw asked at the tick itself" stays NOT MEASURED. One run was allowed; I make no
