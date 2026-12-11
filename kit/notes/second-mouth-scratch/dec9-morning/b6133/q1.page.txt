@@ -43,3 +43,26 @@ Q11 What that says of Q3: at the upper lip few points differ (29 in the laugh, 5
    the shapes' own normals (not read), what stands behind the rim (my piece, the teeth), or the light. UNKNOWN.
 Q12 a8's forecast: normals and uv alike, held. The pictures not the same bytes: MISSED, they are the same; my end paint is not in a picture of the file.
    The spoken shape over 100 points: held (202). The hold under 20 points and under 1 px: MISSED (349, up to 5.92 px); I took the hold for a shut mouth.
+
+PUT ON 3:09:44 AM MT Dec 11 (clock read): Q3 read further. MEASURED by files (b6133/a9.out, a10.out; python3 -B a9.py; python3 -B a10.py; words before each).
+Q13 The upper lip's points that differ between the two films. The laugh: 32 at the picture's left (x 753 to 833) and 29 at its right (x 851 to 927), y 514
+   to 528; the middle move 1.13 and 1.25 px, the most 4.89 and 6.49 px; bcbbbe7c's the lower by a mean 1.50 and 1.76 px. The hold: 8 and 5 points, the most
+   1.15 and 0.88 px.
+Q14 No shape of the head's draw holds normal steps, in either film (target keys POSITION alone, 67 shapes). So by files the skin's normals are the rest
+   normals in every pose, and those are the same on both (Q6). What the page's draw makes of them is not read.
+Q15 The seen edge of the upper lip (the first row, top down, that is not skin at all four places), bcbbbe7c's against the tip's, y down:
+   the laugh: 8.0 px the lower in the middle at the picture's right 40 columns (from 3 px higher to 10 px lower), 7.0 px at the left 40, 5.0 px between.
+   the hold:  3.0 px the lower at the right 40 (from 3 px higher to 4 px lower), 3.0 px at the left 40 (2 to 4), 1.0 px between (25 of 75 columns alike).
+Q16 What stands in the 4 px under that edge, shares of the places. The laugh, the picture's right 40 columns: bcbbbe7c's upper teeth 0.50, hollow 0.41,
+   gum 0.00; the tip's upper teeth 0.14, hollow 0.32, gum 0.42. At the left 40: 0.54, 0.38, 0.00 against 0.26, 0.36, 0.27. Between: upper teeth 0.92 on both.
+   The hold: alike within 0.02 at every part, at both ends and between; no gum on either.
+Q17 So in the hold the skin's points stand within 1 px on the two films, yet the lip's seen edge stands 3 px apart at both ends. The skin did not move that
+   far. What stands before the skin there differs, and that is my fit's (the row's place; the piece). It is the matter of list line 15, not a new row.
+   In the laugh both differ: the head's film (Q13) and what stands under the edge (gum on the tip at the ends, none on bcbbbe7c).
+Q18 The edge by column at the picture's right in the laugh, bcbbbe7c's, x 885 to 924: 536 down to 533 by x 896, 530 at x 912 to 914, then back to 534 at
+   x 924: it turns 4 px within 12 columns at the far end. The tip's runs 527, 524, 525, 528, then 535 and 537 at its last two columns.
+   Whether that turn is z2's lump: UNKNOWN; I hold no map from the sheet's cell to the page's px, and this is no look.
+Q19 Forecasts. a9: the moved points within 25 px of the ends, MISSED (they run in to x 833 and 851); under 2 px in the middle, held; normal steps, none held
+   by the files. a10: the hold's edge within 1 px in 9 columns of 10, MISSED (3 px at the ends); more gum or hollow on bcbbbe7c's at the right in the hold,
+   MISSED (alike within 0.02). By my own words before the read that leaves the hold's lump to the light; but Q17 reads the edge itself 3 px apart, which I
+   did not forecast, so I do not say that.
