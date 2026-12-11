@@ -1219,3 +1219,20 @@ turned by 29 to 41 degrees in the mean for the five above. What
 it is NOT: a reason. Why B1646 (2) ruled it is the lead's to
 answer (B6580 (3)); I draw nothing from the degrees.
 Forecasts in all: 151 cells, 48 not held, 2 not judged.
+
+## What the 799 are (4:38 PM MT): a word made exact, no number changed
+
+B6580 (4) holds my sum as "715 of 799 points of the lips' box".
+By the records: 799 is the count of skin points of the lips' box
+that the face MOVES at F1.33's peak (key inTheBox.
+pointsTheFaceMoves, b6437/b6551_shaded_normal_by_sum_f133_peak_
+no_rows.json); 849 skin points REST in that box on film ecafd11e
+(key skinPointsThatRestInEachBox, b6437/b6551_shape_normal_rows_
+in_the_lips_box_and_its_ends_the_laughs_14_film.json). So 715
+and 342 are of the 799 moved, not of all 849 that rest there;
+the 50 that the peak does not move are in neither count. My
+paper said "799 skin points moved" (the blocks of 3:0x PM); the
+short form "of 799" in items 5 of the blocks "in one place"
+dropped the word moved. Whether my 3:39 to 4:04 PM mails kept
+it: UNKNOWN, no copy kept. Both records mine, NOT FITTED; his
+records hold neither count.
