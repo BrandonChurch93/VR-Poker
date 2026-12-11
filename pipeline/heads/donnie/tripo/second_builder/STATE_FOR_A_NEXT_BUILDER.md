@@ -1083,3 +1083,22 @@ State at 12:29 PM MT, Dec 9:
   record committed beside the sheet.
 - B6157 (5): the read names nothing and places nothing; the film ears stay NOT MET by name.
 - Rough brows, counts alone (jobs 1231 to 1233): ROUGH_BROWS_ONE_BUILD_WORDS_BARS_FORECAST.md, last section. Not offered.
+
+## 4:26 AM MT, Dec 11: the rough brows' rule is CLOSED NOT MET ON PAPER (B6162 (5)); the ear sheet is out as m524
+
+- B6162 (4): the line over 1 mm was worded on paper first (8dc3a612c): seat px over 1 mm from his file either way not more
+  than the standing rough reads (1,750 and 1,219 at 26.3; 6,789 and 4,771 at 13.3). Whether it is a bar is the lead's.
+- B6162 (5): MEASURED by brow_shares_beside_bars_3_4_6_and_the_line_over_1_mm.py (640c6f0ea; report at 013f298c9) on the
+  counts of jobs 1231 and 1232: of 12 and 12 rule lines none meets bar 3, bar 4, bar 6's counted lines and the line together.
+  So the rule is closed NOT MET on paper and NO build is made. The ONE scratch build stays unspent. Do not reopen it
+  without the lead's word. Mailed 4:24 AM MT.
+- B6162 (6), as mailed: bar 5 can be read by a count in memory; bar 7 and bar 6's px over 8 cannot.
+- The clerk (4:21 AM MT): the sheet is out as m524 to two readers. His words for next time: name the commit by its FULL
+  hash; put the questions IN THE MAIL, not in a second file. He told the lead that the sheet's left picture (the copy of
+  F3) stands in px in commit aa2024eda, and that the lead's word is that such a copy comes as a recipe (the picture and
+  the box), not in a commit. I said the same to the lead at 4:24 AM MT and rewrite nothing without his word.
+  For the NEXT sheet: ask the lead first how the left picture goes.
+- When the clerk writes that BOTH readers have ended: transcribe the answers to a JSON as the reader's first lines say, run
+  rhf6/ear_sheet_answers_beside_key_and_forecast.py (173297b22; no key in it) with --key /dev/shm/k/ear.sheet.KEY.json,
+  mail the lead (forecast held or missed by pair; nothing named, nothing placed), and only then commit key and record
+  beside the sheet on sheets/donnie_head_second.
