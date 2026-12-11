@@ -1,0 +1,11 @@
+Line 4, the far dots, rough: 661,384 at tick 71: is it my rounding. Written at 8:56:50 PM MT Dec 10, before any number of it.
+No make, no draw, no bar moved. Nothing carried, placed or named. A PRINT, NO BAR.
+WHAT dots20 PRINTED (python3 t2_dots20.py, 3b9ddfde): at sample .625 .125 the skin's front triangle 6452 stands OUTSIDE by 0.0055 px on
+ my grid and INSIDE by 0.0043 px unrounded; the skin's back triangle 3989 has the same two numbers, so the edge they share is a fold's
+ outline. Behind it the piece's 11775 covers, 2.25 px inside. That is case (a) of dots20.words.txt as far as it goes.
+THE READ: t2_dots21.py: the three corners of 6452, 6451 and 3989 as the rounding sees them, in sixteenths; how far each stands from the
+ half where the rounding turns; and whether moving ONE corner ONE grid step (to the other side of its rounding) makes the rule cover.
+WHAT IT MAY SAY, written before: (a) a corner of 6452 stands within about 0.01 of a sixteenth of the turn AND that step makes the rule
+ cover: then a 32-bit sum may round it the other way and the px is my rounding against the GL's; I would call it LIKELY, not shown,
+ since I do not run the GL's sums; (b) one step makes the rule cover but no corner stands near the turn: then rounding of the corner
+ does not carry it and the px stays UNKNOWN; (c) no one step makes it cover: UNKNOWN.
