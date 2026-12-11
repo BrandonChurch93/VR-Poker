@@ -4550,3 +4550,26 @@ Set beside QH5: bars 0; 714; 2.81 mm; move 1.419 mm; cells 538; 1,092; 2,149; 3,
 in the box toward / from 1,625 / 1,167; 3,217 / 3,030; 1,527 / 1,194; 2,925 / 3,039; 8 places on the list.
 A factor is worded as a rule only if all five bars read met by its count; a red is said as red; QH5 stands as worded
 until then. Counts in memory; no head file written; nothing built; the ONE build unspent; no bar moved.
+
+## 7:09 PM MT, Dec 10: job 1177 read (107 s): QH4's px by the corner that carries them; the list
+
+MEASURED by the tool's print (a count in memory on the standing rough 0ede6f9a with QH4's record 6c061e9f; the record
+says 0 files differing from commit 98693a0ec). Px that change by over 0.25 mm where his file has a place: 3,519; 8,701;
+3,468; 8,905 (as job 1159 read them). Places with more px from his than toward in all four seat reads, by the carrying
+corner: 8: 2509, 2550, 3909, 4124, 4134, 4179, 4222, 4247 (none shares its place with another point).
+
+| place | QH4 move mm | px toward / from his: 26.3; 13.3; 26.3 mirrored; 13.3 mirrored |
+|---|---|---|
+| 2509 | 1.4 | 2 / 40; 13 / 195; 3 / 52; 12 / 259 |
+| 2550 | 1.348 | 4 / 163; 18 / 709; 15 / 124; 56 / 542 |
+| 3909 | 0.785 | 5 / 64; 10 / 236; 11 / 22; 38 / 73 |
+| 4124 | 0.439 | 17 / 46; 64 / 207; 20 / 71; 78 / 300 |
+| 4134 | 1.361 | 27 / 51; 30 / 104; 30 / 103; 14 / 274 |
+| 4179 | 1.489 | 72 / 199; 349 / 810; 81 / 187; 359 / 744 |
+| 4222 | 1.411 | 57 / 204; 283 / 725; 60 / 227; 274 / 786 |
+| 4247 | 0.98 | 19 / 33; 73 / 139; 13 / 26; 48 / 110 |
+
+Against the list by nearness (2550, 2578, 3894, 3905, 4124, 4179, 4222): 2578, 3894, 3905 are not on this one; 2509,
+3909, 4134, 4247 are. Three float32 records made from QH4's float32 places with these 8 shortened (the record maker's
+print: 28 places kept bit for bit; greatest move 1.419 mm in each; mean 0.668, 0.604, 0.54 mm at 0.75, 0.5, 0.25).
+Jobs 1178 (times 0.5), 1179 (0.75), 1180 (0.25) count each, one at a time. No file written; nothing built; no bar moved.
