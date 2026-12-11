@@ -4535,3 +4535,18 @@ farther back (248); 4179 and 4222 stood within 0.2 mm of his and go back (426 an
 So the 7:00 PM read's "not so" at 2578 and 3905 has its answer by this count: they carry no px; the px near them in
 the picture are carried by other corners. QH5's bars and px counts stand as counted; its choice of points rested on a
 list by nearness. It names no bar and words no rule. No file written; nothing built; the ONE build unspent; no bar moved.
+
+## 7:06 PM MT, Dec 10: words pushed BEFORE the counts: the list by the carrying corner on QH4, then shortened (jobs 1177, 1178)
+
+(A wording of the section above made exact: at 4179 and 4222 the MIDDLE of ours less his at standing reads within
+0.25 mm; the px themselves stand on both sides.)
+QH5 was QH4 with a list by nearness in the picture shortened. The like pass with the list by the carrying corner:
+- Job 1177: the reader of job 1176 on QH4's float32 record. The list is what it prints: the places with more px from
+  his than toward in all four seat reads. One pass; the list is not counted again.
+- Job 1178: QH4 with those places' moves (every point that shares a place alike) times 0.75, 0.5 and 0.25, each on its
+  own float32 record made from QH4's float32 places; on each, tools unchanged: the five bars (as written 4:12 AM; none
+  moved), the px toward his or from it by part, and the reader by the carrying corner.
+Set beside QH5: bars 0; 714; 2.81 mm; move 1.419 mm; cells 538; 1,092; 2,149; 3,179; mirrored 482; 1,197; 1,905; 3,287;
+in the box toward / from 1,625 / 1,167; 3,217 / 3,030; 1,527 / 1,194; 2,925 / 3,039; 8 places on the list.
+A factor is worded as a rule only if all five bars read met by its count; a red is said as red; QH5 stands as worded
+until then. Counts in memory; no head file written; nothing built; the ONE build unspent; no bar moved.
