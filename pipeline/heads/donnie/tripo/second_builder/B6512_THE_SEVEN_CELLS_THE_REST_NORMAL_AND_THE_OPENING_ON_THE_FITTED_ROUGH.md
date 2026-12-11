@@ -1260,3 +1260,30 @@ within the brows' bound of my records' "the laugh's peak" face:
 0.349 mm on the films, 0.341 mm on the join's rough. A bound from
 whole-box largest moves, not a read of the ring's own points; it
 calls nothing MET and lays nothing beside his px.
+
+## B6551 (2), third line: FORECAST before the read (3:25 PM MT)
+
+B6551 (the lead, 3:22 PM MT) asks which 4 shapes differ and by
+how many mm at the lips at F1.33's own weights. Sought in the
+records first: F1.33's own weights at its peak stand in my own
+NOT_MET.md line 3151 (Dec 10, laugh_peak.sh, the first builder's
+probe; the body's mouthOpen 1, the tick of the largest jawOpen),
+14 shapes: eyeBlink 0.067 both, jawOpen 0.6, mouthSmile 1 both,
+mouthLowerDown 1 both, mouthUpperUp 0.25 both, browInnerUp 0.36,
+browOuterUp 0.34 (left) and 0.38 (right), cheekSquint 0.75 both.
+STATED from that paper; not printed again now.
+
+A new reader, committed with this block and not yet run:
+two_fitted_files_at_named_weights_point_by_point_in_the_lips_
+box.py. A = a copy of the join's film db9ba1f1, B = 2da45963
+(/dev/shm, both FITTED). Box of rest places x -40 to 40, y -102
+to -78 mm, parted at y -90.1 (the lips' line of the join's film
+in upper_lip_by_parts.json). Skin alone (the fit's mark 0).
+- X1: rest: 0 points apart. Exactly 4 shapes differ: jawOpen,
+  viseme_aa, mouthLowerDownLeft, mouthLowerDownRight.
+- X2: viseme_aa's part at these weights is 0.0 (its weight is 0).
+- X3: on the upper lip's side the largest distance apart is 4.5
+  to 6.0 mm, and A stands higher (y most plus over 4.0).
+- X4: on the lower lip's side the largest apart is under 3.0 mm.
+- X5: jawOpen's own largest part (at 0.6) on the upper lip's side
+  is under 1.0 mm.
