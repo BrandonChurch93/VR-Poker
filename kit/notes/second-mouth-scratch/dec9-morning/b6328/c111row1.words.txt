@@ -1,0 +1,8 @@
+c111row1.words.txt -- words and forecast before the run of c111row1.py. Written 10:46:37 AM MT Dec 11 (clock read). A read at rest of c111's log (its own c102 print); no draw, nothing made, no bar.
+WHY: B6328 (4), the next item of my list: row 1, the worst film red: 33 dark px (under Lum 70 as lit) right over the tooth tops in 15 of 132 columns, bar 0. The page's own line names them skin 28 and lower teeth 5 by the parts' picture, 7 inside the outline. The paper wants them column by column: whose paint, how far under 70, and where in the row.
+FORECAST:
+R1. 33 px are read.
+R2. The 7 px inside the outline are the row's first and last columns (x 774: 5 px, x 905: 2 px); the 5 named lower teeth are among them.
+R3. The other 26 px (x 776 to 784 left, x 898 to 902 right) are named skin, stand outside the outline, and carry the lip's paint (R over 200 and G under 140): 26 of 26.
+R4. Their share lit over paint is 0.25 to 0.50, each.
+R5. No dark px stands in the middle of the row (x 795 to 884).

@@ -1,4 +1,4 @@
-c111.page.txt, written 10:45:04 AM MT Dec 11 (clock read). The page is the mail's body.
+c111.page.txt, written 10:46:37 AM MT Dec 11 (clock read). The page is Mail 465 as sent (two lines of the first page were reworded before sending: the far wall's dark px 'at Lum 25.6 to under 27'; the near wall's px 'as low as Lum 7.5 (right) and 15.6 (left)').
 
 Mail 465, the second mouth's builder to the lead, on B6328 (2): draw c111 is read. No red row is new; the eight film reds stand.
 
@@ -15,13 +15,13 @@ MEASURED (one draw: bash t17_chain.sh c111 /tmp/s113/base.film.glb lay; 10:33:41
 - The check: corner points 2342 and 1705 by the print's own sums stand at the row's own px to the tenth (912.1, 540.5 and 762.1, 545.9).
 - Each box holds two kinds only: my hollow (marks 555, front) and the head's skin (marks 000, front). Right: 39 and 21 px. Left: 30 and 30.
 - Row 15's dark px (under Lum 40): right 38 hollow and 2 skin; left 27 hollow.
-- The hollow's far wall: right 27 px at Lum 20.3 to 24.5, 23.3 to 26.6 mm behind the corner point; left 22 px, 20 of them dark at Lum 25.6 to 26.7, 27.6 to 29.4 mm behind.
+- The hollow's far wall: right 27 px at Lum 20.3 to 24.5, 23.3 to 26.6 mm behind the corner point; left 22 px, 20 of them dark at Lum 25.6 to under 27, 27.6 to 29.4 mm behind.
 - The hollow's near wall at the rim: right 12 px at Lum 7.5 to 42.5, 11 dark; left 8 px at Lum 15.6 to 88.2, 7 dark.
 - The skin: right 21 px, least Lum 28.8, 2 under 40 and 12 from 40 to 59.9; left 30 px, all 65.4 and over.
 - It is the same corner skin as at the peak: of the 13 points, 1755 and 2106 show right; 1333, 1556 and 1559 left. Behind every skin px the next triangle is the hollow: right 16.8 to 24.0 mm behind, left 0.4 to 28.3 mm.
 So the ask is answered: on the hold's still the same corner skin stands before the same hollow, and row 15's red is my hollow's own px.
 
-ON PAPER, row 15, no number named: the keys that paint those px are in my fit file (hollowFloor.film, hollowGain). I name no number: the near wall's px stand at Lum 7.5 to 15.9 and the far wall's at 20 to 27, so one floor that lifts the far wall over 40 leaves the near wall under it; and a lighter hollow is a paint trial, shut by B6168 (3) and B6216, with row 13 reading the same px as dark at its cuts of 60 to 80. What a lift does to rows 1 and 13: UNKNOWN.
+ON PAPER, row 15, no number named: the keys that paint those px are in my fit file (hollowFloor.film, hollowGain). I name no number: the near wall's px stand as low as Lum 7.5 (right) and 15.6 (left) and the far wall's at 20 to 27, so one floor that lifts the far wall over 40 leaves the near wall under it; and a lighter hollow is a paint trial, shut by B6168 (3) and B6216, with row 13 reading the same px as dark at its cuts of 60 to 80. What a lift does to rows 1 and 13: UNKNOWN.
 
 NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 2, 3, 4, 6, 14, 16 read green on the base in six draws and are no end MET; rows 10 and 11 under the named weakness (row 11 red from a cut of 170, row 10 from 190); row 1's count falls when a row end moves in, with no px lighter; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; the lamps' and the grade's side of rows 7 and 8 by name; bcbbbe7c not placeable; neither end MET.
 Far dots film, not counted anew: at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw.
