@@ -1,0 +1,74 @@
+THE CARRYING, ON PAPER. B6100 (4) and (5). Written 1:48:43 AM MT Dec 11, 2026 (clock read). From prints I hold; no draw, no run, nothing made.
+Every line below is MEASURED by me (print named), STATED (who), or UNKNOWN. Nothing here is called met. All 15 lines of the table stay NOT MET.
+
+THE TWO SIDES
+  bcbbbe7c: my scratch read tree. Donnie's pair: film 1b847a62, rough 695d329a. Fit: lower row film 11.0 mm, upper shift film -2.25 mm; head file ecafd11e.
+  the tip: the joined line. Read by me as 4e2fcf666 (Dec 9), bfa3d3fa (Dec 10, 7:52 AM MT), 3d532969 (Dec 10, 12:14 PM MT). Pair: film db9ba1f1, rough 6d6ee6fb. Head file 657a61c8.
+  The two film files stand on two head files as well as on two fits (list line 8, MEASURED there). A carrying of the pair carries both.
+
+A. THE FILM PAGE'S 16 ROWS (tests/world.donnie.mouthpage.test.ts; the tip does not list this file)
+  On bcbbbe7c: STATED by the kept log /tmp/s95/page_read.film.log, 8 failed | 8 passed.
+  On the tip: UNKNOWN, all 16. I hold no page draw of the tip's film db9ba1f1.
+    MEASURED: grep 'donnie film db9ba1f1' over my kept logs finds 14, none of the mouth page.
+    What would print it: ONE film page draw of the tip's film on bcbbbe7c's page, about 600 s. Not opened; I ask it here, I do not make it.
+  row | on bcbbbe7c | on the tip
+   1 dark over the tooth tops        | RED 33 px in 15 columns, tallest 5 (bar 0)          | UNKNOWN by the page. x2 on m458, his rule: 274 on the tip, 10 on the tree
+   2 columns, no bar                 | green (a reading)                                   | UNKNOWN
+   3 end bands' light                | green 0.827 and 0.701 (bars 0.84, 0.72)             | UNKNOWN by the page. x2's rule E on m458: right end 0.87 to 0.88 tip, 0.66 to 0.70 tree
+   4 level run of the lower edge     | green 13 px (bar 14)                                | UNKNOWN
+   5 end bands' height               | RED 0.756 and 0.805                                 | UNKNOWN
+   6 light's fall into the corners   | green 0.736 and 0.614 (bars 0.78, 0.75)             | UNKNOWN
+   7 teeth over the lip's top band   | RED 1.058 against the copy's 0.986                  | UNKNOWN
+   8 lower lip's fall of light       | RED 1.064 against the copy's 1.18                   | UNKNOWN
+   9 outermost 8 in 100              | RED 0.712 and 0.805                                 | UNKNOWN
+  10 low points, 6 to 8              | green 6 (the sixth hangs on one px; e91.out)        | UNKNOWN
+  11 inside the row, steps           | green 0 steps, 0 low points of 4 columns or fewer   | UNKNOWN
+  12 the row thins to its ends       | RED left 0.673 (right 0.668 holds, floor 0.637)     | UNKNOWN
+  13 dark at the corners, width      | RED 0.076 and 0.096, row 0.828                      | UNKNOWN
+  14 outline outside the head        | green 0 px                                          | UNKNOWN
+  15 the hold, corner pits           | RED 38 and 27 px                                    | UNKNOWN by the page
+  16 the hold, line over the tops    | green 0 px of the piece (7 px of skin)              | UNKNOWN
+
+B. THE UNIT ROWS I HOLD ON BOTH SIDES
+  Tip: MEASURED Dec 10, 7:52 to 7:56 AM and 8:08 AM MT on bfa3d3fa (prints /tmp/t2d/rows.tip.out, rows.others.tip.out); 12:14 PM on 3d532969 (rows.l8tip.out).
+  bcbbbe7c: MEASURED Dec 10, 5:51 to 5:53 PM MT (print /tmp/t2d/rows.wr2base.out) and 11:45 AM (mi.bcb.out).
+  test | on bcbbbe7c | on the tip
+  scene.donnie.mouth-inside | 15 of 16; RED rough row A (16 columns). Film lower row 11 px over 20, 0.55, bar 0.58: passes | 9 of 10; RED film lower row 12 over 19, 0.63. The tip's copy holds no row A
+  scene.donnie.mouth-tone   | 4 of 4 | 4 of 4 on bfa3d3fa and on 3d532969
+  pipeline.mouth.bytes      | 2 of 4; RED Sal's two (not mine) | 2 of 4; RED Sal's two
+  scene.men.holds           | RED 1, Donnie's lips.measured.json (list line 10) | 15 of 15 on 3d532969
+  mouth-reach 8, mouth-rim 2, mouth-rows 4, tongue-width 4, mouth-neck 6, mouth.bake 1 | not in the prints named above: UNKNOWN here | all green on bfa3d3fa
+  OWN SLIP, found writing this page: table line 12 reads "0 of 4 by the old tool". By list line 217 that 0 of 4 stands on the trial 8261cbba alone.
+    By the prints above the tip reads 4 of 4 and bcbbbe7c reads 4 of 4. So line 12 holds NO carrying: there is nothing in it to rule. My table said otherwise.
+  So of lines 8 and 12 one reading is a carrying: line 8, 0.63 to 0.55.
+
+C. FAR DOTS, the tip's film beside the base's, both on bcbbbe7c's own file (my test; the tip does not list it)
+  The tip's film: STATED by /tmp/l11/far_tip.film.log (5 failed | 6 passed | 1 expected fail): near px 4, 103, 110, 1 by the old rule on the list; the slit 22.
+  The base's film: at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw.
+  The tip's film by the other two counts: UNKNOWN (not read).
+
+D. WAS THE PAIR ON bcbbbe7c READ BLIND
+  Yes, once, as a whole pair against the tip's: sheet m458 (my s96), readers x2 and z2, read by my key in my Mail 180 (Dec 9, 2:18 PM MT). All STATED by them.
+  Outcome, both readers: the TIP's cell shows a fault the other does not in rows 1 to 7 (dark strip over the teeth, corner blotches, wedges, slits); neither in rows 8 and 9.
+  In the TREE's cell alone they name: the right end of the film row much darker (0.66 to 0.70 of the middle; tip 0.87 to 0.89); saw-toothed lip edges at the corners (film row 4);
+    a lump on the upper lip's rim at the right (film rows 1, 3; the lip is the head's); slits at the right end on rough.
+  x2's counts, tip | tree: dark px right over the upper teeth, row 1 274 | 10; row 2 22 | 0; row 3 155 | 19; row 5 153 | 3; row 6 8 | 2; row 7 12 | 14.
+  Not read blind: the film file's bytes as they stand were also seen on m446 (as fs1e) and as the base cell of m480 and m519; those sheets read trials against it, not it against the tip.
+  No sheet read the pair against the copy of F3 with the copy at the left (m519 went out without it).
+
+E. EVERY ROW THE CARRYING WOULD TURN RED (green or unread on the tip today, red on bcbbbe7c)
+  1. scene.men.holds, Donnie's lips row: 15 of 15 on the tip, RED on bcbbbe7c. The record is the men's builder's (line 10).
+  2. ui.portraits 1, join.portraits 2: MEASURED red on the tip 3d532969 with another pair laid over it (print /tmp/t2d/rows.l8d1.out, 5 stray files; which pair, by the
+     print's name d1 alone, I do not say from memory). With bcbbbe7c's pair laid: not read; the same rows red is my guess. men.headdrawn's head.json row: list line 14. Not mine.
+  3. mouth-inside's rough row A: RED on bcbbbe7c. It turns red on the tip only if the test file is carried too; the tip's copy has no row A (line 6).
+  4. pipeline.mouth.bytes, Donnie's rows: UNKNOWN. Green only if built/bytes.json is carried with the pair and the test builds what the fit builds (line 13).
+  5. If my page file and far-dots file are carried: the page's 8 film rows above (1, 5, 7, 8, 9, 12, 13, 15), its 10 rough rows (1, 2, 4, 5, 7, 8, 9, 10, 11, 14),
+     and the far-dots film rows come onto the line RED. If the files are not carried, no bar on the line reads them, and they stay NOT MET on my list by name.
+  6. What a carrying turns green: mouth-inside's film row, 0.63 to 0.55.
+  7. UNKNOWN: every browser row of other owners on a line with this pair (I do not run them); a graphics card's draw of any row.
+
+F. B6100 (5): A BARRED LINE WHOSE RULING'S GROUND I HOLD CHANGED
+  None of lines 1, 2, 3a, 5, 9, 13 and rough 4.
+  One thing that touches grounds, said plainly: my reckoner t2_row13k.py kept the far sides of every draw (c92c.trial.out, MEASURED 1:43 AM MT).
+    Prints that stand on it: b6015 row13k.out, l7.out, l7r.out; b6100 c92.*.out, c92b.*.out. Its outlines are the same for both sides; what it says shows is not proven.
+    Whether any ruling above leans on those prints: UNKNOWN, not traced. I read them again with the near sides kept before I lean on one.
