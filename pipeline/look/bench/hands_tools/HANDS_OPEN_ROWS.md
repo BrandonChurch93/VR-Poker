@@ -615,3 +615,11 @@ Four rows carried since the morning, by file read and the records alone (nothing
   /tmp copies, no draw): ours' cloth in the span 0.992 to 1.004 of the box's, the copies' 0.903 to 0.952. The copies'
   dark is a run of lines through each row, lowest 0.59 to 0.81 within 2 px of the row's line, under 0.95 over 0.017
   to 0.038 W; ours' lowest 0.90 to 0.95, 1 to 5 px off the row, under 0.95 over 0 to 3 px (0 to 0.013 W).
+
+## Added 21:16 MT (no row above is taken away)
+
+- Film's 0.034 left with all hem parts off (HEM_CAUSE_READ.md, hem_sheets.py in hem_rim/; by file, no draw): the
+  roughness holds no mark by the hem on either tier (0.925 to 0.932, the body's 0.928); the bend picture leans the
+  step's face away by 4.0 degrees on film and 6.3 on rough. Neither sheet holds it. Still UNKNOWN which of the
+  film's own shine, the three top lights' shadows, the samples or the shadow pass's hand holds it.
+- The digest's rows "the thread close by the rows" and "the trough" carry tonight's reads (the cause cell).

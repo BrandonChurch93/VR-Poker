@@ -258,3 +258,28 @@ Red first, of these reads:
 - These reads do not part the two roads (the lip in the picture alone with the hem's normals as built; or the
   hem's normals changed and a lighter lip): each reads near the bars on rough and neither is inside all four at
   the three frames. What a build of either reads is UNKNOWN: none is built.
+
+## Film's 0.034 left with all off: the other two sheets, by file, added 21:16 MT (hem_sheets.py in hem_rim/; no draw)
+
+What stood: with the four parts and the occlusion off and the plain cloth, film's last 3 px read 0.966 where rough
+reads 1.001; what holds film's 0.034 is UNKNOWN. That draw changed the colour picture alone; the bend picture and
+the roughness stayed as built. Read here on the sheets made in /tmp from the standing script, over the step's face
+and foot (v 0.1930 to 0.2020, u 0.60 to 0.95). Print: `t_hem_sheets.txt`.
+
+| by the hem | film | rough |
+|---|---|---|
+| roughness (the body's 0.928 on both) | 0.925 to 0.932 | 0.927 to 0.932 |
+| the bend picture's lean along v, mean of the lines (least, most) | -4.0 degrees (-7.5, +2.7), 10 lines | -6.3 degrees (-10.6, +4.3), 5 lines |
+| the bend's spread, by the hem and on the body | 15.3 and 22.2 degrees | 16.9 and 26.7 degrees |
+
+- The roughness holds no mark by the hem on either tier.
+- The bend picture leans the step's face away by more on rough than on film. So neither sheet holds a dark that
+  film has and rough has not. They are ruled out as the holder of the 0.034, by file and not by a draw.
+- Still not parted (UNKNOWN which holds it): the film's own material's shine (level 0.22 at IOR 1.35, where rough
+  takes its shine from a small picture); the three men's top lights, which cast a shadow on film alone; the 16
+  samples a frame against 4; the hand's own form in the lamp's shadow pass.
+- Its size beside the bar: (H3n) wants 0.936 to 1.168 and film stands 0.707 to 0.807 as built; the two parts that
+  hold the dark (the step's face turned from the lamp, the shade under the hem) give 1.054 back with the four off.
+  The 0.034 is 15 in 100 of the dark. No draw is named for it.
+
+No trial is offered. No bar is moved.
