@@ -57,3 +57,17 @@ trial not built); NOT YET READ 0; in all 21.
 
 What "not in his records" rests on: the searches named in each
 row, no more. A record I did not think to search for may hold it.
+
+## Checks after the push of f7d6a9221 (2:03 PM MT, by file, no draw)
+
+- A miss of order: the cell of No. 16 was written from my own long
+  paper's lines 285 to 288 before his record was opened again. Opened
+  since: lid_looks_on_the_file.json at the look up, the page's lids,
+  underTheMiddle reads 0 on film eyeball_R (760 places, all above),
+  film eyeball_L (2,499, all above) and rough both balls (0 places).
+  MEASURED by his tool, read by file. The cell holds.
+- No. 18, the search said in full: 7 of his files name the fitted
+  film's 2da45963 (rg, second_builder left out); the word turned
+  stands in none of them. The cell holds.
+- No. 17 rests on the row's note and the record's first line alone;
+  the record's readings were not opened.
