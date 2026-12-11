@@ -1,0 +1,8 @@
+start 7:20:41 PM
+points moved 36 ; greatest move mm 1.419 ; mean 0.668
+seat 26.3 {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 3368, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 17, 'placesWhosePxGoFromHisInMorePxThanToward': [2509, 2550, 3894, 3909, 4124, 4134, 4179, 4222, 4247, 4427, 4438, 4447]}
+seat 13.3 {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 8125, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 74, 'placesWhosePxGoFromHisInMorePxThanToward': [2509, 2550, 3894, 3909, 4124, 4134, 4179, 4222, 4247, 4548]}
+seat 26.3 MIRRORED {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 3296, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 20, 'placesWhosePxGoFromHisInMorePxThanToward': [2509, 2550, 4124, 4134, 4179, 4222, 4247, 4438]}
+seat 13.3 MIRRORED {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 8271, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 77, 'placesWhosePxGoFromHisInMorePxThanToward': [2509, 2550, 4124, 4134, 4179, 4222, 4238, 4247, 4391]}
+places with more px from his than toward in all the seat reads [2509, 2550, 4124, 4134, 4179, 4222, 4247]
+exit 0 7:22:33 PM
