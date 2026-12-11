@@ -1,0 +1,16 @@
+c92c, words before the run. Written 1:42:53 AM MT Dec 11, 2026 (clock read). B6100 (3). Paper and file reads only: no draw, no light, no bar, nothing made.
+WHY. c92b (prints c92b.trial.out, c92b.base.out) shows the head's hollow, 22 to 25 px, over the tooth tops in the last columns, and skin 0 to 3 px.
+  The page's log of the trial says the 41 dark px are all skin by its parts' picture. The two disagree.
+OWN SLIP, found by reading the reckoner /tmp/l26/t2_row13k.py line 31: the tool keeps ONE facing of every draw, and finds which from the upper
+  teeth alone, by the third of their triangles with the LARGEST third number of the tool's px(). An outline is the same for both facings, so the
+  reckoner's own check (0.8 px) cannot tell a wrong facing. The page's flat draw keeps each draw's own side (mouthpage.ts line 434, side: mat.side);
+  the face's draw is one-sided in the file (MEASURED: glbio.load of base.film.glb, donnie_clay_face doubleSided None).
+THE ONE THING CHANGED from c92b (B2983): the facing kept for each draw is found from that draw's own triangles nearest the eye in world metres
+  (the nearest 5 in 100 by centre), the head's from its skin alone. Nothing else: same record, same eye, same box.
+WHAT IT PRINTS, trial 7a0e61ff then base 1b847a62: the three facings found beside the reckoner's; per column of the outline that shows, the tallest
+  run of skin that ends right over an upper tooth px (the page's dark rule starts right over the first lit tooth px and climbs); the column of the
+  tallest, its top and bottom rows; the same column on the other file by its box x.
+FORECAST (a guess, said so): the head's facing comes out the other way from the reckoner's; with it, skin stands over the tooth tops; the trial's
+  tallest run is 10 px or more, at box x 240 or more; the base's same column reads under 10.
+WHAT IT CANNOT PRINT: which px are dark. That is the light's, and no draw is made on this ruling. So a column printed here is where skin stands
+  tallest over the teeth by the files, a stand-in for the 17 px run, and is named so.
