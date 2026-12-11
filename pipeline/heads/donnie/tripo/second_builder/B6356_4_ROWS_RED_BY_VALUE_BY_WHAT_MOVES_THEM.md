@@ -960,3 +960,76 @@ tools, read by me; no note names an owner):
   not in the record.
 So the 14 are red by the bar's reach on a one-draw body; no head
 byte moves them unless the chin no longer drops behind the jacket.
+
+### B6402 (6): for each group, the one read-only read that would tell most. NOT RUN (12:17 PM MT)
+
+Each forecast is written here before any run. None is run. None
+builds, names or places anything. A read on a scratch or fitted
+file calls nothing MET.
+
+1. THE HEAD'S SHAPE (the 646 turned triangles, film).
+   Read: the first builder's reader, unchanged,
+   `turned_under_the_lip_by_part.py --tier film --fitted` on the
+   standing film's fitted file 2da45963 (on this disk at
+   /dev/shm/f/w7.j3.n.film.glb, sha256 MEASURED 12:14 PM; named by
+   fitted_by_the_joins_fit_film.json). No browser.
+   Forecast: at the widest speech face 248 turned (236 to 260
+   taken as held): 154 the head's skin (146 to 162), 94 the fit's
+   piece (86 to 102). At jawOpen alone 22 = 19 and 3 (each within
+   3). From: the older film c79d6710 reads the same 646 by part
+   and read so through the fit.
+   Tells: how many of the 646 stand on the page's own file and are
+   the head's. It does not split them into lining, fold and rest.
+
+2. THE PAINT (rough's two discs, hue 60.5 degrees against 5).
+   Read: the row's own count (discOf in shapes.test.mjs, B1646
+   (5)) on two files, no browser: the standing rough 0ede6f9a and
+   the older rough 205d9630 (a copy out of git history). Today's
+   read found the balls' COLOR_0 differ between those two.
+   Forecast, the less sure: 205d9630 reads over 5 degrees too
+   (within 15 of 60.5). If it reads 5 or less, a step of the head
+   after it changed the hue.
+   Tells: whether the discs' hue is a later step's or stood so.
+
+3. THE LAMPS AND THE GRADE (the upper lip's 6 rows, cannot say).
+   Read: the rows' own reader (lips_on_the_page.py) on a still of
+   HIS file (Brandon's Tripo head laid in the head's frame in /tmp
+   by from_the_hairs_builder/his_arrays_glb.py, never in git), the
+   same page and camera. Two browser draws, one at a time.
+   Forecast, the less sure: his file reads under 0.060 at the
+   middle on both drawers, as ours does.
+   Tells: if so, the cause is his shape at rest (B970) under the
+   page's lamps, not the fit. If his file is over the bar, the fit.
+
+4. THE MOUTH'S PIECE (the 4 silent rows: band 1, dark line 2,
+   closed smile 1).
+   Read: line_px_by_part.py's naming (each dark px by the triangle
+   the page draws there) on the stills B3227 (2)'s row reads, the
+   head file NOT fitted, both tiers. Whether those stills are on
+   this disk: UNKNOWN; if not, two browser draws.
+   Forecast: film's 13 columns: over half their px on the head's
+   skin at the upper lip. From: the first builder's record holds a
+   trial of the head alone (upperLipStripBehindTheFront, not
+   landed) that read 0 columns on film against 13, and 96 on rough
+   against 48. Rough's 48: the less sure; under half on the skin
+   that owns texels.
+   Tells: whether these rows are the head's skin's or the head
+   file's own mouth draw's and lining's.
+
+5. THE PAGE (the 10 rows at the spoken frames).
+   Read: chin_px_by_part.py --line public/faces/A6.79.json
+   --frames 171,119 on the page's dumps, both tiers, the counted
+   px named by the body's draw. Whether the tool names parts for a
+   line's frames, and whether the dumps are on this disk: UNKNOWN,
+   not looked for. No browser if the dumps stand.
+   Forecast: every counted px (film 3 and 1; rough 1 to 18) is the
+   jacket's, its rib's, the zipper's or the tee's; the body's skin
+   0. From: the 14 rows of B2103 (4) read so at every pose.
+   Tells: whether any of the 24 touches the body's skin at all.
+
+From his record, found while writing 4 (MEASURED by the first
+builder, line_above_the_tooth_tops_on_the_page.json): B3227 (2)'s
+stills are of the head file as it is, not fitted. So "the mouth's
+piece" in my group's name is wrong for those rows: what stands
+above the tooth tops there is the head file's own. A miss in the
+group's name, the fifteenth wrong word.
