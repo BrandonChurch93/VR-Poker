@@ -63,3 +63,15 @@ FORECAST: (b) on the tick the cut's clip begins on reads about 61.2 mm into step
 the 1.0 mm is the breath of that tick, which the reader's "own step from rest" (read at T0) does not carry; a
 smaller part (about 0.014 mm a degree) is the shoulders standing turned. MOST LIKELY WRONG: that it is the
 breath; it may be the reach to the money solved from turned shoulders. Cost 20 to 40 s, 0 MB.
+
+## Addendum 2, 9:04 AM MT: the second print is read; the same print once more on f0ce806f, words before it
+
+READ (9:01:09 to 9:01:14 AM, 5 s, 1 passed, copy removed, git status 0 lines). MY FORECAST WAS WRONG AGAIN: it is
+not the breath. From his rest, begun on any of eight ticks, the wrist goes 60.15 to 60.21 mm into raise.3 steps 1
+and 2. What differs is the shoulders: from his rest they step -0.250 degrees on each of those steps (the look's
+own turn for the raise, paced), and the wrist goes 60.16; after the cut they stand (the build's hold, a step of
+0.000) and the wrist goes 61.18 to 61.24.
+THIRD RUN: the same second print (copy2.py, the same row) on f0ce806f (scratch/men_builder-b5978-rows), to read
+what the shoulders step there on the same steps; then back to feff06f0. FORECAST: after the cut of sip.1 on step
+35 the shoulders step +0.250 degrees on raise.3 steps 1 and 2 and the wrist goes about 62.2 mm: a quarter of a
+degree is about 1.0 mm of this wrist on these steps, with the arm from rest, against it on f0ce806f. 5 s, 0 MB.
