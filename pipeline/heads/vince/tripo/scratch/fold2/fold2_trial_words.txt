@@ -1,0 +1,91 @@
+fold2_trial_words.txt -- THE SCRATCH TRIAL "fold 2": ITS WORDS, ITS FORECAST AND ITS BARS, written before any tool of the trial exists.
+Written 2:23:23 AM MT, Friday December 11, 2026, by /root/vince_head_second, on the lead's B6111 (4) to (7) of 2:11 AM MT.
+Labels: MEASURED = read in a print or on screen before this file was written; STATED = someone says so (named); FORECAST; UNKNOWN.
+No word here says how anything reads to the eye. Nothing of the trial is placed, named, offered or laid, and no sheet goes to the
+clerk, before the lead rules on its mail (B6111 (6)). A bar NOT MET is mailed as numbers, with no mend and no second make.
+
+1. WHAT IS MADE (one make, film alone).
+ The form "fold 2" of p1_make_paper.txt, found again by the pushed way2_forecast.py up to its line "def wf(face):" (as
+ p1_form_points_read.py carried it at 2:06 AM MT: 98 points at 71 places, all fold points, greatest drop 0.86 mm, MEASURED), is
+ written into the placed film's shapes mouthStretchLeft and mouthStretchRight AND NOWHERE ELSE: at each of the 98 points each of
+ the two shapes' move takes (the point's drop / 0.90) more down in y, in float32. No rest place, no normal, no colour, no other
+ shape, no other point, no word of the JSON part changes. Point 5830 is not in the trial. The rough is not made.
+ The film is read from commit 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 itself (git show), not from /tmp.
+ The make is NOT MADE, and I say so in one line, if any of these fails in the tool before it writes:
+   - the form's line is not Dec 10's kept line character for character;
+   - either shape does not already name all 98 points in its sparse rows (then bytes would be added);
+   - the two accessors' min and max in the JSON part (MEASURED 2:15 AM MT: both carry them) would no longer be the moves' own
+     least and greatest after the write (then the JSON part would have to change);
+   - the root's free disk reads under 1,645 MB at the tool's start.
+ The made file is written to /dev/shm/fold2/vince-head.film.glb. It is laid in public/assets/men/ and in
+ pipeline/heads/vince/tripo/built/ on NO branch. On the trial's branch it lies at
+ pipeline/heads/vince/tripo/scratch/fold2/vince-head.film.glb (the folder of earlier trials' files).
+
+2. WHERE IT LIVES. Branch scratch/vince_head_second-fold2, cut from 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, files under
+ pipeline/heads/vince/tripo/scratch/fold2/ only. Order of its commits: these words; the make tool; [the make] the film (subject
+ beginning "film 9,989,532 B (spare 10,468 B): "); the make's print; the test script; the test's logs. Tool and print are two
+ commits; the print comes before any test. The approved check runs before every commit; if it prints a line, no commit is made.
+ agent/head-vince stays at 85a2bb58, untouched. The pin files are not written (B6111 (3), (5)(d)).
+
+3. FORECAST OF DISK AND MEMORY (B6111 (4)), written before the make.
+ MEASURED 2:21:25 AM MT: root 1,666 MB free, /dev/shm 3,835 MB, memory available 7,017 MB.
+ Root: the trial's film as one git object: about 9 MB (zlib level 6 of the placed film is 8,907,438 B, MEASURED 2:15 AM MT); the
+   test's cache folder /tmp/vh/game/node_modules/.vite holds 8 MB now and is written over: FORECAST under 2 MB more; words, tool,
+   prints, logs: under 1 MB. The make's file, the trial's index and the logs lie in /dev/shm. Laying the film over the game
+   tree writes over a file of the same 9,989,532 B (the game tree's own film, MEASURED 2:23 AM MT) and is put back by git checkout: FORECAST under 1 MB.
+   FORECAST: ROOT'S LOW 1,654 MB (over the 1,640 by 14 MB; a margin, not room). Before each step the disk is printed; a step
+   whose start reads under 1,645 MB is not run and I say so in one line. The stop of 1,600 MB stands.
+ /dev/shm: FORECAST low 3,800 MB (film 10 MB, index 1 MB, logs).
+ Memory: the make tool under the cap of 3,000,000 kB of every read; FORECAST its peak under 700 MB (the read that carries the same
+   part, p1_form_points, peaked at 401 MB, MEASURED 2:08 AM MT). The head's test and the three faces' tests: no kept record of their memory in
+   my notes, UNKNOWN; FORECAST the test's take under 3,000 MB, so MEMORY'S LOW 4,000 MB. It is read once a second from
+   /proc/meminfo by the test script's own shell while the test runs (no second process of weight; said here before).
+ One process at a time: nothing runs beside the make or beside the test.
+
+4. THE BARS, in the lead's words of B6111 (5), each with the way it is read, written before any number of the trial.
+ (a) "P1 on film 0 of 134 over 0.5 mm by the standing row, your forecast highest 0.45 mm".
+     Read: the row "SCRATCH P1: at the faces' own laugh at its peak no skin behind the lower lip stands over 0.5 mm over the lip's
+     rim within 36 mm of the middle" of Vince's film head, in the test file of agent/head-vince-own-peak-rows (branch at e1970e29,
+     file blob 8994cb38, MEASURED 2:20 AM MT), run once with the made film laid over the game tree beside the tip's own other
+     files. MET when the row passes and its print says 0 stand over. The highest it prints is mailed beside 0.5 mm with the
+     difference named a margin.
+ (b) "line 8 on film read and mailed as a number beside your forecast of 66.4 to 75.0, and over 75.0 the trial is closed NOT MET
+     by name". Read: the same run's print of row B for the film head, "the skin within 10 mm under the lower lip's line: ... points;
+     stored normal against the laugh's own surface: median ..., over 10 degrees at ..., over 20 at ..., greatest ..." (on the tip:
+     81; 16.7; 60; 25; 66.4, MEASURED in the kept log of Dec 10). FORECAST: 81; 16.5; 60; 25; 75.0. The print carries one
+     decimal: "over 75.0" is a printed greatest of 75.1 or more. My forecast stands AT the limit: no margin.
+ (c) "every other row of the head's tests no worse than it stands on the tip, each red row by name, and what the disk's room does
+     not let you read said NOT READ by name". Read against the kept log of the same test file on the tip's own files
+     (/tmp/vh/ownpeak/headtest.head.log, Dec 10: 14 failed | 32 passed | 5 expected fail of 51), row by row and print line by
+     print line, times left out. MET when (1) no row that passes on the tip fails, but the pin row of (d) on film; and (2) every
+     print line that differs from the tip's, outside the rows of (a), (b) and (d) on film, is mailed whole and none of them moves
+     its row's number away from that row's own bar. If one does, or if I cannot tell from the row's words, (c) is NOT MET by
+     name with the lines. Every red row is mailed by name. Every print line of the ROUGH head is forecast the same as the tip's.
+     FORECAST of the count: 14 failed | 32 passed | 5 expected fail of 51 (film's SCRATCH P1 turns to a pass; film's pin row turns
+     red; the 13 others red on the tip stay red: on film the toothpick's 6 rows; on rough SCRATCH P1 and the toothpick's 6 rows).
+     UNKNOWN, forecast by no sum of mine (they read faces that may hold mouthStretch): the toothpick's rows' own numbers on film,
+     the teeth's row, row A, the seeds' rows. A red among them is a red I did not forecast and is mailed at once.
+     Also read, after the head's test, as on Dec 10 after the placing: tests/faces.laugh-shapes.test.ts,
+     tests/faces.laugh-squeeze.test.ts, tests/faces.eye-disc-drawn.test.ts with -t Vince, against the kept log
+     /tmp/vh/rr/after_place.lower4.faces.log (3 files passed; 10 passed | 9 expected fail | 8 skipped of 27; 153 s; same game tree
+     a47f466e, MEASURED 2:22 AM MT). FORECAST: the same counts; differing print lines are mailed whole.
+     NOT READ in this trial, by name: tsc; the tests of the table, the shop and the hands; the gate (18 min 45 s on Dec 10); any
+     draw; any still; any blind sheet; the page. No timeout is touched.
+ (d) "the pin row at line 1146 reads red as you forecast, named a forecast red, and the pin file is left as it stands".
+     Read: on film the row "every shape but the ones the mend names moves every point, showing and hidden, as the pair before
+     moved it" fails at the expect whose words begin "shapes the mend does not name that move a point otherwise", and its print
+     says "shapes that move a point otherwise and are not named: mouthStretchLeft, mouthStretchRight" and no third name. On rough
+     the row passes as on the tip. The blobs of shape_pins.json and shape_pins.points.json in the clone are printed before and
+     after: the same. A third name, or a red on rough, is a red I did not forecast.
+ (e) "the rough files are not built and read the same to the byte". Read: no rough file is written anywhere by the trial; the
+     blobs of public/assets/men/vince-head.rough.glb and pipeline/heads/vince/tripo/built/vince-head.rough.glb in the trial
+     branch's tree, read from GitHub after the push, against the tip's (both b8de1b3f at the tip, MEASURED 2:21 AM MT).
+ Beside the bars, forecasts of the make's own print (no bars): bytes of the film 9,989,532 B, +0 B, spare 10,468 B as it stands;
+ the JSON part equal byte for byte; every byte that differs lies in the y of a row of one of the 98 points in one of the two
+ shapes (at most 98 x 2 x 4 = 784 bytes); by the pin tool's own function 66 of 68 shapes hash as shape_pins.json has them and
+ the two that differ are the two named; by the carried sum the row at the page's own peak reads 0 of 134 over, the highest
+ 0.45 mm. The make's blob cannot be forecast; it is mailed with its sha256.
+
+5. WHAT THE TRIAL DOES NOT SETTLE (said before): P1 on rough (3 of 27) stays; line 8 stays NOT MET by name either way; along the
+ laugh's rise the fold stands over the rim with the form (12 over at 0.9 of the peak by Dec 10's sum) -- the row reads the peak;
+ how the made film draws from the seat: NOT READ (no draw). The lead rules on the trade of P1 on film against line 8.
