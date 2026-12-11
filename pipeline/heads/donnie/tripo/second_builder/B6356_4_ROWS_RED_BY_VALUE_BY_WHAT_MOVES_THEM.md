@@ -1836,3 +1836,22 @@ Forecast held: every counted px is the jacket's rib's; the body's
 skin 0. It judges nothing and no row is read by it.
 Records: b6437/read5_rough_by_the_film_bodys_draw.record.json and
 b6437/read5_rough_by_the_film_bodys_draw_frames.json.
+
+### The band over the tooth tops on rough, its px by draw. FORECAST, before any run (1:20 PM MT)
+
+One of the 44 rows whose note names no owner: "no band under Lum
+40 stands right above the tooth tops" (B3227 (1), B3247 (1)), red
+on rough. His record on the standing rough 0ede6f9a (MEASURED by
+print of band_over_the_tooth_tops_on_the_page.json): gl 5 columns
+with a band, 94 px, greatest height 24 px, 12 columns left out for
+a run over his reach; ss 5 columns, 74 px, 14 left out. Film 0.
+The read: his reader's band px on the gl still
+(/tmp/rr/s/rough.laugh.png, 0197e858), each named by the trace
+read 4 made of that still (no browser, no draw, one process).
+A READ OF A HEAD FILE NOT FITTED; it calls nothing MET and is not
+laid beside a read of a fitted file. The ss still has no trace on
+this disk and is not read.
+Forecast: 5 columns, 94 px named. Over half are the head's own
+lining (rows with no texels), as the line's were on rough (107 of
+136). The less sure: the head file's draw mouth holds the rest;
+the skin with texels under 10 px.
