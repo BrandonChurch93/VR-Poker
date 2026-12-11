@@ -1,0 +1,11 @@
+LIST bottle_rocket, 8 places: nearer the RIGHT shoulder 6 (places 1, 2, 3, 4, 6, 8), by 78.5 to 159.4 mm; nearer the LEFT 2 (places 5, 7), by 94.6 to 159.4 mm; equal 0; place 1 [0.18, 0.15]: right 808.0, left 892.7 mm
+   x under 0 (his left of the middle line): 2; the nearer shoulder is the one on the place own side in 8 of 8
+LIST dice, 20 places: nearer the RIGHT shoulder 13 (places 1, 2, 4, 5, 8, 9, 10, 11, 12, 13, 15, 19, 20), by 58.9 to 168.5 mm; nearer the LEFT 7 (places 3, 6, 7, 14, 16, 17, 18), by 68.5 to 166.5 mm; equal 0; place 1 [0.18, 0.09]: right 864.0, left 943.7 mm
+   x under 0 (his left of the middle line): 7; the nearer shoulder is the one on the place own side in 20 of 20
+LIST darts, 15 places: nearer the RIGHT shoulder 10 (places 1, 2, 3, 4, 5, 6, 7, 10, 12, 14), by 68.3 to 166.2 mm; nearer the LEFT 5 (places 8, 9, 11, 13, 15), by 71.8 to 166.2 mm; equal 0; place 1 [0.22, 0.15]: right 808.0, left 910.4 mm
+   x under 0 (his left of the middle line): 5; the nearer shoulder is the one on the place own side in 15 of 15
+LIST quarters, 17 places: nearer the RIGHT shoulder 10 (places 1, 2, 3, 4, 5, 6, 8, 10, 12, 13), by 69.8 to 168.0 mm; nearer the LEFT 7 (places 7, 9, 11, 14, 15, 16, 17), by 73.9 to 180.5 mm; equal 0; place 1 [0.25, 0.12]: right 837.2, left 949.2 mm
+   x under 0 (his left of the middle line): 7; the nearer shoulder is the one on the place own side in 17 of 17
+LIST flare, 11 places: nearer the RIGHT shoulder 8 (places 1, 2, 3, 4, 5, 7, 8, 11), by 65.7 to 162.4 mm; nearer the LEFT 3 (places 6, 9, 10), by 80.2 to 147.0 mm; equal 0; place 1 [0.25, 0.16]: right 800.1, left 916.6 mm
+   x under 0 (his left of the middle line): 3; the nearer shoulder is the one on the place own side in 11 of 11
+ALL: 71 places; nearer the right 47, the left 24, equal 0
