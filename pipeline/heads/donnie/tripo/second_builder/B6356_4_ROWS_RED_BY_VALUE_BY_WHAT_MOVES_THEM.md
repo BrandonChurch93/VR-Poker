@@ -1188,3 +1188,9 @@ turns". So the note names a cause on the ball and says no owner of
 a mend. The standing rule "no eyeball point moved" lies across it.
 B1961 and B1971 themselves: not read by me. The rows stay on their
 own line (B6402 (1)); nothing is built on them.
+
+Whole notes read by 12:27 PM MT, of the 122 (my sum, 64 rows in 6
+kinds): the lower lids' 22, chin on the page 14, chin at frame 171
+8, chin by reader ty8 8, lids at his laugh's peak 8, eyes at rest
+4. None of the six names an owner of a mend beyond the words set
+down above. The other 58 rows' notes are read from cut sentences.
