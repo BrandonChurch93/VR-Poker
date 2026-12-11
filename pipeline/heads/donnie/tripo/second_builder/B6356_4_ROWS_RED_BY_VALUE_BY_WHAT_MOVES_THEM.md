@@ -874,3 +874,33 @@ on a note that says "cannot say" would be one more guess of mine.
 What changes is the group's weight: of its 27 (my sum), 10 are held
 there by a note that the paint cells pass while the page cells are
 red, 4 by the chin's fold's own note, and 13 by my holding alone.
+
+### The mouth's piece's 12 rows: what each row's own note says (12:10 PM MT)
+
+Read in shapes.test.mjs (notes at lines 2431 to 2438, 2462 to
+2470, 2752 to 2764, 2931 to 2947, 3195 to 3203; the hold's weights
+at 2749 and 3125). Values from the standing folder's rows record.
+The group's name is MY holding. By the notes (STATED there):
+
+| Kind | Rows | Values against 0 | The note on whose it is |
+|---|---|---|---|
+| Lower lip's left corner at the hold, B3843 (1), B3857 (1) | 2 film | 4, 10 | "The mend is the second mouth's, not the head's: no head file is changed for this row." |
+| Corners at the laugh's hold, B4220 (5), B4245 | 4 film, 2 rough | 34, 34, 34, 35; 21, 21 px | "does not say whose the mend is"; the lead's order: "the second mouth draws his piece's corner back first; if that leaves it, the gap of the head's lips is the second builder's" |
+| Corner at the closed smile, B4383 (1) | 1 film | 6 px | the same bar on another face; silent on whose |
+| Band over the tooth tops, B3227 (1) | 1 rough | 5 columns | silent |
+| Dark line above the tooth tops, B3227 (2) | 1 film, 1 rough | 13, 48 columns | silent |
+
+Two things the notes say that my table did not carry:
+- The six rows at the hold read an OPEN mouth since B4383 (1): the
+  lead carries a jaw of 0.60 at the hold (line 3125; CARRIED_HOLD
+  at line 2750). The note's older reading, with no jaw, was 8 px
+  at film's picture right, 0 at its left and 0 on rough. Today's
+  34, 34, 34, 35 and 21, 21 are of the carried hold. The bar is
+  still 0.
+- By the lead's order those six come to the head's lips only after
+  the second mouth's step. Whether that step was made: UNKNOWN to
+  me; not looked for beyond NOT_MET.md lines 84 to 92.
+
+So of the 12: 2 are the second mouth's by note; 6 are his first by
+the lead's order; 4 are silent. None is open to a trial of mine
+now (nothing is built in the mouth).
