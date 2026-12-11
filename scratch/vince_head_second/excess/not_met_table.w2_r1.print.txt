@@ -1,0 +1,48 @@
+w2_r1.print -- 10:17:46 PM MT | root free 1674 MB; shm free 3869 MB; mem avail 7075 MB | w2_r1_read.py a2e556306f462f8fe121173b03601507f4e9cd45 | w2_r1_words.txt bdc7675c36cfad9cb382ef71b62174d6909458fd
+w2_r1_read.py: R1's two lumas by rung, lips_line_rest.py's recipe on the kept seat stills of the trial W2 (w2_r1_words.txt). No bar.
+== 1. film: per rung, middle values over the 11 middle columns (x 637..647)
+   film s00: the line's row y 365 | the line's luma 74.8 | the lips beside 137.4 | 2 rows over alone 143.4 | 2 rows under alone 129.5 | R1's share 0.434 (the tool of record's json: 0.434; the same)
+   film s05: the line's row y 365 | the line's luma 76.8 | the lips beside 139.3 | 2 rows over alone 145.4 | 2 rows under alone 131.2 | R1's share 0.432 (the tool of record's json: 0.432; the same)
+   film s10: the line's row y 365 | the line's luma 77.8 | the lips beside 140.8 | 2 rows over alone 147.2 | 2 rows under alone 132.4 | R1's share 0.426 (the tool of record's json: 0.426; the same)
+   film s20: the line's row y 365 | the line's luma 80.5 | the lips beside 144.3 | 2 rows over alone 149.8 | 2 rows under alone 135.7 | R1's share 0.419 (the tool of record's json: 0.419; the same)
+== 1. rough: per rung, middle values over the 11 middle columns (x 637..647)
+   rough s00: the line's row y 365 | the line's luma 69.9 | the lips beside 133.5 | 2 rows over alone 127.6 | 2 rows under alone 138.4 | R1's share 0.467 (the tool of record's json: 0.467; the same)
+   rough s05: the line's row y 365 | the line's luma 71.6 | the lips beside 135.5 | 2 rows over alone 128.9 | 2 rows under alone 140.4 | R1's share 0.461 (the tool of record's json: 0.461; the same)
+   rough s10: the line's row y 365 | the line's luma 72.7 | the lips beside 137.4 | 2 rows over alone 130.7 | 2 rows under alone 142.2 | R1's share 0.460 (the tool of record's json: 0.460; the same)
+   rough s20: the line's row y 365 | the line's luma 75.3 | the lips beside 141.0 | 2 rows over alone 134.2 | 2 rows under alone 144.6 | R1's share 0.452 (the tool of record's json: 0.452; the same)
+== 2. film: each of the 11 middle columns at s00 and at s20
+   x 637 | s00: the line's px y 365, luma 71.9, lips beside 122.6, share 0.414 | s20: y 365, luma 77.5, lips beside 129.4, share 0.401 | the line's luma moved +5.7, the lips beside +6.9
+   x 638 | s00: the line's px y 365, luma 71.9, lips beside 126.1, share 0.430 | s20: y 365, luma 77.5, lips beside 132.6, share 0.415 | the line's luma moved +5.7, the lips beside +6.5
+   x 639 | s00: the line's px y 365, luma 72.1, lips beside 129.2, share 0.442 | s20: y 365, luma 77.5, lips beside 136.2, share 0.431 | the line's luma moved +5.5, the lips beside +7.0
+   x 640 | s00: the line's px y 365, luma 74.8, lips beside 135.2, share 0.447 | s20: y 365, luma 80.5, lips beside 142.4, share 0.435 | the line's luma moved +5.7, the lips beside +7.2
+   x 641 | s00: the line's px y 365, luma 79.7, lips beside 140.9, share 0.434 | s20: y 365, luma 85.6, lips beside 147.3, share 0.419 | the line's luma moved +5.9, the lips beside +6.4
+   x 642 | s00: the line's px y 365, luma 86.1, lips beside 141.3, share 0.391 | s20: y 365, luma 92.8, lips beside 147.7, share 0.372 | the line's luma moved +6.7, the lips beside +6.4
+   x 643 | s00: the line's px y 365, luma 87.1, lips beside 141.9, share 0.386 | s20: y 365, luma 93.8, lips beside 148.6, share 0.369 | the line's luma moved +6.7, the lips beside +6.6
+   x 644 | s00: the line's px y 365, luma 83.9, lips beside 142.7, share 0.412 | s20: y 365, luma 89.8, lips beside 149.5, share 0.399 | the line's luma moved +5.9, the lips beside +6.8
+   x 645 | s00: the line's px y 365, luma 79.0, lips beside 140.7, share 0.438 | s20: y 365, luma 85.4, lips beside 147.1, share 0.419 | the line's luma moved +6.4, the lips beside +6.4
+   x 646 | s00: the line's px y 365, luma 74.8, lips beside 137.4, share 0.456 | s20: y 365, luma 80.5, lips beside 144.3, share 0.442 | the line's luma moved +5.7, the lips beside +6.9
+   x 647 | s00: the line's px y 365, luma 72.6, lips beside 137.0, share 0.470 | s20: y 365, luma 78.3, lips beside 143.4, share 0.454 | the line's luma moved +5.7, the lips beside +6.4
+== 2. rough: each of the 11 middle columns at s00 and at s20
+   x 637 | s00: the line's px y 365, luma 65.0, lips beside 122.0, share 0.467 | s20: y 365, luma 70.5, lips beside 128.8, share 0.453 | the line's luma moved +5.5, the lips beside +6.8
+   x 638 | s00: the line's px y 365, luma 69.9, lips beside 121.5, share 0.425 | s20: y 365, luma 75.3, lips beside 128.0, share 0.412 | the line's luma moved +5.5, the lips beside +6.5
+   x 639 | s00: the line's px y 365, luma 72.9, lips beside 128.1, share 0.431 | s20: y 365, luma 78.5, lips beside 134.9, share 0.418 | the line's luma moved +5.7, the lips beside +6.9
+   x 640 | s00: the line's px y 365, luma 78.0, lips beside 131.7, share 0.408 | s20: y 365, luma 83.9, lips beside 138.2, share 0.393 | the line's luma moved +5.9, the lips beside +6.5
+   x 641 | s00: the line's px y 365, luma 88.1, lips beside 140.6, share 0.374 | s20: y 365, luma 94.0, lips beside 147.1, share 0.361 | the line's luma moved +5.9, the lips beside +6.5
+   x 642 | s00: the line's px y 365, luma 77.0, lips beside 142.0, share 0.458 | s20: y 365, luma 83.4, lips beside 148.6, share 0.439 | the line's luma moved +6.4, the lips beside +6.5
+   x 643 | s00: the line's px y 365, luma 68.9, lips beside 133.5, share 0.484 | s20: y 365, luma 74.4, lips beside 141.0, share 0.472 | the line's luma moved +5.5, the lips beside +7.4
+   x 644 | s00: the line's px y 365, luma 70.9, lips beside 133.0, share 0.467 | s20: y 365, luma 76.5, lips beside 139.6, share 0.452 | the line's luma moved +5.7, the lips beside +6.6
+   x 645 | s00: the line's px y 365, luma 69.9, lips beside 138.8, share 0.497 | s20: y 365, luma 75.3, lips beside 145.3, share 0.482 | the line's luma moved +5.5, the lips beside +6.5
+   x 646 | s00: the line's px y 365, luma 68.1, lips beside 142.4, share 0.521 | s20: y 365, luma 74.3, lips beside 148.1, share 0.498 | the line's luma moved +6.2, the lips beside +5.7
+   x 647 | s00: the line's px y 365, luma 68.4, lips beside 135.5, share 0.496 | s20: y 365, luma 73.8, lips beside 141.6, share 0.478 | the line's luma moved +5.5, the lips beside +6.0
+== 3. film: R, G, B apart, middle values over the 11 middle columns
+   film s00: the line's px R G B 104 68 56 | 2 rows over 177 136 118 | 2 rows under 174 119 102
+   film s05: the line's px R G B 110 69 56 | 2 rows over 183 137 118 | 2 rows under 179 120 102
+   film s10: the line's px R G B 115 69 56 | 2 rows over 188 138 118 | 2 rows under 185 120 102
+   film s20: the line's px R G B 124 70 56 | 2 rows over 197 139 118 | 2 rows under 194 122 102
+== 3. rough: R, G, B apart, middle values over the 11 middle columns
+   rough s00: the line's px R G B 99 63 52 | 2 rows over 162 120 102 | 2 rows under 183 128 111
+   rough s05: the line's px R G B 104 64 52 | 2 rows over 168 120 102 | 2 rows under 188 129 111
+   rough s10: the line's px R G B 109 64 52 | 2 rows over 173 121 102 | 2 rows under 193 130 111
+   rough s20: the line's px R G B 118 65 52 | 2 rows over 183 123 102 | 2 rows under 202 131 111
+ended
+exit 0
