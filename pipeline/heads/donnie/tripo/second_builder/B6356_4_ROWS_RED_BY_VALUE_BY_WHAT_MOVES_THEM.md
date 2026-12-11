@@ -821,3 +821,29 @@ So on film 214 turned lining triangles stand OUTSIDE the box the
 fit is said to clear (my sum, 458 less 244). What the fitted head
 reads there is UNKNOWN to me: the reader has a --fitted road and I
 have not run it.
+
+### The fitted head: a record was in the folder and I had not read it (12:06 PM MT)
+
+A MISS in the block before this: I wrote "what the fitted head
+reads there is UNKNOWN to me". The first builder's own record,
+`turned_under_the_lip_by_part.json` (e1d7602bd and 9330363c0,
+Dec 8), holds four fitted readings. They are of OLDER files, not
+of the standing pair's fit, and are not laid beside it as like for
+like. MEASURED by his reader, read by me from his record:
+
+At the widest speech face (viseme_aa 1 with jawOpen 0.749):
+- film c79d6710, not fitted: 646 = lining 458, fold 87, rest 101
+  (the same counts as film ecafd11e reads today).
+- the same film through the join's fit of 1d303751 (file
+  c94968bb): 248 turned = 154 the head's skin as handed to the
+  fit, 94 the fit's piece.
+- the join's film db9ba1f1: 243 = 158 and 85.
+- the join's rough 6d6ee6fb: 175 = 136 and 39.
+At jawOpen 0.678 alone: 22 = 19 and 3; 22 = 14 and 8; 46 = 45
+and 1.
+
+What it says, no more: on those files the fit took the count from
+646 to 248, and 94 of the 248 were the fit's own piece's triangles.
+The row reads this folder's file, not a fitted one, so the row's
+number is not moved by it. A fitted reading of the standing pair:
+not run by me.
