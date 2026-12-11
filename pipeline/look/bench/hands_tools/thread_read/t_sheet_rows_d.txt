@@ -1,0 +1,5 @@
+film_d008 rough_d008 | rows run 12, failed 0
+   left  film  widths 0.0250 0.0267 0.0271  inside
+   left  rough widths 0.0244 0.0261 0.0252  inside
+   right film  widths 0.0250 0.0267 0.0271  inside
+   right rough widths 0.0244 0.0261 0.0252  inside

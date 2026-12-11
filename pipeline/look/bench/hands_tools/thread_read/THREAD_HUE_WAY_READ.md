@@ -31,3 +31,16 @@ The page at frame 400, if drawn (it is named to the lead first):
 
 Controls to be made first: with nothing given the copy gives the sixth way's picture back (0 texels); with the colours as they stand
 given by name, the same (0 texels).
+
+## Added 23:45 MT: the pictures, the controls and the sheet's rows (MEASURED; no draw yet)
+
+- A CONTROL FAILED FIRST, and was mine: my first copy took the colour from the environment in the room past the sleeve's far row too,
+  which keeps its own thread. The control "the colours as they stand given by name" read 1,633 texels of rough's picture changed, rows
+  224 to 231 (t_frw8_controls_first.txt). The copy now reads the environment only where the thread is the standing one. Pictures and
+  the sheet's read were made again; the first ones are not used.
+- Controls now (t_frw8_controls.txt): nothing given, and the standing colours given by name, each give the sixth way's picture back:
+  0 texels of 983,040 (rough) and of 1,048,576 (film). The seventh against the sixth: rough 3,834 texels, greatest step 2, rows 663 to
+  743; film 17,330 texels, greatest step 3, rows 846 to 1007.
+- The sheet's 12 rows on the fed pictures (t_sheet_rows_d.txt): 0 failed. Widths film 0.0250, 0.0267, 0.0271; rough 0.0244, 0.0261,
+  0.0252: the sixth way's to the digit (forecast held). The thread on the sheet: film 136, 102, 93, r/g 1.33, g/b 1.10 (forecast
+  held); rough 128, 98, 95, r/g 1.31, g/b 1.03 (I said 1.04: missed by 0.01). The sixth way's read 136, 99, 93 and 128, 96, 95.

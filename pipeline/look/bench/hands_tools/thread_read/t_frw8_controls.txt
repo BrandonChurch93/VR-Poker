@@ -1,0 +1,8 @@
+rough, nothing given, against the sixth way's picture: texels that differ: 0 of 983040; greatest step 0; rows y -
+rough, the colours as they stand given by name, against the sixth way's: texels that differ: 0 of 983040; greatest step 0; rows y -
+rough, the seventh against the sixth way's: texels that differ: 3834 of 983040; greatest step 2; rows y 663..743
+film, nothing given, against the sixth way's picture: texels that differ: 0 of 1048576; greatest step 0; rows y -
+film, the colours as they stand given by name, against the sixth way's: texels that differ: 0 of 1048576; greatest step 0; rows y -
+film, the seventh against the sixth way's: texels that differ: 17330 of 1048576; greatest step 3; rows y 846..1007
+film, which pictures differ between the seventh and the sixth: denim_color.png 
+rough, which pictures differ between the seventh and the sixth: denim_color.png rough_sheet_colour.png 

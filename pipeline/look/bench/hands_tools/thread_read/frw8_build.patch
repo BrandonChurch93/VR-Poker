@@ -1,0 +1,6 @@
+717c717,719
+<     stitch_col = hex_to_linear_rgb(THREAD_COLOUR["film" if level == "film" else "rough"])
+---
+>     # reads only (frw8_build.py): the thread's colour from the environment, HANDS_THREAD_FILM and HANDS_THREAD_ROUGH (a hex each). Nothing given: frw6_build.py's picture, texel for texel.
+>     _lv = "film" if level == "film" else "rough"; _std = {"film": "#916a63", "rough": "#836260"}[_lv]   # the room past the far row keeps its own thread (ROOM_THREAD_COLOUR): the environment is not read there
+>     stitch_col = hex_to_linear_rgb(os.environ.get("HANDS_THREAD_FILM" if _lv == "film" else "HANDS_THREAD_ROUGH", _std) if THREAD_COLOUR[_lv] == _std else THREAD_COLOUR[_lv])
