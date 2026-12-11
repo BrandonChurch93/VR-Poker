@@ -3887,3 +3887,14 @@ Read of it, STATED:
 - UNKNOWN: whether at those px the place in front comes NEARER TO BRANDON'S FILE's or goes from it. The seats' setup holds
   his depth in each px; a count of that is the next step (a new tool file).
 Nothing built; no bar named or moved; the ONE build stays unspent.
+
+## 5:17 PM MT, Dec 10: words pushed BEFORE the count: the changed px, toward Brandon's file or from it (job 1161)
+
+B970: the head's shape at rest is Brandon's file's. The seats' setup holds, in each px, the depth of the nearest place of
+his file. For the px that QH4's places would change by over 0.25, 1, 2 and 5 mm: the px where his file has a place; of
+those, the px where our place in front comes nearer to his with the moves (TOWARD), goes farther (FROM), stays; the same for
+the px whose place of his lies in the hairline's box; the middle distance of ours to his there, at standing and with the
+moves. Tool `hairline_px_that_change_from_the_seat_toward_his_or_from_it.py`; job 1161.
+What a FROM count would say: px where the forecast takes the seat's picture from Brandon's file though the five bars are
+met by count (bars 4 and 5 count only px over 1 and over 3 mm from his, not the direction of each px). It names no bar and
+moves none; no file written; nothing built.
