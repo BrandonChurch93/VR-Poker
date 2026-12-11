@@ -1,0 +1,21 @@
+c99, the second draw of B6109 (4): ONE film page draw on bcbbbe7c of the kept trial film 7a0e61ff, with the copy of b6109/c99.copy.diff laid over the page's file in the run tree alone. Written 2:23:24 AM MT Dec 11, 2026 (clock read).
+MEASURED: bash t16_chain.sh c99 /tmp/l11/w13.film.glb lay; then grep -m1 'SCRATCH c99' page_c99.film.log. 603 s. Disk's lowest 3228 MB at 2:14:30 AM. The run tree back at 4afd7ee6e, stray 0; /tmp/lay gone.
+THE CHECK ON THE COPY, MEASURED (python3 -B t16_cmp.py l89/page_w13.film.log page_c99.film.log; and diff of the two logs with the rows' tick lines and the ms taken out): 8 failed | 8 passed on both; 0 rows differ; the logs differ in 10 lines, each a line of the test's own source quoted under a failed row, its line number 4 higher. No number line differs.
+THE PRINT, the page's own line, one column a line; x and y are the page's px; Lum is the page's (0.2126, 0.7152, 0.0722) on the picture as lit:
+  [mouthpage SCRATCH c99] film the dark over the tooth tops, column by column (11 columns): x 774: 5 px, y 541 to 545; the outline's run y 535 to 545; no lit px in the outline's run; Lum top down 63 64 66 62 49
+  x 776: 3 px, y 532 to 534; the outline's run y 535 to 549; first lit px y 535; Lum top down 67 59 50
+  x 777: 3 px, y 532 to 534; the outline's run y 535 to 549; first lit px y 535; Lum top down 67 59 50
+  x 778: 3 px, y 532 to 534; the outline's run y 535 to 549; first lit px y 535; Lum top down 66 60 50
+  x 779: 3 px, y 532 to 534; the outline's run y 535 to 549; first lit px y 535; Lum top down 70 60 51
+  x 780: 2 px, y 533 to 534; the outline's run y 535 to 549; first lit px y 535; Lum top down 62 51
+  x 781: 2 px, y 533 to 534; the outline's run y 535 to 549; first lit px y 535; Lum top down 66 53
+  x 782: 1 px, y 534 to 534; the outline's run y 535 to 549; first lit px y 535; Lum top down 54
+  x 783: 1 px, y 534 to 534; the outline's run y 535 to 549; first lit px y 535; Lum top down 57
+  x 784: 1 px, y 534 to 534; the outline's run y 535 to 549; first lit px y 535; Lum top down 59
+  x 899: 17 px, y 533 to 549; the outline's run y 534 to 549; no lit px in the outline's run; Lum top down 43 35 39 42 45 47 48 48 48 48 48 48 47 45 43 34 25
+THE COLUMN OF THE 17 PX RUN: page x 899, the row's last column at his left (the log: upper row 126 columns, x 774 to 899). Top y 533, bottom y 549. The outline's own run in that column is y 534 to 549, 16 px, and holds no lit px: every px of it reads Lum 25 to 48, under the dark cut of 70. So by the page's rule (the count begins above the first LIT px of the outline, and at the outline's end where there is none) the whole end column is counted, and 1 px above it.
+THE OTHER END: page x 774, the row's first column: 5 px, y 541 to 545, inside the outline's run y 535 to 545, which holds no lit px either. The 9 columns x 776 to 784: 19 px, all above the outline's top (y 535), 3 px or fewer each.
+SUMS: 41 px in 11 columns; 21 inside the outline's runs (16 at x 899 and 5 at x 774); the log's own line says 41, 11 and 21.
+THE SAME COLUMN ON THE BASE FILM, page x 899: by the page UNKNOWN (no column's place is printed in the base's log, and one draw was opened). By files (b6100/c98.out): the base's outline at page x 899 is whole teeth; the base's own last column is page x 905. The base's log: 33 px in 15 columns, tallest 5.
+MY FORECAST (b6109/c99.words.txt, c66f0451) against the print: page x 899: as said. No lit px in the outline's run: as said. 8 | 8 and no row changed: as said. The other 10 columns 24 px, each 5 or fewer: as said. MISSED: the rows, I said y 531 to 547 with the outline's run y 533 to 547 (15 px); the page prints y 533 to 549 with the outline's run y 534 to 549 (16 px): my stand-in by files stood 2 px high at the bottom and 1 px at the top. MISSED: I said 6 of the other 24 inside their outline's runs; the page prints 5. Disk's lowest: I said 3,220 MB or more.
+WHAT IS NOT SHOWN: why the end column is dark (a tooth's part of a px, the corner's shade, or the lamps): UNKNOWN. No bar is called met. Row 1 stays NOT MET; the trial is closed NOT MET by name.
