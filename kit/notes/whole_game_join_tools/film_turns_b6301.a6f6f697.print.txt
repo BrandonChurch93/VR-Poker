@@ -258,3 +258,42 @@ B6329 (2), THE SPLIT READ — MEASURED on my machine (4 processors, SwiftShader)
    (awk: turns before 46 standing over 1,000 ms to the next): 15 and 15 waiting turns, least 3,677 and 3,596 ms, most 5,352 and 5,412 ms (both turn 3).
    The waiting turn after the plate's: 4,123 and 4,018 ms; the three after that: 3,755, 3,822, 3,754 and 3,774, 3,634 ms (2 read in read 2).
    "The last sample of the picture before" for the starred turn is STATED, not read.
+
+==== B6340 (3): WORDS AND FORECAST, written 10:49:34 AM MT Dec 11 (clock read in its own step), pushed BEFORE the run ====
+Disk 1,906 MB free with the tip in place; floor 1,500 MB for a build or a read. The tip stays 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, held; nothing laid.
+WHAT IS READ: one read that parts the rest of the plate's turn, the page unchanged, hooks from outside only (reader a5.mjs,
+  outside the repo, kept here as b6301/a5.mjs.txt). On scratch 5a50d7fc372d070008a6d87dccf36ad9475f8fda (the commit the split
+  read of B6329 stood on; by B6280 (4) I do not read the tip for it without the lead's word). Dist built plain. Film twice,
+  rough once, one process at a time, 10 s between two reads, no row run, the tip back after.
+  (i) the 2D canvas work, per turn: canvases made (document.createElement("canvas"), new OffscreenCanvas), getContext("2d"),
+      fillText, strokeText, measureText, drawImage, getImageData, putImageData, createImageBitmap: calls and ms; a font's load
+      (document.fonts.load, FontFace.load): calls and whether one is open on the plate's turn.
+  (ii) the caption branch from outside. Its own first and last lines cannot be hooked from outside (plain code inside one
+      function of the bundle). What CAN be hooked: the kept-card map of src/ui/words3d.ts lines 139-153: Map.get of a key
+      that begins "caption|" (the branch asks for the card) and Map.set of the same key (the card is made and its texture
+      object built). That span is cardOf's miss path = captionCard + textureOf. Inside it, by the builtins the lettering
+      uses: each typed array made of 5,622,032 B (makePixels) and each typed-array set() of that size (the baked backing
+      copied in), with their times.
+  (iii) the page thread's own sampled profile (the browser's CPU profiler over the reader's CDP session, 200 us a sample,
+      the page's files unchanged): self time by function inside the window Map.get -> the turn's end, named by the bundle's
+      line:column and the first letters of the function's text, tied to src by hand where the text shows it. The time from
+      the caption branch's start to its end is read here: the samples whose stack holds the function that holds the string
+      "caption|" (the words3d update), from its first sample to its last on that turn. STATED before the run: the profiler
+      itself may lengthen the turn; the turn's ms is printed beside the earlier 91.4 and 79.9 ms so that shows.
+FORECAST (film, the plate's turn, 80 to 91 ms by the split read):
+  F1. 2D canvas work on the plate's turn: 0 calls of every kind, 0.0 ms; no font load open. BY FILE: src/ui/cards.ts line 5
+      "Nothing here needs a browser"; the lettering (src/ui/lettering/lettering.ts) writes plain arrays; a4 saw fillText on
+      turn 1 only (18 calls). The canvas of src/ui/words3d.ts lines 339-345 is the faces' load, before the press.
+  F2. Map.get("caption|...") to Map.set: 55 to 85 ms, i.e. most of the 73.9 to 85.4 ms outside the drawer's timed calls.
+  F3. Inside it the largest part is the backing of the card (src/ui/cards.ts fillBacking: a baked backing copied, or
+      drawBacking in plain code over 2327x604 = 1,405,508 pixels): 35 to 70 ms. Whether a baked backing of that size is
+      found is UNKNOWN to me now; if it is found (one set() of 5,622,032 B, under 3 ms) this forecast falls and the largest
+      part is then the letters and their shadow (drawTextShadowed) or the round face (drawRound).
+  F4. The caption branch start to end on the plate's turn, by the profile: within 5 ms of the Map.get -> Map.set span.
+  F5. The plate's turn with the profiler on: 80 to 110 ms (up to 20 ms more than without it).
+  F6. Rough once: UNKNOWN before the read whether rough draws the plate on a turn of its own the same way (roughBatch keeps
+      no texture: src/ui/words3d.ts line 143). Forecast: the card is made (Map.set seen), 30 to 90 ms, no 2D canvas call.
+  A red I did not forecast = any of: a 2D canvas call on the plate's turn; a font load open; the page erring under the hooks;
+      a film pin moved (none is run: no row is run here).
+WHAT ELSE THE READ COULD SHIFT: nothing in the repo (no file changed, no row run). The Map and typed-array hooks sit on every
+  Map.get/set and every set() of the page for the read's length, so the turn times of THIS read are not a baseline for any row.
