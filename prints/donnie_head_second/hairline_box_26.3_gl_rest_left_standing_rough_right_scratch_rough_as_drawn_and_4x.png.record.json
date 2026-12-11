@@ -1,0 +1,74 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_stills_one_box_side_by_side_at_drawn_size_and_four_times.py",
+ "toolSha256": "e8b8361fa4eecf000c339ceefac73040fcc2c5d476c6688985c535d51a158d3a",
+ "says": "B6272 (2): the hairline's box of job 1261's stills (the box that holds the px that differ), from the seat at rest, 26.3, gl, one page state, one camera, one light: at the left the standing rough 0ede6f9a, at the right the scratch rough x5 a8b7eb27 (in no commit, placed nowhere); both UNFITTED: the neck step and the join's fit left out; top as drawn, bottom each px four times, no smoothing",
+ "checkout": {
+  "commit": "b229ffee32591185a64f731819d0e1f0475d53c8",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "file": "hair.standing.rest.gl.26.3.png",
+  "sha256": "01f72b903190870a2c5e22bce197ee3968a41e8e6aed4860b33cdf10358d8337",
+  "standsAt": "the left"
+ },
+ "b": {
+  "file": "hair.x5.rest.gl.26.3.png",
+  "sha256": "734717e35b8a8cb866cec4bd9fb74cc445449b6b8ea13fb829294e8f57768b24",
+  "standsAt": "the right"
+ },
+ "stillsPx": [
+  1600,
+  900
+ ],
+ "box": [
+  688,
+  150,
+  954,
+  313
+ ],
+ "times": 4,
+ "gapPx": 16,
+ "between": "flat grey 128, 128, 128",
+ "smoothing": "none: each px is one square of its own colour",
+ "panels": {
+  "aAsDrawn": {
+   "x": 16,
+   "y": 16,
+   "w": 266,
+   "h": 163
+  },
+  "bAsDrawn": {
+   "x": 1096,
+   "y": 16,
+   "w": 266,
+   "h": 163
+  },
+  "aEachPxTimes4": {
+   "x": 16,
+   "y": 195,
+   "w": 1064,
+   "h": 652
+  },
+  "bEachPxTimes4": {
+   "x": 1096,
+   "y": 195,
+   "w": 1064,
+   "h": 652
+  }
+ },
+ "readBackFromTheWrittenPicture": {
+  "aAsDrawnIsTheStillsBoxPxForPx": true,
+  "bAsDrawnIsTheStillsBoxPxForPx": true,
+  "aEnlargedHoldsNoColourButItsPxs": true,
+  "bEnlargedHoldsNoColourButItsPxs": true
+ },
+ "picture": {
+  "file": "hairline_box_26.3_gl_rest_left_standing_rough_right_scratch_rough_as_drawn_and_4x.png",
+  "px": [
+   2176,
+   863
+  ],
+  "sha256": "cc2109bf54251660d9e342c5a6583a3abfc41ab4b34480c0df91443a55d73fc2",
+  "bytes": 217041
+ }
+}
