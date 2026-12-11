@@ -1633,3 +1633,19 @@ b6437/b6551_shaded_normal_by_sum_f133_peak_rows_in_all_14.json).
 So 405 - 342 = 63 points. STATED by the reader's code: the one
 difference between the two sums is the rows withheld on points
 not kept.
+
+## The same sum on the rough beside the join's fitted rough: FORECAST (4:59 PM MT)
+
+By sum only, no file made, no fit run. The reader of 698bc0bd2,
+not changed. Rough 0ede6f9a (NOT FITTED) beside a copy of the
+join's fitted rough 6d6ee6fb, at F1.33's peak, the lips' box,
+the shapes of b6437/b6551_shaded_normal_by_sum_rough_0ede6f9a_
+f133_peak_rows_all.json. A READ THAT TAKES IN A FITTED FILE: it
+calls nothing MET. Forecast:
+- RS1: all 444 points of the box the face moves are kept.
+- RS2: with rows on every kept point: 237 of 444 over 10
+  degrees off, the record's number.
+- RS3: 120 to 176 of the 444 are moved at rest by the fit.
+- RS4: with rows withheld on those: 280 to 340 of 444.
+- RS5: of the points moved at rest, with no rows, 95 to 100 in
+  100 stand over 10 degrees off.
