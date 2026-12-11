@@ -1,0 +1,28 @@
+capped: root 1673 MB, /dev/shm 3779 MB, memory 6976 MB free, 9:16:13 AM
+the rule's numbers (tripo.json fit.lipShade): {"factor": 0.08, "keepLowerMiddleWithinM": 0.026, "goesWithTheJawUnderM": -0.004, "keepsWhatGoesWithTheJawUnderM": {"rough": -0.025}}
+== film, /dev/shm/fold2c/pair16/vince-head.film.glb, 9989532 B: skin behind the lips 946; the rule shades 423 and keeps 523 (kept at the lower middle or by the jaw 196; the line's own kept 327); the file holds shaded 422, unshaded 524, other colours 0
+   film: points outside the skin behind that hold one of the two 0.08 values: 0
+   film: THE RULE SHADES, THE FILE HOLDS UNSHADED: 1 point(s)
+      point 5830 | colour in the file (157, 52, 44) | at rest x -5.571 y -105.895 z 55.991 mm | jawOpen's move in y -3.7716 mm (the rule's edge -4.0 mm) | |x| 5.571 mm (the rule's edge 26.0 mm) | neither kept nor the line's own: shaded by the rule
+   film: THE RULE KEEPS, THE FILE HOLDS SHADED: 0 point(s)
+   film: OF THE SKIN BEHIND, ANOTHER COLOUR: 0 point(s)
+   film: the 6 points of the skin behind within the middle whose jawOpen move in y lies nearest the rule's edge:
+      point 6638 | colour in the file (20, 20, 20) | at rest x -8.904 y -104.690 z 54.212 mm | jawOpen's move in y -3.9665 mm (the rule's edge -4.0 mm) | |x| 8.904 mm (the rule's edge 26.0 mm) | neither kept nor the line's own: shaded by the rule
+      point 27948 | colour in the file (13, 4, 4) | at rest x -8.904 y -104.690 z 54.212 mm | jawOpen's move in y -3.9665 mm (the rule's edge -4.0 mm) | |x| 8.904 mm (the rule's edge 26.0 mm) | neither kept nor the line's own: shaded by the rule
+      point 6534 | colour in the file (13, 4, 4) | at rest x 11.465 y -104.974 z 51.428 mm | jawOpen's move in y -3.8386 mm (the rule's edge -4.0 mm) | |x| 11.465 mm (the rule's edge 26.0 mm) | neither kept nor the line's own: shaded by the rule
+      point 6250 | colour in the file (157, 52, 44) | at rest x 24.870 y -107.216 z 47.223 mm | jawOpen's move in y -4.1632 mm (the rule's edge -4.0 mm) | |x| 24.870 mm (the rule's edge 26.0 mm) | kept: goes with the jaw and within the middle
+      point 5830 | colour in the file (157, 52, 44) | at rest x -5.571 y -105.895 z 55.991 mm | jawOpen's move in y -3.7716 mm (the rule's edge -4.0 mm) | |x| 5.571 mm (the rule's edge 26.0 mm) | neither kept nor the line's own: shaded by the rule
+      point 6058 | colour in the file (157, 52, 44) | at rest x 17.036 y -104.645 z 50.164 mm | jawOpen's move in y -4.2608 mm (the rule's edge -4.0 mm) | |x| 17.036 mm (the rule's edge 26.0 mm) | kept: goes with the jaw and within the middle
+== rough, /dev/shm/fold2c/pair16/vince-head.rough.glb, 3539896 B: skin behind the lips 144; the rule shades 45 and keeps 99 (kept at the lower middle or by the jaw 51; the line's own kept 48); the file holds shaded 45, unshaded 99, other colours 0
+   rough: points outside the skin behind that hold one of the two 0.08 values: 0
+   rough: THE RULE SHADES, THE FILE HOLDS UNSHADED: 0 point(s)
+   rough: THE RULE KEEPS, THE FILE HOLDS SHADED: 0 point(s)
+   rough: OF THE SKIN BEHIND, ANOTHER COLOUR: 0 point(s)
+   rough: the 6 points of the skin behind within the middle whose jawOpen move in y lies nearest the rule's edge:
+      point 1799 | colour in the file (157, 52, 44) | at rest x 18.309 y -103.097 z 48.510 mm | jawOpen's move in y -4.1136 mm (the rule's edge -4.0 mm) | |x| 18.309 mm (the rule's edge 26.0 mm) | kept: goes with the jaw and within the middle
+      point 1705 | colour in the file (13, 4, 4) | at rest x -18.476 y -103.058 z 49.115 mm | jawOpen's move in y -3.6170 mm (the rule's edge -4.0 mm) | |x| 18.476 mm (the rule's edge 26.0 mm) | neither kept nor the line's own: shaded by the rule
+      point 1823 | colour in the file (157, 52, 44) | at rest x 25.063 y -105.941 z 44.123 mm | jawOpen's move in y -4.6105 mm (the rule's edge -4.0 mm) | |x| 25.063 mm (the rule's edge 26.0 mm) | kept: goes with the jaw and within the middle
+      point 1700 | colour in the file (157, 52, 44) | at rest x -24.973 y -102.881 z 46.261 mm | jawOpen's move in y -5.0311 mm (the rule's edge -4.0 mm) | |x| 24.973 mm (the rule's edge 26.0 mm) | kept: goes with the jaw and within the middle
+      point 1917 | colour in the file (13, 4, 4) | at rest x -10.231 y -104.480 z 51.855 mm | jawOpen's move in y -1.8307 mm (the rule's edge -4.0 mm) | |x| 10.231 mm (the rule's edge 26.0 mm) | neither kept nor the line's own: shaded by the rule
+      point 1796 | colour in the file (255, 255, 255) | at rest x -15.212 y -108.665 z 55.513 mm | jawOpen's move in y -1.5261 mm (the rule's edge -4.0 mm) | |x| 15.212 mm (the rule's edge 26.0 mm) | the line's own
+capped: exit 0
