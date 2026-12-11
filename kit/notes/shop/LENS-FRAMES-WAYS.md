@@ -7197,3 +7197,25 @@ LIMITS. firstClear is asked on the world as it lies when the order sleeps at pla
 STILL NOT READ: which hand the game sends when no hand is asked; why the right hand's takes are never held at the bottle rocket's and the flare's clear places; the 30 cells of section 154; anything after 3 s.
 
 No mend; nothing named, offered or laid; neither owner mailed.
+
+## 163. The takes never held at the clear places, by record: words and forecasts before the script is run (4:13 PM MT)
+
+A default of mine, named to the lead in Mail 459 ("say no and I stop"), on my own word by his B6562 (2): it closes one NOT READ of section 162, why the right hand's takes are never held at the bottle rocket's and the flare's clear places. BY RECORD ONLY: no run of the game, nothing checked out.
+
+My notes searched first by word ("never held", "moved before"): the found fault of the 900 starts stands there (the thing asked for moved before its hold, with the takes never held, 52 of 900); nothing there is by place of the 66.
+
+THE TOOL: /tmp/fg/lv/cfg/nh163.cjs (scratch, 24 lines, sha256 f86135bf7a709fe6c25621413f4b1d5862c2cbe8478cff145b7ad92247768178), checked by `node --check` (exit 0) and NOT RUN before this push. A script over place66's read print (its R lines, one a start) and why20's print (which places the game's firstClear calls clear in 10 of 10).
+
+WORDS. For each start at a clear place that was read: the thing, place, hand, seed, the hold tick, how far the thing asked for lay from where it lay on the tick before the hold tick (as place66 printed it), held or never held by 3 s. Printed: for each thing and hand, the held against the never held (how far, the hold tick); every take never held, one a line; the takes never held by seed.
+
+THE CONTROL: the lines matched are 920 (460 a hand), the count section 160 gives as read; if not, the script's pattern is wrong and nothing of it is said.
+
+SAID BEFORE THE RUN: I have seen four lines of the print already (the flare's 4, the right hand, seeds 1987, 1, 2, 3: 58.1 held, 67.5 never held, 51.8 held, 54.4 held). The forecasts are not blind to those four.
+
+FORECASTS, each with its ground.
+- N0. The control met: 920 lines. Ground: table7's count. High.
+- N1. At the clear places the takes never held are the right hand's bottle rocket and flare and no other thing's. Ground: section 162's cross (the dice, the darts and the quarters read held 10 of 10 at their clear places that keep all; the others not looked at). Medium.
+- N2. In the takes never held the thing asked for lies farther from where it lay than in most takes held: fewer than 1 in 10 of the takes held lie as far or farther than the least of the never held. Ground: the found fault of the 900 (the thing moved before its hold) and the four lines above. Low to medium; the four lines show held at 58.1 mm, so a clean split may not be there.
+- N3. The takes never held gather on few seeds (3 or fewer of the 10). Ground: none but a guess that a seed's table sets the hand's road. Low.
+
+A forecast that falls is said as fallen, first in the mail. LIMITS: this is how far the thing lay, not what moved it nor why the hold was missed; a set thing; 10 seeds; to 3 s. No mend; no place named; neither owner mailed.
