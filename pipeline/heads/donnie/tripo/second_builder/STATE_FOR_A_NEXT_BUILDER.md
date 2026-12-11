@@ -1661,3 +1661,19 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - The one page's whose-table sums checked by tool (item 14).
 - Next: the mail by 1:42 PM; then the other kinds of the 44 that a
   record on this disk can speak to, read only.
+
+## 1:27 PM MT Dec 11: the line and the band by draw, both drawers
+
+- Run, head files NOT FITTED (never laid beside a fitted read):
+  rough's band gl 94 px (lining 78, skin 16), ss 74 (lining 68,
+  skin 5, mouth 1); film's line ss 30 (gums 14, lining 13, skin
+  3); rough's line ss 141 (lining 117, mouth 13, skin 11).
+- Misses to mail: four forecast lines on the band; the
+  twenty-second wrong word (the rough ss still's path).
+- The rough's ss still of his record is at /dev/shm/rr3/s, not
+  /tmp/rr/s. Traces: /dev/shm/o/r5/read4.{film,rough}[.ss].trace.json.
+- Offer, not done: the dark line's 2 rows and the band's 1 stand
+  in my group "the mouth's piece"; on the head file not fitted
+  their px are mostly the head's own lining. None is moved
+  without the lead's word.
+- Disk / 2655 MB. Tip after this commit. Next mail by 1:42 PM.
