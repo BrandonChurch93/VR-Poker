@@ -449,3 +449,60 @@ FORECAST (by the mesh arithmetic of sections 14 to 20; W 225; 2.37 px per mm):
 - tests: hands.cuff-button, hands.cuff and the sleeve's files pass on both tips; the row most at risk is the button's
   ("top 2 mm or more over the cloth under it", "underside does not float"): the cloth 15 to 21 mm behind the lip moves 2.59 mm (a),
   4.27 mm (a2) back up the arm under a button seated by seatCuffButton. A red there is NOT forecast but is named as the risk.
+
+## 24. The eighth way, (a), drawn and read, 01:03 MT (scratch tip b1068186; frame 400; a read on scratch, no bar called MET on it)
+
+Controls (MEASURED): the same draw twice 0 px differ (both tiers); the corner read's still against the harness's as it stands 0 px;
+the standing tree's kept still read again by the tool gives the recorded numbers (rough 59.1/36.9 and 60.5/38.2); lines_way.py on
+the standing corners against themselves gives lines400.txt back (0 lines differ); proj_read9.py on the standing corners gives
+proj_read.py's print back (0 lines differ). The hem ring's corners moved in the still 0.00 to 3.44 px (left), 0.00 to 1.21 (right).
+This tip's as it stands against the standing tree's kept still: 62,276 px differ (rough), 50,721 (film), boxes on the two cuffs.
+
+| line, fed stills (the seventh way's pictures) | rough right | rough left | film right | film left | the seventh way, same order |
+|---|---|---|---|---|---|
+| (RF1) lowest line, first and second row | 0.65, 0.67 | 0.61, 0.76 | 0.72, 0.74 | 0.70, 0.73 | 0.68, 0.67; 0.64, 0.75; 0.72, 0.73; 0.70, 0.73 |
+| (RF2) where, px off the row | -1, +0 | +0, +1 | -1, +0 | -2, +0 | -2, +0; -1, -1; +0, -1; -2, -2 |
+| (RF3) run under 0.95, px (W) | 7 (0.031), 6 (0.027) | 8 (0.036), 6 (0.027) | 7 (0.031), 7 (0.031) | 8 (0.036), 8 (0.036) | 7, 6; 9 (0.040), 8; 8, 7; 9 (0.040), 7 |
+| rows' place, px in from the seen edge (twins) | 21, 36 (15) | 23, 39 (16) | 21, 35 (14) | 23, 38 (15) | 22, 36 (14); 25, 43 (18); 20, 34 (14); 25, 42 (17) |
+| (RF4) span over box, thread left out | 0.937 | 0.936 | 0.932 | 0.922 | 0.941; 0.937; 0.934; 0.928 |
+| (RF5) (T1), r/g by the bar's own tool | 1.561, 1.365 | 1.561, 1.367 | 1.429, 1.372 | 1.500, 1.373 | 1.540, 1.371; 1.552, 1.370; 1.429, 1.372; 1.542, 1.390 |
+| (RF6) last 3 px, steps, as it stands to fed: the tool | 37.6 to 39.3 (+1.7) | 35.5 to 36.2 (+0.7) | 36.4 to 37.7 (+1.3) | 34.2 to 34.0 (-0.2) | +0.0; -0.1; +1.7; +0.6 |
+| (RF6) the same by the kept lay (this tip's own) | 37.6 to 37.5 | 35.5 to 35.4 | 36.4 to 36.5 | 34.2 to 34.2 | +0.0; +0.0; +0.1; +0.1 |
+| (RF6) the same by the one rule (second print) | 38.5 to 38.4 | 36.4 to 36.7 | 37.4 to 37.4 | 35.0 to 35.3 | not read as a pair |
+| (RF6) rim, steps: the tool | 59.5 to 59.5 | 58.5 to 58.2 | 58.5 to 58.6 | 56.2 to 56.8 | -0.1; -0.2; +0.3; -0.1 |
+| samples that differ within 6 px, cuff's side (nearest) | 8 (4.5 px) | 8 (4.5 px) | 26 (3.5 px) | 40 (3.5 px) | 9 (4.5); 6 (5.5); film as recorded |
+| hem's last 3 px over the cuff, fed: tool / one rule | 0.912 / 0.896 | 0.831 / 0.845 | 0.873 / 0.862 | 0.783 / 0.809 | 0.893; 0.849; 0.870; 0.822 by the tool |
+| hem's rim over the cuff, fed: tool / one rule | 1.381 / 1.398 | 1.334 / 1.340 | 1.356 / 1.352 | 1.308 / 1.294 | 1.412; 1.360; 1.364; 1.297 by the tool |
+
+One level of the tool's median green is 0.024 of r/g. A number of the hem that rose because its divisor (the cuff's median) fell is
+not called MET (B6038 (6)): the cuff's median falls 48.4 to 43.1 steps with the pictures fed.
+RED: (RF6) by the tool as it stands on BOTH right cuffs (rough +1.7, film +1.3 steps against 1). The rough right was not forecast
+red: that forecast MISSED. By the kept lay and by the one rule neither moves more than 0.3 step, and 0 samples differ inside the
+last 3 px as the kept lay places it.
+The left first row: 8 px, 0.036 W on both tiers, inside (RF3)'s 0.017 to 0.038 by the row's tool. Forecast (rough 8 or 9, film 7
+or 8): held on both. Not called MET.
+
+By the corners (proj_read9.py, the mesh as posed at the frame; MEASURED):
+| | rough left | rough right | film left | film right |
+|---|---|---|---|---|
+| twins straight in the still, px, median: standing to (a) | 17.7 to 16.1 | 15.9 to 15.9 | 17.4 to 15.9 | 15.9 to 15.9 |
+| twins straight in the mesh, mm, median (range under (a)) | 7.67 to 6.96 (6.75 to 7.20) | 6.84 to 6.84 | 7.55 to 6.87 (6.71 to 7.02) | 6.81 to 6.81 |
+| middle third: first row, second row, W in from the hem, medians | 0.102, 0.180 to 0.093, 0.164 | 0.076, 0.150 to 0.075, 0.147 | 0.098, 0.176 to 0.090, 0.160 | 0.076, 0.149 to 0.074, 0.147 |
+
+B6087 (5), the three lines, the draw beside the arithmetic, on (a):
+1. the left first row's run: arithmetic rough 8.24, film 7.68 px; the draw 8 and 8 px.
+2. the rows' place from the hem, left: arithmetic 0.093 and 0.166 W; the draw (corners, middle third, rough) 0.093 and 0.164; film
+   0.090 and 0.160. Right as it stands: 0.075 and 0.147. So 0.018 W and 0.017 W of difference between the cuffs remain (rough).
+3. the hem's seen line's rise, left (the recorded 8 points moved with the ring's corners; not laid afresh on the picture):
+   35.9 px (0.183) to 33.8 px (0.173); the right 28.6 (0.147) to 29.3 (0.151). Arithmetic said about 4 px less on the left: the draw
+   reads 2.1 px less. MISSED by half.
+
+The cover on b1068186, by the test's own measure from /tmp: rough 0.167 (1,938 of 11,584), film 0.166 (1,928): unmoved, as forecast.
+Tests each alone on b1068186 (MEASURED): hands.cuff-button 10 of 10 passed; hands.cuff 11 of 11; hands.sleeve-end 5 of 5;
+hands.sleeve-far-room 4 of 4; hands.sleeve-frame 1 expected fail of 1 (as the file marks it); hands.sleeve-map 4 of 4;
+hands.sleeve-rib-turn 4 of 4; hands.cuff-hem 3 of 3; hands.cuff-hem-edge 8 of 8; hands.cuff-stitch 12 of 12; hands.cuff-weave-turn
+8 of 8; hands.forearm 10 of 10; hands.one-watch 12 of 12; hands.upper-arm 4 of 4; hands.small-shadows 6 of 6. hands.sleeve-folds
+1 failed of 1: "rough left: slanting dents 30 mm or longer: expected 0 to be greater than or equal to 3": the standing fold row,
+red by name on ad2d9f1e (STATED from the record; the file reads the built files, no hand is made ready in it). Tree 0 changed
+after each. The test's own prints: the readied lip round the arm, rough left -3.2 to 0.2 mm (3.3 against 5), right -2.4 to -0.4,
+film left -3.0 to 0.6 (3.6), right -1.8 to 0.1; the readied cloth's least place rough left -3.18 mm, film left -3.04.

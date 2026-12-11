@@ -1,0 +1,13 @@
+the fan held up to look, the game's own step, seed 2: 5 cards, step 0.33
+rough: the cover 0.167 (1938 of 11584 points; the cards that show 9435; the bar 0.104: over by 0.063 = 733 points); the outline's box x 174 to 323, y 194 to 302 of 480; the hand's points in it lie about x 222, y 268; the hand drawn in all 25193 points, 14774 triangles
+   thumb root: 976 points, 0.0843 of the outline, 0.504 of the cover
+   thumb pad: 511 points, 0.0441 of the outline, 0.264 of the cover
+   palm: 432 points, 0.0373 of the outline, 0.223 of the cover
+   index: 19 points, 0.0016 of the outline, 0.010 of the cover
+   the parts sum to 1938 of 1938 (the whole)
+film: the cover 0.166 (1928 of 11584 points; the cards that show 9446; the bar 0.104: over by 0.062 = 723 points); the outline's box x 174 to 323, y 194 to 302 of 480; the hand's points in it lie about x 222, y 268; the hand drawn in all 12840 points, 133910 triangles
+   thumb root: 1007 points, 0.0869 of the outline, 0.522 of the cover
+   thumb pad: 515 points, 0.0445 of the outline, 0.267 of the cover
+   palm: 380 points, 0.0328 of the outline, 0.197 of the cover
+   index: 26 points, 0.0022 of the outline, 0.013 of the cover
+   the parts sum to 1928 of 1928 (the whole)

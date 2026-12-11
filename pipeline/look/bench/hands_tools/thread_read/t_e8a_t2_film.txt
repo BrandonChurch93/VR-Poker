@@ -1,0 +1,4 @@
+film as_it_stands left: thread [91, 66, 65] luma 71.2 | cloth [44, 47, 61] luma 47.4 | T1 1.504 hue 2.3 sat 0.286 r/g 1.379 g/b 1.015 | outside: none
+film as_it_stands right: thread [94, 69, 67] luma 74.2 | cloth [48, 51, 66] luma 51.4 | T1 1.442 hue 4.4 sat 0.287 r/g 1.362 g/b 1.030 | outside: none
+film d008 left: thread [81, 59, 56] luma 63.5 | cloth [39, 42, 55] luma 42.3 | T1 1.500 hue 7.2 sat 0.309 r/g 1.373 g/b 1.054 | outside: none
+film d008 right: thread [83, 60, 57] luma 65.0 | cloth [43, 45, 58] luma 45.5 | T1 1.429 hue 8.1 sat 0.313 r/g 1.372 g/b 1.061 | outside: none

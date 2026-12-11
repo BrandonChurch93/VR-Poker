@@ -1,0 +1,43 @@
+rough left_hand: rings at v 0.1014 0.1296 0.1578 0.1860 0.1880 0.1920 0.1960 0.2039 0.2089
+   check, ring v 0.1880: 10 corners seen over the line; y less the recorded line: -8.9, -5.6, -3.4 px (least, median, greatest)
+   check, ring v 0.1920: 10 corners seen over the line; y less the recorded line: -1.6, 0.3, 3.0 px (least, median, greatest)
+   check, ring v 0.1960: 12 corners seen over the line; y less the recorded line: 0.6, 4.8, 7.5 px (least, median, greatest)
+   x px | u of the script | the cuff's facing | first row: W in, mm in the model, px per mm | second row: W in, mm, px per mm
+      928 | 0.580 | 0.36 | 0.069, 10.50, 2.40 | 0.117, 18.26, 2.37
+      946 | 0.545 | 0.52 | 0.074, 9.91, 2.40 | 0.131, 17.81, 2.37
+      968 | 0.509 | 0.45 | 0.065, 7.58, 2.39 | 0.129, 15.43, 2.35
+      988 | 0.473 | 0.42 | 0.068, 6.77, 2.39 | 0.143, 14.42, 2.36
+     1011 | 0.438 | 0.72 | 0.089, 8.41, 2.39 | 0.168, 16.06, 2.36
+     1035 | 0.402 | 0.83 | 0.103, 9.69, 2.39 | 0.181, 17.38, 2.35
+     1059 | 0.366 | 0.83 | 0.103, 9.74, 2.38 | 0.182, 17.54, 2.33
+     1081 | 0.330 | 0.78 | 0.101, 9.78, 2.37 | 0.178, 17.67, 2.33
+     1096 | 0.295 | 0.69 | 0.092, 9.13, 2.39 | 0.163, 16.55, 2.35
+     1108 | 0.259 | 0.54 | 0.079, 7.60, 2.39 | 0.148, 14.48, 2.35
+     1116 | 0.223 | 0.31 | 0.059, 6.45, 2.36 | 0.119, 13.23, 2.33
+     1119 | 0.188 | 0.03 | 0.021, 6.89, 2.33 | 0.039, 13.74, 2.30
+   first third by x (4 corners, x 928 to 988): first row 0.065 to 0.074 W in (median 0.069) | second row 0.117 to 0.143 (median 0.130) | the gap between them 0.048 to 0.075
+   middle third by x (4 corners, x 1011 to 1081): first row 0.089 to 0.103 W in (median 0.102) | second row 0.168 to 0.182 (median 0.180) | the gap between them 0.078 to 0.079
+   last third by x (4 corners, x 1096 to 1119): first row 0.021 to 0.092 W in (median 0.069) | second row 0.039 to 0.163 (median 0.133) | the gap between them 0.018 to 0.071
+   twins (first row to second) at the 12 seen corners: square to the hem's line 4.1 to 17.8 px (median 15.8); straight in the still 15.6 to 18.4 px (median 17.7); straight in the mesh 6.78 to 7.90 mm (median 7.67)
+rough right_hand: rings at v 0.1014 0.1296 0.1578 0.1860 0.1880 0.1920 0.1960 0.2039 0.2089
+   check, ring v 0.1880: 10 corners seen over the line; y less the recorded line: -9.5, -5.2, -3.1 px (least, median, greatest)
+   check, ring v 0.1920: 10 corners seen over the line; y less the recorded line: -2.8, 0.7, 2.6 px (least, median, greatest)
+   check, ring v 0.1960: 12 corners seen over the line; y less the recorded line: 1.9, 4.9, 8.2 px (least, median, greatest)
+   x px | u of the script | the cuff's facing | first row: W in, mm in the model, px per mm | second row: W in, mm, px per mm
+     1599 | 0.688 | 0.05 | 0.028, 7.49, 2.31 | 0.052, 14.62, 2.29
+     1603 | 0.652 | 0.33 | 0.064, 7.59, 2.34 | 0.119, 14.42, 2.31
+     1611 | 0.616 | 0.57 | 0.077, 7.74, 2.37 | 0.143, 14.57, 2.33
+     1624 | 0.580 | 0.76 | 0.089, 8.42, 2.40 | 0.160, 15.25, 2.36
+     1642 | 0.545 | 0.85 | 0.097, 9.10, 2.41 | 0.168, 15.93, 2.38
+     1662 | 0.509 | 0.85 | 0.093, 8.72, 2.41 | 0.166, 15.85, 2.37
+     1683 | 0.473 | 0.78 | 0.076, 7.11, 2.40 | 0.150, 14.24, 2.36
+     1707 | 0.438 | 0.68 | 0.066, 6.50, 2.40 | 0.133, 13.33, 2.36
+     1731 | 0.402 | 0.68 | 0.073, 7.61, 2.40 | 0.137, 14.44, 2.36
+     1754 | 0.366 | 0.68 | 0.082, 8.45, 2.40 | 0.146, 15.28, 2.37
+     1774 | 0.330 | 0.54 | 0.080, 8.72, 2.39 | 0.142, 15.86, 2.36
+     1788 | 0.295 | 0.33 | 0.063, 8.72, 2.39 | 0.111, 15.85, 2.36
+     1797 | 0.259 | 0.12 | 0.036, 8.72, 2.38 | 0.063, 15.85, 2.35
+   first third by x (4 corners, x 1599 to 1624): first row 0.028 to 0.089 W in (median 0.071) | second row 0.052 to 0.160 (median 0.131) | the gap between them 0.024 to 0.070
+   middle third by x (5 corners, x 1642 to 1731): first row 0.066 to 0.097 W in (median 0.076) | second row 0.133 to 0.168 (median 0.150) | the gap between them 0.063 to 0.074
+   last third by x (4 corners, x 1754 to 1797): first row 0.036 to 0.082 W in (median 0.071) | second row 0.063 to 0.146 (median 0.127) | the gap between them 0.027 to 0.064
+   twins (first row to second) at the 13 seen corners: square to the hem's line 5.5 to 16.6 px (median 14.4); straight in the still 15.5 to 16.6 px (median 15.9); straight in the mesh 6.83 to 7.14 mm (median 6.84)

@@ -1,0 +1,6 @@
+by the tool as it stands:
+film standing left         cuff 49.7 | sleeve 45.3 | cuff over sleeve 1.097 | rim 1.137 = 56.5 | last 3 px 0.709 = 35.2 | least by the rows 47.7 | greatest 56.2
+film standing right        cuff 50.8 | sleeve 50.5 | cuff over sleeve 1.006 | rim 1.154 = 58.6 | last 3 px 0.707 = 35.9 | least by the rows 47.2 | greatest 58.4
+by the one rule:
+film standing left         cuff 49.5 | sleeve 45.5 | cuff over sleeve 1.088 | rim 1.141 = 56.5 | last 3 px 0.715 = 35.4 | least by the rows 47.5 | greatest 55.9
+film standing right        cuff 51.2 | sleeve 50.3 | cuff over sleeve 1.018 | rim 1.145 = 58.6 | last 3 px 0.722 = 37.0 | least by the rows 47.1 | greatest 58.4

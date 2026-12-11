@@ -1,0 +1,4 @@
+rough as_it_stands left    cuff 48.5 | sleeve 47.7 | cuff over sleeve 1.017 | rim 1.205 = 58.4 | last 3 px 0.751 = 36.4 | least by the rows 45.6 | greatest 51.9
+rough as_it_stands right   cuff 48.7 | sleeve 52.0 | cuff over sleeve 0.937 | rim 1.231 = 59.9 | last 3 px 0.791 = 38.5 | least by the rows 45.3 | greatest 54.1
+rough d008 left            cuff 43.4 | sleeve 47.6 | cuff over sleeve 0.912 | rim 1.340 = 58.2 | last 3 px 0.845 = 36.7 | least by the rows 38.6 | greatest 50.3
+rough d008 right           cuff 42.9 | sleeve 52.0 | cuff over sleeve 0.825 | rim 1.398 = 60.0 | last 3 px 0.896 = 38.4 | least by the rows 37.3 | greatest 46.8

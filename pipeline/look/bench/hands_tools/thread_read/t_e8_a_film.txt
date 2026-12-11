@@ -1,0 +1,4 @@
+the same draw twice (as it stands against after_all_back): 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+proj's before against this run's as it stands: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+px changed, this tip's as it stands against the standing tree's kept still: 2720x1530 px: differ at all 50721; by a step over 8 of 255: 27832; their box: x 883 to 1812, y 1063 to 1289; t
+px changed, d008 against as it stands: 2720x1530 px: differ at all 16921; by a step over 8 of 255: 8243; their box: x 926 to 1789, y 1066 to 1217; th

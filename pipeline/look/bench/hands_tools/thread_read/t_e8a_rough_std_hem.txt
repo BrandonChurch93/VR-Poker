@@ -1,0 +1,6 @@
+by the tool as it stands:
+rough standing left        cuff 48.8 | sleeve 48.0 | cuff over sleeve 1.017 | rim 1.211 = 59.1 | last 3 px 0.757 = 36.9 | least by the rows 45.9 | greatest 53.7
+rough standing right       cuff 49.1 | sleeve 51.8 | cuff over sleeve 0.948 | rim 1.232 = 60.5 | last 3 px 0.777 = 38.2 | least by the rows 44.7 | greatest 53.5
+by the one rule:
+rough standing left        cuff 48.6 | sleeve 48.0 | cuff over sleeve 1.012 | rim 1.213 = 59.0 | last 3 px 0.753 = 36.6 | least by the rows 45.7 | greatest 53.0
+rough standing right       cuff 48.8 | sleeve 51.7 | cuff over sleeve 0.944 | rim 1.241 = 60.6 | last 3 px 0.784 = 38.3 | least by the rows 44.4 | greatest 53.7

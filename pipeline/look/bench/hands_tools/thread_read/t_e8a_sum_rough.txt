@@ -1,0 +1,8 @@
+rough as_it_stands right: rim 1.26; row at 21 px: lowest 0.91 at -1 px; under 0.95 over 2 px (0.009 W, 0.6 mm); row at 36 px: lowest 0.91 at +0 px; under 0.95 over 2 px (0.009 W, 0.6 mm)
+rough as_it_stands left: rim 1.28; row at 23 px: lowest 0.92 at +4 px; under 0.95 over 1 px (0.004 W, 0.3 mm); row at 39 px: lowest 0.91 at +0 px; under 0.95 over 3 px (0.013 W, 0.9 mm)
+rough d008 right: rim 1.37; row at 21 px: lowest 0.65 at -1 px; under 0.95 over 7 px (0.031 W, 2.1 mm); row at 36 px: lowest 0.67 at +0 px; under 0.95 over 6 px (0.027 W, 1.8 mm)
+rough d008 left: rim 1.39; row at 23 px: lowest 0.61 at +0 px; under 0.95 over 8 px (0.036 W, 2.5 mm); row at 39 px: lowest 0.76 at +1 px; under 0.95 over 6 px (0.027 W, 1.8 mm)
+rough as_it_stands right: row at 21 px: hem's side 0.97 (2, 3 px off), 1.05 (4, 5); far side 1.07, 0.94; on the line 1.11; row at 36 px: hem's side 0.96 (2, 3 px off), 1.02 (4, 5); far side 1.04, 1.01; on the line 0.91
+rough as_it_stands left: row at 23 px: hem's side 0.99 (2, 3 px off), 1.07 (4, 5); far side 1.02, 0.95; on the line 0.95; row at 39 px: hem's side 1.01 (2, 3 px off), 0.98 (4, 5); far side 1.01, 1.00; on the line 0.91
+rough d008 right: row at 21 px: hem's side 0.88 (2, 3 px off), 1.07 (4, 5); far side 0.89, 0.97; on the line 0.66; row at 36 px: hem's side 0.84 (2, 3 px off), 1.04 (4, 5); far side 0.94, 1.06; on the line 0.67
+rough d008 left: row at 23 px: hem's side 0.85 (2, 3 px off), 1.10 (4, 5); far side 0.87, 0.94; on the line 0.61; row at 39 px: hem's side 0.90 (2, 3 px off), 0.98 (4, 5); far side 0.92, 1.00; on the line 0.78
