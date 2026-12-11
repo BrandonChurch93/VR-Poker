@@ -463,6 +463,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const keysHandR = root.getObjectByName("hand_R") ?? null;
   const keysCupR = root.getObjectByName("middle_1_R") ?? null;
   const _kClipHold = new THREE.Vector3();
+  const _kClipElbow = new THREE.Vector3();
   const _kSh = new THREE.Vector3();
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
@@ -2367,6 +2368,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         root.updateMatrixWorld(true);
         body.holds.R.getWorldPosition(_kClipHold);
         keysUpperR.getWorldPosition(_kSh);
+        // B6041 (6), scratch: the elbow of the clip's arm as the leaned trunk carries it, before the rig turns the arm.
+        keysForeR.getWorldPosition(_kClipElbow);
         const kw = Math.max(0, Math.min(1, servePlan.armWeight));
         const wx = _kClipHold.x + (servePlan.target[0] - _kClipHold.x) * kw;
         const wy = _kClipHold.y + (servePlan.target[1] - _kClipHold.y) * kw;
@@ -2374,7 +2377,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         serveRig.applyArm(servePlan, () => wristGuard.apply());
         root.updateMatrixWorld(true);
         // B5551 (1), scratch: the wrist's guard holds after the hand is levelled; the arm alone is turned after it.
-        keysHandOver(keysUpperR, keysForeR, keysHandR, keysCupR, body.holds.R, wx, wy, wz, wx - _kSh.x, wz - _kSh.z, kw, () => wristGuard.apply());
+        keysHandOver(keysUpperR, keysForeR, keysHandR, keysCupR, body.holds.R, wx, wy, wz, wx - _kSh.x, wz - _kSh.z, kw, () => wristGuard.apply(), _kClipElbow);
         root.updateMatrixWorld(true);
       } else {
         serveRig.applyArm(servePlan, () => wristGuard.apply());

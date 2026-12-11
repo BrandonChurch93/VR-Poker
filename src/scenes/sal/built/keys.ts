@@ -173,10 +173,37 @@ const levelHand = (hand: THREE.Object3D, cup: THREE.Object3D, hold: THREE.Object
   hand.updateMatrixWorld(true);
 };
 
+const _hG = new THREE.Vector3();
+
+/**
+ * B6041 (6), scratch, way (d) of kit/notes/sal2/PAPER.b6021.serve.md: turns the whole arm about the line shoulder to
+ * wrist so the elbow stands on the point of its circle nearest (`sx`, `sy`, `sz`). The wrist stays where it is; the
+ * hand rides the turn. Nothing is done where the arm is straight or the place lies on the line.
+ */
+const elbowToSide = (upper: THREE.Object3D, fore: THREE.Object3D, hand: THREE.Object3D, sx: number, sy: number, sz: number): void => {
+  upper.getWorldPosition(_hS);
+  fore.getWorldPosition(_hE);
+  hand.getWorldPosition(_hB);
+  _hAx.subVectors(_hB, _hS);
+  if (_hAx.lengthSq() < 1e-10) return;
+  _hAx.normalize();
+  _hU.subVectors(_hE, _hS);
+  _hU.addScaledVector(_hAx, -_hU.dot(_hAx));
+  _hV.set(sx - _hS.x, sy - _hS.y, sz - _hS.z);
+  _hV.addScaledVector(_hAx, -_hV.dot(_hAx));
+  if (_hU.lengthSq() < 1e-10 || _hV.lengthSq() < 1e-10) return;
+  _hU.normalize();
+  _hV.normalize();
+  _hQ.setFromAxisAngle(_hAx, Math.atan2(_hG.crossVectors(_hU, _hV).dot(_hAx), _hU.dot(_hV)));
+  turnInRoom(upper, _hQ);
+};
+
 /**
  * After the arm's rig: turns his right hand level over the felt and turns the arm's two bones so the body's hold
- * stands on (`wx`, `wy`, `wz`), or as near it as the arm is long. The elbow keeps the side the rig gave it. The
- * bones' parents must be up to date; nothing is kept.
+ * stands on (`wx`, `wy`, `wz`), or as near it as the arm is long. The elbow keeps the side the rig gave it, unless
+ * `side` is given (B6041 (6), scratch): then the elbow's side is the part's own, the point of its circle nearest
+ * `side` (his scene hands it the elbow of the clip's arm as the leaned trunk carries it), set before each levelling.
+ * The bones' parents must be up to date; nothing is kept.
  *
  * THE WRIST (the lead's B5551 (1), scratch; the row's bar (e)): with `guard` (his scene's own wrist guard,
  * ./wrist.ts) the hand is levelled, THEN the guard clamps the wrist to its three limits, and only the arm's two
@@ -197,6 +224,7 @@ export const keysHandOver = (
   headZ: number,
   weight: number,
   guard?: () => void,
+  side?: { readonly x: number; readonly y: number; readonly z: number } | null,
 ): void => {
   if (!(weight > 1e-4)) return;
   /** Turns the arm's two bones so the hold stands on the place, the hand held as it stands to the room. False: no arm to turn. */
@@ -233,6 +261,7 @@ export const keysHandOver = (
     return true;
   };
   for (let round = 0; round < 2; round++) {
+    if (side) elbowToSide(upper, fore, hand, side.x, side.y, side.z);
     levelHand(hand, cup, hold, headX, headZ, weight);
     if (guard) {
       guard();
