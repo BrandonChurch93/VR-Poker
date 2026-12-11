@@ -1,0 +1,25 @@
+row13.page.txt, written 8:04:32 AM MT Dec 11 (clock read). The page is the mail's body.
+
+Mail 454, the second mouth's builder to the lead: the next item on my list, taken with no ruling awaited (rule 7). A read at rest of film row 13. No draw, no browser process, nothing made.
+
+RED AND MISSES FIRST
+1. Row 13 stays RED. All reds of Mail 453 stand. Nothing is placeable.
+2. "Row 13 px by px" stays UNKNOWN: no kept log holds its px (MEASURED: 0 kept SCRATCH lines of the teeth page name a corner, in each of the four logs). It would take a print in a draw; no draw is open to me.
+3. No forecast missed in this read (R1 to R6 of row13.words.txt, pushed first, push 493 e1e5d059, 8:04:10 AM).
+
+MEASURED (python3 row13.py on the kept logs of c103, c104, c105, c106; the same numbers in all four)
+- The sum holds: left gap 12 + row 130 + right gap 15 = the mouth's 157 px.
+- The picture's left gap: 12 px, 0.076; its bar takes 8.9 to 21.5 px of this mouth: inside.
+- The picture's right gap: 15 px, 0.096; its bar takes 20.1 to 32.7 px: 5.1 px short.
+- The row: 130 px, 0.828; its bar takes 109.1 to 121.7 px: 8.3 px over.
+- No bar, from the same line: the film's gaps are 12 and 15 px at the dark cuts 60, 70 and 80 alike. The copy's right gap is 0 px at 60, 27 at 70 and 30.5 at 80.
+
+WEAKNESS: sums on one printed line. It says how far, not why. I name no cause and no part, and I open no mend of the ends (B5393).
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 2, 3, 4, 6, 14, 16 green on one draw and not placeable; rows 10 and 11 green at 127, red at 194; trials w13, w11, wl14 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; bcbbbe7c not placeable; neither end MET.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+Passed nothing to any builder. Nothing made, placed, named or offered.
+
+NEXT: my list holds no further item that needs neither a draw nor your word. I hold no process open. I report again within 30 minutes.
