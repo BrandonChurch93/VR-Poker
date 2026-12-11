@@ -5373,3 +5373,24 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **Nothing mended.** No line of src; nothing in the hands' files or the table's.
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 109. In words: what the hand holds where the world's wrist stands high, and who holds the glass when it tips (10:50 AM MT)
+
+**Why this read.** Section 107 found the world's wrist over 5 mm above the wrist the source gave in 42 of 900 starts, all with a tipped glass, and left UNKNOWN what holds it up. STATED from the files on 1c6baf8b: the hands' system puts the solid hand out of the table (the felt and the rail) and out of the port's solids (src/hands/system.ts, `keepOut`, line 33; called at line 621); the port's solids are the three men's heads and bodies and the walls and no thing on the table (src/hands/table-port.ts, `solids`, line 396); the hand's own points depend on what it holds (`handColliderOffsets(..., st.holds !== null && !coming ? heldShape : null, m.thingInHand, ...)`, line 614). So a lying glass under the hand cannot be what holds it up; a thing in the hand can.
+
+**One read, read-only, on 1c6baf8b, in words before it runs:** `npx tsx /tmp/fg/lv/cfg/asked3.mts`: asked2.mts with its lines unchanged and one line more a start (MORE3): what the hand holds at the end of the tick before the phases' hold tick; the first tick in the read on which the hand holds a thing other than the one asked for, and which; the tick the player's own glass is first tipped, counted from the phases' hold tick, and by the glass's own `heldBy` who holds it on that tick. SUM3 lines count these by order and hand.
+
+**Forecast.**
+
+- L1, THE CONTROL, good trust: the ASKED, SUM, MORE2 and SUM2 lines are byte for byte those of asked2.mts on 1c6baf8b (1,821 lines).
+- L2, low to medium trust: in the 42 the hand holds a thing other than the one asked for, at the end of the tick before the phases' hold tick, in at least 30, and that thing is the player's own glass; in the other 858 it holds nothing at that tick.
+- L3, low trust: in the 58 tipped starts the glass is first tipped before the phases' hold tick in all, and on that tick its own record says a hand holds it in at least 30.
+- If L2 falls with "nothing" in the 42, the hand is held up by the table under its own points and the read does not say which point; that stays UNKNOWN.
+
+**Limits.** The read says what the world's record says the hand holds; it does not call the system's keep-out and does not say which point of the hand met the felt.
+
+**B6342 read.** (4) The control of 9531dee0 was run and is in section 108 and Mail 423 (J9 met). (3) The hands' builder's three asks have not reached me as this is written; they are answered direct with a copy to the lead when they do.
+
+**Nothing mended.**
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
