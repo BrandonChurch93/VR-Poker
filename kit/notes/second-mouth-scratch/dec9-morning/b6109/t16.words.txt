@@ -1,0 +1,20 @@
+t16, words and forecast before the draw. Written 2:01:36 AM MT Dec 11, 2026 (clock read). B6109 (4), the first of two draws: "the one draw of about 600 s for your tip's 16 film page rows".
+Disk 3374 MB, memory 7172 MB (df, free). Prints only. No bar is called met. No make. Nothing named, offered, placed or carried. No test changed.
+WHAT IS DRAWN: bash t16_chain.sh t16 /tmp/s113/tip/donnie-head.film.glb. ONE film page draw on bcbbbe7c of the tip's film db9ba1f1 (MEASURED: sha256sum), given to the
+  page by DONNIE_MOUTHPAGE_FILM, the same way the trials 7a0e61ff and 4fcccdfe were drawn, so the three prints lie beside the base's. The page's file is bcbbbe7c's own.
+  Then w13_cmp.py, base log /tmp/s95/page_read.film.log beside the tip's.
+WHAT IT IS NOT: a draw of the tip's tree. The tip does not list the page's file; its lamps, look and head.ts are bcbbbe7c's in this draw. So the print is the tip's film
+  FILE read by bcbbbe7c's page. What differs between the two trees besides the film file is not read here.
+FORECAST, a guess from the readers' words on m458 (x2, z2; Mail 180) and no reckoner. Base 8 failed | 8 passed. The tip's film: 10 failed | 6 passed, give or take 2.
+   1 RED, 150 to 350 px (x2 counted 274 by his rule).            9 RED.
+   2 green (no bar).                                              10 UNKNOWN; my guess RED (the readers name a gap between the middle teeth).
+   3 RED, both ends lighter than the bars (x2: 0.93 and 0.88).   11 green.
+   4 green.                                                       12 RED.
+   5 RED.                                                         13 RED (the readers name wedges and black patches at the corners).
+   6 RED at one end or both.                                      14 green, 0 px.
+   7 RED.                                                         15 RED, the hold pits; the count not forecast.
+   8 RED.                                                         16 green.
+  No row is near a bar by any number of mine: I hold no number of the page for this film. Every line above is a guess and is said so.
+DISK: now 3374 MB. The two film draws and the rough draw took 146, 144 and 141 MB at their peaks. Forecast lowest 3,215 MB or more, over the floor of 3,000 MB.
+  The chain begins nothing under 3,200 MB and stops the draw under 3,000. TIME: about 600 s; the cap is 1,200 s; on a stall ONE print, then stop.
+COUNTS: no far-dots count is read in this draw.
