@@ -689,3 +689,37 @@ B3406 (2) count px on the head's skin, so by their own note they
 are not the mouth's piece's. Whether they are the shape's or the
 light's is not said there (UNKNOWN). The other 12 stand as held or
 are not told by their notes.
+
+### The lamps' and the grade's 13 rows, by their notes (12:00 PM MT)
+
+STATED by the rows' notes in shapes.test.mjs, read by hand. This is
+the least sure of the five groups: for most of its rows the note
+does not say whose the red is.
+
+| Kind | Red rows | What the note says of whose it is |
+| --- | --- | --- |
+| Upper lip is lit at the mouth's middle (B2266 (5), B2295 (7)) | 3 | Rows of the lip's paint drawn dark that "face 57 to 71 degrees down"; whose is not ruled there. |
+| Upper lip is lit beside the middle (B2312 (6)) | 3 | "What the row cannot say: whether the cause is his shape at rest (B970), the shapes ..." |
+| Eyes at rest: the dark part is one whole piece (B2902 (1)) | 4 | Counts the ball's px under Lum 60 on a still; whose is not said. |
+| Round black middle on the page (B1787 (3) (a)) | 1 | A pupil apart from the disc "a step of at least 8.5 darker" (rough 1.45 against 1.4 in its own line); whose is not said. |
+| Pale rim at the hair's front edge, by the light alone (B2571 (6)) | 1 | The hair's builder's own row, on stills with every colour picture one mid grey. |
+| Shade under the temple end at the laugh (B2957 (3)) | 1 | "it is the shape at the laugh under the page's light, not the paint." |
+
+So by its own note one of the 13 is the shape's under the light,
+and for the other 12 the note either names the light's reading or
+does not say. The group stays as first held, marked the least sure.
+No lamp, grade or page file is mine to change.
+
+### A wrong unit in the table: 48 columns, not 48 px (12:01 PM MT)
+
+The eleventh wrong word. The table's line for the mouth's piece
+says "48 px against 0 (rough, dark line above the tooth tops)". The
+row's own name (B3227 (2)) reads "0 columns hold a px under Lum 40
+in the 4 px right above a tooth's top", and its failing line is
+"drawer gl: expected 48 to be +0". So the 48 is columns. The same
+holds for the band's row (B3227 (1)): 5 columns. The tool printed
+the value and the bar; the unit was my word, written without
+reading the row's name. The other worst values' units, checked now
+against the rows' names: 646 triangles, 8 pieces, 1,177 px, 35 px,
+6 px (B3406 (2)) stand. The table's line above is left as first
+written; the one page carries the corrected unit.
