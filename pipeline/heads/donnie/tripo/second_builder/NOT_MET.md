@@ -4647,3 +4647,12 @@ Read of it: as the factor falls the px from his fall (at 13.3: 3,215; 2,589; 1,6
 the cells of ours nearer rise toward their bars (26.3: 531; 538; 544 against 554). At times 0.25 two bars stand with
 room 0.01 mm and 0 px. What a reader sees at 1x: UNKNOWN. No file written; nothing built; the ONE build unspent; no bar
 moved.
+
+## 7:31 PM MT, Dec 10: words pushed BEFORE the counts: the four reads by depth from the seat, of QH6 (job 1181)
+
+So that QH6 stands with the same reads as QH4 (jobs 1159 to 1163) and QH5 (job 1173), each tool unchanged on
+`qh4/hairline_qh6_float32.json`: the px that change and the outline's px that come or go; the px that change layer
+(over 5 mm); the px toward his or from it in the box; the px by way and by point (by nearness in the picture: the limit
+said at 7:05 PM stands for that fourth read). QH5's numbers to set beside: outline 0 / 0; px over 0.25 mm 3,357; 8,083;
+3,285; 8,191; over 5 mm 71; 298; 48; 158; lone px 0/0; 3/4; 0/0; 3/3. They name no bar and word no rule. No file
+written; nothing built; the ONE build unspent; no bar moved.
