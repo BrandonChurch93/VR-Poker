@@ -1,0 +1,59 @@
+UNDERLEFT cloth read (the part cuff, the main draw, rough tier): left 927 points in 1650 faces; sampled every 4.00 mm at the most
+UNDERLEFT bottle_rocket 1987: held on tick 42; glass.You did not move; the cloth inside: nothing
+UNDERLEFT bottle_rocket 1: never held; glass.You did not move; the cloth inside: nothing
+UNDERLEFT bottle_rocket 2: held on tick 48; glass.You did not move; the cloth inside: nothing
+UNDERLEFT bottle_rocket 3: held on tick 49; glass.You did not move; the cloth inside: nothing
+UNDERLEFT bottle_rocket 4: held on tick 48; glass.You did not move; the cloth inside: nothing
+UNDERLEFT bottle_rocket 5: held on tick 40; glass.You did not move; the cloth inside: nothing
+UNDERLEFT bottle_rocket 6: held on tick 52; glass.You did not move; the cloth inside: nothing
+UNDERLEFT bottle_rocket 7: held on tick 35; glass.You did not move; the cloth inside: nothing
+UNDERLEFT bottle_rocket 8: held on tick 47; glass.You did not move; the cloth inside: nothing
+UNDERLEFT bottle_rocket 9: held on tick 49; glass.You did not move; the cloth inside: nothing
+UNDERLEFT SUM bottle_rocket left: 10 starts; the cloth inside glass.You's outline in 0; glass.You moved in 0
+UNDERLEFT dice 1987: held on tick 45; glass.You did not move; the cloth inside: dice.0 on 11 ticks (36 to 46), the most under its top 3.97 mm at tick 40, at 6.87 mm along the cloth at rest, the most samples 47
+UNDERLEFT dice 1: held on tick 47; glass.You did not move; the cloth inside: dice.0 on 15 ticks (34 to 48), the most under its top 3.97 mm at tick 37, at 6.87 mm along the cloth at rest, the most samples 46
+UNDERLEFT dice 2: held on tick 51; glass.You did not move; the cloth inside: dice.0 on 16 ticks (37 to 52), the most under its top 3.97 mm at tick 40, at 6.87 mm along the cloth at rest, the most samples 46
+UNDERLEFT dice 3: held on tick 52; glass.You did not move; the cloth inside: dice.0 on 16 ticks (38 to 53), the most under its top 3.97 mm at tick 41, at 6.87 mm along the cloth at rest, the most samples 46
+UNDERLEFT dice 4: held on tick 51; glass.You did not move; the cloth inside: dice.0 on 12 ticks (41 to 52), the most under its top 3.97 mm at tick 45, at 6.87 mm along the cloth at rest, the most samples 46
+UNDERLEFT dice 5: held on tick 42; glass.You did not move; the cloth inside: dice.0 on 15 ticks (29 to 43), the most under its top 3.97 mm at tick 32, at 6.87 mm along the cloth at rest, the most samples 46
+UNDERLEFT dice 6: held on tick 55; glass.You did not move; the cloth inside: dice.0 on 18 ticks (39 to 56), the most under its top 3.97 mm at tick 42, at 6.87 mm along the cloth at rest, the most samples 46
+UNDERLEFT dice 7: held on tick 38; glass.You did not move; the cloth inside: dice.0 on 10 ticks (30 to 39), the most under its top 3.97 mm at tick 33, at 6.87 mm along the cloth at rest, the most samples 46
+UNDERLEFT dice 8: held on tick 50; glass.You did not move; the cloth inside: dice.0 on 14 ticks (38 to 51), the most under its top 3.97 mm at tick 41, at 6.87 mm along the cloth at rest, the most samples 46
+UNDERLEFT dice 9: held on tick 52; glass.You did not move; the cloth inside: dice.0 on 11 ticks (43 to 53), the most under its top 3.97 mm at tick 47, at 6.87 mm along the cloth at rest, the most samples 46
+UNDERLEFT SUM dice left: 10 starts; the cloth inside glass.You's outline in 0; glass.You moved in 0
+UNDERLEFT darts 1987: held on tick 43; glass.You did not move; the cloth inside: nothing
+UNDERLEFT darts 1: held on tick 45; glass.You did not move; the cloth inside: nothing
+UNDERLEFT darts 2: held on tick 49; glass.You did not move; the cloth inside: nothing
+UNDERLEFT darts 3: held on tick 50; glass.You did not move; the cloth inside: nothing
+UNDERLEFT darts 4: held on tick 49; glass.You did not move; the cloth inside: nothing
+UNDERLEFT darts 5: held on tick 41; glass.You did not move; the cloth inside: nothing
+UNDERLEFT darts 6: held on tick 53; glass.You did not move; the cloth inside: nothing
+UNDERLEFT darts 7: held on tick 36; glass.You did not move; the cloth inside: nothing
+UNDERLEFT darts 8: held on tick 48; glass.You did not move; the cloth inside: nothing
+UNDERLEFT darts 9: held on tick 50; glass.You did not move; the cloth inside: nothing
+UNDERLEFT SUM darts left: 10 starts; the cloth inside glass.You's outline in 0; glass.You moved in 0
+UNDERLEFT quarters 1987: held on tick 47; glass.You did not move; the cloth inside: nothing
+UNDERLEFT quarters 1: held on tick 48; glass.You did not move; the cloth inside: nothing
+UNDERLEFT quarters 2: held on tick 53; glass.You did not move; the cloth inside: nothing
+UNDERLEFT quarters 3: held on tick 54; glass.You did not move; the cloth inside: nothing
+UNDERLEFT quarters 4: held on tick 54; glass.You did not move; the cloth inside: nothing
+UNDERLEFT quarters 5: held on tick 44; glass.You did not move; the cloth inside: nothing
+UNDERLEFT quarters 6: held on tick 57; glass.You did not move; the cloth inside: nothing
+UNDERLEFT quarters 7: held on tick 39; glass.You did not move; the cloth inside: nothing
+UNDERLEFT quarters 8: held on tick 52; glass.You did not move; the cloth inside: nothing
+UNDERLEFT quarters 9: held on tick 54; glass.You did not move; the cloth inside: nothing
+UNDERLEFT SUM quarters left: 10 starts; the cloth inside glass.You's outline in 0; glass.You moved in 0
+UNDERLEFT flare 1987: held on tick 45; glass.You did not move; the cloth inside: nothing
+UNDERLEFT flare 1: never held; glass.You did not move; the cloth inside: nothing
+UNDERLEFT flare 2: held on tick 51; glass.You did not move; the cloth inside: nothing
+UNDERLEFT flare 3: held on tick 52; glass.You did not move; the cloth inside: nothing
+UNDERLEFT flare 4: held on tick 51; glass.You did not move; the cloth inside: nothing
+UNDERLEFT flare 5: held on tick 42; glass.You did not move; the cloth inside: nothing
+UNDERLEFT flare 6: held on tick 55; glass.You did not move; the cloth inside: nothing
+UNDERLEFT flare 7: held on tick 37; glass.You did not move; the cloth inside: nothing
+UNDERLEFT flare 8: held on tick 50; glass.You did not move; the cloth inside: nothing
+UNDERLEFT flare 9: held on tick 52; glass.You did not move; the cloth inside: nothing
+UNDERLEFT SUM flare left: 10 starts; the cloth inside glass.You's outline in 0; glass.You moved in 0
+UNDERLEFT TOTAL left: 50 starts; the cloth inside glass.You's outline in 0; poses 8594
+UNDERLEFT OTHER THINGS left: dice.0 in 10 starts
+UNDERLEFT CONTROL: planted on 100 ticks; found on 100; planted and not found 0
