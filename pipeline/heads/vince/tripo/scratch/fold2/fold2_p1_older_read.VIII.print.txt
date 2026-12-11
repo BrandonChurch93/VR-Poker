@@ -1,0 +1,40 @@
+fold2_p1_older_read.py VIII | root free at the start 1673 MB (no run under 1,640 MB), /dev/shm free 3792 MB
+the placed film public/assets/men/vince-head.film.glb: blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B | the older film /dev/shm/fold2_older/vince-head.film.glb: blob 72111dd267045354bc5684d048816b2779a702a1, 9989532 B
+== THE CONTROL (no row of the read): the placed film with no shape: fold 87 of 212 over 0.5 mm, highest 1.99 mm (read VI: 87 of 212, 1.99) | of the 27, read VI's print holds 27, this sum reads 27; the two apart by at most 0.00046 mm | the control holds: True
+== (a) the older film against the placed: points 28273 against 28273; one and the same: points True, triangles True, parts True, the points named behind the lips True (946)
+== (b) the older film with no shape: fold 85 of 212 over 0.5 mm, highest 1.99 mm | the same fold points as the placed film's: True | the same rim edges: True
+== (c) the 27 one by one: point | height with no shape in the older film, mm | in the placed film, mm | placed less older, mm | the point's own rest place: placed less older, length mm | in y alone, mm
+    5883 | 0.871 | 1.045 | +0.174 | 0.1813 | -0.1813
+    5884 | 1.179 | 1.504 | +0.325 | 0.3341 | -0.3341
+    5886 | 1.202 | 1.673 | +0.471 | 0.4813 | -0.4813
+    5887 | 1.282 | 1.765 | +0.483 | 0.4934 | -0.4934
+    5950 | 0.581 | 0.581 | +0.000 | 0.0000 | +0.0000
+    5965 | 1.292 | 1.292 | +0.000 | 0.0000 | +0.0000
+    5983 | 0.835 | 0.835 | +0.000 | 0.0000 | +0.0000
+    5984 | 0.923 | 0.923 | +0.000 | 0.0000 | +0.0000
+    6010 | 1.165 | 1.165 | +0.000 | 0.0000 | +0.0000
+    6011 | 1.664 | 1.664 | +0.000 | 0.0000 | +0.0000
+    6012 | 1.561 | 1.561 | +0.000 | 0.0000 | +0.0000
+    6013 | 1.347 | 1.347 | +0.000 | 0.0000 | +0.0000
+    6378 | 1.993 | 1.993 | +0.000 | 0.0000 | +0.0000
+    6379 | 1.242 | 1.242 | +0.000 | 0.0000 | +0.0000
+    6454 | 0.548 | 0.548 | +0.000 | 0.0000 | +0.0000
+    6468 | 1.932 | 1.932 | +0.000 | 0.0000 | +0.0000
+    6469 | 1.257 | 1.257 | +0.000 | 0.0000 | +0.0000
+    6515 | 1.479 | 1.479 | +0.000 | 0.0000 | +0.0000
+   27815 | 0.871 | 1.045 | +0.174 | 0.1813 | -0.1813
+   27831 | 0.581 | 0.581 | +0.000 | 0.0000 | +0.0000
+   27834 | 1.292 | 1.292 | +0.000 | 0.0000 | +0.0000
+   27835 | 0.835 | 0.835 | +0.000 | 0.0000 | +0.0000
+   27839 | 1.165 | 1.165 | +0.000 | 0.0000 | +0.0000
+   27889 | 1.242 | 1.242 | +0.000 | 0.0000 | +0.0000
+   27904 | 0.548 | 0.548 | +0.000 | 0.0000 | +0.0000
+   27906 | 1.932 | 1.932 | +0.000 | 0.0000 | +0.0000
+   27907 | 1.257 | 1.257 | +0.000 | 0.0000 | +0.0000
+   of the 27, over 0.5 mm in the older film with no shape: 27 | not over: none | of the 22, at another rest place in the two films: 0: none | of the five: 5: 5883 (0.1813), 5884 (0.3341), 5886 (0.4813), 5887 (0.4934), 27815 (0.1813)
+== (d) rim points 71, of them at another rest place in the two films: 1: 5938 (0.0521)
+   fold points 313, of them at another rest place: 11: 5550 (0.3345), 5883 (0.1813), 5884 (0.3341), 5886 (0.4813), 5887 (0.4934), 5888 (0.4926), 6642 (0.2087), 27761 (0.3345), 27815 (0.1813), 27816 (0.4926), 27952 (0.2087)
+   all points of the head at another rest place: 29, the greatest distance 0.4934 mm: 5546 (0.1466), 5550 (0.3345), 5760 (0.0548), 5779 (0.1967), 5781 (0.0162), 5796 (0.2914), 5798 (0.1906), 5810 (0.3617), 5811 (0.2619), 5814 (0.1401), 5828 (0.1639), 5830 (0.1444), 5831 (0.1521), 5883 (0.1813), 5884 (0.3341), 5886 (0.4813), 5887 (0.4934), 5888 (0.4926), 5938 (0.0521), 6642 (0.2087), 6657 (0.1019), 27761 (0.3345), 27797 (0.0548), 27803 (0.2619), 27805 (0.1401), 27815 (0.1813), 27816 (0.4926), 27952 (0.2087), 27964 (0.1019)
+== (e) the 27 points' rest rows of the older film written to /dev/shm/fold2_sheet/fold2_p1_older_ref.json
+NOT READ: the peak, the rough head, blob ce2108cb, the seat, any still, how any of it reads to the eye.
+ended: 0.2 s, memory at its peak 89 MB, root free 1673 MB, /dev/shm free 3792 MB
