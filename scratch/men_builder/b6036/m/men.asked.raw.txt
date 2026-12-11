@@ -1,0 +1,17 @@
+TREE 1c770e9f with what git status shows:  men.asked 401480650321
+START 1:19:48 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.asked.test.ts > the men's slices: startledAt and lastLineId > lastLineId is null until he speaks, is the line he is saying while he says it, and stays when it ends
+MEASURED {"ticks":40000,"saying":21360,"keptAfter":97479,"wrong":0,"early":0} last {"Donnie":"A6.23","Sal":"A5.01","Vince":"A6.73"}
+
+ ✓ |unit| tests/men.asked.test.ts (2 tests) 634ms
+     ✓ lastLineId is null until he speaks, is the line he is saying while he says it, and stays when it ends  614ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  08:19:48
+   Duration  1.94s (transform 872ms, setup 0ms, import 1.14s, tests 634ms, environment 0ms)
+
+EXIT 0 END 1:19:50 AM

@@ -1,0 +1,23 @@
+TREE 1c770e9f with what git status shows:  men.headcost 0126d75a1e37
+START 1:18:27 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.headcost.test.ts > B3525 (1), B3539 (1): what a sum of Vince's and of Donnie's drawn head asks of the face player, the game's own readers alone > night.first seed 2, 40000 ticks: the heads are read by the game itself, and no tick makes more than one sum a man
+MEASURED night.first seed 2, 40000 ticks, the game's own readers alone: Vince's head summed 1014 times (on 1014 ticks one of the two); the whole face asked 4590 times, 4.53 a sum, 10 at the most in one sum, over the bar of 0 in 1014 sums; the turn alone asked 0 times, 0.00 a sum; 363 us a sum (no bar; the counting in it)
+MEASURED night.first seed 2, 40000 ticks, the game's own readers alone: Donnie's head summed 1014 times (on 1014 ticks one of the two); the whole face asked 5884 times, 5.80 a sum, 20 at the most in one sum, over the bar of 1 in 1014 sums; the turn alone asked 0 times, 0.00 a sum; 399 us a sum (no bar; the counting in it)
+
+stdout | tests/men.headcost.test.ts > B3525 (1), B3539 (1): what a sum of Vince's and of Donnie's drawn head asks of the face player, the game's own readers alone > night.first seed 1987, 40000 ticks: the heads are read by the game itself, and no tick makes more than one sum a man
+MEASURED night.first seed 1987, 40000 ticks, the game's own readers alone: Vince's head summed 969 times (on 969 ticks one of the two); the whole face asked 4606 times, 4.75 a sum, 12 at the most in one sum, over the bar of 0 in 969 sums; the turn alone asked 0 times, 0.00 a sum; 304 us a sum (no bar; the counting in it)
+MEASURED night.first seed 1987, 40000 ticks, the game's own readers alone: Donnie's head summed 969 times (on 969 ticks one of the two); the whole face asked 5640 times, 5.82 a sum, 20 at the most in one sum, over the bar of 1 in 969 sums; the turn alone asked 0 times, 0.00 a sum; 305 us a sum (no bar; the counting in it)
+
+ ✓ |unit| tests/men.headcost.test.ts (6 tests) 16993ms
+     ✓ night.first seed 2, 40000 ticks: the heads are read by the game itself, and no tick makes more than one sum a man  9308ms
+     ✓ night.first seed 1987, 40000 ticks: the heads are read by the game itself, and no tick makes more than one sum a man  7674ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 2 expected fail (6)
+   Start at  08:18:28
+   Duration  19.35s (transform 1.72s, setup 0ms, import 2.19s, tests 16.99s, environment 0ms)
+
+EXIT 0 END 1:18:48 AM

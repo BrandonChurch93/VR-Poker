@@ -1,0 +1,20 @@
+TREE 1c770e9f with what git status shows:  men.rowact bb90f83bdc65
+START 1:20:02 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.rowact.test.ts > a laughing row's own performance plays, begun on the row's first beat (B2298 (4)) > the collar page's recipe (night.later, line D2.10, seed 1987), the rough files: the clip Sal is drawn from when his laugh begins, and at tick 58, is sal.act.D2.10.1
+MEASURED (night.later, line D2.10, seed 1987, THE LIST READ (772 items, from public/audio/manifest.json on), the rough files: Sal's laugh begins on tick 16 (the row begun on tick 0; the step the row's laugh begins on 16, stops on 112), drawn from sal.act.D2.10.1 step 0 on tick 16; at tick 58: laugh since 16 until 112, sal.act.D2.10.1 step 10
+
+stdout | tests/men.rowact.test.ts > a laughing row's own performance plays, begun on the row's first beat (B2298 (4)) > the three men's actFor: a laugh begun from the step the row's laugh begins on to before the step it stops on names the row's own performance; rows with no beats and other actions keep the two steps' rule
+MEASURED rows with a laugh of their own and beats 3 (sal.act.D2.10.1 from 15 to 111 ticks after the row's start; sal.act.D2.38.1 from 3 to 67 ticks after the row's start; donnie.act.D2.78.1 from 3 to 43 ticks after the row's start); rows with a performance of their own and no beats, or another action, 8; faults 0
+
+ ✓ |unit| tests/men.rowact.test.ts (2 tests) 895ms
+     ✓ the collar page's recipe (night.later, line D2.10, seed 1987), the rough files: the clip Sal is drawn from when his laugh begins, and at tick 58, is sal.act.D2.10.1  892ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  08:20:03
+   Duration  4.45s (transform 2.12s, setup 0ms, import 2.65s, tests 895ms, environment 0ms)
+
+EXIT 0 END 1:20:07 AM

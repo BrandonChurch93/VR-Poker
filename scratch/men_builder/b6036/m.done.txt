@@ -1,0 +1,5 @@
+BEGIN 1:16:08 AM on 1c770e9fca98fc073f0c42b48134d96c3f0d29a9, branch scratch/men_builder-b6092-mend, git status 0 lines
+DISK before: 1893 MB 1:16:09 AM
+men.pacestep END 1:16:22 AM:  Tests 3 failed | 11 passed | 7 expected fail (21); disk 1893 MB; lowest so far 1879 MB
+copy made
+END 1:16:30 AM: over print  Tests 2 failed | 19 skipped (21); git status 0 lines; disk 1893 MB; lowest sampled 1879 MB

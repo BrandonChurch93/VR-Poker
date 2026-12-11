@@ -1,0 +1,8 @@
+TESTS LINE DIFFERS: men.facereads | dbdcbcae: Tests 2 failed | 3 passed | 5 expected fail (10); EXIT 1 | mend: Tests 5 passed | 5 expected fail (10); EXIT 0
+files 49; Tests line same 48; differs 1; no old line 0
+PRINT MOVED: men.facereads | lines dbdcbcae 10, mend 5, lines not shared 15
+PRINT MOVED: men.headcost | lines dbdcbcae 4, mend 4, lines not shared 6
+PRINT MOVED: men.lookbound | lines dbdcbcae 6, mend 6, lines not shared 4
+PRINT MOVED: men.sipcuthome | lines dbdcbcae 5, mend 5, lines not shared 4
+PRINT MOVED: men.startcost | lines dbdcbcae 5, mend 5, lines not shared 2
+files 49; files whose printed lines moved 5

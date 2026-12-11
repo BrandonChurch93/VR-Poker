@@ -1,0 +1,22 @@
+TREE 1c770e9f with what git status shows:  men.farwrists cd3194635a60
+START 1:19:22 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.farwrists.test.ts > Donnie's right wrist at every turn of the look, whole sips and sips cut after each step (src/scenes/men/sipyaw.rows.json) > no step of his right wrist is over 60 mm at any of the 15 asked looks, which stand at 9 different yaws of his shoulders, on either tier (the room is 0.5 mm: the longest is 59.5 mm at 20.0 degrees; the bar stays 60)
+MEASURED src/scenes/men/sipyaw.rows.json, Donnie's right wrist over his 15 asked looks (9 different yaws): rough the longest step 59.5 mm at 20 degrees, 0.5 mm under the bar; film the longest step 59.5 mm at 20 degrees, 0.5 mm under the bar; rows with a step over the bar 0 of 30
+
+stdout | tests/men.farwrists.test.ts > Donnie's right wrist at every turn of the look, whole sips and sips cut after each step (src/scenes/men/sipyaw.rows.json) > at the same 15 asked looks (9 different yaws) his hand and his forearm and cuff have 0 points more than 2 mm inside his standing glass, its wall and its hollow apart (B1161)
+MEASURED src/scenes/men/sipyaw.rows.json, Donnie's hand and forearm against his standing glass: 54240 reads over 30 rows, with a point more than 2 mm inside 0
+
+stdout | tests/men.farwrists.test.ts > the share of the look's turn taken off before the grab of Donnie's sips, by the clip's own step > on the clip's steps 1 and 2 at most 0.12 of the turn comes off in one step, on no step more than 0.28, and all of it is off by step 5 and stays off to the grab
+MEASURED the share taken off on the clip's steps 0 to the grab: sip.1 (grab 6): 0.000 0.100 0.220 0.500 0.780 1.000 1.000; sip.2 (grab 5): 0.000 0.100 0.220 0.500 0.780 1.000; sip.3 (grab 6): 0.000 0.100 0.220 0.500 0.780 1.000 1.000
+
+ ✓ |unit| tests/men.farwrists.test.ts (4 tests) 21ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  08:19:23
+   Duration  286ms (transform 55ms, setup 0ms, import 72ms, tests 21ms, environment 0ms)
+
+EXIT 0 END 1:19:24 AM

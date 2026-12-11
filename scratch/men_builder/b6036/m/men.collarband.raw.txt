@@ -1,0 +1,36 @@
+TREE 1c770e9f with what git status shows:  men.collarband 91655ed3eb08
+START 1:19:30 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.collarband.test.ts > Donnie's collar is one ribbed band on his jacket's rim, as P3 draws it (B1825) > rough: the band is one piece with the jacket from the front edge's top round the back, no gap over 1 mm; its top line stands within 0.03 of the head's height of P3's from the side and its inner edges within 0.07 of P3's from the front
+collarband rough: band 100 points, jacket 1137 faces near the neck; jacket's front edge's top near x 780.2 y 1097.7 z 76.2, far x 779.9 y 1097.7 z -79.5; neck x 839.8 y 1090.0 z -1.7 mm
+collarband rough ONE PIECE (side, bin from deg, points, lowest point's gap to the jacket mm): near 60 8 0.6; near 75 4 0.5; near 90 4 0.5; near 105 8 0.5; near 120 4 0.5; near 135 4 0.5; near 150 8 0.5; near 165 4 0.5; far 60 8 0.6; far 75 4 0.5; far 90 5 0.5; far 105 7 0.5; far 120 4 0.5; far 135 4 0.5; far 150 8 0.5; far 165 8 0.5
+collarband rough SIDE (behind the edge's top, P3, here, points): 0 0.085 0.102 1453; 0.123 0.167 0.168 912; 0.254 0.234 0.235 748
+collarband rough FRONT (over the edge's top, P3, here, points): 0.076 0.167 0.226 1224; 0.193 0.228 0.292 2108
+
+stdout | tests/men.collarband.test.ts > Donnie's collar is one ribbed band on his jacket's rim, as P3 draws it (B1825) > film: the band is one piece with the jacket from the front edge's top round the back, no gap over 1 mm; its top line stands within 0.03 of the head's height of P3's from the side and its inner edges within 0.07 of P3's from the front
+collarband film: band 1566 points, jacket 4478 faces near the neck; jacket's front edge's top near x 776.3 y 1098.0 z 79.3, far x 776.0 y 1098.0 z -82.6; neck x 839.8 y 1090.0 z -1.7 mm
+collarband film ONE PIECE (side, bin from deg, points, lowest point's gap to the jacket mm): near 60 100 0.5; near 75 96 0.5; near 90 64 0.6; near 105 80 0.5; near 120 83 0.5; near 135 90 0.5; near 150 99 0.5; near 165 96 0.5; far 60 100 0.5; far 75 96 0.5; far 90 68 0.6; far 105 76 0.5; far 120 87 0.5; far 135 89 0.5; far 150 96 0.5; far 165 112 0.5
+collarband film SIDE (behind the edge's top, P3, here, points): 0 0.085 0.095 2752; 0.123 0.167 0.161 2549; 0.254 0.234 0.234 1768
+collarband film FRONT (over the edge's top, P3, here, points): 0.076 0.167 0.228 3816; 0.193 0.228 0.291 8994
+
+stdout | tests/men.collarband.test.ts > Donnie's collar is one ribbed band on his jacket's rim, as P3 draws it (B1825) > rough: from the seat at 70 degrees upright over 1080 px, in the look at the player, his bare neck shows between his chin and what he wears: no less than 0.082 of the head's height in the columns under the chin (P3's front: 0.164)
+collarband rough BARE NECK FROM THE SEAT, the look at the player: 1077 px of the head under the chin in 41 columns (30 mm either side of the chin at px 106, 105 of a window of 240; 0 columns did not meet his body), 0.666 px a mm at the chin 1.158 m from the eye, the head 264.5 px high: 0.099 of the head's height (P3 0.164)
+collarband rough BARE NECK FROM THE SEAT, rest (28 down; no bar): 80 px of the head under the chin in 41 columns (30 mm either side of the chin at px 86, 124 of a window of 240; 0 columns did not meet his body), 0.656 px a mm at the chin 1.175 m from the eye, the head 260.6 px high: 0.007 of the head's height (P3 0.164)
+
+stdout | tests/men.collarband.test.ts > Donnie's collar is one ribbed band on his jacket's rim, as P3 draws it (B1825) > film: from the seat at 70 degrees upright over 1080 px, in the look at the player, his bare neck shows between his chin and what he wears: no less than 0.082 of the head's height in the columns under the chin (P3's front: 0.164)
+collarband film BARE NECK FROM THE SEAT, the look at the player: 1161 px of the head under the chin in 41 columns (30 mm either side of the chin at px 109, 102 of a window of 240; 0 columns did not meet his body), 0.677 px a mm at the chin 1.139 m from the eye, the head 268.6 px high: 0.105 of the head's height (P3 0.164)
+collarband film BARE NECK FROM THE SEAT, rest (28 down; no bar): 78 px of the head under the chin in 41 columns (30 mm either side of the chin at px 86, 124 of a window of 240; 0 columns did not meet his body), 0.656 px a mm at the chin 1.176 m from the eye, the head 260.2 px high: 0.007 of the head's height (P3 0.164)
+
+stdout | tests/men.collarband.test.ts > Donnie's collar is one ribbed band on his jacket's rim, as P3 draws it (B1825) > rough: the file's triangles, both passes counted, are no more than pipeline/blender/donnie/rough_pack.json's trianglesBothPasses
+collarband rough TRIANGLES, both passes: 9806 against 10000; points 6203
+
+ ✓ |unit| tests/men.collarband.test.ts (5 tests) 895ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  08:19:31
+   Duration  2.36s (transform 1.01s, setup 0ms, import 1.29s, tests 895ms, environment 0ms)
+
+EXIT 0 END 1:19:33 AM
