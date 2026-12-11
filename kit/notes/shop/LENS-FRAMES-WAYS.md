@@ -2854,3 +2854,53 @@ the first row to 2 of 180 and the second to 0.0 mm.
 
 **What follows (STATED).** 51a3cc41 carried without the table's 1ea66c8d1 has two red rows in this file, not one.
 Nothing on the trial fa92c592 changes; its seven red rows stand as in section 54.
+
+## 57. With two rockets in the room the one that flies is not the one held to the flame (8:47 PM MT)
+
+The second read of Mail 358: whether the hands' own launch can start from the floor. Nothing built; no line of src
+changed.
+
+**The read (STATED, from the source at fa92c592).** The hands' launch is heard only for a thing a hand holds,
+within FLAME_REACH_M (0.15 m) of the lit lighter in the other hand (src/shop/hears.ts, lines 472 to 516 and 540 to
+544). What is heard carries no thing's name: `{ item: "bottle_rocket", kind: "launch" }`. It goes straight to the
+engine (src/shop/system.ts, line 679, giveUse); the guard of B4028 (1), "a press is not taken unless the rocket
+lies on the felt", is on line 220, in the press's path alone, and its own comment in src/shop/rocket.ts says it
+does not read the hands' launch. The engine then says the flight for "the newest one bought tonight", from where
+that thing is in world.things on that step (src/shop/engine.ts, lines 1077 to 1082; src/shop/system.ts,
+newestRocket).
+
+So with one rocket in the room the flight starts where the hand holds it: no way from the floor was found by the
+read. With two it starts wherever the newest lies.
+
+**The measure (MEASURED, a scratch night outside the tree, /tmp/fg/lv/rk/two.mts, `npx tsx` on fa92c592
+detached, 8:46:51 to 8:46:56 PM MT, exit 0; the print is /tmp/fg/lv/rk/two.txt).** The seam's own night
+(night.later, seed 1987; the left hand takes the lighter and flicks it, the right takes the rocket bought.1), with
+a second rocket bought once the right hand holds the first. The second, bought.2, came to rest on the felt at
+(0.180, 0.760, 0.150) after 289 ticks. The first was then led to the flame as in the seam's row.
+
+| read | value |
+| --- | --- |
+| the shop heard | use.bottle_rocket.launch, once |
+| the shop's word, the world at tick 1188 | rocket.thing bought.2, since 1187, until 1367, from (0.180, 0.760, 0.150) |
+| gone and usedUp on that step | both ["bought.2"] |
+| bought.1 on that step | hand, heldBy right, at (0.283, 0.845, 0.201) |
+| bought.2 at launch + 5 | away |
+| ticks of the flight on which the right hand holds bought.1 | 180 of 180 |
+| bought.1 at the end, the world at tick 1870 | hand, heldBy right |
+
+The rocket that flies is the one that lay on the felt; the one held to the flame stays in the hand and is never
+launched.
+
+**The floor (STATED, not measured).** In the night measured the second rocket lay on the felt. In a night that
+serves the newest rocket to the floor while an older one is in the hand at the flame, the same reading of the
+source has the flight start from the floor with no guard read. UNKNOWN by measure.
+
+**The row, in words, before its first run (B5948 (2), (6)).** One new file of the shop's own on the trial's
+branch scratch/shop_wire_builder-rocket, tests/shop.rockettwo.test.ts, one describe, the night above:
+
+- "the rocket the shop says launched from the hand is the one the hand held to the flame". The bar: the thing
+  named by the shop's word of the launch (world.shop.rocket.thing) is the id of the rocket the right hand held
+  when the launch was heard. No number is in the bar. Forecast: red, bought.2 against bought.1.
+
+The standing ruling is "a fault becomes a row, seen failing first". The row is left red by name; no mend is made
+(B6008 (4) gave src on that branch for the one merge only). No old row, bar or limit is touched.
