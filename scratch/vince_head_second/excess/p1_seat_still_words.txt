@@ -1,0 +1,25 @@
+p1_seat_still_words.txt -- words and a forecast, written 12:44:33 AM MT, Friday December 11, by /root/vince_head_second, BEFORE any tool of it
+exists. On the lead's B6083 (5) and B6074 (9), down the table after lines 10, 7 and 19 to 25: ROW P1 ON THE ROUGH (at the faces' own laugh
+at its peak no skin behind the lower lip over 0.5 mm over the rim; rough 3 of 27, the highest 1.93 mm; the table: "FROM THE SEAT: SUM ...
+6.6 mm2 = 1.5 px (rough) ... NOT COUNTED in a still"). No bar is made, moved or reworded; no make, no draw, no test; the row stays as it
+reads. Lines 11 to 17 that stand before P1 in the table's order and why they are not taken stand in the mail that names this file.
+
+WHY IT CAN BE READ FURTHER BY A KEPT STILL: I hold a still of the placed rough from the seat in the laugh (foldnormal/draw/placed_rough/
+vince_rough_seat_laugh.png, 1280 x 720, with its weights line: C6.21, 60 ticks in), and own_peak_rows.print.txt line 8 (P5) says the faces'
+own laugh the rows read is EQUAL to what the page read back at C6.21 tick 60 in the jaw, mouth, cheek and nose shapes. There is no such
+kept still of the film, so the film is NOT read.
+
+THE READ (a tool to be written after this push, pushed before its run, run once under the cap, sized first): the placed rough head
+(blob b8de1b3f) posed by the still's own weights line, set under the seat's camera as my other reads set it, each px taken at FOUR
+samples (the drawer's tree holds tiers.rough.samples 4; the pattern as line9_msaa_read.py took it, both A and B said; which is the
+drawer's stays UNKNOWN). Counted: the samples and the px whose nearest surface is a fold triangle that holds one of the points the row
+counts (over 0.5 mm over the rim), and beside each such px its colour in the kept still and the colours of the px left, right, over and
+under it, as numbers. No word on how the still reads to the eye.
+
+FORECAST (written now; the sum 6.6 mm2 = 1.5 px is of way2_forecast.print.txt and was made at the row's own pose with jawOpen 0.50's
+place of the camera as that tool took it, not at this still's pose):
+ Q1. px that hold at least one such sample of their four: 1 to 5.
+ Q2. such samples in all: 3 to 9 (1.5 px would be 6 samples).
+ Q3. the points the row counts at this still's pose are again 3 of 27 over 0.5 mm, the highest within 0.2 mm of 1.93 mm (the pose is the
+     same in the mouth's shapes by P5; the eyes' and brows' shapes differ and should not reach the lip).
+ If Q3 does not hold, the still is not of the row's pose and Q1, Q2 count something else: said so and stopped there.
