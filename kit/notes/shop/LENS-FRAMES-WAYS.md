@@ -7278,3 +7278,29 @@ LIMITS. How far the thing lay, not what moved it nor why the hold missed; where 
 STILL NOT READ: what moves the thing asked for before the hold tick at these places (the hand, the sleeve's cloth, the thing carried); which hand the game sends when no hand is asked; the 30 cells of section 154; anything after 3 s.
 
 No mend; no place named; neither owner mailed.
+
+## 165. The thing asked for before the hold tick at the bottle rocket's and the flare's clear places: words and forecasts before the run (4:23 PM MT)
+
+A default of mine, named to the lead in Mail 460 ("say no and I stop"), on my own word by his B6562 (2): it opens one NOT READ of section 164, what the thing asked for does before the hold tick at the bottle rocket's and the flare's clear places.
+
+My notes searched first by word ("first over 1 mm", "moved before"): section 158 gives, by record, what first moves the whiskey bottle in the right hand's quarters and flare at place 1; nothing there gives the tick the thing asked for first moves, nor where the wrist then lies, at any place.
+
+THE TOOL: /tmp/fg/lv/cfg/move165.mts (scratch, not in the tree, 108 lines, sha256 b0ba511cd7713acc78cd9c35a123df52ad4b9c53f0bdc86bb1e03074375b1723), parsed (esbuild, exit 0) and NOT RUN before this push. `npx tsx /tmp/fg/lv/cfg/move165.mts` on 1c6baf8b checked out detached, once, read only. No file of the hands' opened; the wrist and what the hand holds are read from the world.
+
+WORDS.
+- The right hand's takes; the bottle rocket at place 1 as bought and places 2, 3, 4 set; the flare at place 1 as bought and places 2, 3, 4, 5 set (the set by the same lines as place66.mts). The starts as place66.mts, seeds 1987 and 1 to 9: 90 starts.
+- Tick by tick from the asking: the first tick the thing asked for lies over 1 mm from where it lay at the asking; on that tick how far the right hand's wrist lies from the thing (whole and flat), what the hand holds, how many ticks before the phases' hold tick.
+- On the tick before the hold tick: how far the thing lies from where it lay, flat and in height; whether its flat move runs with the hand's road (the flat line from the wrist at the asking to the thing at the asking; the dot of the two unit lines over 0); where the thing is, asleep or not, its tipped mark. Held or never held by 3 s.
+- THE CONTROLS: for each start the hold tick, the thing's distance on the tick before it and held or never held equal to place66's prints (place 1 to the control's "as bought" lines, the set places to the read's lines): 90 of 90.
+
+LIMITS, said before the run. The wrist is one point of the hand; this does not say which part of the hand, the sleeve's cloth or anything else touches the thing: WHAT TOUCHES IT stays NOT READ. A set thing at places 2 on; 10 seeds; to 3 s; the right hand alone. No bar: where "near" ends I do not say.
+
+FORECASTS, each with its ground.
+- M0. The controls met, 90 of 90. Ground: the same starts and lines as place66.mts, one process, no chance in it but the seed. High.
+- M1. The thing asked for lies over 1 mm from where it lay before the hold tick in 80 or more of the 90. Ground: section 164's lines (the right hand's bottle rocket held 37.3 mm and up; the flare's held from 0.0, so some flare takes do not move it). Medium.
+- M2. On the tick before the hold tick the move is flat: in height under 1 mm in 80 or more of the 90. Ground: a thing on the felt pushed from the side stays on the felt. Low to medium; a thing lifted or tipped would fell it.
+- M3. The flat move runs with the hand's road in 9 of 10 or more of the starts that moved. Ground: my reading that the coming hand pushes the thing ahead of it. Low to medium.
+- M4. The first move lies in the last 15 ticks before the hold tick in most starts that moved. Ground: the hand reaches the thing near the hold. Low.
+- M5. Under 2 minutes. Ground: why20 ran 660 starts and 66 sets in 58 s; this is 90 starts to 3 s.
+
+A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
