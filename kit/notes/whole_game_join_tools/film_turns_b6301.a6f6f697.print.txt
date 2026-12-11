@@ -874,3 +874,32 @@ ON PAPER (b): COULD THE SAME EARLY ASK BE MADE FOR THE FIRST CAPTION'S CARD. Not
     WHOSE: the same two files I am named for on this trial (words3d.ts), and src/ui/cards.ts if the making moves; the placer (src/ui/placer.ts) only
       read. And it is Way 2 by another door: the card made at the load. B6359 (3) kept Way 2 on paper; B6414 (3) left the kept face made at the load
       on paper. So I make nothing and say only what a read would show.
+
+==== B6445 (3) / B6449: THE FIVE BROWSER FILES ON T2, RESULTS, written 1:10:07 PM MT Dec 11 (clock in its own step; disk 1,800 MB with the tip in place, floor 1,500) ====
+MEASURED on T2 = 6c4b78473303cad4475bb300fefeed8426a9af13, built as the tip's dist is built (stamp: that commit, changes "", lobbyStill false), each file alone,
+one process at a time, 12:52:38 to 1:10:04 PM (b6301/seq17.log, g17_<name>.6c4b7847.json, out_g17_<name>.txt). 5 files, 27 rows: 26 green, 1 red.
+  tests/engine.headset.test.ts         8 rows, 8 green (row A 137.4 s, row B 125.3 s).                                    12:52:38 to 12:59:22 PM
+  tests/page.b3635-reload.test.ts      5 rows, 4 green, 1 red.                                                            12:59:32 to 1:07:50 PM
+      B4837 green. B4478 green 99.4 s. B4561 green 225.8 s, prints "first built after the press: 0" on film (110 linked before) and on rough (67).
+      film reload RED BY NAME, print 62.943 s (bar 5 s). On the list.
+      rough reload GREEN, print 4.64 s (bar 5 s), Sit offered 8.84 s. In the same file B4478's own rough page committed after 6.18 s (not judged there).
+  tests/page.b3198-portraits.test.ts   3 rows, 3 green.   1:08:00 to 1:09:19 PM
+  tests/ui.words.pass5.browser.test.ts 3 rows, 3 green.   1:09:29 to 1:09:38 PM
+  tests/ui.words3d.test.ts             8 rows, 8 green.   1:09:48 to 1:10:04 PM
+  None of the 4 files B6449 names failed to run; the longest, the reload file, took 8 min 18 s (under his 15).
+  With the 12 unit files (58 of 58): all 16 files that name the batch are read on T2: 85 rows, 84 green, 1 red by name.
+EACH ROW THAT CHANGES STATE:
+  ONE, against my own readings: the rough reload row. On my machine today it read red four times of four (the tip 5.568, 6.237, 5.518 s; T e62c5780
+    5.163 s); on T2 it reads green once, 4.64 s. ONE reading. The row is of the class red by turns, cause UNKNOWN; it is not called MET, and I do not
+    lay the green to the trial: the third reader reads it green 25 times of 30 on the tip itself (STATED by him), and in this same run the other rough
+    page of the file committed after 6.18 s. Whether the trial moves the row would take turns on both sides, not one reading.
+  NONE against the third reader's readings on the tip (STATED by him): headset 8 of 8; B4478, B4561 green; film reload red; rough reload green or red by turns.
+  NONE against my reads on T e62c5780 for portraits 3 of 3, pass5 3 of 3, words3d 8 of 8, B4837, B4478, B4561, film reload red.
+  Headset on the tip by my own reading today: UNKNOWN (I hold none).
+FORECASTS: M1 HELD (8 of 8). M2: HELD for B4837, B4478, B4561, film red 61 to 67 s (62.943), rough 4.5 to 6.3 s (4.64), 0 first built; I wrote the rough
+  row "more likely red than green" and it read green: the less likely side, said as such. M3 HELD. M4 "no row changes state": HELD against the third
+  reader's readings, MISSED against my own four (red to green, one reading). No red off the list.
+THE TIP BACK, 1:10:04 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, dist index sha256 2ae10cca45f9e000..., stamp lobbyStill false, 0 browser,
+  0 vitest, disk 1,800 MB. No row, bar, pin or limit changed. T2 stays scratch: not named, not offered, not laid.
+THIRD READER, his mail of 1:01:54 PM (STATED by him): turn 23 rough green 4.67 s; turn 24 rough RED 5.377 s (his highest on this hash), film red 60.78, 65.25 s;
+  headset 8 of 8 both turns; B4478, B4561 green. Rough reload 30 readings = 25 green, 5 red (turns 1, 6, 9, 10, 24). Answered 1:08 PM: on the list.

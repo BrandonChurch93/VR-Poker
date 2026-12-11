@@ -6726,3 +6726,15 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - My misses: H6 (memory under-forecast), H4 (node gain 12 to 21 %, forecast 25 to 45 %), a clause of H3 on one read, a file named as my tip reading that I had not opened.
 - Third reader, STATED by him (11:31:02 AM): turns 17, 18 on the tip: headset 8 of 8; B4478, B4561 green; rough reload green 4.76, 4.72 s; film reload red by name 61.81, 62.97 s. Rough reload 24 readings = 20 green, 4 red. No red off the list.
 - The tip back 11:53:54 AM MT: head 0743e0b4, status 0, lobbyStill false. I hold the tip and lay nothing.
+
+### 1:10:07 PM MT Dec 11: B6381, B6414, B6445, B6449: the hold's call named; the rough words' program asked before the press, scratch trial T2; mails (1838) to (1841)
+- Clock read in its own step. Disk 1,800 MB, floor 1,500, MEASURED. Print: kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt (sections B6381, B6414, B6445).
+- B6381 (4), MEASURED: the 4.7 s call is three's WebGLUniforms.js line 1114 (getProgramParameter ACTIVE_UNIFORMS); the wait is the drawer held 3.5 to 4.8 s after a drawn turn, met by the first waiting call. Inside the drawer NOT READ; card and headset UNKNOWN.
+- B6414 (2): trial T2 6c4b78473303cad4475bb300fefeed8426a9af13 off the tip, scratch/whole-game-w4-rough-words-asked-early; src/ui/roughbatch.ts +17, src/ui/words3d.ts +10. By B6445 (2) I am the one builder of those two files on that branch, for the trial alone.
+- MEASURED, two reads a side: rough turn 2 on the page's thread 4,979.5 and 5,222.6 ms on the tip, 145.1 and 94.1 ms on T2; the first caption's card asked no sooner (6.63, 7.36 s against 7.03, 7.66 s); film no hold either way.
+- B6445 (3), B6449, MEASURED on T2: 12 unit files 58 of 58 green; 5 browser files 27 rows, 26 green, 1 red by name (film reload 62.943 s). Rough reload green 4.64 s, one reading, against my four reds today on the tip and T: a change of state by my own readings only; class red by turns, not called MET, not laid to the trial.
+- On paper: the lobby turn's cost with the ask moved cannot be parted from the reads' spread on the page's thread; 28 to 43 ms more on the gap after it. The first caption's card: the film plate's program could be asked early (about 2.5 ms); the card's making (24 to 80 ms) could move only where its key is known before the press; the press to the next turn's start would not move. Nothing made.
+- On my list as seen, cause UNKNOWN, not chased (B6445 (5)): one useProgram call of 106.5 ms on film (F2); film turn 2 reading 4.6 to 6.1 ms lower on T2.
+- My misses: K2, K1's words, K3 not read; "film first caption not readable" (wrong); L4; the order of B6449 (headset file ran ahead of the 4, the run begun before his mail reached me); M4 against my own readings.
+- Third reader, STATED by him: turns 19 to 24 on the tip: headset 8 of 8 each; B4478, B4561 green; film reload red by name every turn; rough reload green but turn 24 red 5.377 s. Rough reload 30 readings = 25 green, 5 red. No red off the list.
+- The tip back 1:10:04 PM MT: head 0743e0b4, status 0, lobbyStill false. I hold the tip and lay nothing.

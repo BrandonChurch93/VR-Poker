@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/engine.headset.test.ts > the page's headset session in the WebXR emulator (Quest 3 profile; the emulator is not a headset)
+MEASURED headset 640x360 setup: readyMs=2068 ms, pumps=1 of 400, picture=game
+
+stdout | tests/engine.headset.test.ts > the page's headset session in the WebXR emulator (Quest 3 profile; the emulator is not a headset) > M45 in the emulator: a lost context in a session holds the night; after the restore the session's frames and the night go on, and the page's frame writes no fault on the lost context
+MEASURED in the emulator (not a headset), the pump's hold on: before the loss tick 1915, 6 frames of the session; 4 steps on the lost context ran [0,0,0,0] callbacks, tick 1915, 6 frames, the game's hold {"lost":true,"waiting":true,"losses":1,"restores":0,"ends":0,"afterMs":5000}; after the restore 10 steps ran [2,2,2,2,2,2,2,2,2,2], tick 1915, 16 frames, the pump's record {"expected":true,"frames":4,"seconds":0.21709999990463258,"losses":1,"restores":1,"holding":false,"sinceFrame":7,"faults":0,"lastFault":null,"handOn":false,"handedOnLost":0,"handedOnSeconds":0,"handingOn":false,"handedOnFaul
+
+stdout | tests/engine.headset.test.ts > the page's headset session in the WebXR emulator (Quest 3 profile; the emulator is not a headset) > M45 in the emulator: a lost context in a session holds the night; after the restore the session's frames and the night go on, and the page's frame writes no fault on the lost context
+MEASURED in the emulator (not a headset), the frames handed on: 4 steps on the lost context ran [2,2,2,2] callbacks, frames handed on 4, faults written by the page's frame 0, tick 1920 then 1920, frames of the session 21 then 21; after the restore 10 steps ran [2,2,2,2,2,2,2,2,2,2], tick 1920, the pump's record {"expected":true,"frames":4,"seconds":0.21709999990463258,"losses":1,"restores":1,"holding":false,"sinceFrame":7,"faults":0,"lastFault":null,"handOn":true,"handedOnLost":4,"handedOnSeconds":0.05009999990463257,"handingOn":false,"handedOnFaults":0,"lastHandedOnFault":null}
+
+stdout | tests/engine.headset.test.ts > headset at full 1280x720 and 4 samples (B754)
+MEASURED headset 1280x720 setup: readyMs=1897.1 ms, pumps=1 of 400, picture=game
+
+stdout | tests/engine.headset.test.ts > B2627 (2): delayed baked pictures past 400 pumps still draw frame 0 and enable Sit down > draws the first frame and enables Sit down within the default click limit when baked pictures are delayed past 400 pumps
+MEASURED headset delayed-baked setup: readyMs=16895.2 ms, pumps=1 of 400, picture=game
+
+ ✓  browser  tests/engine.headset.test.ts (8 tests) 400747ms
+     ✓ starts a session from Sit down, places the room under the emulated head, draws both eyes, reads emulated tracked hands, and ends cleanly  137352ms
+     ✓ M45 in the emulator: a lost context in a session holds the night; after the restore the session's frames and the night go on, and the page's frame writes no fault on the lost context  125339ms
+     ✓ seats the player at 1280x720 and 4 samples and draws 20 frames of two eyes with 0 page errors and context not lost  72098ms
+     ✓ draws the first frame and enables Sit down within the default click limit when baked pictures are delayed past 400 pumps  33669ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:52:40
+   Duration  401.95s (transform 256ms, setup 0ms, import 976ms, tests 400.75s, environment 0ms)
+
+JSON report written to /tmp/b6301/g17_headset.json

@@ -1,0 +1,24 @@
+#!/bin/bash
+# B6445 (3): the whole group once on T2 (6c4b7847), built as the tip's dist is built; five browser files, each alone; the tip back after.
+cd /home/user/workspace/VR-Poker
+L=/tmp/b6301/seq17.log
+T2=6c4b78473303cad4475bb300fefeed8426a9af13; TIP=0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+[ "$(git rev-parse HEAD)" = "$TIP" ] || { echo "NOT BEGUN: head is not the tip" >> $L; exit 1; }
+ok() { free=$(df -m / | tail -1 | awk '{print $4}'); if [ "$free" -lt 1500 ]; then echo "NOT BEGUN $1 (disk $free MB under 1,500) $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; return 1; fi; [ -e /tmp/b6301/STOP ] && { echo "NOT BEGUN $1 (stopped)" >> $L; return 1; }; return 0; }
+ok build || exit 1
+git switch -q --detach $T2 2>/dev/null
+cp dist.stamp.json /tmp/b6261/dist.stamp.tip.json && mv dist /tmp/b6261/dist_tip
+VRP_SKIP_LOBBY_STILL=1 npm run build > /tmp/b6301/build17.log 2>&1; echo "build T2 exit $?" >> $L
+echo "BUILT T2 $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) stamp $(tr -d '\n' < dist.stamp.json | cut -c1-200)" >> $L
+run() { n=$1; shift; ok $n || return; sleep 10
+  echo "BEGIN $n $(TZ=America/Boise date '+%-I:%M:%S %p MT') disk $(df -m / | tail -1 | awk '{print $4}') MB head $(git rev-parse HEAD) status $(git status --short | wc -l)" >> $L
+  npx vitest run --project browser "$@" --reporter=default --reporter=json --outputFile=/tmp/b6301/g17_$n.json > /tmp/b6301/out_g17_$n.txt 2>&1
+  echo "END $n exit $? $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; }
+run headset tests/engine.headset.test.ts
+run reload tests/page.b3635-reload.test.ts
+run portraits tests/page.b3198-portraits.test.ts
+run pass5 tests/ui.words.pass5.browser.test.ts
+run words3d tests/ui.words3d.test.ts
+git switch -q --detach $TIP 2>/dev/null
+rm -rf dist && mv /tmp/b6261/dist_tip dist && cp /tmp/b6261/dist.stamp.tip.json dist.stamp.json
+echo "TIP BACK $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) index $(sha256sum dist/index.html | cut -c1-16) disk $(df -m / | tail -1 | awk '{print $4}') MB" >> $L

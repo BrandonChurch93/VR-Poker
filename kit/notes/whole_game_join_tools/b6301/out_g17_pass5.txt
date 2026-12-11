@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓  browser  tests/ui.words.pass5.browser.test.ts (3 tests) 6337ms
+     ✓ keeps caption plates level with the room (roll < 1 deg) and sized within help-to-watch bounds  1107ms
+     ✓ renders a caption frame cleanly in WebGL with zero console errors  410ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  20:09:30
+   Duration  7.54s (transform 342ms, setup 0ms, import 992ms, tests 6.34s, environment 0ms)
+
+JSON report written to /tmp/b6301/g17_pass5.json

@@ -1,0 +1,21 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/ui.words3d.test.ts > the words in the room, as drawn > the help card folds out of the watch on the game clock, with the hand's name under the fan
+help card: 26.6 degrees tall at its reading distance (the seat's view is 70.0 degrees tall), smallest capital 1.400 degrees
+
+ ✓  browser  tests/ui.words3d.test.ts (8 tests) 12423ms
+     ✓ Sal's caption is in the picture, off every face and the cards, and tall enough  1053ms
+     ✓ Vince's caption is in the picture, off every face and the cards, and tall enough  776ms
+     ✓ Donnie's caption is in the picture, off every face and the cards, and tall enough  426ms
+     ✓ a caption keeps off the faces when the head is turned to a side man  424ms
+     ✓ the help card folds out of the watch on the game clock, with the hand's name under the fan  3699ms
+     ✓ the worn ranking card is the right way up on a plain surface, in the picture, with letters tall enough  1373ms
+     ✓ the same world gives the same picture, byte for byte  537ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  20:09:49
+   Duration  14.68s (transform 1.18s, setup 0ms, import 2.06s, tests 12.42s, environment 0ms)
+
+JSON report written to /tmp/b6301/g17_words3d.json
