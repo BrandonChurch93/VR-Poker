@@ -1,0 +1,39 @@
+lip11_paper_words.txt -- words and FORECAST of the PAPER the lead orders in B6361 (5), written before its tool exists; after the
+clock read 11:12:47 AM MT, Friday December 11, by /root/vince_head_second. The read of lip11_bars.txt is run (prints pushed:
+rough f1a84b78, film ee94ad20; its forecast against the read goes in a dated note). This paper is a READ BY FILES and no more:
+no make, no draw, no test, no file written but its print; root 0 MB; one run a tier through the guard; the tool pushed before
+its run. It rules nothing. What a paint of the upper lip is, and whether it falls under the closed ladder of the line's paint
+(B5985 (1)), is the lead's alone. I mail no owner. No word on how a still reads to the eye.
+
+WHAT IT READS, at the kept seat still's own pose, the placed film and the placed rough, the seat's 28 columns x 624..651:
+ TWO SETS OF PX, fixed here: A = the px 2, 3 and 4 rows over each column's line px (84 px: the rows that a height of 2.0 to 4.0
+   by the reader's recipe would fill beside the 1 px at the line); B = the px 1 to 8 rows over (224 px: the px beside the line
+   and every row the reader's peak may come from).
+ For each set: (1) the samples of 64 a px by kind; (2) IN WHICH PICTURE: the head's base colour picture, its number in the file,
+   its kind (the file's own mimeType), its size in texels and its bytes in the file; (3) WHICH TEXELS AND HOW MANY: the distinct
+   texels the samples fall on (by the same lookup the unlit colour uses), their count and their box in the picture; (4) the
+   triangles the samples fall on and their corner points: how many, how many of them hold the point colour 255 255 255, how
+   many hold the line's fill colour 157 52 44, how many are skin behind the lips; (5) the unlit drawn colour, the middle R, G,
+   B over the set's px, and its q.
+ THE NEED, per column: 2.0 less (peak less skin), unlit and lit, from the read's own recipe: the middle, the greatest, and the
+   need of the column ranked 24th of 28 from the least (U1 lets 4 columns stand with none) and 9th of 11 middle (U3 lets 2).
+ WHAT A FACTOR ON GREEN AND BLUE ALONE DOES ON PAPER, red kept: for set A's middle unlit colour, the factor f (G and B times f)
+   at which q rises by 2.0, 4.0 and 6.0, and the unlit Lum (0.2126 R + 0.7152 G + 0.0722 B) at each f beside the Lum now.
+   RECKONED, not drawn; how the page's light answers a changed paint is NOT read.
+ LINE 12's OWN PX, because its reader takes "the lips beside" as the px 2 rows over and 2 rows under the line's px: per tier,
+   by the lit still, the middle over the 11 middle columns of the line's px Lum, of the px 2 over, of the px 2 under, and R1's
+   share 1 - line / lips beside by this tool's lines (CONTROL: against lips_line_rest's own number in my kept record, if I
+   hold it: said either way); and the same share RECKONED with the px 2 over made darker in the ratio of the unlit Lum at the
+   factor for q + 4.0. That ratio laid on a lit px is a reckoning by hand of mine, no measure.
+FORECAST (before the tool exists)
+ (T1) one picture a tier holds every texel of both sets: film 2048 x 2048, rough 1024 x 1024.
+ (T2) set A falls on 800 to 4,000 distinct texels on film and 300 to 1,500 on rough.
+ (T3) set A's corner points: none holds 157 52 44; 9 in 10 or more hold 255 255 255. Set B holds at least 1 point of 157 52 44.
+ (T4) the factor for q + 4.0 on set A's middle colour lies between 0.80 and 0.92, and the unlit Lum there falls by 5 to 15 of
+      100 against now.
+ (T5) line 12's share, reckoned with the px 2 over darker in that ratio, reads LOWER than now on both tiers (further under
+      its bar of 0.51).
+ Cost: each run under 10 s and under 600 MB, root 0 MB, /dev/shm under 1 MB.
+BESIDE THE NUMBERS, in the mail and a dated note, from my own prints and no new read: which standing lines such a paint could
+move besides line 11, each named with what is KNOWN of its reader and UNKNOWN where I do not hold it; and W2's S 0.20 on the same
+columns as line11_level_note1 has it.
