@@ -171,8 +171,15 @@ export const SIP_EASE_STEPS = 6;
  * Vince: the common share gives back 0.074, 0.185, 0.241, 0.241, 0.185, 0.074 of the turn on the six steps after
  * `back` (eased). A look begun while he drinks is all given back in those steps, and the two middle ones carry
  * 0.241 of it each on top of the clip's own turn of the head. What was read for it is in tests/men.siprelease's
- * head. His value: the same six steps (the lead's B706 (1): "nothing again 6 steps after it"), each giving back
- * the same sixth, so that no step carries more than 0.167 of the turn.
+ * head. His value WAS the same six steps (the lead's B706 (1): "nothing again 6 steps after it"), each giving back
+ * the same sixth, so that no step carried more than 0.167 of the turn; it stood so till b6d9ada6.
+ * NOW EIGHT (the lead's B6036 (3), Dec 10, 2026: "for Vince's release after back the eight stands in the place of
+ * the six. ... B706 (1) stands for every other release, Donnie's among them"): the list below, written for the
+ * clip of bb21df51 (B5762 (3); the note above VINCE_MINUS_RISE says its bars and its cost). The look is all back
+ * at `back` + 8, two drawn steps later than with six; the largest step is 0.1959 of the turn. The lead's reason,
+ * MEASURED on bb21df51 with six sixths: his right wrist over 60 mm at seven looks (to 70.1 mm), six second-start
+ * rows 43 to 59 over, the money far at yaw -20 on 312 of 468 cuts; the eight reads 0 on each. tests/men.siprelease
+ * holds the eight by value and holds each of his sips to 8 drawn steps after `back`, so that his list is read.
  *
  * Donnie (the lead's B2182 (5): his far wrists; the seam with the men's builder: before the grab his, after
  * `back` here). MEASURED with the look's shoulders' yaw at rest 20.0 degrees (src/scenes/men/sipyaw.tool.ts,
