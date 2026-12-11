@@ -22,3 +22,12 @@ WHAT WOULD COUNT AS EXPLAINING (written before any number; no bar of the table, 
       that part is in the page (a shine, a light from the room, or other) this read does not say: UNKNOWN.
   Neither: said so; UNKNOWN.
   A fit that fits is no proof of what the page does: it says only that the numbers can be written so. No word is said on how a still reads to the eye.
+
+SECOND FORM OF THESE WORDS, ADDED AFTER THE FIRST RUN (seat, rough) WAS READ, and said so: nothing above is changed. That run's ratio X / a stood at
+ one G/R and one B/R in every step (its F1 line stands in the print), which is neither white's nor the lamp's. So one plain line is ADDED, named after
+ those numbers were seen and therefore no test of F1 or F2:
+ (3) THE PX'S OWN COLOUR BEFORE THE CURVE: for each set and step, the middle of X's own G over R and B over R (not divided by a), and once a set the
+     middle of a's R, G, B and of X's R, G, B; beside the lamp's G/R and B/R printed in the head line. One line a view and tier, set OVER, steps of
+     20 px or more: the least and greatest of the steps' middles of X's own G/R and B/R, and the same of a's. No bar; it rules nothing; that X's
+     colour stands near or far from a light's says nothing by itself of what the page does.
+ The tool's second form adds (3) and changes no other sum; the first run's output is kept (bcr_seat_rough.first.out).
