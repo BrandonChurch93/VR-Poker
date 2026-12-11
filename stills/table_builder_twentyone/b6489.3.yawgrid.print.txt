@@ -56,7 +56,7 @@ THE RUN
    WHAT IT SAYS: with nothing new and no turn of the chest his hold goes 0.70 mm on that tick (straight up). All
    the rest of the 15.75 mm is the 2.162 degrees the look at the pot turns his chest on that one tick. The deal's
    own first step with no turn of the chest is 11.92 mm. 26.53 mm is the two laid together.
-   By the five steps above the hold goes 7.2 to 7.3 mm for a degree of that yaw (5.94 / 0.809 to 15.74 / 2.162).
+   By the five steps above the hold goes 7.28 to 7.34 mm for a degree of that yaw (15.74 / 2.162 to 5.94 / 0.809).
 
 3. NOT MEASURED, BY NAME
  a. THE CUT'S STEP WITH THE YAW ASKED AT THE TICK ITSELF (see miss 1). The rows "At" and "Dt" of the raw print
@@ -64,8 +64,9 @@ THE RUN
  b. Whether the 2.162 degrees is four ticks' turn laid on one tick. BY FILE it is what the draw lays on a body's
     step (man.ts:2143-2147); the yaw of the ticks between was never drawn, so I have no number for it.
     RECKONED ONLY, and on a guess I cannot back (the turn spread evenly over the four ticks, though it is
-    quickening): 0.54 deg a tick, about 3.9 mm; the cut's step about 15.9 mm by sum (11.92 + 3.9); a card's first
-    step about 51.1 mm by sum (36.53 + 11/12 of 15.9). Not a pose, not a draw.
+    quickening): 0.54 deg a tick, about 3.9 mm; the cut's step about 15.8 mm by sum (11.92 + 3.9); a card's first
+    step about 51.0 mm by sum (36.53 + 11/12 of 15.8). Not a pose, not a draw.
+    (Corrected at once after the first push 5a0b7d0c, which read 7.2 to 7.3, 15.9 and 51.1: my sums, set right.)
  c. The take-off's lean added to the yaw on the chest (takeYaw, man.ts:1887, 2240): not read.
  d. Any seed but 2; any tier but rough; a man built with stepped true.
  I do not say either code, the bar or a ruling is wrong.
