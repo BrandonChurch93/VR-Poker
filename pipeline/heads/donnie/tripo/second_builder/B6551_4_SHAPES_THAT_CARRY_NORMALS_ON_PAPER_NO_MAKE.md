@@ -787,3 +787,37 @@ film a461f884. STATED, from no read:
 - X2: all 70 are sparse.
 - X3: their bytes by my sum come under 1,500,000.
 - X4: the file requires no KHR_mesh_quantization.
+
+## READ: the kind and bytes of Sal's film's shape normals (4:05 PM MT)
+
+MEASURED by file on the copy of the join's own sal-head.film.glb
+a461f884 (reader af504e5fa, the JSON words alone). Not in his
+records; the file is neither his nor mine. No make, no draw.
+- head draw: 26,221 rest points, 70 targets.
+- NORMAL: 70 of 70 targets; all sparse, floats (5126), index of
+  2 bytes (5123), no bufferView under them; 2,455 rows in all;
+  34,370 B by my sum (14 B a row).
+- POSITION: 70 of 70, the same kind; 167,158 rows; 2,340,212 B.
+- extensionsUsed: KHR_materials_clearcoat,
+  KHR_materials_emissive_strength. extensionsRequired: none.
+X1, X2, X3, X4 HELD. Forecasts in all: 105 cells, 39 not held, 2
+not judged.
+By a line of my own, NOT a committed reader (named so; not for a
+mail as a number of record): the rows lie in four shapes,
+cheekSquintLeft 641, mouthSmileLeft 640, mouthSmileRight 555,
+cheekSquintRight 553; the other 66 targets carry 1 row each (66);
+2,389 + 66 = 2,455.
+What it says for (4), STATED by me, not tried:
+- A file's targets carry the same entries in every target of a
+  draw (Sal's 66 one-row accessors are that). So on Donnie's
+  film a NORMAL in the laugh's shapes means a NORMAL accessor in
+  all 67, the others of 1 row; their JSON words add bytes my
+  sums above do not count.
+- Sal's rows are few: 2,455 against my 5 degree rule's 16,302
+  for Donnie's laugh's 14 (228,228 B, over the spare 90,224 B).
+  Rows kept to a named place, as Sal's are, would be fewer; how
+  many for the lips' ends: not summed yet.
+- Sal's rough carries none; Donnie's rough is held to none by
+  his row (wrong word 44 above).
+Nothing made, named, offered or laid. The normals road stays
+closed (B4600, B4605, B5546) until the lead's word.

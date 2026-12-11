@@ -1942,3 +1942,14 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   committed after 2c1ff4ebe are mine: 29 of the 40 names with
   join or fitted). Forecasts 96 cells, 37 not held. Next mail
   about 4:21 PM. Nothing built, named, offered or laid.
+- 4:05 PM MT Dec 11: mail sent 4:04 PM (148 words), sooner, for wrong
+  word 44: two test rows DO name a shape's normal: his
+  shapes.test.mjs 241 to 257 holds Donnie's ROUGH to positions
+  alone; the join's tests/head.sal-b3384-undereye-ridges.test.ts
+  asks Sal's film for them. By file on copies (/dev/shm/m/men):
+  the join's Sal film a461f884 carries a NORMAL in 70 of 70
+  shapes (sparse floats, 2,455 rows, 34,370 B; reader
+  af504e5fa); Sal's rough, Vince's pair none. Only Donnie's fit
+  names teethNodes. Wrong word 43: my Dec 9 print holds the
+  lower lip's band with four lights off. Forecasts 105 cells, 39
+  not held. Next mail about 4:29 PM. Nothing built or laid.

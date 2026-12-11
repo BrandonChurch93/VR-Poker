@@ -290,6 +290,19 @@ points to a block at its foot. Nothing is built.
     no lamp-bounce. On rough: none. Forecasts 99 cells, 38 not held,
     2 not judged. In B6487_2's paper.
 
+61. Added 4:05 PM MT, WRONG WORD 44, mine: the B6551 (4) paper said no
+    test row names a shape's normal. Two do: his shapes.test.mjs 241
+    to 257 holds Donnie's ROUGH to positions alone (B1605 (4), B1646
+    (2)); the join's tests/head.sal-b3384-undereye-ridges.test.ts
+    asks Sal's film to carry them (B3384 (2)). Mailed 4:04 PM.
+62. Added 4:05 PM MT, MEASURED by file on copies of the join's own files:
+    Sal's film a461f884 carries a NORMAL in 70 of 70 shapes, all
+    sparse floats, 2,455 rows, 34,370 B by my sum; Sal's rough and
+    Vince's pair carry none. Only Donnie's fit names teethNodes, the
+    step that stops on a shape's NORMAL. Not in his records.
+63. Added 4:05 PM MT: forecasts in all 105 cells, 39 not held, 2 not
+    judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

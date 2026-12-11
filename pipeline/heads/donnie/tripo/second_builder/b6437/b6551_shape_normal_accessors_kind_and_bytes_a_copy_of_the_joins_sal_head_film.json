@@ -1,0 +1,43 @@
+{
+ "tool": "shape_normal_accessors_of_a_file_their_kind_and_bytes.py",
+ "file": "join.sal-head.film.copy.glb",
+ "sha256": "a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351",
+ "bytes": 5451236,
+ "extensionsUsed": [
+  "KHR_materials_clearcoat",
+  "KHR_materials_emissive_strength"
+ ],
+ "extensionsRequired": [],
+ "draws": [
+  {
+   "mesh": "head",
+   "primitive": 0,
+   "targets": 70,
+   "restPoints": 26221,
+   "NORMAL": {
+    "targetsThatCarryIt": 70,
+    "byKind": {
+     "sparse, component 5126, index 5123, no bufferView": {
+      "accessors": 70,
+      "rows": 2455,
+      "bytesByMySum": 34370
+     }
+    },
+    "rows": 2455,
+    "bytesByMySum": 34370
+   },
+   "POSITION": {
+    "targetsThatCarryIt": 70,
+    "byKind": {
+     "sparse, component 5126, index 5123, no bufferView": {
+      "accessors": 70,
+      "rows": 167158,
+      "bytesByMySum": 2340212
+     }
+    },
+    "rows": 167158,
+    "bytesByMySum": 2340212
+   }
+  }
+ ]
+}
