@@ -183,3 +183,35 @@ FORECAST
 - What these runs cannot show: a pile at the keys' kept place. Each night is stopped at its tick, long
   before its end, and the probe has no line on the keys. That stays UNKNOWN by name.
 - A miss on any of these is said first, with numbers. No bar is called MET by this read.
+
+### The read (five nights on 94f55891, forecast 280361ef713e7211ea0d03025f62bd4fc32c33e6 pushed first)
+
+Dec 11, one process at a time, each HEAD named in its log with 0 changes before the probe was laid, the
+tree's status 0 after each: seed 19 7:50:15 to 7:51:09 AM, seed 18 7:51:09 to 7:52:14, seed 16 7:52:15 to
+7:55:11, seed 6 7:55:11 to 7:59:18, seed 24 7:59:18 to 8:04:46 AM MT. Disk 2,309 MB after. Read beside one
+mail's send, one heartbeat push and the reading of the finished logs; no other run. Headset: UNKNOWN.
+
+Misses: none.
+
+MEASURED, as forecast, on all 6 ticks and all 16 cards:
+| seed | tick | cards, drawn step in mm | Donnie's "pull in the pot" since | world's step on the tick | the tick before |
+|---|---|---|---|---|---|
+| 19 | 18,896 | card.1 60.1, card.32 60.9, card.33 60.5 | 18,876 | 0.0 mm each | drawn 0.0, where man, spot fan, seat Donnie |
+| 18 | 24,076 | card.3 60.7, card.17 61.2, card.24 60.3, card.32 60.1 | 24,056 | 0.0 mm each | the same |
+| 16 | 59,440 | card.30 60.8, card.31 60.3 | 59,420 | 0.0 mm each | the same |
+| 6 | 85,744 | card.0 61.0, card.20 60.6, card.32 60.2 | 85,724 | 0.0 mm each | the same |
+| 24 | 111,568 | card.5 60.7, card.13 60.3 | 111,548 | 0.0 mm each | the same |
+| 24 | 114,108 | card.40 60.8, card.42 60.3 | 114,088 | 0.0 mm each | the same |
+Each 20 ticks after the action began. On the tick before, the 16 cards lie 66.5 to 69.3 mm from Donnie's
+left hold.
+- Second road for the steps: the lines of steps over 60 mm in today's five logs against the whole-night logs
+  of Dec 10 up to each stop: 3, 4, 7, 3 and 4 lines, 0 differ (seed 16's 7 hold the 5 of tick 14,772).
+- Each night's own row red by my stop line: a print, no bar. Exit 1 each.
+- Time: 54 s, 65 s, 2 min 56 s, 4 min 7 s, 5 min 28 s; 14 min 31 s in all (forecast about 15.5, 12 to 20).
+
+So the laying tick is read by a narrow print on 13 of the 13 ticks, 35 of the 35 cards: 8 ticks on 94f55891
+by this probe (seed 17's two and these six), the other 5 as the table above names them. On every one the
+step is 20 ticks after Donnie's "pull in the pot" began. No bar is called MET; the 35 steps stay NOT MET on
+94f55891 by name.
+NOT READ by these runs: a pile at the keys' kept place (each night is stopped at its tick; the probe has no
+line on the keys). Logs, runner and reader: branch stills/table_builder_twenty, folder b6254/.
