@@ -1,0 +1,26 @@
+load before: 2.97 1.60 1.38 4/305 30905
+THE READER HOLDS THE PAGE'S TURNS from here (requestAnimationFrame callbacks kept back, as row B's watcher does): no sample can be sent after this point
+drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+THE STEPS, s: address to Sit offered 16.45; press to seated 0.01; the 2 s wait; the row's ask for the drawer's name stood 8.96; the reload asked 11.00 after the press
+THE ROW'S NUMBER HERE (not the row): reload asked to committed 0.29 s (bar 5)
+documents, each by its first line: 1797007162055:http://127.0.0.1:45321/?tier=film&seed=7&sw=0 | 1797007189546:http://127.0.0.1:45321/?tier=film&seed=7&sw=0
+documents seen: 3; the document's ask reached the server 0.016 s after the reload was asked; asks at the server between ask and commit: 1
+old page beforeunload: 0.011 s by the page's clock (line reached the reader 0.014 s)
+old page pagehide: no line
+old page unload: no line
+old page visibility: no line
+old page frames given (requestAnimationFrame callbacks ended): 62 in all; before the press 62; press to seated 0; seated to the name ask 0; during the name ask 0; name answered to the reload ask 0; after the reload ask 0
+old page frames with draw calls: 1
+FRAME 58, ended -11.455 s against the reload ask (-0.45 s against the press), 10721.7 ms on the page's thread: 291 draw calls, 1714830 triangles, 7 clears, 0 blits, 90 program links
+   target fb3 1280x720: 126 calls (43.3 %), 881943 triangles (51.4 %), 1 clears
+   target fb7 2048x2048: 79 calls (27.1 %), 496309 triangles (28.9 %), 1 clears
+   target fb4 512x512: 31 calls (10.7 %), 127025 triangles (7.4 %), 1 clears
+   target fb6 512x512: 30 calls (10.3 %), 104709 triangles (6.1 %), 1 clears
+   target fb5 512x512: 23 calls (7.9 %), 104840 triangles (6.1 %), 1 clears
+   target fb2 1280x720: 1 calls (0.3 %), 2 triangles (0.0 %), 1 clears
+   target screen 1280x720: 1 calls (0.3 %), 2 triangles (0.0 %), 1 clears
+frames of the old page, each: n, end s against the reload ask, draw calls: 1:-26.920:0 2:-26.905:0 3:-26.876:0 4:-26.846:0 5:-26.755:0 6:-26.669:0 7:-26.621:0 8:-26.536:0 9:-26.495:0 10:-26.490:0 11:-26.475:0 12:-26.441:0 13:-26.320:0 14:-26.214:0 15:-25.957:0 16:-25.779:0 17:-25.588:0 18:-25.580:0 19:-25.575:0 20:-25.127:0 21:-25.102:0 22:-25.101:0 23:-25.083:0 24:-25.061:0 25:-25.033:0 26:-24.840:0 27:-24.837:0 28:-24.835:0 29:-24.819:0 30:-24.787:0 31:-24.750:0 32:-24.728:0 33:-24.722:0 34:-24.696:0 35:-24.668:0 36:-24.656:0 37:-24.614:0 38:-24.552:0 39:-24.484:0 40:-24.053:0 41:-24.049:0 42:-24.035:0 43:-23.623:0 44:-23.621:0 45:-23.614:0 46:-23.601:0 47:-23.580:0 48:-23.559:0 49:-23.416:0 50:-23.412:0 51:-23.401:0 52:-23.379:0 53:-23.367:0 54:-23.353:0 55:-23.270:0 56:-23.268:0 57:-22.177:0 58:-11.455:291 59:-11.436:0 60:-11.435:0 61:-11.383:0 62:-11.383:0
+processor seconds between the reload ask and the commit, by chrome process type: browser 0.03; zygote 0.00; gpu-process 0.32; utility 0.04; renderer 0.04 (wall 0.29 s)
+processor seconds from launch to the reload ask: browser 1.63; zygote 0.07; gpu-process 42.54; utility 0.50; renderer 14.00
+new document: first line -27.477 s after the reload ask (22 lines before the reader closed)
+load after: 2.62 1.65 1.40 2/323 31025

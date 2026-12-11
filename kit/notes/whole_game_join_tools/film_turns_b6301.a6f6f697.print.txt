@@ -61,3 +61,49 @@ B6317 (3): (a) WHICH MESH FIRST ASKS FOR THE PROGRAM OF TURN 49, (b) THE SEATED 
      WHAT I READ INSTEAD, the page unchanged: the reader keeps back the page's turns (its requestAnimationFrame callbacks, as row B's own watcher does) from just before the name ask, so that no sample is sent after that point; then the same three reloads (b6301/r.mjs.txt with "hold"), the document's ask to the commit read beside the first three (4.74, 4.72, 7.07 s). It shows whether the commit's wait is the one sample.
      Forecast: with the turns kept back: reload asked to committed under 1.0 s each; beforeunload under 0.1 s after the ask; the document's ask to the commit under 0.6 s; the drawer's processor seconds between ask and commit under 2. If so, the 4.7 to 7.1 s is the drawer ending the one seated sample: then MEASURED, where it was STATED.
  ONE PROCESS AT A TIME, 10 s between: the scratch built plain; a.mjs film 60; r.mjs hold three times; the tip back. No row run.
+
+B6317 (3) RESULTS — MEASURED on my machine (4 processors, SwiftShader), scratch a6f6f69793876ba083fc989fb476906756a49786, dist built plain (lobbyStill true),
+ 4 processes one at a time 9:37:15–9:41:08 AM MT, each exit 0; disk 1,631 MB while the scratch dist stood (floor 1,500); TIP BACK 9:41:09 AM MT:
+ head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, lobbyStill false, 1,908 MB. No row run. No row and no bar changed.
+ (a) a.mjs film 60 (out_A_film.txt):
+     Sit offered 16.02 s; 90 programs linked before the press (72 turns); 60 turns after the press took 88.61 s.
+     1 FIRST BUILT, on turn 48, 73.32 s after the press (forecast turn 46–52: HELD; the first read said turn 49, 71.34 s).
+     MeshPhysicalMaterial; marks in full: USE_MAP USE_EMISSIVEMAP USE_SHADOWMAP SHADOWMAP_TYPE_PCF USE_SPECULAR SPOT_LIGHT_MAP_INDEX.
+     ITS FIRST DRAW: the same turn 48, 73.33 s: triangles, 6 indices (forecast 6: HELD); the mesh stands at [0.132, 1.438, 0.063] m, scale [0.484, 0.126, 1];
+     its map is texture #139, 2327 x 604, laid the same turn 48 by texSubImage2D from an ARRAY of 5,622,032 bytes (= 2327 x 604 x 4); opacity 1.
+     MY MISS: I forecast "a canvas the page drew words on". It is a pixel array, not a canvas. The 18 fillText calls after the press all fell on turn 1
+     (1024 x 674 canvases: "Buy it again", "Fun and games", "Bad ideas", "$10" …), none on turn 48.
+     The same 5,622,032 B is the largest load row B's print showed on its turn 17 (texSubImage2D #13): MEASURED equal number; that it is the same picture is STATED.
+     The page's own log (vrPoker.events()) on turn 49: 6 events, all sound beds of tick 0 — it names no line spoken. The world's tick on turn 49: 12.
+     MY MISS: my reader cut the world's state at 900 letters, so the talk and the captions in it were NOT READ. The speaker and the words are NOT READ here.
+     BY FILE (STATED): a lit sheet with a self-lit floor and a pixel-array map is made in src/ui/words3d.ts by `sheet(name, overAll, roomLit=true, emissiveFloor=0.42)`
+     for two kinds only: `ui.caption.<man>` (line 219) and `ui.refusal` (line 289). Its map comes from `textureOf(card)` (line 52: a DataTexture of the card's pixels)
+     and is put on by `show()` (lines 201–215: m.map = texture; m.emissiveMap = texture; needsUpdate). A caption is shown when the ui system hangs one
+     for a line in `world.talk.speaking` (src/ui/system.ts lines 1061–1477; words3d.ts lines 432–450: place and scale from caption.place).
+     The refusal plate is shown only when a move is refused (words3d.ts lines 598–606); the reader made no move after Sit.
+     So: the mesh is a caption plate `ui.caption.<man>` (STATED by file; the mesh's own name is not readable from the drawer), 0.484 m x 0.126 m, and what
+     brings it in is the first spoken line's caption being shown. Which man and which line: NOT READ (one more read, below).
+     WHY IT IS FIRST BUILT THERE (STATED by file): the tip's B4561 mend gives the sheet a 1 px map "so the program it is shown with can be linked while the lobby
+     stands"; that linking is done by the sampler's compileRest, which on the scratch is reached only after the lobby's sixteenth sample (about 80 s), and Sit is
+     pressed at about 16 s. Not read: whether the tip links it before the press on this machine (I hold no tip number of my own; B6280 (4)).
+ (b) r.mjs hold, three reloads (out_H1.txt, out_H2.txt, out_H3.txt), the page unchanged, the reader keeping back the page's turns after the 2 s wait:
+                                         H1      H2      H3     | first three (R1, R2, R3, no hold)
+     reload asked to committed, s        0.29    0.27    0.32   | 5.40    5.27    7.86
+     asked to beforeunload, s            0.011   0.011   0.008  | 0.652   0.545   0.786
+     document's ask at the server, s     0.016   0.015   0.013  | 0.657   0.550   0.791
+     document's ask to the commit, s     0.27    0.26    0.31   | 4.74    4.72    7.07
+     drawer (gpu-process) processor s    0.32    0.32    0.34   | 16.64   16.28   19.65
+     the name ask stood, s               8.96    8.20    7.45   | 7.75    8.99    7.79
+     old page's turns with draw calls    1       1       1      | 2       2       2
+     All four forecasts HELD (under 1.0 s; under 0.1 s; under 0.6 s; under 2 s).
+     WHAT THE READ IS AND IS NOT: in H1–H3 the old page drew ONE turn only, the lobby's first sample (291 calls, 90 links, 9.9–10.7 s on the thread), and
+     NO seated sample at all: the page gave no turn between the press and the hold either (0 turns press to seated, 0 in the 2 s wait). So this compares
+     "one seated sample sent just before the reload" (first three) with "no seated sample sent" (these three). It is not a read of a page mended any way.
+     That the commit waits for the drawer to end the seated sample stays STATED; the read fits it and does not prove the wait's cause inside the drawer.
+     A READER'S FAULT, no row's: the line "new document: first line -27.477 s after the reload ask" in out_H*.txt names the old document; do not use it.
+     "documents seen: 3" counts a blank first document.
+
+B6317 (3) (a), ONE MORE READ, words and forecast before it (a2.mjs = a.mjs, its world snap also keeping talk.speaking, ui.captions, ui.refusalLine uncut):
+ the scratch built plain; a2.mjs film 60; the tip back. One process. No row run. Not begun under 1,500 MB.
+ Forecast: first built again on turn 46–52; on the turn after it ui.captions holds 1 caption whose place is within 0.01 m of the mesh's place read from the
+ drawer and whose size is within 0.01 m of 0.484 x 0.126; talk.speaking holds 1 line; refusal null. Which man: UNKNOWN (I forecast none).
