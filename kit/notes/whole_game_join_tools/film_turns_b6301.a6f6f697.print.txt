@@ -122,3 +122,36 @@ B6317 (3) (a), THE ONE MORE READ — MEASURED, my machine, scratch a6f6f69793876
      the place, size and words are MEASURED), and what brings it in is the caption of the night's first spoken line, E1.01 "There he is!".
      UNKNOWN: on which turn the world reached tick 6, and so whether the plate is first drawn on the caption's first turn or later. NOT READ.
      NOT READ: the rough tier (its print showed 0 first built in 97 turns; by file its words are drawn by two batched meshes, words3d.ts lines 159–165).
+
+B6322 (3) — WORDS, PAPER AND FORECAST, written before any build or read (9:54 AM MT Dec 11). Disk 1,907 MB; my floor for a build or read 1,500 MB.
+ (a) PAPER. On scratch a6f6f697 the B4561 (2) linking of what the scene holds hidden is ONE block of 9 lines in src/capture/api.ts (lines 599–608 there):
+     `if (gameScene && restLinkedFor !== gameScene && (o.compileAhead ?? o.mode === "live")) { … sampler.compileRest(…) … }`.
+     It stands inside `else if (frozenIdle)` under `if (partsOwed) … else`, so on the plain film road it is reached only when the lobby's LAST sample
+     (the sixteenth) is drawn. The caption plates are made hidden by src/ui/words3d.ts with a 1 px map (the tip's B4561 mend), so compileRest links their
+     program whenever it runs. THE FEWEST LINES: move that one block up, to just after the draw and before `if (parts > 1) livePart = …` (line 584 there),
+     its condition given `frozenIdle &&` in front: it then runs after the lobby's FIRST drawn turn (one sample on the plain film road; the whole frame on
+     rough and wherever parts = 1, as now). 1 file, +12 −10 with its comment. Every line lies in src/capture/api.ts, the lead's (B794).
+     No line of src/core/sampler.ts, src/ui/words3d.ts or any builder's file is touched.
+     WHAT IT RESTS ON (STATED): Sit is not pressed before the lobby's first drawn turn has ended (in my eight reads that turn ended 0.40–0.47 s before the press);
+     if Sit could be pressed before it, this paper does not cover that. compileRest's own words say it is meant to be called "once a frame of the scene has been
+     drawn"; on this road only one sample of sixteen has been drawn when it now runs: what that changes in what it links is NOT KNOWN before the read.
+     THE TRIAL: commit 5a50d7fc372d070008a6d87dccf36ad9475f8fda, parent a6f6f69793876ba083fc989fb476906756a49786, branch
+     scratch/whole-game-m2-link-rest-after-first-sample; tsc --noEmit exit 0. Scratch: not a join, named and offered to no one.
+     THE READ: reader a3.mjs (a2.mjs plus: each turn's ms in the page's own requestAnimationFrame callbacks, ms to the next turn's start, the world's tick and
+     the number of captions each turn; the plate found as the first draw of 6 indices with the 5,622,032 B pixel map bound). The page unchanged by the reader.
+     a6f6f697 built plain, a3 film 60 twice; the trial built plain, a3 film 60 twice; the tip back. One process at a time, 10 s between. No row run.
+     Not begun under 1,500 MB.
+     FORECAST, a6f6f697 (both reads): 1 program first built after the press, on turn 46–52; the plate first drawn on that same turn; that turn's page-thread ms
+       over the mean of the two turns before and the two after by 50 to 1,500 ms.
+     FORECAST, the trial (both reads): 0 programs first built after the press in 60 turns; programs linked before the press 91 to 100 (90 before);
+       linked again on turn 1: 12 as before; the plate first drawn on turn 46–52; that turn's page-thread ms over its four neighbours' mean by LESS than on
+       a6f6f697 in the same hour, and still over it (the 5.6 MB pixel load stays on that turn); Sit offered within 3 s of a6f6f697's.
+     UNKNOWN, no forecast: on which turn the world reaches tick 6.
+     A red I do not forecast and would mail at once: a reader's error; the plate not seen; a film pin moved (none is read here: no row is run).
+ (b) BY FILE, no run: tests/page.b3635-reload.test.ts lines 360–362 (the film row, line 378): `const t1 = Date.now();` then
+     `await page.reload({ waitUntil: "commit", timeout: 300_000 });` then `commit = (Date.now() - t1) / 1000`. So the row times FROM the reload being asked
+     TO the new document's commit. That is the same stretch my r.mjs reads as "reload asked to committed".
+     WHY THE TWO STAND APART: they are not of one commit. The third reader's 62.72–67.28 s are on the TIP 0743e0b4 (his mails, STATED by him), where a seated
+     film turn sends the whole frame of 16 samples; my 5.27–7.86 s are on SCRATCH a6f6f697, where a turn sends one sample. On the same scratch his own three
+     reads were 7.174, 6.181 and 6.322 s (his mail of 8:41 AM, STATED by him). On the tip the row's own name says "over 60 s in every read" on the builder's
+     machine under software drawing. A tip number of my own this hour: UNKNOWN (B6280 (4)).
