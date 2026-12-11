@@ -1,0 +1,29 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 19 match the regex; 19 lines to print; limit 14
+*  77: //     the copy and the build, on the picture as lit: the row is the px with Lum over CORNER_ROW_LUM and green over
+   ..
+* 176: const DARK_OVER_TOPS_BAR = 0;
+   ..
+* 297:   black: { lit: number; paintToo: number; paint: [number, number, number]; inside: number; insideBlack: number; by: number[]; insideBy: number[]; insideColour: [number, number, number]; at: [number, number, number, number] };
+   ..
+* 347:       const shoot = (front: boolean): Promise<Read> => page.evaluate(async (a: { front: boolean; stray: number; eye: number[]; aim: number[]; fov: number; shapes: Record<string, number>; box: { x0: number; y0: number; x1: number; 
+   ..
+* 401:           lamps = await pixels(api.still("eyes"));
+   ..
+* 409:           paint = await pixels(api.still("eyes"));
+   ..
+* 491:         if (!cols.length) return { teethLip: { teeth: 0, lip: 0, ratio: 0, pageRatio: 0, under: "", wide: 0, first: 0, last: 0, top: 0, crease: 0, box: [0, 0, 0, 0], lowerColumns: 0, colourRatio: 0, colourTeeth: 0, colourPx: 0, ba
+   ..
+* 547:         // (7) the corners, on the picture as lit: the row by Lum and green over red round a px of its middle tooth, then the dark outward of each end
+   ..
+* 563:           const gapAt = (xe: number, d: number, dark: number): number => {
+   ..
+* 586:         const black = ((): { lit: number; paintToo: number; paint: [number, number, number]; inside: number; insideBlack: number; by: number[]; insideBy: number[]; insideColour: [number, number, number]; at: [number, number, numbe
+   ..
+* 614:           return { lit: n, paintToo: too, paint: [+(sr / Math.max(1, n)).toFixed(1), +(sg / Math.max(1, n)).toFixed(1), +(sb / Math.max(1, n)).toFixed(1)], inside, insideBlack, by, insideBy, insideColour: [mid(rs), mid(gs), mid(bs
+   ..
+* 716:       }, { front, stray: STRAY_WITHIN, eye: [...SEAT_EYE], aim: [...AIM], fov: FOV, shapes: LAUGH_PEAK, box: { ...BOX }, dark: DARK, lit: LIT, share: SLIT_SHARE, ends: SLIT_ENDS, fallColumns: END_FALL_COLUMNS, fallPx: END_FALL_PX,
+   ..
+* 772:     it(`${tier}: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: ${DARK_OVER_TOPS_BAR}; reader ka7 on sheet m110 counts 199 to 510)`, async () => {
+   ..
+* 775:       console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: upper row ${r.columns} columns, x ${r.first} to ${r.last}, outline ${r.outlinePx} px (${r.meshesSwapped} meshes drawn with paint alone, ${r.shapes
+lines left out: 5

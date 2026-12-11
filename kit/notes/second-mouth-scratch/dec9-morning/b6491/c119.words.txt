@@ -1,0 +1,11 @@
+c119 words, written before the run. B6491 (5), the last part: whether road 1's count for row 1 (20 to 26 px) still stands.
+By the test's lines read with c118 (bcbbbe7c, lines 508 to 522, 172, 173, 453): row 1 counts, in each column of the outline, the run of px as lit under Lum 70 that stands right over the column's first px of Lum 90 or more. The run may begin inside the outline and go on above it.
+My c117 counted every outline px under 70 in row 1's 15 columns, wherever in the column: 20 on the base. The page's own print on the base says 7 of the 33 dark px lie inside the outline's own column run. So c117's count is not row 1's count. That is a MISS of c117, to be said first in the mail.
+The tool: c119.py, a sum from my kept log page_c115.film.log (the outline's px, first still and turned still). No draw, no make. It takes its print limit as an argument and prints the lines left out.
+What it can sum: the run inside the outline, and the columns where the run reaches the outline's top. What it cannot: the px above the outline (the log does not hold them); on the base those are 26 of the 33, skin 28 in all, and a shade on the teeth does not move skin px.
+FORECASTS:
+W1. The stand-in on the first still gives 7 px inside (the page's print on c114). If it misses I lean on no line of the sum.
+W2. On the turned still it gives 9 (the page's print on c115). The same.
+W3. At a share of 0.96 the inside count rises by 0 to 4 px on the base.
+W4. At 0.96 no column newly reaches the outline's top.
+No value is named for placing. Places on a table.

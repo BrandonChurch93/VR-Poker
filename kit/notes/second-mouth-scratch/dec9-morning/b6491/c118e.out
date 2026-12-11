@@ -1,0 +1,14 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 4 match the regex; 10 lines to print; limit 14
+    6: // (every material under donnie_head_mount swapped for one that takes no light, then put back). The second picture gives
+*   7: // the upper row's outline whatever the light does to it; the counts are read on the first, inside that outline.
+    8: //
+   ..
+  171: const BOX = { x0: 642, y0: 443, x1: 962, y1: 661 } as const;
+* 172: const DARK = 70;
+* 173: const LIT = 90;
+  174: const SLIT_SHARE = 0.8;
+   ..
+  269: /** (11), B3495 (3): px of the outline that are the same in the outline picture and in that picture with his upper teeth black as well (each channel within this) are lit by no upper tooth. */
+* 270: const STRAY_WITHIN = 8;
+  271: const STRAY_BAR = 0;
+lines left out: 0

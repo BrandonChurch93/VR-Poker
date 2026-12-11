@@ -1,0 +1,32 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 73 match the regex; 30 lines to print; limit 34
+  494:         for (const c of cols) {
+  495:           let n = 0;
+  496:           for (let y = c.top; y <= c.end; y++) {
+  497:             const i = (y * WW + c.x) * 4;
+  498:             if (Math.abs(mask[i]! - noTeeth[i]!) <= a.stray && Math.abs(mask[i + 1]! - noTeeth[i + 1]!) <= a.stray && Math.abs(mask[i + 2]! - noTeeth[i + 2]!) <= a.stray) n++;
+  499:           }
+  500:           if (n) { if (!stray.px) stray.first = c.x; stray.last = c.x; stray.px += n; stray.columns++; }
+  501:         }
+  502:         const sorted = cols.map((c) => c.light).sort((p, q) => p - q);
+  503:         const median = (sorted[(sorted.length - 1) >> 1]! + sorted[sorted.length >> 1]!) / 2;
+  504:         const first = cols[0]!.x, last = cols[cols.length - 1]!.x;
+  505:         const inside = cols.filter((c) => c.x > first + a.ends && c.x < last - a.ends);
+* 506:         let darkOverTops = 0, darkColumns = 0, darkTallest = 0, darkAboveOutline = 0;
+* 507:         const darkBy = new Array<number>(8).fill(0), darkPaintBy = new Array<number>(8).fill(0), darkLitBy = new Array<number>(8).fill(0), darkUnderBy = new Array<number>(8).fill(0); let darkInOutline = 0;
+  508:         for (const c of cols) {
+  509:           let from = c.end + 1;
+  510:           for (let y = c.top; y <= c.end; y++) if (lum(lamps, c.x, y) >= a.lit) { from = y; break; }
+  511:           let n = 0;
+* 512:           for (let y = from - 1; y > 0 && lum(lamps, c.x, y) < a.dark; y--) {
+  513:             n++;
+  514:             // (2), no bar (B3627 (4): "cause by parts before any mend"): which draw stands at each counted px on the parts' picture, whether the px
+  515:             // lies inside the outline's own column run, and what the px is with the paint alone
+  516:             const i = (y * WW + c.x) * 4, q = (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+* 517:             darkBy[q]!++; darkPaintBy[q]! += lum(paint, c.x, y); darkLitBy[q]! += lum(lamps, c.x, y); if (y >= c.top) darkInOutline++;
+  518:           }
+* 519:           // what stands right above the dark run (the first px that is not dark), by the parts' picture
+* 520:           if (n) { const i = ((from - 1 - n) * WW + c.x) * 4; darkUnderBy[(partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0)]!++; }
+* 521:           darkOverTops += n; if (n) darkColumns++; darkTallest = Math.max(darkTallest, n);
+* 522:           for (let y = c.top - 1; y > 0 && lum(lamps, c.x, y) < a.dark; y--) darkAboveOutline++;
+  523:         }
+lines left out: 0

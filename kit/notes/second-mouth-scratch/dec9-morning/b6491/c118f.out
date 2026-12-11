@@ -1,0 +1,15 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 12 match the regex; 13 lines to print; limit 14
+  478:         const tooth = (x: number, y: number): boolean => rowPiece > 0 && pieceOf[(y - y0) * bw + (x - x0)] === rowPiece;
+  479:         // no bar: what the outline leaves out, and how much of it an upper tooth lights (a tooth standing apart from the row would be counted here)
+  480:         const leftOut = { px: overPx - rowPx, own: ownPx - Math.max(0, rowOwn), pieces: Math.max(0, pieces - 1) };
+* 481:         const cols: { x: number; top: number; end: number; light: number }[] = [];
+  482:         let outlinePx = 0, lightSum = 0, paintSum = 0;
+  483:         for (let x = x0; x < x1; x++) {
+* 484:           let top = -1;
+* 485:           for (let y = y0; y < y1; y++) if (tooth(x, y)) { top = y; break; }
+  486:           if (top < 0) continue;
+* 487:           let end = top; while (end + 1 < y1 && tooth(x, end + 1)) end++;
+  488:           let s = 0; for (let y = top; y <= end; y++) { s += lum(lamps, x, y); paintSum += lum(paint, x, y); }
+* 489:           cols.push({ x, top, end, light: s / (end - top + 1) }); outlinePx += end - top + 1; lightSum += s;
+  490:         }
+lines left out: 0

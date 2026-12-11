@@ -1,0 +1,124 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 81 match the regex; 81 lines to print; limit 70
+*   7: // the upper row's outline whatever the light does to it; the counts are read on the first, inside that outline.
+   ..
+*  14: //     as a mean over the column's own stretch of the outline, is under SLIT_SHARE of the row's median. A bar for rough
+   ..
+*  35: // (5) THE ROW'S OWN LIGHT (B3215 (4)(b)): the mean Lum of the row over its outline, as lit, no more than the copy's 155
+   ..
+*  41: // PM MT: "from the test's commit on the rows read by the teeth_upper node's outline. The paint outline stays one
+   ..
+*  43: // outline is drawn: a third picture with his teeth_upper draw in flat white and every other draw of his head in flat
+*  44: // black (each with its own picture kept, for what it cuts away). As first written the outline was the paint-alone px
+   ..
+*  47: // for 174.4, the left's fall 0.975 for 0.773). Since 91929f4d every row stands on the node's outline. For one commit
+*  48: // (087864df) the same counts by the paint outline were printed beside them with no bar; that print is taken out
+*  49: // here, as ruled, and the paint-alone px outline with it.
+   ..
+*  54: //     sides: a tooth's tip between two notches. The copy of F3 by the same rule (their builder's read of its outline
+   ..
+*  64: //     columns at each end left out (the copy's outline at Lum over 90 steps 3 px in its very last column, where the
+   ..
+*  74: //     same on the copy and on the build. Reason: a row can only repeat a measure that needs no hand-drawn outline
+   ..
+*  79: //     column of the node's outline, halfway down it). From the row's outermost column, on each y of that column's
+   ..
+* 128: // (11) THE OUTLINE'S PX OUTSIDE HIS HEAD (B3495 (3), lead: "first the outline picture from the face's front at 0.6 to
+   ..
+* 130: //     hanging together with the row."). The outline picture blackens the draws of his head only, and a px counts as
+* 131: //     tooth when that picture is over Lum 127 there. From his face's front at headShare 0.6 the box's left edge holds
+* 132: //     the room's wall beside his hair (about 161, 122, 92: Lum 128), and the outline takes it: x 0 to 14 on rough,
+* 133: //     x 0 to 13 on film (their builder's read, Dec 8, 2026, 3:30 AM MT). The row counts the px the outline takes that no
+* 134: //     upper tooth lights: the same colour (each channel within 8) in the outline picture and in a fifth picture
+* 135: //     drawn for this row alone, the outline picture with his upper teeth flat black as well. A px his upper teeth
+   ..
+* 138: //     in the outline picture and in the parts' picture alike, one such px a column along the row's lower edge; the
+   ..
+* 141: //     THE MEND (the lead's word in B3495 (3), given once the px were named and the row seen red): the outline takes
+* 142: //     only the px that hang together, by their sides, with his upper row. Of the pieces of px over Lum 127 of the
+* 143: //     outline picture inside the box, the row is the piece holding the most px that an upper tooth lights (not the
+   ..
+* 146: //     the room could add to. No bar is moved. What the outline leaves out is printed with no bar: px, pieces, and how
+   ..
+* 233: /** B3215 (4)(b): the copy's upper row, mean Lum over its outline (readers ka7 and tz4: 153 and 155). */
+   ..
+* 269: /** (11), B3495 (3): px of the outline that are the same in the outline picture and in that picture with his upper teeth black as well (each channel within this) are lit by no upper tooth. */
+   ..
+* 279:   outlinePx: number;
+   ..
+* 304:   /** (11): px the outline takes that no draw of his head can be. */
+   ..
+* 306:   /** (11), no bar: the px over the outline picture's cut inside the box that the outline leaves out, how many of them an upper tooth lights, in how many pieces. */
+   ..
+* 318:   // to 5299: that range holds 5060 and 5061, which the browser refuses (a run died there on net::ERR_UNSAFE_PORT at 127.0.0.1:5061).
+   ..
+* 325:       try { await fetch(`http://127.0.0.1:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 300)); }
+   ..
+* 344:       await page.goto(`http://127.0.0.1:${port}/?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=${W}&h=${H}`, { waitUntil: "domcontentloaded", timeout: 120_000 });
+   ..
+* 404:             const bare = (mat: any): any => new T.MeshBasicMaterial({ map: mat.map ?? null, color: mat.color ? mat.color.clone() : 0xffffff, vertexColors: !!mat.vertexColors, side: mat.side, transparent: !!mat.transparent, opacity
+   ..
+* 415:               const flat = (mat: any): any => new T.MeshBasicMaterial({ map: up ? null : (mat.map ?? null), color: up ? 0xffffff : 0x000000, side: mat.side, transparent: !!mat.transparent, opacity: mat.opacity ?? 1, alphaTest: mat
+   ..
+* 422:             // (8) the parts' own draws: every draw of his head flat in a colour of its own (the head's points by their _PART: skin white,
+   ..
+* 434:               const flat = (mat: any): any => new T.MeshBasicMaterial({ color: marks ? 0xffffff : up ? 0xffff00 : low ? 0x00ffff : 0xff00ff, vertexColors: !!marks, side: mat.side, toneMapped: false });
+   ..
+* 440:             // (11) the outline picture once more with his upper teeth flat black as well: what no upper tooth lights stays as it was
+   ..
+* 443:               const flat = (mat: any): any => new T.MeshBasicMaterial({ map: up ? null : (mat.map ?? null), color: 0x000000, side: mat.side, transparent: !!mat.transparent, opacity: mat.opacity ?? 1, alphaTest: mat.alphaTest ?? 0,
+   ..
+* 456:         // (11) the mend (B3495 (3)): the outline takes only the px that hang together, by their sides, with his upper row. Of the pieces of px over
+* 457:         // Lum 127 of the outline picture inside the box, the row is the one holding the most px that an upper tooth lights (px not the same in the
+* 458:         // outline picture and in that picture with his upper teeth black as well). Every column of that piece counts.
+   ..
+* 464:           if (pieceOf[(y - y0) * bw + (x - x0)] || lum(mask, x, y) <= 127) continue;
+   ..
+* 471:               if (nx < x0 || nx >= x1 || ny < y0 || ny >= y1 || pieceOf[(ny - y0) * bw + (nx - x0)] || lum(mask, nx, ny) <= 127) continue;
+   ..
+* 479:         // no bar: what the outline leaves out, and how much of it an upper tooth lights (a tooth standing apart from the row would be counted here)
+   ..
+* 482:         let outlinePx = 0, lightSum = 0, paintSum = 0;
+   ..
+* 489:           cols.push({ x, top, end, light: s / (end - top + 1) }); outlinePx += end - top + 1; lightSum += s;
+   ..
+* 491:         if (!cols.length) return { teethLip: { teeth: 0, lip: 0, ratio: 0, pageRatio: 0, under: "", wide: 0, first: 0, last: 0, top: 0, crease: 0, box: [0, 0, 0, 0], lowerColumns: 0, colourRatio: 0, colourTeeth: 0, colourPx: 0, ba
+* 492:         // (11) the px the outline takes that no upper tooth lights: the same colour in the outline picture and in the same picture with his upper teeth black
+   ..
+* 515:             // lies inside the outline's own column run, and what the px is with the paint alone
+* 516:             const i = (y * WW + c.x) * 4, q = (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+   ..
+* 520:           if (n) { const i = ((from - 1 - n) * WW + c.x) * 4; darkUnderBy[(partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0)]!++; }
+   ..
+* 524:         // the end bands (a sixth of the row's columns each) and the middle third: light as a mean over the outline's px, height as a mean over the columns
+   ..
+* 590:           const partAt = (i: number): number => (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+   ..
+* 624:         //   the upper teeth = the teeth_upper node's outline (the rows' own, B3270 (1)); on the copy, which holds no node, the 4-joined piece of
+   ..
+* 668:             const i = (y * WW + x) * 4, q = (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+   ..
+* 674:           const teeth = tSum / Math.max(1, outlinePx), lip = lSum / Math.max(1, lPx);
+   ..
+* 680:           // no bar, B3809 (2) and B3828 (1), the lead: "the colour rule's number goes into the row's print as data; the row stays the outline". The upper
+   ..
+* 699:           return { teeth: +teeth.toFixed(1), lip: +lip.toFixed(1), ratio: +(teeth / Math.max(1, lip)).toFixed(3), colourRatio: +(colourTeeth / Math.max(1, lip)).toFixed(3), colourTeeth: +colourTeeth.toFixed(1), colourPx, pageRatio
+   ..
+* 707:           columns: cols.length, first, last, outlinePx, rowLight: +(lightSum / outlinePx / 255).toFixed(3), rowPaint: +(paintSum / outlinePx / 255).toFixed(3), rowMedian: +(median / 255).toFixed(3),
+   ..
+* 739:   return `outline ${r.outlinePx} px in ${r.columns} columns; level run ${r.edge.levelRun} px; ends' height ${of(e.leftTall, e.middleTall)} and ${of(e.rightTall, e.middleTall)}; outer 8 in 100 ${of(e.leftOuterTall, e.middleTall)} a
+   ..
+* 775:       console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: upper row ${r.columns} columns, x ${r.first} to ${r.last}, outline ${r.outlinePx} px (${r.meshesSwapped} meshes drawn with paint alone, ${r.shapes
+* 776:       console.log(`[mouthpage] ${tier} the dark over the tooth tops by parts, no bar (B3627 (4)): of the ${r.darkOverTops} px, by the parts' picture: ${partsSaid(r.darkBy)}; ${r.darkInOutline} of them inside the outline's own colu
+   ..
+* 786:       console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: the page's count of the slits: ${r.slits.length} columns of ${r.columns} lit under ${SLIT_SHARE} of the row's median (${runsOf(r.slits.map((x) => 
+   ..
+* 802:       console.log(`[mouthpage] ${tier} outline: the teeth_upper draw in flat white, ${r.outlinePx} px in ${r.columns} columns`);
+* 803:       console.log(`[mouthpage] ${tier} by the node outline, the rows' own: ${said(r)}`);
+   ..
+* 831:     const TEETH_OVER_LIP_OLD_TITLE = `film: his upper teeth as lit stand over his lower lip as the copy's do: the mean Lum (0.299 R + 0.587 G + 0.114 B, the readers' weights) over the teeth_upper node's outline, over the mean Lum 
+* 832:     if (tier === "film") it(`film: his upper teeth as lit stand over the top band of his lower lip as the copy's do: the mean Lum (0.299 R + 0.587 G + 0.114 B, the readers' weights) over the teeth_upper node's outline, over the me
+   ..
+* 835:       console.log(`[mouthpage] film teeth over lip on ${head}: the upper teeth a mean Lum of ${t.teeth} over ${r.outlinePx} px, the lower lip ${t.lip} in the box x ${t.box[0]! - BOX.x0} to ${t.box[1]! - BOX.x0}, y ${t.box[2]! - BO
+   ..
+* 850:     it(`${tier}: his upper row as lit stands at the copy's light, no lighter and not far darker (a mean Lum of ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR} over the row's outline; readers ka7 and tz4 on sheets m140 and m145; B3215 (4)(b), B
+lines left out: 11

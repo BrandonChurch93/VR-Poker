@@ -1,0 +1,5 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 2 match the regex; 2 lines to print; limit 4
+* 453:         const lum = (d: Uint8ClampedArray, x: number, y: number): number => { const i = (y * WW + x) * 4; return 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!; };
+   ..
+*1061:         const lum = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return 0.2126 * lit[i]! + 0.7152 * lit[i + 1]! + 0.0722 * lit[i + 2]!; };
+lines left out: 0

@@ -1,0 +1,12 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 21 match the regex; 10 lines to print; limit 12
+  411:             let upperDraws = 0;
+  412:             for (const [o, was] of swapped) {
+  413:               const up = o.name === "teeth_upper" || o.parent?.name === "teeth_upper";
+  414:               if (up) upperDraws++;
+* 415:               const flat = (mat: any): any => new T.MeshBasicMaterial({ map: up ? null : (mat.map ?? null), color: up ? 0xffffff : 0x000000, side: mat.side, transparent: !!mat.transparent, opacity: mat.opacity ?? 1, alphaTest: mat
+* 416:               o.material = Array.isArray(was) ? was.map(flat) : flat(was);
+  417:             }
+  418:             if (!upperDraws) throw new Error("no teeth_upper draw under donnie_head_mount");
+* 419:             mask = await pixels(api.still("eyes"));
+  420:           }
+lines left out: 0
