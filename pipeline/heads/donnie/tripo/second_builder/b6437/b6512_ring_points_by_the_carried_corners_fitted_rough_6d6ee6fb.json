@@ -1,0 +1,564 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/ring_points_at_a_face_beside_the_carried_rest_corners_on_a_fitted_file.py",
+ "firstLine": "A READ OF A FITTED FILE: it calls nothing MET. Points of the ring in the head's own frame; not what a seat draws.",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+ },
+ "loopsPoints": 35,
+ "loopIsOneSimpleRing": true,
+ "cornersAtRest": {
+  "plusX": {
+   "point": 2850,
+   "mm": [
+    37.9,
+    -88.3,
+    12.8
+   ]
+  },
+  "minusX": {
+   "point": 2808,
+   "mm": [
+    -36.3,
+    -90.3,
+    13.9
+   ]
+  }
+ },
+ "faces": {
+  "the test's laugh": {
+   "weights": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75
+   },
+   "sides": {
+    "plusX": {
+     "carriedRestCorner": {
+      "point": 2850,
+      "mm": [
+       47.36,
+       -73.8,
+       -2.17
+      ]
+     },
+     "farthestOutAtThatFace": {
+      "point": 2795,
+      "mm": [
+       49.44,
+       -79.64,
+       -1.12
+      ],
+      "isTheRestCorner": false,
+      "outOfTheCarriedRestCornerMm": 2.08
+     },
+     "ringsPointsWithin10MmInX": [
+      {
+       "stepsAlongTheRingFromTheCorner": 0,
+       "arc": "corner",
+       "point": 2850,
+       "mm": [
+        47.36,
+        -73.8,
+        -2.17
+       ],
+       "yLessTheCornersY": 0.0
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 1,
+       "arc": "lower",
+       "point": 2849,
+       "mm": [
+        49.0,
+        -76.72,
+        -1.5
+       ],
+       "yLessTheCornersY": -2.92
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 2,
+       "arc": "lower",
+       "point": 2795,
+       "mm": [
+        49.44,
+        -79.64,
+        -1.12
+       ],
+       "yLessTheCornersY": -5.84
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 3,
+       "arc": "lower",
+       "point": 6482,
+       "mm": [
+        48.76,
+        -81.62,
+        -2.36
+       ],
+       "yLessTheCornersY": -7.82
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 4,
+       "arc": "lower",
+       "point": 2789,
+       "mm": [
+        47.86,
+        -83.28,
+        -4.34
+       ],
+       "yLessTheCornersY": -9.48
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 5,
+       "arc": "lower",
+       "point": 2790,
+       "mm": [
+        41.53,
+        -93.47,
+        -2.02
+       ],
+       "yLessTheCornersY": -19.68
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 1,
+       "arc": "upper",
+       "point": 2848,
+       "mm": [
+        46.97,
+        -73.17,
+        -1.1
+       ],
+       "yLessTheCornersY": 0.63
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 2,
+       "arc": "upper",
+       "point": 6489,
+       "mm": [
+        45.82,
+        -73.29,
+        0.24
+       ],
+       "yLessTheCornersY": 0.51
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 3,
+       "arc": "upper",
+       "point": 2846,
+       "mm": [
+        43.74,
+        -73.68,
+        2.56
+       ],
+       "yLessTheCornersY": 0.12
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 4,
+       "arc": "upper",
+       "point": 2844,
+       "mm": [
+        38.45,
+        -72.74,
+        9.12
+       ],
+       "yLessTheCornersY": 1.06
+      }
+     ]
+    },
+    "minusX": {
+     "carriedRestCorner": {
+      "point": 2808,
+      "mm": [
+       -49.79,
+       -84.36,
+       -4.62
+      ]
+     },
+     "farthestOutAtThatFace": {
+      "point": 2808,
+      "mm": [
+       -49.79,
+       -84.36,
+       -4.62
+      ],
+      "isTheRestCorner": true,
+      "outOfTheCarriedRestCornerMm": -0.0
+     },
+     "ringsPointsWithin10MmInX": [
+      {
+       "stepsAlongTheRingFromTheCorner": 0,
+       "arc": "corner",
+       "point": 2808,
+       "mm": [
+        -49.79,
+        -84.36,
+        -4.62
+       ],
+       "yLessTheCornersY": 0.0
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 1,
+       "arc": "lower",
+       "point": 6461,
+       "mm": [
+        -48.86,
+        -85.33,
+        -4.05
+       ],
+       "yLessTheCornersY": -0.97
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 2,
+       "arc": "lower",
+       "point": 2805,
+       "mm": [
+        -49.4,
+        -85.88,
+        -4.09
+       ],
+       "yLessTheCornersY": -1.53
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 3,
+       "arc": "lower",
+       "point": 6402,
+       "mm": [
+        -45.94,
+        -89.86,
+        -2.17
+       ],
+       "yLessTheCornersY": -5.51
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 4,
+       "arc": "lower",
+       "point": 2804,
+       "mm": [
+        -41.1,
+        -95.04,
+        -0.93
+       ],
+       "yLessTheCornersY": -10.68
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 1,
+       "arc": "upper",
+       "point": 2807,
+       "mm": [
+        -49.08,
+        -83.83,
+        -3.29
+       ],
+       "yLessTheCornersY": 0.53
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 2,
+       "arc": "upper",
+       "point": 2810,
+       "mm": [
+        -49.2,
+        -79.41,
+        -3.28
+       ],
+       "yLessTheCornersY": 4.95
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 3,
+       "arc": "upper",
+       "point": 2813,
+       "mm": [
+        -46.72,
+        -74.76,
+        4.07
+       ],
+       "yLessTheCornersY": 9.59
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 4,
+       "arc": "upper",
+       "point": 2815,
+       "mm": [
+        -40.27,
+        -72.79,
+        11.47
+       ],
+       "yLessTheCornersY": 11.56
+      }
+     ]
+    }
+   }
+  },
+  "the laugh's peak": {
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25
+   },
+   "sides": {
+    "plusX": {
+     "carriedRestCorner": {
+      "point": 2850,
+      "mm": [
+       47.13,
+       -73.42,
+       -3.26
+      ]
+     },
+     "farthestOutAtThatFace": {
+      "point": 2795,
+      "mm": [
+       49.01,
+       -79.48,
+       -2.22
+      ],
+      "isTheRestCorner": false,
+      "outOfTheCarriedRestCornerMm": 1.88
+     },
+     "ringsPointsWithin10MmInX": [
+      {
+       "stepsAlongTheRingFromTheCorner": 0,
+       "arc": "corner",
+       "point": 2850,
+       "mm": [
+        47.13,
+        -73.42,
+        -3.26
+       ],
+       "yLessTheCornersY": 0.0
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 1,
+       "arc": "lower",
+       "point": 2849,
+       "mm": [
+        48.72,
+        -76.31,
+        -2.6
+       ],
+       "yLessTheCornersY": -2.9
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 2,
+       "arc": "lower",
+       "point": 2795,
+       "mm": [
+        49.01,
+        -79.48,
+        -2.22
+       ],
+       "yLessTheCornersY": -6.07
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 3,
+       "arc": "lower",
+       "point": 6482,
+       "mm": [
+        48.56,
+        -82.26,
+        -3.9
+       ],
+       "yLessTheCornersY": -8.84
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 4,
+       "arc": "lower",
+       "point": 2789,
+       "mm": [
+        47.64,
+        -84.35,
+        -6.15
+       ],
+       "yLessTheCornersY": -10.93
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 5,
+       "arc": "lower",
+       "point": 2790,
+       "mm": [
+        41.43,
+        -95.57,
+        -3.66
+       ],
+       "yLessTheCornersY": -22.15
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 1,
+       "arc": "upper",
+       "point": 2848,
+       "mm": [
+        46.74,
+        -72.24,
+        -1.96
+       ],
+       "yLessTheCornersY": 1.18
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 2,
+       "arc": "upper",
+       "point": 6489,
+       "mm": [
+        45.69,
+        -71.93,
+        -0.42
+       ],
+       "yLessTheCornersY": 1.49
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 3,
+       "arc": "upper",
+       "point": 2846,
+       "mm": [
+        43.81,
+        -71.98,
+        2.04
+       ],
+       "yLessTheCornersY": 1.43
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 4,
+       "arc": "upper",
+       "point": 2844,
+       "mm": [
+        39.0,
+        -70.46,
+        9.01
+       ],
+       "yLessTheCornersY": 2.96
+      }
+     ]
+    },
+    "minusX": {
+     "carriedRestCorner": {
+      "point": 2808,
+      "mm": [
+       -50.1,
+       -85.32,
+       -5.96
+      ]
+     },
+     "farthestOutAtThatFace": {
+      "point": 2808,
+      "mm": [
+       -50.1,
+       -85.32,
+       -5.96
+      ],
+      "isTheRestCorner": true,
+      "outOfTheCarriedRestCornerMm": -0.0
+     },
+     "ringsPointsWithin10MmInX": [
+      {
+       "stepsAlongTheRingFromTheCorner": 0,
+       "arc": "corner",
+       "point": 2808,
+       "mm": [
+        -50.1,
+        -85.32,
+        -5.96
+       ],
+       "yLessTheCornersY": 0.0
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 1,
+       "arc": "lower",
+       "point": 6461,
+       "mm": [
+        -49.21,
+        -86.35,
+        -5.37
+       ],
+       "yLessTheCornersY": -1.03
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 2,
+       "arc": "lower",
+       "point": 2805,
+       "mm": [
+        -49.54,
+        -87.32,
+        -5.53
+       ],
+       "yLessTheCornersY": -2.0
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 3,
+       "arc": "lower",
+       "point": 6402,
+       "mm": [
+        -46.07,
+        -91.53,
+        -3.81
+       ],
+       "yLessTheCornersY": -6.21
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 4,
+       "arc": "lower",
+       "point": 2804,
+       "mm": [
+        -41.19,
+        -97.17,
+        -2.94
+       ],
+       "yLessTheCornersY": -11.85
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 1,
+       "arc": "upper",
+       "point": 2807,
+       "mm": [
+        -49.37,
+        -84.73,
+        -4.63
+       ],
+       "yLessTheCornersY": 0.59
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 2,
+       "arc": "upper",
+       "point": 2810,
+       "mm": [
+        -48.95,
+        -79.33,
+        -4.66
+       ],
+       "yLessTheCornersY": 5.99
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 3,
+       "arc": "upper",
+       "point": 2813,
+       "mm": [
+        -47.47,
+        -72.98,
+        3.71
+       ],
+       "yLessTheCornersY": 12.34
+      },
+      {
+       "stepsAlongTheRingFromTheCorner": 4,
+       "arc": "upper",
+       "point": 2815,
+       "mm": [
+        -41.42,
+        -70.56,
+        11.64
+       ],
+       "yLessTheCornersY": 14.76
+      }
+     ]
+    }
+   }
+  }
+ }
+}

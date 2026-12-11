@@ -153,6 +153,14 @@ points to a block at its foot. Nothing is built.
     did not hold (the rough's -x side grows 1.87 mm a mm, forecast
     0.8 to 1.5). My mail of 2:22 PM named no record for the rest
     normal; it is his shape_normals_at_the_laugh_and_the_blink.json.
+33. Added 2:39 PM MT (B6512): commit c70950b6c's message said it held
+    a reader and its forecast; the file did not parse and the
+    forecast was not in it; set right in a96fa5f76 before any run.
+    Of that reader's 4 forecast cells 3 did not hold. The corner
+    my opening sums measure from is not the ring's farthest point
+    at the laugh: "about 10 mm outside the row's ends" is 11.1 and
+    10.2 mm on film from the farthest point. A line on the rough's
+    two corners' heights said nothing of the two ends; set right.
 
 ## The 169 rows red by value on the standing folder
 

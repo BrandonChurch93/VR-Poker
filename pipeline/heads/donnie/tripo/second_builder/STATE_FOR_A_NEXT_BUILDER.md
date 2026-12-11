@@ -1792,3 +1792,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   and 10.3 mm outside the row's ends; 12.45 and 7.96 mm open 1 mm
   inward (film 3.39, 0.26); why UNKNOWN. Placed film's opening NOT
   READ. Next: mail B6512; then hold to the lead's word.
+- 2:39 PM MT Dec 11: ring_points_at_a_face_beside_the_carried_rest_
+  corners_on_a_fitted_file.py (a96fa5f76; c70950b6c held it broken)
+  read: the opening reader's corner is the REST corner carried, not
+  the ring's farthest point at the laugh (rough +x 2.08 mm, film
+  0.99 and 0.26 mm farther out). On rough the opening's ends at the
+  laugh are about 9.5 mm tall within 2 to 3 mm of x. LESSON: after
+  a chain of && with a heredoc, the next line runs even if the
+  chain failed; check the parse line's output before the commit.

@@ -216,3 +216,56 @@ is run on the placed rough 6d6ee6fb and on the fitted film 2da45963:
   mm inward of it in x.
 - R4. Rough, the test's laugh, +x: the first point of the upper arc
   from the corner stands within 3 mm of the corner's y.
+
+### Read (2:39 PM MT, after a96fa5f76): MEASURED by file, FITTED both
+
+Not read against his records. Records: b6437/b6512_ring_points_by_
+the_carried_corners_fitted_rough_6d6ee6fb.json and ..._fitted_film_
+2da45963.json. Points in the head's own frame, mm; not a draw.
+
+Forecast: R1 MISSED on +x (HELD on -x). R2 MISSED on both sides.
+R3 MISSED (2.92 mm below, and 1.64 mm OUTWARD, not inward). R4
+HELD (0.63). Three cells of four did not hold.
+
+The ring's point farthest out at the face, beside the carried rest
+corner the opening's reader measures from:
+
+| Tier, face, side | carried rest corner (point; x, y) | farthest out (point; x, y) | farther out by, mm |
+|---|---|---|---|
+| rough, test's laugh, +x | 2850; 47.36, -73.80 | 2795; 49.44, -79.64 | 2.08 |
+| rough, test's laugh, -x | 2808; -49.79, -84.36 | the same point | 0 |
+| rough, peak, +x | 2850; 47.13, -73.42 | 2795; 49.01, -79.48 | 1.88 |
+| rough, peak, -x | 2808; -50.10, -85.32 | the same point | 0 |
+| film, test's laugh, +x | 2342; 49.67, -80.62 | 2222; 50.65, -81.25 | 0.99 |
+| film, test's laugh, -x | 2111; -49.91, -82.51 | 7689; -50.17, -81.90 | 0.26 |
+| film, peak, +x | 2342; 49.19, -80.23 | 2222; 50.57, -82.11 | 1.37 |
+| film, peak, -x | 2111; -49.39, -82.20 | 7689; -50.26, -82.91 | 0.86 |
+
+Rough, the test's laugh, the ring's points next to each corner
+(x, y; y less the corner's y):
+- +x, lower arc from the corner: 49.00, -76.72 (-2.92); 49.44,
+  -79.64 (-5.84); 48.76, -81.62 (-7.82); 47.86, -83.28 (-9.48);
+  then 41.53, -93.47. Upper arc: 46.97, -73.17 (+0.63); 45.82,
+  -73.29; 43.74, -73.68.
+- -x, upper arc from the corner: -49.08, -83.83 (+0.53); -49.20,
+  -79.41 (+4.95); -46.72, -74.76 (+9.59); then -40.27, -72.79.
+  Lower arc: -48.86, -85.33 (-0.97); -49.40, -85.88 (-1.53);
+  -45.94, -89.86; -41.10, -95.04.
+
+What the points say, no more:
+- On rough the opening's end at the laugh is not one point. On +x
+  the ring runs 9.48 mm down from the carried corner within 2.1 mm
+  of x (the corner is the end's TOP); on -x it runs 9.59 mm up
+  from the carried corner within 3.1 mm of x (the corner is the
+  end's BOTTOM). So the 12.45 and 7.96 mm "1 mm inward" on rough
+  are the height of that end, MEASURED, not a reader's slip.
+- SET RIGHT, a line of mine above: "the rough's +x corner stands
+  10.6 mm above its -x corner" is true of the two carried points
+  and says nothing of the two ends: by the points above the +x end
+  spans y -73.80 to -83.28 and the -x end -74.76 to -84.36.
+- SET RIGHT, numbers of the B6492 paper and of my 2:22 PM mail: the
+  corner "about 10 mm outside the row's ends" was measured from the
+  carried rest corner. From the ring's farthest point (my sums by
+  python3): film 11.1 and 10.2 mm (was 10.1 and 9.9); rough 13.6
+  and 10.3 mm (was 11.6 and 10.3). The px-a-mm is not read again.
+- Whether a seat sees that end as tall: NOT READ; it takes a draw.
