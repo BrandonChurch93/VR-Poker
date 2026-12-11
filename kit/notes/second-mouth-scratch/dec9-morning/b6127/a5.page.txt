@@ -1,0 +1,54 @@
+B6127 (5)(a), (b), (c) ON PAPER, by files and kept logs, no draw. Written 2:53:57 AM MT Dec 11, 2026 (clock read). bcbbbe7c is the base (B6133 (1)).
+Prints: b6127/a2.out, b6127/a3.out (python3 -B a2.py; python3 -B a3.py), b6109/t16.cmp.out, and the kept draws w13 and w11.
+
+(a) THE WIDTH ROW (film row 13). RED on bcbbbe7c. NO TRIAL IS OPENED; see A5.
+A1 The rule, MEASURED from the page's own lines: the mouth is the row as lit and the dark outward of each end. Three bars: the left dark 0.097 and the right dark
+   0.168 of the mouth, each within 0.04; the row within 0.04 of the copy's 0.735.
+A2 What the draws hold, MEASURED:
+   bcbbbe7c's film:        row 130 px, darks 12 and 15,   mouth 157   : 0.076, 0.096, row 0.828. Missed: the right dark and the row.
+   the tip's film:         row 132 px, darks 16 and 18,   mouth 166   : 0.096, 0.108, row 0.795. Missed: the right dark and the row.
+   his left 1.07 (w13):    row 123 px, darks 12 and 22.5, mouth 157.5 : 0.076, 0.143, row 0.781. Missed: the row alone, by 0.006 (about 1 px).
+   his left 1.11 (w11):    row 126 px, darks 12 and 18,   mouth 156   : row 0.808.
+A3 What sets the width in bcbbbe7c's fit:
+   The row's two ends. They stand where upperRowWideIn.film puts them, 1.19 and 1.19. The tip's fit holds the same 1.19 and 1.19, and by files the outline's ends
+   stand at page x 774 and 905 on both films (MEASURED, a2.out). So the row is not why the tip stands nearer; bcbbbe7c's row as lit is 2 px the narrower.
+   The dark outward of each end. By files it is the hollow seen between the row's end and the first px that is skin: 13.0 and 14.5 px on bcbbbe7c's film,
+   16.0 and 17.0 px on the tip's, 13.0 and 21.0 px on w13 (MEASURED, a2.out; the page's darks 12 and 15, 16 and 18, 12 and 22.5: within 1.5 px of the files).
+   Those px are hollow at 0.95 to 0.98 of their places. So on the tip the skin at the corners stands 3 px and 2.5 px further out. That is the whole of its
+   nearer width.
+   Whose that skin is: UNKNOWN. MEASURED (a3.out): both films hold 11,731 skin points; within 40 px of the ends, 150 of 322 and 180 of 327 stand under 0.05 px
+   from a point of the other film, the rest up to 8.01 px apart. Whether my fit's keys or the head's pair moved them is not read. A read by files can tell it.
+   One step of the knob at one end moves that end in and lengthens the dark there by the same px; the mouth stays 156 to 157.5 px (MEASURED, w11 and w13).
+A4 What would bring it at least as near as the tip on both numbers (row at most 0.795, right dark at least 0.108), on a mouth of 157 px:
+   the row at most 124.8 px (5.2 px off) and the right dark at least 17 px (the picture's right end in by 2 px or more).
+   K2 his left alone at 1.07. DRAWN ALREADY (w13): 0.781 and 0.143, both nearer than the tip; rows 3, 4, 6 and 10 stayed green; 8 failed and 8 passed, as the base.
+      What it cost, MEASURED: row 1's dark 33 to 41 px with a run of 17 px at page x 899; row 12's right end 0.626 under its floor 0.637; rows 5 and 9 at the
+      right 0.805 to 0.779 and 0.76; row 6's right 0.614 to 0.535. It is closed NOT MET and stays closed. a2.out reads why the 17 px stand there: the trial's last
+      column is upper teeth at 2 places of 4 and hollow at 2, top to bottom; bcbbbe7c's last column is upper teeth at 4 of 4.
+   K3 his left to about 1.15 (in by 2 px) and his right to about 1.13 (in by 3.2 px). NOT DRAWN. A guess from the two made steps: darks 15.2 and 17 px,
+      0.097 and 0.108, row 124.8 px, 0.795. It moves two numbers of one key; his right has been in no draw.
+   Either way row 13 stays RED: to pass, the right dark needs 20.1 px and the row 121.7 px.
+A5 The rooms at the edge, and why no trial is opened (B6109 (3)):
+   row 10: 6 low points, the bar 6 to 8. Room 0 points. w11 lost one (5) at a step of 4 px; w13 kept 6. I cannot forecast it.
+   row 4: level run 13 px, the bar 14. Room 1 px.
+   row 3: left 0.827, the bar 0.84. Room 0.013.
+   row 13's left dark under K3: 15.2 px, the ceiling 21.5 px. Room 6.3 px.
+   The target itself under K3: room 0 px. The step reckoner's check fails (c97.out, 2316 against 2379).
+   Room is under 2 px at rows 10 and 4 and at the target, and the reckoner's check fails. So K3 is on paper and NOT made. No trial of (a) is opened without your word.
+
+(b) THE COLUMN AT PAGE x 774. MEASURED by files (a2.out), all three films.
+B1 Every px of the outline's column there holds the upper teeth at 2 places of 4 and the hollow at the other 2: y 534 to 542 on bcbbbe7c's film and on w13,
+   y 530 to 541 on the tip's. No skin, no gum, no tongue, no lower teeth at any place.
+B2 So the part that stands there is the outer edge of the last upper tooth at his right, crossing the px down its middle, and the hollow behind it.
+   No tooth covers it whole because the row's end falls at half a px there, on all three films alike.
+B3 The same reads at w13's other end, page x 899: 2 of 4 and 2 of 4, y 533 to 547. bcbbbe7c's and the tip's last column, x 905, is upper teeth at 4 of 4.
+B4 Why the page reads those px dark is the light's and is UNKNOWN by files: a px half tooth and half hollow, the tooth's end painted down (r36.out).
+B5 Forecast against this read: the check met on three, held. The tip's opening 2 to 5 px longer, held (3 and 2.5). w13's right 6 to 8 px longer, held (6.5).
+   Skin in the upper px at x 774: MISSED, none at any place. a3's forecast, under 1 in 10 the same points: MISSED, about half are the same.
+
+(c) WHOSE THE 7 PX ARE (of bcbbbe7c's 33 dark px over the tooth tops, the 7 inside the outline's own column runs).
+C1 By the laid print on w13 (c99.out): 5 px at page x 774 inside the outline's run. w13's left end is bcbbbe7c's left end px for px by files (a2.out).
+   So 5 of the 7 most likely stand at x 774. That is my reckoning; the base's own columns are not printed by the page: UNKNOWN.
+C2 If so, those 5 are the mouth's and not the head's skin: the tooth's edge is my fit's and the hollow is the mouth's piece. No skin stands in that column.
+C3 The other 2 of 7: UNKNOWN. A guess: page x 905, y 533, where files read upper teeth at 3 places and skin at 1.
+C4 To read C1 and C3 on the base itself takes one draw with the four print lines laid, which needs your word (B6118). Not opened.
