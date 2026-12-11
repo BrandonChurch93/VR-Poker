@@ -1,0 +1,7 @@
+c112h.words.txt -- words and forecast before the run of c112h.py. Written 11:12:39 AM MT Dec 11 (clock read). A read at rest of the base film's file alone. No draw, nothing made, no bar.
+WHY: c112g.out (run at 11:11 AM): the grade is whole on all 396 px (forecast N2 missed), the file holds no normal deltas for its shapes, and on row 1's px the file's smoothed normal stands 41 to 66 degrees from the flat one and points down (142 and 145 degrees from up; the middle's 115). The lip line's skin points share their rest place with points of my piece. The question: is the file's normal at those skin points the skin's own, or one bent by the piece's triangles joined at the same place? If bent by the join, the cause may lie in a file of mine; if the skin's own, in the head's.
+FORECAST:
+H1. The lip line holds 80 skin points (b6321b's count).
+H2. On the lip line the file's normal stands nearer the skin triangles' own mean than the joined mean: within 5 degrees of the skin's mean on 60 of 80 points or more.
+H3. The file's normal on the upper lip line's ends points further down than on its middle: its angle with straight up larger by 15 degrees or more in the mean.
+A miss of H2 would say the piece's join bends the lip's normals, and that is my file's side.
