@@ -1,0 +1,129 @@
+B6398 (4), THE SECOND READ, RUN ONCE: WHERE THE TWO NIGHTS OF SEED 2 PART, AND BY WHAT
+Written 12:33:39 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone).
+Every number MEASURED by the run and the script below, MINE, NOT CAST by the first table. Headset: UNKNOWN.
+Read-only: one process, the world alone, nothing built, laid, named, offered or placed; no bar moved, no test changed.
+The forecast was pushed BEFORE the run: b6398.4b.nights-part.forecast.paper.txt at 19fcb444.
+
+THE RUN (MEASURED)
+Tree: 34cd2458c015fe6b85148fad5c8ae075420e8179 detached, 0 changes; the probe untracked beside, taken out after (changes 0, zz 0).
+Probe: /home/user/probes/zz_fanhap.test.ts sha256 cc3a7e3a0efb45540061f4b716d032e65c1996e85885d7d175b94d5c0b233399, unchanged.
+Command, whole: /tmp/probe.sh zz_fanhap /home/user/prints/b6398.4b.fanhap.table.34cd2458.raw.txt ZZ_SEEDS=2 ZZ_OUT=/home/user/prints/b6398.4b.fanhap.table.34cd2458
+  which ran: ZZ_SEEDS=2 ZZ_OUT=/home/user/prints/b6398.4b.fanhap.table.34cd2458 NO_COLOR=1 npx vitest run --project unit tests/zz_fanhap.test.ts
+START 12:32:06 PM (free 4552 MB; disk 10,928 MB free), END 12:32:24 PM, Duration 17.41 s, EXIT 0.
+Seed 2 on this code: 71,632 ticks; 1,009 happenings; sha256 of the list 9dfb3b229ecfb26b990e74b8cd8c24bc64ea10344351babe62022595a5929955.
+The joined code's list (my run of 2:05:00 PM Dec 9 on e08ada24, src = ab14c7dc's): 71,492 ticks; 1,008 happenings; sha256 9d61d5df...
+The compare, no run of the game: python3 /tmp/hapdiff.py /home/user/prints/fanhap.line.e08ada24.s2.txt /home/user/prints/b6398.4b.fanhap.table.34cd2458.s2.txt
+  (hapdiff.py.txt in this branch); its whole print is below.
+
+AGAINST THE FORECAST
+ a. FORECAST certain: 71,632 ticks, EXIT 0.   MEASURED: 71,632; EXIT 0.   HELD.
+ b. FORECAST: 15 to 45 s.   MEASURED: 17.41 s.   HELD.
+ c. FORECAST: 1,000 to 1,016 happenings.   MEASURED: 1,009.   HELD.
+ d. FORECAST: the same line for line up to a first difference at a world tick from 20,273 to 26,244; narrower, from 21,482 to
+    22,653, at or beside Donnie's line F1.33.   MEASURED: the first 276 happenings are the same to the byte (the last at tick
+    21482, pot_ended of hand 3); the 277th differs, at world tick 21485 on BOTH: the joined code says Donnie's F1.33
+    "(laughing so hard he cannot finish the sentence)", this code says Donnie's F1.32 "(a big open laugh)".   HELD, both.
+ e. FORECAST: the game without the lines said is the same game to the end.   MEASURED: 611 happenings on each; the same in
+    kind, seat and content for all 611.   HELD.
+ f. FORECAST: joined tick less table tick 0 before the parting, then +88 at the deal of hand 5 or 6, -52 by tick 66,000 on;
+    more than two changes.   MEASURED: 0 to hand 3's pot_ended; +87 from hand 3's pot_pushed (22653 / 22566); +88 from hand
+    5's pot_pushed (33632 / 33544); -54 from hand 10's pot_pushed (57687 / 57741); -52 from hand 11's (62095 / 62147);
+    -140 from hand 12's (69812 / 69952). Five changes, EVERY one at a pot_pushed.   HELD in kind; my "+88 at the deal of
+    hand 5 or 6" is NOT what was read (it is +87 from hand 3 on and +88 from hand 5's pot on): a miss of a tick and a hand.
+ No red not forecast.
+
+WHAT IS READ (MEASURED)
+ 1. The game is the same game on both codes: every move, card, pot and winner of seed 2, 611 of 611.
+ 2. The first thing that differs in the whole night is WHICH LAUGH Donnie laughs after hand 3's pot ends (tick 21485):
+    F1.33 on the joined code, F1.32 on this code. The next happening (Sal's A7.06 "Kid takes it.") comes at 21960 there and
+    21873 here, 87 ticks apart; the pot is pushed 87 ticks later there.
+ 3. The laughs of the night (lines F1.*), joined / here: 21485 Donnie F1.33 / 21485 Donnie F1.32; 48069 Donnie F1.34 /
+    47981 Donnie F1.34; 57617 Sal F1.05 / 57529 Sal F1.04; 61909 Donnie F1.31 / 61961 Donnie F1.31; none / 69593 Donnie
+    F1.34. Lines said in all: 397 / 398. Said only there: F1.05, F1.33. Said only here: F1.04, F1.32.
+ 4. With print b6398.4.cut36.print.txt (fcce69c9): Sal's cuts are the same to the hundredth of a mm while the nights are
+    the same (11 cuts, to tick 20272); after the laugh the joined night runs 87 to 88 ticks later and the deal that cuts
+    at 31056 there (30968 here) falls on a tick his left hold is already going: 26.53 mm against 12.12 mm, and two cards go
+    60.52 and 60.14 mm.
+
+WHAT IT SAYS, and what it does NOT (my reading)
+ SAYS: the two row files read 2 against 0 because the two codes give Donnie a different laugh at tick 21485 of seed 2, the
+ longer one shifts every later tick of that night, and on the shifted night one deal of Sal's cuts into a moving arm. The
+ game, the table's files (but onmove.ts) and the row files are the same. Nothing of the table's makes the 2; nothing of the
+ table's holds them at 0 either: on this line the 0 stands on which tick the deal falls.
+ DOES NOT SAY: which joined commit changes the laugh (ab14c7dc's own subject is "men CODE: a laugh said in a moment is his
+ last row and counts": a candidate by its subject, STATED, not read; B5178 names it); whether the laugh's choice or its
+ length is by the men's code or by the sound's list (772 against 762 items); how many nights of other seeds have a deal
+ cut into a hold's step of 20 mm or more (seed 2 alone here; the men's builder STATED 35.16 mm on seed 1987 and 28.35 mm
+ on seed 3); anything of the pot trial on the joined code; anything of bar 8.
+
+THE NEXT READ, named, not run, its forecast to be pushed before it: the same two steps (zz_fanhap on seed 2, then hapdiff)
+on a97378a6, ab14c7dc's parent, against ab14c7dc's list: does ab14c7dc itself change the laugh at 21485. About 20 s.
+
+THE COMPARE'S PRINT, whole
+JOINED 1008 happenings, last tick 71492; TABLE 1009 happenings, last tick 71632
+SAME LINE FOR LINE, to the byte: the first 276 happenings (the last same one at tick 21482: pot_ended )
+FROM 4 BEFORE THE FIRST DIFFERENCE, 14 lines of each:
+  [272] JOINED 21320 line_said  Donnie A9.17 "Two pair, baby." why: A9.m03 (The men show their hands: Two pair), set off by hand.shown
+  [272] TABLE  21320 line_said  Donnie A9.17 "Two pair, baby." why: A9.m03 (The men show their hands: Two pair), set off by hand.shown
+  [273] JOINED 21379 hand_shown You
+  [273] TABLE  21379 hand_shown You
+  [274] JOINED 21411 line_said  Sal A8.03 "Pair for the new guy." why: A8.m02 (Sal reads your hand: Pair), set off by hand.shown
+  [274] TABLE  21411 line_said  Sal A8.03 "Pair for the new guy." why: A8.m02 (Sal reads your hand: Pair), set off by hand.shown
+  [275] JOINED 21482 pot_ended 
+  [275] TABLE  21482 pot_ended 
+  [276] JOINED 21485 line_said  Donnie F1.33 "(laughing so hard he cannot finish the sentence)" why: asked for by the address or the review menu, outside the game's own rules
+  [276] TABLE  21485 line_said  Donnie F1.32 "(a big open laugh)" why: asked for by the address or the review menu, outside the game's own rules
+  [277] JOINED 21960 line_said  Sal A7.06 "Kid takes it." why: A7.m02 (Showdown: Donnie wins, at the showdown or when everybody folds to him), set off by pot.end
+  [277] TABLE  21873 line_said  Sal A7.06 "Kid takes it." why: A7.m02 (Showdown: Donnie wins, at the showdown or when everybody folds to him), set off by pot.end
+  [278] JOINED 22023 line_said  Donnie A10.22 "Vince, I can pay you back! Next week." why: A10.m02 (Winning and losing: Wins a big pot), set off by pot.end
+  [278] TABLE  21936 line_said  Donnie A10.22 "Vince, I can pay you back! Next week." why: A10.m02 (Winning and losing: Wins a big pot), set off by pot.end
+  [279] JOINED 22218 line_said  Vince A10.22a "Now is good." why: A10.m02 (Winning and losing: Wins a big pot), set off by pot.end
+  [279] TABLE  22131 line_said  Vince A10.22a "Now is good." why: A10.m02 (Winning and losing: Wins a big pot), set off by pot.end
+  [280] JOINED 22283 line_said  Sal A10.34 "Damn it!" why: A10.m05 (Winning and losing: Loses a big pot), set off by pot.end
+  [280] TABLE  22196 line_said  Sal A10.34 "Damn it!" why: A10.m05 (Winning and losing: Loses a big pot), set off by pot.end
+  [281] JOINED 22326 line_said  Sal B3.05 "Ohh, that one stung. I felt it from here." why: B3.m02 (You lose: A big pot), set off by pot.end
+  [281] TABLE  22239 line_said  Sal B3.05 "Ohh, that one stung. I felt it from here." why: B3.m02 (You lose: A big pot), set off by pot.end
+  [282] JOINED 22653 pot_pushed 
+  [282] TABLE  22566 pot_pushed 
+  [283] JOINED 22698 line_said  Vince B3.07 "Should have folded." why: B3.m02 (You lose: A big pot), set off by pot.end
+  [283] TABLE  22611 line_said  Vince B3.07 "Should have folded." why: B3.m02 (You lose: A big pot), set off by pot.end
+  [284] JOINED 22773 tell_stops 
+  [284] TABLE  22686 tell_stops 
+  [285] JOINED 22773 hand_ended 
+  [285] TABLE  22686 hand_ended 
+THE GAME'S HAPPENINGS WITHOUT THE LINES SAID AND WITHOUT TICKS: joined 611, table 611; the same in kind, seat and content for the first 611
+JOINED TICK LESS TABLE TICK over those 611: it changes 5 times; each change (index, joined tick, table tick, difference, what):
+  (0, 1, 1, 0, 'night_started  {"hand": 0, "kind": "night_started", "lastNig')
+  (159, 22653, 22566, 87, 'pot_pushed  {"hand": 3, "kind": "pot_pushed", "to": ["Donnie')
+  (261, 33632, 33544, 88, 'pot_pushed  {"hand": 5, "kind": "pot_pushed", "to": ["Vince"')
+  (505, 57687, 57741, -54, 'pot_pushed  {"hand": 10, "kind": "pot_pushed", "to": ["Sal"]')
+  (547, 62095, 62147, -52, 'pot_pushed  {"hand": 11, "kind": "pot_pushed", "to": ["Donni')
+  (603, 69812, 69952, -140, 'pot_pushed  {"hand": 12, "kind": "pot_pushed", "to": ["Donni')
+LINES SAID: joined 397, table 398; the same line ids in order for the first 117; then JOINED (21485, 'F1.33', 'Donnie') | TABLE (21485, 'F1.32', 'Donnie')
+LINE IDS SAID ONLY ON JOINED (2): ['F1.05', 'F1.33']
+LINE IDS SAID ONLY ON TABLE (2): ['F1.04', 'F1.32']
+
+THE RUN'S RAW PRINT, whole
+HEAD 34cd2458c015fe6b85148fad5c8ae075420e8179 changes 0 (the probe tests/zz_fanhap.test.ts untracked beside)
+PROBE /home/user/probes/zz_fanhap.test.ts sha256 cc3a7e3a0efb45540061f4b716d032e65c1996e85885d7d175b94d5c0b233399
+COMMAND ZZ_SEEDS=2 ZZ_OUT=/home/user/prints/b6398.4b.fanhap.table.34cd2458 NO_COLOR=1 npx vitest run --project unit tests/zz_fanhap.test.ts   (by /tmp/probe.sh zz_fanhap /home/user/prints/b6398.4b.fanhap.table.34cd2458.raw.txt ZZ_SEEDS=2 ZZ_OUT=/home/user/prints/b6398.4b.fanhap.table.34cd2458)
+START 12:32:06 PM free 4552 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_fanhap.test.ts > zz_fanhap > seed 2: the night's ticks and the tick of every happening
+FANHAP seed 2: 71632 ticks in the night, the last tick 71632; 1009 happenings, sha256 of the list 9dfb3b229ecfb26b990e74b8cd8c24bc64ea10344351babe62022595a5929955; ticks with a card on a way 2314, card-ticks on a way 12388; the list at /home/user/prints/b6398.4b.fanhap.table.34cd2458.s2.txt
+
+ ✓ |unit| tests/zz_fanhap.test.ts (1 test) 14866ms
+     ✓ seed 2: the night's ticks and the tick of every happening  14864ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:32:07
+   Duration  17.41s (transform 1.80s, setup 0ms, import 2.28s, tests 14.87s, environment 0ms)
+
+EXIT 0
+END 12:32:24 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PROBE DONE
