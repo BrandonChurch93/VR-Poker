@@ -1,0 +1,10 @@
+BEGIN long 1:26:05 AM on 1c770e9fca98fc073f0c42b48134d96c3f0d29a9, branch scratch/men_builder-b6092-mend, git status 0 lines
+DISK before men.cutclock: 1892 MB 1:26:05 AM
+men.cutclock END 1:27:26 AM:  Tests 9 passed (9); EXIT 0
+DISK before men.sipcuts: 1891 MB 1:27:26 AM
+men.sipcuts END 1:31:23 AM:  Tests 42 passed (42); EXIT 0
+DISK before men.emptyhold: 1892 MB 1:31:23 AM
+men.emptyhold END 1:35:20 AM:  Tests 73 passed (73); EXIT 0
+DISK before men.moneyfar: 1892 MB 1:35:20 AM
+men.moneyfar END 1:36:33 AM:  Tests 31 passed | 2 expected fail (33); EXIT 0
+END long 1:36:33 AM, disk 1892 MB, lowest sampled 1877 MB, git status 0 lines, HEAD 1c770e9fca98fc073f0c42b48134d96c3f0d29a9
