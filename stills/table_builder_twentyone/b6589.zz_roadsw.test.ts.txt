@@ -1,0 +1,293 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { FACE_AWAY_DEGREES, FACE_BACK_DEGREES, SEAT_HEAD_PLACES, faceToSeat } from "../src/scenes/men/holds";
+import { readTheList } from "../src/sound/testing/listread";
+import { FAN_WAY_TICKS, SHOW_TURN_TICKS, rowCardPose, showTurnPose, wayFromOf, wayShareOf } from "../src/scenes/table/cards";
+import { kindOf, qTurn } from "../src/scenes/table/kinds";
+import { eyesOf } from "../src/scenes/table/layout";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+const SEED = 2;
+/** B528: no thing goes further than this in a tick, metres. */
+const STEP_MOST_M = 0.06;
+/**
+ * A card's way between row and hand takes no step of its own on a tick his hold goes further than this,
+ * metres (cards.ts, `stepFanWays`: the way stands on the tick his body steps). MEASURED Dec 5, 2026, the
+ * list-read night of seed 2: 9,198 ticks of a card on such a way, the way stood on 2,475, and on the ticks
+ * it went on his hold went 0.0 mm at the most.
+ */
+const HOLD_STILL_M = 0.005;
+/** No step of the table's own is this long, metres (the lead's bar for the largest step of all is 0.1: B785, 4). */
+const TABLE_LARGEST_UNDER_M = 0.08;
+/**
+ * What is asked (the lead's B832 (3), Dec 5, 2026): 0 steps over 60 mm. It stood at 1 as a holding line for
+ * Sal's 60.2 mm at tick 46164 (card.51, "dealer draws") until the cards on their way down kept their place in
+ * the fan they were laid from; MEASURED after that: 0, the largest 57.6 mm.
+ */
+const TABLE_OVER_MOST = 0;
+/** The lead's B1037 (2), Dec 5, 2026: no card on a way to or from a man's hand turns more than this in one tick, degrees. */
+const TURN_MOST_DEGREES = 30;
+/** A card that stands has its middle this near the man's left hold, at the most (tests/join.oneglass.walk.ts). */
+const IN_HAND_M = 0.15;
+/** The same for a card on its way between row and hand (the lead's B1066 (2): a changed claim, see the head of this file). */
+const ON_WAY_M = 0.25;
+/** The men whose turn on a way is held: every man since the show's commit (see the head of this file). */
+const TURN_HELD: readonly Man[] = MEN;
+/** Steps of a card that left a hand on a path, read in the night at the least, by man (MEASURED seed 2: 873, 818, 738). */
+const RIDE_STEPS_LEAST = 300;
+
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  const cards = every! as THREE.InstancedMesh;
+  return {
+    cards,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+import { salFanUp as zzSalFanUp, fanUpOf as zzFanUpOf, spotOf as zzSpotOf } from "../src/scenes/table/cards";
+import { sliceThen as zzSliceThen } from "../src/scenes/table/draw";
+import { heldBy as zzHeldBy } from "../src/scenes/men/holds";
+// PROBE, never committed (taken out again): ROAD W AS BUILT ON THE SCRATCH (the lead's B6589 (4)(a) and (d)).
+// (a) At every cut of my roads print (zz_roads: Sal's action begins on T and what he plays starts his fan down
+//     from whole), Sal's left hold of T - 1 is posed by the READER'S OWN sliceThen (draw.ts) on T's slice, with
+//     the look before as his own system WROTE it, and set against the hold as DRAWN on T - 1. Beside it: W as my
+//     roads print made it (the nine fields taken from a copy of the world of T - 1), and whether the nine written
+//     fields are the nine of that copy.
+// (d) Every hold of a tick gone by that the drawer asks for (holdLThen's two callers: a card that left a hand on a
+//     path, wayFromOf(t).at; a card laid on its way down, data.fanAt), for the three men: how many looks of the
+//     man began inside the way (after the tick it left, up to the last tick it is asked), and how far the hold
+//     posed by sliceThen stands from the hold as DRAWN on the tick it left, mm.
+describe("zz roads w", () => {
+  it("the written look before, at the cuts and on every way", async () => {
+    const read = await readTheList();
+    console.log(`ZZW LINES TIMED: ${read.said}`);
+    const SEEDN = Number(process.env.ZZ_SEED ?? 2);
+    const scene = await sceneOf();
+    try {
+      type Body = { drawAt(world: unknown, tick: number): unknown; body: { holds: { L: THREE.Object3D } } };
+      const bodies: Record<Man, Body> = {
+        Sal: builtSalState().man as unknown as Body,
+        Vince: zzHeldBy("Vince")!.man as unknown as Body,
+        Donnie: zzHeldBy("Donnie")!.man as unknown as Body,
+      };
+      const v = new THREE.Vector3();
+      const standing = (name: Man): [number, number, number] => {
+        bodies[name].body.holds.L.updateWorldMatrix(true, false);
+        bodies[name].body.holds.L.getWorldPosition(v);
+        return [v.x, v.y, v.z];
+      };
+      const holdAt = (name: Man, world: unknown, tick: number): [number, number, number] => {
+        bodies[name].drawAt(world, tick);
+        return standing(name);
+      };
+      const far = (p: number[], q: number[]) => Math.hypot(p[0]! - q[0]!, p[1]! - q[1]!, p[2]! - q[2]!) * 1000;
+      type Slice = Record<string, unknown> & { action: string; variant: number; actionSince: number; lookSince: number; lookBefore?: Record<string, unknown> | null };
+      const LOOK = ["lookAt", "lookPoint", "lookFromPoint", "lookFromEyes", "lookFromShoulders", "lookFromStand", "lookSince", "lookUntil", "lookVariant"] as const;
+      const night = startNight({ preset: "night.first", seed: SEEDN, mode: "capture", autoplay: true });
+      const world = night.engine.world;
+      const lines: string[] = [];
+      // (a)
+      let cuts = 0;
+      let lookOnCut = 0;
+      let nineSame = 0;
+      let nineOff = 0;
+      let wrMost = 0;
+      let wrOver = 0;
+      let wcMost = 0;
+      let wcOver = 0;
+      let noBefore = 0;
+      let playWas = zzSalFanUp(world.men.Sal as never, world.tick);
+      let wholeWas = false;
+      let copyWas: string | null = null;
+      let drawnWas: [number, number, number] = [0, 0, 0];
+      const fanWhole = (): boolean => {
+        const fan = world.things.list.filter((t) => t && t.kind === "card" && t.data?.seat === "Sal" && t.data?.spot === "fan" && t.where !== "away");
+        return fan.length > 0 && fan.every((t) => typeof t.data.fanUp !== "number");
+      };
+      // (d)
+      const looks: Record<Man, number[]> = { Sal: [], Vince: [], Donnie: [] };
+      const lookWas: Record<Man, number> = { Sal: -1, Vince: -1, Donnie: -1 };
+      const drawnAt = new Map<string, [number, number, number]>();
+      type Ask = { name: Man; at: number; kind: Set<string>; cards: Set<string>; last: number; inside: number; mostBy: [number, number, number]; key: string; d: number; measured: boolean; overAt: number };
+      const asks = new Map<string, Ask>();
+      let keyChanges = 0;
+      while (!world.game.over && world.tick < 200000) {
+        copyWas = wholeWas && (world.tick + 1) % 4 === 0 ? JSON.stringify(world) : null;
+        if (copyWas) {
+          scene.draw(world, SEEDN);
+          drawnWas = standing("Sal");
+        }
+        night.engine.step(1);
+        const T = world.tick;
+        for (const name of MEN) {
+          const since = (world.men[name] as unknown as Slice).lookSince;
+          if (since !== lookWas[name]) {
+            if (lookWas[name] !== -1) looks[name].push(since);
+            lookWas[name] = since;
+          }
+        }
+        const sal = world.men.Sal as unknown as Slice;
+        const play = zzSalFanUp(sal as never, T);
+        // (d) the ways that begin on this tick: the holds as drawn on it.
+        let begins = false;
+        const asked: { name: Man; at: number; kind: string; id: string }[] = [];
+        for (const t of world.things.list) {
+          if (!t || t.kind !== "card" || t.where === "away") continue;
+          const from = wayFromOf(t);
+          if (from && from.at === T) begins = true;
+          if (typeof t.data?.fanAt === "number" && t.data.fanAt === T) begins = true;
+          if (from && (MEN as readonly string[]).includes(from.seat) && from.at !== null && from.at < T && !drawnOnMove(world, t, T)?.hidden) asked.push({ name: from.seat as Man, at: from.at, kind: "path", id: t.id });
+          const seat = t.data?.seat as string;
+          if ((MEN as readonly string[]).includes(seat) && zzSpotOf(t) === "row" && !t.data.path && t.heldBy === null) {
+            const up = zzFanUpOf(t);
+            if (up > 0 && up < 1 && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1 && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < T)
+              asked.push({ name: seat as Man, at: t.data.fanAt, kind: "down", id: t.id });
+          }
+        }
+        if (begins) {
+          scene.draw(world, SEEDN);
+          for (const name of MEN) drawnAt.set(`${name}|${T}`, standing(name));
+        }
+        for (const a of asked) {
+          const k = `${a.name}|${a.at}`;
+          let ask = asks.get(k);
+          if (!ask) asks.set(k, (ask = { name: a.name, at: a.at, kind: new Set(), cards: new Set(), last: T, inside: 0, mostBy: [0, 0, 0], key: "", d: 0, measured: drawnAt.has(k), overAt: -1 }));
+          ask.kind.add(a.kind);
+          ask.cards.add(a.id);
+          ask.last = T;
+          ask.inside = looks[a.name].filter((l) => l > a.at && l <= T).length;
+          if (!ask.measured) continue;
+          const now = world.men[a.name] as unknown as Slice;
+          const slice = zzSliceThen(now, a.at) as unknown as Slice;
+          const key = `${slice.action}.${slice.variant}.${slice.actionSince}.${String(slice.actionUntil)}|${String(slice.lookAt)}.${slice.lookSince}.${String(slice.lookUntil)}.${String(slice.lookVariant)}|${JSON.stringify(slice.befores ?? slice.before ?? null)}`;
+          if (key !== ask.key) {
+            ask.key = key;
+            keyChanges += 1;
+            ask.d = far(holdAt(a.name, { ...world, men: { ...world.men, [a.name]: slice } }, a.at), drawnAt.get(k)!);
+          }
+          const cls = Math.min(2, ask.inside);
+          if (ask.d > ask.mostBy[cls]!) {
+            ask.mostBy[cls] = ask.d;
+            if (cls === 2) ask.overAt = T;
+          }
+        }
+        // (a) the cuts of the roads print.
+        if (sal.actionSince === T && play < 1 && playWas >= 1 && wholeWas && copyWas) {
+          const wb = JSON.parse(copyWas) as { men: { Sal: Slice } };
+          const looked = T - 1 < sal.lookSince;
+          const written = zzSliceThen(sal, T - 1) as unknown as Slice;
+          const copied: Slice = { ...(zzSliceThen({ ...sal, lookBefore: null }, T - 1) as unknown as Slice) };
+          if (looked) for (const k of LOOK) copied[k] = wb.men.Sal[k];
+          const dWr = far(holdAt("Sal", { ...world, men: { ...world.men, Sal: written } }, T - 1), drawnWas);
+          const dWc = far(holdAt("Sal", { ...world, men: { ...world.men, Sal: copied } }, T - 1), drawnWas);
+          cuts += 1;
+          let nine = "no look begins on the cut";
+          if (looked) {
+            lookOnCut += 1;
+            if (!sal.lookBefore) {
+              noBefore += 1;
+              nine = "NO lookBefore WRITTEN";
+            } else {
+              const off = LOOK.filter((k) => JSON.stringify(sal.lookBefore![k]) !== JSON.stringify(wb.men.Sal[k]));
+              if (off.length === 0) nineSame += 1;
+              else nineOff += 1;
+              nine = off.length === 0 ? "the nine written are the nine of T - 1" : `WRITTEN DIFFERS FROM T - 1 IN ${off.map((k) => `${k} (written ${JSON.stringify(sal.lookBefore![k])}, T - 1 ${JSON.stringify(wb.men.Sal[k])})`).join("; ")}`;
+            }
+          }
+          wrMost = Math.max(wrMost, dWr);
+          wcMost = Math.max(wcMost, dWc);
+          if (dWr > 0.01) wrOver += 1;
+          if (dWc > 0.01) wcOver += 1;
+          lines.push(`ZZW CUT ${T} "${sal.action}".${sal.variant}: look ${looked ? `begins on the cut` : `since ${sal.lookSince}`}; from the drawn hold of T - 1: the reader on the WRITTEN field ${dWr.toFixed(3)} mm, on the nine of the copy of T - 1 ${dWc.toFixed(3)} mm; ${nine}`);
+        }
+        playWas = play;
+        wholeWas = fanWhole();
+      }
+      const all = `ZZW ALL (a) seed ${SEEDN}, ${world.tick} ticks, ${cuts} cuts (his look begins on the cut at ${lookOnCut}): the reader on the WRITTEN field: farthest ${wrMost.toFixed(3)} mm, ${wrOver} cuts over 0.01 mm; on the nine of the copy of T - 1: farthest ${wcMost.toFixed(3)} mm, ${wcOver} cuts over 0.01 mm; the nine written are the nine of T - 1 at ${nineSame} of ${lookOnCut}, differ at ${nineOff}, no lookBefore at ${noBefore}`;
+      lines.push(all);
+      const list = [...asks.values()];
+      for (const a of list.filter((x) => x.inside >= 2).sort((p, q) => p.at - q.at))
+        lines.push(`ZZW WAY2 ${a.name} left ${a.at}, asked to ${a.last} (${a.last - a.at} ticks), ${[...a.kind].join("+")}, ${a.cards.size} cards (${[...a.cards].join(" ")}): ${a.inside} looks begun inside (${looks[a.name].filter((l) => l > a.at && l <= a.last).join(", ")}); posed from drawn: ${a.measured ? `with 0 looks inside ${a.mostBy[0].toFixed(3)} mm, with 1 ${a.mostBy[1].toFixed(3)} mm, with 2 or more ${a.mostBy[2].toFixed(3)} mm (farthest first at ${a.overAt})` : "NOT MEASURED (its first tick was gone when first seen)"}`);
+      for (const name of MEN) {
+        const mine = list.filter((x) => x.name === name);
+        const by = (n: number) => mine.filter((x) => Math.min(2, x.inside) === n);
+        const most = (rows: Ask[], c: number) => rows.filter((x) => x.measured).reduce((m, x) => Math.max(m, x.mostBy[c]!), 0);
+        const over = (rows: Ask[], c: number) => rows.filter((x) => x.measured && x.mostBy[c]! > 0.01).length;
+        const cardWays = (rows: Ask[]) => rows.reduce((n, x) => n + x.cards.size, 0);
+        lines.push(
+          `ZZW WAYS (d) seed ${SEEDN} ${name}: ${looks[name].length} looks begun in the night; holds of a tick gone by asked: ${mine.length} (card ways ${cardWays(mine)}; on a path ${mine.filter((x) => x.kind.has("path")).length}, going down ${mine.filter((x) => x.kind.has("down")).length}; not measured ${mine.filter((x) => !x.measured).length}); longest ${mine.reduce((m, x) => Math.max(m, x.last - x.at), 0)} ticks; ` +
+            `with 0 looks begun inside: ${by(0).length} holds (${cardWays(by(0))} card ways), posed from drawn farthest ${most(by(0), 0).toFixed(3)} mm, over 0.01 mm ${over(by(0), 0)}; ` +
+            `with 1: ${by(1).length} holds (${cardWays(by(1))} card ways), farthest while 0 inside ${most(by(1), 0).toFixed(3)} mm, while 1 inside ${most(by(1), 1).toFixed(3)} mm, over 0.01 mm while 1 inside ${over(by(1), 1)}; ` +
+            `with 2 or more: ${by(2).length} holds (${cardWays(by(2))} card ways), farthest while 0 inside ${most(by(2), 0).toFixed(3)} mm, while 1 inside ${most(by(2), 1).toFixed(3)} mm, while 2 or more inside ${most(by(2), 2).toFixed(3)} mm, over 0.01 mm while 2 or more inside ${over(by(2), 2)}`,
+        );
+      }
+      lines.push(`ZZW POSES: ${keyChanges} holds posed by the probe for (d); stack ways: none is asked by the drawer (holdLThen's two callers are cards)`);
+      for (const l of lines) console.log(l);
+      (await import("node:fs")).writeFileSync(process.env.ZZ_OUT ?? "/tmp/zz_roadsw.txt", lines.join("\n") + "\n");
+    } finally {
+      scene.dispose();
+    }
+  }, 1500000);
+});
