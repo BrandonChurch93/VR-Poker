@@ -365,3 +365,27 @@ FORECAST:
    read it as the file's until a reader stable under ties has read it.
 5. Step 3: px where a moved triangle is drawn outside b4's px box: more than 0 at both angles (no bar; it says only where a
    px over 8 could be; the px over 8 need a still of a file).
+
+## 6:48 AM MT, Dec 11: job 1253 read (192 s; disk 2,710 MB before and after; 1 MB on /dev/shm): s2 AS A FILE WOULD HOLD IT IS RED ON BAR 4, by a hair
+REDS AND MISSES FIRST (rough_brows_s2_other_bars_in_memory.job_1253.json):
+1. BAR 4, RED BY VALUE: as float32 holds the moves ONE row's move reads 3.000000492 mm; the bar is "greatest move not over
+   3.00 mm"; over by 0.0000005 mm. Not foretold either way (said so before the job). The tool's own line prints "bars red []"
+   for the float32 moves because its beside() reads the move rounded to four places (3.0000): I read the bar by the unrounded
+   number: RED. By B5792 (1) nothing is built on a rule whose count is red: s2 as worded is NOT a rule to build.
+   (In float64 the move is 3.0 at the cap; the same hair is why jobs 1232 and 1233 held shares to 2.99.)
+2. FORECAST LINE 4 MISSED IN ITS WORDS: I wrote "values that differ outside the brows 0"; the tool prints 2 and 2. They are
+   the two lines of each reader's list of parts by greatest first, where the brows change rank (with earHisLeft; with lips).
+   No value of any other part differs, by either reader. The page of job 1083 says the same of rule N ("the brows' rank"); I
+   did not read it before I wrote the line.
+HELD: line 1 (step 1 prints s2 as job 1251). Line 2 (34 rows whose z differs; 0 x or y; 0 least or greatest of the list).
+Line 3 (as float32 EVERY count is step 1's: the seat px, the cells, the turned triangles, bar 1's further counts; places
+whose rows hold unlike z 0). Line 5 (px where a moved triangle is drawn outside b4's px box: 367 at 26.3; 1,462 at 13.3; of
+7,996 and 31,526).
+MEASURED, bar 5's own part, standing; s2: his seen points to our triangles in the brows over 3 mm 3,938; 1,862; over 1 mm
+9,217; 7,611; greatest 6.24; 4.84 mm; our points to his nearest point, greatest 0.89; 0.75 mm, median 0.05; 0.12 mm.
+(That reader has the ties weakness of B6221 (1); these are read by its rule.)
+WHERE s2 STANDS: met by count on bars 1, 2, 3, 6's counted lines, the line over 1 mm and bar 5; RED on bar 4 by 0.0000005 mm
+as float32; bar 7 and the px over 8 unread; three points past his front; fitted to its own line. NOT built; not offered.
+The cheapest step that could cure bar 4 is the same rule with every move held to 2.99 mm (as jobs 1232, 1233): that is
+another rule and another count (about 270 s for the place tool and this tool; 0 MB on /). I said before job 1251 that I
+count no further rule on the rough brows; I keep to it until the lead says otherwise. The brows stay NOT MET by name.

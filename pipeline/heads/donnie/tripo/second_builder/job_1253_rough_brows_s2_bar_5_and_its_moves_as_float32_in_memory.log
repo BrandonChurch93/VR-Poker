@@ -1,0 +1,10 @@
+start 6:43:46 AM free 2710 MB rough 0ede6f9a his 0e612e02
+exit 0 6:46:58 AM free 2710 MB; /dev/shm scratch 1 MB
+STEP 1 rule s2 from the place tool in memory: rows moved 34 greatest 3.0 bars red [] line cells over [] line {"26.3": {"browHisLeft": 1694, "browHisRight": 1171}, "13.3": {"browHisLeft": 6723, "browHisRight": 4581}} bar 3 [705, 409]
+STEP 2 bar 4 by sums: {"pointsWhoseZDiffersFromRest": 34, "pointsWhoseXOrYDiffer": 0, "pointsOfTheDraw": 6677, "trianglesOfTheDraw": 11891, "greatestMoveAsFloat32Mm": 3.0, "listsLeastAndGreatestNow": {"min": [-0.1271541863679886, -0.22003783285617828, -0.25664
+STEP 2b as float32 holds the moves: greatest unrounded 3.000000492 mm; rows over 3 mm 1
+SUMMARY s2 as float32 | line 26.3 L,R; 13.3 L,R: 1694, 1171; 6723, 4581 | minus standing -56, -48; -66, -190 | bar 3 705, 409 | bar 2 0, 0 | bar 6 his nearer over 3 at 26.3 525, 402; ours nearer over 3 at 26.3 0, 0; at 13.3 0, 0 | greatest 3.0000 | bars red []
+STEP 3 seat o2S.film.open.png.record.json 26.3 {"pxBox": [680, 330, 925, 385], "pxWhereAMovedTriangleIsOurFrontBefore": 7974, "after": 7985, "beforeOrAfter": 7996, "insideTheBox": 7629, "outsideTheBox": 367, "thosePxOwnBox": [688, 316, 918, 380], "outsideAt": 
+STEP 3 seat o2S.film.open.13.png.record.json 13.3 {"pxBox": [562, 210, 1046, 320], "pxWhereAMovedTriangleIsOurFrontBefore": 31485, "after": 31486, "beforeOrAfter": 31526, "insideTheBox": 30064, "outsideTheBox": 1462, "thosePxOwnBox": [577, 181, 1038, 310], "ou
+STEP 4 bar 5 hisSeenPointsToOurTriangles : moved rows handed 1 time(s); values read 154 ; differ 14 ; by part {"brows": 12, "not of a part": 2} ; outside the brows 2
+STEP 4 bar 5 ourPointsToHisNearestPoint : moved rows handed 2 time(s); values read 123 ; differ 11 ; by part {"brows": 9, "not of a part": 2} ; outside the brows 2

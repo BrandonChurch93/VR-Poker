@@ -1,0 +1,633 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/brows_a_rule_by_places_other_bars_in_memory.py",
+ "base": "N:1.0",
+ "capMm": 3.0,
+ "rule": "s2=2217:0,2124:0,2180:0,1971:0,2078:0,2013:0,2179:0,2164:0,2113:0,2317:0,2075:0,2112:0,2121:0,2120:2,2122:2,2074:2",
+ "says": "Dec 11, job 1253: rule s2 of job 1251 on the standing rough 0ede6f9a in memory: as float32 holds its moves, bar 5 by the two sent by-part readers, the px where a moved triangle is drawn; no head file written; no build; no bar moved",
+ "checkout": {
+  "commit": "e40a3e4c0db2dcee9a619c306d2e1632f6eca832",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1",
+   "pxBox": "680,330,925,385"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c",
+   "pxBox": "562,210,1046,320"
+  }
+ ],
+ "theRuleFromThePlaceToolInMemoryFloat64": {
+  "factors": {
+   "2217": 0.0,
+   "2124": 0.0,
+   "2180": 0.0,
+   "1971": 0.0,
+   "2078": 0.0,
+   "2013": 0.0,
+   "2179": 0.0,
+   "2164": 0.0,
+   "2113": 0.0,
+   "2317": 0.0,
+   "2075": 0.0,
+   "2112": 0.0,
+   "2121": 0.0,
+   "2120": 2.0,
+   "2122": 2.0,
+   "2074": 2.0
+  },
+  "pointsMoved": 34,
+  "pointsMovedOutsideTheBrowsBoxes": 0,
+  "greatestMoveMm": 3.0,
+  "meanMoveMm": 1.035,
+  "pointsWhoseMoveHeldMadeSmallerThanBaseTimesFactor": 0,
+  "turnedOverInTheSevenStates": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "bar1More": {
+   "trianglesWithAMovedCorner": 102,
+   "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+   "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+   "placesWhosePointsTakeUnlikeMoves": 0,
+   "againstTheMeanOfTheirPointsNormalsPerState": {
+    "rest": {
+     "before": 0,
+     "after": 0
+    },
+    "browDownLeft at 1": {
+     "before": 0,
+     "after": 0
+    },
+    "browDownRight at 1": {
+     "before": 0,
+     "after": 0
+    },
+    "browInnerUp at 1": {
+     "before": 0,
+     "after": 0
+    },
+    "browOuterUpLeft at 1": {
+     "before": 1,
+     "after": 1
+    },
+    "browOuterUpRight at 1": {
+     "before": 2,
+     "after": 2
+    },
+    "the laugh's peak": {
+     "before": 1,
+     "after": 1
+    }
+   }
+  },
+  "fromTheFrontCells": {
+   "browHisLeft": {
+    "hisBeforeOursOver1mm": 1586,
+    "hisBeforeOursOver3mm": 705,
+    "oursBeforeHisOver1mm": 671,
+    "oursBeforeHisOver3mm": 0
+   },
+   "browHisRight": {
+    "hisBeforeOursOver1mm": 1494,
+    "hisBeforeOursOver3mm": 409,
+    "oursBeforeHisOver1mm": 300,
+    "oursBeforeHisOver3mm": 0
+   }
+  },
+  "fromTheSeatPx": {
+   "26.3": {
+    "browHisLeft": {
+     "hisNearerOver1mm": 1194,
+     "hisNearerOver3mm": 525,
+     "oursNearerOver1mm": 500,
+     "oursNearerOver3mm": 0
+    },
+    "browHisRight": {
+     "hisNearerOver1mm": 953,
+     "hisNearerOver3mm": 402,
+     "oursNearerOver1mm": 218,
+     "oursNearerOver3mm": 0
+    }
+   },
+   "13.3": {
+    "browHisLeft": {
+     "hisNearerOver1mm": 4736,
+     "hisNearerOver3mm": 2122,
+     "oursNearerOver1mm": 1987,
+     "oursNearerOver3mm": 0
+    },
+    "browHisRight": {
+     "hisNearerOver1mm": 3689,
+     "hisNearerOver3mm": 1541,
+     "oursNearerOver1mm": 892,
+     "oursNearerOver3mm": 0
+    }
+   }
+  },
+  "theLinePxOver1mmEitherWay": {
+   "26.3": {
+    "browHisLeft": 1694,
+    "browHisRight": 1171
+   },
+   "13.3": {
+    "browHisLeft": 6723,
+    "browHisRight": 4581
+   }
+  },
+  "barsRedByTheCount": [],
+  "theLineCellsOverStanding": [],
+  "theLineMinusStanding": {
+   "26.3": {
+    "browHisLeft": -56,
+    "browHisRight": -48
+   },
+   "13.3": {
+    "browHisLeft": -66,
+    "browHisRight": -190
+   }
+  },
+  "meetsTheLineAndNoBarRedByTheCount": true
+ },
+ "theRuleAsFloat32HoldsItsMoves": {
+  "factors": {
+   "2217": 0.0,
+   "2124": 0.0,
+   "2180": 0.0,
+   "1971": 0.0,
+   "2078": 0.0,
+   "2013": 0.0,
+   "2179": 0.0,
+   "2164": 0.0,
+   "2113": 0.0,
+   "2317": 0.0,
+   "2075": 0.0,
+   "2112": 0.0,
+   "2121": 0.0,
+   "2120": 2.0,
+   "2122": 2.0,
+   "2074": 2.0
+  },
+  "pointsMoved": 34,
+  "pointsMovedOutsideTheBrowsBoxes": 0,
+  "greatestMoveMm": 3.0,
+  "turnedOverInTheSevenStates": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "bar1More": {
+   "trianglesWithAMovedCorner": 102,
+   "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+   "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+   "placesWhosePointsTakeUnlikeMoves": 0,
+   "againstTheMeanOfTheirPointsNormalsPerState": {
+    "rest": {
+     "before": 0,
+     "after": 0
+    },
+    "browDownLeft at 1": {
+     "before": 0,
+     "after": 0
+    },
+    "browDownRight at 1": {
+     "before": 0,
+     "after": 0
+    },
+    "browInnerUp at 1": {
+     "before": 0,
+     "after": 0
+    },
+    "browOuterUpLeft at 1": {
+     "before": 1,
+     "after": 1
+    },
+    "browOuterUpRight at 1": {
+     "before": 2,
+     "after": 2
+    },
+    "the laugh's peak": {
+     "before": 1,
+     "after": 1
+    }
+   }
+  },
+  "fromTheFrontCells": {
+   "browHisLeft": {
+    "hisBeforeOursOver1mm": 1586,
+    "hisBeforeOursOver3mm": 705,
+    "oursBeforeHisOver1mm": 671,
+    "oursBeforeHisOver3mm": 0
+   },
+   "browHisRight": {
+    "hisBeforeOursOver1mm": 1494,
+    "hisBeforeOursOver3mm": 409,
+    "oursBeforeHisOver1mm": 300,
+    "oursBeforeHisOver3mm": 0
+   }
+  },
+  "fromTheSeatPx": {
+   "26.3": {
+    "browHisLeft": {
+     "hisNearerOver1mm": 1194,
+     "hisNearerOver3mm": 525,
+     "oursNearerOver1mm": 500,
+     "oursNearerOver3mm": 0
+    },
+    "browHisRight": {
+     "hisNearerOver1mm": 953,
+     "hisNearerOver3mm": 402,
+     "oursNearerOver1mm": 218,
+     "oursNearerOver3mm": 0
+    }
+   },
+   "13.3": {
+    "browHisLeft": {
+     "hisNearerOver1mm": 4736,
+     "hisNearerOver3mm": 2122,
+     "oursNearerOver1mm": 1987,
+     "oursNearerOver3mm": 0
+    },
+    "browHisRight": {
+     "hisNearerOver1mm": 3689,
+     "hisNearerOver3mm": 1541,
+     "oursNearerOver1mm": 892,
+     "oursNearerOver3mm": 0
+    }
+   }
+  },
+  "theLinePxOver1mmEitherWay": {
+   "26.3": {
+    "browHisLeft": 1694,
+    "browHisRight": 1171
+   },
+   "13.3": {
+    "browHisLeft": 6723,
+    "browHisRight": 4581
+   }
+  },
+  "placesWhoseRowsHoldUnlikeZAfterThoughOneZAtRest": 0,
+  "placesWhoseRowsHoldUnlikeZAtRest": 0,
+  "greatestMoveAsFloat32HoldsItUnroundedMm": 3.0000004917383194,
+  "rowsWhoseMoveAsFloat32HoldsItIsOver3mm": 1,
+  "barsRedByTheCount": [],
+  "theLineCellsOverStanding": [],
+  "theLineMinusStanding": {
+   "26.3": {
+    "browHisLeft": -56,
+    "browHisRight": -48
+   },
+   "13.3": {
+    "browHisLeft": -66,
+    "browHisRight": -190
+   }
+  },
+  "meetsTheLineAndNoBarRedByTheCount": true
+ },
+ "bar4BySums": {
+  "pointsWhoseZDiffersFromRest": 34,
+  "pointsWhoseXOrYDiffer": 0,
+  "pointsOfTheDraw": 6677,
+  "trianglesOfTheDraw": 11891,
+  "greatestMoveAsFloat32Mm": 3.0,
+  "listsLeastAndGreatestNow": {
+   "min": [
+    -0.1271541863679886,
+    -0.22003783285617828,
+    -0.25664228200912476
+   ],
+   "max": [
+    0.12881454825401306,
+    0.17696861922740936,
+    0.05753001570701599
+   ]
+  },
+  "leastOrGreatestThatWouldChange": 0,
+  "greatestZAfterMm": 57.53,
+  "greatestZOfTheListMm": 57.53
+ },
+ "bar6PxWhereAMovedTriangleIsDrawn": {
+  "o2S.film.open.png.record.json at 26.3": {
+   "pxBox": [
+    680,
+    330,
+    925,
+    385
+   ],
+   "pxWhereAMovedTriangleIsOurFrontBefore": 7974,
+   "after": 7985,
+   "beforeOrAfter": 7996,
+   "insideTheBox": 7629,
+   "outsideTheBox": 367,
+   "thosePxOwnBox": [
+    688,
+    316,
+    918,
+    380
+   ],
+   "outsideAt": [
+    [
+     825,
+     316
+    ],
+    [
+     826,
+     316
+    ],
+    [
+     827,
+     316
+    ],
+    [
+     821,
+     317
+    ],
+    [
+     822,
+     317
+    ],
+    [
+     823,
+     317
+    ],
+    [
+     824,
+     317
+    ],
+    [
+     825,
+     317
+    ],
+    [
+     826,
+     317
+    ],
+    [
+     827,
+     317
+    ],
+    [
+     818,
+     318
+    ],
+    [
+     819,
+     318
+    ]
+   ]
+  },
+  "o2S.film.open.13.png.record.json at 13.3": {
+   "pxBox": [
+    562,
+    210,
+    1046,
+    320
+   ],
+   "pxWhereAMovedTriangleIsOurFrontBefore": 31485,
+   "after": 31486,
+   "beforeOrAfter": 31526,
+   "insideTheBox": 30064,
+   "outsideTheBox": 1462,
+   "thosePxOwnBox": [
+    577,
+    181,
+    1038,
+    310
+   ],
+   "outsideAt": [
+    [
+     855,
+     181
+    ],
+    [
+     856,
+     181
+    ],
+    [
+     852,
+     182
+    ],
+    [
+     853,
+     182
+    ],
+    [
+     854,
+     182
+    ],
+    [
+     855,
+     182
+    ],
+    [
+     848,
+     183
+    ],
+    [
+     849,
+     183
+    ],
+    [
+     850,
+     183
+    ],
+    [
+     851,
+     183
+    ],
+    [
+     852,
+     183
+    ],
+    [
+     853,
+     183
+    ]
+   ]
+  }
+ },
+ "bar5": {
+  "hisSeenPointsToOurTriangles": {
+   "reader": "brandons_file_against_a_head_by_part.py",
+   "readerSha256": "40516058006a5fb92f8f4cebd16261ff2d947a71da41bbe26fd997916c3464a8",
+   "timesTheMovedRowsWereHanded": 1,
+   "valuesRead": 154,
+   "valuesThatDiffer": 14,
+   "valuesThatDifferOutsideTheBrows": 2,
+   "differingByPart": {
+    "brows": 12,
+    "not of a part": 2
+   },
+   "differing": {
+    "brows": [
+     {
+      "at": "/parts/brows/greatest/mm",
+      "standing": 6.24,
+      "placeRule": 4.84
+     },
+     {
+      "at": "/parts/brows/greatest/px",
+      "standing": 10.64,
+      "placeRule": 8.26
+     },
+     {
+      "at": "/parts/brows/greatestAtMm/0",
+      "standing": 64.7,
+      "placeRule": 64.8
+     },
+     {
+      "at": "/parts/brows/greatestAtMm/1",
+      "standing": 32.0,
+      "placeRule": 32.5
+     },
+     {
+      "at": "/parts/brows/greatestAtMm/2",
+      "standing": 11.9,
+      "placeRule": 11.6
+     },
+     {
+      "at": "/parts/brows/median/mm",
+      "standing": 1.99,
+      "placeRule": 1.28
+     },
+     {
+      "at": "/parts/brows/median/px",
+      "standing": 3.4,
+      "placeRule": 2.18
+     },
+     {
+      "at": "/parts/brows/over1mm",
+      "standing": 9217,
+      "placeRule": 7611
+     },
+     {
+      "at": "/parts/brows/over1mmOnDraw/head",
+      "standing": 9217,
+      "placeRule": 7611
+     },
+     {
+      "at": "/parts/brows/over3mm",
+      "standing": 3938,
+      "placeRule": 1862
+     },
+     {
+      "at": "/parts/brows/p95/mm",
+      "standing": 4.92,
+      "placeRule": 3.61
+     },
+     {
+      "at": "/parts/brows/p95/px",
+      "standing": 8.4,
+      "placeRule": 6.16
+     }
+    ],
+    "not of a part": [
+     {
+      "at": "/partsByGreatestFirst/3",
+      "standing": "brows",
+      "placeRule": "earHisLeft"
+     },
+     {
+      "at": "/partsByGreatestFirst/4",
+      "standing": "earHisLeft",
+      "placeRule": "brows"
+     }
+    ]
+   }
+  },
+  "ourPointsToHisNearestPoint": {
+   "reader": "head_against_brandons_file_by_part.py",
+   "readerSha256": "e805ea229c820aff4fec473bce670f7f35f5209191a4d0f2223448a12563fa7b",
+   "timesTheMovedRowsWereHanded": 2,
+   "valuesRead": 123,
+   "valuesThatDiffer": 11,
+   "valuesThatDifferOutsideTheBrows": 2,
+   "differingByPart": {
+    "brows": 9,
+    "not of a part": 2
+   },
+   "differing": {
+    "brows": [
+     {
+      "at": "/states/rest/parts/brows/greatest/mm",
+      "standing": 0.89,
+      "placeRule": 0.75
+     },
+     {
+      "at": "/states/rest/parts/brows/greatest/px",
+      "standing": 1.52,
+      "placeRule": 1.28
+     },
+     {
+      "at": "/states/rest/parts/brows/greatestAtRestMm/0",
+      "standing": 39.3,
+      "placeRule": -59.9
+     },
+     {
+      "at": "/states/rest/parts/brows/greatestAtRestMm/1",
+      "standing": 25.8,
+      "placeRule": 31.2
+     },
+     {
+      "at": "/states/rest/parts/brows/greatestAtRestMm/2",
+      "standing": 21.4,
+      "placeRule": 15.7
+     },
+     {
+      "at": "/states/rest/parts/brows/median/mm",
+      "standing": 0.05,
+      "placeRule": 0.12
+     },
+     {
+      "at": "/states/rest/parts/brows/median/px",
+      "standing": 0.08,
+      "placeRule": 0.21
+     },
+     {
+      "at": "/states/rest/parts/brows/p95/mm",
+      "standing": 0.48,
+      "placeRule": 0.53
+     },
+     {
+      "at": "/states/rest/parts/brows/p95/px",
+      "standing": 0.82,
+      "placeRule": 0.91
+     }
+    ],
+    "not of a part": [
+     {
+      "at": "/states/rest/partsByGreatestFirst/5",
+      "standing": "brows",
+      "placeRule": "lips"
+     },
+     {
+      "at": "/states/rest/partsByGreatestFirst/6",
+      "standing": "lips",
+      "placeRule": "brows"
+     }
+    ]
+   }
+  }
+ },
+ "bar7": "not counted: the rows read a drawing of a file in the page"
+}
