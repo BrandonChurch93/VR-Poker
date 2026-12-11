@@ -794,3 +794,11 @@ THE TIP BACK, 12:45:20 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, sta
     drawer names itself "SwiftShader" in every read. A cloud job with a card is a paid call (rule 4): not mine to start without the lead's word.
 THIRD READER, his mail of 12:31:45 PM (STATED by him): turns 21, 22 on the tip: headset 8 of 8; B4478, B4561 green; rough reload green 4.58, 4.63 s;
   film reload red by name 62.11, 61.77 s. Rough reload 28 readings = 24 green, 4 red. No red off the list. Nothing asked.
+
+==== B6414 (2): THE UNIT FILES ON T2, written 12:46:42 PM MT Dec 11 (clock read at the run's end; disk 1,808 MB, floor 1,500) ====
+MEASURED on T2 = 6c4b78473303cad4475bb300fefeed8426a9af13 (the main worktree at T2, status 0; then back on the tip, status 0):
+  rg -ln "roughbatch|ui/words3d|rough\.unlit" tests : 16 files. 12 of them in the unit project: npx vitest run --project unit <the 12>:
+  12 files, 58 rows, 58 green, 0 red, 0 skipped (b6301/rows_unit.6c4b7847.json). tests/ui.words.roughbudget among them: the batch's count at rest
+  stands. Forecast L5 HELD for these.
+  NOT READ on T2: the 4 files of the 16 that are in the browser project: tests/page.b3198-portraits.test.ts tests/page.b3635-reload.test.ts tests/ui.words.pass5.browser.test.ts tests/ui.words3d.test.ts 
+  No row, bar, pin or limit changed. T2 stays scratch.
