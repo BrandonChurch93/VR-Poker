@@ -1,0 +1,18 @@
+c123 words, written before the run. B6534 (3) (a), (b), (c). By file and kept logs alone: no draw, no make, no trial; no test changed.
+THE TOOL: c123.py <film glb> <page_c120.film.log> <page_c115.film.log> <page_c114.film.log> <page_c112.film.log> <limit>. It reads; it writes nothing. Print limit as an argument, lines left out counted.
+WHAT IT STANDS ON: the lay taken by B6534 (1) (the file's points, the probe's printed weights and matrixWorld, the eye MADE from setCamera's arguments); row 1's own rule (the test's lines 508 to 522); c114's column print (dark px a column); c115's outline px (first still); c112's lamps line (the page's own lamps at a draw of the same base film: kind, strength, colour, place, aim, cone, softness, reach, decay) and its px print (least point, Lum as lit and with the paint alone).
+(a) Row 1's 33 dark px by place: in each column the run of c114's count upward from the px over the first outline px of Lum 90 or more. At each px's middle the lay names the front triangle among head, teeth_upper and teeth_lower (hair and eyeballs left out), its three points and the head's _PART. Then his +x: his corner at the laugh (49.7, -80.6, -0.3 mm and -49.9, -82.5, 0.3 mm, STATED by him) through the lay to px.
+(b) For the skin px: the rest normal (the file's stored NORMAL of the three points, laid by the px's weights; no shape carries a normal, counted here from the file) against the moved face's normal: the stored normal turned by the turn that carries the smooth normal of the rest shape (made from the triangles, points at one place as one) onto the smooth normal of the laugh's shape. Printed beside: the tool's own miss (stored against smooth at rest). Then a SUM of light, straight Lambert, by c112's lamps: spots by cone and softness, the point lamp by reach, the two sky lamps by the up share. Two sums: A all lamps, B the two sky lamps alone. Lum by a 2.2 curve on the px's Lum as lit.
+THE SUM'S LIMITS, said before: no shadow; none of the light's own bends in lights.ts (the mouth's ellipsoid, the lip's knee), which I do not read; no tone map; the eye's limit of the lay. It is a sum, not a draw.
+(c) The columns where the lay's lowest px of teeth_upper and the outline's end stand over 1 px apart: which x; what each takes; at the px the outline holds beyond the lay, the share of 16 points inside each px that the lay's teeth_upper covers, and what the lay says stands in front at the px's middle.
+FORECASTS:
+H1. c114's column counts sum to 33 dark px in 15 columns, and the columns are row 1's 15.
+H2. The lay puts 28 px on the head's skin and 5 on teeth_lower (the page's own print by parts).
+H3. Where c112 names a least point at the same px, the lay's triangle has the same least point on 9 px in 10 or more.
+H4. Which picture side his +x is: no forecast; I read it.
+H5. The rest normal stands 10 to 40 degrees off the moved normal, in the mean over the skin px.
+H6. The sign fits dark: by sum B the moved normal takes more light than the rest normal on 20 of the 28 skin px or more.
+H7. By the sums the turn is worth under 30 Lum a px in the mean: it does not carry the 95 Lum between 56 as lit and 150.8 with the paint alone.
+H8. The columns over 1 px are 3; each lies at an end of the row or at a steep edge, and the px the outline holds beyond the lay are covered 0.25 to 0.75 by the lay (edge px), none at 0.
+If H1, H2 or H3 misses I lean on no line of (b).
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
