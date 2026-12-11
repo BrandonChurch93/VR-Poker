@@ -332,3 +332,52 @@ What this says and does not: of the four factors counted, none reads at or under
 reads over in one (13.3 mirrored, by 82). The record at 0.25 is NOT a worded rule; jobs 1179 and 1180 read it with bar 1's
 greatest at 2.99 mm against 3.00 (QH6: 2.81 mm). A count is not a file. This count came back after B6176 (5) named QH6 the
 one candidate from the page as it then stood; it is said to the lead at once. Nothing built; the ONE build unspent.
+
+## 5:27 AM MT, Dec 11: B6176 (5): THE LINE over 1 mm worded, and THE FORECAST of every bar and of the rows, BEFORE the ONE build by QH6
+B6176 (5): QH5 is dropped; QH6 is the one candidate; this is pushed first; then the ONE scratch build by QH6, named, offered
+and placed to no one. No bar is moved by this section; the five bars are those of 4:12 AM, Dec 10, as they stand.
+
+THE LINE (worded by me, before the file is written; whether it is a bar of the unit is the lead's):
+on the written file, by the file reader of the five bars, the seat px in the hairline box that stand over 1 mm from Brandon's
+file EITHER WAY (ours nearer over 1 mm plus his nearer over 1 mm; the sum is mine) read, in each of the four seat reads alone,
+NOT MORE than the standing rough reads: 26.3: 10,917; 13.3: 26,305; 26.3 mirrored: 10,197; 13.3 mirrored: 25,302.
+WHAT COUNT OVER STANDING IS A MISS: any. One px over standing in any one of the four reads is a miss.
+WHY any, and no allowance:
+1. Bars 4 and 5 ask this of the cells over 3 mm: not more than standing. The line asks the same one step finer, of the px
+   the bars at 3 mm do not count. The brows' line was worded so (8dc3a612c).
+2. STATED: the reader holds no chance; one file reads one count. The counts on float64 and on float32 places read the same
+   (MEASURED for the five bars, jobs 1153, 1157, 1172). So no allowance for a reader's scatter is measured.
+3. UNKNOWN: how many px over standing a reader sees at 1x. B3311 holds no number. I hold no count that could stand as one.
+4. An allowance worded now, after 109 and 393 are known, would be fitted to the candidate: a bar moved before it is written.
+Said beside the line each time, no part of it: the two parts (ours nearer; his nearer over 1 mm) and his seen points over 1 mm.
+
+FORECAST for the written file, by the counts in memory on QH6's own float32 record (jobs 1178 and 1234). STATED: a count is
+not a file; each line below is what I expect the FILE reader to read.
+| bar | the bar | forecast for the file | reads |
+|---|---|---|---|
+| 1 his seen points over 3 mm; over 2 mm; the greatest | 0; not more than 1,231; not over 3.00 mm | 0; 737; 2.81 mm | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 | 0; 0; 0; 0 | met |
+| 3 points moved outside the box; the greatest move | 0; not over 1.50 mm | 0 of 36; 1.419 mm | met |
+| 4 seat 26.3, then 13.3: ours nearer; his nearer over 3 mm | 554; 1,187; then 2,209; 3,366 | 538; 1,097; then 2,147; 3,200 | met |
+| 5 mirrored 26.3, then 13.3: ours nearer; his nearer over 3 mm | 482; 1,281; then 1,921; 3,488 | 482; 1,210; then 1,903; 3,337 | met; the first AT its bar, room 0 |
+| THE LINE, 26.3; 13.3; 26.3 mirrored; 13.3 mirrored | 10,917; 26,305; 10,197; 25,302 | 10,756; 26,414; 10,164; 25,695 | MISSED at 13.3 by 109 and mirrored by 393 (my subtraction); met at 26.3 both |
+So BY MY OWN LINE the file is foretold to MISS the line at 13.3, seat and mirrored, before it is written. The lead named QH6
+with these two numbers before him and gave the word for the build; I build as ruled and read the line on the file.
+
+The write: 36 rows and 297 bytes of the head draw's POSITION differ; the accessor's least and greatest stay; the file's length
+stays; every other byte the same (the writer run without --out, 7:31 PM, Dec 10).
+The file's own bars: 11,891 triangles, 6,677 points, 4 draws (the rule adds and takes away none): met.
+The parts other than the hairline, by part: UNKNOWN which parts' boxes hold a moved point; said after the read, not before.
+Px over 8 in a drawing, both drawers: UNKNOWN; not forecast.
+THE ROWS I EXPECT TO TURN: NONE, either way. No row of my unit file names the hairline (searched now). The 8 rows at the
+hair's front edge read the sideburn's foot; 0 moved places lie in their boxes (5:25 PM, Dec 10): forecast as the standing
+rough's by value on both drawers (red on the standing rough, red on the file, by like values). The page's rows on both
+drawers: forecast as the standing rough's by value. A row red on the file and not on the standing rough stops the trial
+(B4920). The neck step: if a read runs with it left out, its first line says so (B6077 (5)).
+
+HOW IT CLOSES, written before the file:
+- a bar of the five red on the file: NOT MET; stop; keep the branch; say where count and file part (B6022 (6)).
+- the five bars met and the line missed as foretold: the trial stays on scratch; NOT MET on the line as I word it; what
+  the line is to the unit is the lead's. Nothing is named, offered or placed either way; the hairline stays NOT MET by name.
+Disk: root reads 2,713 MB free; the write and the bars are in /dev/shm; forecast low of root for steps 1 and 2: 2,700 MB
+(STATED). No browser run under 2,000 MB. Steps 1 and 2 first (job 1242); the fit, the by-part read, the gates after.
