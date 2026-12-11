@@ -198,3 +198,10 @@ corner 1, upper lip in the spoken frame 2, eyes' forwards 4); 16
 cannot say; 4 "may not be the head's"; 2 "the head's skin"; 111
 say no owner of a mend, 64 of them from whole notes and 47 from
 cut reads or none (all sums mine). The 122 above is now 111.
+
+Set right 12:29 PM MT: the note names whose for 37 rows (mouth pocket
+1 more: "The cause in the file"); 16 cannot say; 4 "may not be the
+head's"; 2 "the head's skin"; 110 say no owner of a mend. Of the
+110, 31 rows' notes name a cause (the lower lids' 22, moved normal
+4, no skin drawn inside 4, closed smile 1); 24 rows stand on cut
+reads; five long notes' ends are not read. All sums mine.

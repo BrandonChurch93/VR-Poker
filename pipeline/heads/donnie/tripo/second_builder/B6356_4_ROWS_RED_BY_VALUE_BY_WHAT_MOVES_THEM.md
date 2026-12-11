@@ -1225,3 +1225,30 @@ code above the describe for the note (no comment mark within 60
 lines), so "SILENT" there is the reader's and not the note's.
 Their notes: not yet read. 47 rows of the 111 stand on cut reads
 or none (111 less 64).
+
+Notes read, a third lot (12:29 PM MT; all sums mine; STATED words are
+the first builder's unless said).
+- One more names the file, 1 row: mouth pocket does not come out:
+  "The cause in the file: in jawOpen and viseme_aa the outer skin
+  under the lower lip goes back by 33 to 49 mm, the pocket behind
+  it by 18 to 26 mm". So the note names whose for 37 rows and 110
+  say no owner of a mend (36 + 1; 111 less 1). Sum with 16, 4 and
+  2: 169.
+- Of the 110, four kinds' notes name a cause and no owner, 31
+  rows: the lower lids' 22 (the disc 1.6 mm proud of the ball);
+  moved normal 4 ("The file's shapes carry POSITION alone, so the
+  page moves the skin and keeps every point's rest normal"; the
+  normals road stays closed); no skin drawn inside 4 ("rows of the
+  corner's lining that stand out in front of the skin beside the
+  corner", said of a trial not landed); closed smile 1 ("dark ...
+  and drawn by the mouth's piece" is the row's own count).
+- Read this far by now: 86 rows of the 110. Not read beyond cut
+  sentences, 24 rows: jaw open widest 2, upper lip keeps its
+  height 2, lips' skin beside the corners 5, upper lids at the
+  look down 2, fold under the lower lip 3, eyes at the copy's size
+  3, picture-right corner at the carried hold 1, eyes' discs 2,
+  skin beside the hair's front edge 3, round black middle 1.
+- A limit on "read whole": my prints cut each note at 1,250 or
+  1,500 characters. Five notes are longer than the cut (lids from
+  the seat, lids on the page, no skin drawn inside, the dark's
+  share, upper lip's point); their ends are not read.
