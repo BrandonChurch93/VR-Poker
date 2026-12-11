@@ -2762,3 +2762,68 @@ the rocket's: 9a228d22 alone reads 95, so the 94 comes with the joiner's line.
 **NOT MET / UNKNOWN on the trial.** The seam's row; the six carried red rows; the draws of a frame with a rocket
 in flight; how the flight looks on either tier; whether the hands' own launch (a rocket held in the lit lighter's
 flame, which the guard's comment says it does not read) can start from the floor: not looked into.
+
+## 55. Where the 2 ticks of the seam's red row come from (8:37 PM MT)
+
+A read on the trial's branch fa92c592, nothing built, no file of src touched, no row written or reworded. The row
+is tests/shop.rocketseam.test.ts, "from the launch on no hand holds the rocket's thing", bar 0, red by name
+(B6008 (4)). No line of the grip is touched (B5404 (2)).
+
+**Which ticks and which hand (MEASURED, the row's own print in the group's run on fa92c592,
+/tmp/fg/lv/each-rk1/shop.rocketseam.test.ts.txt).** The launch on tick 778, the flight's end on 958; a hand holds
+the rocket's thing on 2 of the flight's 180 ticks. The first four ticks as the file prints them:
+
+| the world at tick | the thing | heldBy | the right hand holds | counted held |
+| --- | --- | --- | --- | --- |
+| 779 (launch + 1) | hand | right | bought.1 | yes |
+| 780 (launch + 2) | away | no hand | bought.1 | yes |
+| 781 (launch + 3) | away | no hand | nothing | no |
+| 782 (launch + 4) | away | no hand | nothing | no |
+
+So the 2 ticks are the world read at 779 and at 780, and the hand is the right, the one that held the rocket to
+the flame. On the first both the table's row and the hand say held; on the second the hand alone. The left hand
+holds the lighter throughout (STATED from the row's script). The shop's words are said once, with the world at
+tick 779: gone true, usedUp ["bought.1"] (MEASURED, the same print).
+
+**The cause (STATED, read from the source at fa92c592; no run made for it).** It is the order of the tick, twice.
+src/core/CONTRACT.md line 56 fixes it: inputs, hands, things, moves, game, men, room, shop, talk, sound, ui; and
+src/core/engine.ts sets world.tick = tick + 1 after the last system, so "the world at tick 779" is the world after
+the step of tick 778.
+
+1. The step of tick 778. The hands step, then the things, and the shop after both. The shop hears the launch on
+   this step (src/shop/items.ts sets rocketLaunchedAtTick = tick) and on the same step says the rocket and names
+   it in world.shop.gone and world.shop.usedUp (src/shop/engine.ts, lines 1059 to 1093). The table and the hands
+   have stepped already, and nothing that writes world.things or world.hands steps after the shop. The world at
+   779 therefore still has the thing in the hand: the first counted tick.
+2. The step of tick 779. The hands step first: the thing is still there to them, the hold stays
+   (src/hands/system.ts, lines 415 to 420: a hold is let go when the table's port gives no shape for the thing).
+   Then the table reads what the shop wrote a tick ago (src/scenes/table/bought.ts, line 4 and stepBought, lines
+   467 to 482) and sets the thing away and its heldBy to no hand. The world at 780 has the thing away and the
+   hand's own word still holding: the second counted tick.
+3. The step of tick 780. The hands step: the port gives no shape for a thing that is away
+   (src/hands/table-port.ts, line 240), the hold is let go. From the world at 781 on, nothing.
+
+**What a mend would touch (STATED; none is made, each is the lead's to rule).**
+
+- The second tick is the hands' own. On their step of tick 779 the shop's usedUp of the step before is still in
+  the world (the shop takes it out on its own later step), so the hands could let go on that step if they read
+  it. That is src/hands/system.ts at the lines above: the grip's file, its owner /root/hands_unit_twentyfive;
+  B5404 (2) keeps me out of it. Alone it would bring the row to 1 of 180, not to 0.
+- The first tick cannot be mended by the hands or the table with the order as it is: both step before the shop,
+  world.things keeps one writer and the shop writes world.shop and nothing else (src/scenes/table/bought.ts,
+  line 2; B357). The bar 0 can be met there only by one of:
+  (a) the order of the tick changed (the contract's, not the shop's); (b) the shop holding its own word of the
+  flight back until the hand is empty, that is saying gone and usedUp on the launch's step and the rocket's
+  flight 2 steps later (1 step later with the hands' mend). That would be in src/shop/engine.ts, the shop's own
+  file, but it puts a number of steps between the launch that is heard (and its two sounds) and the flight that
+  is drawn, and on the steps between the thing is away and the shop does not yet say the rocket, so the shop
+  would have to draw it at its start meanwhile. The 2 is the order's, not a tuned number; I still read it as a
+  new number under B3370 and B3404 and build none of it without the lead's word.
+- The row itself: a red row is not reworded into a green one (B5956 (3)); it is left as it is. The row beside it,
+  "from the launch on, on no tick are two bottle rockets drawn (the one in the hand and the one that flies)",
+  passes on fa92c592 (MEASURED, the same print: 0 ticks with more than one drawn): what is drawn on the two ticks
+  is one rocket, the shop's.
+
+**UNKNOWN.** Whether the row reads 2 of 180 on the rocket's own branch 51a3cc41 before the merge: not run by me
+this session (the lead's B6008 (4) names it as that line's NOT MET row). What the hands' owner reads of the
+second tick: not asked, nothing is named to anyone.
