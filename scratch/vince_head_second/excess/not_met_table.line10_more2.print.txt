@@ -1,0 +1,60 @@
+line10_more2.print -- the read of line10_more2_words.txt by line10_rim_more2.py (both pushed before the run). By /root/vince_head_second. 12:35:01 AM MT | root free 1672 MB; shm free 3835 MB; mem avail 7044 MB | line10_rim_more2.py fc044ba8b561e7ad6b8d1bb396cc2a3adb084417 | line10_more2_words.txt 7c5e11bcae6fd41dc61f4a723591846580bba298 | carried: line10_rim_sum.py a8f9da97182d1f03733dd2596555553e676bf70c, line10_rims.py ea8bd2a17289766b1003a3fcd5eb14c6395ad737; the old print line10_rim_more.print.txt d33a7e4713d315c2a9d5c7f245f1941395a2e15d | under ulimit -v 3000000, python3 -B, one process at a time, film then rough. Files alone: no make, no draw, no test. No line is cut.
+== film, started 12:35:01 AM
+film (public/assets/men/vince-head.film.glb)
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (121.8, 0.105, 0.143), this tool (121.8, 0.105, 0.143): EQUAL
+  the old form's points 322; left out by the correction (own fall under 1 mm at jawOpen 1.0) 16; the corrected form's points 306
+  (2) THE ROW'S PICTURE IN OTHER FACES, the weights from /tmp/vh/normals/draw3_film_made/weights.jsonl: face | A mm | wide mm | his left corner at 0.04, 0.076 | his right corner | least opening, his left corner to 0.15 of the width (mm, at share)
+      jawOpen alone at 1.0: jawOpen 1; shapes of these the file does not carry: none
+         CONTROL, this face's line as text in the old print: found
+        0.0 | 84.6 | 0.215, 0.291 | 0.173, 0.253 | 3.0 mm at 0.007   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 84.6 | 0.144, 0.225 | 0.102, 0.182 | 3.0 mm at 0.007   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 84.6 | 0.144, 0.225 | 0.102, 0.182 | 3.0 mm at 0.007   <- the CORRECTED form: the same text as the old form's row
+        4.5 | 84.6 | 0.109, 0.191 | 0.083, 0.147 | 3.0 mm at 0.007   <- the old form; CONTROL, this row as text in the old print: found
+        4.5 | 84.6 | 0.109, 0.191 | 0.083, 0.147 | 3.0 mm at 0.007   <- the CORRECTED form: the same text as the old form's row
+      C6.07 at tick 14 as the page read it back: jawOpen 0.3843, mouthLeft 0.0196, vince_toothpickBite 1; shapes of these the file does not carry: none
+         CONTROL, this face's line as text in the old print: found
+        0.0 | 92.2 | 0.052, 0.072 | 0.067, 0.080 | 1.0 mm at 0.007   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 92.2 | 0.026, 0.048 | 0.041, 0.054 | 0.6 mm at 0.026   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 92.2 | 0.026, 0.048 | 0.041, 0.054 | 0.6 mm at 0.026   <- the CORRECTED form: the same text as the old form's row
+        4.5 | 92.2 | 0.015, 0.035 | 0.028, 0.043 | 0.2 mm at 0.033   <- the old form; CONTROL, this row as text in the old print: found
+        4.5 | 92.2 | 0.015, 0.035 | 0.028, 0.043 | 0.2 mm at 0.033   <- the CORRECTED form: the same text as the old form's row
+      the laugh at its peak (tick 60) as the page read it back: jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11; shapes of these the file does not carry: none
+         CONTROL, this face's line as text in the old print: found
+        0.0 | 132.6 | 0.074, 0.095 | 0.071, 0.075 | 2.0 mm at 0.006   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 132.6 | 0.057, 0.078 | 0.054, 0.059 | 1.8 mm at 0.009   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 132.6 | 0.057, 0.078 | 0.054, 0.059 | 1.8 mm at 0.009   <- the CORRECTED form: the same text as the old form's row
+        4.5 | 132.6 | 0.048, 0.071 | 0.045, 0.051 | 1.6 mm at 0.009   <- the old form; CONTROL, this row as text in the old print: found
+        4.5 | 132.6 | 0.048, 0.071 | 0.045, 0.051 | 1.6 mm at 0.009   <- the CORRECTED form: the same text as the old form's row
+  SUMS, film: old-form rows found in the old print 9 of 9 | corrected rows the same text as the old form's 6 of 6 | corrected rows with a least opening of 0.0 mm: 0
+  NOT READ: (3) the toothpick (parked). ended; 21.1 s; peak memory 126 MB
+exit 0
+== rough, started 12:35:22 AM
+rough (public/assets/men/vince-head.rough.glb)
+  THE PORT AGAINST THE ROW'S OWN PRINT (wide, at 0.04, at 0.076): the row (119.8, 0.112, 0.152), this tool (119.8, 0.112, 0.152): EQUAL
+  the old form's points 48; left out by the correction (own fall under 1 mm at jawOpen 1.0) 6; the corrected form's points 42
+  (2) THE ROW'S PICTURE IN OTHER FACES, the weights from /tmp/vh/normals/draw2_rough_made/weights.jsonl: face | A mm | wide mm | his left corner at 0.04, 0.076 | his right corner | least opening, his left corner to 0.15 of the width (mm, at share)
+      jawOpen alone at 1.0: jawOpen 1; shapes of these the file does not carry: none
+         CONTROL, this face's line as text in the old print: found
+        0.0 | 82.0 | 0.220, 0.368 | 0.271, 0.376 | 0.8 mm at 0.007   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 82.0 | 0.173, 0.310 | 0.207, 0.312 | 0.8 mm at 0.007   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 82.0 | 0.173, 0.310 | 0.207, 0.312 | 0.8 mm at 0.007   <- the CORRECTED form: the same text as the old form's row
+        4.5 | 82.0 | 0.146, 0.280 | 0.176, 0.280 | 0.8 mm at 0.007   <- the old form; CONTROL, this row as text in the old print: found
+        4.5 | 82.0 | 0.146, 0.280 | 0.176, 0.280 | 0.8 mm at 0.007   <- the CORRECTED form: the same text as the old form's row
+      C6.07 at tick 14 as the page read it back: jawOpen 0.3843, mouthLeft 0.0196, vince_toothpickBite 1; shapes of these the file does not carry: none
+         CONTROL, this face's line as text in the old print: found
+        0.0 | 88.4 | 0.061, 0.113 | 0.113, 0.163 | 0.4 mm at 0.007   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 88.4 | 0.043, 0.093 | 0.088, 0.140 | 0.4 mm at 0.007   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 88.4 | 0.043, 0.093 | 0.088, 0.140 | 0.4 mm at 0.007   <- the CORRECTED form: the same text as the old form's row
+        4.5 | 88.4 | 0.036, 0.081 | 0.075, 0.129 | 0.4 mm at 0.007   <- the old form; CONTROL, this row as text in the old print: found
+        4.5 | 88.4 | 0.036, 0.081 | 0.075, 0.129 | 0.4 mm at 0.007   <- the CORRECTED form: the same text as the old form's row
+      the laugh at its peak (tick 60) as the page read it back: jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11; shapes of these the file does not carry: none
+         CONTROL, this face's line as text in the old print: found
+        0.0 | 130.6 | 0.081, 0.106 | 0.077, 0.106 | 0.4 mm at 0.005   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 130.6 | 0.067, 0.092 | 0.063, 0.090 | 0.4 mm at 0.005   <- the old form; CONTROL, this row as text in the old print: found
+        3.0 | 130.6 | 0.067, 0.092 | 0.063, 0.090 | 0.4 mm at 0.005   <- the CORRECTED form: the same text as the old form's row
+        4.5 | 130.6 | 0.060, 0.084 | 0.055, 0.083 | 0.4 mm at 0.005   <- the old form; CONTROL, this row as text in the old print: found
+        4.5 | 130.6 | 0.060, 0.084 | 0.055, 0.083 | 0.4 mm at 0.005   <- the CORRECTED form: the same text as the old form's row
+  SUMS, rough: old-form rows found in the old print 9 of 9 | corrected rows the same text as the old form's 6 of 6 | corrected rows with a least opening of 0.0 mm: 0
+  NOT READ: (3) the toothpick (parked). ended; 6.2 s; peak memory 97 MB
+exit 0
+root free after the runs 1672 MB
