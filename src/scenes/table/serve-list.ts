@@ -33,6 +33,7 @@
 // D, with the fans laid down by `layFanDown`). It does not depend on the world of any tick.
 import { config } from "../../core/config";
 import { emptyWorld, type Thing } from "../../core/world";
+import { hyp2 } from "./hyp";
 import { BOUGHT, type Kind } from "./kinds";
 import type { Flat } from "./layout";
 import { landingFor, roomAt, shapeAt, type Carry, type Landing } from "./landing";
@@ -67,7 +68,7 @@ const carryOf = (item: string, kind: Kind, list: readonly Thing[]): Carry => {
   const off = OFF_BOTTLE[item];
   const bottles = off === undefined ? [] : list.filter((t) => t && t.kind === "whiskey_bottle");
   if (off === undefined || bottles.length === 0) return carry;
-  return { from: carry.from, reaches: (at, down, yaw) => (!carry.reaches || carry.reaches(at, down, yaw)) && bottles.every((b) => Math.hypot(at[0] - b.p[0], at[1] - b.p[2]) >= off - OFF_TIE_M) };
+  return { from: carry.from, reaches: (at, down, yaw) => (!carry.reaches || carry.reaches(at, down, yaw)) && bottles.every((b) => hyp2(at[0] - b.p[0], at[1] - b.p[2]) >= off - OFF_TIE_M) };
 };
 
 /** The place the search finds for an order on T's table (kept: every list asks for every other order's). */
