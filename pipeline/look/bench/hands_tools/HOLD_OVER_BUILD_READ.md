@@ -1,6 +1,6 @@
 # The hold-over's scratch build: the read
 
-B6238 (5), B6243 (4). Written 07:30 MT Dec 11. Words, bars and forecast: HOLD_OVER_BUILD.md, pushed before the
+B6238 (5), B6243 (4). Written 07:28 MT Dec 11. Words, bars and forecast: HOLD_OVER_BUILD.md, pushed before the
 build (words' scratch 71e1b013). All below MEASURED unless marked. A read on scratch calls no standing bar MET.
 
 - The build: scratch/hands_unit_twentyfive-holdover, 1d6de93fa998d1a1ab1108e29ea7b116ecdba38b, parent the row's
@@ -51,7 +51,8 @@ build (words' scratch 71e1b013). All below MEASURED unless marked. A read on scr
   and in the build alike; 0 ticks not held before 180 in both. The gestures file passes on both.
 - tsc exit 0. The row: 24 tests, 13 passed, 11 failed, 403 runs, 51 with falls (control 53).
 - Of the 403 run lines, build against control: 122 the same, 270 differ by the let-go's tick alone, 11 otherwise
-  (all at 11 mm: 8 white, 3 drift).
+  (6 at white 11 mm, 4 at the drift of 11 mm, 1 with no noise: the x 1.17 whole fist that takes the card, (TF7),
+  holds it 6 ticks on and after the opening where the control holds it 4: the wrong hold lasts 2 ticks longer).
 
 ## What it says and does not
 
@@ -67,3 +68,9 @@ build (words' scratch 71e1b013). All below MEASURED unless marked. A read on scr
 - On paper only, not built: the palm's speed read over several ticks (its way over 3 ticks, not 1) would not be
   moved by white noise as the one-tick speed is; it would let a toss go 1 or 2 ticks late unless the toss's own
   speed stays the test. Not run, no forecast made.
+
+## SET RIGHT, 07:29 MT
+
+The first push of this read (2d10a031) gave its own time as 07:30 (the clock read 07:28) and split the 11 run
+lines that differ otherwise as "8 white, 3 drift", a split I had not counted. Counted: 6, 4 and 1, as now written
+above. The 1 is a cost of the build not forecast: a hold wrongly taken lasts 2 ticks longer.
