@@ -4318,3 +4318,30 @@ tick's length (section 76), so the player's push is the one printed at 60.
 machine); whether any path outside the files named above (a service worker, a built page older than this
 tree) holds another clock. src/capture/api.ts line 813 lets a caller of the page's own interface step n
 ticks at once; each is still 1/60 of a second long.
+
+## 80. The lead's B6132 (4): the same 180 starts for the other four pinched things, in words, with the forecast (2:51 AM MT)
+
+Before its first run. **The 180 starts are of my own naming** (90 seeds, 1987 and 1 to 89, by 2 hands, at
+60 ticks a second, the preset night.later), as in section 78; they are not the seam row's.
+
+**The print in words** (`npx tsx /tmp/fg/lv/cfg/starts3.mts`, outside the tree, the trial's branch at
+1c6baf8b checked out; read-only; no row, no bar, no mend): for each of the orders dice, darts, quarters and
+flare, and for each start: the order is bought half a second in; when every thing of the order lies asleep
+(dice 2, darts 3, quarters 1, flare 1), two seconds more are stepped; then that hand alone is told to take
+the FIRST thing of the order by its id; 2.5 seconds are given. Printed for each start as in print (a): where
+it slept, the tick it first wakes and whether the table's pushWith names it on that tick (asked of a copy),
+how far it lies off its rest when the hold is first named, my reckoning of the mm to spare (grabReachM 42 mm
+less the pinch point's way to the thing less the greater of its radius and half height), and whether the
+hold is given. One line of sums for each order: never held of 180, and by hand.
+
+**Forecast** (STATED, low trust; two of my last forecasts fell):
+
+- H1. Each of the four has starts that are never held: none prints 0 of 180.
+- H2. The dice and the darts, the smallest (radius 8.0 and 6.0 mm against the rocket's 20.0), print MORE
+  never held than the rocket's 35: over 60 of 180 each.
+- H3. The flare (radius 19.0 mm) prints near the rocket: 20 to 50 of 180. The quarters (12.1 mm) between
+  the flare and the dice.
+- H4. For each order the right hand prints more never held than the left, as with the rocket.
+- H5. The push names the thing on the tick it first wakes in over 160 of 180 for each order.
+- H6. No start prints THE ORDER WAS NOT SERVED and none throws. If the night's money does not reach an
+  order on a seed, that line says so and is counted apart, not as never held.
