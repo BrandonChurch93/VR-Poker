@@ -1019,3 +1019,20 @@ a9462bf3b before it ran).
   row from deep under: 3 passed, 1 red by value; open mouth on the page, no skin drawn inside the opening (B2686 (3)): 1 passed, 2 red.
 - The step `neck` of chain 8 is the step left out; what it is and what it leaves open: B6313_ASKS_ANSWERED_ON_PAPER_BY_FILE.md.
 | 1271, 8 points,stills,read (9:37 to 9:57 AM; a later line of the table CHAIN BY CHAIN) | 1,186 s (forecast about 1,180 s) | 139 | 137 | 86 | 18 by cut names (F3 forecast 18) | NECK STEP LEFT OUT; every step exit 0 |
+
+## Chain 8 points,stills,read (job 1271) by whole names and by kind (9:58 AM MT, Dec 11); NECK STEP LEFT OUT
+
+A read on a scratch file: nothing MET, nothing placed. Records: x5/unit_by_value/x5_after8_beside_the_standing_folder_by_whole_names_and_by_kind.json
+and x5/unit_by_value/x5_kinds_read_by_chain_8.json. Cost 1,186 s (forecast about 1,180 s); every step exit 0.
+- MISSES: none of the forecast's lines. F3 HELD: red by value now and not on the standing folder: 19 by whole names (18 by names cut
+  at 200), and they are the SAME 19 names as on the scratch film's copy at its end (rhf6.rows.after6nj; laid side by side by name: 19
+  forecast, 19 now, 0 now and not forecast, 0 forecast and not now). F4 HELD so far: no other. F5 HELD so far: red there and passed now 0.
+- THE 19, by kind (each passed on the standing folder, which ran with the neck step; they stand as a read with its neck step left out,
+  not as reds of x5 and not laid beside the folder's): the laugh's hold opens under the upper teeth (B4288 (4)) 6; the upper lip's edge
+  at sound F1.32 frame 23 (B4220 (2), (4)) 4; the upper lip's foot by the head's own points (B4151 (2)) 4; mouth corners at the laugh's
+  hold, no dark px of the mouth's piece (B4220 (5)) 2; the upper lip's edge under the corners' line at the hold (B4096 (1)) 2; mouth
+  corners at the page's closed smile (B4383 (1)) 1.
+- By whole names, of the 169 red by value on the standing folder: 118 red by value now (film 66, rough 52), 51 unread now (rough 46,
+  both 5), 0 passed now. Of the 190 passed there: 139 passed now, 19 red by value now (the 19 above), 32 unread now.
+- THE 4 ROWS, RED THERE, THAT THIS CHAIN READ, each red by value as there: the lips' skin beside the mouth corners at the hold stands
+  open by no more than 0.6 mm (B4327 (4)) 2; mouth corners at the laugh's hold, no dark px of the mouth's piece (B4220 (5)) 2.
