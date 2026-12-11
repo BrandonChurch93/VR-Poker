@@ -1,0 +1,46 @@
+line9_changed.print -- the read of line9_changed_words.txt by line9_changed_read.py (both pushed before the run). By /root/vince_head_second. 12:24:19 AM MT | root free 1672 MB; shm free 3835 MB; mem avail 7054 MB | line9_changed_read.py 32a8fc7bd553f0de18aa68db3a1ebc4e05e4de60 | line9_changed_words.txt 15c4341246444fccb2978f97c4998cef1872f342 | under ulimit -v 3000000, python3 -B, one process. Files and kept stills alone: no draw, no test. No line is cut unless the print says where.
+line9_changed_read.py | the placed rough public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B | the make's rough /tmp/vh/foldpoint/pair/vince-head.rough.glb blob 6410a0f179d121341d0d91da88d71e960d0220d5, 3540620 B | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3
+   the head's place and the weights are the pose records' (the Dec 9 page reads); the two folders of stills print no head's place: NOT CONTROLLED here. Their weights are set beside the pose's below.
+   placed stills /tmp/vh/foldnormal/draw/placed_rough | weights.jsonl blob 86987dc9ecfc3f2621647c925f8aee72f706e22e, lines 6
+   make stills /tmp/vh/foldpoint/draw/make_rough | weights.jsonl blob cbba95f55f801a1dab3791f10b5e57643dcf5041, lines 6
+== pose rest: /tmp/vh/pw/rest.rough.json blob 42ab820f891ea858ac21ca64ec1b8030b7080014 | tick 1260, action idle, line None | weights not 0: 6
+   placed file: points 7439, triangles 12646 | CHANGED TRIANGLES (no triangle of the other file with the same three corners) 2, on 4 points; of them with a corner among 1689, 1767, 1776, 1870: 2; parts of their corners: {'skin': 4}
+      triangle 4022: points [1689, 1776, 1767]
+      triangle 4023: points [1689, 1767, 1870]
+   make file: points 7440, triangles 12646 | CHANGED TRIANGLES (no triangle of the other file with the same three corners) 2, on 4 points; of them with a corner among 1689, 1767, 1776, 1870: 2; parts of their corners: {'skin': 4}
+      triangle 4022: points [7439, 1767, 1870]
+      triangle 4023: points [7439, 1870, 1689]
+   the four points by their index in both files, the posed place the same to 1e-6: {1689: True, 1767: True, 1776: True, 1870: True} (an index need not be the same point in the make's file)
+   close_rest | the stills' lines: placed: tick 1260, action idle, line None, weights not 0 6 (the pose 6), in one alone [], the greatest difference of a shared weight 0.00005 | make: tick 1260, action idle, line None, weights not 0 6 (the pose 6), in one alone [], the greatest difference of a shared weight 0.00005
+      px that differ 116 (x 579..600 y 480..493) | in the four (the placed file's px) 101, beside the four 15 | CONTROL against addendum O (116 and 15): the same
+      of the 15 beside the four: inside a changed triangle of the placed file 0, of the make's 0, of either 0; IN NONE 15 (distance in px to the nearest side of a changed triangle: px 579,480 at 0.34; px 580,480 at 0.31; px 581,480 at 0.28; px 582,480 at 0.25; px 583,480 at 0.22; px 584,480 at 0.19; px 585,480 at 0.15; px 586,480 at 0.12; px 587,480 at 0.09; px 588,480 at 0.06; px 589,480 at 0.26; px 593,481 at 0.20; px 581,482 at 0.05; px 598,482 at 0.38; px 600,493 at 0.17)
+      of all 116 that differ: inside a changed triangle of either file 101; in none 15
+      the four points' px, the placed file: 1689: 599.589, 483.146; 1767: 578.734, 480.867; 1776: 588.606, 480.556; 1870: 601.905, 494.106
+   seat_rest | the stills' lines: placed: tick 1260, action idle, line None, weights not 0 6 (the pose 6), in one alone [], the greatest difference of a shared weight 0.00005 | make: tick 1260, action idle, line None, weights not 0 6 (the pose 6), in one alone [], the greatest difference of a shared weight 0.00005
+      px that differ 6 (x 639..642 y 367..368) | in the four (the placed file's px) 2, beside the four 4 | CONTROL against addendum O (6 and 4): the same
+      of the 4 beside the four: inside a changed triangle of the placed file 0, of the make's 0, of either 0; IN NONE 4 (distance in px to the nearest side of a changed triangle: px 639,367 at 0.13; px 640,367 at 0.10; px 641,367 at 0.15; px 642,367 at 0.38)
+      of all 6 that differ: inside a changed triangle of either file 2; in none 4
+      the four points' px, the placed file: 1689: 643.012, 368.008; 1767: 639.542, 367.627; 1776: 641.185, 367.576; 1870: 643.397, 369.830
+== pose laugh: /tmp/vh/pw/laugh.rough.json blob bdf31b283b55220f08238c8b8a49b1fbae11373b | tick 1260, action laugh, line C6.21 | weights not 0: 22
+   placed file: points 7439, triangles 12646 | CHANGED TRIANGLES (no triangle of the other file with the same three corners) 2, on 4 points; of them with a corner among 1689, 1767, 1776, 1870: 2; parts of their corners: {'skin': 4}
+      triangle 4022: points [1689, 1776, 1767]
+      triangle 4023: points [1689, 1767, 1870]
+   make file: points 7440, triangles 12646 | CHANGED TRIANGLES (no triangle of the other file with the same three corners) 2, on 4 points; of them with a corner among 1689, 1767, 1776, 1870: 2; parts of their corners: {'skin': 4}
+      triangle 4022: points [7439, 1767, 1870]
+      triangle 4023: points [7439, 1870, 1689]
+   the four points by their index in both files, the posed place the same to 1e-6: {1689: True, 1767: True, 1776: True, 1870: True} (an index need not be the same point in the make's file)
+   close_laugh | the stills' lines: placed: tick 1260, action laugh, line C6.21, weights not 0 22 (the pose 22), in one alone [], the greatest difference of a shared weight 0.00005 | make: tick 1260, action laugh, line C6.21, weights not 0 22 (the pose 22), in one alone [], the greatest difference of a shared weight 0.00005
+      px that differ 305 (x 509..545 y 544..565) | in the four (the placed file's px) 291, beside the four 14 | CONTROL against addendum O (305 and 14): the same
+      of the 14 beside the four: inside a changed triangle of the placed file 0, of the make's 0, of either 0; IN NONE 14 (distance in px to the nearest side of a changed triangle: px 516,544 at 0.36; px 517,544 at 0.32; px 518,544 at 0.28; px 519,544 at 0.24; px 520,544 at 0.20; px 521,544 at 0.16; px 522,544 at 0.13; px 523,544 at 0.09; px 524,544 at 0.05; px 525,544 at 0.01; px 542,544 at 0.25; px 511,547 at 0.33; px 536,561 at 0.06; px 539,563 at 0.31)
+      of all 305 that differ: inside a changed triangle of either file 291; in none 14
+      the four points' px, the placed file: 1689: 542.148, 543.865; 1767: 508.106, 545.183; 1776: 523.343, 546.590; 1870: 545.806, 566.751
+   seat_laugh | the stills' lines: placed: tick 1260, action laugh, line C6.21, weights not 0 22 (the pose 22), in one alone [], the greatest difference of a shared weight 0.00005 | make: tick 1260, action laugh, line C6.21, weights not 0 22 (the pose 22), in one alone [], the greatest difference of a shared weight 0.00005
+      px that differ 13 (x 629..633 y 378..381) | in the four (the placed file's px) 11, beside the four 2 | CONTROL against addendum O (13 and 2): the same
+      of the 2 beside the four: inside a changed triangle of the placed file 0, of the make's 0, of either 0; IN NONE 2 (distance in px to the nearest side of a changed triangle: px 629,379 at 0.20; px 631,380 at 0.07)
+      of all 13 that differ: inside a changed triangle of either file 11; in none 2
+      the four points' px, the placed file: 1689: 633.463, 378.090; 1767: 627.808, 378.303; 1776: 630.339, 378.539; 1870: 634.073, 381.890
+F2 BY STILL (px beside the four that lie in no changed triangle): close_rest 15, seat_rest 4, close_laugh 14, seat_laugh 2
+NOT READ: the spoken stills (no pose record with the head's place). No depth is tested: inside is of the triangle as projected, shown or not.
+ended; 1.6 s; peak memory 296 MB
+exit 0
+root free after the run 1672 MB
