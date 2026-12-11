@@ -1021,3 +1021,30 @@ length of the words. None of his.
   all; 14 of them 3,900 to 4,900. With the 44,002 B of the
   laugh's 14's rows by the lips' box on film ecafd11e: under
   50,000 B, under the spare 90,224 B. A sum, NOT FITTED, no make.
+
+## The JSON words of a shape's normal: the read (4:18 PM MT). J1 to J4 held
+
+MEASURED by file, the JSON words alone, on a copy of the join's
+Sal film a461f884 (5,451,236 B). Reader shape_normal_
+accessors_of_a_file_their_json_words_length.py at 058a3f369
+(committed before its run). Record b6437/b6551_shape_normal_json_
+words_length_a_copy_of_the_joins_sal_head_film.json. Not read
+against his records: none of his holds it (sought by name).
+- the file's JSON chunk is 62,788 B as it stands and 62,788
+  characters written again without spaces: the same length.
+- 70 NORMAL accessors: 13,675 characters. J1 held.
+- they use 140 bufferViews, 0 used by another accessor. J2
+  held. Those take 6,950 characters. J3 held.
+- the word NORMAL in the 70 targets: 910 characters.
+- in all 21,535 characters, 307.64 a target with a NORMAL.
+- by sum (tool), at Sal's mean, 14 such targets: 4,307 characters.
+  With the 44,002 B of the laugh's 14's rows by the lips' box on
+  film ecafd11e: 48,309 B, against the spare 90,224 B:
+  41,915 B left. J4 held.
+What the sum is NOT: it is at Sal's mean, and Donnie's numbers
+in the words run longer (more accessors, larger counts), by a
+few characters a target, not counted; the chunk's padding to 4 B
+is not counted; it is of a head NOT FITTED, and the fitted
+film's bytes stand under no limit I can name (owed by the lead).
+No file made.
+Forecasts in all: 123 cells, 40 not held, 2 not judged.

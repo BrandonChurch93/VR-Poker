@@ -1,0 +1,17 @@
+{
+ "tool": "shape_normal_accessors_of_a_file_their_json_words_length.py",
+ "file": "join.sal-head.film.copy.glb",
+ "sha256": "a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351",
+ "bytes": 5451236,
+ "jsonChunkBytesAsItStands": 62788,
+ "wholeJsonWrittenAgainChars": 62788,
+ "targetsWithANormal": 70,
+ "normalAccessors": 70,
+ "normalAccessorsChars": 13675,
+ "bufferViewsTheyUse": 140,
+ "ofThemUsedByAnotherAccessorToo": 0,
+ "bufferViewsChars": 6950,
+ "normalWordsInTheTargetsChars": 910,
+ "allThreeChars": 21535,
+ "charsATargetWithANormal": 307.64
+}
