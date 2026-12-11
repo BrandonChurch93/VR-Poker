@@ -1,0 +1,9 @@
+== the right end, rows [12224] moved at rest in the head's frame (x + is outward here); file trialR.film.glb; box x 695..722, y 350..378
+ no move, ticks 71 | 100: middles 0 | 0; at least 1 | 0; at most 2 | 1; by piece (px with a place or the middle near) {22332: 2} | {22332: 1}
+ back [0.0, 0.0, -1.0]: AT MOST not 0 to 12 mm; at 12 mm at most 1 | 0, at least 0 | 0, by piece {22332: 1} | {}; middles 0 at both ticks at a step read: 1.00 mm
+ inward [-1.0, 0.0, 0.0]: AT MOST not 0 to 12 mm; at 12 mm at most 2 | 0, at least 0 | 0, by piece {22331: 1, 22332: 1} | {}; middles 0 at both ticks at a step read: 1.00 mm
+ outward [1.0, 0.0, 0.0]: AT MOST not 0 to 12 mm; at 12 mm at most 69 | 66, at least 52 | 45, by piece {21864: 12, 21867: 28, 22332: 35} | {21864: 36, 21867: 6, 22332: 25}; middles 0 at both ticks at a step read: 1.00 mm
+ up [0.0, 1.0, 0.0]: AT MOST not 0 to 12 mm; at 12 mm at most 2 | 0, at least 0 | 0, by piece {22331: 2} | {}; middles 0 at both ticks at a step read: 1.00 mm
+ down [0.0, -1.0, 0.0]: AT MOST not 0 to 12 mm; at 12 mm at most 35 | 38, at least 28 | 28, by piece {22329: 24, 22330: 21, 22332: 5} | {22329: 27, 22330: 23, 22332: 8}; middles 0 at both ticks at a step read: 1.00 mm
+ back with inward [-0.707, 0.0, -0.707]: AT MOST not 0 to 12 mm; at 12 mm at most 2 | 0, at least 0 | 0, by piece {22331: 1, 22332: 2} | {}; middles 0 at both ticks at a step read: 1.00 mm
+ back with up [0.0, 0.707, -0.707]: AT MOST not 0 to 12 mm; at 12 mm at most 2 | 0, at least 0 | 0, by piece {22331: 2} | {}; middles 0 at both ticks at a step read: 1.00 mm

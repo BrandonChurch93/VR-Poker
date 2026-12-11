@@ -1,0 +1,6 @@
+base, tick 71: left at least 65, at most 77 (middles 47); right at least 37, at most 47 (middles 31)
+base, tick 100: left at least 57, at most 65 (middles 46); right at least 57, at most 63 (middles 47)
+A20, tick 71: left at least 65, at most 77 (middles 47); right at least 1, at most 6 (middles 1)
+A20, tick 100: left at least 57, at most 65 (middles 46); right at least 3, at most 7 (middles 1)
+the copy (the trial as fitted in /tmp), tick 71: left at least 12, at most 18 (middles 10); right at least 1, at most 2 (middles 0)
+the copy (the trial as fitted in /tmp), tick 100: left at least 8, at most 16 (middles 3); right at least 0, at most 1 (middles 0)

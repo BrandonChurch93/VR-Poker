@@ -37,20 +37,22 @@ def count(tick, move):
     return int(mid.sum()), int((mid | (pl >= 4)).sum()), int((mid | (pl >= 1)).sum()), tri
 xs = np.sign(P0[rows[0], 0]); DIRS = {'back': (0, 0, -1), 'inward': (-xs, 0, 0), 'outward': (xs, 0, 0), 'up': (0, 1, 0), 'down': (0, -1, 0), 'back with inward': (-xs, 0, -1), 'back with up': (0, 1, -1), 'back with down': (0, -1, -1)}
 print(f"== the {end} end, rows {rows} moved at rest in the head's frame (x {'+' if xs > 0 else '-'} is outward here); file {what.split('/')[-1]}; box x {BOX[0]}..{BOX[1]}, y {BOX[2]}..{BOX[3]}")
-c0 = {t_: count(t_, np.zeros(3)) for t_ in (71, 100)}; print(' no move, ticks 71 | 100: middles %d | %d; at least %d | %d; at most %d | %d; by piece (px with a place or the middle near) %s | %s' % (c0[71][0], c0[100][0], c0[71][1], c0[100][1], c0[71][2], c0[100][2], c0[71][3], c0[100][3]), flush=True)
+c0 = {t_: count(t_, np.zeros(3)) for t_ in (71, 100)}; print(' no move, ticks 71 | 100: by middles %d | %d; at least %d | %d; at most %d | %d; by piece (px with a place or the middle near) %s | %s' % (c0[71][0], c0[100][0], c0[71][1], c0[100][1], c0[71][2], c0[100][2], c0[71][3], c0[100][3]), flush=True)
+print(f" triangles that hang on the rows: " + '; '.join(f"{r_}: {np.nonzero((S[71]['I'] == r_).any(1))[0].size}" for r_ in rows), flush=True)
 for nm, d in DIRS.items():
-    d = np.array(d, float); d /= np.linalg.norm(d); both = lambda s_: [count(t_, d * s_ * .001) for t_ in (71, 100)]; got = {}; last = None
+    d = np.array(d, float); d /= np.linalg.norm(d); got = {}
+    def both(s_):
+        if s_ not in got: got[s_] = [count(t_, d * s_ * .001) for t_ in (71, 100)]
+        return got[s_]
     def first(test):
         prev = 0.0
         for s_ in range(1, 13):
-            c = both(s_); got[float(s_)] = c
-            if test(c):
+            if test(both(float(s_))):
                 for s2 in np.arange(prev + .25, s_, .25):
-                    c2 = both(float(s2)); got[float(s2)] = c2
-                    if test(c2): return float(s2)
+                    if test(both(float(s2))): return float(s2)
                 return float(s_)
             prev = float(s_)
         return None
-    m0 = first(lambda c: c[0][2] == 0 and c[1][2] == 0); md = min((s_ for s_, c in got.items() if c[0][0] == 0 and c[1][0] == 0), default=None)
-    c12 = got.get(12.0); said = f"AT MOST 0 at both ticks from {m0:.2f} mm" if m0 is not None else f"AT MOST not 0 to 12 mm; at 12 mm at most {c12[0][2]} | {c12[1][2]}, at least {c12[0][1]} | {c12[1][1]}, by piece {c12[0][3]} | {c12[1][3]}"
-    print(f" {nm} {np.round(d, 3).tolist()}: {said}; middles 0 at both ticks at a step read: {('%.2f mm' % md) if md is not None else 'none to 12 mm'}", flush=True)
+    lo = first(lambda c: c[0][1] == 0 and c[1][1] == 0); hi = first(lambda c: c[0][2] == 0 and c[1][2] == 0); c12 = both(12.0)
+    print(f" {nm} {np.round(d, 3).tolist()}: AT LEAST 0 at both ticks " + (f"from {lo:.2f} mm" if lo is not None else "not to 12 mm") + "; AT MOST 0 at both ticks " + (f"from {hi:.2f} mm" if hi is not None else "not to 12 mm")
+          + (f"; at 12 mm at least {c12[0][1]} | {c12[1][1]}, at most {c12[0][2]} | {c12[1][2]}, by piece {c12[0][3]} | {c12[1][3]}" if hi is None else '') + (f"; at {lo:.2f} mm at most {both(lo)[0][2]} | {both(lo)[1][2]}, by piece {both(lo)[0][3]} | {both(lo)[1][3]}" if lo is not None and hi != lo else ''), flush=True)
