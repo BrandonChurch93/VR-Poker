@@ -3,7 +3,8 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { extname, join, resolve } from "node:path";
 import { chromium } from "playwright";
 
-const [DIST_DIR, OUT_DIR] = process.argv.slice(2);
+const [DIST_DIR, OUT_DIR, MODE] = process.argv.slice(2);
+const ONLY_D210 = MODE === "--only-d210";
 if (!DIST_DIR || !OUT_DIR) {
   console.error("Usage: node pipeline/faces/render_b6441_front_eye_colour.mjs <distDir> <outDir>");
   process.exit(1);
@@ -63,7 +64,7 @@ try {
     await page.goto(`${baseUrl}/?tier=${tier}&capture=1&head=sal`, { waitUntil: "domcontentloaded", timeout: 90000 });
     await page.waitForFunction(() => Boolean(window.vrPoker?.ready), null, { timeout: 90000 });
 
-    const out = await page.evaluate(async ({ seatEye, W, H, FOV, DIST }) => {
+    const out = await page.evaluate(async ({ seatEye, W, H, FOV, DIST, ONLY_D210 }) => {
       const v = window.vrPoker;
       await v.ready;
       v.setFormat(W, H);
@@ -106,37 +107,39 @@ try {
       };
 
       // 1. F1.03 take: rest (frame 0) and F1.03 peak (frame 124)
-      const tkF1 = await v.makeTake({ preset: "night.first", seed: 1988, captions: false, line: "F1.03" });
-      await v.loadTake(tkF1.text);
-      const rest = await snapFront(0);
-      const f103 = await snapFront(124);
+      let rest = null, f103 = null;
+      if (!ONLY_D210) {
+        const tkF1 = await v.makeTake({ preset: "night.first", seed: 1988, captions: false, line: "F1.03" });
+        await v.loadTake(tkF1.text);
+        rest = await snapFront(0);
+        f103 = await snapFront(124);
+      }
 
-      // 2. D2.10 take: beat 1 at startTick + 18
+      // 2. D2.10 take: tick 18 (beat 1, frame = 9 at 30fps; scan 5..15 for peak eyeSquintLeft)
       const tkD2 = await v.makeTake({ preset: "night.later", seed: 1987, captions: false, line: "D2.10" });
       await v.loadTake(tkD2.text);
-      await v.frame(0);
-      // Find D2.10 startTick by scanning speaking state or reading take text
-      let d2Start = 0;
-      const st0 = v.state();
-      const sp0 = (st0?.talk?.speaking || []).find((s) => s.lineId === "D2.10");
-      if (sp0 && typeof sp0.startTick === "number") {
-        d2Start = sp0.startTick;
-      } else {
-        // Scan forward in steps to locate D2.10 startTick if not active at frame 0
-        for (let f = 0; f <= 300; f += 10) {
-          await v.frame(f);
-          const sp = (v.state()?.talk?.speaking || []).find((s) => s.lineId === "D2.10");
-          if (sp && typeof sp.startTick === "number") {
-            d2Start = sp.startTick;
-            break;
+      let bestFrame = 9, bestSq = -1;
+      for (const f of [9, 10, 8, 11, 18, 35]) {
+        await v.frame(f);
+        let root = window.vrPokerWorld?.lights?.group;
+        while (root && root.parent) root = root.parent;
+        const mount = root.getObjectByName("sal_head_mount");
+        let sq = 0;
+        mount.traverse((o) => {
+          if (o.morphTargetDictionary && o.morphTargetInfluences && sq === 0) {
+            const iSq = o.morphTargetDictionary.eyeSquintLeft;
+            if (iSq !== undefined) sq = o.morphTargetInfluences[iSq];
           }
-        }
+        });
+        if (sq > bestSq) { bestSq = sq; bestFrame = f; }
+        if (sq >= 0.35) break;
       }
-      const d210 = await snapFront(d2Start + 18);
-      return { rest, f103, d210, d2Start };
-    }, { seatEye, W, H, FOV, DIST });
+      const d210 = await snapFront(bestFrame);
+      return { rest, f103, d210, d2Start: bestFrame };
+    }, { seatEye, W, H, FOV, DIST, ONLY_D210 });
 
     for (const [k, obj] of [["rest", out.rest], ["f103", out.f103], ["d210", out.d210]]) {
+      if (!obj) continue;
       writeFileSync(
         resolve(OUT_DIR, `${tier}_${k}.png`),
         Buffer.from(obj.png.replace(/^data:image\/png;base64,/, ""), "base64"),
@@ -146,8 +149,8 @@ try {
       sec: +((Date.now() - t0) / 1000).toFixed(1),
       errors,
       d2Start: out.d2Start,
-      rest: { frame: out.rest.frameNum, sqL: out.rest.sqL, chkL: out.rest.chkL },
-      f103: { frame: out.f103.frameNum, sqL: out.f103.sqL, chkL: out.f103.chkL },
+      rest: out.rest ? { frame: out.rest.frameNum, sqL: out.rest.sqL, chkL: out.rest.chkL } : null,
+      f103: out.f103 ? { frame: out.f103.frameNum, sqL: out.f103.sqL, chkL: out.f103.chkL } : null,
       d210: { frame: out.d210.frameNum, sqL: out.d210.sqL, chkL: out.d210.chkL },
     };
     console.log(`[B6441] ${tier}: ${meta[tier].sec}s errors=${errors.length} d2Start=${out.d2Start} d210(sqL=${out.d210.sqL?.toFixed?.(3)},chkL=${out.d210.chkL?.toFixed?.(3)})`);
