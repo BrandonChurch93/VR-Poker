@@ -2179,3 +2179,23 @@ wear.ts lists donnie_clay_face under KEPT ("kept as the file has
 them"), and both fitted files' head draw wears donnie_clay_face;
 three's loader sets the points' colour on when the draw carries
 COLOR_0.
+
+### The head's own dark points: where they stand in the fitted file. FORECAST, before any run (1:43 PM MT)
+
+Whose the lining's near black is, STATED by file: the first
+builder's mouth_dark.py laid it on purpose (donnie-head.film.json
+and .rough.json, mouthDark, insideLinear 0.008,0.003,0.003: "the
+mouth's inside made the darkest part of the face"). Not a find.
+
+A READ THAT TAKES IN FITTED FILES: nothing MET. By file only: new
+reader dark_points_of_a_head_file_where_they_stand_in_its_fitted_
+file.py takes each point of the standing head file whose own
+colour is under 0.1 (film ecafd11e 2,450; rough 0ede6f9a 141) and
+looks for a point of the fitted file's head draw at the same rest
+place (within 0.01 mm), with its mark and colour there.
+Forecast, not sure of any line:
+- film: under 1 in 10 of the 2,450 have a fitted point at their
+  place; none of those reads under 0.1 there.
+- rough: the 5 skin points are all there, mark 0, at 0.9 or over
+  (the fit's oldInsideColourOff). Of the lining's 136, under half
+  are there; none under 0.1.
