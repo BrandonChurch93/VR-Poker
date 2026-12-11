@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+# /tmp/hapdiff.py <joined list> <table list>: where two lists of zz_fanhap (world tick, kind, seat, json) part. No run of the game.
+import sys, json, re
+def rd(p):
+    out=[]
+    for l in open(p):
+        l=l.rstrip('\n')
+        if not l: continue
+        m=re.match(r'^(\d+) (\S+) (\S*) (\{.*\})$', l)
+        out.append((int(m[1]), m[2], m[3], m[4], l))
+    return out
+A=rd(sys.argv[1]); B=rd(sys.argv[2])
+print(f"JOINED {len(A)} happenings, last tick {A[-1][0]}; TABLE {len(B)} happenings, last tick {B[-1][0]}")
+i=0
+while i<min(len(A),len(B)) and A[i][4]==B[i][4]: i+=1
+print(f"SAME LINE FOR LINE, to the byte: the first {i} happenings" + (f" (the last same one at tick {A[i-1][0]}: {A[i-1][1]} {A[i-1][2]})" if i else ''))
+def short(r):
+    j=json.loads(r[3]); x=''
+    if r[1]=='line_said': x=f" {j['line'].get('speaker')} {j['line'].get('lineId')} \"{j['line'].get('words')}\" why: {str(j['line'].get('why'))[:110]}"
+    elif r[1]=='move': x=f" {j.get('move')} {j.get('stacks')}"
+    return f"{r[0]} {r[1]} {r[2]}{x}"
+print("FROM 4 BEFORE THE FIRST DIFFERENCE, 14 lines of each:")
+for k in range(max(0,i-4), i+10):
+    a=short(A[k]) if k<len(A) else '-'; b=short(B[k]) if k<len(B) else '-'
+    print(f"  [{k}] JOINED {a}\n  [{k}] TABLE  {b}")
+# the game without the lines said and without ticks: kind, seat and the json less its tick fields
+def game(L):
+    out=[]
+    for r in L:
+        if r[1] in ('line_said',): continue
+        j=json.loads(r[3]); j.pop('tick',None)
+        out.append((r[0], r[1]+' '+r[2]+' '+json.dumps(j,sort_keys=True)))
+    return out
+GA=game(A); GB=game(B)
+k=0
+while k<min(len(GA),len(GB)) and GA[k][1]==GB[k][1]: k+=1
+print(f"THE GAME'S HAPPENINGS WITHOUT THE LINES SAID AND WITHOUT TICKS: joined {len(GA)}, table {len(GB)}; the same in kind, seat and content for the first {k}" + ("" if k==min(len(GA),len(GB)) and len(GA)==len(GB) else f"; the first that differs: JOINED {GA[k][0]} {GA[k][1][:160]} | TABLE {GB[k][0]} {GB[k][1][:160]}" if k<min(len(GA),len(GB)) else "; one list ends"))
+# the tick offset of the same game happenings, where it changes
+prev=None; changes=[]
+for x in range(k):
+    d=GA[x][0]-GB[x][0]
+    if d!=prev: changes.append((x, GA[x][0], GB[x][0], d, GA[x][1][:60])); prev=d
+print(f"JOINED TICK LESS TABLE TICK over those {k}: it changes {len(changes)-1} times; each change (index, joined tick, table tick, difference, what):")
+for c in changes[:60]: print(f"  {c}")
+# the lines said: by lineId in order
+LA=[(r[0], json.loads(r[3])['line'].get('lineId'), json.loads(r[3])['line'].get('speaker')) for r in A if r[1]=='line_said']
+LB=[(r[0], json.loads(r[3])['line'].get('lineId'), json.loads(r[3])['line'].get('speaker')) for r in B if r[1]=='line_said']
+m=0
+while m<min(len(LA),len(LB)) and LA[m][1:]==LB[m][1:]: m+=1
+print(f"LINES SAID: joined {len(LA)}, table {len(LB)}; the same line ids in order for the first {m}" + (f"; then JOINED {LA[m]} | TABLE {LB[m]}" if m<min(len(LA),len(LB)) else ''))
+sa=set(x[1] for x in LA); sb=set(x[1] for x in LB)
+print(f"LINE IDS SAID ONLY ON JOINED ({len(sa-sb)}): {sorted(sa-sb)[:40]}")
+print(f"LINE IDS SAID ONLY ON TABLE ({len(sb-sa)}): {sorted(sb-sa)[:40]}")

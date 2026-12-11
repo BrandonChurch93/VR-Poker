@@ -1,0 +1,45 @@
+B6398 (4), THE SECOND READ: ON WHAT TICK AND BY WHAT HAPPENING THE TWO NIGHTS OF SEED 2 PART. FORECAST, PUSHED BEFORE THE RUN.
+Written 12:32:02 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Read-only: one process, the
+WORLD alone (nothing drawn), nothing built, laid, named, offered or placed; no bar moved, no test changed. Headset: UNKNOWN.
+
+1. WHAT IS HELD (MEASURED by me, NOT CAST by the first table)
+   Print b6398.4.cut36.print.txt at fcce69c9: Sal's first 11 cuts of seed 2 (ticks 4888 to 20272) are the same on the joined
+   code (ab14c7dc's src) and on the pot trial's mended code (34cd2458); from the 12th the joined code's deals stand 88 ticks
+   later (26332 against 26244). So the nights part between tick 20272 and tick 26244. By what: NOT READ.
+   The files on disk do not hold it for this code: the cut36 files print cuts only. For the JOINED code I hold the list of
+   every happening of the game's of seed 2: /home/user/prints/fanhap.line.e08ada24.s2.txt (my run of 2:05:00 PM Dec 9 on
+   e08ada24, whose src is ab14c7dc's: git diff --stat e08ada24 ab14c7dc -- src prints nothing): 71,492 ticks, 1,008
+   happenings, sha256 9d61d5df6fc021696be26e4e1e9d652d2406f6694bf956e9f52d7c437d9fb65f. For this code I hold none. So one run.
+
+2. THE READ
+   Probe: /home/user/probes/zz_fanhap.test.ts sha256 cc3a7e3a0efb45540061f4b716d032e65c1996e85885d7d175b94d5c0b233399,
+   UNCHANGED (beside this paper as zz_fanhap.test.ts.txt): the world alone, night.first to its end by the made-up player, the
+   sound's list read first; it writes "world tick, kind, seat, the happening" a line, outside the tree.
+   Tree: 34cd2458c015fe6b85148fad5c8ae075420e8179 detached, 0 changes; the probe untracked beside, taken out again.
+   Command, whole: /tmp/probe.sh zz_fanhap /home/user/prints/b6398.4b.fanhap.table.34cd2458.raw.txt ZZ_SEEDS=2 ZZ_OUT=/home/user/prints/b6398.4b.fanhap.table.34cd2458
+   which runs: ZZ_SEEDS=2 ZZ_OUT=/home/user/prints/b6398.4b.fanhap.table.34cd2458 NO_COLOR=1 npx vitest run --project unit tests/zz_fanhap.test.ts
+   then, no run of the game: python3 /tmp/hapdiff.py /home/user/prints/fanhap.line.e08ada24.s2.txt /home/user/prints/b6398.4b.fanhap.table.34cd2458.s2.txt
+   (hapdiff.py.txt beside this paper; tried once on two lists I hold that are the same: it printed 1,008 of 1,008 the same).
+   Once. Free memory read first (not under 1,500 MB); disk not under 2,000 MB free.
+
+3. THE FORECAST (mine, STATED, written before the run)
+   a. Certain: the night is 71,632 ticks (the cut36 run read it on this code). EXIT 0.
+   b. The run 15 to 45 s (51.03 s for both seeds on the joined code).
+   c. Happenings: 1,000 to 1,016 (1,008 on the joined code).
+   d. The two lists are the same line for line up to a first difference that stands at a world tick from 20,273 to
+      26,244. My narrower guess, held less surely: from 21,482 to 22,653, between hand 3's pot_ended and its pot_pushed,
+      at or beside the line F1.33 (Donnie, "laughing so hard he cannot finish the sentence", said at tick 21485 on the
+      joined code, "asked for by the address or the review ..."), because ab14c7dc's own subject is the men's laugh counts.
+   e. The game without the lines said (kinds, seats, moves, cards, in order) is the SAME game on both to the night's end;
+      only ticks and lines said differ. Held less surely than d: the men's acts differ after the parting (4 sips against 7).
+   f. Joined tick less table tick of the same happening: 0 before the parting, then +88 at the deal of hand 5 or 6
+      (26332 against 26244), and -52 by tick 66,000 on; it changes more than twice in the night.
+   RED NOT FORECAST, mailed at once: the run not exit 0 or the night not 71,632 ticks; a first difference before tick
+   20,273; a first difference after tick 26,244; the game itself (a move, a card, a winner) differing.
+
+4. WHAT IT WOULD AND WOULD NOT SAY
+   WOULD: the tick and the happening at which the nights part, and whether the game is the same game on both codes. If the
+   first difference is a line said on one code and not the other (or lasting otherwise), the 2 steps over 60 mm on the
+   joined code hang on a shift of the night's ticks, which no row of the table's holds still.
+   WOULD NOT: say which commit brings the difference; say whether the difference is the sound's list (772 against 762
+   items) or the men's code; read the pot trial on the joined code; read seed 1987 or bar 8.
