@@ -1,0 +1,7 @@
+texels changed, f080 against the null: texels that differ: 63615 of 1048576; greatest step 120; rows y 834..1019
+texels changed, f095 against the null: texels that differ: 64707 of 1048576; greatest step 175; rows y 834..1019
+the same draw twice (as it stands against after_all_back.png): 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+the null picture fed against as it stands: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+this run's as it stands against the first run's: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+px changed, f080 against as it stands: 2720x1530 px: differ at all 15627; by a step over 8 of 255: 6593; their box: x 925 to 1789, y 1065 to 1216; th
+px changed, f095 against as it stands: 2720x1530 px: differ at all 15863; by a step over 8 of 255: 7419; their box: x 925 to 1790, y 1065 to 1217; th

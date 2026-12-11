@@ -1,0 +1,8 @@
+rough: picture 512 x 512; texels that differ in rows 417..509, columns 0..511
+ furrow 1: rows 422..428 (7 texels wide); lowest mean ratio 0.795 at row 423; the dark's weighted middle 424.64; the thread's (red less blue, top tenth by row) 424.58; apart 0.07 texels
+ furrow 2: rows 435..441 (7 texels wide); lowest mean ratio 0.802 at row 436; the dark's weighted middle 437.76; the thread's (red less blue, top tenth by row) 437.75; apart 0.01 texels
+ furrow 3: rows 499..505 (7 texels wide); lowest mean ratio 0.810 at row 500; the dark's weighted middle 501.82; the thread's (red less blue, top tenth by row) 501.81; apart 0.01 texels
+film: picture 1024 x 1024; texels that differ in rows 834..1019, columns 0..1023
+ furrow 1: rows 843..856 (14 texels wide); lowest mean ratio 0.801 at row 846; the dark's weighted middle 849.17; the thread's (red less blue, top tenth by row) 849.13; apart 0.05 texels
+ furrow 2: rows 869..882 (14 texels wide); lowest mean ratio 0.803 at row 872; the dark's weighted middle 875.44; the thread's (red less blue, top tenth by row) 875.43; apart 0.02 texels
+ furrow 3: rows 997..1010 (14 texels wide); lowest mean ratio 0.804 at row 1007; the dark's weighted middle 1003.55; the thread's (red less blue, top tenth by row) 1003.52; apart 0.03 texels

@@ -145,3 +145,39 @@ r/g 1.362 to 1.400 (1.34 to 1.40; film's left at 0.65 reads 91 over 65, 1.400, o
 Red: the thread stands still (film's left 72.2 to 70.4 steps) and the box's cloth falls (46.4 to 43.3), so (T1) rises
 with every depth. On film's left cuff, which stands 0.056 under the bar's top before any dark is laid, the depth that
 brings one row of four inside the copies' lowest line already puts (T1) outside.
+
+## Added 21:58 MT: film carried two depths further, 0.80 and 0.95 (frw2.sh; a step beyond the three named, said to the lead first)
+
+Controls (MEASURED): the same draw twice, 0 px; the null fed against the page as it stands, 0 px; this run's frame as it
+stands against the first run's, 0 px, and cloth_rows.py reads the same lines on it. Texels changed against the null:
+63,615 and 64,707 of 1,048,576, greatest steps 120 and 175. Px changed: 15,627 and 15,863.
+
+| depth | cuff | span over box, thread left out | lowest line by the first, second row | where, px off the row | under 0.95 over, W | on the row's line | hem's side, 2 and 3 px off | far side |
+|---|---|---|---|---|---|---|---|---|
+| none (stands, this run) | right | 1.004 | 0.91, 0.95 | +4, -2 | 0.004, 0.000 | 1.15, 1.10 | 0.99, 0.97 | 1.01, 1.01 |
+| none (stands, this run) | left | 1.000 | 0.93, 0.95 | +5, +5 | 0.009, 0.000 | 1.16, 1.00 | 1.00, 0.99 | 1.02, 1.01 |
+| 0.80 | right | 0.941 | 0.72, 0.76 | +0, +0 | 0.036, 0.031 | 0.72, 0.76 | 0.84, 0.85 | 0.87, 0.87 |
+| 0.80 | left | 0.934 | 0.73, 0.77 | +0, -2 | 0.040, 0.031 | 0.73, 0.83 | 0.78, 0.81 | 0.83, 0.86 |
+| 0.95 | right | 0.929 | 0.65, 0.64 | +0, +0 | 0.036, 0.031 | 0.65, 0.64 | 0.80, 0.82 | 0.83, 0.85 |
+| 0.95 | left | 0.920 | 0.61, 0.72 | +0, -2 | 0.040, 0.031 | 0.61, 0.81 | 0.73, 0.77 | 0.78, 0.84 |
+
+| depth | cuff | the tool's span over box (thread and all) | (T1)'s own measure by the box | thread over cloth, thread left out: box, span | the cuff's median, steps of 255 | rim over the cuff = steps | last 3 px over the cuff = steps |
+|---|---|---|---|---|---|---|---|
+| none (stands, this run) | right | 1.043 | 1.442 | 1.499, 1.496 | 50.8 | 1.154 = 58.6 | 0.707 = 35.9 |
+| none (stands, this run) | left | 1.045 | 1.530 | 1.594, 1.596 | 49.7 | 1.137 = 56.5 | 0.709 = 35.2 |
+| 0.80 | right | 0.963 | 1.521 | 1.564, 1.737 | 44.8 | 1.314 = 58.9 | 0.838 = 37.5 |
+| 0.80 | left | 0.959 | 1.609 | 1.689, 1.894 | 44.5 | 1.266 = 56.3 | 0.774 = 34.4 |
+| 0.95 | right | 0.940 | 1.545 | 1.587, 1.771 | 44.0 | 1.339 = 58.9 | 0.854 = 37.6 |
+| 0.95 | left | 0.952 | 1.658 | 1.712, 1.955 | 43.8 | 1.290 = 56.5 | 0.813 = 35.6 |
+
+(T1) and (T2) by the bars' own tool and boxes (t_frw_t2.txt): right 1.529 and 1.545, inside; left 1.657 and 1.674,
+OUTSIDE by 0.047 and 0.064. (T2): inside at 0.80; at 0.95 the left's r/g reads 1.406, 0.006 over the bar's top.
+
+The fall of the two banks from the frame as it stands (frw_fall.py, t_frw_fall.txt): on film the banks fall alike,
+0.00 to 0.03 apart at the first three depths and 0.01 to 0.05 at the two further; on rough 0.00 to 0.08 apart, the
+hem's side the lower on two rows of four at 0.65 (0.06 and 0.08). In the picture itself the dark's middle lies 0.01
+to 0.07 texels from the thread's on all three rows of both tiers (frw_banks.py, t_frw_banks.txt): the paint is even
+about the row. Why rough's still is not on two rows: UNKNOWN; the tool counts in whole px.
+
+A word mended: the bell laid is exp(-(v/0.0044)^2). 0.0044 of the sheet's v is 1.28 mm, its half width at 1/e of its
+depth; at half its depth the bell is 2.1 mm wide. Where a mail of mine says "1.3 mm wide" it is that half width.

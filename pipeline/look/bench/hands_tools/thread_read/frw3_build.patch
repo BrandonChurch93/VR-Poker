@@ -1,0 +1,14 @@
+746c746,756
+<     denim_lin = denim_lin * (1.0 - stitch_mask[..., None]) + stitch_col[None, None, :] * stitch_mask[..., None]
+---
+>     # reads only (frw_build.py; a page fed from /tmp): a dark through the row's own line, in the colour alone. The thread is laid over it
+>     # by the next line, so it shows where no stitch lies and on the stitch's two banks. Depth 0 is the standing picture, texel for texel.
+>     _fd, _fw = float(os.environ.get("HANDS_FURROW_DEPTH", "0")), float(os.environ.get("HANDS_FURROW_W", "0.0044"))
+>     if _fd > 0:
+>         _furrow = np.zeros((res, res), dtype=np.float64)
+>         for sv in STITCH_ROWS_V:
+>             _furrow = np.maximum(_furrow, np.exp(-((vv - sv) / _fw) ** 2))
+>         denim_lin *= (1.0 - _fd * _furrow[..., None])
+>     # reads only (frw3_build.py): the thread takes a share of that dark. Share 0 is frw_build.py's picture, texel for texel.
+>     _ts = float(os.environ.get("HANDS_FURROW_THREAD", "0"))
+>     denim_lin = denim_lin * (1.0 - stitch_mask[..., None]) + stitch_col[None, None, :] * (1.0 - _ts * _fd) * stitch_mask[..., None]
