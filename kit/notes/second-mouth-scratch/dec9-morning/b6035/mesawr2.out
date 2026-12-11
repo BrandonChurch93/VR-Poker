@@ -1,0 +1,44 @@
+B6035 (3): wr2's rough 89529eaa on Mesa's software GL, ONE draw, read. Written at 9:51:57 PM MT Dec 10. Disk 3512 MB.
+Words, cost, floor and wrapper first: df32f5f5. Nothing made, carried, placed or named. No bar moved. No test of the tree changed.
+RED FIRST
+1. Line 4 stays NOT MET: on the swiftshader, the standing row, wr2 reads dots 6, 1, 4, 2 and near class 1 px (445,362, tick 71).
+   Mesa's draw takes nothing off the list. A card's GL is UNKNOWN; whether a headset draws the dots is UNKNOWN.
+2. The dots rows have never read above 0 on Mesa's, on the base or on wr2. That they can see there rests on the same file reading
+   6, 1, 4, 2 on the swiftshader, on its near-class row reading 14 and 8 px on Mesa's draw of the base, and on the blank page
+   (Mesa's draws all six strips that stand before a sheet).
+3. No red row in this draw, so none that is on no list of mine.
+WHICH GL (glprobe.mjs in the draw's own shell, before and after): "ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)" both
+ times, MAX_SAMPLES 8. The page asked GL for 4 samples.
+THE COST: 48 s. Disk 3,517 MB before, LOWEST 3,355 MB while it ran (forecast about 3,320; floor 3,000), 3,512 MB after. Records
+ kept: /tmp/l31/keep_mesa_wr2, 16 files, 6 MB. The run tree is back at 4afd7ee6e, 0 stray; /tmp/lay gone.
+MEASURED (bash draw2.sh mesa_wr2 /tmp/l31/fardots.mesa.test.ts rough g /tmp/l18/wr2.rough.glb; log /tmp/l31/mesa_wr2.log):
+ The file's rows: 8 passed, 0 failed (12 skipped: the film's). Dots 0, 0, 0, 0. Near class 0, 0, 0, 0 px.
+ (1) THE DOTS, as worded before: of the 13 dot px in Mesa's list, 0. The file left 0 dots at each tick. It holds.
+ (2) 445,362 AT TICK 71, as worded before: not in Mesa's list; the near-class row reads 0 px. It holds.
+ (3) The 7 px beside: 0 in Mesa's list. Near class at ticks 40, 100, 125: 0. It holds.
+ The piece shows in ONE piece at each tick: 1646, 6555, 7449, 298 px (the swiftshader on wr2: 1655, 6561, 7447, 304).
+ With the samples off on Mesa's: lists 1492, 6376, 7265, 225 px; dots 0; near class 0.
+IN WORDS: on Mesa's llvmpipe wr2's rough reads every row of the far-dots file's rough tier at 0. The two things red on the
+ swiftshader, the 13 dots and the one near-class px, are not drawn by Mesa's. The cause stays printed beside line 4: the swiftshader's
+ depth read at a sample, turned over in x (b6025/glslope.out).
+UNKNOWN: a card's GL (the lead's to arrange; not arranged tonight).
+THE PRINT
+tick 40 samples on: list 1646 px; dots the file left 0; of the 13 in the list 0; of the 7 beside 0; near class px 0
+tick 40 samples off: list 1492 px; dots the file left 0; of the 13 in the list 0; of the 7 beside 0; near class px 0
+tick 71 samples on: list 6555 px; dots the file left 0; of the 13 in the list 0; of the 7 beside 0; near class px 0
+tick 71 samples off: list 6376 px; dots the file left 0; of the 13 in the list 0; of the 7 beside 0; near class px 0
+tick 100 samples on: list 7449 px; dots the file left 0; of the 13 in the list 0; of the 7 beside 0; near class px 0
+tick 100 samples off: list 7265 px; dots the file left 0; of the 13 in the list 0; of the 7 beside 0; near class px 0
+tick 125 samples on: list 298 px; dots the file left 0; of the 13 in the list 0; of the 7 beside 0; near class px 0
+tick 125 samples off: list 225 px; dots the file left 0; of the 13 in the list 0; of the 7 beside 0; near class px 0
+9: ✓  browser  tests/world.donnie.fardots.test.ts > : the inside of his mouth shows at no px outside its opening (B3788 (1), (2); B3828 (2)) > rough, tick 40, the samples as the tier ships them: dot
+34: ✓  browser  tests/world.donnie.fardots.test.ts > : the inside of his mouth shows at no px outside its opening (B3788 (1), (2); B3828 (2)) > rough, tick 71, the far tick, the samples as the tier 
+35: ✓  browser  tests/world.donnie.fardots.test.ts > : the inside of his mouth shows at no px outside its opening (B3788 (1), (2); B3828 (2)) > rough, tick 100, the samples as the tier ships them: d
+36: ✓  browser  tests/world.donnie.fardots.test.ts > : the inside of his mouth shows at no px outside its opening (B3788 (1), (2); B3828 (2)) > rough, tick 125, the samples as the tier ships them: d
+44: ✓  browser  tests/world.donnie.fardots.test.ts > : no triangle of the mouth's piece stands before the skin's front at a px that shows (B3880 (2)) > rough, tick 40, the px where the piece shows w
+45: ✓  browser  tests/world.donnie.fardots.test.ts > : no triangle of the mouth's piece stands before the skin's front at a px that shows (B3880 (2)) > rough, tick 71, the px where the piece shows w
+46: ✓  browser  tests/world.donnie.fardots.test.ts > : no triangle of the mouth's piece stands before the skin's front at a px that shows (B3880 (2)) > rough, tick 100, the px where the piece shows 
+47: ✓  browser  tests/world.donnie.fardots.test.ts > : no triangle of the mouth's piece stands before the skin's front at a px that shows (B3880 (2)) > rough, tick 125, the px where the piece shows 
+      Tests  8 passed | 12 skipped (20)
+before the far draw 9:50:11 PM memory 7163 disk 3517
+after the far draw: CAP ended after 48 s; wtJ 4afd7ee6e stray 0 9:51:02 PM ; kept 16 files, 6 MB 9:51:05 PM memory 7144 disk 3512
