@@ -598,3 +598,21 @@ of the card's widest picture NOT summed, so these are floors):
 So a NORMAL in ONE shape doubles the head's shapes' texture on
 the card for all shapes, 13.4 MB more on the film head. UNKNOWN:
 what that does to the page's frame time; no draw was made.
+
+## FORECAST for the sum at the seven points of the band (3:47 PM MT)
+
+Sought first: my B5546 (2) record (NOT_MET.md 1086 to 1101) holds
+the light alone at seven film points of the lips' band (3068,
+2996, 2918, 2995, 2852, 3149, 3215) as shaded today and "turned"
+(the moved surface's normal): 0.04 to 0.17 today, 0.15 to 0.26
+turned (standing film). It does not say what rows in the shapes
+would give there.
+
+Reader: shaded_normal_at_named_points_under_a_face_if_named_
+shapes_carried_rows_by_sum_no_file_made.py (the sum reader's
+lines whole, with --points), committed with this block, not yet
+run. Film ecafd11e (NOT FITTED), F1.33's peak. STATED, from no
+run:
+- Z10: with no rows, 5 or more of the 7 are over 30 degrees off.
+- Z11: with rows in all 14, 4 or more of the 7 stay over 10
+  degrees off.
