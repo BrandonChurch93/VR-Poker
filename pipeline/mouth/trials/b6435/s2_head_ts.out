@@ -1,0 +1,3 @@
+5:import { loadGlb } from "../core/prefetch";
+71:  root.traverse((o) => {
+190:  const gltf = await loadGlb(headFile(options.url, options.tier));

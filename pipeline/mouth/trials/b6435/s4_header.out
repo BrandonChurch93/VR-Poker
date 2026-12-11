@@ -1,0 +1,23 @@
+file /dev/shm/mi/b6374/draw/vince_tip.rough.glb 3539896 B sha256 cf2fda54cd2315dc
+asset {'version': '2.0', 'generator': 'pipeline/heads/vince/tripo/fit_head.py'}
+extensionsUsed ['KHR_materials_clearcoat']
+materials:
+  0 {"name": "clay_head", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "roughnessFactor": 1, "metallicRoughnessTexture": {"index": 2, "texCoord": 1}}, "normalTexture": {"index": 1}}
+  1 {"extensions": {"KHR_materials_clearcoat": {"clearcoatFactor": 1, "clearcoatRoughnessFactor": 0.0949999988079071}}, "name": "clay_eye", "pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": 0.05000000074505806, "baseColorTexture": {"index": 3}}}
+  2 {"name": "clay_toothpick", "pbrMetallicRoughness": {"baseColorFactor": [0.62, 0.47, 0.36, 1.0], "metallicFactor": 0, "roughnessFactor": 0.6}}
+textures 4 images 4
+mesh 0 eyeball_L prim 0 material 1 attrs ['NORMAL', 'POSITION', 'TEXCOORD_0'] targets 0
+mesh 1 eyeball_R prim 0 material 1 attrs ['NORMAL', 'POSITION', 'TEXCOORD_0'] targets 0
+mesh 2 toothpick prim 0 material 2 attrs ['NORMAL', 'POSITION'] targets 0
+mesh 3 head prim 0 material 0 attrs ['COLOR_0', 'NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0', 'TEXCOORD_1', '_PART'] targets 68
+    COLOR_0 accessor 14 {"bufferView": 14, "componentType": 5121, "count": 7439, "type": "VEC4", "normalized": true}
+    _PART accessor 15 {"bufferView": 15, "componentType": 5126, "count": 7439, "type": "SCALAR"}
+mesh 3 rows 7439 COLOR_0 dtype uint8 shape (7439, 4)
+   part 0.0 rows 4203 distinct 3 most: [([255, 255, 255, 255], 3560), ([157, 52, 44, 255], 598), ([13, 4, 4, 255], 45)]
+   part 1.0 rows 441 distinct 1 most: [([223, 201, 151, 255], 441)]
+   part 2.0 rows 441 distinct 1 most: [([223, 201, 151, 255], 441)]
+   part 3.0 rows 57 distinct 9 most: [([144, 41, 37, 255], 42), ([143, 40, 37, 255], 8), ([131, 35, 33, 255], 1)]
+   part 4.0 rows 322 distinct 14 most: [([115, 29, 29, 255], 304), ([122, 32, 31, 255], 3), ([118, 30, 29, 255], 2)]
+   part 5.0 rows 419 distinct 1 most: [([10, 2, 2, 255], 419)]
+   part 6.0 rows 1496 distinct 1 most: [([255, 255, 255, 255], 1496)]
+   part 7.0 rows 60 distinct 1 most: [([255, 255, 255, 255], 60)]

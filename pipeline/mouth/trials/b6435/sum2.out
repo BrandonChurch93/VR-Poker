@@ -1,0 +1,12 @@
+lights (white; 1 = the lining gives back its whole colour):  [0.0, 0.0109, 0.0358, 0.0716, 0.0879, 0.1736, 0.2455, 0.3291, 1.0]
+the px that the print holds and the light the sum gives them: [0,0,0] under 0.0716; [1,0,0] 0.0716-0.1036; [4,0,0] 0.1736; red 7 0.2455; red 11 0.3291
+as stored now [10, 2, 2], no floor
+   light 0.0000: [0, 0, 0] luma 0.0; light 0.0109: [0, 0, 0] luma 0.0; light 0.0358: [0, 0, 0] luma 0.0; light 0.0716: [0, 0, 0] luma 0.0; light 0.0879: [1, 0, 0] luma 0.3; light 0.1736: [4, 0, 0] luma 1.2; light 0.2455: [7, 0, 0] luma 2.1; light 0.3291: [11, 0, 1] luma 3.4; light 1.0000: [38, 5, 6] luma 15.0
+stored [39, 8, 8] (times 3.88), no floor
+   light 0.0000: [0, 0, 0] luma 0.0; light 0.0109: [0, 0, 0] luma 0.0; light 0.0358: [3, 0, 0] luma 0.9; light 0.0716: [8, 0, 0] luma 2.4; light 0.0879: [12, 1, 1] luma 4.3; light 0.1736: [26, 3, 3] luma 9.9; light 0.2455: [36, 5, 5] luma 14.3; light 0.3291: [47, 7, 9] luma 19.2; light 1.0000: [113, 30, 33] luma 55.2
+stored [255, 51, 51] (times 25.5), no floor
+   light 0.0000: [0, 0, 0] luma 0.0; light 0.0109: [8, 0, 0] luma 2.4; light 0.0358: [35, 4, 5] luma 13.4; light 0.0716: [63, 12, 14] luma 27.5; light 0.0879: [75, 16, 19] luma 34.0; light 0.1736: [123, 34, 37] luma 61.0; light 0.2455: [153, 48, 51] luma 79.7; light 0.3291: [179, 63, 65] luma 97.9; light 1.0000: [252, 142, 137] luma 174.3
+as stored now, floor of red alone 0.01156 linear
+   light 0.0000: [8, 0, 0] luma 2.4; light 0.0109: [9, 0, 0] luma 2.7; light 0.0358: [10, 0, 0] luma 3.0; light 0.0716: [12, 0, 0] luma 3.6; light 0.0879: [13, 0, 0] luma 3.9; light 0.1736: [17, 0, 0] luma 5.1; light 0.2455: [20, 0, 0] luma 6.0; light 0.3291: [23, 0, 1] luma 7.0; light 1.0000: [47, 5, 6] luma 17.7
+as stored now, floor of the stored hue 0.01091 linear in red
+   light 0.0000: [9, 0, 0] luma 2.7; light 0.0109: [9, 0, 0] luma 2.7; light 0.0358: [10, 0, 1] luma 3.1; light 0.0716: [12, 1, 1] luma 4.3; light 0.0879: [13, 1, 1] luma 4.6; light 0.1736: [17, 1, 1] luma 5.8; light 0.2455: [20, 2, 2] luma 7.4; light 0.3291: [23, 2, 2] luma 8.3; light 1.0000: [47, 7, 9] luma 19.2

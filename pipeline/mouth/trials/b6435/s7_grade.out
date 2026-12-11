@@ -1,0 +1,52 @@
+12:45 PM
+== sampler.ts grade lines
+14:  exposure: number;
+16:  gain: [number, number, number];
+18:  lift: [number, number, number];
+19:  saturation: number;
+20:  /** "aces" or "none" (none shows linear light, clipped: a diagnostic). */
+21:  toneCurve: string;
+73:// The tone curve is three.js's own ACES fit, so a frame drawn straight to a headset by the renderer's
+77:uniform float exposure;
+78:uniform vec3 gain;
+79:uniform vec3 lift;
+80:uniform float saturation;
+88:vec3 aces(vec3 color) {
+91:  color *= exposure / 0.6;
+102:  c = curve == 1 ? aces(c) : clamp(c * exposure, 0.0, 1.0);
+103:  c = c * gain + lift;
+105:  c = mix(vec3(luma), c, saturation);
+142:        exposure: { value: 1 },
+143:        gain: { value: new THREE.Vector3(1, 1, 1) },
+144:        lift: { value: new THREE.Vector3(0, 0, 0) },
+145:        saturation: { value: 1 },
+377:    u.exposure.value = o.grade.exposure;
+378:    u.gain.value.set(...o.grade.gain);
+379:    u.lift.value.set(...o.grade.lift);
+380:    u.saturation.value = o.grade.saturation;
+381:    u.curve.value = o.grade.toneCurve === "none" ? 0 : 1;
+== look.json grade
+3:  "exposure": 1.0,
+4:  "toneCurve": "aces",
+181:  "grade": {
+182:    "gain": [
+187:    "lift": [
+192:    "saturation": 1
+== api.ts 170-182
+  if (!gl) throw new Error("no-webgl2");
+  const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, context: gl });
+  // B4797 (3), a trial: a skeleton's bones are sent only when they are not the bytes last sent.
+  sendBonesIfChanged();
+  // B2523 (2): turn off synchronous shader error checks on the live page's path; capture mode and tests keep it on.
+  renderer.debug.checkShaderErrors = o.checkShaderErrors ?? o.mode !== "live";
+  renderer.setPixelRatio(1);
+  renderer.setSize(o.width, o.height, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.info.autoReset = false;
+  // B1246 / B1259 (1)/(2): deterministic solid sort by name and path (never id) across capture,
+== env / hemisphere on the page
+0743e0b4:src/world/HANDOVER.md:263:  `SpotLight` line 26, its shadow line 28, the fill line 39, the bounce's `HemisphereLight` line 41, `group.add`
+0743e0b4:src/world/lights.ts:967:  const fill = new THREE.HemisphereLight(new THREE.Color(g.fill.sky), new THREE.Color(g.fill.ground), 0);
+0743e0b4:src/world/lights.ts:969:  const bounce = new THREE.HemisphereLight(new THREE.Color(g.lamp.bounce.sky), new THREE.Color(g.lamp.bounce.ground), 0);

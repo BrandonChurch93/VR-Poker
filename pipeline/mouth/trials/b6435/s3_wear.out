@@ -1,0 +1,63 @@
+== wear.ts 20-70
+
+/**
+ * Kept as the file has them: config/look.json's wool is Sal's purple pinstripe suit rather than Vince's
+ * charcoal tailored trousers, and look.json has no dedicated belt, buckle, button, or loafer entry.
+ */
+export const KEPT: readonly string[] = [
+  "vince_cloth_trousers",
+  "vince_leather_belt",
+  "vince_metal_buckle",
+  "vince_button",
+  "vince_leather_shoe",
+  // The rough tier's second mesh (pipeline/blender/rough_pack.mjs): skin, turtleneck, trousers, belt, buckle,
+  // buttons and shoes as one draw, each part's colour painted on its corners (COLOR_0). Kept as the file has it.
+  "vince_painted",
+  // His built head's own materials (public/assets/men/vince-head.*.glb, its builder's): kept as the file has them.
+  "clay_head",
+  "clay_hair",
+  "clay_eye",
+  "clay_iris",
+  "clay_pupil",
+  "clay_toothpick",
+  "clay_brow",
+  // Seat-side procedural props (src/scenes/vince/puppet/props.ts)
+  "vince.prop.cards",
+  "vince.prop.glassWall",
+  "vince.prop.whiskeyLiquid",
+];
+
+/** A file's material name without the ".001" Blender adds to a second copy. */
+export const plainName = (name: string): string => name.replace(/\.\d+$/, "");
+
+/** WORN, KEPT or NEITHER, for one material name of a file. */
+export const wornAs = (name: string): { as: "WORN"; world: MaterialName } | { as: "KEPT" } | { as: "NEITHER" } => {
+  const plain = plainName(name);
+  const world = WORN[plain];
+  if (world) return { as: "WORN", world };
+  return KEPT.includes(plain) ? { as: "KEPT" } : { as: "NEITHER" };
+};
+
+export interface Wear {
+  /** file material name -> the world's material it was changed for. */
+  worn: Record<string, MaterialName>;
+  /** file material names left as the file has them, by the list. */
+  kept: string[];
+  /** file material names in neither list: left as the file has them. */
+  neither: string[];
+}
+
+/** Changes the materials under `root` by name. `make` defaults to the world's `worldMaterial`. */
+export const wearWorld = (
+  root: THREE.Object3D,
+== headdrawn.ts hits
+== man.ts hits
+117:  /** Disposes every geometry and material under root. */
+339:          _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
+383:          _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
+410:          _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
+710:    const mats = new Set<THREE.Material>();
+715:      if (Array.isArray(mesh.material)) {
+716:        for (const m of mesh.material) mats.add(m);
+717:      } else if (mesh.material) {
+718:        mats.add(mesh.material);

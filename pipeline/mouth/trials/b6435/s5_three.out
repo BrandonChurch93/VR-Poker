@@ -1,0 +1,91 @@
+drwxr-xr-x 4 user user 1760 Dec  9 18:55 node_modules
+lrwxrwxrwx 1 user user   48 Dec  9 18:51 node_modules/three -> /home/user/workspace/VR-Poker/node_modules/three
+3:  "version": "0.185.0",
+== GLTFLoader.js
+29:	LinearSRGBColorSpace,
+710:		if ( lightDef.color !== undefined ) color.setRGB( lightDef.color[ 0 ], lightDef.color[ 1 ], lightDef.color[ 2 ], LinearSRGBColorSpace );
+828:				materialParams.color.setRGB( array[ 0 ], array[ 1 ], array[ 2 ], LinearSRGBColorSpace );
+833:			if ( metallicRoughness.baseColorTexture !== undefined ) {
+835:				pending.push( parser.assignTexture( materialParams, 'map', metallicRoughness.baseColorTexture, SRGBColorSpace ) );
+1114:			materialParams.sheenColor.setRGB( colorFactor[ 0 ], colorFactor[ 1 ], colorFactor[ 2 ], LinearSRGBColorSpace );
+1236:		materialParams.attenuationColor = new Color().setRGB( colorArray[ 0 ], colorArray[ 1 ], colorArray[ 2 ], LinearSRGBColorSpace );
+1325:		materialParams.specularColor = new Color().setRGB( colorArray[ 0 ], colorArray[ 1 ], colorArray[ 2 ], LinearSRGBColorSpace );
+1791:					if ( attributeName === '_COLOR_0' ) {
+1794:						instancedMesh.instanceColor = new InstancedBufferAttribute( attr.array, attr.itemSize, attr.normalized );
+1957:				attributeNormalizedMap[ threeAttributeName ] = accessorDef.normalized === true;
+1972:						const normalized = attributeNormalizedMap[ attributeName ];
+1974:						if ( normalized !== undefined ) attribute.normalized = normalized;
+1980:				}, threeAttributeMap, attributeTypeMap, LinearSRGBColorSpace, reject );
+2231:	COLOR_0: 'color',
+2345:		if ( target.COLOR_0 !== undefined ) hasMorphColor = true;
+2383:			const pendingAccessor = target.COLOR_0 !== undefined
+2384:				? parser.getDependency( 'accessor', target.COLOR_0 )
+2527:			throw new Error( 'THREE.GLTFLoader: Unsupported normalized accessor component type.' );
+3082:			const normalized = accessorDef.normalized === true;
+3085:			return Promise.resolve( new BufferAttribute( array, itemSize, normalized ) );
+3120:			const normalized = accessorDef.normalized === true;
+3143:				bufferAttribute = new InterleavedBufferAttribute( ib, itemSize, ( byteOffset % byteStride ) / elementBytes, normalized );
+3157:				bufferAttribute = new BufferAttribute( array, itemSize, normalized );
+3176:					bufferAttribute = new BufferAttribute( bufferAttribute.array.slice(), bufferAttribute.itemSize, bufferAttribute.normalized );
+3180:				// Ignore normalized since we copy from sparse
+3181:				bufferAttribute.normalized = false;
+3195:				bufferAttribute.normalized = normalized;
+3445:		const useVertexColors = geometry.attributes.color !== undefined;
+3490:		if ( useDerivativeTangents || useVertexColors || useFlatShading ) {
+3495:			if ( useVertexColors ) cacheKey += 'vertex-colors:';
+3504:				if ( useVertexColors ) cachedMaterial.vertexColors = true;
+3575:				materialParams.color.setRGB( array[ 0 ], array[ 1 ], array[ 2 ], LinearSRGBColorSpace );
+3580:			if ( metallicRoughness.baseColorTexture !== undefined ) {
+3582:				pending.push( parser.assignTexture( materialParams, 'map', metallicRoughness.baseColorTexture, SRGBColorSpace ) );
+3668:			materialParams.emissive = new Color().setRGB( emissiveFactor[ 0 ], emissiveFactor[ 1 ], emissiveFactor[ 2 ], LinearSRGBColorSpace );
+4622:		if ( accessor.normalized ) {
+4691:			if ( accessor.normalized ) {
+4740:					if ( accessor.normalized ) {
+4827:	if ( ColorManagement.workingColorSpace !== LinearSRGBColorSpace && 'COLOR_0' in attributes ) {
+== shader chunks
+-- color_fragment
+1:export default /* glsl */`
+2:#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )
+3:
+4:	diffuseColor *= vColor;
+5:
+6:#endif
+7:`;
+-- color_vertex
+1:export default /* glsl */`
+2:#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) || defined( USE_INSTANCING_COLOR ) || defined( USE_BATCHING_COLOR )
+3:
+4:	vColor = vec4( 1.0 );
+5:
+6:#endif
+7:
+8:#ifdef USE_COLOR_ALPHA
+9:
+10:	vColor *= color;
+11:
+12:#elif defined( USE_COLOR )
+13:
+14:	vColor.rgb *= color;
+15:
+16:#endif
+17:
+18:#ifdef USE_INSTANCING_COLOR
+19:
+20:	vColor.rgb *= instanceColor.rgb;
+21:
+22:#endif
+23:
+24:#ifdef USE_BATCHING_COLOR
+25:
+26:	vColor *= getBatchingColor( getIndirectIndex( gl_DrawID ) );
+27:
+28:#endif
+29:`;
+-- color_pars_vertex
+1:export default /* glsl */`
+2:#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) || defined( USE_INSTANCING_COLOR ) || defined( USE_BATCHING_COLOR )
+3:
+4:	varying vec4 vColor;
+5:
+6:#endif
+7:`;

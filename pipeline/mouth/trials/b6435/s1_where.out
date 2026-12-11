@@ -1,0 +1,67 @@
+src/scenes/vince/built/arms.json
+src/scenes/vince/built/glass.json
+src/scenes/vince/built/head.json
+src/scenes/vince/built/headdrawn.ts
+src/scenes/vince/built/index.ts
+src/scenes/vince/built/load.ts
+src/scenes/vince/built/man.ts
+src/scenes/vince/built/played.ts
+src/scenes/vince/built/seconds.json
+src/scenes/vince/built/shipped.ts
+src/scenes/vince/built/testing.ts
+src/scenes/vince/built/wear.ts
+src/scenes/vince/character.ts
+src/scenes/vince/index.ts
+src/scenes/vince/parts.ts
+src/scenes/vince/puppet/index.ts
+src/scenes/vince/puppet/props.ts
+---
+0743e0b4:src/core/HANDOVER.md:2377:  out/work/sal/sal-body.film.glb and sal-body.rough.glb, 4 each); 8 in tests/faces.head.test.ts and 4 in
+0743e0b4:src/core/HANDOVER.md:2378:  tests/look.winding.test.ts (Sal's built head, out/work/look/ict_facekit/sal-head.film.glb and
+0743e0b4:src/core/HANDOVER.md:2379:  sal-head.rough.glb); 2 in tests/pipeline-faces.test.ts (the pinned dictionary on the machine; Sal's head).
+0743e0b4:src/core/HANDOVER.md:3037:  not run it again after B91 moved the place to `assets/men/<man>-head.film.glb`: UNKNOWN.
+0743e0b4:src/core/prefetch.ts:3:// scene-graph insertion order. Each prefetched ArrayBuffer is consumed once via GLTFLoader.parseAsync()
+0743e0b4:src/core/prefetch.ts:5:import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+0743e0b4:src/core/prefetch.ts:34:    `${base}assets/men/sal-head.${set}.glb`,
+0743e0b4:src/core/prefetch.ts:36:    `${base}assets/men/vince-head.${set}.glb`,
+0743e0b4:src/core/prefetch.ts:38:    `${base}assets/men/donnie-head.${set}.glb`,
+0743e0b4:src/core/prefetch.ts:65: * otherwise falls back to GLTFLoader.loadAsync(url) with identical semantics.
+0743e0b4:src/core/prefetch.ts:67:export const loadGlb = async (url: string, loader: GLTFLoader = new GLTFLoader()): Promise<GLTF> => {
+0743e0b4:src/core/prefetch.ts:74:      const gltf = await loader.parseAsync(buf, "");
+0743e0b4:src/core/prefetch.ts:79:  const gltf = await loader.loadAsync(url);
+0743e0b4:src/faces/CONTRACT.md:23:| `loadHead({ man, tier, url })`, `headOf(man, set, root)` | `head.ts` | browser | Loads a man's head (`<url>.film.glb` or `<url>.rough.glb` by the tier), finds every shape by name and every part by name |
+0743e0b4:src/faces/CONTRACT.md:93:const head = await loadHead({ man: "Sal", tier: stage.tier, url: `${base}assets/men/sal-head` });   // adds ".film.glb" or ".rough.glb"
+0743e0b4:src/faces/CONTRACT.md:98:The shipped head files live at `public/assets/men/<man>-head.film.glb` and `public/assets/men/<man>-head.rough.glb` (sal, vince, donnie), written by the head's one command at the Look lock and not before (k
+0743e0b4:src/faces/CONTRACT.md:233:- `url`: the base of the site, ending in `/`. Files read: `<url>faces/index.json`, `<url>faces/<row>.json`, `<url>audio/manifest.json` and the row's sound, `<url>assets/men/<man>-head.film.glb` (the rough 
+0743e0b4:src/faces/CONTRACT.md:234:- Four more, all optional: `headUrl(man)` (where a head file is, without `.film.glb`), `facesUrl` (the folder of the files), `seed` (the night's seed of the live layer; left out, 1), `tier` (`"rough"` show
+0743e0b4:src/faces/CONTRACT.md:259:8. Where the shipped head file lives: ANSWERED by the lead, ruling B91 (Dec 2, 6:50 AM MT): the kit's place holds, `public/assets/men/<man>-head.film.glb` and `.rough.glb`, written at the Look lock and not
+0743e0b4:src/faces/HANDOVER.md:283:`vrPoker.ready` resolves, and the panel prints "no head file for Sal at /assets/men/sal-head.film.glb".
+0743e0b4:src/faces/HANDOVER.md:285:`public/assets/men/sal-head.film.glb` and `.rough.glb` (B91, the head builder's command). `?mode=face`
+0743e0b4:src/faces/HANDOVER.md:299:| `python3 pipeline/faces/mouth_sheet.py render --frames 49,52,63,68,87,131,167,170,174,178 --px 8 --width 760 --height 520 --drop 14 --head new=<film.glb> --head old=<film.glb> --out out/work/faces/<dir>`
+0743e0b4:src/faces/HANDOVER.md:301:| `cp <head>/sal-head.*.glb out/work/look/ict_facekit/`, then `node pipeline/faces/player_sheet.mjs --row D1.79 --note "head of <commit>"` | the player's sheet of a row | 2 min 6 s a row |
+0743e0b4:src/faces/HANDOVER.md:330:6. At the Look lock: once `public/assets/men/sal-head.film.glb` and `.rough.glb` exist, open
+0743e0b4:src/faces/head.ts:65:export const headFile = (url: string, tier: Tier): string => `${url}.${headSetOf(tier)}.glb`;
+0743e0b4:src/faces/head.ts:188:/** Loads a man's head: `url` with ".film.glb" or ".rough.glb" added by the tier. */
+0743e0b4:src/faces/live.ts:847: * (`public/assets/men/{vince,donnie,sal}-head.film.glb`) and approved sheets F1/F2/F3 so the upper lid,
+0743e0b4:src/faces/names.ts:136: * Where a man's shipped head is, without ".film.glb": `<site>assets/men/<man>-head`, the man in
+0743e0b4:src/faces/viewer.html:4:     &head=<path of the head file without .film.glb>, for a head that is not shipped yet. -->
+0743e0b4:src/faces/viewer.ts:33:  /** Where a man's head file is, without ".film.glb". Left out: `<url>assets/men/<man>-head`, the man in small letters (kit/14, section 3; ruling B91). */
+0743e0b4:src/scenes/vince/built/head.json:5:  "body.rough": "public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53",
+0743e0b4:src/scenes/vince/built/head.json:6:  "head.film": "public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568",
+0743e0b4:src/scenes/vince/built/head.json:7:  "head.rough": "public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc"
+0743e0b4:src/scenes/vince/built/index.ts:23:  /** Override file path without ".film.glb" / ".rough.glb" (for dev server, bench, and tests). */
+0743e0b4:src/scenes/vince/built/load.ts:2:// face files of his lines. Browser only (GLTFLoader fetches). It throws, with the file's name, when a file is
+0743e0b4:src/scenes/vince/built/load.ts:14:  /** The body's address without ".film.glb" or ".rough.glb" (matches headFile convention). */
+0743e0b4:src/scenes/vince/built/man.ts:44:  /** The body file's scene and its performances, as GLTFLoader gives them. */
+0743e0b4:src/scenes/vince/built/shipped.ts:2:// with the face shapes, vince-head.{film,rough}.glb, its builder's files of branch `agent/head-vince`, taken here
+0743e0b4:src/scenes/vince/built/shipped.ts:12:  "public/assets/men/vince-body.rough.glb",
+0743e0b4:src/scenes/vince/built/shipped.ts:13:  "public/assets/men/vince-head.film.glb",
+0743e0b4:src/scenes/vince/built/shipped.ts:14:  "public/assets/men/vince-head.rough.glb",
+0743e0b4:src/scenes/vince/built/testing.ts:7:import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+0743e0b4:src/scenes/vince/built/testing.ts:30:    new GLTFLoader().parse(
+0743e0b4:src/scenes/vince/built/wear.ts:34:  // His built head's own materials (public/assets/men/vince-head.*.glb, its builder's): kept as the file has them.
+---
+2:the clone: HEAD 0743e0b4; the tip's blob for public/assets/men/vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc; the head /dev/shm/mi/b6374/draw/vince_tip.rough.glb, 3539896 B, sha256 cf2fda54cd2315dc
+5:== the Vince drawer: 1313 s; cells 5; the head given by route {"file":"/dev/shm/mi/b6374/draw/vince_tip.rough.glb","bytes":3539896,"sha256":"cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"}
+12:  the paints and the aim: {"partsFrom":"the page's own attribute _part","rowsAPart":{"0":4203,"1":441,"2":441,"3":57,"4":322,"5":419,"6":1496,"7":60},"trianglesOfTheHead":12646,"trianglesAPart":{"0":6795,"1":818,"2":818,"3":62,"4":525,"5":804,"6":2314,"7":59},"trianglesOfMixedParts":451,"ofThoseWithARowOfParts1To5":165,"painted":{"1":818,"2":818,"3":62,"4":525,"5":804},"material":"a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped, no polygon offset, the head's own side","headSide":0,"depthTest":true,"middleOfParts1And2AtRestInTheHeadsFrame":[-0.001,-0.1071,0.00164],"aim":[-0.7625,1.225,0.072],"headScaleInTheRoom":1,"headForward":{"vector":[0.7972,-0.0277,0.6031],"turnDegrees":52.89,"pitchDegrees":-1.59}}
+17:  the page's notes (0): []

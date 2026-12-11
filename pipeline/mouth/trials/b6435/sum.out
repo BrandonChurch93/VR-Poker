@@ -1,0 +1,47 @@
+head file /dev/shm/mi/b6374/draw/vince_tip.rough.glb 3539896 B, sha256 cf2fda54cd2315dc
+material 0 clay_head baseColorTexture {'index': 0} texture {'source': 0, 'sampler': 0} emissiveFactor None baseColorFactor None
+picture 0 image/jpeg his_colour (1024, 1024) RGB 113215 B
+TEXCOORD_0 used by the picture: texCoord 0
+  the picture at the rows of part 5 (lining) : rows 419 ; u 0.992..0.992, v 0.992..0.992 ; distinct 1 ; least [255, 255, 255] greatest [255, 255, 255] ; most: [([255, 255, 255], 419)]
+  the picture at the rows of part 4 (gums) : rows 322 ; u 0.992..0.992, v 0.992..0.992 ; distinct 1 ; least [255, 255, 255] greatest [255, 255, 255] ; most: [([255, 255, 255], 322)]
+  the picture at the rows of part 3 (tongue) : rows 57 ; u 0.992..0.992, v 0.992..0.992 ; distinct 1 ; least [255, 255, 255] greatest [255, 255, 255] ; most: [([255, 255, 255], 57)]
+  the picture at the rows of part 1 (upper teeth) : rows 441 ; u 0.992..0.992, v 0.992..0.992 ; distinct 1 ; least [255, 255, 255] greatest [255, 255, 255] ; most: [([255, 255, 255], 441)]
+  the picture at the rows of part 0 (skin) : rows 4203 ; u 0.000..0.992, v 0.000..0.992 ; distinct 1781 ; least [4, 5, 8] greatest [255, 255, 255] ; most: [([255, 255, 255], 643), ([231, 145, 132], 15), ([227, 139, 127], 15)]
+the picture at the lining rows, as linear light (sRGB picture, three turns it): mean [1.0, 1.0, 1.0]
+the stored numbers as the page takes them (LINEAR, not turned): [10, 2, 2]/255 = [0.03922, 0.00784, 0.00784]
+the lining's colour before the light = stored x picture, linear: [0.03922, 0.00784, 0.00784]
+
+== (4) checks of the sum against the print
+  the lining at a light of 1 (white), through the page's curve and grade: [38, 5, 6] ; with no curve and no grade (my line of 12:29 PM): [56, 22, 22]
+  what the curve does to nothing: a linear light of 0 shows [0, 0, 0] ; the fit at 0 is -0.000380 (under 0, cut to 0)
+  the light (white, times the lining's colour as stored) at which the lining shows a red of r, and the px there:
+    red  0.5: light 0.0716  px [1, 0, 0]  luma 0.15
+    red  1.0: light 0.0879  px [1, 0, 0]  luma 0.30
+    red  1.5: light 0.1036  px [2, 0, 0]  luma 0.45
+    red  3.0: light 0.1470  px [3, 0, 0]  luma 0.90
+    red  4.0: light 0.1736  px [4, 0, 0]  luma 1.20
+    red  5.0: light 0.1988  px [5, 0, 0]  luma 1.49
+    red  7.0: light 0.2455  px [7, 0, 0]  luma 2.13
+    red  8.5: light 0.2781  px [9, 0, 0]  luma 2.70
+    red  9.0: light 0.2885  px [9, 0, 0]  luma 2.89
+    red 11.0: light 0.3291  px [11, 0, 1]  luma 3.65
+    red 12.0: light 0.3498  px [12, 1, 1]  luma 4.03
+    red 14.0: light 0.3926  px [14, 1, 1]  luma 4.80
+  seen in the print (apread.out lines 5, 7): [1, 0, 0], [4, 0, 0], [3, 0, 0], [7, 2, 1], [11, 2, 1], [5, 0, 0], [0, 0, 0]
+
+== (5) by sum: the stored colour (hue kept, 10:2:2) that brings a lining px now shown at red r to a red of 9 (8.5 rounds to 9), at the same light
+    now red 11.0: times 0.85 (to a full 9.0: 0.88) -> stored about [8.5, 1.7, 1.7]
+    now red  7.0: times 1.13 (to a full 9.0: 1.18) -> stored about [11.3, 2.3, 2.3]
+    now red  5.0: times 1.40 (to a full 9.0: 1.45) -> stored about [14.0, 2.8, 2.8]
+    now red  4.0: times 1.60 (to a full 9.0: 1.66) -> stored about [16.0, 3.2, 3.2]
+    now red  3.0: times 1.89 (to a full 9.0: 1.96) -> stored about [18.9, 3.8, 3.8]
+    now red  1.5: times 2.69 (to a full 9.0: 2.79) -> stored about [26.9, 5.4, 5.4]
+    now red  1.0: times 3.16 (to a full 9.0: 3.28) -> stored about [31.6, 6.3, 6.3]
+    now red  0.5: times 3.88 (to a full 9.0: 4.03) -> stored about [38.8, 7.8, 7.8]
+    now [0, 0, 0]: the light there lies between 0 and 0.0716 (where red rounds to 1); times 3.88 or more, with no upper end: at a light of 0 no stored colour does it
+    the greatest stored colour of this hue is [255, 51, 51] (times 25.5): it shows a red of 9 down to a light of 0.01091 and no lower
+  a floor instead (light of the lining's own, added whatever the room's light; the file's emissiveFactor is taken as LINEAR, GLTFLoader.js line 3668):
+    red alone: linear 0.01156 (to a full 9.0: 0.01201) -> px at no light [9, 0, 0]; as a screen value of that linear number: [28, 0, 0]
+    the stored hue 10:2:2: linear 0.01091 (to a full 9.0: 0.01131) -> px at no light [9, 0, 0]; as a screen value of that linear number: [27, 7, 7]
+    stored x picture hue: linear 0.01091 (to a full 9.0: 0.01131) -> px at no light [9, 0, 0]; as a screen value of that linear number: [27, 7, 7]
+    with no curve and no grade a red of 9 is linear 0.00273: my forecast (f2) of 0.0027 is the page's number only without the curve

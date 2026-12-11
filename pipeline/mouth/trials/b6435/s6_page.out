@@ -1,0 +1,100 @@
+== chain_draw.out lines (cut 420)
+the tip's voice json paths: 1270
+the draw: exit 0, 1313 s
+== the Vince drawer: 1313 s; cells 5; the head given by route {"file":"/dev/shm/mi/b6374/draw/vince_tip.rough.glb","bytes":3539896,"sha256":"cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"}
+  the take: {"sha256":"ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40","ticks":1200,"loaded":{"preset":"night.first","seed":1987,"ticks":1200,"frames":601}}
+  the head: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":68,"points":7439,"holdsJawOpen":true,"material":"MeshStandardMaterial"}
+  Vince by frame, a row where his action or line changes (frames 0 to 300): [{"fromFrame":0,"tick":0,"action":"idle","lineId":null},{"fromFrame":2,"tick":4,"action":"laugh","lineId":"C6.21"},{"fromFrame":52,"tick":104,"action":"idle","lineId":"C6.21"},{"fromFrame":118,"tick":236,"action":"idle","lineId":null}]
+  the instant's rule: the action "laugh" (50 frames); the instant {"f":46,"tick":92,"action":"laugh","variant":1,"lineId":"C6.21","jaw":0.35537}; jawOpen over the rule's frames {"least":0,"greatest":0.35537,"framesAtTheGreatest":1,"firstFrameOfThePool":2,"lastFrameOfThePool":51}
+  frame given {"index":46,"tick":92}; at the frame: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}
+  at the end: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}
+  the weights at the instant (cell 1, after the plain still): {"eyeBlinkLeft":0.1374,"eyeLookOutLeft":0.7031,"eyeLookUpLeft":0.1559,"eyeSquintLeft":0.5674,"eyeBlinkRight":0.1374,"eyeLookInRight":0.63,"eyeLookUpRight":0.1559,"eyeSquintRight":0.5674,"jawOpen":0.3554,"mouthSmileLeft":1,"mouthSmileRight":1,"mouthStretchLeft":0.45,"mouthStretchRight":0.45,"mouthLowerDownLeft":0.1974,"mouthLowerDownRight":0.1974,"mouthUppe
+  checks: {"headAsks":1,"headSha256":"cf2fda54cd2315dc","weightsTheSameInEveryCell":true,"paintLeftTheWeights":true,"soundAsks":38,"soundWithTheTipsBytes":38,"notesThatAreErrors":0}
+  the eyes: [["c1_seat",[0,1.2,0.9],1.1259],["c2_seat_r20",[0.1471,1.2,0.7645],1.1435],["c3_seat_l20",[-0.1471,1.2,1.0355],1.1435],["c4_draws_seat",[0,1.25,0.898],1.1244],["c5_draws_close",[0,1.25,0.898],1.1244]]; the seat's right [0.7356,0,-0.6774]
+  sound asks not answered with the tip's bytes: []; of C6.21: [{"path":"/audio/opus/voice/C6.21.json","answered":"the tip's bytes, from the root clone's file"}]
+== who uses roughthing on a head
+0743e0b4:src/shop/draw3d.ts:28:import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAske
+0743e0b4:src/shop/draw3d.ts:1908:  /** The one shadow-only shape for the resting bought things (src/shop/roughthing.ts, B719, B803): given here, it is used in place of the setting and the page's query
+0743e0b4:src/shop/draw3d.ts:1910:  /** The one shape in the frame for the resting plain bought things (src/shop/roughthing.ts, B394, B930): given here, it is used in place of the setting and the page'
+0743e0b4:src/shop/draw3d.ts:2344:  // The rough tier's small picture of roughness and metalness, one for all the bought things (src/shop/roughthing.ts).
+0743e0b4:src/shop/draw3d.ts:2346:  // The one shadow-only shape (B719, point 2; B803; src/shop/roughthing.ts). Off: none of this runs.
+0743e0b4:src/shop/draw3d.ts:2348:  // The one shape in the frame for the resting plain things (B394, point 4; B930, point 7; src/shop/roughthing.ts). Off: none of this runs.
+0743e0b4:src/shop/draw3d.ts:2350:  // The one still shape's own copies of the pictures (B930 (7) step B; src/shop/roughthing.ts, STILL_SHEET): made the first
+0743e0b4:src/shop/draw3d.ts:2398:    // drawn in the lamp's shadow pass is read from the one flag of src/shop/roughthing.ts. The film tier keeps
+0743e0b4:src/shop/props3d.ts:236:  // and till then it says so (`lettersAwaited`), so that no copy of it is taken (src/shop/roughthing.ts).
+0743e0b4:src/shop/props3d.ts:321:  // Every die's picture has the same texels: one place on the still shape's sheet for all (src/shop/roughthing.ts).
+0743e0b4:src/shop/props3d.ts:377:        // (src/shop/roughthing.ts): a thing put away leaves it; the shop's scene disposes of it.
+0743e0b4:src/ui/words3d.harness.ts:168:      .filter((object) => !object.userData.roughBatch)
+0743e0b4:src/ui/words3d.ts:29:import { CARD_DARK_FLOOR, CARD_DARK_TINT, captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
+0743e0b4:src/ui/words3d.ts:128:  const roughBatch = stage.tier === "rough";
+0743e0b4:src/ui/words3d.ts:144:      have = { texture: roughBatch ? null : textureOf(card), card };
+0743e0b4:src/ui/words3d.ts:159:    if (roughBatch) {
+0743e0b4:src/ui/words3d.ts:202:    if (!roughBatch) {
+0743e0b4:src/ui/words3d.ts:220:  const captionBodyGeom = roughBatch ? null : new THREE.BoxGeometry(1, 1, 1);
+0743e0b4:src/ui/words3d.ts:221:  const captionBodyMat = roughBatch
+0743e0b4:src/ui/words3d.ts:233:  const captionBodies = roughBatch
+0743e0b4:src/ui/words3d.ts:249:  if (!roughBatch) {
+0743e0b4:src/ui/words3d.ts:257:  const helpBack = roughBatch
+0743e0b4:src/ui/words3d.ts:273:  const helpTab = roughBatch
+0743e0b4:src/ui/words3d.ts:290:  const refusalBody = roughBatch
+0743e0b4:src/ui/words3d.ts:304:  const roughUnlit = roughBatch ? new RoughUnlitWordsBatch() : null;
+0743e0b4:src/ui/words3d.ts:305:  const roughLit = roughBatch ? new RoughLitWordsBatch() : null;
+0743e0b4:src/ui/words3d.ts:382:  const watch3d = roughBatch ? null : buildWatch3D(stage, ctx);
+0743e0b4:src/ui/words3d.ts:429:    const portraitDim = effectiveDark > 0.001 ? 1 - (roughBatch ? 0.20 : 0.16) * effectiveDark : 1;
+0743e0b4:src/ui/words3d.ts:500:      if (!roughBatch && helpSheet instanceof THREE.Mesh && helpSheet.material instanceof THREE.MeshStandardMaterial) {
+== headsetgrade.ts 28-64
+// field: none in a headset").
+//
+// A neutral grade (gain 1, lift 0, saturation 1) changes no pixel, so then the renderer's own curve is
+// used and three.js's shader text is left as it is.
+// Known limit: what no material draws (the cleared background, black) gets no lift in a session.
+// Proven on the page and in the headset emulator only; the emulator is not a headset.
+import * as THREE from "three";
+
+export interface HeadsetGrade {
+  exposure: number;
+  /** "aces" or "none". */
+  toneCurve: string;
+  gain: [number, number, number];
+  lift: [number, number, number];
+  saturation: number;
+}
+
+/** The line of three.js's shader text this file replaces. A three.js that words it otherwise stops the session loudly. */
+export const CUSTOM_TONE_LINE = "vec3 CustomToneMapping( vec3 color ) { return color; }";
+
+export const isNeutralGrade = (g: HeadsetGrade): boolean => g.gain.every((v) => v === 1) && g.lift.every((v) => v === 0) && g.saturation === 1;
+
+const glslNumber = (v: number): string => {
+  if (!Number.isFinite(v)) throw new Error(`The grade holds a number that is not finite: ${v}.`);
+  const text = String(v);
+  return /[.e]/.test(text) ? text : `${text}.0`;
+};
+const glslVec3 = (v: readonly number[]): string => `vec3( ${v.map(glslNumber).join(", ")} )`;
+
+/** The grade as the body of three.js's CustomToneMapping, in the Sampler's order. The exposure is the renderer's toneMappingExposure. */
+export const headsetGradeGlsl = (g: HeadsetGrade): string =>
+  [
+    "vec3 CustomToneMapping( vec3 color ) {",
+    g.toneCurve === "none" ? "\tcolor = saturate( toneMappingExposure * color );" : "\tcolor = ACESFilmicToneMapping( color );",
+    `\tcolor = color * ${glslVec3(g.gain)} + ${glslVec3(g.lift)};`,
+    "\tfloat gradeLuma = dot( color, vec3( 0.2126, 0.7152, 0.0722 ) );",
+    `\tcolor = mix( vec3( gradeLuma ), color, ${glslNumber(g.saturation)} );`,
+    "\treturn saturate( color );",
+    "}",
+  ].join("\n");
+
+/** What the grade does to one colour after the tone curve, in plain arithmetic: the Sampler's sums and this file's. For tests. */
+export const gradeAfterCurve = (c: readonly [number, number, number], g: HeadsetGrade): [number, number, number] => {
+  const lit = c.map((v, i) => v * g.gain[i] + g.lift[i]);
+  const luma = 0.2126 * lit[0] + 0.7152 * lit[1] + 0.0722 * lit[2];
+  return lit.map((v) => Math.min(1, Math.max(0, luma + (v - luma) * g.saturation))) as [number, number, number];
+};
+
+let installed: string | null = null;
+
+/**
+ * Sets the renderer up for a session's frames and says which tone mapping it now has. Sets the exposure too.
+ * The shader text is changed once a page load; a second grade with other numbers is refused, since programs
+ * already built would keep the first.
+ */

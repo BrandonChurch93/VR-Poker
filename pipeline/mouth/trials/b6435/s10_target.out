@@ -1,0 +1,101 @@
+== sampler.ts 40-70
+export const roughMsaaSamples = (configured: number, maxSamples: number): number => {
+  const n = Math.floor(configured);
+  if (n <= 1) return 0;
+  return Math.max(0, Math.min(n, Math.max(0, Math.floor(maxSamples))));
+};
+
+const radicalInverse = (i: number, base: number) => {
+  let f = 1;
+  let r = 0;
+  while (i > 0) {
+    f /= base;
+    r += f * (i % base);
+    i = Math.floor(i / base);
+  }
+  return r;
+};
+const frac = (v: number) => v - Math.floor(v);
+
+const quadVertex = /* glsl */ `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = vec4(position.xy, 0.0, 1.0);
+}`;
+
+const sumFragment = /* glsl */ `
+uniform sampler2D tSample;
+uniform float weight;
+varying vec2 vUv;
+void main() {
+  gl_FragColor = vec4(texture2D(tSample, vUv).rgb * weight, 1.0);
+== sampler.ts 180-240
+    this.sum = null;
+    this.sumMaterial.uniforms.tSample.value = null;
+    this.gradeMaterial.uniforms.tSum.value = null;
+  }
+
+  private sampleTarget(requestedMsaa: number): THREE.WebGLRenderTarget {
+    const msaa = roughMsaaSamples(requestedMsaa, this.renderer.capabilities.maxSamples);
+    const w = Math.max(1, this.width);
+    const h = Math.max(1, this.height);
+    const baseOpts: THREE.RenderTargetOptions = {
+      minFilter: THREE.NearestFilter,
+      magFilter: THREE.NearestFilter,
+      generateMipmaps: false,
+      colorSpace: THREE.LinearSRGBColorSpace,
+      type: THREE.HalfFloatType,
+      depthBuffer: true,
+    };
+    if (msaa <= 0) {
+      if (this.msaaSample) {
+        this.msaaSample.dispose();
+        this.msaaSample = null;
+        this.msaaCount = 0;
+      }
+      if (!this.sample) {
+        this.sample = new THREE.WebGLRenderTarget(w, h, baseOpts);
+      } else if (this.sample.width !== w || this.sample.height !== h) {
+        this.sample.setSize(w, h);
+      }
+      return this.sample;
+    }
+    if (this.sample) {
+      this.sample.dispose();
+      this.sample = null;
+    }
+    if (!this.msaaSample || this.msaaCount !== msaa) {
+      this.msaaSample?.dispose();
+      this.msaaSample = new THREE.WebGLRenderTarget(w, h, { ...baseOpts, samples: msaa });
+      this.msaaCount = msaa;
+    } else if (this.msaaSample.width !== w || this.msaaSample.height !== h) {
+      this.msaaSample.setSize(w, h);
+    }
+    return this.msaaSample;
+  }
+
+  private sumTarget(): THREE.WebGLRenderTarget {
+    const w = Math.max(1, this.width);
+    const h = Math.max(1, this.height);
+    if (!this.sum) {
+      this.sum = new THREE.WebGLRenderTarget(w, h, {
+        minFilter: THREE.NearestFilter,
+        magFilter: THREE.NearestFilter,
+        generateMipmaps: false,
+        colorSpace: THREE.LinearSRGBColorSpace,
+        type: this.floatTargets ? THREE.FloatType : THREE.HalfFloatType,
+        depthBuffer: false,
+      });
+    } else if (this.sum.width !== w || this.sum.height !== h) {
+      this.sum.setSize(w, h);
+    }
+    return this.sum;
+  }
+== type lines
+1:// The sampler (kit/05-ARCHITECTURE.md, Determinism; kit/04-LOOK.md). A drawn frame averages the samples
+27:  samples: number;
+194:      type: THREE.HalfFloatType,
+216:      this.msaaSample = new THREE.WebGLRenderTarget(w, h, { ...baseOpts, samples: msaa });
+233:        type: this.floatTargets ? THREE.FloatType : THREE.HalfFloatType,
+294:    const n = Math.max(1, Math.floor(o.samples));
