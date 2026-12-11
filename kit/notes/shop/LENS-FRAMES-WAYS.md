@@ -7534,3 +7534,23 @@ A SECOND LINE ON MY LIST, by name, found, not mended: "a pushed die asleep 42.0 
 WHAT I DO NOT SAY. That the die sleeps in the air. radiusOf is the table's round for a thing as it stands; a thing lying tipped reaches farther, and the whiskey bottle lies tipped in this start (place66's print: pushed 393.5 mm, tipped). And by file (things.ts at 1c6baf8b, read by `git show`, lines 389 to 446) the table has a rule of its own, "flat things lie on flat things" (footprintHolds, pileAt), which my round test does not ask. WHAT HOLDS THE DIE UP IS NOT READ (section 173 opens it).
 
 No mend; no place named; neither owner mailed.
+
+## 173. What holds the die up, asked of the table's own pile rule: words and forecasts before the run (4:49 PM MT)
+
+A default of mine, named to the lead in Mail 463 ("say no and I stop"), on my own word by his B6562 (2): it opens the NOT READ of section 172, what holds the die 42.0 mm over the felt. Wider than the mail's words by one thing, said here before the run: besides the things within 300 mm and the whiskey bottle, it asks the table's own pile rule.
+
+My notes searched first by word ("pileAt", "footprintHolds", "data.up"): no read of mine asks them.
+
+THE TOOL: /tmp/fg/lv/cfg/die173.mts (scratch, not in the tree, 83 lines, sha256 7321314ab8229be8c50c9b38706a0f6ace749a696f965e8f65913343217dc3d1), die169.mts's start, its lines kept to the asking; parsed (esbuild, exit 0) and NOT RUN before this push. `npx tsx /tmp/fg/lv/cfg/die173.mts` on 1c6baf8b checked out detached, once, read only. It calls six things of the table's things.ts as they stand (footprintHolds, halfOf, isFlat, pileAt, radiusOf, tipped) and changes no file. No file of the hands' opened.
+
+WORDS. The one start of section 169. On ticks 33 to 38 and the last tick, for the die asked for: (a) its own marks data.up, data.upY, data.upFrom; (b) pileAt at its place; (c) every flat thing (isFlat) whose footprint holds the die's middle (footprintHolds), with its kind, its top over the felt, its tipped mark. On ticks 33, 36 and the last: (d) every thing within 300 mm flat of the die counted by kind, the nearest 12 one a line; and the whiskey bottle wherever it lies, with how far its own up line leans from upright and that line's flat bearing. THE CONTROL: the die's height on the seven ticks as die169's print has it.
+
+LIMITS, said before the run. One start, one seed, a set thing. Asking pileAt and footprintHolds between ticks adds to the table's own tallies and may leave a mark inside its module; the control (the die's height as before on all seven ticks) is the guard that the asking did not turn the start, and it guards the height alone. (c) asks of the die's middle, not its whole outline.
+
+FORECASTS, each with its ground.
+- F0. The control met, 7 of 7. Ground: the same start; weaker than before by the limit above. Medium to high.
+- F1. The die's mark data.up reads 42.0 mm on the last tick. Ground: by file the pile rule raises a thing by a mark of that name, and the rise came in steps (12.0, 18.0, 42.0). Medium.
+- F2. On the last tick at least one flat thing's footprint holds the die's middle. Ground: F1's reading. Low to medium: Donnie's nearest middles lay 67 mm off, far for a chip.
+- F3. The whiskey bottle does not lie within 300 mm of the die on the last tick. Ground: none strong; it stood 104 mm from place 11's middle before the take by my arithmetic of the two places (STATED, not printed by a script) and was pushed 393.5 mm. Low.
+
+A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
