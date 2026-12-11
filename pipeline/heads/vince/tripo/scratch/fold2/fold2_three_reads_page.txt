@@ -1,0 +1,51 @@
+fold2_three_reads_page.txt -- the three reads in memory of the lead's B6190 (3), each number against its forecast, misses first.
+Written 6:06 AM MT, Friday December 11, 2026, by /root/vince_head_second from the three prints, after each was read whole.
+MEASURED = by the print named. No word here is a look. No bar is reworded. Nothing made, drawn, placed, named, offered or laid.
+
+MISSES (mine):
+ 1. Read A was started twice: its first run (5:54:27 to 5:55:39 AM) ended with a TypeError in my tool's kindsay() before any seat
+    count was printed (fold2_three_reads.A_first_run.print.txt). One line mended in a second file, fold2_three_reads_2.py.
+ 2. Read C was started twice: its first run (6:01:25 to 6:02:23 AM) ended with a TypeError in my tool (the name p taken by a loop)
+    after its list line and before any point was moved (fold2_three_reads_2.C_first_run.print.txt). One line mended in a third
+    file, fold2_three_reads_3.py. The pushed tools stay as pushed.
+ 3. Forecast missed, read A's cost: 103.1 s against 60 to 80 s; peak memory 441 MB against under 400 MB.
+ 4. Forecast missed, read B: box 1 at 1 or under from 0.1 mm on (forecast 0.3 or 0.4 mm); both boxes hold first at 0.2 mm
+    (forecast 0.3 or 0.4 mm).
+ 5. Forecast missed, read C: line 8's row B greatest 77.4665 against a forecast of 71.6 to 73.5 and under 75.0; it stands 2.4665
+    over 75.0. Not forecast at all: the toothpick's number in the sum's line reads -2.59 mm with the rim raised against -2.50 mm.
+ 6. Two pushes were sent in one step (6855de6a, a5a7800b); a 30 KB copy of the tool lay on root for about 13 s.
+
+READ A, THE SEAT (fold2_three_reads_2.A.print.txt; camera 0,1.25,0.898,-0.859,1.23,0,70, 1280 x 720, 1 px = 2.175 mm at the lips;
+ box x 606..655, y 368..394; the toothpick, the body and the room NOT laid). Lower-teeth px at the middle | of the 64 places a px:
+   the placed tip      1 px (forecast 0 or 1: inside)  |  8 places in 3 px (forecast 0 to 15: inside)
+   the trial as made   2 px (forecast 0 to 2: inside)  | 30 places in 7 px (forecast 5 to 50: inside)  | against the tip +1 px, +22 places
+   the least-drop form 1 px (forecast 0 to 2: inside)  | 18 places in 6 px (forecast 0 to 35: inside)  | against the tip +0 px, +10 places
+ H1 stands as worded, at the close camera, and is not reworded by this read.
+
+READ B, THE LOWER ROW LOWERED (fold2_three_reads_2.B.print.txt; the least-drop form; 1,263 points of 2,462 lower-teeth triangles,
+ none of them a corner of a triangle of another kind, none among the 98 moved points; the gums, tongue and lining NOT moved).
+ Teeth px at the middle, box 1 and box 2 | of the 64 places:
+   0.0 mm  4 and 5 (forecast 4 and 5: inside) | 221 places in 15 px, 313 in 19 px
+   0.1 mm  0 and 4                            |  46 in 8 px, 162 in 15 px
+   0.2 mm  0 and 1                            |   0 in 0 px,  57 in 8 px
+   0.3 mm  0 and 0                            |   0, 9 in 2 px
+   0.4 mm  0 and 0                            |   0, 0
+   0.5 mm  0 and 0                            |   0, 0
+ Counts that rise from a step to the next lower: 0 (forecast 0: inside). Box 2 at 3 or under from 0.2 mm on (forecast 0.2 or 0.3:
+ inside). Cost 61.3 s, peak 282 MB (forecast 60 to 90 s, under 400 MB: inside).
+ NOT READ: whether a lowered row stands in the flesh; the place of the teeth is not this builder's to move.
+
+READ C, THE RIM'S OWN LINE RAISED (fold2_three_reads_3.C.print.txt; the 21 at the tip's place, the other 77 as the trial, the 6
+ points of fold2_three_reads_C_list.txt raised, in memory alone):
+   the rim row 0 of 134 over, highest 0.48 mm (forecast the same: inside; a margin of 0.02 mm to the bar, not room)
+   teeth px at the middle 1 and 3 (forecast 1 or under and 3 or under: inside; at the bars' own numbers, no margin);
+     of the 64 places 20 in 4 px and 198 in 14 px (the placed tip: 13 in 3 px and 198 in 14 px)
+   line 10: front 0.074 0.095 IN BAND, seat 0.114 0.139 AT OR UNDER (forecast IN BAND and AT OR UNDER: inside)
+   line 8's row B: (81, 16.5, 61, 26, 77.5), greatest 77.4665 (forecast 71.6 to 73.5: OUTSIDE; see miss 5)
+   stored min and max: the 6 points named in both shapes' rows; rises not made 0; rows a file would have to add 0 and 0
+     (forecast: inside, 0, 0 to 6: inside)
+   Cost 64.8 s, peak 282 MB, root 1,683 to 1,682 MB (forecast 60 to 105 s, under 450 MB, no more than 2 MB: inside).
+ Against the bars as worded: H1's numbers held (1 against 1, 3 against 3) and H2's held (0 of 134), in memory, on a form that no
+ file holds; line 8 reads further from its bar than the placed tip's 66.4 and than the trial's 74.9692.
+ NOT READ: what the raised rim does to the lips' line in a still, at rest or in any other face; the seat; other ticks; the rough
+ head; the toothpick, the body, the room, the light; the head's tests; the film's bytes; how any of it reads to the eye.
