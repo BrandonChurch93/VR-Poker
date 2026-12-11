@@ -1,0 +1,11 @@
+c116 words, written before the run. Clock read: 1:50:19 PM MT Dec 11.
+B6475 (4): by file alone, no draw. The head's own point colours on /tmp/s113/base.film.glb (the film file my chain draws from), inside the mouth's box.
+The tool c116.py reads the file and the kept c114 log. The place on the picture is by a fit to the px my prints name, not by a draw; its miss is printed. Beside it, with no fit, the colours of the very points my prints name at px.
+"Rows" I read as rows of points: rings counted from the opening.
+FORECASTS:
+Y1: the film head's draw holds a point colour (COLOR_0). If it holds none, the count is 0 and I say so.
+Y2: some points under 0.10 stand inside the box, most of them marked hollow, gums or tongue.
+Y3: UNKNOWN whether skin points under 0.10 stand at the corners; I lean on nothing. The rough head's find is Donnie's head's builder's, STATED by the lead, NOT FITTED.
+Y4: the fit misses by under 4 px in the mean.
+No draw, no make, no test changed, no number moved. I mail neither owner.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
