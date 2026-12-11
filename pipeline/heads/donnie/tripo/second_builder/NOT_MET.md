@@ -4368,3 +4368,13 @@ stands on its own float32 record. The steps' job for QH5 is written and NOT RUN
 (`job_hairline_qh5_steps_1_and_2_the_write_and_the_five_bars_NOT_RUN_WITHOUT_THE_LEADS_WORD.sh`; without its argument it
 exits 2 and writes nothing: tried, exit 2, no file in /dev/shm/t).
 A count, not a measurement of a file. No head file written; nothing built; the ONE build unspent; no bar moved.
+
+## 6:30 PM MT, Dec 10: words pushed BEFORE the counts: the four reads by depth from the seat, of QH5 (job 1173)
+
+QH4 was read four ways by depth from the seat (jobs 1159, 1160, 1161, 1163); QH5 has only the fifth (by part, job 1172).
+So that QH5 stands with the same reads as QH4, each tool unchanged on `qh4/hairline_qh5_float32.json`: the px that change
+and the outline's px that come or go; the px that change layer (over 5 mm) and by whose points; the px toward his or
+from it in the box; the px from his by way and by point (which moved points still take more px from his than toward in
+all four seat reads). QH4's numbers to set beside: outline 0 / 0; px over 0.25 mm 3,519; 8,701; 3,468; 8,905; px over
+5 mm 74; 312; 51; 166; in the box toward / from 1,596 / 1,358; 3,076 / 3,789; 1,526 / 1,378; 2,866 / 3,812.
+They name no bar and word no rule. No file written; nothing built; the ONE build unspent; no bar moved.
