@@ -1,0 +1,29 @@
+line16_close_note1.txt -- the forecast of line16_close_words.txt against the read, written 1:54:48 AM MT, Friday December 11, by
+/root/vince_head_second, after reading not_met_table.line16_close.print.txt in commands before this one (65 lines, 12,329 B; 1.6 s,
+peak memory 550 MB, exit 0; root 1,667 MB before and after; clone status 0 lines). HOW READ: lines 1 to 65 on screen at a cut of
+560 characters with awk naming no line over 560 (none cut), but the three lines of shapes (5, 25, 45), of which I read the first
+200 characters alone. The print holds no px lines (0 px at each pose). Every number MEASURED by that print unless it says RECKONED.
+
+THE READ: point 5830 of the placed film (blob 4bcaaff2...) from the close camera 0,1.25,0.898,-0.827,1.26,0,13.3, 1280 x 720.
+ THE CAMERA AND POSE ARE THE STILLS': the kept close rest still's own row (4 points) against this projection, greatest difference
+ 0.005 px; drawB's kept close laugh still's own row (5 points), 0.004 px. At the cards no still, no check.
+ pose        | 1 px at the lips | triangles of 5830: area, facing the camera | the 64: covered, no depth tested | NEAREST
+ (a) rest    | 0.351 mm         | 16.610 px in all, 11.472 px facing         | 933 places in 34 px             | 0
+ (b) laugh   | 0.362 mm         | 53.255 px in all, 0.000 px facing          | 3,408 places in 84 px           | 0
+ (c) cards   | 0.349 mm         | 11.749 px in all, 4.371 px facing          | 690 places in 33 px             | 0
+ Under the middle, A and B as well: 0 nearest at every pose. The greatest share of 5830 in one px: 0.0000 at every pose.
+ What is nearer, by the 64: (a) showing skin 230, skin behind the lips with its own paint 696, with flat paint 7; (b) showing skin
+ 3,408; (c) showing skin 267, skin behind the lips with its own paint 423.
+ The stills' colour at the px of the point's own place: (a) px 586,471: (98,63,52); (b) px 521,468: (192,152,134). No word on them.
+
+FORECAST AGAINST THE READ.
+ C1 (0 nearest at all three poses, share 0.0000): HELD.
+ C2 (the px check within 0.05 px): 0.005 and 0.004. HELD.
+ C3 (6 triangles; covered by the 64 at 10 to 60 times the seat's 24, 94, 21): 6; 933, 3,408, 690 = 38.9, 36.3 and 32.9 times
+     (RECKONED by awk before this note). HELD.
+ Size: memory 450 to 650 MB forecast, 550 read: HELD. Time 10 to 60 s forecast, 1.6 s read: WRONG, under. Print under 12 kB forecast,
+ 12,329 B read: WRONG, over by 329 B.
+
+WHAT IT CHANGES IN WORDS. Nothing of the lead's. Line 16 stays NOT MET on film by name: one point, 5830. Of the three things the
+lead's words name as not read, the close camera is now read at three poses (0 places); other poses and the drawer's own 16 places
+stay NOT READ. The stick, the body and the room were not laid (they can only stand before, not behind: RECKONED).
