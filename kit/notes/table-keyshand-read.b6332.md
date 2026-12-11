@@ -35,3 +35,24 @@ It tells the probe's order (seed 14 first in the file) from the tree.
    alone, so the night before it in the file should change nothing.
 2. If it is green instead, the cause is the order in my probe and the red is the probe's own.
 3. About 35 s.
+
+## Read 2, MEASURED, 10:59:41 to 11:00:08 AM MT, 27 s (forecast about 35 s)
+
+His row itself on e6404835, the one test by name, no file laid: 1 failed, 15 skipped by the name. Red at (c), as
+forecast in line 1: ticks the drawn keys moved 29, with his hold over 30 mm from them 11, the furthest 41.8 mm on
+tick 101,194; at the touch 42.7 mm from where they lie (37.2 mm over them, 19.6 mm from above); riding 30 of 30;
+touch 101,193, let go 101,222. So the red is the tree's, not the probe's order.
+By file, STATED: src/scenes/sal/built/keys.ts line 24, KEYS_HOLD_OVER_M = 0.008, the hold asked 8 mm over the keys;
+the read has it 37.2 mm over them at the touch. Which line lifts it: UNKNOWN.
+
+## Read 3, FORECAST, written before it
+
+What: the same one test by name on the lay 65ae1d7d9 (Sal's builder's eight files laid onto the joined tip
+0743e0b4, before any of my three builds of the keys' place: 7ed25e2f, d1710d18, e6404835). It tells whether the
+red came with the lay or with a build of mine.
+
+1. Red at (c) on the lay too; at the touch 42.7 mm from where they lie, as on e6404835. Why: my three builds move
+   where the keys end, not where they lie staked, and the touch is at where they lie.
+2. Ticks with his hold over 30 mm from the moving keys: 9 to 13.
+3. If it is green on the lay, the red came with a build of mine, and I read the three one by one.
+4. About 30 s.
