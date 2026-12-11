@@ -472,3 +472,15 @@ measured again for this page.
   cloth beside the row and mostly keep the thread's colour (median 0.79 of them); on ours they stand at the cloth's
   own luma (0.88 to 1.11) and mostly read as cloth (median 0.45 thread). Red by name under "the row as the median
   along a stretch"; no bar; no build.
+
+## Added 20:06 MT (no row above is taken away)
+
+- B1 and F1 to F4, what the fold tool's two outlines hold at frame 833 on rough (CELL_SEEN_READ.md in band_seeds/;
+  by files alone, no draw): the right outline is the sleeve's body alone (v 0.196 to 0.773); the left outline is
+  0.73 far piece by px and 0.27 body (v 0.376 to 1.000), with none of the body from the hem to v 0.376. One cell of
+  the standing field is seen 36 px round by 88 px along on the right, 36 by 55 on the left; the right body lies
+  75.7 degrees off the eye's way, the left 39.6. All rows stay NOT MET by name; no bar and no outline is moved.
+- A forecast of the fold's way by the cell's seen shape alone is off by 0.3 to 27.9 degrees against the eight reads
+  of 9:32 AM (the bar is 11.9 wide): it rules on no form.
+- The page's rough mesh holds the shadow twin's corners after the file's own; counts of a ring's corners in
+  earlier words may hold both (not gone through).

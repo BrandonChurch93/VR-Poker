@@ -1,0 +1,33 @@
+right_hand: controls: the page's first 6505 corners carry the file's own UV to 0.000005; the sleeve's own square by the file's numbers: u 0.0000 to 1.0000, v 0.0000 to 1.0000 over its 927 corners and 1650 triangles (0 to 1 each way if the place on the sheet is read right)
+   all          :  254 triangles, 103393 px (1.09 of the outline's 95003 px; 1.00 of the sleeve's px in it) | sleeve v 0.196 to 0.773 | px per whole u (once round): 655 (362 to 871) | per whole v: 885 (699 to 1047) | v over u 1.35 | the way of v off the arm's axis 10 (3 to 18) degrees, of u 78 (64 to 89)
+   the body     :  254 triangles, 103393 px (1.09 of the outline's 95003 px; 1.00 of the sleeve's px in it) | sleeve v 0.196 to 0.773 | px per whole u (once round): 655 (362 to 871) | per whole v: 885 (699 to 1047) | v over u 1.35 | the way of v off the arm's axis 10 (3 to 18) degrees, of u 78 (64 to 89)
+   the far piece: no triangle inside the outline
+   in the room, the body's stretch inside the outline (rings v 0.186 to 0.773): 172 mm long, its middle 505 mm from the eye; its axis meets the eye's way at 75.7 degrees (sine 0.97; 90 is seen side on, 0 is seen down its length)
+   where the rings lie in the still (the middle of each ring's corners, x, y px): v 0.196: 1596, 1175; v 0.376: 1650, 1290; v 0.716: 1778, 1568; v 0.943: 1893, 1729; v 0.209 (the far piece's near ring): 1936, 1848; v 1.000 (the far piece's far ring): 3063, 2182
+left_hand: controls: the page's first 6716 corners carry the file's own UV to 0.000005; the sleeve's own square by the file's numbers: u 0.0000 to 1.0000, v 0.0000 to 1.0000 over its 927 corners and 1650 triangles (0 to 1 each way if the place on the sheet is read right)
+   all          :  214 triangles,  89025 px (1.09 of the outline's 81672 px; 1.00 of the sleeve's px in it) | sleeve v 0.209 to 1.000 | px per whole u (once round): 647 (482 to 954) | per whole v: 555 (338 to 635) | v over u 0.86 | the way of v off the arm's axis 12 (7 to 16) degrees, of u 75 (59 to 89)
+   the body     :  192 triangles,  23682 px (0.29 of the outline's 81672 px; 0.27 of the sleeve's px in it) | sleeve v 0.376 to 1.000 | px per whole u (once round): 512 (393 to 620) | per whole v: 365 (238 to 491) | v over u 0.71 | the way of v off the arm's axis 11 (2 to 23) degrees, of u 71 (49 to 88)
+   the far piece:   22 triangles,  65343 px (0.80 of the outline's 81672 px; 0.73 of the sleeve's px in it) | sleeve v 0.209 to 1.000 | px per whole u (once round): 696 (555 to 954) | per whole v: 623 (612 to 635) | v over u 0.90 | the way of v off the arm's axis 12 (8 to 16) degrees, of u 77 (60 to 89)
+   in the room, the body's stretch inside the outline (rings v 0.433 to 0.943): 147 mm long, its middle 691 mm from the eye; its axis meets the eye's way at 39.6 degrees (sine 0.64; 90 is seen side on, 0 is seen down its length)
+   where the rings lie in the still (the middle of each ring's corners, x, y px): v 0.196: 1238, 809; v 0.376: 1212, 844; v 0.716: 1153, 918; v 0.943: 1102, 976; v 0.209 (the far piece's near ring): 1090, 999; v 1.000 (the far piece's far ring): 782, 1392
+
+the four forms read on the page at 9:32 AM (their six seeds' means, STATED from that page, not measured again) beside the forecast by shape alone:
+   as it stands 18 by 10  right: one cell seen   36 px round by   88 px along | way forecast  9.7, read  7.4 | share forecast 0.18, read 0.28 || left: cell   36 by   55 | way forecast 18.6, read 35.7 | share forecast 0.33, read 0.46
+   14 by 12 leaning 6     right: one cell seen   54 px round by   74 px along | way forecast  3.5, read 17.8 | share forecast 0.22, read 0.35 || left: cell   54 by   46 | way forecast 41.9, read 57.0 | share forecast 0.47, read 0.61
+   12 by 14 leaning -7    right: one cell seen   68 px round by   63 px along | way forecast 32.0, read 36.3 | share forecast 0.38, read 0.46 || left: cell   54 by   40 | way forecast 47.5, read 75.4 | share forecast 0.51, read 0.62
+   8 by 20                right: one cell seen   82 px round by   44 px along | way forecast 89.1, read 77.8 | share forecast 0.65, read 0.64 || left: cell   81 by   28 | way forecast 84.7, read 85.0 | share forecast 0.77, read 0.81
+   the forecast against the eight reads: the way off by 0.3 to 27.9 degrees (middle 12.8); the share off by 0.01 to 0.14 (middle 0.11)
+   as it stands, the left sleeve by its two pieces: the body: one cell 28 px round by 37 along, way 21.5, share 0.39 | the far piece: one cell 39 px round by 62 along, way 17.5, share 0.28
+   with the smoothing left out, as it stands: right way 12.5 share 0.08 | left way 31.8 share 0.38
+
+forms of the field by the forecast (cu 4 to 24, cv 4 to 24, lean -12 to 12; 11,025 forms; by shape alone). Bars: way 51.9 to 63.8, share 0.54 to 0.68:
+   the way inside on the right: 612 forms; on the left: 1605; on both: 11; way and share on both: 0
+   where the right's way is inside, the left's way is 62.1 to 89.9 (middle 73.8); where the left's is inside, the right's is 0.0 to 54.3 (middle 25.5)
+   the six forms whose worse sleeve misses the way's bar by least:
+       8 by 23 leaning -12: right way 52.4 share 0.59 | left way 63.4 share 0.68 | the worse way misses by 0.0 degrees
+       4 by 22 leaning -12: right way 54.3 share 0.63 | left way 63.8 share 0.72 | the worse way misses by 0.0 degrees
+       5 by 21 leaning -12: right way 52.2 share 0.60 | left way 62.1 share 0.69 | the worse way misses by 0.0 degrees
+       7 by 21 leaning -11: right way 52.1 share 0.59 | left way 63.6 share 0.69 | the worse way misses by 0.0 degrees
+       4 by 21 leaning -12: right way 52.9 share 0.61 | left way 62.4 share 0.71 | the worse way misses by 0.0 degrees
+       4 by 20 leaning -11: right way 53.4 share 0.62 | left way 63.5 share 0.71 | the worse way misses by 0.0 degrees
+   with no lean, by the cells' count along over round (cv over cu): 0.50: right 9, left 18; 0.75: right 10, left 30; 1.00: right 10, left 51; 1.25: right 12, left 65; 1.50: right 15, left 73; 2.00: right 53, left 80; 2.50: right 86, left 82; 3.00: right 90, left 84

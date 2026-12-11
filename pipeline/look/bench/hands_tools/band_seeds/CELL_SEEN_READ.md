@@ -1,0 +1,72 @@
+# The sleeves' fold rows (F1, F2) on one colour field: what the fold tool's two outlines hold, and how one cell is seen
+
+Written 20:05 MT, Dec 10, by hands_unit_twentyfive. A read by files alone: no picture opened, nothing drawn, nothing
+built. No bar is called MET on it and no row is moved by it. B1 and F1 to F4 stay NOT MET by name on ad2d9f1e.
+
+What is read: the kept corners of the standing page (rough, seed 1987, frame 833, 2720 x 1530: every corner of both
+hands placed in the still by the page's own bones and camera), the triangles of the two standing rough files
+(`glb_tris.py`), and build_hands.py. Tool `cell_seen.py`, print `t_cell_seen.txt`. The fold tool's own outlines
+and axes (args833.sh of Dec 9, drawn by hand on the still of that day: STATED) are laid down as masks; no still is
+read, so what else hides the cloth inside an outline is UNKNOWN to this read.
+
+## Controls (MEASURED)
+
+- The page's first 6,505 (right) and 6,716 (left) corners carry the files' own UV to 0.000005: the files'
+  triangles fit the kept corners. The page's rough mesh holds the shadow twin's corners after them (a ring of the
+  sleeve has 29 corners in the file, 58 on the page's mesh). Where an earlier word of mine counts a ring's corners
+  off the page's rough mesh the count may hold both; I have not gone through the earlier words for this.
+- By the builder's file the sleeve's own UV square lies on the rough sheet at u 0.575 to 0.975 and file v 0.3125 to
+  0.9792. With those numbers each sleeve's 927 corners span 0.0000 to 1.0000 each way: the place is read right.
+- The sleeve's triangles facing the eye fill each outline: their px sum to 1.09 of the outline's px on both
+  sleeves (a px on a shared edge is counted twice).
+
+## What each outline holds (MEASURED)
+
+| at frame 833, the sleeve's triangles facing the eye, by their px inside the tool's outline | right sleeve | left sleeve |
+|---|---|---|
+| the body (the sleeve from its hem to the picture's end, v 0.196 to 1.000) | 254 triangles, all of the px; v 0.196 to 0.773 | 192 triangles, 0.27 of the px; v 0.376 to 1.000 |
+| the far piece (past the picture's end, where the picture begins again at v 0.209 and runs to 1.000 over one stretch) | none | 22 triangles, 0.73 of the px |
+| px per whole u (once round), by px; 10th to 90th | 655 (362 to 871) | body 512 (393 to 620); far piece 696 (555 to 954) |
+| px per whole v (the picture's whole length) | 885 (699 to 1047) | body 365 (238 to 491); far piece 623 (612 to 635) |
+| v over u | 1.35 | body 0.71; far piece 0.90; all 0.86 |
+| one cell of the standing field (18 round by 10 along) as seen | 36 px round by 88 px along | body 28 by 37; far piece 39 by 62; all 36 by 55 |
+| in the room: the body's stretch, its axis against the eye's way | 75.7 degrees (sine 0.97), 505 mm from the eye | 39.6 degrees (sine 0.64), 691 mm from the eye |
+
+- The tool's left outline is, by px, about three parts far piece to one part body; the body from the hem to
+  v 0.376 has no px in it. The right outline is body alone. So the two "sleeves" of rows F1 to F4 and B1 are not
+  the same piece of cloth: the right row reads the sleeve's body by the cuff, the left row mostly reads the far
+  piece.
+- The same cell is seen 2.4 times longer along the arm than round on the right (88 over 36) and 1.5 times on the
+  left (55 over 36): the left arm lies 39.6 degrees off the eye's way where the right lies 75.7.
+
+## A forecast of the fold's way by that shape alone, beside the eight reads of 9:32 AM (reads STATED)
+
+The forecast: the slopes' sums of an even field whose cells are seen so, smoothed at the tool's W/50 (W 211 px right,
+182 px left, the tool's print of Dec 9), summed by px; one constant, fixed before the run. The field's rows run
+from v 1 down (build_hands.py line 597), so a lean is laid by that. No light, no weave, no smoothing at W/7, no
+inset of 0.15 W, no creases.
+
+| form of the field (six seeds' means read) | right way: forecast, read | right share: forecast, read | left way: forecast, read | left share: forecast, read |
+|---|---|---|---|---|
+| as it stands, 18 by 10 | 9.7, 7.4 | 0.18, 0.28 | 18.6, 35.7 | 0.33, 0.46 |
+| 14 by 12 leaning 6 | 3.5, 17.8 | 0.22, 0.35 | 41.9, 57.0 | 0.47, 0.61 |
+| 12 by 14 leaning -7 | 32.0, 36.3 | 0.38, 0.46 | 47.5, 75.4 | 0.51, 0.62 |
+| 8 by 20 | 89.1, 77.8 | 0.65, 0.64 | 84.7, 85.0 | 0.77, 0.81 |
+
+- The forecast is TOO ROUGH TO RULE ON A FORM: the way is off by 0.3 to 27.9 degrees (middle 12.8) where the bar is
+  11.9 degrees wide; the share is off by 0.01 to 0.14 (middle 0.11) and under the read on 7 of 8.
+- What it does give back: the order of the four forms on each sleeve, but for the first two on the right; and the
+  left's way over the right's on three of four (the reads: four of four).
+- Its sweep of 11,025 forms (4 to 24 round, 4 to 24 along, lean -12 to 12) is printed and is NOT a finding: 612
+  forms hold the way on the right, 1,605 on the left, 11 on both, 0 with the share on both (on the 11 the left's
+  share is 0.68 to 0.72). The 11 lie at 4 to 8 round, 18 to 23 along, leaning -10 to -12. With an error of up to 28
+  degrees this names a place to look, no more.
+
+## UNKNOWN
+
+- What the left row would read on the left sleeve's BODY alone (an outline on the body from its hem): not read; the
+  outlines are the tool's own of Dec 9 and I move none.
+- Whether the copies' left sleeves are read on the same piece of cloth as ours' far piece: no corners exist for a
+  picture.
+- Whether any form holds both sleeves' rows on a page; the tile's bars and B1 for the forms the sweep names.
+- Film. Any frame but 833 (the left arm's lie to the eye moves with the pose). A tracked hand.
