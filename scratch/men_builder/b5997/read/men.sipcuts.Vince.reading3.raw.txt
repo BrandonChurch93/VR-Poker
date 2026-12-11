@@ -1,0 +1,14 @@
+TREE ed4e2e9a with what git status shows:  M tests/men.sipcuts.test.ts; the row alone: -t "Vince: the cutter's clip is first drawn at most"
+START 5:45:50 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/men.sipcuts.test.ts (42 tests | 41 skipped) 1058ms
+     ✓ Vince: the cutter's clip is first drawn at most 18 drawn steps after the cut (B2623 (1)(b))  1056ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 41 skipped (42)
+   Start at  00:45:51
+   Duration  3.99s (transform 2.13s, setup 0ms, import 2.75s, tests 1.06s, environment 0ms)
+
+EXIT 0 END 5:45:55 PM

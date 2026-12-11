@@ -1,0 +1,17 @@
+TREE 0f8e875c with what git status shows:  M tests/men.emptyhold.test.ts; the row alone: -t "Vince, rough, yaw 0: on the sip's own steps after a cut"
+START 5:46:29 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.emptyhold.test.ts > the hold's point with the hand empty, on the sip's own steps after a cut (the lead's B3218 (4) (b)) > Vince, rough, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)
+MEASURED Vince rough, the shoulders' yaw at rest 0.0, every sip and every kind: 3696 cuts, 26928 drawn steps on the sip's own steps with the hand empty; the hold's point over 60 mm on 1496, the longest 60.7 mm (sip.1 cut after step 12 by call the ante.0, drawn step 11 after the cut, on sip.1 step 1, the whole sip's own step there 60.6 mm); over the bar (over 60 mm and over the whole sip's own step plus 1.0 mm) on 0 drawn steps in 0 cuts. 104.3 s
+
+ ✓ |unit| tests/men.emptyhold.test.ts (73 tests | 72 skipped) 26197ms
+     ✓ Vince, rough, yaw 0: on the sip's own steps after a cut, with the hand empty, the hold's point goes over 60 mm on 0 drawn steps (or, where the whole sip's own step is over 60 mm, over that step plus 1.0 mm)  26195ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 72 skipped (73)
+   Start at  00:46:30
+   Duration  29.04s (transform 2.10s, setup 0ms, import 2.66s, tests 26.20s, environment 0ms)
+
+EXIT 0 END 5:46:59 PM

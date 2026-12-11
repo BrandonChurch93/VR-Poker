@@ -1,0 +1,90 @@
+DISK before the fetch of one ref: 1837 MB 5:43:07 PM
+DISK before tsc on the merged tip: 1837 MB 5:43:22 PM
+tsc EXIT 0 5:43:31 PM on d20199b4, 0 bytes
+struck in the working tree: cutclock
+DISK before tsc (cutclock struck): 1837 MB 5:45:10 PM
+cutclock tsc EXIT 0 5:45:16 PM, 0 bytes
+DISK before men.cutclock Vince reading 1: 1837 MB 5:45:16 PM
+cutclock Vince reading 1 END 5:45:23 PM:  Tests 1 passed | 8 skipped (9); EXIT 0
+DISK before men.cutclock Vince reading 2: 1837 MB 5:45:23 PM
+cutclock Vince reading 2 END 5:45:28 PM:  Tests 1 passed | 8 skipped (9); EXIT 0
+DISK before men.cutclock Vince reading 3: 1837 MB 5:45:28 PM
+cutclock Vince reading 3 END 5:45:34 PM:  Tests 1 passed | 8 skipped (9); EXIT 0
+cutclock COMMITTED ed4e2e9aacdd64dc3b0626066793c82f3e0332aa 5:45:34 PM, trailer lines 1, files  1 file changed, 2 insertions(+), 1 deletion(-)
+struck in the working tree: sipcuts
+DISK before tsc (sipcuts struck): 1837 MB 5:45:34 PM
+sipcuts tsc EXIT 0 5:45:40 PM, 0 bytes
+DISK before men.sipcuts Vince reading 1: 1837 MB 5:45:40 PM
+sipcuts Vince reading 1 END 5:45:45 PM:  Tests 1 passed | 41 skipped (42); EXIT 0
+DISK before men.sipcuts Vince reading 2: 1837 MB 5:45:45 PM
+sipcuts Vince reading 2 END 5:45:50 PM:  Tests 1 passed | 41 skipped (42); EXIT 0
+DISK before men.sipcuts Vince reading 3: 1837 MB 5:45:50 PM
+sipcuts Vince reading 3 END 5:45:55 PM:  Tests 1 passed | 41 skipped (42); EXIT 0
+sipcuts COMMITTED 0f8e875c1091d21fab1f8cac444fdd417e2ded43 5:45:56 PM, trailer lines 1, files  1 file changed, 2 insertions(+), 1 deletion(-)
+struck in the working tree: emptyhold
+DISK before tsc (emptyhold struck): 1837 MB 5:45:56 PM
+emptyhold tsc EXIT 0 5:46:01 PM, 0 bytes
+DISK before men.emptyhold Vince rough yaw 0 reading 1: 1837 MB 5:46:01 PM
+emptyhold Vince rough yaw 0 reading 1 END 5:46:01 PM: ; 
+DISK before men.emptyhold Vince rough yaw 0 reading 2: 1837 MB 5:46:01 PM
+emptyhold Vince rough yaw 0 reading 2 END 5:46:01 PM: ; 
+DISK before men.emptyhold Vince rough yaw 0 reading 3: 1837 MB 5:46:01 PM
+emptyhold Vince rough yaw 0 reading 3 END 5:46:01 PM: ; 
+DISK before men.emptyhold Vince film yaw 0 reading 1: 1837 MB 5:46:01 PM
+emptyhold Vince film yaw 0 reading 1 END 5:46:01 PM: ; 
+DISK before men.emptyhold Vince film yaw 0 reading 2: 1837 MB 5:46:01 PM
+emptyhold Vince film yaw 0 reading 2 END 5:46:01 PM: ; 
+DISK before men.emptyhold Vince film yaw 0 reading 3: 1837 MB 5:46:01 PM
+emptyhold Vince film yaw 0 reading 3 END 5:46:01 PM: ; 
+emptyhold: NOT THREE GREEN (or the tree is not the one file): the file put back, THE MARK KEPT 5:46:01 PM
+struck in the working tree: moneyfar
+DISK before tsc (moneyfar struck): 1837 MB 5:46:01 PM
+moneyfar tsc EXIT 0 5:46:06 PM, 0 bytes
+DISK before men.moneyfar Vince rough yaw -20 reading 1: 1837 MB 5:46:06 PM
+moneyfar Vince rough yaw -20 reading 1 END 5:46:06 PM: ; 
+DISK before men.moneyfar Vince rough yaw -20 reading 2: 1837 MB 5:46:06 PM
+moneyfar Vince rough yaw -20 reading 2 END 5:46:06 PM: ; 
+DISK before men.moneyfar Vince rough yaw -20 reading 3: 1837 MB 5:46:06 PM
+moneyfar Vince rough yaw -20 reading 3 END 5:46:06 PM: ; 
+DISK before men.moneyfar Vince film yaw -20 reading 1: 1837 MB 5:46:06 PM
+moneyfar Vince film yaw -20 reading 1 END 5:46:06 PM: ; 
+DISK before men.moneyfar Vince film yaw -20 reading 2: 1837 MB 5:46:06 PM
+moneyfar Vince film yaw -20 reading 2 END 5:46:06 PM: ; 
+DISK before men.moneyfar Vince film yaw -20 reading 3: 1837 MB 5:46:06 PM
+moneyfar Vince film yaw -20 reading 3 END 5:46:06 PM: ; 
+moneyfar: NOT THREE GREEN (or the tree is not the one file): the file put back, THE MARK KEPT 5:46:06 PM
+STRIKES ENDED 5:46:06 PM, disk 1837 MB, git status 0 lines, HEAD 0f8e875c1091d21fab1f8cac444fdd417e2ded43
+SLIP OF MINE 5:46:24 PM: the two runs above of emptyhold and moneyfar READ NOTHING: my script's file names held spaces and the shell would not open them; no row was read, none was red; the files were put back. Run again below with names that hold no space.
+struck in the working tree: emptyhold
+DISK before tsc (emptyhold struck): 1837 MB 5:46:24 PM
+emptyhold tsc EXIT 0 5:46:29 PM, 0 bytes
+DISK before men.emptyhold rough_yaw0 reading 1: 1837 MB 5:46:29 PM
+emptyhold rough_yaw0 reading 1 END 5:46:59 PM:  Tests 1 passed | 72 skipped (73); EXIT 0
+DISK before men.emptyhold rough_yaw0 reading 2: 1837 MB 5:46:59 PM
+emptyhold rough_yaw0 reading 2 END 5:47:30 PM:  Tests 1 passed | 72 skipped (73); EXIT 0
+DISK before men.emptyhold rough_yaw0 reading 3: 1837 MB 5:47:30 PM
+emptyhold rough_yaw0 reading 3 END 5:47:59 PM:  Tests 1 passed | 72 skipped (73); EXIT 0
+DISK before men.emptyhold film_yaw0 reading 1: 1837 MB 5:47:59 PM
+emptyhold film_yaw0 reading 1 END 5:48:30 PM:  Tests 1 passed | 72 skipped (73); EXIT 0
+DISK before men.emptyhold film_yaw0 reading 2: 1837 MB 5:48:30 PM
+emptyhold film_yaw0 reading 2 END 5:49:01 PM:  Tests 1 passed | 72 skipped (73); EXIT 0
+DISK before men.emptyhold film_yaw0 reading 3: 1837 MB 5:49:01 PM
+emptyhold film_yaw0 reading 3 END 5:49:31 PM:  Tests 1 passed | 72 skipped (73); EXIT 0
+emptyhold COMMITTED f7a0e060c2ad1f6cb7ca384b2b33db147409e746 5:49:32 PM, trailer lines 1, files  1 file changed, 2 insertions(+), 1 deletion(-)
+struck in the working tree: moneyfar
+DISK before tsc (moneyfar struck): 1837 MB 5:49:32 PM
+moneyfar tsc EXIT 0 5:49:37 PM, 0 bytes
+DISK before men.moneyfar rough_yaw-20 reading 1: 1837 MB 5:49:37 PM
+moneyfar rough_yaw-20 reading 1 END 5:49:50 PM:  Tests 1 passed | 32 skipped (33); EXIT 0
+DISK before men.moneyfar rough_yaw-20 reading 2: 1837 MB 5:49:50 PM
+moneyfar rough_yaw-20 reading 2 END 5:50:03 PM:  Tests 1 passed | 32 skipped (33); EXIT 0
+DISK before men.moneyfar rough_yaw-20 reading 3: 1837 MB 5:50:03 PM
+moneyfar rough_yaw-20 reading 3 END 5:50:16 PM:  Tests 1 passed | 32 skipped (33); EXIT 0
+DISK before men.moneyfar film_yaw-20 reading 1: 1837 MB 5:50:16 PM
+moneyfar film_yaw-20 reading 1 END 5:50:29 PM:  Tests 1 passed | 32 skipped (33); EXIT 0
+DISK before men.moneyfar film_yaw-20 reading 2: 1837 MB 5:50:29 PM
+moneyfar film_yaw-20 reading 2 END 5:50:42 PM:  Tests 1 passed | 32 skipped (33); EXIT 0
+DISK before men.moneyfar film_yaw-20 reading 3: 1837 MB 5:50:42 PM
+moneyfar film_yaw-20 reading 3 END 5:50:55 PM:  Tests 1 passed | 32 skipped (33); EXIT 0
+moneyfar COMMITTED 231236968941374f7e06a9ddcaf12e69fa60a330 5:50:55 PM, trailer lines 1, files  1 file changed, 3 insertions(+), 3 deletions(-)
+STRIKES ENDED 5:50:55 PM, disk 1837 MB, git status 0 lines, HEAD 231236968941374f7e06a9ddcaf12e69fa60a330

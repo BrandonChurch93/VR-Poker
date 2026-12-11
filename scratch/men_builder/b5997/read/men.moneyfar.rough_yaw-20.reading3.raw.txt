@@ -1,0 +1,17 @@
+TREE f7a0e060 with what git status shows:  M tests/men.moneyfar.test.ts; the row alone: -t "Vince, rough, yaw -20: 0 money cuts"
+START 5:50:03 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.moneyfar.test.ts > a money move that cuts a sip with the glass not in his hand: the wrists' steps (the lead's B3155 (3)) > Vince, rough, yaw -20: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+MEASURED Vince rough, the shoulders' yaw at rest -20.0, every sip: 468 money cuts with the glass not in his hand, 24 drawn steps read after each; cuts with a right-wrist step over the bar 0, with a left-wrist step over 0. Right wrist: on the sip's own steps 0 of 2106 steps over, the longest 59.9 mm (sip.1 cut after step 34 by ante.0, drawn step 7 after the cut (sip.1 step 41)); in the going-over 0 of 1728 steps over, the longest 59.2 mm against 59.2 mm from rest (sip.1 cut after step 9 by call.2, drawn step 11 after the cut (call.3 step 1, mix 0.40)); in the clip itself 0 of 7398 steps over, the longest 57.4 mm against 57.4 mm from rest (sip.1 cut after step 36 by ante.0, drawn step 24 after the cut (push-a-bet.1 step 17)). Left wrist: the longest 56.9 mm. 13.5 s, 28.9 ms a cut.
+
+ ✓ |unit| tests/men.moneyfar.test.ts (33 tests | 32 skipped) 8637ms
+     ✓ Vince, rough, yaw -20: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))  8635ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 32 skipped (33)
+   Start at  00:50:04
+   Duration  11.66s (transform 2.19s, setup 0ms, import 2.77s, tests 8.64s, environment 0ms)
+
+EXIT 0 END 5:50:16 PM
