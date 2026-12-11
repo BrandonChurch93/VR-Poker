@@ -1,0 +1,117 @@
+{
+  "made": "Dec 11, 2026, 11:23 AM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "ad2d9f1ee",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "frames of two world takes fed from /tmp: a read",
+  "view": "free camera",
+  "eye": {
+    "place": [
+      0.075,
+      1.54,
+      0.53
+    ],
+    "aim": [
+      0.075,
+      0.74,
+      0.28
+    ],
+    "fieldOfView": 28
+  },
+  "captions": false,
+  "tier": "rough",
+  "samples": 4,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+    {
+      "row": "a",
+      "take": "/tmp/wp/fo2/dart.ad2d9f1e.take.json",
+      "frames": [
+        0,
+        4,
+        7,
+        11,
+        14,
+        18,
+        21,
+        25
+      ]
+    },
+    {
+      "row": "b",
+      "take": "/tmp/wp/fo2/dart.1708c54c.take.json",
+      "frames": [
+        0,
+        5,
+        9,
+        14,
+        19,
+        24,
+        28,
+        33
+      ]
+    }
+  ],
+  "leastFreeMb": 5270,
+  "commitFull": "ad2d9f1ee8b7127a2991735405909344eecc3fc0",
+  "changes": 0,
+  "strip": {
+    "file": "from_over_strip_1.jpg",
+    "sha256": "52ae9178681d5e3b6e7ff32ffc0ea66d1c8055a757ab03a4c2a543e944e5e310",
+    "size": [
+      7722,
+      1086
+    ],
+    "jpegQuality": 90,
+    "cell": [
+      960,
+      540
+    ],
+    "rowAbove": {
+      "takeMadeOn": "ad2d9f1ee8b7127a2991735405909344eecc3fc0",
+      "takeSha256": "e96c8bd6502a8ea658850e9083467abb78fd87f460e58f909fb5bcb553c77bb3",
+      "frames": [
+        0,
+        4,
+        7,
+        11,
+        14,
+        18,
+        21,
+        25
+      ],
+      "heldOnTick": 43,
+      "way": "level",
+      "askedThingMovedBeforeHoldMm": 13.85
+    },
+    "rowBelow": {
+      "takeMadeOn": "1708c54c25a7176613a6c7ceb633f5e61b9fc1f5",
+      "takeSha256": "220f2ba6b40e154e54085b0b6fea65469dbf781c0b6e741da9999fb1b5fdba12",
+      "frames": [
+        0,
+        5,
+        9,
+        14,
+        19,
+        24,
+        28,
+        33
+      ],
+      "heldOnTick": 60,
+      "way": "from over",
+      "askedThingMovedBeforeHoldMm": 0.0
+    },
+    "note": "darts, left hand, seed 1987, night.later, mode capture; a frame is two ticks from the asking; the page was built at commitFull and fed the two takes from /tmp: a read, no bar called MET on it; captions switched off by the page (the caption carries a drawn face of a man); no word placed in the picture"
+  }
+}

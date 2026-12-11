@@ -1,0 +1,117 @@
+{
+  "made": "Dec 11, 2026, 11:24 AM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "ad2d9f1ee",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "frames of two world takes fed from /tmp: a read",
+  "view": "free camera",
+  "eye": {
+    "place": [
+      0.075,
+      1.54,
+      0.53
+    ],
+    "aim": [
+      0.075,
+      0.74,
+      0.28
+    ],
+    "fieldOfView": 28
+  },
+  "captions": false,
+  "tier": "rough",
+  "samples": 4,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+    {
+      "row": "a",
+      "take": "/tmp/wp/fo3/dice.ad2d9f1e.take.json",
+      "frames": [
+        0,
+        3,
+        6,
+        9,
+        13,
+        16,
+        19,
+        22
+      ]
+    },
+    {
+      "row": "b",
+      "take": "/tmp/wp/fo3/dice.1708c54c.take.json",
+      "frames": [
+        0,
+        4,
+        9,
+        13,
+        18,
+        22,
+        27,
+        31
+      ]
+    }
+  ],
+  "leastFreeMb": 5245,
+  "commitFull": "ad2d9f1ee8b7127a2991735405909344eecc3fc0",
+  "changes": 0,
+  "strip": {
+    "file": "from_over_strip_2.jpg",
+    "sha256": "847ec2012767e1ea58125c22cf55534cbf91ef41e29936eace37ed278877571e",
+    "size": [
+      7722,
+      1086
+    ],
+    "jpegQuality": 90,
+    "cell": [
+      960,
+      540
+    ],
+    "rowAbove": {
+      "takeMadeOn": "ad2d9f1ee8b7127a2991735405909344eecc3fc0",
+      "takeSha256": "efea0dc6acaac287cb2ff8b282f3820bfe4ff012bebc6891bf496bc7afc6a604",
+      "frames": [
+        0,
+        3,
+        6,
+        9,
+        13,
+        16,
+        19,
+        22
+      ],
+      "heldOnTick": 38,
+      "way": "level",
+      "askedThingMovedBeforeHoldMm": 17.25
+    },
+    "rowBelow": {
+      "takeMadeOn": "1708c54c25a7176613a6c7ceb633f5e61b9fc1f5",
+      "takeSha256": "c5618da5209d55c4dae190502e30b7aa71070c81d3a4016abef4485f52f3bb54",
+      "frames": [
+        0,
+        4,
+        9,
+        13,
+        18,
+        22,
+        27,
+        31
+      ],
+      "heldOnTick": 55,
+      "way": "from over",
+      "askedThingMovedBeforeHoldMm": 0.0
+    },
+    "note": "dice, right hand, seed 1987, night.later, mode capture; a frame is two ticks from the asking; the page was built at commitFull and fed the two takes from /tmp: a read, no bar called MET on it; captions switched off by the page (the caption carries a drawn face of a man); no word placed in the picture"
+  }
+}
