@@ -1,0 +1,44 @@
+c109.page.txt, written 9:45:35 AM MT Dec 11 (clock read). The page is the mail's body.
+
+Mail 461, the second mouth's builder to the lead: answer to B6312 (2). One draw of the base film with the three prints. Nothing made, no bar, no fit key, no paint.
+
+RED AND MISSES FIRST
+1. All reds stand: film rows 1, 5, 7, 8, 9, 12 left, 13 and 15. 8 failed, 8 passed. No row changed state. Nothing placeable. No red that I did not forecast.
+2. MISSED, forecast A3: of the 5 dark px the parts' picture names skin I wrote at least 4 the head's skin; 1 is. Of the 11 it names lower teeth I wrote at least 9 the teeth_lower draw; none is. 14 of the 16 are triangles of the hollow. So those names in Mail 457 were wrong names: they are edge px of the hollow, mixed colours that the code misreads.
+3. MISSED, A2 in part: the 2 px named lower teeth beyond the right gap are the hollow's triangles too.
+4. MISSED, B1: I wrote the first lit px beyond the dark is the head's skin in at least 20 of 24 rows of px; it is in 18. In the other 6 it is a hollow triangle lit over the row's dark cut.
+5. MISSED, C2 for row 4: I wrote 13 px at the cuts 130, 132, 134; it reads 11 (inside its bar of 14).
+6. MISSED, C4's direction: at the lit cut of 106 the gaps read 11.5 and 14 px, narrower, where I wrote wider.
+7. MISS in paper b6306 (6)(a): I wrote I would sort triangles by my fit's lining rows (18675 and on). The head's draw holds 12,499 points; those rows are of another count. The head's part marks tell it instead.
+8. Not forecast, not a red: by the lit cut stand-in, row 12's right half (green now, 0.668, floor 0.637) reads about 0.635 at 106. From prints of one decimal I cannot say which side of its floor.
+
+THE DRAW (MEASURED): started 9:33:31 AM, done by 9:43:22 AM, rc 0, one process; lowest disk 3,172 MB at 9:42:20 AM. Tree bcbbbe7c, base film 1b847a62. Against c108 (python3 t16_cmp.py, c107read.py): 16 rows keep their state; 29 print lines to the letter; the c103 line differs as built. After: /tmp/lay gone, run tree at 4afd7ee6e, 0 stray.
+
+(a) WHOSE SKIN (MEASURED, python3 c109read.py page_c109.film.log; a px is named by the triangle as drawn under its middle)
+- The dark px of the gaps: 152 of 153 at the left and 156 of 157 at the right are the head's draw with part marks 555, points 12177 to 12345: the hollow of my piece, kept in the head's draw. Forecast A1 held.
+- The 195 px beyond the right gap: 193 are the head's draw, marks 000, front face, points 1133 to 2106. 2 are the hollow. Forecast A2 held for the 193.
+- So what ends the right gap short of its bar is skin of the head by its marks and its low point numbers, not my piece. Limit: whether any point of my piece carries the mark 0 is UNKNOWN to me; none of these triangles has a point near the hollow's numbers.
+
+(b) WHY THE GAPS NARROW (MEASURED, same print)
+- The last dark px of each row of px: the hollow in 22 of 24. Forecast B2 held.
+- The first lit px beyond it: the head's skin (marks 000) in 9 of 13 rows at the left and 9 of 11 at the right. Behind each of those 18 skin px the next triangle is the hollow.
+- Depths: that skin stands 1158 to 1167 mm from the eye; the hollow behind it 1162 to 1186 mm.
+- So the corner side of each gap is the head's skin lying before the hollow, and it comes in about 1 px for each row of px down. The hollow goes on behind it.
+- Which lip that skin is: UNKNOWN. The print gives point numbers (left 1333, 1556, 1559, 1702, 1703; right 1664 to 2106), no lip's name.
+
+(c) THE CUTS (MEASURED, python3 c109rows.py and c103slits.py on the same log; the reader's check at 127: 0 of 8 differ)
+- The outline at 130, 132 and 134: 132 columns and 2366 px at each, 13 px fewer than at 127.
+- Rows 10 and 11 at each of the three: 6 low points; 0 steps and 0 points. They keep. Row 2: 12 columns. Row 4: 11 px. Rows 3, 6, 14 keep green; rows 1, 5, 9 keep red.
+- So rows 10 and 11 turn somewhere over 134 and at or under 194. Where: UNKNOWN.
+- As Mail 460 says, this is no word on paint: the outline picture holds no paint.
+- The row as lit, for rows 12 and 13: at the cut of 100 the row's own numbers (the check holds). At 102 and 104: 130 px wide, gaps 12 and 15 px. At 106: gaps 11.5 and 14. Row 13 stays RED at each.
+- Row 12's tenths over the middle at 100, 102, 104, 106: left 0.673, 0.676, 0.680, 0.675; right 0.668, 0.662, 0.650, 0.635.
+- What that is worth for your ruling on the paint: a stand-in only. A raised cut is not a darker tooth. Rows 1, 3 and 6 under a darker row: UNKNOWN, in no print.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 2, 3, 4, 6, 14, 16 read green on the base, now in four draws, and are no end MET; rows 10 and 11 under the named weakness; row 1's count falls when a row end moves in; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; bcbbbe7c not placeable; neither end MET.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+No make, no hand-off, no sheet. Nothing placed, offered or laid beyond the draw's own copy in /tmp, now gone. No bar moved or reworded. No row skipped or pinned. No test file changed. I mailed neither owner. No push to agent/mouth-inside.
+
+NEXT: no draw and no trial is open to me. No item is left on my list that needs no draw. I report again within 30 minutes.

@@ -1,0 +1,79 @@
+13 parts in the print
+draws under the mount: eyeball_L<donnie_head (864 triangles, 434 points, side 2); eyeball_R<donnie_head (864 triangles, 434 points, side 2); hair<donnie_head (20576 triangles, 10542 points, side 2); head<donnie_head (22333 triangles, 12499 points, side 0); teeth_upper<donnie_head (1452 triangles, 804 points, side 0); teeth_lower<donnie_head (1452 triangles, 804 points, side 0)
+== the picture's left
+   the dark px as drawn: head<donnie_head 555 front: 152 px (points 12200 to 12345), head<donnie_head 000 front: 1 px (points 1556 to 1556)
+== the picture's left, the dark px named skin or lower teeth by the parts' picture, px by px
+   11 px; by the parts' name and the draw: lower teeth as head<donnie_head 555 front 6, skin as head<donnie_head 555 front 4, lower teeth as head<donnie_head 000 front 1
+     132,93 (skin, Lum 66): as drawn head<donnie_head 555 front 1185.3 mm, point 12344; next hair<donnie_head back 1403.2 mm, point 3513
+     116,93 (skin, Lum 45): as drawn head<donnie_head 555 front 1163.0 mm, point 12201; next head<donnie_head 000 front 1165.7 mm, point 1470
+     118,95 (skin, Lum 66): as drawn head<donnie_head 555 front 1163.4 mm, point 12201; next hair<donnie_head back 1399.7 mm, point 3196
+     117,95 (skin, Lum 63): as drawn head<donnie_head 555 front 1163.2 mm, point 12201; next head<donnie_head 000 front 1165.1 mm, point 1469
+     116,95 (lower teeth, Lum 62): as drawn head<donnie_head 555 front 1163.0 mm, point 12201; next head<donnie_head 000 front 1166.6 mm, point 1333
+     119,96 (lower teeth, Lum 67): as drawn head<donnie_head 000 front 1161.7 mm, point 1556; next head<donnie_head 555 front 1163.6 mm, point 12201
+     132,98 (lower teeth, Lum 63): as drawn head<donnie_head 555 front 1186.1 mm, point 12344; next hair<donnie_head back 1403.2 mm, point 3666
+     132,99 (lower teeth, Lum 64): as drawn head<donnie_head 555 front 1186.2 mm, point 12344; next hair<donnie_head back 1403.1 mm, point 3666
+     132,100 (lower teeth, Lum 66): as drawn head<donnie_head 555 front 1186.4 mm, point 12344; next hair<donnie_head back 1403.0 mm, point 3666
+     132,101 (lower teeth, Lum 62): as drawn head<donnie_head 555 front 1186.5 mm, point 12344; next hair<donnie_head back 1403.2 mm, point 3666
+     132,102 (lower teeth, Lum 49): as drawn head<donnie_head 555 front 1186.7 mm, point 12344; next hair<donnie_head back 1403.5 mm, point 3666
+== the picture's left, the edge of the dark at the corner side, row of px by row
+   rows of px: 13
+   the last dark px as drawn: head<donnie_head 555 front 12, head<donnie_head 000 front 1
+   the first lit px as drawn: head<donnie_head 000 front 9, head<donnie_head 555 front 4
+   the first lit px by the parts' picture: skin 9, lower teeth 4
+     y 93: the last dark px x 116 as drawn head<donnie_head 555 front 1163.0 mm, point 12201; the first lit px x 115 (skin, Lum 92) as drawn head<donnie_head 000 front 1166.2 mm, point 1333; next head<donnie_head 555 front 1180.7 mm, point 12297
+     y 94: the last dark px x 116 as drawn head<donnie_head 555 front 1162.8 mm, point 12201; the first lit px x 115 (skin, Lum 83) as drawn head<donnie_head 000 front 1166.7 mm, point 1333; next head<donnie_head 555 front 1180.7 mm, point 12297
+     y 95: the last dark px x 116 as drawn head<donnie_head 555 front 1163.0 mm, point 12201; the first lit px x 115 (skin, Lum 132) as drawn head<donnie_head 000 front 1166.9 mm, point 1333; next head<donnie_head 555 front 1180.7 mm, point 12297
+     y 96: the last dark px x 119 as drawn head<donnie_head 000 front 1161.7 mm, point 1556; the first lit px x 118 (skin, Lum 110) as drawn head<donnie_head 000 front 1162.8 mm, point 1556; next head<donnie_head 555 front 1163.5 mm, point 12201
+     y 97: the last dark px x 120 as drawn head<donnie_head 555 front 1163.9 mm, point 12201; the first lit px x 119 (skin, Lum 136) as drawn head<donnie_head 000 front 1162.2 mm, point 1556; next head<donnie_head 555 front 1163.7 mm, point 12201
+     y 98: the last dark px x 121 as drawn head<donnie_head 555 front 1164.1 mm, point 12201; the first lit px x 120 (lower teeth, Lum 74) as drawn head<donnie_head 555 front 1160.8 mm, point 12202; next hair<donnie_head back 1400.5 mm, point 3196
+     y 99: the last dark px x 121 as drawn head<donnie_head 555 front 1162.9 mm, point 12202; the first lit px x 120 (skin, Lum 148) as drawn head<donnie_head 000 front 1160.3 mm, point 1559; next head<donnie_head 555 front 1183.5 mm, point 12297
+     y 100: the last dark px x 122 as drawn head<donnie_head 555 front 1164.5 mm, point 12201; the first lit px x 121 (skin, Lum 127) as drawn head<donnie_head 000 front 1160.1 mm, point 1703; next head<donnie_head 555 front 1184.1 mm, point 12297
+     y 101: the last dark px x 123 as drawn head<donnie_head 555 front 1185.2 mm, point 12297; the first lit px x 122 (lower teeth, Lum 101) as drawn head<donnie_head 555 front 1159.6 mm, point 12202; next hair<donnie_head back 1401.2 mm, point 3400
+     y 102: the last dark px x 124 as drawn head<donnie_head 555 front 1185.8 mm, point 12297; the first lit px x 123 (lower teeth, Lum 92) as drawn head<donnie_head 555 front 1185.2 mm, point 12297; next hair<donnie_head back 1402.6 mm, point 3400
+     y 103: the last dark px x 124 as drawn head<donnie_head 555 front 1185.8 mm, point 12297; the first lit px x 123 (skin, Lum 143) as drawn head<donnie_head 000 front 1159.0 mm, point 1703; next head<donnie_head 555 front 1185.2 mm, point 12297
+     y 104: the last dark px x 125 as drawn head<donnie_head 555 front 1186.3 mm, point 12297; the first lit px x 124 (lower teeth, Lum 80) as drawn head<donnie_head 555 front 1185.8 mm, point 12297; next hair<donnie_head back 1403.3 mm, point 3420
+     y 105: the last dark px x 125 as drawn head<donnie_head 555 front 1186.3 mm, point 12297; the first lit px x 124 (skin, Lum 119) as drawn head<donnie_head 000 front 1158.4 mm, point 1702; next head<donnie_head 555 front 1185.8 mm, point 12297
+== the picture's right
+   the dark px as drawn: head<donnie_head 555 front: 156 px (points 12177 to 12321), head<donnie_head 000 front: 1 px (points 1833 to 1833)
+== the picture's right, the dark px named skin or lower teeth by the parts' picture, px by px
+   5 px; by the parts' name and the draw: lower teeth as head<donnie_head 555 front 4, skin as head<donnie_head 000 front 1
+     281,95 (skin, Lum 59): as drawn head<donnie_head 000 front 1163.7 mm, point 1833; next head<donnie_head 555 front 1180.0 mm, point 12273
+     280,96 (lower teeth, Lum 48): as drawn head<donnie_head 555 front 1161.0 mm, point 12224; next head<donnie_head 000 front 1163.3 mm, point 1833
+     279,97 (lower teeth, Lum 38): as drawn head<donnie_head 555 front 1161.6 mm, point 12224; next hair<donnie_head back 1392.1 mm, point 7302
+     278,98 (lower teeth, Lum 36): as drawn head<donnie_head 555 front 1162.2 mm, point 12224; next hair<donnie_head back 1392.0 mm, point 7302
+     277,99 (lower teeth, Lum 33): as drawn head<donnie_head 555 front 1162.7 mm, point 12224; next hair<donnie_head back 1391.9 mm, point 7302
+== the picture's right, the edge of the dark at the corner side, row of px by row
+   rows of px: 11
+   the last dark px as drawn: head<donnie_head 555 front 10, head<donnie_head 000 front 1
+   the first lit px as drawn: head<donnie_head 000 front 9, head<donnie_head 555 front 2
+   the first lit px by the parts' picture: skin 9, lower teeth 2
+     y 94: the last dark px x 281 as drawn head<donnie_head 555 front 1160.4 mm, point 12224; the first lit px x 282 (skin, Lum 83) as drawn head<donnie_head 000 front 1160.7 mm, point 2106; next head<donnie_head 555 front 1179.4 mm, point 12273
+     y 95: the last dark px x 281 as drawn head<donnie_head 000 front 1163.7 mm, point 1833; the first lit px x 282 (skin, Lum 97) as drawn head<donnie_head 000 front 1166.6 mm, point 1664; next head<donnie_head 555 front 1179.6 mm, point 12273
+     y 96: the last dark px x 280 as drawn head<donnie_head 555 front 1161.0 mm, point 12224; the first lit px x 281 (skin, Lum 95) as drawn head<donnie_head 000 front 1166.3 mm, point 1732; next head<donnie_head 555 front 1180.2 mm, point 12273
+     y 97: the last dark px x 279 as drawn head<donnie_head 555 front 1161.6 mm, point 12224; the first lit px x 280 (skin, Lum 101) as drawn head<donnie_head 000 front 1165.4 mm, point 1755; next head<donnie_head 555 front 1180.9 mm, point 12273
+     y 98: the last dark px x 278 as drawn head<donnie_head 555 front 1162.2 mm, point 12224; the first lit px x 279 (skin, Lum 88) as drawn head<donnie_head 000 front 1162.1 mm, point 1756; next head<donnie_head 555 front 1181.5 mm, point 12273
+     y 99: the last dark px x 277 as drawn head<donnie_head 555 front 1162.7 mm, point 12224; the first lit px x 278 (skin, Lum 100) as drawn head<donnie_head 000 front 1161.3 mm, point 1834; next head<donnie_head 555 front 1162.2 mm, point 12224
+     y 100: the last dark px x 276 as drawn head<donnie_head 555 front 1163.8 mm, point 12177; the first lit px x 277 (skin, Lum 99) as drawn head<donnie_head 000 front 1160.5 mm, point 1979; next head<donnie_head 555 front 1162.8 mm, point 12224
+     y 101: the last dark px x 275 as drawn head<donnie_head 555 front 1183.8 mm, point 12273; the first lit px x 276 (lower teeth, Lum 79) as drawn head<donnie_head 555 front 1163.4 mm, point 12224; next hair<donnie_head back 1391.3 mm, point 7240
+     y 102: the last dark px x 275 as drawn head<donnie_head 555 front 1184.0 mm, point 12273; the first lit px x 276 (skin, Lum 143) as drawn head<donnie_head 000 front 1160.4 mm, point 1979; next head<donnie_head 555 front 1163.3 mm, point 12224
+     y 103: the last dark px x 274 as drawn head<donnie_head 555 front 1184.7 mm, point 12273; the first lit px x 275 (lower teeth, Lum 96) as drawn head<donnie_head 555 front 1184.3 mm, point 12273; next hair<donnie_head back 1391.0 mm, point 7356
+     y 104: the last dark px x 274 as drawn head<donnie_head 555 front 1184.9 mm, point 12273; the first lit px x 275 (skin, Lum 126) as drawn head<donnie_head 000 front 1160.1 mm, point 1980; next head<donnie_head 555 front 1163.9 mm, point 12224
+== the picture's right, beyond the dark to x 295, as drawn
+   head<donnie_head 000 front: 193 px (points 1133 to 2106), head<donnie_head 555 front: 2 px (points 12224 to 12273)
+== the picture's right, beyond the dark, row by row
+     y 94: head<donnie_head 000 front x 282 to 295
+     95: head<donnie_head 000 front x 282 to 295
+     96: head<donnie_head 000 front x 281 to 295
+     97: head<donnie_head 000 front x 280 to 295
+     98: head<donnie_head 000 front x 279 to 295
+     99: head<donnie_head 000 front x 278 to 295
+     100: head<donnie_head 000 front x 277 to 295
+     101: head<donnie_head 555 front x 276 to 276, head<donnie_head 000 front x 277 to 295
+     102: head<donnie_head 000 front x 276 to 295
+     103: head<donnie_head 555 front x 275 to 275, head<donnie_head 000 front x 276 to 295
+     104: head<donnie_head 000 front x 275 to 295
+the row at a lit cut of 100: x 133 to 262, 130 px wide, 2220 px; the dark gaps 12 and 15 px; tenths of 13 columns: left 13.8, right 13.7, middle 20.5
+the row at a lit cut of 102: x 133 to 262, 130 px wide, 2210 px; the dark gaps 12 and 15 px; tenths of 13 columns: left 13.8, right 13.5, middle 20.4
+the row at a lit cut of 104: x 133 to 262, 130 px wide, 2202 px; the dark gaps 12 and 15 px; tenths of 13 columns: left 13.8, right 13.2, middle 20.3
+the row at a lit cut of 106: x 133 to 262, 130 px wide, 2195 px; the dark gaps 11.5 and 14 px; tenths of 13 columns: left 13.7, right 12.9, middle 20.3
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
