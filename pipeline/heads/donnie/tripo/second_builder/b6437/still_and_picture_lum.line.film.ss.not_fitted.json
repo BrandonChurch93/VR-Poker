@@ -1,0 +1,38 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/dark_px_still_and_picture_lum_by_draw_on_a_head_not_fitted.py",
+ "firstLine": "A READ OF A HEAD FILE NOT FITTED: no step of the join's fit ran (no neck step, no mouth's piece).",
+ "which": "line",
+ "pxFrom": "line_above_the_tooth_tops.py",
+ "still": {
+  "file": "film.laugh.ss.png",
+  "sha256": "c15e9f9b499a3f166652c4544c14e847fb2b692cd2066b0c9a92c57d94f93a80"
+ },
+ "head": {
+  "file": "w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "tier": "film"
+ },
+ "trianglesThatOwnTexels": 18675,
+ "box": "700,515,885,615",
+ "pxInAll": 30,
+ "byKind": {
+  "the draw gums": {
+   "px": 14,
+   "meanLumInTheStill": 14.8,
+   "pxWithAPicturesColour": 0,
+   "meanLumOfTheHeadsOwnPictureThere": null
+  },
+  "the head's draw, a row that owns no texels (lining)": {
+   "px": 13,
+   "meanLumInTheStill": 4.2,
+   "pxWithAPicturesColour": 13,
+   "meanLumOfTheHeadsOwnPictureThere": 158.7
+  },
+  "the head's draw, a row that owns texels (skin)": {
+   "px": 3,
+   "meanLumInTheStill": 7.2,
+   "pxWithAPicturesColour": 3,
+   "meanLumOfTheHeadsOwnPictureThere": 55.4
+  }
+ }
+}

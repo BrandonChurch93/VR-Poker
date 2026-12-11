@@ -1970,3 +1970,33 @@ Forecast, not sure: the lining's px read a picture's Lum under 10
 on both tiers (the lining painted near black), so the near black
 is the paint's there. The skin's px read a picture's Lum over 60
 (the paint is not dark; the light or the shade makes them dark).
+
+RUN (1:32 PM MT), six prints, HEAD FILES NOT FITTED. MEASURED: mean Lum
+in the still / of the head's own colour picture at the place:
+
+| Read | Lining px | Still | Picture | Skin px | Still | Picture |
+|---|---|---|---|---|---|---|
+| Film's line, gl | 14 | 2.2 | 158.6 | 6 | 7.5 | 56.5 |
+| Film's line, ss | 13 | 4.2 | 158.7 | 3 | 7.2 | 55.4 |
+| Rough's line, gl | 107 | 0.4 | 142.7 | 19 | 13.1 | 129.4 |
+| Rough's line, ss | 117 | 0.6 | 142.7 | 11 | 18.6 | 129.1 |
+| Rough's band, gl | 78 | 0.5 | 142.5 | 16 | 6.4 | 129.3 |
+| Rough's band, ss | 68 | 0.5 | 142.7 | 5 | 16.8 | 128.2 |
+
+FORECAST MISSED: I wrote the lining's picture reads under 10. It
+reads 142 to 159: the colour picture is NOT dark where the lining
+is drawn. Also missed on film's skin (55 to 57; I wrote over 60);
+held on rough's skin. So the near black of these px is not the
+colour picture's. What makes it: UNKNOWN by this read.
+
+### The lining's points' own colour (COLOR_0). FORECAST, before any run (1:32 PM MT)
+
+Both head files carry COLOR_0 on the head's draw (MEASURED by
+print of the file's attributes); a glTF material multiplies the
+base colour by it (STATED of the format; whether the page's
+material keeps it is UNKNOWN by this read). New reader
+dark_px_points_colour_by_draw_on_a_head_not_fitted.py reads it at
+the three points of the triangle drawn at each px. File and
+traces only; nothing is built or repainted.
+Forecast, not sure: the lining's px read a points' colour under
+0.1 (over nine in ten of them), the skin's px 0.9 or over.
