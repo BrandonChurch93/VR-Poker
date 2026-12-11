@@ -1,0 +1,213 @@
+line17_size.print -- the read of line17_size_words.txt (pushed before it), by shell alone, no script run. By /root/vince_head_second. 1:06:28 AM MT, Dec 11 | root free 1671 MB. Each grep line is CUT at 200 characters by this print (said here).
+== (1) the files, clone | game tree
+   ./pipeline/heads/vince/tripo/fold_plain.sh: blob d9c773a782a3d3f95e2f15198ae07c010e9bff92, 33 lines
+   /tmp/vh/game/pipeline/heads/vince/tripo/fold_plain.sh: blob d9c773a782a3d3f95e2f15198ae07c010e9bff92, 33 lines
+   ./pipeline/heads/vince/tripo/his_drawers.py: blob 2c2c69c77f450cf6a58d40228c6736923fb782b2, 78 lines
+   /tmp/vh/game/pipeline/heads/vince/tripo/his_drawers.py: blob 2c2c69c77f450cf6a58d40228c6736923fb782b2, 78 lines
+   ./pipeline/heads/vince/tripo/lid_top_drawn.py: blob 18287f1eff6252095d9274c18e36470015b07d8e, 128 lines
+   /tmp/vh/game/pipeline/heads/vince/tripo/lid_top_drawn.py: blob 18287f1eff6252095d9274c18e36470015b07d8e, 128 lines
+   ./pipeline/heads/vince/tripo/no_look.sh: blob a1d89eabb193e9445657465a7d2eb492b9fe4842, 45 lines
+   /tmp/vh/game/pipeline/heads/vince/tripo/no_look.sh: blob a1d89eabb193e9445657465a7d2eb492b9fe4842, 45 lines
+   other files of the clone that hold 'no_look' in their name: 11
+      pipeline/heads/vince/tripo/no_look.json
+      pipeline/heads/vince/tripo/no_look.py
+      pipeline/heads/vince/tripo/no_look.sh
+      pipeline/look/bench/vince_head_tripo/no_look.f03f9668.rows.json
+      pipeline/look/bench/vince_head_tripo/no_look.f1f2fde5.rows.json
+      pipeline/look/bench/vince_head_tripo/vince_eyes_no_look_by_lot_2_at13p3.jpg
+      pipeline/look/bench/vince_head_tripo/vince_eyes_no_look_by_lot_2_at13p3.record.json
+      pipeline/look/bench/vince_head_tripo/vince_eyes_no_look_by_lot_3_at13p3.jpg
+== (2) fold_plain.sh: lines that start a page or a program
+17:g() { python3 -c "import json,sys; v=json.load(open(sys.argv[1]))[sys.argv[2]]; print(','.join(str(x) for x in v) if isinstance(v, list) else v)" $J "$1"; }
+25:  for t in film rough; do ( cd "$GAME" && node src/world/bench/cards_cells.mjs --tier $t --out "$WORK/plain" --name "$n" --tick "$k" $SHOT --nolook 1 --plain 1 --keepreads > "$WORK/plain.$t.$n.log"
+30:python3 -B $HERE/lid_fold_drawn.py "$WORK" "$PAIRP" "$SRC" "$OUT" "$NOW" "$CH" "$GAMEC"; E=$?
+32:python3 -B $HERE/fold_plain_sheet.py "$WORK" "$PAIRP" "$SRC" "$OUT" "$NOW" "$CH" "$GAMEC" "$SOUT" "$SHEET" "$KEY" || exit $?
+== (2) fold_plain.sh: lines that name stills, ticks, tiers
+2:# fold_plain.sh <tree of the game> <his file> <folder with the pair> <the work folder no_look.sh drew into> <out rows json> <tick held on the player> <tick at his cards> <sheet's name> <key file>
+5:# more with the mesh named head in a plain standard material (cards_cells.mjs --plain 1), both tiers, both ticks, into
+6:# <work folder>/plain; then lid_fold_drawn.py reads all the folder's stills, and fold_plain_sheet.py lays a by-lot
+7:# sheet (his file's still; the pair as the page draws it; the pair with the plain material) with its record into
+9:# folder must hold no_look.sh's nolook/ and his/ stills of the same pair. No head file is written.
+12:ROOT="$(pwd)"; NOW="$(git rev-parse HEAD)"; HERE=pipeline/heads/vince/tripo; J=$HERE/lid_cards_px.json; SOUT=pipeline/look/bench/vince_head_tripo
+15:for n in player cards; do for f in nolook/film.$n nolook/rough.$n his/rough.$n; do [ -s "$WORK/$f.json" ] || { echo "$WORK/$f.json is not there" >&2; exit 5; }; done; done
+19:cp $HERE/cards_cells.mjs "$GAME/src/world/bench/cards_cells.mjs"; GAMEC="$(git -C "$GAME" rev-parse HEAD)"
+20:back() { git -C "$GAME" checkout -q -- public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb; }
+22:cp "$PAIR/vince-head.film.glb" "$PAIR/vince-head.rough.glb" "$GAME/public/assets/men/"
+23:for look in player:$TP cards:$TC; do
+25:  for t in film rough; do ( cd "$GAME" && node src/world/bench/cards_cells.mjs --tier $t --out "$WORK/plain" --name "$n" --tick "$k" $SHOT --nolook 1 --plain 1 --keepreads > "$WORK/plain.$t.$n.log"
+26:  for t in film rough; do [ -s "$WORK/plain/$t.$n.json" ] || { echo "plain $t $n: no reading; see $WORK/plain.$t.$n.log" >&2; tail -5 "$WORK/plain.$t.$n.log" >&2; exit 7; }; done
+== (2) fold_plain.sh: lines that write
+2:# fold_plain.sh <tree of the game> <his file> <folder with the pair> <the work folder no_look.sh drew into> <out rows json> <tick held on the player> <tick at his cards> <sheet's name> <key file>
+6:# <work folder>/plain; then lid_fold_drawn.py reads all the folder's stills, and fold_plain_sheet.py lays a by-lot
+8:# pipeline/look/bench/vince_head_tripo and its key into the key file, which must stand outside the tree. The work
+12:ROOT="$(pwd)"; NOW="$(git rev-parse HEAD)"; HERE=pipeline/heads/vince/tripo; J=$HERE/lid_cards_px.json; SOUT=pipeline/look/bench/vince_head_tripo
+16:rm -rf "$WORK/plain"; mkdir -p "$WORK/plain"
+17:g() { python3 -c "import json,sys; v=json.load(open(sys.argv[1]))[sys.argv[2]]; print(','.join(str(x) for x in v) if isinstance(v, list) else v)" $J "$1"; }
+19:cp $HERE/cards_cells.mjs "$GAME/src/world/bench/cards_cells.mjs"; GAMEC="$(git -C "$GAME" rev-parse HEAD)"
+22:cp "$PAIR/vince-head.film.glb" "$PAIR/vince-head.rough.glb" "$GAME/public/assets/men/"
+25:  for t in film rough; do ( cd "$GAME" && node src/world/bench/cards_cells.mjs --tier $t --out "$WORK/plain" --name "$n" --tick "$k" $SHOT --nolook 1 --plain 1 --keepreads > "$WORK/plain.$t.$n.log"
+== (2) his_drawers.py: lines that start a page or a program
+1:#!/usr/bin/env python3
+== (2) his_drawers.py: lines that name stills, ticks, tiers
+2:"""his_drawers.py <work folder with loader/ and page/> <work folder holding the pair's nolook/ stills> <folder with the pair> <his file> <commit> <changes> <the heads' commit drawn on> <sheets' fold
+4:The sheet and the reading of his file at the two ticks through two drawers (lead's B2685 (a), (4)); his_drawers.json
+6:its mark. lid_fold_drawn.py is run once a drawer, its rows written beside the stills in the work folder, and what it
+7:read off his file's still is taken into this record.
+27:# the reading: lid_fold_drawn.py with his/ set to each drawer's stills in turn
+36:    e = p.wait(); assert e in (0, 1), "lid_fold_drawn.py ended %d on the %s's stills" % (e, d)
+42:    j = json.load(open(f"{work}/{d}/rough.{n}.json")); cx, cy = j["balls"][eye]["middlePx"]; cy -= L["raisedPx"]
+44:    return Image.open(f"{work}/{d}/rough.{n}.png").convert("RGB").crop(box).resize((W, H), Image.LANCZOS), box, j
+47:rowsOf = [(n, e) for n in ("player", "cards") for e in ("left", "right")]
+48:sheet = Image.new("RGB", (2 * W + G, len(rowsOf) * H + (len(rowsOf) - 1) * G), (255, 255, 255)); dr = ImageDraw.Draw(sheet); told = []; stills = {}; drawerOf = {}
+54:    y = r * (H + G); row = {"row": r + 1, "held": "on the player" if n == "player" else "at his cards", "eye": "his " + eye, "uprightDeg": 13.3, "cells": {}}
+57:        assert bool((j.get("raw") or {}).get("drawer", {}).get("thePagesChangeTakenFrom")) == (d == "page"), "the still's drawer is not its folder's"
+58:        stills[f"his file, the {d}'s, {n}"] = sha(f"{work}/{d}/rough.{n}.png"); drawerOf[d] = j["raw"]["drawer"]
+59:        e = read[d]["rows"]["rough"][n]["noLookNoShape"]["eyes"][eye]
+60:        row["cells"][mark] = {"drawer": C["cells"][mark], "boxOfTheStillPx": list(box), **{keys[k]: {"px": e[k]["px"], "pxBesideIt": e[k]["pxBesideIt"], **(e[k].get("hisFile") or {"notRead": True})
+61:    row.update({"tick": j["tick"], "presetStartsAtTick": j["at"]["presetStartsAtTick"], "stillPx": j["px"], "cellPxAStillPx": round(W / BW, 4),
+62:                "thePairsOwnStillsWithNoLookAndNoShape_readBeside": {t: {keys[k]: read["loader"]["rows"][t][n]["noLookNoShape"]["eyes"][eye][k].get("thePair") for k in keys} for t in ("film", "roug
+64:os.makedirs(sout, exist_ok=True); sheet.save(name, quality=90); jh = json.load(open(f"{work}/loader/rough.player.json"))
+68:       "thePairReadBeside": {"heldAt": pair, **{f"vince-head.{t}.glb": {"blob": git("hash-object", os.path.join(pair, f"vince-head.{t}.glb")), "bytes": os.path.getsize(os.path.join(pair, f"vince-he
+69:                             "itsStillsDrawnAt": os.environ.get("STILLS_DRAWN_AT", "the commit named here")},
+70:       "theOldHead": {"heldAt": P_, **{P_ + f"vince-head.{t}.glb": git("rev-parse", "HEAD:" + P_ + f"vince-head.{t}.glb") for t in ("film", "rough")}},
+71:       "theStills": {"drawnAt": "the commit named here", "sha256": dict(sorted(stills.items()))},
+72:       "theTicksRun": "the page's own clock, hand.deal, seed 2, from the preset's start to each row's tick", "blinkStandsInIt": False, "blinkNote": "his file carries no shape, so no blink can stand
+73:       "camera": {"placeM": jh["place"], "aimInHeadM": jh["aimHead"], "uprightDeg": 13.3, "pxOfAStill": jh["px"], "box": "%d by %d px of a still about the eye's ball's middle, %d px raised, %d by %
+== (2) his_drawers.py: lines that write
+2:"""his_drawers.py <work folder with loader/ and page/> <work folder holding the pair's nolook/ stills> <folder with the pair> <his file> <commit> <changes> <the heads' commit drawn on> <sheets' fold
+12:here = os.path.dirname(os.path.abspath(__file__)); C = json.load(open(os.path.join(here, "his_drawers.json"))); L = json.load(open(os.path.join(here, "lid_top_sheet.json")))
+19:    with open(p, "rb") as f:
+34:    runs.append((d, subprocess.Popen([sys.executable, "-B", os.path.join(here, "lid_fold_drawn.py"), w, pair, src, os.path.join(work, "read.%s.json" % d), commit, changes, gamec], stdout=subprocess
+37:    read[d] = json.load(open(os.path.join(work, "read.%s.json" % d)))
+42:    j = json.load(open(f"{work}/{d}/rough.{n}.json")); cx, cy = j["balls"][eye]["middlePx"]; cy -= L["raisedPx"]
+44:    return Image.open(f"{work}/{d}/rough.{n}.png").convert("RGB").crop(box).resize((W, H), Image.LANCZOS), box, j
+64:os.makedirs(sout, exist_ok=True); sheet.save(name, quality=90); jh = json.load(open(f"{work}/loader/rough.player.json"))
+75:open(name.replace(".jpg", ".record.json"), "w").write(json.dumps(rec, indent=1) + "\n"); print(name, sheet.size, rec["changes"])
+== (2) lid_top_drawn.py: lines that start a page or a program
+1:#!/usr/bin/env python3
+116:       "ran": "python3 -B pipeline/heads/vince/tripo/lid_top_drawn.py <the work folder no_look.sh and fold_plain.sh drew into> <folder with the pair> <Brandon's file> <out json> <commit> <changes>
+== (2) lid_top_drawn.py: lines that name stills, ticks, tiers
+4:The upper lid's top line AS IT IS DRAWN, against his file's still (lead's B2710 (3): the top line broken, tabs, holes, a
+5:13 px step; the dome lower and flatter). lid_top_drawn.json says what is read and holds the bars. Reads the stills alone
+6:(plain/<tier>.<player|cards>.png and .json, his/rough.<player|cards>.png and .json); where his opening is comes from his
+7:file through the still's own lens, and that laying is lid_fold_drawn.py's own: that file's functions are run from its
+9:green. STILLS_DRAWN_AT in the environment says which commit drew the stills when that is an earlier one holding the same pair."""
+65:for tier in ("film", "rough"):
+66:    blobs["pipeline/heads/vince/tripo/built/vince-head.%s.glb" % tier] = subprocess.check_output(["git", "hash-object", os.path.join(folder, "vince-head.%s.glb" % tier)]).decode().strip(); rows[tie
+67:    for name in ("player", "cards"):
+68:        hj = os.path.join(work, "his", "rough.%s.json" % name); pj = os.path.join(work, "plain", "%s.%s.json" % (tier, name))
+70:            not_met.append("%s %s is not read: the work folder holds no plain/ still or no still of his file" % (tier, name)); continue
+71:        jh = json.load(open(hj)); js = json.load(open(pj)); lp = uniform_filter(luma(pj[:-5] + ".png"), D["smoothPx"])
+72:        assert js["noLook"]["asDrawn"]["largestShapeValueLeftOnTheHeadsMeshes"] == 0, "a shape stands in the still"
+73:        assert js["plain"]["afterTheLastDraw"]["stillTheMaterialsMadeHere"] and not js["plain"]["afterTheLastDraw"]["anyCarriesAShaderChange"], "the plain material did not stay plain"
+74:        assert np.allclose(js["lens"]["viewProjection"], jh["lens"]["viewProjection"], atol=1e-6) and np.allclose(js["lens"]["headInTheRoom"], jh["lens"]["headInTheRoom"], atol=1e-6), "his file's s
+76:            lh = uniform_filter(luma(hj[:-5] + ".png"), D["smoothPx"]); has, fold, plain, eye, M, VP, PX, eyek, skink, disck = lay(jh); yy, xx = np.mgrid[0:PX, 0:PX]
+81:        r = {"tick": js["tick"], "look": js["vince"]["lookAt"], "uprightDeg": js["uprightDeg"], "pxOfAStill": js["px"], "eyes": {}}
+99:                    ([] if hr <= 0 or mr_ / hr >= B["riseAtLeastOfHis"] else ["the dome's rise as drawn %.3f of his against %.1f" % (mr_ / hr, B["riseAtLeastOfHis"])]) + \
+100:                    ([] if ms <= hs + B["greatestStepOverHisPx"] else ["the top line as drawn steps %d px between two neighbouring columns against %d (at column %d of the still)" % (ms, hs + B["gr
+101:                    ([] if mb <= hb + B["greatestBendOverHisPx"] else ["the top line as drawn bends %.1f px over %d columns against %.1f (at column %d of the still)" % (mb, D["bendColumns"], hb + 
+103:                e["notMet"] = fails; not_met += ["%s, %s (tick %d), his %s eye: %s" % (tier, name, js["tick"], side, f_) for f_ in fails]
+105:                e["notRead"] = True; e["notMet"] = ["NOT READ: both stills have a line in %d columns, under %d" % (len(xs), D["leastColumns"])]; not_met.append("%s, %s (tick %d), his %s eye: %s" %
+109:                for tag, pth, rw in (("pair." + tier, pj[:-5] + ".png", mrow), ("his", hj[:-5] + ".png", hrow)):
+113:                    Image.fromarray(a).crop((int(cx - 330), int(cy - 380), int(cx + 330), int(cy + 60))).save(os.path.join(over, "%s.%s.%s.png" % (tag, name, side)))
+114:        rows[tier][name] = r
+117:       "theHeadsCommitDrawnOn": gamec, "theStillsDrawnAt": os.environ.get("STILLS_DRAWN_AT", "the commit named here"), "theDrawer": D["theDrawer"], "brandonsFile": {"sha256": K["sha256"], "inGit":
+120:for tier in rows:
+121:    for name in rows[tier]:
+122:        for side, e in rows[tier][name]["eyes"].items():
+124:                tier, name, side, "bound" if e["bound"] else "read ", e["columns"], e["columnsOfHisOpening"], e["columnsWithHisLine"], e["columnsWithThisHeadsLine"], e.get("columnsOfHisLineWhereTh
+== (2) lid_top_drawn.py: lines that write
+2:"""lid_top_drawn.py <the work folder no_look.sh and fold_plain.sh drew into> <folder with the pair> <Brandon's file, outside the tree> <out json> <commit> <changes> <the heads' commit drawn on> [<ov
+6:(plain/<tier>.<player|cards>.png and .json, his/rough.<player|cards>.png and .json); where his opening is comes from his
+11:sys.dont_write_bytecode = True
+15:here = os.path.dirname(os.path.abspath(__file__)); D = json.load(open(os.path.join(here, "lid_top_drawn.json")))
+16:work, folder, src, out, commit, changes, gamec = sys.argv[1:8]; over = sys.argv[8] if len(sys.argv) > 8 else None
+17:A = {"__file__": os.path.join(here, "lid_fold_drawn.py")}; text = open(os.path.join(here, "lid_fold_drawn.py")).read(); argv = sys.argv
+40:    k = D["tabColumnsAtMost"]; n = len(row); med = np.array([np.median(row[max(0, i - k):min(n, i + k + 1)]) for i in range(n)]); off = np.abs(row - med) > D["tabLeavesByPx"]; found = []; i = 0
+71:        jh = json.load(open(hj)); js = json.load(open(pj)); lp = uniform_filter(luma(pj[:-5] + ".png"), D["smoothPx"])
+92:                          "theDomesRisePx": {"his": round(hr, 1), "thisHeads": round(mr_, 1), "ofHis": round(mr_ / hr, 3) if hr > 0 else None},
+94:                          "columnsWhereTheLineStepsMoreThanHisGreatest": int((np.abs(np.diff(mrow[xs])) > hs).sum()), "columnsWhereTheLineStandsFarFromHis": {"overPx": D["farFromHisPx"], "columns":
+110:                    a = np.asarray(Image.open(pth).convert("RGB")).copy()
+113:                    Image.fromarray(a).crop((int(cx - 330), int(cy - 380), int(cx + 330), int(cy + 60))).save(os.path.join(over, "%s.%s.%s.png" % (tag, name, side)))
+116:       "ran": "python3 -B pipeline/heads/vince/tripo/lid_top_drawn.py <the work folder no_look.sh and fold_plain.sh drew into> <folder with the pair> <Brandon's file> <out json> <commit> <changes>
+119:json.dump(res, open(out, "w"), indent=1); open(out, "a").write("\n")
+ended 1:06:29 AM MT | root free 1671 MB
+== ADDED at 1:06:45 AM MT, before this print's push: no_look.sh was listed in (1) and not read in (2). Its 45 lines, each CUT at 230 characters by this print:
+        1	#!/usr/bin/env bash
+        2	# The eyes with no look and no shape (lead's B2548 (4)); no_look.json says what is read.
+        3	#   bash pipeline/heads/vince/tripo/no_look.sh <scratch worktree of the game> <Brandon's file, outside this tree> <folder with a pair> <out rows json> <tick held on the player> <tick at his cards> [<sheet's name without .jpg> <key
+        4	# Draws ten stills with cards_cells.mjs, at most two at a time: each tier of the pair at each tick with the page's look
+        5	# and with no look and no shape, then his file as it came at each tick. The scratch worktree's two head files are set back
+        6	# after. With a sheet's name and a key file the by-lot sheet and its record are written into pipeline/look/bench/vince_head_tripo
+        7	# (NO_LOOK_OUT names another folder: a trial); a sheet already there is not drawn again. NO_LOOK_PX names another size of
+        8	# a still and NO_LOOK_WORK another work folder (a trial run before the commit; the reading is drawn with neither).
+        9	set -uo pipefail
+       10	cd "$(dirname "$0")/../../../.."
+       11	GAME="${1:?the scratch worktree}"; SRC="${2:?his file}"; PAIR="${3:?the folder with the pair}"; OUT="${4:?out json}"; TP="${5:?the tick held on the player}"; TC="${6:?the tick at his cards}"; SHEET="${7:-}"; KEY="${8:-}"
+       12	export PYTHONDONTWRITEBYTECODE=1
+       13	ROOT="$(pwd)"; NOW="$(git rev-parse HEAD)"; HERE=pipeline/heads/vince/tripo; J=$HERE/lid_cards_px.json; SOUT="${NO_LOOK_OUT:-pipeline/look/bench/vince_head_tripo}"
+       14	if [ -n "$SHEET" ]; then
+       15	  [ -n "$KEY" ] || { echo "a sheet needs a key file" >&2; exit 4; }
+       16	  [ -e "$SOUT/$SHEET.jpg" ] && { echo "$SOUT/$SHEET.jpg stands; name another" >&2; exit 4; }
+       17	  case "$(readlink -f "$KEY")" in "$ROOT"/*) echo "the key file must stand outside the tree" >&2; exit 4;; esac
+       18	fi
+       19	WORK="${NO_LOOK_WORK:-$ROOT/out/work/vince_tripo/${NOW:0:8}/nolook}"; rm -rf "$WORK"; mkdir -p "$WORK/look" "$WORK/nolook" "$WORK/his"
+       20	PAIRP="$3"; PAIR="$(readlink -f "$PAIR")"; SRC="$(readlink -f "$SRC")"
+       21	g() { python3 -c "import json,sys; v=json.load(open(sys.argv[1]))[sys.argv[2]]; print(','.join(str(x) for x in v) if isinstance(v, list) else v)" $J "$1"; }
+       22	FRAME="$(python3 -c "
+       23	import json; F = json.load(open('$HERE/tripo.json'))['frame']; s = F['metresAUnit']
+       24	print(','.join(repr(x) for x in (s, F['middleX'], F['eyeLineY'], F['irisFrontZ'] - F['eyeballRadiusM'] / s)))")"
+       25	SHOT="--px ${NO_LOOK_PX:-$(g px)} --place $(g place) --aimhead $(g aimHead) --fov 13.3"
+       26	cp $HERE/cards_cells.mjs "$GAME/src/world/bench/cards_cells.mjs"; GAMEC="$(git -C "$GAME" rev-parse HEAD)"
+       27	back() { git -C "$GAME" checkout -q -- public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb; }
+       28	trap back EXIT
+       29	cp "$PAIR/vince-head.film.glb" "$PAIR/vince-head.rough.glb" "$GAME/public/assets/men/"
+       30	for kind in look nolook; do
+       31	  NL=""; [ $kind = nolook ] && NL="--nolook 1"
+       32	  for look in player:$TP cards:$TC; do
+       33	    n="${look%%:*}"; k="${look##*:}"
+       34	    for t in film rough; do ( cd "$GAME" && node src/world/bench/cards_cells.mjs --tier $t --out "$WORK/$kind" --name "$n" --tick "$k" $SHOT $NL --keepreads > "$WORK/$kind.$t.$n.log" 2>&1 ) & done; wait
+       35	    for t in film rough; do [ -s "$WORK/$kind/$t.$n.json" ] || { echo "$kind $t $n: no reading; see $WORK/$kind.$t.$n.log" >&2; tail -5 "$WORK/$kind.$t.$n.log" >&2; exit 7; }; done
+       36	  done
+       37	done
+       38	for look in player:$TP cards:$TC; do
+       39	  n="${look%%:*}"; k="${look##*:}"
+       40	  ( cd "$GAME" && node src/world/bench/cards_cells.mjs --tier rough --out "$WORK/his" --name "$n" --tick "$k" $SHOT --raw "$SRC" --rawframe "$FRAME" > "$WORK/his.$n.log" 2>&1 ) &
+       41	done; wait
+       42	for n in player cards; do [ -s "$WORK/his/rough.$n.json" ] || { echo "his file $n: no reading; see $WORK/his.$n.log" >&2; tail -5 "$WORK/his.$n.log" >&2; exit 7; }; done
+       43	back
+       44	CH="$(git status --porcelain | wc -l)"
+       45	python3 -B $HERE/no_look.py "$WORK" "$PAIRP" "$SRC" "$OUT" "$NOW" "$CH" "$GAMEC" "$SOUT" "$SHEET" "$KEY"
+== ADDED: where 'his file' (Brandon's file) is named in the records beside (grep -n, cut at 230):
+== ADDED at 1:07:00 AM MT, before this print's push: fold_plain.sh's lines 23 to 33 whole (the first read cut line 25 at 200), each CUT at 420 by this print; the still's size; and whether 'his file' stands on this machine:
+       23	for look in player:$TP cards:$TC; do
+       24	  n="${look%%:*}"; k="${look##*:}"
+       25	  for t in film rough; do ( cd "$GAME" && node src/world/bench/cards_cells.mjs --tier $t --out "$WORK/plain" --name "$n" --tick "$k" $SHOT --nolook 1 --plain 1 --keepreads > "$WORK/plain.$t.$n.log" 2>&1 ) & done; wait
+       26	  for t in film rough; do [ -s "$WORK/plain/$t.$n.json" ] || { echo "plain $t $n: no reading; see $WORK/plain.$t.$n.log" >&2; tail -5 "$WORK/plain.$t.$n.log" >&2; exit 7; }; done
+       27	done
+       28	back
+       29	CH="$(git status --porcelain | wc -l)"
+       30	python3 -B $HERE/lid_fold_drawn.py "$WORK" "$PAIRP" "$SRC" "$OUT" "$NOW" "$CH" "$GAMEC"; E=$?
+       31	[ $E = 0 ] || [ $E = 1 ] || exit $E
+       32	python3 -B $HERE/fold_plain_sheet.py "$WORK" "$PAIRP" "$SRC" "$OUT" "$NOW" "$CH" "$GAMEC" "$SOUT" "$SHEET" "$KEY" || exit $?
+       33	exit $E
+   lid_cards_px.json: px "px": 1920 | its blob e59841238f0e7129777e115c2d13b66dba5b0f91
+   tripo.json lines that name a source file or its sha256 (grep -n -i 'sha256|source|\.glb', cut at 230, first 8):
+      3: "file": "vince_head_tripo_e754451b.glb",
+      5: "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+      309:   "besideFile": "public/assets/men/vince-head.rough.glb",
+      310:   "besideSha256": "e9b23ff13d1ccb82c52557c091149143390bc9ed79393b543b83afc4a32dd366",
+      751:    "sha256": "a0e285b7308f4b8988e03d017f29aff192f8f0a58e5b6dd55385b156ac68314e"
+      755:    "sha256": "2b1628d17797ca3b752d4ae10c19813b05db0bfff3d02b7d3a7158976a2057ca"
+      764:   "sha256": {
+      772:  "ears": {"note": "fit_head.py --ears <folder>: the hair builder's pieces of his own ears (agent/head-donnie-hair; the set he sent at 6:59 PM MT, Dec 5: film 1,753 points / 2,949 triangles with twins, rough 618 / 1,132), in t
+   files under /tmp/vh, /dev/shm, /home/user (outside the clone, the game tree, the export and node_modules) whose name ends .glb and is not vince-head.*: 21
+      /tmp/vh/sr/film.paint.glb
+      /tmp/vh/sr/rough.paint.glb
+      /tmp/vh/foldswap/tree.rough.glb
+      /tmp/vh/brow/paint.rough.glb
+      /tmp/vh/brow/off.rough.glb
+      /tmp/vh/ulr2/film.paint.glb
+ended 1:07:01 AM MT | root free 1671 MB
+== ADDED at 1:07:09 AM MT, before this print's push: files named vince_head_tripo_e754451b.glb (tripo.json line 3) on this machine (find / -xdev, by name):
+   count: 0 | in /dev/shm: 0 | tracked in the clone by that name: 0
