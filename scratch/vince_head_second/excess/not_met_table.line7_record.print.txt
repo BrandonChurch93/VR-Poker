@@ -1,0 +1,90 @@
+line7_record.print -- the read of line7_record_words.txt (pushed before it), by a few lines of shell, no tool. By /root/vince_head_second. 12:40:25 AM MT | root free 1672 MB. Files alone. No line is cut but where a line says so.
+== /tmp/vh/game/src/scenes/men/lips.measured.json | 397 lines, 9284 B, blob d0a74cab65d96a3aa0d4565aa81f8532c0de8379
+   its lines that hold the word vince (any case), each cut at 300 characters by this print:
+      3:  "Vince": {
+      27:        "vince.action.sip.1": {
+      56:        "vince.action.sip.2": {
+      110:        "vince.action.sip.1": {
+      139:        "vince.action.sip.2": {
+   its lines that hold sha, hash or blob as a key (any case), each cut at 200:
+      2:  "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the head and body files named in src/scenes/men/holds.measured.json `files` (each set's `head` here is its head file's sha25
+== /tmp/vh/tip/src/scenes/men/lips.measured.json | 397 lines, 9289 B, blob fe5fc24b696e939e7128691d2edb9d1315cdf9a6
+   its lines that hold the word vince (any case), each cut at 300 characters by this print:
+      3:  "Vince": {
+      27:        "vince.action.sip.1": {
+      56:        "vince.action.sip.2": {
+      110:        "vince.action.sip.1": {
+      139:        "vince.action.sip.2": {
+   its lines that hold sha, hash or blob as a key (any case), each cut at 200:
+      2:  "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the head and body files named in src/scenes/men/holds.measured.json `files` (each set's `head` here is its head file's sha25
+== /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | blob 4bcaaff2541e780a61e9c549424e8c0e0a355568
+== /home/user/workspace/VR-Poker/public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | blob b8de1b3f95d5de4ba7b3567688b892013957f8fc
+== /tmp/vh/game/public/assets/men/vince-head.film.glb | 9989532 B | sha256 e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9 | blob ce2108cbbc380eef25c1ad16bf692e433231bf95
+== /tmp/vh/game/public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | blob b8de1b3f95d5de4ba7b3567688b892013957f8fc
+== /tmp/vh/tip/public/assets/men/vince-head.film.glb | 9989532 B | sha256 e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9 | blob ce2108cbbc380eef25c1ad16bf692e433231bf95
+== /tmp/vh/tip/public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | blob b8de1b3f95d5de4ba7b3567688b892013957f8fc
+
+== ADDED at 12:40:48 AM MT, before this print's push: the first read's greps did not reach the record's hash lines. The record's line 2 whole, and its lines 3 to 9, each cut at 260 by this print:
+   /tmp/vh/game/src/scenes/men/lips.measured.json line 2:   "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the head and body files named in src/scenes/men/holds.measured.json `files` (each set's `head` here is its head file's sha256): for each sip, at the held step where the rim's lowest point comes nearest the point between the lips of the BUILT head (as the table draws it, tick = step x 4, with breath), that point, the rim's lowest point and the right hold in the man's build frame (x as his body file has it, y = -(the file's z), z up; metres) and `moveM` = `lipsM` less `rimLowestM`: the move that carries the rim's lowest point to the lips with the tilt as it is. For whoever poses the sips (the lead's B1257 (2) and B1266): the lips' step is aimed at `lipsM`, read from this file at build, so a new head never asks a new number. Bars (B1195, B1266): `rimLowestToLipsMm` at most 6, `tiltDeg` at most 60, `nearestPadMm` 0 to 3 with `handDeepestMm` not under -1. `handDeepestMm` reads the hand's surface (B1276 (4): its points and the triangles between them), `handDeepestPointMm` its points alone.",
+        "Vince": {
+          "rough": {
+            "head": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+            "lipsInHeadMm": [
+              -1,
+              -110.6,
+              174.6
+   lines of it holding "head": or "body": as a key:
+      5:      "head": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+      88:      "head": "2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6",
+      173:      "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+      285:      "head": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+   /tmp/vh/game/src/scenes/men/holds.measured.json blob 0f28367e61f8084f4f1af4424715949a97eb3749; its lines holding vince-head or vince-body or Vince's files (cut at 260):
+      4:    "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+      5:    "vince-head.rough.glb": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+      6:    "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+      7:    "vince-head.film.glb": "2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6",
+   /tmp/vh/tip/src/scenes/men/lips.measured.json line 2:   "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the head and body files named in src/scenes/men/holds.measured.json `files` (each set's `head` here is its head file's sha256): for each sip, at the held step where the rim's lowest point comes nearest the point between the lips of the BUILT head (as the table draws it, tick = step x 4, with breath), that point, the rim's lowest point and the right hold in the man's build frame (x as his body file has it, y = -(the file's z), z up; metres) and `moveM` = `lipsM` less `rimLowestM`: the move that carries the rim's lowest point to the lips with the tilt as it is. For whoever poses the sips (the lead's B1257 (2) and B1266): the lips' step is aimed at `lipsM`, read from this file at build, so a new head never asks a new number. Bars (B1195, B1266): `rimLowestToLipsMm` at most 6, `tiltDeg` at most 60, `nearestPadMm` 0 to 3 with `handDeepestMm` not under -1. `handDeepestMm` reads the hand's surface (B1276 (4): its points and the triangles between them), `handDeepestPointMm` its points alone.",
+        "Vince": {
+          "rough": {
+            "head": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+            "lipsInHeadMm": [
+              -0.7,
+              -109.8,
+              175.1
+   lines of it holding "head": or "body": as a key:
+      5:      "head": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+      88:      "head": "e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9",
+      173:      "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+      285:      "head": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+   /tmp/vh/tip/src/scenes/men/holds.measured.json blob 8785c64d7461e145cdff5f09f8be85e8758fc52b; its lines holding vince-head or vince-body or Vince's files (cut at 260):
+      4:    "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+      5:    "vince-head.rough.glb": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+      6:    "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+      7:    "vince-head.film.glb": "e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9",
+== GitHub's contents record of public/assets/men at the joined tip 0743e0b4 (names holding vince-head): name, blob, bytes
+   vince-head.film.glb 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532
+   vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896
+== GitHub's contents record of src/scenes/men/lips.measured.json at 0743e0b4: blob 35935627aad10882344fd0561b8732ec40233513
+== ADDED at 12:41:07 AM MT, before this print's push: the record AT THE JOINED TIP 0743e0b4 read by GitHub's contents record (one file, no fetch), since its blob there is neither my game tree's nor my export's.
+   read: 397 lines, 9289 B, blob by git hash-object 35935627aad10882344fd0561b8732ec40233513
+   its lines holding "head": as a key:
+      5:      "head": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+      88:      "head": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
+      173:      "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+      285:      "head": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+   holds.measured.json at 0743e0b4, its lines holding vince-:
+      4:    "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+      5:    "vince-head.rough.glb": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+      6:    "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+      7:    "vince-head.film.glb": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
+== which commit my export /tmp/vh/tip was made of, by my own script's lines that name a commit or a ref (cut at 240):
+      24:a=$(git hash-object --no-filters $T/package-lock.json); b=$(git -C $G rev-parse HEAD:package-lock.json); c=$(git hash-object --no-filters $G/package-lock.json)
+      39:echo "game tree: HEAD $(git -C $G rev-parse HEAD); status [$(git -C $G status --short | tr '\n' ';')] | clone status [$(git -C /home/user/workspace/VR-Poker status --short | tr '\n' ';')]"
+D3_film_tip lips_line_rest.TIP.json newer_tip_files.print.txt tip_bench_code.sh tip_prepare.out tip_prepare.print.txt tip_prepare.sh tip_prepare2.out upper_lip_red_row.TIP.json 
+== ADDED at 12:41:34 AM MT, before this print's push: my export is of the tip bfa3d3fa (tip_prepare.print.txt line 1, Dec 10 11:07 AM), not of 0743e0b4. The record at 0743e0b4 against my export's, by diff (lines that differ, whole):
+      88c88
+      <       "head": "e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9",
+      ---
+      >       "head": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
+   diff's exit: 1 | lines of diff's output: 4
+== the clone's placed film once more: sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | root free 1672 MB | end 12:41:36 AM MT
