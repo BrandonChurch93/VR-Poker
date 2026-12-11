@@ -6454,3 +6454,31 @@ What this closes, and what it does not.
 STATED, my reading: in these 93 starts Donnie's roll and glass are tipped by the falling whiskey bottle and not by the hand. They are the bottle's fault carried on, as the list has them ("with Donnie's roll and Donnie's glass under it"), not a third fault of the hand.
 
 No mend. Nothing named, offered or laid. A measure for the lead's ruling.
+
+## 146. Three bearings asked of the game itself: words and forecasts before the run (2:41 PM MT)
+
+WORDS AND FORECASTS, PUSHED BEFORE THE FIRST RUN. The default named in Mail 446, "say no and I stop"; no no has come. Read only on the tree, once, on 1c6baf8b checked out detached. No file changes. Not a bar, not a number for any file, NOT a place to serve to, not a mend.
+
+Why. Section 142 asked every bearing by my copies of the two tests, with the hand's way as it went with the bottle at its own place. It says nothing of the game itself. This asks three bearings of the game.
+
+The tool: /tmp/fg/lv/cfg/turn3.mts, scratch, not in the tree, 123 lines, sha256 c2bd0408ffd83c5b1bb90cebca9d42d147f437acd2e36a04ffeaf3c7a84b09a4; parsed, not run before this push. `npx tsx /tmp/fg/lv/cfg/turn3.mts`.
+
+What it does. The right hand's quarters and flare, seeds 1987 and 1 to 89, 180 starts, started as bottle900.mts starts them. For each start and each turn of 0, 180 and 195 degrees: when the thing asked for lies asleep, the whiskey bottle is set, in the run's own world and in no file, at its own flat distance from the thing asked for on that turn from its own bearing (turned as round180.mts turns), its height and its own up kept, its speeds 0, and woken as the table wakes a thing. On turn 0 nothing is set and nothing is woken. Then the 2 s to the asking, the take, and the game stepped as it is to 3 s after the asking.
+
+COUNTED OUT, by name, not read: a start in which, at the asking, the set bottle is tipped, not asleep, not on the table, or over 1 mm from where it was set; or another thing lies over 1 mm from where it lies at the asking in the same start on turn 0, or carries another tipped mark than there.
+
+Per start read: the hold tick; on the tick before it whether the bottle is tipped and how far from where it stood at the asking; whether the push's mark on the bottle is new before the hold tick; how far the thing asked for lies from where it lay; whether glass.You is tipped; the first tick by 3 s the hand holds the thing asked for; at 3 s whether roll.Donnie.0 and glass.Donnie are tipped.
+
+THE CONTROL: on turn 0 the bottle lies tipped on the tick before the hold tick in just the seeds bottle900's print names (52 for the quarters, 41 for the flare), seed by seed.
+
+FORECASTS, each with its ground:
+- W1. The control is met in 90 of 90 for each order. Ground: on turn 0 the tool sets nothing; the start is bottle900's.
+- W2. Counted out on turns 180 and 195: fewer than 45 of 90 on each, for each order. Ground: WEAK. I have read nothing of what stands on those turns; only that the bottle's own round is small.
+- W3. Of those read, the bottle tipped on the tick before the hold tick: quarters turn 180: 0; quarters turn 195: 0; flare turn 195: 0; flare turn 180: at most 10. Ground: round180's print (both of my tests clear at today's distance in every start on those three, and in 80 of 90 on the flare's turn 180). Weak in this: the copies took the hand's way as it went with the bottle at its own place; BY FILE from the hands' builder through the lead, the script's way counts the hand's balls and raises where a raise clears, so with the bottle elsewhere the way itself may be another.
+- W4. The push's mark on the bottle new before the hold tick: the same four counts as W3. Same ground.
+- W5. The hand holds the thing asked for on some tick by 3 s: in every start read, on every turn. Ground: WEAK. No print of mine reads it start by start; the take is the game's own and the phases name a hold.
+- W6. The thing asked for over 1 mm from where it lay on the tick before the hold tick: on turns 180 and 195 no more starts than on turn 0. No number forecast for turn 0: my count of that found fault is in no print I have read again this hour. Ground: weak, the hand's way as W3.
+- W7. glass.You tipped on the tick before the hold tick: on turn 0, 15 (quarters) and 14 (flare), bottle900's print; on turns 180 and 195 no more than those. Ground for the second half: weak, glass.You is not moved and the hand's way as W3.
+- W8. roll.Donnie.0 and glass.Donnie first tipped by 3 s: 0 each on quarters turn 180, quarters turn 195 and flare turn 195; at most 10 each on flare turn 180. Ground: section 145, in the 93 they go over under the falling bottle alone. No number forecast for turn 0 by order: after93 and donpush print the 93 together, and no print reads the other 87.
+
+Limits, said before the run. Three turns of twenty-four. The bottle alone is moved; where the thing is served is not. A set bottle that stands still for 2 s is not shown to stand where a man would put it, or where the film's picture has it. A start counted out is not read at all, so a turn with many counted out says little. To 3 s after the asking.
