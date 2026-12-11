@@ -1,0 +1,12 @@
+Line 4, the far dots, rough: 661,384 at tick 71, its sample .625 .125. Written at 8:56:10 PM MT Dec 10, before any number of it.
+No make, no draw, no bar moved. Nothing carried, placed or named. A PRINT, NO BAR.
+WHAT dots19 PRINTED (python3 t2_dots19.py, 42466ae2): at 661,384 three samples have the skin's front nearest (3998, 6451) with the piece
+ 38 mm behind; at sample .625 .125 only ONE all-skin triangle covers it and the piece (head 11775, part 5) stands 160.4 mm before it, in
+ both reads. So on my grid the skin's front does not cover that sample, and the piece is seen through. The still does not show it.
+ 451,367 at tick 100: the piece is nearest truly at one sample by 0.6 mm and under; the turned read does not draw it, as the still.
+THE READ: t2_dots20.py, the old base's own file 695d329a, y turned over: at each of the px' four samples, the 8 triangles of the head
+ nearest to covering it: how far inside or outside each stands, in px, on the source's 1/16 grid and unrounded; whether the rule covers.
+WHAT IT MAY SAY, written before: (a) a front all-skin triangle stands outside the sample by a hair on the grid (a sixteenth or so) and
+ inside unrounded: then it is my rounding of the corners against the GL's, the 32-bit line of my trust lines, and the px is my grid's
+ edge; (b) the nearest front all-skin triangle stands outside by more than that, rounded and not: then the skin has a gap there on the
+ files and why the still does not show the piece through it is UNKNOWN; (c) the sample is on an edge (inside by 0): the rule's tie.
