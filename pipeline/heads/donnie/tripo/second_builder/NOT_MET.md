@@ -3787,7 +3787,7 @@ Nothing built; no bar named or moved; the ONE build stays unspent.
 ## 5:06 PM MT, Dec 10: the same rows on the standing rough, from a record in hand (no new read; no build)
 
 MEASURED before, job 1143 (my unit files on 3d532969, shapes.test.mjs reading my folder; /dev/shm/g/b25/unit.tip_3d532969.json;
-378 rows, 204 failed, as on bfa3d3fa): the 8 rows named at 5:06 PM read FAILED there on the standing rough 0ede6f9a:
+378 rows, 204 failed, as on bfa3d3fa): the 8 rows named in the section of 5:05 PM read FAILED there on the standing rough 0ede6f9a:
 - B2129 (4), rows C and SP at point 1457: "no reading of this rough head file (sha256 0ede6f9a)".
 - B2571 (6), the pale rim by the light alone: drawer ss 7.06 against 22.212 or more.
 - B2660 (1) (i): drawer ss, the rim's lum 1 px out, 52.72, under its bar; (ii): drawer ss 47.71 against 53.658 or more;
@@ -3801,3 +3801,13 @@ STATED by arithmetic on the standing read (4:12 AM): 14 of the 29 points over 3 
 78.7, 72.3, -27.9; 3 at -82.1, 74.5, -31.9). A rule that leaves the temples' points unmoved cannot bring bar 1 to 0; so
 no forecast without the temples is worded.
 Nothing built; no bar named or moved; the ONE build stays unspent.
+
+## 5:08 PM MT, Dec 10: a read toward B3311, words pushed BEFORE the count: the px of the seat's picture that QH4 would change
+
+B3311: a difference no reader sees at 1x is not a step. Without a file no picture can be drawn; what can be counted is the
+depth: for each seat read (26.3, 13.3, each again mirrored), in the 1600 by 900 picture, the px our head covers at standing
+and with QH4's 36 places (the record of job 1157); the px of the outline that came and went; the px whose depth changes by
+over 0.1, 0.25, 0.5 and 1.0 mm; the greatest change; their box. Tool
+`hairline_px_that_change_from_the_seat_by_a_records_places.py` (the forecast tool's seat readers letter for letter); job 1159.
+What it can say: how many px of the seat's picture have another place in front. What it cannot: the light on the moved
+triangles (normals are not changed, B4600), so not what a reader sees. It names no bar and moves none; no file written.
