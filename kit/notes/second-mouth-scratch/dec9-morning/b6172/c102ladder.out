@@ -1,0 +1,20 @@
+t of 16 | outline picture, Lum (tooth white, rest black) | parts picture: tooth 1 1 0 over black | hollow 0 0 1 over black | skin 1 1 1 over black, min channel
+ 0 |   0.0 |   0   0   0 |   0   0   0 |   0.0
+ 1 |  59.7 |  63  57   0 |   0   0  52 |  57.9
+ 2 | 100.5 | 106  97   0 |   0   0  89 |  97.7
+ 3 | 129.5 | 137 125   0 |   0   0 117 | 126.0
+ 4 | 150.7 | 160 146   3 |   0   0 139 | 146.6
+ 5 | 166.5 | 177 162  16 |   0   0 155 | 162.1
+ 6 | 178.7 | 191 174  28 |   0   0 168 | 173.9
+ 7 | 188.2 | 201 183  39 |   0   0 178 | 183.2
+ 8 | 195.8 | 210 190  48 |   0   0 187 | 190.6
+ 9 | 202.0 | 217 196  56 |   0   0 194 | 196.6
+10 | 207.1 | 222 201  64 |   0   0 199 | 201.6
+11 | 211.3 | 227 206  72 |   0   0 204 | 205.8
+12 | 214.9 | 231 209  79 |   0   0 208 | 209.3
+13 | 218.0 | 235 212  85 |   0   0 212 | 212.3
+14 | 220.7 | 238 215  91 |   0   0 215 | 214.9
+15 | 223.1 | 240 217  97 |   0   0 218 | 217.2
+16 | 225.1 | 242 219 102 |   0   0 220 | 219.2
+the outline picture passes Lum 127 first at 3 of 16 samples of tooth; half a px of tooth (8 of 16) reads Lum 195.8
+the parts picture reads all channels over 127 (the test's "skin") first at 4 of 16 samples of skin over black

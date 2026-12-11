@@ -1,0 +1,33 @@
+c102shares, THE PAGE, written 5:28:16 AM MT Dec 11 (clock read). Two reads at rest of c102's kept print. Nothing made, drawn, stepped or changed.
+Row 1 stays RED on bcbbbe7c (33 px). Nothing here takes a px off it.
+
+MISSES FIRST
+ M1 My forecast missed at 5 of the 7 px inside the outline: I wrote tooth 7 to 15 sixteenths; the read gives 3, 5, 6, 6, 6 at x 774
+    (and 10, 12 at x 905, inside what I wrote).
+ M2 My forecast missed at 1 of the 3 px at the right: I wrote tooth 2 to 7 sixteenths; the read gives 1, 2, 2.
+ M3 My slip: the ladder's lines were run once typed into the shell before any push. The pushed run is c102ladder.out; its words say so.
+ M4 c102.page.txt D2 said "Why: UNKNOWN". Put right below (S1). The share rule of that page stays as not holding.
+
+MEASURED (python3 /tmp/l99/c102shares.py, out in b6172/c102shares.out; python3 /tmp/l99/c102ladder.py, out in b6172/c102ladder.out)
+ S1 THE CHECK HOLDS: flat white laid through the grade as written at bcbbbe7c prints 238.9 219.2 219.2; the page printed 239 219 219.
+    So the flat pictures are graded like every still: exposure over 0.6, the ACES fit, gain 1.13 0.93 0.93, then sRGB, over 16 samples
+    summed in linear light. Files read, not mine, none touched: src/capture/api.ts, src/core/sampler.ts, config/look.json,
+    config/showcase.json (git cat-file -p bcbbbe7c:<path>).
+ S2 The fit: a split of 16 samples among tooth, skin and hollow stands within 1.9 of 255 in every channel at all 33 px; the next nearest
+    split stands 2.2 or more off at the 26 above and 3.6 to 20.1 off at the 7 inside.
+ S3 The 26 px above the outline: skin 16 of 16 at 23; skin 15, 14, 14 with tooth 1, 2, 2 at x 898, 899, 900 (y 533). Hollow 0 at all 26.
+ S4 The 7 px inside the outline: skin 0 at all 7. x 774, y 541 to 545: tooth 6, 6, 6, 5, 3 with hollow 10, 10, 10, 11, 13.
+    x 905, y 548 and 549: tooth 12, 10 with hollow 4, 6.
+ S5 The ladder: the outline picture passes Lum 127 at 3 of 16 samples of tooth (129.5); half a px of tooth reads 195.8; a whole px 225.1.
+    The parts' picture reads all channels over 127 at 4 of 16 samples of skin over black.
+
+STATED by me, from those numbers (my reading, not a ruling)
+ T1 26 of row 1's 33 px hold no hollow and at 23 no tooth: they are the lip's skin, dark as lit (Lum 40 to 70) under a light paint
+    (Lum 145 to 160 paint alone). No paint of mine lies there. The head and the lamps are not mine.
+ T2 5 of the 33 (x 774) are more hollow than tooth: 10 to 13 of 16 samples. The test's outline takes them in because the graded
+    outline picture passes Lum 127 from 3 of 16 samples.
+ T3 2 of the 33 (x 905) are more tooth than hollow (12 and 10 of 16), with a light paint (Lum 155, 143) and dark as lit (56, 30).
+ T4 I change no test and move no bar by this. Whether the outline's Lum 127 is the rule meant is the lead's to say.
+
+UNKNOWN: why the lip's skin and the x 905 column are dark as lit; what the 7 would read without my paints; which rule is right for the
+ light, the dark and the corner; reader ka7's rule.

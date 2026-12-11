@@ -43,3 +43,6 @@ FORECASTS (b6172/c102.words.txt) against the print
  inside, outline 128 to 191 at 5 or more of 7: held at its edge, 5.
  time 605 to 635 s: MISSED, 659 s. Disk low about 3,188 MB: held, 3,187 MB at 5:13:25 AM. No stall, no floor.
 UNKNOWN: why the flat pictures are not at 255; the shares at the 3 and the 7 px; what the 7 would read without my paints.
+PUT RIGHT, 5:28:16 AM MT Dec 11 (clock read): D2's "Why: UNKNOWN" and the last line's "why the flat pictures are not at 255" are answered by
+ number in b6172/c102shares.page.txt S1: the flat pictures pass the page's grade (flat white prints 238.9 219.2 219.2). The shares at
+ the 3 and the 7 px are in S3 and S4 there. D2's own share rule stays as not holding.
