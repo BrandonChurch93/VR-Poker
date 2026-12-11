@@ -56,10 +56,12 @@ $(sums $B film)
    the line's row; on film q 12.0 and Lum 107.8, q 16.8 and Lum 69.2, q 17.5 and Lum 67.2. Addendum S's skin q over of the lit still is 12.7 on
    rough and 12.8 on film. The awk lines give the lit still's greatest Lum over the line and where, and its least.
 5. So, by these files and by the middle of the 170 columns: the px that addendum S left unnamed show skin behind the lips with its own paint, whose
-   point colour is white; the unlit colour of what shows there stands near the unlit colour of the skin rows (word 3), while the lit still's q
-   stands under its unlit q at the skin rows and meets it at the line (word 4: 13.9 against 17.1 at 12 px over on rough and 19.5 against 19.5 at
-   the line's row; 12.0 against 16.1 and 17.5 against 18.2 on film), in the rows where the lit still's Lum falls. WHY the page's drawing gives a
-   greater q where its Lum is less is NOT read here: the page's light and its last colour step are not opened by this read; UNKNOWN. That this is
-   the cause of line 11's number is NOT read. Line 11 stays NOT MET by name on placed film and placed rough. What follows is the lead's to rule;
-   the ladder of the line's paint is closed (B5985 (1)).
+   point colour is white; the unlit colour of what shows there has the q of word 3, against 17.3 and 17.2 at the skin rows. The lit still's q stands
+   under the unlit q at the skin rows (12.7 against 17.3 on rough, 12.8 against 17.2 on film, addendum S) and at 12 px over the line (13.9 against
+   17.1 on rough, 12.0 against 16.1 on film); at the line's row it stands at it on rough (19.5 against 19.5) and 0.7 under it on film (17.5 against
+   18.2); over those 12 rows the lit still's Lum goes from 97.1 to 64.1 on rough and from 107.8 to 67.2 on film. WHY the lit still's q rises over
+   these rows as its Lum falls is NOT read here: the page's light and its last colour step are not opened by this read; UNKNOWN. That this is the
+   cause of line 11's number is NOT read. Line 11 stays NOT MET by name on placed film and placed rough. What follows is the lead's to rule; the
+   ladder of the line's paint is closed (B5985 (1)).
+   (SECOND FORM of this writer: word 5 reworded to numbers alone before any print of it was pushed; no number changed, nothing run again.)
 TXT
