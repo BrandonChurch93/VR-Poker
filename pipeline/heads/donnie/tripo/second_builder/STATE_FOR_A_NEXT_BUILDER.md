@@ -1924,3 +1924,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   3,935 film px; red on both tiers. Forecasts 88 cells, 33 not
   held. NOT_MET.md points at the B6551 papers. Nothing built,
   named, offered or laid; the normals road stays closed.
+- 3:55 PM MT Dec 11: Nos. 3, 5, 15 and 17 of B6487_2 read by key in his
+  records (forecast first each time; 4 of 9 fell). Wrong word 41:
+  his eye_dark_px_of_the_box_by_part.json does part the eyes' dark
+  px by part (on rough dcc8dfe6 and film c79d6710, not the
+  standing heads): the skin stands before over half of each disc.
+  The dark line's 6 px on the head's skin (fitted rough 6d6ee6fb)
+  are dark by the light, by his record. Forecasts 94 cells, 36
+  not held. Nothing built, named, offered or laid.

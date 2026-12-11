@@ -301,3 +301,37 @@ STATED, from no read:
   a lid's.
 - F15c: the film cells bear my re-read's head name ecafd11e; the
   rough cells are his, unchanged.
+
+## No. 15: his two records opened by key (3:55 PM MT). Wrong word 41
+
+By file, no run, no draw. NOT FITTED heads on the page's tree.
+- F15a HELD: darkPxOfTheBox, the picture's left and right eye:
+  the copy of F3 491 and 499; rough 0ede6f9a gl 259 and 304, ss
+  258 and 306; film gl 205 and 288, ss 205 and 288. All 8 under
+  459 and 465.
+- F15c HELD: the rough cells are his, the same as at 2c1ff4ebe
+  (by tool); the film cells bear ecafd11e from my re-read, and
+  the four counts are the same as his on c79d6710.
+- F15b FELL, and with it my cell. WRONG WORD 41, mine: No. 15's
+  cell says "which of the three makes them red his notes do not
+  say". His record eye_dark_px_of_the_box_by_part.json (2
+  commits, both his; the same as at 2c1ff4ebe) parts the px, gl,
+  the laugh's peak from the seat, on the pair landed then (rough
+  dcc8dfe6, film c79d6710; NOT the standing heads):
+  | tier, eye | dark px | on the disc | on the head's skin | disc seen | disc behind the skin | disc in the picture |
+  |---|---|---|---|---|---|---|
+  | rough, left | 276 | 218 | 58 | 286 | 380 | 666 |
+  | rough, right | 339 | 278 | 61 | 345 | 366 | 711 |
+  | film, left | 223 | 178 | 45 | 257 | 451 | 708 |
+  | film, right | 346 | 270 (and 1 on the white) | 75 | 341 | 396 | 737 |
+  (each row's dark and disc sums checked by tool.) By his record
+  the skin stands before 380, 366, 451 and 396 of the disc's px:
+  over half of the disc in each eye. Its own words on what it
+  does not say: "why a disc's px is not dark (a light's glint or
+  the paint); which px of the copy are its disc's".
+So of the three (shape, the disc's painted size, the light), his
+record names the first for the larger part: the lids over the
+disc. On the standing heads ecafd11e and 0ede6f9a that parting
+is NOT READ (it takes a draw; none made). The eyes' rows are the
+lead's to rule on; no eyeball point moved, nothing mended.
+Forecasts in all: 94 cells, 36 not held, 2 not judged.

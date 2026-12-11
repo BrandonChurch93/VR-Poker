@@ -258,6 +258,21 @@ points to a block at its foot. Nothing is built.
     In B6487_2's paper.
 55. Added 3:51 PM MT: forecasts in all 88 cells, 33 not held, 2 not judged.
 
+56. Added 3:55 PM MT, Nos. 3 and 5 (the dark line on the fitted rough
+    6d6ee6fb), his two records opened by key: the line's 178 px are
+    61 + 108 + 3 on the fit's pieces and 6 on the head's skin; the 6
+    are all dark by the light, none by their colour. A forecast of
+    mine fell (the largest piece holds 108, not over 150), and the
+    painted read is in his other file, not the same one.
+57. Added 3:55 PM MT, WRONG WORD 41, No. 15 (the eyes' dark size): I wrote
+    that his notes do not say which of shape, painted size and light
+    makes the rows red. His eye_dark_px_of_the_box_by_part.json
+    parts the px on the pair landed then (rough dcc8dfe6, film
+    c79d6710): the skin stands before 380 of 666, 366 of 711, 451 of
+    708 and 396 of 737 px of the disc. On the standing heads: NOT
+    READ. In B6487_2's paper.
+58. Added 3:55 PM MT: forecasts in all 94 cells, 36 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
