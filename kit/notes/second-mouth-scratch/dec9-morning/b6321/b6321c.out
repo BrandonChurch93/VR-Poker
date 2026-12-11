@@ -1,0 +1,30 @@
+head draw: 12499 points, 22333 triangles, 67 shapes
+(b) marks over the head draw, points: mark 0: 11731 (points 0 to 11730), mark 3: 122 (points 12055 to 12176), mark 4: 324 (points 11731 to 12054), mark 5: 322 (points 12177 to 12498)
+(b) points of mark 0: 11731; one block from point 0: yes; highest point of mark 0: 11730; least point of a mark over 0: 11731
+(b) triangles by their three marks: 000: 20996, 333: 240, 444: 536, 555: 561
+(b) triangles that hold a point of mark 0 and a point of a mark over 0: 0
+pose rest: 0 weights
+pose peak: 12 weights
+pose hold: 12 weights
+the lip line: 80 points (points 1599 to 8514); its corner of least rest x: point 1705 at x -35.4, y -91.4, z 17.6 mm; of greatest rest x (the picture's right): point 2342 at x 37.4, y -91.0, z 16.6 mm
+the lip line by the corners' line: upper 68, lower 10, corner 2
+the marks of the points that share a rest place with the lip line: mark 5: 80
+pose rest: the largest mm between a point of the lip line and the piece's point of the same rest place: 0.00
+pose peak: the largest mm between a point of the lip line and the piece's point of the same rest place: 0.00
+pose hold: the largest mm between a point of the lip line and the piece's point of the same rest place: 0.00
+jawOpen at weight 1: on the lip line the greatest fall is 41.0 mm (point 1689, rest x 0.5), the least 1.5 mm (point 4351, rest x -0.2); the corners: point 1705 15.5 mm (share 0.38), point 2342 15.8 mm (share 0.38)
+the lip line's 80 points by share: under 0.25: 27; 0.25 to 0.75: 34; over 0.75: 19
+the name by the jaw: share over 0.75 = rides with the lower lip; under 0.25 = stays with the upper lip; between = between the two (the corner's skin)
+left point 1333: falls 16.9 mm, share 0.41: between the two; the lip line's nearest point 1705: share 0.38; at the peak y -84.1, at the hold y -88.8 mm against the corner's -84.5 and -88.0
+left point 1556: falls 16.3 mm, share 0.40: between the two; the lip line's nearest point 1705: share 0.38; at the peak y -86.4, at the hold y -90.2 mm against the corner's -84.5 and -88.0
+left point 1559: falls 16.2 mm, share 0.39: between the two; the lip line's nearest point 1705: share 0.38; at the peak y -87.3, at the hold y -90.4 mm against the corner's -84.5 and -88.0
+left point 1703: falls 18.7 mm, share 0.46: between the two; the lip line's nearest point 2644: share 0.30; at the peak y -88.9, at the hold y -91.4 mm against the corner's -84.5 and -88.0
+left point 1702: falls 20.8 mm, share 0.51: between the two; the lip line's nearest point 1758: share 0.53; at the peak y -91.5, at the hold y -93.5 mm against the corner's -84.5 and -88.0
+right point 2106: falls 16.1 mm, share 0.39: between the two; the lip line's nearest point 2342: share 0.38; at the peak y -82.7, at the hold y -86.9 mm against the corner's -80.2 and -84.7
+right point 1664: falls 17.1 mm, share 0.42: between the two; the lip line's nearest point 2342: share 0.38; at the peak y -83.1, at the hold y -88.2 mm against the corner's -80.2 and -84.7
+right point 1732: falls 17.9 mm, share 0.44: between the two; the lip line's nearest point 2342: share 0.38; at the peak y -86.3, at the hold y -90.9 mm against the corner's -80.2 and -84.7
+right point 1755: falls 17.6 mm, share 0.43: between the two; the lip line's nearest point 2342: share 0.38; at the peak y -86.0, at the hold y -90.2 mm against the corner's -80.2 and -84.7
+right point 1756: falls 17.8 mm, share 0.44: between the two; the lip line's nearest point 2342: share 0.38; at the peak y -88.4, at the hold y -91.9 mm against the corner's -80.2 and -84.7
+right point 1834: falls 17.1 mm, share 0.42: between the two; the lip line's nearest point 2157: share 0.40; at the peak y -87.0, at the hold y -90.4 mm against the corner's -80.2 and -84.7
+right point 1979: falls 19.4 mm, share 0.47: between the two; the lip line's nearest point 2918: share 0.31; at the peak y -89.4, at the hold y -92.2 mm against the corner's -80.2 and -84.7
+right point 1980: falls 21.9 mm, share 0.53: between the two; the lip line's nearest point 1981: share 0.58; at the peak y -92.2, at the hold y -94.3 mm against the corner's -80.2 and -84.7

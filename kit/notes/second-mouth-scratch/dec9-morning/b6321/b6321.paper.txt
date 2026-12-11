@@ -1,0 +1,34 @@
+b6321.paper.txt -- for Donnie's head's builder, carried by the lead (B6321 (4)(c)). Written 9:56:50 AM MT Dec 11 (clock read) by the second mouth's builder. One page. No picture, nothing attached, nothing made.
+
+THE FILE: the base film head, /tmp/s113/base.film.glb, sha256 starts 1b847a62; its draw "head": 12,499 points, 22,333 triangles. Marks (_PART): 0 on points 0 to 11730 (the head's), 4, 3, 5 on 11731 to 12498 (my piece). No triangle holds both.
+
+WHAT THE PAGE DREW (MEASURED, draw c109, 9:33:31 to 9:43:22 AM, at the laugh's PEAK, from his face's front; box px, add 642 to x and 443 to y for the picture's):
+At each end of the upper teeth a dark gap stands. Its dark px are my hollow (marks 555). On its corner side the first lit px is head skin (marks 000, front) in 18 of 24 rows of px, and it comes in about 1 px for each row of px down.
+Left (his right), the least point of the triangle drawn, the rows of px, mm from the eye, and the next triangle behind it (my hollow):
+  1333: y 93 to 95, x 115; 1166.2 to 1166.9; hollow at 1180.7
+  1556: y 96, 97, x 118, 119; 1162.2 to 1162.8; hollow at 1163.5 to 1163.7
+  1559: y 99, x 120; 1160.3; hollow at 1183.5
+  1703: y 100 and 103, x 121 and 123; 1160.1 and 1159.0; hollow at 1184.1 and 1185.2
+  1702: y 105, x 124; 1158.4; hollow at 1185.8
+Right (his left):
+  2106: y 94, x 282; 1160.7; hollow at 1179.4        1664: y 95, x 282; 1166.6; hollow at 1179.6
+  1732: y 96, x 281; 1166.3; hollow at 1180.2        1755: y 97, x 280; 1165.4; hollow at 1180.9
+  1756: y 98, x 279; 1162.1; hollow at 1181.5        1834: y 99, x 278; 1161.3; hollow at 1162.2
+  1979: y 100 and 102, x 277 and 276; 1160.5 and 1160.4; hollow at 1162.8 and 1163.3
+  1980: y 104, x 275; 1160.1; hollow at 1163.9
+
+WHICH SKIN IT IS (MEASURED by sum over the file, no draw; tools b6321a.py, b6321b.py, b6321c.py on scratch/mouth_builder_second-tools):
+The lip line = the 80 points of mark 0 that share a rest place with a point of my hollow. Its corners: point 1705 (rest x -35.4, y -91.4, z 17.6 mm) and point 2342 (x 37.4, y -91.0, z 16.6).
+- None of the 13 is upper lip. All 13 stand under the corners' line at rest (0.1 to 3.9 mm under).
+- 7 stand at or beyond their corner's rest x, the cheek's side: 1333 (7.1 mm out, 5 hops from the lip line), 1556 (2.0, 2 hops), 2106 (0.0, 1 hop), 1664 (6.6, 6), 1732 (3.5, 5), 1755 (1.9, 4), 1756 (0.3, 3).
+- 6 stand inside the corner, 1 or 2 hops from the lip line, 0.9 to 1.7 mm from it: 1559, 1703, 1702, 1834, 1979, 1980.
+- By the head's jawOpen shape none rides with the lower lip: the 13 fall by a share of 0.39 to 0.53 of the lip line's greatest fall (41.0 mm at weight 1); the two corners by 0.38. So all 13 are the corner's own skin, on its lower side.
+- At the HOLD (the page's LAUGH_HOLD weights) the 13 stand 0.8 to 5.5 mm under the left corner and 2.2 to 9.6 mm under the right one.
+- At the hold, on the head's own forward line (the file's +z, not the eye's ray): right behind each of the 13 lies a BACK triangle of my hollow at 1.6 to 6.8 mm, which a draw of one side does not show; the nearest FRONT triangle of the hollow behind lies at 14.5 to 32.7 mm. At the peak: 1.1 to 6.9 mm and 12.7 to 29.5 mm (point 1664: none on its line).
+- The hollow's rim is the lip line: at rest, peak and hold each point of the lip line and my hollow's point of the same rest place stand 0.00 mm apart.
+- Against the lip line's nearest point at the hold the 13 stand from 7.5 mm behind to 0.7 mm before it in z, and 0.4 to 8.5 mm aside.
+The check of the sum against the draw at the peak: the sum's mm to the nearest front triangle holds the draw's number within 3 mm for 11 of 13 points.
+
+UNKNOWN to me: the head's place in the room at the hold (so the eye's own ray at the hold); whether the skin does the same on the hold's page, which was not printed px by px.
+
+THE ONE QUESTION: can that corner skin (the 13 points above, both sides) stand behind the hollow's rim at the hold?
