@@ -405,3 +405,48 @@ columns (12 and 16 px rows) and are not read: 16 of ours' 18. Print: `t_row_dips
 UNKNOWN: whether the copies' dark is the stitch's ends going into the cloth, a fold's shade across the row, or
 paint; what laying such a dark on ours' rows does to the stitch test's rows and to (T1) (the best-lit thread would
 not move by its form; not run).
+
+## What lies between one stitch and the next, by file: the normal sheet and the mesh, added 20:49 MT (row_normal.py)
+
+No draw, no still, no approved picture opened. The two tiers' normal sheets beside their colour sheets, as made in
+/tmp from the standing script (the sheets sheet_row.py read), along each twin row's middle line. Control: the thread
+comes back as 0.80 of the length on both sheets, as sheet_row.py printed it. Print: `t_row_normal.txt`.
+
+By file (the script, STATED): the thread's mask falls from full to nil over 0.111 of a stitch, stays nil for 0.144
+of it, and rises again in one texel. The height sheet takes 0.38 of the mask and the cloth's weave 0.52; the trough
+is nil on the row's own line. So between two stitches the height sheet holds the weave alone, and the colour sheet
+the cloth alone (7:32 PM). Nothing dark and nothing hollow is laid in a gap.
+
+| the normal's tilt from straight up, degrees (MEASURED on the sheets) | film | rough |
+|---|---|---|
+| the cloth's own weave, away from the rows: along a row, median and 90th | 15.1 and 32.2 | 20.2 and 30.5 |
+| the same across a row | 16.1 and 32.3 | 20.5 and 29.4 |
+| on the thread, away from its ends, along the row, median | 13.3 and 18.5 | 21.9 and 26.4 |
+| at a stitch's end, thread to gap, median (the two rows) | 29.6 and 32.4 | 32.0 and 38.5 |
+| at a stitch's start, gap to thread, median | 37.2 and 37.6, the other way | 33.5 and 40.5, the other way |
+| the thread's two flanks, across the row, at the most | 28 to 30 each way | 31 to 34 each way |
+| across the row in the gaps' columns | 0 to 7 (the weave) | 0 to 8 (the weave) |
+
+- A stitch's end tilts the normal by 29.6 to 40.5 degrees along the row (the medians). The weave's own 90th along
+  the row is 30.5 to 32.2: the end stands about there, at the most 10 degrees over it. On rough the ends' sign is not even steady (thread to gap
+  from 46 the one way to 53 the other): one texel holds the weave and the end together.
+- The fall at one stitch's end and the rise at the next one's start face opposite ways and lie one gap apart. By
+  sums from the recorded sizes (a stitch with its gap 13.11 texels on film and 6.58 on rough, 8 to 9 px in the
+  stills): the gap is 1.6 to 1.8 px of the still, and the two texels of an end are 1.2 to 1.4 px on film and 2.4 to
+  2.7 px on rough. So one px of the still holds a face turned from the lamp and a face turned to it together.
+- A sum for a matte face, no measure: a face tilted 30 degrees from a lamp that stands 40 degrees off the cloth
+  reads 0.45 of the flat cloth, and one tilted 30 toward it reads 1.29; the two together 0.87. What the page's
+  lamps do there is UNKNOWN from this read (no draw).
+- Set beside, not proven: in the stills ours' dark columns along a row stand at 0.88 to 1.11 of the cloth beside
+  them (7:51 PM); the copies' at 0.59 to 0.89.
+
+The mesh (STATED from FOLD_MESH_READ.md and the hem ring's recorded size; sums): the hem's ring is 245 to 252 mm
+round, so a stitch with its gap is 3.1 to 3.2 mm and the gap 0.6 mm. The mesh's corners stand 4.9 mm apart round on
+film and 9.8 mm on rough (on the body; the cuff's own count round was not read). The mesh holds no form at a stitch.
+
+So, by file: between two stitches ours has the cloth's colour, the cloth's height and no mesh form; the only thing
+there is two opposed tilts of the weave's own size, under 2 px apart in the still. A gap that reads under the cloth
+would have to be laid as dark on the colour sheet or as a hollow deeper than the weave on the height sheet; the
+script lays neither. No trial is offered; the hem's rulings stand before it. UNKNOWN stays: whether the copies'
+dark is the stitch's ends going into the cloth, a fold's shade or paint; what such a dark does to the stitch test's
+first row and to the row's width (not run, no sheet made).

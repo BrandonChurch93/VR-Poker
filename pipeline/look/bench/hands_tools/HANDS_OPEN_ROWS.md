@@ -544,3 +544,11 @@ measured again for this page.
   23.9 and 24.2, or the ring would be 3.5 to 15.3 mm deep in place of 65.0 and 70.3. The foot of the eye's square
   line onto the arm's axis lies 215 and 217 mm up the arm from the hem. No form of the hem meets the row. Whether
   the copies' cuffs are round or flatter stays UNKNOWN (the stitch measure was too weak on the copies).
+
+## Added 20:50 MT (no row above is taken away)
+
+- The row's form (red by name, no bar), by file (THREAD_OWN_LINE_READ.md in thread_read/, row_normal.py): between
+  two stitches the script lays the cloth's colour, the cloth's height and no mesh form (a stitch with its gap is
+  3.1 to 3.2 mm; the mesh's corners 4.9 and 9.8 mm apart round). A stitch's end tilts the normal 29.6 to 40.5
+  degrees along the row, about the weave's own 90th (30.5 to 32.2); the fall and the next rise face opposite ways
+  under 2 px apart in the still. What the copies' dark between stitches is stays UNKNOWN.
