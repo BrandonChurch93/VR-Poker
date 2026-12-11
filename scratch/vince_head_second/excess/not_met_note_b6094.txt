@@ -1,0 +1,21 @@
+not_met_note_b6094.txt -- a dated note beside my NOT MET list (not_met_list.print.txt) and table (not_met_table.print.txt), written
+1:13:42 AM MT, Friday December 11, by /root/vince_head_second, on the lead's B6094 (2) and (3) of 1:12 AM. The list and the table are not
+reworded (B6046 (2)); this note stands beside them and is what is read for these two rows from now. No make, draw, build or test.
+
+A. ADDED TO MY LIST UNDER MY NAME, NOT MET by name, in the lead's words and no wider (B6094 (2)):
+   LINE 17, row (a) of pipeline/heads/vince/tripo/lid_fold_drawn.json: 1 cell, rough, cards tick 4980, right eye, 0.811 against the
+   bar 0.90, read on the older pair (film blob 72dc667b, rough 698bcd8c), by lid_fold_drawn.a078412c.rows.json; on the placed pair
+   UNKNOWN; whether it was closed after, UNKNOWN.
+   "It leaves the list only by a read on the placed pair or by a kept record of its close, not by reasoning." (the lead, B6094 (2))
+   The number is STATED by the rows file; MEASURED by me that the file holds it (line17_record.print). Row (b) stands as the list's
+   line 84 has it.
+
+B. LINE 7, REWORDED BY THE LEAD'S B6094 (3):
+   The red was read in the older tree a47f466e; at 0743e0b4 the record names 29570caa as the placed film of 85a2bb58 (blob 4bcaaff2,
+   9,989,532 B); on that placed pair the line is UNKNOWN until it is read there, and it stays NOT MET by name until then.
+   (What the record at 0743e0b4 names is STATED by that file, read by me through GitHub's contents record with no fetch:
+   line7_record.print. The test row was not run there.)
+   THE OLD WORDS, kept beneath (the table's row 7, whole):
+    7  scene.men.holds, "Vince: lips.measured.json is what is read from his head and body files now", film | bar: the record equals the read
+       [G]: red; the file names the head 2eae7bc5..., the placed film reads 29570caa... The file is in the joiner's tree.
+       FROM THE SEAT: NOT SEEN: a record, no picture.
