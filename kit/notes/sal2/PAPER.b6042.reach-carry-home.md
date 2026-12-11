@@ -1385,6 +1385,125 @@ HELD: every other line of the two forecasts.
 4. UNKNOWN: what the real solve does with a level-across aim (the arm, the wrist's guard, the lift); the points between whole-mm
    steps; skin to the surface (points only); other nights.
 
+## 28. ADDED Dec 11, 2026 (B6194 (4), (5)): THE PAGE. Whether any road has a forecast inside every bar on all four nights, and its cost. No run
+Written 5:53 AM MT. Every number is from sections 2, 14, 16, 19, 21 to 27 (MEASURED there by the commands named there, or RECKONED there);
+nothing new is run for this page. THE ANSWER: NO. No road, and no sum of roads, has a forecast inside every bar on all four nights.
+
+THE BARS, as they stand (none moved): S = the hold's, the elbow's and the shoulder's step, 60 mm a whole step at the most (rows
+(d), (h); B6013); A = row (a), the touch within 4 ticks of the grab mark, the marks as they stand (B6017); T = row (c), the hold
+30 mm from the keys at the most at the touch; H = the hold 8 mm over the keys' place (keys.ts 38; B5544); K = any skin under 5.0
+mm from the keys' drawn mesh at the touch, rough and film; F = no skin point under the felt; G = my green unit rows stay green
+(K, F, G: B6166 (4)).
+
+AS IT STANDS, night by night (MEASURED; the join 6a6963ec + keysend.ts of 7ed25e2f, unmended):
+| bar | night 3 | night 7 | night 11 | night 12 |
+|---|---|---|---|---|
+| S, the reach: hold / elbow / shoulder, mm (60) | 108.8 / 178.7 / 121.6 | 74.6 / 218.6 / 119.0 | 178.3 / 466.1 / 160.6 | 103.6 / 208.3 / 116.6 |
+| A (4 ticks) | held | held | BROKEN, 17 after (the short action; held on c2ad106d, not laid) | held |
+| T, hold to keys (30) | 42.6 | 38.6 | 48.0 | 37.7 |
+| H, hold over the place (8) | 37.2 | 37.3 | 46.0 | 36.2 |
+| K, any skin to the mesh, rough / film (5.0) | 28.6 / 28.6 | 28.5 / 28.1 | 37.3 / 36.3 | 27.5 / 26.9 |
+| F, points under the felt (0) | 0 | 0 | 0 | 0 |
+| what is night's own | the arm at full stretch, 544.9 of 545.0; before the lift the hold is 8.5 mm over and 27.3 mm flat short | - | the take plays 28 ticks of 72 | - |
+
+EACH ROAD: its forecast, the first bar and night it misses, its cost (M = MEASURED, R = RECKONED, U = UNKNOWN):
+| road | forecast | misses | cost: files, owners, standing words |
+|---|---|---|---|
+| R1, R2: the hold's steps even, 7 or 8 | hold 73.5, 45.7, 76.8, 69.8 or 64.3, 40.0, 67.2, 61.1 (R, floors) | S on nights 3, 11, 12; elbow, shoulder, T, H, K as they stand | keys.ts, mine; no word moved |
+| R3, R4, H (14.3): the reach in 9 or 10 steps, touch at age 36 or 40 | hold 57.2, 35.6, 59.8, 54.3 or 51.5, 32.0, 53.8, 48.9 (R, floors; night 11 along its drawn way 66.0 in 9) | A on all four (7 or 11 ticks after the mark); S's elbow and shoulder; T, H, K as they stand | keys.ts mine; the marks are the puppet's actions.ts (B6017, B6068 (2)); or row (a) moved: no bar moves |
+| the lean spread even over the reach | shoulder 43.5 to 50.2 (R); elbow U | S's elbow: no forecast; T, H, K as they stand | keys.ts, man.ts, mine; B5845 (2) keeps it unbuilt |
+| the keys nearer him: R5, the 96.0 mm road | night 3's flat miss closed (R) | S, H, K on all four as they stand | the table's keysend.ts; B6139 (2): the 70 mm stays; two of his rows turn red |
+| Y2: a turn of the keys' own, 4 deg | night 3's shoulder about 25 mm nearer (R): the 27.3 mm before the lift is 2 short of closed | S's elbow U on all four; H, K as they stand; turns him on nights 7, 11, 12 too | man.ts, mine; headDrawn then stands off the drawn head by U mm; Y1, Y3 closed to me (headdrawn.ts) |
+| the fingers' trial 5cad8157 | took about 10 mm off the hang (M) | CLOSED NOT MET: H, K, and body-wholestep's two reds on night 3 | - |
+| the flat grip on the plan, e78d7369 | K 15.0, 12.4, 12.3, 12.4 rough; 14.2, 11.4, 11.4, 11.4 film (M) | CLOSED NOT MET: K on all eight; F on night 3 (1 and 2 points, -0.5 mm); H (12.4 over on 7, 11, 12) | keys.ts alone |
+| carrying true, pinch or flat | hold on its aim on 7, 11, 12 (M): H in; K 0.7, 5.8, 5.9 rough, 0.8 film | F on all sixteen: 64 to 386 points, the lowest -29.6 to -56.7; rough K on nights 11, 12; night 3 T (31.9, R) | keys.ts; the contact solve is serve.ts's (not mine) |
+| pinch, carrying false | hold 41.2 to 41.8 over its aim (M) | H, T, K (6.9 to 10.8) on all four | keys.ts |
+| the hand level across the knuckles under the flat grip (paper only, 27.2) | F: 8 rough, 20 film points, the thumb's, -7.1, -8.2; K 8.5 rough, 4.2 film; 4 mm lower: K 4.7, 0.2, the thumb 10 and 26 points | F on all eight; K rough at the aim; night 3 the reach | keys.ts for the aim; the thumb's curl is serve.ts 1117 (not mine); the hold 4 mm lower moves keys.ts 38 (B5544: not changed) |
+| the lift's tip 35 mm, margin 2 mm, the 1.15 | 5.6 to 11.1 mm less lift (R) | K on all four (20.8 to 26.2 left on rough, R); H | man.ts 614, 600, 624, mine; serves both hands in all his actions (B6135 (4)) |
+| ALL OF MINE AND THE OTHERS' TOGETHER (H's steps, the lean spread, Y2, the level-across flat hand, the thumb, 4 mm lower) | hold's step inside on chords, night 11 by 0.2 mm (66.0 along its drawn way); K, F inside on paper on nights 7, 11, 12 only with the thumb lifted | S's elbow U on all four; A on all four as the marks stand; night 3 K (2 mm short of the reach, R) | keys.ts, man.ts mine; actions.ts (the marks), serve.ts (the thumb), not mine; B6017, B5845, B5544, B6021 would each have to move |
+
+NIGHT BY NIGHT, the fewest bars any one road leaves outside (R):
+- Night 3: never fewer than two. The arm is at full stretch, so every grip road misses T or K there, and every reach road leaves H and K.
+- Night 7: one, F, under carrying true (the hand's skin 37 to 52 mm under the felt); every other road leaves two or more.
+- Night 11: two or more on every road (under carrying true F and rough K 5.8); on the unmended join A is broken before any road begins.
+- Night 12: two under carrying true (F; rough K 5.9); every other road leaves two or more.
+SO BY B6194 (4): THE REACH RESTS NOT MET BY NAME on all four nights. No further trial opens on it without the lead's word.
+
+B6194 (5), NIGHT 3's HOLD, 8.5 mm over and 27.3 mm flat short of its aim, whose it is, by file:
+- The stop is mine: keys.ts 213, `Math.min(a + b - 1e-4, ...)`: the aim is beyond the arm (545.0 mm) and the hold stops on the line to it.
+- The cause is the look's shoulders' yaw, -17.45 deg, laid on his chest at man.ts 2342 and 2353 (mine); its size comes from the
+  face's sum, `face.shoulders.yaw`, which is not mine (built/headdrawn.ts 445, 642 to 651 sums the same, not mine; B6144 (4)).
+
+B6199 (3). THE TWO THINGS NOT MINE: what a change would have to be, as a forecast ON PAPER, and which rows of its owner it would
+touch. Neither is passed to any builder (the lead's word); nothing here is asked for. BOTH FORECASTS END THE SAME: no change of
+either, nor of both, brings the reach inside every bar on all four nights: S (the hold's, elbow's and shoulder's steps) and A
+are neither's, and night 3's flat miss is the yaw's.
+- THE THUMB'S CURL under a grip with carrying false: serve.ts 1117 `GRIP_BASE_CURLS`, the family "flat", `thumb: [0.18, 0.08,
+  0.05]` (rad, the thumb's own +X at its three joints), applied at 1674 and 2449 to 2451. WHAT IT WOULD HAVE TO BE (R, from 27.2):
+  with the hand level across the knuckles and 4 mm lower, the thumb's lowest skin 11.8 mm (rough) to 12.9 mm (film, night 3)
+  higher against the palm at the touch, and its 35 mm tip 3.2 mm higher for the lift not to be asked. In degrees: UNKNOWN (the
+  thumb's joints are not in my prints), and WHETHER ANY THREE NUMBERS OF THAT LINE DO IT IS UNKNOWN: they bend the thumb about +X
+  alone, and the thumb hangs under by where it stands out from the palm. THEN, ON PAPER, nights 7, 11, 12: K 4.7 rough, 0.2 film;
+  F 0; night 3: K and T stay out (the reach). It needs with it, in keys.ts (mine): the aim level across the knuckles and the
+  hold 4 mm lower (keys.ts 38, held by B5544). ROWS OF ITS OWNER IT WOULD TOUCH: "flat" is the family of eight kinds
+  (firecrackers, card, stack, bill, ranking_card, house_card, print, matchbook; serve.ts 28 to 38), so every serve of those in
+  either hand; by name tests/scene.sal.serve.test.ts (it and tests/sound.secondnow.test.ts are the two test files that name a
+  grip's family; MEASURED by `rg -l` on ff16c96a). Which rows read the thumb's drawn skin in a flat serve: UNKNOWN, not read. A
+  family of the keys' own would touch none of those and adds a line to serve.ts 25.
+- THE HOLD'S PLACE on the body: the node `sal_hold_R` under `hand_R`, 0.07 m along the fingers and 0.03 m out of the palm
+  (pipeline/blender/sal/README.md 80, STATED there); MEASURED 31.7 mm off the wrist-to-middle-knuckle line and 19.1 deg off the
+  palm's straight-out by the knuckles (27.1). WHAT IT WOULD HAVE TO BE (R): 10.4 mm toward the index finger's side takes the roll
+  out with no line of keys.ts changed (ON PAPER that is 27.2's read: F 8 rough and 20 film points, the thumb's; K 8.5 and 4.2);
+  4 mm nearer the palm brings rough K to 4.7 (the thumb's points 10 and 26, so the thumb's change as well); and for night 3,
+  28.6 mm further along the fingers (the root of 8.5 and 27.3 squared), the arm being at full stretch. ROWS OF ITS OWNER IT WOULD
+  TOUCH: every thing he holds in his right hand sits on that node (his cards, the cigar taken out, README 83 and 91). 30 test
+  files read `holds.R` or `holds[` (MEASURED by `rg -l` on ff16c96a), among them tests/blender.sal.test.ts, faces.body, scene.sal.joined
+  (which name the node), scene.sal.serve, scene.sal.body-wholestep, men.sip, men.reachjoins, table.dealfrom; and the kept places
+  built/places.json and record.seated.film.json. Which of their rows would turn: UNKNOWN, none read for this.
+
+THE NEXT PIECE, from my NOT MET list, the one most seen from the seat: ROW (h), THE ELBOW'S STEP. By size alone (RECKONED; no page
+is drawn from the seat for this choice): the joint steps 178.7 to 466.1 mm where 60 is the bar, in the open over the table, on 9
+to 14 whole steps of 23 on each night (section 29). The others: (f), (g), (j) are skin 2.9 to 7.6 mm inside a pile for 4 to 12
+ticks; the no-hand rows are the reach's own height and rest with it; the short action is night 11 alone and c2ad106d stays as it
+stands. Its paper begins in section 29, without waiting.
+
+## 29. ADDED Dec 11, 2026 (B6194 (4)): ROW (h), THE ELBOW'S STEP. The paper's beginning: FROM KEPT PRINTS ALONE, no run, nothing built
+Read: /tmp/k/b6042/places.join.seed{3,7,11,12}.txt (MEASURED Dec 10 by `PL_SEED=N npx vitest run tests/zz.b6042.places.test.ts
+--project unit` on the unmended join, rough; on this branch kit/notes/sal2/prints/b6042/). Each holds the hold, the wrist, the elbow
+and the shoulder on 24 whole steps, ages 0 to 92. Reckoned from them now by a sum (kit/notes/sal2/prints/b6194/elbow.py; the whole
+table elbow.table.md beside it): each step's size; THE ELBOW'S TURN about the line from shoulder to wrist (0 = straight under that
+line); and the elbow's step WITH THAT TURN KEPT as it was a step before (the shoulder, the wrist and the arm's bend as measured).
+The last is RECKONED and is no pose the build makes.
+
+STEPS OVER 60 mm, every one:
+- NIGHT 3: over 60 mm: 13 steps: ages 0 to 4: 172.4 (shoulder 11.2, turn -43 deg, with the turn kept 34.2); ages 4 to 8: 167.9 (shoulder 106.5, turn +35 deg, with the turn kept 137.3); ages 8 to 12: 178.7 (shoulder 121.6, turn +45 deg, with the turn kept 142.3); ages 12 to 16: 91.6 (shoulder 68.1, turn +27 deg, with the turn kept 77.9); ages 16 to 20: 83.2 (shoulder 4.7, turn -11 deg, with the turn kept 74.1); ages 20 to 24: 127.6 (shoulder 3.0, turn -9 deg, with the turn kept 127.5); ages 32 to 36: 134.0 (shoulder 10.4, turn +15 deg, with the turn kept 132.6); ages 36 to 40: 95.6 (shoulder 14.2, turn +16 deg, with the turn kept 86.2); ages 40 to 44: 94.4 (shoulder 7.7, turn -13 deg, with the turn kept 80.8); ages 44 to 48: 73.0 (shoulder 66.7, turn -8 deg, with the turn kept 76.5); ages 72 to 76: 85.3 (shoulder 13.2, turn -19 deg, with the turn kept 13.6); ages 76 to 80: 80.4 (shoulder 4.6, turn -19 deg, with the turn kept 17.4); ages 80 to 84: 113.5 (shoulder 3.5, turn +28 deg, with the turn kept 9.3)
+- NIGHT 7: over 60 mm: 10 steps: ages 0 to 4: 218.6 (shoulder 97.4, turn +86 deg, with the turn kept 89.5); ages 4 to 8: 117.7 (shoulder 119.0, turn +33 deg, with the turn kept 93.7); ages 8 to 12: 97.3 (shoulder 55.5, turn +22 deg, with the turn kept 54.2); ages 12 to 16: 73.7 (shoulder 72.0, turn -9 deg, with the turn kept 55.3); ages 36 to 40: 77.8 (shoulder 8.3, turn +4 deg, with the turn kept 77.5); ages 40 to 44: 113.1 (shoulder 74.2, turn -20 deg, with the turn kept 81.2); ages 44 to 48: 78.2 (shoulder 70.2, turn -8 deg, with the turn kept 79.7); ages 72 to 76: 82.1 (shoulder 12.8, turn -18 deg, with the turn kept 14.2); ages 76 to 80: 76.4 (shoulder 4.4, turn -18 deg, with the turn kept 18.1); ages 80 to 84: 105.0 (shoulder 3.6, turn +26 deg, with the turn kept 8.2)
+- NIGHT 11: over 60 mm: 9 steps: ages 0 to 4: 151.2 (shoulder 123.2, turn +14 deg, with the turn kept 137.7); ages 4 to 8: 205.2 (shoulder 160.6, turn -12 deg, with the turn kept 199.7); ages 8 to 12: 466.1 (shoulder 24.3, turn +149 deg, with the turn kept 111.2); ages 36 to 40: 78.6 (shoulder 8.7, turn +4 deg, with the turn kept 78.1); ages 40 to 44: 109.6 (shoulder 73.4, turn -19 deg, with the turn kept 81.8); ages 44 to 48: 78.6 (shoulder 70.0, turn -7 deg, with the turn kept 80.6); ages 72 to 76: 89.5 (shoulder 13.0, turn -20 deg, with the turn kept 14.2); ages 76 to 80: 84.4 (shoulder 4.4, turn -20 deg, with the turn kept 17.0); ages 80 to 84: 121.8 (shoulder 3.5, turn +30 deg, with the turn kept 9.7)
+- NIGHT 12: over 60 mm: 14 steps: ages 0 to 4: 208.3 (shoulder 5.5, turn -53 deg, with the turn kept 22.7); ages 4 to 8: 156.5 (shoulder 69.5, turn +37 deg, with the turn kept 83.0); ages 8 to 12: 202.0 (shoulder 110.7, turn +50 deg, with the turn kept 126.4); ages 12 to 16: 114.3 (shoulder 116.6, turn +32 deg, with the turn kept 94.3); ages 16 to 20: 68.6 (shoulder 55.0, turn +16 deg, with the turn kept 59.3); ages 20 to 24: 67.7 (shoulder 0.4, turn -8 deg, with the turn kept 60.1); ages 32 to 36: 60.3 (shoulder 0.6, turn +2 deg, with the turn kept 60.2); ages 36 to 40: 78.1 (shoulder 6.1, turn +4 deg, with the turn kept 77.7); ages 40 to 44: 108.7 (shoulder 71.7, turn -18 deg, with the turn kept 81.5); ages 44 to 48: 77.5 (shoulder 69.5, turn -7 deg, with the turn kept 79.6); ages 68 to 72: 72.9 (shoulder 25.2, turn -18 deg, with the turn kept 23.9); ages 72 to 76: 134.4 (shoulder 11.6, turn -30 deg, with the turn kept 21.7); ages 76 to 80: 134.5 (shoulder 3.8, turn -33 deg, with the turn kept 12.1); ages 80 to 84: 216.5 (shoulder 3.5, turn +54 deg, with the turn kept 14.5)
+
+WHAT THE TABLE SAYS, in my words (RECKONED from measured places):
+1. THE END, ages 72 to 84 (night 12 from age 68), all four nights: 72.9 to 216.5 mm a step with the shoulder at 3.5 to 25.2 mm.
+   The elbow turns about the arm's own line -18 to -33 deg a step and back +26 to +54 deg on the last step. With the turn kept:
+   8.2 to 23.9 mm. So these 13 reds (three on nights 3, 7, 11; four on night 12) are the elbow's SIDE alone, on the way home's end.
+2. THE START, ages 0 to 4: 172.4 and 208.3 mm on nights 3 and 12 with the shoulder at 11.2 and 5.5 mm: a turn of -43 and -53 deg
+   (34.2 and 22.7 with the turn kept). Night 7: 218.6, a turn of +86 deg and the shoulder 97.4 (89.5 kept). Night 11: 151.2, the
+   shoulder's own 123.2 (137.7 kept).
+3. NIGHT 11, ages 8 to 12: 466.1 mm, a turn of +149 deg with the shoulder at 24.3 (111.2 kept): the elbow goes over to the other
+   side of the arm in one step.
+4. THE LEAN, ages 4 to 20 (11 steps) and 40 to 48 coming back (8 steps): the shoulder itself steps up to 160.6 mm and the elbow
+   hangs from it. With the turn kept 16 of the 19 stay over 60 (74.1 to 199.7); three fall to 54.2, 55.3, 59.3 (night 7 ages 8 to
+   16, night 12 ages 16 to 20). The turn is not their main cause. This part is the lean's change (B5845 (2), unbuilt).
+5. NIGHT 3, ages 16 to 24 and 32 to 40 (4 steps): 83.2, 127.6, 134.0, 95.6 with the shoulder at 3.0 to 14.2 and the turn kept 74.1,
+   127.5, 132.6, 86.2: the arm going into and out of full stretch (the elbow 128 mm off the arm's line, then 5). The reach's; it
+   rests with it. Night 12, ages 20 to 24 and 32 to 36 (2 steps): 67.7 and 60.3, the shoulder under 1 mm: the arm's bend.
+6. THE CARRY'S START, ages 36 to 40, nights 7, 11, 12: 77.8 to 78.6 with the shoulder at 6.1 to 8.7 and the turn +4: the arm's bend.
+COUNT, by cause as I read it (R): of 46 red steps on the four nights (13, 10, 9, 14), 13 are the end's turn (1), 4 the start (2),
+1 the flip (3), and 28 lie in the lean (19), the stretch and the bend (6) and the carry's start (3) (4 to 6).
+UNKNOWN: which lines set the elbow's side on each tick (the arm's solve in keys.ts keysHandOver and in serve.ts; the way home's
+mix in man.ts): not yet read for this page. Whether row (h) reads the same on film: the kept prints are rough. What the mended
+join reads on night 11. NEXT ON THIS PAPER, by files alone and then one scratch read with its forecast pushed first: where the
+elbow's side is chosen at ages 72 to 84 and 0 to 4, and what a kept side would read there.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -1412,6 +1531,8 @@ place), and the earlier ones. NOT BUILT: every way of this paper (R1 to R6, A to
 W1 to W3, T1 to T3, S1 to S6), the lean's change, the tenth way (17.3; B6084 (3)), Y1 to Y3 (22.5), the 96.0 mm road (22.6), row (k)
 (22.4; proposed, not written as a row; read as a PRINT, 23.2, B6144 (3)); Y1 and Y3 CLOSED TO ME (headdrawn.ts is not mine; B6144 (4)); Y2 written again for man.ts alone (23.3), not built. No bar moved; no row changed, reworded,
 skipped or loosened.
+THE REACH RESTS NOT MET BY NAME on all four nights (B6194 (4), section 28): no road has a forecast inside every bar; no further
+trial opens on it without the lead's word. THE NEXT PIECE: row (h), the elbow's step (section 29), on paper.
 THE REACH: NOT MET BY NAME on all four nights (B6139 (3)); the 8 mm bar stands as it is until the lead rules on section 22.4.
 ADDED Dec 11 (section 27, B6173 (6)): why the levelled hand stands rolled is MEASURED (19.1 degrees: levelHand's aim at the body's hold,
 27.1); the roll taken out on paper does not carry bars (a) and (b) (the thumb under the felt, 27.2). NOT BUILT: any second trial; a
