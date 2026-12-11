@@ -12,7 +12,7 @@ import sys, re, io, contextlib, numpy as np
 argv = sys.argv[:]; src = open('/tmp/l25/t2_dots.py').read(); src = src[src.index('import sys, re, numpy'):src.index('G = 8; names')]
 sys.argv = argv[:6]; ns = {'__name__': 'dots2'}; buf = io.StringIO()
 with contextlib.redirect_stdout(buf): exec(compile(src, 't2_dots.py', 'exec'), ns)
-P0, T, kind, FAR, part, px_of, glbio = (ns[k] for k in ('P0', 'T', 'kind', 'FAR', 'part', 'px_of', 'glbio'))
+P0, T, kind, FAR, part, px_of = (ns[k] for k in ('P0', 'T', 'kind', 'FAR', 'part', 'px_of')); glbio = ns['ns']['glbio']
 g0, b0 = glbio.load(argv[3]); dP = P0 - glbio.read_draw(g0, b0, 'head')['attrs']['POSITION'].astype(float)
 from collections import Counter
 def openedges(tris, key):
