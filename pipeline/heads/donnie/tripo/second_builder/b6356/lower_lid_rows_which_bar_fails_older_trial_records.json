@@ -1,0 +1,661 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lower_lid_rows_which_bar_fails_of_the_looks_a_record_holds.py",
+ "says": "an older record's own looks; not like for like with the standing 24 rows",
+ "records": [
+  {
+   "file": "../lid_looks_on_the_trial_of_the_turn_sha256_1015a8a8_44082ac7.json",
+   "sha256": "b5299a9a918e3288990fb7c63e5956a897ab46d4bb91e56a8d2768e54e2da7dd",
+   "heads": {
+    "film": "44082ac77f275f8a502d4311311e245736dfef4f1243f27f77b813340dbb8762",
+    "rough": "1015a8a80a520228b92e74f78645353366fe0664c6f68ac87daed064b1f63b82"
+   },
+   "looks": [
+    "towardTheNose",
+    "away",
+    "up",
+    "downAtTheCards",
+    "held"
+   ],
+   "places": 20,
+   "failing": {
+    "step and columns": 9,
+    "columns alone": 10,
+    "step alone": 0,
+    "neither": 1
+   },
+   "discThroughTheSkinPlacesSummed": 32724,
+   "discInFrontOfTheSkinAtMostMm": 2.11,
+   "each": [
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.8,
+     "columnsHalfAMmOrMore": 18,
+     "atMostMmFromHisPaintedLine": 2.4,
+     "discThroughTheSkinPlaces": 2727
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "away",
+     "greatestStepMm": 0.8,
+     "columnsHalfAMmOrMore": 12,
+     "atMostMmFromHisPaintedLine": 2.3,
+     "discThroughTheSkinPlaces": 2178
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "up",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 1,
+     "atMostMmFromHisPaintedLine": 0.8,
+     "discThroughTheSkinPlaces": 869
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.4,
+     "columnsHalfAMmOrMore": 13,
+     "atMostMmFromHisPaintedLine": 2.8,
+     "discThroughTheSkinPlaces": 1284
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "held",
+     "greatestStepMm": 0.5,
+     "columnsHalfAMmOrMore": 22,
+     "atMostMmFromHisPaintedLine": 2.7,
+     "discThroughTheSkinPlaces": 2815
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 19,
+     "atMostMmFromHisPaintedLine": 1.2,
+     "discThroughTheSkinPlaces": 2826
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "away",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 9,
+     "atMostMmFromHisPaintedLine": 1.9,
+     "discThroughTheSkinPlaces": 2373
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "up",
+     "greatestStepMm": 0.45,
+     "columnsHalfAMmOrMore": 1,
+     "atMostMmFromHisPaintedLine": 0.5,
+     "discThroughTheSkinPlaces": 2509
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.4,
+     "columnsHalfAMmOrMore": 21,
+     "atMostMmFromHisPaintedLine": 1.5,
+     "discThroughTheSkinPlaces": 2065
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "held",
+     "greatestStepMm": 0.4,
+     "columnsHalfAMmOrMore": 8,
+     "atMostMmFromHisPaintedLine": 1.4,
+     "discThroughTheSkinPlaces": 557
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.7,
+     "columnsHalfAMmOrMore": 9,
+     "atMostMmFromHisPaintedLine": 1.8,
+     "discThroughTheSkinPlaces": 1560
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "away",
+     "greatestStepMm": 0.75,
+     "columnsHalfAMmOrMore": 14,
+     "atMostMmFromHisPaintedLine": 1.4,
+     "discThroughTheSkinPlaces": 1765
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "up",
+     "greatestStepMm": 0.3,
+     "columnsHalfAMmOrMore": 1,
+     "atMostMmFromHisPaintedLine": 0.5,
+     "discThroughTheSkinPlaces": 3
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.3,
+     "columnsHalfAMmOrMore": 20,
+     "atMostMmFromHisPaintedLine": 2.6,
+     "discThroughTheSkinPlaces": 1603
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "held",
+     "greatestStepMm": 0.4,
+     "columnsHalfAMmOrMore": 14,
+     "atMostMmFromHisPaintedLine": 2.1,
+     "discThroughTheSkinPlaces": 1783
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.5,
+     "columnsHalfAMmOrMore": 9,
+     "atMostMmFromHisPaintedLine": 0.8,
+     "discThroughTheSkinPlaces": 1856
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "away",
+     "greatestStepMm": 0.3,
+     "columnsHalfAMmOrMore": 9,
+     "atMostMmFromHisPaintedLine": 2.0,
+     "discThroughTheSkinPlaces": 1827
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "up",
+     "greatestStepMm": 0.2,
+     "columnsHalfAMmOrMore": 0,
+     "atMostMmFromHisPaintedLine": 0.4,
+     "discThroughTheSkinPlaces": 88
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.3,
+     "columnsHalfAMmOrMore": 21,
+     "atMostMmFromHisPaintedLine": 1.2,
+     "discThroughTheSkinPlaces": 1605
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "held",
+     "greatestStepMm": 0.2,
+     "columnsHalfAMmOrMore": 7,
+     "atMostMmFromHisPaintedLine": 1.4,
+     "discThroughTheSkinPlaces": 431
+    }
+   ]
+  },
+  {
+   "file": "../lid_looks_on_the_trial_under_his_disc_sha256_6951dc97_2e909053.json",
+   "sha256": "d896696e5e6ad4b52e94a9e11ff2e429403e2144c8b8ead7e5e932d53a716720",
+   "heads": {
+    "film": "2e9090539dbd07e1a22c9d618e9f556c02b0873b39bd83500da3a97b40fdc7b0",
+    "rough": "6951dc97ae854a00650e14d5efe3ee2a10581717e7e7e46788b06bea9a8192a1"
+   },
+   "looks": [
+    "towardTheNose",
+    "away",
+    "up",
+    "downAtTheCards",
+    "held"
+   ],
+   "places": 20,
+   "failing": {
+    "step and columns": 11,
+    "columns alone": 7,
+    "step alone": 0,
+    "neither": 2
+   },
+   "discThroughTheSkinPlacesSummed": 21181,
+   "discInFrontOfTheSkinAtMostMm": 2.09,
+   "each": [
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 11,
+     "atMostMmFromHisPaintedLine": 1.7,
+     "discThroughTheSkinPlaces": 1059
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "away",
+     "greatestStepMm": 0.9,
+     "columnsHalfAMmOrMore": 15,
+     "atMostMmFromHisPaintedLine": 2.8,
+     "discThroughTheSkinPlaces": 2648
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "up",
+     "greatestStepMm": 0.7,
+     "columnsHalfAMmOrMore": 1,
+     "atMostMmFromHisPaintedLine": 1.0,
+     "discThroughTheSkinPlaces": 835
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 16,
+     "atMostMmFromHisPaintedLine": 1.4,
+     "discThroughTheSkinPlaces": 551
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "held",
+     "greatestStepMm": 0.7,
+     "columnsHalfAMmOrMore": 11,
+     "atMostMmFromHisPaintedLine": 1.9,
+     "discThroughTheSkinPlaces": 848
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.5,
+     "columnsHalfAMmOrMore": 2,
+     "atMostMmFromHisPaintedLine": 0.6,
+     "discThroughTheSkinPlaces": 704
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "away",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 14,
+     "atMostMmFromHisPaintedLine": 2.7,
+     "discThroughTheSkinPlaces": 2964
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "up",
+     "greatestStepMm": 0.2,
+     "columnsHalfAMmOrMore": 1,
+     "atMostMmFromHisPaintedLine": 0.7,
+     "discThroughTheSkinPlaces": 1513
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.5,
+     "columnsHalfAMmOrMore": 14,
+     "atMostMmFromHisPaintedLine": 0.8,
+     "discThroughTheSkinPlaces": 291
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "held",
+     "greatestStepMm": 0.5,
+     "columnsHalfAMmOrMore": 18,
+     "atMostMmFromHisPaintedLine": 2.7,
+     "discThroughTheSkinPlaces": 1621
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.4,
+     "columnsHalfAMmOrMore": 3,
+     "atMostMmFromHisPaintedLine": 0.7,
+     "discThroughTheSkinPlaces": 268
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "away",
+     "greatestStepMm": 0.4,
+     "columnsHalfAMmOrMore": 16,
+     "atMostMmFromHisPaintedLine": 1.6,
+     "discThroughTheSkinPlaces": 2553
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "up",
+     "greatestStepMm": 0.4,
+     "columnsHalfAMmOrMore": 3,
+     "atMostMmFromHisPaintedLine": 0.5,
+     "discThroughTheSkinPlaces": 1
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.8,
+     "columnsHalfAMmOrMore": 21,
+     "atMostMmFromHisPaintedLine": 1.5,
+     "discThroughTheSkinPlaces": 787
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "held",
+     "greatestStepMm": 0.4,
+     "columnsHalfAMmOrMore": 5,
+     "atMostMmFromHisPaintedLine": 1.0,
+     "discThroughTheSkinPlaces": 359
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.2,
+     "columnsHalfAMmOrMore": 0,
+     "atMostMmFromHisPaintedLine": 0.4,
+     "discThroughTheSkinPlaces": 8
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "away",
+     "greatestStepMm": 0.4,
+     "columnsHalfAMmOrMore": 14,
+     "atMostMmFromHisPaintedLine": 2.3,
+     "discThroughTheSkinPlaces": 2265
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "up",
+     "greatestStepMm": 0.2,
+     "columnsHalfAMmOrMore": 0,
+     "atMostMmFromHisPaintedLine": 0.4,
+     "discThroughTheSkinPlaces": 142
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.2,
+     "columnsHalfAMmOrMore": 8,
+     "atMostMmFromHisPaintedLine": 0.8,
+     "discThroughTheSkinPlaces": 270
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "held",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 19,
+     "atMostMmFromHisPaintedLine": 2.3,
+     "discThroughTheSkinPlaces": 1494
+    }
+   ]
+  },
+  {
+   "file": "../lid_looks_on_the_file.json",
+   "sha256": "f09b1d21e0b1e4873e32d27c30237eacd6ea24eb4c20370e6b6a1de8cfc9ee7b",
+   "heads": {
+    "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+   },
+   "looks": [
+    "towardTheNose",
+    "away",
+    "up",
+    "downAtTheCards",
+    "held",
+    "heldEachBallOnItsOwnLine"
+   ],
+   "places": 24,
+   "failing": {
+    "step and columns": 17,
+    "columns alone": 5,
+    "step alone": 0,
+    "neither": 2
+   },
+   "discThroughTheSkinPlacesSummed": 36904,
+   "discInFrontOfTheSkinAtMostMm": 2.41,
+   "each": [
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.7,
+     "columnsHalfAMmOrMore": 20,
+     "atMostMmFromHisPaintedLine": 2.8,
+     "discThroughTheSkinPlaces": 2795
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "away",
+     "greatestStepMm": 0.9,
+     "columnsHalfAMmOrMore": 11,
+     "atMostMmFromHisPaintedLine": 1.9,
+     "discThroughTheSkinPlaces": 2401
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "up",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 1,
+     "atMostMmFromHisPaintedLine": 1.0,
+     "discThroughTheSkinPlaces": 760
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.7,
+     "columnsHalfAMmOrMore": 15,
+     "atMostMmFromHisPaintedLine": 1.2,
+     "discThroughTheSkinPlaces": 922
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "held",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 20,
+     "atMostMmFromHisPaintedLine": 3.0,
+     "discThroughTheSkinPlaces": 2419
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_R",
+     "look": "heldEachBallOnItsOwnLine",
+     "greatestStepMm": 0.7,
+     "columnsHalfAMmOrMore": 14,
+     "atMostMmFromHisPaintedLine": 2.8,
+     "discThroughTheSkinPlaces": 1528
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.5,
+     "columnsHalfAMmOrMore": 21,
+     "atMostMmFromHisPaintedLine": 1.3,
+     "discThroughTheSkinPlaces": 2883
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "away",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 7,
+     "atMostMmFromHisPaintedLine": 2.1,
+     "discThroughTheSkinPlaces": 2833
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "up",
+     "greatestStepMm": 0.7,
+     "columnsHalfAMmOrMore": 1,
+     "atMostMmFromHisPaintedLine": 0.5,
+     "discThroughTheSkinPlaces": 2499
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.4,
+     "columnsHalfAMmOrMore": 16,
+     "atMostMmFromHisPaintedLine": 1.5,
+     "discThroughTheSkinPlaces": 1578
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "held",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 10,
+     "atMostMmFromHisPaintedLine": 2.0,
+     "discThroughTheSkinPlaces": 1378
+    },
+    {
+     "tier": "film",
+     "ball": "eyeball_L",
+     "look": "heldEachBallOnItsOwnLine",
+     "greatestStepMm": 0.3,
+     "columnsHalfAMmOrMore": 0,
+     "atMostMmFromHisPaintedLine": 0.4,
+     "discThroughTheSkinPlaces": 181
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.5,
+     "columnsHalfAMmOrMore": 9,
+     "atMostMmFromHisPaintedLine": 1.7,
+     "discThroughTheSkinPlaces": 1580
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "away",
+     "greatestStepMm": 0.7,
+     "columnsHalfAMmOrMore": 11,
+     "atMostMmFromHisPaintedLine": 1.2,
+     "discThroughTheSkinPlaces": 2074
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "up",
+     "greatestStepMm": 0.3,
+     "columnsHalfAMmOrMore": 1,
+     "atMostMmFromHisPaintedLine": 0.5,
+     "discThroughTheSkinPlaces": 0
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.5,
+     "columnsHalfAMmOrMore": 20,
+     "atMostMmFromHisPaintedLine": 1.4,
+     "discThroughTheSkinPlaces": 1210
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "held",
+     "greatestStepMm": 0.7,
+     "columnsHalfAMmOrMore": 13,
+     "atMostMmFromHisPaintedLine": 2.1,
+     "discThroughTheSkinPlaces": 1483
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_R",
+     "look": "heldEachBallOnItsOwnLine",
+     "greatestStepMm": 0.5,
+     "columnsHalfAMmOrMore": 12,
+     "atMostMmFromHisPaintedLine": 2.1,
+     "discThroughTheSkinPlaces": 1141
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "towardTheNose",
+     "greatestStepMm": 0.6,
+     "columnsHalfAMmOrMore": 12,
+     "atMostMmFromHisPaintedLine": 0.9,
+     "discThroughTheSkinPlaces": 1854
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "away",
+     "greatestStepMm": 0.7,
+     "columnsHalfAMmOrMore": 9,
+     "atMostMmFromHisPaintedLine": 1.9,
+     "discThroughTheSkinPlaces": 2692
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "up",
+     "greatestStepMm": 0.2,
+     "columnsHalfAMmOrMore": 0,
+     "atMostMmFromHisPaintedLine": 0.4,
+     "discThroughTheSkinPlaces": 0
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "downAtTheCards",
+     "greatestStepMm": 0.3,
+     "columnsHalfAMmOrMore": 19,
+     "atMostMmFromHisPaintedLine": 1.1,
+     "discThroughTheSkinPlaces": 1133
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "held",
+     "greatestStepMm": 0.2,
+     "columnsHalfAMmOrMore": 10,
+     "atMostMmFromHisPaintedLine": 1.9,
+     "discThroughTheSkinPlaces": 993
+    },
+    {
+     "tier": "rough",
+     "ball": "eyeball_L",
+     "look": "heldEachBallOnItsOwnLine",
+     "greatestStepMm": 0.3,
+     "columnsHalfAMmOrMore": 6,
+     "atMostMmFromHisPaintedLine": 1.0,
+     "discThroughTheSkinPlaces": 567
+    }
+   ]
+  }
+ ]
+}

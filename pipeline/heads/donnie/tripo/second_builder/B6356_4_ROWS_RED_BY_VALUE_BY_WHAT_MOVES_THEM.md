@@ -369,3 +369,40 @@ STATED by the first builder's files unless marked.
   moved rim (113 and 18 places in his trial). L4 holds it only
   through the rows that pass today.
 - The forecast stays 11 of 22, from no run. Nothing is built.
+
+### The files that name each kind's rulings, and the older lid trials (11:43 AM MT)
+
+MEASURED by `kinds_and_the_files_that_name_their_rulings.py`
+(committed at 1f7ac4145 before its run; record
+`b6356/kinds_and_the_files_that_name_their_rulings.json`): 333 .py
+files and 173 files named trial or not_landed were read in the
+head's folder. Of the table's 50 kinds, 31 have at least one file
+named trial or not_landed that names the kind's ruling or its tool.
+A file found is a place to read, not a finding. The record lists
+them kind by kind; I have read those of the lower lids alone.
+
+For the lower lids (B1971 (3)): tools `lid_looks.py`,
+`lid_over_disc.py`, `lid_specks_page.py`; six such files, of
+three trials: the lids over the disc (film e7aa375f, not landed,
+above); "the trial of the turn" (rough 1015a8a8, film 44082ac7);
+"the trial under his disc" (rough 6951dc97, film 2e909053; by its
+commit 4c5dea761 it stood each ball's middle behind his painted
+disc, which the rule "no eyeball point moved" now closes).
+
+MEASURED by `lower_lid_rows_which_bar_fails_of_the_looks_a_record_
+holds.py` (committed at c94edd850 before its run; record
+`b6356/lower_lid_rows_which_bar_fails_older_trial_records.json`).
+NOT like for like: those records hold 5 looks (20 places, not 24)
+and older heads.
+
+| Record | Places | Fail | Disc through the skin, places summed | In front at most |
+| --- | --- | --- | --- | --- |
+| The trial of the turn | 20 | 19 | 32,724 | 2.11 mm |
+| The trial under his disc | 20 | 18 | 21,181 | 2.09 mm |
+| The standing pair | 24 | 22 | 36,904 | 2.41 mm |
+
+So by the files neither older trial of the balls turned these rows
+at its own looks. What the first trial (the lids over the disc)
+read on these rows: its record holds one look and one ball; not
+counted here. The forecast stays 11 of 22, from no run; by these
+files it is the less sure. Nothing is built.
