@@ -1,0 +1,122 @@
+1. THE RULE: points of teeth_upper that differ between the files: 16 (52 53 54 55 64 65 66 67 450 451 460 461 462 463 472 473); the rings: his right 12 points, level y -94.10, meeting side x -0.10; his left 12 points, level y -93.97, meeting side x 0.12; the rule at d 2.05, w 2.0 against mn1b's file: at most 0.0000 mm apart over all 804 points; points the rule moves 16
+2. THE LAYING: laughPeakA62f at 26.3; shapes of the face that teeth_upper holds: {'mouthSmileLeft': 1, 'mouthSmileRight': 1}
+   threshold 0.50: my lows agree with the kept lows at 36 of 47 columns on the base, 37 of 47 on mn1b
+   threshold 0.00: my lows agree with the kept lows at 39 of 47 columns on the base, 37 of 47 on mn1b
+   threshold 0.05: my lows agree with the kept lows at 40 of 47 columns on the base, 39 of 47 on mn1b
+   threshold 0.10: my lows agree with the kept lows at 39 of 47 columns on the base, 38 of 47 on mn1b
+   threshold 0.15: my lows agree with the kept lows at 40 of 47 columns on the base, 40 of 47 on mn1b
+   threshold 0.20: my lows agree with the kept lows at 41 of 47 columns on the base, 41 of 47 on mn1b
+   threshold 0.25: my lows agree with the kept lows at 41 of 47 columns on the base, 40 of 47 on mn1b
+   threshold 0.30: my lows agree with the kept lows at 41 of 47 columns on the base, 41 of 47 on mn1b
+   threshold 0.35: my lows agree with the kept lows at 40 of 47 columns on the base, 39 of 47 on mn1b
+   threshold 0.40: my lows agree with the kept lows at 39 of 47 columns on the base, 38 of 47 on mn1b
+   threshold 0.45: my lows agree with the kept lows at 37 of 47 columns on the base, 36 of 47 on mn1b
+   threshold 0.50: my lows agree with the kept lows at 36 of 47 columns on the base, 37 of 47 on mn1b
+   threshold 0.55: my lows agree with the kept lows at 33 of 47 columns on the base, 33 of 47 on mn1b
+   threshold 0.60: my lows agree with the kept lows at 30 of 47 columns on the base, 31 of 47 on mn1b
+   threshold 0.65: my lows agree with the kept lows at 26 of 47 columns on the base, 28 of 47 on mn1b
+   threshold 0.70: my lows agree with the kept lows at 22 of 47 columns on the base, 23 of 47 on mn1b
+   threshold 0.75: my lows agree with the kept lows at 20 of 47 columns on the base, 22 of 47 on mn1b
+   threshold 0.80: my lows agree with the kept lows at 16 of 47 columns on the base, 17 of 47 on mn1b
+   threshold 0.85: my lows agree with the kept lows at 13 of 47 columns on the base, 15 of 47 on mn1b
+   threshold 0.90: my lows agree with the kept lows at 10 of 47 columns on the base, 13 of 47 on mn1b
+   threshold 0.95: my lows agree with the kept lows at 9 of 47 columns on the base, 12 of 47 on mn1b
+   threshold 1.00: my lows agree with the kept lows at 7 of 47 columns on the base, 9 of 47 on mn1b
+   columns 188 to 200: the edge on the base (kept low): 188:115.47(115) 189:115.45(115) 190:115.32(114) 191:114.64(114) 192:113.86(113) 193:114.35(114) 194:114.97(114) 195:115.26(115) 196:115.28(115) 197:115.35(115) 198:115.42(115) 199:115.49(115) 200:115.57(115)
+   columns 188 to 200: the edge on mn1b (kept low):     188:114.98(114) 189:114.44(114) 190:113.53(113) 191:112.61(112) 192:111.66(111) 193:112.29(112) 194:113.17(113) 195:114.04(113) 196:114.80(114) 197:114.96(114) 198:115.13(114) 199:115.23(115) 200:115.38(115)
+   the fall of the edge, base to mn1b, in px, beside the kept lows' fall: 188:0.49(1) 189:1.01(1) 190:1.80(1) 191:2.03(2) 192:2.20(2) 193:2.06(2) 194:1.80(1) 195:1.22(2) 196:0.48(1) 197:0.39(1) 198:0.29(1) 199:0.26(0) 200:0.18(0)
+   px a mm at the front edge: 2.02 across, 1.70 up and down
+3. THE STEPS. mn1_bars.py's rule on the kept base columns: (i) depth 2, width 5; (ii) 20 [20, 20, 21]; (iii) [21, 21, 21, 20]. On the kept mn1b columns: (3, 6, 190, 195, 19, [18, 19, 19], [21, 20, 21, 20])
+   by threshold 0.20:
+   check, the rule at mn1b's own numbers: d 2.05, w 2.00: (i) depth 3 px, width 6 (x 190 to 195); (ii) 18 px [18, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.20, w 2.00: (i) depth 3 px, width 6 (x 190 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.40, w 2.00: (i) depth 4 px, width 6 (x 190 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.60, w 2.00: (i) depth 5 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.80, w 2.00: (i) depth 5 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 3.00, w 2.00: (i) depth 6 px, width 12 (x 187 to 198); (ii) 18 px [16, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 3.20, w 2.00: (i) depth 6 px, width 12 (x 187 to 198); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 3.40, w 2.00: (i) depth 6 px, width 12 (x 187 to 198); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.05, w 2.25: (i) depth 4 px, width 12 (x 187 to 198); (ii) 18 px [18, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.05, w 2.50: (i) depth 4 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.05, w 2.75: (i) depth 4 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.05, w 3.00: (i) depth 4 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.05, w 3.25: (i) depth 3 px, width 9 (x 188 to 196); (ii) 18 px [17, 18, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.20, w 2.25: (i) depth 4 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.20, w 2.50: (i) depth 4 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.20, w 2.75: (i) depth 4 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.20, w 3.00: (i) depth 4 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.40, w 2.25: (i) depth 5 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.40, w 2.50: (i) depth 5 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.40, w 2.75: (i) depth 5 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.40, w 3.00: (i) depth 5 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.60, w 2.25: (i) depth 5 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.60, w 2.50: (i) depth 5 px, width 12 (x 187 to 198); (ii) 18 px [17, 18, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.60, w 2.75: (i) depth 5 px, width 12 (x 187 to 198); (ii) 17 px [17, 17, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.60, w 3.00: (i) depth 5 px, width 12 (x 187 to 198); (ii) 17 px [17, 17, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.80, w 2.25: (i) depth 5 px, width 12 (x 187 to 198); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.80, w 2.50: (i) depth 5 px, width 12 (x 187 to 198); (ii) 17 px [16, 17, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.80, w 2.75: (i) depth 5 px, width 12 (x 187 to 198); (ii) 17 px [16, 17, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 198, outside the notch's box 0
+   d 2.80, w 3.00: (i) depth 5 px, width 13 (x 186 to 198); (ii) 17 px [16, 17, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 198, outside the notch's box 0
+   STEPS THAT READ (i), (ii), (iii) MET WITH NO CHANGED COLUMN OUTSIDE THE BOX: d 2.20 w 2.00, d 2.40 w 2.00, d 2.05 w 3.25
+   by threshold 0.25:
+   check, the rule at mn1b's own numbers: d 2.05, w 2.00: (i) depth 3 px, width 6 (x 190 to 195); (ii) 18 px [18, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 1
+   d 2.20, w 2.00: (i) depth 3 px, width 6 (x 190 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 1
+   d 2.40, w 2.00: (i) depth 4 px, width 6 (x 190 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 1
+   d 2.60, w 2.00: (i) depth 4 px, width 7 (x 189 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 1
+   d 2.80, w 2.00: (i) depth 4 px, width 7 (x 189 to 195); (ii) 18 px [16, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 1
+   d 3.00, w 2.00: (i) depth 5 px, width 7 (x 189 to 195); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 1
+   d 3.20, w 2.00: (i) depth 5 px, width 7 (x 189 to 195); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 3.40, w 2.00: (i) depth 5 px, width 7 (x 189 to 195); (ii) 17 px [16, 17, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.05, w 2.25: (i) depth 3 px, width 7 (x 189 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 1
+   d 2.05, w 2.50: (i) depth 3 px, width 8 (x 189 to 196); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.05, w 2.75: (i) depth 4 px, width 13 (x 187 to 199); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 0
+   d 2.05, w 3.00: (i) depth 3 px, width 9 (x 188 to 196); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.05, w 3.25: (i) depth 3 px, width 10 (x 188 to 197); (ii) 18 px [17, 18, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0
+   d 2.20, w 2.25: (i) depth 3 px, width 7 (x 189 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 1
+   d 2.20, w 2.50: (i) depth 3 px, width 8 (x 189 to 196); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.20, w 2.75: (i) depth 3 px, width 9 (x 188 to 196); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.20, w 3.00: (i) depth 3 px, width 9 (x 188 to 196); (ii) 18 px [17, 18, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.40, w 2.25: (i) depth 4 px, width 7 (x 189 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 1
+   d 2.40, w 2.50: (i) depth 4 px, width 8 (x 189 to 196); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.40, w 2.75: (i) depth 4 px, width 9 (x 188 to 196); (ii) 18 px [17, 18, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.40, w 3.00: (i) depth 4 px, width 10 (x 188 to 197); (ii) 18 px [17, 18, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0
+   d 2.60, w 2.25: (i) depth 4 px, width 7 (x 189 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 1
+   d 2.60, w 2.50: (i) depth 4 px, width 8 (x 189 to 196); (ii) 18 px [17, 18, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.60, w 2.75: (i) depth 4 px, width 9 (x 188 to 196); (ii) 17 px [17, 17, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.60, w 3.00: (i) depth 4 px, width 10 (x 188 to 197); (ii) 17 px [17, 17, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0
+   d 2.80, w 2.25: (i) depth 4 px, width 8 (x 189 to 196); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.80, w 2.50: (i) depth 4 px, width 8 (x 189 to 196); (ii) 17 px [16, 17, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0   ALL OF (i), (ii), (iii) MET, none outside the box
+   d 2.80, w 2.75: (i) depth 4 px, width 10 (x 188 to 197); (ii) 17 px [16, 17, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0
+   d 2.80, w 3.00: (i) depth 4 px, width 10 (x 188 to 197); (ii) 17 px [16, 17, 18]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 0
+   STEPS THAT READ (i), (ii), (iii) MET WITH NO CHANGED COLUMN OUTSIDE THE BOX: d 2.05 w 2.50, d 2.05 w 3.00, d 2.20 w 2.50, d 2.20 w 2.75, d 2.20 w 3.00, d 2.40 w 2.50, d 2.40 w 2.75, d 2.60 w 2.50, d 2.60 w 2.75, d 2.80 w 2.25, d 2.80 w 2.50
+   by threshold 0.30:
+   check, the rule at mn1b's own numbers: d 2.05, w 2.00: (i) depth 3 px, width 5 (x 190 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 187 to 199, outside the notch's box 2
+   d 2.20, w 2.00: (i) depth 3 px, width 5 (x 190 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 3
+   d 2.40, w 2.00: (i) depth 4 px, width 6 (x 189 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 2.60, w 2.00: (i) depth 4 px, width 6 (x 189 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 2.80, w 2.00: (i) depth 4 px, width 6 (x 189 to 194); (ii) 18 px [16, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 3.00, w 2.00: (i) depth 5 px, width 6 (x 189 to 194); (ii) 17 px [16, 17, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 3.20, w 2.00: (i) depth 5 px, width 6 (x 189 to 194); (ii) 17 px [16, 17, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 3.40, w 2.00: (i) depth 5 px, width 7 (x 189 to 195); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.05, w 2.25: (i) depth 3 px, width 6 (x 189 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 2.05, w 2.50: (i) depth 3 px, width 6 (x 189 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 2.05, w 2.75: (i) depth 3 px, width 7 (x 188 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 2.05, w 3.00: (i) depth 3 px, width 8 (x 188 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.05, w 3.25: (i) depth 3 px, width 8 (x 188 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.20, w 2.25: (i) depth 3 px, width 6 (x 189 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 2.20, w 2.50: (i) depth 3 px, width 6 (x 189 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 2.20, w 2.75: (i) depth 3 px, width 8 (x 188 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.20, w 3.00: (i) depth 3 px, width 8 (x 188 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.40, w 2.25: (i) depth 4 px, width 6 (x 189 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 2.40, w 2.50: (i) depth 4 px, width 6 (x 189 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 2.40, w 2.75: (i) depth 4 px, width 8 (x 188 to 195); (ii) 18 px [17, 18, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.40, w 3.00: (i) depth 4 px, width 8 (x 188 to 195); (ii) 17 px [17, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.60, w 2.25: (i) depth 4 px, width 6 (x 189 to 194); (ii) 18 px [17, 18, 20]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 2
+   d 2.60, w 2.50: (i) depth 4 px, width 7 (x 189 to 195); (ii) 17 px [17, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.60, w 2.75: (i) depth 4 px, width 8 (x 188 to 195); (ii) 17 px [17, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.60, w 3.00: (i) depth 4 px, width 8 (x 188 to 195); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.80, w 2.25: (i) depth 4 px, width 7 (x 189 to 195); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.80, w 2.50: (i) depth 4 px, width 8 (x 188 to 195); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.80, w 2.75: (i) depth 4 px, width 8 (x 188 to 195); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   d 2.80, w 3.00: (i) depth 4 px, width 8 (x 188 to 195); (ii) 17 px [16, 17, 19]; (iii) [21, 20, 21, 20]; columns whose low changes 186 to 199, outside the notch's box 1
+   STEPS THAT READ (i), (ii), (iii) MET WITH NO CHANGED COLUMN OUTSIDE THE BOX: none

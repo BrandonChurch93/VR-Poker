@@ -1,0 +1,21 @@
+l5.out: NOT MET line 5, the notch between his two front upper teeth, film. A read by files and kept prints (B6011 (5c)). Written 7:35:29 PM MT, Dec 10. No build, no make, no draw. Words first: b6011/l5.words.txt (34e23864).
+Tool t2_notchpx.py (34e23864; the steps' threshold named on the command at aa1fc40a, pushed before the second run). Prints: notchpx.t050.out (threshold 0.50), notchpx.out (0.20, 0.25, 0.30).
+Read: the base's film 1b847a62 and mn1b's film bd328d32 (the draw teeth_upper), the kept record of the base's laugh still (laughPeakA62f at 26.3), the kept columns mn1b_cols.out.
+
+RED, as kept (mn1b_bars.out): on the base (ii) 20 px against 18 and (i) 2 px deep against 3 to 4. On mn1b, closed by name: (ii) 19 px (columns 18, 19, 19) against 18; (iv) 1 px outside the notch's box against 0.
+
+MEASURED:
+ 1. The knob's rule, from the two files: 16 points of teeth_upper differ, all up alone. Each front tooth's lowest ring holds 12 points; levels y -94.10 (his right) and -93.97 (his left), meeting sides x -0.10 and 0.12 (head-file mm).
+    The rule at d 2.05, w 2.0 gives mn1b's file back: at most 0.0000 mm apart over all 804 points.
+ 2. The laying at the laugh still's eye: 2.02 px a mm across, 1.70 px a mm up and down at the front edge.
+    My columns' lows beside the kept lows, 47 columns: at px middles (0.50) 36 agree on the base and 37 on mn1b; at the most, thresholds 0.20 to 0.30, 41 and 41.
+    On mn1b the row's lower edge stands at cut y 112.29, 113.17, 114.04 in the bar's columns 193, 194, 195; the kept lows there are 112, 113, 113.
+    For (ii) to read 18 the low at 194 or at 195 must be 112. At 194 the edge stands 0.17 px (0.10 mm) under the row's line.
+ 3. The steps (d 2.2 to 3.4 at w 2.0; w 2.25 to 3.25 at d 2.05; and both): printed, each with (i), (ii), (iii) and the changed columns.
+    THE CHECK FAILS: at mn1b's own numbers my reckoner reads (ii) 18 px at every threshold (columns 18, 18, 20 at 0.50; 18, 18, 19 at 0.20 and 0.25; 17, 18, 20 at 0.30) where the kept still reads 19 (18, 19, 19).
+    So the reckoner is 1 px off at the bar's own column, and the bar is missed by 1 px. It cannot rule (ii). Its lists of steps that read met are no finding and are named so here.
+ 4. (iv): mn1b's 1 px outside the box lies at x 186, one column left of the box (the px that differ span x 186 to 198; the box x 187 to 198). Files do not say where a step would put it.
+
+SO: no road of mine reckons (i), (ii), (iii) and (iv) met by files. The files say how near the miss is: 0.17 px at column 194. They cannot say which step crosses it without a draw.
+ The nearest step by the rule alone: d 2.40 at w 2.0 lifts the edge at 194 by about 0.3 px; the reckoner reads (i) 4 px deep there, the bar's ceiling. UNKNOWN on a still. Not made.
+The line stays closed by name (B5616 (5)) and NOT MET. No make without the lead's word.
