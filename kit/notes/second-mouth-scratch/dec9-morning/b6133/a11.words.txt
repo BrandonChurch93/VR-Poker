@@ -1,0 +1,8 @@
+a11, words and forecast before the read. Written 3:10:35 AM MT Dec 11, 2026 (clock read). List line 18, Q17, files alone: python3 -B a11.py. No draw, no make.
+WHY: q1.page.txt Q17 says that in the hold the skin's points stand within 1 px on the two films, yet the upper lip's seen edge stands 3 px apart at the ends,
+  so what stands before the skin differs. That was reasoned, not read. This reads it.
+WHAT IS READ: on both films, in the hold and the laugh, the places (4 a px) where the nearest thing to the eye is a part of the mouth while skin that faces
+  the eye lies behind it: how many, which part, how far before the skin in mm, at the picture's right 40 columns of the opening, its left 40 and between.
+  It is my own quick count for this one question. It is NOT the list's piece_before_skin count, by neither of its rules, and it is no bar.
+FORECAST, a guess: in the hold, at each end, the tip's film has 200 places or more than bcbbbe7c's, upper teeth and hollow for the most part. If the two
+  read within 50 places at each end, Q17 is wrong and is put right in the page and the next mail.
