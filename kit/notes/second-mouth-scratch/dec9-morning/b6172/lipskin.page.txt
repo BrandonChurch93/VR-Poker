@@ -1,0 +1,43 @@
+THE LIP'S SKIN OVER DONNIE'S UPPER TEETH, A PAGE FOR THE LEAD (B6188 (5)). Sent to no one else by me.
+Numbers only, from c102's kept print (one film draw, 5:11:38 to 5:22:37 AM MT Dec 11). Nothing made or drawn for this page.
+
+WHAT WAS DRAWN: bcbbbe7c, the page's film still of Donnie at his laugh's peak, close from his face's front; the head file the base
+ film /tmp/s113/base.film.glb (sha256 begins 1b847a62). Px are the still's own x and y.
+WHAT ROW 1 COUNTS: a px under Lum 70 as lit, right above the first px of a tooth column that is lit at Lum 90 or over. Bar 0.
+ It counts 33 px. 26 of them lie above the outline of the upper teeth. This page is about those 26.
+
+MEASURED (python3 /tmp/l99/c102shares3.py on the print; out in b6172/c102shares3.out)
+ 1 What the 26 px hold, of 16 samples a px: skin 16 of 16 at 23 px; skin 15, 14, 14 with upper teeth 1, 2, 2 at 3 px (x 898, 899,
+   900 at y 533). No hollow, gums, tongue or lower teeth at any of the 26. In all: skin 411 samples, upper teeth 5.
+ 2 Lum with the paint alone (no lamp): 145 to 160. Lum as lit: 40 to 70. The paint's green over red: 0.54 to 0.60.
+ 3 Px by px: x: y (Lum as lit, Lum with the paint alone), top down. The outline's top is y 535 at x 776 to 784 and y 534 at x 898 to
+   902; in each of these columns the outline's top px is lit at 90 or over.
+   the picture's left end, 19 px in 9 columns:
+     x 776: 532 (67, 153)  533 (59, 150)  534 (50, 145)
+     x 777: 532 (67, 153)  533 (59, 150)  534 (50, 146)
+     x 778: 532 (66, 153)  533 (60, 151)  534 (50, 146)
+     x 779: 532 (70, 153)  533 (60, 151)  534 (51, 147)
+     x 780: 533 (62, 151)  534 (51, 147)
+     x 781: 533 (66, 152)  534 (53, 147)
+     x 782: 534 (54, 147)
+     x 783: 534 (57, 148)
+     x 784: 534 (59, 150)
+   the picture's right end, 7 px in 4 columns:
+     x 898: 533 (66, 156)
+     x 899: 533 (54, 152)
+     x 900: 532 (63, 159)  533 (47, 151)
+     x 902: 531 (62, 160)  532 (44, 154)  533 (40, 153)
+   (x 779, y 532 prints 70 by rounding; the row counts it, so it stands under 70.)
+ 4 In every column the px nearest the teeth is the darkest: 50 to 59 at the left end, 40 to 66 at the right; the Lum as lit rises 4
+   to 18 a px going up, while the paint alone moves by 8 or less.
+ 5 The upper row's outline stands on x 774 to 905. The 13 columns lie within its first 11 and last 8 columns: x 776 to 784 and
+   x 898 to 902. No px of the 26 lies over the row's middle.
+ 6 The row's own print: 46 px under Lum 70 stand right above the outline's top over all its columns; row 1 counts 26 px above the outline
+   (those whose dark run touches a tooth px lit at 90 or over).
+
+NOT MEASURED, UNKNOWN
+ - which lamp, or which part of the head, keeps the light off these px. I read no lamp and no head file for this page.
+ - what the px read on Sal or Vince, or on Donnie from the seat's eye.
+ - what the copy holds at the same place by number: the bar of 0 is the test's, from the copy of F3.
+
+WHOSE: no paint of mine lies on these px (they hold the head's skin). The head and the lamps are not mine; I mend nothing here.

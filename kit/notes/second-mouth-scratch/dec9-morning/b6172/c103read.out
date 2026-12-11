@@ -1,0 +1,12 @@
+CHECK, seen first: flat white through the grade prints 238.9 219.2 219.2; CHECK HOLDS.
+[mouthpage SCRATCH c103] film the outline at two cuts of the flat white picture, no bar (the lights are Lum as lit): cut 127: 132 columns, x 774 to 905, 2379 px; left sixth 15.45 px tall, Lum 148.5; right sixth 16.55 px tall, Lum 125.9; middle third 20.55 px tall, Lum 179.5; outermost 8 in 100: left 14.64 px tall, Lum 135.3, right 16.45 px tall, Lum 113.4; end columns 11 and 16 px | cut 194: 132 columns, x 774 to 905, 2301 px; left sixth 15.14 px tall, Lum 150.3; right sixth 15.95 px tall, Lum 128.8; middle third 19.73 px tall, Lum 182.5; outermost 8 in 100: left 14.18 px tall, Lum 137.7, right 16.00 px tall, Lum 115.3; end columns 6 and 16 px
+the hold's line: 7 px. x,y | parts | lit | the nearest sum's miss; splits that give it; skin samples least to most; samples of the mouth's piece least to most; one such split | the next nearest sum's miss
+811,537 | 239 219 219 | 39 | miss 0.2; 1; skin 16 to 16; piece 0 to 0; skin 16 | next 1.6
+813,537 | 239 219 219 | 40 | miss 0.2; 1; skin 16 to 16; piece 0 to 0; skin 16 | next 1.6
+814,537 | 239 219 219 | 39 | miss 0.2; 1; skin 16 to 16; piece 0 to 0; skin 16 | next 1.6
+815,537 | 239 219 219 | 38 | miss 0.2; 1; skin 16 to 16; piece 0 to 0; skin 16 | next 1.6
+816,537 | 239 219 219 | 37 | miss 0.2; 1; skin 16 to 16; piece 0 to 0; skin 16 | next 1.6
+817,537 | 239 219 219 | 36 | miss 0.2; 1; skin 16 to 16; piece 0 to 0; skin 16 | next 1.6
+818,537 | 239 219 219 | 36 | miss 0.2; 1; skin 16 to 16; piece 0 to 0; skin 16 | next 1.6
+the hold's line: skin 16 of 16 at 7 of 7 px; at least one sample of the mouth's piece in every split at 0
+the corner boxes' px are not in this print (B6188 (3) names the line's px only)
