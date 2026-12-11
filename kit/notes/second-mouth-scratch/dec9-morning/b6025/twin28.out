@@ -1,0 +1,30 @@
+The twin's triangles, row 6714, and the two px the kept draws speak to. By files and kept records; no bar; no draw.
+Written at 9:34:26 PM MT Dec 10. Disk 3210 MB. Words and tool first: 75b76ffd. Nothing made, carried, placed or named. No bar moved.
+RED FIRST
+1. Line 4 stays NOT MET: dots 6, 1, 4, 2; near class 15 px and 7 px on the old base, 1 px on wr2 (445,362 at tick 71), on the swiftshader.
+2. wr2 was never drawn on Mesa's. So whether wr2's 1 near-class px shows there is UNKNOWN; lines 6 and 7 below are of the BASE's draws.
+3. The reads of the kept records below (lines 6, 7) were looked up after the tool's run, with no words before them. They are counts
+   from files already kept; I name them so.
+MEASURED (python3 -B t2_twin28.py, the old base's rough, samples y turned over):
+4. All 6 twin samples lie on the piece's triangles 11816 and 11817 (part 5), and both hold row 6714, the one point in which wr2
+   differs from the old base (b6025/cmp27.out). The skin drawn in their place: triangles 3772 and 3777.
+5. Those two triangles are the base's near class: the far-dots file's own log names 11816 and 11817 at 14 of its 15 px at tick 71
+   and at all 7 at tick 100 (/tmp/l17/far_read.rough.log). So on the base the twin sits where the piece truly stands before the skin:
+   there the swiftshader's read hides part of a patch that is truly there. wr2 moved point 6714 and has neither patch nor twin.
+MEASURED from the kept records and logs of the base's draws (/tmp/l17/far_keep, /tmp/l31/keep_soff, /tmp/l31/keep_mesa; mesa.log):
+6. 451,367 at tick 100, the px the turned read leaves out whole: in Mesa's list and in Mesa's near class (triangle 11817; Mesa's row
+   reads 8 px against the swiftshader's 7); not in the swiftshader's list at 5:19 PM nor tonight. So that px rests on two draws,
+   not on my laying alone.
+7. 445,362 at tick 71, one of the 7 px beside the dots and wr2's one near-class px: in the swiftshader's list both times and in its
+   near class (triangle 11811); NOT in Mesa's list (Mesa's row reads 14 px against the swiftshader's 15, the 14 the same px). With
+   the samples off it is in no list, on either GL.
+IN WORDS: on the base the two GLs' near-class rows differ by exactly these two px, one each way, and both are px where my laying
+ says the swiftshader's turned read and the true read part. wr2's last near-class px is the one Mesa's does not draw on the base.
+UNKNOWN: wr2 on Mesa's; a card's GL; the rest of the frame.
+THE PRINT
+      twin28: 453,372 sample 1: truly head 11817 (part 5; rows [6779, 6778, 6714]; holds row 6714: True); drawn head 3772 (part 0; rows [6508, 419, 6449]; holds row 6714: False)
+      twin28: 454,372 sample 1: truly head 11817 (part 5; rows [6779, 6778, 6714]; holds row 6714: True); drawn head 3777 (part 0; rows [6449, 419, 356]; holds row 6714: False)
+      twin28: 452,373 sample 3: truly head 11816 (part 5; rows [6780, 6779, 6714]; holds row 6714: True); drawn head 3772 (part 0; rows [6508, 419, 6449]; holds row 6714: False)
+      twin28: 451,367 sample 1: truly head 11817 (part 5; rows [6779, 6778, 6714]; holds row 6714: True); drawn head 3777 (part 0; rows [6449, 419, 356]; holds row 6714: False)
+      twin28: 451,368 sample 1: truly head 11816 (part 5; rows [6780, 6779, 6714]; holds row 6714: True); drawn head 3777 (part 0; rows [6449, 419, 356]; holds row 6714: False)
+      twin28: 451,368 sample 3: truly head 11816 (part 5; rows [6780, 6779, 6714]; holds row 6714: True); drawn head 3777 (part 0; rows [6449, 419, 356]; holds row 6714: False)
