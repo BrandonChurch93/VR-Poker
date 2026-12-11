@@ -1,0 +1,36 @@
+REST rough left: public/models/hands/left-hand.rough.glb; cloth meshes: "left_hand" skinned true 927 of 9636 points; 927 points; along the arm -3.18 to 520.00 mm
+REST rough left 40.00 mm: 91 points; half-width 46.82 mm; the ring's middle 2.48 mm from the line through the file's origin along the arm; across -45.29 to 45.09 mm; up and down -34.72 to 36.37 mm
+REST rough left 80.00 mm: 58 points; half-width 49.27 mm; the ring's middle 2.77 mm from the line through the file's origin along the arm; across -47.92 to 48.02 mm; up and down -33.80 to 31.60 mm
+REST rough left 120.00 mm: 29 points; half-width 48.27 mm; the ring's middle 3.95 mm from the line through the file's origin along the arm; across -46.22 to 47.78 mm; up and down -37.38 to 34.59 mm
+REST rough left 160.00 mm: 29 points; half-width 53.33 mm; the ring's middle 2.78 mm from the line through the file's origin along the arm; across -47.88 to 51.90 mm; up and down -38.87 to 34.66 mm
+REST rough left 200.00 mm: 29 points; half-width 53.57 mm; the ring's middle 2.44 mm from the line through the file's origin along the arm; across -48.24 to 53.40 mm; up and down -39.12 to 40.55 mm
+REST rough left 240.00 mm: 29 points; half-width 53.68 mm; the ring's middle 4.08 mm from the line through the file's origin along the arm; across -53.88 to 48.69 mm; up and down -47.73 to 38.74 mm
+REST rough left 280.00 mm: 58 points; half-width 64.12 mm; the ring's middle 3.66 mm from the line through the file's origin along the arm; across -57.96 to 63.79 mm; up and down -40.54 to 36.67 mm
+REST rough right: public/models/hands/right-hand.rough.glb; cloth meshes: "right_hand" skinned true 927 of 9429 points; 927 points; along the arm -2.40 to 520.00 mm
+REST rough right 40.00 mm: 96 points; half-width 46.35 mm; the ring's middle 3.36 mm from the line through the file's origin along the arm; across -45.66 to 45.05 mm; up and down -35.10 to 31.30 mm
+REST rough right 80.00 mm: 58 points; half-width 48.93 mm; the ring's middle 2.82 mm from the line through the file's origin along the arm; across -47.90 to 48.04 mm; up and down -33.86 to 31.55 mm
+REST rough right 120.00 mm: 29 points; half-width 47.90 mm; the ring's middle 3.86 mm from the line through the file's origin along the arm; across -46.24 to 47.76 mm; up and down -36.82 to 34.62 mm
+REST rough right 160.00 mm: 29 points; half-width 52.98 mm; the ring's middle 2.97 mm from the line through the file's origin along the arm; across -47.91 to 51.86 mm; up and down -39.67 to 34.64 mm
+REST rough right 200.00 mm: 29 points; half-width 53.16 mm; the ring's middle 2.52 mm from the line through the file's origin along the arm; across -48.22 to 53.39 mm; up and down -39.29 to 40.53 mm
+REST rough right 240.00 mm: 29 points; half-width 54.10 mm; the ring's middle 3.97 mm from the line through the file's origin along the arm; across -53.85 to 48.67 mm; up and down -47.07 to 38.76 mm
+REST rough right 280.00 mm: 58 points; half-width 63.70 mm; the ring's middle 3.60 mm from the line through the file's origin along the arm; across -57.94 to 63.74 mm; up and down -40.70 to 36.67 mm
+REST film left: public/models/hands/left-hand.film.glb; cloth meshes: "left_denim_cuff" skinned true 3932 of 3932 points; 3932 points; along the arm -3.04 to 520.00 mm
+REST film left 40.00 mm: 324 points; half-width 46.42 mm; the ring's middle 2.73 mm from the line through the file's origin along the arm; across -45.48 to 45.27 mm; up and down -35.03 to 36.37 mm
+REST film left 80.00 mm: 171 points; half-width 49.09 mm; the ring's middle 2.31 mm from the line through the file's origin along the arm; across -48.80 to 47.95 mm; up and down -33.76 to 31.47 mm
+REST film left 120.00 mm: 114 points; half-width 48.89 mm; the ring's middle 3.30 mm from the line through the file's origin along the arm; across -46.33 to 48.36 mm; up and down -38.01 to 35.11 mm
+REST film left 160.00 mm: 114 points; half-width 54.03 mm; the ring's middle 2.63 mm from the line through the file's origin along the arm; across -52.90 to 53.72 mm; up and down -38.63 to 34.55 mm
+REST film left 200.00 mm: 171 points; half-width 54.58 mm; the ring's middle 1.97 mm from the line through the file's origin along the arm; across -52.63 to 53.96 mm; up and down -41.67 to 40.58 mm
+REST film left 240.00 mm: 171 points; half-width 55.93 mm; the ring's middle 3.05 mm from the line through the file's origin along the arm; across -55.74 to 49.92 mm; up and down -47.93 to 42.72 mm
+REST film left 280.00 mm: 171 points; half-width 64.33 mm; the ring's middle 2.97 mm from the line through the file's origin along the arm; across -57.96 to 64.23 mm; up and down -40.77 to 36.67 mm
+REST film right: public/models/hands/right-hand.film.glb; cloth meshes: "right_denim_cuff" skinned true 3932 of 3932 points; 3932 points; along the arm -1.78 to 520.00 mm
+REST film right 40.00 mm: 342 points; half-width 46.58 mm; the ring's middle 2.20 mm from the line through the file's origin along the arm; across -45.48 to 45.27 mm; up and down -35.10 to 31.79 mm
+REST film right 80.00 mm: 171 points; half-width 48.90 mm; the ring's middle 2.31 mm from the line through the file's origin along the arm; across -48.80 to 47.97 mm; up and down -33.82 to 31.47 mm
+REST film right 120.00 mm: 114 points; half-width 48.72 mm; the ring's middle 3.24 mm from the line through the file's origin along the arm; across -46.32 to 48.35 mm; up and down -37.47 to 35.13 mm
+REST film right 160.00 mm: 114 points; half-width 53.86 mm; the ring's middle 2.81 mm from the line through the file's origin along the arm; across -52.88 to 53.71 mm; up and down -39.51 to 34.54 mm
+REST film right 200.00 mm: 171 points; half-width 54.39 mm; the ring's middle 1.98 mm from the line through the file's origin along the arm; across -52.62 to 53.97 mm; up and down -42.25 to 40.60 mm
+REST film right 240.00 mm: 171 points; half-width 56.16 mm; the ring's middle 2.95 mm from the line through the file's origin along the arm; across -55.76 to 49.91 mm; up and down -47.70 to 42.71 mm
+REST film right 280.00 mm: 171 points; half-width 64.15 mm; the ring's middle 2.95 mm from the line through the file's origin along the arm; across -57.97 to 64.24 mm; up and down -40.93 to 36.67 mm
+REST TOTAL: the largest half-width, film to 200 mm: 54.58 mm
+REST TOTAL: the largest half-width, film to 280 mm: 64.33 mm
+REST TOTAL: the largest half-width, rough to 200 mm: 53.57 mm
+REST TOTAL: the largest half-width, rough to 280 mm: 64.12 mm
