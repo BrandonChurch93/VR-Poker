@@ -1,0 +1,6 @@
+c112q2.words.txt -- words and forecast before the run of c112q2.sh. Written 12:12:55 PM MT Dec 11 (clock read). c112q.sh's reads again where its limits left them unshown. At rest; no draw, no fetch, no line changed; lights.ts from my /tmp copy only.
+WHAT I HAD READ BEFORE THESE WORDS: c112q.out. It shows: my page test imports no src file (it opens a served page in a browser and reads it), and no line of it names a shadow, so Q1 MISSED by its letter and Q2 falls to its second sentence; the light file's copy holds 94 lines naming a shadow of which my tool printed 16, none of them a cast (Q3 not shown: a miss of the tool's limit, the second of this kind today); one commit, 708fd2123 of Dec 9 8:23 PM, changes a line naming normalsUp (Q4's count held, its date MISSED).
+FORECAST:
+R1. The page my test opens is named in a goto line of the test and stands under src/world or src/scenes.
+R2. The light file's copy sets castShadow on each man's top lamp and gives the shadow a map size and a bias.
+R3. My clone is not shallow, more than 20 commits touch the fit file up to bcbbbe7c, and 708fd2123 adds the normalsUp block whole (it brought the file onto this line of the branch), so the key's earlier history is not seen from here by this read.

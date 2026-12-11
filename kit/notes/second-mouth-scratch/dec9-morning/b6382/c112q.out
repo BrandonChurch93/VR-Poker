@@ -1,0 +1,32 @@
+== (a1) mp.base.ts: import lines
+151:import { describe, expect, it } from "vitest";
+152:import { spawn } from "node:child_process";
+153:import { createRequire } from "node:module";
+154:import fs from "node:fs";
+155:import path from "node:path";
+157:import { freePort } from "../tools/lib/page.mjs";
+== (a1) mp.base.ts: lines naming a shadow, a loader, the lights, the capture (0 lines name a shadow)
+330:      // the page's own src/world/lights.ts is served with one line added that names the scene's root on window
+331:      await page.route("**/src/world/lights.ts*", async (route: { fetch: () => Promise<{ text: () => Promise<string> }>; fulfill: (opts: unknown) => Promise<void> }) => {
+954:      await page.route("**/src/world/lights.ts*", async (route: { fetch: () => Promise<{ text: () => Promise<string> }>; fulfill: (opts: unknown) => Promise<void> }) => {
+== (a2) lights.base.ts: lines naming a shadow (94 lines)
+2:// things): the lamp as a spot with a shadow, the men's light rig (two non-shadow spots per seat anchored at rest
+42:  readonly shadowHi: number;
+43:  readonly shadowLo: number;
+124:/** B1570 (5) / B1615 (5): lamp-scaled warm indirect fill on Donnie's shadowed upper neck (donnie_clay_skin). */
+134:    shadowHi: 0.30,
+135:    shadowLo: 0.02,
+149:    shadowHi: 0.36,
+150:    shadowLo: 0.02,
+163:    shadowHi: 0.24,
+164:    shadowLo: 0.015,
+177:  /** Lamp-scaled indirect shadow bounce `[r, g, b]` when directDiffuse is low (zero at lamp=0). */
+178:  readonly shadowBounce: readonly [number, number, number];
+179:  readonly shadowLo: number;
+180:  readonly shadowHi: number;
+197:    shadowBounce: [0.52, 0.72, 1.15],
+198:    shadowLo: 0.01,
+== (b) commits up to bcbbbe7c that change a line naming normalsUp in pipeline/mouth/fit/donnie.json
+708fd2123 Dec 09 20:23 NOT TO LAY: Donnie's head pair of 47ee8bdd before the mouth
+rc 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
