@@ -1,0 +1,75 @@
+HEAD 1a91aa96c63eb245c29101c11b2388ab61195f72 changes: 0
+START 4:19:22 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > film: deal, gather, pull in the pot, push the pot all yield <= 60 mm/tick and 0 left-early from the clips' own keys
+MEASURED Sal HandSteps [deal v0 #0]: touchDist=24.2mm longest=48.5mm dur=1.47s gap=5.00s overrun=0.00s
+MEASURED Sal HandSteps [deal v1 #10]: touchDist=24.2mm longest=48.5mm dur=2.60s gap=5.00s overrun=0.00s
+MEASURED Sal HandSteps [deal v2 #19]: touchDist=24.2mm longest=48.3mm dur=2.08s gap=5.00s overrun=0.00s
+MEASURED Sal HandSteps [deal the draw v0 #2/3]: touchDist=24.2mm longest=46.7mm dur=2.38s gap=3.50s overrun=0.00s
+MEASURED Sal HandSteps [dealer draws v0 #1/2]: touchDist=24.2mm longest=45.9mm dur=1.70s gap=3.50s overrun=0.00s
+MEASURED Sal HandSteps [gather v0 #0/20]: touchDist=145.1mm longest=45.6mm dur=1.20s gap=2.00s overrun=0.00s
+MEASURED Sal HandSteps [pull in the pot v0]: touchDist=213.2mm longest=47.2mm dur=1.20s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [pull in the pot v1]: touchDist=192.8mm longest=43.9mm dur=1.03s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [pull in the pot v2]: touchDist=213.2mm longest=47.2mm dur=1.13s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [push the pot v0]: touchDist=219.2mm longest=48.0mm dur=1.30s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [slide stacks back v0]: touchDist=219.2mm longest=48.0mm dur=1.30s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [take stacks back v0]: touchDist=213.2mm longest=47.2mm dur=1.20s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [ante v0]: touchDist=91.0mm longest=44.9mm dur=1.08s gap=0.50s overrun=+0.58s
+MEASURED Sal HandSteps [ante v1]: touchDist=91.0mm longest=46.0mm dur=1.38s gap=0.50s overrun=+0.88s
+MEASURED Sal HandSteps [ante v2]: touchDist=91.0mm longest=44.9mm dur=1.02s gap=0.50s overrun=+0.52s
+MEASURED Sal HandSteps [bet v0]: touchDist=91.0mm longest=44.9mm dur=1.08s gap=1.00s overrun=+0.08s
+MEASURED Sal HandSteps [bet match-keys v0]: touchDist=91.0mm longest=44.9mm dur=1.08s gap=1.50s overrun=0.00s
+MEASURED Sal HandSteps [call v0]: touchDist=91.0mm longest=46.1mm dur=0.98s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [call v1]: touchDist=91.6mm longest=54.6mm dur=1.12s gap=1.00s overrun=+0.12s
+MEASURED Sal HandSteps [call v2]: touchDist=91.0mm longest=46.0mm dur=1.18s gap=1.00s overrun=+0.18s
+MEASURED Sal HandSteps [raise v0]: touchDist=91.0mm longest=45.0mm dur=1.05s gap=1.00s overrun=+0.05s
+MEASURED Sal HandSteps [raise v1]: touchDist=91.0mm longest=46.1mm dur=0.98s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [raise v2]: touchDist=91.0mm longest=46.0mm dur=1.18s gap=1.00s overrun=+0.18s
+MEASURED Sal HandSteps [fold v0]: touchDist=412.5mm longest=43.4mm dur=1.08s gap=1.00s overrun=+0.08s
+MEASURED Sal HandSteps [fold v1]: touchDist=412.5mm longest=41.2mm dur=0.87s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [fold v2]: touchDist=412.5mm longest=41.2mm dur=0.87s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [top_up v0]: touchDist=18.6mm longest=52.7mm dur=0.93s gap=1.00s overrun=0.00s
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole film seed 2): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=26.7mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole film seed 5): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=28.8mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole film seed 9): moves=30, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=29.1mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole rough seed 2): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=26.7mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole rough seed 5): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=28.8mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole rough seed 9): moves=30, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=29.1mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60
+MEASURED Sal play moves (hand.whole film seeds 2,5,9): moves=8 (ante=3, call=3, raise=2), noSteps=0, leftEarly=0, over60=0, longest=54.6mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60
+MEASURED Sal play moves (hand.whole rough seeds 2,5,9): moves=8 (ante=3, call=3, raise=2), noSteps=0, leftEarly=0, over60=0, longest=54.6mm
+
+ ✓ |nights| tests/scene.sal.handsteps.test.ts (10 tests) 73712ms
+     ✓ hand.whole film seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  7771ms
+     ✓ hand.whole film seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  6816ms
+     ✓ hand.whole film seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  6148ms
+     ✓ hand.whole rough seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  6004ms
+     ✓ hand.whole rough seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  6445ms
+     ✓ hand.whole rough seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  5762ms
+     ✓ hand.whole film seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60  16930ms
+     ✓ hand.whole rough seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60  16897ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  11:19:23
+   Duration  76.38s (transform 1.95s, setup 0ms, import 2.49s, tests 73.71s, environment 0ms)
+
+EXIT 0 END 4:20:39 AM status 0 disk 2320 MB
+Headset: UNKNOWN

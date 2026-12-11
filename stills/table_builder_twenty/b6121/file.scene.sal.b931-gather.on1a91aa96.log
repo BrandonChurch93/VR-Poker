@@ -1,0 +1,36 @@
+HEAD 1a91aa96c63eb245c29101c11b2388ab61195f72 changes: 0
+START 4:18:43 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole film seed 2: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (film, seed 2): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.4mm | seed 2: pot=9099 hand_ended=9219 (+120) sal="gather the cards" [9220..9328] moves=27 | its own night; the rough man's giver asked beside: 125 moves, 0 answered otherwise
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole film seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (film, seed 5): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.4mm | seed 5: pot=11943 hand_ended=12063 (+120) sal="gather the cards" [12064..12172] moves=27 | its own night; the rough man's giver asked beside: 105 moves, 0 answered otherwise
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole film seed 9: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (film, seed 9): moves=30, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.3mm | seed 9: pot=10419 hand_ended=10539 (+120) sal="gather the cards" [10540..10648] moves=30 | its own night; the rough man's giver asked beside: 115 moves, 0 answered otherwise
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole rough seed 2: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (rough, seed 2): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.4mm | seed 2: pot=9099 hand_ended=9219 (+120) sal="gather the cards" [9220..9328] moves=27 | the film row's night (read once): the rough man's giver answered all 125 moves asked in it as the film man's did
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole rough seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (rough, seed 5): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.4mm | seed 5: pot=11943 hand_ended=12063 (+120) sal="gather the cards" [12064..12172] moves=27 | its own night, always (B4379 (1)); the film man's giver asked beside: 105 moves, 0 answered otherwise | OWN NIGHT: moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.431748mm, seed 5: pot=11943 hand_ended=12063 (+120) sal="gather the cards" [12064..12172] moves=27 | BY THE REASONING (the film row's night, 105 moves asked, 0 answered otherwise): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.431748mm, seed 5: pot=11943 hand_ended=12063 (+120) sal="gather the cards" [12064..12172] moves=27
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole rough seed 9: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (rough, seed 9): moves=30, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.3mm | seed 9: pot=10419 hand_ended=10539 (+120) sal="gather the cards" [10540..10648] moves=30 | the film row's night (read once): the rough man's giver answered all 115 moves asked in it as the film man's did
+
+ ✓ |nights| tests/scene.sal.b931-gather.test.ts (6 tests) 35442ms
+     ✓ hand.whole film seed 2: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)  7817ms
+     ✓ hand.whole film seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)  10014ms
+     ✓ hand.whole film seed 9: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)  7314ms
+     ✓ hand.whole rough seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)  9281ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  11:18:44
+   Duration  38.02s (transform 1.87s, setup 0ms, import 2.40s, tests 35.44s, environment 0ms)
+
+EXIT 0 END 4:19:22 AM status 0 disk 2320 MB
+Headset: UNKNOWN

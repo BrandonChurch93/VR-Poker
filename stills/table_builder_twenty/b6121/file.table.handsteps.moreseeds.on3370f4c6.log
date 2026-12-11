@@ -1,0 +1,30 @@
+HEAD 3370f4c608e1ed7eefe05b9f2c136648312ce02b changes: 0
+START 4:32:45 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 10: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 10, made-up giver): 49 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":32,"Donnie bet stack":3,"Vince call stack":1,"Sal call stack":1,"Donnie discard card":3,"Vince discard card":3,"Sal discard card":3}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 50.0 mm: card.21, Donnie discard, tick 5876, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 11: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 11, made-up giver): 90 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Donnie bet stack":3,"Vince call stack":8,"Sal raise stack":6,"Donnie call stack":1,"Donnie discard card":3,"Vince discard card":3,"Sal discard card":1,"Donnie raise stack":4,"Sal call stack":2,"Sal pot stack":29}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 50.0 mm: card.19, Donnie discard, tick 6508, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 15: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 15, made-up giver): 84 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Sal bet stack":1,"Donnie call stack":1,"Vince fold card":5,"Donnie discard card":3,"Sal discard card":1,"Donnie bet stack":2,"Sal fold card":5,"Donnie pot stack":9,"Sal gather card":27}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 59.1 mm: card.33, Sal gather, tick 8699, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, seed 21, a row of its own beside the standing list (B6033, 6) > seed 21: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 21, made-up giver): 52 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Donnie bet stack":3,"Vince call stack":4,"Sal raise stack":2,"Donnie call stack":1,"Donnie discard card":3,"Vince discard card":3,"Sal discard card":1,"Sal fold card":5}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 50.0 mm: card.4, Donnie discard, tick 7220, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+ ✓ |unit| tests/table.handsteps.moreseeds.test.ts (4 tests) 21727ms
+     ✓ seed 10: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  7607ms
+     ✓ seed 11: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  4463ms
+     ✓ seed 15: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  5656ms
+     ✓ seed 21: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  4000ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  11:32:46
+   Duration  23.98s (transform 1.65s, setup 0ms, import 2.09s, tests 21.73s, environment 0ms)
+
+EXIT 0 END 4:33:10 AM status 0 disk 2319 MB
+Headset: UNKNOWN

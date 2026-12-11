@@ -1,0 +1,19 @@
+HEAD 1a91aa96c63eb245c29101c11b2388ab61195f72 changes: 0
+START 4:17:57 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+ ✓ |nights| tests/scene.sal.b720-hand-rule.test.ts (5 tests) 42594ms
+     ✓ hand.whole seed 2: 0 touch > cutAt, 0 discard noSteps, 0 unhanded/over-60mm ticks  9758ms
+     ✓ hand.whole seed 5: 0 touch > cutAt, 0 discard noSteps, 0 unhanded/over-60mm ticks  10077ms
+     ✓ hand.whole seed 9: 0 touch > cutAt, 0 discard noSteps, 0 unhanded/over-60mm ticks  8064ms
+     ✓ night.first seed 2 (ticks 0..34,999): 0 touch > cutAt, 0 discard noSteps, 0 unhanded/over-60mm ticks  7014ms
+     ✓ night.first seed 2 (ticks 35,000..nightOver): 0 touch > cutAt, 0 discard noSteps, 0 unhanded/over-60mm ticks  7236ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  11:17:57
+   Duration  45.20s (transform 1.92s, setup 0ms, import 2.44s, tests 42.59s, environment 0ms)
+
+EXIT 0 END 4:18:43 AM status 0 disk 2320 MB
+Headset: UNKNOWN

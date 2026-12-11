@@ -1,0 +1,41 @@
+HEAD 1a91aa96c63eb245c29101c11b2388ab61195f72 changes: 0
+START 4:14:00 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/men.followhand.test.ts > the follow, fourth form: after its last let go the wrist goes on at once in equal drawn steps (B5372 (4)) > the read is made: night.first seed 2, rough, the list read, Vince's ante since tick 3,540 drawn to tick 3,604
+MEASURED rough, night.first seed 2, the list read; tick 3604; Vince ante since 3540, clip vince.action.push-a-bet.3, the let go 3576; the wrist's 6 drawn steps after it: 7.166, 7.166, 7.166, 7.166, 7.166, 7.166 mm (sum 42.996); the step onto the let go's 55.730 mm; the step after the 6th 0.000 mm
+
+stdout | tests/men.followhand.test.ts > the follow, fourth form: after its last let go the wrist goes on at once in equal drawn steps (B5372 (4)) > L4: the form's own arithmetic by clip and grab reads as the forecast (n, the one step within 0.01 mm), with no step under the floor of its own pose
+MEASURED the form by clip and grab:
+ vince.action.call.1 grab 0: n 4, steps 6.141, 6.141, 6.141, 6.141 mm (without the form 0.000, 2.843, 8.182, 13.541), ahead 6.141, 9.439, 7.400, 0.000, under the floor 0.000
+ vince.action.call.2 grab 0: n 4, steps 10.977, 10.977, 10.977, 10.977 mm (without the form 2.843, 8.182, 13.541, 19.348), ahead 8.135, 10.930, 8.371, 0.000, under the floor 0.000
+ vince.action.call.3 grab 0: n 4, steps 6.141, 6.141, 6.141, 6.141 mm (without the form 0.000, 2.843, 8.182, 13.541), ahead 6.141, 9.439, 7.400, 0.000, under the floor 0.000
+ vince.action.push-a-bet.1 grab 0: n 4, steps 6.141, 6.141, 6.141, 6.141 mm (without the form 0.000, 2.843, 8.182, 13.541), ahead 6.141, 9.439, 7.400, 0.000, under the floor 0.000
+ vince.action.push-a-bet.2 grab 0: n 4, steps 10.977, 10.977, 10.977, 10.977 mm (without the form 2.843, 8.182, 13.541, 19.348), ahead 8.135, 10.930, 8.371, 0.000, under the floor 0.000
+ vince.action.push-a-bet.3 grab 0: n 6, steps 7.166, 7.166, 7.166, 7.166, 7.166, 7.166 mm (without the form 0.000, 0.000, 6.839, 12.592, 16.000, 7.922), ahead 7.166, 13.788, 14.652, 9.589, 0.756, 0.000, under the floor 0.000
+ vince.action.push-a-bet.3 grab 1: n 4, steps 10.977, 10.977, 10.977, 10.977 mm (without the form 2.843, 8.182, 13.541, 19.348), ahead 8.135, 10.930, 8.371, 0.000, under the floor 0.000
+ vince.action.raise.1 grab 0: n 6, steps 5.845, 5.845, 5.845, 5.845, 5.845, 5.845 mm (without the form 0.000, 0.000, 0.000, 6.839, 12.592, 16.000), ahead 5.845, 11.341, 16.966, 16.326, 10.156, 0.000, under the floor 0.000
+ vince.action.raise.1 grab 1: n 4, steps 6.141, 6.141, 6.141, 6.141 mm (without the form 0.000, 2.843, 8.182, 13.541), ahead 6.141, 9.439, 7.400, 0.000, under the floor 0.000
+ vince.action.raise.2 grab 0: n 4, steps 6.141, 6.141, 6.141, 6.141 mm (without the form 0.000, 2.843, 8.182, 13.541), ahead 6.141, 9.439, 7.400, 0.000, under the floor 0.000
+ vince.action.raise.3 grab 0: n 4, steps 6.141, 6.141, 6.141, 6.141 mm (without the form 0.000, 2.843, 8.182, 13.541), ahead 6.141, 9.439, 7.400, 0.000, under the floor 0.000
+ donnie.action.call.1 grab 0: n 3, steps 3.596, 3.596, 3.596 mm (without the form 0.000, 5.417, 5.374), ahead 3.596, 1.778, 0.000, under the floor 0.000
+ donnie.action.call.2 grab 0: nothing
+ donnie.action.call.3 grab 0: n 4, steps 2.698, 2.698, 2.698, 2.698 mm (without the form 0.000, 0.000, 5.417, 5.374), ahead 2.698, 5.395, 2.676, 0.000, under the floor 0.000
+ donnie.action.push-a-bet.1 grab 0: n 4, steps 2.698, 2.698, 2.698, 2.698 mm (without the form 0.000, 0.000, 5.417, 5.374), ahead 2.698, 5.395, 2.676, 0.000, under the floor 0.000
+ donnie.action.push-a-bet.2 grab 0: n 4, steps 2.698, 2.698, 2.698, 2.698 mm (without the form 0.000, 0.000, 5.417, 5.374), ahead 2.698, 5.395, 2.676, 0.000, under the floor 0.000
+ donnie.action.push-a-bet.3 grab 0: nothing
+ donnie.action.raise.1 grab 0: nothing
+ donnie.action.raise.2 grab 0: n 4, steps 4.888, 4.888, 4.888, 4.888 mm (without the form 3.658, 6.971, 3.861, 5.417), ahead 1.231, 0.851, 0.529, 0.000, under the floor 0.000
+ donnie.action.raise.3 grab 0: n 4, steps 1.796, 1.796, 1.796, 1.796 mm (without the form 0.000, 0.000, 0.000, 7.184), ahead 1.796, 3.592, 5.388, 0.000, under the floor 0.000
+
+ ✓ |unit| tests/men.followhand.test.ts (5 tests) 3104ms
+     ✓ the read is made: night.first seed 2, rough, the list read, Vince's ante since tick 3,540 drawn to tick 3,604  3097ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  11:14:01
+   Duration  5.78s (transform 1.95s, setup 0ms, import 2.51s, tests 3.10s, environment 0ms)
+
+EXIT 0 END 4:14:06 AM status 0 disk 2320 MB
+Headset: UNKNOWN
