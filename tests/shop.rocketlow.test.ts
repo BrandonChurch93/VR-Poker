@@ -18,7 +18,13 @@
 // table's top"): the table's top is the table's own word (groundAt), the rocket's solid is the rod along its
 // middle line less its half thickness, and 1e-6 m is given for the sums alone. No new number is in the bar.
 //
-// The row is a fault's row, written to be seen failing first (the standing ruling).
+// THE SAME FAULT AT THE FLIGHT'S OTHER END (found Dec 10 by more scratch nights). The path comes down to the floor
+// ROCKET_FLIGHT.runM along the floor from where it started (src/shop/rocket.ts). Started above the top and far
+// enough behind the seat, that place is under the table: the rocket comes down through the top in its last ticks.
+// The second row is that start, the left wrist led to BEHIND. A rule that only asks where the launch starts does
+// not turn it.
+//
+// Both rows are fault's rows, written to be seen failing first (the standing ruling).
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -31,6 +37,8 @@ import { rocketPoseAt, shopRocketOf } from "../src/shop/rocket";
 
 /** Where the left wrist, with the lit lighter, is led: beside the seat, under the table's top. A place of the night's script, not a bar. */
 const LOW: Vec3 = [0.4, 0.3, 0.9];
+/** Where it is led for the second row: above the table's top, behind the seat (the seat's middle is at z 0.898). A place of the night's script, not a bar. */
+const BEHIND: Vec3 = [0.1, 0.95, 1.6];
 
 const xyz = (p: readonly number[]): string => `(${p.map((v) => v.toFixed(3)).join(", ")})`;
 type Q4 = readonly [number, number, number, number];
@@ -64,7 +72,7 @@ interface LowLaunch {
   least: { m: number; tick: number; on: string };
 }
 
-const play = (): LowLaunch => {
+const play = (led: Vec3): LowLaunch => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   const world: World = night.engine.world;
   const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
@@ -111,11 +119,11 @@ const play = (): LowLaunch => {
   // The lighter flicked where the hand is.
   leads.push({ side: "left", from: n, ticks: 2, hold: 60, to: [...world.hands.left.wrist.p] as Vec3, work: true });
   night.engine.step(80);
-  // Both wrists led low by the same move, the left to LOW, and held there.
+  // Both wrists led by the same move, the left to `led`, and held there.
   const lw = world.hands.left.wrist.p;
   const rw = world.hands.right.wrist.p;
-  const d: Vec3 = [LOW[0] - lw[0], LOW[1] - lw[1], LOW[2] - lw[2]];
-  leads.push({ side: "left", from: n, ticks: 60, hold: 400, to: [...LOW] as Vec3, work: false });
+  const d: Vec3 = [led[0] - lw[0], led[1] - lw[1], led[2] - lw[2]];
+  leads.push({ side: "left", from: n, ticks: 60, hold: 400, to: [...led] as Vec3, work: false });
   leads.push({ side: "right", from: n, ticks: 60, hold: 400, to: [rw[0] + d[0], rw[1] + d[1], rw[2] + d[2]], work: false });
   night.engine.step(100);
   const got: LowLaunch = {
@@ -177,18 +185,29 @@ const play = (): LowLaunch => {
   return got;
 };
 
+/** The one ask of both rows: the launch is heard where the hands were led, and its flight is never under the table's top. */
+const asked = (led: Vec3): void => {
+  const g = play(led);
+  const top = groundAt(g.from[0], g.from[2]);
+  const told = `with the left wrist led to ${xyz(led)}: lit ${g.lit}, the lighter at ${xyz(g.lighterAt)}, the rocket ${g.rocket} at ${xyz(g.rocketAt)}; the shop heard ${g.heard.join(", ") || "nothing"}; the shop first says a launched rocket with the world at tick ${g.saidAt}: the thing ${g.thing || "none"}, since ${g.since}, until ${g.until}, from ${xyz(g.from)} (the top there: ${top.name} at ${top.y.toFixed(3)} m), the right hand holding ${g.held ?? "nothing"}; ticks of the flight read: ${g.read}; ticks with a point of the solid that is over the felt or the rail under the top: ${g.under.length}${g.under.length ? ` (ticks ${g.under[0]} to ${g.under[g.under.length - 1]})` : ""}; the lowest ${g.least.tick < 0 ? "none over the table" : `${(g.least.m * 1000).toFixed(1)} mm on tick ${g.least.tick} over the ${g.least.on}`}`;
+  console.log(`MEASURED ${told}`);
+  // The launch is heard there and the shop names the held thing: without a launch the row fails, it does not pass empty.
+  expect(g.heard.filter((e) => e === "use.bottle_rocket.launch"), told).toEqual(["use.bottle_rocket.launch"]);
+  expect(g.thing, told).toBe(g.rocket);
+  expect(g.read, told).toBeGreaterThan(0);
+  // The rocket comes over the table in its flight: a flight that never does would pass empty.
+  expect(g.least.tick, told).toBeGreaterThanOrEqual(0);
+  expect(g.under, told).toEqual([]);
+};
+
 describe("a bottle rocket held to the lit lighter with both hands beside the seat under the table's top", () => {
   it("a rocket launched from the hand held beside the seat under the table's top: from the launch to the flight's end no point of the rocket's solid that is over the felt or the rail is under that top", () => {
-    const g = play();
-    const top = groundAt(g.from[0], g.from[2]);
-    const told = `with the left wrist led to ${xyz(LOW)}: lit ${g.lit}, the lighter at ${xyz(g.lighterAt)}, the rocket ${g.rocket} at ${xyz(g.rocketAt)}; the shop heard ${g.heard.join(", ") || "nothing"}; the shop first says a launched rocket with the world at tick ${g.saidAt}: the thing ${g.thing || "none"}, since ${g.since}, until ${g.until}, from ${xyz(g.from)} (the top there: ${top.name} at ${top.y.toFixed(3)} m), the right hand holding ${g.held ?? "nothing"}; ticks of the flight read: ${g.read}; ticks with a point of the solid that is over the felt or the rail under the top: ${g.under.length}${g.under.length ? ` (ticks ${g.under[0]} to ${g.under[g.under.length - 1]})` : ""}; the lowest ${g.least.tick < 0 ? "none over the table" : `${(g.least.m * 1000).toFixed(1)} mm on tick ${g.least.tick} over the ${g.least.on}`}`;
-    console.log(`MEASURED ${told}`);
-    // The launch is heard there and the shop names the held thing: without a launch the row fails, it does not pass empty.
-    expect(g.heard.filter((e) => e === "use.bottle_rocket.launch"), told).toEqual(["use.bottle_rocket.launch"]);
-    expect(g.thing, told).toBe(g.rocket);
-    expect(g.read, told).toBeGreaterThan(0);
-    // The rocket comes over the table in its flight: a flight that never does would pass empty.
-    expect(g.least.tick, told).toBeGreaterThanOrEqual(0);
-    expect(g.under, told).toEqual([]);
+    asked(LOW);
+  });
+});
+
+describe("a bottle rocket held to the lit lighter with both hands above the table's top behind the seat", () => {
+  it("a rocket launched from the hand held above the table's top behind the seat: from the launch to the flight's end no point of the rocket's solid that is over the felt or the rail is under that top", () => {
+    asked(BEHIND);
   });
 });
