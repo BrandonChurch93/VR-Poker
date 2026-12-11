@@ -1,0 +1,26 @@
+# topup2.py <log> <Man> [ticks...]: per stack of <Man>: first drawn, first and last moves, largest step, least nearer hold while it moves, stamp, giver's steps; then the man's R hold's place on the ticks named.
+import re, sys
+P = {}; H = {}; HOLD = {}
+man = sys.argv[2]
+for l in open(sys.argv[1], errors="replace"):
+    m = re.match(r"ZZP (\S+) tick (\d+): step ([\d.]+|NaN) mm; drawn (\([^)]*\)|none)[^;]*; world [^;]*; onmove (\S+).*?stamp \S+ (\S+) first (\S+) known (\S+) since (\S+) action (.*?) alone (\S+) cut (\S+) ", l)
+    if m and m[1].split(".")[1] == man: P.setdefault(m[1], []).append((int(m[2]), float(m[3]), m[4], m[5], m[7], m[8], m[10], m[12])); continue
+    m = re.match(r"ZZH (\S+) tick (\d+): (\S+) \"(.*?)\"\.\d+ since (\d+) until (\d+); the drawn thing to his R hold (\S+) mm, to his L hold (\S+) mm; R hold \((.*?)\) L hold \((.*?)\); .*giver's steps (.*)$", l)
+    if m and m[3] == man:
+        H.setdefault(m[1], {})[int(m[2])] = (m[7], m[8], m[11].strip())
+        HOLD[int(m[2])] = (m[4], int(m[5]), int(m[6]), [float(x) for x in m[9].split(",")], [float(x) for x in m[10].split(",")])
+key = lambda s: int(s.rsplit(".", 1)[1])
+for c in sorted(P, key=key):
+    rows = P[c]
+    drawn = next((t for t in sorted(H.get(c, {})) if H[c][t][0] != "not"), None)
+    moves = [t for t, s, *_ in rows if s == s and s > 0.05]
+    g = sorted({v[2] for v in H.get(c, {}).values()})
+    st = sorted({(a, fi, kn, cu) for _, _, _, _, fi, kn, a, cu in rows if kn != "undefined"})
+    parts = []
+    for t, s, d, part, *_ in rows:
+        if not parts or parts[-1][1] != part: parts.append((t, part))
+    holds = [(min(float(H[c][t][0]), float(H[c][t][1])), t) for t in moves if t in H.get(c, {}) and H[c][t][0] != "not"]
+    big = max((s, t) for t, s, *_ in rows if s == s)
+    print(f"{c}: first drawn {drawn}; moves {moves[0] if moves else None} to {moves[-1] if moves else None}; largest step {big[0]:.1f} mm at {big[1]}; nearer hold while moving, least {min(holds)[0] if holds else 'none'} mm at {min(holds)[1] if holds else '-'}; stamp (action, first, written, cut) {st}; giver {g}; parts {parts[:6]}")
+for t in map(int, sys.argv[3:]):
+    if t in HOLD: a, s, u, R, L = HOLD[t]; print(f"tick {t}: {man} \"{a}\" since {s} until {u}; R hold ({R[0]:.1f}, {R[1]:.1f}, {R[2]:.1f}) L hold ({L[0]:.1f}, {L[1]:.1f}, {L[2]:.1f})")

@@ -1,0 +1,10 @@
+#!/bin/bash
+# men.sh <seed> <ids> <windows> <last tick>: top-ups as drawn (night.first, silent lengths) on a detached checkout of 0743e0b4.
+cd /home/user/wt || exit 1
+[ "$(git status --short | wc -l)" = 0 ] || exit 1
+[ "$(df -m /home/user | tail -1 | awk '{print $4}')" -gt 700 ] || exit 1
+git checkout -q --detach 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 || exit 1
+D=/dev/shm/b6588; f=$D/zz_topupmen.seed$1.on0743e0b4.log
+cp /tmp/b6574/zz_topupmen.test.ts tests/zz_topupmen.test.ts
+{ echo "commit $(git rev-parse HEAD), a probe, night.first, the sound's list not read; seed $1 windows $3; START $(TZ=America/Denver date '+%-I:%M:%S %p')"; ZZ_PRESET=night.first ZZ_SEED=$1 ZZ_ID=$2 ZZ_WIN=$3 ZZ_FROM=0 ZZ_TO=$4 NO_COLOR=1 npx vitest run --project unit --project nights tests/zz_topupmen.test.ts 2>&1; echo "EXIT $? END $(TZ=America/Denver date '+%-I:%M:%S %p')"; } > $f 2>&1
+rm tests/zz_topupmen.test.ts; echo "after: status $(git status --short | wc -l)" >> $f

@@ -1,0 +1,25 @@
+# lookcast.py <seed>: his cut ticks where the look begins on the cut (from his roads out print) met with my look lines.
+import re, sys
+seed = sys.argv[1]
+his = {}
+for l in open(f"/tmp/b6574/t21/b6561.3.roads.seed{seed}.line.ab14c7dc.out.txt"):
+    m = re.match(r"ZZR CUT (\d+) .*?look begins on the cut \((.*?) since (\d+) before\)", l)
+    if m: his[int(m[1])] = (m[2], int(m[3]))
+    m = re.match(r"ZZR ALL seed \d+, (\d+) ticks, (\d+) cuts", l)
+    if m: print(f"his print: {m[1]} ticks, {m[2]} cuts, look begins on the cut at {len(his)}")
+mine = {}; stood_all = []; end = None
+for l in open(f"/dev/shm/b6588/looks.seed{seed}.ab14c7dc.out.txt"):
+    m = re.match(r"ZZL (\d+) look (.*?) since (\d+); before (.*?) since (-?\d+); stood (-?\d+); action \"(.*?)\" since (\d+)( BEGINS)?", l)
+    if m: mine[int(m[1])] = dict(at=m[2], since=int(m[3]), bat=m[4], bsince=int(m[5]), stood=int(m[6]), begins=bool(m[9])); stood_all.append((int(m[6]), int(m[1])))
+    m = re.match(r"ZZL END seed \d+, (\d+) ticks", l)
+    if m: end = m[1]
+print(f"my print: {end} ticks, {len(mine)} looks begin; on a tick his action begins: {sum(v['begins'] for v in mine.values())}; since not the tick itself: {sum(v['since'] != t for t, v in mine.items())}")
+met = [t for t in his if t in mine]
+same = [t for t in met if mine[t]["bsince"] == his[t][1] and mine[t]["bat"] == his[t][0]]
+print(f"his {len(his)} cut ticks: a look of mine begins on {len(met)}; the look before and its since the same as his on {len(same)}")
+st = sorted((t - mine[t]["bsince"], t) for t in met)
+print("stood before the cut, least first:", st[:6])
+from collections import Counter
+print("counts of the least:", sorted(Counter(s for s, _ in st).items())[:5])
+sa = sorted(stood_all)
+print(f"all {len(sa)} looks of the night: least stood {sa[:5]}; under 4 ticks: {sum(s < 4 for s, _ in sa)}; of 4: {sum(s == 4 for s, _ in sa)}; of 8: {sum(s == 8 for s, _ in sa)}")

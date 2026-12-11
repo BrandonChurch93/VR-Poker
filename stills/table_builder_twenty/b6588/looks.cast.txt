@@ -1,0 +1,12 @@
+his print: 71492 ticks, 41 cuts, look begins on the cut at 24
+my print: 71492 ticks, 824 looks begin; on a tick his action begins: 355; since not the tick itself: 0
+his 24 cut ticks: a look of mine begins on 24; the look before and its since the same as his on 24
+stood before the cut, least first: [(4, 12716), (8, 20272), (12, 55152), (20, 11980), (28, 50964), (28, 67220)]
+counts of the least: [(4, 1), (8, 1), (12, 1), (20, 1), (28, 2)]
+all 824 looks of the night: least stood [(4, 7576), (4, 10064), (4, 12716), (4, 17844), (4, 22656)]; under 4 ticks: 0; of 4: 18; of 8: 14
+his print: 122309 ticks, 62 cuts, look begins on the cut at 37
+my print: 122309 ticks, 1450 looks begin; on a tick his action begins: 642; since not the tick itself: 0
+his 37 cut ticks: a look of mine begins on 37; the look before and its since the same as his on 37
+stood before the cut, least first: [(4, 70716), (4, 115248), (8, 26892), (8, 36200), (8, 42716), (8, 66040)]
+counts of the least: [(4, 2), (8, 6), (12, 2), (28, 1), (32, 2)]
+all 1450 looks of the night: least stood [(4, 7864), (4, 10308), (4, 11500), (4, 16836), (4, 23012)]; under 4 ticks: 0; of 4: 22; of 8: 25

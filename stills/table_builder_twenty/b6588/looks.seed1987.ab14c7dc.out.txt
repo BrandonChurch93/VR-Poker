@@ -1,0 +1,1451 @@
+ZZL 92 look Donnie since 92; before You since 0; stood 92; action "idle" since 0
+ZZL 316 look glass since 316; before Donnie since 92; stood 224; action "idle" since 0
+ZZL 432 look Donnie since 432; before glass since 316; stood 116; action "idle" since 0
+ZZL 548 look You since 548; before Donnie since 432; stood 116; action "idle" since 0
+ZZL 896 look table since 896; before You since 548; stood 348; action "idle" since 0
+ZZL 912 look You since 912; before table since 896; stood 16; action "idle" since 0
+ZZL 984 look table since 984; before You since 912; stood 72; action "idle" since 0
+ZZL 1072 look You since 1072; before table since 984; stood 88; action "idle" since 0
+ZZL 1216 look Donnie since 1216; before You since 1072; stood 144; action "idle" since 0
+ZZL 1336 look You since 1336; before Donnie since 1216; stood 120; action "idle" since 1336 BEGINS
+ZZL 1424 look Donnie since 1424; before You since 1336; stood 88; action "idle" since 1336
+ZZL 1532 look You since 1532; before Donnie since 1424; stood 108; action "idle" since 1336
+ZZL 1636 look Donnie since 1636; before You since 1532; stood 104; action "idle" since 1336
+ZZL 1804 look Vince since 1804; before Donnie since 1636; stood 168; action "idle" since 1336
+ZZL 1924 look deck since 1924; before Vince since 1804; stood 120; action "square the deck" since 1924 BEGINS
+ZZL 2080 look You since 2080; before deck since 1924; stood 156; action "call the ante" since 2080 BEGINS
+ZZL 2104 look table since 2104; before You since 2080; stood 24; action "idle" since 2104 BEGINS
+ZZL 2124 look You since 2124; before table since 2104; stood 20; action "idle" since 2104
+ZZL 2388 look glass since 2388; before You since 2124; stood 264; action "idle" since 2104
+ZZL 2468 look Vince since 2468; before glass since 2388; stood 80; action "idle" since 2104
+ZZL 2676 look Donnie since 2676; before Vince since 2468; stood 208; action "idle" since 2676 BEGINS
+ZZL 2796 look glass since 2796; before Donnie since 2676; stood 120; action "idle" since 2676
+ZZL 2844 look You since 2844; before glass since 2796; stood 48; action "idle" since 2676
+ZZL 3096 look Vince since 3096; before You since 2844; stood 252; action "idle" since 2676
+ZZL 3144 look You since 3144; before Vince since 3096; stood 48; action "idle" since 2676
+ZZL 3184 look Donnie since 3184; before You since 3144; stood 40; action "idle" since 2676
+ZZL 3224 look You since 3224; before Donnie since 3184; stood 40; action "idle" since 2676
+ZZL 3508 look table since 3508; before You since 3224; stood 284; action "idle" since 2676
+ZZL 3572 look pot since 3572; before table since 3508; stood 64; action "ante" since 3572 BEGINS
+ZZL 3624 look Donnie since 3624; before pot since 3572; stood 52; action "idle" since 3624 BEGINS
+ZZL 3728 look You since 3728; before Donnie since 3624; stood 104; action "idle" since 3624
+ZZL 3788 look deck since 3788; before You since 3728; stood 60; action "shuffle" since 3788 BEGINS
+ZZL 4016 look pot since 4016; before deck since 3788; stood 228; action "sip" since 4016 BEGINS
+ZZL 4028 look deck since 4028; before pot since 4016; stood 12; action "deal" since 4028 BEGINS
+ZZL 4316 look pot since 4316; before deck since 4028; stood 288; action "idle" since 4316 BEGINS
+ZZL 4328 look cards since 4328; before pot since 4316; stood 12; action "look at his cards" since 4328 BEGINS
+ZZL 4408 look Vince since 4408; before cards since 4328; stood 80; action "idle" since 4408 BEGINS
+ZZL 4416 look Donnie since 4416; before Vince since 4408; stood 8; action "idle" since 4408
+ZZL 4488 look Vince since 4488; before Donnie since 4416; stood 72; action "idle" since 4408
+ZZL 4564 look Donnie since 4564; before Vince since 4488; stood 76; action "idle" since 4408
+ZZL 4600 look You since 4600; before Donnie since 4564; stood 36; action "idle" since 4408
+ZZL 4672 look pot since 4672; before You since 4600; stood 72; action "idle" since 4408
+ZZL 4704 look You since 4704; before pot since 4672; stood 32; action "idle" since 4408
+ZZL 5040 look Vince since 5040; before You since 4704; stood 336; action "idle" since 4408
+ZZL 5112 look You since 5112; before Vince since 5040; stood 72; action "idle" since 4408
+ZZL 5172 look cards since 5172; before You since 5112; stood 60; action "idle" since 4408
+ZZL 5320 look pot since 5320; before cards since 5172; stood 148; action "call" since 5320 BEGINS
+ZZL 5372 look glass since 5372; before pot since 5320; stood 52; action "idle" since 5372 BEGINS
+ZZL 5508 look pot since 5508; before glass since 5372; stood 136; action "idle" since 5372
+ZZL 5580 look You since 5580; before pot since 5508; stood 72; action "idle" since 5372
+ZZL 5600 look Donnie since 5600; before You since 5580; stood 20; action "sip" since 5592
+ZZL 5648 look You since 5648; before Donnie since 5600; stood 48; action "idle" since 5612
+ZZL 5720 look Vince since 5720; before You since 5648; stood 72; action "idle" since 5612
+ZZL 5796 look Donnie since 5796; before Vince since 5720; stood 76; action "deal the draw" since 5796 BEGINS
+ZZL 5876 look You since 5876; before Donnie since 5796; stood 80; action "idle" since 5876 BEGINS
+ZZL 6280 look Vince since 6280; before You since 5876; stood 404; action "idle" since 6200
+ZZL 6440 look cards since 6440; before Vince since 6280; stood 160; action "dealer draws" since 6440 BEGINS
+ZZL 6520 look You since 6520; before cards since 6440; stood 80; action "idle" since 6520 BEGINS
+ZZL 6548 look Donnie since 6548; before You since 6520; stood 28; action "idle" since 6520
+ZZL 6596 look You since 6596; before Donnie since 6548; stood 48; action "idle" since 6520
+ZZL 6980 look Donnie since 6980; before You since 6596; stood 384; action "idle" since 6520
+ZZL 7068 look You since 7068; before Donnie since 6980; stood 88; action "idle" since 6520
+ZZL 7140 look glass since 7140; before You since 7068; stood 72; action "idle" since 6520
+ZZL 7232 look You since 7232; before glass since 7140; stood 92; action "idle" since 6520
+ZZL 7408 look Donnie since 7408; before You since 7232; stood 176; action "idle" since 7372
+ZZL 7504 look Vince since 7504; before Donnie since 7408; stood 96; action "take a fold" since 7504 BEGINS
+ZZL 7556 look cards since 7556; before Vince since 7504; stood 52; action "idle" since 7556 BEGINS
+ZZL 7624 look pot since 7624; before cards since 7556; stood 68; action "call" since 7624 BEGINS
+ZZL 7676 look Vince since 7676; before pot since 7624; stood 52; action "idle" since 7676 BEGINS
+ZZL 7684 look You since 7684; before Vince since 7676; stood 8; action "idle" since 7676
+ZZL 7756 look Donnie since 7756; before You since 7684; stood 72; action "idle" since 7676
+ZZL 7860 look Vince since 7860; before Donnie since 7756; stood 104; action "idle" since 7676
+ZZL 7864 look You since 7864; before Vince since 7860; stood 4; action "call for the cards" since 7864 BEGINS
+ZZL 7928 look Donnie since 7928; before You since 7864; stood 64; action "idle" since 7916
+ZZL 8104 look cards since 8104; before Donnie since 7928; stood 176; action "show his cards" since 8104 BEGINS
+ZZL 8176 look table since 8176; before cards since 8104; stood 72; action "idle" since 8176 BEGINS
+ZZL 8192 look pot since 8192; before table since 8176; stood 16; action "push the pot" since 8192 BEGINS
+ZZL 8328 look You since 8328; before pot since 8192; stood 136; action "lean back" since 8328 BEGINS
+ZZL 8372 look pot since 8372; before You since 8328; stood 44; action "pull in the pot" since 8372 BEGINS
+ZZL 8480 look Vince since 8480; before pot since 8372; stood 108; action "idle" since 8480 BEGINS
+ZZL 8492 look table since 8492; before Vince since 8480; stood 12; action "gather the cards" since 8492 BEGINS
+ZZL 8600 look glass since 8600; before table since 8492; stood 108; action "puff his cigar" since 8600 BEGINS
+ZZL 8612 look You since 8612; before glass since 8600; stood 12; action "call the ante" since 8612 BEGINS
+ZZL 8648 look Vince since 8648; before You since 8612; stood 36; action "idle" since 8636
+ZZL 8720 look You since 8720; before Vince since 8648; stood 72; action "idle" since 8636
+ZZL 8804 look glass since 8804; before You since 8720; stood 84; action "idle" since 8636
+ZZL 8864 look pot since 8864; before glass since 8804; stood 60; action "ante" since 8864 BEGINS
+ZZL 8916 look Vince since 8916; before pot since 8864; stood 52; action "idle" since 8916 BEGINS
+ZZL 9016 look You since 9016; before Vince since 8916; stood 100; action "idle" since 8916
+ZZL 9076 look deck since 9076; before You since 9016; stood 60; action "shuffle" since 9076 BEGINS
+ZZL 9304 look deck since 9304; before deck since 9076; stood 228; action "square the deck" since 9304 BEGINS
+ZZL 9608 look table since 9608; before deck since 9304; stood 304; action "idle" since 9608 BEGINS
+ZZL 9620 look cards since 9620; before table since 9608; stood 12; action "look at his cards" since 9620 BEGINS
+ZZL 9700 look pot since 9700; before cards since 9620; stood 80; action "idle" since 9700 BEGINS
+ZZL 9708 look Donnie since 9708; before pot since 9700; stood 8; action "idle" since 9700
+ZZL 9780 look pot since 9780; before Donnie since 9708; stood 72; action "idle" since 9700
+ZZL 9832 look You since 9832; before pot since 9780; stood 52; action "idle" since 9700
+ZZL 10304 look Vince since 10304; before You since 9832; stood 472; action "idle" since 10272
+ZZL 10308 look You since 10308; before Vince since 10304; stood 4; action "idle" since 10272
+ZZL 10348 look Donnie since 10348; before You since 10308; stood 40; action "idle" since 10272
+ZZL 10420 look You since 10420; before Donnie since 10348; stood 72; action "idle" since 10272
+ZZL 10516 look Vince since 10516; before You since 10420; stood 96; action "take a fold" since 10516 BEGINS
+ZZL 10568 look cards since 10568; before Vince since 10516; stood 52; action "idle" since 10568 BEGINS
+ZZL 10704 look pot since 10704; before cards since 10568; stood 136; action "call" since 10704 BEGINS
+ZZL 10756 look cards since 10756; before pot since 10704; stood 52; action "idle" since 10756 BEGINS
+ZZL 10796 look Donnie since 10796; before cards since 10756; stood 40; action "idle" since 10756
+ZZL 10808 look You since 10808; before Donnie since 10796; stood 12; action "idle" since 10756
+ZZL 10844 look Donnie since 10844; before You since 10808; stood 36; action "idle" since 10756
+ZZL 10916 look You since 10916; before Donnie since 10844; stood 72; action "idle" since 10756
+ZZL 10956 look Donnie since 10956; before You since 10916; stood 40; action "deal the draw" since 10956 BEGINS
+ZZL 11036 look cards since 11036; before Donnie since 10956; stood 80; action "idle" since 11036 BEGINS
+ZZL 11160 look You since 11160; before cards since 11036; stood 124; action "idle" since 11160 BEGINS
+ZZL 11192 look Donnie since 11192; before You since 11160; stood 32; action "idle" since 11160
+ZZL 11240 look You since 11240; before Donnie since 11192; stood 48; action "idle" since 11160
+ZZL 11288 look Vince since 11288; before You since 11240; stood 48; action "idle" since 11160
+ZZL 11332 look cards since 11332; before Vince since 11288; stood 44; action "idle" since 11160
+ZZL 11412 look pot since 11412; before cards since 11332; stood 80; action "call" since 11412 BEGINS
+ZZL 11464 look Donnie since 11464; before pot since 11412; stood 52; action "idle" since 11464 BEGINS
+ZZL 11496 look deck since 11496; before Donnie since 11464; stood 32; action "square the deck" since 11496 BEGINS
+ZZL 11500 look You since 11500; before deck since 11496; stood 4; action "call for the cards" since 11500 BEGINS
+ZZL 11552 look Donnie since 11552; before You since 11500; stood 52; action "idle" since 11552 BEGINS
+ZZL 11576 look You since 11576; before Donnie since 11552; stood 24; action "idle" since 11552
+ZZL 11652 look Donnie since 11652; before You since 11576; stood 76; action "read a hand" since 11652 BEGINS
+ZZL 11704 look pot since 11704; before Donnie since 11652; stood 52; action "idle" since 11704 BEGINS
+ZZL 11772 look cards since 11772; before pot since 11704; stood 68; action "show his cards" since 11772 BEGINS
+ZZL 11844 look Donnie since 11844; before cards since 11772; stood 72; action "idle" since 11844 BEGINS
+ZZL 11864 look pot since 11864; before Donnie since 11844; stood 20; action "push the pot" since 11864 BEGINS
+ZZL 12000 look Donnie since 12000; before pot since 11864; stood 136; action "idle" since 12000 BEGINS
+ZZL 12140 look Vince since 12140; before Donnie since 12000; stood 140; action "idle" since 12000
+ZZL 12316 look Donnie since 12316; before Vince since 12140; stood 176; action "idle" since 12000
+ZZL 12344 look You since 12344; before Donnie since 12316; stood 28; action "idle" since 12000
+ZZL 12416 look Donnie since 12416; before You since 12344; stood 72; action "idle" since 12000
+ZZL 12604 look You since 12604; before Donnie since 12416; stood 188; action "idle" since 12000
+ZZL 12676 look Vince since 12676; before You since 12604; stood 72; action "idle" since 12000
+ZZL 12736 look Donnie since 12736; before Vince since 12676; stood 60; action "idle" since 12000
+ZZL 12808 look pot since 12808; before Donnie since 12736; stood 72; action "idle" since 12000
+ZZL 12856 look table since 12856; before pot since 12808; stood 48; action "gather the cards" since 12856 BEGINS
+ZZL 12964 look pot since 12964; before table since 12856; stood 108; action "puff his cigar" since 12964 BEGINS
+ZZL 12976 look You since 12976; before pot since 12964; stood 12; action "call the ante" since 12976 BEGINS
+ZZL 13020 look Donnie since 13020; before You since 12976; stood 44; action "idle" since 13000
+ZZL 13092 look glass since 13092; before Donnie since 13020; stood 72; action "idle" since 13000
+ZZL 13116 look pot since 13116; before glass since 13092; stood 24; action "ante" since 13116 BEGINS
+ZZL 13168 look table since 13168; before pot since 13116; stood 52; action "idle" since 13168 BEGINS
+ZZL 13268 look pot since 13268; before table since 13168; stood 100; action "idle" since 13168
+ZZL 13416 look You since 13416; before pot since 13268; stood 148; action "idle" since 13168
+ZZL 13556 look Donnie since 13556; before You since 13416; stood 140; action "idle" since 13524
+ZZL 13640 look pot since 13640; before Donnie since 13556; stood 84; action "idle" since 13524
+ZZL 13864 look Donnie since 13864; before pot since 13640; stood 224; action "idle" since 13864 BEGINS
+ZZL 13956 look You since 13956; before Donnie since 13864; stood 92; action "idle" since 13864
+ZZL 14092 look Vince since 14092; before You since 13956; stood 136; action "idle" since 14064
+ZZL 14100 look You since 14100; before Vince since 14092; stood 8; action "idle" since 14064
+ZZL 14160 look deck since 14160; before You since 14100; stood 60; action "shuffle" since 14160 BEGINS
+ZZL 14388 look Donnie since 14388; before deck since 14160; stood 228; action "idle" since 14388 BEGINS
+ZZL 14544 look You since 14544; before Donnie since 14388; stood 156; action "puff his cigar" since 14460
+ZZL 14680 look Donnie since 14680; before You since 14544; stood 136; action "idle" since 14612
+ZZL 15008 look deck since 15008; before Donnie since 14680; stood 328; action "idle" since 14612
+ZZL 15300 look deck since 15300; before deck since 15008; stood 292; action "square the deck" since 15300 BEGINS
+ZZL 15312 look cards since 15312; before deck since 15300; stood 12; action "look at his cards" since 15312 BEGINS
+ZZL 15392 look Donnie since 15392; before cards since 15312; stood 80; action "idle" since 15392 BEGINS
+ZZL 15484 look Vince since 15484; before Donnie since 15392; stood 92; action "idle" since 15392
+ZZL 15572 look You since 15572; before Vince since 15484; stood 88; action "idle" since 15392
+ZZL 15644 look pot since 15644; before You since 15572; stood 72; action "idle" since 15392
+ZZL 15772 look You since 15772; before pot since 15644; stood 128; action "idle" since 15392
+ZZL 15924 look Vince since 15924; before You since 15772; stood 152; action "idle" since 15392
+ZZL 15936 look You since 15936; before Vince since 15924; stood 12; action "idle" since 15392
+ZZL 15980 look Donnie since 15980; before You since 15936; stood 44; action "idle" since 15392
+ZZL 16044 look cards since 16044; before Donnie since 15980; stood 64; action "idle" since 15392
+ZZL 16116 look pot since 16116; before cards since 16044; stood 72; action "idle" since 15392
+ZZL 16184 look You since 16184; before pot since 16116; stood 68; action "idle" since 16184 BEGINS
+ZZL 16256 look glass since 16256; before You since 16184; stood 72; action "idle" since 16184
+ZZL 16308 look You since 16308; before glass since 16256; stood 52; action "idle" since 16184
+ZZL 16380 look Donnie since 16380; before You since 16308; stood 72; action "idle" since 16184
+ZZL 16412 look You since 16412; before Donnie since 16380; stood 32; action "idle" since 16184
+ZZL 16488 look cards since 16488; before You since 16412; stood 76; action "idle" since 16184
+ZZL 16684 look Vince since 16684; before cards since 16488; stood 196; action "puff his cigar" since 16588
+ZZL 16696 look You since 16696; before Vince since 16684; stood 12; action "idle" since 16696 BEGINS
+ZZL 16744 look Donnie since 16744; before You since 16696; stood 48; action "idle" since 16696
+ZZL 16832 look pot since 16832; before Donnie since 16744; stood 88; action "idle" since 16696
+ZZL 16836 look cards since 16836; before pot since 16832; stood 4; action "idle" since 16696
+ZZL 16984 look discards since 16984; before cards since 16836; stood 148; action "fold" since 16984 BEGINS
+ZZL 17032 look Vince since 17032; before discards since 16984; stood 48; action "idle" since 17032 BEGINS
+ZZL 17076 look Donnie since 17076; before Vince since 17032; stood 44; action "idle" since 17032
+ZZL 17088 look You since 17088; before Donnie since 17076; stood 12; action "idle" since 17032
+ZZL 17124 look Donnie since 17124; before You since 17088; stood 36; action "idle" since 17032
+ZZL 17196 look pot since 17196; before Donnie since 17124; stood 72; action "idle" since 17032
+ZZL 17212 look Donnie since 17212; before pot since 17196; stood 16; action "deal the draw" since 17212 BEGINS
+ZZL 17436 look You since 17436; before Donnie since 17212; stood 224; action "idle" since 17436 BEGINS
+ZZL 17564 look Vince since 17564; before You since 17436; stood 128; action "idle" since 17560
+ZZL 17704 look Donnie since 17704; before Vince since 17564; stood 140; action "idle" since 17688
+ZZL 17748 look Vince since 17748; before Donnie since 17704; stood 44; action "idle" since 17688
+ZZL 17800 look You since 17800; before Vince since 17748; stood 52; action "idle" since 17688
+ZZL 17916 look Vince since 17916; before You since 17800; stood 116; action "idle" since 17688
+ZZL 17948 look You since 17948; before Vince since 17916; stood 32; action "idle" since 17688
+ZZL 18096 look Vince since 18096; before You since 17948; stood 148; action "sip" since 18032
+ZZL 18108 look You since 18108; before Vince since 18096; stood 12; action "idle" since 18108 BEGINS
+ZZL 18180 look Donnie since 18180; before You since 18108; stood 72; action "idle" since 18108
+ZZL 18328 look glass since 18328; before Donnie since 18180; stood 148; action "idle" since 18108
+ZZL 18424 look You since 18424; before glass since 18328; stood 96; action "idle" since 18108
+ZZL 18496 look Donnie since 18496; before You since 18424; stood 72; action "idle" since 18108
+ZZL 18664 look Vince since 18664; before Donnie since 18496; stood 168; action "idle" since 18108
+ZZL 18696 look You since 18696; before Vince since 18664; stood 32; action "idle" since 18108
+ZZL 18800 look Vince since 18800; before You since 18696; stood 104; action "idle" since 18108
+ZZL 18812 look You since 18812; before Vince since 18800; stood 12; action "idle" since 18108
+ZZL 18856 look Vince since 18856; before You since 18812; stood 44; action "idle" since 18108
+ZZL 18948 look You since 18948; before Vince since 18856; stood 92; action "idle" since 18108
+ZZL 19004 look pot since 19004; before You since 18948; stood 56; action "idle" since 18108
+ZZL 19076 look Vince since 19076; before pot since 19004; stood 72; action "idle" since 18108
+ZZL 19136 look You since 19136; before Vince since 19076; stood 60; action "call for the cards" since 19136 BEGINS
+ZZL 19188 look Vince since 19188; before You since 19136; stood 52; action "idle" since 19188 BEGINS
+ZZL 19256 look Donnie since 19256; before Vince since 19188; stood 68; action "read a hand" since 19256 BEGINS
+ZZL 19332 look You since 19332; before Donnie since 19256; stood 76; action "read a hand" since 19332 BEGINS
+ZZL 19384 look Donnie since 19384; before You since 19332; stood 52; action "idle" since 19384 BEGINS
+ZZL 19468 look You since 19468; before Donnie since 19384; stood 84; action "idle" since 19384
+ZZL 19536 look Vince since 19536; before You since 19468; stood 68; action "read a hand" since 19536 BEGINS
+ZZL 19588 look Donnie since 19588; before Vince since 19536; stood 52; action "idle" since 19588 BEGINS
+ZZL 19696 look pot since 19696; before Donnie since 19588; stood 108; action "push the pot" since 19696 BEGINS
+ZZL 19832 look Vince since 19832; before pot since 19696; stood 136; action "idle" since 19832 BEGINS
+ZZL 20048 look You since 20048; before Vince since 19832; stood 216; action "idle" since 19832
+ZZL 20080 look table since 20080; before You since 20048; stood 32; action "gather the cards" since 20080 BEGINS
+ZZL 20188 look Vince since 20188; before table since 20080; stood 108; action "idle" since 20188 BEGINS
+ZZL 20200 look You since 20200; before Vince since 20188; stood 12; action "call the ante" since 20200 BEGINS
+ZZL 20260 look Vince since 20260; before You since 20200; stood 60; action "idle" since 20224
+ZZL 20320 look pot since 20320; before Vince since 20260; stood 60; action "ante" since 20320 BEGINS
+ZZL 20372 look glass since 20372; before pot since 20320; stood 52; action "idle" since 20372 BEGINS
+ZZL 20552 look table since 20552; before glass since 20372; stood 180; action "idle" since 20372
+ZZL 20620 look You since 20620; before table since 20552; stood 68; action "idle" since 20372
+ZZL 20760 look Vince since 20760; before You since 20620; stood 140; action "idle" since 20728
+ZZL 21060 look You since 21060; before Vince since 20760; stood 300; action "sip" since 20840
+ZZL 21120 look deck since 21120; before You since 21060; stood 60; action "shuffle" since 21120 BEGINS
+ZZL 21248 look Donnie since 21248; before deck since 21120; stood 128; action "shuffle" since 21120
+ZZL 21288 look deck since 21288; before Donnie since 21248; stood 40; action "shuffle" since 21120
+ZZL 21348 look Vince since 21348; before deck since 21288; stood 60; action "idle" since 21348 BEGINS
+ZZL 21360 look deck since 21360; before Vince since 21348; stood 12; action "deal" since 21360 BEGINS
+ZZL 21648 look deck since 21648; before deck since 21360; stood 288; action "square the deck" since 21648 BEGINS
+ZZL 21660 look cards since 21660; before deck since 21648; stood 12; action "look at his cards" since 21660 BEGINS
+ZZL 21740 look Vince since 21740; before cards since 21660; stood 80; action "idle" since 21740 BEGINS
+ZZL 21752 look Donnie since 21752; before Vince since 21740; stood 12; action "idle" since 21740
+ZZL 21824 look glass since 21824; before Donnie since 21752; stood 72; action "idle" since 21740
+ZZL 21864 look You since 21864; before glass since 21824; stood 40; action "idle" since 21740
+ZZL 22032 look glass since 22032; before You since 21864; stood 168; action "idle" since 21740
+ZZL 22208 look You since 22208; before glass since 22032; stood 176; action "idle" since 21740
+ZZL 22312 look Vince since 22312; before You since 22208; stood 104; action "idle" since 22288
+ZZL 22348 look cards since 22348; before Vince since 22312; stood 36; action "idle" since 22288
+ZZL 22480 look pot since 22480; before cards since 22348; stood 132; action "raise" since 22480 BEGINS
+ZZL 22536 look Vince since 22536; before pot since 22480; stood 56; action "idle" since 22536 BEGINS
+ZZL 22608 look Donnie since 22608; before Vince since 22536; stood 72; action "idle" since 22536
+ZZL 22832 look deck since 22832; before Donnie since 22608; stood 224; action "square the deck" since 22832 BEGINS
+ZZL 23008 look cards since 23008; before deck since 22832; stood 176; action "idle" since 23008 BEGINS
+ZZL 23012 look Vince since 23012; before cards since 23008; stood 4; action "idle" since 23008
+ZZL 23048 look You since 23048; before Vince since 23012; stood 36; action "idle" since 23008
+ZZL 23120 look Vince since 23120; before You since 23048; stood 72; action "idle" since 23008
+ZZL 23228 look cards since 23228; before Vince since 23120; stood 108; action "idle" since 23228 BEGINS
+ZZL 23380 look Vince since 23380; before cards since 23228; stood 152; action "idle" since 23380 BEGINS
+ZZL 23444 look You since 23444; before Vince since 23380; stood 64; action "idle" since 23380
+ZZL 23496 look Vince since 23496; before You since 23444; stood 52; action "idle" since 23380
+ZZL 23540 look cards since 23540; before Vince since 23496; stood 44; action "idle" since 23380
+ZZL 23728 look pot since 23728; before cards since 23540; stood 188; action "push a bet" since 23728 BEGINS
+ZZL 23780 look You since 23780; before pot since 23728; stood 52; action "idle" since 23780 BEGINS
+ZZL 23852 look pot since 23852; before You since 23780; stood 72; action "idle" since 23780
+ZZL 23968 look You since 23968; before pot since 23852; stood 116; action "call for the cards" since 23968 BEGINS
+ZZL 24032 look Vince since 24032; before You since 23968; stood 64; action "idle" since 24020
+ZZL 24160 look pot since 24160; before Vince since 24032; stood 128; action "idle" since 24160 BEGINS
+ZZL 24228 look cards since 24228; before pot since 24160; stood 68; action "show his cards" since 24228 BEGINS
+ZZL 24300 look You since 24300; before cards since 24228; stood 72; action "idle" since 24300 BEGINS
+ZZL 24388 look pot since 24388; before You since 24300; stood 88; action "push the pot" since 24388 BEGINS
+ZZL 24524 look Donnie since 24524; before pot since 24388; stood 136; action "idle" since 24524 BEGINS
+ZZL 24528 look You since 24528; before Donnie since 24524; stood 4; action "idle" since 24524
+ZZL 25056 look Vince since 25056; before You since 24528; stood 528; action "idle" since 25044
+ZZL 25060 look pot since 25060; before Vince since 25056; stood 4; action "pull in the pot" since 25060 BEGINS
+ZZL 25168 look table since 25168; before pot since 25060; stood 108; action "idle" since 25168 BEGINS
+ZZL 25288 look pot since 25288; before table since 25168; stood 120; action "idle" since 25288 BEGINS
+ZZL 25300 look You since 25300; before pot since 25288; stood 12; action "call the ante" since 25300 BEGINS
+ZZL 25344 look Vince since 25344; before You since 25300; stood 44; action "idle" since 25324
+ZZL 25416 look You since 25416; before Vince since 25344; stood 72; action "idle" since 25324
+ZZL 25440 look pot since 25440; before You since 25416; stood 24; action "ante" since 25440 BEGINS
+ZZL 25492 look Vince since 25492; before pot since 25440; stood 52; action "idle" since 25492 BEGINS
+ZZL 25612 look table since 25612; before Vince since 25492; stood 120; action "idle" since 25492
+ZZL 25684 look You since 25684; before table since 25612; stood 72; action "puff his cigar" since 25656
+ZZL 25744 look deck since 25744; before You since 25684; stood 60; action "shuffle" since 25744 BEGINS
+ZZL 25972 look pot since 25972; before deck since 25744; stood 228; action "idle" since 25972 BEGINS
+ZZL 25984 look deck since 25984; before pot since 25972; stood 12; action "deal" since 25984 BEGINS
+ZZL 26272 look Donnie since 26272; before deck since 25984; stood 288; action "idle" since 26272 BEGINS
+ZZL 26284 look cards since 26284; before Donnie since 26272; stood 12; action "look at his cards" since 26284 BEGINS
+ZZL 26364 look You since 26364; before cards since 26284; stood 80; action "idle" since 26364 BEGINS
+ZZL 26372 look Donnie since 26372; before You since 26364; stood 8; action "idle" since 26364
+ZZL 26444 look You since 26444; before Donnie since 26372; stood 72; action "idle" since 26364
+ZZL 26772 look Vince since 26772; before You since 26444; stood 328; action "idle" since 26728
+ZZL 26812 look cards since 26812; before Vince since 26772; stood 40; action "idle" since 26728
+ZZL 26884 look pot since 26884; before cards since 26812; stood 72; action "idle" since 26728
+ZZL 26892 look discards since 26892; before pot since 26884; stood 8; action "fold" since 26892 BEGINS
+ZZL 26940 look You since 26940; before discards since 26892; stood 48; action "idle" since 26940 BEGINS
+ZZL 26996 look Donnie since 26996; before You since 26940; stood 56; action "idle" since 26940
+ZZL 27084 look You since 27084; before Donnie since 26996; stood 88; action "idle" since 26940
+ZZL 27120 look Donnie since 27120; before You since 27084; stood 36; action "idle" since 26940
+ZZL 27272 look table since 27272; before Donnie since 27120; stood 152; action "idle" since 27272 BEGINS
+ZZL 27292 look You since 27292; before table since 27272; stood 20; action "idle" since 27272
+ZZL 27620 look Donnie since 27620; before You since 27292; stood 328; action "idle" since 27620 BEGINS
+ZZL 27692 look glass since 27692; before Donnie since 27620; stood 72; action "idle" since 27620
+ZZL 27732 look Vince since 27732; before glass since 27692; stood 40; action "deal the draw" since 27732 BEGINS
+ZZL 27832 look Donnie since 27832; before Vince since 27732; stood 100; action "idle" since 27812
+ZZL 27876 look Vince since 27876; before Donnie since 27832; stood 44; action "idle" since 27812
+ZZL 27924 look You since 27924; before Vince since 27876; stood 48; action "idle" since 27812
+ZZL 28044 look table since 28044; before You since 27924; stood 120; action "idle" since 27812
+ZZL 28072 look You since 28072; before table since 28044; stood 28; action "idle" since 27812
+ZZL 28156 look glass since 28156; before You since 28072; stood 84; action "idle" since 27812
+ZZL 28164 look Donnie since 28164; before glass since 28156; stood 8; action "idle" since 27812
+ZZL 28204 look You since 28204; before Donnie since 28164; stood 40; action "idle" since 27812
+ZZL 28276 look Vince since 28276; before You since 28204; stood 72; action "idle" since 27812
+ZZL 28348 look You since 28348; before Vince since 28276; stood 72; action "idle" since 27812
+ZZL 28420 look Donnie since 28420; before You since 28348; stood 72; action "idle" since 27812
+ZZL 28456 look You since 28456; before Donnie since 28420; stood 36; action "idle" since 27812
+ZZL 28496 look Donnie since 28496; before You since 28456; stood 40; action "idle" since 27812
+ZZL 28548 look You since 28548; before Donnie since 28496; stood 52; action "idle" since 27812
+ZZL 28620 look Donnie since 28620; before You since 28548; stood 72; action "idle" since 27812
+ZZL 28856 look You since 28856; before Donnie since 28620; stood 236; action "idle" since 27812
+ZZL 28928 look Donnie since 28928; before You since 28856; stood 72; action "idle" since 27812
+ZZL 29004 look You since 29004; before Donnie since 28928; stood 76; action "idle" since 27812
+ZZL 29076 look table since 29076; before You since 29004; stood 72; action "idle" since 27812
+ZZL 29168 look pot since 29168; before table since 29076; stood 92; action "sip" since 29156
+ZZL 29180 look You since 29180; before pot since 29168; stood 12; action "idle" since 29180 BEGINS
+ZZL 29224 look Vince since 29224; before You since 29180; stood 44; action "idle" since 29180
+ZZL 29316 look You since 29316; before Vince since 29224; stood 92; action "idle" since 29180
+ZZL 29360 look Vince since 29360; before You since 29316; stood 44; action "idle" since 29180
+ZZL 29432 look You since 29432; before Vince since 29360; stood 72; action "idle" since 29180
+ZZL 29504 look Donnie since 29504; before You since 29432; stood 72; action "idle" since 29180
+ZZL 29540 look You since 29540; before Donnie since 29504; stood 36; action "call for the cards" since 29540 BEGINS
+ZZL 29608 look Vince since 29608; before You since 29540; stood 68; action "idle" since 29592
+ZZL 29660 look Donnie since 29660; before Vince since 29608; stood 52; action "read a hand" since 29660 BEGINS
+ZZL 29776 look You since 29776; before Donnie since 29660; stood 116; action "read a hand" since 29776 BEGINS
+ZZL 29828 look Donnie since 29828; before You since 29776; stood 52; action "idle" since 29828 BEGINS
+ZZL 29896 look Vince since 29896; before Donnie since 29828; stood 68; action "read a hand" since 29896 BEGINS
+ZZL 29988 look pot since 29988; before Vince since 29896; stood 92; action "push the pot" since 29988 BEGINS
+ZZL 30124 look You since 30124; before pot since 29988; stood 136; action "idle" since 30124 BEGINS
+ZZL 30148 look Donnie since 30148; before You since 30124; stood 24; action "idle" since 30124
+ZZL 30192 look You since 30192; before Donnie since 30148; stood 44; action "idle" since 30124
+ZZL 30232 look Donnie since 30232; before You since 30192; stood 40; action "idle" since 30124
+ZZL 30304 look You since 30304; before Donnie since 30232; stood 72; action "idle" since 30124
+ZZL 30424 look Donnie since 30424; before You since 30304; stood 120; action "idle" since 30124
+ZZL 30472 look table since 30472; before Donnie since 30424; stood 48; action "gather the cards" since 30472 BEGINS
+ZZL 30580 look Vince since 30580; before table since 30472; stood 108; action "puff his cigar" since 30580 BEGINS
+ZZL 30592 look You since 30592; before Vince since 30580; stood 12; action "call the ante" since 30592 BEGINS
+ZZL 30616 look Vince since 30616; before You since 30592; stood 24; action "idle" since 30616 BEGINS
+ZZL 30744 look table since 30744; before Vince since 30616; stood 128; action "idle" since 30616
+ZZL 30756 look pot since 30756; before table since 30744; stood 12; action "ante" since 30756 BEGINS
+ZZL 30808 look You since 30808; before pot since 30756; stood 52; action "idle" since 30808 BEGINS
+ZZL 30908 look table since 30908; before You since 30808; stood 100; action "idle" since 30808
+ZZL 30940 look You since 30940; before table since 30908; stood 32; action "idle" since 30808
+ZZL 31000 look deck since 31000; before You since 30940; stood 60; action "shuffle" since 31000 BEGINS
+ZZL 31228 look Vince since 31228; before deck since 31000; stood 228; action "idle" since 31228 BEGINS
+ZZL 31240 look deck since 31240; before Vince since 31228; stood 12; action "deal" since 31240 BEGINS
+ZZL 31528 look Donnie since 31528; before deck since 31240; stood 288; action "idle" since 31528 BEGINS
+ZZL 31540 look cards since 31540; before Donnie since 31528; stood 12; action "look at his cards" since 31540 BEGINS
+ZZL 31620 look You since 31620; before cards since 31540; stood 80; action "idle" since 31620 BEGINS
+ZZL 31648 look Vince since 31648; before You since 31620; stood 28; action "idle" since 31620
+ZZL 31720 look Donnie since 31720; before Vince since 31648; stood 72; action "idle" since 31620
+ZZL 31792 look glass since 31792; before Donnie since 31720; stood 72; action "idle" since 31620
+ZZL 31836 look Donnie since 31836; before glass since 31792; stood 44; action "idle" since 31620
+ZZL 31876 look You since 31876; before Donnie since 31836; stood 40; action "idle" since 31620
+ZZL 31948 look Vince since 31948; before You since 31876; stood 72; action "idle" since 31620
+ZZL 32044 look Donnie since 32044; before Vince since 31948; stood 96; action "idle" since 31620
+ZZL 32132 look You since 32132; before Donnie since 32044; stood 88; action "idle" since 31620
+ZZL 32252 look Donnie since 32252; before You since 32132; stood 120; action "idle" since 32252 BEGINS
+ZZL 32292 look Vince since 32292; before Donnie since 32252; stood 40; action "take a fold" since 32292 BEGINS
+ZZL 32344 look cards since 32344; before Vince since 32292; stood 52; action "idle" since 32344 BEGINS
+ZZL 32408 look discards since 32408; before cards since 32344; stood 64; action "fold" since 32408 BEGINS
+ZZL 32444 look pot since 32444; before discards since 32408; stood 36; action "push the pot" since 32444 BEGINS
+ZZL 32544 look Donnie since 32544; before pot since 32444; stood 100; action "idle" since 32544 BEGINS
+ZZL 32616 look pot since 32616; before Donnie since 32544; stood 72; action "idle" since 32544
+ZZL 32632 look You since 32632; before pot since 32616; stood 16; action "idle" since 32544
+ZZL 32668 look Donnie since 32668; before You since 32632; stood 36; action "idle" since 32544
+ZZL 32740 look You since 32740; before Donnie since 32668; stood 72; action "idle" since 32544
+ZZL 32812 look Donnie since 32812; before You since 32740; stood 72; action "idle" since 32544
+ZZL 32976 look pot since 32976; before Donnie since 32812; stood 164; action "idle" since 32544
+ZZL 33000 look table since 33000; before pot since 32976; stood 24; action "gather the cards" since 33000 BEGINS
+ZZL 33108 look Vince since 33108; before table since 33000; stood 108; action "idle" since 33108 BEGINS
+ZZL 33120 look You since 33120; before Vince since 33108; stood 12; action "call the ante" since 33120 BEGINS
+ZZL 33176 look glass since 33176; before You since 33120; stood 56; action "idle" since 33144
+ZZL 33240 look pot since 33240; before glass since 33176; stood 64; action "ante" since 33240 BEGINS
+ZZL 33292 look You since 33292; before pot since 33240; stood 52; action "idle" since 33292 BEGINS
+ZZL 33540 look deck since 33540; before You since 33292; stood 248; action "shuffle" since 33540 BEGINS
+ZZL 33760 look Donnie since 33760; before deck since 33540; stood 220; action "shuffle" since 33540
+ZZL 34092 look glass since 34092; before Donnie since 33760; stood 332; action "idle" since 33768
+ZZL 34096 look deck since 34096; before glass since 34092; stood 4; action "deal" since 34096 BEGINS
+ZZL 34300 look Vince since 34300; before deck since 34096; stood 204; action "deal" since 34096
+ZZL 34340 look deck since 34340; before Vince since 34300; stood 40; action "deal" since 34096
+ZZL 34384 look You since 34384; before deck since 34340; stood 44; action "sip" since 34384 BEGINS
+ZZL 34396 look cards since 34396; before You since 34384; stood 12; action "look at his cards" since 34396 BEGINS
+ZZL 34476 look glass since 34476; before cards since 34396; stood 80; action "idle" since 34476 BEGINS
+ZZL 34484 look Donnie since 34484; before glass since 34476; stood 8; action "idle" since 34476
+ZZL 34684 look You since 34684; before Donnie since 34484; stood 200; action "idle" since 34476
+ZZL 34936 look Donnie since 34936; before You since 34684; stood 252; action "idle" since 34476
+ZZL 35088 look You since 35088; before Donnie since 34936; stood 152; action "idle" since 34476
+ZZL 35128 look Donnie since 35128; before You since 35088; stood 40; action "idle" since 34476
+ZZL 35168 look cards since 35168; before Donnie since 35128; stood 40; action "idle" since 34476
+ZZL 35240 look pot since 35240; before cards since 35168; stood 72; action "idle" since 34476
+ZZL 35372 look glass since 35372; before pot since 35240; stood 132; action "idle" since 35332
+ZZL 35488 look You since 35488; before glass since 35372; stood 116; action "idle" since 35332
+ZZL 35560 look Donnie since 35560; before You since 35488; stood 72; action "idle" since 35332
+ZZL 35592 look You since 35592; before Donnie since 35560; stood 32; action "idle" since 35332
+ZZL 35708 look Vince since 35708; before You since 35592; stood 116; action "idle" since 35332
+ZZL 35720 look You since 35720; before Vince since 35708; stood 12; action "idle" since 35332
+ZZL 35792 look glass since 35792; before You since 35720; stood 72; action "idle" since 35332
+ZZL 35840 look cards since 35840; before glass since 35792; stood 48; action "idle" since 35332
+ZZL 35904 look pot since 35904; before cards since 35840; stood 64; action "call" since 35904 BEGINS
+ZZL 35956 look cards since 35956; before pot since 35904; stood 52; action "idle" since 35956 BEGINS
+ZZL 35996 look Donnie since 35996; before cards since 35956; stood 40; action "puff his cigar" since 35976
+ZZL 36008 look You since 36008; before Donnie since 35996; stood 12; action "puff his cigar" since 35976
+ZZL 36044 look Donnie since 36044; before You since 36008; stood 36; action "puff his cigar" since 35976
+ZZL 36192 look pot since 36192; before Donnie since 36044; stood 148; action "idle" since 36192 BEGINS
+ZZL 36200 look Donnie since 36200; before pot since 36192; stood 8; action "deal the draw" since 36200 BEGINS
+ZZL 36280 look cards since 36280; before Donnie since 36200; stood 80; action "idle" since 36280 BEGINS
+ZZL 36304 look You since 36304; before cards since 36280; stood 24; action "idle" since 36280
+ZZL 36468 look glass since 36468; before You since 36304; stood 164; action "idle" since 36280
+ZZL 36576 look cards since 36576; before glass since 36468; stood 108; action "idle" since 36280
+ZZL 36684 look You since 36684; before cards since 36576; stood 108; action "idle" since 36280
+ZZL 37160 look cards since 37160; before You since 36684; stood 476; action "idle" since 36968
+ZZL 37400 look pot since 37400; before cards since 37160; stood 240; action "idle" since 37400 BEGINS
+ZZL 37480 look You since 37480; before pot since 37400; stood 80; action "deal the draw" since 37480 BEGINS
+ZZL 37560 look Vince since 37560; before You since 37480; stood 80; action "idle" since 37560 BEGINS
+ZZL 37704 look cards since 37704; before Vince since 37560; stood 144; action "idle" since 37704 BEGINS
+ZZL 37848 look You since 37848; before cards since 37704; stood 144; action "idle" since 37848 BEGINS
+ZZL 37876 look Donnie since 37876; before You since 37848; stood 28; action "idle" since 37848
+ZZL 37912 look deck since 37912; before Donnie since 37876; stood 36; action "square the deck" since 37912 BEGINS
+ZZL 38088 look Donnie since 38088; before deck since 37912; stood 176; action "idle" since 38088 BEGINS
+ZZL 38156 look You since 38156; before Donnie since 38088; stood 68; action "idle" since 38088
+ZZL 38228 look pot since 38228; before You since 38156; stood 72; action "idle" since 38088
+ZZL 38304 look You since 38304; before pot since 38228; stood 76; action "idle" since 38088
+ZZL 38388 look Vince since 38388; before You since 38304; stood 84; action "idle" since 38088
+ZZL 38400 look You since 38400; before Vince since 38388; stood 12; action "idle" since 38088
+ZZL 38448 look Donnie since 38448; before You since 38400; stood 48; action "idle" since 38088
+ZZL 38520 look pot since 38520; before Donnie since 38448; stood 72; action "idle" since 38088
+ZZL 38544 look cards since 38544; before pot since 38520; stood 24; action "idle" since 38088
+ZZL 38712 look discards since 38712; before cards since 38544; stood 168; action "fold" since 38712 BEGINS
+ZZL 38760 look You since 38760; before discards since 38712; stood 48; action "idle" since 38760 BEGINS
+ZZL 38832 look table since 38832; before You since 38760; stood 72; action "idle" since 38760
+ZZL 38868 look You since 38868; before table since 38832; stood 36; action "idle" since 38760
+ZZL 38940 look Donnie since 38940; before You since 38868; stood 72; action "idle" since 38760
+ZZL 39128 look glass since 39128; before Donnie since 38940; stood 188; action "idle" since 38760
+ZZL 39144 look pot since 39144; before glass since 39128; stood 16; action "idle" since 38760
+ZZL 39392 look Donnie since 39392; before pot since 39144; stood 248; action "idle" since 39392 BEGINS
+ZZL 39424 look You since 39424; before Donnie since 39392; stood 32; action "idle" since 39392
+ZZL 39496 look Vince since 39496; before You since 39424; stood 72; action "idle" since 39392
+ZZL 39512 look Donnie since 39512; before Vince since 39496; stood 16; action "idle" since 39392
+ZZL 39556 look You since 39556; before Donnie since 39512; stood 44; action "idle" since 39392
+ZZL 39716 look Donnie since 39716; before You since 39556; stood 160; action "idle" since 39700
+ZZL 39908 look You since 39908; before Donnie since 39716; stood 192; action "read a hand" since 39908 BEGINS
+ZZL 40032 look Vince since 40032; before You since 39908; stood 124; action "idle" since 39960
+ZZL 40140 look Donnie since 40140; before Vince since 40032; stood 108; action "idle" since 40140 BEGINS
+ZZL 40184 look pot since 40184; before Donnie since 40140; stood 44; action "push the pot" since 40184 BEGINS
+ZZL 40308 look Donnie since 40308; before pot since 40184; stood 124; action "push the pot" since 40184
+ZZL 40540 look You since 40540; before Donnie since 40308; stood 232; action "idle" since 40320
+ZZL 40612 look Donnie since 40612; before You since 40540; stood 72; action "idle" since 40320
+ZZL 40660 look table since 40660; before Donnie since 40612; stood 48; action "gather the cards" since 40660 BEGINS
+ZZL 40768 look Vince since 40768; before table since 40660; stood 108; action "idle" since 40768 BEGINS
+ZZL 40780 look You since 40780; before Vince since 40768; stood 12; action "call the ante" since 40780 BEGINS
+ZZL 40804 look Vince since 40804; before You since 40780; stood 24; action "idle" since 40804 BEGINS
+ZZL 40848 look You since 40848; before Vince since 40804; stood 44; action "idle" since 40804
+ZZL 40896 look Vince since 40896; before You since 40848; stood 48; action "idle" since 40804
+ZZL 40976 look pot since 40976; before Vince since 40896; stood 80; action "ante" since 40976 BEGINS
+ZZL 41028 look glass since 41028; before pot since 40976; stood 52; action "idle" since 41028 BEGINS
+ZZL 41160 look Donnie since 41160; before glass since 41028; stood 132; action "idle" since 41028
+ZZL 41164 look You since 41164; before Donnie since 41160; stood 4; action "idle" since 41028
+ZZL 41224 look deck since 41224; before You since 41164; stood 60; action "shuffle" since 41224 BEGINS
+ZZL 41264 look You since 41264; before deck since 41224; stood 40; action "shuffle" since 41224
+ZZL 41304 look deck since 41304; before You since 41264; stood 40; action "shuffle" since 41224
+ZZL 41384 look You since 41384; before deck since 41304; stood 80; action "shuffle" since 41224
+ZZL 41452 look Vince since 41452; before You since 41384; stood 68; action "puff his cigar" since 41452 BEGINS
+ZZL 41524 look deck since 41524; before Vince since 41452; stood 72; action "deal" since 41524 BEGINS
+ZZL 41812 look Vince since 41812; before deck since 41524; stood 288; action "idle" since 41812 BEGINS
+ZZL 41824 look cards since 41824; before Vince since 41812; stood 12; action "look at his cards" since 41824 BEGINS
+ZZL 41904 look Donnie since 41904; before cards since 41824; stood 80; action "idle" since 41904 BEGINS
+ZZL 41984 look glass since 41984; before Donnie since 41904; stood 80; action "idle" since 41904
+ZZL 42000 look You since 42000; before glass since 41984; stood 16; action "idle" since 41904
+ZZL 42340 look Vince since 42340; before You since 42000; stood 340; action "puff his cigar" since 42180
+ZZL 42352 look You since 42352; before Vince since 42340; stood 12; action "puff his cigar" since 42180
+ZZL 42396 look Donnie since 42396; before You since 42352; stood 44; action "idle" since 42396 BEGINS
+ZZL 42488 look glass since 42488; before Donnie since 42396; stood 92; action "idle" since 42396
+ZZL 42544 look Vince since 42544; before glass since 42488; stood 56; action "take a fold" since 42544 BEGINS
+ZZL 42596 look pot since 42596; before Vince since 42544; stood 52; action "idle" since 42596 BEGINS
+ZZL 42708 look cards since 42708; before pot since 42596; stood 112; action "idle" since 42596
+ZZL 42716 look discards since 42716; before cards since 42708; stood 8; action "fold" since 42716 BEGINS
+ZZL 42764 look Vince since 42764; before discards since 42716; stood 48; action "idle" since 42764 BEGINS
+ZZL 42808 look Donnie since 42808; before Vince since 42764; stood 44; action "idle" since 42764
+ZZL 42820 look You since 42820; before Donnie since 42808; stood 12; action "idle" since 42764
+ZZL 42856 look Vince since 42856; before You since 42820; stood 36; action "idle" since 42764
+ZZL 42928 look pot since 42928; before Vince since 42856; stood 72; action "idle" since 42764
+ZZL 42952 look Donnie since 42952; before pot since 42928; stood 24; action "deal the draw" since 42952 BEGINS
+ZZL 43032 look You since 43032; before Donnie since 42952; stood 80; action "idle" since 43032 BEGINS
+ZZL 43248 look Vince since 43248; before You since 43032; stood 216; action "idle" since 43248 BEGINS
+ZZL 43264 look Donnie since 43264; before Vince since 43248; stood 16; action "idle" since 43248
+ZZL 43308 look You since 43308; before Donnie since 43264; stood 44; action "idle" since 43308 BEGINS
+ZZL 43360 look Vince since 43360; before You since 43308; stood 52; action "idle" since 43308
+ZZL 43412 look You since 43412; before Vince since 43360; stood 52; action "idle" since 43308
+ZZL 43672 look table since 43672; before You since 43412; stood 260; action "idle" since 43308
+ZZL 43740 look You since 43740; before table since 43672; stood 68; action "take a fold" since 43740 BEGINS
+ZZL 43776 look pot since 43776; before You since 43740; stood 36; action "push the pot" since 43776 BEGINS
+ZZL 43872 look Donnie since 43872; before pot since 43776; stood 96; action "idle" since 43872 BEGINS
+ZZL 43944 look You since 43944; before Donnie since 43872; stood 72; action "idle" since 43872
+ZZL 44076 look table since 44076; before You since 43944; stood 132; action "idle" since 43872
+ZZL 44084 look Donnie since 44084; before table since 44076; stood 8; action "idle" since 43872
+ZZL 44156 look Vince since 44156; before Donnie since 44084; stood 72; action "idle" since 43872
+ZZL 44204 look table since 44204; before Vince since 44156; stood 48; action "gather the cards" since 44204 BEGINS
+ZZL 44312 look pot since 44312; before table since 44204; stood 108; action "idle" since 44312 BEGINS
+ZZL 44324 look You since 44324; before pot since 44312; stood 12; action "call the ante" since 44324 BEGINS
+ZZL 44384 look Vince since 44384; before You since 44324; stood 60; action "idle" since 44348
+ZZL 44444 look pot since 44444; before Vince since 44384; stood 60; action "ante" since 44444 BEGINS
+ZZL 44496 look You since 44496; before pot since 44444; stood 52; action "idle" since 44496 BEGINS
+ZZL 44632 look glass since 44632; before You since 44496; stood 136; action "idle" since 44496
+ZZL 44732 look You since 44732; before glass since 44632; stood 100; action "puff his cigar" since 44708
+ZZL 44792 look deck since 44792; before You since 44732; stood 60; action "shuffle" since 44792 BEGINS
+ZZL 45020 look Donnie since 45020; before deck since 44792; stood 228; action "idle" since 45020 BEGINS
+ZZL 45032 look deck since 45032; before Donnie since 45020; stood 12; action "deal" since 45032 BEGINS
+ZZL 45300 look Vince since 45300; before deck since 45032; stood 268; action "deal" since 45032
+ZZL 45332 look cards since 45332; before Vince since 45300; stood 32; action "look at his cards" since 45332 BEGINS
+ZZL 45412 look Vince since 45412; before cards since 45332; stood 80; action "idle" since 45412 BEGINS
+ZZL 45424 look Donnie since 45424; before Vince since 45412; stood 12; action "sip" since 45424 BEGINS
+ZZL 45488 look You since 45488; before Donnie since 45424; stood 64; action "sip" since 45424
+ZZL 45648 look glass since 45648; before You since 45488; stood 160; action "idle" since 45592
+ZZL 45684 look You since 45684; before glass since 45648; stood 36; action "idle" since 45592
+ZZL 46044 look cards since 46044; before You since 45684; stood 360; action "idle" since 45592
+ZZL 46188 look pot since 46188; before cards since 46044; stood 144; action "raise" since 46188 BEGINS
+ZZL 46244 look Vince since 46244; before pot since 46188; stood 56; action "idle" since 46244 BEGINS
+ZZL 46292 look Donnie since 46292; before Vince since 46244; stood 48; action "idle" since 46244
+ZZL 46364 look pot since 46364; before Donnie since 46292; stood 72; action "idle" since 46244
+ZZL 46384 look Donnie since 46384; before pot since 46364; stood 20; action "idle" since 46244
+ZZL 46472 look You since 46472; before Donnie since 46384; stood 88; action "idle" since 46244
+ZZL 46700 look Vince since 46700; before You since 46472; stood 228; action "idle" since 46576
+ZZL 46808 look You since 46808; before Vince since 46700; stood 108; action "idle" since 46576
+ZZL 46900 look Vince since 46900; before You since 46808; stood 92; action "laugh" since 46900 BEGINS
+ZZL 46972 look You since 46972; before Vince since 46900; stood 72; action "idle" since 46932
+ZZL 47000 look Donnie since 47000; before You since 46972; stood 28; action "idle" since 46932
+ZZL 47180 look You since 47180; before Donnie since 47000; stood 180; action "puff his cigar" since 47056
+ZZL 47216 look Vince since 47216; before You since 47180; stood 36; action "puff his cigar" since 47056
+ZZL 47268 look Donnie since 47268; before Vince since 47216; stood 52; action "deal the draw" since 47268 BEGINS
+ZZL 47348 look You since 47348; before Donnie since 47268; stood 80; action "idle" since 47348 BEGINS
+ZZL 47532 look Donnie since 47532; before You since 47348; stood 184; action "idle" since 47532 BEGINS
+ZZL 47592 look Vince since 47592; before Donnie since 47532; stood 60; action "deal the draw" since 47592 BEGINS
+ZZL 47672 look cards since 47672; before Vince since 47592; stood 80; action "idle" since 47672 BEGINS
+ZZL 47848 look You since 47848; before cards since 47672; stood 176; action "idle" since 47848 BEGINS
+ZZL 47872 look Donnie since 47872; before You since 47848; stood 24; action "idle" since 47848
+ZZL 47916 look You since 47916; before Donnie since 47872; stood 44; action "idle" since 47848
+ZZL 47968 look Vince since 47968; before You since 47916; stood 52; action "idle" since 47848
+ZZL 48044 look You since 48044; before Vince since 47968; stood 76; action "puff his cigar" since 48020
+ZZL 48284 look glass since 48284; before You since 48044; stood 240; action "idle" since 48148
+ZZL 48572 look cards since 48572; before glass since 48284; stood 288; action "idle" since 48572 BEGINS
+ZZL 48712 look You since 48712; before cards since 48572; stood 140; action "idle" since 48572
+ZZL 48984 look Vince since 48984; before You since 48712; stood 272; action "puff his cigar" since 48980
+ZZL 48996 look You since 48996; before Vince since 48984; stood 12; action "idle" since 48996 BEGINS
+ZZL 49068 look Donnie since 49068; before You since 48996; stood 72; action "idle" since 48996
+ZZL 49076 look Vince since 49076; before Donnie since 49068; stood 8; action "take a fold" since 49076 BEGINS
+ZZL 49128 look cards since 49128; before Vince since 49076; stood 52; action "idle" since 49128 BEGINS
+ZZL 49180 look pot since 49180; before cards since 49128; stood 52; action "raise" since 49180 BEGINS
+ZZL 49236 look Vince since 49236; before pot since 49180; stood 56; action "idle" since 49236 BEGINS
+ZZL 49252 look You since 49252; before Vince since 49236; stood 16; action "idle" since 49236
+ZZL 49416 look Vince since 49416; before You since 49252; stood 164; action "idle" since 49236
+ZZL 49448 look You since 49448; before Vince since 49416; stood 32; action "idle" since 49236
+ZZL 49568 look pot since 49568; before You since 49448; stood 120; action "idle" since 49236
+ZZL 49580 look You since 49580; before pot since 49568; stood 12; action "idle" since 49236
+ZZL 49652 look cards since 49652; before You since 49580; stood 72; action "idle" since 49236
+ZZL 49656 look You since 49656; before cards since 49652; stood 4; action "call for the cards" since 49656 BEGINS
+ZZL 49720 look Vince since 49720; before You since 49656; stood 64; action "idle" since 49708
+ZZL 49796 look Donnie since 49796; before Vince since 49720; stood 76; action "read a hand" since 49796 BEGINS
+ZZL 49928 look You since 49928; before Donnie since 49796; stood 132; action "read a hand" since 49928 BEGINS
+ZZL 49980 look Donnie since 49980; before You since 49928; stood 52; action "idle" since 49980 BEGINS
+ZZL 50048 look cards since 50048; before Donnie since 49980; stood 68; action "show his cards" since 50048 BEGINS
+ZZL 50120 look Vince since 50120; before cards since 50048; stood 72; action "idle" since 50120 BEGINS
+ZZL 50148 look deck since 50148; before Vince since 50120; stood 28; action "square the deck" since 50148 BEGINS
+ZZL 50268 look pot since 50268; before deck since 50148; stood 120; action "push the pot" since 50268 BEGINS
+ZZL 50404 look You since 50404; before pot since 50268; stood 136; action "idle" since 50404 BEGINS
+ZZL 50524 look Vince since 50524; before You since 50404; stood 120; action "idle" since 50404
+ZZL 50612 look You since 50612; before Vince since 50524; stood 88; action "idle" since 50404
+ZZL 50684 look Donnie since 50684; before You since 50612; stood 72; action "idle" since 50404
+ZZL 50924 look Vince since 50924; before Donnie since 50684; stood 240; action "idle" since 50404
+ZZL 50972 look You since 50972; before Vince since 50924; stood 48; action "idle" since 50404
+ZZL 51044 look Donnie since 51044; before You since 50972; stood 72; action "idle" since 50404
+ZZL 51172 look You since 51172; before Donnie since 51044; stood 128; action "idle" since 50404
+ZZL 51584 look Donnie since 51584; before You since 51172; stood 412; action "idle" since 50404
+ZZL 51656 look Vince since 51656; before Donnie since 51584; stood 72; action "idle" since 50404
+ZZL 51704 look table since 51704; before Vince since 51656; stood 48; action "gather the cards" since 51704 BEGINS
+ZZL 51812 look You since 51812; before table since 51704; stood 108; action "lean back" since 51812 BEGINS
+ZZL 51868 look Donnie since 51868; before You since 51812; stood 56; action "idle" since 51848
+ZZL 51940 look Vince since 51940; before Donnie since 51868; stood 72; action "idle" since 51848
+ZZL 51968 look pot since 51968; before Vince since 51940; stood 28; action "ante" since 51968 BEGINS
+ZZL 52020 look table since 52020; before pot since 51968; stood 52; action "idle" since 52020 BEGINS
+ZZL 52104 look You since 52104; before table since 52020; stood 84; action "idle" since 52020
+ZZL 52164 look deck since 52164; before You since 52104; stood 60; action "shuffle" since 52164 BEGINS
+ZZL 52204 look Donnie since 52204; before deck since 52164; stood 40; action "shuffle" since 52164
+ZZL 52244 look deck since 52244; before Donnie since 52204; stood 40; action "shuffle" since 52164
+ZZL 52392 look Donnie since 52392; before deck since 52244; stood 148; action "idle" since 52392 BEGINS
+ZZL 52424 look deck since 52424; before Donnie since 52392; stood 32; action "square the deck" since 52424 BEGINS
+ZZL 52600 look Donnie since 52600; before deck since 52424; stood 176; action "idle" since 52600 BEGINS
+ZZL 52672 look table since 52672; before Donnie since 52600; stood 72; action "idle" since 52600
+ZZL 52736 look Vince since 52736; before table since 52672; stood 64; action "idle" since 52600
+ZZL 52872 look deck since 52872; before Vince since 52736; stood 136; action "idle" since 52600
+ZZL 53164 look table since 53164; before deck since 52872; stood 292; action "lean back" since 53164 BEGINS
+ZZL 53176 look cards since 53176; before table since 53164; stood 12; action "look at his cards" since 53176 BEGINS
+ZZL 53256 look glass since 53256; before cards since 53176; stood 80; action "idle" since 53256 BEGINS
+ZZL 53264 look Donnie since 53264; before glass since 53256; stood 8; action "idle" since 53256
+ZZL 53336 look glass since 53336; before Donnie since 53264; stood 72; action "idle" since 53256
+ZZL 53416 look Donnie since 53416; before glass since 53336; stood 80; action "idle" since 53256
+ZZL 53436 look You since 53436; before Donnie since 53416; stood 20; action "idle" since 53256
+ZZL 53644 look Donnie since 53644; before You since 53436; stood 208; action "idle" since 53256
+ZZL 53744 look Vince since 53744; before Donnie since 53644; stood 100; action "puff his cigar" since 53648
+ZZL 53756 look You since 53756; before Vince since 53744; stood 12; action "idle" since 53756 BEGINS
+ZZL 53800 look Vince since 53800; before You since 53756; stood 44; action "idle" since 53756
+ZZL 53892 look cards since 53892; before Vince since 53800; stood 92; action "idle" since 53756
+ZZL 54016 look pot since 54016; before cards since 53892; stood 124; action "call" since 54016 BEGINS
+ZZL 54068 look glass since 54068; before pot since 54016; stood 52; action "idle" since 54068 BEGINS
+ZZL 54104 look Donnie since 54104; before glass since 54068; stood 36; action "idle" since 54068
+ZZL 54120 look You since 54120; before Donnie since 54104; stood 16; action "idle" since 54068
+ZZL 54156 look Vince since 54156; before You since 54120; stood 36; action "idle" since 54068
+ZZL 54228 look Donnie since 54228; before Vince since 54156; stood 72; action "idle" since 54068
+ZZL 54336 look You since 54336; before Donnie since 54228; stood 108; action "puff his cigar" since 54316
+ZZL 54704 look Vince since 54704; before You since 54336; stood 368; action "idle" since 54704 BEGINS
+ZZL 54776 look Donnie since 54776; before Vince since 54704; stood 72; action "idle" since 54704
+ZZL 54828 look Vince since 54828; before Donnie since 54776; stood 52; action "deal the draw" since 54828 BEGINS
+ZZL 54908 look cards since 54908; before Vince since 54828; stood 80; action "idle" since 54908 BEGINS
+ZZL 55032 look You since 55032; before cards since 54908; stood 124; action "idle" since 55032 BEGINS
+ZZL 55060 look Donnie since 55060; before You since 55032; stood 28; action "idle" since 55032
+ZZL 55108 look You since 55108; before Donnie since 55060; stood 48; action "idle" since 55032
+ZZL 55156 look Vince since 55156; before You since 55108; stood 48; action "idle" since 55032
+ZZL 55200 look You since 55200; before Vince since 55156; stood 44; action "idle" since 55032
+ZZL 55272 look Vince since 55272; before You since 55200; stood 72; action "idle" since 55032
+ZZL 55304 look You since 55304; before Vince since 55272; stood 32; action "idle" since 55032
+ZZL 55512 look Vince since 55512; before You since 55304; stood 208; action "idle" since 55032
+ZZL 55524 look You since 55524; before Vince since 55512; stood 12; action "idle" since 55032
+ZZL 55560 look Vince since 55560; before You since 55524; stood 36; action "idle" since 55032
+ZZL 55656 look Donnie since 55656; before Vince since 55560; stood 96; action "idle" since 55032
+ZZL 55700 look Vince since 55700; before Donnie since 55656; stood 44; action "take a fold" since 55700 BEGINS
+ZZL 55752 look cards since 55752; before Vince since 55700; stood 52; action "idle" since 55752 BEGINS
+ZZL 55816 look pot since 55816; before cards since 55752; stood 64; action "call" since 55816 BEGINS
+ZZL 55868 look Vince since 55868; before pot since 55816; stood 52; action "idle" since 55868 BEGINS
+ZZL 55940 look Donnie since 55940; before Vince since 55868; stood 72; action "idle" since 55868
+ZZL 56000 look pot since 56000; before Donnie since 55940; stood 60; action "idle" since 55868
+ZZL 56072 look You since 56072; before pot since 56000; stood 72; action "idle" since 55868
+ZZL 56140 look Donnie since 56140; before You since 56072; stood 68; action "idle" since 56140 BEGINS
+ZZL 56288 look deck since 56288; before Donnie since 56140; stood 148; action "square the deck" since 56288 BEGINS
+ZZL 56300 look You since 56300; before deck since 56288; stood 12; action "read a hand" since 56300 BEGINS
+ZZL 56424 look Vince since 56424; before You since 56300; stood 124; action "idle" since 56352
+ZZL 56480 look cards since 56480; before Vince since 56424; stood 56; action "show his cards" since 56480 BEGINS
+ZZL 56552 look pot since 56552; before cards since 56480; stood 72; action "idle" since 56552 BEGINS
+ZZL 56616 look You since 56616; before pot since 56552; stood 64; action "push the pot" since 56572
+ZZL 56656 look pot since 56656; before You since 56616; stood 40; action "push the pot" since 56572
+ZZL 56708 look You since 56708; before pot since 56656; stood 52; action "idle" since 56708 BEGINS
+ZZL 56804 look Donnie since 56804; before You since 56708; stood 96; action "idle" since 56708
+ZZL 56876 look Vince since 56876; before Donnie since 56804; stood 72; action "idle" since 56708
+ZZL 56960 look Donnie since 56960; before Vince since 56876; stood 84; action "idle" since 56708
+ZZL 57140 look You since 57140; before Donnie since 56960; stood 180; action "idle" since 56708
+ZZL 57212 look Vince since 57212; before You since 57140; stood 72; action "idle" since 56708
+ZZL 57260 look table since 57260; before Vince since 57212; stood 48; action "gather the cards" since 57260 BEGINS
+ZZL 57368 look Vince since 57368; before table since 57260; stood 108; action "idle" since 57368 BEGINS
+ZZL 57380 look You since 57380; before Vince since 57368; stood 12; action "call the ante" since 57380 BEGINS
+ZZL 57440 look Donnie since 57440; before You since 57380; stood 60; action "idle" since 57404
+ZZL 57500 look pot since 57500; before Donnie since 57440; stood 60; action "ante" since 57500 BEGINS
+ZZL 57552 look Vince since 57552; before pot since 57500; stood 52; action "idle" since 57552 BEGINS
+ZZL 57624 look deck since 57624; before Vince since 57552; stood 72; action "square the deck" since 57624 BEGINS
+ZZL 57800 look Donnie since 57800; before deck since 57624; stood 176; action "idle" since 57800 BEGINS
+ZZL 57804 look deck since 57804; before Donnie since 57800; stood 4; action "shuffle" since 57804 BEGINS
+ZZL 58032 look pot since 58032; before deck since 57804; stood 228; action "idle" since 58032 BEGINS
+ZZL 58324 look deck since 58324; before pot since 58032; stood 292; action "deal" since 58324 BEGINS
+ZZL 58612 look glass since 58612; before deck since 58324; stood 288; action "idle" since 58612 BEGINS
+ZZL 58624 look cards since 58624; before glass since 58612; stood 12; action "look at his cards" since 58624 BEGINS
+ZZL 58704 look glass since 58704; before cards since 58624; stood 80; action "idle" since 58704 BEGINS
+ZZL 58712 look Donnie since 58712; before glass since 58704; stood 8; action "idle" since 58704
+ZZL 58840 look You since 58840; before Donnie since 58712; stood 128; action "puff his cigar" since 58744
+ZZL 58928 look glass since 58928; before You since 58840; stood 88; action "idle" since 58928 BEGINS
+ZZL 58940 look You since 58940; before glass since 58928; stood 12; action "idle" since 58928
+ZZL 59024 look Vince since 59024; before You since 58940; stood 84; action "idle" since 58928
+ZZL 59036 look You since 59036; before Vince since 59024; stood 12; action "idle" since 58928
+ZZL 59084 look Vince since 59084; before You since 59036; stood 48; action "idle" since 58928
+ZZL 59156 look cards since 59156; before Vince since 59084; stood 72; action "idle" since 58928
+ZZL 59312 look pot since 59312; before cards since 59156; stood 156; action "call" since 59312 BEGINS
+ZZL 59364 look Vince since 59364; before pot since 59312; stood 52; action "idle" since 59364 BEGINS
+ZZL 59412 look pot since 59412; before Vince since 59364; stood 48; action "idle" since 59364
+ZZL 59504 look Donnie since 59504; before pot since 59412; stood 92; action "lean back" since 59464
+ZZL 59552 look You since 59552; before Donnie since 59504; stood 48; action "idle" since 59552 BEGINS
+ZZL 59624 look cards since 59624; before You since 59552; stood 72; action "idle" since 59552
+ZZL 59692 look Donnie since 59692; before cards since 59624; stood 68; action "deal the draw" since 59692 BEGINS
+ZZL 59772 look You since 59772; before Donnie since 59692; stood 80; action "idle" since 59772 BEGINS
+ZZL 59884 look Vince since 59884; before You since 59772; stood 112; action "idle" since 59772
+ZZL 59912 look You since 59912; before Vince since 59884; stood 28; action "deal the draw" since 59912 BEGINS
+ZZL 59996 look Vince since 59996; before You since 59912; stood 84; action "idle" since 59992
+ZZL 60184 look cards since 60184; before Vince since 59996; stood 188; action "idle" since 60172
+ZZL 60352 look You since 60352; before cards since 60184; stood 168; action "idle" since 60352 BEGINS
+ZZL 60384 look Donnie since 60384; before You since 60352; stood 32; action "idle" since 60352
+ZZL 60432 look You since 60432; before Donnie since 60384; stood 48; action "idle" since 60352
+ZZL 60480 look Vince since 60480; before You since 60432; stood 48; action "idle" since 60352
+ZZL 60524 look You since 60524; before Vince since 60480; stood 44; action "idle" since 60352
+ZZL 60596 look Vince since 60596; before You since 60524; stood 72; action "idle" since 60352
+ZZL 60620 look deck since 60620; before Vince since 60596; stood 24; action "square the deck" since 60620 BEGINS
+ZZL 60796 look pot since 60796; before deck since 60620; stood 176; action "idle" since 60796 BEGINS
+ZZL 60888 look Vince since 60888; before pot since 60796; stood 92; action "idle" since 60796
+ZZL 60900 look You since 60900; before Vince since 60888; stood 12; action "idle" since 60796
+ZZL 60936 look Vince since 60936; before You since 60900; stood 36; action "idle" since 60796
+ZZL 61036 look pot since 61036; before Vince since 60936; stood 100; action "idle" since 60796
+ZZL 61072 look cards since 61072; before pot since 61036; stood 36; action "idle" since 60796
+ZZL 61252 look pot since 61252; before cards since 61072; stood 180; action "call" since 61252 BEGINS
+ZZL 61304 look You since 61304; before pot since 61252; stood 52; action "idle" since 61304 BEGINS
+ZZL 61568 look glass since 61568; before You since 61304; stood 264; action "idle" since 61304
+ZZL 61604 look pot since 61604; before glass since 61568; stood 36; action "idle" since 61304
+ZZL 61620 look You since 61620; before pot since 61604; stood 16; action "idle" since 61304
+ZZL 61688 look deck since 61688; before You since 61620; stood 68; action "square the deck" since 61688 BEGINS
+ZZL 61696 look You since 61696; before deck since 61688; stood 8; action "call for the cards" since 61696 BEGINS
+ZZL 61756 look Vince since 61756; before You since 61696; stood 60; action "idle" since 61748
+ZZL 61836 look Donnie since 61836; before Vince since 61756; stood 80; action "read a hand" since 61836 BEGINS
+ZZL 61904 look You since 61904; before Donnie since 61836; stood 68; action "read a hand" since 61904 BEGINS
+ZZL 61956 look Donnie since 61956; before You since 61904; stood 52; action "idle" since 61956 BEGINS
+ZZL 62048 look You since 62048; before Donnie since 61956; stood 92; action "idle" since 61956
+ZZL 62084 look Donnie since 62084; before You since 62048; stood 36; action "idle" since 61956
+ZZL 62124 look Vince since 62124; before Donnie since 62084; stood 40; action "read a hand" since 62124 BEGINS
+ZZL 62176 look cards since 62176; before Vince since 62124; stood 52; action "idle" since 62176 BEGINS
+ZZL 62336 look pot since 62336; before cards since 62176; stood 160; action "push the pot" since 62336 BEGINS
+ZZL 62472 look You since 62472; before pot since 62336; stood 136; action "idle" since 62472 BEGINS
+ZZL 62484 look Vince since 62484; before You since 62472; stood 12; action "idle" since 62472
+ZZL 62556 look glass since 62556; before Vince since 62484; stood 72; action "idle" since 62472
+ZZL 62700 look Vince since 62700; before glass since 62556; stood 144; action "idle" since 62472
+ZZL 62752 look Donnie since 62752; before Vince since 62700; stood 52; action "idle" since 62472
+ZZL 62824 look glass since 62824; before Donnie since 62752; stood 72; action "idle" since 62472
+ZZL 62872 look table since 62872; before glass since 62824; stood 48; action "gather the cards" since 62872 BEGINS
+ZZL 62980 look deck since 62980; before table since 62872; stood 108; action "square the deck" since 62980 BEGINS
+ZZL 62992 look You since 62992; before deck since 62980; stood 12; action "call the ante" since 62992 BEGINS
+ZZL 63036 look Donnie since 63036; before You since 62992; stood 44; action "idle" since 63016
+ZZL 63108 look glass since 63108; before Donnie since 63036; stood 72; action "idle" since 63016
+ZZL 63132 look table since 63132; before glass since 63108; stood 24; action "top up" since 63132 BEGINS
+ZZL 63156 look pot since 63156; before table since 63132; stood 24; action "ante" since 63156 BEGINS
+ZZL 63180 look You since 63180; before pot since 63156; stood 24; action "idle" since 63180 BEGINS
+ZZL 63184 look Donnie since 63184; before You since 63180; stood 4; action "idle" since 63180
+ZZL 63256 look You since 63256; before Donnie since 63184; stood 72; action "idle" since 63180
+ZZL 63328 look Vince since 63328; before You since 63256; stood 72; action "idle" since 63180
+ZZL 63416 look table since 63416; before Vince since 63328; stood 88; action "idle" since 63180
+ZZL 63448 look deck since 63448; before table since 63416; stood 32; action "shuffle" since 63448 BEGINS
+ZZL 63676 look Vince since 63676; before deck since 63448; stood 228; action "puff his cigar" since 63676 BEGINS
+ZZL 63688 look deck since 63688; before Vince since 63676; stood 12; action "puff his cigar" since 63676
+ZZL 63980 look table since 63980; before deck since 63688; stood 292; action "idle" since 63980 BEGINS
+ZZL 63992 look cards since 63992; before table since 63980; stood 12; action "look at his cards" since 63992 BEGINS
+ZZL 64072 look pot since 64072; before cards since 63992; stood 80; action "idle" since 64072 BEGINS
+ZZL 64080 look Donnie since 64080; before pot since 64072; stood 8; action "idle" since 64072
+ZZL 64152 look pot since 64152; before Donnie since 64080; stood 72; action "idle" since 64072
+ZZL 64236 look You since 64236; before pot since 64152; stood 84; action "idle" since 64072
+ZZL 64308 look pot since 64308; before You since 64236; stood 72; action "idle" since 64072
+ZZL 64340 look You since 64340; before pot since 64308; stood 32; action "idle" since 64072
+ZZL 64420 look pot since 64420; before You since 64340; stood 80; action "idle" since 64072
+ZZL 64492 look Vince since 64492; before pot since 64420; stood 72; action "idle" since 64072
+ZZL 64504 look You since 64504; before Vince since 64492; stood 12; action "idle" since 64072
+ZZL 64544 look Donnie since 64544; before You since 64504; stood 40; action "idle" since 64072
+ZZL 64616 look pot since 64616; before Donnie since 64544; stood 72; action "idle" since 64072
+ZZL 64644 look cards since 64644; before pot since 64616; stood 28; action "idle" since 64072
+ZZL 64716 look pot since 64716; before cards since 64644; stood 72; action "idle" since 64072
+ZZL 64796 look cards since 64796; before pot since 64716; stood 80; action "idle" since 64072
+ZZL 64800 look pot since 64800; before cards since 64796; stood 4; action "call" since 64800 BEGINS
+ZZL 64852 look glass since 64852; before pot since 64800; stood 52; action "idle" since 64852 BEGINS
+ZZL 64864 look You since 64864; before glass since 64852; stood 12; action "puff his cigar" since 64860
+ZZL 65152 look Vince since 65152; before You since 64864; stood 288; action "idle" since 64996
+ZZL 65248 look You since 65248; before Vince since 65152; stood 96; action "idle" since 64996
+ZZL 65264 look pot since 65264; before You since 65248; stood 16; action "idle" since 64996
+ZZL 65280 look You since 65280; before pot since 65264; stood 16; action "idle" since 64996
+ZZL 65324 look Vince since 65324; before You since 65280; stood 44; action "idle" since 64996
+ZZL 65416 look Donnie since 65416; before Vince since 65324; stood 92; action "idle" since 64996
+ZZL 65428 look You since 65428; before Donnie since 65416; stood 12; action "idle" since 64996
+ZZL 65464 look Vince since 65464; before You since 65428; stood 36; action "idle" since 64996
+ZZL 65584 look Donnie since 65584; before Vince since 65464; stood 120; action "deal the draw" since 65584 BEGINS
+ZZL 65664 look glass since 65664; before Donnie since 65584; stood 80; action "idle" since 65664 BEGINS
+ZZL 65688 look You since 65688; before glass since 65664; stood 24; action "idle" since 65664
+ZZL 65772 look glass since 65772; before You since 65688; stood 84; action "idle" since 65664
+ZZL 65880 look You since 65880; before glass since 65772; stood 108; action "deal the draw" since 65880 BEGINS
+ZZL 65960 look Vince since 65960; before You since 65880; stood 80; action "idle" since 65960 BEGINS
+ZZL 66032 look You since 66032; before Vince since 65960; stood 72; action "idle" since 65960
+ZZL 66040 look Vince since 66040; before You since 66032; stood 8; action "deal the draw" since 66040 BEGINS
+ZZL 66120 look cards since 66120; before Vince since 66040; stood 80; action "idle" since 66120 BEGINS
+ZZL 66320 look You since 66320; before cards since 66120; stood 200; action "idle" since 66320 BEGINS
+ZZL 66352 look Donnie since 66352; before You since 66320; stood 32; action "idle" since 66320
+ZZL 66396 look You since 66396; before Donnie since 66352; stood 44; action "idle" since 66320
+ZZL 66444 look Vince since 66444; before You since 66396; stood 48; action "idle" since 66320
+ZZL 66516 look Donnie since 66516; before Vince since 66444; stood 72; action "idle" since 66320
+ZZL 66532 look You since 66532; before Donnie since 66516; stood 16; action "idle" since 66320
+ZZL 66548 look deck since 66548; before You since 66532; stood 16; action "square the deck" since 66548 BEGINS
+ZZL 66724 look You since 66724; before deck since 66548; stood 176; action "idle" since 66724 BEGINS
+ZZL 66824 look Donnie since 66824; before You since 66724; stood 100; action "idle" since 66724
+ZZL 66868 look cards since 66868; before Donnie since 66824; stood 44; action "idle" since 66724
+ZZL 66940 look pot since 66940; before cards since 66868; stood 72; action "idle" since 66724
+ZZL 67060 look Donnie since 67060; before pot since 66940; stood 120; action "idle" since 67060 BEGINS
+ZZL 67072 look deck since 67072; before Donnie since 67060; stood 12; action "square the deck" since 67072 BEGINS
+ZZL 67188 look You since 67188; before deck since 67072; stood 116; action "call for the cards" since 67188 BEGINS
+ZZL 67240 look Donnie since 67240; before You since 67188; stood 52; action "idle" since 67240 BEGINS
+ZZL 67384 look You since 67384; before Donnie since 67240; stood 144; action "read a hand" since 67384 BEGINS
+ZZL 67436 look Donnie since 67436; before You since 67384; stood 52; action "idle" since 67436 BEGINS
+ZZL 67448 look You since 67448; before Donnie since 67436; stood 12; action "idle" since 67436
+ZZL 67520 look Vince since 67520; before You since 67448; stood 72; action "idle" since 67436
+ZZL 67628 look cards since 67628; before Vince since 67520; stood 108; action "idle" since 67628 BEGINS
+ZZL 67788 look pot since 67788; before cards since 67628; stood 160; action "push the pot" since 67788 BEGINS
+ZZL 67832 look You since 67832; before pot since 67788; stood 44; action "push the pot" since 67788
+ZZL 67872 look pot since 67872; before You since 67832; stood 40; action "push the pot" since 67788
+ZZL 67924 look You since 67924; before pot since 67872; stood 52; action "idle" since 67924 BEGINS
+ZZL 68056 look Donnie since 68056; before You since 67924; stood 132; action "idle" since 67924
+ZZL 68104 look table since 68104; before Donnie since 68056; stood 48; action "gather the cards" since 68104 BEGINS
+ZZL 68212 look pot since 68212; before table since 68104; stood 108; action "idle" since 68212 BEGINS
+ZZL 68224 look You since 68224; before pot since 68212; stood 12; action "call the ante" since 68224 BEGINS
+ZZL 68284 look Donnie since 68284; before You since 68224; stood 60; action "idle" since 68248
+ZZL 68288 look deck since 68288; before Donnie since 68284; stood 4; action "square the deck" since 68288 BEGINS
+ZZL 68436 look pot since 68436; before deck since 68288; stood 148; action "ante" since 68436 BEGINS
+ZZL 68488 look Donnie since 68488; before pot since 68436; stood 52; action "idle" since 68488 BEGINS
+ZZL 68644 look You since 68644; before Donnie since 68488; stood 156; action "idle" since 68488
+ZZL 68784 look deck since 68784; before You since 68644; stood 140; action "shuffle" since 68784 BEGINS
+ZZL 69012 look table since 69012; before deck since 68784; stood 228; action "puff his cigar" since 69012 BEGINS
+ZZL 69024 look deck since 69024; before table since 69012; stood 12; action "deal" since 69024 BEGINS
+ZZL 69312 look pot since 69312; before deck since 69024; stood 288; action "idle" since 69312 BEGINS
+ZZL 69324 look cards since 69324; before pot since 69312; stood 12; action "look at his cards" since 69324 BEGINS
+ZZL 69404 look pot since 69404; before cards since 69324; stood 80; action "idle" since 69404 BEGINS
+ZZL 69412 look Donnie since 69412; before pot since 69404; stood 8; action "idle" since 69404
+ZZL 69484 look pot since 69484; before Donnie since 69412; stood 72; action "idle" since 69404
+ZZL 69516 look You since 69516; before pot since 69484; stood 32; action "idle" since 69404
+ZZL 69588 look Vince since 69588; before You since 69516; stood 72; action "idle" since 69404
+ZZL 69616 look You since 69616; before Vince since 69588; stood 28; action "idle" since 69404
+ZZL 69768 look Vince since 69768; before You since 69616; stood 152; action "idle" since 69404
+ZZL 69900 look pot since 69900; before Vince since 69768; stood 132; action "idle" since 69404
+ZZL 69904 look You since 69904; before pot since 69900; stood 4; action "idle" since 69404
+ZZL 69944 look Vince since 69944; before You since 69904; stood 40; action "idle" since 69404
+ZZL 70040 look cards since 70040; before Vince since 69944; stood 96; action "idle" since 70040 BEGINS
+ZZL 70092 look pot since 70092; before cards since 70040; stood 52; action "call" since 70092 BEGINS
+ZZL 70144 look Vince since 70144; before pot since 70092; stood 52; action "idle" since 70144 BEGINS
+ZZL 70216 look pot since 70216; before Vince since 70144; stood 72; action "idle" since 70144
+ZZL 70360 look Donnie since 70360; before pot since 70216; stood 144; action "sip" since 70248
+ZZL 70408 look You since 70408; before Donnie since 70360; stood 48; action "idle" since 70372
+ZZL 70480 look Vince since 70480; before You since 70408; stood 72; action "idle" since 70372
+ZZL 70520 look Donnie since 70520; before Vince since 70480; stood 40; action "deal the draw" since 70520 BEGINS
+ZZL 70600 look You since 70600; before Donnie since 70520; stood 80; action "idle" since 70600 BEGINS
+ZZL 70712 look Vince since 70712; before You since 70600; stood 112; action "idle" since 70600
+ZZL 70716 look You since 70716; before Vince since 70712; stood 4; action "deal the draw" since 70716 BEGINS
+ZZL 70796 look Donnie since 70796; before You since 70716; stood 80; action "idle" since 70796 BEGINS
+ZZL 70868 look cards since 70868; before Donnie since 70796; stood 72; action "idle" since 70796
+ZZL 70984 look Vince since 70984; before cards since 70868; stood 116; action "idle" since 70984 BEGINS
+ZZL 71016 look Donnie since 71016; before Vince since 70984; stood 32; action "idle" since 70984
+ZZL 71060 look You since 71060; before Donnie since 71016; stood 44; action "idle" since 71060 BEGINS
+ZZL 71112 look Vince since 71112; before You since 71060; stood 52; action "idle" since 71060
+ZZL 71172 look You since 71172; before Vince since 71112; stood 60; action "idle" since 71060
+ZZL 71244 look Vince since 71244; before You since 71172; stood 72; action "idle" since 71060
+ZZL 71276 look You since 71276; before Vince since 71244; stood 32; action "idle" since 71060
+ZZL 71360 look cards since 71360; before You since 71276; stood 84; action "idle" since 71060
+ZZL 71376 look You since 71376; before cards since 71360; stood 16; action "idle" since 71060
+ZZL 71416 look Donnie since 71416; before You since 71376; stood 40; action "idle" since 71060
+ZZL 71488 look cards since 71488; before Donnie since 71416; stood 72; action "idle" since 71060
+ZZL 71536 look pot since 71536; before cards since 71488; stood 48; action "raise" since 71536 BEGINS
+ZZL 71592 look You since 71592; before pot since 71536; stood 56; action "idle" since 71592 BEGINS
+ZZL 71664 look pot since 71664; before You since 71592; stood 72; action "idle" since 71592
+ZZL 71680 look deck since 71680; before pot since 71664; stood 16; action "square the deck" since 71680 BEGINS
+ZZL 71740 look Donnie since 71740; before deck since 71680; stood 60; action "take a fold" since 71740 BEGINS
+ZZL 71904 look You since 71904; before Donnie since 71740; stood 164; action "idle" since 71792
+ZZL 71976 look cards since 71976; before You since 71904; stood 72; action "idle" since 71792
+ZZL 72068 look You since 72068; before cards since 71976; stood 92; action "idle" since 71792
+ZZL 72116 look Vince since 72116; before You since 72068; stood 48; action "idle" since 71792
+ZZL 72168 look pot since 72168; before Vince since 72116; stood 52; action "call" since 72168 BEGINS
+ZZL 72220 look You since 72220; before pot since 72168; stood 52; action "idle" since 72220 BEGINS
+ZZL 72256 look Vince since 72256; before You since 72220; stood 36; action "idle" since 72256 BEGINS
+ZZL 72296 look You since 72296; before Vince since 72256; stood 40; action "call for the cards" since 72296 BEGINS
+ZZL 72348 look Vince since 72348; before You since 72296; stood 52; action "idle" since 72348 BEGINS
+ZZL 72396 look You since 72396; before Vince since 72348; stood 48; action "idle" since 72348
+ZZL 72516 look Vince since 72516; before You since 72396; stood 120; action "idle" since 72480
+ZZL 72588 look You since 72588; before Vince since 72516; stood 72; action "idle" since 72480
+ZZL 72992 look pot since 72992; before You since 72588; stood 404; action "idle" since 72480
+ZZL 72996 look cards since 72996; before pot since 72992; stood 4; action "show his cards" since 72996 BEGINS
+ZZL 73068 look pot since 73068; before cards since 72996; stood 72; action "idle" since 73068 BEGINS
+ZZL 73220 look You since 73220; before pot since 73068; stood 152; action "idle" since 73220 BEGINS
+ZZL 73320 look Vince since 73320; before You since 73220; stood 100; action "idle" since 73220
+ZZL 73368 look table since 73368; before Vince since 73320; stood 48; action "gather the cards" since 73368 BEGINS
+ZZL 73476 look Donnie since 73476; before table since 73368; stood 108; action "sip" since 73476 BEGINS
+ZZL 73488 look You since 73488; before Donnie since 73476; stood 12; action "call the ante" since 73488 BEGINS
+ZZL 73532 look Donnie since 73532; before You since 73488; stood 44; action "idle" since 73512
+ZZL 73604 look table since 73604; before Donnie since 73532; stood 72; action "idle" since 73512
+ZZL 73632 look pot since 73632; before table since 73604; stood 28; action "ante" since 73632 BEGINS
+ZZL 73684 look Vince since 73684; before pot since 73632; stood 52; action "idle" since 73684 BEGINS
+ZZL 73848 look You since 73848; before Vince since 73684; stood 164; action "idle" since 73684
+ZZL 73908 look deck since 73908; before You since 73848; stood 60; action "shuffle" since 73908 BEGINS
+ZZL 74136 look You since 74136; before deck since 73908; stood 228; action "idle" since 74136 BEGINS
+ZZL 74148 look deck since 74148; before You since 74136; stood 12; action "deal" since 74148 BEGINS
+ZZL 74436 look Vince since 74436; before deck since 74148; stood 288; action "puff his cigar" since 74436 BEGINS
+ZZL 74448 look cards since 74448; before Vince since 74436; stood 12; action "look at his cards" since 74448 BEGINS
+ZZL 74528 look You since 74528; before cards since 74448; stood 80; action "idle" since 74528 BEGINS
+ZZL 74540 look Donnie since 74540; before You since 74528; stood 12; action "idle" since 74528
+ZZL 74612 look glass since 74612; before Donnie since 74540; stood 72; action "idle" since 74528
+ZZL 74640 look You since 74640; before glass since 74612; stood 28; action "idle" since 74528
+ZZL 75036 look Vince since 75036; before You since 74640; stood 396; action "idle" since 74528
+ZZL 75052 look You since 75052; before Vince since 75036; stood 16; action "idle" since 74528
+ZZL 75092 look Donnie since 75092; before You since 75052; stood 40; action "idle" since 74528
+ZZL 75164 look You since 75164; before Donnie since 75092; stood 72; action "idle" since 74528
+ZZL 75184 look cards since 75184; before You since 75164; stood 20; action "idle" since 74528
+ZZL 75256 look pot since 75256; before cards since 75184; stood 72; action "call" since 75256 BEGINS
+ZZL 75308 look Donnie since 75308; before pot since 75256; stood 52; action "idle" since 75308 BEGINS
+ZZL 75420 look pot since 75420; before Donnie since 75308; stood 112; action "idle" since 75308
+ZZL 75492 look glass since 75492; before pot since 75420; stood 72; action "idle" since 75308
+ZZL 75512 look Donnie since 75512; before glass since 75492; stood 20; action "idle" since 75308
+ZZL 75560 look You since 75560; before Donnie since 75512; stood 48; action "idle" since 75308
+ZZL 75632 look Vince since 75632; before You since 75560; stood 72; action "idle" since 75308
+ZZL 75712 look Donnie since 75712; before Vince since 75632; stood 80; action "deal the draw" since 75712 BEGINS
+ZZL 75792 look glass since 75792; before Donnie since 75712; stood 80; action "idle" since 75792 BEGINS
+ZZL 75816 look You since 75816; before glass since 75792; stood 24; action "idle" since 75792
+ZZL 76016 look Donnie since 76016; before You since 75816; stood 200; action "idle" since 75792
+ZZL 76200 look You since 76200; before Donnie since 76016; stood 184; action "idle" since 75792
+ZZL 76408 look Vince since 76408; before You since 76200; stood 208; action "idle" since 75792
+ZZL 76432 look You since 76432; before Vince since 76408; stood 24; action "nudge" since 76432 BEGINS
+ZZL 76480 look Donnie since 76480; before You since 76432; stood 48; action "idle" since 76480 BEGINS
+ZZL 76644 look You since 76644; before Donnie since 76480; stood 164; action "idle" since 76480
+ZZL 76740 look cards since 76740; before You since 76644; stood 96; action "idle" since 76480
+ZZL 76884 look You since 76884; before cards since 76740; stood 144; action "idle" since 76480
+ZZL 76996 look Donnie since 76996; before You since 76884; stood 112; action "idle" since 76480
+ZZL 77104 look You since 77104; before Donnie since 76996; stood 108; action "idle" since 77104 BEGINS
+ZZL 77144 look Donnie since 77144; before You since 77104; stood 40; action "idle" since 77104
+ZZL 77192 look You since 77192; before Donnie since 77144; stood 48; action "wave it back" since 77192 BEGINS
+ZZL 77456 look Donnie since 77456; before You since 77192; stood 264; action "idle" since 77448
+ZZL 77540 look Vince since 77540; before Donnie since 77456; stood 84; action "deal the draw" since 77540 BEGINS
+ZZL 77620 look cards since 77620; before Vince since 77540; stood 80; action "idle" since 77620 BEGINS
+ZZL 77812 look You since 77812; before cards since 77620; stood 192; action "idle" since 77812 BEGINS
+ZZL 77844 look Donnie since 77844; before You since 77812; stood 32; action "idle" since 77812
+ZZL 77864 look deck since 77864; before Donnie since 77844; stood 20; action "square the deck" since 77864 BEGINS
+ZZL 78040 look You since 78040; before deck since 77864; stood 176; action "idle" since 78040 BEGINS
+ZZL 78208 look Vince since 78208; before You since 78040; stood 168; action "idle" since 78040
+ZZL 78220 look You since 78220; before Vince since 78208; stood 12; action "idle" since 78040
+ZZL 78260 look Vince since 78260; before You since 78220; stood 40; action "idle" since 78040
+ZZL 78332 look pot since 78332; before Vince since 78260; stood 72; action "idle" since 78040
+ZZL 78344 look cards since 78344; before pot since 78332; stood 12; action "idle" since 78040
+ZZL 78496 look pot since 78496; before cards since 78344; stood 152; action "raise" since 78496 BEGINS
+ZZL 78552 look You since 78552; before pot since 78496; stood 56; action "idle" since 78552 BEGINS
+ZZL 78624 look Donnie since 78624; before You since 78552; stood 72; action "take a fold" since 78624 BEGINS
+ZZL 78780 look You since 78780; before Donnie since 78624; stood 156; action "idle" since 78676
+ZZL 78868 look Vince since 78868; before You since 78780; stood 88; action "puff his cigar" since 78848
+ZZL 78880 look You since 78880; before Vince since 78868; stood 12; action "puff his cigar" since 78848
+ZZL 78916 look Donnie since 78916; before You since 78880; stood 36; action "puff his cigar" since 78848
+ZZL 79032 look Vince since 79032; before Donnie since 78916; stood 116; action "take a fold" since 79032 BEGINS
+ZZL 79084 look pot since 79084; before Vince since 79032; stood 52; action "idle" since 79084 BEGINS
+ZZL 79200 look discards since 79200; before pot since 79084; stood 116; action "fold" since 79200 BEGINS
+ZZL 79236 look pot since 79236; before discards since 79200; stood 36; action "push the pot" since 79236 BEGINS
+ZZL 79304 look You since 79304; before pot since 79236; stood 68; action "push the pot" since 79236
+ZZL 79452 look Vince since 79452; before You since 79304; stood 148; action "idle" since 79336
+ZZL 79456 look You since 79456; before Vince since 79452; stood 4; action "idle" since 79336
+ZZL 79500 look Vince since 79500; before You since 79456; stood 44; action "idle" since 79336
+ZZL 79572 look You since 79572; before Vince since 79500; stood 72; action "idle" since 79336
+ZZL 79716 look Vince since 79716; before You since 79572; stood 144; action "idle" since 79336
+ZZL 79788 look You since 79788; before Vince since 79716; stood 72; action "idle" since 79336
+ZZL 79968 look Donnie since 79968; before You since 79788; stood 180; action "idle" since 79336
+ZZL 80016 look table since 80016; before Donnie since 79968; stood 48; action "gather the cards" since 80016 BEGINS
+ZZL 80124 look Donnie since 80124; before table since 80016; stood 108; action "idle" since 80124 BEGINS
+ZZL 80136 look You since 80136; before Donnie since 80124; stood 12; action "call the ante" since 80136 BEGINS
+ZZL 80196 look Donnie since 80196; before You since 80136; stood 60; action "idle" since 80160
+ZZL 80256 look pot since 80256; before Donnie since 80196; stood 60; action "ante" since 80256 BEGINS
+ZZL 80308 look You since 80308; before pot since 80256; stood 52; action "idle" since 80308 BEGINS
+ZZL 80348 look deck since 80348; before You since 80308; stood 40; action "square the deck" since 80348 BEGINS
+ZZL 80696 look Vince since 80696; before deck since 80348; stood 348; action "idle" since 80696 BEGINS
+ZZL 80708 look deck since 80708; before Vince since 80696; stood 12; action "deal" since 80708 BEGINS
+ZZL 80996 look pot since 80996; before deck since 80708; stood 288; action "puff his cigar" since 80996 BEGINS
+ZZL 81008 look cards since 81008; before pot since 80996; stood 12; action "look at his cards" since 81008 BEGINS
+ZZL 81088 look You since 81088; before cards since 81008; stood 80; action "idle" since 81088 BEGINS
+ZZL 81216 look cards since 81216; before You since 81088; stood 128; action "idle" since 81088
+ZZL 81304 look You since 81304; before cards since 81216; stood 88; action "idle" since 81088
+ZZL 81376 look Vince since 81376; before You since 81304; stood 72; action "idle" since 81088
+ZZL 81408 look You since 81408; before Vince since 81376; stood 32; action "idle" since 81088
+ZZL 81480 look Vince since 81480; before You since 81408; stood 72; action "idle" since 81088
+ZZL 81552 look You since 81552; before Vince since 81480; stood 72; action "idle" since 81088
+ZZL 81596 look Donnie since 81596; before You since 81552; stood 44; action "idle" since 81088
+ZZL 81688 look cards since 81688; before Donnie since 81596; stood 92; action "idle" since 81088
+ZZL 81756 look table since 81756; before cards since 81688; stood 68; action "top up" since 81756 BEGINS
+ZZL 81780 look pot since 81780; before table since 81756; stood 24; action "call" since 81780 BEGINS
+ZZL 81804 look You since 81804; before pot since 81780; stood 24; action "idle" since 81804 BEGINS
+ZZL 81844 look Donnie since 81844; before You since 81804; stood 40; action "idle" since 81804
+ZZL 81856 look You since 81856; before Donnie since 81844; stood 12; action "idle" since 81804
+ZZL 81892 look Donnie since 81892; before You since 81856; stood 36; action "idle" since 81804
+ZZL 81964 look Vince since 81964; before Donnie since 81892; stood 72; action "idle" since 81804
+ZZL 82020 look Donnie since 82020; before Vince since 81964; stood 56; action "deal the draw" since 82020 BEGINS
+ZZL 82100 look cards since 82100; before Donnie since 82020; stood 80; action "puff his cigar" since 82100 BEGINS
+ZZL 82124 look You since 82124; before cards since 82100; stood 24; action "idle" since 82124 BEGINS
+ZZL 82212 look cards since 82212; before You since 82124; stood 88; action "idle" since 82124
+ZZL 82348 look You since 82348; before cards since 82212; stood 136; action "deal the draw" since 82348 BEGINS
+ZZL 82428 look Donnie since 82428; before You since 82348; stood 80; action "idle" since 82428 BEGINS
+ZZL 82500 look Vince since 82500; before Donnie since 82428; stood 72; action "idle" since 82428
+ZZL 82640 look cards since 82640; before Vince since 82500; stood 140; action "idle" since 82588
+ZZL 82780 look You since 82780; before cards since 82640; stood 140; action "idle" since 82780 BEGINS
+ZZL 82812 look Donnie since 82812; before You since 82780; stood 32; action "idle" since 82780
+ZZL 82856 look You since 82856; before Donnie since 82812; stood 44; action "idle" since 82780
+ZZL 82908 look Donnie since 82908; before You since 82856; stood 52; action "idle" since 82780
+ZZL 82980 look You since 82980; before Donnie since 82908; stood 72; action "idle" since 82780
+ZZL 83164 look Donnie since 83164; before You since 82980; stood 184; action "idle" since 82780
+ZZL 83396 look Vince since 83396; before Donnie since 83164; stood 232; action "idle" since 83396 BEGINS
+ZZL 83580 look pot since 83580; before Vince since 83396; stood 184; action "idle" since 83396
+ZZL 83728 look You since 83728; before pot since 83580; stood 148; action "nudge" since 83728 BEGINS
+ZZL 83880 look glass since 83880; before You since 83728; stood 152; action "idle" since 83776
+ZZL 84084 look You since 84084; before glass since 83880; stood 204; action "idle" since 84084 BEGINS
+ZZL 84212 look Donnie since 84212; before You since 84084; stood 128; action "idle" since 84084
+ZZL 84300 look You since 84300; before Donnie since 84212; stood 88; action "idle" since 84084
+ZZL 84660 look Vince since 84660; before You since 84300; stood 360; action "idle" since 84556
+ZZL 84672 look You since 84672; before Vince since 84660; stood 12; action "idle" since 84556
+ZZL 84744 look Donnie since 84744; before You since 84672; stood 72; action "idle" since 84556
+ZZL 84856 look cards since 84856; before Donnie since 84744; stood 112; action "idle" since 84556
+ZZL 84972 look pot since 84972; before cards since 84856; stood 116; action "call" since 84972 BEGINS
+ZZL 85024 look Vince since 85024; before pot since 84972; stood 52; action "idle" since 85024 BEGINS
+ZZL 85064 look You since 85064; before Vince since 85024; stood 40; action "call for the cards" since 85064 BEGINS
+ZZL 85116 look Vince since 85116; before You since 85064; stood 52; action "idle" since 85116 BEGINS
+ZZL 85184 look Donnie since 85184; before Vince since 85116; stood 68; action "read a hand" since 85184 BEGINS
+ZZL 85280 look You since 85280; before Donnie since 85184; stood 96; action "read a hand" since 85280 BEGINS
+ZZL 85332 look Donnie since 85332; before You since 85280; stood 52; action "idle" since 85332 BEGINS
+ZZL 85400 look Vince since 85400; before Donnie since 85332; stood 68; action "read a hand" since 85400 BEGINS
+ZZL 85452 look cards since 85452; before Vince since 85400; stood 52; action "idle" since 85452 BEGINS
+ZZL 85592 look You since 85592; before cards since 85452; stood 140; action "puff his cigar" since 85592 BEGINS
+ZZL 85612 look pot since 85612; before You since 85592; stood 20; action "push the pot" since 85612 BEGINS
+ZZL 85748 look You since 85748; before pot since 85612; stood 136; action "idle" since 85748 BEGINS
+ZZL 85880 look table since 85880; before You since 85748; stood 132; action "gather the cards" since 85880 BEGINS
+ZZL 85988 look pot since 85988; before table since 85880; stood 108; action "idle" since 85988 BEGINS
+ZZL 86000 look You since 86000; before pot since 85988; stood 12; action "call the ante" since 86000 BEGINS
+ZZL 86044 look Donnie since 86044; before You since 86000; stood 44; action "idle" since 86024
+ZZL 86116 look glass since 86116; before Donnie since 86044; stood 72; action "idle" since 86024
+ZZL 86144 look pot since 86144; before glass since 86116; stood 28; action "ante" since 86144 BEGINS
+ZZL 86196 look You since 86196; before pot since 86144; stood 52; action "idle" since 86196 BEGINS
+ZZL 86496 look deck since 86496; before You since 86196; stood 300; action "shuffle" since 86496 BEGINS
+ZZL 86724 look table since 86724; before deck since 86496; stood 228; action "idle" since 86724 BEGINS
+ZZL 86736 look deck since 86736; before table since 86724; stood 12; action "deal" since 86736 BEGINS
+ZZL 87024 look Vince since 87024; before deck since 86736; stood 288; action "puff his cigar" since 87024 BEGINS
+ZZL 87036 look cards since 87036; before Vince since 87024; stood 12; action "look at his cards" since 87036 BEGINS
+ZZL 87116 look Donnie since 87116; before cards since 87036; stood 80; action "idle" since 87116 BEGINS
+ZZL 87264 look You since 87264; before Donnie since 87116; stood 148; action "idle" since 87116
+ZZL 87336 look Vince since 87336; before You since 87264; stood 72; action "idle" since 87116
+ZZL 87368 look You since 87368; before Vince since 87336; stood 32; action "idle" since 87116
+ZZL 87440 look Vince since 87440; before You since 87368; stood 72; action "idle" since 87116
+ZZL 87456 look Donnie since 87456; before Vince since 87440; stood 16; action "idle" since 87116
+ZZL 87528 look glass since 87528; before Donnie since 87456; stood 72; action "idle" since 87116
+ZZL 87564 look cards since 87564; before glass since 87528; stood 36; action "idle" since 87116
+ZZL 87724 look discards since 87724; before cards since 87564; stood 160; action "fold" since 87724 BEGINS
+ZZL 87772 look Vince since 87772; before discards since 87724; stood 48; action "idle" since 87772 BEGINS
+ZZL 87812 look You since 87812; before Vince since 87772; stood 40; action "idle" since 87772
+ZZL 87884 look Donnie since 87884; before You since 87812; stood 72; action "idle" since 87772
+ZZL 87920 look You since 87920; before Donnie since 87884; stood 36; action "idle" since 87772
+ZZL 87992 look table since 87992; before You since 87920; stood 72; action "idle" since 87772
+ZZL 88120 look You since 88120; before table since 87992; stood 128; action "idle" since 87772
+ZZL 88228 look Donnie since 88228; before You since 88120; stood 108; action "idle" since 88192
+ZZL 88240 look You since 88240; before Donnie since 88228; stood 12; action "idle" since 88192
+ZZL 88276 look Donnie since 88276; before You since 88240; stood 36; action "idle" since 88192
+ZZL 88348 look glass since 88348; before Donnie since 88276; stood 72; action "idle" since 88192
+ZZL 88432 look Donnie since 88432; before glass since 88348; stood 84; action "deal the draw" since 88432 BEGINS
+ZZL 88512 look glass since 88512; before Donnie since 88432; stood 80; action "idle" since 88512 BEGINS
+ZZL 88556 look Vince since 88556; before glass since 88512; stood 44; action "deal the draw" since 88556 BEGINS
+ZZL 88652 look Donnie since 88652; before Vince since 88556; stood 96; action "idle" since 88636
+ZZL 88696 look Vince since 88696; before Donnie since 88652; stood 44; action "lean back" since 88684
+ZZL 88744 look You since 88744; before Vince since 88696; stood 48; action "lean back" since 88684
+ZZL 88816 look Vince since 88816; before You since 88744; stood 72; action "idle" since 88772
+ZZL 88900 look Donnie since 88900; before Vince since 88816; stood 84; action "idle" since 88772
+ZZL 88972 look glass since 88972; before Donnie since 88900; stood 72; action "idle" since 88772
+ZZL 89076 look Vince since 89076; before glass since 88972; stood 104; action "idle" since 88772
+ZZL 89168 look pot since 89168; before Vince since 89076; stood 92; action "puff his cigar" since 89104
+ZZL 89256 look You since 89256; before pot since 89168; stood 88; action "call for the cards" since 89256 BEGINS
+ZZL 89320 look Vince since 89320; before You since 89256; stood 64; action "idle" since 89308
+ZZL 89396 look Donnie since 89396; before Vince since 89320; stood 76; action "read a hand" since 89396 BEGINS
+ZZL 89608 look Vince since 89608; before Donnie since 89396; stood 212; action "read a hand" since 89608 BEGINS
+ZZL 89660 look Donnie since 89660; before Vince since 89608; stood 52; action "puff his cigar" since 89660 BEGINS
+ZZL 89784 look pot since 89784; before Donnie since 89660; stood 124; action "push the pot" since 89784 BEGINS
+ZZL 89920 look glass since 89920; before pot since 89784; stood 136; action "idle" since 89920 BEGINS
+ZZL 89932 look Donnie since 89932; before glass since 89920; stood 12; action "idle" since 89920
+ZZL 90004 look You since 90004; before Donnie since 89932; stood 72; action "idle" since 89920
+ZZL 90052 look table since 90052; before You since 90004; stood 48; action "gather the cards" since 90052 BEGINS
+ZZL 90160 look Donnie since 90160; before table since 90052; stood 108; action "idle" since 90160 BEGINS
+ZZL 90172 look You since 90172; before Donnie since 90160; stood 12; action "call the ante" since 90172 BEGINS
+ZZL 90232 look table since 90232; before You since 90172; stood 60; action "idle" since 90196
+ZZL 90292 look pot since 90292; before table since 90232; stood 60; action "ante" since 90292 BEGINS
+ZZL 90344 look Vince since 90344; before pot since 90292; stood 52; action "idle" since 90344 BEGINS
+ZZL 90500 look You since 90500; before Vince since 90344; stood 156; action "puff his cigar" since 90376
+ZZL 90560 look deck since 90560; before You since 90500; stood 60; action "shuffle" since 90560 BEGINS
+ZZL 90600 look You since 90600; before deck since 90560; stood 40; action "shuffle" since 90560
+ZZL 90640 look deck since 90640; before You since 90600; stood 40; action "shuffle" since 90560
+ZZL 90720 look You since 90720; before deck since 90640; stood 80; action "shuffle" since 90560
+ZZL 90760 look deck since 90760; before You since 90720; stood 40; action "shuffle" since 90560
+ZZL 90788 look You since 90788; before deck since 90760; stood 28; action "idle" since 90788 BEGINS
+ZZL 90808 look deck since 90808; before You since 90788; stood 20; action "deal" since 90808 BEGINS
+ZZL 91096 look deck since 91096; before deck since 90808; stood 288; action "square the deck" since 91096 BEGINS
+ZZL 91108 look cards since 91108; before deck since 91096; stood 12; action "look at his cards" since 91108 BEGINS
+ZZL 91188 look Vince since 91188; before cards since 91108; stood 80; action "idle" since 91188 BEGINS
+ZZL 91196 look Donnie since 91196; before Vince since 91188; stood 8; action "idle" since 91188
+ZZL 91268 look glass since 91268; before Donnie since 91196; stood 72; action "idle" since 91188
+ZZL 91364 look You since 91364; before glass since 91268; stood 96; action "idle" since 91188
+ZZL 91436 look Vince since 91436; before You since 91364; stood 72; action "idle" since 91188
+ZZL 91468 look You since 91468; before Vince since 91436; stood 32; action "idle" since 91188
+ZZL 91620 look Vince since 91620; before You since 91468; stood 152; action "idle" since 91188
+ZZL 91636 look You since 91636; before Vince since 91620; stood 16; action "idle" since 91188
+ZZL 91676 look Donnie since 91676; before You since 91636; stood 40; action "idle" since 91188
+ZZL 91744 look cards since 91744; before Donnie since 91676; stood 68; action "idle" since 91188
+ZZL 91816 look pot since 91816; before cards since 91744; stood 72; action "idle" since 91188
+ZZL 91880 look Vince since 91880; before pot since 91816; stood 64; action "idle" since 91880 BEGINS
+ZZL 91924 look You since 91924; before Vince since 91880; stood 44; action "idle" since 91880
+ZZL 92024 look Donnie since 92024; before You since 91924; stood 100; action "idle" since 91880
+ZZL 92036 look You since 92036; before Donnie since 92024; stood 12; action "idle" since 91880
+ZZL 92072 look Vince since 92072; before You since 92036; stood 36; action "idle" since 91880
+ZZL 92144 look Donnie since 92144; before Vince since 92072; stood 72; action "idle" since 91880
+ZZL 92276 look You since 92276; before Donnie since 92144; stood 132; action "idle" since 92276 BEGINS
+ZZL 92528 look Donnie since 92528; before You since 92276; stood 252; action "idle" since 92276
+ZZL 92560 look You since 92560; before Donnie since 92528; stood 32; action "deal the draw" since 92560 BEGINS
+ZZL 92640 look Vince since 92640; before You since 92560; stood 80; action "idle" since 92640 BEGINS
+ZZL 92712 look cards since 92712; before Vince since 92640; stood 72; action "idle" since 92640
+ZZL 92744 look Vince since 92744; before cards since 92712; stood 32; action "deal the draw" since 92744 BEGINS
+ZZL 92824 look cards since 92824; before Vince since 92744; stood 80; action "idle" since 92824 BEGINS
+ZZL 92952 look You since 92952; before cards since 92824; stood 128; action "idle" since 92952 BEGINS
+ZZL 92984 look Donnie since 92984; before You since 92952; stood 32; action "idle" since 92952
+ZZL 93028 look You since 93028; before Donnie since 92984; stood 44; action "idle" since 92952
+ZZL 93076 look Vince since 93076; before You since 93028; stood 48; action "idle" since 92952
+ZZL 93124 look You since 93124; before Vince since 93076; stood 48; action "idle" since 92952
+ZZL 93336 look deck since 93336; before You since 93124; stood 212; action "square the deck" since 93336 BEGINS
+ZZL 93512 look Vince since 93512; before deck since 93336; stood 176; action "idle" since 93512 BEGINS
+ZZL 93544 look You since 93544; before Vince since 93512; stood 32; action "idle" since 93512
+ZZL 93588 look Donnie since 93588; before You since 93544; stood 44; action "idle" since 93512
+ZZL 93680 look cards since 93680; before Donnie since 93588; stood 92; action "idle" since 93512
+ZZL 93752 look pot since 93752; before cards since 93680; stood 72; action "idle" since 93512
+ZZL 93888 look discards since 93888; before pot since 93752; stood 136; action "fold" since 93888 BEGINS
+ZZL 93936 look You since 93936; before discards since 93888; stood 48; action "idle" since 93936 BEGINS
+ZZL 94040 look Vince since 94040; before You since 93936; stood 104; action "idle" since 94028
+ZZL 94116 look Donnie since 94116; before Vince since 94040; stood 76; action "read a hand" since 94116 BEGINS
+ZZL 94168 look glass since 94168; before Donnie since 94116; stood 52; action "idle" since 94168 BEGINS
+ZZL 94184 look You since 94184; before glass since 94168; stood 16; action "read a hand" since 94184 BEGINS
+ZZL 94236 look Vince since 94236; before You since 94184; stood 52; action "idle" since 94236 BEGINS
+ZZL 94344 look Donnie since 94344; before Vince since 94236; stood 108; action "idle" since 94236
+ZZL 94412 look Vince since 94412; before Donnie since 94344; stood 68; action "read a hand" since 94412 BEGINS
+ZZL 94464 look deck since 94464; before Vince since 94412; stood 52; action "square the deck" since 94464 BEGINS
+ZZL 94504 look pot since 94504; before deck since 94464; stood 40; action "push the pot" since 94504 BEGINS
+ZZL 94548 look You since 94548; before pot since 94504; stood 44; action "push the pot" since 94504
+ZZL 94588 look pot since 94588; before You since 94548; stood 40; action "push the pot" since 94504
+ZZL 94640 look You since 94640; before pot since 94588; stood 52; action "idle" since 94640 BEGINS
+ZZL 94772 look Vince since 94772; before You since 94640; stood 132; action "idle" since 94640
+ZZL 94820 look table since 94820; before Vince since 94772; stood 48; action "gather the cards" since 94820 BEGINS
+ZZL 94928 look Donnie since 94928; before table since 94820; stood 108; action "idle" since 94928 BEGINS
+ZZL 94940 look You since 94940; before Donnie since 94928; stood 12; action "call the ante" since 94940 BEGINS
+ZZL 94996 look Vince since 94996; before You since 94940; stood 56; action "idle" since 94964
+ZZL 95060 look pot since 95060; before Vince since 94996; stood 64; action "ante" since 95060 BEGINS
+ZZL 95112 look glass since 95112; before pot since 95060; stood 52; action "idle" since 95112 BEGINS
+ZZL 95272 look You since 95272; before glass since 95112; stood 160; action "puff his cigar" since 95172
+ZZL 95332 look deck since 95332; before You since 95272; stood 60; action "shuffle" since 95332 BEGINS
+ZZL 95560 look glass since 95560; before deck since 95332; stood 228; action "idle" since 95560 BEGINS
+ZZL 95572 look deck since 95572; before glass since 95560; stood 12; action "deal" since 95572 BEGINS
+ZZL 95860 look Vince since 95860; before deck since 95572; stood 288; action "puff his cigar" since 95860 BEGINS
+ZZL 95872 look cards since 95872; before Vince since 95860; stood 12; action "look at his cards" since 95872 BEGINS
+ZZL 95952 look pot since 95952; before cards since 95872; stood 80; action "idle" since 95952 BEGINS
+ZZL 95960 look Donnie since 95960; before pot since 95952; stood 8; action "idle" since 95952
+ZZL 96032 look glass since 96032; before Donnie since 95960; stood 72; action "idle" since 95952
+ZZL 96128 look You since 96128; before glass since 96032; stood 96; action "idle" since 95952
+ZZL 96260 look Donnie since 96260; before You since 96128; stood 132; action "idle" since 95952
+ZZL 96348 look You since 96348; before Donnie since 96260; stood 88; action "idle" since 95952
+ZZL 96528 look Vince since 96528; before You since 96348; stood 180; action "idle" since 95952
+ZZL 96544 look Donnie since 96544; before Vince since 96528; stood 16; action "idle" since 95952
+ZZL 96612 look Vince since 96612; before Donnie since 96544; stood 68; action "take a fold" since 96612 BEGINS
+ZZL 96664 look cards since 96664; before Vince since 96612; stood 52; action "idle" since 96664 BEGINS
+ZZL 96748 look Donnie since 96748; before cards since 96664; stood 84; action "idle" since 96664
+ZZL 96900 look cards since 96900; before Donnie since 96748; stood 152; action "idle" since 96664
+ZZL 97024 look Vince since 97024; before cards since 96900; stood 124; action "idle" since 96664
+ZZL 97068 look You since 97068; before Vince since 97024; stood 44; action "idle" since 96664
+ZZL 97164 look pot since 97164; before You since 97068; stood 96; action "raise" since 97164 BEGINS
+ZZL 97220 look You since 97220; before pot since 97164; stood 56; action "idle" since 97220 BEGINS
+ZZL 97292 look cards since 97292; before You since 97220; stood 72; action "idle" since 97220
+ZZL 97352 look You since 97352; before cards since 97292; stood 60; action "idle" since 97220
+ZZL 97512 look Donnie since 97512; before You since 97352; stood 160; action "idle" since 97456
+ZZL 97692 look pot since 97692; before Donnie since 97512; stood 180; action "idle" since 97456
+ZZL 97732 look You since 97732; before pot since 97692; stood 40; action "wave it back" since 97732 BEGINS
+ZZL 97972 look Vince since 97972; before You since 97732; stood 240; action "idle" since 97948
+ZZL 97988 look Donnie since 97988; before Vince since 97972; stood 16; action "idle" since 97948
+ZZL 98000 look You since 98000; before Donnie since 97988; stood 12; action "idle" since 97948
+ZZL 98036 look Donnie since 98036; before You since 98000; stood 36; action "idle" since 97948
+ZZL 98108 look glass since 98108; before Donnie since 98036; stood 72; action "idle" since 97948
+ZZL 98116 look Donnie since 98116; before glass since 98108; stood 8; action "deal the draw" since 98116 BEGINS
+ZZL 98196 look cards since 98196; before Donnie since 98116; stood 80; action "idle" since 98196 BEGINS
+ZZL 98372 look You since 98372; before cards since 98196; stood 176; action "idle" since 98372 BEGINS
+ZZL 98392 look Donnie since 98392; before You since 98372; stood 20; action "idle" since 98372
+ZZL 98440 look You since 98440; before Donnie since 98392; stood 48; action "idle" since 98372
+ZZL 98488 look Donnie since 98488; before You since 98440; stood 48; action "idle" since 98372
+ZZL 98532 look cards since 98532; before Donnie since 98488; stood 44; action "idle" since 98372
+ZZL 98604 look pot since 98604; before cards since 98532; stood 72; action "idle" since 98372
+ZZL 98616 look discards since 98616; before pot since 98604; stood 12; action "fold" since 98616 BEGINS
+ZZL 98652 look pot since 98652; before discards since 98616; stood 36; action "push the pot" since 98652 BEGINS
+ZZL 98752 look Donnie since 98752; before pot since 98652; stood 100; action "idle" since 98752 BEGINS
+ZZL 98788 look You since 98788; before Donnie since 98752; stood 36; action "idle" since 98752
+ZZL 98908 look Vince since 98908; before You since 98788; stood 120; action "idle" since 98752
+ZZL 99004 look Donnie since 99004; before Vince since 98908; stood 96; action "idle" since 98752
+ZZL 99076 look pot since 99076; before Donnie since 99004; stood 72; action "idle" since 98752
+ZZL 99124 look table since 99124; before pot since 99076; stood 48; action "gather the cards" since 99124 BEGINS
+ZZL 99232 look pot since 99232; before table since 99124; stood 108; action "idle" since 99232 BEGINS
+ZZL 99244 look You since 99244; before pot since 99232; stood 12; action "call the ante" since 99244 BEGINS
+ZZL 99288 look Vince since 99288; before You since 99244; stood 44; action "idle" since 99268
+ZZL 99384 look pot since 99384; before Vince since 99288; stood 96; action "ante" since 99384 BEGINS
+ZZL 99436 look Vince since 99436; before pot since 99384; stood 52; action "idle" since 99436 BEGINS
+ZZL 99604 look table since 99604; before Vince since 99436; stood 168; action "idle" since 99436
+ZZL 99628 look You since 99628; before table since 99604; stood 24; action "idle" since 99436
+ZZL 99688 look deck since 99688; before You since 99628; stood 60; action "shuffle" since 99688 BEGINS
+ZZL 99916 look pot since 99916; before deck since 99688; stood 228; action "idle" since 99916 BEGINS
+ZZL 99928 look deck since 99928; before pot since 99916; stood 12; action "deal" since 99928 BEGINS
+ZZL 100216 look glass since 100216; before deck since 99928; stood 288; action "sip" since 100216 BEGINS
+ZZL 100228 look cards since 100228; before glass since 100216; stood 12; action "look at his cards" since 100228 BEGINS
+ZZL 100308 look Vince since 100308; before cards since 100228; stood 80; action "idle" since 100308 BEGINS
+ZZL 100316 look Donnie since 100316; before Vince since 100308; stood 8; action "idle" since 100308
+ZZL 100388 look glass since 100388; before Donnie since 100316; stood 72; action "idle" since 100308
+ZZL 100492 look You since 100492; before glass since 100388; stood 104; action "idle" since 100308
+ZZL 100788 look Donnie since 100788; before You since 100492; stood 296; action "idle" since 100308
+ZZL 100824 look cards since 100824; before Donnie since 100788; stood 36; action "idle" since 100308
+ZZL 100960 look pot since 100960; before cards since 100824; stood 136; action "call" since 100960 BEGINS
+ZZL 101012 look Donnie since 101012; before pot since 100960; stood 52; action "idle" since 101012 BEGINS
+ZZL 101076 look You since 101076; before Donnie since 101012; stood 64; action "idle" since 101012
+ZZL 101244 look cards since 101244; before You since 101076; stood 168; action "idle" since 101012
+ZZL 101348 look You since 101348; before cards since 101244; stood 104; action "idle" since 101012
+ZZL 101440 look Donnie since 101440; before You since 101348; stood 92; action "idle" since 101404
+ZZL 101452 look You since 101452; before Donnie since 101440; stood 12; action "idle" since 101404
+ZZL 101488 look Vince since 101488; before You since 101452; stood 36; action "idle" since 101404
+ZZL 101560 look You since 101560; before Vince since 101488; stood 72; action "idle" since 101404
+ZZL 101568 look Donnie since 101568; before You since 101560; stood 8; action "deal the draw" since 101568 BEGINS
+ZZL 101648 look cards since 101648; before Donnie since 101568; stood 80; action "idle" since 101648 BEGINS
+ZZL 101768 look Vince since 101768; before cards since 101648; stood 120; action "deal the draw" since 101768 BEGINS
+ZZL 101848 look pot since 101848; before Vince since 101768; stood 80; action "idle" since 101848 BEGINS
+ZZL 101900 look cards since 101900; before pot since 101848; stood 52; action "dealer draws" since 101900 BEGINS
+ZZL 101980 look You since 101980; before cards since 101900; stood 80; action "idle" since 101980 BEGINS
+ZZL 102012 look Donnie since 102012; before You since 101980; stood 32; action "idle" since 101980
+ZZL 102056 look You since 102056; before Donnie since 102012; stood 44; action "idle" since 101980
+ZZL 102108 look Donnie since 102108; before You since 102056; stood 52; action "idle" since 101980
+ZZL 102180 look cards since 102180; before Donnie since 102108; stood 72; action "idle" since 101980
+ZZL 102212 look Vince since 102212; before cards since 102180; stood 32; action "idle" since 101980
+ZZL 102284 look You since 102284; before Vince since 102212; stood 72; action "idle" since 101980
+ZZL 102320 look cards since 102320; before You since 102284; stood 36; action "idle" since 101980
+ZZL 102512 look pot since 102512; before cards since 102320; stood 192; action "call" since 102512 BEGINS
+ZZL 102564 look Donnie since 102564; before pot since 102512; stood 52; action "idle" since 102564 BEGINS
+ZZL 102636 look Vince since 102636; before Donnie since 102564; stood 72; action "idle" since 102564
+ZZL 102708 look Donnie since 102708; before Vince since 102636; stood 72; action "idle" since 102564
+ZZL 102728 look cards since 102728; before Donnie since 102708; stood 20; action "idle" since 102564
+ZZL 102860 look pot since 102860; before cards since 102728; stood 132; action "call" since 102860 BEGINS
+ZZL 102912 look You since 102912; before pot since 102860; stood 52; action "idle" since 102912 BEGINS
+ZZL 103068 look Donnie since 103068; before You since 102912; stood 156; action "read a hand" since 103068 BEGINS
+ZZL 103244 look Vince since 103244; before Donnie since 103068; stood 176; action "read a hand" since 103244 BEGINS
+ZZL 103296 look cards since 103296; before Vince since 103244; stood 52; action "idle" since 103296 BEGINS
+ZZL 103436 look deck since 103436; before cards since 103296; stood 140; action "square the deck" since 103436 BEGINS
+ZZL 103456 look pot since 103456; before deck since 103436; stood 20; action "push the pot" since 103456 BEGINS
+ZZL 103592 look You since 103592; before pot since 103456; stood 136; action "idle" since 103592 BEGINS
+ZZL 104124 look pot since 104124; before You since 103592; stood 532; action "idle" since 104112
+ZZL 104248 look table since 104248; before pot since 104124; stood 124; action "gather the cards" since 104248 BEGINS
+ZZL 104356 look glass since 104356; before table since 104248; stood 108; action "idle" since 104356 BEGINS
+ZZL 104368 look You since 104368; before glass since 104356; stood 12; action "call the ante" since 104368 BEGINS
+ZZL 104424 look pot since 104424; before You since 104368; stood 56; action "idle" since 104392
+ZZL 104608 look You since 104608; before pot since 104424; stood 184; action "idle" since 104536
+ZZL 104768 look deck since 104768; before You since 104608; stood 160; action "shuffle" since 104768 BEGINS
+ZZL 104808 look You since 104808; before deck since 104768; stood 40; action "shuffle" since 104768
+ZZL 104848 look deck since 104848; before You since 104808; stood 40; action "shuffle" since 104768
+ZZL 104928 look You since 104928; before deck since 104848; stood 80; action "shuffle" since 104768
+ZZL 104968 look deck since 104968; before You since 104928; stood 40; action "shuffle" since 104768
+ZZL 104996 look glass since 104996; before deck since 104968; stood 28; action "idle" since 104996 BEGINS
+ZZL 105152 look Vince since 105152; before glass since 104996; stood 156; action "idle" since 104996
+ZZL 105368 look pot since 105368; before Vince since 105152; stood 216; action "idle" since 104996
+ZZL 105416 look Vince since 105416; before pot since 105368; stood 48; action "idle" since 104996
+ZZL 105488 look deck since 105488; before Vince since 105416; stood 72; action "deal" since 105488 BEGINS
+ZZL 105776 look You since 105776; before deck since 105488; stood 288; action "puff his cigar" since 105776 BEGINS
+ZZL 105788 look cards since 105788; before You since 105776; stood 12; action "look at his cards" since 105788 BEGINS
+ZZL 105868 look Vince since 105868; before cards since 105788; stood 80; action "idle" since 105868 BEGINS
+ZZL 105876 look Donnie since 105876; before Vince since 105868; stood 8; action "idle" since 105868
+ZZL 105948 look Vince since 105948; before Donnie since 105876; stood 72; action "idle" since 105868
+ZZL 106000 look You since 106000; before Vince since 105948; stood 52; action "idle" since 105868
+ZZL 106244 look Vince since 106244; before You since 106000; stood 244; action "idle" since 105868
+ZZL 106408 look You since 106408; before Vince since 106244; stood 164; action "idle" since 105868
+ZZL 106412 look Vince since 106412; before You since 106408; stood 4; action "idle" since 105868
+ZZL 106424 look You since 106424; before Vince since 106412; stood 12; action "idle" since 105868
+ZZL 106496 look Vince since 106496; before You since 106424; stood 72; action "idle" since 105868
+ZZL 106628 look discards since 106628; before Vince since 106496; stood 132; action "fold" since 106628 BEGINS
+ZZL 106676 look Vince since 106676; before discards since 106628; stood 48; action "idle" since 106676 BEGINS
+ZZL 106720 look Donnie since 106720; before Vince since 106676; stood 44; action "idle" since 106676
+ZZL 106736 look Vince since 106736; before Donnie since 106720; stood 16; action "idle" since 106676
+ZZL 106772 look You since 106772; before Vince since 106736; stood 36; action "idle" since 106676
+ZZL 106844 look Vince since 106844; before You since 106772; stood 72; action "idle" since 106676
+ZZL 106884 look Donnie since 106884; before Vince since 106844; stood 40; action "deal the draw" since 106884 BEGINS
+ZZL 106964 look table since 106964; before Donnie since 106884; stood 80; action "idle" since 106964 BEGINS
+ZZL 106988 look You since 106988; before table since 106964; stood 24; action "idle" since 106988 BEGINS
+ZZL 107076 look Donnie since 107076; before You since 106988; stood 88; action "idle" since 106988
+ZZL 107108 look You since 107108; before Donnie since 107076; stood 32; action "deal the draw" since 107108 BEGINS
+ZZL 107188 look Donnie since 107188; before You since 107108; stood 80; action "idle" since 107188 BEGINS
+ZZL 107248 look You since 107248; before Donnie since 107188; stood 60; action "idle" since 107188
+ZZL 107296 look Donnie since 107296; before You since 107248; stood 48; action "idle" since 107188
+ZZL 107340 look You since 107340; before Donnie since 107296; stood 44; action "idle" since 107188
+ZZL 107412 look table since 107412; before You since 107340; stood 72; action "idle" since 107188
+ZZL 107444 look You since 107444; before table since 107412; stood 32; action "idle" since 107188
+ZZL 107632 look pot since 107632; before You since 107444; stood 188; action "idle" since 107188
+ZZL 107648 look You since 107648; before pot since 107632; stood 16; action "idle" since 107188
+ZZL 107692 look Vince since 107692; before You since 107648; stood 44; action "idle" since 107188
+ZZL 107784 look You since 107784; before Vince since 107692; stood 92; action "call for the cards" since 107784 BEGINS
+ZZL 107844 look Vince since 107844; before You since 107784; stood 60; action "idle" since 107836
+ZZL 107924 look Donnie since 107924; before Vince since 107844; stood 80; action "read a hand" since 107924 BEGINS
+ZZL 107976 look Vince since 107976; before Donnie since 107924; stood 52; action "idle" since 107976 BEGINS
+ZZL 108060 look table since 108060; before Vince since 107976; stood 84; action "idle" since 107976
+ZZL 108072 look You since 108072; before table since 108060; stood 12; action "read a hand" since 108072 BEGINS
+ZZL 108124 look Donnie since 108124; before You since 108072; stood 52; action "idle" since 108124 BEGINS
+ZZL 108164 look pot since 108164; before Donnie since 108124; stood 40; action "push the pot" since 108164 BEGINS
+ZZL 108208 look You since 108208; before pot since 108164; stood 44; action "push the pot" since 108164
+ZZL 108248 look pot since 108248; before You since 108208; stood 40; action "push the pot" since 108164
+ZZL 108300 look You since 108300; before pot since 108248; stood 52; action "idle" since 108300 BEGINS
+ZZL 108432 look Donnie since 108432; before You since 108300; stood 132; action "idle" since 108300
+ZZL 108480 look table since 108480; before Donnie since 108432; stood 48; action "gather the cards" since 108480 BEGINS
+ZZL 108588 look Vince since 108588; before table since 108480; stood 108; action "sip" since 108588 BEGINS
+ZZL 108600 look You since 108600; before Vince since 108588; stood 12; action "call the ante" since 108600 BEGINS
+ZZL 108644 look Donnie since 108644; before You since 108600; stood 44; action "idle" since 108624
+ZZL 108716 look pot since 108716; before Donnie since 108644; stood 72; action "idle" since 108624
+ZZL 108876 look You since 108876; before pot since 108716; stood 160; action "idle" since 108792
+ZZL 108996 look Donnie since 108996; before You since 108876; stood 120; action "idle" since 108792
+ZZL 109044 look You since 109044; before Donnie since 108996; stood 48; action "idle" since 108792
+ZZL 109180 look Vince since 109180; before You since 109044; stood 136; action "idle" since 109148
+ZZL 109276 look You since 109276; before Vince since 109180; stood 96; action "idle" since 109148
+ZZL 109336 look deck since 109336; before You since 109276; stood 60; action "shuffle" since 109336 BEGINS
+ZZL 109564 look table since 109564; before deck since 109336; stood 228; action "idle" since 109564 BEGINS
+ZZL 109576 look deck since 109576; before table since 109564; stood 12; action "deal" since 109576 BEGINS
+ZZL 109864 look table since 109864; before deck since 109576; stood 288; action "idle" since 109864 BEGINS
+ZZL 109876 look cards since 109876; before table since 109864; stood 12; action "look at his cards" since 109876 BEGINS
+ZZL 109956 look You since 109956; before cards since 109876; stood 80; action "sip" since 109956 BEGINS
+ZZL 109968 look Donnie since 109968; before You since 109956; stood 12; action "sip" since 109956
+ZZL 110060 look You since 110060; before Donnie since 109968; stood 92; action "sip" since 109956
+ZZL 110352 look Vince since 110352; before You since 110060; stood 292; action "idle" since 110164
+ZZL 110364 look You since 110364; before Vince since 110352; stood 12; action "idle" since 110164
+ZZL 110408 look Vince since 110408; before You since 110364; stood 44; action "idle" since 110164
+ZZL 110500 look cards since 110500; before Vince since 110408; stood 92; action "idle" since 110164
+ZZL 110552 look Vince since 110552; before cards since 110500; stood 52; action "take a fold" since 110552 BEGINS
+ZZL 110604 look cards since 110604; before Vince since 110552; stood 52; action "idle" since 110604 BEGINS
+ZZL 110664 look pot since 110664; before cards since 110604; stood 60; action "raise" since 110664 BEGINS
+ZZL 110720 look Vince since 110720; before pot since 110664; stood 56; action "idle" since 110720 BEGINS
+ZZL 110804 look You since 110804; before Vince since 110720; stood 84; action "idle" since 110720
+ZZL 110876 look Donnie since 110876; before You since 110804; stood 72; action "idle" since 110720
+ZZL 110928 look You since 110928; before Donnie since 110876; stood 52; action "idle" since 110720
+ZZL 111116 look Donnie since 111116; before You since 110928; stood 188; action "idle" since 111080
+ZZL 111128 look You since 111128; before Donnie since 111116; stood 12; action "idle" since 111080
+ZZL 111164 look Donnie since 111164; before You since 111128; stood 36; action "idle" since 111080
+ZZL 111236 look pot since 111236; before Donnie since 111164; stood 72; action "idle" since 111080
+ZZL 111312 look Donnie since 111312; before pot since 111236; stood 76; action "deal the draw" since 111312 BEGINS
+ZZL 111392 look cards since 111392; before Donnie since 111312; stood 80; action "idle" since 111392 BEGINS
+ZZL 111552 look You since 111552; before cards since 111392; stood 160; action "idle" since 111552 BEGINS
+ZZL 111572 look Donnie since 111572; before You since 111552; stood 20; action "idle" since 111552
+ZZL 111620 look You since 111620; before Donnie since 111572; stood 48; action "idle" since 111552
+ZZL 111668 look Vince since 111668; before You since 111620; stood 48; action "idle" since 111552
+ZZL 111712 look cards since 111712; before Vince since 111668; stood 44; action "idle" since 111552
+ZZL 111844 look pot since 111844; before cards since 111712; stood 132; action "call" since 111844 BEGINS
+ZZL 111896 look You since 111896; before pot since 111844; stood 52; action "idle" since 111896 BEGINS
+ZZL 112032 look Vince since 112032; before You since 111896; stood 136; action "idle" since 111988
+ZZL 112056 look Donnie since 112056; before Vince since 112032; stood 24; action "read a hand" since 112056 BEGINS
+ZZL 112108 look cards since 112108; before Donnie since 112056; stood 52; action "idle" since 112108 BEGINS
+ZZL 112248 look You since 112248; before cards since 112108; stood 140; action "idle" since 112248 BEGINS
+ZZL 112264 look pot since 112264; before You since 112248; stood 16; action "push the pot" since 112264 BEGINS
+ZZL 112400 look You since 112400; before pot since 112264; stood 136; action "idle" since 112400 BEGINS
+ZZL 112416 look Donnie since 112416; before You since 112400; stood 16; action "idle" since 112400
+ZZL 112488 look glass since 112488; before Donnie since 112416; stood 72; action "idle" since 112400
+ZZL 112536 look table since 112536; before glass since 112488; stood 48; action "gather the cards" since 112536 BEGINS
+ZZL 112644 look Donnie since 112644; before table since 112536; stood 108; action "idle" since 112644 BEGINS
+ZZL 112656 look You since 112656; before Donnie since 112644; stood 12; action "call the ante" since 112656 BEGINS
+ZZL 112712 look pot since 112712; before You since 112656; stood 56; action "idle" since 112680
+ZZL 112828 look table since 112828; before pot since 112712; stood 116; action "idle" since 112828 BEGINS
+ZZL 112928 look You since 112928; before table since 112828; stood 100; action "idle" since 112828
+ZZL 112988 look deck since 112988; before You since 112928; stood 60; action "shuffle" since 112988 BEGINS
+ZZL 113216 look deck since 113216; before deck since 112988; stood 228; action "square the deck" since 113216 BEGINS
+ZZL 113516 look glass since 113516; before deck since 113216; stood 300; action "idle" since 113516 BEGINS
+ZZL 113528 look cards since 113528; before glass since 113516; stood 12; action "look at his cards" since 113528 BEGINS
+ZZL 113608 look You since 113608; before cards since 113528; stood 80; action "idle" since 113608 BEGINS
+ZZL 113616 look Donnie since 113616; before You since 113608; stood 8; action "idle" since 113608
+ZZL 113688 look You since 113688; before Donnie since 113616; stood 72; action "idle" since 113608
+ZZL 113804 look pot since 113804; before You since 113688; stood 116; action "idle" since 113608
+ZZL 113816 look You since 113816; before pot since 113804; stood 12; action "idle" since 113608
+ZZL 113964 look Donnie since 113964; before You since 113816; stood 148; action "idle" since 113608
+ZZL 114072 look Vince since 114072; before Donnie since 113964; stood 108; action "idle" since 113608
+ZZL 114144 look Donnie since 114144; before Vince since 114072; stood 72; action "idle" since 113608
+ZZL 114244 look You since 114244; before Donnie since 114144; stood 100; action "puff his cigar" since 114184
+ZZL 114284 look Vince since 114284; before You since 114244; stood 40; action "puff his cigar" since 114184
+ZZL 114320 look cards since 114320; before Vince since 114284; stood 36; action "puff his cigar" since 114184
+ZZL 114524 look Donnie since 114524; before cards since 114320; stood 204; action "idle" since 114400
+ZZL 114680 look cards since 114680; before Donnie since 114524; stood 156; action "idle" since 114400
+ZZL 114792 look pot since 114792; before cards since 114680; stood 112; action "knock" since 114792 BEGINS
+ZZL 114832 look Donnie since 114832; before pot since 114792; stood 40; action "idle" since 114832 BEGINS
+ZZL 115048 look You since 115048; before Donnie since 114832; stood 216; action "idle" since 114832
+ZZL 115096 look Donnie since 115096; before You since 115048; stood 48; action "idle" since 114832
+ZZL 115136 look You since 115136; before Donnie since 115096; stood 40; action "idle" since 114832
+ZZL 115172 look Donnie since 115172; before You since 115136; stood 36; action "idle" since 114832
+ZZL 115244 look Vince since 115244; before Donnie since 115172; stood 72; action "idle" since 114832
+ZZL 115248 look Donnie since 115248; before Vince since 115244; stood 4; action "deal the draw" since 115248 BEGINS
+ZZL 115328 look deck since 115328; before Donnie since 115248; stood 80; action "square the deck" since 115328 BEGINS
+ZZL 115504 look cards since 115504; before deck since 115328; stood 176; action "idle" since 115504 BEGINS
+ZZL 115572 look You since 115572; before cards since 115504; stood 68; action "deal the draw" since 115572 BEGINS
+ZZL 115680 look Vince since 115680; before You since 115572; stood 108; action "idle" since 115652
+ZZL 115684 look You since 115684; before Vince since 115680; stood 4; action "idle" since 115652
+ZZL 115724 look Vince since 115724; before You since 115684; stood 40; action "idle" since 115652
+ZZL 115844 look pot since 115844; before Vince since 115724; stood 120; action "idle" since 115844 BEGINS
+ZZL 115900 look You since 115900; before pot since 115844; stood 56; action "lean in" since 115900 BEGINS
+ZZL 115960 look Donnie since 115960; before You since 115900; stood 60; action "idle" since 115960 BEGINS
+ZZL 116008 look cards since 116008; before Donnie since 115960; stood 48; action "dealer draws" since 116008 BEGINS
+ZZL 116088 look Vince since 116088; before cards since 116008; stood 80; action "idle" since 116088 BEGINS
+ZZL 116120 look Donnie since 116120; before Vince since 116088; stood 32; action "idle" since 116088
+ZZL 116176 look deck since 116176; before Donnie since 116120; stood 56; action "square the deck" since 116176 BEGINS
+ZZL 116352 look You since 116352; before deck since 116176; stood 176; action "idle" since 116352 BEGINS
+ZZL 116364 look Donnie since 116364; before You since 116352; stood 12; action "idle" since 116352
+ZZL 116452 look You since 116452; before Donnie since 116364; stood 88; action "idle" since 116352
+ZZL 116652 look Vince since 116652; before You since 116452; stood 200; action "idle" since 116352
+ZZL 116664 look You since 116664; before Vince since 116652; stood 12; action "idle" since 116352
+ZZL 116736 look Vince since 116736; before You since 116664; stood 72; action "take a fold" since 116736 BEGINS
+ZZL 116788 look cards since 116788; before Vince since 116736; stood 52; action "idle" since 116788 BEGINS
+ZZL 116856 look pot since 116856; before cards since 116788; stood 68; action "raise" since 116856 BEGINS
+ZZL 116912 look Vince since 116912; before pot since 116856; stood 56; action "idle" since 116912 BEGINS
+ZZL 116984 look Donnie since 116984; before Vince since 116912; stood 72; action "idle" since 116912
+ZZL 117120 look cards since 117120; before Donnie since 116984; stood 136; action "idle" since 116912
+ZZL 117140 look deck since 117140; before cards since 117120; stood 20; action "square the deck" since 117140 BEGINS
+ZZL 117316 look You since 117316; before deck since 117140; stood 176; action "idle" since 117316 BEGINS
+ZZL 117444 look Donnie since 117444; before You since 117316; stood 128; action "laugh" since 117444 BEGINS
+ZZL 117588 look Vince since 117588; before Donnie since 117444; stood 144; action "idle" since 117508
+ZZL 117644 look pot since 117644; before Vince since 117588; stood 56; action "idle" since 117508
+ZZL 117716 look Donnie since 117716; before pot since 117644; stood 72; action "idle" since 117508
+ZZL 117760 look deck since 117760; before Donnie since 117716; stood 44; action "square the deck" since 117760 BEGINS
+ZZL 117936 look Donnie since 117936; before deck since 117760; stood 176; action "idle" since 117936 BEGINS
+ZZL 118004 look You since 118004; before Donnie since 117936; stood 68; action "call for the cards" since 118004 BEGINS
+ZZL 118056 look Vince since 118056; before You since 118004; stood 52; action "idle" since 118056 BEGINS
+ZZL 118144 look You since 118144; before Vince since 118056; stood 88; action "idle" since 118056
+ZZL 118220 look Donnie since 118220; before You since 118144; stood 76; action "read a hand" since 118220 BEGINS
+ZZL 118348 look You since 118348; before Donnie since 118220; stood 128; action "read a hand" since 118348 BEGINS
+ZZL 118400 look Donnie since 118400; before You since 118348; stood 52; action "idle" since 118400 BEGINS
+ZZL 118468 look cards since 118468; before Donnie since 118400; stood 68; action "show his cards" since 118468 BEGINS
+ZZL 118540 look Donnie since 118540; before cards since 118468; stood 72; action "idle" since 118540 BEGINS
+ZZL 118624 look pot since 118624; before Donnie since 118540; stood 84; action "push the pot" since 118624 BEGINS
+ZZL 118760 look Vince since 118760; before pot since 118624; stood 136; action "idle" since 118760 BEGINS
+ZZL 118796 look You since 118796; before Vince since 118760; stood 36; action "idle" since 118760
+ZZL 118872 look pot since 118872; before You since 118796; stood 76; action "pull in the pot" since 118872 BEGINS
+ZZL 118980 look Donnie since 118980; before pot since 118872; stood 108; action "idle" since 118980 BEGINS
+ZZL 118992 look table since 118992; before Donnie since 118980; stood 12; action "gather the cards" since 118992 BEGINS
+ZZL 119100 look Vince since 119100; before table since 118992; stood 108; action "puff his cigar" since 119100 BEGINS
+ZZL 119112 look You since 119112; before Vince since 119100; stood 12; action "call the ante" since 119112 BEGINS
+ZZL 119136 look Vince since 119136; before You since 119112; stood 24; action "idle" since 119136 BEGINS
+ZZL 119216 look You since 119216; before Vince since 119136; stood 80; action "idle" since 119136
+ZZL 119288 look Donnie since 119288; before You since 119216; stood 72; action "idle" since 119136
+ZZL 119312 look pot since 119312; before Donnie since 119288; stood 24; action "ante" since 119312 BEGINS
+ZZL 119364 look You since 119364; before pot since 119312; stood 52; action "idle" since 119364 BEGINS
+ZZL 119512 look glass since 119512; before You since 119364; stood 148; action "idle" since 119364
+ZZL 119564 look You since 119564; before glass since 119512; stood 52; action "idle" since 119364
+ZZL 119624 look deck since 119624; before You since 119564; stood 60; action "shuffle" since 119624 BEGINS
+ZZL 119688 look Donnie since 119688; before deck since 119624; stood 64; action "shuffle" since 119624
+ZZL 119728 look deck since 119728; before Donnie since 119688; stood 40; action "shuffle" since 119624
+ZZL 119852 look You since 119852; before deck since 119728; stood 124; action "idle" since 119852 BEGINS
+ZZL 119912 look Vince since 119912; before You since 119852; stood 60; action "idle" since 119852
+ZZL 119964 look deck since 119964; before Vince since 119912; stood 52; action "deal" since 119964 BEGINS
+ZZL 120252 look deck since 120252; before deck since 119964; stood 288; action "square the deck" since 120252 BEGINS
+ZZL 120264 look cards since 120264; before deck since 120252; stood 12; action "look at his cards" since 120264 BEGINS
+ZZL 120344 look Donnie since 120344; before cards since 120264; stood 80; action "idle" since 120344 BEGINS
+ZZL 120440 look cards since 120440; before Donnie since 120344; stood 96; action "idle" since 120344
+ZZL 120520 look You since 120520; before cards since 120440; stood 80; action "idle" since 120344
+ZZL 120592 look cards since 120592; before You since 120520; stood 72; action "idle" since 120344
+ZZL 120620 look You since 120620; before cards since 120592; stood 28; action "idle" since 120344
+ZZL 120692 look glass since 120692; before You since 120620; stood 72; action "idle" since 120344
+ZZL 120796 look cards since 120796; before glass since 120692; stood 104; action "idle" since 120344
+ZZL 120800 look You since 120800; before cards since 120796; stood 4; action "take a fold" since 120800 BEGINS
+ZZL 120876 look Vince since 120876; before You since 120800; stood 76; action "idle" since 120852
+ZZL 121052 look cards since 121052; before Vince since 120876; stood 176; action "idle" since 121052 BEGINS
+ZZL 121208 look discards since 121208; before cards since 121052; stood 156; action "fold" since 121208 BEGINS
+ZZL 121244 look pot since 121244; before discards since 121208; stood 36; action "push the pot" since 121244 BEGINS
+ZZL 121344 look You since 121344; before pot since 121244; stood 100; action "idle" since 121344 BEGINS
+ZZL 121416 look table since 121416; before You since 121344; stood 72; action "idle" since 121344
+ZZL 121440 look Donnie since 121440; before table since 121416; stood 24; action "idle" since 121344
+ZZL 121512 look Vince since 121512; before Donnie since 121440; stood 72; action "idle" since 121344
+ZZL 121560 look table since 121560; before Vince since 121512; stood 48; action "gather the cards" since 121560 BEGINS
+ZZL 121668 look You since 121668; before table since 121560; stood 108; action "idle" since 121668 BEGINS
+ZZL 121936 look Vince since 121936; before You since 121668; stood 268; action "idle" since 121668
+ZZL 122120 look table since 122120; before Vince since 121936; stood 184; action "idle" since 121668
+ZZL 122252 look Vince since 122252; before table since 122120; stood 132; action "idle" since 121668
+ZZL END seed 1987, 122309 ticks; lines timed: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
