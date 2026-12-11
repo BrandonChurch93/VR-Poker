@@ -1,0 +1,6 @@
+slit41b, words before the run. The second mouth's builder, Dec 11, 2026. B6071 (6)(b),(c), by files, no make, no draw, no bar. A PLAN ON PAPER, nothing built.
+slit41 read: my forecast for the far eye was wrong. V1 (the inward moves) shows SLIT px at the far eye, 16 | 23 at the left box and 2 | 3 at the right (ticks 71 | 100).
+THE SAME PRINT for two more sets of table41's least moves, all nine rim rows, at rest in the head's frame:
+  V3 back: 12492..12496 back 3.25 mm; 12418, 12498 back 3.00 mm (table41: at most 0 is not reached to 12 mm there, 1 | 2 px on 22264 stay); 12454, 12177 back 0.75 mm.
+  V4 back with inward: 12492..12496 1.25 mm; 12418, 12498 1.00 mm; 12454, 12177 0.25 mm.
+FORECAST: V3 shows fewer SLIT px than V1 at the far eye and from the front, since back lies within 7 degrees of the far eye's line; not 0. V4 between the two.

@@ -1,0 +1,43 @@
+== trialR.film.glb; moves at rest in the head's frame; px read at the middle and 16 places
+the far eye, tick 71, the left box (a px there is 0.37 mm): no move at least 12, at most 18, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 18; SLIT (piece -> a piece face 1 mm or more further back) 16 px, most 27.20 mm; piece -> none 0; skin -> piece 0
+   V2 the three rows on a skin point not moved: at least 5, at most 8, HOLES 0; piece -> skin 15; SLIT (piece -> a piece face 1 mm or more further back) 4 px, most 23.15 mm; piece -> none 0; skin -> piece 6
+the far eye, tick 71, the right box (a px there is 0.37 mm): no move at least 1, at most 2, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 2; SLIT (piece -> a piece face 1 mm or more further back) 2 px, most 23.01 mm; piece -> none 0; skin -> piece 0
+   V2 the three rows on a skin point not moved: at least 1, at most 2, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+the far eye, tick 100, the left box (a px there is 0.37 mm): no move at least 8, at most 16, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 16; SLIT (piece -> a piece face 1 mm or more further back) 23 px, most 26.63 mm; piece -> none 0; skin -> piece 0
+   V2 the three rows on a skin point not moved: at least 3, at most 7, HOLES 0; piece -> skin 14; SLIT (piece -> a piece face 1 mm or more further back) 9 px, most 22.14 mm; piece -> none 0; skin -> piece 5
+the far eye, tick 100, the right box (a px there is 0.37 mm): no move at least 0, at most 1, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 1; SLIT (piece -> a piece face 1 mm or more further back) 3 px, most 22.41 mm; piece -> none 0; skin -> piece 0
+   V2 the three rows on a skin point not moved: at least 0, at most 1, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+from his face's front, rest, his right corner: no move at least 0, at most 0, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+   V2 the three rows on a skin point not moved: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+from his face's front, rest, his left corner: no move at least 1, at most 1, HOLES 0
+   V1 all nine rim rows: at least 1, at most 1, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 4 px, most 41.71 mm; piece -> none 0; skin -> piece 0
+   V2 the three rows on a skin point not moved: at least 1, at most 1, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+from his face's front, the smile, his right corner: no move at least 1, at most 4, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 4; SLIT (piece -> a piece face 1 mm or more further back) 10 px, most 23.96 mm; piece -> none 0; skin -> piece 0
+   V2 the three rows on a skin point not moved: at least 0, at most 0, HOLES 0; piece -> skin 4; SLIT (piece -> a piece face 1 mm or more further back) 9 px, most 23.96 mm; piece -> none 0; skin -> piece 0
+from his face's front, the smile, his left corner: no move at least 6, at most 7, HOLES 0
+   V1 all nine rim rows: at least 7, at most 7, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 15 px, most 24.99 mm; piece -> none 0; skin -> piece 1
+   V2 the three rows on a skin point not moved: at least 6, at most 7, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 12 px, most 24.99 mm; piece -> none 0; skin -> piece 0
+from his face's front, the laugh's peak, his right corner: no move at least 33, at most 44, HOLES 0
+   V1 all nine rim rows: at least 8, at most 12, HOLES 0; piece -> skin 39; SLIT (piece -> a piece face 1 mm or more further back) 16 px, most 22.45 mm; piece -> none 0; skin -> piece 4
+   V2 the three rows on a skin point not moved: at least 8, at most 15, HOLES 0; piece -> skin 36; SLIT (piece -> a piece face 1 mm or more further back) 3 px, most 17.92 mm; piece -> none 0; skin -> piece 4
+from his face's front, the laugh's peak, his left corner: no move at least 15, at most 24, HOLES 0
+   V1 all nine rim rows: at least 15, at most 24, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 7 px, most 18.72 mm; piece -> none 0; skin -> piece 0
+   V2 the three rows on a skin point not moved: at least 15, at most 24, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+from his face's front, the laugh's hold, his right corner: no move at least 6, at most 11, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 11; SLIT (piece -> a piece face 1 mm or more further back) 23 px, most 27.28 mm; piece -> none 0; skin -> piece 0
+   V2 the three rows on a skin point not moved: at least 0, at most 0, HOLES 0; piece -> skin 11; SLIT (piece -> a piece face 1 mm or more further back) 20 px, most 22.40 mm; piece -> none 0; skin -> piece 0
+from his face's front, the laugh's hold, his left corner: no move at least 0, at most 1, HOLES 0
+   V1 all nine rim rows: at least 0, at most 1, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 6 px, most 22.90 mm; piece -> none 0; skin -> piece 0
+   V2 the three rows on a skin point not moved: at least 0, at most 1, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+from his face's front, the widest speech shape (viseme_aa 1.0), his right corner: no move at least 0, at most 0, HOLES 0
+   V1 all nine rim rows: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+   V2 the three rows on a skin point not moved: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+from his face's front, the widest speech shape (viseme_aa 1.0), his left corner: no move at least 1, at most 5, HOLES 0
+   V1 all nine rim rows: at least 3, at most 5, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 3
+   V2 the three rows on a skin point not moved: at least 3, at most 5, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 3
