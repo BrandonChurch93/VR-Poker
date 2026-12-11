@@ -5525,3 +5525,39 @@ Forecast, before it runs:
 **By default, said at once in the mail (B6311, 1): the same read on his trial's parent ad2d9f1e**, read-only, no branch, about two minutes, so that what his one file changes is read against its own parent and not against a tree 76 files away. Forecast T3 (medium trust): on ad2d9f1e the SUM all line reads 1c6baf8b's (held 848, never 52, moved 777 of 848, neither 26, late 9) and the wrist is over 5 mm up in 42. If it does not, the two trees differ in the take before his change and I say by how much.
 
 Nothing named, offered or laid. No branch of mine for his tree. The found faults stand by name, not mended.
+
+## 114. As found: the tipped glass is the thing nearest the palm on every tick of the rise; the hands' trial 1708c54c reads 856, 44, 441, 26, 8 and 42 up. In words: the copy on the things before the step (11:31 AM MT)
+
+**Section 113's three reads as found.** All run after section 113 was pushed (07b6fec7; units148 exit 0, 75 passed, 3 expected fail of 78, 180.21 s), each on its tree checked out with no branch, the tree's status 0 after, 111 branches before and after.
+
+(4) MEASURED (`npx tsx /tmp/fg/lv/cfg/why9c.mts` on 1c6baf8b, exit 0, 2 s, error file 0 bytes, 159 lines: 49 WHY, 53 AROUND, 57 NEAR).
+
+- S1 MET, the control: the WHY and AROUND lines are byte for byte why9b.mts's (diff 0, 102 lines).
+- S2 FELL: my copy's number is the record's around to 0.001 on 13 of the 56 NEAR lines on which the hand holds nothing; most apart 0.869 (darts seed 9 tick 23: the record 0.000, the copy 0.869). By the words pushed before the run, what the copy names is a reading, not a measure of which thing the system's lines took.
+- S3 as written reads met, and stands as a reading for that reason: the copy names glass.You, tipped, its axis 16.6 to 30.1 degrees from across the palm, on 57 of 57 lines.
+- S4 MET, by the port's own near(), no copy: on 57 of 57 NEAR lines, and so on all 42 ticks on which keepOut puts the wrist up, the thing nearest the palm's point is glass.You, tipped. On the first tick of the rise its skin is 23.9 mm from the point (darts seed 9 tick 27), 4.4 mm inside it (flare seed 9 tick 28) and 24.5 mm from it (bottle rocket seed 9 tick 27); in the ticks after the point is inside the glass's round (to -22.6, -21.0, -30.3 mm). The next thing's skin is 27.9 mm or more from the point on every line (the least: the flare asked for, flare seed 9 tick 34), and the glass is the nearer of the two by 20.9 mm or more on every line (the least: bottle rocket seed 9 tick 40, glass 66.6 mm, a die 87.5 mm). The control start (darts seed 1987) prints no NEAR line.
+- STATED, why the copy misses: it reads the things after the tick's step and on every tick; the system's lines run inside the step and only on a tick the hand moved (the record stays 0.982 on darts seed 9 ticks 36 to 41 while the copy falls to 0.780).
+
+**A MISS of mine, corrected at once in Mail 426.** Mail 425 said of S4 "the next thing is 41.9 mm or more away on every line", a number from a partial read of the print by eye. The count by a script over all 57 lines is 27.9 mm, as above.
+
+(5) MEASURED (`npx tsx /tmp/fg/lv/cfg/asked2.mts`, unchanged, on 1708c54c, the tip of scratch/hands_unit_twentyfive-fromover by ls-remote; exit 0, 135 s, 1,821 lines, error file 0 bytes).
+
+- T1 MET: SUM all reads held 856, never 44, moved before the hold 441 of 856, neither 26, late 8: the hands' builder's five numbers.
+- T2 MET: the world's wrist over 5 mm above the source's at the end of the tick before the phases' hold tick in 42 starts, all the right hand: bottle rocket 5 (seeds 9 14 46 54 58), darts 24, flare 13; seed for seed the 42 of 1c6baf8b.
+
+(5b) MEASURED, the run by default (the same command on ad2d9f1e, his trial's parent; exit 0, 131 s, 1,821 lines).
+
+- T3 MET: the print is byte for byte 1c6baf8b's (cmp 0): held 848, never 52, moved 777 of 848, neither 26, late 9, 42 up. In this read his trial's parent and my trial do not differ.
+- MEASURED by diff of the two prints, what his one file changes: four of the ten kind-and-hand pairs and no line of the other six. Bottle rocket left: held 82 to 90, moved 82 to 0, late 1 to 0. Dice right: moved 90 to 0. Darts left: moved 90 to 0. Quarters left: moved 90 to 16 (74 of 90 lines differ). Byte for byte unchanged: bottle rocket right (held 63), darts right (held 78, late 8), quarters right (moved 72 of 90), flare right (held 87), dice left (moved 90 of 90), flare left (moved 88 of 88). The 44 never held (bottle rocket right 27, darts right 12, flare right 3, flare left 2), the 26 neither, the 42 up and the 8 late all lie in the unchanged pairs.
+
+**Where the chain stands.** MEASURED: the glass tipped during the reach (58 of 58, asked3); the glass nearest the palm on every tick of the rise (why9c, the port's near); the record's around over 0 on those ticks and 0 in the control (why9b); the thumb's tip under the top with that around and not without (why9b); keepOut raising the wrist by that number (why9, why9b); the hold missed. A READING: that the around is for the glass. The record has no field for which thing.
+
+**The words of one print more, before it runs.** `npx tsx /tmp/fg/lv/cfg/why9d.mts` on 1c6baf8b (scratch, not in the tree, 131 lines, sha256 29fe5dcd02611c86a2073b43704bc09efe86658f75411cc7cf403dc5d3e9e29d): why9c.mts and one block more. Before each tick's step it copies the port's all() (every thing a hand can grab: place, turn, size, kind), each thing's tipped mark and the record's real wrist. After the step, a PRE line: my copy of the thumb's lines on the record's real wrist after the step and the things as they lay BEFORE it; which thing it names; how far the number is from the record's around; whether the real wrist moved this tick. No src line, no row, no bar.
+
+Forecast, before it runs:
+- U1, the control (good trust): the WHY, AROUND and NEAR lines are byte for byte why9c.mts's (159 lines).
+- U2 (medium trust): on every PRE line on which the hand holds nothing and the real wrist moved, the copy's number is the record's around to 0.001. Why: darts seed 9 tick 23 reads the record 0.000 against 0.869 after the step, as it would if the glass were standing before that tick's step and tipped in it.
+- U3 (medium trust, and it says something only if U2 is met): on every such line with the number over 0 the thing named is glass.You, tipped before the step.
+If U2 falls I stop there: the system's own choice cannot be read from outside by a copy of mine, and I name to the lead the one line a read of it would need.
+
+Nothing named, offered or laid. The found faults stand by name, not mended.
