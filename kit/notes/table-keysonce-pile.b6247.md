@@ -41,3 +41,13 @@ FORECAST
   I cannot forecast; my guess is the keys at K with the stack's outline over theirs, the stack not moved.
 - Under 30 seconds. Exit 0 (the probe's one row asks only that the night was stepped that far).
 - A miss is said first. If no stack lies alone on the felt on that tick the probe says so and reads nothing.
+
+## The one run, read (HEAD e43d8a71, src and tests as e6404835, 0 changes; START 7:34:00 AM, END 7:34:11 AM MT)
+
+The forecast's last line is what came: NO STACK LAY ALONE. MEASURED on world tick 29,476: K is
+(-82.98, -459.51) mm, 8.00 mm from his point; 6 stacks lie on the felt and each has a thing over it within
+40 mm, so the probe made no pile and read nothing of one. With no pile: the way seen begun on world tick
+29,482, to K, 0.00 mm from it; the kept place changed on 0 ticks. Exit 0, 1 of 1, 11 s (forecast under 30).
+
+So: by file it falls (above); what becomes of the keys and of a pile at K is NOT READ. The lead's word was
+for one run; I make no second one without his word (it would lift the top stack of a pile and set it at K).
