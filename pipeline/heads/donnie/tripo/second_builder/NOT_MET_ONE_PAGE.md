@@ -67,7 +67,7 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    (67, 282, 37, 151); px over 0.25 mm in the box at 13.3: more go from his than toward (3,789 against 3,076; mirrored
    3,812 against 2,866). The 8 unit rows at the hair's edge before the ear stand FAILED on the standing rough by record; they
    read the SIDEBURN'S FOOT (point 1457), 104.1 mm under QH4's lowest moved point of that side, so QH4's places lie in none
-   of their boxes (arithmetic, 5:26 PM; my words of 5:05 and 5:10 PM that they read at the temples are taken back). What
+   of their boxes (arithmetic, 5:25 PM; my words of 5:05 and 5:10 PM that they read at the temples are taken back). What
    a reader sees: UNKNOWN without a file.
 5. FILM EARS. 12 and 8 of his points over 3 mm, greatest 3.41 mm. Rule R by the count: 1 turned over, 2 newly against normals,
    greatest move 1.502 against 1.00 mm, seat red at his left by 1 and 12 px (4:25 AM). A build: rule R on 24 points. Risk: film

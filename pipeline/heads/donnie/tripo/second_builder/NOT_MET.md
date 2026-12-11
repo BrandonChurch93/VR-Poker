@@ -3998,3 +3998,22 @@ that QH4 would change what those rows read. By this arithmetic it would not; on 
 No unit row of shapes.test.mjs is known to me to read the temples or the front hairline above the brows: UNKNOWN until
 the 80 describes' boxes are read through (names only; next step).
 Nothing built; no bar named or moved; the ONE build stays unspent.
+
+## 5:26 PM MT, Dec 10: names only: do any of my unit rows read the temples or the front hairline? (the 80 describes of shapes.test.mjs)
+
+STATED, from a read of the file's text by a scratch script (/dev/shm/k/rough_rows.py, not in git; it greps, it runs no row):
+- Of the 80 describes, none names the hairline, the forehead or a brow in its title; "temple" stands in one title only
+  (B2957 (3), the shade under the temple END of the lower lid's roll: the eye's, not the hair's); "hair" stands in 6 (point
+  1457; the hair's bind T15s8; the fold's texels step nc1; the pale rim twice; the wedge and the dash): all at the sideburn
+  or on the hair's own rows, none at the temples' edge or above the brows.
+- 78 of the 80 name the rough in their lines. 67 of those take the head file's sha256 (createHash): they read a record
+  tied to the file, as the pale rim's do. 17 read the file's own points or triangles (10 of them without the sha256).
+- So no unit row of mine is a row OF the front hairline: the rough hairline's only rows are the five bars of 4:12 AM, read
+  by my file reader (red on bar 1 on the standing rough, f68e003e8). And every record-tied row needs its reader run on a
+  written file's stills before it says anything: that is what gate_on_trial_named_in_a_tree.sh and the chain jobs do.
+- The rows that read the file's points at rest and that 36 moved points could bear on, by their titles: "points that share
+  a place at rest stay on one place (B2319 (3))" (bar 2 counts the same: places split 0); "the head draw at jawOpen 1: no
+  vertices that stand on one place at rest are carried" apart; "doubled triangles that lie under the skin at rest stay
+  under it at the laugh's peak"; "the 8 points of the lower lids' rim stand where the named rough of 3a673d34 had them"
+  (QH4 moves none of the lids' points: its lowest moved place stands at 72.1 mm). On a written file these are read first.
+Nothing built; no row reworded; no bar moved.
