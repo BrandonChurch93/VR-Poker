@@ -72,3 +72,24 @@ No bar is reworded by this and no count already written is replaced: every bar a
 so. Which rule a bar is read by is the lead's. What stays to do for B6221 (1) / B6233 (3): the film (ecafd11e) by both
 rules, as a job of its own (cost UNKNOWN; over 300 s, by this run), after B6233 (1) and (2) are mailed; and the rough's
 JSON, which that job can write with it if the lead wants the report whole (663 s more).
+
+## 7:49 AM MT, Dec 11: the film, and the rough's whole report: WORDS AND FORECAST before jobs 1264 and 1265 (B6233 (3))
+The tool of job 1254, not changed. Job 1264: the standing film ecafd11e alone. Job 1265, after it and on its own: the
+standing rough 0ede6f9a alone, so that the rough's lines of job 1254 (printed lines alone, the job stopped by me) stand in a
+report. One head a job, so that no job runs much over 20 minutes. Each reads; no file of a head is written; the sent reader
+is not changed; no bar is reworded; no count already written is replaced; the two rules are printed side by side.
+FORECAST, job 1264 (the film; 29,044 rows at 26,052 places, by job 1246):
+1. sixRows as in the file against the sent report: 0 values differ.
+2. placesWithTies, the file's order against shuffled (seed 1): 0 values differ. If one differs the rule is not stable on
+   the film and I say so first.
+3. sixRows, the file's order against shuffled: at least 1 value differs, in the lids or the ears (job 1246 found the tie at
+   one his point of the lids between the two films). A weak forecast.
+4. No part where placesWithTies reads more over 1 mm or over 3 mm, or a greater greatest, than sixRows.
+5. placesWithTies near job 1246's "by places" on the film: lids over 1 mm 376 (sixRows 398); ears over 1 mm 1,710 (1,731)
+   and over 3 mm 142 (144); each within 2. Brows 4,965 and 720, hairline 471 and 0, lips 195 and 0, nose 0, chin 0: the two
+   rules the same, or within 2.
+6. More than 6 places taken: at 0 of his points (as on the rough). A guess.
+7. Cost: UNKNOWN; over 300 s by job 1254 (stopped 297 s into the film). My guess 500 to 1,500 s. 0 MB on /; under 2 MB
+   on /dev/shm.
+FORECAST, job 1265 (the rough): every printed line as job 1254's, to the unit (sixRows against the sent report 0; file
+order against shuffled: sixRows 18, placesWithTies 0; the table above); cost 600 to 720 s.
