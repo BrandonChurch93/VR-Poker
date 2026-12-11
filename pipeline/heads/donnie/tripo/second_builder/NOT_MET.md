@@ -4944,3 +4944,45 @@ If a bar reads red: I write which and by how much; no rule is worded; nothing is
 the count; no build before a ruling (B5863 (1)); the ONE build stays unspent.
 STATED beforehand: the outcome is UNKNOWN. A check of the tool on itself: its cells before the first pass must read as
 jobs 1084 and 1154 (seat 26.3, ours nearer over 3 mm: 216 and 4; mirrored 26.3: 17 and 314).
+
+## 8:57 PM MT, Dec 10: the rough ears: job 1190 READ (739 s): the seat cells held, bar 1 RED; no rule worded; NO build
+
+Report: second_builder/rh5/ear_rough_rh5.json and .log (tool at b1ded5868, 0 tracked files differing; rough 0ede6f9a read,
+not written). A count in memory, not a file. The tool's check on itself: its cells before the first pass read as jobs 1084
+and 1154 (seat 26.3, ours nearer over 3 mm: 216 and 4; mirrored 26.3: 17 and 314).
+MEASURED by the tool's print (his left, his right): 10 passes run; no seat cell over standing at the end (bars 4, 5 met).
+Bar 1: his seen points over 3 mm 259, 72 (standing 339, 320): RED by 259 and 72. Greatest 3.77, 3.35 mm against 3.00 mm:
+RED by 0.77 and 0.35 mm (my subtraction). Over 2 mm 1,365, 1,351 (standing 1,799, 2,163). Bar 2: 0; 0; 0; 0 (237 triangles,
+34 states). Bar 3: outside the boxes 0; greatest move 1.5 mm; 60 points moved (23, 37); mean move 0.793 mm; 10 places
+left out in the passes. RH3 (3:55 PM) read 251, 59 over 3 mm: this count reads 8 and 13 more (my subtraction).
+By the words pushed before the count and B5863 (1): no rule is worded for the rough ears; nothing is built on them. They
+stay as they stand on 0ede6f9a, NOT MET by name. No bar moved.
+
+## 8:57 PM MT, Dec 10: B6022 IN HAND (the lead, 8:54 PM): ONE build of RHF6 on the film ears, on a scratch branch. WORDS FIRST, before any tool or file of the build
+
+B6022 (2): one build of RHF6: the film ears alone, the 160 bytes, on a scratch branch off my tip; no other file touched;
+nothing named, placed or offered. (5): the rough: a rule only if its count meets its bars and the added bar (job 1190: it
+does not). (6): if the built file misses a bar the count foretold as met: closed NOT MET, the branch kept.
+
+THE ADDED BAR (bar 6), written before the build, not to be moved. Read on the built file at the seat's 26.3 and 13.3
+degrees by the reader of the count (the lines of hairline_px_that_change_from_the_seat_toward_his_or_from_it.py, letter for
+letter, in a NEW file whose places are those the built film file holds, read back as float32, in place of a record's):
+- 6a: the middle distance to his file of the px whose depth changes by over 0.25 mm does not rise: with the built file it
+  reads at or under what it reads at standing. The count foretold 2.59 to 1.77 mm at 26.3 and 2.88 to 2.14 mm at 13.3.
+- 6b: the count of px standing more than 2 mm from his file does not grow: with the built file it reads at or under what
+  it reads at standing. Footing: every px of the seat's picture where his file has a place and a draw of ours stands in
+  front at standing and with the moves (so no changed px is left out); given also for the changed px alone.
+  6b was NOT counted before this ruling: the new file reads it first on RHF6's record (the count), then on the built file.
+The mirrored reads are set beside (the ruling names 26.3 and 13.3). Red on 6a or 6b at either angle: closed NOT MET.
+
+THE TWO MIDDLE DISTANCES (B6022 (3)), MEASURED from the two pushed records: two footings, not a slip. The reader gives the
+middle over the px that THAT rule changes by over 0.25 mm. 8:22 PM: RHF5 (record cbeacff8) changes 161 px at 26.3 and 657
+at 13.3: 0.41 to 0.79 mm; 0.42 to 0.80 mm. 8:42 PM: RHF6 (record 17b4b5fe) changes 41 px and 178 px: 2.59 to 1.77 mm;
+2.88 to 2.14 mm. RHF6's px are fewer and stand farther from his at standing; they are not the same px as RHF5's.
+
+THE STEPS, in order: (1) the new readers committed; (2) red first, in its own commit before any head file: the five bars
+and bar 6 read on the STANDING film ecafd11e (bar 1 reads 12 and 8 over 3 mm there: red), and bar 6b read on RHF6's
+record; (3) the film written by the writer (--out) from rhf6/ear_rhf6_float32.json to scratch; its bytes that differ
+counted; committed on a scratch branch off my tip, the film file alone; (4) the five bars and bar 6 read on the built
+file, each beside the count; the film's own bars (points, bytes, draws); (5) four stills, one camera, the seat's 26.3 and
+13.3, before and after, from a clean commit, records beside. No sheet. Nothing named to anyone but the lead.
