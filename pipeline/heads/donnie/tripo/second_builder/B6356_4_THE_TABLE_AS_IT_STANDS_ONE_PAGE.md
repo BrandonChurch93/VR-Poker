@@ -420,6 +420,15 @@ points to a block at its foot. Nothing is built.
     his sums it. FK4 fell (49.5 in 100; forecast 50 to 70).
     Wrong word 47: a time left unwritten ("3:0x PM"), set right.
     Forecasts 184 cells, 56 not held, 2 not judged.
+76. Added 4:59 PM MT, A READ THAT TAKES IN A FITTED FILE, calls nothing
+    MET; BY SUM, no file made, no fit run, no draw (reader
+    698bc0bd2): rough 0ede6f9a NOT FITTED beside a copy of the
+    join's fitted rough 6d6ee6fb, F1.33's peak, the lips' box:
+    all 444 points the face moves are kept; over 10 degrees off
+    404 with no rows, 237 with rows of the laugh's 14, 296 with
+    rows withheld on the 176 the fit moved at rest. Not read
+    against his records: none of his sums it. RS1 to RS5 held.
+    Forecasts 189 cells, 56 not held, 2 not judged.
 
 ## The 169 rows red by value on the standing folder
 

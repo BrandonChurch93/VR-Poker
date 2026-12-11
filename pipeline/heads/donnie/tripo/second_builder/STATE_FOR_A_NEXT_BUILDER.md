@@ -2033,3 +2033,7 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   One page item 75. Forecasts 184 cells, 56 not held, 2 not
   judged. Nothing built. Next mail 5:10 PM; B6580 (3) is the
   lead's.
+- 4:59 PM MT Dec 11: the same sum on the rough beside a copy of the
+  join's 6d6ee6fb: lips' box 444 of 444 kept; over 10 degrees
+  off 404 / 237 / 296. RS1 to RS5 held. One page item 76.
+  Forecasts 189 cells, 56 not held, 2 not judged. Nothing built.

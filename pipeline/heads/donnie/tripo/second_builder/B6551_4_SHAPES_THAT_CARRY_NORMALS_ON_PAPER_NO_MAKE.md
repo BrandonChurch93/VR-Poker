@@ -1649,3 +1649,35 @@ calls nothing MET. Forecast:
 - RS4: with rows withheld on those: 280 to 340 of 444.
 - RS5: of the points moved at rest, with no rows, 95 to 100 in
   100 stand over 10 degrees off.
+
+## The sum on the rough's kept points: the read (4:59 PM MT). RS1 to RS5 held
+
+A READ THAT TAKES IN A FITTED FILE: it calls nothing MET. A SUM
+IN MEMORY: no head file made, no fit run, no draw. Reader
+698bc0bd2 not changed; forecast at a5415d57b before the run;
+three records b6437/b6551_shaded_normal_by_sum_on_kept_points_
+f133_peak_rough_0ede6f9a_beside_a_copy_of_6d6ee6fb_{no_rows,
+rows_in_all_14_on_every_kept_point, rows_in_all_14_withheld_on_
+points_moved_at_rest}.json. Rough 0ede6f9a NOT FITTED beside a
+copy of the join's fitted rough 6d6ee6fb; F1.33's peak; the
+lips' box. Not read against his records: none of his sums it.
+Points over 10 degrees off (mean off, degrees):
+
+| points of the box | count | no rows | rows on every kept point (6,611 rows) | rows withheld on points moved at rest (5,759 rows) |
+|---|---|---|---|---|
+| all the face moves, all kept | 444 | 404 (32.77) | 237 (19.98) | 296 (24.37) |
+| kept, not moved at rest | 268 | 235 (31.08) | 127 (17.16) | 127 (17.16) |
+| kept, moved at rest | 176 | 169 (35.35) | 110 (24.27) | 169 (35.35) |
+
+- RS1 held (444 of 444 kept). RS2 held (237). RS3 held at its
+  edge (176; forecast 120 to 176). RS4 held (296). RS5 held
+  (169 of 176, 96.0 in 100).
+- the rows agree with the read of 4:54 PM: 6,611 - 852 = 5,759.
+By sum only: on the rough the fit takes no point out; rows in
+the laugh's 14 take the lips' box from 404 to 237 points over
+10 degrees off, to 296 with the rows withheld where the fit
+moves the rest.
+Limits as on the film: the sum is made on the file NOT FITTED;
+a sum is not a draw. Nothing made, fitted, named, offered or
+laid.
+Forecasts in all: 189 cells, 56 not held, 2 not judged.
