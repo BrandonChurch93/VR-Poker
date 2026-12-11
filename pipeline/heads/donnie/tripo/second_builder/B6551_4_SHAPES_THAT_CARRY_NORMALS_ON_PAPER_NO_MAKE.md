@@ -1407,3 +1407,26 @@ left_sought_as_sums_products_shares_and_in_other_records.json.
   of mine.
 No number met is a count a record holds under another value.
 Forecasts in all: 167 cells, 53 not held, 2 not judged.
+
+## How many of the lips' box's rows stand on points the fit keeps: FORECAST (4:52 PM MT)
+
+"What stands in the way" (item 4 of the block of 4:11 PM) says
+the fit takes points out and their rows with them, from my z2
+record of the smile's pair alone (1,733 and 1,605 rows; 1,492
+and 1,356 kept). For the laugh's 14 by the lips' box it is not
+read. Sought by name first (kept, keeps, after_the_fit,
+in_its_fitted): his records hold none; mine hold z2's two
+(trial_z2_normals_after_the_fit_{film,rough}.json) and the
+readers of named points. A new reader, by file, no make, no
+fit run: shape_normal_rows_in_boxes_whose_points_the_fitted_
+file_keeps.py, on film ecafd11e (NOT FITTED) beside the scratch
+fitted film 2da45963 (in no commit). A READ THAT TAKES IN A
+FITTED FILE: it calls nothing MET. Forecast:
+- T1: the lips' box, the laugh's 14: 60 to 90 in 100 of the
+  3,143 rows stand on points the fitted file keeps.
+- T2: all of the skin: 80 to 92 in 100 of the 16,302 rows.
+- T3: each end: 70 to 95 in 100.
+- T4: of the lips' box's kept rows, over 20 in 100 stand on a
+  point the fit moved at rest (over 0.01 mm).
+- T5: the reader's rows agree with the record of 6a88dcff7
+  (16,302; 3,143; 790; 717).
