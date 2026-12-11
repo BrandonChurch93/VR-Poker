@@ -1,0 +1,25 @@
+THE PLACER'S ROW ALONE AND BESIDE A UNIT WHOLE, ON 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (B6001 (3)).
+MEASURED by me, PR131 (n27_prio.keep131), Dec 10, 2026; written after a clock read of 5:56:49 PM MT. The words were pushed before the run (a71ed1ae17f74ae49610b4115c2da04769a9a15d).
+Each reading: `npx vitest run --project nights tests/ui.placer-budget`, 1 command, 1 file, 2 rows, exit 0. The value is the least of three worsts; the bar is 2.0 ms and is not moved. Log: placer_pr131.0743e0b4.chainlog.txt.
+
+SET A, the row alone, nothing else of mine running (vitest alive 0 before each; disk 1,210 MB):
+ A1  5:51:48 PM  load before 0.12  seed 2 least 1.969 ms (worsts 2.441, 2.345, 1.969)   seed 1987 least 1.136 ms (worsts 2.343, 1.757, 1.136)   both passed
+ A2  5:52:10 PM  load before 0.22  seed 2 least 0.958 ms (worsts 2.473, 1.612, 0.958)   seed 1987 least 0.968 ms (worsts 1.759, 1.112, 0.968)   both passed
+ A3  5:52:33 PM  load before 0.45  seed 2 least 1.284 ms (worsts 4.829, 1.388, 1.284)   seed 1987 least 1.116 ms (worsts 1.337, 1.116, 1.733)   both passed
+ A4  5:52:56 PM  load before 0.58  seed 2 least 1.475 ms (worsts 1.903, 1.475, 2.803)   seed 1987 least 0.888 ms (worsts 1.434, 0.888, 1.02)    both passed
+ A5  5:53:18 PM  load before 0.75  seed 2 least 1.382 ms (worsts 2.915, 1.382, 1.582)   seed 1987 least 1.176 ms (worsts 2.316, 1.176, 1.814)   both passed
+
+THE UNIT WHOLE began 5:53:28 PM: `npx vitest run --project unit --no-file-parallelism --maxWorkers=1 --reporter=default --reporter=json --outputFile=/tmp/b6001_unit.json`, one run, one file at a time.
+
+SET B, the same row with the whole running beside it (the whole alive before and after each; disk 1,200 to 1,206 MB):
+ B1  5:54:41 PM  load before 0.99  seed 2 least 1.328 ms (worsts 11.126, 1.328, 1.562)  seed 1987 least 0.649 ms (worsts 1.227, 0.649, 0.816)   both passed
+ B2  5:55:04 PM  load before 1.48  seed 2 least 1.057 ms (worsts 3.585, 1.974, 1.057)   seed 1987 least 1.035 ms (worsts 1.395, 11.318, 1.035)  both passed
+ B3  5:55:27 PM  load before 1.47  seed 2 least 1.302 ms (worsts 10.309, 1.55, 1.302)   seed 1987 least 0.810 ms (worsts 1.476, 0.81, 2.386)    both passed
+ B4  5:55:49 PM  load before 1.83  seed 2 least 0.704 ms (worsts 2.799, 1.832, 0.704)   seed 1987 least 1.243 ms (worsts 1.332, 1.594, 1.243)   both passed
+ B5  5:56:11 PM  load before 1.98  seed 2 least 0.847 ms (worsts 3.732, 1.704, 0.847)   seed 1987 least 0.641 ms (worsts 1.28, 0.641, 1.107)    both passed
+
+WHAT THE READ SAYS (MEASURED): on this machine a unit whole beside the row, one file at a time, did not turn it red in five readings: 10 of 10 rows passed in set B, as 10 of 10 in set A.
+WHAT IT ALSO SHOWS (MEASURED): single worsts beside the whole reached 11.126, 10.309, 3.732, 3.585 ms on seed 2 and 11.318 ms on seed 1987; alone the greatest single worst was 4.829 ms. The least of three stayed under 2.0 in all ten. The nearest to the bar was ALONE: A1, seed 2, 1.969 ms.
+WHAT THE LOAD WAS: through all of set B the whole was inside its FIRST file (0 files printed before each reading, 1 after B5), a file whose rows build heads again (rows of 7.5 s, 57.2 s, 20.5 s, 85.3 s printed after it). So set B read the row beside that one kind of load, not beside the many small files of the whole.
+WHAT IT DOES NOT SAY: the cause of the red of 3:01:53 PM (2.613 ms, right after a checkout and tsc). Cause UNKNOWN still. Seed 2 stays red by turns; no row is called MET.
+My readings of the row on this hash now 27: seed 2 red 1 of 27, green 26; seed 1987 green 27 of 27.
