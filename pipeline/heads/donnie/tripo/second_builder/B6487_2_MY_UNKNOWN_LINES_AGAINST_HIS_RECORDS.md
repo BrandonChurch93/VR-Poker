@@ -877,3 +877,13 @@ chin's top, and the box at y 25 to 55 lies on the forehead. His
 file is wider than the head (x -263.5 to 265.8 mm): it holds
 shoulders. The reader takes the foremost as the largest z; the
 face looks to +z in both files.
+
+## A check of this paper's numbers from No. 13 on: FORECAST (4:41 PM MT)
+
+The same check as on the (4) paper (tool numbers_of_a_papers_
+lines_sought_in_json_records.py at 700532846, unchanged): lines
+499 to 880 of this paper against my b6437 records named b6487_.
+Forecast (the (4) paper's read was 71.7 in 100):
+- E1: 60 to 85 in 100 of the numbers read are found in a record.
+- E2: of those found in none, read by eye, none is a count that
+  one of those records holds under another value.
