@@ -3762,3 +3762,24 @@ Bars 2, 3: met with no point moved (0; 0; 0; 0; 0 outside; greatest move 0.0). B
 This is the row as it stands, red, read by the reader that would read a written file, in its own commit before any file.
 The reader read as the records forecast. No head file written; nothing built; no bar named or moved; the hairline stays
 NOT MET by name on 0ede6f9a.
+
+## 5:05 PM MT, Dec 10: names only: where QH4's 36 points lie, and the rows of my unit file that read there (a read; no build)
+
+MEASURED from the record qh4/hairline_qh4_float32.json (places at standing, by the record's place less its move):
+- 8 points at the temples, before the ears: his right (x under 0): 2125 (-78.0, 77.1, -32.8; move 1.419 mm), 3905 (1.050),
+  3909 (0.785), 3894 (0.782); his left: 4568 and 6391 on one place (74.9, 73.1, -26.3; 1.369 mm), 2195 (0.844), 4548 (0.046).
+- 28 points on the head's front above the brows (|x| under 54, y 78.9 to 124.5, z -6.7 to 19.5); the greatest 4179
+  (-17.6, 88.2, 13.5; 1.489 mm).
+- Point 1457 is not among them. No test file under tests, src, config or my folders pins the rough's sha256 (0ede6f9a,
+  6d6ee6fb stand in comments and titles alone).
+STATED, from the titles in shapes.test.mjs (not read on a file): these rows read the rough head file at rest at 26.3 at
+the hair's front edge before the ear, where 8 of the points lie:
+- "Donnie's pale rim on the skin at the hair's front edge before the ear, by the light alone (B2571 (6))";
+- "Donnie's pale rim at the hair's front edge, bar by bar (B2660 (1))", its rows (i), (ii), (iii);
+- "Donnie's skin beside the hair's front edge before the ear: the wedge and the dash (B2711 (2))", px boxes and texels;
+- "Donnie's rough head at point 1457: the hair's builder's rows C and SP (B2129 (4))", on the file's own two stills.
+A move of 1.369 mm is about 2.3 px at 26.3 (STATED by the 4:12 AM scale: 1.50 mm about 2.5 px). Whether a written QH4
+file reads any of these rows red is UNKNOWN: it needs the file and its stills. They are rows a written file must be read
+on first, on both drawers; a row red there and not on the standing rough stops the trial (B4920). The hair's rows are the
+hair's builder's (B2129): a red there would be said to the lead, not mended by me.
+Nothing built; no bar named or moved; the ONE build stays unspent.

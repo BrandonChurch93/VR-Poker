@@ -75,6 +75,10 @@ room). Which, if either, is built is the lead's to rule.
 - Normals are not changed (B4600, B4605): the moved triangles keep their points' normals; how the light reads on them is
   UNKNOWN without a drawing.
 - The rule is led by the two seats it is read at and their mirrors; another seat is UNKNOWN.
+- 8 of QH4's 36 points lie at the temples, at the hair's front edge before the ears (moves to 1.419 mm at his right and
+  1.369 mm at his left). Rows of my unit file read the rough there at rest at 26.3: the pale rim (B2571 (6); B2660 (1) rows
+  (i), (ii), (iii)), the wedge and the dash (B2711 (2)), the hair's builder's rows C and SP at point 1457 (B2129 (4)).
+  Whether a written file reads any of them red is UNKNOWN; they are read first on a written file, both drawers.
 - The joined line's rough (6d6ee6fb) is this rough through the mouth's build: a new rough of mine must go through that
   build again before any page of the line reads it; not mine to run (B4077: the second mouth's builder is told at once
   when a head file of the repo changes; a scratch file changes none).
