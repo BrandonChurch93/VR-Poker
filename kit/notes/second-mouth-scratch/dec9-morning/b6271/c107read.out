@@ -1,0 +1,50 @@
+CHECK 1, seen first: page_c107.film.log prints 16 rows, 8 failed and 8 passed; page_c106.film.log prints 16 rows, 8 failed. CHECK HOLDS (16 rows each).
+  row  1: RED in the new draw, RED in the old; the row's words the same
+  row  2: green in the new draw, green in the old; the row's words the same
+  row  3: green in the new draw, green in the old; the row's words the same
+  row  4: green in the new draw, green in the old; the row's words the same
+  row  5: RED in the new draw, RED in the old; the row's words the same
+  row  6: green in the new draw, green in the old; the row's words the same
+  row  7: RED in the new draw, RED in the old; the row's words the same
+  row  8: RED in the new draw, RED in the old; the row's words the same
+  row  9: RED in the new draw, RED in the old; the row's words the same
+  row 10: green in the new draw, green in the old; the row's words the same
+  row 11: green in the new draw, green in the old; the row's words the same
+  row 12: RED in the new draw, RED in the old; the row's words the same
+  row 13: RED in the new draw, RED in the old; the row's words the same
+  row 14: green in the new draw, green in the old; the row's words the same
+  row 15: RED in the new draw, RED in the old; the row's words the same
+  row 16: green in the new draw, green in the old; the row's words the same
+  rows that did not keep their state from draw to draw: 0
+PRINT LINES ([mouthpage] and [mouthhold] film lines, the side prints with them): new 29, old 28; the same to the letter 28; only in the new 1; only in the old 0
+  only in the new: [mouthpage SCRATCH c107] film row 13's dark gaps px by px, no bar (box x and y; the dark cut and the skip are the row's own): the picture's left: the row's end column x 133, its run y 94 to 104; 153 dark px in 13 rows of px; the m
+ROW 13's DARK GAPS, px by px (the new log's c107 print; box x and y):
+  the picture's left: the row's end column x 133, its run y 94 to 104; 153 dark px in 13 rows of px; the middle gap 12 px
+     y 93: 0 lit px, then dark x 116 to 132 (17 px), gap 17, ended by Lum 91.9
+     y 94: 1 lit px, then dark x 116 to 131 (16 px), gap 17, ended by Lum 82.9
+     y 95: 1 lit px, then dark x 116 to 131 (16 px), gap 17, ended by Lum 131.8
+     y 96: 1 lit px, then dark x 119 to 131 (13 px), gap 14, ended by Lum 110.2
+     y 97: 1 lit px, then dark x 120 to 131 (12 px), gap 13, ended by Lum 135.7
+     y 98: 0 lit px, then dark x 121 to 132 (12 px), gap 12, ended by Lum 74.0
+     y 99: 0 lit px, then dark x 121 to 132 (12 px), gap 12, ended by Lum 148.4
+     y 100: 0 lit px, then dark x 122 to 132 (11 px), gap 11, ended by Lum 127.2
+     y 101: 0 lit px, then dark x 123 to 132 (10 px), gap 10, ended by Lum 101.4
+     y 102: 0 lit px, then dark x 124 to 132 (9 px), gap 9, ended by Lum 91.6
+     y 103: 0 lit px, then dark x 124 to 132 (9 px), gap 9, ended by Lum 143.1
+     y 104: 0 lit px, then dark x 125 to 132 (8 px), gap 8, ended by Lum 80.3
+     y 105: 0 lit px, then dark x 125 to 132 (8 px), gap 8, ended by Lum 119.2
+     the reader's own middle of the 13 gaps: 12.0 px (least 8, most 17)
+  the picture's right: the row's end column x 262, its run y 95 to 103; 157 dark px in 11 rows of px; the middle gap 15 px
+     y 94: 1 lit px, then dark x 264 to 281 (18 px), gap 19, ended by Lum 83.4
+     y 95: 1 lit px, then dark x 264 to 281 (18 px), gap 19, ended by Lum 97.5
+     y 96: 1 lit px, then dark x 264 to 280 (17 px), gap 18, ended by Lum 94.5
+     y 97: 1 lit px, then dark x 264 to 279 (16 px), gap 17, ended by Lum 101.1
+     y 98: 1 lit px, then dark x 264 to 278 (15 px), gap 16, ended by Lum 88.1
+     y 99: 1 lit px, then dark x 264 to 277 (14 px), gap 15, ended by Lum 99.5
+     y 100: 1 lit px, then dark x 264 to 276 (13 px), gap 14, ended by Lum 98.7
+     y 101: 1 lit px, then dark x 264 to 275 (12 px), gap 13, ended by Lum 78.9
+     y 102: 1 lit px, then dark x 264 to 275 (12 px), gap 13, ended by Lum 143.1
+     y 103: 1 lit px, then dark x 264 to 274 (11 px), gap 12, ended by Lum 96.2
+     y 104: 1 lit px, then dark x 264 to 274 (11 px), gap 12, ended by Lum 126.3
+     the reader's own middle of the 11 gaps: 15.0 px (least 12, most 19)
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

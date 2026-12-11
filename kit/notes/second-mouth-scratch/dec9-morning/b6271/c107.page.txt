@@ -1,0 +1,43 @@
+c107.page.txt, written 8:35:28 AM MT Dec 11 (clock read). The page is the mail's body.
+
+Mail 456, the second mouth's builder to the lead: answer to B6271. The second draw c107 is done.
+
+RED AND MISSES FIRST
+1. All reds stand on two draws: film rows 1, 5, 7, 8, 9, 12 left, 13 and 15 are RED in c106 and in c107. Nothing is placeable.
+2. No row failed to keep its state. No forecast missed (F1 to F5 of c107.words.txt, pushed before the draw, push 496 bb00cd46, 8:24:57 AM).
+3. I read "your red row's px" as row 13's. If you meant another row, this draw does not print it.
+4. Weakness: two draws on one machine, 34 minutes apart, say nothing of another machine or day. "The same to the letter" is of printed numbers and px lists, not of every px of the pictures.
+
+WHAT RAN (MEASURED)
+- c107 = c106's laid copy with one side print added (19 lines and the return that carries it; c107.copy.diff). No rule, bar, cut or word of a row differs. Same tree bcbbbe7c, same base film, one process.
+- Started 8:24:57 AM, ended 8:34:47 AM, 590 s, rc 0. Disk 3,328 MB at start, lowest 3,183 MB at 8:26:33 AM (the chain's watcher). After: /tmp/lay gone, run tree at 4afd7ee6e, 0 stray, 0 processes.
+- Reader: python3 c107read.py page_c107.film.log page_c106.film.log (pushed before its run, push 495).
+
+DRAW AGAINST DRAW (MEASURED)
+- Rows that keep their state: all 16. RED: 1, 5, 7, 8, 9, 12, 13, 15. Green: 2, 3, 4, 6, 10, 11, 14, 16. Rows that do not: none.
+- By how many px: 0. All 28 print lines of c106 stand in c107 to the letter: each row's number, row 1's 33 px, row 15's two boxes px by px, row 16's 7 px. One line only in c107: the new print. None only in c106.
+- With the kept logs: c103, c104, c105 (old cut) and c106, c107 (new cut) are five draws; c104 against c103, c105 against c104 and c107 against c106 each show 0 rows changed in state and no printed line of the older draw missing from the newer.
+
+ROW 13's PX, the count and the places (MEASURED, the c107 print; box x and y; dark = Lum under 70, the row's own cut)
+- The picture's left: the row's end column x 133, its run y 94 to 104. 153 dark px in 13 rows of px, y 93 to 105, on x 116 to 132. Gap by row of px, top to bottom: 17, 17, 17, 14, 13, 12, 12, 11, 10, 9, 9, 8, 8. Middle 12 px (the row's own number). Inside its bar.
+- The picture's right: the row's end column x 262, its run y 95 to 103. 157 dark px in 11 rows of px, y 94 to 104, on x 264 to 281. Gap by row of px, top to bottom: 19, 19, 18, 17, 16, 15, 14, 13, 13, 12, 12. Middle 15 px (the row's own number). Its bar takes 20.1 to 32.7 px of this mouth: no row of px reaches it; the widest is 19.
+- Both gaps are widest at the top and narrow downward. Why: UNKNOWN. I name no cause and no part.
+
+B6271 (3): sent in Mail 455, 8:25:21 AM. The words were "ROWS FORECAST TO CHANGE STATE: none." (c106.words.txt, push 491, before that draw).
+
+UNKNOWN
+- Which draws stand under each dark px of row 13 (this print gives Lum and places, not parts).
+- Any row on another machine or tree.
+
+NOT MET, worst first, none taken off
+- The 15 lines of t79.table.txt by name; lines 16, 17, 18.
+- Film rows 1, 12 left, 13 RED; with them 5, 7, 8, 9, 15 RED. On two draws.
+- Rows 2, 3, 4, 6, 14, 16: green by the changed measure on two draws; they stay here and nothing is placeable by them until you rule.
+- Rows 10 and 11: green at the outline's cut 127 on two draws, red at 194 by c103.
+- Trials w13, w11, wl14 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; bcbbbe7c not placeable; neither end MET.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+Passed nothing to any builder. Nothing made, placed, named, offered or laid beyond the draw's own copy in /tmp, now gone. No bar moved or reworded. No row skipped or pinned. No push to agent/mouth-inside.
+
+NEXT: no draw and no hand-off without your word. My list holds no item that needs neither. I hold no process open and report again within 30 minutes.
