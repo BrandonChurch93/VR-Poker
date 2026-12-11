@@ -1,0 +1,12 @@
+c110.words.txt -- words and forecast before draw c110 (B6321 (5)). Written 9:58:18 AM MT Dec 11 (clock read).
+WHAT: one draw of the base film (/tmp/s113/base.film.glb, sha256 starts 1b847a62) on my scratch copy of the page's test. Nothing made, no bar, no fit key, no paint. ONE thing changes against c109's copy: the outline's cut list is 127, 140, 150, 160, 170, 180, 190, 194.
+WHY: rows 10 and 11 read green at 127 to 134 and red at 194 (5 low points; 3 points). Where they turn is UNKNOWN. This draw says between which two cuts.
+WHAT IT CANNOT SAY: nothing on paint (the outline picture draws the upper teeth flat white, Mail 460). The cut of 127 stays the test's rule (B6188).
+READ BY: c110rows.py (c103rows.py's own sums at each cut, its check at 127 each time), c107read.py against c109's log, t16_cmp.py.
+FORECAST:
+D1. 132 columns at each cut. The outline's px never rise as the cut rises: 2366 at 134 down to 2301 at 194.
+D2. Rows 10 and 11 keep at 140 and 150: 6 low points; 0 steps, 0 points.
+D3. Both have turned by 190 (5 low points; 3 points). Row 11 turns at the same cut as row 10 or before it. My guess, written as a guess: row 11 turns at 170 or 180, row 10 at 180 or 190.
+D4. Rows 1, 5, 9 stay red and rows 3, 4, 6, 14 stay green at every cut. Row 4 reads 11 px at each.
+D5. The reader's check at 127 holds each time (0 of 8 differ). 8 failed, 8 passed, the 16 rows keep state. Every print line of c109 stands to the letter but the two c103 lines.
+If a row red on none of my lists shows, I mail at once.
