@@ -6442,3 +6442,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - STATED by the back reader on this hash: 6,216 passed, 25 failed, 56 expected failures, 32 skipped. Mine: 5 more passed, 5 fewer skipped; which five UNKNOWN to me.
 - MEASURED: tests/tools.media alone ×3 (3 commands, 1 file each): 31 of 32 each; the clip row red each time: "Only 1.2 GB of disk is free; work.freeDiskGb asks for 5." The clip itself NOT READ here.
 - No bar moved, no mark touched, no row called MET, nothing mended, nothing laid. Print: kit/notes/whole_game_join_tools/unit_whole_second.0743e0b4.print.txt.
+
+### The third reader's headset reading in his third whole written into the red rows' print (clock read 10:19:55 PM MT, Dec 10)
+- STATED by the third reader (10:19:44 PM): tests/engine.headset 8 of 8 in his third browser whole on 0743e0b4 (row A 135.4 s, row B 123.7 s); 12 of 83 files ended, failed 9 = the named nine, none off the list. Written into kit/notes/whole_game_join_tools/red_rows.0743e0b4.print.txt. No count changed, no row called MET.
+- My machine: nothing of mine runs; the tip is held; nothing laid (B5941 (5), B5992).
