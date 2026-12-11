@@ -4066,3 +4066,13 @@ Read of it, STATED:
 - This is a find about the forecast, said before any build. It names no bar and moves none; it words no rule: a rule of the
   temples alone cannot bring bar 1 to 0.
 Nothing built; the ONE build stays unspent.
+
+## 5:33 PM MT, Dec 10: words pushed BEFORE the count: which way the px go, and by which point (job 1163)
+
+Job 1162 left the cause UNKNOWN. This count tells two causes apart for the px that change by over 0.25 mm: ours stood
+BEFORE his (nearer the seat) and comes nearer still (out past his); ours stood BEHIND his and goes farther back (in under
+his); the two other ways go toward his or through it. Per part (temples; the other 28), and then per moved point: the px
+nearest it, toward his, from his; the points whose px go from his in more px than toward are listed by number. Tool
+`hairline_px_from_his_by_way_and_by_point.py`; job 1163. It words no rule and names no bar; a list of points is a list,
+not a plan to leave them out (each such rule would have to meet the five bars by its own count, and none is worded here).
+No file written; nothing built.
