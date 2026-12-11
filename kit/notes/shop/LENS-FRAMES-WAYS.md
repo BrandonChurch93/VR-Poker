@@ -3264,3 +3264,79 @@ four and every tenth); on the way back the launches
 came from (0.298, 0.775, 0.427), (0.070, 0.882, 1.248) and (0.446, 0.773, 0.496), none with a tick under. In
 all three the pose the guard was asked of on the launch's step was equal, number for number, to the pose in the
 shop's word. These are a scratch's numbers; the rows' own are read when the rows are run.
+
+## 66. The three rows seen red, the mend as made, and the map's bounds said before it runs (10:55 PM MT)
+
+**The three rows on the unmended tree (MEASURED 10:43 PM MT: `npx vitest run --project unit
+tests/shop.rocketlow.test.ts` on ee40bab0 with the reworded file; exit 1; committed as 56941907 on the trial's
+branch).** 3 failed of 3, each in its first half: in the stay of 60 steps one launch is heard and the shop says a
+launched rocket on all 60 ticks.
+
+| the row's place | the wrist led to | launched from | ticks under, of 180 | the lowest |
+|---|---|---|---|---|
+| beside the seat under the table's top | (0.400, 0.300, 0.900) | (0.322, 0.240, 0.783) | 35 (894 to 928) | 532.2 mm under |
+| above the table's top behind the seat | (0.100, 0.950, 1.600) | (0.022, 0.890, 1.483) | 23 (1036 to 1058) | 842.6 mm under |
+| beside the table at the rail's height | (0.600, 0.800, 0.750) | (0.522, 0.760, 0.633) | 9 (895 to 907) | 12.0 mm under |
+
+All three poses are made up. A row shows its first failed line only, so the second half was not read there.
+
+**The mend as made (B6040 (2); d276f59e on the trial's branch; two files and nothing else, MEASURED by
+`git show --stat`).**
+- src/shop/rocket.ts: one function, `flightStaysOverTheTop(from, span)`. It is the rows' own measure asked before
+  the launch: for each tick from the one after the launch to the flight's end, the rod along its middle line at
+  281 places less its half thickness, against the table's top by the table's `groundAt`, for the points over the
+  felt or the rail, with the rows' 1e-6 m for the sums. No number of its own. A pose that is not whole is not
+  let. It returns at the first tick with a point under. Beside it, two lines of the comment over
+  `rocketLiesOnTheFelt` are set right: they said a rocket held in the flame "goes to the engine as it did", which
+  the mend makes untrue.
+- src/shop/hears.ts: in `worksHeard`, the launch of a rocket in the lit lighter's flame is heard only when that
+  function lets it, asked of the thing's own pose in world.things on that step. A rocket not let is not
+  remembered as lit, so, still in the flame, it launches once it is where its flight stays over the top.
+- STATED, a limit of it: the guard reckons the flight's length by the catalog's `secondsToTicks` with the default
+  config, since `worksHeard` is given no config; the engine reckons the same length with its own config. With a
+  config of another tick rate the two lengths would differ. No row runs such a config.
+- Nothing tells the player why it does not go: no sound and no word. UNKNOWN in the headset, by name.
+
+**After the mend (MEASURED on the tree of d276f59e before its commit, 10:48 to 10:50 PM MT; tsc exit 0).**
+- tests/shop.rocketlow.test.ts: 3 passed of 3 (10.32 s; rows 3,182, 2,435 and 2,208 ms). A passed row prints no
+  numbers; a scratch on the mended tree, outside it (`npx tsx /tmp/fg/lv/map/heldq.mts x y z`), printed for the
+  three places: the launch on the way back from (0.298, 0.775, 0.427), (0.070, 0.882, 1.248) and
+  (0.446, 0.773, 0.496); 180 ticks read each; 0 under each; the lowest 3.2, 29.8 and 1.1 mm over; the pose of
+  the thing's row equal to the shop's word's `from` in all three.
+- tests/shop.rocketseam.test.ts with tests/shop.rockettwo.test.ts: 1 failed, 17 passed of 18. The one is the
+  seam's row, "from the launch on no hand holds the rocket's thing", red at 2 of 180 as before, the launch on
+  tick 778 from (0.283, 0.845, 0.201). It is not reworded and stays red by name.
+- The eight files beside (rocketflight, by-hands, wiring, items, engine-integration, marks, props-integration,
+  drawnhead-asks): 132 passed, 5 expected fail of 137, as before the mend (71.82 s; the longest row 26,418 ms,
+  in engine-integration).
+- Units before the push: 75 passed, 3 expected fail of 78, exit 0 (180.68 s).
+
+**The map (B6040 (4a)): its bounds and step, said before it runs.** A print with no bar.
+- What is asked: `flightStaysOverTheTop` of the mended tree itself, by a scratch tool outside the tree.
+- The starts are places of the rocket's middle. The hands' own numbers bound them: the shoulders at
+  (-0.2, 1.04, 0.9) and (0.2, 1.04, 0.9) (src/hands/sleeve.ts, `shoulderOf`: the table's height 0.74 + 0.3, half
+  the table's 1.2 m + 0.3); the arm's two bones, 0.56 m (src/hands/reach.ts); the lean, 0.35 m at the most
+  (`REACH.leanMostM`; its flag is off by default). A start is INSIDE THE ARM when it is within 0.56 m of either
+  shoulder, and IN THE LEAN when within 0.91 m of either and not inside the arm.
+- The grid: x from -1.10 to 1.10, y from 0.15 to 1.95, z from 0.00 to 1.80, step 0.05 m in all three.
+- The turn: one, the turn the rocket had in the hand on the rows' night, q (0, 0.7071, 0, 0.7071): level, its
+  nose away from the seat (MEASURED by the scratch above). The wrist stood 0.095 m from the rocket's middle on
+  that night; the map does not reckon it. A tracked hand may hold the rocket in any turn: two counts more are
+  printed for the nose straight up and the nose straight down, as counts only.
+- The table's edge is inside the grid. For it a second, finer print: at x of 0, 0.14 (the resting hand's, from
+  src/hands/poses.ts `restPose`: (0.14, 0.825, 0.52)) and 0.30, and z from 0.45 to 0.75 by 0.05, the least
+  height let, to 1 mm, and the rest place itself.
+- Already measured, and it bears on the map (section 65): at the third place, without the wrist's stop, the
+  rocket rose as it neared the lighter and launched inside the stay at (0.568, 0.772, 0.656), its skin at the
+  rail's top (0.752). So a start beside the table under the rail's top is refused and one at the rail's top is
+  let. If the map shows a refusal where hands rest at the table's edge, that goes to the lead red first.
+
+**Section 62, four lines more (B6054 (5)).** What the field holds: on the step of a launch from the hand, the id
+of the thing that this step's `gone` takes even from a hand; on every other step it is absent. Who writes it:
+src/shop/engine.ts, on world.shop, last in the tick. Who reads it: src/scenes/table/bought.ts (`stepBought`) on
+the next tick; the hands would, by a new call of their own port. Which row would be seen red first: for the
+field alone, none at run time (STATED: as an optional field of the type it changes nothing a row can read; the
+two rows of tests/shop.rocketseam.test.ts that say "on every other step usedUp is absent" stay as they are). The
+rows seen red first are the hands' five, on his side; on the shop's side the seam's row is red already, at 2 of
+180, and is forecast to read 1 of 180 after the hands' change. If the field were to be filled in `emptyWorld`
+as an empty list instead, those two rows' words would have to change, and that is the lead's to rule.
