@@ -1,0 +1,25 @@
+== the head's TRIAL as fitted in /tmp, the left end: trialR.film.glb, tick 71; points moved against the base's kept pose: 229
+ the LEFT end by the old rule with the box: 10 px; on the list 6; by what the stills draw 2; px x 452..457, y 363..370
+ triangle 22263 (points [12418, 12498, 12200], parts [5, 5, 5]): 1 px, 1 with a skin's back before it, 0 with a back between; the skin's front 4.35 to 4.35 mm behind, triangles [10162]
+   its middle, px 455.0,363.3: skin's face 9764 +0.00 | piece's back 22260 +1.22 | piece's face 22261 +1.62 | piece's back 22262 +2.74 | >> piece's face 22263 +4.62 | skin's back 9906 +9.56 | skin's face 10160 +10.03 | piece's back 21821 +10.73 | piece's face 22010 +29.77
+   the middle is BEHIND a skin face by 4.62 mm
+ triangle 22267 (points [12496, 12495, 12201], parts [5, 5, 5]): 1 px, 0 with a skin's back before it, 1 with a back between; the skin's front 3.10 to 3.10 mm behind, triangles [10160]
+   its middle, px 457.9,364.7: >> piece's face 22267 +0.00 | piece's back 21821 +2.67 | piece's face 22010 +23.40
+   the middle is NOT behind a skin face
+ triangle 22268 (points [12495, 12494, 12201], parts [5, 5, 5]): 3 px, 2 with a skin's back before it, 1 with a back between; the skin's front 0.45 to 3.19 mm behind, triangles [9893, 10160]
+   its middle, px 458.5,365.7: >> piece's face 22268 +0.00 | piece's back 21821 +2.62 | piece's face 22010 +23.66
+   the middle is NOT behind a skin face
+ triangle 22270 (points [12493, 12202, 12201], parts [5, 5, 5]): 1 px, 1 with a skin's back before it, 0 with a back between; the skin's front 2.13 to 2.13 mm behind, triangles [10160]
+   its middle, px 461.2,368.6: >> piece's face 22270 +0.00 | piece's back 21820 +1.41 | piece's face 22013 +23.90
+   the middle is NOT behind a skin face
+ triangle 22271 (points [12493, 12492, 12202], parts [5, 5, 5]): 4 px, 4 with a skin's back before it, 0 with a back between; the skin's front 1.03 to 3.24 mm behind, triangles [9893, 10160]
+   its middle, px 458.3,370.4: >> piece's face 22271 +0.00 | piece's back 21820 +3.46 | piece's face 22013 +23.79
+   the middle is NOT behind a skin face
+== the head's TRIAL as fitted in /tmp, the left end: trialR.film.glb, tick 100; points moved against the base's kept pose: 226
+ the LEFT end by the old rule with the box: 3 px; on the list 2; by what the stills draw 1; px x 450..453, y 358..364
+ triangle 22263 (points [12418, 12498, 12200], parts [5, 5, 5]): 1 px, 0 with a skin's back before it, 1 with a back between; the skin's front 1.53 to 1.53 mm behind, triangles [9873]
+   its middle, px 451.7,358.2: skin's face 9762 +0.00 | piece's back 22260 +0.38 | piece's face 22261 +0.47 | piece's back 22262 +1.29 | >> piece's face 22263 +3.88 | piece's back 21821 +8.61 | piece's face 22010 +27.89
+   the middle is BEHIND a skin face by 3.88 mm
+ triangle 22271 (points [12493, 12492, 12202], parts [5, 5, 5]): 2 px, 2 with a skin's back before it, 0 with a back between; the skin's front 0.56 to 0.59 mm behind, triangles [9893]
+   its middle, px 454.9,365.4: >> piece's face 22271 +0.00 | piece's back 21820 +2.49 | piece's face 22013 +22.93
+   the middle is NOT behind a skin face
