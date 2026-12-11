@@ -29,6 +29,7 @@ import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, m
 import { buildFlareFx } from "./flare3d";
 import { buildPrintPictures } from "./printpicture3d";
 import { buildSlotPaper } from "./slotpaper3d";
+import { placeRocketInList, shopRocketOf } from "./rocket";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 import { layDart } from "./dartlay";
 import { plateFromWorld, plateText, type ShopPlate } from "./plate";
@@ -2522,6 +2523,8 @@ export const buildShopScene = (
     lastThings = Array.isArray(world.things?.list) ? world.things.list : [];
     lastServe = world.shop?.serve ?? null;
     const list = drawnThings(lastThings);
+    // A launched rocket is drawn on its path, not where its row in world.things still lies (src/shop/rocket.ts).
+    placeRocketInList(list, shopRocketOf(world), world.tick, lastThings);
     let changed = false;
     let leftShadowShape = false;
     let leftStillShape = false;

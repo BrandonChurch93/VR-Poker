@@ -81,6 +81,8 @@ export interface RoomTransientState {
   lastCameraFlashTick: number | null;
   /** Set when loud shop items bang (firecrackers, bottle rocket). */
   startledAtTick: number | null;
+  /** The tick the bottle rocket was last lit tonight, or null (src/shop/rocket.ts). */
+  rocketLaunchedAtTick: number | null;
   /** Tidied between hands, out of view (kit/13-SHOP.md, section 7). */
   betweenHandsMess: {
     brokenGlass: boolean;
@@ -141,6 +143,7 @@ export const createRecoveryState = (): RecoveryState => ({
     nextPrintSeq: 1,
     lastCameraFlashTick: null,
     startledAtTick: null,
+    rocketLaunchedAtTick: null,
     betweenHandsMess: {
       brokenGlass: false,
       spilledDrink: false,
@@ -326,6 +329,7 @@ export const resetRecoveryForNewNight = (state: RecoveryState): void => {
     nextPrintSeq: 1,
     lastCameraFlashTick: null,
     startledAtTick: null,
+    rocketLaunchedAtTick: null,
     betweenHandsMess: {
       brokenGlass: false,
       spilledDrink: false,
