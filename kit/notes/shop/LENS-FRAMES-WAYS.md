@@ -4850,3 +4850,29 @@ On every tick, for each hand that holds nothing, and each standing thing the han
 - N4: the hands' reckon, least of each night, for the player's glass and for the bottle. FORECAST: 10 mm or more for both on all four nights.
 
 LIMITS, said before the run: (a) leaves out pushWith's tests of the hand's heading, of a hand that moves, of a free thing and of a thing in its seat, so a tick counted is not a push; the reckon reads every tick of an empty hand, not only its ways to rest or to a grip, and no thing is left out as the thing reached for; these nights buy nothing, so they say nothing of a bought thing's take.
+
+## 91. As found: the two solids on the four nights; and one more read in words, forecast first (6:34 AM MT)
+
+Section 90 went up as ad07248b. MEASURED before its push: approved status empty, 15 OK, `npx tsc --noEmit` exit 0, units exit 0, 75 passed, 3 expected fail of 78, 181.72 s. Mailed to the lead as Mail 399 (6:33 AM MT).
+
+THE READ AS FOUND, MEASURED (`npx tsx /tmp/fg/lv/cfg/nights.mts`, exit 0, tree 1c6baf8b, the print /tmp/fg/lv/nights.txt, 13 lines; hand.whole, seeds 1987, 2, 5, 9; 9,300 ticks each; ticks of an empty hand 14,878, 13,697, 11,323, 13,376; 19 standing things read each night):
+
+- N1 MET: "tipped" 0, "spill" 0 on the four nights.
+- N2 MET: ticks an empty hand's grip point stands inside the push's shape of the player's glass or of the whiskey bottle: 0 on all four.
+- N3 MET IN ITS COUNT, FELL IN THE THING NAMED: 33 ticks for a standing thing, but the ashtray (9, 8, 8, 8), not the roll (0).
+- N4 MET: the hands' reckon, least of each night: the player's glass 52.7 (tick 7204), 60.8 (tick 8851), 61.6 (tick 1866), 61.6 mm (tick 1866), right hand; the bottle 152.2 mm on all four, left hand.
+- Beside them, least by kind over the four nights: ashtray 12.7 mm (15.5, 12.7, 12.7, 12.7; left hand, ticks 6013, 6379, 6740, 6685); roll 16.2; die 16.7; keys 48.9; glass 52.7; whiskey bottle 152.2; lighter 260.2; cigar box 345.4; cigar cutter 367.0; beer case 479.0; peanut bowl 508.1; bottle opener 592.5.
+
+WHAT IT SAYS: MEASURED, the tipped glass does not show on the four nights. STATED: the found fault shows on a night with a buy, where the bought thing sleeps past the glass from the right hand's rest; on these four nights the hands take stacks, the fan and cards alone (section 87's print of ways: 39 holds, all flat).
+
+UNKNOWN by name: whether the ashtray is pushed or moves on the 33 ticks. A tick counted is not a push.
+
+THE NEXT READ IN WORDS (scratch /tmp/fg/lv/cfg/ashtray.mts, read-only, in no branch; the tree 1c6baf8b; the same four nights):
+
+On every tick: how far the ashtray stands from where it stood at the night's start, flat; the happenings that name it. On each tick an empty hand's grip point stands inside the push's shape of it (the same three lines as in section 90, the ashtray read where it lay before the step): pushWith asked on a COPY of the ashtray, with the hand's point of the tick before and of this tick as the table read them, and whether it names the ashtray.
+
+- A1: nights on which the ashtray stands over 1 mm from its place at some tick. FORECAST: 0 of 4.
+- A2: of the 33 ticks, those on which pushWith on a copy names the ashtray. FORECAST: 0.
+- A3: happenings that name the ashtray. FORECAST: none.
+
+LIMITS, said before the run: pushWith is asked on a copy alone, with no other thing in the list; the hand's point of the tick before is the table's own handWas read before the step. A forecast that falls is said as fallen; it is a found thing by name, not mended, and the table's and the hands' to read through the lead.
