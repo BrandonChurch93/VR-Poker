@@ -69,7 +69,7 @@ built and what stands in the way is named. No bar of a row is moved; no test lin
 3. The same for a rule that asks the search for the place nearest a point with 60 mm of room about the
    keys against money (the point named with the print), against K-A to K-F.
 
-## The reads (added after 8:36 PM MT, Dec 10; the bars above were pushed first as c7c32c8d)
+## The reads (added after 8:35:21 PM MT, Dec 10, the last run's end; the bars above were pushed first as c7c32c8d)
 
 All MEASURED by me on the lay 65ae1d7d plus the notes commit c7c32c8d (src and tests the lay's), the world
 alone with the made-up player (night.first, as tests/table.keysend reads it), the table's own `footprintOf`
@@ -112,7 +112,7 @@ Of the grid's places in the band (395 to 520 mm from his seat, x at or under 0, 
 - The same two places hold on every ask of all four seeds: (-80, -460) and (-70, -460) mm. Their least
   numbers over all asks: money 63.4 and 69.0 mm (the nearest is roll.Sal.0); the lane 108.4 and 114.0 mm;
   cards 7.1 and 4.8 mm; pot, glass and ashtray 224.9 and 215.1 mm; the felt's edge 4.8 and 6.3 mm; from his
-  seat 406.9 and 401.2 mm.
+  seat 406.9 and 405.1 mm.
 - A rule that takes the passing place NEAREST HIS MONEY moves through a night by up to 144.2 mm (seeds 1987
   and 7), 67.1 mm (seed 3), 0.0 mm (seed 2); at keys_lost it gives (-110, -400) on seed 3 (money 60.3 mm,
   lane 106.2 mm, card 5.4 mm, edge 56.6 mm) and (-120, -420) on seed 7 (money 60.9 mm, lane 106.0 mm, card
@@ -120,7 +120,8 @@ Of the grid's places in the band (395 to 520 mm from his seat, x at or under 0, 
 - A FIXED place does not move. The rule on paper: the keys are sent to the free place the table's search
   gives nearest the point 399 mm before the dealer's seat's middle and 75 mm to his right (for Sal:
   (-75, -460) mm), with the table's 3 mm of room. That point lies between the two places that held on all
-  184 asks. It is 20 to 60 mm from where Sal's builder's older closed trial let them go ((-35.9, -465.7)).
+  184 asks. It is 39.5 mm from where Sal's builder's older closed trial let them go ((-35.9, -465.7)), and 406.0 mm
+  from his seat.
 
 What is thin, by name: the felt's edge is 4.8 mm away and a card 4.8 mm at the least (bars 3 mm); money
 63.4 mm (bar 60). The grid is 10 mm and the asks 2,000 ticks apart, so a tick between them is not read. Only
