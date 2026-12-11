@@ -1,0 +1,33 @@
+forecastA, way A (B6051 (3), term (a)): by files, before any make. The second mouth's builder, Dec 10, 2026. No bar. No draw.
+WHAT IS FORECAST: fit/donnie.json of bcbbbe7c with one key added, film alone: "edgeBackIn": {"film": [{"turnFrom": 0.99, "turnTo": 1.0, "shapes": {"mouthSmileLeft": <mm>}}]}.
+That window holds the piece's rim rows 12455 to 12458 (loop copies 37 to 40, turns 0.9967, 0.9967, 0.9966, 0.9918), at the frame's right end (his left corner). mm is at weight 1;
+at ticks 71 and 100 mouthSmileLeft stands at 0.4667, so the rows move 0.4667 x mm straight back. edgeBack.film is not touched.
+TOOL: line39.py <label> sim:<mm> (pushed cf343587 before its run). Control on the base's film: its lines equal line37's and line35's; counts as box38.film.out.
+COUNTS at the frame's RIGHT end, tick 71 | tick 100, read on the kept px list with its bounds widened 25 px. Left end stays 47 | 46 (old rule) and 30 | 24 (stills) at every number.
+  mm    old rule (fronts alone, what the game's own draw shows by files)    by what the row's stills draw
+  control   31 |  47   (whole 78 | 93)                                   28 |  42   (whole 58 | 66)
+  2         23 |  40   (whole 70 | 86)                                   17 |  31   (whole 47 | 55)
+  4         20 |  29   (whole 67 | 75)                                   10 |  20   (whole 40 | 44)
+  6         17 |  26   (whole 64 | 72)                                    8 |   7   (whole 38 | 31)
+  8         16 |  24   (whole 63 | 70)                                    7 |   5   (whole 37 | 29)
+  10        14 |  21   (whole 61 | 67)                                    6 |   4   (whole 36 | 28)
+  12        11 |  18   (whole 58 | 64)                                    5 |   4   (whole 35 | 28)
+  16         4 |  11   (whole 51 | 57)                                    3 |   3   (whole 33 | 27)
+  20         1 |   1   (whole 48 | 47)                                    0 |   1   (whole 30 | 25)
+THE MIDDLES of the right end's rim-row triangles, tick 71 | tick 100 (a line from the eye through the triangle's middle; BEHIND = a skin triangle that faces the eye lies before it):
+   2 mm   22328: not behind | not behind;   22329: not behind | not behind;   22330: BEHIND 0.52 mm | not behind
+   4 mm   22328: not behind | not behind;   22329: not behind | not behind;   22330: BEHIND 1.17 mm | not behind
+   6 mm   22328: not behind | not behind;   22329: not behind | not behind;   22330: BEHIND 1.81 mm | not behind
+   8 mm   22328: not behind | not behind;   22329: not behind | not behind;   22330: BEHIND 2.46 mm | not behind
+  10 mm   22328: not behind | not behind;   22329: not behind | not behind;   22330: BEHIND 3.22 mm | not behind
+  12 mm   22328: not behind | not behind;   22329: not behind | not behind;   22330: BEHIND 4.05 mm | not behind
+  16 mm   22328: BEHIND 0.34 mm | not behind;   22329: BEHIND 0.14 mm | BEHIND 3.64 mm;   22330: BEHIND 5.70 mm | not behind
+  20 mm   22328: BEHIND 1.61 mm | BEHIND 0.43 mm;   22329: BEHIND 1.40 mm | BEHIND 4.95 mm;   22330: BEHIND 4.26 mm | not behind
+READ OF THE TABLE: by the old rule no number under 16 mm brings the right end under 11 px at either tick. 20 mm forecasts 1 | 1, the one px at tick 71 on 22332 and at tick 100 on 22205,
+  neither a triangle of the four rim rows. 22330's middle at tick 100 is not behind a skin's face at any number (at 20 mm a back of the piece's own, 21866, lies before it).
+THE NUMBERS, one at a time, at most three: 20 first (the one number whose forecast moves 22328 and 22329 behind a skin's face at both ticks); then 16; then 12.
+  20 mm at weight 1 is 9.33 mm at these ticks. It is far over what the note in fit_mouth.py names (line 1186 to 1188: 2 to 12 mm at the corners, by edgeBack at rest,
+  let the seat's line reach his neck, tests/scene.donnie.mouth-neck). edgeBackIn moves the rows only as far as mouthSmileLeft is laid. Its cost at 20 mm is UNKNOWN until read.
+FORECAST of each make: the made file differs from the base's film 1b847a62 in mouthSmileLeft's steps at rows 12455 to 12458 alone, each by <mm> in the head's -z; the report's
+  edgeBackIn lists 4 points; line39 on the made file prints the same lines and counts as line39 sim:<mm>. Make: about 51 s, about 15 MB each. Left end: no change, NOT MET by name.
+WHAT THIS DOES NOT TOUCH: the frame's left end (old rule 47 | 46 px with the box), the px on 22332 and 22205, the rough tier, any bar, any row.
