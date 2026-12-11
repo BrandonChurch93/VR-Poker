@@ -5529,3 +5529,18 @@ A read on the scratch film calls nothing MET and places nothing (B6096 (3)).
   sha256. In the copy that json is the folder's own, byte for byte (sha256 f4531de4 in both), its entry
   `landed` keyed to rough 0ede6f9a, which is this pair's rough; no row with neck in its name is unread.
 - UNKNOWN: what the step would read if run again on this machine (the tree is gone).
+
+## The by-value read of the scratch film: chain 7's far eye, NECK STEP LEFT OUT in this copy (1:29 AM, Dec 11)
+
+A read on the scratch film calls nothing MET and places nothing.
+
+- MEASURED: job 1224 (chain 7, step fareye, film; 736 s, exit 0): three draws on SwiftShader and three on gl, each
+  exit 0; far_eye_dark exit 0 on each drawer; tree /tmp/w/j2 0 files differing after. The draws are of the scratch
+  film a4ed93f6 as the folder's head in the copy (the page tree's own fit lays the mouth), against the six stills
+  of the named file 657a61c8 on page 3ee7ed37 copied from /dev/shm/rr3/fe.
+- far_eye_dark_at_the_cards_look_26_3.json beside the folder's, leaf by leaf (176 leaves): 0 numbers part; 8 words
+  part (headSha256 a4ed93f6 beside ecafd11e, and the stills' sha256; the three SwiftShader stills of the scratch
+  film share one sha256, 3b4388a0, the folder's share b77c7ffd). The stills' bytes differ; the counted numbers do
+  not.
+- The copy's rows: 152 passed, 179 red by value, 31 unread. No row red by value that was not after chain 6.
+- No still was looked at; no look is stated.

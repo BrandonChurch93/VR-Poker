@@ -1,0 +1,74 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/records_of_a_copy_beside_the_folders.py",
+ "copy": "/dev/shm/x/fold.rhf6",
+ "folder": "pipeline/heads/donnie/tripo",
+ "keysCountedApart": [
+  "at",
+  "checkout",
+  "commit",
+  "drawnFrom",
+  "file",
+  "fitReport",
+  "fitted",
+  "from",
+  "glb",
+  "in",
+  "jobs",
+  "json",
+  "made",
+  "name",
+  "out",
+  "path",
+  "picture",
+  "raw",
+  "record",
+  "report",
+  "says",
+  "sha256",
+  "still",
+  "stills",
+  "tool",
+  "toolSha256",
+  "trace",
+  "when"
+ ],
+ "records": {
+  "far_eye_dark_at_the_cards_look_26_3.json": {
+   "leavesInBoth": 176,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 8,
+   "theFirstFour": [
+    {
+     "path": "/drawers/swiftshader/landed/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/drawers/swiftshader/landed/draws/0/stillSha256",
+     "copy": "3b4388a0e002b4dfe1ffa1e0b2306c40afaa60ed6eb18892846b78b3d022",
+     "folder": "b77c7ffd5430c209457de11be8884fc923f73900734cf0741acbaac32d91"
+    },
+    {
+     "path": "/drawers/swiftshader/landed/draws/1/stillSha256",
+     "copy": "3b4388a0e002b4dfe1ffa1e0b2306c40afaa60ed6eb18892846b78b3d022",
+     "folder": "b77c7ffd5430c209457de11be8884fc923f73900734cf0741acbaac32d91"
+    },
+    {
+     "path": "/drawers/swiftshader/landed/draws/2/stillSha256",
+     "copy": "3b4388a0e002b4dfe1ffa1e0b2306c40afaa60ed6eb18892846b78b3d022",
+     "folder": "b77c7ffd5430c209457de11be8884fc923f73900734cf0741acbaac32d91"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 0,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}
