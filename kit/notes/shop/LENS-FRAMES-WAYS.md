@@ -2827,3 +2827,30 @@ the step of tick 778.
 **UNKNOWN.** Whether the row reads 2 of 180 on the rocket's own branch 51a3cc41 before the merge: not run by me
 this session (the lead's B6008 (4) names it as that line's NOT MET row). What the hands' owner reads of the
 second tick: not asked, nothing is named to anyone.
+
+## 56. The seam's file on the rocket's own branch 51a3cc41, before the merge (8:45 PM MT)
+
+Section 55 left this UNKNOWN. One run, a read only: `npx vitest run --project unit tests/shop.rocketseam.test.ts`
+on 51a3cc41 detached, 8:41:39 to 8:41:47 PM MT, exit 1, 2 failed and 15 passed of 17, 7.79 s (MEASURED; the print
+is /tmp/fg/lv/seam51a3.txt). Nothing was changed on that branch and nothing pushed to it.
+
+| the row | 51a3cc41 alone | fa92c592 (51a3cc41 merged with 9a228d22) | bar |
+| --- | --- | --- | --- |
+| from the launch on no hand holds the rocket's thing | 180 of 180 ticks, red | 2 of 180 ticks, red | 0 |
+| the rocket is drawn on the shop's path on every tick from the launch on, and from the flight's end on it moves 0 mm from one tick to the next | 2016.1 mm off the path at launch + 180, red | 0.0 mm, passes | under 0.05 mm |
+| the other 15 rows of the file | pass | pass | |
+
+On 51a3cc41 the launch is on tick 777 and the flight's end on 957, from (0.288, 0.841, 0.193); the first four
+ticks all read the thing `hand`, heldBy right, the right hand holds bought.1. I had forecast 2 of 180 there; the
+forecast was wrong.
+
+**The cause.** MEASURED by `git grep usedUp` on the two trees: src/scenes/table/bought.ts at 51a3cc41 has the word
+only as a parameter of makeMade (2 lines) and no reader of world.shop.usedUp; at 9a228d22 it has 8 lines with the
+reader in stepBought. STATED: the table's commit 1ea66c8d1, "stepBought lets go and sets away a held thing the
+shop names in world.shop.usedUp (B4033 (4))", is in 9a228d22's line and not in 51a3cc41's. The shop on 51a3cc41
+says the word (the row on gone and usedUp passes on both trees) and no one reads it there, so the rocket launched
+from the hand stays in the hand for the whole flight and is drawn there. The merge of the two lines is what brings
+the first row to 2 of 180 and the second to 0.0 mm.
+
+**What follows (STATED).** 51a3cc41 carried without the table's 1ea66c8d1 has two red rows in this file, not one.
+Nothing on the trial fa92c592 changes; its seven red rows stand as in section 54.
