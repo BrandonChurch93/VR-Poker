@@ -1370,3 +1370,21 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - B6330 (4): one line asked: is a record of the seven rows against the film's sha256 mine to write or another's.
 - Mail by 11:20 AM MT, misses first.
 - ORDER: 1281 ends; 1282 nose; records; commit chain 10 and its page; 1283; then the join's-tree chain's forecast.
+
+## 11:10 AM MT, Dec 11: heartbeat while job 1287 (chain 7d) runs; disk 2692 MB
+- Done since 10:37: jobs 1281 (5 film), 1282 (nose), 1283 (chain 10), 1284 (10b), 1285 (chain 11, the neck step and the dark
+  line, B6330 (2)), 1286 (7c). The rows' reader's print now, WITH THE NECK STEP: passed 168, red by value 187, unread 7 of 362;
+  new by value, whole names: chain 8's 19, no other. Records in second_builder/x5/unit_by_value; words on the hairline page.
+- B6330 (3) answered on paper (73b1bad12): B6330_3_CAN_THE_CORNER_SKIN_STAND_BEHIND_THE_HOLLOWS_RIM_ON_PAPER.md and
+  b6330/corner_skin_against_the_hollows_rim_fs1e_film.json. Mailed 10:59 AM with (4). No build; no head file changed.
+- MISSES mailed 10:59 and 11:09: chain 10 read six rows of seven (10b read the seventh); the dark-line rows are red by value on
+  the standing folder (my page said passed there); chain 7's lids read two of the six lids rows (7c read three; one, the lower
+  lids' probe's count, no chain of mine reads).
+- RUNS NOW: job 1287, chain 7d (trial_chain_7d_..., six SwiftShader draws, about 6,200 s; log /dev/shm/x/rr.x5/chain7d.log.txt).
+  Forecast L2, L3 on the page: its 2 rows passed; then passed 170, red by value 187, unread 5.
+- AFTER IT: copy /dev/shm/g/b68/x5.rows.after7d.json and the step log into x5/unit_by_value; bash /dev/shm/k/after_neck.sh 7d 7c
+  "..." "chain 7d (job 1287)" x5_kinds_read_by_chain_7d.json; the page; commit; mail. Then B6299 (2): one line, by file and no
+  run (draft /dev/shm/k/B6299_2_draft.md), appended to B6313_ASKS_ANSWERED_ON_PAPER_BY_FILE.md. Next free job number 1288.
+- THE 5 UNREAD AT THE END, by name: the rough is the file its json names; point 1457 (rows C and SP); the fold's texels step
+  nc1, two rows; the lower lids' probe's count. No end MET; none taken off a list.
+- Nothing placed, named, offered or laid; no sheet without the lead's word; x5 stays on scratch (a8b7eb27, in no commit).
