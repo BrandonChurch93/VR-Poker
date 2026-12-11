@@ -681,3 +681,53 @@ Cost: about 444 s (job 1201's); disk: no fall forecast (jobs 1201, 1202 read 2,7
 AFTER THEM, not yet worded: (c) eight stills from the seat at rest, gl and ss, 26.3 and 13.3, the standing rough and x5,
 and the px over 8 between them (about 720 s by job 1230's 90 s a still); (d), (e) the folder's rows by value in a private
 copy, chain by chain (hours; the rough chains 2, 3, 5 took 230, 179 and 465 s; chain 8 took 1,186 s).
+
+## 7:32 AM MT, Dec 11: the fit (job 1258, 7 s) and the gate (job 1259, 437 s) are READ. MY FORECAST IS MISSED on four lines
+MEASURED from commit 99b4a9953 with 0 files differing; disk 2,709 MB before and after each (2,700 MB seen once during the
+gate). Records: qh4/x5_fit_lines_that_differ_rough.json, qh4/x5_fitted_files_counts_against_the_files_bars.json,
+qh4/gate_rows_x5_scratch_rough_beside_standing_on_0743e0b4.json, qh4/gates_on_trial_x5t_in_j3.log.txt, the two jobs' logs.
+A read on a scratch file: it calls nothing MET and places nothing.
+MISSES AND REDS FIRST (both mailed at once, 7:21 and 7:28 AM):
+1. THE FIT, "over no bar": MISSED. The fitted rough draws 5 against a bar of 4: on the fitted x5 (1a3f4fea) AND on the
+   standing fitted rough (6d6ee6fb), the same value. It is the red of 6:10 AM Dec 10 (NOT_MET.md: the head's group on the
+   joined line draws 5 against a share of 4, the teeth's draw). I did not read my own page before I wrote the forecast.
+2. THE GATE, "0 rows whose word differs": MISSED. 2 rows passed on the standing pair and failed here, and 1 row red on both
+   reads another message. EACH IS RED BY RECORD (B4920's word): the tree at 0743e0b4 holds records of the standing fitted
+   rough's sha256 6d6ee6fb, and any other rough byte reddens them. BY VALUE two are UNKNOWN; one has no value:
+   a. tests/pipeline.mouth.bytes.test.ts, "donnie rough: built again from the head pair of 9deed3b5, the sha256 is the
+      record's and the landed file's": "donnie's landed rough file is what his fit builds: expected 6d6ee6fb to be
+      1a3f4fea". It reads which file is landed; a sha256 has no value beside it. Red for every trial rough until landed.
+   b. pipeline/heads/donnie/tripo/rough_mouth_on_the_join.test.mjs, the dark line above the tooth tops: "no reading of
+      this line's rough head file (sha256 1a3f4fea) in line_above_the_tooth_tops_on_the_join.json". The row stopped before
+      its count: whether the fitted x5 holds not more than 73 columns is UNKNOWN. (The tree's record of 6d6ee6fb: gl 72 of
+      167 columns, 178 px; ss 73 of 167, 179 px; drawn in page tree b08c7556.)
+   c. tests/scene.men.holds.test.ts, "Donnie: lips.measured.json is what is read from his head and body files now": red on
+      the standing pair at "Donnie film" (the laid film 2da45963 is not the tree's db9ba1f1), here at "Donnie rough" (the
+      loop reads rough first). The record's key "head" is the head file's sha256; whether another key reads another
+      value is UNKNOWN from the message ("expected { ...(6) } to deeply equal { ...(6) }").
+   I should have foretold all three from the rows' own words. No earlier gate of mine was on a trial ROUGH against this tip.
+HELD: the fit's 324 lines: 0 differ (in and inSha256 named apart; after.bytes 3,486,932 on both); fitted 3,489,212 B on
+both; 265 bytes differ between the two fitted files; 7,313 points and 12,732 triangles on both. The gate: tsc exit 0; of
+49 rows 46 read as on the standing pair (my subtraction: 49 less 2 less 1); the three other rows of pipeline.mouth.bytes
+red on both with the same message; j3 left with 0 files differing.
+WHAT I WROTE BEFORE THE GATE: "A row red here and not on the standing pair stops the trial (B4920)." Two such rows are red
+BY RECORD. The trial stands still on them until b. and c. are read BY VALUE; a. cannot be read by value.
+
+## 7:32 AM MT, Dec 11: WORDS AND A FORECAST for the two rows by value (job 1260), before it runs
+A read on the scratch file fitted: nothing is laid in the join's tree, no record of the tree is written, nothing is mended.
+(1) THE DARK LINE: four stills in my page tree /tmp/w/j2 by the stills tool (seat; 26.3; 1600 by 900; rough; the laugh's
+    peak laughPeakA62f; gl and ss): the standing fitted rough 6d6ee6fb and the fitted x5 1a3f4fea. The folder's reader
+    line_above_the_tooth_tops.py, not changed, box 700,515,885,615, on each. The row's floor is 73 columns on each drawer.
+    The standing is drawn again because the tree's record was drawn in another page tree (b08c7556): the two heads are
+    read side by side in one tree, and my tree's reading of the standing is laid beside the record's 72 and 73.
+(2) THE LIPS' MEASURES: the tree's own measureLips by its own --dir, on a folder outside the tree holding the tree's men's
+    files with the fitted x5 rough and the fitted standing film (as the gate laid them); each leaf of the record
+    (src/scenes/men/lips.measured.json, Donnie, 38 leaves a set) against what is read now. New tool, read-only:
+    lips_measured_by_key_of_the_tree_as_it_lies.mts.
+FORECAST: (1) the fitted x5 reads the reader's four numbers AS the standing fitted rough drawn in the same tree, on gl and
+on ss (the 32 moved points lie at the hairline; the box is at the mouth); the box that holds the px that differ between
+the two stills does not meet the row's box. What my tree reads for the standing against the record's 72 and 73: UNKNOWN;
+over 73 there would be a red of my tree's drawing beside the record, said at once, and the read of x5 would then be
+"as standing in my tree", not "within the row's floor". (2) rough: 1 leaf differs, "head"; other than head 0. Film: 1
+leaf, "head" (2da45963 for db9ba1f1); other than head 0. On the tree as it lies: 0 and 0.
+Cost: about 380 s (four stills at about 90 s; the lips' read 3 s a run); 0 MB on /; under 12 MB on /dev/shm.

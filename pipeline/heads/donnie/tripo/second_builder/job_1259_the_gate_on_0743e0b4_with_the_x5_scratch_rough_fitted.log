@@ -1,0 +1,15 @@
+gate job x5t start 7:20:13 AM free 2709 MB; main 99b4a9953
+gate exit 0 7:27:30 AM
+j3 after: 0 files differing; free 2709 MB 7:27:30 AM
+   hands.playthrough.test.ts.json standing {'passed': 6} x5t {'passed': 6} rows whose word differs 0 ; red in both 0 ; of them with another message 0
+   pipeline.mouth.bytes.test.ts.json standing {'failed': 3, 'passed': 1} x5t {'failed': 4} rows whose word differs 1 ; red in both 3 ; of them with another message 0
+       passed -> failed : the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie rough: built again from the head pair of 9deed3b5, the sha256 is 
+   rough_mouth_on_the_join.test.mjs.json standing {'passed': 1} x5t {'failed': 1} rows whose word differs 1 ; red in both 0 ; of them with another message 0
+       passed -> failed : Donnie's rough head on this line, his laugh on the page: the dark line above the tooth tops (B3311 (1)) rough, his laugh's peak, 26.3 from the seat, both drawers: no more
+   scene.donnie.mouth-neck.test.ts.json standing {'passed': 6} x5t {'passed': 6} rows whose word differs 0 ; red in both 0 ; of them with another message 0
+   scene.men.holds.test.ts.json standing {'failed': 1, 'passed': 14} x5t {'failed': 1, 'passed': 14} rows whose word differs 0 ; red in both 1 ; of them with another message 1
+       MESSAGE DIFFERS: each man's glass.json and the measures stand on his body files as they are Donnie: lips.measured.json is what is read fr | AssertionError: Donnie film: expected { …(6) } to deeply equal { …(6) } at /tmp/w/j3/tests/scene.men.holds.test.ts:59:51 at process.processTicksAndRej | AssertionError: Donnie rough: expected { …(6) } to deeply equal { …(6) } at /tmp/w/j3/tests/scene.men.holds.test.ts:59:51 at process.processTicksAndRe
+   shop.economy-stress.test.ts.json standing {'passed': 12} x5t {'passed': 12} rows whose word differs 0 ; red in both 0 ; of them with another message 0
+   table.dealjoin.test.ts.json standing {'passed': 5} x5t {'passed': 5} rows whose word differs 0 ; red in both 0 ; of them with another message 0
+   tsc exit: standing 0 ; x5t 0
+done 7:27:30 AM
