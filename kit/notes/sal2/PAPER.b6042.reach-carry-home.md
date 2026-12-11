@@ -1102,6 +1102,26 @@ NO MEND is made or proposed before the lead has read this page. Where each candi
 35 mm), 600 (the 2 mm) and 628 (the 1.15), mine, each serving both hands in all his actions (B6135 (4): touched, every action is
 read); 4's curl is in a file UNKNOWN to me and the hold's node is the body's; 1 is keys.ts 38, mine; 5 is the table's.
 
+### 24.3 ADDED after the 4:25 AM mail: WHICH FILE WRITES THE FINGERS' CURL AT THE TOUCH. BY FILES alone (6a6963ec); no run
+- "take the keys" has no performance of its own: parts.ts names no part for it, so `playedFor` gives NONE with no name
+  (built/played.ts 108 to 110; built/PLAYED.md 40 "action take the keys #0 | NONE"; built/handsteps.ts 189 "no clip; the part is
+  ./keys.ts"). With no name the body is posed from the HOME pose, `sal.action.idle-at-the-table.1` held at its first step
+  (played.ts 87; man.ts 344, 985), or from a mix with what he did before.
+- The keys' plan carries NO GRIP: keys.ts 117 returns `{ phase: "sliding", side: "R", target, armWeight, leanRad, carrying:
+  false, underTable: false }`. The arm's rig poses fingers only for a plan with a grip (serve.ts 247 to 252 "the fingers go
+  between the clip's curl and that hold by the grip's"; 1116 the curl by grip family). keys.ts itself turns the hand and the
+  arm's two bones and no finger bone (no finger's name stands in it but the knuckle's, line 46).
+- SO, by files: the fingers at the touch are the HOME POSE's fingers (his hand at rest at the table), carried on the arm to the
+  keys with the hand levelled. That clip lies in the body's file (made by pipeline/blender/sal; not mine). No file of mine
+  writes a finger there. This agrees with the print: on night 11 he is "idle" at the touch and his hand has the same shape
+  (the hold over the lowest drawn point 37.0 against 31.5 to 33.6).
+- By the same lines the lift IS run on his right arm in the keys' part: man.ts 2385 to 2387 run it when the plan is no take-off,
+  not under the table and not carrying; the keys' plan is none of the three. (Candidate 3, by file; the size stays RECKONED.)
+- UNKNOWN by measure: whether at the touch the home pose stands alone or in a mix (drawAt's `mix` would say; not printed).
+- WHERE A CHANGE WOULD LIE, named for the ruling and not proposed: a grip on the keys' plan (keys.ts 117, mine; the rig then
+  poses the fingers by serve.ts as it stands, which I do not change); or the home pose's fingers (the body's file, not mine;
+  it is his hand at rest in every idle). What a grip would read at the touch is UNKNOWN before a build.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -1138,4 +1158,5 @@ headdrawn.ts; how far his skin stands from the made part's drawn points (the pri
 headDrawn would stand off the drawn head under Y2; whether any row reads headDrawn in the keys' part.
 ADDED Dec 11 (section 24, B6159): the hand against the keys' drawn mesh at the touch MEASURED on eight runs: any skin 26.9 to 37.3 mm,
 the fingers 37.3 to 59.5 mm, no run under 5.0 mm. STILL UNKNOWN BY NAME: the hold's place before and after the lift at the touch;
-which file writes the fingers' curl under "take the keys". NOT BUILT: any mend of section 24.2's candidates.
+whether the home pose stands alone or in a mix at the touch. ANSWERED by files (24.3): the fingers at the touch are the home
+pose's (sal.action.idle-at-the-table.1), the keys' plan carries no grip. NOT BUILT: any mend of section 24.2's candidates; a grip on the keys' plan.
