@@ -5463,3 +5463,31 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **Nothing mended.**
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 112. As found: the table puts the world's hand up in the tipped-glass starts, by the system's own keep-out; asked2 on 0743e0b4 byte for byte. In words: the record's around (11:14 AM MT)
+
+**The two reads of section 111 as found.** Both run after section 111 was pushed (ceb1b29a), each on its tree checked out with no branch, the tree's status 0 after.
+
+(c) MEASURED (`npx tsx /tmp/fg/lv/cfg/why9.mts` on 1c6baf8b, exit 0, 3 s, error file 0 bytes, 49 lines). Four starts, the right hand: the darts seed 1987 (the control) and the darts, the flare and the bottle rocket of seed 9.
+
+- P1 MET, the control: on the tick before the phases' hold tick the world's wrist stands 0.0, 57.0, 39.0 and 43.2 mm above the record's real wrist, as the MORE2 lines say; the real wrist is the wrist the source gave on every printed tick (0.0 mm).
+- P2 MET: on the first tick the world's wrist stands over 1 mm up (tick 27, 28, 28) the record says blocked true. blockedBy is null on every line (by src/hands/state.ts: null when held back by the table, the rail or a wall).
+- P3 MET: the system's own keepOut, called on the record's real wrist with my copy of an empty hand's points and the record's around, moves the wrist by the rise the world's wrist shows, flat 0.0, by the table (no named solid), on every tick from the first rise to the tick before the hold tick: darts seed 9 ticks 27 to 40 (4.7 to 57.0 mm), flare seed 9 ticks 28 to 40 (5.0 to 39.0 mm), bottle rocket seed 9 ticks 27 to 39 (1.0 to 43.2 mm). In the control start it moves the wrist on no tick.
+- On those ticks the glass is tipped and moving: darts seed 9, from (0.2567, 0.7790, 0.2354) on tick 27 to (0.2066, 0.7790, 0.1238) on tick 40; the real wrist ends at (0.2296, 0.7756, 0.2401).
+- On the phases' hold tick itself: darts seed 9 and bottle rocket seed 9 hold nothing (54.9 and 41.2 mm up); flare seed 9 holds the flare with the world's wrist 38.0 mm up; the control holds the dart, 0.0 mm up, the record blocked true with lag 0.0 mm.
+
+**STATED, a reading from the file and the two prints, not yet a measure.** asked4's copy had no around and read the hand over the table; this copy has the record's around and reads it under. By the file (src/hands/system.ts lines 523 to 535, "the thumb gets ready"): an empty hand that comes to a thing a whole-hand grip can take, the thing's axis near enough across its palm, lays its thumb back to go round it; that is `m.around`, and the hand's points are made with it (line 614). A standing glass's axis is not across the palm; a tipped one's can be. So the reading: the tipped glass rolls by under the palm, the thumb is laid back for it, the thumb goes under the felt, the keep-out puts the whole hand up, and the pinch point ends out of reach of the thing asked for. The around's value and the lowest ball were not printed.
+
+(d) MEASURED (`npx tsx /tmp/fg/lv/cfg/asked2.mts`, the tool unchanged, on 0743e0b4, exit 0, 132 s, error file 0 bytes, 1,821 lines; the joiner's tip read by ls-remote in the same command).
+
+- Q1 MET: `cmp asked2.join.txt asked2.base.txt` exit 0. So on 0743e0b4 the world's wrist stands over 5 mm above the source's in 42 of 900 (bottle rocket right 5, darts right 24, flare right 13), and of the 26 the glass's own record names the thing asked for in 19, none in 7.
+
+**One print more, read-only, on 1c6baf8b, in words before it runs:** `npx tsx /tmp/fg/lv/cfg/why9b.mts`: why9.mts with its lines unchanged and an AROUND line on each tick on which the record's around is over 0 or a keep-out call moves the wrist: the record's around; the lowest ball of the hand at the real wrist with that around and its height over the felt; keepOut with that around and keepOut with around 0. Seconds; no build.
+
+- R1, THE CONTROL, good trust: its WHY lines are byte for byte why9.mts's (49 lines).
+- R2, medium trust: on every tick on which keepOut with the record's around moves the wrist, the around is over 0 and keepOut with around 0 does not move it; in the control start the around is 0 on every tick.
+- R3, medium trust: on those ticks the lowest ball is tip 0, the thumb's tip.
+
+**Nothing mended.** The finding stands in my list as found, not called a fault of anyone's file; no bar speaks of it and no row is written.
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
