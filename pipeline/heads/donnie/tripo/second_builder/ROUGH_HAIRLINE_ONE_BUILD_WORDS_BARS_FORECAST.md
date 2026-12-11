@@ -136,3 +136,10 @@ By arithmetic on files (qh4/hairline_qh4_points_from_point_1457.json): the rows'
 QH4's lowest moved point on that side lies 104.1 mm above point 1457; 0 moved places lie in the rows' boxes. So QH4 would
 not change what those rows read. The four readers must still be run on a written file's stills (the records are tied to
 the file's sha256), and their values should then read as the standing rough's.
+
+## Added 5:28 PM MT, Dec 10: steps 1 and 2 as one job file, written and NOT RUN
+
+`job_hairline_qh4_steps_1_and_2_the_write_and_the_five_bars_NOT_RUN_WITHOUT_THE_LEADS_WORD.sh`: the write of QH4's 36
+places into /dev/shm/t/qh4.rough.glb and the five bars on that file by the file reader. It stops at once (exit 2) unless
+its first argument is the-lead-gave-the-word, and under the disk floor (exit 3). Run with no argument at 5:28 PM: "not run",
+exit 2; no file written. It spends the ONE build, so it is queued only on the lead's word.
