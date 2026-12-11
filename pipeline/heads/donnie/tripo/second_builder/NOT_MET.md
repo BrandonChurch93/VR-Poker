@@ -4404,8 +4404,8 @@ no bar moved.
 
 ## 6:41 PM MT, Dec 10: words pushed BEFORE the counts: the 4 points of QH5 shortened again (job 1174)
 
-Job 1173 left 4 moved points that take more px from his than toward in all four seat reads of QH5: 2550, 2578, 3894,
-3905 is not one of them; the 4 are 2550, 2578, 3894, 4222. As with the 7 of QH4 (jobs 1170, 1171), one pass, the list
+Job 1173 left 4 moved points that take more px from his than toward in all four seat reads of QH5: 2550, 2578, 3894
+and 4222 (3905, 4124 and 4179 are no longer among them). As with the 7 of QH4 (jobs 1170, 1171), one pass, the list
 not counted again: those 4 points' QH5 moves times 0.75, 0.5 and 0.25, each made as its own float32 record from QH5's
 float32 record (moves taken from the float32 places, not from a rounded move), every other point bit for bit QH5's.
 Then on each record, tools unchanged: the five bars (bars as written 4:12 AM; none moved) and the px toward his or
