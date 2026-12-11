@@ -1049,3 +1049,4 @@ State at 12:29 PM MT, Dec 9:
 - 1:46 AM MT Dec 11: heartbeat, words alone, while job 1225 (chain 7's lids on the scratch film, six SwiftShader draws) runs since
   1:29 AM; draw 1 of 6 said exit 0 at 1:45 AM. On paper meanwhile: rhf6/unit_by_value/WHAT_THE_UNREAD_ROWS_WANT.md (the copy's 31
   unread rows and the four jobs, 1226 to 1229, that would read 25 of them; wrappers in /dev/shm/q/gen, not queued).
+- 2:05 AM MT Dec 11: heartbeat, this file alone, while job 1225 runs: lid draw 2 of 6 said exit 0 at 2:02 AM (draw 1 at 1:45 AM).
