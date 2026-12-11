@@ -1,0 +1,29 @@
+p1_film_points_words.txt -- words and forecast BEFORE any tool, written 1:39:54 AM MT, Friday December 11, by /root/vince_head_second.
+For the lead's B6103 (4): "On paper, no draw: which of the 27 film points lie under the 41 px of your 64-place count".
+
+THE READ (by files and one kept still's pose; no make, no draw, no test, no bar, no file of the tree written).
+ p1_film_stick_read.py (pushed, run once: p1_film_stick.print) is carried up to its line that opens the still; the still's colours
+ are not read. Same placed film (blob 4bcaaff2...), same pose record of the laugh, same camera of the seat, 1280 x 720, same 64 places
+ a px (the middles of an 8 x 8 grid, this tool's own; the drawer's own 16 places stay UNKNOWN). Counted twice: WITHOUT the stick (the
+ form of p1_film_still.print, 527 places in 41 px) and WITH the stick laid (460 in 36 px).
+ For each of the 27 fold points over 0.5 mm over the rim, one line:
+   its mm over the rim; the px its place falls in (floor of x and of y);
+   "UNDER THE 41 PX" = that px is one of the 41 px that hold at least one of the 527 places; likewise "under the 36 px";
+   how many of the 64 places of that px are such places;
+   how many of the 69 triangles hold it as a corner, and how many places (of the 527; of the 460) have one of THOSE triangles as
+   their nearest surface.
+ Then sums: how many of the 27 lie under the 41 px, under the 36; how many have at least one place on a triangle of their own;
+ which have none.
+ NOT read: whether the point's own place is the nearest surface there (a point has no area; the triangles' places stand for it);
+ the body and the room; the stick's visible flag; other poses; the close camera. No word on how the still reads to the eye.
+
+FORECAST, before the tool exists.
+ T1 (control): the places sum to 527 in 41 px without the stick and 460 in 36 px with it, as the two prints before.
+ T2: of the 27 points, 15 to 27 lie under the 41 px.
+ T3: of the 27 points, 20 to 27 have at least one of the 527 places on a triangle that holds them; with the stick 1 to 6 fewer.
+ A red I would mail at once: T1 not held (then this tool's carrying is wrong and nothing of it is used).
+
+DISK AND SIZE, said first (B6103 (5)): root 1,668 MB, /dev/shm 3,835 MB at 1:38:45 AM MT (MEASURED). The run writes no file but
+its print (forecast under 12 kB) and takes three pushes with the words and the tool (about 1 MB of root for each 17 pushes, by my
+earlier count). Memory: the stick read peaked at 301 MB (MEASURED) and this one carries the same loads: forecast 280 to 360 MB under
+the cap of 3,000 MB. Time: the stick read took 40.6 s for 73 patterns' places; this one counts 128: forecast 60 to 90 s.
