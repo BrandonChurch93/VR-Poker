@@ -229,3 +229,14 @@ What it says for (c), BY MY SUM, head-on only:
   rough has its own shapes. SHUT now by B6402 (2) and B5784.
 Record: b6437/b6492_opening_as_a_loop_by_the_corners_fitted_film_
 2da45963.json.
+
+### A check of one line above (2:20 PM MT)
+
+"The shape that carries the corner is the smile pair's" was written
+before it was looked at. Looked at since, by an inline read of the
+fitted film's shapes at the two rest corners (not a committed tool;
+no number of it is sent): at weight 1 the smile's shape of that
+side carries its corner outward by more than every other shape of
+the laugh together. The line holds. Forecast cells that did not
+hold in this paper, in all: 3 (the ellipsoid), 1 (the two films),
+3 (the opening).
