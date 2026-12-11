@@ -1,0 +1,36 @@
+start 5:32:56 AM free 2713 MB standing 0ede6f9a trial cc88b043 his 0e612e02
+standing rough {'bytes': 3550244, 'draws': 4, 'points': 7765, 'triangles': 13951} bars {'triangles': 14000, 'draws': 4, 'points': 8000} over a bar {}
+qh6 rough {'bytes': 3550244, 'draws': 4, 'points': 7765, 'triangles': 13951} bars {'triangles': 14000, 'draws': 4, 'points': 8000} over a bar {}
+counts exit 0
+our points to his exit 0
+his points to ours exit 0
+qh6_head_against_brandons_file_by_part.json : heads ['standing', 'qh6'] ; values that differ 7 ; by part {"no part: pointsSeenFromTheFront/head": 1, "part hairline": 6}
+   pointsSeenFromTheFront/head : 3179 -> 3180
+   states/rest/parts/hairline/median/mm : 0.41 -> 0.44
+   states/rest/parts/hairline/median/px : 0.7 -> 0.74
+   states/rest/parts/hairline/over1mm : 18 -> 17
+   states/rest/parts/hairline/p95/mm : 1.23 -> 1.19
+   states/rest/parts/hairline/p95/px : 2.1 -> 2.03
+   states/rest/parts/hairline/points : 168 -> 169
+qh6_brandons_file_against_a_head_by_part.json : heads ['standing', 'qh6'] ; values that differ 20 ; by part {"part earHisLeft": 2, "part earHisRight": 3, "part ears": 3, "part hairline": 5, "part lids": 7}
+   parts/earHisLeft/over1mm : 10539 -> 10540
+   parts/earHisLeft/over1mmOnDraw/head : 10539 -> 10540
+   parts/earHisRight/over1mm : 10525 -> 10517
+   parts/earHisRight/over1mmOnDraw/head : 10525 -> 10517
+   parts/earHisRight/over3mm : 3358 -> 3362
+   parts/ears/over1mm : 21064 -> 21057
+   parts/ears/over1mmOnDraw/head : 21064 -> 21057
+   parts/ears/over3mm : 6138 -> 6142
+   parts/hairline/over1mm : 15807 -> 15629
+   parts/hairline/over1mmOnDraw/head : 15807 -> 15629
+   parts/hairline/over3mm : 317 -> 298
+   parts/hairline/p95/mm : 1.51 -> 1.48
+   parts/hairline/p95/px : 2.58 -> 2.52
+   parts/lids/median/mm : 0.27 -> 0.28
+   parts/lids/nearestOnDraw/eyeball_L : 1301 -> 1299
+   parts/lids/nearestOnDraw/eyeball_R : 1245 -> 1246
+   parts/lids/nearestOnDraw/head : 9553 -> 9554
+   parts/lids/over1mmOnDraw/eyeball_L : 149 -> 148
+   parts/lids/over1mmOnDraw/eyeball_R : 15 -> 16
+   parts/lids/over3mm : 17 -> 16
+differ exit 0 5:34:57 AM free 2713 MB

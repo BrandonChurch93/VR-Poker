@@ -412,3 +412,48 @@ Forecast: the file's own counts 11,891 triangles, 6,677 points, 4 draws, 3,550,2
 7:31 PM's page, 36 points move, 8 at the temples and 28 above the brows; which parts' boxes hold them I have NOT counted, so
 I forecast no part by name; I forecast that values of more than one part differ and that the mouth's, the eyes' and the
 nose's do not. If a value of those three differs the forecast is missed and is said so.
+
+## 5:41 AM MT, Dec 11: step 4 is read: TWO LINES OF MY FORECAST MISSED (job 1243, 121 s, disk low 2,713 MB free); then B6186
+MISSES FIRST.
+1. The counts I wrote as "the file's own" (11,891 triangles, 6,677 points) are the HEAD DRAW's alone. The file's, MEASURED by
+   the tool: 13,951 triangles, 7,765 points, 4 draws, 3,550,244 B (head 11,891 and 6,677; mouth 1,628 and 868; each eyeball
+   216 and 110), the same on the standing rough and on the scratch file; over a bar: none (bars 14,000; 8,000; 4). The bars
+   read met as foretold; the numbers were mine and wrong, here and where this page says "the counts stay 11,891 triangles,
+   6,677 points, 4 draws" (two places above). Not reworded there; corrected here.
+2. "The eyes' values do not differ": MISSED. In his points to ours (brandons_file_against_a_head_by_part.py) 7 values of the
+   part lids differ (nearest on eyeball_L 1,301 -> 1,299; on eyeball_R 1,245 -> 1,246; on head 9,553 -> 9,554; over 3 mm
+   17 -> 16; median 0.27 -> 0.28 mm; over 1 mm on eyeball_L 149 -> 148, on eyeball_R 15 -> 16), and 8 of the ears' three
+   boxes (ears over 1 mm 21,064 -> 21,057, over 3 mm 6,138 -> 6,142). The rule moves rows inside the hairline box alone
+   (y >= 70 mm); the lids' box ends at y 12 and the ears' at y 25. WHY values of those two parts differ is UNKNOWN. My guess,
+   STATED and not counted: the reader takes the triangles touching the 6 nearest ROWS, rows that stand twice at one place tie,
+   and which of them the tree answers can change when any row of the file moves. A tool that counts it is written and NOT
+   run (it would be a second job on the closed file); it is in no commit.
+What held: values of more than one part differ; the nose's and the lips' differ in none (nor the brows', nor the chin's).
+MEASURED, the part hairline: his points to ours over 1 mm 15,807 -> 15,629, over 3 mm 317 -> 298, p95 1.51 -> 1.48 mm; our
+points to his: 168 -> 169 points, median 0.41 -> 0.44 mm, p95 1.23 -> 1.19 mm, over 1 mm 18 -> 17. Our points seen from the
+front 3,179 -> 3,180. Records: qh4/qh6_files_counts_against_the_files_bars.json, qh4/qh6_head_against_brandons_file_by_part.json,
+qh4/qh6_brandons_file_against_a_head_by_part.json, qh4/qh6_values_that_differ_by_part.json; the job's log beside its file.
+
+B6186 (5:37 AM MT, read after job 1243 had ended at 5:34:57 AM): the line stands as worded; by it THE QH6 TRIAL IS CLOSED
+NOT MET; the file stays on scratch, in no commit, laid nowhere; the hairline stays NOT MET by name; times 0.25 is not built.
+"On the QH6 file one more job at most: the parts by part": job 1243 was that job. It reads POINTS by part, not seat px; by the
+line's own wording all of the 109 and the 393 px lie in the hairline box. Which of the 8 places carries them it does not
+say. No further job reads the QH6 file: not the fit, not the rows.
+
+## 5:41 AM MT, Dec 11: B6186 (5): rules on the 8 places, a factor for each place: WORDS AND A FORECAST BEFORE THE COUNT (job 1244)
+In memory and on paper alone; no file, no build. The 8 places (the standing rough's head draw; x to his left, mm): his right
+of the middle line (x < 0): 2509 (-6.9, 80.2), 3909 (-81.2, 73.0), 4124 (-23.7, 79.6), 4134 (-19.5, 105.8), 4179 (-17.6,
+88.2), 4222 (-7.0, 99.7); his left (x > 0): 2550 (9.5, 85.8), 4247 (2.8, 91.7). Seven stand above the brows within 24 mm of
+the middle line; one (3909) at his right temple. A rule here: QH4's float32 record with each named place's move times its
+own factor, held as float32, counted by a COPY of the tool of jobs 1234 and 1241 with two changes (a factor for each place;
+one report). 14 rules in one job: all at 0.5 (the check on itself: it must read QH6's counts); all at 0; each ONE place at 0
+with the rest at 0.5 (8 rules; QH6's count less such a rule's is what that place carries of the 109 and the 393, by
+subtraction); by side: right 0.25 left 0.5; right 0.5 left 0.25; right 0 left 0.5; right 0.5 left 0.
+Forecast:
+- all at 0.5: 10,756; 26,414; 10,164; 25,695; no bar red; bar 1: 0; 737; 2.81 mm. If not, the tool is wrong and nothing
+  of the job is used.
+- all at 0: the line met on all four (by a straight line through the four counted factors, mine: near 10,620; 25,830;
+  9,990; 25,080); bar 1 RED (the greatest read 2.99 mm at 0.25, against 3.00).
+- no ONE place at 0 meets the line on all four reads.
+- of the 14 rules none meets the line on all four reads with no bar red.
+A second job may follow with factors chosen from this one's counts, its words first.

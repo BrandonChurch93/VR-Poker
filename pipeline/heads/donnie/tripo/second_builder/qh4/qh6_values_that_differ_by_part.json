@@ -1,0 +1,176 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/values_that_differ_between_the_two_heads_of_a_by_part_report.py",
+ "leftOut": [
+  "name",
+  "path",
+  "file",
+  "sha256",
+  "bytes"
+ ],
+ "reports": {
+  "qh6_head_against_brandons_file_by_part.json": {
+   "heads": [
+    "standing",
+    "qh6"
+   ],
+   "valuesThatDiffer": 7,
+   "byPart": {
+    "no part: pointsSeenFromTheFront/head": 1,
+    "part hairline": 6
+   },
+   "rows": [
+    {
+     "path": "pointsSeenFromTheFront/head",
+     "first": 3179,
+     "second": 3180
+    },
+    {
+     "path": "states/rest/parts/hairline/median/mm",
+     "first": 0.41,
+     "second": 0.44
+    },
+    {
+     "path": "states/rest/parts/hairline/median/px",
+     "first": 0.7,
+     "second": 0.74
+    },
+    {
+     "path": "states/rest/parts/hairline/over1mm",
+     "first": 18,
+     "second": 17
+    },
+    {
+     "path": "states/rest/parts/hairline/p95/mm",
+     "first": 1.23,
+     "second": 1.19
+    },
+    {
+     "path": "states/rest/parts/hairline/p95/px",
+     "first": 2.1,
+     "second": 2.03
+    },
+    {
+     "path": "states/rest/parts/hairline/points",
+     "first": 168,
+     "second": 169
+    }
+   ]
+  },
+  "qh6_brandons_file_against_a_head_by_part.json": {
+   "heads": [
+    "standing",
+    "qh6"
+   ],
+   "valuesThatDiffer": 20,
+   "byPart": {
+    "part earHisLeft": 2,
+    "part earHisRight": 3,
+    "part ears": 3,
+    "part hairline": 5,
+    "part lids": 7
+   },
+   "rows": [
+    {
+     "path": "parts/earHisLeft/over1mm",
+     "first": 10539,
+     "second": 10540
+    },
+    {
+     "path": "parts/earHisLeft/over1mmOnDraw/head",
+     "first": 10539,
+     "second": 10540
+    },
+    {
+     "path": "parts/earHisRight/over1mm",
+     "first": 10525,
+     "second": 10517
+    },
+    {
+     "path": "parts/earHisRight/over1mmOnDraw/head",
+     "first": 10525,
+     "second": 10517
+    },
+    {
+     "path": "parts/earHisRight/over3mm",
+     "first": 3358,
+     "second": 3362
+    },
+    {
+     "path": "parts/ears/over1mm",
+     "first": 21064,
+     "second": 21057
+    },
+    {
+     "path": "parts/ears/over1mmOnDraw/head",
+     "first": 21064,
+     "second": 21057
+    },
+    {
+     "path": "parts/ears/over3mm",
+     "first": 6138,
+     "second": 6142
+    },
+    {
+     "path": "parts/hairline/over1mm",
+     "first": 15807,
+     "second": 15629
+    },
+    {
+     "path": "parts/hairline/over1mmOnDraw/head",
+     "first": 15807,
+     "second": 15629
+    },
+    {
+     "path": "parts/hairline/over3mm",
+     "first": 317,
+     "second": 298
+    },
+    {
+     "path": "parts/hairline/p95/mm",
+     "first": 1.51,
+     "second": 1.48
+    },
+    {
+     "path": "parts/hairline/p95/px",
+     "first": 2.58,
+     "second": 2.52
+    },
+    {
+     "path": "parts/lids/median/mm",
+     "first": 0.27,
+     "second": 0.28
+    },
+    {
+     "path": "parts/lids/nearestOnDraw/eyeball_L",
+     "first": 1301,
+     "second": 1299
+    },
+    {
+     "path": "parts/lids/nearestOnDraw/eyeball_R",
+     "first": 1245,
+     "second": 1246
+    },
+    {
+     "path": "parts/lids/nearestOnDraw/head",
+     "first": 9553,
+     "second": 9554
+    },
+    {
+     "path": "parts/lids/over1mmOnDraw/eyeball_L",
+     "first": 149,
+     "second": 148
+    },
+    {
+     "path": "parts/lids/over1mmOnDraw/eyeball_R",
+     "first": 15,
+     "second": 16
+    },
+    {
+     "path": "parts/lids/over3mm",
+     "first": 17,
+     "second": 16
+    }
+   ]
+  }
+ }
+}

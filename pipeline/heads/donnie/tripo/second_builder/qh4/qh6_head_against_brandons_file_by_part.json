@@ -1,0 +1,486 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/head_against_brandons_file_by_part.py",
+ "says": "the scratch rough of rule QH6 (cc88b043) beside the standing rough (0ede6f9a); a read; nothing named, offered or placed",
+ "checkout": {
+  "commit": "b59fe5cc16800ff2b9b7e220a0fa4096e6ea113c",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "points": 1575595,
+  "medianSpacingMm": 0.288
+ },
+ "face": null,
+ "shapes": null,
+ "mmAPx": 0.5863,
+ "rule": "the distance of each point to the nearest point of his file; parts are the boxes in the tool's head; px = mm / mmAPx",
+ "heads": [
+  {
+   "name": "standing",
+   "file": {
+    "path": "/dev/shm/t/w7.rough.glb",
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+   },
+   "eyeballsXmm": [
+    42.8,
+    -44.1
+   ],
+   "liningFrom": null,
+   "states": {
+    "rest": {
+     "partsByGreatestFirst": [
+      "ears",
+      "earHisRight",
+      "earHisLeft",
+      "hairline",
+      "lids",
+      "brows",
+      "lips",
+      "nose",
+      "chin"
+     ],
+     "parts": {
+      "brows": {
+       "points": 74,
+       "median": {
+        "mm": 0.05,
+        "px": 0.08
+       },
+       "p95": {
+        "mm": 0.48,
+        "px": 0.82
+       },
+       "greatest": {
+        "mm": 0.89,
+        "px": 1.52
+       },
+       "greatestAtRestMm": [
+        39.3,
+        25.8,
+        21.4
+       ],
+       "over1mm": 0,
+       "over3mm": 0
+      },
+      "lids": {
+       "points": 365,
+       "median": {
+        "mm": 0.03,
+        "px": 0.05
+       },
+       "p95": {
+        "mm": 0.67,
+        "px": 1.15
+       },
+       "greatest": {
+        "mm": 1.08,
+        "px": 1.85
+       },
+       "greatestAtRestMm": [
+        56.2,
+        -4.9,
+        -0.5
+       ],
+       "over1mm": 5,
+       "over3mm": 0
+      },
+      "nose": {
+       "points": 395,
+       "median": {
+        "mm": 0.17,
+        "px": 0.29
+       },
+       "p95": {
+        "mm": 0.36,
+        "px": 0.62
+       },
+       "greatest": {
+        "mm": 0.65,
+        "px": 1.12
+       },
+       "greatestAtRestMm": [
+        24.8,
+        -41.4,
+        27.8
+       ],
+       "over1mm": 0,
+       "over3mm": 0
+      },
+      "lips": {
+       "points": 295,
+       "median": {
+        "mm": 0.1,
+        "px": 0.18
+       },
+       "p95": {
+        "mm": 0.59,
+        "px": 1.01
+       },
+       "greatest": {
+        "mm": 0.85,
+        "px": 1.45
+       },
+       "greatestAtRestMm": [
+        37.6,
+        -92.5,
+        15.6
+       ],
+       "over1mm": 0,
+       "over3mm": 0
+      },
+      "chin": {
+       "points": 95,
+       "median": {
+        "mm": 0.02,
+        "px": 0.03
+       },
+       "p95": {
+        "mm": 0.04,
+        "px": 0.08
+       },
+       "greatest": {
+        "mm": 0.11,
+        "px": 0.19
+       },
+       "greatestAtRestMm": [
+        -35.0,
+        -147.6,
+        14.0
+       ],
+       "over1mm": 0,
+       "over3mm": 0
+      },
+      "ears": {
+       "points": 512,
+       "median": {
+        "mm": 0.23,
+        "px": 0.4
+       },
+       "p95": {
+        "mm": 0.9,
+        "px": 1.53
+       },
+       "greatest": {
+        "mm": 4.16,
+        "px": 7.1
+       },
+       "greatestAtRestMm": [
+        -102.9,
+        -26.3,
+        -94.6
+       ],
+       "over1mm": 25,
+       "over3mm": 14
+      },
+      "earHisLeft": {
+       "points": 249,
+       "median": {
+        "mm": 0.24,
+        "px": 0.4
+       },
+       "p95": {
+        "mm": 0.62,
+        "px": 1.05
+       },
+       "greatest": {
+        "mm": 3.52,
+        "px": 6.01
+       },
+       "greatestAtRestMm": [
+        109.9,
+        5.1,
+        -104.3
+       ],
+       "over1mm": 7,
+       "over3mm": 1
+      },
+      "earHisRight": {
+       "points": 263,
+       "median": {
+        "mm": 0.22,
+        "px": 0.38
+       },
+       "p95": {
+        "mm": 2.47,
+        "px": 4.21
+       },
+       "greatest": {
+        "mm": 4.16,
+        "px": 7.1
+       },
+       "greatestAtRestMm": [
+        -102.9,
+        -26.3,
+        -94.6
+       ],
+       "over1mm": 18,
+       "over3mm": 13
+      },
+      "hairline": {
+       "points": 168,
+       "median": {
+        "mm": 0.41,
+        "px": 0.7
+       },
+       "p95": {
+        "mm": 1.23,
+        "px": 2.1
+       },
+       "greatest": {
+        "mm": 1.75,
+        "px": 2.99
+       },
+       "greatestAtRestMm": [
+        -71.0,
+        73.8,
+        -8.8
+       ],
+       "over1mm": 18,
+       "over3mm": 0,
+       "draw": "head"
+      }
+     }
+    }
+   },
+   "liningTrianglesLeftOut": 0,
+   "pointsSeenFromTheFront": {
+    "head": 3179
+   },
+   "shapesSetOnTheHeadDraw": []
+  },
+  {
+   "name": "qh6",
+   "file": {
+    "path": "/dev/shm/t/qh6.rough.glb",
+    "sha256": "cc88b043f799e2866e5e65f2bb4441a9a347d58dac143872a4f44d5b17008467"
+   },
+   "eyeballsXmm": [
+    42.8,
+    -44.1
+   ],
+   "liningFrom": null,
+   "states": {
+    "rest": {
+     "partsByGreatestFirst": [
+      "ears",
+      "earHisRight",
+      "earHisLeft",
+      "hairline",
+      "lids",
+      "brows",
+      "lips",
+      "nose",
+      "chin"
+     ],
+     "parts": {
+      "brows": {
+       "points": 74,
+       "median": {
+        "mm": 0.05,
+        "px": 0.08
+       },
+       "p95": {
+        "mm": 0.48,
+        "px": 0.82
+       },
+       "greatest": {
+        "mm": 0.89,
+        "px": 1.52
+       },
+       "greatestAtRestMm": [
+        39.3,
+        25.8,
+        21.4
+       ],
+       "over1mm": 0,
+       "over3mm": 0
+      },
+      "lids": {
+       "points": 365,
+       "median": {
+        "mm": 0.03,
+        "px": 0.05
+       },
+       "p95": {
+        "mm": 0.67,
+        "px": 1.15
+       },
+       "greatest": {
+        "mm": 1.08,
+        "px": 1.85
+       },
+       "greatestAtRestMm": [
+        56.2,
+        -4.9,
+        -0.5
+       ],
+       "over1mm": 5,
+       "over3mm": 0
+      },
+      "nose": {
+       "points": 395,
+       "median": {
+        "mm": 0.17,
+        "px": 0.29
+       },
+       "p95": {
+        "mm": 0.36,
+        "px": 0.62
+       },
+       "greatest": {
+        "mm": 0.65,
+        "px": 1.12
+       },
+       "greatestAtRestMm": [
+        24.8,
+        -41.4,
+        27.8
+       ],
+       "over1mm": 0,
+       "over3mm": 0
+      },
+      "lips": {
+       "points": 295,
+       "median": {
+        "mm": 0.1,
+        "px": 0.18
+       },
+       "p95": {
+        "mm": 0.59,
+        "px": 1.01
+       },
+       "greatest": {
+        "mm": 0.85,
+        "px": 1.45
+       },
+       "greatestAtRestMm": [
+        37.6,
+        -92.5,
+        15.6
+       ],
+       "over1mm": 0,
+       "over3mm": 0
+      },
+      "chin": {
+       "points": 95,
+       "median": {
+        "mm": 0.02,
+        "px": 0.03
+       },
+       "p95": {
+        "mm": 0.04,
+        "px": 0.08
+       },
+       "greatest": {
+        "mm": 0.11,
+        "px": 0.19
+       },
+       "greatestAtRestMm": [
+        -35.0,
+        -147.6,
+        14.0
+       ],
+       "over1mm": 0,
+       "over3mm": 0
+      },
+      "ears": {
+       "points": 512,
+       "median": {
+        "mm": 0.23,
+        "px": 0.4
+       },
+       "p95": {
+        "mm": 0.9,
+        "px": 1.53
+       },
+       "greatest": {
+        "mm": 4.16,
+        "px": 7.1
+       },
+       "greatestAtRestMm": [
+        -102.9,
+        -26.3,
+        -94.6
+       ],
+       "over1mm": 25,
+       "over3mm": 14
+      },
+      "earHisLeft": {
+       "points": 249,
+       "median": {
+        "mm": 0.24,
+        "px": 0.4
+       },
+       "p95": {
+        "mm": 0.62,
+        "px": 1.05
+       },
+       "greatest": {
+        "mm": 3.52,
+        "px": 6.01
+       },
+       "greatestAtRestMm": [
+        109.9,
+        5.1,
+        -104.3
+       ],
+       "over1mm": 7,
+       "over3mm": 1
+      },
+      "earHisRight": {
+       "points": 263,
+       "median": {
+        "mm": 0.22,
+        "px": 0.38
+       },
+       "p95": {
+        "mm": 2.47,
+        "px": 4.21
+       },
+       "greatest": {
+        "mm": 4.16,
+        "px": 7.1
+       },
+       "greatestAtRestMm": [
+        -102.9,
+        -26.3,
+        -94.6
+       ],
+       "over1mm": 18,
+       "over3mm": 13
+      },
+      "hairline": {
+       "points": 169,
+       "median": {
+        "mm": 0.44,
+        "px": 0.74
+       },
+       "p95": {
+        "mm": 1.19,
+        "px": 2.03
+       },
+       "greatest": {
+        "mm": 1.75,
+        "px": 2.99
+       },
+       "greatestAtRestMm": [
+        -71.0,
+        73.8,
+        -8.8
+       ],
+       "over1mm": 17,
+       "over3mm": 0,
+       "draw": "head"
+      }
+     }
+    }
+   },
+   "liningTrianglesLeftOut": 0,
+   "pointsSeenFromTheFront": {
+    "head": 3180
+   },
+   "shapesSetOnTheHeadDraw": []
+  }
+ ]
+}
