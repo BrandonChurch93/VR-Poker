@@ -1,0 +1,16 @@
+disk before 3501 MB 10:24:36 PM
+tools: maskhead.py dce030c0, join_variants.py 7e2685f4, of bcbbbe7cec31e2bd19432646fd0917d77837c39b
+base: head 1b847a62; mask.glb 2c079d11308b622c 8087212 bytes; nomask.glb d3f101e44c04c5cb 8087212 bytes
+wt1: head f616c3b4; mask.glb 29775bc7b3959b5b 8087212 bytes; nomask.glb 0377e654152eed4a 8087212 bytes
+the folder at its most: 79 MB; disk then 3425 MB
+mask.glb: the bytes DIFFER; by where33.py:
+JSON part the same: True; binary part 8040948 and 8040948 bytes
+bytes that differ in the binary part: 4807, from 7438556 to 7444985
+   buffer view 160 (bytes 7438556 to 7444987): 4807 differing bytes; named by an accessor or a picture of the file: True
+   differing bytes under no buffer view at all: 0
+nomask.glb: the bytes DIFFER; by where33.py:
+JSON part the same: True; binary part 8040948 and 8040948 bytes
+bytes that differ in the binary part: 4807, from 7438556 to 7444985
+   buffer view 160 (bytes 7438556 to 7444987): 4807 differing bytes; named by an accessor or a picture of the file: True
+   differing bytes under no buffer view at all: 0
+removed: the ten flat files and the two tools' copies; disk after 3501 MB 10:24:38 PM

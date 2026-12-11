@@ -1,0 +1,27 @@
+B6044 (4): the still that settles 445,362 and 454,372 on wr2's rough at tick 71. Words before the tools and the draw. Written at 10:27:02 PM MT Dec 10. Disk 3501 MB.
+FROM NOW (B6044 (4)) the rows read the count by what the page draws; the old count is printed beside it. No line comes off the NOT MET list by that.
+THE DRAW, one, rough, on the tests' library (the swiftshader), wr2's rough 89529eaa, from a scratch commit over 73df382b (named in the mail), by draw4.sh:
+ my far-dots file with two knobs added, both off unless asked, no bar on either:
+  DONNIE_FARDOTS_ONEFLAT=<oneflat.py>: the still with the piece is drawn from the test's own flat head with every point of the piece (_PART not 0) painted
+   ONE flat colour, 255,0,255. The skin stays grey; the skin seen from behind stays cyan (maskhead.py's second draw); the teeth nodes stay as they are.
+  DONNIE_FARDOTS_PX=445,362;454,372;455,365: at each tick and with the samples on and off, the colour of each named px in the still with the piece and in the still
+   without it is printed; both stills' colours in a window of 30 px about them are kept in the record's folder.
+ In this draw the dots' counts are NOT the rows': the teeth rule reads the parts' own colours, which the one colour paints over. They are not mailed as rows.
+WHAT THE NEW COUNT SAYS at tick 71 (the kept record of 10:04 PM, b6035/both.wr2.out): at the middle of 445,362 a skin triangle with its back to the eye is
+ the nearest the page draws, so the px is NOT counted; at the middle of 454,372 the piece is the nearest and drawn, so on the base it IS counted.
+ (On wr2 454,372 is in no near class by either rule: the old count there is 1 px, 445,362. The control is read all the same.)
+WHAT IS LOOKED FOR IN THE STILL, said before it is drawn:
+ the still with the samples OFF reads each px at its middle, the one place the count reads:
+   445,362: the colour of the skin seen from behind (the cyan draw), and NOT the piece's colour. If it shows the piece's colour, the new count is the tool's
+            fault again, and I say so.
+   454,372, the lead's control: ON wr2 the piece does not hold this middle. By the kept pose of 10:04 PM (t2_mid29.py, by files) a skin's back, triangle
+            3772, is the nearest the page draws there, the skin's front 3.42 mm behind it and the piece 19.06 mm behind; and 454,372 is on neither of
+            wr2's lists of px where the piece shows. (On the BASE the piece's 11817 held it; wr2 moved row 6714.) So on wr2 what is looked for is the
+            colour of the skin seen from behind. If it shows the piece's colour, my laying is at fault, and I say so.
+   455,365, a control of my own, added because the lead's control is no piece's px on wr2: by the same kept pose the piece's 11761 is the nearest the page
+            draws at its middle, with no skin before it. Looked for: the piece's colour. If it shows a skin colour, my laying is at fault, and I say so.
+ the still with the samples as shipped (4) mixes four places of the px, none at its middle: both px's colours are printed beside, as mixes; the new count
+   makes no claim on them, and I say what they are.
+ Which colour is which is not guessed: px34.py reads the kept window and the kept pose by files and prints, for the window's px with the samples off, the
+ colour of the still beside what my laying says the page draws at the middle (skin's front, skin's back, piece, teeth), and how many px agree.
+FORECAST: 50 to 100 s; LOWEST DISK about 3326 MB; FLOOR 3,000 MB; one process at a time.
