@@ -5757,3 +5757,21 @@ Px that differ, by kind (26.3; 13.3):
 WHAT IT CANNOT SAY: which of the light and the paint moved a px's brightness (it reads the stills' bytes); what a reader
 sees at 1x (B3311: UNKNOWN; the sheet is laid and not sent). The page's eye shapes are not laid on; the box holds the ear.
 (`rhf6/stills2/px_by_what_stands_nearest_*.json`, `px_by_what_stands_nearest.run.log`)
+
+## B6551 (the lead, 3:22 PM MT, Dec 11): written 3:49 PM MT
+
+Nothing built, turned, repainted, named, offered or laid. By
+file and by sum only. The papers hold it in full:
+- (2): B6512_THE_SEVEN_CELLS_THE_REST_NORMAL_AND_THE_OPENING_ON_
+  THE_FITTED_ROUGH.md, the blocks "B6551 (2)". 2da45963 is in no
+  commit (scratch; the join's fit of film ecafd11e at 47ee8bddd);
+  the three lip commits were landed on my branch by B3884 (1),
+  B3990, B4096 and never laid; a copy of the join's film db9ba1f1
+  less 2da45963 at F1.33's peak weights in the lips' box: 4
+  shapes on the skin differ, upper side up to 6.78 mm, lower up
+  to 4.42 mm.
+- (4): B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md, its
+  last block "in one place". The normals road stays closed.
+- Misses of this stretch: wrong words 38 to 40 and items 43 to 50
+  of the one page; I sought the first builder's records and not
+  my own (z1, z2, B5546). Forecasts: 86 cells, 31 not held.
