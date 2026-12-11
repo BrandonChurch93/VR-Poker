@@ -1,0 +1,32 @@
+line9_changed_words.txt -- words and a forecast, written 12:22:47 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the tool exists and
+before any of its numbers is read. The second read on line 9 under B6074 (9), after line9_formula (print pushed: the camera's formula gives
+the page's printed px of the four points within 0.005 px in 32 of 32 numbers, so the print is not what stands off). By files and kept
+stills alone: no make, no draw, no test, no bar. It rules nothing and rewords nothing; the table's line 9 and addendum O stand as written.
+
+THE QUESTION. Addendum O counted the px that differ between the placed rough's stills and the stills of the unplaced make "rough fold point"
+and lie BESIDE the four triangles of the points 1689, 1767, 1776, 1870 (15, 14, 4, 2 on close rest, close laugh, seat rest, seat laugh), and
+found that a move of the four points (each still its own) takes most of them in; WHY was left UNKNOWN. That make's rough file is 724 B
+longer than the placed one (3,540,620 against 3,539,896 B, MEASURED tonight by stat). So: does the make change MORE of the mesh than those
+four triangles, and do the px that differ beside the four lie in what it changed?
+
+THE READ (one tool, line9_changed_read.py, one process under the cap):
+ the files: the placed rough public/assets/men/vince-head.rough.glb and the make's /tmp/vh/foldpoint/pair/vince-head.rough.glb (blobs printed);
+ the poses /tmp/vh/pw/rest.rough.json and laugh.rough.json; the cameras and the projection as in line9_formula_read.py;
+ the stills: /tmp/vh/foldnormal/draw/placed_rough and /tmp/vh/foldpoint/draw/make_rough (addendum O's own two folders), close and seat, rest
+ and laugh (the spoken stills have no pose record with the head's place: NOT READ).
+ A CHANGED TRIANGLE: a triangle of the head's mesh in one file for which the other file holds no triangle with the same three corners, a
+ corner being its posed place (rounded to 1e-6), its stored NORMAL, COLOR_0 and TEXCOORD_0. Counted in each file at each pose.
+ For each still: the px that differ between the two stills (any of the three numbers); of them with the middle inside one of the four
+ triangles by the placed file's px (addendum O's "in the four") and beside; of those beside, the px whose middle lies inside a changed
+ triangle of the placed file or of the make's (each by its own file's px), and the px that lie in none, with for each of those its distance
+ to the nearest side of a changed triangle. No depth is tested: "inside" is of the triangle as projected, shown or not.
+ CONTROLS: the px that differ in all and beside the four with no move must read addendum O's numbers (116 and 15; 305 and 14; 6 and 4; 13
+ and 2); the tool prints both and says the same or NOT THE SAME.
+
+FORECAST (written now):
+ F1. The make holds more points and more triangles than the placed file, and its changed triangles are more than the four's two (4022,
+     4023): between 3 and 30 in each file.
+ F2. On each of the four stills every px that differs beside the four lies inside a changed triangle of one file or the other: 0 in none.
+     (If 3 or more px on a still lie in none, F2 is wrong for that still and I say so.)
+ F3. If F2 holds: the px beside the four are px of triangles the make itself changed, and no standing off of the print or of the picture
+     is needed for them; addendum O's moves then say where those triangles lie, not an offset. If F2 fails, the UNKNOWN stands.
