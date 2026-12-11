@@ -1306,3 +1306,25 @@ json records of b6437 (mine). Forecast:
   outside b6437 and of my older records (z1, z2) will be among
   the not found; each such is sought in the record its line
   names.
+
+## The check on lines 1 to 1024: the first read (4:46 PM MT). H1 held
+
+Record b6437/b6551_check_of_the_4_papers_lines_1_to_1024_
+against_the_records_of_b6437.json (131 records of mine read).
+Numbers read 663; found in a record 461 (69.5 in 100); found in
+none 202, on 123 lines. H1 held. H2 is not judged yet.
+
+## The 202 found in none: a second tool, FORECAST (4:46 PM MT)
+
+202 are too many to read each by eye without a miss. A second
+tool that only reads (numbers_found_in_no_record_sought_as_sums_
+products_shares_and_in_other_records.py) asks of each, in order:
+is it a product (x * 14, 12 or 5), a sum or difference, or a
+share of numbers written within 8 lines of it; or a leaf of a
+json record of this folder outside b6437 (his and my older
+ones). Forecast:
+- Q1: under 40 of the 202 pass none of these.
+- Q2: those that pass none, read by eye, are each a forecast's
+  guessed end, a bar, a line of code or a constant of the
+  format, or a number of a paper (NOT_MET.md) named on its line.
+H2 is judged from Q2 and from a reading of the "other" hits.

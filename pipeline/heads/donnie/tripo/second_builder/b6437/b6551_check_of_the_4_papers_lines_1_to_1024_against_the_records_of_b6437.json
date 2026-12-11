@@ -1,0 +1,1024 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 1,
+ "toLine": 1024,
+ "records": 131,
+ "leaves": 3357,
+ "least": 100.0,
+ "numbersRead": 663,
+ "foundInARecord": 461,
+ "foundInNone": 202,
+ "notFound": [
+  {
+   "line": 20,
+   "number": "3,542,804",
+   "text": "205d9630, 3,542,804 B; film e5d84f06, 9,884,164 B, spare"
+  },
+  {
+   "line": 21,
+   "number": "115,836",
+   "text": "115,836 B under the bar of 10,000,000):"
+  },
+  {
+   "line": 21,
+   "number": "10,000,000",
+   "text": "115,836 B under the bar of 10,000,000):"
+  },
+  {
+   "line": 25,
+   "number": "826",
+   "text": "| jawOpen and viseme_aa | 2 / 2 | 756 / 826 | 12,040 / 13,216 | 102,620 |"
+  },
+  {
+   "line": 25,
+   "number": "12,040",
+   "text": "| jawOpen and viseme_aa | 2 / 2 | 756 / 826 | 12,040 / 13,216 | 102,620 |"
+  },
+  {
+   "line": 25,
+   "number": "13,216",
+   "text": "| jawOpen and viseme_aa | 2 / 2 | 756 / 826 | 12,040 / 13,216 | 102,620 |"
+  },
+  {
+   "line": 25,
+   "number": "102,620",
+   "text": "| jawOpen and viseme_aa | 2 / 2 | 756 / 826 | 12,040 / 13,216 | 102,620 |"
+  },
+  {
+   "line": 26,
+   "number": "1,952",
+   "text": "| those, mouthSmile, mouthLowerDown, mouthUpperUp | 8 / 8 | 1,952 / 2,046 | 30,316 / 31,82"
+  },
+  {
+   "line": 26,
+   "number": "2,046",
+   "text": "| those, mouthSmile, mouthLowerDown, mouthUpperUp | 8 / 8 | 1,952 / 2,046 | 30,316 / 31,82"
+  },
+  {
+   "line": 26,
+   "number": "30,316",
+   "text": "| those, mouthSmile, mouthLowerDown, mouthUpperUp | 8 / 8 | 1,952 / 2,046 | 30,316 / 31,82"
+  },
+  {
+   "line": 26,
+   "number": "31,828",
+   "text": "| those, mouthSmile, mouthLowerDown, mouthUpperUp | 8 / 8 | 1,952 / 2,046 | 30,316 / 31,82"
+  },
+  {
+   "line": 26,
+   "number": "84,008",
+   "text": "| those, mouthSmile, mouthLowerDown, mouthUpperUp | 8 / 8 | 1,952 / 2,046 | 30,316 / 31,82"
+  },
+  {
+   "line": 27,
+   "number": "5,229",
+   "text": "| shapes that part the lips' line 10 mm or more | 17 / 18 | 5,229 / 6,177 | 78,496 / 92,21"
+  },
+  {
+   "line": 27,
+   "number": "6,177",
+   "text": "| shapes that part the lips' line 10 mm or more | 17 / 18 | 5,229 / 6,177 | 78,496 / 92,21"
+  },
+  {
+   "line": 27,
+   "number": "78,496",
+   "text": "| shapes that part the lips' line 10 mm or more | 17 / 18 | 5,229 / 6,177 | 78,496 / 92,21"
+  },
+  {
+   "line": 27,
+   "number": "92,216",
+   "text": "| shapes that part the lips' line 10 mm or more | 17 / 18 | 5,229 / 6,177 | 78,496 / 92,21"
+  },
+  {
+   "line": 27,
+   "number": "23,620",
+   "text": "| shapes that part the lips' line 10 mm or more | 17 / 18 | 5,229 / 6,177 | 78,496 / 92,21"
+  },
+  {
+   "line": 28,
+   "number": "7,479",
+   "text": "| 5 mm or more | 25 / 31 | 7,479 / 10,337 | 112,048 / 153,784 | -37,948 |"
+  },
+  {
+   "line": 28,
+   "number": "10,337",
+   "text": "| 5 mm or more | 25 / 31 | 7,479 / 10,337 | 112,048 / 153,784 | -37,948 |"
+  },
+  {
+   "line": 28,
+   "number": "112,048",
+   "text": "| 5 mm or more | 25 / 31 | 7,479 / 10,337 | 112,048 / 153,784 | -37,948 |"
+  },
+  {
+   "line": 28,
+   "number": "153,784",
+   "text": "| 5 mm or more | 25 / 31 | 7,479 / 10,337 | 112,048 / 153,784 | -37,948 |"
+  },
+  {
+   "line": 29,
+   "number": "9,601",
+   "text": "| 1 mm or more | 38 / 44 | 9,601 / 12,995 | 145,088 / 194,324 | -78,488 |"
+  },
+  {
+   "line": 29,
+   "number": "12,995",
+   "text": "| 1 mm or more | 38 / 44 | 9,601 / 12,995 | 145,088 / 194,324 | -78,488 |"
+  },
+  {
+   "line": 29,
+   "number": "145,088",
+   "text": "| 1 mm or more | 38 / 44 | 9,601 / 12,995 | 145,088 / 194,324 | -78,488 |"
+  },
+  {
+   "line": 29,
+   "number": "194,324",
+   "text": "| 1 mm or more | 38 / 44 | 9,601 / 12,995 | 145,088 / 194,324 | -78,488 |"
+  },
+  {
+   "line": 33,
+   "number": "27,881",
+   "text": "27,881 rows, 3,530,536 to 3,936,184 B. Its own words: \"Under"
+  },
+  {
+   "line": 33,
+   "number": "3,530,536",
+   "text": "27,881 rows, 3,530,536 to 3,936,184 B. Its own words: \"Under"
+  },
+  {
+   "line": 33,
+   "number": "3,936,184",
+   "text": "27,881 rows, 3,530,536 to 3,936,184 B. Its own words: \"Under"
+  },
+  {
+   "line": 37,
+   "number": "84,212",
+   "text": "It\": over all 67 shapes 84,212 rows at over 5 degrees, 14 B a"
+  },
+  {
+   "line": 38,
+   "number": "1,178,968",
+   "text": "row; by a tool's product 1,178,968 B against that spare."
+  },
+  {
+   "line": 42,
+   "number": "7,132",
+   "text": "differ, the laugh's peak 7,132 px differ."
+  },
+  {
+   "line": 44,
+   "number": "3,580",
+   "text": "and the stills differ (blink 3,580 px, the laugh 38,069 px on"
+  },
+  {
+   "line": 44,
+   "number": "38,069",
+   "text": "and the stills differ (blink 3,580 px, the laugh 38,069 px on"
+  },
+  {
+   "line": 49,
+   "number": "10,000,000",
+   "text": "ecafd11e is 9,909,776 B, so its spare under 10,000,000 is 90,224"
+  },
+  {
+   "line": 50,
+   "number": "115,836",
+   "text": "B (it was 115,836 on e5d84f06). The rough 0ede6f9a is 3,550,244"
+  },
+  {
+   "line": 94,
+   "number": "666,078",
+   "text": "| laugh (F1.33's 14) | 14 | 9 / 12 / 14 | 47,577; 666,078 B | 9 / 12 / 14 | 21,719; 304,06"
+  },
+  {
+   "line": 94,
+   "number": "304,066",
+   "text": "| laugh (F1.33's 14) | 14 | 9 / 12 / 14 | 47,577; 666,078 B | 9 / 12 / 14 | 21,719; 304,06"
+  },
+  {
+   "line": 95,
+   "number": "287,056",
+   "text": "| smile | 4 | 4 / 4 / 4 | 20,504; 287,056 B | 4 / 4 / 4 | 9,396; 131,544 B |"
+  },
+  {
+   "line": 95,
+   "number": "131,544",
+   "text": "| smile | 4 | 4 / 4 / 4 | 20,504; 287,056 B | 4 / 4 / 4 | 9,396; 131,544 B |"
+  },
+  {
+   "line": 96,
+   "number": "27,314",
+   "text": "| blink | 2 | 0 / 2 / 2 | 1,951; 27,314 B | 0 / 2 / 2 | 777; 10,878 B |"
+  },
+  {
+   "line": 96,
+   "number": "10,878",
+   "text": "| blink | 2 | 0 / 2 / 2 | 1,951; 27,314 B | 0 / 2 / 2 | 777; 10,878 B |"
+  },
+  {
+   "line": 97,
+   "number": "2,219,518",
+   "text": "| speech (41 names) | 41 | 32 / 21 / 41 | 158,537; 2,219,518 B | 31 / 21 / 41 | 76,474; 1,"
+  },
+  {
+   "line": 97,
+   "number": "1,070,636",
+   "text": "| speech (41 names) | 41 | 32 / 21 / 41 | 158,537; 2,219,518 B | 31 / 21 / 41 | 76,474; 1,"
+  },
+  {
+   "line": 98,
+   "number": "2,313,626",
+   "text": "| the four together, each shape once | 45 | 36 / 23 / 45 | 165,259; 2,313,626 B | 35 / 23 "
+  },
+  {
+   "line": 98,
+   "number": "1,124,452",
+   "text": "| the four together, each shape once | 45 | 36 / 23 / 45 | 165,259; 2,313,626 B | 35 / 23 "
+  },
+  {
+   "line": 99,
+   "number": "3,012,338",
+   "text": "| all of the file | 67 film, 57 rough | 49 / 33 / 66 | 215,167; 3,012,338 B | 39 / 31 / 57"
+  },
+  {
+   "line": 99,
+   "number": "1,214,010",
+   "text": "| all of the file | 67 film, 57 rough | 49 / 33 / 66 | 215,167; 3,012,338 B | 39 / 31 / 57"
+  },
+  {
+   "line": 110,
+   "number": "27,314",
+   "text": "- By my size, only the blink's pair would go in whole (27,314 B)."
+  },
+  {
+   "line": 111,
+   "number": "666,078",
+   "text": "The laugh's 14 (666,078 B), the smile's 4 (287,056 B) and the"
+  },
+  {
+   "line": 111,
+   "number": "287,056",
+   "text": "The laugh's 14 (666,078 B), the smile's 4 (287,056 B) and the"
+  },
+  {
+   "line": 112,
+   "number": "2,219,518",
+   "text": "speech names (2,219,518 B) are each over the spare by a wide"
+  },
+  {
+   "line": 113,
+   "number": "2,313,626",
+   "text": "margin; together 2,313,626 B, about 26 times the spare."
+  },
+  {
+   "line": 115,
+   "number": "1,178,968",
+   "text": "shapes 1,178,968 B; near the lips alone the 8 mouth shapes"
+  },
+  {
+   "line": 116,
+   "number": "31,828",
+   "text": "31,828 B and the 18 that part the lips 10 mm or more 92,216 B,"
+  },
+  {
+   "line": 116,
+   "number": "92,216",
+   "text": "31,828 B and the 18 that part the lips 10 mm or more 92,216 B,"
+  },
+  {
+   "line": 117,
+   "number": "1,992",
+   "text": "which is 1,992 B over today's spare (a tool's subtraction)."
+  },
+  {
+   "line": 119,
+   "number": "10,000,000",
+   "text": "whole skin under 10,000,000 B. What fits is a part: the blink's"
+  },
+  {
+   "line": 128,
+   "number": "2336",
+   "text": "- three is super-three 0.185.0. Its GLTFLoader.js lines 2336 to"
+  },
+  {
+   "line": 129,
+   "number": "2406",
+   "text": "2406 load a target's NORMAL into geometry.morphAttributes.normal"
+  },
+  {
+   "line": 188,
+   "number": "1387",
+   "text": "1387 to 1392 write it back as floats (kept points keep theirs,"
+  },
+  {
+   "line": 188,
+   "number": "1392",
+   "text": "1387 to 1392 write it back as floats (kept points keep theirs,"
+  },
+  {
+   "line": 202,
+   "number": "1085",
+   "text": "- B5546 (1), NOT_MET.md 1075 to 1085, by the 5 degree rule on"
+  },
+  {
+   "line": 205,
+   "number": "13,088",
+   "text": "the laugh's 10 shapes 13,088 rows, 183,232 B; the blink's 853"
+  },
+  {
+   "line": 205,
+   "number": "183,232",
+   "text": "the laugh's 10 shapes 13,088 rows, 183,232 B; the blink's 853"
+  },
+  {
+   "line": 207,
+   "number": "5,134",
+   "text": "0ede6f9a: the laugh 5,134 rows, 71,876 B; the blink 3,948 B;"
+  },
+  {
+   "line": 207,
+   "number": "71,876",
+   "text": "0ede6f9a: the laugh 5,134 rows, 71,876 B; the blink 3,948 B;"
+  },
+  {
+   "line": 211,
+   "number": "18,460",
+   "text": "signed bytes: film +18,460 B (1,733 and 1,605 rows), rough"
+  },
+  {
+   "line": 211,
+   "number": "1,733",
+   "text": "signed bytes: film +18,460 B (1,733 and 1,605 rows), rough"
+  },
+  {
+   "line": 211,
+   "number": "1,605",
+   "text": "signed bytes: film +18,460 B (1,733 and 1,605 rows), rough"
+  },
+  {
+   "line": 212,
+   "number": "9,660",
+   "text": "+9,660 B; it needs KHR_mesh_quantization; the join's fit reads"
+  },
+  {
+   "line": 215,
+   "number": "48,388",
+   "text": "- Trial z2 (not landed): the same rows as floats: film +48,388 B"
+  },
+  {
+   "line": 216,
+   "number": "9,958,164",
+   "text": "(9,958,164 B), rough +24,108 B. Through the join's fit and a"
+  },
+  {
+   "line": 216,
+   "number": "24,108",
+   "text": "(9,958,164 B), rough +24,108 B. Through the join's fit and a"
+  },
+  {
+   "line": 218,
+   "number": "1,733",
+   "text": "normals.py): rough 772 rows kept, 0 lost; film 1,733 rows, 1,492"
+  },
+  {
+   "line": 218,
+   "number": "1,492",
+   "text": "normals.py): rough 772 rows kept, 0 lost; film 1,733 rows, 1,492"
+  },
+  {
+   "line": 223,
+   "number": "22,188",
+   "text": "rest 0 and 0; the hold 22,188 px film and 22,577 rough; the"
+  },
+  {
+   "line": 223,
+   "number": "22,577",
+   "text": "rest 0 and 0; the hold 22,188 px film and 22,577 rough; the"
+  },
+  {
+   "line": 224,
+   "number": "22,730",
+   "text": "smile 22,730 and 21,155: not within the bar (trial_z2_px_"
+  },
+  {
+   "line": 241,
+   "number": "13,900",
+   "text": "- Y10: film, the laugh's 14: 13,900 to 15,500 rows; over the"
+  },
+  {
+   "line": 241,
+   "number": "15,500",
+   "text": "- Y10: film, the laugh's 14: 13,900 to 15,500 rows; over the"
+  },
+  {
+   "line": 242,
+   "number": "5,400",
+   "text": "spare. Rough: 5,400 to 6,000 rows."
+  },
+  {
+   "line": 242,
+   "number": "6,000",
+   "text": "spare. Rough: 5,400 to 6,000 rows."
+  },
+  {
+   "line": 243,
+   "number": "3,900",
+   "text": "- Y11: film, the smile's 4: 3,900 to 4,900 rows, 54,600 to"
+  },
+  {
+   "line": 243,
+   "number": "4,900",
+   "text": "- Y11: film, the smile's 4: 3,900 to 4,900 rows, 54,600 to"
+  },
+  {
+   "line": 243,
+   "number": "54,600",
+   "text": "- Y11: film, the smile's 4: 3,900 to 4,900 rows, 54,600 to"
+  },
+  {
+   "line": 244,
+   "number": "68,600",
+   "text": "68,600 B, UNDER the spare of 90,224 B. Rough: 2,000 to 2,400."
+  },
+  {
+   "line": 244,
+   "number": "2,000",
+   "text": "68,600 B, UNDER the spare of 90,224 B. Rough: 2,000 to 2,400."
+  },
+  {
+   "line": 244,
+   "number": "2,400",
+   "text": "68,600 B, UNDER the spare of 90,224 B. Rough: 2,000 to 2,400."
+  },
+  {
+   "line": 246,
+   "number": "55,000",
+   "text": "- Y13: film, the speech's 41: 55,000 to 70,000 rows."
+  },
+  {
+   "line": 246,
+   "number": "70,000",
+   "text": "- Y13: film, the speech's 41: 55,000 to 70,000 rows."
+  },
+  {
+   "line": 247,
+   "number": "58,000",
+   "text": "- Y14: film, the four together (45 shapes): 58,000 to 73,000"
+  },
+  {
+   "line": 247,
+   "number": "73,000",
+   "text": "- Y14: film, the four together (45 shapes): 58,000 to 73,000"
+  },
+  {
+   "line": 273,
+   "number": "10,000,000",
+   "text": "- On the film, under 10,000,000 B, the blink's pair alone goes"
+  },
+  {
+   "line": 276,
+   "number": "1,656",
+   "text": "1,656 B beyond their rows, a tool's subtraction). The laugh's"
+  },
+  {
+   "line": 277,
+   "number": "138,004",
+   "text": "14 are 138,004 B over; the four together 9.55 times the spare."
+  },
+  {
+   "line": 277,
+   "number": "9.55",
+   "text": "14 are 138,004 B over; the four together 9.55 times the spare."
+  },
+  {
+   "line": 282,
+   "number": "10,000,000",
+   "text": "B, 6 draws): against 10,000,000 it has 2,266,936 B, and the"
+  },
+  {
+   "line": 283,
+   "number": "1,405,712",
+   "text": "four groups' 861,224 B would leave 1,405,712 B. Whether the"
+  },
+  {
+   "line": 291,
+   "number": "13,900",
+   "text": "Forecast: Y9 HELD. Y10 MISSED (film 16,302, not 13,900 to 15,500;"
+  },
+  {
+   "line": 291,
+   "number": "15,500",
+   "text": "Forecast: Y9 HELD. Y10 MISSED (film 16,302, not 13,900 to 15,500;"
+  },
+  {
+   "line": 292,
+   "number": "5,400",
+   "text": "rough 6,611, not 5,400 to 6,000; \"over the spare\" held). Y11"
+  },
+  {
+   "line": 292,
+   "number": "6,000",
+   "text": "rough 6,611, not 5,400 to 6,000; \"over the spare\" held). Y11"
+  },
+  {
+   "line": 293,
+   "number": "3,900",
+   "text": "MISSED (film 6,444, not 3,900 to 4,900; rough 2,808; under the"
+  },
+  {
+   "line": 293,
+   "number": "4,900",
+   "text": "MISSED (film 6,444, not 3,900 to 4,900; rough 2,808; under the"
+  },
+  {
+   "line": 308,
+   "number": "2373",
+   "text": "then carry one (GLTFLoader.js 2373)."
+  },
+  {
+   "line": 314,
+   "number": "22,188",
+   "text": "surface; z2's smile pair changed 22,188 px outside the"
+  },
+  {
+   "line": 331,
+   "number": "33455638",
+   "text": "blob 33455638."
+  },
+  {
+   "line": 364,
+   "number": "163,456",
+   "text": "3,581,080 B to 3,417,624 B (163,456 B less, a tool's"
+  },
+  {
+   "line": 380,
+   "number": "1387",
+   "text": "So the fit's lines 412 to 413 and 1387 to 1392 are what is left"
+  },
+  {
+   "line": 380,
+   "number": "1392",
+   "text": "So the fit's lines 412 to 413 and 1387 to 1392 are what is left"
+  },
+  {
+   "line": 389,
+   "number": "1,733",
+   "text": "value, 2 of the index; mouthSmileLeft 1,733 rows, 8,665 B); the"
+  },
+  {
+   "line": 389,
+   "number": "8,665",
+   "text": "value, 2 of the index; mouthSmileLeft 1,733 rows, 8,665 B); the"
+  },
+  {
+   "line": 391,
+   "number": "1,770",
+   "text": "words cost 1,770 B beyond the rows (a tool's subtraction, 18,460"
+  },
+  {
+   "line": 391,
+   "number": "18,460",
+   "text": "words cost 1,770 B beyond the rows (a tool's subtraction, 18,460"
+  },
+  {
+   "line": 392,
+   "number": "3,338",
+   "text": "less 3,338 x 5); the greatest error of a row not made shorter is"
+  },
+  {
+   "line": 407,
+   "number": "528",
+   "text": "it takes (lines 97, 528, 644, 2062)."
+  },
+  {
+   "line": 407,
+   "number": "644",
+   "text": "it takes (lines 97, 528, 644, 2062)."
+  },
+  {
+   "line": 407,
+   "number": "2062",
+   "text": "it takes (lines 97, 528, 644, 2062)."
+  },
+  {
+   "line": 417,
+   "number": "1,770",
+   "text": "accessors' words NOT summed, z1's were 1,770 B for two shapes"
+  },
+  {
+   "line": 422,
+   "number": "8,714",
+   "text": "| laugh (F1.33's 14) | 16,302 | 81,510 B | +8,714 |"
+  },
+  {
+   "line": 423,
+   "number": "32,220",
+   "text": "| smile | 6,444 | 32,220 B | +58,004 |"
+  },
+  {
+   "line": 423,
+   "number": "58,004",
+   "text": "| smile | 6,444 | 32,220 B | +58,004 |"
+  },
+  {
+   "line": 424,
+   "number": "4,265",
+   "text": "| blink | 853 | 4,265 B | +85,959 |"
+  },
+  {
+   "line": 424,
+   "number": "85,959",
+   "text": "| blink | 853 | 4,265 B | +85,959 |"
+  },
+  {
+   "line": 427,
+   "number": "421,960",
+   "text": "| all of the file | 84,392 | 421,960 B | -331,736 |"
+  },
+  {
+   "line": 449,
+   "number": "16.49",
+   "text": "landed) says by the same reader: 466, 178, 101; mean 16.49."
+  },
+  {
+   "line": 461,
+   "number": "16.49",
+   "text": "degrees within 30 of 466; mean within 1.5 of 16.49."
+  },
+  {
+   "line": 464,
+   "number": "420",
+   "text": "- Z4: F1.33's peak, rows in all 14: over 10 degrees at 250 to 420"
+  },
+  {
+   "line": 477,
+   "number": "16.49",
+   "text": "16.49). Records: b6437/b6551_shaded_normal_by_sum_*.json (six)."
+  },
+  {
+   "line": 504,
+   "number": "3,338",
+   "text": "3,338 (6 apart; z2's rows were bytes made floats): not chased."
+  },
+  {
+   "line": 535,
+   "number": "63.2",
+   "text": "shapes would leave 115 of 182 (63.2 in 100) and 116 of 165 (70.3"
+  },
+  {
+   "line": 535,
+   "number": "70.3",
+   "text": "shapes would leave 115 of 182 (63.2 in 100) and 116 of 165 (70.3"
+  },
+  {
+   "line": 536,
+   "number": "96.2",
+   "text": "in 100) points still over 10 degrees off. Z6 HELD (96.2 and 90.3"
+  },
+  {
+   "line": 536,
+   "number": "90.3",
+   "text": "in 100) points still over 10 degrees off. Z6 HELD (96.2 and 90.3"
+  },
+  {
+   "line": 545,
+   "number": "77,966",
+   "text": "own, holding those points' rows, would be 77,966 B as floats"
+  },
+  {
+   "line": 546,
+   "number": "12,258",
+   "text": "(12,258 B under the spare) or 27,845 B as signed bytes, before"
+  },
+  {
+   "line": 546,
+   "number": "27,845",
+   "text": "(12,258 B under the spare) or 27,845 B as signed bytes, before"
+  },
+  {
+   "line": 575,
+   "number": "53.4",
+   "text": "(53.4 in 100) over 10 degrees off on the rough; on the film 342"
+  },
+  {
+   "line": 579,
+   "number": "53.4",
+   "text": "32). Z9 MISSED (53.4 in 100 held; the mean 19.98, not 11 to 17)."
+  },
+  {
+   "line": 595,
+   "number": "13,398,928",
+   "text": "shapes: 13,398,928 B as it stands; 26,797,856 B with normals."
+  },
+  {
+   "line": 595,
+   "number": "26,797,856",
+   "text": "shapes: 13,398,928 B as it stands; 26,797,856 B with normals."
+  },
+  {
+   "line": 596,
+   "number": "6,187,920",
+   "text": "- the join's rough 6d6ee6fb, 6,785 points, 57 shapes: 6,187,920 B"
+  },
+  {
+   "line": 597,
+   "number": "12,375,840",
+   "text": "as it stands; 12,375,840 B with normals."
+  },
+  {
+   "line": 604,
+   "number": "1086",
+   "text": "Sought first: my B5546 (2) record (NOT_MET.md 1086 to 1101) holds"
+  },
+  {
+   "line": 604,
+   "number": "1101",
+   "text": "Sought first: my B5546 (2) record (NOT_MET.md 1086 to 1101) holds"
+  },
+  {
+   "line": 658,
+   "number": "10,000,000",
+   "text": "2. THE BYTES, film ecafd11e, limit 10,000,000 B, spare 90,224 B"
+  },
+  {
+   "line": 665,
+   "number": "32,220",
+   "text": "from my z1 record): laugh 81,510; smile 32,220; blink 4,265;"
+  },
+  {
+   "line": 665,
+   "number": "4,265",
+   "text": "from my z1 record): laugh 81,510; smile 32,220; blink 4,265;"
+  },
+  {
+   "line": 673,
+   "number": "2373",
+   "text": "draw carries one, every shape must (GLTFLoader.js 2373)."
+  },
+  {
+   "line": 675,
+   "number": "1387",
+   "text": "shape's NORMAL as floats (412 to 413, 1387 to 1392) and reads"
+  },
+  {
+   "line": 675,
+   "number": "1392",
+   "text": "shape's NORMAL as floats (412 to 413, 1387 to 1392) and reads"
+  },
+  {
+   "line": 679,
+   "number": "13,398,928",
+   "text": "texture doubles for all shapes, 13,398,928 B to 26,797,856 B"
+  },
+  {
+   "line": 679,
+   "number": "26,797,856",
+   "text": "texture doubles for all shapes, 13,398,928 B to 26,797,856 B"
+  },
+  {
+   "line": 693,
+   "number": "22,188",
+   "text": "smile's pair, Dec 8 and 9) were not landed: z2 changed 22,188"
+  },
+  {
+   "line": 705,
+   "number": "4,025",
+   "text": "and does not hold 4,025 of the raw head's points. Of the smile's"
+  },
+  {
+   "line": 706,
+   "number": "1,733",
+   "text": "pair's 1,733 and 1,605 rows, 1,492 and 1,356 were kept, none"
+  },
+  {
+   "line": 706,
+   "number": "1,605",
+   "text": "pair's 1,733 and 1,605 rows, 1,492 and 1,356 were kept, none"
+  },
+  {
+   "line": 706,
+   "number": "1,492",
+   "text": "pair's 1,733 and 1,605 rows, 1,492 and 1,356 were kept, none"
+  },
+  {
+   "line": 706,
+   "number": "1,356",
+   "text": "pair's 1,733 and 1,605 rows, 1,492 and 1,356 were kept, none"
+  },
+  {
+   "line": 710,
+   "number": "7,796,188",
+   "text": "rest of its points have none. The fitted trial was 7,796,188 B,"
+  },
+  {
+   "line": 711,
+   "number": "63,124",
+   "text": "63,124 B over the standing fitted film, 2,203,812 B under"
+  },
+  {
+   "line": 711,
+   "number": "2,203,812",
+   "text": "63,124 B over the standing fitted film, 2,203,812 B under"
+  },
+  {
+   "line": 712,
+   "number": "10,000,000",
+   "text": "10,000,000."
+  },
+  {
+   "line": 766,
+   "number": "775",
+   "text": "me): under his eye, px under 75 at D2.10 775 of 3,000 before, 242"
+  },
+  {
+   "line": 766,
+   "number": "3,000",
+   "text": "me): under his eye, px under 75 at D2.10 775 of 3,000 before, 242"
+  },
+  {
+   "line": 786,
+   "number": "5126",
+   "text": "- X1: all 70 are of floats (component 5126), three parts a row."
+  },
+  {
+   "line": 788,
+   "number": "1,500,000",
+   "text": "- X3: their bytes by my sum come under 1,500,000."
+  },
+  {
+   "line": 797,
+   "number": "5126",
+   "text": "- NORMAL: 70 of 70 targets; all sparse, floats (5126), index of"
+  },
+  {
+   "line": 798,
+   "number": "5123",
+   "text": "2 bytes (5123), no bufferView under them; 2,455 rows in all;"
+  },
+  {
+   "line": 809,
+   "number": "2,389",
+   "text": "2,389 + 66 = 2,455."
+  },
+  {
+   "line": 834,
+   "number": "3,000",
+   "text": "- V1: film, the lips' box (x -45 to 45, y -110 to -70 mm): 3,000"
+  },
+  {
+   "line": 835,
+   "number": "6,000",
+   "text": "to 6,000 rows; so under the spare 90,224 B at 14 B a row."
+  },
+  {
+   "line": 836,
+   "number": "1,500",
+   "text": "- V2: film, the two ends together: 700 to 1,500 rows."
+  },
+  {
+   "line": 837,
+   "number": "1,200",
+   "text": "- V3: rough, the lips' box: 1,200 to 2,600 rows."
+  },
+  {
+   "line": 837,
+   "number": "2,600",
+   "text": "- V3: rough, the lips' box: 1,200 to 2,600 rows."
+  },
+  {
+   "line": 850,
+   "number": "1,507",
+   "text": "| rows, the two ends together (tool's adding) | 1,507 | 1,150 |"
+  },
+  {
+   "line": 850,
+   "number": "1,150",
+   "text": "| rows, the two ends together (tool's adding) | 1,507 | 1,150 |"
+  },
+  {
+   "line": 851,
+   "number": "21,098",
+   "text": "| bytes at 14 a row: lips' box; the two ends | 44,002; 21,098 | 25,788; 16,100 |"
+  },
+  {
+   "line": 851,
+   "number": "16,100",
+   "text": "| bytes at 14 a row: lips' box; the two ends | 44,002; 21,098 | 25,788; 16,100 |"
+  },
+  {
+   "line": 852,
+   "number": "7,535",
+   "text": "| bytes at 5 a row: lips' box; the two ends | 15,715; 7,535 | 9,210; 5,750 |"
+  },
+  {
+   "line": 852,
+   "number": "5,750",
+   "text": "| bytes at 5 a row: lips' box; the two ends | 15,715; 7,535 | 9,210; 5,750 |"
+  },
+  {
+   "line": 853,
+   "number": "46,222",
+   "text": "- V0 HELD (16,302 and 6,611). V1 HELD (3,143; 44,002 B is 46,222"
+  },
+  {
+   "line": 855,
+   "number": "1,507",
+   "text": "(1,842). V2 MISSED by 7: 1,507, I said 700 to 1,500."
+  },
+  {
+   "line": 855,
+   "number": "1,500",
+   "text": "(1,842). V2 MISSED by 7: 1,507, I said 700 to 1,500."
+  },
+  {
+   "line": 859,
+   "number": "13,605",
+   "text": "Sal's 70 NORMAL accessors take 13,605 characters of his file's"
+  },
+  {
+   "line": 861,
+   "number": "13,000",
+   "text": "whose words I did not sum. For Donnie's 67: about 13,000 B of"
+  },
+  {
+   "line": 863,
+   "number": "57,000",
+   "text": "film at 14 B a row is about 57,000 B and the views' words,"
+  },
+  {
+   "line": 884,
+   "number": "1567",
+   "text": "objectNormal (lights.ts 1567 for Sal's jaw, 1792; materials.ts"
+  },
+  {
+   "line": 884,
+   "number": "1792",
+   "text": "objectNormal (lights.ts 1567 for Sal's jaw, 1792; materials.ts"
+  },
+  {
+   "line": 951,
+   "number": "10,000,000",
+   "text": "spare 90,224 B under 10,000,000; rough 0ede6f9a), rows by the"
+  },
+  {
+   "line": 987,
+   "number": "13,398,928",
+   "text": "carries one (13,398,928 to 26,797,856 B on FITTED 2da45963)."
+  },
+  {
+   "line": 987,
+   "number": "26,797,856",
+   "text": "carries one (13,398,928 to 26,797,856 B on FITTED 2da45963)."
+  },
+  {
+   "line": 989,
+   "number": "22,188",
+   "text": "- my z2 trial of Dec 9 (the smile's pair as floats) read 22,188"
+  },
+  {
+   "line": 1016,
+   "number": "13,000",
+   "text": "13,000 to 14,200 characters (my line of 4:0x PM, not a"
+  },
+  {
+   "line": 1016,
+   "number": "14,200",
+   "text": "13,000 to 14,200 characters (my line of 4:0x PM, not a"
+  },
+  {
+   "line": 1017,
+   "number": "13,605",
+   "text": "committed reader, said about 13,605)."
+  },
+  {
+   "line": 1019,
+   "number": "6,000",
+   "text": "- J3: those bufferViews take 6,000 to 9,500 characters."
+  },
+  {
+   "line": 1019,
+   "number": "9,500",
+   "text": "- J3: those bufferViews take 6,000 to 9,500 characters."
+  },
+  {
+   "line": 1020,
+   "number": "350",
+   "text": "- J4: so a target with a NORMAL takes 280 to 350 characters in"
+  },
+  {
+   "line": 1021,
+   "number": "3,900",
+   "text": "all; 14 of them 3,900 to 4,900. With the 44,002 B of the"
+  },
+  {
+   "line": 1021,
+   "number": "4,900",
+   "text": "all; 14 of them 3,900 to 4,900. With the 44,002 B of the"
+  },
+  {
+   "line": 1023,
+   "number": "50,000",
+   "text": "50,000 B, under the spare 90,224 B. A sum, NOT FITTED, no make."
+  }
+ ]
+}
