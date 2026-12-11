@@ -111,3 +111,19 @@ finds no left cuff there).
   would also shorten the left cuff's seen cloth by about 0.12 between each pair of rings there, which every left row along the
   sleeve reads ((RF1) to (RF4), the band, the creases). It is the mesh, perhaps the rest pose (B3142, B5865): the lead's to rule.
 - (b), (c), (d) as in section 4, unchanged by this read.
+
+## 8. Why the left mesh is longer over that third: forecast, 00:15 MT, before the files are read (no draw; files read, none written)
+
+Files to be read: pipeline/blender/hands/build_hands.py (film's cuffs), src/hands/sleeve.ts (rough's cuffs), and whatever each
+calls to place a ring. Nothing is edited.
+Forecast:
+- Both tiers lay the left and the right cuff by one routine with one list of ring places (the same v's, the same spacing along the
+  arm's own line): the makers do not set the left longer by a number of its own.
+- The left's greater length comes of the arm the rings are laid on: each ring is set square to, or fitted about, the arm's line or
+  skin, and the left arm's line at rest bends or leans over that part where the right's does not. So it is the rest pose or the
+  arm's shape, not the cuff's routine. I expect a per-side input (bones, a rest matrix or the skin's corners), and no per-side
+  number in the cuff's own code.
+- The long side is the outer side of a bend; yet the left's least (7.44 mm) is not under the right's (7.50) by more than 0.06, so
+  it is not a plain bend, which would shorten the inner side as much as it lengthens the outer. I forecast a lean or shear of the
+  rings (each ring's plane tilted to the arm's line) rather than a bend. If the file shows a plain bend, this line missed.
+- If instead a per-side number is found in the cuff's own code, the first two lines missed and I say so.
