@@ -1,0 +1,306 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/eyelook_rows_under_the_balls_by_file.py",
+ "says": "by file, no render; at each shape's whole weight 1; 'under the ball's middle in its box' is this reader's own measure, not the lower lid's list of points; nothing is held to a bar",
+ "tiers": {
+  "film": {
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "points": 15756,
+   "shapes": {
+    "eyeLookInLeft": {
+     "ball": "eyeball_L",
+     "ballsRadiusMm": 23.14,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 879,
+      "moved": 816,
+      "greatestMoveMm": 3.966,
+      "greatestForwardMm": 2.212,
+      "greatestBackwardMm": 1.761,
+      "greatestUpMm": 0.585,
+      "greatestDownMm": 1.188
+     },
+     "wholeShape": {
+      "moved": 1265,
+      "greatestMoveMm": 4.133
+     }
+    },
+    "eyeLookOutLeft": {
+     "ball": "eyeball_L",
+     "ballsRadiusMm": 23.14,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 879,
+      "moved": 819,
+      "greatestMoveMm": 4.496,
+      "greatestForwardMm": 2.196,
+      "greatestBackwardMm": 3.778,
+      "greatestUpMm": 2.207,
+      "greatestDownMm": 1.24
+     },
+     "wholeShape": {
+      "moved": 1263,
+      "greatestMoveMm": 4.496
+     }
+    },
+    "eyeLookUpLeft": {
+     "ball": "eyeball_L",
+     "ballsRadiusMm": 23.14,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 879,
+      "moved": 672,
+      "greatestMoveMm": 2.47,
+      "greatestForwardMm": 1.806,
+      "greatestBackwardMm": 0.861,
+      "greatestUpMm": 2.311,
+      "greatestDownMm": 0.068
+     },
+     "wholeShape": {
+      "moved": 1087,
+      "greatestMoveMm": 4.057
+     }
+    },
+    "eyeLookDownLeft": {
+     "ball": "eyeball_L",
+     "ballsRadiusMm": 23.14,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 879,
+      "moved": 692,
+      "greatestMoveMm": 5.467,
+      "greatestForwardMm": 0.578,
+      "greatestBackwardMm": 3.064,
+      "greatestUpMm": 0.024,
+      "greatestDownMm": 5.397
+     },
+     "wholeShape": {
+      "moved": 1396,
+      "greatestMoveMm": 12.07
+     }
+    },
+    "eyeLookInRight": {
+     "ball": "eyeball_R",
+     "ballsRadiusMm": 23.14,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 816,
+      "moved": 748,
+      "greatestMoveMm": 4.149,
+      "greatestForwardMm": 2.331,
+      "greatestBackwardMm": 1.664,
+      "greatestUpMm": 0.986,
+      "greatestDownMm": 1.023
+     },
+     "wholeShape": {
+      "moved": 1300,
+      "greatestMoveMm": 4.335
+     }
+    },
+    "eyeLookOutRight": {
+     "ball": "eyeball_R",
+     "ballsRadiusMm": 23.14,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 816,
+      "moved": 745,
+      "greatestMoveMm": 4.336,
+      "greatestForwardMm": 1.68,
+      "greatestBackwardMm": 3.993,
+      "greatestUpMm": 1.252,
+      "greatestDownMm": 0.987
+     },
+     "wholeShape": {
+      "moved": 1291,
+      "greatestMoveMm": 4.336
+     }
+    },
+    "eyeLookUpRight": {
+     "ball": "eyeball_R",
+     "ballsRadiusMm": 23.14,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 816,
+      "moved": 619,
+      "greatestMoveMm": 1.946,
+      "greatestForwardMm": 1.637,
+      "greatestBackwardMm": 0.684,
+      "greatestUpMm": 1.908,
+      "greatestDownMm": 0.204
+     },
+     "wholeShape": {
+      "moved": 1127,
+      "greatestMoveMm": 3.564
+     }
+    },
+    "eyeLookDownRight": {
+     "ball": "eyeball_R",
+     "ballsRadiusMm": 23.14,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 816,
+      "moved": 639,
+      "greatestMoveMm": 5.442,
+      "greatestForwardMm": 0.556,
+      "greatestBackwardMm": 3.213,
+      "greatestUpMm": 0.023,
+      "greatestDownMm": 4.735
+     },
+     "wholeShape": {
+      "moved": 1461,
+      "greatestMoveMm": 10.143
+     }
+    }
+   }
+  },
+  "rough": {
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "points": 6677,
+   "shapes": {
+    "eyeLookInLeft": {
+     "ball": "eyeball_L",
+     "ballsRadiusMm": 23.5,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 356,
+      "moved": 330,
+      "greatestMoveMm": 3.65,
+      "greatestForwardMm": 2.001,
+      "greatestBackwardMm": 1.529,
+      "greatestUpMm": 0.551,
+      "greatestDownMm": 0.55
+     },
+     "wholeShape": {
+      "moved": 449,
+      "greatestMoveMm": 3.801
+     }
+    },
+    "eyeLookOutLeft": {
+     "ball": "eyeball_L",
+     "ballsRadiusMm": 23.5,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 356,
+      "moved": 328,
+      "greatestMoveMm": 4.212,
+      "greatestForwardMm": 1.447,
+      "greatestBackwardMm": 3.845,
+      "greatestUpMm": 0.802,
+      "greatestDownMm": 0.521
+     },
+     "wholeShape": {
+      "moved": 442,
+      "greatestMoveMm": 4.212
+     }
+    },
+    "eyeLookUpLeft": {
+     "ball": "eyeball_L",
+     "ballsRadiusMm": 23.5,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 356,
+      "moved": 259,
+      "greatestMoveMm": 2.845,
+      "greatestForwardMm": 0.603,
+      "greatestBackwardMm": 0.348,
+      "greatestUpMm": 2.801,
+      "greatestDownMm": -0.0
+     },
+     "wholeShape": {
+      "moved": 388,
+      "greatestMoveMm": 4.075
+     }
+    },
+    "eyeLookDownLeft": {
+     "ball": "eyeball_L",
+     "ballsRadiusMm": 23.5,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 356,
+      "moved": 335,
+      "greatestMoveMm": 4.59,
+      "greatestForwardMm": 0.545,
+      "greatestBackwardMm": 2.808,
+      "greatestUpMm": 0.023,
+      "greatestDownMm": 4.403
+     },
+     "wholeShape": {
+      "moved": 496,
+      "greatestMoveMm": 11.086
+     }
+    },
+    "eyeLookInRight": {
+     "ball": "eyeball_R",
+     "ballsRadiusMm": 23.49,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 345,
+      "moved": 312,
+      "greatestMoveMm": 3.463,
+      "greatestForwardMm": 1.921,
+      "greatestBackwardMm": 1.076,
+      "greatestUpMm": 0.341,
+      "greatestDownMm": 0.503
+     },
+     "wholeShape": {
+      "moved": 440,
+      "greatestMoveMm": 3.669
+     }
+    },
+    "eyeLookOutRight": {
+     "ball": "eyeball_R",
+     "ballsRadiusMm": 23.49,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 345,
+      "moved": 310,
+      "greatestMoveMm": 4.125,
+      "greatestForwardMm": 1.293,
+      "greatestBackwardMm": 2.906,
+      "greatestUpMm": 0.725,
+      "greatestDownMm": 0.275
+     },
+     "wholeShape": {
+      "moved": 437,
+      "greatestMoveMm": 4.125
+     }
+    },
+    "eyeLookUpRight": {
+     "ball": "eyeball_R",
+     "ballsRadiusMm": 23.49,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 345,
+      "moved": 243,
+      "greatestMoveMm": 2.161,
+      "greatestForwardMm": 0.267,
+      "greatestBackwardMm": 0.687,
+      "greatestUpMm": 2.048,
+      "greatestDownMm": -0.0
+     },
+     "wholeShape": {
+      "moved": 382,
+      "greatestMoveMm": 3.948
+     }
+    },
+    "eyeLookDownRight": {
+     "ball": "eyeball_R",
+     "ballsRadiusMm": 23.49,
+     "frontIsZ": "+",
+     "underTheBallsMiddleInItsBox": {
+      "points": 345,
+      "moved": 293,
+      "greatestMoveMm": 4.828,
+      "greatestForwardMm": 0.372,
+      "greatestBackwardMm": 2.927,
+      "greatestUpMm": 0.38,
+      "greatestDownMm": 4.316
+     },
+     "wholeShape": {
+      "moved": 484,
+      "greatestMoveMm": 11.198
+     }
+    }
+   }
+  }
+ }
+}

@@ -177,3 +177,52 @@ For 4 and 5 the folder's records are of the rough fa1c1f2c. Where
 the roughs 205d9630 and 90406a6d stand on this disk: UNKNOWN, not
 looked for. 3, 4 and 5 are unread on the standing folder too. The
 unread are no end MET and none is taken off a list (B6313 (2)).
+
+## A wrong word of mine in the forecast above, found by file (11:30 AM MT)
+
+Found before any build, by reading the rows' names and the record.
+The lines above are left as written; this block corrects them.
+
+- WRONG: "the 5 column rows and the steps at 0.5 and 0.6 first". I
+  read each row's message as its one bar. Each of the kind's 24 rows
+  (2 tiers, 2 balls, 6 looks) holds BOTH bars; the message prints
+  the first that fails. In the table above "step 0.9 mm; 19
+  columns" are the first failures printed, not two sorts of row.
+- MEASURED from `lid_looks_on_the_file.json` (pagesLids, the
+  standing pair), my count by a scratch line, not a committed
+  tool's: of the 24, 17 fail both bars, 5 fail the columns' bar
+  alone, 0 fail the step alone, 2 fail neither (film eyeball_L
+  heldEachBallOnItsOwnLine; rough eyeball_L up: the 2 that pass).
+  So all 22 fail the columns' bar. The furthest from his painted
+  line: 3.0 mm (film, held, eyeball_R).
+- By look: the three looks of one shape at 0.9 (toward the nose,
+  away, up) hold 11 of the 22; the three mixes (down at the cards,
+  held, held each ball on its own line) hold 11.
+- MEASURED by `eyelook_rows_under_the_balls_by_file.py` (committed
+  at 23c988ee0 before its run; record
+  `b6356/eyelook_rows_under_the_balls_standing_pair.json`; by file,
+  at weight 1; "under the ball's middle in its box" is that
+  reader's own measure, not the lower lid's list): the eight shapes
+  already move those points. Film: forward at most 2.33 mm
+  (eyeLookInRight), backward at most 3.99 mm (eyeLookOutRight),
+  down at most 5.40 mm (eyeLookDownLeft). Rough: forward at most
+  2.00 mm (eyeLookInLeft), backward at most 3.85 mm
+  (eyeLookOutLeft), down at most 4.40 mm (eyeLookDownLeft). Film
+  moves 619 to 819 of 816 to 879 such points a shape; rough 243 to
+  335 of 345 to 356.
+- WHAT IT DOES TO THE TRIAL: the lever is a change inside rows that
+  already move by millimetres, not a first move. A row turns only
+  when the disc is covered at every column under his line, at that
+  look's own weights. A mix lays a shape at part weight under
+  another turn of the ball, and the place the disc comes through
+  does not grow with the weight in a straight line.
+- THE FORECAST, CORRECTED (STATED, from no run, before any build):
+  of the 22, 11 turn: 8 of the 11 at the one-shape looks, 3 of the
+  11 at the mixes. 22 at most. Under 8 stays a miss as first
+  written. New reds forecast: 0; the rows at risk as named above,
+  and with them the upper lids at the look down and the lids'
+  rows at the laugh, since the same shapes are laid there with the
+  blink.
+- It is still the one trial of my own I forecast to turn the most
+  rows; the next kind of my own with an open lever that I hold is
+  smaller. Nothing of it is built.
