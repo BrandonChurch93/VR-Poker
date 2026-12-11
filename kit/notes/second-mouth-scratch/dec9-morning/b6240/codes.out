@@ -1,0 +1,53 @@
+THE CHECK, seen first: the sum gives flat white as 239, 219, 219; the test's own print reads 239, 219, 219: CHECK HOLDS.
+PART 1, the eight flat colours through the step, read each way (the code the test means first):
+  0 none: reads back 0, 0, 0; (a) 0 as meant; (b) 0 as meant; (c) 0 as meant
+  1 hollow: reads back 0, 0, 220; (a) 1 as meant; (b) 1 as meant; (c) 1 as meant
+  2 gums: reads back 156, 221, 86; (a) 6 NOT as meant; (b) 2 as meant; (c) 2 as meant
+  3 lower teeth: reads back 162, 220, 219; (a) 7 NOT as meant; (b) 3 as meant; (c) 3 as meant
+  4 tongue: reads back 255, 15, 19; (a) 4 as meant; (b) 4 as meant; (c) 4 as meant
+  5 another draw: reads back 255, 39, 221; (a) 5 as meant; (b) 5 as meant; (c) 5 as meant
+  6 upper teeth: reads back 242, 219, 102; (a) 6 as meant; (b) 6 as meant; (c) 6 as meant
+  7 skin: reads back 239, 219, 219; (a) 7 as meant; (b) 7 as meant; (c) 7 as meant
+  (a) each channel cut at 127, the test's own: flat colours read as meant: 6 of 8
+  (b) R cut at 200, G and B at 127: flat colours read as meant: 8 of 8
+  (c) the nearest of the eight read-back colours: flat colours read as meant: 8 of 8
+PART 2, c105's 70 px (y 155 and 156 of the box, x 181 to 215): does the reading name the draw on top at the px's middle?
+  px read: 70; top as drawn the lower teeth's node at 50, the head's skin at 20, another at 0
+  (a) each channel cut at 127, the test's own: names the top draw at 20 of 70 (lower teeth 0, skin 20)
+  (b) R cut at 200, G and B at 127: names the top draw at 66 of 70 (lower teeth 46, skin 20)
+    not named at: 183,155 (208 219 219) called skin, top lower teeth; 214,155 (213 219 219) called skin, top lower teeth; 190,156 (208 219 219) called skin, top lower teeth; 207,156 (213 219 219) called skin, top lower teeth
+  (c) the nearest of the eight read-back colours: names the top draw at 66 of 70 (lower teeth 46, skin 20)
+    not named at: 183,155 (208 219 219) called skin, top lower teeth; 214,155 (213 219 219) called skin, top lower teeth; 190,156 (208 219 219) called skin, top lower teeth; 207,156 (213 219 219) called skin, top lower teeth
+PART 3, a px that is half one flat colour and half another (mixed before the step), read each way; 28 pairs:
+  (a) each channel cut at 127, the test's own: half mixes called by a third name: 10 of 28
+    hollow + gums reads 80,191,189 as lower teeth
+    hollow + tongue reads 213,0,188 as another draw
+    hollow + upper teeth reads 208,191,191 as skin
+    gums + lower teeth reads 157,220,194 as skin
+    gums + tongue reads 210,190,48 as upper teeth
+    gums + another draw reads 208,191,191 as skin
+    lower teeth + tongue reads 208,191,191 as skin
+    lower teeth + another draw reads 209,191,218 as skin
+    lower teeth + upper teeth reads 217,219,195 as skin
+    another draw + upper teeth reads 241,193,192 as skin
+  (b) R cut at 200, G and B at 127: half mixes called by a third name: 9 of 28
+    hollow + gums reads 80,191,189 as lower teeth
+    hollow + tongue reads 213,0,188 as another draw
+    hollow + upper teeth reads 208,191,191 as skin
+    gums + tongue reads 210,190,48 as upper teeth
+    gums + another draw reads 208,191,191 as skin
+    lower teeth + tongue reads 208,191,191 as skin
+    lower teeth + another draw reads 209,191,218 as skin
+    lower teeth + upper teeth reads 217,219,195 as skin
+    another draw + upper teeth reads 241,193,192 as skin
+  (c) the nearest of the eight read-back colours: half mixes called by a third name: 9 of 28
+    hollow + gums reads 80,191,189 as lower teeth
+    hollow + tongue reads 213,0,188 as another draw
+    hollow + upper teeth reads 208,191,191 as skin
+    gums + tongue reads 210,190,48 as upper teeth
+    gums + another draw reads 208,191,191 as skin
+    lower teeth + tongue reads 208,191,191 as skin
+    lower teeth + another draw reads 209,191,218 as skin
+    lower teeth + upper teeth reads 217,219,195 as skin
+    another draw + upper teeth reads 241,193,192 as skin
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
