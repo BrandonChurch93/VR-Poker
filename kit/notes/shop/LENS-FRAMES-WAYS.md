@@ -6424,3 +6424,33 @@ FORECASTS, each with its ground:
 - U6. The table's row "hit of whiskey_bottle on roll.Donnie.0" stands in the step the roll is first tipped or the one before in at least 80 of 89. Ground: for the glass that row stood in 49 of 49. Weak in this: the table may write the row the other way round, the roll on the bottle; then U6 falls and I say so.
 
 Limits, said before the run. The push's mark says the table's push took the thing in a step; it does not say the push tipped it. A thing the table's push does not take (not free, in the air, in its seat, out of the palm's height) gets no mark however near the hand is. The hand's distance is from the table's record of the hand, not from the push's own circle and not from the hand's balls. To 3 s after the asking. The 93 starts alone, the right hand's quarters and flare.
+
+## 145. The push's mark on Donnie's things, as found (2:33 PM MT)
+
+AS FOUND. MEASURED: `npx tsx /tmp/fg/lv/cfg/donpush.mts` on 1c6baf8b checked out detached, once, 35 s, exit 0, error stream empty, 98 lines (print /tmp/fg/lv/donpush.base.txt), `git status --short` empty after. The words and forecasts stood pushed first (section 144, 938c9818). The lead's yes came in B6507 (3), 2:32 PM MT.
+
+The script's own lines, whole:
+
+```
+SUMP2: 93 starts on the list, 93 read; THE CONTROL met in 93
+SUMP2 roll.Donnie.0: not on the list in 0; tipped at the asking in 0; first tipped after the asking, by 3 s, in 89 (ticks 26 to 39); of those, the push's mark on it: new on no tick to 3 s in 89, first new before the tick it is tipped in 0, on that tick in 0, after it in 0; the hand's record at the nearest 231.5 to 258.1 mm flat from its middle up to that tick
+SUMP2 roll.Donnie.0, in the step it is first tipped or the one before, of 89: the rows that name it: tipped of roll.Donnie.0 on felt 89; hit of whiskey_bottle on roll.Donnie.0 89; its own record of a hit: not new 89; another thing's own record new and naming it: whiskey_bottle 89
+SUMP2 glass.Donnie: not on the list in 0; tipped at the asking in 0; first tipped after the asking, by 3 s, in 49 (ticks 29 to 43); of those, the push's mark on it: new on no tick to 3 s in 49, first new before the tick it is tipped in 0, on that tick in 0, after it in 0; the hand's record at the nearest 297.7 to 334.8 mm flat from its middle up to that tick
+SUMP2 glass.Donnie, in the step it is first tipped or the one before, of 49: the rows that name it: tipped of glass.Donnie on felt 49; spill of glass.Donnie on felt 49; hit of whiskey_bottle on glass.Donnie 49; its own record of a hit: not new 49; another thing's own record new and naming it: whiskey_bottle 39; none 10
+```
+
+The forecasts: U1 MET (93 of 93). U2 MET (0 at the asking; 89). U3 MET (0 at the asking; 49). U4 MET (no tick, 49 of 49). U5 MET (0 of 89; I allowed 1). U6 MET (89 of 89; I said at least 80). None fell.
+
+The row's three faulted starts, from this print:
+- Quarters, seed 6: the roll first tipped on tick 34, the push's mark on it new on no tick, the rows "tipped of roll.Donnie.0 on felt" and "hit of whiskey_bottle on roll.Donnie.0", the hand's record at the nearest 231.5 mm flat from its middle; the glass first tipped on tick 37, no mark, "hit of whiskey_bottle on glass.Donnie", the hand's record at the nearest 297.7 mm.
+- Flare, seed 2: the roll first tipped on tick 33, no mark, the same two rows, 258.1 mm; the glass not tipped, no mark.
+- Flare, seed 12: the roll first tipped on tick 33, no mark, the same two rows, 258.1 mm; the glass first tipped on tick 36, no mark, "hit of whiskey_bottle on glass.Donnie", 334.8 mm.
+
+What this closes, and what it does not.
+- Closed: roll.Donnie.0 at the asking on 1c6baf8b's 93 (not tipped in 93 of 93; the 89 are tipped after the asking). A table's row naming the roll's hit (89 of 89, the bottle on the roll).
+- The hand's push on Donnie's things: by the table's own mark, none, in 89 of 89 and 49 of 49. As said before the run, this reading has NO control of its own: the mark was new on neither thing in any start, so the run never showed the mark being written on one of Donnie's things. Two things stand beside it. BY FILE, pushWith writes the mark on every thing it pushes in a step. MEASURED, the table's record of the hand comes no nearer than 231.5 mm (the roll) and 297.7 mm (the glass), flat, to the thing's middle before it is tipped.
+- Still NOT READ, by name: the hand's balls against Donnie's two things (the distance is from the table's record of the hand, one point, not the balls and not the push's own circle); anything after 3 s.
+
+STATED, my reading: in these 93 starts Donnie's roll and glass are tipped by the falling whiskey bottle and not by the hand. They are the bottle's fault carried on, as the list has them ("with Donnie's roll and Donnie's glass under it"), not a third fault of the hand.
+
+No mend. Nothing named, offered or laid. A measure for the lead's ruling.
