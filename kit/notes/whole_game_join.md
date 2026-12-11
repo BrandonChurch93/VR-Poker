@@ -6816,3 +6816,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Misses: forecast S2 (turn 1 at 6.79 s, under the span; second stand 8 ms under 3.8 s); 1,274 of 23,659 sample spacings under 900 us though 1,000 us
   was asked (cause UNKNOWN); source lines STATED by reading, no source map; the profile does not name the mesh.
 - The tip back 3:41:34 PM, status 0, 3,913 files, root 1,785 MB. Tip held; nothing laid. Mail (1850) follows this commit.
+
+### Heartbeat (written 4:01:12 PM MT Dec 11)
+- Mail (1850) sent 3:44 PM to the lead, commit a8e2a2ad504a31206b5836f58b88e2b0b3322362: B6560 answered, the profile whole, misses first. No answer yet.
+- Third reader (4:00 PM, low), STATED by its mail: turns 35 and 36 on the tip, headset 8 of 8 green both, B4478 and B4561 green, rough reload green; film
+  reload red by name each turn; rough reload whole-file readings 42 = 36 green, 6 red (turns 1, 6, 9, 10, 24, 25); no red off the list. Nothing asked;
+  no answer owed.
+- MEASURED 4:01:08 PM: root 1,783 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
+  0 test runs of mine. Tip held; nothing laid; T2 stays scratch.
