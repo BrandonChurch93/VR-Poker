@@ -5,7 +5,10 @@ import type { World } from "../src/core/world";
 it("seeds after 12 that show keys_lost", () => {
   const from = Number(process.env.PN_FROM ?? 13), want = Number(process.env.PN_WANT ?? 4), most = Number(process.env.PN_MOST ?? 60);
   const found: string[] = [], none: number[] = [];
-  for (let seed = from; seed <= most && found.length < want; seed++) {
+  const list = (process.env.PN_LIST ?? "").split(",").map((x) => Number(x.trim())).filter((x) => x > 0);
+  const seeds: number[] = list.length ? list : Array.from({ length: most - from + 1 }, (_, i) => from + i);
+  for (const seed of seeds) {
+    if (!list.length && found.length >= want) break;
     const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
     const world = night.engine.world as World;
     let lost = -1;
