@@ -2064,6 +2064,37 @@ that the place where the arm goes in is hidden at every pixel); the keys and the
 | 64 | 0 | 0 | - | - | 0.0 | none | none | 12 | sal_body/little_2_R 6; sal_body/little_1_R 6 [199.8-211.6 mm before] |
 | 68 | 0 | 0 | - | - | - | - | - | 0 | - |
 
+## 36. B6220 (4): ONE DRAW FROM THE SEAT, THE INSIDE POINTS PAINTED (written 6:53 AM MT Dec 11). One page, one tick, no pose changed, nothing named
+
+Words and forecast pushed before the draw: 64895647 (kit/notes/sal2/WORDS.b6220-4-seat-draw.md).
+MEASURED: `SEED=7 AGE=56 node draw.mjs /dev/shm/b6220/d film` on the join as it stands (6a6963ec + keysend.ts of 7ed25e2f in
+the working tree alone, put back), one Chromium page, exit 0, 265.6 s; disk 1,627 MB before and after, low 1,621.
+THE PRINT: kit/notes/sal2/prints/b6220/d/print.b6220-4.film.n7.age56.png (1280 x 1322: three crops of 424 x 318 at drawn size,
+A as drawn, B paint under the depth test, C paint over all; under them the whole frame C). Numbers: draw.json, draw.log beside.
+
+### 36.0 Misses first
+None against the five lines of the forecast. One thing I had as UNKNOWN is read: the page's still keeps the paint's colour
+(275 pixels of C read red over 180, blue over 180, green under 90; none in A).
+
+### 36.1 The read
+| what | read | forecast |
+|---|---|---|
+| the tick | 72572 = "take the keys" since 72516, age 56; keys_lost shown at 72515 | - |
+| points inside, reckoned in the page | 235 (sal_buttons 162, sal_jacket 39, sal_shirt 25, sal_body 9): the unit read's 235, mesh for mesh | 225 to 245 |
+| C, paint over all: pixels changed from A | 371 (275 by the colour rule), in a box of 42 x 17 px at x 554 to 595, y 562 to 578 of 1280 x 960; the points' own pixels span 37 x 13 | over 0, all in frame (0 off) |
+| B, paint under the depth test: pixels changed from A | 4 (1 by the colour rule), at x 554 to 556, y 565 to 567 | 0 to 10 per cent of C's |
+| the part drawn at each point's pixel | sal_body 208, tablerail 21, sal_jacket 6; the keys 0, another man 0, a thing of the table 0 | his own 70 per cent or more; table 5 to 25; keys or another 0 to 20 |
+The part by pixel is the unit read's line by line (his hand 208, the rail 21, his arm 6). The eye of the page: (0, 1200, 900) mm,
+field 70 degrees.
+
+### 36.2 What this says and does not say
+SAYS (MEASURED): at film night 7, age 56, from the seat, of 235 arm skin points inside the table's drawn bodies the frame shows
+paint for 4 pixels when the paint is under the depth test; 208 of the points lie behind his own right hand in the picture, 21
+behind the rail, 6 behind his sleeve. The place the points take in the frame is 42 x 17 px of 1280 x 960.
+DOES NOT SAY: how the arm's going into the rail reads to an eye (I say no word of the look; the print is A, as drawn); any
+other age or night (age 56 alone was drawn; the way in, where the table and not the hand is first on nights 3 and 12, was NOT
+drawn); a headset's eye, which moves (the seat's eye here is the capture's fixed one); the rough tier.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -2124,3 +2155,7 @@ ADDED Dec 11 (section 35): THE ARM'S SKIN UNDER THE FELT'S TOP (found fault, unm
 MESHES: points inside the rail, slab and felt at ages 44 to 60 on all five runs (rough to 99 at age 56, film to 235), deepest
 22.8 mm rough and 25.7 film, and on the way in on nights 3, 7, 12 and film. The seat's eye meets his own right hand first on 84
 to 92 per cent of them at ages 36 to 60. UNKNOWN: what the eye sees (nothing drawn in that read).
+
+ADDED Dec 11 (section 36): ONE DRAW FROM THE SEAT (film night 7, age 56): 235 points inside; painted under the depth test, 4
+pixels of the frame change; 208 of the points lie behind his own right hand, 21 behind the rail, 6 behind his sleeve. NOT DRAWN:
+the way in, any other age or night, the rough tier. The fault rests unmended by name (B6220 (2)).
