@@ -1,0 +1,29 @@
+lip11_note5.txt -- dated note beside lip11_texel_words.txt (f4e1cbbd), by /root/vince_head_second; written after the clock read
+1:11:28 PM MT, Friday December 11. Each number below was read on screen or on the prints lip11_texel.rough.print.txt (1f329327) and
+lip11_texel.film.print.txt (da8687eb) before this note was written. Read only: no paint, no head file, no draw, no test changed.
+
+READ (a), by grep: the name lips_rest_outline.
+ (G1) of the readers of record, upper_lip_red_row.py names it on 4 lines, one a subprocess run (its line 28): HELD.
+ (G2) lips_line_rest.py: 0 lines; and 0 lines naming any of the 42 script names of the second pass: HELD.
+ (G3) git grep over every tracked file at 85a2bb58: 0 lines; the second pass (the 42 names) over the same: 0 lines: HELD.
+ (G4) under /tmp/vh and /dev/shm 122 files (py, sh, mjs, ts, js, json) name it: tools of mine, copies of the outline tool, and
+      json records of upper_lip_red_row.py: HELD, judged by me from the names, not line by line inside each.
+ pair_before_shade.py: 0 and 0. STILL UNKNOWN BY NAME: the reader files of lines 13, 14, P1, P2, E3, G1 to G4 (the bars), A9 (c),
+ H1 and the holds' row of line 7 in the joiner's tree: not located one by one.
+
+READ (b), the texels under set A's 84 px; tool 154e149f pushed before its run; one run a tier through the guard; exit 0, stderr 0 B.
+ (T1) the control, distinct texels: film 3500, rough 809: THE SAME as lip11_paper's: HELD.
+ (T2) the box: film x 623..1033, y 67..728 = 411 by 662 texels (forecast 250 to 500 by 30 to 120): FELL; set A's texels fill 1.3 of
+      100 of it. Rough x 693..791, y 151..174 = 99 by 24 (forecast 60 to 130 by 8 to 35): HELD; filled 34.0 of 100.
+      The pictures: film 2048 x 2048, JPEG, 365762 B; rough 1024 x 1024, JPEG, 113215 B.
+ (T3) the colours now, the middles: red 227, green 149, blue 137 on both tiers: HELD.
+ (T4) the file names one sampler, magFilter 9729, minFilter 9987, wrapS and wrapT 33071, used by clay_head's base colour texture
+      (image his_colour, the picture read): first half HELD. The page's source names a filter, mips or anisotropy on 24 lines of
+      src, none under src/faces, src/scenes/vince or src/scenes/sal (0 lines): the second half as I worded it ("sets no filter")
+      FELL; for the head's picture it sets none. Three's own loader is not on this disk: what it does with the sampler, UNKNOWN.
+ (T5) the middle of the greater length, all 84 fitted px: film 7.12 texels a px (forecast 9 to 16): FELL; rough 4.00 as printed,
+      judged FELL by the tool (forecast 2.3 to 4.0).
+ Over the 80 px with no seam of the picture inside: film along x 4.44, 6.66, 9.23; along y 4.65, 6.67, 9.12; area 20.9, 40.8, 62.3
+ texels; level (RECKONED) 2.25, 2.83, 3.21. Rough along x 2.00, 3.36, 5.64; along y 1.32, 2.46, 5.34; area 3.1, 8.7, 12.6; level
+ 1.02, 1.99, 2.49. A seam lies inside 4 of the 84 px on each tier.
+ COST: rough 1.9 s, 211 MB; film 4.2 s, 384 MB; root's free 2,196 MB at each run's start and end by the tool's own lines: HELD.
