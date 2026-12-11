@@ -28,3 +28,7 @@ chain trial_chain_6_the_eyes_readings.sh sha256 491b6ad3f1880952 on x5 start 10:
 chain trial_chain_6_the_eyes_readings.sh exit 0 end 10:49:53 AM MT; clone differs 0
 chain trial_chain_10_the_pale_rim_the_wedge_and_the_dash.sh sha256 04c3a0a37be26da9 on x5 start 10:52:02 AM MT
 chain trial_chain_10_the_pale_rim_the_wedge_and_the_dash.sh exit 0 end 10:55:10 AM MT; clone differs 0
+chain trial_chain_10b_the_texels_to_his_at_their_place.sh sha256 6609b5d164cbfcf5 on x5 start 10:59:08 AM MT
+chain trial_chain_10b_the_texels_to_his_at_their_place.sh exit 0 end 10:59:10 AM MT; clone differs 0
+chain trial_chain_11_the_four_rows_of_the_joins_tree.sh sha256 b23b0ffbb679d498 on x5 start 10:59:19 AM MT
+chain trial_chain_11_the_four_rows_of_the_joins_tree.sh exit 0 end 11:01:51 AM MT; clone differs 0

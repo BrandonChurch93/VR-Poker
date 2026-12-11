@@ -1,0 +1,370 @@
+{
+ "tool": "rows_of_a_copy_beside_the_standing_folders_by_whole_names_and_by_kind.py",
+ "says": "the x5 scratch rough beside the standing film in the private copy fold.x5 after chains 1 to 9, 5 film, 6 nose, 10 and 10b, beside the standing folder; NECK STEP LEFT OUT; a read on a scratch file, nothing MET, nothing placed",
+ "judges": "nothing; a count of names",
+ "checkout": {
+  "commit": "48ef88ff8a6a28249c8077c0847fabd166a58e42",
+  "filesDiffering": 9
+ },
+ "there": {
+  "file": "rhf6/unit_by_value/standing_folder.rows.json",
+  "sha256": "47c9d928c57716086628f7976804314a7e0f14985a6b702fcdebbc2f72c4ce57",
+  "rows": 362,
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "now": {
+  "file": "x5/unit_by_value/x5.rows.after10b.vs_folder.json",
+  "sha256": "4fcb47bb20550829c899a4f39d85acffdf4ed6e6b3fb7a94a16c22a50d26cf23",
+  "rows": 362,
+  "rough": "a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32884a",
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "byWholeNames": {
+  "names": 362,
+  "cells": {
+   "passed there -> passed now": 163,
+   "passed there -> red by value now": 19,
+   "passed there -> unread now": 8,
+   "red by value there -> red by value now": 166,
+   "red by value there -> unread now": 3,
+   "unread there -> unread now": 3
+  },
+  "redByValueNowAndNotRedByValueThere": [
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) film, the hold the lead carried (B4383 (1): jawOpen 0.60, mouthUpperUp 0.22), by points at face x 0: open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, the upper lip's foot no more than 0.6 mm higher over the teeth's foot than at the peak, read on this head file's fitted file",
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) film, the laugh's hold as the join lays it, by points at face x 0: the mouth stands open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, read on this head file's fitted file",
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) film, the laugh's hold as the join lays it, by points at face x 0: the upper lip's foot stands no more than 0.6 mm higher over the upper teeth's foot than at the peak, read on this head file's fitted file",
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) rough, the hold the lead carried (B4383 (1): jawOpen 0.60, mouthUpperUp 0.22), by points at face x 0: open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, the upper lip's foot no more than 0.6 mm higher over the teeth's foot than at the peak, read on this head file's fitted file",
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) rough, the laugh's hold as the join lays it, by points at face x 0: the mouth stands open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, read on this head file's fitted file",
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) rough, the laugh's hold as the join lays it, by points at face x 0: the upper lip's foot stands no more than 0.6 mm higher over the upper teeth's foot than at the peak, read on this head file's fitted file",
+   "Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) rough, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at picture right: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+   "Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) rough, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at picture right: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+   "Donnie's mouth corners at the page's closed smile show no dark px of the mouth's piece (B4383 (1), B4220 (5)'s bar) film, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), 26.3 handed to setCamera, drawer gl, the corner at picture left: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+   "Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4)) film, sound F1.32 frame 23, 26.3 handed to setCamera, drawer gl: the lip's edge at the mouth's middle stands within 0.01 W of where it stood on the pair ecafd11e and 0ede6f9a, read on this head file's fitted file",
+   "Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4)) film, sound F1.32 frame 23, 26.3 handed to setCamera, drawer ss: the lip's edge at the mouth's middle stands within 0.01 W of where it stood on the pair ecafd11e and 0ede6f9a, read on this head file's fitted file",
+   "Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4)) rough, sound F1.32 frame 23, 26.3 handed to setCamera, drawer gl: the lip's edge at the mouth's middle stands within 0.01 W of where it stood on the pair ecafd11e and 0ede6f9a, read on this head file's fitted file",
+   "Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4)) rough, sound F1.32 frame 23, 26.3 handed to setCamera, drawer ss: the lip's edge at the mouth's middle stands within 0.01 W of where it stood on the pair ecafd11e and 0ede6f9a, read on this head file's fitted file",
+   "Donnie's upper lip's edge does not hang under the line between the mouth's corners at the laugh's hold (B4096 (1)) film, the laugh's hold, 26.3 handed to setCamera, drawer gl: the lip's edge at the mouth's middle stands at most 0.01 W under the line between the mouth's corners, read on this head file's fitted file",
+   "Donnie's upper lip's edge does not hang under the line between the mouth's corners at the laugh's hold (B4096 (1)) film, the laugh's hold, 26.3 handed to setCamera, drawer ss: the lip's edge at the mouth's middle stands at most 0.01 W under the line between the mouth's corners, read on this head file's fitted file",
+   "Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2)) film, the laugh's hold: at face x 0 the upper lip's foot stands at most 0.9 mm under the line through the mouth's corner points",
+   "Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2)) film, the laugh's peak: the upper lip's foot at face x -30, -15, 0, 15, 30 stands within 0.5 mm of -81.32, -81.05, -81.31, -81.19, -81.21 mm (where it stood on film ecafd11e, rough 0ede6f9a)",
+   "Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2)) rough, the laugh's hold: at face x 0 the upper lip's foot stands at most 0.9 mm under the line through the mouth's corner points",
+   "Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2)) rough, the laugh's peak: the upper lip's foot at face x -30, -15, 0, 15, 30 stands within 0.5 mm of -77.41, -77.41, -80.25, -77.75, -76.83 mm (where it stood on film ecafd11e, rough 0ede6f9a)"
+  ],
+  "redByValueThereAndPassedNow": [],
+  "passedThereAndRedByValueNow": [
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) film, the hold the lead carried (B4383 (1): jawOpen 0.60, mouthUpperUp 0.22), by points at face x 0: open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, the upper lip's foot no more than 0.6 mm higher over the teeth's foot than at the peak, read on this head file's fitted file",
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) film, the laugh's hold as the join lays it, by points at face x 0: the mouth stands open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, read on this head file's fitted file",
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) film, the laugh's hold as the join lays it, by points at face x 0: the upper lip's foot stands no more than 0.6 mm higher over the upper teeth's foot than at the peak, read on this head file's fitted file",
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) rough, the hold the lead carried (B4383 (1): jawOpen 0.60, mouthUpperUp 0.22), by points at face x 0: open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, the upper lip's foot no more than 0.6 mm higher over the teeth's foot than at the peak, read on this head file's fitted file",
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) rough, the laugh's hold as the join lays it, by points at face x 0: the mouth stands open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, read on this head file's fitted file",
+   "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) rough, the laugh's hold as the join lays it, by points at face x 0: the upper lip's foot stands no more than 0.6 mm higher over the upper teeth's foot than at the peak, read on this head file's fitted file",
+   "Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) rough, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at picture right: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+   "Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) rough, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at picture right: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+   "Donnie's mouth corners at the page's closed smile show no dark px of the mouth's piece (B4383 (1), B4220 (5)'s bar) film, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), 26.3 handed to setCamera, drawer gl, the corner at picture left: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+   "Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4)) film, sound F1.32 frame 23, 26.3 handed to setCamera, drawer gl: the lip's edge at the mouth's middle stands within 0.01 W of where it stood on the pair ecafd11e and 0ede6f9a, read on this head file's fitted file",
+   "Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4)) film, sound F1.32 frame 23, 26.3 handed to setCamera, drawer ss: the lip's edge at the mouth's middle stands within 0.01 W of where it stood on the pair ecafd11e and 0ede6f9a, read on this head file's fitted file",
+   "Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4)) rough, sound F1.32 frame 23, 26.3 handed to setCamera, drawer gl: the lip's edge at the mouth's middle stands within 0.01 W of where it stood on the pair ecafd11e and 0ede6f9a, read on this head file's fitted file",
+   "Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4)) rough, sound F1.32 frame 23, 26.3 handed to setCamera, drawer ss: the lip's edge at the mouth's middle stands within 0.01 W of where it stood on the pair ecafd11e and 0ede6f9a, read on this head file's fitted file",
+   "Donnie's upper lip's edge does not hang under the line between the mouth's corners at the laugh's hold (B4096 (1)) film, the laugh's hold, 26.3 handed to setCamera, drawer gl: the lip's edge at the mouth's middle stands at most 0.01 W under the line between the mouth's corners, read on this head file's fitted file",
+   "Donnie's upper lip's edge does not hang under the line between the mouth's corners at the laugh's hold (B4096 (1)) film, the laugh's hold, 26.3 handed to setCamera, drawer ss: the lip's edge at the mouth's middle stands at most 0.01 W under the line between the mouth's corners, read on this head file's fitted file",
+   "Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2)) film, the laugh's hold: at face x 0 the upper lip's foot stands at most 0.9 mm under the line through the mouth's corner points",
+   "Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2)) film, the laugh's peak: the upper lip's foot at face x -30, -15, 0, 15, 30 stands within 0.5 mm of -81.32, -81.05, -81.31, -81.19, -81.21 mm (where it stood on film ecafd11e, rough 0ede6f9a)",
+   "Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2)) rough, the laugh's hold: at face x 0 the upper lip's foot stands at most 0.9 mm under the line through the mouth's corner points",
+   "Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2)) rough, the laugh's peak: the upper lip's foot at face x -30, -15, 0, 15, 30 stands within 0.5 mm of -77.41, -77.41, -80.25, -77.75, -76.83 mm (where it stood on film ecafd11e, rough 0ede6f9a)"
+  ]
+ },
+ "byNamesCutAt200AsTheJobsLinePrints": {
+  "redByValueThere": 151,
+  "redByValueNow": 166,
+  "byValueNowNotThere": 18,
+  "byValueThereNotNow": 3
+ },
+ "byTier": {
+  "both": {
+   "red by value there -> red by value now": 5,
+   "passed there -> passed now": 7,
+   "passed there -> red by value now": 2
+  },
+  "film": {
+   "passed there -> passed now": 92,
+   "red by value there -> red by value now": 66,
+   "passed there -> red by value now": 9
+  },
+  "neither": {
+   "passed there -> passed now": 2
+  },
+  "rough": {
+   "passed there -> passed now": 62,
+   "red by value there -> red by value now": 95,
+   "passed there -> red by value now": 8,
+   "passed there -> unread now": 8,
+   "red by value there -> unread now": 3,
+   "unread there -> unread now": 3
+  }
+ },
+ "byKind": {
+  "Donnie's": {
+   "passed there -> passed now": 8,
+   "unread there -> unread now": 3,
+   "passed there -> unread now": 3,
+   "red by value there -> unread now": 2
+  },
+  "Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2))": {
+   "passed there -> passed now": 8,
+   "red by value there -> red by value now": 8
+  },
+  "Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8)": {
+   "red by value there -> red by value now": 8
+  },
+  "Donnie's chin at the laugh's peak (B1587 (5) item 3)": {
+   "passed there -> passed now": 2
+  },
+  "Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3542 (1))": {
+   "passed there -> passed now": 14,
+   "red by value there -> red by value now": 2
+  },
+  "Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (4))": {
+   "passed there -> passed now": 18,
+   "red by value there -> red by value now": 14
+  },
+  "Donnie's doubled triangles that lie under the skin at rest stay under it at the laugh's peak (B2445 (3))": {
+   "passed there -> passed now": 2
+  },
+  "Donnie's eyes at rest on the file: neither eye stands further open than his painted eye, nor the left against the right further than his (B2072 (3))": {
+   "passed there -> passed now": 2
+  },
+  "Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1))": {
+   "red by value there -> red by value now": 4,
+   "passed there -> passed now": 6
+  },
+  "Donnie's eyes at the copy's size: each eye's dark part is as large as the copy of F3's (B3247 (4))": {
+   "red by value there -> red by value now": 2
+  },
+  "Donnie's eyes at the copy's size: the dark middle and the ring stand as the copy of F3's, by the light's reader (B3247 (3))": {
+   "red by value there -> red by value now": 3,
+   "passed there -> passed now": 3
+  },
+  "Donnie's eyes at the laugh, 13.3 from the seat: the dark disc's width over the opening's width stands between 0.67 and 0.78 (B3325 (3))": {
+   "red by value there -> red by value now": 2
+  },
+  "Donnie's eyes at the laugh: the dark's share of the opening and the white's share at the left stand as the copy of F3's (B3297 (4), B3311 (2))": {
+   "red by value there -> red by value now": 4
+  },
+  "Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1))": {
+   "passed there -> passed now": 2,
+   "red by value there -> red by value now": 2
+  },
+  "Donnie's eyes' forwards, on the file and at the look held on the player (B1919 (2) (a))": {
+   "red by value there -> red by value now": 4
+  },
+  "Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B2150 (4))": {
+   "passed there -> passed now": 6
+  },
+  "Donnie's eyes: held on the player, each eyeball's forward lies within 1 degree of its line to the seat (B1945, B2174 (2))": {
+   "red by value there -> red by value now": 2
+  },
+  "Donnie's far eye's dark at the look at his cards from the seat at 26.3 degrees (B2319 (3))": {
+   "passed there -> passed now": 2
+  },
+  "Donnie's fold under the lower lip does not turn over at the page's widest speech (B1731 (6), the black line's own place)": {
+   "red by value there -> red by value now": 3,
+   "passed there -> passed now": 1
+  },
+  "Donnie's head draw at jawOpen 1: no vertices that stand on one place at rest are carried over 0.1 mm apart (B3388)": {
+   "passed there -> passed now": 2
+  },
+  "Donnie's iris ring on the page, by the light's reader (B1721)": {
+   "passed there -> passed now": 2
+  },
+  "Donnie's iris ring parted from the pupil and from the nose corner's shade at 26.3 degrees from the seat (B1844 (3))": {
+   "passed there -> passed now": 3
+  },
+  "Donnie's laugh on the page: no band under Lum 40 stands right above the tooth tops (B3227 (1), B3247 (1))": {
+   "passed there -> passed now": 1
+  },
+  "Donnie's laugh on the page: no band under Lum 40 stands right above the tooth tops (B3227 (1), B3247 (1)) NOT MET (B3263), the bar stays 0": {
+   "red by value there -> red by value now": 1
+  },
+  "Donnie's laugh on the page: no dark line under Lum 40 stands in the 4 px above the tooth tops (B3227 (2))": {
+   "red by value there -> red by value now": 2
+  },
+  "Donnie's laugh on the page: no lit px hangs in the black of the open mouth (B2686 (2))": {
+   "red by value there -> red by value now": 1
+  },
+  "Donnie's laugh on the page: no pale px of the head file edges the black of the open mouth (B2791 (2)(c))": {
+   "red by value there -> red by value now": 1
+  },
+  "Donnie's laugh on the page: no px of the head file stands as an island enclosed by the black of the open mouth (B2791 (1))": {
+   "passed there -> passed now": 1
+  },
+  "Donnie's laugh on the page: none of the head file's own stands between the upper lip's skin and the upper teeth (B2834 (3))": {
+   "red by value there -> red by value now": 2
+  },
+  "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4))": {
+   "passed there -> red by value now": 6
+  },
+  "Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) every lot of the jaw's trial keeps the peak: the hold's shapes and the pulse beside them sum to the peak's weights": {
+   "passed there -> passed now": 1
+  },
+  "Donnie's left mouth corner at the widest speech shape, 26.3 degrees from the seat (B1838 (5))": {
+   "red by value there -> red by value now": 1,
+   "passed there -> passed now": 1
+  },
+  "Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1))": {
+   "passed there -> passed now": 4,
+   "red by value there -> red by value now": 8
+  },
+  "Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2))": {
+   "passed there -> passed now": 9,
+   "passed there -> unread now": 2,
+   "red by value there -> red by value now": 3
+  },
+  "Donnie's lids on the page: no counted px that touches no px whose middle lies on a ball, in two draws of three (B2013 (2))": {
+   "passed there -> passed now": 2,
+   "passed there -> unread now": 2,
+   "red by value there -> unread now": 1
+  },
+  "Donnie's lids' edge across the ball at the look held on the player from the seat (B1787 (3) (b), (d); B1803)": {
+   "passed there -> passed now": 2
+  },
+  "Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4))": {
+   "red by value there -> red by value now": 5,
+   "passed there -> passed now": 1
+  },
+  "Donnie's lower lid's edge at his laugh's peak against the copy of F3: a reading, no bar (B3007 (1)) the readings are there for both tiers and both drawers and are printed with a MET or NOT MET mark": {
+   "passed there -> passed now": 1
+  },
+  "Donnie's lower lids on the page at the look at his cards": {
+   "passed there -> unread now": 1
+  },
+  "Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3))": {
+   "red by value there -> red by value now": 22,
+   "passed there -> passed now": 2
+  },
+  "Donnie's lower lids' edge on the file: its own step, and beside his painted eye's lower end (B1824 (1), (2) as corrected by B1844 (6))": {
+   "passed there -> passed now": 4
+  },
+  "Donnie's lower lip is redder than the skin under it (B2338 (8))": {
+   "red by value there -> red by value now": 4,
+   "passed there -> passed now": 4
+  },
+  "Donnie's lower lip keeps its thickness in the laugh (B2266 (5))": {
+   "passed there -> passed now": 2
+  },
+  "Donnie's lower lip's height on the page is no more than 0.140 of the mustache's rest width (B2338 (8))": {
+   "passed there -> passed now": 4
+  },
+  "Donnie's lower lip's left corner at the hold on": {
+   "red by value there -> red by value now": 2
+  },
+  "Donnie's lower lip's top band on": {
+   "passed there -> passed now": 4
+  },
+  "Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8))": {
+   "red by value there -> red by value now": 2,
+   "passed there -> passed now": 6
+  },
+  "Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5))": {
+   "red by value there -> red by value now": 6,
+   "passed there -> red by value now": 2
+  },
+  "Donnie's mouth corners at the page's closed smile show no dark px of the mouth's piece (B4383 (1), B4220 (5)'s bar)": {
+   "passed there -> red by value now": 1,
+   "red by value there -> red by value now": 1
+  },
+  "Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3))": {
+   "red by value there -> red by value now": 4
+  },
+  "Donnie's mouth pocket does not come out through the skin under the lower lip at the page's widest speech (B2072 (b))": {
+   "passed there -> passed now": 3,
+   "red by value there -> red by value now": 1
+  },
+  "Donnie's mustache stays seen in the laugh (B2266 (5))": {
+   "passed there -> passed now": 2
+  },
+  "Donnie's mustache's colour against F3's (B2338 (9), B2488 (4))": {
+   "red by value there -> red by value now": 4
+  },
+  "Donnie's mustache's ends and thickness on the page against F3's with a quarter's room (B2338 (9))": {
+   "passed there -> passed now": 3,
+   "red by value there -> red by value now": 1
+  },
+  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3))": {
+   "passed there -> passed now": 7,
+   "red by value there -> red by value now": 1
+  },
+  "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3))": {
+   "red by value there -> red by value now": 4,
+   "passed there -> passed now": 2
+  },
+  "Donnie's pale rim at the hair's front edge, bar by bar (B2660 (1))": {
+   "red by value there -> red by value now": 3
+  },
+  "Donnie's pale rim on the skin at the hair's front edge before the ear, by the light alone (B2571 (6))": {
+   "red by value there -> red by value now": 1
+  },
+  "Donnie's picture-right mouth corner at the carried hold: no thin pale line on the skin (B4516 (3), B4546)": {
+   "passed there -> passed now": 1,
+   "red by value there -> red by value now": 1
+  },
+  "Donnie's points that share a place at rest stay on one place (B2319 (3))": {
+   "passed there -> passed now": 3
+  },
+  "Donnie's round black middle on the page from the seat (B1787 (3) (a), B1803 (4))": {
+   "passed there -> passed now": 3,
+   "red by value there -> red by value now": 1
+  },
+  "Donnie's shade under the temple end of the picture-right lower lid's roll at his laugh's peak (B2957 (3)) 13.3 from the seat, both drawers": {
+   "red by value there -> red by value now": 1
+  },
+  "Donnie's skin beside the hair's front edge before the ear: the wedge and the dash (B2711 (2))": {
+   "red by value there -> red by value now": 3
+  },
+  "Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5))": {
+   "red by value there -> red by value now": 4
+  },
+  "Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6))": {
+   "red by value there -> red by value now": 4
+  },
+  "Donnie's two tiers made from Brandon's file the place the holds' reader takes between the lips stands within 1 mm on": {
+   "passed there -> passed now": 1
+  },
+  "Donnie's upper lids at the look down (B1679 (3)): the": {
+   "passed there -> passed now": 2
+  },
+  "Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge": {
+   "red by value there -> red by value now": 2,
+   "passed there -> passed now": 2
+  },
+  "Donnie's upper lip at viseme_aa 1 alone: its lowest front point over the middle 16 mm stands no lower than its rest line (B3548 (3))": {
+   "passed there -> passed now": 2
+  },
+  "Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the upper lip's lower edge stands no lower than its place at rest (B3542 (3), bar B3551 (1))": {
+   "red by value there -> red by value now": 2
+  },
+  "Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5))": {
+   "red by value there -> red by value now": 3,
+   "passed there -> passed now": 1
+  },
+  "Donnie's upper lip is lit beside the mouth's middle on the page (B2312 (6))": {
+   "red by value there -> red by value now": 3,
+   "passed there -> passed now": 1
+  },
+  "Donnie's upper lip keeps its height beside the middle in the laugh (B2312 (6))": {
+   "red by value there -> red by value now": 2
+  },
+  "Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4))": {
+   "passed there -> red by value now": 4
+  },
+  "Donnie's upper lip's edge does not hang under the line between the mouth's corners at the laugh's hold (B4096 (1))": {
+   "passed there -> red by value now": 2
+  },
+  "Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2))": {
+   "passed there -> red by value now": 4
+  },
+  "Donnie's upper lip's point under the mustache stands at the mouth's middle at the laugh (B4088)": {
+   "red by value there -> red by value now": 2
+  }
+ }
+}

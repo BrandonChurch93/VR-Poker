@@ -1241,3 +1241,58 @@ FORECAST, each line by what it stands on:
 - It calls nothing MET and places nothing: a read on a scratch file.
 - THE JOB: job_1285_x5_scratch_rough_the_chain_that_runs_the_neck_step.sh, job 1268's file with the words before its line of
   counts changed to WITH THE NECK STEP (chain 11); nothing else of it changed.
+
+## Chains 10b and 11 read (11:06 AM MT, Dec 11)
+
+- CHAIN 10b (job 1284, exit 0, 11 s; the step 4 s; NECK STEP LEFT OUT): T1 held: the row red by value, 142 of 2,924 texels over 8
+  degrees (3,076 read); the record holds 56 leaves and one differs from the folder's, /head/sha256 (my reading of the two files,
+  not a committed reader's). T2 held: passed 163, red by value 185, unread 14. New by value: chain 8's 19, none other.
+- CHAIN 11 (job 1285, exit 0, 161 s; forecast under 600 s; THIS READ RAN THE NECK STEP, on the join's tree 0743e0b4):
+  - J1 held: the two neck rows passed: 0 mouths, 0 px, his head as the frame stands it and 30 degrees down.
+  - J2 held: the neck step's own fitted file 1a3f4fea. The join's tree: 0 tracked files differing after.
+  - J3 held: the two dark-line rows RED BY VALUE as on the standing folder: 6 px of the line on the head's skin on each drawer;
+    gl 178 px in 72 of 167 columns (piece 5: 61; piece 4: 108; the head's skin: 6; piece 3: 3); ss 179 px in 73 of 167 (61; 109;
+    6; 3).
+  - J4 held: the stills' sha256 gl bc820980, ss 5dbf3051. Disk 2,695 MB before each.
+  - J5 held, WITH THE NECK STEP: passed 165, red by value 187, unread 10 of 362. By whole names beside the standing folder:
+    passed there and passed now 165; passed there and red by value now 19 (chain 8's 19, none other); passed there and unread
+    now 6; red by value there and red by value now 168; red by value there and unread now 1; unread there and unread now 3. Red
+    there and passed now: 0.
+- The copies of the copy's three records lie in x5/unit_by_value (x5_chain10b_*, x5_chain11_*): readings of a scratch file,
+  landed by no one. No red not forecast in either chain.
+
+## A FOURTH WRONG WORD OF MINE, found by file before a run (11:06 AM MT): which chain reads the six lids rows
+
+Above I wrote "the lids 6 (26.3 upright 2; counted px off the edge 3; lower lids at the look at his cards 1), by chain 7's lids on
+the rough". By the files (the record each row opens in shapes.test.mjs, and what each chain writes):
+- the 2 rows of the lids at 26.3 upright open lid_edge_on_the_page_26_3_gl.json: chain 7b's steps 1 and 2 (the machine's GL);
+- 1 of the 3 rows of the counted px off the edge opens lid_counted_px_off_the_edge_on_the_page_gl.json: chain 7b's steps 3, 4;
+- the other 2 open lid_counted_px_off_the_edge_on_the_page.json: the step lids of chain 7 (SwiftShader, six draws);
+- the row of the lower lids at the look at his cards opens lid_specks_on_the_page.json, which NO chain of mine writes: the page's
+  builder's probe draws the page tree's own rough and takes no head file. It stays UNREAD, by name, with the four forecast.
+So chain 7's lids alone would have read 2 rows, not 6. The unread at the end are 5, not 4.
+
+## Chains 7c and 7d, the rough lids: words and forecast, written before either runs (11:06 AM MT, Dec 11)
+
+Both run after chain 11, so every count from here is WITH THE NECK STEP (job 1285's file says so before its line of counts).
+Two new files, each an older chain with the disk said before each browser (B5893 (4)), the clock in Mountain Time and its own log:
+- CHAIN 7c (trial_chain_7c_..., chain 7b's commands): on the machine's GL, the look at his cards and the shut eye from the seat at
+  26.3 (two browsers), then three draws at 13.3, frame cards. ROWS IT READS: 3.
+- CHAIN 7d (trial_chain_7d_..., chain 7's step lids for the rough): on SwiftShader, 13.3, seed 2, frames first and cards, three
+  draws each, one at a time. ROWS IT READS: 2.
+FORECAST:
+- L1, chain 7c: its 3 rows PASSED as on the standing folder: 0 px of a ball seen away from the opening; eyeBlink 1, 0 px of the
+  ball; 0 counted px off the opening's edge in two draws of three at the look at his cards. Stands on: x5 moves 36 points at the
+  hairline and none at an eye; chain 6 read the SwiftShader rows of the same lids on x5 as the folder's. UNKNOWN: whether the GL
+  draws repeat px for px from run to run.
+- L2, chain 7d: its 2 rows PASSED as on the standing folder (0 counted px off the opening's edge in two draws of three, on the
+  page's nearest frame to rest and at the frame the drawing reads 7 px). The same ground and the same UNKNOWN.
+- L3, the counts, WITH THE NECK STEP: after 7c passed 168, red by value 187, unread 7; after 7d passed 170, red by value 187,
+  unread 5 (my sums). New by value: chain 8's 19 and no other. Red there and passed now: 0.
+- THE 5 UNREAD AT THE END, by name: the rough is the file its json names; point 1457 (rows C and SP); the fold's texels step nc1,
+  two rows; the lower lids' probe's count at the look at his cards. No end MET; none taken off a list (B6313 (2)).
+- COST: chain 7c UNKNOWN (no log of chain 7b lies in my folder); I forecast under 600 s and hold it loosely. Chain 7d about
+  6,200 s: six draws at about 1,030 s a draw (MEASURED on the film at its landing; the rough's own time is UNKNOWN).
+- A RED NOT FORECAST (stop and mail at once): a step exit other than 0; one of the five rows not passed; a row red by value now,
+  by whole names, that is neither red by value on the standing folder nor one of chain 8's 19.
+- They call nothing MET and place nothing: reads on a scratch file.

@@ -1,0 +1,10 @@
+chain 11 steps neck,stills,traces,line rough a8b7eb27 fitted 1a3f4fea the join's tree 0743e0b4, differing there 0 10:59:19 AM
+neck_rows_on_the_join exit 0; the join's tree differs 0; its own fitted file 1a3f4fea 10:59:34 AM
+line.x5.laugh.gl: free 2695 MB 10:59:34 AM
+still gl: line.x5.laugh.gl exit 0 10:59:47 AM, sha256 bc820980, j2 differs 0 10:59:47 AM
+line.x5.laugh.ss: free 2695 MB 10:59:47 AM
+still ss: line.x5.laugh.ss exit 0 11:00:11 AM, sha256 5dbf3051, j2 differs 0 11:00:11 AM
+trace gl exit 0 11:01:00 AM
+trace ss exit 0 11:01:49 AM
+line_px_by_part_row exit 0: raw a8b7eb27 fitted 1a3f4fea tree 0743e0b4 | gl: line 178 px in 72 columns, by kind {"the mouth's piece 5": 61, "the mouth's piece 4": 108, "the head's skin": 6, "the mouth's piece 3": 3} ; ss: line 179 px in 73 columns, by kind {"the mouth's piece 5": 61, "the mouth's piece 4": 109, "the head's ski 11:01:51 AM
+chain 11 done, exit 0 11:01:51 AM

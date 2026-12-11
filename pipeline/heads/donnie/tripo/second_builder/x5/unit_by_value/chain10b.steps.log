@@ -1,0 +1,3 @@
+chain 10b steps texels rough a8b7eb27 his 0e612e02 10:59:08 AM
+texels_to_his_at_their_place exit 0: {"tool": "pipeline/heads/donnie/tripo/texels_to_his_at_their_place.py", "boxMm": "95,112,-40,0,-100,-60", "his": {"file": "his.inframe.glb", "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f", "trianglesRead": 1165 10:59:10 AM
+chain 10b done, exit 0 10:59:10 AM
