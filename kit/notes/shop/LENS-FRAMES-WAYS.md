@@ -5103,3 +5103,36 @@ Words only in this section. The run is not started until these words are pushed,
 **Limits.** Seen from above and by plain radii: a glass lying on its side is read by the radius it has standing. A thing that touched the bottle and left inside one tick is seen only after the tick. This names what stands at the outline; it does not show the code that moved the bottle.
 
 **Nothing mended.** The fault is on 1c6baf8b, in the table's and the hands' files; it stands by name as found.
+
+## 99. As found: the 29 read (B2 fell). In words, forecast first: the three prints on the joiner's 0743e0b4 (the lead's B6311, 5) and one start for the hands' builder (9:25 AM MT)
+
+**The read of section 98 as found** (MEASURED: `npx tsx /tmp/fg/lv/cfg/bottle29.mts` on 1c6baf8b with the tools' files, exit 0, error file 0 bytes; run after section 98 was pushed and after the lead's B6311 (1)).
+
+- B1 MET: 29 and 151, the push read's split.
+- B2 FELL: in THE 29 the player's own glass stands at the bottle's outline, by plain radii seen from above, in 14 of 29 (after the tick in each, gap 0.0 mm, the glass moving); nothing does in 15 of 29. Forecast at least 25.
+- B3 MET: in THE CONTROL nothing stands at the bottle's outline in 151 of 151.
+- B4 MET: the thing asked for stands there in 0 of 29.
+- So: in 14 of the 29 the glass is at the bottle's outline on the tick the bottle first moves, MEASURED. In the other 15 how the bottle is moved stays UNKNOWN; the glass then lies 71.7 to 80.5 mm from where it stood in those 15, and a glass on its side is read here by its standing radius (the limit named before the run).
+
+**The lead's order, B6311 (5): read-only on the joiner's 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5**, the tree checked out with no branch, the tools' copies laid in untracked and removed after, the tree's status 0, no src line, nothing on the joiner's branch, no word to the joiner:
+
+1. `npx tsx tests/shop.takemoves.print.ts` (the file as at 73273ec3).
+2. `npx tsx tests/shop.reachend.print.ts` (the file as at ed831f53).
+3. `npx tsx /tmp/fg/lv/cfg/tipped2.mts`: the two prints do not read the game's "tipped" for the player's own glass, and the count the order asks ("how many of the 900 starts tip the glass") is that read's. Named here and in the mail as a run the ask needs.
+
+What 0743e0b4 holds against 1c6baf8b in the files these reads go through, MEASURED (`git diff --stat 0743e0b4 1c6baf8b -- src/hands src/scenes/table src/core src/capture`: 6 files): src/hands has no line of difference; the table's bought.ts, kinds.ts and serve-places.json differ in the camera's lines alone as I read the diff (STATED); cards.ts, core/world.ts and capture/api.ts differ by 11, 11 and 9 lines. The men's files differ too.
+
+**Forecast for 0743e0b4, low trust unless said.**
+
+- J1, good trust: from over in 0 of 900 (the hands' files are those of 1c6baf8b).
+- J2, good trust: the whiskey bottle lies over 1 mm from its place in the right hand's take of the quarters in 90 of 90 and of the flare in 90 of 90.
+- J3: the whole measure 440 to 490 of 900 (465 on 1c6baf8b); the bar is 0, so red.
+- J4: "tipped" for the player's own glass in 50 to 66 of 900 (58 on 1c6baf8b); never held 44 to 60 (52).
+- J5: starts whose least on the way down is under 0: 420 to 465 (443), and by kind and hand within 5 of 1c6baf8b's (rocket right 80, rocket left 9, darts right 84, quarters right 90, flare right 90, flare left 90, the rest 0).
+- J6: the stacks lie as with no take in 900 of 900; every stack that leaves its place has an ante_paid of its own seat before, 0 with none.
+- J7: not served 0 of 900.
+- If the men's files move the night's clock against the take, J3 to J5 fall together; that would be said as found, not mended.
+
+**One start for the hands' builder (B6311, 4).** `npx tsx /tmp/fg/lv/cfg/dart46.mts` on f0aca6de: the darts, the right hand, seed 46, ticks 20 to 24 after the asking: each ball of the hand's solid against the player's own glass, the least named, with the glass's, the darts' and the wrist's places. The START line of that start has the glass's place and no dart's; the ask needs the dart's place on the tick. FORECAST: on tick 22 the least is -0.1 mm against the glass, as the tool printed (the control of this read); by a finger's tip, low trust.
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
