@@ -5347,3 +5347,29 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **Nothing mended.**
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 108. As found: the thing asked for before its hold on 0743e0b4, byte for byte 1c6baf8b. The read tool laid for the hands' builder: path, hash, command (10:45 AM MT)
+
+**The tool of section 105 on the joiner's 0743e0b4 as found (the lead's B6331, 4).** MEASURED (`npx tsx /tmp/fg/lv/cfg/asked.mts`, the tool unchanged, sha256 c6d8a11f429ed00e852bd00baffcd31892ec15d0a6f53fbe0ac971779bb780c1, on 0743e0b4 checked out with no branch, exit 0, 128 s, error file 0 bytes, 911 lines, the tree's status 0 after; run after section 107 was pushed, 35d2f0f1; the joiner's tip read by ls-remote in the same command).
+
+- J8 MET: `cmp asked.join.txt asked.base.txt` exit 0: the print is byte for byte that of 1c6baf8b.
+- So on 0743e0b4, of 900 starts: held 848, never held 52; the thing asked for over 1 mm from where it lay at the asking, at the end of the tick before its hold, in 777 of 848 held (most 62.9 mm), and in 52 of 52 never held; at its first move the table's push names it in 805, neither in 26; held later than the phases' tick 9.
+- The read of section 106 (asked2.mts: the world's wrist, the 26) was not run on 0743e0b4 and is not ordered; UNKNOWN there.
+
+**A word of section 107 not kept to the letter.** Section 107 says the laid tool has "its imports set ... and nothing else changed". The scratch tool's first line read "SCRATCH, NOT IN THE TREE ... usage: npx tsx /tmp/fg/lv/cfg/asked.mts", untrue in the tree; the laid copy's head comment is changed too (one line there, six here). No line of code differs but the eight imports' paths (`diff`, MEASURED).
+
+**The tool, for the hands' builder (the lead's B6331, 3).** I mail him nothing; this section carries it.
+
+- Path: `tests/shop.asked.print.ts`.
+- Hash: commit 9531dee003706298bff78abebd525a213b0dc077 on scratch/shop_wire_builder-bottlerow (the branch's tip by ls-remote after the push); blob ee407871a4c986f44d8e04fea175a79c68a82c37; file sha256 3a405665715e0d8e5ea34388e929b6e2806451ee80a0438e203a03e80c59fc13; 111 lines.
+- The one command line: `npx tsx tests/shop.asked.print.ts > /tmp/asked.txt`
+- Its control, J9 MET, MEASURED: on 1c6baf8b checked out with no branch, `git show 9531dee0:tests/shop.asked.print.ts > tests/shop.asked.print.ts`, the command line above, `rm tests/shop.asked.print.ts`: exit 0, 127 s, error file 0 bytes, 911 lines, `cmp` with asked.base.txt exit 0, the tree's status 0 after. So the laid tool prints what the scratch tool printed.
+- What it is: a print, not a row; it judges nothing, writes no file and changes no src line. It needs these names of the tree it stands in: startNight (src/capture/worldtake), config (src/core/config), qSafe and toRoom (src/hands/math), pinchPointLocal (src/hands/skeleton), scriptedHands (src/hands/sources/scripted), tablePort (src/hands/table-port), pushWith (src/scenes/table/queries). About 130 s on this machine; no time is a bar.
+- What it prints: one ASKED line for each of 900 starts (five orders, two hands, seeds 1987 and 1 to 89), one SUM line for each order and hand, one `SUM all` line last (911 lines). Per start: the tick of the hold and the phases' hold tick; the tick the thing asked for first lies over 0.01 mm from where it lay at the asking; whether the table's push on a copy names it on that tick or the tick before; whether the game's record of a hit is new on it; how far it lies from its place at the end of the tick before its hold; the pinch point's place from it, flat and up, at the reach's end.
+- What it printed, to read a trial against, MEASURED: on 1c6baf8b and on 0743e0b4 (byte for byte): held 848, never held 52; moved over 1 mm before its hold in 777 of 848 held (most 62.9 mm) and in 52 of 52 never held; the push names it at its first move in 805, neither in 26; held late 9. On f0aca6de (scratch, a stand-in, not a mend): held 900; moved 0 of 900; held late 0.
+- Limits, STATED: the tool reads the thing asked for only; it does not read the glass, the bottle or any other thing (the take moves print and the tipped read do). The 26 are, by section 107, starts with a tipped glass in which the push does not name the thing; 19 of them by the struck glass's own record; a trial that leaves the thing asked for out of the hand's push may leave those 26 moving. A forecast for his trial is his, not mine.
+- Not laid: asked2.mts (section 106) and the other scratch tools.
+
+**Nothing mended.** No line of src; nothing in the hands' files or the table's.
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
