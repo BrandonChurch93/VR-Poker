@@ -1,0 +1,47 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_stills_cropped_alike_at_1x.py",
+ "says": "B6022 (4): the standing film ecafd11e (a) and the built film of the sixth rule a4ed93f6 (b) from the seat at 26.3, gl, cut alike px for px",
+ "checkout": {
+  "commit": "3fa680ced1d230392bf6181cfe6a5141b9d5e3d3",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "file": "ear.standing.26.3.png",
+  "sha256": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf863f0f"
+ },
+ "b": {
+  "file": "ear.rhf6.26.3.png",
+  "sha256": "31b30390bc3450e54f7d31e3bb34508045a3adae23585ef1a13e89fad802cf83"
+ },
+ "px": [
+  1600,
+  900
+ ],
+ "pxThatDiffer": 137,
+ "theBoxThatHoldsThem": [
+  1010,
+  376,
+  31,
+  74
+ ],
+ "greatestDifferenceOf255": 74,
+ "pxThatDifferByOver8Of255": 19,
+ "cut": {
+  "box": [
+   925,
+   345,
+   200,
+   200
+  ],
+  "scaling": "none, px for px",
+  "pxThatDifferInTheBox": 137,
+  "outA": {
+   "file": "ear.standing.26.3.cut.png",
+   "sha256": "f5c4df24b3e298250a34b57b590cff50e60f8daf59dc9ff1e653d05cb3291ee7"
+  },
+  "outB": {
+   "file": "ear.rhf6.26.3.cut.png",
+   "sha256": "d6403ec900f076b0e876e4227b2b97cc28a75d0f26ae2f5dab58249498fcb234"
+  }
+ }
+}

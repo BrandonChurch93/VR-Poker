@@ -118,6 +118,11 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    move 0.999903 mm; no seat cell over standing); px changed over 0.25 mm 41; 178, toward / from his 39 / 2; 172 / 6,
    middle distance 2.59 to 1.77 mm; 2.88 to 2.14 mm. The writer without --out: 160 bytes would differ. Whether a reader
    sees 41 px at 1x: UNKNOWN (B3311). Not built: film bytes (B5784); the lead's to rule.
+   BUILT ONCE ON SCRATCH by the lead's word (B6022, B6027; 9:14 PM): film a4ed93f6, 160 bytes differ, on the branch
+   agent/head-donnie-second-scratch-film-ears-sixth-rule-NOT-TO-LAY (dbbbfa6ae). The five bars and the added bar 6 (the
+   middle distance does not rise; px over 2 mm from his do not grow) read on the built file as the count foretold: no
+   red. Four stills cut px for px in rhf6/stills/cut/. NOT READ: the gate, unit and page rows; a reader at 1x. Not
+   placed, not named; on ecafd11e the film ears stay NOT MET by name. Rough ears: job 1190, bar 1 red, no rule.
 6. THE FOUR ROUGH LIDS ROWS (B2892 (2), B2902 (1)). The eye at the picture's left shows on rough 1.163, 1.180, 1.155, 1.147 of
    film's ball px; the bar is 0.9 to 1.1. B5258: film moves toward the copy, rough is not moved toward film; the ONE trial is
    spent (e1). A build: the film's lower lid toward the copy. Risk: film bytes; the rows' other eye (1.016 to 1.065, inside).

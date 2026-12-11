@@ -5065,3 +5065,19 @@ NOT READ, so UNKNOWN: the gate's rows, the unit rows and the page's rows on both
 reader sees a difference at 1x (B3311); the light on the moved triangles (the readers read depth alone).
 Nothing placed, named or offered. The film ears stay NOT MET by name on the standing film ecafd11e. No bar moved.
 Next, at once: job 1194, four stills from the seat's camera.
+
+## 9:14 PM MT, Dec 10: B6022 (4): FOUR STILLS of the film ear, one camera (job 1194, 130 s; job 1195 the cuts); for the lead; no sheet
+
+Drawn by ring_still_root_named_at_every_hook.mjs on my tree's page /tmp/w/j2 (3ee7ed375, 0 files differing before and
+after), tier film, the gl drawer, the page's own state (rest, the look held), the seat's camera (place 0,1.25,0.898; aim
+0.827,1.26,0; 1600 by 900) at setCamera 26.3 and 13.3; the head file laid in over the page's own: the standing film
+ecafd11e ("standing") and the scratch film of the sixth rule a4ed93f6 ("rhf6"). No page error. Records beside each still
+(rhf6/stills/); the whole stills stand outside the tree in /dev/shm/rr3/ws6.
+MEASURED by the tool's print, the two stills of one angle against each other: 26.3: 137 px differ, all in the box
+1010,376,31,74 (x, y, wide, high); 19 of them by over 8 of 255; the greatest difference 74 of 255. 13.3: 516 px differ,
+all in the box 1220,303,64,170; 79 by over 8 of 255; the greatest 98 of 255. No px differs left of column 800.
+The four cuts (rhf6/stills/cut/, px for px, no scaling, no filter, nothing drawn on them): 26.3 the box 925,345,200,200;
+13.3 the box 1100,260,320,340; each holds the ear and every px that differs.
+STATED, my own look at the two 13.3 cuts and one 26.3 cut at 1x: the ear is whole in the cut; I cannot tell the two 13.3
+cuts apart by eye. That is one builder's look and no reader's: whether a reader sees a difference at 1x stays UNKNOWN.
+Nothing placed, named or offered; no sheet. The film ears stay NOT MET by name on the standing film ecafd11e.
