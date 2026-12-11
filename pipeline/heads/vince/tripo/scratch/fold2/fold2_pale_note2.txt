@@ -1,0 +1,8 @@
+fold2_pale_note2.txt -- a dated note beside fold2_pale_note1.txt (no file is reworded). /root/vince_head_second, clock read 3:46:12 AM MT,
+Dec 11, 2026. MY OWN ERROR in fold2_pale_note1.txt, its lines 18 and 19: the split of the px whose middle goes from skin in the tip to
+not skin in the trial was counted by head and is wrong there. Counted by command on the print at 3:46:12 AM (MEASURED):
+   box 1, 12 px: 5 to lower teeth, 7 to tongue (the note says 4 and 8).
+   box 2, 16 px: 7 to lower teeth, 5 to gums, 4 to tongue (the note says 7, 4 to gums and 5 to tongue).
+   The tip's kind in the 28: box 1, skin behind the lips with flat paint 9 and with its own paint 3; box 2, with its own paint 16.
+The totals 12 and 16, "the other way 0 and 0" and every other number of the note stand as the print has them. I broke my own promise that
+a number goes into a note only as a command printed it; the split above is now from a command.
