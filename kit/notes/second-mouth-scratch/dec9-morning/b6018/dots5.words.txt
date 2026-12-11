@@ -1,0 +1,31 @@
+B6018 (2), the dots (NOT MET line 4, rough, wr2 89529eaa): the words and the bar, written at 8:15:30 PM MT Dec 10 before any number of this read.
+A read by files and kept records. No make, no draw, no bar moved. Nothing carried, placed or named.
+
+WHAT THE FILES SAY FIRST (MEASURED by reading bcbbbe7c's pipeline/mouth/maskhead.py, join_variants.py and tests/world.donnie.fardots.test.ts lines 134, 135):
+ The dots are counted on two flat-colour stills, not on the lit picture.
+ In those stills the head's draw has no picture's place: maskhead.py takes TEXCOORD_0 off the draw.
+ Its material holds no colour picture: baseColorFactor 1,1,1,1, unlit. Each point takes one colour by its part (COLOR_0): skin 128,128,128.
+ The teeth take one flat material colour each; COLOR_0 and TEXCOORD_0 are dropped (join_variants.py teethflat).
+ So in the stills that count the dots no texel is read and no light is taken.
+ (c) as the lead worded it has no texel to read there. Said before the run: on a triangle whose three points hold one colour, the plane gives
+ that colour at every place, inside or carried past the edge. A carried colour can differ only on a triangle with points of two parts.
+
+THE READ, as near the lead's (a) to (d) as the stills allow:
+ The four sample places in a px (x, y from its top left): .375 .125, .875 .375, .125 .625, .625 .875. Which way up the software GL lays them:
+ UNKNOWN. Read both ways (as written, and y turned over).
+ (a) Per dot px, per sample place: the triangle that owns it = the nearest that faces the eye there, over the head's draw (skin, piece, both)
+     and the two teeth nodes, by t2_dots.py's laying (wr2's file at each tick's kept eye and pose).
+ (b) Whether the px's middle (.5 .5) lies inside that triangle.
+ (c) Where it lies outside: the colour that triangle's own plane gives at the middle from its three points' COLOR_0 (in place of the texel),
+     beside the colour at the nearest place inside the triangle, beside the dot's drawn colour (far log; l4.out D2).
+     Beside it, print only, for the lit picture where no dot is counted: the picture's place the plane gives at the middle on the head as
+     shipped, how many texels it lies from the nearest place inside, and the two texels of wr2's colour picture.
+ (d) The control: for each dot px the px of the same row 3 columns to its right; if that is one of the 13, 3 columns to its left. 13 px.
+
+THE BAR (the lead's, B6018 (2)): the guess holds if BOTH
+ (i)  more of the 13 dot px than of the 13 control px have the middle outside the triangle that owns a sample (a px counts if one sample or
+      more is so); a tie or fewer = does not hold; and
+ (ii) at the dot px so counted the carried colour stands nearer the dot's drawn colour than the inside colour does (largest channel
+      difference); equal = does not hold.
+ Either way of laying the samples is judged alone; the guess holds only if it holds on one of them whole.
+If it holds: (3) on paper. If not: (4) at once, counts alone.
