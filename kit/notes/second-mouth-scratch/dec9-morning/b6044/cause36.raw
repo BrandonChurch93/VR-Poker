@@ -1,0 +1,50 @@
+== /tmp/l17/far_keep tick 40
+503,400: the software GL's sampling, not on the files (nearest at the 8 places: skin 6, skin's 2; the piece or the teeth lie 22.00 to 22.29 mm behind it)
+504,404: the software GL's sampling, not on the files (nearest at the 8 places: skin 7, skin's 1; the piece or the teeth lie 21.63 to 21.91 mm behind it)
+505,409: the software GL's sampling, not on the files (nearest at the 8 places: skin 3, skin's 5; the piece or the teeth lie 21.07 to 21.36 mm behind it)
+506,413: the software GL's sampling, not on the files (nearest at the 8 places: skin 5, skin's 3; the piece or the teeth lie 20.68 to 20.85 mm behind it)
+507,418: the software GL's sampling, not on the files (nearest at the 8 places: skin 6, skin's 2; the piece or the teeth lie 19.98 to 20.13 mm behind it)
+508,422: the software GL's sampling, not on the files (nearest at the 8 places: skin 7, skin's 1; the piece or the teeth lie 19.54 to 19.73 mm behind it)
+{"px": 6, "onTheFiles": 0, "notOnTheFiles": 6}
+== /tmp/l17/far_keep tick 71
+448,358: the software GL's sampling, not on the files (nearest at the 8 places: skin 7, skin's 1; the piece or the teeth lie 4.54 to 5.21 mm behind it)
+{"px": 1, "onTheFiles": 0, "notOnTheFiles": 1}
+== /tmp/l17/far_keep tick 100
+618,424: the software GL's sampling, not on the files (nearest at the 8 places: skin 6, skin's 2; the piece or the teeth lie 18.74 to 18.80 mm behind it)
+502,454: the software GL's sampling, not on the files (nearest at the 8 places: skin 8; the piece or the teeth lie 12.94 to 14.43 mm behind it)
+511,455: the software GL's sampling, not on the files (nearest at the 8 places: skin 6, skin's 2; the piece or the teeth lie 9.77 to 259.55 mm behind it)
+520,456: the software GL's sampling, not on the files (nearest at the 8 places: skin 8; the piece or the teeth lie 15.79 to 261.17 mm behind it)
+{"px": 4, "onTheFiles": 0, "notOnTheFiles": 4}
+== /tmp/l17/far_keep tick 125
+690,365: the software GL's sampling, not on the files (nearest at the 8 places: skin 8; the piece or the teeth lie 3.42 to 28.90 mm behind it)
+617,419: the software GL's sampling, not on the files (nearest at the 8 places: skin 5, skin's 3; the piece or the teeth lie 17.29 to 17.48 mm behind it)
+{"px": 2, "onTheFiles": 0, "notOnTheFiles": 2}
+== /tmp/l31/keep_sw_wr2 tick 40
+503,400: the software GL's sampling, not on the files (nearest at the 8 places: skin 6, skin's 2; the piece or the teeth lie 22.00 to 22.29 mm behind it)
+504,404: the software GL's sampling, not on the files (nearest at the 8 places: skin 7, skin's 1; the piece or the teeth lie 21.63 to 21.91 mm behind it)
+505,409: the software GL's sampling, not on the files (nearest at the 8 places: skin 3, skin's 5; the piece or the teeth lie 21.07 to 21.36 mm behind it)
+506,413: the software GL's sampling, not on the files (nearest at the 8 places: skin 5, skin's 3; the piece or the teeth lie 20.68 to 20.85 mm behind it)
+507,418: the software GL's sampling, not on the files (nearest at the 8 places: skin 6, skin's 2; the piece or the teeth lie 19.98 to 20.13 mm behind it)
+508,422: the software GL's sampling, not on the files (nearest at the 8 places: skin 7, skin's 1; the piece or the teeth lie 19.54 to 19.73 mm behind it)
+{"px": 6, "onTheFiles": 0, "notOnTheFiles": 6}
+== /tmp/l31/keep_sw_wr2 tick 71
+448,358: the software GL's sampling, not on the files (nearest at the 8 places: skin 7, skin's 1; the piece or the teeth lie 4.54 to 5.21 mm behind it)
+{"px": 1, "onTheFiles": 0, "notOnTheFiles": 1}
+== /tmp/l31/keep_sw_wr2 tick 100
+618,424: the software GL's sampling, not on the files (nearest at the 8 places: skin 6, skin's 2; the piece or the teeth lie 18.74 to 18.80 mm behind it)
+502,454: the software GL's sampling, not on the files (nearest at the 8 places: skin 8; the piece or the teeth lie 12.94 to 14.43 mm behind it)
+511,455: the software GL's sampling, not on the files (nearest at the 8 places: skin 6, skin's 2; the piece or the teeth lie 9.77 to 259.55 mm behind it)
+520,456: the software GL's sampling, not on the files (nearest at the 8 places: skin 8; the piece or the teeth lie 15.79 to 261.17 mm behind it)
+{"px": 4, "onTheFiles": 0, "notOnTheFiles": 4}
+== /tmp/l31/keep_sw_wr2 tick 125
+690,365: the software GL's sampling, not on the files (nearest at the 8 places: skin 8; the piece or the teeth lie 3.42 to 28.90 mm behind it)
+617,419: the software GL's sampling, not on the files (nearest at the 8 places: skin 5, skin's 3; the piece or the teeth lie 17.29 to 17.48 mm behind it)
+{"px": 2, "onTheFiles": 0, "notOnTheFiles": 2}
+== control (2): wr2 tick 71, 455,365 and 445,362
+455,365: on the files (the piece or the teeth nearest at 5 of 8 places; nearest by kind: piece 5, skin's 3)
+445,362: the software GL's sampling, not on the files (nearest at the 8 places: skin 2, skin's 6; the piece or the teeth lie 1.85 to 3.23 mm behind it)
+{"px": 2, "onTheFiles": 1, "notOnTheFiles": 1}
+== control (3): the old base tick 71, 454,372 and 445,362
+454,372: on the files (the piece or the teeth nearest at 5 of 8 places; nearest by kind: piece 5, skin 2, skin's 1)
+445,362: the software GL's sampling, not on the files (nearest at the 8 places: skin 2, skin's 6; the piece or the teeth lie 1.85 to 3.23 mm behind it)
+{"px": 2, "onTheFiles": 1, "notOnTheFiles": 1}

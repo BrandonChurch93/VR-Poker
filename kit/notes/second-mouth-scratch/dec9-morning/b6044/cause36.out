@@ -1,0 +1,28 @@
+B6044 (5), paper6's (iii), my default taken: the cause printed beside each dot, by files. Written at 10:45:45 PM MT Dec 10. Disk 3470 MB.
+A print, no bar; no draw, no build. Nothing made, carried, placed or named. No bar moved. Words and tool before the run: 9438f0d3.
+RED FIRST
+1. Line 4 stays NOT MET: dots 6, 1, 4, 2 on the tests' library. This print takes no dot away; the row is red on both kinds of dot.
+2. The print is NOT inside my far-dots file. To be seen there it needs a rough draw. That is a draw: I hold (B6044 (5)).
+3. A FAULT OF THE PRINT, NOT MENDED: on a kept record the tool reads head_1 and head_2. MEASURED: head_2 is the stills' copy of the 8,721 skin
+   triangles turned round, on the same points. Where the two lie at one depth the tool may name a back a front. So "skin" against "skin's back" in
+   the lines from kept records below is NOT to be read. The word "on the files" or "not on the files" does not turn on it: his skin counts either way.
+   The unit record holds head_1 alone and names them rightly.
+4. A FAULT OF THE PRINT, seen red and mended on scratch: the tool as first pushed cut "skin's back" to "skin's". Row (c) red on b055f200
+   (1 failed, 2 passed); one line changed in 9532118a (3 passed; the piece-before-skin check beside it 3 passed).
+5. My slip: the second unit run named two test files where my words named one check.
+MEASURED (python3 -B /tmp/l36/dot_cause.py <kept pose record>; raw print b6044/cause36.raw, the tool as first pushed):
+ (1) the old base's rough, tests' library (/tmp/l17/far_keep), the record's own dots at ticks 40, 71, 100, 125: 6, 1, 4, 2 dots.
+     on the files 0, 0, 0, 0; the software GL's sampling, not on the files 6, 1, 4, 2. 13 of 13, as worded beforehand.
+ (2) wr2's rough, tests' library (/tmp/l31/keep_sw_wr2): the same 13 px; on the files 0; not on the files 13 of 13.
+     At each dot the nearest at all 8 places is his skin; the piece or the teeth lie behind it by:
+      503,400 22.00 to 22.29 mm;      504,404 21.63 to 21.91 mm;      505,409 21.07 to 21.36 mm;      506,413 20.68 to 20.85 mm;      507,418 19.98 to 20.13 mm;      508,
+422 19.54 to 19.73 mm;      448,358 4.54 to 5.21 mm;      618,424 18.74 to 18.80 mm;      502,454 12.94 to 14.43 mm;      511,455 9.77 to 259.55 mm;      520,456 15.79 to
+ 261.17 mm;      690,365 3.42 to 28.90 mm;      617,419 17.29 to 17.48 mm
+ (3) controls, tick 71: wr2 455,365 "on the files" (the piece nearest at 5 of 8 places). The old base 454,372 "on the files" (5 of 8). As worded.
+     445,362 on both: "not on the files"; the piece 1.85 to 3.23 mm behind his skin at all 8 places.
+THE CHECK, unit project, scratch (bash /tmp/l33/unit.sh <commit> <log> tests/pipeline.mouth.dot-cause.test.ts):
+ b055f200: Tests  1 failed | 2 passed (3)
+ 9532118a: Tests  6 passed (6)
+ disk 3,470 before each, 3,331 at the lowest read, 3,470 after; run tree back at 4afd7ee6e, stray 0.
+IN WORDS: by this second tool, as by rule25, none of the 13 dots is on the files: at every sample place of every dot his skin is nearest truly, and the
+ piece or the teeth lie 3.4 mm or more behind it. They are drawn by the tests' library alone, as far as tonight's two libraries tell. A card's GL: UNKNOWN.
