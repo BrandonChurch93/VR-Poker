@@ -71,3 +71,18 @@ Which line has the hold 37.2 mm over the keys where keys.ts asks 8 mm: UNKNOWN, 
 No bar of his is called MET or NOT MET by me; the numbers go to the lead.
 
 Not read: seed 7; film; the other rows of his file; his own tree.
+
+## Read 4, FORECAST, written before it (B6353 (2): read-only, forecast first, on my own scratch, under five minutes)
+
+What: the probe of read 1 (zz_keyshand: lines 1 to 258 of Sal's builder's file as they stand, his sums unchanged,
+rough alone) on the other six nights of the second form: seeds 11, 16, 27, 36, 82, 96. On e6404835. One run.
+Why: the lead's B6353 (3) has the keys going "with no hand at them" on the nights of the second form; I measured
+that on seed 14 alone.
+
+1. On 6 of 6: the drawn keys moved on 16 ticks; riding 0 of 30.
+2. On 6 of 6: his hold over 30 mm from the moving keys on 16 of 16 ticks; the furthest 200 to 330 mm
+   (seed 14: 263.3 mm).
+3. On 6 of 6: the probe's row red first at "(a) the touch within 4 ticks of the grab mark", 18 against 4.
+4. On 6 of 6: his hold's largest step 300 to 450 mm, on the tick "take the keys" begins (seed 14: 385.1 mm).
+5. About 1 min 15 s.
+No bar of his is called MET or NOT MET by me off the probe.
