@@ -1,0 +1,84 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/whose_by_the_notes_by_group.py",
+ "says": "both holdings are the second builder's own; the tool only adds",
+ "rows": 169,
+ "groups": {
+  "the head's shape, less the lower lids' 22": 73,
+  "the lower lids' 22": 22,
+  "the paint": 9,
+  "the lamps and the grade": 27,
+  "the mouth's piece": 12,
+  "the page": 24,
+  "the head's skin, shape or light not told": 2
+ },
+ "byGroupAndClass": {
+  "the head's shape, less the lower lids' 22": {
+   "no owner: the bar's owner or nothing": 31,
+   "named: this head file": 28,
+   "no owner: red by name on software drawing": 3,
+   "no owner: a cause is named": 8,
+   "named: the faces' owner": 2,
+   "the head's skin": 1
+  },
+  "the lower lids' 22": {
+   "no owner: a cause is named": 22
+  },
+  "the paint": {
+   "no owner: the bar's owner or nothing": 5,
+   "cannot say": 3,
+   "named: Brandon's file (B970)": 1
+  },
+  "the lamps and the grade": {
+   "no owner: the bar's owner or nothing": 5,
+   "cannot say": 13,
+   "named: Brandon's file (B970)": 4,
+   "named: the head's shape at the laugh, not the paint": 1,
+   "\"its mend may not be the head's\"": 4
+  },
+  "the mouth's piece": {
+   "no owner: the bar's owner or nothing": 3,
+   "no owner: a cause is named": 1,
+   "named: the second mouth": 8
+  },
+  "the page": {
+   "no owner: the bar is on the body's draw": 24
+  },
+  "the head's skin, shape or light not told": {
+   "the head's skin": 2
+  }
+ },
+ "byGroupNamedAsOne": {
+  "the head's shape, less the lower lids' 22": {
+   "no owner: the bar's owner or nothing": 31,
+   "named": 30,
+   "no owner: red by name on software drawing": 3,
+   "no owner: a cause is named": 8,
+   "the head's skin": 1
+  },
+  "the lower lids' 22": {
+   "no owner: a cause is named": 22
+  },
+  "the paint": {
+   "no owner: the bar's owner or nothing": 5,
+   "cannot say": 3,
+   "named": 1
+  },
+  "the lamps and the grade": {
+   "no owner: the bar's owner or nothing": 5,
+   "cannot say": 13,
+   "named": 5,
+   "\"its mend may not be the head's\"": 4
+  },
+  "the mouth's piece": {
+   "no owner: the bar's owner or nothing": 3,
+   "no owner: a cause is named": 1,
+   "named": 8
+  },
+  "the page": {
+   "no owner: the bar is on the body's draw": 24
+  },
+  "the head's skin, shape or light not told": {
+   "the head's skin": 2
+  }
+ }
+}

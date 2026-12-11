@@ -254,3 +254,22 @@ mend 102 (a cause named 31, red by name on software drawing 3, the
 body's draw 24, the bar's owner or nothing 44). They are the sums
 of the table above, to the row. The CLASSES stay my own reading by
 hand of the notes; the tool reads no note.
+
+### Whose, laid across the groups (12:40 PM MT)
+
+MEASURED by whose_by_the_notes_by_group.py (b1a7962c4, committed
+before its run; record b6356/
+whose_by_the_notes_by_group_standing_folder.json). The tool only
+adds; both holdings (the groups as corrected, the classes) are
+mine by hand. Its groups add to the one page's seven sums.
+
+| Group as corrected | Rows | Named | Cannot say | "May not be the head's" | "The head's skin" | No owner of a mend |
+| --- | --- | --- | --- | --- | --- | --- |
+| The head's shape, less the lower lids' 22 | 73 | 30 | 0 | 0 | 1 | 42 (a cause named 8, red by name on software drawing 3, the bar's owner or nothing 31) |
+| The lower lids' 22 | 22 | 0 | 0 | 0 | 0 | 22 (a cause named) |
+| The paint | 9 | 1 | 3 | 0 | 0 | 5 |
+| The lamps and the grade | 27 | 5 | 13 | 4 | 0 | 5 |
+| The mouth's piece | 12 | 8 | 0 | 0 | 0 | 4 (a cause named 1) |
+| The page | 24 | 0 | 0 | 0 | 0 | 24 (the bar is on the body's draw) |
+| The head's skin, shape or light not told | 2 | 0 | 0 | 0 | 2 | 0 |
+| All | 169 | 44 | 16 | 4 | 3 | 102 |
