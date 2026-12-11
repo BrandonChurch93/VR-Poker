@@ -3378,6 +3378,72 @@ keys.ts and the floor's, the lowest of the lift's own points: its name, how far 
 (ahead or aside). That says which turn of the hand could clear it and whether (ii) can work; a print in keys.ts alone, two runs a night.
 And one thing no form of mine reaches: row (h)'s step at age 12, which comes with ANY floor that begins between two whole steps.
 
+## 48. B6373: THE SHORT NIGHTS (11, 14, 16, 27): TWO WAYS SIDE BY SIDE BY MY ROWS, ON PAPER ONLY, NOTHING BUILT (written Dec 11, 2026)
+
+Scratch. Nothing here is named, offered or laid; no bar is moved or reworded; nothing is built; no word goes from me to any file's owner.
+
+### 48.1 What is carried (STATED)
+
+The lead's B6373 (3), from the first table's builder, by files and by the queue's print on 7 of 7 nights of the second form (seeds 11, 14, 16, 27,
+36, 82, 96 of seeds 1 to 96): where "pull in the pot" and "take the keys" fall on one puppet step, the puppet squeezes the run of two into the
+seconds of the last (src/scenes/sal/puppet/system.ts lines 738 and 739, actions.ts line 82: 1.8 s and 1.2 s into 1.2 s), so "take the keys" runs
+28 ticks; on the other 29 lost nights it runs 72. The short nights are a length set by the puppet, not a cut by what follows.
+Read by me, read-only, on 6a6963ec: system.ts 736 to 739 (`squeeze = runMostSeconds(seconds) / totalSeconds`; each action's ticks are its seconds
+times the squeeze) and actions.ts 82 (`runMostSeconds`: the seconds of the last of the run, "because the game's pace runs on from the last thing
+it asked and gives no more time for the ones before"). No line of the puppet is changed or asked to be changed by me.
+
+### 48.2 Today on the twelve nights, the rows' own print (MEASURED, today's join, rough, the b6290 files of 9:28 AM)
+
+| nights | "take the keys" | touch, let go from the action's first tick | grab, release mark | drawn keys moved; of them hold over 30 mm; furthest | riding | hold at the touch from where the keys lie | hold's largest step (row (d), bar 60 mm) | joint's largest step (row (h), bar 60 mm) |
+|---|---|---|---|---|---|---|---|---|
+| 3, 7, 12, 13, 21, 26, 28, 29 | 72 ticks | 28, 56 | 29, 58 | 7; 3; 38.4 to 39.0 mm | 29 of 29 | 36.9 to 42.7 mm | 86.5 to 109.0 mm, at ages 8, 16 or 44 | 154.6 to 218.5 mm |
+| 11, 14, 16, 27 | 28 ticks | 28, 56 | 11, 22 | 16; 16; 292.6 to 293.0 mm | 1 of 29 | 48.0 to 50.2 mm | 356.2, 385.1, 261.4, 297.1 mm, each on the action's FIRST tick | 466.1, 410.4, 375.9, 410.1 mm, at age 12, 12, 8, 8 |
+
+By these numbers against the bars, rows (c), (d) and (h) are RED on all twelve today. The test of (a) to (e) stops at (a) on the four short
+nights and at (c) on the eight, so its expect of (d) is not reached; row (h) has its own test, red on all twelve.
+
+### 48.3 The two ways, side by side, for nights 11, 14, 16, 27. Every forecast is RECKONED; nothing is run
+
+WAY 1 (section 46.5; mine by file): the part takes the touch and the let go from the action's own marks: keys.ts (line 28 and its readers) and
+lines 191, 192, 194 of src/scenes/sal/built/handsteps.ts; the marks from the move's first tick. The action stays 28 ticks.
+WAY 2 (the lead's B6373 (4); the puppet's file, not mine, on paper only): "take the keys" kept at its own 72 ticks on those nights, the squeeze
+not applied to it. No line of mine changes; the part's fixed 28 and 56 then stand 1 and 2 ticks before the marks at 29 and 58, as on the eight.
+
+| row, on nights 11, 14, 16, 27 | today (MEASURED) | WAY 1, forecast | WAY 2, forecast |
+|---|---|---|---|
+| (a) touch within 4 ticks of the grab mark, let go within 4 of the release mark | RED: 17 ticks after the grab mark, 34 after the release mark | green: touch 12 in (grab 11), let go 20 in (release 22) | green: touch 28 in (grab 29), let go 56 in (release 58), as the eight nights |
+| (b) the keys stand till the touch and ride from the touch to the let go | riding 1 of 29; the keys go alone 16 ticks | ride on every tick from 12 to 20; alone 0 | riding 29 of 29, as the eight; alone 0 |
+| (c) hold within 30 mm of the moving keys, and of where they lie at the touch | RED: 16 ticks over, furthest 292.6 to 293.0 mm; 48.0 to 50.2 mm at the touch | RED: 44 to 56 mm at the touch; 1 to 5 ticks over 30 mm, furthest 35 to 60 mm | RED: 36 to 44 mm at the touch; 3 ticks over 30 mm, furthest 38 to 40 mm, as the eight |
+| (d) hold's largest step, 60 mm | RED: 261.4 to 385.1 mm on the action's first tick | RED: the first tick's step stays (261 to 385 mm); inside the part 150 to 260 mm (3 whole steps in where it has 7) | RED: inside the part 85 to 110 mm as the eight; the first tick's step 200 to 400 mm (it stays, see below) |
+| (h) the elbow's joint's largest step, 60 mm | RED: 375.9 to 466.1 mm | RED: 380 to 520 mm (the body's row is still run in 28 ticks and the hand's way is shorter in time) | RED: 150 to 220 mm, as the eight (154.6 to 218.5): lower than today by 160 to 310 mm |
+| the hold's 385.1 mm step where the action begins (night 14; 356.2, 261.4, 297.1 on 11, 16, 27) | on the action's first tick | stays | stays: forecast 200 to 400 mm |
+| whose file | | mine (two of my eight files) | the puppet's |
+| the other lost nights | | no number changes (72-tick action: 28 and 56 as today) | no number changes |
+
+Why I forecast so:
+- The touch's distance. On the eight nights the hold is 36.9 to 42.7 mm from the keys at the touch; on the four it is 48.0 to 50.2 mm, with the
+  same keys' place (0.0, 744.0, -70.0). The part is the same; what differs at the part's age 28 is the body under it: on a short night the
+  action is on its last tick there. In WAY 2 the body at age 28 is where it is on the eight nights, so I forecast their range. In WAY 1 the body
+  is 12 ticks into a 28-tick action; where it leans then is UNKNOWN, so the range is wide.
+- Row (h). The part's own way is the same on all twelve today, and the joint steps 154.6 to 218.5 mm on the eight against 375.9 to 466.1 on the
+  four: the rest is the body's row run in 28 ticks where it has 72 (RECKONED). WAY 2 takes that away; WAY 1 does not.
+- The step where the action begins. On that tick the part's weight is 0 (keysPlanAt: no plan at age 0; the blend is 10 ticks long), so the
+  step is not the part's. By files, a candidate, not measured: "pull in the pot" before it runs 40 ticks of its 108, and the drawn row is left
+  where it stands when the next action begins. Neither way changes what comes before the action (WAY 2 as the lead words it keeps "take the keys"
+  at its length; "pull in the pot" stays squeezed), so I forecast the step stays in both. If both actions kept their lengths it might go: UNKNOWN.
+  Its cause is UNKNOWN; one read would say: the hold on the last tick of "pull in the pot" and the first of "take the keys", with the drawn
+  row's step on each (not run).
+
+What neither way mends: row (c)'s 30 mm at the touch (the lift after keysHandOver, section 47), row (d)'s 60 mm (the part on whole steps of four
+ticks, B6013 (3)) and row (h)'s 60 mm. Both ways turn row (a) and the keys going alone.
+UNKNOWN in WAY 2: what the game does in the 44 ticks more the run then takes (actions.ts 78 to 80 says the pace gives no more time), and
+whether anything cuts him before the grab mark, in which case the keys stay at the middle (keysend.ts, its head). UNKNOWN in WAY 1: the way
+home when another action is drawn under it; whether three whole steps in read as a reach at all (no look is claimed). Film, the browser files
+and seeds 36, 82, 96: NOT READ by me.
+
+By my rows alone, WAY 2 is forecast the better on rows (c), (d) inside the part and (h), and equal on row (a); it is not my file and I say
+nothing to its owner.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -3533,3 +3599,9 @@ so THE MOVE IS MADE AFTER keysHandOver; that it is the lift at man.ts 2387 is by
 PAPER, NEITHER BUILT: (i), the swivel cut where the wrist is at its stop, is forecast to leave row (i) RED on night 21 and row (h) over today's;
 (ii), the hand levelled by the lift's own points, moves the hold down on purpose (so "within 0.5 mm of today's" cannot be laid on it), is the
 only one that goes toward the 8 mm keys.ts asks, by a forecast 5 to 15 mm of 27, and not to 8 mm with skin over the felt. Next read named, not run.
+
+ADDED Dec 11 (section 48, B6373): THE SHORT NIGHTS (11, 14, 16, 27; "take the keys" 28 ticks by the puppet's squeeze, STATED): TWO WAYS SIDE BY
+SIDE ON PAPER, NOTHING BUILT. WAY 1 (mine: the touch and the let go from the action's marks, keys.ts and three lines of Sal's handsteps.ts) and
+WAY 2 (the puppet's: the action kept at its 72 ticks) both turn row (a) green and take away the 16 ticks the keys go alone; ROW (c) STAYS RED IN
+BOTH (44 to 56 mm and 36 to 44 mm at the touch), ROWS (d) AND (h) STAY RED IN BOTH; row (h) is forecast 380 to 520 mm in WAY 1 and 150 to 220 mm
+in WAY 2 (today 375.9 to 466.1); THE HOLD'S STEP WHERE THE ACTION BEGINS (261.4 to 385.1 mm) IS FORECAST TO STAY IN BOTH, its cause UNKNOWN.
