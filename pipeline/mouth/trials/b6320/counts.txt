@@ -1,0 +1,18 @@
+rough_tip | close | weight 0 | lower row px 0 | columns 0 | tallest column 0 | box None | of them in the sheet's crop 0 | px that differ plain to painted 14
+rough_tip | close | weight 0.5 | lower row px 158 | columns 99 | tallest column 3 | box (462, 502, 623, 519) | of them in the sheet's crop 158 | px that differ plain to painted 236
+rough_tip | close | weight 1 | lower row px 2453 | columns 224 | tallest column 16 | box (434, 492, 657, 519) | of them in the sheet's crop 2453 | px that differ plain to painted 2601
+rough_tip | seat | weight 0 | lower row px 0 | columns 0 | tallest column 0 | box None | of them in the sheet's crop 0 | px that differ plain to painted 7
+rough_tip | seat | weight 0.5 | lower row px 5 | columns 5 | tallest column 1 | box (527, 533, 546, 535) | of them in the sheet's crop 5 | px that differ plain to painted 14
+rough_tip | seat | weight 1 | lower row px 68 | columns 34 | tallest column 3 | box (525, 532, 558, 535) | of them in the sheet's crop 68 | px that differ plain to painted 101
+rough_make | close | weight 0 | lower row px 0 | columns 0 | tallest column 0 | box None | of them in the sheet's crop 0 | px that differ plain to painted 14
+rough_make | close | weight 0.5 | lower row px 368 | columns 155 | tallest column 4 | box (460, 500, 627, 519) | of them in the sheet's crop 368 | px that differ plain to painted 483
+rough_make | close | weight 1 | lower row px 3093 | columns 236 | tallest column 19 | box (429, 490, 664, 520) | of them in the sheet's crop 3093 | px that differ plain to painted 3250
+rough_make | seat | weight 0 | lower row px 0 | columns 0 | tallest column 0 | box None | of them in the sheet's crop 0 | px that differ plain to painted 7
+rough_make | seat | weight 0.5 | lower row px 10 | columns 10 | tallest column 1 | box (527, 533, 547, 535) | of them in the sheet's crop 10 | px that differ plain to painted 26
+rough_make | seat | weight 1 | lower row px 87 | columns 38 | tallest column 3 | box (522, 531, 559, 535) | of them in the sheet's crop 87 | px that differ plain to painted 119
+film_tip | close | weight 0 | lower row px 0 | columns 0 | tallest column 0 | box None | of them in the sheet's crop 0 | px that differ plain to painted 6
+film_tip | close | weight 0.5 | lower row px 932 | columns 209 | tallest column 10 | box (437, 502, 654, 527) | of them in the sheet's crop 932 | px that differ plain to painted 1343
+film_tip | close | weight 1 | lower row px 2807 | columns 242 | tallest column 20 | box (428, 496, 669, 528) | of them in the sheet's crop 2807 | px that differ plain to painted 3238
+film_tip | seat | weight 0 | lower row px 0 | columns 0 | tallest column 0 | box None | of them in the sheet's crop 0 | px that differ plain to painted 16
+film_tip | seat | weight 0.5 | lower row px 31 | columns 28 | tallest column 2 | box (525, 533, 558, 537) | of them in the sheet's crop 31 | px that differ plain to painted 66
+film_tip | seat | weight 1 | lower row px 83 | columns 40 | tallest column 3 | box (521, 532, 560, 537) | of them in the sheet's crop 83 | px that differ plain to painted 120
