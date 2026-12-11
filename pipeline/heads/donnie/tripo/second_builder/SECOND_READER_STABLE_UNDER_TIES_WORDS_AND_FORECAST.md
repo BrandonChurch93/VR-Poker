@@ -93,3 +93,32 @@ FORECAST, job 1264 (the film; 29,044 rows at 26,052 places, by job 1246):
    on /dev/shm.
 FORECAST, job 1265 (the rough): every printed line as job 1254's, to the unit (sixRows against the sent report 0; file
 order against shuffled: sixRows 18, placesWithTies 0; the table above); cost 600 to 720 s.
+
+## 8:05 AM MT, Dec 11: job 1264 READ: the standing film (876 s; disk 2,705 MB before and after)
+MEASURED from commit 4cb5cc221 with 0 files differing (reader_ties/second_reader_stable_under_ties_standing_film.job_1264.json;
+the job's log holds the tool's whole print). It judges nothing and calls nothing met.
+MISSES: none of the seven forecast lines missed. (Line 7's guess was wide: 500 to 1,500 s; it took 876 s.)
+THE FORECAST ON THE FILM (ecafd11e; 29,044 rows at 26,052 places), line by line:
+1. sixRows as in the file against the sent report: 0 values differ. HELD.
+2. placesWithTies, the file's order against shuffled (seed 1): 0 values differ. HELD: the rule is stable on both heads of
+   the standing pair under one shuffle. (One seed is one shuffle; it is not a proof for every order.)
+3. sixRows, the file's order against shuffled: 9 values differ (lids 5, ears 2, earHisLeft 2). HELD (at least 1): the sent
+   reader reads other numbers for ONE film when its rows stand in another order.
+4. No part where placesWithTies reads more over 1 mm or over 3 mm, or a greater greatest. HELD.
+5. lids over 1 mm 376 (sixRows 398); ears over 1 mm 1,710 (1,731), over 3 mm 142 (144). HELD, to the unit; the other parts
+   the same by both rules.
+6. More than 6 places taken at 0 of his points in every part. HELD.
+MEASURED, the standing film, as in the file, sixRows ; placesWithTies (his seen points to our triangles):
+| part | his points | over 1 mm | over 3 mm | greatest mm |
+|---|---|---|---|---|
+| brows | 13,245 | 4,965 ; 4,965 | 720 ; 720 | 5.15 ; 5.15 |
+| lids | 12,099 | 398 ; 376 | 0 ; 0 | 2.09 ; 2.09 |
+| nose | 9,203 | 0 ; 0 | 0 ; 0 | 0.91 ; 0.91 |
+| lips | 10,341 | 195 ; 195 | 0 ; 0 | 1.45 ; 1.45 |
+| chin | 7,235 | 0 ; 0 | 0 ; 0 | 0.55 ; 0.55 |
+| ears | 71,597 | 1,731 ; 1,710 | 144 ; 142 | 4.97 ; 4.97 |
+| earHisLeft | 35,992 | 803 ; 791 | 86 ; 84 | 4.11 ; 4.11 |
+| earHisRight | 35,605 | 928 ; 919 | 58 ; 58 | 4.97 ; 4.97 |
+| hairline | 92,324 | 471 ; 471 | 0 ; 0 | 2.59 ; 2.59 |
+No bar is reworded by this and no count already written is replaced: every bar and page so far was read by sixRows and
+stays so. Which rule a bar is read by is the lead's. Job 1265 (the rough's whole report) runs next.

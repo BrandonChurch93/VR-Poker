@@ -1282,3 +1282,24 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   141, ears 6,138 ; 5,782). COST MISSED: 663 s for the rough alone; I stopped the job in the film to keep B6233's order.
   The FILM is not read by it and no JSON stands (printed lines alone, reader_ties/). No bar reworded; no count replaced.
 - B6233 (4): the film brows' count by place waits until (1) to (3) are mailed.
+
+## 8:05 AM MT, Dec 11: after the mails of 7:21 to 7:48 AM: x5's rows (a) to (c) read; the film brows counted by place; the second reader on the film
+- ROUGH HAIRLINE, x5 (scratch /dev/shm/t/x5.rough.glb, a8b7eb27, in no commit, named and offered to no one). NOT MET by name.
+  Row (a), job 1257: the file's own bars 13,951 triangles, 7,765 points, 4 draws, none over; by part the hairline's values
+  differ; nose, lips, brows, chin none; 15 values of the lids and ears differ (the reader's ties: STATED, not counted).
+  Row (b), job 1258, the join's fit: 0 of 324 fit lines differ; 265 bytes differ; BOTH fitted roughs draw 5 against the bar
+  of 4 (the known red of Dec 10; my forecast "over no bar" MISSED). Job 1259, the gate on the join tree 0743e0b4: tsc 0; 46
+  of 49 rows as standing; 3 rows RED BY RECORD (they read the rough's sha256): my forecast "0 rows differ" MISSED. Job 1260:
+  BY VALUE those rows read as the standing fitted rough (dark line gl 72, ss 73 of 167 columns; the lips' 38 leaves the same
+  but the head's sha256). Row (c), job 1261 (unfitted; the neck step and the fit LEFT OUT): standing drawn twice 0 px; x5
+  against standing at rest: 26.3 gl 6,072 px, 895 over 8; ss 5,841, 912; 13.3 gl 11,885, 2,023; ss 11,643, 2,016; near-black
+  px in the box 38 to 87 more on x5 (4 reads). Whether a reader sees it at 1x: UNKNOWN. Rows (d), (e): NOT read; I told
+  the lead I do not spend their hours on x5 before he has row (c).
+- FILM BROWS (NOT MET by name; B6176 (4): no build, no third trial). The count by place (jobs 1262, 1263; tool
+  film_brow_a_factor_for_each_moved_place_against_b4s_counted_bars.py): base N at 0.9 held to 3.24 mm moves 95 places and is
+  red on bar 2 by one cell; with the ONE place 7013 (rows 7013, 8070, his left) at any factor from 0.9 to 0.1 no counted bar
+  is red: bar 3 cells 352, 60 against 357, 70 (N at 0.8: 356, 68). As float32, bars 5 and 7, px over 8: UNKNOWN. A count.
+- THE SECOND READER on the film: job 1264 (then 1265, the rough's whole report); words and forecast in
+  SECOND_READER_STABLE_UNDER_TIES_WORDS_AND_FORECAST.md; what they read is appended there.
+- STATED by my hand, counted by no tool: the rough's base-colour picture (the same bytes in x5 and standing) holds no
+  near-black texel; in my 2x crops the near-black px lie on the dark sides of the hair's spikes in both heads.
