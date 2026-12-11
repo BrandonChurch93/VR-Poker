@@ -5589,3 +5589,25 @@ A read on the scratch film calls nothing MET and places nothing. NECK STEP LEFT 
 - Which point it is, and whether it lies in the ears the sixth rule moved: UNKNOWN until read.
 - The words that part are the head's sha256 and the stills' sha256.
   (`rhf6/unit_by_value/chain3rj_records_scratch_beside_the_folders.json`)
+
+## The one number that parts at the widest speech: which point (3:27 AM MT Dec 11; a read, neck step left out; nothing MET)
+
+- MEASURED by `shape_normals_points_that_part_between_two_files.py` (committed 2fd730107 before the run), scratch
+  film a4ed93f6 beside the standing film ecafd11e, face widestSpeech (viseme_aa 1, jawOpen 0.749), over 10 degrees:
+  counted 2,555 beside 2,554; points the face moves 7,009 in both; of 15,756 points ONE parts: point 14707, at rest
+  116.339, 14.804, -126.729 mm, off 19.0079 degrees on the scratch film and 7.1584 on the standing film.
+- That point's own rest place, rest normal and place under the face are the same in both files (0.0 mm, 0.0 deg,
+  0.0 mm). The surface's own normal on it differs between the files by 46.8657 degrees at rest and 34.8588 under
+  the face, because its neighbour, point 14711, is moved.
+- Between the two files 20 points differ in rest place (greatest 0.9999 mm; box -104.979, -37.637, -141.931 to
+  121.233, 16.73, -117.531 mm) and 0 points differ in rest normal. Those 20 are all the scratch film changed; the
+  scratch commit dbbbfa6ae names them the film ears' sixth rule (STATED by that commit). Point 14707 lies inside
+  their box and touches one of them.
+- No row reads that leaf (said above). UNKNOWN: whether any drawer shows it at 1x; no still was drawn for it.
+  (`rhf6/unit_by_value/shape_normals_widestSpeech_points_that_part_a4ed93f6_beside_ecafd11e.json`)
+
+## Chain 5 on the standing rough in the private copy (job 1228, 3:18 to 3:26 AM MT Dec 11; neck step left out)
+
+- 465 s, exit 0; every step said exit 0; 40 stills in the view; the page tree differs 0. It writes stills alone
+  and no record, so no leaf is laid beside the folder's and no row count is taken after it.
+  (`rhf6/unit_by_value/chain5rj.steps.log`)

@@ -1,0 +1,71 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shape_normals_points_that_part_between_two_files.py",
+ "face": "widestSpeech",
+ "shapes": {
+  "viseme_aa": 1,
+  "jawOpen": 0.749
+ },
+ "overDeg": 10.0,
+ "a": {
+  "file": "rhf6.film.glb",
+  "sha256": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b7539",
+  "json": "/dev/shm/x/fold.rhf6/donnie-head.film.json",
+  "pointsTheFaceMoves": 7009,
+  "countedOver": 2555
+ },
+ "b": {
+  "file": "w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "json": "pipeline/heads/donnie/tripo/donnie-head.film.json",
+  "pointsTheFaceMoves": 7009,
+  "countedOver": 2554
+ },
+ "points": 15756,
+ "pointsWhoseRestPositionDiffers": 20,
+ "theirBoxMm": {
+  "min": [
+   -104.979,
+   -37.637,
+   -141.931
+  ],
+  "max": [
+   121.233,
+   16.73,
+   -117.531
+  ]
+ },
+ "greatestRestPositionDifferenceMm": 0.9999,
+ "pointsWhoseRestNormalDiffers": 0,
+ "theirBoxMmOfNormals": null,
+ "greatestRestNormalDifferenceDeg": 0.0,
+ "pointsWhosePlaceUnderTheFaceDiffers": 20,
+ "pointsThatPart": [
+  {
+   "point": 14707,
+   "restMmInA": [
+    116.339,
+    14.804,
+    -126.729
+   ],
+   "movedInA": true,
+   "movedInB": true,
+   "offDegInA": 19.0079,
+   "offDegInB": 7.1584,
+   "countedOverInA": true,
+   "countedOverInB": false,
+   "restPositionDiffersMm": 0.0,
+   "restNormalDiffersDeg": 0.0,
+   "placeUnderTheFaceDiffersMm": 0.0,
+   "surfacesOwnNormalAtRestDiffersDeg": 46.8657,
+   "surfacesOwnNormalUnderTheFaceDiffersDeg": 34.8588,
+   "skinTrianglesOnThePoint": [
+    11191,
+    11828,
+    11830
+   ],
+   "pointsOfThoseTrianglesWhoseRestPositionDiffers": [
+    14711
+   ]
+  }
+ ]
+}
