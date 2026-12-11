@@ -65,3 +65,9 @@ By B6569 (5) the trace draw before and after such a pass is therefore NOT MADE.
 
 - One read (the rough head's JSON part) was made by a python typed in the call, on no file, and its print was kept in no file. Its
   result is the row 1b above.
+
+## Dated line, Dec 11, 4:41 PM MT (clock read), by B6587 (a)
+
+- Set right: the grade's fragment stands at src/core/sampler.ts lines 75 to 107 (the line `gl_FragColor = vec4(toSrgb(...))` is line 106), not 77 to 108 as row 3 of the table has it. A miss: the numbers were written from an unnumbered print.
+- A miss named again (Report 405 (2)): the read of the rough head file's JSON part, on which row 1b rests, was a python typed in the call, on no file, and its print was kept in no file. What it printed: extensionsUsed KHR_materials_clearcoat alone; materials clay_head, clay_eye (clearcoat), clay_toothpick, each OPAQUE and one-sided; meshes eyeball_L, eyeball_R, toothpick, head, one primitive each.
+- The eye in every line of this paper that rests on it is made from setCamera's arguments, not read from the page.
