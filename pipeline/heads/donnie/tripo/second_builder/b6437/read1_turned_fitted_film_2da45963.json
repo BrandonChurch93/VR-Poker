@@ -1,0 +1,161 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/turned_under_the_lip_by_part.py",
+ "rowsBoxMm": [
+  -60,
+  60,
+  -180,
+  -75,
+  -40,
+  null
+ ],
+ "foldsBoxMm": [
+  -60,
+  60,
+  -155,
+  -125,
+  0,
+  40
+ ],
+ "joinsMouthBoxMm": [
+  -48.0,
+  -116.0,
+  -5.0,
+  48.0,
+  -66.0,
+  45.0
+ ],
+ "tiers": {
+  "film": {
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "rowsThatOwnTexels": 18675,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 93,
+      "areaAtRestMm2": 148.4
+     },
+     "theHeadsOwnLining": {
+      "triangles": 66,
+      "areaAtRestMm2": 109.9,
+      "insideTheJoinsMouthBox": 49
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 10,
+      "areaAtRestMm2": 18.2
+     },
+     "theRestOfTheSkin": {
+      "triangles": 17,
+      "areaAtRestMm2": 20.3,
+      "insideTheJoinsMouthBox": 6,
+      "boxAtRestMm": [
+       [
+        -36.9,
+        -119.2,
+        -15.8
+       ],
+       [
+        37.0,
+        -90.5,
+        23.9
+       ]
+      ],
+      "byHeightMm": {
+       "-120 to -110": 11,
+       "-100 to -90": 6
+      },
+      "behindTheHeadsOriginZUnder0": 11,
+      "rows": [
+       9821,
+       18647
+      ]
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 646,
+      "areaAtRestMm2": 2078.2
+     },
+     "theHeadsOwnLining": {
+      "triangles": 458,
+      "areaAtRestMm2": 1376.9,
+      "insideTheJoinsMouthBox": 244
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 87,
+      "areaAtRestMm2": 491.2
+     },
+     "theRestOfTheSkin": {
+      "triangles": 101,
+      "areaAtRestMm2": 210.1,
+      "insideTheJoinsMouthBox": 69,
+      "boxAtRestMm": [
+       [
+        -39.4,
+        -161.0,
+        -17.2
+       ],
+       [
+        43.2,
+        -85.0,
+        31.9
+       ]
+      ],
+      "byHeightMm": {
+       "-170 to -160": 1,
+       "-160 to -150": 1,
+       "-130 to -120": 6,
+       "-120 to -110": 25,
+       "-110 to -100": 1,
+       "-100 to -90": 54,
+       "-90 to -80": 13
+      },
+      "behindTheHeadsOriginZUnder0": 25,
+      "rows": [
+       1217,
+       18653
+      ]
+     }
+    }
+   }
+  }
+ },
+ "fitted": {
+  "standingFilm": {
+   "file": "w7.j3.n.film.glb",
+   "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "trianglesOfTheDrawHead": 22333,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 22,
+      "areaAtRestMm2": 32.0
+     },
+     "theHeadsSkinAsHandedToTheFit": {
+      "triangles": 19,
+      "areaAtRestMm2": 22.5,
+      "inTheFoldsBox": 10
+     },
+     "theFitsPiece": {
+      "triangles": 3,
+      "areaAtRestMm2": 9.5
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 229,
+      "areaAtRestMm2": 1802.8
+     },
+     "theHeadsSkinAsHandedToTheFit": {
+      "triangles": 154,
+      "areaAtRestMm2": 634.9,
+      "inTheFoldsBox": 87
+     },
+     "theFitsPiece": {
+      "triangles": 75,
+      "areaAtRestMm2": 1167.9
+     }
+    }
+   }
+  }
+ }
+}

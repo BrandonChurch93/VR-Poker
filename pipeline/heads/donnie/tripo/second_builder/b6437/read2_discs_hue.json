@@ -1,0 +1,118 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/discs_hue_by_the_rows_own_count.mjs",
+ "testSha256": "75a9d60f4a21205e123d6b1cce1fb54f4794c751c6c85da5b4d104ce663f5104",
+ "rowsLines": [
+  273,
+  307
+ ],
+ "f3IrisLab": [
+  24.345,
+  12.620000000000001,
+  6.5649999999999995
+ ],
+ "f3HueDeg": 27.483722563262013,
+ "files": {
+  "standingRough": {
+   "file": "/dev/shm/t/w7.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "balls": {
+    "eyeball_L": {
+     "pupil": 1,
+     "pupilsMostLuma": 0.10545672388799879,
+     "iris": 24,
+     "irisLab": [
+      50.80429923903,
+      11.973422650820076,
+      -7.787095760163831
+     ],
+     "irisNearestDeg": 10.529302074763239,
+     "sizeOfAAndB": 14.282916731295916,
+     "hueDeg": -33.03856913849003,
+     "hueDegFromF3s": 60.522291701752046
+    },
+    "eyeball_R": {
+     "pupil": 1,
+     "pupilsMostLuma": 0.10545672388799879,
+     "iris": 24,
+     "irisLab": [
+      50.80429923903,
+      11.973422650820076,
+      -7.787095760163831
+     ],
+     "irisNearestDeg": 10.545854831318081,
+     "sizeOfAAndB": 14.282916731295916,
+     "hueDeg": -33.03856913849003,
+     "hueDegFromF3s": 60.522291701752046
+    }
+   }
+  },
+  "olderRough": {
+   "file": "/dev/shm/o/rough.at_6b59d6648.glb",
+   "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "balls": {
+    "eyeball_L": {
+     "pupil": 1,
+     "pupilsMostLuma": 0.003216891737239643,
+     "iris": 12,
+     "irisLab": [
+      57.26874291990062,
+      22.812127226896074,
+      12.006115707791643
+     ],
+     "irisNearestDeg": 11.329301895910483,
+     "sizeOfAAndB": 25.778672638539295,
+     "hueDeg": 27.758015374411354,
+     "hueDegFromF3s": 0.27429281114934057
+    },
+    "eyeball_R": {
+     "pupil": 1,
+     "pupilsMostLuma": 0.003216891737239643,
+     "iris": 12,
+     "irisLab": [
+      57.26874291990062,
+      22.812127226896074,
+      12.006115707791643
+     ],
+     "irisNearestDeg": 11.34585447878908,
+     "sizeOfAAndB": 25.778672638539295,
+     "hueDeg": 27.758015374411354,
+     "hueDegFromF3s": 0.27429281114934057
+    }
+   }
+  },
+  "standingFilm": {
+   "file": "/dev/shm/t/w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "balls": {
+    "eyeball_L": {
+     "pupil": 25,
+     "pupilsMostLuma": 0.003216891737239643,
+     "iris": 24,
+     "irisLab": [
+      57.26874291990063,
+      22.812127226896017,
+      12.006115707791665
+     ],
+     "irisNearestDeg": 11.221079931302176,
+     "sizeOfAAndB": 25.778672638539256,
+     "hueDeg": 27.75801537441145,
+     "hueDegFromF3s": 0.2742928111494365
+    },
+    "eyeball_R": {
+     "pupil": 25,
+     "pupilsMostLuma": 0.003216891737239643,
+     "iris": 24,
+     "irisLab": [
+      57.26874291990063,
+      22.812127226896017,
+      12.006115707791665
+     ],
+     "irisNearestDeg": 11.380892708018159,
+     "sizeOfAAndB": 25.778672638539256,
+     "hueDeg": 27.75801537441145,
+     "hueDegFromF3s": 0.2742928111494365
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/discs_hue_by_the_rows_own_count.mjs",
+ "testSha256": "75a9d60f4a21205e123d6b1cce1fb54f4794c751c6c85da5b4d104ce663f5104",
+ "rowsLines": [
+  273,
+  307
+ ],
+ "f3IrisLab": [
+  24.345,
+  12.620000000000001,
+  6.5649999999999995
+ ],
+ "f3HueDeg": 27.483722563262013,
+ "files": {
+  "before": {
+   "file": "/dev/shm/o/r5/rough.at_7ac2eec4d.glb",
+   "sha256": "3fd6ca0ca6a35270327c1325b46aa15d3bb16a29c0a6a2068dde699d9a5b7ea3",
+   "balls": {
+    "eyeball_L": {
+     "pupil": 1,
+     "pupilsMostLuma": 0.003216891737239643,
+     "iris": 12,
+     "irisLab": [
+      57.26874291990062,
+      22.812127226896074,
+      12.006115707791643
+     ],
+     "irisNearestDeg": 11.329301895910483,
+     "sizeOfAAndB": 25.778672638539295,
+     "hueDeg": 27.758015374411354,
+     "hueDegFromF3s": 0.27429281114934057
+    },
+    "eyeball_R": {
+     "pupil": 1,
+     "pupilsMostLuma": 0.003216891737239643,
+     "iris": 12,
+     "irisLab": [
+      57.26874291990062,
+      22.812127226896074,
+      12.006115707791643
+     ],
+     "irisNearestDeg": 11.34585447878908,
+     "sizeOfAAndB": 25.778672638539295,
+     "hueDeg": 27.758015374411354,
+     "hueDegFromF3s": 0.27429281114934057
+    }
+   }
+  },
+  "at": {
+   "file": "/dev/shm/o/r5/rough.at_08250668e.glb",
+   "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
+   "balls": {
+    "eyeball_L": {
+     "pupil": 1,
+     "pupilsMostLuma": 0.10545672388799879,
+     "iris": 24,
+     "irisLab": [
+      50.80429923903,
+      11.973422650820076,
+      -7.787095760163831
+     ],
+     "irisNearestDeg": 10.529302074763239,
+     "sizeOfAAndB": 14.282916731295916,
+     "hueDeg": -33.03856913849003,
+     "hueDegFromF3s": 60.522291701752046
+    },
+    "eyeball_R": {
+     "pupil": 1,
+     "pupilsMostLuma": 0.10545672388799879,
+     "iris": 24,
+     "irisLab": [
+      50.80429923903,
+      11.973422650820076,
+      -7.787095760163831
+     ],
+     "irisNearestDeg": 10.545854831318081,
+     "sizeOfAAndB": 14.282916731295916,
+     "hueDeg": -33.03856913849003,
+     "hueDegFromF3s": 60.522291701752046
+    }
+   }
+  }
+ }
+}

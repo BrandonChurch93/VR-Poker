@@ -1458,3 +1458,67 @@ the lead's word. FORECAST, written before any run, each less sure:
 
 A forecast missed is mailed as a miss. The normals road stays
 closed whatever line 1 reads; no row moves on a forecast.
+
+### B6437 (3): the five reads, run in the order pushed (12:48 PM MT)
+
+Read 1, RUN, no browser (record b6437/read1_turned_fitted_film_
+2da45963.json). MEASURED on the standing film's fitted file
+2da45963: at the widest speech face 229 turned = 154 the head's
+skin as handed to the fit (87 of them the fold) + 75 the fit's
+piece. At jawOpen 0.678 alone 22 = 19 (fold 10) + 3.
+FORECAST MISSED: I wrote 248 (236 to 260) and the fit's piece 94
+(86 to 102). The head's skin 154 and jawOpen's 22 = 19 + 3 held.
+A read on a fitted file calls nothing MET.
+
+Read 2, RUN, no browser (reader discs_hue_by_the_rows_own_count.mjs
+fe2016aa0, committed before its run; records b6437/read2_*.json).
+MEASURED, the iris's hue from F3's, both balls alike:
+  standing rough 0ede6f9a   60.5 degrees (iris 24 points)
+  older rough 205d9630       0.3 degrees (iris 12 points)
+  standing film ecafd11e     0.3 degrees
+FORECAST MISSED: I wrote that 205d9630 reads over 5. It reads 0.3.
+Which step, by git history of the rough file, read only: commit
+08250668e (first builder, Dec 8, 5:46 AM by its stamp, B3247 (3),
+B3263 (3)) "the ball's paint of trial w4mB on n3.rough lands as
+the working rough eyes". MEASURED by the same reader: the file
+before it (7ac2eec4d, 3fd6ca0c) 0.3 degrees, the file at it
+(dcc8dfe6) 60.5. Its own message says: "the iris's hue on the
+file: 60.52 degrees from F3's on both balls; bar 5: RED on this
+file (n3.rough: met)" (STATED by the first builder).
+So the rough discs' hue is a later step's, landed red and said so.
+Nothing is repainted (B6411: change no paint).
+
+### B6437 (2): the laugh's hold, weight by weight. FORECAST, before any run (12:48 PM MT)
+
+The tip: the join's branch agent/whole-game-upper stands at
+0743e0b4e (MEASURED by git ls-remote, 12:47 PM), the tree /tmp/w/j3.
+By file (src/faces/live.ts, LAUGH_MIX_BY_MAN.Donnie.hold, read not
+changed) the weights not 0 are 13 names:
+  jawOpen 0.60
+  mouthSmileLeft, mouthSmileRight 0.75
+  cheekSquintLeft, cheekSquintRight 0.50
+  mouthLowerDownLeft, mouthLowerDownRight 0.40
+  mouthUpperUpLeft, mouthUpperUpRight 0.22
+  browOuterUpLeft 0.34, browOuterUpRight 0.38, browInnerUp 0.36
+(eyeBlink, eyeSquint, noseSneer stand in the list at 0.)
+Read: the first builder's reader, unchanged, lips_gap_by_parts.py,
+on the standing head files AS THEY ARE, NOT FITTED (no step of the
+join's fit, so no neck step and no mouth's piece): film ecafd11e,
+rough 0ede6f9a. By points of the skin, no draw. Each weight alone
+(left and right of a pair as one face, and each name singly), the
+whole hold, and the hold with jawOpen left out.
+Forecast, the middle 16 mm, the gap's change from rest, each tier:
+  jawOpen 0.60 alone            10 to 17 mm, the most of any
+  mouthLowerDown pair 0.40       2 to 6 mm
+  mouthUpperUp pair 0.22         0.5 to 2 mm
+  mouthSmile pair 0.75           between -1.5 and +1.5 mm
+  cheekSquint pair 0.50          under 0.5 mm either way
+  the three brow weights         under 0.05 mm
+  the whole hold                 14 to 24 mm
+  jawOpen alone is over two thirds of the whole hold's change.
+From: the reader's own picking rule (the lower lip is the skin
+jawOpen at 1 lowers 15 mm or more); the first builder's record on
+0ede6f9a and the older film c79d6710 (rest gap 1.6 and 2.17 mm).
+Tells: whether the gap of the lips at the hold is the list's
+weights on the head's own shapes. It does not read the mouth's
+piece: an unfitted file has none. Nothing is tried on the gap.
