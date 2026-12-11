@@ -1,0 +1,10 @@
+line8_decimal.print -- the read of line8_decimal_words.txt by line8_decimal_read.py (blob f8d1b07d3749c583b45280b4d25034352bb7bba0), on the lead's B6128 (3) of 2:44 AM MT; run 2:44:32 AM MT Dec 11 by /root/vince_head_second; before: root 1657 MB, /dev/shm 3825 MB, memory available 7018 MB; nothing of mine runs beside it; no line is cut.
+line8_decimal_read.py | carried whole: /tmp/vh/excess/line8_by_shape.py blob 1a061b3cba01512db40f7d5c5d19113422f3d150 with the word film; it printed 90 lines, of which its first two, whole:
+   | film (public/assets/men/vince-head.film.glb): 28273 points, 16050 of them skin; the line 198 places, 160 of them of the lower lip; the still: 22 shapes with a weight
+   |   THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (81, 16.7, 60, 25, 66.4), this tool (81, 16.7, 60, 25, 66.4): EQUAL
+== AS PLACED (the clone's film, blob 4bcaaff2541e780a61e9c549424e8c0e0a355568): row B by the port (points, median, over 10, over 20, greatest): (81, 16.7, 60, 25, 66.4) | the greatest to four decimals: 66.3806 degrees, at band point 5982 | the next two: 29.0411, 28.6347 | over 75.0: False
+   mouthStretchLeft read out of the made film: 28273 points; points whose move is not the port's own as placed: 98; their greatest change in y: 0.9568 mm down
+   mouthStretchRight read out of the made film: 28273 points; points whose move is not the port's own as placed: 98; their greatest change in y: 0.9568 mm down
+== WITH THE MADE MOVES (/dev/shm/fold2/vince-head.film.glb, 9989532 B, sha256 cc1d3530695b0350ff6a80c26bc6551f751c939b619e5f360a09f400dd265c1b): row B by the port (points, median, over 10, over 20, greatest): (81, 16.5, 60, 25, 75.0) | the greatest to four decimals: 74.9692 degrees, at band point 5982 | the next two: 29.0411, 28.6347 | over 75.0: False
+== this process's peak: 125 MB | 1.2 s | no file written
+exit 0 | after: root 1657 MB, /dev/shm 3825 MB, memory available 7009 MB, end 2:44:33 AM
