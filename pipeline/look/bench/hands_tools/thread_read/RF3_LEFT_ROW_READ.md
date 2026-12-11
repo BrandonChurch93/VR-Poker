@@ -700,3 +700,29 @@ So section 28's way is withdrawn by its own read: a dark that ends 10 to 14 px s
 kept 26 px from the edge is no dark at the first row. I have NO way to name, in the ride or in the dark's reach, that I can forecast
 under 1 step on film right by the tool as it stands: any fed change at the first row that moves the lay 0.015 px crosses the line
 there. UNKNOWN: whether some other form of the dark moves the lay less than that. I call the tool neither wrong nor right.
+
+## 31. The film left row's line with no number on the second draw: which px the row's tool drops, 01:40 MT (row_line.py, print t_row_line.txt; paper, no draw)
+
+The control first: row_line.py runs cloth_rows.py's own lines from its own file (untouched) and prints the tool's number for each
+line: 0.980, 0.787, 0.693, 0.665, no number, 0.758, 0.813, 0.887, 0.951, 1.064 against the tool's print 0.787, 0.693, 0.665, no
+number, 0.758, 0.813, 0.887, 0.951 for lines 20 to 27: 8 of 8 to the digit.
+The tool's rule, STATED by its file (cloth_rows.py line 46 and line 56): a px is THREAD when its red less blue is at or over the
+half way between the box's cloth and the box's thread; a 1 px line reads a number, the mean of its cloth px over the box's cloth,
+only when its cloth is 1 in 10 of its px or more. The run's tool (cr_sum.py) steps from the lowest line while the next line reads
+under 0.95; a line with no number stops it.
+MEASURED, film left, the line 23 px in from the seen edge (the first row's own line):
+| still | the line's px | THREAD by the cut | cloth kept | the rule needs | the tool prints |
+|---|---|---|---|---|---|
+| second draw, fed | 64 | 62 | 2 | 6.4 | no number |
+| second draw, as it stands | 64 | 43 | 21 | 6.4 | 1.260 |
+| first draw, fed | 60 | 53 | 7 | 6.0 | 0.753 |
+The cut in red less blue: fed 4.5 (the box's cloth -15.0, its thread 24.0), as it stands 3.2 (-18.0 and 24.5). On the second
+draw's fed still the line's lowest px reads 4.0 and its median 16.0: 62 of 64 px lie at or over the cut, the 2 kept lie 0.5 under
+it. Beside it, in no bar: those 2 px read 0.900 of the box's cloth, the line's thread px 1.079, all its px 1.074.
+So what the tool drops is the whole line but 2 px, as thread; with under 6.4 cloth px it prints no number, and the run, counted from
+its lowest line (22 px in, 0.665) outward, stops there: lines 20, 21, 22 = 3 px. The lines 24, 25, 26 beyond it read 0.758, 0.813,
+0.887, under 0.95, and are not reached. STATED: were the line 23 counted with its neighbours, the run would be 20 to 26, 7 px,
+0.031 W; that is no reading of the bar.
+The first draw's margin, MEASURED: 7 cloth px against 6.0 needed, 1 px over; its thread's share 0.88 against the rule's 0.90. The
+other first rows' shares at the row's own line, fed: film right 0.84 (second draw) and 0.80 (first); rough 0.61 to 0.68.
+I call the tool neither wrong nor right.
