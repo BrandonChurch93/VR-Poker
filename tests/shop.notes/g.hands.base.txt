@@ -1,0 +1,969 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/VR-Poker[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.tier-switch.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 4836[2mms[22m[39m
+     [33m[2m✓[22m[39m completes 4 consecutive film -> rough -> film -> rough cycles (200 ticks/cycle) with 100% GPU/skeleton disposal, scene detachment, idempotent double-dispose, and zero-alloc post-dispose draw() [33m 3957[2mms[22m[39m
+     [33m[2m✓[22m[39m matches wrist, pinch midpoint, watch face, and held-item attach transforms identically across film and rough tiers [33m 420[2mms[22m[39m
+     [33m[2m✓[22m[39m preserves held-item attach transforms, wrist, pinch midpoint, and watch face bit-for-bit across mid-grab film <-> rough tier switches [33m 441[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-reach-two.test.ts[2m > [22m[2mthe player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295)[2m > [22m[2ma far place (the lead's B1455, 2): a stack and the keys sent by the last stroke to places across the felt lie within 10 mm of the place, the stack still a stack lying flat, no step of the stroke over 55 mm and no other step over 36.67 mm
+[22m[39ma far place, MEASURED: 11 rows, the farthest from the table's answer 0.0 mm (an answer 116.0 mm from the asked place at the most), the stroke's largest step 0.00 mm, no other step over 36.67 mm
+
+[90mstdout[2m | tests/hands.mouse-reach-two.test.ts[2m > [22m[2mthe player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295)[2m > [22m[2ma carry across the other hand (the lead's B1382, 7): a stack and the keys carried by the left hand to a place on the right hand's side, held there, let go and the hand back: no wrist steps over 36.67 mm in any tick
+[22m[39ma carry across the other hand, MEASURED: 10 rows, no wrist step over 36.67 mm, a stack and the keys sent to (0.44, 0) lie 0.0 mm from the table's answer at the most (an answer 197.0 mm from the asked place at the most); an empty wrist stood as high as 0.8749 m, the wrists came as near as 0.2000 m and the right hand ended 0.5 mm from where it stood at the most; NOT HELD, at his own glass's place (0.2, 0.3): the wrists came as near as 0.2000 m, the right hand ended 0.5 mm from where it stood, and his glass, no hand closed on it, moved 0.0 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.playthrough.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 67710[2mms[22m[39m
+     [33m[2m✓[22m[39m drives createEngine/makeSystems through 3 consecutive hands via mouseHands with all poker actions, house card, watch tap, fast chip toss, zero stuck grabs, and zero felt/rail clipping [33m 20693[2mms[22m[39m
+     [33m[2m✓[22m[39m registers 100% of desktop Space and KeyK knocks regardless of pointer aim (across table, corners, rails) with zero clipping [33m 1073[2mms[22m[39m
+     [33m[2m✓[22m[39m drives createEngine/makeSystems through 2 consecutive hands via WebXR trackedHand (25-joint arrays), including house_card tap, wrist watch tap, zero stuck grabs, and zero clipping [33m 10735[2mms[22m[39m
+     [33m[2m✓[22m[39m stakes the car keys by mouse hands, with either hand: with Sal's offer standing, the keys taken up and laid past the line are stake_keys, once, and the game takes them [33m 2415[2mms[22m[39m
+     [33m[2m✓[22m[39m handles clean nightOver via watch.leave hold (KeyL) and resets cleanly on a new night [33m 355[2mms[22m[39m
+     [33m[2m✓[22m[39m produces bit-exact identical poses, game events, moves, presses, and final table state across two independent 3-hand mouseHands playthroughs [33m 32432[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-reach-two.test.ts[2m > [22m[2mthe player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295)[2m > [22m[2ma card's take-back (the lead's B1382, 8; B1347, 1): a card of his fan stroked to a place past the bound and pressed again inside game.commitSeconds comes back to a hand that waits inside the bound; the game has not taken it, and no wrist goes past the bound
+[22m[39ma card's take-back, MEASURED on this tree's table: 3 rows, 2 back in a hand, 1 of them from within the reach of the hand that holds the fan, 1 asked back of the table and ended short in no hand
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.resilience.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1794[2mms[22m[39m
+     [33m[2m✓[22m[39m handles NaN/Infinity WebXR joint poses, missing/partial joint maps, and malformed XR frames cleanly with exact recovery [33m 727[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps buildHands / drawHands and clay-pose (film & rough GLB rigs) 100% finite under corrupt poses and recovers with exact 0.00 mm tip accuracy [33m 874[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-freeplace.test.ts[2m > [22m[2ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22m[2mthe hand asks the table's free place at release and lays the thing there: it lies within 1 mm of the answer, 5 mm or more clear of what stands, and no standing thing moves
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stack.You.14 in the left hand, laid at (0.2, 0.3) by glass.You: the table's rule that sent it on by a way: none
+stack.You.14 in the left hand, laid at (0.2, 0.3) by glass.You (the table's own call): laid, the hand asked 1 times, the last 0.0 mm from the pointer's place, answered (0.1754, 0.2270), 77.00 mm from the asked place; first still at (0.1754, 0.7430, 0.2270), 0.00 mm from the answer, 48.29 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind glass.You, 48.29 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+keys in the left hand, laid at (0.2, 0.3) by glass.You: the table's rule that sent it on by a way: none
+keys in the left hand, laid at (0.2, 0.3) by glass.You (the table's own call): laid, the hand asked 1 times, the last 0.0 mm from the pointer's place, answered (0.1590, 0.2771), 47.00 mm from the asked place; first still at (0.1590, 0.7440, 0.2771), 0.00 mm from the answer, 10.02 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind glass.You, 10.02 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+stack.You.14 in the left hand, laid at (0.3, 0.2) by whiskey_bottle: the table's rule that sent it on by a way: none
+stack.You.14 in the left hand, laid at (0.3, 0.2) by whiskey_bottle (the table's own call): laid, the hand asked 1 times, the last 0.0 mm from the pointer's place, answered (0.2164, 0.2242), 87.00 mm from the asked place; first still at (0.2164, 0.7430, 0.2242), 0.00 mm from the answer, 35.56 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind glass.You, 35.56 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+keys in the left hand, laid at (0.3, 0.2) by whiskey_bottle: the table's rule that sent it on by a way: none
+keys in the left hand, laid at (0.3, 0.2) by whiskey_bottle (the table's own call): sent by the stroke, the pointer's place named bare, the hand asked 0 times, the table asked by the bench at the place named 0.0 mm from the pointer's place, answered (0.2297, 0.2231), 74.00 mm from the asked place; first still at (0.2297, 0.7440, 0.2231), 0.00 mm from the answer, 10.21 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind whiskey_bottle, 10.21 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+keys in the left hand, sent to (0, -0.15): the table's rule that sent it on by a way: the game refused it past the player's line
+keys in the left hand, sent to (0, -0.15) (the table's own call): sent by the stroke, the pointer's place named bare, the hand asked 0 times, the table asked by the bench at the place named 0.0 mm from the pointer's place, answered (0.0000, -0.1500), 0.00 mm from the asked place; first still at (0.0000, 0.7440, -0.1500), 0.00 mm from the answer, 233.59 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind stack.Sal.14, 48.72 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+keys in the left hand, sent to (0.44, 0): the table's rule that sent it on by a way: the game refused it past the player's line
+keys in the left hand, sent to (0.44, 0) (the table's own call): sent by the stroke, the pointer's place named bare, the hand asked 0 times, the table asked by the bench at the place named 0.0 mm from the pointer's place, answered (0.3111, -0.1139), 172.00 mm from the asked place; first still at (0.3111, 0.7440, -0.1139), 0.00 mm from the answer, 7.64 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind glass.Donnie, 7.64 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+stack.You.14 in the left hand, sent to (0.44, 0): the table's rule that sent it on by a way: none
+stack.You.14 in the left hand, sent to (0.44, 0) (the table's own call): sent by the stroke, the pointer's place named bare, the hand asked 0 times, the table asked by the bench at the place named 0.0 mm from the pointer's place, answered (0.2650, 0.0905), 197.00 mm from the asked place; first still at (0.2650, 0.7430, 0.0905), 0.00 mm from the answer, 48.00 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind stack.Donnie.0, 47.74 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+
+[90mstdout[2m | tests/hands.mouse-freeplace.test.ts[2m > [22m[2ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22m[2ma glass let go over his row is laid outside it, and the fan then lies in its row 0.0 mm from its place (the lead's B1603, 4)
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+his glass (stood at (0.2380, 0.3280)) held at (0.0000, 0.8125, 0.4180) and let go over the middle of his row (0, 0.418) (the table's own call: asked at (0.0000, 0.4180), answered (0.1501, 0.3224), the answer's outline 12.12 mm from the row's outline): first stood still at (0.1501, 0.7825, 0.3224) 29 ticks after the button's up; 300 ticks after it lies at (0.1501, 0.7825, 0.3224), its outline 12.12 mm from the row's outline (x -0.1797 to 0.1797, z 0.3735 to 0.4625; under 0 is inside it); his cards dealt after: 5 in his row, from the fan's place 0.00, 0.00, 0.00, 0.00, 0.00 mm, the glass moved by the deal 0.000 mm; the fan taken up (in the hands: , fan.You) and let go at rest: 5 in his row, from the fan's place 0.00, 0.00, 0.00, 0.00, 0.00 mm, the glass moved 0.000 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.knock-or-take.test.ts [2m([22m[2m51 tests[22m[2m)[22m[33m 96824[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist brought down on the felt beside the player's glass knocks and takes nothing, however the fist is made [33m 644[2mms[22m[39m
+     [33m[2m✓[22m[39m a hand that closes on the glass from over the same spots takes it, stopped or still arriving [33m 467[2mms[22m[39m
+     [33m[2m✓[22m[39m beside the player's cards, the house card and his roll: the fist knocks, the hand that closes on the thing takes it [33m 1240[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: left box, the near half [33m 3501[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: left box, the far half [33m 3598[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: right box, the near half [33m 3031[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: right box, the far half [33m 3090[2mms[22m[39m
+     [33m[2m✓[22m[39m a reach at the knock's speed for a stack of his, his cards, the house card, his roll and his glass sends no knock move [33m 327[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the near half [33m 2939[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes and stays down sends none, at every spot: left box, the near half [33m 2222[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the far half [33m 1995[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes and stays down sends none, at every spot: left box, the far half [33m 2225[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the near half [33m 1764[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes and stays down sends none, at every spot: right box, the near half [33m 2133[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the far half [33m 1708[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes and stays down sends none, at every spot: right box, the far half [33m 2138[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the near half [33m 2574[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist that strikes and stays down sends none, at every spot: left box, the near half [33m 3038[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the far half [33m 2757[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist that strikes and stays down sends none, at every spot: left box, the far half [33m 3095[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the near half [33m 2599[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist that strikes and stays down sends none, at every spot: right box, the near half [33m 3042[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the far half [33m 2714[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist that strikes and stays down sends none, at every spot: right box, the far half [33m 3043[2mms[22m[39m
+     [33m[2m✓[22m[39m the move follows the lift: a hand down longer comes later, and a lift later than the time sends none [33m 4947[2mms[22m[39m
+     [33m[2m✓[22m[39m a hand lowered through the table to the lap sends none, open or fist; one that dips under the felt and comes back above it sends one [33m 475[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: left box, the near half [33m 3750[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: left box, the far half [33m 4059[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: right box, the near half [33m 3557[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: right box, the far half [33m 3711[2mms[22m[39m
+       [33m[2m✓[22m[39m a fist that raps a card and stays down, or lifts late, sends none [33m 590[2mms[22m[39m
+       [33m[2m✓[22m[39m a card that moves more than 2 mm under the fist between the strike and the lift: none; 1 mm: one [33m 573[2mms[22m[39m
+     [33m[2m✓[22m[39m a touch on a card of his, or a slide of it past the line, sends no knock move, the hand landing on the card or on the felt beside it [33m 4433[2mms[22m[39m
+     [33m[2m✓[22m[39m while a check would be legal, names the hand for one tick, on the lift, and sends no move: every spot of the left box that lands on a card of his [33m 2848[2mms[22m[39m
+     [33m[2m✓[22m[39m while a check would be legal, names the hand for one tick, on the lift, and sends no move: every spot of the right box that lands on a card of his [33m 2742[2mms[22m[39m
+     [33m[2m✓[22m[39m raises nothing while no check is legal: a bet to answer, another man's turn, no turn at all [33m 4079[2mms[22m[39m
+     [33m[2m✓[22m[39m a touch (the hand set down on a card for 6 ticks and lifted) is the same movement: named once while a check is legal, never while it is not; a slide past the line is never named [33m 1822[2mms[22m[39m
+     [33m[2m✓[22m[39m a hand that stays down on his cards, comes up late or closes there is not named; a fist's rap there still sends its one move and is not named [33m 1441[2mms[22m[39m
+     [33m[2m✓[22m[39m a tap that lands on bare felt beside his cards with a fingertip on one sends no move, and is named once while a check is legal and never while it is not [33m 797[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.gestures.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2383[2mms[22m[39m
+     [33m[2m✓[22m[39m detects glance angle and distance thresholds accurately for watch.up [33m 1005[2mms[22m[39m
+     [33m[2m✓[22m[39m produces bit-exact identical world.hands, world.things, moves, and presses across two independent full gesture runs [33m 620[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-freeplace.test.ts[2m > [22m[2ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22m[2mthe take of each of his own things moves no other thing on the table over 5 mm
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+ranking_card taken by the left hand (the left hand first): the most another thing moved 0.00 mm (none)
+house_card taken by the right hand (the left hand first): the most another thing moved 0.00 mm (none)
+keys taken by the left hand (the left hand first): the most another thing moved 0.00 mm (none)
+roll.You.0 taken by the left hand (the left hand first): the most another thing moved 0.00 mm (none)
+glass.You taken by the right hand (the left hand first): the most another thing moved 0.00 mm (none)
+stack.You.14 taken by the left hand (the left hand first): the most another thing moved 0.00 mm (none)
+
+[90mstdout[2m | tests/hands.fuzz.test.ts[2m > [22m[2m500-tick multi-source fuzz stream[2m > [22m[2mseed 1492, the idle hover off: every part of both hands as drawn clears the felt and the rail on all 500 ticks
+[22m[39m[fuzz] seed 1492, idle hover off: least clearance -0.000 mm (tip[1], right, tick 150, felt); thumb round a thing on 1 hand-ticks
+
+[90mstdout[2m | tests/hands.fuzz.test.ts[2m > [22m[2m500-tick multi-source fuzz stream[2m > [22m[2mseed 1492, the idle hover on: every part of both hands as drawn clears the felt and the rail on all 500 ticks
+[22m[39m[fuzz] seed 1492, idle hover on: least clearance -0.000 mm (tip[1], right, tick 150, felt); thumb round a thing on 1 hand-ticks
+
+[90mstdout[2m | tests/hands.fuzz.test.ts[2m > [22m[2m500-tick multi-source fuzz stream[2m > [22m[2mseed 1501, the idle hover off: every part of both hands as drawn clears the felt and the rail on all 500 ticks
+[22m[39m[fuzz] seed 1501, idle hover off: least clearance -0.000 mm (tip[2], left, tick 365, felt); thumb round a thing on 41 hand-ticks
+
+[90mstdout[2m | tests/hands.fuzz.test.ts[2m > [22m[2m500-tick multi-source fuzz stream[2m > [22m[2mseed 1501, the idle hover on: every part of both hands as drawn clears the felt and the rail on all 500 ticks
+[22m[39m[fuzz] seed 1501, idle hover on: least clearance -0.000 mm (tip[2], left, tick 365, felt); thumb round a thing on 62 hand-ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.fuzz.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 7018[2mms[22m[39m
+     [33m[2m✓[22m[39m survives 500 fuzzed ticks across all 4 sources with zero exceptions, zero NaNs, strict felt/rail clearance, and zero stuck props on tracking loss [33m 2269[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 1492, the idle hover off: every part of both hands as drawn clears the felt and the rail on all 500 ticks [33m 583[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 1492, the idle hover on: every part of both hands as drawn clears the felt and the rail on all 500 ticks [33m 572[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 1501, the idle hover off: every part of both hands as drawn clears the felt and the rail on all 500 ticks [33m 579[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 1501, the idle hover on: every part of both hands as drawn clears the felt and the rail on all 500 ticks [33m 725[2mms[22m[39m
+     [33m[2m✓[22m[39m produces bit-exact identical world.hands and world.things across two independent 500-tick fuzz runs [33m 1140[2mms[22m[39m
+     [33m[2m✓[22m[39m completes 25 buildHands -> draw -> dispose cycles with zero GPU resource leaks and finite transforms [33m 987[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-freeplace.test.ts[2m > [22m[2ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22m[2ma thing let go over a place just past the bound, where the table's answer is past the bound too: the hand asks once, names the answer, and the thing lies within 10 mm of the place the table's let-go takes
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stack.You.14 in the left hand, let go at (-0.1, 0.04): the hand asked the table 1 times, 1 of them on the tick of the button's up; it named (-0.1000, 0.0400), 0.0 mm from the pointer's place; the table's let-go takes (-0.1000, 0.0400); it lies (-0.1000, 0.0400), 0.00 mm from that place and 0.0 mm from the pointer's; the largest step of a wrist 36.67 mm; his glass moved 0.00 mm
+stack.You.14 in the left hand, let go at (-0.1, 0.04): the table told the hand (-0.1000, 0.0400), 0.0 mm from the pointer's place; read as a stroke to the place told (the place named); the farthest a wrist stood from its shoulder 0.7100 m
+keys in the left hand, let go at (-0.1, 0.07): the hand asked the table 1 times, 1 of them on the tick of the button's up; it named (-0.1247, 0.0660), 25.0 mm from the pointer's place; the table's let-go takes (-0.1247, 0.0660); it lies (-0.1247, 0.0660), 0.00 mm from that place and 25.0 mm from the pointer's; the largest step of a wrist 36.67 mm; his glass moved 0.00 mm
+keys in the left hand, let go at (-0.1, 0.07): the table told the hand (-0.1247, 0.0660), 25.0 mm from the pointer's place; read as a stroke to the place told (the place named); the farthest a wrist stood from its shoulder 0.6966 m
+stack.You.14 in the left hand, let go at (-0.4, 0.06): the hand asked the table 1 times, 1 of them on the tick of the button's up; it named no place; the table's let-go takes (-0.2435, 0.0730); it lies (-0.2435, 0.0730), 0.00 mm from that place and 157.0 mm from the pointer's; the largest step of a wrist 36.67 mm; his glass moved 0.00 mm
+stack.You.14 in the left hand, let go at (-0.4, 0.06): the table told the hand (-0.2435, 0.0730), 157.0 mm from the pointer's place; read as a laying at the place told (no place named); the farthest a wrist stood from its shoulder 0.6884 m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-freeplace.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 36109[2mms[22m[39m
+     [33m[2m✓[22m[39m the hand asks the table's free place at release and lays the thing there: it lies within 1 mm of the answer, 5 mm or more clear of what stands, and no standing thing moves [33m 15392[2mms[22m[39m
+     [33m[2m✓[22m[39m a glass let go over his row is laid outside it, and the fan then lies in its row 0.0 mm from its place (the lead's B1603, 4) [33m 4810[2mms[22m[39m
+     [33m[2m✓[22m[39m the take of each of his own things moves no other thing on the table over 5 mm [33m 10276[2mms[22m[39m
+     [33m[2m✓[22m[39m a thing let go over a place just past the bound, where the table's answer is past the bound too: the hand asks once, names the answer, and the thing lies within 10 mm of the place the table's let-go takes [33m 5628[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.twohand.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 4071[2mms[22m[39m
+     [33m[2m✓[22m[39m grants at most one owner when both hands pinch the exact same chip stack, fan, house card, or loose card on the same tick [33m 878[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps left hand holding the card fan undisturbed while right hand grabs/tosses chips, knocks felt, and taps the wrist watch (held fan and empty left) [33m 1277[2mms[22m[39m
+     [33m[2m✓[22m[39m completes rapid left <-> right chip-stack handoffs over 120 ticks with zero NaN, zero clipping, zero false knocks, and bit-exact determinism [33m 873[2mms[22m[39m
+     [33m[2m✓[22m[39m completes rapid left <-> right house-card handoffs over 120 ticks with zero NaN, zero clipping, zero false knocks, and bit-exact determinism [33m 1019[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.perf-and-vr.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3346[2mms[22m[39m
+     [33m[2m✓[22m[39m runs 1,000 consecutive update/draw ticks across film & rough GLB rigs and stand-in drawer with zero new GPU allocations and bounded draw calls [33m 2174[2mms[22m[39m
+     [33m[2m✓[22m[39m detaches all scene children and disposes every owned GPU resource (allocated === disposed, zero leaks) across film -> rough -> film -> rough cycles [33m 782[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.xr-switch.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1419[2mms[22m[39m
+     [33m[2m✓[22m[39m cleanly releases a held fan/card, chip stack, and house card on tracking loss with zero throw velocity and no spurious re-grab or knock on recovery [33m 652[2mms[22m[39m
+     [33m[2m✓[22m[39m produces bit-exact identical world.hands and world.things at every tick when replaying the same mixed input stream twice [33m 347[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.vr-and-perf.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3997[2mms[22m[39m
+     [33m[2m✓[22m[39m ensures every SkinnedMesh and hand/watch mesh on film & rough tiers has frustumCulled=false, finite bounds, and zero false culls across 120 VR headings [33m 1606[2mms[22m[39m
+     [33m[2m✓[22m[39m runs 1,000 consecutive ticks of grabs, pinches, releases, watch taps, and lamp/card/glass interactions on film & rough tiers with zero new GPU allocations and constant mesh/child counts [33m 2072[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.audio-and-haptics.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 9521[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps every hand-triggered sound anchor inside ROOM bounds with valid finite gain and rate, even under extreme out-of-room XR inputs [33m 2179[2mms[22m[39m
+     [33m[2m✓[22m[39m desktop mouseHands: 1,000 ticks of rapid Space/K knocks obey cooldown, stay inside ROOM, never flood sound log, and settle cleanly [33m 2162[2mms[22m[39m
+     [33m[2m✓[22m[39m WebXR trackedHand: 1,000 ticks of rapid felt hammering obey knockAgainSeconds cooldown per hand with zero flood or NaN [33m 351[2mms[22m[39m
+     [33m[2m✓[22m[39m desktop mouseHands: 1,000 ticks of rapid grab/drop cycles produce zero spurious knocks, bounded sound log, and zero stuck grabs [33m 1460[2mms[22m[39m
+     [33m[2m✓[22m[39m WebXR trackedHand: 1,000 ticks of rapid pinch/release cycles on a chip stack stay inside ROOM with zero false knocks and clean release [33m 698[2mms[22m[39m
+     [33m[2m✓[22m[39m WebXR trackedHand: debounces 500 ticks of watch-button tremble and keeps leave-hold progress strictly in [0, 1] across 500 ticks of oscillation/cancel [33m 389[2mms[22m[39m
+     [33m[2m✓[22m[39m desktop mouseHands: 1,000 ticks of rapid KeyW/KeyH/KeyL/KeyR oscillations keep hold progress in [0, 1], avoid floods, and settle cleanly [33m 1120[2mms[22m[39m
+     [33m[2m✓[22m[39m produces bit-exact identical presses, knocks, watch state, and sound events across two independent rapid-churn runs [33m 1156[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.pbr-and-budget.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 543[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces finite PBR bounds on every mesh across left/right film & rough GLBs and runtime buildHands wrapper [33m 512[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.clearance-and-parity.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1508[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces zero felt/rail clipping across all five gameplay reach zones for both left and right hands [33m 1173[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-reach-two.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 137241[2mms[22m[39m
+     [33m[2m✓[22m[39m a far place (the lead's B1455, 2): a stack and the keys sent by the last stroke to places across the felt lie within 10 mm of the place, the stack still a stack lying flat, no step of the stroke over 55 mm and no other step over 36.67 mm [33m 22357[2mms[22m[39m
+     [33m[2m✓[22m[39m a carry across the other hand (the lead's B1382, 7): a stack and the keys carried by the left hand to a place on the right hand's side, held there, let go and the hand back: no wrist steps over 36.67 mm in any tick [33m 17009[2mms[22m[39m
+     [33m[2m✓[22m[39m the last stroke, a card (B1319, 2 c): a card of his held fan, taken by the other hand and let go over a place past the bound, comes to rest within 10 mm of the pointer's place; the fan's hand brings the card within the taking hand's reach, and no wrist goes past the bound [33m 12315[2mms[22m[39m
+     [33m[2m✓[22m[39m a card's take-back (the lead's B1382, 8; B1347, 1): a card of his fan stroked to a place past the bound and pressed again inside game.commitSeconds comes back to a hand that waits inside the bound; the game has not taken it, and no wrist goes past the bound [33m 14418[2mms[22m[39m
+     [33m[2m✓[22m[39m his own glass is not pushed (B1286, 5): 0 mm by the idle hand that follows the pointer onto it, and 0 mm by the take, with the mouse on either hand (the bound's flag on: false) [33m 4730[2mms[22m[39m
+     [33m[2m✓[22m[39m his own glass is not pushed (B1286, 5): 0 mm by the idle hand that follows the pointer onto it, and 0 mm by the take, with the mouse on either hand (the bound's flag on: true) [33m 4426[2mms[22m[39m
+     [33m[2m✓[22m[39m the way back (?handsHover=0): with the flag off a carried thing goes where the pointer goes, as it did [33m 1427[2mms[22m[39m
+     [33m[2m✓[22m[39m with the bound's flag off, as the page runs it: a carried stack goes to the pot in the hand, as it did [33m 2085[2mms[22m[39m
+     [33m[2m✓[22m[39m an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag on, the mouse on the left hand, his stack, roll and keys [33m 7259[2mms[22m[39m
+     [33m[2m✓[22m[39m an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag on, the mouse on the left hand, the house card, the ranking card and his glass [33m 7209[2mms[22m[39m
+     [33m[2m✓[22m[39m an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag on, the mouse on the right hand, his stack, roll and keys [33m 6992[2mms[22m[39m
+     [33m[2m✓[22m[39m an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag on, the mouse on the right hand, the house card, the ranking card and his glass [33m 7549[2mms[22m[39m
+     [33m[2m✓[22m[39m an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag off, the mouse on the left hand, his stack, roll and keys [33m 7582[2mms[22m[39m
+     [33m[2m✓[22m[39m an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag off, the mouse on the left hand, the house card, the ranking card and his glass [33m 7617[2mms[22m[39m
+     [33m[2m✓[22m[39m an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag off, the mouse on the right hand, his stack, roll and keys [33m 6912[2mms[22m[39m
+     [33m[2m✓[22m[39m an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag off, the mouse on the right hand, the house card, the ranking card and his glass [33m 7351[2mms[22m[39m
+[90mstdout[2m | tests/hands.buycard.test.ts[2m > [22m[2mthe buy card is not hidden by his resting hands (the lead's B1722, 3; B1865, 3; restated by B2289, 3)[2m > [22m[2mat every tick of hand.whole on seeds 1987, 2, 5 and 9 on which a hand rests and the house card lies on the table, that hand hides from his eyes no point of the card's face that lies on a word, figure, tab, tile, badge or picture, at most 5 points in all and at most 1 on the border's line; no point is under it
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/hands.buycard.test.ts[2m > [22m[2mthe buy card is not hidden by his resting hands (the lead's B1722, 3; B1865, 3; restated by B2289, 3)[2m > [22m[2mat every tick of hand.whole on seeds 1987, 2, 5 and 9 on which a hand rests and the house card lies on the table, that hand hides from his eyes no point of the card's face that lies on a word, figure, tab, tile, badge or picture, at most 5 points in all and at most 1 on the border's line; no point is under it
+[22m[39m[buycard] the border as src/shop/draw3d.ts writes it, in parts of the card's width: inset 0.02, width 0.0055, corner 0.018; inset 0.032, width 0.0024, corner 0.012; 27 boxes of tabs and tiles over 3 categories
+[buycard] the shop's corner radius 6.0 mm (src/shop/draw3d.ts, HOUSE_CARD_CORNER_M): the cut to the face as drawn takes away 12 of 1014 points of the table's rectangle 190.0 by 125.0 mm; 1002 remain
+[buycard] seed 1987: the left hand rests on 8359 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 0 of them, at the most 0 of 1002 points (0.0%); stands over it on 0, at the most 0 points; tick 31, the card at (0.0050, 0.2860), the wrist at (-0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 1987: the right hand rests on 5753 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 5753 of them, at the most 5 of 1002 points (0.5%), at the most 0 on a print and 1 on the border's line: (0.947, 0.00) on the ground, (0.974, 0.04) on the border's line, (1.000, 0.24) on the ground, (1.000, 0.20) on the ground, (1.000, 0.16) on the ground; stands over it on 0, at the most 0 points; ticks 31 to 8381; tick 31, the card at (0.0050, 0.2860), the wrist at (0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 2: the left hand rests on 8016 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 0 of them, at the most 0 of 1002 points (0.0%); stands over it on 0, at the most 0 points; tick 31, the card at (0.0050, 0.2860), the wrist at (-0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 2: the right hand rests on 4776 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 4776 of them, at the most 5 of 1002 points (0.5%), at the most 0 on a print and 1 on the border's line: (0.947, 0.00) on the ground, (0.974, 0.04) on the border's line, (1.000, 0.24) on the ground, (1.000, 0.20) on the ground, (1.000, 0.16) on the ground; stands over it on 0, at the most 0 points; ticks 31 to 8863; tick 31, the card at (0.0050, 0.2860), the wrist at (0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 5: the left hand rests on 7264 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 0 of them, at the most 0 of 1002 points (0.0%); stands over it on 0, at the most 0 points; tick 31, the card at (0.0050, 0.2860), the wrist at (-0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 5: the right hand rests on 2849 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 2849 of them, at the most 5 of 1002 points (0.5%), at the most 0 on a print and 1 on the border's line: (0.947, 0.00) on the ground, (0.974, 0.04) on the border's line, (1.000, 0.24) on the ground, (1.000, 0.20) on the ground, (1.000, 0.16) on the ground; stands over it on 0, at the most 0 points; ticks 31 to 2879; tick 31, the card at (0.0050, 0.2860), the wrist at (0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 9: the left hand rests on 7968 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 0 of them, at the most 0 of 1002 points (0.0%); stands over it on 0, at the most 0 points; tick 31, the card at (0.0050, 0.2860), the wrist at (-0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 9: the right hand rests on 4125 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 4125 of them, at the most 5 of 1002 points (0.5%), at the most 0 on a print and 1 on the border's line: (0.947, 0.00) on the ground, (0.974, 0.04) on the border's line, (1.000, 0.24) on the ground, (1.000, 0.20) on the ground, (1.000, 0.16) on the ground; stands over it on 0, at the most 0 points; ticks 31 to 9300; tick 31, the card at (0.0050, 0.2860), the wrist at (0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.buycard.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 41389[2mms[22m[39m
+     [33m[2m✓[22m[39m at every tick of hand.whole on seeds 1987, 2, 5 and 9 on which a hand rests and the house card lies on the table, that hand hides from his eyes no point of the card's face that lies on a word, figure, tab, tile, badge or picture, at most 5 points in all and at most 1 on the border's line; no point is under it [33m 41387[2mms[22m[39m
+[90mstdout[2m | tests/hands.upper-arm.test.ts[2m > [22m[2mthe upper-arm piece: from the solved elbow to the shoulder (B732, 3)
+[22m[39m[upper-arm] THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/hands.upper-arm.test.ts[2m > [22m[2mthe upper-arm piece: from the solved elbow to the shoulder (B732, 3)[2m > [22m[2mthe cloth's last 0.10 m thins out to nothing by a fixed pattern of 16 picture points, and the cap is not drawn at any of them, on both tiers' files
+[22m[39m[upper-arm] the files as made ready: rough left: 1 mesh with 114 points in the last 0.1 m, 114 of them the cap's, 0 of those drawn at any picture point; rough right: 1 mesh with 114 points in the last 0.1 m, 114 of them the cap's, 0 of those drawn at any picture point; film left: 1 mesh with 455 points in the last 0.1 m, 113 of them the cap's, 0 of those drawn at any picture point; film right: 1 mesh with 455 points in the last 0.1 m, 113 of them the cap's, 0 of those drawn at any picture point
+
+[90mstdout[2m | tests/hands.upper-arm.test.ts[2m > [22m[2mthe upper-arm piece: from the solved elbow to the shoulder (B732, 3)[2m > [22m[2mthe thinned cloth is drawn by the samples' coverage: over a frame's 16 samples every picture point draws it on the same count of them, over 4 within one of 4 x (1 - thin), and with one sample the pattern stands as it was (B866)
+[22m[39m[upper-arm] by the samples' coverage: 10400 picture points checked; the farthest a point's count of drawing samples is from samples x (1 - thin): 0.750 of 16, 0.938 of 4; the widest spread between two of the 16 points of the pattern: 0 of 16, 1 of 4
+[upper-arm] meshes that draw the sleeve's far end: {"rough":2,"film":2}; of them not reading the sample's place in the shutter: {"rough":0,"film":0}
+
+[90mstdout[2m | tests/hands.upper-arm.test.ts[2m > [22m[2mthe upper-arm piece: from the solved elbow to the shoulder (B732, 3)[2m > [22m[2minside the arm's reach the cloth's elbow is the solved one and the piece ends on the line to the shoulder, 0.04 m short of it; past the reach the sleeve runs straight
+[22m[39m[upper-arm] 20,000 wrists 0.12 to 0.80 m from the shoulder, turned any way: 11145 inside the reach (the piece on the line to the shoulder, 10512 of them ending 0.04 m short of it, the most turn at the elbow 156.6 degrees), 7119 past it (straight)
+
+[90mstdout[2m | tests/hands.stroke-calls.test.ts[2m > [22m[2mthe last stroke and the table's play (the lead's B1732, 3)[2m > [22m[2mwith the bound's flag on, no tick calls the table's play of a thing let go (restOf, letGoAhead), and the hands' own step takes over 2.0 ms on no tick of a carry past the bound: the mouse's hand sending a stack and the keys, and the made-up player on seeds 1987, 2, 5 and 9
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[stroke-calls] the port offers restOf and offers letGoAhead; calls by run: none
+
+[90mstdout[2m | tests/hands.stroke-calls.test.ts[2m > [22m[2mthe last stroke and the table's play (the lead's B1732, 3)[2m > [22m[2mwith the bound's flag on, no tick calls the table's play of a thing let go (restOf, letGoAhead), and the hands' own step takes over 2.0 ms on no tick of a carry past the bound: the mouse's hand sending a stack and the keys, and the made-up player on seeds 1987, 2, 5 and 9
+[22m[39m[stroke-calls] the hands' own steps over 2 ms in the mouse's runs and the garbage collections inside them (printed, binds nothing): the mouse, stack to (0.44, 0), read 1, tick 3748: 3.78 ms, no collection inside it | the mouse, stack to (0.44, 0), read 1, tick 3764: 5.60 ms, no collection inside it | the mouse, stack to (0.44, 0), read 2, tick 3768: 2.97 ms, no collection inside it | the mouse, stack to (0.44, 0), read 2, tick 3803: 2.28 ms, no collection inside it | the mouse, stack to (0.44, 0), read 3, tick 3818: 4.44 ms, no collection inside it | the mouse, keys to (0.44, 0), read 3, tick 3749: 4.05 ms, no collection inside it | the mouse, keys to (0.44, 0), read 3, tick 3752: 8.26 ms, no collection inside it | the mouse, stack to (0, -0.3), read 1, tick 3891: 6.54 ms, no collection inside it | the mouse, stack to (0, -0.3), read 2, tick 3843: 11.67 ms, no collection inside it; collections seen in the whole row: 1960, 0 of them major, the longest 12.61 ms; of the 3480 timed steps of the hands, 33 hold a collection (the two clocks are one if this is over 0), the longest such step 1.23 ms
+[stroke-calls] the hands' own step in a tick of each of the mouse's runs, its worst in each of 3 reads, ms (the bar 2 binds the least): the mouse, stack to (0.44, 0): 5.60 at tick 3764 (2 ticks over 2), 2.97 at tick 3768 (2 ticks over 2), 4.44 at tick 3818 (1 ticks over 2); the least 2.97 | the mouse, keys to (0.44, 0): 1.23 at tick 3740 (0 ticks over 2), 0.95 at tick 3985 (0 ticks over 2), 8.26 at tick 3752 (2 ticks over 2); the least 0.95 | the mouse, keys to (0.3, -0.33): 0.83 at tick 3924 (0 ticks over 2), 0.76 at tick 3908 (0 ticks over 2), 1.51 at tick 3819 (0 ticks over 2); the least 0.76 | the mouse, stack to (0, -0.3): 6.54 at tick 3891 (1 ticks over 2), 11.67 at tick 3843 (1 ticks over 2), 1.67 at tick 4014 (0 ticks over 2); the least 1.67
+[stroke-calls] the control beside each read (a piece of plain arithmetic timed after every tick; binds nothing), ms, its middle / its worst / pieces over 2: the mouse, stack to (0.44, 0): 0.242 / 0.40 / 0, 0.243 / 0.39 / 0, 0.243 / 2.32 / 1 | the mouse, keys to (0.44, 0): 0.242 / 0.39 / 0, 0.243 / 0.32 / 0, 0.242 / 3.04 / 2 | the mouse, keys to (0.3, -0.33): 0.242 / 0.33 / 0, 0.241 / 0.30 / 0, 0.243 / 1.01 / 0 | the mouse, stack to (0, -0.3): 0.245 / 8.69 / 1, 0.243 / 16.27 / 2, 0.243 / 1.75 / 0
+[stroke-calls] the whole world's step less the hands' own (the table's and the game's), ms, in each read, on the tick the button comes up: the mouse, stack to (0.44, 0): 0.86 (the hands' own 0.70), 0.71 (the hands' own 0.31), 0.71 (the hands' own 0.30) | the mouse, keys to (0.44, 0): 0.83 (the hands' own 0.33), 0.83 (the hands' own 0.29), 1.19 (the hands' own 0.38) | the mouse, keys to (0.3, -0.33): 0.72 (the hands' own 0.28), 0.69 (the hands' own 0.27), 0.72 (the hands' own 0.28) | the mouse, stack to (0, -0.3): 0.63 (the hands' own 0.27), 0.59 (the hands' own 0.28), 0.60 (the hands' own 0.27); on the tick the hands' slice names the place: the mouse, stack to (0.44, 0): 6.71 (4 ticks after the button; the hands' own 0.30), 2.82 (4 ticks after the button; the hands' own 0.26), 2.76 (4 ticks after the button; the hands' own 0.25) | the mouse, keys to (0.44, 0): 4.34 (4 ticks after the button; the hands' own 0.30), 4.60 (4 ticks after the button; the hands' own 0.26), 3.89 (4 ticks after the button; the hands' own 0.25) | the mouse, keys to (0.3, -0.33): 1.75 (4 ticks after the button; the hands' own 0.23), 1.76 (4 ticks after the button; the hands' own 0.23), 1.78 (4 ticks after the button; the hands' own 0.23) | the mouse, stack to (0, -0.3): 1.45 (4 ticks after the button; the hands' own 0.23), 1.32 (4 ticks after the button; the hands' own 0.28), 1.32 (4 ticks after the button; the hands' own 0.23)
+[stroke-calls] the whole world's step in the same ticks, its worst in each read, ms (printed, not judged in this row): the mouse, stack to (0.44, 0): 16.89 at tick 3748 (20 over 2), 9.02 at tick 3761 (14 over 2), 5.95 at tick 3818 (24 over 2) | the mouse, keys to (0.44, 0): 4.63 at tick 3831 (4 over 2), 4.86 at tick 3831 (2 over 2), 9.31 at tick 3752 (10 over 2) | the mouse, keys to (0.3, -0.33): 1.99 at tick 3831 (0 over 2), 1.99 at tick 3831 (0 over 2), 4.12 at tick 3819 (3 over 2) | the mouse, stack to (0, -0.3): 27.55 at tick 3887 (8 over 2), 15.83 at tick 3843 (8 over 2), 1.89 at tick 4014 (0 over 2)
+[stroke-calls] before anything is taken, the worst of 30 ticks in each read, ms, the whole world's step / the hands' own: the mouse, stack to (0.44, 0): 1.77 / 0.28, 1.45 / 0.79, 1.13 / 0.26 | the mouse, keys to (0.44, 0): 1.34 / 0.26, 1.37 / 0.35, 4.04 / 0.54 | the mouse, keys to (0.3, -0.33): 1.61 / 0.26, 1.50 / 0.24, 1.41 / 0.25 | the mouse, stack to (0, -0.3): 2.93 / 0.34, 6.49 / 0.74, 1.40 / 0.76
+[stroke-calls] the worst single call of each of the port's functions inside a tick, ms, the run whose least of 3 reads is greatest (the bar 2 binds the least): all: 3.51, 2.76, 3.02; the least 2.76 (the mouse, stack to (0.44, 0); 415, 415, 415 calls) | near: 0.41, 0.63, 0.70; the least 0.41 (the mouse, keys to (0.44, 0); 200, 200, 200 calls) | shape: 0.05, 0.12, 0.18; the least 0.05 (the mouse, stack to (0.44, 0); 1211, 1211, 1211 calls) | pastTheLine: 0.05, 0.38, 0.02; the least 0.02 (the mouse, keys to (0.44, 0); 406, 406, 406 calls) | playerMoney: 0.02, 0.02, 0.02; the least 0.02 (the mouse, stack to (0, -0.3); 4, 4, 4 calls) | playerThingsBusy: 0.02, 0.03, 0.03; the least 0.02 (the mouse, stack to (0, -0.3); 824, 824, 824 calls) | layout: 0.01, 0.01, 0.02; the least 0.01 (the mouse, stack to (0, -0.3); 700, 700, 700 calls) | keysOverLine: 0.01, 0.02, 0.00; the least 0.00 (the mouse, keys to (0.44, 0); 406, 406, 406 calls) | playerCards: 0.00, 0.00, 0.00; the least 0.00 (the mouse, stack to (0, -0.3); 415, 415, 415 calls) | solids: 0.01, 0.00, 0.00; the least 0.00 (the mouse, stack to (0.44, 0); 824, 824, 824 calls)
+[stroke-calls] calls of the port's freePlace from the hands in each read (the bar 0, B1950, 1): the mouse, stack to (0.44, 0): 0, 0, 0 | the mouse, keys to (0.44, 0): 0, 0, 0 | the mouse, keys to (0.3, -0.33): 0, 0, 0 | the mouse, stack to (0, -0.3): 0, 0, 0
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/hands.stroke-calls.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 57836[2mms[22m[39m
+[31m     [31m×[31m with the bound's flag on, no tick calls the table's play of a thing let go (restOf, letGoAhead), and the hands' own step takes over 2.0 ms on no tick of a carry past the bound: the mouse's hand sending a stack and the keys, and the made-up player on seeds 1987, 2, 5 and 9[39m[33m 57835[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.transitions-and-disposal.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 734[2mms[22m[39m
+     [33m[2m✓[22m[39m sweeps all gameplay transitions densely with zero NaNs, >= 19.0 mm tip clearance, and bounded continuous joint deltas [33m 342[2mms[22m[39m
+[90mstdout[2m | tests/hands.sleeve-end.test.ts[2m > [22m[2mthe end of a sleeve from the seat[2m > [22m[2mno point of a sleeve's cap is inside the frame at 4:3, 16:9 and 21:9, at rest, holding and at the farthest knock, both hands, both tiers
+[22m[39m[sleeve-end] the nearest a cap comes to the frame: -0.285 of the frame's half (film left, a chip carried over the pot, 4:3); 0 is the edge, above 0 shows
+[sleeve-end] by pose (the nearest of both hands, both tiers, three shapes of frame): at rest -1.657; holding the fan up to look -1.378; holding the fan to the men -1.342; holding a glass over the felt -1.140; the farthest knock, raised -0.393; the farthest knock, struck -0.495; a chip carried over the pot -0.285; the watch raised to read -1.049
+
+[90mstdout[2m | tests/hands.sleeve-end.test.ts[2m > [22m[2mthe end of a sleeve from the seat[2m > [22m[2mthe elbow is on the arm's circle from the shoulder while the wrist is inside the arm's reach and by the seat past it, 0.20 m or more below the eyes on its own side; with the fan held up or the watch raised the wrist bends sideways no more than 20 degrees
+[22m[39m[sleeve-end] left, at rest: wrist 0.441 m from the shoulder (reach 0.56), elbow (-0.176, 0.770, 0.772), lifted 1.00, swivel -1.2, sideways 3.0, whole bend 7.2
+[sleeve-end] left, holding the fan up to look: wrist 0.347 m from the shoulder (reach 0.56), elbow (-0.466, 0.957, 0.789), lifted 1.00, swivel 80.0, sideways 16.8, whole bend 16.8
+[sleeve-end] left, holding the fan to the men: wrist 0.313 m from the shoulder (reach 0.56), elbow (-0.074, 0.901, 0.666), lifted 1.00, swivel -44.4, sideways 18.0, whole bend 40.9
+[sleeve-end] left, holding a glass over the felt: wrist 0.471 m from the shoulder (reach 0.56), elbow (-0.224, 0.796, 0.727), lifted 1.00, swivel 0.6, sideways 11.3, whole bend 13.2
+[sleeve-end] left, the farthest knock, raised: wrist 0.734 m from the shoulder (reach 0.56), elbow (-0.057, 0.870, 0.463), lifted 0.00, swivel none, sideways 4.6, whole bend 5.6
+[sleeve-end] left, the farthest knock, struck: wrist 0.755 m from the shoulder (reach 0.56), elbow (-0.057, 0.816, 0.463), lifted 0.00, swivel none, sideways 4.6, whole bend 5.3
+[sleeve-end] left, a chip carried over the pot: wrist 0.781 m from the shoulder (reach 0.56), elbow (-0.132, 0.835, 0.409), lifted 0.00, swivel none, sideways 3.6, whole bend 9.8
+[sleeve-end] left, the watch raised to read: wrist 0.357 m from the shoulder (reach 0.56), elbow (-0.168, 0.974, 0.609), lifted 1.00, swivel 68.7, sideways 16.9, whole bend 19.6
+[sleeve-end] right, at rest: wrist 0.441 m from the shoulder (reach 0.56), elbow (0.176, 0.770, 0.772), lifted 1.00, swivel -1.2, sideways 3.0, whole bend 7.2
+[sleeve-end] right, holding the fan up to look: wrist 0.345 m from the shoulder (reach 0.56), elbow (0.475, 0.963, 0.809), lifted 1.00, swivel 81.2, sideways 16.7, whole bend 16.7
+[sleeve-end] right, holding the fan to the men: wrist 0.317 m from the shoulder (reach 0.56), elbow (0.075, 0.879, 0.680), lifted 1.00, swivel -39.4, sideways 16.5, whole bend 48.6
+[sleeve-end] right, holding a glass over the felt: wrist 0.471 m from the shoulder (reach 0.56), elbow (0.224, 0.796, 0.727), lifted 1.00, swivel 0.6, sideways 11.3, whole bend 13.2
+[sleeve-end] right, the farthest knock, raised: wrist 0.734 m from the shoulder (reach 0.56), elbow (0.057, 0.870, 0.463), lifted 0.00, swivel none, sideways 4.6, whole bend 5.6
+[sleeve-end] right, the farthest knock, struck: wrist 0.755 m from the shoulder (reach 0.56), elbow (0.057, 0.816, 0.463), lifted 0.00, swivel none, sideways 4.6, whole bend 5.3
+[sleeve-end] right, a chip carried over the pot: wrist 0.781 m from the shoulder (reach 0.56), elbow (0.132, 0.835, 0.409), lifted 0.00, swivel none, sideways 3.6, whole bend 9.8
+[sleeve-end] the watch raised: lean 0: elbow (-0.168, 0.974, 0.609), swivel 68.7, sideways 16.9 (by the seat 52.0), forearm 19.3 from the level; lean 12: elbow (-0.168, 0.974, 0.609), swivel 68.7, sideways 14.4 (by the seat 56.7), forearm 19.3 from the level; lean -12: elbow (-0.168, 0.974, 0.609), swivel 68.7, sideways 18.6 (by the seat 44.9), forearm 19.3 from the level
+
+[90mstdout[2m | tests/hands.sleeve-end.test.ts[2m > [22m[2mthe end of a sleeve from the seat[2m > [22m[2mthe sleeve does not jump as a hand goes from rest up to the watch, or from the watch to a hold
+[22m[39m[sleeve-end] rest to the watch in 400 steps: the sleeve's line turns 95.5 degrees in all, 0.272 at most in one step
+[sleeve-end] the watch to the fan shown in 400 steps: the sleeve's line turns 116.4 degrees in all, 0.318 at most in one step
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.sleeve-end.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 543[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-table.test.ts[2m > [22m[2ma whole hand by mouse hands and keys on the real table, against the real game[2m > [22m[2mseed 5: calls and a raise, the stacks gathered short of the line and slid over one after another: to hand_ended
+[22m[39mtick 4741: pressed stack.You.8, the hand took stack.You.9; stack.You.8 moved 0.00 mm in height, 0.00 mm along the felt
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-table.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 22228[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 2: ante, bet, three cards pinched out of the fan the other hand holds (the switch key), check by the knock key, show by the turn key: to hand_ended [33m 3354[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 4: check by the knock key, then a fold (the fan carried past the line and let go): to hand_ended [33m 1932[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 5: calls and a raise, the stacks gathered short of the line and slid over one after another: to hand_ended [33m 3983[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 7: four cards slid over are refused and stay where they lie; he takes one back by mouse and the three count: to hand_ended [33m 3326[2mms[22m[39m
+     [33m[2m✓[22m[39m seeds 3 and 8 reach hand_ended too [33m 5086[2mms[22m[39m
+     [33m[2m✓[22m[39m the same events at the same ticks give the same poses at every tick and the same hand [33m 4541[2mms[22m[39m
+[90mstdout[2m | tests/hands.upper-arm.test.ts[2m > [22m[2mthe upper-arm piece: from the solved elbow to the shoulder (B732, 3)[2m > [22m[2mat every tick of hand.whole on seeds 1987, 2, 5 and 9, both arms: no point of the upper arm's end cap inside the seat's frame at 4:3, 16:9 and 21:9
+[22m[39m[upper-arm] over 4 nights of 9300 ticks (the list read), both arms (71070 arm-ticks bent at a solved elbow, 3330 past the reach or coming to it): the nearest the piece's end cap comes to the seat's frame -0.048 of its half (seed 5 left tick 7711, 4:3); 0 is the edge, above 0 shows; arm-ticks by shape inside 0
+[upper-arm] as the head turns, of 74400 arm-ticks: with a drawn point of the end cap inside the frame or within 2 % of its edge: 4:3 0, 16:9 0, 21:9 0 (the cap's place is there on 4:3 7329, 16:9 8465, 21:9 9037, the farthest in 0.768 at seed 2 right tick 5904, 21:9; the cap's points drawn: rough 0, film 0); with any of the thinned cloth there: 4:3 8894, 16:9 9345, 21:9 10017
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.upper-arm.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 54172[2mms[22m[39m
+     [33m[2m✓[22m[39m inside the arm's reach the cloth's elbow is the solved one and the piece ends on the line to the shoulder, 0.04 m short of it; past the reach the sleeve runs straight [33m 1528[2mms[22m[39m
+     [33m[2m✓[22m[39m at every tick of hand.whole on seeds 1987, 2, 5 and 9, both arms: no point of the upper arm's end cap inside the seat's frame at 4:3, 16:9 and 21:9 [33m 52120[2mms[22m[39m
+[90mstdout[2m | tests/hands.arm.test.ts[2m > [22m[2mthe player's arms: the forearm runs to an elbow solved from a shoulder fixed to the seat (B650, 2)[2m > [22m[2mthe shoulder is beside and below the eyes
+[22m[39m[arm] left shoulder (-0.20, 1.04, 0.90): 0.20 m beside the middle, 0.16 m below the eyes; upper arm 0.3 m, forearm 0.26 m
+[arm] right shoulder (0.20, 1.04, 0.90): 0.20 m beside the middle, 0.16 m below the eyes; upper arm 0.3 m, forearm 0.26 m
+
+[90mstdout[2m | tests/hands.mouse-reach.test.ts[2m > [22m[2mthe player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295)[2m > [22m[2mthe stroke in reverse (the lead's B1347, 1): a stack or the keys stroked to a place past the reach and pressed again inside game.commitSeconds comes back to the hand, which waits inside the bound; nothing is committed, and no wrist goes past the bound
+[22m[39mthe slide played backward, MEASURED on this tree's table: 6 rows asked of the table, 2 ended in a hand, 4 ended short and in no hand; 2 rows past both hands' reach were taken by the waiting hand's own catch, no slide asked
+mouse on the left hand, stack.You.14 in the left hand, to (0.1, -0.05): the table's slide ends short at (0.112, -0.049), 11.7 mm from where it lay; in no hand
+mouse on the left hand, stack.You.14 in the left hand, to (-0.2, -0.2): the table's slide ends short at (-0.187, -0.052), 127.9 mm from where it lay; in no hand
+mouse on the left hand, keys in the left hand, to (0.15, -0.1): the table's slide arrives at (0.160, 0.081), 181.5 mm from where it lay; in the right hand 52 ticks after the press
+mouse on the right hand, stack.You.14 in the left hand, to (0.1, -0.05): the table's slide ends short at (0.112, -0.049), 11.7 mm from where it lay; in no hand
+mouse on the right hand, stack.You.14 in the left hand, to (-0.2, -0.2): the table's slide ends short at (-0.187, -0.052), 127.9 mm from where it lay; in no hand
+mouse on the right hand, keys in the left hand, to (0.15, -0.1): the table's slide arrives at (0.160, 0.081), 181.5 mm from where it lay; in the right hand 52 ticks after the press
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-reach.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 126528[2mms[22m[39m
+     [33m[2m✓[22m[39m each of his own things is taken by the hand nearer it, and no wrist goes past the bound (the bound's flag on: false) [33m 25126[2mms[22m[39m
+     [33m[2m✓[22m[39m each of his own things is taken by the hand nearer it, and no wrist goes past the bound (the bound's flag on: true) [33m 21463[2mms[22m[39m
+     [33m[2m✓[22m[39m the nearer hand busy: a thing past the bound for the mouse's hand is not reached for and does not move [33m 2055[2mms[22m[39m
+     [33m[2m✓[22m[39m carried far across the table: a thing with no way of its own stays in the hand at the bound; a stack and the keys wait in the hand and leave by the stroke when the button comes up [33m 31558[2mms[22m[39m
+     [33m[2m✓[22m[39m the last stroke (B1319, 2 c and d): a stack and the keys let go over a place past the bound come to rest within 10 mm of the pointer's place, and no wrist goes past the bound [33m 22024[2mms[22m[39m
+     [33m[2m✓[22m[39m the stroke in reverse (the lead's B1347, 1): a stack or the keys stroked to a place past the reach and pressed again inside game.commitSeconds comes back to the hand, which waits inside the bound; nothing is committed, and no wrist goes past the bound [33m 24299[2mms[22m[39m
+[90mstdout[2m | tests/hands.fan-hold.test.ts[2m > [22m[2mthe card fan held up: which rows the hold takes (B1286, 6)[2m > [22m[2mthe cards the measures are made on are the table's own: fanCardPoseAt at a man's step is the table's fanCardPose, and at the player's step where the table has one
+[22m[39m[fan-hold] the table draws the player's fan at 0.33 rad from one card to the next (its own fanStepOf)
+
+[90mstdout[2m | tests/hands.fan-hold.test.ts[2m > [22m[2mthe card fan held up, the rows for 0.2 rad from one card to the next: where the hand is (B417, 2c)[2m > [22m[2mheld up to look, no man at the table has the faces: every card's face is turned from each man's eyes (0.1 at most, where the table calls 0.2 shown), by the hands' bench table and by the game's table
+[22m[39m[fan-hold] the faces toward each man's eyes, five cards, the game's table (1 is square on): left Sal -0.418; left Vince -0.247; left Donnie 0.066; right Sal -0.485; right Vince 0.066; right Donnie -0.343
+
+[90mstdout[2m | tests/hands.fan-hold.test.ts[2m > [22m[2mthe card fan held up, the rows for 0.33 rad from one card to the next: where the hand is (B417, 2c)[2m > [22m[2mheld up to look, no man at the table has the faces: every card's face is turned from each man's eyes (0.1 at most, where the table calls 0.2 shown), by the hands' bench table and by the game's table
+[22m[39m[fan-hold] the faces toward each man's eyes, five cards, the game's table (1 is square on): left Sal -0.415; left Vince -0.241; left Donnie 0.067; right Sal -0.480; right Vince 0.067; right Donnie -0.336
+
+[90mstdout[2m | tests/hands.fan-hold.test.ts[2m > [22m[2mthe left hand's rows for the player's fan: the middle finger's depth on the two tiers at the plate and beside it (B3313 (4))[2m > [22m[2mat the plate of five and at the two plates beside it named to the lead, the middle finger lies within 0.3 mm of the same depth in the backs on rough and film
+[22m[39m[fan-hold] the left plate of five for the player's fan, the middle finger on the two tiers. HELD: 0 mm across, 0 mm down: rough 0.30, film 0.22 mm in the backs, 0.08 mm apart (middle's curl 0.385); 1 mm across, 0 mm down: rough 0.23, film 0.26 mm in the backs, 0.04 mm apart (middle's curl 0.374); 1 mm across, 1 mm down: rough 0.22, film 0.26 mm in the backs, 0.03 mm apart (middle's curl 0.369). PRINTED, no bar: -1 mm across, 0 mm down: rough -0.03, film 0.52 mm in the backs, 0.55 mm apart (middle's curl 0.402); 0 mm across, -1 mm down: rough -0.22, film 0.71 mm in the backs, 0.93 mm apart (middle's curl 0.400); 0 mm across, 1 mm down: rough -0.10, film 0.60 mm in the backs, 0.70 mm apart (middle's curl 0.380)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.fan-hold.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 5647[2mms[22m[39m
+     [33m[2m✓[22m[39m the rows are the ones reckoned for the step: a man's 0.2 and none said give the first set, the player's 0.33 the wide set, and the game's own table gets the set for the step it draws [33m 352[2mms[22m[39m
+     [33m[2m✓[22m[39m the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in the backs, for one to five cards, both hands, both tiers; no finger is deeper, and no card passes through the palm or the thumb's root [33m 448[2mms[22m[39m
+     [33m[2m✓[22m[39m the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in the backs, for one to five cards, both hands, both tiers; no finger is deeper, and no card passes through the palm or the thumb's root [33m 419[2mms[22m[39m
+     [33m[2m✓[22m[39m at the plate of five and at the two plates beside it named to the lead, the middle finger lies within 0.3 mm of the same depth in the backs on rough and film [33m 3338[2mms[22m[39m
+[90mstdout[2m | tests/hands.denim-weave.test.ts[2m > [22m[2mthe denim of his sleeves reads as woven cloth[2m > [22m[2mleft, film: the weave's fine part is within the approved pictures', its coarse part is held and the sheet's colour is held
+[22m[39mleft film: fine 0.379, coarse 0.036, light 68.4, 96.9, 136.7
+
+[90mstdout[2m | tests/hands.denim-weave.test.ts[2m > [22m[2mthe denim of his sleeves reads as woven cloth[2m > [22m[2mleft, rough: the weave's fine part is within the approved pictures', its coarse part is held and the sheet's colour is held
+[22m[39mleft rough: fine 0.347, coarse 0.036, light 68.8, 97.4, 137.2
+
+[90mstdout[2m | tests/hands.denim-weave.test.ts[2m > [22m[2mthe denim of his sleeves reads as woven cloth[2m > [22m[2mright, film: the weave's fine part is within the approved pictures', its coarse part is held and the sheet's colour is held
+[22m[39mright film: fine 0.379, coarse 0.036, light 68.4, 96.9, 136.7
+
+[90mstdout[2m | tests/hands.denim-weave.test.ts[2m > [22m[2mthe denim of his sleeves reads as woven cloth[2m > [22m[2mright, rough: the weave's fine part is within the approved pictures', its coarse part is held and the sheet's colour is held
+[22m[39mright rough: fine 0.347, coarse 0.036, light 68.8, 97.4, 137.2
+
+[90mstdout[2m | tests/hands.denim-weave.test.ts[2m > [22m[2mthe sleeve's normal picture holds no ripple that nobody sees[2m > [22m[2mleft: the film's normal picture and the rough tier's normal sheet pack as a weave does
+[22m[39mleft: denim_normal 1004581 bytes, rough_sheet_normal 602835 bytes
+
+[90mstdout[2m | tests/hands.denim-weave.test.ts[2m > [22m[2mthe sleeve's normal picture holds no ripple that nobody sees[2m > [22m[2mright: the film's normal picture and the rough tier's normal sheet pack as a weave does
+[22m[39mright: denim_normal 1004581 bytes, rough_sheet_normal 602835 bytes
+
+[90mstdout[2m | tests/hands.pull.test.ts
+[22m[39mpinches on seeds 1987, 2, 5, 9: 10; the wrist's highest over the card's top edge -44 mm (bar 60); the wrist's highest 1.053 m (eyes 1.2); nearest to the card's middle on the hand's own side 56 mm
+
+[90mstdout[2m | tests/hands.denim-weave.test.ts[2m > [22m[2mthe sleeve's cloth holds no spots[2m > [22m[2mleft: between the ribs and the broad light and dark the colour sheet lies even, on film and on the rough tier
+[22m[39mleft: film mottle 0.0197, dark 0.64 %; rough mottle 0.0239, dark 2.12 %
+
+[90mstdout[2m | tests/hands.pull.test.ts[2m > [22m[2mthe three loose fingers at the pinch stay out of the fan's other cards (ruling B696, 5)[2m > [22m[2mfor each card of a fan of five and a fan in either hand: coming in, closing, blending into the card's grip and drawing out, each loose fingertip's ball is 0 mm or more from every card
+[22m[39m[pull] the three loose fingertips' nearest to a card: fan in the right hand, the left pulls card 2, coming in (50 in 100 out): the middle fingertip 11.4 mm from card 1
+[pull] the three loose fingertips' nearest to a card: fan in the left hand, the right pulls card 0, coming in (38 in 100 out): the middle fingertip 15.5 mm from card 2
+
+[90mstdout[2m | tests/hands.pull.test.ts[2m > [22m[2mthe three loose fingers at the pinch stay out of the fan's other cards (ruling B696, 5)[2m > [22m[2min the night: from the reach in until the hand lets the card go, each loose fingertip's ball is 0 mm or more from every card left in the fan
+[22m[39m[pull] in the night, 10 pinches on seeds 1987, 2, 5, 9: the three loose fingertips' nearest to a card left in the fan: seed 2, the left hand pulls card.15 at tick 4256: the middle fingertip 11.2 mm from card.15 at tick 4240 (curls 0.05 0.64 0.30 0.30 0.30)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.pull.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 216[2mms[22m[39m
+[90mstdout[2m | tests/hands.denim-weave.test.ts[2m > [22m[2mthe sleeve's cloth holds no spots[2m > [22m[2mright: between the ribs and the broad light and dark the colour sheet lies even, on film and on the rough tier
+[22m[39mright: film mottle 0.0197, dark 0.64 %; rough mottle 0.0239, dark 2.12 %
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.denim-weave.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 6247[2mms[22m[39m
+     [33m[2m✓[22m[39m left, film: the weave's fine part is within the approved pictures', its coarse part is held and the sheet's colour is held [33m 2006[2mms[22m[39m
+     [33m[2m✓[22m[39m left, rough: the weave's fine part is within the approved pictures', its coarse part is held and the sheet's colour is held [33m 338[2mms[22m[39m
+     [33m[2m✓[22m[39m right, film: the weave's fine part is within the approved pictures', its coarse part is held and the sheet's colour is held [33m 2184[2mms[22m[39m
+     [33m[2m✓[22m[39m right, rough: the weave's fine part is within the approved pictures', its coarse part is held and the sheet's colour is held [33m 373[2mms[22m[39m
+     [33m[2m✓[22m[39m left: between the ribs and the broad light and dark the colour sheet lies even, on film and on the rough tier [33m 739[2mms[22m[39m
+     [33m[2m✓[22m[39m right: between the ribs and the broad light and dark the colour sheet lies even, on film and on the rough tier [33m 596[2mms[22m[39m
+[90mstdout[2m | tests/hands.makers-alloc.test.ts[2m > [22m[2mthe four makers of the hands: rot, qAxis, fingerChain, thumbChain[2m > [22m[2mmake no array where a kept one is handed to them, and only the answer's own where none is
+[22m[39mrot: arrays made with a kept one handed in 0, with none 1; objects 0 and 0
+qAxis: arrays made with a kept one handed in 0, with none 1; objects 0 and 0
+fingerChain left: arrays made with a kept one handed in 0, with none 5; objects 0 and 0
+thumbChain left: arrays made with a kept one handed in 0, with none 5; objects 1 and 1
+fingerChain right: arrays made with a kept one handed in 0, with none 5; objects 0 and 0
+thumbChain right: arrays made with a kept one handed in 0, with none 5; objects 1 and 1
+the most arrays one call made: with a kept one 0 (bar 0); with none: rot 1 (bar 1), qAxis 1 (bar 1), fingerChain 5 (bar 5), thumbChain 5 (bar 5)
+
+[90mstdout[2m | tests/hands.makers-alloc.test.ts[2m > [22m[2mthe four makers of the hands: rot, qAxis, fingerChain, thumbChain[2m > [22m[2mthe hand's readers make these arrays a call and no more: shownCurls 1, pinchPointLocal 1, handPoints 16, jointsOf 308
+[22m[39marrays made in math.ts and skeleton.ts by one call: shownCurls 1, pinchPointLocal 1, handPoints 16, jointsOf 308
+
+[90mstdout[2m | tests/hands.makers-alloc.test.ts[2m > [22m[2mthe four makers of the hands: rot, qAxis, fingerChain, thumbChain[2m > [22m[2manswer the same bit for bit as before, with a kept array and without
+[22m[39manswers read against the makers as they stood: 126036; numbers that differ: 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.makers-alloc.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 309[2mms[22m[39m
+[90mstdout[2m | tests/hands.cuff.test.ts
+[22m[39m[cuff] THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/hands.cuff.test.ts[2m > [22m[2mthe cuff's lip does not dip[2m > [22m[2mleft rough: round the arm the lip's place up the arm differs by no more than 5 mm
+[22m[39m[cuff] left rough: the lip up the arm from the wrist, mm, as the file has it -1.6 to 20.4 (the dip 22.1); made ready -3.2 to 0.2 (3.3)
+
+[90mstdout[2m | tests/hands.cuff.test.ts[2m > [22m[2mthe cuff's lip does not dip[2m > [22m[2mright rough: round the arm the lip's place up the arm differs by no more than 5 mm
+[22m[39m[cuff] right rough: the lip up the arm from the wrist, mm, as the file has it -1.6 to 1.2 (the dip 2.8); made ready -2.4 to -0.4 (2.0)
+
+[90mstdout[2m | tests/hands.cuff.test.ts[2m > [22m[2mthe cuff's lip does not dip[2m > [22m[2mleft film: round the arm the lip's place up the arm differs by no more than 5 mm
+[22m[39m[cuff] left film: the lip up the arm from the wrist, mm, as the file has it -1.7 to 20.5 (the dip 22.2); made ready -3.0 to 0.4 (3.5)
+
+[90mstdout[2m | tests/hands.cuff.test.ts[2m > [22m[2mthe cuff's lip does not dip[2m > [22m[2mright film: round the arm the lip's place up the arm differs by no more than 5 mm
+[22m[39m[cuff] right film: the lip up the arm from the wrist, mm, as the file has it -1.7 to 0.8 (the dip 2.5); made ready -1.8 to 0.1 (1.9)
+
+[90mstdout[2m | tests/hands.bet.test.ts[2m > [22m[2mthe page's own bet, by a carry, on the real table[2m > [22m[2mthe ante from each of his three money places: the thing rests past the line; no other thing moves over 5 mm but the stack the game's own play pays; the holding wrist's step stays inside the reach's speed
+[22m[39mthe ante by a carry, MEASURED (seed 2, mouse, stack.You.14 from (-0.324, 0.298) by the left hand): rests at (-0.007, 0.749, 0.057), past the line true; tick 3755 read {"do":"push_stacks","stacks":1}; tick 3754 the game: ante_paid 1 stack(s); the game's own play: none of his; every other thing moved at most 0.00 mm () to the tick the bet was read (3755); the holding wrist's largest step 9.68 mm
+the ante by a carry, MEASURED (seed 2, mouse, stack.You.13 from (-0.270, 0.346) by the left hand): rests at (-0.007, 0.749, 0.057), past the line true; tick 3755 read {"do":"push_stacks","stacks":1}; tick 3754 the game: ante_paid 1 stack(s); the game's own play: none of his; every other thing moved at most 0.00 mm () to the tick the bet was read (3755); the holding wrist's largest step 9.69 mm
+the ante by a carry, MEASURED (seed 2, mouse, roll.You.0 from (-0.172, 0.292) by the left hand): rests at (0.064, 0.767, 0.067), past the line true; tick 3762 read {"do":"push_stacks","stacks":5}; tick 3761 the game: ante_paid 1 stack(s); the game's own play: stack.You.14 420.6 mm to (-0.035, -0.007) by the table's way from tick 3762, 30 ticks; every other thing moved at most 0.00 mm () to the tick the bet was read (3762); the holding wrist's largest step 10.30 mm
+
+[90mstdout[2m | tests/hands.bet.test.ts[2m > [22m[2mthe page's own bet, by a carry, on the real table[2m > [22m[2ma bet at his next turn of the round, of two stacks laid one after the other before the first is read: both rest past the line, the two are read as one move, no other thing moves over 5 mm
+[22m[39ma later bet of two stacks, MEASURED (seed 2, mouse, his turn {"actor":"You","what":"turn"}): stack.You.12 by the left hand rests at (-0.045, 0.755, 0.059), past the line true; stack.You.13 by the left hand rests at (0.060, 0.743, 0.067), past the line true; 89 ticks from the first let go to the second let go; tick 5173 read {"do":"push_stacks","stacks":2}; tick 5172 the game: move bet 1 stack(s), 1 slid back; in the 120 ticks after: stack.You.12 0.0 mm to (-0.045, 0.059), spot pot, by the table's way from tick undefined; stack.You.13 0.0 mm to (0.060, 0.067), spot pile, by the table's way from tick undefined; by the table's own ways none; of his paid by the table none; every other thing moved at most 0.00 mm () to tick 5173; the holding wrist's largest step 36.67 mm (tick 5072, stack.You.13)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.bet.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 12621[2mms[22m[39m
+     [33m[2m✓[22m[39m the ante from each of his three money places: the thing rests past the line; no other thing moves over 5 mm but the stack the game's own play pays; the holding wrist's step stays inside the reach's speed [33m 9579[2mms[22m[39m
+     [33m[2m✓[22m[39m a bet at his next turn of the round, of two stacks laid one after the other before the first is read: both rest past the line, the two are read as one move, no other thing moves over 5 mm [33m 3039[2mms[22m[39m
+[90mstdout[2m | tests/hands.cuff.test.ts[2m > [22m[2mthe cuff covers the watch at rest and through the night[2m > [22m[2mrough: no point of the case, the face or the strap seen from the eyes, at rest and at every 20th tick of hand.whole seed 1987
+[22m[39m[cuff] rough, at rest: points of the watch seen from the eyes: case 0, face 0, strap 0
+[cuff] rough, the night of seed 1987 (the list read), 465 ticks looked at: ticks with a point of the watch seen 0; the most points 0
+
+[90mstdout[2m | tests/hands.arm.test.ts[2m > [22m[2mthe player's arms: the forearm runs to an elbow solved from a shoulder fixed to the seat (B650, 2)[2m > [22m[2mat every tick of hand.whole on seeds 1987, 2, 5 and 9, both arms: no point of a sleeve above the eyes, each elbow 0.20 m or more below them on its own side, the sleeve run to the solved elbow
+[22m[39m[arm] the wrist's bend as drawn, the most: left 56.0 degrees (seed 9 left tick 4640), right 71.243 (seed 2 right tick 6379); bar 75; ticks over 0. Ticks on which the drawn line was brought toward the solved one to hold it, seeds 1987 / 2 / 5 / 9: 0 / 0 / 0 / 0 (bar 20 a night); of them the turn passed the flat 15 on 0, the largest turn among them 0.0 degrees (none; the hand itself 0.0)
+[arm] over 4 nights of 9300 ticks, both arms: a sleeve's highest point 1.113 m (seed 1987 left tick 4121; eyes 1.2); the solved elbow's highest 0.969 m (seed 1987 left tick 4122); a forearm's length up the drawn sleeve, highest 0.969 m (seed 1987 left tick 4122; bar 1.00); an elbow's nearest to the middle 0.042 m (seed 1987 left tick 4045); the drawn sleeve off the solved elbow at most 45.136 degrees (seed 9 right tick 7102); a bone off its length at most 0.00 mm
+[arm] ticks over a bar (two arms, 74400 arm-ticks): sleeve above the eyes 0; solved elbow too high 0; drawn elbow too high 0; over the middle 0; sleeve off the elbow 0; a bone off its length 0
+[arm] the sleeve's line, the most turn in one tick: left 8.9 degrees (seed 5 left tick 4679; the hand itself 4.9; bar 9), right 11.2 (seed 9 right tick 7103; the hand itself 4.5; bar 15, or the hand's own turn and 1); ticks over the bar 0
+[arm] ticks on which a drawn sleeve turned over 15 degrees, seeds 1987 / 2 / 5 / 9: 0 / 0 / 0 / 0; over the bar read with the hand's own turn (B1012, 4): 0 / 0 / 0 / 0
+
+[90mstdout[2m | tests/hands.arm.test.ts[2m > [22m[2mthe player's arms: the forearm runs to an elbow solved from a shoulder fixed to the seat (B650, 2)[2m > [22m[2mfor a hand anywhere a headset can put it, turned any way: the elbow 0.20 m or more below the eyes on its own side, the sleeve run to it, nothing not a number
+[22m[39m[arm] 20,000 wrists in a box 1.6 by 1.0 by 1.3 m, turned any way: the elbow's highest 1.340 m, its nearest to the middle -0.800 m, the sleeve off it at most 0.0000 degrees
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.arm.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 43224[2mms[22m[39m
+     [33m[2m✓[22m[39m at every tick of hand.whole on seeds 1987, 2, 5 and 9, both arms: no point of a sleeve above the eyes, each elbow 0.20 m or more below them on its own side, the sleeve run to the solved elbow [33m 42103[2mms[22m[39m
+     [33m[2m✓[22m[39m for a hand anywhere a headset can put it, turned any way: the elbow 0.20 m or more below the eyes on its own side, the sleeve run to it, nothing not a number [33m 1114[2mms[22m[39m
+[90mstdout[2m | tests/hands.cuff.test.ts[2m > [22m[2mthe cuff covers the watch at rest and through the night[2m > [22m[2mfilm: no point of the case, the face or the strap seen from the eyes, at rest and at every 20th tick of hand.whole seed 1987
+[22m[39m[cuff] film, at rest: points of the watch seen from the eyes: case 0, face 0, strap 0
+[cuff] film, the night of seed 1987 (the list read), 93 ticks looked at: ticks with a point of the watch seen 0; the most points 0
+
+[90mstdout[2m | tests/hands.letgo-named.test.ts[2m > [22m[2mthe let-go with a named place, the hands' side (the lead's B1908, 2)[2m > [22m[2ma stack and the keys sent past the bound on a table that takes a place: the stroke is made at the set speed, the table's play is asked nothing, and on the tick of the let-go the hands' slice names the thing and the pointer's place bare, with no call of the table's free place from the hand (B1950, 1); a thing laid within the reach names no place
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stack sent to (0.44, 0): let go at tick 3806; the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33 (a step at the set speed: 33.33)
+stack sent to (0.44, 0): the table's answer (0.2650, 0.0905); named on the let-go's tick: tick 3806 stack.You.14 (0.4400, 0.0000); ticks with a place named at any other time: 0; ticks on which the press was left in world.hands.presses: 0
+stack sent to (0.44, 0): calls of the port's freePlace from the hand 0; the table's answer lies 197.0 mm from the place named
+keys sent to (0.44, 0): let go at tick 3800; the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33 (a step at the set speed: 33.33)
+keys sent to (0.44, 0): the table's answer (0.3111, -0.1139); named on the let-go's tick: tick 3800 keys (0.4400, 0.0000); ticks with a place named at any other time: 0; ticks on which the press was left in world.hands.presses: 0
+keys sent to (0.44, 0): calls of the port's freePlace from the hand 0; the table's answer lies 172.0 mm from the place named
+keys sent to (0.3, -0.33): let go at tick 3800; the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33 (a step at the set speed: 33.33)
+keys sent to (0.3, -0.33): the table's answer (0.3000, -0.3300); named on the let-go's tick: tick 3800 keys (0.3000, -0.3300); ticks with a place named at any other time: 0; ticks on which the press was left in world.hands.presses: 0
+keys sent to (0.3, -0.33): calls of the port's freePlace from the hand 0; the table's answer lies 0.0 mm from the place named
+stack sent to (0, -0.3): let go at tick 3806; the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33 (a step at the set speed: 33.33)
+stack sent to (0, -0.3): the table's answer (0.0000, -0.3000); named on the let-go's tick: tick 3806 stack.You.14 (0.0000, -0.3000); ticks with a place named at any other time: 0; ticks on which the press was left in world.hands.presses: 0
+stack sent to (0, -0.3): calls of the port's freePlace from the hand 0; the table's answer lies 0.0 mm from the place named
+a stack laid at (0.1, 0.3), within the reach: let go true; ticks with a place named: 0
+calls of the table's play inside a tick: 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-press.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 43300[2mms[22m[39m
+     [33m[2m✓[22m[39m a press held on each man's glass: the wrist never past the arm's length, nothing taken, the glass where it lay [33m 6718[2mms[22m[39m
+     [33m[2m✓[22m[39m every thing the mouse can take: one past the arm's length that the game does not mean for the player is not reached for and does not move [33m 12121[2mms[22m[39m
+     [33m[2m✓[22m[39m the things the game means for the player reach as they did: each is taken, on a table nothing else has touched [33m 20458[2mms[22m[39m
+     [33m[2m✓[22m[39m the keys go to the hand nearer them when it is free, and to the hand the mouse is on when it is not (ruling B1275, 5) [33m 3066[2mms[22m[39m
+     [33m[2m✓[22m[39m the way back (?handsHover=0): with the flag off a press on a man's glass sends the hand to it as it did [33m 936[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 3203[2mms[22m[39m
+     [33m[2m✓[22m[39m the watch: W raises it, H presses it (the help), R and L held for a second are the two items [33m 1247[2mms[22m[39m
+     [33m[2m✓[22m[39m the same events at the same ticks give the same poses at every tick [33m 354[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.moves.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 4234[2mms[22m[39m
+     [33m[2m✓[22m[39m the watch: raising it shows it; a fingertip opens the help; the two items want a press held for a second [33m 1133[2mms[22m[39m
+[90mstdout[2m | tests/hands.cuff.test.ts[2m > [22m[2mthe band rides back only when the watch is turned to the eyes[2m > [22m[2mno ride at any tick of hand.whole on seeds 1987, 2, 5 and 9; the whole ride in the reading pose
+[22m[39m[cuff] ticks of the four nights (the list read) with the band ridden back: 0 of 37200 (the most 0.0 mm); at rest 0.0 mm; in the reading pose 36.0 mm of 36
+
+[90mstdout[2m | tests/hands.cuff.test.ts[2m > [22m[2mthe band rides back only when the watch is turned to the eyes[2m > [22m[2mrough: in the reading pose the whole face and 2 mm of the case round it are clear of the cuff
+[22m[39m[cuff] rough, the reading pose: points of the face and of the ring 2 mm round it behind the cuff, seen from the eyes: 0 of 336
+
+[90mstdout[2m | tests/hands.cuff.test.ts[2m > [22m[2mthe band rides back only when the watch is turned to the eyes[2m > [22m[2mrough: from rest to the reading pose in six steps, no point of the wrist's skin under the band stands outside the cloth
+[22m[39m[cuff] rough, rest to the reading pose in six steps: points of skin outside the cloth at each: 0, 0, 0, 0, 0, 0, 0
+
+[90mstdout[2m | tests/hands.cuff.test.ts[2m > [22m[2mthe band rides back only when the watch is turned to the eyes[2m > [22m[2mfilm: in the reading pose the whole face and 2 mm of the case round it are clear of the cuff
+[22m[39m[cuff] film, the reading pose: points of the face and of the ring 2 mm round it behind the cuff, seen from the eyes: 0 of 336
+
+[90mstdout[2m | tests/hands.cuff.test.ts[2m > [22m[2mthe band rides back only when the watch is turned to the eyes[2m > [22m[2mfilm: from rest to the reading pose in six steps, no point of the wrist's skin under the band stands outside the cloth
+[22m[39m[cuff] film, rest to the reading pose in six steps: points of skin outside the cloth at each: 0, 0, 0, 0, 0, 0, 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.cuff.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 68978[2mms[22m[39m
+     [33m[2m✓[22m[39m rough: no point of the case, the face or the strap seen from the eyes, at rest and at every 20th tick of hand.whole seed 1987 [33m 12049[2mms[22m[39m
+     [33m[2m✓[22m[39m film: no point of the case, the face or the strap seen from the eyes, at rest and at every 20th tick of hand.whole seed 1987 [33m 22588[2mms[22m[39m
+     [33m[2m✓[22m[39m no ride at any tick of hand.whole on seeds 1987, 2, 5 and 9; the whole ride in the reading pose [33m 32215[2mms[22m[39m
+     [33m[2m✓[22m[39m film: from rest to the reading pose in six steps, no point of the wrist's skin under the band stands outside the cloth [33m 1253[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.forearm.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1114[2mms[22m[39m
+[90mstdout[2m | tests/hands.lean.test.ts[2m > [22m[2mthe reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)[2m > [22m[2mthe bound's lean (ruling B1319, 2 a), the reach's flag off: the shoulder comes toward a wrist past the arm's 0.56 m by what the wrist is past it, 0.08 m at the most, along the line to the wrist; up to 0.56 m it stands
+[22m[39m[lean] the bound's lean: 960 wrists, 486 past 0.56 m; the shoulder's lean 0.0800 m at the most (the bar: 0.08)
+
+[90mstdout[2m | tests/hands.lean.test.ts[2m > [22m[2mthe reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)[2m > [22m[2ma real player: the hand is drawn where its source says, however far, and the shoulder is drawn toward it
+[22m[39m[lean] a real player: 2880 wrists out to 1.5 m from the seat's shoulder, the head at 3 places: the wrist as drawn 0.5400 m from its shoulder at the most (the arm 0.56), the shoulder drawn 1.182 m toward the hand at the most
+
+[90mstdout[2m | tests/hands.table-port-alloc.test.ts[2m > [22m[2mthe hands' port to the table throws little away[2m > [22m[2manswers as it did before, value for value: on every tick of two nights, and with each thing of his set down by hand at 25 places in 5 states
+[22m[39mlist read
+same answers: {"ticks":7200,"moneyPast":73,"cardsHeld":765,"busy":84,"setDown":2625,"setCardsPast":55,"setMoneyPast":165,"setKeysPast":11}; not the same: 0
+
+[90mstdout[2m | tests/hands.table-port-alloc.test.ts[2m > [22m[2mthe hands' port to the table throws little away[2m > [22m[2mmakes at most 1024 bytes a tick over 7200 ticks of night.first seed 2
+[22m[39mlist read
+
+[90mstdout[2m | tests/hands.letgo-named.test.ts[2m > [22m[2mthe let-go with a named place, the hands' side (the lead's B1908, 2)[2m > [22m[2mthe made-up player on seeds 1987, 2, 5 and 9, the bound's flag on, on a table that takes a place: his last stroke asks the table's play nothing, is made at the set speed, and names the thing and its place on the tick he lets it go
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+the made-up player, seed 1987: let-goes that name a place: 3: tick 3750 left stack.You.14 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 9391 left stack.You.12 to (0.1100, 0.0400), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 10962 left stack.You.13 to (0.1100, 0.0400), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; of them with a step off the set speed: 0; with the thing still held or another tick named: 0; ticks on which the press was left in world.hands.presses: 0
+the made-up player, seed 2: let-goes that name a place: 3: tick 3818 left stack.You.14 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 5421 left stack.You.12 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 9738 left stack.You.13 to (0.1100, 0.0400), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; of them with a step off the set speed: 0; with the thing still held or another tick named: 0; ticks on which the press was left in world.hands.presses: 0
+the made-up player, seed 5: let-goes that name a place: 9: tick 3853 left stack.You.14 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 5153 left stack.You.12 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 6008 left stack.You.13 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 8347 left stack.You.10 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 8486 left stack.You.11 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 8619 left stack.You.8 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 8761 left stack.You.9 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 9626 left stack.You.6 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 9770 left stack.You.7 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; of them with a step off the set speed: 0; with the thing still held or another tick named: 0; ticks on which the press was left in world.hands.presses: 0
+the made-up player, seed 9: let-goes that name a place: 4: tick 3892 left stack.You.14 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 8324 left stack.You.12 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 8468 left stack.You.13 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; tick 11217 left stack.Donnie.14 to (0.1100, 0.0450), the wrist's last 5 steps, mm: 33.33, 33.33, 33.33, 33.33, 33.33; of them with a step off the set speed: 0; with the thing still held or another tick named: 0; ticks on which the press was left in world.hands.presses: 0
+the made-up player: calls of the table's play inside a tick: 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.letgo-named.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 44663[2mms[22m[39m
+     [33m[2m✓[22m[39m a stack and the keys sent past the bound on a table that takes a place: the stroke is made at the set speed, the table's play is asked nothing, and on the tick of the let-go the hands' slice names the thing and the pointer's place bare, with no call of the table's free place from the hand (B1950, 1); a thing laid within the reach names no place [33m 11480[2mms[22m[39m
+     [33m[2m✓[22m[39m the made-up player on seeds 1987, 2, 5 and 9, the bound's flag on, on a table that takes a place: his last stroke asks the table's play nothing, is made at the set speed, and names the thing and its place on the tick he lets it go [33m 33180[2mms[22m[39m
+[90mstdout[2m | tests/hands.table-port-alloc.test.ts[2m > [22m[2mthe hands' port to the table throws little away[2m > [22m[2mmakes at most 1024 bytes a tick over 7200 ticks of night.first seed 2
+[22m[39mgarbage: 7200 ticks, 532.39 MB in all, 2.81 MB under the port's file, 410 bytes a tick; playerCards:375 1.86, pastTheLine:337 0.78, layout:312 0.06, cardOf:280 0.05, pastLine:100 0.05, setIn:125 0.02
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.table-port-alloc.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 9123[2mms[22m[39m
+     [33m[2m✓[22m[39m answers as it did before, value for value: on every tick of two nights, and with each thing of his set down by hand at 25 places in 5 states [33m 6262[2mms[22m[39m
+     [33m[2m✓[22m[39m makes at most 1024 bytes a tick over 7200 ticks of night.first seed 2 [33m 2859[2mms[22m[39m
+[90mstdout[2m | tests/hands.cuff-button.test.ts[2m > [22m[2mthe cuff's button on the back of the cuff[2m > [22m[2mthe button's middle is within 15 degrees of the middle of the wrist's back, both hands, both tiers
+[22m[39mMEASURED rough left: the button's middle -9.2 degrees from the back's middle toward the little finger's side, 26.6 mm behind the cuff's edge, 0.38 mm from the cloth, 5.8 mm from the watch's case; the readied cloth's lip at the least -3.18 mm up the arm
+MEASURED rough right: the button's middle -9.2 degrees from the back's middle toward the little finger's side, 26.6 mm behind the cuff's edge, 1.03 mm from the cloth; the readied cloth's lip at the least -2.40 mm up the arm
+MEASURED film left: the button's middle -9.2 degrees from the back's middle toward the little finger's side, 26.7 mm behind the cuff's edge, 0.38 mm from the cloth, 5.7 mm from the watch's case; the readied cloth's lip at the least -3.04 mm up the arm
+MEASURED film right: the button's middle -9.2 degrees from the back's middle toward the little finger's side, 26.7 mm behind the cuff's edge, 0.60 mm from the cloth; the readied cloth's lip at the least -1.78 mm up the arm
+
+[90mstdout[2m | tests/hands.cuff-button.test.ts[2m > [22m[2mthe cuff's button on the back of the cuff[2m > [22m[2mon the hand as the page makes it ready, the button's top stands 2 mm or more over the cloth under it and its underside does not float over it
+[22m[39mMEASURED rough left, readied: the button's top 3.64 mm over the highest point of the cloth under it, its underside -0.81 mm over it
+MEASURED rough right, readied: the button's top 3.97 mm over the highest point of the cloth under it, its underside -0.47 mm over it
+MEASURED film left, readied: the button's top 2.94 mm over the highest point of the cloth under it, its underside -1.45 mm over it
+MEASURED film right, readied: the button's top 3.34 mm over the highest point of the cloth under it, its underside -1.12 mm over it
+
+[90mstdout[2m | tests/hands.cuff-button.test.ts[2m > [22m[2mthe cuff's button on the back of the cuff[2m > [22m[2mthe button is 14.2 to 15.7 mm across, as the approved pictures hold it against the cuff and the wrist, both hands, both tiers
+[22m[39mMEASURED rough left: the button 15.00 mm across
+MEASURED rough right: the button 15.00 mm across
+MEASURED film left: the button 15.00 mm across
+MEASURED film right: the button 15.00 mm across
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.cuff-button.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 607[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.one-watch.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1323[2mms[22m[39m
+     [33m[2m✓[22m[39m film: built.ts leaves the case and the face out with the watch up or the help open, keeps the strap, and brings them back [33m 482[2mms[22m[39m
+[90mstdout[2m | tests/hands.fan-pinch.test.ts[2m > [22m[2ma card out of the fan the other hand holds is taken by a pinch alone (rulings B650 (3), B3440 (a))[2m > [22m[2m25.1 mm from the grip point: a controller's trigger and a tracked hand's pinch take it; a squeeze alone and a hand closed by its last three fingers with the index out take none
+[22m[39m[fan-pinch] a controller: the trigger alone: pinch 1.00 (the most on the way 1.00), last three fingers 0.30, index 0.25; took the card on tick 5 of the closing
+[fan-pinch] a controller: the trigger with the squeeze: pinch 1.00 (the most on the way 1.00), last three fingers 0.95, index 0.75; took the card on tick 5 of the closing
+[fan-pinch] a controller: the squeeze alone: pinch 0.00 (the most on the way 0.00), last three fingers 0.95, index 0.75; took none in 66 ticks
+[fan-pinch] a tracked hand: thumb and index pinched, the rest loose: pinch 1.00 (the most on the way 1.00), last three fingers 0.12, index 0.69; took the card on tick 3 of the closing
+[fan-pinch] a tracked hand: thumb and index pinched, the rest curled in: pinch 1.00 (the most on the way 1.00), last three fingers 0.90, index 0.69; took the card on tick 3 of the closing
+[fan-pinch] a tracked hand: pointing, as it presses the watch (CURLS.point): pinch 0.00 (the most on the way 0.29), last three fingers 0.85, index 0.09; took none in 66 ticks
+[fan-pinch] a tracked hand: the last three fingers closed, the index a quarter curled: pinch 0.45 (the most on the way 0.58), last three fingers 0.90, index 0.26; took none in 66 ticks
+[fan-pinch] a tracked hand: a whole fist: pinch 0.83 (the most on the way 0.91), last three fingers 0.90, index 0.89; took the card on tick 3 of the closing
+
+[90mstdout[2m | tests/hands.fan-pinch.test.ts[2m > [22m[2ma card out of the fan the other hand holds is taken by a pinch alone (rulings B650 (3), B3440 (a))[2m > [22m[2ma tracked hand that is a whole fist when it closes at the card takes none: its index tip lies in at the palm, 8 mm or more nearer than a pinch's
+[22m[39m[fan-pinch] the index tip's distance from the palm's middle, shut, mm: the whole fist 34.6 (pinch read 0.83), the pinch with the rest loose 48.9, the pinch with the rest curled in 48.9; the fist is 14.3 nearer than the nearer pinch
+[fan-pinch] shut in one tick at the card: the whole fist took none in 66 ticks; the pinch with the rest loose took the card on tick 1; the pinch with the rest curled in took the card on tick 1
+[fan-pinch] closing over 6 ticks at the card (printed, no bar on the fist): the whole fist took the card on tick 3, the hand then at pinch 0.81, its index tip 63.5 mm from the palm's middle; the pinch with the rest loose took the card on tick 3, the hand then at pinch 0.78, its index tip 67.0 mm from the palm's middle; the pinch with the rest curled in took the card on tick 3, the hand then at pinch 0.78, its index tip 67.0 mm from the palm's middle
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.fan-pinch.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 237[2mms[22m[39m
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (left, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.40, palm 2.21
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (left, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.32, palm 2.13
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (right, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.46, index 0.43, middle 0.37, ring 0.25, little 0.52, palm 2.39
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (right, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.39, index 0.31, middle 0.37, ring 0.25, little 0.30, palm 2.11
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mat the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+[22m[39mhouse card carried, MEASURED (the mouse on the left hand, taken by right and left): 491 ticks in the blended grip (26 more while it blends in), 2 different states of the hand, carried 0.306 m from where it lay; most points between the faces on either tier 0; through: none
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mat the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+[22m[39mhouse card carried, MEASURED (the mouse on the right hand, taken by right and left): 491 ticks in the blended grip (26 more while it blends in), 2 different states of the hand, carried 0.306 m from where it lay; most points between the faces on either tier 0; through: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.house-card.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 9701[2mms[22m[39m
+     [33m[2m✓[22m[39m the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands [33m 622[2mms[22m[39m
+     [33m[2m✓[22m[39m at the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers [33m 9077[2mms[22m[39m
+[90mstdout[2m | tests/hands.bowl-opening.test.ts[2m > [22m[2mthe standing bowl of peanuts[2m > [22m[2ma hand that closes with its grip point in the opening holds nothing; one that closes over the wall from outside takes the bowl as before
+[22m[39m[bowl-opening] list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[bowl-opening] in the opening, pinch, no turn: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, pinch, no turn: holds nothing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening, pinch, z 180: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, pinch, z 180: holds nothing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening, pinch, z +90: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, pinch, z +90: holds nothing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening, pinch, z -90: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, pinch, z -90: holds nothing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening, pinch, x +90: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, pinch, x +90: holds peanut_bowl from tick 0 of the closing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening, pinch, x -90: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, pinch, x -90: holds nothing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening, fist, no turn: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, fist, no turn: holds nothing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening, fist, z 180: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, fist, z 180: holds nothing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening, fist, z +90: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, fist, z +90: holds nothing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening, fist, z -90: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, fist, z -90: holds nothing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening, fist, x +90: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, fist, x +90: holds peanut_bowl from tick 0 of the closing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening, fist, x -90: holds peanut.0 from tick 1 of the closing; the clay grip point 0.0 mm from its place at the closing; the bowl moved 0.0 mm
+[bowl-opening] outside, fist, x -90: holds nothing; the clay grip point 0.0 mm from its place at the closing
+[bowl-opening] in the opening: 12 of 12 hold nothing or a peanut (12 a peanut) and leave the bowl where it stood; outside: 2 of 12 take the bowl (pinch, x +90; fist, x +90)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.table.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 21266[2mms[22m[39m
+     [33m[2m✓[22m[39m takes the line from the table's layout data, never a number of its own [33m 322[2mms[22m[39m
+     [33m[2m✓[22m[39m the fan's plate lies below the cards' middles by the table's own number [33m 991[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 2: ante, bet, three cards swapped (the new ones picked up off his row), check by a knock, show: to hand_ended [33m 2732[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 4: check, then a fold (the whole fan laid past the line): to hand_ended [33m 1570[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 5: calls and a raise: to hand_ended [33m 3127[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 7: four cards slid over are refused and stay where they lie; he takes one back and the three count: to hand_ended [33m 2956[2mms[22m[39m
+     [33m[2m✓[22m[39m the same seed gives the same poses at every tick and the same hand [33m 2742[2mms[22m[39m
+     [33m[2m✓[22m[39m the same hand by emulated tracked hands (25 joints a hand, through the tracked-hand reader) ends the same way [33m 3807[2mms[22m[39m
+     [33m[2m✓[22m[39m with world.hands.autoplay on, autoplayHands plays the hand over any other source; off, the other source is passed through [33m 2593[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 2: the reader hands each named move on once and tells no show of its own from the cards the table turned [33m 394[2mms[22m[39m
+[90mstdout[2m | tests/hands.sleeve-folds.test.ts[2m > [22m[2mthe sleeve's folds across the forearm[2m > [22m[2mthe half of the sleeve turned to the eyes holds 4 or more slanting dents 30 mm or longer within 90 mm of the hem on the film tier, 3 or more on the rough tier, both hands
+[22m[39mMEASURED rough left: 5 rings within 90 mm; what slants lies -3.29 to 2.46 mm from the sleeve's own run; dents 30 mm or longer: 3 (103, 38, 38 mm), shorter: 2
+MEASURED rough right: 5 rings within 90 mm; what slants lies -3.36 to 2.45 mm from the sleeve's own run; dents 30 mm or longer: 3 (101, 60, 39 mm), shorter: 2
+MEASURED film left: 11 rings within 90 mm; what slants lies -2.94 to 2.43 mm from the sleeve's own run; dents 30 mm or longer: 4 (107, 94, 75, 43 mm), shorter: 2
+MEASURED film right: 11 rings within 90 mm; what slants lies -2.85 to 2.26 mm from the sleeve's own run; dents 30 mm or longer: 4 (105, 97, 74, 54 mm), shorter: 1
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.sleeve-folds.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 165[2mms[22m[39m
+[90mstdout[2m | tests/hands.bowl-opening.test.ts[2m > [22m[2mthe standing bowl of peanuts[2m > [22m[2mno closing takes the bowl on a tick on which the table reads the grip point in its opening, or after one
+[22m[39m[bowl-opening] list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[bowl-opening] down the axis at 5 mm a tick, pinch, closing on tick (0 = the first tick the table reads the point in the opening): -3: the bowl on tick -3; -2: the bowl on tick -2; -1: the bowl on tick -1; 0: no bowl; 1: no bowl; 2: no bowl; 3: no bowl
+[bowl-opening] down the axis at 5 mm a tick, fist, closing on tick (0 = the first tick the table reads the point in the opening): -3: the bowl on tick -3; -2: the bowl on tick -2; -1: the bowl on tick -1; 0: no bowl; 1: no bowl; 2: no bowl; 3: no bowl
+[bowl-opening] down the axis at 15 mm a tick, pinch, closing on tick (0 = the first tick the table reads the point in the opening): -3: the bowl on tick -2; -2: the bowl on tick -2; -1: the bowl on tick -1; 0: no bowl; 1: no bowl; 2: no bowl; 3: no bowl
+[bowl-opening] down the axis at 15 mm a tick, fist, closing on tick (0 = the first tick the table reads the point in the opening): -3: the bowl on tick -2; -2: the bowl on tick -2; -1: the bowl on tick -1; 0: no bowl; 1: no bowl; 2: no bowl; 3: no bowl
+[bowl-opening] down the axis at 30 mm a tick, pinch, closing on tick (0 = the first tick the table reads the point in the opening): -3: no bowl; -2: no bowl; -1: no bowl; 0: no bowl; 1: no bowl; 2: no bowl; 3: no bowl
+[bowl-opening] down the axis at 30 mm a tick, fist, closing on tick (0 = the first tick the table reads the point in the opening): -3: no bowl; -2: no bowl; -1: no bowl; 0: no bowl; 1: no bowl; 2: no bowl; 3: no bowl
+[bowl-opening] down the axis at 36.7 mm a tick, pinch, closing on tick (0 = the first tick the table reads the point in the opening): -3: no bowl; -2: no bowl; -1: no bowl; 0: no bowl; 1: no bowl; 2: no bowl; 3: no bowl
+[bowl-opening] down the axis at 36.7 mm a tick, fist, closing on tick (0 = the first tick the table reads the point in the opening): -3: no bowl; -2: no bowl; -1: no bowl; 0: no bowl; 1: no bowl; 2: no bowl; 3: no bowl
+[bowl-opening] 56 closings on the way down: 0 take the bowl on or after the tick the table reads the point in the opening; 12 take it before that tick, over the opening
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.bowl-opening.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 7136[2mms[22m[39m
+     [33m[2m✓[22m[39m a hand that closes with its grip point in the opening holds nothing; one that closes over the wall from outside takes the bowl as before [33m 3055[2mms[22m[39m
+     [33m[2m✓[22m[39m no closing takes the bowl on a tick on which the table reads the grip point in its opening, or after one [33m 4079[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-fanrow.test.ts[2m > [22m[2mthe fan held by the mouse[2m > [22m[2mis held still while the button is down, the wrists 0.2 m apart, and is laid in his row inside 60 ticks of the button's up
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+the fan in the hand from tick 16 of the hold; the last tick on which a wrist stepped over 1 mm: 60
+the fan held: from tick 61 of the hold to its end the largest wrist step 0.768 mm, the wrists nearest 0.2000 m; right wrist (-0.012, 0.961, 0.448), left (-0.140, 0.825, 0.520)
+the fan let go: the five in his row from tick 16 after the button's up; at tick 60 each lies 0.0, 0.0, 0.0, 0.0, 0.0 mm from where it lay before the press, 0.0, 0.0, 0.0, 0.0, 0.0 mm over the height it lay at
+where the five lie at tick 60: card.15 (-0.148, 0.740, 0.418); card.26 (-0.074, 0.740, 0.418); card.11 (0.000, 0.740, 0.418); card.45 (0.074, 0.740, 0.418); card.42 (0.148, 0.740, 0.418)
+
+[90mstdout[2m | tests/hands.mouse-fanrow.test.ts[2m > [22m[2mthe fan held by the mouse[2m > [22m[2mis laid past his line where he lets it go there: the five lie past the line, no card back in his row
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+the fan let go over (0, 0.06): 5 of his cards lie in no hand, 5 past his line, their middle (-0.010, 0.019); in his row 5; pending {"actor":"You","what":"turn"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-fanrow.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 7661[2mms[22m[39m
+     [33m[2m✓[22m[39m is held still while the button is down, the wrists 0.2 m apart, and is laid in his row inside 60 ticks of the button's up [33m 4830[2mms[22m[39m
+     [33m[2m✓[22m[39m is laid past his line where he lets it go there: the five lie past the line, no card back in his row [33m 2828[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.small-shadows.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1920[2mms[22m[39m
+     [33m[2m✓[22m[39m asked nothing, the tier decides: every mesh of a film hand casts; a rough hand's small parts cast none; all receive [33m 427[2mms[22m[39m
+     [33m[2m✓[22m[39m smallShadows: true is the same as asking nothing on the film tier, and smallShadows: false on the rough tier [33m 720[2mms[22m[39m
+[90mstdout[2m | tests/hands.lean.test.ts[2m > [22m[2mthe reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)[2m > [22m[2mthe made-up player's four nights[2m > [22m[2mno wrist past 0.56 m from its shoulder at any tick; the head's lean 0.35 m at the most and inside the seat's head box
+[22m[39m[lean] THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.; the ride off
+seed 1987: ticks with a wrist past 0.56 m, left / right: from the shoulder over the seat 275 / 55 (farthest 0.849 m), from the shoulder as drawn 0 / 0 (farthest 0.5400 m); the head's lean 0.301 m at the most (tick 7321; side 0.087, down 0.094, forward 0.273), its largest move in a tick 19.4 mm; a wrist held up nearest the head 0.275 m (right tick 4087, the wrist at 0.261 1.002 0.697, the head at 0.022 1.136 0.676, holding fan.You); the shoulder off its set place by the head on 209 ticks, 0.116 m at the most
+seed 2: ticks with a wrist past 0.56 m, left / right: from the shoulder over the seat 388 / 0 (farthest 0.849 m), from the shoulder as drawn 0 / 0 (farthest 0.5400 m); the head's lean 0.298 m at the most (tick 7675; side 0.086, down 0.093, forward 0.271), its largest move in a tick 18.3 mm; a wrist held up nearest the head 0.233 m (right tick 4611, the wrist at 0.261 1.002 0.697, the head at 0.066 1.130 0.684, holding fan.You); the shoulder off its set place by the head on 242 ticks, 0.114 m at the most
+seed 5: ticks with a wrist past 0.56 m, left / right: from the shoulder over the seat 851 / 0 (farthest 0.845 m), from the shoulder as drawn 0 / 0 (farthest 0.5400 m); the head's lean 0.293 m at the most (tick 1789; side 0.085, down 0.092, forward 0.266), its largest move in a tick 19.4 mm; a wrist held up nearest the head 0.232 m (right tick 4864, the wrist at 0.261 1.002 0.697, the head at 0.066 1.128 0.682, holding fan.You); the shoulder off its set place by the head on 488 ticks, 0.129 m at the most
+seed 9: ticks with a wrist past 0.56 m, left / right: from the shoulder over the seat 453 / 0 (farthest 0.845 m), from the shoulder as drawn 0 / 0 (farthest 0.5400 m); the head's lean 0.295 m at the most (tick 9150; side 0.085, down 0.092, forward 0.268), its largest move in a tick 19.2 mm; a wrist held up nearest the head 0.234 m (right tick 4888, the wrist at 0.261 1.002 0.697, the head at 0.065 1.129 0.684, holding fan.You); the shoulder off its set place by the head on 278 ticks, 0.122 m at the most
+
+[90mstdout[2m | tests/hands.held-back-by.test.ts[2m > [22m[2ma hand held back by a man says by whom[2m > [22m[2meach tick it is held back has the man, the part, the wrist's speed and fist or open
+[22m[39m[held-back-by] list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[held-back-by] a slap on Vince's cheek: held back 3 ticks, a row on 3, none on 0; men: Vince 3; parts: face 3; hand: open 3; speed 0.00 to 8.43 m/s; the lead's speed 8.43 m/s; the first row: tick 7, Vince, face, 8.43 m/s, open
+[held-back-by] a fist at Vince's face: held back 3 ticks, a row on 3, none on 0; men: Vince 3; parts: face 3; hand: fist 3; speed 0.00 to 8.43 m/s; the lead's speed 8.43 m/s; the first row: tick 7, Vince, face, 8.43 m/s, fist
+[held-back-by] a pat on Donnie's shoulder: held back 51 ticks, a row on 51, none on 0; men: Donnie 51; parts: chest 10, shoulder 41; hand: open 51; speed 0.00 to 1.20 m/s; the lead's speed 1.20 m/s; the first row: tick 29, Donnie, chest, 1.20 m/s, open
+[held-back-by] a hand on Sal's crown: held back 59 ticks, a row on 59, none on 0; men: Sal 59; parts: face 7, hair 52; hand: open 59; speed 0.00 to 1.71 m/s; the lead's speed 1.71 m/s; the first row: tick 40, Sal, face, 1.71 m/s, open
+[held-back-by] a hand on Donnie's crown: held back 77 ticks, a row on 77, none on 0; men: Donnie 77; parts: face 7, hair 70; hand: open 77; speed 0.00 to 1.47 m/s; the lead's speed 1.47 m/s; the first row: tick 31, Donnie, face, 1.47 m/s, open
+
+[90mstdout[2m | tests/hands.held-back-by.test.ts[2m > [22m[2ma hand held back by a man says by whom[2m > [22m[2min an autoplayed night `blocked` is the felt's push: no row by a man, and the clay wrist within REST_LAG_M of the source's
+[22m[39m[held-back-by] list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[held-back-by] autoplay, night.first seed 2, left: blocked on 3000 of 3000 ticks, a row on 0; the clay wrist at most 5.8 mm from the source's, at most 5.8 mm over it; the source's wrist at the least 30.0 mm over the felt; holds a thing on 0 ticks
+[held-back-by] autoplay, night.first seed 2, right: blocked on 3000 of 3000 ticks, a row on 0; the clay wrist at most 5.8 mm from the source's, at most 5.8 mm over it; the source's wrist at the least 30.0 mm over the felt; holds a thing on 0 ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.held-back-by.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 2860[2mms[22m[39m
+     [33m[2m✓[22m[39m each tick it is held back has the man, the part, the wrist's speed and fist or open [33m 2112[2mms[22m[39m
+     [33m[2m✓[22m[39m in an autoplayed night `blocked` is the felt's push: no row by a man, and the clay wrist within REST_LAG_M of the source's [33m 746[2mms[22m[39m
+[90mstdout[2m | tests/hands.freeplace-calls.test.ts[2m > [22m[2mthe hands' calls of the table's free place (the lead's B1768, 3)[2m > [22m[2mno call made inside a tick passes a margin or asks for the fan: each has three arguments and names a thing that is not the fan
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[freeplace-calls] the port offers the free place; calls counted: the mouse, stack to (0.2, 0.3): 1; the mouse, keys to (0.2, 0.3): 1; the mouse, keys to (0, -0.15): 0; the made-up player, seed 5: 0; the made-up player, seed 9: 0; calls of the table's in the port's file: 1, with 3 arguments; other files of src/hands that call it: 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.player.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 10010[2mms[22m[39m
+     [33m[2m✓[22m[39m is played to its end: ante, bets, the draw, the showdown or a fold, each read from what the hands did [33m 4031[2mms[22m[39m
+     [33m[2m✓[22m[39m the same seed gives the same hand: the same happenings on the same ticks and the same poses at every tick [33m 1411[2mms[22m[39m
+     [33m[2m✓[22m[39m the same hand by emulated tracked hands (25 joints a hand, through the tracked-hand reader) ends the same way [33m 1514[2mms[22m[39m
+     [33m[2m✓[22m[39m too few: the stacks stay past the line and it stays his turn; the rest then makes the call [33m 1108[2mms[22m[39m
+     [33m[2m✓[22m[39m too many: stacks beyond what the round allows are slid back to him [33m 1126[2mms[22m[39m
+     [33m[2m✓[22m[39m all in: with less than the bet costs he pushes all he has, and it is not too few [33m 526[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-hover.test.ts[2m > [22m[2mthe idle hover of the mouse hands stays on the arm (B1237, 2)[2m > [22m[2mwith the pointer left where the page starts it, neither wrist is farther than 0.56 m from its shoulder
+[22m[39m[hover] the pointer never moved: the right wrist 0.560 m from its shoulder, the left wrist 0.441 m; farthest at any tick 0.560 m
+
+[90mstdout[2m | tests/hands.mouse-hover.test.ts[2m > [22m[2mthe idle hover of the mouse hands stays on the arm (B1237, 2)[2m > [22m[2mevery aim over the table, the right hand: at every tick 0.56 m or less; over the aim where the arm reaches it, else as far toward it as the arm goes
+[22m[39m[hover] right: 97 aims over the table, the hand over the aim at 10, every aim the arm reaches clear of the other hand (worst 0.0 mm off), at the arm's length toward it at 56, short of the other hand at 31; farthest wrist at any tick 0.560 m; the pinch point's height off 80 mm over the felt by 0.0 mm at the most; the settled hand moves 0.000 mm a tick at the most; the wrists 0.2000 m apart at the nearest; the resting hand moved 0.000 mm from where it rests at the most
+
+[90mstdout[2m | tests/hands.mouse-hover.test.ts[2m > [22m[2mthe idle hover of the mouse hands stays on the arm (B1237, 2)[2m > [22m[2mevery aim over the table, the left hand: at every tick 0.56 m or less; over the aim where the arm reaches it, else as far toward it as the arm goes
+[22m[39m[hover] left: 97 aims over the table, the hand over the aim at 10, every aim the arm reaches clear of the other hand (worst 0.0 mm off), at the arm's length toward it at 56, short of the other hand at 31; farthest wrist at any tick 0.560 m; the pinch point's height off 80 mm over the felt by 0.0 mm at the most; the settled hand moves 0.000 mm a tick at the most; the wrists 0.2000 m apart at the nearest; the resting hand moved 0.000 mm from where it rests at the most
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-hover.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1710[2mms[22m[39m
+     [33m[2m✓[22m[39m every aim over the table, the right hand: at every tick 0.56 m or less; over the aim where the arm reaches it, else as far toward it as the arm goes [33m 905[2mms[22m[39m
+     [33m[2m✓[22m[39m every aim over the table, the left hand: at every tick 0.56 m or less; over the aim where the arm reaches it, else as far toward it as the arm goes [33m 742[2mms[22m[39m
+[90mstdout[2m | tests/hands.lean.test.ts[2m > [22m[2mthe reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)[2m > [22m[2mthe made-up player's four nights[2m > [22m[2mno wrist past 0.56 m from its shoulder at any tick; the head's lean 0.35 m at the most and inside the seat's head box; with the ride, no hand held up nearer the head than 0.35 m
+[22m[39m[lean] THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.; the ride on
+seed 1987: ticks with a wrist past 0.56 m, left / right: from the shoulder over the seat 280 / 92 (farthest 0.849 m), from the shoulder as drawn 0 / 0 (farthest 0.5400 m); the head's lean 0.301 m at the most (tick 7321; side 0.087, down 0.094, forward 0.273), its largest move in a tick 19.4 mm; a wrist held up nearest the head 0.385 m (right tick 4061, the wrist at 0.268 1.001 0.669, the head at 0.007 1.199 0.871, holding fan.You); the shoulder off its set place by the head on 209 ticks, 0.116 m at the most
+seed 2: ticks with a wrist past 0.56 m, left / right: from the shoulder over the seat 581 / 35 (farthest 0.849 m), from the shoulder as drawn 0 / 0 (farthest 0.5400 m); the head's lean 0.298 m at the most (tick 7315; side 0.086, down 0.093, forward 0.271), its largest move in a tick 18.1 mm; a wrist held up nearest the head 0.383 m (right tick 6059, the wrist at 0.254 1.018 0.679, the head at 0.000 1.200 0.900, holding fan.You); the shoulder off its set place by the head on 261 ticks, 0.114 m at the most
+seed 5: ticks with a wrist past 0.56 m, left / right: from the shoulder over the seat 1060 / 310 (farthest 0.845 m), from the shoulder as drawn 0 / 0 (farthest 0.5400 m); the head's lean 0.293 m at the most (tick 1789; side 0.085, down 0.092, forward 0.266), its largest move in a tick 19.4 mm; a wrist held up nearest the head 0.365 m (right tick 5730, the wrist at 0.179 1.002 0.651, the head at 0.000 1.200 0.900, holding fan.You); the shoulder off its set place by the head on 508 ticks, 0.129 m at the most
+seed 9: ticks with a wrist past 0.56 m, left / right: from the shoulder over the seat 644 / 76 (farthest 0.845 m), from the shoulder as drawn 0 / 0 (farthest 0.5400 m); the head's lean 0.295 m at the most (tick 9117; side 0.085, down 0.092, forward 0.268), its largest move in a tick 19.2 mm; a wrist held up nearest the head 0.384 m (right tick 5976, the wrist at 0.251 1.002 0.687, the head at 0.000 1.200 0.900, holding fan.You); the shoulder off its set place by the head on 298 ticks, 0.122 m at the most
+
+[90mstdout[2m | tests/hands.ease.test.ts[2m > [22m[2mthe drawn sleeve's ease: the mean line of eight ticks, told to the drawing by the frame (B866, 1)[2m > [22m[2ma still at T is the same arm reached by the whole night, read from the take, or stepped from T - 8
+[22m[39m[ease] list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[ease] seed 9, 7500 ticks: the frame's wrists from the take equal the stepped night's at every tick; 7493 stills (every tick from 8 on) reckoned three ways (the whole night, the take alone, stepped from T - 8), both arms: the same arm number for number; the right sleeve drawn off its own tick's line on 273 of them, the most 45.1 degrees (tick 7413); told only four ticks, the arm at that tick is another
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.ease.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 25938[2mms[22m[39m
+     [33m[2m✓[22m[39m a still at T is the same arm reached by the whole night, read from the take, or stepped from T - 8 [33m 25932[2mms[22m[39m
+[90mstdout[2m | tests/hands.lean.test.ts[2m > [22m[2mthe reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)[2m > [22m[2mthe made-up player's four nights[2m > [22m[2mthe bound (ruling B1319, 3 and 4), the reach's flag off: at every tick of the two nights that went past it, no wrist is farther than 0.71 m from the shoulder the sleeve is drawn from, and that shoulder leans 0.08 m at the most
+[22m[39m[lean] THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.; the bound on
+seed 1987: the farthest wrist from its drawn shoulder, left 0.7096 m (tick 1676, holding null), right 0.7082 m (tick 5331, holding fan.You); the shoulder's lean 0.0800 m at the most
+seed 5: the farthest wrist from its drawn shoulder, left 0.7096 m (tick 1779, holding null), right 0.4749 m (tick 6046, holding fan.You); the shoulder's lean 0.0800 m at the most
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.lean.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 88153[2mms[22m[39m
+     [33m[2m✓[22m[39m a real player: the hand is drawn where its source says, however far, and the shoulder is drawn toward it [33m 351[2mms[22m[39m
+       [33m[2m✓[22m[39m no wrist past 0.56 m from its shoulder at any tick; the head's lean 0.35 m at the most and inside the seat's head box [33m 38434[2mms[22m[39m
+       [33m[2m✓[22m[39m no wrist past 0.56 m from its shoulder at any tick; the head's lean 0.35 m at the most and inside the seat's head box; with the ride, no hand held up nearer the head than 0.35 m [33m 33703[2mms[22m[39m
+       [33m[2m✓[22m[39m the bound (ruling B1319, 3 and 4), the reach's flag off: at every tick of the two nights that went past it, no wrist is farther than 0.71 m from the shoulder the sleeve is drawn from, and that shoulder leans 0.08 m at the most [33m 15551[2mms[22m[39m
+[90mstdout[2m | tests/hands.sleeve-map.test.ts[2m > [22m[2mthe sleeve's map goes one way up the arm (B4473, 2)[2m > [22m[2mright film: from the 19 cm ring to the sleeve's end v changes in one sense; the end ring's own v is level round the arm
+[22m[39m[sleeve-map] right film: 31 rings from 186 to 520 mm, 57 points on the end's own ring; v 0.344 at the first, 0.000 at the end; doubled rings at [285] mm; 29 spans, 0 against the first's sense; the end ring's own v varies by 0.0000 round the arm (bar 0.02)
+
+[90mstdout[2m | tests/hands.sleeve-map.test.ts[2m > [22m[2mthe sleeve's map goes one way up the arm (B4473, 2)[2m > [22m[2mleft film: from the 19 cm ring to the sleeve's end v changes in one sense; the end ring's own v is level round the arm
+[22m[39m[sleeve-map] left film: 31 rings from 186 to 520 mm, 57 points on the end's own ring; v 0.344 at the first, 0.000 at the end; doubled rings at [285] mm; 29 spans, 0 against the first's sense; the end ring's own v varies by 0.0000 round the arm (bar 0.02)
+
+[90mstdout[2m | tests/hands.sleeve-map.test.ts[2m > [22m[2mthe sleeve's map goes one way up the arm (B4473, 2)[2m > [22m[2mright rough: from the 19 cm ring to the sleeve's end v changes in one sense; the end ring's own v is level round the arm
+[22m[39m[sleeve-map] right rough: 9 rings from 187 to 520 mm, 29 points on the end's own ring; v 0.539 at the first, 0.313 at the end; doubled rings at [285] mm; 7 spans, 0 against the first's sense; the end ring's own v varies by 0.0000 round the arm (bar 0.02)
+
+[90mstdout[2m | tests/hands.sleeve-map.test.ts[2m > [22m[2mthe sleeve's map goes one way up the arm (B4473, 2)[2m > [22m[2mleft rough: from the 19 cm ring to the sleeve's end v changes in one sense; the end ring's own v is level round the arm
+[22m[39m[sleeve-map] left rough: 9 rings from 187 to 520 mm, 29 points on the end's own ring; v 0.539 at the first, 0.313 at the end; doubled rings at [285] mm; 7 spans, 0 against the first's sense; the end ring's own v varies by 0.0000 round the arm (bar 0.02)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.sleeve-map.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 275[2mms[22m[39m
+[90mstdout[2m | tests/hands.web.test.ts[2m > [22m[2mthe web between the palm and the thumb's root does not tear (ruling B1088, 2)[2m > [22m[2mleft rough: no step of the thumb's weight over 0.5 across an edge; round a glass no edge over 30 mm longer; the fan and the chip no longer than before
+[22m[39m[web] MEASURED left rough: 11454 edges of the drawn clay; the thumb's weight steps by 0.497 at the most across one, over 0.5 across 0; longest stretch, mm: glass 12.42 (over 30 mm: 0), fan 7.50 (before 17.61), chip 8.89 (before 20.3)
+
+[90mstdout[2m | tests/hands.web.test.ts[2m > [22m[2mthe web between the palm and the thumb's root does not tear (ruling B1088, 2)[2m > [22m[2mright rough: no step of the thumb's weight over 0.5 across an edge; round a glass no edge over 30 mm longer; the fan and the chip no longer than before
+[22m[39m[web] MEASURED right rough: 11534 edges of the drawn clay; the thumb's weight steps by 0.422 at the most across one, over 0.5 across 0; longest stretch, mm: glass 11.96 (over 30 mm: 0), fan 8.08 (before 16.57), chip 10.09 (before 19.9)
+
+[90mstdout[2m | tests/hands.freeplace-calls.test.ts[2m > [22m[2mthe hands' calls of the table's free place (the lead's B1768, 3)[2m > [22m[2mno tick makes more than one call of the table's free place: the mouse's hand laying and sending, and the made-up player on seeds 1987, 2, 5 and 9
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[freeplace-calls] one call a tick: the port offers the free place; calls by run: the mouse, stack to (0.2, 0.3): 1; the mouse, keys to (0.2, 0.3): 1; ticks with a call 2, with more than one 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.freeplace-calls.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 63867[2mms[22m[39m
+     [33m[2m✓[22m[39m no call made inside a tick passes a margin or asks for the fan: each has three arguments and names a thing that is not the fan [33m 23129[2mms[22m[39m
+     [33m[2m✓[22m[39m no tick makes more than one call of the table's free place: the mouse's hand laying and sending, and the made-up player on seeds 1987, 2, 5 and 9 [33m 40736[2mms[22m[39m
+[90mstdout[2m | tests/hands.web.test.ts[2m > [22m[2mthe web between the palm and the thumb's root does not tear (ruling B1088, 2)[2m > [22m[2mleft film: no step of the thumb's weight over 0.5 across an edge; round a glass no edge over 30 mm longer; the fan and the chip no longer than before
+[22m[39m[web] MEASURED left film: 204554 edges of the drawn clay; the thumb's weight steps by 0.318 at the most across one, over 0.5 across 0; longest stretch, mm: glass 8.57 (over 30 mm: 0), fan 4.42 (before 10.6), chip 8.06 (before 20.16)
+
+[90mstdout[2m | tests/hands.web.test.ts[2m > [22m[2mthe web between the palm and the thumb's root does not tear (ruling B1088, 2)[2m > [22m[2mright film: no step of the thumb's weight over 0.5 across an edge; round a glass no edge over 30 mm longer; the fan and the chip no longer than before
+[22m[39m[web] MEASURED right film: 204357 edges of the drawn clay; the thumb's weight steps by 0.334 at the most across one, over 0.5 across 0; longest stretch, mm: glass 8.84 (over 30 mm: 0), fan 4.44 (before 10.59), chip 6.22 (before 20.15)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.web.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1177[2mms[22m[39m
+     [33m[2m✓[22m[39m left film: no step of the thumb's weight over 0.5 across an edge; round a glass no edge over 30 mm longer; the fan and the chip no longer than before [33m 459[2mms[22m[39m
+     [33m[2m✓[22m[39m right film: no step of the thumb's weight over 0.5 across an edge; round a glass no edge over 30 mm longer; the fan and the chip no longer than before [33m 414[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.watch-button.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 1087[2mms[22m[39m
+     [33m[2m✓[22m[39m at every wrist pose it is within 3 mm of the middle of the face at the seat [33m 1074[2mms[22m[39m
+[90mstdout[2m | tests/hands.watch-under-cuff.test.ts[2m > [22m[2mthe left watch lies under the cuff round the palm and the two sides (B417 2b)[2m > [22m[2mrough: the strap's forward edge is at least 2 mm behind the cuff's rim in every slice round the palm and the sides
+[22m[39m[watch-under-cuff] rough: least gap rim to strap 3.00 mm (-180: rim -0.8 strap -3.7; -165: rim 0.2 strap -3.7; -150: rim 1.6 strap -3.7; -135: rim 1.6 strap -3.7; -120: rim 0.7 strap -3.7; -105: rim -0.5 strap -3.7; -90: rim -0.5 strap -3.7; -75: rim 1.3 strap -3.7; -60: rim 1.3 strap -3.7; -45: rim 1.3 strap -3.7; -30: rim -0.0 strap -3.7; -15: rim 0.5 strap -3.7; 0: rim 0.7 strap -3.7)
+
+[90mstdout[2m | tests/hands.watch-under-cuff.test.ts[2m > [22m[2mthe left watch lies under the cuff round the palm and the two sides (B417 2b)[2m > [22m[2mrough: the buckle, under the wrist, is behind the rim and inside the cloth
+[22m[39m[watch-under-cuff] rough: buckle edge -3.3 mm, rim -0.5 mm; buckle's lowest -26.5 mm, cloth's highest -29.0 mm
+
+[90mstdout[2m | tests/hands.watch-under-cuff.test.ts[2m > [22m[2mthe left watch lies under the cuff round the palm and the two sides (B417 2b)[2m > [22m[2mrough: on the back of the wrist the rim is behind the middle of the watch's face, so the face shows
+[22m[39m[watch-under-cuff] rough: face's middle -12.5 mm, rim on the back -20.3 mm
+
+[90mstdout[2m | tests/hands.watch-under-cuff.test.ts[2m > [22m[2mthe left watch lies under the cuff round the palm and the two sides (B417 2b)[2m > [22m[2mfilm: the strap's forward edge is at least 2 mm behind the cuff's rim in every slice round the palm and the sides
+[22m[39m[watch-under-cuff] film: least gap rim to strap 3.25 mm (-180: rim -0.5 strap -3.7; -165: rim 0.2 strap -3.7; -150: rim 1.6 strap -3.7; -135: rim 1.6 strap -3.7; -120: rim 0.7 strap -3.7; -105: rim -0.5 strap -3.7; -90: rim -0.5 strap -3.7; -75: rim 1.3 strap -3.7; -60: rim 1.7 strap -3.7; -45: rim 1.7 strap -3.7; -30: rim 0.4 strap -3.7; -15: rim 1.4 strap -3.7; 0: rim 1.4 strap -3.7)
+
+[90mstdout[2m | tests/hands.watch-under-cuff.test.ts[2m > [22m[2mthe left watch lies under the cuff round the palm and the two sides (B417 2b)[2m > [22m[2mfilm: the buckle, under the wrist, is behind the rim and inside the cloth
+[22m[39m[watch-under-cuff] film: buckle edge -3.3 mm, rim -0.5 mm; buckle's lowest -26.5 mm, cloth's highest -29.0 mm
+
+[90mstdout[2m | tests/hands.watch-under-cuff.test.ts[2m > [22m[2mthe left watch lies under the cuff round the palm and the two sides (B417 2b)[2m > [22m[2mfilm: on the back of the wrist the rim is behind the middle of the watch's face, so the face shows
+[22m[39m[watch-under-cuff] film: face's middle -12.5 mm, rim on the back -20.3 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.watch-under-cuff.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+[90mstdout[2m | tests/hands.fan-spots.test.ts[2m > [22m[2mthe fan held up to look, in the game's own step: the four fingers stay behind the cards (B3217 (3))[2m > [22m[2mthe hold of src/hands/grips.ts: 0 points of the four fingers' clay before the cards' faces, both tiers
+[22m[39m[fan-spots] the hold of src/hands/grips.ts, five cards, the left hand, held up to look in the game's own step: the wrist turned up 1.00 of the way, the curls drawn 0.240, 0.270, 0.385, 0.750, 0.800; points of the four fingers' clay before the cards' faces: rough 0 (index 0, middle 0, ring 0, little 0; the furthest 0.0 mm before a face); film 0 (index 0, middle 0, ring 0, little 0; the furthest 0.0 mm before a face)
+
+[90mstdout[2m | tests/hands.fan-spots.test.ts[2m > [22m[2mthe fan held up to look, in the game's own step: the four fingers stay behind the cards (B3217 (3))[2m > [22m[2mthe hold under trial: 0 points of the four fingers' clay before the cards' faces, both tiers
+[22m[39m[fan-spots] the hold under trial, five cards, the left hand, held up to look in the game's own step: the wrist turned up 1.00 of the way, the curls drawn 0.091, 0.274, 0.138, 0.228, 0.357; points of the four fingers' clay before the cards' faces: rough 0 (index 0, middle 0, ring 0, little 0; the furthest 0.0 mm before a face); film 0 (index 0, middle 0, ring 0, little 0; the furthest 0.0 mm before a face)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.fan-spots.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1013[2mms[22m[39m
+     [33m[2m✓[22m[39m the hold of src/hands/grips.ts: 0 points of the four fingers' clay before the cards' faces, both tiers [33m 517[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.built.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1173[2mms[22m[39m
+     [33m[2m✓[22m[39m the balls-and-sticks builder is never called in a browser, whether the hand files load or not; with no browser it is called once (B473, 3) [33m 863[2mms[22m[39m
+[90mstdout[2m | tests/hands.cuff-hem.test.ts[2m > [22m[2mthe cuff's hem over the sleeve[2m > [22m[2mon every strip round the sleeve the hem's step down to the sleeve is no more than 2.5 mm, both hands, both tiers
+[22m[39mMEASURED rough left: the hem's step down to the sleeve, 28 strips round: least 1.51 mm, the middle strip's 1.59 mm, most 1.68 mm; the hem's widest ring 53.2 mm up the arm
+MEASURED rough right: the hem's step down to the sleeve, 28 strips round: least 1.51 mm, the middle strip's 1.58 mm, most 1.68 mm; the hem's widest ring 50.8 mm up the arm
+MEASURED film left: the hem's step down to the sleeve, 56 strips round: least 1.51 mm, the middle strip's 1.59 mm, most 1.68 mm; the hem's widest ring 53.2 mm up the arm
+MEASURED film right: the hem's step down to the sleeve, 56 strips round: least 1.51 mm, the middle strip's 1.58 mm, most 1.68 mm; the hem's widest ring 50.8 mm up the arm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.cuff-hem.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 162[2mms[22m[39m
+[90mstdout[2m | tests/hands.gather.test.ts[2m > [22m[2mhis bet's gathered pile lies where it is laid (the lead's B1747, 3)[2m > [22m[2mon seeds 5 and 9 each stack of his moves 0.5 mm or less in the 60 ticks after it lands, and none ends over the house card or in the fan's row
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+seed 5: 7 landings; stack.You.14@1781 (0.1100, 0.0450) moved 0.000 mm, into the card -139.7 mm, into the row -276.0 mm; stack.You.12@3080 (0.1100, 0.0450) moved 0.000 mm, into the card -139.7 mm, into the row -276.0 mm; stack.You.13@3929 (0.1100, 0.0450) moved 0.000 mm, into the card -139.7 mm, into the row -276.0 mm; stack.You.10@6261 (0.1100, 0.0450) moved 0.000 mm, into the card -139.7 mm, into the row -276.0 mm; stack.You.11@6406 (0.1100, 0.0450) moved 0.000 mm, into the card -139.7 mm, into the row -276.0 mm; stack.You.8@6542 (0.1100, 0.0450) moved 0.000 mm, into the card -139.7 mm, into the row -276.0 mm; stack.You.9@6690 (0.1100, 0.0450) moved 0.000 mm, into the card -139.7 mm, into the row -276.0 mm
+seed 9: 3 landings; stack.You.14@1822 (0.1100, 0.0450) moved 0.000 mm, into the card -139.7 mm, into the row -276.0 mm; stack.You.12@6248 (0.1100, 0.0450) moved 0.000 mm, into the card -139.7 mm, into the row -276.0 mm; stack.You.13@6399 (0.1100, 0.0450) moved 0.000 mm, into the card -139.7 mm, into the row -276.0 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.gather.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 19254[2mms[22m[39m
+     [33m[2m✓[22m[39m on seeds 5 and 9 each stack of his moves 0.5 mm or less in the 60 ticks after it lands, and none ends over the house card or in the fan's row [33m 19253[2mms[22m[39m
+[90mstdout[2m | tests/hands.seatview.test.ts[2m > [22m[2mthe desktop view from the seat[2m > [22m[2mat rest on room.v1 the middle of each man's head box is inside the frame and Sal's box is whole
+[22m[39mhead box corners inside the frame at rest, 16:9: Sal 8, Vince 5, Donnie 5 of 8; middles across -0.02, -0.79, 0.82
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.seatview.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 570[2mms[22m[39m
+     [33m[2m✓[22m[39m with no view given the eyes look at the middle of the table, and every man's head top is above the top edge (the fault) [33m 539[2mms[22m[39m
+[90mstdout[2m | tests/hands.size.test.ts[2m > [22m[2mthe hand's size over the card it holds, against H5 (B541, 3)[2m > [22m[2mthe thumb, from its tip to its end joint, over the card's long side is within 10 in 100 of H5's 0.367, both hands, both tiers
+[22m[39m[size] left rough: thumb tip to end joint 31.38 mm (end bone 25.5), 0.353 of the card's long side, 0.961 of H5's
+[size] left film: thumb tip to end joint 31.46 mm (end bone 25.5), 0.354 of the card's long side, 0.963 of H5's
+[size] right rough: thumb tip to end joint 31.22 mm (end bone 25.5), 0.351 of the card's long side, 0.956 of H5's
+[size] right film: thumb tip to end joint 31.36 mm (end bone 25.5), 0.352 of the card's long side, 0.960 of H5's
+
+[90mstdout[2m | tests/hands.size.test.ts[2m > [22m[2mthe hand's size over the card it holds, against H5 (B541, 3)[2m > [22m[2mthe thumb's breadth over the card's short side is within 10 in 100 of H5's 0.309, both hands, both tiers
+[22m[39m[size] left rough: thumb 20.00 mm across (19.20 thick), 0.315 of the card's short side, 1.019 of H5's
+[size] left film: thumb 20.45 mm across (19.79 thick), 0.322 of the card's short side, 1.042 of H5's
+[size] right rough: thumb 20.12 mm across (17.86 thick), 0.317 of the card's short side, 1.025 of H5's
+[size] right film: thumb 20.27 mm across (19.44 thick), 0.319 of the card's short side, 1.033 of H5's
+
+[90mstdout[2m | tests/hands.size.test.ts[2m > [22m[2mthe hand's size over the card it holds, against H5 (B541, 3)[2m > [22m[2mthe file's thumb is the skeleton's: the end bone of every file is HAND.thumbBones[2] to 0.01 mm, and the clay ends 4 to 8 mm beyond the tip joint
+[22m[39m[size] left rough: knuckle row 91.8 mm, 1.446 of the card's short side (H5's row is behind its cards: no bar)
+[size] left film: knuckle row 92.1 mm, 1.450 of the card's short side (H5's row is behind its cards: no bar)
+[size] right rough: knuckle row 91.8 mm, 1.446 of the card's short side (H5's row is behind its cards: no bar)
+[size] right film: knuckle row 92.1 mm, 1.450 of the card's short side (H5's row is behind its cards: no bar)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.size.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 726[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-pile.test.ts[2m > [22m[2ma mouse press on a stack that lies under another takes the top stack of that pile (B4120, B4132)[2m > [22m[2meach of the player's stacks pressed in turn, the button kept down: the hand comes to hold the top stack of the pressed pile within 300 ticks, and until it holds no other stack of his lies more than 1 mm from where it lay
+[22m[39mMEASURED a mouse press on each of the player's stacks (seed 2, the first ante asked, 16 stacks, 13 with another over them):
+  stack.You.0 (7 over it, the pile's top stack.You.14): stack.You.14 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.1 (6 over it, the pile's top stack.You.13): stack.You.13 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.2 (6 over it, the pile's top stack.You.14): stack.You.14 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.3 (5 over it, the pile's top stack.You.13): stack.You.13 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.4 (5 over it, the pile's top stack.You.14): stack.You.14 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.5 (4 over it, the pile's top stack.You.13): stack.You.13 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.6 (4 over it, the pile's top stack.You.14): stack.You.14 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.7 (3 over it, the pile's top stack.You.13): stack.You.13 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.8 (3 over it, the pile's top stack.You.14): stack.You.14 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.9 (2 over it, the pile's top stack.You.13): stack.You.13 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.10 (2 over it, the pile's top stack.You.14): stack.You.14 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.11 (1 over it, the pile's top stack.You.13): stack.You.13 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.12 (1 over it, the pile's top stack.You.14): stack.You.14 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.13 (0 over it, the pile's top stack.You.13): stack.You.13 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  stack.You.14 (0 over it, the pile's top stack.You.14): stack.You.14 held 22 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 0.0 mm
+  roll.You.0 (0 over it, the pile's top roll.You.0): roll.You.0 held 31 ticks after the button; before that another stack of his lay 0.0 mm at most from where it lay; the held stack itself 6.0 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-pile.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 26010[2mms[22m[39m
+     [33m[2m✓[22m[39m each of the player's stacks pressed in turn, the button kept down: the hand comes to hold the top stack of the pressed pile within 300 ticks, and until it holds no other stack of his lies more than 1 mm from where it lay [33m 26008[2mms[22m[39m
+[90mstdout[2m | tests/hands.sheets.test.ts[2m > [22m[2mone set of sheets for both hands on the rough tier (B1043, 3)[2m > [22m[2mthe left and right rough files carry the same bytes for each sheet
+[22m[39m[sheets] the same in both rough files: rough_sheet_colour 1280x768 482311 B 6876e4bc7cb95acb; rough_sheet_normal 1280x768 602835 B e15ce0d75866e77e; rough_sheet_orm 1280x768 74321 B 7facae01fc7890e4; rough_sheet_shine 80x48 198 B 2e44e5d7001d2990; rough_sheet_shine_colour 80x48 149 B e531eef4c5cf17d1
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.sheets.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+[90mstdout[2m | tests/hands.betpile-men.test.ts[2m > [22m[2mno man's stack lies into the player's pile (the lead's B1806, 2)[2m > [22m[2mon seeds 1987, 2, 5 and 9 no stack that is not his lies into a stack of his that lies past his line
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[betpile-men] seed 1987: pairs of his laid as a pile (middles within 3 mm): 1
+[betpile-men] seed 2: pairs of his laid as a pile (middles within 3 mm): 1
+[betpile-men] seed 5: pairs of his laid as a pile (middles within 3 mm): 36
+[betpile-men] seed 9: pairs of his laid as a pile (middles within 3 mm): 3
+[betpile-men] pairs of his own: 0; pairs with another man's stack: 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.betpile-men.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 36950[2mms[22m[39m
+     [33m[2m✓[22m[39m on seeds 1987, 2, 5 and 9 no stack that is not his lies into a stack of his that lies past his line [33m 36948[2mms[22m[39m
+[90mstdout[2m | tests/hands.fan-thumb.test.ts[2m > [22m[2mthe fan against R5 H3: the thumb's pad on the top card (the lead's B3378)[2m > [22m[2mthe left hand, the player's fan of one to five cards, both tiers: the middle of the pad's patch lies inside the top card's outline, 10 mm or more from every edge
+[22m[39m[fan-thumb] the pad's patch on the top card (side tier cards: points, mm in the card's frame): left rough 1: 47 points, -10.3 across, -19.4 up, 22.0 from the middle, 21.5 inside the nearest edge; left rough 2: 47 points, -10.3 across, -19.4 up, 22.0 from the middle, 21.5 inside the nearest edge; left rough 3: 47 points, -10.3 across, -19.4 up, 22.0 from the middle, 21.5 inside the nearest edge; left rough 4: 47 points, -10.3 across, -19.4 up, 22.0 from the middle, 21.5 inside the nearest edge; left rough 5: 47 points, -10.3 across, -19.4 up, 22.0 from the middle, 21.5 inside the nearest edge; left film 1: 403 points, -9.9 across, -22.9 up, 24.9 from the middle, 21.6 inside the nearest edge; left film 2: 401 points, -9.9 across, -22.9 up, 24.9 from the middle, 21.6 inside the nearest edge; left film 3: 403 points, -9.9 across, -22.9 up, 24.9 from the middle, 21.6 inside the nearest edge; left film 4: 401 points, -9.9 across, -22.9 up, 24.9 from the middle, 21.6 inside the nearest edge; left film 5: 403 points, -9.9 across, -22.9 up, 24.9 from the middle, 21.6 inside the nearest edge; right rough 1: 41 points, 9.5 across, -24.3 up, 26.1 from the middle, 20.2 inside the nearest edge; right rough 2: 41 points, 9.5 across, -24.3 up, 26.1 from the middle, 20.2 inside the nearest edge; right rough 3: 41 points, 9.5 across, -24.3 up, 26.1 from the middle, 20.2 inside the nearest edge; right rough 4: 41 points, 9.5 across, -24.3 up, 26.1 from the middle, 20.2 inside the nearest edge; right rough 5: 41 points, 9.5 across, -24.3 up, 26.1 from the middle, 20.2 inside the nearest edge; right film 1: 342 points, 12.3 across, -24.8 up, 27.7 from the middle, 19.5 inside the nearest edge; right film 2: 344 points, 12.3 across, -24.8 up, 27.7 from the middle, 19.5 inside the nearest edge; right film 3: 344 points, 12.3 across, -24.8 up, 27.7 from the middle, 19.5 inside the nearest edge; right film 4: 344 points, 12.3 across, -24.8 up, 27.7 from the middle, 19.5 inside the nearest edge; right film 5: 344 points, 12.3 across, -24.8 up, 27.7 from the middle, 19.5 inside the nearest edge
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.fan-thumb.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 569[2mms[22m[39m
+[90mstdout[2m | tests/hands.take-standing.test.ts[2m > [22m[2ma scripted take of a thing that stands[2m > [22m[2mholds the player's glass, a bought glass, the camera, the ball and the lighter, none of them pushed first
+[22m[39m[take-standing] list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[take-standing] the player's own glass, left hand: glass.You kind glass; held 426 of 480 ticks, asked on 426; moved 0.0 mm before it was held; skipped 0
+[take-standing] the player's own glass, right hand: glass.You kind glass; held 435 of 480 ticks, asked on 435; moved 0.0 mm before it was held; skipped 0
+[take-standing] a bought glass: bought.1 kind glass; held 417 of 480 ticks, asked on 417; moved 0.0 mm before it was held; skipped 0
+[take-standing] the bought camera: bought.1 kind camera; held 417 of 480 ticks, asked on 417; moved 0.0 mm before it was held; skipped 0
+[take-standing] the bought ball: bought.1 kind ball; held 415 of 480 ticks, asked on 415; moved 0.0 mm before it was held; skipped 0
+[take-standing] a bought lighter: bought.1 kind lighter; held 415 of 480 ticks, asked on 415; moved 0.0 mm before it was held; skipped 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.take-standing.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 6191[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the player's glass, a bought glass, the camera, the ball and the lighter, none of them pushed first [33m 6189[2mms[22m[39m
+[90mstdout[2m | tests/hands.keepoff.test.ts[2m > [22m[2man empty hand keeps off what stands (the lead's B1658, 4 a)[2m > [22m[2mat every tick of hand.whole on seeds 1987, 2, 5 and 9, a hand that holds nothing is 10 mm or more clear of every standing thing it does not reach for, or over its top
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[keepoff] seed 1987: 0 hand-ticks at a standing thing it does not reach for (and 0 at the thing it reaches for or has let go)
+[keepoff] seed 2: 0 hand-ticks at a standing thing it does not reach for (and 0 at the thing it reaches for or has let go)
+[keepoff] seed 5: 0 hand-ticks at a standing thing it does not reach for (and 0 at the thing it reaches for or has let go)
+[keepoff] seed 9: 0 hand-ticks at a standing thing it does not reach for (and 0 at the thing it reaches for or has let go)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.keepoff.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 44844[2mms[22m[39m
+     [33m[2m✓[22m[39m at every tick of hand.whole on seeds 1987, 2, 5 and 9, a hand that holds nothing is 10 mm or more clear of every standing thing it does not reach for, or over its top [33m 44842[2mms[22m[39m
+[90mstdout[2m | tests/hands.sentto.test.ts[2m > [22m[2ma source names the place of a thing let go (the lead's B1909)[2m > [22m[2m(a) a seeded night whose source names no place carries no sentTo and no count on any tick; its seed and world hash are printed
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[sentto] (a) seed 1987, hand.whole, 9300 ticks: world hash 756791c81c3284a3927c8fbd12ed829d0c7e4e98ac67fe262e4bfe083f0d7c80 (sha256 over the hands' slice of every tick, then the whole world at the end); ticks whose hands carry a sentTo or a count: 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.draw.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1052[2mms[22m[39m
+     [33m[2m✓[22m[39m on every tick of a scripted reach, grab and put-down on the real table the balls are at the joints of the hands the world holds [33m 1022[2mms[22m[39m
+[90mstdout[2m | tests/hands.sentto.test.ts[2m > [22m[2ma source names the place of a thing let go (the lead's B1909)[2m > [22m[2m(b) a sentTo on the tick of the let-go is in the hands' slice on that tick with the thing's id and on no other tick; (c) a sentTo on a tick with no let-go is dropped and counted
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[sentto] (b) the stack stack.You.14 let go at tick 3829; ticks with more.left.sentTo: 1: tick 3829 stack.You.14 (0.2, -0.1)
+[sentto] (c) ticks on which the source named a place: 290; of them with no let-go: 289; dropped and counted (world.hands.more.sentToDropped): 289
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.sentto.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 12374[2mms[22m[39m
+     [33m[2m✓[22m[39m (a) a seeded night whose source names no place carries no sentTo and no count on any tick; its seed and world hash are printed [33m 9739[2mms[22m[39m
+     [33m[2m✓[22m[39m (b) a sentTo on the tick of the let-go is in the hands' slice on that tick with the thing's id and on no other tick; (c) a sentTo on a tick with no let-go is dropped and counted [33m 2633[2mms[22m[39m
+[90mstdout[2m | tests/hands.mans-thing.test.ts[2m > [22m[2ma man's own glass[2m > [22m[2mis not held and not moved by a hand that names it (the scripted hand); the closing is told
+[22m[39m[mans-thing] list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[mans-thing] named, glass.Donnie (owner Donnie): held 0 of 360 ticks, asked on 273; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+[mans-thing] named, glass.Vince (owner Vince): held 0 of 360 ticks, asked on 284; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+[mans-thing] named, glass.Sal (owner Sal): held 0 of 360 ticks, asked on 264; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+
+[90mstdout[2m | tests/hands.mans-thing.test.ts[2m > [22m[2ma man's own glass[2m > [22m[2mis not held and not moved by a hand that only closes on it (no thing named); the closing is told
+[22m[39m[mans-thing] list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[mans-thing] closing alone, glass.Donnie (owner Donnie): held 0 of 360 ticks, asked on 273; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+[mans-thing] closing alone, glass.Vince (owner Vince): held 0 of 360 ticks, asked on 284; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+[mans-thing] closing alone, glass.Sal (owner Sal): held 0 of 360 ticks, asked on 264; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mans-thing.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 3451[2mms[22m[39m
+     [33m[2m✓[22m[39m is not held and not moved by a hand that names it (the scripted hand); the closing is told [33m 2559[2mms[22m[39m
+     [33m[2m✓[22m[39m is not held and not moved by a hand that only closes on it (no thing named); the closing is told [33m 890[2mms[22m[39m
+[90mstdout[2m | tests/hands.reader-relanding.test.ts[2m > [22m[2mthe reader and a told stack that comes to rest anew (the lead's B1776, 2)[2m > [22m[2ma stack already told that wakes with no hand on it and sleeps again past his line is not read again; a fresh one after it is
+[22m[39m[reader] pushes read through the waking: tick 77: 2
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.reader-relanding.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1228[2mms[22m[39m
+     [33m[2m✓[22m[39m a stack already told that wakes with no hand on it and sleeps again past his line is not read again; a fresh one after it is [33m 1226[2mms[22m[39m
+[90mstdout[2m | tests/hands.betspots.test.ts[2m > [22m[2mhis bet's stacks lie beside each other past his line (the lead's B1776, 3)[2m > [22m[2mon seeds 5 and 9 no stack of his that lies past his line rests on another stack of his, but in a pile laid on purpose
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[betspots] seed 5: pairs of his laid as a pile (middles within 3 mm): 21
+[betspots] seed 9: pairs of his laid as a pile (middles within 3 mm): 3
+[betspots] pairs of his own: 0; pairs with another man's stack: 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.betspots.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 17425[2mms[22m[39m
+     [33m[2m✓[22m[39m on seeds 5 and 9 no stack of his that lies past his line rests on another stack of his, but in a pile laid on purpose [33m 17423[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.grips.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 380[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.wrap.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+[90mstdout[2m | tests/hands.watch-fingers.test.ts[2m > [22m[2mthe fingers at the watch's reading pose show their length (the lead's B3225 (3))[2m > [22m[2mwith the left wrist raised to read the watch, all four fingers' ends stand further from their knuckles than 0.2 of the hand's breadth, as the eyes see them
+[22m[39m[watch-fingers] the watch's reading pose, curl 0.25, 0.30, 0.32, 0.34, 0.36: the fingers' ends from their knuckles over the hand's breadth, index to little, 0.51, 0.55, 0.44, 0.29; 4 of 4 over 0.2; the back of the hand stands 8.0 degrees off the line to the eyes
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.watch-fingers.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+[90mstdout[2m | tests/hands.sleeve-frame.test.ts[2m > [22m[2mthe sleeve's see-through end in the seat's picture over a whole night (the lead's B4643)[2m > [22m[2mB4643, an expected fail: hand.whole, seed 1987, over steps 1 to 7400 no step holds a point of a sleeve's thinned stretch inside the seat's frame (MEASURED 797 steps on this tree, against 0)
+[22m[39m[sleeve-frame] hand.whole, seed 1987, steps 1 to 7400: steps with a point of a sleeve's thinned stretch (0.42 to 0.52 m up the built sleeve) inside the seat's frame: 797 (the world's ticks 3656 to 9430); the most at one step: left 264 of 264 points (tick 3743), right 264 of 264 (tick 4965); bar 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.sleeve-frame.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 12556[2mms[22m[39m
+     [33m[2m✓[22m[39m B4643, an expected fail: hand.whole, seed 1987, over steps 1 to 7400 no step holds a point of a sleeve's thinned stretch inside the seat's frame (MEASURED 797 steps on this tree, against 0) [33m 12553[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.watch.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.skip.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 6239[2mms[22m[39m
+     [33m[2m✓[22m[39m hands at rest: after the first two ticks both hands are skipped on every tick, and world.hands is the same tick for tick [33m 1022[2mms[22m[39m
+     [33m[2m✓[22m[39m a whole hand by scripted hands on the real table: the same hands and the same things at every tick with the skip and without [33m 5215[2mms[22m[39m
+[90mstdout[2m | tests/hands.reach.test.ts[2m > [22m[2mno pose asks a wrist farther than 0.50 m from its shoulder, but a reach over the felt (ruling B732, 2)[2m > [22m[2mat every tick of hand.whole on seeds 1987, 2, 5 and 9: wrists past 0.50 m by the line that moved the hand, none outside the reaches
+[22m[39mwrists past 0.5 m from their shoulders, by action
+left back from a reach (pull): 104 of 104 ticks past 0.5 m, farthest 0.748 m (seed 2 tick 4372)
+left back from a reach (rest): 306 of 306 ticks past 0.5 m, farthest 0.812 m (seed 1987 tick 7195)
+left pull: 0 of 888 ticks past 0.5 m
+left reach (knock): 127 of 238 ticks past 0.5 m, farthest 0.529 m (seed 1987 tick 3005)
+left reach (put): 1663 of 1851 ticks past 0.5 m, farthest 0.849 m (seed 1987 tick 7178)
+left reach (take): 1070 of 1356 ticks past 0.5 m, farthest 0.805 m (seed 9 tick 6103)
+left rest: 0 of 32457 ticks past 0.5 m
+right back from a reach (rest): 18 of 18 ticks past 0.5 m, farthest 0.769 m (seed 1987 tick 5317)
+right look: 0 of 12542 ticks past 0.5 m
+right pull: 0 of 5155 ticks past 0.5 m
+right reach (drop): 0 of 12 ticks past 0.5 m
+right reach (put): 42 of 271 ticks past 0.5 m, farthest 0.808 m (seed 1987 tick 5292)
+right reach (take): 0 of 671 ticks past 0.5 m
+right rest: 0 of 18085 ticks past 0.5 m
+right show: 0 of 446 ticks past 0.5 m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.reach.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 34351[2mms[22m[39m
+     [33m[2m✓[22m[39m at every tick of hand.whole on seeds 1987, 2, 5 and 9: wrists past 0.50 m by the line that moved the hand, none outside the reaches [33m 34350[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.stroke-calls.test.ts[2m > [22mthe last stroke and the table's play (the lead's B1732, 3)[2m > [22mwith the bound's flag on, no tick calls the table's play of a thing let go (restOf, letGoAhead), and the hands' own step takes over 2.0 ms on no tick of a carry past the bound: the mouse's hand sending a stack and the keys, and the made-up player on seeds 1987, 2, 5 and 9
+[31m[1mAssertionError[22m: the port's all: its worst single call inside a tick, the least of 3 reads (3.51, 2.76, 3.02), ms (the mouse, stack to (0.44, 0)): expected 2.7638829999996233 to be less than or equal to 2[39m
+[36m [2m❯[22m tests/hands.stroke-calls.test.ts:[2m437:14[22m[39m
+    [90m435|[39m               `the port's ${c.name}: its worst single call inside a ti…
+    [90m436|[39m             )
+    [90m437|[39m             [33m.[39m[34mtoBeLessThanOrEqual[39m([33mTICK_MS[39m)[33m;[39m
+    [90m   |[39m              [31m^[39m
+    [90m438|[39m       [35mfor[39m ([35mconst[39m s [35mof[39m reads)
+    [90m439|[39m         expect
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.stroke-calls.test.ts[2m > [22mthe last stroke and the table's play (the lead's B1732, 3)[2m > [22mwith the bound's flag on, no tick calls the table's play of a thing let go (restOf, letGoAhead), and the hands' own step takes over 2.0 ms on no tick of a carry past the bound: the mouse's hand sending a stack and the keys, and the made-up player on seeds 1987, 2, 5 and 9
+[31m[1mAssertionError[22m: the mouse, stack to (0.44, 0): the hands' own step, its worst tick, the least of 3 reads (5.60 at tick 3764, 2.97 at tick 3768, 4.44 at tick 3818), ms: expected 2.9679489999998623 to be less than or equal to 2[39m
+[36m [2m❯[22m tests/hands.stroke-calls.test.ts:[2m444:12[22m[39m
+    [90m442|[39m             `${s.run}: the hands' own step, its worst tick, the least …
+    [90m443|[39m           )
+    [90m444|[39m           [33m.[39m[34mtoBeLessThanOrEqual[39m([33mTICK_MS[39m)[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m445|[39m     }[33m,[39m
+    [90m446|[39m   )[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m77 passed[39m[22m[90m (78)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m460 passed[39m[22m[2m | [22m[36m1 expected fail[39m[90m (462)[39m
+[2m   Start at [22m 10:54:06
+[2m   Duration [22m 510.30s[2m (transform 6.62s, setup 0ms, import 72.70s, tests 1396.40s, environment 8ms)[22m
+
+JSON report written to /tmp/fg/lv/g.hands.base.json
