@@ -1,0 +1,59 @@
+page_steps_words.txt -- THE WORDS OF THE SUM page_steps_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS AND BEFORE ANY NUMBER OF IT IS READ.
+Asked by the lead in B6014 (2). By /root/vince_head_second. A read by files and kept stills alone: no make, no draw, no build, no test. It writes
+prints alone. It rules nothing, moves no bar, calls no row met. No file of the tree is changed; config/look.json and src/core/sampler.ts are READ.
+
+WHERE THE STEP LIVES (read by me in the tree at 85a2bb58, text read, MEASURED as a read of text): src/core/sampler.ts holds the page's last pass:
+  c = max(sum of the samples, 0); c = aces(c) [color *= exposure / 0.6; inputMat; RRTAndODTFit; outputMat; clamp 0..1] when the curve is "aces";
+  c = c * gain + lift; luma = dot(c, (0.2126, 0.7152, 0.0722)); c = mix(luma, c, saturation); out = toSrgb(clamp(c, 0, 1)).
+  config/look.json holds the numbers: "exposure" 1.0, "toneCurve" "aces", "grade": gain 1.13, 0.93, 0.93; lift 0, 0, 0; saturation 1.
+  src/core/headsetgrade.ts writes the same sums for a headset session; the page's stills go by sampler.ts (STATED by headsetgrade.ts's own head lines).
+  That my kept stills were drawn through this pass with these numbers is STATED by those files' words; the tool checks it only so far as part (c) does.
+
+WHAT THE SUM TAKES IN: the kept lit stills of the placed pair at the join's C rest, close view and seat view, rough and film (four stills,
+  /tmp/vh/joinrest/L_C_<tier>/vince_<tier>_{close,seat}_rest.png); the placed head files in the tree; the kept pose; the unlit drawn colour of all
+  that shows of the head, the kinds, the columns and each column's line px exactly as lit_shift_close.py (close) and seat_kinds_read.py (seat) make
+  them (their own lines, taken from their files at run time, from their imports to their first print); the numbers of config/look.json; the
+  constants of sampler.ts, which the tool asserts to stand in that file letter for letter before it uses them.
+
+RUN BACKWARD, px by px (each is a rule on one px): toSrgb (by its inverse); saturation (about the luma, which the step keeps); lift and gain;
+  outputMat (by its inverse); RRTAndODTFit (each channel a quotient of two squares: the root that is not negative); inputMat (by its inverse); the
+  exposure / 0.6.
+NOT RUN BACKWARD AND LEFT OUT, said plainly: (1) the 8-bit rounding of the still (each channel within half a step of 255; not undone); (2) the three
+  cuts to 0..1 (a channel that stands at 0 or 255 in the still, or leaves 0..1 on the way back, cannot be taken back: such px are COUNTED and left
+  out of part (c)'s like, and in part (b) they keep the value the inverse gives with the cut value); (3) the mean of the tier's samples over the px,
+  the lens and the shutter: it stands BEFORE the curve, so a px taken back is that mean itself, and the lens's blur is not undone; (4) any glow:
+  I find none in sampler.ts (the tool prints a count of the words bloom and glow in that file).
+
+WHAT IT GIVES OUT, one view and one tier a run (rough before film; the close view before the seat's):
+ (a) THE PX TAKEN BACK: three pictures beside the LIT STILL as it stands:
+       G = the colour step alone taken back (toSrgb's inverse, saturation, lift, gain; then written again with toSrgb);
+       GC = the colour step and the tone curve taken back, written with toSrgb (so that it stands in the same writing as the unlit drawn colour);
+       GC-lin = the same px as plain linear numbers, not written with toSrgb.
+     and the count of px in the columns' rows that could not be taken back whole (a channel at 0 or 255, or outside the curve's reach).
+ (b) THE ROW'S OWN COUNT on each: the red band over the lips' line, by own_picture_close.py's rule as it stands (close: the 170 columns x 488..657;
+     the line's px the least Lum of the LIT still in y 440..510; the skin's q the mean of rows y1-84..y1-73; the band = the px going up from y1-1
+     whose q stays at or over the skin's q + 2.0 without a break, never past y1-72; under likewise). At the SEAT view the same rule brought to the
+     seat's px by 6.05 (the 28 columns x 624..651; the line's px the least Lum in y 363..369; the skin's q the mean of rows y1-14..y1-12 and
+     y1+11..y1+13; never past y1-11 and y1+10): it is NOT the reader of record. Printed: middle, least, greatest, columns with 0, for the LIT STILL,
+     G, GC, GC-lin and the UNLIT DRAWN COLOUR; q by row, the middle over the columns, for each. Beside them the 8.0 px (rough) and 7.0 px (film) of
+     the lit stills and the 0.0 px of the head's own picture at the close view, as addendum R has them.
+ (c) THE SAME RULES FORWARD on the kept unlit values: for each px of the sets OVER, UNDER and BEHIND (as the two tools have them), its unlit drawn
+     colour made linear, times a light of colour W, times one number k, through FOUR variants: FULL (curve, then gain); CURVE ALONE (gain 1, 1, 1);
+     GAIN ALONE (no curve: cut to 0..1, then gain); NEITHER. k is found for each px and variant so that the Lum of what comes out equals the Lum
+     of that px in the lit still (so the model is laid at the lit still's own brightness, px by px). W is run twice: WHITE (1, 1, 1) and the LAMP's
+     colour "#ffe6c2" made linear. What light fell on a px is NOT read: both are a guess of the light's colour and are named so.
+     Printed for each set, by the lit still's Lum in steps of 10: the px; the MEASURED lit q less unlit q; and for each W and variant the model's q
+     less the unlit q; the px whose k could not be found are counted and left out.
+ q = 100 (R - G) / (R + G + B); Lum = 0.2126 R + 0.7152 G + 0.0722 B; on values written with toSrgb times 255, unless a line says linear.
+
+WHAT WOULD COUNT AS THE SUM EXPLAINING MY READ (written before any number; these are not bars of the table and move none):
+ E1, THE FALL OF q WITH BRIGHTNESS. In set OVER, over the steps that hold 20 px or more: the measured fall is the lit-less-unlit of the brightest
+     such step less that of the dimmest. A variant GIVES THE FALL if its own fall over the same two steps is at least half the measured fall.
+     The FULL variant EXPLAINS THE READ, for a W, if in every such step its number stands within 1.0 of the measured. If FULL does so for neither W
+     it is said so, and the cause stays UNKNOWN so far as it is not within 1.0. Which of the two steps gives the fall is read from CURVE ALONE and
+     GAIN ALONE by the same half; if neither reaches half: NEITHER, UNKNOWN.
+ E2, THE RED BAND. If the band's middle on GC (curve and colour step taken back) is at least half the lit still's middle on the same view and
+     tier, the band STANDS BEFORE the two steps (then the light, or what stands before the curve, gives it). If it is under half, the band COMES
+     WITH the steps; with which, by G: if G's middle is under half the lit still's, with the colour step; else with the curve. If the lit still's
+     own middle is 0.0 on a view and tier (the seat's rule is new), E2 is not read there and that is said.
+ Each of E1 and E2 is printed for each view and tier as MEASURED with its numbers, or UNKNOWN. No word is said on how a still reads to the eye.
