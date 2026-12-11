@@ -1,0 +1,29 @@
+B6173-r START on e78d7369ac47d7aede049876718c546772dfd8b0 + scratch keys.ts, reads flat.0 | status 4 disk 1631 5:21:21 AM
+B6173-r flat.0 rough 7 EXIT 0 21 s disk before 1631 low 1617 | status 4 disk 1631 5:21:42 AM
+B6173-r DONE tree ff16c96a | status 0 disk 1631 5:21:43 AM
+B6173-r START on e78d7369ac47d7aede049876718c546772dfd8b0 + scratch keys.ts, reads pinch.1 flat.1 pinch.0 | status 4 disk 1631 5:21:51 AM
+B6173-r pinch.1 rough 3 EXIT 0 27 s disk before 1631 low 1617 | status 4 disk 1631 5:22:19 AM
+B6173-r pinch.1 rough 7 EXIT 0 20 s disk before 1631 low 1617 | status 4 disk 1631 5:22:40 AM
+B6173-r pinch.1 rough 11 EXIT 0 13 s disk before 1631 low 1617 | status 4 disk 1631 5:22:54 AM
+B6173-r pinch.1 rough 12 EXIT 0 19 s disk before 1631 low 1617 | status 4 disk 1631 5:23:14 AM
+B6173-r pinch.1 film 3 EXIT 0 28 s disk before 1631 low 1617 | status 4 disk 1631 5:23:42 AM
+B6173-r pinch.1 film 7 EXIT 0 21 s disk before 1631 low 1617 | status 4 disk 1631 5:24:03 AM
+B6173-r pinch.1 film 11 EXIT 0 14 s disk before 1631 low 1617 | status 4 disk 1631 5:24:17 AM
+B6173-r pinch.1 film 12 EXIT 0 21 s disk before 1631 low 1617 | status 4 disk 1631 5:24:38 AM
+B6173-r flat.1 rough 3 EXIT 0 27 s disk before 1631 low 1617 | status 4 disk 1631 5:25:05 AM
+B6173-r flat.1 rough 7 EXIT 0 21 s disk before 1631 low 1617 | status 4 disk 1631 5:25:26 AM
+B6173-r flat.1 rough 11 EXIT 0 13 s disk before 1631 low 1617 | status 4 disk 1631 5:25:40 AM
+B6173-r flat.1 rough 12 EXIT 0 19 s disk before 1631 low 1617 | status 4 disk 1631 5:25:59 AM
+B6173-r flat.1 film 3 EXIT 0 28 s disk before 1631 low 1617 | status 4 disk 1631 5:26:28 AM
+B6173-r flat.1 film 7 EXIT 0 21 s disk before 1631 low 1617 | status 4 disk 1631 5:26:49 AM
+B6173-r flat.1 film 11 EXIT 0 14 s disk before 1631 low 1617 | status 4 disk 1631 5:27:04 AM
+B6173-r flat.1 film 12 EXIT 0 20 s disk before 1631 low 1617 | status 4 disk 1631 5:27:24 AM
+B6173-r pinch.0 rough 3 EXIT 0 27 s disk before 1631 low 1617 | status 4 disk 1631 5:27:51 AM
+B6173-r pinch.0 rough 7 EXIT 0 21 s disk before 1631 low 1617 | status 4 disk 1631 5:28:12 AM
+B6173-r pinch.0 rough 11 EXIT 0 13 s disk before 1631 low 1617 | status 4 disk 1631 5:28:26 AM
+B6173-r pinch.0 rough 12 EXIT 0 19 s disk before 1631 low 1617 | status 4 disk 1631 5:28:45 AM
+B6173-r pinch.0 film 3 EXIT 0 28 s disk before 1631 low 1617 | status 4 disk 1631 5:29:13 AM
+B6173-r pinch.0 film 7 EXIT 0 21 s disk before 1631 low 1617 | status 4 disk 1631 5:29:34 AM
+B6173-r pinch.0 film 11 EXIT 0 14 s disk before 1631 low 1617 | status 4 disk 1631 5:29:48 AM
+B6173-r pinch.0 film 12 EXIT 0 20 s disk before 1631 low 1617 | status 4 disk 1631 5:30:08 AM
+B6173-r DONE tree ff16c96a | status 0 disk 1631 5:30:09 AM

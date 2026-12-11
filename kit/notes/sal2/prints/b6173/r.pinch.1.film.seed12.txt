@@ -1,0 +1,14 @@
+L film seed 12: the mesh: public/models/table/table_props.film.glb, node "tablethingcar-keys", its own place (0.0, 0.0, 0.0), turn (0.000, 0.000, 0.000, 1.000), scale (1, 1, 1); 852 triangles; its own box x -30.3 to 50.4, y -4.0 to 1.4, z -28.9 to 31.1 mm
+L film seed 12: touch 64916 (age 28), "take the keys", keys rides at (0.0, 744.0, -70.0), turn (0.000, 0.673, 0.000, 0.739); keys_lost 64886; the hand's drawn points 1088, the fingers' 698; the metal at this place: -0.0 to 5.4 mm over the felt (with no turn), the disc's top 8.0
+L film seed 12: (m1) TO THE DRAWN MESH at the touch: the fingers' skin 15.4 mm (index_3_R); any skin of the hand 0.8 mm (hand_R; that point in the keys' own frame -5.1, -1.3, -25.8); against 5.0 mm: UNDER
+L film seed 12: (m2) TO THE KIND'S DISC, the same points: the fingers' skin 1.3 mm (index_3_R); any skin 0.0 mm (hand_R)
+L film seed 12: (g1) SKIN POINTS INSIDE THE METAL'S OWN BOX (a count, no bar): 3; the deepest 3.5 mm under its top (hand_R)
+L film seed 12: (m3) skin over the metal's own box seen from above: 71 points; the lowest of them -3.5 mm over the metal's top (hand_R); the lowest drawn point of the hand -37.9 mm over the felt (middle_3_R); under the felt 235
+L film seed 12: (p1) THE HOLD at (-0.0, 752.0, -70.0); its aim (0.0, 752.0, -70.0) = the keys' place + 8.0; the hold less the aim (-0.0, -0.0, 0.0): -0.0 mm in height, 0.0 mm flat, 0.0 mm in all
+L film seed 12: (l0) the lift's line of man.ts was run 0 time(s) on the touch's tick (not run)
+L film seed 12: (l5) POSED FROM: now {"name":"sal.action.idle-at-the-table.1","step":0,"as":"HOLD"}; mix null (that pose alone); order action, faceAt, applyFace, applyBody, shoulders, breath, serve
+L film seed 12: (p2) THE LIFT'S POINTS over the felt: the lowest probe -12.6 mm (middle_3_R); the lowest tip (35 mm along a last finger bone) -36.5 mm (middle_3_R)
+L film seed 12: (p3) THE HOLD IN THE HAND: to the nearest drawn point of the hand 7.3 mm (hand_R); to the nearest of the fingers 43.9 mm (thumb_3_R); skin straight under the hold (within 10 mm flat) 1.8 mm under it (hand_R); the hold over the lowest drawn point 49.9 mm
+L film seed 12: (p4) HEIGHTS over the felt: hand_R 43.7, the hold 12.0, middle_1_R 43.7, middle_3_R -12.6, little_1_R 22.2, little_3_R -10.2
+L film seed 12: (p5) SHIFT READ, the whole hand moved by (aim less hold), the pose kept: to the mesh, the fingers 15.4 mm (index_3_R), any skin 0.8 mm (hand_R); points under the felt 235 of 1088, the lowest -37.9 mm over the felt (middle_3_R); skin over the metal's box 71 points, the lowest -3.5 mm over its top
+L film seed 12: (p6) SHIFT READ, in height alone (the hold down to the aim's height, the flat place kept): to the mesh, the fingers 15.4 mm (index_3_R), any skin 0.8 mm (hand_R); points under the felt 235 of 1088, the lowest -37.9 mm over the felt (middle_3_R)

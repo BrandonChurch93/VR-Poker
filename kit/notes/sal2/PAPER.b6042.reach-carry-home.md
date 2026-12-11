@@ -1191,6 +1191,69 @@ No row of these five turned. The other 80 unit files named tests/scene.sal.* and
 - Not tried, not built: family "pinch" (serve.ts's own for keys), `carrying: true` (the rig's contact solve, no lift), any change of
   the 8 mm, of the rig, of the lift or of the home pose's fingers. Limits: skin POINTS not the surface; four nights; the touch alone.
 
+## 26. ADDED Dec 11, 2026 (B6173): the trial e78d7369 CLOSED NOT MET; why two forecasts missed; three scratch reads (carrying true; pinch). No trial built
+### 26.1 B6173 (2). The grip trial e78d7369 is CLOSED NOT MET by name (the lead's word). It stays on agent/sal2-keys-grip-trial, named and offered to no one
+### 26.2 B6173 (5). Why the two forecasts missed, by parts: kit/notes/sal2/WORDS.b6173-5-misses-and-next-read.md, sections 1 and 2 (pushed 1b7e6f01 before the reads)
+In short. Miss one (mix null on night 7): I wrote null for nights 7 and 12 with no read of what he did before the keys; a start eases in
+over 9 steps (man.ts 46, 1470-1512) and the touch is 28 ticks in. Miss two (no point under the felt): the lift reads bone points at
+the felt + 2 mm (man.ts 488-492, 600, 613-615); with a flat finger the skin stands 3.2 to 3.6 mm under the lift's tip point; the
+lift's 1.15 (man.ts 624) leaves the tip 2 mm + 0.15 of the dip over the felt: 2.7 on night 3, 4.1 on the others, as printed.
+
+### 26.3 B6173 (6). MEASURED: three scratch reads, 24 runs exit 0, and one control. No row turned, nothing named, no trial built
+Tree: e78d7369 + keysend.ts of 7ed25e2f + the printing line of man.ts + a scratch keys.ts (family and `carrying` from the run's
+environment; carrying true from the touch to the let go), working tree alone, put back. `PL_GRIP_FAMILY=<f> PL_GRIP_CARRY=<0|1>
+PL_SEED=<n> PL_TIER=<tier> npx vitest run tests/zz.b6166.g.test.ts --project unit`. CONTROL (flat, carrying 0, night 7 rough): lift
+12.4, any skin 12.4, as the trial's print: held. Disk 1,631 MB before each run, each run's low 1,617. mm:
+| read | tier | night | the lift's line run | the lift in height | the hold as drawn: over its aim / flat off | any skin to the mesh (bone) | fingers to the mesh | points under the felt | the lowest drawn point over the felt (bone) | points in the metal's box, the deepest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R1 pinch, carrying 1 | rough | 3 | 0 | none | 8.5 / 27.3 | 0.6 (index_3_R) | 0.6 | 149 | -49.9 (little_3_R) | 10, 3.8 |
+| R1 pinch, carrying 1 | rough | 7 | 0 | none | -0.0 / 0.0 | 0.7 (index_3_R) | 0.7 | 123 | -52.1 (middle_3_R) | 2, 3.5 |
+| R1 pinch, carrying 1 | rough | 11 | 0 | none | -0.0 / 0.0 | 5.8 (hand_R) | 9.7 | 99 | -54.7 (middle_3_R) | 1, 3.5 |
+| R1 pinch, carrying 1 | rough | 12 | 0 | none | -0.0 / 0.0 | 5.9 (hand_R) | 12.0 | 115 | -56.7 (middle_3_R) | 1, 3.5 |
+| R1 pinch, carrying 1 | film | 3 | 0 | none | 8.5 / 27.3 | 0.3 (index_3_R) | 0.3 | 386 | -56.3 (ring_3_R) | 9, 5.3 |
+| R1 pinch, carrying 1 | film | 7 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.9 | 262 | -37.4 (little_3_R) | 3, 3.5 |
+| R1 pinch, carrying 1 | film | 11 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.4 | 273 | -35.1 (middle_3_R) | 3, 3.5 |
+| R1 pinch, carrying 1 | film | 12 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 15.4 | 235 | -37.9 (middle_3_R) | 3, 3.5 |
+| R2 flat, carrying 1 | rough | 3 | 0 | none | 8.5 / 27.3 | 0.6 (index_3_R) | 0.6 | 149 | -49.9 (little_3_R) | 10, 3.8 |
+| R2 flat, carrying 1 | rough | 7 | 0 | none | -0.0 / 0.0 | 0.7 (index_3_R) | 0.7 | 100 | -52.1 (middle_3_R) | 2, 3.5 |
+| R2 flat, carrying 1 | rough | 11 | 0 | none | -0.0 / 0.0 | 5.8 (hand_R) | 9.7 | 64 | -54.7 (middle_3_R) | 1, 3.5 |
+| R2 flat, carrying 1 | rough | 12 | 0 | none | -0.0 / 0.0 | 5.9 (hand_R) | 16.4 | 103 | -56.7 (middle_3_R) | 1, 3.5 |
+| R2 flat, carrying 1 | film | 3 | 0 | none | 8.5 / 27.3 | 0.3 (index_3_R) | 0.3 | 386 | -56.3 (ring_3_R) | 9, 5.3 |
+| R2 flat, carrying 1 | film | 7 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.9 | 191 | -37.4 (little_3_R) | 3, 3.5 |
+| R2 flat, carrying 1 | film | 11 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.4 | 202 | -30.5 (little_3_R) | 3, 3.5 |
+| R2 flat, carrying 1 | film | 12 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 15.4 | 162 | -29.6 (little_3_R) | 3, 3.5 |
+| R3 pinch, carrying 0 | rough | 3 | 1 | 32.7 | 41.2 / 17.5 | 6.9 (middle_3_R) | 6.9 | 0 | 2.6 (middle_3_R) | 0, 0.0 |
+| R3 pinch, carrying 0 | rough | 7 | 1 | 41.7 | 41.7 / 13.7 | 10.6 (ring_3_R) | 10.6 | 0 | 4.6 (middle_3_R) | 0, 0.0 |
+| R3 pinch, carrying 0 | rough | 11 | 1 | 41.7 | 41.7 / 14.6 | 10.8 (ring_3_R) | 10.8 | 0 | 4.7 (middle_3_R) | 0, 0.0 |
+| R3 pinch, carrying 0 | rough | 12 | 1 | 41.8 | 41.8 / 14.9 | 10.8 (ring_3_R) | 10.8 | 0 | 4.7 (middle_3_R) | 0, 0.0 |
+| R3 pinch, carrying 0 | film | 3 | 1 | 32.7 | 41.2 / 17.5 | 6.9 (middle_3_R) | 6.9 | 0 | 2.4 (middle_3_R) | 0, 0.0 |
+| R3 pinch, carrying 0 | film | 7 | 1 | 41.7 | 41.7 / 13.7 | 10.5 (ring_3_R) | 10.5 | 0 | 4.5 (middle_3_R) | 0, 0.0 |
+| R3 pinch, carrying 0 | film | 11 | 1 | 41.7 | 41.7 / 14.6 | 10.7 (ring_3_R) | 10.7 | 0 | 4.5 (middle_3_R) | 0, 0.0 |
+| R3 pinch, carrying 0 | film | 12 | 1 | 41.8 | 41.8 / 14.9 | 10.8 (ring_3_R) | 10.8 | 0 | 4.5 (middle_3_R) | 0, 0.0 |
+
+Forecast (WORDS section 6). HELD: every cell of R1 and R2; R3's lift (32.7, 41.7, 41.7, 41.8 in 18-36 and 25-45), 0 under the felt,
+the lowest point, 0 in the box, none under 5.0. MISSED: R3's any skin "25 to 55": it reads 6.9, 10.6, 10.8, 10.8 (the curled
+fingers' last bones stand over the mesh; I had reckoned the palm as the nearest).
+Against what the read would have to show (WORDS section 4):
+- (w1) the lift not run and the hold on its aim on nights 7, 11, 12: SHOWN by R1 and R2 (0.0 mm).
+- (w2) no skin point under the felt: NOT SHOWN. R1 99 to 149 points rough, 235 to 386 film; R2 64 to 149 and 162 to 386; the lowest
+  29.6 to 56.7 mm under the felt. By my words pushed before: carrying true is closed ON PAPER as a road through the plan alone.
+- (w3) under 5.0 mm on rough and film on nights 7, 11, 12: film SHOWN (0.8, the palm); rough NOT SHOWN on nights 11 and 12 (5.8, 5.9,
+  the palm); rough night 7 reads 0.7 by a finger that is among the points under the felt or in the box.
+- (w4) night 3 under 5.0: reads 0.6 and 0.3, by index_3_R, with 9 to 10 points inside the metal's box (the deepest 3.8 and 5.3 mm) and
+  149 and 386 under the felt. Not a touch a bar would take.
+- R3 (pinch, carrying 0): none of the four; the hold ends 41.2 to 41.8 mm over its aim.
+No read shows all four. No bars in words for a second trial are written from these reads.
+
+### 26.4 What stands between the hand and the lead's bars (a) and (b), each with its number. RECKONED from the MEASURED numbers; nothing built
+1. The lift reads bone points at 2 mm; a finger's skin stands 3.2 to 3.6 mm under its bone line when flat. With carrying false the hold
+   ends 12.4 (flat) to 41.8 (pinch) mm over its aim; with carrying true there is no lift and the solve's fingers go 29.6 to 56.7 mm under the felt.
+2. The levelled hand stands rolled: the little finger's knuckle 21.7 mm under the middle finger's (WORDS section 3). The
+   lowest tip is little_3_R in every run with a lift. Why it stands so: UNKNOWN, the next read.
+3. Rough at the aim reads 5.6 to 6.9 mm (home pose's hand, 24.2) and 5.8, 5.9 (R1, R2, nights 11, 12) by the palm, film 0.8 to 1.3:
+   on rough the palm's points do not come under 5.0 at the aim.
+4. Night 3: the hold stops 8.5 mm over and 27.3 mm flat short of its aim before any lift, in all five forms read. Not a grip's.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -1212,7 +1275,8 @@ Row (i) on night 7, two lines:
 RED BY NAME (both trees): keys-part rows (h), the no-hand rows, (f)/(g)/(j) on nights 3, 7, 11, 12; the reach NOT MET.
 RED BY NAME (the base and the unmended join; green on the mended join alone, c2ad106d, not laid; section 16): the short action on
 night 11.
-CLOSED NOT MET: a484f8f5, 494f1fb5, 114765f1 (way (d)), 5cad8157 (the fingers' trial, section 22.2; B6139 (1); not mended in
+CLOSED NOT MET: e78d7369 (the flat grip trial on the keys' plan, sections 25.2, 26.1; B6173 (2); on agent/sal2-keys-grip-trial, named and
+offered to no one), a484f8f5, 494f1fb5, 114765f1 (way (d)), 5cad8157 (the fingers' trial, section 22.2; B6139 (1); not mended in
 place), and the earlier ones. NOT BUILT: every way of this paper (R1 to R6, A to F,
 W1 to W3, T1 to T3, S1 to S6), the lean's change, the tenth way (17.3; B6084 (3)), Y1 to Y3 (22.5), the 96.0 mm road (22.6), row (k)
 (22.4; proposed, not written as a row; read as a PRINT, 23.2, B6144 (3)); Y1 and Y3 CLOSED TO ME (headdrawn.ts is not mine; B6144 (4)); Y2 written again for man.ts alone (23.3), not built. No bar moved; no row changed, reworded,

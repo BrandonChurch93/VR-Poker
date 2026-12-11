@@ -1,0 +1,18 @@
+L rough seed 7: the mesh: public/models/table/table_props.rough.glb, node "tablethingcar-keys", its own place (0.0, 0.0, 0.0), turn (0.000, 0.000, 0.000, 1.000), scale (1, 1, 1); 668 triangles; its own box x -30.3 to 50.4, y -3.8 to 1.4, z -28.9 to 31.1 mm
+L rough seed 7: touch 72544 (age 28), "take the keys", keys rides at (0.0, 744.0, -70.0), turn (0.000, 0.673, 0.000, 0.739); keys_lost 72515; the hand's drawn points 437, the fingers' 261; the metal at this place: 0.2 to 5.4 mm over the felt (with no turn), the disc's top 8.0
+L rough seed 7: (m1) TO THE DRAWN MESH at the touch: the fingers' skin 10.6 mm (ring_3_R); any skin of the hand 10.6 mm (ring_3_R; that point in the keys' own frame -28.5, 9.9, 8.6); against 5.0 mm: OVER
+L rough seed 7: (m2) TO THE KIND'S DISC, the same points: the fingers' skin 5.9 mm (ring_3_R); any skin 5.9 mm (ring_3_R)
+L rough seed 7: (g1) SKIN POINTS INSIDE THE METAL'S OWN BOX (a count, no bar): 0; the deepest 0.0 mm under its top (none)
+L rough seed 7: (m3) skin over the metal's own box seen from above: 49 points; the lowest of them 8.5 mm over the metal's top (ring_3_R); the lowest drawn point of the hand 4.6 mm over the felt (middle_3_R); under the felt 0
+L rough seed 7: (p1) THE HOLD at (8.8, 793.7, -59.5); its aim (0.0, 752.0, -70.0) = the keys' place + 8.0; the hold less the aim (8.8, 41.7, 10.5): 41.7 mm in height, 13.7 mm flat, 43.9 mm in all
+L rough seed 7: (l0) the lift's line of man.ts was run 1 time(s) on the touch's tick (before, after)
+L rough seed 7: (l1) THE HOLD BEFORE THE LIFT at (-0.0, 752.0, -70.0): -0.0 mm over its aim in height, 0.0 mm flat from it; the lowest tip -36.7 mm over the felt (middle_3_R)
+L rough seed 7: (l2) THE HOLD AFTER THE LIFT at (8.8, 793.7, -59.5): 41.7 mm over its aim in height, 13.7 mm flat from it; the lowest tip 8.5 mm over the felt (middle_3_R)
+L rough seed 7: (l3) THE LIFT'S SIZE, after less before: 41.7 mm in height, 13.7 mm flat, 43.9 mm in all; the lowest tip rose 45.2 mm; against 20 mm in height: 20 OR MORE
+L rough seed 7: (l4) THE HOLD AS DRAWN less the hold after the lift: 0.0 mm
+L rough seed 7: (l5) POSED FROM: now {"name":"sal.action.idle-at-the-table.1","step":0,"as":"HOLD"}; mix base {"name":"sal.action.push-the-pot.1","step":33,"as":"PLAYS"}; laid over, newest first: {"name":"sal.action.idle-at-the-table.1","step":0,"as":"HOLD"} weight 0.910 | {"name":"sal.action.idle-at-the-table.1","step":0,"as":"HOLD"} weight 0.200; order action, faceAt, applyFace, applyBody, shoulders, breath, serve
+L rough seed 7: (p2) THE LIFT'S POINTS over the felt: the lowest probe 22.8 mm (little_3_R); the lowest tip (35 mm along a last finger bone) 8.5 mm (middle_3_R)
+L rough seed 7: (p3) THE HOLD IN THE HAND: to the nearest drawn point of the hand 22.5 mm (ring_3_R); to the nearest of the fingers 22.5 mm (ring_3_R); skin straight under the hold (within 10 mm flat) none mm under it (); the hold over the lowest drawn point 49.1 mm
+L rough seed 7: (p4) HEIGHTS over the felt: hand_R 79.8, the hold 53.7, middle_1_R 88.9, middle_3_R 28.3, little_1_R 65.8, little_3_R 22.8
+L rough seed 7: (p5) SHIFT READ, the whole hand moved by (aim less hold), the pose kept: to the mesh, the fingers 0.7 mm (thumb_3_R), any skin 0.7 mm (thumb_3_R); points under the felt 165 of 437, the lowest -37.1 mm over the felt (middle_3_R); skin over the metal's box 74 points, the lowest -33.2 mm over its top
+L rough seed 7: (p6) SHIFT READ, in height alone (the hold down to the aim's height, the flat place kept): to the mesh, the fingers 6.1 mm (ring_3_R), any skin 2.4 mm (hand_R); points under the felt 165 of 437, the lowest -37.1 mm over the felt (middle_3_R)
