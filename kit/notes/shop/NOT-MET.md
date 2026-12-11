@@ -711,3 +711,24 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - FALLEN FORECASTS since mail 445: none (U1 to U6 met, section 145).
 - A MISS: the row measures flat and my scratch tools in three dimensions, so one tick and some tenths of a mm differ
   between them (section 143). Neither is changed.
+
+## Brought up to mail 451 (written 3:07 PM MT, Dec 11, 2026, by the clock)
+
+- THE BOTTLE ON THREE BEARINGS (the lead's B6507, B6525, B6533; sections 146 to 149), on 1c6baf8b, the bottle set in
+  the run's world. Quarters, turns 180 and 195: the bottle neither tipped nor moved in 90 of 90, held 90, Donnie's
+  things 0. Flare, turn 180: counted out 90 of 90 (as set, the bottle's round overlaps a die and pushes it 6.5 mm).
+  Flare, turn 195: the bottle 0; never held 8 of 90 against 3 as the game stands; the thing asked for over 1 mm off
+  in 83 against 66; Donnie's roll over in 14 and his glass in 7, by the table's rows "hit of glass.You on" each.
+  A measure for the lead's ruling, not a place.
+- THE FLARE NEVER HELD, seeds 1, 3, 70 (B6533 (4), B6540 (3); sections 105, 151): the table's push writes its mark on
+  the flare for 5 to 6 ticks, 43.3 to 49.5 of the 61.2 to 61.8 mm; no row and no hit record names it. It is section
+  81's fault, the thing asked for moved before its hold; not new, not mended.
+- NO ROW for the flare's hold (B6540 (2)). Section 150 (1) is void: never pushed, never run.
+- glass.You on the flare's turn 195: the same 14 seeds as the tipped glass's flare starts as the game stands
+  (section 151 C). On that turn itself the push's mark on it is not printed.
+- STILL NOT READ: the hand's balls against Donnie's two things; anything after 3 s; the left hand and the other three
+  things by bearing.
+- FALLEN FORECASTS since mail 446: W2, W5, W6, W8 (section 147); Z6 (section 149).
+- MISSES: Mail 447 called the flare's never-held take not on my list (corrected, Mail 448, section 148); the row
+  made locally on a yes the lead withdrew, stopped before its push (section 151); the flare3 read run a minute
+  before the lead's "run nothing" reached me (section 151).
