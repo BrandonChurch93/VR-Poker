@@ -6524,3 +6524,25 @@ What it says, and its limits.
 - I NARROW section 145's reading: "Donnie's things go over under the falling bottle and not under the hand" stands for the 93 starts it was read on. It is not shown for a bottle set elsewhere.
 - NOT READ: what tips Donnie's things on the flare's turn 195; where the bottle is after the hold tick; what stands near the set bottle (the lead's added print); the flare's turn 180 at all.
 - Three turns of twenty-four; the bottle alone moved; a set bottle that stands for 2 s is not a place a man would put it. A measure for the lead's ruling. No mend.
+
+## 148. What stands near the set bottle, and what tips Donnie's things on the flare's turn 195: words and forecasts before the run (2:52 PM MT)
+
+WORDS AND FORECASTS, PUSHED BEFORE THE FIRST RUN. Defaults 3 and 4 of Mail 447, "say no and I stop"; no no has come. Read only on the tree, once, on 1c6baf8b checked out detached. No file changes. Not a bar, not a place, no mend.
+
+The tool: /tmp/fg/lv/cfg/near195.mts, scratch, not in the tree, 125 lines, sha256 72c169a7adf0ac2fea4f901960a9a6b61bd41fa9af7caca454b33207480c4650; parsed, not run before this push. `npx tsx /tmp/fg/lv/cfg/near195.mts`. It sets the bottle as turn3.mts sets it: same starts, same turns, same lines.
+
+PART A, the lead's added print (B6525 (3)). To the asking only; no take. Per start and turn: the least flat distance, outline to outline, from the set bottle to every other thing the hands' port gives a shape for at the asking, by each thing's stand-in radius as the port gives it (a flat thing's is its half width); the nearest named; which lie under 0 mm. Also, as set and before a step, which things the bottle's round overlaps in the flat. On turns 180 and 195: which things do not lie at the asking within 1 mm of where they lie at the asking in the same start on turn 0; and the set bottle's own state.
+
+PART B, the flare's turn 195 alone. The take asked and the game stepped to 3 s as turn3.mts; for roll.Donnie.0 and glass.Donnie what donpush.mts read (the tick first tipped, the table's rows that name it in that step or the one before, its own record, other things' records, the push's mark); and the ticks glass.You and the bottle are first tipped, to 3 s.
+
+THE CONTROLS. (A) Starts out by turn3's own rule: quarters 0 and 0, flare 90 and 0, as turn3 printed. (B) The roll and the glass first tipped by 3 s in just the seeds turn3's print names (14 and 7), seed by seed.
+
+FORECASTS, each with its ground:
+- Z1. Control (A) as said. Ground: the same lines; the game is the same by seed.
+- Z2. Control (B) met in 90 of 90. Same ground.
+- Z3. The flare's turn 180: as set, before a step, the bottle's round overlaps another thing in the flat in 90 of 90. Ground: turn3 counted out 90 of 90 there by another thing not where it lies on turn 0; a bottle set into a thing pushes it. Weak in this: a woken bottle might move a thing it only touches.
+- Z4. The quarters' turns 180 and 195 and the flare's turn 195: as set the round overlaps nothing, and at the asking nothing lies under 0 mm, in 90 of 90 each. Ground: turn3 counted out 0 on those. This falls if a flat thing (a card: its radius is its half width) lies under the round without being moved.
+- Z5. On turn 0, for each order, one same thing is the nearest in at least 80 of 90. Ground: sections 78 and 81, the served place is the same in every start; turn3, the bottle the same distance from the thing asked for in 90 of 90. Weak: the men's cards and stacks move with the game.
+- Z6. On the flare's turn 195, of the 14 with the roll tipped: the table's row "hit of whiskey_bottle on roll.Donnie.0" in the step it is tipped or the one before in at least 10; the bottle first tipped before the roll in at least 10; the push's mark on the roll new on or before that tick in 0. Ground: in the 93 it is the bottle in 89 of 89 (section 145); the 14 are just the starts with glass.You tipped, and sections of these notes read a tipped glass.You's own record naming the bottle (the read of glass.You and the bottle: 6 of 6 and 7 of 7). So I forecast glass.You, then the bottle, then the roll. Weak: nothing reads where the set bottle stands from Donnie's things; if the row names glass.You or the thing asked for on the roll, Z6 falls and I say so.
+
+Limits, said before the run. The things on the list alone: the rail, the men's arms and the table's edge are not in Part A. Flat distances; a thing lower or higher than the bottle counts the same. Three turns. To the asking in Part A, to 3 s in Part B.
