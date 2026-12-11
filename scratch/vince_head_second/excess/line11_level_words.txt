@@ -1,0 +1,50 @@
+line11_level_words.txt -- ONE PAGE, WORDS FIRST (the lead's B6069 (5)(a)), written 11:48:35 PM MT, Thursday December 10, by /root/vince_head_second,
+BEFORE any tool or number of it exists. By the kept stills alone; no draw, no make, no test, no placing. No word on how a still reads to the eye.
+Nothing of it goes to the joiner or the faces' owner.
+
+1. WHAT THE U TOOLS READ AT THE LIP LINE: LEVEL OR COLOUR. Read from the text of the reader itself (upper_lip_red_row.py runs
+   lips_rest_outline.py and judges two of its printed lines; it reads no px itself). MEASURED by reading the file, not by a run:
+   LEVEL is used for one thing only: to find the line. The line's row is the row of y 363..369 whose mean luma (Rec. 709, 8 bit) over the 11
+     middle columns is least; in each column the line's px is the px of least luma within 2 rows of that row.
+   COLOUR decides everything else. The redness of a px is q = 100 x (R - G) / (R + G + B). In a column the upper lip is READ only where the
+     greatest q of the px 2 to 8 rows over the line's px stands no less than 2.0 over the skin's q there (the mean q of the 3 top rows of the
+     28, which lie 14 to 12 rows over the line's row). Its height is the count of px, going up from the px 2 rows over the line's px, whose q
+     stays no less than half way between the skin's q and that peak, plus 1. U1 counts the columns of the 28 with no upper lip read; U2 is
+     the middle height; U3 the same over the 11 middle columns. No luma enters U1, U2 or U3 once the line's px is found.
+   So: U1 to U3 read COLOUR (a share, R less G over the sum), at the px 2 to 8 rows OVER the line, against the skin 12 to 14 rows over it.
+     They do not read the line's own px at all (the px at the line and 1 row from it are not in the window), and they read no level.
+   THE ROW'S OWN CODE, read the same way (tests/world.vince.crease-seam.browser.test.ts of the export, lines 182 to 252): faceRedPx counts the
+     px of its face box with R over 40 AND R / G over 2.2; mouthRedPx the px of its mouth box with R over 40 and R / G over 2.0; lipsRG is the
+     sum of R over the sum of G on the still's px under the head's points whose texel is dark (linear luma 0.01 to 0.25) in the box about the
+     mouth (x within 0.042, y -0.115 to -0.075, z over 0.020), against the same of the cheek plus 0.15. Colour again, with one level in it
+     (R over 40) and a weight by level in lipsRG (a brighter px weighs more in the two sums).
+
+2. THE FORECAST, written before any number: a line made darker with the red to green ratio of its px left as it stands.
+   Taken as: every px of the darker band keeps R / G and B / G, i.e. R, G and B fall by one and the same factor in the still's 8 bit values.
+   U1, U2, U3: NO MOVE. q is a share; one factor on R, G and B leaves it as it is on every px. The line stays the darkest row, so the line's px
+     and the window over it stay where they are. Forecast on both tiers: U1 25, U2 0.0, U3 11 with none, as the page stands: NOT MET.
+     What could move a column or two is the 8 bit rounding alone (at a level near 60 one step of G moves q by about 0.9, RECKONED BY HAND):
+     forecast U1 within 23 to 25, never near 4.
+   faceRedPx: NO RISE. A px counts by R / G over 2.2 and R over 40; the ratio stays, and a darker px can only fall out by R no more than 40.
+     Forecast: 168 rough and 169 film at rest, or fewer by some px; MET.
+   mouthRedPx: as it stands; MET.
+   lipsRG: nearly as it stands. Each px keeps its ratio; the darker px weigh less in the two sums, so lipsRG moves toward the ratio of the px
+     that are not darkened. Forecast: within 0.01 of the page as it stands (film 1.4290 at rest, rough 1.3611), its direction UNKNOWN; MET.
+   SO THE FORECAST SAYS: the row stays inside, and U1 to U3 do NOT move. A darker line, by level alone, cannot carry line 11. By B6069 (5)(b)
+     no trial of that kind is made.
+   A MEASURED case beside it, from tonight's prints: the rungs of W5 made the px of the line darker by the fill (rows y 362..366 of the seat
+     still, up to 26 levels at K 0.35) and U1, U2, U3 read exactly as the page stands on every rung and both tiers. The fill has a colour of
+     its own, so that case is near to, not the same as, "the ratio left as it stands".
+
+3. THE READS THAT FOLLOW THIS PAGE, by kept stills alone, tools pushed first, each under the cap, nothing beside them:
+   R-a  per column of the 28: the line's px, its luma, the skin's q over the lips, the peak q 2 to 8 rows over the line, the peak less the skin
+        (the number U1 judges against 2.0), by the reader's own recipe, on the kept seat stills of the ways asis, k25, k35, s20 and boxz, both
+        tiers. It shows, per way, what moved: the level at the line, or the q over it.
+   R-b  the forecast's own test on a COPY IN MEMORY of my own kept stills (no approved picture; no draw): in the seat still of asis the px that
+        the rung k35 changed (the band the fill reaches) are multiplied by one factor (0.85, then 0.70) in R, G and B and rounded; the altered
+        still is written under /dev/shm, read by the tool of record (upper_lip_red_row.py) and deleted. The same is done on the row's own kept
+        still (rung asis, 960 x 540, rest and f11): the px that k35 changed are multiplied by the factor, and faceRedPx and mouthRedPx are
+        counted by the row's own two conditions and boxes. CONTROL: with the factor 1.00 the counts must read the row's own numbers (rough
+        168 and 4 at rest, 107 and 3 at f11; film 169 and 7, 136 and 6) and the tool of record must read the page as it stands.
+        lipsRG is NOT read this way: it needs the head's points under the page's camera. It stays a forecast, and is said so.
+   No bar of mine is laid on these reads; the bars are the tools' own (U1 to U3) and the row's own (500, 20), unmoved.
