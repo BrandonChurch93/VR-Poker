@@ -1,0 +1,22 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.wrists60.test.ts > Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) > the night of seed 2 read with the list, rough files: no tick over the bar
+MEASURED seed 2, list read (THE LIST READ (772 items, from public/audio/manifest.json on): last tick 71492; the longest step of Vince L 58.6 mm (seed 2 tick 8192, show his cards: vince.action.show-his-cards.1 step 0 -> vince.action.show-his-cards.1 step 1); Vince R 57.8 mm (seed 2 tick 66268, call: vince.action.call.3 step 18 -> vince.action.call.3 step 19); Donnie L 58.5 mm (seed 2 tick 38360, fold: donnie.action.fold.3 step 11 -> donnie.action.fold.3 step 12); Donnie R 55.6 mm (seed 2 tick 60856, ask for cards: donnie.action.ask-for-cards.3 step 7 -> donnie.action.ask-for-cards.3 step 8)
+
+stdout | tests/men.wrists60.test.ts > Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) > the night of seed 1987 read with the list, rough files: no tick over the bar
+MEASURED seed 1987, list read (THE LIST READ (772 items, from public/audio/manifest.json on): last tick 122309; the longest step of Vince L 59.1 mm (seed 1987 tick 85408, show his cards: vince.action.show-his-cards.1 step 1 -> vince.action.show-his-cards.1 step 2); Vince R 57.8 mm (seed 1987 tick 46996, call: vince.action.call.2 step 20 -> vince.action.call.2 step 21); Donnie L 58.4 mm (seed 1987 tick 22692, fold: donnie.action.fold.3 step 10 -> donnie.action.fold.3 step 11); Donnie R 55.6 mm (seed 1987 tick 10988, ask for cards: donnie.action.ask-for-cards.3 step 7 -> donnie.action.ask-for-cards.3 step 8)
+
+stdout | tests/men.wrists60.test.ts > Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) > the night of seed 3 read with the list, rough files: no tick over the bar
+MEASURED seed 3, list read (THE LIST READ (772 items, from public/audio/manifest.json on): last tick 101814; the longest step of Vince L 59.3 mm (seed 3 tick 81288, show his cards: vince.action.show-his-cards.1 step 1 -> vince.action.show-his-cards.1 step 2); Vince R 57.8 mm (seed 3 tick 12412, ante: vince.action.push-a-bet.1 step 16 -> vince.action.push-a-bet.1 step 17); Donnie L 59.2 mm (seed 3 tick 16184, show his cards: donnie.action.show-his-cards.2 step 10 -> donnie.action.show-his-cards.2 step 11); Donnie R 58.8 mm (seed 3 tick 85944, raise, a cut: donnie.action.raise.1 step 3 -> donnie.action.raise.1 step 4)
+
+ ✓ |unit| tests/men.wrists60.test.ts (6 tests) 407164ms
+     ✓ the night of seed 2 read with the list, rough files: no tick over the bar  97344ms
+     ✓ the night of seed 1987 read with the list, rough files: no tick over the bar  169142ms
+     ✓ the night of seed 3 read with the list, rough files: no tick over the bar  140671ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  15:35:15
+   Duration  409.99s (transform 2.07s, setup 0ms, import 2.64s, tests 407.16s, environment 0ms)
+

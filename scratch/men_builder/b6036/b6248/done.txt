@@ -8,3 +8,18 @@ base men.pacebefore on f0ce806f: 7:35:17 AM to 7:40:17 AM, 300 s; EXIT 0; Tests 
 road men.pacejoin on feff06f0: 7:40:18 AM to 7:41:21 AM, 63 s; EXIT 0; Tests  3 passed (3); git status 0 lines; disk 1876 MB, lowest sampled 1876
 road men.secondturn on feff06f0: 7:41:21 AM to 7:42:44 AM, 83 s; EXIT 0; Tests  6 passed (6); git status 0 lines; disk 1876 MB, lowest sampled 1876
 road men.sipcuts on feff06f0: 7:42:44 AM to 7:46:41 AM, 237 s; EXIT 0; Tests  42 passed (42); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road men.joinread on feff06f0: 7:46:42 AM to 8:03:12 AM, 990 s; EXIT 0; Tests  8 passed (8); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road men.wrists60 on feff06f0: 8:03:12 AM to 8:09:55 AM, 403 s; EXIT 0; Tests  6 passed (6); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road men.facereads on feff06f0: 8:09:55 AM to 8:10:32 AM, 37 s; EXIT 0; Tests  5 passed | 5 expected fail (10); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road scene.men.heads on feff06f0: 8:10:32 AM to 8:10:38 AM, 6 s; EXIT 0; Tests  12 passed (12); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road men.walk on feff06f0: 8:10:38 AM to 8:11:29 AM, 51 s; EXIT 0; Tests  5 passed (5); git status 0 lines; disk 1876 MB, lowest sampled 1876
+road men.startcost on feff06f0: 8:11:30 AM to 8:12:07 AM, 37 s; EXIT 0; Tests  5 passed (5); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base men.pacejoin on f0ce806f: 8:12:08 AM to 8:13:13 AM, 65 s; EXIT 0; Tests  3 passed (3); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base men.secondturn on f0ce806f: 8:13:13 AM to 8:14:34 AM, 81 s; EXIT 0; Tests  6 passed (6); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base men.sipcuts on f0ce806f: 8:14:34 AM to 8:18:32 AM, 238 s; EXIT 0; Tests  42 passed (42); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base men.joinread on f0ce806f: 8:18:32 AM to 8:35:14 AM, 1002 s; EXIT 0; Tests  8 passed (8); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base men.wrists60 on f0ce806f: 8:35:14 AM to 8:42:05 AM, 411 s; EXIT 0; Tests  6 passed (6); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base men.facereads on f0ce806f: 8:42:05 AM to 8:42:43 AM, 38 s; EXIT 0; Tests  5 passed | 5 expected fail (10); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base scene.men.heads on f0ce806f: 8:42:43 AM to 8:42:49 AM, 6 s; EXIT 0; Tests  12 passed (12); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base men.walk on f0ce806f: 8:42:49 AM to 8:43:40 AM, 51 s; EXIT 0; Tests  5 passed (5); git status 0 lines; disk 1876 MB, lowest sampled 1876
+base men.startcost on f0ce806f: 8:43:41 AM to 8:44:18 AM, 37 s; EXIT 0; Tests  5 passed (5); git status 0 lines; disk 1876 MB, lowest sampled 1876

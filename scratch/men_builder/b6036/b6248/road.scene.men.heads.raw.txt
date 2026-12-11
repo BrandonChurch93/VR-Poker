@@ -1,0 +1,20 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.men.heads.test.ts > each man joined with his built head > Vince: with his look on the player, his eyes aim at the player's seat
+MEASURED Vince, looking at the player, ticks 600 to 834: the reader's gaze point lies 0.000 m at most from the seat's eyes; while the look is held (34 steps) the eyeballs' +z stands 0.19 to 0.60 degrees off the line to them, and 0.52 to 0.60 with the reader's darts of the eyes stopped (34 steps); 11.68 to 11.84 in his glances away (6 steps)
+
+stdout | tests/scene.men.heads.test.ts > each man joined with his built head > Donnie: with his look on the player, his eyes aim at the player's seat
+MEASURED Donnie, looking at the player, ticks 600 to 834: the reader's gaze point lies 0.000 m at most from the seat's eyes; while the look is held (34 steps) the eyeballs' +z stands 0.14 to 0.82 degrees off the line to them, and 0.14 to 0.35 with the reader's darts of the eyes stopped (34 steps); 11.47 to 11.59 in his glances away (6 steps)
+
+stdout | tests/scene.men.heads.test.ts > a missing head file is said aloud: no built body with a plain ball > a head's meshes cast unless the head's file says they cast none (real loaders, each head and tier)
+Vince's heads: film {"draws":4,"cast":1,"carriesTheWord":true}, rough {"draws":4,"cast":1,"carriesTheWord":true}
+
+ ✓ |unit| tests/scene.men.heads.test.ts (12 tests) 2850ms
+     ✓ a head's meshes cast unless the head's file says they cast none (real loaders, each head and tier)  2102ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  15:10:33
+   Duration  4.41s (transform 1.00s, setup 0ms, import 1.32s, tests 2.85s, environment 0ms)
+
