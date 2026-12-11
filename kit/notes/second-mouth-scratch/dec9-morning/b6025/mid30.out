@@ -1,0 +1,15 @@
+Line 3's near class on the film, read at the middle. By files, tonight's kept film records; no bar; no draw.
+Written at 9:38:06 PM MT Dec 10. Disk 3210 MB. Words first: eb0edaf5. Nothing made, carried, placed or named. No bar moved. No file changed.
+RED FIRST
+1. Line 3 stays NOT MET: the film's near class 71 px and 78 px at ticks 71 and 100 on the old base's film 1b847a62.
+2. At most of those px the piece does hold the middle: 58 of 71 and 66 of 78. The film's near class is not of the rough's kind.
+3. "Drawn by the page" is my reading, laid on the rough alone; the film's still is a sum of jittered draws that my layings do not
+   read px for px. So this says what stands at the middle by the kept pose, not what the still shows.
+MEASURED (python3 -B t2_mid29.py /tmp/l31/keep_film/film.pose.on.<tick>.json <the log's near-class px>):
+ tick 71, 71 px:  the nearest the page draws at the middle is the piece at 58; a skin triangle with its back to the eye at 13.
+ tick 100, 78 px: the piece at 66; a skin's back at 12.
+IN WORDS: if the near-class rule took its "nearest" from what the page draws ((v) of b6025/paper6.out), the film's rows would read
+ 58 and 66 at the most on the old base; they would stay red. wt1's film is not read here (no record kept of it).
+THE PRINT: per tick, the px a skin's back holds
+tick 71: 705,363 706,364 705,365 450,366 454,366 455,366 447,367 448,367 449,367 450,367 455,367 452,368 453,368 
+tick 100: 451,362 707,364 710,364 711,364 444,365 445,365 446,365 447,365 452,365 450,366 452,366 452,367 
