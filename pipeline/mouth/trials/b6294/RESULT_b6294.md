@@ -12,7 +12,8 @@ placed, named, carried, offered, laid or mended; no bar, pin or limit moved; no 
 3. Why 1 and 2, STATED from px and the print's box, not read from the scene: I reckoned px as if the head stood at
    its file's size. The lower row is 64.0 mm wide in the head's own frame (print r8) and spans 281 px in (b), where
    one mm of the room is 2.85 px (eye to row 1.621 m). So the head stands about 1.54 times its file's size in the
-   room. With that the reader's 69.3 mm2 at level comes to about 1,130 px in (a), against 1,117 counted.
+   room. With that the reader's 69.3 mm2 at level comes to about 1,140 px in (a), against 1,117 counted (I first
+   wrote 1,130 here: a slip of the sum, mended in this line).
 4. My tool's fault: in drawb6294.mjs two print lines meant for the control stand in the preset case's block. So
    (a)'s log has no line "the control:" (its json holds it, print r8), and the page read of (4) ended with exit 1
    AFTER the read was made and written whole (preset_read.json). I made no second run. I had not run the tool
