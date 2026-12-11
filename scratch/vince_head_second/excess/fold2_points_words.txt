@@ -1,0 +1,20 @@
+fold2_points_words.txt -- words for a read that is NOT ORDERED and NOT RUN. /root/vince_head_second, clock read 3:07:52 AM MT, Dec 11, 2026,
+written before any tool for it exists. No bar: it rules nothing.
+WHY IT IS ONLY WORDS. The lead's B6128 (5) names this read for the case "over" of (3): "on paper and by files, with no build, which of
+the 98 points carry the greatest and at which pose, and whether easing those points alone keeps the rim row at 0 of 134." The number of
+(3) read 74.9692 by the port, NOT over 75.0 (a margin of 0.0308, not room), so (4), the blind sheet, opened and (5) did not. I write the
+read's words so that it can run on the lead's word; without that word no tool is written and nothing runs.
+WHAT IT WOULD READ, by files alone (the placed film in the clone, the made film /dev/shm/fold2/vince-head.film.glb; no build, no draw,
+no file written but its print):
+ 1. By the port of row B (line8_by_shape.py, carried whole as line8_decimal_read.py carried it), the greatest at band point 5982 with
+    the made moves, at the laugh's still (the one pose of my records that holds the two shapes), to four decimals: it must read 74.9692
+    again or the read stops and says so.
+ 2. For each of the 98 points whose move the trial changed: that one point's move put back as placed, all else as made, and the
+    greatest of row B read again. Printed: the 98 changes, sorted, whole (no line cut), and how many points carry 90 percent of the 8.6 degrees.
+ 3. Easing: the points of (2) put back as placed in the order of what they carry, one more each step, until the greatest reads 66.4 at
+    one decimal or all 98 are back; at each step the greatest of row B and, by the carried sum of fold2_make.py (its own code, no line
+    changed), the rim row's count over 0.5 mm of 134 and its highest.
+ 4. The pose: only the laugh holds the two shapes among my records (MEASURED 2:45:15 AM); other poses of the page are UNKNOWN to me.
+WHAT IT IS NOT: the row's own code (it reads by the port); a make; a proposal. No film is made or committed (B6120 (4), B6128 (5)).
+SIZE, FORECAST: one process under ulimit -v 3000000; 98 + up to 98 passes of the port's angle read: under 120 s; peak under 500 MB;
+root 0 MB for the run (print to /dev/shm); pushes only together with other files while root stands under 1,650 MB.
