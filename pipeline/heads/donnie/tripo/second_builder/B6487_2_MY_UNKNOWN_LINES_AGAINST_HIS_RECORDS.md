@@ -71,3 +71,57 @@ row, no more. A record I did not think to search for may hold it.
   stands in none of them. The cell holds.
 - No. 17 rests on the row's note and the record's first line alone;
   the record's readings were not opened.
+
+## The 11 "not in his records": what my own records say (2:07 PM MT)
+
+By file, no draw, nothing made. Each line is read against his
+records as its row above says, by those searches and no more.
+
+| No. | My own record | Stands as |
+|---|---|---|
+| 4 | every line and band record of mine is of a head NOT FITTED (b6437, the files' names say so) | UNKNOWN; it takes a draw of the fitted files, not made |
+| 7 | none: the word ellipsoid stands in no json or py of mine but one table of notes | UNKNOWN; it takes a draw |
+| 8 | none on the light's parts taken off | UNKNOWN; it takes a draw |
+| 9 | none; read by file at the join's tip 0743e0b4e, below | STATED from the file, no draw |
+| 10 | b6437/side_shown.*: at every px of the line and the band the lining's front is shown (MEASURED, NOT FITTED, six records). By file the head's material donnie_clay_face is one-sided in all four files (rough 0ede6f9a, film ecafd11e, fitted 6d6ee6fb, 2da45963) | part answered: a row turned there would not be drawn at those px. What stands behind it: UNKNOWN. Nothing is turned |
+| 11 | none could hold it | UNKNOWN; his or the lead's to say |
+| 12 | none | the lead's to say |
+| 13 | b6437/corner_points_at_their_place_fitted_rough.json: 4 head points, 0 fitted. The fit's file by line: points no kept row uses are left out of the new draw (fit_mouth.py 449, 954 to 958); the lips' closing moves points (line 452) | which of the two: UNKNOWN |
+| 16 | long paper 285 to 290, from his record: steps 0.6, 0.7 and 0.3 mm, 1 column each half a mm or more from his line | UNKNOWN |
+| 18 | b6437/read1: fitted film 2da45963 at viseme_aa 1 with jawOpen 0.749 holds 229 turned triangles in the rows' box: 154 of the skin as handed to the fit (87 in the fold's box), 75 of the fit's piece. Not fitted: 646, of them 458 lining | MEASURED, his reader unchanged; calls nothing MET |
+| 19 | none; his file is 1 mesh, 1 material, 1 draw | UNKNOWN; a reader could say, none is made |
+
+### No. 9 by file (src/world/lights.ts at 0743e0b4e, the join's tree)
+
+STATED from the file's lines, no draw, no px counted.
+
+- The head's blocks, by their names between lines 1343 and 1592:
+  headSkinV, headSkinGrade, headSkinRough, headSkinLight,
+  headSkinWrap. The block at line 1662 (menBodySkinColor) is set on
+  materials named in MEN_BODY_SKIN_MATS (line 226); donnie_clay_face
+  is not one of them.
+- headSkinGrade (line 1448 on), for Donnie: the mask is
+  smoothstep(0.14, 0.26, sgL) times two more factors, sgL the
+  product's own luminance; the colour is mixed toward itself times
+  the grade by that mask. Under 0.14 the mask is 0. It multiplies;
+  it adds nothing.
+- headSkinLight (line 1504): the felt's lamp and Donnie's brow band
+  are added as diffuseColor.rgb times a weight; his lower lid, his
+  forehead's knee, his lip's knee, his hair and the crown scale the
+  light. The one term added free of the product (rimSnippet,
+  uSalRimColor) is on for the material clay_head.004 alone (line
+  1345), not Donnie's.
+- headSkinWrap: the direct light times
+  BRDF_Lambert(material.diffuseContribution).
+
+So by file each of those blocks multiplies the product or scales
+the light; none adds light free of the product on Donnie's head.
+With a points' colour under 0.1 and a picture's colour at most 1,
+the product is under 0.1 and the grade's mask is 0 (worked out, not
+drawn; it leans on the material's own colour being at most 1, not
+read). Not read: three's own gloss, which is not multiplied by the
+product. His records: one reads this file for the eyeball's fill
+(pupil_rim_pale_px_on_the_lights_trial_still_and_the_named_pair.json),
+none for the mouth's inside (rg of sgMask, sgL, reflectedLight,
+diffuseColor, indirectDiffuse, lights_fragment_end). The near-black
+px stay the light's found thing (B6299 (2)); nothing is mended.
