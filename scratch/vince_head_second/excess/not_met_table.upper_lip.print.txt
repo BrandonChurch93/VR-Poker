@@ -1,0 +1,274 @@
+ADDENDUM AG TO THE NOT MET FILE -- written 8:41:38 PM MT by upper_lip_addendum.sh. The read upper_lip, close view, both tiers: the
+rest-place part of the added light that line 1498 of the export's src/world/lights.ts writes, run on the placed pair's own POSITION
+(85a2bb58) at each sample of the columns' rows. A read by files alone: no make, no draw, no build, no test. NO BAR IS MOVED AND NO ROW IS
+CALLED MET. No file of any tree is changed. No word is said on how a still reads to the eye.
+
+PART 1. THE LINES IN WORDS, each quoted piece checked by this script to stand in the outputs below:
+1. THE BLOCK IS NOT VINCE'S, BY MY READING OF THE LINES THE RUN PRINTED: line 1496 reads 'const salUpperLipSnippet =' and line 1497 reads
+   'manKey === "sal"' (STATED by the export). The block of line 1498 is written for Sal. So what the tool prints of it is the block's
+   numbers on a head it is not written for.
+2. THE TOOL'S LINE IS L1 ON BOTH TIERS, AND IT IS VOID FOR VINCE'S HEAD. The words' test gives L1 by the numbers alone and does not ask
+   whose block it is. THAT IS A SLIP OF MY WORDS: they were written from line 1498 alone (seen in addendum AF's print), before the line
+   before it was read. The words are not reworded; this line says it. L1 NAMES NO STEP OF VINCE'S LIGHT.
+3. The numbers, for the record only: the rest-place part's row middle is over 0.05 from row -46 upward on both tiers (rest y -0.0891
+   rough, -0.0889 film); over rows -30 to 0 its greatest row middle is 0.000 (rough) and 0.000 (film), by awk on the outputs; k / k_s by band_dark's rows falls from 1.169 (rough) and 1.122 (film) at
+   row -30 to 0.570 at row -6 (rough). The fall of k is read in rows -30 to -1.
+4. WHAT IT SETTLES: nothing for lines 9 or 11 of the placed pair. What gives the fall of k / k_s over the line: still UNKNOWN.
+5. The assumption of addendum AE is carried (addendum AF: P1 by the shader's text; the loader UNKNOWN).
+6. I mend nothing; the file is the light's owner's; I name nothing to him.
+
+PART 2. THE WORDS, whole: upper_lip_words.txt (37 lines, 3746 B; one form; pushed before its tool existed):
+upper_lip_words.txt -- the words of the read upper_lip, written before its tool exists and before any number of it is read.
+By /root/vince_head_second. A read by files and kept stills alone: the export's src/world/lights.ts (text; not my clone; not changed), the
+placed pair's two glb files in my clone (85a2bb58; read, not changed), and the prints of my earlier reads. No make, no draw, no build, no
+test. NO BAR; no row is judged by it; nothing is mended.
+
+WHY: addendum AF saw, in line 1498 of the export's lights.ts, a block that ADDS light by the rest place of a point: from a lower edge in y
+upward (ulYLo = mix(-0.092, -0.105, ulCorner), full at ulYLoIn = mix(-0.080, -0.085, ulCorner)), ending between y -0.068 and -0.060, in x
+by smoothstep(0.068, 0.042, |x|), in z by smoothstep(0.020, 0.048, z), with a gain mix(0.340, 1.0, ulCorner), ulCorner = smoothstep(0.024,
+0.038, |x|), times a term of the normal (ulDown) and hfShadow. Addendum AE has the lips' line at rest y -0.1054 (rough), -0.1052 (film).
+Addendum AA and AB read a fall of the light's share k/k_s in the rows just over the line (0.538 to 0.581 by the middle) against the rows
+further up. The question: does the written lower edge of this added light lie OVER the rows of the band, so that the rows just over the
+line get none of it and the rows above get it?
+
+WHAT IT TAKES IN: lines 1495 to 1499 of the export's lights.ts (printed whole, with numbers); the glb's POSITION at each sample of the
+columns' rows (the same PREP and the same joining as box_reach_read.py; close view; rough and film, one run each); the row's middles of k/k_s
+from my band_dark outputs if they hold them by row (if they do not, the tool says so and prints none).
+
+WHAT IT GIVES OUT:
+(0) lines 1495 to 1499 whole; whose block line 1498 is, by the line before it, is MY READING and said as such.
+(1) by row from 60 px over the line to 12 px under it: the middle over the columns of the rest y, and of the block's rest-place part
+    R = ulX * ulY * ulZ * ulGain (the part of ulMask written by rest place alone; ulDown and hfShadow are LEFT OUT and said: they need the
+    posed normal and the lamp's light, which I do not hold by rule on one px), and the share of the row's px with R over 0.05.
+(2) the row nearest the line (counting up from it) whose middle of R is over 0.05, and the row whose middle is over half of the greatest
+    row middle; beside them the lit stills' band over the line (8.0 px rough, 7.0 px film) as my earlier prints have it.
+(3) by column thirds (left, middle, right of the 170 columns): the same two rows, since the edge is written lower at the corners.
+
+WHAT WOULD COUNT, written before any number:
+L1: R's row middle is under 0.05 in every row from the line up to at least the band's width (8 rows rough, 7 rows film), and over 0.05 in
+    some row above within 60 px. Then BY THE FILE'S NUMBERS the added light's written edge lies over the band: the rows of the band get
+    none of its rest-place part and rows above them do. This NAMES a written step that can give a fall of light just over the line; how much
+    of k's fall it gives is NOT measured by this read (ulDown, hfShadow and uHeadFeltLamp are left out): UNKNOWN.
+L2: R's row middle is over 0.05 within the band's rows. Then the block reaches into the band and is not an edge over it; L1 is NOT so.
+L3: R's row middle is under 0.05 in every row from the line to 60 px over it. Then the block does not reach the columns' rows at all by
+    the file's numbers.
+L4: other, said in words.
+The assumption of addendum AE is carried (the page's position is the glb's POSITION; AF: P1 by the shader's text, the loader UNKNOWN).
+The file is the light's owner's; I name nothing to him; the lead rules whose it is.
+
+PART 3. THE LINES THAT SETTLE, by grep:
+upper_lip_read.py close rough | the glb public/assets/men/vince-head.rough.glb | (0) lines 1495 to 1499 of the export's src/world/lights.ts, whole:
+    1495:               : "";
+    1496:             const salUpperLipSnippet =
+    1497:               manKey === "sal"
+    1499:                 : "";
+    rows of band_dark's output that hold k / k_s by row: 30 (from -30 to -1)
+(2) THE EDGE over all 170 columns, close rough (the lit still's band over the line by my earlier prints: 8.0 px):
+    all columns (170 columns; rest x of the line's px from -0.0391 to 0.0188): the row nearest the line whose middle of R is over 0.05: -46 | the row nearest the line whose middle is over half of the greatest row middle (0.237): -52
+(3) BY THIRDS OF THE COLUMNS, close rough:
+    left third (56 columns; rest x of the line's px from -0.0391 to -0.0204): the row nearest the line whose middle of R is over 0.05: -29 | the row nearest the line whose middle is over half of the greatest row middle (0.560): -43
+    middle third (56 columns; rest x of the line's px from -0.0200 to -0.0013): the row nearest the line whose middle of R is over 0.05: -47 | the row nearest the line whose middle is over half of the greatest row middle (0.224): -52
+    right third (58 columns; rest x of the line's px from -0.0010 to 0.0188): the row nearest the line whose middle of R is over 0.05: -47 | the row nearest the line whose middle is over half of the greatest row middle (0.220): -52
+L close rough: L1: BY THE FILE'S NUMBERS THE ADDED LIGHT'S WRITTEN EDGE LIES OVER THE BAND: R's row middle is under 0.05 in the 8 rows of the band (rows -8 to -1) and over 0.05 in 15 rows above within 60 px (the nearest: row -46); how much of k's fall it gives is NOT measured (ulDown, hfShadow, uHeadFeltLamp left out): UNKNOWN
+upper_lip_read.py close film | the glb public/assets/men/vince-head.film.glb | (0) lines 1495 to 1499 of the export's src/world/lights.ts, whole:
+    1495:               : "";
+    1496:             const salUpperLipSnippet =
+    1497:               manKey === "sal"
+    1499:                 : "";
+    rows of band_dark's output that hold k / k_s by row: 30 (from -30 to -1)
+(2) THE EDGE over all 170 columns, close film (the lit still's band over the line by my earlier prints: 7.0 px):
+    all columns (170 columns; rest x of the line's px from -0.0392 to 0.0188): the row nearest the line whose middle of R is over 0.05: -46 | the row nearest the line whose middle is over half of the greatest row middle (0.235): -52
+(3) BY THIRDS OF THE COLUMNS, close film:
+    left third (56 columns; rest x of the line's px from -0.0392 to -0.0204): the row nearest the line whose middle of R is over 0.05: -28 | the row nearest the line whose middle is over half of the greatest row middle (0.560): -42
+    middle third (56 columns; rest x of the line's px from -0.0201 to -0.0013): the row nearest the line whose middle of R is over 0.05: -47 | the row nearest the line whose middle is over half of the greatest row middle (0.224): -52
+    right third (58 columns; rest x of the line's px from -0.0010 to 0.0188): the row nearest the line whose middle of R is over 0.05: -47 | the row nearest the line whose middle is over half of the greatest row middle (0.224): -52
+L close film: L1: BY THE FILE'S NUMBERS THE ADDED LIGHT'S WRITTEN EDGE LIES OVER THE BAND: R's row middle is under 0.05 in the 7 rows of the band (rows -7 to -1) and over 0.05 in 15 rows above within 60 px (the nearest: row -46); how much of k's fall it gives is NOT measured (ulDown, hfShadow, uHeadFeltLamp left out): UNKNOWN
+
+PART 4. THE TWO OUTPUTS OF upper_lip_read.py, WHOLE, each with what its run wrote of disk, memory, exit and times (one run at a time,
+nothing beside it):
+##### ulr_close_rough.out: 91 lines, 9874 B | before the run: root 1702 MB free;memory available 7092 MB; | exit 0 started 8:39:36 PM ended 8:39:47 PM; stderr 0 B
+page_steps_read.py close rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_close_rest.png | 170 columns x 488..657 | the line's px y1: least 467, middle 470, greatest 474 | 1 px is 0.349 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 10.1 s
+(a) THE PX TAKEN BACK, close rough: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 10.8, middle 44.2, greatest 101.0; the lit still's Lum there: least 41.2, middle 122.0, greatest 179.8
+upper_lip_read.py close rough | the glb public/assets/men/vince-head.rough.glb | (0) lines 1495 to 1499 of the export's src/world/lights.ts, whole:
+    1495:               : "";
+    1496:             const salUpperLipSnippet =
+    1497:               manKey === "sal"
+    1498:                 ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    float ulYLoIn = mix(-0.080, -0.085, ulCorner);\n    float ulY = smoothstep(ulYLo, ulYLoIn, vHeadRestPos.y) * smoothstep(-0.060, -0.068, vHeadRestPos.y);\n    float ulZ = smoothstep(0.020, 0.048, vHeadRestPos.z);\n    float ulDown = smoothstep(-0.15, -0.58, hfN.y);\n    float ulGain = mix(0.340, 1.0, ulCorner);\n    float ulMask = ulX * ulY * ulZ * ulDown * hfShadow * ulGain;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.45, 0.39, 0.35) * uHeadFeltLamp * ulMask;\n  }`
+    1499:                 : "";
+    rows of band_dark's output that hold k / k_s by row: 30 (from -30 to -1)
+(1) BY ROW from each column's own line px, close rough: row | rest y middle | rest z middle | rest x least and greatest over the columns | ulCorner middle | R middle | share of the row's px with R over 0.05 | k / k_s middle (band_dark)
+    row  -60 |  -0.0845 |   0.0630 |  -0.0392   0.0184 | 0.000 | 0.237 | 1.000 | -
+    row  -59 |  -0.0848 |   0.0631 |  -0.0392   0.0184 | 0.000 | 0.224 | 1.000 | -
+    row  -58 |  -0.0851 |   0.0632 |  -0.0392   0.0184 | 0.000 | 0.210 | 1.000 | -
+    row  -57 |  -0.0854 |   0.0633 |  -0.0392   0.0184 | 0.000 | 0.197 | 1.000 | -
+    row  -56 |  -0.0858 |   0.0633 |  -0.0392   0.0184 | 0.000 | 0.183 | 1.000 | -
+    row  -55 |  -0.0861 |   0.0634 |  -0.0392   0.0184 | 0.000 | 0.170 | 1.000 | -
+    row  -54 |  -0.0864 |   0.0635 |  -0.0392   0.0184 | 0.000 | 0.156 | 1.000 | -
+    row  -53 |  -0.0868 |   0.0635 |  -0.0392   0.0185 | 0.000 | 0.142 | 1.000 | -
+    row  -52 |  -0.0871 |   0.0636 |  -0.0392   0.0185 | 0.000 | 0.129 | 1.000 | -
+    row  -51 |  -0.0874 |   0.0637 |  -0.0392   0.0185 | 0.000 | 0.116 | 1.000 | -
+    row  -50 |  -0.0878 |   0.0638 |  -0.0392   0.0185 | 0.000 | 0.103 | 1.000 | -
+    row  -49 |  -0.0881 |   0.0639 |  -0.0392   0.0185 | 0.000 | 0.090 | 1.000 | -
+    row  -48 |  -0.0884 |   0.0639 |  -0.0392   0.0185 | 0.000 | 0.078 | 0.976 | -
+    row  -47 |  -0.0887 |   0.0640 |  -0.0392   0.0185 | 0.000 | 0.066 | 0.747 | -
+    row  -46 |  -0.0891 |   0.0641 |  -0.0392   0.0185 | 0.000 | 0.056 | 0.576 | -
+    row  -45 |  -0.0894 |   0.0641 |  -0.0392   0.0186 | 0.000 | 0.045 | 0.412 | -
+    row  -44 |  -0.0897 |   0.0642 |  -0.0392   0.0186 | 0.000 | 0.036 | 0.300 | -
+    row  -43 |  -0.0901 |   0.0643 |  -0.0392   0.0186 | 0.000 | 0.028 | 0.265 | -
+    row  -42 |  -0.0904 |   0.0643 |  -0.0392   0.0186 | 0.000 | 0.020 | 0.247 | -
+    row  -41 |  -0.0907 |   0.0644 |  -0.0392   0.0186 | 0.000 | 0.013 | 0.229 | -
+    row  -40 |  -0.0910 |   0.0644 |  -0.0392   0.0186 | 0.000 | 0.008 | 0.224 | -
+    row  -39 |  -0.0914 |   0.0645 |  -0.0392   0.0186 | 0.000 | 0.004 | 0.218 | -
+    row  -38 |  -0.0917 |   0.0645 |  -0.0393   0.0187 | 0.000 | 0.001 | 0.212 | -
+    row  -37 |  -0.0920 |   0.0646 |  -0.0393   0.0187 | 0.000 | 0.000 | 0.206 | -
+    row  -36 |  -0.0924 |   0.0646 |  -0.0393   0.0187 | 0.000 | 0.000 | 0.200 | -
+    row  -35 |  -0.0927 |   0.0646 |  -0.0393   0.0187 | 0.000 | 0.000 | 0.194 | -
+    row  -34 |  -0.0930 |   0.0647 |  -0.0393   0.0187 | 0.000 | 0.000 | 0.188 | -
+    row  -33 |  -0.0934 |   0.0647 |  -0.0393   0.0187 | 0.000 | 0.000 | 0.182 | -
+    row  -32 |  -0.0937 |   0.0648 |  -0.0393   0.0187 | 0.000 | 0.000 | 0.182 | -
+    row  -31 |  -0.0940 |   0.0648 |  -0.0393   0.0187 | 0.000 | 0.000 | 0.176 | -
+    row  -30 |  -0.0944 |   0.0648 |  -0.0393   0.0187 | 0.000 | 0.000 | 0.171 | 1.169
+    row  -29 |  -0.0947 |   0.0649 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.171 | 1.157
+    row  -28 |  -0.0951 |   0.0649 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.165 | 1.150
+    row  -27 |  -0.0954 |   0.0650 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.159 | 1.128
+    row  -26 |  -0.0957 |   0.0650 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.153 | 1.085
+    row  -25 |  -0.0961 |   0.0650 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.153 | 1.073
+    row  -24 |  -0.0964 |   0.0650 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.147 | 1.066
+    row  -23 |  -0.0968 |   0.0650 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.141 | 1.054
+    row  -22 |  -0.0971 |   0.0650 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.135 | 1.031
+    row  -21 |  -0.0975 |   0.0650 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.135 | 1.024
+    row  -20 |  -0.0978 |   0.0650 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.129 | 0.991
+    row  -19 |  -0.0982 |   0.0649 |  -0.0393   0.0189 | 0.000 | 0.000 | 0.124 | 0.951
+    row  -18 |  -0.0985 |   0.0649 |  -0.0393   0.0189 | 0.000 | 0.000 | 0.112 | 0.927
+    row  -17 |  -0.0989 |   0.0649 |  -0.0393   0.0189 | 0.000 | 0.000 | 0.106 | 0.881
+    row  -16 |  -0.0992 |   0.0647 |  -0.0393   0.0189 | 0.000 | 0.000 | 0.106 | 0.848
+    row  -15 |  -0.0996 |   0.0645 |  -0.0393   0.0189 | 0.000 | 0.000 | 0.100 | 0.827
+    row  -14 |  -0.1000 |   0.0643 |  -0.0392   0.0189 | 0.000 | 0.000 | 0.094 | 0.794
+    row  -13 |  -0.1004 |   0.0641 |  -0.0392   0.0189 | 0.000 | 0.000 | 0.088 | 0.750
+    row  -12 |  -0.1008 |   0.0638 |  -0.0392   0.0189 | 0.000 | 0.000 | 0.071 | 0.721
+    row  -11 |  -0.1011 |   0.0635 |  -0.0392   0.0189 | 0.000 | 0.000 | 0.053 | 0.687
+    row  -10 |  -0.1015 |   0.0632 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.006 | 0.648
+    row   -9 |  -0.1019 |   0.0629 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.000 | 0.626
+    row   -8 |  -0.1023 |   0.0626 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.000 | 0.602
+    row   -7 |  -0.1027 |   0.0622 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.000 | 0.583
+    row   -6 |  -0.1031 |   0.0619 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | 0.570
+    row   -5 |  -0.1035 |   0.0615 |  -0.0392   0.0189 | 0.000 | 0.000 | 0.000 | 0.573
+    row   -4 |  -0.1039 |   0.0611 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | 0.580
+    row   -3 |  -0.1043 |   0.0606 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | 0.581
+    row   -2 |  -0.1047 |   0.0600 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | 0.590
+    row   -1 |  -0.1050 |   0.0595 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | 0.593
+    row    0 |  -0.1054 |   0.0590 |  -0.0391   0.0188 | 0.000 | 0.000 | 0.000 | -
+    row    1 |  -0.1069 |   0.0587 |  -0.0391   0.0188 | 0.000 | 0.000 | 0.000 | -
+    row    2 |  -0.1082 |   0.0591 |  -0.0387   0.0188 | 0.000 | 0.000 | 0.000 | -
+    row    3 |  -0.1086 |   0.0594 |  -0.0387   0.0188 | 0.000 | 0.000 | 0.000 | -
+    row    4 |  -0.1090 |   0.0597 |  -0.0387   0.0182 | 0.000 | 0.000 | 0.000 | -
+    row    5 |  -0.1095 |   0.0600 |  -0.0387   0.0182 | 0.000 | 0.000 | 0.000 | -
+    row    6 |  -0.1100 |   0.0601 |  -0.0387   0.0181 | 0.000 | 0.000 | 0.000 | -
+    row    7 |  -0.1104 |   0.0603 |  -0.0387   0.0182 | 0.000 | 0.000 | 0.000 | -
+    row    8 |  -0.1108 |   0.0606 |  -0.0387   0.0182 | 0.000 | 0.000 | 0.000 | -
+    row    9 |  -0.1112 |   0.0607 |  -0.0387   0.0182 | 0.000 | 0.000 | 0.000 | -
+    row   10 |  -0.1116 |   0.0607 |  -0.0387   0.0182 | 0.000 | 0.000 | 0.000 | -
+    row   11 |  -0.1119 |   0.0606 |  -0.0387   0.0182 | 0.000 | 0.000 | 0.000 | -
+    row   12 |  -0.1124 |   0.0606 |  -0.0387   0.0182 | 0.000 | 0.000 | 0.000 | -
+(2) THE EDGE over all 170 columns, close rough (the lit still's band over the line by my earlier prints: 8.0 px):
+    all columns (170 columns; rest x of the line's px from -0.0391 to 0.0188): the row nearest the line whose middle of R is over 0.05: -46 | the row nearest the line whose middle is over half of the greatest row middle (0.237): -52
+(3) BY THIRDS OF THE COLUMNS, close rough:
+    left third (56 columns; rest x of the line's px from -0.0391 to -0.0204): the row nearest the line whose middle of R is over 0.05: -29 | the row nearest the line whose middle is over half of the greatest row middle (0.560): -43
+    middle third (56 columns; rest x of the line's px from -0.0200 to -0.0013): the row nearest the line whose middle of R is over 0.05: -47 | the row nearest the line whose middle is over half of the greatest row middle (0.224): -52
+    right third (58 columns; rest x of the line's px from -0.0010 to 0.0188): the row nearest the line whose middle of R is over 0.05: -47 | the row nearest the line whose middle is over half of the greatest row middle (0.220): -52
+L close rough: L1: BY THE FILE'S NUMBERS THE ADDED LIGHT'S WRITTEN EDGE LIES OVER THE BAND: R's row middle is under 0.05 in the 8 rows of the band (rows -8 to -1) and over 0.05 in 15 rows above within 60 px (the nearest: row -46); how much of k's fall it gives is NOT measured (ulDown, hfShadow, uHeadFeltLamp left out): UNKNOWN
+ended; 10.7 s; peak memory 1454 MB
+
+##### ulr_close_film.out: 91 lines, 9862 B | before the run: root 1702 MB free;memory available 7085 MB; | exit 0 started 8:39:58 PM ended 8:40:09 PM; stderr 0 B
+page_steps_read.py close film: the still /tmp/vh/joinrest/L_C_film/vince_film_close_rest.png | 170 columns x 488..657 | the line's px y1: least 462, middle 470, greatest 472 | 1 px is 0.351 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.9 s
+(a) THE PX TAKEN BACK, close film: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 15.2, middle 42.9, greatest 86.5; the lit still's Lum there: least 56.0, middle 119.9, greatest 170.2
+upper_lip_read.py close film | the glb public/assets/men/vince-head.film.glb | (0) lines 1495 to 1499 of the export's src/world/lights.ts, whole:
+    1495:               : "";
+    1496:             const salUpperLipSnippet =
+    1497:               manKey === "sal"
+    1498:                 ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    float ulYLoIn = mix(-0.080, -0.085, ulCorner);\n    float ulY = smoothstep(ulYLo, ulYLoIn, vHeadRestPos.y) * smoothstep(-0.060, -0.068, vHeadRestPos.y);\n    float ulZ = smoothstep(0.020, 0.048, vHeadRestPos.z);\n    float ulDown = smoothstep(-0.15, -0.58, hfN.y);\n    float ulGain = mix(0.340, 1.0, ulCorner);\n    float ulMask = ulX * ulY * ulZ * ulDown * hfShadow * ulGain;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.45, 0.39, 0.35) * uHeadFeltLamp * ulMask;\n  }`
+    1499:                 : "";
+    rows of band_dark's output that hold k / k_s by row: 30 (from -30 to -1)
+(1) BY ROW from each column's own line px, close film: row | rest y middle | rest z middle | rest x least and greatest over the columns | ulCorner middle | R middle | share of the row's px with R over 0.05 | k / k_s middle (band_dark)
+    row  -60 |  -0.0844 |   0.0630 |  -0.0392   0.0183 | 0.000 | 0.235 | 1.000 | -
+    row  -59 |  -0.0848 |   0.0631 |  -0.0392   0.0183 | 0.000 | 0.222 | 1.000 | -
+    row  -58 |  -0.0851 |   0.0632 |  -0.0392   0.0183 | 0.000 | 0.209 | 1.000 | -
+    row  -57 |  -0.0854 |   0.0633 |  -0.0392   0.0184 | 0.000 | 0.195 | 1.000 | -
+    row  -56 |  -0.0857 |   0.0634 |  -0.0392   0.0184 | 0.000 | 0.182 | 1.000 | -
+    row  -55 |  -0.0861 |   0.0635 |  -0.0392   0.0184 | 0.000 | 0.168 | 1.000 | -
+    row  -54 |  -0.0864 |   0.0636 |  -0.0392   0.0184 | 0.000 | 0.155 | 1.000 | -
+    row  -53 |  -0.0867 |   0.0637 |  -0.0392   0.0184 | 0.000 | 0.141 | 1.000 | -
+    row  -52 |  -0.0870 |   0.0638 |  -0.0392   0.0184 | 0.000 | 0.128 | 1.000 | -
+    row  -51 |  -0.0873 |   0.0639 |  -0.0392   0.0185 | 0.000 | 0.115 | 1.000 | -
+    row  -50 |  -0.0876 |   0.0640 |  -0.0392   0.0185 | 0.000 | 0.103 | 1.000 | -
+    row  -49 |  -0.0879 |   0.0641 |  -0.0392   0.0185 | 0.000 | 0.091 | 1.000 | -
+    row  -48 |  -0.0882 |   0.0642 |  -0.0392   0.0185 | 0.000 | 0.079 | 1.000 | -
+    row  -47 |  -0.0885 |   0.0643 |  -0.0392   0.0185 | 0.000 | 0.068 | 0.853 | -
+    row  -46 |  -0.0889 |   0.0644 |  -0.0392   0.0185 | 0.000 | 0.058 | 0.629 | -
+    row  -45 |  -0.0892 |   0.0645 |  -0.0392   0.0186 | 0.000 | 0.047 | 0.447 | -
+    row  -44 |  -0.0895 |   0.0646 |  -0.0392   0.0186 | 0.000 | 0.038 | 0.376 | -
+    row  -43 |  -0.0898 |   0.0647 |  -0.0392   0.0186 | 0.000 | 0.030 | 0.306 | -
+    row  -42 |  -0.0902 |   0.0648 |  -0.0392   0.0186 | 0.000 | 0.022 | 0.253 | -
+    row  -41 |  -0.0905 |   0.0648 |  -0.0392   0.0186 | 0.000 | 0.016 | 0.241 | -
+    row  -40 |  -0.0908 |   0.0649 |  -0.0392   0.0186 | 0.000 | 0.010 | 0.235 | -
+    row  -39 |  -0.0911 |   0.0650 |  -0.0392   0.0187 | 0.000 | 0.006 | 0.229 | -
+    row  -38 |  -0.0914 |   0.0650 |  -0.0392   0.0187 | 0.000 | 0.002 | 0.218 | -
+    row  -37 |  -0.0917 |   0.0651 |  -0.0392   0.0187 | 0.000 | 0.001 | 0.206 | -
+    row  -36 |  -0.0921 |   0.0651 |  -0.0392   0.0187 | 0.000 | 0.000 | 0.200 | -
+    row  -35 |  -0.0924 |   0.0652 |  -0.0392   0.0187 | 0.000 | 0.000 | 0.194 | -
+    row  -34 |  -0.0927 |   0.0653 |  -0.0392   0.0187 | 0.000 | 0.000 | 0.194 | -
+    row  -33 |  -0.0931 |   0.0653 |  -0.0392   0.0187 | 0.000 | 0.000 | 0.188 | -
+    row  -32 |  -0.0934 |   0.0654 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.182 | -
+    row  -31 |  -0.0937 |   0.0655 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.176 | -
+    row  -30 |  -0.0941 |   0.0655 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.171 | 1.122
+    row  -29 |  -0.0944 |   0.0656 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.171 | 1.112
+    row  -28 |  -0.0948 |   0.0657 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.165 | 1.099
+    row  -27 |  -0.0951 |   0.0658 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.159 | 1.081
+    row  -26 |  -0.0954 |   0.0659 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.153 | 1.071
+    row  -25 |  -0.0958 |   0.0660 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.153 | 1.055
+    row  -24 |  -0.0962 |   0.0660 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.147 | 1.030
+    row  -23 |  -0.0965 |   0.0662 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.141 | 1.019
+    row  -22 |  -0.0969 |   0.0662 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.135 | 1.018
+    row  -21 |  -0.0972 |   0.0662 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.135 | 1.004
+    row  -20 |  -0.0976 |   0.0662 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.129 | 0.989
+    row  -19 |  -0.0979 |   0.0662 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.124 | 0.970
+    row  -18 |  -0.0983 |   0.0662 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.118 | 0.946
+    row  -17 |  -0.0986 |   0.0662 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.112 | 0.904
+    row  -16 |  -0.0990 |   0.0661 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.112 | 0.863
+    row  -15 |  -0.0994 |   0.0659 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.106 | 0.831
+    row  -14 |  -0.0997 |   0.0657 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.100 | 0.798
+    row  -13 |  -0.1001 |   0.0655 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.094 | 0.759
+    row  -12 |  -0.1005 |   0.0653 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.088 | 0.714
+    row  -11 |  -0.1008 |   0.0651 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.082 | 0.694
+    row  -10 |  -0.1012 |   0.0647 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.071 | 0.673
+    row   -9 |  -0.1016 |   0.0643 |  -0.0393   0.0188 | 0.000 | 0.000 | 0.065 | 0.649
+    row   -8 |  -0.1019 |   0.0639 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.041 | 0.619
+    row   -7 |  -0.1023 |   0.0633 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.012 | 0.602
+    row   -6 |  -0.1027 |   0.0627 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | 0.592
+    row   -5 |  -0.1031 |   0.0621 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | 0.595
+    row   -4 |  -0.1035 |   0.0614 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | 0.601
+    row   -3 |  -0.1039 |   0.0606 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | 0.610
+    row   -2 |  -0.1044 |   0.0597 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | 0.608
+    row   -1 |  -0.1048 |   0.0591 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | 0.586
+    row    0 |  -0.1052 |   0.0586 |  -0.0392   0.0188 | 0.000 | 0.000 | 0.000 | -
+    row    1 |  -0.1058 |   0.0583 |  -0.0392   0.0186 | 0.000 | 0.000 | 0.000 | -
+    row    2 |  -0.1080 |   0.0590 |  -0.0388   0.0180 | 0.000 | 0.000 | 0.000 | -
+    row    3 |  -0.1086 |   0.0594 |  -0.0387   0.0181 | 0.000 | 0.000 | 0.000 | -
+    row    4 |  -0.1089 |   0.0597 |  -0.0388   0.0181 | 0.000 | 0.000 | 0.000 | -
+    row    5 |  -0.1093 |   0.0598 |  -0.0388   0.0181 | 0.000 | 0.000 | 0.000 | -
+    row    6 |  -0.1097 |   0.0600 |  -0.0388   0.0181 | 0.000 | 0.000 | 0.000 | -
+    row    7 |  -0.1102 |   0.0604 |  -0.0388   0.0181 | 0.000 | 0.000 | 0.000 | -
+    row    8 |  -0.1107 |   0.0606 |  -0.0388   0.0181 | 0.000 | 0.000 | 0.000 | -
+    row    9 |  -0.1111 |   0.0609 |  -0.0388   0.0181 | 0.000 | 0.000 | 0.000 | -
+    row   10 |  -0.1115 |   0.0611 |  -0.0388   0.0181 | 0.000 | 0.000 | 0.000 | -
+    row   11 |  -0.1119 |   0.0613 |  -0.0388   0.0181 | 0.000 | 0.000 | 0.000 | -
+    row   12 |  -0.1122 |   0.0614 |  -0.0388   0.0181 | 0.000 | 0.000 | 0.000 | -
+(2) THE EDGE over all 170 columns, close film (the lit still's band over the line by my earlier prints: 7.0 px):
+    all columns (170 columns; rest x of the line's px from -0.0392 to 0.0188): the row nearest the line whose middle of R is over 0.05: -46 | the row nearest the line whose middle is over half of the greatest row middle (0.235): -52
+(3) BY THIRDS OF THE COLUMNS, close film:
+    left third (56 columns; rest x of the line's px from -0.0392 to -0.0204): the row nearest the line whose middle of R is over 0.05: -28 | the row nearest the line whose middle is over half of the greatest row middle (0.560): -42
+    middle third (56 columns; rest x of the line's px from -0.0201 to -0.0013): the row nearest the line whose middle of R is over 0.05: -47 | the row nearest the line whose middle is over half of the greatest row middle (0.224): -52
+    right third (58 columns; rest x of the line's px from -0.0010 to 0.0188): the row nearest the line whose middle of R is over 0.05: -47 | the row nearest the line whose middle is over half of the greatest row middle (0.224): -52
+L close film: L1: BY THE FILE'S NUMBERS THE ADDED LIGHT'S WRITTEN EDGE LIES OVER THE BAND: R's row middle is under 0.05 in the 7 rows of the band (rows -7 to -1) and over 0.05 in 15 rows above within 60 px (the nearest: row -46); how much of k's fall it gives is NOT measured (ulDown, hfShadow, uHeadFeltLamp left out): UNKNOWN
+ended; 10.5 s; peak memory 1558 MB
+
