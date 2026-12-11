@@ -109,9 +109,6 @@ def main():
                 print(f"{mark} y={y:3d} {c:5s} RGB=({r:3d},{g:3d},{b:3d}) L={l:5.1f} RB={rb:4d}")
         print("```\n")
 
-if __name__ == "__main__":
-    main()
-    read_sal_copy_size_laugh()
 
 def read_sal_copy_size_laugh():
     import json
@@ -177,3 +174,7 @@ def read_sal_copy_size_laugh():
         iod = res[1][0] - res[0][0]
         vl, vr = res[0], res[1]
         print(f"| {fn} | `{sha}` | {W}x{H} | {iod} | {vl[0]} | {vl[1]}..{vl[2]} | {vl[3]} | {vl[3]*94.0/iod:.2f} | {vr[0]} | {vr[1]}..{vr[2]} | {vr[3]} | {vr[3]*94.0/iod:.2f} | 9 / 12 px (4.67 / 6.23 @94) |")
+
+if __name__ == "__main__":
+    main()
+    read_sal_copy_size_laugh()
