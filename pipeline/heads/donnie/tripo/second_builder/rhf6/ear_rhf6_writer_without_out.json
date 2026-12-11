@@ -1,0 +1,29 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_places_of_a_record_into_a_scratch_copy_of_the_rough.py",
+ "says": "RHF6 on the film ears: what a write would change; no --out, no head file written",
+ "places": {
+  "file": "ear_rhf6_float32.json",
+  "sha256": "17b4b5fe37db76556e017c4f28aaeeb04e70ee23b142f44894c6bae391f8bb67",
+  "tool": "pipeline/heads/donnie/tripo/second_builder/ear_a_float32_records_places_with_some_rows_moves_times_a_factor_against_the_five_bars.py"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776
+ },
+ "rowsNamedInTheRecord": 22,
+ "rowsWhoseBytesWouldDiffer": 20,
+ "bytesThatWouldDiffer": 160,
+ "movesDifferFromTheRecordByAtMostMm": 0.0,
+ "moveMm": {
+  "least": 0.0,
+  "greatest": 1.0,
+  "mean": 0.666
+ },
+ "accessorMinMaxSame": true,
+ "wrote": null,
+ "checkout": {
+  "commit": "2c0151f38490e5f24fe4eab82e5f087e1848547c",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

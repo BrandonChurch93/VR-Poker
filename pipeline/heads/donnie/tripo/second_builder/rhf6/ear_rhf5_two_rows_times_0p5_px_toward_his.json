@@ -1,0 +1,238 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_px_that_change_from_the_seat_toward_his_or_from_it.py",
+ "says": "the film ears: RHF5 with the rows at the places of rows 14730 and 14789 times 0.5; px toward his or from it; a count in memory",
+ "checkout": {
+  "commit": "2c0151f38490e5f24fe4eab82e5f087e1848547c",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "places": {
+  "file": "ear_rhf5_two_rows_times_0p5.json",
+  "sha256": "89ac224078fd7bf973021903a2eb85d162e76c2a4477d0f2f75d109122f6372b"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "pointsMoved": 22,
+ "greatestMoveMm": 1.0,
+ "picture": [
+  1600,
+  900
+ ],
+ "fromTheSeat": {
+  "o2S.film.open.png.record.json at 26.3": {
+   "over 0.25 mm": {
+    "px": 133,
+    "pxWhereHisFileHasAPlace": 133,
+    "towardHis": 73,
+    "fromHis": 60,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 0.52,
+    "middleMmOursToHisWithTheMoves": 0.59
+   },
+   "over 1 mm": {
+    "px": 21,
+    "pxWhereHisFileHasAPlace": 21,
+    "towardHis": 17,
+    "fromHis": 4,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 3.56,
+    "middleMmOursToHisWithTheMoves": 1.67
+   },
+   "over 2 mm": {
+    "px": 2,
+    "pxWhereHisFileHasAPlace": 2,
+    "towardHis": 2,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 7.57,
+    "middleMmOursToHisWithTheMoves": 5.27
+   },
+   "over 5 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3": {
+   "over 0.25 mm": {
+    "px": 522,
+    "pxWhereHisFileHasAPlace": 522,
+    "towardHis": 290,
+    "fromHis": 232,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 0.62,
+    "middleMmOursToHisWithTheMoves": 0.65
+   },
+   "over 1 mm": {
+    "px": 94,
+    "pxWhereHisFileHasAPlace": 94,
+    "towardHis": 82,
+    "fromHis": 12,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 3.91,
+    "middleMmOursToHisWithTheMoves": 2.26
+   },
+   "over 2 mm": {
+    "px": 18,
+    "pxWhereHisFileHasAPlace": 18,
+    "towardHis": 18,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 6.92,
+    "middleMmOursToHisWithTheMoves": 4.81
+   },
+   "over 5 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null
+   }
+  },
+  "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+   "over 0.25 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null
+   },
+   "over 1 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null
+   },
+   "over 2 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null
+   },
+   "over 5 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+   "over 0.25 mm": {
+    "px": 3,
+    "pxWhereHisFileHasAPlace": 3,
+    "towardHis": 2,
+    "fromHis": 1,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": 13.02,
+    "middleMmOursToHisWithTheMoves": 12.73
+   },
+   "over 1 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null
+   },
+   "over 2 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null
+   },
+   "over 5 mm": {
+    "px": 0,
+    "pxWhereHisFileHasAPlace": 0,
+    "towardHis": 0,
+    "fromHis": 0,
+    "same": 0,
+    "pxWhoseHisPlaceLiesInTheBox": 0,
+    "inTheBoxTowardHis": 0,
+    "inTheBoxFromHis": 0,
+    "middleMmOursToHisAtStanding": null,
+    "middleMmOursToHisWithTheMoves": null
+   }
+  }
+ }
+}

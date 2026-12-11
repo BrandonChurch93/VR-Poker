@@ -1,0 +1,720 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/ear_a_float32_records_places_with_some_rows_moves_times_a_factor_against_the_five_bars.py",
+ "says": "the film ears: RHF5 with the rows at the places of rows 14730 and 14789 times 0.5; a count in memory, no head file written, no film byte changes",
+ "capMm": 1.0,
+ "heldBeforeThePasses": {
+  "pointsShortenedToTheCap": 0,
+  "passes": 0,
+  "movesSetTo0": 0
+ },
+ "heldInAll": {
+  "pointsShortenedToTheCap": 0,
+  "passes": 0,
+  "movesSetTo0": 0
+ },
+ "roundsOfTheRuleByEar": {
+  "earHisLeft": 0,
+  "earHisRight": 0
+ },
+ "places": {
+  "file": "ear_rhf5_float32.json",
+  "sha256": "cbeacff89ed617c7f23a533fec0987094c51afea0f5818029d8a4308fcedd7dd"
+ },
+ "rowsNamed": [
+  14730,
+  14789
+ ],
+ "times": 0.5,
+ "rowsMultiplied": [
+  14730,
+  14789
+ ],
+ "checkout": {
+  "commit": "2c0151f38490e5f24fe4eab82e5f087e1848547c",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "hisSeenPointsStanding": {
+  "earHisLeft": {
+   "hisSeenPoints": 35983,
+   "medianMm": 0.11,
+   "p95Mm": 0.53,
+   "greatestMm": 3.41,
+   "over1mm": 557,
+   "over2mm": 120,
+   "over3mm": 12
+  },
+  "earHisRight": {
+   "hisSeenPoints": 35654,
+   "medianMm": 0.11,
+   "p95Mm": 0.59,
+   "greatestMm": 3.32,
+   "over1mm": 676,
+   "over2mm": 66,
+   "over3mm": 8
+  }
+ },
+ "hisSeenPointsAfterTheRuleBeforeThePasses": {
+  "earHisLeft": {
+   "hisSeenPoints": 35983,
+   "medianMm": 0.11,
+   "p95Mm": 0.55,
+   "greatestMm": 2.41,
+   "over1mm": 541,
+   "over2mm": 37,
+   "over3mm": 0
+  },
+  "earHisRight": {
+   "hisSeenPoints": 35654,
+   "medianMm": 0.11,
+   "p95Mm": 0.6,
+   "greatestMm": 2.32,
+   "over1mm": 697,
+   "over2mm": 9,
+   "over3mm": 0
+  }
+ },
+ "theRuleBeforeThePassesMovesAndTriangles": {
+  "pointsMoved": 22,
+  "byEar": {
+   "earHisLeft": 15,
+   "earHisRight": 7
+  },
+  "placesMoved": 22,
+  "outsideTheEarsBoxes": 0,
+  "greatestMoveMm": 1.0,
+  "greatestMoveMmUnrounded": 0.9999026853414211,
+  "movesOverTheCap": 0,
+  "meanMoveMm": 0.712,
+  "trianglesWithAMovedCorner": 83,
+  "statesRead": 32,
+  "placesSplit": 0,
+  "turnedOver": 0,
+  "newlyAgainstTheirPointsNormals": 0,
+  "ofArea0": 0,
+  "ofArea0Standing": 0
+ },
+ "passesAtMost": 0,
+ "float32Places": {
+  "rowsMoved": 22,
+  "rowsHeldTo0p9999Mm": 7,
+  "greatestMoveMmUnrounded": 0.9999026853414211,
+  "rowsOverTheCap": 0,
+  "rowsWhoseFloat32PlaceIsTheStandingPlace": 0,
+  "greatestDifferenceFromTheFloat64MoveMm": 3.754281321679498e-06,
+  "headNodeTranslationMm": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "cellsOverStandingInFloat64AtTheEndOfThePasses": [],
+ "theMovedPointsOfTheHeadDraw": [
+  {
+   "point": 14030,
+   "place": 11683,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.09968337416648865,
+    -0.0376371294260025,
+    -0.11971152573823929
+   ],
+   "moveMm": [
+    -0.570349395275116,
+    0.4380419850349426,
+    0.6947070360183716
+   ]
+  },
+  {
+   "point": 14081,
+   "place": 11621,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.09800601005554199,
+    -0.03422844037413597,
+    -0.12315478920936584
+   ],
+   "moveMm": [
+    -0.5488917231559753,
+    0.38002803921699524,
+    0.7443800568580627
+   ]
+  },
+  {
+   "point": 14095,
+   "place": 12019,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.1049577072262764,
+    -0.03351835906505585,
+    -0.11753106117248535
+   ],
+   "moveMm": [
+    -0.6366223096847534,
+    0.5083754658699036,
+    0.5797147750854492
+   ]
+  },
+  {
+   "point": 14109,
+   "place": 12009,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.10481422394514084,
+    -0.032018985599279404,
+    -0.11901618540287018
+   ],
+   "moveMm": [
+    -0.5671828985214233,
+    0.4317574203014374,
+    0.7012039422988892
+   ]
+  },
+  {
+   "point": 14197,
+   "place": 12026,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.10516317188739777,
+    -0.03052382543683052,
+    -0.11986548453569412
+   ],
+   "moveMm": [
+    -0.4944726824760437,
+    0.2086944878101349,
+    0.8436515927314758
+   ]
+  },
+  {
+   "point": 14305,
+   "place": 11725,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.10076624155044556,
+    -0.02843478135764599,
+    -0.12296222150325775
+   ],
+   "moveMm": [
+    -0.49252063035964966,
+    0.21386146545410156,
+    0.8434951305389404
+   ]
+  },
+  {
+   "point": 14711,
+   "place": 12575,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.11488077044487,
+    0.014708798378705978,
+    -0.12764443457126617
+   ],
+   "moveMm": [
+    -0.08302927017211914,
+    0.3127316012978554,
+    -0.27070939540863037
+   ]
+  },
+  {
+   "point": 14730,
+   "place": 12679,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.11947429180145264,
+    0.006715918891131878,
+    -0.13857592642307281
+   ],
+   "moveMm": [
+    -0.098399817943573,
+    0.37060724571347237,
+    -0.3208070993423462
+   ]
+  },
+  {
+   "point": 14776,
+   "place": 12527,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.1140575185418129,
+    0.016441546380519867,
+    -0.1327379047870636
+   ],
+   "moveMm": [
+    0.0036656856536865234,
+    -0.07290579378604889,
+    -0.017583370208740234
+   ]
+  },
+  {
+   "point": 14780,
+   "place": 12547,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.11452219635248184,
+    0.016129985451698303,
+    -0.13497786223888397
+   ],
+   "moveMm": [
+    0.026941299438476562,
+    -0.9974222630262375,
+    -0.06498396396636963
+   ]
+  },
+  {
+   "point": 14786,
+   "place": 12649,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.11672934144735336,
+    0.015862727537751198,
+    -0.12965764105319977
+   ],
+   "moveMm": [
+    -0.9583458304405212,
+    -0.21783076226711273,
+    -0.18419325351715088
+   ]
+  },
+  {
+   "point": 14789,
+   "place": 12709,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.12120524048805237,
+    0.008094925433397293,
+    -0.14148390293121338
+   ],
+   "moveMm": [
+    -0.47770142555236816,
+    -0.10938569903373718,
+    -0.09891390800476074
+   ]
+  },
+  {
+   "point": 14790,
+   "place": 12654,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.11799143999814987,
+    0.01656118966639042,
+    -0.1318778395652771
+   ],
+   "moveMm": [
+    -0.02136826515197754,
+    -0.009324401617050171,
+    -0.004559755325317383
+   ]
+  },
+  {
+   "point": 14792,
+   "place": 12663,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.11849983781576157,
+    0.01673015207052231,
+    -0.13415876030921936
+   ],
+   "moveMm": [
+    0.011369585990905762,
+    -0.42082928121089935,
+    -0.027418136596679688
+   ]
+  },
+  {
+   "point": 14795,
+   "place": 12703,
+   "movedPlaceAsTheFileHoldsItM": [
+    0.12123336642980576,
+    0.010237004607915878,
+    -0.14193114638328552
+   ],
+   "moveMm": [
+    -0.09578466415405273,
+    -0.02403371036052704,
+    -0.016450881958007812
+   ]
+  },
+  {
+   "point": 15294,
+   "place": 1107,
+   "movedPlaceAsTheFileHoldsItM": [
+    -0.09923729300498962,
+    -0.03235385939478874,
+    -0.12429191917181015
+   ],
+   "moveMm": [
+    0.5222409963607788,
+    0.6795302033424377,
+    0.515080988407135
+   ]
+  },
+  {
+   "point": 15304,
+   "place": 1071,
+   "movedPlaceAsTheFileHoldsItM": [
+    -0.10080127418041229,
+    -0.03173086792230606,
+    -0.12505404651165009
+   ],
+   "moveMm": [
+    0.04126131534576416,
+    -0.01076236367225647,
+    0.03679096698760986
+   ]
+  },
+  {
+   "point": 15353,
+   "place": 1045,
+   "movedPlaceAsTheFileHoldsItM": [
+    -0.10110469907522202,
+    -0.02741366997361183,
+    -0.1226097047328949
+   ],
+   "moveMm": [
+    0.41212141513824463,
+    -0.10748952627182007,
+    0.3674328327178955
+   ]
+  },
+  {
+   "point": 15395,
+   "place": 784,
+   "movedPlaceAsTheFileHoldsItM": [
+    -0.10496316105127335,
+    -0.03221650421619415,
+    -0.11896925419569016
+   ],
+   "moveMm": [
+    0.5388632416725159,
+    0.5457848310470581,
+    0.6415173411369324
+   ]
+  },
+  {
+   "point": 15433,
+   "place": 1150,
+   "movedPlaceAsTheFileHoldsItM": [
+    -0.09817556291818619,
+    -0.03693303093314171,
+    -0.12106110900640488
+   ],
+   "moveMm": [
+    0.5526244640350342,
+    0.482313334941864,
+    0.6795451045036316
+   ]
+  },
+  {
+   "point": 15446,
+   "place": 1160,
+   "movedPlaceAsTheFileHoldsItM": [
+    -0.09789113700389862,
+    -0.03430405631661415,
+    -0.12311997264623642
+   ],
+   "moveMm": [
+    0.5376264452934265,
+    0.5434714257717133,
+    0.6445124745368958
+   ]
+  },
+  {
+   "point": 15493,
+   "place": 780,
+   "movedPlaceAsTheFileHoldsItM": [
+    -0.1049794852733612,
+    -0.03277966007590294,
+    -0.1183878555893898
+   ],
+   "moveMm": [
+    0.564970076084137,
+    0.48820674419403076,
+    0.665031373500824
+   ]
+  }
+ ],
+ "pxThatCameIntoCellsOverStandingBeforeTheFirstPass": [],
+ "passes": [],
+ "cellsOverStandingAtTheEnd": [],
+ "forecast": {
+  "hisSeenPointsToOurTriangles": {
+   "earHisLeft": {
+    "hisSeenPoints": 35983,
+    "medianMm": 0.11,
+    "p95Mm": 0.55,
+    "greatestMm": 2.41,
+    "over1mm": 541,
+    "over2mm": 37,
+    "over3mm": 0
+   },
+   "earHisRight": {
+    "hisSeenPoints": 35654,
+    "medianMm": 0.11,
+    "p95Mm": 0.6,
+    "greatestMm": 2.32,
+    "over1mm": 697,
+    "over2mm": 9,
+    "over3mm": 0
+   }
+  },
+  "movesAndTriangles": {
+   "pointsMoved": 22,
+   "byEar": {
+    "earHisLeft": 15,
+    "earHisRight": 7
+   },
+   "placesMoved": 22,
+   "outsideTheEarsBoxes": 0,
+   "greatestMoveMm": 1.0,
+   "greatestMoveMmUnrounded": 0.9999026853414211,
+   "movesOverTheCap": 0,
+   "meanMoveMm": 0.712,
+   "trianglesWithAMovedCorner": 83,
+   "statesRead": 32,
+   "placesSplit": 0,
+   "turnedOver": 0,
+   "newlyAgainstTheirPointsNormals": 0,
+   "ofArea0": 0,
+   "ofArea0Standing": 0
+  },
+  "moves": {
+   "pointsMovedByTheRuleBeforeThePasses": 22,
+   "pointsMoved": 22,
+   "meanMoveMm": 0.712,
+   "meanMoveBeforeThePassesMm": 0.712,
+   "pointsWhoseMoveIsUnderATenthOfTheRules": 0,
+   "placesLeftOutInThePasses": [],
+   "movesByPlaceMm": {
+    "11683": [
+     1.0,
+     1.0
+    ],
+    "11621": [
+     1.0,
+     1.0
+    ],
+    "12019": [
+     1.0,
+     1.0
+    ],
+    "12009": [
+     1.0,
+     1.0
+    ],
+    "12026": [
+     1.0,
+     1.0
+    ],
+    "11725": [
+     1.0,
+     1.0
+    ],
+    "12575": [
+     0.422,
+     0.422
+    ],
+    "12679": [
+     0.5,
+     0.5
+    ],
+    "12527": [
+     0.075,
+     0.075
+    ],
+    "12547": [
+     1.0,
+     1.0
+    ],
+    "12649": [
+     1.0,
+     1.0
+    ],
+    "12709": [
+     0.5,
+     0.5
+    ],
+    "12654": [
+     0.024,
+     0.024
+    ],
+    "12663": [
+     0.422,
+     0.422
+    ],
+    "12703": [
+     0.1,
+     0.1
+    ],
+    "1107": [
+     1.0,
+     1.0
+    ],
+    "1071": [
+     0.056,
+     0.056
+    ],
+    "1045": [
+     0.562,
+     0.562
+    ],
+    "784": [
+     1.0,
+     1.0
+    ],
+    "1150": [
+     1.0,
+     1.0
+    ],
+    "1160": [
+     1.0,
+     1.0
+    ],
+    "780": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "fromTheSeatPxInTheEarsBoxes": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "before": {
+     "earHisLeft": {
+      "pxHisCovers": 7905,
+      "hisNearerOver1mm": 227,
+      "hisNearerOver3mm": 68,
+      "oursNearerOver1mm": 226,
+      "oursNearerOver3mm": 110
+     },
+     "earHisRight": {
+      "pxHisCovers": 126,
+      "hisNearerOver1mm": 15,
+      "hisNearerOver3mm": 2,
+      "oursNearerOver1mm": 0,
+      "oursNearerOver3mm": 0
+     }
+    },
+    "afterTheForecast": {
+     "earHisLeft": {
+      "pxHisCovers": 7905,
+      "hisNearerOver1mm": 231,
+      "hisNearerOver3mm": 68,
+      "oursNearerOver1mm": 217,
+      "oursNearerOver3mm": 103
+     },
+     "earHisRight": {
+      "pxHisCovers": 126,
+      "hisNearerOver1mm": 15,
+      "hisNearerOver3mm": 2,
+      "oursNearerOver1mm": 0,
+      "oursNearerOver3mm": 0
+     }
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "before": {
+     "earHisLeft": {
+      "pxHisCovers": 31781,
+      "hisNearerOver1mm": 1006,
+      "hisNearerOver3mm": 276,
+      "oursNearerOver1mm": 954,
+      "oursNearerOver3mm": 461
+     },
+     "earHisRight": {
+      "pxHisCovers": 529,
+      "hisNearerOver1mm": 65,
+      "hisNearerOver3mm": 12,
+      "oursNearerOver1mm": 5,
+      "oursNearerOver3mm": 2
+     }
+    },
+    "afterTheForecast": {
+     "earHisLeft": {
+      "pxHisCovers": 31781,
+      "hisNearerOver1mm": 1022,
+      "hisNearerOver3mm": 276,
+      "oursNearerOver1mm": 903,
+      "oursNearerOver3mm": 434
+     },
+     "earHisRight": {
+      "pxHisCovers": 529,
+      "hisNearerOver1mm": 65,
+      "hisNearerOver3mm": 12,
+      "oursNearerOver1mm": 5,
+      "oursNearerOver3mm": 2
+     }
+    }
+   },
+   "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+    "before": {
+     "earHisLeft": {
+      "pxHisCovers": 60,
+      "hisNearerOver1mm": 14,
+      "hisNearerOver3mm": 1,
+      "oursNearerOver1mm": 2,
+      "oursNearerOver3mm": 1
+     },
+     "earHisRight": {
+      "pxHisCovers": 7766,
+      "hisNearerOver1mm": 281,
+      "hisNearerOver3mm": 104,
+      "oursNearerOver1mm": 216,
+      "oursNearerOver3mm": 80
+     }
+    },
+    "afterTheForecast": {
+     "earHisLeft": {
+      "pxHisCovers": 60,
+      "hisNearerOver1mm": 14,
+      "hisNearerOver3mm": 1,
+      "oursNearerOver1mm": 2,
+      "oursNearerOver3mm": 1
+     },
+     "earHisRight": {
+      "pxHisCovers": 7766,
+      "hisNearerOver1mm": 281,
+      "hisNearerOver3mm": 104,
+      "oursNearerOver1mm": 216,
+      "oursNearerOver3mm": 80
+     }
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+    "before": {
+     "earHisLeft": {
+      "pxHisCovers": 248,
+      "hisNearerOver1mm": 67,
+      "hisNearerOver3mm": 10,
+      "oursNearerOver1mm": 17,
+      "oursNearerOver3mm": 4
+     },
+     "earHisRight": {
+      "pxHisCovers": 31227,
+      "hisNearerOver1mm": 1142,
+      "hisNearerOver3mm": 429,
+      "oursNearerOver1mm": 942,
+      "oursNearerOver3mm": 320
+     }
+    },
+    "afterTheForecast": {
+     "earHisLeft": {
+      "pxHisCovers": 248,
+      "hisNearerOver1mm": 67,
+      "hisNearerOver3mm": 10,
+      "oursNearerOver1mm": 17,
+      "oursNearerOver3mm": 4
+     },
+     "earHisRight": {
+      "pxHisCovers": 31227,
+      "hisNearerOver1mm": 1142,
+      "hisNearerOver3mm": 429,
+      "oursNearerOver1mm": 943,
+      "oursNearerOver3mm": 320
+     }
+    }
+   }
+  }
+ }
+}

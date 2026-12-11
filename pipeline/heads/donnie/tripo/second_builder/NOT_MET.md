@@ -4895,3 +4895,34 @@ STATED beforehand: the outcome is UNKNOWN; bar 1 can read red when a place that 
 shortened. I offer no rule that reads red on a bar, and none whose changed px read farther from his in the middle than
 at standing. Nothing is built without the lead's word; a build would change film bytes (B5784).
 Tool: `ear_a_float32_records_places_with_some_rows_moves_times_a_factor_against_the_five_bars.py`.
+
+## 8:42 PM MT, Dec 10: jobs 1187 to 1189 READ (180, 285, 288 s): the film ears: RHF5 with two places shortened or left out; by count the bars are met at each factor; NO build
+
+Reports: second_builder/rhf6/ (tool at 2c0151f38, 0 tracked files differing; film ecafd11e read, not written). Counts in
+memory from float32 places, not a measurement of a head file. Seat reads 26.3; 13.3 (mirrored: 0 px; 3 px at each factor).
+The tool's check on itself (job 1187, the factor 1): it reads job 1184's numbers (bar 1: 0, 0 over 3 mm; 37, 9 over 2 mm;
+2.41, 2.32 mm; every seat cell the same; 20 rows keep the record's float32 place bit for bit).
+
+MEASURED by the tools' prints, the places of rows 14730 and 14789 times the factor:
+| | RHF5 (factor 1) | factor 0.5 | factor 0 (left out) |
+|---|---|---|---|
+| bar 1 over 3 mm; over 2 mm; greatest (his left, his right) | 0, 0; 37, 9; 2.41, 2.32 | the same | the same |
+| bar 2 turned over; newly against normals; area 0; split | 0; 0; 0; 0 | 0; 0; 0; 0 | 0; 0; 0; 0 |
+| bar 3 outside the boxes; greatest move mm | 0; 0.999903 | 0; 0.999903 | 0; 0.999903 |
+| rows moved; mean move mm | 22; 0.757 | 22; 0.712 | 20; 0.733 |
+| bar 4 his left, ours nearer over 3 mm at 26.3; 13.3 (standing 110; 461) | 102; 427 | 103; 434 | 106; 448 |
+| every other cell of bars 4 and 5 | as standing | as standing | as standing |
+| px changed over 0.25 mm | 161; 657 | 133; 522 | 41; 178 |
+| of them toward / from his | 75 / 86; 310 / 347 | 73 / 60; 290 / 232 | 39 / 2; 172 / 6 |
+| their middle mm to his, standing to with the moves | 0.41 to 0.79; 0.42 to 0.80 | 0.52 to 0.59; 0.62 to 0.65 | 2.59 to 1.77; 2.88 to 2.14 |
+| px changed over 1 mm, toward / from his | 24 / 16; 109 / 75 | 17 / 4; 82 / 12 | 11 / 0; 53 / 0 |
+
+What the counts say: the two places bring none of his points under 3 mm (bar 1 reads the same with them left out) and
+carry nearly all the px that go from his. With them left out (call it RHF6) every bar reads met by count, 39 of 41 and 172
+of 178 changed px go toward his, and their middle distance to his falls. By the words pushed before: the factor 0.5 is not
+offered (its changed px still read farther in the middle: 0.52 to 0.59; 0.62 to 0.65).
+RHF6 changes 41 px by over 0.25 mm at 26.3 and 11 by over 1 mm: whether any reader sees that at 1x is UNKNOWN (B3311).
+The writer without --out on RHF6's record (rhf6/ear_rhf6_float32.json, sha256 starts 17b4b5fe; byte for byte the factor 0
+record): 22 rows named, 20 rows whose bytes would differ, 160 bytes; no file written.
+RHF6 is worded in FILM_EARS_RULE_RHF5_WORDS_BARS_FORECAST.md beside RHF5. Nothing is built: a build would change film
+bytes (B5784); it is the lead's to rule. The film ears stay NOT MET by name on ecafd11e. No bar moved.

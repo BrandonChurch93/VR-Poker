@@ -113,6 +113,11 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    Counted since (job 1185, 8:22 PM): from the seat RHF5 changes 161 and 657 px by over 0.25 mm (26.3; 13.3); more go from
    his than toward (86 against 75; 347 against 310) and their middle distance to his rises (0.41 to 0.79 mm; 0.42 to
    0.80 mm); the five bars do not count that. RHF5 is NOT offered for a build by me.
+   Rule RHF6 WORDED (8:42 PM; jobs 1186 to 1189): RHF5 with the two places that carry nearly all those px (rows 14730,
+   14789) left out. By count from float32 places all five bars met (bar 1 as RHF5: 0, 0 over 3 mm; 20 rows; greatest
+   move 0.999903 mm; no seat cell over standing); px changed over 0.25 mm 41; 178, toward / from his 39 / 2; 172 / 6,
+   middle distance 2.59 to 1.77 mm; 2.88 to 2.14 mm. The writer without --out: 160 bytes would differ. Whether a reader
+   sees 41 px at 1x: UNKNOWN (B3311). Not built: film bytes (B5784); the lead's to rule.
 6. THE FOUR ROUGH LIDS ROWS (B2892 (2), B2902 (1)). The eye at the picture's left shows on rough 1.163, 1.180, 1.155, 1.147 of
    film's ball px; the bar is 0.9 to 1.1. B5258: film moves toward the copy, rough is not moved toward film; the ONE trial is
    spent (e1). A build: the film's lower lid toward the copy. Risk: film bytes; the rows' other eye (1.016 to 1.065, inside).

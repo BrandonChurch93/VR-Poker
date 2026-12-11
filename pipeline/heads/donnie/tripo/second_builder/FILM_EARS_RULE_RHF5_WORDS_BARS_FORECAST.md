@@ -51,3 +51,26 @@ The writer without --out: 22 rows, 176 bytes would differ; the accessor's min an
 2. The five bars read on the written file; the film's bars (at most 30,000 points, 10,000,000 B, 7 draws).
 3. The gates and the rows on both drawers beside the standing pair; stills at 26.3 and 13.3; a sheet by lot through the
    clerk; the key to the lead alone.
+
+## Added 8:42 PM MT, Dec 10: rule RHF6 worded beside RHF5 (its forecast by counts meets all five bars). NOT BUILT
+
+Why: by the carrying corner (job 1186) the places of rows 14730 and 14789 of the head draw (his left ear, each moved
+1.0 mm by RHF5) carry 84 of the 86 px that go from his at 26.3 and 340 of the 347 at 13.3; left out, bar 1 reads the same.
+
+Rule RHF6: RHF5 with the rows at the places of rows 14730 and 14789 not moved. Its record: `rhf6/ear_rhf6_float32.json`
+(sha256 starts 17b4b5fe): 20 POSITION rows moved (the other 20 of RHF5 bit for bit), greatest move 0.999903 mm, mean
+0.733 mm. The writer without --out: 20 rows, 160 bytes would differ; the accessor's min and max stay; no file written.
+
+The forecast by counts (job 1189, from the float32 places; his left, his right; RHF5 in brackets):
+- Bar 1: over 3 mm 0, 0; over 2 mm 37, 9; greatest 2.41, 2.32 mm (the same). Standing 12, 8; 120, 66; 3.41, 3.32 mm.
+- Bar 2: 0; 0; 0; 0 (73 triangles, 32 states). Bar 3: outside the boxes 0; greatest move 0.999903 mm.
+- Bars 4 and 5: his left, ours nearer over 3 mm, 106 at 26.3 and 448 at 13.3 (102; 427) against standing 110; 461; every
+  other cell as standing; none over.
+- Set beside (no bar), seat 26.3; 13.3: px changed by over 0.25 mm 41; 178 (161; 657); toward / from his 39 / 2; 172 / 6
+  (75 / 86; 310 / 347); their middle distance to his 2.59 to 1.77 mm; 2.88 to 2.14 mm (0.41 to 0.79; 0.42 to 0.80).
+  Over 1 mm: 11 / 0; 53 / 0. Mirrored: 0 px; 3 px.
+
+What it risks, what is UNKNOWN: 14 of the 16 seat cells stand at their bars, room 0. It changes 41 px by over 0.25 mm at
+26.3: whether any reader sees it at 1x is UNKNOWN, and a difference no reader sees at 1x is not a step (B3311). A written
+file's own bars, the film's bars and the rows of both drawers are not read by a count. The steps are those written above
+for RHF5, none taken. Of the two, the second builder offers RHF6 and not RHF5; whether either is built is the lead's.
