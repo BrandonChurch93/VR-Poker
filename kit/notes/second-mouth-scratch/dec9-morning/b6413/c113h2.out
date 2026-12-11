@@ -1,0 +1,23 @@
+== (1) test files at bcbbbe7c with a line naming the laugh's hold (laugh.hold, laugh-hold, laugh's hold, laughHold): file: lines
+tests/faces.config-shape-names-complete.test.ts:1
+tests/men.breathact.test.ts:1
+tests/world.donnie.laugh-lip-r255.browser.test.ts:4
+tests/world.donnie.mouthpage.test.ts:3
+   (all 4 lines printed)
+== (2) rows (it/test/describe) of tests/faces.* and tests/world.* that name a laugh
+tests/faces.b3670-vince-opening.test.ts:9:describe("B3653 (1) / B3670 (2): Vince laugh opening on the join's upper-line laugh", () => {
+tests/faces.b3670-vince-opening.test.ts:10:  it("opens Vince's peak laugh mouth gap to >= 0.235 IOD on both film and rough tiers", () => {
+tests/faces.blink-tail-squeeze.test.ts:39:  it("end-to-end faceAt on Sal laugh during a blink tail (0.35 <= blink <= 0.45): eyeBlink yields under cheekSquint", () => {
+tests/faces.d2-r04-nose-exhale.test.ts:53:describe("B4334 (3): Vince D2.r04 nose-exhale cue is not played as an open-mouth laugh", () => {
+tests/faces.d2-r04-nose-exhale.test.ts:54:  it("does not attach laughSound to D2.r04 and keeps its single-beat mouth and head pitch", async () => {
+tests/faces.d2-r04-nose-exhale.test.ts:124:  it("sanity: raw D2.r04 sidecar currently parses as a LaughSound (confirming the cause)", () => {
+tests/faces.d2-r04-nose-exhale.test.ts:132:  it("B4683: under D2.r04 with body.laugh true, LAUGH_MIX_BY_MAN is applied on no tick and jawOpen stays <= D2.r04.json track max", () => {
+tests/faces.d2-r04-nose-exhale.test.ts:161:  it("B4683: a laugh with no sounding row still lays the closed-mouth smile mix and head shake as today", () => {
+tests/faces.donnie-chin.test.ts:70:describe("B2152 (4) / B2312 (5)(a): Donnie's chin drop at widest speech (highest jawOpen AND widest chin drop) <= laugh peak", () => {
+tests/faces.donnie-chin.test.ts:71:  it("Donnie's chin drops no farther at widest spoken line (by jawOpen and by viseme_aa chin drop) through faceAt than at his laugh peak", () => {
+   ... 49 lines left out of 59 (limit 10)
+== (3) files of /tmp/r69 naming the laugh's hold together with 'closed', 'shut' or 'open mouth' on one line: file, clock, lines
+   (all 0 lines printed)
+== (4) the first such line of the last 4 of them (300 letters)
+   (all 0 lines printed)
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
