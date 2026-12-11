@@ -5084,3 +5084,22 @@ All of this is on scratch and in these notes. Nothing is named, offered or laid.
 **UNKNOWN:** how the bottle is moved in the 29; the count on 0743e0b4; why the world's hold comes later than the script's in 9 starts on 1c6baf8b.
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 98. One read in words, forecast first: what stands at the bottle's outline when it first moves, in the 29 (9:20 AM MT)
+
+Words only in this section. The run is not started until these words are pushed, and not at all if the lead says runs are his to rule (my Mail 413; miss 1 of Mail 412 stands open with him).
+
+**The UNKNOWN it reads.** On 1c6baf8b, in 29 of the 180 right-hand starts of the bought quarters and flare, the whiskey bottle moves and the table's pushWith on a copy does not name it on that tick or the tick before (section 97). In 29 of 29 the player's own glass already lay over 1 mm from its place. How the bottle is moved there is UNKNOWN; "the tipped glass strikes it" is STATED.
+
+**The read.** `npx tsx /tmp/fg/lv/cfg/bottle29.mts` on 1c6baf8b alone, read-only, in no tree: the same 180 starts. For each, the tick the bottle first moves at all (over 0.01 mm flat), and on the world as it lay before that tick and after it, every thing on the table that is not flat whose middle lies, seen from above, within the sum of its radius and the bottle's plus 1 mm of the bottle's middle, with its gap and its speed. The table's pushApart (src/scenes/table/things.ts, line 2401) reads two standing things by their plain radii seen from above; the radii here are the port's shape's, which are the table's radiusOf (src/hands/table-port.ts, line 183). Beside it, as in the push read: whether pushWith on a copy names the bottle on that tick or the tick before. THE 29 are the starts in which it does not; THE CONTROL the other starts in which the bottle moves.
+
+**Forecast, each low trust.**
+
+- B1: the split is the push read's again: 29 and 151 (the control of this print against the last; if it is not, this print is wrong and is said so).
+- B2: in THE 29, the player's own glass stands at the bottle's outline before or after the tick in at least 25 of 29.
+- B3: in THE CONTROL, nothing stands at the bottle's outline before or after the tick in at least 140 of 151 (the hand's push alone moves it).
+- B4: the thing asked for stands at the bottle's outline in 0 of the 29.
+
+**Limits.** Seen from above and by plain radii: a glass lying on its side is read by the radius it has standing. A thing that touched the bottle and left inside one tick is seen only after the tick. This names what stands at the outline; it does not show the code that moved the bottle.
+
+**Nothing mended.** The fault is on 1c6baf8b, in the table's and the hands' files; it stands by name as found.
