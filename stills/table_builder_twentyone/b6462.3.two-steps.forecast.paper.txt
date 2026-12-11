@@ -1,0 +1,28 @@
+B6462 (3), FORECAST, pushed BEFORE I open the prints for it. Read only: prints I already hold, and files by git. No run.
+Written 1:12:19 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Headset: UNKNOWN.
+
+THE READ
+ The prints I hold of the two rows on the joined line's code (not ab14c7dc itself; trees whose src is the same as
+ ab14c7dc's by git diff, MEASURED on Dec 9 and 11): b5317.4.rows.loosesteps.81b224a5.raw.txt,
+ b5456.a.red.loosesteps.3eaf5724.raw.txt, b5456.a.red.fansteps.3eaf5724.raw.txt. For what the men and the table did
+ on the ticks: my cut36 prints (b5469.3.cut36.line.81b224a5.*, b6398.4.cut36.table.34cd2458.*) and my happening lists
+ (fanhap.line.e08ada24.s2.txt, b6398.4c.fanhap.parent.a97378a6.s2.txt, b6398.4b.fanhap.table.34cd2458.s2.txt).
+ "Both codes" for the cut36 side is ab14c7dc's src against 34cd2458, the table's own line: I hold no cut36 print of
+ the parent a97378a6. Then by file: what moves the item on that tick (git show / git grep on ab14c7dc).
+
+FORECAST, from what I remember of my reads of Dec 9 and of today, before looking
+ a. Each row names the same two steps over 60 mm: about 60.5 mm and 60.1 mm, on seed 2, at ticks 31056 to 31058.
+    The items: a card, or two cards, of the deck in Sal's left hold as he deals. Which card numbers: NOT FORECAST.
+ b. On that tick on the joined code: Sal's deal cuts in (a must of the game starts his deal action) on a puppet step
+    on which his left hand, and so the hold, steps 26.53 mm. On the table's own line the same deal cuts 88 ticks
+    earlier, at 30968, on a step of the hold of 12.12 mm, and the item's step there is 47.93 mm, under 60.
+ c. By file: the item rides the hold, whose place is Sal's left hand as the men's system writes it (world.men.Sal);
+    the table's code (src/scenes/table) places the card from that hand. So the item's step is the hand's own step at
+    the cut plus the card's step within the hold; the mm over 60 are the hand's. The file and line that place the
+    card from the hand I forecast in src/scenes/table/handsteps.ts or cards.ts; the hand's step at a cut in
+    src/scenes/sal/puppet (pose.ts or system.ts's start of an action).
+ d. The prints CAN say item, tick and mm, and what Sal did on the tick. What Vince and Donnie were doing on that tick
+    on both codes: forecast that my prints say it only in part (the happenings, not their poses).
+ OUTSIDE THE FORECAST (said first in the mail): the two steps are not on Sal's deal; or not the same two in both rows;
+ or the item's step is not made of the hand's step. If the prints cannot say a part, I name the one read that would
+ and do not run it.

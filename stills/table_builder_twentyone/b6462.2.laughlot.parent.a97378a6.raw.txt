@@ -1,0 +1,26 @@
+HEAD a97378a6d2ebc40be872409cee0ad7c0faea5ad4 changes 0 (the probe tests/zz_laughlot.test.ts untracked beside)
+PROBE /home/user/probes/zz_laughlot.test.ts sha256 40562be6edbac063d7b2187141d31de45e6c8d290e590989d6f26199031ddd86
+COMMAND  NO_COLOR=1 npx vitest run --project unit tests/zz_laughlot.test.ts   (by /tmp/probe.sh zz_laughlot /home/user/prints/b6462.2.laughlot.parent.a97378a6.raw.txt )
+START 1:11:00 PM free 4329 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_laughlot.test.ts > zz_laughlot > seed 2, 21600 ticks: every draw from donnie.laugh
+LAUGHLOT seed 2: 21600 ticks stepped, the last tick 21600; draws from donnie.laugh: 1
+LAUGHLOT draw 1: world tick 21483; pool [F1.31, F1.32, F1.33, F1.34, F1.35] (5); n handed to int (choices.length) 5; the lot 0.3209988880; floor(lot*n) 1; place drawn 1; floor(lot*5) 1, floor(lot*4) 1; state before 3798174208,3961560369,1534981791,2208879740; state after the same as after the second reading: true
+LAUGHLOT said: tick 4307 D1.r02 moment D1.m02 startTick 4307
+LAUGHLOT said: tick 21484 F1.32 moment none startTick 21483
+
+ ✓ |unit| tests/zz_laughlot.test.ts (1 test) 5393ms
+     ✓ seed 2, 21600 ticks: every draw from donnie.laugh  5391ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:11:01
+   Duration  7.82s (transform 1.77s, setup 0ms, import 2.25s, tests 5.39s, environment 0ms)
+
+EXIT 0
+END 1:11:09 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PROBE DONE

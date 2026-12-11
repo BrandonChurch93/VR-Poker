@@ -1,0 +1,86 @@
+B6462 (2), THE PROBE, RUN ONCE ON EACH CODE: THE LOT AT DONNIE'S LAUGH, SEED 2. ALL OF THE FORECAST HELD.
+Written 1:12:19 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone).
+Every number MEASURED by the two runs below, MINE, NOT CAST by the first table. Headset: UNKNOWN.
+Forecast pushed BEFORE the runs: b6462.2.laughlot.forecast.paper.txt at bdfe5f57 (the probe's text beside it).
+Untracked probe, taken out after each run (changes 0, zz 0); no source file changed; nothing built, laid, named.
+
+THE RUNS
+ Probe /home/user/probes/zz_laughlot.test.ts, sha256 40562be6edbac063d7b2187141d31de45e6c8d290e590989d6f26199031ddd86.
+ 1. ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 detached, 0 changes:
+    /tmp/probe.sh zz_laughlot /home/user/prints/b6462.2.laughlot.joined.ab14c7dc.raw.txt
+    START 1:10:51 PM (free 4336 MB, disk 10,911 MB), END 1:11:00 PM, Duration 7.93 s, EXIT 0, 1 passed of 1.
+ 2. a97378a6d2ebc40be872409cee0ad7c0faea5ad4 detached, 0 changes:
+    /tmp/probe.sh zz_laughlot /home/user/prints/b6462.2.laughlot.parent.a97378a6.raw.txt
+    START 1:11:00 PM (free 4329 MB), END 1:11:09 PM, Duration 7.82 s, EXIT 0, 1 passed of 1.
+ (each ran NO_COLOR=1 npx vitest run --project unit tests/zz_laughlot.test.ts; 21,600 ticks of night.first, seed 2)
+
+                                         ab14c7dc                       a97378a6 (its parent)
+ draws from donnie.laugh in 21,600 ticks 1                              1
+ the world's tick at the draw            21483                          21483
+ his pool on that tick                   F1.31 F1.32 F1.33 F1.34 F1.35  the same five
+ n handed to int (choices.length)        4                              5
+ the lot                                 0.3209988880                   0.3209988880
+ the stream's state before the draw      3798174208,3961560369,1534981791,2208879740 on both
+ place drawn                             1                              1
+ Donnie's cue before it                  D1.r02, tick 4307, D1.m02      the same
+ the laugh said (line's tick 21484)      F1.33                          F1.32
+
+AGAINST THE FORECAST
+ a. EXIT 0, 1 of 1, 5 to 30 s: HELD (7.93 s, 7.82 s).
+ b. one draw on each code at world tick 21484 (21483 to 21485): HELD, at 21483.
+ c. the pool the same five rows on both: HELD.
+ d. n 5 on the parent, 4 on ab14c7dc; place 1 on both: HELD.
+ e. the lot the same on both, from 0.25 to under 0.4: HELD, 0.3209988880.
+ f. D1.r02 at 4307 on both; F1.33 on ab14c7dc, F1.32 on the parent: HELD.
+ No miss in this read.
+
+WHAT IS MEASURED NOW AND WHAT IS NOT
+ MEASURED: the length of his choices (4 against 5), the lot, the place, the pool, the row said.
+ NOT MEASURED: which row is out of the four. choices is a local of the men's system; no source file was changed to
+ read it. By line 756 of src/scenes/sal/puppet/system.ts it is lastLaughRow; with place 1 giving F1.33 the row left
+ out stands before F1.33 in the pool, so it is F1.31 or F1.32; by lines 707-712 and the cue D1.r02 (sound F1.31) it is
+ F1.31. That last step is by file.
+
+THE TWO RAW PRINTS, their lines 1 to 12 and 18 to 25
+== b6462.2.laughlot.joined.ab14c7dc.raw.txt
+HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 changes 0 (the probe tests/zz_laughlot.test.ts untracked beside)
+PROBE /home/user/probes/zz_laughlot.test.ts sha256 40562be6edbac063d7b2187141d31de45e6c8d290e590989d6f26199031ddd86
+COMMAND  NO_COLOR=1 npx vitest run --project unit tests/zz_laughlot.test.ts   (by /tmp/probe.sh zz_laughlot /home/user/prints/b6462.2.laughlot.joined.ab14c7dc.raw.txt )
+START 1:10:51 PM free 4336 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_laughlot.test.ts > zz_laughlot > seed 2, 21600 ticks: every draw from donnie.laugh
+LAUGHLOT seed 2: 21600 ticks stepped, the last tick 21600; draws from donnie.laugh: 1
+LAUGHLOT draw 1: world tick 21483; pool [F1.31, F1.32, F1.33, F1.34, F1.35] (5); n handed to int (choices.length) 4; the lot 0.3209988880; floor(lot*n) 1; place drawn 1; floor(lot*5) 1, floor(lot*4) 1; state before 3798174208,3961560369,1534981791,2208879740; state after the same as after the second reading: true
+LAUGHLOT said: tick 4307 D1.r02 moment D1.m02 startTick 4307
+LAUGHLOT said: tick 21484 F1.33 moment none startTick 21483
+      Tests  1 passed (1)
+   Start at  20:10:52
+   Duration  7.93s (transform 1.94s, setup 0ms, import 2.47s, tests 5.28s, environment 0ms)
+
+EXIT 0
+END 1:11:00 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+== b6462.2.laughlot.parent.a97378a6.raw.txt
+HEAD a97378a6d2ebc40be872409cee0ad7c0faea5ad4 changes 0 (the probe tests/zz_laughlot.test.ts untracked beside)
+PROBE /home/user/probes/zz_laughlot.test.ts sha256 40562be6edbac063d7b2187141d31de45e6c8d290e590989d6f26199031ddd86
+COMMAND  NO_COLOR=1 npx vitest run --project unit tests/zz_laughlot.test.ts   (by /tmp/probe.sh zz_laughlot /home/user/prints/b6462.2.laughlot.parent.a97378a6.raw.txt )
+START 1:11:00 PM free 4329 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_laughlot.test.ts > zz_laughlot > seed 2, 21600 ticks: every draw from donnie.laugh
+LAUGHLOT seed 2: 21600 ticks stepped, the last tick 21600; draws from donnie.laugh: 1
+LAUGHLOT draw 1: world tick 21483; pool [F1.31, F1.32, F1.33, F1.34, F1.35] (5); n handed to int (choices.length) 5; the lot 0.3209988880; floor(lot*n) 1; place drawn 1; floor(lot*5) 1, floor(lot*4) 1; state before 3798174208,3961560369,1534981791,2208879740; state after the same as after the second reading: true
+LAUGHLOT said: tick 4307 D1.r02 moment D1.m02 startTick 4307
+LAUGHLOT said: tick 21484 F1.32 moment none startTick 21483
+      Tests  1 passed (1)
+   Start at  20:11:01
+   Duration  7.82s (transform 1.77s, setup 0ms, import 2.25s, tests 5.39s, environment 0ms)
+
+EXIT 0
+END 1:11:09 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
