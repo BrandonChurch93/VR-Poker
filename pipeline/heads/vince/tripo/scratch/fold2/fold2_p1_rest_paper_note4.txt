@@ -1,0 +1,32 @@
+fold2_p1_rest_paper_note4.txt -- a dated note beside fold2_p1_rest_paper_VII.txt (369c4a79) and its notes 1 to 3, none of which
+is reworded. By /root/vince_head_second, clock read 8:15:55 AM MT, Dec 11, 2026. FILE READS ONLY (sed, grep -n on the clone at
+85a2bb58), no run. What the make's own words say of the lower lip's fold at rest and over the rim. STATED by the files named;
+nothing here is measured by me unless it says so.
+
+(1) pipeline/heads/vince/tripo/fit_head.py, lower_lip_fold (def at line 1955), its own words, lines 1957 to 1964:
+    "The fold is the skin behind the lips on the lower lip: at rest it tucks behind the upper lip; with the lips parted it stood
+    OVER the lower lip's rim before the lower row's front (MEASURED at the tip's laugh with jawOpen 0.50 on the pair of ae39935c:
+    film 114 of 233 points over 0.5 mm over the rim at their own x, rough 24 of 43)." And: "the carriers take it DOWN. The
+    carriers are C["flatAt"]: mouthLowerDown alone" ... "nothing moves at rest".
+    lip_fold (def at line 1852), line 1855, of the upper lip's fold: "at rest it tucks behind the lower lip and closes the
+    mouth's line".
+(2) What follows from (1), RECKONED, on paper:
+    (a) The fold standing over the lower lip's rim is OLDER than lower_lip_fold: that step was written against it, on a pair
+        the words call "the pair of ae39935c". ae39935c is not in my clone (git says unknown revision): which pair, UNKNOWN.
+    (b) lower_lip_fold does not touch the rest rows. It takes the fold down in mouthLowerDownLeft and mouthLowerDownRight alone,
+        each at its weight 0.5 in the make's own pose (tripo.json line 823). The page's peak holds mouthLowerDown at 0.20 (read
+        VI, its lines 173, 174), so two fifths of that step is laid there. Read VI MEASURED the two shapes' LIFT of the 27 at
+        the peak as -0.281 mm (Left) and -0.237 mm (Right): the shapes whole, not this step's part of them alone.
+    (c) By the make's words the fold at rest is MEANT to stand tucked behind the other lip; of the upper fold they say it
+        "closes the mouth's line". That the rest record reads 87 of 212 over the lower rim (MEASURED, read VI) is in keeping
+        with those words; whether the lower fold at rest is what shuts the rest slit is MEASURED only for triangles 16763 and
+        36991 (the sums of Dec 10 named in fold2_line6_risk_paper.txt).
+    (d) The make's own measure is not P1's: line 1906 lets a fold point's allowance change by riseBehindTheEdge (0.5, tripo.json
+        line 817) for each unit it stands behind the rim, up to riseOverM (0.008 m); the page's stands() holds no depth
+        (paper VII). So a count by the make's measure and a count by P1's are counts of two things. How deep behind the rim
+        each of the 27 stands: UNKNOWN, not read.
+(3) What this does to the two forms on paper (neither built, B6265 (4)):
+    form C is of lower_lip_fold's own kind (a take-down laid in shapes that part the lips, nothing at rest), with the stretch
+    shapes as carrier where the make has mouthLowerDown alone; form A is not of that kind: it moves rest rows the make's words
+    mean to stand tucked.
+(4) STILL UNKNOWN BY NAME: the commit that first made the 22 points' rest places (the second path's history, not ordered).
