@@ -125,3 +125,20 @@ product. His records: one reads this file for the eyeball's fill
 none for the mouth's inside (rg of sgMask, sgL, reflectedLight,
 diffuseColor, indirectDiffuse, lights_fragment_end). The near-black
 px stay the light's found thing (B6299 (2)); nothing is mended.
+
+## B6492, first ask: forecast before the run (2:10 PM MT)
+
+The ask: were the second mouth's builder's numbers read on a file
+that holds my fitted head. By file so far: at bcbbbe7c the repo's
+film file is git blob 2ece119d, 7,732,964 B, sha256 1b847a62. My
+fitted film 2da45963 is git blob 3a870a5d, 7,733,064 B. So the two
+files are not the same bytes. Whether his /tmp/s113/base.film.glb
+is that repo's file: UNKNOWN, his to say; it is not on this disk.
+A reader is committed with this line and run after it:
+two_fitted_files_heads_draws_point_by_point.py, one process, no
+draw. FORECAST (STATED, from no run): the same count of points
+(12,499) and of rows; on the skin as handed to the fit (mark 0,
+11,731 points) the place is the same within 0.001 mm on 11,000
+points or more, under that is a miss; own colour the same on all
+of mark 0; the picture's bytes the same; the fit's pieces (marks 3
+and 4) differ in own colour. It calls nothing MET.
