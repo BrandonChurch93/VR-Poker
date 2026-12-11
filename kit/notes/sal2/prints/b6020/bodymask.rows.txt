@@ -1,0 +1,5 @@
+     ✓ gates sal_clay_skin with a vertex-color skin mask on rough while keeping film unmasked 12ms
+     × film Lab record matches current film assets and light settings 565ms
+     ✓ keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest and hand skin within 1.0 Lab of baseline  12193ms
+     ✓ B1913 (2) / B1915 (3): rough skin grade leaves Sal's collar, tie, vest, and jacket within 1.0 CIELAB (grade on vs off) while grading his face  12452ms
+AssertionError: Film Lab record sha256 mismatch for src/scenes/sal/built/man.ts (recorded=c8e6dd980766493e9d5e41eb0d9135842e965ca1384edc3307eb6749472684f1, tree=ff6ae828e9bab1518d32cd55e7849e18fa07fa035f0c1bb1e2c0c9855a202ce1); run: node tools/record-film-lab.mjs: expected 'c8e6dd980766493e9d5e41eb0d9135842e965…' to be 'ff6ae828e9bab1518d32cd55e7849e18fa07f…' // Object.is equality

@@ -1,0 +1,14 @@
+TP seed 3: keys_lost 101161, "take the keys" since 101164, the touch's tick 101196 (age 32); the plan read at tick 101196, arm's weight 1.000, lean 25.00 deg
+TP  1 the plan's place (0.0, 752.0, -70.0); as handed to keysHandOver (0.0, 752.0, -70.0)
+TP  2 the hold as the rig leaves it (-14.7, 728.6, -116.2); as keysHandOver leaves it (-12.4, 758.6, -86.8)
+TP  3 the hold as drawn (-12.4, 758.6, -86.8)
+TP  4 the keys: where they lay (0.0, 744.0, -70.0); the world's (-36.0, 744.0, -138.7); as the table draws them (0.0, 744.0, -70.0) (rides)
+TP  ways: plan to handed d (0.0, 0.0, 0.0) 0.0 mm; handed to the rig's d (-14.7, -23.4, -46.2) 53.9 mm; the rig's to keysHandOver's d (2.3, 30.0, 29.5) 42.1 mm; handed to keysHandOver's d (-12.4, 6.6, -16.8) 21.8 mm; keysHandOver's to drawn d (0.0, 0.0, 0.0) 0.0 mm; plan to drawn d (-12.4, 6.6, -16.8) 21.8 mm
+TP  from where the keys lay: the plan d (0.0, 8.0, 0.0) 8.0 mm; the rig's d (-14.7, -15.4, -46.2) 50.9 mm; keysHandOver's d (-12.4, 14.6, -16.8) 25.4 mm; drawn d (-12.4, 14.6, -16.8) 25.4 mm
+TP seed 7: keys_lost 72515, "take the keys" since 72516, the touch's tick 72548 (age 32); the plan read at tick 72548, arm's weight 1.000, lean 25.00 deg
+TP  1 the plan's place (0.0, 752.0, -70.0); as handed to keysHandOver (0.0, 752.0, -70.0)
+TP  2 the hold as the rig leaves it (19.3, 740.0, -118.8); as keysHandOver leaves it (-0.0, 752.0, -70.0)
+TP  3 the hold as drawn (-0.0, 752.0, -70.0)
+TP  4 the keys: where they lay (0.0, 744.0, -70.0); the world's (-36.7, 744.0, -140.1); as the table draws them (0.0, 744.0, -70.0) (rides)
+TP  ways: plan to handed d (0.0, 0.0, 0.0) 0.0 mm; handed to the rig's d (19.3, -12.0, -48.8) 53.9 mm; the rig's to keysHandOver's d (-19.3, 12.0, 48.8) 53.9 mm; handed to keysHandOver's d (-0.0, -0.0, 0.0) 0.0 mm; keysHandOver's to drawn d (0.0, 0.0, 0.0) 0.0 mm; plan to drawn d (-0.0, -0.0, 0.0) 0.0 mm
+TP  from where the keys lay: the plan d (0.0, 8.0, 0.0) 8.0 mm; the rig's d (19.3, -4.0, -48.8) 52.6 mm; keysHandOver's d (-0.0, 8.0, 0.0) 8.0 mm; drawn d (-0.0, 8.0, 0.0) 8.0 mm

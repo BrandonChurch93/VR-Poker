@@ -1,0 +1,9 @@
+B6020 START on 494f1fb52c4bd6919c4e6b9fd9740132a3b66ad4 | status 0 disk 1664 8:30:34 PM
+b2 tsc EXIT 0 | status 0 disk 1664 8:30:39 PM
+b2 touch EXIT 0 disk before 1664 | status 0 disk 1665 8:31:22 PM
+b2 pb3 EXIT 0 disk before 1665 | status 0 disk 1664 8:31:51 PM
+b2 pb7 EXIT 0 disk before 1664 | status 0 disk 1664 8:32:13 PM
+b2 world.sal.bodymask EXIT 1 disk before 1664 |  Tests 1 failed | 3 passed (4) | status 0 disk 1664 8:32:40 PM
+b2 scene.sal.keys-part EXIT 1 disk before 1664 |  Tests 14 failed | 2 passed (16) | status 0 disk 1664 8:36:33 PM
+b2 scene.sal.body-wholestep EXIT 1 disk before 1664 |  Tests 2 failed | 25 passed (27) | status 0 disk 1664 8:43:14 PM
+B6020 DONE tree ff16c96a | status 0 disk 1664 8:43:15 PM
