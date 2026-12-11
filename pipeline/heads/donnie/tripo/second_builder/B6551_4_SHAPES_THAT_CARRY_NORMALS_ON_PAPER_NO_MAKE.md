@@ -1185,3 +1185,37 @@ Forecast:
 - L3: the largest turn among those shapes is over 30 degrees.
 - L4: the five shapes with the most points hold over half of
   the 10,573.
+
+## What the rough's shapes lost at 9e58ce90f: the read (4:33 PM MT). L2, L4 FELL
+
+READ AGAINST HIS RECORD: it IS his record (the commit's own
+json, key shapesPositionsAlone, written by his targets_no_
+normals.py), read by key out of git. Reader what_the_shapes_
+lost_at_a_commit_by_its_own_record.py at 69836fdd6, committed
+before its run; record b6437/b6580_what_the_roughs_shapes_lost_
+at_9e58ce90f_by_his_record.json.
+- 57 shapes carried a NORMAL entry, 0 after. 38 had a point or
+  more with a normal addition, 19 none. L1 held.
+- points with a normal addition, all shapes: 10,573.
+- the five with the most points (points; largest turn; mean
+  turn of those points, degrees):
+  mouthFunnel 377; 152.135; 33.166
+  viseme_U 376; 168.258; 32.316
+  jawOpen 375; 161.422; 32.312
+  viseme_O 375; 170.912; 41.25
+  mouthLeft 371; 151.894; 29.393
+  L2 FELL: the most is mouthFunnel, not jawOpen (third, 375).
+- the five hold 1,874 of the 10,573 (17.7 %). L4 FELL: under half;
+  the points are spread near evenly over the 38 shapes.
+- the largest turn among shapes with a point: 177.441 degrees
+  (noseSneerRight, 264 points, mean 38.973). L3 held.
+- the 19 shapes with no point each say a largest turn over 0 in
+  the record (eyeBlinkLeft: 90.0); what that number means for a
+  shape with no point the record does not say. NOT READ further.
+What this is: his own count of what the page stopped being told
+when the entries went: at up to 377 points a shape, near the
+lips (his key shapeNormalsAfterLipSplit's box), the lit side
+turned by 29 to 41 degrees in the mean for the five above. What
+it is NOT: a reason. Why B1646 (2) ruled it is the lead's to
+answer (B6580 (3)); I draw nothing from the degrees.
+Forecasts in all: 151 cells, 48 not held, 2 not judged.

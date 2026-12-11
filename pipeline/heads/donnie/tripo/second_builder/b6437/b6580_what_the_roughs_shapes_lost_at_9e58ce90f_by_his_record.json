@@ -1,0 +1,69 @@
+{
+ "tool": "what_the_shapes_lost_at_a_commit_by_its_own_record.py",
+ "commit": "9e58ce90fff06029ae7cc51353780ca27b6f5d04",
+ "file": "pipeline/heads/donnie/tripo/donnie-head.rough.json",
+ "key": "shapesPositionsAlone",
+ "recordsTool": "pipeline/heads/donnie/tripo/targets_no_normals.py",
+ "in": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "25b800a6bf9d52aca40e151ea86d7cc8de17002f994c391ecbb16957ea580d03",
+  "bytes": 3581080
+ },
+ "out": {
+  "file": "/tmp/jaw/pa.rough.glb",
+  "sha256": "4bf0c123beb99ac41a54bb2127552e96a7508a2d772dbeb8949c35d18893d622",
+  "bytes": 3417624
+ },
+ "shapes": 57,
+ "shapesThatCarriedANormalEntry": 57,
+ "shapesThatCarryOneAfter": 0,
+ "mostApartFromTheFileRead": {
+  "pointsAtRest": 0.0,
+  "normalsAtRest": 0.0,
+  "shapesMoves": 0.0,
+  "triangles": 0.0,
+  "uv": 0.0
+ },
+ "shapesWithAPointOrMore": 38,
+ "shapesWithNone": 19,
+ "pointsWithANormalAdditionInAll": 10573,
+ "theFiveWithTheMostPoints": [
+  {
+   "shape": "mouthFunnel",
+   "pointsWithANormalAddition": 377,
+   "largestTurnDeg": 152.135,
+   "meanTurnOfThosePointsDeg": 33.166
+  },
+  {
+   "shape": "viseme_U",
+   "pointsWithANormalAddition": 376,
+   "largestTurnDeg": 168.258,
+   "meanTurnOfThosePointsDeg": 32.316
+  },
+  {
+   "shape": "jawOpen",
+   "pointsWithANormalAddition": 375,
+   "largestTurnDeg": 161.422,
+   "meanTurnOfThosePointsDeg": 32.312
+  },
+  {
+   "shape": "viseme_O",
+   "pointsWithANormalAddition": 375,
+   "largestTurnDeg": 170.912,
+   "meanTurnOfThosePointsDeg": 41.25
+  },
+  {
+   "shape": "mouthLeft",
+   "pointsWithANormalAddition": 371,
+   "largestTurnDeg": 151.894,
+   "meanTurnOfThosePointsDeg": 29.393
+  }
+ ],
+ "theLargestTurnAmongShapesWithAPoint": {
+  "shape": "noseSneerRight",
+  "pointsWithANormalAddition": 264,
+  "largestTurnDeg": 177.441,
+  "meanTurnOfThosePointsDeg": 38.973
+ },
+ "shapesWithNoPointThatSayATurnOver0": 19
+}
