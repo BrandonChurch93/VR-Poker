@@ -1,0 +1,34 @@
+q1bar PAGE (B6138 (4)). Written 3:18:32 AM MT Dec 11, 2026 (clock read). Files alone. No draw, no make, no bar moved, no paint key changed, no look.
+
+P1 WHERE THE 0.72 CAME FROM. MEASURED by files (gh api repos/BrandonChurch93/VR-Poker/commits?path=tests/world.donnie.mouthpage.test.ts; contents at two commits).
+   The bar first stands in commit 9bf3036f (the commit's own stamp 2026-12-08T04:05:14Z); the commit before it on that file, f883e76f, does not hold it.
+   Its ground, in the test's head (lines 17 to 21 and 178 to 180 of the file at blob 732af8f1) and in that commit's message:
+   STATED by reader ka7 on sheet m110: Lum 133 at the left and 114 at the right against 158 in the middle. 133 / 158 = 0.84; 114 / 158 = 0.72.
+   So both bars are one reader's three numbers on one sheet's cell of the copy. By what boxes and what tooth rule ka7 read them: UNKNOWN to me by files.
+   The test's head calls them "their builder's proposal, the lead's to set".
+
+P2 WHAT THE COPY READS IN THE PAGE'S ROW 3 BOX. MEASURED (python3 -B q1bar.py > q1bar.out; words and forecast pushed before it at af1656bf).
+   The copy: /tmp/don/f3copy.png, sha256 0fdc9fa0c9c6d4aa, the same 16 characters as the manifest's line for F3 (sha256sum; grep on the manifest). Cut 1640,440 to
+   1960,658. The row found by five colour rules (named in the tool's head); a sixth of its columns at each end over its middle third; Lum as the page's.
+   rule   columns   left   right   middle   left share   right share (whole column | the rule's px alone)
+   P      119       157.5  118.2   168.9    0.932         0.700 | 0.700
+   C60    119       154.5  117.4   169.4    0.912         0.693 | 0.694
+   C95    118       155.5  120.1   169.1    0.919         0.710 | 0.710
+   X      111       169.5  129.6   173.4    0.978         0.747 | 0.748
+   Z      118       158.0  120.4   169.8    0.931         0.709 | 0.709
+   The built films, the page's own logs: bcbbbe7c's left 148.5, right 125.9, middle 179.5: 0.827 and 0.701. The tip's 161.7, 154.7, 178.1: 0.908 and 0.869.
+
+P3 THE RIGHT END, by the rule I wrote before the read: IT HANGS ON THE RULE. I call neither "at or under" nor "over".
+   8 readings of 10 stand at or under 0.72 (0.693 to 0.710). 2 stand over it (0.747 and 0.748, reader x2's tooth rule, which finds a narrower row).
+   5 of the 8 stand within 0.02 of the bar: at the bar's edge. By four rules of five the copy's right end reads where bcbbbe7c's film reads (0.701).
+   The tip's film at 0.869 stands lighter at the right than the copy by every rule.
+P4 THE LEFT END, a found thing I did not look for: by all five rules the copy reads 0.912 to 0.978 at the left, OVER the bar of 0.84.
+   ka7's 133 against 158 is not what these rules read there (154.5 to 169.5 against 168.9 to 173.4). Why: UNKNOWN. A guess, not read: his box at the left
+   took in shade beside the last tooth, or his cell was a scaled one. bcbbbe7c's film reads 0.827 there, the tip's 0.908.
+   I move no bar. If the lead rules the left bar is mine to word again, the words and a forecast come before any make.
+P5 The readers' words on Q1 ("a right end much darker" in bcbbbe7c's cell alone) stand beside the bar as a found thing. By files bcbbbe7c's right band
+   reads 125.9 of 255 and the copy's 117.4 to 129.6; the tip's reads 154.7.
+
+FORECASTS. The right end 0.72 to 0.80: MISSED for 8 of 10 (0.693 to 0.710). "At least one over 0.72": held. "At least one within 0.02": held.
+   The left end 0.80 to 0.90: MISSED (0.912 to 0.978). The row's width 150 to 200 columns: MISSED (111 to 119).
+UNKNOWN: ka7's boxes and rule; what a sixth rule would read; the copy's row by an outline (it holds none); what a lamp or a graphics card does.
