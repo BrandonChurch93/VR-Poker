@@ -1,0 +1,27 @@
+p1_film_stick_note1.txt -- the forecast of p1_film_stick_words.txt against the read, written 1:37:52 AM MT, Friday December 11, by
+/root/vince_head_second, after reading not_met_table.p1_film_stick.print.txt (85 lines; 40.6 s, peak memory 301 MB, exit 0; root
+1,668 MB before and after; clone status 0 lines). HOW IT WAS READ: its lines 16, 17, 49 to 54, 82, 84 and 85 whole on screen (grep -n);
+its lines 2 to 15 and 18 to 46 are, by diff (0 lines differ), the lines 2 to 15 and 16 to 44 of p1_film_still.print with the
+tool's name changed; lines 1, 47, 48, 55 to 58 and 79 to 83 at a cut of 330 characters; lines 59 to 78 (px lines) NOT read on screen.
+Line 46 is 1,949 characters (the 69 triangles). Every number below MEASURED by the print. No make, no draw, no test, no bar.
+
+THE READ. The placed film's own stick (node toothpick, 60 points, 116 triangles) laid by the laugh's pose record; in the still its
+box is x 644.39 to 669.03, y 370.47 to 385.54 px. CHECKS: the page's own px of five points in the still's row against my
+projection: the greatest difference 0.004 px; the row's toothpickMm against the record's local place: 0.005 mm.
+ Places whose NEAREST surface is a fold triangle holding a point over the rim:
+                 without the stick (p1_film_still.print) | with the stick laid         | the stick nearer at
+   the middle    12 in 12 px                              | 10 in 10 px                 | 2
+   pattern A     25 in 16 px                              | 23 in 15 px                 | 2
+   pattern B     34 in 27 px                              | 31 in 24 px                 | 3
+   the 64        527 in 41 px = 8.23 px of area           | 460 in 36 px = 7.19 px      | 67
+ Covered with no depth tested: 12, 27, 34, 539 in both prints (the same set of triangles). With the stick: 3 px hold 32 or more
+ of 64, none all 64, the greatest 37 of 64; under A and B no px holds more than 2 of 4.
+
+FORECAST AGAINST THE READ.
+ S1 (the five px agree within 0.05 px): 0.004. HELD.   S2 (the control 12, 27, 34, 539): HELD.
+ S3 (the stick nearer at 20 to 200 of the 527; 1 to 12 under A and under B): 67; 2; 3. HELD.
+
+WHAT IT MEASURES AND WHAT IT DOES NOT. With the stick laid, 460 of the 527 places (87 in 100) still have such a triangle as the
+nearest surface of the head's file and the stick. NOT read: the stick's visible flag and its turn about its own line in the still;
+the body and the room; the drawer's own 16 places. Row P1 stays NOT MET on both tiers by name (film 27 of 134, rough 3 of 27,
+bar 0). No toothpick row is read by this; they stay parked.
