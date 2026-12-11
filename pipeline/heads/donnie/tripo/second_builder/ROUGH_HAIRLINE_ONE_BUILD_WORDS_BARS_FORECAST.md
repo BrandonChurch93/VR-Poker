@@ -962,3 +962,26 @@ A read on a scratch file: it calls nothing MET and places nothing.
 | 1270, 3 page,comp rough | 146 s (173 s) | 129 | 84 | 149 | 0 | MY SET-UP MISSED: the steps "page compose" and "composites" each said exit 1 (the chain said 0): they want the FILM's stills of chain 2 in this copy's scratch (/tmp/rr/s/film.rest.png.record.json, film.laugh.png.record.json: not there). I took the scratch film's words for the rough (page,comp) and its order; there the film's chains had run first. What I wrote at chain 1 (the film's chains are not wanted) is WRONG for these two steps. One row more reads as passed, one more as red by value and on the standing folder too. MENDED BY ORDER ALONE, no tool changed: 3 pf,rows,eyes,chinband,px rough (job 1277); 2 film (1279); 3 page,comp film (1280); 3 box rough (1278); then 8, 4, 9, 5, 6, the lids |
 | 1277, 3 pf,rows,eyes,chinband,px rough | 128 s (no forecast; the film's took 810 s with page and comp) | 134 | 97 | 131 | 0 | every step said exit 0; no miss |
 | 1279, 2 film (the standing film's mouth stills, for the compose steps) | 1,180 s (about 1,180 s) | 134 | 97 | 131 | 0 | the count stands: this chain draws; 26 stills in the copy's scratch now; no miss |
+
+## 9:19 AM MT, Dec 11: B6299 (4): the standing folder's reds beside the copy's, BY WHOLE NAMES and by kind, after chain 2 film
+NECK STEP LEFT OUT in the copy's counts (B6077 (5)). MEASURED by the new reader
+rows_of_a_copy_beside_the_standing_folders_by_whole_names_and_by_kind.py, committed (02efece04) before it ran, 0 files
+differing; record x5/unit_by_value/x5_after2f_beside_the_standing_folder_by_whole_names_and_by_kind.json.
+A WEAKNESS OF MY JOB FILE'S LINE, found now and said first: the line that job 1268's file prints (as job 1218's did) cuts
+each name at 200 characters before it compares; the standing folder's 169 names red by value fall to 151 names so. Its
+"by value there, not by value now 57" is a count of cut names; by whole names it is 72. Its "by value now, not by value
+there 0" reads 0 by whole names too (checked for each chain so far by this reader's print). The job file is not changed
+(a tool behind sent numbers); from now on the reader by whole names is run after each chain and its count is the one said.
+After chains 1, 2 rough, 3 rough (the compose steps not yet) and 2 film, of 362 rows by whole names:
+| on the standing folder | red by value now | unread now | passed now |
+|---|---|---|---|
+| red by value, 169 | 97 (film 66, rough 31) | 72 (rough 67, both tiers in the name 5) | 0 |
+| passed, 190 | 0 | 56 (rough 53, both 3) | 134 (film 101, rough 25, both 6, neither 2) |
+| unread, 3 | 0 | 3 (rough) | 0 |
+- RED ON THE STANDING FOLDER AND NOT RED NOW: 72, EVERY ONE OF THEM UNREAD (a rough reading no chain has yet made in the
+  copy); passed now: 0. So far the scratch has turned no red row green and no green row red.
+- The 72 by kind (29 kinds): the chin on the page 14; the lids at the laugh's peak 8; the chin at a spoken frame 6; the
+  lids from the seat upright 3; the pale rim at the hair's front edge, bar by bar 3; the skin beside the hair's front edge
+  before the ear (wedge and dash) 3; twelve kinds with 2 each; eleven kinds with 1 each (the record names each).
+- The 97 red on both (35 kinds): the film's 66 read the standing film's own records in the copy; the rough's 31 are read
+  on x5. Whether a VALUE of those 31 differs from the standing rough's: not yet laid side by side; UNKNOWN till then.
