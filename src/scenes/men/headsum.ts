@@ -308,6 +308,8 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
 
   // THE WALK KEPT (a trial; the lead's B6137 (3); ./walkkept.ts): this man's store of walks. With it this sum holds
   // memory between calls where it held none; what a kept step stood at is given only under the key of all it read.
+  // The lead's B6189 (3): "the reader may hold memory between calls only if a row proves the same answers with the
+  // memory emptied before each call over a whole night's askings": tests/men.walkempty.test.ts is that row.
   const walkKept = makeWalkKept();
   const at = (world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}, posed?: Readonly<Drawn>, said?: { name: string; step: number; laugh: number }): HeadSummed => {
     const s = world.men[man];
@@ -515,10 +517,14 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     };
     // THE PACE MADE A PACE ON THE STEP (a trial; the lead's B6106 (2), (4), Dec 11, 2026). The pace of step `upTo` of
     // `st`'s action, as the three above give it, and with it the paced turn of the step before and what the band
-    // widens on the step (`lookPaced`). A face keeps no memory, so the turn of the step before is walked: from the
+    // widens on the step (`lookPaced`). The turn of the step before is the one a walk gives: from the
     // first step of the pace (the action's first; the join's first after a way) each step is read on its own pose,
-    // tick, bound and taking-off with its own pace, and the paced turn handed to the next. Nothing is kept when
-    // this returns. The turn before of the pace is read once for each kind of step in the walk (`befores`, a local).
+    // tick, bound and taking-off with its own pace, and the paced turn handed to the next.
+    // WHAT IS KEPT (the lead's B6189 (3), Dec 11, 2026: "The comment is reworded ... to say what is true"). The NUMBERS
+    // this gives are those of a walk that keeps nothing. The WORK is kept: what a walk stood at after each walked step
+    // stays in this man's store of walks after this returns (`walkKept`, below), and is taken up again only under
+    // the key of all the walked steps read. Held by tests/men.walkempty.test.ts: a whole night's answers the same with the store emptied before each asking.
+    // The turn before of the pace is read once for each kind of step in the walk (`befores`, a local).
     // A sip's steps home below the grab keep the walk-out's pace as it was (the band narrows there). `last`: the
     // pose, sip and bound of step `upTo` as the caller has them.
     function pacedTo(st: Readonly<ManState>, entered: Entered, upTo: number, deep: number, last: { d: Readonly<Drawn>; sip: boolean; held: Bound | null }): Pace | null {
@@ -530,9 +536,9 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       let was: number | undefined;
       let was1: number | undefined;
       // THE WALK KEPT (a trial; the lead's B6137 (3), Dec 11, 2026; src/scenes/men/walkkept.ts says what, why and what
-      // the key holds). "Nothing is kept" above stays true of the numbers and is no longer true of the work: what
-      // this walk stood at after each walked step is kept under a key of all the walked steps read, and a walk with
-      // the same key starts after the furthest kept step. Step `upTo` itself is never kept and never taken.
+      // the key holds): what this walk stood at after each walked step is kept under a key of all the walked steps
+      // read, and a walk with the same key starts after the furthest kept step. Step `upTo` itself is never kept and
+      // never taken.
       const walkKey = `${walkOnOf()}|${deep}|${first}|${st === s ? "s" : walkStateKey(st)}|${JSON.stringify(entered)}`;
       const stood = walkKept.from(walkKey, upTo - 1);
       if (stood) {

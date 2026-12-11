@@ -21,10 +21,16 @@
 //     that carries `mvSeat` (what `onMove` of reach.ts and of latestep.ts read); world.tick where a number of his
 //     slice equals it (both `onMove` ask whether this is the action's first tick);
 //   - what the caller adds (`walkIdOf` of the whole): the body's share handed to the faces' reader on this drawing
-//     WHERE THE TURN READS IT (`walkShareKey` below; the second trial, B6170), stepped or smooth, which reach is on him, which files of his lines the reader is handed, where his root
-//     stands, the config;
+//     WHERE THE TURN READS IT (`walkShareKey` below; the second trial, B6170), stepped or smooth, which reach is on
+//     him, which files of his lines the reader is handed, where his root stands, the config;
 //   - the walk's own: the state walked, how he came in, its first step, how deep.
 // Numbers are written exactly (a number that is not finite, an undefined and a minus zero each by their own mark).
+//
+// WHAT HOLDS THE KEY, beside the reading (the lead's B6189 (3), Dec 11, 2026): tests/men.walkempty.test.ts, for the
+// reader the game calls (src/scenes/men/headsum.ts): every answer of a whole night the same with the stores of walks
+// emptied before each asking; the four fields of his slice stay out of the key on the strength of that row, and it
+// stays in the suite. tests/men.walkshare.test.ts, for the body's share. The drawers' stores (the men's
+// built/man.ts) have no row of their own; the trials' sums of whole nights are their measure.
 //
 // NOT IN THE KEY, and so NOT KNOWN to be safe: a config, a table or a file of a line changed in place between two
 // drawings of the same world.

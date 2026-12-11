@@ -12,6 +12,8 @@
 //   3. the one road by reading from a shape to the head's turn: the cap is the same number whatever the jaw for a man
 //      without a rule.
 // A row here that turns red says the faces' turn now reads the share: the key must take it again (walkShareKey).
+// A CORRECTNESS ROW: no pace bar leans on it (the lead's B6189 (2), Dec 11, 2026). Its first row has its own clock
+// of 120 s, for that row alone (it read 15.4 s); the clock says nothing of what a drawing costs.
 // Ticks are stepped; nothing waits on wall time.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";

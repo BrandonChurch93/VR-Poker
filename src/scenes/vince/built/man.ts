@@ -591,10 +591,14 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       };
       // THE PACE MADE A PACE ON THE STEP (a trial; the lead's B6106 (2), (4), Dec 11, 2026). The pace of step `upTo` of
       // `st`'s action, as the three above give it, and with it the paced turn of the step before and what the band
-      // widens on the step (`lookPaced`). A drawing keeps no memory, so the turn of the step before is walked: from the
+      // widens on the step (`lookPaced`). The turn of the step before is the one a walk gives: from the
       // first step of the pace (the action's first; the join's first after a way) each step is posed and read on its
-      // own pose, tick, bound and taking-off with its own pace, and the paced turn handed to the next. Nothing is kept
-      // when this returns. The turn before of the pace is read once for each kind of step in the walk (`befores`, a
+      // own pose, tick, bound and taking-off with its own pace, and the paced turn handed to the next.
+      // WHAT IS KEPT (the lead's B6189 (3), Dec 11, 2026: "The comment is reworded ... to say what is true"). The NUMBERS
+      // this gives are those of a walk that keeps nothing. The WORK is kept: what a walk stood at after each walked step
+      // stays in this man's store of walks after this returns (`walkKept`, below), and is taken up again only under
+      // the key of all the walked steps read. For the drawers no row of the suite holds that; the trial's sums do (WORDS.B6170.md).
+      // The turn before of the pace is read once for each kind of step in the walk (`befores`, a
       // local). A sip's steps home below the grab keep the walk-out's pace as it was (the band narrows there). `last`:
       // step `upTo` as the caller has it. Leaves the bones on `drawn` (inside the pace's read they are posed only).
       function pacedTo(st: Readonly<ManState>, entered: { step: number; before: Now; from: Now }, upTo: number, deep: number, last: { d: Readonly<Now>; sip: boolean; held: { lo: number; hi: number; weight: number } | null }): Pace | null {
@@ -605,9 +609,9 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         let was: number | undefined;
         let was1: number | undefined;
         // THE WALK KEPT (a trial; the lead's B6137 (3), Dec 11, 2026; src/scenes/men/walkkept.ts says what, why and what
-        // the key holds). "Nothing is kept" above stays true of the numbers and is no longer true of the work: what
-        // this walk stood at after each walked step is kept under a key of all the walked steps read, and a walk with
-        // the same key starts after the furthest kept step. Step `upTo` itself is never kept and never taken.
+        // the key holds): what this walk stood at after each walked step is kept under a key of all the walked steps
+        // read, and a walk with the same key starts after the furthest kept step. Step `upTo` itself is never kept and
+        // never taken.
         const walkKey = `${walkOnOf()}|${deep}|${first}|${st === s ? "s" : walkStateKey(st)}|${JSON.stringify(entered)}`;
         const stood = walkKept.from(walkKey, upTo - 1);
         if (stood) {
