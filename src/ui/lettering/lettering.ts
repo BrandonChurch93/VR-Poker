@@ -399,6 +399,73 @@ export const drawRound = (target: Pixels, cx: number, cy: number, radius: number
   }
 };
 
+/**
+ * B6359 (3), a scratch trial: what drawRound would blend for one disc, kept. For every pixel of the disc's box (clipped to a
+ * picture `width` by `height`) the colour's three bytes and the cover, the very numbers drawRound hands to blend. The arithmetic is
+ * drawRound's own, line for line; nothing is laid here.
+ */
+export interface KeptRound {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  rgb: Uint8Array;
+  cover: Float64Array;
+}
+export const makeRound = (width: number, height: number, cx: number, cy: number, radius: number, picture: Pixels, rim: Colour): KeptRound => {
+  const x0 = Math.max(0, Math.floor(cx - radius - 1));
+  const x1 = Math.min(width - 1, Math.ceil(cx + radius + 1));
+  const y0 = Math.max(0, Math.floor(cy - radius - 1));
+  const y1 = Math.min(height - 1, Math.ceil(cy + radius + 1));
+  const count = Math.max(0, x1 - x0 + 1) * Math.max(0, y1 - y0 + 1);
+  const rgb = new Uint8Array(count * 3);
+  const covers = new Float64Array(count);
+  const rimWidth = Math.max(2.2, radius * 0.068);
+  const innerR = radius - rimWidth;
+  let k = -1;
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      k++;
+      const dx = x + 0.5 - cx;
+      const dy = y + 0.5 - cy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const cover = Math.min(1, Math.max(0, radius + 0.5 - dist));
+      if (cover <= 0) continue;
+      if (dist > innerR) {
+        const shade = 0.92 + ((-dx - dy) / Math.max(1, dist)) * 0.06;
+        rgb[k * 3] = clampByte(rim[0] * shade);
+        rgb[k * 3 + 1] = clampByte(rim[1] * shade);
+        rgb[k * 3 + 2] = clampByte(rim[2] * shade);
+        covers[k] = cover;
+        continue;
+      }
+      const u = (dx + innerR) / (2 * innerR);
+      const v = (dy + innerR) / (2 * innerR);
+      const [pr, pg, pb, pa] = samplePicture(picture, u, v);
+      const edgeDist = innerR - dist;
+      const innerShadow = edgeDist < rimWidth * 1.1 ? 1 - (1 - edgeDist / (rimWidth * 1.1)) * 0.16 : 1;
+      rgb[k * 3] = clampByte(pr * innerShadow);
+      rgb[k * 3 + 1] = clampByte(pg * innerShadow);
+      rgb[k * 3 + 2] = clampByte(pb * innerShadow);
+      covers[k] = cover * pa;
+    }
+  }
+  return { x0, y0, x1, y1, rgb, cover: covers };
+};
+
+/** B6359 (3), a scratch trial: lays a kept disc on a picture by the same blend drawRound uses, pixel by pixel, in drawRound's order. */
+export const layRound = (target: Pixels, kept: KeptRound): void => {
+  let k = -1;
+  for (let y = kept.y0; y <= kept.y1; y++) {
+    for (let x = kept.x0; x <= kept.x1; x++) {
+      k++;
+      const a = kept.cover[k];
+      if (a <= 0) continue;
+      blend(target, (y * target.width + x) * 4, [kept.rgb[k * 3], kept.rgb[k * 3 + 1], kept.rgb[k * 3 + 2]], a);
+    }
+  }
+};
+
 /** A rounded recessed well or highlighted button box with optional border, for tactile watch controls. */
 export const drawRoundedBox = (
   target: Pixels,

@@ -13,10 +13,13 @@ import {
   drawRoundedBox,
   drawText,
   drawTextShadowed,
+  layRound,
   linePitchPx,
   makePixels,
+  makeRound,
   measureText,
   type Colour,
+  type KeptRound,
   type Pixels,
 } from "./lettering/lettering";
 import { speakerPortrait } from "./portraits";
@@ -110,6 +113,18 @@ export const captionSize = (rows: string[], c: ShowcaseConfig = config, minWidth
   };
 };
 
+/** B6359 (3), a scratch trial: one kept round face per speaker (src/ui/lettering/lettering.ts, makeRound). */
+const keptRounds = new Map<string, { face: Pixels; dim: number; cx: number; cy: number; radius: number; round: KeptRound }>();
+/** B6359 (3), for counting alone: how many discs are kept and the bytes of their arrays. */
+export const keptRoundBytes = (): { discs: number; bytes: number; each: { speaker: string; box: string; bytes: number }[] } => {
+  const each = [...keptRounds.entries()].map(([speaker, k]) => ({
+    speaker,
+    box: `${k.round.x1 - k.round.x0 + 1}x${k.round.y1 - k.round.y0 + 1}`,
+    bytes: k.round.rgb.byteLength + k.round.cover.byteLength,
+  }));
+  return { discs: each.length, bytes: each.reduce((s, e) => s + e.bytes, 0), each };
+};
+
 /**
  * A caption card: an understated warm-dark matte film-caption strip, the speaker's sculpted clay
  * puppet portrait in a distinct warm ring on the left, and up to captions.maxLines rows of crisp
@@ -147,19 +162,44 @@ export const captionCard = (
   const pixels = makePixels(width, height);
   fillBacking(pixels, "soft", capPx, args.standIn);
   if (c.captions.facePicture) {
-    let portrait = args.face ?? speakerPortrait(args.speaker, Math.max(88, faceSize));
     const dim = args.portraitDim ?? 1;
-    if (dim < 0.999) {
-      const scaled = new Uint8ClampedArray(portrait.data.length);
-      for (let i = 0; i < portrait.data.length; i += 4) {
-        scaled[i] = Math.round(portrait.data[i] * dim);
-        scaled[i + 1] = Math.round(portrait.data[i + 1] * dim);
-        scaled[i + 2] = Math.round(portrait.data[i + 2] * dim);
-        scaled[i + 3] = portrait.data[i + 3];
+    const cx = edgeX + faceSize / 2;
+    const cy = height / 2;
+    const radius = faceSize / 2;
+    // B6359 (3), a scratch trial: the round face of a speaker with a built face is made once and kept; made again when the face
+    // picture, the dim, the place or the disc's box on the card differs.
+    const have = args.face ? keptRounds.get(args.speaker) : undefined;
+    if (
+      have &&
+      have.face === args.face &&
+      have.dim === dim &&
+      have.cx === cx &&
+      have.cy === cy &&
+      have.radius === radius &&
+      have.round.x1 === Math.min(width - 1, Math.ceil(cx + radius + 1)) &&
+      have.round.y1 === Math.min(height - 1, Math.ceil(cy + radius + 1))
+    ) {
+      layRound(pixels, have.round);
+    } else {
+      let portrait = args.face ?? speakerPortrait(args.speaker, Math.max(88, faceSize));
+      if (dim < 0.999) {
+        const scaled = new Uint8ClampedArray(portrait.data.length);
+        for (let i = 0; i < portrait.data.length; i += 4) {
+          scaled[i] = Math.round(portrait.data[i] * dim);
+          scaled[i + 1] = Math.round(portrait.data[i + 1] * dim);
+          scaled[i + 2] = Math.round(portrait.data[i + 2] * dim);
+          scaled[i + 3] = portrait.data[i + 3];
+        }
+        portrait = { width: portrait.width, height: portrait.height, data: scaled };
       }
-      portrait = { width: portrait.width, height: portrait.height, data: scaled };
+      if (args.face) {
+        const round = makeRound(width, height, cx, cy, radius, portrait, PORTRAIT_RIM);
+        keptRounds.set(args.speaker, { face: args.face, dim, cx, cy, radius, round });
+        layRound(pixels, round);
+      } else {
+        drawRound(pixels, cx, cy, radius, portrait, PORTRAIT_RIM);
+      }
     }
-    drawRound(pixels, edgeX + faceSize / 2, height / 2, faceSize / 2, portrait, PORTRAIT_RIM);
   }
   const roomLeft = edgeX + faceSize + gap;
   const roomW = Math.max(wordsWidth, width - edgeX - roomLeft);
