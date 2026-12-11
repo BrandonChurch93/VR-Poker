@@ -1,0 +1,44 @@
+light_rows_table_note1.txt -- note 1 to light_rows_table.txt, written 9:40:08 PM MT by /root/vince_head_second. The table said of seven files
+"head, boxes, limits read" or "titles read". Since then I have read all seven WHOLE, every line (left-balance 235 lines, mouth-inside 229,
+face-lift 229, cheek-redness 216, mouth-switch 73, sockets 44, eyewhite 541), in the export /tmp/vh/tip/tests. No test was run, no draw made.
+What a file holds is STATED by the file; "reach" is my reading and is UNKNOWN where I say so. It rules nothing; nothing of it goes to the joiner
+or the faces' owner. The table's rows stand as written except where a line below says CORRECTED or ADDED.
+
+Row 3, world.vince.left-balance (ADDED). Eye [0, 1.25, 0.898], preset hand.before-draw, seed 1987, tick 1200, the three men idle and looking at
+  the eye; aim the head's centre + 0.01 in y, 19 degrees, 960 x 540. A px counts only where a white mask pass of the head alone reads over 180
+  and R > G > B and R - B is 12 or more. fh is the MEAN lum of its box (lum 40 or more); lck, rck, ulip the means of theirs; ulip/ck = ulip over
+  the mean of the two cheeks' means. Line 2 of the file STATES the copy's numbers: Lck/FH 0.684, range 2.09, ulip/ck 0.727. The "face" box of the
+  95th/5th row is x 350..614, y 145..494 with lum 10 or more: it holds the mouth, the skin under the lower lip and the chin. So that row is
+  reached BY BOTH TERMS by kind: a cap upward lowers its 5th; a box that lets dark px with R > G > B stand outside the mouth lowers its 5th too.
+  By how much, UNKNOWN (no still at that camera). Line 1 names the row's own lever: "hfFelt floor 0.55 alone, no chin damp".
+Row 4, world.vince.mouth-inside (ADDED). 960 x 540 (the table gave no size); same eye; action laugh from tick 1200 to 1440 with line F1.21 said
+  as speaking, tick 1260; aim the head's centre - 0.04 in y and - 0.025 in z, 13.3 degrees. Inside px are those the mask pass paints for _part 3
+  to 5. It reads the teeth's px and mean lum as well and holds NO bar on them.
+Row 5, world.vince.mouth-switch (ADDED). No px. It holds that the head material's program key carries "|vm3" for Vince without
+  userData.mouthInside, and does not carry it for Vince with it, nor for Sal and Donnie. REACH: neither term's number; a trial that changes the
+  shader's text for Vince must leave that key as it is.
+Row 6, world.vince.face-lift (ADDED). CK, MF and FH are MIDDLE values (not means) of lum over px that pass the same mask and colour test with lum
+  40 or more; line 2 STATES the copy's: MF/FH 0.858, CK/FH 0.732.
+Row 7, world.vince.cheek-redness (CORRECTED and ADDED). The limit on R/G against the copy is 0.03 for cheeks and chin and for the film forehead,
+  and 0.033 for the rough forehead by line 204 of the file (its own comment, line 9, says 0.032: the file disagrees with itself; STATED as read,
+  not mine to mend). The boxes are means of R, G and B over EVERY px of the box (no mask, no skin test) in a 320 x 320 crop taken at x 320, y 135
+  of the 960 x 540 still at 28 degrees. The chin's box is crop x 135..182, y 262..284, that is still x 455..502, y 397..419. RECKONED BY HAND
+  from the two files' numbers, not run and not read on any still: both rows aim at the head's centre + 0.01, and the ratio of the tangents of
+  the half angles (9.5 and 14 degrees) is about 0.671, so the chin's rows at 28 degrees answer to rows about 459 to 492 at 19 degrees; row 3's
+  ulip box is rows 445 to 467. If that holds, this row's "chin" begins inside the band under the lower lip. Its bars there: within 1.5 degrees
+  of hue 21.02, 0.05 of saturation 0.307, 0.03 of R/G 1.249. REACH: the cap, yes by kind and nearer than the table said; by how much UNKNOWN.
+Row 8, world.vince.eyewhite (ADDED). Its px are the eyeballs' own meshes (eyeball_L, eyeball_R; material clay_eye) found by a mark pass, at
+  room.v1, 1280 x 720, at a tick the blink function calls clear. Both terms act in the head's material, not the eyeballs'. REACH: none by material.
+Row 9, world.vince.sockets (ADDED). It reads MEN_SKIN_GRADE.vince by two of its fields alone (feltStrength 0.419, feltStrengthFilm 0.533), not the
+  entry as a whole; grep over the export's tests: no file compares Vince's entry whole, and no file names downCap or hfDownCap for Vince (the
+  three lines found are Donnie's neckstep row). So a changed number at line 151, or a new field in Vince's entry, breaks no row BY ITS TEXT.
+
+How the cap enters (line 1504 of the export's lights.ts, read whole, 1,526 bytes): the head's fill is added to the indirect light as
+  diffuseColor x (uHeadFeltLamp x the men's felt tint) x (hfShadow x hfFelt x hfDownCap x hfPitchCap x hfMouthOut). The cap scales that one
+  term and nothing else; the box's hfMouthOut scales the same term. The lamps' direct light is not touched by either.
+
+WHAT THE WHOLE READING ADDS TO THE WAYS. W4 (the cap upward) has three rows of the light's own against it by kind, not one: row 3's ulip/ck (no
+less than 0.65; the copy's 0.727), row 3's 95th/5th (no more than 3.2) and row 7's chin (hue, saturation, R/G). The present numbers of all
+three: UNKNOWN to me (no test run tonight). My own read cap_under (print pushed) says where the cap at 0.42 already takes light on my close
+stills: the band of rows 24 to 71 under the lips' line, where lum's middle at the cap is 0.72 to 0.75 of its middle without it at the band's
+deepest rows. That is 8-bit lum after the page's curve, another camera and another box than row 3's: it is not row 3's number.
