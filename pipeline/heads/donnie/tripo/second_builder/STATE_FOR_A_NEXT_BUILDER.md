@@ -1677,3 +1677,29 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   their px are mostly the head's own lining. None is moved
   without the lead's word.
 - Disk / 2655 MB. Tip after this commit. Next mail by 1:42 PM.
+
+## 1:37 PM MT Dec 11: after the mail of 1:37 PM
+
+- Mailed 1:37 PM: ten forecast lines missed on seven reads, wrong
+  words 22 and 23, a read whose design said nothing (sides); the
+  band and the line by draw on both drawers; the lining's px: the
+  colour picture Lum 142 to 159, the points' own colour (COLOR_0)
+  0.014 to 0.031; rough's rows 2918 to 2920 (skin with texels) at
+  the picture's right corner carry it and draw 128 px at the laugh.
+- All of it is of head files NOT FITTED: never laid beside a read
+  of a fitted file; nothing MET.
+- Readers of this hour (each committed before its run):
+  band_px_by_draw_on_a_head_not_fitted.py,
+  dark_px_side_shown_by_draw_on_a_head_not_fitted.py (says nothing
+  of sides: his trace names fronts only on the head's draw),
+  dark_px_still_and_picture_lum_by_draw_on_a_head_not_fitted.py,
+  dark_px_points_colour_by_draw_on_a_head_not_fitted.py,
+  points_own_colour_by_row_kind_on_a_head_file.py,
+  skin_rows_with_dark_points_where_they_stand.py.
+- LESSON: read the rule of a tool I lean on BEFORE I write a
+  reader on it; print a path BEFORE I write it in a forecast; a
+  count "k of n": n is the sum of the cells, added by tool.
+- Not done: any change of a points' colour; any trial. No word of
+  the lead since B6456 (1:05 PM). Disk / 2653 MB.
+- Next: the points' own colour by part on the fitted rough, by
+  file, forecast first.
