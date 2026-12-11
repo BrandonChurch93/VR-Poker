@@ -1,0 +1,42 @@
+box_red.print -- the read of box_red_words.txt by box_red_read.py (both pushed before the run). By /root/vince_head_second. Written 9:25:21 PM MT; the clock read after the run said 9:25:09 PM. Under ulimit -v 3000000, python3 -B; exit 0; stderr 0 B; nothing ran beside it. Kept stills alone: no draw, no test. NO BAR IS OFFERED; the counts are not laid against the light's row's bars as met or not met (the words say why). No line is cut.
+box_red_read.py: px with R over 40 and R / G over 2.0 (and over 2.2) in the close still's patch x 440..839, y 340..659 and the seat still's box x 600..690, y 340..395. The light's row's bars (another still; not laid here): mouthRedPx no more than 20, faceRedPx no more than 500.
+   close rough asis: px 128000 | R/G over 2.0: 60 (among the px that differ from asis 0) | over 2.2: 9 (among those that differ 0) | R no more than 40: 32 (among those that differ 0) | px that differ 0 | greatest R/G where R over 40: 2.53
+   close rough cap0: px 128000 | R/G over 2.0: 35 (among the px that differ from asis 20) | over 2.2: 3 (among those that differ 3) | R no more than 40: 32 (among those that differ 0) | px that differ 56618 | greatest R/G where R over 40: 2.32
+   close rough boxz: px 128000 | R/G over 2.0: 2364 (among the px that differ from asis 2304) | over 2.2: 1879 (among those that differ 1870) | R no more than 40: 1557 (among those that differ 1525) | px that differ 10561 | greatest R/G where R over 40: 5.86
+   close rough both: px 128000 | R/G over 2.0: 2315 (among the px that differ from asis 2300) | over 2.2: 1848 (among those that differ 1848) | R no more than 40: 1548 (among those that differ 1516) | px that differ 63002 | greatest R/G where R over 40: 5.25
+   close film asis: px 128000 | R/G over 2.0: 36 (among the px that differ from asis 0) | over 2.2: 3 (among those that differ 0) | R no more than 40: 0 (among those that differ 0) | px that differ 0 | greatest R/G where R over 40: 2.27
+   close film cap0: px 128000 | R/G over 2.0: 20 (among the px that differ from asis 20) | over 2.2: 1 (among those that differ 1) | R no more than 40: 0 (among those that differ 0) | px that differ 55320 | greatest R/G where R over 40: 2.21
+   close film boxz: px 128000 | R/G over 2.0: 3750 (among the px that differ from asis 3714) | over 2.2: 2538 (among those that differ 2535) | R no more than 40: 1265 (among those that differ 1265) | px that differ 10722 | greatest R/G where R over 40: 7.17
+   close film both: px 128000 | R/G over 2.0: 3714 (among the px that differ from asis 3714) | over 2.2: 2518 (among those that differ 2518) | R no more than 40: 1250 (among those that differ 1250) | px that differ 62545 | greatest R/G where R over 40: 7.17
+   seat rough asis: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 7 (among those that differ 0) | px that differ 0 | greatest R/G where R over 40: 1.88
+   seat rough cap0: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 7 (among those that differ 0) | px that differ 2263 | greatest R/G where R over 40: 1.87
+   seat rough boxz: px 5096 | R/G over 2.0: 94 (among the px that differ from asis 94) | over 2.2: 78 (among those that differ 78) | R no more than 40: 31 (among those that differ 24) | px that differ 296 | greatest R/G where R over 40: 4.67
+   seat rough both: px 5096 | R/G over 2.0: 93 (among the px that differ from asis 93) | over 2.2: 77 (among those that differ 77) | R no more than 40: 31 (among those that differ 24) | px that differ 2432 | greatest R/G where R over 40: 4.67
+   seat film asis: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 0 (among those that differ 0) | px that differ 0 | greatest R/G where R over 40: 1.84
+   seat film cap0: px 5096 | R/G over 2.0: 0 (among the px that differ from asis 0) | over 2.2: 0 (among those that differ 0) | R no more than 40: 0 (among those that differ 0) | px that differ 2299 | greatest R/G where R over 40: 1.78
+   seat film boxz: px 5096 | R/G over 2.0: 116 (among the px that differ from asis 116) | over 2.2: 84 (among those that differ 84) | R no more than 40: 27 (among those that differ 27) | px that differ 317 | greatest R/G where R over 40: 4.78
+   seat film both: px 5096 | R/G over 2.0: 117 (among the px that differ from asis 117) | over 2.2: 84 (among those that differ 84) | R no more than 40: 26 (among those that differ 26) | px that differ 2484 | greatest R/G where R over 40: 4.78
+ended
+THE LIGHT'S ROW, by its own file (the export's tests/world.vince.crease-seam.browser.test.ts, 287 lines; these are the file's lines, copied by command):
+// B4816: Vince headSkinGrade dark-crease / lip-seam redness bars on rough and film tiers.
+// Before Mend 1 (2afd8001f): smoothstep(0.14, 0.26, sgL) fell toward 0 in dark baked creases
+// (lips' seam, lid folds, nose wing, hair edge), leaving raw red-orange outlines (117-129 px
+// with R/G > 2.0 in the mouth band; 2,022-2,909 px with R/G > 2.2 across the face).
+// After Mend 1: luminance-normalized warmth gate grades dark creases on Vince's head while
+// keeping teeth, mouth inside, cheek/forehead/chin skin, and Sal/Donnie untouched.
+        api.setCamera(eye, look, 20.0);
+          let mouthRedPx = 0;
+          for (let y = 300; y < 380; y++) {
+            for (let x = 420; x < 540; x++) {
+              const i = (y * W + x) * 4;
+              const r = rgba[i], gg = rgba[i + 1];
+              if (r > 40 && r / Math.max(gg, 1) > 2.0) mouthRedPx++;
+            }
+          }
+              if (Math.abs(x) < 0.042 && y > -0.115 && y < -0.075 && z > 0.020) reg = "lips_seam";
+      `${tier}: Vince lip seam and dark creases stay within redness bars at rest and D2.r04 f11`,
+          expect(m.mouthRedPx, `${tier} ${label} mouthRedPx`).toBeLessThanOrEqual(20);
+          expect(m.faceRedPx, `${tier} ${label} faceRedPx`).toBeLessThanOrEqual(500);
+          expect(m.lipsRG, `${tier} ${label} lipsRG vs cheekRG+0.15`).toBeLessThanOrEqual(m.cheekRG + 0.15);
+          expect(m.lidMaxRG, `${tier} ${label} lidMaxRG`).toBeLessThanOrEqual(2.7);
+The placed pair's lips' line at rest lies at y -0.1054 / -0.1052, z 0.0590 / 0.0586 in the head's rest frame (rough / film; my addendum AE), which is inside the row's lips_seam region (|x| under 0.042, y -0.115 to -0.075, z over 0.020).
