@@ -37,7 +37,7 @@ THE SUM (MEASURED as a sum, python3 /tmp/l99/laststep.py; a model of the card, s
   the step lifts them by 11.7 (11.4 to 13.4). rows155 printed the file 11.9 to 13.3 under the draw on the lip.
 - the lower teeth's node: 34 px walked back give the file's paint at Lum 244.1 where the draw reads 220.2.
   rows155b printed the file's paint there as 244.9 and 241.5.
-- Lum here by the weights 0.2126, 0.7152, 0.0722 (c105read.out used its own, so its 218.9 is this 220.2).
+- Lum here by the weights 0.2126, 0.7152, 0.0722 (c105read.out used its own weights and its own px; its 218.9 and this 220.2 are not one sum).
 - a grey of the file: the step lifts Lum 130 to 170 by 11 to 13.5, leaves 100 and 200 within 2, and lowers 240 by 21.
 
 WHAT IT ANSWERS, and how far
