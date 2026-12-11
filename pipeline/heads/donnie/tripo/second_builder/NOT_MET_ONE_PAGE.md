@@ -61,6 +61,12 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    under standing: over 3 mm 0, over 2 mm 817, greatest 2.81 mm; greatest move 1.489 mm; seat 529; 1,095; 2,132; 3,187;
    mirrored 477; 1,214; 1,886; 3,362; the tightest cell has 5 px of room. The whole on one page:
    ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md. NOTHING BUILT; which, if either, is built is the lead's to rule.
+   Reads of QH4 by depth from the seat (5:20 PM, jobs 1158 to 1161; counts in memory, no file): the file reader reads the
+   standing rough RED on bar 1 by value (29 over 3 mm; 3.44 mm); with QH4 the head's outline changes 0 px; px that change
+   layer (over 5 mm) 74 (26.3), 312 (13.3), mirrored 51, 166, mostly by the temples' 8 points and mostly toward his file
+   (67, 282, 37, 151); px over 0.25 mm in the box at 13.3: more go from his than toward (3,789 against 3,076; mirrored
+   3,812 against 2,866). The 8 unit rows at the hair's edge before the ear stand FAILED on the standing rough on the tip's
+   page (job 1143): a written file is read on them by value. What a reader sees: UNKNOWN without a file.
 5. FILM EARS. 12 and 8 of his points over 3 mm, greatest 3.41 mm. Rule R by the count: 1 turned over, 2 newly against normals,
    greatest move 1.502 against 1.00 mm, seat red at his left by 1 and 12 px (4:25 AM). A build: rule R on 24 points. Risk: film
    bytes change; a turned triangle.
