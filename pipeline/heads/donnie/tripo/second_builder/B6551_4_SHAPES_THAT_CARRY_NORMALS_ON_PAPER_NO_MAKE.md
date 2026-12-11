@@ -645,3 +645,54 @@ most of the turn (30 to 48 degrees off down to 4 to 19), more
 than I forecast, though over the +x end's box as a whole 116 of
 165 points stay over 10 degrees off. Sum by a tool's adding: 86
 cells, 31 not held, 2 not judged.
+
+## B6551 (4) in one place, as it stands 3:49 PM MT
+
+This takes the place of the shorter list above ("What it would
+take, in one place"). Every line names its file. No make.
+
+1. HOW MANY SHAPES. Of the 45 shapes in the four groups (laugh
+   14, smile 4, blink 2, speech 41 names, each once) all 45 move
+   skin by the mouth or the eyes; 36 by the mouth, 23 by the eyes
+   (MEASURED, fitted film 2da45963; of the file's 67, 66).
+2. THE BYTES, film ecafd11e, limit 10,000,000 B, spare 90,224 B
+   (MEASURED by file, my reader, the first builder's 5 degree
+   rule; the accessors' words not summed):
+   - as floats, 14 B a row: laugh 228,228; smile 90,216; blink
+     11,942; speech 818,216; the four 861,224 B. The blink alone
+     goes in.
+   - as signed bytes, 5 B a row (BY SUM; the row's size STATED
+     from my z1 record): laugh 81,510; smile 32,220; blink 4,265;
+     speech 292,220; the four 307,580 B. The laugh alone, or the
+     smile and the blink, would go in; the speech not.
+   - rough 0ede6f9a, no byte bar that I hold: the four 357,630 B
+     as floats.
+3. THE LOADER AND THE MATERIAL (MEASURED by file, three 0.185.0,
+   the join's tree at 0743e0b4e; no draw): they take a shape's
+   NORMAL as they stand, floats or quantized; once one shape of a
+   draw carries one, every shape must (GLTFLoader.js 2373).
+4. THE JOIN'S BUILD (MEASURED by file): fit_mouth.py carries a
+   shape's NORMAL as floats (412 to 413, 1387 to 1392) and reads
+   a signed byte wrongly (STATED, z1); teeth_nodes.py line 40
+   stops on such a head. Neither file is mine.
+5. THE PAGE'S MEMORY (by file and by sum): the head's shapes'
+   texture doubles for all shapes, 13,398,928 B to 26,797,856 B
+   on the fitted film head. Frame time UNKNOWN.
+6. WHAT IT WOULD GIVE (BY SUM in memory, film ecafd11e, F1.33's
+   peak; a check row equals his record to the digit): points of
+   the lips' box shaded over 10 degrees off the moved surface:
+   715 of 799 as the file stands, 342 with rows in all 14; at
+   the ends 175 to 115 of 182 and 149 to 116 of 165; the seven
+   points of the band 30 to 48 degrees off down to 4 to 19. The
+   blink's pair alone: 720 points to 0. Rough 0ede6f9a: 404 to
+   237 of 444.
+7. WHAT WAS TRIED BEFORE (STATED, records and commits): the first
+   builder's landed rough carried a NORMAL in all 57 shapes on
+   Dec 6 and they were dropped at 9e58ce90f by the lead's B1646
+   (2); his two later trials were not landed; my z1 and z2 (the
+   smile's pair, Dec 8 and 9) were not landed: z2 changed 22,188
+   px outside the corner's box at the hold on film against the
+   lead's bar of 0 (B4605 (4)), and the road was closed (B5546,
+   B5548, B5572 (3)).
+
+Nothing is made, tried, named, offered or laid.
