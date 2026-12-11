@@ -263,6 +263,19 @@ export interface Before {
   span?: number;
 }
 
+/** SCRATCH TRIAL (road W, B6589): the nine fields of a man's look, as `ManState` has them. */
+export interface LookBefore {
+  lookAt: string | null;
+  lookPoint: Vec3;
+  lookFromPoint: Vec3;
+  lookFromEyes: Vec3 | null;
+  lookFromShoulders: Vec3 | null;
+  lookFromStand: Vec3 | null;
+  lookSince: number;
+  lookUntil: number;
+  lookVariant: number;
+}
+
 export interface ManState {
   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
   action: string;
@@ -406,6 +419,14 @@ export interface ManState {
   lookSince: number;
   lookUntil: number;
   lookVariant: number;
+  /**
+   * SCRATCH TRIAL (road W, the lead's B6589 (3), Dec 11, 2026; not offered, not laid). The look he was in before
+   * the look he is in now: its nine fields as they stood before a line of this look was written (puppet/system.ts,
+   * `look`). Read by the table's drawer alone (draw.ts, `holdLThen`): on a tick before `lookSince` he is posed in
+   * it. One look back and no more. Null (the default of `stillMan`) or left out (a slice of the old kind): no
+   * look before is known and he is posed in the look he is in.
+   */
+  lookBefore?: LookBefore | null;
   /** The variant used last for each action, so that none comes twice running. */
   lastVariant: Record<string, number>;
   /** The tick his next idle business may start. */
@@ -1008,6 +1029,7 @@ const stillMan = (): ManState => ({
   lookSince: 0,
   lookUntil: 0,
   lookVariant: 0,
+  lookBefore: null,
   lastVariant: {},
   nextBusinessAt: 0,
   playerAt: [],
