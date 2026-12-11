@@ -21,3 +21,10 @@ FORECAST.
    RECKONED, about 0.4 px a mm across the view; less along it).
 5. Cost: 30 to 90 s a page, four pages, 2 to 6 minutes; root's low 1,400 MB or more.
 6. I say nothing of the look beyond the mm, the px and what stands in each cell.
+
+ADDED 4:26 PM MT, before any page but rough 14 has ended. The first page (rough 14, drawn from 42 ticks before the first tick, 51 draws) is
+past 4 minutes; four such pages would pass 4:45 PM. CHANGE, from the next page that starts after this is pushed: the page is stepped to 13 ticks
+before the first tick and draws 22 ticks (ages -13 to 8) in place of 51; the log's line says which ("back 13" or "back 42"). What this
+risks: a pose that hangs on what was drawn before (the mix from the action before, begun 40 ticks before the first tick) could read
+otherwise with fewer draws before it. FORECAST: it does not; rough 27 (back 13) within 1.0 mm of the unit print on all five steps, and film 14
+(back 13) within 1.0 mm of rough 14 (back 42). If either falls, the pages are drawn again from 42 back and I say so first.
