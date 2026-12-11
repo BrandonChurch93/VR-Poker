@@ -1,0 +1,7 @@
+cuff | thread steps in the band, of 25 | luma of thread steps over the tool's cuff, least to most | cloth steps in the band, median | the tool's cuff over the cloth alone | rim over the tool's cuff | rim over the cloth alone
+ours rough 1500 right, line 1 | 12 of 25 | 0.97 to 1.09 | 0.960 | 1.042 | 1.224 | 1.275
+ours rough 1500 right, line 2 | 12 of 25 | 0.99 to 1.11 | 0.960 | 1.041 | 1.250 | 1.302
+ours rough 1500 right, line 3 | 12 of 25 | 0.97 to 1.12 | 0.970 | 1.031 | 1.246 | 1.285
+ours film 1500 right, line 1 | 11 of 25 | 1.00 to 1.15 | 0.960 | 1.042 | 1.146 | 1.194
+ours film 1500 right, line 2 | 11 of 25 | 1.00 to 1.16 | 0.960 | 1.042 | 1.147 | 1.195
+ours film 1500 right, line 3 | 12 of 25 | 1.00 to 1.17 | 0.960 | 1.042 | 1.142 | 1.190

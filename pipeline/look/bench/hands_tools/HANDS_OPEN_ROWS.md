@@ -257,3 +257,11 @@ measured again for this page.
   18 mm in, thread rows left in) is lifted 0.02 more than the rough's, and the film's lip keeps its height 0.25 to
   0.6 mm nearer the edge on its outer side. Of the screen's 0.034 with no lamp, 0.017 to 0.021 stands in the
   files, in the body band and not in the lip. A read; no bar is written, no row moves.
+
+## Added 17:06 MT (no row above is taken away)
+
+- NOT MET, the tiers' gap in the rim, read over the cloth alone (thread steps out of the cuff's band) at frames
+  400, 833 and 1500: the thread holds 0.020, 0.018 and 0.001 of the mean gap; 0.060, 0.047 and 0.094 are left. Over
+  the cloth alone the rough's rim reads 1.283, 1.250, 1.287 and the film's 1.222, 1.203, 1.193; the copies' eleven
+  1.230 to 1.403. Over the tool's cuff both tiers stand outside (H1n) at all three frames. A read; no bar is
+  written, no row moves.

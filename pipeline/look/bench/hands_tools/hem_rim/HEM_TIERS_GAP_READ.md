@@ -440,3 +440,43 @@ Beside the screen (the 16:43 section, no lamp):
 
 UNKNOWN: the scale in mm a px (no camera in the dump); what the screen's median takes of the body's lift; the
 0.015 left; any frame but 833; what a tracked hand does. A read; no bar is written, no row moves, nothing built.
+
+## Added 17:06 MT: the rim over the cloth alone at frames 400, 833 and 1500 on both tiers (`parts11.mjs`, `hz.sh`, `t_rows_400.txt`, `t_rows_1500.txt`, `t_rows_weight_400.txt`, `t_rows_weight_1500.txt`; `rw3.py`, `t_rw3.txt`)
+
+Both pages as they stand, the right cuff, three lines at 400 and 1500 (fN.py's line for the frame and 4 px above
+and below it), four at 833 (hw.sh, the 15:08 section). Controls MEASURED: exit 0 and changed 0 on each of the four
+runs; the same draw twice 0 px on each (`oz_TIER_FRAME.log`). "Cloth alone" is the bar tool's band for the cuff
+(0.06 to 0.18 W in) with the thread's steps left out (rows_weight.py; its steps are printed to 0.01, so the cuff
+over the cloth alone moves in steps near 0.01).
+
+| frame | tier | rim over the cuff, by line | rim over the cloth alone, by line | cuff over the cloth alone | thread steps of 25 | thread luma at most over the cuff |
+|---|---|---|---|---|---|---|
+| 400 | rough | 1.232, 1.232, 1.244 | 1.283, 1.283, 1.282 | 1.042, 1.042, 1.031 | 12, 12, 12 | 1.11, 1.09, 1.11 |
+| 400 | film | 1.158, 1.154, 1.155 | 1.225, 1.227, 1.215 | 1.058, 1.063, 1.052 | 11, 12, 12 | 1.14, 1.15, 1.18 |
+| 833 | rough | 1.215, 1.233, 1.224, 1.215 | 1.227, 1.246, 1.274, 1.252 | 1.010, 1.010, 1.041, 1.031 | 5, 8, 9, 8 | 1.16, 1.13, 1.14, 1.18 |
+| 833 | film | 1.135, 1.177, 1.162, 1.152 | 1.194, 1.213, 1.198, 1.206 | 1.052, 1.031, 1.031, 1.047 | 10, 8, 8, 9 | 1.25, 1.25, 1.24, 1.25 |
+| 1500 | rough | 1.224, 1.250, 1.246 | 1.275, 1.302, 1.285 | 1.042, 1.041, 1.031 | 12, 12, 12 | 1.09, 1.11, 1.12 |
+| 1500 | film | 1.146, 1.147, 1.142 | 1.194, 1.195, 1.190 | 1.042, 1.042, 1.042 | 11, 11, 12 | 1.15, 1.16, 1.17 |
+
+| frame | gap over the cuff, rough less film, by line | mean | gap over the cloth alone, by line | mean | the mean gap the thread holds |
+|---|---|---|---|---|---|
+| 400 | 0.074, 0.078, 0.089 | 0.080 | 0.058, 0.056, 0.067 | 0.060 | 0.020 |
+| 833 | 0.080, 0.056, 0.062, 0.063 | 0.065 | 0.033, 0.033, 0.076, 0.046 | 0.047 | 0.018 |
+| 1500 | 0.078, 0.103, 0.104 | 0.095 | 0.081, 0.107, 0.095 | 0.094 | 0.001 |
+
+What is MEASURED here:
+
+- The thread holds 0.020, 0.018 and 0.001 of the tiers' mean gap at frames 400, 833 and 1500. With the thread out
+  of the number the gap is still 0.060, 0.047 and 0.094. The thread is not the holder.
+- The 0.017 to 0.021 read by file (the 16:50 section) agrees with frames 400 and 833 and not with 1500, where the
+  film's cuff stands 1.042 of the cloth alone on every line, as the rough's does.
+- Over the cloth alone the rough's rim reads 1.283, 1.250 and 1.287 (means) and the film's 1.222, 1.203 and
+  1.193. The copies' eleven read 1.230 to 1.403 that way (the 15:08 section). The film stands under the copies'
+  least at all three frames; the rough's means stand inside the copies' range at all three (by line its least is 1.227, at 833).
+- The bar (H1n) is written over the tool's cuff, not over the cloth alone. No bar is called MET on this read;
+  over the tool's cuff both tiers stand outside (H1n) at all three frames (1.135 to 1.250 against 1.279).
+- The film's thread reads brighter than the rough's at its most on every line: 1.14 to 1.25 of the cuff against
+  1.09 to 1.18.
+
+UNKNOWN: what holds the 0.047 to 0.094 left; what a tracked hand does. A read; no bar is written, no row moves,
+nothing is built.

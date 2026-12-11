@@ -1,0 +1,11 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+   set {"left_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1},"right_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1}}
+drawn: as_it_stands 23:56:13
+   after the draw {"left_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1},"right_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1}}
+   set {"left_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1},"right_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1}}
+drawn: after_all_back 23:59:08
+   after the draw {"left_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1},"right_denim_cuff":{"mat":"hand_denim","color":"#ffffff","emissive":"#000000","emissivePic":false,"emI":1,"map":true,"sheen":1,"shine":0.4399999976158142,"bend":0.949999988079071,"ao":1}}
+exit 0 changed 0
+2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: 

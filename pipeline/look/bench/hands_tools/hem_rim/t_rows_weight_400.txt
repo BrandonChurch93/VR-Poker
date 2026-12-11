@@ -1,0 +1,7 @@
+cuff | thread steps in the band, of 25 | luma of thread steps over the tool's cuff, least to most | cloth steps in the band, median | the tool's cuff over the cloth alone | rim over the tool's cuff | rim over the cloth alone
+ours rough 400 right, line 1 | 12 of 25 | 0.98 to 1.11 | 0.960 | 1.042 | 1.232 | 1.283
+ours rough 400 right, line 2 | 12 of 25 | 0.97 to 1.09 | 0.960 | 1.042 | 1.232 | 1.283
+ours rough 400 right, line 3 | 12 of 25 | 0.97 to 1.11 | 0.970 | 1.031 | 1.244 | 1.282
+ours film 400 right, line 1 | 11 of 25 | 1.01 to 1.14 | 0.946 | 1.058 | 1.158 | 1.225
+ours film 400 right, line 2 | 12 of 25 | 0.99 to 1.15 | 0.941 | 1.063 | 1.154 | 1.227
+ours film 400 right, line 3 | 12 of 25 | 1.01 to 1.18 | 0.950 | 1.052 | 1.155 | 1.215
