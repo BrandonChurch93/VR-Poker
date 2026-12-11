@@ -6652,3 +6652,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Cleared in the ruled order, each after a print and with 0 processes holding a file: /tmp/tsx-2000 (1,863 files, 67,856 KB); 41 folders of vite's ssr text left by my own ended test runs of Dec 7 to 9 (4,254 files, 229,052 KB); /tmp/wt/bis by git worktree remove, no force (9,775 files, 499,199 KB). Free disk 1,159 MB before, 1,939 MB after (df). Folders left because I could not tell they were mine: 0. Nothing else cleared. Print: whole_game_join_tools/disk_cleared_b6222.print.txt, beside disk_room_b6213.print.txt.
 - B6226: tests/faces.sal-smile-teeth-band.test.ts (browser list, 1 row) is NOT on the list of 33. STATED red by the first mouth's builder on the tip (0.0558 against 0.071, Sal rough). The third reader's three browser wholes of the tip each read 9 failed, the named nine (STATED), so green there three times by his count. No reading of mine on this hash yet. Why it differs: UNKNOWN. Mailed at once, (1814).
 - Held. Count 33 against 36, not changed by me: the lead rules on the new row.
+
+### B6226: the teeth-band row read alone once on my machine (clock read 6:43:35 AM MT, Dec 11; disk 1,934 MB free)
+- MEASURED on 0743e0b4, dist of that commit with 0 changes, 1 file alone: 1 of 1 passed, 110.03 s; rough ratio 0.0791, film 0.0753 against 0.071; shares 0.3631 and 0.3211 against 0.275.
+- STATED by the first mouth's builder through the lead: rough 0.0558. Why the two differ: UNKNOWN. Print: whole_game_join_tools/teeth_band_alone_b6226.0743e0b4.print.txt.
+- Held. Count 33 against 36, not changed by me.

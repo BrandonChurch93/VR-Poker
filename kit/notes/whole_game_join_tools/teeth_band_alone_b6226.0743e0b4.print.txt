@@ -1,0 +1,14 @@
+tests/faces.sal-smile-teeth-band.test.ts, ONE READING ALONE ON MY MACHINE, FOR B6226 (written after my clock read of 6:43:35 AM MT, Dec 11; disk 1,934 MB free after, 1,938 MB before, MEASURED)
+Hash: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, git status --short 0 lines before, 0 lines after (dist.stamp.json is untracked and ignored by status; it is kept out of every commit).
+Dist: built from that commit with no changes (dist.stamp.json: commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, changes "", made Dec 10, 2026, 9:46 PM MT). Not built again.
+Command: npx vitest run --project browser tests/faces.sal-smile-teeth-band.test.ts --reporter=default --reporter=json --outputFile=/tmp/b6226_teeth.json
+Before it: 0 vitest processes, 0 chrome processes. Begun 6:41:36 AM, ended 6:43:29 AM, exit 0.
+RESULT, MEASURED: 1 file, 1 row, 1 passed, 0 failed, 110.03 s.
+The row's own print:
+ MEASURED B3212 (3) Sal rough smile: upperTeeth=12.02 px, pupilDist=152 px, ratio=0.0791 (>=0.071), teethShare=0.3631 (>=0.275)
+ MEASURED B3212 (3) Sal film smile: upperTeeth=11.44 px, pupilDist=152 px, ratio=0.0753 (>=0.071), teethShare=0.3211 (>=0.275)
+BESIDE IT:
+ STATED by the lead in B6226, from the first mouth's builder: red on the tip, 1 of 1, Sal rough, 0.0558 against 0.071.
+ STATED by the third reader: his three browser wholes of this hash each 83 files, 347 rows, 9 failed, the named nine, 0 skipped; so this row green three times by his count; its number there not printed to me.
+ The row is not on the list of 33.
+WHAT DIFFERS: on my machine the rough ratio is 0.0791, on his 0.0558; at 152 px between the pupils that is 12.02 px of teeth against about 8.5 px (the 8.5 is my sum from his ratio, not a reading). WHY: UNKNOWN. What tree, what dist and what rough head his reading stood on I do not know. One reading of mine is a count of one, not a cause.
