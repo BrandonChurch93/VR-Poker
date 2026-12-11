@@ -1,0 +1,5 @@
+a3, words and forecast before the read. Written 2:53:04 AM MT Dec 11, 2026 (clock read). B6127 (5)(a), paper and files alone: python3 -B a3.py. No draw, no make.
+WHY: a2.out (b6127/) reads the opening outward of the row's ends by files at 13.0 and 14.5 px on bcbbbe7c's film and 16.0 and 17.0 px on the tip's, with the
+  outline's ends at page x 774 and 905 on both. So the tip's mouth is wider because the first px that is skin stands further out, not because its row is narrower.
+WHAT IS READ: the skin points of the head's draw on the two films, posed and put to page px as the page does, near each end of the row: are they the same points.
+FORECAST, a guess: they are not the same points. Under 0.05 px apart: fewer than 1 in 10 at each end. The middle of the distances 0.5 to 3 px.
