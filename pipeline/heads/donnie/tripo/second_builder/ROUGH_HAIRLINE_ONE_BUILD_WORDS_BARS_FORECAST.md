@@ -1096,3 +1096,4 @@ HELD: new by value: the 19 of chain 8, no other (0 now and not forecast). Red th
   picture-right lower lid's roll (B2957 (3)) 1 red; the iris ring by the light's reader (B1721) 1 passed; the iris ring parted
   (B1844 (3)) 1 passed; the lids' edge across the ball at the held look (B1787 (3) (b)) 1 passed. My sums: 17 red, 11 passed.
 | 1281, 5 film, the eyes' stills (10:13 to 10:49 AM; a later line of the table CHAIN BY CHAIN) | 2,160 s (forecast about 2,120 s) | 161 | 178 | 23 | 18 by cut names (chain 8's) | NECK STEP LEFT OUT; stills alone, 40 in e; 48 step lines exit 0, none other; the count does not move |
+| 1282, 6 nose film rough (10:49 AM; a later line of the table CHAIN BY CHAIN) | 9 s with the rows' read (the step 3 s) | 163 | 178 | 21 | 18 by cut names (chain 8's) | NECK STEP LEFT OUT; the step exit 0 |
