@@ -24,6 +24,11 @@ Words and kept files alone; nothing made, nothing drawn. MEASURED and STATED nam
      CLOSED ON PAPER by B6089 (2), 1:06:09 AM MT Dec 11: no make. A reckoning, not a measure: no step from 1.00 to 1.30 reckons it met; row 13 reckons red from 1.16. NOT MET by name.
    Rough 5, 8, 11: THE MODEL'S, STATED from mails 258, 259. Barred: B5640, B5393. Rough 7, the row's light: lights.ts by B5952 (2), MEASURED light by light.
    Film 1, 33 px: THE HEAD'S, STATED by the log (all skin). Film 5, 9, 12: THE MODEL'S. Barred: B5640, B5393.
+     PUT RIGHT 2:25:55 AM MT Dec 11 (b6109/c99.out; the base's kept log): not all 33 are shown to be the head's. The base's log: 7 of the 33 inside the outline's own
+     column runs. The draw c99 on the trial film: such px are the row's end columns that hold no lit px (page x 774, 5 px; page x 899, 16 px), and the parts' rule
+     calls a px that a tooth shares "skin". So 26 px above the outline: the head's, STATED by the log. 7 px inside the outline's runs: UNKNOWN between my fit's
+     row ends and the lamps; which columns hold them on the base: UNKNOWN. Line 3b: the read by files is held (b5952/slitin4.out); which file a mend would touch
+     stays UNKNOWN.
    Film 7: UNKNOWN between my fit (teethLift, teethTopShade), the head's lip and lights.ts. wt1 read it met by 0.048 of 0.05; barred: "no second k is opened" (B5982).
    Film 8: THE HEAD'S colour picture and lights.ts, MEASURED (lipfall.out): my fit none.
    Film 13: MINE (upperRowWideIn.film is the whole of the widening), MEASURED. Barred: B5393. Reckoned: met at his left 1.07, and row 12's right end then turns red.

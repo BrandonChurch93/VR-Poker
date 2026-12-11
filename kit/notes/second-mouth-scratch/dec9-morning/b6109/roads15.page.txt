@@ -8,8 +8,9 @@ Every forecast below is a reckoning or a guess and is said so. No line is called
  2 Film hold pits, 38 | 27. ROAD: none. No road of mine reckons B1, B2, B3 and F9 met. BARRED: ps1 closed by name; B5368; B5194.
  3 Far dots, film; at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw.
    3a the near class. ROAD: none open. The one knob is edgeBack.film. BARRED: B5194; B6079 (2), the rim moves V1 to V4 closed on paper.
-   3b the slit 22. ROAD: paper only, one read by files: the gap's width at rest at the 22 places on the head's file before my fit and after it. It would turn the
-      UNKNOWN (mine or the head's) to MEASURED. FORECAST against the bar: none, it meets nothing. COST: one read, no draw, no make. Not barred by a ruling I know.
+   3b the slit 22. ROAD: none. PUT RIGHT 2:25:55 AM MT Dec 11: I first wrote here a read by files of the gap at rest before and after my fit. I hold that read already
+      (b5952/slitin4.out; list line 3b): the gap stands in both of the head's own files before any fit, wider than after it, and the fitted count moves with neither
+      the head's file nor my two film knobs. Which file a mend would touch stays UNKNOWN. My slip: I offered a road I had walked. BARRED: B5684.
    3c clause (b), 9 and 2. ROAD: none of mine; the head's (jawOpen's step). BARRED: B5684.
  4 Far dots, rough; dots 6, 1, 4, 2. ROAD: none of mine. BARRED: B6025 "No make on the dots." A graphics card's draw is yours.
  5 The notch, 19 against 18. ROAD: none. BARRED: closed by name; B5368.
@@ -22,7 +23,11 @@ Every forecast below is a reckoning or a guess and is said so. No line is called
    Rough 2, 5, 8, 9, 11: the model's. ROAD: none of mine. BARRED: B5640; B5393. Rough 7: lights.ts. BARRED: B5287.
    Film 13: two draws, 1.07 and 1.11. ROAD: none. By the two draws no value of the one knob meets the width and keeps row 12's right end. BARRED: B6100 (2).
    Film 7. ROAD: none while my reckoner has no light: the table's one reading (wt1) is "met by 0.048 of 0.05", at a bar's edge by B6015. BARRED: B5982.
-   Film 1, 5, 8, 9, 12: the head's or the model's. ROAD: none of mine. BARRED: B5684; B5640; B5393.
+   Film 1, 33 px. ROAD: none. PUT RIGHT 2:25:55 AM MT Dec 11: the table calls all 33 the head's by the log's word "skin". The base's kept log says 7 of the 33 lie inside the
+      outline's own column runs, and the draw c99 shows on the trial that such px are the row's end columns that hold no lit px (5 px at page x 774, the end my
+      trial did not move). So 26 px stand above the outline (the head's, STATED by the log) and 7 px stand inside the outline's runs: whose those 7 are is UNKNOWN
+      between where my fit ends the row and the lamps; which columns hold them on the base is UNKNOWN too. BARRED: B5393 (the ends); B5287 (the lamps); B5684.
+   Film 5, 8, 9, 12: the head's or the model's. ROAD: none of mine. BARRED: B5684; B5640; B5393.
  8 Mouth-inside film, 0.63 on the tip against the bar 0.58; 0.55 on bcbbbe7c. ROAD: the carrying, yours to rule on b6100/carry.page.txt with the tip's 16 rows of
    B6109 (4) beside it. FORECAST against the bar: 0.55, room 0.03, MEASURED on bcbbbe7c and no reckoning. COST: every row the carrying turns red, on that page
    (scene.men.holds' lips row; ui.portraits 1; join.portraits 2, a guess; the bytes rows UNKNOWN). I make nothing for it.
@@ -35,5 +40,5 @@ Every forecast below is a reckoning or a guess and is said so. No line is called
 14 scene.men.holds, ui.portraits, join.portraits, men.headdrawn's head.json. ROAD: none of mine; the men's builder's. BARRED: B2446 (4); not my files.
 15 piece_before_skin.py's fault. ROAD: none further. By B6100 (4) the mended count is the count of my prints with the old count beside it; it changes no standing test.
 
-THE SUM. Roads I would take next: one, line 3b, a read by files that meets no bar. One is yours: line 8, the carrying. Every other line: none.
+THE SUM, put right 2:25:55 AM MT Dec 11. Roads of mine I would take next: none. One is yours: line 8, the carrying. Every other line: none.
 No make is asked on this page. No line is taken off the list.
