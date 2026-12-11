@@ -7503,3 +7503,34 @@ FORECASTS, each with its ground.
 - E3. The ground the table names under the die is the felt on all seven ticks. Ground: place 11 lies at x 0.29, z 0.09 m and the die goes 47.6 mm. Medium.
 
 A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
+
+## 172. As found: the pushed die sleeps 42.0 mm over the felt and nothing meets its outline by the table's rounds (4:49 PM MT)
+
+AS FOUND. Words and forecasts stood pushed first (section 171, b4c39feb). MEASURED: `npx tsx /tmp/fg/lv/cfg/die171.mts` on 1c6baf8b checked out detached, once, read only: exit 0, 2 s, error stream 0 bytes, 11 lines (print /tmp/fg/lv/die171.base.txt); `git status --short` empty after; disk 5,735 MB before; 0 other processes.
+
+FELL, first.
+- E1 FELL: on the last tick no other thing on the table meets the die's outline seen from above by radiusOf, and none has its top within 1 mm of the die's underside; yet the die's underside lies 42.0 mm over the felt. The same count, 0, on ticks 34 to 38.
+- E2 has nothing to be said of: no thing was found.
+MET: E0 (the control, 7 of 7 ticks), E3 (the table names the felt under the die on all seven ticks).
+
+THE PRINT, whole:
+
+```
+D the start: the dice at place 11 set, the right hand, seed 1; the die asked for bought.1 at x 0.293, z 0.102 m, its middle 8.0 mm over the felt; the other die bought.1.2 24.0 mm flat from it, its middle 8.0 mm over the felt
+E the die asked for bought.1: radiusOf 8.0 mm, halfOf 8.0 mm; at the asking its underside 0.0 mm over the felt; the ground the table names under it: felt
+E tick 33: the die up 0.0 mm, its underside 0.0 mm over the felt; the ground the table names under it: felt, 0.0 mm over the felt; other things whose outline from above meets the die's: 0
+E tick 34: the die up 12.0 mm, its underside 12.0 mm over the felt; the ground the table names under it: felt, 0.0 mm over the felt; other things whose outline from above meets the die's: 0
+E tick 35: the die up 18.0 mm, its underside 18.0 mm over the felt; the ground the table names under it: felt, 0.0 mm over the felt; other things whose outline from above meets the die's: 0
+E tick 36: the die up 42.0 mm, its underside 42.0 mm over the felt; the ground the table names under it: felt, 0.0 mm over the felt; other things whose outline from above meets the die's: 0
+E tick 37: the die up 42.0 mm, its underside 42.0 mm over the felt; the ground the table names under it: felt, 0.0 mm over the felt; other things whose outline from above meets the die's: 0
+E tick 38: the die up 42.0 mm, its underside 42.0 mm over the felt; the ground the table names under it: felt, 0.0 mm over the felt; other things whose outline from above meets the die's: 0
+E tick 180: the die up 42.0 mm, its underside 42.0 mm over the felt; the ground the table names under it: felt, 0.0 mm over the felt; other things whose outline from above meets the die's: 0
+E on the last tick, things whose top lies within 1 mm of the die's underside and whose outline meets the die's: none
+CTRL: THE CONTROL MET: the die's height equal to die169's print on 7 of 7 ticks
+```
+
+A SECOND LINE ON MY LIST, by name, found, not mended: "a pushed die asleep 42.0 mm over the felt with nothing under it by the table's rounds" (1 start of the 10 at the dice's 11, the right hand; the order's other die likewise 42.0 mm up, section 170). It replaces section 168's name for the same thing.
+
+WHAT I DO NOT SAY. That the die sleeps in the air. radiusOf is the table's round for a thing as it stands; a thing lying tipped reaches farther, and the whiskey bottle lies tipped in this start (place66's print: pushed 393.5 mm, tipped). And by file (things.ts at 1c6baf8b, read by `git show`, lines 389 to 446) the table has a rule of its own, "flat things lie on flat things" (footprintHolds, pileAt), which my round test does not ask. WHAT HOLDS THE DIE UP IS NOT READ (section 173 opens it).
+
+No mend; no place named; neither owner mailed.
