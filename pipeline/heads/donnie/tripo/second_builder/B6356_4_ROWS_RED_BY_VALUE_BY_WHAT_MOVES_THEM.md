@@ -615,3 +615,31 @@ files are not mine to mend.
 The mouth's piece's 14 rows: not read past their names and the
 first lines of their notes; 7 of the 14 name "the mouth's piece" in
 the row's own name. Their group is left as first held.
+
+### Red rows whose twin on the other tier passes (11:57 AM MT)
+
+MEASURED by `red_rows_whose_other_tier_passes.py` (committed at
+efbdac95b before its run; record
+`b6356/red_rows_whose_other_tier_passes_standing_folder.json`) on
+the standing folder's rows record (169 red by value). It counts
+names. A twin is the same row's name with the word rough and the
+word film changed one for the other. A passing twin says the bar is
+reached on the other tier's file; it does not say the red tier can
+reach it. The groups are the table's first holding.
+
+| Group | Rough red, film passes | Film red, rough passes | Red on both tiers | No twin |
+| --- | --- | --- | --- | --- |
+| The head's shape (99) | 9 | 8 | 68 | 14 |
+| The paint (19) | 3 | 0 | 10 | 6 |
+| The lamps and the grade (13) | 3 | 2 | 6 | 2 |
+| The mouth's piece (14) | 0 | 2 | 6 | 6 |
+| The page (24) | 20 | 0 | 4 | 0 |
+| All (169) | 35 | 12 | 94 | 28 |
+
+In the head's shape 68 of the 99 are red on both tiers. The kinds
+of the shape where one tier passes: the rough's lids at the laugh's
+peak 4 (film passes), film's eyes at the copy's size 3 (rough
+passes), film's upper lids at the look down 2, and one row each of
+nine other kinds. The page's 20 are the body's one draw on rough
+(above): the bar's reach, not the head. Of the lower lids' 22, two
+have a passing twin (one each way); 20 are red on both tiers.

@@ -1,0 +1,287 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/red_rows_whose_other_tier_passes.py",
+ "rows": "rhf6/unit_by_value/standing_folder.rows.json",
+ "rowsSha256": "47c9d928c57716086628f7976804314a7e0f14985a6b702fcdebbc2f72c4ce57",
+ "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "says": "names counted; a passing twin says the bar is reached on the other tier's file, not that the red tier can reach it",
+ "byKind": {
+  "chin at a spoken frame: at line A6.79's frame 171": {
+   "group": "the page",
+   "film red, twin red by value": 2,
+   "rough red, twin passes": 4,
+   "rough red, twin red by value": 2
+  },
+  "chin at his laugh's peak from the seat, by reader ty8": {
+   "group": "the head's shape",
+   "film red, twin red by value": 4,
+   "rough red, twin red by value": 4
+  },
+  "chin at the spoken frame with the jaw open widest": {
+   "group": "the page",
+   "rough red, twin passes": 2
+  },
+  "chin on the page: the body is drawn before no px": {
+   "group": "the page",
+   "rough red, twin passes": 14
+  },
+  "eyes at rest: the dark part of each eye is one whole piece": {
+   "group": "the lamps and the grade",
+   "film red, twin red by value": 1,
+   "film red, twin passes": 2,
+   "rough red, twin red by value": 1
+  },
+  "eyes at the copy's size: each eye's dark part": {
+   "group": "the head's shape",
+   "film red, twin red by value": 1,
+   "rough red, twin red by value": 1
+  },
+  "eyes at the copy's size: the dark middle and the ring": {
+   "group": "the head's shape",
+   "film red, twin passes": 3
+  },
+  "eyes at the laugh, 13.3 from the seat": {
+   "group": "the head's shape",
+   "film red, twin red by value": 1,
+   "rough red, twin red by value": 1
+  },
+  "eyes at the laugh: the dark's share of the opening": {
+   "group": "the head's shape",
+   "film red, twin red by value": 2,
+   "rough red, twin red by value": 2
+  },
+  "eyes' discs: F3's hue": {
+   "group": "the paint",
+   "rough red, twin passes": 2
+  },
+  "eyes' forwards, on the file": {
+   "group": "the head's shape",
+   "film red, twin red by value": 2,
+   "rough red, twin red by value": 2
+  },
+  "eyes: held on the player": {
+   "group": "the head's shape",
+   "film red, twin red by value": 1,
+   "rough red, twin red by value": 1
+  },
+  "fold under the lower lip does not turn over": {
+   "group": "the head's shape",
+   "film red, twin passes": 1,
+   "film red, twin red by value": 1,
+   "rough red, twin red by value": 1
+  },
+  "laugh on the page: no band under Lum 40": {
+   "group": "the mouth's piece",
+   "no twin": 1
+  },
+  "laugh on the page: no dark line under Lum 40": {
+   "group": "the mouth's piece",
+   "film red, twin red by value": 1,
+   "rough red, twin red by value": 1
+  },
+  "laugh on the page: no lit px": {
+   "group": "the head's shape",
+   "no twin": 1
+  },
+  "laugh on the page: no pale px of the head file": {
+   "group": "the head's shape",
+   "no twin": 1
+  },
+  "laugh on the page: none of the head file's own": {
+   "group": "the head's shape",
+   "film red, twin red by value": 1,
+   "rough red, twin red by value": 1
+  },
+  "left mouth corner at the widest speech": {
+   "group": "the head's shape",
+   "no twin": 1
+  },
+  "lids at his laugh's peak from the seat": {
+   "group": "the head's shape",
+   "no twin": 4,
+   "rough red, twin passes": 4
+  },
+  "lids from the seat at 26.3 degrees upright": {
+   "group": "the head's shape",
+   "no twin": 2,
+   "rough red, twin passes": 1
+  },
+  "lids on the page: no counted px": {
+   "group": "the head's shape",
+   "no twin": 1
+  },
+  "lips' skin beside the mouth corners": {
+   "group": "the head's shape",
+   "no twin": 2,
+   "film red, twin red by value": 1,
+   "rough red, twin passes": 1,
+   "rough red, twin red by value": 1
+  },
+  "lower lids' edge on the file with each ball at the ends of the looks": {
+   "group": "the head's shape",
+   "film red, twin red by value": 10,
+   "film red, twin passes": 1,
+   "rough red, twin red by value": 10,
+   "rough red, twin passes": 1
+  },
+  "lower lip is redder": {
+   "group": "the paint",
+   "film red, twin red by value": 2,
+   "rough red, twin red by value": 2
+  },
+  "lower lip's left corner at the hold": {
+   "group": "the mouth's piece",
+   "no twin": 2
+  },
+  "lower lip's top rim": {
+   "group": "the paint",
+   "film red, twin red by value": 1,
+   "rough red, twin red by value": 1
+  },
+  "mouth corners at the laugh's hold show no dark px of the mouth's piece": {
+   "group": "the mouth's piece",
+   "film red, twin red by value": 2,
+   "film red, twin passes": 2,
+   "rough red, twin red by value": 2
+  },
+  "mouth corners at the page's closed smile show no dark px of the mouth's piece": {
+   "group": "the mouth's piece",
+   "no twin": 1
+  },
+  "mouth corners on the page: no row of the head file": {
+   "group": "the head's shape",
+   "film red, twin red by value": 2,
+   "rough red, twin red by value": 2
+  },
+  "mouth pocket does not come out": {
+   "group": "the head's shape",
+   "film red, twin passes": 1
+  },
+  "mustache's colour": {
+   "group": "the paint",
+   "film red, twin red by value": 2,
+   "rough red, twin red by value": 2
+  },
+  "mustache's ends and thickness": {
+   "group": "the paint",
+   "rough red, twin passes": 1
+  },
+  "open mouth on the page: no black piece": {
+   "group": "the head's shape",
+   "rough red, twin passes": 1
+  },
+  "open mouth on the page: no skin is drawn inside": {
+   "group": "the head's shape",
+   "film red, twin red by value": 2,
+   "rough red, twin red by value": 2
+  },
+  "pale rim at the hair's front edge, bar by bar": {
+   "group": "the paint",
+   "no twin": 3
+  },
+  "pale rim on the skin at the hair's front edge before the ear, by the light alone": {
+   "group": "the lamps and the grade",
+   "no twin": 1
+  },
+  "picture-right mouth corner at the carried hold": {
+   "group": "the head's shape",
+   "rough red, twin passes": 1
+  },
+  "rough head on the join at the laugh's peak: no px of the dark line above the tooth tops": {
+   "group": "the mouth's piece",
+   "no twin": 2
+  },
+  "round black middle on the page": {
+   "group": "the lamps and the grade",
+   "rough red, twin passes": 1
+  },
+  "shade under the temple end": {
+   "group": "the lamps and the grade",
+   "no twin": 1
+  },
+  "skin beside the hair's front edge before the ear: the wedge and the dash": {
+   "group": "the paint",
+   "no twin": 3
+  },
+  "skin is shaded by the moved surface's normal": {
+   "group": "the head's shape",
+   "film red, twin red by value": 2,
+   "rough red, twin red by value": 2
+  },
+  "skin under the lower lip does not turn over": {
+   "group": "the head's shape",
+   "film red, twin red by value": 2,
+   "rough red, twin red by value": 2
+  },
+  "upper lids at the look down": {
+   "group": "the head's shape",
+   "film red, twin passes": 2
+  },
+  "upper lip in the spoken frame": {
+   "group": "the head's shape",
+   "film red, twin red by value": 1,
+   "rough red, twin red by value": 1
+  },
+  "upper lip is lit at the mouth's middle": {
+   "group": "the lamps and the grade",
+   "film red, twin red by value": 1,
+   "rough red, twin red by value": 1,
+   "rough red, twin passes": 1
+  },
+  "upper lip is lit beside the mouth's middle": {
+   "group": "the lamps and the grade",
+   "film red, twin red by value": 1,
+   "rough red, twin red by value": 1,
+   "rough red, twin passes": 1
+  },
+  "upper lip keeps its height": {
+   "group": "the head's shape",
+   "film red, twin red by value": 1,
+   "rough red, twin red by value": 1
+  },
+  "upper lip's point under the mustache": {
+   "group": "the head's shape",
+   "no twin": 2
+  }
+ },
+ "sums": {
+  "film red, twin red by value": 47,
+  "rough red, twin passes": 35,
+  "rough red, twin red by value": 47,
+  "film red, twin passes": 12,
+  "no twin": 28
+ },
+ "byGroup": {
+  "the page": {
+   "film red, twin red by value": 2,
+   "rough red, twin passes": 20,
+   "rough red, twin red by value": 2
+  },
+  "the head's shape": {
+   "film red, twin red by value": 34,
+   "rough red, twin red by value": 34,
+   "film red, twin passes": 8,
+   "no twin": 14,
+   "rough red, twin passes": 9
+  },
+  "the lamps and the grade": {
+   "film red, twin red by value": 3,
+   "film red, twin passes": 2,
+   "rough red, twin red by value": 3,
+   "no twin": 2,
+   "rough red, twin passes": 3
+  },
+  "the paint": {
+   "rough red, twin passes": 3,
+   "film red, twin red by value": 5,
+   "rough red, twin red by value": 5,
+   "no twin": 6
+  },
+  "the mouth's piece": {
+   "no twin": 6,
+   "film red, twin red by value": 3,
+   "rough red, twin red by value": 3,
+   "film red, twin passes": 2
+  }
+ }
+}
