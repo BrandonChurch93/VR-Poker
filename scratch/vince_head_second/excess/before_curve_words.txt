@@ -1,0 +1,24 @@
+before_curve_words.txt -- THE WORDS OF THE READ before_curve_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS AND BEFORE ANY NUMBER OF IT IS READ.
+By /root/vince_head_second, named to the lead in Report 284 as the read done while waiting on nothing. It follows addendum X (the sum of B6014 (2)),
+whose word 2 left UNKNOWN why a px taken back through the page's colour step and tone curve stands 8.5 to 9.2 under its own unlit q. The numbers of
+addendum X were read before these words. A read by files and kept stills alone: no make, no draw, no build, no test; it writes prints alone; it
+rules nothing, moves no bar, calls no row met; no file of the tree is changed.
+
+TAKES IN: what page_steps_read.py takes in and makes (its own lines, taken from its file at run time, from its imports to the line before its part
+  (b)): the kept lit still of the placed pair at the join's C rest (close or seat, rough or film), each px of the columns' rows taken back through the
+  colour step and the tone curve to linear numbers X; the unlit drawn colour of the same px made linear, a; the three sets OVER, UNDER, BEHIND.
+GIVES OUT, for each set, by the lit still's Lum in steps of 10 (every step that holds a px), the middle over the step's px of:
+  (1) THE RATIO X / a, channel by channel (R, G, B), and of its G over its R and its B over its R. If a px were its unlit colour times one light,
+      this ratio would be that light's colour. Beside them, printed once: white (1, 1) and the lamp's "#ffe6c2" made linear (its G/R and B/R).
+  (2) A FIT IN TWO PARTS, for a white light: X = k a + s (1, 1, 1), k and s by least squares on the three channels of each px: the middle of k, of
+      s, of s as a share of X's Lum, and of what is left over (the root of the mean square of the three leftovers) as a share of X's Lum. And the
+      same with the lamp's colour W in place of white: X = k a W + s W.
+  One line a set with the same middles over all its px. q and Lum as before. No line is cut.
+WHAT WOULD COUNT AS EXPLAINING (written before any number; no bar of the table, and it moves none), set OVER, the steps of 20 px or more:
+  F1: if in every such step both G/R and B/R of the ratio stand within 0.05 of white's (1, 1), or both within 0.05 of the lamp's, the px before the
+      curve READS AS ITS UNLIT COLOUR TIMES THAT LIGHT; then the 8.5 to 9.2 is not explained by this read and stays UNKNOWN.
+  F2: if not F1, and for one of the two lights the leftover's middle is under 0.02 of X's Lum in every such step, the px READS AS ITS UNLIT COLOUR
+      TIMES THAT LIGHT PLUS A PART OF THE LIGHT'S OWN COLOUR that does not take the skin's colour; its share s of X's Lum is printed by step. What
+      that part is in the page (a shine, a light from the room, or other) this read does not say: UNKNOWN.
+  Neither: said so; UNKNOWN.
+  A fit that fits is no proof of what the page does: it says only that the numbers can be written so. No word is said on how a still reads to the eye.
