@@ -25,3 +25,10 @@ c4 the seat 0.20 m right; c5 the seat 0.20 m left; c8 the draws' eye close at we
 - Forecast: F1 to F5 MET. c8: 2,700 to 2,900 px. (F6): NOT MET, 0.5: I forecast 0 to 3 px that differ in each of c1 to c5, one or more in
   one or two of the four seat cells, as on rough; 0 px pass the count rule in c1 to c5. A cell with over 3 px that differ, or a px that passes
   the rule at weight 0, is a red I do not forecast: stop and mail. The draw's time: 700 to 900 s (b6320's film page: 811 s for 12 stills).
+
+## Added 11:00 AM MT on B6349 (3), before any tool of these reads has run: the lamp's box, named
+The box x 494 to 589, y 186 to 203 of the seat's stills (70 degrees) holds the green shade of the lamp over the table (STATED; b6338/RESULT_b6338.md).
+It is not the mouth. No px of it is counted as the lower row's: the count rule takes a px only where it is green in the painted still and not in the
+plain one, and the shade is green in both. read_b6338f.py prints the box of the px that differ in each cell and how many lie in the mouth's crop
+(seat: x 500 to 580, y 520 to 556; close: x 400 to 660, y 480 to 600); a px that differs outside the mouth's crop is named apart in the result
+and is not read as the mouth's.
