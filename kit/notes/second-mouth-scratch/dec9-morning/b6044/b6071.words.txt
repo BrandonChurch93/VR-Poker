@@ -1,0 +1,13 @@
+b6071, words before the runs. The second mouth's builder, Dec 10, 2026. B6071 (6), by files, no make, no draw, no bar, no rule of a count changed.
+(a) two41.py: the two prints of B6071 (4) from the sliver outs already pushed (paper41.py sliver: the two ends' boxes x 430..475 and 690..725, y 345..385, 16 places a px, by FRONTS
+    ALONE, near = a piece's face nearest with a skin's face behind it within 50 mm, by my own line): AT LEAST = px whose middle is near or 4 or more of 16 places are; AT MOST = px
+    whose middle is near or 1 or more of 16 places are. On the base, on A20 and on the copy (the head's trial as fitted in /tmp, a read of a trial on which nothing is built), ticks 71
+    and 100. The control beside them: on the base's kept draw the draw lists 0 of 1388, 1 of 1125, 1 of 1495 and 2 of 1236 of the px that hold 0 of 16. A bar is read by a draw alone.
+(b) table41.py: a PLAN ON PAPER, nothing made. On the copy's pose at ticks 71 and 100, for the fan points the left-over pieces hang on (12200, 12201, 12202 at the frame's left;
+    12224 at the right), alone and together: the point is moved AT REST in the head's frame along a named direction (back = the head's -z, which lies within 7 degrees of straight
+    away from the far eye; inward, outward, up, down; back with inward, back with up, back with down), in steps of 1 mm to 12 mm and then of 0.25 mm; at each step the two prints
+    of (a) in a box round that end (left x 438..470, y 350..380; right x 695..722, y 350..378; the same near rule). Printed: the least move that gives AT MOST 0 at both ticks, the
+    least that gives 0 by middles at both ticks, or what is left at 12 mm. The directions are the eight named, not every direction. A move at rest shows in every pose; a move
+    carried by a shape of weight w needs 1/w of it.
+(c) after (b): which of my rows at rest, the smile, the laugh and the widest speech shape each move would touch, by files, with a forecast for each.
+FORECAST: I do not know the mm. I guess back is the least or near it, under 6 mm, and that 12200 alone or 12202 alone leaves px.
