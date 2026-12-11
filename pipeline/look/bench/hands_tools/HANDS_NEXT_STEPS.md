@@ -51,3 +51,16 @@ outside its bar or the copies' range. No one has looked; it is not a read of wha
 ## What is begun without waiting
 Line 3 is the top line with a step that needs no draw (lines 1 and 2 have none without the lead's word). Its forecast
 stands in the table and is pushed with this page before the files are read. Then line 4, forecast first.
+
+## Line 3, read BY FILE, 05:57 MT (no test run, no file edited, nothing drawn; forecast pushed 5:55 at 38f2eb49)
+- pipeline/blender/hands/build_hands.py lines 728 to 733, 745 to 746, 762: a stitch is thread over 0.80 of its length
+  (STITCH_ON); in the 0.20 between two stitches the thread's mask is 0, and the needle's trough is laid times
+  (1 - band), which is 0 on the row's own line. So in the gap, on the row's line, the script lays the cloth's own
+  colour and height: nothing dark, nothing hollow. The digest's cause stands, now BY FILE.
+- Of the 15 test files of the cuff and sleeve my search lists (cuff x6, sleeve x6, forearm, one-watch, upper-arm), 2
+  name the gaps or the trough: hands.cuff-stitch.test.ts and hands.cuff-hem-edge.test.ts. Forecast 0 to 2: HELD, at
+  its top. cuff-stitch reads a row as the mean of stitches and gaps along it (its line 14), so a dark laid in the gaps
+  lowers the row it holds.
+- NO NEW ROAD comes of it. A dark in the gaps is the fifth way, and with the cloth's dark the sixth: both were read
+  (FURROW_W_READ.md). The sixth fell on (T2) on film, r/g 1.414 and 1.421 against 1.40 (one level of green is 0.024 of
+  r/g), and was not offered. Line 3's cheapest next step is now NONE without the lead's word.
