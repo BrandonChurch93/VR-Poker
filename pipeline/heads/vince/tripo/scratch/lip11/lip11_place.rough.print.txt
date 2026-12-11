@@ -1,0 +1,35 @@
+capped: root 1670 MB, /dev/shm 3778 MB, memory 6982 MB free, 11:35:32 AM
+lip11_place.py rough | root free at the start: 1669 MB (no run under 1,640 MB), /dev/shm 3777 MB
+the files: /tmp/vh/u1/seat_kinds_read.py blob 97be61895fba61f75e4a6893b5fc5fa6acdc078c | the head public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B | the still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png sha256 eccc71cf5d305415115694f23c095c4817e0eab0beb7d06738bc38ad7d6fd5a2
+######## (rough) the line px of the 11 middle columns, the middle rest place: y -0.1039, z 0.0628; the head's scale 1.0000; the line's row y 365; the reader's skin rows y 351..353 | CONTROL: of the head's samples in the box, facing the seat's eye by their triangles' winding: 100.0 of 100
+######## (rough) THE PROFILE: the skin's points not behind the lips with |x| under 4 mm: 140; per step of 2 mm over the line (its lower edge), the greatest mm before the line (and the points in the step):
+   -10: none (0) | -8: -0.1 (1) | -6: -0.6 (3) | -4: none (0) | -2: -0.2 (1) | +0: 2.7 (3) | +2: none (0) | +4: none (0) | +6: none (0) | +8: none (0) | +10: 2.6 (1) | +12: none (0) | +14: none (0) | +16: none (0) | +18: none (0) | +20: 3.4 (1) | +22: 2.7 (1) | +24: 21.4 (3) | +26: 23.5 (2) | +28: 28.3 (1) | +30: none (0) | +32: 30.3 (1) | +34: 31.6 (1) | +36: none (0) | +38: none (0) | +40: none (0) | +42: 31.8 (1) | +44: none (0) | +46: 31.3 (1) | +48: none (0) | +50: none (0) | +52: none (0) | +54: none (0) | +56: none (0) | +58: none (0) | +60: none (0) | +62: 26.3 (1) | +64: none (0) | +66: 25.4 (1) | +68: none (0) | +70: none (0) | +72: none (0) | +74: 22.9 (1) | +76: none (0) | +78: none (0) | +80: none (0) | +82: none (0) | +84: 18.3 (1) | +86: none (0) | +88: none (0) | +90: none (0) | +92: none (0) | +94: 12.8 (2) | +96: none (0) | +98: 9.2 (1) | +100: none (0) | +102: none (0) | +104: 5.7 (2) | +106: none (0) | +108: none (0) | +110: 0.5 (2)
+   the foremost point: point 1544, 43.7 mm over the line and 31.8 mm before it | THE CORNER (least z between 5 mm over and the foremost point's step): the step from 10 mm over, 2.6 mm before the line | between the line and the corner the foremost step: from 0 mm over, 2.7 mm before
+   eyeball_L by the file's node: x 47.8 mm, 102.6 mm over the line, -58.5 mm before it
+   eyeball_R by the file's node: x -52.8 mm, 101.2 mm over the line, -61.5 mm before it
+######## (rough) THE READER'S SKIN ROWS, per column x 624..651 (the mean of the three rows):
+   x at rest, mm          -39.3  -37.2  -35.1  -33.1  -31.0  -28.9  -26.9  -24.8  -22.8  -20.7  -18.7  -16.7  -14.7  -12.7  -10.9   -9.0   -7.1   -5.2   -3.2   -1.1    1.0    3.0    5.1    7.3    9.5   11.7   13.8   15.8 | the 11 middle: least -12.74, middle -3.17, greatest 7.29 | the other 17: middle -22.78
+   mm over the line        26.5   26.5   26.5   26.4   26.4   26.4   26.4   26.4   26.3   26.3   26.3   26.3   26.3   26.3   26.3   26.3   26.3   26.3   26.4   26.4   26.4   26.4   26.4   26.4   26.4   26.4   26.4   26.5 | the 11 middle: least 26.28, middle 26.35, greatest 26.43 | the other 17: middle 26.40
+   mm before the line     -23.7  -21.4  -19.2  -17.0  -14.9  -13.0  -11.2   -9.4   -7.5   -5.7   -4.1   -2.6   -1.0    1.9    7.6   12.1   15.9   18.1   18.9   18.7   17.5   16.2   13.9   10.3    3.5   -0.3   -2.0   -3.5 | the 11 middle: least 1.86, middle 15.88, greatest 18.94 | the other 17: middle -7.52
+   the facing's y part     0.23   0.20   0.20   0.20   0.18   0.16   0.15   0.13   0.12   0.14   0.17   0.07  -0.05  -0.24  -0.41  -0.59  -0.73  -0.77  -0.76  -0.77  -0.72  -0.72  -0.58  -0.37  -0.16   0.08   0.25   0.28 | the 11 middle: least -0.77, middle -0.72, greatest -0.24 | the other 17: middle 0.16
+   the facing's z part     0.64   0.67   0.67   0.67   0.72   0.74   0.74   0.74   0.74   0.75   0.80   0.77   0.73   0.61   0.60   0.53   0.44   0.50   0.56   0.57   0.59   0.58   0.57   0.63   0.61   0.71   0.79   0.77 | the 11 middle: least 0.44, middle 0.57, greatest 0.63 | the other 17: middle 0.74
+   SET A's facing y part   0.04   0.07   0.10   0.19   0.20   0.18   0.13   0.13   0.13  -0.14  -0.14  -0.10  -0.11  -0.15  -0.13  -0.09  -0.06  -0.02  -0.00   0.03  -0.02  -0.06  -0.13  -0.14  -0.06  -0.11  -0.09  -0.09 | the 11 middle: least -0.15, middle -0.06, greatest 0.03 | the other 17: middle 0.04
+######## (rough) PER k ROWS OVER THE LINE'S PX, the middle over the 11 middle columns: mm over the line, mm before the line, the facing's y part, the facing's z part; and whether the middle stands over the corner's step (10 mm):
+   k  1:   2.4 over,   2.6 before, facing y -0.44, z +0.84 | under the corner
+   k  2:   4.5 over,   3.3 before, facing y -0.21, z +0.98 | under the corner
+   k  3:   6.6 over,   3.4 before, facing y -0.06, z +0.98 | under the corner
+   k  4:   8.7 over,   3.5 before, facing y +0.04, z +0.98 | under the corner
+   k  5:  10.7 over,   3.2 before, facing y +0.14, z +0.97 | OVER the corner
+   k  6:  12.7 over,   2.8 before, facing y +0.05, z +0.98 | OVER the corner
+   k  7:  14.6 over,   2.7 before, facing y -0.02, z +0.98 | OVER the corner
+   k  8:  16.5 over,   2.8 before, facing y -0.01, z +0.97 | OVER the corner
+   k  9:  18.5 over,   2.8 before, facing y +0.01, z +0.98 | OVER the corner
+   k 10:  20.4 over,   2.8 before, facing y -0.02, z +0.97 | OVER the corner
+   k 11:  22.3 over,   3.0 before, facing y -0.09, z +0.96 | OVER the corner
+   k 12:  24.3 over,   3.9 before, facing y -0.49, z +0.76 | OVER the corner
+   k 13:  26.3 over,  18.3 before, facing y -0.77, z +0.46 | OVER the corner
+   k 14:  28.4 over,  24.7 before, facing y -0.78, z +0.43 | OVER the corner
+BY PLACE (rough): the reader's skin rows in the 11 middle columns stand a middle of 26.4 mm over the line and 15.9 mm before it: OVER the corner (from 10 mm over) and UNDER the foremost point (43.7 mm over); the first k whose middle stands over the corner: 5; the reader's skin rows are k 12 to 14
+THE FORECAST AGAINST THE READ (rough): (P1) the corner's step from 10 mm over: FELL | (P2) the skin rows 26.4 mm over, between 10 and 43.7: HELD | (P3) the facing's y part, the middle of the 11 middle columns: skin rows -0.72, set A -0.06: HELD
+ended | 1.6 s | the greatest memory held 206 MB | root free 1669 MB, /dev/shm 3777 MB
+capped: exit 0
