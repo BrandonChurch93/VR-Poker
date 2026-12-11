@@ -41,10 +41,13 @@ import type { ManName } from "../../game/events";
 import { marksOf } from "../sal/puppet/api";
 import { startPath } from "./cards";
 import { hyp2 } from "./hyp";
-import { qLying, yawOf } from "./kinds";
+import { hasKind, qLying, yawOf } from "./kinds";
+import { footprintOf, gapBetween } from "./landing";
 import { REST_CLEAR_M, SEATS } from "./layout";
+import { LAY_CLEAR_M, LET_GO } from "./letgo";
 import { freePotPlace, potOf } from "./money";
 import { freePlaceNear } from "./queries";
+import { groundAt, halfOf, isFlat } from "./things";
 
 /** The staked keys lie this far nearer the dealer than the pot's middle, in metres (the lead's B5503). */
 export const STAKE_NEARER_DEALER_M = 0.07;
@@ -112,6 +115,28 @@ export const keysLost = (things: ThingsSlice, dealer: ManName): void => {
   t.owner = dealer;
 };
 
+/**
+ * Whether a thing AT REST stands at the place kept for the taken keys (the lead's B6254 (3), scratch): on the
+ * table, on no way, in no hand; not flat, or flat with its top LET_GO.pileM or more over what it lies on (a
+ * stack, a pile, a glass), and under the search's own clearance with room (5 + 3 mm) from the keys' outline
+ * laid there. A thing on its way is not read: it passes, and the kept place stands (way A).
+ */
+const standsAtKept = (things: ThingsSlice, t: Thing, at: [number, number]): boolean => {
+  let own: ReturnType<typeof footprintOf> | undefined;
+  for (const g of things.list) {
+    if (!g || g === t || !hasKind(g.kind) || g.where !== "table" || g.heldBy !== null || g.data.path) continue;
+    if (isFlat(g) && g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM) continue;
+    if (hyp2(g.p[0] - at[0], g.p[2] - at[1]) > KEPT_READ_WITHIN_M) continue;
+    own ??= footprintOf({ ...t, p: [at[0], t.p[1], at[1]] });
+    if (gapBetween(own, footprintOf(g)) < LAY_CLEAR_M + REST_CLEAR_M - KEPT_TIE_M) return true;
+  }
+  return false;
+};
+/** A thing whose middle lies farther than this from the kept place is not measured against it, in metres. */
+const KEPT_READ_WITHIN_M = 0.3;
+/** A thing this much nearer than the search's clearance is read as clear, as the search's own answer is, in metres. */
+const KEPT_TIE_M = 0.000001;
+
 /** Each tick the dealer is doing "take the keys": the keys' way to his money begins, as his move, so that they leave the middle on its grab mark. */
 export const stepKeysTaken = (things: ThingsSlice, sal: Readonly<ManState>, dealer: ManName, tick: number, clock: ClockNumbers): void => {
   const t = keysIn(things);
@@ -125,13 +150,15 @@ export const stepKeysTaken = (things: ThingsSlice, sal: Readonly<ManState>, deal
   // Asked again, once (the lead's B6039 (5) and B6219 (4)): the place found on keys_lost may have been found
   // on a tick when something on its way lay at the usual place, so the search stepped aside toward his money.
   // On the one tick the way begins the search is asked once more, the keys read as nobody's as on keys_lost,
-  // and the answer nearer his point is kept. What this does not cure: a pile that stands at the place on
-  // that tick.
+  // and the answer nearer his point is kept. A thing that has come to REST at the kept place since (a
+  // stack, a pile, a glass; `standsAtKept`) is answered too: then the new answer is taken though it is
+  // farther. What this does not cure: a single card at rest there (the search does not read it), and the
+  // 60 mm from money when the thing is money (the search clears it by 8 mm).
   const point = takenPoint(dealer);
   t.owner = null;
   const again = freePlaceNear(things, t.id, point, REST_CLEAR_M);
   t.owner = dealer;
-  if (again && hyp2(again[0] - point[0], again[1] - point[1]) < hyp2(t.data.takeX - point[0], t.data.takeZ - point[1])) {
+  if (again && (hyp2(again[0] - point[0], again[1] - point[1]) < hyp2(t.data.takeX - point[0], t.data.takeZ - point[1]) || standsAtKept(things, t, [t.data.takeX, t.data.takeZ]))) {
     t.data.takeX = again[0];
     t.data.takeZ = again[1];
   }
