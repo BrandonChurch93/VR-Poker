@@ -493,10 +493,22 @@ export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbe
   const of = cards.filter((t) => spotOf(t) !== "deck").length;
   let nth = 0;
   for (const t of deckCards(things)) t.data.slot = n++;
+  // THE FANS ARE READ ONCE, BEFORE THE FIRST CARD IS TAKEN OUT OF ANY OF THEM (B5949 (2)). Each card below
+  // is taken out of its fan as it is read, so a fan counted anew for each card grew smaller card by card: of
+  // a fan of five the last card was stamped card 0 of 1, and the drawer, which draws a card on its way as
+  // "card `fanI` of a fan of `fanN`" in the built hand, moved it to that other place in the hand on the
+  // tick it left. MEASURED Dec 10, 2026 on the joined tip 3d532969 with the men's own givers: seed 18,
+  // card.42 (card 0 of 5 in Donnie's fan, stamped 0 of 1) stepped 56.9 mm on that tick and 34.0 mm a tick
+  // after, 31.1 mm with its slot put back; seed 17, card.38, 61.7 mm.
+  const fans = new Map<string, Thing[]>();
+  for (const t of cards) {
+    const seat = String(t.data.seat);
+    if (spotOf(t) === "fan" && !fans.has(seat)) fans.set(seat, cardsAt(things, "fan", seat as SeatName));
+  }
   for (const t of cards) {
     if (spotOf(t) === "deck") continue;
     lieForPath(things, t);
-    const inFan = spotOf(t) === "fan" && t.data.seat !== "You" && t.heldBy === null ? cardsAt(things, "fan", t.data.seat as SeatName).sort((a, b) => Number(a.data.slot) - Number(b.data.slot)) : null;
+    const inFan = spotOf(t) === "fan" && t.data.seat !== "You" && t.heldBy === null ? (fans.get(String(t.data.seat)) ?? null) : null;
     const fanI = inFan ? inFan.indexOf(t) : -1;
     const fanSeat = String(t.data.seat);
     t.data.spot = "deck";
