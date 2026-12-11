@@ -903,3 +903,29 @@ THE TIP BACK, 1:10:04 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, stat
   0 vitest, disk 1,800 MB. No row, bar, pin or limit changed. T2 stays scratch: not named, not offered, not laid.
 THIRD READER, his mail of 1:01:54 PM (STATED by him): turn 23 rough green 4.67 s; turn 24 rough RED 5.377 s (his highest on this hash), film red 60.78, 65.25 s;
   headset 8 of 8 both turns; B4478, B4561 green. Rough reload 30 readings = 25 green, 5 red (turns 1, 6, 9, 10, 24). Answered 1:08 PM: on the list.
+
+==== B6467 (3), (4): THE ROUGH RELOAD ROW TURN ABOUT ON T2 AND THE TIP; THE GROUP ONCE ON T2. WORDS AND FORECAST BEFORE THE RUN, written 1:49:33 PM MT Dec 11 ====
+(clock read in its own step; disk 1,798 MB free; the lead's line for a start is 1,600 MB, B6467 (5))
+B6467 (2), STATED by the lead: one green is one reading; T2 is neither laid nor closed; nothing is called MET.
+HOW I READ (3), said before the run:
+  - "The rough reload row's file alone": the whole file tests/page.b3635-reload.test.ts takes 8 min 18 s on my machine (MEASURED 12:59:32 to 1:07:50 PM).
+    Four pairs of the whole file are 66 minutes and do not fit 20. So I read THE ROUGH RELOAD ROW ALONE in its file: vitest -t "rough: the reload of
+    a seated page", one process, nothing else running. The file's four other rows are skipped in these runs: NOT READ there, UNKNOWN by name. A
+    reading of the row alone is NOT a whole-file reading: it is not added to the third reader's 32 whole-file readings, and my reading of 4.64 s
+    (whole file) is not one of these. If the lead meant the whole file, I have read other than he asked; the whole file is read once on T2 in (4).
+  - Turn about, T2 first: T2, tip, T2, tip ... Pairs begun while a pair still fits inside 20 minutes from the first run's begin; no fewer than four.
+  - Each side is read on its own dist, built as the tip's dist is built (VRP_SKIP_LOBBY_STILL=1), the tree switched to that side's commit, status 0.
+  - DISK: two dists on root left 1,517 to 1,531 MB in the last run, under the lead's 1,600. So the dist not in turn lies in /dev/shm (memory: 276 MB
+    of 6,793 MB available, MEASURED), both sides alike, and root holds one dist at a time. No start under 1,600 MB of root. The tip's dist comes back
+    from there at the end; its file count (3,913) and index sha256 (2ae10cca45f9e000) are read then.
+(4) AFTER THE PAIRS, in the same run: the whole group once on T2, the browser files before the headset file: page.b3635-reload (whole), page.b3198-portraits,
+  ui.words.pass5.browser, ui.words3d, then engine.headset; each alone. The tip back after.
+FORECAST:
+  P1  Every print on both sides lies between 4.4 and 6.4 s.
+  P2  No side is parted from the other: the two sides' means lie within 0.40 s of each other, and each side's prints overlap the other's. WHY (STATED):
+      the row asks the reload with 0 turns given between the press and the reload (the B4478 row's own print), so the turn the trial frees (turn 2
+      after the press) is never reached in this row. If T2 reads lower in every pair I say so and do not explain it.
+  P3  On my machine more prints over 5 s than under, on each side (my readings today on the tip and on T: red 4 of 4; T2 once green). Trust 5 in 10.
+  P4  The group on T2: reload file B4837, B4478, B4561 green, film reload red by name 61 to 67 s, rough reload 4.4 to 6.4 s on either side of the bar;
+      portraits 3 of 3, pass5 3 of 3, words3d 8 of 8, headset 8 of 8. No row changes state against the 12:52 to 1:10 PM read on T2 but, at most, the
+      rough reload row (class red by turns). A red off the list: stop and mail at once.
