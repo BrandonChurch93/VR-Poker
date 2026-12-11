@@ -73,3 +73,36 @@ Forecast:
 - at 6,030 and at 6,052 the answer is the usual place, so place 3 gives way A's place on both ways.
 - what stands in the usual place on tick 6,000 is a thing on a path (a card of a deal or money on its way).
 - one ask 0.4 to 1.5 ms.
+
+## The read (run on 006fe78f6c10b9f2c5578be6adfb6e6c85b57665, clean, 6:26:59 to 6:27:04 AM MT, nothing beside)
+
+Misses first. Two points of the forecast MISSED:
+- I forecast one turn of the answer. MEASURED: seven places on the eight ticks 6,000 to 6,007, then the
+  usual place.
+- I forecast one ask at 0.4 to 1.5 ms. MEASURED: 0.493 to 1.727 ms over 61 asks, median 0.577 ms (the
+  largest on tick 6,007).
+
+| world tick | the answer of an ask made afresh | from his point | nearest thing to the keys' outline at the usual place |
+|---|---|---|---|
+| 6,000 | (-119.9, -450.1) | 46.0 mm | card.10, 0.0 mm, on a path to the discards |
+| 6,001 | (-122.5, -448.1) | 49.0 mm | card.10, 0.0 mm |
+| 6,002 | (-124.9, -449.6) | 51.0 mm | card.10, 0.0 mm |
+| 6,003 | (-127.4, -447.2) | 54.0 mm | card.10, 0.0 mm |
+| 6,004 and 6,005 | (-129.5, -447.1) | 56.0 mm | card.10, 0.0 mm |
+| 6,006 | (-124.9, -449.6) | 51.0 mm | card.19, 0.0 mm, on a path to the discards |
+| 6,007 | (-108.5, -454.0) | 34.0 mm | card.19, 6.6 mm |
+| 6,008 to 6,060 | (-83.0, -459.5) | 8.0 mm | card.0, 8.4 mm, in the deck |
+
+Held: T is 6,008, between 6,001 and 6,030 and after 6,003; the usual place at 6,030, 6,043 and 6,052; the
+thing in the way is on a path (two cards on their way to the discards, one after the other).
+
+What follows, by sum from this read (nothing built):
+- Place 1, the take's first tick. The early take asks on 6,003 and gets a place 54.0 mm from his point,
+  farther than the kept 46.0 mm, so the kept place stays: 36.8 mm from money, NOT cured. The late take asks
+  on 6,043 and gets the usual place: cured. One of the two made-up ways.
+- Place 3, the tick the way begins (6,030 and 6,052): the usual place on both: both cured, the same place
+  as way A's.
+- Place 2: as written above, it does not ask for the usual place.
+
+Not read: the money's distance at the six places of ticks 6,001 to 6,007; any night but seed 14; any of the
+three places as a build. Log and probe: stills/table_builder_twenty/b6209/.
