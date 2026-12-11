@@ -1,0 +1,14 @@
+light_rows_table_note5.txt -- a dated note beside light_rows_table.txt and its notes 1 to 4, written 10:49:26 PM MT, Thursday December 10, by
+/root/vince_head_second on the lead's B6049 (4). No file is reworded; note 4 stands as it was pushed.
+
+ADDED: WHOSE FILE THE ROW IS. The row B4816 of note 4's finding (the place of its mouth box) is the file
+tests/world.vince.crease-seam.browser.test.ts. It is the light's row: its limits (mouthRedPx no more than 20, faceRedPx no more than 500, lipsRG no
+more than cheekRG + 0.15, lidMaxRG no more than 2.7) read the light's grade in src/world/lights.ts. The light's file was /root/world_light_m193's
+(STATED by the lead's brief; the light has no builder at work tonight, STATED by the lead in B6024 (2)). Who wrote the test file is UNKNOWN to me:
+the file lies in the export /tmp/vh/tip (which has no .git; blob 17c07a9e545603044ee71577b89665924feac921 there) and NOT in my clone at agent/head-vince: there the path does not exist
+and git log --full-history on it prints no commit (MEASURED 11:09:50 PM MT). So I can name no commit and no writer of it from what I hold.
+The row is not mine and not the head's: I change no line of it and no box of it (B6049 (4)).
+What stays UNKNOWN by name, as the lead rules it: on film the export holds another head than the placed one, and where the lips lie in the row's
+own still with THAT head is UNKNOWN; my finding is MEASURED with the placed pair's heads given to the page.
+ADDED the same hour (MEASURED, four runs by boxz_still.sh, logs /tmp/vh/u2/boxz/): with the mouth box moved to z 0.059 (way boxz) the row reads
+faceRedPx 647 and 618 on rough, 802 and 921 on film (rest, f11) against 500, and lipsRG 1.6560 and 1.7019 on film against 1.5451 and 1.5529: NOT MET.
