@@ -484,3 +484,10 @@ measured again for this page.
   of 9:32 AM (the bar is 11.9 wide): it rules on no form.
 - The page's rough mesh holds the shadow twin's corners after the file's own; counts of a ring's corners in
   earlier words may hold both (not gone through).
+
+## Added 20:07 MT (no row above is taken away)
+
+- B1 and F1 to F4, the same split by frame (CELL_SEEN_READ.md, by files alone): the right sleeve is body alone at
+  frames 400, 833 and 1500 (one cell 36 to 37 px by 88 to 91); the left is body alone at frame 400 (37 by 91, as
+  the right) and 0.77 far piece at 833 and 1500, its body 38.6 and 45.2 degrees off the eye's way against 69.3 at
+  frame 400. All rows stay NOT MET by name; no bar and no outline is moved.

@@ -1,0 +1,11 @@
+control, frame 833 with the fold tool's outline laid on (cell_seen.py: right all body, one cell 36 by 88; left body 0.27, 28 by 37, far piece 0.73, 39 by 62):
+   right_hand body: 1.00 of the px (103393 px, 254 triangles), v 0.196 to 0.773, one cell 36 px round by 88 along (2.4) | far piece: none
+   left_hand  body: 0.27 of the px (23682 px, 192 triangles), v 0.376 to 1.000, one cell 28 px round by 37 along (1.3) | far piece: 0.73 of the px (65343 px, 22 triangles), v 0.209 to 1.000, one cell 39 px round by 62 along (1.6)
+
+no outline: the sleeve's own px inside the still, by frame:
+   frame  400 right_hand the body's axis meets the eye's way at 69.5 degrees, 487 mm off | body: 1.00 of the px (95294 px, 232 triangles), v 0.196 to 0.660, one cell 37 px round by 91 along (2.5) | far piece: none | all: one cell 37 by 91 (2.5)
+   frame  400 left_hand  the body's axis meets the eye's way at 69.3 degrees, 486 mm off | body: 1.00 of the px (95302 px, 222 triangles), v 0.196 to 0.660, one cell 37 px round by 91 along (2.5) | far piece: none | all: one cell 37 by 91 (2.5)
+   frame  833 right_hand the body's axis meets the eye's way at 69.5 degrees, 487 mm off | body: 1.00 of the px (110110 px, 274 triangles), v 0.196 to 0.773, one cell 36 px round by 88 along (2.5) | far piece: none | all: one cell 36 by 88 (2.5)
+   frame  833 left_hand  the body's axis meets the eye's way at 38.6 degrees, 717 mm off | body: 0.23 of the px (38118 px, 385 triangles), v 0.196 to 1.000, one cell 25 px round by 33 along (1.3) | far piece: 0.77 of the px (131141 px, 27 triangles), v 0.209 to 1.000, one cell 39 px round by 62 along (1.6) | all: one cell 36 by 56 (1.5)
+   frame 1500 right_hand the body's axis meets the eye's way at 69.5 degrees, 487 mm off | body: 1.00 of the px (97955 px, 236 triangles), v 0.196 to 0.660, one cell 37 px round by 91 along (2.5) | far piece: none | all: one cell 37 by 91 (2.5)
+   frame 1500 left_hand  the body's axis meets the eye's way at 45.2 degrees, 615 mm off | body: 0.23 of the px (58565 px, 390 triangles), v 0.196 to 1.000, one cell 29 px round by 44 along (1.5) | far piece: 0.77 of the px (201506 px, 25 triangles), v 0.209 to 1.000, one cell 47 px round by 92 along (2.0) | all: one cell 43 by 81 (1.9)

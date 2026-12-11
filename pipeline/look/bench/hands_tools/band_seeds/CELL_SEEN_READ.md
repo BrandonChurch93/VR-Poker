@@ -70,3 +70,30 @@ inset of 0.15 W, no creases.
   picture.
 - Whether any form holds both sleeves' rows on a page; the tile's bars and B1 for the forms the sweep names.
 - Film. Any frame but 833 (the left arm's lie to the eye moves with the pose). A tracked hand.
+
+## The same split at frames 400 and 1500, added 20:07 MT (cell_frames.py, print t_cell_frames.txt)
+
+No outline exists for those frames, so the sleeve's own px inside the still are split (facing triangles past the hem;
+what hides them is UNKNOWN). Control: at frame 833 with the tool's outline laid on, the numbers above come back
+(right all body, one cell 36 by 88; left body 0.27 at 28 by 37, far piece 0.73 at 39 by 62). MEASURED:
+
+| rough, seed 1987 | the body's axis against the eye's way | body, share of the sleeve's px | far piece, share | one cell (18 by 10) as seen, round by along |
+|---|---|---|---|---|
+| frame 400, right | 69.5 degrees, 487 mm off | 1.00 | none | 37 by 91 |
+| frame 400, left | 69.3 degrees, 486 mm off | 1.00 | none | 37 by 91 |
+| frame 833, right | 69.5, 487 mm | 1.00 | none | 36 by 88 |
+| frame 833, left | 38.6, 717 mm | 0.23 | 0.77 | body 25 by 33; far piece 39 by 62; all 36 by 56 |
+| frame 1500, right | 69.5, 487 mm | 1.00 | none | 37 by 91 |
+| frame 1500, left | 45.2, 615 mm | 0.23 | 0.77 | body 29 by 44; far piece 47 by 92; all 43 by 81 |
+
+(The angle here is taken over the whole body, rings v 0.196 to 0.943; the table above took the stretch inside the
+outline, which is why the right reads 69.5 here and 75.7 there.)
+
+- The right sleeve lies the same at all three frames: body alone, one cell 36 to 37 px round by 88 to 91 along.
+- The left sleeve at frame 400 lies as the right does (69.3 degrees, body alone, 37 by 91). At 833 and 1500 it has
+  moved: the far piece is 0.77 of its px and its body lies 38.6 and 45.2 degrees off the eye's way.
+- Beside it, from this page's record of frame 400 (STATED, not measured again): there F1 read 2.0 to 11.0 on both
+  sleeves and both tiers. So where the left lies as the right does, its way reads as the right's; the left's 35.3
+  at frame 833 goes with the moved arm and the far piece in the outline.
+- The rows' frame, 833, is the one frame of the three recorded where the bars are read; the left row's make-up is
+  a matter of the pose there, not of the cloth's picture alone.
