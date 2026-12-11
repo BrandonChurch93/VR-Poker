@@ -3688,3 +3688,41 @@ commit).** MEASURED: `npx vitest run --project unit tests/shop.rocketconfig.test
 - Not measured: the four callers' own files (three are the men's, tests/men.*, and src/capture/testing/
   drawwait.ts). None of them changes the tick rate, so nothing in them differs today.
 - UNKNOWN: whether a whole night runs at another tick rate. No row asks it.
+
+## 72. The whole group on 1c6baf8b, each file alone, and rule 4's three on its merge (1:34 AM MT)
+
+MEASURED: `bash /tmp/fg/lv/each3.sh rk4` on the trial's branch at 1c6baf8bcbb175575af0c20a0087e9fe7a62ea9d
+(each of the 93 files tests/shop.* alone, the browser files last), begun 12:42:38 AM MT, ended 1:34:02 AM MT.
+The summary was read whole and each of the four exit-1 files to its rows' ends before this was written.
+
+- 93 files: 89 exit 0, 4 exit 1. The files' counts summed: 1,109 passed, 7 failed, 8 expected fail, 4 skipped
+  of 1,128. It is not "0 failed": seven rows are red.
+- The seven red rows, by name, each as its file prints it, the same seven as on d276f59e (section 69):
+  - tests/shop.rocketseam.test.ts (1 failed, 16 passed of 17): "from the launch on no hand holds the rocket's
+    thing": 2 of the flight's 180 ticks; the launch on tick 778 from (0.283, 0.845, 0.201). The seam's row,
+    red by name; the lead does not open it tonight (B6081 (5)).
+  - tests/shop.overframe.browser.test.ts (3 failed, 3 passed of 6): 101 draws against 100; the shop's share 12
+    against 10; on the first drawing 13 against 10.
+  - tests/shop.flareglow.browser.test.ts (1 failed, 3 passed of 4): (c) 0.614 against 0.35 (2,883 of 4,696).
+  - tests/shop.printpicture.browser.test.ts (2 failed, 30 passed, 4 skipped of 36): P15 on both tiers, 54,220
+    px against 0.
+- Against the group on d276f59e, MEASURED by `diff` of the two summaries with the seconds and the disk taken
+  out: one line differs, the new file tests/shop.rocketconfig.test.ts, exit 0 with 2 passed of 2. The other 92
+  files have the same exit and the same counts.
+- The longest row among the rows that print their ms (368 rows do): 27,903 ms, tests/shop.guard.test.ts, the
+  still-head night of seed 1; no printed row is over 30,000 ms. A row that prints no ms: UNKNOWN by row.
+- Free disk before each file: 5,973 MB at the first, 5,972 MB at the last.
+
+**Rule 4's three, before the group, on a merge of 1c6baf8b with the joiner's tip
+0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (a merge commit, local only, unpushed, named and offered to no one).**
+MEASURED: `npx tsc --noEmit` exit 0; units (shop.print, shop.cap) 75 passed, 3 expected fail of 78; then each
+alone (`bash /tmp/fg/lv/rk/chain.sh r4c ...`, 12:38:29 AM to 12:42:26 AM MT):
+- tests/table.dealjoin.test.ts: 5 passed of 5, 77.75 s. Its long rows, not mine: "no man's look at his cards
+  ends after the round opens" 62,088 ms; "review.hand: no card flies before deal_done" 10,055 ms.
+- tests/shop.economy-stress.test.ts: 12 passed of 12, 86.58 s.
+- tests/hands.playthrough.test.ts: 6 passed of 6, 69.88 s. Its long rows, not mine: "bit-exact identical poses
+  ... two independent 3-hand mouseHands playthroughs" 32,992 ms; "3 consecutive hands via mouseHands" 19,683 ms.
+
+**The lead's B6081, as taken.** 1c6baf8b stays; src/shop/system.ts is touched by that one line and by nothing
+else, and stays a commit of its own. Nothing is named or offered before this whole is read. The field, the
+sign and the cheaper asking stay on paper.
