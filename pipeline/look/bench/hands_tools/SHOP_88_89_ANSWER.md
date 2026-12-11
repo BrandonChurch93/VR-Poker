@@ -25,7 +25,10 @@ are STATED to me. Section 89 at that tip ends with his forecasts; its numbers I 
    solids he does. The hands keep off by eleven balls (the largest 26 mm, the wrist); the table pushes by a round
    of 45 mm about the GRIP POINT (the wrist and [0, -0.02, -0.08] turned by it; queries.ts lines 26, 30, 75),
    25 mm under it and over it (line 802), for an empty hand that moves on the flat toward the thing (lines 788,
-   793, 807). No ball of mine stands at the grip point: the nearest are the finger ends, 9.5 mm.
+   793, 807). BY SUM from skeleton.ts lines 13 to 15 and 47 to 52: the ball nearest the grip point is a
+   knuckle's, 11.5 mm round and 23.3 mm from the point; the palm's, 12 mm round, stands 31.0 mm from it. The
+   push's round is 45 mm about the point itself. (A line of mine in the first push of this page said the finger
+   ends were nearest: wrong, not checked before it was written; set right here.)
    My 6:23 reading's order (the held thing first, the down leg second) was WRONG for his glass: all 58 are on the
    leg I said knows of the glass, with the hand empty. I gave that order as a reading, not a finding; it fell.
 
