@@ -6336,3 +6336,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - (1781) mailed to the lead after a clock read of 4:55:06 PM MT: the four found faults on 0743e0b4 all read as on 3d532969, all STAND.
 - Waiting for the third reader's END on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (STATED by him 4:54:31 PM: 44 of 83 files ended, failed 9 = the named nine, none off the list). PR129 (n27_prio.keep129, the placer alone three times) is written and NOT queued.
 - Chain alive (pid 26565), idle; whole tree on 0743e0b4, status 0 lines; disk 1,213 MB free. Nothing laid; tip stays 3d532969e4cbbdee711ac2e2ff9962a75e84be64.
+
+### B5992 (4): the placer alone three times at the third reader's whole ended (clock read 5:33:09 PM MT, Dec 10)
+- STATED by the third reader (5:29:30 PM): his first browser whole on 0743e0b4 ended 5:28:44 PM: 83 files, 347 rows, 323 passed, 9 failed = the named nine, 15 expected failures, 0 skipped. His END mail (six alone readings) STATED about 6:15 PM.
+- PR129 MEASURED, 5:31:17 to 5:32:46 PM: placer alone three times, all green: seed 2 least 0.908, 1.837, 1.072 ms; seed 1987 least 0.860, 1.411, 0.857 ms. 16 readings of mine on the hash: seed 2 red 1 of 16, seed 1987 green 16 of 16.
+- Nothing laid, no move; the lead rules the move on the mail (1782).

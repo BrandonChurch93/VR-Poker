@@ -1,0 +1,5 @@
+3884:17:31:17 PR129 begins: tests/ui.placer-budget alone (nights, 1 file) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 three times at the third reader's END (B5992 (4)), 30 s after the last run, 10 s between, nothing of mine beside (free 1212 MB)
+3886:17:32:01 l_t93_placer_1 on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 [nights tests/ui.placer-budget] exit 0:  Test Files 1 passed (1); Tests 2 passed (2); Duration 12.39s (transform 2.42s, setup 0ms, import 3.03s, tests 9.12s, environment 0ms);
+3889:17:32:24 l_t93_placer_2 on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 [nights tests/ui.placer-budget] exit 0:  Test Files 1 passed (1); Tests 2 passed (2); Duration 11.80s (transform 2.11s, setup 0ms, import 2.73s, tests 8.87s, environment 0ms);
+3892:17:32:46 l_t93_placer_3 on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 [nights tests/ui.placer-budget] exit 0:  Test Files 1 passed (1); Tests 2 passed (2); Duration 11.71s (transform 2.09s, setup 0ms, import 2.65s, tests 8.87s, environment 0ms);
+3894:17:32:46 PR129 ends
