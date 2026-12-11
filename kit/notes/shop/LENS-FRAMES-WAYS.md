@@ -4972,3 +4972,49 @@ All of this is on scratch and in these notes. Nothing is named, offered or laid.
 3. WHAT ELSE THE NEW WAY MOVES. Over the same 900 starts, on 1c6baf8b and on f0aca6de: for each thing of the table other than the one taken, the count of starts in which it lies over 1 mm (flat) from where it lay at the asking, at any tick from the asking to the end of the read, by thing; and the greatest such move. FORECAST, low trust: the whiskey bottle and the ashtray in 0 starts on both trees; the glass in 58 on 1c6baf8b and 0 on f0aca6de; another piece of the same buy (a dart, the other die) in some starts on both trees, no more on f0aca6de than on 1c6baf8b. UNKNOWN until read.
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers.
+
+## 95. As found: the control, both test groups and what else is moved; a new found fault by name (the whiskey bottle, on 1c6baf8b and on the stand-in alike); two corrections of my own words; one read in words, forecast first (8:08 AM MT)
+
+All of this is on scratch and in these notes. Nothing is named, offered or laid. Found faults stand by name, not mended.
+
+**Read 1 of section 94, the control: MET.** MEASURED (`npx tsx /tmp/fg/lv/cfg/tipped2.mts > /tmp/fg/lv/tipped.ctl.txt`, tree at 1c6baf8b, exit 0, 371 s): tipped glass 58 of 900 (rocket 5, darts 24, quarters 15, flare 14, dice 0, all the right hand); never held 52 of 900 (rocket 35: right 27, left 8; darts 12; flare 5: right 3, left 2). The grip point's least height over the glass's top, right hand: rocket 15.8 to 41.3 mm, darts 10.3 to 36.5, quarters 14.7 to 44.0, flare 12.2 to 35.8, dice 46.3 to 64.2; 25 mm or less in 156 starts.
+
+**Read 2, both test groups on f0aca6de.**
+
+- The hands' group (MEASURED: the command of section 94, exit 0, 525 s): 78 files and 462 rows in both prints; 1 row's state differs from the base: hands.stroke-calls, "the last stroke and the table's play (the lead's B1732, 3) with the bound's flag on, …", failed on the base print and passed here. A row in ms: I say nothing of it from this machine, and I do not say 0 failed of the group. My forecast of 0 FELL by that one.
+- The table's group: MY CORRECTION. The command I wrote in section 94 (`--project unit tests/table.`) runs 87 files and 1,053 rows; the base print holds 89 files and 1,066 rows, the two more being browser files. So it was read in two commands on the same tree: `npx vitest run --project unit tests/table.` (exit 1, 87 files, 1,053 rows, 656 s) and `npx vitest run --project browser tests/table.far.browser.test.ts tests/table.wholehand.browser.test.ts` (exit 0, 2 files, 13 rows, 388 s; disk printed before it). Together against the base by row name: 89 files and 1,066 rows in both, 0 rows whose state differs. My forecast of 0 MET. The two rows that fail are the two that fail on the base, table.fansteps and table.loosesteps, not mine and not touched. I do not say 0 failed of the group.
+- A limit named: the least margin found on f0aca6de is 1.7 mm (the grip point 26.7 mm over the glass's top; the push takes a thing whose top is no lower than the point less 25 mm).
+
+**Read 3, what else is moved** (MEASURED: `npx tsx /tmp/fg/lv/cfg/moves.mts` on each tree, exit 0 each, 368 s on 1c6baf8b and 352 s on f0aca6de; the SUMS and MORE lines of each are byte for byte those of the control and of the from-over count). Starts of 90 in which the thing lies over 1 mm flat from where it lay at the asking; right hand; the most in mm:
+
+| thing | line | 1c6baf8b | f0aca6de |
+|---|---|---|---|
+| whiskey_bottle | rocket | 5 (18.5) | 0 |
+| whiskey_bottle | darts | 24 (47.5) | 0 |
+| whiskey_bottle | quarters | 90 (659.1) | 90 (659.2) |
+| whiskey_bottle | flare | 90 (627.6) | 90 (627.6) |
+| glass.You | rocket, darts, quarters, flare | 6, 27, 19, 18 (792.5) | 0, 0, 0, 0 |
+| another bought thing | dice, darts | 90 (26.0), 87 (245.3) | 0, 0 |
+| dice.0 and dice.1 | rocket, darts | 2 and 4, 2 and 6 (247.3) | 0 |
+| glass.Donnie | darts, quarters, flare | 3, 35, 18 (755.6) | 0, 39, 19 (755.4) |
+| glass.Sal | rocket, darts, quarters, flare | 1, 2, 15, 2 (33.9) | 0, 0, 17, 3 (35.1) |
+| roll.Donnie.0 | quarters, flare | 51, 41 (979.2) | 55, 44 (979.2) |
+
+- Left hand: on 1c6baf8b another bought thing in 90 starts of the dice (39.9 mm) and 9 of the darts (1.7 mm); on f0aca6de none.
+- stack.Donnie.14, stack.Vince.14, stack.Sal.14: the same counts on every line, both hands, both trees. STATED: the game's own bets.
+- The forecasts: the whiskey bottle in 0 on both FELL (209 and 180); the ashtray in 0 on both MET; the glass in 58 on 1c6baf8b FELL (70; 12 more than "tipped" is written in) and 0 on f0aca6de MET; another piece of the buy, no more on f0aca6de, MET (186 against 0).
+
+**A new found fault by name, not mended:** on 1c6baf8b, and unchanged on the stand-in, the scripted right hand's take of the bought quarters and of the bought flare leaves the whiskey bottle up to 659 mm from its place in 90 of 90 starts each, and with it glass.Donnie and roll.Donnie.0 in some. Cause UNKNOWN.
+
+**My second correction:** in Mail 407 I wrote that the place where those two things are laid is my file. It is not. By file (STATED): src/shop/things.ts lines 1 to 5 say the table's system makes, slides and takes away every bought thing and the shop writes none of it; the place is chosen in src/scenes/table/bought.ts (line 17, line 300) and src/scenes/table/landing.ts (clearM 0.01 at line 42, clearLeastM 0.002 at line 48). Those are the table's. I change neither and I mail no owner.
+
+**A second row in words, due before the stand-in could be any candidate** (not built; the lead's to rule): over my 900 starts, every standing thing of the table but the game's own stacks lies no more than 1 mm from where it lay at the asking: 0 of 900. As measured today it would be red on both trees: 209 starts on 1c6baf8b and 180 on f0aca6de by the bottle alone.
+
+**One read, in words, before its first run.** `npx tsx /tmp/fg/lv/cfg/bottle.mts` on 1c6baf8b and on f0aca6de: over the 180 right-hand starts of the quarters and the flare: how far the thing asked for lies flat from the bottle's middle at the asking; the tick on which the bottle first lies over 1 mm from its place, against the tick of the hold; and the grip point on that tick against the bottle (flat from its middle; under its top).
+
+- T1: the bottle first moves before the hold. FORECAST: in at least 170 of 180 on each tree, low trust. My reading: at the grasp of the quarters a ball of the solid is read 16.3 mm inside the bottle's outline (section 93), and the push acts only on an empty hand.
+- T2: on that tick the grip point is within the push's flat reach (0.045 m and the bottle's radius) of the bottle's middle and no higher than 25 mm over its top. FORECAST: 180 of 180 on each tree.
+- T3: the thing asked for lies under 0.045 m and the bottle's radius and its own half width from the bottle's middle, so no grip point at it can be out of the push's reach of the bottle. FORECAST: in at least 170 of 180. If so, by my reading no way of the hand alone mends it and the place or the push is where it could be mended, both the table's.
+- LIMIT: the tool reads which tick and where; it does not ask pushWith on a copy, so "by the push" stays STATED until that is asked.
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers.
