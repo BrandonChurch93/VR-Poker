@@ -32,3 +32,7 @@ WHOSE: the far-dots file is mine. I change no test; a second row lands only on y
 THE ROW BY FILES, ITS NUMBER FROM ABOVE (added 9:23:12 PM MT; b6025/dots24.out): by the first rule alone the true read gives 0, 0, 0 px off the
  largest piece at ticks 40, 71, 100 and 1 px at tick 125 (524,376), on the old base and on wr2. The standing file's own rule takes
  524,376 into the opening on the still; whether the row would read 0 or 1 there is UNKNOWN until the file's rule is run on the list.
+PUT RIGHT (9:24:34 PM MT; b6025/rule25.out): the "0 or 1" above left out the rule's growing by 2 px. With the far-dots file's first rule as
+ it is written (largest piece, holes filled, grown 2 px), laid on the true read's list: 0, 0, 0, 0 px outside the opening at the four
+ ticks, on the old base and on wr2. My copy of the rule gives the file's logged 6, 5, 5, 4 on the still's own list. So the row by
+ files would read 0, 0, 0, 0 tonight; the standing row reads 6, 1, 4, 2 after its clauses.

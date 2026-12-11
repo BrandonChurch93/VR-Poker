@@ -1,0 +1,231 @@
+B6025 (6), the paper's row by files: the far-dots file's own first rule laid on each read's list. A print, no bar, by files; no draw.
+Written at 9:24:34 PM MT Dec 10. Disk 3211 MB. Words and tool first: 5119f97e. Nothing made, carried, placed or named. No bar moved.
+RED FIRST
+1. Line 4 stays NOT MET. This print is a number for the paper; it takes no dot away from the standing row.
+2. PUT RIGHT: dots24.out and the paper's added lines said the row by files would read "0 or 1" at tick 125 (524,376). dots24 left out
+   the rule's growing by 2 px. With the file's rule as it is written the number is 0. My slip; the two prints stand as pushed, with
+   this beside them.
+3. Clauses (b) and (c) and the teeth colours are not laid: they only take px into the opening, so the row's count is at most this.
+4. On wr2 the "still's list" column is the BASE's kept list, not wr2's (not kept). wr2's own log is laid beside instead.
+THE CHECK ON MY COPY OF THE RULE, as worded before the run: laid on the still's own list it gives 6, 5, 5, 4 at ticks 40, 71, 100, 125;
+ the file's log on the base says "by the first rule alone" 6, 5, 5, 4 (/tmp/l17/far_read.rough.log). The same at all four ticks.
+MEASURED (python3 t2_rule25.py, samples y turned over), px of each list outside the opening by the first rule, ticks 40, 71, 100, 125:
+ THE OLD BASE 695d329a
+  the still's own list:    6, 5, 5, 4   (the 13 dots and the 7 px beside, 20 px)
+  the turned read's list:  6, 5, 5, 4   (the same 20 px, px for px)
+  the true read's list:    0, 0, 0, 0
+ WR2 89529eaa
+  wr2's run's log:         6, 5, 5, 4   (/tmp/l18/far_wr2.rough.log)
+  the turned read's list:  6, 5, 5, 4   (the same 20 px)
+  the true read's list:    0, 0, 0, 0
+IN WORDS: by the file's own first rule, the read with the depth taken at the sample itself has no px outside the opening at any of the
+ four ticks, on the base and on wr2; the read with the turned depth has the still's 20 px, px for px. So the paper's row by files would
+ read 0, 0, 0, 0 on both files tonight.
+THE PRINTS: r25.base.raw, then r25.wr2.raw
+tick 40, samples as written: box x 428 to 692, y 305 to 464; triangles drawn on the grid 10122, of the piece 443; the still's list 1655 px, 0 of them outside the box; dots 6
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 6 (503,400 504,404 505,409 506,413 507,418 508,422)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 1649, off the largest 0 px; the still's list in the box 1649, 1, 1, 1, 1, 1, 1, off the largest 6 px
+   THE TURNED READ: its list 1649 px; in both lists 1641; in the read alone 8; in the still alone 14; dots in the read's list 0 of 6 (the part the same at 0)
+      dots not in the read's list: 503,400 504,404 505,409 506,413 507,418 508,422
+      in the read alone (the first 40): 458,377 548,385 554,384 569,394 634,380 650,374 651,376 656,374
+      in the still alone (the first 40): 447,378 449,379 503,400 504,404 505,409 506,413 507,418 508,422 511,381 516,392 520,382 521,393 528,383 533,395
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 6 (503,400 504,404 505,409 506,413 507,418 508,422)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 1649, off the largest 0 px; the still's list in the box 1649, 1, 1, 1, 1, 1, 1, off the largest 6 px
+   THE TRUE READ: its list 1649 px; in both lists 1641; in the read alone 8; in the still alone 14; dots in the read's list 0 of 6 (the part the same at 0)
+      dots not in the read's list: 503,400 504,404 505,409 506,413 507,418 508,422
+      in the read alone (the first 40): 458,377 548,385 554,384 569,394 634,380 650,374 651,376 656,374
+      in the still alone (the first 40): 447,378 449,379 503,400 504,404 505,409 506,413 507,418 508,422 511,381 516,392 520,382 521,393 528,383 533,395
+tick 40, samples y turned over: box x 428 to 692, y 305 to 464; triangles drawn on the grid 10122, of the piece 443; the still's list 1655 px, 0 of them outside the box; dots 6
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 6 (503,400 504,404 505,409 506,413 507,418 508,422); of the still's list 6 (503,400 504,404 505,409 506,413 507,418 508,422)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 1649, 1, 1, 1, 1, 1, 1, off the largest 6 px; the still's list in the box 1649, 1, 1, 1, 1, 1, 1, off the largest 6 px
+   THE TURNED READ: its list 1655 px; in both lists 1655; in the read alone 0; in the still alone 0; dots in the read's list 6 of 6 (the part the same at 6)
+      dots: 503,400 by teeth_lower at 1 sample (teeth_lower 225), needed teeth_lower: the same | 504,404 by teeth_lower at 1 sample (teeth_lower 224), needed teeth_lower: the same | 505,409 by teeth_lower at 1 sample (teeth_lower 225), needed teeth_lower: the same | 506,413 by teeth_lower at 1 sample (teeth_lower 224), needed teeth_lower: the same | 507,418 by teeth_lower at 1 sample (teeth_lower 225), needed teeth_lower: the same | 508,422 by teeth_lower at 1 sample (teeth_lower 224), needed teeth_lower: the same
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 6 (503,400 504,404 505,409 506,413 507,418 508,422)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 1649, off the largest 0 px; the still's list in the box 1649, 1, 1, 1, 1, 1, 1, off the largest 6 px
+   THE TRUE READ: its list 1649 px; in both lists 1649; in the read alone 0; in the still alone 6; dots in the read's list 0 of 6 (the part the same at 0)
+      dots not in the read's list: 503,400 504,404 505,409 506,413 507,418 508,422
+      in the still alone (the first 40): 503,400 504,404 505,409 506,413 507,418 508,422
+tick 71, samples as written: box x 430 to 721, y 298 to 463; triangles drawn on the grid 10088, of the piece 447; the still's list 6580 px, 0 of them outside the box; dots 1
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 6 (443,365 446,361 447,355 448,354 452,349 453,348); of the still's list 5 (445,362 446,356 447,355 448,358 451,350)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 6575, 1, 1, 1, 1, 1, 1, off the largest 6 px; the still's list in the box 6575, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 6581 px; in both lists 6562; in the read alone 19; in the still alone 18; dots in the read's list 0 of 1 (the part the same at 0)
+      dots not in the read's list: 448,358
+      in the read alone (the first 40): 443,365 446,361 448,354 452,349 453,348 460,364 469,363 582,370 618,399 627,365 637,393 647,389 649,363 661,384 664,361 668,382 673,380 676,360 698,364
+      in the still alone (the first 40): 445,362 446,356 448,358 451,350 454,365 455,375 457,376 459,377 465,379 469,380 473,381 477,382 481,383 508,392 539,401 540,368 543,402 549,403
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 5 (445,362 446,356 447,355 448,358 451,350)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 6575, off the largest 0 px; the still's list in the box 6575, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 6575 px; in both lists 6561; in the read alone 14; in the still alone 19; dots in the read's list 0 of 1 (the part the same at 0)
+      dots not in the read's list: 448,358
+      in the read alone (the first 40): 460,364 469,363 582,370 618,399 627,365 637,393 647,389 649,363 661,384 664,361 668,382 673,380 676,360 698,364
+      in the still alone (the first 40): 445,362 446,356 447,355 448,358 451,350 454,365 455,375 457,376 459,377 465,379 469,380 473,381 477,382 481,383 508,392 539,401 540,368 543,402 549,403
+tick 71, samples y turned over: box x 430 to 721, y 298 to 463; triangles drawn on the grid 10088, of the piece 447; the still's list 6580 px, 0 of them outside the box; dots 1
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 5 (445,362 446,356 447,355 448,358 451,350); of the still's list 5 (445,362 446,356 447,355 448,358 451,350)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 6576, 1, 1, 1, 1, 1, off the largest 5 px; the still's list in the box 6575, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 6581 px; in both lists 6580; in the read alone 1; in the still alone 0; dots in the read's list 1 of 1 (the part the same at 1)
+      dots: 448,358 by part 5 at 1 sample (head 11812), needed part 5: the same
+      in the read alone (the first 40): 661,384
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 5 (445,362 446,356 447,355 448,358 451,350)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 6576, off the largest 0 px; the still's list in the box 6575, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 6576 px; in both lists 6575; in the read alone 1; in the still alone 5; dots in the read's list 0 of 1 (the part the same at 0)
+      dots not in the read's list: 448,358
+      in the read alone (the first 40): 661,384
+      in the still alone (the first 40): 445,362 446,356 447,355 448,358 451,350
+tick 100, samples as written: box x 428 to 724, y 297 to 460; triangles drawn on the grid 10112, of the piece 460; the still's list 7455 px, 0 of them outside the box; dots 4
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 4 (441,355 443,352 535,458 615,428); of the still's list 5 (442,353 502,454 511,455 520,456 618,424)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 7456, 1, 1, 1, 1, off the largest 4 px; the still's list in the box 7450, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 7460 px; in both lists 7441; in the read alone 19; in the still alone 14; dots in the read's list 0 of 4 (the part the same at 0)
+      dots not in the read's list: 618,424 502,454 511,455 520,456
+      in the read alone (the first 40): 441,355 443,352 535,458 571,403 595,402 599,401 603,400 607,399 614,398 615,428 619,360 629,359 629,394 644,388 662,381 665,355 665,380 678,375 685,372
+      in the still alone (the first 40): 442,353 460,375 490,383 491,357 497,358 502,454 503,388 511,455 513,360 516,393 520,456 524,361 618,424 687,354
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 5 (442,353 502,454 511,455 520,456 618,424)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 7456, off the largest 0 px; the still's list in the box 7450, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 7456 px; in both lists 7441; in the read alone 15; in the still alone 14; dots in the read's list 0 of 4 (the part the same at 0)
+      dots not in the read's list: 618,424 502,454 511,455 520,456
+      in the read alone (the first 40): 571,403 595,402 599,401 603,400 607,399 614,398 619,360 629,359 629,394 644,388 662,381 665,355 665,380 678,375 685,372
+      in the still alone (the first 40): 442,353 460,375 490,383 491,357 497,358 502,454 503,388 511,455 513,360 516,393 520,456 524,361 618,424 687,354
+tick 100, samples y turned over: box x 428 to 724, y 297 to 460; triangles drawn on the grid 10112, of the piece 460; the still's list 7455 px, 0 of them outside the box; dots 4
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 5 (442,353 502,454 511,455 520,456 618,424); of the still's list 5 (442,353 502,454 511,455 520,456 618,424)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 7450, 1, 1, 1, 1, 1, off the largest 5 px; the still's list in the box 7450, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 7455 px; in both lists 7455; in the read alone 0; in the still alone 0; dots in the read's list 4 of 4 (the part the same at 4)
+      dots: 618,424 by part 4 at 1 sample (head 11590), needed part 4: the same | 502,454 by part 5 at 1 sample (head 11739), needed part 5: the same | 511,455 by part 5 at 1 sample (head 11739), needed part 5: the same | 520,456 by part 5 at 1 sample (head 11739), needed part 5: the same
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 5 (442,353 502,454 511,455 520,456 618,424)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 7451, off the largest 0 px; the still's list in the box 7450, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 7451 px; in both lists 7450; in the read alone 1; in the still alone 5; dots in the read's list 0 of 4 (the part the same at 0)
+      dots not in the read's list: 618,424 502,454 511,455 520,456
+      in the read alone (the first 40): 451,367
+      in the still alone (the first 40): 442,353 502,454 511,455 520,456 618,424
+tick 125, samples as written: box x 444 to 711, y 302 to 458; triangles drawn on the grid 10096, of the piece 435; the still's list 304 px, 0 of them outside the box; dots 2
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 6 (605,389 614,423 619,416 689,369 690,365 691,360); of the still's list 4 (617,419 690,365 691,360 691,361)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 299, 1, 1, 1, 1, 1, 1, off the largest 6 px; the still's list in the box 299, 2, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 305 px; in both lists 297; in the read alone 8; in the still alone 7; dots in the read's list 1 of 2 (the part the same at 1)
+      dots: 690,365 by part 5 at 1 sample (head 11837), needed part 5: the same
+      dots not in the read's list: 617,419
+      in the read alone (the first 40): 605,389 607,380 614,423 619,416 623,377 624,374 635,373 689,369
+      in the still alone (the first 40): 524,376 532,378 548,378 555,382 564,380 617,419 691,361
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 4 (617,419 690,365 691,360 691,361)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 299, off the largest 0 px; the still's list in the box 299, 2, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 299 px; in both lists 295; in the read alone 4; in the still alone 9; dots in the read's list 0 of 2 (the part the same at 0)
+      dots not in the read's list: 690,365 617,419
+      in the read alone (the first 40): 607,380 623,377 624,374 635,373
+      in the still alone (the first 40): 524,376 532,378 548,378 555,382 564,380 617,419 690,365 691,360 691,361
+tick 125, samples y turned over: box x 444 to 711, y 302 to 458; triangles drawn on the grid 10096, of the piece 435; the still's list 304 px, 0 of them outside the box; dots 2
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 4 (617,419 690,365 691,360 691,361); of the still's list 4 (617,419 690,365 691,360 691,361)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 299, 2, 1, 1, 1, off the largest 5 px; the still's list in the box 299, 2, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 304 px; in both lists 304; in the read alone 0; in the still alone 0; dots in the read's list 2 of 2 (the part the same at 2)
+      dots: 690,365 by part 5 at 1 sample (head 11837), needed part 5: the same | 617,419 by part 4 at 1 sample (head 11590), needed part 4: the same
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 4 (617,419 690,365 691,360 691,361)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 299, 1, off the largest 1 px; the still's list in the box 299, 2, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 300 px; in both lists 300; in the read alone 0; in the still alone 4; dots in the read's list 0 of 2 (the part the same at 0)
+      dots not in the read's list: 690,365 617,419
+      in the still alone (the first 40): 617,419 690,365 691,360 691,361
+== THE COUNTS, four ticks
+samples as written, the turned read: list 15995 px; in both 15941; in the read alone 54; in the still alone 53; the two lists differ at 107 px; dots in the list 1 of 13 (the part the same at 1)
+samples as written, the true read: list 15979 px; in both 15938; in the read alone 41; in the still alone 56; the two lists differ at 97 px; dots in the list 0 of 13 (the part the same at 0)
+samples y turned over, the turned read: list 15995 px; in both 15994; in the read alone 1; in the still alone 0; the two lists differ at 1 px; dots in the list 13 of 13 (the part the same at 13)
+samples y turned over, the true read: list 15976 px; in both 15974; in the read alone 2; in the still alone 20; the two lists differ at 22 px; dots in the list 0 of 13 (the part the same at 0)
+THE BAR, samples as written: (1) 10 or more dots, each part the same: NOT MET (1, 1); (2) the lists differ at 6 px or fewer: NOT MET (107); (3) the true read holds 3 dots or fewer: met (0) -> DOES NOT HOLD
+THE BAR, samples y turned over: (1) 10 or more dots, each part the same: met (13, 13); (2) the lists differ at 6 px or fewer: met (1); (3) the true read holds 3 dots or fewer: met (0) -> HOLDS ON THIS READ
+tick 40, samples as written: box x 428 to 692, y 305 to 464; triangles drawn on the grid 10117, of the piece 438; the still's list 1655 px, 0 of them outside the box; dots 6
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 6 (503,400 504,404 505,409 506,413 507,418 508,422)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 1649, off the largest 0 px; the still's list in the box 1649, 1, 1, 1, 1, 1, 1, off the largest 6 px
+   THE TURNED READ: its list 1649 px; in both lists 1641; in the read alone 8; in the still alone 14; dots in the read's list 0 of 6 (the part the same at 0)
+      dots not in the read's list: 503,400 504,404 505,409 506,413 507,418 508,422
+      in the read alone (the first 40): 458,377 548,385 554,384 569,394 634,380 650,374 651,376 656,374
+      in the still alone (the first 40): 447,378 449,379 503,400 504,404 505,409 506,413 507,418 508,422 511,381 516,392 520,382 521,393 528,383 533,395
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 6 (503,400 504,404 505,409 506,413 507,418 508,422)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 1649, off the largest 0 px; the still's list in the box 1649, 1, 1, 1, 1, 1, 1, off the largest 6 px
+   THE TRUE READ: its list 1649 px; in both lists 1641; in the read alone 8; in the still alone 14; dots in the read's list 0 of 6 (the part the same at 0)
+      dots not in the read's list: 503,400 504,404 505,409 506,413 507,418 508,422
+      in the read alone (the first 40): 458,377 548,385 554,384 569,394 634,380 650,374 651,376 656,374
+      in the still alone (the first 40): 447,378 449,379 503,400 504,404 505,409 506,413 507,418 508,422 511,381 516,392 520,382 521,393 528,383 533,395
+tick 40, samples y turned over: box x 428 to 692, y 305 to 464; triangles drawn on the grid 10117, of the piece 438; the still's list 1655 px, 0 of them outside the box; dots 6
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 6 (503,400 504,404 505,409 506,413 507,418 508,422); of the still's list 6 (503,400 504,404 505,409 506,413 507,418 508,422)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 1649, 1, 1, 1, 1, 1, 1, off the largest 6 px; the still's list in the box 1649, 1, 1, 1, 1, 1, 1, off the largest 6 px
+   THE TURNED READ: its list 1655 px; in both lists 1655; in the read alone 0; in the still alone 0; dots in the read's list 6 of 6 (the part the same at 6)
+      dots: 503,400 by teeth_lower at 1 sample (teeth_lower 225), needed teeth_lower: the same | 504,404 by teeth_lower at 1 sample (teeth_lower 224), needed teeth_lower: the same | 505,409 by teeth_lower at 1 sample (teeth_lower 225), needed teeth_lower: the same | 506,413 by teeth_lower at 1 sample (teeth_lower 224), needed teeth_lower: the same | 507,418 by teeth_lower at 1 sample (teeth_lower 225), needed teeth_lower: the same | 508,422 by teeth_lower at 1 sample (teeth_lower 224), needed teeth_lower: the same
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 6 (503,400 504,404 505,409 506,413 507,418 508,422)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 1649, off the largest 0 px; the still's list in the box 1649, 1, 1, 1, 1, 1, 1, off the largest 6 px
+   THE TRUE READ: its list 1649 px; in both lists 1649; in the read alone 0; in the still alone 6; dots in the read's list 0 of 6 (the part the same at 0)
+      dots not in the read's list: 503,400 504,404 505,409 506,413 507,418 508,422
+      in the still alone (the first 40): 503,400 504,404 505,409 506,413 507,418 508,422
+tick 71, samples as written: box x 430 to 721, y 298 to 463; triangles drawn on the grid 10084, of the piece 443; the still's list 6580 px, 0 of them outside the box; dots 1
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 8 (440,368 443,365 446,361 447,355 448,354 452,349 453,348 455,376); of the still's list 5 (445,362 446,356 447,355 448,358 451,350)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 6558, 1, 1, 1, 1, 1, 1, 1, 1, off the largest 9 px; the still's list in the box 6575, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 6567 px; in both lists 6545; in the read alone 22; in the still alone 35; dots in the read's list 0 of 1 (the part the same at 0)
+      dots not in the read's list: 448,358
+      in the read alone (the first 40): 440,368 443,365 446,361 448,354 452,349 453,348 455,376 457,377 460,364 469,363 582,370 618,399 627,365 637,393 647,389 649,363 661,384 664,361 668,382 673,380 676,360 698,364
+      in the still alone (the first 40): 445,362 446,356 448,358 451,350 452,373 453,372 453,373 454,365 454,372 454,373 454,374 455,371 455,372 455,373 455,374 455,375 456,372 456,373 456,374 456,375 457,373 457,374 457,375 457,376 459,377 465,379 469,380 473,381 477,382 481,383 508,392 539,401 540,368 543,402 549,403
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 5 (445,362 446,356 447,355 448,358 451,350)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 6558, off the largest 0 px; the still's list in the box 6575, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 6558 px; in both lists 6544; in the read alone 14; in the still alone 36; dots in the read's list 0 of 1 (the part the same at 0)
+      dots not in the read's list: 448,358
+      in the read alone (the first 40): 460,364 469,363 582,370 618,399 627,365 637,393 647,389 649,363 661,384 664,361 668,382 673,380 676,360 698,364
+      in the still alone (the first 40): 445,362 446,356 447,355 448,358 451,350 452,373 453,372 453,373 454,365 454,372 454,373 454,374 455,371 455,372 455,373 455,374 455,375 456,372 456,373 456,374 456,375 457,373 457,374 457,375 457,376 459,377 465,379 469,380 473,381 477,382 481,383 508,392 539,401 540,368 543,402 549,403
+tick 71, samples y turned over: box x 430 to 721, y 298 to 463; triangles drawn on the grid 10084, of the piece 443; the still's list 6580 px, 0 of them outside the box; dots 1
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 5 (445,362 446,356 447,355 448,358 451,350); of the still's list 5 (445,362 446,356 447,355 448,358 451,350)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 6557, 1, 1, 1, 1, 1, off the largest 5 px; the still's list in the box 6575, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 6562 px; in both lists 6561; in the read alone 1; in the still alone 19; dots in the read's list 1 of 1 (the part the same at 1)
+      dots: 448,358 by part 5 at 1 sample (head 11812), needed part 5: the same
+      in the read alone (the first 40): 661,384
+      in the still alone (the first 40): 452,373 453,372 453,373 454,372 454,373 454,374 455,371 455,372 455,373 455,374 455,375 456,372 456,373 456,374 456,375 457,373 457,374 457,375 457,376
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 5 (445,362 446,356 447,355 448,358 451,350)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 6557, off the largest 0 px; the still's list in the box 6575, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 6557 px; in both lists 6556; in the read alone 1; in the still alone 24; dots in the read's list 0 of 1 (the part the same at 0)
+      dots not in the read's list: 448,358
+      in the read alone (the first 40): 661,384
+      in the still alone (the first 40): 445,362 446,356 447,355 448,358 451,350 452,373 453,372 453,373 454,372 454,373 454,374 455,371 455,372 455,373 455,374 455,375 456,372 456,373 456,374 456,375 457,373 457,374 457,375 457,376
+tick 100, samples as written: box x 428 to 724, y 297 to 460; triangles drawn on the grid 10107, of the piece 455; the still's list 7455 px, 0 of them outside the box; dots 4
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 4 (441,355 443,352 535,458 615,428); of the still's list 5 (442,353 502,454 511,455 520,456 618,424)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 7448, 1, 1, 1, 1, off the largest 4 px; the still's list in the box 7450, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 7452 px; in both lists 7433; in the read alone 19; in the still alone 22; dots in the read's list 0 of 4 (the part the same at 0)
+      dots not in the read's list: 618,424 502,454 511,455 520,456
+      in the read alone (the first 40): 441,355 443,352 535,458 571,403 595,402 599,401 603,400 607,399 614,398 615,428 619,360 629,359 629,394 644,388 662,381 665,355 665,380 678,375 685,372
+      in the still alone (the first 40): 442,353 451,368 451,369 452,367 452,368 452,369 453,368 453,369 453,370 460,375 490,383 491,357 497,358 502,454 503,388 511,455 513,360 516,393 520,456 524,361 618,424 687,354
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 5 (442,353 502,454 511,455 520,456 618,424)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 7448, off the largest 0 px; the still's list in the box 7450, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 7448 px; in both lists 7433; in the read alone 15; in the still alone 22; dots in the read's list 0 of 4 (the part the same at 0)
+      dots not in the read's list: 618,424 502,454 511,455 520,456
+      in the read alone (the first 40): 571,403 595,402 599,401 603,400 607,399 614,398 619,360 629,359 629,394 644,388 662,381 665,355 665,380 678,375 685,372
+      in the still alone (the first 40): 442,353 451,368 451,369 452,367 452,368 452,369 453,368 453,369 453,370 460,375 490,383 491,357 497,358 502,454 503,388 511,455 513,360 516,393 520,456 524,361 618,424 687,354
+tick 100, samples y turned over: box x 428 to 724, y 297 to 460; triangles drawn on the grid 10107, of the piece 455; the still's list 7455 px, 0 of them outside the box; dots 4
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 5 (442,353 502,454 511,455 520,456 618,424); of the still's list 5 (442,353 502,454 511,455 520,456 618,424)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 7442, 1, 1, 1, 1, 1, off the largest 5 px; the still's list in the box 7450, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 7447 px; in both lists 7447; in the read alone 0; in the still alone 8; dots in the read's list 4 of 4 (the part the same at 4)
+      dots: 618,424 by part 4 at 1 sample (head 11590), needed part 4: the same | 502,454 by part 5 at 1 sample (head 11739), needed part 5: the same | 511,455 by part 5 at 1 sample (head 11739), needed part 5: the same | 520,456 by part 5 at 1 sample (head 11739), needed part 5: the same
+      in the still alone (the first 40): 451,368 451,369 452,367 452,368 452,369 453,368 453,369 453,370
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 5 (442,353 502,454 511,455 520,456 618,424)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 7442, off the largest 0 px; the still's list in the box 7450, 1, 1, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 7442 px; in both lists 7442; in the read alone 0; in the still alone 13; dots in the read's list 0 of 4 (the part the same at 0)
+      dots not in the read's list: 618,424 502,454 511,455 520,456
+      in the still alone (the first 40): 442,353 451,368 451,369 452,367 452,368 452,369 453,368 453,369 453,370 502,454 511,455 520,456 618,424
+tick 125, samples as written: box x 444 to 711, y 302 to 458; triangles drawn on the grid 10091, of the piece 430; the still's list 304 px, 0 of them outside the box; dots 2
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 6 (605,389 614,423 619,416 689,369 690,365 691,360); of the still's list 4 (617,419 690,365 691,360 691,361)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 299, 1, 1, 1, 1, 1, 1, off the largest 6 px; the still's list in the box 299, 2, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 305 px; in both lists 297; in the read alone 8; in the still alone 7; dots in the read's list 1 of 2 (the part the same at 1)
+      dots: 690,365 by part 5 at 1 sample (head 11837), needed part 5: the same
+      dots not in the read's list: 617,419
+      in the read alone (the first 40): 605,389 607,380 614,423 619,416 623,377 624,374 635,373 689,369
+      in the still alone (the first 40): 524,376 532,378 548,378 555,382 564,380 617,419 691,361
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 4 (617,419 690,365 691,360 691,361)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 299, off the largest 0 px; the still's list in the box 299, 2, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 299 px; in both lists 295; in the read alone 4; in the still alone 9; dots in the read's list 0 of 2 (the part the same at 0)
+      dots not in the read's list: 690,365 617,419
+      in the read alone (the first 40): 607,380 623,377 624,374 635,373
+      in the still alone (the first 40): 524,376 532,378 548,378 555,382 564,380 617,419 690,365 691,360 691,361
+tick 125, samples y turned over: box x 444 to 711, y 302 to 458; triangles drawn on the grid 10091, of the piece 430; the still's list 304 px, 0 of them outside the box; dots 2
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 4 (617,419 690,365 691,360 691,361); of the still's list 4 (617,419 690,365 691,360 691,361)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 299, 2, 1, 1, 1, off the largest 5 px; the still's list in the box 299, 2, 1, 1, 1, off the largest 5 px
+   THE TURNED READ: its list 304 px; in both lists 304; in the read alone 0; in the still alone 0; dots in the read's list 2 of 2 (the part the same at 2)
+      dots: 690,365 by part 5 at 1 sample (head 11837), needed part 5: the same | 617,419 by part 4 at 1 sample (head 11590), needed part 4: the same
+      rule25, the far-dots file's first rule (largest piece, holes filled, grown 2 px): px of the read's list outside that opening 0 (none); of the still's list 4 (617,419 690,365 691,360 691,361)
+      dots24, 4-joined pieces (the far-dots file's first rule: the largest is the opening): the read's list 299, 1, off the largest 1 px; the still's list in the box 299, 2, 1, 1, 1, off the largest 5 px
+   THE TRUE READ: its list 300 px; in both lists 300; in the read alone 0; in the still alone 4; dots in the read's list 0 of 2 (the part the same at 0)
+      dots not in the read's list: 690,365 617,419
+      in the still alone (the first 40): 617,419 690,365 691,360 691,361
+== THE COUNTS, four ticks
+samples as written, the turned read: list 15973 px; in both 15916; in the read alone 57; in the still alone 78; the two lists differ at 135 px; dots in the list 1 of 13 (the part the same at 1)
+samples as written, the true read: list 15954 px; in both 15913; in the read alone 41; in the still alone 81; the two lists differ at 122 px; dots in the list 0 of 13 (the part the same at 0)
+samples y turned over, the turned read: list 15968 px; in both 15967; in the read alone 1; in the still alone 27; the two lists differ at 28 px; dots in the list 13 of 13 (the part the same at 13)
+samples y turned over, the true read: list 15948 px; in both 15947; in the read alone 1; in the still alone 47; the two lists differ at 48 px; dots in the list 0 of 13 (the part the same at 0)
+THE BAR, samples as written: (1) 10 or more dots, each part the same: NOT MET (1, 1); (2) the lists differ at 6 px or fewer: NOT MET (135); (3) the true read holds 3 dots or fewer: met (0) -> DOES NOT HOLD
+THE BAR, samples y turned over: (1) 10 or more dots, each part the same: met (13, 13); (2) the lists differ at 6 px or fewer: NOT MET (28); (3) the true read holds 3 dots or fewer: met (0) -> DOES NOT HOLD
