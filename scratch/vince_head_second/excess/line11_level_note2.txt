@@ -1,0 +1,8 @@
+line11_level_note2.txt -- a dated note beside line11_level_note1.txt (which is not reworded), written 11:52:01 PM MT, Thursday December 10, by
+/root/vince_head_second: three corrections of my own to note 1, found on reading it again against the print.
+1. Note 1, item 3, last paragraph: "Rough reads the same kind (-3.1 to -4.5 in x 638..646)". By the print the rough numbers are -2.9 at x 638
+   and -3.1 to -4.5 in x 639..646. The range of x was wrong by one column.
+2. Note 1, item 4: "R / G about 1.47 to 1.61". RECKONED BY HAND again: q 13.9 gives about 1.46, q 17.6 about 1.61.
+3. Note 1, item 4: "the 9 middle columns would still read under 2.0". Said fully: of the 11 middle columns on film, 9 would read under 2.0
+   and 2 at 2.0 or over, RECKONED BY HAND from each column's move at S 0.20 taken 1.4 times; U3 allows 2 columns with none.
+Nothing else of note 1 is changed.
