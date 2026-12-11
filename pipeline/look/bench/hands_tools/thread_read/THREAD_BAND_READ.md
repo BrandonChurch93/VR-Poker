@@ -220,3 +220,26 @@ came back again.
   the hands' builder's ((FH7), (FH9)).
 
 No bar is written or moved by this. No trial is offered.
+
+## The dark by a row: on both sides or on one, added 21:18 MT (cr_sides.py: a table from t_cloth_rows.txt; no picture opened)
+
+What stood UNKNOWN (THREAD_TROUGH_PAGE_READ.md): whether the copies' dark by a row is paint or a cast shade. The
+cloth with the thread left out, over the box's cloth, 2 and 3 px off the row's line on either side (mean of the two
+lines), and on the line. Print: `t_cr_sides.txt`.
+
+| cuff, row | hem's side | on the line | far side |
+|---|---|---|---|
+| copy H3 cards, first and second | 0.70, 0.78 | 0.61, 0.70 | 0.70, 0.86 |
+| copy H3 ring | 0.75, 0.78 | 0.72, 0.69 | 0.73, 0.88 |
+| copy H4 lighter | 0.80, 0.89 | 0.75, 0.82 | 0.82, 0.84 |
+| copy H5 right | 0.83, 0.86 | 0.91, 1.03 | 0.94, 1.01 |
+| ours, the four cuffs, both rows | 0.94 to 1.00 | 0.93 to 1.16 | 0.96 to 1.06 |
+
+- On H3 and H4 the dark lies on both sides of the row, 0.70 to 0.89, and is deepest on the row's own line, 0.61 to
+  0.82. A shade cast by the thread from one lamp would lie on one side. Set beside, not proven: it reads as a furrow
+  the thread sits in, dark on both banks.
+- On H5 it lies on the hem's side alone (0.83, 0.86 against 0.94, 1.01), and the line itself is not dark.
+- 4 and 5 px off, the copies are back at 0.81 to 1.04.
+- Ours: nothing under 0.93 on either side or on the line.
+
+No bar is written or moved by this. No trial is offered.

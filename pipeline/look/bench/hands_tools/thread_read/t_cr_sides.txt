@@ -1,0 +1,8 @@
+copy H3 third cuff (cards): row at 17 px: hem's side 0.70 (2, 3 px off), 0.92 (4, 5); far side 0.70, 0.81; on the line 0.61; row at 38 px: hem's side 0.78 (2, 3 px off), 0.92 (4, 5); far side 0.86, 0.96; on the line 0.70
+copy H3 second cuff (ring): row at 16 px: hem's side 0.75 (2, 3 px off), 0.99 (4, 5); far side 0.73, 0.83; on the line 0.72; row at 37 px: hem's side 0.78 (2, 3 px off), 0.97 (4, 5); far side 0.88, 0.94; on the line 0.69
+copy H4 third cuff (lighter): row at 17 px: hem's side 0.80 (2, 3 px off), 0.91 (4, 5); far side 0.82, 0.88; on the line 0.75; row at 38 px: hem's side 0.89 (2, 3 px off), 1.02 (4, 5); far side 0.84, 0.93; on the line 0.82
+copy H5 right cuff: row at 19 px: hem's side 0.83 (2, 3 px off), 0.97 (4, 5); far side 0.94, 0.96; on the line 0.91; row at 41 px: hem's side 0.86 (2, 3 px off), 0.93 (4, 5); far side 1.01, 1.04; on the line 1.03
+ours rough right 400: row at 22 px: hem's side 0.94 (2, 3 px off), 1.04 (4, 5); far side 0.96, 0.99; on the line 1.04; row at 36 px: hem's side 0.96 (2, 3 px off), 1.01 (4, 5); far side 1.06, 1.01; on the line 0.94
+ours rough left 400: row at 25 px: hem's side 1.00 (2, 3 px off), 1.05 (4, 5); far side 1.03, 0.92; on the line 1.08; row at 43 px: hem's side 0.99 (2, 3 px off), 0.98 (4, 5); far side 1.02, 0.99; on the line 0.93
+ours film right 400: row at 20 px: hem's side 0.99 (2, 3 px off), 1.04 (4, 5); far side 1.01, 0.95; on the line 1.15; row at 34 px: hem's side 0.97 (2, 3 px off), 1.01 (4, 5); far side 1.01, 0.99; on the line 1.10
+ours film left 400: row at 25 px: hem's side 1.00 (2, 3 px off), 1.02 (4, 5); far side 1.02, 0.94; on the line 1.16; row at 42 px: hem's side 0.99 (2, 3 px off), 1.00 (4, 5); far side 1.01, 0.96; on the line 1.00
