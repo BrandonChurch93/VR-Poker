@@ -1,0 +1,9 @@
+a9, words and forecast before the read. Written 3:07:48 AM MT Dec 11, 2026 (clock read). List line 18, Q3, files alone: python3 -B a9.py. No draw, no make.
+WHY: q1.page.txt Q11 leaves the lump on the upper lip's rim at the right between a few moved points (29 in the laugh, 5 in the hold), the shapes' own
+  normals, what stands behind the rim, and the light.
+WHAT IS READ: a8.py with two prints more in each pose. The points of the upper half that differ between the two films: where they stand, how far they move,
+  which way. And the shapes' own normal steps, for the shapes that weigh: at how many skin points of the window they differ between the films, and how many
+  of those in the upper half.
+WHAT IT CANNOT SAY: what a lamp does with it; the readers' x 240 to 270, y 80 to 92 is the sheet's cell and I hold no map from it to the page's px.
+FORECAST, a guess: the upper half's moved points stand at the corners, within 25 px of the row's ends, and move under 2 px in the middle. The normal steps
+  differ in the same three shapes as the place steps (viseme_aa in the spoken shape), at the lower half mostly: under 1 in 5 of them in the upper half.
