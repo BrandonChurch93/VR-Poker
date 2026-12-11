@@ -55,9 +55,12 @@ $(tab $B film)
 3. THE LIT q LESS THE UNLIT q BY THE LIT Lum, the set OVER the line at the seat, in the steps 80..89, 120..129, 130..139, 160..169:
    rough -2.3, -5.0, -5.5, -7.4; film -2.5, -5.0, -5.5, -7.4. Addendum U's close view in the same steps: rough -2.3, -5.0, -5.5, -7.4;
    film -2.3, -5.0, -5.5, -7.4. Every step of the seat's three sets is printed above, and side by side in the awk table.
-4. So, by the kept stills and the head's files alone: at the seat view too the px over the line in line 11's columns show the head's own skin with
-   a white point colour, and the lit still's q stands under its own unlit q by an amount that goes with the lit still's Lum, by the same numbers
-   as at the close view in the steps of word 3. WHY the page's drawing does so is NOT read: UNKNOWN. That this is the cause of line 11's number is
-   NOT read: that number is the reader of record's alone. Line 11 stays NOT MET by name on placed film and placed rough. What follows is the
-   lead's to rule; the ladder of the line's paint is closed (B5985 (1)).
+4. So, by the kept stills and the head's files alone: at the seat view too the px over the line in line 11's columns are showing skin of its own
+   paint (on rough but for the 65 samples at 1 px over, word 1) with a point colour of 255 255 255 by the middle, and the lit still's q stands
+   under its own unlit q by an amount that goes with the lit still's Lum: in the steps of word 3 the seat's numbers are the close view's, or
+   0.2 from them (film, the step 80..89: -2.5 against -2.3). WHY the page's drawing does so is NOT read: UNKNOWN. That this is the cause of line
+   11's number is NOT read: that number is the reader of record's alone. Line 11 stays NOT MET by name on placed film and placed rough. What
+   follows is the lead's to rule; the ladder of the line's paint is closed (B5985 (1)).
+   (SECOND FORM of this writer: word 4 said "the same numbers" and "the head's own skin"; it now says where they differ and names the kind; done
+   before any print of it was pushed; no number changed, nothing run again.)
 TXT
