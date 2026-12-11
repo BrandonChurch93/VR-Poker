@@ -1,0 +1,36 @@
+cut | cards summed | cards whose built step on the cut is over 0.05 mm from the reckoned | greatest such difference, mm | built steps over 50 mm on the cut (card step)
+4888 | 5 | 0 | -0.01 | none
+5964 | 5 | 5 | +0.12 | none
+6208 | 5 | 0 | -0.01 | none
+6460 | 5 | 0 | -0.00 | none
+11980 | 5 | 0 | +0.00 | none
+12140 | 5 | 0 | -0.00 | none
+12560 | 5 | 0 | +0.00 | none
+12716 | 5 | 0 | +0.00 | none
+18716 | 5 | 0 | -0.01 | none
+20272 | 5 | 0 | +0.00 | none
+26332 | 5 | 0 | +0.01 | none
+26500 | 5 | 0 | +0.00 | none
+27888 | 5 | 0 | -0.00 | none
+31056 | 5 | 5 | +13.66 | card.5 50.78, card.10 51.75, card.38 51.47, card.39 52.06, card.40 51.16
+31336 | 5 | 0 | +0.00 | none
+31596 | 2 | 0 | -0.00 | none
+37280 | 5 | 5 | +2.54 | none
+37420 | 5 | 0 | -0.00 | none
+42092 | 5 | 0 | -0.00 | none
+46120 | 5 | 5 | +0.11 | none
+46452 | 5 | 0 | +0.00 | none
+47056 | 5 | 0 | +0.00 | none
+50964 | 5 | 5 | -4.59 | none
+51124 | 5 | 0 | +0.00 | none
+51304 | 2 | 0 | -0.01 | none
+53836 | 5 | 0 | +0.00 | none
+55152 | 5 | 0 | -0.00 | none
+55504 | 5 | 0 | +0.00 | none
+55656 | 5 | 5 | +0.14 | none
+57080 | 5 | 0 | +0.01 | none
+65476 | 5 | 0 | -0.00 | none
+66664 | 5 | 0 | +0.00 | none
+67040 | 5 | 0 | +0.00 | none
+67220 | 5 | 5 | -3.63 | none
+ALL: 164 cards; over 0.05 mm from the reckoned on the cut: 35
