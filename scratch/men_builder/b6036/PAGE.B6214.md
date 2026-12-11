@@ -26,7 +26,9 @@ WRONG: I hold no print of the distances, so the three last are guesses; the coun
 
 The line: rows 1 and 2 of tests/men.pacestep, RED BY NAME under the note, and the seven rows marked NOT MET
 (B3287 (3)) they stand beside.
-THE COUNT I HOLD (print on f0ce806f, 1:45 AM MT today): drawn steps that move the turn more than the band widens
+THE COUNT I HOLD (print of 12:10 AM MT today on the tree of e2777294, f0ce806f's parent, men.pacestep the same
+file on both; this line first said "on f0ce806f, 1:45 AM", a time and a tree I wrote and did not take from the
+print: my slip, mended after the push): drawn steps that move the turn more than the band widens
 on that step: Vince 9 of 122 from his rest, 27 of 551 cutting sip.1, 27 of 551 cutting sip.2 (the pins say 64 of
 549 and 63 of 550: the two red rows); Donnie 17 of 151, 68 of 606, 65 of 609, 68 of 606. The most over: Vince
 0.580 degrees, Donnie 0.239 degrees, in one drawn step. STATED in drawn.ts: 6.6 mm at the wrist a degree of the
@@ -42,7 +44,7 @@ and neither is mine to move without the lead's word.
 
 The line: the facereads bar 2.00 (tests/men.facereads, marked NOT MET; it waits on B3302, the faces' reader of
 the turn alone, the faces' owner's through the joiner).
-THE COUNT I HOLD (print on f0ce806f, Dec 11): calls of the whole face a drawing 7.80 with the pace against 2.00
+THE COUNT I HOLD (print of 12:38 AM MT today on f0ce806f's tree): calls of the whole face a drawing 7.80 with the pace against 2.00
 with none (Vince, the most 10); 16.14 to 16.54 against 4.00 (Donnie, the most 20). PRINTED NO BAR, the counting in
 it: 0.24 to 0.26 ms of a drawing's 0.88 to 0.94 ms for Vince, 0.39 to 0.40 of 1.00 to 1.04 for Donnie.
 A player does not see this as a shape. Whether he sees it at all (a frame late): UNKNOWN; headset UNKNOWN by name.
