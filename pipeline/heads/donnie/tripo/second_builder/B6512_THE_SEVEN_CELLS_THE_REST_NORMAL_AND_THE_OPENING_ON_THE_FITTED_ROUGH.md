@@ -1112,3 +1112,44 @@ over (his record, my NOT_MET.md). No word search of mine over
 shapes.test.mjs or the .md papers finds a row or ruling that asks
 the two tiers' upper lips alike; a search by words, so UNKNOWN
 whether one stands under other words.
+
+## SET RIGHT: LAUGH_PEAK's 12 weights ARE in pushed files (3:19 PM MT)
+
+Wrong words of mine above (wrong word 38), three of them:
+
+1. "The 18 values are his to give" and "cannot be made from
+   pushed files". LAUGH_PEAK stands in the second mouth's pushed
+   test: tests/world.donnie.mouthpage.test.ts at bcbbbe7c (branch
+   scratch/mouth_builder_second-b5300-read), line 169, blob
+   732af8f1 (one listing and one blob call; my /dev/shm copy
+   sha256 c030376f). It names 12 weights: jawOpen 0.6, the smile
+   pair 1.0, the cheekSquint pair 0.75, the lowerDown pair 1.0,
+   the upperUp pair 0.25, browOuterUpLeft 0.34, browOuterUpRight
+   0.38, browInnerUp 0.36. MEASURED by an inline compare (printed
+   "12 12 True"): they are the 12 of laughPeakA62f in the first
+   builder's upper_lip_by_parts.json, name for name, value for
+   value. Read against his records: yes, that one.
+   The other 6 of his draw's 18 weights not 0: UNKNOWN by name;
+   those are in page_c120.film.log, not pushed.
+2. "My opening and ring reads ran at a face of 7 weights". My
+   records hold TWO faces: "the test's laugh" (7) and "the laugh's
+   peak" (9: jawOpen 0.6, the same pairs, the upperUp pair 0.25).
+   The second is LAUGH_PEAK less its three brow weights.
+3. "The name LAUGH_PEAK stands in no file of the join's tree":
+   as a whole name, so; but LAUGH_PEAK_WEIGHTS stands in
+   tests/scene.sal.lip-rim.test.ts line 148 (Sal's, 9 weights)
+   and that test of the second mouth's is not in the join's tree.
+
+FORECAST, written before the run of a new reader
+(named_shapes_moves_in_a_box_of_rest_places.py, committed with
+this block): the three brow shapes, on four files (copies of the
+join's film db9ba1f1 and rough 6d6ee6fb; 2da45963; his base film
+1b847a62), box x -60 to 60, y -115 to -60 mm at rest:
+- V1: each brow shape moves 0 points in the box by more than
+  0.001 mm, on all four files (12 cells).
+- V2: each brow shape moves more than 0 points on the head.
+- V3: the lowest rest y of a point moved over 0.01 mm is above
+  -40 mm in all 12 cells.
+If V1 holds, my records' "the laugh's peak" numbers are the
+ring's places at LAUGH_PEAK's 12 named weights; not at his
+draw's 18, of which 6 stay UNKNOWN.
