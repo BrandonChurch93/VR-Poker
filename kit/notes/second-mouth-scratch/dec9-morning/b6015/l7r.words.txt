@@ -1,0 +1,28 @@
+l7r.words.txt: NOT MET line 7, the page rows; this part: rough row 10 (the one column) with the rough rows the same knob can turn (13, 4, 9). A read by files alone (B6011 (5c), B6015 (4)). No build, no make, no draw. Written 8:01:30 PM MT, Dec 10, before the tool's run.
+
+THE BARS, as the page's file and its kept log have them on wr2, my rough base carried (/tmp/l21/page_wr2.rough.log). None moved, none reworded:
+ Rough 10: inside the row (the outermost 10 columns at each end left out) no step of 3 px or more and no low point of 4 columns or fewer.
+   Today: 0 steps; 1 low point of 4 columns (x 234 to 237 at y 105, his left). RED. Its twin at his right stands 5 columns (x 157 to 161).
+ Rough 13, green today: the dark outward of the row's ends 15 and 26 px of a mouth of 162 px, 0.093 and 0.160 (bars 0.097 and 0.168, each within 0.04); the row 121 px, 0.747 (bar 0.735 within 0.04).
+ Rough 4, red today: level run 38 px against 14. Rough 9, red today: 3 low points against 6 to 8. Neither is opened here; their numbers are printed beside each step.
+
+THE ROAD READ: the knob upperRowWideIn.rough in pipeline/mouth/fit/donnie.json (mine): mouthSmileLeft 1.06, mouthSmileRight 1.15 today. His left alone, other numbers; his right stays. Nothing else.
+ In the way before any make: B5393 "No mend of the ends is opened"; the lead's word (B6011 (5c)).
+
+THE TOOL: t2_row10k.py, from t2_row13k.py (b6011). It lays wr2's rough 89529eaa at the laugh's peak (the record of wr2's kept laugh still) from the page's eye
+ (the seat's eye turned about the aim onto his head's forward line) and takes, a column at a time, the last px down where his upper teeth's draw stands nearest the eye. No light.
+ Low points by the page's own rule (its lines 535 to 541): a level run of columns with a higher edge at both sides.
+ The knob's rule as in fit_mouth.py: in mouthSmileLeft the row stands k times as far from x 0 on his left.
+ Beside: the same edge read at 8 places a px across, so the tip's width is said in eighths of a px, not in whole columns alone.
+
+THE CHECK, before any step is read: at 1.06 and 1.15 the tool must give back the page's own edge on wr2:
+ 125 columns; three low points, at columns 24 to 28, 47 to 84 and 101 to 104 from the row's first (the page's x 157 to 161, 180 to 217, 234 to 237), each run's two ends to the column.
+ If it does not, the print says THE CHECK FAILS and the tool rules nothing on row 10.
+
+WHAT FILES CANNOT SAY, named before the run:
+ My reckoner has read 1 px or more off at the pit, the class boxes, the notch and film's outline (B6015 (5)). Row 10 hangs on ONE column. So:
+ a step reckons row 10 met only if the tip reads 5 columns or more AND stands 5.5 px or wider by the eighths (half a px of room over the limit). A step that reads 5 columns with less room is said as UNKNOWN, not met.
+ Row 13 is reckoned from the page's own px by takings, as on film: the lit row's end at his left taken to move with the outline's end px for px, the mouth's 162 px taken to stay, the px the row takes taken from the dark. Takings, not readings.
+
+A ROAD RECKONS MET only if: the check passed; row 10 reckons met with the room above; row 13 reckons to hold at his left end and on the row's width; no new low point of 4 columns or fewer and no step of 3 px shows inside the row.
+ If none does I say so in one line and go on to line 8. No make without the lead's word.
