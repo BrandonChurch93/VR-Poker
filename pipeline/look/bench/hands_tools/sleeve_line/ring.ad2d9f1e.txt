@@ -1,0 +1,21 @@
+RING cloth points read (the part cuff, the main draw): left 927, right 927
+RING seed 1987: 9300 ticks stepped, 211 ticks read (111 planted, 100 spread); the wrists before given: 7 at the least
+RING left 120.00 mm: rings read 211, none 0; 29 to 29 points a ring; the solved line to the ring's middle: median 3.95 mm, most 3.95 mm (tick 8742); the drawn line to the ring's middle: most 3.95 mm (tick 4092); half-width 48.27 to 48.27 mm (tick 4092); the farthest point from the solved line 48.12 mm (tick 4092)
+RING left 160.00 mm: rings read 211, none 0; 29 to 29 points a ring; the solved line to the ring's middle: median 2.78 mm, most 2.78 mm (tick 8742); the drawn line to the ring's middle: most 2.78 mm (tick 4092); half-width 53.33 to 53.33 mm (tick 4092); the farthest point from the solved line 53.02 mm (tick 4092)
+RING left 200.00 mm: rings read 211, none 0; 29 to 29 points a ring; the solved line to the ring's middle: median 2.44 mm, most 2.44 mm (tick 8742); the drawn line to the ring's middle: most 2.44 mm (tick 8649); half-width 53.57 to 53.57 mm (tick 4092); the farthest point from the solved line 53.78 mm (tick 8649)
+RING left 40.00 mm: rings read 211, none 0; 91 to 91 points a ring; the solved line to the ring's middle: median 2.48 mm, most 2.48 mm (tick 4092); the drawn line to the ring's middle: most 2.48 mm (tick 4092); half-width 46.24 to 46.24 mm (tick 4092); the farthest point from the solved line 45.54 mm (tick 1674)
+RING left 80.00 mm: rings read 211, none 0; 58 to 58 points a ring; the solved line to the ring's middle: median 2.77 mm, most 2.77 mm (tick 4092); the drawn line to the ring's middle: most 2.77 mm (tick 4092); half-width 48.57 to 48.57 mm (tick 4092); the farthest point from the solved line 48.06 mm (tick 4092)
+RING right 120.00 mm: rings read 211, none 0; 29 to 51 points a ring; the solved line to the ring's middle: median 3.86 mm, most 104.64 mm (tick 4002); the drawn line to the ring's middle: most 84.29 mm (tick 4002); half-width 47.79 to 196.27 mm (tick 5115); the farthest point from the solved line 271.20 mm (tick 4002)
+RING right 160.00 mm: rings read 211, none 0; 29 to 54 points a ring; the solved line to the ring's middle: median 2.97 mm, most 83.37 mm (tick 5115); the drawn line to the ring's middle: most 72.58 mm (tick 2976); half-width 52.65 to 223.19 mm (tick 4001); the farthest point from the solved line 273.26 mm (tick 4001)
+RING right 200.00 mm: rings read 211, none 0; 29 to 49 points a ring; the solved line to the ring's middle: median 2.52 mm, most 94.64 mm (tick 5115); the drawn line to the ring's middle: most 77.22 mm (tick 3999); half-width 53.10 to 184.88 mm (tick 2976); the farthest point from the solved line 267.09 mm (tick 3999)
+RING right 40.00 mm: rings read 211, none 0; 93 to 141 points a ring; the solved line to the ring's middle: median 3.36 mm, most 44.63 mm (tick 4003); the drawn line to the ring's middle: most 40.10 mm (tick 4008); half-width 45.69 to 184.17 mm (tick 4004); the farthest point from the solved line 225.06 mm (tick 4004)
+RING right 80.00 mm: rings read 211, none 0; 41 to 70 points a ring; the solved line to the ring's middle: median 2.82 mm, most 99.95 mm (tick 4004); the drawn line to the ring's middle: most 82.86 mm (tick 4004); half-width 48.25 to 185.11 mm (tick 4002); the farthest point from the solved line 258.14 mm (tick 4003)
+RING most by kind of tick: left planted dist 3.95 mm
+RING most by kind of tick: left planted half 53.57 mm
+RING most by kind of tick: left spread dist 3.95 mm
+RING most by kind of tick: left spread half 53.57 mm
+RING most by kind of tick: right planted dist 104.64 mm
+RING most by kind of tick: right planted half 223.19 mm
+RING most by kind of tick: right spread dist 94.64 mm
+RING most by kind of tick: right spread half 199.62 mm
+RING TOTAL: the largest half-width 223.19 mm (right 160.00 mm, tick 4001); the farthest cloth point from the solved line 273.26 mm (right 160.00 mm, tick 4001)
