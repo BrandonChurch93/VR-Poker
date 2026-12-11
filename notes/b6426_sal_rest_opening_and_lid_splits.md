@@ -20,6 +20,15 @@ On paper only; nothing built, nothing placed, no third lid trial opened.
   4. `tests/head.sal-b2960-half-blink-slivers.test.ts` (**B2960 (3) / B2953**): half-blink (`0.50`, `0.75`) sliver shape `<= 1.10 / 1.15`, `|L-R| <= 0.04`, full blink (`1.00`) `0` sliver — turns **RED** unless `eyeBlinkLeft`/`Right` are retuned to the narrower rest opening.
   5. `tests/head.sal-b2953-scowl-upper-lid.test.ts` (**B2953 (2)/(4)**): scowl `upperDropFrac >= 0.08` and total opening `lidOpenPct` in **`[75%, 92%]`** of rest opening — shrinking rest from `13.0 -> 11.0 mm` scales the same mm drop by `1.18x`, risking `lidOpenPct < 75%` unless scowl upper-lid drop is scaled.
   6. The four sha256 pin rows (`sal.laughstrip.json`, `rough.cap.json`, `portraits.json`, and `places.json` `from.head`) would also turn RED on new GLB hashes.
+- **Additional faces' owner files that lean on the rest opening (B6447 (2), STATED by `/root/faces_owner_nine`; would turn if the rims move without the shapes retuned)**:
+  1. `tests/faces.smile-scowl`
+  2. `tests/faces.laugh-shapes`
+  3. `tests/faces.laugh-squeeze`
+  4. `tests/faces.sal-laugh-iris`
+  5. `tests/faces.sal-laugh-eye-arch`
+  6. `tests/faces.sal-card-look`
+- **Standing found-not-mended item added per B6447 (1) (MEASURED by `/root/faces_owner_nine`, no trial)**:
+  - On `sal-head.film.glb` close with the lower teeth row's weight at `0.50`, the lower row's band is broken at three places by the lower lip's skin rim rising over the teeth (not by gaps between teeth); at two of them `0 px` of the row show between the dark and the lip.
 
 ## (b) BY SUM — Trial 2 Laugh Openings (`9187458c5`) Over F1's 12.5 px Rest Opening
 
