@@ -899,3 +899,13 @@ ShaderLib/meshphysical.glsl.js lines 33, 34, 37, 40:
 beginnormal_vertex, morphnormal_vertex, defaultnormal_vertex,
 begin_vertex in that order; morphnormal_vertex.glsl.js line 11
 adds a shape's normal to objectNormal. The line above holds.
+
+## FORECAST: did his FILM ever carry a shape's normal (4:09 PM MT)
+
+My Y15 and Y16 read his rough alone. His message at 9e58ce90f
+says "The film file is not touched". Next, by file on copies in
+/dev/shm (git show of his commits, my reader af1c8c244's ALWAYS
+part, unchanged; no make): his film at 05706261d (the commit
+before the drop) and at 9e58ce90f.
+STATED, from no read:
+- U1: his film carried a NORMAL in 0 shapes at both commits.
