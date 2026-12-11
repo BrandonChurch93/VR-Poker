@@ -1,0 +1,28 @@
+     × film: night.first, seed 3: no tick shows the keys moving with no hand at them 23684ms
+     × rough: night.first, seed 3: no tick shows the keys moving with no hand at them 22134ms
+     × film: night.first, seed 7: no tick shows the keys moving with no hand at them 15631ms
+     × rough: night.first, seed 7: no tick shows the keys moving with no hand at them 14690ms
+     × film: night.first, seed 3: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece o
+     × rough: night.first, seed 3: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece 
+     × film: night.first, seed 7: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece o
+     × rough: night.first, seed 7: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece 
+     × film: night.first, seed 11: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece 
+     × rough: night.first, seed 11: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece
+     × film: night.first, seed 12: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece 
+     × rough: night.first, seed 12: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece
+     × film: night.first, seed 3: (j) no point of the drawn hand inside a piece of any pile on the table, whoever's 22644ms
+     × rough: night.first, seed 3: (j) no point of the drawn hand inside a piece of any pile on the table, whoever's 21341ms
+     × film: night.first, seed 7: (j) no point of the drawn hand inside a piece of any pile on the table, whoever's 15499ms
+     × rough: night.first, seed 7: (j) no point of the drawn hand inside a piece of any pile on the table, whoever's 14945ms
+     × film: night.first, seed 11: (j) no point of the drawn hand inside a piece of any pile on the table, whoever's 8570ms
+     × rough: night.first, seed 11: (j) no point of the drawn hand inside a piece of any pile on the table, whoever's 7980ms
+     × film: night.first, seed 12: (j) no point of the drawn hand inside a piece of any pile on the table, whoever's 14289ms
+     × rough: night.first, seed 12: (j) no point of the drawn hand inside a piece of any pile on the table, whoever's 13779ms
+     × film: night.first, seed 3: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part 22182ms
+     ✓ film: night.first, seed 3: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 1ms
+     × rough: night.first, seed 3: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part 21800ms
+     ✓ rough: night.first, seed 3: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 0ms
+     × film: night.first, seed 7: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part 15353ms
+     × film: night.first, seed 7: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 1ms
+     × rough: night.first, seed 7: (h) the joint of his right elbow steps no more than 60 mm in a tick of the part 14673ms
+     × rough: night.first, seed 7: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 1ms
