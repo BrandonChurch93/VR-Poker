@@ -1,0 +1,51 @@
+watchSends: 100 lines of the test file, 3397 characters as plain JS
+dist stamp: commit a6f6f69793876ba083fc989fb476906756a49786, changes "", lobbyStill true
+B-PRINT turn 1 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.83 s after it
+B-PRINT turn 2 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.68 s after it
+B-PRINT turn 3 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.68 s after it
+B-PRINT turn 4 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.73 s after it
+B-PRINT turn 5 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.91 s after it
+B-PRINT turn 6 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.76 s after it
+B-PRINT turn 7 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.83 s after it
+B-PRINT turn 8 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 289 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.73 s after it
+B-PRINT turn 9 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.63 s after it
+B-PRINT turn 10 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.69 s after it
+B-PRINT turn 11 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.66 s after it
+B-PRINT turn 12 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.68 s after it
+B-PRINT turn 13 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 290 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.69 s after it
+B-PRINT turn 14 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 288 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.59 s after it
+B-PRINT turn 15 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 288 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 0.00 s after it
+B-PRINT turn 16 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 0 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.65 s after it
+B-PRINT turn 17 after the seat: 14 calls for 14 loads, 5637636 B, most for one load 1, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 4.14 s after it; most sent: texSubImage2D #13 level 0 at 0,0: 1 calls, 5622032 B | texSubImage2D #9 level 0 at 0,0: 1 calls, 4096 B | texSubImage2D #10 level 0 at 0,0: 1 calls, 4096 B
+B-PRINT turn 18 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.70 s after it
+B-PRINT turn 19 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.65 s after it
+B-PRINT turn 20 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.78 s after it
+B-PRINT turn 21 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.62 s after it
+B-PRINT turn 22 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 291 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.68 s after it
+B-PRINT turn 23 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 291 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.71 s after it
+B-PRINT turn 24 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.69 s after it
+B-PRINT turn 25 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.72 s after it
+B-PRINT turn 26 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.70 s after it
+B-PRINT turn 27 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.64 s after it
+B-PRINT turn 28 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 0.00 s after it
+B-PRINT turn 29 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 0 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.68 s after it
+B-PRINT turn 30 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.63 s after it
+B-PRINT turn 31 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.67 s after it
+B-PRINT turn 32 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 291 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.66 s after it
+B-PRINT turn 33 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.66 s after it
+B-PRINT turn 34 after the seat: 5 calls for 5 loads, 14624 B, most for one load 1, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.98 s after it; most sent: texSubImage2D #9 level 0 at 0,0: 1 calls, 4096 B | texSubImage2D #10 level 0 at 0,0: 1 calls, 4096 B | texSubImage2D #11 level 0 at 0,0: 1 calls, 4096 B
+B-PRINT turn 35 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.93 s after it
+B-PRINT turn 36 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.86 s after it
+B-PRINT turn 37 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.89 s after it
+B-PRINT turn 38 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.76 s after it
+B-PRINT turn 39 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.69 s after it
+B-PRINT turn 40 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.81 s after it
+B-PRINT turn 41 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.72 s after it
+B-PRINT turn 42 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.67 s after it
+B-PRINT turn 43 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.60 s after it
+B-PRINT turn 44 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.72 s after it
+B-PRINT turn 45 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.85 s after it
+B-PRINT turn 46 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.67 s after it
+B-PRINT turn 47 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 292 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 3.70 s after it
+B-PRINT turn 48 after the seat: 0 calls for 0 loads, 0 B, most for one load 0, 291 draw calls; callbacks run 2; seated true; context lost 0; the drawer waited 0.00 s after it
+B-PRINT film, 48 turns given one at a time after the seat was taken (Sit offered 15.73 s after the address; seated 0.04 s after the press; then 2 s; the 48 turns took 184.55 s): turns with a load 2 (17, 34); loads in all 19, calls that send data 19, bytes 5652260; the most calls for one load in a turn 1; turns that drew 46, draw calls by turn: 290 290 290 290 290 290 290 289 290 290 290 290 290 288 288 0 292 292 292 292 292 291 291 292 292 292 292 292 0 292 292 291 292 292 292 292 292 292 292 292 292 292 292 292 292 292 292 291; drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)

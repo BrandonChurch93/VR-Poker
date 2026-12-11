@@ -1,0 +1,33 @@
+load before: 3.45 3.02 1.89 6/308 26519
+drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+THE STEPS, s: address to Sit offered 16.23; press to seated 0.04; the 2 s wait; the row's ask for the drawer's name stood 7.75; the reload asked 9.81 after the press
+THE ROW'S NUMBER HERE (not the row): reload asked to committed 5.40 s (bar 5)
+documents, each by its first line: 1797006078292:http://127.0.0.1:34287/?tier=film&seed=7&sw=0 | 1797006104345:http://127.0.0.1:34287/?tier=film&seed=7&sw=0
+documents seen: 3; the document's ask reached the server 0.657 s after the reload was asked; asks at the server between ask and commit: 1
+old page beforeunload: 0.652 s by the page's clock (line reached the reader 0.654 s)
+old page pagehide: no line
+old page unload: no line
+old page visibility: no line
+old page frames given (requestAnimationFrame callbacks ended): 69 in all; before the press 67; press to seated 0; seated to the name ask 0; during the name ask 1; name answered to the reload ask 0; after the reload ask 1
+old page frames with draw calls: 2
+FRAME 63, ended -10.314 s against the reload ask (-0.51 s against the press), 10373.5 ms on the page's thread: 291 draw calls, 1714830 triangles, 7 clears, 0 blits, 90 program links
+   target fb3 1280x720: 126 calls (43.3 %), 881943 triangles (51.4 %), 1 clears
+   target fb7 2048x2048: 79 calls (27.1 %), 496309 triangles (28.9 %), 1 clears
+   target fb4 512x512: 31 calls (10.7 %), 127025 triangles (7.4 %), 1 clears
+   target fb6 512x512: 30 calls (10.3 %), 104709 triangles (6.1 %), 1 clears
+   target fb5 512x512: 23 calls (7.9 %), 104840 triangles (6.1 %), 1 clears
+   target fb2 1280x720: 1 calls (0.3 %), 2 triangles (0.0 %), 1 clears
+   target screen 1280x720: 1 calls (0.3 %), 2 triangles (0.0 %), 1 clears
+FRAME 69, ended 0.636 s against the reload ask (10.44 s against the press), 654.4 ms on the page's thread: 290 draw calls, 1714786 triangles, 7 clears, 0 blits, 12 program links
+   target fb3 1280x720: 125 calls (43.1 %), 881899 triangles (51.4 %), 1 clears
+   target fb7 2048x2048: 79 calls (27.2 %), 496309 triangles (28.9 %), 1 clears
+   target fb4 512x512: 31 calls (10.7 %), 127025 triangles (7.4 %), 1 clears
+   target fb6 512x512: 30 calls (10.3 %), 104709 triangles (6.1 %), 1 clears
+   target fb5 512x512: 23 calls (7.9 %), 104840 triangles (6.1 %), 1 clears
+   target fb2 1280x720: 1 calls (0.3 %), 2 triangles (0.0 %), 1 clears
+   target screen 1280x720: 1 calls (0.3 %), 2 triangles (0.0 %), 1 clears
+frames of the old page, each: n, end s against the reload ask, draw calls: 1:-25.424:0 2:-25.407:0 3:-25.377:0 4:-25.325:0 5:-25.275:0 6:-25.244:0 7:-25.132:0 8:-25.067:0 9:-24.997:0 10:-24.995:0 11:-24.990:0 12:-24.970:0 13:-24.787:0 14:-24.631:0 15:-24.491:0 16:-24.326:0 17:-24.155:0 18:-24.135:0 19:-24.128:0 20:-24.123:0 21:-23.650:0 22:-23.641:0 23:-23.640:0 24:-23.611:0 25:-23.599:0 26:-23.575:0 27:-23.571:0 28:-23.388:0 29:-23.384:0 30:-23.373:0 31:-23.356:0 32:-23.316:0 33:-23.295:0 34:-23.257:0 35:-23.205:0 36:-23.174:0 37:-23.169:0 38:-23.162:0 39:-23.152:0 40:-23.105:0 41:-23.098:0 42:-23.050:0 43:-22.616:0 44:-22.614:0 45:-22.600:0 46:-22.589:0 47:-22.177:0 48:-22.174:0 49:-22.171:0 50:-22.152:0 51:-22.133:0 52:-21.884:0 53:-21.880:0 54:-21.852:0 55:-21.845:0 56:-21.840:0 57:-21.808:0 58:-21.801:0 59:-21.724:0 60:-21.722:0 61:-21.697:0 62:-20.687:0 63:-10.314:291 64:-10.303:0 65:-10.303:0 66:-10.204:0 67:-10.198:0 68:-0.019:0 69:0.636:290
+processor seconds between the reload ask and the commit, by chrome process type: browser 0.10; zygote 0.00; gpu-process 16.64; utility 0.08; renderer 0.82 (wall 5.40 s)
+processor seconds from launch to the reload ask: browser 1.46; zygote 0.08; gpu-process 41.13; utility 0.52; renderer 13.80
+new document: first line -26.037 s after the reload ask (23 lines before the reader closed)
+load after: 3.24 3.02 1.93 2/325 26619

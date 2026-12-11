@@ -1,0 +1,6 @@
+dist stamp: commit a6f6f69793876ba083fc989fb476906756a49786, changes "", lobbyStill true
+G-PRINT film: Sit offered 15.85 s after the address; press to seated 0.04 s; 96 turns after the press took 127.21 s; drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+G-PRINT film: 90 programs linked before the press (73 turns given), 96 turns given after it when read; first built after the press (two sources no link before had): 1; linked again from sources linked before: 12
+   FIRST BUILT on turn 49 after the press, 71.34 s after it: (none) MeshPhysicalMaterial [USE_MAP USE_SHADOWMAP]
+   linked again, by turn after the press (turn:count): 1:12
+   the turns' own times, s after the press (turn 1, 6, 16, 17, 32, 48, 64, 80, 96): 9.64, 15.23, 30.27, 30.28, 49.02, 67.59, 90.17, 108.70, 127.18
