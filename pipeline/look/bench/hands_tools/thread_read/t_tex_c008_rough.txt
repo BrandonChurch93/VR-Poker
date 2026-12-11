@@ -1,0 +1,1 @@
+denim_color 404445 11f35a87d68c; denim_normal 131922 cfd5f04d1563; denim_rough 11849 eda1f2914369; rough_sheet_colour 541256 8a6a606a8475; rough_sheet_normal 400859 cf03d860a2cd; rough_sheet_orm 57344 7f138ff7a870; rough_sheet_shine 198 2e44e5d7001d; rough_sheet_shine_colour 149 e531eef4c5cf;

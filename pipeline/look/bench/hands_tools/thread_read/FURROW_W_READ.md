@@ -368,3 +368,75 @@ said within 0.5 (see below: by the picture it did not).
 - So my 10:53 PM words "(RF6) OUTSIDE on film's right cuff, +1.7 steps" under the thread's run were the tool's own lay,
   not the picture. By the kept lay (RF6) reads inside there at frame 400. Rough at frame 833 (+1.1) is NOT read again:
   I had cleared those stills; it is UNKNOWN until they are drawn again.
+
+## Added 23:16 MT: a sixth way ON PAPER: the gaps' dark and the cloth's dark together. Forecast before any picture is made
+
+What it is: frw6_build.py with what the two ways already read had, at once: the cloth's dark through the row's line as in
+the thread's run (rough depth 0.65, no share; film depth 0.80, share 0.15; bell 0.0044), the thread's half width 0.00212,
+and in the gaps between stitches the thread's colour at share 0.08. Nothing new is made up for it. Why read it: the
+cloth's dark is what (RF1), (RF3) and (RF4) read (inside at frame 400 but for (RF3)'s one row); the gaps' dark is what
+the row's own columns read (the copies' numbers on rough at 0.08). On the copies both read at once.
+
+Controls to be made first: gap 0 with the rest gives the thread's run's picture back (0 texels); depth 0 and half
+0.00232 with gap 0.08 gives the fifth way's picture back (0 texels).
+
+Forecast, the sheet's 12 rows on the fed pictures: 0 failed. Widths about 0.0005 under the thread's run's (which were
+film 0.0256, 0.0275, 0.0276 and rough 0.0251, 0.0270, 0.0257): film's near twin 0.0268 to 0.0273, rough's 0.0263 to
+0.0268, under 0.028.
+
+Forecast, the page at frame 400 (not drawn; it will be named to the lead before it is):
+- (RF1), (RF3), (RF4): as the thread's run read them, within 0.02, 0.005 W and 0.005: (RF1) 0.67 to 0.76; (RF3)'s left
+  first row still 0.036 to 0.040 and so on or outside its bar; (RF4) 0.925 to 0.945.
+- (T1): up by 0.01 to 0.03 from the thread's run's (film right 1.379): 1.39 to 1.41, inside.
+- r/g of the thread: I EXPECT A RED HERE. The thread's run read 1.397 and 1.379 on rough, 1.397 and 1.397 on film; the
+  gaps' dark alone raised r/g by 0.020 to 0.023 at every share. Together: 1.40 to 1.42 on three or four cuffs, against
+  the bar's 1.40. If so the way falls on (T2) as it is and is not offered.
+- The row's own columns: as the fifth way's at 0.08 on rough (thread by colour about 0.8, luma about 0.7); on film the
+  luma lower than the fifth way's 0.87 since the cloth beside is darker: about 0.9 to 1.0 of the cloth BESIDE (the
+  divisor falls with the cloth's dark, so this number may read WORSE while the picture is darker: said beforehand).
+- The hem's rim and last 3 px by the kept lay: within 0.2 step.
+
+## Added 23:21 MT: the sixth way, its pictures and the sheet's rows (MEASURED; no draw yet)
+
+- Controls (t_frw7_controls.txt): gap 0 with the rest gives the thread's run's picture back, 0 texels of 983,040 (rough)
+  and of 1,048,576 (film). The sixth against the thread's run's: 1,844 and 5,138 texels differ. On film the colour
+  picture alone differs between the two.
+- The sheet's 12 rows on the fed pictures: 0 failed. Widths (wrist, near, far): film 0.0250, 0.0267, 0.0271; rough 0.0244,
+  0.0261, 0.0252. Forecast: 0 failed HELD; the near twin's width MISSED low by 0.0001 (film, said 0.0268 to 0.0273) and
+  by 0.0002 (rough, said 0.0263 to 0.0268).
+- B6060 (4) done on scratch: the new page row's film limit is 360 s with the measured reason beside it; its 8 rows read
+  again on the page as it stands: 8 failed of 8, rough's draw 27.3 s, film's 198.3 s; the tree back at ad2d9f1e, 0 changed.
+
+## Added 23:24 MT: MY SLIP on the order, and the sixth way on the page at frame 400, rough (MEASURED; a read only)
+
+MY SLIP: the forecast above was written at 23:16 MT, before any picture of the sixth way was made, but it was NOT pushed
+then. My mail of 11:21 PM MT said it was pushed; that was wrong. Rough was drawn at 23:21 to 23:22 MT and read before
+this push. So the push does not show that the forecast stood before rough's draw: that order is STATED by me alone. The
+forecast for film is pushed with this section, before film is drawn.
+
+The second control named above was made only now: gap 0.08 alone (no cloth's dark, the half as it stands) gives the
+fifth way's picture back, 0 texels of 983,040 (rough) and of 1,048,576 (film).
+
+Rough, frame 400 (frw7.sh, frw7_read.sh, frw7_more.sh; t_frw7_rough.txt, t_frw7_tab_rough.txt, t_frw7_t2_rough.txt,
+t_frw7_rough_hem.txt, t_frw7_rough_frozen_hem.txt, t_frw7_rough_hem_near.txt, t_frw7_hue_rough.txt, t_frw7_width_rough.txt):
+
+- Controls: the same draw twice 0 px; as it stands against the kept still of the thread's run 0 px; the sixth against
+  as it stands 16,000 px differ, 6,092 by more than 8 of 255.
+- (RF1) lowest line by the first, second row: right 0.69, 0.67; left 0.64, 0.75 (bar 0.59 to 0.81: inside). Forecast
+  0.67 to 0.76: the left's first row MISSED low by 0.03.
+- (RF2): right -2, -1 px; left -1, -1 px (bar 2 px: inside).
+- (RF3) under 0.95 over: right 0.031, 0.027 W; left 0.040, 0.036 W (bar 0.017 to 0.038: the left's first row OUTSIDE by
+  0.002, as forecast).
+- (RF4) span over box: right 0.940, left 0.937 (bar 0.903 to 0.952: inside; forecast held).
+- (RF5) by the bar's own tool: (T1) right 1.500, left 1.544 (bar 1.37 to 1.61); r/g right 1.400, left 1.379 (bar 1.34 to
+  1.40); the tool calls nothing outside. Forecast 1.40 to 1.42 on three or four cuffs: on rough one cuff reads 1.400, on
+  the bar's edge and not over it, and the other 1.379: the red I forecast did NOT read on rough.
+- (RF6), said twice. By the tool as it stands: last 3 px right 38.2 to 38.1, left 36.9 to 36.4; rim right 60.5 to 60.5,
+  left 59.1 to 58.7. By the kept lay: last 3 px right 38.2 to 38.1, left 36.9 to 37.0; rim right 60.5 to 60.5, left 59.1
+  to 59.1. Px that differ within 6 px of the hem's line: 0 and 0 (the nearest 7.8 px right, 8.6 px left).
+- The cuff's median by the hem tool (no bar): right 49.1 to 42.5, left 48.8 to 43.3 (falls 6.6 and 5.5 steps). The last
+  3 px over that median reads 0.777 to 0.897 and 0.757 to 0.854: the number rose because its divisor fell; not MET.
+- The cloth's hue by the first row, thread left out: red less blue steps +5.0 (right), +8.0 (left) from the box's (the
+  copies +15.5 to +41.6); blue's fall over red's 0.95, 1.08.
+- The sheet's method on the page (no bar): right 0.0367, 0.0382; left 0.0328, 0.0350 (as it stands 0.0346, 0.0351;
+  0.0307, 0.0321; the copies 0.0254 to 0.0392).

@@ -1,0 +1,8 @@
+controls for the sixth way's pictures:
+rough, gap 0 with the rest against the thread's run's picture: texels that differ: 0 of 983040; greatest step 0; rows y -
+rough, the sixth against the thread's run's: texels that differ: 1844 of 983040; greatest step 159; rows y 226..743
+film, gap 0 with the rest against the thread's run's picture: texels that differ: 0 of 1048576; greatest step 0; rows y -
+film, the sixth against the thread's run's: texels that differ: 5138 of 1048576; greatest step 207; rows y 846..1007
+film, which pictures differ between the sixth and the thread's run's: denim_color.png 
+rough, gap 0.08 alone (no cloth's dark, half as it stands) against the fifth way's picture: texels that differ: 0 of 983040; greatest step 0; rows y -
+film, gap 0.08 alone (no cloth's dark, half as it stands) against the fifth way's picture: texels that differ: 0 of 1048576; greatest step 0; rows y -
