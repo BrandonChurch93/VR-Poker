@@ -1,0 +1,33 @@
+rows7.c113.paper.txt -- written 12:33:23 PM MT Dec 11 (clock read). For B6413 (2). From draw c113 (the base film 1b847a62 on bcbbbe7c, c112's lay with one print, read by no row; begun 12:21:41 PM, ended 12:32:19 PM by the chain's own clock reads). No src line, no number moved, no test of the branch changed. This paper names NO value for normalsUp and asks no draw.
+
+1. THE DRAW AGAINST ITS FORECASTS (MEASURED: python3 c113r.py page_c113.film.log page_c112.film.log c113.lowest c113.prog 40; out: c113r.out)
+D1 HELD: 8 failed, 8 passed; red by place 1, 5, 7, 8, 9, 12, 13, 15, as c112; marks and titles the same row by row.
+D2 HELD in what it meant, with a miss in its number: c112's scratch print lines come back to the letter, but they are 18, not the 40 my words said.
+D3 HELD: 2379 px in 132 columns; 2288 (0.962) on the teeth_upper draw, 91 on the head's draw.
+D4 HELD: r 0.73 over the 2288 px (lit over paint against the stored normal's sky share).
+D5 HELD: mean Lum as lit 169.96 by the readers' weights (paint alone 198.18); 168.34 and 196.66 by the page's weights.
+D6 HELD: lowest disk 3165 MB at 12:23:16 PM; memory 7158, 7145, 7145 MB.
+D7 HELD: teeth_upper holds 0 shape steps of its normals. 0 of 2379 px stand outside his top lamp's cone.
+
+2. THE TEETH'S OWN LINE OF LIGHT ON SKY SHARE
+Over the 2288 px: lit over paint = 0.201 + 0.918 x share, r 0.73; the px stand off it by 0.085.
+The line is NOT straight. By fifths of the share (mean share: mean lit over paint): 0.57: 0.692 | 0.71: 0.879 | 0.74: 0.917 | 0.77: 0.916 | 0.80: 0.903.
+So the r of 0.73 rests on the lowest fifth; over the upper four fifths lit over paint moves by 0.04 and not one way. By picture row (23 rows of 20 px or more) r is 0.14.
+The stored normal's angle with straight up: mean 63.5, least 48.3, most 141.1 degrees. Paint alone 123.7 to 221.9; as lit 31.4 to 223.5.
+
+3. THE CARRY TO ANOTHER TURN: THE WORDS CANNOT BE CARRIED BY THIS PRINT, AND WHY (MEASURED: python3 c113s.py <base film> mp.base.ts page_c112.film.log lights.base.ts c112g.py c112w.py donnie.fit.base.json page_c113.film.log 40; out: c113s.out)
+(a) S1 MISSED. The print holds, for each px, the stored normal's angle with straight up alone. A turn about the across axis needs the normal's three parts at the px. I took the file's normal at the triangle's least point in their place: it stands within 2 degrees of the page's angle on 0.299 of the px only (5.7 degrees apart in the mean, 67.2 at the most). The carry px by px is not sound.
+(b) The line of part 2 is laid across px at ONE turn. That a px moves along it when its normal turns is not measured; and the line is bent.
+(c) Rows 12 right and 13 cut on R over 127; the print holds Lum.
+What the sum gives all the same, as an ESTIMATE OF THE WAY ONLY, not a forecast (c113s.out holds its whole table):
+- Row 7: with turn taken off, the outline's mean Lum falls, by the sum about 1 Lum (0.006 of the row) for each degree at the key's turn if the whole line is taken. By the upper four fifths' flat run it would be far less. The two do not agree; row 7's forecast for a named turn is not writable from this print.
+- Row 3 (green on the base): its right stand-in reads 0.703 at the key's turn against the bar of 0.72 and RISES as turn is taken off; the left falls (0.828 against 0.84). A turn taken off moves row 3 right toward its bar. The stand-in is by the readers' weights; the row's own value is not carried.
+- Row 6 (green): stand-ins 0.752 left, 0.613 right at the key's turn against 0.78 and 0.75; left falls, right rises with turn taken off.
+- Rows 12 right and 13: 309 of the outline's px stand under Lum 127 at the key's turn already (60 in the left tenth of the columns, 118 in the right); the count rises as turn is taken off. S4 MISSED. So a turn taken off would move the row as lit at its ends: rows 12 and 13 (and 5, 9 by the same px) are NOT free of the key. How far is not readable from Lum.
+- S2 MISSED by 0.018 (slope 0.918, I said 0.3 to 0.9). S5 MISSED (row 3 left moves 0.056 and row 6 right 0.058 over the table; I said under 0.05). S3 HELD within the sum only.
+
+4. WHAT STANDS
+No number in my own file is named: the paper has no forecast that brings row 7 inside its bar and shows no green row taken out. B6306 (7) is not met by this paper.
+What would make the carry writable (not asked, not made): the same draw once more with the stored normal's three parts at each px in place of its angle (one print line changed, read by no row; cost as c113: 10 min 38 s, lowest disk 3165 MB), AND R beside Lum for rows 12 and 13. Even then (b) stands: only a draw at another turn measures it, and that names a value, which is the lead's to open.
+Rows 7 and 8 stay RED by name.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

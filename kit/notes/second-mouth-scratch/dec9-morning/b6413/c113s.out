@@ -1,0 +1,23 @@
+c112w.py:127: RuntimeWarning: invalid value encountered in divide
+  fn = np.cross(QM[:, 1] - QM[:, 0], QM[:, 2] - QM[:, 0]); fn = fn / np.linalg.norm(fn, axis=1)[:, None]; faces = ((EYE - qmid) * fn).sum(1) > 0
+c112w.py run as it stands, its print kept back. The fit file's key normalsUp.film."1" reads 40.0 degrees. c113's px: 2379 in the outline, 2288 on the teeth_upper draw with a stored normal; the file's teeth_upper holds 804 points.
+(1) the file's stored normal at the px's least point against the angle the page printed at the px: apart 5.7 degrees in the mean, 67.2 at the most; within 2 degrees on 0.299 of the px, within 5 on 0.607
+(2) the teeth's own line: lit over paint = 0.201 + 0.918 x sky share, r 0.73, the px off the line by 0.085 (root of the mean square); by the least point's normal instead of the px's: 0.220 + 0.865 x share, r 0.61. Mean share 0.720; mean lit over paint 0.861.
+(3) the carry. Check of the sum: the share at the key's own turn by the carry against the least point's own share: apart 0.0000 at the most. Mean share over the teeth_upper px: 0.741 at the key's turn, 0.480 with no turn (c112x.py read 0.72 and 0.44 over its seen triangles).
+   the lip's top band stands at 160.6 (the outline's mean 169.96 over the row's own 1.058; c112w read 160.7). Row 7's bar: 0.936 to 1.036. Row 3's bars: no more than 0.84 left, 0.72 right. Row 6's bars: 0.78 left, 0.75 right. Columns 132; a sixth 22, a third 44, a tenth 13.
+   turn in degrees: the outline's mean Lum; row 7; row 3 stand-in left, right; row 6 stand-in left, right; outline px under Lum 127 in all, in the left tenth, in the right tenth; the least Lum
+    50.0: 179.2; 1.115 outside; 0.836, 0.697; 0.755, 0.604; 267, 44, 104; 33.0
+    45.0: 174.8; 1.088 outside; 0.832, 0.700; 0.754, 0.608; 287, 48, 114; 32.5
+    40.0 (the key now): 170.0; 1.058 outside; 0.828, 0.703; 0.752, 0.613; 309, 60, 118; 31.4
+    35.0: 164.8; 1.026 inside; 0.824, 0.707; 0.751, 0.618; 339, 69, 126; 30.3
+    30.0: 159.4; 0.992 inside; 0.819, 0.711; 0.749, 0.623; 375, 78, 141; 29.1
+    25.0: 153.8; 0.957 inside; 0.813, 0.716; 0.746, 0.629; 425, 96, 156; 27.9
+    20.0: 147.9; 0.921 outside; 0.806, 0.721; 0.743, 0.635; 491, 113, 168; 26.4
+    15.0: 141.9; 0.883 outside; 0.799, 0.727; 0.739, 0.641; 596, 131, 176; 21.6
+    10.0: 135.8; 0.845 outside; 0.791, 0.734; 0.735, 0.648; 752, 154, 192; 17.4
+     5.0: 129.6; 0.807 outside; 0.782, 0.741; 0.731, 0.655; 930, 172, 197; 13.7
+     0.0: 123.4; 0.768 outside; 0.772, 0.749; 0.726, 0.662; 1145, 194, 199; 6.6
+   row 7 by the sum moves -0.0062 for each degree of turn taken off at the key's turn (-0.99 Lum of the outline's mean). On a grid of half degrees from 60.0 down to 0 the sum stands inside row 7's bar from 36.5 to 22.5 degrees.
+   WHAT THE SUM IS NOT: the line is laid across px at ONE turn; that a px moves along it when its normal turns is not measured (each lamp's own cosine, the gloss and the grade move with the normal too). Rows 3 and 6 are stand-ins by the readers' weights on the outline's columns; the test reads the page's weights. Rows 12 right and 13 cut on R over 127 in the test; the print holds Lum, so only the count of px under Lum 127 is given.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 20; limit 40)
