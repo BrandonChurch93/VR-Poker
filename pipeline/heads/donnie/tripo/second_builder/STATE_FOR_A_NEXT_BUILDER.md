@@ -1647,3 +1647,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   Forecast held. The dumps are removed; records in b6437/.
 - Not run: read 3; the sixth read (--skin-parts). Not built: any
   trial. Disk / 2657 MB. Queue /dev/shm/q/run.sh empty.
+
+## 1:21 PM MT Dec 11: after the mail of 1:17 PM
+
+- Mailed 1:17 PM: three misses, the 6 rows by part and corner,
+  read 3's need, read 5's rough.
+- The band's px by draw on rough (new reader
+  band_px_by_draw_on_a_head_not_fitted.py, d1222e6ef, forecast
+  first): 94 px, lining 78, skin 16; two forecast lines missed.
+  NOT yet mailed. Also not yet mailed: the offer that the dark
+  line's 2 rows and the band's 1 row be read as the head's own
+  lining's; none is moved without the lead's word.
+- The one page's whose-table sums checked by tool (item 14).
+- Next: the mail by 1:42 PM; then the other kinds of the 44 that a
+  record on this disk can speak to, read only.

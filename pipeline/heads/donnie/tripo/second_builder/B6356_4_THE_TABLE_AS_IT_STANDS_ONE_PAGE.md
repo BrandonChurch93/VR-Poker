@@ -61,6 +61,9 @@ points to a block at its foot. Nothing is built.
     "Whose, by the rows' own notes" adds to its stated sum (2, 2,
     6, 5, 28, 1; 16, 4, 3; 31, 3, 24, 44), 169 in all. The classes
     stay my reading by hand.
+15. Added 1:21 PM MT: two forecast lines missed on the band's
+    px by draw (rough, not fitted): the draw mouth holds 0, not
+    "the rest"; the skin with texels holds 16, not under 10.
 
 ## The 169 rows red by value on the standing folder
 
@@ -252,6 +255,17 @@ sums are mine, by hand from the notes; quoted words are STATED.
 | No owner of a mend: the bar's owner or nothing | upper lids at the look down 2, fold 3, lids at his laugh's peak 8, lids from the seat 1, eyes at the copy's size 3, each eye's dark part 2, the dark's share 4, eyes at the laugh 13.3 2, chin's depth 4, upper lip's point 2, eyes' discs 2, skin beside the hair's front edge 3, round black middle 1, eyes at rest 4, no band 1, no dark line 2 | 44 |
 | No owner of a mend, in all | | 102 |
 | All | | 169 |
+
+Of the 44 "the bar's owner or nothing", 5 rows have a cause
+MEASURED by file today, not by their note (1:21 PM MT). None is
+moved (B6402 (4)); the classes above stand as they were.
+- No dark line 2 (read 4, head files NOT FITTED, gl): film 34 dark
+  px: the head's lining 14, the head file's draw gums 14, its skin
+  6; rough 136: lining 107, skin 19, draw mouth 10.
+- No band 1 (rough 0ede6f9a NOT FITTED, gl): 94 px in 5 columns at
+  the mouth's two corners: the head's lining 78, its skin 16.
+- Eyes' discs' hue 2 (rough): the file before commit 08250668e
+  reads 0.3 deg from F3's, the file at it 60.5 (read 2).
 
 Limits. The notes were read from prints cut at 1,250 to 1,500
 characters with their ends read after; the reader
