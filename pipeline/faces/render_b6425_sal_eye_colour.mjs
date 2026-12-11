@@ -1,7 +1,7 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { createServer } from "node:http";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { extname, join, resolve } from "node:path";
 import { chromium } from "playwright";
-import { serveDirs } from "../../tools/lib/serve.mjs";
 
 const [DIST_DIR, OUT_DIR] = process.argv.slice(2);
 if (!DIST_DIR || !OUT_DIR) {
@@ -9,20 +9,29 @@ if (!DIST_DIR || !OUT_DIR) {
   process.exit(1);
 }
 mkdirSync(OUT_DIR, { recursive: true });
-const publicDir = resolve("public");
+const roots = [resolve(DIST_DIR), resolve("public")];
+const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".glb": "model/gltf-binary", ".png": "image/png", ".ttf": "font/ttf", ".woff2": "font/woff2", ".wasm": "application/wasm", ".ogg": "audio/ogg", ".wav": "audio/wav" };
+const server = createServer((req, res) => {
+  const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+  const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
+  for (const r of roots) {
+    const p = join(r, rel);
+    if (existsSync(p) && statSync(p).isFile()) {
+      res.writeHead(200, { "Content-Type": MIME[extname(p)] || "application/octet-stream" });
+      res.end(readFileSync(p));
+      return;
+    }
+  }
+  res.writeHead(404); res.end("not found");
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const baseUrl = `http://127.0.0.1:${server.address().port}`;
+
 const seatEye = [0, 1.25, 0.898];
 const W = 320, H = 240, FOV = 13.3;
-
-const server = await serveDirs([resolve(DIST_DIR), publicDir]);
 const browser = await chromium.launch({
   headless: true,
-  args: [
-    "--use-gl=angle",
-    "--use-angle=swiftshader",
-    "--enable-unsafe-swiftshader",
-    "--ignore-gpu-blocklist",
-    "--disable-gpu-sandbox",
-  ],
+  args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-sandbox"],
 });
 
 const meta = {};
@@ -32,8 +41,7 @@ try {
     const page = await browser.newPage({ viewport: { width: W, height: H } });
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
-    const url = `${server.url}/?tier=${tier}&capture=1&head=sal`;
-    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 90000 });
+    await page.goto(`${baseUrl}/?tier=${tier}&capture=1&head=sal`, { waitUntil: "domcontentloaded", timeout: 90000 });
     await page.waitForFunction(() => Boolean(window.vrPoker?.ready), null, { timeout: 90000 });
 
     const out = await page.evaluate(async ({ seatEye, W, H, FOV }) => {
@@ -43,7 +51,6 @@ try {
       v.setCaptions(false);
       const tk = await v.makeTake({ preset: "night.first", seed: 1988, captions: false, line: "F1.03" });
       await v.loadTake(tk.text);
-
       const snap = async (frameNum) => {
         await v.frame(frameNum);
         let root = window.vrPokerWorld?.lights?.group;
@@ -59,16 +66,11 @@ try {
         await v.frame(frameNum);
         return { png: v.png(), mid };
       };
-
-      const rest = await snap(0);
-      const laugh = await snap(124);
-      return { rest, laugh };
+      return { rest: await snap(0), laugh: await snap(124) };
     }, { seatEye, W, H, FOV });
 
     for (const [k, obj] of [["rest", out.rest], ["laugh", out.laugh]]) {
-      const buf = Buffer.from(obj.png.replace(/^data:image\/png;base64,/, ""), "base64");
-      const p = resolve(OUT_DIR, `${tier}_${k}.png`);
-      writeFileSync(p, buf);
+      writeFileSync(resolve(OUT_DIR, `${tier}_${k}.png`), Buffer.from(obj.png.replace(/^data:image\/png;base64,/, ""), "base64"));
     }
     meta[tier] = { sec: +((Date.now() - t0) / 1000).toFixed(1), errors };
     console.log(`[B6425] ${tier}: ${meta[tier].sec}s errors=${errors.length}`);
@@ -76,6 +78,6 @@ try {
   }
 } finally {
   await browser.close();
-  await server.close();
+  server.close();
 }
 writeFileSync(resolve(OUT_DIR, "meta.json"), JSON.stringify(meta, null, 2));
