@@ -3,6 +3,7 @@
 # "nearly every", "nearly all", "the greater part", "toward its bar", "near its bar", "as the seat's did"), each with the numbers that stand for it,
 # taken by awk (mawk) from the two whole per-still prints black_lip_read.print.txt and black_close_read.print.txt. No python, no still opened, no
 # make, no draw, no build. No number of M or N is changed and neither print is written again. No bar. No line is cut.
+# SECOND FORM: the first form, pushed, had a quote mark inside an awk text and bash would not read it (bash -n said so after the push; it was never run); the mark is now written \047. Nothing else changed.
 L=/tmp/vh/u1/black_lip_read.print.txt; C=/tmp/vh/u1/black_close_read.print.txt; M=/tmp/vh/excess/not_met_table.black_lip.print.txt; N=/tmp/vh/excess/not_met_table.black_close.print.txt
 for f in $L $C $M $N; do [ -s $f ] || { echo "MISSING $f"; exit 1; }; done
 bad=0; chk () { f=$1; shift; for n in "$@"; do grep -qF -- "$n" $f || { echo "NOT FOUND in $f: $n"; bad=1; }; done; }
@@ -28,7 +29,7 @@ function after(s, key,   i, x) { i = index(s, key); if (!i) return ""; x = subst
   sh = (p > 0) ? b / p : -1; if (sh >= 0 && sh < ls) { ls = sh; lsb = b; lsp = p }
   if (sec ~ /^ROUGH, MAKE [345]/) { r345++; if (2 * b > p) r345g++; if (u <= 4) r345u4++; if (u < r345lu || r345lu == "") r345lu = u; if (u > r345hu) r345hu = u; if (sh < r345ls || r345ls == "") { r345ls = sh; r345b = b; r345p = p } }
   if (sec ~ /MAKE/) { t = (sec ~ /^ROUGH/) ? "rough" : "film"; mk[t]++; if (mn[t] == "" || c < mn[t]) { mn[t] = c; mw[t] = sec } } }
-function flush() { if (n) printf "   %s: kept %d, not kept %d | each kept still in the print's order (black of upper lip px, U1, columns with none when black is not counted): %s | least share of black: %d of %d = %.1f in 100 | U1 %d to %d | columns with none when black is not counted %d to %d\n", sec, n, nk, lst, lsb, lsp, 100 * ls, lu, hu, ln, hn
+function flush() { if (n) printf "   %s: kept %d, not kept %d | each kept still in the print\047s order (black of upper lip px, U1, columns with none when black is not counted): %s | least share of black: %d of %d = %.1f in 100 | U1 %d to %d | columns with none when black is not counted %d to %d\n", sec, n, nk, lst, lsb, lsp, 100 * ls, lu, hu, ln, hn
   else printf "   %s: kept 0, not kept %d\n", sec, nk }
 END { flush()
   printf "W1|%d|%d|%d|%d|%d|%d|%d|%.1f\n", r345, r345g, r345u4, r345lu, r345hu, r345b, r345p, 100 * r345ls
@@ -46,7 +47,7 @@ function after(s, key,   i, x) { i = index(s, key); if (!i) return ""; x = subst
   sh = (p > 0) ? b / p : -1; if (sh >= 0 && sh < ls) { ls = sh; lsb = b; lsp = p }
   if (sec ~ /^ROUGH, MAKE [345]/) { r345++; if (k < r345lc || r345lc == "") r345lc = k; if (k > r345hc) r345hc = k; if (k == 170) r345all++; if (b == p) r345ball++; if (sh < r345ls || r345ls == "") { r345ls = sh; r345b = b; r345p = p } }
   if (sec ~ /^ROUGH, THE PLACED/) { pl++; if (k == 0) pl0++; if (k > plh) plh = k } }
-function flush() { if (n) printf "   %s: kept %d, not kept %d | each kept still in the print's order (columns of 170 whose line px is black, black of upper lip px): %s | columns %d to %d | least share of black: %d of %d = %.1f in 100\n", sec, n, nk, lst, lc, hc, lsb, lsp, 100 * ls
+function flush() { if (n) printf "   %s: kept %d, not kept %d | each kept still in the print\047s order (columns of 170 whose line px is black, black of upper lip px): %s | columns %d to %d | least share of black: %d of %d = %.1f in 100\n", sec, n, nk, lst, lc, hc, lsb, lsp, 100 * ls
   else printf "   %s: kept 0, not kept %d\n", sec, nk }
 END { flush()
   printf "W3|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%.1f\n", pl, pl0, plh, r345, r345lc, r345hc, r345all, r345ball, r345b, r345p, 100 * r345ls }' $C > /tmp/vh/u1/lw_close.tmp
