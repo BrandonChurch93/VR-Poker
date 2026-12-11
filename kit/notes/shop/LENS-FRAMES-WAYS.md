@@ -5652,3 +5652,31 @@ Forecast:
 - Y4 (low trust): every start in which the bottle is tipped is one of the 58.
 
 Nothing named, offered or laid. The found faults stand by name, not mended.
+
+## 118. As found: the whiskey bottle tipped in 93 of 900 (the right hand's quarters and flare); the 7 that nothing names are moved by a neighbour dart or the lying glass, as read (11:56 AM MT)
+
+**Section 117's two reads as found.** Both run after section 117 was pushed (6e89bc22; units152 exit 0, 75 passed, 3 expected fail of 78, 178.13 s), on 1c6baf8b checked out with no branch, the tree's status 0 after, 111 branches before and after. Every count and range is printed by the tool or by a script over its print, but one, marked.
+
+(1) MEASURED (`npx tsx /tmp/fg/lv/cfg/seven.mts`, exit 0, 4 s, error file 0 bytes, 81 lines).
+
+- Z1 MET, the control: the tick the thing asked for first moves is asked2's tick in 7 of 7. It moves 0.2 to 2.7 mm in that step and wakes in it in 7 of 7.
+- Z2 MET: glass.You moved in that tick's step in 7 of 7.
+- Z3 FELL: the glass's own record of a hit is new in that step and names another thing in 2 of 7 (darts seeds 45 and 80; it names bought.1.2).
+- The four darts (seeds 45, 54, 79, 80): another dart of the order, bought.1.2, its middle 12.3 to 20.0 mm from the dart asked for's, moved 1.1 to 13.3 mm in the same step; the glass's middle is 63.4 to 70.0 mm away. In seeds 54 and 79 bought.1.2 was already moving the tick before.
+- The three flares (seeds 9, 14, 80): the only other things that moved in the step are the glass (3.3 to 4.5 mm; its middle 62.0 to 64.4 mm from the flare's; its heading's x changed by 0.039 to 0.211 in the step) and the whiskey bottle (167.8 to 211.0 mm away). No thing's record of a hit changed.
+- STATED, read from the seven prints by eye, not by a script: the table's record of the hand is 68.3 to 85.6 mm from the thing asked for's middle after those steps.
+- STATED, a reading: in the 4 darts the dart asked for is moved by its neighbour dart, itself set going by the rolling glass; in the 3 flares by the lying glass turning against it. The print does not measure contact.
+
+(2) MEASURED (`npx tsx /tmp/fg/lv/cfg/bottle900.mts`, exit 0, 116 s, error file 0 bytes, 155 lines: 144 BOTTLE, 11 SUMB).
+
+- Y1 MET, the control: glass.You carries the tipped mark on the tick before the phases' hold tick in 58, all the right hand: bottle rocket 5, darts 24, quarters 15, flare 14, the seeds asked2 names.
+- Y2 MET: at the asking neither is tipped in any of the 900; a whiskey bottle is on the list in 900.
+- Y3 MET by its letter only ("7 starts or more"): the whiskey bottle carries the tipped mark on the tick before the hold tick in 93 of 900, all the right hand: quarters 52 (first tipped on ticks 19 to 29; its middle 202.3 to 443.7 mm from where it stood at the asking), flare 41 (ticks 19 to 26; 184.6 to 401.3 mm). On that tick the table says the bottle is in the air in 39 of the 93 and on the table in 54.
+- Y4 FELL: 86 of the 93 are not among the 58. Both tipped in 7 (quarters 5, flare 2).
+- So in the right hand's take of the quarters and the flare a thing lies tipped by the reach in 115 of 180 starts (glass 29, bottle 93, both 7).
+
+**The found fault "the whiskey bottle sent away in the right hand's take of the quarters and the flare"** (90 of 90 each, section 99 and after) now carries the count of the tipped mark: 93 of the 180.
+
+**Where my own lines stand.** No UNKNOWN line of mine is left that a read from outside can settle. Left, and not mine to open: which mend is opened and in whose file (the lead's B6311, 6); the system's own word on which thing the around is for (a src line in the hands' file).
+
+Nothing named, offered or laid. The found faults stand by name, not mended.
