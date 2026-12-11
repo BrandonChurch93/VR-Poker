@@ -1,0 +1,156 @@
+rough left, by the old tool: control, stretches equal the held print 3 of 3; the whole line equals lay_read.py's base: yes
+rough left, by the one rule: control, stretches equal the held print 3 of 3; the whole line equals lay_read.py's base: yes
+rough right, by the old tool: control, stretches equal the held print 3 of 3; the whole line equals lay_read.py's base: yes
+rough right, by the one rule: control, stretches equal the held print 3 of 3; the whole line equals lay_read.py's base: yes
+film left, by the old tool: control, stretches equal the held print 3 of 3; the whole line equals lay_read.py's base: yes
+film left, by the one rule: control, stretches equal the held print 3 of 3; the whole line equals lay_read.py's base: yes
+film right, by the old tool: control, stretches equal the held print 3 of 3; the whole line equals lay_read.py's base: yes
+film right, by the one rule: control, stretches equal the held print 3 of 3; the whole line equals lay_read.py's base: yes
+
+== by the old tool: the zero's move from the as-found lay's zero line, px (+ to the sleeve's side): median over the columns [the greatest column]
+  rough left
+     moved whole -1.00 px         whole +0.32 [0.59] | first -0.25 [0.45] | middle -0.02 [0.21] | last +0.28 [0.41] | the stretches differ by 0.53 px
+     moved whole -0.75 px         whole +0.24 [0.52] | first -0.19 [0.28] | middle -0.33 [0.46] | last +0.33 [0.48] | the stretches differ by 0.66 px
+     moved whole -0.50 px         whole +0.17 [0.31] | first -0.28 [0.35] | middle -0.25 [0.27] | last -0.02 [0.09] | the stretches differ by 0.26 px
+     moved whole -0.25 px         whole +0.25 [0.27] | first -0.24 [0.25] | middle -0.18 [0.20] | last +0.42 [0.49] | the stretches differ by 0.66 px
+     moved whole +0.25 px         whole +0.10 [0.13] | first -0.11 [0.13] | middle -0.25 [0.30] | last +0.19 [0.40] | the stretches differ by 0.44 px
+     moved whole +0.50 px         whole +0.12 [0.22] | first -0.41 [0.53] | middle -0.27 [0.30] | last +0.16 [0.49] | the stretches differ by 0.57 px
+     moved whole +0.75 px         whole +0.10 [0.43] | first +0.18 [0.25] | middle -0.12 [0.16] | last +0.00 [0.22] | the stretches differ by 0.30 px
+     moved whole +1.00 px         whole +0.24 [0.42] | first -0.48 [0.86] | middle -0.05 [0.09] | last +0.24 [0.40] | the stretches differ by 0.73 px
+     tilted, ends -0.7 and +0.7   whole +0.45 [0.55] | first -0.11 [0.14] | middle -0.14 [0.21] | last +0.37 [0.60] | the stretches differ by 0.51 px
+     tilted, ends +0.7 and -0.7   whole +0.03 [0.23] | first -0.25 [0.33] | middle -0.12 [0.30] | last +0.06 [0.89] | the stretches differ by 0.31 px
+     wobbled, seed 1              whole +0.22 [0.80] | first -0.20 [0.40] | middle -0.18 [0.27] | last +0.25 [1.34] | the stretches differ by 0.45 px
+     wobbled, seed 2              whole +0.44 [0.94] | first -0.49 [0.54] | middle +0.05 [0.25] | last -0.02 [0.22] | the stretches differ by 0.54 px
+     wobbled, seed 3              whole +0.40 [1.11] | first -0.46 [0.62] | middle -0.29 [0.41] | last +0.45 [0.55] | the stretches differ by 0.91 px
+     wobbled, seed 4              whole +0.07 [0.63] | first -0.16 [0.26] | middle -0.16 [0.46] | last +0.02 [0.18] | the stretches differ by 0.19 px
+     wobbled, seed 5              whole +0.05 [0.47] | first -0.73 [0.94] | middle -0.23 [0.31] | last +0.44 [0.50] | the stretches differ by 1.17 px
+     wobbled, seed 6              whole +0.02 [0.67] | first -0.32 [0.35] | middle -0.44 [0.54] | last +0.01 [0.21] | the stretches differ by 0.45 px
+  rough right
+     moved whole -1.00 px         whole +0.13 [0.30] | first -0.06 [0.18] | middle +0.03 [0.18] | last -0.04 [0.18] | the stretches differ by 0.09 px
+     moved whole -0.75 px         whole +0.05 [0.12] | first -0.26 [0.35] | middle -0.05 [0.12] | last -0.05 [0.19] | the stretches differ by 0.21 px
+     moved whole -0.50 px         whole -0.01 [0.26] | first -0.37 [0.46] | middle +0.26 [0.31] | last -0.08 [0.10] | the stretches differ by 0.63 px
+     moved whole -0.25 px         whole +0.02 [0.07] | first -0.18 [0.26] | middle +0.15 [0.28] | last -0.04 [0.17] | the stretches differ by 0.33 px
+     moved whole +0.25 px         whole -0.04 [0.11] | first -0.19 [0.26] | middle +0.28 [0.37] | last +0.25 [0.30] | the stretches differ by 0.48 px
+     moved whole +0.50 px         whole +0.34 [0.38] | first -0.45 [0.53] | middle +0.34 [0.37] | last -0.21 [0.57] | the stretches differ by 0.79 px
+     moved whole +0.75 px         whole -0.07 [0.16] | first -0.45 [0.59] | middle +0.03 [0.09] | last +0.00 [0.67] | the stretches differ by 0.49 px
+     moved whole +1.00 px         whole -0.07 [0.16] | first -0.33 [0.37] | middle -0.00 [0.10] | last -0.33 [0.45] | the stretches differ by 0.33 px
+     tilted, ends -0.7 and +0.7   whole +0.07 [0.12] | first -0.27 [0.37] | middle +0.24 [0.30] | last +0.13 [0.17] | the stretches differ by 0.51 px
+     tilted, ends +0.7 and -0.7   whole +0.04 [0.13] | first -0.44 [0.51] | middle +0.26 [0.32] | last +0.06 [0.12] | the stretches differ by 0.70 px
+     wobbled, seed 1              whole +0.30 [0.99] | first -0.46 [0.69] | middle +0.29 [0.53] | last +0.04 [0.53] | the stretches differ by 0.75 px
+     wobbled, seed 2              whole +0.32 [0.74] | first -0.39 [0.40] | middle +0.35 [0.39] | last +0.01 [0.33] | the stretches differ by 0.74 px
+     wobbled, seed 3              whole +0.12 [0.60] | first -0.32 [0.37] | middle -0.03 [0.30] | last -0.06 [0.25] | the stretches differ by 0.29 px
+     wobbled, seed 4              whole -0.17 [0.71] | first -0.31 [0.44] | middle +0.03 [0.25] | last +0.07 [0.69] | the stretches differ by 0.38 px
+     wobbled, seed 5              whole -0.07 [0.44] | first -0.20 [0.26] | middle +0.22 [0.47] | last -0.13 [0.42] | the stretches differ by 0.42 px
+     wobbled, seed 6              whole +0.23 [0.75] | first +0.00 [0.20] | middle -0.13 [0.23] | last +0.03 [0.10] | the stretches differ by 0.16 px
+  film left
+     moved whole -1.00 px         whole -0.18 [0.45] | first +0.05 [0.41] | middle -0.23 [0.32] | last -0.26 [0.30] | the stretches differ by 0.32 px
+     moved whole -0.75 px         whole -0.33 [0.43] | first -0.25 [0.38] | middle -0.30 [0.51] | last +0.10 [0.31] | the stretches differ by 0.39 px
+     moved whole -0.50 px         whole -0.38 [0.48] | first +0.07 [0.17] | middle -0.32 [0.47] | last +0.08 [0.13] | the stretches differ by 0.40 px
+     moved whole -0.25 px         whole -0.27 [0.53] | first -0.11 [0.52] | middle +0.06 [0.45] | last +0.01 [0.09] | the stretches differ by 0.17 px
+     moved whole +0.25 px         whole -0.35 [0.39] | first -0.31 [0.42] | middle +0.17 [0.58] | last +0.03 [0.05] | the stretches differ by 0.48 px
+     moved whole +0.50 px         whole -0.29 [0.33] | first -0.20 [0.24] | middle -0.22 [0.52] | last -0.20 [0.22] | the stretches differ by 0.02 px
+     moved whole +0.75 px         whole -0.26 [0.35] | first +0.20 [0.31] | middle +0.30 [0.41] | last -0.18 [0.23] | the stretches differ by 0.48 px
+     moved whole +1.00 px         whole -0.33 [0.43] | first +0.18 [0.38] | middle -0.25 [0.31] | last +0.01 [0.08] | the stretches differ by 0.43 px
+     tilted, ends -0.7 and +0.7   whole +0.01 [0.06] | first +0.03 [0.32] | middle -0.15 [0.39] | last +0.08 [0.10] | the stretches differ by 0.22 px
+     tilted, ends +0.7 and -0.7   whole -0.23 [0.37] | first +0.11 [0.24] | middle -0.08 [0.13] | last +0.03 [0.04] | the stretches differ by 0.19 px
+     wobbled, seed 1              whole -0.34 [1.05] | first -0.34 [0.43] | middle -0.18 [0.25] | last -0.11 [0.17] | the stretches differ by 0.23 px
+     wobbled, seed 2              whole -0.34 [0.95] | first -0.60 [0.69] | middle +0.24 [0.50] | last -0.07 [0.19] | the stretches differ by 0.83 px
+     wobbled, seed 3              whole -0.16 [0.68] | first -0.30 [0.58] | middle +0.22 [0.24] | last -0.05 [0.09] | the stretches differ by 0.53 px
+     wobbled, seed 4              whole -0.24 [0.87] | first -0.19 [0.48] | middle -0.19 [0.48] | last -0.02 [0.10] | the stretches differ by 0.17 px
+     wobbled, seed 5              whole -0.25 [0.51] | first -0.26 [0.37] | middle -0.20 [0.45] | last +0.01 [0.08] | the stretches differ by 0.27 px
+     wobbled, seed 6              whole -0.25 [0.64] | first -0.52 [0.87] | middle -0.06 [0.47] | last -0.09 [0.14] | the stretches differ by 0.46 px
+  film right
+     moved whole -1.00 px         whole -0.19 [0.31] | first +0.18 [0.25] | middle +0.04 [0.20] | last -0.11 [0.20] | the stretches differ by 0.29 px
+     moved whole -0.75 px         whole -0.06 [0.12] | first +0.25 [0.40] | middle -0.03 [0.12] | last +0.03 [0.12] | the stretches differ by 0.28 px
+     moved whole -0.50 px         whole -0.03 [0.14] | first +0.20 [0.37] | middle -0.20 [0.23] | last +0.01 [0.02] | the stretches differ by 0.40 px
+     moved whole -0.25 px         whole -0.09 [0.12] | first -0.04 [0.08] | middle -0.15 [0.19] | last -0.05 [0.10] | the stretches differ by 0.11 px
+     moved whole +0.25 px         whole -0.13 [0.27] | first -0.10 [0.38] | middle -0.27 [0.30] | last -0.32 [0.40] | the stretches differ by 0.22 px
+     moved whole +0.50 px         whole -0.09 [0.15] | first +0.12 [0.15] | middle -0.28 [0.36] | last +0.09 [0.15] | the stretches differ by 0.39 px
+     moved whole +0.75 px         whole +0.28 [0.32] | first +0.12 [0.15] | middle +0.21 [0.38] | last -0.29 [0.34] | the stretches differ by 0.50 px
+     moved whole +1.00 px         whole -0.07 [0.17] | first +0.49 [0.56] | middle -0.12 [0.24] | last -0.36 [0.44] | the stretches differ by 0.85 px
+     tilted, ends -0.7 and +0.7   whole -0.16 [0.19] | first +0.31 [0.37] | middle -0.04 [0.09] | last -0.30 [0.43] | the stretches differ by 0.61 px
+     tilted, ends +0.7 and -0.7   whole +0.01 [0.10] | first +0.08 [0.12] | middle -0.11 [0.14] | last -0.22 [0.33] | the stretches differ by 0.30 px
+     wobbled, seed 1              whole +0.26 [1.00] | first +0.21 [0.35] | middle +0.25 [0.44] | last -0.39 [0.50] | the stretches differ by 0.64 px
+     wobbled, seed 2              whole -0.08 [0.77] | first +0.20 [0.38] | middle -0.14 [0.32] | last -0.14 [0.24] | the stretches differ by 0.34 px
+     wobbled, seed 3              whole +0.03 [0.46] | first +0.29 [0.49] | middle -0.17 [0.21] | last -0.40 [0.46] | the stretches differ by 0.69 px
+     wobbled, seed 4              whole -0.11 [0.66] | first +0.33 [0.50] | middle +0.00 [0.31] | last +0.09 [0.25] | the stretches differ by 0.33 px
+     wobbled, seed 5              whole -0.10 [0.43] | first -0.11 [0.12] | middle +0.07 [0.20] | last +0.09 [0.13] | the stretches differ by 0.20 px
+     wobbled, seed 6              whole -0.17 [0.49] | first -0.17 [0.36] | middle +0.02 [0.10] | last -0.38 [0.46] | the stretches differ by 0.40 px
+  by the old tool, moved whole: whole line, 32 lays: median shift -0.38 to +0.34 px, over 0.25 in size on 11; the greatest column 0.59 | stretches, 96: -0.48 to +0.49 px, over 0.35 on 8, over 0.6 on 0 | a cuff's three stretches differ: 32 cuff-lays, greatest 0.85 px, median 0.40; over 0.45 px on 13, over 0.225 px on 26
+  by the old tool, tilted: whole line, 8 lays: median shift -0.23 to +0.45 px, over 0.25 in size on 1; the greatest column 0.55 | stretches, 24: -0.44 to +0.37 px, over 0.35 on 2, over 0.6 on 0 | a cuff's three stretches differ: 8 cuff-lays, greatest 0.70 px, median 0.41; over 0.45 px on 4, over 0.225 px on 6
+  by the old tool, wobbled: whole line, 24 lays: median shift -0.34 to +0.44 px, over 0.25 in size on 7; the greatest column 1.11 | stretches, 72: -0.73 to +0.45 px, over 0.35 on 14, over 0.6 on 1 | a cuff's three stretches differ: 24 cuff-lays, greatest 1.17 px, median 0.43; over 0.45 px on 11, over 0.225 px on 20
+  by the old tool, all 16: whole line, 64 lays: median shift -0.38 to +0.45 px, over 0.25 in size on 19; the greatest column 1.11 | stretches, 192: -0.73 to +0.49 px, over 0.35 on 24, over 0.6 on 1 | a cuff's three stretches differ: 64 cuff-lays, greatest 1.17 px, median 0.41; over 0.45 px on 28, over 0.225 px on 52
+
+== by the one rule: the zero's move from the as-found lay's zero line, px (+ to the sleeve's side): median over the columns [the greatest column]
+  rough left
+     moved whole -1.00 px         whole +0.05 [0.33] | first -0.08 [0.27] | middle +0.05 [0.14] | last +0.06 [0.18] | the stretches differ by 0.14 px
+     moved whole -0.75 px         whole +0.06 [0.34] | first -0.14 [0.23] | middle +0.04 [0.22] | last +0.09 [0.24] | the stretches differ by 0.23 px
+     moved whole -0.50 px         whole +0.06 [0.25] | first -0.05 [0.11] | middle -0.02 [0.05] | last +0.06 [0.15] | the stretches differ by 0.10 px
+     moved whole -0.25 px         whole +0.04 [0.15] | first -0.08 [0.09] | middle -0.02 [0.04] | last +0.06 [0.12] | the stretches differ by 0.14 px
+     moved whole +0.25 px         whole -0.04 [0.18] | first +0.03 [0.09] | middle +0.01 [0.07] | last +0.02 [0.23] | the stretches differ by 0.01 px
+     moved whole +0.50 px         whole -0.08 [0.29] | first -0.11 [0.48] | middle +0.00 [0.20] | last +0.01 [0.34] | the stretches differ by 0.12 px
+     moved whole +0.75 px         whole -0.15 [0.34] | first +0.24 [0.31] | middle +0.02 [0.17] | last +0.07 [0.15] | the stretches differ by 0.22 px
+     moved whole +1.00 px         whole -0.11 [0.27] | first +0.01 [0.50] | middle -0.03 [0.10] | last +0.01 [0.19] | the stretches differ by 0.05 px
+     tilted, ends -0.7 and +0.7   whole +0.05 [0.15] | first -0.07 [0.10] | middle +0.01 [0.06] | last +0.05 [0.28] | the stretches differ by 0.12 px
+     tilted, ends +0.7 and -0.7   whole -0.02 [0.29] | first +0.01 [0.37] | middle +0.03 [0.15] | last -0.01 [0.83] | the stretches differ by 0.04 px
+     wobbled, seed 1              whole +0.01 [0.67] | first -0.09 [0.30] | middle +0.04 [0.23] | last -0.04 [1.05] | the stretches differ by 0.12 px
+     wobbled, seed 2              whole -0.01 [0.64] | first -0.05 [0.15] | middle +0.07 [0.26] | last -0.01 [0.24] | the stretches differ by 0.12 px
+     wobbled, seed 3              whole -0.03 [0.68] | first -0.12 [0.29] | middle +0.02 [0.21] | last +0.03 [0.14] | the stretches differ by 0.16 px
+     wobbled, seed 4              whole -0.05 [0.64] | first +0.14 [0.19] | middle +0.03 [0.27] | last +0.04 [0.19] | the stretches differ by 0.11 px
+     wobbled, seed 5              whole -0.04 [0.56] | first -0.38 [0.69] | middle -0.02 [0.10] | last +0.07 [0.13] | the stretches differ by 0.45 px
+     wobbled, seed 6              whole -0.05 [0.59] | first +0.08 [0.11] | middle -0.01 [0.15] | last -0.03 [0.17] | the stretches differ by 0.10 px
+  rough right
+     moved whole -1.00 px         whole -0.02 [0.41] | first -0.03 [0.14] | middle +0.07 [0.22] | last -0.04 [0.18] | the stretches differ by 0.11 px
+     moved whole -0.75 px         whole -0.03 [0.12] | first -0.10 [0.18] | middle +0.09 [0.23] | last -0.07 [0.17] | the stretches differ by 0.18 px
+     moved whole -0.50 px         whole -0.00 [0.25] | first -0.10 [0.19] | middle +0.11 [0.16] | last -0.04 [0.05] | the stretches differ by 0.20 px
+     moved whole -0.25 px         whole +0.01 [0.08] | first -0.03 [0.10] | middle -0.03 [0.11] | last +0.09 [0.10] | the stretches differ by 0.11 px
+     moved whole +0.25 px         whole +0.03 [0.05] | first +0.01 [0.22] | middle +0.06 [0.15] | last +0.03 [0.12] | the stretches differ by 0.05 px
+     moved whole +0.50 px         whole +0.05 [0.09] | first -0.01 [0.24] | middle +0.06 [0.09] | last -0.25 [0.53] | the stretches differ by 0.31 px
+     moved whole +0.75 px         whole +0.01 [0.10] | first -0.16 [0.29] | middle +0.05 [0.10] | last -0.18 [0.49] | the stretches differ by 0.22 px
+     moved whole +1.00 px         whole +0.01 [0.09] | first -0.22 [0.26] | middle +0.10 [0.18] | last -0.12 [0.46] | the stretches differ by 0.32 px
+     tilted, ends -0.7 and +0.7   whole -0.03 [0.14] | first -0.16 [0.26] | middle +0.01 [0.07] | last +0.06 [0.16] | the stretches differ by 0.22 px
+     tilted, ends +0.7 and -0.7   whole -0.04 [0.06] | first -0.13 [0.20] | middle +0.05 [0.10] | last +0.04 [0.14] | the stretches differ by 0.18 px
+     wobbled, seed 1              whole +0.05 [0.74] | first -0.04 [0.26] | middle +0.07 [0.32] | last -0.10 [0.39] | the stretches differ by 0.17 px
+     wobbled, seed 2              whole +0.01 [0.58] | first -0.20 [0.25] | middle +0.11 [0.15] | last +0.07 [0.27] | the stretches differ by 0.31 px
+     wobbled, seed 3              whole -0.01 [0.48] | first -0.16 [0.28] | middle -0.03 [0.30] | last +0.04 [0.15] | the stretches differ by 0.20 px
+     wobbled, seed 4              whole -0.03 [0.56] | first -0.13 [0.26] | middle +0.11 [0.17] | last -0.12 [0.50] | the stretches differ by 0.24 px
+     wobbled, seed 5              whole -0.08 [0.45] | first -0.07 [0.17] | middle +0.01 [0.26] | last -0.12 [0.42] | the stretches differ by 0.13 px
+     wobbled, seed 6              whole +0.06 [0.57] | first +0.00 [0.21] | middle +0.00 [0.20] | last +0.02 [0.10] | the stretches differ by 0.02 px
+  film left
+     moved whole -1.00 px         whole +0.11 [0.20] | first +0.16 [0.31] | middle +0.06 [0.28] | last -0.07 [0.11] | the stretches differ by 0.23 px
+     moved whole -0.75 px         whole +0.07 [0.31] | first -0.08 [0.21] | middle -0.04 [0.25] | last -0.06 [0.15] | the stretches differ by 0.05 px
+     moved whole -0.50 px         whole -0.00 [0.41] | first +0.40 [0.43] | middle -0.07 [0.47] | last -0.04 [0.06] | the stretches differ by 0.47 px
+     moved whole -0.25 px         whole -0.05 [0.32] | first -0.18 [0.58] | middle -0.03 [0.36] | last -0.02 [0.11] | the stretches differ by 0.15 px
+     moved whole +0.25 px         whole -0.07 [0.11] | first +0.02 [0.09] | middle +0.08 [0.49] | last +0.01 [0.04] | the stretches differ by 0.07 px
+     moved whole +0.50 px         whole -0.04 [0.08] | first +0.07 [0.17] | middle +0.13 [0.17] | last +0.01 [0.03] | the stretches differ by 0.12 px
+     moved whole +0.75 px         whole -0.01 [0.10] | first +0.35 [0.46] | middle +0.16 [0.26] | last -0.09 [0.15] | the stretches differ by 0.44 px
+     moved whole +1.00 px         whole +0.02 [0.15] | first +0.17 [0.36] | middle +0.01 [0.45] | last -0.03 [0.09] | the stretches differ by 0.21 px
+     tilted, ends -0.7 and +0.7   whole +0.02 [0.07] | first +0.03 [0.32] | middle -0.12 [0.41] | last -0.03 [0.16] | the stretches differ by 0.16 px
+     tilted, ends +0.7 and -0.7   whole -0.06 [0.20] | first +0.26 [0.37] | middle +0.02 [0.22] | last +0.02 [0.04] | the stretches differ by 0.24 px
+     wobbled, seed 1              whole -0.02 [0.73] | first +0.02 [0.26] | middle -0.01 [0.27] | last -0.04 [0.10] | the stretches differ by 0.06 px
+     wobbled, seed 2              whole -0.08 [0.70] | first -0.27 [0.36] | middle +0.12 [0.39] | last -0.01 [0.12] | the stretches differ by 0.39 px
+     wobbled, seed 3              whole +0.05 [0.63] | first +0.12 [0.17] | middle +0.14 [0.16] | last -0.01 [0.05] | the stretches differ by 0.15 px
+     wobbled, seed 4              whole +0.05 [0.63] | first +0.14 [0.23] | middle +0.04 [0.66] | last -0.04 [0.12] | the stretches differ by 0.18 px
+     wobbled, seed 5              whole -0.06 [0.31] | first +0.08 [0.11] | middle -0.13 [0.51] | last +0.00 [0.07] | the stretches differ by 0.21 px
+     wobbled, seed 6              whole -0.05 [0.49] | first -0.11 [0.45] | middle -0.05 [0.48] | last -0.02 [0.06] | the stretches differ by 0.09 px
+  film right
+     moved whole -1.00 px         whole -0.01 [0.13] | first +0.17 [0.24] | middle +0.05 [0.21] | last +0.08 [0.10] | the stretches differ by 0.12 px
+     moved whole -0.75 px         whole -0.03 [0.09] | first +0.02 [0.18] | middle -0.03 [0.13] | last +0.05 [0.15] | the stretches differ by 0.09 px
+     moved whole -0.50 px         whole -0.01 [0.12] | first +0.05 [0.22] | middle -0.00 [0.04] | last +0.03 [0.04] | the stretches differ by 0.06 px
+     moved whole -0.25 px         whole +0.01 [0.03] | first +0.01 [0.13] | middle +0.01 [0.13] | last +0.05 [0.07] | the stretches differ by 0.04 px
+     moved whole +0.25 px         whole +0.03 [0.12] | first +0.07 [0.21] | middle -0.06 [0.19] | last +0.04 [0.06] | the stretches differ by 0.13 px
+     moved whole +0.50 px         whole +0.05 [0.11] | first +0.08 [0.11] | middle +0.00 [0.19] | last +0.05 [0.11] | the stretches differ by 0.08 px
+     moved whole +0.75 px         whole +0.04 [0.08] | first +0.17 [0.19] | middle +0.02 [0.19] | last +0.02 [0.04] | the stretches differ by 0.15 px
+     moved whole +1.00 px         whole +0.03 [0.08] | first +0.21 [0.28] | middle +0.01 [0.19] | last +0.06 [0.12] | the stretches differ by 0.20 px
+     tilted, ends -0.7 and +0.7   whole -0.02 [0.05] | first +0.09 [0.15] | middle +0.01 [0.14] | last +0.05 [0.08] | the stretches differ by 0.08 px
+     tilted, ends +0.7 and -0.7   whole +0.00 [0.09] | first +0.15 [0.19] | middle +0.02 [0.24] | last +0.03 [0.08] | the stretches differ by 0.13 px
+     wobbled, seed 1              whole -0.02 [0.71] | first -0.03 [0.15] | middle +0.07 [0.26] | last +0.05 [0.18] | the stretches differ by 0.10 px
+     wobbled, seed 2              whole -0.03 [0.72] | first +0.02 [0.20] | middle +0.09 [0.14] | last +0.04 [0.10] | the stretches differ by 0.06 px
+     wobbled, seed 3              whole +0.00 [0.49] | first +0.04 [0.24] | middle -0.02 [0.23] | last +0.05 [0.11] | the stretches differ by 0.07 px
+     wobbled, seed 4              whole +0.01 [0.54] | first +0.11 [0.29] | middle +0.08 [0.26] | last +0.07 [0.23] | the stretches differ by 0.05 px
+     wobbled, seed 5              whole -0.01 [0.34] | first +0.02 [0.06] | middle -0.04 [0.10] | last +0.05 [0.09] | the stretches differ by 0.09 px
+     wobbled, seed 6              whole +0.01 [0.48] | first -0.01 [0.20] | middle -0.03 [0.15] | last +0.07 [0.12] | the stretches differ by 0.10 px
+  by the one rule, moved whole: whole line, 32 lays: median shift -0.15 to +0.11 px, over 0.25 in size on 0; the greatest column 0.41 | stretches, 96: -0.25 to +0.40 px, over 0.35 on 1, over 0.6 on 0 | a cuff's three stretches differ: 32 cuff-lays, greatest 0.47 px, median 0.14; over 0.45 px on 1, over 0.225 px on 6
+  by the one rule, tilted: whole line, 8 lays: median shift -0.06 to +0.05 px, over 0.25 in size on 0; the greatest column 0.29 | stretches, 24: -0.16 to +0.26 px, over 0.35 on 0, over 0.6 on 0 | a cuff's three stretches differ: 8 cuff-lays, greatest 0.24 px, median 0.15; over 0.45 px on 0, over 0.225 px on 1
+  by the one rule, wobbled: whole line, 24 lays: median shift -0.08 to +0.06 px, over 0.25 in size on 0; the greatest column 0.74 | stretches, 72: -0.38 to +0.14 px, over 0.35 on 1, over 0.6 on 0 | a cuff's three stretches differ: 24 cuff-lays, greatest 0.45 px, median 0.12; over 0.45 px on 0, over 0.225 px on 4
+  by the one rule, all 16: whole line, 64 lays: median shift -0.15 to +0.11 px, over 0.25 in size on 0; the greatest column 0.74 | stretches, 192: -0.38 to +0.40 px, over 0.35 on 2, over 0.6 on 0 | a cuff's three stretches differ: 64 cuff-lays, greatest 0.47 px, median 0.13; over 0.45 px on 1, over 0.225 px on 11
