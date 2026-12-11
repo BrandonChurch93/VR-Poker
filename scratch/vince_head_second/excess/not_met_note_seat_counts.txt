@@ -1,0 +1,39 @@
+not_met_note_seat_counts.txt -- a dated note beside the table not_met_table.print.txt (the table is NOT reworded), written 1:33:57 AM MT,
+Friday December 11, by /root/vince_head_second, after reading the table's lines 9 to 50 and 65 to 91 again. On my Report 308 (i), (ii)
+and the lead's B6074 (9) (down the table; say why each skipped line could not be taken). No row moves; no bar is reworded; no word
+here is a look. MEASURED = by the print named; STATED = by the table or person named.
+
+(i) WHERE THE TABLE IS BEHIND TONIGHT'S READS (its old words stand in the table; these stand beside):
+ P1   the table: "NOT COUNTED in a still" on both tiers, a SUM of 7.6 px (film) and 1.5 px (rough).
+      NOW, COUNT in a kept still of the placed pair from the seat, places whose nearest surface OF THE HEAD'S FILE is a fold triangle
+      holding a point over the rim (the toothpick, body and room not laid):
+        rough (p1_seat_still.print; still /tmp/vh/foldnormal/draw/placed_rough/vince_rough_seat_laugh.png): 3 of 27 points over
+          0.5 mm, 10 triangles; pattern A 6 places in 5 px, pattern B 7 in 5 px, the middle 1 in 1 px.
+        film (p1_film_still.print; still /tmp/vh/lower4/drawB/vince_film_seat_laugh.png, head 4bcaaff2 by its draw's log): 27 of 134
+          points, 69 triangles; A 25 places in 16 px, B 34 in 27 px, the middle 12 in 12 px; an 8 x 8 grid 527 places in 41 px =
+          8.23 px of area, the greatest 37 of 64 in one px.
+      The row stays NOT MET on both tiers (bar 0 points).
+ 16   the table: "film: UNKNOWN on 85a2bb58 | rough equal", and "16 and 17 are no picture of mine".
+      NOW (partD of Dec 10; line16_point, line16_rule, line16_before, line16_before2, line16_seat prints): on the placed film the
+      rule and the file part in ONE point, 5830 (3 bytes); the step is the film of 0db74d3a "rest lips close"; from the seat, by a
+      SUM at three pose records, 0 places of 73 a px have a triangle of 5830 nearest. NOT MET on film by name; rough equal.
+ the table's last paragraph ("a px COUNT in a still exists for lines 8 and 9 alone"): now also P1, as above.
+
+(ii) DOWN THE TABLE: every standing row that has no COUNT in a kept still, and why it is not taken by files alone tonight:
+ 1, 2, 3   toothpick rows, parked (B5851 (3), B5916 (3)). Besides: my reads lay the head's and the balls' triangles alone
+           (shade_sum.py's set); a count of the stick in a still needs a tool that lays the stick. Not taken.
+ 4         NOT SEEN on that face (the jaw reaches 0.50 on no row of 171: STATED by the table, B5898 (4)); a toothpick row, parked.
+ 5         a toothpick row, parked; and no kept still at 0.2 or 0.3 of the rise (a draw).
+ 7         a record, no picture; UNKNOWN on the placed pair until read at the joined tip (B6094 (3)); the test is not mine to fetch.
+ 8, 9      have their COUNT (the table's own); 8's make closed (B5901 (1)); 9's make not placed.
+ 10        NOT SEEN: the face is reached on no row of 171 (STATED by the table); stays NOT MET by name (B5881 (5)).
+ 11, 12    read on the seat's stills of the placed pair on both tiers (part_fall.print); their next read waits on a ruling on the
+           light's file (B6024 (2)).
+ 13, 14    toothpick rows, parked.
+ 17 (a),(b) no picture of mine; their drawers are not runnable here (line17_size.print); (a) stays in the words of B6094 (2).
+ 19 to 25  the faces' owner's rows and pictures (B5946 (4)); not mine to count.
+ P2        a toothpick row, parked; the stick is not laid by my reads.
+ E3, G1 to G4, A9 (c): not rows of a still (closed or of an unplaced make), as the table's part F and the list say.
+ SO: by files alone and with the stills kept on this machine I know of no further row that can take a count tonight. What is left
+ needs a ruling (the light's file; a 3-byte make for 5830), a draw (line 5; no. 7 of the list), a tree I do not hold (line 7), or
+ a source file that is not here (line 17).
