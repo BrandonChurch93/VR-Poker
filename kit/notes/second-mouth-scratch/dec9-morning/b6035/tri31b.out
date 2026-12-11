@@ -1,0 +1,11 @@
+nodes 8 and 8; meshes 6 and 6; pictures 4 and 4; materials the same: True; nodes the same: True
+mesh 0 "eyeball_L" primitive 0 (0 shapes): no attribute, triangle or shape differs
+mesh 1 "eyeball_R" primitive 0 (0 shapes): no attribute, triangle or shape differs
+mesh 2 "hair" primitive 0 (0 shapes): no attribute, triangle or shape differs
+mesh 3 "head" primitive 0 (67 shapes): no attribute, triangle or shape differs
+mesh 4 "teeth_upper" primitive 0 (2 shapes): COLOR_0: 804 of 804 rows differ, largest 4260.0000
+mesh 5 "teeth_lower" primitive 0 (19 shapes): no attribute, triangle or shape differs
+picture 0 "donnie_clay_hair-colour.film": 2b3010c2 and 2b3010c2: the same bytes
+picture 1 "donnie_clay_hair-normal.film": 292d7e88 and 292d7e88: the same bytes
+picture 2 "donnie_clay_face-colour.film": b0983c35 and b0983c35: the same bytes
+picture 3 "donnie_clay_face-normal.film": 16a9c32f and 16a9c32f: the same bytes

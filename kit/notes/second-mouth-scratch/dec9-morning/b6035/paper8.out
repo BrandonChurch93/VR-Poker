@@ -1,0 +1,32 @@
+B6035 (8), on paper, by files. Written at 10:09:41 PM MT Dec 10. Disk 3502 MB. Words first: e65bf4f5. No draw. Nothing made, carried, placed or named. No bar moved.
+RED FIRST
+1. Line 3 stays NOT MET: the film's near class 0, 71, 78, 0 by the old rule; 0, 58, 66, 0 by what the page draws (b6035/both.out). Old base's film 1b847a62.
+2. wt1's film f616c3b4 is not drawn and not read by either count. What a draw of it would show stays UNKNOWN.
+3. The mm below are along the eye's line in the room, from the kept pose. They are NOT turned into head-file mm. The piece's number is 5 at every one.
+MEASURED (python3 -B /tmp/l33/tri31.py; print b6035/tri31.out, d3396871):
+(a) THE TRIANGLES. The piece is triangles 20996 to 22332 of the head's mesh (1,337). The px where it holds the middle lie on 11 of them, all of part 5:
+ tick 71, 58 px on 8 triangles. Frame's right: 22329 18 px, 22330 10 px. Frame's left: 22268 9, 22272 9, 22273 9, 22263 1, 22270 1, 22271 1.
+ tick 100, 66 px on 9 triangles. Frame's right: 22329 22, 22330 16, 22328 3, 22205 1. Frame's left: 22268 12, 22272 7, 22270 2, 22273 2, 22265 1.
+(b) THE ROWS. The 11 triangles stand on 20 points. They are fans about three points:
+ frame's right: 22328, 22329, 22330 all hold row 12224 (rim rows 12455 to 12458): 28 of 58 px at tick 71, 41 of 66 at tick 100.
+ frame's left: 22265, 22268, 22270 to 22273 hold row 12201 or 12202 (rim rows 12490 to 12495, 12497): 29 of 58 and 24 of 66.
+ beside them: 22263 (row 12200) 1 px at tick 71; 22205 (row 12177) 1 px at tick 100.
+ So 57 of 58 and 65 of 66 px lie on the fans of rows 12224, 12201, 12202: few and neighbours, as the twin's 11816 and 11817 on row 6714 of the rough.
+(c) WHAT THE PAGE DRAWS NEXT BEHIND THE PIECE there: a skin's front or a skin's back, 0.00 to 6.70 mm behind (per triangle in the print). At tick 100 a
+ second triangle of the piece at 4 px.
+(d) wt1's FILM AGAINST THE OLD BASE'S FILM, by files (tri31.py and tri31b.py, print b6035/tri31b.out): the head: 12,499 points, 22,333 triangles, 67 shapes
+ in both; 0 points differ at rest, 0 in the shapes, triangles and parts the same. Of the 20 rows above, 0 differ. Hair, eyes, lower teeth: nothing differs.
+ The four pictures have the same bytes. THE ONE THING THAT DIFFERS: teeth_upper's COLOR_0, 804 of 804 rows.
+IN WORDS: the film's near class lies at the two ends of the piece, on the fans of three of its points. wt1's film has the same piece and the same skin,
+ point for point, as the old base's film; it differs in the upper teeth's colour alone. STATED from my own far-dots file's lines 12 to 21: the row's two stills
+ give each row of teeth a flat colour of the test's own (join_variants.py teethflat). Whether teethflat leaves any of COLOR_0 in the stills I have NOT read.
+ If it leaves none, a draw of wt1's film would read the same files as the old base's draw did. That is a forecast by files and no count.
+THE COST OF A READ OF wt1's FILM
+ (i) a film draw, by tonight's measured one (/tmp/l31/film.prog): 693 s, under the 1,200 s cap; records 11 MB; the run tree's dip 161 MB in tonight's rough
+     draw (3,507 to 3,346). From 3502 MB the LOWEST DISK FORECAST is about 3,320 MB; floor 3,000 MB. It needs draw3.sh with one word changed (the head
+     handed by DONNIE_FARDOTS_FILM), pushed first. Not run: no film draw without the lead's word.
+ (ii) a read by files, no draw: the test's own flat pair made from each film file (maskhead.py and join_variants.py as they lie, not mine, B5957) and the
+     four flat files compared byte for byte. Seconds; about 75 MB under /tmp while it runs, removed after. If the bytes are the same, (i) is spared.
+     Not run: B6035 (8) says words only.
+UNKNOWN: the film on Mesa's. A card's GL. Why the piece stands before the skin at those two ends on the film and not on the rough (the film's skin there
+ is not compared with the rough's here).
