@@ -51,8 +51,10 @@ IN SHORT (each MEASURED by this run, read from the lines below):
      the placed pair's film  B00  | none 24 | 26 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   2 of   4
      the placed pair's film  bare | none 12 | 22 ; middle 2.0 | 0.0 ; middle 11 none  7 |  9 ; under the floor  17 of  19
   - so, by the lines above and as a count that rules nothing: with the fifth make the px the reader counts as upper lip by its test stand at a middle of
-    0.07 to 0.12 of the skin's brightness (least 0.02, greatest 0.36 to 0.59 by rest), and all but one of them stand under the floor; in the placed
-    pair's stills the few px so counted stand at 0.46 to 0.80 of the skin's brightness. With the floor beside the reader's own recipe the fifth make
+    0.06 to 0.12 of the skin's brightness (least 0.02, greatest 0.35 to 0.62 by rest), and all but one of them stand under the floor; in the placed
+    pair's stills the few px so counted stand at 0.45 to 0.80 of the skin's brightness (their middle 0.64 to 0.76 by rest).
+    [this line corrected at the second push of this print: its first push said 0.07 to 0.12, 0.36 to 0.59 and 0.46 to 0.80, which I had read by eye
+    from the lines (a); the numbers here are taken from the lines (a) by command. The tool's output below is the same bytes.] With the floor beside the reader's own recipe the fifth make
     reads none in 24 to 27 of the 28 columns, a middle of 0.0, and none in 11 of the 11 middle columns at every rest.
   - WHAT THIS DOES NOT SAY: the rows of record U1, U2, U3 stand as the reader of record printed them and as mailed (the bars' words are not touched);
     the floor is no bar and was ruled by no one; the approved copy is not read here, so how bright the copy's upper lip px stand is UNKNOWN by this print.
