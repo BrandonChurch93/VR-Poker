@@ -63,3 +63,36 @@ It does not read the same.
   Whether any of it is drawn before the piece: UNKNOWN, no draw made.
 - Reports: `b6064/rim_of_fitted_film_c2ba657f.json`,
   `b6064/rim_of_fitted_rough_695d329a.json`.
+
+## The build (read by files 11:31 PM MT, Dec 10; no draw)
+
+MEASURED, report `b6064/built_rim1.json`: trial file sha256
+d8ca342082dee9ebe21dafcabdd1e9c9aefc9a49239c851339332b0e0e97556c,
+9,909,776 B, 7 draws, 29,044 points in all draws.
+
+| rim rows back to the far eye | before | forecast | built |
+|---|---|---|---|
+| rest | 3 | 3 | 3 |
+| tick 71 | 38 | 29 | 29 (20 left, 9 right) |
+| tick 100 | 40 | 21 | 21 (18, 3) |
+
+- Read again from the written file: rest points, normals, triangles,
+  colours, uv and shape names the same; rows differing outside the named
+  shapes 0; rows differing in viseme_E, viseme_I, viseme_SS 132 each;
+  the six other draws the same.
+- The five rows named in B6056 (`b6064/built_rim1_named_rows.json`),
+  dot with the way to the far eye, under 0 is back to it:
+  tick 71: -0.279, -0.229, -0.189, -0.042, 0.313 (before -0.689, -0.692,
+  -0.927, -0.592, -0.571); tick 100: -0.208, -0.14, 0.136, 0.078, 0.332
+  (before -0.601, -0.616, -0.501, -0.559, -0.487). Four of the five are
+  still back at tick 71, two at tick 100.
+- At the second mouth's two places of tick 71 (px 450.9,367.1 and
+  454.9,370.1) the first row on the eye's line in this unfitted file is
+  now 19339 and 19340, back to the eye, with facing skin 6.01 and
+  5.38 mm behind. Those two rows hold points at or over 8527: they are
+  of the old inside that the fit takes out. On a fitted file: UNKNOWN,
+  no fit made (a fit is of a landing's cost, B6064 (3)).
+
+The rim count is met as foretold. The trial does not bring the rim rows
+back to the eye to 0, and four of the five named rows still stand back
+at tick 71.
