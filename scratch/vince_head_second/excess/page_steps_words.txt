@@ -57,3 +57,13 @@ WHAT WOULD COUNT AS THE SUM EXPLAINING MY READ (written before any number; these
      WITH the steps; with which, by G: if G's middle is under half the lit still's, with the colour step; else with the curve. If the lit still's
      own middle is 0.0 on a view and tier (the seat's rule is new), E2 is not read there and that is said.
  Each of E1 and E2 is printed for each view and tier as MEASURED with its numbers, or UNKNOWN. No word is said on how a still reads to the eye.
+
+SECOND FORM OF THESE WORDS, ADDED AFTER THE FIRST RUN (close, rough) WAS READ, and said so: nothing above is changed. That run's part (c) showed the
+ forward model far from the measured (its E1 lines stand in the print), and a forward model must guess the light's colour. So one read is ADDED that
+ guesses nothing, named after those numbers were seen and therefore no test of E1 or E2:
+ (d) THE BACKWARD READ BY BRIGHTNESS: in the same sets and the same steps of the lit still's Lum, beside the measured lit q less unlit q: the q of G
+     less the unlit q, and the q of GC less the unlit q (the middle over the step's px). And one line a view and tier, set OVER, steps of 20 px or
+     more: the fall of each of the three from the dimmest such step to the brightest. Read thus, in words fixed here before (d)'s numbers: if GC's
+     fall is under half the measured fall, the two steps together carry at least half the fall; if GC's fall is at least half the measured, at
+     least half the fall stands before the two steps. G against GC says the same of the colour step alone. No bar; it rules nothing.
+ The tool's second form adds (d) and changes no other sum; the first run's output is kept beside the second's (psr_close_rough.first.out).
