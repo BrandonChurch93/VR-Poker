@@ -7,7 +7,11 @@
 // has them out of his hand (`fanDownAt`) they lie face down in his row; and the man has no fan of his own in the
 // scene. Within FAN_WAY_TICKS ticks of the tick he lays the fan down or takes it up (`fanFlipTicks`) a card is
 // on its way between the two places (B785, 4): on the straight line between them, at the share of the way
-// that is gone. Both tiers. No browser: the body files are joined from this machine's disk.
+// that is gone. On the way up the tick he takes it up is the first of the way. On the way down the laying
+// tick takes no share and the way begins on the tick after (the lead's B6093 (2), Dec 11, 2026, which rewords
+// B785 (4) for the way down and in nothing else): the card is at its place in his hand on the laying tick
+// and in its row FAN_WAY_TICKS ticks after it. Both tiers. No browser: the body files are joined from this
+// machine's disk.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -101,8 +105,11 @@ describe("the table carries each man's fan of the game's cards in his left hand"
           const check = (label: string, cards: typeof hand, now: { name: string; step: number; as: string }): void => {
             const isDown = fanDownAt(who, now, held.man.clips);
             // How much of the way between row and hand is gone at this tick (B785, 4): FAN_WAY_TICKS ticks from
-            // the tick he lays his fan down or takes it up in what he plays, that tick the first.
-            const gone = Math.min(1, (held.fanFlipTicks(world.men[who], tick) + 1) / FAN_WAY_TICKS);
+            // the tick he lays his fan down or takes it up in what he plays. On the way up that tick is the
+            // first of the way. On the way down that tick takes no share (B6093 (2)): the way's first tick is
+            // the one after it.
+            const since = held.fanFlipTicks(world.men[who], tick);
+            const gone = Math.min(1, (isDown ? since : since + 1) / FAN_WAY_TICKS);
             const holdL = holdPose(held.man.body.holds.L as THREE.Object3D);
             const hold = fanHoldOf(who, holdL);
             if (gone < 1) {
