@@ -1,0 +1,11 @@
+r13out WORDS, written 4:30:31 AM MT Dec 11 (clock read), BEFORE the run. A read by files at rest: no knob stepped, no make, no draw, no test changed.
+WHY: film row 13 (line C of the lines18 page). The page's log (line 62): the row as lit on page x 775 to 904, 130 px; the dark outward of its ends
+12 px (picture's left) and 15 px (right) of a mouth of 157 px. The copy: 15.5 and 27 px of 160.5, its row 118 px. Whose the dark outward of the
+ends is, and what ends it on the outside, I hold no measure of.
+THE TOOL: r13out.py, my reader's laying (c98.py; the page's eye, his face's front, the laugh's peak, bcbbbe7c's film 1b847a62). For each px
+column from the outline's end column outward, 30 columns at each end, over the rows of the end column's own run and 1 px over and under it (left:
+page y 534 to 546; right: y 533 to 550): how many of the px's places have as their nearest draw the upper teeth, the lower teeth, the hollow (part
+5), the gums (4), the tongue (3) or the skin (0). Printed a column a line, and the first column where skin holds most of the places.
+FORECAST, a guess: outward of each end most places are the hollow for about 10 px (left) and 13 px (right); then the skin holds, within 2 px of
+where the page's dark ends (12 and 15 px out). So the dark's outer end would be the lip's corner, the head's, and its inner end my row's lit end.
+WHAT IT CANNOT SAY: a Lum; which px the page reads dark (the log gives the two counts alone); what the copy's dark is made of.
