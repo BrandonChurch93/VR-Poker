@@ -2,6 +2,7 @@
 # under_rise_addendum.sh -- writes ADDENDUM AD of the NOT MET file: the read under_rise (its words whole, its four outputs whole, no line cut),
 # the lines that settle taken by grep, and lines in words whose numbers this script checks to stand in the outputs (grep -F); if one does not
 # stand it prints NOT FOUND and exits 1. Run times, disk and memory are copied from files the runs wrote. No bar.
+# SECOND FORM, before any run of it: word 5 says rows 2 to 12 where the first form said the 12 px next to the line (film's row 1 is not so).
 D=/tmp/vh/u1; W=$D/under_rise_words.txt; bad=0
 chk () { f=$1; shift; for n in "$@"; do grep -qF -- "$n" $f || { echo "NOT FOUND in $f: $n"; bad=1; }; done; }
 chk $D/urr_close_rough.out "U close rough: the lit still 3.0 px | BOTH 3.0 px | PAINT (the light held even) 38.0 px | LIGHT (the paint held even) 0.0 px | U1: THE LIGHT UNDER THE LINE, THROUGH THE PAGE'S CURVE, CAN BE WRITTEN AS NARROWING THE LOWER BAND" "px 13260, read whole 13260" "row    2 | 2.301 | 0.625 |   3.3 |   3.7 |   9.3 |  -3.1" "row   12 | 1.435 | 0.878 |   1.9 |   2.0 |   3.9 |  -1.3" "row   32 | 0.597 | 0.838 |   4.7 |   4.7 |   2.5 |   1.7"
@@ -28,7 +29,7 @@ echo "   and -1.5, BOTH 3.7 and 6.3, the lit still 3.3 and 5.6. At 12 px: k 1.43
 echo "   and 2.6. At 32 px: k 0.597 and 0.576; PAINT 2.5 and 2.9; LIGHT 1.7 and 1.8; BOTH 4.7 and 5.2."
 echo "4. THE SEAT VIEW: U is not read there, as the words say; the band under the line: the lit still 1.0 px (rough) and 2.0 px (film); BOTH"
 echo "   1.0 and 2.0; PAINT 6.0 and 6.0; LIGHT 0.0 and 0.0."
-echo "5. WHAT IT SETTLES AND WHAT NOT: under the line the two parts pull against each other in the 12 px next to the line: the paint's own"
+echo "5. WHAT IT SETTLES AND WHAT NOT: under the line the two parts pull against each other in rows 2 to 12 from the line: the paint's own"
 echo "   colour and darkness raise q, the light's share (over 1 there, both tiers, rows 2 to 12 of word 3) lowers it through the curve as the"
 echo "   files write it; over the line (addendum AB) both raise it. At rough the words' test names the light as narrowing the lower band (U1);"
 echo "   at film the test is NOT read (U0). What the light's share k holds is NOT split: UNKNOWN. The paint of the placed pair is the game's;"
