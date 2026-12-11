@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """SCRATCH t2_sweep.py <glbio dir> <base glb> <part glb> <row> <record.json>...: by files and kept records alone, no build, no draw,
-nothing written, no trial. The part moves ONE point <row> of the head's draw from its place on the base. Here the base's draw is taken
+nothing written, no trial. SECOND PART (after "--": name=x,y,z ...): the same count with the point laid 1, 2, 3 and 4 mm along each named
+line of the head's own axes (x to his left, y up, z to his front) in place of the part's move. FIRST PART: the part moves ONE point <row> of the head's draw from its place on the base. Here the base's draw is taken
 and that one point is laid at shares s = 0, 1/8 ... 8/8 of the part's move (a straight line between the two files' places at rest; the
 shapes' steps of the point are the base's, and the tool prints first whether the two files' steps for the point are the same). For each
 kept still's record (camera and the head's place in the room as in t2_which.py, the record's face shapes laid) and each s it prints: how
@@ -15,12 +16,15 @@ other = np.abs(np.delete(D2['attrs']['POSITION'].astype(float) - P0, row, 0)).ma
 dt = max(np.abs(D['targets'][i].reshape(-1, 3)[row] - D2['targets'][D2['names'].index(n)].reshape(-1, 3)[row]).max() for i, n in enumerate(D['names']))
 print('the move at rest: %.2f mm (%.2f %.2f %.2f); any other point moved at rest by at most %.4f mm; the point\'s shape steps differ between the files by at most %.4f mm' % (np.linalg.norm(mv) * 1000, *(mv * 1000), other * 1000, dt * 1000))
 part = np.round(A['_PART'].reshape(len(P0), -1)[:, 0]).astype(int); T = D['idx'].reshape(-1, 3); own = (T == row).any(1); skin = (part[T] == 0).all(1)
-for rp in sys.argv[5:]:
+args = sys.argv[5:]; dirs = [('the part\'s move', mv, range(9))]
+if '--' in args:
+    k = args.index('--'); dirs = [(kv.split('=')[0], np.array(kv.split('=')[1].split(','), float) / np.linalg.norm(np.array(kv.split('=')[1].split(','), float)) * 0.004, (0, 2, 4, 6, 8)) for kv in args[k + 1:]]; args = args[:k]
+for rp, (dn, mv, steps) in ((rp, d) for rp in args for d in dirs):
     R = json.load(open(rp)); W = np.array(R['eyeballsInTheRoom']['eyeball_L']['hangsOnWorld'], float).reshape(4, 4).T
     cam = np.array(R['camera']['placeM'], float); aim = np.array(R['camera']['aimM'], float); pw, ph = R['px']
     f = aim - cam; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f); t = np.tan(np.radians(R['camera']['fovDeg']) / 2)
-    print('==', R['face'].get('name'), 'at', R['camera']['fovDeg'], 'degrees; the head file in the record', R['head']['sha256'][:8]); base = None
-    for s8 in range(9):
+    print('==', dn, '|', R['face'].get('name'), 'at', R['camera']['fovDeg'], 'degrees; the head file in the record', R['head']['sha256'][:8]); base = None
+    for s8 in steps:
         P = P0.copy()
         for n, w in R['face']['shapes'].items():
             if n in D['names'] and w: P += w * D['targets'][D['names'].index(n)].reshape(-1, 3)
