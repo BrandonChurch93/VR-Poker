@@ -1,0 +1,31 @@
+light_rows_table_note3.txt -- note 3, written 10:18:48 PM MT by /root/vince_head_second: the trial W2 (the lead's B6037 (4)) set down beside the table
+as a RECORD, not a proposal. No rung counts, so by B6037 (5) nothing is proposed. Nothing is placed, named or laid; no line of the light's file
+changed on any branch; the placed pair stays 85a2bb58. No word on how a still reads to the eye. Numbers are MEASURED and stand in the prints
+not_met_table.w2.print.txt (blob 2c9ad37caa919e0e67003f63f4b5f6a3766a8391) and not_met_table.w2_r1.print.txt (blob
+a1cb8c4babdc2681614e674d6ba363e5a75fd6ec), both on scratch; words and bars in w2_words.txt, pushed before any tool.
+
+WHAT WAS TRIED: one statement more in line 1457 of the export's src/world/lights.ts (the grade's keep, Vince's branch alone):
+sgMouthKeep = max(sgMouthKeep, S x the box at centre (0, -0.102, 0.059), halves (0.036, 0.012, 0.018)); S = 0.05, 0.10, 0.20. The fill, the cap
+and the mouth's box as they are. The file put back after each of 20 runs; its blob read 100e9233f64047534d45888269ca2980d3b27735 each time.
+
+THE LIGHT'S ROW world.vince.crease-seam (B4816), by its own code, camera, size and limits, placed heads, s00 / s05 / s10 / s20:
+  mouthRedPx (no more than 20): rough rest 4, f11 3; film rest 7, f11 6; the same on all four. MET.
+  faceRedPx (no more than 500): rough rest 168 on all; rough f11 107 / 110 / 119 / 143; film rest 169 on all; film f11 136 / 139 / 144 / 159. MET.
+  lipsRG (no more than cheekRG + 0.15): rough rest 1.3611 / 1.3741 / 1.3864 / 1.4074 (limit 1.5450); rough f11 1.3550 / 1.3663 / 1.3771 / 1.3960
+    (1.5445); film rest 1.4290 / 1.4481 / 1.4646 / 1.4949 (1.5451); film f11 1.4609 / 1.4801 / 1.4964 / 1.5258 (1.5529). MET.
+  lidMaxRG (no more than 2.7): rough 2.3529 / 2.1111, film 2.4286 / 2.5625 (rest / f11); the same on all four. MET.
+THE TABLE'S LINES 12 AND 11, by their tools of record on the seat stills, s00 / s05 / s10 / s20:
+  R1 (no less than 0.51): film 0.434 / 0.432 / 0.426 / 0.419; rough 0.467 / 0.461 / 0.460 / 0.452. NOT MET on every rung.
+  R2 (no more than 20): film 12 / 12 / 12 / 13; rough 18 / 18 / 18 / 19. MET.
+  U1 (columns with none, no more than 4): film 25 / 24 / 18 / 14; rough 25 / 25 / 22 / 15. NOT MET.
+  U2 (middle 2.0 to 4.0): film 0.0 / 0.0 / 0.0 / 1.0; rough 0.0 on all. NOT MET.
+  U3 (none no more than 2, middle no less than 1.0): film 11 / 11 / 11 / 10 with none; rough 11 / 11 / 10 / 9; middle 0.0 on all. NOT MET.
+  U4 (lower lip middle against 1.0, greatest no more than 9): film middle 1.5 / 6.5 / 7.0 / 7.0, greatest 9 / 9 / 8 / 9; rough middle 1.0 / 3.5 /
+    8.0 / 7.5, greatest 10 on all. The tool prints NOT MET on each.
+WHY R1 FELL AS S ROSE (print w2_r1; middle values over the 11 middle columns, s00 and s20): film: the line's luma 74.8 and 80.5, the lips beside
+  137.4 and 144.3; rough: 69.9 and 75.3, 133.5 and 141.0. By channel, film: the line's px R G B 104 68 56 and 124 70 56; the px 2 rows over 177
+  136 118 and 197 139 118; rough: the line's px 99 63 52 and 118 65 52; 2 rows over 162 120 102 and 183 123 102. So the keep gives back about the
+  same count of levels of R to the line's px and to the lips beside it, little of G and none of B; R1 is the ratio of the two lumas.
+WHAT IT SAYS OF THE WAY, no more: within the three rungs drawn, the row B4816 held and the table's lines did not; the grade's keep over the lips
+moved line 11's U1 toward its bar and line 12's R1 away from its bar. What S over 0.20 would read is UNKNOWN (not drawn); at s20 the row's lipsRG
+on film at f11 stands 0.0271 under its limit. W1 stands: lines 11 and 12 NOT MET by name for the placed pair under this light.
