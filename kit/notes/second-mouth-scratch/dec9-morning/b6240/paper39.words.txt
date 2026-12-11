@@ -1,0 +1,24 @@
+paper39, WORDS AND FORECAST, written 7:10:03 AM MT Dec 11 (clock read), before the run. Reads at rest for the paper of B6239 (3) and for
+the one line of B6240 (3) ("how far the 12 to 13 weakens the 0.977 to 1.000 you gave for the mask's colour shares"). No draw,
+nothing made, no file changed. It runs only after the draw c105 has ended: one process at a time.
+WHAT IT DOES: python3 /tmp/l99/paper39.py /tmp/s113/base.film.glb /tmp/l99/page_c103.film.log /tmp/l99/page_c104.film.log
+  PART 1: gradeopen.py's laying and samples as they stand; the mask's two colour shares (lights.ts lines 1447 to 1449, read only)
+    for the band, the lip's box and rows y 156 to 160, with the paint as the file holds it and lifted two ways: each channel up by
+    12.5 of 255, and each channel times 1.094.
+  PART 2: from c104's kept rows: the band over the box as lit and with the paint alone; and, a sum only, the band laid 1 to 3 rows
+    higher.
+  PART 3: row 1's dark px over the tooth tops (c102's px list as kept in c103's log; the 26 above the outline): by rows155b.py's
+    laying from the fitted near eye, what is on top at each px and the light file's "open" at its rest place, at the px's middle
+    and over its 8 neighbours.
+WEAKNESSES, said first: part 1 lifts the paint by a guess of how the 12 to 13 lies on the three channels; why the file's paint stands
+  under the draw is UNKNOWN, so neither way is measured. Part 1 keeps gradeopen's flat laying. Part 3 leans on rows155b's fit, whose
+  check B failed on rows y 156 and 157 of the box (a part of a px at the lip's crest); the upper lip's edge lies 68 rows higher,
+  where the fit has no row of its own. So part 3 prints the open over each px's 8 neighbours too. A print from the page would
+  measure it; none is opened.
+THE CHECK, seen first: P3: by my laying the top as drawn is an all-skin triangle at 23 or more of the 26 px (c102's print: skin 16 of
+  16 at 23 px). If not, part 3 is not leaned on.
+FORECAST, before any print:
+  P1 no share falls under either lift; the band and the box stay at 1.000; rows y 156 to 159 rise or stay.
+  P2 band over box: as lit 1.064, the paint alone 0.95 to 0.99.
+  P3 the check holds. Of the skin px, 15 or more are part open (over 0 and under 1); none is shut whole; the mean open 0.5 to 0.9.
+     If so row 1's px lie where the grade's mouth box part shuts the skin grade. If all are whole open, the box is not row 1's cause.
