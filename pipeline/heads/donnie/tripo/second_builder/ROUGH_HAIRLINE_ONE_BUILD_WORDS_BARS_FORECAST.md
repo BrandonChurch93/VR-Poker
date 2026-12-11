@@ -1167,3 +1167,18 @@ CHAIN 10 (trial_chain_10_the_pale_rim_the_wedge_and_the_dash.sh, a new file; ste
   "drawers" that differs from the folder's other than a head file's sha256 or a still's sha256; a row red by value now, by whole names, that is
   neither red by value on the standing folder nor one of chain 8's 19.
 - It calls nothing MET and places nothing: a read on a scratch file.
+
+## Chain 10 read (10:56 AM MT, Dec 11): job 1283, exit 0, 197 s (forecast about 240 s). NECK STEP LEFT OUT.
+
+- MISS, forecast R1 and R3: SIX of the seven rows were read, not seven. The seventh, the third row of the wedge and the dash
+  ("the texels: 0 skin texels 2.4 mm or more out from the hair stand over 8 degrees from the normal his file draws at the same
+  place"), reads texels_to_his_at_their_place_rough.json, a record chain 10 does not write; it stays unread. My words above
+  ("the wedge and the dash, B2711 (2), 3" read by this chain) were wrong: I had not read which record each row opens.
+- THE COUNT (the rows' reader's print): passed 163, red by value 184, unread 15 of 362. Forecast R3: 163, 185, 14.
+- R1 as far as it went: the six rows red, counted "by value".
+- R2, leaf by leaf (records_of_a_copy_beside_the_folders.py, report x5_chain10_three_records_leaf_by_leaf_beside_the_folders.json):
+  the three records hold 283, 1,144 and 242 leaves in both; values that are numbers and differ: 0, 0, 0; values that are words
+  and differ: 0, 0, 4 (the first named: /drawers/ss/head/headSha256); leaves differing under the keys counted apart (sha256,
+  checkout, tool and such): 10, 8, 2. My forecast counted 236, 882 and 148 leaves under "drawers"; the reader counts the whole
+  record. No number of the three records differs from the folder's.
+- No step exit other than 0; disk 2,696 MB before each of the four draws.

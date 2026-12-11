@@ -1,0 +1,97 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/records_of_a_copy_beside_the_folders.py",
+ "copy": "/dev/shm/x/fold.x5",
+ "folder": ".",
+ "keysCountedApart": [
+  "at",
+  "checkout",
+  "commit",
+  "drawnFrom",
+  "file",
+  "fitReport",
+  "fitted",
+  "from",
+  "glb",
+  "in",
+  "jobs",
+  "json",
+  "made",
+  "name",
+  "out",
+  "path",
+  "picture",
+  "raw",
+  "record",
+  "report",
+  "says",
+  "sha256",
+  "still",
+  "stills",
+  "tool",
+  "toolSha256",
+  "trace",
+  "when"
+ ],
+ "records": {
+  "pale_rim_at_the_hairs_foot_26_3.json": {
+   "leavesInBoth": 283,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 10,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    124
+   ]
+  },
+  "pale_rim_line_by_line_26_3.json": {
+   "leavesInBoth": 1144,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 0,
+   "theFirstFour": [],
+   "leavesDifferingUnderTheKeysCountedApart": 8,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    125
+   ]
+  },
+  "wedge_and_dash_px_rough.json": {
+   "leavesInBoth": 242,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 4,
+   "theFirstFour": [
+    {
+     "path": "/drawers/ss/head/headSha256",
+     "copy": "a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32",
+     "folder": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de"
+    },
+    {
+     "path": "/drawers/ss/head/stillSha256",
+     "copy": "b4eda66fb29608ac2c31633cf0851fc52b2bc8fa7f4d8ef345523f3e4f3c",
+     "folder": "045d0a241610cc2f0b80e728af8e5ac926fb6ccf54705d2de032cdc1d82c"
+    },
+    {
+     "path": "/drawers/gl/head/headSha256",
+     "copy": "a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32",
+     "folder": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de"
+    },
+    {
+     "path": "/drawers/gl/head/stillSha256",
+     "copy": "69a756e9a70d49885805ba74a6ae54fcced806488033466364bd57097287",
+     "folder": "9fb995483488e87397e95459019df43570a77abfe088fb93fdf118cb64f4"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 2,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    126
+   ]
+  }
+ }
+}
