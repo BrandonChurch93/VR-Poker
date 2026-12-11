@@ -1,0 +1,10 @@
+left, whole|923.7,1186.5;949.6,1174.3;976.7,1170.0;1003.9,1171.6;1032.4,1180.9;1059.9,1188.3;1088.3,1203.2;1115,1229.5
+left, first|923.7,1186.5;949.6,1174.3;976.7,1170.0
+left, middle|976.7,1170.0;1003.9,1171.6;1032.4,1180.9
+left, last|1059.9,1188.3;1088.3,1203.2;1115,1229.5
+# left: mesh left_hand, 58 corners on the hem's ring; the 8 points lie 2.2 to 9.6 px from their nearest ring corner; moved by 0.00 to 3.26 px (dx -1.31 to +0.71, dy -1.49 to +2.98); every ring corner moved by 0.00 to 3.43 px; x order kept: True
+right, whole|1603,1228.0;1630,1207.0;1657,1195.0;1684,1181.0;1712,1177.0;1739,1178.0;1766,1178.0;1793,1186.5
+right, first|1603,1228.0;1630,1207.0;1657,1195.0
+right, middle|1657,1195.0;1684,1181.0;1712,1177.0
+right, last|1739,1178.0;1766,1178.0;1793,1186.5
+# right: mesh right_hand, 59 corners on the hem's ring; the 8 points lie 0.3 to 8.6 px from their nearest ring corner; moved by 0.00 to 0.00 px (dx +0.00 to +0.00, dy +0.00 to +0.00); every ring corner moved by 0.00 to 0.00 px; x order kept: True

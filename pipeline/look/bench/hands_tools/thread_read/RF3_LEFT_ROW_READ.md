@@ -525,3 +525,102 @@ FORECAST, (RF6), the hem's last 3 px, steps, as it stands to fed:
 - rims: within 0.6 step by the tool on all four.
 The other lines as section 23 has them: left first row rough 8 or 9 px, film 7 or 8; twins rough left 16 px, film 15 or 16; rows'
 place left 0.090 and 0.162 W; the rise about 5 px less by the arithmetic, and by (a)'s miss (2.1 px read against 4) I now say 2 to 3.
+
+## 26. The eighth way, (a2), drawn and read, 01:30 MT (scratch tip 6d2c341f on (a) b1068186; frame 400; a read on scratch, no bar called MET on it)
+
+The change, named as B6099 (2) has it: a change of what is seen at rest, the left cuff's cloth by up to 4.27 mm (at 21 mm behind
+the lip; the hem -1.42 to +0.96 mm; the lip 0.12 mm). The bones and the skin of the hands are not moved. The right cuff as it
+stands: the px of (a2)'s still that differ from the standing still lie in the left cuff's box alone (rough 42,103 px, x 877 to
+1145, y 1063 to 1314; film 40,111 px, x 883 to 1137). All MEASURED unless marked. Prints: t_e8_a2_*.txt, t_e8a2_*, t_pr9_a2_*,
+t_hem_rise_9a2.txt, t8_a2.log, lines400_9a2.txt.
+
+RED, first:
+1. (RF3) FILM LEFT, the first row's run: 3 px = 0.013 W, under the bar's bottom 0.017, by the row's tool as it stands. NOT
+   FORECAST (I wrote 7 or 8). Seen in the tool's own line print: the line 23 px in reads no number (the thread's share of that
+   line 0.97, no cloth left in it), and the run breaks there; the lines 20 to 22 px in read 0.787, 0.693, 0.665 and the lines 24
+   to 26 read 0.758, 0.813, 0.887, all under 0.95; the line 27 px in reads 0.951. It is the one line with no number in the six
+   row prints of the two draws. On (a) this row read 8 px, 0.036 W. I call the tool neither wrong nor right.
+2. (RF6) FILM RIGHT by the tool as it stands: 35.9 to 37.6 steps, +1.7, over the bar's 1 (forecast to the digit: the right cuff is
+   the seventh way's). Kept lay 35.9 to 36.0; one rule 37.0 to 37.3. 20 samples differ within 6 px on the cuff's side (nearest 3.5
+   px), 0 of 1,230 inside the last 3 px.
+3. (RF6) ROUGH LEFT by the tool: 36.2 to 37.3, +1.1, over the bar by 0.1 (forecast -0.5 to +1.0: MISSED by 0.1). Kept lay 36.2 to
+   36.1; one rule 36.3 to 36.3. 5 samples differ within 6 px (nearest 5.0 px), 0 of 1,272 inside the last 3 px.
+4. The hem over the cuff, fed: last 3 px by the tool rough right 0.893, left 0.859, film right 0.870, left 0.765 (the standing bar
+   0.936 to 1.168); by the one rule 0.894, 0.831, 0.864, 0.781 (0.945 to 1.189). Under both on all four.
+5. tests/hands.sleeve-folds.test.ts 1 failed of 1 (the fold row; its count on the standing tree STATED until run there).
+
+The rest of the list:
+- (RF6) rough right: tool 38.2 to 38.2, kept 38.2 to 38.2, one rule 38.3 to 38.3 (forecast held to the digit); 9 samples within 6 px
+  (nearest 4.5). Film left: tool 33.3 to 33.4, kept 33.3 to 33.3, one rule 34.2 to 34.1; 41 samples (nearest 4.0). Rims by the
+  tool 1.412, 1.348, 1.364, 1.305 (bar 1.279 to 1.403); by the one rule 1.409, 1.340, 1.359, 1.309 (1.256 to 1.396); each moved
+  by 0.2 step or less.
+- (RF3) the other runs: rough left 7 px 0.031 W and 7 px 0.031; rough right 7, 6 px; film left's second row 8 px 0.036; film right
+  8 px 0.036 and 7. Rows at: rough right 22, 36 px in, left 23, 38; film right 20, 34, left 23, 38.
+- (RF1) rough right 0.68, 0.67, left 0.64, 0.70; film right 0.72, 0.73, left 0.67, 0.64 (bar 0.59 to 0.81).
+- (RF2) rough -2, +0 and -1, +0; film +0, -1 and -1, -1 (bar within 2 px).
+- (RF4) rough right 0.941, left 0.931; film 0.934, 0.921 (bar 0.903 to 0.952).
+- (RF5) (T1) and r/g: rough right 1.540 and 1.371, left 1.525 and 1.379; film right 1.429 and 1.372, left 1.440 and 1.371 (bars
+  1.37 to 1.61 and 1.34 to 1.40; one level of green is 0.024 of r/g).
+- The twins by the ring's corners (W as written 225; the distance beside it, in no bar): rough left 15.8 px, 6.85 mm (was 17.7 px,
+  7.67 mm on the standing tree; (a) 16.1, 6.96); film left 15.6 px, 6.71 mm (was 17.4, 7.55; (a) 15.9, 6.87); right 15.9 px, 6.84
+  and 6.81 mm, unmoved.
+- The cover: rough 0.167, film 0.166, unmoved (bar 0.104).
+- The tests, each alone on the tip, tree 0 changed after each: 15 files pass (101 tests passed, 1 expected fail in
+  hands.sleeve-frame), cuff-button 10 of 10, cuff 11, sleeve-end 5, sleeve-far-room 4, sleeve-map 4, sleeve-rib-turn 4, cuff-hem 3,
+  cuff-hem-edge 8, cuff-stitch 12, cuff-weave-turn 8, forearm 10, one-watch 12, upper-arm 4, small-shadows 6; sleeve-folds 1 failed.
+
+The draw beside the arithmetic (B6087 (5)), left cuff:
+| line | the arithmetic | (a2) reads | |
+|---|---|---|---|
+| first row's run | rough 8.00 px, film 7.44 | rough 7 px, film 3 px (7 lines under 0.95 with one of them no number) | MISSED on both |
+| rows' place, middle third | 0.090, 0.162 W | rough 0.091, 0.160; film 0.088, 0.157 | held within 0.005 W |
+| the hem's rise | 2 to 3 px less | 35.9 to 32.1 px, 3.8 less (0.164 of its length) | MISSED by 0.8 px |
+| twins | rough 6.88 mm, film 6.64 to 6.80 | rough 6.85 mm, film 6.71 | held |
+
+## 27. The paper of B6095 (2): which px each of the three reads counts, 01:31 MT (lay_parts.py, from the kept stills; no draw)
+
+Print: t_lay_parts.txt. The control made first: lay_parts.py's "by the tool" against the tool's own print: fed 39.3, 37.7, 37.6,
+37.3, 38.2 against 39.3, 37.7, 37.6, 37.3, 38.2 (5 of 5 to the digit); as it stands 37.5, 36.4, 36.0, 36.2, 38.1 against 37.6,
+36.4, 35.9, 36.2, 38.2 (2 of 5 to the digit, 3 off by 0.1 step; why UNKNOWN, so every difference below carries 0.1).
+
+What is the same in all three: each read counts 6 lines across the hem (from 3.0 to 0.5 px before its zero, 0.5 px apart) on each
+of 205 columns along the right cuff's line: 1,230 samples of the fed still, bilinear. What parts is where those samples sit:
+- the kept lay sets them where the standing read sets them: the slide of each column and the zero are the as-it-stands still's.
+- the tool as it stands lays the fed still anew: each column's slide and the zero come from the fed still.
+- the one rule lays the fed still anew as the tool does and takes the zero between the grid's lines.
+
+Right cuff at frame 400, MEASURED:
+| | zero on the grid, as it stands to fed | zero between the lines | slides, fed less as it stands (mean; columns over 0.05 px) | by the tool | the tool's slides, the standing zero | the standing slides, the tool's zero | kept lay | one rule against one rule |
+|---|---|---|---|---|---|---|---|---|
+| film right, (a2) (the seventh way's cuff) | +2.25 to +1.75 px | +2.015 to +1.814 | +0.105 px; 205 of 205 | +1.6 | -0.6 | +2.1 | +0.0 | 37.0 to 37.4 |
+| film right, (a) | +2.25 to +1.75 | +2.047 to +1.820 | +0.252; 205 of 205 | +1.3 | -0.9 | +2.3 | +0.0 | 37.5 to 37.4 |
+| rough right, (a) | +2.25 to +2.25 | +2.008 to +2.500 | -0.465; 205 of 205 | +1.8 | +1.8 | +0.0 | +0.0 | 38.5 to 38.4 |
+| rough right, (a2) (control) | +2.25 to +2.25 | +2.235 to +2.237 | -0.017; 177 of 205 | +0.1 | +0.1 | +0.0 | +0.0 | 38.3 to 38.3 |
+| rough left, (a2) | +2.75 to +2.25 | +2.676 to +2.459 | +0.229; 212 of 212 | +1.1 | -0.9 | +1.9 | +0.0 | 36.3 to 36.3 |
+
+Where the tool's count parts, film right on (a2): the zero by the one rule moves 0.20 px toward the cuff; on the tool's grid of
+0.5 px that crosses a line and the zero moves one whole step, 0.50 px. The six lines counted then start one line farther into the
+cuff and end one line sooner: the line 3.5 px before the standing zero (43.1 steps) comes in and the line 0.5 px before it (30.3)
+goes out, which is (43.1 - 30.3) / 6 = +2.1 steps; the columns' slides, 0.105 px the other way, take 0.6 back. The falls about the
+steepest step, as it stands -2.7 -2.9 -3.0 -2.6 -1.9, fed -2.6 -2.8 -3.0 -2.9 -2.5 (steps for each 0.5 px): the steepest step is
+the same one in the fitted lay of each still, and its neighbour on one side rose from 2.6 to 2.9.
+Rough right on (a): the zero stays on the grid; the columns' slides move by 0.465 px (0.30 to 0.57), the one rule's zero by 0.492
+the other way. The tool's grid holds the zero and the slides carry the whole +1.8.
+STATED from this: in no case does a px inside the last 3 px differ between the fed still and the as-it-stands still (0 of 1,230);
+the number by the tool rises because the same px are counted 0.4 to 0.5 px farther into the cuff, where the cuff is lighter by 2.1
+to 2.6 steps for each 0.5 px. I call the tool neither wrong nor right.
+
+## 28. The cheapest next way and its forecast, 01:32 MT (before its read; no draw of the ride)
+
+MEASURED ground: (RF6) film right reads +1.7 by the tool with the right cuff's mesh as it stands ((a2), and the seventh way). So no
+draw of the ride that leaves the right cuff as it stands moves it: forecast for any such draw, film right +1.7 by the tool. The
+cause lies in the fed dark, not in the ride.
+The way, on paper from the kept stills alone (no draw, no build, about 5 minutes): mixed stills, the fed still with the
+as-it-stands px put back within K px of the hem's line on the cuff's side, K = 4, 6, 8, 10, 14, 20, read by the tool as it stands,
+the kept lay and the one rule, on film right (a2), rough right (a), rough left (a2). It says how far from the hem the dark must
+end for the tool's lay to stay where it stands.
+Forecast: K = 4 and 6 leave film right over the bar by the tool (+1.0 or more: only 20 samples differ within 6 px); K = 14 reads
++0.5 or less on all three; K = 20 reads within 0.2. Where between 6 and 14 it comes under 1: UNKNOWN, my mark 10.
+What it would cost if it holds: a dark that ends 10 to 14 px (0.044 to 0.062 W, 4.3 to 6.0 mm) short of the hem is a change of
+the dark's bell, which B6078 (4) (b) has not opened; the first row sits 20 to 23 px in. It is a read (B5780 (2)); no bar is called
+MET on it, no row is moved by it, and nothing of it is built without the lead's rule.

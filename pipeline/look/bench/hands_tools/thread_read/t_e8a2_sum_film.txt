@@ -1,0 +1,8 @@
+film as_it_stands right: rim 1.23; row at 20 px: lowest 0.91 at +4 px; under 0.95 over 1 px (0.004 W, 0.3 mm); row at 34 px: lowest 0.95 at -2 px; under 0.95 over 0 px (0.000 W, 0.0 mm)
+film as_it_stands left: rim 1.23; row at 23 px: lowest 0.93 at +4 px; under 0.95 over 1 px (0.004 W, 0.3 mm); row at 38 px: lowest 0.94 at -4 px; under 0.95 over 1 px (0.004 W, 0.3 mm)
+film d008 right: rim 1.36; row at 20 px: lowest 0.72 at +0 px; under 0.95 over 8 px (0.036 W, 2.5 mm); row at 34 px: lowest 0.73 at -1 px; under 0.95 over 7 px (0.031 W, 2.1 mm)
+film d008 left: rim 1.36; row at 23 px: lowest 0.67 at -1 px; under 0.95 over 3 px (0.013 W, 0.9 mm); row at 38 px: lowest 0.64 at -1 px; under 0.95 over 8 px (0.036 W, 2.5 mm)
+film as_it_stands right: row at 20 px: hem's side 0.99 (2, 3 px off), 1.04 (4, 5); far side 1.01, 0.95; on the line 1.15; row at 34 px: hem's side 0.97 (2, 3 px off), 1.01 (4, 5); far side 1.01, 0.99; on the line 1.10
+film as_it_stands left: row at 23 px: hem's side 0.98 (2, 3 px off), 1.02 (4, 5); far side 1.01, 0.96; on the line 1.26; row at 38 px: hem's side 1.02 (2, 3 px off), 0.97 (4, 5); far side 0.98, 0.98; on the line 1.03
+film d008 right: row at 20 px: hem's side 0.82 (2, 3 px off), 1.07 (4, 5); far side 0.85, 1.01; on the line 0.72; row at 34 px: hem's side 0.84 (2, 3 px off), 1.06 (4, 5); far side 0.86, 1.04; on the line 0.74
+film d008 left: row at 23 px: hem's side 0.74 (2, 3 px off), 1.04 (4, 5); far side 0.85, 1.01; on the line nan; row at 38 px: hem's side 0.82 (2, 3 px off), 1.01 (4, 5); far side 0.84, 1.02; on the line 0.80
