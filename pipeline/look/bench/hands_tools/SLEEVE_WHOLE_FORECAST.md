@@ -1,6 +1,6 @@
 # Forecast: the sleeve's line through the player's own script (tool not run)
 
-The hands' builder, Dec 11, 2026, 12:11 PM MT. Written before any run. Tool: `sleeve_line/whole.print.ts`,
+The hands' builder, Dec 11, 2026, 12:10 PM MT. Written before any run. Tool: `sleeve_line/whole.print.ts`,
 typechecked (0 errors in the file), NOT RUN. It waits on the lead's YES.
 
 ## Why
