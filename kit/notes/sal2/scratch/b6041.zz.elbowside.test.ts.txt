@@ -1,0 +1,120 @@
+// B6041 (6), scratch, a READ before the one build, removed after the run. Base a484f8f5, no source file changed.
+// It draws Sal three ways each tick of the keys' part: "nopart" (no keys' part: the clip), "leanonly" (the part's lean, the arm's
+// weight 0: the clip's arm as the leaned trunk carries it) and "as" (the part as built). From the drawn arm of "as" it reads the
+// shoulder S, the elbow E and the wrist B, and the circle the elbow may stand on with that shoulder and wrist (centre, radius).
+// On that circle it reckons where way (d) would put the elbow: the point nearest P, the leaned clip's elbow; and a second form of
+// (d) that takes the nearest point that is not under FLOOR mm of height while inside 620 mm of the table's middle. It prints, for
+// each whole step, each form's step from the whole step before. A reckoning on read places, not a build: the wrist's guard and
+// the hand's levelling are not run again on the turned arm.
+import * as THREE from "three";
+import { afterEach, expect, it, vi } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { readTheList } from "../src/sound/testing/listread";
+
+type Rec = { lean?: number; kw?: number; since?: number; from?: number[]; to?: number[] | null; eRig?: number[]; target?: number[] };
+const G = globalThis as unknown as { __PM: "as" | "leanonly" | "nopart"; __PR: Rec };
+G.__PM = "as"; G.__PR = {};
+vi.mock("../src/scenes/sal/built/keys", async (importOriginal) => {
+  const m = await importOriginal<typeof import("../src/scenes/sal/built/keys")>();
+  const g = globalThis as unknown as { __PM: string; __PR: Rec };
+  const T3 = await import("three");
+  const v = new T3.Vector3();
+  return {
+    ...m,
+    keysMoveOf: (things: never, slice: never, tick: number) => {
+      if (g.__PM === "nopart") return null;
+      const mv = m.keysMoveOf(things, slice, tick);
+      if (mv) { g.__PR.since = mv.since; g.__PR.from = [...mv.from]; g.__PR.to = mv.to ? [...mv.to] : null; }
+      return mv;
+    },
+    keysPlanAt: (move: never, tick: number, a: never, b: never, c: never) => {
+      const plan = m.keysPlanAt(move, tick, a, b, c);
+      if (!plan) return plan;
+      g.__PR.lean = plan.leanRad; g.__PR.kw = plan.armWeight; g.__PR.target = [...plan.target];
+      return g.__PM === "leanonly" ? { ...plan, armWeight: 0 } : plan;
+    },
+    keysHandOver: (u: never, f: { getWorldPosition: (t: unknown) => { x: number; y: number; z: number } }, ...rest: never[]) => {
+      f.getWorldPosition(v); g.__PR.eRig = [v.x, v.y, v.z];
+      return (m.keysHandOver as unknown as (...a: unknown[]) => void)(u, f, ...rest);
+    },
+  };
+});
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const SEED = Number(process.env.PB_SEED ?? 3), FIRST = Number(process.env.PB_FIRST ?? 101164);
+const FLOOR_M = Number(process.env.EB_FLOOR ?? 0.8);
+const mm = (a: THREE.Vector3, b: THREE.Vector3): number => a.distanceTo(b) * 1000;
+const f1 = (n: number): string => (Number.isFinite(n) ? n.toFixed(1) : "-");
+const p3 = (v: THREE.Vector3): string => `(${f1(v.x * 1000)}, ${f1(v.y * 1000)}, ${f1(v.z * 1000)})`;
+
+it(`B6041 elbow's side read, night.first seed ${SEED}`, async () => {
+  await readTheList();
+  const MODES = ["nopart", "leanonly", "as"] as const;
+  const men = [] as Awaited<ReturnType<typeof joinFromDisk>>[];
+  for (const mode of MODES) {
+    const man = await joinFromDisk("rough", { stepped: false });
+    seatSal(man, config);
+    if (mode === "as") off.push(registerSalHandSteps(man, config));
+    men.push(man);
+  }
+  const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+  const world = night.engine.world;
+  while (world.tick < FIRST - 5) night.engine.step(1);
+  const bone = (man: (typeof men)[number], name: string): THREE.Vector3 => { const v = new THREE.Vector3(); man.root.getObjectByName(name)!.getWorldPosition(v); return v; };
+  const onCircle = (S: THREE.Vector3, E: THREE.Vector3, B: THREE.Vector3, P: THREE.Vector3, floor: number | null): { at: THREE.Vector3; r: number } => {
+    const n = B.clone().sub(S).normalize();
+    const C = S.clone().addScaledVector(n, E.clone().sub(S).dot(n));
+    const u = E.clone().sub(C); const r = u.length();
+    if (r < 1e-6) return { at: E.clone(), r };
+    u.normalize(); const w = new THREE.Vector3().crossVectors(n, u);
+    let best: THREE.Vector3 | null = null, bestD = Infinity, top: THREE.Vector3 | null = null;
+    for (let i = 0; i < 1440; i++) {
+      const a = (i / 1440) * Math.PI * 2;
+      const pt = C.clone().addScaledVector(u, r * Math.cos(a)).addScaledVector(w, r * Math.sin(a));
+      if (!top || pt.y > top.y) top = pt;
+      if (floor !== null && pt.y < floor && Math.hypot(pt.x, pt.z) < 0.62) continue;
+      const d = pt.distanceTo(P);
+      if (d < bestD) { bestD = d; best = pt; }
+    }
+    return { at: best ?? top!, r };
+  };
+  let wasE: THREE.Vector3 | null = null, wasN: THREE.Vector3 | null = null, wasF: THREE.Vector3 | null = null;
+  const most = { as: 0, asAge: -1, near: 0, nearAge: -1, floor: 0, floorAge: -1, over: { as: 0, near: 0, floor: 0 } };
+  let seenAction = "";
+  for (let n = 0; n < 100; n++) {
+    night.engine.step(1);
+    const s = world.men.Sal;
+    const age = world.tick - FIRST;
+    if (age === 0) seenAction = `"${s.action}" since ${s.actionSince}`;
+    if (age < 0 || age > 88 || age % 4 !== 0) continue;
+    const got: { S: THREE.Vector3; E: THREE.Vector3; B: THREE.Vector3; rec: Rec }[] = [];
+    for (let i = 0; i < 3; i++) {
+      G.__PM = MODES[i]!; G.__PR = {};
+      men[i]!.drawAt(world, world.tick);
+      men[i]!.root.updateMatrixWorld(true);
+      got.push({ S: bone(men[i]!, "upper_arm_R"), E: bone(men[i]!, "forearm_R"), B: bone(men[i]!, "hand_R"), rec: { ...G.__PR } });
+    }
+    G.__PM = "as";
+    const [np, lo, as] = got as [typeof got[number], typeof got[number], typeof got[number]];
+    const P = lo.E;
+    const near = onCircle(as.S, as.E, as.B, P, null), fl = onCircle(as.S, as.E, as.B, P, FLOOR_M);
+    const sAs = wasE ? mm(as.E, wasE) : 0, sN = wasN ? mm(near.at, wasN) : 0, sF = wasF ? mm(fl.at, wasF) : 0;
+    if (sAs > most.as) { most.as = sAs; most.asAge = age; } if (sN > most.near) { most.near = sN; most.nearAge = age; } if (sF > most.floor) { most.floor = sF; most.floorAge = age; }
+    if (sAs > 60) most.over.as++; if (sN > 60) most.over.near++; if (sF > 60) most.over.floor++;
+    console.log(
+      `EB seed ${SEED} age ${age} w ${as.rec.kw === undefined ? "-" : as.rec.kw.toFixed(3)} lean ${as.rec.lean === undefined ? "-" : f1((as.rec.lean * 180) / Math.PI)} | shoulder ${p3(as.S)} wrist ${p3(as.B)} apart ${f1(mm(as.S, as.B))}, the arm's two bones ${f1(mm(as.S, as.E))} + ${f1(mm(as.E, as.B))}, circle's radius ${f1(near.r * 1000)}` +
+      ` | clip's elbow ${p3(np.E)}, leaned ${p3(P)} (the wrist of that draw ${f1(mm(lo.B, np.B))} mm from the clip's, ${f1(mm(lo.B, as.B))} from the drawn)` +
+      ` | AS BUILT elbow ${p3(as.E)} step ${f1(sAs)}, ${f1(mm(as.E, P))} from P, ${f1(Math.hypot(as.E.x, as.E.z) * 1000)} from the middle` +
+      ` | (d) NEAREST P: elbow ${p3(near.at)} step ${f1(sN)}, ${f1(mm(near.at, P))} from P, ${f1(Math.hypot(near.at.x, near.at.z) * 1000)} from the middle` +
+      ` | (d) NEAREST P NOT UNDER ${f1(FLOOR_M * 1000)} INSIDE 620: elbow ${p3(fl.at)} step ${f1(sF)}, ${f1(mm(fl.at, P))} from P`,
+    );
+    wasE = as.E; wasN = near.at; wasF = fl.at;
+  }
+  console.log(`EB seed ${SEED} SUM, whole steps ages 4 to 88: as built the largest ${f1(most.as)} mm (age ${most.asAge}), over 60 mm on ${most.over.as}; (d) nearest P, reckoned: the largest ${f1(most.near)} mm (age ${most.nearAge}), over 60 mm on ${most.over.near}; (d) with the floor, reckoned: the largest ${f1(most.floor)} mm (age ${most.floorAge}), over 60 mm on ${most.over.floor}; at FIRST ${seenAction}`);
+  expect(seenAction.length).toBeGreaterThan(0);
+}, 600_000);
