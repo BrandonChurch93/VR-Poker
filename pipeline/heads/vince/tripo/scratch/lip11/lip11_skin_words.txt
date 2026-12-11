@@ -1,0 +1,32 @@
+lip11_skin_words.txt -- the WORDS and the FORECAST of one read by files, written BEFORE its tool exists, after the clock read
+12:36:39 PM MT, Friday December 11, by /root/vince_head_second. Ordered by the lead's B6427 (2) on my ask (A) of Report 349: "read
+only, tool and forecast pushed first, one run a tier through the guard: the still as it stands and the three reckonings with the
+skin rows at 9, 10 and 11 in place of 14, 13 and 12. It changes no test and no file of the reader."
+
+THE READ: lip11_next.py's own lines (ebe0d9b7), copied, with ONE sentence of the recipe laid differently in this tool's own copy:
+the skin's redness OVER the lips in a column = the mean q of the rows 11, 10 and 9 over the line's ROW (in place of the rows 14,
+13 and 12, "the 3 top rows of the 28"). Nothing else moves: the 28 rows stay the line's row - 14 .. + 13; the peak stays the
+greatest q of the px 2 to 8 over the line's PX; the height's walk outward stays as it is (to the top of the 28 rows); the sentence
+for under the lips stays (the 3 bottom rows). lips_rest_outline.py and upper_lip_red_row.py are not opened for writing and no test
+is changed. Printed for the still as it stands (f = 1) and for the three reckonings (q + 2.0, 4.0, 6.0; lit reckoning and unlit,
+as lip11_next.py makes them): per column peak less skin; the columns with no upper lip of 28; the middle height over the 28; of
+the 11 middle columns those with none and their middle height; the lower lip's middle and greatest; and beside each the same with
+the rows 14, 13, 12. Also: in how many columns the peak's rows (2 to 8 over the line's px) reach into the rows 9 to 11 over the
+line's row (it can happen where the line's px lies over the line's row). These are no numbers of line 11: those are its reader's.
+CONTROL, first: with the rows 14, 13, 12 this tool gives lip11_next.py's own printed numbers: lit columns with none of 28 at
+f = 1 and the three factors: film 25, 21, 14, 8; rough 25, 21, 12, 6; of the 11 middle: film 11, 11, 10, 8; rough 11, 10, 9, 6;
+and at f = 1 lips_rest_outline.py's own UPPER and LOWER LIP px column for column. If not: STOP.
+COST FORECAST: root 0 MB; under 450 MB of memory and under 10 s a tier.
+
+THE FORECAST (lit, with the rows 9, 10, 11), written before the tool exists:
+ (M1) film, the still as it stands: columns with no upper lip 22 or more of 28; of the 11 middle 10 or more.
+ (M2) film, the still as it stands, the 11 middle columns: the middle of (peak less skin with the rows 9, 10, 11) less (the same
+      with the rows 14, 13, 12) is 2.0 to 3.7. (lip11_read's part 3 read -3.24, -2.73, -1.97 at rows 9, 10, 11 over the line's px.)
+ (M3) film, q + 6.0: columns with no upper lip no more than 4 of 28; of the 11 middle no more than 2.
+ (M4) film, q + 4.0: columns with no upper lip 8 to 16 of 28; of the 11 middle 5 to 9.
+ (M5) rough, q + 6.0: columns with no upper lip no more than 4 of 28; of the 11 middle no more than 2.
+ (M6) the lower lip's middle and greatest are, at f = 1 and at every factor on both tiers, what lip11_next.py printed (the
+      sentence for under the lips is not touched).
+WHAT IT WOULD NOT SAY: what the reader of record reads on a drawn still of a painted head; how the page's light answers a paint
+(the lit part stays a reckoning with the light as one multiplier a px, NOT read). Whether the reader's sentence is changed is the
+lead's to rule (B6427 (2)); the road by point colours is closed on paper (B6427 (1)) and this read opens nothing of it.
