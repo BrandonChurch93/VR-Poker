@@ -1,0 +1,10 @@
+a4r and e92, words and forecast before the reads. Written 2:59:26 AM MT Dec 11, 2026 (clock read). Files and kept logs alone. No draw, no make. One at a time.
+a4r: python3 -B a4r.py <the head's own rough> "<its name>", twice: 708fd2123's rough (blob 33455638, sha256 0ede6f9a, by git cat-file from my clone) and
+  dbbcddf7's rough (one file by gh api contents, raw; 3,530,428 bytes, sha256 90406a6d). a4r.py is a4.py with the rough files in the place of the films:
+  bcbbbe7c's rough (blob caf9f9f2, sha256 695d329a) and the tip's rough 6d6ee6fb. The eye, the pose and the row's ends it picks points by are the FILM's
+  (the laugh at the page's seat), so its px are the film page's and not rough's own page.
+  FORECAST, a guess: as on film. Same points in order; at rest 0 differ; of the posed points that differ more than half stand under 0.01 mm from 708fd2123's
+  rough as bcbbbe7c's holds them and none from dbbcddf7's; the other way round as the tip's holds them.
+e92: python3 -B e92.py. e91.py over the whole row and with the tip's log beside: the lower edge by column from four kept page logs (bcbbbe7c, w11, w13,
+  the tip), its level runs, each low point by the page's rule and by how many px it stands over each neighbour.
+  FORECAST, a guess: bcbbbe7c's three low points on the picture's left half each stand over a neighbour by 1 px only, as its three on the right do.
