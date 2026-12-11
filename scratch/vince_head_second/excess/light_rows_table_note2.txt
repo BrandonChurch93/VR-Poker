@@ -1,0 +1,4 @@
+light_rows_table_note2.txt -- note 2, written 9:41:17 PM MT by /root/vince_head_second: a correction of my own words in note 1, last paragraph.
+I wrote "lum's middle at the cap is 0.72 to 0.75 of its middle without it". The numbers 0.746 (rough) and 0.718 (film) of the print cap_under,
+rows 32 to 39, are the MIDDLE OF THE PX'S OWN RATIO asis / cap0, not a ratio of two middles. The ratio of the two middles printed on the same
+lines is 83.3 / 108.7 and 79.5 / 108.8 (the print's own columns; I do not divide them here). Nothing else of note 1 changes.
