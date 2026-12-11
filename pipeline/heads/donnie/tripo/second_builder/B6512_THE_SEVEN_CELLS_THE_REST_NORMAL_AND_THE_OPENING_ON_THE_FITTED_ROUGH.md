@@ -608,3 +608,30 @@ place of px faults (dots, a dotted edge, a fleck), on older rough
 files. None of the four gives the height of the opening's ends in
 mm. The other 24 are NOT READ. Whether those px faults stand on
 the join's rough 6d6ee6fb today: NOT READ (no draw made).
+
+## His other 24 corner records, by their own first words (2:54 PM MT)
+
+MEASURED by a small print (no run of any reader): of the other 24
+corner-named json records of his, 19 hold a "what" or "says"; its
+first 170 characters were read of each; 5 hold none (the two
+rows_back trials, laugh_corner_dots_rough_sha256_fa1c1f2c.json,
+film_mouth_corner_moves.json, rough_corner_trials_r1_r2).
+STATED from those first words: they are trials "NOT landed, named
+to no one" of rough's and film's corners (B2529 (4), B2571 (3),
+B2686 (3), B2966 "the 54 px", B3083 (3), B3105, B3124), read as px
+outside the opening and rows, at the widest speech, at jawOpen 1
+and at the laugh. In those first words none speaks of the height
+of the opening's ends. Their bodies are NOT READ.
+
+## FORECAST: the same reader on the join's film itself (2:54 PM MT)
+
+STATED, from no run, committed before the run. The reader:
+lip_foot_by_points.py unchanged, the same carried hold. The file:
+a copy of the join's own film db9ba1f1 (FITTED), which the
+reader's own header does not cover ("the file as the builder
+writes it, before the join's fit").
+- M1. The reader stops at its own assert: a corner point (2111 or
+  2342) does not stand within 0.5 mm of its place in the fitted
+  file. No number comes of it.
+- M2. If it does run: the peak's foot reads within 0.1 mm of the
+  raw file's (-77.24, -80.15, -80.62, -79.76, -77.43).
