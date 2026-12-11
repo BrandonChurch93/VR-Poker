@@ -1,0 +1,40 @@
+rim_edges.py: root 792 MB, shared memory 2634 MB
+/dev/shm/mi/b6198/sal.film.glb: 5,451,236 B, sha256 a461f884fc73ff3e; mesh 'head', material 'clay_head', 1 primitive(s): 26,221 rows, 49,288 triangles; the piece's rows 23855..26220; part marks and counts {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312}; marks on the piece's rows [1, 2, 3, 4, 5], on the rows before it [0]
+   the piece's own record in the file (extras.mouthInside): by: pipeline/mouth/fit_mouth.py; triangles: 4231; points: 2366; texelLinear: [0.9473065367331999, 0.9130986517934192, 0.8148465722161012]
+==== Sal's film, tip 0743e0b4e (blob b0697561): THE TEST'S COUNT AGAIN: rows in the zone 585 (by part {0: 128, 2: 411, 3: 13, 4: 18, 5: 15}); edges 1466, the longest 3.195 mm (3.19 as the test rounds), over 3.0 mm: 2
+   edges of a row marked 0 (skin) and a row marked 0 (skin): 271, the longest 2.762 mm, over 3.0 mm: 0, over 2.5 mm: 13
+   edges of a row marked 2 (lower teeth) and a row marked 2 (lower teeth): 1130, the longest 0.241 mm, over 3.0 mm: 0, over 2.5 mm: 0
+   edges of a row marked 3 (tongue) and a row marked 3 (tongue): 24, the longest 0.161 mm, over 3.0 mm: 0, over 2.5 mm: 0
+   edges of a row marked 4 (gums) and a row marked 4 (gums): 28, the longest 3.195 mm, over 3.0 mm: 2, over 2.5 mm: 3
+   edges of a row marked 5 (the hollow) and a row marked 5 (the hollow): 13, the longest 2.308 mm, over 3.0 mm: 0, over 2.5 mm: 0
+   OVER: rows 25687 and 25694: 3.178 mm (over by 0.178)
+      row 25687: a piece row: True (the piece's row 1832); marked 4 (gums); at rest [-11.28, -96.74, 36.28] mm; its jawOpen step [1.766, -21.361, -10.951] mm (length 24.069)
+      row 25694: a piece row: True (the piece's row 1839); marked 4 (gums); at rest [-3.96, -95.66, 27.78] mm; its jawOpen step [0.65, -22.917, -8.414] mm (length 24.421)
+      triangles holding the edge: [48333, 48334]; their third rows [25688, 25693] (marks [4, 4]; steps' lengths [23.261, 25.005] mm)
+   OVER: rows 25699 and 25706: 3.195 mm (over by 0.195)
+      row 25699: a piece row: True (the piece's row 1844); marked 4 (gums); at rest [-3.26, -96.06, 38.88] mm; its jawOpen step [0.602, -21.589, -11.079] mm (length 24.273)
+      row 25706: a piece row: True (the piece's row 1851); marked 4 (gums); at rest [0.8, -94.98, 28.94] mm; its jawOpen step [0.217, -23.074, -8.276] mm (length 24.514)
+      triangles holding the edge: [48353, 48354]; their third rows [25700, 25705] (marks [4, 4]; steps' lengths [23.501, 24.973] mm)
+   the rows marked 4 in the zone: 18 (rows 25669..25741); their jawOpen steps' lengths: least 22.821, middle 24.213, greatest 25.005 mm; by rest height: y -98..-94 mm: 18 rows, steps 22.82..25.01
+   the eight longest edges of two rows marked 4: 25699-25706 3.195; 25687-25694 3.178; 25711-25718 2.756; 25687-25693 2.443; 25705-25711 2.301; 25711-25717 2.282; 25706-25712 2.251; 25693-25699 2.173
+   the skin's rows (marked 0) in the zone: 128; their jawOpen steps' lengths: least 8.776, greatest 25.771 mm
+rim_edges.py: HIS COUNT AGAINST THIS PRINT: part 0: his 271 edges, longest 2.762, 0 over; this print 271 edges, longest 2.762, 0 over; the edges over 3.0 mm: his {(25699, 25706): 3.195, (25687, 25694): 3.178}; this print {(25687, 25694): 3.178, (25699, 25706): 3.195}: HOLDS
+   BY SUM, nothing changed: row 25687's jawOpen step eased by 0.183 mm toward row 25694's: the edge reads 2.995 mm; row 25687's 4 edges in the zone: the longest before 3.178, after 2.995 mm, over 3.0 after: 0; over all its 6 neighbours in the file (in the zone or not) the longest before 5.053, after 5.226 mm
+   BY SUM, nothing changed: row 25687's jawOpen step eased by 0.428 mm toward row 25694's: the edge reads 2.750 mm; row 25687's 4 edges in the zone: the longest before 3.178, after 2.750 mm, over 3.0 after: 0; over all its 6 neighbours in the file (in the zone or not) the longest before 5.053, after 5.458 mm
+   BY SUM, nothing changed: row 25694's jawOpen step eased by 0.183 mm toward row 25687's: the edge reads 2.995 mm; row 25694's 4 edges in the zone: the longest before 3.178, after 2.995 mm, over 3.0 after: 0; over all its 6 neighbours in the file (in the zone or not) the longest before 4.264, after 4.118 mm
+   BY SUM, nothing changed: row 25694's jawOpen step eased by 0.428 mm toward row 25687's: the edge reads 2.750 mm; row 25694's 4 edges in the zone: the longest before 3.178, after 2.750 mm, over 3.0 after: 0; over all its 6 neighbours in the file (in the zone or not) the longest before 4.264, after 3.928 mm
+   BY SUM, nothing changed: row 25699's jawOpen step eased by 0.200 mm toward row 25706's: the edge reads 2.995 mm; row 25699's 4 edges in the zone: the longest before 3.195, after 2.995 mm, over 3.0 after: 0; over all its 6 neighbours in the file (in the zone or not) the longest before 3.675, after 3.864 mm
+   BY SUM, nothing changed: row 25699's jawOpen step eased by 0.445 mm toward row 25706's: the edge reads 2.750 mm; row 25699's 4 edges in the zone: the longest before 3.195, after 2.750 mm, over 3.0 after: 0; over all its 6 neighbours in the file (in the zone or not) the longest before 3.675, after 4.096 mm
+   BY SUM, nothing changed: row 25706's jawOpen step eased by 0.200 mm toward row 25699's: the edge reads 2.995 mm; row 25706's 4 edges in the zone: the longest before 3.195, after 2.995 mm, over 3.0 after: 0; over all its 6 neighbours in the file (in the zone or not) the longest before 3.981, after 3.820 mm
+   BY SUM, nothing changed: row 25706's jawOpen step eased by 0.445 mm toward row 25699's: the edge reads 2.750 mm; row 25706's 4 edges in the zone: the longest before 3.195, after 2.750 mm, over 3.0 after: 0; over all its 6 neighbours in the file (in the zone or not) the longest before 3.981, after 3.628 mm
+/dev/shm/mi/b5888/tip.rough.glb: 3,397,200 B, sha256 b59581fc60e6c303; mesh 'head.001', material 'clay_head.002', 1 primitive(s): 6,525 rows, 11,709 triangles; the piece's rows 5942..6524; part marks and counts {0: 5942, 1: 154, 2: 154, 3: 62, 4: 104, 5: 109}; marks on the piece's rows [1, 2, 3, 4, 5], on the rows before it [0]
+   the piece's own record in the file (extras.mouthInside): by: pipeline/mouth/fit_mouth.py; triangles: 875; points: 583; texelLinear: [0.9734452903984125, 0.9046611743911496, 0.8148465722161012]
+==== Sal's rough, the same tip (blob f7e0655d): THE TEST'S COUNT AGAIN: rows in the zone 199 (by part {0: 127, 2: 53, 3: 1, 4: 3, 5: 15}); edges 402, the longest 2.750 mm (2.75 as the test rounds), over 3.0 mm: 0
+   edges of a row marked 0 (skin) and a row marked 0 (skin): 279, the longest 2.750 mm, over 3.0 mm: 0, over 2.5 mm: 20
+   edges of a row marked 2 (lower teeth) and a row marked 2 (lower teeth): 107, the longest 0.260 mm, over 3.0 mm: 0, over 2.5 mm: 0
+   edges of a row marked 4 (gums) and a row marked 4 (gums): 2, the longest 0.605 mm, over 3.0 mm: 0, over 2.5 mm: 0
+   edges of a row marked 5 (the hollow) and a row marked 5 (the hollow): 14, the longest 2.423 mm, over 3.0 mm: 0, over 2.5 mm: 0
+   the rows marked 4 in the zone: 3 (rows 6323..6331); their jawOpen steps' lengths: least 22.411, middle 22.497, greatest 22.589 mm; by rest height: y -98..-94 mm: 3 rows, steps 22.41..22.59
+   the eight longest edges of two rows marked 4: 6327-6331 0.605; 6323-6327 0.600
+   the skin's rows (marked 0) in the zone: 127; their jawOpen steps' lengths: least 7.848, greatest 24.011 mm
+rim_edges.py: a read by file alone; nothing built, laid, drawn or changed
