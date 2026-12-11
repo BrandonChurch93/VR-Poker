@@ -644,3 +644,26 @@ of the ball alone moves that edge 0.6 mm at film eyeball_R's
 holds the ball's own surface at that column. That part stays
 UNKNOWN. No lid is built on (B6402 (2)).
 Forecasts in all: 137 cells, 44 not held, 2 not judged.
+
+## No. 16, the part left UNKNOWN: a guess, FORECAST before a read (4:28 PM MT)
+
+Left above: why a turn of the ball alone moves the edge at film
+eyeball_R's +5.0. Sought by name first (ls | rg disc, lid_looks):
+my reader lower_lid_rows_how_far_the_disc_stands_in_front.py and
+its record of 11:2x AM read the 24 places of the looks, NOT the
+file's rest. A GUESS of mine, not a find: the edge read at the
+file's rest at that column is the painted disc's (it stands 1.6
+mm proud of the white, STATED in his tool's header), showing
+through the lid's skin UNDER the ball's middle; on the turn up
+the disc leaves from under the skin and the edge read goes up to
+where the white shows. A second reader by key copies the
+record's discThroughTheSkin at the file's rest beside the look.
+- D1: film eyeball_R at the file's rest: places over 0, and
+  some under the ball's middle.
+- D2: film eyeball_R at up, both readings: none under the middle.
+- D3: rough eyeball_R at the file's rest: places over 0 under
+  the middle.
+- D4: film eyeball_L and rough eyeball_L at the file's rest: 0
+  places under the middle.
+- D5: if D1 to D4 hold, the guess stands as a guess that fits the
+  record; it is shown by no draw.
