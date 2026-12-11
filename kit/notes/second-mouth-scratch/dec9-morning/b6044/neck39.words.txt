@@ -1,0 +1,8 @@
+neck39, words before the run. The second mouth's builder, Dec 10, 2026. B6051 (3): way A's first cost, read by files before any draw. No bar. No draw. No test changed.
+WHAT: tests/scene.donnie.mouth-neck.test.ts is a row of the unit project: Node and three, no browser, no drawing. It reads public/assets/men/donnie-head.<set>.glb of its tree.
+unit39.sh is unit.sh with ONE thing added, named: after the checkout, a made film file given as the third word is copied over public/assets/men/donnie-head.film.glb of the
+run tree /tmp/wtJ; the tree is put back as unit.sh puts it back (git checkout -- . and the rest commit). Same floors, same 300 s wall cap.
+RUNS, one at a time: (1) the control, bcbbbe7c as it lies, the row's film cases alone (-t "film:"); (2) the same with A20 34a065c5 laid.
+FORECAST: (1) I do not know this row's state on bcbbbe7c tonight; it is read first and said as read. Time unknown, under the 300 s cap or the run is cut and said so. Disk dip about 140 MB
+(disk now about 3,440 MB, so about 3,300 MB at the lowest). (2) UNKNOWN: fit_mouth.py's note says 2 to 12 mm of edgeBack at rest at the corners let the seat's line reach the neck;
+edgeBackIn 20 mm moves four rows only as far as mouthSmileLeft is laid, and whether his widest spoken mouths lay it is what the row reads.
