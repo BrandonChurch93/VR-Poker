@@ -182,3 +182,14 @@ b1068186 and on 6d2c341f: rough left 0 (-0.58 to +0.39 mm), rough right 0 (-0.52
 right 0 and 1 shorter (-1.11 to +1.03): the standing tree's four lines to the digit. The file reads the four built hand files,
 which neither draw rebuilds. So (RF7)'s second half, the fold rows no lower, reads 0, 0, 0, 0 against 0, 0, 0, 0 on both draws:
 no lower, and the file fails on both as it fails on the standing tree.
+
+## Line 1: what the row's own taking-off leaves of each of the builder's four fold terms. Forecast, 01:58 MT, before the sum (no build, no test run or touched)
+
+To be summed outside Blender from the builder's lines as they stand (fold_terms.py): the sleeve's rings and strips of both tiers,
+each term alone and all together, through the row's own two takings-off (each ring's mean and first three turns; then the mean of
+the rings within 16.5 mm along), on the rings within 90 mm. It is a sum, not the built file: the control is all terms together
+against the built right sleeves' MEASURED ranges (film -1.11 to +1.03 mm, rough -0.52 to +0.48).
+Forecast: the control within 0.2 mm of the measured ranges at both ends on both tiers (if not, the sum is not the built file and
+I say so). diag1 and diag2 each leave under 0.1 mm on both tiers. cross_f leaves 0.3 to 0.9 mm on film. The gather with the fold
+kept under the hem, which run straight along the arm but come in over the first 20 mm, leave 0.4 to 1.2 mm on film at the first
+rings. UNKNOWN until summed.
