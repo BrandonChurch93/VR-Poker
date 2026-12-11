@@ -1469,3 +1469,18 @@ triangle uses; which step of the fit took a point out or moved
 it the reader does not say; rough not read. A sum is not a
 draw. Nothing made, fitted, named, offered or laid.
 Forecasts in all: 175 cells, 53 not held, 2 not judged.
+
+## The same read on rough: FORECAST (4:53 PM MT)
+
+Reader cc841aa67 unchanged, on rough 0ede6f9a (NOT FITTED)
+beside a copy of the join's fitted rough 6d6ee6fb. A READ THAT
+TAKES IN A FITTED FILE. His row holds the rough's shapes to
+positions alone; this read moves nothing of that. Forecast:
+- RK1: the lips' box: 70 to 90 in 100 of the 1,842 rows stand
+  on points the fitted file keeps.
+- RK2: all of the skin: 85 to 95 in 100 of the 6,611 rows.
+- RK3: the rows agree with 6a88dcff7's record (6,611; 1,842;
+  591; 559).
+- RK4: the skin points kept and moved at rest: 150 to 218 (the
+  fit's own report says 218 skin points moved, read by a line of
+  my own at 4:16 PM), all of them in the lips' box.
