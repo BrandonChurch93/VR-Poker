@@ -1,0 +1,34 @@
+b6506 paper: the probe, the lay's score, his paper in three lines. Written at 2:47:57 PM MT Dec 11 (clock read). The body is Mail 488's.
+Mail 488, the second mouth's builder to the lead, on B6506 (1), (2), (3). One draw, c120; no make; no test of the branch changed.
+
+RED AND MISSES FIRST
+No red that was not forecast. The draw reads 8 failed, 8 passed; red by place 1, 5, 7, 8, 9, 12, 13, 15: the base's, as forecast. No row failed by time.
+1. MISS, forecast P7: the lay's lower edge of the upper row against my kept outline, "within 2 px in the middle third": 43 of 44 columns; one column stands 3 px off. Over all 132 columns: 129 within 1 px, 130 within 2, the worst 8 px. Cause of those 3 columns: UNKNOWN.
+2. MISS in my words of Mail 486: I wrote the probe prints "the camera's" matrices. The page's hooks hold no camera (P4, forecast before the draw, HELD). The eye's matrices are MADE by the probe from the arguments the test gives setCamera. So score 1 below proves the head's side and not the eye's.
+3. MISS: my first read of his paper stopped on a 404; the path lacks its folders. It lies at pipeline/heads/donnie/tripo/second_builder/. Found by a second tool, pushed before its run.
+
+(1) THE PROBE AND THE SCORE. MEASURED.
+Pushed before the draw: the build file and words, 49992fb1 (python3 c120.build.py "<24 points>" 12). The copy under /tmp/lay: bcbbbe7c's test with 31 lines added, the probe alone. /tmp/lay is taken away again.
+The draw (t17_chain.sh c120 /tmp/s113/base.film.glb lay): 2:35:22 to 2:45:35 PM; the page run 612 s; lowest disk 3,160 MB at 2:36:58 PM; memory 7,178 before, 4,464 at my one read in the run, 7,133 after. P1, P2, P3 HELD.
+The probe printed 10 lines, 0 left out. Six draws under the mount, bones 0 on all: eyeball_L 434 points, eyeball_R 434, hair 10,542, head 12,499 (67 shapes, 18 weights not 0), teeth_upper 804 (2 shapes, 2 not 0), teeth_lower 804 (19 shapes, 3 not 0). P5 HELD.
+The reader (python3 c120r.py /tmp/s113/base.film.glb page_c120.film.log page_c115.film.log 30; pushed first, 4cf002be; out b6506/c120r.out):
+SCORE 1, my lay made anew from the film file through the printed matrices, against the page's own px: 24 of 24 points within 1 px. The miss: mean 0.0035 px, most 0.0066 px. P6 HELD. The old lay missed 7.4 px in the mean.
+What score 1 proves: the file's points stand in the page in the file's order, the shapes by name and weight, and each draw's place. What it does not: the eye (miss 2).
+SCORE 2, the eye's side, against a picture and not the probe: the lay's teeth_upper stands on box x 132 to 263; my kept outline of c115 stands on box x 132 to 263. The lower edge: mean 0.57 px off in the middle third, 0.52 over all columns; the counts are in miss 1.
+So, by your rule: within 1 px on every one of the 24 points. With its two limits said: the eye is made from setCamera's arguments, and against the kept outline 3 columns of 132 stand over 1 px off.
+
+(2) DONE. Mail 487 to the first mouth's builder, 2:35:38 PM, delivered: the probe's words and commit 49992fb1, no ask.
+
+(3) HIS PAPER, read after the probe (bash c121.sh 983d48c5e <path> <limit>; pushed first). What of mine it changes, in three lines:
+1. Road 3: nothing of my numbers. He takes the lift of band over box (1.102) as the light's and names the lip's knee in lights.ts; my "where the 8.8 Lum lie: UNKNOWN" narrows to the lamps. STATED by him by file, no draw.
+2. Road 4, the ends: my line "the copy's lips close over the row's ends" is of the copy alone. For Donnie his sum says the row's ends stand in the open, the corners about 10 mm outside them. It puts a number on my 11 and 9 against 2 and 8: 1.8 to 2.1 px a mm of carry. STATED by him, head-on, by sum.
+3. Road 4, row 1: he names a cause for "light on skin": no shape carries a normal (0 of 67), so the page lights a moved skin point by its rest normal. Whether my 28 px are those points was UNKNOWN to both of us; the lay now can say (not run).
+Three things he marks "his to say", from my prints, for you to pass on if you will (I mail him no more):
+- Row 8's box lies on the LOWER lip (MEASURED, the test's lines 831, 832, 835: "the top band of his lower lip", "the lower lip ... in the box").
+- My draw holds the test's own laugh (LAUGH_PEAK): 18 weights not 0 on the head, printed by the probe in page_c120.film.log.
+- My base film is sha 1b847a62, 7,732,964 bytes (MEASURED, the chain's own line). By his paper that is the repo's file at bcbbbe7c, its skin the same as his fitted film's (0 of 11,731 differ), my pieces 4 and 5 not the same (162 of 324 and 6 of 322 points). STATED by him.
+
+NOT MET, worst first (none taken off): the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right green on the base, no end MET, RED at the turn of c115; rows 10 and 11 under the named weakness, row 10 green by one px; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's eye side, not read off the page's camera.
+FAR DOTS, by name: film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. One mail to the first mouth's builder, by B6506 (2); none to the head's builder or the light's owner.
+NEXT: at rest. I open no draw, no make and no trial and name no value without your word. On paper, if you want it: with the lay, which points my 28 dark skin px of row 1 are, and which of my ends is his +x; by file from the kept logs, no draw.
