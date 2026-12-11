@@ -909,3 +909,12 @@ part, unchanged; no make): his film at 05706261d (the commit
 before the drop) and at 9e58ce90f.
 STATED, from no read:
 - U1: his film carried a NORMAL in 0 shapes at both commits.
+
+## READ: his film at the two commits (4:09 PM MT)
+
+MEASURED by file on copies (reader af1c8c244's ALWAYS part),
+read against his commits: his film at 05706261d and at 9e58ce90f
+is one file, 9b203296, 9,884,148 B, 7 draws, 103 targets in all
+draws; 0 carry a NORMAL. U1 HELD.
+FORECAST U2, before one more copy is read: his film at 900b8e93f
+(where his rough first carried them, by my Y15) carries 0.
