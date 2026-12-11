@@ -1870,3 +1870,19 @@ left end of the mouth) and x 868, 870 (picture right end); the
 box runs x 700 to 885. So on rough the band's px are at the
 mouth's two corners, where the dark line's columns also stand
 (x 729 to 748 and 843 to 871, his record).
+
+### The line's and the band's px by draw on the ss stills. FORECAST, before any run (1:22 PM MT)
+
+The two reads above took the gl stills only. The ss stills of the
+same rows stand on this disk (/tmp/rr/s/rough.laugh.ss.png
+b1d59627, film.laugh.ss.png c15e9f9b; his records name them). The
+read: trace_box.py unchanged on each (no browser, no draw; one
+process at a time; read 4's took minutes, not timed), then the two
+readers as committed (bfb101a83, d1222e6ef). HEAD FILES NOT
+FITTED; it calls nothing MET.
+Forecast: ss reads as gl.
+- Rough's band: 5 columns, 74 px (his record); the head's lining
+  over half; its skin 10 to 20; the draw mouth 0.
+- Rough's line: 48 columns; lining first, over 100 px.
+- Film's line: 12 columns; the lining and the draw gums within 3
+  px of each other; the skin under 10.
