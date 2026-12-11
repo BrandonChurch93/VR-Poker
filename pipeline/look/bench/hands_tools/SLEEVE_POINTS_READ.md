@@ -41,7 +41,9 @@ No other thing on any tick of any night: the first die 0, his glass 0, the cigar
 THE CONTROL (seed 1987): planted on 111 ticks, found on the same 111, planted and not found 0, found and not
 planted 0. So the tool could tell a case from none, for a thing 10 mm round on the right forearm.
 Against the grown read (at most 130 to 229 ticks a night; the die 78 to 135): the die's ticks were the outline
-grown, not cloth; the roll's and the ashtray's were cloth on 40 of 196 and 50 of 178 ticks.
+grown, not cloth; the roll's cloth ticks are 40 against the grown read's 196, the ashtray's 50 against 178.
+SET RIGHT 1:07 PM: this line first said "40 of 196" and "50 of 178"; whether they are the same ticks I did not
+check (the roll's 4147 to 4153 on 1987 do lie within the grown read's 4135 to 4155).
 
 | row | forecast                                  | MEASURED                                   | held |
 |-----|-------------------------------------------|--------------------------------------------|------|
