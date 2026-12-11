@@ -87,3 +87,26 @@ to 85 mm over the felt at 25 mm and 45 to 95 mm at 15 mm; no thing under 35 mm t
 band from the hover at either number. If so, a player with the mouse loses nothing on thin things in the
 hover, and the loss in B falls on a hand in a line of its own, on the tracked hand (UNKNOWN by name) and on
 standing things between the two heights.
+
+### E, the read (1 s, src of e6404835, 0 changes before and after, no file laid in the repo)
+
+MEASURED, by the hands' own `pinchPointLocal`, `reachTurn`, `wristFor` and `PUSH.grip`, five aims on each
+hand, the same on all ten: wrist 109.6 mm over the felt, grip point 101.8 mm; the flat's under side 76.8 mm
+over the felt at 25 mm and 86.8 mm at 15 mm. Inside the forecast (60 to 110). Second road, by sum: the pinch
+point is (29.6, -42.7, -84.6) mm in the hand's frame; tipped 0.15 rad it lies 42.7 x 0.9888 - 84.6 x 0.1494
+= 29.6 mm under the wrist, so the wrist is 80 + 29.6 = 109.6 mm up; the grip point lies 20 x 0.9888 - 80 x
+0.1494 = 7.8 mm under the wrist: 101.8 mm. The two agree to 0.1 mm.
+
+What follows, by sum:
+- In the hover no thing under 76.8 mm tall on the felt is in the band at 25 mm, none under 86.8 mm at 15 mm.
+  A player with the mouse loses nothing on cards, money or the house card in the hover at either number.
+- The glass is 85 mm tall. At 25 mm the hover's flat is 8.2 mm UNDER its top: the hover pushes it unless the
+  hand rises (which is what `hoverOver` is for). At 15 mm the flat is 1.8 mm OVER its top: the hover at its
+  own height passes over the glass with no rise at all.
+- His lowest pass, 16.7 mm over the top (STATED), is 101.7 mm over the felt for a glass standing on the
+  felt: the hover's own height, 101.8 mm, to 0.1 mm. `hoverOver` asks the flat 12 mm over the top, the grip
+  point 37 mm over it, once the hand is within 104 mm of the axis (39 + 45 + 20), easing in over 120 mm
+  more. His passes at 50.2 to 79.0 mm from the axis are inside the 104 mm and read 16.7 to 25.0 mm, not 37.
+  Whether his hand was in the idle hover, whether that glass stands on the felt, and why the rise was not
+  whole there: NOT READ (his notes and base are not read by me). I do not chase it.
+- Not read still: a hand in a line of its own (a reach, a press) and the scripted hand.

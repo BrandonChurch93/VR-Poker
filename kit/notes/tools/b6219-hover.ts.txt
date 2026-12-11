@@ -1,0 +1,17 @@
+import { pinchPointLocal } from "/home/user/wt/src/hands/skeleton";
+import { reachTurn, wristFor } from "/home/user/wt/src/hands/poses";
+import { rot, add } from "/home/user/wt/src/hands/math";
+import { PUSH } from "/home/user/wt/src/hands/sources/mouse";
+import { readFileSync } from "node:fs";
+const c = JSON.parse(readFileSync("/home/user/wt/config/showcase.json", "utf8"));
+const feltY = c.seat.tableHeightM;
+for (const side of ["left", "right"] as const) {
+  const pl = pinchPointLocal(side);
+  console.log(`HOV ${side} pinch point in the hand's frame mm: ${pl.map((v) => (v * 1000).toFixed(1)).join(", ")}`);
+  for (const a of [[0, feltY, 0.3], [-0.3, feltY, 0.1], [0.3, feltY, 0.1], [0.2, feltY, 0.5], [-0.2, feltY, 0.5]] as [number, number, number][]) {
+    const q = reachTurn(side, c, a);
+    const w = wristFor(q, pl, [a[0], a[1] + 0.08, a[2]]);
+    const g = add(w, rot(q, PUSH.grip));
+    console.log(`HOV ${side} aim (${a[0]}, ${a[2]}): wrist ${((w[1] - feltY) * 1000).toFixed(1)} mm over the felt, grip point ${((g[1] - feltY) * 1000).toFixed(1)} mm, flat's under side at 25 mm ${((g[1] - feltY) * 1000 - 25).toFixed(1)} mm, at 15 mm ${((g[1] - feltY) * 1000 - 15).toFixed(1)} mm`);
+  }
+}
