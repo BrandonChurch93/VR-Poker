@@ -1,0 +1,56 @@
+ADDENDUM W TO THE NOT MET FILE -- written 7:20:58 PM MT by loose_words_addendum.sh (pushed before its run). Addenda M and N (reported in
+one of Reports 276 to 279; which, I do not read again here) carry words that are not numbers. Here each such word stands quoted with the numbers of its own rows beside it, every still
+on its own, taken by awk from the two whole per-still prints (black_lip_read.print.txt, 99 lines, 17758 B, blob ab3c6acd145f51f1095c3710377feda405d10025;
+black_close_read.print.txt, 99 lines, 34829 B, blob 1ad7c8b61a01079c49863380fba946dea9ae4f94). No still is opened, nothing is run
+again, no number of M or N is changed, M's and N's prints stand as they were pushed. A read of words; NO BAR IS OFFERED; no row of the table is
+reworded; no word is said on how a still reads to the eye. All MEASURED (by those two prints) unless marked. BLACK = Lum under 30 (STATED by x2).
+The bar's number for U1, no more than 4, is STATED by addendum M's head line; no bar is ruled on here.
+
+PART 1. THE SEAT VIEW (addendum M's stills; the reader of record's recipe; 28 columns). Each kept still: black px of the px counted as upper lip;
+U1; the columns with no upper lip px when black px are not counted.
+   ROUGH, THE PLACED PAIR: kept 7, not kept 0 | each kept still in the print's order (black of upper lip px, U1, columns with none when black is not counted): 0 of 6, U1 25, 25; 0 of 6, U1 25, 25; 0 of 8, U1 24, 24; 0 of 6, U1 25, 25; 0 of 6, U1 25, 25; 0 of 6, U1 25, 25; 0 of 24, U1 18, 18 | least share of black: 0 of 6 = 0.0 in 100 | U1 18 to 25 | columns with none when black is not counted 18 to 25
+   ROUGH, MAKE 1 OF THE LINE'S PAINT: kept 5, not kept 2 | each kept still in the print's order (black of upper lip px, U1, columns with none when black is not counted): 10 of 14, U1 21, 25; 16 of 21, U1 18, 25; 14 of 23, U1 17, 22; 16 of 20, U1 19, 26; 15 of 30, U1 13, 19 | least share of black: 15 of 30 = 50.0 in 100 | U1 13 to 21 | columns with none when black is not counted 19 to 26
+   ROUGH, MAKE 2 OF THE LINE'S PAINT: kept 1, not kept 6 | each kept still in the print's order (black of upper lip px, U1, columns with none when black is not counted): 6 of 16, U1 20, 21 | least share of black: 6 of 16 = 37.5 in 100 | U1 20 to 20 | columns with none when black is not counted 21 to 21
+   ROUGH, MAKE 3 OF THE LINE'S PAINT: kept 2, not kept 5 | each kept still in the print's order (black of upper lip px, U1, columns with none when black is not counted): 37 of 42, U1 7, 23; 60 of 62, U1 5, 26 | least share of black: 37 of 42 = 88.1 in 100 | U1 5 to 7 | columns with none when black is not counted 23 to 26
+   ROUGH, MAKE 4 OF THE LINE'S PAINT: kept 7, not kept 0 | each kept still in the print's order (black of upper lip px, U1, columns with none when black is not counted): 35 of 49, U1 5, 21; 37 of 47, U1 6, 22; 44 of 56, U1 3, 21; 40 of 49, U1 5, 23; 39 of 51, U1 4, 22; 42 of 51, U1 5, 23; 55 of 65, U1 4, 22 | least share of black: 35 of 49 = 71.4 in 100 | U1 3 to 6 | columns with none when black is not counted 21 to 23
+   ROUGH, MAKE 5 OF THE LINE'S PAINT: kept 7, not kept 0 | each kept still in the print's order (black of upper lip px, U1, columns with none when black is not counted): 39 of 47, U1 7, 23; 43 of 49, U1 7, 22; 49 of 58, U1 5, 21; 43 of 49, U1 7, 24; 45 of 52, U1 7, 23; 43 of 49, U1 6, 24; 59 of 67, U1 5, 23 | least share of black: 39 of 47 = 83.0 in 100 | U1 5 to 7 | columns with none when black is not counted 21 to 24
+   FILM, THE PLACED PAIR: kept 7, not kept 0 | each kept still in the print's order (black of upper lip px, U1, columns with none when black is not counted): 0 of 6, U1 25, 25; 0 of 8, U1 24, 24; 0 of 8, U1 24, 24; 0 of 6, U1 25, 25; 0 of 6, U1 25, 25; 0 of 8, U1 24, 24; 0 of 35, U1 12, 12 | least share of black: 0 of 6 = 0.0 in 100 | U1 12 to 25 | columns with none when black is not counted 12 to 25
+   FILM, MAKE 1 OF THE LINE'S PAINT: kept 5, not kept 2 | each kept still in the print's order (black of upper lip px, U1, columns with none when black is not counted): 1 of 8, U1 23, 23; 2 of 10, U1 22, 23; 3 of 12, U1 21, 22; 1 of 8, U1 23, 23; 4 of 10, U1 23, 25 | least share of black: 1 of 8 = 12.5 in 100 | U1 21 to 23 | columns with none when black is not counted 22 to 25
+   FILM, MAKE 2 OF THE LINE'S PAINT: kept 1, not kept 6 | each kept still in the print's order (black of upper lip px, U1, columns with none when black is not counted): 1 of 27, U1 15, 15 | least share of black: 1 of 27 = 3.7 in 100 | U1 15 to 15 | columns with none when black is not counted 15 to 15
+   FILM, MAKE 3 OF THE LINE'S PAINT: kept 1, not kept 6 | each kept still in the print's order (black of upper lip px, U1, columns with none when black is not counted): 4 of 36, U1 12, 12 | least share of black: 4 of 36 = 11.1 in 100 | U1 12 to 12 | columns with none when black is not counted 12 to 12
+   FILM, MAKE 4 OF THE LINE'S PAINT: kept 0, not kept 7
+   FILM, MAKE 5 OF THE LINE'S PAINT: kept 0, not kept 7
+
+PART 2. THE CLOSE VIEW (addendum N's stills; 170 columns). Each kept still: the columns of 170 whose line px is black; black px of the px the
+brought recipe counts as upper lip (not the reader of record).
+   ROUGH, THE PLACED PAIR: kept 7, not kept 0 | each kept still in the print's order (columns of 170 whose line px is black, black of upper lip px): 0 of 170, 0 of 1299; 0 of 170, 0 of 1785; 2 of 170, 0 of 2019; 0 of 170, 0 of 1570; 0 of 170, 0 of 1451; 0 of 170, 0 of 1629; 22 of 170, 0 of 2353 | columns 0 to 22 | least share of black: 0 of 1299 = 0.0 in 100
+   ROUGH, MAKE 1 OF THE LINE'S PAINT: kept 5, not kept 2 | each kept still in the print's order (columns of 170 whose line px is black, black of upper lip px): 74 of 170, 561 of 1420; 76 of 170, 602 of 1740; 78 of 170, 633 of 1879; 75 of 170, 583 of 1634; 85 of 170, 618 of 2007 | columns 74 to 85 | least share of black: 618 of 2007 = 30.8 in 100
+   ROUGH, MAKE 2 OF THE LINE'S PAINT: kept 1, not kept 6 | each kept still in the print's order (columns of 170 whose line px is black, black of upper lip px): 170 of 170, 892 of 1265 | columns 170 to 170 | least share of black: 892 of 1265 = 70.5 in 100
+   ROUGH, MAKE 3 OF THE LINE'S PAINT: kept 2, not kept 5 | each kept still in the print's order (columns of 170 whose line px is black, black of upper lip px): 170 of 170, 2271 of 2271; 170 of 170, 3083 of 3083 | columns 170 to 170 | least share of black: 2271 of 2271 = 100.0 in 100
+   ROUGH, MAKE 4 OF THE LINE'S PAINT: kept 7, not kept 0 | each kept still in the print's order (columns of 170 whose line px is black, black of upper lip px): 167 of 170, 2056 of 2123; 166 of 170, 2372 of 2458; 167 of 170, 2486 of 2589; 166 of 170, 2228 of 2313; 167 of 170, 2191 of 2271; 166 of 170, 2335 of 2438; 165 of 170, 2671 of 2817 | columns 165 to 167 | least share of black: 2671 of 2817 = 94.8 in 100
+   ROUGH, MAKE 5 OF THE LINE'S PAINT: kept 7, not kept 0 | each kept still in the print's order (columns of 170 whose line px is black, black of upper lip px): 167 of 170, 2018 of 2092; 166 of 170, 2339 of 2425; 167 of 170, 2452 of 2558; 166 of 170, 2179 of 2274; 167 of 170, 2134 of 2223; 166 of 170, 2292 of 2397; 165 of 170, 2631 of 2787 | columns 165 to 167 | least share of black: 2631 of 2787 = 94.4 in 100
+   FILM, THE PLACED PAIR: kept 7, not kept 0 | each kept still in the print's order (columns of 170 whose line px is black, black of upper lip px): 0 of 170, 0 of 1150; 0 of 170, 0 of 1577; 9 of 170, 0 of 1840; 0 of 170, 0 of 1378; 0 of 170, 0 of 1300; 0 of 170, 0 of 1414; 65 of 170, 46 of 2209 | columns 0 to 65 | least share of black: 0 of 1150 = 0.0 in 100
+   FILM, MAKE 1 OF THE LINE'S PAINT: kept 5, not kept 2 | each kept still in the print's order (columns of 170 whose line px is black, black of upper lip px): 75 of 170, 252 of 1125; 77 of 170, 268 of 1363; 77 of 170, 313 of 1590; 76 of 170, 239 of 1218; 79 of 170, 264 of 2111 | columns 75 to 79 | least share of black: 264 of 2111 = 12.5 in 100
+   FILM, MAKE 2 OF THE LINE'S PAINT: kept 1, not kept 6 | each kept still in the print's order (columns of 170 whose line px is black, black of upper lip px): 146 of 170, 129 of 1210 | columns 146 to 146 | least share of black: 129 of 1210 = 10.7 in 100
+   FILM, MAKE 3 OF THE LINE'S PAINT: kept 1, not kept 6 | each kept still in the print's order (columns of 170 whose line px is black, black of upper lip px): 147 of 170, 333 of 1386 | columns 147 to 147 | least share of black: 333 of 1386 = 24.0 in 100
+   FILM, MAKE 4 OF THE LINE'S PAINT: kept 0, not kept 7
+   FILM, MAKE 5 OF THE LINE'S PAINT: kept 0, not kept 7
+
+PART 3. THE WORDS, each quoted as it stands in its addendum, and what stands for it (the numbers are put here by the script from the rows above):
+1. Addendum M, "where U1 came down toward its bar" (rough, makes 3, 4 and 5): on the 16 kept rough stills of those makes U1 is 3 to 7; on 3 of
+   the 16 it is 4 or less. The words "toward its bar" say less than that: read them as these numbers. No bar is ruled on by this.
+2. Addendum M, "the greater part of the px counted as upper lip are black" (the same 16 stills): black is more than half of the counted px on 16
+   of the 16; the least share is 35 of 49 = 71.4 in 100.
+3. Addendum M, "no make of the line's paint brought U1 near its bar on px that are not black": with black px not counted, the least count of
+   columns with no upper lip px over the 22 kept rough stills of makes 1 to 5 is 19 (ROUGH, MAKE 1 OF THE LINE'S PAINT); over the 7 kept film stills of the
+   makes it is 12 (FILM, MAKE 3 OF THE LINE'S PAINT). The word "near" is no number: read it as these, beside the 4 that M's head line states.
+4. Addendum N, "black in few columns or none" (the placed pair's rough, close view): of the 7 kept stills the line's px is black in 0 of 170
+   columns on 5, and in 22 of 170 at the most.
+5. Addendum N, "in nearly every column" (rough, makes 3, 4 and 5, close view): on the 16 kept stills the line's px is black in 165 to 170 of 170
+   columns; in all 170 on 2 of the 16.
+6. Addendum N, "nearly all are black" (the px the brought recipe counts as upper lip, the same 16 stills): all the counted px are black on 2 of
+   the 16; the least share is 2631 of 2787 = 94.4 in 100.
+7. Addendum N, "the close stills read as the seat's did (addendum M)": that sentence names no number and none stands for it here. It is to be read
+   as no more than this: parts 1 and 2 above, side by side. Whether the two views agree in any measure is not summed: UNKNOWN.
+8. Nothing else of M or N is touched. The fifth make stays CLOSED, NOT MET by name; rough U1 stays NOT MET by name on the placed rough; nothing
+   is placed, named or laid; no bar is offered.
