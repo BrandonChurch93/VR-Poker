@@ -1329,3 +1329,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   runs; then 1280 (3 page,comp film), 1278 (3 box rough), 1271 (8), 1272 (4 rough), 1273 (9), 1274 (5 rough), 1275
   (6 rough), 1276 (7 lids rough). A tool for (4) is drafted in /dev/shm/k (rows_of_a_copy_beside_...by_kind.py); it is
   committed before its numbers are sent. Next free job number: 1281.
+
+## 9:37 AM MT, Dec 11: B6313 in force; chain 3 box rough read; chain 8 next
+- B6313 (the lead, 9:27 AM): chains go on in the order named; the 72 unread are no end MET; name the kinds each chain reads; one
+  line on NECK STEP LEFT OUT; three asks of the second mouth on paper (no draw, no make); B6299 was in part from memory, my mails stand.
+- Answered on paper: second_builder/B6313_ASKS_ANSWERED_ON_PAPER_BY_FILE.md (a9462bf3b).
+- Job 1278 (chain 3 box rough): 407 s, exit 0; 149 passed, 114 red by value, 99 unread; new by value 0 (whole names).
+- ORDER LEFT, one a queue file, wrappers in /dev/shm/q/gen: 1271 chain 8 (points,stills,read; neck step left out; about 1,180 s),
+  1272 chain 4 rough, 1273 chain 9, 1274 chain 5 rough, 1275 chain 6 rough, 1276 chain 7 lids rough. Next free job number 1281.
+- After each: /dev/shm/k/rec.sh TAG "" ...; the whole-names reader; kinds_a_chain_read_between_two_reads_by_kind.py; commit; push;
+  queue the next. Stop and mail at once on a red not forecast.

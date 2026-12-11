@@ -1005,3 +1005,16 @@ each chain so far by this reader's print)". The reader by whole names had read t
   That is red by the record's own words, not by a value of the head. The values of every record of the copy are laid
   beside the folder's leaf by leaf (records_of_a_copy_beside_the_folders.py) when the chains are whole.
 | 1278, 3 box rough (9:29 to 9:36 AM; after the table above, a later line of it) | 407 s (forecast about 1,217 s by the film's 3b) | 149 | 114 | 99 | 0 by cut names | NECK STEP LEFT OUT; the six box steps and box rows exit 0 |
+
+## Chain 3 box rough (job 1278) by whole names and by kind (9:37 AM MT, Dec 11); NECK STEP LEFT OUT
+
+A read on a scratch file: nothing MET, nothing placed. Records: x5/unit_by_value/x5_after3x_beside_the_standing_folder_by_whole_names_and_by_kind.json
+and x5/unit_by_value/x5_kinds_read_by_chain_3_box_rough.json (the new reader kinds_a_chain_read_between_two_reads_by_kind.py, committed at
+a9462bf3b before it ran).
+- MISS of my forecast of the cost: 407 s against about 1,217 s by the film's 3b (the rough's six box draws are shorter).
+- By whole names, of the 169 red by value on the standing folder: 114 red by value now (film 66, rough 48), 55 unread now (rough 50,
+  both 5), 0 passed now. Of the 190 passed there: 149 passed now, 41 unread now. Red by value now and not there: 0.
+- THE 9 ROWS THIS CHAIN READ, each as on the standing folder: mouth corners on the page, no row of the head file drawn over its own
+  skin beside the opening (B2488 (3)): 2 red by value; open mouth on the page, no black piece beside the opening and no skin-coloured
+  row from deep under: 3 passed, 1 red by value; open mouth on the page, no skin drawn inside the opening (B2686 (3)): 1 passed, 2 red.
+- The step `neck` of chain 8 is the step left out; what it is and what it leaves open: B6313_ASKS_ANSWERED_ON_PAPER_BY_FILE.md.
