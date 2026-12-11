@@ -1,0 +1,50 @@
+l2.out: NOT MET line 2, the film hold pits, read by files (B6011 (5c)). Written 7:16:06 PM MT, Dec 10. No build, no make, no draw. Words first at 9fd958e2; tool t2_film.py at 7b935d14, before its run.
+THE ONE LINE: no road of mine reckons B1, B2, B3 and F9 met on the film hold pits. Line 2 stays NOT MET by name, 38 | 27.
+
+MEASURED by files on wt1's film (f616c3b4) at its kept hold still (1954c481): python3 -B t2_film.py ... film piece.film.npz
+ Right: 38 pit px; 27 on the wall (triangles 21965, 22058; rings 3 and 4 at turn 0), Lum 20.3 to 24.3, lacking 15.7 to 19.7 to Lum 40; 11 on my band (22330, 22331, 22332), Lum 7.5 to 28.8.
+ Left: 27 pit px; 20 on the wall (22010, 22011, 22013; rings 3 and 4 at turn 0.5), Lum 25.6 to 26.7, lacking 13.3 to 14.4; 7 on my band (22270), Lum 15.6 to 25.1.
+ The wall in reach: 947 px right (Lum 20.3 to 39.1, middle 25.7), 964 px left (24.7 to 39.7, middle 27.9). The pit px stand at the wall's own level; the row asks the box lighter than the inside round it.
+
+THE ROADS, each with its cost and what shuts it:
+ A2. Colour, no cut. RECKONED (rule: Lum goes as the colour's ratio to the power 0.51, rough's measured number taken for film, my assumption):
+     the least road for the wall's px alone: right 2 points times 2.93 to 5.25, B2 369 px outside (bar 30), 396 in all (90), F9 (ii) 2 px; left 1 point times 3.07, B2 323 outside, 345 in all, F9 (ii) 2 px. B3 0 on both.
+     The band's px: at the right, with every colour at 1.0, 8 of the 11 stay under Lum 40: out of the colour's reach. At the left the least road with the band reads B2 340 outside.
+     MEASURED before, on a build: cf1 drew the pits 0 | 0 with a patch of about 410 | 430 px (STATED from my ps1.bars.txt). Closed by name.
+ C2. Cuts and colour (ps1). Closed by name: both readers named a flat patch in its cell; F9 red on 24 | 1 px.
+ N2. The band's normals at the corners. Shut by B5368. Not reckoned.
+ K2. The place of ring 1 and the copies (edgeBack.film). Shut by B5194. Not reckoned.
+ D2. The wall's place. Not reckoned: on rough the same road read red on R2 and R9 (ii) (b6011/roads2.out); what would show in the film's boxes in the wall's stead is UNKNOWN.
+ E2. The head's shape. Not mine.
+
+WEAK SIDES: a px is read at its middle; 0.51 is rough's; the first road's 1 wall px left at the right stands at 40.0 by the rounding of the reckoning, not by the road.
+WHAT BOTH TIERS SHOW, STATED from these reads, no ruling asked: the pit's row asks the corner's box lighter than Lum 40 and R2 / B2 ask that no more than 30 px round it change by Lum 8; the wall round the box stands at Lum 25 to 32. A road by colour meets one or the other.
+
+== the print
+
+THE PICTURE'S RIGHT corner: point 2342 at px 912.1, 540.5; the box x 906 to 915, y 540 to 545. Pit px (the piece, under Lum 40, in the box): 38; on the wall 27 (Lum 20.3 to 24.3), on the band 11 (Lum 7.5 to 28.8)
+   the wall in reach on this still (the hollow, not the band, under Lum 40): 947 px, Lum least 20.3, middle 25.7, most 39.1; the lack to 40 on the wall's pit px: 15.7 to 19.7; on the band's: 11.2 to 32.5
+   wall triangle 21965: pit px 25 (Lum 20.3 to 24.3; weights on its points 0.19 to 0.47 0.00 to 0.37 0.32 to 0.75); its px outside the box 32 (under Lum 40: 32; Lum 24.3 to 34.8); points 12273 (ring 3, turn 0.00, colour 0.0654 0.0197 0.0307); 12322 (ring 4, turn 0.02, colour 0.0654 0.0197 0.0307); 12321 (ring 4, turn 0.00, colour 0.0654 0.0197 0.0307)
+   wall triangle 22058: pit px 2 (Lum 21.3 to 24.3; weights on its points 0.02 to 0.05 0.31 to 0.34 0.61 to 0.67); its px outside the box 15 (under Lum 40: 15; Lum 24.2 to 39.1); points 12320 (ring 3, turn 0.98, colour 0.0654 0.0197 0.0307); 12273 (ring 3, turn 0.00, colour 0.0654 0.0197 0.0307); 12321 (ring 4, turn 0.00, colour 0.0654 0.0197 0.0307)
+   band triangle 22330: pit px 6 (Lum 9.1 to 28.8; weights on its points 0.02 to 0.69 0.11 to 0.73 0.05 to 0.34); its px outside the box 1 (under Lum 40: 1; Lum 21.9 to 21.9); points 12456 (no ring, colour 0.2322 0.0493 0.0491, a copy); 12455 (no ring, colour 0.2322 0.0493 0.0491, a copy); 12224 (ring 1, turn 0.98, colour 0.0654 0.0197 0.0307)
+   band triangle 22331: pit px 1 (Lum 7.5 to 7.5; weights on its points 0.33 to 0.33 0.53 to 0.53 0.13 to 0.13); its px outside the box 1 (under Lum 40: 1; Lum 22.8 to 22.8); points 12455 (no ring, colour 0.2322 0.0493 0.0491, a copy); 12454 (no ring, colour 0.2322 0.0493 0.0491, a copy); 12224 (ring 1, turn 0.98, colour 0.0654 0.0197 0.0307)
+   band triangle 22332: pit px 4 (Lum 9.1 to 15.9; weights on its points 0.27 to 0.65 0.07 to 0.69 0.01 to 0.31); its px outside the box 1 (under Lum 40: 1; Lum 16.6 to 16.6); points 12454 (no ring, colour 0.2322 0.0493 0.0491, a copy); 12177 (ring 1, turn 0.00, colour 0.0654 0.0197 0.0307); 12224 (ring 1, turn 0.98, colour 0.0654 0.0197 0.0307)
+  FOR the wall's pit px alone (27 px, 4 points on their triangles):
+   ALL times 3.78: points changed 4 (times 3.78 to 3.78); B1 px left 12 (wall 1, band 11); B2 outside the box 537 (30), in all 564 (90); B3 0 (0); F9 (ii) wall px over 57.6: 9; the greatest Lum on a wall px 77.1
+   LEAST: points changed 2 (times 2.93 to 5.25); B1 px left 11 (wall 0, band 11); B2 outside the box 369 (30), in all 396 (90); B3 0 (0); F9 (ii) wall px over 57.6: 2; the greatest Lum on a wall px 65.3
+  FOR the wall's and the band's pit px (38 px, 9 points on their triangles):
+   ALL times 26.95 (out of the colour's reach on 9 points; stopped at 1.0 there): points changed 9 (times 4.31 to 15.28); B1 px left 8 (wall 0, band 8); B2 outside the box 633 (30), in all 672 (90); B3 0 (0); F9 (ii) wall px over 57.6: 294; the greatest Lum on a wall px 157.1
+   LEAST (stopped: 37 px out of the colour's reach): points changed 3 (times 4.12 to 14.64); B1 px left 37 (wall 27, band 10); B2 outside the box 3 (30), in all 15 (90); B3 0 (0); F9 (ii) wall px over 57.6: 0; the greatest Lum on a wall px 39.1
+
+THE PICTURE'S LEFT corner: point 1705 at px 762.1, 545.9; the box x 759 to 768, y 545 to 550. Pit px (the piece, under Lum 40, in the box): 27; on the wall 20 (Lum 25.6 to 26.7), on the band 7 (Lum 15.6 to 25.1)
+   the wall in reach on this still (the hollow, not the band, under Lum 40): 964 px, Lum least 24.7, middle 27.9, most 39.7; the lack to 40 on the wall's pit px: 13.3 to 14.4; on the band's: 14.9 to 24.4
+   wall triangle 22010: pit px 5 (Lum 26.4 to 26.6; weights on its points 0.00 to 0.10 0.02 to 0.15 0.82 to 0.94); its px outside the box 2 (under Lum 40: 2; Lum 24.7 to 26.4); points 12296 (ring 3, turn 0.48, colour 0.0654 0.0197 0.0307); 12297 (ring 3, turn 0.50, colour 0.0654 0.0197 0.0307); 12345 (ring 4, turn 0.50, colour 0.0654 0.0197 0.0307)
+   wall triangle 22011: pit px 3 (Lum 26.4 to 26.6; weights on its points 0.06 to 0.12 0.84 to 0.90 0.01 to 0.10); its px outside the box 29 (under Lum 40: 28; Lum 25.7 to 46.2); points 12296 (ring 3, turn 0.48, colour 0.0654 0.0197 0.0307); 12345 (ring 4, turn 0.50, colour 0.0654 0.0197 0.0307); 12344 (ring 4, turn 0.48, colour 0.0654 0.0197 0.0307)
+   wall triangle 22013: pit px 12 (Lum 25.6 to 26.7; weights on its points 0.06 to 0.25 0.00 to 0.17 0.64 to 0.92); its px outside the box 11 (under Lum 40: 8; Lum 26.7 to 127.3); points 12297 (ring 3, turn 0.50, colour 0.0654 0.0197 0.0307); 12346 (ring 4, turn 0.52, colour 0.0654 0.0197 0.0307); 12345 (ring 4, turn 0.50, colour 0.0654 0.0197 0.0307)
+   band triangle 22270: pit px 7 (Lum 15.6 to 25.1; weights on its points 0.02 to 0.47 0.20 to 0.59 0.29 to 0.70); its px outside the box 3 (under Lum 40: 3; Lum 21.8 to 24.6); points 12493 (no ring, colour 0.2322 0.0493 0.0491, a copy); 12202 (ring 1, turn 0.52, colour 0.0654 0.0197 0.0307); 12201 (ring 1, turn 0.50, colour 0.0654 0.0197 0.0307)
+  FOR the wall's pit px alone (20 px, 5 points on their triangles):
+   ALL times 2.39: points changed 5 (times 2.39 to 2.39); B1 px left 7 (wall 0, band 7); B2 outside the box 431 (30), in all 453 (90); B3 0 (0); F9 (ii) wall px over 54.4: 2; the greatest Lum on a wall px 60.3
+   LEAST: points changed 1 (times 3.07 to 3.07); B1 px left 7 (wall 0, band 7); B2 outside the box 323 (30), in all 345 (90); B3 0 (0); F9 (ii) wall px over 54.4: 2; the greatest Lum on a wall px 57.3
+  FOR the wall's and the band's pit px (27 px, 8 points on their triangles):
+   ALL times 6.36 (out of the colour's reach on 1 points; stopped at 1.0 there): points changed 8 (times 4.31 to 6.36); B1 px left 1 (wall 0, band 1); B2 outside the box 615 (30), in all 645 (90); B3 0 (0); F9 (ii) wall px over 54.4: 205; the greatest Lum on a wall px 98.5
+   LEAST: points changed 4 (times 3.07 to 14.64); B1 px left 0 (wall 0, band 0); B2 outside the box 340 (30), in all 370 (90); B3 0 (0); F9 (ii) wall px over 54.4: 2; the greatest Lum on a wall px 57.3
