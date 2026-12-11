@@ -442,3 +442,26 @@ STATED, from no read:
 - F2b: it holds both tiers and both drawers; the rough's count
   of black px at the far corner is not 0 on a face of the laugh.
 - F2c: it names the head files; the rough's is 0ede6f9a.
+
+## No. 2: his corner record opened by key (4:08 PM MT)
+
+By file, no run, no draw. TIER rough, NOT FITTED, on the page's
+tree b08c7556.
+- F2a HELD: 7 commits, all his; the same now as at 2c1ff4ebe.
+- F2c HELD: the reading under "tiers" is of rough 0ede6f9a.
+- F2b FELL: it holds the rough alone, one still, one face, and
+  the face is not the laugh: the widest speech (viseme_aa 1 with
+  jawOpen 0.749) with the look at the player, from the seat at
+  26.3. In the corner's box of 943 px: 416 black px (under 30);
+  39 of them on rows 2918 to 2920, 375 on the mouth's draw, 2
+  elsewhere on the head (39 + 375 + 2 = 416, by tool). Row 2918:
+  11 px, all 11 black.
+- Its "readAgain" block holds older readings by name (roughs
+  205d9630, 70f50376) beside counts 422 and 40; which file those
+  two counts are of I cannot say from the record's own words.
+  I lean on "tiers" alone.
+So No. 2's cell stands ("known and by design": the three rows
+drawn again by corner_shade.py), and is fuller: of the box's 416
+black px, 375 are the mouth's and 39 are the three rows'. On
+film and at the laugh: not in this record.
+Forecasts in all: 112 cells, 41 not held, 2 not judged.
