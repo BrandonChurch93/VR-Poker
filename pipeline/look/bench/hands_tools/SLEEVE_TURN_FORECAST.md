@@ -29,8 +29,8 @@ About 30 s, one process, no src line, nothing in the game moved: the turns are s
 | T5 the upward turn that clears | 10 to 40 degrees in 35 or more of 41 | the wrist 29 to 49 mm under the rim, the rim's near edge 60 to 140 mm off |
 | T6 the wrist's bend after the lesser sideways turn | 75 degrees or less in 30 or more of 41 | a guess: the bend now is not known to me |
 
-If T3 holds, "turn the elbow round the arm's circle" (my words of 12:05) has no circle to turn on at these
-starts: I withdraw that form of the ask and put this one in its place.
+If T2 and T3 hold, the arm has no circle to turn the elbow on at these starts (the two bones do not reach),
+which is why the read turns the line about the wrist and not the elbow about the arm.
 
 ## What it cannot say
 
