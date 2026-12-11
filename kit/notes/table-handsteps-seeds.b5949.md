@@ -181,3 +181,27 @@ What is left over 60 mm on these three seeds is the one form of kit/notes/table-
 The logs: stills/table_builder_twenty, commit a2318af255f9195a6b48181298301b325d24f158, folder
 stills/table_builder_twenty/b5949/: group.fef89216.log, late.fef89216.log, late.fef89216.print.txt,
 loose.fef89216.s10.log, .s11.log, .s15.log.
+
+## Seeds 17 to 24, and the group with the new row in it (Dec 10, 6:08 PM to 6:23 PM MT, reading only)
+
+MEASURED, one run at a time, each from a clean checkout. Headset: UNKNOWN.
+
+The wider probe (tools/zz_late.test.ts, the handsteps row's own read with its made-up giver), seeds 17
+to 24:
+
+| tree | moves over 55 mm | moves over 60 mm | the longest step |
+|---|---|---|---|
+| the tip 3d532969e4cbbdee711ac2e2ff9962a75e84be64 | 5 (seed 19: 2, seed 21: 2, seed 23: 1) | 1 | 62.2 mm, seed 21, tick 7,221, card.4, Donnie "discard card" nth 0 of 3; first 7,217, written 7,220, touch 7,225, 5 ticks from written to touch |
+| d69238e83945e47caa661139e9ef726ffb51356e (src of fef89216, the third build with b263872d) | 0 | 0 | under 55 mm on all 8 seeds |
+
+So the tip has a fifth move over 60 mm in the same form (5 ticks left) on a seed past 16; the third
+build reads 0 over 60 mm on seeds 1 to 24. Seeds past 24: not read.
+
+The table's group on d69238e8 (the first read with tests/table.fandown.test.ts in it): 87 files,
+1,051 rows: 1,049 pass, 1 expected fail, 1 red, 720.7 s, read with nothing beside it. The red row is
+tests/table.fandown (5 cards, Donnie "pull in the pot", seed 16). The other 86 files and 1,050 rows
+read as on fef89216 (1,049 pass, 1 expected fail, 0 red).
+
+The prints: branch stills/table_builder_twenty, commit d6912e3d145d9d9de7db773ba023726f66c9a1fc, folder
+stills/table_builder_twenty/b5949/: group.d69238e8.log, late.d69238e8.s17-24.log,
+late.3d532969.s17-24.log.
