@@ -1,0 +1,8 @@
+c113h.words.txt -- written 12:23:31 PM MT Dec 11 (clock read), before the runs of c113h.sh and c113r.py; the draw c113 is open (begun 12:21:41 PM) and its log is unread.
+MISSES OF MINE, named first: (a) my first read after B6406 (a grep of mail190, mail197 and part184 for r255, at about 12:18 PM) was run with no tool pushed before it; it showed the r255 rows of Dec 9 (the light's own file, 2 passed) and no row of 6. (b) M3 fell in part (said in c113.words2.txt). (c) c113.build.py and c113r.py py_compile and bash -n were run on the tools before this push: checks of the letters only, no read of any data.
+c113h.sh: for B6406 (3) / B6413 (4). FORECAST:
+H1. The men's holds test at bcbbbe7c reads holds.measured.json or lips.measured.json, and it is not a file of mine.
+H2. My sent mails hold B5228 (3): the two records made again in /tmp/s92 only and in no commit. No mail of mine names a commit that carries a step of mine on 6 rows at the laugh's hold.
+IF H2 holds, my one line to the lead is: no step of mine on those 6 rows stands in any commit; what was made stands in /tmp only.
+c113r.py: prints D1 to D7 against the forecasts already pushed, and the teeth's own line of light on sky share. It carries no row to another turn; that sum is a second tool, pushed before its run.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
