@@ -1,0 +1,26 @@
+THE RULE, by the base: A gives 2417 px, B gives 2400 px, the page 2379. Taken: B (two or more). The facing kept -1.
+the base 1b847a62, his left 1.19: outline page x 774 to 905, 132 columns, the sum of the column runs 2400 px (the page: 2379 px in 132 columns). CHECK met
+   px inside the outline over the first whole tooth px that the parts' rule calls skin: 80 in 72 columns; columns with 3 or more: 1
+   the 8 tallest, page x (box x): px | the outline's top y | the first whole tooth px y | the outline's end y
+    774 (132):  9 | 534 | 543 | 542
+    786 (144):  1 | 534 | 535 | 550
+    787 (145):  1 | 534 | 535 | 550
+    790 (148):  1 | 535 | 536 | 550
+    791 (149):  1 | 535 | 536 | 550
+    792 (150):  1 | 535 | 536 | 550
+    793 (151):  1 | 535 | 536 | 550
+    794 (152):  1 | 535 | 536 | 550
+the trial w13 7a0e61ff, his left 1.07: outline page x 774 to 899, 126 columns, the sum of the column runs 2272 px (the page: 2252 px in 126 columns). CHECK met
+   px inside the outline over the first whole tooth px that the parts' rule calls skin: 92 in 70 columns; columns with 3 or more: 2
+   the 8 tallest, page x (box x): px | the outline's top y | the first whole tooth px y | the outline's end y
+    899 (257): 15 | 533 | 548 | 547
+    774 (132):  9 | 534 | 543 | 542
+    786 (144):  1 | 534 | 535 | 550
+    787 (145):  1 | 534 | 535 | 550
+    790 (148):  1 | 535 | 536 | 550
+    791 (149):  1 | 535 | 536 | 550
+    792 (150):  1 | 535 | 536 | 550
+    793 (151):  1 | 535 | 536 | 550
+THE COLUMN, a stand-in by files (which px are dark is the light's): the trial's page x 899 (box x 257), 15 px, rows y 533 to 547; the outline's end y 547.
+   the base at the same page x: 0 px, rows y 533 to 532
+   the base at the same count of columns from the row's end at his left (0): 1 px at page x 905, rows y 533 to 533
