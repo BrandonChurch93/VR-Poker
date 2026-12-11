@@ -1,0 +1,9 @@
+fold2_made_bytes_read.py | root free at the start: 1682 MB (no run under 1,640 MB), /dev/shm 3802 MB
+the make's own list for film, read from /tmp/vh/normals/under_lip_normals_make.py (blob 3bc2a78cb39bd1c4919f46e1c8d990a860094e7a): 25 points: 5982, 6440, 5945, 5935, 6664, 27970, 27259, 27261, 5514, 6474, 5957, 6509, 6475, 6006, 5868, 6652, 27257, 27960, 27255, 27279, 27277, 6700, 27999, 6460, 6373
+placed: public/assets/men/vince-head.film.glb, 9989532 B, blob 4bcaaff2541e780a61e9c549424e8c0e0a355568
+made:   /tmp/vh/normals/made/vince-head.film.glb, 9989532 B, blob ea366b6611f836089c16a81f8c2015da4900c83d
+the head's NORMAL rows: 28273 rows of 12 B from byte 420204
+bytes that differ: 229 | inside the first 12 bytes of the NORMAL rows of the make's 25 points: 229 (rows of 25 points) | inside the NORMAL rows of other points: 0 | anywhere else: 0 | the JSON part equal: True
+points of the make's list whose NORMAL row is byte for byte the placed one: none
+NOT READ: the made rough; a still; the head's tests on the made file; how it reads to the eye. The make stays closed (B5901 (1), B6215 (2)).
+ended; 0.1 s; peak memory 61 MB | root free at the end: 1682 MB, /dev/shm 3802 MB
