@@ -1,0 +1,35 @@
+wl14, words and forecast before the make. Written 1:53:22 AM MT Dec 11, 2026 (clock read). B6100 (5): "one make and one draw of upperRowWideIn.rough at his left from 1.06 to 1.14".
+Disk 3378 MB, memory 7161 MB (df, free). On scratch, in /tmp alone. Not named, not offered, not placed, not carried. No bar, pin or test touched.
+
+THE ONE THING CHANGED (B2983): pipeline/mouth/fit/donnie.json, upperRowWideIn.rough.mouthSmileLeft 1.06 -> 1.14, in a copy of the tool (/tmp/l95/tool; fit 441297a6).
+  MEASURED: diff of the two fit files prints that one line. The same tool with 1.06 gives the base's rough 695d329a (ctl.rough.log, Dec 10, 1:37 PM MT).
+WHAT IS RUN: bash wl14_chain.sh. ONE rough make (in 0ede6f9a, from 708fd212), then ONE rough page draw on bcbbbe7c, one process at a time,
+  with the watcher on free disk (stops all under 3,000 MB; begins nothing under 3,200). Then wl14_cmp.py, base log /tmp/s106/page_base.rough.log.
+WHY IT IS MADE: to turn one UNKNOWN to MEASURED: whether this knob moves the page's count of the tip's columns at his left (4 today, row 10).
+  By my own forecast it meets no row. I say that before it is made.
+
+FORECAST, the rough page's 15 rows, base then forecast. Sums on the base: 10 failed | 5 passed. Forecast sums: 10 failed | 5 passed.
+  His left is at the picture's right. By the reckoner (b6015/l7r.out; its check FAILS; b6100/c94.out: the same print with the near sides kept)
+  the row's end at the picture's right moves out 4 px and the tip widens by 0.25 px.
+   1 RED 137 px in 69 of 125 columns, tallest 18 -> RED, 125 to 155 px. The tallest run: not forecast. On film a step of this knob took it from 5 to 17 unforeseen.
+   2 RED 10 columns (143+2 199+1 230+1 241+3 247+3) -> RED, 7 to 13.
+   3 green 0.801 and 0.712 (bars 0.84, 0.72) -> green, the right 0.712 to 0.719. AT THE EDGE: 0.001 of room by film's slope laid on rough, a guess. Not called a hold.
+   4 RED level run 38 px -> RED, 38 or 39.
+   5 RED 0.82 and 0.918 -> RED, the right 0.89 to 0.93.
+   6 green 0.539 and 0.432 (bars 0.78, 0.75) -> green, the right 0.40 to 0.55.
+   7 RED mean Lum 186.9 (140 to 155) -> RED, 186 to 188.
+   8 RED 0.737 and 0.881 -> RED, the right 0.84 to 0.90.
+   9 RED 3 low points (6 to 8) -> RED, 3.
+  10 RED 1 low point of 4 columns or fewer (x 234 to 237 at y 105) -> RED: the tip still 4 columns or fewer, moved out to about x 236 to 241.
+     If it reads 5 columns and the row green: a hold with no room, hung on where the tip falls among the px; not called met (B6015).
+  11 RED 0.821 and 0.771 -> RED, the right 0.72 to 0.80.
+  12 green dark 0.093 and 0.16, row 0.747 (lit 121 px of 162) -> green by the reckoner's number: the right dark 22 px, 0.136 (floor 0.128); the row 125 px, 0.772 (ceiling 0.775).
+     AT THE EDGE: half a px of room. One px more is RED (0.778). Not called a hold. In Mail 399 I named a make on such a margin my slip; here the make is
+     opened by name with this number before it, and nothing made is carried, so a red here lays nothing. I say it so it is not a surprise.
+  13 green 0 px of the outline outside his head -> green, 0.
+  14 RED the hold pit 18 px -> RED, 18 (the knob moves no point of the piece).
+  15 green the hold's line over the tooth tops, 0 px of the piece -> green, 0.
+B6089 (5), "a make whose forecast turns a green reading red is put on paper and not made": my forecast turns no green row red by its numbers; two green rows
+  (3 at his left's end, 12) stand at the edge. If either turns red it is a red I did not forecast, and I mail at once.
+DISK: now 3378 MB. Forecast lowest 3,230 MB or more (the film draw's peak took 146 MB; the rough draw's peak is UNKNOWN till read). TIME: make about 10 s, draw about 85 s.
+COUNTS: no far-dots count is read in this run.
