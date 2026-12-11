@@ -1296,3 +1296,12 @@ FORECAST:
 - A RED NOT FORECAST (stop and mail at once): a step exit other than 0; one of the five rows not passed; a row red by value now,
   by whole names, that is neither red by value on the standing folder nor one of chain 8's 19.
 - They call nothing MET and place nothing: reads on a scratch file.
+
+## Chain 7c read (11:09 AM MT, Dec 11): job 1286, exit 0, 125 s (forecast under 600 s). WITH THE NECK STEP.
+
+- L1 held: its 3 rows passed (the lids at 26.3 upright 2; the counted px off the edge at the look at his cards on the machine's
+  GL 1). The two records hold 168 and 35 leaves and no number in them differs from the folder's (my reading of the two files, not
+  a committed reader's).
+- THE COUNT (the rows' reader's print): passed 168, red by value 187, unread 7 of 362, as forecast. New by value: chain 8's 19,
+  none other. Red there and passed now: 0. Disk 2,694 MB before each browser step.
+- NEXT: chain 7d (job 1287), about 6,200 s.
