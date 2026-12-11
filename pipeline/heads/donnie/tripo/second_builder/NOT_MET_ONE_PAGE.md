@@ -103,6 +103,13 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    Forecast RHF3 (RHF, then holds from the seats by passes), counted 3:26 PM (job 1152; 16 passes): the same two cells
    read red, not moved by the passes (283 against 276; 430 against 429): 7 px lie where no moved corner stands in front.
    No further rule of this kind worded. Nothing built; no film byte changed.
+   Found 8:16 PM (jobs 1182 to 1184): those px came because moved triangles that stood in front AT STANDING went from them
+   (places 12654, 12669, 12703; 782). Rule RHF4 (a px given also to those corners): red on bar 5 by 1 px. Rule RHF5 (RHF4;
+   a place shortened under a tenth left out: 12669, 782), counted in float64 and again from float32 places: all five
+   bars MET BY COUNT (over 3 mm 0, 0; turned over 0; greatest move 0.999903 mm; 22 rows; the two cells 276 against 276
+   and 429 against 429, room 0). The writer without --out: 176 bytes would differ. Worded in
+   FILM_EARS_RULE_RHF5_WORDS_BARS_FORECAST.md. A count, not a file; what a reader sees: UNKNOWN. Not built: a build
+   would change film bytes (B5784); the lead's to rule.
 6. THE FOUR ROUGH LIDS ROWS (B2892 (2), B2902 (1)). The eye at the picture's left shows on rough 1.163, 1.180, 1.155, 1.147 of
    film's ball px; the bar is 0.9 to 1.1. B5258: film moves toward the copy, rough is not moved toward film; the ONE trial is
    spent (e1). A build: the film's lower lid toward the copy. Risk: film bytes; the rows' other eye (1.016 to 1.065, inside).

@@ -4811,3 +4811,24 @@ THE BARS: the five of 4:20 AM for the film ears, word for word, not moved.
 If a bar reads red from the float32 places: I write which and by how much. Either way nothing is built without the lead's
 word. STATED beforehand: the outcome is UNKNOWN before the count.
 Tool: `ear_forecast_rhf5_with_places_as_a_float32_file_holds_them.py` (RHF5's tool, copied, the one step more).
+
+## 8:16 PM MT, Dec 10: job 1184 READ (578 s): the film ears: RHF5 from float32 places reads MET on all five bars BY COUNT; NO build, no film byte changed
+
+Report: second_builder/rhf5/ear_rhf5_float32.json (sha256 starts cbeacff8) and .log (tool at a1e41b544, 0 tracked files
+differing; film ecafd11e read, not written; his file 0e612e02, not in git). Counts in memory from float32 places; not a
+measurement of a head file.
+MEASURED by the tool's print:
+- Float32 places: 22 rows moved; 15 held to 0.9999 mm; greatest move 0.999903 mm; rows over the cap of 1.00 mm: 0; no
+  moved row rounds back onto its standing place; greatest difference from the float64 move 0.000101 mm.
+- Cells over standing: none in float64, none from the float32 places. Every number of the table of 8:04 PM reads the same
+  from the float32 places: bar 1 over 3 mm 0, 0; over 2 mm 37, 9; greatest 2.41, 2.32 mm; bar 2 all 0 (83 triangles, 32
+  states); bar 3 outside the boxes 0; bar 4 at 26.3 ours nearer 102, 0 and his nearer 68, 2; at 13.3 427, 2 and 276, 12;
+  bar 5 mirrored 26.3 1, 80 and 1, 104; mirrored 13.3 4, 320 and 10, 429.
+- The hairline's writer run WITHOUT --out on the film and this record (a count; no file written): 22 rows named, 22 rows
+  whose bytes would differ, 176 bytes that would differ, the accessor's min and max stay
+  (rhf5/ear_rhf5_writer_without_out.json). That writer is named for the rough; it was used here as a counter alone.
+UNKNOWN: what a written file reads on the file's own bars and on the rows of both drawers; what a reader sees at 1x.
+STATED: the count moves 22 POSITION rows alone; no normal, paint, index, target or other draw is in it.
+Rule RHF5 is worded in FILM_EARS_RULE_RHF5_WORDS_BARS_FORECAST.md. Nothing is built: a build would change film bytes,
+which the ONE build as it stands may not (B5784); it is the lead's to rule. The film ears stay NOT MET by name on
+ecafd11e, not mended. No bar moved.
