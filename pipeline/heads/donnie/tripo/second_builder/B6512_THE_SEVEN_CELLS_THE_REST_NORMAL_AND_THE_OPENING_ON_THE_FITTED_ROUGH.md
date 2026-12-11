@@ -1041,3 +1041,23 @@ discs); eye_disc_row_by_parts_pair_db9ba1f1_...json (the eye disc
 row by parts); and turned_under_the_lip_by_part.json (triangles
 turned in the rows' box at two speech faces), whose_teeth_px.json
 (draws and parts). None is of the upper lip at the laugh.
+
+## His 28 corner records, bodies opened by key (3:12 PM MT)
+
+BY FILE; read against his records because they ARE his records
+(the first builder's json files with "corner" in the name, list
+in my scratch). No row run, nothing drawn, nothing called MET.
+An inline search of mine over every key of the 28 bodies, NOT a
+committed tool and so not mailed as a number: no key holds
+height, tall, high, an opening's mm, a gap's mm or an end's mm.
+What the bodies do hold (STATED from their keys and first
+values): px faults at the laugh's corner (dots, dark px, skin
+drawn inside the opening, px outside the opening), trials named
+"not landed" (c1, c5 to c7, f15, r1 to r14, w1 to w4), points'
+places at rest in mm and their moves at a mix in mm, and three
+records of the light's parts at px turned dark at the rough's
+corner. 24 name the rough, 3 the film (my reading of the
+words rough and film in each body; 1 names both, 2 neither).
+So his records hold no height of the rough's opening at its ends
+that I can find by key; whether a value of his under another
+name is that height: UNKNOWN.
