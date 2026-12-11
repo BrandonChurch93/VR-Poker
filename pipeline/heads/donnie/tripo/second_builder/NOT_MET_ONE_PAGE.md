@@ -121,8 +121,16 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    BUILT ONCE ON SCRATCH by the lead's word (B6022, B6027; 9:14 PM): film a4ed93f6, 160 bytes differ, on the branch
    agent/head-donnie-second-scratch-film-ears-sixth-rule-NOT-TO-LAY (dbbbfa6ae). The five bars and the added bar 6 (the
    middle distance does not rise; px over 2 mm from his do not grow) read on the built file as the count foretold: no
-   red. Four stills cut px for px in rhf6/stills/cut/. NOT READ: the gate, unit and page rows; a reader at 1x. Not
+   red. Four stills cut px for px in rhf6/stills/cut/. Not
    placed, not named; on ecafd11e the film ears stay NOT MET by name. Rough ears: job 1190, bar 1 red, no rule.
+   READ ON THE SCRATCH FILM beside the standing film, like with like (B6030 (4); jobs 1198 to 1206; 10:05 PM MT):
+   the gate on 0743e0b4, 49 rows (my sum), 0 rows whose word differs, the same 4 rows red by record on both (the tip's
+   records name its own film db9ba1f1 and Sal's files); the unit rows, 378 a pair, 75 rows red by record with the
+   scratch film (the dir's records are ecafd11e's), by value UNKNOWN; the page's rows (cards look on gl and on
+   swiftshader, held look and blink on gl): no cell differs but file names and sha256 (those readers read the eye, not
+   the ear). The mirrored count says more of the px changed at all there go from his than toward (31 / 20; 159 / 65),
+   their middle up 0.01 mm; it does not say 6b moves (5,862 and 22,578 before and after) nor what a reader sees.
+   NOT READ: the held look and blink on swiftshader; the unit rows by value; a reader at 1x.
 6. THE FOUR ROUGH LIDS ROWS (B2892 (2), B2902 (1)). The eye at the picture's left shows on rough 1.163, 1.180, 1.155, 1.147 of
    film's ball px; the bar is 0.9 to 1.1. B5258: film moves toward the copy, rough is not moved toward film; the ONE trial is
    spent (e1). A build: the film's lower lid toward the copy. Risk: film bytes; the rows' other eye (1.016 to 1.065, inside).
