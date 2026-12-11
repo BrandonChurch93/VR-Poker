@@ -28,7 +28,7 @@ WHAT THE FORECAST LEANS ON AND DOES NOT MEASURE: that a px moves along the line 
 
 4. THE GREEN ROWS UNDER THE SAME SUM
 Row 3 (bars: no more than 0.84 left, 0.72 right), by a stand-in on the readers' weights: now 0.828, 0.703. At 30: L 0.830, 0.701; C 0.842, 0.698; G 0.815, 0.683. At 20: L 0.832, 0.700; C 0.864, 0.711; G 0.803, 0.661. By C the LEFT passes 0.84 at 30 and beyond; by L and G it does not. Not shown safe on the left.
-Row 6 (bars 0.78 left, 0.75 right), stand-in: now 0.752, 0.613. At 30 and 20 all three ways stay under both bars (most 0.754 and 0.633).
+Row 6 (bars 0.78 left, 0.75 right), stand-in: now 0.752, 0.613. At 30 and 20 all three ways stay under both bars (most 0.752 and 0.633).
 Row 12 right (green: 13.7 px over 20.5 px = 0.668 against 0.697 within 0.06, so 0.637 at the least). Outline px at Lum 100 or under in the right tenth: 51 now; at 35: 54, 57, 55; at 30: 66, 67, 67; at 20: 85, 105, 89. BY HAND from those counts, if each such px leaves the row as lit and the middle keeps 20.5: at 35 the right reads 0.646 to 0.657 (inside); at 30 it reads 0.608 to 0.612 (UNDER 0.637: the green row would turn red); at 20, 0.47 to 0.54. This is a stand-in by Lum alone, without the green rule and the join.
 Row 12 left (red at 0.673 against 0.443): the left tenth loses 0 to 4 px at 30; it stays red.
 Row 13 (red), rows 5 and 9 (red), row 1 (red): not carried. UNKNOWN.
