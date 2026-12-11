@@ -673,3 +673,15 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - Whose mend: the lead rules when three papers are in (my distance, the hands' smallest change to the script's
   way, the table's list of faults; B6480 (5)). I mail neither owner. No mend is opened.
 - FALLEN FORECASTS since mail 442: the second half of N4 (section 136). Said late: N4 and N5 had no ground.
+
+## Brought up to mail 444 (written 2:09 PM MT, Dec 11, 2026, by the clock)
+
+- THE PLACE, the distance on the trial of record. On 1c6baf8b the same read gives the same: the quarters out of the
+  hand from 137.0 to 153.0 mm on, the flare from 127.2 to 131.2 mm on; start by start within 1 mm of f0aca6de in
+  every start. Control (2) of the push's copy NOT MET in 18 of 179 on this tree (forecast up to 29); the (b)
+  distance leans on it there, the (a) distance does not. Sections 139, 140. A measure for the lead's ruling, not a
+  bar.
+- STILL NOT READ: any bearing but the bottle's own; whether the source leads the hand another way with the bottle
+  elsewhere; roll.Donnie.0 at the asking on all of 1c6baf8b's 93 (the Donnie row reads it not tipped at the asking in
+  its six starts).
+- FALLEN FORECASTS since mail 443: none (Q1 to Q5 met, section 140).
