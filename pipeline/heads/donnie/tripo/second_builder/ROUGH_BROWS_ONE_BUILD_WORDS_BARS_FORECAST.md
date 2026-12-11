@@ -283,3 +283,19 @@ FORECAST by sums of the one-place counts (my sums; they hold only if the places 
 - r6: his right as r2; his left 1,639; 6,515; bar 3 left 705.
 Whatever it reads: a rule that meets these is met BY COUNT on bars 1, 2, 3, 4, 6's counted lines and the line alone; bars 5 and
 7 and the px over 8 are not read; no build without the lead's word. The rough's brows stay NOT MET by name.
+
+## 6:34 AM MT, Dec 11: job 1250 read (91 s; disk 2,711 MB before and after): THE FORECAST BY SUMS MISSED; none of the six meets
+MISSES FIRST (rough_brows_six_worded_rules.job_1250.json; numbers are his right at 26.3; 13.3; the line 1,219; 4,771; bar 3 448):
+- r2 foretold to meet (1,207; 4,679): MEASURED 1,230; 4,807: over the line by 11 and 36. Bar 3 right 441 as foretold.
+- r4 foretold to meet (1,210; 4,701): MEASURED 1,230; 4,809: over the line by 11 and 38. Bar 3 right 441 as foretold.
+- r3 foretold "every number as r2": MEASURED 1,218; 4,765 (under the line by 1 and 6) and bar 3 right 454: RED by 6 cells.
+- r1 foretold 1,231; 4,801, NOT MET: MEASURED 1,234; 4,823, NOT MET (over by 15 and 52). Bar 3 right 423.
+- r5 foretold 1,221; 4,753, NOT MET at 26.3: MEASURED 1,245; 4,868, NOT MET at both (over by 26 and 97).
+- r6: his right as r2 (held). His left foretold 1,639; 6,515: MEASURED 1,644; 6,539 (the line 1,750; 6,789). Bar 3 left 705.
+Bars 1, 2, 4 and 6's counted lines: none red on any of the six. Turned 0 in the seven states on each.
+Where sums and count part: THE PLACES DO NOT ADD. A place at 0 alone lowers the triangles it shares with its neighbours; with
+the neighbours at 0 as well the same px are taken off once, not twice; and held() ties places differently in each rule
+(r2: 2 rows made smaller; r3: 0). A forecast by sums of one-place counts is not made again for this tool.
+Of this kind (rule N at share 1.0 held to 3.00 mm, named places at 0) 46 rules are counted: NONE meets the line on its four
+cells with no bar red by the count. The two nearest: r3 (the line met by 1 and 6 px; bar 3 red by 6 cells) and r2 (bar 3 met
+by 7 cells; the line over by 11 and 36 px). The rough's brows stay NOT MET by name; the ONE scratch build stays unspent.
