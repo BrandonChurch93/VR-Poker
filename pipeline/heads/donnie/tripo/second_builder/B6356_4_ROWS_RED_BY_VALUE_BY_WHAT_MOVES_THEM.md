@@ -1781,3 +1781,39 @@ The forecast stands as pushed at 12:17 PM: every counted px of
 rough at frames 171 and 119 is the jacket's, its rib's, the
 zipper's or the tee's; the body's skin 0.
 Disk / 2657 MB before the first browser run.
+
+### B6456 (5): the 6 rows' dark px by part and corner (1:06 PM MT)
+
+MISS, mine: B6456 (5) says forecast pushed first. This read was
+run at 12:55 PM, before B6456 came, as a print of a record, and no
+forecast was written for it (said in its own block above). A
+forecast cannot be written after the number is known, so none is
+written now and the read is not run again to look as if one was.
+
+MISS, a number the lead leans on: B6456 (2) takes "13 weights not
+0" from my mail of 12:54 PM. It is 12 (the twentieth wrong word,
+mailed 1:02 PM; live.ts at 0743e0b4e, counted by tool).
+
+The record is of FITTED files (film 2da45963, rough 6d6ee6fb): it
+calls nothing MET. MEASURED, by corner_pit_rows_px_by_kind_from_
+the_record.py (committed 2114feedf before its run), dark is lum
+under 40, the box 60 px at each corner:
+
+| Row | Dark px | Of which part | Corner |
+|---|---|---|---|
+| film gl right | 34 | the fitted mouth's piece 5: 34 | picture right |
+| film gl left | 34 | the fitted mouth's piece 5: 34 | picture left |
+| film ss right | 34 | the fitted mouth's piece 5: 34 | picture right |
+| film ss left | 35 | the fitted mouth's piece 5: 35 | picture left |
+| rough gl left | 21 | the fitted mouth's piece 5: 21 | picture left |
+| rough ss left | 21 | the fitted mouth's piece 5: 21 | picture left |
+
+Sum 179, all of piece 5; the head's skin 0 dark px in these six.
+Beside them, not red: rough's picture right, gl and ss, 12 dark px
+each, all the head's skin, the piece 0 px of the box.
+
+Read 3, in one line (B6456 (4)): it would need his file
+(/tmp/tripo/his.inframe.glb, 0 shapes) handed to the page for two
+browser draws (time UNKNOWN) and a new reader, since
+lips_on_the_page.py finds the upper lip by the shape jawOpen. No
+reader is made without the lead's word.
