@@ -254,3 +254,7 @@ B6329 (2), THE SPLIT READ — MEASURED on my machine (4 processors, SwiftShader)
    Also MEASURED: on the trial, where the program is linked before the press, the plate's turn still asks the program's result (getProgramParameter, 2 calls,
    2.1–2.3 ms) and its 103 uniform places.
  NOT READ: a6f6f697 with this reader; the tip; rough; any row.
+ A SLIP OF MINE in the lines above, mended here: "3,596–4,052 ms for the waiting turns before it" left out turn 3. By the ALL TURNS line of the 2 out files
+   (awk: turns before 46 standing over 1,000 ms to the next): 15 and 15 waiting turns, least 3,677 and 3,596 ms, most 5,352 and 5,412 ms (both turn 3).
+   The waiting turn after the plate's: 4,123 and 4,018 ms; the three after that: 3,755, 3,822, 3,754 and 3,774, 3,634 ms (2 read in read 2).
+   "The last sample of the picture before" for the starred turn is STATED, not read.
