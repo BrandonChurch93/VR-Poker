@@ -1,0 +1,12 @@
+== the right end, rows [12454, 12177, 12224] moved at rest in the head's frame (x + is outward here); file trialR.film.glb; box x 695..722, y 350..378
+ no move, ticks 71 | 100: by middles 0 | 0; at least 1 | 0; at most 2 | 1; by piece (px with a place or the middle near) {22332: 2} | {22332: 1}; HOLES (px with a place where the line meets no face) 0 | 0
+ LEFT OUT of the counts below: pieces [], which hang on none of the moved rows; with them left out, no move: at least 1 | 0, at most 2 | 1
+ triangles that hang on the rows: 12454: 3; 12177: 7; 12224: 11
+ back [0.0, 0.0, -1.0]: AT LEAST 0 at both ticks from 0.25 mm; AT MOST 0 at both ticks from 0.75 mm; HOLES at 0.25 mm: 0 | 0 px; HOLES at 0.75 mm: 0 | 0 px; at 0.25 mm at most 1 | 0, by piece {22332: 1} | {}
+ inward [-1.0, 0.0, 0.0]: AT LEAST 0 at both ticks from 0.25 mm; AT MOST 0 at both ticks from 0.25 mm; HOLES at 0.25 mm: 0 | 0 px
+ outward [1.0, 0.0, 0.0]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 46 | 43, at most 55 | 52, by piece {21864: 12, 21866: 4, 21867: 28, 22206: 16} | {21864: 36, 21867: 6, 22206: 11}; HOLES at 12 mm: 0 | 0 px
+ up [0.0, 1.0, 0.0]: AT LEAST 0 at both ticks from 0.25 mm; AT MOST 0 at both ticks from 0.25 mm; HOLES at 0.25 mm: 0 | 0 px
+ down [0.0, -1.0, 0.0]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 88 | 109, at most 101 | 125, by piece {21866: 25, 22204: 31, 22205: 30, 22206: 27, 22329: 9, 22330: 10} | {21866: 41, 22204: 32, 22205: 36, 22206: 38, 22329: 27, 22330: 13}; HOLES at 12 mm: 0 | 0 px
+ back with inward [-0.707, 0.0, -0.707]: AT LEAST 0 at both ticks from 0.25 mm; AT MOST 0 at both ticks from 0.25 mm; HOLES at 0.25 mm: 0 | 0 px
+ back with up [0.0, 0.707, -0.707]: AT LEAST 0 at both ticks from 0.25 mm; AT MOST 0 at both ticks from 0.50 mm; HOLES at 0.25 mm: 0 | 0 px; HOLES at 0.50 mm: 0 | 0 px; at 0.25 mm at most 2 | 0, by piece {22332: 2} | {}
+ back with down [0.0, -0.707, -0.707]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 13 | 5, at most 17 | 9, by piece {22204: 11, 22205: 2, 22329: 5, 22330: 1} | {22329: 9}; HOLES at 12 mm: 0 | 0 px

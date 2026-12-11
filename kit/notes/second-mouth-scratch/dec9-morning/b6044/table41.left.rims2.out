@@ -1,0 +1,12 @@
+== the left end, rows [12418, 12498] moved at rest in the head's frame (x - is outward here); file trialR.film.glb; box x 438..470, y 350..380
+ no move, ticks 71 | 100: by middles 10 | 3; at least 12 | 8; at most 18 | 16; by piece (px with a place or the middle near) {22263: 1, 22266: 1, 22267: 2, 22268: 4, 22270: 4, 22271: 9, 22272: 2} | {22263: 3, 22264: 1, 22266: 2, 22267: 2, 22268: 4, 22270: 3, 22271: 7, 22272: 1}; HOLES (px with a place where the line meets no face) 0 | 0
+ LEFT OUT of the counts below: pieces [22266, 22267, 22268, 22270, 22271, 22272], which hang on none of the moved rows; with them left out, no move: at least 1 | 2, at most 1 | 3
+ triangles that hang on the rows: 12418: 2; 12498: 2
+ back [0.0, 0.0, -1.0]: AT LEAST 0 at both ticks from 3.00 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 0 | 0, at most 1 | 1, by piece {22264: 1} | {22264: 1}; HOLES at 3.00 mm: 0 | 0 px; at 3.00 mm at most 1 | 2, by piece {22264: 1} | {22264: 2}
+ inward [1.0, 0.0, 0.0]: AT LEAST 0 at both ticks from 0.50 mm; AT MOST 0 at both ticks from 1.00 mm; HOLES at 0.50 mm: 0 | 0 px; HOLES at 1.00 mm: 0 | 0 px; at 0.50 mm at most 0 | 2, by piece {} | {22263: 2}
+ outward [-1.0, 0.0, 0.0]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 12 | 12, at most 14 | 14, by piece {22263: 3, 22264: 14} | {22263: 6, 22264: 14}; HOLES at 12 mm: 0 | 0 px
+ up [0.0, 1.0, 0.0]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 0 | 1, at most 1 | 2, by piece {22264: 1} | {22264: 2}; HOLES at 12 mm: 0 | 0 px
+ down [0.0, -1.0, 0.0]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 76 | 62, at most 80 | 69, by piece {22262: 80} | {22262: 69}; HOLES at 12 mm: 0 | 0 px
+ back with inward [0.707, 0.0, -0.707]: AT LEAST 0 at both ticks from 0.75 mm; AT MOST 0 at both ticks from 1.00 mm; HOLES at 0.75 mm: 0 | 0 px; HOLES at 1.00 mm: 0 | 0 px; at 0.75 mm at most 0 | 2, by piece {} | {22263: 2, 22264: 1}
+ back with up [0.0, 0.707, -0.707]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 0 | 1, at most 1 | 2, by piece {22264: 1} | {22264: 2}; HOLES at 12 mm: 0 | 0 px
+ back with down [0.0, -0.707, -0.707]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 57 | 38, at most 60 | 43, by piece {22262: 60} | {22262: 43}; HOLES at 12 mm: 0 | 0 px
