@@ -18,3 +18,22 @@ Beside the reds:
 - sheets/donnie_head_second: the m524 sheet's png is out of the tip (4507860ccaf3d890fbd39f319b01bcd51b6f3310); 8 older
   sheet pngs in that tip carry px of F3 (MEASURED, a09086cf5). What is done with them waits on the lead. No history changed.
 - From now a sheet's left picture goes to the clerk as a recipe (the picture's name and the box), never as px (B5986 (2)).
+
+## 5:11 AM MT, Dec 11: this page's numbers read against their proof files; where a line parts
+
+Read again, each against the file it names (no number read anew but job 1239's):
+- line 1, "0 of 24": both reports hold an empty list of rules that meet all four. Holds.
+- line 2, cells 357, 68; 356, 68; 356, 68 and seat px ours nearer over 3 mm 0 at 26.3 and 13.3: as the JSON of job 1236
+  holds them. Holds.
+- line 2, "bar 5: 0 values of another part differ": holds as worded, and LEAVES OUT one value of NO part: the points of the
+  draw head seen from the front, 7,118 to 7,117 (job 1237). That point is row 6804 (job 1238). The built b4 held the same
+  7,117 and was read met then (NOT_MET.md, 3:14 AM, Dec 10); MEASURED now on the two files, job 1239 (f1f90a51b): one
+  point's seen differs between the standing film and b4, row 6804, its z the same in both, 0.555 and 0.974 mm behind its
+  cell's frontmost z. A read on a scratch film calls nothing MET and places nothing.
+- line 3, 251 and 59: NOT_MET_ONE_PAGE.md line 42. Holds.
+- line 4, 186 and 482; 109 and 393: ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md line 286. Holds.
+- line 5, 135 to 138 and 496 to 516: the readers' counts 137, 135, 138, 137 and 516, 504, 503, 496. Holds.
+- "8 older sheet pngs ... (MEASURED, a09086cf5)": a09086cf5 is the READER's commit; its print was in no commit. The print of
+  that run is laid here now as text (px_of_a_tmp_copy_of_f3_in_pushed_pictures.print_of_dec_11.txt; block counts, no px):
+  the 8 lines that begin origin/sh are the 8 pngs of the tip, each with 8 by 8 blocks found px for px in the /tmp copy of
+  F3 at 1 to 1 (4,329 to 14,060 blocks). The tip holds 8 pngs (git ls-tree of 4507860cc, counted now).
